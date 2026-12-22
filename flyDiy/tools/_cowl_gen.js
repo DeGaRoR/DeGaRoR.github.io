@@ -90,7 +90,14 @@ const P={
   // chin scoop
   // ENGINE-COOLING: scoopRev 1 turns the mouth round (faces -z: the flight, on a pusher)
   // ENGINE-COOLING (12 Nov, the user: "let's have at least a top scoop"): scoopTop 1 puts it on the cowl's TOP
-  scoopOn:1, scoopRev:0, scoopTop:0, scoopAft:0, scoopZ:0, scoopW:0.065, scoopH:0.055, scoopLen:0.22, scoopDrop:0.7,
+  scoopOn:1, scoopRev:0, scoopTop:0, scoopAft:0,
+  // WS-518 (the scoop list, the user 22 Dec: "several chin scoops ... on both sides, mirrored"): scoop 2, a mirrored pair
+  // of today's scoop turned round the cowl's axis - scoop2Az degrees from the bottom (90 the flanks), scoop2K its size
+  // (x the width and height), scoop2Rev its facing (null: as scoop 1's). Absent / scoop2On 0: no pair, bit for bit
+  // (the user 22 Dec: "move them on the side"): scoop2Z the pair's station (null: scoop 1's scoopZ), scoop2Depth the
+  // share of its height sunk into the skin (1/6: the two-thirds-out rule scoop 1 rides by), scoop2L its length (x scoop 1's); scoop2Rev 0 as scoop 1's
+  // facing, 1 the propeller, 2 the firewall
+  scoop2On:0, scoop2Az:90, scoop2K:1, scoop2Rev:0, scoop2Z:null, scoop2Depth:1/6, scoop2L:1, scoopZ:0, scoopW:0.065, scoopH:0.055, scoopLen:0.22, scoopDrop:0.7,
   scoopAp:0.68, scoopSq:0.5, scoopRake:0.18,
   scoopLipH:0.011, scoopLipDepth:0.032, scoopDuct:0.125,
   // aft — the fuselage is a given; the cowl inherits its section by default
@@ -1112,7 +1119,8 @@ function fan(ring,center,flip,skip){
 }
 
 /* ============================ CHIN SCOOP ============================ */
-function buildScoop(group,mats){
+function buildScoop(group,mats){ buildScoop1(group,mats); buildScoopPair(group,mats); }
+function buildScoop1(group,mats){
   if(!P.scoopOn) return;
   const d=clamp(P.detail,0.35,2), ze=zEnd(), rings=[], inside=[];
   const NS=Math.max(9,Math.round(14*d)), SS=Math.max(18,Math.round(32*d));
@@ -1200,6 +1208,113 @@ function buildScoop(group,mats){
   const last=innerR[innerR.length-1];
   const zc=last.reduce((s,v)=>s+v.z,0)/last.length;
   group.add(new THREE.Mesh(fan(last,new THREE.Vector3(0,cyF,zc),false,null),innerMat(mats)));
+}
+
+/* ---- WS-518: SCOOP 2, THE MIRRORED PAIR (the user 22 Dec: "Add 2 side inlets to the dart 40") ---------------------------
+   Today's scoop (scoop 1's shape rows: length, station, hold, taper, angularity, lip, duct), scaled by scoop2K and turned
+   round the cowl's axis to scoop2Az (degrees from the bottom: 90 = the flanks), riding the cowl's own line there the way
+   scoop 1 rides the keel (its centre two thirds of its height outside the skin). Drawn on the starboard side, the port
+   mouth its exact mirror (x negated, each ring reversed so the skin's winding stays outward). Like scoop 1 it is a
+   blister on the closed skin with a dark duct: nothing is cut. */
+function scoop2Q(){
+  const K=P.scoop2K==null?1:Math.max(0.05,+P.scoop2K), az=P.scoop2Az==null?90:+P.scoop2Az;
+  const r=Math.round(+P.scoop2Rev||0), zs=P.scoop2Z==null?null:clamp(+P.scoop2Z,0,1);
+  const dep=P.scoop2Depth==null?1/6:clamp(+P.scoop2Depth,0,0.9), Lk=P.scoop2L==null?1:clamp(+P.scoop2L,0.1,2);
+  return { K, th:(clamp(az,5,175)-90)*Math.PI/180, rev:r===1?false:r===2?true:!!P.scoopRev, zs, dep, Lk };
+}
+// THE PAIR'S STRETCH [z0, z1] along the cowl, its mouth at z1 (facing the propeller) or at z0 (turned: facing the
+// firewall end). Station absent: scoop 1's own stretch (the mouth at the end its facing picks), the length x scoop2L
+// from the mouth. Station set (scoop2Z, the user's "move them on the side"): THE MOUTH placed from the cowl's lid end
+// (0) to the firewall (1), whatever the length - so a scoop as long as the cowl still slides (and may hang over an end)
+function scoop2Span(Q,rev){
+  const zM0=P.cowlLen+P.lidLen*0.35, L=P.scoopLen*Q.Lk;
+  if(Q.zs==null){
+    const z1s=zM0-(P.scoopZ||0)*(zM0-P.scoopLen), z0s=z1s-P.scoopLen;
+    if(Q.Lk===1) return { z0:z0s, z1:z1s };
+    return rev ? { z0:z0s, z1:z0s+L } : { z0:z1s-L, z1:z1s };
+  }
+  const zm=zM0*(1-Q.zs);
+  return rev ? { z0:zm, z1:zm+L } : { z0:zm-L, z1:zm };
+}
+// the pair's mouth station as the fore / aft slider reads it (the panel's follow box while scoop2Z is absent)
+function scoop2Station(){
+  const Q=scoop2Q(), S=scoop2Span(Object.assign({},Q,{zs:null}),Q.rev), zM0=P.cowlLen+P.lidLen*0.35;
+  return +clamp(1-(Q.rev?S.z0:S.z1)/Math.max(1e-6,zM0),0,1).toFixed(3);
+}
+// the section's own point at th (no lobes, ramps or exit: the clean line the scoop rides) and its outward normal there
+function secBase(th,z){ const s=sectionAtZ(z), p=sectPt(th,s); return [p[0], s.cy+p[1]]; }
+function secNorm(th,z){
+  const e=1e-3, p=secBase(th-e,z), q=secBase(th+e,z), c=secBase(th,z), s=sectionAtZ(z);
+  let nx=q[1]-p[1], ny=-(q[0]-p[0]); const L=Math.hypot(nx,ny)||1; nx/=L; ny/=L;
+  if(nx*c[0]+ny*(c[1]-s.cy-s.yw)<0){ nx=-nx; ny=-ny; }
+  return [nx,ny];
+}
+// the pair's centre at station z for a scoop of local half-height b (e: the held share, for an unfollowed rake)
+function scoop2Centre(th,z,b,K,e,dep){
+  // (dep: the share of the scoop's full height 2b inside the skin - 1/6 puts its centre 2b/3 out, scoop 1's rule)
+  const d=dep==null?1/6:dep;
+  const B=secBase(th,z), N=secNorm(th,z), off=b*(1-2*d)+(P.scoopFollow>0?0:P.scoopH*K*P.scoopRake*e);
+  return { C:[B[0]+N[0]*off, B[1]+N[1]*off], N, T:[-N[1],N[0]] };
+}
+function buildScoopPair(group,mats){
+  if(!(+P.scoop2On>0)) return;
+  const Q=scoop2Q(), K=Q.K, th=Q.th;
+  const d=clamp(P.detail,0.35,2), ze=zEnd(), rings=[], inside=[], cen=[];
+  const NS=Math.max(9,Math.round(14*d)), SS=Math.max(18,Math.round(32*d));
+  const n=sqExp(P.scoopSq), rev=Q.rev, sg=rev?-1:1, SP=scoop2Span(Q,rev), z0=SP.z0, z1=SP.z1;
+  const hold=clamp(+P.scoopHold||0,0,1);
+  const tH=P.scoopTaperH==null?1:+P.scoopTaperH, tW=P.scoopTaperW==null?1:+P.scoopTaperW;
+  for(let i=0;i<NS;i++){
+    const t=i/(NS-1), e=hold>0?(t>=1-hold?1:smooth(t/(1-hold))):smooth(t);
+    const z=rev?lerp(z1,z0,t):lerp(z0,z1,t), zc=clamp(z,0,ze);
+    const a0=P.scoopW*K*lerp(0.5,1,e), b0=P.scoopH*K*lerp(0.30,1,e);
+    const a=tW===1?a0:a0*lerp(tW,1,t), b=tH===1?b0:b0*lerp(tH,1,t);
+    const F=scoop2Centre(th,zc,b,K,e,Q.dep); cen.push(F.C);
+    const ring=[],ins=[];
+    for(let j=0;j<SS;j++){
+      const [x,yy]=superPt(j/SS*TAU,a,b,n);
+      // (the scoop's own frame turned to th: x along the section, yy towards the axis)
+      let vx=F.C[0]+F.T[0]*x-F.N[0]*yy, vy=F.C[1]+F.T[1]*x-F.N[1]*yy;
+      const f=sectF(vx,vy,z), isIn=(f<1 && z>=0 && z<=ze);
+      if(isIn){
+        const s=sectionAtZ(z), dy=vy-s.cy-s.yw, nn=dy<0?s.nB:s.nT;
+        const k=Math.pow(Math.max(f,1e-6),-1/nn)*1.003;
+        vx*=k; vy=s.cy+s.yw+dy*k;
+      }
+      ins.push(isIn); ring.push(new THREE.Vector3(vx,vy,z));
+    }
+    if(rev){ ring.reverse(); ins.reverse(); }
+    rings.push(ring); inside.push(ins);
+  }
+  const Cm=cen[NS-1];
+  emitScoop(group,mats,rings,inside,SS,Cm[0],Cm[1],sg,K);
+  // the port mouth: the starboard one mirrored, every ring reversed (the winding stays outward)
+  const mir=r=>r.map(v=>new THREE.Vector3(-v.x,v.y,v.z)).reverse();
+  emitScoop(group,mats,rings.map(mir),inside.map(r=>r.slice().reverse()),SS,-Cm[0],Cm[1],sg,K);
+}
+// a scoop's skin, its mouth lip, the throat and the dark duct end (buildScoop1's own, its mouth centred on (cx, cy))
+function emitScoop(group,mats,rings,inside,SS,cx,cy,sg,K){
+  const d=clamp(P.detail,0.35,2);
+  const skip=(i,j)=>{const j2=(j+1)%SS; return inside[i][j]&&inside[i][j2]&&inside[i+1][j]&&inside[i+1][j2];};
+  group.add(new THREE.Mesh(loftRings(rings,skip),mats.skin));
+  const mouth=rings[rings.length-1];
+  const off=(dd,dz)=>mouth.map(v=>{
+    const dx=v.x-cx, dy=v.y-cy, r=Math.hypot(dx,dy)||1e-6, f=Math.max(0.06,(r-dd)/r);
+    return new THREE.Vector3(cx+dx*f, cy+dy*f, v.z+sg*dz);
+  });
+  const H=P.scoopH*K, th0=Math.max(0.002,P.scoopLipH);
+  const inset=Math.max(0,(1-clamp(P.scoopAp,0.05,0.99))*H-th0);
+  const dep=Math.max(0.002,P.scoopLipDepth);
+  const KL=Math.max(5,Math.round(6*d)), lipP=[{d:0,dz:0}];
+  for(let k=1;k<KL;k++){const a=k/(KL-1)*Math.PI; lipP.push({d:th0*0.5*(1-Math.cos(a)), dz:th0*0.55*Math.sin(a)});}
+  group.add(new THREE.Mesh(loftRings(lipP.map(s=>off(s.d,s.dz)),null),mats.skin));
+  const inP=[lipP[lipP.length-1]], KI=Math.max(3,Math.round(5*d));
+  for(let k=1;k<=KI;k++){const u=k/KI; inP.push({d:th0+inset*Math.pow(u,1.4), dz:-dep*u});}
+  inP.push({d:th0+inset, dz:-dep-Math.max(0.005,P.scoopDuct)});
+  const innerR=inP.map(s=>off(s.d,s.dz));
+  group.add(new THREE.Mesh(loftRings(innerR,null),innerMat(mats)));
+  const last=innerR[innerR.length-1], zc=last.reduce((s2,v)=>s2+v.z,0)/last.length;
+  group.add(new THREE.Mesh(fan(last,new THREE.Vector3(cx,cy,zc),false,null),innerMat(mats)));
 }
 
 /* ==================== FASTENERS, PARTING LINE, OIL DOOR ====================
@@ -2357,6 +2472,29 @@ function coolOpenings(aps,fw){
     };
     out.scoop=openAt(!!P.scoopRev); out.scoopAlt=openAt(!P.scoopRev);
   }
+  // WS-518: SCOOP 2, the mirrored pair - each mouth's open part outside the skin, sampled as scoop 1's is, x 2. Facing as
+  // scoop 1: added to its keys; facing the other way: its own (scoopOpp / scoopOppAlt, the core counts it the other way)
+  if(+P.scoop2On>0){
+    const Q=scoop2Q(), K=Q.K, Hk=P.scoopH*K, ze=zEnd();
+    const th0=Math.max(0.002,P.scoopLipH), inset=Math.max(0,(1-clamp(P.scoopAp,0.05,0.99))*Hk-th0);
+    const aI=Math.max(0,P.scoopW*K-th0-inset), bI=Math.max(0,Hk-th0-inset), nn=sqExp(P.scoopSq), A0=area(aI,bI,nn);
+    // (each facing's mouth where buildScoopPair draws it: the stretch's z0 turned, z1 not)
+    const pairAt=rev=>{
+      const SP=scoop2Span(Q,rev), zm=rev?SP.z0:SP.z1, inSkin=zm>=0&&zm<=ze, F=scoop2Centre(Q.th,clamp(zm,0,ze),Hk,K,1,Q.dep), G=48;
+      let tot=0, open=0;
+      for(let i=0;i<G;i++) for(let j=0;j<G;j++){
+        const u=(i+0.5)/G*2-1, v=(j+0.5)/G*2-1;
+        if(Math.pow(Math.abs(u),nn)+Math.pow(Math.abs(v),nn)>1) continue;
+        tot++;
+        const x=F.C[0]+F.T[0]*u*aI-F.N[0]*v*bI, y=F.C[1]+F.T[1]*u*aI-F.N[1]*v*bI;
+        if(!inSkin||sectF(x,y,zm)>=1) open++;
+      }
+      return 2*A0*(tot?open/tot:0);
+    };
+    if(Q.rev===!!P.scoopRev){ out.scoop+=pairAt(Q.rev); out.scoopAlt+=pairAt(!Q.rev); }
+    else { out.scoopOpp=pairAt(Q.rev); out.scoopOppAlt=pairAt(!Q.rev); }
+    out.scoopN=(P.scoopOn?1:0)+2;
+  }
   if(Math.round(P.aftMode)===1&&P.inletOn){
     const s0=sectionAtZ(0);
     const IW=clamp(P.inletW,0.12,0.85), IH=clamp(P.inletH,0.12,0.85), kc=Math.max(IW,IH);
@@ -2374,6 +2512,7 @@ function coolOpenings(aps,fw){
     out.cylInlet=2*area(ri,ri*cylVert(),cylN()); out.face+=out.cylInlet;
   }
   for(const k of ['face','scoop','scoopAlt','nacInlet','exit','gills','cylInlet']) out[k]=+out[k].toFixed(5);
+  for(const k of ['scoopOpp','scoopOppAlt']) if(out[k]!=null) out[k]=+out[k].toFixed(5);
   Object.assign(out, coolRing(fw));
   return out;
 }
@@ -2448,6 +2587,6 @@ function coolHeads(R, toCowl){
   return { out:+out.toFixed(5), all:+all.toFixed(5) };
 }
 
-const COWL_API = { cutCylJoin, cylNorm, cylShape, surfPointU, buildCylinders, buildCylFillet, cylMerge, coolOpenings, coolRing, coolHeads, gillsFit, buildGills, buildGrille, buildCap, buildLamps, buildBlinkers, exitAt, inExCut, TAU, P, MATERIALS, PRESETS, lerp, clamp, smooth, sqExp, superPt, angDiff, SEG, zEnd, lidRadius, spineY, bez, mkCurve, eSqAftTop, eSqAftBot, eDeckH, eKeelH, eWaist, prepareLid, seamInset, sectionAtZ, sectPt, lobeAt, surfPoint, sectF, pierceZ, equalise, prepareMesh, apertureList, fitAperture, apG, buildSurface, aftStart, fwGeom, fwLipProfile, sectNormal2, buildFirewallLip, lipProfile, buildLips, buildDetail, cowlNormalAt, loftRings, fan, buildScoop, buildAft, spinProfile, coneBaseZ, axisXY, bladePlaneZ, coneRadiusAtBlade, buildNose, naca, airfoilLoop, propGeometry, cowlFitEngine, cowlApplyEngine, cowlSizeToEngine };
+const COWL_API = { cutCylJoin, cylNorm, cylShape, surfPointU, buildCylinders, buildCylFillet, cylMerge, coolOpenings, coolRing, coolHeads, gillsFit, buildGills, buildGrille, buildCap, buildLamps, buildBlinkers, exitAt, inExCut, TAU, P, MATERIALS, PRESETS, lerp, clamp, smooth, sqExp, superPt, angDiff, SEG, zEnd, lidRadius, spineY, bez, mkCurve, eSqAftTop, eSqAftBot, eDeckH, eKeelH, eWaist, prepareLid, seamInset, sectionAtZ, sectPt, lobeAt, surfPoint, sectF, pierceZ, equalise, prepareMesh, apertureList, fitAperture, apG, buildSurface, aftStart, fwGeom, fwLipProfile, sectNormal2, buildFirewallLip, lipProfile, buildLips, buildDetail, cowlNormalAt, loftRings, fan, buildScoop, buildScoop1, buildScoopPair, scoop2Q, scoop2Span, scoop2Station, buildAft, spinProfile, coneBaseZ, axisXY, bladePlaneZ, coneRadiusAtBlade, buildNose, naca, airfoilLoop, propGeometry, cowlFitEngine, cowlApplyEngine, cowlSizeToEngine };
 if (typeof module !== 'undefined') module.exports = COWL_API;
 if (typeof window !== 'undefined') window.COWL_GEN = COWL_API;

@@ -322862,54 +322862,28 @@ The user, 10 Dec: "Let's go to 10 ... Chop off a couple of test or stickers slot
 - GATE DMGPAGEW 7: a sample opened on every record as the wreck comes to lie; none may be open over the last seconds. window.FLYDIY_REST_LOOSEASK = true puts the old fault back for its selftest; not a setting. The Cub's crash loses no part from the groups, so at first the row was blind (the old fault stayed green). It now takes one real gear leg off model.stretchRigs as the wreck comes to lie, as wreckHide does: with the fix 0 of 127 samples open and 1318 of 1319 frames at rest; with the old fault that leg's stays open and 0 of 1319 are. wreckHide itself isn't called (it is not on window): a change in it is not seen.
 - NOT tried: other aeroplanes, a wreck in water, the phone.
 
-## CREW-LOG: the flight log says whether the pilot and the passengers were drawn (21 Dec 2026, Perf Lead; GATE FLIGHTREC)
-The user, 02:40: "We'll have to seriously address the pilot missing in most of my flights. The log should be able to tell if the pilot
-is rendered, and the passengers." Before this the log only had the census' 'aircraft / characters / body and clothes' rows, and only when
-the camera happened to look at them: nothing said whose body, or why one was missing.
-- `src/viewer/crew_log.js` (in the build right after flight_recorder.js) writes a 'crew' event at the flight's start, on every camera
-  mode change, when a body is built, goes, shows or hides (looked at once a second), every 10 s and at the flight's end. Per body (the
-  live people of model.people, a load's passengers seated after a stop - app.js FST.pax - and the bake's crew buckets, mats[k].char):
-  seat, role, kind, character key, built, in the scene, visible up the parent chain (and the first hidden ancestor's name), on the main
-  camera's layer, LOD level, material ok, drawn by the main pass (three's own test redone for the MAIN camera after the last frame:
-  shown up the chain, on its layer, a material that draws, frustumCulled off or the bounding sphere in the frustum; the shadow and mirror
-  passes do not count; NO onBeforeRender on a crew mesh - the first version hung one and GATE FRAMECOST's cessna stand/taxi
-  cb.onBeforeRender rose 4 -> 11 on a0-cand4-1), the hips' distance from the seat point, the camera's distance, on screen; and the counters since the
-  flight's start (frames, drawn, on screen, drawn while on screen - the pilot's 'on screen' leaves out the cockpit view). Expected: the
-  spec's seats / occupied / pilots / pax and the card's pilOn / cabOcc / paxOcc1-6. ?reccrew=0 turns it off. app.js: CREWL, ticked from
-  the recorder's frame hook (FR_HOOKS.frame); a new flown model is a new flight.
-- `tools/crew_read.js` reads them: "pilot drawn N % of flight frames, passengers ...", then per flight and per body the share drawn, the
-  share while on screen and, when not drawn, why (not built, not in the scene, hidden by X, off the layer, its material, adrift).
-  analyze_log.js prints it in the session lines, perf/log_read.js as section 8.
-- GATE FLIGHTREC (CREW-LOG rows): a real three scene, a live pilot and a baked passenger drawn by the main and a mirror camera: clean =
-  100 % both; THE PLANTED FAULT, the pilot's seat hidden, reads 0 % "NOW hidden (flCrew1)"; the main camera looking away while the
-  mirror sees the crew reads 0 %; no crew mesh wears a callback of the log's; the wiring.
-
-## GRASS-LOG: THE FLIGHT LOG'S 'grass' LINE CARRIES ITS NUMBERS AGAIN (2026-12-20, World ground; branch claude/grass-log-1)
-GRASS-GAPS (03ca09029, 15 Dec) writes one 'grass' event a second while the eye moves: how many of the field's cells are not planted or
-not drawn yet, how near the nearest gap is, the eye's speed and height. It went out EMPTY: the recorder's door is
-FLIGHT_REC.event(kind, ms, detail), and cover_ring.js handed it four values, the numbers in a fourth place nobody reads. So a log saved
-between that landing and this one has the 'grass' lines, each with null where the numbers belong: read nothing about missing grass from
-it, neither "none missing" nor "some". Every other caller of the door was read: none has the slip.
-GATE COVER did not see it because its stand-in recorder had the same fourth place; the stand-in has the real door's order now, and the
-row is red on the old source. Nothing drawn or planted changes; no setting changes.
-
-## PILOT-SNAP: the pilot flies even when his body landed after the load's sync (21 Dec 2026, REDS, for A0; the user: "the pilot missing in most of my flights")
-
-- THE CAUSE, found in the code and reproduced headless (not yet seen on a page): garage.js's load runs BUILD_SYNC at once, and the snapshot freezes the flown aeroplane while the racer's body (ch20) may still be loading. An undressed occupant is neither live (markLive wants its character) nor baked (nothing posed to bake), so the snapshot has no pilot. The body lands, charRebuild dresses the SHED's crew, the garage shows the pilot - and every roll-out of the same build skipped the snapshot (TANK-LOOP, 51d841ef9, 2 Dec: same build key, no sync) and flew the frozen payload, without its pilot, until an edit changed the key. It fits "most flights" (load, roll out, no edit), "missing from the flight's start", a card that never fails in node (the body is ready at once there) and the dates (the skip 2 Dec, the first reports 4-12 Dec).
-- THE FIX: the crew layer stamps who is drawn in which body (CAGE_CREW.bodies: 'edCrew1:ch20', '-' while undressed), and the roll-out's snapshot key (app.js snapKey) carries it. A body that lands changes the key, so the next roll-out takes the snapshot again with the pilot; a crew that did not change keeps the same key, and TANK-LOOP's skip holds.
-- GATE CREWSEATS 8a-8c: the racer held on the wire for one build (8a: stamped undressed, the snapshot flies the co-pilot only - the fault's state), landed (8b: the stamp changes, the snapshot flies the pilot), the same build again (8c: the same stamp). 7h: the key reads the stamp. Four planted readings each turn their row red; without the fix 8a-8c and 7h are red. tools/_load_build.js hands the probe its rebuild (W.__rebuild, only with FLYDIY_JOIN_PROBE).
-- PILOT-SNAP 2 (A0's yes, 21 Dec): a roll-out WHILE the body is still loading (CAGE_CREW_PENDING) waits for it before the snapshot, 3 s at most (CREW_SEAT_CAP_MS), the loading line saying "seating the pilot..."; at the cap it goes as it is (that flight without the body, the next roll-out's key takes it). crewSeatWait returns null when nothing is pending, so the step runs as before. It waits only for a seat still UNDRESSED (crewUndressed: the stamp's ":-") with a character on the wire: CAGE_CREW_PENDING alone stayed true through a roll-out for other bodies (the page proof 21 Dec: 3.4 s waited with the pilot dressed). THE PAGE PROOF (21 Dec, page_rig, the user's Skymaster save restored as the working build, fresh page, roll out with no edit): base fcc24a5eb flew NO people 5 runs of 5 (the garage's snapshot had none from the load and never got them); the fix flew the pilot 5 of 5; the garage usable at the same time (51 s both: the hold sits inside the boot's own wait for the crew). The default Cub kept its pilot on the base (4 runs): on a rig it is the boot's synchronous default, no loadSpec, so its snapshot comes after the crew landed. GATE CREWSEATS 8d: the C172 build restored through the load chain, app.js's OWN snapKey moves when the body lands and holds after; the base's snapKey turns it red (a selftest doctor). Also found: on a slow line the boot gives up on the crew (WS-409). GATE CREWSEATS 7i (the step waits, then snapshots) and 9a-9c (app.js's own crewSeatWait on clocks: a body landing in 0.4 s is waited for, one that never lands goes at 3 s, nothing pending is no wait); three planted waits each red.
-
-## CAR-SHAPE: a parked car is hit where it is drawn, not 1.6 m beside it (22 Dec 2026, * World, WS-286; the user: a tail broke short of af_car1 at HOME)
-
-- THE CAUSE: a vehicle's contact shape was rasterised in 0.5 m cells, so its box stood up to a cell's diagonal outside the model: the user's af_car1 at HOME was hit 1.06 m to its side (its shape 1.50 m wide), and a tail broke 0.46 m short of the drawn car.
-- THE FIX: OBSTACLES.propCell (src/core/29_obstacles.js): a vehicle (by the model's name in hitAdd) is cut in 7 cm cells; the overhang is a cell's diagonal at most (0.099 m). One rule for the cars by the houses and in the lots, the editor's props, the traffic and the cars parked along the streets (scenery_life.js: their box at a car's cell, one shape a size). The rasteriser's 64-sample cap is 512 under 0.5 m (no hole in a lorry's side); the physics worker gets the page's own shape as before; 0.5 and 1 m shapes are the same to the bit. The callers' lines (hashed by the premises cook) are unchanged.
-- COST: ~3.1 MB and ~0.4 s at HOME, at load only. Convex slices were measured and left (0.34 m off at the median, twice the query).
-- GATE OBSTACLE 3b: a car's shape within 0.1 m of its model, the four sloping arms by name, the streets' parked cars. The wall row ('against the wall under a third of throttle...') is red on master too, word for word: not this change's.
-- GATE SIMWORKER-EDGES: red on master and on this branch with DIFFERENT rows: the test's own taxi drives into a car (on master into af_car2 at step 1688; here, with the cars where they are drawn, it rolls further and capsizes at step 3696). REDS' EDGES-HAND (beaa4832c, in the second cut) gives the test a hand on the taxi; with it on top of this branch the gate PASSES (box, 22 Dec, 2021 s). This branch does not carry it.
-
-## WS-450: A FIRST VISIT STANDS THE CUB, NOT THE NEW-PLANE CHOOSER (21 Dec 2026, * Planes · fleet fixes; on master 28eb53644)
-
-- The user, 21 Dec, a laptop's first visit: "In a first visit, I'd want the cub latest version to be loaded, not the new plane menu." The garage already stood the plane list's Cub (row 1) on a fresh profile (BETA-TRIAGE, 3 Dec), but the first-launch chooser (new_plane.js, which holds the render loop) opened over it 400 ms after the boot.
-- Now garage.js sets window.GARAGE_FIRST_CUB_P at once on a fresh profile (true: the Cub is coming; false: no list, no row 1, a build saved meanwhile) and design_flow.js's first-launch door opens the chooser only on false. New Aeroplane stays one click away; the story starter, a career and NEWPLANE-LATE still keep it shut as before. ?newplane=1 asks for the Cub as ?firstcub=1 does. A plane list silent for 8 s (a stalled fetch) counts as no Cub: the chooser opens, and a late list stands no Cub under it (Assist).
-- GATE NEWPLANE 5 (new): both blocks lifted from the source and run on stubs. A first visit and a rig with ?newplane=1: the Cub, the chooser closed; no row 1 in the list, or a list that never answers: the chooser opens. On master 28eb53644 the first two are red (the Cub and the chooser both; the rig neither Cub nor closed chooser).
+## NEW-CARDS-4: THE USER'S BLUE PLANE, THE BEE AND BARON JOIN THE ROSTER (* Livery, 22 Dec 2026; the user 20-22 Dec)
+- ROWS: 123 Blue Plane (DART20, a twin-boom pusher, Rotax 916), 125 The Bee (D-BEPE, Rotax 915, 6.5 m span) and 126 Baron (W670NR, a light twin, two Rotax 915s on wing mounts), list "original", all three official. The cards are the user's json byte for byte (the Baron less its flight log and blueprint block, which stay private). Row 124 (the DC-3 v3) left this cut: the user's newest DC-3 goes to row 12 in A0's fork ("keep the NC number").
+- THE BARON, AS DRAWN (the user 22 Dec: "Baron as drawn, keep its true certificate"): steel wing, centre section removed. Its CERTIFICATE IS UNDER REVIEW (WS-505): the bench check (genLoadStatic, damage layer on) says BROKE UP at 2.2 g, the left engine mount's tube (CGE-WF) first, but Deform's force probe shows fitting #310 carries only 1.7 kN there (limit 49.5 kN): it looks like a false break in the bench check itself (the capped re-solve / a zero-travel fitting strain); Deform owns the fix (probe deform-capped310-a). The fiche page reads "HELD - over yield, broke at 5.96 g" (the stepped rig, 66c genFicheLoad, no member limits). The card ships as drawn either way. The determinate wing mount (WS-404: the wing first, at 2.6 g) is NOT on this cut - held for the strutted-wing case (the Lazair) and GATE WINGMOUNT.
+- REGISTRATION: the Baron's is the one painted on the user's card (W670NR); its name "Baron" is the lane's default until the user names it.
+- PICTURES: thumbs + heroes (list_123/125/126), fiches + physics (list_126 baked on this tree, A0's GPU slot 22 Dec 08:21: take-off 382 m). Card gates: the cloud roster-cards table (the cards vs the same tree without them).
+## NEW-CARDS-5 (WS-517, 22 Dec): THE USER'S DART 40 JOINS AS ROW 124; ROWS 123 + 124 ARE "DART 20" AND "DART 40"
+- The user (22 Dec 14:10, the second time they asked): "I don't see the red dart 40, only the blue dart 20." Their Blue
+  Plane 4 card (20 Dec) was HELD on 21 Dec on its cooling (the bench then: 0.66 x the air at 38 C, IO-550) and the
+  question never reached them; it sat on claude/newcards3-bp4-local (064cffbd9, now pushed). A0 for the user (22 Dec,
+  "default to all your questions"): AS DRAWN, the user's design untouched; the real fix is the cooling revamp
+  (* Engines · heat, WS-520) and the scoop list (WS-518).
+- The user (22 Dec 14:20): "Blue Plane should be called dart 20 and blue plane 4 dart 40". A name change only: each
+  card's "name" fields, the plane list, GATE PLANELISTS' table keys. File paths and registrations (DART20, DART40)
+  stay; each card is otherwise the user's json byte for byte.
+- Row 124 "Dart 40" (list "original", reg DART40, builds/player/blue_plane_4_2026-12-20.json): the official order
+  123, 124, 125, 126 (only add).
+- ITS COOLING, today's code: cool.climb FAIL 0.66 x the air needed (limit: the outlet, its pusher face round the
+  spinner), cool.taxi WARN 0.69. cool.climb is a SAFE-tier row: the bench reads "FLIES, BUT THE DESIGN FAILS", the
+  airworthiness certificate is WITHHELD and the commercial one fails. It flies. The Dart 20: cool.climb WARN 1.04
+  (certified, with a note).
+- GATE LIVERYSTICKERS: the Dart 40 wears one sticker of its own (vn1), in the table beside the Dart 20 and the Baron
+  (a card-only red, fixed there, nothing re-pinned).
+- PICTURES: thumbs + heroes + fiches + physics for list_123 (its new name) and list_124, on this tree built (A0's GPU
+  slot 22 Dec 14:53): Dart 40 HELD - over yield, breaks at 6.36 g; Dart 20 5.94 g. The built files are newcards-4's
+  byte for byte (b673845fad95: the plane list and the cards are not build inputs).

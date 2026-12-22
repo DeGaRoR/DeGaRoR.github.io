@@ -147,6 +147,7 @@ function benchLoadVariant(CORE, spec, id, cfg) {
   const st = run.rig.state;
   return { id, row: L.row, label: L.label, verdict: st.verdict, limitPct: st.limitPct,
            ultPct: st.ultPct, ultYield: st.ultYield, worstCls: st.worstCls,
+           breakAt: st.breakAt != null ? st.breakAt : null,   // WING-WORDS: the lever line says the g it broke at
            mass: run.sim.totalM };
 }
 

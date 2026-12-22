@@ -250,6 +250,37 @@ function benchTankRows() {
   return out;
 }
 
+// WING-WORDS (the user, 21 Dec): the load test in shares of what is REQUIRED, 100 % = passes. STIFFNESS is the bend: the
+// cap (LOAD_TIP_CAP, 15 % of the half-wing at the ultimate load) over the tip's bend there - 26.9 % bent reads "56 % of
+// the stiffness it needs: it must be 1.8 times stiffer". STRENGTH is the break: the g it held over the ultimate it must
+// hold (5.7 g) - "It broke at 4.2 g, 74 % of the 5.7 g it must hold: the left engine mount let go first". Whole %, the
+// "times" to one decimal, "about" where the share is read off a coarse step (a dynamic lever run's breakAt)
+function benchLoadWords(st) {
+  const U = (st && st.ult) || 5.7, cap = (st && st.tipCap) || LOAD_TIP_CAP;
+  const pct = v => Math.round(v), x1 = v => (Math.round(v * 10) / 10).toFixed(1);
+  const out = { stiffPct: null, stiffness: '', stiffLine: '', strengthPct: null, strength: '', holdsLine: '' };
+  if (st && st.ultPct != null && isFinite(st.ultPct) && st.ultPct > 0) {
+    const s = 100 * cap / st.ultPct;
+    out.stiffPct = pct(s);
+    out.stiffLine = 'Stiffness: ' + out.stiffPct + ' % of what it needs (the tip bends ' + benchNum(st.ultPct, 1)
+      + ' % of the half-wing at ' + benchNum(U, 1) + ' g; ' + cap + ' % at most)';
+    out.stiffness = 'The wing reaches ' + out.stiffPct + ' % of the stiffness it needs: it must be ' + x1(st.ultPct / cap)
+      + ' times stiffer';
+  }
+  if (st && st.verdict === 'BROKE UP' && st.breakAt != null && isFinite(st.breakAt)) {
+    out.strengthPct = pct(100 * st.breakAt / U);
+    const F = st.breakFirst || {};
+    out.strength = 'It broke at ' + benchNum(st.breakAt, 1) + ' g, ' + out.strengthPct + ' % of the ' + benchNum(U, 1)
+      + ' g it must hold: ' + (F.how === 'collapse' ? 'the whole wing gave way, bent past ' + cap + ' % of the half-wing'
+        : (F.part || ('a ' + (F.cls || 'structure') + ' member')) + ' let go first');
+  } else if (st && st.verdict === 'BROKE UP') {
+    out.strength = 'A part let go before the ' + benchNum(U, 1) + ' g it must hold';
+  } else if (st && st.verdict !== 'SIM DIVERGED') {
+    out.holdsLine = 'Strength: holds the ' + benchNum(U, 1) + ' g it must';
+  }
+  return out;
+}
+
 // G3780: THE WING LOADING'S VERDICT, one function for the rig's last state - the quick run's (the bench's thread,
 // unpaced) and the watched rig's (kept as a DEV tool)
 function benchLoadVerdict(st) {
@@ -260,24 +291,19 @@ function benchLoadVerdict(st) {
   const bent = st.ultPct != null && isFinite(st.ultPct) && st.ultPct > LOAD_TIP_CAP;
   const overYield = st.ultYield != null && isFinite(st.ultYield) && st.ultYield >= 100;
   const ok = !broke && !bent;
+  // WING-WORDS (the user, 21 Dec: "the worst member 449 % of the yield [estimate] does not mean anything to me" / "It reaches
+  // 80 % of required rigidity. Changing for composite gives 110 %, passing"): the two numbers that DECIDE, each as a share
+  // of what is required, 100 % passing (benchLoadWords). The per-class yield estimate decides nothing and is off the plaque
+  const W = benchLoadWords(st);
   const why = diverged ? 'the simulation diverged before the ultimate load (a numerical fault, not a member)'
-            : broke ? 'a member let go before the ultimate load'
-            : bent ? 'the tip bent ' + benchNum(st.ultPct, 1) + ' % of the semispan at ultimate — past the '
-                     + LOAD_TIP_CAP + ' % a wing can bend and still be called held' : '';
+            : [broke ? W.strength : '', bent ? W.stiffness : ''].filter(Boolean).join('; ');
   return {
     done: true,
-    verdict: broke ? st.verdict : bent ? 'NOT HELD — bent ' + benchNum(st.ultPct, 1) + ' %' : 'HELD',
+    verdict: broke ? st.verdict : bent ? 'NOT STIFF ENOUGH — ' + W.stiffPct + ' %' : 'HELD',
     ok,
-    note: 'limit ' + benchNum(st.limitPct, 2) + ' % of semispan · ultimate '
-      + benchNum(st.ultPct, 2) + ' %'
-      + (st.ultYield == null ? ''
-         : ' · worst member ' + benchNum(st.ultYield, 0) + ' % of the yield proxy'
-           + (st.worstCls ? ' (' + st.worstCls + ')' : '')),
+    note: diverged ? '' : [W.stiffLine, broke ? '' : W.holdsLine].filter(Boolean).join(' · '),
     why,
-    // the proxy, reported and named for what it is
-    warn: overYield ? 'worst member at ' + benchNum(st.ultYield, 0) + ' % of the yield proxy'
-            + (st.worstCls ? ' (' + st.worstCls + ')' : '')
-            + ' — reported, not failed: one area per member class, the lift strut sized as a wing member' : '',
+    warn: '',
     fix: ok ? '' : 'the levers below are measured on this wing: fixation (lift struts), '
        + 'construction (an aluminium or carbon wing), span.',
     // the advisor runs after a fail OR a warning
@@ -355,7 +381,8 @@ function benchLines(api, r) {
     : L.ok === false ? { verdict: 'not measured', ok: false, note: L.why || 'no wing to load' }
     : benchLoadVerdict(L);
   if (hasL) lines.push({ id: 'load', name: 'Wing and structure', verdict: lv.verdict, ok: !!lv.ok, note: lv.note || '', why: lv.why || '', fix: lv.fix || '', warn: lv.warn || '' });
-  if (L && !L.error) r.load = { limitPct: L.limitPct, ultPct: L.ultPct, ultYield: L.ultYield, worstCls: L.worstCls, ms: L.ms, static: true };
+  if (L && !L.error) r.load = { limitPct: L.limitPct, ultPct: L.ultPct, ultYield: L.ultYield, worstCls: L.worstCls, ms: L.ms, static: true,
+                               breakAt: L.breakAt != null ? L.breakAt : null, part: L.breakFirst && L.breakFirst.part || null };
   // THE HOT DAY
   let D = null;
   try { D = typeof api.densAlt === 'function' ? api.densAlt() : null; } catch (e) { D = null; }
@@ -682,9 +709,16 @@ const benchDestroyLine = D => {
 };
 const benchLeverLine = v => {
   if (!v) return '';
-  const tip = (v.ultPct != null && isFinite(v.ultPct)) ? 'tip ' + benchNum(v.ultPct, 1) + ' %' : (v.verdict || '—');
-  const y = (v.ultYield != null && isFinite(v.ultYield)) ? ' · ' + benchNum(v.ultYield, 0) + ' % of yield' : '';
-  return v.label + ' (' + v.row + '): ' + (v.verdict === 'BROKE UP' || v.verdict === 'SIM DIVERGED' ? v.verdict : tip + y);   // G1800
+  // WING-WORDS: the lever's result as a share of what is required - "lift struts (fixation): 40 % of the stiffness it
+  // needs" ... "carbon (construction): 110 %, passes"; a break as the g it held, "about" (the rig's ramp steps it)
+  if (v.verdict === 'SIM DIVERGED') return v.label + ' (' + v.row + '): ' + v.verdict;   // G1800
+  const U = v.ult || 5.7;
+  if (v.verdict === 'BROKE UP') return v.label + ' (' + v.row + '): '
+    + (v.breakAt != null && isFinite(v.breakAt) ? 'broke at about ' + benchNum(v.breakAt, 1) + ' g, about '
+       + Math.round(100 * v.breakAt / U) + ' % of the ' + benchNum(U, 1) + ' g it must hold' : 'a part let go before ' + benchNum(U, 1) + ' g');
+  if (!(v.ultPct != null && isFinite(v.ultPct) && v.ultPct > 0)) return v.label + ' (' + v.row + '): ' + (v.verdict || '—');
+  const s = Math.round(100 * LOAD_TIP_CAP / v.ultPct);
+  return v.label + ' (' + v.row + '): ' + s + ' % of the stiffness it needs' + (s >= 100 ? ', passes' : '');
 };
 // the trim the hand flies is clicks of TRIM_STEP (input.js, 0.02 of full
 // elevator per click); the advisor speaks in the same units
@@ -2308,6 +2342,6 @@ function benchInit(api) {
 if (typeof module !== 'undefined' && module.exports)
   module.exports = { BENCH_TESTS, BENCH_RETIRED, benchLines, benchDaltVerdict, benchHydroLine, benchLoadVerdict, benchHydroVerdict, BENCH_COSMETIC, BENCH_LOOK, BENCH_STATE_ROWS, BENCH_FP_SCHEME, BENCH_FP_F2,
                      benchMajor, benchFingerprintF2, benchF2Set, benchVersionTag,
-                     benchStripCosmetic, benchCanon, benchSame, benchHash, LOAD_TIP_CAP, benchLeverLine, benchDestroyLine,
+                     benchStripCosmetic, benchCanon, benchSame, benchHash, LOAD_TIP_CAP, benchLeverLine, benchLoadWords, benchDestroyLine,
                      benchFingerprint, benchFlightStep, benchTrimWords, benchNum, benchDesignHtml, benchKeyHtml, benchCommLine, benchCircuit,
                      benchReportModel, benchReportHtml, benchReportRemedy, benchReportPart, BENCH_REPORT_FOOT };

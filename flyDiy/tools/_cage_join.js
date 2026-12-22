@@ -826,7 +826,13 @@ function cageJoinSpec(P, M, T) {
     if (co && typeof co === 'object')
       spec.cooling = Object.assign({ face: +co.face || 0, scoop: +co.scoop || 0, scoopAlt: +co.scoopAlt || 0, scoopRev: co.scoopRev ? 1 : 0,
                        nacInlet: +co.nacInlet || 0, exit: +co.exit || 0, gills: +co.gills || 0,
-                       units: Array.isArray(co.units) ? co.units.map(u => ({ aft: u.aft ? 1 : 0, k: +u.k || 1, turned: u.scoopTurned ? 1 : 0 })) : null }, heads);
+                       units: Array.isArray(co.units) ? co.units.map(u => ({ aft: u.aft ? 1 : 0, k: +u.k || 1, turned: u.scoopTurned ? 1 : 0 })) : null }, heads,
+                       // WS-518: the scoop list's other-way mouths and the mouth count, written only when there are some
+                       // (every card before it keeps its bytes)
+                       co.scoopOpp > 0 || co.scoopOppAlt > 0 ? { scoopOpp: +co.scoopOpp || 0, scoopOppAlt: +co.scoopOppAlt || 0 } : {},
+                       co.scoopN > 1 ? { scoopN: co.scoopN } : {});
+    else if (hd && typeof hd === 'object' && (P.cowlOn != null && !+P.cowlOn))
+      spec.cooling = Object.assign({ face: 0, scoop: 0, scoopAlt: 0, scoopRev: 0, nacInlet: 0, exit: 0, gills: 0, units: null }, heads);
     // HEAT-NET H1b (WS-520 1/1b): the ring (the cowl outside its firewall) and the band (aft perimeter x the gap), for the
     // whole cowl and per unit - written only while GEN_RULES.heatNet is on, so a card's spec is byte for byte today's
     // with it off (JOINPARITY re-captures when the flag lands)
@@ -835,8 +841,6 @@ function cageJoinSpec(P, M, T) {
       if (Array.isArray(spec.cooling.units) && Array.isArray(co.units))
         spec.cooling.units.forEach((u, i) => { const c = co.units[i] || {}; u.ring = +c.ring || 0; u.band = +c.band || 0; });
     }
-    else if (hd && typeof hd === 'object' && (P.cowlOn != null && !+P.cowlOn))
-      spec.cooling = Object.assign({ face: 0, scoop: 0, scoopAlt: 0, scoopRev: 0, nacInlet: 0, exit: 0, gills: 0, units: null }, heads);
   }
   // G52: the wing's fore-aft station, from the wing layer's own anchor
   if (typeof M.wingXLE === 'number' && isFinite(M.wingXLE)) {
