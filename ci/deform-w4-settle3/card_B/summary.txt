@@ -1,0 +1,46 @@
+card_B on 7c2b86a4d: PASS 17 / FAIL 3 / NO VERDICT 0 of 20 gates
+
+Card: claude/deform-settle-wip 7c2b86a4d3f932389b0f149d9f54dd1378c17116 (replaces e633fb277 per WORKER-4's message), node only, half B.
+Verdicts (from each gate's own GATE line in run.log; sharded gates print one GATE line per shard):
+GATE PILOT: PASS
+GATE PILOT: PASS
+GATE PILOT: PASS
+GATE SKIN: PASS
+GATE TREEHIT: PASS
+GATE DMGWIND: PASS
+GATE DMGCLUSTERS: FAIL
+GATE DMGSKIN: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGSETTLE: FAIL
+GATE DMGDRIVE: PASS
+GATE DMGNOSEOVER: PASS
+GATE DMGPAGEW: PASS
+GATE DMGWRECK: PASS
+GATE DMGLOOK: FAIL
+GATE DMGHULL: PASS
+GATE DMGPLOUGH: PASS
+GATE DMGFLOATTO: PASS
+GATE DMGCOMPOSITE: PASS
+GATE DMGSCUFF: PASS
+GATE TAILSKIN: PASS
+GATE DMGPOD: PASS
+
+FAIL rows, word for word:
+
+DMGCLUSTERS:
+[metal Cessna]
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+[Cessna floats]
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+[twin floatplane]
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.897 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+  93/96 checks
+
+DMGSETTLE:
+  FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+51 checks, 1 failed
+
+DMGLOOK:
+FAIL metal trunk-2.5 (7 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.51 ms over 9 events (measure 0.4 ms once); stations {"whole":10,"unparted":4,"station":13}

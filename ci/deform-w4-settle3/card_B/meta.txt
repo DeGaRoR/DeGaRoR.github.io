@@ -1,0 +1,13 @@
+job: deform-w4-settle3, card side, half B (WORKER-4 helper 12)
+card SHA requested: 7c2b86a4d3f932389b0f149d9f54dd1378c17116 (WORKER-4 changed the card from e633fb2778755d27fe88740e2b0a54731beb2e8a to this SHA in a follow-up message before the run)
+git rev-parse HEAD (worktree, detached): 7c2b86a4d3f932389b0f149d9f54dd1378c17116
+build: cd flyDiy && node tools/build.js -> exit 0 (build c00e882790b8); nothing committed from the checkout
+command (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGWIND,DMGCLUSTERS,DMGSKIN,DMGUPLOAD,DMGSETTLE,DMGDRIVE,DMGNOSEOVER,DMGPAGEW,DMGWRECK,DMGLOOK,DMGHULL,DMGPLOUGH,DMGFLOATTO,DMGCOMPOSITE,DMGSCUFF,DMGPOD,TREEHIT,SKIN,TAILSKIN,PILOT > run.log 2>&1
+  (output redirected to run.log with > rather than piped through tee; it's the same full output)
+run_gates exit code: 1 (last line: "BATTERY: FAIL — never deliver red.")
+UTC start (build): 2026-12-22T16:47:16Z
+UTC start (gates): 2026-12-22T16:47:23Z
+UTC end: 2026-12-22T18:16:26Z
+run started as a tool background command (2 h cap); it finished in ~89 min, before the cap, so no relaunch was needed and there is no run_cut1.log
+nproc: 4
+node -v: v22.24.0
