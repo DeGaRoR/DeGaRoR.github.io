@@ -49,3 +49,18 @@ $ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STOL,DMGDRIV
 [run_gates] 1/7 jobs done · running DMGDRIVE 243 s
 [run_gates] 1/7 jobs done · running DMGDRIVE 273 s
 [run_gates] 1/7 jobs done · running DMGDRIVE 303 s
+[run_gates] 1/7 jobs done · running DMGDRIVE 333 s
+[run_gates] 1/7 jobs done · running DMGDRIVE 363 s
+[run_gates] 1/7 jobs done · running DMGDRIVE 393 s
+[run_gates] 1/7 jobs done · running DMGDRIVE 423 s
+[run_gates] 1/7 jobs done · running DMGDRIVE 453 s
+[run_gates] 1/7 jobs done · running DMGDRIVE 483 s
+[run_gates] 1/7 jobs done · running DMGDRIVE 513 s
+[run_gates] 1/7 jobs done · running DMGDRIVE 543 s
+[run_gates] 1/7 jobs done · running DMGDRIVE 573 s
+[run_gates] 1/7 jobs done · running DMGDRIVE 603 s
+[run_gates] 2/7 jobs done · running STOL 11 s, TAXICLEAR/0 11 s
+[run_gates] 2/7 jobs done · running STOL 41 s, TAXICLEAR/0 41 s
+[run_gates] 2/7 jobs done · running STOL 71 s, TAXICLEAR/0 71 s
+[run_gates] 2/7 jobs done · running STOL 101 s, TAXICLEAR/0 101 s
+[run_gates] 2/7 jobs done · running STOL 131 s, TAXICLEAR/0 131 s
