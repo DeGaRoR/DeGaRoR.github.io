@@ -2444,3 +2444,10 @@ wall             426.3 s  (jobs 2)
 
 BATTERY: PASS
 ## LINE EXIT CODE 0 at 2026-12-22T20:34:50Z
+=================== line-09.log
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AIDS,FLIGHTQ,WHEELSIZE,PILOTCANFLY,HOTHIGH,PREMISES,SKIS,BENCH,SOFTGROUND,TAILSKIN,WATERDAMP,STAGES,FENCES,DMGTYRE
+# UTC start 2026-12-22T20:34:53Z
+[run_gates] 0/14 jobs done · running DMGTYRE 30 s
+[run_gates] 0/14 jobs done · running DMGTYRE 60 s
+[run_gates] 0/14 jobs done · running DMGTYRE 90 s
+[run_gates] 0/14 jobs done · running DMGTYRE 120 s

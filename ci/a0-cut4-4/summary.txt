@@ -84,7 +84,20 @@ POSEBACK PASS  [GATE POSEBACK: PASS]
 DASH PASS  [GATE DASH: PASS]
 BENCHTIME SKIPPED-TIMING (withheld by the runner from this line: a timing gate)
 ## line 9: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AIDS,FLIGHTQ,WHEELSIZE,PILOTCANFLY,HOTHIGH,PREMISES,SKIS,BENCH,SOFTGROUND,TAILSKIN,WATERDAMP,STAGES,FENCES,DMGTYRE
-   (not run yet)
+AIDS (running / not printed yet)
+FLIGHTQ (running / not printed yet)
+WHEELSIZE (running / not printed yet)
+PILOTCANFLY (running / not printed yet)
+HOTHIGH (running / not printed yet)
+PREMISES (running / not printed yet)
+SKIS (running / not printed yet)
+BENCH (running / not printed yet)
+SOFTGROUND (running / not printed yet)
+TAILSKIN (running / not printed yet)
+WATERDAMP (running / not printed yet)
+STAGES (running / not printed yet)
+FENCES (running / not printed yet)
+DMGTYRE (running / not printed yet)
 ## line 10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN
    (not run yet)
 ## line 11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,GARAGERES,LINKFLEX,JOINPARITY,COVERBOOT
