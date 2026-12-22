@@ -1424,7 +1424,7 @@ function make(THREE, scene, world, rec0, opts) {
   const keepSrcOf = () => 'const KB = { O: null, bbO: null, rw: null, pp: null, bb: new WeakMap() };\nconst bbOf = ' + String(bbOf) + ';\nconst bbFar = ' + String(bbFar) + ';\nconst keepBoxes = ' + String(keepBoxes) + ';\nconst stripKeep = ' + String(stripKeep) + ';\nreturn stripKeep;';
   // (WS-369) THE BORDER LAID LATER: asked once the player flies, the far roads first; each answer laid a slice a frame
   const sideReady = () => { if (typeof window === 'undefined' || typeof document === 'undefined' || !document.body || !document.body.classList) return false;
-    const B = window.BOOT, c = document.body.classList; return !(B && B.state !== 'gone') && c.contains('mode-fly') && !c.contains('mode-ws') && !window.FLYDIY_WORLD_WAIT && !GEO.pending && hwOn(); };
+    const B = window.BOOT, c = document.body.classList; return !(B && B.state !== 'gone') && c.contains('mode-fly') && !c.contains('mode-ws') && !window.FLYDIY_WORLD_WAIT && hwOn(); };   // (not GEO.pending: the town's roads wait for the player to come near - built on the page, with the rule)
   function sideAsk() {
     const S = SIDEL, e = o.eye ? o.eye() : null, list = [];
     for (const rd of O.roads) { if (!S.ids.has(rd.id) || !rd.pts) continue; const L = PG.RUNWAY_LOOKS[rd.look]; if (!L || !L.cls) continue;
