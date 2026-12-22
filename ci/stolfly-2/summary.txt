@@ -5,3 +5,11 @@ build: 1b8173ed1375 build exit 0
 STOL PASS   [GATE STOL: PASS]
 
 totals: 1 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP, 0 pending (rows; a sharded gate one per shard); DONE
+
+the stock Cub rows (as printed):
+  ok   supercub: the stock aeroplane is the POH's (Vs1 -1 %)
+     stock Cub, master's pinned lap: lift-off run 105.5 m, landing roll 93.0 m; flown here: 149.9 m, 93.0 m
+  ok   the stock Cub's own lift-off run within its plaque take-off run +-15 % (149.9 m of 158 m: -5 %)
+     stock / kit             Vs1 km/h      Vs0 km/h      Vref km/h     TO (plaque) m   lift-off run m   landing roll m   lands
+     stock (flown here)       57.6          51.8          67.3          158            149.9             93.0           flaps
+     STOL kit (flown here)    48.2  -16 %   42.4  -18 %   65.7   -2 %   116  -27 %     126.6  -16 %      76.0  -18 %    flaps   [completed, 385 s, 197 s wall]
