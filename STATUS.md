@@ -1,11 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T17:10:59Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.14 5.94 6.11
+- State: ALIVE. Updated: 2026-12-22T17:41:23Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 10.56 10.13 9.11
 
 ## Running now (here)
 - reds-ws189-d-a (* A0 REDS) ref=f7709d8b3: dsweep.sh VS="0 1 5" x DS 1.0..2.0 -> claude/ci-results-reds-ws189-d-a
-- reds-ws189-d-b: NO HELPER (all 5 spawns used) - WORKER-10 runs it ITSELF, side by side, own worktree: VS="2 4" x DS 1.0..2.0 -> claude/ci-results-reds-ws189-d-b
 
 ## Dropped (as the requesters asked)
 - deform-ws189-3 (CARD edcf26ae4 vs master; and its built-files branch, which I would have declined anyway): dropped before it started (Deform: OBSTACLE moved to REDS). Nothing pushed.
@@ -30,8 +29,8 @@
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
 ## Lanes (each job holds while an INSTANT runs)
-- T1 (RUNNING since 15:45Z): roster-base P3 ref=801e13aac -> claude/ci-results-roster-base-p3; then thrplate-1, then ws498-1 (* Planes)
-- T2 (RUNNING since 16:55Z): deform-benchworker-gates ref=6c3f08a63 (detail below); then deform-settle-a (Deform) CARD b718b8661 vs MASTER 8dec759d6 [build each], 12 gates --jobs=2 + _dmg_settle_check --out settle_<side>.json -> claude/ci-results-deform-settle-a
+- T1: thrplate-1 RUNNING (since 17:38Z), then ws498-1 (* Planes)
+- T2: deform-benchworker-gates RUNNING since 16:55Z ref=6c3f08a63 (detail below); then deform-settle-a (Deform) CARD b718b8661 vs MASTER 8dec759d6 [build each], 12 gates --jobs=2 + _dmg_settle_check --out settle_<side>.json -> claude/ci-results-deform-settle-a
     settle-a SKIPPED-BROWSER both sides: DMGGLASS, DMGDETERMINISM (each launches Chromium via playwright when installed, and it is installed here). DMGLOOK runs, its wall-clock rows flagged.
 
 ## (the lane S order, detail)
@@ -52,6 +51,8 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- roster-base (merged) 801e13aac: P1 30 PASS/6 FAIL/2 NO VERDICT, P2 31 PASS/7 FAIL, P3 27 PASS/9 FAIL, P4 18 shards 16 PASS/1 FAIL/1 cut; each part's files under ci/roster-base/<part>/ -> claude/ci-results-roster-base
+- reds-ws189-d-b (* A0 REDS; NO HELPER, run by WORKER-10 itself) f7709d8b3: V2 PASS at every drift 1.0-2.0; V4 PASS except D1.0 (the beam lower-wing row: 0.26 m over the footprint, < 0.25) -> claude/ci-results-reds-ws189-d-b
 - reds-ws189-v-1 (* A0 REDS) b557e7b12: OBSTACLE PASS under V1, V2, V4, V5; FAIL under V0, V3, V6 (the beam row, 0.06 m); trace.txt n=0 on every line -> claude/ci-results-reds-ws189-v-1
 - ninefl-2 (* Pilot) 7bc91b7f0 [build], run 2: NINESTRIPS PASS (10/10 shards), ONEWAYLAND PASS; FAIL: ALTIPORT (8 rows), SKISARDENT (1), SLOPE (3), STOL (1), UNIFY (5; flight rows ran on all 4 shards); APSIMTIME split: its own line 'GATE APSIMTIME PASS:' (exit 0) but run_gates scores FAIL (the line lacks the colon after the ID) -> claude/ci-results-ninefl-2
 - reds-ws189-walk-b (* A0 REDS; NO HELPER: run by WORKER-10 itself) 903e53373: WS-189's beam row is ok through 7a4bed598 and goes RED at 90a50484c (hp-test-3: merge engrows-1, 9aaa36142, WS-425/426), red again at 45573ee66; the wall row ok on all. Every patch applied cleanly -> claude/ci-results-reds-ws189-walk-b
