@@ -4,3 +4,4 @@ start 2026-12-22T23:29:50Z; nproc 4; node v22.24.0
 ran on WORKER-8 itself (helpers cannot start: session limit)
 cmd (repo root): mkdir -p ci/reds-dsim1-m && cd flyDiy && node tools/build.js > ../ci/reds-dsim1-m/build.log 2>&1; echo "build exit $?" >> ../ci/reds-dsim1-m/build.log; node --max-old-space-size=4096 tools/_designcheck_check.js --only=sim > ../ci/reds-dsim1-m/sim.log 2>&1; echo "exit $?" >> ../ci/reds-dsim1-m/sim.log; node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=DESIGNSIM,DESIGNCHECK,COMMITHYGIENE,BUILT > ../ci/reds-dsim1-m/gates.log 2>&1; echo "exit $?" >> ../ci/reds-dsim1-m/gates.log; git checkout -q -- .
 box: beside reds-ws189-4ab's A side and the other dsim1 job (light gates)
+end 2026-12-22T23:40:16Z
