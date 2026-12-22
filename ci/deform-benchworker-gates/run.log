@@ -132,3 +132,9 @@ GATE SAILPLANE: PASS
 [run_gates] 8/16 jobs done · running ENGCONFIG 229 s, WILGAGEAR 27 s
 [run_gates] 8/16 jobs done · running ENGCONFIG 259 s, WILGAGEAR 57 s
 [run_gates] 8/16 jobs done · running ENGCONFIG 289 s, WILGAGEAR 87 s
+[run_gates] 8/16 jobs done · running ENGCONFIG 319 s, WILGAGEAR 117 s
+[run_gates] 8/16 jobs done · running ENGCONFIG 349 s, WILGAGEAR 147 s
+[run_gates] 8/16 jobs done · running ENGCONFIG 379 s, WILGAGEAR 177 s
+[run_gates] 8/16 jobs done · running ENGCONFIG 409 s, WILGAGEAR 207 s
+[run_gates] 9/16 jobs done · running WILGAGEAR 237 s, SHEETWORKER 25 s
+[run_gates] 11/16 jobs done · running POD 24 s, PHYSPAGES 4 s
