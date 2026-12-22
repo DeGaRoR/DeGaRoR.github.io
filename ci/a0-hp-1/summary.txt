@@ -21,6 +21,8 @@ LINE 08/27 start 02:36:47, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 08 exit 0, 272 s | 14 GATE lines, 0 FAIL
 LINE 09/27 start 02:41:22, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PHYSPAGES,SLOPE,PETRELTRIM,VILLAGE,INPUT,SEAPLANE,NEWPLANE-BUILDS,PILLAR,DMGWRECK,HANDLE,DRIVE-TRIP,GE,UISMOKE-PHONEFLY,UISMOKE
 LINE 09 exit 1, 631 s | 14 GATE lines, 2 FAIL
+LINE 10/27 start 02:51:55, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BEAMSIMD,DMGHULL,LIGHTWING,DESIGNCHECK,PILOT,ENGCONFIG,AFB0220
+LINE 10 exit 1, 711 s | 9 GATE lines, 3 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 04: GATE BOOT: PASS
@@ -112,13 +114,26 @@ LINE 09 exit 1, 631 s | 14 GATE lines, 2 FAIL
   GE               PASS       line 09: GATE GE: PASS
   UISMOKE-PHONEFLY PASS       line 09: GATE UISMOKE-PHONEFLY: PASS
   UISMOKE          PASS       line 09: GATE UISMOKE: PASS
-  BEAMSIMD         NOT RUN YET (line 10)
-  DMGHULL          NOT RUN YET (line 10)
-  LIGHTWING        NOT RUN YET (line 10)
-  DESIGNCHECK      NOT RUN YET (line 10)
-  PILOT            NOT RUN YET (line 10)
-  ENGCONFIG        NOT RUN YET (line 10)
-  AFB0220          NOT RUN YET (line 10)
+  BEAMSIMD         FAIL       line 10: GATE BEAMSIMD: FAIL
+        FAIL Cub, take-off (404 members): two at a time e158f2459555aa3c, flat e158f2459555aa3c, plain 398e45df324ff495
+        FAIL Cub, crash (404 members): two at a time 2e226bd08b1d856e, flat 2e226bd08b1d856e, plain 8a1fbb0bfea1493c
+        FAIL Cessna 172, take-off (495 members): two at a time 293a791bc0f6c101, flat 293a791bc0f6c101, plain b1c9a7bfb7fb9570
+        FAIL Cessna 172, crash (495 members): two at a time 94d51514cea471c4, flat 94d51514cea471c4, plain 3e796304dba3d5c1
+  DMGHULL          PASS       line 10: GATE DMGHULL: PASS
+  LIGHTWING        PASS       line 10: GATE LIGHTWING: PASS
+  DESIGNCHECK      FAIL       line 10: GATE DESIGNCHECK: FAIL
+        FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  PILOT            PASS       line 10: GATE PILOT: PASS (3 GATE lines, one per shard)
+  ENGCONFIG        FAIL       line 10: GATE ENGCONFIG: FAIL
+        FAIL  quad level: never wings-level on the downwind
+        FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+        FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+        FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+        FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+        FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+        FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+        FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  AFB0220          PASS       line 10: GATE AFB0220: PASS
   NIGHTEXPOSURE    NOT RUN YET (line 11)
   PAGERIG          NOT RUN YET (line 11)
   GLLOSS           NOT RUN YET (line 11)
@@ -152,4 +167,4 @@ LINE 09 exit 1, 631 s | 14 GATE lines, 2 FAIL
   TOW              NOT RUN YET (line 25)
   RWYTREES         NOT RUN YET (line 26)
 
-SO FAR: PASS 81 / FAIL 3 / NO VERDICT 0
+SO FAR: PASS 85 / FAIL 6 / NO VERDICT 0
