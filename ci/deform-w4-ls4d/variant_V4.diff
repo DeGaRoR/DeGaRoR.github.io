@@ -1,0 +1,10 @@
+--- src/core/61_gen_frame.js	2026-12-22 21:18:36.707557090 +0000
++++ /tmp/claude-0/s/252488231960/scratchpad/scr/61_gen_frame.V4.js	2026-12-22 21:22:45.691565995 +0000
+@@ -2913,6 +2913,7 @@
+     if (!stabOnFin) for (const nd of [HF[sd][0], HR[sd][0], HB[sd][0]]) {
+       B(nd, TPB, 'tail'); B(nd, TPT, 'tail');
+       for (const r of ring) B(nd, r, 'tail');
++      for (const r of (sd === 'L' ? [last.TR, last.BR] : [last.TL, last.BL])) B(nd, r, 'tail');   // ls4d V4: CROSS TIES to the other side's ring nodes
+     }
+     for (let i = 0; i <= nH; i++) {                           // the section triangle
+       B(HF[sd][i], HR[sd][i], 'tail'); B(HF[sd][i], HB[sd][i], 'tail'); B(HR[sd][i], HB[sd][i], 'tail');

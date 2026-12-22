@@ -1,0 +1,155 @@
+===== BUILD: cd flyDiy && node tools/build.js (UTC 2026-12-22T21:18:39Z -> 2026-12-22T21:18:42Z, rc=0) =====
+tools/flight_core.js (5228.3 KB), index.html (21224.4 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f78a66a730ee (496 named inputs), 3025 ms
+
+===== RUN 1: cd flyDiy && node ls4d_probe.js <scratch>/scr   UTC 2026-12-22T21:20:06Z -> 2026-12-22T21:23:40Z =====
+LS4 S.tail.drawn after genMigrateSpec: undefined
+
+######## V0: master as is (drawn absent)
+def nodes 110 beams 492 substeps 200 substepsTrue undefined
+(a) rigid/near-zero under tol: 6; lowest elastic 8.379; next 8.38 46.36 171.76 320.06 791.22 792.47; top nodes 79 HR 1.00, 88 HR 1.00, 78 HR 0.99, 87 HR 0.99, 77 HR 0.99, 86 HR 0.99, 82 HB 0.99, 91 HB 0.99, 76 HF 0.98, 85 HF 0.98, 81 HB 0.98, 90 HB 0.98
+(b) genCertify 32260 ms limit 5.3 ult 7.95; static case solves reported: 31
+    case pullA        iters 60 conv 1.363e-5 m NOT converged |r|max 0.012 N; largest tension/cap 1.100 (71.963 kN on beam 303 wing/- 63(WB)-43(WB), fu 65.427 kN)
+    case pullD        iters 60 conv 0.020 m NOT converged |r|max 2114.104 N; largest tension/cap 1.073 (70.212 kN on beam 303 wing/- 63(WB)-43(WB), fu 65.427 kN)
+    case negC         iters 15 conv 5.318e-7 m CONVERGED |r|max 0.002 N; largest tension/cap 0.518 (22.617 kN on beam 175 wing/bond 32(WF)-44(WB), fu 43.654 kN)
+    case pullAq       iters 41 conv 9.019e-7 m CONVERGED |r|max 0.005 N; largest tension/cap 1.104 (72.226 kN on beam 303 wing/- 63(WB)-43(WB), fu 65.427 kN)
+    case pullDq       iters 60 conv 8.145e-4 m NOT converged |r|max 14.238 N; largest tension/cap 1.092 (71.446 kN on beam 303 wing/- 63(WB)-43(WB), fu 65.427 kN)
+    case rollR        iters 60 conv 0.020 m NOT converged |r|max 1.200e+7 N; largest tension/cap 483.775 (1978.281 kN on beam 312 tail/fitting 77(HR)-28(TPB), fu 4.089 kN)
+    case rollL        iters 60 conv 0.020 m NOT converged |r|max 1.200e+7 N; largest tension/cap 483.775 (1978.281 kN on beam 358 tail/fitting 86(HR)-28(TPB), fu 4.089 kN)
+    case flapF        iters 20 conv 1.461e-8 m CONVERGED |r|max 2.479e-6 N; largest tension/cap 0.437 (28.560 kN on beam 303 wing/- 63(WB)-43(WB), fu 65.427 kN)
+    case elevUpD      iters 60 conv 0.020 m NOT converged |r|max 5.333e+4 N; largest tension/cap 5.259 (21.504 kN on beam 352 tail/fitting 72(HTL)-26(S6TL), fu 4.089 kN)
+    case elevUpDuL    iters 60 conv 0.020 m NOT converged |r|max 2.810e+7 N; largest tension/cap 948.851 (3880.094 kN on beam 312 tail/fitting 77(HR)-28(TPB), fu 4.089 kN)
+    case elevUpDuR    iters 60 conv 0.020 m NOT converged |r|max 2.810e+7 N; largest tension/cap 948.851 (3880.094 kN on beam 358 tail/fitting 86(HR)-28(TPB), fu 4.089 kN)
+    case elevDownD    iters 60 conv 7.674e-4 m NOT converged |r|max 4139.620 N; largest tension/cap 2.473 (11.931 kN on beam 348 tail/bond 72(HTL)-79(HR), fu 4.823 kN)
+    case elevDownDuL  iters 60 conv 0.020 m NOT converged |r|max 5.763e+6 N; largest tension/cap 263.530 (1077.641 kN on beam 353 tail/fitting 72(HTL)-24(S6BL), fu 4.089 kN)
+    case elevDownDuR  iters 60 conv 0.020 m NOT converged |r|max 5.763e+6 N; largest tension/cap 263.530 (1077.641 kN on beam 399 tail/fitting 73(HTR)-25(S6BR), fu 4.089 kN)
+    case rudRA        iters 60 conv 0.020 m NOT converged |r|max 1.075e+7 N; largest tension/cap 377.137 (1542.210 kN on beam 353 tail/fitting 72(HTL)-24(S6BL), fu 4.089 kN)
+    case rudLA        iters 60 conv 0.020 m NOT converged |r|max 1.075e+7 N; largest tension/cap 377.137 (1542.210 kN on beam 399 tail/fitting 73(HTR)-25(S6BR), fu 4.089 kN)
+    ENVELOPE largest tension/cap 948.851 on beam 312 (tail/fitting, Ft_l 3880.094 kN, fu 4.089 kN) case elevUpDuL
+(c) genFicheDestroy 4584 ms: {"verdict":"BROKE AT 3.32 g","yieldAt":3.0637499999999966,"breakAt":3.0637499999999966,"brokeAt":3.3249999999999957,"brokeKey":"wing0R:root","brokeSeam":"fitting","firstBreak":{"beam":303,"how":"tension","seam":null,"cls":"wing"},"nBroken":43}
+    first break beam 303 wing/- 63(WB)-43(WB) how tension
+(d) genLoadStatic (damage forced on): {"ok":false,"why":"the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)","verdict":"NOT SOLVED","limitPct":null,"ultPct":null,"ultYield":null}
+
+######## V1: drawn = 1 (spec only, no core edit)
+def nodes 110 beams 500 substeps 200 substepsTrue undefined
+(a) rigid/near-zero under tol: 6; lowest elastic 25.463; next 25.46 171.80 288.74 773.20 948.25 1118.07; top nodes 85 HF 1.00, 76 HF 1.00, 73 HTR 0.99, 72 HTL 0.99, 88 HR 0.99, 79 HR 0.99, 91 HB 0.98, 82 HB 0.98, 84 HF 0.74, 75 HF 0.74, 87 HR 0.73, 78 HR 0.73
+(b) genCertify 33162 ms limit 5.3 ult 7.95; static case solves reported: 31
+    case pullA        iters 57 conv 4.455e-7 m CONVERGED |r|max 0.013 N; largest tension/cap 0.853 (66.373 kN on beam 303 wing/- 63(WB)-43(WB), fu 77.831 kN)
+    case pullD        iters 60 conv 0.020 m NOT converged |r|max 640.680 N; largest tension/cap 0.953 (70.041 kN on beam 302 wing/- 62(WB)-42(WB), fu 73.534 kN)
+    case negC         iters 15 conv 1.570e-7 m CONVERGED |r|max 7.979e-4 N; largest tension/cap 0.553 (22.583 kN on beam 266 wing/bond 52(WF)-64(WB), fu 40.806 kN)
+    case pullAq       iters 26 conv 1.026e-7 m CONVERGED |r|max 8.842e-5 N; largest tension/cap 0.863 (67.167 kN on beam 303 wing/- 63(WB)-43(WB), fu 77.831 kN)
+    case pullDq       iters 52 conv 1.595e-7 m CONVERGED |r|max 0.001 N; largest tension/cap 0.975 (71.670 kN on beam 302 wing/- 62(WB)-42(WB), fu 73.534 kN)
+    case rollR        iters 60 conv 0.020 m NOT converged |r|max 2.144e+5 N; largest tension/cap 12.440 (50.846 kN on beam 338 tail/fitting 72(HTL)-26(S6TL), fu 4.087 kN)
+    case rollL        iters 60 conv 0.020 m NOT converged |r|max 2.144e+5 N; largest tension/cap 12.440 (50.846 kN on beam 370 tail/fitting 73(HTR)-27(S6TR), fu 4.087 kN)
+    case flapF        iters 20 conv 3.377e-8 m CONVERGED |r|max 1.404e-5 N; largest tension/cap 0.366 (28.514 kN on beam 303 wing/- 63(WB)-43(WB), fu 77.831 kN)
+    case elevUpD      iters 60 conv 0.020 m NOT converged |r|max 1.646e+5 N; largest tension/cap 7.157 (29.253 kN on beam 465 tail/fitting 86(HR)-95(VX), fu 4.087 kN)
+    case elevUpDuL    iters 60 conv 0.020 m NOT converged |r|max 1.226e+7 N; largest tension/cap 688.973 (2815.947 kN on beam 339 tail/fitting 72(HTL)-24(S6BL), fu 4.087 kN)
+    case elevUpDuR    iters 60 conv 0.020 m NOT converged |r|max 1.226e+7 N; largest tension/cap 688.973 (2815.947 kN on beam 371 tail/fitting 73(HTR)-25(S6BR), fu 4.087 kN)
+    case elevDownD    iters 58 conv 2.280e-7 m CONVERGED |r|max 0.011 N; largest tension/cap 0.614 (4.041 kN on beam 355 tail/- 89(HB)-84(HF), fu 6.584 kN)
+    case elevDownDuL  iters 60 conv 0.020 m NOT converged |r|max 4.309e+6 N; largest tension/cap 231.488 (946.129 kN on beam 371 tail/fitting 73(HTR)-25(S6BR), fu 4.087 kN)
+    case elevDownDuR  iters 60 conv 0.020 m NOT converged |r|max 4.309e+6 N; largest tension/cap 231.488 (946.129 kN on beam 339 tail/fitting 72(HTL)-24(S6BL), fu 4.087 kN)
+    case rudRA        iters 60 conv 0.020 m NOT converged |r|max 8.354e+6 N; largest tension/cap 435.559 (1780.202 kN on beam 339 tail/fitting 72(HTL)-24(S6BL), fu 4.087 kN)
+    case rudLA        iters 60 conv 0.020 m NOT converged |r|max 8.354e+6 N; largest tension/cap 435.559 (1780.202 kN on beam 371 tail/fitting 73(HTR)-25(S6BR), fu 4.087 kN)
+    ENVELOPE largest tension/cap 688.973 on beam 339 (tail/fitting, Ft_l 2815.947 kN, fu 4.087 kN) case elevUpDuR
+(c) genFicheDestroy 5491 ms: {"verdict":"BROKE AT 4.01 g","yieldAt":3.586249999999995,"breakAt":3.586249999999995,"brokeAt":4.013749999999993,"brokeKey":"wing0R:root","brokeSeam":"fitting","firstBreak":{"beam":298,"how":"kink","seam":null,"cls":"wing"},"nBroken":40}
+    first break beam 298 wing/- 52(WF)-32(WF) how kink
+(d) genLoadStatic (damage forced on): {"ok":false,"why":"the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)","verdict":"NOT SOLVED","limitPct":null,"ultPct":null,"ultYield":null}
+
+######## V2: V1 + cross ties at the FIN-MOUNT roots
+def nodes 110 beams 512 substeps 200 substepsTrue undefined
+(a) rigid/near-zero under tol: 6; lowest elastic 25.246; next 25.25 171.76 294.28 758.32 949.02 1179.58; top nodes 76 HF 1.00, 85 HF 1.00, 72 HTL 0.99, 73 HTR 0.99, 79 HR 0.99, 88 HR 0.99, 82 HB 0.98, 91 HB 0.98, 75 HF 0.74, 84 HF 0.74, 78 HR 0.74, 87 HR 0.74
+(b) genCertify 26614 ms limit 5.3 ult 7.95; static case solves reported: 31
+    case pullA        iters 60 conv 0.020 m NOT converged |r|max 448.041 N; largest tension/cap 1.015 (43.814 kN on beam 174 wing/bond 43(WB)-44(WB), fu 43.173 kN)
+    case pullD        iters 56 conv 5.757e-7 m CONVERGED |r|max 0.006 N; largest tension/cap 0.970 (41.857 kN on beam 174 wing/bond 43(WB)-44(WB), fu 43.173 kN)
+    case negC         iters 15 conv 5.754e-7 m CONVERGED |r|max 0.002 N; largest tension/cap 0.468 (22.592 kN on beam 175 wing/bond 32(WF)-44(WB), fu 48.304 kN)
+    case pullAq       iters 26 conv 3.100e-7 m CONVERGED |r|max 3.890e-4 N; largest tension/cap 1.021 (44.061 kN on beam 174 wing/bond 43(WB)-44(WB), fu 43.173 kN)
+    case pullDq       iters 56 conv 7.758e-8 m CONVERGED |r|max 4.236e-5 N; largest tension/cap 0.981 (42.337 kN on beam 174 wing/bond 43(WB)-44(WB), fu 43.173 kN)
+    case rollR        iters 60 conv 0.020 m NOT converged |r|max 2.311e+5 N; largest tension/cap 13.256 (54.203 kN on beam 338 tail/fitting 72(HTL)-26(S6TL), fu 4.089 kN)
+    case rollL        iters 60 conv 0.020 m NOT converged |r|max 2.311e+5 N; largest tension/cap 13.256 (54.203 kN on beam 370 tail/fitting 73(HTR)-27(S6TR), fu 4.089 kN)
+    case flapF        iters 20 conv 1.455e-8 m CONVERGED |r|max 2.825e-6 N; largest tension/cap 0.426 (18.379 kN on beam 174 wing/bond 43(WB)-44(WB), fu 43.173 kN)
+    case elevUpD      iters 60 conv 0.020 m NOT converged |r|max 1.705e+5 N; largest tension/cap 7.128 (29.143 kN on beam 473 tail/fitting 86(HR)-95(VX), fu 4.089 kN)
+    case elevUpDuL    iters 60 conv 0.020 m NOT converged |r|max 1.331e+7 N; largest tension/cap 670.504 (2741.588 kN on beam 339 tail/fitting 72(HTL)-24(S6BL), fu 4.089 kN)
+    case elevUpDuR    iters 60 conv 0.020 m NOT converged |r|max 1.331e+7 N; largest tension/cap 670.504 (2741.588 kN on beam 371 tail/fitting 73(HTR)-25(S6BR), fu 4.089 kN)
+    case elevDownD    iters 60 conv 1.461e-4 m NOT converged |r|max 41.252 N; largest tension/cap 0.589 (4.084 kN on beam 323 tail/- 80(HB)-75(HF), fu 6.929 kN)
+    case elevDownDuL  iters 60 conv 0.020 m NOT converged |r|max 4.553e+6 N; largest tension/cap 230.342 (941.834 kN on beam 371 tail/fitting 73(HTR)-25(S6BR), fu 4.089 kN)
+    case elevDownDuR  iters 60 conv 0.020 m NOT converged |r|max 4.553e+6 N; largest tension/cap 230.342 (941.834 kN on beam 339 tail/fitting 72(HTL)-24(S6BL), fu 4.089 kN)
+    case rudRA        iters 60 conv 0.020 m NOT converged |r|max 9.026e+6 N; largest tension/cap 427.477 (1747.888 kN on beam 339 tail/fitting 72(HTL)-24(S6BL), fu 4.089 kN)
+    case rudLA        iters 60 conv 0.020 m NOT converged |r|max 9.026e+6 N; largest tension/cap 427.477 (1747.888 kN on beam 371 tail/fitting 73(HTR)-25(S6BR), fu 4.089 kN)
+    ENVELOPE largest tension/cap 670.504 on beam 339 (tail/fitting, Ft_l 2741.588 kN, fu 4.089 kN) case elevUpDuL
+(c) genFicheDestroy 6146 ms: {"verdict":"BROKE AT 3.70 g","yieldAt":3.3487499999999955,"breakAt":3.3487499999999955,"brokeAt":3.7049999999999943,"brokeKey":"wing0L:root","brokeSeam":"fitting","firstBreak":{"beam":174,"how":"tension","seam":"bond","cls":"wing"},"nBroken":45}
+    first break beam 174 wing/bond 43(WB)-44(WB) how tension
+(d) genLoadStatic (damage forced on): {"ok":false,"why":"the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)","verdict":"NOT SOLVED","limitPct":null,"ultPct":null,"ultYield":null}
+
+######## V3: V2 + the tips' struts to the fin row j (VX[j], VX2[j])
+def nodes 110 beams 516 substeps 200 substepsTrue undefined
+(a) rigid/near-zero under tol: 6; lowest elastic 24.691; next 24.69 171.74 289.05 747.97 949.26 1165.75; top nodes 76 HF 1.00, 85 HF 1.00, 72 HTL 0.99, 73 HTR 0.99, 79 HR 0.99, 88 HR 0.99, 82 HB 0.98, 91 HB 0.98, 75 HF 0.74, 84 HF 0.74, 78 HR 0.73, 87 HR 0.73
+(b) genCertify 32443 ms limit 5.3 ult 7.95; static case solves reported: 31
+    case pullA        iters 48 conv 2.671e-7 m CONVERGED |r|max 0.036 N; largest tension/cap 1.023 (69.535 kN on beam 303 wing/- 63(WB)-43(WB), fu 67.976 kN)
+    case pullD        iters 44 conv 8.446e-8 m CONVERGED |r|max 9.017e-5 N; largest tension/cap 1.030 (70.016 kN on beam 303 wing/- 63(WB)-43(WB), fu 67.976 kN)
+    case negC         iters 20 conv 1.459e-8 m CONVERGED |r|max 1.302e-6 N; largest tension/cap 0.536 (22.623 kN on beam 175 wing/bond 32(WF)-44(WB), fu 42.192 kN)
+    case pullAq       iters 27 conv 1.711e-7 m CONVERGED |r|max 0.003 N; largest tension/cap 1.034 (70.299 kN on beam 303 wing/- 63(WB)-43(WB), fu 67.976 kN)
+    case pullDq       iters 60 conv 0.005 m NOT converged |r|max 1063.036 N; largest tension/cap 1.041 (70.770 kN on beam 303 wing/- 63(WB)-43(WB), fu 67.976 kN)
+    case rollR        iters 60 conv 0.020 m NOT converged |r|max 3.433e+5 N; largest tension/cap 15.134 (61.895 kN on beam 338 tail/fitting 72(HTL)-26(S6TL), fu 4.090 kN)
+    case rollL        iters 60 conv 0.020 m NOT converged |r|max 3.433e+5 N; largest tension/cap 15.134 (61.895 kN on beam 370 tail/fitting 73(HTR)-27(S6TR), fu 4.090 kN)
+    case flapF        iters 20 conv 9.413e-9 m CONVERGED |r|max 1.246e-6 N; largest tension/cap 0.419 (28.515 kN on beam 303 wing/- 63(WB)-43(WB), fu 67.976 kN)
+    case elevUpD      iters 60 conv 0.020 m NOT converged |r|max 1.631e+5 N; largest tension/cap 6.714 (27.458 kN on beam 452 tail/fitting 77(HR)-96(VX), fu 4.090 kN)
+    case elevUpDuL    iters 60 conv 0.020 m NOT converged |r|max 1.618e+7 N; largest tension/cap 669.236 (2737.070 kN on beam 339 tail/fitting 72(HTL)-24(S6BL), fu 4.090 kN)
+    case elevUpDuR    iters 60 conv 0.020 m NOT converged |r|max 1.618e+7 N; largest tension/cap 669.236 (2737.070 kN on beam 371 tail/fitting 73(HTR)-25(S6BR), fu 4.090 kN)
+    case elevDownD    iters 60 conv 0.004 m NOT converged |r|max 789.478 N; largest tension/cap 0.586 (3.883 kN on beam 355 tail/- 89(HB)-84(HF), fu 6.626 kN)
+    case elevDownDuL  iters 60 conv 0.020 m NOT converged |r|max 5.800e+6 N; largest tension/cap 231.138 (945.317 kN on beam 371 tail/fitting 73(HTR)-25(S6BR), fu 4.090 kN)
+    case elevDownDuR  iters 60 conv 0.020 m NOT converged |r|max 5.800e+6 N; largest tension/cap 231.138 (945.317 kN on beam 339 tail/fitting 72(HTL)-24(S6BL), fu 4.090 kN)
+    case rudRA        iters 60 conv 0.020 m NOT converged |r|max 1.101e+7 N; largest tension/cap 424.691 (1736.917 kN on beam 339 tail/fitting 72(HTL)-24(S6BL), fu 4.090 kN)
+    case rudLA        iters 60 conv 0.020 m NOT converged |r|max 1.101e+7 N; largest tension/cap 424.691 (1736.917 kN on beam 371 tail/fitting 73(HTR)-25(S6BR), fu 4.090 kN)
+    ENVELOPE largest tension/cap 669.236 on beam 339 (tail/fitting, Ft_l 2737.070 kN, fu 4.090 kN) case elevUpDuL
+(c) genFicheDestroy 4298 ms: {"verdict":"BROKE AT 3.61 g","yieldAt":3.206249999999996,"breakAt":3.206249999999996,"brokeAt":3.6099999999999945,"brokeKey":"wing0R:root","brokeSeam":"fitting","firstBreak":{"beam":303,"how":"tension","seam":null,"cls":"wing"},"nBroken":45}
+    first break beam 303 wing/- 63(WB)-43(WB) how tension
+(d) genLoadStatic (damage forced on): {"ok":false,"why":"the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)","verdict":"NOT SOLVED","limitPct":null,"ultPct":null,"ultYield":null}
+
+######## V4: V0 (drawn absent) + cross ties at the cone-rule roots
+def nodes 110 beams 504 substeps 200 substepsTrue undefined
+(a) rigid/near-zero under tol: 6; lowest elastic 25.853; next 25.85 171.72 297.27 785.11 793.16 950.36; top nodes 73 HTR 1.00, 72 HTL 1.00, 85 HF 0.99, 76 HF 0.99, 88 HR 0.99, 79 HR 0.99, 91 HB 0.97, 82 HB 0.97, 84 HF 0.73, 75 HF 0.73, 87 HR 0.73, 78 HR 0.73
+(b) genCertify 32006 ms limit 5.3 ult 7.95; static case solves reported: 31
+    case pullA        iters 45 conv 8.744e-7 m CONVERGED |r|max 1.293e-5 N; largest tension/cap 1.039 (42.468 kN on beam 174 wing/bond 43(WB)-44(WB), fu 40.890 kN)
+    case pullD        iters 35 conv 9.606e-7 m CONVERGED |r|max 0.005 N; largest tension/cap 1.025 (41.908 kN on beam 174 wing/bond 43(WB)-44(WB), fu 40.890 kN)
+    case negC         iters 20 conv 3.453e-8 m CONVERGED |r|max 6.133e-6 N; largest tension/cap 0.540 (22.659 kN on beam 266 wing/bond 52(WF)-64(WB), fu 41.965 kN)
+    case pullAq       iters 60 conv 3.889e-4 m NOT converged |r|max 5.415 N; largest tension/cap 1.040 (42.516 kN on beam 174 wing/bond 43(WB)-44(WB), fu 40.890 kN)
+    case pullDq       iters 60 conv 7.083e-5 m NOT converged |r|max 0.122 N; largest tension/cap 1.036 (42.351 kN on beam 174 wing/bond 43(WB)-44(WB), fu 40.890 kN)
+    case rollR        iters 60 conv 0.020 m NOT converged |r|max 1.118e+5 N; largest tension/cap 5.812 (23.782 kN on beam 410 tail/fitting 73(HTR)-27(S6TR), fu 4.092 kN)
+    case rollL        iters 60 conv 0.020 m NOT converged |r|max 1.118e+5 N; largest tension/cap 5.812 (23.782 kN on beam 358 tail/fitting 72(HTL)-26(S6TL), fu 4.092 kN)
+    case flapF        iters 19 conv 5.734e-7 m CONVERGED |r|max 3.757e-5 N; largest tension/cap 0.450 (18.411 kN on beam 174 wing/bond 43(WB)-44(WB), fu 40.890 kN)
+    case elevUpD      iters 60 conv 0.020 m NOT converged |r|max 4.712e+4 N; largest tension/cap 4.714 (19.288 kN on beam 410 tail/fitting 73(HTR)-27(S6TR), fu 4.092 kN)
+    case elevUpDuL    iters 60 conv 0.020 m NOT converged |r|max 1.312e+7 N; largest tension/cap 676.438 (2767.744 kN on beam 359 tail/fitting 72(HTL)-24(S6BL), fu 4.092 kN)
+    case elevUpDuR    iters 60 conv 0.020 m NOT converged |r|max 1.312e+7 N; largest tension/cap 676.438 (2767.744 kN on beam 411 tail/fitting 73(HTR)-25(S6BR), fu 4.092 kN)
+    case elevDownD    iters 60 conv 0.014 m NOT converged |r|max 3796.025 N; largest tension/cap 0.600 (3.943 kN on beam 341 tail/- 80(HB)-75(HF), fu 6.568 kN)
+    case elevDownDuL  iters 60 conv 0.020 m NOT converged |r|max 5.753e+6 N; largest tension/cap 263.500 (1078.150 kN on beam 359 tail/fitting 72(HTL)-24(S6BL), fu 4.092 kN)
+    case elevDownDuR  iters 60 conv 0.020 m NOT converged |r|max 5.753e+6 N; largest tension/cap 263.500 (1078.150 kN on beam 411 tail/fitting 73(HTR)-25(S6BR), fu 4.092 kN)
+    case rudRA        iters 60 conv 0.020 m NOT converged |r|max 8.913e+6 N; largest tension/cap 404.139 (1653.592 kN on beam 359 tail/fitting 72(HTL)-24(S6BL), fu 4.092 kN)
+    case rudLA        iters 60 conv 0.020 m NOT converged |r|max 8.913e+6 N; largest tension/cap 404.139 (1653.592 kN on beam 411 tail/fitting 73(HTR)-25(S6BR), fu 4.092 kN)
+    ENVELOPE largest tension/cap 676.438 on beam 359 (tail/fitting, Ft_l 2767.744 kN, fu 4.092 kN) case elevUpDuR
+(c) genFicheDestroy 4962 ms: {"verdict":"BROKE AT 3.28 g","yieldAt":3.229999999999996,"breakAt":3.1349999999999962,"brokeAt":3.277499999999996,"brokeKey":"wing0R:root","brokeSeam":"fitting","firstBreak":{"beam":174,"how":"tension","seam":"bond","cls":"wing"},"nBroken":47}
+    first break beam 174 wing/bond 43(WB)-44(WB) how tension
+(d) genLoadStatic (damage forced on): {"ok":false,"why":"the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)","verdict":"NOT SOLVED","limitPct":null,"ultPct":null,"ultYield":null}
+
+######## THE WING'S OWN STRENGTH (plain core; the bench system genLoadStatic builds; caps fu / fc0 of a damage-on sim with NO certificate)
+LS4 n=97 bench nz 1: iters 10 conv 7.272e-7 m
+LS4 n=97 bench nz 2: iters 32 conv 2.729e-8 m
+LS4 n=97 bench nz 3: iters 25 conv 8.051e-7 m
+LS4 n=97 (builds/candidates/ls4_2026-11.json): wing members 192, root station node 32
+  beam 303 (asked): beam 303 wing/- mat glass A 239.2 mm2 63(WB)-43(WB) k 8.09e+6; F at 1/2/3 g 26.198 / 46.081 / 65.554 kN; per g 19.883 kN (tension); cap fu 65.427 kN (fu 65.427, fc0 65.427, fy0 65.427); reaches its cap at 2.97 g (linear from 1 and 2 g)
+  the wing member with the largest load per g: beam 303 wing/- mat glass A 239.2 mm2 63(WB)-43(WB) k 8.09e+6; F at 1/2/3 g 26.198 / 46.081 / 65.554 kN; per g 19.883 kN (tension); cap fu 65.427 kN (fu 65.427, fc0 65.427, fy0 65.427); reaches its cap at 2.97 g (linear from 1 and 2 g)
+  the wing member with the largest load per g over its cap (the first to its cap): beam 303 wing/- mat glass A 239.2 mm2 63(WB)-43(WB) k 8.09e+6; F at 1/2/3 g 26.198 / 46.081 / 65.554 kN; per g 19.883 kN (tension); cap fu 65.427 kN (fu 65.427, fc0 65.427, fy0 65.427); reaches its cap at 2.97 g (linear from 1 and 2 g)
+sailPlane n=38 bench nz 1: iters 3 conv 1.079e-9 m
+sailPlane n=38 bench nz 2: iters 3 conv 1.458e-8 m
+sailPlane n=38 bench nz 3: iters 3 conv 6.958e-8 m
+sailPlane n=38 (builds/candidates/sailPlane.json): wing members 64, root station node 37
+  the wing member with the largest load per g: beam 141 wing/- mat carbon A 129.0 mm2 37(WF)-39(WF) k 7.46e+6; F at 1/2/3 g -3.130 / -5.903 / -8.676 kN; per g -2.774 kN (compression); cap fc0 41.866 kN (fu 69.776, fc0 41.866, fy0 69.776); reaches its cap at 14.97 g (linear from 1 and 2 g)
+  the wing member with the largest load per g over its cap (the first to its cap): beam 141 wing/- mat carbon A 129.0 mm2 37(WF)-39(WF) k 7.46e+6; F at 1/2/3 g -3.130 / -5.903 / -8.676 kN; per g -2.774 kN (compression); cap fc0 41.866 kN (fu 69.776, fc0 41.866, fy0 69.776); reaches its cap at 14.97 g (linear from 1 and 2 g)
+Archaeopteryx n=85 bench nz 1: iters 8 conv 6.777e-10 m
+Archaeopteryx n=85 bench nz 2: iters 8 conv 1.389e-7 m
+Archaeopteryx n=85 bench nz 3: iters 10 conv 8.223e-8 m
+Archaeopteryx n=85 (builds/archaeopteryx_2026-11-10.json): wing members 166, root station node 30
+  the wing member with the largest load per g: beam 115 wing/- mat carbon A 36.2 mm2 32(WF)-33(WF) k 1.80e+6; F at 1/2/3 g -2.146 / -3.909 / -5.656 kN; per g -1.763 kN (compression); cap fc0 13.555 kN (fu 22.592, fc0 13.555, fy0 22.592); reaches its cap at 7.47 g (linear from 1 and 2 g)
+  the wing member with the largest load per g over its cap (the first to its cap): beam 193 wing/- mat carbon A 36.2 mm2 52(WF)-53(WF) k 1.80e+6; F at 1/2/3 g -2.146 / -3.909 / -5.656 kN; per g -1.763 kN (compression); cap fc0 13.180 kN (fu 21.966, fc0 13.180, fy0 21.966); reaches its cap at 7.26 g (linear from 1 and 2 g)
+
+SUMMARY-DATA {"rows":[{"id":"V0","lam":8.379323240096209,"env":948.8508554387645,"envBeam":312,"envCase":"elevUpDuL","elev":["elevUpD NOT conv r 5.33e+4 N, T/cap 5.3","elevUpDuL NOT conv r 2.81e+7 N, T/cap 948.9","elevUpDuR NOT conv r 2.81e+7 N, T/cap 948.9"],"verdict":"BROKE AT 3.32 g","first":{"beam":303,"how":"tension","seam":null,"cls":"wing"},"brokeKey":"wing0R:root","brokeSeam":"fitting","ls":"NOT SOLVED"},{"id":"V1","lam":25.463223369858973,"env":688.9728066417262,"envBeam":339,"envCase":"elevUpDuR","elev":["elevUpD NOT conv r 1.65e+5 N, T/cap 7.2","elevUpDuL NOT conv r 1.23e+7 N, T/cap 689.0","elevUpDuR NOT conv r 1.23e+7 N, T/cap 689.0"],"verdict":"BROKE AT 4.01 g","first":{"beam":298,"how":"kink","seam":null,"cls":"wing"},"brokeKey":"wing0R:root","brokeSeam":"fitting","ls":"NOT SOLVED"},{"id":"V2","lam":25.24586466231378,"env":670.5039892779789,"envBeam":339,"envCase":"elevUpDuL","elev":["elevUpD NOT conv r 1.71e+5 N, T/cap 7.1","elevUpDuL NOT conv r 1.33e+7 N, T/cap 670.5","elevUpDuR NOT conv r 1.33e+7 N, T/cap 670.5"],"verdict":"BROKE AT 3.70 g","first":{"beam":174,"how":"tension","seam":"bond","cls":"wing"},"brokeKey":"wing0L:root","brokeSeam":"fitting","ls":"NOT SOLVED"},{"id":"V3","lam":24.69107299021477,"env":669.2363737103265,"envBeam":339,"envCase":"elevUpDuL","elev":["elevUpD NOT conv r 1.63e+5 N, T/cap 6.7","elevUpDuL NOT conv r 1.62e+7 N, T/cap 669.2","elevUpDuR NOT conv r 1.62e+7 N, T/cap 669.2"],"verdict":"BROKE AT 3.61 g","first":{"beam":303,"how":"tension","seam":null,"cls":"wing"},"brokeKey":"wing0R:root","brokeSeam":"fitting","ls":"NOT SOLVED"},{"id":"V4","lam":25.853188463494917,"env":676.4379309981249,"envBeam":359,"envCase":"elevUpDuR","elev":["elevUpD NOT conv r 4.71e+4 N, T/cap 4.7","elevUpDuL NOT conv r 1.31e+7 N, T/cap 676.4","elevUpDuR NOT conv r 1.31e+7 N, T/cap 676.4"],"verdict":"BROKE AT 3.28 g","first":{"beam":174,"how":"tension","seam":"bond","cls":"wing"},"brokeKey":"wing0R:root","brokeSeam":"fitting","ls":"NOT SOLVED"}],"W":{"ls4":{"watch":2.9729925168517464,"maxPer":2.9729925168517464,"maxShare":2.9729925168517464},"sail":{"maxPer":14.965189613003183,"maxShare":14.965189613003183},"arch":{"maxPer":7.472310384278059,"maxShare":7.259296701560909}}}
+PROBE-END
+EXIT=0

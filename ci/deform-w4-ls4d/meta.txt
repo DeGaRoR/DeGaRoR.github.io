@@ -1,0 +1,10 @@
+job: deform-w4-ls4d (node probe, no gates)
+SHA asked: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master); worktree re-made (git worktree add --detach) in a new container
+git rev-parse HEAD (worktree): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+build: cd flyDiy && node tools/build.js   exit code 0   UTC 2026-12-22T21:18:39Z -> 2026-12-22T21:18:42Z   (not committed)
+run 1: cd flyDiy && node <scratch>/ls4d_probe.js <scratch>/scr   (detached: setsid nohup ... &)   UTC 2026-12-22T21:20:06Z -> 2026-12-22T21:23:40Z   exit 0
+variants: compiled IN MEMORY from tools/flight_core.js's text with the edits applied (each edit's anchor found exactly once, checked); the same edits written to scratch copies <scratch>/scr/61_gen_frame.Vn.js, diffed against src/core/61_gen_frame.js -> variant_Vn.diff. Two instrumentation lines (66_gen_cert, in memory, every variant incl. V0): genCertForces stores its final max residual (out.rmax); genCertifySteps' put() reports each case's solve.
+git status --porcelain after (worktree): (empty)
+nproc: 4
+node -v: v22.24.0
+line numbers on 8dec759d6 (61_gen_frame.js): cone-rule roots 2913-2916; the stabOnFin tip branch 2958; FIN-MOUNT 3061-3074 (roots 3064-3067, tips' wires 3069-3073)

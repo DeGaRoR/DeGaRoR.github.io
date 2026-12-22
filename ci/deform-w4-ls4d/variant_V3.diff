@@ -1,0 +1,17 @@
+--- src/core/61_gen_frame.js	2026-12-22 21:18:36.707557090 +0000
++++ /tmp/claude-0/s/252488231960/scratchpad/scr/61_gen_frame.V3.js	2026-12-22 21:22:08.199564654 +0000
+@@ -3065,12 +3065,14 @@
+       for (const nd of [HF[sd][0], HR[sd][0], HB[sd][0]]) {
+         B(nd, VF[j], 'tail'); B(nd, VR[j], 'tail'); B(nd, XS[j], 'tail');
+         B(nd, XS[j - 1], 'tail'); B(nd, XS[Math.min(nV, j + 1)], 'tail');
++        { const XO = sd === 'R' ? VX2 : VX; B(nd, XO[j], 'tail'); B(nd, XO[j - 1], 'tail'); }   // ls4d V2: CROSS TIES to the other side's fin section, the stab row and the row below
+       }
+     }
+     for (const [H, sd] of stabTips) {
+       const XS = sd === 'R' ? VX : VX2;
+       B(H, XS[Math.min(nV, j + 1)], 'wire', genTailBraced(S), 'wire', null, { tens: true, pre: 5e-4 });
+       B(H, XS[j - 1], 'wire', genTailBraced(S), 'wire', null, { tens: true, pre: 5e-4 });
++      B(H, VX[j], 'tail'); B(H, VX2[j], 'tail');   // ls4d V3: the tip's two struts to the fin's row j, both sides
+     }
+   }
+   // G327: the fin as one cluster with the post and the last ring it stands on

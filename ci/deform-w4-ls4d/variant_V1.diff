@@ -1,0 +1,1 @@
+# V1: no core edit - the migrated spec gets tail.drawn = 1 in memory (ls4d_probe.js: sp.tail.drawn = 1); 61_gen_frame.V1.js is byte-identical to src/core/61_gen_frame.js (cmp)
