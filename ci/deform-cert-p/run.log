@@ -248,3 +248,11 @@ core /tmp/core_base.js PHYSICS_V 11 GEN_CERT_V 7, 135 builds
 92 (Test copy: Cub with the heads out (GATE COOL)): unsolved 0, held 0, over 1e6 N 0/380, largest 13 kN, 13.8 s
 93 (Test copy: Carbon Cub SS with the pod (GATE SKIS)): unsolved 0, held 0, over 1e6 N 0/417, largest 18 kN, 19.8 s
 94 (Test copy: Carbon Cub SS on skis (GATE SKIS)): unsolved 0, held 0, over 1e6 N 0/395, largest 18 kN, 22.3 s
+95 (Test copy: PC-6 on skis (GATES SKIS, SNOWFLY)): unsolved 0, held 0, over 1e6 N 525/526, largest 5593541 kN, 31.8 s
+96 (Test copy: flying boat on the launch trailer (GATE TRAILER)): unsolved 0, held 0, over 1e6 N 0/565, largest 73 kN, 34.5 s
+3 (Test copy: Wilga-class host (the Sep corrected C172; GATE WILGAGEAR only - its other readers move to list:50 in ONE-CESSNA)): unsolved 0, held 0, over 1e6 N 0/467, largest 43 kN, 25.0 s
+14 (Test copy: Cub with the STOL kit): unsolved 0, held 0, over 1e6 N 0/404, largest 15 kN, 17.4 s
+16 (Test copy: Cub with the drawn rear window): unsolved 0, held 0, over 1e6 N 0/404, largest 14 kN, 16.5 s
+19 (Test copy: Birdman (the Chinook as first saved)): unsolved 0, held 0, over 1e6 N 8/391, largest 4062 kN, 19.2 s
+20 (Test copy: twin ultralight (the red twin)): unsolved 0, held 0, over 1e6 N 0/409, largest 784 kN, 19.6 s
+28 (Test copy: twin ultralight, land (the career twin floatplane's file - held until the career flies list:27)): unsolved 0, held 0, over 1e6 N 0/409, largest 18 kN, 17.5 s
