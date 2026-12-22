@@ -28,3 +28,4 @@ Exact commands: see the first line of each lineN.log; the job's own list is copi
 2026-12-22T11:18:33Z line12 end rc=1
 2026-12-22T11:18:35Z line13 start: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,GLIDE,TERRAINMATCH,DMGNOSE -> line13.log
 2026-12-22T11:41:03Z line13 end rc=1
+2026-12-22T11:41:05Z line14 start: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCLUSTERS,PLAN,LINEUP,STOL -> line14.log

@@ -1,0 +1,21 @@
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCLUSTERS,PLAN,LINEUP,STOL
+start 2026-12-22T11:41:05Z HEAD 579fb232f62113cce0a2ee6207a11171e43aea23
+[run_gates] 0/4 jobs done · running DMGCLUSTERS 30 s
+[run_gates] 0/4 jobs done · running DMGCLUSTERS 60 s
+[run_gates] 0/4 jobs done · running DMGCLUSTERS 90 s
+[run_gates] 0/4 jobs done · running DMGCLUSTERS 120 s
+[run_gates] 0/4 jobs done · running DMGCLUSTERS 150 s
+[run_gates] 0/4 jobs done · running DMGCLUSTERS 180 s
+[run_gates] 0/4 jobs done · running DMGCLUSTERS 210 s
+[run_gates] 0/4 jobs done · running DMGCLUSTERS 240 s
+[run_gates] 0/4 jobs done · running DMGCLUSTERS 270 s
+[run_gates] 0/4 jobs done · running DMGCLUSTERS 300 s
+[run_gates] 0/4 jobs done · running DMGCLUSTERS 330 s
+[run_gates] 0/4 jobs done · running DMGCLUSTERS 360 s
+[run_gates] 0/4 jobs done · running DMGCLUSTERS 390 s
+[run_gates] 0/4 jobs done · running DMGCLUSTERS 420 s
+[run_gates] 0/4 jobs done · running DMGCLUSTERS 450 s
+[run_gates] 0/4 jobs done · running DMGCLUSTERS 480 s
+[run_gates] 0/4 jobs done · running DMGCLUSTERS 510 s
+[run_gates] 1/4 jobs done · running STOL 12 s, PLAN 12 s
+[run_gates] 1/4 jobs done · running STOL 42 s, PLAN 42 s

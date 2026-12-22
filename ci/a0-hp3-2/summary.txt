@@ -255,10 +255,10 @@ TERRAINMATCH     line13  FAIL
     row:   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
 DMGNOSE          line13  PASS
     GATE DMGNOSE: PASS
-DMGCLUSTERS      line14  PENDING
-PLAN             line14  PENDING
-LINEUP           line14  PENDING
-STOL             line14  PENDING
+DMGCLUSTERS      line14  PENDING (line running)
+PLAN             line14  PENDING (line running)
+LINEUP           line14  PENDING (line running)
+STOL             line14  PENDING (line running)
 DMGSCAR          line15  PENDING
 RADIALDIV        line15  PENDING
 ALTIPORT         line15  PENDING
