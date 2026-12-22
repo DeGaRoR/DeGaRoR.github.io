@@ -1,19 +1,19 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T09:46:40Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.89 6.73 6.57
+- State: ALIVE. Updated: 2026-12-22T09:57:47Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 11.30 8.98 7.72
 
 ## Running now (here)
 Landing lanes first (A0 / ready candidates):
-- E1: openfus-touch-c (A0 via * Garage, first in line) ref=94675a5e9 [build] GATES_CORE=1, 47 gates --jobs=2, then INSTANT alone (~10 GB: kept from overlapping another big gate) -> claude/ci-results-openfus-touch-c
+- E1: openfus-touch-c (A0 via * Garage, first in line) ref=94675a5e9 [build] GATES_CORE=1, 47 gates --jobs=2, then INSTANT alone (~10 GB) -> claude/ci-results-openfus-touch-c
     SKIPPED-BROWSER: PRECISE (plane_shot.js -> headless Chromium), SHEETWORKER (drives Chrome) - DECLINED, though the job asked to run its browser gates "on your Chromium": this worker is node only. ROLLANIM and SIMWORKER run; their wall-clock rows are flagged.
-- E2: cc-gb (A0, claude/ready/card-contract-1) ref=e91248dec [build] GARAGEBUGS (--only=node: its plane_shot parts are not run) -> claude/ci-results-cc-gb
-    then deform-benchtorn-gates-card (for claude/ready/deform-benchtorn-1) ref=7116863e5, 15 gates, then -base on master 8dec759d6, 14 gates -> claude/ci-results-deform-benchtorn-gates-card / -base
-    SKIPPED-TIMING: DMGCERTCOST (a cost gate: a wall-clock ceiling + a headless-Chromium part). ACCEPT and DMGCERT run; each has one wall-clock row (ms < 50), flagged.
+- E2: deform-benchtorn-gates-base master 8dec759d6, 14 gates -> claude/ci-results-deform-benchtorn-gates-base
+- E3 (after E2): deform-benchtorn-gates-card2 (for claude/ready/deform-benchtorn-1) ref=d551ddf01, 15 gates -> claude/ci-results-deform-benchtorn-gates-card2
+    SKIPPED-TIMING on both sides: DMGCERTCOST (a cost gate: a wall-clock ceiling + a headless-Chromium part). ACCEPT and DMGCERT run; each has one wall-clock row (ms < 50), flagged.
+    (deform-benchtorn-gates-card on 7116863e5 was STOPPED at 09:57Z, 0/15 done, superseded by card2 as Deform asked.)
 Others:
-- skis-tr4 (A0-SKIS) ref=f4acb3d52 [build] land legs, started 08:58Z -> claude/ci-results-skis-tr4
 - labend-2 UNIFY re-run alone on 0f09fefae [build], ONLY unset (see the runner bug) -> claude/ci-results-labend-2 (unify_rerun.log)
-- deform-baron-after-b (Deform) ref=ec688973c -> claude/ci-results-deform-baron-after-b (deform-benchtorn-b done)
+- G: deform-benchtime-a (d551ddf01, fix vs master's 66_gen_cert.js) then deform-benchtime-baron (d4cf498fc, fix vs 74af347f0's) - timing probes, no limit, load printed (a busy machine) -> claude/ci-results-deform-benchtime-a, -baron
 
 ## RUNNER BUG found 08:58Z (WORKER-10's own): the gate list leaked into the gates' environment as ONLY=<list>
 - My custom-command template passed ONLY=<gate list> as an environment variable (for my summarizer). _unify_check.js and _glide_check.js read process.env.ONLY as a ROW filter, so UNIFY ran only its TABLE rows.
@@ -42,8 +42,11 @@ Others:
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
-- deform-fichebake-a  8eed46b8c: bake + fichediff + fiches_out/ (summary pending) -> claude/ci-results-deform-fichebake-a
-- deform-benchtorn-b  7116863e5: (see its branch) -> claude/ci-results-deform-benchtorn-b
+- cc-gb (A0, claude/ready/card-contract-1) e91248dec [build]: GARAGEBUGS PASS (its --only=node half, as run_gates runs it; the plane_shot page half not run - same scope as cc-m's master run) -> claude/ci-results-cc-gb
+- skis-tr4 (A0-SKIS) f4acb3d52 [build]: exit 0; both land legs end at t 1500 on DOWNWIND after 2 go-arounds (packed: 'no brakes on skis' 128/114 m left; powder: 'floating on the short field' 138/126 m left), no damage; flyDiy/ci/skis-tr4/ pushed whole -> claude/ci-results-skis-tr4
+- deform-baron-after-b  ec688973c: probe exit 0, whole output in its summary -> claude/ci-results-deform-baron-after-b
+- deform-fichebake-a  8eed46b8c: 44 of 44 baked, fichediff '44 fiches, 0 verdicts changed', 43 physics.json changed (fiches_out/ + index.json pushed) -> claude/ci-results-deform-fichebake-a
+- deform-benchtorn-b  7116863e5: GATE BENCHTORN: PASS; bt.log + b22.log -> claude/ci-results-deform-benchtorn-b
 - labend-6 FINAL (UNIFY re-run 09:23Z with its flight rows): 5 PASS (TESTFIELD, LABEND, ONEWAYLAND, BUILT, COMMITHYGIENE), 3 FAIL (LINEUP 6 rows, TAKEOFF 1 row, UNIFY 5 rows: STRIP x4 + TAIL x1, HOME>tw_ski 'asked short' flown normal / judged NO), 0 NO VERDICT -> claude/ci-results-labend-6 (unify.log)
 - skis-tr3 (A0-SKIS) 58211289f [build]: exit 0; skis_powder and skis_packed land legs both end at t 1500 on DOWNWIND after 2 go-arounds (powder: 'floating on the short field', 137/120 m left; packed: 'no brakes on skis'), no damage; flyDiy/ci/skis-tr3/ pushed whole -> claude/ci-results-skis-tr3
 - deform-bench22-a  master 8dec759d6: probe exit 0, the 'before' table in its summary -> claude/ci-results-deform-bench22-a
