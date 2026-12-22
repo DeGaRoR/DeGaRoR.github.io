@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: ALIVE, idle (waiting for job messages)
-- updated: 2026-12-22T10:12:18Z (UTC)
+- state: ALIVE, busy
+- updated: 2026-12-22T10:32:07Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none
-- last progress: 2026-12-22T10:12:18Z deform-cert-a DONE; all jobs finished
+- running job: sidelate-1 (from * World, WS-369; world/road-side ac0ea8277 vs master 8dec759d6, 13 gates, built, --jobs=2, sides in turn)
+- last progress: 2026-12-22T10:32:07Z started (branch side first)
 - queue: empty
 
 ## Finished jobs
