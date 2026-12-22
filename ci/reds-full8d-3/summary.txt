@@ -8,6 +8,8 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
 ##### L3 exit 0 (19:09:30)
 ##### L4 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NAV,FITMANUAL,BLUEPRINT,ROCKDARK,RPM,INTERIORCUT,FLOATS,KITHOST,WINGROWS,PANELGEAR,TANKBAYS,SAILPLANE,LODS,TOWNKIT (19:09:34)
 ##### L4 exit 0 (19:12:20)
+##### L5 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSEOVER,PHYSPAGES,DMGFABRIC,COVERGROW,PREMISES,DESIGNSIM,PILLAR,POD,DRIVE-TRIP,REALBAND,STICKERFIT (19:12:24)
+##### L5 exit 1 (19:35:16)
 
 == one row per gate (own GATE line):
   CUTFOLD          | PASS
@@ -52,20 +54,20 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
   SAILPLANE        | PASS
   LODS             | PASS
   TOWNKIT          | PASS
-  WEARPRICE        | -
-  ROUGHWHEEL       | -
-  HYDROTRIM        | -
-  DMGNOSEOVER      | -
-  PHYSPAGES        | -
-  DMGFABRIC        | -
-  COVERGROW        | -
-  PREMISES         | -
-  DESIGNSIM        | -
-  PILLAR           | -
-  POD              | -
-  DRIVE-TRIP       | -
-  REALBAND         | -
-  STICKERFIT       | -
+  WEARPRICE        | PASS
+  ROUGHWHEEL       | PASS
+  HYDROTRIM        | PASS
+  DMGNOSEOVER      | PASS
+  PHYSPAGES        | PASS
+  DMGFABRIC        | PASS
+  COVERGROW        | PASS
+  PREMISES         | PASS
+  DESIGNSIM        | FAIL
+  PILLAR           | PASS
+  POD              | PASS
+  DRIVE-TRIP       | PASS
+  REALBAND         | FAIL
+  STICKERFIT       | PASS
   STABILATOR       | -
   PROCURE          | -
   RODROW           | -
@@ -95,6 +97,14 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
   DERIVED (a part of the 42 aeroplanes, a process each) - a row per aeroplane:
 
 == every FAIL row, word for word:
+--- DESIGNSIM: FAIL
+    FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+    FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0177 /s (bank doubling stable vs 39.2 s)
+  DESIGNCHECK: 0/2 ok, 2 FAIL
+--- REALBAND: FAIL
+    FAIL dc3r moved, the core changed (3fce445188586285 -> 95a7e78978130e6d): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+    FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+    FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
 
 OOM kills since the container restart: 3
   [ 7031.819795] Memory cgroup out of memory: Killed process 23669 (node) total-vm:57949920kB, anon-rss:4661668kB, file-rss:33548kB, shmem-rss:0kB, UID:0 pgtables:34128kB oom_score_adj:0
