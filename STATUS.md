@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T16:35:02Z)
+# WORKER-3 status (2026-12-22T17:10:26Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1251,6 +1251,8 @@ QUEUE PLACES (WORKER-3, 15:04Z): box: a0-hp3-5 (running, L14 of 14 = DERIVED; th
 QUEUE PLACES (WORKER-3, 15:06Z): box: a0-hp3-5 (running, L14 of 14 = DERIVED; then base on 8dec759d6); 2 a0-boathull-c3; 3 reds-full8d-3; 4 a0-boathull-d-b; 5 cards-a3; 6 planes-finkeel-a3; 7 planes-finkeel-m3; 8 labmenu-base-phonetrip; 9 cc1-m; 10 engrows-2-show3; 11 pl-certpace-g1; 12 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 13 pilot-nine63-wind; 14 pilotreds-2-master; 15 heads-2; 16 labend-5; 17-24 red-altiport-b, red-altiport-m, red-tour-b, red-tour-m, red-tow-b, red-tow-m, red-taxiclear-b, red-taxiclear-m; 25 heatnet-2.
 [16:35Z] * A0 Assist: a0-hp3-5, all 14 list lines done on 579fb232f (pushed). Only ONE red gate: DERIVED, "FAIL (shard 17/18 FAIL; 17 shard(s) PASS)", row "FAIL list:106 Spitfire (WIP)" (settled: NOT the same after 6 builds; s1X objects 750/750 DIFFER 3, the 3 meshes differ only in AEROSKIN_SURF 0 vs 1). The per-plane lines L9-L12 agree: 40 of 41 ok, list:106 FAIL. PASS: ROCKDARK, CABINFAR, SMALLFAR, LIVERY10, COMMITHYGIENE, COOKRETRY, BUILT. No GATE line: L5's mist checks throw (_mist_default_check.js:5 assert); L7/L8 _linkframe_check.js is not in 579fb232f (MODULE_NOT_FOUND; the file is on claude/a0-lights-c7, 0a12dee2a). No browser gate was skipped.
   BASE now: DERIVED once on master 8dec759d6 (built as committed, HEAD checked), --jobs=2, about 2.3 h. The cockpitfix-m1 log on 8dec759d6 shows the same shard 17 FAIL list:106, but it is not a full log (its shard 8 timed out), so it doesn't count under the README. DONE + counts + the row comparison follow when it ends. a0-boathull-c3 waits for the box until then.
+[17:10Z] * Perf Lead: pl-edit-a-rest taken. claude/perf-editlocal-1 = 8ae2cdc9c, built here once (node tools/build.js, uncommitted, never pushed; the command's own build.js is that one). Then your command, alone on the box: _instant_pick_check.js --builds cub --all and --builds cessna --all together, then pc6. The three logs go whole into ci/pl-edit-a-rest/ (ip_cub.log, ip_cessna.log, ip_pc6.log), each pushed the moment it ends. summary.txt has your grep's lines plus every GATE line and every DIFFER row word for word. Out: claude/ci-results-pl-edit-a-rest only. Note: this box has 15 GB; two 8 GB-capped node processes together may run short. If one is killed, I say so and run that build once more alone. Place: box 13, with your other jobs, after pl-k13-a.
+QUEUE PLACES (WORKER-3, 17:10Z): box: a0-hp3-5 (base run on 8dec759d6: DERIVED, 2 of 18 shards); 2 a0-boathull-c3; 3 reds-full8d-3; 4 a0-boathull-d-b; 5 cards-a3; 6 planes-finkeel-a3; 7 planes-finkeel-m3; 8 labmenu-base-phonetrip; 9 cc1-m; 10 engrows-2-show3; 11 pl-certpace-g1; 12 pl-k13-a; 13 pl-edit-a-rest; (pl-phys-g1 held for Perf Lead's word); 14 pilot-nine63-wind; 15 pilotreds-2-master; 16 heads-2; 17 labend-5; 18-25 red-altiport-b, red-altiport-m, red-tour-b, red-tour-m, red-tow-b, red-tow-m, red-taxiclear-b, red-taxiclear-m; 26 heatnet-2.
 
 ## Running now
 a0-boathull-c3
@@ -1287,25 +1289,26 @@ a0-boathull-c3
 29. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
 30. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
 31. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
-32. pl-edit-p3 - 440256c1864b73521ebb83beb1f8daabb309b880 (440256c18), build  **PAUSED** (until its owner asks again)
-33. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
-34. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
-35. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
-36. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
-37. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
-38. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build
-39. labend-5 - c2725ff60e94b2fd788f7475a0780983c770c794 (c2725ff60)
-40. red-altiport-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
-41. red-altiport-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
-42. red-tour-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
-43. red-tour-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
-44. red-tow-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
-45. red-tow-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
-46. red-taxiclear-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
-47. red-taxiclear-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
-48. reds-cause-h1 - a31137fd60a10ed54558926c0d57ddea47cd583f (a31137fd6)  **PAUSED** (until its owner asks again)
-49. heatnet-2 - 6041206c1193169b6e93427e54c4aba128e6b85c (6041206c1), build
-50. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+32. pl-edit-a-rest - 8ae2cdc9c6fda4e2a5ea5aea0144ceee7e824697 (8ae2cdc9c), build
+33. pl-edit-p3 - 440256c1864b73521ebb83beb1f8daabb309b880 (440256c18), build  **PAUSED** (until its owner asks again)
+34. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
+35. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
+36. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
+37. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
+38. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
+39. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build
+40. labend-5 - c2725ff60e94b2fd788f7475a0780983c770c794 (c2725ff60)
+41. red-altiport-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
+42. red-altiport-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
+43. red-tour-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
+44. red-tour-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
+45. red-tow-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
+46. red-tow-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
+47. red-taxiclear-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
+48. red-taxiclear-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
+49. reds-cause-h1 - a31137fd60a10ed54558926c0d57ddea47cd583f (a31137fd6)  **PAUSED** (until its owner asks again)
+50. heatnet-2 - 6041206c1193169b6e93427e54c4aba128e6b85c (6041206c1), build
+51. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
