@@ -21,9 +21,12 @@ ok(/if \(GF_BOOT && LAB\.gfS\.cloudEarly\) \{ const t0 = perfNow\(\); cloudsWarm
   '1k the clouds\' first draw is inside the boot (the recheck step), the page waiting for the GPU there - not behind the garage');
 ok(/const GF_BOOT = LAB\.gf && !GARAGE_ONLY;/.test(src), '1b the boot asks one constant (GF_BOOT), false without the switch');
 const sites = (src.match(/!GARAGE_ONLY && !GF_BOOT/g) || []).length;
-ok(sites === 6, '1c six boot sites leave the world out under it (the world\'s steps, the parked captures, the settled prelink, images / upload / worldCompile, first light, the craft\'s programs) and no other', sites + ' sites');
+// (RE-PINNED 22 Dec, GATE ROUNDTRIP: a seventh site - the side hangars at their stages, the roll-out's 'restore' trip step, run by the
+//  boot after the world's steps as garage-first's GF_IDS always did; roll-out 1 found its key unrecorded and ran it)
+ok(sites === 7, '1c seven boot sites leave the world out under it (the world\'s steps, the side hangars, the parked captures, the settled prelink, images / upload / worldCompile, first light, the craft\'s programs) and no other', sites + ' sites');
 for (const [re, what] of [
   [/if \(!GARAGE_ONLY && !GF_BOOT\) for \(const id of \['world', 'town', 'parking', 'trees', 'ring', 'settle'\]\) bootTripStep\(id\);/, 'the world\'s steps'],
+  [/if \(!GARAGE_ONLY && !GF_BOOT\) bootTripStep\('restore', 'hangars'\);/, 'the side hangars'],
   [/if \(!GARAGE_ONLY && !GF_BOOT && !PHONE_FLY\) bootStep\('parked',/, 'the parked captures'],
   [/if \(!GARAGE_ONLY && !GF_BOOT\) for \(const id of \['images', 'upload', 'worldCompile'\]\) bootTripStep\(id\);/, 'images / upload / worldCompile'],
   [/if \(!GARAGE_ONLY && !GF_BOOT\) bootTripStep\('frames'\);/, 'first light'],

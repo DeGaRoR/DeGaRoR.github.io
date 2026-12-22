@@ -563,7 +563,22 @@ const ALLOW = [
   // perObjectFrustumCulled (G585) - each uploads its visible-instance list at every draw, per camera (main + cascades):
   // taxi ~588 K -> ~779 K bytes a frame (Cub, 23:55 fold measure); upTo = measured + 5 %. The fix is ticket debris-batch-uploads
   { key: 'taxi/bytes.texSubImage2D', build: 'cub', upTo: 818000, why: 'the 131 debris (the user 26 Oct): G585 BatchedMesh visible-list uploads per draw (ticket debris-batch-uploads)', g: 'G2991' },
-  { key: 'taxi/bytes.texSubImage2D', build: 'cessna', upTo: 825000, why: 'the 131 debris (the user 26 Oct): G585 BatchedMesh visible-list uploads per draw (ticket debris-batch-uploads)', g: 'G2991' }
+  { key: 'taxi/bytes.texSubImage2D', build: 'cessna', upTo: 825000, why: 'the 131 debris (the user 26 Oct): G585 BatchedMesh visible-list uploads per draw (ticket debris-batch-uploads)', g: 'G2991' },
+  // GATE ROUNDTRIP (22 Dec, A0): THE SIDE HANGARS AT THEIR STAGES IN THE BOOT. The roll-out's 'restore' trip step (RESTORE, 13 Nov:
+  // restoreSettleNow, WF.setPlayerSheds, shedTexWarm) joined TRIP_STEPS but never the old boot's list (garage-first's GF_IDS - the
+  // real page's default - always ran it before the first roll-out), so roll-out 1 after the boot ran it: ROUNDTRIP's "runs NO step"
+  // red. The boot now runs it (step 'hangars'): its 244 GL calls there, and the garage's frames after the boot draw the side
+  // hangars the default page already drew (measured on c4c17a7b0 vs its base, W4 a0-rt-fix-2: landing +885 / +991 draws, firstFrame
+  // +82 / +114); roll-out 1's restore (116 GL calls) and landing (90 draws, 1162 GL calls) fall to 0
+  { key: 'boot/garage:hangars/gl.calls', build: '*', upTo: 260, why: 'the side hangars at their stages, run by the boot (was roll-out 1\'s restore step)', g: 'ROUNDTRIP' },
+  { key: 'boot/garage:firstFrame/draws.total', build: '*', rise: 130, why: 'the side hangars, placed by the boot, in the garage\'s first frame', g: 'ROUNDTRIP' },
+  { key: 'boot/garage:firstFrame/three.frustumTests', build: '*', rise: 140, why: 'the side hangars, placed by the boot, in the garage\'s first frame', g: 'ROUNDTRIP' },
+  { key: 'boot/garage:landing/bytes.bufferData', build: '*', upTo: 200000, why: 'the side hangars\' meshes go up in the garage\'s frames after the boot (were roll-out 1\'s)', g: 'ROUNDTRIP' },
+  { key: 'boot/garage:landing/bytes.uniforms', build: '*', rise: 95000, why: 'the side hangars drawn in the garage\'s frames after the boot', g: 'ROUNDTRIP' },
+  { key: 'boot/garage:landing/draws.total', build: '*', rise: 1050, why: 'the side hangars drawn in the garage\'s frames after the boot', g: 'ROUNDTRIP' },
+  { key: 'boot/garage:landing/gl.calls', build: '*', rise: 2050, why: 'the side hangars drawn in the garage\'s frames after the boot', g: 'ROUNDTRIP' },
+  { key: 'boot/garage:landing/three.frustumTests', build: '*', rise: 1080, why: 'the side hangars drawn in the garage\'s frames after the boot', g: 'ROUNDTRIP' },
+  { key: 'boot/garage:restore/three.updateMatrixWorld', build: 'cessna', rise: 30, why: 'the side hangars in the world scene the certificate step\'s walk passes', g: 'ROUNDTRIP' }
 ];
 
 // ---- the census: one build, the page in node ---------------------------------------------------------------
