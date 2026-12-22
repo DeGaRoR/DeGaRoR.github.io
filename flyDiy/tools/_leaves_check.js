@@ -38,7 +38,8 @@ const F = [], lines = [];
 const ok = (cond, label, info) => { lines.push((cond ? '  ok   ' : '  FAIL ') + label + (info ? ' - ' + info : '')); if (!cond) F.push(label); };
 
 // the cards that move (WS-237's report: beaver and spitfire_wip 3 leaves, the DC-3 candidate 4)
-const MOVED = ['builds/candidates/dc3_2026-10.json', 'builds/player/beaver_2026-12-04.json', 'builds/player/spitfire_wip_2026-12-04.json'];
+const MOVED = ['builds/candidates/dc3_2026-10.json', 'builds/player/beaver_2026-12-04.json', 'builds/player/spitfire_wip_2026-12-04.json',
+               'builds/player/dc3_v3_2026-12-21.json'];   // NEW-CARDS-3 (21 Dec): the user's DC3 v3 flies a 4-leaf spring tailwheel
 
 const baked = {};
 const specOf = (key, n) => {
