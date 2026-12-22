@@ -1,0 +1,8 @@
+settle (step 1) on e633fb277: GATE DMGSETTLE: FAIL
+FAIL rows, word for word:
+  FAIL  jodel trunk-0: every detached piece still at 15 s (fastest 0.358 m/s)
+  FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.114 m/s)
+
+run on WORKER-4 itself (its light lane, beside agleg-1's master side); the 40-gate halves follow on helpers
+ref e633fb2778755d27fe88740e2b0a54731beb2e8a (claude/deform-settle-wip), HEAD e633fb2778755d27fe88740e2b0a54731beb2e8a, checked; build exit 0 (2026-12-22T15:49:19Z); check: cd flyDiy && node tools/_dmg_settle_check.js 2>&1 (timeout 1800), exit 1, 2026-12-22T15:49:21Z to 2026-12-22T15:52:23Z; nproc 4; node v22.23.5
+git status --porcelain of the checkout after (never committed): 5 entries
