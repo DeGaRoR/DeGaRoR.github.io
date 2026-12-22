@@ -1001,7 +1001,7 @@ function makePilot(sim, def, world, opts) {
   // G381: the arc turn in progress, the latched level altitude before the
   // slope, the flare's own integrator / cap / timescale, a three-point flag
   let finalLevel = null;
-  let flThr0 = 0, flWI = 0, flDI = 0, flSI = 0, flAF = 0;   // G3079 (FLOATS-FIX, PERSONA-2 G2462's): the water flare's power - the approach throttle at the flare's start, its integrator; flDI: G2385, its drift integrator
+  let flThr0 = 0, flWI = 0, flDI = 0, flSI = 0, flAF = 0, flOnS = false;   // G3079 (FLOATS-FIX, PERSONA-2 G2462's): the water flare's power - the approach throttle at the flare's start, its integrator; flDI: G2385, its drift integrator
   let flDbg = null;
   let flThPk = 0, flI = 0, flCap = 0, flTau = 3.2, flVsF = 0, tdThree = false, altG = 0, flH0 = 1;   // altG: GTRAM, the altiport's grade at the aim; flH0: STOL-PILOT, the flare's entry height
   // G381.1: the power assist on the approach (see apply)
@@ -6144,7 +6144,7 @@ function makePilot(sim, def, world, opts) {
           }
         }
         if (flareArm) {
-          go('FLARE'); thFlare0 = th; flThr0 = c.thr; flWI = 0; ap.flVs0 = Math.min(-(A.altiSink ?? 0.8), vcg[1]);
+          go('FLARE'); thFlare0 = th; flThr0 = c.thr; flWI = 0; flOnS = false; ap.flVs0 = Math.min(-(A.altiSink ?? 0.8), vcg[1]);
           // G2460: A FINAL THE EXPERT WOULD HAVE FLOWN AGAIN, LANDED BY A PERSON WHO DECIDES LATE (decisionK > 1), IS SAID:
           // its dwell past the expert's (PILOT_STAB.dwell) and the reason
           if (ap.report.stab && stabPk > PILOT_STAB.dwell && !ap.report.stab.committed) ap.report.stab.tolerated = stabWhy + ' (' + stabPk.toFixed(1) + ' s)';
@@ -6373,7 +6373,11 @@ function makePilot(sim, def, world, opts) {
           // sink to -0.4 at 3.5 m, floated and bled the speed: 1.41-1.82 - the pull alone does not land it: flareNoPushHi above)
           if (highThrust && q <= 0 && th < thC - (A.flareSagTh ?? 0.017) && ev > 0.2) SV.IthGain = Math.max(SV.IthGain ?? 0, A.flareSagIth ?? 10);
           flDbg = { vsC, thC, sinkF, cap: flCap };   // the trace's FLARE columns (pilot_trace: hdotC = vsC, thC)
-          if (altG > 0 && !slopeStol) engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'SPD', { pitch: thC, bank: flBank, ias: 0.95 * ap.VAppr });   // GTRAM: the round-out onto the slope is flown on power
+          // NINE-STRIPS-FLARE 2 (22 Dec, A0's trace skis-tr4): SHORT OF THE THRESHOLD A SLOPE'S FLARE IS FLOWN AS MASTER FLEW IT - on the speed (GTRAM).
+          // With the slope's floor, cap and lead keyed on onSlope the flat STOL law still ran over the valley: the PC-6 onto Ardent flared 146 m
+          // short over ground rising 28 %, sat on that law's cap (its approach's + 0.4 = 0.52), crossed at 26.4 m/s and floated ~70 m (master: 0.07-0.22
+          // on the speed, 22 m/s, stopped in 89 m). The SET law takes over at the threshold from the throttle the speed hold had there
+          if (altG > 0 && !onSlope) engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'SPD', { pitch: thC, bank: flBank, ias: 0.95 * ap.VAppr });   // GTRAM: the round-out onto the slope is flown on power
           else if (sim.hydro) {
             // G3079 (FLOATS-FIX; PERSONA-2 G2462's law, alone): ON THE WATER THE FLARE IS FLOWN ON POWER (FAA-H-8083-23, the
             // seaplane handbook: the touchdown in a slightly nose-high attitude at a low rate of descent, power controlling
@@ -6388,7 +6392,8 @@ function makePilot(sim, def, world, opts) {
           // on its three-point cap (3.4 deg; the nose 2.5) from 3.7 m down, the sink asked 0.70 and flown 0.95-1.21 on idle -
           // touched at 1.19-1.71 m/s whatever the pull (the reflex, the no-push margin). The approach throttle kept and trimmed on
           // the sink (up to flareHiThrUp, 0.15, over it: the line pitches the nose down on more), closed at the touch
-          else if (ap.stolFld || ap.feelFld || highThrust || slopeStol) {
+          else if (ap.stolFld || ap.feelFld || highThrust || onSlope) {
+            if (onSlope && !flOnS) { flOnS = true; flThr0 = c.thr; flWI = 0; }   // (NINE-STRIPS-FLARE 2: from the speed hold's throttle at the threshold)
             // STOL-PILOT: A STOL FLARE IS FLOWN ON POWER (the bush pilot's "dragged in" arrival; FAA-H-8083-3: the power
             // holds the sink while the attitude comes up, closed at the touch). Measured on the showcase Cub: on the idle
             // flare G970's slow-arrival cushion (apAssist, 0.40 under 1.15 Vs0) held 13.7 m/s = 1.13 Vs0 to the wheels; with
