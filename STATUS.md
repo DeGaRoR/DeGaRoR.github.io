@@ -1,14 +1,13 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T11:09:53Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 11.56 11.41 10.71
+- State: ALIVE. Updated: 2026-12-22T11:40:08Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.90 4.38 6.02
 
 ## Running now (here)
 Landing lanes first (A0 / ready candidates):
 - E1: openfus-touch-c (A0 via * Garage, first in line) ref=94675a5e9 [build] GATES_CORE=1, 47 gates --jobs=2, then INSTANT alone (~10 GB) -> claude/ci-results-openfus-touch-c
     SKIPPED-BROWSER: PRECISE (plane_shot.js -> headless Chromium) - DECLINED, though the job asked to run its browser gates "on your Chromium": this worker is node only. ROLLANIM and SIMWORKER run; their wall-clock rows are flagged.
     SHEETWORKER: I first held it back as a browser gate - WRONG (run_gates gives it no --browser: node, worker_threads). It runs alone right after E1 in the same tree and joins this summary.
-- E2: deform-benchtorn-gates-base master 8dec759d6, 14 gates (SKIPPED-TIMING: DMGCERTCOST; ACCEPT and DMGCERT run, one wall-clock row each flagged) -> claude/ci-results-deform-benchtorn-gates-base
 
 ## Dropped (as the requesters asked)
 - deform-benchtorn-gates-card (7116863e5): stopped 09:57Z at 0/15, superseded -> its branch says so. deform-benchtorn-gates-card2 (d551ddf01): dropped before it started (Deform 10:1xZ: superseded; the card battery comes later as a new job); no branch.
@@ -28,7 +27,7 @@ Landing lanes first (A0 / ready candidates):
 - Lost to it: deform-buildtime-a (its worktree was never made, so the probe ran in the wrong folder; output lost), a0-boathull-keel2 and deform-buildtime-b (worktree add failed), skis-tr2 ("cd: flyDiy: No such file").
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
-## Lane S (serial, starts when E1, E2 and the openfus SHEETWORKER end): ninefl-2 -> roster-base P3 -> thrplate-1 -> ws498-1 -> deform-benchworker-gates
+## Lane S (serial, beside E1 since 11:45Z; each job holds while openfus's INSTANT step, ~10 GB, runs): ninefl-2 (RUNNING) -> roster-base P3 -> thrplate-1 -> ws498-1 -> deform-benchworker-gates
 - deform-benchworker-gates (Deform, WS-513) ref=6c3f08a63 [build, uncommitted] 15 gates --jobs=2 + _benchtorn_check --selftest -> claude/ci-results-deform-benchworker-gates
     SHEETWORKER runs (node as run_gates runs it). SKIPPED-TIMING: BENCHTIME, DMGCERTCOST. DECLINED: its 'commit ONLY the built files ... push claude/deform-benchworker-built' step (this worker never commits or pushes built files) - someone allowed to commit built files must make that branch.
 
@@ -50,6 +49,7 @@ Landing lanes first (A0 / ready candidates):
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-benchtorn-gates-base  master 8dec759d6 [build]: 12 PASS, 1 FAIL (ENGCONFIG 7 rows: quad never wings-level on the downwind; pushpull/trimotor/four cards DIFFER from the saved file), 1 NO VERDICT (DMGDRIVE cut at 1800 s, only ok rows before the cut); SKIPPED-TIMING DMGCERTCOST -> claude/ci-results-deform-benchtorn-gates-base
 - agleg-dmg (A0, WS-482) 165b22a63 vs master 28eb53644: Super Petrel xw/circ/ops/bracket/rows, 10 runs exit 0; branch and master results BYTE-IDENTICAL on all 5 parts (no GATE line: raw parts). The gate's petrel key is the fixture superpetrel_V4_1.json (the branch changes V4_2) -> claude/ci-results-agleg-dmg
 - dc3v3-rb (A0) a7ba2a271 [build]: real_check dc3r --quick x2, both exit 0; same figures, NOT byte-identical: beyond clock fields, shape.drawn.points 132457 vs 132456 -> claude/ci-results-dc3v3-rb
 - deform-sheetworker-pair: SHEETWORKER PASS + --selftest PASS (6 planted faults caught) on master 8dec759d6 AND on benchworker-wip 6c3f08a63 (4 PASS) -> claude/ci-results-deform-sheetworker-pair
