@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: ALIVE, busy
-- updated: 2026-12-22T13:01:59Z (UTC)
+- updated: 2026-12-22T13:10:10Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-hp3t2-tc3 (TREECRASH K=1, last shard) AND sidecap-2 (PATCHWORKER alone) AND sidecap-3 (from * World; world/road-side 10914f8f8)
-- last progress: 2026-12-22T13:01:59Z sidecap-3 started
+- running job: sidecap-3 (from * World; world/road-side 10914f8f8)
+- last progress: 2026-12-22T13:10:10Z reds-hp3t2-tc3 + sidecap-2 DONE
 - queue: 1. reds-43m-1 (from * A0 REDS; ref 3fa6b906fa03; starts when the box is free for SIMWORKER-EDGES ~8.5 GB)
 
 ## Finished jobs
@@ -18,6 +18,8 @@
 - deform-cert-a (from * Deform; c5fa383ed built, run_gates_long 10800 s): 41 PASS, 15 FAIL, 0 NO VERDICT (rows; GLIDE 4 shards, DMGUPLOAD 3 shards), SKIPPED-TIMING BENCHTIME, SKIPPED-BROWSER DMGGLASS. FAIL: ARCHETYPES DMGCLUSTERS DMGGEAR DMGSCAR ENGTORQUE HITBOX JOINPARITY LINEUP MISSIONFEAS OBSTACLE POD RADIALDIV SKIS STOL (HITBOX's red row is a wall-clock comparison, run beside a bake - see summary NOTE). Line g2 cut once by a worker restart and re-run whole. out: claude/ci-results-deform-cert-a @ be8b2f6cbc12
 - sidelate-1 (from * World, WS-369; world/road-side ac0ea8277 vs master 8dec759d6, built, --jobs=2, sides in turn): branch 8 PASS 5 FAIL | master 8 PASS 5 FAIL; NO row red on the branch only; CONTACT 'Jolene road side' red on master only (cured); CONTACT (6 rows), TERRAINMATCH, PREMRASTER, PREMCOOK, FRAMECOST red on both; PATCHWORKER from solo re-runs (OOM at --jobs=2), PASS both. out: claude/ci-results-sidelate-1 @ 9f5713e844e3
 - sidecap-1 (from * World, WS-369; world/road-side f8e7df6dc, built; vs sidelate-1): 3 FAIL, 5 PASS. CONTACT 'Jolene road side' stays CURED. NEW red only here: PAVEMENT 'beside an 8 m drop no vertex climbs more than SIDE.cap 0.5 m (584 raised, the most 1000 mm)'; lift.js log max lift 1.000 m (many roads). CONTACT (6 rows), TERRAINMATCH unchanged (red on master too); PATCHWORKER alone PASS. out: claude/ci-results-sidecap-1 @ 619cba79e333
+- reds-hp3t2-tc3 (from * A0 REDS; ref 100397105331, build b84c8a8a5702 as expected): TREECRASH K=default shard0 PASS, shard1 FAIL (cub/trunk25, metal/trunk0 vs reference), shard2 FAIL (load test); K=1 the same shape (shard0 PASS, 1+2 FAIL, rows word for word in summary). out: claude/ci-results-reds-hp3t2-tc3 @ a067f438b49b
+- sidecap-2 (from * World, WS-369; world/road-side 28f412816; vs sidecap-1 + master): 3 FAIL, 5 PASS. PAVEMENT '8 m drop' row now PASS (most 500 mm); NEW red only here: PAVEMENT 'over the drawn ground beside a bank (719 of 15360 samples under it ... to 196 mm)'; CONTACT 'Jolene road side' stays cured; CONTACT/TERRAINMATCH as before; PATCHWORKER alone PASS; lift.js DROPPED on World's word. out: claude/ci-results-sidecap-2 @ beb9c3e98651
 
 ## Declined
 (none)
