@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 18630d45413accb6
+// body-sha256: a0fb464863e73856
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -5467,13 +5467,19 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
       obstacles.add({ x: b.x, z: b.z, yaw: -b.rot, y0: terrainH(b.x, b.z), shape: sh, tag: 'settle' });
     }
   }
+  // PHYS-FAST (Perf Lead, 22 Dec): the solver asks this every substep (75 a frame on the Cub) - nine keys built as strings and nine
+  // Map lookups each time. The grid is filled once above and never changes, so the same cell gives the same list in the same order:
+  // the last cell's answer is kept and handed out again while the aeroplane stays in it (the same numbers, the same order)
+  let tnCx = NaN, tnCz = NaN; const tnLast = [];
   function treesNear(x, z, out) {
-    out.length = 0;
     const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
+    if (cx === tnCx && cz === tnCz) { out.length = 0; for (let i = 0; i < tnLast.length; i++) out.push(tnLast[i]); return out; }
+    out.length = 0;
     for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
       const cell = grid.get(`${cx + a},${cz + b}`);
       if (cell) for (const i of cell) out.push(i);
     }
+    tnCx = cx; tnCz = cz; tnLast.length = 0; for (let i = 0; i < out.length; i++) tnLast.push(out[i]);
     return out;
   }
 
@@ -18002,11 +18008,6 @@ function makeSim(def, world) {
                   : typeof GEN_DAMAGE_DEFAULT !== 'undefined' && GEN_DAMAGE_DEFAULT)) === true && typeof GEN_CRASH !== 'undefined';
   // G1883 (DMG-WINDBREAK): the instruments' hooks (sim.onSubstep, sim.damagePush) - null unless a reader asks
   let subHook = null, tkPush = null;
-  // AEROSTEP (the user 22 Dec, to reach real time on weak laptops: "sounds tempting... if differences are minor over the small circuit, then OK";
-  // one model for the Lab and the full game): the air's forces computed on every AEROSTEP-th substep of a frame and held between (the air moves
-  // slowly next to the structure; the beams stay at full rate). 1 = master's own loop, bit for bit. params.aerostep, else the page's ?aerostep
-  const AEROSTEP = Math.max(1, Math.min(8, ((P_.aerostep ?? P_.aeroStep ?? (typeof FLYDIY_AEROSTEP === 'number' ? FLYDIY_AEROSTEP : 3)) | 0) || 1));   // TEST BRANCH DEFAULT 3 (a0-hp-test, for the user's laptop test tonight); master's default stays 1 until the flight gates pass
-  let aeroK = 0, aeroHeld = false, fA = null;
   // (and the trunk contact's crush state, G1883 below: each member's deepest intrusion and the substep it was last in contact)
   const TK_RU = 10, tkIm = new Float64Array(beams.length), tkIt = new Int32Array(beams.length).fill(-2);
   let tkSub = 0;
@@ -21088,7 +21089,7 @@ function makeSim(def, world) {
       // Tper * nE spread evenly, to the bit.
       const lev = LEV;
       const EO = ENG_OF, cnt = ENG_CNT;   // (constant per def: hoisted, PHYSICS PERF 2026-09-24)
-      const Ti = out.thrustPer; Ti.length = nE;
+      const Ti = out.thrustPer; if (Ti.length !== nE) Ti.length = nE;   // (PHYS-FAST: a length write every substep is not free)
       T = 0;
       for (let i = 0; i < nE; i++) {
         // the panel arc: a stopped engine pulls nothing (every engine runs
@@ -22238,18 +22239,18 @@ function makeSim(def, world) {
     // between two spare nodes
     bmW = BEAM_SIMD_ON && n + 2 <= BEAM_SIMD_N && nb <= BEAM_SIMD_B ? beamSimd() : null;
     if (bmW === null) return;
-    const W = bmW;
+    const W = bmW; bmWF = W.F.subarray(0, N3B);   // (PHYS-FAST: the module's forces as one view, made once a frame, for the block copy back)
     for (let i = 0; i < nb; i++) { const j = i * 3; W.A[i] = bmA[i] * 8; W.B[i] = bmB[i] * 8; W.L0[i] = bmN[j]; W.K[i] = bmN[j+1]; W.C[i] = bmN[j+2]; W.T[i] = bmT[i] === 1 ? -1n : 0n; }
     if (nb & 1) { W.A[nb] = N3B * 8; W.B[nb] = (N3B + 3) * 8; W.L0[nb] = 1; W.K[nb] = 0; W.C[nb] = 0; W.T[nb] = 0n;
       for (let k = 0; k < 6; k++) W.P[N3B + k] = W.V[N3B + k] = W.F[N3B + k] = 0; W.P[N3B + 3] = 1; }
   }
   const N3B = n * 3, BEAM_SIMD_ON = !(P_.beamSimd === false);   // (params.beamSimd false: the plain loop, a gate's control)
-  let bmW = null;
+  let bmW = null, bmWF = null;
   function beamPassFlat() {
     if (bmW !== null) {
       bmW.P.set(p); bmW.V.set(v); bmW.F.set(f);
       if (bmW.run(nb) === 1) {
-        const F = bmW.F; for (let i = 0; i < N3B; i++) f[i] = F[i];
+        f.set(bmWF);   // (PHYS-FAST: the forces back in one block copy - the same numbers - not a loop of N3B)
         if (subOut) { const S = bmW.S; for (let i = 0; i < nb; i++) bmS[i] = S[i]; }
         return;
       }
@@ -22275,15 +22276,27 @@ function makeSim(def, world) {
     }
   }
   function beamStrains() { for (let i = 0; i < nb; i++) { const b = beams[i]; b.strain = (bmS[i] - b.L0) / b.L0 * b.sK; } }
+  // AEROSTEP (the user, 22 Dec, on the EliteBook's physics: "sounds tempting. The only thing I wanna avoid is a significantly
+  // different flight behaviour between workshop and world... If you think differences are minor over the small circuit, then OK"):
+  // THE AIR'S FORCES ARE WORKED OUT EVERY AERO_K-TH SUBSTEP, and held for the substeps between. The substeps are as many as the
+  // STRUCTURE asks (its stiffest member's stability bound, 4500 a second on the Cub); the air changes on the aeroplane's own time -
+  // a gust, a pitch, a roll - tens of milliseconds, so 1500 evaluations a second still sample it twenty times over its quickest
+  // motion. The aero pass was a third of the step. ONE MODEL FOR EVERYONE: the Lab and the full game, on every machine (never a
+  // weak-PC mode - the difference the user forbids). What is held is the pass's force on each node (the weight is not: it is
+  // written fresh every substep, the fuel burning); the pass keeps no clock of its own (no dt inside), so nothing integrates
+  // wrongly between. AERO_K 1 is the old stepping, every bit (the build's params.aeroStep, else the page's dev ?aerostep=1|3,
+  // FLYDIY_AEROSTEP - the worker's from its init -, else AEROSTEP_DEFAULT)
+  const AEROSTEP_DEFAULT = 3;
+  const AERO_K = Math.max(1, Math.min(6, (P_.aeroStep ?? (typeof FLYDIY_AEROSTEP === 'number' ? FLYDIY_AEROSTEP : AEROSTEP_DEFAULT)) | 0));
+  const fAero = AERO_K > 1 ? new Float64Array(n * 3) : null;
+  let aeroPh = 0;   // the substep's place in its group of AERO_K (0: the pass runs), back to 0 at every frame's start (step)
   function substep(dt) {
     for (let i = 0; i < n; i++) { f[i*3]=0; f[i*3+1]=G*m[i]; f[i*3+2]=0; }
-    if (AEROSTEP === 1) aeroPass(false);
-    else if (aeroHeld && aeroK % AEROSTEP !== 0 && fA.length === n * 3) { for (let i = 0, N3 = n * 3; i < N3; i++) f[i] += fA[i]; aeroK++; }
+    if (AERO_K === 1) aeroPass(false);
     else {
-      aeroPass(false);
-      if (!fA || fA.length !== n * 3) fA = new Float64Array(n * 3);
-      for (let i = 0; i < n; i++) { const i3 = i * 3; fA[i3] = f[i3]; fA[i3+1] = f[i3+1] - G*m[i]; fA[i3+2] = f[i3+2]; }
-      aeroHeld = true; aeroK++;
+      if (aeroPh === 0) { aeroPass(false); for (let i = 0, i3 = 0; i < n; i++, i3 += 3) { fAero[i3] = f[i3]; fAero[i3+1] = f[i3+1] - G*m[i]; fAero[i3+2] = f[i3+2]; } }
+      else for (let i = 0, i3 = 0; i < n; i++, i3 += 3) { f[i3] += fAero[i3]; f[i3+1] += fAero[i3+1]; f[i3+2] += fAero[i3+2]; }
+      if (++aeroPh === AERO_K) aeroPh = 0;
     }
     // G1470: debris (every member broken) keeps its weight and nothing of the air's
     if (DMG.orphans.length) for (const i of DMG.orphans) { f[i*3] = 0; f[i*3+1] = G*m[i]; f[i*3+2] = 0; }
@@ -22682,7 +22695,7 @@ function makeSim(def, world) {
     // G1898.10: no cut (always so with the layer off) - master's own loop, no per-substep flag
     // G1883 (DMG-WINDBREAK): an instrument's per-substep reader (sim.onSubstep) takes the second loop; unset, one compare a frame
     if (BEAM_FLAT && !armed && !postLive && subHook === null && !occRec && sub > 0) { beamFlatten(); bmFlat = true; }   // BEAM-FLAT
-    aeroK = 0;   // AEROSTEP: every frame's first substep computes the air (its geometry is rebuilt there)
+    aeroPh = 0;   // AEROSTEP: every frame's first substep works the air out
     if (nCut0 === 0 && subHook === null && !occRec) for (let s = 0; s < sub; s++) { subOut = !bmFlat || s === sub - 1; substep(dt); simT += dt; burn(dt); }
     else for (let s = 0; s < sub; s++) {
       clMs = nCut0 > 0 && (armed || s === sub - 1);
@@ -42201,7 +42214,9 @@ const GEN_MIGRATE_CAGE_DEFAULTS = { boomLen: 3.983966, taperLen: 0.6 };
 //      step 6  (2026-11-22) a governed propeller flies the actuator disc itself (genPropGovern, 30_solver csThrust):
 //              every build whose engine is `cs` - the turbines, and the Twin Wasp's Hydromatic (the registry row now
 //              says so) - climbs and cruises on etaBlade x the disc's ideal efficiency, and stands on fm 0.65
-const PHYSICS_V = 10;
+//      step 7  (2026-12-22, AEROSTEP) the air's forces every 3rd substep (30_solver substep), held between: every build's
+//              flight moves a little (the structure still steps at its own bound) - a certificate of 10 is not this solver's
+const PHYSICS_V = 11;
 
 // { fromVersion: spec => spec } — each entry lifts a spec one version. May
 // mutate and return its argument. Runs BEFORE normalisation, on the raw shape
