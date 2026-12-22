@@ -16,7 +16,7 @@ BETA SKIPPED-BROWSER (stopped by the runner when it launched Chromium; no GATE l
     BETA the beta boot (?beta=1)
     (exit code null)
 
-totals: 2 PASS, 1 FAIL, 1 NO VERDICT, 0 SKIPPED of 4
+totals: 2 PASS, 1 FAIL, 0 NO VERDICT, 1 SKIPPED-BROWSER (BETA) of 4
 run_gates exit code 1
 
 run_gates' table:
