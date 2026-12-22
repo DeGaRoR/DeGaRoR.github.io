@@ -391,6 +391,8 @@ const GATES = [
   // resort); the runtime step-down (gfx_settings.js GFX.hw: one rung under 15 fps in the shed / on the ground, once a state,
   // never an explicit pick, never a rig / localhost / ?gfx=); the recorder's reveal with no roll-out screen. ~2 s
   { id: 'HWCOV', file: '_hwcov_check.js', tier: 'core', wall: 5 },
+  // WS-526 (LAB-MOUSE): the drag budget on by default in the Lab with a mouse only (the phone, the trunk, ?dragbudget=0 unchanged)
+  { id: 'LABMOUSE', file: '_labmouse_check.js', tier: 'core', wall: 2 },
   // G1996 (HW-COVERAGE): A LOADING SCREEN LIFTED BEFORE ITS CHAIN ENDED, on the page in node (_page_node.js, ROUNDTRIP's harness):
   // fly (lifted at 'compile', Fly at once: the roll-out lands, the world drawn, a reveal - RED on train 35: 0 frames), stay (the
   // shed drawn while the lifted chain ends, then Fly: lands with no screen, a reveal - RED on train 36: no reveal), hard (hard

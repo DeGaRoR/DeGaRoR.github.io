@@ -1652,12 +1652,21 @@ let DRAG_ON = null, DRAG_TICK = false, DRAG_LATE = false, DRAG_T = null;
 const BUDGET = { url: 0, auto: 20, work: null, rest: 120, full: new Map(), lone: new Map(), cage: null, top: 0, t: null, force: false, spin: false,
   lite: false, afterLite: false, owed: new Set(), held: 0, lites: 0, rests: 0, live: 0, guesses: 0, last: '' };
 try { const q = (typeof location !== 'undefined' && location.search) || '';
-  const m = /(^|[?&])dragbudget=([0-9.]+|auto)/.exec(q); if (m) { const v = +m[2]; BUDGET.url = m[2] === 'auto' ? 'auto' : v > 0 && v < 5 ? 20 : (v || 0); }
+  BUDGET.urlSet = false;
+  const m = /(^|[?&])dragbudget=([0-9.]+|auto)/.exec(q); if (m) { BUDGET.urlSet = true; const v = +m[2]; BUDGET.url = m[2] === 'auto' ? 'auto' : v > 0 && v < 5 ? 20 : (v || 0); }
   const r = /(^|[?&])dragrest=([0-9.]+)/.exec(q); if (r && +r[2] > 0) BUDGET.rest = +r[2]; } catch (e) {}
-const budgetMs = () => { const U = typeof window !== 'undefined' ? window.CAGE_UI : null; let v = U && U.dragBudgetMs != null ? U.dragBudgetMs : BUDGET.url; if (v === 'auto') v = BUDGET.auto; v = +v; return v > 0 ? v : 0; };
+// LAB-MOUSE (WS-526, the user 23 Dec: "Garage lab should run at 30 for Jeremy, big priority"): THE LAB ON A LAPTOP DRAGS ON A BUDGET.
+// The Lab (the phone profile, ui 'touch') opened on a computer with a mouse (the HP's HD 620: a wing-span drag at 100 ms a tick,
+// 11 fps) takes ?dragbudget=auto by default, on the desktop's formula (50 ms less the frame's own work): the knob, the number
+// and the bubble follow the hand at the frame rate, the aeroplane follows as its ticks fit (LIVE / LITE) or catches up when
+// the hand rests (HELD, 120 ms), and the release builds what the drag reached, exactly as a plain build (the budget's own
+// rules, unchanged). A real phone (a coarse primary pointer) keeps today's (no budget unless asked); the desktop's trunk too.
+// ?dragbudget=0 or CAGE_UI.dragBudgetMs = 0 turns it off.
+const labMouse = () => { try { const PF = window.PROFILE; return !!(PF && PF.is && PF.is('ui', 'touch') && window.matchMedia && window.matchMedia('(pointer: fine)').matches); } catch (e) { return false; } };
+const budgetMs = () => { const U = typeof window !== 'undefined' ? window.CAGE_UI : null; const own = U && U.dragBudgetMs != null; let v = own ? U.dragBudgetMs : BUDGET.url; if (!own && v === 0 && BUDGET.urlSet === false && labMouse()) v = 'auto'; if (v === 'auto') v = BUDGET.auto; v = +v; return v > 0 ? v : 0; };
 const BUDGET_PHONE_MS = 150;
 function budgetAuto() {
-  try { const PF = window.PROFILE; if (PF && PF.is && PF.is('ui', 'touch')) { BUDGET.work = null; BUDGET.auto = BUDGET_PHONE_MS; return; } } catch (e) {}
+  try { const PF = window.PROFILE; if (PF && PF.is && PF.is('ui', 'touch') && !labMouse()) { BUDGET.work = null; BUDGET.auto = BUDGET_PHONE_MS; return; } } catch (e) {}
   let w = null;
   try { const R = window.FLIGHT_REC, s = R && R.stats ? R.stats(3000) : null; if (s && s.n > 5 && s.work > 0) w = s.work; } catch (e) {}
   BUDGET.work = w; BUDGET.auto = w == null ? 20 : Math.max(8, Math.min(40, Math.round(50 - w - 6)));
