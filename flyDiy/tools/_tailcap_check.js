@@ -26,8 +26,14 @@ const row = (id, ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + id.padEnd(
 // - pc6: eleven members, worst 299 at 1.43, all solves converged once the tail strut held (before, 41 093x of billed
 //   unsolved solves hid it). The WS-330 FOLLOW-UP: the PC-6 is a validated TCDS card, so whether its tail gets the mass
 //   is the user's call (with the bundle summary); no rule change for one card.
+// - petrel (22 Dec, Deform's certificate bundle, read by Planes): four members, worst 660 at 1.19, all in COMPRESSION under
+//   elevUpDuL/rudLA at V_D. They were never asked before: those cases were REFUSED (unconverged, billed nothing) until
+//   WS-332's boom twist hold converged five of the six (rudRA still refused). The members are the skin rule's, not drawn
+//   tube by tube, so thickening them is a rule change for every card or the user's call on one validated card (as the
+//   PC-6): the row records the Petrel's true reach as drawn, no padding - the certificate notes the tail as the first limit.
+//   If rudRA converges and caps the mirror members, the count grows and this row goes red: read it again then.
 // A pin is the residual as it stands: the count may not grow and the worst may not pass its bound.
-const PIN = { metal: { n: 3, worst: 1.12 }, floats: { n: 2, worst: 1.05 }, pc6: { n: 11, worst: 1.45 } };
+const PIN = { metal: { n: 3, worst: 1.12 }, floats: { n: 2, worst: 1.05 }, pc6: { n: 11, worst: 1.45 }, petrel: { n: 4, worst: 1.20 } };
 const CARDS = [
   ...Object.keys(LB.VALIDATED).map(k => ({ id: k, def: () => L.defOf(k), floats: k === 'floats' || k === 'twinFloats' })),
   { id: 'archaeopteryx', def: () => { const a = DS.ARCHETYPES.find(x => x.key === 'archaeopteryx'), s0 = DS.designBake(a.sel, a.over);
