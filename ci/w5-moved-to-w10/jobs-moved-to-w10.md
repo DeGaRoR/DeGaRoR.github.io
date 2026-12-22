@@ -40,6 +40,8 @@ Push PARTIAL after each batch as now. Thanks.
 
 ## dragsame-b
 
+**CANCELLED** (A0 Integration, received 2026-12-22T03:49:58Z: "CANCEL JOB dragsame-b (already run on the box, green) - skip it."). WORKER-10: do not run it.
+
 ### received 2026-12-22T01:57:03Z from "A0 Integration"
 
 ```
