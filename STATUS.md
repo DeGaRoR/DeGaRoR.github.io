@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T21:34:05Z
+2026-12-22T21:38:47Z
 RUNNING: pl-edit-a-dc3 r3 since 20:54Z (46dae0de7, _instant_pick_check --builds dc3 --all, ALONE; slower per row)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3-r3 at 21:34Z: 
@@ -144,3 +144,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-w4-ls4d DONE (helper 23, master 8dec759d6, probe only; scratch edits only, worktree clean): lowest elastic V0 8.38 / V1 25.46 / V2 25.25 / V3 24.69 / V4 25.85 (any tail change -> the outer stab and tips at ~25); breaks at 3.32 / 4.01 / 3.70 / 3.61 / 3.28 g; genLoadStatic NOT SOLVED in all five; elevUp unconverged in all. V3's tip struts went into FIN-MOUNT's tips loop (VX/j don't exist at 2958). THE WING: without a certificate, beam 303 (glass, 239 mm2, fu 65.4 kN) takes 19.9 kN/g and reaches its cap at 2.97 g; sailPlane's wing at 14.97 g, Archaeopteryx's at 7.26 g. Helper 23 archived
 - deform-w4-certconv (* Deform ~21:28Z, first in its queue: genCertify over the whole fleet with genCertForces wrapped, the unconverged cases and how many members each governs; probe, long) -> helper 23 unarchived, job 5
 - deform-w4-ls4e (* Deform ~21:31Z, quick, ahead of/with the census: Game's LS4 fix claude/gliders-wip 5a8c95e71 = tailDrawn 1 + wgSparCap x2.9; destroy, static, own-cap wing table, the x for ~8.2 g, lowest mode, unconverged count) -> helper 23 as job 6
+- r60-cook-2 DONE (helper 25, world/r60-cooked d2b53141a, alone, --jobs=1, NODE_OPTIONS 6 GB): PASS 3 (MAPBAKE, PARKED - with the 6 GB heap, no STALE line - COMMITHYGIENE) / FAIL 1 (PREMCOOK: its one row, worst 47.0 mm, identical on master) / NO VERDICT 0; red on the branch only: none. Last commit subject ends with DONE. Helper 25 archived
