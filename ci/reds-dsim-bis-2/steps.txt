@@ -1,1 +1,2 @@
 37dd63efe exit 1 | 2026-12-12 HANDOVER: hotfix 166 - the aircraft detail row (C18) and the cliff rocks (WS-218)
+c2d1b7081 exit 1 | 2026-12-12 HANDOVER: hotfix 165 - no sky textures, the car fixes, the arrival card, one graphics screen

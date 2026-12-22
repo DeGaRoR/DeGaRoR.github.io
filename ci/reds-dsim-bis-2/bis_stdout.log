@@ -1,3 +1,4 @@
 start 2026-12-22T18:07:41Z HEAD 903e53373fef34e6ca14daa43c9c2249c7644593
 PROBE: node --max-old-space-size=4096 tools/_designcheck_check.js --only=sim
 BAD end 37dd63efe96692bd189d68e2703d9680c03cead2 probe exit 1
+GOOD candidate c2d1b7081 probe exit 1
