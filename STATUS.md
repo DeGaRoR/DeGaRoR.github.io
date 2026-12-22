@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 22:05Z
+# WORKER-2 status, 2026-12-22 22:34Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -684,11 +684,13 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - red-lineup-b DONE 20:58 (* Pilot, B = 4f2e7a268 built): claude/ci-results-red-lineup-b a9fbe49d2, LINEUP FAIL (1): FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s. red-lineup-m running
 - red-lineup-m DONE 21:06 (* Pilot, A = master): claude/ci-results-red-lineup-m 9c5dc5734, LINEUP FAIL (6): the w17 row (same as B: no drop and no bounce, 0.39 m/s) + 5 that B fixes: w18 straight onto the hold (HOLD>TAXI), w18 roll inside 8 s of the skip (HOLD>TAXI), HOME cub calm air leaves by the V's right arm for 31 (G772; taxi 1529 m), HOME cub stand to roll inside 190 s (281 s), HOME cub skip's roll where the taxi's did (94.42 m, 3.53 deg). So B: FAIL (1), only the shared w17 row. red-apsmooth-b running
 - red-apsmooth-b DONE 22:04 (* Pilot, B = 4f2e7a268 built): claude/ci-results-red-apsmooth-b 4da15bad2: APSMOOTH at --jobs=2 hit run_gates' own 1800 s timeout (no GATE line, NO VERDICT (CUT)); alone again --jobs=1 it ended inside the limit: GATE APSMOOTH: PASS. red-apsmooth-m (master) running
+- car1-a (* Garage, WS-531: 4 node checks on 2fe53f33d claude/garage-car-1 vs master 8dec759d6, both built) queued here after heatnet-4; order: red-apsmooth-m (running), red-missionfeas-b/m, heatnet-4, car1-a
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | heatnet-4 |  |
+| 2 | car1-a |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
