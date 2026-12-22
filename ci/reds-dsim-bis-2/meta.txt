@@ -1,0 +1,5 @@
+SHA 903e53373fef34e6ca14daa43c9c2249c7644593 (claude/reds-bis), HEAD checked at start; full history (unshallowed clone); git version 2.43.0
+cmd (worktree root): OUT=ci/reds-dsim-bis-2 GOODS="c2d1b7081 46388ff18 d7e181f4e" BAD=37dd63efe96692bd189d68e2703d9680c03cead2 PROBE="node --max-old-space-size=4096 tools/_designcheck_check.js --only=sim" bash ci/reds-bis/bis.sh
+start 2026-12-22T18:07:41Z
+nproc 4, node v22.24.0; the box also ran planes-ws518-b1 batch 2 (--jobs=2)
+status: IN PROGRESS; run.log last line: BAD end 37dd63efe96692bd189d68e2703d9680c03cead2 probe exit 1
