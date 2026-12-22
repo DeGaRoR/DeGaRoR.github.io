@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
 - state: ALIVE, busy
-- updated: 2026-12-22T13:10:10Z (UTC)
+- updated: 2026-12-22T13:15:23Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: sidecap-3 (from * World; world/road-side 10914f8f8)
-- last progress: 2026-12-22T13:10:10Z reds-hp3t2-tc3 + sidecap-2 DONE
-- queue: 1. reds-43m-1 (from * A0 REDS; ref 3fa6b906fa03; starts when the box is free for SIMWORKER-EDGES ~8.5 GB)
+- running job: reds-43m-1 (from * A0 REDS; ref 3fa6b906fa03, build + 8 gates --jobs=2)
+- last progress: 2026-12-22T13:15:23Z sidecap-3 DONE; reds-43m-1 started
+- queue: empty
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -20,6 +20,7 @@
 - sidecap-1 (from * World, WS-369; world/road-side f8e7df6dc, built; vs sidelate-1): 3 FAIL, 5 PASS. CONTACT 'Jolene road side' stays CURED. NEW red only here: PAVEMENT 'beside an 8 m drop no vertex climbs more than SIDE.cap 0.5 m (584 raised, the most 1000 mm)'; lift.js log max lift 1.000 m (many roads). CONTACT (6 rows), TERRAINMATCH unchanged (red on master too); PATCHWORKER alone PASS. out: claude/ci-results-sidecap-1 @ 619cba79e333
 - reds-hp3t2-tc3 (from * A0 REDS; ref 100397105331, build b84c8a8a5702 as expected): TREECRASH K=default shard0 PASS, shard1 FAIL (cub/trunk25, metal/trunk0 vs reference), shard2 FAIL (load test); K=1 the same shape (shard0 PASS, 1+2 FAIL, rows word for word in summary). out: claude/ci-results-reds-hp3t2-tc3 @ a067f438b49b
 - sidecap-2 (from * World, WS-369; world/road-side 28f412816; vs sidecap-1 + master): 3 FAIL, 5 PASS. PAVEMENT '8 m drop' row now PASS (most 500 mm); NEW red only here: PAVEMENT 'over the drawn ground beside a bank (719 of 15360 samples under it ... to 196 mm)'; CONTACT 'Jolene road side' stays cured; CONTACT/TERRAINMATCH as before; PATCHWORKER alone PASS; lift.js DROPPED on World's word. out: claude/ci-results-sidecap-2 @ beb9c3e98651
+- sidecap-3 (from * World, WS-369; world/road-side 10914f8f8; vs sidecap-1/-2 + master): PAVEMENT PASS (bank 31 of 15360, drop capAll 1 m, both 'laid later' rows); CONTACT and TERRAINMATCH FAIL with exactly master's rows (no new red); CONTACT 'Jolene road side' stays cured. out: claude/ci-results-sidecap-3 @ 61ce8e9fa97e
 
 ## Declined
 (none)
