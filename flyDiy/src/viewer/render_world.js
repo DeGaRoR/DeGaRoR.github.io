@@ -8936,11 +8936,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   const stripLodUp = L => L.up || (L.up = L.near.attributes.position.array.length < L.near.attributes.position.count * 3);   // (its arrays given back after the upload: assets.js)
   const stripLodCoarse = L => {
     const g = L.raw || PAV.stripGeometry(THREE, Object.assign({}, L.sd, { refine: false, refineMin: 0, refineMinV: 0 })), N = L.near; L.raw = null;
-    if (N.attributes.aPavId) {   // the table (G925): the near geometry's row on every vertex, aPavK and uv dropped as make() drops them
-      const row = N.attributes.aPavId.getX(0);
-      g.setAttribute('aPavId', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(row), 1));
-      if (g.attributes.aPavK) g.deleteAttribute('aPavK'); if (g.attributes.uv) g.deleteAttribute('uv');
-    }
+    if (PAV.hasRow(N)) PAV.tagRow(THREE, g, PAV.point(N).row(0));   // the table (G925): the near geometry's row on every vertex, as make() leaves it
     const ka = Object.keys(N.attributes).sort().join(), kb = Object.keys(g.attributes).sort().join();
     if (ka !== kb || !!N.index !== !!g.index) { g.dispose(); STRIPLOD.refused++; return null; }
     if (N.userData.pavRow) g.userData.pavRow = N.userData.pavRow;   // whichever form stands when the strip is taken away frees the row
@@ -9786,7 +9782,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (!W.baseY) { W.baseY = new Float32Array(P.count); W.wearV = new Float32Array(P.count); for (let i = 0; i < P.count; i++) { W.baseY[i] = P.getY(i); W.wearV[i] = O.wearAtWorld(P.getX(i), P.getZ(i), W.id); } }
         const dW = st.wear - W.wear0;
         for (let i = 0; i < P.count; i++) P.setY(i, W.baseY[i] + dW * W.wearV[i]);
-        P.needsUpdate = true; W.geo.computeVertexNormals(); W.wear = st.wear;
+        P.needsUpdate = true; PAV.renormal(THREE, W.geo); W.wear = st.wear;
       }
     }
   }

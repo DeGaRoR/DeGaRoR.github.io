@@ -30,6 +30,8 @@
 const fs = require('fs');
 const path = require('path');
 const VERB = process.argv.includes('--verbose');
+// POINTS36 is off by default (?pav36=1): the whole gate runs on the default points, then once more in a child with the flag on (--p36)
+const P36RUN = process.argv.includes('--p36'); if (P36RUN) global.location = { search: '?pav36=1' };
 let fails = 0;
 const verdict = (ok, line) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + line); };
 // a NOTE is a true finding in data this gate does not own - named on every run, loudly, but it does
@@ -673,7 +675,7 @@ console.log('12. THE TABLE - one material, a row a part; THE MERGE - per cell, i
   verdict(!/textureGrad|textureLod/.test(tall), 'the table text: no textureGrad / textureLod (fxc)');
   const tloops = tall.match(/for \(int \w+ = 0; \w+ < [^;]+;/g) || [];
   verdict(tloops.every(l => /< u[A-Z]\w*/.test(l) || /< (?:2|4|8);/.test(l) || /<= 1;/.test(l)), `every table loop bounded by a row count or a small constant (${tloops.length} loops)`);
-  for (const [k, a] of [['t1', '    // ---- 7 the markings'], ['t1', '    // ---- 8 the rubber'], ['t2', 'diffuseColor.rgb = col; diffuseColor.a = gPavA;'], ['t5', '    gPavN = normalize(T * nTn.x + Bv * nTn.y + Ng * nTn.z);'], ['t8', '    float u = vPav.x, v = vPav.y, dE = vPav.z, shW = vPav.w;']])
+  for (const [k, a] of [['t1', '    // ---- 7 the markings'], ['t1', '    // ---- 8 the rubber'], ['t2', 'diffuseColor.rgb = col; diffuseColor.a = gPavA;'], ['t5', '    gPavN = normalize(T * nTn.x + Bv * nTn.y + Ng * nTn.z);'], ['t8', 'dE = vPav.z, shW']])
     verdict(T.map.indexOf(a) >= 0, `PAVTEST ${k}'s anchor is in the table text too ("${a.trim().slice(0, 40)}")`);
   // the shared library (headless: the layers resolve, no arrays) and the parts
   const SL = P.sharedLib(THREE, P.keysFor(['concrete', 'gravel', 'grass']));
@@ -707,9 +709,18 @@ console.log('12. THE TABLE - one material, a row a part; THE MERGE - per cell, i
       if (tex(P.PV.N, 0) !== mOld.uniforms.uMarkN.value || tex(P.PV.N, 1) !== mOld.uniforms.uSegN.value || tex(P.PV.N, 2) !== mOld.uniforms.uKeepN.value) bad.push('counts');
     }
     verdict(!!part && P.isTable(mNew) && bad.length === 0, `${what}: the row is the old material's uniforms, texel for texel (${P.PV.W} texels)` + (bad.length ? ': ' + bad.slice(0, 4).join('; ') : ''));
-    const id = gNew.attributes.aPavId;
-    let idBad = 0; for (let i = 0; i < id.count; i++) if (id.getX(i) !== part.row) idBad++;
-    verdict(idBad === 0 && !gNew.attributes.aPavK && !gNew.attributes.uv && gOld.attributes.aPavK, `${what}: aPavId = row ${part && part.row} on all ${id.count} vertices; aPavK and uv dropped (the old path keeps them)`);
+    const q = P.point(gNew), w = P.point(gOld), nP = gNew.attributes.position.count;
+    let idBad = 0; for (let i = 0; i < nP; i++) if (q.row(i) !== part.row) idBad++;
+    verdict(idBad === 0 && !gNew.attributes.aPavK && !gNew.attributes.uv && gOld.attributes.aPavK, `${what}: row ${part && part.row} on all ${nP} vertices; aPavK and uv dropped (the old path keeps them)`);
+    // POINTS36: the 36-byte point says what the 56-byte one said - the place and u, v to the bit, the depth within a millimetre, the rest within a 16-bit step
+    { let place = 0, uv = 0, dw = 0, kw = 0, tw = 0, nw = 0, sw = 0; const A = gNew.attributes.position.array, B = gOld.attributes.position.array, D = v => Math.max(-P.P36.D, Math.min(P.P36.D, v)), old = gOld.attributes.aPav.array;
+      for (let i = 0; i < B.length; i++) if (A[i] !== B[i]) place++;
+      for (let i = 0; i < nP; i++) { if (q.u(i) !== w.u(i) || q.v(i) !== w.v(i)) uv++; dw = Math.max(dw, Math.abs(q.d(i) - D(w.d(i)))); kw = Math.max(kw, Math.abs(q.keep(i) - w.keep(i))); tw = Math.max(tw, Math.hypot(q.tx(i) - w.tx(i), q.tz(i) - w.tz(i)));
+        const a = q.n(i), b = w.n(i); nw = Math.max(nw, Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])); if (old[i * 4 + 3] !== old[3]) sw++; }
+      let bytes = 0; for (const k in gNew.attributes) { const T = gNew.attributes[k]; bytes += T.itemSize * T.array.BYTES_PER_ELEMENT; }
+      if (!P.P36.on) verdict(!P36RUN && bytes === 56 && q.wide && place === 0 && uv === 0 && !!gNew.attributes.aPavId && tex(P.PV.E, 0) === f32(old[3]), `${what}: ${bytes} bytes a point by default, place and u, v to the bit`);
+      else verdict(bytes === 36 && !q.wide && A.length === B.length && place === 0 && uv === 0 && sw === 0 && tex(P.PV.E, 0) === f32(old[3]), `${what}: ${bytes} bytes a point; place and u, v to the bit; the shoulder's width one number, in the row (${tex(P.PV.E, 0)} m)`);
+      verdict(dw <= 0.00101 && kw <= 1.6e-5 && tw <= 1e-4 && nw <= 5e-5, `${what}: the depth within ${(dw * 1000).toFixed(2)} mm, the keep ${kw.toExponential(1)}, the tangent ${tw.toExponential(1)}, the normal ${nw.toExponential(1)}`); }
     made.push({ mNew, gNew, mOld, gOld });
   }
   verdict(made.every(q => q.mNew === made[0].mNew) && made[0].mNew.customProgramCacheKey().startsWith('pavement:T') && made[0].mNew.transparent && !made[0].mNew.depthWrite,
@@ -735,10 +746,10 @@ console.log('12. THE TABLE - one material, a row a part; THE MERGE - per cell, i
     const rank = [1, 0, 0];   // the draw order: the crossing strip (1.9900) and the far one before the long strip (1.9905)
     const out = P.merge(THREE, parts, mo);
     let seen = 0, dup = 0, lost = 0, orderBad = 0; const where = new Map(), got = new Set();
-    out.forEach((c, ci) => { const g = c.geo, id = g.attributes.aPavId; let last = -1;
+    out.forEach((c, ci) => { const g = c.geo, id = P.point(g); let last = -1;
       for (let t = 0; t < g.index.count; t += 3) { const k = keyOf(tri(g, t)); if (!src.has(k)) lost++; else if (got.has(k)) dup++; got.add(k); seen++;
         const pi = src.get(k); if (rank[pi] < last) orderBad++; last = rank[pi]; where.set(k, ci);
-        if (id.getX(g.index.array[t]) !== rowsBefore[pi].row) lost++; } });
+        if (id.row(g.index.array[t]) !== rowsBefore[pi].row) lost++; } });
     verdict(seen === nSrc && dup === 0 && lost === 0, `${mode}: the merge keeps every triangle once, with its row: ${seen} of ${nSrc} in ${out.length} meshes (${dup} twice, ${lost} strange)`);
     verdict(orderBad === 0, `${mode}: inside every merged mesh the parts' triangles run in DRAW ORDER (the crossing strip first, then the longer)`);
     // any two triangles of the two crossing strips that overlap lie in the same merged mesh
@@ -748,7 +759,7 @@ console.log('12. THE TABLE - one material, a row a part; THE MERGE - per cell, i
       for (const a of A) { const ba = box(a); for (const b of B) { const bb = box(b); if (ba[0] <= bb[2] && bb[0] <= ba[2] && ba[1] <= bb[3] && bb[1] <= ba[3]) { pairs++; if (where.get(keyOf(a)) !== where.get(keyOf(b))) split++; } } }
       verdict(pairs > 100 && split === 0, `${mode}: every pair of overlapping triangles of the two crossing strips is in ONE mesh (${pairs} pairs, ${split} split)`); }
     const farMesh = new Set(); { const g = parts[2].geo; for (let t = 0; t < g.index.count; t += 3) farMesh.add(where.get(keyOf(tri(g, t)))); }
-    const alone = [...farMesh].every(ci => { const g = out[ci].geo, id = g.attributes.aPavId; for (let v = 0; v < id.count; v++) if (id.getX(v) !== rowsBefore[2].row) return false; return true; });
+    const alone = [...farMesh].every(ci => { const g = out[ci].geo, id = P.point(g); for (let v = 0; v < g.attributes.position.count; v++) if (id.row(v) !== rowsBefore[2].row) return false; return true; });
     verdict(alone && (mo.split ? out.length >= 3 : out.length === 2) && out.every(c => c.geo.boundingSphere && c.geo.boundingSphere.radius < 2000),
       `${mode}: culled on their own - ${out.length} meshes, the far strip in none of the others', the largest sphere ${f(Math.max(...out.map(c => c.geo.boundingSphere.radius)), 0)} m`);
     const owners = [].concat(...out.map(c => c.geo.userData.pavRows));
@@ -1087,5 +1098,17 @@ console.log('14. THE RUT BAND AND THE BARE SIDES (WS-113) - a soft strip\'s two 
   if (law.length) bad.push("the shader's edge is no longer the law stripReach bounds: " + law[0]);
   const sets = (src.match(/^ *gPavA [*+]?= /gm) || []).length, hand = (src.match(/^ *(?:if \([^\n]*\) )?gPavA \+= /gm) || []).length; if (hand) bad.push('something adds to the alpha');
   verdict(!bad.length && left > 0 && sets > 0, 'strip reach: ' + left + ' triangles left out over 14 grids, none that reaches inside ' + R + ' m, none new; a paved, a banded, a snow strip whole; 7.98 m for Plateau' + (bad.length ? ': ' + bad.slice(0, 4).join('; ') : '')); }
+{ // the 36-byte point stops the depth at 65.5 m: no triangle may join a point past that to one near an edge, or the edge would read wrong (Perf Lead, 19 Dec). A 200 m apron, 100 m deep
+  const g = P.polyGeometry(THREE, { poly: [[0, 0], [200, 0], [200, 200], [0, 200]], cls: 'concrete', seed: 7, heightAt: hAt }), d = P.point(g).d, I = g.index.array; let bad = 0, past = 0, span = 0, deep = 0;
+  for (let t = 0; t < I.length; t += 3) { const q = [d(I[t]), d(I[t + 1]), d(I[t + 2])], hi = Math.max(...q), lo = Math.min(...q); span = Math.max(span, hi - lo); deep = Math.max(deep, hi); if (hi >= 65.5) { past++; if (lo < 20) bad++; } }
+  verdict(deep > 90 && past > 0 && bad === 0 && span < 5, `an apron ${f(deep)} m deep: ${past} triangles past the 65.5 m stop, ${bad} of them with a point under 20 m; no triangle spans more than ${f(span)} m of depth`);
+}
+if (!P36RUN) {
+  console.log('12b. POINTS36 - the same gate with ?pav36=1');
+  const r = require('child_process').spawnSync(process.execPath, [__filename, '--p36'], { encoding: 'utf8', maxBuffer: 1 << 26 }), L = String(r.stdout || '').split(/\r?\n/);
+  for (const l of L) if (/^FAIL /.test(l)) console.log('  ?pav36=1: ' + l);
+  const n36 = L.filter(l => /^PASS .*: 36 bytes a point/.test(l)).length;
+  verdict(r.status === 0 && n36 === 3, `?pav36=1: every row of this gate holds (${L.filter(l => /^PASS /.test(l)).length} pass, ${n36} of 3 parts carry 36-byte points)`);
+}
 console.log('GATE PAVEMENT: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);
