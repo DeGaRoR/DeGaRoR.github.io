@@ -1,0 +1,193 @@
+== list 41 Super Petrel LS (builds/candidates/superpetrel_V4_2.json), 845 members, 53 s; unsolved [], retried ["elevUpDuR","rudLA"], held 0
+ENVELOPE over 1 MN: 104
+by tag/class: {"?/wing":82,"?/interplane":4,"?/gear":18}
+PER CASE (members over 1 MN in that case, its largest pull / push):
+  pullA               0  pull       28 kN  push       27 kN  worst ?/wing 60-41
+  pullD               0  pull       28 kN  push       25 kN  worst ?/wing 60-41
+  negC                0  pull       12 kN  push       13 kN  worst ?/wing 60-41
+  pullAq              0  pull       28 kN  push       27 kN  worst ?/wing 60-41
+  pullDq              0  pull       28 kN  push       25 kN  worst ?/wing 60-41
+  rollR               0  pull       20 kN  push       19 kN  worst ?/wing 78-80
+  rollL               0  pull       20 kN  push       19 kN  worst ?/wing 98-100
+  flapF               0  pull       15 kN  push       14 kN  worst ?/wing 60-41
+  elevUpD             0  pull       19 kN  push       17 kN  worst ?/wing 61-42
+  elevUpDuL           0  pull       27 kN  push       22 kN  worst ?/wing 98-100
+  elevUpDuR           0  pull       28 kN  push       25 kN  worst ?/wing 78-80
+  elevDownD           0  pull       13 kN  push       12 kN  worst ?/wing 78-80
+  elevDownDuL         0  pull       19 kN  push       14 kN  worst ?/wing 78-80
+  elevDownDuR         0  pull       19 kN  push       15 kN  worst ?/wing 98-100
+  rudRA               0  pull       49 kN  push       46 kN  worst ?/gear 156-158
+  rudLA               0  pull       42 kN  push       44 kN  worst ?/wing 68-80
+  crashFwd            0  pull        2 kN  push        1 kN  worst ?/fus 110-108
+  crashUp             0  pull        2 kN  push        4 kN  worst ?/fus 110-50
+  crashDown           0  pull        4 kN  push        3 kN  worst ?/fus 110-50
+  crashSideR          0  pull        1 kN  push        1 kN  worst ?/fus 110-50
+  crashSideL          0  pull        1 kN  push        1 kN  worst ?/fus 110-31
+  impactNose          0  pull        7 kN  push        7 kN  worst ?/wing 30-41
+  impactNoseL         0  pull       15 kN  push        8 kN  worst ?/fus 108-49
+  impactNoseR         0  pull       15 kN  push        8 kN  worst ?/fus 109-30
+  torque361           0  pull        6 kN  push        3 kN  worst ?/fus 110-31
+  side363R            0  pull        2 kN  push        2 kN  worst ?/fus 110-50
+  side363L            0  pull        2 kN  push        2 kN  worst ?/fus 110-31
+  gyro371a            0  pull        1 kN  push        1 kN  worst ?/fus 108-14
+  gyro371b            0  pull        1 kN  push        1 kN  worst ?/fus 109-15
+  gyro371c            0  pull        5 kN  push        3 kN  worst ?/fus 110-108
+  gyro371d            0  pull        5 kN  push        3 kN  worst ?/fus 110-109
+  bench               0  pull       31 kN  push       32 kN  worst ?/wing 68-80
+  drop                0  pull        7 kN  push        5 kN  worst ?/gear 156-1
+  bow                 0  pull      146 kN  push      124 kN  worst ?/gear 156-1
+  dropStep            0  pull      102 kN  push       91 kN  worst ?/gear 156-1
+  dropOne            27  pull     1925 kN  push     1495 kN  worst ?/gear 153-3
+  dropDriftR         10  pull     1919 kN  push      771 kN  worst ?/gear 153-3
+  dropDriftL         10  pull     1898 kN  push      770 kN  worst ?/gear 152-2
+  drop473             0  pull       99 kN  push       87 kN  worst ?/gear 156-1
+  wWeave              0  pull        9 kN  push       18 kN  worst ?/gear 177-75
+  gSideR              0  pull        5 kN  push        5 kN  worst ?/wing 78-88
+  gSideL              0  pull        5 kN  push        5 kN  worst ?/wing 98-68
+  gBrake              0  pull        2 kN  push        4 kN  worst ?/gear 149-7
+  gNoseAft            0  pull        1 kN  push        3 kN  worst ?/gear 149-7
+  gNoseFwd            0  pull        2 kN  push        3 kN  worst ?/gear 149-7
+  gNoseSideR          0  pull        2 kN  push        3 kN  worst ?/gear 148-6
+  gNoseSideL          0  pull        2 kN  push        3 kN  worst ?/gear 149-7
+  flown               0  pull       29 kN  push       28 kN  worst ?/wing 60-41
+  flownElev           0  pull       29 kN  push       29 kN  worst ?/wing 60-41
+  flownRud            0  pull       14 kN  push       14 kN  worst ?/wing 68-80
+  flownElevF          0  pull       24 kN  push       23 kN  worst ?/wing 60-41
+TOP members (Ft / Fc kN, the case that sets each):
+  #366 ?/wing 75-85  Ft 2294 (dropOne)  Fc 1189 (dropOne)  at [1.88,0.64,2.66] -> [1.88,0.55,3.05] held -
+  #456 ?/wing 95-105  Ft 2294 (dropOne)  Fc 1189 (dropOne)  at [1.88,0.64,-2.66] -> [1.88,0.55,-3.05] held -
+  #346 ?/wing 78-81  Ft 628 (dropOne)  Fc 2242 (dropOne)  at [1.48,0.46,0.59] -> [1.88,0.49,1.62] held -
+  #436 ?/wing 98-101  Ft 628 (dropOne)  Fc 2242 (dropOne)  at [1.48,0.46,-0.59] -> [1.88,0.49,-1.62] held -
+  #357 ?/wing 80-71  Ft 2014 (dropOne)  Fc 1315 (dropOne)  at [1.48,0.50,1.62] -> [1.48,0.64,2.66] held -
+  #447 ?/wing 100-91  Ft 2014 (dropOne)  Fc 1315 (dropOne)  at [1.48,0.50,-1.62] -> [1.48,0.64,-2.66] held -
+  #755 ?/gear 152-2  Ft 1925 (dropOne)  Fc 525 (dropOne)  at [-0.71,0.48,-0.34] -> [0.00,0.76,-0.54] held -
+  #757 ?/gear 153-3  Ft 1925 (dropOne)  Fc 525 (dropOne)  at [-0.71,0.48,0.34] -> [0.00,0.76,0.54] held -
+  #354 ?/wing 80-83  Ft 748 (dropOne)  Fc 1770 (dropOne)  at [1.48,0.50,1.62] -> [1.88,0.54,2.66] held -
+  #444 ?/wing 100-103  Ft 748 (dropOne)  Fc 1770 (dropOne)  at [1.48,0.50,-1.62] -> [1.88,0.54,-2.66] held -
+  #325 ?/wing 74-81  Ft 1724 (dropOne)  Fc 895 (dropOne)  at [1.88,0.60,1.62] -> [1.88,0.49,1.62] held -
+  #415 ?/wing 94-101  Ft 1724 (dropOne)  Fc 895 (dropOne)  at [1.88,0.60,-1.62] -> [1.88,0.49,-1.62] held -
+  #332 ?/wing 71-83  Ft 978 (dropOne)  Fc 1707 (dropOne)  at [1.48,0.64,2.66] -> [1.88,0.54,2.66] held -
+  #422 ?/wing 91-103  Ft 978 (dropOne)  Fc 1707 (dropOne)  at [1.48,0.64,-2.66] -> [1.88,0.54,-2.66] held -
+  #481 ?/interplane 58-96  Ft 1657 (dropOne)  Fc 468 (dropOne)  at [1.63,1.67,-3.05] -> [1.88,0.66,-3.05] held -
+== list 42 Test copy: Super Petrel V0 (tools/fixtures/test_copies/superpetrel_V0.json), 821 members, 49 s; unsolved ["rudRA","rudLA"], retried [], held 179
+ENVELOPE over 1 MN: 0
+by tag/class: {}
+PER CASE (members over 1 MN in that case, its largest pull / push):
+  pullA               0  pull       19 kN  push       18 kN  worst ?/wing 61-41
+  pullD               0  pull       18 kN  push       18 kN  worst ?/wing 61-41
+  negC                0  pull        8 kN  push        7 kN  worst ?/wing 51-31
+  pullAq              0  pull       19 kN  push       19 kN  worst ?/wing 61-41
+  pullDq              0  pull       18 kN  push       18 kN  worst ?/wing 61-41
+  rollR               0  pull       12 kN  push       12 kN  worst ?/wing 61-41
+  rollL               0  pull       12 kN  push       12 kN  worst ?/wing 61-41
+  flapF               0  pull        9 kN  push        9 kN  worst ?/wing 61-41
+  elevUpD             0  pull       15 kN  push       14 kN  worst ?/wing 61-41
+  elevUpDuL           0  pull      180 kN  push      190 kN  worst ?/wing 40-50
+  elevUpDuR           0  pull      122 kN  push      127 kN  worst ?/wing 60-30
+  elevDownD           0  pull       12 kN  push       10 kN  worst ?/gear 150-153
+  elevDownDuL         0  pull       60 kN  push       59 kN  worst ?/wing 40-50
+  elevDownDuR         0  pull       57 kN  push       57 kN  worst ?/wing 60-30
+  crashFwd            0  pull        3 kN  push        4 kN  worst ?/fus 110-10
+  crashUp             0  pull        1 kN  push        0 kN  worst ?/fus 112-14
+  crashDown           0  pull        1 kN  push        2 kN  worst ?/fus 112-14
+  crashSideR          0  pull        1 kN  push        0 kN  worst ?/wire 113-28
+  crashSideL          0  pull        1 kN  push        0 kN  worst ?/wire 113-28
+  impactNose          0  pull       15 kN  push        5 kN  worst ?/fus 111-11
+  impactNoseL         0  pull       27 kN  push        8 kN  worst ?/fus 110-10
+  impactNoseR         0  pull       27 kN  push        8 kN  worst ?/fus 111-11
+  torque361           0  pull        1 kN  push        2 kN  worst ?/fus 112-15
+  side363R            0  pull        1 kN  push        1 kN  worst ?/wire 113-28
+  side363L            0  pull        1 kN  push        1 kN  worst ?/wire 113-28
+  gyro371a            0  pull        1 kN  push        1 kN  worst ?/fus 110-10
+  gyro371b            0  pull        1 kN  push        1 kN  worst ?/fus 111-11
+  gyro371c            0  pull        1 kN  push        2 kN  worst ?/fus 112-15
+  gyro371d            0  pull        1 kN  push        2 kN  worst ?/fus 112-14
+  bench               0  pull       21 kN  push       19 kN  worst ?/wing 61-41
+  drop                0  pull        5 kN  push        5 kN  worst ?/wing 51-31
+  bow                 0  pull      106 kN  push      109 kN  worst ?/gear 152-1
+  dropStep            0  pull       42 kN  push       36 kN  worst ?/gear 152-1
+  dropOne             0  pull       42 kN  push       35 kN  worst ?/gear 152-1
+  dropDriftR          0  pull       72 kN  push       79 kN  worst ?/gear 152-1
+  dropDriftL          0  pull       87 kN  push       93 kN  worst ?/gear 151-0
+  drop473             0  pull       41 kN  push       35 kN  worst ?/gear 152-1
+  wWeave              0  pull        3 kN  push        6 kN  worst ?/gear 167-97
+  gSideR              0  pull        1 kN  push        1 kN  worst ?/wing 61-41
+  gSideL              0  pull        1 kN  push        1 kN  worst ?/wing 61-41
+  gBrake              0  pull        2 kN  push        2 kN  worst ?/wing 60-40
+  flown               0  pull       21 kN  push       21 kN  worst ?/wing 61-41
+  flownElev           0  pull       14 kN  push       14 kN  worst ?/wing 51-31
+  flownRud            0  pull       11 kN  push       11 kN  worst ?/wing 61-41
+  flownElevF          0  pull        7 kN  push        7 kN  worst ?/wing 51-31
+TOP members (Ft / Fc kN, the case that sets each):
+##### BASE a295de805
+== list 41 Super Petrel LS (builds/candidates/superpetrel_V4_2.json), 845 members, 42 s; unsolved [], retried [], held 0
+ENVELOPE over 1 MN: 827
+by tag/class: {"?/fus":124,"?/wing":336,"?/cabane":35,"?/interplane":6,"?/tail":189,"?/wire":4,"?/gear":133}
+PER CASE (members over 1 MN in that case, its largest pull / push):
+  pullA               0  pull       28 kN  push       27 kN  worst ?/wing 60-41
+  pullD               0  pull       28 kN  push       25 kN  worst ?/wing 60-41
+  negC                0  pull       12 kN  push       13 kN  worst ?/wing 60-41
+  pullAq              0  pull       28 kN  push       27 kN  worst ?/wing 60-41
+  pullDq              0  pull       28 kN  push       25 kN  worst ?/wing 60-41
+  rollR               0  pull       20 kN  push       19 kN  worst ?/wing 78-80
+  rollL               0  pull       20 kN  push       19 kN  worst ?/wing 98-100
+  flapF               0  pull       15 kN  push       14 kN  worst ?/wing 60-41
+  elevUpD             0  pull       19 kN  push       17 kN  worst ?/wing 61-42
+  elevUpDuL           0  pull       25 kN  push       20 kN  worst ?/wing 78-80
+  elevUpDuR           0  pull       22 kN  push       18 kN  worst ?/wing 98-100
+  elevDownD           0  pull       13 kN  push       12 kN  worst ?/wing 78-80
+  elevDownDuL         0  pull       15 kN  push       13 kN  worst ?/wing 98-100
+  elevDownDuR         0  pull       18 kN  push       13 kN  worst ?/wing 78-80
+  rudRA               0  pull       87 kN  push       24 kN  worst ?/wire 111-143
+  rudLA               0  pull       34 kN  push       19 kN  worst ?/gear 155-159
+  crashFwd            0  pull        2 kN  push        1 kN  worst ?/fus 110-108
+  crashUp             0  pull        2 kN  push        4 kN  worst ?/fus 110-50
+  crashDown           0  pull        4 kN  push        3 kN  worst ?/fus 110-50
+  crashSideR          0  pull        1 kN  push        1 kN  worst ?/fus 110-50
+  crashSideL          0  pull        1 kN  push        1 kN  worst ?/fus 110-31
+  impactNose          0  pull        7 kN  push        7 kN  worst ?/wing 49-60
+  impactNoseL         0  pull       15 kN  push        8 kN  worst ?/fus 108-49
+  impactNoseR         0  pull       15 kN  push        8 kN  worst ?/fus 109-30
+  torque361           0  pull        6 kN  push        3 kN  worst ?/fus 110-31
+  side363R            0  pull        2 kN  push        2 kN  worst ?/fus 110-50
+  side363L            0  pull        2 kN  push        2 kN  worst ?/fus 110-31
+  gyro371a            0  pull        1 kN  push        1 kN  worst ?/fus 108-14
+  gyro371b            0  pull        1 kN  push        1 kN  worst ?/fus 109-15
+  gyro371c            0  pull        5 kN  push        3 kN  worst ?/fus 110-108
+  gyro371d            0  pull        5 kN  push        3 kN  worst ?/fus 110-109
+  bench               0  pull       31 kN  push       32 kN  worst ?/wing 68-80
+  drop                0  pull        7 kN  push        5 kN  worst ?/gear 156-1
+  bow                 0  pull      146 kN  push      124 kN  worst ?/gear 156-1
+  dropStep            0  pull      102 kN  push       91 kN  worst ?/gear 156-1
+  dropOne           827  pull 3.984928566126984e+28 kN  push    23750 kN  worst ?/fus 16-20
+  dropDriftR         10  pull     1932 kN  push      769 kN  worst ?/gear 153-3
+  dropDriftL         10  pull     1916 kN  push      768 kN  worst ?/gear 153-3
+  drop473             0  pull       99 kN  push       87 kN  worst ?/gear 156-1
+  wWeave              0  pull        9 kN  push       18 kN  worst ?/gear 177-75
+  gSideR              0  pull        5 kN  push        5 kN  worst ?/wing 78-88
+  gSideL              0  pull        5 kN  push        5 kN  worst ?/wing 98-68
+  gBrake              0  pull        2 kN  push        4 kN  worst ?/gear 149-7
+  gNoseAft            0  pull        1 kN  push        3 kN  worst ?/gear 149-7
+  gNoseFwd            0  pull        2 kN  push        3 kN  worst ?/gear 149-7
+  gNoseSideR          0  pull        2 kN  push        3 kN  worst ?/gear 148-6
+  gNoseSideL          0  pull        2 kN  push        3 kN  worst ?/gear 149-7
+  flown               0  pull       31 kN  push       29 kN  worst ?/wing 60-41
+  flownElev           0  pull       29 kN  push       29 kN  worst ?/wing 60-41
+  flownRud            0  pull       14 kN  push       14 kN  worst ?/wing 68-80
+  flownElevF          0  pull       24 kN  push       23 kN  worst ?/wing 60-41
+TOP members (Ft / Fc kN, the case that sets each):
+  #82 ?/fus 16-20  Ft 5.977392849190477e+28 (dropOne)  Fc 1119 (dropOne)  at [3.31,0.39,-0.08] -> [4.12,0.59,-0.08] held -
+  #83 ?/fus 17-21  Ft 5.977392849190477e+28 (dropOne)  Fc 1119 (dropOne)  at [3.31,0.39,0.08] -> [4.12,0.59,0.08] held -
+  #90 ?/fus 16-21  Ft 5.977392849190476e+28 (dropOne)  Fc 1139 (dropOne)  at [3.31,0.39,-0.08] -> [4.12,0.59,0.08] held -
+  #91 ?/fus 17-20  Ft 5.977392849190476e+28 (dropOne)  Fc 1139 (dropOne)  at [3.31,0.39,0.08] -> [4.12,0.59,-0.08] held -
+  #86 ?/fus 18-20  Ft 5.817358726888854e+28 (dropOne)  Fc 1087 (dropOne)  at [3.31,0.55,-0.08] -> [4.12,0.59,-0.08] held -
+  #87 ?/fus 19-21  Ft 5.817358726888854e+28 (dropOne)  Fc 1087 (dropOne)  at [3.31,0.55,0.08] -> [4.12,0.59,0.08] held -
+  #84 ?/fus 18-22  Ft 5.737266233830955e+28 (dropOne)  Fc 1120 (dropOne)  at [3.31,0.55,-0.08] -> [4.12,0.76,-0.08] held -
+  #85 ?/fus 19-23  Ft 5.737266233830955e+28 (dropOne)  Fc 1120 (dropOne)  at [3.31,0.55,0.08] -> [4.12,0.76,0.08] held -
+  #88 ?/fus 18-23  Ft 5.737266233830955e+28 (dropOne)  Fc 1140 (dropOne)  at [3.31,0.55,-0.08] -> [4.12,0.76,0.08] held -
+  #89 ?/fus 19-22  Ft 5.737266233830955e+28 (dropOne)  Fc 1140 (dropOne)  at [3.31,0.55,0.08] -> [4.12,0.76,-0.08] held -
+  #92 ?/fus 20-24  Ft 5.733006402838211e+28 (dropOne)  Fc 1127 (dropOne)  at [4.12,0.59,-0.08] -> [4.92,0.82,-0.05] held -
+  #93 ?/fus 21-25  Ft 5.733006402838211e+28 (dropOne)  Fc 1127 (dropOne)  at [4.12,0.59,0.08] -> [4.92,0.82,0.05] held -
+  #100 ?/fus 20-25  Ft 5.733006402838211e+28 (dropOne)  Fc 1140 (dropOne)  at [4.12,0.59,-0.08] -> [4.92,0.82,0.05] held -
+  #101 ?/fus 21-24  Ft 5.733006402838211e+28 (dropOne)  Fc 1140 (dropOne)  at [4.12,0.59,0.08] -> [4.92,0.82,-0.05] held -
+  #96 ?/fus 20-26  Ft 5.559665294355474e+28 (dropOne)  Fc 1185 (dropOne)  at [4.12,0.59,-0.08] -> [4.92,0.94,-0.05] held -

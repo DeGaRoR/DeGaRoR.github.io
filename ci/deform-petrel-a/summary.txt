@@ -1,0 +1,3 @@
+DONE deform-petrel-a: exit 0 (a probe, not a gate: the whole output is run.log; the base part follows the ##### BASE a295de805 line)
+
+ref c5fa383edab815a5281e52799a6761ff5f0c74e8, your command as sent, side-run beside the box queue (not timing-sensitive). petrel.js from claude/deform-probes-2212 = 21f20cdad (written straight into tools/_deform_probe/, not via /tmp). Builds and the a295de805 src checkout are in the worktree only, never committed; the worktree is removed after.

@@ -1,0 +1,11 @@
+origin/master b9fafbf67 (fetched at job start)
+job: deform-petrel-a
+ref: c5fa383edab815a5281e52799a6761ff5f0c74e8
+sha: c5fa383edab815a5281e52799a6761ff5f0c74e8
+start: 2026-12-22T05:19:49Z
+nproc: 4
+node: v22.23.5
+cmd: mkdir -p ci/deform-petrel-a; cd flyDiy && node tools/build.js > /dev/null && mkdir -p tools/_deform_probe && git show 21f20cdada536286f552c16b0444e9bfbac8bdd0:flyDiy/tools/_deform_probe/petrel.js > tools/_deform_probe/petrel.js && node tools/_deform_probe/petrel.js tools/flight_core.js 41 && node tools/_deform_probe/petrel.js tools/flight_core.js 42 && git checkout -q a295de805 -- src tools/build.js && node tools/build.js > /dev/null && echo "##### BASE a295de805" && node tools/_deform_probe/petrel.js tools/flight_core.js 41; rc=$?; cd ..; printf "%s\n\n%s\n" "DONE deform-petrel-a: exit $rc (a probe, not a gate: the whole output is run.log; the base part follows the ##### BASE a295de805 line)" "ref c5fa383edab815a5281e52799a6761ff5f0c74e8, your command as sent, side-run beside the box queue (not timing-sensitive). petrel.js from claude/deform-probes-2212 = 21f20cdad (written straight into tools/_deform_probe/, not via /tmp). Builds and the a295de805 src checkout are in the worktree only, never committed; the worktree is removed after." > ci/deform-petrel-a/summary.txt
+exit: 0
+end: 2026-12-22T05:23:19Z
+out: claude/ci-results-deform-petrel-a (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
