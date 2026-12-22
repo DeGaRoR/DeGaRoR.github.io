@@ -11,3 +11,5 @@ UNIFY NO VERDICT (no section in the log: not run or cut)
 TOTALS: 0 PASS, 0 FAIL, 8 NO VERDICT, 0 SKIPPED (of 8)
 
 Log section lines:
+### node flyDiy/tools/build.js (uncommitted)
+### build exit 0
