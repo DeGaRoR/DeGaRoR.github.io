@@ -1,4 +1,4 @@
-COUNTS 13 PASS / 0 FAIL / 1 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 104 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 28 PASS / 0 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 90 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 PACKINPUTS       line4  PASS
     GATE PACKINPUTS: PASS
@@ -24,26 +24,38 @@ CARS             line4  PASS
     GATE CARS: PASS
 NAVAID           line4  PASS
     GATE NAVAID: PASS
-COWL             line4  NO VERDICT (no GATE line)
-    (no GATE line: no GATE line)
-    RERUN alone --jobs=1: NO VERDICT (no GATE line)
-      (no GATE line: no GATE line)
+COWL             line4  PASS
+    GATE COWL: PASS
 HYPOT            line4  PASS
     GATE HYPOT: PASS
-WINGSPLIT        line5  PENDING
-STARTER          line5  PENDING
-SAVE             line5  PENDING
-HANGAR           line5  PENDING
-FLIGHTREC        line5  PENDING
-SNAPSHOTS        line5  PENDING
-LIVERYSTROKE     line5  PENDING
-EDBUGS           line5  PENDING
-AERO             line5  PENDING
-SKIN             line5  PENDING
-HYDRO            line5  PENDING
-DERELICT         line5  PENDING
-SETTLE           line5  PENDING
-PROGRAMS         line5  PENDING
+WINGSPLIT        line5  PASS
+    GATE WINGSPLIT: PASS
+STARTER          line5  PASS
+    GATE STARTER: PASS
+SAVE             line5  PASS
+    GATE SAVE: PASS
+HANGAR           line5  PASS
+    GATE HANGAR: PASS
+FLIGHTREC        line5  PASS
+    GATE FLIGHTREC: PASS
+SNAPSHOTS        line5  PASS
+    GATE SNAPSHOTS: PASS
+LIVERYSTROKE     line5  PASS
+    GATE LIVERYSTROKE: PASS
+EDBUGS           line5  PASS
+    GATE EDBUGS: PASS
+AERO             line5  PASS
+    GATE AERO: PASS
+SKIN             line5  PASS
+    GATE SKIN: PASS
+HYDRO            line5  PASS
+    GATE HYDRO: PASS
+DERELICT         line5  PASS
+    GATE DERELICT: PASS
+SETTLE           line5  PASS
+    GATE SETTLE: PASS
+PROGRAMS         line5  PASS
+    GATE PROGRAMS: PASS
 WINGSMITH        line6  PENDING
 WEATHERPLAN      line6  PENDING
 DRYHULL          line6  PENDING

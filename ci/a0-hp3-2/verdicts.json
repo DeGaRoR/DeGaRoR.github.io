@@ -122,20 +122,12 @@
  {
   "id": "COWL",
   "line": 4,
-  "v": "NO VERDICT",
-  "why": "no GATE line",
+  "v": "PASS",
+  "why": "",
   "gates": [
-   "(no GATE line: no GATE line)"
+   "GATE COWL: PASS"
   ],
-  "rows": [],
-  "rerun": {
-   "v": "NO VERDICT",
-   "why": "no GATE line",
-   "gates": [
-    "(no GATE line: no GATE line)"
-   ],
-   "rows": []
-  }
+  "rows": []
  },
  {
   "id": "HYPOT",
@@ -150,72 +142,144 @@
  {
   "id": "WINGSPLIT",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WINGSPLIT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "STARTER",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STARTER: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SAVE",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SAVE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HANGAR",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HANGAR: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "FLIGHTREC",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FLIGHTREC: PASS"
+  ],
+  "rows": [
+   "PASS   a session with a 150 ms freeze, 4 s at 20 fps climbing, a 40 fps taxi, a 1.2 s task: frame100 FAIL, slow3s FAIL, stand50 PASS, taxi50 FAIL, task1s FAIL"
+  ]
  },
  {
   "id": "SNAPSHOTS",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SNAPSHOTS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "LIVERYSTROKE",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE LIVERYSTROKE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "EDBUGS",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE EDBUGS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "AERO",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE AERO: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SKIN",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SKIN: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HYDRO",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HYDRO: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DERELICT",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DERELICT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SETTLE",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SETTLE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PROGRAMS",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PROGRAMS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WINGSMITH",
