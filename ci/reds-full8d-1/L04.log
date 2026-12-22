@@ -1,0 +1,202 @@
+=== VEHICLE ===
+ok   DEF       wb 3.0143 m, track 1.4123 m, r 0.3501 m, 1850 kg (56.0 % front), rMin 5.01 m at the rear axle, steer 31.0 deg (bicycle); parked 2 s: 0.028 mm
+ok   ACCEL     0-100 km/h 11.9 s, 150 km/h at 40 s (80 kW at the wheels, F0 7.2 kN)
+ok   COAST     from 24.7 m/s, the throttle closed: 0.55 m/s2 over 10 s
+ok   BRAKE     from 99 km/h: 47.7 m in 3.48 s (0.81 g), 5 mm off the line
+ok   REVERSE   full throttle in reverse 8 s: -7.38 m/s (the gear 8), -43.1 m
+ok   AIRBORNE  dropped at full throttle: 20 frames off the ground, drive 0 N, dv 0.0 mm/s; the rear axle over a ledge: 8 frames, drive 0 N (the fronts on: 9)
+ok   TURN      full lock at 2.5 m/s: kerb-to-kerb 13.01 m right, 13.01 m left; the rear axle on 5.00 m (kinematic 5.01); inner 35.0 deg, outer 27.8 deg (Ackermann)
+ok   HILL      10 % up: parked 0.08 mm in 10 s, released -0.85 m/s after 1 s; hill start 0 mm back, 5 m/s in 2.5 s; down from 15 m/s: stopped in 16.7 m (2.6 s), held 1.25 mm in 10 s
+ok   ROAD      290 m (R 60 m, R 40 m): 32.4 s, 12.1 m/s at most; cross-track 0.27 m max, 0.14 m rms; stopped 0.05 m from B
+ok   UTURN     3 m road + 9 m apron right: re-routed "uturn", nose-in (2 moves, tracked within 2 cm), body outside the road + apron 0.000 m, home in 51.4 s facing 180.0 deg back, 0.04 m from S | 6 m road + 5 m apron left: re-routed "uturn", back-in (2 moves, tracked within 3 cm), body outside the road + apron 0.000 m, home in 50.3 s facing 180.0 deg back, 0.04 m from S | parked 0.3 m short of / 2.5 m past an apron, a To behind: U-turn, home / U-turn, home
+ok   LONG      road 0 of the world (3957 m, the first 2.6 km, 84 vertices, graded, gravel): 5.02 km in 5.6 min (73 km/h at most); setDest replan / uturn / uturn; U-turns back-in at MID, back-in at HOME; 5 windows (1500 m); cross-track 0.27 m max, 0.04 m rms; at END 0.04 m; body on the ground 0 frames; 4.6 s
+ok   FORD      road 0 s 2 450 -> 2 950 across the stream: ARRIVED at 47.5 s (in the water 249 frames, 6.5 m/s at the least, the body on the ground 0 frames) - never a silent stop: the road's grade must win at a crossing (world)
+ok   TRAPS     a traced road round R 150 m (2.5 m vertices, ~1 deg each): patternPath (bends < 2 deg are dots) strays 62.9 m off it, its curvature 0.0000; vehPath 0.002 m; the world's road 3 (9650 m) as one pattern path: 3196 samples at 3.02 m (GP_MAXPTS) - the driver samples 1500 m windows at 1 m
+ok   BITS      the vehicle is not in MANIFEST.core; tools/flight_core.js fresh from src/core (95a7e78978130e6d) - the aeroplane's core is not touched
+ok   LIST      every garage-built row in the Vehicles category (4 validated + 2 candidate of 6), each a car by VEHICLE_KIND (car car car car car car)
+ok   LIST      no vehicle among the planes (the candidates index, plane_lists.json)
+ok   LIST      the switches: showVehicles false -> 0 rows; showCandidates false -> 0 candidates, 4 validated kept
+ok   LIST      the user's statuses (15 Nov): van x3 + roadster validated, UTV + Dune Bug candidates, the Conquer selectable with no garage build
+ok   LIST      the Fleet's Vehicles tab (fleet_screen.js) reads the garage's vehicleLists door (VEHICLE_KIND.layers) and heads the layers: Validated, Candidates
+GATE VEHICLE: PASS
+=== DEFAULT ===
+GATE DEFAULT: PASS
+[run_gates] 7/14 jobs done · running WORLDRENDER 5 s, RWYKIT 2 s
+=== WORLDRENDER ===
+premises door: make > rebuild > drainNear > patchBounds (0, 0, 3000) | warnings 0
+minimap box: -12000,-12000 size 24000 | world bounds -12000,-12000 size 24000
+the ring planted: 153 frames, 58 fill chunks entered the scene, 0 of them not whole
+tree meshes: 282 chunks | trunks 1600 cones 20993 blobs 64324
+cull check: 172234 instances, worst offset 1433 m, sphere radius 1495 m, escaped 0
+env: pmrem x1 {"objs":2,"sigma":0.035,"near":1,"far":100} disposed=true | bake render() x512, viewports x512
+LOD @origin: 3D 8/188 chunks on (furthest 1448 m) | impostor 90/94 on (furthest 5971 m)
+settled: 58 fill impostor meshes, stand-ins 0, stale 0, rdy@home 1
+S1 the whole ring stale: fewest fill impostor meshes in a frame 58 (was 58), 180 frames to rebuild, swaps 104 of 104 parts
+S3 the eye 6 km from the aircraft: its cell ready after 3 frames
+S3 the aircraft's own cell with the eye 6 km away: 1
+S4 60 m/s for 4 km: nearest unready chunk 3352 m (dense band 2500 m), near parts' worst wait 9 frames / 44 ms, parts 60, urgent false
+S5 24 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+S5 17 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+S5 13 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+
+GATE WORLDRENDER: PASS
+=== RWYKIT ===
+GATE RWYKIT - the runway kit (WS-138)
+  53 ok, 0 failed
+GATE RWYKIT: PASS
+=== KNIFE ===
+ok     IDENTITY 22 aeroplanes with drawn windows sheet as recorded
+  ok     WATERTIGHT page aeroplane, two drawn windows: 4 loops, pane edges 259 = loop points 259, over-shared 0
+  ok     SHAPES the rectangle with four equal radii is the old outline verbatim (36 points)
+  ok     SHAPES 72 corner sets are convex outlines
+  ok     SHAPES top width 0 is a triangle (3 points)
+  ok     SHAPES four oversize radii clamp to the corner they sit on (17 points)
+  ok     SHAPES radius R1 ("fwd top") rounds the forward top corner on both flanks (starboard: R1 rounds the fwd top, port: R1 rounds the fwd top)
+  ok     SHAPES a five-corner window is a convex pentagon, cut watertight (5 corners, 2 loops, refused false)
+  ok     SHAPES a fifth corner in line with its edge is refused (quad: three corners in a line (no window there))
+  ok     SHAPES trapezoid cut watertight: 4 loops, pane edges 261 = loop points 261, over-shared 0
+  ok     SHAPES parallelogram cut watertight: 4 loops, pane edges 257 = loop points 257, over-shared 0
+  ok     SHAPES triangle cut watertight: 4 loops, pane edges 141 = loop points 141, over-shared 0
+  ok     SHAPES four radii cut watertight: 4 loops, pane edges 250 = loop points 250, over-shared 0
+  ok     ROWS three rows, none refused (1,2,3)
+  ok     ROWS a window on the pax bay, the taper and the boom: 6 loops, watertight (6, over 0)
+  ok     ROWS a sixth row cuts its window too: rows 1,2,3,6, 8 loops, watertight true
+  ok     ROWS a row with only its count set takes the row's own values (1.6 0.4x0.32)
+  ok     REFUSAL a row-2 window over a row-1 window is refused, the earlier one kept (overlaps row 1 window 1)
+  ok     REFUSAL the refused window is not cut: 4 loops, watertight (4, over 0)
+  ok     REFUSAL (informative) neighbour test ran
+  ok     GLAZING 2 m2 of glass weighs 9.03 kg more than acrylic (table 7.80, the gross-sized structure on top)
+  ok     GLAZING polycarbonate weighs what acrylic does
+  ok     GLAZING a measured area replaces the cabin-box estimate (459.92 -> 464.66 kg)
+  ok     BUBBLE rounded blister watertight: 4 loops, pane edges 259 = loop points 259, over-shared 0, dome triangles 572/572/858/847, reveal walls 0
+  ok     BUBBLE rounded stands 0.068 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE rounded a row at 0 is the flat window
+  ok     BUBBLE oval blister watertight: 4 loops, pane edges 571 = loop points 571, over-shared 0, dome triangles 1298/1298/1892/1793, reveal walls 0
+  ok     BUBBLE oval stands 0.063 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE oval a row at 0 is the flat window
+  ok     BUBBLE triangle blister watertight: 4 loops, pane edges 141 = loop points 141, over-shared 0, dome triangles 286/286/484/495, reveal walls 0
+  ok     BUBBLE triangle stands 0.064 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE triangle a row at 0 is the flat window
+GATE KNIFE: PASS
+=== STRUT ===
+24 seeds x 18 fitting rules · body 5.40 m with a chine
+GATE STRUT: PASS
+=== SINKVIS ===
+(2 s)
+GATE SINKVIS: PASS
+=== MUDCOAT ===
+(5 s)
+GATE MUDCOAT: PASS
+=== MIRROWN ===
+PASS the switches are off unless the page asks for them (own,dots for no query | ?mirown=1 | ?mirdots=1 | both 0): false,false | true,false | true,true | false,false
+PASS in parts, the same flights: 14426 such frames, 0 missed, 0 old, 0 wasted, 0 cuts without one; the plane on the water at most 5.0 cm behind
+PASS the same mirror: 14426 frames with a body in view and within reach, 0 without this frame's capture at the stock weight and plane
+PASS without the switch, the same flights: 14426 such frames, 0 missed
+PASS no old picture: 0 frames show a capture older than the hold (without the switch 1231: the last one stays bound)
+PASS no waste: 4219 frames with only water out of reach in view, or none: 0 captures (without the switch 3026)
+PASS a camera cut: 108, 0 without a capture at once at the full weight
+PASS captures: 22428 without the switch, 16176 with it, of 24000 frames
+PASS the slide from the sea to the pond: 22 captures nobody can read without the switch, 1 with it (the new groups' answers on their way); then the pond's own at weight 1
+PASS the groups: every lake's triangles once, the pond and the mere (2.55 m over it) in the first, the tarn in the other; one material
+PASS the control: a reach of 2 m misses 2975 frames
+PASS render_world tells the sea and the lakes apart, and hands the lakes over in the order of their quads
+PASS the shader's reach is still 3 m
+PASS 4160 x 1271, the grid 1 in 5287, slant 3268: HOME's dots, 100 s from over the pond on: the mirror goes once and stays away, 62 captures past the first 40 frames (71 expected of the rule; without the switch 2960)
+PASS 4160 x 1271: a lake of 1 % of the picture comes into view: whole after 12 frames, then captured every frame (282 of 282)
+PASS 4160 x 1271: a lake right across the picture, 4 pixels high: whole after 12 frames, then captured every frame (210 of 210)
+PASS 4160 x 1271: a strip of water 3 pixels wide from top to bottom: whole after 22 frames
+PASS 4160 x 1271: 100 s at one size, [pixels, times the mirror came or went, % of the frames with it]: [[529,1,"2"],[1057,4,"75"],[2115,0,"100"],[4230,0,"100"],[8460,0,"100"],[15862,0,"100"]]
+PASS 4160 x 1271: every change is a dissolve: the weight's largest step 0.133 a frame
+PASS 1920 x 1080, the grid 1 in 2074, slant 1283: HOME's dots, 100 s from over the pond on: the mirror goes once and stays away, 50 captures past the first 40 frames (71 expected of the rule; without the switch 2960)
+PASS 1920 x 1080: a lake of 1 % of the picture comes into view: whole after 11 frames, then captured every frame (282 of 282)
+PASS 1920 x 1080: a lake right across the picture, 4 pixels high: whole after 11 frames, then captured every frame (210 of 210)
+PASS 1920 x 1080: a strip of water 3 pixels wide from top to bottom: whole after 11 frames
+PASS 1920 x 1080: 100 s at one size, [pixels, times the mirror came or went, % of the frames with it]: [[207,1,"4"],[415,4,"80"],[829,0,"100"],[1659,0,"100"],[3318,0,"100"],[6221,0,"100"]]
+PASS 1920 x 1080: every change is a dissolve: the weight's largest step 0.133 a frame
+PASS over the water the switch does nothing: 560 captures of 560 frames
+PASS along a shore, over the water 20 frames of every 40 for 20 s: the mirror stays (0 changes), then goes once (captures from 4 s after the last crossing: 0)
+PASS in a lake's box but on dry land, a few dots in view: frame for frame as with no box at all (76 captures of 560, 0 past the first 5 s; 560 when the box counted as water)
+PASS from there over the lake itself: whole within 20 frames and captured every frame (490 of 490)
+PASS on the bank, 1 % of the picture water: the mirror stays (560 of 560)
+PASS no water in view: the grid is drawn 0 times in 260 frames (with a few dots in view 560 in 560)
+PASS The Pass: 5 of 5 spots along the strip in a lake's box (its water 176 m below), none over water
+PASS every spot over a lake still counts (19796 of 19796); 33363 of the boxes' 55131 spots are dry land and no longer do
+PASS the page hands the answer over (?mirover=0: the box, as before)
+PASS the first capture is whole at once (41 of 41 things)
+PASS a capture in three parts (13 + 13 + 15): each of 41 things drawn once
+PASS the see-through things and the points in the last part, over all that is solid
+PASS the water changes its picture when the capture is whole, never before; every mask given back
+PASS a step of 40 m: whole at once (41)
+PASS ?mirsplit=0: whole every frame (41)
+PASS and in parts again
+PASS a capture's frames by the eye's step: 0.01 m: 5, 0.1 m: 5, 0.5 m: 5, 0.9 m: 3, 1.2 m: 2 (5 at the most)
+GATE MIRROWN: PASS
+=== PLANEFICHE ===
+selftest: 59 of 59 caught
+GATE PLANEFICHE: PASS
+=== MISSIONS ===
+MISSIONS: 962 checks, 3 pack(s)
+GATE MISSIONS: PASS
+=== DERELICT ===
+DERELICT: stage 0 lod 0 121092 tris 13 draws | lod 1 12804 / 9 | lod 2 3648 / 5 | stage 1 126564 / 16 | stage 2 103592 / 15
+DERELICT: sheets 1068/1682 (bent 61, hung 10), panes 1527 (milky 159, shards 1010), weeds 411, puddles 392 m2, truss stamped on 4 frames
+DERELICT: 116/116 checks
+GATE DERELICT: PASS
+=== AERO ===
+aerodromes: 12 total | 4 town fields | 3 backcountry
+aero: 11 checks, 0 failed
+GATE AERO: PASS
+=== STRIPGROUND ===
+ok  seed 0  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 0  A0    main  hdg  113 len   900  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Morford Airfield
+ok  seed 0  A1    main  hdg   23 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Pelham Field
+ok  seed 0  A2    main  hdg  158 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Lunford Field
+ok  seed 0  A3    main  hdg    0 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Berton Field
+ok  seed 0  A4    strip hdg  158 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 0  A5    strip hdg   68 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Ulv Strip
+ok  seed 0  A6    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Stein Strip
+ok  seed 1  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 1  A0    main  hdg   45 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Weswesford Field
+ok  seed 1  A1    main  hdg    0 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Pelholstad Field
+ok  seed 1  A2    main  hdg    0 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Morwick Field
+ok  seed 1  A3    main  hdg  113 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Morholford Field
+ok  seed 1  A4    main  hdg  113 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Lunby Field
+ok  seed 1  A5    strip hdg  135 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Kar Strip
+ok  seed 1  A6    strip hdg  158 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Stein Strip
+ok  seed 1  A7    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 2  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 2  A0    main  hdg  113 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Holvik Field
+ok  seed 2  A1    main  hdg   45 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Wesdorf Field
+ok  seed 2  A2    main  hdg    0 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Lunby Field
+ok  seed 2  A3    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 2  A4    strip hdg   45 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Brekk Strip
+ok  seed 2  A5    strip hdg  113 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Stein Strip
+ok  seed 3  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 3  A0    main  hdg    0 len   900  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Mordalfield Airfield
+ok  seed 3  A1    main  hdg  158 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Dalvik Field
+ok  seed 3  A2    main  hdg  158 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Rosstad Field
+ok  seed 3  A3    strip hdg    0 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Kar Strip
+ok  seed 3  A4    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 3  A5    strip hdg   23 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Vass Strip
+31 strips on seeds 0, 1, 2, 3
+GATE STRIPGROUND: PASS
+
+──────── summary ────────
+VEHICLE   PASS     9.1 s
+DEFAULT   PASS     5.0 s
+WORLDRENDER PASS     8.1 s
+RWYKIT    PASS    15.8 s
+KNIFE     PASS    11.4 s
+STRUT     PASS     3.8 s
+SINKVIS   PASS     2.2 s
+MUDCOAT   PASS     5.0 s
+MIRROWN   PASS    11.0 s
+PLANEFICHE PASS    10.1 s
+MISSIONS  PASS    16.0 s
+DERELICT  PASS     5.3 s
+AERO      PASS     3.8 s
+STRIPGROUND PASS     5.1 s
+total            111.7 s
+wall              59.8 s  (jobs 2)
+
+BATTERY: PASS

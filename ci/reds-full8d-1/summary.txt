@@ -8,6 +8,8 @@ LINE 02/19 start 19:55:04, from flyDiy/: node -e "const f=require('fs');const a=
 LINE 02 exit 0, 0 s | 0 GATE lines
 LINE 03/19 start 19:55:06, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOOT,STAND,BEACON,SHADOWSKY,WS156,RAIN,ENGINEDIALS,COWL,STOREDRAW,GEAR,PANEL,HANGAR,OBSTFRAME,MEDIA
 LINE 03 exit 0, 4 s | 14 GATE lines
+LINE 04/19 start 19:55:13, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SINKVIS,STRUT,AERO,MIRROWN,DERELICT,STRIPGROUND,DEFAULT,MISSIONS,MUDCOAT,KNIFE,RWYKIT,WORLDRENDER,VEHICLE,PLANEFICHE
+LINE 04 exit 0, 60 s | 14 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -26,20 +28,20 @@ LINE 03 exit 0, 4 s | 14 GATE lines
   HANGAR           PASS       line 03: GATE HANGAR: PASS
   OBSTFRAME        PASS       line 03: GATE OBSTFRAME: PASS
   MEDIA            PASS       line 03: GATE MEDIA: PASS
-  SINKVIS          NOT RUN YET (line 04)
-  STRUT            NOT RUN YET (line 04)
-  AERO             NOT RUN YET (line 04)
-  MIRROWN          NOT RUN YET (line 04)
-  DERELICT         NOT RUN YET (line 04)
-  STRIPGROUND      NOT RUN YET (line 04)
-  DEFAULT          NOT RUN YET (line 04)
-  MISSIONS         NOT RUN YET (line 04)
-  MUDCOAT          NOT RUN YET (line 04)
-  KNIFE            NOT RUN YET (line 04)
-  RWYKIT           NOT RUN YET (line 04)
-  WORLDRENDER      NOT RUN YET (line 04)
-  VEHICLE          NOT RUN YET (line 04)
-  PLANEFICHE       NOT RUN YET (line 04)
+  SINKVIS          PASS       line 04: GATE SINKVIS: PASS
+  STRUT            PASS       line 04: GATE STRUT: PASS
+  AERO             PASS       line 04: GATE AERO: PASS
+  MIRROWN          PASS       line 04: GATE MIRROWN: PASS
+  DERELICT         PASS       line 04: GATE DERELICT: PASS
+  STRIPGROUND      PASS       line 04: GATE STRIPGROUND: PASS
+  DEFAULT          PASS       line 04: GATE DEFAULT: PASS
+  MISSIONS         PASS       line 04: GATE MISSIONS: PASS
+  MUDCOAT          PASS       line 04: GATE MUDCOAT: PASS
+  KNIFE            PASS       line 04: GATE KNIFE: PASS
+  RWYKIT           PASS       line 04: GATE RWYKIT: PASS
+  WORLDRENDER      PASS       line 04: GATE WORLDRENDER: PASS
+  VEHICLE          PASS       line 04: GATE VEHICLE: PASS
+  PLANEFICHE       PASS       line 04: GATE PLANEFICHE: PASS
   INTROSCENE       NOT RUN YET (line 05)
   GROUNDQUERY      NOT RUN YET (line 05)
   CLOUDGHOST       NOT RUN YET (line 05)
@@ -97,4 +99,4 @@ LINE 03 exit 0, 4 s | 14 GATE lines
   DERIVED          NOT RUN YET (line 18)
   IMPSHARE         NOT RUN YET (line 19)
 
-SO FAR: PASS 16 / FAIL 0 / NO VERDICT 0 (DERIVED counted per aeroplane)
+SO FAR: PASS 30 / FAIL 0 / NO VERDICT 0 (DERIVED counted per aeroplane)
