@@ -133,3 +133,8 @@ core tools/flight_core.js PHYSICS_V 11 GEN_CERT_V 8, 135 builds
 1 (Piper Cub): unsolved 0, held 0, over 1e6 N 0/404, largest 14 kN, 7.6 s
 2 (Jodel D112): unsolved 0, held 0, over 1e6 N 0/502, largest 20 kN, 13.1 s
 8 (Chinook): unsolved 6 (elevUpDuL,elevUpDuR,elevDownDuL,elevDownDuR,rudRA,rudLA), held 203, over 1e6 N 0/422, largest 26 kN, 15.6 s
+9 (Stearman-alike): unsolved 0, held 0, over 1e6 N 0/711, largest 39 kN, 30.7 s
+10 (Tiger Moth-alike): unsolved 0, held 0, over 1e6 N 0/685, largest 23 kN, 35.8 s
+11 (Camel-alike): unsolved 0, held 0, over 1e6 N 0/659, largest 44 kN, 30.6 s
+12 (DC-3-alike): unsolved 2 (rudRA,rudLA), held 227, over 1e6 N 0/621, largest 769 kN, 33.3 s
+25 (PA-18 on floats): unsolved 0, held 0, over 1e6 N 0/486, largest 24 kN, 21.3 s
