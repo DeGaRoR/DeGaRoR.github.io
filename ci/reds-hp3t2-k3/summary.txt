@@ -1,0 +1,47 @@
+DONE - 7 gates: 4 PASS, 3 FAIL, 0 NO VERDICT (K=default exit 1); build b84c8a8a5702 as expected; captures exit 0/0/0
+DMGFABRIC FAIL | first failing row: FAIL  cub t25: damage OFF - the base's bits (edf1b40a2b4e), no tie store
+POD FAIL | first failing row: FAIL cub: no pod - the certificate (9ecdc42a:379135) and 300 flown steps (5949104c) are the base core's, to the bit
+DMGSKINGPU PASS
+STOL FAIL | first failing row: FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+DMGWRECK PASS
+DMGDRIVE PASS
+DMGPAGEW PASS
+
+Every FAIL row, word for word (kdefault.log):
+STOL:   FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+DMGFABRIC:   FAIL  cub t25: damage OFF - the base's bits (edf1b40a2b4e), no tie store
+DMGFABRIC:   FAIL  cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (6bac9423cb69)
+DMGFABRIC:   FAIL  cub t0: damage OFF - the base's bits (746f4266876a), no tie store
+DMGFABRIC:   FAIL  cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5e2498b7046e)
+DMGFABRIC:   FAIL  cub t0: damage ON, no covered panel parted - the base's bits (5e2498b7046e)
+DMGFABRIC:   FAIL  metal t25: damage OFF - the base's bits (89590b42ae30), no tie store
+DMGFABRIC:   FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (7d416245bada)
+DMGFABRIC:   FAIL  metal t0: damage OFF - the base's bits (601d02d202ed), no tie store
+DMGFABRIC:   FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (b094394c649b)
+POD:   FAIL cub: no pod - the certificate (9ecdc42a:379135) and 300 flown steps (5949104c) are the base core's, to the bit
+POD:   FAIL jodel: no pod - the certificate (cbefedd3:472524) and 300 flown steps (183a4463) are the base core's, to the bit
+POD:   FAIL c172: no pod - the certificate (2471ebb0:477502) and 300 flown steps (75044baa) are the base core's, to the bit
+POD:   FAIL floats: no pod - the certificate (f26b1383:502240) and 300 flown steps (42e43c3) are the base core's, to the bit
+POD:   FAIL twinf: no pod - the certificate (819b9867:473031) and 300 flown steps (75894bbb) are the base core's, to the bit
+POD:   FAIL metal: no pod - the certificate (2471ebb0:477502) and 300 flown steps (75044baa) are the base core's, to the bit
+
+Capture exits (cap.log):
+pod --bless exit 0
+pod --bless-bytes exit 0
+stol --capture exit 0
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/tools/_pod_base.json
+ M flyDiy/tools/fixtures/stol_baseline.json.gz
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+?? ci/reds-hp3t2-k3/
+END 05:20:43
+
+git status --porcelain of the worktree after the script:
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/version.json
+?? ci/reds-hp3t2-k3/

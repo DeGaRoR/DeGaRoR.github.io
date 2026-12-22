@@ -1,2 +1,12 @@
 pod --bless exit 0
 pod --bless-bytes exit 0
+stol --capture exit 0
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/tools/_pod_base.json
+ M flyDiy/tools/fixtures/stol_baseline.json.gz
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+?? ci/reds-hp3t2-k3/
+END 05:20:43
