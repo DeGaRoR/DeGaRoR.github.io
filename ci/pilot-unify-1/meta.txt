@@ -1,0 +1,11 @@
+ref: 833cbc1b407d7898c818eba40fe7b9a3e843ac78
+HEAD check (git rev-parse HEAD in the worktree): 833cbc1b407d7898c818eba40fe7b9a3e843ac78
+cores resolved: 73ecdd7c5=73ecdd7c523036364788ebdd3ec5930a691c31e0 c2725ff60=c2725ff60e94b2fd788f7475a0780983c770c794 487066681=487066681a0e6658e2b56551a017c6382b3c68fc (each has flyDiy/tools/flight_core.js)
+run 1 (as sent) UTC start 2026-12-22T06:34:20Z end 2026-12-22T06:39:09Z
+run 2 (FLYDIY_STALE_OK=1) UTC start 2026-12-22T06:39:37Z end 2026-12-22T06:47:52Z
+CPUs: 4; node v22.24.0
+commands:
+  git fetch -q origin master:refs/remotes/origin/master; git fetch -q origin claude/lab-nearest-end claude/lab-backtrack; git fetch -q origin 833cbc1b407d7898c818eba40fe7b9a3e843ac78
+  git worktree add --detach <wt> 833cbc1b407d7898c818eba40fe7b9a3e843ac78
+  run 1 (from <wt>/flyDiy): nohup bash -c 'for s in 73ecdd7c5 c2725ff60 487066681; do git fetch -q origin $s 2>/dev/null; git show $s:flyDiy/tools/flight_core.js > tools/flight_core.js && echo "### core $s" && node --max-old-space-size=3500 tools/_p_unify.js; echo "exit $?"; done; git checkout -- tools/flight_core.js' > run.log 2>&1
+  run 2 (from <wt>/flyDiy): nohup bash -c 'for s in c2725ff60 487066681; do git show $s:flyDiy/tools/flight_core.js > tools/flight_core.js && echo "### core $s (FLYDIY_STALE_OK=1)" && FLYDIY_STALE_OK=1 node --max-old-space-size=3500 tools/_p_unify.js; echo "exit $?"; done; git checkout -- tools/flight_core.js' > run_staleok.log 2>&1

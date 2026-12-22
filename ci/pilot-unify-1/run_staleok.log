@@ -1,0 +1,20 @@
+### core c2725ff60 (FLYDIY_STALE_OK=1)
+archetype cub HOME>tw_ski on tw_ski ok true mass undefined backCut undefined dirWhy "wind 0.1, the one way in, its go-around needs 72.0% climb"
+  appr {"technique":"normal","Vref":19,"Vbase":19,"gust":0,"aimIn":60,"flap":0.6,"len":333.7,"surface":0,"runNeed":114,"up":{"V0":19,"H":15.1,"L":270,"vT":3,"aim":-475.92499999999995,"gMax":0.192,"short":false},"gs":0.091,"reqGs":0,"gsWhy":"type","obst":null}
+  phases DEPART>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>FLARE>ROLLOUT>STOPPED
+  (125 s wall)
+user Cub HOME>tw_ski on tw_ski ok true mass undefined backCut undefined dirWhy "wind 0.1, the one way in, its go-around needs 72.0% climb"
+  appr {"technique":"normal","Vref":18.7,"Vbase":18.7,"gust":0,"aimIn":60,"flap":0.7,"len":333.7,"surface":0,"runNeed":111,"up":{"V0":18.7,"H":15.1,"L":270,"vT":3,"aim":-475.92499999999995,"gMax":0.192,"short":false},"gs":0.099,"reqGs":0,"gsWhy":"type","obst":null}
+  phases DEPART>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>FLARE>ROLLOUT>STOPPED
+  (115 s wall)
+exit 0
+### core 487066681 (FLYDIY_STALE_OK=1)
+archetype cub HOME>tw_ski on tw_ski ok true mass undefined backCut undefined dirWhy "wind 0.1, the one way in, its go-around needs 72.0% climb"
+  appr {"technique":"normal","Vref":19,"Vbase":19,"gust":0,"aimIn":60,"flap":0.6,"len":333.7,"surface":0,"runNeed":114,"up":{"V0":19,"H":15.1,"L":270,"vT":3,"aim":-475.92499999999995,"gMax":0.192,"short":false},"gs":0.091,"reqGs":0,"gsWhy":"type","obst":null}
+  phases DEPART>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>FLARE>ROLLOUT>STOPPED
+  (102 s wall)
+user Cub HOME>tw_ski on tw_ski ok true mass undefined backCut undefined dirWhy "wind 0.1, the one way in, its go-around needs 72.0% climb"
+  appr {"technique":"normal","Vref":18.7,"Vbase":18.7,"gust":0,"aimIn":60,"flap":0.7,"len":333.7,"surface":0,"runNeed":111,"up":{"V0":18.7,"H":15.1,"L":270,"vT":3,"aim":-475.92499999999995,"gMax":0.192,"short":false},"gs":0.099,"reqGs":0,"gsWhy":"type","obst":null}
+  phases DEPART>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>FLARE>ROLLOUT>STOPPED
+  (110 s wall)
+exit 0

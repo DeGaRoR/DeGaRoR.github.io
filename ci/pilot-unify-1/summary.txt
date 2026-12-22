@@ -1,0 +1,89 @@
+DONE
+JOB pilot-unify-1 (probe, no build, no GATE line). ref 833cbc1b407d7898c818eba40fe7b9a3e843ac78, HEAD checked.
+
+DEPARTURES FROM THE COMMAND AS SENT:
+- Fetched master, claude/lab-nearest-end and claude/lab-backtrack first (fetching by SHA fails); the ref itself was fetched by its full SHA.
+- stdout AND stderr kept in run.log; added '; echo "exit $?"' after each node run.
+- EXTRA, not in the command: cores c2725ff60 and 487066681 were refused as STALE CORE in the as-sent run, so I ran those two again with FLYDIY_STALE_OK=1 (the override the error message names), with nothing else changed. Output is in run_staleok.log. That second run is not the command as sent; weigh it as such.
+
+=== AS SENT (run.log) ===
+
+core 73ecdd7c5: exit 0
+### core 73ecdd7c5
+archetype cub HOME>tw_ski on tw_ski ok true mass undefined backCut undefined dirWhy "wind 0.1, the one way in, its go-around needs 72.0% climb"
+  appr {"technique":"normal","Vref":19,"Vbase":19,"gust":0,"aimIn":60,"flap":0.6,"len":333.7,"surface":0,"runNeed":114,"up":{"V0":19,"H":15.1,"L":270,"vT":3,"aim":-475.92499999999995,"gMax":0.192,"short":false},"gs":0.091,"reqGs":0,"gsWhy":"type","obst":null}
+  phases DEPART>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>FLARE>ROLLOUT>STOPPED
+  (130 s wall)
+user Cub HOME>tw_ski on tw_ski ok true mass undefined backCut undefined dirWhy "wind 0.1, the one way in, its go-around needs 72.0% climb"
+  appr {"technique":"normal","Vref":18.7,"Vbase":18.7,"gust":0,"aimIn":60,"flap":0.7,"len":333.7,"surface":0,"runNeed":111,"up":{"V0":18.7,"H":15.1,"L":270,"vT":3,"aim":-475.92499999999995,"gMax":0.192,"short":false},"gs":0.099,"reqGs":0,"gsWhy":"type","obst":null}
+  phases DEPART>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>FLARE>ROLLOUT>STOPPED
+  (135 s wall)
+exit 0
+
+core c2725ff60: NO VERDICT (refused at load: STALE CORE, exit 1). Last 40 lines:
+### core c2725ff60
+/tmp/claude-0/s/848843366064/scratchpad/wt/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/848843366064/scratchpad/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 52e0105d0a593e99, its src/core now 1dc4e8a6acb0f523) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/848843366064/scratchpad/wt/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/claude-0/s/848843366064/scratchpad/wt/flyDiy/tools/flight_core.js:74532:47
+    at Object.<anonymous> (/tmp/claude-0/s/848843366064/scratchpad/wt/flyDiy/tools/flight_core.js:74533:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.24.0
+exit 1
+
+core 487066681: NO VERDICT (refused at load: STALE CORE, exit 1). Last 40 lines:
+### core 487066681
+/tmp/claude-0/s/848843366064/scratchpad/wt/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/848843366064/scratchpad/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 2ff3ab57f28439ad, its src/core now 1dc4e8a6acb0f523) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/848843366064/scratchpad/wt/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/claude-0/s/848843366064/scratchpad/wt/flyDiy/tools/flight_core.js:74560:47
+    at Object.<anonymous> (/tmp/claude-0/s/848843366064/scratchpad/wt/flyDiy/tools/flight_core.js:74561:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.24.0
+exit 1
+
+=== EXTRA RUN WITH FLYDIY_STALE_OK=1 (run_staleok.log), cores c2725ff60 and 487066681 ===
+
+### core c2725ff60 (FLYDIY_STALE_OK=1)
+archetype cub HOME>tw_ski on tw_ski ok true mass undefined backCut undefined dirWhy "wind 0.1, the one way in, its go-around needs 72.0% climb"
+  appr {"technique":"normal","Vref":19,"Vbase":19,"gust":0,"aimIn":60,"flap":0.6,"len":333.7,"surface":0,"runNeed":114,"up":{"V0":19,"H":15.1,"L":270,"vT":3,"aim":-475.92499999999995,"gMax":0.192,"short":false},"gs":0.091,"reqGs":0,"gsWhy":"type","obst":null}
+  phases DEPART>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>FLARE>ROLLOUT>STOPPED
+  (125 s wall)
+user Cub HOME>tw_ski on tw_ski ok true mass undefined backCut undefined dirWhy "wind 0.1, the one way in, its go-around needs 72.0% climb"
+  appr {"technique":"normal","Vref":18.7,"Vbase":18.7,"gust":0,"aimIn":60,"flap":0.7,"len":333.7,"surface":0,"runNeed":111,"up":{"V0":18.7,"H":15.1,"L":270,"vT":3,"aim":-475.92499999999995,"gMax":0.192,"short":false},"gs":0.099,"reqGs":0,"gsWhy":"type","obst":null}
+  phases DEPART>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>FLARE>ROLLOUT>STOPPED
+  (115 s wall)
+exit 0
+### core 487066681 (FLYDIY_STALE_OK=1)
+archetype cub HOME>tw_ski on tw_ski ok true mass undefined backCut undefined dirWhy "wind 0.1, the one way in, its go-around needs 72.0% climb"
+  appr {"technique":"normal","Vref":19,"Vbase":19,"gust":0,"aimIn":60,"flap":0.6,"len":333.7,"surface":0,"runNeed":114,"up":{"V0":19,"H":15.1,"L":270,"vT":3,"aim":-475.92499999999995,"gMax":0.192,"short":false},"gs":0.091,"reqGs":0,"gsWhy":"type","obst":null}
+  phases DEPART>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>FLARE>ROLLOUT>STOPPED
+  (102 s wall)
+user Cub HOME>tw_ski on tw_ski ok true mass undefined backCut undefined dirWhy "wind 0.1, the one way in, its go-around needs 72.0% climb"
+  appr {"technique":"normal","Vref":18.7,"Vbase":18.7,"gust":0,"aimIn":60,"flap":0.7,"len":333.7,"surface":0,"runNeed":111,"up":{"V0":18.7,"H":15.1,"L":270,"vT":3,"aim":-475.92499999999995,"gMax":0.192,"short":false},"gs":0.099,"reqGs":0,"gsWhy":"type","obst":null}
+  phases DEPART>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>FLARE>ROLLOUT>STOPPED
+  (110 s wall)
+exit 0
+
+Observation (read from the logs): all three cores print identical appr and phases lines for both planes; only the wall times differ.
+git status --short in the ref worktree was clean after both runs (tools/flight_core.js restored).
