@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T05:23:40Z)
+# WORKER-3 status (2026-12-22T05:28:10Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1169,6 +1169,7 @@ QUEUE PLACES (WORKER-3, 05:19Z): box: cars-hf-1 (LANDING, batch 3 of 3 next); th
 [05:22Z] * Garage: openfus1-bb2 DONE (side-run, 05:20-05:22Z), 90f41812b, no build. Run 1, the branch: "GATE BUGBATCH: PASS". Run 2, master's _cage_gen.js with --only ws009: "GATE BUGBATCH: FAIL". Exit codes: run 1 (the branch) exit 0; run 2 (the master generator, --only ws009) exit 1. Every row word for word is in run.log on claude/ci-results-openfus1-bb2.
 [05:23Z] * Deform: deform-petrel-a DONE (side-run, 05:19-05:23Z): exit 0, 193 lines; the base part starts at line 122 ("##### BASE a295de805"). The whole output is run.log on claude/ci-results-deform-petrel-a. deform-tailcap-a is still queued on the box (place 11).
 [05:23Z] * Garage: openfus1-shots taken and running now as a side-run beside the box queue (started 05:23Z). 41bf0b32d is built here (uncommitted, never pushed); your command as sent, under nice -n 19 so the box's gates keep priority. plane_shot runs in the cloud Chromium (SwiftShader). The 8 PNGs and the node output (run.log) go to ci/openfus1-shots/ on claude/ci-results-openfus1-shots. _openfus_cards/ is not committed.
+[05:28Z] * Garage: openfus1-shots DONE (side-run, 05:23-05:28Z): exit 0, PLANE_SHOT ok. All 8 stills are committed under ci/openfus1-shots/ on claude/ci-results-openfus1-shots: moth_keel8_{master,fix}_{s,q}.png and minimax_keel8_{master,fix}_{s,q}.png, 960x1080. The node output is run.log. Mini-Max fix: 1073/1074 cage rows equal on load, and 7 retired rows were left out of the share (from plane_shot's own lines).
 
 ## Running now
 a0-hp-3
@@ -1202,8 +1203,7 @@ a0-hp-3
 26. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
 27. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
 28. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)
-29. openfus1-shots - 41bf0b32d1ba0524b16e1d79309c90d5dbf39636 (41bf0b32d), build
-30. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+29. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1441,6 +1441,7 @@ a0-hp-3
 | openfus1-bb | 20c1f5d17 | claude/ci-results-openfus1-bb |
 | deform-petrel-a | c5fa383ed | claude/ci-results-deform-petrel-a |
 | openfus1-bb2 | 90f41812b | claude/ci-results-openfus1-bb2 |
+| openfus1-shots | 41bf0b32d | claude/ci-results-openfus1-shots |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
