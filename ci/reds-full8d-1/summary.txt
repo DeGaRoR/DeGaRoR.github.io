@@ -17,6 +17,7 @@ LINE 06 exit 1, 746 s | 14 GATE lines
 LINE 07/19 start 20:12:15, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GE,AUDIO,DMGHULL,PILOTACT,WIPLINE,FLEX,DMGINST
 LINE 07 exit 0, 829 s | 9 GATE lines
 LINE 08/19 start 20:26:06, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,DMGGLASS,WETFX-PAGE,FRAMECOST
+LINE 08 exit 1, 707 s | 4 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -85,10 +86,25 @@ LINE 08/19 start 20:26:06, from flyDiy/: node tools/run_gates_long.js --no-build
   WIPLINE          PASS       line 07: GATE WIPLINE: PASS
   FLEX             PASS       line 07: GATE FLEX: PASS (3 GATE lines, one per shard)
   DMGINST          PASS       line 07: GATE DMGINST: PASS
-  SPLAT            RUNNING    (line 08)
-  DMGGLASS         RUNNING    (line 08)
-  WETFX-PAGE       RUNNING    (line 08)
-  FRAMECOST        RUNNING    (line 08)
+  SPLAT            PASS       line 08: GATE SPLAT: PASS
+  DMGGLASS         PASS       line 08: GATE DMGGLASS: PASS
+  WETFX-PAGE       PASS       line 08: GATE WETFX-PAGE: PASS
+  FRAMECOST        FAIL       line 08: GATE FRAMECOST: FAIL (15)
+        FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+        FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+        FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+        FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+        FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+        FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+        FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+        FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+        FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+        FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+        FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+        FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+        FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+        FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+        FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
   FREIGHT          NOT RUN YET (line 09)
   CESSNAVREF       NOT RUN YET (line 09)
   INSTANTREL       NOT RUN YET (line 09)
@@ -107,4 +123,4 @@ LINE 08/19 start 20:26:06, from flyDiy/: node tools/run_gates_long.js --no-build
   DERIVED          NOT RUN YET (line 18)
   IMPSHARE         NOT RUN YET (line 19)
 
-SO FAR: PASS 64 / FAIL 1 / NO VERDICT 0 (DERIVED counted per aeroplane)
+SO FAR: PASS 67 / FAIL 2 / NO VERDICT 0 (DERIVED counted per aeroplane)
