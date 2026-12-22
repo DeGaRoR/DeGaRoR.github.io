@@ -1,3 +1,5 @@
+BASE side = 033cb4e55 (tip of claude/reds-hp3-ready2; per * Deform the parent BEFORE the fix), [build]. The SHA first named, cb95d0f8a, was not on origin at 05:45Z; * Deform then pushed it as claude/deform-wreckfps-hp3: CARD side in card/ = GATE DMGPAGEW: PASS. Card PASS, so no master (b9fafbf67) run. DMGPAGEW here opens the page through tools/_page_node.js (node, no Chromium).
+
 DMGPAGEW PASS
 
 TOTALS: 1 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED (of 1)
