@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-22T15:19:23Z
+2026-12-22T15:33:14Z
 RUNNING: agleg-1 since 14:16Z (master side: ARCHETYPES,DERIVED,JOINPARITY on 8dec759d6)
-QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 3 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 4 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 5 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 6 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 7 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 8 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
-PROGRESS (refreshed every 20 min while a job runs): agleg-1 at 15:13Z: [run_gates] 6/23 jobs done · running DERIVED/2 360 s, DERIVED/3 209 s
+QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 3 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 4 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 5 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 6 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 7 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 8 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 9 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
+PROGRESS (refreshed every 20 min while a job runs): agleg-1 at 15:33Z: [run_gates] 8/23 jobs done · running DERIVED/4 535 s, DERIVED/5 462 s
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
