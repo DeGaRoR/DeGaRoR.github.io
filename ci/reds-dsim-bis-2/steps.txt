@@ -14,3 +14,4 @@ eff1be2b4 exit 1 | 2026-11-04 G3914: heavy aeroplanes land again: the flap stage
 a89495fec exit 1 | 2026-11-04 train L31c: merge origin/claude/ready/pilot1-circuit
 fd22388ca exit 1 | 2026-11-04 Merge branch 'claude/pilot-yawrate' into claude/pilot1-p2p4
 192baadaf exit 1 | 2026-11-04 G3914 PILOT-1 P2-P4 WIP: the circuit of the rules, one knob (A.p3)
+e654fa186 exit 0 | 2026-11-03 G3911 P0 fix: the phase list kept (phases.push was dropped by the arrivals patch - every trace threw "reading
