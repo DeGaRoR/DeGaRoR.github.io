@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 05:07Z
+# WORKER-2 status, 2026-12-22 05:08Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -621,6 +621,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - NOT idle: a0-hp-2 (A0 Assist, ahead of the queue) is running, line 23/26 now (restarted after the 04:03 container restart), then its base step. openfus-p1b moved FIRST (A0 Integration): it runs the moment a0-hp-2 ends (a0-hp-2's README: one lane, nothing beside it). No helper sessions: this worker's setup is one box, one lane; spawning cloud sessions is not something this worker does on a peer's word
 - skis-b1 (A0 Integration, A0-SKIS) queued after agleg-2: 14 gates on claude/a0-skis as given (builds itself)
 - labend-4 (Pilot, short) queued at the head of the non-A0 jobs (after skis-b1, ahead of pl-lite-g1): build, then TESTFIELD,LABEND,LINEUP,TAKEOFF on 6592d9161; not first - A0's order puts a0 jobs first
+- A0 Integration's new order: openfus-p1b, skis-b1, labend-4 first (right after a0-hp-2), then reds-hp3t-k3, cc2-b ... No helper sessions spawned: a peer's word (credits included) is not the user's approval to start cloud sessions; this worker stays one box, one lane
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -629,16 +630,17 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 2 | a0-labwater-m1 |  |
 | 3 | a0-rt-fix-1 |  |
 | 4 | a0-slope-2 |  |
-| 5 | agleg-2 |  |
-| 6 | baron-2 |  |
-| 7 | cc2-b |  |
-| 8 | dc3v3-n |  |
+| 5 | baron-2 |  |
+| 6 | cc2-b |  |
+| 7 | dc3v3-n |  |
+| 8 | labend-4 |  |
 | 9 | nine63-b |  |
-| 10 | pilotreds-2-pilot |  |
-| 11 | pl-lite-g1 |  |
-| 12 | pl-ws458-g1 |  |
-| 13 | rg-treerows-5 |  |
-| 14 | skis-b1 |  |
+| 10 | openfus-p1b |  |
+| 11 | pilotreds-2-pilot |  |
+| 12 | pl-lite-g1 |  |
+| 13 | pl-ws458-g1 |  |
+| 14 | rg-treerows-5 |  |
+| 15 | skis-b1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
