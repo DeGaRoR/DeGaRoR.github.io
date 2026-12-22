@@ -325,7 +325,7 @@ STRIPWORKER      line21  PASS
     GATE STRIPWORKER: PASS
 SIMWORKER-PAGE   line22  PASS
     GATE SIMWORKER-PAGE: PASS
-SIMWORKER-PLACE  line23  PENDING
+SIMWORKER-PLACE  line23  PENDING (line running)
 CLOUDSOFT        line24  SKIPPED-BROWSER (withheld by the runner: tools/page_rig.js -> headless Chrome, SwiftShader (WORKER-7's list))
 TREESHEETS       line25  SKIPPED-BROWSER (withheld by the runner: tools/page_rig.js -> Chrome page (WORKER-7's list))
 PILOTPAGE        line26  SKIPPED-BROWSER (withheld by the runner: its header - page legs fly tools/tour_real.js, a headed Chrome on the GPU)
