@@ -1,10 +1,7 @@
 sidelate-1 (WORKER-8): branch world/road-side ac0ea8277 vs master 8dec759d6, both built, --jobs=2. Verdicts from each gate's own GATE line; red rows (lines with FAIL) compared word for word.
 
 PAVEMENT         branch PASS | master PENDING
-PATCHWORKER      branch FAIL | master PENDING
-   red ONLY ON THE BRANCH:
-      FAIL the inline child: exit null
-   branch: GATE PATCHWORKER: FAIL
+PATCHWORKER      branch RE-RUN ALONE QUEUED (the --jobs=2 run lost its child to the memory limit: NO VERDICT from it, see meta.txt) | master RE-RUN ALONE QUEUED (the --jobs=2 run lost its child to the memory limit: NO VERDICT from it, see meta.txt)
 PATCHBOUNDS      branch PASS | master PENDING
 CONTACT          branch FAIL | master PENDING
    red ONLY ON THE BRANCH:
@@ -66,4 +63,4 @@ COMMITHYGIENE    branch PASS | master PENDING
 BUILT            branch PASS | master PENDING
 
 SKIPPED-BROWSER: none   SKIPPED-TIMING: none (FRAMECOST counts work on a virtual clock - not a timing gate). A gate's own SKIP shows as SKIP.
-totals: branch 7 PASS, 6 FAIL | master 13 PENDING; RUNNING
+totals: branch 7 PASS, 1 RE-RUN, 5 FAIL | master 12 PENDING, 1 RE-RUN; RUNNING
