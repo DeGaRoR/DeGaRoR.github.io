@@ -2,15 +2,15 @@ cars-shape-1g (WORKER-8): branch claude/ready/cars-shape-1 1f3d34627 vs master 2
 
 OBSTACLE         branch PENDING | master PENDING
 HITBOX           branch PENDING | master PENDING
-PREMISES         branch PENDING | master PENDING
+PREMISES         branch PENDING | master PASS
 PREMRASTER       branch PENDING | master PENDING
 PREMCOOK         branch PENDING | master PENDING
 CITYHOST         branch PENDING | master PENDING
 WORLDRENDER      branch PASS | master PASS
 PROGRAMS         branch PASS | master PASS
-SIMWORKER-EDGES  branch PENDING | master NO VERDICT - exit code null, no GATE line
+SIMWORKER-EDGES  branch PENDING | master RE-RUN QUEUED (first run killed by W8 for memory, see meta.txt)
 COMMITHYGIENE    branch PASS | master PASS
 BUILT            branch PENDING | master PENDING
 
 SKIPPED-BROWSER: none (no gate in the list drives a browser)   SKIPPED-TIMING: none (none in the list, as the job says)
-totals: branch 8 PENDING, 3 PASS | master 7 PENDING, 3 PASS, 1 NO; RUNNING
+totals: branch 8 PENDING, 3 PASS | master 6 PENDING, 4 PASS, 1 RE-RUN; RUNNING

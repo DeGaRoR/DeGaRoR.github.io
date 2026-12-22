@@ -157,3 +157,8 @@ GATE COMMITHYGIENE: PASS
 === SIMWORKER-EDGES ===
 == cub: the edges, inline vs ?simw=1 (lockstep, 2x)
 (exit code null)
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
