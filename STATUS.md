@@ -1,13 +1,18 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T07:07:13Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.39 5.63 4.80
+- State: ALIVE. Updated: 2026-12-22T07:33:03Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.65 4.91 3.94
 
 ## Running now (here)
-- cockpitfix-c1 (A0, landing; no helper free, all 5 busy) ref=32b72611f, no build, 22 gates --jobs=2, started 06:59Z -> claude/ci-results-cockpitfix-c1
-- skis-tr1 (A0-SKIS) ref=1f60f66dd [build] _skis_ardent.js --trace, started 06:07Z (long landing flights) -> claude/ci-results-skis-tr1
-- deform-tailcap-c (cert ready): 1e8fe97cc PASS, b4a37fa35 PASS, 055c11621 FAIL, then 6f02cc384, b5f499ef8 -> claude/ci-results-deform-tailcap-c
-  then deform-buildtime-a ref=c5fa383ed (a probe, no limit; load printed beside it) -> claude/ci-results-deform-buildtime-a
+- skis-tr2b (A0-SKIS, landing) ref=ecd0b6e00, no build, _skis_ardent.js land legs into flyDiy/ci/skis-tr2b/, started 07:47Z -> claude/ci-results-skis-tr2b
+- a0-boathull-keel2 (A0-BOAT, landing) ref=e178fef6f, FIX lines + BOATLAB,HULL --jobs=2, restarted 07:44Z -> claude/ci-results-a0-boathull-keel2
+- cockpitfix-c1 (A0, landing) ref=32b72611f, no build, 22 gates --jobs=2, started 06:59Z -> claude/ci-results-cockpitfix-c1
+- deform-tailcap-d ref=f574db370 [build] _tailcap_check.js -> claude/ci-results-deform-tailcap-d
+  then deform-buildtime-b ref=c5fa383ed (re-run of buildtime-a: see the incident) -> claude/ci-results-deform-buildtime-b
+
+## INCIDENT 07:30Z: disk full (98%, the session's disk allowance spent by finished worktrees)
+- Lost to it: deform-buildtime-a (its worktree was never made, so the probe ran in the wrong folder; output lost), a0-boathull-keel2 and deform-buildtime-b (worktree add failed), skis-tr2 ("cd: flyDiy: No such file").
+- Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
 ## Local queue (one item at a time)
 1. cc-m ROUNDTRIP re-run alone (the first try never ran: a WORKER-10 runner bug - it ran from the wrong folder). INSTANT re-run alone is done: GATE INSTANT: FAIL (4 row(s) differ: halfW, roofY, noseDroop, dashBack DIFFER 311)
@@ -28,6 +33,9 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- skis-tr1 (A0-SKIS) 1f60f66dd [build]: _skis_ardent exit 0, stdout + 4 trace/*.tsv -> claude/ci-results-skis-tr1
+- skis-tr2: NO VERDICT, superseded by skis-tr2b (disk full, then stopped when skis-tr2b came) -> claude/ci-results-skis-tr2
+- deform-tailcap-c: 1e8fe97cc PASS, b4a37fa35 PASS, 055c11621 FAIL, 6f02cc384 FAIL, b5f499ef8 (summary per ref being written) -> claude/ci-results-deform-tailcap-c
 - a0-boathull-keel (A0-BOAT) febc821d4: BOATLAB FAIL (1 row: seawind B4 keel +6.0 cm, within 3 cm); all 40 FIX/MASTER keel lines in its summary -> claude/ci-results-a0-boathull-keel
 - cc-m (A0, master side of card-contract) 28eb53644 + build 4d970a251712: 27 PASS, 2 FAIL (DESIGNCHECK, JOINPARITY), 2 NO VERDICT (INSTANT killed by the 05:19Z OOM; ROUNDTRIP cut at 1800 s), BETA SKIPPED-BROWSER -> claude/ci-results-cc-m (re-runs of the two NO VERDICTs running, see above)
 - labend-2  0f09fefae [build]: 5 PASS, 7 FAIL (TAKEOFF, SLOPE, TAILWHEEL, FLIGHTQ, ROUTE [2/3 shards], STOL, PILOTMATRIX), 1 NO VERDICT (DESTTO shard 1/3 cut at 1800 s) -> claude/ci-results-labend-2
