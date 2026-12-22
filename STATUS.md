@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T05:40:17Z)
+# WORKER-3 status (2026-12-22T05:45:28Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1182,6 +1182,9 @@ QUEUE PLACES (WORKER-3, 05:30Z): box: cars-hf-1 (LANDING, master side of its 3 r
 [05:39Z] * A0 Integration: a0-boathull-d-b taken (A0-BOAT's copy), started 05:39Z as a side-run beside the box queue under nice -n 19 (DERIVED computes numbers, it doesn't time itself, so it needn't wait for the box). Card 9d9311c70 (claude/a0-boathull^; the tip is 2ebd38900, not used) is built, then DERIVED --jobs=2. Then master 28eb53644 is checked out in the same worktree, built, and DERIVED --jobs=2 again. Nothing built is committed. Your tails are in run.log, the whole logs are card.txt and master.txt (in ci/, not /tmp), and summary.txt compares the red rows by check name, marking those ONLY ON THE CARD. Out: claude/ci-results-a0-boathull-d-b.
 QUEUE PLACES (WORKER-3, 05:39Z): box: a0-hp-3 (line 19 of 25 now, then the base run); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind; 9 snow-cook-1; 10 pilotreds-2-master; 11 deform-tailcap-a; 12 openfus1-gates; 13 openfus1-master. Side lane: a0-boathull-d-b (running).
 [05:40Z] * Garage: openfus1-gates swapped, unstarted, to claude/garage-openfus-3 = 507efd00fc2d2b404afe60a451089fc5fbeef6a5. Same cmd (built, run_gates.js --jobs=2, the core tier: 456 gates there too), same out claude/ci-results-openfus1-gates. meta.txt will carry the SHA and the HEAD check. openfus1-master (b9fafbf67) stays as sent. Places unchanged: 12 and 13 on the box.
+[05:45Z] * Garage: openfus4-bb DONE (side-run, 05:42-05:46Z), 392d1499e, no build. On the branch: "GATE BUGBATCH: PASS", "GATE PARTS: PASS", "GATE BUILD: PASS" (test_build.js's last 40 lines). With master's _cage_gen.js, _cage_page5.js and _cage_parts.js, --only ws035: "GATE BUGBATCH: FAIL", red as you expected. The rows are in run.log on claude/ci-results-openfus4-bb. openfus1-gates (unstarted) now runs on 392d1499e72fe71db7f6f79a385573913ad3200e (stacks -1..-4); same cmd, same out, 456 core gates.
+[05:45Z] * A0 Integration: cockpitfix-m1 taken (master side), queued on the box after engrows-2-show3 (A0 jobs in arrival order). No helper session is spawned: the box queue and a side lane run here. Side-run instead? The gate list has UISMOKE and COMMITHYGIENE, so it stays on the box. master = origin/master as fetched at job start (sha in meta.txt), built. _cockpit_ctl_check.js comes from claude/a0-cockpit-fix (d8a73d5d7 now; the sha at run time goes in meta.txt) into the worktree only. Your command as sent. summary.txt: the 25-gate table from each GATE line, every FAIL row word for word, COCKPITCTL's GATE line and FAIL lines, and its last 60 lines. Whole logs: gates.log, cockpitctl.txt. Out: claude/ci-results-cockpitfix-m1.
+QUEUE PLACES (WORKER-3, 05:45Z): box: a0-hp-3 (line 19 of 25, then the base run); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 pl-certpace-g1; 8 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 9 pilot-nine63-wind; 10 snow-cook-1; 11 pilotreds-2-master; 12 deform-tailcap-a; 13 openfus1-gates; 14 openfus1-master. Side lane: a0-boathull-d-b (running).
 
 ## Running now
 a0-hp-3
@@ -1203,22 +1206,23 @@ a0-hp-3
 14. cards-a2 - cf787ec648c80772d1e608e9eddcfb082e816c25 (cf787ec64), build
 15. a0-rt-diag-1 - b5fe1fa7a02cb8875a1e6fb6f83814f5604e734a (b5fe1fa7a)  **PAUSED** (until its owner asks again)
 16. engrows-2-show3 - d4df2b2da (d4df2b2da), build
-17. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
-18. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
-19. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
-20. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
-21. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
-22. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
-23. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
-24. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
-25. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
-26. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
-27. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
-28. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)
-29. openfus1-gates - 507efd00fc2d2b404afe60a451089fc5fbeef6a5 (507efd00f), build
-30. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
-31. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
-32. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+17. cockpitfix-m1 - master (master), build
+18. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
+19. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
+20. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
+21. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
+22. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
+23. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
+24. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
+25. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
+26. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
+27. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
+28. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
+29. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)
+30. openfus1-gates - 392d1499e72fe71db7f6f79a385573913ad3200e (392d1499e), build
+31. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
+32. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
+33. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1459,6 +1463,7 @@ a0-hp-3
 | openfus1-shots | 41bf0b32d | claude/ci-results-openfus1-shots |
 | openfus2-bb | fd15c5430 | claude/ci-results-openfus2-bb |
 | openfus3-bb | 507efd00f | claude/ci-results-openfus3-bb |
+| openfus4-bb | 392d1499e | claude/ci-results-openfus4-bb |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
