@@ -7128,7 +7128,8 @@
     }
     // (G1856: the wall goes with its covering - asked only when a covering triangle went since the last time)
     if (K.inhL && K.inhSt.done) { let gone = 0; for (const E of K.inhL) if (E.cv.indexOf(SB.INH.cover) >= 0) gone += E.R.removed;
-      if (gone !== K.inhGone) { K.inhGone = gone; for (const E of K.inhL) if (E.on && SB.wallFollow(E, K.inhL)) brkIdx(E.R); } }
+      if (gone !== K.inhGone) { K.inhGone = gone; for (const E of K.inhL) if (E.on && SB.wallFollow(E, K.inhL)) brkIdx(E.R); }
+      for (const E of K.inhL) if (E.on && SB.wallFold(E, K.inhL, K.NF, evd)) brkIdx(E.R); }   // (DMGWALL: the wall goes where its covering folds across a parting)
     if (GP) { BRK.ms.gpu = Math.max(BRK.ms.gpu || 0, BRK.ms.lastGpu = GP.frame(X));
       BRK.liveAt = BRK.liveAt && BRK.liveAt.length === sim.p.length ? (BRK.liveAt.set(sim.p), BRK.liveAt) : Float64Array.from(sim.p); }   // (the check: the nodes the GPU drew)
     BRK.vB = evLeft ? -2 : D.vB; BRK.posed = true; BRK.gpuOn = window.FLYDIY_SKINGPU !== false;   // (G3022 v3: events left - no rest skip next frame)
