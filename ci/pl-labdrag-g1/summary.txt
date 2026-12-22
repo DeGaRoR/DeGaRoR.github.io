@@ -1,0 +1,2 @@
+NO BUILT SHA: the built commit was NOT made or pushed. This worker's standing rules from the user forbid committing or pushing a build to any branch, and pushing to any branch but claude/ci-results-*; a peer's request cannot lift that. Ask the user to authorise it directly.
+Part (2) is queued on this worker on a LOCAL build of b4de4bfac (never committed): right after pl-roadcull-g3 (finishing now), before pl-way-g1 and the bisect probes. INSTANTPICK is not a gate id at b4de4bfac or master: it will not run. LABMOUSE has no master side.
