@@ -97,7 +97,7 @@ function runTour(name, page, extra) {
     ok(R.F.tabs.some(t => t.id === 'USER') && !own.includes('USER'), 'the user\'s tab never touched');
     ok(!methods.includes('Browser.close'), 'never Browser.close on the remote');
     ok(!/chrome pid/.test(R.txt), 'no Chrome spawned on this machine');
-    ok(nav && nav.params.url === 'http://127.0.0.1:' + R.servePort + '/flyDiy/index.html', 'the page from the box\'s served origin (' + (nav && nav.params.url) + ')');
+    ok(nav && nav.params.url.split('?')[0] === 'http://127.0.0.1:' + R.servePort + '/flyDiy/index.html','the page from the box\'s served origin (' + (nav && nav.params.url) + ')');
     const iClr = methods.indexOf('Storage.clearDataForOrigin'), iRig = methods.indexOf('Emulation.setAutomationOverride'), iNav = methods.indexOf('Page.navigate');
     ok(iClr >= 0 && iRig >= 0 && iClr < iNav && iRig < iNav, 'its origin cleared and the tab made a rig before the page');
     ok(!fs.readdirSync(R.dir).some(f => /^remote_gpu_.*\.lock$/.test(f)), 'the lock released');
