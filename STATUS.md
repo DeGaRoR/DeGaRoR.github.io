@@ -1,6 +1,6 @@
-2026-12-22T23:36:03Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 458/507 at 23:36Z; the DMG group now) | gliders-fix4 since 23:22Z HERE (USER-ASKED) | heat-impact-4 since 23:07Z HERE | ON HELPERS: cards-ma4 ; cards-mb4 (start refused again 23:33Z; asked again each time a helper ends) | heads-3 (* Livery, A0's order) queued HERE right after pl-aero-g1: A 220d0ea55 lines 1-3 + built files, then B 5a71de4a3 lines 2-3; results pushed after each line
-QUEUE PLACES: 1 gliders-fix4 / 2 heat-impact-4 (here) / 3 heads-3 (here, after pl-aero-g1) / 4 cards-ma4 / 5 cards-mb4 (helpers) / 6 cards-a4 rerun DERIVED,OPENORDER (here, after heads-3)
+2026-12-22T23:46:15Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 458/507 at 23:46Z; the DMG group now) | gliders-fix4 since 23:22Z HERE (USER-ASKED) | heat-impact-4 since 23:07Z HERE | cutout-net-1 since 23:45Z HERE | ON HELPERS: cards-ma4 ; cards-mb4 (start refused; asked again each time a helper ends) | heads-3 (* Livery, A0's order) queued HERE right after pl-aero-g1: A 220d0ea55 lines 1-3 + built files, then B 5a71de4a3 lines 2-3; results pushed after each line
+QUEUE PLACES: 1 gliders-fix4 / 2 heat-impact-4 / 3 cutout-net-1 (here) / 4 heads-3 (here, after pl-aero-g1) / 5 cards-ma4 / 6 cards-mb4 (helpers) / 7 cards-a4 rerun DERIVED,OPENORDER (here, after heads-3)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
