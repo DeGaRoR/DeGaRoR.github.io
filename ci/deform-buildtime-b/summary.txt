@@ -1,1 +1,3 @@
-RUNNING (partial log)
+DONE 2026-12-22T08:24:24Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is deform-buildtime-b.log, the runner's own output run.log.
+### round 1, load 1.79 2.24 2.70 2/198 3339
+### round 2, load 1.91 2.25 2.69 2/197 3356

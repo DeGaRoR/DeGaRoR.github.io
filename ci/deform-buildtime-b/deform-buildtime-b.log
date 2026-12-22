@@ -1,0 +1,10 @@
+### round 1, load 1.79 2.24 2.70 2/198 3339
+core_new.js tailStrength "one": stock 32.3 ms, biplane 64.2 ms, ratio 1.99x (floored at 20 ms; raw 1.99x), 15 rounds
+core_new.js tailStrength removed: stock 32.5 ms, biplane 55.3 ms, ratio 1.70x (floored at 20 ms; raw 1.70x), 15 rounds
+core_base.js tailStrength (absent): stock 36.1 ms, biplane 71.5 ms, ratio 1.98x (floored at 20 ms; raw 1.98x), 15 rounds
+core_base.js tailStrength removed: stock 36.6 ms, biplane 72.6 ms, ratio 1.98x (floored at 20 ms; raw 1.98x), 15 rounds
+### round 2, load 1.91 2.25 2.69 2/197 3356
+core_new.js tailStrength "one": stock 36.6 ms, biplane 66.0 ms, ratio 1.80x (floored at 20 ms; raw 1.80x), 15 rounds
+core_new.js tailStrength removed: stock 35.5 ms, biplane 71.2 ms, ratio 2.01x (floored at 20 ms; raw 2.01x), 15 rounds
+core_base.js tailStrength (absent): stock 36.1 ms, biplane 73.3 ms, ratio 2.03x (floored at 20 ms; raw 2.03x), 15 rounds
+core_base.js tailStrength removed: stock 35.8 ms, biplane 73.0 ms, ratio 2.04x (floored at 20 ms; raw 2.04x), 15 rounds
