@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 12:56Z
+# WORKER-2 status, 2026-12-22 13:16Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -647,6 +647,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-boathull-m DONE on HELPER-D: claude/ci-results-a0-boathull-m 6d312374e, FAIL: PASS 15 / FAIL 1: BOATLAB, B4 rows (drawn keel at the step +52 to +59 cm from the flown keel on aftBlade, seawind, pylonTractor, be103, tandem; within 3 cm)
 - reds-full8d-2 on HELPER-G: lines 1-5 of 16 pushed (b77119860), PASS 54 / FAIL 1 so far (L05 SLOPE FAIL (3))
 - HELPER-H (pl-edit-m1) still held back by the session limit at 12:55; finished helpers stay counted until archived (asked the user)
+- cc2-b DONE on HELPER-B: claude/ci-results-cc2-b d82de8d40, FAIL: PASS 11 / FAIL 1 / NO VERDICT 0: ROUNDTRIP FAIL (5) (roll-out 1/3 step+links rows; 23 MB uploaded in the first 40 frames, limit 16 MB); build EXIT 0. HELPER-B finished, no job cut by the 2 h cap (reds-hp3t-k3's commit header reads 0/0/0 only because run3.sh writes no summary.txt: its verdicts are in run.log)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
