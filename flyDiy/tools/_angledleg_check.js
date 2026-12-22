@@ -41,7 +41,11 @@ const withCage = (sp, over) => Object.assign({}, sp, { cage: Object.assign({}, s
 const joined = sp => { const r = BJ.bakeJoined(sp); return r.spec; };
 const drawn = (sp, over) => { const S = SH.sceneBuild(sp, { over: over || {}, garage: sp }); return { S, G: S.W.CAGE_GEAR, W: S.W }; };
 // the gear's drawn record: the mechanism (units, parts) and the contacts, as numbers
-const gearRec = G => ({ contacts: G.contacts || null, mech: G.mech ? { units: G.mech.units, parts: G.mech.parts } : null });
+// (a contact's station carries its leg rows' overlay, st.P - every leg kind's rows, the angled leg's among them: the rows,
+// not the drawing, so it is left out)
+const gearRec = G => ({ contacts: (G.contacts || []).map(c => Object.assign({}, c, c.st ? { st: Object.assign({}, c.st, { P: null }) } : {})),
+                        mech: G.mech ? { units: G.mech.units, parts: G.mech.parts } : null });
+const noCage = sp => { const o = Object.assign({}, sp); delete o.cage; return o; };
 
 // ---- the old fixtures (row 3's pins) ----------------------------------------------------------------------------------
 const FIX = [['cub', 'builds/cub_2026-09-20_corrected.json', {}], ['c172r', 'builds/cessna172r_2026-11-08.json', {}],
@@ -51,9 +55,14 @@ const fixHashes = () => FIX.map(([k, rel, over]) => { const sp = withCage(readCa
 if (PINS) { for (const [k, hs, hg] of fixHashes()) console.log("  ['" + k + "', '" + hs + "', '" + hg + "'],"); process.exit(0); }
 // (printed by --pins on origin/master 28eb53644: [key, joined spec, drawn gear record])
 const PIN = [
-  // PINS-HERE
+  ['cub', 'd92d1422205a', '83930e1c2fc0'],
+  ['c172r', 'c2871a28a89f', '2f48ef863f1c'],
+  ['c172r-retract', '4243cc8915e8', '6c9ace20333a'],
 ];
 
+// (the fixtures FIRST: the layers keep their module state across builds in one process, as the page does across drags -
+// a fixture hashed after the Petrel's eight builds is another walk than the pins' first)
+const FIXGOT = argv.includes('--solve') ? null : fixHashes();
 const card = readCard('builds/candidates/superpetrel_V4_2.json');
 const C = card.cage || {};
 // --solve: the rigid L's own solve on the Petrel as saved before (s1Leg 0) - the angled card's rows, full precision
@@ -119,9 +128,11 @@ console.log('3 AN OLD CARD KEEPS ITS LEG BIT-IDENTICAL');
   const e = ok ? Math.max(gap(Ko.P, Kn.P), gap(Ko.knee0, Kn.knee0), gap(Uo.axle, Un.axle)) : Infinity;
   check(ok && e < 1e-6, 'the Petrel as saved before (s1Leg 0, the rigid L solving its arm and leg) draws the same L as the angled card',
         ok ? 'root, bend, axle within ' + (e * 1e6).toFixed(3) + ' micron; arm ' + Ko.a.toFixed(4) + ' / ' + Kn.a.toFixed(4) + ', leg ' + Ko.b.toFixed(4) + ' / ' + Kn.b.toFixed(4) : 'no old rigid L or no angled leg');
-  const ho = hash(joined(old)), hn = hash(joined(card));
-  check(ho === hn, 'and the two join the same spec - the physics and the certificate unchanged', ho + ' / ' + hn);
-  const got = fixHashes();
+  // (the joined spec less its cage rows: the cage itself differs by the leg's rows - s1Leg 5 and the two sections - which
+  // is the card's change; what the physics flies must not)
+  const ho = hash(noCage(joined(old))), hn = hash(noCage(joined(card)));
+  check(ho === hn, 'and the two join the same flown spec (the cage rows aside: the leg\'s own) - the physics unchanged', ho + ' / ' + hn);
+  const got = FIXGOT;
   for (const [k, hs, hg] of got) { const p = PIN.find(q => q[0] === k);
     check(!!p && p[1] === hs && p[2] === hg, 'the ' + k + ' joins and draws its gear as on master', p ? 'spec ' + hs + ' (pin ' + p[1] + '), gear ' + hg + ' (pin ' + p[2] + ')' : 'no pin: ' + hs + ' ' + hg); } }
 

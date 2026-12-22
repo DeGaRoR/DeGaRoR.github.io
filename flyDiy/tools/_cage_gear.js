@@ -300,8 +300,9 @@ const fNrm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / 
 const topOf = C => C.top || C.hinge;
 // (P2: the side-stowed folds - the Catalina's and the folding knee's: a round recess in the side, the wheel half out)
 const SIDE_FOLDS = new Set(['catalina', 'knee']);
-const sideFold = P => SIDE_FOLDS.has(FOLD_KEYS[Math.round(+P.gearFold || 0)]);
-const kneeFold = P => FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'knee';
+// (ANGLED-LEG: the angled leg's retraction is the rigid L's whatever the fold row holds - never the Catalina's or the knee's)
+const sideFold = P => !angLeg(P) && SIDE_FOLDS.has(FOLD_KEYS[Math.round(+P.gearFold || 0)]);
+const kneeFold = P => !angLeg(P) && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'knee';
 // ANGLED-LEG (WS-482): the mains' leg 5 - its retraction IS the rigid L's (the whole bent leg turns about its root, one
 // piece), whatever the fold row holds
 const lFold = P => FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'lfold' || angLeg(P);
@@ -589,7 +590,7 @@ function foldChain(u, key, P, SP) {
   // wheel's radius and the clearance over the turn of the bilge), its centre 40 mm inside the hull's side (the tyre
   // about half out, as the PBY's); the whole unit rises (the slide, done 60 % of the way up) and turns by the preset's
   // small angle, its head INWARD, about the pole that lands the wheel there)
-  const catF = key !== 'T' && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina';
+  const catF = key !== 'T' && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina' && !angLeg(P);
   if (catF && C.turns.length === 1 && SP) {
     const T = C.turns[0], sg = Math.sign(ax[0]) || 1, c0 = ax;
     // (P2, the Super Petrel - the user: "the mechanism needs to be small and the wheel should fit below the wing"): A
@@ -1859,7 +1860,7 @@ function mechBuild(P, swing, group, KT, CM, SP) {
       return { Lp, S, D, bend: best.B, worst: best.worst };
     };
     let br = null;
-    const catM = k !== 'T' && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina';
+    const catM = k !== 'T' && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina' && !angLeg(P);
     if (catM && SP) {
       // P2 v3 - THE PBY-5A's SIDE STRUT (the Canso handbook, Fig 12-13): from a fitting INSIDE the hull to the leg near
       // its head, straight and locked gear down, folding its knee DOWN as the leg rises and comes in. Its hull pivot is
@@ -3818,7 +3819,7 @@ PAGE.post = ctx => {
     if (m && m.nac) { const A = m.nac.AF, z = Math.max(m.nac.z0 + 0.06, Math.min(m.nac.z1 - 0.06, st.z));
       return Math.max(0.04, 0.45 * (A.surf(z, Math.PI)[1] - A.keelAt(z))); }
     // (the Catalina's mains pivot on an EXTERNAL fitting, just outside the hull's skin)
-    if (!st.single && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina') return -(0.009 + (+st.P.oleoDia || 0.06) * 0.42);
+    if (!st.single && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina' && !angLeg(P)) return -(0.009 + (+st.P.oleoDia || 0.06) * 0.42);
     const W = window.CAGE_WING;
     if (m && W && W.overAt && W.underAt) {
       const q = m(0, 0), o = W.overAt(q.p[0], q.p[2]), u = W.underAt(q.p[0], q.p[2]);
@@ -3846,7 +3847,7 @@ PAGE.post = ctx => {
   // GR (the Catalina): THE MAINS' PIVOT HIGH ENOUGH ON THE HULL'S SIDE - the leg's root angle round the section raised
   // till the stowed wheel (level with the pin) and its recess clear the turn of the bilge: the pin at least a wheel's
   // radius and the clearance over the lowest point of the side whose outward normal is mostly lateral (|nx| >= 0.85)
-  if (RETR && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina') for (const st of stations) {
+  if (RETR && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina' && !angLeg(P)) for (const st of stations) {
     if (st.single || st.leg === 3) continue;
     let yLo = Infinity;
     for (let a = 10; a <= 170; a += 2) { const n = AF.nrmAt(st.z, a * D2R), q = AF.surf(st.z, a * D2R); if (Math.abs(n[0]) >= 0.85) yLo = Math.min(yLo, q[1]); }
@@ -4056,7 +4057,7 @@ PAGE.post = ctx => {
         // not retract; the join flies it as an oleo) - the pin along the fold's first axis, its point the wing's mid-
         // depth over the leg's root (a low wing's mains) or 45 % of the way from the keel to the cabin floor (a body
         // leg, 50-160 mm); its lugs and fitting plate are the static structure's
-        if (RETR) { const catS = !st.single && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina';
+        if (RETR) { const catS = !st.single && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina' && !angLeg(P);
                     // (P2: the folding knee - its geometry solved here, the leg drawn to it: its head the knee)
                     const lS = !st.single && lFold(P), kneeS = !st.single && (kneeFold(P) || lS);
                     const KG = lS ? (LFOLD[sgn > 0 ? 'L' : 'R'] = lGeom(AF, st, sgn)) : kneeS ? (KNEE[sgn > 0 ? 'L' : 'R'] = kneeGeom(AF, st, sgn, kneeDoor(P))) : null;

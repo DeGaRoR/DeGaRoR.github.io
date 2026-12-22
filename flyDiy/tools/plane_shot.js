@@ -33,6 +33,9 @@
 //                                 side, orthographic - drawn by the page's renderer at --psize 1800x1200 on a dark studio
 //                                 (--bg0 / --bg1 the backdrop's centre and edge, --key / --rim the portrait lights)
 //        [--same 0.9]             the share of the file's cage rows the page must hold after the import (assert 3)
+//        [--gearpos 0..1]         (with --takeoff) the flown model's retractable gear at this position, posed as the game poses
+//                                 it (app.js gearMechRig off sim.out.gear) - the editor's preview row (quickshot --gear) is the
+//                                 shed's own pose and hid WS-482 (a mechanism part the join did not fly)
 //        [--takeoff]              the hero (hero:, and cuts:' hero panel) as a take-off: the flown model, flaps at the
 //                                 build's take-off setting, every lamp on, the prop's disc turning (3 Nov, the user)
 //        [--size 1920x1080]       the viewport (CSS px, DPR 1); the still is the 3D canvas only (the phone's sheet takes a third)
@@ -400,10 +403,12 @@ const PORTRAIT = `(o) => {
   const f = new THREE.Vector3(0, 0, 1).transformDirection(cage.parent.matrixWorld), fwd0 = [f.x, f.y, f.z];
   const fl = def && def.params && def.params.flaps, flapTO = fl && Number.isFinite(fl.to) ? fl.to : 0.25;
   const ctl0 = { flap: sim.ctl.flap, de: sim.ctl.de, da: sim.ctl.da, dr: sim.ctl.dr };
+  const gear0 = sim.out ? sim.out.gear : undefined;   // (WS-482: --gearpos - the flown model's gear where asked, as the game poses it: app.js gearMechRig)
   const sw0 = CK && CK.sw ? Object.assign({}, CK.sw) : null, hand0 = CK && CK.handSw ? Object.assign({}, CK.handSw) : null;
   const disc = rpm => { for (const p of (M.props || [])) { const d = p.userData && p.userData.disc; if (d && d.update) try { d.update(rpm, p.userData.spinAng || 0, 1, 0.016); } catch (e) {} } };
   try {
     Object.assign(sim.ctl, { flap: flapTO, de: 0, da: 0, dr: 0 });
+    if (o.gearpos != null && sim.out && typeof sim.out.gear === 'number') sim.out.gear = o.gearpos;
     for (let i = 0; i < 300; i++) window.FLYDIY_CRAFT_IN_SHED(() => 0);   // the linkage is rate-limited: run it home
     return window.FLYDIY_CRAFT_IN_SHED(() => {
       let lamps = 0;
@@ -419,6 +424,7 @@ const PORTRAIT = `(o) => {
     });
   } finally {
     Object.assign(sim.ctl, ctl0); disc(0);
+    if (o.gearpos != null && sim.out && gear0 !== undefined) { sim.out.gear = gear0; window.FLYDIY_CRAFT_IN_SHED(() => 0); }
     if (CK && sw0) { Object.assign(CK.sw, sw0); CK.handSw = hand0 || {}; try { if (CK.glow) CK.glow(0); } catch (e) {} }
   }
 }`;
@@ -576,6 +582,7 @@ async function shoot(o) {
               po = { kind, yaw, el, fov, fill: fill || 0, circle: /c$/.test(fs || ''), w: ps[0], h: ps[1], ss: 2 };
             }
             Object.assign(po, o.look); if (o.takeoff && kind !== 'profile') po.takeoff = true;
+            if (o.takeoff && o.gearpos != null) po.gearpos = o.gearpos;   // (WS-482: the flown model's gear position)
             if (!o.keepUi) { await C.ev('(() => { if (window.SHOT_MODE) SHOT_MODE.enter(); return 1; })()'); await frames(3); }
             const pr = await J('(' + PORTRAIT + ')(' + JSON.stringify(po) + ')', 120000);
             await C.ev('(() => { if (window.SHOT_MODE && SHOT_MODE.on) SHOT_MODE.exit(); return 1; })()');
@@ -808,6 +815,7 @@ async function pair(dirA, dirB, out, labels, chrome) {
     same: +opt('same', 0.9),   // the share of the file's cage rows the page must hold (an old v7 / v8 file: the build's clamps and migrations pull more)
     // the portrait's studio: the backdrop's centre and edge, the key's and the rim's strength
     takeoff: flag('takeoff'),
+    gearpos: opt('gearpos', null) == null ? null : Math.max(0, Math.min(1, +opt('gearpos'))),   // WS-482: --takeoff's flown model at this gear position
     hide: (opt('hide', '')).split(',').filter(Boolean),
     look: { bg0: opt('bg0', '#2b2724'), bg1: opt('bg1', '#0a0908'), key: +opt('key', 2.2), rim: +opt('rim', 2.6) },
   };
