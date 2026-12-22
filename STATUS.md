@@ -1,13 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T06:48:35Z (UTC)
+- updated: 2026-12-22T06:55:00Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: openfus1-gates-b (* Garage (from A0, first in line): the full core node battery for one ready covering WS-009/489/006/035; ref 392d1499e)
-- last progress: 2026-12-22T06:48:35Z openfus1-gates-b: batch 1 starts
+- running: openfus1-gates-b (* Garage, a ready; 392d1499e; 18 batches, ~10-15 h)
+- last progress: 2026-12-22T06:55:00Z cockpitfix-c1 withdrawn (moved to WORKER-7)
 
 ## Queue (in order)
-1. cockpitfix-c1 (A0 Integration (via its cockpit fork)): ref d8a73d5d7, 1 batch(es) -> claude/ci-results-cockpitfix-c1
-2. dc3v3-pics (A0 Integration (the DC-3 v3 card branch with its pictures)): ref a7ba2a271 [build], 1 batch(es) -> claude/ci-results-dc3v3-pics
+1. dc3v3-pics (A0 Integration): a7ba2a271 [build]; PLANELISTS,MEDIA,PLANEFICHE (BETA SKIPPED-BROWSER); out claude/ci-results-dc3v3-pics. Starts after openfus1-gates-b.
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
@@ -16,6 +15,7 @@
 - dc3v3-m3 (A0 Integration, run by the helper WORKER-6e, checked here): DONE on b9fafbf67 (HEAD checked, built locally): PASS 3 / FAIL 1 / NO VERDICT 0 of 4; red: ENGCONFIG (7 rows: quad never wings-level on the downwind; pushpull / trimotor / four load != the saved aeroplane) -> claude/ci-results-dc3v3-m3 (c299ac442)
 - a0-labwater-cmp (A0 Integration, run by the helper WORKER-6f, checked here): DONE. Base 6be44eee7: SKIS / STOL / BEAMSIMD FAIL. Master b9fafbf67: all 3 PASS. WATERDAMP SKIPPED-TIMING. By check name, every labwater-1 FAIL row of SKIS, STOL and BEAMSIMD is red word for word on base and on no row on master: those reds come from claude/a0-labmenu, not from the lab-water change. The one row red only on labwater-1 is WATERDAMP's wall-clock row -> claude/ci-results-a0-labwater-cmp (14907513b)
 - a0-hp-4 PARTIAL, DROPPED 06:47Z at A0's word (a0-hp-1..5 obsolete: hp-test-2 published, hp-test-3 replaces them). L01-L15 ran; L16 cut; L17-L26 and the base run not done. PASS 97 / FAIL 11 / NO VERDICT 1 / SKIPPED 6 / not run 11 of 126; red: FLIGHTQ,SKIS,BENCH,SOFTGROUND,DMGTYRE,JOINPARITY,TAKEOFF,WINGFLEX,TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH -> claude/ci-results-a0-hp-4 (fab6e5c)
+- cockpitfix-c1 WITHDRAWN at 06:55Z, not started here: A0's cockpit fork moved it to WORKER-7 (this queue is 10-15 h)
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
