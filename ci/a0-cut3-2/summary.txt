@@ -1,5 +1,5 @@
-RUNNING a0-cut3-2: L06 of L26 started 2026-12-22T18:38:13Z
-counts: PASS 40 / FAIL 1 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 72 of 123
+RUNNING a0-cut3-2: L07 of L26 started 2026-12-22T18:40:35Z
+counts: PASS 53 / FAIL 1 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 59 of 123
 
 == one row per gate (verdict from its own GATE line):
   PACKINPUTS       | PASS   [L04.log]
@@ -44,19 +44,19 @@ counts: PASS 40 / FAIL 1 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   HONEST           | PASS   [L06.log]
   HULLWARM         | PASS   [L06.log]
   EVENWAIT         | PASS   [L06.log]
-  FOG              | (not run yet, line 7)
-  CHARS            | (not run yet, line 7)
-  RAYINDEX         | (not run yet, line 7)
-  VIEW             | (not run yet, line 7)
-  PATCHFAR         | (not run yet, line 7)
-  PROJECTS         | (not run yet, line 7)
-  ENERGY           | (not run yet, line 7)
-  GRASSSIDES       | (not run yet, line 7)
-  ASSETS           | (not run yet, line 7)
-  LIVERY           | (not run yet, line 7)
-  CREWSYM          | (not run yet, line 7)
-  WINGROWS         | (not run yet, line 7)
-  HUB              | (not run yet, line 7)
+  FOG              | PASS   [L07.log]
+  CHARS            | PASS   [L07.log]
+  RAYINDEX         | PASS   [L07.log]
+  VIEW             | PASS   [L07.log]
+  PATCHFAR         | PASS   [L07.log]
+  PROJECTS         | PASS   [L07.log]
+  ENERGY           | PASS   [L07.log]
+  GRASSSIDES       | PASS   [L07.log]
+  ASSETS           | PASS   [L07.log]
+  LIVERY           | PASS   [L07.log]
+  CREWSYM          | PASS   [L07.log]
+  WINGROWS         | PASS   [L07.log]
+  HUB              | PASS   [L07.log]
   CREWSEATS        | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _crewseats_check.js:176/178 Date.now windows (ms >= 380 && < 1500; >= 2950 && < 4500)
   SUBSTEP          | (not run yet, line 8)
   TANKBAYS         | (not run yet, line 8)
