@@ -177,3 +177,4 @@ core tools/flight_core.js PHYSICS_V 11 GEN_CERT_V 8, 135 builds
 28 (Test copy: twin ultralight, land (the career twin floatplane's file - held until the career flies list:27)): unsolved 0, held 0, over 1e6 N 0/409, largest 24 kN, 23.6 s
 29 (Test copy: twin boom): unsolved 0, held 0, over 1e6 N 0/619, largest 34 kN, 40.8 s
 30 (Test copy: composite Jodel): unsolved 0, held 0, over 1e6 N 0/502, largest 23 kN, 35.6 s
+33 (Test copy: Twin busher 2): unsolved 0, held 0, over 1e6 N 0/731, largest 73 kN, 83.5 s
