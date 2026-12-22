@@ -13,6 +13,7 @@ LINE 04 exit 0, 60 s | 14 GATE lines
 LINE 05/19 start 19:56:16, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSCENE,GROUNDQUERY,CLOUDGHOST,SMALLFAR,VIEW,HYDRODYN,NODUMMY,CLIMATE,LIVERY,BATTPLACE,CLIP,WEIGHT,MATLIB,ENGDRAWN
 LINE 05 exit 0, 207 s | 14 GATE lines
 LINE 06/19 start 19:59:46, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=METKIT,HINGE,LIVERYFRAME,HULL,COVER,DASH,FLIGHTQ,BIPLANE,VILLAGE,AUDIOENG,DMGINTEGRITY,DMGWRECK,TAILSKIN,DMGFLOATTO
+LINE 06 exit 1, 746 s | 14 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -59,20 +60,21 @@ LINE 06/19 start 19:59:46, from flyDiy/: node tools/run_gates_long.js --no-build
   WEIGHT           PASS       line 05: GATE WEIGHT: PASS
   MATLIB           PASS       line 05: GATE MATLIB: PASS
   ENGDRAWN         PASS       line 05: GATE ENGDRAWN: PASS
-  METKIT           RUNNING    (line 06)
-  HINGE            RUNNING    (line 06)
-  LIVERYFRAME      RUNNING    (line 06)
-  HULL             RUNNING    (line 06)
-  COVER            RUNNING    (line 06)
-  DASH             RUNNING    (line 06)
-  FLIGHTQ          RUNNING    (line 06)
-  BIPLANE          RUNNING    (line 06)
-  VILLAGE          RUNNING    (line 06)
-  AUDIOENG         RUNNING    (line 06)
-  DMGINTEGRITY     RUNNING    (line 06)
-  DMGWRECK         RUNNING    (line 06)
-  TAILSKIN         RUNNING    (line 06)
-  DMGFLOATTO       RUNNING    (line 06)
+  METKIT           PASS       line 06: GATE METKIT: PASS
+  HINGE            PASS       line 06: GATE HINGE: PASS
+  LIVERYFRAME      PASS       line 06: GATE LIVERYFRAME: PASS
+  HULL             PASS       line 06: GATE HULL: PASS
+  COVER            PASS       line 06: GATE COVER: PASS
+  DASH             PASS       line 06: GATE DASH: PASS
+  FLIGHTQ          FAIL       line 06: GATE FLIGHTQ: FAIL (1)
+        FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+  BIPLANE          PASS       line 06: GATE BIPLANE: PASS
+  VILLAGE          PASS       line 06: GATE VILLAGE: PASS
+  AUDIOENG         PASS       line 06: GATE AUDIOENG: PASS
+  DMGINTEGRITY     PASS       line 06: GATE DMGINTEGRITY: PASS
+  DMGWRECK         PASS       line 06: GATE DMGWRECK: PASS
+  TAILSKIN         PASS       line 06: GATE TAILSKIN: PASS
+  DMGFLOATTO       PASS       line 06: GATE DMGFLOATTO: PASS
   GE               NOT RUN YET (line 07)
   AUDIO            NOT RUN YET (line 07)
   DMGHULL          NOT RUN YET (line 07)
@@ -102,4 +104,4 @@ LINE 06/19 start 19:59:46, from flyDiy/: node tools/run_gates_long.js --no-build
   DERIVED          NOT RUN YET (line 18)
   IMPSHARE         NOT RUN YET (line 19)
 
-SO FAR: PASS 44 / FAIL 0 / NO VERDICT 0 (DERIVED counted per aeroplane)
+SO FAR: PASS 57 / FAIL 1 / NO VERDICT 0 (DERIVED counted per aeroplane)
