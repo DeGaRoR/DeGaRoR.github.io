@@ -1,3 +1,4 @@
+DONE width-1-ab3: A PASS 8 / FAIL 1 / NO VERDICT 0; B PASS 8 / FAIL 1 / NO VERDICT 0; rows red on A and not on B: 0
 A (width-wip 4ecdcd9a1): PASS 8 / FAIL 1 / NO VERDICT 0 | B (master 6167a7873): PASS 8 / FAIL 1 / NO VERDICT 0
 
 width-1-ab3 (* A0 Assist, FAST TRACK hotfix). A = 4ecdcd9a175eafe5677e700c36f79008d2cac132 (claude/width-wip at 4ecdcd9a1 as sent; the branch's tip has moved on since), B = 6167a787396a760ac732577eb109f9374f5ebe45 (master). On each side HEAD checked (meta.txt), node tools/build.js run locally (uncommitted, never pushed), tools/run_gates_long.js = run_gates.js with a 3 h timer (uncommitted). The same 9 gates on both sides, --no-build --jobs=2 --verbose. Verdicts from each gate's own GATE line only; no GATE line = NO VERDICT with its reason.
