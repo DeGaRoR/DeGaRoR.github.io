@@ -20,5 +20,17 @@ L05 _mist_default_check.js + _mist_scope_check.js: no GATE line -> NO VERDICT; e
       Mist scopes: selected veil/cloud/card/off paths, unchanged atlas layout, uniforms and no duplicate density library passed.
       exit 0
 L06 CABINFAR PASS
+L07 _linkframe_check.js --part=lift: no GATE line -> NO VERDICT; exit codes: 1
+    THROW: Cannot find module (file not in this commit)
+    Error: Cannot find module '/tmp/claude-0/s/139492515331/scratchpad/wt-cut4/flyDiy/tools/_linkframe_check.js'
+    last lines:
+          at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+          at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+          at node:internal/main/run_main_module:36:49 {
+        code: 'MODULE_NOT_FOUND',
+        requireStack: []
+      }
+      Node.js v22.24.0
+      exit 1
 
-TOTALS so far: 2 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED
+TOTALS so far: 2 PASS, 0 FAIL, 2 NO VERDICT, 0 SKIPPED
