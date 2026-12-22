@@ -20,13 +20,17 @@ PREMCOOK         branch FAIL | master FAIL
 CITYHOST         branch PASS | master PASS
 WORLDRENDER      branch PASS | master PASS
 PROGRAMS         branch PASS | master PASS
-SIMWORKER-EDGES  branch RE-RUN ALONE ON A FRESH CLOUD MACHINE (first run cut for memory, see meta.txt) | master FAIL [verdict from the re-run alone: master.rerun-SIMWORKER-EDGES.log]
+SIMWORKER-EDGES  branch FAIL [verdict from the re-run alone: branch.rerun-SIMWORKER-EDGES.log] | master FAIL [verdict from the re-run alone: master.rerun-SIMWORKER-EDGES.log]
+   red ONLY ON THE BRANCH:
+      FAIL inline errors: event restart: the flight ended before it (capsized) at step 3696, phase STOPPED, CG 208.4,29.1,754.3, damage {"reason":"broke up: the fuselage parted (S0BR off the core)","at":22.133333333421508,"crashed":true,"propStrike":true,"breaks":206,"nzPeak":7.67426242503499}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":10.065173361823879}
+      FAIL simw errors: event restart: the flight ended before it (capsized) at step 3697, phase STOPPED, CG 208.4,29.1,754.3, damage {"reason":"broke up: the fuselage parted (S0BR off the core)","at":22.133333333421508,"crashed":true,"propStrike":true,"breaks":206}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":10.065173361823879}
    red ONLY ON MASTER:
       FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
       FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+   branch: GATE SIMWORKER-EDGES: FAIL (2)
    master: GATE SIMWORKER-EDGES: FAIL (2)
 COMMITHYGIENE    branch PASS | master PASS
 BUILT            branch PASS | master PASS
 
 SKIPPED-BROWSER: none (no gate in the list drives a browser)   SKIPPED-TIMING: none (none in the list, as the job says)
-totals: branch 3 FAIL, 7 PASS, 1 RE-RUN | master 4 FAIL, 7 PASS; RUNNING
+totals: branch 4 FAIL, 7 PASS | master 4 FAIL, 7 PASS; DONE
