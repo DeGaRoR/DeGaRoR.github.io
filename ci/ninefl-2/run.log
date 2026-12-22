@@ -571,3 +571,218 @@ SHARD 3/4: 2 of 10 heavy jobs
 [run_gates] 19/23 jobs done · running NINESTRIPS/8 961 s, NINESTRIPS/9 630 s
 [run_gates] 20/23 jobs done · running NINESTRIPS/8 991 s, SLOPE 24 s
 [run_gates] 21/23 jobs done · running SLOPE 54 s, ONEWAYLAND 25 s
+[run_gates] 21/23 jobs done · running SLOPE 84 s, ONEWAYLAND 55 s
+[run_gates] 21/23 jobs done · running SLOPE 114 s, ONEWAYLAND 85 s
+=== SLOPE ===
+SLOPE: the motorglider (105 nodes) at tw_ski, grass Crr 0.05; steep station s -13.150000000000006 grade 11.39 %, mild station s 68.15 grade 2.98 %
+  ok   0 the stations: a steep one over Crr and a mild one under it - steep 11.39 %, mild 2.98 %
+  FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+  FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+  ok   2 it stops and rolls back down - vAlong at 8 s -3.15 m/s
+  FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+  ok   4 parked on ~9 % with the brakes on: it holds - 0.42 cm in 2-10 s (0.12 cm in 6-10 s)
+  ok   5 parked across ~9 %, no brake: the side grip holds - 1.33 cm across the wheels in 2-10 s (rolled -3.68 cm along them, 3.91 cm in all)
+  ok   5 parked across ~9 %, no brake: it settles - 0.50 cm in 6-10 s
+8 checks, 3 failed
+GATE SLOPE: FAIL (3)
+(exit code 1)
+[run_gates] 22/23 jobs done · running ONEWAYLAND 115 s
+=== ONEWAYLAND ===
+7320 of 7320 land the named way
+  no way out on the record (the pilot chooses): none
+  560 of 560 leave by the strip's own way out
+GATE ONEWAYLAND: PASS
+=== NINESTRIPS ===
+--- shard 0/10 (903.7 s) ---
+stol w17: ok   w17 > w17              235 s | dep: turned 0 deg, roll 81.8 m in, lift-off 96.5 m | final 781.4 m / 236.9 m, clear 38.8 m (ground) | td sink -0.14 m/s, 19.5 m/s, run 0 m, off -0.6 m | fuel 209.3 L (339 s)
+  ok   stol w17 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   stol w17 a: it stands on the strip or at its stand  (210 of 217 m, -0.6 m across)
+  ok   stol w17 a: it stays where it stopped  (0.6 m in 10 s)
+  ok   stol w17 b: landed on the first approach  (1 flare(s))
+  ok   stol w17 c: the touch within 1.5 m of the line, at most 2.5 m/s against the slope  (-0.6 m off, 0.67 m/s, 125 m in)
+  carbon HOME 8/250: ok   HOME > HOME            530 s | dep: turned 132.4 deg, roll 108.9 m in, lift-off 91.8 m | final 718.4 m / 139.2 m, clear 56.4 m (ground) | td sink 0.43 m/s, 19.7 m/s, run 160 m, off 1 m | fuel 88.7 L (501 s)
+  ok   carbon HOME 8/250 a: stopped on it, no fault  (ended TAXI>STOPPED)
+  ok   carbon HOME 8/250 a: it stands on the strip or at its stand  (1534 of 2325 m, 200.7 m across, 1.1 m from the stand)
+  ok   carbon HOME 8/250 a: it stays where it stopped  (0.0 m in 10 s)
+  ok   carbon HOME 8/250 b: landed on the first approach  (1 flare(s))
+  ok   carbon HOME 8/250 c: the touch within 22.5 m of the line, at most 2.5 m/s against the slope  (-1.0 m off, 0.51 m/s, 1743 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 0/10: 2 of 20 heavy jobs
+--- shard 1/10 (527.8 s) ---
+stol w16: FAIL w16 > w16              259 s | dep: turned 0 deg, roll 66.7 m in, lift-off 115.4 m | final 1392.2 m / 708.6 m, clear 18.3 m (ground) | td sink -2.2 m/s, 17.6 m/s, run 54 m, off -0.7 m | fuel 209.2 L | FAULTS off-strip (the take-off roll left w16's box) |  (252 s)
+  ok   stol w16 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   stol w16 a: it stands on the strip or at its stand  (107 of 176 m, -0.7 m across)
+  ok   stol w16 a: it stays where it stopped  (0.0 m in 10 s)
+  ok   stol w16 b: landed on the first approach  (1 flare(s))
+  ok   stol w16 c: the touch within 1.5 m of the line, at most 2.5 m/s against the slope  (-0.7 m off, 1.15 m/s, 53 m in)
+  carbon w7 8/250: ok   w7 > w7                238 s | dep: turned 0 deg, roll 149.1 m in, lift-off 113.2 m | final 1037.3 m / 170.3 m, clear 20.9 m (ground) | td sink 0.62 m/s, 16.4 m/s, run 67 m, off 0.1 m | fuel 89.5 L (218 s)
+  ok   carbon w7 8/250 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   carbon w7 8/250 a: it stands on the strip or at its stand  (300 of 1020 m, 0.1 m across)
+  ok   carbon w7 8/250 a: it stays where it stopped  (0.0 m in 10 s)
+  ok   carbon w7 8/250 b: landed on the first approach  (1 flare(s))
+  ok   carbon w7 8/250 c: the touch within 2.5 m of the line, at most 2.5 m/s against the slope  (0.1 m off, 0.69 m/s, 233 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 1/10: 2 of 20 heavy jobs
+--- shard 2/10 (1255.5 s) ---
+stol tw_ski: ok   tw_ski > tw_ski        350 s | dep: turned 150.4 deg (U-turn), roll 36 m in, lift-off 128.4 m | final 1388.4 m / 765.7 m, clear 10.7 m (ground) | td sink 0.86 m/s, 17.4 m/s, run 63 m, off -1.2 m | fuel 208.7 L (779 s)
+  ok   stol tw_ski a: stopped on it, no fault  (ended TAXI>STOPPED)
+  ok   stol tw_ski a: it stands on the strip or at its stand  (293 of 334 m, -19.1 m across, 1.8 m from the stand)
+  ok   stol tw_ski a: it stays where it stopped  (0.0 m in 10 s)
+  ok   stol tw_ski b: landed on the first approach  (1 flare(s))
+  ok   stol tw_ski c: the touch within 1.5 m of the line, at most 2.5 m/s against the slope  (-1.2 m off, 1.16 m/s, 71 m in)
+  stol w17 8/70: ok   w17 > w17              243 s | dep: turned 0 deg, roll 81.8 m in, lift-off 95 m | final 954.3 m / 333.2 m, clear 38.5 m (ground) | td sink -0.14 m/s, 19.5 m/s, run 0 m, off -1.2 m | fuel 209.2 L (363 s)
+  ok   stol w17 8/70 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   stol w17 8/70 a: it stands on the strip or at its stand  (210 of 217 m, -0.2 m across)
+  ok   stol w17 8/70 a: it stays where it stopped  (0.6 m in 10 s)
+  ok   stol w17 8/70 b: landed on the first approach  (1 flare(s))
+  ok   stol w17 8/70 c: the touch within 2.5 m of the line, at most 2.5 m/s against the slope  (-1.2 m off, 0.86 m/s, 127 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 2/10: 2 of 20 heavy jobs
+--- shard 3/10 (911.7 s) ---
+stol w6: ok   w6 > w6                240 s | dep: turned 0 deg, roll 45.7 m in, lift-off 152.2 m | final 1388.6 m / 238.9 m, clear 11.6 m (ground) | td sink 0.98 m/s, 19.4 m/s, run 120 m, off -0.5 m | fuel 209.4 L (356 s)
+  ok   stol w6 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   stol w6 a: it stands on the strip or at its stand  (173 of 294 m, 0.0 m across)
+  ok   stol w6 a: it stays where it stopped  (0.1 m in 10 s)
+  ok   stol w6 b: landed on the first approach  (1 flare(s))
+  ok   stol w6 c: the touch within 1.5 m of the line, at most 2.5 m/s against the slope  (-0.5 m off, 1.75 m/s, 53 m in)
+  stol w17 8/250: ok   w17 > w17              304 s | dep: turned 0 deg, roll 81.8 m in, lift-off 101.2 m | final 954.4 m / 330.5 m, clear 37.9 m (ground) | td sink 0.22 m/s, 19.3 m/s, run 0 m, off 1.2 m | fuel 208.5 L (429 s)
+  ok   stol w17 8/250 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   stol w17 8/250 a: it stands on the strip or at its stand  (210 of 217 m, 1.1 m across)
+  ok   stol w17 8/250 a: it stays where it stopped  (0.6 m in 10 s)
+  ok   stol w17 8/250 b: landed on the first approach  (1 flare(s))
+  ok   stol w17 8/250 c: the touch within 2.5 m of the line, at most 2.5 m/s against the slope  (1.2 m off, 0.82 m/s, 111 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 3/10: 2 of 20 heavy jobs
+--- shard 4/10 (1317.7 s) ---
+carbon tw_ski: ok   tw_ski > tw_ski        358 s | dep: turned 142.5 deg, roll 35.7 m in, lift-off 80.2 m | final 1505.4 m / 787.8 m, clear 14 m (ground) | td sink 0.55 m/s, 15.3 m/s, run 64 m, off 0.1 m | fuel 89.1 L (819 s)
+  ok   carbon tw_ski a: stopped on it, no fault  (ended TAXI>STOPPED)
+  ok   carbon tw_ski a: it stands on the strip or at its stand  (293 of 334 m, -18.9 m across, 1.9 m from the stand)
+  ok   carbon tw_ski a: it stays where it stopped  (0.0 m in 10 s)
+  ok   carbon tw_ski b: landed on the first approach  (1 flare(s))
+  ok   carbon tw_ski c: the touch within 1.5 m of the line, at most 2.5 m/s against the slope  (0.1 m off, 1.20 m/s, 60 m in)
+  stol w16 8/70: ok   w16 > w16              261 s | dep: turned 0 deg, roll 66.7 m in, lift-off 88.2 m | final 1412.4 m / 715.5 m, clear 17.6 m (ground) | td sink -3.01 m/s, 18.9 m/s, run 69 m, off -0.4 m | fuel 209.2 L (415 s)
+  ok   stol w16 8/70 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   stol w16 8/70 a: it stands on the strip or at its stand  (114 of 176 m, 0.7 m across)
+  ok   stol w16 8/70 a: it stays where it stopped  (0.1 m in 10 s)
+  ok   stol w16 8/70 b: landed on the first approach  (1 flare(s))
+  ok   stol w16 8/70 c: the touch within 2.5 m of the line, at most 2.5 m/s against the slope  (-0.4 m off, 1.24 m/s, 45 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 4/10: 2 of 20 heavy jobs
+--- shard 5/10 (992.3 s) ---
+carbon w17: ok   w17 > w17              183 s | dep: turned 0 deg, roll 82.2 m in, lift-off 48.6 m | final 591.6 m / 88.8 m, clear 39.6 m (ground) | td sink 0.35 m/s, 16.2 m/s, run 0 m, off 0.4 m | fuel 89.8 L (227 s)
+  ok   carbon w17 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   carbon w17 a: it stands on the strip or at its stand  (210 of 217 m, 0.3 m across)
+  ok   carbon w17 a: it stays where it stopped  (0.4 m in 10 s)
+  ok   carbon w17 b: landed on the first approach  (1 flare(s))
+  ok   carbon w17 c: the touch within 1.5 m of the line, at most 2.5 m/s against the slope  (0.4 m off, 0.87 m/s, 109 m in)
+  stol w6 8/70: ok   w6 > w6                259 s | dep: turned 0 deg, roll 45.7 m in, lift-off 117.9 m | final 1401.8 m / 257.1 m, clear 11.4 m (ground) | td sink 1.07 m/s, 19.8 m/s, run 139 m, off -3.2 m | fuel 209.3 L (632 s)
+  ok   stol w6 8/70 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   stol w6 8/70 a: it stands on the strip or at its stand  (191 of 294 m, 0.1 m across)
+  ok   stol w6 8/70 a: it stays where it stopped  (0.1 m in 10 s)
+  ok   stol w6 8/70 b: landed on the first approach  (1 flare(s))
+  ok   stol w6 8/70 c: the touch within 7 m of the line, at most 2.5 m/s against the slope  (-3.2 m off, 2.12 m/s, 52 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 5/10: 2 of 20 heavy jobs
+--- shard 6/10 (883.5 s) ---
+carbon w11: ok   w11 > w11              256 s | dep: turned 442.7 deg (U-turn), roll 16.7 m in, lift-off 61.7 m | final 517.7 m / 151.4 m, clear 8.2 m (ground) | td sink 0.67 m/s, 16 m/s, run 52 m, off 0.1 m | fuel 89.5 L (480 s)
+  ok   carbon w11 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   carbon w11 a: it stands on the strip or at its stand  (223 of 235 m, -1.3 m across)
+  ok   carbon w11 a: it stays where it stopped  (1.0 m in 10 s)
+  ok   carbon w11 b: landed on the first approach  (1 flare(s))
+  ok   carbon w11 c: the touch within 1.5 m of the line, at most 2.5 m/s against the slope  (0.1 m off, 1.36 m/s, 62 m in)
+  stol w6 8/250: ok   w6 > w6                293 s | dep: turned 0 deg, roll 45.7 m in, lift-off 189.5 m | final 1370.4 m / 225.3 m, clear 11.6 m (ground) | td sink 0.98 m/s, 19 m/s, run 82 m, off -0.1 m | fuel 208.8 L (305 s)
+  ok   stol w6 8/250 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   stol w6 8/250 a: it stands on the strip or at its stand  (134 of 294 m, 0.0 m across)
+  ok   stol w6 8/250 a: it stays where it stopped  (0.0 m in 10 s)
+  ok   stol w6 8/250 b: landed on the first approach  (1 flare(s))
+  ok   stol w6 8/250 c: the touch within 7 m of the line, at most 2.5 m/s against the slope  (-0.1 m off, 1.53 m/s, 52 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 6/10: 2 of 20 heavy jobs
+--- shard 7/10 (1027.5 s) ---
+carbon w16 8/250: ok   w16 > w16              253 s | dep: turned 0 deg, roll 67.1 m in, lift-off 55.4 m | final 1522.5 m / 807.5 m, clear 19.1 m (ground) | td sink -1.49 m/s, 15.5 m/s, run 45 m, off -0.4 m | fuel 89.5 L (217 s)
+  ok   carbon w16 8/250 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   carbon w16 8/250 a: it stands on the strip or at its stand  (96 of 176 m, -0.3 m across)
+  ok   carbon w16 8/250 a: it stays where it stopped  (0.2 m in 10 s)
+  ok   carbon w16 8/250 b: landed on the first approach  (1 flare(s))
+  ok   carbon w16 8/250 c: the touch within 2.5 m of the line, at most 2.5 m/s against the slope  (-0.4 m off, 1.60 m/s, 43 m in)
+  stol tw_ski 8/70: ok   tw_ski > tw_ski        417 s | dep: turned 151.6 deg (U-turn), roll 36 m in, lift-off 159.7 m | final 1376.5 m / 751 m, clear 11.1 m (ground) | td sink 0.67 m/s, 17.4 m/s, run 46 m, off -1.1 m | fuel 207.9 L (734 s)
+  ok   stol tw_ski 8/70 a: stopped on it, no fault  (ended TAXI>STOPPED)
+  ok   stol tw_ski 8/70 a: it stands on the strip or at its stand  (293 of 334 m, -19.1 m across, 1.8 m from the stand)
+  ok   stol tw_ski 8/70 a: it stays where it stopped  (0.0 m in 10 s)
+  ok   stol tw_ski 8/70 b: landed on the first approach  (1 flare(s))
+  ok   stol tw_ski 8/70 c: the touch within 3 m of the line, at most 2.5 m/s against the slope  (-1.1 m off, 1.14 m/s, 56 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 7/10: 2 of 20 heavy jobs
+--- shard 8/10 (995.4 s) ---
+carbon w16 8/70: ok   w16 > w16              252 s | dep: turned 0 deg, roll 67.1 m in, lift-off 47.6 m | final 1491.3 m / 787 m, clear 18.9 m (ground) | td sink -1.82 m/s, 15.1 m/s, run 53 m, off 0.8 m | fuel 89.5 L (192 s)
+  ok   carbon w16 8/70 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   carbon w16 8/70 a: it stands on the strip or at its stand  (98 of 176 m, 1.4 m across)
+  ok   carbon w16 8/70 a: it stays where it stopped  (0.0 m in 10 s)
+  ok   carbon w16 8/70 b: landed on the first approach  (1 flare(s))
+  ok   carbon w16 8/70 c: the touch within 2.5 m of the line, at most 2.5 m/s against the slope  (0.8 m off, 1.32 m/s, 46 m in)
+  stol tw_ski 8/250: ok   tw_ski > tw_ski        360 s | dep: turned 149.8 deg, roll 36 m in, lift-off 106.4 m | final 1393.4 m / 774.9 m, clear 11.2 m (ground) | td sink 0.61 m/s, 17.9 m/s, run 78 m, off 0.9 m | fuel 208.6 L (735 s)
+  ok   stol tw_ski 8/250 a: stopped on it, no fault  (ended TAXI>STOPPED)
+  ok   stol tw_ski 8/250 a: it stands on the strip or at its stand  (293 of 334 m, -19.1 m across, 1.8 m from the stand)
+  ok   stol tw_ski 8/250 a: it stays where it stopped  (0.0 m in 10 s)
+  ok   stol tw_ski 8/250 b: landed on the first approach  (1 flare(s))
+  ok   stol tw_ski 8/250 c: the touch within 3 m of the line, at most 2.5 m/s against the slope  (0.9 m off, 0.73 m/s, 86 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 8/10: 2 of 20 heavy jobs
+--- shard 9/10 (636.4 s) ---
+carbon w17 8/70: ok   w17 > w17              182 s | dep: turned 0 deg, roll 82.2 m in, lift-off 48.9 m | final 540.4 m / 106.3 m, clear 37.4 m (ground) | td sink 0.43 m/s, 17.5 m/s, run 0 m, off -0.3 m | fuel 89.9 L (170 s)
+  ok   carbon w17 8/70 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   carbon w17 8/70 a: it stands on the strip or at its stand  (210 of 217 m, -1.5 m across)
+  ok   carbon w17 8/70 a: it stays where it stopped  (0.8 m in 10 s)
+  ok   carbon w17 8/70 b: landed on the first approach  (1 flare(s))
+  ok   carbon w17 8/70 c: the touch within 2.5 m of the line, at most 2.5 m/s against the slope  (-0.3 m off, 1.17 m/s, 99 m in)
+  stol w13 8/250: ok   w13 > w13              267 s | dep: turned 0 deg, roll 37.7 m in, lift-off 150 m | final 1387.3 m / 366 m, clear 6.2 m (ground) | td sink 1.46 m/s, 19 m/s, run 122 m, off -0.9 m | fuel 209.2 L (366 s)
+  ok   stol w13 8/250 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   stol w13 8/250 a: it stands on the strip or at its stand  (186 of 344 m, -0.2 m across)
+  ok   stol w13 8/250 a: it stays where it stopped  (0.0 m in 10 s)
+  ok   stol w13 8/250 b: landed on the first approach  (1 flare(s))
+  ok   stol w13 8/250 c: the touch within 12 m of the line, at most 2.5 m/s against the slope  (-0.9 m off, 1.53 m/s, 65 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 9/10: 2 of 20 heavy jobs
+=== APSIMTIME ===
+{"gate":"APSIMTIME","static":[],"AB":{"n":363,"dPos":0,"dCtl":0,"dPh":0,"samePhases":true,"lenA":363,"lenB":363},"AM":{"n":363,"dPos":225.6498856652613,"dCtl":1,"dPh":48,"samePhases":false,"lenA":363,"lenB":560},"TAB":{"n":420,"dPos":0,"dCtl":0,"dPh":0,"samePhases":true,"lenA":420,"lenB":420},"A":{"steps":21782,"end":"STOPPED","phases":"ROLL>LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED"},"M":{"steps":33602,"end":"FINAL","phases":"ROLL>LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL"},"T":{"steps":6304,"end":"CLIMB","phases":"TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB"}}
+GATE APSIMTIME PASS: circuit fast vs slow dPos 0.00e+0 m, dCtl 0.00e+0, phases same; stand-taxi-lineup fast vs slow dPos 0.00e+0 m, dCtl 0.00e+0, phases same (TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB); mutant (wall dt) dPos 225.6 m, phases differ; static clean
+(exit code 0)
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":1032.2,"maxSkiSinkCm":19.1,"maxSoftZcm":19.1,"skiPos":[1,1],"landing":{"run":135,"sink":-2.81,"V":24.3,"offCentre":0,"pastAim":35,"k":1,"three":true,"onStrip":true,"tdIn":48,"stopLeft":27},"stopLeft":27,"wallS":1498}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":73.8,"maxSkiSinkCm":18.9,"maxSoftZcm":18.9,"skiPos":[0.98],"roll":63,"vLiftoff":22.2,"tRoll":34.4,"holdSlide":14.5,"to15m":269,"stripLeftAtLiftoff":119,"wallS":447}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":1028.82,"ph":"ROLLOUT","V":14.49,"tail":{"s":150,"off":5.5,"clr":0.18,"ground":1041.5},"cg":{"s":156.1,"off":5.5},"reason":null},"damage":{"yields":5162,"breaks":11,"over":true,"reason":"a fus member broke"},"phase":"ROLLOUT","t":1032.9,"maxSkiSinkCm":1.1,"maxSoftZcm":1.1,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":1497}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":129,"maxSkiSinkCm":0.7,"maxSoftZcm":0.7,"skiPos":[1],"roll":63,"vLiftoff":28.1,"tRoll":87.4,"holdSlide":15.4,"to15m":225,"stripLeftAtLiftoff":113,"wallS":688}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 48 m in at 24.3 m/s, run 135 m, stopped with 27 m left, no damage
+  ok   ...the skis in powder: a 19.1 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 63 m (119 m of the strip left), 15 m over the lift-off point at 269 m, no damage
+  ok   PACKED, TAKE-OFF: off in 63 m (113 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 5162 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+STOL      FAIL   649.9 s
+ALTIPORT  FAIL  1229.9 s  [4 shards]
+UNIFY     FAIL   833.8 s  [4 shards]
+SLOPE     FAIL   123.2 s
+ONEWAYLAND PASS   123.4 s
+NINESTRIPS PASS  1317.7 s  [10 shards]
+APSIMTIME FAIL   583.2 s
+SKISARDENT FAIL  1555.5 s
+total           6416.6 s
+wall            8836.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+### command exit 1
