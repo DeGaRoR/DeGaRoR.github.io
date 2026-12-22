@@ -1,0 +1,162 @@
+DONE deform-w4-stick (step 2, the gates) - card 3275ea774: PASS 24 / FAIL 14 / NO VERDICT 1; master 8dec759d6: PASS 27 / FAIL 12 / NO VERDICT 0 (of 39); red on the card only: STOL, DMGFABRIC, DMGPAGEW; NO VERDICT on the card: DMGGEAR (cut at 1800 s twice; FAIL on master)
+
+Card = card_A (helper 4; DMGGEAR rerun alone in again_DMGGEAR.log) + card_B (helper 8). Master = settle3's master_A (helper 20) + master_B (helper 12) on claude/ci-results-deform-w4-settle3, + master_STOL (helper 20) + master_UNIFY (helper 12) here. Verdicts only from GATE lines; TREECRASH's FAIL/PASS = its shards.
+DMGGEAR on the card: NO VERDICT - its main run and its rerun alone were both cut at the gate's 1800 s limit with no GATE line (again_DMGGEAR.log: 'DMGGEAR   FAIL  1800.0 s', 'BATTERY: FAIL — never deliver red.'). On master (settle3 master_A) it finished with a GATE line.
+
+gate          | card        | master
+DMGCERT       | PASS        | PASS
+DMGCLUSTERS   | FAIL        | FAIL
+DMGCOMPOSITE  | PASS        | PASS
+DMGCRASHUI    | PASS        | PASS
+DMGDAMP       | FAIL        | FAIL
+DMGDRIVE      | PASS        | PASS
+DMGFABRIC     | FAIL        | PASS
+DMGFALL       | PASS        | PASS
+DMGFLOATTO    | PASS        | PASS
+DMGGEAR       | NO VERDICT  | FAIL
+DMGHEAL       | PASS        | PASS
+DMGHULL       | PASS        | PASS
+DMGINST       | PASS        | PASS
+DMGINTEGRITY  | PASS        | PASS
+DMGLOOK       | FAIL        | FAIL
+DMGMEMBERS    | PASS        | PASS
+DMGNOSE       | PASS        | PASS
+DMGNOSEOVER   | PASS        | PASS
+DMGOCCUPANT   | PASS        | PASS
+DMGPAGEW      | FAIL        | PASS
+DMGPLOUGH     | PASS        | PASS
+DMGPOD        | PASS        | PASS
+DMGSCAR       | FAIL        | FAIL
+DMGSCUFF      | PASS        | PASS
+DMGSETTLE     | FAIL        | FAIL
+DMGSKIN       | PASS        | PASS
+DMGSKINGPU    | PASS        | PASS
+DMGTYRE       | FAIL        | FAIL
+DMGUPLOAD     | PASS        | PASS
+DMGWALL       | FAIL        | FAIL
+DMGWIND       | PASS        | PASS
+DMGWRECK      | PASS        | PASS
+OBSTACLE      | FAIL        | FAIL
+PILOT         | PASS        | PASS
+SLOPE         | FAIL        | FAIL
+STOL          | FAIL        | PASS
+TREECRASH     | FAIL/PASS   | FAIL/PASS
+TREEHIT       | PASS        | PASS
+UNIFY         | FAIL        | FAIL
+
+== FAIL rows by name (leading/trailing space and run times dropped): card only / master only, word for word ==
+DMGCLUSTERS: the same 3 rows on both
+DMGDAMP: the same 4 rows on both
+-- DMGFABRIC: on both 0
+   card only:
+     FAIL  cub t0: damage OFF - the base's bits (c0c865181364), no tie store
+     FAIL  cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (14576e0965e1)
+     FAIL  cub t0: damage ON, no covered panel parted - the base's bits (14576e0965e1)
+     FAIL  cub t25: damage OFF - the base's bits (eb80b1fcd1f2), no tie store
+     FAIL  cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (045c871c998c)
+     FAIL  metal t0: damage OFF - the base's bits (22037d555220), no tie store
+     FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (75de35c36a84)
+     FAIL  metal t25: damage OFF - the base's bits (fc4e0ed131b8), no tie store
+     FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (cabdc429345a)
+   master only:
+     (none)
+-- DMGGEAR: on both 0
+   card only:
+     (none)
+   master only:
+     FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+     FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+     FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+     FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+     FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+     FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+-- DMGLOOK: on both 0
+   card only:
+     FAIL jodel trunk-0 (12 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 5.08 ms over 4 events (measure 1.8 ms once); stations {"whole":16,"unparted":6,"station":4}
+     FAIL metal trunk-0 (17 s, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 5.03 ms over 19 events (measure 0.5 ms once); stations {"whole":34,"unparted":18,"station":39}
+     FAIL metal trunk-2.5 (11 s, broken 28, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 3.83 ms over 10 events (measure 0.5 ms once); stations {"whole":10,"unparted":4,"station":14}
+   master only:
+     FAIL cub trunk-0 (7 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 8.36 ms over 26 events (measure 5.4 ms once); stations {"whole":3,"unparted":6,"station":57}
+     FAIL metal trunk-2.5 (6 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 5.97 ms over 9 events (measure 0.1 ms once); stations {"whole":10,"unparted":4,"station":13}
+-- DMGPAGEW: on both 0
+   card only:
+     FAIL  THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear 37 of 1319 frames, 0 of 127 samples still open (a loose part's goes with it: app.js brkCage)
+   master only:
+     (none)
+-- DMGSCAR: on both 2
+   card only:
+     FAIL  4L the live trail: strokes on the page from 1.26666666666658 s, the seal at 1.3833333333331717 s (the first contact 1.3333333333332038 s); 175 strokes, at most 5 a frame (cap 64), every one queued for the page
+   master only:
+     (none)
+-- DMGSETTLE: on both 1
+   card only:
+     FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.1, -4.0 cm; within +2 / -25)
+     FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.344 m/s)
+   master only:
+     FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+     FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+DMGTYRE: the same 5 rows on both
+-- DMGWALL: on both 0
+   card only:
+     FAIL  metal nosein: past 1 cm 2648 of 842296 (<= 0.1 %)
+     FAIL  metal nosein: the wall out past 1 mm 11.393 % <= 2 % (the base 0.42 %)
+   master only:
+     FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+     FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+OBSTACLE: the same 1 rows on both
+SLOPE: the same 3 rows on both
+-- STOL: on both 0
+   card only:
+     FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: pittsAlike fly, spitfire fly, floatplane fly, mw5 fly, p38 fly
+     FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+     FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+     FAILED CHECKS: every card builds, flies 4 s and draws to the bit master 1a223f427 did: pittsAlike fly, spitfire fly, floatplane fly, mw5 fly, p38 fly | floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m) | twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+   master only:
+     (none)
+-- TREECRASH: on both 1
+   card only:
+     FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.3 (pooled p10-p90 spread 849.7)
+     FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.404, work MOVED p 0.000, mountOff p 0.388, cowlOff p 0.388 - broken median 111.5 -> 147.5 (pooled p10-p90 spread 77.0); work median 36580.55 -> 72481.3 (pooled p10-p90 spread 43830.3)
+   master only:
+     FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
+     FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
+UNIFY: the same 5 rows on both
+
+== the rows on both, word for word ==
+-- DMGCLUSTERS
+   FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.897 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+   FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+   FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+-- DMGDAMP
+   FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L / L0 = 0.0072)
+   FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L / L0 = 0.0070)
+   FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L / L0 = 0.0069)
+   FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L / L0 = 0.0078)
+-- DMGSCAR
+   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+-- DMGSETTLE
+   FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+-- DMGTYRE
+   FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+   FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+   FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+   FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+   FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+-- OBSTACLE
+   FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+-- SLOPE
+   FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+   FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+   FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+-- TREECRASH
+   FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+-- UNIFY
+   FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+   FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+   FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+   FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+   FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+
+== step 1 (pushed before) ==
+settle.txt / settle_summary.txt (DMGSETTLE on the card), chatter.txt + ch_stick_*.log (the probe), master_UNIFY/.
