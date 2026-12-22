@@ -77,6 +77,7 @@ const GEN_CERT = {
   uMember: 1.15,             // an ordinary member breaks at 1.5 F_l m x uMember
   uFit: 1,                   // a joint at 1.5 F_l m x uFit
   kappa: 0.1,                // the floor: kappa x the member's physics (the census: HANDOVER G1831, kappa.json)
+  gustUde: 15.24,            // WS-539: 23.333(c)'s derived gust at V_C, 50 ft/s (the tail gust cases 23.425 / 23.443)
   dynCtl: 2,                 // the controls' hard-over cases, suddenly applied: twice the static load
   dropCap: true,             // the drop at 23.473(d)'s 10 ft/s cap rather than the build's own V (GATE TREECRASH drops there)
   flapN: 2.0,                // G1836 (DMG-D2b): 23.345's positive limit with the flaps extended (as recalled)
@@ -515,7 +516,7 @@ function genCertProbeSim(def) {
 }
 function genCertAeroLoads(def, sim, o) {
   const n = def.nodes.length, { M, c } = genCertMass(def), W = M * 9.81, V = o.V;
-  const vel = a => [-V * CORE_MATH.cos(a), -V * CORE_MATH.sin(a), 0];
+  const vel = a => [-V * CORE_MATH.cos(a), -V * CORE_MATH.sin(a), o.side || 0];   // (side: a lateral gust, m/s)
   const thr = o.thr == null ? 1 : o.thr;
   sim.ctl.de = o.de || 0; sim.ctl.da = o.da || 0; sim.ctl.dr = o.dr || 0; sim.ctl.flap = o.flap || 0; sim.ctl.thr = thr;
   const pr = a => sim.probe(vel(a), true);
@@ -1125,6 +1126,53 @@ function* genCertifySteps(def, opt) {
           put(nm + (sd > 0 ? 'uL' : 'uR'), genCertForces(flight, genCertRelieve(def, F2)));
         }
       }
+    }
+  }
+  // WS-539 (Deform 23 Dec, A0's go): THE TAIL GUSTS (23.425 and 23.443, from the regulation's formulas). No case
+  // gusted the tail: the fin root was certified for the rudder hard over and for the share of the fuselage's bending
+  // it carries in a drop, with nothing in reserve, so an overload drop or a gust front broke it before the belly (the
+  // user: a PC-6's fin parted standing in a storm; the Bee's fin junction goes before its belly in hard landings; W4
+  // deform-w4-finroot). A real light aeroplane's fin is usually sized by 23.443's lateral gust at V_C. Each case: the
+  // aeroplane in level flight at V_C (trimmed), the gust's INCREMENT on the tail surface alone (the probe's load at the
+  // gusted airflow minus the level one, kept on the surface's own nodes - the wing and the fuselage keep their level
+  // loads, as the regulation's tail cases assume), the rest the rigid body's acceleration.
+  //   the alleviation  K = 0.88 mu / (5.3 + mu)
+  //   23.425 (stab):   mu = 2 (M / S) / (rho c a)                       the airplane's mass ratio, the wing's slope
+  //   23.443 (fin):    mu = 2 M / (rho c_t a_t S_t) x (k_z / l_t)^2      k_z the yaw radius of gyration, l_t the CG to the fin
+  //   the gust         K U_de at V_C, U_de = 50 ft/s (15.24 m/s), either way; the slopes Helmbold's (the fin's aspect
+  //                    ratio x 1.55, the fuselage's end plate)
+  {
+    const tC = genCertAeroLoads(def, PS, { V: VS.VC, nz: 1, trim: true });
+    const { M, c } = genCertMass(def), rho = RHO, Ude = GEN_CERT.gustUde, VC = VS.VC;
+    const slope = A => 2 * Math.PI * A / (2 + Math.sqrt(A * A + 4));
+    const geo = kind => {   // a surface's area, span (or height), mean chord, area centroid (x), its node mask
+      const msk = new Uint8Array(nN); let S = 0, cx = 0, zM = 0, yLo = Infinity, yHi = -Infinity, cA = 0;
+      for (const st of def.strips) if (st.kind === kind) {
+        S += st.area; cA += st.area * (st.chord || 0);
+        let x = 0, ws = 0;
+        for (const q of st.w) { const nd = def.nodes[q[0]]; msk[q[0]] = 1; x += nd.p[0] * q[1]; ws += q[1];
+          zM = Math.max(zM, Math.abs(nd.p[2])); yLo = Math.min(yLo, nd.p[1]); yHi = Math.max(yHi, nd.p[1]); }
+        cx += st.area * x / (ws || 1);
+      }
+      return S > 0 ? { S, msk, x: cx / S, c: cA / S || 1, b: 2 * zM, h: yHi - yLo } : null;
+    };
+    const Wg = geo('wing'), Hg = geo('stab'), Vg = geo('fin');
+    const gust = (nm, g, o) => {
+      const r1 = genCertAeroLoads(def, PS, Object.assign({ V: VC, alpha: tC.alpha, de: tC.de }, o));
+      const F = Float64Array.from(tC.raw);
+      for (let i = 0; i < nN; i++) if (g.msk[i]) for (let j = 0; j < 3; j++) F[i * 3 + j] += r1.raw[i * 3 + j] - tC.raw[i * 3 + j];
+      put(nm, genCertForces(flight, genCertRelieve(def, F)));
+    };
+    if (Wg && Hg && Wg.b > 0) {
+      const aW = slope(Wg.b * Wg.b / Wg.S), mu = 2 * (M / Wg.S) / (rho * (Wg.S / Wg.b) * aW), K = 0.88 * mu / (5.3 + mu);
+      const da = Math.atan(K * Ude / VC);
+      for (const sg of [1, -1]) gust(sg > 0 ? 'gustStabUp' : 'gustStabDn', Hg, { alpha: tC.alpha + sg * da });
+    }
+    if (Vg && Vg.h > 0) {
+      let Iy = 0; for (const nd of def.nodes) { const dx = nd.p[0] - c[0], dz = nd.p[2] - c[2]; Iy += nd.m * (dx * dx + dz * dz); }
+      const lt = Math.max(0.5, Math.abs(Vg.x - c[0])), aT = slope(1.55 * Vg.h * Vg.h / Vg.S);
+      const mu = 2 * M / (rho * Vg.c * aT * Vg.S) * (Iy / M) / (lt * lt), K = 0.88 * mu / (5.3 + mu);
+      for (const sg of [1, -1]) gust(sg > 0 ? 'gustFinR' : 'gustFinL', Vg, { side: sg * K * Ude });
     }
   }
   // THE EMERGENCY LANDING (23.561(b)): an item of mass that could injure an occupant is restrained under ultimate
