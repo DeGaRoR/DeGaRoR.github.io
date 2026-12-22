@@ -1,0 +1,8 @@
+HEAD 6450ad288090519113222a5fb55c11064b667b75
+start 2026-12-22T22:34:39Z
+build: build exit 0, never committed; build 2130ffb5af23
+end 2026-12-22T22:40:15Z
+HEAD check: match
+ref 6450ad288 (origin/claude/gliders-wip); node tools/build.js in the throwaway worktree, as the job asks (never committed; output in build.log)
+cmd (from flyDiy/, nice 5): mkdir -p ci/gliders-still-wip && for v in "" "--hands" "--spot=centre" "--nolw"; do n=$(echo "x$v" | tr -cd "a-z"); timeout 300 node tools/glider_still.js archae $v > ci/gliders-still-wip/still_$n.log 2>&1; echo "$n rc=$?"; done  (rc lines: rc.txt)
+nproc 4; node v22.23.5

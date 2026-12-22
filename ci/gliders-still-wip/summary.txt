@@ -1,0 +1,11 @@
+DONE  gliders-still-wip (6450ad288090519113222a5fb55c11064b667b75, built 2130ffb5af23 in the worktree)
+x rc=0
+xhands rc=0
+xspotcentre rc=0
+xnolw rc=0
+
+Read from the logs (WORKER-5):
+  x (lineup, launch wheel fitted), xspotcentre, xnolw: the same as gliders-still-base - banks to ~11-12 deg by 3.7 s onto one wingtip skid (gap -0.003), settles ~10.9 deg at 8 s; yields 0, breaks 0.
+  xhands (hands true): node 133:SK is the fastest node from the start and runs away: 14.76 m/s at 1.9 s, 35.12 m/s at 3.7 s (yields 258), then at 4.4 s bank -10.1, yields 1608, breaks 1, first {beam 581, cls tail} - the log stops there (47 lines).
+  The break row, word for word:
+  4.4 bank -10.1 pitch -7.9 | fastest 133:SK 33.68 m/s | gear gaps AXLEC -0.001 TW -0.002 SK 1.045 SK 1.327 SK 1.045 SK 1.327 | wheels 2 yields 1608 breaks 1 first {"beam":581,"cls":"tail","t":4.392333333337385,"seam":"fitting","grp":5,"how":"kink"}
