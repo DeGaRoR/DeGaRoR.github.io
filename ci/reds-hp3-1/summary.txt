@@ -1,4 +1,4 @@
-RUNNING (partial; pushed when a K ends and every ~10 min)
+DONE 2026-12-22T04:30:25Z: ### command exit 0
 
 Per-gate verdicts from each gate's own GATE line, per K:
 --- K=default ---
