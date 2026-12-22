@@ -1,4 +1,4 @@
-IN PROGRESS
+DONE
 JOB reds-full8d-5  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (no build)
 
 line 1 (make run_gates_long.js): exit 0
@@ -225,7 +225,32 @@ PILOTPAGE        FAIL       line 15
     | FAIL cub_expert (HOME,w3, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt8d/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
     | FAIL metal_expert (HOME,w2, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt8d/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)) [known: go-around: the user accepted t66's two w2 go-arounds (19 Oct)]
     | FAIL floats_expert (SEA,mk_sea, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt8d/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
-line 16: running (not counted yet)
+
+DERIVED list:111  PASS       exit 0
+      list:111 Risen: ok
+    GATE DERIVED: PASS
+DERIVED list:10   PASS       exit 0
+      list:10 Tiger Moth-alike: ok
+    GATE DERIVED: PASS
+DERIVED list:9    PASS       exit 0
+      list:9 Stearman-alike: ok
+    GATE DERIVED: PASS
+DERIVED list:25   PASS       exit 0
+      list:25 PA-18 on floats: ok
+    GATE DERIVED: PASS
+DERIVED list:17   PASS       exit 0
+      list:17 ugly bi: ok
+    GATE DERIVED: PASS
+DERIVED list:27   PASS       exit 0
+      list:27 Ultralight twin on floats: ok
+    GATE DERIVED: PASS
+DERIVED list:47   PASS       exit 0
+      list:47 Carbon Cub SS: ok
+    GATE DERIVED: PASS
+DERIVED list:21   PASS       exit 0
+      list:21 pusherLight: ok
+    GATE DERIVED: PASS
 
 gate rows so far: PASS 70 / FAIL 13 / NO VERDICT 0 / SKIP 0
-DERIVED planes: PASS 0 / FAIL 0 / NO VERDICT 0
+DERIVED planes: PASS 8 / FAIL 0 / NO VERDICT 0
+REDS FULL 5 DONE  PASS 70 / FAIL 13 / NO VERDICT 0  (DERIVED planes: PASS 8 / FAIL 0 / NO VERDICT 0)

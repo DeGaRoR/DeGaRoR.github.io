@@ -6,7 +6,7 @@ build: none (--no-build; the ref is built)
 list: full8d/reds-full8d-5.txt @ 3dfee2d6196a2dbecc3419bb99d4c23badd95bb5
 nproc=4
                total        used        free      shared  buff/cache   available
-Mem:              15           2           7           0           6          13
+Mem:              15           0           9           0           6          15
 Swap:              0           0           0
 
 commands (in order):
@@ -58,3 +58,6 @@ line 14 start 2026-12-22T16:00:05Z end 2026-12-22T16:17:02Z exit 0 :: node tools
 LINEDONE 14
 line 15 start 2026-12-22T16:17:02Z end 2026-12-22T16:26:56Z exit 1 :: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTPAGE
 LINEDONE 15
+line 16 start 2026-12-22T16:26:56Z end 2026-12-22T17:10:34Z exit 0 :: for n in 111 10 9 25 17 27 47 21; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 8 of 42; a row per aeroplane in summary.txt
+LINEDONE 16
+ALLDONE
