@@ -1,4 +1,4 @@
-reds-full8d-2: line 1/16 in 14:29:56
+reds-full8d-2: line 9/16 in 15:30:44
 reds-full8d-2 (* A0 REDS, the fresh full count of master): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master after hotfix 2, BUILT: no build); list full8d/reds-full8d-2.txt from claude/reds-full-jobs 3dfee2d61, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 1; never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -77,10 +77,10 @@ L08 GLIDE            4x PASS / PASS / PASS / PASS
 L08 GEN              4x PASS / PASS / PASS / PASS
 L08 MISSIONFEAS      FAIL (2)
 L08 STORESPOT        PASS
-L09 WINGFLEX         NO VERDICT (no GATE line)
-L09 UNIFY            NO VERDICT (no GATE line)
-L09 WS109            NO VERDICT (no GATE line)
-L09 APSMOOTH         NO VERDICT (no GATE line)
+L09 WINGFLEX         FAIL (1)
+L09 UNIFY            4x FAIL / FAIL / FAIL / FAIL
+L09 WS109            4x PASS / PASS / PASS / PASS
+L09 APSMOOTH         FAIL
 L10 NOCONES          not run yet
 L11 DMGCERTCOST      not run yet
 L12 BOOTLIFT         not run yet
@@ -88,7 +88,7 @@ L13 PHONETRIP        not run yet
 L14 INSTANT          not run yet
 L15 DMGUPLOAD        not run yet
 line 16 (for n in 12 2 11 22 53 23 108 54; do echo "): not run yet
-note: POSEBACK, GLIDE, GEN print two GATE lines, one of information and one "PASS", none FAIL: counted PASS
+note: POSEBACK, GLIDE, GEN, WS109 print two GATE lines, one of information and one "PASS", none FAIL: counted PASS
 
 == L02.log: ===== LINE 2/16 2026-12-22T12:28:04Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,PACKINPUTS,TOTEM,HANGARVIEW,PACE,LIVERYTEXT,PACECADENCE,ROUTES,PATCHBOUNDS,HYPOT,BOOMBOX,FADES,DAY,L -> ===== EXIT 0 2026-12-22T12:28:09Z
 == L03.log: ===== LINE 3/16 2026-12-22T12:28:12Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,DEPOSITCOST,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,SNOWMUDFX,ANIMOTION -> ===== EXIT 0 2026-12-22T12:29:03Z
@@ -108,6 +108,20 @@ note: POSEBACK, GLIDE, GEN print two GATE lines, one of information and one "PAS
   MISSIONFEAS FAIL rows, word for word:
       FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
         FAIL 3d ...and stops on the stand  (913.6 m)
-== L09.log: ===== LINE 9/16 2026-12-22T13:59:51Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,UNIFY,WS109,APSMOOTH -> [run_gates] 1/10 jobs done · running WINGFLEX 195 s, UNIFY/0 195 s
+== L09.log: ===== LINE 9/16 2026-12-22T14:29:59Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,UNIFY,WS109,APSMOOTH -> ===== EXIT 1 2026-12-22T15:30:44Z
+  WINGFLEX FAIL rows, word for word:
+        FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  UNIFY FAIL rows, word for word:
+      FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+      FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+      FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+      FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+      FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+  APSMOOTH FAIL rows, word for word:
+        FAIL cub level          HOME,w3: completed, h rms 1.32 m (peak 4.99), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.82 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+        FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.55 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+        FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+        FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
+        FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.51), hands da/dr/de 73.03/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.73 m (<= 10), 12.68 s never captured (judged)
 
-counts so far: PASS 70 / FAIL 3 / NO VERDICT 4
+counts so far: PASS 71 / FAIL 6 / NO VERDICT 0

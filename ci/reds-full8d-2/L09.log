@@ -1,4 +1,4 @@
-===== LINE 9/16 2026-12-22T13:59:51Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,UNIFY,WS109,APSMOOTH
+===== LINE 9/16 2026-12-22T14:29:59Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,UNIFY,WS109,APSMOOTH
 [run_gates] 0/10 jobs done · running APSMOOTH 30 s
 [run_gates] 0/10 jobs done · running APSMOOTH 60 s
 [run_gates] 0/10 jobs done · running APSMOOTH 90 s
@@ -46,15 +46,303 @@
 [run_gates] 0/10 jobs done · running APSMOOTH 1351 s
 [run_gates] 0/10 jobs done · running APSMOOTH 1381 s
 [run_gates] 0/10 jobs done · running APSMOOTH 1411 s
-[run_gates] 0/10 jobs done · running APSMOOTH 1441 s
-[run_gates] 0/10 jobs done · running APSMOOTH 1471 s
-[run_gates] 0/10 jobs done · running APSMOOTH 1501 s
-[run_gates] 0/10 jobs done · running APSMOOTH 1531 s
-[run_gates] 0/10 jobs done · running APSMOOTH 1561 s
-[run_gates] 1/10 jobs done · running WINGFLEX 15 s, UNIFY/0 15 s
-[run_gates] 1/10 jobs done · running WINGFLEX 45 s, UNIFY/0 45 s
-[run_gates] 1/10 jobs done · running WINGFLEX 75 s, UNIFY/0 75 s
-[run_gates] 1/10 jobs done · running WINGFLEX 105 s, UNIFY/0 105 s
-[run_gates] 1/10 jobs done · running WINGFLEX 135 s, UNIFY/0 135 s
-[run_gates] 1/10 jobs done · running WINGFLEX 165 s, UNIFY/0 165 s
-[run_gates] 1/10 jobs done · running WINGFLEX 195 s, UNIFY/0 195 s
+[run_gates] 1/10 jobs done · running WINGFLEX 12 s, UNIFY/0 12 s
+[run_gates] 1/10 jobs done · running WINGFLEX 42 s, UNIFY/0 42 s
+[run_gates] 1/10 jobs done · running WINGFLEX 72 s, UNIFY/0 72 s
+[run_gates] 1/10 jobs done · running WINGFLEX 102 s, UNIFY/0 102 s
+[run_gates] 1/10 jobs done · running WINGFLEX 132 s, UNIFY/0 132 s
+[run_gates] 1/10 jobs done · running WINGFLEX 162 s, UNIFY/0 162 s
+[run_gates] 1/10 jobs done · running WINGFLEX 192 s, UNIFY/0 192 s
+[run_gates] 1/10 jobs done · running WINGFLEX 222 s, UNIFY/0 222 s
+[run_gates] 1/10 jobs done · running WINGFLEX 253 s, UNIFY/0 253 s
+[run_gates] 1/10 jobs done · running WINGFLEX 283 s, UNIFY/0 283 s
+[run_gates] 1/10 jobs done · running WINGFLEX 313 s, UNIFY/0 313 s
+[run_gates] 2/10 jobs done · running UNIFY/0 343 s, UNIFY/1 4 s
+[run_gates] 2/10 jobs done · running UNIFY/0 373 s, UNIFY/1 34 s
+[run_gates] 2/10 jobs done · running UNIFY/0 403 s, UNIFY/1 64 s
+[run_gates] 2/10 jobs done · running UNIFY/0 433 s, UNIFY/1 95 s
+[run_gates] 2/10 jobs done · running UNIFY/0 463 s, UNIFY/1 125 s
+[run_gates] 2/10 jobs done · running UNIFY/0 493 s, UNIFY/1 155 s
+[run_gates] 2/10 jobs done · running UNIFY/0 523 s, UNIFY/1 185 s
+[run_gates] 2/10 jobs done · running UNIFY/0 553 s, UNIFY/1 215 s
+[run_gates] 2/10 jobs done · running UNIFY/0 583 s, UNIFY/1 245 s
+[run_gates] 2/10 jobs done · running UNIFY/0 613 s, UNIFY/1 275 s
+[run_gates] 2/10 jobs done · running UNIFY/0 643 s, UNIFY/1 305 s
+[run_gates] 2/10 jobs done · running UNIFY/0 673 s, UNIFY/1 335 s
+[run_gates] 2/10 jobs done · running UNIFY/0 703 s, UNIFY/1 365 s
+[run_gates] 3/10 jobs done · running UNIFY/0 733 s, UNIFY/2 27 s
+[run_gates] 3/10 jobs done · running UNIFY/0 763 s, UNIFY/2 57 s
+[run_gates] 3/10 jobs done · running UNIFY/0 793 s, UNIFY/2 87 s
+[run_gates] 3/10 jobs done · running UNIFY/0 823 s, UNIFY/2 117 s
+[run_gates] 3/10 jobs done · running UNIFY/0 853 s, UNIFY/2 147 s
+[run_gates] 3/10 jobs done · running UNIFY/0 883 s, UNIFY/2 177 s
+[run_gates] 5/10 jobs done · running UNIFY/3 29 s, WS109/0 3 s
+[run_gates] 5/10 jobs done · running UNIFY/3 59 s, WS109/0 33 s
+[run_gates] 5/10 jobs done · running UNIFY/3 89 s, WS109/0 63 s
+[run_gates] 5/10 jobs done · running UNIFY/3 120 s, WS109/0 93 s
+[run_gates] 5/10 jobs done · running UNIFY/3 150 s, WS109/0 123 s
+[run_gates] 5/10 jobs done · running UNIFY/3 180 s, WS109/0 153 s
+[run_gates] 5/10 jobs done · running UNIFY/3 210 s, WS109/0 183 s
+[run_gates] 5/10 jobs done · running UNIFY/3 240 s, WS109/0 213 s
+=== UNIFY ===
+--- shard 0/4 (883.6 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.0 m off, sink 1.79, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (367.7 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.0 m off, sink 0.40, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.3 m off, sink 0.37, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: FAIL
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (204.1 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.27, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (249.3 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 3.6 m off, sink 1.69, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+(exit code 1)
+[run_gates] 6/10 jobs done · running WS109/0 243 s, WS109/1 20 s
+[run_gates] 6/10 jobs done · running WS109/0 273 s, WS109/1 50 s
+[run_gates] 6/10 jobs done · running WS109/0 303 s, WS109/1 80 s
+[run_gates] 7/10 jobs done · running WS109/1 110 s, WS109/2 24 s
+[run_gates] 7/10 jobs done · running WS109/1 140 s, WS109/2 54 s
+[run_gates] 7/10 jobs done · running WS109/1 170 s, WS109/2 84 s
+[run_gates] 7/10 jobs done · running WS109/1 200 s, WS109/2 114 s
+[run_gates] 7/10 jobs done · running WS109/1 230 s, WS109/2 144 s
+[run_gates] 7/10 jobs done · running WS109/1 260 s, WS109/2 174 s
+[run_gates] 7/10 jobs done · running WS109/1 290 s, WS109/2 204 s
+[run_gates] 7/10 jobs done · running WS109/1 321 s, WS109/2 234 s
+[run_gates] 7/10 jobs done · running WS109/1 351 s, WS109/2 264 s
+[run_gates] 7/10 jobs done · running WS109/1 381 s, WS109/2 294 s
+[run_gates] 7/10 jobs done · running WS109/1 411 s, WS109/2 324 s
+[run_gates] 7/10 jobs done · running WS109/1 441 s, WS109/2 354 s
+[run_gates] 7/10 jobs done · running WS109/1 471 s, WS109/2 384 s
+[run_gates] 7/10 jobs done · running WS109/1 501 s, WS109/2 414 s
+[run_gates] 7/10 jobs done · running WS109/1 531 s, WS109/2 444 s
+[run_gates] 7/10 jobs done · running WS109/1 561 s, WS109/2 474 s
+[run_gates] 7/10 jobs done · running WS109/1 591 s, WS109/2 504 s
+[run_gates] 7/10 jobs done · running WS109/1 621 s, WS109/2 534 s
+[run_gates] 7/10 jobs done · running WS109/1 651 s, WS109/2 564 s
+[run_gates] 7/10 jobs done · running WS109/1 681 s, WS109/2 594 s
+[run_gates] 8/10 jobs done · running WS109/1 711 s, WS109/3 12 s
+[run_gates] 8/10 jobs done · running WS109/1 741 s, WS109/3 42 s
+[run_gates] 8/10 jobs done · running WS109/1 771 s, WS109/3 72 s
+[run_gates] 8/10 jobs done · running WS109/1 801 s, WS109/3 102 s
+[run_gates] 9/10 jobs done · running WS109/3 132 s
+[run_gates] 9/10 jobs done · running WS109/3 162 s
+[run_gates] 9/10 jobs done · running WS109/3 192 s
+[run_gates] 9/10 jobs done · running WS109/3 222 s
+[run_gates] 9/10 jobs done · running WS109/3 252 s
+[run_gates] 9/10 jobs done · running WS109/3 282 s
+[run_gates] 9/10 jobs done · running WS109/3 312 s
+[run_gates] 9/10 jobs done · running WS109/3 342 s
+[run_gates] 9/10 jobs done · running WS109/3 372 s
+=== WS109 ===
+--- shard 0/4 (309.7 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. chinook:w2:expert:w2: completed, 0 GA (131 s)
+  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (48 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (130 s)
+  ok   1 chinook:w2:expert:w2 down first time  (completed, 0 GA)
+  ok   1 chinook:w2:expert:w2 touched within -30..80 m of the aim  (49 m)
+  ok   1 chinook:w2:expert:w2 flared: touchdown sink under 1 m/s  (0.75 m/s)
+  note chinook:w2:student:w2: the take-off was rejected (11.5s rejected-takeoff: nose-over: 13 deg nose-down on the wheels at V=18.3 — the thrust line is pushing the nose into the ground (a high pu) - its landing not judged
+  ok   1 at least one Chinook persona flew the approach to 02/20  (1 of 2)
+  ok   2 pa18f:SEA:student:SEA every final rolled out 30 s or more from the aim  (42.3 s)
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: PASS
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+--- shard 1/4 (828.1 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. c172:HOME:student: completed, 0 GA (178 s)
+  .. jodel:w4:expert: completed, 0 GA (334 s)
+  .. jodel:w4:student: completed, 0 GA (317 s)
+  ok   2 c172:HOME:student every final rolled out 30 s or more from the aim  (41.3 s)
+  ok   3 c172:HOME:student landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Mountainside  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Mountainside or parks on the brakes  ({"end":"parked-loop","short":87}, completed)
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+[stderr]
+SHARD 1/4: 2 of 8 heavy jobs
+--- shard 2/4 (612.6 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. jodel:HOME:expert: completed, 0 GA (168 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (231 s)
+  .. jodel:tw_ski:student: completed, 0 GA (213 s)
+  ok   2 jodel:HOME:expert every final rolled out 30 s or more from the aim  (53 s)
+  ok   3 jodel:HOME:expert landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Skyline  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Skyline or parks on the brakes  ({"end":"parked-loop","short":79}, completed)
+  ok   4 jodel:tw_ski:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:expert completed (no capsize)  (completed)
+  ok   4 jodel:tw_ski:student never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+[stderr]
+SHARD 2/4: 2 of 8 heavy jobs
+--- shard 3/4 (383.5 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. cub:HOME:expert: completed, 0 GA (90 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (293 s)
+  ok   2 cub:HOME:expert every final rolled out 30 s or more from the aim  (65.1 s)
+  ok   3 cub:HOME:expert landed first time  (completed, 0 GA)
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+[stderr]
+SHARD 3/4: 2 of 8 heavy jobs
+=== APSMOOTH ===
+APSMOOTH - the game's flight, the game's day; thresholds: roll <= 6 deg (tail-up to lift-off), air (expert) <= 10 deg, level h rms <= 5 m (from the capture; past the plan <= 10 m), hands <= 15 /min, touch <= 1.35 Vs
+  ok   cub expert         roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.6 deg
+  ok   cub club           roll   1.0 deg (tail-up -> lift-off) | air 15 s   0.8 deg (KNOWN: the persona air weave)
+  ok   cub student        roll   0.9 deg (tail-up -> lift-off) | air 15 s   1.5 deg (KNOWN: the persona air weave)
+  FAIL cub level          HOME,w3: completed, h rms 1.32 m (peak 4.99), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.82 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+  ok   jodel expert       roll   0.5 deg (tail-up -> lift-off) | air 15 s   1.3 deg
+  ok   jodel club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   jodel student      roll   0.5 deg (tail-up -> lift-off) | air 15 s   2.3 deg (KNOWN: the persona air weave)
+  FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.55 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+  ok   c172 expert        roll   3.5 deg (whole roll) | air 15 s   1.2 deg
+  ok   c172 club          roll   3.6 deg (whole roll) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   c172 student       roll   3.6 deg (whole roll) | air 15 s   3.0 deg (KNOWN: the persona air weave)
+  FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+  ok   rufus expert       roll   0.6 deg (tail-up -> lift-off) | air 15 s   4.0 deg
+  ok   rufus club         roll   0.6 deg (tail-up -> lift-off) | air 15 s   4.8 deg (KNOWN: the persona air weave)
+  ok   rufus student      roll   0.6 deg (tail-up -> lift-off) | air 15 s   6.3 deg (KNOWN: the persona air weave)
+  FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
+  ok   mosquito expert    roll   1.0 deg (tail-up -> lift-off) | air 15 s   1.7 deg
+  ok   mosquito club      roll   1.0 deg (tail-up -> lift-off) | air 15 s   1.9 deg (KNOWN: the persona air weave)
+  ok   mosquito student   roll   1.2 deg (tail-up -> lift-off) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.51), hands da/dr/de 73.03/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.73 m (<= 10), 12.68 s never captured (judged)
+  INFO jodel HOME,w2      (w2 into the tailwind): completed, h rms 5.43 m, hands da/dr/de 4.74/5.92/2.96 /min, go-arounds 0, touch 1.09 Vs (never judged)
+  failures:
+    cub level: hands 20.54/min
+    jodel level: h rms 50.9
+    c172 level: hands 42.83/min
+    rufus level: not completed
+    mosquito level: h rms 25.34
+    mosquito level: hands 73.03/min
+GATE APSMOOTH: FAIL
+(exit code 1)
+=== WINGFLEX ===
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  Cub                            braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  Jodel                          cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.38 % (band <= 2) | linearity 1.81
+  metal Cessna                   braced     semi 5.50 m | park-jig -0.12 % | 1 g-park 5.1 cm = 0.93 % (band <= 1) | linearity 1.86
+  Cessna floats                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 3.1 cm = 0.57 % (band <= 1) | linearity 1.84
+  twin floatplane                braced     semi 5.90 m | park-jig -0.08 % | 1 g-park 1.6 cm = 0.27 % (band <= 1) | linearity 1.68
+  Super Petrel                   braced     semi 4.58 m | park-jig -0.30 % | 1 g-park 8.2 cm = 1.80 % (band <= 1) | linearity 1.83
+  arch cub                       braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  arch pietenpol                 braced     semi 4.40 m | park-jig -0.08 % | 1 g-park 1.3 cm = 0.30 % (band <= 1) | linearity 1.70
+  arch tigermoth                 braced     semi 4.47 m | park-jig -0.01 % | 1 g-park 1.1 cm = 0.25 % (band <= 1) | linearity 2.32
+  arch stearman                  braced     semi 4.90 m | park-jig -0.03 % | 1 g-park 0.9 cm = 0.19 % (band <= 1) | linearity 1.83
+  arch camel                     braced     semi 4.26 m | park-jig 0.00 % | 1 g-park 1.1 cm = 0.26 % (band <= 1) | linearity 2.24
+  arch pittsAlike                braced     semi 3.25 m | park-jig -0.03 % | 1 g-park 1.1 cm = 0.35 % (band <= 1) | linearity 2.04
+  arch sesqui                    braced     semi 5.00 m | park-jig -0.06 % | 1 g-park 2.5 cm = 0.49 % (band <= 1) | linearity 1.87
+  arch jodel                     cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.37 % (band <= 2) | linearity 1.80
+  arch c172                      braced     semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  arch caravan                   braced     semi 7.00 m | park-jig -0.04 % | 1 g-park 4.0 cm = 0.57 % (band <= 1) | linearity 1.87
+  arch rv                        cantilever semi 4.90 m | park-jig -0.15 % | 1 g-park 6.0 cm = 1.23 % (band <= 2) | linearity 1.87
+  arch savannah                  braced     semi 4.60 m | park-jig -0.10 % | 1 g-park 1.6 cm = 0.36 % (band <= 1) | linearity 1.70
+  arch ul1                       braced     semi 4.70 m | park-jig -0.08 % | 1 g-park 1.4 cm = 0.30 % (band <= 1) | linearity 1.72
+  arch floatplane                braced     semi 5.90 m | park-jig -0.19 % | 1 g-park 2.8 cm = 0.47 % (band <= 1) | linearity 1.60
+  arch pusherPod                 braced     semi 4.60 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.34 % (band <= 1) | linearity 1.80
+  arch motorglider               cantilever semi 6.50 m | park-jig -0.45 % | 1 g-park 18.3 cm = 2.81 % (band <= 2) | linearity 1.82
+  arch radial                    cantilever semi 5.50 m | park-jig -0.20 % | 1 g-park 7.2 cm = 1.31 % (band <= 2) | linearity 1.83
+  arch etrainer                  cantilever semi 4.50 m | park-jig -0.16 % | 1 g-park 6.0 cm = 1.33 % (band <= 2) | linearity 1.86
+  arch ttail                     cantilever semi 5.50 m | park-jig -0.18 % | 1 g-park 7.2 cm = 1.31 % (band <= 2) | linearity 1.85
+  arch vtail                     cantilever semi 5.50 m | park-jig -0.18 % | 1 g-park 7.1 cm = 1.29 % (band <= 2) | linearity 1.84
+  arch mw5                       braced     semi 4.70 m | park-jig -0.13 % | 1 g-park 2.1 cm = 0.46 % (band <= 1) | linearity 1.73
+  arch archaeopteryx             cantilever semi 6.50 m | park-jig -31.45 % | 1 g-park 292.6 cm = 45.01 % (band <= 2) | linearity 2.18
+  arch ls4                       sailplane  semi 7.50 m | park-jig -0.88 % | 1 g-park 45.3 cm = 6.04 % (band <= 6) | linearity 1.84
+  arch da62                      cantilever semi 7.00 m | park-jig -0.65 % | 1 g-park 14.9 cm = 2.13 % (band <= 2) | linearity 1.84
+  arch twinBush                  braced     semi 8.00 m | park-jig -0.32 % | 1 g-park 5.6 cm = 0.70 % (band <= 1) | linearity 1.54
+  arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.8 cm = 0.50 % (band <= 1) | linearity 2.83
+  arch p38                       cantilever semi 5.50 m | park-jig -0.44 % | 1 g-park 7.5 cm = 1.36 % (band <= 2) | linearity 1.68
+  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 2.30
+  arch trimotor                  braced     semi 5.50 m | park-jig -0.36 % | 1 g-park 7.4 cm = 1.34 % (band <= 1) | linearity 1.72
+  arch fourEngine                braced     semi 5.50 m | park-jig -0.62 % | 1 g-park 7.5 cm = 1.36 % (band <= 1) | linearity 1.54
+  arch beaver                    braced     semi 7.30 m | park-jig -0.07 % | 1 g-park 4.5 cm = 0.61 % (band <= 1) | linearity 1.85
+  stock                          braced     semi 5.00 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.33 % (band <= 1) | linearity 1.78
+  KNOWN Super Petrel: 1 g - park 1.80 % of the semispan within the braced band (<= 1 %)  [baseline 1.790]
+  KNOWN arch tigermoth: linear: (2 g - park) / (1 g - park) 2.32 in [1.6, 2.3]  [baseline 2.321]
+  KNOWN arch pittsAlike: finite and settled (the tip's spread over the last second 3.9 mm)  [baseline 0.004]
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  KNOWN arch motorglider: 1 g - park 2.81 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.813]
+  KNOWN arch archaeopteryx: finite and settled (the tip's spread over the last second 400.8 mm)  [baseline 1.208]
+  KNOWN arch archaeopteryx: 1 g - park 45.01 % of the semispan within the cantilever band (<= 2 %)  [baseline 43.770]
+  KNOWN arch archaeopteryx: parked -31.45 % off the jig within half the band (1.00 %)  [baseline 31.568]
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 63.3 mm)  [baseline 0.063]
+  KNOWN arch ls4: 1 g - park 6.04 % of the semispan within the sailplane band (<= 6 %)  [baseline 6.038]
+  KNOWN arch da62: finite and settled (the tip's spread over the last second 13.7 mm)  [baseline 0.014]
+  KNOWN arch da62: 1 g - park 2.13 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.134]
+  KNOWN arch twinBush: linear: (2 g - park) / (1 g - park) 1.54 in [1.6, 2.3]  [baseline 1.542]
+  KNOWN arch skymaster: linear: (2 g - park) / (1 g - park) 2.83 in [1.6, 2.3]  [baseline 2.827]
+  KNOWN arch trimotor: 1 g - park 1.34 % of the semispan within the braced band (<= 1 %)  [baseline 1.338]
+  KNOWN arch fourEngine: finite and settled (the tip's spread over the last second 6.2 mm)  [baseline 0.006]
+  KNOWN arch fourEngine: 1 g - park 1.36 % of the semispan within the braced band (<= 1 %)  [baseline 1.356]
+  KNOWN arch fourEngine: parked -0.62 % off the jig within half the band (0.50 %)  [baseline 0.622]
+  KNOWN arch fourEngine: linear: (2 g - park) / (1 g - park) 1.54 in [1.6, 2.3]  [baseline 1.542]
+  CLEARED since the baseline (1): arch ls4|lin - run --rebase to drop them
+  39 wings measured, 19 findings: 18 known, 1 red
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  3 members switched off
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+  ok   SELFTEST: the planted defect is red on its band, its linearity and the lint
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+UNIFY     FAIL   883.6 s  [4 shards]
+WS109     PASS   828.1 s  [4 shards]
+APSMOOTH  FAIL  1429.0 s
+WINGFLEX  FAIL   338.2 s
+total           3478.9 s
+wall            3644.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+Terminated
+===== EXIT 1 2026-12-22T15:30:44Z
