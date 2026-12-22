@@ -27,3 +27,8 @@ every DIFFER row, word for word:
   seatType       select now: release plan [crew(seatType) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1152/1152  DIFFER 3  (430 s)
   seatLayout     check  now: release plan [crew(seatLayout) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 994/994  DIFFER 3  (425 s)
   paxSeatType    select now: release plan [crew(paxSeatType) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1138/1138  DIFFER 3  (417 s)
+
+NOTE by WORKER-4 (20:42Z): the NO VERDICT above is WORKER-4's fault, not the ref's. The check was killed by the kernel's
+out-of-memory killer at about 20:38Z, after 3 h 20 min and 25 printed rows: "Memory cgroup out of memory: Killed process 27665 (node) total-vm:59512568kB, anon-rss:6251048kB, file-rss:33796kB, shmem-rss:0kB, UID:0 pgtables:58664kB oom_score_adj:0" (that is the check: node with an 8 GB heap,
+exit 137). WORKER-4 had started World's r60 cooks on the same machine beside it, and the two together passed the
+container's memory limit. The check runs again ALONE (run2.log), before anything else in this queue; this branch gets its result.
