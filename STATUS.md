@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T04:42:02Z
+# WORKER-1 status, 2026-12-22T04:55:48Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -46,6 +46,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-hp3t2-tc  ref=100397105331713cf1e3dd6d800a886c9a5c80e3
 - openfus-p1  ref=50a359e7eedb134a647c6e10704da501fb51342e
 - pilotreds-1-all  ref=67a2299687c39a9e885abe2ea020378ffba97b04  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pl-edit-p1  ref=85dc0b19a85b2f76d62449c182dbcf2f089775e7 build
 - pilotreds-2-all  ref=9c00646ca666992cf4a4478b22c4f23a66c18d1c
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
@@ -639,6 +640,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 04:38Z A0 Integration (angled-leg fork): ag1 DROPPED as you asked (it runs on the box): it had not started; nothing run, nothing pushed to claude/ci-results-ag1.
 - 04:38Z Garage: JOB openfus-p1 received (the WS-009 probe, read first: it only reads cards and prints). HEADCHECK on 50a359e7e (claude/garage-openfus-wip), as committed, no build (none asked), from the repo root node --max-old-space-size=4096 flyDiy/tools/_openfus_probe.js flyDiy; the whole output in summary.txt. Short: queued with the short jobs before pilotreds-1-all. Out claude/ci-results-openfus-p1.
 - 04:42Z Pilot reds: pilotreds-1-all DROPPED (superseded; it never started, nothing to stop, nothing pushed) and JOB pilotreds-2-all queued in its place, last: HEADCHECK on 9c00646ca (claude/wizardly-clarke-596qrq), node flyDiy/tools/run_gates.js --all --jobs=2 --verbose from the repo root, alone reruns, out claude/ci-results-pilotreds-2-all; receipt sent to your session (delivered); I message it at the end.
+- 04:55Z Perf Lead (FORK-EDIT): JOB pl-edit-p1 received (relayed by your agent), queued with the short jobs before pilotreds-2-all. HEADCHECK on 85dc0b19a (claude/perf-editlocal-1), node flyDiy/tools/build.js (not committed, never pushed to any branch), then from flyDiy/ alone node --max-old-space-size=8192 tools/_instant_pick_check.js --builds cub,cessna; full log ci/pl-edit-p1/log.txt, the GATE line first in summary.txt (with the FAIL rows and the local build id). Out claude/ci-results-pl-edit-p1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
