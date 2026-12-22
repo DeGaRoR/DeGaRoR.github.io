@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-22T05:17:14Z (UTC)
+- updated: 2026-12-22T06:01:27Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
 - running: labend-3 (* Pilot (for A0's red map, lab-nearest-end-1); ref 0f09fefae)
-- last progress: 2026-12-22T05:17:14Z labend-3: batch 1 starts
+- last progress: 2026-12-22T06:01:27Z labend-3: batch 1 done
 
 ## Queue (in order)
 - pilot-turnaround-1 (* Pilot (master's TAKEOFF turn-around trace + TAXICLEAR rows, for the turn-around fix)): ref 28eb53644 -> claude/ci-results-pilot-turnaround-1
