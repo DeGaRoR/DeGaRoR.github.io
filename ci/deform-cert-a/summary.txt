@@ -138,9 +138,13 @@ HITBOX FAIL
 RECDIVERGE PASS
 SIMWORKER-PAGE PASS
 SIMWORKER-PLACE PASS
-[line g8] not started
-JOINPARITY PENDING
-DMGCRASHUI PENDING
-DMGUPLOAD PENDING
+[line g8] ended 2026-12-22T10:11:40Z exit 1
+JOINPARITY NO VERDICT - exit code 1, no GATE line
+DMGCRASHUI PASS
+DMGUPLOAD [shard 0/3] PASS 1421.9 s
+DMGUPLOAD [shard 1/3] PASS 867.5 s
+DMGUPLOAD [shard 2/3] PASS 812.7 s
 
-totals: 37 PASS, 14 FAIL, 0 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 3 pending (rows; a sharded gate counts each shard)
+NOTE (W8): HITBOX's failing row compares measured milliseconds ("costs less than the raster it replaces: N ms against M ms"); it ran on a 4-core box shared with reds-eng-bake-5 (2 bake processes), so that row is load-sensitive. The verdict stands as the gate printed it.
+
+totals: 41 PASS, 14 FAIL, 1 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 0 pending (rows; a sharded gate counts each shard)
