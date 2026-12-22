@@ -1,1 +1,150 @@
-run_gates exit 1
+DONE cockpitfix-m1 (MASTER side): PASS 22 / FAIL 2 / NO VERDICT 1 (25 gates); COCKPITCTL on master: GATE COCKPITCTL: FAIL (45) (it must FAIL here)
+
+master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master at job start), built (node tools/build.js; uncommitted, never pushed). tools/_cockpit_ctl_check.js from claude/a0-cockpit-fix (sha in meta.txt), dropped in the worktree only. The command as sent, alone on the box. Verdicts from each gate's own GATE line (a gate with no GATE line is NO VERDICT). Whole logs: gates.log, cockpitctl.txt.
+
+== gate | master
+  PANELGEAR      | PASS
+  INPUT          | PASS
+  GEAR           | PASS
+  BRAKEDRAW      | PASS
+  RETRACT        | PASS
+  CREWSEATS      | PASS
+  CREWLOAD       | PASS
+  CREWSYM        | PASS
+  SEATS          | PASS
+  CABIN          | PASS
+  JOIN           | PASS
+  SAVE           | PASS
+  PARTS          | PASS
+  SKISEL         | PASS
+  WATERTANK      | PASS
+  TOW            | FAIL (shard 0/3 FAIL; 2 shard(s) PASS)
+  FLOATKIT       | PASS
+  TAILWHEEL      | FAIL (1)
+  SAILPLANE      | PASS
+  ENGINELESS     | PASS
+  COMMITHYGIENE  | PASS
+  DERIVED        | FAIL (shard 17/18 FAIL; shard 8/18 no GATE line; 16 shard(s) PASS); NO VERDICT (CUT: ETIMEDOUT); NO VERDICT (OOM or killed: exit code null)
+  CABINFAR       | PASS
+  UISMOKE        | PASS
+  BUILD          | PASS
+
+== every FAIL gate's failing rows, word for word:
+--- TOW: FAIL (shard 0/3 FAIL; 2 shard(s) PASS)
+  FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+  FAIL PERF     the glider's frame 5.225 ms without the line, 8.632 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+--- TAILWHEEL: FAIL (1)
+    FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+--- DERIVED: FAIL (shard 17/18 FAIL; shard 8/18 no GATE line; 16 shard(s) PASS); NO VERDICT (CUT: ETIMEDOUT); NO VERDICT (OOM or killed: exit code null)
+       s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+    FAIL list:106 Spitfire (WIP)
+
+== COCKPITCTL's FAIL lines (word for word):
+    FAIL  every lever the hand should take is a pick, with its own key (engines 2-4, the blue handle); nothing else | edCtl_throttle2 -> null (want thr2), edCtl_throttle3 -> null (want thr3), edCtl_throttle4 -> null (want thr4), edCtl_airbrake -> null (want airbrake), edCtl_throttle2#2 -> null (want thr2), edCtl_wrud -> null (want wrud), edCtl_twlock -> null (want twlock), edCtl_dump -> null (want dump), edCtl_gearEmg -> null (want gearEmg), edCtl_tow -> null (want tow)
+    FAIL  the static controls' grips (data.ctlSpots) become unseen pick pads with their key
+    FAIL  the join carries CAGE_CREW.spots into the payload (no row when there is none: old payloads as they were)
+    FAIL  engine 2's lever: a click takes hold of it
+    FAIL  engine 2's lever dragged back half way: ctl.eng[1].thr 0.5, engine 1 still the main throttle's | [1,1,1,1]
+    FAIL  engine 4's lever dragged to idle: ctl.eng[3].thr 0, engines 2 and 3 as they were | [1,1,1,1]
+    FAIL  the blue handle: a click a fifth out | 0
+    FAIL  the blue handle: five clicks full out, the sixth back in | 0 -> 0
+    FAIL  the blue handle dragged 90 px up: 0.6 out, and ctl.airbrake carries it | 0
+    FAIL  the hand brake lever: a click sets the parking brake
+    FAIL  the hand brake lever: ...and the frame holds the mains (ctl.brake 1) | 0
+    FAIL  a battery build: the fuel selector's key does nothing (no valve) | did true, fuel 3 -> 0
+    FAIL  a battery build: a selector at OFF never stops the motor | [[0,{"running":false}],[1,{"running":false}]]
+    FAIL  the water rudders' knob: AUTO -> UP (ctl.wr 0)
+    FAIL  the water rudders' knob again: DOWN (ctl.wr 1)
+    FAIL  the tailwheel lock's knob: unlocked (ctl.twLock 0) | 1
+    FAIL  the water dump's knob: open (ctl.dump 1) | 0
+    FAIL  the emergency extension's knob: blown down (ctl.gearEmg 1, the handle DOWN) | {"gear":1}
+    FAIL  the tow release's knob: the towRelease step fires
+    FAIL  the emergency extension has its own key (Digit5, no other action on it)
+    FAIL  the tow release is a bindable step
+    FAIL  the page lets go of the tow line on the towRelease step (app.js)
+    FAIL  the linkage carries the knobs' readings (wrDown, twFree, dump, gearEmg) | [null,null,null,null,null,null]
+    FAIL  the solver blows the gear down on ctl.gearEmg (and a reset clears it)
+    FAIL  a pure hull (s1On 0) brakes nothing
+    FAIL  plain floats brake nothing
+    FAIL  the Electric trainer (a battery build): no fuel selector | 1
+    FAIL  the Archaeopteryx-alike (a battery build): no fuel selector | 1
+    FAIL  Boat lab: Aft blade pusher (a pure hull): no parking brake knob (no wheels to brake) | 1
+    FAIL  the C172 on plain floats: no parking brake knob (no wheels to brake) | 1
+    FAIL  the Cub with the hand lever (brkCtl 2): its grip published (CAGE_CREW.spots hbrake), in the cabin | spots []
+    FAIL  the LS4-alike (retracts, a full plate): its gear selector drawn, none in the overflow | edGauge_gear 0, overflow ["tacho","vsi","volts","clock","com","gear"]
+    FAIL  the LS4-alike (the sailplane's drum, the blue handle's brake): no parking brake knob | 1
+    FAIL  the Risen (retracts, a full plate): its gear selector drawn, none in the overflow | edGauge_gear 0, overflow ["gear"]
+    FAIL  the C172 on floats: the water rudders' knob | 0
+    FAIL  the DC-3-alike (a lockable tailwheel): the tailwheel lock's knob | 0
+    FAIL  the LS4-alike (water ballast): the water dump's knob | 0
+    FAIL  the Risen (retracts): the emergency extension's knob | 0
+    FAIL  the C172 with its console, rows absent: the old 21 cm box
+    FAIL  the console fitted to the cabin (conFit 1): its own width (12-45 cm), or none where the seats leave under 15 cm | gap ?, box none
+    FAIL  a width set outright (conW 0.30) draws the box at that width, fitted or not | none
+    FAIL  the flap lever on the console (flapCon 1): its pin on the box's top | flap null, top null
+    FAIL  the Cub switched to a battery: no fuel selector; switched back to fuel: the selector again | battery 1, fuel 1
+    FAIL  the garage's energy row builds the cage again after its commit (the cockpit follows the kind)
+    FAIL  a size row (trimS 1.5) grows the trim wheel by half | 1.000
+  GATE COCKPITCTL: FAIL (45)
+
+== COCKPITCTL, the last 60 lines (the command's tail -60):
+  ok    engine levers untouched: every engine on the main throttle | [1,1,1,1]
+  FAIL  engine 2's lever: a click takes hold of it
+  FAIL  engine 2's lever dragged back half way: ctl.eng[1].thr 0.5, engine 1 still the main throttle's | [1,1,1,1]
+  FAIL  engine 4's lever dragged to idle: ctl.eng[3].thr 0, engines 2 and 3 as they were | [1,1,1,1]
+  FAIL  the blue handle: a click a fifth out | 0
+  FAIL  the blue handle: five clicks full out, the sixth back in | 0 -> 0
+  FAIL  the blue handle dragged 90 px up: 0.6 out, and ctl.airbrake carries it | 0
+  FAIL  the hand brake lever: a click sets the parking brake
+  FAIL  the hand brake lever: ...and the frame holds the mains (ctl.brake 1) | 0
+  ok    the hand brake lever: a second click releases it
+  ok    a fuel build: the selector at OFF stops the engine (the valve, as before)
+  FAIL  a battery build: the fuel selector's key does nothing (no valve) | did true, fuel 3 -> 0
+  FAIL  a battery build: a selector at OFF never stops the motor | [[0,{"running":false}],[1,{"running":false}]]
+E. the options' knobs fire the keys' steps (cockpit.js, input.js, the linkage, the solver)
+  FAIL  the water rudders' knob: AUTO -> UP (ctl.wr 0)
+  FAIL  the water rudders' knob again: DOWN (ctl.wr 1)
+  FAIL  the tailwheel lock's knob: unlocked (ctl.twLock 0) | 1
+  FAIL  the water dump's knob: open (ctl.dump 1) | 0
+  FAIL  the emergency extension's knob: blown down (ctl.gearEmg 1, the handle DOWN) | {"gear":1}
+  FAIL  the tow release's knob: the towRelease step fires
+  ok    a fixed gear: the emergency step writes nothing (no gear key, none given) | ["thr","brake","eng","airbrake","de","da","dr","brakeD","wr","twLock","flap"]
+  FAIL  the emergency extension has its own key (Digit5, no other action on it)
+  FAIL  the tow release is a bindable step
+  FAIL  the page lets go of the tow line on the towRelease step (app.js)
+  FAIL  the linkage carries the knobs' readings (wrDown, twFree, dump, gearEmg) | [null,null,null,null,null,null]
+  FAIL  the solver blows the gear down on ctl.gearEmg (and a reset clears it)
+C. the brakes' counterpart (brakeModel)
+  ok    the headless layers load (the crew and the panel included)
+  FAIL  a pure hull (s1On 0) brakes nothing
+  FAIL  plain floats brake nothing
+  ok    a wheeled hull, amphibious floats, a landplane (and one with no rows) and a car keep their brakes
+  ok    brakes off on the mains stay off
+D. the cards as built
+  ok    the Cub (fuel): its fuel selector | 1
+  ok    the Cub (disc brakes): its parking brake knob | 1
+  FAIL  the Electric trainer (a battery build): no fuel selector | 1
+  FAIL  the Archaeopteryx-alike (a battery build): no fuel selector | 1
+  FAIL  Boat lab: Aft blade pusher (a pure hull): no parking brake knob (no wheels to brake) | 1
+  FAIL  the C172 on plain floats: no parking brake knob (no wheels to brake) | 1
+  ok    the PC-6 on amphibious Wiplines: its parking brake knob (wheels in the floats) | 1
+  FAIL  the Cub with the hand lever (brkCtl 2): its grip published (CAGE_CREW.spots hbrake), in the cabin | spots []
+  ok    the DC-3-alike: its second engine lever (the pick regex takes it) | 1
+  FAIL  the LS4-alike (retracts, a full plate): its gear selector drawn, none in the overflow | edGauge_gear 0, overflow ["tacho","vsi","volts","clock","com","gear"]
+  FAIL  the LS4-alike (the sailplane's drum, the blue handle's brake): no parking brake knob | 1
+  FAIL  the Risen (retracts, a full plate): its gear selector drawn, none in the overflow | edGauge_gear 0, overflow ["gear"]
+  ok    the Cub (none of the options): no option knob | []
+  FAIL  the C172 on floats: the water rudders' knob | 0
+  FAIL  the DC-3-alike (a lockable tailwheel): the tailwheel lock's knob | 0
+  FAIL  the LS4-alike (water ballast): the water dump's knob | 0
+  FAIL  the Risen (retracts): the emergency extension's knob | 0
+  FAIL  the C172 with its console, rows absent: the old 21 cm box
+  FAIL  the console fitted to the cabin (conFit 1): its own width (12-45 cm), or none where the seats leave under 15 cm | gap ?, box none
+  FAIL  a width set outright (conW 0.30) draws the box at that width, fitted or not | none
+  (no fitted box between these seats: the flap lever on the console is checked on conW 0.30)
+  FAIL  the flap lever on the console (flapCon 1): its pin on the box's top | flap null, top null
+  FAIL  the Cub switched to a battery: no fuel selector; switched back to fuel: the selector again | battery 1, fuel 1
+  FAIL  the garage's energy row builds the cage again after its commit (the cockpit follows the kind)
+  FAIL  a size row (trimS 1.5) grows the trim wheel by half | 1.000
+  (cards built in 87 s)
+GATE COCKPITCTL: FAIL (45)

@@ -1,1 +1,2 @@
 run_gates exit 1
+cockpitctl exit 1
