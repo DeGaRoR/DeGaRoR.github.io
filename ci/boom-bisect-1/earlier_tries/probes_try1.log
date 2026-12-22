@@ -1,0 +1,128 @@
+=== d41d2c206a9bd009b061b72ee31efa1d926eb420 exit 1
+/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js was built from other sources (body-sha256 2e6ce9ad2a026714, its src/core now 34a834e2e5576b33) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js:44441:47
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js:44442:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.23.5
+=== 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 exit 0
+BOOM 4.14 1.77 2.35 37.6 BAD tools/fixtures/test_copies/mosquito_3.json nodes 119 shellKt 113257
+=== e0107ca2af245a5a892a0a47ee82e28f0f6a2b95 exit 1
+/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js was built from other sources (body-sha256 66dca1a4368472f6, its src/core now b6255f44587ec35b) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js:40249:47
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js:40250:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.23.5
+=== 4ac550cfad989200ec6feb2d2e58c5fafe358c40 exit 1
+/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js was built from other sources (body-sha256 66dca1a4368472f6, its src/core now 3a5d3a049a7af21a) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js:40249:47
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js:40250:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.23.5
+=== 3486ac518b1da12ae2229cc61165a35a37a8f176 exit 1
+/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js was built from other sources (body-sha256 66dca1a4368472f6, its src/core now 7ddb351df2525b09) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js:40249:47
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js:40250:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.23.5
+=== 24f8966fd79f7a3a1023efcb4c6332ef1993a833 exit 1
+/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js was built from other sources (body-sha256 66dca1a4368472f6, its src/core now 1cb6b03f78a9c911) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js:40249:47
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js:40250:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.23.5
+=== b5034d519915091090f333c82d7ab8c6c4420a0e exit 1
+/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js was built from other sources (body-sha256 e36a50a81f6ffbd9, its src/core now 44e9007a6a7ec9cd) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js:40306:47
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js:40307:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.23.5
+=== fa4e2409873dd694a8d8528eb3b97de56cdc3dcf exit 1
+/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js was built from other sources (body-sha256 2e6ce9ad2a026714, its src/core now c9b35e00c54de91b) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js:44441:47
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/boom/bb/flyDiy/tools/flight_core.js:44442:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.23.5

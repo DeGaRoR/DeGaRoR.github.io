@@ -1,0 +1,114 @@
+fatal: '/tmp/claude-0/s/667929134728/scratchpad/boom/bb' already exists
+=== 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 exit 0
+BOOM 4.14 1.77 2.35 37.6 BAD tools/fixtures/test_copies/mosquito_3.json nodes 119 shellKt 113257
+=== e0107ca2af245a5a892a0a47ee82e28f0f6a2b95 exit 2
+BOOM NOFILE
+=== 4ac550cfad989200ec6feb2d2e58c5fafe358c40 exit 2
+BOOM NOFILE
+=== 3486ac518b1da12ae2229cc61165a35a37a8f176 exit 2
+BOOM NOFILE
+=== 24f8966fd79f7a3a1023efcb4c6332ef1993a833 exit 2
+BOOM NOFILE
+fatal: Could not write new index file.
+=== d41d2c206a9bd009b061b72ee31efa1d926eb420 exit 0
+BOOM 18.91 0.00 - 18.9 BAD tools/fixtures/repro/mosquito_3.json nodes 115 shellKt -
+=== 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 exit 0
+BOOM 4.14 1.77 2.35 37.6 BAD tools/fixtures/test_copies/mosquito_3.json nodes 119 shellKt 113257
+--- d41d2c206a9bd009b061b72ee31efa1d926eb420 build exit 0 (2 s)
+tools/flight_core.js (2781.3 KB), index.html (12371.2 KB), dev.html (112.0 KB) — syntax OK, build d8aac6d7fe3c (339 named inputs), 2286 ms
+=== d41d2c206a9bd009b061b72ee31efa1d926eb420 exit 0
+BOOM 2.82 1.77 1.60 18.9 GOOD tools/fixtures/repro/mosquito_3.json nodes 115 shellKt 113257
+=== 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 exit 0
+BOOM 4.14 1.77 2.35 37.6 BAD tools/fixtures/test_copies/mosquito_3.json nodes 119 shellKt 113257
+--- 7abc31170be3d9480aea1034b09dbf5e24e76df5 build exit 0 (3 s)
+tools/flight_core.js (3313.2 KB), index.html (13187.6 KB), dev.html (114.8 KB), career_core.2af2acd7.js (343.1 KB), route_draw.df5cd4af.js (31.3 KB) — syntax OK, build 53305f431077 (369 named inputs), 2733 ms
+=== 7abc31170be3d9480aea1034b09dbf5e24e76df5 exit 0
+BOOM 2.83 1.77 1.60 18.9 GOOD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+--- e0107ca2af245a5a892a0a47ee82e28f0f6a2b95 build exit 0 (2 s)
+tools/flight_core.js (2522.4 KB), index.html (12004.0 KB), dev.html (111.1 KB) — syntax OK, build b9108d35a2b7 (328 named inputs), 1754 ms
+=== e0107ca2af245a5a892a0a47ee82e28f0f6a2b95 exit 2
+BOOM NOFILE
+--- 8ecd1b68a3ed8c5db3dca522530ae4508ce892f8 build exit 0 (3 s)
+tools/flight_core.js (4819.3 KB), index.html (18440.5 KB), dev.html (123.3 KB), career_core.95354005.js (655.8 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 201f615c1aaa (443 named inputs), 2774 ms
+=== 8ecd1b68a3ed8c5db3dca522530ae4508ce892f8 exit 0
+BOOM 4.19 1.77 2.37 37.9 BAD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+--- b41323044fa13fad4a233febcd3bac055a7b3152 build exit 0 (3 s)
+tools/flight_core.js (4819.3 KB), index.html (18438.9 KB), dev.html (123.3 KB), career_core.95354005.js (655.8 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 5c7afa403b81 (443 named inputs), 2968 ms
+=== b41323044fa13fad4a233febcd3bac055a7b3152 exit 0
+BOOM 4.19 1.77 2.37 37.9 BAD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+=== c09b63f546f643e372e28cc5c9ef84a60f9b1b3b exit 0
+BOOM 2.83 1.77 1.60 18.9 GOOD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+--- d627a1977f59be9e5602fc36f79442fe33991c7a build exit 0 (3 s)
+tools/flight_core.js (4356.0 KB), index.html (16957.4 KB), dev.html (122.0 KB), career_core.8f21ab03.js (614.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build b75488b69897 (423 named inputs), 3409 ms
+=== d627a1977f59be9e5602fc36f79442fe33991c7a exit 0
+BOOM 4.20 1.77 2.38 38.0 BAD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+=== 7daba875d1a98b2232d9ba292cf856f1faa3427b exit 0
+BOOM 4.20 1.77 2.38 38.0 BAD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+=== 8415e5e55ff33e61411df4da84fa94c282b476b2 exit 0
+BOOM 2.83 1.77 1.60 18.9 GOOD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+--- 214a2136f2b206d004dff933d4b2d0225918404a build exit 0 (3 s)
+tools/flight_core.js (4264.9 KB), index.html (16401.1 KB), dev.html (121.4 KB), career_core.db0f1150.js (613.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 636ddcafd547 (416 named inputs), 2750 ms
+=== 214a2136f2b206d004dff933d4b2d0225918404a exit 0
+BOOM 4.20 1.77 2.38 38.0 BAD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+--- e3c1ee337201d57cd46132dd8676e8d25582deee build exit 0 (3 s)
+tools/flight_core.js (4264.6 KB), index.html (16387.5 KB), dev.html (121.4 KB), career_core.d0cf5145.js (613.3 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 038d05b21081 (416 named inputs), 2843 ms
+=== e3c1ee337201d57cd46132dd8676e8d25582deee exit 0
+BOOM 4.20 1.77 2.38 38.0 BAD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+--- 7d6ad8b11912390617416739a2533b3f7d28679d build exit 0 (4 s)
+tools/flight_core.js (4264.5 KB), index.html (16387.1 KB), dev.html (121.4 KB), career_core.c0a0a586.js (613.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 295a6c515006 (416 named inputs), 3183 ms
+=== 7d6ad8b11912390617416739a2533b3f7d28679d exit 0
+BOOM 4.20 1.77 2.38 38.0 BAD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+=== 77e07d8b3a3945ffe1b465ba0fdfad1b72b65ff5 exit 0
+BOOM 2.83 1.77 1.60 18.9 GOOD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+=== 88207c40481cbdf251fe05e537c0117f42a4a767 exit 0
+BOOM 2.83 1.77 1.60 18.9 GOOD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+--- 5ca4ef820df141a08c7c5bb3ffad31c3e8b818b2 build exit 0 (3 s)
+tools/flight_core.js (4160.1 KB), index.html (15821.3 KB), dev.html (120.9 KB), career_core.de5cf749.js (613.0 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build fc3fed5c9123 (415 named inputs), 3546 ms
+=== 5ca4ef820df141a08c7c5bb3ffad31c3e8b818b2 exit 0
+BOOM 2.83 1.77 1.60 18.9 GOOD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+=== e5a2fe4cb2453336ad02ce0b0aac9963a25bd8e8 exit 0
+BOOM 4.20 1.77 2.38 38.0 BAD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+=== 1bcd01d3eaaffad0e2fa5eaf6bd163abd4d238a9 exit 0
+BOOM 2.83 1.77 1.60 18.9 GOOD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+--- ab2b9e2fb9f4888d2819a619bbc298bcfc83b57e build exit 0 (4 s)
+tools/flight_core.js (4259.5 KB), index.html (16345.3 KB), dev.html (121.4 KB), career_core.c0a0a586.js (613.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build bee6d70aaa5b (416 named inputs), 3548 ms
+=== ab2b9e2fb9f4888d2819a619bbc298bcfc83b57e exit 0
+BOOM 4.20 1.77 2.38 38.0 BAD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+=== e0457618d44af880d7985c9e71f33005324dc0b8 exit 0
+BOOM 2.83 1.77 1.60 18.9 GOOD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+=== 60892db560ecef341e73d22c77d14d3f3e1f932a exit 0
+BOOM 4.20 1.77 2.38 38.0 BAD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+=== c2ac56b393734b51164d9ab2b14042c6e5053459 exit 0
+BOOM 2.83 1.77 1.60 18.9 GOOD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+=== 71cba03497f70204d518224eab1fdb88045a0196 exit 0
+BOOM 2.83 1.77 1.60 18.9 GOOD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+=== f7e7380bbf575cff576b67054d51f5bf6e26d5e4 exit 0
+BOOM 2.83 1.77 1.60 18.9 GOOD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+=== 2b15d007c46df6dce35fee3f1c9bef1156d50e37 exit 0
+BOOM 4.20 1.77 2.38 38.0 BAD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+=== 3e402a3919dcc9650d62455636264f75ae0b62b2 exit 0
+BOOM 2.83 1.77 1.60 18.9 GOOD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+=== d8e59d31cb30c401cc03069d1e1e032aff9cc8df exit 0
+BOOM 2.83 1.77 1.60 18.9 GOOD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+--- 9cb677d6ca5f660242b8c1296d5c3888ad2245fc build exit 0 (3 s)
+tools/flight_core.js (4202.9 KB), index.html (16108.4 KB), dev.html (120.9 KB), career_core.6392cbb8.js (583.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build ad4709bca659 (414 named inputs), 3202 ms
+=== 9cb677d6ca5f660242b8c1296d5c3888ad2245fc exit 0
+BOOM 4.20 1.77 2.38 38.0 BAD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+=== 2553795dd2b516432fa65875a3086fdd04aa5607 exit 0
+BOOM 4.20 1.77 2.38 38.0 BAD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+--- 4ab3c819d20703759cbcb1bdf180a96145f9343a build exit 0 (4 s)
+tools/flight_core.js (4202.5 KB), index.html (16106.7 KB), dev.html (120.9 KB), career_core.6392cbb8.js (583.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build df73eb3ecee1 (414 named inputs), 3582 ms
+=== 4ab3c819d20703759cbcb1bdf180a96145f9343a exit 0
+BOOM 4.20 1.77 2.38 38.0 BAD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+=== d8e59d31cb30c401cc03069d1e1e032aff9cc8df exit 0
+BOOM 2.83 1.77 1.60 18.9 GOOD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+--- 4ab3c819d20703759cbcb1bdf180a96145f9343a build exit 0 (3 s)
+tools/flight_core.js (4202.5 KB), index.html (16106.7 KB), dev.html (120.9 KB), career_core.6392cbb8.js (583.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build df73eb3ecee1 (414 named inputs), 3220 ms
+=== 4ab3c819d20703759cbcb1bdf180a96145f9343a exit 0
+BOOM 4.20 1.77 2.38 38.0 BAD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+=== d8e59d31cb30c401cc03069d1e1e032aff9cc8df exit 0
+BOOM 2.83 1.77 1.60 18.9 GOOD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257
+--- 4ab3c819d20703759cbcb1bdf180a96145f9343a build exit 0 (3 s)
+tools/flight_core.js (4202.5 KB), index.html (16106.7 KB), dev.html (120.9 KB), career_core.6392cbb8.js (583.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build df73eb3ecee1 (414 named inputs), 3073 ms
+=== 4ab3c819d20703759cbcb1bdf180a96145f9343a exit 0
+BOOM 4.20 1.77 2.38 38.0 BAD tools/fixtures/repro/mosquito_3.json nodes 119 shellKt 113257

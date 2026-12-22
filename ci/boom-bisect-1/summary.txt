@@ -1,0 +1,25 @@
+DONE culprit=4ab3c819d20703759cbcb1bdf180a96145f9343a HULL-B50: composite recalibration (carbon members x0.45 with k/c, glass x0.75) - the Super Petrel LS flies loaded; full centre section
+
+boom-bisect-1 (from * Planes): the DESIGNCHECK row "200 N sideways at the post ... against the drawn carbon shell's 1.8 mm (within 2x)", probed with probes/boom_probe.js (d146f9898; copy here as boom_probe_d146f9898.js). GOOD = post/ref < 2, the gate's own rule.
+Probe line: BOOM <post mm> <ref mm> <ratio> <lattice mm> GOOD|BAD <file> nodes N shellKt K
+
+THE CULPRIT (2026-11-05, on the hull/seaplanes branch; reached master's first-parent line with 7d6ad8b11 "train L35c: merge origin/claude/ready/seaplanes", 2026-11-08):
+  parent   d8e59d31c HULL-B49 (built)   BOOM 2.83 1.77 1.60 18.9 GOOD  (committed core, fresh)
+  culprit  4ab3c819d HULL-B50 ...       BOOM 4.20 1.77 2.38 38.0 BAD   (committed core stale -> built in the throwaway worktree)
+  next     2553795dd HULL-B50 (built)   BOOM 4.20 1.77 2.38 38.0 BAD   (the same change with its own committed core, fresh)
+  determinism: parent and culprit probed twice more each: GOOD 2.83 / BAD 4.20 both times, to the printed digit.
+  What it changed (culprit.txt has the whole diff; the only core file is src/core/60_gen_spec.js): the carbon row of GEN_MATERIALS, lin 0.38/0.44/0.85 -> 0.17/0.20/0.38 (x0.45), k fus 1.21e6 -> 0.666e6, wing 3.60e6 -> 1.98e6, gear 1.55e5 -> 0.853e5 (x0.55), c x0.50; the glass row's lin x0.75. In the probe, shellKt (the reference, 113257) does not move; the post deflection goes 2.83 -> 4.20 mm and the lattice-only figure 18.9 -> 38.0 mm.
+  From there to master the figure stays BAD at 4.19-4.20 (8dec759d6: 4.14) on every probed commit.
+
+THE SEARCH (steps.txt has every probe: verdict | sha | date | subject | probe line | which core):
+  ends: d41d2c206 GOOD 2.82 (core rebuilt) / 8dec759d6 BAD 4.14 (committed core, fresh)
+  outer first-parent search: last GOOD 5ca4ef820 (train L35c: merge .../gen-envelope), first BAD 7d6ad8b11 (train L35c: merge .../seaplanes)
+  inside 7d6ad8b11: ^2 e5a2fe4cb BAD; its first-parent history (38 commits, merge-base 1bcd01d3e GOOD): first BAD ab2b9e2fb (seaplanes: merge origin/claude/hull-types onto master e0457618d)
+  inside ab2b9e2fb: ^1 e0457618d GOOD, ^2 60892db56 BAD; its first-parent history (138 commits, merge-base c2ac56b39 GOOD): first BAD 4ab3c819d, the culprit (no merge: a single commit)
+  Monotone on every probe: no GOOD after a BAD along any searched line.
+
+WORKER-5'S DECISIONS (where the job as sent could not be followed literally):
+  1. d41d2c206 is a branch commit, not on master's first-parent line: `git log --first-parent d41d2c206..8dec759d6` starts with 22 commits that do not contain it (they have no mosquito_3.json: BOOM NOFILE). The search ran from the first first-parent commit that contains it, 7abc31170 (index 22 of 1363; GOOD 2.83).
+  2. STALE COMMITTED CORES: on many commits the committed tools/flight_core.js was built from other sources than that commit's src/core. The probe then throws "STALE CORE" (first try, earlier_tries/steps_try1_nostaleok.txt), and with FLYDIY_STALE_OK=1 it measures an old core: d41d2c206's own committed core predates G2640 itself (no shell: "BOOM 18.91 0.00 - 18.9 BAD", earlier_tries/steps_try3_committedcore.txt). So each commit was probed on a core built from its own src/core: the committed core when fresh (by tools/_core_fresh.js), else node flyDiy/tools/build.js in the throwaway worktree first (2-3 s; never committed; the worktree removed after). The job said "build nothing"; a stale core does not measure the commit's own source. The last column of steps.txt says which, for every probe.
+  3. The job ran here on WORKER-5's machine as a light lane (one probe process, nice 19), beside pl-aero-g1: its helper session could not start (session limit) and was archived.
+  Note: the first probe of each binary search went to the line's oldest commit (a slip in bisect.sh: `local mid=... m=$mid` reads m before mid is set); its verdict still bounds the search correctly (e0107ca2a, index 0 of the outer line, was NO VERDICT: BOOM NOFILE, before d41d2c206 joined). No verdict was taken from it.

@@ -1,0 +1,9 @@
+# boom-bisect-1 steps (probe run with FLYDIY_STALE_OK=1 = the committed core; last column: is that committed core built from its own src/core): verdict | sha | commit date | subject | probe line | core   (start 2026-12-22T15:17:40Z)
+## ends
+d41d2c206a9bd009b061b72ee31efa1d926eb420 HEAD-MISMATCH aeb406933ffba8996a0b00eb34b30559e48bf707
+BAD | 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 | 2026-12-22T07:07:29+01:00 | Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off swing, * Pilot; tools only) | BOOM 4.14 1.77 2.35 37.6 BAD tools/fixtures/test_copies/mosquito_3.json nodes 119 shellKt 113257 | core-fresh
+## d41d2c206 is not GOOD: walking first-parent successors
+NV | e0107ca2af245a5a892a0a47ee82e28f0f6a2b95 | 2026-10-10T20:07:05+02:00 | pilot-44: merge pilot-42 (6131d34d6) | BOOM NOFILE | core-STALE
+NV | 4ac550cfad989200ec6feb2d2e58c5fafe358c40 | 2026-10-10T20:07:37+02:00 | pilot-44: merge altiport-arrival-g2520 (041cac6d7) | BOOM NOFILE | core-STALE
+NV | 3486ac518b1da12ae2229cc61165a35a37a8f176 | 2026-10-10T20:08:09+02:00 | pilot-44: merge cessna-vref-g2500 (118dad697) | BOOM NOFILE | core-STALE
+NV | 24f8966fd79f7a3a1023efcb4c6332ef1993a833 | 2026-10-10T20:08:53+02:00 | pilot-44: ALTIPORT-TAXI G2490's own change (17870d9c over its base 9546d2ee, the torque integration) - _tour_l | BOOM NOFILE | core-STALE

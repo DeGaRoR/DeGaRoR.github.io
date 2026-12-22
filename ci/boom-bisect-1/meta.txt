@@ -1,0 +1,7 @@
+job boom-bisect-1 (from * Planes)
+probe: probes/boom_probe.js at d146f9898c75fc92149b06582852f1bb74e9ee3d (branch claude/planes-boom-probe)
+ends: d41d2c206a9bd009b061b72ee31efa1d926eb420 .. 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start 2026-12-22T15:12:51Z (first try); final run 2026-12-22T15:26:53Z .. 2026-12-22T17:04:52Z
+nproc 4; node v22.23.5; probes at nice 19 beside pl-aero-g1
+each probe: git worktree add --detach <wt> <sha>; HEAD checked; core freshness by tools/_core_fresh.js; if stale: (cd <wt> && node flyDiy/tools/build.js), never committed; node boom_probe.js <wt>/flyDiy (timeout 900); worktree removed
+script: bisect.sh (here)

@@ -1,0 +1,5 @@
+# boom-bisect-1 steps (probe run with FLYDIY_STALE_OK=1 = the committed core; last column: is that committed core built from its own src/core): verdict | sha | commit date | subject | probe line | core   (start 2026-12-22T15:21:27Z)
+## ends
+BAD | d41d2c206a9bd009b061b72ee31efa1d926eb420 | 2026-10-11T08:26:03+02:00 | G2640: a stressed-skin boom is a shell - covered lofted booms of carbon / alloy / plywood fly on the tube elem | BOOM 18.91 0.00 - 18.9 BAD tools/fixtures/repro/mosquito_3.json nodes 115 shellKt - | core-STALE
+BAD | 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 | 2026-12-22T07:07:29+01:00 | Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off swing, * Pilot; tools only) | BOOM 4.14 1.77 2.35 37.6 BAD tools/fixtures/test_copies/mosquito_3.json nodes 119 shellKt 113257 | core-fresh
+## d41d2c206 BAD; it is on master's first-parent line from index 22 (7abc31170be3d9480aea1034b09dbf5e24e76df5); the search starts there
