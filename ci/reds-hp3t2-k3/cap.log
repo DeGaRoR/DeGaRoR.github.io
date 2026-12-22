@@ -1,1 +1,2 @@
 pod --bless exit 0
+pod --bless-bytes exit 0
