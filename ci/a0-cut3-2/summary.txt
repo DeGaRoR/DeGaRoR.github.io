@@ -1,5 +1,5 @@
-RUNNING a0-cut3-2: L07 of L26 started 2026-12-22T18:40:35Z
-counts: PASS 53 / FAIL 1 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 59 of 123
+RUNNING a0-cut3-2: L08 of L26 started 2026-12-22T18:42:25Z
+counts: PASS 65 / FAIL 1 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 47 of 123
 
 == one row per gate (verdict from its own GATE line):
   PACKINPUTS       | PASS   [L04.log]
@@ -58,20 +58,20 @@ counts: PASS 53 / FAIL 1 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   WINGROWS         | PASS   [L07.log]
   HUB              | PASS   [L07.log]
   CREWSEATS        | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _crewseats_check.js:176/178 Date.now windows (ms >= 380 && < 1500; >= 2950 && < 4500)
-  SUBSTEP          | (not run yet, line 8)
-  TANKBAYS         | (not run yet, line 8)
+  SUBSTEP          | PASS   [L08.log]
+  TANKBAYS         | PASS   [L08.log]
   DMGLOOK          | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _dmg_look_check.js:178 c.planMs < PLAN_MS (2 ms, hrtime)
-  SAILPLANE        | (not run yet, line 8)
-  CONTRACTS        | (not run yet, line 8)
-  PHONEBENCH       | (not run yet, line 8)
-  TOWNKIT          | (not run yet, line 8)
-  LIVERYFRAME      | (not run yet, line 8)
-  WATERRAMP        | (not run yet, line 8)
-  COVER            | (not run yet, line 8)
-  GREENGRASS       | (not run yet, line 8)
+  SAILPLANE        | PASS   [L08.log]
+  CONTRACTS        | PASS   [L08.log]
+  PHONEBENCH       | PASS   [L08.log]
+  TOWNKIT          | PASS   [L08.log]
+  LIVERYFRAME      | PASS   [L08.log]
+  WATERRAMP        | PASS   [L08.log]
+  COVER            | PASS   [L08.log]
+  GREENGRASS       | PASS   [L08.log]
   DMGSCUFF         | SKIPPED-TIMING (node-only worker refuses wall-clock limits): a verdict row on measured time (classified with openfus1-gates-b)
-  CABINLAMP        | (not run yet, line 8)
-  LIVERYSET        | (not run yet, line 8)
+  CABINLAMP        | PASS   [L08.log]
+  LIVERYSET        | PASS   [L08.log]
   ONEWAYLAND       | (not run yet, line 9)
   DMGFABRIC        | (not run yet, line 9)
   SIMWORKER        | (not run yet, line 9)
