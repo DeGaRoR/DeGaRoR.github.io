@@ -1,0 +1,16 @@
+[run_gates] 0/14 jobs done · running SEAPLANE 30 s, HANDLE 30 s
+[run_gates] 0/14 jobs done · running SEAPLANE 60 s, HANDLE 60 s
+[run_gates] 0/14 jobs done · running SEAPLANE 90 s, HANDLE 90 s
+[run_gates] 2/14 jobs done · running PILLAR 27 s, UISMOKE 23 s
+[run_gates] 2/14 jobs done · running PILLAR 57 s, UISMOKE 53 s
+[run_gates] 2/14 jobs done · running PILLAR 87 s, UISMOKE 83 s
+[run_gates] 4/14 jobs done · running INPUT 20 s, UISMOKE-PHONEFLY 5 s
+=== INPUT ===
+G2480 side: the +z main sits 0.82 m to the LEFT; 5 s at thr 0.70 (propeller moments off), the nose toward the left: no brake -0.000, [ (brakeD 0.50) 0.584, ] (brakeD -0.50) -0.584
+  pilot/ctl: bank held 33°, pitch +6.8° → re-engaged: peak |pitch| 11°, peak bank 31°, bank at 20-25 s 0.0°, alt loss 0 m, ENROUTE OK
+  pilot/keys: bank held 38° (ArrowRight → right), pitch +7.3° → re-engaged: peak |pitch| 11°, peak bank 31°, bank at 20-25 s 4.2°, alt loss 12 m, ENROUTE OK
+  club/ctl: bank held 33°, pitch +7.9° → re-engaged: peak |pitch| 11°, peak bank 32°, bank at 20-25 s 0.1°, alt loss 0 m, ENROUTE OK
+  club/keys: bank held 39° (ArrowRight → right), pitch +8.5° → re-engaged: peak |pitch| 11°, peak bank 32°, bank at 20-25 s 0.0°, alt loss 8 m, ENROUTE OK
+215/215 checks
+GATE INPUT: PASS
+[run_gates] 5/14 jobs done · running UISMOKE-PHONEFLY 35 s, PHYSPAGES 12 s
