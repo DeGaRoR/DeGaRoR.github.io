@@ -1,0 +1,8 @@
+HEAD 35a33832b1c080b75993656678dfb26ae299a532
+start 2026-12-22T22:13:30Z
+build: build exit 0, never committed; build 9923c3eef9e2
+end 2026-12-22T22:19:35Z
+HEAD check: match
+ref 35a33832b (origin/claude/gliders-wip); node tools/build.js in the throwaway worktree, as the job asks (never committed; output in build.log rather than /dev/null)
+cmd (from flyDiy/, nice 5): mkdir -p ci/gliders-dolly1 && for p in archae ls4; do timeout 600 node tools/glider_geardip.js $p > ci/gliders-dolly1/geardip_$p.log 2>&1; echo "geardip $p rc=$?"; done; timeout 600 node tools/glider_rest.js archae w23 > ci/gliders-dolly1/rest_archae_w23.log 2>&1; echo "rest rc=$?"  (rc lines: rc.txt)
+nproc 4; node v22.23.5

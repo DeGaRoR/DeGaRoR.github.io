@@ -1,0 +1,6 @@
+DONE  gliders-dolly1 (35a33832b1c080b75993656678dfb26ae299a532, built 9923c3eef9e2 in the worktree)
+geardip archae rc=0
+geardip ls4 rc=0
+rest rc=0
+
+Read from the logs (WORKER-5): geardip archae now lists 'gear/edLaunchWheel bottom +0.000 box x -0.11..0.11 y -0.65..-0.50 z 2.79..2.94 (6222 verts)', level with gear/edLegT; the FLOWN rows are as in gliders-checks1. geardip ls4 as in gliders-checks1. rest archae w23: 'LAUNCH WHEEL fitted'; V 4.01 m/s at 5 s, 8.95 m/s and 56.1 m at 12 s (the same as gliders-rest-wip2).
