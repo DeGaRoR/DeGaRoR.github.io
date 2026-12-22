@@ -1,0 +1,12 @@
+job: redsmap-1
+branch side SHA: 14fa888eb2b68f5c5a7100bead682f61a8520b12 (verified with git rev-parse HEAD)
+base side SHA:   9e1e85e75e8f72c11dd86366d66e185f70fd410f (verified with git rev-parse HEAD)
+git merge-base --is-ancestor 9e1e85e75 14fa888eb: HOLDS (exit 0)
+CPUs (nproc): 4
+machine: cloud container, no GPU
+UTC start/end times per step: see times.txt
+commands (each side, from flyDiy/ in a detached worktree):
+  node tools/build.js            (not committed)
+  node tools/run_gates.js --no-build --jobs=1 --only=CONTACT,TERRAINMATCH,PAVEMENT,PATCHWORKER,PATCHBOUNDS,PREMRASTER,PREMCOOK,STRIPINC
+order: branch side fully, then base side
+logs: br.build.log, br.gates.log, base.build.log, base.gates.log

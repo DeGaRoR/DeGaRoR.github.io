@@ -1,0 +1,12 @@
+=== PATCHBOUNDS ===
+PASS warm grid vertex reads 27 vs 67500 full walk
+PASS background cap; unchanged forced, explicit-nMax and cheap-quadrant limits
+GATE PATCHBOUNDS: PASS
+=== STRIPINC ===
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 9782 ms; the full repaint 37195 ms; 27 of 27 strips the same
+GATE STRIPINC: PASS
+=== PATCHWORKER ===
+  road                 45     2965201     2159100   0522f3bf38e471f0   0522f3bf38e471f0
+  the world step by family, the page's thread, node ms (inline -> worker): patch 23809 -> 9004, strips 34889 -> 44041, roads 24520 -> 7600, paved 5262 -> 33, other 18060 -> 21999
+GATE PATCHWORKER: PASS
