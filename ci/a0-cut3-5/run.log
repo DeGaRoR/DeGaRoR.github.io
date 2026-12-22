@@ -132,3 +132,23 @@ Error: Cannot find module '/tmp/claude-0/s/139492515331/scratchpad/wt-cut3/flyDi
 Node.js v22.24.0
 exit 1
 ### L7 2026-12-22T16:47:18Z END rc=0
+### L8 2026-12-22T16:47:20Z START: node --max-old-space-size=8192 tools/_linkframe_check.js --part=main; echo "exit $?"
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module '/tmp/claude-0/s/139492515331/scratchpad/wt-cut3/flyDiy/tools/_linkframe_check.js'
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.24.0
+exit 1
+### L8 2026-12-22T16:47:20Z END rc=0
