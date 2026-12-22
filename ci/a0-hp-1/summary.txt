@@ -27,6 +27,7 @@ LINE 11/27 start 03:03:49, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 11 exit 1, 810 s | 8 GATE lines, 2 FAIL
 LINE 12/27 start 03:17:22, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEBUGS-PAGE
 LINE 12 exit 0, 332 s | 1 GATE lines, 0 FAIL
+LINE 13/27 start 03:22:57, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CESSNAVREF,LOAD,CONTACT,ENGUNITS
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 04: GATE BOOT: PASS
@@ -150,10 +151,10 @@ LINE 12 exit 0, 332 s | 1 GATE lines, 0 FAIL
         FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 29 of 120 frames (wants half or more); why {"moved":15,"unposed":0,"event":0,"recs":0,"bind":0,"tear":76,"wall":0,"flip":0}
   DMGOCCUPANT      PASS       line 11: GATE DMGOCCUPANT: PASS
   GARAGEBUGS-PAGE  PASS       line 12: GATE GARAGEBUGS-PAGE: PASS
-  CESSNAVREF       NOT RUN YET (line 13)
-  LOAD             NOT RUN YET (line 13)
-  CONTACT          NOT RUN YET (line 13)
-  ENGUNITS         NOT RUN YET (line 13)
+  CESSNAVREF       RUNNING    (line 13)
+  LOAD             RUNNING    (line 13)
+  CONTACT          RUNNING    (line 13)
+  ENGUNITS         RUNNING    (line 13)
   MONOWHEEL        NOT RUN YET (line 14)
   MISSIONFEAS      NOT RUN YET (line 14)
   DMGWIND          NOT RUN YET (line 14)
