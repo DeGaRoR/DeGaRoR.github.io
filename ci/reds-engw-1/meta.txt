@@ -1,0 +1,3 @@
+SHA d2720dfba0c764d1eab5178f86362d672303b97b, HEAD checked, no build
+cmd (worktree root): mkdir -p ci/reds-engw-1 && cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ENGCONFIG,BUILT,COMMITHYGIENE > ../ci/reds-engw-1/gates.log 2>&1; echo "exit $?" >> ../ci/reds-engw-1/gates.log
+UTC 2026-12-22T16:14:46Z - 16:25:22Z; nproc 4, node v22.24.0; the box also ran 2 other batteries (planes-ws518-a1/b1)

@@ -1,0 +1,13 @@
+DONE reds-engw-1: 2 PASS / 1 FAIL / 0 NO VERDICT (exit 1)
+SHA d2720dfba0c764d1eab5178f86362d672303b97b (master 8dec759d6 + the three rebaked cards), HEAD checked, no build
+
+COMMITHYGIENE PASS   GATE COMMITHYGIENE: PASS
+ENGCONFIG     FAIL   GATE ENGCONFIG: FAIL
+BUILT         PASS   GATE BUILT: PASS
+
+ENGCONFIG FAIL rows, word for word (the 3 quad rows expected to stay red here):
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+
+No other FAIL row: the card rows (pushpull, trimotor, four) pass.
