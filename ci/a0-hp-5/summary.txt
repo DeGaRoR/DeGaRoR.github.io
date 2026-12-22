@@ -1,0 +1,18 @@
+job a0-hp-5 @ a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-hp-5 PARTIAL (pushed after every line). Lists claude/a0-hp-jobs 0978653a1 (README.txt + a0-hp-5.txt, copied to out/). ref a295de805 = a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, built: no build, nothing committed; run_gates_long.js made by line 3, never committed). One lane: nothing beside it (width-c7-2 finished first; every other job held). Browser: the container's Chrome (software GPU, SwiftShader). Note: tools/_linkframe_check.js (lines 7-8) does not exist on a295de805 (no LINKFRAME row in its run_gates.js); the lines are run as given and read as NO VERDICT (THROW, file missing). At the end the red gates run once on base 28eb53644 (built, HEAD checked).
+
+== L01: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L01.sh | start 2026-12-22T01:09:14Z | end 2026-12-22T01:09:14Z rc=0
+the gates' own lines:
+      NONE
+
+==== ROWS (this runner's reading: verdicts only from each gate's own GATE lines; no GATE line = NO VERDICT with the reason) ====
+
+-- L01: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L01.sh | end 2026-12-22T01:09:14Z rc=0
+   (no GATE line) exit codes: none; last lines: 
+
+==== L01 ====
+(no gate sections: probe output, see the log)
+
