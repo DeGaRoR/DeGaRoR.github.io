@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 06:48Z
+# WORKER-2 status, 2026-12-22 06:54Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -625,24 +625,23 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - cockpitfix-stills2 (A0 cockpit fork) queued after a0-rt-fix-1 (last A0 job): build + plane_shot i,q of 7 cards on f1ce0c76f; Chromium present
 - pl-edit-p2 CANCELLED by Perf Lead before it ran (superseded by pl-edit-p3 on WORKER-3); baron-3 now follows pilotreds-3-pilot
 - a0-hp-2 STOPPED 06:47Z (obsolete at A0 Integration's word): lines 1-24 pushed, L25 NO VERDICT (TREESHEETS cut by its own 3500 s cap on software GPU), L26 + base dropped. agleg-2 running since 06:48Z; then skis-b1, labend-4, a0-slope-2, reds-hp3t-k3, cc2-b ... Helpers: A0 Integration says the user allowed extra cloud sessions - a relayed claim, not the user's own word here; asked the user
+- a0-slope-2 DROPPED before it ran (A0 Integration: a0-slope-2b ran green on WORKER-1); reds-hp3t-k3 now after labend-4
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | a0-labwater-m1 |  |
 | 2 | a0-rt-fix-1 |  |
-| 3 | a0-slope-2 |  |
-| 4 | a0-slope-2 |  |
-| 5 | baron-2 |  |
-| 6 | cc2-b |  |
-| 7 | dc3v3-n |  |
-| 8 | labend-4 |  |
-| 9 | nine63-b |  |
-| 10 | pilotreds-3-pilot |  |
-| 11 | pl-lite-g1 |  |
-| 12 | pl-ws458-g1 |  |
-| 13 | rg-treerows-5 |  |
-| 14 | skis-b1 |  |
+| 3 | baron-2 |  |
+| 4 | cc2-b |  |
+| 5 | dc3v3-n |  |
+| 6 | labend-4 |  |
+| 7 | nine63-b |  |
+| 8 | pilotreds-3-pilot |  |
+| 9 | pl-lite-g1 |  |
+| 10 | pl-ws458-g1 |  |
+| 11 | rg-treerows-5 |  |
+| 12 | skis-b1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
