@@ -180,3 +180,12 @@ PASS ?fx=full: the dust on the preset's tier (phone)
 PASS ?pscale=0.67: the render scale 0.67
 PASS the desktop: fx full, no glass bake, no studio
 GATE PHONEFX: PASS
+=== DMGPAGEW ===
+GATE DMGPAGEW - under the physics worker a crash's breaks reach the page (dev.html?simw=1&damage=1, the user's Cub, a trunk at 30 m/s)
+  the flight: {"phase":"live","reason":null,"placeOk":true,"live":true}; placed true; 302 frames, 11.9 s of sim time; the worker's verdict {"reason":"a fus member broke"}; wall 321 s, 7577 MB
+  the page: {"br":103,"firstT":1.367,"recs":127,"riding":751176,"wreck":true,"gone":8,"bodies":8}; the mirror's dmgState on the page's sim
+  the longest drawn live edges at the end: {"t":11.917,"past":0,"worst":[{"rec":7,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-45.4,"len":0.049,"rest":0.03,"tri":15410},{"rec":10,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-45.4,"len":0.049,"rest":0.03,"tri":418},{"rec":2,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-46,"len":0.022,"rest":0.012,"tri":1045},{"rec":3,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-46.6,"len":0.031,"rest":0.018,"tri":2165},{"rec":4,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-47.1,"len":0.025,"rest":0.015,"tri":994},{"rec":6,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-48.6,"len":0.017,"rest":0.01,"tri":922}]}
+  the cut-through at the end: {"recs":50,"copies":10950,"clipped":9394,"meshes":51,"bad":0,"built":59,"refills":510}
+  the wreck lying, the last 2 s of 7 s more: {"frames":1319,"rested":1318,"why":{"moved":1,"unposed":0,"event":0,"recs":0,"bind":0,"tear":0,"wall":0,"flip":0},"cageMs":16.8,"cageMax":3.7,"secs":7,"win":2,"asked":127,"open":0,"loose":1,"looseHeld":1,"looseOpen":0}
+  ok    the worker's breaks on the page, the skin break and the debris ran there
+GATE DMGPAGEW: PASS
