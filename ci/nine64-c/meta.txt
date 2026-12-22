@@ -3,7 +3,7 @@ runner: WORKER-7 (cloud)
 ref: d39611a2072aa77f9f3200e63b07512f40832be7 (claude/nine-strips, built files committed)
 HEAD: d39611a2072aa77f9f3200e63b07512f40832be7
 build: NONE (as committed)
-utc start: 2026-12-22T08:10:05Z
+utc start: 2026-12-22T08:32:18Z (attempt 2; attempt 1 started 2026-12-22T08:11Z and was killed at ~08:24Z by a container restart, 1/36 jobs done: its log is attempt1-cut.log)
 utc end: (running)
 nproc: 4
 node: v22.24.0
