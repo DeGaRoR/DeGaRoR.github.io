@@ -260,3 +260,6 @@ core /tmp/core_base.js PHYSICS_V 11 GEN_CERT_V 7, 135 builds
 30 (Test copy: composite Jodel): unsolved 0, held 0, over 1e6 N 0/502, largest 23 kN, 26.0 s
 33 (Test copy: Twin busher 2): unsolved 0, held 0, over 1e6 N 0/731, largest 89 kN, 66.8 s
 34 (Test copy: Twin busher 3): unsolved 0, held 0, over 1e6 N 0/747, largest 77 kN, 63.7 s
+51 (Test copy: 172R on Wipline 2350, STC prop (REAL-FIGURES c172rf; retiring: what REAL-FIGURES tests for the floats is decided in ONE-CESSNA, with them)): unsolved 0, held 0, over 1e6 N 0/558, largest 90 kN, 41.4 s
+42 (Test copy: Super Petrel V0): unsolved 0, held 0, over 1e6 N 116/821, largest 15333 kN, 97.4 s
+31 (Test copy: flydiy-build 3): unsolved 0, held 0, over 1e6 N 0/614, largest 32 kN, 39.6 s
