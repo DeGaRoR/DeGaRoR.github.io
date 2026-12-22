@@ -1,0 +1,40 @@
+width-c7-3: side A in 00:36:34; B next
+width-c7-3 (A0 Assist, fast track): A 3e4479a25b84cc873a88ff7263aab07b59b8b97c (claude/a0-width-c7, committed build 0114242703cc), B 28eb53644d1633992c9a4fd50a2f758dd4221a6e (master cand7, committed build); no rebuild; from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=BOOT,UISMOKE,GARAGEFIRST,PHONETRIP,INSTANT,ROUNDTRIP,BUILT,COMMITHYGIENE,ASSETS,PROCURE
+verdicts from each gate's own GATE lines only; a gate with a killed child or no GATE line runs once more alone (--jobs=1) and that run is the one compared; DONE = no line only on A and no gate red on A only
+
+table A (3e4479a25):
+  BOOT           PASS
+  UISMOKE        PASS
+  GARAGEFIRST    PASS
+  PHONETRIP      PASS
+  INSTANT        NO VERDICT (no GATE line)  | alone again --jobs=1: FAIL (4 row(s) differ)
+  ROUNDTRIP      FAIL (4)  | alone again --jobs=1: FAIL (5)
+  BUILT          PASS
+  COMMITHYGIENE  PASS
+  ASSETS         PASS
+  PROCURE        PASS
+
+table B (28eb53644):
+  BOOT           not run yet
+  UISMOKE        not run yet
+  GARAGEFIRST    not run yet
+  PHONETRIP      not run yet
+  INSTANT        not run yet
+  ROUNDTRIP      not run yet
+  BUILT          not run yet
+  COMMITHYGIENE  not run yet
+  ASSETS         not run yet
+  PROCURE        not run yet
+
+every FAIL / DIFFER line, word for word, marked both / both (numbers differ) / only A / only B:
+-- INSTANT  (A: NO VERDICT (no GATE line)  | alone again --jobs=1: FAIL (4 row(s) differ); B: not run yet)
+   only A          | halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (7.3 s)
+   only A          | roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (7.4 s)
+   only A          | noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (7.6 s)
+   only A          | dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (8.1 s)
+-- ROUNDTRIP  (A: FAIL (4)  | alone again --jobs=1: FAIL (5); B: not run yet)
+   only A          | FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+   only A          | FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+   only A          | FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+   only A          | FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+   only A          | FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
