@@ -178,8 +178,8 @@ const FIELD_VIEW = (() => {
       const Y = '#c9a43a', line = (x, y, w, h) => { g.fillStyle = Y; g.fillRect(x, y, w, h); g.fillStyle = 'rgba(93,96,98,0.5)'; for (let j = 0, n = Math.round(w * h / 14); j < n; j++) g.fillRect(x + R() * w, y + R() * h, 1, 1 + R()); };
       const t = 0.15 * k, e = 0.5 * k;                                                                  // a line 15 cm wide, edge lines half a metre in
       line(e, e, W - 2 * e, t); line(e, H - e - t, W - 2 * e, t); line(e, e, t, H - 2 * e); line(W - e - t, e, t, H - 2 * e);
-      const alongX = lx >= lz;                                                                          // the long way: x (canvas down) or z (canvas across)
-      if (alongX) line(W / 2 - t / 2, e, t, H - 2 * e); else line(e, H / 2 - t / 2, W - 2 * e, t);       // the centreline
+      const alongX = kind === 'taxiway' ? Math.abs(Math.cos(a.hdg)) < 0.5 : lx >= lz;   // (a taxiway runs toward the strip whatever its box's shape)                                                                          // the long way: x (canvas down) or z (canvas across)
+      if (kind === 'apron') { if (alongX) line(W / 2 - t / 2, e, t, H - 2 * e); else line(e, H / 2 - t / 2, W - 2 * e, t); }   // (the taxiway's centre is the guide line)       // the centreline
       if (kind === 'apron') for (let i = 0; i < 26; i++) { const r = (0.4 + R() * 1.2) * k; g.fillStyle = 'rgba(16,16,14,' + (0.08 + R() * 0.12).toFixed(2) + ')'; g.beginPath(); g.ellipse(R() * W, R() * H, r, r * (0.5 + R() * 0.5), R() * 3, 0, Math.PI * 2); g.fill(); }
       if (kind === 'taxiway') {                                                                         // the hold-short line at the end nearer the strip: two solid, two dashed
         const cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2, dx = Math.cos(a.hdg), dz = Math.sin(a.hdg);
@@ -247,11 +247,11 @@ const FIELD_VIEW = (() => {
           const gr = ag.createLinearGradient(0, by, 0, by + 22); gr.addColorStop(0, 'rgba(120,64,30,0.45)'); gr.addColorStop(1, 'rgba(120,64,30,0)'); ag.fillStyle = gr; ag.fillRect(x0 + bx - 1.5, by, 3, 22); }
       });
       const AW = atlas.width, WT = [[2 / AW, 0.02], [(CW - 2) / AW, 0.02], [(CW - 2) / AW, 0.98], [2 / AW, 0.98]];   // cell 0, whole: the weathered white
-      const cell = n => { const k = uniq.indexOf(n) + 1, u0 = (k * CW + 4) / AW, u1 = ((k + 1) * CW - 4) / AW; return [[u0, 0.04], [u1, 0.04], [u1, 0.96], [u0, 0.96]]; };   // (the user 22 Dec: 'your numbers are mirrored') the quad's corners run right-to-left as seen
+      const cell = n => { const k = uniq.indexOf(n) + 1, u0 = (k * CW + 4) / AW, u1 = ((k + 1) * CW - 4) / AW; return [[u1, 0.04], [u0, 0.04], [u0, 0.96], [u1, 0.96]]; };   // (the user 22 Dec: 'the normals of your boxes are inside out' - the faces were wound inward, so the far inner face showed, its number mirrored; wound outward now, the corners as first drawn)
       const boxAt = (u, v, du, dv, y0, y1, k, fm, fp) => {   // a solid along (u) and across (v) the strip, y0..y1, colour k; fm / fp = the number on the face toward -u / +u
         const W = (uu, vv) => [a.x + uu * c - vv * sn, a.z + uu * sn + vv * c];
         const q = [[u - du, v - dv], [u + du, v - dv], [u + du, v + dv], [u - du, v + dv]].map(([uu, vv]) => W(uu, vv));
-        const quad = (p0, p1, p2, p3, sh, uv, kk) => { const kc = kk || k, t = uv || WT, pts = [p0, p1, p2, p3]; for (const j of [0, 1, 2, 0, 2, 3]) { const p = pts[j]; P.push(p[0], p[1], p[2]); N.push(0, 1, 0); C.push(kc.r * sh, kc.g * sh, kc.b * sh); U.push(t[j][0], t[j][1]); } };
+        const quad = (p0, p1, p2, p3, sh, uv, kk) => { const kc = kk || k, t = uv || WT, pts = [p0, p1, p2, p3]; for (const j of [0, 2, 1, 0, 3, 2]) { const p = pts[j]; P.push(p[0], p[1], p[2]); N.push(0, 1, 0); C.push(kc.r * sh, kc.g * sh, kc.b * sh); U.push(t[j][0], t[j][1]); } };
         const lo = q.map(([x, z]) => [x, y0, z]), hi = q.map(([x, z]) => [x, y1, z]), WHITE = { r: 1, g: 1, b: 1 };
         quad(hi[0], hi[3], hi[2], hi[1], SH.top);
         quad(lo[0], lo[1], hi[1], hi[0], SH.nz); quad(lo[2], lo[3], hi[3], hi[2], SH.pz);
@@ -273,6 +273,37 @@ const FIELD_VIEW = (() => {
       const mm = mat(at, 2); mm.depthWrite = true;
       const marks = new THREE.Mesh(g, mm); marks.name = 'field:markers'; marks.renderOrder = -60; root.add(marks);
     }
+    // THE TAXI LINE (the user 22 Dec: "trace the taxi way" - "the yellow line to follow from/to parking"): one yellow guide line from the parking
+    // spot on the apron, down the taxiway's middle, curving onto the strip's centreline the way a take-off goes - a ribbon 15 cm wide just above the
+    // paving, smooth curves (quadratic, sampled), the field's program (plain x a white texel); a short bar marks the stand
+    try {
+      const ap = site && site.apron, tw = site && site.taxiway;
+      if (ap && tw) {
+        const c = Math.cos(a.hdg), sn = Math.sin(a.hdg), tcx = (tw.x0 + tw.x1) / 2, tcz = (tw.z0 + tw.z1) / 2;
+        const toU = (x, z) => (x - a.x) * c + (z - a.z) * sn, toV = (x, z) => -(x - a.x) * sn + (z - a.z) * c;
+        const W = (u, v) => [a.x + u * c - v * sn, a.z + u * sn + v * c];
+        const tu = toU(tcx, tcz), tv0 = Math.sign(toV(tcx, tcz)) || 1;                        // the taxiway's place along the strip, and its side
+        const apNear = tv0 * (a.wid / 2), farV = toV((ap.x0 + ap.x1) / 2, (ap.z0 + ap.z1) / 2);
+        const apU0 = toU(ap.x0, (ap.z0 + ap.z1) / 2), apU1 = toU(ap.x1, (ap.z0 + ap.z1) / 2), standU = (apU0 + apU1) / 2 + (Math.max(apU0, apU1) - (apU0 + apU1) / 2) * 0.45;
+        const R = 9, dir = -1;                                                                  // the take-off runs toward -u (hdg); R the curves' radius
+        const P = [], q = (p0, p1, p2, k) => { for (let i = 1; i <= k; i++) { const t = i / k, m = 1 - t; P.push([m * m * p0[0] + 2 * m * t * p1[0] + t * t * p2[0], m * m * p0[1] + 2 * m * t * p1[1] + t * t * p2[1]]); } };
+        // in (u, v): the stand -> along the apron's middle -> the turn into the taxiway -> down its middle -> the turn onto the centreline -> along it
+        const st = [standU, farV], tIn = [tu, farV];
+        P.push(st); P.push([tu + Math.sign(standU - tu) * R, farV]); q([tu + Math.sign(standU - tu) * R, farV], tIn, [tu, farV - tv0 * R], 10);
+        P.push([tu, tv0 * R]); q([tu, tv0 * R], [tu, 0], [tu + dir * R, 0], 10); P.push([tu + dir * 60, 0]);
+        const pos = [], col = [], uv = [], hw = 0.075, y = 0.03, Y = new THREE.Color().set('#c9a43a');
+        const pushQ = (A, B, Cc, D) => { for (const p of [A, Cc, B, A, D, Cc]) { pos.push(p[0], y, p[1]); col.push(Y.r, Y.g, Y.b); uv.push(0.5, 0.5); } };
+        for (let i = 1; i < P.length; i++) {
+          const [u0, v0] = P[i - 1], [u1, v1] = P[i], du = u1 - u0, dv = v1 - v0, L = Math.hypot(du, dv) || 1, nu = -dv / L * hw, nv = du / L * hw;
+          pushQ(W(u0 + nu, v0 + nv), W(u1 + nu, v1 + nv), W(u1 - nu, v1 - nv), W(u0 - nu, v0 - nv));
+        }
+        { const bu = 1.2, bv = 1.5, [u0, v0] = st; pushQ(W(u0 - 0.15, v0 - bv), W(u0 + 0.15, v0 - bv), W(u0 + 0.15, v0 + bv), W(u0 - 0.15, v0 + bv)); void bu; }   // the stand's bar, across
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+        g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute(new Array(pos.length).fill(0).map((x, i) => i % 3 === 1 ? 1 : 0), 3));
+        const wc = canvas(4, 4), wg = wc.getContext('2d'); wg.fillStyle = '#ffffff'; wg.fillRect(0, 0, 4, 4);
+        const lm = mat(texOf(THREE, wc, 1, 1, 1), 2), m = new THREE.Mesh(g, lm); m.name = 'field:taxiline'; m.renderOrder = -55; root.add(m);
+      }
+    } catch (e) {}
     // ---- the sky, the sun and the aeroplane's reflections (baked once, off this sky over this ground)
     const sky = skyMesh(THREE, 900); root.add(sky);
     const SUN = new THREE.Vector3(...LOOK.sunDir).normalize();
