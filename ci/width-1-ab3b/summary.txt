@@ -8,16 +8,16 @@ LINE A: from /workspace/wt-job-width-1-ab3b: node flyDiy/tools/run_gates.js --no
 
 # per gate: A = 4ecdcd9a1 (claude/width-wip, built) | B = master 6167a7873 (its committed build); every FAIL line word for word
   WEIGHT      A GATE WEIGHT: PASS | B NOT RUN YET
-  MASS        A NOT RUN YET | B NOT RUN YET
+  MASS        A GATE MASS: PASS | B NOT RUN YET
   CGBAND      A NOT RUN YET | B NOT RUN YET
   DERIVED     A NOT RUN YET | B NOT RUN YET
   PLANEFICHE  A NOT RUN YET | B NOT RUN YET
   CERTGATES   A NOT RUN YET | B NOT RUN YET
-  DMGCERT     A NOT RUN YET | B NOT RUN YET
+  DMGCERT     A GATE DMGCERT: PASS | B NOT RUN YET
   FLOWNBAKE   A NOT RUN YET | B NOT RUN YET
-  PLANELISTS  A NOT RUN YET | B NOT RUN YET
+  PLANELISTS  A GATE PLANELISTS: PASS | B NOT RUN YET
 
-A: PASS 1 / FAIL 0 / NO VERDICT 0 | B: PASS 0 / FAIL 0 / NO VERDICT 0 (of 9 gates)
+A: PASS 4 / FAIL 0 / NO VERDICT 0 | B: PASS 0 / FAIL 0 / NO VERDICT 0 (of 9 gates)
 
 # FAIL lines ONLY A (width-wip) (0)
   none
