@@ -54,3 +54,4 @@ L18 start 2026-12-22T17:01:09Z: node tools/run_gates_long.js --no-build --jobs=1
 L18 end   2026-12-22T17:28:22Z
 L19 start 2026-12-22T17:28:24Z: for n in 103 4 61 6 38; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 5 of 42; a row per aeroplane in summary.txt
 L19 end   2026-12-22T17:58:46Z
+ALL LINES DONE 2026-12-22T17:58:48Z

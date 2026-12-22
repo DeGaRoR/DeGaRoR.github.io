@@ -169,4 +169,4 @@ Verdicts are copied only from each gate's own "GATE <ID>: PASS|FAIL" lines. Page
 
 COUNTS (83 gates run whole, per job.txt): PASS 76 / FAIL 7 / NO VERDICT 0
 DERIVED rows (part of GATE DERIVED): PASS 5 / FAIL 0 / NO VERDICT 0
-(in progress)
+REDS FULL 4 DONE  PASS 76 / FAIL 7 / NO VERDICT 0 (of 83 gates run whole) + DERIVED rows PASS 5 / FAIL 0 / NO VERDICT 0
