@@ -1543,6 +1543,8 @@ function genGroundPowerCap(def, T0, W) {
 }
 
 const GEN_WDT_MAX = 0.45;      // omega * dt
+const GEN_N_CAP_TRUE = 400;    // COMPOSITE K: the true box's cap where a member with a flight floor sets the step
+const dryOf = (nodes, i) => ((nodes[i].mFuel || nodes[i].mWater) ? Math.max(0.5, nodes[i].m - (nodes[i].mFuel || 0) - (nodes[i].mWater || 0)) : nodes[i].m);
 const GEN_CDT_MAX = 0.65;      // damping rate * dt
 // THE STEP A BUILD FLIES (G610): the TRUE step (genSubstepsTrue, the rule below and G580's dampers),
 // then THE FLIGHT BOX (genFlightBox) where the wing's springs ask for more than GEN_BOX_N. The params
@@ -1575,8 +1577,13 @@ function genSubstepsTrue(nodes, beams, clusters) {
     cMax = Math.max(cMax, b.c * inv);
   }
   const need = Math.max(wMax / (60 * GEN_WDT_MAX), cMax / (60 * GEN_CDT_MAX));
+  // COMPOSITE K (Deform 22 Dec, A0's yes): THE TRUE STEP PAST THE CAP where a member with a flight floor (kFlight: the
+  // drawing's carbon) sets it - the true box only (the load test, DESIGNCHECK, the certificate); the flight box brings
+  // the flight back under it (genFlightBox). Every other build: the 200 cap, bit for bit
+  let wNoFl = 0; for (const b of beams) if (!(b.kFl > 0)) wNoFl = Math.max(wNoFl, Math.sqrt(b.k * (1 / dryOf(nodes, b.a) + 1 / dryOf(nodes, b.b))));
+  const NCAP = wMax > wNoFl && wMax / (60 * GEN_WDT_MAX) > 200 ? GEN_N_CAP_TRUE : 200;
   // floor at 24: the whole fleet's minimum, and what the gated preset runs at
-  const legacy = Math.min(200, Math.max(24, Math.ceil(need)));
+  const legacy = Math.min(NCAP, Math.max(24, Math.ceil(need)));
   // THE DAMPER THE STEP CAN CARRY (G580, PHYSICS PERF). On a taildragger the step was set by the
   // tailwheel leg's DAMPER, not by any spring: the birdman's 121 substeps are two beams (TW-S6BL/R,
   // 3.45 kg into 0.55 kg), and they damp at zeta 5.3 - dead-beat five times over; the next beam asks
@@ -1588,7 +1595,7 @@ function genSubstepsTrue(nodes, beams, clusters) {
   // float-keel dampers would reach 5.5). The network's own highest omega^2 and gamma (genNetEig) must
   // give <= GEN_NET_MAX; the smallest step that does is taken, never more than the old rule's, and a
   // build whose springs set the step is untouched - the same number, no beam changed.
-  const byW = Math.min(200, Math.max(24, Math.ceil(wMax / (60 * GEN_WDT_MAX))));
+  const byW = Math.min(NCAP, Math.max(24, Math.ceil(wMax / (60 * GEN_WDT_MAX))));
   const dry = i => ((nodes[i].mFuel || nodes[i].mWater) ? Math.max(0.5, nodes[i].m - (nodes[i].mFuel || 0) - (nodes[i].mWater || 0)) : nodes[i].m);
   const invOf = b => 1 / dry(b.a) + 1 / dry(b.b);
   // G2630 (RADIAL-DIVERGE): THE CAP CANNOT CARRY THE DAMPERS. Where the dampers alone ask more than the 200 cap, the
@@ -1725,16 +1732,21 @@ function genFlightBox(nodes, beams, N0, clusters) {
   const invOf = b => 1 / dry(b.a) + 1 / dry(b.b);
   const hull = genRigidFloatOf(nodes, clusters);
   const net = hull ? beams.filter(b => !hull(b)) : beams;   // G790: the network the integrator carries
+  // COMPOSITE K: a member with a flight floor (b.kFl: its row's kFlight x the drawing's k - today's k) may be softened in
+  // any class, never under it; a wing member's floor as ever, GEN_BOX_KMIN of its k (of its floor where it has one: the
+  // same absolute floor today's carbon wing flew with). A non-wing member's need is read at its floor
+  const soft = b => b.cls === 'wing' || b.kFl > 0;
+  const kMin = b => (b.cls === 'wing' ? GEN_BOX_KMIN : 1) * (b.kFl > 0 ? b.kFl : b.k);
   let wOther = 0, anyWing = false;
-  for (const b of net) { if (b.cls === 'wing') anyWing = true; else wOther = Math.max(wOther, Math.sqrt(b.k * invOf(b))); }
+  for (const b of net) { if (b.cls === 'wing') anyWing = true; else wOther = Math.max(wOther, Math.sqrt((b.kFl > 0 ? b.kFl : b.k) * invOf(b))); }
   if (!anyWing) return N0;
   const lo = Math.max(GEN_BOX_N, Math.ceil(wOther / (60 * GEN_WDT_MAX)));
   if (lo >= N0) return N0;
-  const kAt = N => { const w = GEN_WDT_MAX * 60 * N; return b => (b.cls === 'wing' ? Math.min(b.k, w * w / invOf(b)) : b.k); };
+  const kAt = N => { const w = GEN_WDT_MAX * 60 * N; return b => (soft(b) ? Math.min(b.k, w * w / invOf(b)) : b.k); };
   const cAt = N => { const kf = kAt(N); return b => (hull && hull(b) ? b.c : Math.min(b.c * Math.sqrt(kf(b) / b.k), GEN_CDT_MAX * 60 * N / invOf(b))); };
   const holds = N => {
     const kf = kAt(N);
-    for (const b of beams) if (kf(b) < GEN_BOX_KMIN * b.k) return false;
+    for (const b of beams) if (kf(b) < kMin(b) * (1 - 1e-9)) return false;
     const dt = 1 / (60 * N);
     return genNetEig(nodes, net, kf, dry) * dt * dt + 2 * genNetEig(nodes, net, cAt(N), dry) * dt <= GEN_NET_MAX;
   };

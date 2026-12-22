@@ -260,8 +260,15 @@ const GEN_MATERIALS = {
     // lattice's springs are absolute and its masses are lin's: at x0.45 of the mass the old k rang the solver to NaN at
     // t 0 (measured: k/m up to x1.33 holds, x1.56 diverges - the row already sat near the explicit step's limit); a
     // composite airframe's deflection under load rises with it, its frequencies ~10 % up)
-    k:     { fus: 0.666e6, wing: 1.98e6, gear: 0.853e5 },
-    c:     { fus: 138,   wing: 450,   gear: 933 },
+    // COMPOSITE K, PLAN A (Deform 22 Dec, A0's yes): THE DRAWING'S STIFFNESS BACK. HULL-B50 cut k x0.55 and c x0.50 only
+    // because the explicit step diverged at x0.45 of the mass under the 200-substep cap - a solver limit, not the material.
+    // The TRUE box (the load test, DESIGNCHECK, the certificate: sim.trueBox()) flies the drawing's k and c at the step it
+    // asks (62_gen_aero genSubstepsTrue: past the 200 cap where these members set it); the FLIGHT box may soften them
+    // (genFlightBox), never under kFlight x the drawing's k - today's k, the stiffness every carbon airframe flew with
+    // since HULL-B50 (so nothing flies softer than it did). GATE COMPK holds it per class
+    k:     { fus: 1.21e6, wing: 3.60e6, gear: 1.55e5 },
+    c:     { fus: 275,   wing: 900,   gear: 1866 },
+    kFlight: 0.55,
     refMass: 420,                       // tuned at the size this generator builds
     refGross: 600, coverGauged: true,   // a two-seat composite at that size; the laminate follows the load
     cdWet: 0.0045,                      // moulded: the smoothest body on the list
@@ -699,7 +706,9 @@ const GEN_SURF_MATERIALS = {
   //     its root. Without the certificate's part, a 31 kg wing on the C172 held 6 g: the exploit GATE LIGHTWING keeps shut.
   dtube:  Object.assign({}, GEN_MATERIALS.carbon, { name: 'foot-launch D-tube', shop: 'composite', cover: 0.6,
             lin: Object.assign({}, GEN_MATERIALS.carbon.lin, { wing: GEN_MATERIALS.carbon.lin.wing * 0.3 }),
-            k: Object.assign({}, GEN_MATERIALS.carbon.k, { wing: GEN_MATERIALS.carbon.k.wing * 0.5 }),
+            // (COMPOSITE K: the D-tube keeps its own calibration - the Archaeopteryx is validated on it - the numbers it
+            // had at half of HULL-B50's carbon wing; its own k and c, no flight floor)
+            k: { fus: 0.666e6, wing: 0.99e6, gear: 0.853e5 }, c: { fus: 138, wing: 450, gear: 933 }, kFlight: null,
             refGross: 190, buildKg: 250, noFloor: true, kFloorK: 0.7,
             tail: { cover: 0.70, section: 0.10 } }),
 };

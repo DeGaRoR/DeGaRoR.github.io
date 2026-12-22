@@ -523,6 +523,8 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
                  c: Math.sqrt(hubK) * row(MKC.c, cls) * (isG ? cG : CS) * Math.sqrt(mK) * Math.sqrt(bK) * Math.sqrt(kMul) * cMul,
                  gear: isG, cls, ext: vis === 'inner' ? false : (!!ext || isG),
                  vis: vis || null, L };
+    // COMPOSITE K: a member whose row flies a softer box (kFlight) carries its floor - the flight box never cuts it under
+    if (MKC.kFlight > 0) bm.kFl = bm.k * MKC.kFlight;
     if (opt && opt.tens) bm.tens = true;
     // STRUT-OPTIONS (2026-11-10): what a lift-strut member IS, only where the wing's strut rows asked for it
     // (bracing.section / bracing.jury): 'lift' a whole lift strut, 'half' one of its two halves at a jury strut's
