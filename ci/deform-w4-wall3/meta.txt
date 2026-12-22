@@ -1,0 +1,24 @@
+job: deform-w4-wall3 (WORKER-4's follow-up to deform-w4-wall2)
+refs: b718b8661a520817db57542f4987402618bc71ee and master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+git rev-parse HEAD: b718 worktree b718b8661a520817db57542f4987402618bc71ee; master worktree 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+builds: reused (b718: deform-w4-settle, exit 0; master: deform-w4-wall, exit 0); nothing committed in either. No gate run.
+nproc: 4   node -v: v22.24.0
+
+PROBE: probe_mk.js builds probe_wall3_<ref>.js from each ref's tools/_dmg_wall_study.js, keeping it verbatim except for one hook at the top
+of measure() (scheme inh). By then the frame's event / wallSync / cutWall / nodeFrames(init=true) / poseCage / tear / wallFollow have run.
+The hook prints one 'W3' line per frame while sim.t <= 1.0 s.
+runs (in parallel), UTC 2026-12-22T15:54:08Z / 2026-12-22T15:55:34Z:
+  cd flyDiy && FLYDIY_CERT=1 node --max-old-space-size=6144 tools/_probe_wall3.js --build metal --cases nosein --schemes base,inh --out ..
+  full outputs: probe_b718.log, probe_master.log. Both end with the study's line, the same as deform-w4-wall2
+  (b718 inh 136318/803946, master 128063/839366).
+how each number is obtained (probe_tab.js prints from the W3 lines):
+ (1) pieces = D.pc that frame; node count and tags of piece 1.
+ (2) angle = 2 acos |NF.PQ[0..3] . NF.PQ[4..7]| in degrees. 'step' = the same angle between one frame's PQ[k] and the previous frame's.
+   G per piece = sum over its nodes (live - live mean)(rest - rest mean)^T, the matrix nodeFrames feeds to polar() for NF.PQ.
+   det = det G. Singular values = sqrt of the eigenvalues of G^T G (Jacobi), sorted; sv3/sv1 = smallest over largest.
+   PQ[1] is only fitted when piece 1 has >= 3 nodes (nodeFrames: cnt >= 3); at f1-f2 piece 1 is one node, so those frames are left
+   out of every statistic.
+ (3) 2 acos |NF.q[i] . NF.PQ[1]| (and against PQ[0]) for S3TR#15, S3BR#13, S3TL#14, printed on both refs.
+ (4) the body cover group(s) (group 22 here), triangles 1558-1560: held = R.held[t]; each corner resolved by R.rep, its turn
+   re-computed by onNodes' rule (as in deform-w4-wall2); the biggest pairwise 2 acos |dot| of the three corners per frame.
+G and PQ0/PQ1 are the same on both refs to the printed digits (the (2) rows diff clean). The two refs differ only in (3) and (4).

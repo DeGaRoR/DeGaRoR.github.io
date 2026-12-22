@@ -1,0 +1,282 @@
+deform-w4-wall3 diagnostics. Everything is printed by the probes (meta.txt).
+
+##### b718b866: metal nosein, scheme inh, frames f1..f57 (t 0.0667..1 s) #####
+
+(1) piece 1 at f13-f20:
+  f13 t0.2667: 61 nodes: S3BL#12 S3BR#13 S3TL#14 S3TR#15 S4BL#16 S4BR#17 S4TL#18 S4TR#19 S5BL#20 S5BR#21 S5TL#22 S5TR#23 S6BL#24 S6BR#25 S6TL#26 S6TR#27 TPB#28 TPT#29 HTL#71 HTR#72 HF#73 HF#74 HF#75 HF#76 HR#77 HR#78 HR#79 HR#80 HB#81 HB#82 HB#83 HB#84 HF#85 HF#86 HF#87 HF#88 HR#89 HR#90 HR#91 HR#92 HB#93 HB#94 HB#95 HB#96 FIN#97 VF#98 VR#99 VX#100 VX#101 VF#102 VR#103 VX#104 VX#105 VF#106 VR#107 VX#108 VX#109 VF#110 VR#111 VX#112 VX#113
+  f14 t0.2833: (same 61 nodes as above)
+  f15 t0.3: (same 61 nodes as above)
+  f16 t0.3167: (same 61 nodes as above)
+  f17 t0.3333: (same 61 nodes as above)
+  f18 t0.35: 44 nodes: S3BL#12 S3BR#13 S3TL#14 S3TR#15 S4BL#16 S4BR#17 S4TL#18 S4TR#19 S5BL#20 S5BR#21 S5TL#22 S5TR#23 S6BL#24 S6BR#25 S6TL#26 S6TR#27 TPB#28 TPT#29 HTL#71 HTR#72 HF#73 HF#74 HF#75 HF#76 HR#77 HR#78 HR#79 HR#80 HB#81 HB#82 HB#83 HB#84 HF#85 HF#86 HF#87 HF#88 HR#89 HR#90 HR#91 HR#92 HB#93 HB#94 HB#95 HB#96
+  f19 t0.3667: (same 44 nodes as above)
+  f20 t0.3833: (same 44 nodes as above)
+
+(2) per frame: f | t | pieces | broken | angle PQ0-PQ1 | PQ1 step from the previous frame | PQ1 vs PQ1 at its first frame | PQ0 step | piece 0: n, det, sv1,sv2,sv3, sv3/sv1 | piece 1: n, det, sv1,sv2,sv3, sv3/sv1   (deg; G as nodeFrames builds it)
+  1 | 0.0667 | 2 | 6 | 180 | - | - | - | 116, pos 7727700, 600.98,472.64,27.206, 0.04527 | 1, pos 0, 0,0,0, null  [piece-1 membership changed vs its first frame]
+  2 | 0.0833 | 2 | 6 | 180 | - | - | 0.533 | 116, pos 7708300, 598.51,472.66,27.248, 0.04553 | 1, pos 0, 0,0,0, null  [piece-1 membership changed vs its first frame]
+  3 | 0.1 | 3 | 20 | 2.33 | - | 0.157 | 1.281 | 55, pos 143740, 437.98,29.679,11.058, 0.02525 | 61, pos 18986, 52.239,34.9,10.414, 0.1994
+  4 | 0.1167 | 5 | 45 | 7.8 | 1.031 | 1.031 | 4.413 | 53, pos 101210, 436.61,28.69,8.0802, 0.01851 | 61, pos 19106, 52.694,34.894,10.391, 0.1972
+  5 | 0.1333 | 5 | 45 | 18.643 | 1.753 | 2.809 | 9.112 | 53, pos 102940, 440.49,27.346,8.5463, 0.0194 | 61, pos 18730, 52.577,34.908,10.205, 0.1941
+  6 | 0.15 | 5 | 45 | 32.275 | 2.064 | 4.828 | 11.575 | 53, pos 106350, 442.16,26.083,9.2217, 0.02086 | 61, pos 18787, 52.763,34.904,10.201, 0.1933
+  7 | 0.1667 | 5 | 47 | 46.958 | 2.255 | 7.126 | 12.384 | 53, pos 108720, 440.27,25.093,9.841, 0.02235 | 61, pos 18990, 52.621,34.908,10.338, 0.1965
+  8 | 0.1833 | 5 | 47 | 62.197 | 2.795 | 9.935 | 12.444 | 53, pos 110260, 435.06,24.567,10.316, 0.02371 | 61, pos 18857, 52.446,34.906,10.3, 0.1964
+  9 | 0.2 | 5 | 47 | 77.593 | 3.377 | 13.307 | 12.014 | 53, pos 115710, 428.1,24.45,11.055, 0.02582 | 61, pos 18774, 52.829,34.904,10.182, 0.1927
+  10 | 0.2167 | 5 | 47 | 92.356 | 3.694 | 17.031 | 11.036 | 53, pos 122580, 421.44,25.147,11.567, 0.02745 | 61, pos 18946, 52.137,34.905,10.411, 0.1997
+  11 | 0.2333 | 5 | 54 | 107.077 | 4.623 | 21.659 | 10.088 | 53, pos 126240, 415.04,26.072,11.666, 0.02811 | 61, pos 19061, 52.827,34.993,10.311, 0.1952
+  12 | 0.25 | 5 | 56 | 121.318 | 4.786 | 26.428 | 9.457 | 53, pos 131550, 409.13,27.376,11.745, 0.02871 | 61, pos 18840, 53.318,34.96,10.107, 0.1896
+  13 | 0.2667 | 5 | 56 | 133.826 | 4.301 | 30.713 | 8.214 | 53, pos 135650, 402.29,28.783,11.715, 0.02912 | 61, pos 19092, 52.683,34.95,10.369, 0.1968
+  14 | 0.2833 | 5 | 58 | 146.102 | 4.768 | 35.474 | 7.524 | 53, pos 135020, 397.25,29.601,11.482, 0.0289 | 61, pos 18944, 52.458,34.926,10.34, 0.1971
+  15 | 0.3 | 5 | 62 | 158.753 | 5.476 | 40.951 | 7.187 | 53, pos 134890, 393.25,30.021,11.426, 0.02906 | 61, pos 18428, 53.12,34.907,9.9384, 0.1871
+  16 | 0.3167 | 5 | 63 | 170.431 | 4.719 | 45.690 | 6.940 | 53, pos 135250, 388.36,30.198,11.533, 0.0297 | 61, pos 18235, 53.16,34.88,9.8344, 0.185
+  17 | 0.3333 | 5 | 63 | 179.035 | 4.084 | 49.803 | 6.428 | 53, pos 134900, 381.81,30.265,11.675, 0.03058 | 61, pos 18590, 52.016,34.802,10.269, 0.1974
+  18 | 0.35 | 6 | 81 | 163.966 | 8.176 | 57.985 | 6.886 | 53, pos 135340, 375.39,30.674,11.753, 0.03131 | 44, pos 1874.1, 36.403,34.481,1.493, 0.04101  [piece-1 membership changed vs its first frame]
+  19 | 0.3667 | 6 | 82 | 148.944 | 8.189 | 66.159 | 6.845 | 53, pos 137400, 368.78,31.323,11.894, 0.03225 | 44, pos 1901.6, 37.123,34.262,1.4951, 0.04027  [piece-1 membership changed vs its first frame]
+  20 | 0.3833 | 6 | 82 | 135.082 | 7.357 | 73.508 | 6.516 | 53, pos 138850, 360.93,31.943,12.043, 0.03337 | 44, pos 1884.3, 38.308,34.082,1.4432, 0.03767  [piece-1 membership changed vs its first frame]
+  21 | 0.4 | 6 | 83 | 122.073 | 6.442 | 79.952 | 6.561 | 53, pos 139710, 351.25,32.873,12.1, 0.03445 | 44, pos 1892.5, 39.271,33.947,1.4196, 0.03615  [piece-1 membership changed vs its first frame]
+  22 | 0.4167 | 6 | 83 | 110.632 | 5.403 | 85.331 | 6.072 | 53, pos 141980, 340.87,33.89,12.29, 0.03606 | 44, pos 1972.1, 40.199,33.611,1.4596, 0.03631  [piece-1 membership changed vs its first frame]
+  23 | 0.4333 | 6 | 83 | 101.899 | 2.929 | 88.224 | 5.866 | 53, pos 142650, 329.25,35.117,12.337, 0.03747 | 44, pos 1866.2, 41.12,33.002,1.3752, 0.03344  [piece-1 membership changed vs its first frame]
+  24 | 0.45 | 6 | 83 | 96.305 | 1.790 | 88.442 | 5.457 | 53, pos 142200, 316.99,36.27,12.368, 0.03902 | 44, pos 1801.7, 42.201,31.915,1.3377, 0.0317  [piece-1 membership changed vs its first frame]
+  25 | 0.4667 | 6 | 83 | 91.872 | 2.057 | 87.756 | 5.272 | 53, pos 141070, 304.01,37.38,12.414, 0.04083 | 44, pos 1896.6, 43.153,31.209,1.4083, 0.03263  [piece-1 membership changed vs its first frame]
+  26 | 0.4833 | 6 | 86 | 88.001 | 1.831 | 86.613 | 5.166 | 53, pos 137600, 290.79,38.206,12.386, 0.04259 | 44, pos 1836, 43.488,30.408,1.3884, 0.03193  [piece-1 membership changed vs its first frame]
+  27 | 0.5 | 6 | 86 | 84.239 | 1.470 | 85.241 | 5.209 | 53, pos 133050, 278.5,38.971,12.258, 0.04402 | 44, pos 1777.4, 43.685,30.064,1.3534, 0.03098  [piece-1 membership changed vs its first frame]
+  28 | 0.5167 | 6 | 87 | 80.827 | 1.800 | 83.889 | 4.921 | 53, pos 128990, 266.87,39.721,12.169, 0.0456 | 44, pos 1836.1, 43.553,30.402,1.3867, 0.03184  [piece-1 membership changed vs its first frame]
+  29 | 0.5333 | 6 | 87 | 77.526 | 2.013 | 82.556 | 4.854 | 53, pos 124620, 255.79,40.543,12.017, 0.04698 | 44, pos 1859.3, 43.151,31.093,1.3858, 0.03211  [piece-1 membership changed vs its first frame]
+  30 | 0.55 | 6 | 88 | 74.168 | 1.570 | 81.032 | 4.834 | 53, pos 120940, 245.07,41.557,11.875, 0.04845 | 44, pos 1862.3, 42.536,32.079,1.3648, 0.03209  [piece-1 membership changed vs its first frame]
+  31 | 0.5667 | 6 | 88 | 71.231 | 1.641 | 79.486 | 4.497 | 53, pos 117370, 233.54,42.424,11.846, 0.05072 | 44, pos 1899.5, 42.038,32.844,1.3757, 0.03273  [piece-1 membership changed vs its first frame]
+  32 | 0.5833 | 6 | 89 | 68.41 | 1.950 | 78.023 | 4.562 | 53, pos 111390, 221.03,43.125,11.686, 0.05287 | 44, pos 1924.3, 41.815,33.138,1.3888, 0.03321  [piece-1 membership changed vs its first frame]
+  33 | 0.6 | 6 | 89 | 65.681 | 1.758 | 76.346 | 4.379 | 53, pos 105510, 208,43.731,11.599, 0.05577 | 44, pos 1904, 41.881,32.983,1.3783, 0.03291  [piece-1 membership changed vs its first frame]
+  34 | 0.6167 | 6 | 89 | 63.127 | 1.776 | 74.660 | 4.329 | 53, pos 99581, 194.69,44.339,11.535, 0.05925 | 44, pos 1880, 42.146,32.539,1.3709, 0.03253  [piece-1 membership changed vs its first frame]
+  35 | 0.6333 | 6 | 89 | 60.754 | 1.939 | 73.062 | 4.229 | 53, pos 94187, 181.82,44.909,11.535, 0.06344 | 44, pos 1890.7, 42.405,32.162,1.3863, 0.03269  [piece-1 membership changed vs its first frame]
+  36 | 0.65 | 6 | 89 | 58.209 | 1.660 | 71.526 | 4.118 | 53, pos 89223, 169.09,45.488,11.6, 0.0686 | 44, pos 1886.2, 42.433,31.995,1.3893, 0.03274  [piece-1 membership changed vs its first frame]
+  37 | 0.6667 | 6 | 89 | 56.026 | 1.741 | 69.908 | 3.964 | 53, pos 84356, 156.22,45.989,11.742, 0.07516 | 44, pos 1851.2, 42.331,31.842,1.3734, 0.03244  [piece-1 membership changed vs its first frame]
+  38 | 0.6833 | 6 | 89 | 53.836 | 1.717 | 68.287 | 4.018 | 53, pos 78781, 143.45,46.396,11.837, 0.08252 | 44, pos 1857.3, 42.152,31.797,1.3858, 0.03288  [piece-1 membership changed vs its first frame]
+  39 | 0.7 | 6 | 89 | 51.82 | 1.690 | 66.596 | 3.862 | 53, pos 73384, 131.18,46.571,12.012, 0.09157 | 44, pos 1867, 41.992,31.687,1.4032, 0.03342  [piece-1 membership changed vs its first frame]
+  40 | 0.7167 | 6 | 89 | 49.755 | 1.655 | 64.970 | 4.083 | 53, pos 67482, 119.42,46.722,12.095, 0.1013 | 44, pos 1834.2, 41.767,31.547,1.392, 0.03333  [piece-1 membership changed vs its first frame]
+  41 | 0.7333 | 6 | 89 | 47.477 | 1.616 | 63.427 | 4.263 | 53, pos 61552, 109.04,46.748,12.075, 0.1107 | 44, pos 1840.8, 41.447,31.951,1.3901, 0.03354  [piece-1 membership changed vs its first frame]
+  42 | 0.75 | 6 | 89 | 44.764 | 1.134 | 62.415 | 4.382 | 53, pos 55748, 99.972,46.624,11.96, 0.1196 | 44, pos 1888, 40.852,32.812,1.4085, 0.03448  [piece-1 membership changed vs its first frame]
+  43 | 0.7667 | 6 | 89 | 42.096 | 0.943 | 61.565 | 4.619 | 53, pos 50130, 91.553,46.575,11.756, 0.1284 | 44, pos 1885, 40.262,33.518,1.3968, 0.03469  [piece-1 membership changed vs its first frame]
+  44 | 0.7833 | 6 | 89 | 39.488 | 0.917 | 60.732 | 4.849 | 53, pos 44838, 83.573,46.619,11.508, 0.1377 | 44, pos 1874.2, 39.796,34.034,1.3838, 0.03477  [piece-1 membership changed vs its first frame]
+  45 | 0.8 | 6 | 89 | 37.628 | 0.672 | 60.075 | 5.110 | 53, pos 39955, 76.274,46.637,11.232, 0.1473 | 44, pos 1902.7, 39.458,34.452,1.3996, 0.03547  [piece-1 membership changed vs its first frame]
+  46 | 0.8167 | 6 | 89 | 36.944 | 0.524 | 59.509 | 5.922 | 53, pos 35143, 69.979,46.554,10.787, 0.1542 | 44, pos 1909.2, 39.193,34.705,1.4037, 0.03581  [piece-1 membership changed vs its first frame]
+  47 | 0.8333 | 6 | 89 | 37.145 | 0.931 | 58.864 | 6.579 | 53, pos 30204, 65.014,46.039,10.091, 0.1552 | 44, pos 1887.6, 39.007,34.805,1.3903, 0.03564  [piece-1 membership changed vs its first frame]
+  48 | 0.85 | 6 | 89 | 39.248 | 0.531 | 58.419 | 7.045 | 53, pos 26126, 62.212,45.547,9.2201, 0.1482 | 44, pos 1887.4, 38.832,34.878,1.3936, 0.03589  [piece-1 membership changed vs its first frame]
+  49 | 0.8667 | 6 | 89 | 42.922 | 0.202 | 58.442 | 7.645 | 53, pos 22122, 60.832,45.253,8.0362, 0.1321 | 44, pos 1899.1, 38.536,34.915,1.4114, 0.03663  [piece-1 membership changed vs its first frame]
+  50 | 0.8833 | 6 | 89 | 47.448 | 0.670 | 58.477 | 7.993 | 53, pos 18271, 60.817,45.178,6.6499, 0.1093 | 44, pos 1866.7, 38.224,34.787,1.4039, 0.03673  [piece-1 membership changed vs its first frame]
+  51 | 0.9 | 6 | 89 | 52.963 | 0.424 | 58.526 | 8.069 | 53, pos 14578, 62.121,44.999,5.2149, 0.08395 | 44, pos 1828.4, 37.946,34.551,1.3946, 0.03675  [piece-1 membership changed vs its first frame]
+  52 | 0.9167 | 6 | 89 | 58.723 | 0.078 | 58.525 | 7.759 | 53, pos 11039, 64.473,44.704,3.8301, 0.05941 | 44, pos 1824.1, 37.68,34.316,1.4108, 0.03744  [piece-1 membership changed vs its first frame]
+  53 | 0.9333 | 6 | 89 | 64.202 | 0.521 | 58.675 | 7.188 | 53, pos 7731.3, 67.564,44.699,2.56, 0.03789 | 44, pos 1813, 37.329,34.128,1.4231, 0.03812  [piece-1 membership changed vs its first frame]
+  54 | 0.95 | 6 | 89 | 68.964 | 1.666 | 59.541 | 6.504 | 53, pos 4727.8, 71.363,44.467,1.4899, 0.02088 | 44, pos 1772.4, 36.774,34.071,1.4146, 0.03847  [piece-1 membership changed vs its first frame]
+  55 | 0.9667 | 6 | 89 | 73.431 | 1.843 | 60.428 | 6.045 | 53, pos 1900.2, 75.923,43.886,0.5703, 0.007512 | 44, pos 1747.8, 36.29,34.187,1.4088, 0.03882  [piece-1 membership changed vs its first frame]
+  56 | 0.9833 | 6 | 89 | 78.05 | 1.502 | 61.316 | 5.789 | 53, NEG -957.46, 81.042,43.225,0.27332, 0.003373 | 44, pos 1776.4, 36.377,34.382,1.4203, 0.03904  [piece-1 membership changed vs its first frame]
+  57 | 1 | 6 | 89 | 82.153 | 1.473 | 62.195 | 5.200 | 53, NEG -3645.2, 86.597,42.696,0.9859, 0.01138 | 44, pos 1814.5, 36.901,34.642,1.4194, 0.03847  [piece-1 membership changed vs its first frame]
+
+  summary: piece 1 det<0 in 0 of 55 frames; piece 0 det<0 in 2 of 57; min sv3/sv1 piece 1 3.098e-2; largest one-frame PQ1 step 8.189 deg, median 1.776 deg; angle PQ0-PQ1 over those frames 2.33..179.035 deg; largest one-frame PQ0 step 12.444 deg, median 5.922 deg (all stats over frames where piece 1 has >= 3 nodes; before that PQ[1] is not fitted - nodeFrames keeps a piece of < 3 nodes off the Horn fit)
+
+(3) node turns NF.q vs PQ[1] (and vs PQ[0]): f | t | S3TR#15 | S3BR#13 | S3TL#14
+  1 | 0.0667 | pc0 brk0 vsPQ1 180 vsPQ0 0.691 | pc0 brk0 vsPQ1 180 vsPQ0 0.694 | pc0 brk0 vsPQ1 180 vsPQ0 0.691
+  2 | 0.0833 | pc0 brk0 vsPQ1 180 vsPQ0 0.904 | pc0 brk0 vsPQ1 180 vsPQ0 0.927 | pc0 brk0 vsPQ1 180 vsPQ0 0.904
+  3 | 0.1 | pc1 brk2 vsPQ1 0 vsPQ0 2.33 | pc1 brk3 vsPQ1 0 vsPQ0 2.33 | pc1 brk2 vsPQ1 0 vsPQ0 2.33
+  4 | 0.1167 | pc1 brk2 vsPQ1 0 vsPQ0 7.8 | pc1 brk3 vsPQ1 0 vsPQ0 7.8 | pc1 brk2 vsPQ1 0 vsPQ0 7.8
+  5 | 0.1333 | pc1 brk2 vsPQ1 0 vsPQ0 18.643 | pc1 brk3 vsPQ1 0 vsPQ0 18.643 | pc1 brk2 vsPQ1 0 vsPQ0 18.643
+  6 | 0.15 | pc1 brk2 vsPQ1 0 vsPQ0 32.275 | pc1 brk3 vsPQ1 0 vsPQ0 32.275 | pc1 brk2 vsPQ1 0 vsPQ0 32.275
+  7 | 0.1667 | pc1 brk2 vsPQ1 0 vsPQ0 46.958 | pc1 brk3 vsPQ1 0 vsPQ0 46.958 | pc1 brk2 vsPQ1 0 vsPQ0 46.958
+  8 | 0.1833 | pc1 brk2 vsPQ1 0 vsPQ0 62.197 | pc1 brk3 vsPQ1 0 vsPQ0 62.197 | pc1 brk2 vsPQ1 0 vsPQ0 62.197
+  9 | 0.2 | pc1 brk2 vsPQ1 0 vsPQ0 77.593 | pc1 brk3 vsPQ1 0 vsPQ0 77.593 | pc1 brk2 vsPQ1 0 vsPQ0 77.593
+  10 | 0.2167 | pc1 brk2 vsPQ1 0 vsPQ0 92.356 | pc1 brk3 vsPQ1 0 vsPQ0 92.356 | pc1 brk2 vsPQ1 0 vsPQ0 92.356
+  11 | 0.2333 | pc1 brk2 vsPQ1 0 vsPQ0 107.077 | pc1 brk3 vsPQ1 0 vsPQ0 107.077 | pc1 brk2 vsPQ1 0 vsPQ0 107.077
+  12 | 0.25 | pc1 brk2 vsPQ1 0 vsPQ0 121.318 | pc1 brk3 vsPQ1 0 vsPQ0 121.318 | pc1 brk2 vsPQ1 0 vsPQ0 121.318
+  13 | 0.2667 | pc1 brk2 vsPQ1 0 vsPQ0 133.826 | pc1 brk3 vsPQ1 0 vsPQ0 133.826 | pc1 brk2 vsPQ1 0 vsPQ0 133.826
+  14 | 0.2833 | pc1 brk2 vsPQ1 0 vsPQ0 146.102 | pc1 brk3 vsPQ1 0 vsPQ0 146.102 | pc1 brk2 vsPQ1 0 vsPQ0 146.102
+  15 | 0.3 | pc1 brk2 vsPQ1 0 vsPQ0 158.753 | pc1 brk3 vsPQ1 0 vsPQ0 158.753 | pc1 brk2 vsPQ1 0 vsPQ0 158.753
+  16 | 0.3167 | pc1 brk2 vsPQ1 0 vsPQ0 170.431 | pc1 brk3 vsPQ1 0 vsPQ0 170.431 | pc1 brk2 vsPQ1 0 vsPQ0 170.431
+  17 | 0.3333 | pc1 brk2 vsPQ1 0 vsPQ0 179.035 | pc1 brk3 vsPQ1 0 vsPQ0 179.035 | pc1 brk2 vsPQ1 0 vsPQ0 179.035
+  18 | 0.35 | pc1 brk2 vsPQ1 0 vsPQ0 163.966 | pc1 brk3 vsPQ1 0 vsPQ0 163.966 | pc1 brk2 vsPQ1 0 vsPQ0 163.966
+  19 | 0.3667 | pc1 brk2 vsPQ1 0 vsPQ0 148.944 | pc1 brk3 vsPQ1 0 vsPQ0 148.944 | pc1 brk2 vsPQ1 0 vsPQ0 148.944
+  20 | 0.3833 | pc1 brk2 vsPQ1 0 vsPQ0 135.082 | pc1 brk3 vsPQ1 0 vsPQ0 135.082 | pc1 brk2 vsPQ1 0 vsPQ0 135.082
+  21 | 0.4 | pc1 brk2 vsPQ1 0 vsPQ0 122.073 | pc1 brk3 vsPQ1 0 vsPQ0 122.073 | pc1 brk2 vsPQ1 0 vsPQ0 122.073
+  22 | 0.4167 | pc1 brk2 vsPQ1 0 vsPQ0 110.632 | pc1 brk3 vsPQ1 0 vsPQ0 110.632 | pc1 brk2 vsPQ1 0 vsPQ0 110.632
+  23 | 0.4333 | pc1 brk2 vsPQ1 0 vsPQ0 101.899 | pc1 brk3 vsPQ1 0 vsPQ0 101.899 | pc1 brk2 vsPQ1 0 vsPQ0 101.899
+  24 | 0.45 | pc1 brk2 vsPQ1 0 vsPQ0 96.305 | pc1 brk3 vsPQ1 0 vsPQ0 96.305 | pc1 brk2 vsPQ1 0 vsPQ0 96.305
+  25 | 0.4667 | pc1 brk2 vsPQ1 0 vsPQ0 91.872 | pc1 brk3 vsPQ1 0 vsPQ0 91.872 | pc1 brk2 vsPQ1 0 vsPQ0 91.872
+  26 | 0.4833 | pc1 brk2 vsPQ1 0 vsPQ0 88.001 | pc1 brk3 vsPQ1 0 vsPQ0 88.001 | pc1 brk2 vsPQ1 0 vsPQ0 88.001
+  27 | 0.5 | pc1 brk2 vsPQ1 0 vsPQ0 84.239 | pc1 brk3 vsPQ1 0 vsPQ0 84.239 | pc1 brk2 vsPQ1 0 vsPQ0 84.239
+  28 | 0.5167 | pc1 brk2 vsPQ1 0 vsPQ0 80.827 | pc1 brk3 vsPQ1 0 vsPQ0 80.827 | pc1 brk2 vsPQ1 0 vsPQ0 80.827
+  29 | 0.5333 | pc1 brk2 vsPQ1 0 vsPQ0 77.526 | pc1 brk3 vsPQ1 0 vsPQ0 77.526 | pc1 brk2 vsPQ1 0 vsPQ0 77.526
+  30 | 0.55 | pc1 brk2 vsPQ1 0 vsPQ0 74.168 | pc1 brk3 vsPQ1 0 vsPQ0 74.168 | pc1 brk2 vsPQ1 0 vsPQ0 74.168
+  31 | 0.5667 | pc1 brk2 vsPQ1 0 vsPQ0 71.231 | pc1 brk3 vsPQ1 0 vsPQ0 71.231 | pc1 brk2 vsPQ1 0 vsPQ0 71.231
+  32 | 0.5833 | pc1 brk2 vsPQ1 0 vsPQ0 68.41 | pc1 brk3 vsPQ1 0 vsPQ0 68.41 | pc1 brk2 vsPQ1 0 vsPQ0 68.41
+  33 | 0.6 | pc1 brk2 vsPQ1 0 vsPQ0 65.681 | pc1 brk3 vsPQ1 0 vsPQ0 65.681 | pc1 brk2 vsPQ1 0 vsPQ0 65.681
+  34 | 0.6167 | pc1 brk2 vsPQ1 0 vsPQ0 63.127 | pc1 brk3 vsPQ1 0 vsPQ0 63.127 | pc1 brk2 vsPQ1 0 vsPQ0 63.127
+  35 | 0.6333 | pc1 brk2 vsPQ1 0 vsPQ0 60.754 | pc1 brk3 vsPQ1 0 vsPQ0 60.754 | pc1 brk2 vsPQ1 0 vsPQ0 60.754
+  36 | 0.65 | pc1 brk2 vsPQ1 0 vsPQ0 58.209 | pc1 brk3 vsPQ1 0 vsPQ0 58.209 | pc1 brk2 vsPQ1 0 vsPQ0 58.209
+  37 | 0.6667 | pc1 brk2 vsPQ1 0 vsPQ0 56.026 | pc1 brk3 vsPQ1 0 vsPQ0 56.026 | pc1 brk2 vsPQ1 0 vsPQ0 56.026
+  38 | 0.6833 | pc1 brk2 vsPQ1 0 vsPQ0 53.836 | pc1 brk3 vsPQ1 0 vsPQ0 53.836 | pc1 brk2 vsPQ1 0 vsPQ0 53.836
+  39 | 0.7 | pc1 brk2 vsPQ1 0 vsPQ0 51.82 | pc1 brk3 vsPQ1 0 vsPQ0 51.82 | pc1 brk2 vsPQ1 0 vsPQ0 51.82
+  40 | 0.7167 | pc1 brk2 vsPQ1 0 vsPQ0 49.755 | pc1 brk3 vsPQ1 0 vsPQ0 49.755 | pc1 brk2 vsPQ1 0 vsPQ0 49.755
+  41 | 0.7333 | pc1 brk2 vsPQ1 0 vsPQ0 47.477 | pc1 brk3 vsPQ1 0 vsPQ0 47.477 | pc1 brk2 vsPQ1 0 vsPQ0 47.477
+  42 | 0.75 | pc1 brk2 vsPQ1 0 vsPQ0 44.764 | pc1 brk3 vsPQ1 0 vsPQ0 44.764 | pc1 brk2 vsPQ1 0 vsPQ0 44.764
+  43 | 0.7667 | pc1 brk2 vsPQ1 0 vsPQ0 42.096 | pc1 brk3 vsPQ1 0 vsPQ0 42.096 | pc1 brk2 vsPQ1 0 vsPQ0 42.096
+  44 | 0.7833 | pc1 brk2 vsPQ1 0 vsPQ0 39.488 | pc1 brk3 vsPQ1 0 vsPQ0 39.488 | pc1 brk2 vsPQ1 0 vsPQ0 39.488
+  45 | 0.8 | pc1 brk2 vsPQ1 0 vsPQ0 37.628 | pc1 brk3 vsPQ1 0 vsPQ0 37.628 | pc1 brk2 vsPQ1 0 vsPQ0 37.628
+  46 | 0.8167 | pc1 brk2 vsPQ1 0 vsPQ0 36.944 | pc1 brk3 vsPQ1 0 vsPQ0 36.944 | pc1 brk2 vsPQ1 0 vsPQ0 36.944
+  47 | 0.8333 | pc1 brk2 vsPQ1 0 vsPQ0 37.145 | pc1 brk3 vsPQ1 0 vsPQ0 37.145 | pc1 brk2 vsPQ1 0 vsPQ0 37.145
+  48 | 0.85 | pc1 brk2 vsPQ1 0 vsPQ0 39.248 | pc1 brk3 vsPQ1 0 vsPQ0 39.248 | pc1 brk2 vsPQ1 0 vsPQ0 39.248
+  49 | 0.8667 | pc1 brk2 vsPQ1 0 vsPQ0 42.922 | pc1 brk3 vsPQ1 0 vsPQ0 42.922 | pc1 brk2 vsPQ1 0 vsPQ0 42.922
+  50 | 0.8833 | pc1 brk2 vsPQ1 0 vsPQ0 47.448 | pc1 brk3 vsPQ1 0 vsPQ0 47.448 | pc1 brk2 vsPQ1 0 vsPQ0 47.448
+  51 | 0.9 | pc1 brk2 vsPQ1 0 vsPQ0 52.963 | pc1 brk3 vsPQ1 0 vsPQ0 52.963 | pc1 brk2 vsPQ1 0 vsPQ0 52.963
+  52 | 0.9167 | pc1 brk2 vsPQ1 0 vsPQ0 58.723 | pc1 brk3 vsPQ1 0 vsPQ0 58.723 | pc1 brk2 vsPQ1 0 vsPQ0 58.723
+  53 | 0.9333 | pc1 brk2 vsPQ1 0 vsPQ0 64.202 | pc1 brk3 vsPQ1 0 vsPQ0 64.202 | pc1 brk2 vsPQ1 0 vsPQ0 64.202
+  54 | 0.95 | pc1 brk2 vsPQ1 0 vsPQ0 68.964 | pc1 brk3 vsPQ1 0 vsPQ0 68.964 | pc1 brk2 vsPQ1 0 vsPQ0 68.964
+  55 | 0.9667 | pc1 brk2 vsPQ1 0 vsPQ0 73.431 | pc1 brk3 vsPQ1 0 vsPQ0 73.431 | pc1 brk2 vsPQ1 0 vsPQ0 73.431
+  56 | 0.9833 | pc1 brk2 vsPQ1 0 vsPQ0 78.05 | pc1 brk3 vsPQ1 0 vsPQ0 78.05 | pc1 brk2 vsPQ1 0 vsPQ0 78.05
+  57 | 1 | pc1 brk2 vsPQ1 0 vsPQ0 82.153 | pc1 brk3 vsPQ1 0 vsPQ0 82.153 | pc1 brk2 vsPQ1 0 vsPQ0 82.153
+
+(4) the covering triangles t1558-t1560 of the body cover group(s): held-from frame, and the biggest angle between its corners' onNodes turns over 0-1 s
+  group 22 t1558: held from f3 (t 0.1 s); corners' pieces (vp) at first 0,0,0 / last 0,1,1; biggest corner-turn angle 179.035 deg at f17 (t 0.3333); dead 0,2
+    per frame maxAng: f1:0.025 f2:0.023 f3:2.33H f4:7.8H f5:18.643H f6:32.275H f7:46.958H f8:62.197H f9:77.593H f10:92.356H f11:107.077H f12:121.318H f13:133.826H f14:146.102H f15:158.753H f16:170.431H f17:179.035H f18:163.966H f19:148.944H f20:135.082H f21:122.073H f22:110.632H f23:101.899H f24:96.305H f25:91.872H f26:88.001H f27:84.239H f28:80.827H f29:77.526H f30:74.168H f31:71.231H f32:68.41H f33:65.681H f34:63.127H f35:60.754H f36:58.209H f37:56.026H f38:53.836H f39:51.82H f40:49.755H f41:47.477H f42:44.764H f43:42.096H f44:39.488H f45:37.628H f46:36.944H f47:37.145H f48:39.248H f49:42.922H f50:47.448H f51:52.963H f52:58.723H f53:64.202H f54:68.964H f55:73.431H f56:78.05H f57:82.153H
+  group 22 t1559: held from f3 (t 0.1 s); corners' pieces (vp) at first 0,0,0 / last 0,1,1; biggest corner-turn angle 179.035 deg at f17 (t 0.3333); dead 0
+    per frame maxAng: f1:0.027 f2:0.025 f3:2.33H f4:7.8H f5:18.643H f6:32.275H f7:46.958H f8:62.197H f9:77.593H f10:92.356H f11:107.077H f12:121.318H f13:133.826H f14:146.102H f15:158.753H f16:170.431H f17:179.035H f18:163.966H f19:148.944H f20:135.082H f21:122.073H f22:110.632H f23:101.899H f24:96.305H f25:91.872H f26:88.001H f27:84.239H f28:80.827H f29:77.526H f30:74.168H f31:71.231H f32:68.41H f33:65.681H f34:63.127H f35:60.754H f36:58.209H f37:56.026H f38:53.836H f39:51.82H f40:49.755H f41:47.477H f42:44.764H f43:42.096H f44:39.488H f45:37.628H f46:36.944H f47:37.145H f48:39.248H f49:42.922H f50:47.448H f51:52.963H f52:58.723H f53:64.202H f54:68.964H f55:73.431H f56:78.05H f57:82.153H
+  group 22 t1560: held from f3 (t 0.1 s); corners' pieces (vp) at first 0,0,0 / last 0,1,1; biggest corner-turn angle 179.035 deg at f17 (t 0.3333); dead 0
+    per frame maxAng: f1:0.03 f2:0.028 f3:2.33H f4:7.8H f5:18.643H f6:32.275H f7:46.958H f8:62.197H f9:77.593H f10:92.356H f11:107.077H f12:121.318H f13:133.826H f14:146.102H f15:158.753H f16:170.431H f17:179.035H f18:163.966H f19:148.944H f20:135.082H f21:122.073H f22:110.632H f23:101.899H f24:96.305H f25:91.872H f26:88.001H f27:84.239H f28:80.827H f29:77.526H f30:74.168H f31:71.231H f32:68.41H f33:65.681H f34:63.127H f35:60.754H f36:58.209H f37:56.026H f38:53.836H f39:51.82H f40:49.755H f41:47.477H f42:44.764H f43:42.096H f44:39.488H f45:37.628H f46:36.944H f47:37.145H f48:39.248H f49:42.922H f50:47.448H f51:52.963H f52:58.723H f53:64.202H f54:68.964H f55:73.431H f56:78.05H f57:82.153H
+
+
+##### master: metal nosein, scheme inh, frames f1..f57 (t 0.0667..1 s) #####
+
+(1) piece 1 at f13-f20:
+  f13 t0.2667: 61 nodes: S3BL#12 S3BR#13 S3TL#14 S3TR#15 S4BL#16 S4BR#17 S4TL#18 S4TR#19 S5BL#20 S5BR#21 S5TL#22 S5TR#23 S6BL#24 S6BR#25 S6TL#26 S6TR#27 TPB#28 TPT#29 HTL#71 HTR#72 HF#73 HF#74 HF#75 HF#76 HR#77 HR#78 HR#79 HR#80 HB#81 HB#82 HB#83 HB#84 HF#85 HF#86 HF#87 HF#88 HR#89 HR#90 HR#91 HR#92 HB#93 HB#94 HB#95 HB#96 FIN#97 VF#98 VR#99 VX#100 VX#101 VF#102 VR#103 VX#104 VX#105 VF#106 VR#107 VX#108 VX#109 VF#110 VR#111 VX#112 VX#113
+  f14 t0.2833: (same 61 nodes as above)
+  f15 t0.3: (same 61 nodes as above)
+  f16 t0.3167: (same 61 nodes as above)
+  f17 t0.3333: (same 61 nodes as above)
+  f18 t0.35: 44 nodes: S3BL#12 S3BR#13 S3TL#14 S3TR#15 S4BL#16 S4BR#17 S4TL#18 S4TR#19 S5BL#20 S5BR#21 S5TL#22 S5TR#23 S6BL#24 S6BR#25 S6TL#26 S6TR#27 TPB#28 TPT#29 HTL#71 HTR#72 HF#73 HF#74 HF#75 HF#76 HR#77 HR#78 HR#79 HR#80 HB#81 HB#82 HB#83 HB#84 HF#85 HF#86 HF#87 HF#88 HR#89 HR#90 HR#91 HR#92 HB#93 HB#94 HB#95 HB#96
+  f19 t0.3667: (same 44 nodes as above)
+  f20 t0.3833: (same 44 nodes as above)
+
+(2) per frame: f | t | pieces | broken | angle PQ0-PQ1 | PQ1 step from the previous frame | PQ1 vs PQ1 at its first frame | PQ0 step | piece 0: n, det, sv1,sv2,sv3, sv3/sv1 | piece 1: n, det, sv1,sv2,sv3, sv3/sv1   (deg; G as nodeFrames builds it)
+  1 | 0.0667 | 2 | 6 | 180 | - | - | - | 116, pos 7727700, 600.98,472.64,27.206, 0.04527 | 1, pos 0, 0,0,0, null  [piece-1 membership changed vs its first frame]
+  2 | 0.0833 | 2 | 6 | 180 | - | - | 0.533 | 116, pos 7708300, 598.51,472.66,27.248, 0.04553 | 1, pos 0, 0,0,0, null  [piece-1 membership changed vs its first frame]
+  3 | 0.1 | 3 | 20 | 2.33 | - | 0.157 | 1.281 | 55, pos 143740, 437.98,29.679,11.058, 0.02525 | 61, pos 18986, 52.239,34.9,10.414, 0.1994
+  4 | 0.1167 | 5 | 45 | 7.8 | 1.031 | 1.031 | 4.413 | 53, pos 101210, 436.61,28.69,8.0802, 0.01851 | 61, pos 19106, 52.694,34.894,10.391, 0.1972
+  5 | 0.1333 | 5 | 45 | 18.643 | 1.753 | 2.809 | 9.112 | 53, pos 102940, 440.49,27.346,8.5463, 0.0194 | 61, pos 18730, 52.577,34.908,10.205, 0.1941
+  6 | 0.15 | 5 | 45 | 32.275 | 2.064 | 4.828 | 11.575 | 53, pos 106350, 442.16,26.083,9.2217, 0.02086 | 61, pos 18787, 52.763,34.904,10.201, 0.1933
+  7 | 0.1667 | 5 | 47 | 46.958 | 2.255 | 7.126 | 12.384 | 53, pos 108720, 440.27,25.093,9.841, 0.02235 | 61, pos 18990, 52.621,34.908,10.338, 0.1965
+  8 | 0.1833 | 5 | 47 | 62.197 | 2.795 | 9.935 | 12.444 | 53, pos 110260, 435.06,24.567,10.316, 0.02371 | 61, pos 18857, 52.446,34.906,10.3, 0.1964
+  9 | 0.2 | 5 | 47 | 77.593 | 3.377 | 13.307 | 12.014 | 53, pos 115710, 428.1,24.45,11.055, 0.02582 | 61, pos 18774, 52.829,34.904,10.182, 0.1927
+  10 | 0.2167 | 5 | 47 | 92.356 | 3.694 | 17.031 | 11.036 | 53, pos 122580, 421.44,25.147,11.567, 0.02745 | 61, pos 18946, 52.137,34.905,10.411, 0.1997
+  11 | 0.2333 | 5 | 54 | 107.077 | 4.623 | 21.659 | 10.088 | 53, pos 126240, 415.04,26.072,11.666, 0.02811 | 61, pos 19061, 52.827,34.993,10.311, 0.1952
+  12 | 0.25 | 5 | 56 | 121.318 | 4.786 | 26.428 | 9.457 | 53, pos 131550, 409.13,27.376,11.745, 0.02871 | 61, pos 18840, 53.318,34.96,10.107, 0.1896
+  13 | 0.2667 | 5 | 56 | 133.826 | 4.301 | 30.713 | 8.214 | 53, pos 135650, 402.29,28.783,11.715, 0.02912 | 61, pos 19092, 52.683,34.95,10.369, 0.1968
+  14 | 0.2833 | 5 | 58 | 146.102 | 4.768 | 35.474 | 7.524 | 53, pos 135020, 397.25,29.601,11.482, 0.0289 | 61, pos 18944, 52.458,34.926,10.34, 0.1971
+  15 | 0.3 | 5 | 62 | 158.753 | 5.476 | 40.951 | 7.187 | 53, pos 134890, 393.25,30.021,11.426, 0.02906 | 61, pos 18428, 53.12,34.907,9.9384, 0.1871
+  16 | 0.3167 | 5 | 63 | 170.431 | 4.719 | 45.690 | 6.940 | 53, pos 135250, 388.36,30.198,11.533, 0.0297 | 61, pos 18235, 53.16,34.88,9.8344, 0.185
+  17 | 0.3333 | 5 | 63 | 179.035 | 4.084 | 49.803 | 6.428 | 53, pos 134900, 381.81,30.265,11.675, 0.03058 | 61, pos 18590, 52.016,34.802,10.269, 0.1974
+  18 | 0.35 | 6 | 81 | 163.966 | 8.176 | 57.985 | 6.886 | 53, pos 135340, 375.39,30.674,11.753, 0.03131 | 44, pos 1874.1, 36.403,34.481,1.493, 0.04101  [piece-1 membership changed vs its first frame]
+  19 | 0.3667 | 6 | 82 | 148.944 | 8.189 | 66.159 | 6.845 | 53, pos 137400, 368.78,31.323,11.894, 0.03225 | 44, pos 1901.6, 37.123,34.262,1.4951, 0.04027  [piece-1 membership changed vs its first frame]
+  20 | 0.3833 | 6 | 82 | 135.082 | 7.357 | 73.508 | 6.516 | 53, pos 138850, 360.93,31.943,12.043, 0.03337 | 44, pos 1884.3, 38.308,34.082,1.4432, 0.03767  [piece-1 membership changed vs its first frame]
+  21 | 0.4 | 6 | 83 | 122.073 | 6.442 | 79.952 | 6.561 | 53, pos 139710, 351.25,32.873,12.1, 0.03445 | 44, pos 1892.5, 39.271,33.947,1.4196, 0.03615  [piece-1 membership changed vs its first frame]
+  22 | 0.4167 | 6 | 83 | 110.632 | 5.403 | 85.331 | 6.072 | 53, pos 141980, 340.87,33.89,12.29, 0.03606 | 44, pos 1972.1, 40.199,33.611,1.4596, 0.03631  [piece-1 membership changed vs its first frame]
+  23 | 0.4333 | 6 | 83 | 101.899 | 2.929 | 88.224 | 5.866 | 53, pos 142650, 329.25,35.117,12.337, 0.03747 | 44, pos 1866.2, 41.12,33.002,1.3752, 0.03344  [piece-1 membership changed vs its first frame]
+  24 | 0.45 | 6 | 83 | 96.305 | 1.790 | 88.442 | 5.457 | 53, pos 142200, 316.99,36.27,12.368, 0.03902 | 44, pos 1801.7, 42.201,31.915,1.3377, 0.0317  [piece-1 membership changed vs its first frame]
+  25 | 0.4667 | 6 | 83 | 91.872 | 2.057 | 87.756 | 5.272 | 53, pos 141070, 304.01,37.38,12.414, 0.04083 | 44, pos 1896.6, 43.153,31.209,1.4083, 0.03263  [piece-1 membership changed vs its first frame]
+  26 | 0.4833 | 6 | 86 | 88.001 | 1.831 | 86.613 | 5.166 | 53, pos 137600, 290.79,38.206,12.386, 0.04259 | 44, pos 1836, 43.488,30.408,1.3884, 0.03193  [piece-1 membership changed vs its first frame]
+  27 | 0.5 | 6 | 86 | 84.239 | 1.470 | 85.241 | 5.209 | 53, pos 133050, 278.5,38.971,12.258, 0.04402 | 44, pos 1777.4, 43.685,30.064,1.3534, 0.03098  [piece-1 membership changed vs its first frame]
+  28 | 0.5167 | 6 | 87 | 80.827 | 1.800 | 83.889 | 4.921 | 53, pos 128990, 266.87,39.721,12.169, 0.0456 | 44, pos 1836.1, 43.553,30.402,1.3867, 0.03184  [piece-1 membership changed vs its first frame]
+  29 | 0.5333 | 6 | 87 | 77.526 | 2.013 | 82.556 | 4.854 | 53, pos 124620, 255.79,40.543,12.017, 0.04698 | 44, pos 1859.3, 43.151,31.093,1.3858, 0.03211  [piece-1 membership changed vs its first frame]
+  30 | 0.55 | 6 | 88 | 74.168 | 1.570 | 81.032 | 4.834 | 53, pos 120940, 245.07,41.557,11.875, 0.04845 | 44, pos 1862.3, 42.536,32.079,1.3648, 0.03209  [piece-1 membership changed vs its first frame]
+  31 | 0.5667 | 6 | 88 | 71.231 | 1.641 | 79.486 | 4.497 | 53, pos 117370, 233.54,42.424,11.846, 0.05072 | 44, pos 1899.5, 42.038,32.844,1.3757, 0.03273  [piece-1 membership changed vs its first frame]
+  32 | 0.5833 | 6 | 89 | 68.41 | 1.950 | 78.023 | 4.562 | 53, pos 111390, 221.03,43.125,11.686, 0.05287 | 44, pos 1924.3, 41.815,33.138,1.3888, 0.03321  [piece-1 membership changed vs its first frame]
+  33 | 0.6 | 6 | 89 | 65.681 | 1.758 | 76.346 | 4.379 | 53, pos 105510, 208,43.731,11.599, 0.05577 | 44, pos 1904, 41.881,32.983,1.3783, 0.03291  [piece-1 membership changed vs its first frame]
+  34 | 0.6167 | 6 | 89 | 63.127 | 1.776 | 74.660 | 4.329 | 53, pos 99581, 194.69,44.339,11.535, 0.05925 | 44, pos 1880, 42.146,32.539,1.3709, 0.03253  [piece-1 membership changed vs its first frame]
+  35 | 0.6333 | 6 | 89 | 60.754 | 1.939 | 73.062 | 4.229 | 53, pos 94187, 181.82,44.909,11.535, 0.06344 | 44, pos 1890.7, 42.405,32.162,1.3863, 0.03269  [piece-1 membership changed vs its first frame]
+  36 | 0.65 | 6 | 89 | 58.209 | 1.660 | 71.526 | 4.118 | 53, pos 89223, 169.09,45.488,11.6, 0.0686 | 44, pos 1886.2, 42.433,31.995,1.3893, 0.03274  [piece-1 membership changed vs its first frame]
+  37 | 0.6667 | 6 | 89 | 56.026 | 1.741 | 69.908 | 3.964 | 53, pos 84356, 156.22,45.989,11.742, 0.07516 | 44, pos 1851.2, 42.331,31.842,1.3734, 0.03244  [piece-1 membership changed vs its first frame]
+  38 | 0.6833 | 6 | 89 | 53.836 | 1.717 | 68.287 | 4.018 | 53, pos 78781, 143.45,46.396,11.837, 0.08252 | 44, pos 1857.3, 42.152,31.797,1.3858, 0.03288  [piece-1 membership changed vs its first frame]
+  39 | 0.7 | 6 | 89 | 51.82 | 1.690 | 66.596 | 3.862 | 53, pos 73384, 131.18,46.571,12.012, 0.09157 | 44, pos 1867, 41.992,31.687,1.4032, 0.03342  [piece-1 membership changed vs its first frame]
+  40 | 0.7167 | 6 | 89 | 49.755 | 1.655 | 64.970 | 4.083 | 53, pos 67482, 119.42,46.722,12.095, 0.1013 | 44, pos 1834.2, 41.767,31.547,1.392, 0.03333  [piece-1 membership changed vs its first frame]
+  41 | 0.7333 | 6 | 89 | 47.477 | 1.616 | 63.427 | 4.263 | 53, pos 61552, 109.04,46.748,12.075, 0.1107 | 44, pos 1840.8, 41.447,31.951,1.3901, 0.03354  [piece-1 membership changed vs its first frame]
+  42 | 0.75 | 6 | 89 | 44.764 | 1.134 | 62.415 | 4.382 | 53, pos 55748, 99.972,46.624,11.96, 0.1196 | 44, pos 1888, 40.852,32.812,1.4085, 0.03448  [piece-1 membership changed vs its first frame]
+  43 | 0.7667 | 6 | 89 | 42.096 | 0.943 | 61.565 | 4.619 | 53, pos 50130, 91.553,46.575,11.756, 0.1284 | 44, pos 1885, 40.262,33.518,1.3968, 0.03469  [piece-1 membership changed vs its first frame]
+  44 | 0.7833 | 6 | 89 | 39.488 | 0.917 | 60.732 | 4.849 | 53, pos 44838, 83.573,46.619,11.508, 0.1377 | 44, pos 1874.2, 39.796,34.034,1.3838, 0.03477  [piece-1 membership changed vs its first frame]
+  45 | 0.8 | 6 | 89 | 37.628 | 0.672 | 60.075 | 5.110 | 53, pos 39955, 76.274,46.637,11.232, 0.1473 | 44, pos 1902.7, 39.458,34.452,1.3996, 0.03547  [piece-1 membership changed vs its first frame]
+  46 | 0.8167 | 6 | 89 | 36.944 | 0.524 | 59.509 | 5.922 | 53, pos 35143, 69.979,46.554,10.787, 0.1542 | 44, pos 1909.2, 39.193,34.705,1.4037, 0.03581  [piece-1 membership changed vs its first frame]
+  47 | 0.8333 | 6 | 89 | 37.145 | 0.931 | 58.864 | 6.579 | 53, pos 30204, 65.014,46.039,10.091, 0.1552 | 44, pos 1887.6, 39.007,34.805,1.3903, 0.03564  [piece-1 membership changed vs its first frame]
+  48 | 0.85 | 6 | 89 | 39.248 | 0.531 | 58.419 | 7.045 | 53, pos 26126, 62.212,45.547,9.2201, 0.1482 | 44, pos 1887.4, 38.832,34.878,1.3936, 0.03589  [piece-1 membership changed vs its first frame]
+  49 | 0.8667 | 6 | 89 | 42.922 | 0.202 | 58.442 | 7.645 | 53, pos 22122, 60.832,45.253,8.0362, 0.1321 | 44, pos 1899.1, 38.536,34.915,1.4114, 0.03663  [piece-1 membership changed vs its first frame]
+  50 | 0.8833 | 6 | 89 | 47.448 | 0.670 | 58.477 | 7.993 | 53, pos 18271, 60.817,45.178,6.6499, 0.1093 | 44, pos 1866.7, 38.224,34.787,1.4039, 0.03673  [piece-1 membership changed vs its first frame]
+  51 | 0.9 | 6 | 89 | 52.963 | 0.424 | 58.526 | 8.069 | 53, pos 14578, 62.121,44.999,5.2149, 0.08395 | 44, pos 1828.4, 37.946,34.551,1.3946, 0.03675  [piece-1 membership changed vs its first frame]
+  52 | 0.9167 | 6 | 89 | 58.723 | 0.078 | 58.525 | 7.759 | 53, pos 11039, 64.473,44.704,3.8301, 0.05941 | 44, pos 1824.1, 37.68,34.316,1.4108, 0.03744  [piece-1 membership changed vs its first frame]
+  53 | 0.9333 | 6 | 89 | 64.202 | 0.521 | 58.675 | 7.188 | 53, pos 7731.3, 67.564,44.699,2.56, 0.03789 | 44, pos 1813, 37.329,34.128,1.4231, 0.03812  [piece-1 membership changed vs its first frame]
+  54 | 0.95 | 6 | 89 | 68.964 | 1.666 | 59.541 | 6.504 | 53, pos 4727.8, 71.363,44.467,1.4899, 0.02088 | 44, pos 1772.4, 36.774,34.071,1.4146, 0.03847  [piece-1 membership changed vs its first frame]
+  55 | 0.9667 | 6 | 89 | 73.431 | 1.843 | 60.428 | 6.045 | 53, pos 1900.2, 75.923,43.886,0.5703, 0.007512 | 44, pos 1747.8, 36.29,34.187,1.4088, 0.03882  [piece-1 membership changed vs its first frame]
+  56 | 0.9833 | 6 | 89 | 78.05 | 1.502 | 61.316 | 5.789 | 53, NEG -957.46, 81.042,43.225,0.27332, 0.003373 | 44, pos 1776.4, 36.377,34.382,1.4203, 0.03904  [piece-1 membership changed vs its first frame]
+  57 | 1 | 6 | 89 | 82.153 | 1.473 | 62.195 | 5.200 | 53, NEG -3645.2, 86.597,42.696,0.9859, 0.01138 | 44, pos 1814.5, 36.901,34.642,1.4194, 0.03847  [piece-1 membership changed vs its first frame]
+
+  summary: piece 1 det<0 in 0 of 55 frames; piece 0 det<0 in 2 of 57; min sv3/sv1 piece 1 3.098e-2; largest one-frame PQ1 step 8.189 deg, median 1.776 deg; angle PQ0-PQ1 over those frames 2.33..179.035 deg; largest one-frame PQ0 step 12.444 deg, median 5.922 deg (all stats over frames where piece 1 has >= 3 nodes; before that PQ[1] is not fitted - nodeFrames keeps a piece of < 3 nodes off the Horn fit)
+
+(3) node turns NF.q vs PQ[1] (and vs PQ[0]): f | t | S3TR#15 | S3BR#13 | S3TL#14
+  1 | 0.0667 | pc0 brk0 vsPQ1 180 vsPQ0 0.691 | pc0 brk0 vsPQ1 180 vsPQ0 0.694 | pc0 brk0 vsPQ1 180 vsPQ0 0.691
+  2 | 0.0833 | pc0 brk0 vsPQ1 180 vsPQ0 0.904 | pc0 brk0 vsPQ1 180 vsPQ0 0.927 | pc0 brk0 vsPQ1 180 vsPQ0 0.904
+  3 | 0.1 | pc1 brk2 vsPQ1 0.354 vsPQ0 2.647 | pc1 brk3 vsPQ1 0.364 vsPQ0 2.655 | pc1 brk2 vsPQ1 0.354 vsPQ0 2.647
+  4 | 0.1167 | pc1 brk2 vsPQ1 0.11 vsPQ0 7.907 | pc1 brk3 vsPQ1 0.111 vsPQ0 7.908 | pc1 brk2 vsPQ1 0.11 vsPQ0 7.907
+  5 | 0.1333 | pc1 brk2 vsPQ1 0.127 vsPQ0 18.768 | pc1 brk3 vsPQ1 0.133 vsPQ0 18.775 | pc1 brk2 vsPQ1 0.127 vsPQ0 18.768
+  6 | 0.15 | pc1 brk2 vsPQ1 0.53 vsPQ0 32.302 | pc1 brk3 vsPQ1 0.532 vsPQ0 32.304 | pc1 brk2 vsPQ1 0.53 vsPQ0 32.302
+  7 | 0.1667 | pc1 brk2 vsPQ1 0.243 vsPQ0 47.064 | pc1 brk3 vsPQ1 0.241 vsPQ0 47.067 | pc1 brk2 vsPQ1 0.243 vsPQ0 47.064
+  8 | 0.1833 | pc1 brk2 vsPQ1 0.297 vsPQ0 62.477 | pc1 brk3 vsPQ1 0.303 vsPQ0 62.482 | pc1 brk2 vsPQ1 0.297 vsPQ0 62.477
+  9 | 0.2 | pc1 brk2 vsPQ1 0.448 vsPQ0 77.439 | pc1 brk3 vsPQ1 0.431 vsPQ0 77.476 | pc1 brk2 vsPQ1 0.448 vsPQ0 77.439
+  10 | 0.2167 | pc1 brk2 vsPQ1 0.407 vsPQ0 92.744 | pc1 brk3 vsPQ1 0.414 vsPQ0 92.757 | pc1 brk2 vsPQ1 0.407 vsPQ0 92.744
+  11 | 0.2333 | pc1 brk2 vsPQ1 0.201 vsPQ0 107.127 | pc1 brk3 vsPQ1 0.204 vsPQ0 107.133 | pc1 brk2 vsPQ1 0.201 vsPQ0 107.127
+  12 | 0.25 | pc1 brk2 vsPQ1 0.292 vsPQ0 121.05 | pc1 brk3 vsPQ1 0.291 vsPQ0 121.05 | pc1 brk2 vsPQ1 0.292 vsPQ0 121.05
+  13 | 0.2667 | pc1 brk2 vsPQ1 0.371 vsPQ0 133.98 | pc1 brk3 vsPQ1 0.369 vsPQ0 133.986 | pc1 brk2 vsPQ1 0.371 vsPQ0 133.98
+  14 | 0.2833 | pc1 brk2 vsPQ1 0.654 vsPQ0 146.452 | pc1 brk3 vsPQ1 0.659 vsPQ0 146.455 | pc1 brk2 vsPQ1 0.654 vsPQ0 146.452
+  15 | 0.3 | pc1 brk2 vsPQ1 0.372 vsPQ0 158.41 | pc1 brk3 vsPQ1 0.369 vsPQ0 158.414 | pc1 brk2 vsPQ1 0.372 vsPQ0 158.41
+  16 | 0.3167 | pc1 brk2 vsPQ1 0.375 vsPQ0 170.067 | pc1 brk3 vsPQ1 0.372 vsPQ0 170.07 | pc1 brk2 vsPQ1 0.375 vsPQ0 170.067
+  17 | 0.3333 | pc1 brk2 vsPQ1 1.037 vsPQ0 178.172 | pc1 brk3 vsPQ1 1.055 vsPQ0 178.156 | pc1 brk2 vsPQ1 1.037 vsPQ0 178.172
+  18 | 0.35 | pc1 brk2 vsPQ1 0.845 vsPQ0 163.254 | pc1 brk3 vsPQ1 0.85 vsPQ0 163.245 | pc1 brk2 vsPQ1 0.845 vsPQ0 163.254
+  19 | 0.3667 | pc1 brk2 vsPQ1 1.555 vsPQ0 148.268 | pc1 brk3 vsPQ1 1.556 vsPQ0 148.266 | pc1 brk2 vsPQ1 1.555 vsPQ0 148.268
+  20 | 0.3833 | pc1 brk2 vsPQ1 2.507 vsPQ0 135.462 | pc1 brk3 vsPQ1 2.506 vsPQ0 135.46 | pc1 brk2 vsPQ1 2.507 vsPQ0 135.462
+  21 | 0.4 | pc1 brk2 vsPQ1 3.798 vsPQ0 122.969 | pc1 brk3 vsPQ1 3.799 vsPQ0 122.966 | pc1 brk2 vsPQ1 3.798 vsPQ0 122.969
+  22 | 0.4167 | pc1 brk2 vsPQ1 3.988 vsPQ0 110.76 | pc1 brk3 vsPQ1 3.986 vsPQ0 110.766 | pc1 brk2 vsPQ1 3.988 vsPQ0 110.76
+  23 | 0.4333 | pc1 brk2 vsPQ1 5.021 vsPQ0 103.796 | pc1 brk3 vsPQ1 5.021 vsPQ0 103.792 | pc1 brk2 vsPQ1 5.021 vsPQ0 103.796
+  24 | 0.45 | pc1 brk2 vsPQ1 6.452 vsPQ0 99.071 | pc1 brk3 vsPQ1 6.448 vsPQ0 99.067 | pc1 brk2 vsPQ1 6.452 vsPQ0 99.071
+  25 | 0.4667 | pc1 brk2 vsPQ1 7.217 vsPQ0 93.703 | pc1 brk3 vsPQ1 7.214 vsPQ0 93.704 | pc1 brk2 vsPQ1 7.217 vsPQ0 93.703
+  26 | 0.4833 | pc1 brk2 vsPQ1 8.156 vsPQ0 90.205 | pc1 brk3 vsPQ1 8.154 vsPQ0 90.204 | pc1 brk2 vsPQ1 8.156 vsPQ0 90.205
+  27 | 0.5 | pc1 brk2 vsPQ1 7.632 vsPQ0 87.23 | pc1 brk3 vsPQ1 7.624 vsPQ0 87.226 | pc1 brk2 vsPQ1 7.632 vsPQ0 87.23
+  28 | 0.5167 | pc1 brk2 vsPQ1 7.023 vsPQ0 83.197 | pc1 brk3 vsPQ1 7.018 vsPQ0 83.194 | pc1 brk2 vsPQ1 7.023 vsPQ0 83.197
+  29 | 0.5333 | pc1 brk2 vsPQ1 6.423 vsPQ0 79.713 | pc1 brk3 vsPQ1 6.424 vsPQ0 79.711 | pc1 brk2 vsPQ1 6.423 vsPQ0 79.713
+  30 | 0.55 | pc1 brk2 vsPQ1 4.332 vsPQ0 76.611 | pc1 brk3 vsPQ1 4.327 vsPQ0 76.608 | pc1 brk2 vsPQ1 4.332 vsPQ0 76.611
+  31 | 0.5667 | pc1 brk2 vsPQ1 2.665 vsPQ0 73.324 | pc1 brk3 vsPQ1 2.66 vsPQ0 73.318 | pc1 brk2 vsPQ1 2.665 vsPQ0 73.324
+  32 | 0.5833 | pc1 brk2 vsPQ1 4.712 vsPQ0 69.808 | pc1 brk3 vsPQ1 4.709 vsPQ0 69.805 | pc1 brk2 vsPQ1 4.712 vsPQ0 69.808
+  33 | 0.6 | pc1 brk2 vsPQ1 3.615 vsPQ0 67.253 | pc1 brk3 vsPQ1 3.618 vsPQ0 67.247 | pc1 brk2 vsPQ1 3.615 vsPQ0 67.253
+  34 | 0.6167 | pc1 brk2 vsPQ1 4.657 vsPQ0 64.694 | pc1 brk3 vsPQ1 4.66 vsPQ0 64.687 | pc1 brk2 vsPQ1 4.657 vsPQ0 64.694
+  35 | 0.6333 | pc1 brk2 vsPQ1 6.691 vsPQ0 61.533 | pc1 brk3 vsPQ1 6.693 vsPQ0 61.526 | pc1 brk2 vsPQ1 6.691 vsPQ0 61.533
+  36 | 0.65 | pc1 brk2 vsPQ1 6.598 vsPQ0 59.051 | pc1 brk3 vsPQ1 6.604 vsPQ0 59.044 | pc1 brk2 vsPQ1 6.598 vsPQ0 59.051
+  37 | 0.6667 | pc1 brk2 vsPQ1 7.115 vsPQ0 56.969 | pc1 brk3 vsPQ1 7.119 vsPQ0 56.962 | pc1 brk2 vsPQ1 7.115 vsPQ0 56.969
+  38 | 0.6833 | pc1 brk2 vsPQ1 7.827 vsPQ0 54.3 | pc1 brk3 vsPQ1 7.831 vsPQ0 54.293 | pc1 brk2 vsPQ1 7.827 vsPQ0 54.3
+  39 | 0.7 | pc1 brk2 vsPQ1 7.728 vsPQ0 51.854 | pc1 brk3 vsPQ1 7.736 vsPQ0 51.847 | pc1 brk2 vsPQ1 7.728 vsPQ0 51.854
+  40 | 0.7167 | pc1 brk2 vsPQ1 8.155 vsPQ0 49.742 | pc1 brk3 vsPQ1 8.161 vsPQ0 49.732 | pc1 brk2 vsPQ1 8.155 vsPQ0 49.742
+  41 | 0.7333 | pc1 brk2 vsPQ1 7.371 vsPQ0 47.399 | pc1 brk3 vsPQ1 7.383 vsPQ0 47.387 | pc1 brk2 vsPQ1 7.371 vsPQ0 47.399
+  42 | 0.75 | pc1 brk2 vsPQ1 5.999 vsPQ0 44.47 | pc1 brk3 vsPQ1 6.008 vsPQ0 44.462 | pc1 brk2 vsPQ1 5.999 vsPQ0 44.47
+  43 | 0.7667 | pc1 brk2 vsPQ1 5.589 vsPQ0 41.567 | pc1 brk3 vsPQ1 5.593 vsPQ0 41.562 | pc1 brk2 vsPQ1 5.589 vsPQ0 41.567
+  44 | 0.7833 | pc1 brk2 vsPQ1 4.036 vsPQ0 39.543 | pc1 brk3 vsPQ1 4.035 vsPQ0 39.536 | pc1 brk2 vsPQ1 4.036 vsPQ0 39.543
+  45 | 0.8 | pc1 brk2 vsPQ1 3.304 vsPQ0 37.24 | pc1 brk3 vsPQ1 3.309 vsPQ0 37.232 | pc1 brk2 vsPQ1 3.304 vsPQ0 37.24
+  46 | 0.8167 | pc1 brk2 vsPQ1 4.011 vsPQ0 35.539 | pc1 brk3 vsPQ1 4.012 vsPQ0 35.535 | pc1 brk2 vsPQ1 4.011 vsPQ0 35.539
+  47 | 0.8333 | pc1 brk2 vsPQ1 2.371 vsPQ0 36.796 | pc1 brk3 vsPQ1 2.371 vsPQ0 36.788 | pc1 brk2 vsPQ1 2.371 vsPQ0 36.796
+  48 | 0.85 | pc1 brk2 vsPQ1 2.438 vsPQ0 38.519 | pc1 brk3 vsPQ1 2.433 vsPQ0 38.517 | pc1 brk2 vsPQ1 2.438 vsPQ0 38.519
+  49 | 0.8667 | pc1 brk2 vsPQ1 3.263 vsPQ0 41.24 | pc1 brk3 vsPQ1 3.261 vsPQ0 41.24 | pc1 brk2 vsPQ1 3.263 vsPQ0 41.24
+  50 | 0.8833 | pc1 brk2 vsPQ1 2.329 vsPQ0 46.809 | pc1 brk3 vsPQ1 2.326 vsPQ0 46.803 | pc1 brk2 vsPQ1 2.329 vsPQ0 46.809
+  51 | 0.9 | pc1 brk2 vsPQ1 2.599 vsPQ0 52.445 | pc1 brk3 vsPQ1 2.595 vsPQ0 52.442 | pc1 brk2 vsPQ1 2.599 vsPQ0 52.445
+  52 | 0.9167 | pc1 brk2 vsPQ1 2.892 vsPQ0 58.045 | pc1 brk3 vsPQ1 2.888 vsPQ0 58.044 | pc1 brk2 vsPQ1 2.892 vsPQ0 58.045
+  53 | 0.9333 | pc1 brk2 vsPQ1 2.999 vsPQ0 63.427 | pc1 brk3 vsPQ1 2.999 vsPQ0 63.414 | pc1 brk2 vsPQ1 2.999 vsPQ0 63.427
+  54 | 0.95 | pc1 brk2 vsPQ1 2.732 vsPQ0 68.007 | pc1 brk3 vsPQ1 2.73 vsPQ0 68.005 | pc1 brk2 vsPQ1 2.732 vsPQ0 68.007
+  55 | 0.9667 | pc1 brk2 vsPQ1 2.053 vsPQ0 72.465 | pc1 brk3 vsPQ1 2.051 vsPQ0 72.462 | pc1 brk2 vsPQ1 2.053 vsPQ0 72.465
+  56 | 0.9833 | pc1 brk2 vsPQ1 2.574 vsPQ0 76.308 | pc1 brk3 vsPQ1 2.575 vsPQ0 76.304 | pc1 brk2 vsPQ1 2.574 vsPQ0 76.308
+  57 | 1 | pc1 brk2 vsPQ1 2.97 vsPQ0 80.076 | pc1 brk3 vsPQ1 2.971 vsPQ0 80.074 | pc1 brk2 vsPQ1 2.97 vsPQ0 80.076
+
+(4) the covering triangles t1558-t1560 of the body cover group(s): held-from frame, and the biggest angle between its corners' onNodes turns over 0-1 s
+  group 22 t1558: held from f3 (t 0.1 s); corners' pieces (vp) at first 0,0,0 / last 0,1,1; biggest corner-turn angle 177.394 deg at f19 (t 0.3667); dead 0
+    per frame maxAng: f1:0.025 f2:0.023 f3:1.736H f4:5.297H f5:11.557H f6:22.586H f7:34.551H f8:46.794H f9:60.345H f10:73.947H f11:84.461H f12:95.925H f13:108.39H f14:119.531H f15:131.761H f16:144.001H f17:154.425H f18:168.092H f19:177.394H f20:166.303H f21:155.192H f22:143.034H f23:137.802H f24:134.628H f25:128.953H f26:125.525H f27:122.869H f28:118.435H f29:115.374H f30:112.547H f31:108.684H f32:105.479H f33:102.327H f34:98.98H f35:95.791H f36:93.08H f37:90.205H f38:87.054H f39:83.912H f40:81.138H f41:78.439H f42:75.365H f43:71.965H f44:69.014H f45:65.487H f46:62.207H f47:59.113H f48:54.94H f49:50.375H f50:46.536H f51:42.593H f52:38.252H f53:33.669H f54:28.534H f55:23.602H f56:18.45H f57:13.751H
+  group 22 t1559: held from f3 (t 0.1 s); corners' pieces (vp) at first 0,0,0 / last 0,1,1; biggest corner-turn angle 177.394 deg at f19 (t 0.3667); dead 0
+    per frame maxAng: f1:0.027 f2:0.025 f3:1.736H f4:5.297H f5:11.557H f6:22.586H f7:34.551H f8:46.794H f9:60.345H f10:73.947H f11:84.461H f12:95.925H f13:108.39H f14:119.531H f15:131.761H f16:144.001H f17:154.425H f18:168.092H f19:177.394H f20:166.303H f21:155.192H f22:143.034H f23:137.802H f24:134.628H f25:128.953H f26:125.525H f27:122.869H f28:118.435H f29:115.374H f30:112.547H f31:108.684H f32:105.479H f33:102.327H f34:98.98H f35:95.791H f36:93.08H f37:90.205H f38:87.054H f39:83.912H f40:81.138H f41:78.439H f42:75.365H f43:71.965H f44:69.014H f45:65.487H f46:62.207H f47:59.113H f48:54.94H f49:50.375H f50:46.536H f51:42.593H f52:38.252H f53:33.669H f54:28.534H f55:23.602H f56:18.45H f57:13.751H
+  group 22 t1560: held from f3 (t 0.1 s); corners' pieces (vp) at first 0,0,0 / last 0,1,1; biggest corner-turn angle 177.394 deg at f19 (t 0.3667); dead 0
+    per frame maxAng: f1:0.03 f2:0.028 f3:1.736H f4:5.297H f5:11.557H f6:22.586H f7:34.551H f8:46.794H f9:60.345H f10:73.947H f11:84.461H f12:95.925H f13:108.39H f14:119.531H f15:131.761H f16:144.001H f17:154.425H f18:168.092H f19:177.394H f20:166.303H f21:155.192H f22:143.034H f23:137.802H f24:134.628H f25:128.953H f26:125.525H f27:122.869H f28:118.435H f29:115.374H f30:112.547H f31:108.684H f32:105.479H f33:102.326H f34:98.98H f35:95.791H f36:93.08H f37:90.205H f38:87.054H f39:83.912H f40:81.138H f41:78.439H f42:75.365H f43:71.965H f44:69.014H f45:65.487H f46:62.207H f47:59.113H f48:54.94H f49:50.375H f50:46.536H f51:42.593H f52:38.252H f53:33.669H f54:28.534H f55:23.602H f56:18.45H f57:13.751H
