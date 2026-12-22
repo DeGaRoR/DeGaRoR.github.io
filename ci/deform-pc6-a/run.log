@@ -210,3 +210,8 @@ From https://github.com/DeGaRoR/DeGaRoR.github.io
  side 1: rolling 1.80 m/s, turned 140 deg | worst push/limit #385 AXLER-S1BR 1.8/4.6 kN=0.40, #384 AXLER-S0BR 0.8/2.9 kN=0.28, #388 AXLER-S0TR 1.9/7.8 kN=0.24 | real: bent 0 broken 0 set 0.00 %
 == jodel_2026-09-20_corrected.json mass 470 kg, certified in 33 s, largest certified pull 20 kN
  side -1: rolling 1.94 m/s, turned -153 deg | worst push/limit #480 AXLEL-S1BL 1.5/4.4 kN=0.34, #482 AXLER-S0BR 1.1/6.9 kN=0.16, #479 AXLEL-S0BL 1.1/6.9 kN=0.15 | real: bent 0 broken 0 set 0.00 %
+ side 1: rolling 1.94 m/s, turned 99 deg | worst push/limit #483 AXLER-S1BR 1.5/4.4 kN=0.34, #481 AXLEL-S0BR 0.5/2.7 kN=0.20, #479 AXLEL-S0BL 1.2/6.9 kN=0.17 | real: bent 0 broken 0 set 0.00 %
+== beaver_2026-12-04.json mass 1268 kg, certified in 33 s, largest certified pull 419 kN
+ side -1: rolling 1.84 m/s, turned -157 deg | worst push/limit #442 AXLEL-S0BL 2.3/9.6 kN=0.25, #447 AXLER-S0BL 2.0/9.3 kN=0.21, #445 AXLER-S0BR 1.9/9.6 kN=0.20 | real: bent 7 broken 16 set 0.61 %
+ side 1: rolling 1.84 m/s, turned -11 deg | worst push/limit #445 AXLER-S0BR 5.2/9.6 kN=0.55, #452 TW-S7BR 2.1/5.4 kN=0.39, #444 AXLEL-S0BR 2.9/9.3 kN=0.31 | real: bent 1 broken 16 set 0.71 %
+== cessna172r_2026-11-08.json mass 1069 kg, certified in 36 s, largest certified pull 50 kN
