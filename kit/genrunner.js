@@ -2,7 +2,7 @@
 // cmds run from the repo root of the job's worktree; verdicts only from each gate's own GATE line
 const fs=require('fs'),path=require('path'),os=require('os'),{spawnSync}=require('child_process');
 const job=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));const W='/workspace/worker6',ID=job.id,REPO='/workspace/DeGaRoR.github.io';
-const WT='/workspace/wt-'+ID,LOG=W+'/logs-'+ID,OUT=W+'/out-'+ID,OD=OUT+'/ci/'+ID,OUTB=job.out||('claude/ci-results-'+ID);
+const WT='/workspace/wt-'+ID,LOG=W+'/logs-'+ID,OUT=W+'/out-'+ID,OD=OUT+'/ci/'+(job.outDir||ID),OUTB=job.out||('claude/ci-results-'+ID);
 const {parseLog,merge}=require('./summarize.js');const now=()=>new Date().toISOString().replace(/\.\d+Z/,'Z');
 fs.mkdirSync(LOG,{recursive:true});const RUN=LOG+'/run.log';fs.writeFileSync(RUN,'');
 const meta=[`job ${ID} from ${job.from}`,`ref ${job.ref} (${job.refName||''})${job.build?' [build]':''}`,`worker WORKER-6, nproc ${os.cpus().length}, node ${process.version}`,`start ${now()}`];
@@ -33,7 +33,7 @@ function publish(progress){const {c,out,fails}=rows();
     if(job.collect)for(const c of job.collect){if(!fs.existsSync(c.dir))continue;fs.mkdirSync(OD+'/'+c.to,{recursive:true});for(const f of fs.readdirSync(c.dir))if(new RegExp(c.match||'.').test(f)&&fs.statSync(c.dir+'/'+f).isFile())fs.copyFileSync(c.dir+'/'+f,OD+'/'+c.to+'/'+f);}
     sh(`git add -A ci && git commit -qm "ci ${ID}: ${progress.replace(/"/g,"'")}" && for i in 1 2 3 4 5; do git push -q origin HEAD:${OUTB} && break; sleep $((i*4)); done`,OUT,{stdio:'inherit'});
     spawnSync(W+'/status.sh',[`${ID} (${job.from}; ref ${job.ref.slice(0,9)})`,`${now()} ${ID}: ${progress}`],{stdio:'inherit'});return;}
-  fs.writeFileSync(OD+'/summary.txt',head+'\n'+out.join('\n')+`\n\ntotals: PASS ${c.PASS} / FAIL ${c.FAIL} / NO VERDICT ${c['NO VERDICT']} / SKIPPED ${c.SKIPPED}${c.SKIP?' / gate-own SKIP '+c.SKIP:''}${c.pending?' / not run yet '+c.pending:''} of ${order.length}\n`+(fails.length?'\n== every FAIL / NO VERDICT row, word for word:\n'+fails.join('\n')+'\n':''));
+  fs.writeFileSync(OD+'/summary.txt',head+'\n'+out.join('\n')+`\n\ntotals: PASS ${c.PASS} / FAIL ${c.FAIL} / NO VERDICT ${c['NO VERDICT']} / SKIPPED ${c.SKIPPED}${c.SKIP?' / gate-own SKIP '+c.SKIP:''}${c.pending?' / not run yet '+c.pending:''} of ${order.length}\n`+(fails.length?'\n== every FAIL / NO VERDICT row, word for word:\n'+fails.join('\n')+'\n':'')+(job.appendFile&&fs.existsSync(job.appendFile)?'\n'+fs.readFileSync(job.appendFile,'utf8'):''));
   if(job.fullRows){let blk='';for(const f of fs.readdirSync(LOG).sort())if(/^G\d+\.log$/.test(f)){const t=fs.readFileSync(LOG+'/'+f,'utf8');for(const id of order){const m=new RegExp('^=== '+id+' ===$([\\s\\S]*?)(?=^=== |^──────── summary)','m').exec(t);if(m)blk+=`\n== ${id}: its whole output, verbatim (every row, ok and FAIL), from ${f}:\n${m[1].replace(/^\n/,'')}`;}}if(blk)fs.appendFileSync(OD+'/summary.txt',blk);}
   if(job.logTxt)fs.copyFileSync(RUN,OD+'/log.txt');
   for(const f of fs.readdirSync(LOG))if(f.endsWith('.log'))fs.copyFileSync(LOG+'/'+f,OD+'/'+(f==='run.log'&&job.runLogAs?job.runLogAs:f));fs.writeFileSync(OD+'/meta.txt',meta.join('\n')+'\n');

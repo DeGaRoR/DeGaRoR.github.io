@@ -1,0 +1,15 @@
+{
+ "id": "a0-labwater-cmp-base",
+ "from": "A0 Integration (A0's fork): compare for a0-labwater-1's reds, side (a) = the lab-water branch's base",
+ "ref": "6be44eee7559bfa1020f561182e6346ccb809e69",
+ "refName": "claude/a0-labmenu (built locally, never committed)",
+ "build": true,
+ "cmds": [
+  "node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=$(( $(nproc) - 1 )) --only=SKIS,STOL,BEAMSIMD"
+ ],
+ "skipped": {
+  "WATERDAMP": "SKIPPED-TIMING (its red row in a0-labwater-1 is a wall-clock row: 'the median frame sinking 4.04 ms within 2 x the floating ditch's 1.32 ms'; WORKER-6's rule refuses gates with a wall-clock limit)"
+ },
+ "outDir": "a0-labwater-cmp/base",
+ "out": "claude/ci-results-a0-labwater-cmp"
+}
