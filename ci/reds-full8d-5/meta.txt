@@ -52,3 +52,5 @@ line 11 start 2026-12-22T14:40:11Z end 2026-12-22T15:50:13Z exit 1 :: node tools
 LINEDONE 11
 line 12 start 2026-12-22T15:50:13Z end 2026-12-22T15:55:26Z exit 0 :: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
 LINEDONE 12
+line 13 start 2026-12-22T15:55:26Z end 2026-12-22T16:00:05Z exit 0 :: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RECDIVERGE
+LINEDONE 13

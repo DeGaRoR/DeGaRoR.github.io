@@ -215,7 +215,9 @@ TUTORFLY         PASS       line 11
     GATE TUTORFLY: PASS
 WS087            PASS       line 12
     GATE WS087: PASS
-line 13: running (not counted yet)
+RECDIVERGE       PASS       line 13
+    GATE RECDIVERGE: PASS
+line 14: running (not counted yet)
 
-gate rows so far: PASS 68 / FAIL 12 / NO VERDICT 0 / SKIP 0
+gate rows so far: PASS 69 / FAIL 12 / NO VERDICT 0 / SKIP 0
 DERIVED planes: PASS 0 / FAIL 0 / NO VERDICT 0
