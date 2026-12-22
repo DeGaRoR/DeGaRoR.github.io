@@ -1,4 +1,4 @@
-a0-hp-2: line 20/26 in 04:19:26
+a0-hp-2: line 21/26 in 04:35:25
 a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs 0978653a1, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -123,7 +123,7 @@ L17 SIMWORKER-FLOAT  PASS
 L18 HITBOX           PASS
 L19 RECDIVERGE       PASS
 L20 BETA             FAIL
-L21 STRIPWORKER      not run yet
+L21 STRIPWORKER      PASS
 L22 SIMWORKER-PAGE   not run yet
 L23 SIMWORKER-PLACE  not run yet
 L24 CLOUDSOFT        not run yet
@@ -261,5 +261,6 @@ note: EDBUGS, ROLLANIM, GLIDE print two GATE lines, one of information and one "
 == L20.log: ===== LINE 20/26 2026-12-22T04:12:24Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA -> ===== EXIT 1 2026-12-22T04:19:26Z
   BETA FAIL rows, word for word:
         FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+== L21.log: ===== LINE 21/26 2026-12-22T04:19:30Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER -> ===== EXIT 0 2026-12-22T04:35:25Z
 
-counts so far: PASS 98 / FAIL 19 / NO VERDICT 0
+counts so far: PASS 99 / FAIL 19 / NO VERDICT 0
