@@ -1,0 +1,109 @@
+[run_gates] 0/15 jobs done · running COOL 30 s, PROCURE 30 s
+[run_gates] 0/15 jobs done · running COOL 60 s, PROCURE 60 s
+[run_gates] 0/15 jobs done · running COOL 90 s, PROCURE 90 s
+[run_gates] 1/15 jobs done · running COOL 120 s, BUGBATCH 2 s
+=== BUILD ===
+  ok     the clock, the date and the run all ride the save envelope
+
+GATE BUILD: PASS
+=== EDBUGS ===
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+=== FIT ===
+field index: 7080 samples, 38094 hits, walked both ways, 0 differ
+  332 fittings measured on 6 builds (fuselage against the mesh, cowl against its own surface), 50 on the wing checked as declarations and drawn in the page
+GATE FIT: PASS
+=== FRAMES ===
+  ok     PROFILE page {"frPaxBulgeH":-0.2,"frPaxLoops":2}: bends 4 run rings only, cage closed
+  ok     PROFILE page: one bay — inert without loops, a former loop with them
+GATE FRAMES: PASS
+[run_gates] 11/15 jobs done · running BUGBATCH 32 s, DESIGN 2 s
+[run_gates] 14/15 jobs done · running BUGBATCH 62 s
+=== BUGBATCH ===
+  ok   WS-519: carbon_cub_ss: deeper moves the scoop into the body, shallower out of it - mean y -0.2876, depth 1 +0.0315, depth 0 -0.0193 m
+  ok   WS-519: carbon_cub_ss: not following, the depth moves nothing - same bytes
+GATE BUGBATCH: PASS
+=== COWL ===
+  ok   a firewall too small for the engine is REPORTED, not drawn silently  radial cowl: the firewall is too small — 0.64 m across where this engine needs 1.75 m
+  ok   ...and the taper still stops at the row's own limit  1.15
+GATE COWL: PASS
+=== ENGID ===
+  ok     P&W PT6A-34: no installation row moves the facts or the name
+  ok     pipistrel E-811: no installation row moves the facts or the name
+GATE ENGID: PASS
+=== ENGINEDIALS ===
+  ok     every official / candidate / validated build (31) carries a stiffness on the row and the constants
+  ok     the row's writer moves the row and writes spec.prop.pitch (GARAGE_SPEC.update, the design tiles' and the kit's call)
+GATE ENGINEDIALS: PASS
+=== STARTER ===
+3 starters, 4 architectures, 3 doors
+GATE STARTER: PASS
+=== SAVE ===
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1179 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== COOL ===
+  ok     list:7 Rufus (bare): a normal reading
+  ok     the cockpit's needle reads it
+GATE COOL: PASS
+=== PARTS ===
+  ceilingLoop by zone: tail 240, boom 120, pax 16, taper 8, cabin 12, front 36
+  floorLoop by zone: tail 256, boom 144, pax 168, cabin 292, nose 272, taper 8, aftCabin 16, aftDeck 8, front 36
+GATE PARTS: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 291 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== TECH ===
+  ok   the same aeroplane without the occasion flag is not listed at segment 1
+all tech rows hold
+GATE TECH: PASS
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+
+──────── summary ────────
+BUILD     PASS     1.4 s
+EDBUGS    PASS     2.3 s
+FIT       PASS     7.4 s
+FRAMES    PASS     6.6 s
+BUGBATCH  PASS    66.0 s
+COWL      PASS     0.3 s
+ENGID     PASS     0.1 s
+ENGINEDIALS PASS     0.2 s
+STARTER   PASS     0.7 s
+SAVE      PASS     0.8 s
+COOL      PASS   122.7 s
+PARTS     PASS     6.1 s
+DESIGN    PASS    10.3 s
+TECH      PASS     1.3 s
+PROCURE   PASS   118.4 s
+total            344.6 s
+wall             184.5 s  (jobs 2)
+
+BATTERY: PASS
+=== ws519 rows verbose
+WS-006 the round body's front section is a part of its own
+  ok   WS-006: a part owns the 'front' zone and claims the round body's front rows (the Nose does not) - front "Front section": 6 of 6 rows; the Nose keeps 0
+  ok   WS-006: tigermoth_2026-10: every Front section row reads a number
+  ok   WS-006: tigermoth_2026-10: a click on the forward decking selects the Front section - the decking at z 2.88 answers front (zones front cabin pax taper boom tail)
+  ok   WS-006: stearman_2026-10: every Front section row reads a number
+  ok   WS-006: stearman_2026-10: a click on the forward decking selects the Front section - the decking at z 3.18 answers front (zones front cabin pax taper boom tail)
+  ok   WS-006: camel_2026-10: every Front section row reads a number
+  ok   WS-006: camel_2026-10: a click on the forward decking selects the Front section - the decking at z 2.84 answers front (zones front cabin pax boom tail)
+  ok   WS-006: roadster_2026-11: every Front section row reads a number
+  ok   WS-006: roadster_2026-11: a click on the forward decking selects the Front section - the decking at z 2.88 answers front (zones front cabin pax tail)
+  ok   WS-006: minimax_2026-12-04: every Front section row reads a number
+  ok   WS-006: minimax_2026-12-04: a click on the forward decking selects the Front section - the decking at z 2.71 answers front (zones front cabin pax boom tail)
+WS-519 a following scoop's depth into the fuselage
+  ok   WS-519: following, the depth row shows and the distance row (which moves nothing there) does not - depth true, distance false
+  ok   WS-519: not following, the distance row as it was and no depth row - distance true, depth false
+  ok   WS-519: the depth row reads the third while the key is absent - absent 0.3333333333333333
+  ok   WS-519: cessna172r_2026-11-08: absent draws the scoop it drew, and a third set draws the same - absent = deleted true, third 0.0e+0 m
+  ok   WS-519: cessna172r_2026-11-08: deeper moves the scoop into the body, shallower out of it - mean y -0.2429, depth 1 +0.0148, depth 0 -0.0091 m
+  ok   WS-519: cessna172r_2026-11-08: not following, the depth moves nothing - same bytes
+  ok   WS-519: carbon_cub_ss: absent draws the scoop it drew, and a third set draws the same - absent = deleted true, third 0.0e+0 m
+  ok   WS-519: carbon_cub_ss: deeper moves the scoop into the body, shallower out of it - mean y -0.2876, depth 1 +0.0315, depth 0 -0.0193 m
+  ok   WS-519: carbon_cub_ss: not following, the depth moves nothing - same bytes
+GATE BUGBATCH: PASS
+BBEXIT=0

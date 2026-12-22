@@ -1,0 +1,49 @@
+ws519-bb2 on 6f4bef69c: PASS 15 / FAIL 0 / NO VERDICT 0 of 15 gates; _bugbatch_check --only ws519,ws006: exit 0, GATE BUGBATCH: PASS
+
+Build (node tools/build.js): exit 0. HEAD verified 6f4bef69c73cf47b3de05e84eaa9c62bb0aec427.
+
+Gate verdicts (each from its own GATE line in run.log):
+GATE BUILD: PASS
+GATE EDBUGS: PASS
+GATE FIT: PASS
+GATE FRAMES: PASS
+GATE BUGBATCH: PASS
+GATE COWL: PASS
+GATE ENGID: PASS
+GATE ENGINEDIALS: PASS
+GATE STARTER: PASS
+GATE SAVE: PASS
+GATE COOL: PASS
+GATE PARTS: PASS
+GATE DESIGN: PASS
+GATE TECH: PASS
+GATE PROCURE: PASS
+
+FAIL rows: none (no FAIL row in run.log). run_gates summary: BATTERY: PASS
+
+BUGBATCH now prints its own GATE line: yes - "GATE BUGBATCH: PASS" in the battery (no "g.setAttribute is not a function" crash in run.log), and again in the verbose run.
+
+Verbose section (_bugbatch_check.js --only ws519,ws006), rows word for word:
+WS-006 the round body's front section is a part of its own
+  ok   WS-006: a part owns the 'front' zone and claims the round body's front rows (the Nose does not) - front "Front section": 6 of 6 rows; the Nose keeps 0
+  ok   WS-006: tigermoth_2026-10: every Front section row reads a number
+  ok   WS-006: tigermoth_2026-10: a click on the forward decking selects the Front section - the decking at z 2.88 answers front (zones front cabin pax taper boom tail)
+  ok   WS-006: stearman_2026-10: every Front section row reads a number
+  ok   WS-006: stearman_2026-10: a click on the forward decking selects the Front section - the decking at z 3.18 answers front (zones front cabin pax taper boom tail)
+  ok   WS-006: camel_2026-10: every Front section row reads a number
+  ok   WS-006: camel_2026-10: a click on the forward decking selects the Front section - the decking at z 2.84 answers front (zones front cabin pax boom tail)
+  ok   WS-006: roadster_2026-11: every Front section row reads a number
+  ok   WS-006: roadster_2026-11: a click on the forward decking selects the Front section - the decking at z 2.88 answers front (zones front cabin pax tail)
+  ok   WS-006: minimax_2026-12-04: every Front section row reads a number
+  ok   WS-006: minimax_2026-12-04: a click on the forward decking selects the Front section - the decking at z 2.71 answers front (zones front cabin pax boom tail)
+WS-519 a following scoop's depth into the fuselage
+  ok   WS-519: following, the depth row shows and the distance row (which moves nothing there) does not - depth true, distance false
+  ok   WS-519: not following, the distance row as it was and no depth row - distance true, depth false
+  ok   WS-519: the depth row reads the third while the key is absent - absent 0.3333333333333333
+  ok   WS-519: cessna172r_2026-11-08: absent draws the scoop it drew, and a third set draws the same - absent = deleted true, third 0.0e+0 m
+  ok   WS-519: cessna172r_2026-11-08: deeper moves the scoop into the body, shallower out of it - mean y -0.2429, depth 1 +0.0148, depth 0 -0.0091 m
+  ok   WS-519: cessna172r_2026-11-08: not following, the depth moves nothing - same bytes
+  ok   WS-519: carbon_cub_ss: absent draws the scoop it drew, and a third set draws the same - absent = deleted true, third 0.0e+0 m
+  ok   WS-519: carbon_cub_ss: deeper moves the scoop into the body, shallower out of it - mean y -0.2876, depth 1 +0.0315, depth 0 -0.0193 m
+  ok   WS-519: carbon_cub_ss: not following, the depth moves nothing - same bytes
+GATE BUGBATCH: PASS
