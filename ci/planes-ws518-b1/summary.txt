@@ -1,10 +1,10 @@
-IN PROGRESS - JOB planes-ws518-b1 (212015fd8, the base). CARDS: SKIPPED-BROWSER (its page part launches Chromium; node only here). Verdicts only from each gate's own GATE line (every shard).
+IN PROGRESS - JOB planes-ws518-b1 (212015fd8, the base). CARDS: its node part only (--no-browser), on * Planes' ask; its Chrome part (D) is not run here. Verdicts only from each gate's own GATE line (every shard).
 Run in two batches: batch 1 (all 13) ran beside planes-ws518-a1 and was stopped at 17:33Z after an out-of-memory kill (4 DERIVED shards at once); its finished gates STOL, GEN, UISMOKE stand. Batch 2 ran the other 10 (run_batch2.log), beside the reds-dsim-bis-2 bisect.
 
 gate verdicts  (each gate's own GATE line, every shard):
 COWL           pending
 COOL           pending
-CARDS          SKIPPED-BROWSER
+CARDS          PASS - node part only: node tools/_cards_check.js --no-browser (S1 the scan, S2 the cards' own rules); D, the Chrome boxes, not run (cards.log)
 JOIN           pending
 JOINPARITY     pending
 STOL           PASS  [PASS]
