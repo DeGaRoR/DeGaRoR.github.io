@@ -1,13 +1,12 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T16:08:42Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 8.17 7.72 6.66
+- State: ALIVE. Updated: 2026-12-22T16:25:17Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 8.04 7.76 7.71
 
 ## Running now (here)
 - reds-ws189-walk-a (* A0 REDS) ref=903e53373: walk189.sh over 8dec759d6 c3c35c5d2 d5989519e 653ea66fc 1fc21c4e9, own worktree -> claude/ci-results-reds-ws189-walk-a
 - reds-ws189-walk-b: NO HELPER (all 5 spawns used) - WORKER-10 runs it ITSELF, side by side, own worktree, walk189.sh over 13096de6a 612192425 7a4bed598 90a50484c 45573ee66 -> claude/ci-results-reds-ws189-walk-b
     (walk-b starts once walk-a is inside its first obstacle check: the script writes a fixed /tmp/ws189.patch at its start, which the other run reads at every step.)
-- deform-noseleg-p2 (Deform) ref=38fdd3d5a (now pushed; the earlier NOT RUN note on its branch is superseded) [build]: scardrop/scardrop2 probes + the scar check whole (scar_full.log) -> claude/ci-results-deform-noseleg-p2
 
 ## Dropped (as the requesters asked)
 - deform-ws189-3 (CARD edcf26ae4 vs master; and its built-files branch, which I would have declined anyway): dropped before it started (Deform: OBSTACLE moved to REDS). Nothing pushed.
@@ -55,6 +54,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-noseleg-p2  38fdd3d5a [build]: probes exit 0; GATE DMGSCAR: FAIL (2 of 111), the same 2 rows as on 3519924c4 (the 6 m/s drop onto the wheels records nothing; 4L the live trail, 240 strokes); scar_full.log pushed -> claude/ci-results-deform-noseleg-p2
 - reds-ws189-k-1 (* A0 REDS) 2d8c8e22e [build]: _obstacle_check with AEROK 1/2/3: GATE OBSTACLE FAIL on all three, the same one row (beam: a hull node 0.06 m over the deck); the three logs are identical but for one timing line -> claude/ci-results-reds-ws189-k-1
 - reds-ws189-3ab (* A0 REDS) 2d8c8e22e: A (cut 579fb232f) vs B (WS-189 on the cut): the SAME verdict on all 10 gates (10 FAIL each, TAXICLEAR shards FAIL/FAIL/FAIL/PASS both); same FAIL rows on 8 gates; OBSTACLE differs (A: the wall rebound row; B: the beam row); DMGLOOK's 2 rows differ but are wall-clock rows (flagged) -> claude/ci-results-reds-ws189-3ab
 - reds-rb3b-1 (* A0 REDS) 86206e6c4 [build]: REALBAND FAIL, 2 rows (pa18f, petrel42 moved: the core changed 3fce4451 -> 0db1318a). NO HELPER: all 5 spawns used; WORKER-10 ran it itself -> claude/ci-results-reds-rb3b-1
