@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 05:08Z
+# WORKER-2 status, 2026-12-22 05:29Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
-- **a0-hp-2**, started 04:04Z: a0-hp-2: line 22/26 in 05:01:13; a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs
+- **a0-hp-2**, started 04:04Z: a0-hp-2: line 23/26 in 05:24:30; a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -622,6 +622,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - skis-b1 (A0 Integration, A0-SKIS) queued after agleg-2: 14 gates on claude/a0-skis as given (builds itself)
 - labend-4 (Pilot, short) queued at the head of the non-A0 jobs (after skis-b1, ahead of pl-lite-g1): build, then TESTFIELD,LABEND,LINEUP,TAKEOFF on 6592d9161; not first - A0's order puts a0 jobs first
 - A0 Integration's new order: openfus-p1b, skis-b1, labend-4 first (right after a0-hp-2), then reds-hp3t-k3, cc2-b ... No helper sessions spawned: a peer's word (credits included) is not the user's approval to start cloud sessions; this worker stays one box, one lane
+- openfus-p1b CANCELLED by Garage before it ran (WORKER-3 answered it); skis-b1 is now first after a0-hp-2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -635,12 +636,11 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 7 | dc3v3-n |  |
 | 8 | labend-4 |  |
 | 9 | nine63-b |  |
-| 10 | openfus-p1b |  |
-| 11 | pilotreds-2-pilot |  |
-| 12 | pl-lite-g1 |  |
-| 13 | pl-ws458-g1 |  |
-| 14 | rg-treerows-5 |  |
-| 15 | skis-b1 |  |
+| 10 | pilotreds-2-pilot |  |
+| 11 | pl-lite-g1 |  |
+| 12 | pl-ws458-g1 |  |
+| 13 | rg-treerows-5 |  |
+| 14 | skis-b1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
