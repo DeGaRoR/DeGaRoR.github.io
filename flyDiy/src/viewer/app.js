@@ -22451,7 +22451,8 @@
       root: null, grp: null, per: new Map(), groups: new Map(), hidden: [], active: false,
       stats() { let merged = 0, meshes = 0, solo = 0; for (const g of this.groups.values()) if (g.mesh) { merged++; meshes += g.members.length; }
         for (const e of this.per.values()) if (e.ok && !e.batched) solo++;
-        return { on: this.on, groups: merged, meshesMerged: meshes, solo, builds: this.built, lastMs: this.lastMs }; } };
+        let collapsed = 0; for (const g of this.groups.values()) if (g.ownMat) collapsed++;
+        return { on: this.on, groups: merged, collapsed, meshesMerged: meshes, solo, builds: this.built, lastMs: this.lastMs }; } };
     const STOCK = m => m && (m.isMeshStandardMaterial || m.isMeshPhysicalMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial || m.isMeshBasicMaterial || m.isMeshMatcapMaterial || m.isMeshToonMaterial);
     const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
     function eligible(o, rootLayers) {
@@ -22466,19 +22467,36 @@
       for (const k in g.attributes) { const a = g.attributes[k]; if (a.isInterleavedBufferAttribute || a.isInstancedBufferAttribute || !a.array) return false; }
       return true;
     }
-    // a mesh's pose and contents, as one number (its world matrix, material, geometry and the geometry's versions)
-    const f32 = new Float32Array(1), u32 = new Uint32Array(f32.buffer);
-    function sig(o) {
-      let h = (o.material.id * 2654435761) ^ (o.geometry.id * 40503);
-      const e = o.matrixWorld.elements; for (let i = 0; i < 16; i++) { f32[0] = e[i]; h = Math.imul(h ^ u32[0], 16777619); }
-      const g = o.geometry; for (const k in g.attributes) h = Math.imul(h ^ (g.attributes[k].version + 7), 16777619);
-      if (g.index) h = Math.imul(h ^ (g.index.version + 13), 16777619);
-      return h >>> 0;
+    // has the mesh changed since the last look (its world matrix, material, geometry, the geometry's versions)? Plain compares
+    // against its record - the HP's profile: a hash of every mesh every frame was 5 ms of a 41 ms frame
+    function changed(o, e) {
+      const m = o.matrixWorld.elements, w = e.mw, g = o.geometry; let ch = o.material !== e.m || g !== e.g;
+      for (let i = 0; i < 16; i++) if (w[i] !== m[i]) { w[i] = m[i]; ch = true; }
+      let v = g.index ? g.index.version : 0; for (const k in g.attributes) v += g.attributes[k].version * 7 + 1;
+      if (v !== e.v) { e.v = v; ch = true; }
+      const c = o.material.color; if (c && (c.r !== e.cr || c.g !== e.cg || c.b !== e.cb)) { e.cr = c.r; e.cg = c.g; e.cb = c.b; ch = true; }
+      if (ch) { e.m = o.material; e.g = g; e.ver++; }
+      return ch;
     }
     const attrSig = g => Object.keys(g.attributes).sort().map(k => { const a = g.attributes[k]; return k + a.itemSize + (a.normalized ? 'n' : '') + a.array.constructor.name; }).join(',');
-    const keyOf = o => o.material.uuid + '|' + o.renderOrder + '|' + (o.castShadow ? 1 : 0) + (o.receiveShadow ? 1 : 0) + (o.frustumCulled ? 1 : 0) + '|' + attrSig(o.geometry);
+    // GARAGE-COLLAPSE (A0 22 Dec): materials that differ ONLY in colour are drawn as one - the colour moved to the vertices
+    // (a 'color' attribute of the part's own linear colour, the material white with vertexColors: the same multiply in the
+    // shader, the same pixel). Its key: every setting of the material but its colour, textures by uuid (re-read every 30th
+    // render, and whenever a member changed)
+    const MSKIP = new Set(['uuid', 'name', 'id', 'userData', 'version', 'needsUpdate', 'uniforms', 'defines', 'color']);
+    const mval = v => { if (v == null) return String(v); if (v.isTexture) return 'T' + v.uuid; if (v.isColor) return v.r + ',' + v.g + ',' + v.b; if (Array.isArray(v)) return 'A' + v.length;
+      if (typeof v.toArray === 'function') return v.toArray().join(','); if (typeof v === 'object') return 'O'; if (typeof v === 'function') return 'F'; return String(v); };
+    const mkeys = new WeakMap();
+    function matKey(m, f) {
+      let r = mkeys.get(m); if (r && f - r.at < 30) return r.k;
+      let k; if (m.vertexColors || !m.color) k = 'own:' + m.uuid;
+      else { k = m.type; for (const p of Object.keys(m)) if (!MSKIP.has(p) && p[0] !== '_') k += '|' + p + '=' + mval(m[p]); }
+      mkeys.set(m, r = { k, at: f }); return k;
+    }
+    const collapseKey = (o, f) => o.geometry.attributes.color ? 'own:' + o.material.uuid : matKey(o.material, f);
+    const keyOf = (o, f) => collapseKey(o, f) + '|' + o.renderOrder + '|' + (o.castShadow ? 1 : 0) + (o.receiveShadow ? 1 : 0) + (o.frustumCulled ? 1 : 0) + '|' + attrSig(o.geometry);
     const v3 = new THREE.Vector3(), nm = new THREE.Matrix3();
-    function merge(members) {
+    function merge(members, collapse) {
       let nv = 0, ni = 0; for (const o of members) { const g = o.geometry; nv += g.attributes.position.count; ni += g.index ? g.index.count : g.attributes.position.count; }
       const g0 = members[0].geometry, out = new THREE.BufferGeometry(), arrs = {};
       for (const k in g0.attributes) { const a = g0.attributes[k]; arrs[k] = new a.array.constructor(nv * a.itemSize); }
@@ -22506,24 +22524,28 @@
         vo += cnt;
       }
       for (const k in arrs) { const a = g0.attributes[k]; out.setAttribute(k, new THREE.BufferAttribute(arrs[k], a.itemSize, a.normalized)); }
+      if (collapse) { const col = new Float32Array(nv * 3); let o3 = 0;
+        for (const o of members) { const c = o.material.color, cnt = o.geometry.attributes.position.count; for (let i = 0; i < cnt; i++, o3 += 3) { col[o3] = c.r; col[o3 + 1] = c.g; col[o3 + 2] = c.b; } }
+        out.setAttribute('color', new THREE.BufferAttribute(col, 3)); }
       out.setIndex(new THREE.BufferAttribute(idx, 1));
       out.computeBoundingSphere(); out.computeBoundingBox();
       return out;
     }
-    function drop(g) { if (g.mesh) { if (g.mesh.parent) g.mesh.parent.remove(g.mesh); g.mesh.geometry.dispose(); g.mesh = null; } for (const o of g.members) { const e = B.per.get(o); if (e) e.batched = false; } g.members = []; }
+    function drop(g) { if (g.mesh) { if (g.mesh.parent) g.mesh.parent.remove(g.mesh); g.mesh.geometry.dispose(); if (g.ownMat) { g.mesh.material.dispose(); g.ownMat = false; } g.mesh = null; } for (const o of g.members) { const e = B.per.get(o); if (e) e.batched = false; } g.members = []; }
     function reset() { for (const g of B.groups.values()) drop(g); B.groups.clear(); B.per.clear(); if (B.grp && B.grp.parent) B.grp.parent.remove(B.grp); B.grp = null; }
     // before the garage's render: the merged copies stand in for the still meshes
-    B.begin = function (root) {
+    B.begin = function (root, drawn) {
       B.active = false;
       if (!B.on || !root) { if (B.groups.size) reset(); return; }
       if (root !== B.root) { reset(); B.root = root; }
       let top = root; while (top.parent) top = top.parent;
+      if (drawn && top !== drawn) return;   // (another scene is being drawn: nothing swapped)
       if (!B.grp) { B.grp = new THREE.Group(); B.grp.name = 'garageBatch'; B.grp.matrixAutoUpdate = false; B.grp.visible = false; }
-      if (B.grp.parent !== top) top.add(B.grp);
-      root.updateWorldMatrix(true, true);
+      if (B.grp.parent !== top) { top.add(B.grp); B.grp.updateMatrixWorld(true); }
+      // (called from the scene's onBeforeRender: three has just updated every world matrix - no second pass here)
       // the copies hold world positions: their group undoes whatever the scene's own root carries (identity in the shed)
-      if (top.matrixAutoUpdate) top.updateMatrix(); B.grp.matrix.copy(top.matrix).invert(); B.grp.matrixWorldNeedsUpdate = true;
-      const t0 = performance.now(), f = ++B.frame, seen = new Set(), want = new Map();
+      B.grp.matrix.copy(top.matrixWorld).invert(); B.grp.matrixWorld.identity();
+      const t0 = performance.now(), f = ++B.frame, sweep = f % 30 === 0, want = new Map();
       const rl = root.layers.mask;
       // (gOrd: a group above with a renderOrder of its own sorts its meshes as a block - those are left as they are)
       const walk = (o, gOrd) => {
@@ -22531,29 +22553,32 @@
         if (o.isGroup && o.renderOrder) gOrd = true;
         if (o.isMesh) {
           let e = B.per.get(o);
-          if (!e) { e = { s: 0, still: f, ok: false, batched: false, key: '' }; B.per.set(o, e); }
-          seen.add(o);
-          e.ok = !gOrd && eligible(o, rl);
-          if (e.ok) { const s = sig(o); if (s !== e.s) { e.s = s; e.still = f; e.key = keyOf(o); } }
+          if (!e) { e = { mw: new Float64Array(16).fill(NaN), m: null, g: null, v: -1, ver: 0, still: f, ok: false, okAt: -1, batched: false, key: '', seen: f }; B.per.set(o, e); }
+          e.seen = f;
+          if (o.material !== e.m || o.geometry !== e.g || sweep || e.okAt < 0) { e.ok = !gOrd && eligible(o, rl); e.okAt = f; }
+          if (e.ok) { const ch = changed(o, e); if (ch) e.still = f; if (ch || sweep) { const k = keyOf(o, f); if (k !== e.key) { e.key = k; e.still = f; } } }
           if (e.ok && f - e.still >= B.STILL) { let w = want.get(e.key); if (!w) want.set(e.key, w = []); w.push(o); }
         }
         const ch = o.children; for (let i = 0; i < ch.length; i++) if (ch[i] !== B.grp) walk(ch[i], gOrd);
       };
       walk(root, false);
-      for (const o of B.per.keys()) if (!seen.has(o)) B.per.delete(o);
+      for (const [o, e] of B.per) if (e.seen !== f) B.per.delete(o);
       // a group is rebuilt when its members changed (one moved, came, went or was swapped); a group of one is drawn as it is
       for (const [k, g] of B.groups) if (!want.has(k) || want.get(k).length < B.MIN) { drop(g); B.groups.delete(k); }
       let built = false;
       for (const [k, list] of want) {
         if (list.length < B.MIN) continue;
         let g = B.groups.get(k);
-        const same = g && g.members.length === list.length && g.members.every((o, i) => o === list[i] && B.per.get(o).s === g.sigs[i]);
+        const same = g && g.members.length === list.length && g.members.every((o, i) => o === list[i] && B.per.get(o).ver === g.sigs[i]);
         if (same) continue;
         if (g) drop(g); else B.groups.set(k, g = { members: [], sigs: [], mesh: null });
-        const mesh = new THREE.Mesh(merge(list), list[0].material);
+        const collapse = list.some(o => o.material !== list[0].material);
+        let mat = list[0].material;
+        if (collapse) { mat = mat.clone(); mat.color.setRGB(1, 1, 1); mat.vertexColors = true; mat.name = (list[0].material.name || '') + ':garageBatch'; }
+        const mesh = new THREE.Mesh(merge(list, collapse), mat); g.ownMat = collapse;
         mesh.matrixAutoUpdate = false; mesh.renderOrder = list[0].renderOrder; mesh.castShadow = list[0].castShadow; mesh.receiveShadow = list[0].receiveShadow;
         mesh.frustumCulled = list[0].frustumCulled; mesh.name = 'garageBatch:' + (list[0].material.name || list[0].material.type);
-        B.grp.add(mesh); g.mesh = mesh; g.members = list.slice(); g.sigs = list.map(o => B.per.get(o).s);
+        B.grp.add(mesh); mesh.updateMatrixWorld(true); g.mesh = mesh; g.members = list.slice(); g.sigs = list.map(o => B.per.get(o).ver);
         for (const o of list) B.per.get(o).batched = true;
         built = true;
       }
@@ -22568,6 +22593,17 @@
       if (B.grp) B.grp.visible = false; B.active = false;
     };
     B.reset = reset;
+    // armed for one render: the app sets B.want (the editor's root) before the garage's render; the scene's own hooks run the
+    // swap at the right moment (after three's matrix update, before it lists what to draw) and put it back after
+    B.want = null;
+    B.arm = function (scene, root) {
+      B.want = root;
+      if (!scene || scene.__gbHook) return;
+      scene.__gbHook = true;
+      const ob = scene.onBeforeRender, oa = scene.onAfterRender;
+      scene.onBeforeRender = function () { if (B.want) B.begin(B.want, this); return ob.apply(this, arguments); };
+      scene.onAfterRender = function () { if (B.active) B.end(); return oa.apply(this, arguments); };
+    };
     return B;
   })();
   if (typeof window !== 'undefined') window.GARAGE_BATCH = GARAGE_BATCH;
@@ -24695,11 +24731,11 @@
     // auto scale sits out the garage (aa_resolve.js setFloor). GATE PHONETRIP's and GATE GARAGERES's resolution rows
     if (aa && aa.setFloor && GARAGE_FULL) aa.setFloor(inGarage && !introAt ? 1 : 0);
     const gbOn = inGarage && !introAt;   // GARAGE-BATCH: the still meshes drawn merged, for this render only
-    if (gbOn) GARAGE_BATCH.begin(window.CAGE_UI_SCENE || null); else if (GARAGE_BATCH.groups.size) GARAGE_BATCH.reset();
+    if (gbOn) GARAGE_BATCH.arm(garageScene(), window.CAGE_UI_SCENE || null); else { GARAGE_BATCH.want = null; if (GARAGE_BATCH.groups.size) GARAGE_BATCH.reset(); }
     try {
       if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
       else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
-    } finally { if (GARAGE_BATCH.active) GARAGE_BATCH.end(); }
+    } finally { if (GARAGE_BATCH.active) GARAGE_BATCH.end(); GARAGE_BATCH.want = null; }
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the
     // recorder's frame times - and puts nothing on the screen: the Cub's crash read "worst frame 233 ms" while the screen
     // stood still (or showed the page) for 4-9 s (the user, 23 Nov: "the 200 ms quoted before are rubbish, it freezes for
