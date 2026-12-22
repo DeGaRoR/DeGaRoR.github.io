@@ -1,0 +1,20 @@
+chainSig 928ee7ca50a08dae290732a69d93fd71b8f8bc54 page 928ee7ca50a08dae290732a69d93fd71b8f8bc54
+## metal
+page capture                       cowlDeck 0.6846560517846721 mass 1069.586 regW 1.1703341287962148 wear undefined
+node load (1)                      cowlDeck 0.6780604099799514 mass 1069.480 regW 1.369 wear undefined
+   node steps: ["chars 6/6","update wings,bracing,controls,engines,prop,gear,cabin,cooling,fuselage,tail,cage,energy,systems","build 2","update wings,bracing,controls,engines,prop,gear,cabin,cooling,fuselage,tail,cage,energy,systems"]
+node chain on its own answer (2)   cowlDeck 0.6780604099799514 mass 1069.480 regW 1.369 wear undefined
+node chain on its own answer (3)   cowlDeck 0.6780604099799514 mass 1069.480 regW 1.369 wear undefined
+node chain on its own answer (4)   cowlDeck 0.6780604099799514 mass 1069.480 regW 1.369 wear undefined
+node chain on the page answer      cowlDeck 0.6780604099799514 mass 1069.480 regW 1.1703341287962148 wear undefined
+the file as written                cowlDeck 0.6780604099799514 mass 1006.056 regW 1.369 wear undefined
+## twinFloats
+page capture                       cowlDeck 0.58515654018245 mass 474.573 regW 1.440575439453125 wear undefined
+node load (1)                      cowlDeck 0.58515654018245 mass 474.573 regW 0.9839998626708983 wear undefined
+   node steps: ["chars 6/6","update wings,bracing,controls,engines,prop,gear,cabin,cooling,fuselage,tail,cage,energy,systems","build 2","update wings,bracing,controls,engines,prop,gear,cabin,cooling,fuselage,tail,cage,energy,systems","build 3 (the CG moved 7.1 cm)","update wings,bracing,controls,engines,prop,gear,cabin,cooling,fuselage,tail,cage,energy,systems"]
+node chain on its own answer (2)   cowlDeck 0.58515654018245 mass 474.573 regW 0.9839998626708983 wear undefined
+node chain on its own answer (3)   cowlDeck 0.58515654018245 mass 474.573 regW 0.9839998626708983 wear undefined
+node chain on its own answer (4)   cowlDeck 0.58515654018245 mass 474.573 regW 0.9839998626708983 wear undefined
+node chain on the page answer      cowlDeck 0.58515654018245 mass 474.573 regW 1.440575439453125 wear undefined
+the file as written                cowlDeck 0.58515654018245 mass 465.099 regW 0.9839998626708983 wear undefined
+exit 0

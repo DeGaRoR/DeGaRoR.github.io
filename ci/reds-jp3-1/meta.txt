@@ -1,0 +1,11 @@
+job: reds-jp3-1
+ref: 16cabfd1c0fce99afd6aaec4f41b005d7645363e (claude/reds-jp-diag)
+HEAD (checked out, detached): 16cabfd1c0fce99afd6aaec4f41b005d7645363e
+origin/master at start: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+start UTC: 2026-12-22T03:14:51Z
+end UTC: 2026-12-22T03:17:49Z
+nproc: 4
+node: v22.24.0
+command (bash -c, from the worktree root):
+  git fetch -q origin && mkdir -p ci/reds-jp3-1 && git show origin/claude/ci-results-reds-jp-1:ci/reds-jp-1/out/page_c7.json > /tmp/page_c7.json && (cd flyDiy && node ../ci/reds-jp/jp3.js /tmp/page_c7.json) > ci/reds-jp3-1/jp3.log 2>&1; echo "exit $?" >> ci/reds-jp3-1/jp3.log
+runner: WORKER-10 (cloud), node only, no build, no gates
