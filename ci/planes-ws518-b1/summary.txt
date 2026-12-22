@@ -1,21 +1,90 @@
-IN PROGRESS - JOB planes-ws518-b1 (212015fd8, the base). CARDS: its node part only (--no-browser), on * Planes' ask; its Chrome part (D) is not run here. Verdicts only from each gate's own GATE line (every shard).
-Run in two batches: batch 1 (all 13) ran beside planes-ws518-a1 and was stopped at 17:33Z after an out-of-memory kill (4 DERIVED shards at once); its finished gates STOL, GEN, UISMOKE stand. Batch 2 ran the other 10 (run_batch2.log), beside the reds-dsim-bis-2 bisect.
+IN PROGRESS - JOB planes-ws518-b1 (212015fd8, the base), side B of * Planes' WS-518 card round (81 gates). Verdicts only from each gate's own GATE line (every shard).
+Batch 1 (13 gates) ran beside planes-ws518-a1 and was stopped at 17:33Z after an out-of-memory kill; its finished STOL, GEN, UISMOKE stand. Batch 2 ran the other 10. Batch 3 runs the card round's 64 gates not in batches 1-2 (run_batch3.log).
+
+Rows set by hand (not in run_gates):
+CARDS          PASS - node part only: node tools/_cards_check.js --no-browser (S1 the scan, S2 the cards' own rules); D, the Chrome boxes, not run (cards.log)
+BETA           SKIPPED-BROWSER (page_rig.js)
+DMGCERTCOST    SKIPPED-BROWSER (page_rig.js)
+PHONETAP       SKIPPED-BROWSER (page_rig.js)
 
 gate verdicts  (each gate's own GATE line, every shard):
-COWL           pending
+ACCEPT         pending
+AIDS           pending
+ALTIPORT       pending
+ARCHETYPES     pending
+AUDIOENG       pending
+BENCH          pending
+BOATLAB        pending
+BRAKEDRAW      pending
+CANDIDATES     pending
+CLIP           pending
+CONTRACTS      pending
 COOL           pending
-CARDS          PASS - node part only: node tools/_cards_check.js --no-browser (S1 the scan, S2 the cards' own rules); D, the Chrome boxes, not run (cards.log)
+COWL           pending
+CREWSEATS      pending
+CTXRESTORE     pending
+DERIVED        pending
+DESIGNCHECK    pending
+DESIGNSIM      pending
+DMGMEMBERS     pending
+DMGPOD         pending
+ECON           pending
+ENGCONFIG      pending
+ENGINEDIALS    pending
+ENGUNITS       pending
+FIN            pending
+FLEET          pending
+FLEX           pending
+FREIGHT        pending
+GEN            PASS  [PASS / PASS / PASS / PASS]
+GEOPARITY      pending
+GPSFACE        pending
+HANDLE         pending
+HULL           pending
 JOIN           pending
 JOINPARITY     pending
-STOL           PASS  [PASS]
-GEOPARITY      pending
-BENCH          pending
-DERIVED        pending
-UISMOKE        PASS  [PASS]
-ARCHETYPES     pending
+LEAVES         pending
+LIVERYFRAME    pending
+LIVERYSET      pending
+LIVERYSTICKERS pending
+LOAD           pending
+MEDIA          pending
+MISSIONFEAS    pending
+MISSIONS       pending
+MUDCOAT        pending
+NACLAG         pending
+NAMES          pending
+NEWPLANE       pending
+OPENORDER      pending
 PARTS          pending
-GEN            PASS  [PASS / PASS / PASS / PASS]
+PERFBENCH      pending
+PHONEFX        pending
+PHONETRIP      pending
+PILLAR         pending
+PILOT          pending
+PILOTCANFLY    pending
+PLANEFICHE     pending
+PLANELISTS     pending
+POD            pending
+PRICE          pending
+PROCURE        pending
+PROFILE        pending
+PROPCLEAR      pending
+QSCUT          pending
+ROLLSND        pending
+SIMWORKER      pending
+SNAPSHOTS      pending
 SPECFIX        pending
-counts: pending 11, PASS 3
+STICKERFIT     pending
+STOL           PASS  [PASS]
+STORY          pending
+TAILSKIN       pending
+TAXICLEAR      pending
+TECH           pending
+TIPROW         pending
+UISMOKE        PASS  [PASS]
+WINGFLEX       pending
+WINGSTRUCT     pending
+counts: pending 74, PASS 3
 
 ==== FAIL rows word for word (A) ====
