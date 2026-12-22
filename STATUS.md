@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T02:45:20Z
+2026-12-22T03:07:36Z
 RUNNING: planes-cabin-1-a2 since 00:59Z (21 gates, --jobs=2; then the by-name comparison with planes-cabin-1-m)
 QUEUE PLACES: 1 pl-exp-g4 (* Perf Lead; 2aabdcd61 source only: build then 8 gates; a pl- job, after the a0- job) / 2 planes-cabin-1-m (* Planes; master 6167a7873, 19 gates with BOATLAB) / 3 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 4 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built) / 5 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min) / 6 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 7 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 8 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates) / 9 heads-1 (* Livery; line A a272f6863 vs line B master 28eb53644, built; 30 gates each) / 10 labback-1 (* Pilot; 9f3008bad, build + 7 gates; arrival order) / 11 nine63-c (* Pilot; b7f1c9398, build + 18 gates; after labback-1)
 LIGHT: closed while a heavy job runs (no light jobs queued)
@@ -30,3 +30,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pl-exp-g3 pl-exp-g3 on 2f2f8857d (claude/perf-experience-1): PASS 8 / FAIL 0 / NO VERDICT 0 of 8 -> claude/ci-results-pl-exp-g3
 - a0-sound-1 SUPERSEDED ~02:45Z (A0's sound fork): not started; a0-sound-2 will take its place once its list and built commit are on the branches
 - WITHDRAWN ~03:10Z (* A0 Assist for A0 Integration), none started here: a0-hp-4 -> WORKER-6; a0-sound-2, labmenu-phonetrip, dragsame-a, cc2-m -> WORKER-10 (full job texts, word for word: claude/ci-results-jobs-moved-to-w10, ci/jobs-moved-to-w10/jobs-moved-to-w10.md; this branch keeps one file, STATUS.md). Never received here: dragsame-b, labmenu2-tip, cc3-b; engrows-2-ab was dropped earlier (~22:15Z, to WORKER-5)
+- NOT TAKEN ~03:20Z: a0-sound-2 (A0's sound fork via A0 Integration). It moved to WORKER-10 at 03:10Z (A0 Assist for A0 Integration). WORKER-4's rules also forbid its build commit and its push to claude/a0-sound-built (builds are never committed; pushes only to claude/ci-results-*). Its full text was added to claude/ci-results-jobs-moved-to-w10
