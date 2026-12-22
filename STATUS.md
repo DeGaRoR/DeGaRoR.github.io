@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T09:23:17Z
+# WORKER-1 status, 2026-12-22T09:38:36Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -30,6 +30,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master-b  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - cockpitfix-c2  ref=d8a73d5d7a50999f078fe7ac108e5a7c50727699 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws450-2  ref=ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- a0-hp3-3  ref=579fb232f62113cce0a2ee6207a11171e43aea23
 - pl-wslook-g1  ref=7affbc94521190133f5b86f693ccbece188d64f4
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine64-a  ref=d39611a2072aa77f9f3200e63b07512f40832be7
@@ -671,6 +672,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 08:57Z Pilot reds: pilotreds-4-all DROPPED (never started); JOB pilotreds-5-pilot queued last in its place: 8f52c5c5e, the 17 pilot gates, run_gates builds, --jobs=2 --verbose, alone reruns, out claude/ci-results-pilotreds-5-pilot; receipt sent (likely 10 h or more before it starts here).
 - 09:16Z A0 Integration (A0-SKIS): skis-r1 DONE ec3fe6a35 (claude/ci-results-skis-r1) on 7972210de, no build, 3807 s wall: PASS 12 / FAIL 1. Red: SKISARDENT FAIL (1): PACKED, LANDING: down on its skis but rolls past the strip's end into the bank (4579 member yields, no break), run null m / null m left (the check notes no brakes on skis, mu 0.04 on rolled snow, no reversing prop in the game). Its other 4 rows are ok (POWDER landing uphill run 89 m with 35 m left, 19.3 cm rut; POWDER take-off 63 m; PACKED take-off 49 m). Green: SKISEL, SKISFLY, SNOWFLY, PILOT (3 shards), PILOTCANFLY, PILOTACT, UISMOKE, PANEL, PANELGEAR, GEARFALL, RETRACT, SIMWORKER. summary.txt has the GATE table, the FAIL's last 40 lines and SKISARDENT's full output. No memory kills in this run. Next: labmenu-base-beta (started 09:15Z).
 - 09:23Z A0 Integration: labmenu-base-beta DONE 11af0fc34 (claude/ci-results-labmenu-base-beta) on a295de805, _beta_check.js alone, 391 s: GATE BETA: FAIL, 24 ok / 1 FAIL: every beta row's pictures are current - stale on 50, 106, 107, 111 (baked before their build file's last change, build 2026-12-07). Every ok / FAIL line is in summary.txt. Next: rg-fillchrome-1 (started 09:22Z, HEADCHECK ok).
+- 09:38Z A0 Assist: JOB a0-hp3-3 received, README and a0-hp3-3.txt read (claude/a0-hp3-jobs 275d03758). It runs next, as soon as the running rg-fillchrome-1 ends (started 09:22Z), ahead of the rest of the queue. On 579fb232f (claude/a0-hp-test-3, build ff02daf9c9f2, no build): the 25 lines from flyDiy/ in order, red or not, pushed after every line; HEAD sha, checked into meta.txt (after any restart too); a gate with no GATE line or a killed page runs once more alone --jobs=1, both reported; NO VERDICT never counted as PASS or FAIL. One lane. Then line 26: no full log on exactly 8dec759d6 was found among the 1206 pushed ci-results branches, so every red gate runs once on 8dec759d6 (master), built as it is, HEAD checked, in its own worktree. summary.txt opens with DONE and the counts, then per red gate our rows, the base's rows and the rows not word for word on the base. Out claude/ci-results-a0-hp3-3, under ci/a0-hp3-3/. Like a0-hp-1, expect about 12-16 h here; the queue behind it waits.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
