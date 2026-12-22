@@ -238,7 +238,7 @@ const OBSTACLES = (() => {
       const noUp = y0 !== undefined && y0 < pc.bb[4], noDown = y0 !== undefined && y0 > pc.bb[1];
       for (let m = 0; m < P.length; m += 4) {
         const depth = P[m + 3] - (P[m] * lx + P[m + 1] * y + P[m + 2] * lz);
-        if (depth >= best) continue;
+        if (depth >= best || depth >= pBest) continue;           // REDS PROBE: the piece's own best too
         if (grounded && P[m + 1] < -0.5) continue;              // a thing on the ground never pushes a node into it
         if ((noUp && P[m + 1] > 0.5) || (noDown && P[m + 1] < -0.5)) continue;   // WS-193: the way out is the way in
         const e = depth + 0.01, qx = lx + P[m] * e, qy = y + P[m + 1] * e, qz = lz + P[m + 2] * e;
