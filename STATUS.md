@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T06:10:03Z (UTC)
+- updated: 2026-12-22T06:19:11Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-hp-4 (landing; ref a295de805, 26 lines), at L15
-- last progress: 2026-12-22T06:10:03Z openfus1-gates-b queued first (429 core gates, ~10-15 h)
+- running: a0-hp-4 (landing; ref a295de805, 26 lines)
+- last progress: 2026-12-22T06:19:11Z L15 exit 1
 
 ## Queue (in order)
 1. openfus1-gates-b (* Garage, from A0, "first in line"; a ready for WS-009/489/006/035): 392d1499e (claude/garage-openfus-4) [build once]; the core battery minus 16 browser + 11 timing gates = 429 gates in 18 batches, --jobs=2, GATES_CORE=1; out claude/ci-results-openfus1-gates-b. ESTIMATE ~10-15 h on this box (70 800 s of recorded gate wall at --jobs=2).
