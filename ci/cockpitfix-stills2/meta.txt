@@ -1,0 +1,7 @@
+job: cockpitfix-stills2 (A0, via its cockpit fork)
+ref: f1ce0c76f89461245168a7d047709f5fa479069e (claude/a0-cockpit-fix) in /workspace/wt; Chromium: Playwright's, pre-installed (software rendering, no GPU)
+cmd (from flyDiy, capped at 2 h outside): node tools/build.js && node tools/plane_shot.js --build builds/candidates/ls4_2026-11.json,builds/player/risen_2026-12-04.json,builds/candidates/dc3_2026-10.json,builds/boatlab/aftBlade.json,builds/candidates/electric_trainer.json,builds/cub_2026-09-20_corrected.json,bugReports/cessnaFloatsWOrks.json --views i,q --out ci/cockpitfix-stills2
+start: 2026-12-22T13:12:26Z
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD f1ce0c76f89461245168a7d047709f5fa479069e, checked (/workspace/wt)
+end: 2026-12-22T13:20:42Z; build ===== EXIT 0 2026-12-22T13:12:29Z; shots ===== EXIT 6 2026-12-22T13:20:42Z
