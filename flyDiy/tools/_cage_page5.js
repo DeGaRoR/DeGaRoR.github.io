@@ -632,7 +632,8 @@ window.CAGE_PAGE = {
       ['aeroTipH',  'front height ×', 0.05, 1.20, 0.01, { when: P => +P.aeroNose }],
       ['aeroDroop', 'front droop',   -0.30, 0.60, 0.005, { when: P => +P.aeroNose, dim: 'len' }],
       // NEW-SHAPES-1: the front's own bottom roundness (no default: a build that never set it keeps the shell's)
-      ['aeroRound', 'front roundness (bottom)', 0, 1, 0.01, { when: P => +P.aeroNose }],
+      // (WS-006: absent, the front keeps the shell's own bottom roundness - the row shows that, not NaN)
+      ['aeroRound', 'front roundness (bottom)', 0, 1, 0.01, { when: P => +P.aeroNose, absent: P => Math.max(0, Math.min(1, +P.botRound || 0)) }],
       // THE CAP'S LOFT, moved out of `2 - engine` with it: how many rings the
       // front closes with, how they ease into the last one and how far they
       // bulge on the way. `cowlLoops` runs to 5 now — an aerodynamic nose is
