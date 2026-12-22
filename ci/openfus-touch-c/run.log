@@ -1,6 +1,10 @@
 ### node flyDiy/tools/build.js (uncommitted)
-tools/flight_core.js (5228.3 KB), index.html (21232.0 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build c36f59952550 (496 named inputs), 3933 ms
+tools/flight_core.js (5228.3 KB), index.html (21232.0 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build c36f59952550 (496 named inputs), 3522 ms
 ### build exit 0
-### SKIPPED-BROWSER: PRECISE (plane_shot.js -> headless Chromium), SHEETWORKER (drives Chrome: b.ev). SKIPPED-TIMING: ROLLANIM (us < 200 wall-clock bound), SIMWORKER (wall-clock frames, a stall window 1.0-1.6 s). INSTANT (~10 GB) runs alone after the rest, so it cannot overlap another big gate.
-### GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --no-build --only=ARCHETYPES,BENCH,BENCHREPORT,BUGBATCH,CLOUD,DESIGN,EDBUGS,ENERGY,ENGCONFIG,ENGUNITS,FIT,FLOATKIT,FRAMES,GEAR,DMGGEAR,INSTANTREL,JOINPARITY,KNIFE,LIVERY10,LIVERY,LIVERYREACH,LIVERYSTROKE,LIVERYTEXT,LIVERYSTICKERS,MEDIA,NACLAG,NODUMMY,PANEL,PARKED,PARTS,PODEDITOR,PROCURE,QUADWIN,REFBLOCK,REFLOCK,SAVE,SEATS,SPITFIX,STARTER,SUBSTEP,TECH,WEARTAB,WEATHER,BUILD,SKINMAT
-[run_gates] 0/50 jobs done · running DMGGEAR 30 s
+### SKIPPED-BROWSER: PRECISE (plane_shot.js -> headless Chromium), SHEETWORKER (drives Chrome: b.ev). ROLLANIM (a row bounded at 200 us of wall clock) and SIMWORKER (real-time frames, a stall window of 1.0-1.6 s of wall clock) RUN (the list is pre-classified), but those rows depend on this shared machine. INSTANT (~10 GB) runs alone after the rest, so it cannot overlap another big gate.
+### GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --no-build --only=ARCHETYPES,BENCH,BENCHREPORT,BUGBATCH,CLOUD,DESIGN,EDBUGS,ENERGY,ENGCONFIG,ENGUNITS,FIT,FLOATKIT,FRAMES,GEAR,DMGGEAR,INSTANTREL,JOINPARITY,KNIFE,LIVERY10,LIVERY,LIVERYREACH,LIVERYSTROKE,LIVERYTEXT,LIVERYSTICKERS,MEDIA,NACLAG,NODUMMY,PANEL,PARKED,PARTS,PODEDITOR,PROCURE,QUADWIN,REFBLOCK,REFLOCK,SAVE,SEATS,SPITFIX,STARTER,SUBSTEP,TECH,WEARTAB,WEATHER,BUILD,SKINMAT,ROLLANIM,SIMWORKER
+[run_gates] 0/52 jobs done · running DMGGEAR 30 s
+[run_gates] 0/52 jobs done · running DMGGEAR 60 s
+[run_gates] 0/52 jobs done · running DMGGEAR 90 s
+[run_gates] 0/52 jobs done · running DMGGEAR 120 s
+[run_gates] 0/52 jobs done · running DMGGEAR 150 s
