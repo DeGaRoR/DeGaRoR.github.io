@@ -1,0 +1,9 @@
+reds-dsim1-m (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
+
+build: f78a66a730ee build exit 0
+sim.log: GATE DESIGNSIM: FAIL  exit 1
+     FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+     FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0177 /s (bank doubling stable vs 39.2 s)
+
+
+totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
