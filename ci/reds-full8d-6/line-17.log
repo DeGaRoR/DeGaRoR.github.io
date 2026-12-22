@@ -16,3 +16,19 @@ GATE DERIVED: PASS
 ## exit 0
 ## DERIVED list:107
   GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:107 Chinook STOL  derived reads on: none
+     called in one plain build: derived 0, over 1
+     the stand   objects 337/337  same  layers that read every row: on [access], off [crew access]
+     wgSpan     -> 23       objects 337/337  same  crew runs in the ticks: on 0/3, off 2/3  release: on planned, off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 337/337  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 337/337  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 337/337  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (391 s, peak memory 4.9 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 4 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:107 Chinook STOL: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:58
+  GATE DERIVED: 1 aeroplanes, a process each
