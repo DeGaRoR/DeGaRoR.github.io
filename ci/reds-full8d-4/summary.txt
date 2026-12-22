@@ -151,7 +151,7 @@ Verdicts are copied only from each gate's own "GATE <ID>: PASS|FAIL" lines. Page
    SIMWORKER-PLACE    PASS   [GATE SIMWORKER-PLACE: PASS]
 
 == L17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT
-   (not run yet)
+   CLOUDSOFT          PASS   [GATE CLOUDSOFT: PASS]
 
 == L18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
    (not run yet)
@@ -159,6 +159,6 @@ Verdicts are copied only from each gate's own "GATE <ID>: PASS|FAIL" lines. Page
 == L19: for n in 103 4 61 6 38; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 5 of 42; a row per aeroplane in summary.txt
    (not run yet)
 
-COUNTS (83 gates run whole, per job.txt): PASS 75 / FAIL 6 / NO VERDICT 0
+COUNTS (83 gates run whole, per job.txt): PASS 76 / FAIL 6 / NO VERDICT 0
 DERIVED rows (part of GATE DERIVED): PASS 0 / FAIL 0 / NO VERDICT 0
 (in progress)
