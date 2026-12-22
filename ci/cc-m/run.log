@@ -134,3 +134,30 @@ GATE STOL: PASS
 [run_gates] 9/34 jobs done · running GEN/3 590 s, SKIS 11 s
 [run_gates] 9/34 jobs done · running GEN/3 620 s, SKIS 41 s
 [run_gates] 9/34 jobs done · running GEN/3 650 s, SKIS 71 s
+[run_gates] 9/34 jobs done · running GEN/3 680 s, SKIS 101 s
+[run_gates] 9/34 jobs done · running GEN/3 710 s, SKIS 131 s
+=== GEN ===
+--- shard 0/4 (637.2 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 77/77 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 1/4 (721.9 s) ---
+WING (strut-braced, dihedral 3): flap 3.0..3.2 deg | chatter 0.1 deg/s
+QC: 76/76 checks
+GATE GEN: PASS
+--- shard 2/4 (656.3 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 3/4 (733.8 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+=== SAILPLANE ===
+  ok   C 170 L in the wings (wingRoot 140, wingPanel 30), dumped in 3.4 min
+  ok   C 30 s at 300 m with the valve open: finite true, the water 170.0 -> 145.0 kg
+GATE SAILPLANE: PASS
+[run_gates] 10/34 jobs done · running SKIS 161 s, UISMOKE 6 s
+[run_gates] 10/34 jobs done · running SKIS 191 s, UISMOKE 36 s
+[run_gates] 10/34 jobs done · running SKIS 221 s, UISMOKE 67 s
+[run_gates] 10/34 jobs done · running SKIS 251 s, UISMOKE 97 s

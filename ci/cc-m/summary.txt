@@ -10,7 +10,7 @@ UISMOKE NO VERDICT (no section in the log: not run or cut)
 PLAYER NO VERDICT (no section in the log: not run or cut)
 ROUNDTRIP NO VERDICT (no section in the log: not run or cut)
 CANDIDATES NO VERDICT (no section in the log: not run or cut)
-SAILPLANE NO VERDICT (no section in the log: not run or cut)
+SAILPLANE PASS
 SKIS NO VERDICT (no section in the log: not run or cut)
 SKISFLY NO VERDICT (no section in the log: not run or cut)
 STOL PASS
@@ -29,9 +29,9 @@ FLEET NO VERDICT (no section in the log: not run or cut)
 PRICE NO VERDICT (no section in the log: not run or cut)
 HONESTY NO VERDICT (no section in the log: not run or cut)
 FLOATSCLASSIC NO VERDICT (no section in the log: not run or cut)
-GEN NO VERDICT (no section in the log: not run or cut)
+GEN PASS [4 shards: PASS PASS PASS PASS]
 
-TOTALS: 1 PASS, 0 FAIL, 30 NO VERDICT, 0 SKIPPED (of 31)
+TOTALS: 3 PASS, 0 FAIL, 28 NO VERDICT, 0 SKIPPED (of 31)
 
 Log section lines:
 ### WORKER-10: BETA removed from the list: GATE BETA spawns tools/plane_shot.js (headless Chromium) - a browser gate, SKIPPED-BROWSER on this node-only worker. Everything else word for word.
