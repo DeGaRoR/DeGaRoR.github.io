@@ -1,0 +1,9 @@
+job: skis-b1 (A0 Integration, from A0's fork A0-SKIS: the branch side; the master side is on WORKER-5)
+ref: 9cf992c462be057cda5f42ee45891b205cdca3b5 (claude/a0-skis; no (built) commit yet - card hold - so BUILT may be red) in /workspace/wt
+cmd (from flyDiy, exactly as given, capped at 4 h outside): node tools/run_gates.js --only=INPUT,SKIS,SKISEL,PANEL,PANELGEAR,UISMOKE,GEAR,GEARFALL,RETRACT,FLAPS,SIMWORKER,PILOTACT,COMMITHYGIENE,BUILT --jobs=2 - no --no-build, so run_gates builds first (in the worktree, never committed)
+a gate whose section shows a killed child or has no GATE line runs once more alone: node tools/run_gates.js --no-build --jobs=1 --verbose --only=<GATE> (L01_rerun_<GATE>.log)
+start: 2026-12-22T12:09:37Z
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD 9cf992c462be057cda5f42ee45891b205cdca3b5, checked (/workspace/wt)
+memory kills during the line: 0
+end: 2026-12-22T12:49:36Z

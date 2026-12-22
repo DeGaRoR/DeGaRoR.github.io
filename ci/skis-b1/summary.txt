@@ -1,0 +1,20 @@
+DONE  PASS 14 / FAIL 0 / NO VERDICT 0
+skis-b1 (A0 Integration): ref 9cf992c462be057cda5f42ee45891b205cdca3b5 (claude/a0-skis); the job's command from flyDiy/ (lines.txt)
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
+
+L01 INPUT          PASS
+L01 SKIS           PASS
+L01 SKISEL         PASS
+L01 PANEL          PASS
+L01 PANELGEAR      PASS
+L01 UISMOKE        PASS
+L01 GEAR           PASS
+L01 GEARFALL       PASS
+L01 RETRACT        PASS
+L01 FLAPS          PASS
+L01 SIMWORKER      PASS
+L01 PILOTACT       PASS
+L01 COMMITHYGIENE  PASS
+L01 BUILT          PASS
+
+== L01.log: ===== LINE 1/1 2026-12-22T12:09:38Z: cd flyDiy && node tools/run_gates.js --only=INPUT,SKIS,SKISEL,PANEL,PANELGEAR,UISMOKE,GEAR,GEARFALL,RETRACT,FLAPS,SIMWORKER,PILOTACT,COMMITHYGIENE,BUILT --jobs=2 -> ===== EXIT 0 2026-12-22T12:49:36Z
