@@ -1,4 +1,4 @@
-job a0-hp-5 @ a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 — PARTIAL: 11 batch(es) ended (auto-pushed as each ends)
+job a0-hp-5 @ a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 — PARTIAL: 12 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -67,6 +67,19 @@ the gates' own lines:
 == L11: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L11.sh | start 2026-12-22T03:20:03Z | end 2026-12-22T04:03:56Z rc=0
 the gates' own lines:
    GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+
+== L12: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L12.sh | start 2026-12-22T04:06:13Z | end 2026-12-22T05:46:13Z rc=0
+the gates' own lines:
    GATE DERIVED: PASS
    GATE DERIVED: PASS
    GATE DERIVED: PASS
@@ -147,6 +160,18 @@ the gates' own lines:
    DERIVED list:21: PASS (exit 0)
    DERIVED list:24: PASS (exit 0)
 
+-- L12: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L12.sh | end 2026-12-22T05:46:13Z rc=0
+   DERIVED list:103: PASS (exit 0)
+   DERIVED list:8: PASS (exit 0)
+   DERIVED list:1: PASS (exit 0)
+   DERIVED list:113: PASS (exit 0)
+   DERIVED list:53: PASS (exit 0)
+   DERIVED list:61: PASS (exit 0)
+   DERIVED list:109: PASS (exit 0)
+   DERIVED list:108: PASS (exit 0)
+   DERIVED list:38: PASS (exit 0)
+   DERIVED list:7: PASS (exit 0)
+
 ==== L01 ====
 (no gate sections: probe output, see the log)
 
@@ -188,7 +213,7 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 (still running)
 
 ==== L12 ====
-(still running)
+(no gate sections: probe output, see the log)
 
 ==== L12_cut_by_restart ====
 (still running)
