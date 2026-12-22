@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 04:41Z
+# WORKER-2 status, 2026-12-22 04:49Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -615,6 +615,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pl-aero3-m WITHDRAWN before it ran (Perf Lead: runs on its own worker); cc2-b now after reds-hp3t-k3
 - a0-rt-fix-1 (A0 Integration) queued after a0-slope-2: ROUNDTRIP alone on c4c17a7b0 (run_gates builds), whole log + exit code
 - pilotreds-1-pilot DROPPED before it ran (superseded); pilotreds-2-pilot (Pilot - reds) in its place after rg-treerows-5: 16 gates on 9c00646ca, as given (builds itself)
+- openfus-p1b (Garage, ~1 min probe) queued last, after pilotreds-2-pilot (WORKER-1 has it too)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -626,9 +627,10 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 5 | cc2-b |  |
 | 6 | dc3v3-n |  |
 | 7 | nine63-b |  |
-| 8 | pl-lite-g1 |  |
-| 9 | pl-ws458-g1 |  |
-| 10 | rg-treerows-5 |  |
+| 8 | pilotreds-2-pilot |  |
+| 9 | pl-lite-g1 |  |
+| 10 | pl-ws458-g1 |  |
+| 11 | rg-treerows-5 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
