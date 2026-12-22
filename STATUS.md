@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T08:48:18Z (UTC)
+- updated: 2026-12-22T08:58:19Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
@@ -32,6 +32,7 @@
 - reds-hp4g-1 (from * A0 REDS): A a295de80 = AUDIO FAIL, OBSTACLE FAIL, MICRO FAIL; master = AUDIO PASS, OBSTACLE FAIL, MICRO FAIL; GARAGETAPS SKIPPED-BROWSER. Only on A: AUDIO NUMBERS. out: claude/ci-results-reds-hp4g-1
 
 ## Declined / skipped by rule
+- snow-cook-1 / snow-cook-1b (from * World, a texture cook on 7947b954d): NOT TAKEN here. snow-cook-1 was already run and STOPPED by another cloud worker (claude/ci-results-snow-cook-1, its session ...GN5dus), and 1b is that run's follow-up (it reuses that worker's cook tree). Running it here too would race the same out branch. If World wants W9 to do 1b, resend it saying so and WORKER-9 will run it on a helper.
 - cockpitfix-stills (from A0 Integration's cockpit fork, claude/a0-cockpit-fix): DECLINED, not run: plane_shot.js Chromium stills; NODE ONLY. (A note is on claude/ci-results-cockpitfix-stills; one is also on claude/ci-results-agleg-shots and claude/ci-results-reds-hp3-build.)
 - reds-hp3-build (REDS later agreed: built on the box, nothing more needed) (from * A0 REDS, cb95d0f8a: build, then commit the five built files and push them to a new branch claude/reds-hp3-built): DECLINED, not run. WORKER-9's standing rules: "Never commit or push built files" (a [build] here is only for gates). A (built) commit needs a session allowed to make one (A0, or the box once the card hold lifts). Nothing was built or pushed for it. REDS' later note (the ref is now on origin) does not change this: the reason is the built-files commit, not the missing ref.
 - agleg-shots (from A0 Integration's angled-leg fork, claude/a0-angled-leg 165b22a63): DECLINED, not run. Every step is tools/plane_shot.js, which takes SwiftShader stills in Chromium; this worker is NODE ONLY (no browser jobs). It needs a worker with a browser (or the box).
