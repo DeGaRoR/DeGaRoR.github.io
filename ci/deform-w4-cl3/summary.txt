@@ -1,0 +1,51 @@
+DONE deform-w4-cl3 - 767809814: GATE DMGCLUSTERS: FAIL (2 FAIL rows: the metal Cessna's fin, as expected, AND the twin floatplane's fin, NEW: it parts by bend while its geometry now predicts twist, twist/bend 1.098); SELFTEST DMGCLUSTERS: PASS (both mutants red on their fin row)
+
+ref claude/deform-settle-wip 7678098144c8d666778373fb32e75abb1ac736d3 (only tools/_dmg_clusters_check.js changed, on 7c2b86a4d), built (exit 0, not committed). Run by WORKER-4 itself; see meta.txt.
+(a) node tools/_dmg_clusters_check.js -> a_check.log, exit 1   (b) node tools/_dmg_clusters_check.js --selftest -> b_selftest.log, exit 0
+
+== the GATE and SELFTEST lines (word for word) ==
+GATE DMGCLUSTERS: FAIL
+-- the floats' fin, its predicted mode flipped (twist -> bend): red on its fin row
+-- the Cub's fin, one stray break added: red on its fin row
+SELFTEST DMGCLUSTERS: PASS
+
+== every FAIL row in (a), word for word, with its build ==
+metal Cessna:
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17; the mode its geometry predicts bend (shares per unit side load: bend 1.301e-4, twist 3.332e-5, twist/bend 0.256)
+twin floatplane:
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by bend at 9.93 s (26.16 kN.m bending, -16.15 torque; limits 7.91 / 36.12 / 20.86), 16 members broken (fin:attach, 0 others), the part rigid to 0.1 mm and 1.01 m off; clusters now ROD:22, FIN:13, FLTL:15, FLTR:15; the mode its geometry predicts twist (shares per unit side load: bend 3.768e-5, twist 4.137e-5, twist/bend 1.098)
+
+== Deform's three expectations, against the log ==
+- the floats' fin row now passes (predicted twist): YES. Cessna floats: ok, FIN root by twist at 4.27 s; the mode its geometry predicts twist (twist/bend 2.567).
+- the twin SEVERE row passes (0.897 >= 0.865): YES. twin floatplane: ok  SEVERE for the twin ... the worst cut 0.897 (ROD root, bend).
+- the metal fin row stays red ('member'): YES. metal Cessna: FAIL, FIN root by member at 1.45 s.
+- NOT expected: the twin floatplane's fin row is now red: FIN root by bend at 9.93 s, while the mode its geometry predicts is twist (bend 3.768e-5, twist 4.137e-5, twist/bend 1.098 - close to 1).
+  On master 8dec759d6 the same row is ok with the same break (deform-w4-clusters run.log: "twin floatplane: ok  ... FIN root by bend at 9.93 s"): only the new predicted-mode rule turns it red.
+
+== the fin rows' new 'predicted mode' clause, all five builds (word for word, from (a)) ==
+Cub:              ok   parted by bend   at 2.85 s  | the mode its geometry predicts bend (shares per unit side load: bend 5.711e-5, twist 5.046e-5, twist/bend 0.884)
+Jodel:            ok   parted by bend   at 2.93 s  | the mode its geometry predicts bend (shares per unit side load: bend 5.215e-4, twist 3.201e-4, twist/bend 0.614)
+metal Cessna:     FAIL parted by member at 1.45 s  | the mode its geometry predicts bend (shares per unit side load: bend 1.301e-4, twist 3.332e-5, twist/bend 0.256)
+Cessna floats:    ok   parted by twist  at 4.27 s  | the mode its geometry predicts twist (shares per unit side load: bend 2.087e-5, twist 5.357e-5, twist/bend 2.567)
+twin floatplane:  FAIL parted by bend   at 9.93 s  | the mode its geometry predicts twist (shares per unit side load: bend 3.768e-5, twist 4.137e-5, twist/bend 1.098)
+
+== the same fin rows on master 8dec759d6 (deform-w4-clusters run.log, which has no 'predicted' clause), for comparison ==
+Cub:              ok   parted by bend   at 2.85 s
+Jodel:            ok   parted by bend   at 2.93 s
+metal Cessna:     FAIL parted by member at 1.45 s
+Cessna floats:    FAIL parted by twist  at 4.27 s
+twin floatplane:  ok   parted by bend   at 9.93 s
+
+== the fin rows in full (word for word) ==
+  ok    the FIN pulled sideways (n g on the fin, ramped): FIN root by bend at 2.85 s (6.68 kN.m bending, -10.35 torque; limits 6.68 / 20.29 / 11.71), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.20 m off; clusters now FIN:13; the mode its geometry predicts bend (shares per unit side load: bend 5.711e-5, twist 5.046e-5, twist/bend 0.884)
+  ok    the FIN pulled sideways (n g on the fin, ramped): FIN root by bend at 2.93 s (0.76 kN.m bending, -1.07 torque; limits 0.76 / 3.01 / 1.74), 16 members broken (fin:attach, 0 others), the part rigid to 0.1 mm and 1.15 m off; clusters now SHELL:22, FIN:13; the mode its geometry predicts bend (shares per unit side load: bend 5.215e-4, twist 3.201e-4, twist/bend 0.614)
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17; the mode its geometry predicts bend (shares per unit side load: bend 1.301e-4, twist 3.332e-5, twist/bend 0.256)
+  ok    the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15; the mode its geometry predicts twist (shares per unit side load: bend 2.087e-5, twist 5.357e-5, twist/bend 2.567)
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by bend at 9.93 s (26.16 kN.m bending, -16.15 torque; limits 7.91 / 36.12 / 20.86), 16 members broken (fin:attach, 0 others), the part rigid to 0.1 mm and 1.01 m off; clusters now ROD:22, FIN:13, FLTL:15, FLTR:15; the mode its geometry predicts twist (shares per unit side load: bend 3.768e-5, twist 4.137e-5, twist/bend 1.098)
+
+== the selftest (b), whole ==
+-- the floats' fin, its predicted mode flipped (twist -> bend): red on its fin row
+-- the Cub's fin, one stray break added: red on its fin row
+SELFTEST DMGCLUSTERS: PASS
+
+(a) counts: 94 ok rows, 2 FAIL rows; (1075 s, 6 builds)

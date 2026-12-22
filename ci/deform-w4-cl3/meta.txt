@@ -1,0 +1,8 @@
+job: deform-w4-cl3 (from * Deform), run by WORKER-4 itself (light, beside pl-edit-a-dc3)
+ref: claude/deform-settle-wip 7678098144c8d666778373fb32e75abb1ac736d3 ; git rev-parse HEAD in the worktree: 7678098144c8d666778373fb32e75abb1ac736d3
+build: node tools/build.js (from flyDiy/), exit 0 (not committed)
+(a) NODE_OPTIONS=--max-old-space-size=2048 DMGCL_JOBS=2 node tools/_dmg_clusters_check.js   exit 1  -> a_check.log
+(b) NODE_OPTIONS=--max-old-space-size=2048 node tools/_dmg_clusters_check.js --selftest   exit 0  -> b_selftest.log
+(a) and (b) ran at the same time. DMGCL_JOBS=2 (the default is 3) only changes how many builds run at once.
+UTC start 2026-12-22T18:33:57Z, end 2026-12-22T18:51:55Z; nproc 4; node v22.23.5
+git status --porcelain after: 4 lines (the build's outputs)
