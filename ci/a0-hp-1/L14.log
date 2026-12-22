@@ -1,0 +1,121 @@
+[run_gates] 0/4 jobs done · running DMGWIND 30 s
+[run_gates] 0/4 jobs done · running DMGWIND 60 s
+[run_gates] 0/4 jobs done · running DMGWIND 90 s
+[run_gates] 0/4 jobs done · running DMGWIND 120 s
+[run_gates] 0/4 jobs done · running DMGWIND 150 s
+[run_gates] 0/4 jobs done · running DMGWIND 180 s
+[run_gates] 0/4 jobs done · running DMGWIND 210 s
+[run_gates] 0/4 jobs done · running DMGWIND 240 s
+[run_gates] 0/4 jobs done · running DMGWIND 270 s
+[run_gates] 0/4 jobs done · running DMGWIND 300 s
+[run_gates] 0/4 jobs done · running DMGWIND 330 s
+[run_gates] 0/4 jobs done · running DMGWIND 360 s
+[run_gates] 0/4 jobs done · running DMGWIND 390 s
+[run_gates] 0/4 jobs done · running DMGWIND 420 s
+[run_gates] 0/4 jobs done · running DMGWIND 450 s
+[run_gates] 0/4 jobs done · running DMGWIND 480 s
+[run_gates] 0/4 jobs done · running DMGWIND 510 s
+[run_gates] 0/4 jobs done · running DMGWIND 541 s
+[run_gates] 0/4 jobs done · running DMGWIND 571 s
+[run_gates] 0/4 jobs done · running DMGWIND 601 s
+[run_gates] 0/4 jobs done · running DMGWIND 631 s
+[run_gates] 0/4 jobs done · running DMGWIND 661 s
+[run_gates] 0/4 jobs done · running DMGWIND 691 s
+[run_gates] 0/4 jobs done · running DMGWIND 721 s
+[run_gates] 1/4 jobs done · running MONOWHEEL 7 s
+[run_gates] 1/4 jobs done · running MONOWHEEL 37 s
+[run_gates] 1/4 jobs done · running MONOWHEEL 67 s
+[run_gates] 1/4 jobs done · running MONOWHEEL 97 s
+[run_gates] 1/4 jobs done · running MONOWHEEL 127 s
+[run_gates] 1/4 jobs done · running MONOWHEEL 157 s
+[run_gates] 1/4 jobs done · running MONOWHEEL 187 s
+[run_gates] 1/4 jobs done · running MONOWHEEL 217 s
+[run_gates] 1/4 jobs done · running MONOWHEEL 247 s
+[run_gates] 1/4 jobs done · running MONOWHEEL 278 s
+=== MONOWHEEL ===
+A. THE SPEC
+  ok   A mono kept on a taildragger and a tricycle (true, true), gone on floats and when false
+  ok   A a monowheel drops the retraction and the trailing link (retract false, oleo)
+  ok   A the tip skid clamps (0.5 -> 0.3, 0.001 -> 0.02) and goes when 0 or not a number
+  ok   A the default (two wheels, no skid) carries neither key: two mains, no skids
+B. THE FRAME
+  ok   B one axle node on the centreline (AXLEC z 0), refs.mains [106], no degenerate member
+  ok   B one wheel billed: the gear 9.6 kg / 5594 (the pair's 16.7 kg / 6759)
+  ok   B two skid shoes, mirrored (1.17,0.822,-6.365)
+  ok   B the shoe at genTipSkidZ's station (6.365 m, 6.365)
+  ok   B the drawn hoop's underside on the shoe's contact (worst 0.4 mm < 5)
+C. THE CERT AND THE DRAG
+  ok   C the ground loads on one main: gSideR gSideL gBrake gTailObs gTailSideR gTailSideL
+  ok   C a monowheel's gear drag counts one wheel (0.0580 m2, the pair's 0.1044)
+D. THE MOTOR GLIDER ON ONE WHEEL AND A TAIL SKID
+  ok   D parked: the wheel, the tail skid and one wingtip skid on the ground (AXLEC TW SK)
+  ok   D the take-off roll: 25.05 m/s in 6.55 s, the heading 8.62 deg (< 15), no crash
+  ok   D HOME's circuit on the autopilot: HOLD@0 ROLL@2 LIFTOFF@8 CLIMB@12 CROSSWIND@28 DOWNWIND@56 BASE@194 FINAL@223 FLARE@336 ROLLOUT@340 STOPPED@378, the touchdown 0.53 m/s
+E. THE NOSE SKID
+  ok   E the tile's Monowheel: a tricycle on one wheel, the nose unit ahead flying the skid's law (twMode 4)
+  ok   E parked on the wheel, the nose skid and one wingtip skid (AXLEC TW SK)
+G. THE FAIRED SKID IS THE BODY GROWN DOWN
+  ok   G one fairing, from the skin (-0.372 m, the keel -0.417) down to just above the shoe's sole (-0.634, the sole -0.649) - no spat
+H. THE BICYCLE WHEEL
+  ok   H the main weighs the bicycle wheel's law: 3.74 kg (the aircraft wheel's 6.31; 16" 1.30 kg)
+  ok   H narrower and cheaper: gear drag 0.0482 m2 (0.0580), gear 4964 (5594)
+  ok   H drawn narrow: the wheel 120 mm across (a 0.20 m wheel)
+I. THE SUNK WHEEL
+  ok   I the mains sunk half (gear.sink 0.5), a square cut through the skin (4 corners), no well (0 well faces)
+  ok   I the drag counts what stands out (0.0177 m2, unsunk 0.0551)
+  ok   I parked on the sunk wheel, the nose skid and one wingtip skid (AXLEC TW SK)
+F. THE EDITOR
+  ok   F the Undercarriage tile reads 'mono' on a centreline main (mono)
+  ok   F leaving the single wheel for a pair brings the pair's half track back (0 -> 0.86), a pair keeps its own
+(277 s)
+GATE MONOWHEEL: PASS
+=== DMGWIND ===
+(743 s; on the certificate, damage on)
+1. THE PAGE'S STAGING: settled 2 s in the wind, 3 m/s, the throttle shut, a trunk 6 m ahead (49 winds a build)
+  the user's Cub:
+        U \ from       0     30     60     90    120    150    180    210    240    270    300    330   (deg off the nose; cell: mount members broken / plastic kJ)
+           0 m/s   0/0.0   (calm: one run)
+         2.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+           5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+         7.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+          10 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+  ok    the user's Cub: no mount member breaks in any wind to 5 m/s (25 of 49 runs gated, 49 met the trunk at 1.70-2.52 m/s; the mount's worst 0.19 of its limit)
+  --    REPORT the user's Cub at 7.5 and 10 m/s: 0 of 24 winds break the mount
+  --    REPORT the user's Cub: mirror symmetry (a wind from th vs 360 - th, the plastic work within 5 %): every pair
+  Jodel:
+        U \ from       0     30     60     90    120    150    180    210    240    270    300    330   (deg off the nose; cell: mount members broken / plastic kJ)
+           0 m/s   0/0.0   (calm: one run)
+         2.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+           5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+         7.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+          10 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+  ok    Jodel: no mount member breaks in any wind to 10 m/s (49 of 49 runs gated, 49 met the trunk at 1.94-2.42 m/s; the mount's worst 0.18 of its limit)
+  --    REPORT Jodel: mirror symmetry (a wind from th vs 360 - th, the plastic work within 5 %): every pair
+  metal Cessna:
+        U \ from       0     30     60     90    120    150    180    210    240    270    300    330   (deg off the nose; cell: mount members broken / plastic kJ)
+           0 m/s   0/0.0   (calm: one run)
+         2.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+           5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+         7.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+          10 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+  ok    metal Cessna: no mount member breaks in any wind to 10 m/s (49 of 49 runs gated, 49 met the trunk at 2.26-2.36 m/s; the mount's worst 0.15 of its limit)
+  --    REPORT metal Cessna: mirror symmetry (a wind from th vs 360 - th, the plastic work within 5 %): every pair
+2. THE PAGE'S OWN WIND on the Cub (5.48 m/s from 112 deg off the nose; the gust field 1 m over the CG at t = 2 s: -1.91, -0.11, 5.06)
+  ok    steady, started at 3 m/s (met the trunk at 2.29): mount 0, broken 0, 0 J, the mount's worst 0.19
+  ok    gust 0.5, started at 3 m/s (met the trunk at 2.29): mount 0, broken 0, 0 J, the mount's worst 0.19
+  ok    gust 1, started at 3 m/s (met the trunk at 2.29): mount 0, broken 0, 0 J, the mount's worst 0.19
+  ok    steady, started at 3.6 m/s (met the trunk at 3.04): mount 0, broken 0, 0 J, the mount's worst 0.26
+  ok    gust 0.5, started at 3.6 m/s (met the trunk at 3.04): mount 0, broken 0, 0 J, the mount's worst 0.26
+  ok    gust 1, started at 3.6 m/s (met the trunk at 3.04): mount 0, broken 0, 0 J, the mount's worst 0.26
+3. THE FLOATPLANES on the water, 10 s at 3 m/s in the wind
+  ok    Cessna floats: nothing breaks (9 winds to 10 m/s; yields 0 at most)
+  ok    twin floatplane: nothing breaks (9 winds to 10 m/s; yields 0 at most)
+  ok    the per-substep reader (sim.onSubstep, damagePush) changes nothing: 5ead851412b3 / 5ead851412b3 (13500 substeps read)
+REPORT: THE PAGE'S IMPACT SPEED (started at 3.6 m/s: the trunk met at ~3 m/s, as on the page)
+  --    REPORT the user's Cub: 0 of 49 winds break the mount (met at 2.58-3.18 m/s)
+  --    REPORT Jodel: 0 of 49 winds break the mount (met at 2.75-3.11 m/s)
+  --    REPORT metal Cessna: 0 of 49 winds break the mount (met at 3.01-3.09 m/s)
+  --    REPORT the Cub, no wind, started at 3 m/s, the trunk across the nose (-0.45..0.45 m): none of 19 break the mount
+  --    REPORT the Cub, no wind, started at 3.6 m/s, the trunk across the nose (-0.45..0.45 m): none of 19 break the mount
+  12/12 checks
+GATE DMGWIND: PASS
