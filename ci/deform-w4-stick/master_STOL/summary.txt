@@ -1,0 +1,4 @@
+master_STOL on 8dec759d6: PASS 1 / FAIL 0 / NO VERDICT 0 of 1 gates
+
+STOL: PASS   (run.log line 4: GATE STOL: PASS)
+FAIL rows: none

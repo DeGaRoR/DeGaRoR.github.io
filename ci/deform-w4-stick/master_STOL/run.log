@@ -1,0 +1,12 @@
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+
+──────── summary ────────
+STOL      PASS   322.6 s
+total            322.6 s
+wall             322.6 s  (jobs 2)
+
+BATTERY: PASS
+RUN_EXIT=0

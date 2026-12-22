@@ -1,0 +1,13 @@
+JOB deform-w4-stick master_STOL
+SHA requested: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master)
+git rev-parse HEAD: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+nproc: 4
+node -v: v22.24.0
+checkout: the same master worktree as settle3 master_A (built once there: node tools/build.js -> exit=0, UTC 2026-12-22T19:12:50Z -> 2026-12-22T19:12:53Z, NOT committed); run right after master_A's run
+
+run (from flyDiy/, detached): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=STOL 2>&1 > run.log
+UTC 2026-12-22T21:41:43Z -> 2026-12-22T21:47:06Z; exit 0
+run.log is the command's stdout verbatim plus one RUN_EXIT line appended. With '2>&1 > run.log' in that order, stderr (the progress ticks) went to the terminal, not run.log.
+
+git status --porcelain after the run:
+ M flyDiy/reports/evidence/DMG-SCAR2/gate_dmgscar.json
