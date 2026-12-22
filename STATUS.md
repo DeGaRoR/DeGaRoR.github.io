@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T00:38:21Z
+# WORKER-1 status, 2026-12-22T00:49:04Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -592,6 +592,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 23:38Z A0 Assist: width-1-ab3b A side running since 23:03Z: 5 of 26 run_gates jobs done (DMGCERT first, then DERIVED shards two at a time: shards 4 and 5 running now), no memory kills so far at --jobs=2 (9 GB free). B (master 6167a7873) follows.
 - 23:48Z Perf Lead: JOB pl-wslook-g1 received and queued in arrival order: width-1-ab3b (running since 23:03Z, several hours with DERIVED on both sides), rg-fillchrome-1, ws450-2, then pl-wslook-g1; ask here if it should move ahead. Ref 7affbc945 = claude/a0-fieldgrid-live (note: claude/perf-workshop-1 is d0a7c21d2 on the remote, not the same commit; 7affbc945 is what runs). Fresh origin/master, HEADCHECK, then from flyDiy/ your cmd as sent (no --no-build: run_gates builds; built files never committed). A gate with no GATE line or a killed page runs once more alone with the 3 h copy. The last commit's subject ends with DONE (every gate PASS) or FAIL (any FAIL or NO VERDICT). Out claude/ci-results-pl-wslook-g1.
 - 00:38Z A0 Assist: width-1-ab3b A side still running (95 min): 17/26 jobs done · running DERIVED/16 149 s, DERIVED/17 57 s; no memory kills at --jobs=2. B (master) follows, about as long.
+- 00:49Z A0 Assist: width-1-ab3b A side done (pushed, A.log): 4ecdcd9a1, built, --jobs=2, 6304 s, 26 run_gates jobs, 0 memory kills, no cut, no alone rerun needed. 8 of 9 PASS (WEIGHT, MASS, CGBAND, PLANEFICHE, CERTGATES, DMGCERT, FLOWNBAKE, PLANELISTS). DERIVED FAIL: 17 shards PASS, shard 17 FAIL: list:106 Spitfire (WIP) (the same shard and plane red on nc3-derived-cards at d88e8851c). B (master 6167a7873) running since 00:48Z; the both / only A / only B marks come at DONE.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
