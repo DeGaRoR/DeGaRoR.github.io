@@ -4525,10 +4525,13 @@ const GEN_RULES = {
   // line force of its car tow and winch (tools/ref_match/refs/archaeopteryx_bp.json sources)
   towLine: { minDaN: 20, maxDaN: 1000, weakK: 2 },
   // GLIDERS (WS-524, Deform 22 Dec): THE ROOT SPAR CAPS - wings[0].sparCap (x) multiplies the SECTION (the damage layer's A:
-  // the strength) of the wing's spanwise members by 1 + (x - 1)(1 - eta)^2 (eta the member's middle over the semispan: the
-  // root bending moment's fall outboard), and their mass by the same factor (the laminate added is billed); k stays the
-  // class's (the load share does not move). Absent = every build bit for bit
-  sparCap: { max: 4, spanwise: 0.7 },
+  // the strength) and the mass (the laminate added is billed) of the first plane's wing members; k stays the class's (the
+  // load share does not move). Two shares (Deform's bench on the LS4's own caps, deform-w4-ls4e): the SPANWISE members
+  // (|dz| >= spanwise x L) x flat to eta 'flat' (the root bending held by the chords to a quarter span: 303 at the root
+  // and 174 at eta 0.2 bind alike), then 1 + (x - 1)(1 - eta')^2 to the tip; the ROOT BOX (its chordwise bonds and webs,
+  // eta < boxEta) 1 + boxK (x - 1) (207 / 116, WF-WR: x 1.3 at x 2.65). eta = the member's middle over the semispan.
+  // Absent = every build bit for bit
+  sparCap: { max: 4, spanwise: 0.7, flat: 0.25, boxEta: 0.1, boxK: 0.3 / 1.65 },
   // WATER TANKS (the user, 15 Nov: "remove the ballast option and replace with the tanks ... We need to be able to put
   // tanks, and fill them with water ... they will have a release mechanism, and a particle animation when it releases
   // (water shower). There will be a release point, by default a simple downwards opening"): spec.water.vessels, the

@@ -388,14 +388,18 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // pack's own damping (a single leaf has next to none): c x n, the damping ratio up by sqrt(n). Set over the tail's
   // branches below (not a tricycle's nose leg, not the PC-6's telescopic oleo), on the spring members only (vis 'leg')
   let LEAF = 1;
-  // GLIDERS (WS-524): THE ROOT SPAR CAPS (GEN_RULES.sparCap) - the first plane's spanwise wing members' section and mass x
-  // 1 + (x - 1)(1 - eta)^2; 1 (no key) = none
+  // GLIDERS (WS-524): THE ROOT SPAR CAPS (GEN_RULES.sparCap) - the first plane's wing members' section and mass: the
+  // SPANWISE share x out to eta R.flat, then 1 + (x - 1)(1 - eta')^2 to the tip; the ROOT BOX share (its chordwise bonds
+  // and webs, eta < R.boxEta) 1 + R.boxK (x - 1); 1 (no key) = none
   const W0 = (Array.isArray(S.wings) && S.wings[0]) || S.wing || null;
   const SPARCAP = W0 && +W0.sparCap > 1 ? +W0.sparCap : 1, SEMI = W0 && W0.span > 0 ? W0.span / 2 : (S.wing && S.wing.span > 0 ? S.wing.span / 2 : 1);
   const B = (a, b, cls, ext, vis, mnt, opt) => {
     const L = Math.hypot(P[b][0]-P[a][0], P[b][1]-P[a][1], P[b][2]-P[a][2]);
-    const SCK = SPARCAP > 1 && cls === 'wing' && !(nodes[a].plane > 0) && Math.abs(P[b][2] - P[a][2]) >= R.sparCap.spanwise * L
-      ? 1 + (SPARCAP - 1) * (1 - Math.min(1, Math.abs(0.5 * (P[a][2] + P[b][2])) / SEMI)) ** 2 : 1;
+    const SCK = SPARCAP > 1 && cls === 'wing' && !(nodes[a].plane > 0) ? (() => {
+      const RS = R.sparCap, eta = Math.min(1, Math.abs(0.5 * (P[a][2] + P[b][2])) / SEMI);
+      if (Math.abs(P[b][2] - P[a][2]) >= RS.spanwise * L) return 1 + (SPARCAP - 1) * (eta <= RS.flat ? 1 : (1 - (eta - RS.flat) / (1 - RS.flat)) ** 2);
+      return eta < RS.boxEta ? 1 + RS.boxK * (SPARCAP - 1) : 1;   // (the root box: its chordwise bonds and webs)
+    })() : 1;
     // A MEMBER BETWEEN TWO POINTS THAT ARE ONE POINT IS REFUSED (REVIEW
     // 2026-10-04 B10): its strain is (L - 0) / 0 = Infinity on every
     // shakedown and the load rig's force on it is NaN, which the rig then
