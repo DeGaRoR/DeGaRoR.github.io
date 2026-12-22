@@ -1,3 +1,16 @@
+UPDATE 09:23Z - UNIFY RE-RUN ALONE WITH ONLY UNSET (unify.log; same worktree c2725ff60, one run_gates call --only=UNIFY --jobs=2 --verbose): UNIFY FAIL on all 4 shards; this time the flight rows ran (STRIP, TAIL, GLIDE, EMERG, ARCH beside TABLE).
+labend-6 FINAL: 5 PASS (TESTFIELD, LABEND, ONEWAYLAND, BUILT, COMMITHYGIENE), 3 FAIL (LINEUP, TAKEOFF, UNIFY), 0 NO VERDICT.
+The first run's UNIFY PASS (TABLE only, a WORKER-10 runner bug: ONLY=<list> in the gates' environment) is void.
+
+UNIFY (re-run) UNIFY FAIL [4 shards: FAIL FAIL FAIL FAIL] | first failing line: FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+  FAIL rows (5), word for word:
+    FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+    FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+    FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+    FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+
+----- the first run, as it was -----
 DONE 2026-12-22T08:51:37Z. labend-6 c2725ff60 (claude/lab-nearest-end), no build (committed); one run_gates call as given, --jobs=2 --verbose. Verdicts from each gate's own GATE line.
 
 UNIFY: ALL FOUR SHARDS PRINTED ONLY TABLE - UNIFY shard 0/4: TABLE only; 1/4: TABLE only; 2/4: TABLE only; 3/4: TABLE only.
