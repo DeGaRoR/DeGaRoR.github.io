@@ -283,7 +283,11 @@ if (!STRIPS) {
     // the flight is the game's: DAY_CLOCK's day (the 8 kt breeze), the garage's shakedown behind the pilot, the aeroplane the
     // load door makes (pilot_trace specOf -> tools/_load_build.js: the Cub's tank 27 L, not the file's 45 L)
     const GW = R.game && R.game.day && R.game.day.wind;
-    check(!!(GW && GW.kts === 8 && GW.dirDeg === 250 && R.game.shake), '5 ' + B.name + ': the game\'s flight - the game\'s day and the page\'s pilot', JSON.stringify(R.game && { wind: GW, shake: R.game.shake, stand: R.game.stand }));
+    // PILOT-REDS (22 Dec, OUT OF DATE, re-pinned by A0's order with this reason): THE GAME'S DAY IS NOW 1 kt FROM 131 deg - the
+    // user's 4 Dec default (src/viewer/day_clock.js GAME_DAY, commit 4f176f1f8: "Showcase evening, shared by first boot and the
+    // weather picker"). This row asked for the old 8 kt / 250 deg breeze (DAY_CLOCK's LEGACY_WIND, kept only for v2 saves), which
+    // the game has not flown since; what it guards - that the flight is the game's own day - is unchanged
+    check(!!(GW && GW.kts === 1 && GW.dirDeg === 131 && R.game.shake), '5 ' + B.name + ': the game\'s flight - the game\'s day (1 kt / 131 deg) and the page\'s pilot', JSON.stringify(R.game && { wind: GW, shake: R.game.shake, stand: R.game.stand }));
     const raw = JSON.parse(fs.readFileSync(B.key, 'utf8')), rawFuel = ((raw.spec || raw).fuel || {}).litres;
     // (the game's spec straight from JOIN-PARITY's one load path - not through the loader the tour used)
     const gsp = require(path.join(T, '_load_build.js')).gameSpec(raw);

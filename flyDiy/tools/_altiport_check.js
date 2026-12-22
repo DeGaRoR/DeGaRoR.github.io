@@ -123,7 +123,11 @@ for (const J of JOBS) {
   console.log('  ' + J.name + ': ' + TR.fmtLeg(L).trim() + ' (' + ((Date.now() - t0) / 1000).toFixed(0) + ' s)');
   if (SHOW) console.log('    verdicts ' + R.says.join(' | ') + '\n    flares ' + JSON.stringify(R.flares) + '\n    final ' + JSON.stringify(R.finalAt));
   const GW = R.game && R.game.day && R.game.day.wind;
-  check(!!(GW && GW.kts === 8 && GW.dirDeg === 250 && R.game.shake && R.game.damage === true), id + ': the game\'s flight (the 8 kt / 250 deg day, the page\'s pilot, the damage on)', JSON.stringify(R.game && { wind: GW, shake: R.game.shake, damage: R.game.damage, fuel: R.game.fuel, mass: R.game.mass }));
+  // PILOT-REDS (22 Dec, OUT OF DATE, re-pinned by A0's order with this reason): THE GAME'S DAY IS NOW 1 kt FROM 131 deg - the
+  // user's 4 Dec default (src/viewer/day_clock.js GAME_DAY, commit 4f176f1f8: "Showcase evening, shared by first boot and the
+  // weather picker"). This row asked for the old 8 kt / 250 deg breeze (DAY_CLOCK's LEGACY_WIND, kept only for v2 saves), which
+  // the game has not flown since; what it guards - that the flight is the game's own day - is unchanged
+  check(!!(GW && GW.kts === 1 && GW.dirDeg === 131 && R.game.shake && R.game.damage === true), id + ': the game\'s flight (the 1 kt / 131 deg day, the page\'s pilot, the damage on)', JSON.stringify(R.game && { wind: GW, shake: R.game.shake, damage: R.game.damage, fuel: R.game.fuel, mass: R.game.mass }));
   // (the Cub's roll-out on the strip - its ground loop and off-strip excursion, 30.1-30.4 deg at ~9.7 m/s - is the same on
   // pilot-42, on train 40 and here: the roll-out law's on this uphill strip in the 8 kt westerly, not the arrival's;
   // printed KNOWN with its numbers, every other fault gated - J.knownRoll)
@@ -181,7 +185,11 @@ if (SHD.take()) {
   console.log('    verdicts ' + R.says.join(' | '));
   if (SHOW) console.log('    flares ' + JSON.stringify(R.flares) + '\n    final ' + JSON.stringify(R.finalAt));
   const GW = R.game && R.game.day && R.game.day.wind;
-  check(!!(GW && GW.kts === 8 && GW.dirDeg === 250 && R.game.shake && R.game.damage === true), id + ': the game\'s flight (the 8 kt / 250 deg day, the page\'s pilot, the damage on)', JSON.stringify(R.game && { wind: GW, mass: R.game.mass, fuel: R.game.fuel }));
+  // PILOT-REDS (22 Dec, OUT OF DATE, re-pinned by A0's order with this reason): THE GAME'S DAY IS NOW 1 kt FROM 131 deg - the
+  // user's 4 Dec default (src/viewer/day_clock.js GAME_DAY, commit 4f176f1f8: "Showcase evening, shared by first boot and the
+  // weather picker"). This row asked for the old 8 kt / 250 deg breeze (DAY_CLOCK's LEGACY_WIND, kept only for v2 saves), which
+  // the game has not flown since; what it guards - that the flight is the game's own day - is unchanged
+  check(!!(GW && GW.kts === 1 && GW.dirDeg === 131 && R.game.shake && R.game.damage === true), id + ': the game\'s flight (the 1 kt / 131 deg day, the page\'s pilot, the damage on)', JSON.stringify(R.game && { wind: GW, mass: R.game.mass, fuel: R.game.fuel }));
   // SKYLINE-RESORT (13-14 Nov; A0 + Game 14 Nov: "fine as long as it's a said refusal, not a crash"): the altiport halved to
   // 190 m is shorter than this aeroplane's sheet landing run (249 m), so the pilot refuses it AT DISPATCH (pilotCanFly / G2450:
   // 'strip-too-short ... not going there') and the leg is never flown - the finding's approach cannot arise. That refusal is
