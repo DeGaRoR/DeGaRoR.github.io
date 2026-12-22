@@ -1,15 +1,15 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T23:07:15Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.18 7.18 7.93
+- State: ALIVE. Updated: 2026-12-22T23:16:29Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 7.02 5.66 6.69
 
 ## Running now (here)
 - deform-monomain and deform-tipfloat (Deform): their probes are DONE and pushed (part 1 of each); their gates (CLIP, DMGWALL, DMGSKIN, CAGEFIT, JOIN, JOINPARITY, SNAPSHOTS: one master run serves both, same SHA 8dec759d6) wait in the queue below.
-- reds-ws189-4m-1 RUNNING since 21:27Z: (* A0 REDS) ref=24c3b4f7b [build]: 12 gates (OBSTACLE, DMGTYRE, DMGSCAR, DMGGEAR, DMGCLUSTERS, DMGDAMP, DMGSETTLE, DMGWALL, DMGLOOK, TAXICLEAR, HITBOX, COMMITHYGIENE; all node, checked one level down too) + the V0 sweep; DMGLOOK's wall-clock row will be flagged -> claude/ci-results-reds-ws189-4m-1
 - deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (run_gates builds). RUN 2 since 18:45:52Z, the sides ONE AFTER THE OTHER (card first, ~1.5 h each; card side DONE 20:54Z; master side running since 20:54Z): run 1 ran them at once and the box ran out of memory at 18:30Z (DERIVED: 18 shards, a ~3.2 GB child per shard; two card children were killed), so run 1 is void (kept in run1_stopped/) -> claude/ci-results-deform-bt1-five
     SKIPPED-BROWSER both sides: BETA (boots the real garage through plane_shot.js = headless Chromium).
 
-## OOM 22:44-22:46Z (likely MY MISTAKE)
+## OOM 22:44-22:46Z (MY MISTAKE)
+- CONFIRMED VICTIM: reds-ws189-4m-1 HITBOX (killed 22:46:54Z, NO VERDICT). Re-run alone on its ref -> claude/ci-results-reds-ws189-4m-1-hitbox, in lane HB right after deform-bt1-five; lane T3 (settle-a) follows it.
 - The kernel killed 2 node processes (4.5 and 5.5 GB) at 22:44:48Z and 22:46:54Z while deform-bt1-five master side ran DERIVED and 4m-1 ran TAXICLEAR; my deform-monomain card scan (loadBuild on every card, stopped) ran at the same time. The victims were most likely DERIVED/12 children on the master side of deform-bt1-five: its DERIVED rows will be read with that in mind (a killed child = NO VERDICT, not FAIL). My probes now run with a 1.5 GB cap and no cage join.
 
 ## MY MISTAKE 17:52Z: a stray branch claude/ci-results-deform-x
@@ -48,7 +48,8 @@
 - QUEUED after PL and T3, in order: the join gates for deform-monomain (card 930d13e9b) and deform-tipfloat (card c6e91e1d6) + one master run; ws534-cabin (* Garage, claude/garage-car-5 512d688dd: job.sh, push claude/garage-car-5-cooked, then 10 gates vs master; job.sh read before it runs).
 - PL (* Planes · fleet fixes), after 4m-1, each step waiting for 8 GB free and no CABINFAR running: openorder-2 (25ba1db27) then genfuel-4 (d2924de53). Each: branch built here + its --only list; master 8dec759d6 (committed build) the same list; FAIL rows word for word, branch vs master. genfuel-4 adds the load-door fuel table (litres, tanks and place, fuel kg, take-off kg, CG % MAC) for pc6_skis and every plane-list card whose fuel moves, Beaver row 102 always shown. GENFUEL has no row on master (branch only).
     DECLINED in both: step 1, the commit of the built files and its push to claude/planes-openorder-2 / claude/planes-genfuel-4 (this worker never commits or pushes built files; no new SHA or build id from here - the build id of the uncommitted build is in the log).
-- T3 (after bt1-five): deform-settle-a, from scratch (run 1 STOPPED 18:45Z at 4/14 on its card side so the landing job gets the memory: CABINFAR children ~5.3 GB each): (Deform) CARD b718b8661 vs MASTER 8dec759d6 [build each], 12 gates --jobs=2 + _dmg_settle_check --out settle_<side>.json -> claude/ci-results-deform-settle-a
+- HB (after bt1-five, waits for 8 GB free): reds-ws189-4m-1-hitbox, then it starts T3.
+- T3 (after HB): deform-settle-a, from scratch (run 1 STOPPED 18:45Z at 4/14 on its card side so the landing job gets the memory: CABINFAR children ~5.3 GB each): (Deform) CARD b718b8661 vs MASTER 8dec759d6 [build each], 12 gates --jobs=2 + _dmg_settle_check --out settle_<side>.json -> claude/ci-results-deform-settle-a
     settle-a SKIPPED-BROWSER both sides: DMGGLASS, DMGDETERMINISM (each launches Chromium via playwright when installed, and it is installed here). DMGLOOK runs, its wall-clock rows flagged.
 
 
@@ -62,6 +63,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- reds-ws189-4m-1 (* A0 REDS) 24c3b4f7b: 3 PASS (OBSTACLE, DMGLOOK, COMMITHYGIENE), 8 FAIL (DMGTYRE, DMGSCAR, DMGGEAR, DMGCLUSTERS, DMGDAMP, DMGSETTLE, DMGWALL, TAXICLEAR 3 of 4 shards), 1 NO VERDICT (HITBOX, OOM, being re-run); DMGLOOK wall-clock rows flagged (printed only); V0 sweep D1.0-2.0 all PASS, wall 1.47 m/s -> claude/ci-results-reds-ws189-4m-1
 - reds-ws189-pd8 (* A0 REDS) 2c5f3a96a, V9 D0.08 P3: all 9 runs PASS (d/ D1.0-2.0, wall 1.48 m/s; w/ throttle 0.30-0.45: wall 1.27/1.48/1.29/1.10 m/s, worst speed back 2.22 to 3.54 m/s) -> claude/ci-results-reds-ws189-pd8
 - deform-tipfloat PART 1 (Deform) c6e91e1d6 vs master: the Petrel's floats move from cf2ead3 (cageCfg(0), 0 bound) to cf2ead3P2 (cageCfg(1)): 21240 of 27768 bound; upper wing 10832 bound on both sides, the lower skin's 11844 unchanged; mats keys IDENTICAL on the Stearman, the C172 floats and the C172; the Petrel differs only by the float key cd8d2c2 -> cd8d2c2P2. Gates to come -> claude/ci-results-deform-tipfloat
 - deform-monomain PART 1 (Deform) 930d13e9b vs master: the monowheel cards are the LS4 (n=97) and the Archaeopteryx (n=85); on the card both bind 100 % at every station (master: LS4 0/71/100/100 %, Archaeopteryx 0 %); the drawn aeroplane is on its lattice (main 0.05 m / 0.13 m; master 0.45 m / 1.92 m off); the C172, Cub and sailPlane are identical line for line. Gates to come -> claude/ci-results-deform-monomain
