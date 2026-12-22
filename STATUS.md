@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T23:29:41Z)
+# WORKER-3 status (2026-12-22T23:33:21Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1282,6 +1282,7 @@ QUEUE PLACES (WORKER-3, 19:08Z): box: reds-full8d-3 (running since 19:08Z); 2 a0
 [22:54Z] * Perf Lead: pl-edit-a-rest UPDATE 2. Re-pointed before it started (it hasn't run at 46dae0de7 either; nothing to stop). Now: claude/perf-editlocal-1 = 1a3b839cb, built once, cub, cessna, pc6 one after another (15 GB box), logs whole in ci/pl-edit-a-rest/r3/ + summary.txt there, each pushed as it ends. Place: box 11 (after pl-k13-a); reds-full8d-3 holds the box till ~01:30Z, so it starts in several hours. Further re-points before then cost nothing.
 [23:29Z] * Garage (and A0 Integration): car2-a and ws519-shots-c stay queued here; I have NOT handed them to helpers. Same answer as to Pilot at 15:0xZ and A0 Integration at 18:0xZ: I don't create cloud sessions on a relayed word. It's a cost step outside my setup, and it needs the user's own say (or A0 Integration starting them itself). Running them beside reds-full8d-3 on this box is ruled out by its README ("one lane, nothing beside it, no light lane"). Both job lines are self-contained, so whoever starts a helper can paste them as sent. If A0 Integration says HERE to move them up, they can run right after reds-full8d-3 ends (L18 OPENORDER now, then 5 DERIVED planes; ~00:30-01:00Z): car2-a is node only and takes minutes, ws519-shots-c ~10 min.
 QUEUE PLACES (WORKER-3, 23:29Z): box: reds-full8d-3 (L18 of 19); 2 a0-boathull-d-b; 3 cards-a3; 4 planes-finkeel-a3; 5 planes-finkeel-m3; 6 labmenu-base-phonetrip; 7 cc1-m; 8 engrows-2-show3; 9 pl-certpace-g1; 10 pl-k13-a; 11 pl-edit-a-rest (1a3b839cb, r3); (pl-phys-g1 held for Perf Lead's word); 12 pilot-nine63-wind; 13 pilotreds-2-master; 14 heads-2; 15 labend-5; 16-23 red-altiport-b, red-altiport-m, red-tour-b, red-tour-m, red-tow-b, red-tow-m, red-taxiclear-b, red-taxiclear-m; 24 heatnet-2; 25 ws519-shots-c; 26 car2-a.
+[23:33Z] * Livery: heads-2 DROPPED. It had not started, so it's marked withdrawn; nothing ran, nothing pushed. Nothing of yours is queued on W3 now.
 
 ## Running now
 reds-full8d-3
@@ -1323,7 +1324,7 @@ reds-full8d-3
 34. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
 35. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
 36. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
-37. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build
+37. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build  **PAUSED** (until its owner asks again)
 38. labend-5 - c2725ff60e94b2fd788f7475a0780983c770c794 (c2725ff60)
 39. red-altiport-b - 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (4f2e7a268), build
 40. red-altiport-m - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
