@@ -1,0 +1,10 @@
+job heat-impact-2 (from * Engines · heat)
+ref claude/engines-heat-impact-wip = 8bfdaf0e790992b69643e6a409739ff68702acd9 (a test merge)
+HEAD 8bfdaf0e790992b69643e6a409739ff68702acd9
+HEAD check: match
+start 2026-12-22T19:52:22Z
+end 2026-12-22T21:16:02Z
+build: node tools/build.js -> exit 0 (build 80695f0fa495), not committed
+cmd (as sent, from the worktree root; ci/heat-impact-2/ made first): cd flyDiy && node tools/build.js && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=HEATNET ; node --max-old-space-size=6144 tools/heat_impact.js --files=builds/demo/dart40_side_scoops.json --out=../ci/heat-impact-2/table.md
+ran at nice 10 on WORKER-5's machine beside other jobs: the table took 81 min
+nproc 4; node v22.23.5
