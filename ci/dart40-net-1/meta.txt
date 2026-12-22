@@ -1,0 +1,11 @@
+job dart40-net-1 (from * Engines · heat)
+ref claude/engines-heat-impact-wip = 824223dcd15127bb6c644685f68a52d6bcf73782 (a test merge)
+HEAD 824223dcd15127bb6c644685f68a52d6bcf73782
+start 2026-12-22T22:20:15Z
+end 2026-12-22T22:21:21Z
+HEAD check: match
+build: node tools/build.js -> exit 0, not committed
+cmd (as sent, from the worktree root; ci/dart40-net-1/ made first): cd flyDiy && node tools/build.js && node --max-old-space-size=4096 tools/heat_impact.js --rows=0 --files=builds/player/blue_plane_4_2026-12-20.json,builds/demo/dart40_side_scoops.json --out=../ci/dart40-net-1/table.md
+summary.txt = heat_impact.js's whole stdout+stderr, unedited; run.log = the build, then that, then the exit line
+NOTE (WORKER-5): builds/demo/dart40_side_scoops.json is NOT in the tree at 824223dcd15127bb6c644685f68a52d6bcf73782 (git ls-tree finds no dart40 file); the table's row reads 'ERR ENOENT'. heat_impact exit 0.
+nproc 4; node v22.23.5
