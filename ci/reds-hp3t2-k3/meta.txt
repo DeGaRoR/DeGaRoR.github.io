@@ -1,0 +1,8 @@
+SHA 100397105331713cf1e3dd6d800a886c9a5c80e3 (branch claude/reds-hp3t2)
+HEAD 100397105331713cf1e3dd6d800a886c9a5c80e3, checked
+UTC start 2026-12-22T04:43:50Z
+UTC end running
+nproc 4
+node v22.24.0
+command (repo root, separate worktree detached at SHA): BUILD=1 KS=default OUT=ci/reds-hp3t2-k3 bash ci/reds-hp3/run3.sh
+build got b84c8a8a5702 expected b84c8a8a5702 MATCH
