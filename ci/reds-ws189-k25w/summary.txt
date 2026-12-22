@@ -1,0 +1,28 @@
+DONE reds-ws189-k25w: END 0 is sweep.txt's last line. V7, K 2.5, WS189P=3; the whole OBSTACLE check run from the probe copy _obst_probe.js with the wall row's hold throttle made a variable (WALLTHR; the gate holds 0.35); probe results, not GATE OBSTACLE's own verdict on the tree.
+T0.25: GATE OBSTACLE: FAIL - 2 FAIL rows
+T0.3: GATE OBSTACLE: PASS - 0 FAIL rows
+T0.35: GATE OBSTACLE: PASS - 0 FAIL rows
+T0.4: GATE OBSTACLE: PASS - 0 FAIL rows
+T0.45: GATE OBSTACLE: PASS - 0 FAIL rows
+
+-- FAIL rows T0.25:
+FAIL with no wall the aeroplane rolls through the place (70.9 m)
+FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.67 m/s into / off the wall; along its face 0.76 m/s, reported)
+
+sweep.txt:
+build exit 0
+1
+V7 T0.25 exit 1 |  FAIL 1.67 m/s into / off worst speed back 1.94 
+V7 T0.3 exit 0 |  ok 1.26 m/s into / off worst speed back 2.22 
+V7 T0.35 exit 0 |  ok 1.47 m/s into / off worst speed back 2.91 
+V7 T0.4 exit 0 |  ok 1.25 m/s into / off worst speed back 3.19 
+V7 T0.45 exit 0 |  ok 1.01 m/s into / off worst speed back 3.53 
+END 0
+
+trace.txt:
+V7 K2.5 C- P3 D- pid 22697 {"n":0,"fyMax":0,"at":null}
+V7 K2.5 C- P3 D- pid 22684 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"float":{"max":0.1064,"node":[151,"HLK"],"n":17647}}}
+V7 K2.5 C- P3 D- pid 22747 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0258,"node":[49,"WF"],"n":182},"float":{"max":0.1064,"node":[151,"HLK"],"n":17647}}}
+V7 K2.5 C- P3 D- pid 22788 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0688,"node":[49,"WF"],"n":378},"float":{"max":0.1064,"node":[151,"HLK"],"n":17647}}}
+V7 K2.5 C- P3 D- pid 22941 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.097,"node":[49,"WF"],"n":414},"float":{"max":0.1064,"node":[151,"HLK"],"n":17647}}}
+V7 K2.5 C- P3 D- pid 22990 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.1238,"node":[49,"WF"],"n":458},"float":{"max":0.1064,"node":[151,"HLK"],"n":17647}}}
