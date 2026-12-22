@@ -1,0 +1,211 @@
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,WORLDRAIL,REFLOCK,BENCHREPORT,HWCOV,HISTORY,ENERGYBASE,FLIGHTEVIDENCE,LOADS,TUTORLOCK,STOREDRAW,PATCHBOUNDS,PROPS,SURF
+# UTC start 2026-12-22T20:22:42Z
+=== FLIGHTEVIDENCE ===
+GATE FLIGHTEVIDENCE: PASS
+=== PATCHBOUNDS ===
+PASS 889 exact Float64 bounds comparisons against bundled three; cache reuse, patch replacement, order, geometry unchanged
+PASS warm grid vertex reads 27 vs 67500 full walk
+PASS background cap; unchanged forced, explicit-nMax and cheap-quadrant limits
+GATE PATCHBOUNDS: PASS
+=== SCENERYLIGHTS ===
+GATE SCENERYLIGHTS: PASS
+=== HWCOV ===
+1 THE WATCHDOG: A {"liftAt":null,"atEnd":"landing","state":"gone","steps":30,"ready":true,"fail":null} | B {"liftAt":120000,"fail":"hard timeout"} | C {"liftAt":30000,"fail":"nothing landed for 30 s"} | D {"liftAt":600000,"fail":"hard timeout"}
+  ok   1A a chain landing a step every 6 s for 180 s is never lifted (all 30 steps ran; it lifts on its own landing frames)
+  ok   1B a step that stopped moving (keys still landing) is lifted on the hard timeout (120 s)
+  ok   1C nothing at all for 30 s: 'nothing landed for 30 s', as before
+  ok   1D a step whose count rises for ever is progress - lifted only at 5x the hard timeout (600 s)
+2 THE STEP-DOWN: {"table":{"retro4":"potato","potato6":"laptop","laptop3":null,"gamer14":"current","retro16":null,"fewFrames":null,"twice":null,"otherState":"laptop","explicit":null,"custom":null},"off":{"pages":"","localhost":"localhost (a rig or a dev server)","rig":"a rig (a driven or headless browser)","gfxq":"?gfx= chose the preset","off0":"?hwstep=0","forced":""},"explicit":{"welcomeSuggested":"","welcomePicked":"your pick on the welcome screen","own":"your pick in the menu"}}
+  ok   2a one rung down (retro -> potato, potato -> laptop, gamer -> current), never below laptop
+  ok   2b never over 15 fps, never on too few frames
+  ok   2c once per state (the ground again: no; the shed after the ground: yes)
+  ok   2d never an explicit choice, never a custom mix
+  ok   2e on on a player's page; off on localhost, a rig, ?gfx=, ?hwstep=0; ?hwstep=1 forces it
+  ok   2f explicit = the menu's pick (own) or a welcome pick other than its suggestion; the suggestion taken is not
+   loop {"preset":"potato","build":"potato","own":false,"hw":{"from":"retro","to":"potato","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"gpu":"","at":"2026-12-22T20:22:43.990Z","t":31000,"reload":["mipSkip","townBoot","parked","forestK","impTile","aeroAtlas","islandHalf","islandColour","patchTolPx","cabinFar","shedLamps"],"applied":"garage"},"hwclass":"{\"from\":\"retro\",\"to\":\"potato\",\"kind\":\"ground\",\"fps\":4,\"medMs\":250,\"gpuMs\":237.5,\"workMs\":30,\"gpu\":\"\",\"at\":\"2026-12-22T20:22:43.990Z\",\"t\":31000,\"reload\":[\"mipSkip\",\"townBoot\",\"parked\",\"forestK\",\"impTile\",\"aeroAtlas\",\"islandHalf\",\"islandColour\",\"patchTolPx\",\"cabinFar\",\"shedLamps\"],\"applied\":\"garage\"}","saved":"potato","events":1,"settles":["preset"],"state":{"on":true,"why":"","kind":"shed","stepped":["ground"],"last":{"from":"retro","to":"potato","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"gpu":"","at":"2026-12-22T20:22:43.990Z","t":31000,"reload":["mipSkip","townBoot","parked","forestK","impTile","aeroAtlas","islandHalf","islandColour","patchTolPx","cabinFar","shedLamps"],"applied":"garage"},"reading":{"verdict":"already stepped down once in the ground","frames":32,"fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"kind":"ground"},"ticks":33,"explicit":""},"after":"potato","pendingAfter":null}
+   flight {"preset":"retro","pending":{"to":"potato","from":"retro","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"at":"2026-12-22T20:22:43.986Z"},"settles":[],"events":0,"pendingEvents":1,"savedPending":{"to":"potato","from":"retro","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"at":"2026-12-22T20:22:43.986Z"}}
+  ok   2g0 HW-FLIGHT (A0 14 Dec, the user's 1060 log): 4 fps on the ground IN FLIGHT opens no settings screen and keeps retro - the step is recorded (saved, one hwstep-pending event)
+  ok   2g ...and applied at the next garage: retro steps to potato there, saved, not marked as the player's pick, nothing left pending
+  ok   2h ...recorded (S.hw, flydiy.hwclass), logged (one hwstep event), under the settings screen
+  ok   2i ...and not again in the same state (still potato a minute on)
+  ok   2j a 30 fps frame, an explicit pick, the air, the self-test's hold: never a step
+  ok   2l the shed at 4 fps steps when idle, never while the player edits ({"idle":"potato","idleKind":"shed","editing":"retro"})
+  ok   2m one slow reading then a steady 30 fps: no step - the plateau needs two readings running (retro)
+  ok   2k localhost: no timer at all ({"preset":"retro","ticks":0})
+3 THE REVEAL: {"api":true,"events":1,"revealAt":1000,"second":2}
+  ok   3a reveal() marks it with no screen (one event, the header's revealAt); a second within 2 s is the same reveal
+  ok   3b a later roll-out is its own reveal
+  ok   3c app.js flRevealStart calls FLIGHT_REC.reveal (screen or none)
+  ok   3d analyze_log.js infers the reveal of a log that never marked one
+GATE HWCOV: PASS
+=== PROPS ===
+declared: 48 props in 10 groups
+  ok   48 props registered (and 76 levels of detail)
+  ok   order matches the table, grouped
+  ok   every declared key, group and label survived the bake
+  ok   11 packs, 0.15 MB of payload
+  ok   levels: 76 for 40 hangar props (6 under the ladder's floor), each under 0.7 of the one above, the full prop's records, in media/geo/props_lod/
+props 124, parts 241, 822061 verts, 862323 tris, 205 unique textures
+GATE PROPS: PASS
+=== LOADS ===
+in-cabin levels: load_case_medical 3718->2000, load_fishbox 5840->2000, load_tote 2392->2392, load_tub 4070->2000, load_crate_samples 6576->2000, load_can_steel 4382->2000, load_bag_cement 844->844, load_generator 26419->2049, load_suitcase 8237->2000, load_lifejacket 8968->2000
+  14 props (89730 tris as-is), 26 levels, 25 catalogue items, 13 sources
+GATE LOADS: PASS
+=== WORLDRAIL ===
+ok   vegetation builds  ()
+  ok   the forest edge rows are there (the outward band, the old inside ramp, the band)
+  ok   the outward band reach moves  (edgeReach 25)
+  ok   a forest edge slider moves the knob and replants  (edgeYoung 10, replants 2)
+  ok   types builds  ()
+  ok   the subalpine panel is on code 19  (its header)
+  ok   the subalpine ramp moves  (subH0 400)
+  ok   the shaped species' rows on its card
+  ok   the cut moves the pack row and re-builds the cards  (alpha 0.2, reshaped alp_x)
+  ok   the split moves the splat and the planters read it  (cliffLo 20, code at 25 deg, r 0.1: 12)
+  ok   the look saves the knobs and the card rows  ({"edgeYoung":10,"subH0":400} {"alp_x":{"alpha":0.2,"size":1.1,"bend":0.22,"lean":0.18,"tilt":70,"upright":0.85}})
+  ok   an untouched biome map is not saved
+  ok   a saved look puts them back
+  ok   a code set to none saves as null  ({"2":"heath","7":"scrub","18":null,"19":"subalpine"})
+  ok   the null comes back as none (18 was never restored before)
+  ok   a look without code 19 leaves the subalpine alone
+  ok   a full import without them resets to the shipped  (subH0 420, alpha 0.3)
+  ok   the export names where they go  (2 changes)
+GATE WORLDRAIL: PASS
+=== SURF ===
+GATE SURF: PASS
+=== HISTORY ===
+ok   the core is published (window.EDIT_HISTORY_CORE.makeHistory)
+  ok   THE CAP: 60 edits keep 50 steps  (steps 50)
+  ok   THE CAP: undoing all 50 is the state after edit 10 (the oldest folded into the base)  ({"k0":1,"k9":10,"k10":0,"k59":0})
+  ok   THE CAP: one build per undo  (50 builds for 50 undos)
+  ok   A GROUP: five rows moved by one press are ONE step, named by the press  (1 steps, "Preset Cub (5 rows)")
+  ok   A GROUP: one undo puts all five back  ({"a":1,"b":2,"c":3,"d":4,"e":5,"f":6})
+  ok   A GROUP: ...in ONE build  (1 builds)
+  ok   THE MERGE: the same row three times inside MERGE_MS is one step (0 -> 3)  (1 steps, "row x 0 → 3")
+  ok   THE MERGE: ...and again later is a second step  (2 steps)
+  ok   THE MERGE: another row between them is never merged  (4 steps)
+  ok   REMOVE-MIDDLE: only its row goes back, the later step is kept  ({"k1":1,"k2":0,"k3":3}, 2 steps)
+  ok   REMOVE-MIDDLE: ONE build  (1 builds)
+  ok   REMOVE-MIDDLE: the later step still undoes  ({"k1":1,"k2":0,"k3":0})
+  ok   A CONFLICT: asked (naming the row), refused = nothing moves, no build  (asked "Remove \"row k 1 → 2\"? A later step changed row k again: that row keeps the later value, the rest go back to before this step.", P.k 3)
+  ok   A CONFLICT: accepted = the step goes, the row keeps the later value  (P.k 3, 1 steps)
+  ok   THE JUMP: to the loaded design from 3 steps in ONE build  ({"a":0,"b":0,"c":0}, 1 builds)
+  ok   REDO: forward one step, the rest still to redo  ({"a":1,"b":0,"c":0})
+  ok   A NEW EDIT drops the redo  (2 steps, redo false)
+  ok   VIEW KEYS: the explode is never a step  (0 steps)
+  ok   NO TIMER: the history arms nothing (no interval, no frame callback; one timeout per press only in the page)  (0 timers)
+  ok   THE WIRING: build.js loads edit_history.js right after editor.js
+  ok   THE WIRING: the top bar's undo / redo (QUICK), the long press on undo opens the sheet
+  ok   THE WIRING: the bar repaints when the steps change (EDITOR_QUICK_SYNC)
+  ok   THE WIRING: garage.js - a load starts a fresh history, its commit is the catch-all
+  ok   THE WIRING: Ctrl+Z is never taken from a text field
+  ok   ONE NAME, ONE DECLARATION: no function declared twice in editorInit (the later one wins the hoisting) - the Finish tab reaches the tabs' setView
+  selftest: 12 of 12 caught
+GATE HISTORY: PASS
+=== REFLOCK ===
+ok     selftest: the old grey-only rule fails row 1 (the gate sees a locked row that still shows its slider)
+REFLOCK 1 - the rule
+  ok     1 a locked follow row shows no slider, number box or readout  [0 of 3 shown]
+  ok     1 ...and a following row is disabled while it follows
+  ok     1 unlocked, the follow row shows all three  [3 of 3 shown]
+  ok     1 a locked link row shows no slider, number box or readout  [0 of 3 shown]
+  ok     1 unlocked, the link row shows all three  [3 of 3 shown]
+  ok     1 a link row is never disabled by the rule
+REFLOCK 2 - one mechanism
+  ok     2 syncFollow locks through rowLock
+  ok     2 syncSliders' follow branch locks through rowLock
+  ok     2 syncSliders' link branch locks through rowLock
+  ok     2 no other code in the syncs hides or greys a locked row's widgets
+REFLOCK 3 - every locked row is a row the rule covers
+  ok     3 mkRow gives every `follow` row its followEl (the rule's follow key)
+  ok     3 mkRow gives every `link` row its linkEl (the rule's link key)
+  ok     3 the pages declare locked rows: 46 follow, 18 link - all drawn by mkRow, all locked by rowLock
+GATE REFLOCK: PASS
+=== BENCHREPORT ===
+ok   M1 the fixes are what withholds the certificate (safe fail, not proposed; a failed gating line); the rest are notes  [pitch.sm,line.load | aid.prop,aid.thrust,ctl.rudder]
+ok   M2 the head counts the fixes; a pass reads Ready for first flight  [2 fixes before first flight | Ready for first flight]
+ok   M3 the remedy is the model's own: the sized stabiliser first, its result split off, the options kept; the wing's hero a lever that held  [Grow the stabiliser ~42 % / margin 5 % / move the wing aft ~0.31 m | move ~18 kg forward 2 m (or 0.09 m of CG) ; Lift struts / held, the tip bends 4.1 %]
+ok   M4 every "Show me" names an editor part that exists
+ok   M5 the markup escapes what it prints, carries its buttons, and shows the fixes alone when there are any
+ok   S1 the card opens from settle() only after a press (the row button, run the tests, the dev shot); runQuiet and BENCH_RUN never set it  [pressed sets 3]
+ok   S2 ?shot=bench is read on a dev page only
+ok   S3 the card is docked at the top between the columns, at most a third of the height, never centred; none on the phone
+ok   S4 the framing is a view offset (eased, cleared at 0) that resize() keeps
+ok   S5 the card is placed from the canvas box (#c), never from the column vars
+ok   S6 a click outside the card closes it (a drag does not; a click inside does not)
+ok   selftest M1 goes red on its break
+ok   selftest M2 goes red on its break
+ok   selftest M3 goes red on its break
+ok   selftest M4 goes red on its break
+ok   selftest M5 goes red on its break
+ok   selftest S1 goes red on its break
+ok   selftest S2 goes red on its break
+ok   selftest S2 goes red on its break
+ok   selftest S3 goes red on its break
+ok   selftest S5 goes red on its break
+ok   selftest S6 goes red on its break
+ok   selftest S4 goes red on its break
+GATE BENCHREPORT: PASS
+=== STOREDRAW ===
+ok   an inside aeroplane is wanted (its resident is baked), as many as the building holds (1)  [["b-in0","a-floor"]]
+  ok   the floor's aeroplane is wanted (a prop once another is loaded)
+  ok   an apron aeroplane is wanted, as before
+  ok   a long-term aeroplane is never wanted (nor one away at another field)
+  ok   without the residents in the context, the inside one is refused (the defect: its resident never filled)
+  ok   app.js hands the residents to FLEET_STAND (fleetCtx inside: fleetInside)
+GATE STOREDRAW: PASS
+=== TUTORLOCK ===
+ok   0 the checkpoint's fixed values: the one job, the wallet, day 3 08:00 AKDT, the world seed
+  ok   1 the checkpoint applies to a story career
+  ok   1 the story is open, every beat done
+  ok   1 the one job done (Tools from the hill)  ([{"id":"field.02","at":0,"pay":1800}])
+  ok   1 its provider's reputation and arc, no other
+  ok   1 the wallet, the day and the seed fixed  (12000 {"date":"2026-07-17","utc":57600})
+  ok   1 the starter alone in the fleet (the client's Cub went back)
+  ok   1 no pilots, no routes
+  ok   1 the wallet's difference is one ledger line
+  ok   2 two tutorials played differently give the same checkpoint (but what is the player's own)
+  ok   2 a checkpoint of a checkpoint is itself
+  ok   3 Skip at New career = the checkpoint a flown tutorial reaches
+  ok   4 the differences: one step per changed setting, the name skipped  ([{"path":"gear.suspension","from":"bungee","to":"oleo"},{"path":"wings.0.span","from":10.7,"to":11.2}])
+  ok   4 each step checked on the live spec: none done on the start, all on the target
+  ok   4 a file against itself: no step
+  ok   5 the lock's pieces in 79_story.js
+  ok   6 the welcome offers "New career, no tutorial" (the skip flag set)
+  ok   6 a skipped career is born on the checkpoint (storySkip), without the opening
+  ok   6 the menu offers "Skip the tutorial" in the garage while on the rails: two presses, then the checkpoint
+  ok   7 the builds' rows and files are TUTORIAL-CUBS' (5 upgrade rows, 4 float rows)  (5+4)
+  ok   7 T3: every row open on its start file, done on its target  (false,false,false,false,false / true,true,true,true,true)
+  ok   7 T3: the client's parts = the target's keys above Wood and fabric  (eng:rotax915_carbon,kit:stol,surf:fabricAlu)
+  ok   7 T7: every row open on its start file, done on its target  (false,false,false,false / true,true,true,true)
+  ok   7 T7: the client's parts = the target's keys above Wood and fabric  (eng:rotax915_carbon,kit:stol,surf:fabricAlu)
+  ok   7 the client's Cub arrives as file 1 exactly (only the slot name, which the diff skips)
+  ok   7 the tutor: one waiting step per row (T3 5, T7 4); T3's goal is the build, certified
+  ok   7 at T3 the parts are handed in; the list open on file 1, ticked on file 2
+  ok   8 the page: a row step waits on the live plane, lights its part and row, and the machine shop takes the client's parts
+  selftest a wallet off by one: red (ok)
+GATE TUTORLOCK: PASS
+=== ENERGYBASE ===
+14 aeroplanes held against the baseline, 1334 nodes, 208 fittings
+GATE ENERGYBASE: PASS
+
+──────── summary ────────
+FLIGHTEVIDENCE PASS     0.2 s
+PATCHBOUNDS PASS     1.3 s
+SCENERYLIGHTS PASS     0.0 s
+HWCOV     PASS     0.2 s
+PROPS     PASS     0.9 s
+LOADS     PASS     0.4 s
+WORLDRAIL PASS     0.1 s
+SURF      PASS     1.2 s
+HISTORY   PASS     0.2 s
+REFLOCK   PASS     0.1 s
+BENCHREPORT PASS     0.1 s
+STOREDRAW PASS     0.6 s
+TUTORLOCK PASS    13.8 s
+ENERGYBASE PASS     0.4 s
+total             19.5 s
+wall              13.8 s  (jobs 2)
+
+BATTERY: PASS
+## LINE EXIT CODE 0 at 2026-12-22T20:22:56Z
