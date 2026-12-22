@@ -1,30 +1,63 @@
-RUNNING card_A on 3275ea774: so far PASS 0 / FAIL 3 / not yet 17 of 20 gates
+RUNNING card_A on 3275ea774: so far PASS 10 / FAIL 9 / not yet 1 of 20 gates
 
 == verdict lines (each gate's own GATE line(s)) ==
-DMGMEMBERS: (no GATE line yet)
-DMGCERT: (no GATE line yet)
+DMGMEMBERS: GATE DMGMEMBERS: PASS
+DMGCERT: GATE DMGCERT: PASS
 DMGGEAR: (no GATE line yet)
-DMGNOSE: (no GATE line yet)
-DMGFALL: (no GATE line yet)
-DMGINST: (no GATE line yet)
-DMGINTEGRITY: (no GATE line yet)
-DMGCRASHUI: (no GATE line yet)
-DMGSKINGPU: (no GATE line yet)
-DMGWALL: (no GATE line yet)
-DMGHEAL: (no GATE line yet)
-DMGDAMP: (no GATE line yet)
-DMGTYRE: (no GATE line yet)
-DMGFABRIC: (no GATE line yet)
-DMGSCAR: (no GATE line yet)
-DMGOCCUPANT: (no GATE line yet)
+DMGNOSE: GATE DMGNOSE: PASS
+DMGFALL: GATE DMGFALL: PASS
+DMGINST: GATE DMGINST: PASS
+DMGINTEGRITY: GATE DMGINTEGRITY: PASS
+DMGCRASHUI: GATE DMGCRASHUI: PASS
+DMGSKINGPU: GATE DMGSKINGPU: PASS
+DMGWALL: GATE DMGWALL: FAIL
+DMGHEAL: GATE DMGHEAL: PASS
+DMGDAMP: GATE DMGDAMP: FAIL (4)
+DMGTYRE: GATE DMGTYRE: FAIL (5)
+DMGFABRIC: GATE DMGFABRIC: FAIL
+DMGSCAR: GATE DMGSCAR: FAIL (3 of 111)
+DMGOCCUPANT: GATE DMGOCCUPANT: PASS
 SLOPE: GATE SLOPE: FAIL (3)
 TREECRASH: GATE TREECRASH: PASS
 TREECRASH: GATE TREECRASH: FAIL
 TREECRASH: GATE TREECRASH: FAIL
-OBSTACLE: (no GATE line yet)
+OBSTACLE: GATE OBSTACLE: FAIL
 STOL: GATE STOL: FAIL
 
 == FAIL rows, word for word, under their gate ==
+--- DMGWALL
+  FAIL  metal nosein: the wall out past 1 mm 11.393 % <= 2 % (the base 0.42 %)
+  FAIL  metal nosein: past 1 cm 2648 of 842296 (<= 0.1 %)
+GATE DMGWALL: FAIL
+--- DMGDAMP
+FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+GATE DMGDAMP: FAIL (4)
+--- DMGTYRE
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+GATE DMGTYRE: FAIL (5)
+--- DMGFABRIC
+  FAIL  cub t25: damage OFF - the base's bits (eb80b1fcd1f2), no tie store
+  FAIL  cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (045c871c998c)
+  FAIL  cub t0: damage OFF - the base's bits (c0c865181364), no tie store
+  FAIL  cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (14576e0965e1)
+  FAIL  cub t0: damage ON, no covered panel parted - the base's bits (14576e0965e1)
+  FAIL  metal t25: damage OFF - the base's bits (fc4e0ed131b8), no tie store
+  FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (cabdc429345a)
+  FAIL  metal t0: damage OFF - the base's bits (22037d555220), no tie store
+  FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (75de35c36a84)
+GATE DMGFABRIC: FAIL
+--- DMGSCAR
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  FAIL  4L the live trail: strokes on the page from 1.26666666666658 s, the seal at 1.3833333333331717 s (the first contact 1.3333333333332038 s); 175 strokes, at most 5 a frame (cap 64), every one queued for the page
+GATE DMGSCAR: FAIL (3 of 111)
 --- SLOPE
   FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
   FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
@@ -36,8 +69,38 @@ GATE SLOPE: FAIL (3)
 GATE TREECRASH: FAIL
   FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
 GATE TREECRASH: FAIL
+--- OBSTACLE
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+GATE OBSTACLE: FAIL
 --- STOL
   FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: pittsAlike fly, spitfire fly, floatplane fly, mw5 fly, p38 fly
   FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
   FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
 GATE STOL: FAIL
+
+== run_gates own summary block ==
+──────── summary ────────
+STOL      FAIL   380.8 s
+SLOPE     FAIL    96.7 s
+TREECRASH FAIL   912.1 s  [3 shards]
+DMGMEMBERS PASS    51.0 s
+DMGCERT   PASS   668.2 s
+DMGGEAR   FAIL  1800.0 s
+DMGNOSE   PASS   658.8 s
+DMGFALL   PASS   212.7 s
+DMGINST   PASS   174.2 s
+DMGINTEGRITY PASS   109.3 s
+DMGCRASHUI PASS  1358.9 s
+DMGSKINGPU PASS   114.0 s
+DMGWALL   FAIL   632.5 s
+DMGHEAL   PASS   376.1 s
+DMGDAMP   FAIL   124.7 s
+DMGTYRE   FAIL   229.2 s
+DMGFABRIC FAIL    93.1 s
+DMGSCAR   FAIL  1040.3 s
+DMGOCCUPANT PASS   376.9 s
+OBSTACLE  FAIL   114.6 s
+total           9524.1 s
+wall            10085.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

@@ -9,8 +9,10 @@ git status --porcelain after build:
  M flyDiy/tools/flight_core.js
  M flyDiy/version.json
 command (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGMEMBERS,DMGCERT,DMGGEAR,DMGNOSE,DMGFALL,DMGINST,DMGINTEGRITY,DMGCRASHUI,DMGSKINGPU,DMGWALL,DMGHEAL,DMGDAMP,DMGTYRE,DMGFABRIC,DMGSCAR,DMGOCCUPANT,SLOPE,TREECRASH,OBSTACLE,STOL
+reruns:
+DMGGEAR rerun (from flyDiy/, started 2026-12-22T21:17:10Z): node --max-old-space-size=4096 tools/run_gates.js --no-build --only=DMGGEAR > again_DMGGEAR.log
 UTC start: 2026-12-22T18:28:46Z
-UTC end: (still running)
+UTC end: 2026-12-22T21:17:10Z
 nproc: 4
 free -g:
                total        used        free      shared  buff/cache   available
