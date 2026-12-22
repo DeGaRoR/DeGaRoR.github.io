@@ -668,10 +668,19 @@ if (!BENCH_ONLY || process.argv.includes('--cub')) {
     const gS = dS.params.gen, gK = dK.params.gen;
     const shS = C.genShakedown(dS, { corners: true }), shK = C.genShakedown(dK, { corners: true });
     const mS = C.machineSheet(dS, { shakedown: shS }), mK = C.machineSheet(dK, { shakedown: shK });
-    const t0 = Date.now(), L = FP.fpLap(C, C.buildGen(clone(J))), LS = stockB.lap;
+    // NINE-STRIPS-FLARE 4 (22 Dec, A0's call (a)): THE STOCK CUB IS FLOWN HERE, BY THE SAME PILOT, NOT READ FROM MASTER'S PINNED LAP. The kit flies the pilot of
+    // this core and the stock lap was a capture of an older one: under NINE-STRIPS 7/10's lift-off (the card's own stall x 1.1-1.4 by the
+    // runway's margin, the user 21 Dec) the kit read 126.6 m against the pinned 105.5, the law's cost on both and not the kit's. Like for
+    // like: the same bars, against the stock Cub flown now (the pinned capture still printed)
+    const t0 = Date.now(), L = FP.fpLap(C, C.buildGen(clone(J))), LSpin = stockB.lap, LS = FP.fpLap(C, C.buildGen(clone(stockB.spec)));
+    console.log('     stock Cub, master\'s pinned lap: lift-off run ' + LSpin.liftRun.toFixed(1) + ' m, landing roll ' + (LSpin.ldgRun == null ? '-' : LSpin.ldgRun.toFixed(1)) + ' m; flown here: ' + (LS.liftRun == null ? '-' : LS.liftRun.toFixed(1)) + ' m, ' + (LS.ldgRun == null ? '-' : LS.ldgRun.toFixed(1)) + ' m');
+    if (!(LS.liftRun > 0)) ok(false, 'the stock Cub flown here lifts off (' + LS.outcome + ')');
+    // ...AND THE STOCK CUB HAS A BOUND OF ITS OWN (A0, 22 Dec), so the kit and the stock cannot grow worse together unseen: its flown lift-off run within
+    // its sheet's plaque take-off run (ap.TORun) +-15 %. Under the 21 Dec rule (1.4 Vs on HOME's room) it lifts off at 149.9 m of its 158
+    else { const pl = dS.params.ap.TORun; ok(Math.abs(LS.liftRun / pl - 1) <= 0.15, `the stock Cub's own lift-off run within its plaque take-off run +-15 % (${LS.liftRun.toFixed(1)} m of ${pl} m: ${Math.round(100 * (LS.liftRun / pl - 1))} %)`); }
     const kmh = v => (v * 3.6).toFixed(1), p = (a, b) => (a >= b ? '+' : '') + Math.round(100 * (a / b - 1)) + ' %';
     console.log('     stock / kit             Vs1 km/h      Vs0 km/h      Vref km/h     TO (plaque) m   lift-off run m   landing roll m   lands');
-    console.log('     stock (master\'s lap)   ' + kmh(gS.VsMeas).padStart(6) + '        ' + kmh(gS.VsFlap).padStart(6) + '        ' + kmh(mS.Vref).padStart(6) + '        ' +
+    console.log('     stock (flown here)     ' + kmh(gS.VsMeas).padStart(6) + '        ' + kmh(gS.VsFlap).padStart(6) + '        ' + kmh(mS.Vref).padStart(6) + '        ' +
                 String(dS.params.ap.TORun).padStart(5) + '           ' + LS.liftRun.toFixed(1).padStart(6) + '           ' + (LS.ldgRun == null ? '-' : LS.ldgRun.toFixed(1)).padStart(6) + '           ' + (gS.landsFlapless ? 'flapless' : 'flaps'));
     console.log('     STOL kit (flown here)  ' + kmh(gK.VsMeas).padStart(6) + ' ' + p(gK.VsMeas, gS.VsMeas).padStart(6) + ' ' + kmh(gK.VsFlap).padStart(6) + ' ' + p(gK.VsFlap, gS.VsFlap).padStart(6) + ' ' +
                 kmh(mK.Vref).padStart(6) + ' ' + p(mK.Vref, mS.Vref).padStart(6) + ' ' + String(dK.params.ap.TORun).padStart(5) + ' ' + p(dK.params.ap.TORun, dS.params.ap.TORun).padStart(6) + '    ' +
