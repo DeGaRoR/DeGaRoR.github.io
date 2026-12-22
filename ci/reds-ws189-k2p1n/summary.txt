@@ -1,3 +1,5 @@
+DROPPED AFTER IT RAN: this job finished at 20:18:40Z before the drop arrived; the requester (* A0 REDS) then voided it: 'their ref 4132be18b has a probe bug (mine), and it changes the law even with the switch off'. The rows below stand as run, but do not read them as V7 P1 results. Replaced by reds-ws189-k2p1b on 41edf5728.
+
 DONE. reds-ws189-k2p1n (* A0 REDS) ref 4132be18b: ci/reds-ws189/ksweep.sh as given, WV=7, WS189P=1, KS="2.0" x DS="1.0 1.25 1.5 1.75 2.0" (one build, uncommitted; the DRIFT knob took: grep count 1). sweep.txt ends 'END 0'. Files: reds-ws189-k2p1n/{sweep.txt, V*_K*_C*_D*.log, trace.txt, build.log}.
 
 run | GATE OBSTACLE | FAIL rows (word for word) | the wall row
