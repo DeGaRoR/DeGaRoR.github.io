@@ -1,0 +1,8 @@
+runner: WORKER-7c (cloud, spawned by WORKER-7)
+HEAD: 253f10022993d76c203d576a1d2ebfb386d61624 (claude/perf-aerostep-2, built locally, build not committed)
+build exit: 0
+UTC start: 2026-12-22T04:19:26Z
+UTC end: 2026-12-22T04:35:26Z (STOPPED on requester's word, superseded)
+nproc: 4
+node: v22.24.0
+command (from repo root): node tools/build.js > /dev/null 2>&1; node tools/run_gates.js --no-build --jobs=2 --verbose --only=SKIS,SOFTGROUND,DMGTYRE,FLIGHTQ,BENCH,DERIVED,SLOPE,DMGWRECK,MEDIA,AUDIO   (inside flyDiy/)
