@@ -1,6 +1,7 @@
 RUNNING a0-rt-fix-3: batch 1 of 3 since 2026-12-22T05:37:56Z
-G1 (not run yet)
+G1 exit 0: mkdir -p flyDiy/ci/a0-rt-fix-3 && cd flyDiy && node tools/run_gates.js --no-build --only=PHONETRIP,INSTANT,BOOTLIFT --jobs=2 > ci/a0-rt-fix-3/A.log 2>&1 ; echo "A exit $?"
+   A exit 1
 G2 (not run yet)
 G3 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(A|B) (VERDICT|FAILROW|exit|HEAD)|^B: origin/master)
-files: / (5 files, from /workspace/wt-a0-rt-fix-3/flyDiy/ci/a0-rt-fix-3), / (5 files, from /workspace/wt-a0-rt-fix-3-B/flyDiy/ci/a0-rt-fix-3)
+files: / (6 files, from /workspace/wt-a0-rt-fix-3/flyDiy/ci/a0-rt-fix-3), / (6 files, from /workspace/wt-a0-rt-fix-3-B/flyDiy/ci/a0-rt-fix-3)
