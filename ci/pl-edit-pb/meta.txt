@@ -1,0 +1,5 @@
+job pl-edit-pb from * Perf Lead (fork FORK-EDIT), harness proof B, sent to WORKER-6d directly
+ref dccb99fc21c17e9b6da140645f7bc99801dc254a (claude/perf-editlocal-proof-b (= 8ae2cdc9c + one planted red; built locally, never committed; never to land))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-22T17:11:11Z
+NOTE: EXPECTED by the sender: DIFFER on the planted rows, GATE INSTANTPICK: FAIL (exit 1 is this proof's pass condition).
