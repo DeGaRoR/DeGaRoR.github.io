@@ -1,4 +1,4 @@
-RUNNING a0-cut3-4: 9 of 25 lines done; now: ##### LINE 10/25 2026-12-22T16:44:02Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLE
+RUNNING a0-cut3-4: 10 of 25 lines done; now: ##### LINE 11/25 2026-12-22T17:20:36Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,GARAGERES,LINKFLEX,JOINPA
 JOB a0-cut3-4 on 1bcac9b094a611a7f434e84d58b5aa15277133da (claude/a0-cut3, BUILT, no build), HEAD checked; [CLOUD] WORKER-7, 4 cores, v22.24.0; verdicts from each gate's own GATE line
 
 SCENERYLIGHTS PASS
@@ -91,15 +91,15 @@ DMGTYRE FAIL  ((exit code 1))
     FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
 BOATLAB PASS
-GPSFACE PENDING (not printed yet)
+GPSFACE PASS
 WATERTANK PASS
 WINCH FAIL  ((exit code 1))
     FAIL PERF      the glider's frame 5.820 ms without the line, 9.291 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
-FLEX PENDING (not printed yet)
+FLEX PASS  [0/3 PASS, 1/3 PASS, 2/3 PASS]
 DMGINST PASS
 RODROW PASS
-JOIN PENDING (not printed yet)
-COVERIDLE PENDING (not printed yet)
+JOIN PASS
+COVERIDLE PASS
 GARAGERES PENDING (not printed yet)
 LINKFLEX PENDING (not printed yet)
 JOINPARITY PENDING (not printed yet)
@@ -126,7 +126,7 @@ DMGCRASHUI PENDING (not printed yet)
 PHONETRIP PENDING (not printed yet)
 DMGUPLOAD PENDING (not printed yet)
 
-totals: 85 PASS, 3 FAIL, 0 NO VERDICT, 0 SKIPPED, 29 PENDING (run still going) of 117
+totals: 89 PASS, 3 FAIL, 0 NO VERDICT, 0 SKIPPED, 25 PENDING (run still going) of 117
 
 PHONETAP SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
 PRECISE SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
