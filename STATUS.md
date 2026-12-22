@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T12:55:46Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.10 3.32 3.05
+- State: ALIVE. Updated: 2026-12-22T13:27:34Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.66 3.18 3.88
 
 ## Running now (here)
 - reds-ws189-3ab (* A0 REDS, landing reds) ref=2d8c8e22e: ab.sh, B (WS-189 on the cut, built 687f0ffc51e7) running since 12:44Z, then A (579fb232f) -> claude/ci-results-reds-ws189-3ab
@@ -55,6 +55,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-noseleg-p  3519924c4 [build]: scardrop/scardrop2 probes exit 0; GATE DMGSCAR: FAIL (2 of 111) - its 2 FAIL rows fell outside the tail -40 asked; the scar check is re-running whole (scar_full.log, same branch) -> claude/ci-results-deform-noseleg-p
 - deform-scardrop2  8dec759d6 [build]: scardrop2.js metal 3.048 + metal 6, exit 0, whole output in run.log -> claude/ci-results-deform-scardrop2
 - openfus-touch-c (A0 via * Garage) 94675a5e9 [build] GATES_CORE=1: 42 PASS, 4 FAIL (ARCHETYPES 4 rows, ENGCONFIG 7, JOINPARITY 3, INSTANT 4 cub rows DIFFER), 3 NO VERDICT (ENGUNITS, DMGGEAR, PARKED cut at 1800 s), SKIPPED-BROWSER PRECISE; SHEETWORKER PASS (run after) -> claude/ci-results-openfus-touch-c
 - deform-scardrop  8dec759d6 [build]: scardrop.js metal + jodel, exit 0, whole output in run.log -> claude/ci-results-deform-scardrop
