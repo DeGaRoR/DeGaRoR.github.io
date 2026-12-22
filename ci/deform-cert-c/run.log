@@ -2786,3 +2786,87 @@ wall            2654.8 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 ### exit=1
 ### CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW,DMGHEAL,SIMDIVERGE,SIMWORKER-FLOAT
+=== TOW ===
+--- shard 0/3 (366.4 s) ---
+ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.1 s, 24.7 m/s, 175 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 369 m at most; the line 4.88 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-34.2 m/s, bank 0.9 deg at most, 353 m at the end
+ok   RELEASE  the key at 100 m: off at 100.1 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
+ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 301 m up at 24.9 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 0.8 deg (13.1 s at 24.7 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.9 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 2.6 deg (14.7 s at 26.3 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.3 deg; to the lift-off: -10.8 (2.9), 4.3 deg (8.8 s at 16.8 m/s) | the nose hook (before): at rest -7.9 deg; to 10 m/s: pitch -8.3 at its lowest (0.4 under its base), bank 7.5 deg; to the lift-off: -8.3 (0.4), 7.5 deg (8.8 s at 17.2 m/s)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 24.0 s, 16.8 m/s, 261 m down the slope; to Glider Field (divert Glider Field 596 m, burn 428 m, downwind 194 m, base 102 m, final 65 m); landed OFF it 319 m in, 0.8 m off the centreline, -132 m left (completed)
+ok   PERF     the glider's frame 3.984 ms without the line, 6.140 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+[stderr]
+SHARD 0/3: 2 of 5 heavy jobs
+(exit code 1)
+--- shard 1/3 (349.6 s) ---
+ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.3: burn 357 m, downwind 191 m, base 102 m, final 66 m; landed on the runway, 877 m in (364 past the aim), 2.4 m off the centreline, sink 0.29 m/s, 1037 m left (completed)
+ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+GATE TOW: PASS
+[stderr]
+SHARD 1/3: 2 of 5 heavy jobs
+--- shard 2/3 (503.3 s) ---
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 15.5: burn 344 m, downwind 122 m, base 79 m, final 63 m; landed on the runway, 911 m in (397 past the aim), 0.0 m off the centreline, sink 0.36 m/s, 1305 m left (completed)
+GATE TOW: PASS
+[stderr]
+SHARD 2/3: 1 of 5 heavy jobs
+=== DMGHEAL ===
+GATE DMGHEAL - a wreck's tears never reach the next flight (dev.html?simw=1&damage=1, the user's Cub)
+  crash 1 (the wing strike): {"br":47,"recs":137,"deadRecs":70,"deadTris":14312,"cutIdx":16747,"held":137,"torn":11765,"healLetGo":0}
+  the skin off: {"recs":135,"deadRecs":68,"deadTris":11266,"cutIdx":0,"held":0,"torn":0,"healLetGo":0}
+  the fresh flight, the skin on: {"over":false,"live":true,"br":0,"recs":135,"deadRecs":0,"deadTris":0,"cutIdx":0,"held":0,"torn":0,"healLetGo":135}
+  path B (crash -> the shed -> roll out): {"sameModel":true,"live":true,"oldRecsStale":0,"rollResets":0,"recs":135,"deadRecs":0,"deadTris":0,"cutIdx":0,"held":0,"torn":0,"healLetGo":135}
+  ok    the wing strike tore covering; the skin let go and Fly again: the fresh flight holds none of it
+GATE DMGHEAL: PASS
+=== SIMDIVERGE ===
+GATE SIMDIVERGE: PASS
+[stderr]
+[A] garage up
+  [A] rolled out
+  [A] forcing the divergence
+  [A] 12 s after
+  [B] garage up
+  [B] rolled out
+=== SIMWORKER-FLOAT ===
+== THE START AS THE USER FLIES IT
+builds/pa18_floats_2026-10-23.json at SEA (go ok); the worker: {"phase":"live","reason":null,"live":true,"inline":null,"flights":1,"strays":0,"staleReady":0,"dead":null}
+  start: t 0.00 ROLL, cgPos 875.39,1.50,-3163.81, the drawn nodes' CG 875.39,1.50,-3163.81, gap 0.00 m
+  f100: t 1.67 ROLL, cgPos 875.17,1.15,-3164.07, the drawn nodes' CG 875.17,1.15,-3164.07, gap 0.00 m
+  f200: t 3.33 ROLL, cgPos 872.71,1.16,-3166.05, the drawn nodes' CG 872.71,1.16,-3166.05, gap 0.00 m
+  f300: t 5.00 ROLL, cgPos 867.34,1.15,-3170.98, the drawn nodes' CG 867.34,1.15,-3170.98, gap 0.00 m
+  f400: t 6.67 ROLL, cgPos 860.09,1.18,-3178.59, the drawn nodes' CG 860.09,1.18,-3178.59, gap 0.00 m
+  f500: t 8.33 ROLL, cgPos 851.02,1.23,-3187.62, the drawn nodes' CG 851.02,1.23,-3187.62, gap 0.00 m
+  f600: t 10.00 ROLL, cgPos 839.92,1.26,-3197.27, the drawn nodes' CG 839.92,1.26,-3197.27, gap 0.00 m
+PASS 1 WORKER: the flight is the worker's - live true, inline null, strays 0
+PASS 2 TIME: the page's sim.t ran 10.00 s over 600 frames (>= 9.00)
+PASS 3 MIRROR: the page's cgPos is the drawn pose's CG - the worst gap 0.00 m over 7 reads (<= 0.5)
+PASS 4 RUN: the aeroplane moved 48.76 m (> 5: the reads are of a flight, not of the start twice)
+  (superseded readies refused: 0; flights begun: 1)
+== THE RACE FORCED: the first init's ready held until a second flight began (Restart), then both released in order
+builds/pa18_floats_2026-10-23.json at SEA (go ok); the worker: {"phase":"live","reason":null,"live":true,"inline":null,"flights":2,"strays":0,"staleReady":1,"dead":null}; held 3 -> 5 messages, flights 1 -> 2
+  start: t 0.00 ROLL, cgPos 875.39,1.50,-3163.81, the drawn nodes' CG 875.39,1.50,-3163.81, gap 0.00 m
+  f100: t 1.67 ROLL, cgPos 875.17,1.15,-3164.07, the drawn nodes' CG 875.17,1.15,-3164.07, gap 0.00 m
+  f200: t 3.33 ROLL, cgPos 872.71,1.16,-3166.05, the drawn nodes' CG 872.71,1.16,-3166.05, gap 0.00 m
+  f300: t 5.00 ROLL, cgPos 867.34,1.15,-3170.98, the drawn nodes' CG 867.34,1.15,-3170.98, gap 0.00 m
+  f400: t 6.67 ROLL, cgPos 860.09,1.18,-3178.59, the drawn nodes' CG 860.09,1.18,-3178.59, gap 0.00 m
+  f500: t 8.33 ROLL, cgPos 851.02,1.23,-3187.62, the drawn nodes' CG 851.02,1.23,-3187.62, gap 0.00 m
+  f600: t 10.00 ROLL, cgPos 839.92,1.26,-3197.27, the drawn nodes' CG 839.92,1.26,-3197.27, gap 0.00 m
+PASS 1 WORKER: the flight is the worker's - live true, inline null, strays 0
+PASS 2 TIME: the page's sim.t ran 10.00 s over 600 frames (>= 9.00)
+PASS 3 MIRROR: the page's cgPos is the drawn pose's CG - the worst gap 0.00 m over 7 reads (<= 0.5)
+PASS 4 RUN: the aeroplane moved 48.76 m (> 5: the reads are of a flight, not of the start twice)
+  (superseded readies refused: 1; flights begun: 2)
+PASS 5 RACE: the crossing happened and the stale ready was refused - 5 messages held over 1 -> 2 flights, 1 refused (>= 1)
+GATE SIMWORKER-FLOAT: PASS
+
+──────── summary ────────
+TOW       FAIL   503.3 s  [3 shards]
+DMGHEAL   PASS   389.8 s
+SIMDIVERGE PASS   683.6 s
+SIMWORKER-FLOAT PASS   751.5 s
+total           2328.2 s
+
+BATTERY: FAIL — never deliver red.
+### exit=1
+### CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL,SIMWORKER-EDGES,PILOTMATRIX,DMGDETERMINISM

@@ -84,10 +84,19 @@ WINGFLEX: FAIL   [GATE WINGFLEX: FAIL (1)]
 TAILWHEEL: FAIL   [GATE TAILWHEEL: FAIL (1)]
       FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
 
-# CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW,DMGHEAL,SIMDIVERGE,SIMWORKER-FLOAT   (exit=running)
-TOW: RUNNING
-DMGHEAL: RUNNING
-SIMDIVERGE: RUNNING
-SIMWORKER-FLOAT: RUNNING
+# CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW,DMGHEAL,SIMDIVERGE,SIMWORKER-FLOAT   (exit=1)
+TOW --- shard 0/3: FAIL   [GATE TOW: FAIL]
+    FAIL ALTIPORT pushed off Skyline Altiport: lift-off 24.0 s, 16.8 m/s, 261 m down the slope; to Glider Field (divert Glider Field 596 m, burn 428 m, downwind 194 m, base 102 m, final 65 m); landed OFF it 319 m in, 0.8 m off the centreline, -132 m left (completed)
+TOW --- shard 1/3: PASS   [GATE TOW: PASS]
+TOW --- shard 2/3: PASS   [GATE TOW: PASS]
+DMGHEAL: PASS   [GATE DMGHEAL: PASS]
+SIMDIVERGE: PASS   [GATE SIMDIVERGE: PASS]
+SIMWORKER-FLOAT: PASS   [GATE SIMWORKER-FLOAT: PASS]
 
-TOTALS (rows): PASS 34  FAIL 10  NO VERDICT 0  RUNNING/NOT YET 4
+# CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL,SIMWORKER-EDGES,PILOTMATRIX,DMGDETERMINISM   (exit=running)
+DMGWALL: RUNNING
+SIMWORKER-EDGES: RUNNING
+PILOTMATRIX: RUNNING
+DMGDETERMINISM: RUNNING
+
+TOTALS (rows): PASS 39  FAIL 11  NO VERDICT 0  RUNNING/NOT YET 4
