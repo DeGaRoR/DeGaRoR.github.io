@@ -1,4 +1,4 @@
-a0-hp-2: line 4/26 in 01:26:00
+a0-hp-2: line 5/26 in 01:26:22
 a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs 0978653a1, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -20,20 +20,20 @@ L04 CARS             PASS
 L04 NAVAID           PASS
 L04 COWL             PASS
 L04 HYPOT            PASS
-L05 WINGSPLIT        not run yet
-L05 STARTER          not run yet
-L05 SAVE             not run yet
-L05 HANGAR           not run yet
-L05 FLIGHTREC        not run yet
-L05 SNAPSHOTS        not run yet
-L05 LIVERYSTROKE     not run yet
-L05 EDBUGS           not run yet
-L05 AERO             not run yet
-L05 SKIN             not run yet
-L05 HYDRO            not run yet
-L05 DERELICT         not run yet
-L05 SETTLE           not run yet
-L05 PROGRAMS         not run yet
+L05 WINGSPLIT        PASS
+L05 STARTER          PASS
+L05 SAVE             PASS
+L05 HANGAR           PASS
+L05 FLIGHTREC        PASS
+L05 SNAPSHOTS        PASS
+L05 LIVERYSTROKE     PASS
+L05 EDBUGS           2x 40 rows, 0 red / PASS
+L05 AERO             PASS
+L05 SKIN             PASS
+L05 HYDRO            PASS
+L05 DERELICT         PASS
+L05 SETTLE           PASS
+L05 PROGRAMS         PASS
 L06 WINGSMITH        not run yet
 L06 WEATHERPLAN      not run yet
 L06 DRYHULL          not run yet
@@ -129,7 +129,9 @@ L23 SIMWORKER-PLACE  not run yet
 L24 CLOUDSOFT        not run yet
 L25 TREESHEETS       not run yet
 L26 PILOTPAGE        not run yet
+note: EDBUGS print two GATE lines, one of information and one "PASS", none FAIL: counted PASS
 
 == L04.log: ===== LINE 4/26 2026-12-22T01:25:58Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PACKINPUTS,COOKWAIT,CUTFOLD,STAND,ENGID,PACE,LIVERYTEXT,FLOWNBAKE,LIFE,CARDDRAG,CARS,NAVAID,COWL,HYPOT -> ===== EXIT 0 2026-12-22T01:26:00Z
+== L05.log: ===== LINE 5/26 2026-12-22T01:26:03Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGSPLIT,STARTER,SAVE,HANGAR,FLIGHTREC,SNAPSHOTS,LIVERYSTROKE,EDBUGS,AERO,SKIN,HYDRO,DERELICT,SETTLE,PROGRAMS -> ===== EXIT 0 2026-12-22T01:26:22Z
 
-counts so far: PASS 14 / FAIL 0 / NO VERDICT 0
+counts so far: PASS 28 / FAIL 0 / NO VERDICT 0
