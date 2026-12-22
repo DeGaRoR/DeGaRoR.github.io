@@ -56,3 +56,5 @@ line 13 start 2026-12-22T15:55:26Z end 2026-12-22T16:00:05Z exit 0 :: node tools
 LINEDONE 13
 line 14 start 2026-12-22T16:00:05Z end 2026-12-22T16:17:02Z exit 0 :: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
 LINEDONE 14
+line 15 start 2026-12-22T16:17:02Z end 2026-12-22T16:26:56Z exit 1 :: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTPAGE
+LINEDONE 15

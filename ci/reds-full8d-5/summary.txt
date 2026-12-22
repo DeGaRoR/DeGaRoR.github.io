@@ -219,7 +219,13 @@ RECDIVERGE       PASS       line 13
     GATE RECDIVERGE: PASS
 SKISEL           PASS       line 14
     GATE SKISEL: PASS
-line 15: running (not counted yet)
+PILOTPAGE        FAIL       line 15
+    GATE PILOTPAGE: FAIL (4)
+    | FAIL cabin_expert (w1 circuit, expert, 0.3 min): no report read (    at /workspace/wt8d/flyDiy/tools/rollout_perf.js:418:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+    | FAIL cub_expert (HOME,w3, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt8d/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+    | FAIL metal_expert (HOME,w2, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt8d/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)) [known: go-around: the user accepted t66's two w2 go-arounds (19 Oct)]
+    | FAIL floats_expert (SEA,mk_sea, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt8d/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+line 16: running (not counted yet)
 
-gate rows so far: PASS 70 / FAIL 12 / NO VERDICT 0 / SKIP 0
+gate rows so far: PASS 70 / FAIL 13 / NO VERDICT 0 / SKIP 0
 DERIVED planes: PASS 0 / FAIL 0 / NO VERDICT 0

@@ -1,2 +1,26 @@
 ## line 15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTPAGE
 ## start 2026-12-22T16:17:02Z
+=== PILOTPAGE ===
+PILOTPAGE: 9 legs (cabin_expert, cub_expert, cub_student, rufus_student, metal_expert, floats_expert, floats_student, stol_expert, stol_student) · out /tmp/pilotpage_20261222T161702
+  node twins first (cub_expert, floats_expert)
+    cub_expert node exit 0
+    floats_expert node exit 0
+FAIL cabin_expert (w1 circuit, expert, 0.3 min): no report read (    at /workspace/wt8d/flyDiy/tools/rollout_perf.js:418:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+FAIL cub_expert (HOME,w3, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt8d/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+INFO cub_student (HOME,w3, student, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt8d/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+INFO rufus_student (HOME,w3, student, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt8d/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+FAIL metal_expert (HOME,w2, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt8d/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)) [known: go-around: the user accepted t66's two w2 go-arounds (19 Oct)]
+FAIL floats_expert (SEA,mk_sea, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt8d/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+INFO floats_student (SEA,mk_sea, student, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt8d/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)) [known: capsize on the water lift-off - master's too (19 Oct); G3323 floats-person is the fix]
+INFO stol_expert (HOME,mn_strip, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt8d/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+INFO stol_student (HOME,mn_strip, student, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/wt8d/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+GATE PILOTPAGE: FAIL (4)
+(exit code 1)
+
+──────── summary ────────
+PILOTPAGE FAIL   594.3 s
+total            594.3 s
+
+BATTERY: FAIL — never deliver red.
+## exit 1
+## end 2026-12-22T16:26:56Z
