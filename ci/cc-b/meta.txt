@@ -16,4 +16,6 @@ BUILD_EXIT 0 2026-12-22T05:25:57Z
 B1_START 2026-12-22T05:25:57Z
 B1_END exit=1 2026-12-22T06:16:50Z
 B2_START 2026-12-22T06:16:50Z
+B2_END exit=1 2026-12-22T06:45:41Z
+B3_START 2026-12-22T06:45:41Z
 push note: the repo's git hook blocks an orphan branch (no merge-base with master); pushed with its '# hygiene-override' comment since the job requires an orphan results branch.

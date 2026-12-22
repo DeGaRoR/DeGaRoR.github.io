@@ -1,4 +1,4 @@
-IN PROGRESS — JOB cc-b, ref fbc5082efd754eb94a2019ad791cbc16f6343f0b (claude/card-contract-1). 5 FAIL, 27 PASS, 2 SKIPPED-BROWSER, 2 PENDING.
+IN PROGRESS — JOB cc-b, ref fbc5082efd754eb94a2019ad791cbc16f6343f0b (claude/card-contract-1). 6 FAIL, 27 PASS, 2 SKIPPED-BROWSER, 1 PENDING.
 Verdict = the gate's own 'GATE <ID>:' line (every shard's). No GATE line = NO VERDICT.
 
 gate          | batch | verdict
@@ -35,12 +35,18 @@ PRICE         | B1    | PASS
 HONESTY       | B1    | PASS
 FLOATSCLASSIC | B1    | PASS
 GEN           | B1    | PASS [shards: PASS; PASS; PASS; PASS]
-ROUNDTRIP     | B2    | PENDING (batch not finished)
+ROUNDTRIP     | B2    | FAIL (5)
 CANDIDATES    | B3    | PENDING (batch not finished)
 BETA          | -     | SKIPPED-BROWSER (boots Chromium through plane_shot.js; not run)
 GARAGEBUGS    | -     | SKIPPED-BROWSER (boots Chromium through plane_shot.js; not run)
 
 ==== FAIL rows, word for word (batch / gate section) ====
+(caught: lines with FAIL/FAILED, DIFFER (INSTANT red rows), and "selftest ... GREEN - ... inert" (a selftest that should have gone red; CARDCORPUS/CARDFUZZ red rows). Context lines caught by the match are kept verbatim.)
+-- B1 / INSTANT --
+  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (15.6 s)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (15.4 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (14.2 s)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (14.6 s)
 -- B1 / DESIGNCHECK --
 VALIDATED - no FAIL row
   FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
@@ -51,6 +57,17 @@ FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 k
 FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
 FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 FAIL no tool flies a validated build raw: _cardfuture_check.js, _cardfuzz_check.js, _cardname_check.js
+-- B1 / CARDCORPUS --
+  selftest the v5 -> v6 migrator removed (2 v5 files): GREEN - the check is inert
+-- B1 / CARDFUZZ --
+  selftest the door without the card contract: GREEN - the checks are inert
+  selftest a throwing generator on the old door (no trial build): GREEN - inert
+-- B2 / ROUNDTRIP --
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 
 ==== totals ====
-FAIL: 5, PASS: 27, SKIPPED-BROWSER: 2, PENDING: 2  (of 36 rows)
+FAIL: 6, PASS: 27, SKIPPED-BROWSER: 2, PENDING: 1  (of 36 rows)
