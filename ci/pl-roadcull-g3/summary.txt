@@ -19,7 +19,7 @@ LIGHT         | PASS                               | PASS                       
 SCENERYED     | FAIL (1)                           | FAIL (1)                           | red on both
 TERRAINMATCH  | FAIL                               | FAIL                               | red on both
 WATERRAMP     | PASS                               | PASS                               | 
-ASSETS        | -                                  | -                                  | 
+ASSETS        | PASS                               | PASS                               | 
 CONTACT       | -                                  | -                                  | 
 MEDIA         | -                                  | -                                  | 
 

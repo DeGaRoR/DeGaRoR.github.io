@@ -1,0 +1,18 @@
+=== ASSETS ===
+1851 images under media/ (10 in assets/, not gated), census 40724 ms
+  FLAT      0 (allowed 0)
+  DUPES     0 groups, 0 redundant files (allowed 0 / 0)
+  HUGE      0 over 4096 px (allowed 0)
+  JPGNOR    167 JPEG normal maps (allowed 167)
+  MATS      170 'new THREE.*Material' sites in 34 files (allowed 172 in 34)
+  WRITERS   writeMedia folds; write_media folds
+  note: mats can tighten (run --baseline): src/viewer/pattern_vis.js 2/3, src/viewer/rock_map.js 1/2
+  (41.0 s)
+GATE ASSETS: PASS
+
+──────── summary ────────
+ASSETS    PASS    41.0 s
+total             41.0 s
+
+BATTERY: PASS
+(exit 0, 23:25:57)
