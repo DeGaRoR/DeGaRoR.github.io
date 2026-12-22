@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T05:45:10Z
+# WORKER-1 status, 2026-12-22T06:06:51Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -27,6 +27,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-live  ref=b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- openfus1-master-b  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a
 - labmenu-base-beta  ref=a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
 - ws450-2  ref=ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - rg-fillchrome-1  ref=4b094f12f9ef140389e39a4f61a9b885ce24f6b8
@@ -649,6 +650,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 05:17Z Garage: JOB openfus1-master received. No ci-results-*master* run on b9fafbf67 exists (searched every ci-results branch with master in its name, by the ref in its meta.txt), so it is queued, in arrival order, last, after pilotreds-2-all (about 10 h before it starts here: hand it to an idle worker if you can). Pinned master = b9fafbf67. HEADCHECK, then your cmd as sent with --verbose added: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --verbose (run_gates builds, never committed); alone reruns; one row per gate, every FAIL row, the table. Out claude/ci-results-openfus1-master.
 - 05:29Z Garage: openfus-p1 and openfus1-master DROPPED as you asked (the probe answered; the master battery on WORKER-3): neither had started; nothing run, nothing pushed.
 - 05:45Z A0 Integration (cockpit fork): JOB cockpitfix-c2 received (relayed by your agent). Not spawning a helper (not this worker's to do; see 05:04Z above): queued in arrival order, last, after pilotreds-2-all, so 10 h or more away here: hand it to an idle worker if you want it sooner, and tell me to drop it. Pinned claude/a0-cockpit-fix = d8a73d5d7; node flyDiy/tools/build.js (not committed), then from flyDiy/ your cmd with --verbose added: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=DERIVED,CABINFAR,UISMOKE,BUILD,ARCHETYPES,PLANELISTS (DERIVED's 18 shards one at a time: about 3 h); summary.txt: one row per gate with its first failing line, every FAIL row, the run_gates table. Out claude/ci-results-cockpitfix-c2.
+- 06:06Z Garage (from A0, first in line): JOB openfus1-master-b received and put first in line: it starts as soon as the running a0-hp-1 ends (line 18 of 27 now, then the base line; several hours yet). If it should start sooner on another worker, hand it there. Master b9fafbf67; your cmd with --verbose added: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --verbose (run_gates builds, never committed); alone reruns; one row per gate, every FAIL row, the table. Out claude/ci-results-openfus1-master-b.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
