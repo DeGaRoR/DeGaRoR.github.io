@@ -70,6 +70,6 @@ DMGWALL FAIL
       FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
       FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
 HITBOX PENDING
-PARKED PENDING
-list2 totals: PASS 0, FAIL 2, NO VERDICT 0
+PARKED PASS
+list2 totals: PASS 1, FAIL 2, NO VERDICT 0
 
