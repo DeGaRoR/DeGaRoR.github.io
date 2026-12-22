@@ -4,12 +4,12 @@
 OUT=${OUT:-ci/reds-hp3t}; mkdir -p "$OUT"; R=$(pwd); PRE=$R/ci/reds-hp3/aerok.js
 G=DMGFABRIC,POD,DMGSKINGPU,STOL,DMGWRECK,DMGDRIVE,DMGPAGEW
 cd flyDiy
-for K in default 1; do
+for K in ${KS:-default 1}; do
   if [ $K = default ]; then E=""; else E="AEROK=1 NODE_OPTIONS=--require=$PRE"; fi
   echo "== K=$K $(date -u +%T) $G" >> "$R/$OUT/run.log"
   env $E node tools/run_gates.js --no-build --jobs=2 --verbose --only=$G > "$R/$OUT/k$K.log" 2>&1; echo "K=$K exit $?" >> "$R/$OUT/run.log"
   grep -E "^GATE [A-Z]+: " "$R/$OUT/k$K.log" | sort -u >> "$R/$OUT/run.log"
 done
 echo "== references $(date -u +%T)" >> "$R/$OUT/run.log"
-cd "$R" && OUT=$OUT bash ci/reds-hp3/capture.sh; git checkout -q -- flyDiy/tools
+[ "$NOCAP" = 1 ] || { cd "$R" && OUT=$OUT bash ci/reds-hp3/capture.sh; git checkout -q -- flyDiy/tools; }
 echo "END $(date -u +%T)" >> "$R/$OUT/run.log"
