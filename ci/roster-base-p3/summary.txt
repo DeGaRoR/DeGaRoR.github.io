@@ -1,18 +1,18 @@
 RUNNING (partial)
 PILLAR NO VERDICT (no section in the log: not run or cut)
 PILOT PASS [3 shards: PASS PASS PASS]
-PILOTCANFLY NO VERDICT (no section in the log: not run or cut)
+PILOTCANFLY PASS
 PILOTS NO VERDICT (no section in the log: not run or cut)
-PLAN NO VERDICT (no section in the log: not run or cut)
+PLAN PASS
 PLANEFICHE NO VERDICT (no section in the log: not run or cut)
 PLANELISTS NO VERDICT (no section in the log: not run or cut)
 POD NO VERDICT (no section in the log: not run or cut)
 PRICE NO VERDICT (no section in the log: not run or cut)
 PROCURE NO VERDICT (no section in the log: not run or cut)
-PROFILE NO VERDICT (no section in the log: not run or cut)
+PROFILE PASS
 PROPCLEAR NO VERDICT (no section in the log: not run or cut)
 QSCUT NO VERDICT (no section in the log: not run or cut)
-ROLLSND NO VERDICT (no section in the log: not run or cut)
+ROLLSND PASS
 ROUGHWHEEL NO VERDICT (no section in the log: not run or cut)
 ROUTES NO VERDICT (no section in the log: not run or cut)
 SIMWORKER NO VERDICT (no section in the log: not run or cut)
@@ -26,17 +26,37 @@ STOL FAIL | first failing line: FAIL every card builds, flies 4 s and draws to t
 STORY NO VERDICT (no section in the log: not run or cut)
 STRUTOPT NO VERDICT (no section in the log: not run or cut)
 TAILSKIN NO VERDICT (no section in the log: not run or cut)
-TAXICLEAR NO VERDICT (no section in the log: not run or cut)
+TAXICLEAR FAIL [4 shards: FAIL FAIL FAIL PASS] | first failing line: FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL rows (11), word for word:
+    FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+    FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+    FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+    FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
 TECH NO VERDICT (no section in the log: not run or cut)
 TIPROW NO VERDICT (no section in the log: not run or cut)
-UNIFY NO VERDICT (no section in the log: not run or cut)
+UNIFY FAIL [4 shards: FAIL FAIL FAIL FAIL] | first failing line: FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+  FAIL rows (5), word for word:
+    FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+    FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+    FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+    FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
 WEARPRICE NO VERDICT (no section in the log: not run or cut)
 WEARTAB NO VERDICT (no section in the log: not run or cut)
 WHEELSIZE NO VERDICT (no section in the log: not run or cut)
 WINGFLEX NO VERDICT (no section in the log: not run or cut)
 WINGSTRUCT NO VERDICT (no section in the log: not run or cut)
-NACELLE NO VERDICT (no section in the log: not run or cut)
+NACELLE PASS
 REALBAND NO VERDICT (no section in the log: not run or cut)
-TAKEOFF NO VERDICT (no section in the log: not run or cut)
+TAKEOFF FAIL | first failing line: FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+  FAIL rows (1), word for word:
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 
-TOTALS: 1 PASS, 1 FAIL, 34 NO VERDICT, 0 SKIPPED (of 36)
+TOTALS: 6 PASS, 4 FAIL, 26 NO VERDICT, 0 SKIPPED (of 36)
