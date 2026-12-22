@@ -1,0 +1,27 @@
+job: deform-w4-settle
+ref SHA: b718b8661a520817db57542f4987402618bc71ee (claude/deform-settle-wip)
+git rev-parse HEAD (detached worktree): b718b8661a520817db57542f4987402618bc71ee
+build: cd flyDiy && node tools/build.js   -> exit 0 (build 97893a1a823d, 496 named inputs; built files left uncommitted)
+check: cd flyDiy && timeout 3000 node tools/_dmg_settle_check.js > run.log 2>&1   -> exit 1
+check UTC start/end: 2026-12-22T15:06:06Z / 2026-12-22T15:08:17Z   (build started 2026-12-22T15:05:59Z)
+nproc: 4   node -v: v22.24.0
+
+PROBE (diagnostics, read-only; not committed anywhere but here):
+- probe_mk.js generates probe_settle.js from the check's OWN source (tools/_dmg_settle_check.js at this SHA): the child path
+  (--build <key>) is kept verbatim; three string patches only: (1) after each measure's series.push(row) a dump of every
+  piece's 10 lowest live skin vertices at that frame (overwritten each measure, so the kept one is the last = the row's end
+  state, t=15 s); (2) 'const diag = {}' declared; (3) the stand-in drops replaced by printing the DIAG line.
+- run: cd flyDiy && node --max-old-space-size=6144 tools/_probe_settle.js --build cub   (and --build metal), in parallel,
+  placed in tools/ (untracked) so its relative requires resolve; UTC 2026-12-22T15:13:32Z / 2026-12-22T15:15:31Z.
+- the probe reaches the end state exactly as the check's child does: the same L.atTrunk(k, {D:40,agl:4,V:30,thr:0,off:2.5,
+  secs:15}) flight, the same onFrame (simDmgHop, SB.event, wallSync, nodeFrames(NF,...,init=true), poseCage, tear,
+  wallFollow, looseIslands scraps). Reproduction verified: its own RESULT end rows equal run.log's (cub trunk-2.5 #48
+  covering -26.5 cm, lowest node -0.1 cm; metal trunk-2.5 #12 fastest 0.08 m/s, covering -8.2 cm).
+- how each column is obtained (probe_tab.js prints from the DIAG JSON):
+  vertex: the posed original R.rep[v] of each live (non-dead triangle) vertex whose R.vp[v] is that piece (the check's own
+    attribution), deduplicated by group+rep index; y = R.w[v*3+1] - 300 (ELEV);
+  held: R.held[t] of the first live triangle met carrying it; cls: the group's cv[v] (SB.INH: keep 0, tube 1, cover 2, wall 3, rigid 4 - printed from the module);
+  nodes ridden: every k with R.w2[v*K+k] != 0, node R.wi[v*K+k] (tag#index, weight);
+  piece: D.pc[node]; brk: count of T.adj[node] members with D.broken set;
+  angle: 2*acos(|NF.q[node] . NF.PQ[D.pc[node]]|) in degrees, NF as nodeFrames left it that frame;
+  node y: sim.p[node*3+1] - 300.

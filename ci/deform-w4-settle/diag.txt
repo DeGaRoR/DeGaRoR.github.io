@@ -1,0 +1,47 @@
+deform-w4-settle diagnostics (SHA b718b866). All numbers printed by the probe (see meta.txt), at t = 15 s, the row's end state.
+Node tags repeat (both sides share a tag), so each node is written tag#index. angle = between the node's NF.q and its own piece's NF.PQ.
+
+=== FAIL row: cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25) ===
+[repro] cub trunk-2.5 end t=15: CORE n=93 node=-3.8cm cover=-36.0cm v=0.003 | #48 n=4 node=-0.1cm cover=-26.5cm v=0
+[diag at t=15]
+piece #48 (pc id 1, 4 nodes, 2445 live skin vertices attributed by R.vp); fastest nodes: WR 0 m/s y=0, WF 0 m/s y=-0.001, WR 0 m/s y=-0.001, WF 0 m/s y=0
+  rank | vertex (rep) | y over ground (cm) | section:layer | cls | held | nodes ridden: tag(w2) piece brokenAdjMembers angle(NF.q,NF.PQ[piece]) deg, node y (m)
+   1 | v8966 |  -26.5 | c8b95a2:wing | 2 | Y | WF#48(0.491) pc1 brk3 0° y-0.001; WR#51(0.278) pc1 brk3 0° y-0.001; WF#47(0.231) pc0 brk3 0° y-0.001
+   2 | v8978 |  -23.6 | c8b95a2:wing | 2 | Y | WF#48(0.625) pc1 brk3 0° y-0.001; WF#47(0.256) pc0 brk3 0° y-0.001; WR#51(0.119) pc1 brk3 0° y-0.001
+   3 | v8960 |  -23.4 | c8b95a2:wing | 2 | Y | WR#51(0.39) pc1 brk3 0° y-0.001; WF#48(0.358) pc1 brk3 0° y-0.001; WR#50(0.252) pc0 brk3 0° y0.105
+   4 | v8972 |  -22.7 | c8b95a2:wing | 2 | Y | WF#48(0.571) pc1 brk3 0° y-0.001; WF#47(0.228) pc0 brk3 0° y-0.001; WR#51(0.2) pc1 brk3 0° y-0.001
+   5 | v8954 |  -22.3 | c8b95a2:wing | 2 | Y | WR#51(0.519) pc1 brk3 0° y-0.001; WF#48(0.257) pc1 brk3 0° y-0.001; WR#50(0.225) pc0 brk3 0° y0.105
+   6 | v8984 |  -21.0 | c8b95a2:wing | 2 | Y | WF#48(0.627) pc1 brk3 0° y-0.001; WF#47(0.302) pc0 brk3 0° y-0.001; WR#51(0.071) pc1 brk3 0° y-0.001
+   7 | v8942 |  -20.5 | c8b95a2:wing | 2 | Y | WR#51(0.629) pc1 brk3 0° y-0.001; WR#50(0.255) pc0 brk3 0° y0.105; WF#48(0.116) pc1 brk3 0° y-0.001
+   8 | v8948 |  -19.7 | c8b95a2:wing | 2 | Y | WR#51(0.584) pc1 brk3 0° y-0.001; WR#50(0.227) pc0 brk3 0° y0.105; WF#48(0.189) pc1 brk3 0° y-0.001
+   9 | v9284 |  -19.6 | c8b95a2:wing | 2 | Y | WF#48(0.753) pc1 brk3 0° y-0.001; WR#51(0.234) pc1 brk3 0° y-0.001; WR#52(0.013) pc1 brk1 0° y0; WF#47(0) pc0 brk3 0° y-0.001
+  10 | v9278 |  -19.1 | c8b95a2:wing | 2 | Y | WR#51(0.558) pc1 brk3 0° y-0.001; WF#48(0.415) pc1 brk3 0° y-0.001; WR#50(0.013) pc0 brk3 0° y0.105; WF#49(0.013) pc1 brk1 0° y0
+
+Read from the table: all 10 lowest are c8b95a2:wing covering (cls 2), every one HELD (R.held). Each rides 3-4 nodes: WF#48, WR#51 on
+the piece (pc1) and WF#47 or WR#50 on the CORE (pc0); every node has 3 broken adjacent members (#49/#52 with brk1 ride at weight <= 0.013).
+Every angle is 0 deg (brk>0 nodes take their piece's turn). Every node ridden is at y -0.001..+0.105 m while the vertex is 19-26.5 cm under.
+
+=== FAIL row: metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s) ===
+[repro] metal trunk-2.5 end t=15: CORE n=56 node=-1.8cm cover=-23.5cm v=0.106 | #12 n=61 node=-0.4cm cover=-8.2cm v=0.08
+[diag at t=15]
+piece #12 (pc id 1, 61 nodes, 17484 live skin vertices attributed by R.vp); fastest nodes: HF 0.0805 m/s y=0.702, HR 0.079 m/s y=0.624, HB 0.0784 m/s y=0.561, HTR 0.0783 m/s y=0.623, HF 0.0605 m/s y=0.613
+  rank | vertex (rep) | y over ground (cm) | section:layer | cls | held | nodes ridden: tag(w2) piece brokenAdjMembers angle(NF.q,NF.PQ[piece]) deg, node y (m)
+   1 | v13685 |   -8.2 | c8b95a2:stab | 2 | n | HTL#71(0.446) pc1 brk0 6.51° y0.011; HR#80(0.391) pc1 brk0 16.11° y0; HR#79(0.083) pc1 brk0 9.64° y0.121; HB#83(0.032) pc1 brk0 9.64° y0.069; S6BL#24(0.025) pc1 brk0 2.09° y0.023; S6TL#26(0.024) pc1 brk0 1.54° y0.343
+   2 | v14072 |   -7.7 | c8b95a2:stab | 2 | n | HTL#71(0.446) pc1 brk0 6.51° y0.011; HR#80(0.391) pc1 brk0 16.11° y0; HR#79(0.083) pc1 brk0 9.64° y0.121; HB#83(0.032) pc1 brk0 9.64° y0.069; S6BL#24(0.024) pc1 brk0 2.09° y0.023; S6TL#26(0.024) pc1 brk0 1.54° y0.343
+   3 | v14066 |   -6.7 | c8b95a2:stab | 2 | n | HTL#71(0.445) pc1 brk0 6.51° y0.011; HR#80(0.393) pc1 brk0 16.11° y0; HR#79(0.083) pc1 brk0 9.64° y0.121; HB#83(0.031) pc1 brk0 9.64° y0.069; S6TL#26(0.024) pc1 brk0 1.54° y0.343; S6BL#24(0.024) pc1 brk0 2.09° y0.023
+   4 | v14060 |   -5.6 | c8b95a2:stab | 2 | n | HTL#71(0.445) pc1 brk0 6.51° y0.011; HR#80(0.394) pc1 brk0 16.11° y0; HR#79(0.084) pc1 brk0 9.64° y0.121; HB#83(0.03) pc1 brk0 9.64° y0.069; S6TL#26(0.024) pc1 brk0 1.54° y0.343; S6BL#24(0.023) pc1 brk0 2.09° y0.023
+   5 | v41426 |   -5.4 | c9aa2ab:hinge | 4 | n | HTL#71(0.439) pc1 brk0 6.51° y0.011; HR#80(0.306) pc1 brk0 16.11° y0; HR#79(0.129) pc1 brk0 9.64° y0.121; HB#83(0.051) pc1 brk0 9.64° y0.069; S6TL#26(0.038) pc1 brk0 1.54° y0.343; S6BL#24(0.037) pc1 brk0 2.09° y0.023
+   6 | v41432 |   -5.4 | c9aa2ab:hinge | 4 | n | HTL#71(0.439) pc1 brk0 6.51° y0.011; HR#80(0.306) pc1 brk0 16.11° y0; HR#79(0.13) pc1 brk0 9.64° y0.121; HB#83(0.051) pc1 brk0 9.64° y0.069; S6TL#26(0.038) pc1 brk0 1.54° y0.343; S6BL#24(0.037) pc1 brk0 2.09° y0.023
+   7 | v41425 |   -5.3 | c9aa2ab:hinge | 4 | n | HTL#71(0.438) pc1 brk0 6.51° y0.011; HR#80(0.303) pc1 brk0 16.11° y0; HR#79(0.132) pc1 brk0 9.64° y0.121; HB#83(0.051) pc1 brk0 9.64° y0.069; S6TL#26(0.039) pc1 brk0 1.54° y0.343; S6BL#24(0.038) pc1 brk0 2.09° y0.023
+   8 | v41431 |   -5.3 | c9aa2ab:hinge | 4 | n | HTL#71(0.439) pc1 brk0 6.51° y0.011; HR#80(0.302) pc1 brk0 16.11° y0; HR#79(0.132) pc1 brk0 9.64° y0.121; HB#83(0.052) pc1 brk0 9.64° y0.069; S6TL#26(0.038) pc1 brk0 1.54° y0.343; S6BL#24(0.038) pc1 brk0 2.09° y0.023
+   9 | v11822 |   -5.3 | cb9c2cc:access | 4 | n | TPB#28(0.503) pc1 brk0 1.27° y-0.004; S6BL#24(0.211) pc1 brk0 2.09° y0.023; S6BR#25(0.198) pc1 brk0 1.5° y0.049; HB#81(0.044) pc1 brk0 0.62° y0.246; HB#93(0.043) pc1 brk0 1.29° y0.269
+  10 | v11893 |   -5.3 | cb9c2cc:access | 4 | n | TPB#28(0.503) pc1 brk0 1.27° y-0.004; S6BL#24(0.214) pc1 brk0 2.09° y0.023; S6BR#25(0.195) pc1 brk0 1.5° y0.049; HB#81(0.044) pc1 brk0 0.62° y0.246; HB#93(0.043) pc1 brk0 1.29° y0.269
+
+t(s) : piece #12 fastest node speed (m/s), lowest node (cm) [from the probe RESULT series, every 15 frames]
+9.02:0.147,-0.4  9.27:0.332,-0.2  9.52:0.26,-0.3  9.77:0.254,-0.3  10.02:0.23,-0.4  10.27:0.275,-0.4  10.52:0.322,-0.5  10.77:0.116,-0.4  11.02:0.224,-0.2  11.27:0.384,-0.5  11.52:0.183,-0.4  11.77:0.101,-0.3  12.02:0.094,-0.4  12.27:0.191,-0.4  12.52:0.148,-0.4  12.77:0.091,-0.4  13.02:0.099,-0.3  13.27:0.118,-0.4  13.52:0.109,-0.4  13.77:0.037,-0.3  14.02:0.056,-0.4  14.27:0.074,-0.4  14.52:0.067,-0.4  14.77:0.032,-0.4  15:0.08,-0.4
+
+Read from the table: piece #12 (61 nodes, the tail) has none of its listed nodes on a broken member (brk0 throughout); its 10 lowest
+vertices are -8.2..-5.3 cm (stab covering, hinge, access), riding HTL/HR/HB/S6BL/S6TL/TPB with node angles 0.6-16.1 deg off the piece turn
+(HR at weight ~0.39 is the 16.11 deg one). The fastest nodes are HF 0.0805, HR 0.079, HB 0.0784, HTR 0.0783 m/s, all 0.56-0.70 m up;
+the lowest node stays -0.2..-0.5 cm from 9 s on while the fastest speed falls from 0.33 to 0.03-0.08 m/s without settling under 0.05 by 15 s.
+(The core piece, not counted by the row, has WR 0.106 m/s.)

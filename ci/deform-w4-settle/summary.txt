@@ -1,0 +1,13 @@
+DONE - GATE DMGSETTLE: FAIL (2 FAIL rows)
+
+FAIL rows, word for word from run.log:
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+51 checks, 2 failed
+GATE DMGSETTLE: FAIL
+
+Expected 'metal -45/-4 cm' covering row: NOT red in this run (metal trunk-0 covering -11.8, -4.0 cm ok; trunk-2.5 -8.2 cm ok).
+
+Key lines from diag.txt:
+- cub trunk-2.5 piece #48 (4 nodes, WF/WR): lowest 10 vertices -26.5..-19.1 cm, all c8b95a2:wing cover, all HELD; each rides WF#48/WR#51 (piece) AND WF#47 or WR#50 (CORE pc0; WF#47 weight 0.228-0.302, WR#50 0.225-0.255, one vertex each at ~0); every node ridden has 3 broken adjacent members, angle to its piece turn 0 deg, node y -0.001..+0.105 m.
+- metal trunk-2.5 piece #12 (61 nodes, tail): fastest nodes HF 0.0805, HR 0.079, HB 0.0784, HTR 0.0783 m/s at y 0.56-0.70 m; speed series 9-15 s falls 0.33 -> 0.03..0.08, not under 0.05 at 15 s; its 10 lowest vertices -8.2..-5.3 cm ride nodes with no broken member (brk0), angles 0.6-16.1 deg (HR 16.11 deg).
