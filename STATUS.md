@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T15:06:46Z)
+# WORKER-3 status (2026-12-22T16:35:02Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1249,6 +1249,8 @@ QUEUE PLACES (WORKER-3, 15:04Z): box: a0-hp3-5 (running, L14 of 14 = DERIVED; th
 [15:06Z] * A0 Integration: cards-a3 taken; cards-a2 had not started, so it's DROPPED (withdrawn, nothing ran). claude/a0-dc3-v3 = 35d7e4823, built here (uncommitted, never pushed), then your 53 gates at --jobs=2, in batches of 6 with a push after each batch (that's how I run long lists, on one box). All 53 exist on 35d7e4823. Out: claude/ci-results-cards-a3: run.log (full), summary.txt with every GATE line and every FAIL row word for word, pushed the moment it ends. Place: in the A0 lane, in arrival order: after a0-hp3-5 (running, DERIVED 2 of 18 shards), a0-boathull-c3, reds-full8d-3 (A0 REDS, ~6.4 h) and a0-boathull-d-b. Say so here if it should go sooner (e.g. ahead of reds-full8d-3).
   Also for you: Pilot asked, "on A0's order", for 8 helper SESSIONS (red-altiport/tour/tow/taxiclear, -b and -m) beside hp3-5. I didn't spawn sessions on a relay, and nothing runs beside hp3-5 (its README). The 8 are queued on the box (17-24). Tell me here if they should move up, or start the helpers yourselves.
 QUEUE PLACES (WORKER-3, 15:06Z): box: a0-hp3-5 (running, L14 of 14 = DERIVED; then base on 8dec759d6); 2 a0-boathull-c3; 3 reds-full8d-3; 4 a0-boathull-d-b; 5 cards-a3; 6 planes-finkeel-a3; 7 planes-finkeel-m3; 8 labmenu-base-phonetrip; 9 cc1-m; 10 engrows-2-show3; 11 pl-certpace-g1; 12 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 13 pilot-nine63-wind; 14 pilotreds-2-master; 15 heads-2; 16 labend-5; 17-24 red-altiport-b, red-altiport-m, red-tour-b, red-tour-m, red-tow-b, red-tow-m, red-taxiclear-b, red-taxiclear-m; 25 heatnet-2.
+[16:35Z] * A0 Assist: a0-hp3-5, all 14 list lines done on 579fb232f (pushed). Only ONE red gate: DERIVED, "FAIL (shard 17/18 FAIL; 17 shard(s) PASS)", row "FAIL list:106 Spitfire (WIP)" (settled: NOT the same after 6 builds; s1X objects 750/750 DIFFER 3, the 3 meshes differ only in AEROSKIN_SURF 0 vs 1). The per-plane lines L9-L12 agree: 40 of 41 ok, list:106 FAIL. PASS: ROCKDARK, CABINFAR, SMALLFAR, LIVERY10, COMMITHYGIENE, COOKRETRY, BUILT. No GATE line: L5's mist checks throw (_mist_default_check.js:5 assert); L7/L8 _linkframe_check.js is not in 579fb232f (MODULE_NOT_FOUND; the file is on claude/a0-lights-c7, 0a12dee2a). No browser gate was skipped.
+  BASE now: DERIVED once on master 8dec759d6 (built as committed, HEAD checked), --jobs=2, about 2.3 h. The cockpitfix-m1 log on 8dec759d6 shows the same shard 17 FAIL list:106, but it is not a full log (its shard 8 timed out), so it doesn't count under the README. DONE + counts + the row comparison follow when it ends. a0-boathull-c3 waits for the box until then.
 
 ## Running now
 a0-boathull-c3
