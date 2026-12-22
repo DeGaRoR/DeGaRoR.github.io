@@ -1,0 +1,75 @@
+===== run 1: A (UTC 2026-12-22T23:13:09Z -> 2026-12-22T23:14:36Z) - first version of the probe: per g from the 1 g and 3 g solves (the 3 g solve did not converge; superseded by run 3) =====
+LS4 card 97 (builds/candidates/ls4_2026-11.json) on A: cage.wgSparCap 2.65, migrated wings[0].sparCap 2.65, tail.drawn 1; nodes 110 beams 500; rest mass (sum of node masses) 541.92 kg
+
+== (1) THE BENCH ON OWN CAPS (no certificate): genLoadStatic's system at 1 / 2 / 3 g; caps fu / fc0 of a damage-on sim, cert null
+bench nz 1: iters 11 conv 5.488e-7 m
+bench nz 2: iters 26 conv 2.170e-8 m
+bench nz 3: iters 60 conv 0.020 m
+semispan (the last load station's |z|) 7.500 m; load per g from the 1 g and 3 g solves, g at cap linear from them
+the 8 wing members first to their own cap:
+  #1 beam 174 43(WB)-44(WB) wing/bond mat glass A 599.7 mm2; F 1/2/3 g 18.413 / 32.259 / 46.147 kN; per g 13.867 kN (T); cap 119.184 kN (fu 119.184 fc0 179.921); at cap 8.27 g; eta 0.202
+  #2 beam 303 63(WB)-43(WB) wing/- mat glass A 668.3 mm2; F 1/2/3 g 30.176 / 52.516 / 74.364 kN; per g 22.094 kN (T); cap 195.890 kN (fu 195.890 fc0 195.890); at cap 8.50 g; eta 0.000
+  #3 beam 176 42(WB)-34(WF) wing/bond mat glass A 599.7 mm2; F 1/2/3 g 15.778 / 27.833 / 41.098 kN; per g 12.660 kN (T); cap 110.739 kN (fu 110.739 fc0 179.921); at cap 8.50 g; eta 0.202
+  #4 beam 207 52(WF)-53(WR) wing/bond mat glass A 327.8 mm2; F 1/2/3 g 8.707 / 15.595 / 22.708 kN; per g 7.001 kN (T); cap 62.759 kN (fu 62.759 fc0 98.350); at cap 8.72 g; eta 0.042
+  #5 beam 265 63(WB)-64(WB) wing/bond mat glass A 599.7 mm2; F 1/2/3 g 18.413 / 32.259 / 45.039 kN; per g 13.313 kN (T); cap 122.360 kN (fu 122.360 fc0 179.921); at cap 8.81 g; eta 0.202
+  #6 beam 298 52(WF)-32(WF) wing/- mat glass A 668.3 mm2; F 1/2/3 g -26.317 / -46.226 / -66.037 kN; per g -19.860 kN (C); cap 190.009 kN (fu 190.009 fc0 190.009); at cap 9.24 g; eta 0.000
+  #7 beam 302 62(WB)-42(WB) wing/- mat glass A 668.3 mm2; F 1/2/3 g 28.439 / 49.822 / 70.952 kN; per g 21.256 kN (T); cap 204.025 kN (fu 204.025 fc0 204.025); at cap 9.26 g; eta 0.000
+  #8 beam 299 53(WR)-33(WR) wing/- mat glass A 668.3 mm2; F 1/2/3 g -26.028 / -45.797 / -65.465 kN; per g -19.719 kN (C); cap 192.912 kN (fu 192.912 fc0 192.912); at cap 9.46 g; eta 0.000
+the always-listed members, matched by their end tags from ls4e (node index and tag at both ends, either order):
+  116 32(WF)-33(WR) -> beam 116 32(WF)-33(WR) wing/bond mat glass A 327.8 mm2; F 1/2/3 g 8.707 / 15.595 / 22.714 kN; per g 7.004 kN (T); cap 68.047 kN (fu 68.047 fc0 98.350); at cap 9.47 g; eta 0.042 (rank 9)
+  147 33(WR)-43(WB) -> beam 147 33(WR)-43(WB) wing/bond mat glass A 294.2 mm2; F 1/2/3 g -5.909 / -12.932 / -22.140 kN; per g -8.115 kN (C); cap 88.263 kN (fu 59.613 fc0 88.263); at cap 11.15 g; eta 0.042 (rank 12)
+  174 43(WB)-44(WB) -> beam 174 43(WB)-44(WB) wing/bond mat glass A 599.7 mm2; F 1/2/3 g 18.413 / 32.259 / 46.147 kN; per g 13.867 kN (T); cap 119.184 kN (fu 119.184 fc0 179.921); at cap 8.27 g; eta 0.202 (rank 1)
+  207 52(WF)-53(WR) -> beam 207 52(WF)-53(WR) wing/bond mat glass A 327.8 mm2; F 1/2/3 g 8.707 / 15.595 / 22.708 kN; per g 7.001 kN (T); cap 62.759 kN (fu 62.759 fc0 98.350); at cap 8.72 g; eta 0.042 (rank 4)
+  265 63(WB)-64(WB) -> beam 265 63(WB)-64(WB) wing/bond mat glass A 599.7 mm2; F 1/2/3 g 18.413 / 32.259 / 45.039 kN; per g 13.313 kN (T); cap 122.360 kN (fu 122.360 fc0 179.921); at cap 8.81 g; eta 0.202 (rank 5)
+  303 63(WB)-43(WB) -> beam 303 63(WB)-43(WB) wing/- mat glass A 668.3 mm2; F 1/2/3 g 30.176 / 52.516 / 74.364 kN; per g 22.094 kN (T); cap 195.890 kN (fu 195.890 fc0 195.890); at cap 8.50 g; eta 0.000 (rank 2)
+
+== (3) A's OWN CERTIFICATE AND THE BENCH TO DESTRUCTION
+A: genCertify 52294 ms, v 7, limit 5.3 ult 7.95; static case solves 31, conv >= 1e-3: 14 [rollR conv 0.0200 it 60; rollL conv 0.0200 it 60; elevUpD conv 0.0200 it 60; elevUpDuL conv 0.0200 it 60; elevUpDuR conv 0.0200 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60; impactNoseL conv 0.0018 it 60; impactNoseR conv 0.0018 it 60; gTailSideR conv 0.0200 it 60; gTailSideL conv 0.0200 it 60]
+A: cert.unconv (absent)
+A: solve rounds max 60, past 60: 0
+A: genFicheDestroy 15422 ms {"verdict":"BROKE AT 7.00 g","yieldAt":6.998333333333325,"breakAt":6.6104166666666595,"brokeAt":6.998333333333325,"brokeKey":"wing0R:root","brokeSeam":"fitting","nBroken":74} first {"i":117,"tags":"32(WF)-11(S2TR)","cls":"wing","seam":"fitting","A_mm2":327.83186081002555,"fu_kN":11.773482067470425,"fc0_kN":13.82380461579588,"how":"tension"}
+PROBE-END
+EXIT=0
+===== run 2: B (UTC 2026-12-22T23:13:09Z -> 2026-12-22T23:14:39Z), beside run 1 =====
+LS4 card 97 (builds/candidates/ls4_2026-11.json) on B: cage.wgSparCap 2.65, migrated wings[0].sparCap 2.65, tail.drawn 1; nodes 110 beams 500; rest mass (sum of node masses) 541.92 kg
+
+== (2) B: THE CERTIFICATE, THE BENCH TO DESTRUCTION, genLoadStatic
+B: genCertify 58379 ms, v 8, limit 5.3 ult 7.95; static case solves 31, conv >= 1e-3: 5 [pullAq conv 0.0013 res 0.388 it 72; flapF conv 0.0014 res 0.028 it 60; elevDownDuL conv 0.0097 res 0.663 it 60; elevDownDuR conv 0.0097 res 0.663 it 60; bench conv 0.0200 res 4.485 it 60]
+B: cert.unconv 5 [pullAq conv 0.0013 res 0.388 it 72; flapF conv 0.0014 res 0.028 it 60; elevDownDuL conv 0.0097 res 0.663 it 60; elevDownDuR conv 0.0097 res 0.663 it 60; bench conv 0.0200 res 4.485 it 60]
+B: solve rounds max 180, past 60: 13
+B: genFicheDestroy 10575 ms {"verdict":"BROKE AT 4.54 g","yieldAt":2.7549999999999977,"breakAt":2.7549999999999977,"brokeAt":4.536249999999991,"brokeKey":"wing0R:root","brokeSeam":"fitting","nBroken":63} first {"i":125,"tags":"33(WR)-10(S2TL)","cls":"wing","seam":"fitting","A_mm2":327.83186081002555,"fu_kN":9.87268791719039,"fc0_kN":9.834955824300767,"how":"kink"}
+genLoadStatic (damage forced on, 97 ms): {"ok":false,"why":"the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)","verdict":"NOT SOLVED","limitPct":null,"ultPct":null,"ultYield":null}
+PROBE-END
+EXIT=0
+===== run 3: A (UTC 2026-12-22T23:15:03Z -> 2026-12-22T23:16:10Z) - the probe as pushed: per g from the 1 g and 2 g solves (3 g not converged) =====
+LS4 card 97 (builds/candidates/ls4_2026-11.json) on A: cage.wgSparCap 2.65, migrated wings[0].sparCap 2.65, tail.drawn 1; nodes 110 beams 500; rest mass (sum of node masses) 541.92 kg
+
+== (1) THE BENCH ON OWN CAPS (no certificate): genLoadStatic's system at 1 / 2 / 3 g; caps fu / fc0 of a damage-on sim, cert null
+bench nz 1: iters 11 conv 5.488e-7 m
+bench nz 2: iters 26 conv 2.170e-8 m
+bench nz 3: iters 60 conv 0.020 m
+semispan (the last load station's |z|) 7.500 m; load per g from the 1 g and 2 g solves (the 3 g solve did not converge), g at cap linear from them
+the 8 wing members first to their own cap:
+  #1 beam 174 43(WB)-44(WB) wing/bond mat glass A 599.7 mm2; F 1/2/3 g 18.413 / 32.259 / 46.147 kN; per g 13.846 kN (T); cap 119.184 kN (fu 119.184 fc0 179.921); at cap 8.28 g; eta 0.202
+  #2 beam 303 63(WB)-43(WB) wing/- mat glass A 668.3 mm2; F 1/2/3 g 30.176 / 52.516 / 74.364 kN; per g 22.340 kN (T); cap 195.890 kN (fu 195.890 fc0 195.890); at cap 8.42 g; eta 0.000
+  #3 beam 265 63(WB)-64(WB) wing/bond mat glass A 599.7 mm2; F 1/2/3 g 18.413 / 32.259 / 45.039 kN; per g 13.846 kN (T); cap 122.360 kN (fu 122.360 fc0 179.921); at cap 8.51 g; eta 0.202
+  #4 beam 207 52(WF)-53(WR) wing/bond mat glass A 327.8 mm2; F 1/2/3 g 8.707 / 15.595 / 22.708 kN; per g 6.888 kN (T); cap 62.759 kN (fu 62.759 fc0 98.350); at cap 8.85 g; eta 0.042
+  #5 beam 176 42(WB)-34(WF) wing/bond mat glass A 599.7 mm2; F 1/2/3 g 15.778 / 27.833 / 41.098 kN; per g 12.055 kN (T); cap 110.739 kN (fu 110.739 fc0 179.921); at cap 8.88 g; eta 0.202
+  #6 beam 302 62(WB)-42(WB) wing/- mat glass A 668.3 mm2; F 1/2/3 g 28.439 / 49.822 / 70.952 kN; per g 21.382 kN (T); cap 204.025 kN (fu 204.025 fc0 204.025); at cap 9.21 g; eta 0.000
+  #7 beam 298 52(WF)-32(WF) wing/- mat glass A 668.3 mm2; F 1/2/3 g -26.317 / -46.226 / -66.037 kN; per g -19.909 kN (C); cap 190.009 kN (fu 190.009 fc0 190.009); at cap 9.22 g; eta 0.000
+  #8 beam 299 53(WR)-33(WR) wing/- mat glass A 668.3 mm2; F 1/2/3 g -26.028 / -45.797 / -65.465 kN; per g -19.769 kN (C); cap 192.912 kN (fu 192.912 fc0 192.912); at cap 9.44 g; eta 0.000
+the always-listed members, matched by their end tags from ls4e (node index and tag at both ends, either order):
+  116 32(WF)-33(WR) -> beam 116 32(WF)-33(WR) wing/bond mat glass A 327.8 mm2; F 1/2/3 g 8.707 / 15.595 / 22.714 kN; per g 6.888 kN (T); cap 68.047 kN (fu 68.047 fc0 98.350); at cap 9.61 g; eta 0.042 (rank 9)
+  147 33(WR)-43(WB) -> beam 147 33(WR)-43(WB) wing/bond mat glass A 294.2 mm2; F 1/2/3 g -5.909 / -12.932 / -22.140 kN; per g -7.022 kN (C); cap 88.263 kN (fu 59.613 fc0 88.263); at cap 12.73 g; eta 0.042 (rank 13)
+  174 43(WB)-44(WB) -> beam 174 43(WB)-44(WB) wing/bond mat glass A 599.7 mm2; F 1/2/3 g 18.413 / 32.259 / 46.147 kN; per g 13.846 kN (T); cap 119.184 kN (fu 119.184 fc0 179.921); at cap 8.28 g; eta 0.202 (rank 1)
+  207 52(WF)-53(WR) -> beam 207 52(WF)-53(WR) wing/bond mat glass A 327.8 mm2; F 1/2/3 g 8.707 / 15.595 / 22.708 kN; per g 6.888 kN (T); cap 62.759 kN (fu 62.759 fc0 98.350); at cap 8.85 g; eta 0.042 (rank 4)
+  265 63(WB)-64(WB) -> beam 265 63(WB)-64(WB) wing/bond mat glass A 599.7 mm2; F 1/2/3 g 18.413 / 32.259 / 45.039 kN; per g 13.846 kN (T); cap 122.360 kN (fu 122.360 fc0 179.921); at cap 8.51 g; eta 0.202 (rank 3)
+  303 63(WB)-43(WB) -> beam 303 63(WB)-43(WB) wing/- mat glass A 668.3 mm2; F 1/2/3 g 30.176 / 52.516 / 74.364 kN; per g 22.340 kN (T); cap 195.890 kN (fu 195.890 fc0 195.890); at cap 8.42 g; eta 0.000 (rank 2)
+
+== (3) A's OWN CERTIFICATE AND THE BENCH TO DESTRUCTION
+A: genCertify 50976 ms, v 7, limit 5.3 ult 7.95; static case solves 31, conv >= 1e-3: 14 [rollR conv 0.0200 it 60; rollL conv 0.0200 it 60; elevUpD conv 0.0200 it 60; elevUpDuL conv 0.0200 it 60; elevUpDuR conv 0.0200 it 60; elevDownD conv 0.0200 it 60; elevDownDuL conv 0.0200 it 60; elevDownDuR conv 0.0200 it 60; rudRA conv 0.0200 it 60; rudLA conv 0.0200 it 60; impactNoseL conv 0.0018 it 60; impactNoseR conv 0.0018 it 60; gTailSideR conv 0.0200 it 60; gTailSideL conv 0.0200 it 60]
+A: cert.unconv (absent)
+A: solve rounds max 60, past 60: 0
+A: genFicheDestroy 15411 ms {"verdict":"BROKE AT 7.00 g","yieldAt":6.998333333333325,"breakAt":6.6104166666666595,"brokeAt":6.998333333333325,"brokeKey":"wing0R:root","brokeSeam":"fitting","nBroken":74} first {"i":117,"tags":"32(WF)-11(S2TR)","cls":"wing","seam":"fitting","A_mm2":327.83186081002555,"fu_kN":11.773482067470425,"fc0_kN":13.82380461579588,"how":"tension"}
+PROBE-END
+EXIT=0

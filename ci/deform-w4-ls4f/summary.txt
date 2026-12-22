@@ -1,0 +1,45 @@
+DONE deform-w4-ls4f (probe only): A 47471222e own caps first beam 174 43(WB)-44(WB) bond at 8.28 g (147 12.73 g, 207 8.85 g, 303 8.42 g); A cert breaks at 7.00 g; B cert breaks at 4.54 g (first beam 125 33(WR)-10(S2TL) wing fitting / kink, at 2.75 g), static not solved (NOT SOLVED), cert.unconv 5
+
+The LS4 (card 97, builds/candidates/ls4_2026-11.json): cage.wgSparCap 2.65, migrated wings[0].sparCap 2.65, tail.drawn 1, 110 nodes, 500 beams, rest mass (sum of node masses) 541.92 kg. This is the same on A and B (run.log).
+A = claude/gliders-wip 47471222e04809d9544a4054d1c61c7c5ed283c9 (the tip has since moved to 521198311; the asked SHA was used). B = claude/deform-ls4cert-pair 42a5e688b762e165a66dc8d77f2cf55085d35450 (A and 575b38134 are both its ancestors, checked with merge-base).
+All numbers are from run.log. Run 3 (A) supersedes run 1 for part (1): see "per g" below.
+
+(1) A: THE BENCH ON OWN CAPS (no certificate). The caps are fu / fc0 of a damage-on sim with cert null.
+ The bench solves at 1 / 2 / 3 g: 1 g conv 5.5e-7 m in 11 rounds, 2 g conv 2.2e-8 m in 26 rounds, 3 g conv 0.020 m after 60 rounds (did NOT converge).
+ Per g is taken from the 1 g and 2 g solves, and g at cap is linear from them. Run 1 used 1 g and 3 g; the two orders differ (run.log).
+ The first 8 wing members to their own cap:
+  #1 beam 174 43(WB)-44(WB) bond, A 599.7 mm2, 13.846 kN/g (T), cap 119.184 kN, 8.28 g, eta 0.202
+  #2 beam 303 63(WB)-43(WB) (no seam), A 668.3 mm2, 22.340 kN/g (T), cap 195.890 kN, 8.42 g, eta 0.000
+  #3 beam 265 63(WB)-64(WB) bond, A 599.7 mm2, 13.846 kN/g (T), cap 122.360 kN, 8.51 g, eta 0.202
+  #4 beam 207 52(WF)-53(WR) bond, A 327.8 mm2, 6.888 kN/g (T), cap 62.759 kN, 8.85 g, eta 0.042
+  #5 beam 176 42(WB)-34(WF) bond, A 599.7 mm2, 12.055 kN/g (T), cap 110.739 kN, 8.88 g, eta 0.202
+  #6 beam 302 62(WB)-42(WB) (no seam), A 668.3 mm2, 21.382 kN/g (T), cap 204.025 kN, 9.21 g, eta 0.000
+  #7 beam 298 52(WF)-32(WF) (no seam), A 668.3 mm2, 19.909 kN/g (C), cap 190.009 kN, 9.22 g, eta 0.000
+  #8 beam 299 53(WR)-33(WR) (no seam), A 668.3 mm2, 19.769 kN/g (C), cap 192.912 kN, 9.44 g, eta 0.000
+ The always-listed members, matched by ls4e's end tags; each one matched the same index:
+  303 63(WB)-43(WB): 8.42 g (rank 2)
+  174 43(WB)-44(WB): 8.28 g (rank 1)
+  265 63(WB)-64(WB): 8.51 g (rank 3)
+  207 52(WF)-53(WR): 8.85 g (rank 4)
+  116 32(WF)-33(WR) bond, A 327.8 mm2, 6.888 kN/g (T), cap 68.047 kN: 9.61 g (rank 9)
+  147 33(WR)-43(WB) bond, A 294.2 mm2, 7.022 kN/g (C), cap fc0 88.263 kN (fu 59.613): 12.73 g (rank 13)
+
+(2) B: THE CERTIFICATE AND THE BENCH TO DESTRUCTION
+ genCertify: 58379 ms, v 8, limit 5.3 g, ult 7.95 g. Of 31 static case solves, 5 end at conv >= 1e-3. Solve rounds: max 180, 13 solves past 60.
+ cert.unconv, 5 cases:
+  pullAq conv 0.0013 res 0.388 it 72
+  flapF conv 0.0014 res 0.028 it 60
+  elevDownDuL conv 0.0097 res 0.663 it 60
+  elevDownDuR conv 0.0097 res 0.663 it 60
+  bench conv 0.0200 res 4.485 it 60
+ The certificate's own "bench" case is one of the five.
+ genFicheDestroy (10575 ms): BROKE AT 4.54 g. The first break is at 2.75 g (yieldAt 2.755, breakAt 2.755, brokeAt 4.536), part off wing0R:root fitting, 63 broken.
+  First member: beam 125 33(WR)-10(S2TL), wing fitting, kink, A 327.8 mm2, cert-sized caps fu 9.873 / fc0 9.835 kN.
+ genLoadStatic (damage forced on): ok false, NOT SOLVED, "the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)". It holds no g.
+
+(3) A: ITS OWN CERTIFICATE AND THE BENCH TO DESTRUCTION
+ genCertify: 50976 ms (run 3; 52294 ms in run 1), v 7, limit 5.3 g, ult 7.95 g. No cert.unconv (that rule is not on A).
+ Of 31 static case solves, 14 end at conv >= 1e-3: rollR, rollL, elevUpD, elevUpDuL, elevUpDuR, elevDownD, elevDownDuL, elevDownDuR, rudRA, rudLA and gTailSideR/L at conv 0.020; impactNoseL/R at 0.0018. All 14 stop at 60 rounds.
+ genFicheDestroy (15411 ms): BROKE AT 7.00 g (breakAt 6.61, yieldAt 7.00, brokeAt 7.00), part off wing0R:root fitting, 74 broken.
+  First member: beam 117 32(WF)-11(S2TR), wing fitting, tension, A 327.8 mm2, cert-sized caps fu 11.773 / fc0 13.824 kN.
+ Runs 1 and 3 gave the same destroy result.
