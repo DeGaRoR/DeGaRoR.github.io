@@ -2543,8 +2543,14 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
       const fr = genFrame(RS.spec);
       const cg0 = fr.cg0;
       const mains = fr.refs.mains.map(i => fr.nodes[i].p);
-      const mfx = (mains[0][0] + mains[1][0]) / 2,
-            mfy = (mains[0][1] + mains[1][1]) / 2;
+      // WS-535 (Deform 22 Dec): THE MEAN OF HOWEVER MANY MAINS THE FRAME HAS. A monowheel (60_gen_spec gear.mono: the
+      // LS4, the Archaeopteryx, every sailplane) has ONE (refs.mains = [i]); reading mains[1] threw here, `off` stayed
+      // [0, 0], and the drawn aeroplane sat ~0.5 m (the LS4) to ~2 m (the Archaeopteryx) from its lattice - app.js's
+      // wing binding box (cageCfg, built from design - (cg0 + off)) then cut through the drawn chord and the front half
+      // of the wing stayed rigid in flight (the user, 22 Dec: "only the half aft part of the wing deforms"). Two mains:
+      // the same sum, bit for bit
+      const mfx = mains.reduce((s, q) => s + q[0], 0) / mains.length,
+            mfy = mains.reduce((s, q) => s + q[1], 0) / mains.length;
       const G2 = window.CAGE_GEAR;
       const cm = G2.contacts.filter(c => c.st && !isSingle(c));
       // G396.2: ON FLOATS THE STEP KEEL IS THE MAINS. The frame's refs.mains
