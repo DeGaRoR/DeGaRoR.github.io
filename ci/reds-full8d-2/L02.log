@@ -1,0 +1,12 @@
+===== LINE 2/16 2026-12-22T12:27:37Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,PACKINPUTS,TOTEM,HANGARVIEW,PACE,LIVERYTEXT,PACECADENCE,ROUTES,PATCHBOUNDS,HYPOT,BOOMBOX,FADES,DAY,LIVERYSTROKE
+=== NIGHTVISIBILITY ===
+GATE NIGHTVISIBILITY: PASS
+=== PACKINPUTS ===
+GATE PACKINPUTS: PASS
+=== PATCHBOUNDS ===
+PASS 889 exact Float64 bounds comparisons against bundled three; cache reuse, patch replacement, order, geometry unchanged
+PASS warm grid vertex reads 27 vs 67500 full walk
+PASS background cap; unchanged forced, explicit-nMax and cheap-quadrant limits
+GATE PATCHBOUNDS: PASS
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
