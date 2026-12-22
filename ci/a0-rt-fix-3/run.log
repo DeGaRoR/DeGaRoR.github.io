@@ -19,3 +19,16 @@ B HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master), checked
 B exit 1
 
 ##### G2 exit 0 (2026-12-22T07:05:31Z)
+
+##### G3 (2026-12-22T07:05:39Z): cd /workspace/wt-a0-rt-fix-3 && node /workspace/worker6/verdicts.js flyDiy/ci/a0-rt-fix-3/A.log | sed 's/^/A /'; node /workspace/worker6/verdicts.js /workspace/wt-a0-rt-fix-3-B/flyDiy/ci/a0-rt-fix-3/B.log | sed 's/^/B /'; head -1 /workspace/wt-a0-rt-fix-3-B/flyDiy/ci/a0-rt-fix-3/B.log
+A VERDICT PHONETRIP PASS  (A.log)
+A VERDICT BOOTLIFT FAIL  (A.log)
+A FAILROW BOOTLIFT FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+A VERDICT INSTANT FAIL  (A.log)
+B VERDICT PHONETRIP PASS  (B.log)
+B VERDICT BOOTLIFT FAIL  (B.log)
+B FAILROW BOOTLIFT FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+B VERDICT INSTANT FAIL  (B.log)
+B: origin/master head 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+
+##### G3 exit 0 (2026-12-22T07:05:39Z)

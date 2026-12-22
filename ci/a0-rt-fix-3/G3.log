@@ -1,0 +1,9 @@
+A VERDICT PHONETRIP PASS  (A.log)
+A VERDICT BOOTLIFT FAIL  (A.log)
+A FAILROW BOOTLIFT FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+A VERDICT INSTANT FAIL  (A.log)
+B VERDICT PHONETRIP PASS  (B.log)
+B VERDICT BOOTLIFT FAIL  (B.log)
+B FAILROW BOOTLIFT FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+B VERDICT INSTANT FAIL  (B.log)
+B: origin/master head 8dec759d69ab53a0ca2d5745bd10ef3e4429c302

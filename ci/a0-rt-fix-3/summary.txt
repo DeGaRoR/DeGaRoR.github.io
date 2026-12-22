@@ -4,6 +4,15 @@ G1 exit 0: mkdir -p flyDiy/ci/a0-rt-fix-3 && cd flyDiy && node tools/run_gates.j
 G2 exit 0: git fetch -q origin master:refs/remotes/origin/master && S=$(git rev-parse origin/master) && (git worktree remove --force /workspace/wt-a0-rt-fix-3-B 2>/dev/null; git worktree add -q --detach /workspace/wt-a0-rt-fix-3-B $S) && cd /workspace/wt-a0-rt-fix-3-B && test "$(git rev-parse HEAD)" = "$S" && echo "B HEAD $S (origin/master), checked" && mkdir -p flyDiy/ci/a0-rt-fix-3 && cd flyDiy && { echo "B: origin/master head $S"; node tools/run_gates.js --no-build --only=PHONETRIP,INSTANT,BOOTLIFT --jobs=2; } > ci/a0-rt-fix-3/B.log 2>&1 ; echo "B exit $?"
    B HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master), checked
    B exit 1
-G3 (not run yet)
+G3 exit 0: node /workspace/worker6/verdicts.js flyDiy/ci/a0-rt-fix-3/A.log | sed 's/^/A /'; node /workspace/worker6/verdicts.js /workspace/wt-a0-rt-fix-3-B/flyDiy/ci/a0-rt-fix-3/B.log | sed 's/^/B /'; head -1 /workspace/wt-a0-rt-fix-3-B/flyDiy/ci/a0-rt-fix-3/B.log
+   A VERDICT PHONETRIP PASS  (A.log)
+   A VERDICT BOOTLIFT FAIL  (A.log)
+   A FAILROW BOOTLIFT FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+   A VERDICT INSTANT FAIL  (A.log)
+   B VERDICT PHONETRIP PASS  (B.log)
+   B VERDICT BOOTLIFT FAIL  (B.log)
+   B FAILROW BOOTLIFT FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+   B VERDICT INSTANT FAIL  (B.log)
+   B: origin/master head 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(A|B) (VERDICT|FAILROW|exit|HEAD)|^B: origin/master)
 files: / (9 files, from /workspace/wt-a0-rt-fix-3/flyDiy/ci/a0-rt-fix-3), / (9 files, from /workspace/wt-a0-rt-fix-3-B/flyDiy/ci/a0-rt-fix-3)
