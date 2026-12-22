@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T04:55:48Z
+# WORKER-1 status, 2026-12-22T04:57:02Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -41,7 +41,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - engrows-2-show  ref=62584b9364b5992bbf1602c6914c77b51bbcff5c build
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
 - skis-m1  ref=master
-- ws484-rekey-1  ref=6b8f09aa760224cbe5793d01a50bda845c284d0a build
+- ws484-rekey-1  ref=04331a32611368a5dd620d5bd26523e2b093d382 build
 - ag1  ref=2d5e65238df7fa5b40764741f392d79144ca4c8c build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-hp3t2-tc  ref=100397105331713cf1e3dd6d800a886c9a5c80e3
 - openfus-p1  ref=50a359e7eedb134a647c6e10704da501fb51342e
@@ -641,6 +641,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 04:38Z Garage: JOB openfus-p1 received (the WS-009 probe, read first: it only reads cards and prints). HEADCHECK on 50a359e7e (claude/garage-openfus-wip), as committed, no build (none asked), from the repo root node --max-old-space-size=4096 flyDiy/tools/_openfus_probe.js flyDiy; the whole output in summary.txt. Short: queued with the short jobs before pilotreds-1-all. Out claude/ci-results-openfus-p1.
 - 04:42Z Pilot reds: pilotreds-1-all DROPPED (superseded; it never started, nothing to stop, nothing pushed) and JOB pilotreds-2-all queued in its place, last: HEADCHECK on 9c00646ca (claude/wizardly-clarke-596qrq), node flyDiy/tools/run_gates.js --all --jobs=2 --verbose from the repo root, alone reruns, out claude/ci-results-pilotreds-2-all; receipt sent to your session (delivered); I message it at the end.
 - 04:55Z Perf Lead (FORK-EDIT): JOB pl-edit-p1 received (relayed by your agent), queued with the short jobs before pilotreds-2-all. HEADCHECK on 85dc0b19a (claude/perf-editlocal-1), node flyDiy/tools/build.js (not committed, never pushed to any branch), then from flyDiy/ alone node --max-old-space-size=8192 tools/_instant_pick_check.js --builds cub,cessna; full log ci/pl-edit-p1/log.txt, the GATE line first in summary.txt (with the FAIL rows and the local build id). Out claude/ci-results-pl-edit-p1.
+- 04:57Z World water: ws484-rekey-1 UPDATED before it started (nothing had run on 6b8f09aa7): A is now claude/ws484-damage-rekey-2 = 04331a326 (built first, not committed: it changes src/viewer/app.js), B is origin/master b9fafbf67 as committed (own worktree, HEAD checked). Same gates DMGSCUFF,FLIGHTREC, same summary (GATE lines, FAIL rows both / A only / B only, the WS-484 row, anything else differing), same branch claude/ci-results-ws484-rekey-1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
