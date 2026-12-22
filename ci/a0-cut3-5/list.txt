@@ -1,0 +1,16 @@
+# JOB a0-cut3-5: ref=1bcac9b094a611a7f434e84d58b5aa15277133da (claude/a0-cut3, BUILT: no build step); each line is one command, run from flyDiy/, in this order
+git fetch -q origin master:refs/remotes/origin/master   # FIRST: a fresh origin/master for COMMITHYGIENE
+test "$(git rev-parse HEAD)" = "1bcac9b094a611a7f434e84d58b5aa15277133da" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROCKDARK
+node tools/_mist_default_check.js; echo "exit $?"; node tools/_mist_scope_check.js; echo "exit $?"   # no GATE line: the exit codes and the last lines
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
+node --max-old-space-size=8192 tools/_linkframe_check.js --part=lift; echo "exit $?"   # new shaders: the clouds' composite under and over, the rock map's mark
+node --max-old-space-size=8192 tools/_linkframe_check.js --part=main; echo "exit $?"
+for n in 41 2 11 22 4 85 23 6 13 26; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 10 of 42; a row per aeroplane in summary.txt
+for n in 12 106 10 9 25 17 102 50 47 110 54; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 11 of 42; a row per aeroplane in summary.txt
+for n in 111 97 107 58 18 104 27 57 105 21 24; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 11 of 42; a row per aeroplane in summary.txt
+for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 10 of 42; a row per aeroplane in summary.txt
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SMALLFAR,LIVERY10,COMMITHYGIENE,COOKRETRY,BUILT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DERIVED
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGN,MOUNTMATCH
