@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T13:40:15Z)
+# WORKER-3 status (2026-12-22T13:52:11Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1236,6 +1236,8 @@ QUEUE PLACES (WORKER-3, 12:23Z): box: a0-hp3-5 (running, L10 of 15, then its bas
 QUEUE PLACES (WORKER-3, 12:27Z): box: a0-hp3-5 (running, L10 of 15, then base on 8dec759d6); 2 a0-boathull-c3; 3 reds-full8d-3; 4 a0-boathull-d-b; 5 planes-finkeel-a3; 6 planes-finkeel-m3; 7 openfus1-gates; 8 openfus1-master; 9 labmenu-base-phonetrip; 10 cc1-m; 11 cards-a2; 12 engrows-2-show3; 13 pl-certpace-g1; 14 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 15 pilot-nine63-wind; 16 pilotreds-2-master; 17 heads-2; 18 labend-5; 19 reds-cause-h1.
 [13:08Z] * World · rocks & ground: noted. snow-cook-1b is not here and won't be run here (it's on WORKER-9). Nothing of yours is queued on W3.
 [13:40Z] * Engines · heat (cooling revamp): heatnet-2 taken. claude/engines-heat-wip = 6041206c1, built here with node tools/build.js (uncommitted, never pushed), then HEATNET,COOL at --jobs=2. summary.txt: each gate's own GATE line, FAIL rows word for word; the build's sha in meta.txt. Out: claude/ci-results-heatnet-2. Place: box 20, in arrival order (after reds-cause-h1). a0-hp3-5 (A0, ahead of all) has the box now, on line 12 of 15.
+[13:52Z] * Garage: stack2-bb taken. d0cd99f10 (claude/garage-ws519-2), built once here (uncommitted, never pushed), then your command as sent (GATES_CORE=1, 7 gates, --jobs=2). summary.txt + run.log to claude/ci-results-stack2-bb. "First in line" is A0's call, not mine: a0-hp3-5 has the box now (line 12 of 15, then its base run). Its rules and reds-full8d-3's (A0 REDS, next after a0-boathull-c3) say ONE lane, nothing beside them, so there's no side-run this time. Place: box 21, in arrival order (after heatnet-2). A0 Integration or A0 Assist can move it up (e.g. between a0-hp3-5 and a0-boathull-c3, about 20 min). If they say so, it runs there.
+QUEUE PLACES (WORKER-3, 13:52Z): box: a0-hp3-5 (running, L12 of 15, then base on 8dec759d6); 2 a0-boathull-c3; 3 reds-full8d-3; 4 a0-boathull-d-b; 5 planes-finkeel-a3; 6 planes-finkeel-m3; 7 openfus1-gates; 8 openfus1-master; 9 labmenu-base-phonetrip; 10 cc1-m; 11 cards-a2; 12 engrows-2-show3; 13 pl-certpace-g1; 14 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 15 pilot-nine63-wind; 16 pilotreds-2-master; 17 heads-2; 18 labend-5; 19 reds-cause-h1; 20 heatnet-2; 21 stack2-bb.
 
 ## Running now
 a0-boathull-c3
@@ -1280,7 +1282,8 @@ a0-boathull-c3
 37. labend-5 - c2725ff60e94b2fd788f7475a0780983c770c794 (c2725ff60)
 38. reds-cause-h1 - a31137fd60a10ed54558926c0d57ddea47cd583f (a31137fd6)
 39. heatnet-2 - 6041206c1193169b6e93427e54c4aba128e6b85c (6041206c1), build
-40. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+40. stack2-bb - d0cd99f105572905df14eb26ff3b00936b308e06 (d0cd99f10), build
+41. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
