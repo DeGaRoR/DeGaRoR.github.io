@@ -1,0 +1,5 @@
+# ref claude/garage-car-5 = 66cecc20660bc8ecff9ec163519f245550af6e63 (unmoved); origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+### test "$(git rev-parse HEAD)" = "66cecc20660bc8ecff9ec163519f245550af6e63" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+# (dir: /workspace/wt/cabin, start 2026-12-22T23:38:03Z)
+HEAD checked
+# exit 0 (end 2026-12-22T23:38:03Z)
