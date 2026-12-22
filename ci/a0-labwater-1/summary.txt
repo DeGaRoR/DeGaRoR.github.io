@@ -17,10 +17,10 @@ WORLD PASS
 HYDRO PASS
 BEAMSIMD FAIL | FAIL Cub, take-off (404 members): two at a time e158f2459555aa3c, flat e158f2459555aa3c, plain 398e45df324ff495 (+3 more FAIL rows in G1.log)
 COMMITHYGIENE PASS
-SEAPLANE (not run yet)
-FLOATSCLASSIC-WATER (not run yet)
+SEAPLANE PASS
+FLOATSCLASSIC-WATER PASS
 
-totals: PASS 14 / FAIL 4 / NO VERDICT 0 / SKIPPED 0 / not run yet 2 of 20
+totals: PASS 16 / FAIL 4 / NO VERDICT 0 / SKIPPED 0 of 20
 
 == every FAIL / NO VERDICT row, word for word:
 --- WATERDAMP: FAIL
