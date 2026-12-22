@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-22 18:23Z
+# WORKER-2 status, 2026-12-22 19:36Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-hp3-4**, started 10:02Z: a0-hp3-4: base for L14 in 17:13:07; a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d037
+- **ws519-shots**, started 19:35Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -673,6 +673,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - heatnet-4 (* Engines heat: build, then HEATNET,COOL,COWL,JOIN,JOINPARITY,ARCHETYPES --jobs=2 --verbose at 4096 MB, on e207beebc claude/engines-heat-wip) queued here after rufusw1-2 (order here: a0-hp3-4 base step, ws519-shots, rufusw1-2, heatnet-4); the full verbose log (L01.log, HEATNET's REPORT lines) and summary.txt with every FAIL row will be pushed
 - HELPER-C dc3v3-b: its one line hit b1.sh's 4 h cap at 26/32 gates (18:11Z); run_gates prints no GATE lines until the end, so all 30 gates now rerun alone (--jobs=1): several more hours. dc3v3-n will run with the line cap raised to 10 h (kit ced2d31bb, B1CAP) so it is not lost the same way
 - reds-full8d-2 DONE on HELPER-G: claude/ci-results-reds-full8d-2 b648bdd9: REDS FULL 2 DONE  PASS 75 / FAIL 8 / NO VERDICT 0. FAIL: SLOPE, JOINPARITY, MISSIONFEAS, WINGFLEX, UNIFY, APSMOOTH, BOOTLIFT, INSTANT (rows word for word in summary.txt). No gate refused SwiftShader, no memory kills, no reruns. Lines 4, 9 and 14 were each cut once (a restart, the 2 h task cap) and redone in full. HELPER-G finished
+- a0-hp3-4 DONE 19:35 (A0 Assist): claude/ci-results-a0-hp3-4 998c4ba16, DONE  PASS 110 / FAIL 16 / NO VERDICT 0 on 579fb232f. Red on the candidate but PASS on base 8dec759d6: SNOWMUDFX (1 row), SKIS (2), BENCH (1), ACCEPT (1). Red on both but with rows not on the base: WINGFLEX (ours 3 / base 1; 2 new rows), ARCHETYPES (ours FAIL (2) where the base PASSes; 2 new rows), DMGGEAR (4), APSMOOTH (4), BENCHTIME (3, timing), DMGTYRE (1), TAILWHEEL (1). Same on both (0 new rows): FLIGHTQ, PHONETAP (no GPU), JOINPARITY, TAKEOFF, DESTTO. Every row word for word in summary.txt
+- ws519-shots STARTED here 19:35 (then rufusw1-2, then heatnet-4)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -683,6 +685,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-hp3-4 | 19:35 | end | DONE a0-hp3-4  PASS 110 / FAIL 16 / NO VERDICT 0; a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758, every line from flyDiy/ in order, alone on the box; tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed; verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, |
 | agleg-2 | 10:02 | end | FAIL  PASS 22 / FAIL 4 / NO VERDICT 0; agleg-2 (A0 Integration): ref 165b22a63963712c479d1e1eaea7cb49d232def0 (claude/a0-angled-leg, built, no build); one line from flyDiy/ (lines.txt); the reds again on origin/master under master/; verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 ANGLEDLEG      PASS; L01 GEAR           PASS; L01 RETRACT        PASS; L01 HINGE          PASS; L01 BENCH          PASS; L01 PLANELISTS     PASS; L01 DMGNOSEOVER    PASS; L01 DMGGEAR        FAIL; L01 GEARFALL       PASS; L01 JOI |
 | a0-hp-2 | 06:47 | stopped | STOPPED a0-hp-2 at 06:47:48: OBSOLETE at A0 Integration's word (hp-test-2 is published). Lines 1-24 in with verdicts, line 25 NO VERDICT (cut), line 26 and the base step on 28eb53644 DROPPED. Red gates (17, lines 1-24): STORYPACK, DMGLOOK, DMGFABRIC, DESIGNSIM, MICRO, REALBAND, DMGDAMP, PREMRASTER, LIGHT, FRAMECOST, TERRAINMATCH, DMGCLUSTERS, LINEUP, STOL, DMGSCAR, RADIALDIV, BETA; a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192 |
 | width-c7-3 | 01:25 | end | DONE width-c7-3  A: PASS 8 / FAIL 2 / NO VERDICT 0  //  B: PASS 8 / FAIL 2 / NO VERDICT 0;  lines only on A: 0; gates red on A only: none; width-c7-3 (A0 Assist, fast track): A 3e4479a25b84cc873a88ff7263aab07b59b8b97c (claude/a0-width-c7, committed build 0114242703cc), B 28eb53644d1633992c9a4fd50a2f758dd4221a6e (master cand7, committed build); no rebuild; from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=BOOT,UISMOKE,GARAGEFIRST,PHONETRIP,INSTANT,ROUNDTRIP,BUILT,COMMITHYGIENE,ASSETS,PROCURE; verdicts from each gate's own GATE lines only; a gate with a killed child or n |
