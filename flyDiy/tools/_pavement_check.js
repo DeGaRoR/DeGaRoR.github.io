@@ -152,6 +152,36 @@ const hAt = (x, z) => 20 + 3 * Math.sin(x / 90) + 2 * Math.cos(z / 70);
   verdict(PRES && +PRES[1] === P.SIDE.grid, `road's border: its lattice is the patch's near level (${P.SIDE.grid} m; render_premises PL.res[0] ${PRES && PRES[1]})`);
 }
 
+// 1c. THE BORDER LAID LATER (WS-369, A0 22 Dec): the roads drawn first without the rule, the worker's side-on build sends heights and
+// normals (sidePack), laid into the drawn geometry a slice at a time (sideApply) - in a merged mesh (mergeSteps' slots) and in a road's
+// own: the bytes must be a side-on build's, every position and normal; a part not where it is thought (sideCheck) is left alone
+{
+  const road = PG.polyRoad([[-60.3, -41.7], [-10.1, -12.9], [31.7, 22.3], [64.9, 71.3]], 6), road2 = PG.polyRoad([[80, -50], [120, -10], [150, 40]], 5);
+  const near = []; for (const r of [road, road2]) for (let s = 0; s <= r.length; s += 0.5) near.push(r.at(s));
+  const side = (x, z) => { let b = null; for (const q of near) { const d = Math.hypot(x - q.p[0], z - q.p[1]); if (!b || d < b.d) b = { d, v: (x - q.p[0]) * q.n[0] + (z - q.p[1]) * q.n[1] }; } return b.v; };
+  const ground = (x, z) => { const v = side(x, z), e = Math.abs(v) - 4; return 20 + (e > 0 ? Math.min(6, e) * (v > 0 ? 1 : -1) : 0); };
+  const mk = (r, w, sd) => P.roadGeometry(THREE, { road: r, w, shoulderW: 3, cls: 'asphalt', heightAt: ground, lift: 0.07, step: 3, resV: 1, sinkD0: 1, side: sd });
+  const merge = gs => { const out = []; const it = P.mergeSteps(THREE, gs.map((g, i) => ({ geo: g, order: 3, key: 'road:r' + i })), null, out); while (!it.next().done); return out; };
+  const on = merge([mk(road, 6, true), mk(road2, 5, true)]), off = merge([mk(road, 6, false), mk(road2, 5, false)]);
+  let ok = on.length === 1 && off.length === 1, diff = 0, parts = 0, slices = 0, moved = 0;
+  if (ok) {
+    const g = off[0].geo, Pa = g.attributes.position.array, Na = g.attributes.normal.array, P0 = Pa.slice();
+    for (const [i, r, w] of [[0, road, 6], [1, road2, 5]]) {
+      const pk = P.sidePack(mk(r, w, true)).r, W = g.userData.pavParts.find(p => p.key === 'road:r' + i);
+      if (!W || !W.rows || W.n !== pk.n || !P.sideCheck(Pa, W.vo, W.rows, W.n, pk.xz, true)) { ok = false; continue; }
+      parts++; for (let q = 0; q < pk.n; q += 1000) { P.sideApply(Pa, Na, W.vo, W.rows, pk.y, pk.nrm, q, Math.min(pk.n, q + 1000), true); slices++; }
+    }
+    const Pb = on[0].geo.attributes.position.array, Nb = on[0].geo.attributes.normal.array;
+    for (let k = 0; k < Pa.length; k++) { if (Pa[k] !== Pb[k] || Na[k] !== Nb[k]) diff++; if (Pa[k] !== P0[k]) moved++; }
+  }
+  verdict(ok && parts === 2 && diff === 0 && moved > 0, `border laid later: a merged mesh's two roads, ${slices} slices, ${moved} heights raised, every position and normal a side-on build's (${diff} off)`);
+  const own = mk(road, 6, false), want = mk(road, 6, true), pk = P.sidePack(want).r, oP = own.attributes.position.array, oN = own.attributes.normal.array;
+  const okOwn = P.sideCheck(oP, 0, own.userData.pav.rows, pk.n, pk.xz, false); P.sideApply(oP, oN, 0, own.userData.pav.rows, pk.y, pk.nrm, 0, pk.n, false);
+  let d2 = 0; for (let k = 0; k < oP.length; k++) if (oP[k] !== want.attributes.position.array[k] || oN[k] !== want.attributes.normal.array[k]) d2++;
+  const bad = mk(road2, 5, false), badOk = P.sideCheck(bad.attributes.position.array, 0, bad.userData.pav.rows, bad.attributes.position.count, pk.xz, false);
+  verdict(okOwn && d2 === 0 && !badOk, `border laid later: a road's own mesh the side-on bytes (${d2} off); another road's answer ${badOk ? 'TAKEN' : 'refused'}`);
+}
+
 { // a paved polygon (the port): an L-shaped apron, faces up, dEdge + inside / - out, the band beyond it
   const poly = [[-30, -20], [30, -20], [30, 10], [0, 10], [0, 30], [-30, 30]];
   const g = P.polyGeometry(THREE, { poly, cls: 'concrete', shoulderW: 5, heightAt: hAt, res: 2, yaw: 0.4 });

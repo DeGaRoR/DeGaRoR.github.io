@@ -1380,9 +1380,18 @@ function make(THREE, scene, world, rec0, opts) {
   const ROADW = { on: wbSwitch('roadw', true), jobs: new Map(), seq: 0, epoch: -1, asked: 0, used: 0, here: 0, missed: 0, workerMs: 0, waitMs: 0, why: null };
   if (typeof window !== 'undefined' && o.game) window.FLYDIY_ROADW = ROADW;
   const ROAD_SIDE = !(typeof location !== 'undefined' && /[?&]roadside=0(?:&|$)/.test(location.search || ''));   // WS-336 (pavement.js sideOver): a road's border over the drawn ground; ?roadside=0 as before
-  const roadSpec = (rd, RS) => ({ w: rd.w, shoulderW: PAV.shoulderFor(RS.band, RS.recipe), cls: RS.cls, seed: pavSeed(rd.id), lift: 0.07, step: 3, resV: Math.max(0.5, rd.w / 6),
+  // WS-369 (A0 22 Dec): THE BORDER LAID LATER. The rule made the page wait 3-4.5 s more for the roads (the card, 22 Dec), so the roads the
+  // worker builds for the first frame come WITHOUT it (?roadside=0's bytes, today's wait); once the player flies (the boot gone, mode-fly,
+  // nothing waited on, 3 s steady) the worker builds those again WITH it at its lowest priority (house_worker PRI.side), the far roads
+  // first and the player's own last, and only their heights and normals come back, laid into the drawn geometry SIDELATE.budget vertices a
+  // frame (pavement.js sideApply: the same bytes as a side-on build, GATE PAVEMENT 1c). ?roadsidelate=0: the rule inside the build as before.
+  // A road built here (no worker, an edit, a miss) carries the rule at once, as before
+  const SIDEL = { on: ROAD_SIDE && wbSwitch('roadsidelate', true), ids: new Set(), state: 'idle', epoch: -1, ready: 0, jobs: new Map(), q: [], where: null,
+    asked: 0, got: 0, missed: 0, bad: 0, applied: 0, verts: 0, frames: 0, ms: 0, maxMs: 0, workerMs: 0, tAsk: 0, tDone: 0 };
+  if (typeof window !== 'undefined' && o.game) window.FLYDIY_SIDEL = SIDEL;
+  const roadSpec = (rd, RS, late) => ({ w: rd.w, shoulderW: PAV.shoulderFor(RS.band, RS.recipe), cls: RS.cls, seed: pavSeed(rd.id), lift: 0.07, step: 3, resV: Math.max(0.5, rd.w / 6),
     sinkD0: o.game ? PAV.opaqueDepth(RS.cls, rd.w / 2, RS.recipe, 'road') : null,   // the patch is sunk under it (G660)
-    side: ROAD_SIDE,
+    side: ROAD_SIDE && !late,   // (WS-369: late - built without the border for the first frame, the border laid once the player flies: SIDEL)
     refine: nearRunway(rd.pts) });   // G2115: an aerodrome's taxiway or lane: its stations where the ground curves (pavement.js REFINE)
   const polySpec = (pp, RS) => ({ cls: RS.cls, seed: pavSeed(pp.id), shoulderW: PAV.shoulderFor(RS.band, RS.recipe), lift: 0.08, res: 2, yaw: (pp.yaw || 0) + O.frame.yaw,
     sinkD0: o.game ? PAV.opaqueDepth(RS.cls, 1e3, RS.recipe, 'poly') : null,
@@ -1391,24 +1400,75 @@ function make(THREE, scene, world, rec0, opts) {
   const paveKey = spec => JSON.stringify([spec, paveLift(), world.wearScales ? world.wearScales() : null, PAV.recipe ? PAV.recipe.fadeW : null]);
   function paveAsk() {
     if (ROADW.epoch === GEO.epoch) return;
-    ROADW.epoch = GEO.epoch; ROADW.jobs.clear();
+    ROADW.epoch = GEO.epoch; ROADW.jobs.clear(); ROADW.late = false;
+    SIDEL.epoch = GEO.epoch; SIDEL.ids.clear(); SIDEL.jobs.clear(); SIDEL.q.length = 0; SIDEL.where = null; SIDEL.state = 'idle'; SIDEL.ready = 0;
     if (!ROADW.on) { ROADW.why = 'off'; return; }
     if (!(typeof window !== 'undefined' && window.FLYDIY_WORLD_ASYNC === true)) { ROADW.why = 'no host to wait'; return; }
     if (!PAV || !PAV.pavUnpack || !hwOn() || !world.wearScales || (o.editing && o.editing())) { ROADW.why = 'no worker'; return; }
+    ROADW.late = SIDEL.on;
     const jobs = [], lift = paveLift(), add = (kind, id, spec, extra) => { const seq = ++ROADW.seq;
       ROADW.jobs.set(kind + ':' + id, { seq, key: paveKey(spec), r: null, done: false, miss: null });
       jobs.push({ seq, kind, id, lift, o: Object.assign({}, extra, spec) }); };
     for (const rd of O.roads) { if (rd.ribbon === false || geoLater(rd)) continue; const L = PG.RUNWAY_LOOKS[rd.look]; if (!L || !L.cls) continue;
-      const RS = PAV.resolve(rd, O.rec, L), spec = roadSpec(rd, RS);
+      const RS = PAV.resolve(rd, O.rec, L), spec = roadSpec(rd, RS, ROADW.late);
       // (the recipe's fade and the refinement's reuse flag are the PAGE's: named, where the builder reads its own module's)
       add('road', rd.id, spec, { fadeW: Math.min(PAV.recipe.fadeW, spec.shoulderW * 0.6), reuseRefine: !!(PAV.REFINE && PAV.REFINE.reuseHeight) }); }
     for (const pp of O.pavePolys || []) { if (geoLater(pp)) continue; const L = PG.RUNWAY_LOOKS[pp.look]; if (!L || !L.cls) continue;
       add('poly', pp.id, polySpec(pp, PAV.resolve(pp, O.rec, L)), {}); }
-    if (!jobs.length) { ROADW.why = 'nothing to ask'; return; }
-    HWK.onPave = m => { for (const [, J] of ROADW.jobs) if (J.seq === m.seq) { J.done = true; J.r = m.r || null; J.miss = m.miss || null; ROADW.workerMs += m.ms || 0; } };
-    const keepSrc = 'const KB = { O: null, bbO: null, rw: null, pp: null, bb: new WeakMap() };\nconst bbOf = ' + String(bbOf) + ';\nconst bbFar = ' + String(bbFar) + ';\nconst keepBoxes = ' + String(keepBoxes) + ';\nconst stripKeep = ' + String(stripKeep) + ';\nreturn stripKeep;';
-    if (!HWK.post({ cmd: 'pave', epoch: HWQ.epoch, wear: world.wearScales(), keepSrc, jobs })) { ROADW.jobs.clear(); ROADW.why = 'post failed'; return; }
+    if (!jobs.length) { ROADW.why = 'nothing to ask'; ROADW.late = false; return; }
+    HWK.onPave = m => { if (SIDEL.jobs.has(m.seq)) { sideIn(m); return; } for (const [, J] of ROADW.jobs) if (J.seq === m.seq) { J.done = true; J.r = m.r || null; J.miss = m.miss || null; ROADW.workerMs += m.ms || 0; } };
+    const keepSrc = keepSrcOf();
+    if (!HWK.post({ cmd: 'pave', epoch: HWQ.epoch, wear: world.wearScales(), keepSrc, jobs })) { ROADW.jobs.clear(); ROADW.why = 'post failed'; ROADW.late = false; return; }
     ROADW.asked = jobs.length; ROADW.used = 0; ROADW.here = 0; ROADW.missed = 0; ROADW.why = 'asked';
+  }
+  const keepSrcOf = () => 'const KB = { O: null, bbO: null, rw: null, pp: null, bb: new WeakMap() };\nconst bbOf = ' + String(bbOf) + ';\nconst bbFar = ' + String(bbFar) + ';\nconst keepBoxes = ' + String(keepBoxes) + ';\nconst stripKeep = ' + String(stripKeep) + ';\nreturn stripKeep;';
+  // (WS-369) THE BORDER LAID LATER: asked once the player flies, the far roads first; each answer laid a slice a frame
+  const sideReady = () => { if (typeof window === 'undefined' || typeof document === 'undefined' || !document.body || !document.body.classList) return false;
+    const B = window.BOOT, c = document.body.classList; return !(B && B.state !== 'gone') && c.contains('mode-fly') && !c.contains('mode-ws') && !window.FLYDIY_WORLD_WAIT && !GEO.pending && hwOn(); };
+  function sideAsk() {
+    const S = SIDEL, e = o.eye ? o.eye() : null, list = [];
+    for (const rd of O.roads) { if (!S.ids.has(rd.id) || !rd.pts) continue; const L = PG.RUNWAY_LOOKS[rd.look]; if (!L || !L.cls) continue;
+      let d = 0; if (e) { d = Infinity; for (const p of rd.pts) { const w = O.frame.toWorld(p[0], p[1]); d = Math.min(d, Math.hypot(w[0] - e.x, w[1] - e.z)); } }
+      list.push({ d, rd, spec: roadSpec(rd, PAV.resolve(rd, O.rec, L), false) }); }
+    list.sort((a, b) => b.d - a.d);   // the far roads first, the player's own last
+    const jobs = [], lift = paveLift();
+    for (const J of list) { const seq = ++ROADW.seq; S.jobs.set(seq, J.rd.id);
+      jobs.push({ seq, kind: 'road', id: J.rd.id, lift, o: Object.assign({ fadeW: Math.min(PAV.recipe.fadeW, J.spec.shoulderW * 0.6), reuseRefine: !!(PAV.REFINE && PAV.REFINE.reuseHeight) }, J.spec) }); }
+    S.state = 'asked'; S.asked = jobs.length; S.tAsk = performance.now();
+    if (!jobs.length || !HWK.post({ cmd: 'pave', side: true, epoch: HWQ.epoch, wear: world.wearScales(), keepSrc: keepSrcOf(), jobs })) { S.jobs.clear(); S.state = 'done'; S.why = jobs.length ? 'post failed' : 'nothing'; }
+  }
+  function sideIn(m) {
+    const S = SIDEL, id = S.jobs.get(m.seq); S.jobs.delete(m.seq); S.workerMs += m.ms || 0;
+    if (!m.side || m.epoch !== HWQ.epoch || S.epoch !== GEO.epoch) { S.missed++; return; }
+    S.got++; S.q.push({ id, r: m.side, q: 0, at: null });
+  }
+  // where a road's vertices are drawn now: a merged mesh's part (pavParts, a whole grid) or the road's own mesh
+  function sideWhere() {
+    const W = new Map();
+    for (const c of G.roads.children) { const g = c.isMesh && c.geometry, P = g && g.attributes.position, N = g && g.attributes.normal; if (!P || !N) continue;
+      if (c.userData.pavMerged && g.userData.pavParts) { for (const p of g.userData.pavParts) if (p.key && p.rows > 1) W.set(p.key, { g, vo: p.vo, n: p.n, nV: p.rows, mapped: true }); }
+      else if (/^road:/.test(c.name) && g.userData.pav && g.userData.pav.kind === 'road') W.set(c.name, { g, vo: 0, n: P.count, nV: g.userData.pav.rows, mapped: false }); }
+    return W;
+  }
+  function sideTick() {
+    const S = SIDEL;
+    if (S.epoch !== GEO.epoch || ROADW.epoch !== GEO.epoch) return;   // (a rebuild under way: paveAsk starts it again)
+    if (S.state === 'idle') { if (freezeTick % 30) return; if (!sideReady()) { S.ready = 0; return; } if (++S.ready >= 6) sideAsk(); return; }   // (6 looks 30 frames apart: ~3 s steady)
+    if (!S.q.length) { if (S.state === 'asked' && !S.jobs.size) { S.state = 'done'; S.tDone = performance.now(); } return; }
+    const t0 = performance.now(); let left = PAV.SIDELATE.budget;
+    while (left > 0 && S.q.length) {
+      const J = S.q[0];
+      if (!J.at) { if (!S.where) S.where = sideWhere(); const A = S.where.get('road:' + J.id);
+        if (!A || A.n !== J.r.n || !PAV.sideCheck(A.g.attributes.position.array, A.vo, A.nV, A.n, J.r.xz, A.mapped)) { S.bad++; S.q.shift(); continue; }
+        J.at = A; if (!A.g.userData.sideGrown && A.g.boundingSphere) { A.g.boundingSphere.radius += PAV.SIDE.cap; A.g.userData.sideGrown = true; } }   // (the border rises by at most SIDE.cap)
+      const A = J.at, q1 = Math.min(J.r.n, J.q + left), pa = A.g.attributes.position, na = A.g.attributes.normal;
+      PAV.sideApply(pa.array, na.array, A.vo, A.nV, J.r.y, J.r.nrm, J.q, q1, A.mapped);
+      pa.addUpdateRange((A.vo + J.q) * 3, (q1 - J.q) * 3); na.addUpdateRange((A.vo + J.q) * 3, (q1 - J.q) * 3); pa.needsUpdate = true; na.needsUpdate = true;
+      left -= q1 - J.q; S.verts += q1 - J.q; J.q = q1;
+      if (J.q >= J.r.n) { S.q.shift(); S.applied++; S.ids.delete(J.id); }
+    }
+    const ms = performance.now() - t0; S.frames++; S.ms += ms; if (ms > S.maxMs) S.maxMs = ms;
+    if (!S.q.length && !S.jobs.size) { S.state = 'done'; S.tDone = performance.now(); }
   }
   // a job still in the worker (the caller's generator sleeps on it), and the geometry: the worker's when it is in and still
   // the entry's (the same options, the same scales), else null - built here
@@ -1608,10 +1668,11 @@ function make(THREE, scene, world, rec0, opts) {
         const RS = PAV.resolve(rd, O.rec, L);
         const pr = PG.polyRoad(rd.pts, rd.w);
         // (PERF-WORLDBUILD ?roadw=1: the ribbon's geometry the house worker's when it was asked - roadSpec holds the options)
-        const RSP = roadSpec(rd, RS), jk = 'road:' + rd.id;
+        const jk = 'road:' + rd.id, late = !!(ROADW.late && !part && ROADW.jobs.has(jk)), RSP = roadSpec(rd, RS, late);   // (WS-369: late - the border laid once the player flies)
         if (paveWaiting(jk)) { const tW = performance.now(); while (paveWaiting(jk)) { window.FLYDIY_WORLD_WAIT = HWK.next(); yield 'roads: its geometry'; } ROADW.waitMs += performance.now() - tW; }
         let geo = part ? null : paveTake(jk, RSP);
-        if (!geo) { ROADW.here++; geo = PAV.roadGeometry(THREE, Object.assign({}, RSP, { road: pr, toWorld: (x, z) => O.frame.toWorld(x, z), heightAt, shoulderK: stripKeep,
+        if (geo && late) SIDEL.ids.add(rd.id);
+        if (!geo) { ROADW.here++; geo = PAV.roadGeometry(THREE, Object.assign({}, late ? roadSpec(rd, RS, false) : RSP, { road: pr, toWorld: (x, z) => O.frame.toWorld(x, z), heightAt, shoulderK: stripKeep,
           liftAt: o.game && O.pavedAt && PAV.liftOver ? PAV.liftOver(O.pavedAt, rd.id) : null })); }   // G2115: no lift over another pavement
         const marks = RS.marks === 'none' ? { rects: [], segs: [], wid: rd.w } : PAV.roadMarks(pr.length, rd.w, RS.cls, RS.recipe);
         if (RS.marks === 'edges') marks.rects = marks.rects.filter(r => !(r[5] > 0)); else if (RS.marks === 'centre') marks.rects = marks.rects.filter(r => r[5] > 0);
@@ -1671,7 +1732,7 @@ function make(THREE, scene, world, rec0, opts) {
     for (const [k, list] of buckets) {
       if (!part && PC.keepMerged.has(k)) continue;   // (G3101: never happens - a kept bucket's sources stay out - but a stray one is not merged twice)
       const out = [];
-      yield* PAV.mergeSteps(THREE, list.map(m => ({ geo: m.geometry, order: m.renderOrder })), null, out);
+      yield* PAV.mergeSteps(THREE, list.map(m => ({ geo: m.geometry, order: m.renderOrder, key: m.name })), null, out);
       const made = [];   // (G3101: this merge's own meshes - the town's later merges carry the same name)
       for (const c of out) {
         const m = new THREE.Mesh(c.geo, list[0].material);
@@ -3665,6 +3726,7 @@ function make(THREE, scene, world, rec0, opts) {
     TM.ms[TMI.pwr] += tmNow() - t;
   }
   function tickPost(dt) {
+    if (SIDEL.ids.size) sideTick();   // (WS-369: the roads' border laid once the player flies)
     let t = tmNow(), t1;
     hitPendingStep();
     t1 = tmNow(); TM.ms[TMI.hit] += t1 - t; t = t1;

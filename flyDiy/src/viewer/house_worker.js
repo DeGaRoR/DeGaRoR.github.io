@@ -331,14 +331,15 @@ function houseWorkerBody(G, port) {
           const pp = (O.pavePolys || []).find(p => p.id === j.id); if (!pp) throw new Error('no polygon ' + j.id);
           g = PAV.polyGeometry(G.THREE, Object.assign({}, j.o, { poly: pp.poly.map(q => O.frame.toWorld(q[0], q[1])), heightAt: hB, liftAt }));
         }
-        const p = PAV.pavPack(g), ms = now() - t0;
+        // (WS-369) m.side: the border laid later - only the heights and the normals go back (pavement.js sidePack)
+        const p = m.side && PAV.sidePack ? PAV.sidePack(g) : PAV.pavPack(g), ms = now() - t0;
         st.paveMs = (st.paveMs || 0) + ms; st.paves = (st.paves || 0) + 1; st.bytes += sizeOf(p.tr);
-        send({ cmd: 'pavef', epoch: m.epoch, seq: j.seq, r: p.r, ms }, p.tr);
+        send(m.side ? { cmd: 'pavef', epoch: m.epoch, seq: j.seq, side: p.r, ms } : { cmd: 'pavef', epoch: m.epoch, seq: j.seq, r: p.r, ms }, p.tr);
       } catch (e) { port.post({ cmd: 'pavef', epoch: m.epoch, seq: j.seq, miss: 'error: ' + (e && e.message) }); }
       finally { if (W.setWearScales) W.setWearScales(null); }
     };
     // (a unit a job: the queue below picks the next by what the page reads first)
-    return Promise.all(m.jobs.map(j => unit(PRI.pave, () => one(j)))).then(() => {
+    return Promise.all(m.jobs.map(j => unit(m.side ? PRI.side : PRI.pave, () => one(j)))).then(() => {
     LAT.key = null; LAT.m.clear();   // (the roads are built: their heights go)
     port.post({ cmd: 'stats', stats: { built: st.built, hits: st.hits, misses: st.misses, genMs: Math.round(st.genMs), initMs: Math.round(st.initMs), composeMs: Math.round(st.composeMs), cache: !!st.db,
       mb: +(st.bytes / 1048576).toFixed(1), moved: st.moved, kept: st.kept, tallies: st.tallies || 0, strips: st.strips || 0, stripMs: Math.round(st.stripMs || 0), patchChunks: st.patchChunks || 0, patchMs: Math.round(st.patchMs || 0),
@@ -362,7 +363,7 @@ function houseWorkerBody(G, port) {
   // epoch's units then answer 'stale', as they would to a newer composition). Every answer is the bytes it was. m.fifo
   // (?hworder=fifo): units in arrival order, for the A/B. The returned promise is the harness's (tools/_page_node.js acks a
   // message when every unit of it has run), a browser ignores it.
-  const PRI = { first: 0, patch: 1, matmap: 2, pave: 3, strips: 4, jobs: 5, late: 6 };
+  const PRI = { first: 0, patch: 1, matmap: 2, pave: 3, strips: 4, jobs: 5, late: 6, side: 7 };   // (side: WS-369, the roads' border once the player flies - after everything)
   const UQ = []; let uOrd = 0, pumping = false;
   const breath = (() => {   // a macrotask with no timer clamp: the port's pending messages are delivered before it
     if (typeof MessageChannel === 'undefined') return () => new Promise(r => setTimeout(r, 0));
