@@ -1,2 +1,4 @@
 V9 K1 C- P3 d00.08 D1.0 pid 11441 {"n":0,"fyMax":0,"at":null}
 V9 K1 C- P3 d00.08 D1.0 pid 11354 {"n":4498,"fyMax":120.24031061960346,"at":[106,"WB",0.5,0.0024,-1.276],"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0574,"node":[49,"WF"],"n":355},"float":{"max":0.0685,"node":[151,"HLK"],"n":21364}}}
+V9 K1 C- P3 d00.08 D1.25 pid 11713 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0574,"node":[49,"WF"],"n":355},"float":{"max":0.0786,"node":[151,"HLK"],"n":15594}}}
+V9 K1 C- P3 d00.08 D1.5 pid 12006 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0574,"node":[49,"WF"],"n":355},"float":{"max":0.0889,"node":[151,"HLK"],"n":15406}}}
