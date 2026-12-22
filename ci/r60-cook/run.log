@@ -1,0 +1,219 @@
+[run_gates] 0/9 jobs done · running PARKED 30 s, PREMCOOK 30 s
+[run_gates] 0/9 jobs done · running PARKED 60 s, PREMCOOK 60 s
+[run_gates] 0/9 jobs done · running PARKED 90 s, PREMCOOK 90 s
+[run_gates] 0/9 jobs done · running PARKED 120 s, PREMCOOK 120 s
+[run_gates] 0/9 jobs done · running PARKED 150 s, PREMCOOK 150 s
+[run_gates] 0/9 jobs done · running PARKED 180 s, PREMCOOK 180 s
+[run_gates] 0/9 jobs done · running PARKED 210 s, PREMCOOK 210 s
+[run_gates] 0/9 jobs done · running PARKED 240 s, PREMCOOK 240 s
+[run_gates] 0/9 jobs done · running PARKED 270 s, PREMCOOK 270 s
+[run_gates] 0/9 jobs done · running PARKED 300 s, PREMCOOK 300 s
+[run_gates] 0/9 jobs done · running PARKED 330 s, PREMCOOK 330 s
+[run_gates] 0/9 jobs done · running PARKED 360 s, PREMCOOK 360 s
+[run_gates] 0/9 jobs done · running PARKED 390 s, PREMCOOK 390 s
+[run_gates] 0/9 jobs done · running PARKED 420 s, PREMCOOK 420 s
+[run_gates] 0/9 jobs done · running PARKED 450 s, PREMCOOK 450 s
+[run_gates] 0/9 jobs done · running PARKED 480 s, PREMCOOK 480 s
+[run_gates] 0/9 jobs done · running PARKED 510 s, PREMCOOK 510 s
+=== MAPBAKE ===
+
+[stderr]
+node:fs:560
+  return binding.open(
+                 ^
+
+Error: ENOENT: no such file or directory, open '/workspace/wt-r60-cook/flyDiy/media/map/jolene_proj.4a6d9c86.json'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at Object.<anonymous> (/workspace/wt-r60-cook/flyDiy/tools/_mapbake_check.js:195:70)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/wt-r60-cook/flyDiy/media/map/jolene_proj.4a6d9c86.json'
+}
+
+Node.js v22.23.5
+(exit code 1)
+[run_gates] 2/9 jobs done · running PREMCOOK 541 s, CITYCOOK 11 s
+[run_gates] 3/9 jobs done · running PREMCOOK 571 s, NAMES 12 s
+[run_gates] 3/9 jobs done · running PREMCOOK 601 s, NAMES 42 s
+[run_gates] 4/9 jobs done · running PREMCOOK 631 s, PREMISES 0 s
+[run_gates] 4/9 jobs done · running PREMCOOK 661 s, PREMISES 30 s
+[run_gates] 4/9 jobs done · running PREMCOOK 691 s, PREMISES 60 s
+[run_gates] 4/9 jobs done · running PREMCOOK 721 s, PREMISES 90 s
+[run_gates] 4/9 jobs done · running PREMCOOK 751 s, PREMISES 120 s
+[run_gates] 5/9 jobs done · running PREMCOOK 781 s, PREMRASTER 19 s
+[run_gates] 5/9 jobs done · running PREMCOOK 811 s, PREMRASTER 49 s
+[run_gates] 6/9 jobs done · running PREMRASTER 79 s, TOWNKIT 13 s
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base 8dec759d6)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== PREMISES ===
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+[run_gates] 8/9 jobs done · running PREMRASTER 109 s
+[run_gates] 8/9 jobs done · running PREMRASTER 139 s
+[run_gates] 8/9 jobs done · running PREMRASTER 169 s
+[run_gates] 8/9 jobs done · running PREMRASTER 199 s
+[run_gates] 8/9 jobs done · running PREMRASTER 229 s
+[run_gates] 8/9 jobs done · running PREMRASTER 259 s
+[run_gates] 8/9 jobs done · running PREMRASTER 289 s
+[run_gates] 8/9 jobs done · running PREMRASTER 319 s
+[run_gates] 8/9 jobs done · running PREMRASTER 349 s
+=== PREMRASTER ===
+PASS the raster is on when asked for (groundRaster)
+PASS and off by default (the analytic ground, the same bits)
+FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+PASS the stand's pad reads its level (30.600 m): 0.0e+0 m at 400 points round it
+  the raster: 18891 tiles baked (0.25 m 4752, 1 m 9429, 0.5 m 1652, 0.2222222222222222 m 2586, 0.8888888888888888 m 420, 0.4444444444444444 m 52), 80850 tiles the ground itself, 50.3 MB, 16435 evicted, 3.16 ms a tile
+PASS the ceiling bounds the raster's ground: 284 rectangles, 517528 points, 0 above it
+PASS a composition takes its own cap (rasterCap 2097152 B)
+PASS the 2 MB cache answers as the 48 MB one, bit for bit: 66264 reads, 0 differ (24723 evicted, 2.09 MB held)
+PASS the cache is an LRU: the stand's tile, read between every two of a sweep's reads (7047 evictions), is made 0 time(s) - the sweep alone makes 7142 tiles, with the stand's reads 7142
+PASS the surface and exclude indexes answer as the scans on 1336025 points (0 surface, 0 exclude differ)
+  surfaceAt 302 -> 62 ms, excludeAt 985 -> 43 ms (90 k points, 4 m round the stand)
+GATE PREMRASTER: FAIL
+(exit code 1)
+=== PREMCOOK ===
+GATE PREMCOOK
+1. the manifest
+  ok   src/core/premises_packs.json names jolene (tools/premises_cook.js --island jolene)
+  ok   its fixture tools/fixtures/island_jolene.json is on disk
+  ok   both variants cooked (default, town)
+  ok   G841: every variant ships its tallies (default 568, town 1052 entries)
+  ok   1160 cell files named, all on disk
+     raster 973 cells 131.29 MB; places default 78 cells 299.3 KB, town 107 cells 1067.9 KB (total 135812 KB)
+2. the cook is fresh
+     re-cooked in memory in 535.0 s
+  ok   the page's placement code (lifted from render_premises.js) is the one cooked (58cfcffdd1ed0fca / 58cfcffdd1ed0fca)
+  ok   default: the record is the one cooked (3cbd787043a87d5b / 3cbd787043a87d5b)
+  ok   default: the placements hash as cooked - 568 things, 68874e9d5e5172fe / 68874e9d5e5172fe
+  ok   default: every place cell as cooked, byte for byte (78 cells, 0 differ)
+  ok   default: the tallies as cooked, byte for byte (568 entries, 92d45387ca57dc33)
+  ok   town: the record is the one cooked (aeeaec3a7ee09e23 / aeeaec3a7ee09e23)
+  ok   town: the placements hash as cooked - 1052 things, 6329ac294ab9bf36 / 6329ac294ab9bf36
+  ok   town: every place cell as cooked, byte for byte (107 cells, 0 differ)
+  ok   town: the tallies as cooked, byte for byte (1052 entries, 8cc51d809b689d42)
+  ok   every raster cell as cooked: its signature and its bytes (973 cells, 0 differ)
+3. the raster, loaded
+     compose + load: 4932 ms with the cook, 5128 ms without (the difference: the cells' signatures and indexes)
+  ok   default: every cooked cell of the variant taken (776 taken, 113 refused; 776 cooked, 113 of the other variant's to refuse)
+  ok   under the cooked cells the ground is the lazy raster's: worst 0.0397 mm on 931200 points
+     inside a bumpy strip: worst 142.0 mm at (731.9, -404.1) (<= 120 mm: the bumpiness's named cost)
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+  ok   nothing baked under the cook, only decoded (49561 tiles decoded in 3540 ms, 0.071 ms a tile; 0 baked)
+     the lazy raster on the same points: 49561 tiles baked in 122667 ms (2.475 ms a tile)
+  ok   the stand's pad reads its level under the cook (30.600 m): 0.0e+0 m at 400 points
+  ok   the ceiling bounds the cooked ground: 44 rectangles, 52555 points, 0 above it
+4. a stale cook is detected
+  ok   a flatten under a cooked cell (t_pad)
+  ok   the edited cells are refused, the rest load (769 taken, 120 refused)
+  ok   the refused cells read the lazy bake of the edited record, exactly (2000 points on the edited pad, 0 differ)
+  ok   a fixture edit (the record's seed) changes the places' hash
+  ok   a generator edit (HOUSE_GEN.randomHouse, +1 cm) changes the places' hash
+  ok   a page edit (buildHouse's seed, premises_build.js genHouse) changes the places' hash
+  ok   ...and the unedited cook gives it back, twice (977f90f09e1bcf46)
+5. the flag
+  ok   off by default: no option, no environment - the analytic ground (the same bits as before)
+  ok   the page's island loader reads ?raster / flydiy.raster and fetches the raster cells only under the flag (ON unless 0 since 2026-09-27); the places' tallies whatever it says (G841)
+6. the cook's tallies (G841)
+  ok   default: the tallies read back (568 entries)
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (568 things, hash 68874e9d5e5172fe / 68874e9d5e5172fe, 0 cells differ; 29.7 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (568 ranks, 0 differ)
+GATE PREMCOOK: FAIL
+[stderr]
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+(exit code 1)
+=== TOWNKIT ===
+  Metlakatla 381 of 381 plots, the village 46 of 46, outbuildings 69 of 69; nudged 1, mirrored 250
+  39.5 s
+GATE TOWNKIT: PASS
+=== CITYCOOK ===
+9. negative controls
+  ok   a plot moved, a plot dropped, an archetype id past the pack, a second draw, a lot row on a missing piece and a bay taken out are each caught; the pack as shipped is not
+GATE CITYCOOK: PASS
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (c8344710fd5f): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 323338 tris under the Cub, 323338 under the metal Cessna; geometry f2b028710f5cb143 / f2b028710f5cb143, atlas 496e36fadd6742e9 / 496e36fadd6742e9 (48 s)
+  11 arch:c172: 322314 tris under the Cub, 322314 under the metal Cessna; geometry 7e2bd1fb8234b07d / 7e2bd1fb8234b07d, atlas c876f740794f8594 / c876f740794f8594 (51 s)
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+
+<--- Last few GCs --->
+
+[25933:0x7dab000]   527974 ms: Mark-Compact 2016.8 (2083.2) -> 1999.9 (2081.9) MB, pooled: 22 MB, 916.96 / 0.00 ms  (average mu = 0.078, current mu = 0.015) allocation failure; scavenge might not succeed
+[25933:0x7dab000]   529125 ms: Mark-Compact 2019.9 (2086.5) -> 2002.8 (2085.0) MB, pooled: 21 MB, 1134.39 / 0.00 ms  (average mu = 0.044, current mu = 0.015) allocation failure; scavenge might not succeed
+
+
+<--- JS stacktrace --->
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x578312c node::OOMErrorHandler(char const*, v8::OOMDetails const&) [/opt/node22/bin/node]
+ 2: 0x59af9e8 v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [/opt/node22/bin/node]
+ 3: 0x5b313e5  [/opt/node22/bin/node]
+ 4: 0x4630cd8  [/opt/node22/bin/node]
+ 5: 0x4630775  [/opt/node22/bin/node]
+ 6: 0x40ee577  [/opt/node22/bin/node]
+(exit code null)
+=== NAMES ===
+  selftest: 28 of 28 as they must be
+(71.3 s)
+GATE NAMES: PASS
+
+──────── summary ────────
+MAPBAKE   FAIL     0.1 s
+COMMITHYGIENE PASS     1.0 s
+PREMISES  PASS   131.3 s
+PREMRASTER FAIL   374.2 s
+PREMCOOK  FAIL   827.3 s
+TOWNKIT   PASS    40.0 s
+CITYCOOK  PASS    29.3 s
+PARKED    FAIL   529.6 s
+NAMES     PASS    71.3 s
+total           2004.1 s
+wall            1135.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

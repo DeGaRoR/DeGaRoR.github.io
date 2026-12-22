@@ -1,0 +1,15 @@
+job r60-cook (from * World), run by WORKER-4 itself; base 46c2248885606682a2ddad0ad1e36565d76c567e (world/r60-smooth tip), worktree rev-parse 46c2248885606682a2ddad0ad1e36565d76c567e
+cook 1_map_bake: 'node tools/map_bake.js' (from flyDiy/) exit 0, 2026-12-22T20:24:42Z - 2026-12-22T20:25:14Z
+cook 2_premises_cook: 'node tools/premises_cook.js --island jolene' (from flyDiy/) exit 0, 2026-12-22T20:25:14Z - 2026-12-22T20:33:39Z
+cook 3_town_kit: 'node tools/town_kit.js --table' (from flyDiy/) exit 0, 2026-12-22T20:33:39Z - 2026-12-22T20:34:08Z
+cook 4_city_cook: 'node tools/city_cook.js --island jolene' (from flyDiy/) exit 0, 2026-12-22T20:34:08Z - 2026-12-22T20:34:32Z
+cook 5_parked_check: 'node tools/parked_cook.js --check' (from flyDiy/) exit 0, 2026-12-22T20:34:32Z - 2026-12-22T20:34:32Z
+parked_cook.js (the full cook) NOT RUN: its header says 'A GPU TOOL' and it refuses a software renderer (line 173: 'a software renderer (...): cook on the GPU'); this machine has no GPU and no Chrome at the paths it looks for. Its --check (no browser) ran instead: cook_5_parked_check.log.
+files the cooks touched: 15 (touched_all.txt); under flyDiy/media + src/core/*_packs.json: 14; elsewhere (NOT committed): 1
+the cooked commit: e71150c2a4cd78e2f56adc2df62f1932c6ec3a21 (parent 46c2248885606682a2ddad0ad1e36565d76c567e);  13 files changed, 47 insertions(+), 47 deletions(-)
+bundle: r60-cook.bundle (904K), holds 46c2248885606682a2ddad0ad1e36565d76c567e..e71150c2a
+patch: r60-cook.patch (2.3M)
+(files left uncommitted were stashed in the worktree before the build: 1 stash)
+build: node tools/build.js exit 0, 2026-12-22T20:34:34Z - 2026-12-22T20:34:37Z (not committed)
+gates on e71150c2a: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PREMCOOK,PREMRASTER,MAPBAKE,TOWNKIT,CITYCOOK,PARKED,PREMISES,NAMES,COMMITHYGIENE exit 0, 2026-12-22T20:34:37Z - 2026-12-22T20:53:33Z
+nproc 4; node v22.23.5; beside: pl-edit-a-dc3 (one process)

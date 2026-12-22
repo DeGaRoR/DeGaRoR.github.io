@@ -1,0 +1,65 @@
+DONE r60-cook on 46c224888 (world/r60-smooth): cooks 4 of 5 run, exit 0 (parked_cook.js NOT RUN: a GPU tool); cooked commit A e71150c2a (13 files, media + *_packs.json only); gates on A: PASS 5 / FAIL 2 / NO VERDICT 2 of 9 (FAIL: PREMCOOK, PREMRASTER; NO VERDICT: MAPBAKE, PARKED). Variant B d1bf8da59 = A + src/viewer/map_pack.js (14 files): its gates are not run yet
+
+Run by WORKER-4 itself. NOTE: the cooks and the first half of the gates ran beside pl-edit-a-dc3's check (one 8 GB node) until the kernel killed that check at ~20:38Z; meta.txt's last line 'beside: pl-edit-a-dc3' means that.
+
+== THE COOKS (from flyDiy/, in order; logs cook_*.log) ==
+cook 1_map_bake: 'node tools/map_bake.js' (from flyDiy/) exit 0, 2026-12-22T20:24:42Z - 2026-12-22T20:25:14Z
+cook 2_premises_cook: 'node tools/premises_cook.js --island jolene' (from flyDiy/) exit 0, 2026-12-22T20:25:14Z - 2026-12-22T20:33:39Z
+cook 3_town_kit: 'node tools/town_kit.js --table' (from flyDiy/) exit 0, 2026-12-22T20:33:39Z - 2026-12-22T20:34:08Z
+cook 4_city_cook: 'node tools/city_cook.js --island jolene' (from flyDiy/) exit 0, 2026-12-22T20:34:08Z - 2026-12-22T20:34:32Z
+cook 5_parked_check: 'node tools/parked_cook.js --check' (from flyDiy/) exit 0, 2026-12-22T20:34:32Z - 2026-12-22T20:34:32Z
+parked_cook.js NOT RUN: its header says 'A GPU TOOL: hold the box's gpu lock'; it opens the page in headless Chrome and refuses a software renderer (line 173: 'a software renderer (...): cook on the GPU'). This container has no GPU and no Chrome at its paths. Its --check ran (no browser), cook_5_parked_check.log, word for word:
+  parked_cook --check: the static trio is the default (arch:cub, arch:c172, arch:jodel): frozen packs, the build key is not read; fixture keys drawn as the trio: arch:chinook
+  parked_cook --check: manifest build cb6bf0846e16, this tree f78a66a730ee (same); keys arch:c172, arch:cub, arch:jodel
+Every tool name and flag was as * World sent them (each header checked): map_bake.js (no flags), premises_cook.js --island jolene, town_kit.js --table, city_cook.js --island jolene, parked_cook.js.
+
+== EVERY FILE THE COOKS TOUCHED (git status --porcelain, 15) ==
+ D flyDiy/media/map/jolene_proj.4a6d9c86.json
+ D flyDiy/media/world/jolene/premises/p_m34_m76.1b27fe96.bin
+ D flyDiy/media/world/jolene/premises/r_m33_m76.278fc696.bin
+ D flyDiy/media/world/jolene/premises/r_m34_m76.c3914033.bin
+ D flyDiy/media/world/jolene/premises/t_default.cc04baf7.bin
+ D flyDiy/media/world/jolene/premises/t_town.f70872d7.bin
+ M flyDiy/src/core/city_packs.json
+ M flyDiy/src/core/premises_packs.json
+ M flyDiy/src/viewer/map_pack.js
+?? flyDiy/media/map/jolene_proj.6f35b1fc.json
+?? flyDiy/media/world/jolene/premises/p_m34_m76.4cb03eb4.bin
+?? flyDiy/media/world/jolene/premises/r_m33_m76.c93ea3de.bin
+?? flyDiy/media/world/jolene/premises/r_m34_m76.8038cff8.bin
+?? flyDiy/media/world/jolene/premises/t_default.0d296fa2.bin
+?? flyDiy/media/world/jolene/premises/t_town.a84905f5.bin
+  -> 14 under flyDiy/media + src/core/*_packs.json (a prune and its new file each: map projection, 5 premises cells; city_packs.json, premises_packs.json); git counts 13 changed files (the projection as a rename).
+  -> 1 elsewhere: flyDiy/src/viewer/map_pack.js, which map_bake.js rewrites ('wrote ... src/viewer/map_pack.js'): it now names media/map/jolene_proj.6f35b1fc.json instead of the pruned jolene_proj.4a6d9c86.json. Left out of commit A as asked ('nothing else'); that breaks MAPBAKE (below). Variant B holds it.
+
+== THE COOKED COMMIT (not on any branch: a git bundle and a patch here, since WORKER-4 pushes only under ci/<id>/) ==
+A: e71150c2a4cd78e2f56adc2df62f1932c6ec3a21 'r60 (baked): the island cooked on 46c224888', parent 46c224888, exactly media + *_packs.json: r60-cook.bundle / r60-cook.patch / commit_stat.txt
+B: d1bf8da590f857f63e030242e182eb7afe29144d, the same subject, parent 46c224888, = A + src/viewer/map_pack.js: r60-cook-B.bundle / r60-cook-B.patch / commit_stat_B.txt
+To take one:  git fetch <path>/r60-cook-B.bundle HEAD && git cherry-pick FETCH_HEAD   (or: git am r60-cook-B.patch)
+
+== THE GATES on commit A e71150c2a (built, not committed): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PREMCOOK,PREMRASTER,MAPBAKE,TOWNKIT,CITYCOOK,PARKED,PREMISES,NAMES,COMMITHYGIENE, exit 0, 20:34:37Z - 20:53:33Z ==
+  PREMCOOK: FAIL
+  PREMRASTER: FAIL
+  MAPBAKE: NO VERDICT
+  TOWNKIT: PASS
+  CITYCOOK: PASS
+  PARKED: NO VERDICT
+  PREMISES: PASS
+  NAMES: PASS
+  COMMITHYGIENE: PASS
+  MAPBAKE: NO VERDICT - crashed in 0.1 s, no GATE line: "Error: ENOENT: no such file or directory, open '/workspace/wt-r60-cook/flyDiy/media/map/jolene_proj.4a6d9c86.json'" (at tools/_mapbake_check.js:195): map_pack.js still names the projection the cook pruned. Commit B should fix this (not run).
+  PARKED: NO VERDICT - its process ran out of heap after 529.6 s, no GATE line: "FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory" ((exit code null)). Before that it printed: "the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (c8344710fd5f): the page captures live until tools/parked_cook.js runs", and 7 times "parked: no worker, decimating inline: URL is not defined".
+
+== every FAIL row, word for word ==
+=== PREMRASTER ===
+FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+GATE PREMRASTER: FAIL
+=== PREMCOOK ===
+GATE PREMCOOK
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+GATE PREMCOOK: FAIL
+
+== AGAINST r60-2 (the same gates on 46c224888 before the cook, and on master 8dec759d6; claude/ci-results-r60-2), by row name ==
+PREMCOOK: the 12 branch-only rows of r60-2 (default/town record, placements, place cells, tallies, raster cells, variant taken, nothing baked, the queue built backwards) are GONE after the cook. The one row left, "...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))", is word for word master's row in r60-2.
+PREMRASTER: the one row, "the raster against the analytic ground, 178341 points: ... worst 134.7 mm (micro w6:micro)", is word for word the same on r60-2's branch and on master.
+So on commit A: red on the cooked branch only = none among the gates with a verdict.

@@ -1,0 +1,16 @@
+e71150c2a4cd78e2f56adc2df62f1932c6ec3a21 r60 (baked): the island cooked on 46c224888
+
+ ...roj.4a6d9c86.json => jolene_proj.6f35b1fc.json} |   6 +-
+ .../world/jolene/premises/p_m34_m76.1b27fe96.bin   | Bin 5640 -> 0 bytes
+ .../world/jolene/premises/p_m34_m76.4cb03eb4.bin   | Bin 0 -> 5635 bytes
+ .../world/jolene/premises/r_m33_m76.278fc696.bin   | Bin 253623 -> 0 bytes
+ .../world/jolene/premises/r_m33_m76.c93ea3de.bin   | Bin 0 -> 253601 bytes
+ .../world/jolene/premises/r_m34_m76.8038cff8.bin   | Bin 0 -> 589074 bytes
+ .../world/jolene/premises/r_m34_m76.c3914033.bin   | Bin 595411 -> 0 bytes
+ .../world/jolene/premises/t_default.0d296fa2.bin   | Bin 0 -> 10459 bytes
+ .../world/jolene/premises/t_default.cc04baf7.bin   | Bin 10457 -> 0 bytes
+ .../world/jolene/premises/t_town.a84905f5.bin      | Bin 0 -> 37379 bytes
+ .../world/jolene/premises/t_town.f70872d7.bin      | Bin 37381 -> 0 bytes
+ flyDiy/src/core/city_packs.json                    |   6 +-
+ flyDiy/src/core/premises_packs.json                |  82 ++++++++++-----------
+ 13 files changed, 47 insertions(+), 47 deletions(-)

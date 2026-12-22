@@ -1,0 +1,8 @@
+city_cook: island jolene
+  metlakatla: 13 cells of 512 m, 381 plots (381 kit (0 assigned here), 0 unique), 439 kit rows (outbuildings: 58 the table's, 0 placed, 0 table rows not planned), 61 uniques, 42 objects, 3760 props (106 keys)
+    far: 6424 tris / 12240 verts, at most 1770 tris a cell, 1 draw a cell; 1490.3 KB raw -> 702.6 KB gz; hash 8241b668fa5e08bc
+    lots: 36032 rows (post 14935, bay 13426, gate 379, gatepost 758, ground 4503, old 2031); fences 41146 of 41146 m; the lot kit 27 pieces, 107.5 KB raw -> 34.9 KB gz
+  cooked in 24.1 s
+  manifest: src/core/city_packs.json
+
+next: node tools/run_gates.js --only=CITYCOOK,MEDIA --no-build
