@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T22:10:18Z (UTC)
+- updated: 2026-12-22T22:25:47Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
@@ -14,7 +14,7 @@
 - cards-m3b (from A0 Integration, master 8dec759d6, built): 30 damage gates; DMGCERTCOST, DMGDETERMINISM and DMGGLASS SKIPPED-BROWSER. RUNNING on the heads-1 helper since ~19:3xZ. out: claude/ci-results-cards-m3b
 
 ## Queue (in order)
-- planes-ws518-a3 (from * Planes, 9f94fda26, built): 81 gates (77 by run_gates, CARDS's node part via --no-browser, BETA / DMGCERTCOST / PHONETAP SKIPPED-BROWSER). The helpers can't wake: every start attempt fails with "Too many tasks at once" (the org's container limit). So it runs HERE, alone, right after b1 batch 2 (chain.sh). out: claude/ci-results-planes-ws518-a3 (its summary holds a3 vs b1 and a3 vs m1)
+- planes-ws518-a3 (from * Planes, now 8d13e3a57 on * Planes' word, the Dart 40's spinner inlet enlarged; was 9f94fda26, never started there; built): 81 gates (77 by run_gates, CARDS's node part via --no-browser, BETA / DMGCERTCOST / PHONETAP SKIPPED-BROWSER). The helpers can't wake: every start attempt fails with "Too many tasks at once" (the org's container limit). So it runs HERE, alone, right after b1 batch 2 (chain.sh). out: claude/ci-results-planes-ws518-a3 (its summary holds a3 vs b1 and a3 vs m1)
 - planes-ws518-m1 (from * Planes, master 8dec759d6, built): the same 81, HERE, after b1 batch 3. out: claude/ci-results-planes-ws518-m1
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
