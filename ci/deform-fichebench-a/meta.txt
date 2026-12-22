@@ -1,0 +1,11 @@
+job: deform-fichebench-a
+ref: 8eed46b8c06b072afe06500472ce188e044e55ba
+HEAD (checked out, detached): 8eed46b8c06b072afe06500472ce188e044e55ba
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T08:28:28Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  cd flyDiy && node tools/build.js && node tools/_fichebench_check.js --selftest 2>&1 | tee ../fb.log; node tools/_physpages_check.js --selftest 2>&1 | tee ../pp.log; node tools/_media_check.js 2>&1 | tail -40 | tee ../media.log
+runner: WORKER-10 (cloud), node only
