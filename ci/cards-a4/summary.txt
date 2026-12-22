@@ -1,4 +1,4 @@
-IN PROGRESS (not DONE) - partial, 6/84 jobs done
+IN PROGRESS (not DONE) - partial, 26/84 jobs done
 
 PLANELISTS      NO VERDICT  (no section in the log (not run / cut))
 NEWPLANE        NO VERDICT  (no section in the log (not run / cut))
