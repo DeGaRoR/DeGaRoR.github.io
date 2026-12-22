@@ -183,3 +183,9 @@ GATE ROUNDTRIP
 [spawn error] ETIMEDOUT after 1800000 ms
 (exit code null)
 [run_gates] 13/34 jobs done · running DESIGNCHECK 151 s, SPECFIX 19 s
+[run_gates] 13/34 jobs done · running DESIGNCHECK 181 s, SPECFIX 49 s
+[run_gates] 13/34 jobs done · running DESIGNCHECK 211 s, SPECFIX 79 s
+[run_gates] 13/34 jobs done · running DESIGNCHECK 241 s, SPECFIX 109 s
+[run_gates] 14/34 jobs done · running SPECFIX 139 s, GARAGEBUGS 27 s
+[run_gates] 14/34 jobs done · running SPECFIX 169 s, GARAGEBUGS 57 s
+[run_gates] 15/34 jobs done · running GARAGEBUGS 87 s, JOINPARITY 21 s
