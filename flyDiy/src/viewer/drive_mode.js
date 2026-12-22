@@ -291,17 +291,25 @@
     return true;
   };
   // (the car stands facing the way its route leaves: a trip sets off without a U-turn - vehFaceToward)
+  // (WS-533, the user 22 Dec: "there is no awareness of other AI traffic") the AI traffic round the van, from the premises
+  // renderer (render_premises.js trafficNear); and the van is the traffic's guest - the cars behind it follow it, the ones it
+  // meets in their lane stop for it
+  const premR = () => { const P = world_ && world_.premises; return P && P.trafficNear ? P : null; };
+  const trafficNear = (x, z, r) => { const P = premR(); return P ? P.trafficNear(x, z, r) : null; };
+  const guest = () => { if (!DM.on || !car) return null; const q = car.refPoint(), h = car.heading(); return { x: q[0], z: q[2], hx: Math.cos(h), hz: Math.sin(h), v: car.out.u, L: def.foot.front + def.foot.rear, W: 2 * def.foot.half }; };
   function place(P, to) {
+    { const R = premR(); if (R && R.trafficGuest) R.trafficGuest(guest); }
     const h0 = Math.atan2(P.dz, P.dx);
     car.place(P.x, P.z, to ? vehFaceToward(G, P.x, P.z, h0, to) : h0);
     for (let i = 0; i < 30; i++) car.step(1 / 60);
-    D = makeDriver(car, G, { vCruise: 25, aLatWide: 3, lane: window.PREMISES_GEN });   // (WS-531: in the right-hand lane, the traffic's own rule)   // the user, 11 Dec: "the driver drives really slowly" (was 20 m/s, 2.2 in every bend; the tight corners keep 2.2)
+    D = makeDriver(car, G, { vCruise: 25, aLatWide: 3, lane: window.PREMISES_GEN, traffic: trafficNear });   // (WS-531: in the right-hand lane, the traffic's own rule)   // the user, 11 Dec: "the driver drives really slowly" (was 20 m/s, 2.2 in every bend; the tight corners keep 2.2)
     odo = 0; last = car.refPoint(); track = [[last[0], last[2]]];
     DM.from = P.id; DM.to = null;
     poseRig();
   }
   DM.liveryRoot = () => DM.on && carCtx && carCtx.liveryRoot;
   DM.leave = function () {
+    { const R = premR(); if (R && R.trafficGuest) R.trafficGuest(null); }   // (WS-533: the van leaves the traffic)
     if (rig && rig.g.parent) rig.g.parent.remove(rig.g);
     rig = carCtx = sheet = def = car = D = null;
     DM.on = false; DM.paused = false; DM.loop = null;

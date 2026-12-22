@@ -2153,6 +2153,27 @@ function make(THREE, scene, world, rec0, opts) {
   // car follows a graded road's own profile. Deterministic from the road's id: the same cars, the same
   // way round, at every boot. Rebuilt when the road's line, width or count changes.
   const TRAFFIC = new Map();       // road id -> { key, cars: [{ grp, key, s, dir, v, v0, K }], pr, w, L }
+  // (WS-533, the user 22 Dec: "there is no awareness of other AI traffic") THE GUEST: the player's van (drive_mode.js sets
+  // R.trafficGuest(fn), fn() -> { x, z, hx, hz, v, L, W } in the world, or null). On a posed road it is one more vehicle: a car
+  // behind it in its lane follows it, a car whose lane it is in (coming at it) stops short of it - never driven through
+  let GUEST = null;
+  function guestOn(t, F, off) {
+    const g = GUEST && GUEST(); if (!g || !t.box) return null;
+    const b = t.box; if (g.x < b[0] - 5 || g.x > b[2] + 5 || g.z < b[1] - 5 || g.z > b[3] + 5) return null;
+    const L = F.toLocal(g.x, g.z), H = F.toLocal(g.x + g.hx, g.z + g.hz), hx = H[0] - L[0], hz = H[1] - L[1];
+    const P = t.pr.pts, S = t.pr.s;
+    let bs = 0, bd = Infinity, blat = 0, bdot = 0;
+    for (let k = 0; k + 1 < P.length; k++) {
+      const a = P[k], q = P[k + 1], dx = q[0] - a[0], dz = q[1] - a[1], l2 = dx * dx + dz * dz || 1e-12;
+      const f = Math.max(0, Math.min(1, ((L[0] - a[0]) * dx + (L[1] - a[1]) * dz) / l2)), px = a[0] + dx * f, pz = a[1] + dz * f, d = Math.hypot(L[0] - px, L[1] - pz);
+      if (d < bd) { const l = Math.sqrt(l2), tx = dx / l, tz = dz / l; bd = d; bs = S[k] + (S[k + 1] - S[k]) * f; blat = (L[0] - px) * -tz + (L[1] - pz) * tx; bdot = hx * tx + hz * tz; }
+    }
+    if (bd > t.w / 2 + 2) return null;
+    const gdir = bdot >= 0 ? 1 : -1;
+    // the lanes it is in (a car of direction d keeps to lat = d * off): within 1.8 m of a lane's line
+    const inLane = d => Math.abs(blat - d * off) < 1.8;
+    return { s: bs, dir: gdir, v: Math.abs(g.v || 0) * Math.abs(bdot), L: g.L || 4.5, inLane };
+  }
   const trafficOf = rd => (rd.traffic > 0 ? rd.traffic : (LIFE ? LIFE.trafficOf(rd) : 0));   // the record's, else the life's (SCENERY LIFE)
   const trafficKey = rd => JSON.stringify([rd.pts, rd.w, trafficOf(rd)]);
   const trafficMenu = () => {
@@ -2348,12 +2369,23 @@ function make(THREE, scene, world, rec0, opts) {
       const L = t.cars.filter(c => c.dir === dir).sort((p, q) => p.s - q.s), n = L.length;
       for (let i = 0; i < n; i++) { const d = n > 1 ? L[(i + (dir > 0 ? 1 : n - 1)) % n] : null; if (!d) continue; let g = (d.s - L[i].s) * dir; if (g < 0) g += t.L; ahead.set(L[i], [g, d.v]); }
     }
+    const gst = pose ? guestOn(t, F, off) : null;   // (WS-533: the van on this road)
     for (const c of t.cars) {
       // the one ahead in my direction: slow to its speed inside two lengths, else my own
       let gap = Infinity, vAhead = c.v0;
       const ah = ahead.get(c); if (ah) { gap = ah[0]; vAhead = ah[1]; }
       const tgt = gap < c.K.L + 6 ? Math.min(c.v0, vAhead * 0.9) : c.v0;
       c.v += (tgt - c.v) * Math.min(1, dt * 1.5);
+      // (WS-533) THE VAN AHEAD of this car in its lane: followed (its speed when going this car's way, a stop when not), and
+      // never closer than it can stop for at 3 m/s/s, 2 m short
+      if (gst && gst.inLane(c.dir)) {
+        const g = (gst.s - c.s) * c.dir - c.K.L / 2 - gst.L / 2;
+        if (g > -1 && g < 80) {
+          const vg = gst.dir === c.dir ? gst.v : 0;
+          if (g < c.K.L + 6) c.v = Math.min(c.v, vg * 0.9);
+          c.v = Math.min(c.v, Math.sqrt(vg * vg + 6 * Math.max(0, g - 2)));
+        }
+      }
       c.s += c.dir * c.v * dt;
       if (c.s > t.L) { c.s = 2 * t.L - c.s; c.dir = -1; } else if (c.s < 0) { c.s = -c.s; c.dir = 1; }
       if (!pose) continue;
@@ -2363,6 +2395,7 @@ function make(THREE, scene, world, rec0, opts) {
       const rx = -tz, rz = tx;                                    // the right-hand side of the direction of travel (x right, z toward the viewer, y up)
       const w = F.toWorld(a.p[0] + rx * off, a.p[1] + rz * off);
       const ry = Math.atan2(tx, tz) + (F.yaw || 0);
+      c.hx = Math.sin(ry); c.hz = Math.cos(ry);   // (WS-533: the way it drives, in the world - trafficNear's)
       const gy = heightAt(w[0], w[1]);
       c.grp.position.set(w[0], gy, w[1]);
       tiltToGround(c.grp, heightAt, w[0], w[1], ry);
@@ -5524,6 +5557,12 @@ function make(THREE, scene, world, rec0, opts) {
     snapHint, relineEntry,
     animals: () => (ANIM ? ANIM.list() : []),
     animalRun: () => ANIM,
+    // (WS-533) the traffic round a point for the van's driver: the posed cars within r m ([{ x, z, hx, hz, v, L, W }]); and the
+    // van itself as the traffic's guest (fn or null)
+    trafficNear: (x, z, r) => { const out = []; for (const [, t] of TRAFFIC) { const b = t.box; if (!b || !t.shown || x < b[0] - r || x > b[2] + r || z < b[1] - r || z > b[3] + r) continue;
+      for (const c of t.cars) { const p = c.grp.position; if (c.hx == null || Math.abs(p.x - x) > r || Math.abs(p.z - z) > r) continue; out.push({ x: p.x, z: p.z, hx: c.hx, hz: c.hz, v: c.v, L: c.K.L, W: c.K.W || 1.8 }); } }
+      return out; },
+    trafficGuest: fn => { GUEST = typeof fn === 'function' ? fn : null; },
     traffic: () => Array.from(TRAFFIC, ([id, t]) => ({ road: id, cars: t.cars.map(c => ({ key: c.key, s: c.s, dir: c.dir, v: c.v, x: c.grp.position.x, y: c.grp.position.y, z: c.grp.position.z, hit: c.hit })) })),
     soundObjects,                                                  // G1663 (SND-AMB-2): the movers for the sound, read-only
     // G1705 (SND-ANIMALS): the live animals for the sound, read-only and allocation-free (animal_run.js's reader: rows of

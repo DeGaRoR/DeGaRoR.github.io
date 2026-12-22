@@ -292,6 +292,10 @@ const GATES = [
   // driver's (drawn crossings joined vehicle-side, no scenery edited), facing away at the start, two re-routes behind,
   // three U-turns at a road's end and at junctions (no drawn apron on Jolene), the body on the road; ~20 s
   { id: 'DRIVE-TRIP', file: '_drive_trip_check.js', tier: 'core', wall: 25 },
+  // WS-533 (the user 22 Dec: "there is no awareness of other AI traffic"): the van follows a car ahead (2 s + 6 m), stops for
+  // one standing, ignores the other lane, yields at a junction, squeezes past on a single-track road; the AI traffic follows
+  // and stops for the van (render_premises.js's guest); ~5 s
+  { id: 'DRIVETRAFFIC', file: '_drive_traffic_check.js', tier: 'core', wall: 30 },
   // TOW-LAUNCH phase 3: THE GLIDER AUTO-TOW - the motorglider (engine off) on 400 m of line behind the Conquer down Jolene
   // AFB's 13/31 (src/vehicle/tow.js: the line through sim.onSubstep + sim.impulse, no solver change): lift-off, the climb,
   // the release at the top, the glide; the pilot's key; a weak link that breaks; the line's cost a frame; ~1 min
