@@ -192,6 +192,10 @@ const DOORS = {
   page: ['_framecost_check', '_instant_check', '_roundtrip_check', '_sheyes_probe', '_simworker_edges_check',
     '_simworker_page_check', '_simworker_place_check', 'craft_order_probe', 'master_bench', 'rollout_perf',
     'rollout_ratchet', 'dmg_skin_stills', 'surface_shot', 'join_parity_page',
+    // (CARD CONTRACT 22 Dec: GATES CARDFUTURE / CARDFUZZ / CARDNAME hand the Cub's FILE to the garage's own import door
+    // (garage.js readFile booted by tools/_card_shelf.js: cardRead, the trial build, loadSpec) and judge the door - what
+    // a player's file becomes there; the poisoned copies are made from it. Never flown)
+    '_cardfuture_check', '_cardfuzz_check', '_cardname_check',
     // G2034 (DMG-RECAL): the bundle's (DMG-WALL's census drives the real page through tools/live_driver.js)
     'dmg_wall_census',
     // G2365 (DMG-BUNDLE-GREEN): DMG-WALL's GATE DMGWALLPATH (merged with claude/dmg-wall-cowl) boots the page under node
