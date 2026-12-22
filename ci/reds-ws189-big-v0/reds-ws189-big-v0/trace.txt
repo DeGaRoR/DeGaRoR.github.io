@@ -3,3 +3,4 @@ V0 K1 C- D1.0 pid 25331 {"n":1021,"fyMax":283.4941983210023,"at":[106,"WB",0.5,0
 V0 K1 C- D1.25 pid 25446 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.0765,"node":[151,"HLK"],"n":14537}}}
 V0 K1 C- D1.5 pid 25564 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.0871,"node":[151,"HLK"],"n":15534}}}
 V0 K1 C- D1.75 pid 25660 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.0978,"node":[151,"HLK"],"n":16915}}}
+V0 K1 C- D2.0 pid 26027 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.1086,"node":[151,"HLK"],"n":17049}}}
