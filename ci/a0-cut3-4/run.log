@@ -5523,3 +5523,20 @@ wall            2870.8 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 ##### END LINE 16 exit 1 2026-12-22T22:00:26Z
 ##### LINE 17/25 2026-12-22T22:00:26Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
+=== WS087 ===
+WS087: a restarted flight flies and offers the autopilot (the pause menu's Restart, the fl2 screen)
+  ok   0 the page flies the fl2 screen (no #bGo: the restart must start the flight itself)
+  ok   0 the first flight offers the autopilot (the toggle in sight)  (TAXI)
+  ok   1 after the pause menu's Restart the autopilot toggle is in sight (the flight started)  (TAXI)
+  ok   2 the autopilot flies the restarted flight
+  ok   3 the restarted flight proceeds: the aeroplane leaves its stand (5 m)  (5 m, TAXI)
+  ok     no page error
+GATE WS087: PASS
+
+──────── summary ────────
+WS087     PASS   454.7 s
+total            454.7 s
+
+BATTERY: PASS
+##### END LINE 17 exit 0 2026-12-22T22:08:00Z
+##### LINE 18/25 2026-12-22T22:08:00Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
