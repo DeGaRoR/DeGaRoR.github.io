@@ -1,6 +1,6 @@
-2026-12-22T17:21:57Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 136/507 at 17:21Z) | ON HELPERS: derived106-1 (PAINT is no gate id; runs the other 8) ; pilotreds-7-b since 16:12Z ; wingflex-bisect-1 since 16:18Z (c0d6fcd38 joins master's first-parent line at 0b5b23b5a; stale cores built in the throwaway worktree; * Planes' lead 00251b5d2 probed first)
-QUEUE PLACES: 1 derived106-1 / 2 pilotreds-7-b / 3 wingflex-bisect-1 (all on helpers; a new job goes to a new helper)
+2026-12-22T17:23:31Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 136/507 at 17:23Z) | dc3v3-rb4 since 17:23Z HERE, short (~5 min, 4 gates at nice 10; its helper could not start: session limit; WORKER-5's decision) | ON HELPERS: derived106-1 (PAINT is no gate id; runs the other 8) ; pilotreds-7-b since 16:12Z ; wingflex-bisect-1 since 16:18Z
+QUEUE PLACES: 1 dc3v3-rb4 (here) / 2 derived106-1 / 3 pilotreds-7-b / 4 wingflex-bisect-1 (helpers)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
