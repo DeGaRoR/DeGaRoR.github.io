@@ -1,0 +1,1 @@
+({ heads: window.CAGE_COOL_HEADS, cut: window.CAGE_COOL_OPEN && window.CAGE_COOL_OPEN.cutouts, holes: window.COWL_GEN && window.COWL_GEN.holesDrawn && window.COWL_GEN.holesDrawn(), P: window.COWL_GEN && { holeN: window.COWL_GEN.P.holeN, holeZ: window.COWL_GEN.P.holeZ, holeY: window.COWL_GEN.P.holeY } })
