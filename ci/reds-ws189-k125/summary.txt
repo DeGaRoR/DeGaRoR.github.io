@@ -1,1 +1,29 @@
-DONE 2026-12-22T18:36:12Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+DONE. reds-ws189-k125 (* A0 REDS) ref e766b0703: ci/reds-ws189/ksweep.sh as given, KS="1.25" x DS="1.0 1.25 1.5 1.75 2.0" under V7 (one build, uncommitted; the DRIFT knob took: grep count 1). sweep.txt ends 'END 0'. Files: reds-ws189-k125/{sweep.txt, K1.25_D<d>.log, trace.txt, build.log}. (Ran beside bt1-five run 1, whose memory blow-up at 18:30Z killed only two of bt1-five's own processes; every K run here exited 0 with its GATE line.)
+
+run | GATE OBSTACLE | FAIL rows | the wall row
+K1.25_D1.0 | PASS | none | 1.46 m/s into / off
+K1.25_D1.25 | PASS | none | 1.46 m/s into / off
+K1.25_D1.5 | PASS | none | 1.46 m/s into / off
+K1.25_D1.75 | PASS | none | 1.46 m/s into / off
+K1.25_D2.0 | PASS | none | 1.46 m/s into / off
+
+K = 1.25 under V7: GATE OBSTACLE PASS at every drift speed 1.0-2.0, no FAIL row; the wall row 1.46 m/s into / off on all five.
+trace.txt (whole below): the float depth max grows with drift: 0.1226 (D1.25), 0.1401 (D1.5), 0.1577 (D1.75), 0.1755 (D2.0) at node 151 HLK; the wall depth 0.087 at node 49 WF on all. The side-spring counter n is 0 in the gate's main processes, 275 in one child (D1.0, fyMax 148.0).
+
+== sweep.txt, whole ==
+build exit 0
+1
+K1.25 D1.0 exit 0 |  wall: 1.46 m/s into / off
+K1.25 D1.25 exit 0 |  wall: 1.46 m/s into / off
+K1.25 D1.5 exit 0 |  wall: 1.46 m/s into / off
+K1.25 D1.75 exit 0 |  wall: 1.46 m/s into / off
+K1.25 D2.0 exit 0 |  wall: 1.46 m/s into / off
+END 0
+
+== trace.txt, whole ==
+V7 K1.25 D1.0 pid 15936 {"n":0,"fyMax":0,"at":null}
+V7 K1.25 D1.0 pid 15543 {"n":275,"fyMax":148.0178404799722,"at":[106,"WB",0.5,0.0083,-0.579],"d":{"wall":{"max":0.087,"node":[49,"WF"],"n":477},"float":{"max":0.1053,"node":[151,"HLK"],"n":26929}}}
+V7 K1.25 D1.25 pid 16500 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.087,"node":[49,"WF"],"n":477},"float":{"max":0.1226,"node":[151,"HLK"],"n":23993}}}
+V7 K1.25 D1.5 pid 16826 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.087,"node":[49,"WF"],"n":477},"float":{"max":0.1401,"node":[151,"HLK"],"n":23518}}}
+V7 K1.25 D1.75 pid 17166 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.087,"node":[49,"WF"],"n":477},"float":{"max":0.1577,"node":[151,"HLK"],"n":29612}}}
+V7 K1.25 D2.0 pid 17471 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.087,"node":[49,"WF"],"n":477},"float":{"max":0.1755,"node":[151,"HLK"],"n":28968}}}
