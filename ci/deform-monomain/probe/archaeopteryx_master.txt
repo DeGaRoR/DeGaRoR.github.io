@@ -1,0 +1,38 @@
+cage visual calibration: TypeError: Cannot read properties of undefined (reading '0')
+    at snapshotAt (_cage_join.js:2541:42)
+    at Object.snapshot (_cage_join.js:3807:44)
+    at Object.snapshotOf (/workspace/wt/probe-master/flyDiy/tools/_dmg_wall_lib.js:73:28)
+    at Object.<anonymous> (/tmp/claude-0/s/438414216750/scratchpad/probe/mono_probe.js:7:14)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+### archaeopteryx master  (builds/archaeopteryx_2026-11-10.json)
+  cageCfg(0): off [0.000,0.000,0.000], zRoot 0.349, xMin -0.643, xMax 1.467, yMin 0.447   (design: {"dx0":1.318,"dy0":0.301,"xLE":0.8252500000000002,"chord":1.19,"sw":0.52,"tipX":0.52,"span":13,"cg0":[1.318,0.301,0]}; snap.off [0,0])
+  the spar nodes (WF, WR; plane 0) by |z| station, design x - dx0 and y - dy0 (the snapshot-local frame cageCfg uses): 0.29 [WF x -0.31 y 0.75, WR x 0.28 y 0.73, WF x -0.31 y 0.75, WR x 0.28 y 0.73]; 2.36 [WF x -0.26 y 0.78, WR x 0.34 y 0.77, WF x -0.26 y 0.78, WR x 0.34 y 0.77]; 3.27 [WF x -0.23 y 0.80, WR x 0.36 y 0.79, WF x -0.23 y 0.80, WR x 0.36 y 0.79]; 4.43 [WF x -0.08 y 0.82, WR x 0.52 y 0.81, WF x -0.08 y 0.82, WR x 0.52 y 0.81]; 6.50 [WF x 0.21 y 0.86, WR x 0.80 y 0.86, WF x 0.21 y 0.86, WR x 0.80 y 0.86]
+  the wing at |z| = 1.63, 2.93, 4.23, 5.52 m (25/45/65/85 % of the half span): the widest-chord vertex ring within 0.6 m (+-0.03 m) of the static merge and the wing control surfaces (parts surf_ail/flap/brk at their pivots; legs, struts and links left out of the LE/TE):
+    |z| 1.63 (ring at 1.31): x -2.371 .. 1.719, y 0.584 .. 0.827  (1200 vertices)
+    |z| 2.93 (ring at 2.35): x -2.339 .. -1.233, y 0.485 .. 0.738  (1104 vertices)
+    |z| 4.23 (ring at 3.85): x -2.217 .. -1.238, y 0.636 .. 0.756  (912 vertices)
+    |z| 5.52 (ring at 5.46): x -1.957 .. -1.245, y 0.676 .. 0.765  (3428 vertices)
+  per mesh: vertices, bound by makeSkinBinding(cageCfg(0)); then at each station bound/total by chord fraction 0-.25 .25-.5 .5-.75 .75-1 (from the station LE/TE above)
+    c8b95a2 [static merge (data.groups)]: 21690 vertices, 294 bound | |z|1.63: 0/636 0/0 0/0 0/0 | |z|2.93: 0/216 0/96 0/144 0/180 | |z|4.23: 0/216 0/108 0/156 0/156 | |z|5.52: 0/216 0/96 0/156 0/168
+    c7d8792 [static merge (data.groups)]: 3648 vertices, 0 bound | |z|1.63: - | |z|2.93: 0/48 0/144 0/0 0/0 | |z|4.23: - | |z|5.52: -
+    cffc95a [static merge (data.groups)]: 1440 vertices, 324 bound | |z|1.63: 0/0 0/0 0/0 54/288 | |z|2.93: - | |z|4.23: - | |z|5.52: -
+    c9aa2ab [static merge (data.groups)]: 62028 vertices, 0 bound | |z|1.63: - | |z|2.93: - | |z|4.23: - | |z|5.52: 0/0 0/0 0/632 0/734
+    surf_ailR/ccc7a1f [part surf_ailR surf=ailR]: 954 vertices, 0 bound | |z|1.63: - | |z|2.93: - | |z|4.23: 0/0 0/0 0/0 0/138 | |z|5.52: 0/0 0/0 0/0 0/138
+    surf_ailR/c9aa2ab [part surf_ailR surf=ailR]: 10548 vertices, 0 bound | |z|1.63: - | |z|2.93: - | |z|4.23: - | |z|5.52: 0/0 0/0 0/0 0/1150
+    surf_ailL/ccc7a1f [part surf_ailL surf=ailL]: 954 vertices, 0 bound | |z|1.63: - | |z|2.93: - | |z|4.23: 0/0 0/0 0/0 0/138 | |z|5.52: 0/0 0/0 0/0 0/138
+    surf_flapR/c4f9e4f [part surf_flapR surf=flapR]: 954 vertices, 0 bound | |z|1.63: 0/78 0/60 0/0 0/0 | |z|2.93: 0/0 0/0 0/0 0/138 | |z|4.23: - | |z|5.52: -
+    surf_flapL/c4f9e4f [part surf_flapL surf=flapL]: 954 vertices, 0 bound | |z|1.63: 0/78 0/60 0/0 0/0 | |z|2.93: 0/0 0/0 0/0 0/138 | |z|4.23: - | |z|5.52: -
+    surf_elevR/cff8a5a [part surf_elevR surf=elevR]: 480 vertices, 0 bound | |z|1.63: 0/0 0/0 0/0 0/144 | |z|2.93: - | |z|4.23: - | |z|5.52: -
+    surf_elevL/cff8a5a [part surf_elevL surf=elevL]: 480 vertices, 0 bound | |z|1.63: 0/0 0/0 0/0 0/144 | |z|2.93: - | |z|4.23: - | |z|5.52: -
+  (the control surfaces, parts surf_*, take their own binding in app.js (~4885) with this same cfg - shown as the part rows above)
+  WING TOTAL (static merge + wing surfaces) bound share per chord quarter LE->TE: |z|1.63: 0% 0% - 19% | |z|2.93: 0% 0% 0% 0% | |z|4.23: 0% 0% 0% 0% | |z|5.52: 0% 0% 0% 0%
+  PLACEMENT (snapshot frame, at rest; lattice node = design p - (cg0 + off), cg0 [1.318, 0.301, -0.000], off [0.000, 0.000]):
+    drawn mainsR axle (part pivot) [-1.393, -0.429, 0.000] vs lattice main 130 (AXLEC) [0.519, -0.299, 0.000] -> off by [-1.912, -0.130, 0.000] |d| 1.916
+    wing at |z| 2.35: drawn LE x -2.339 TE x -1.233 (chord 1.106, y 0.485..0.738); lattice WF (between 30-32) x -0.259 y 0.783 = 188% chord; WR (31-36) x 0.336 y 0.773 = 242% chord  <- A SPAR OUTSIDE THE DRAWN CHORD
+    wing at |z| 5.46: drawn LE x -1.957 TE x -1.245 (chord 0.711, y 0.676..0.765); lattice WF (between 34-35) x 0.064 y 0.837 = 284% chord; WR (38-39) x 0.659 y 0.835 = 368% chord  <- A SPAR OUTSIDE THE DRAWN CHORD
+exit 0

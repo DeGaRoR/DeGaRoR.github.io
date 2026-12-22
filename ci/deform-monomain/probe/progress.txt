@@ -1,0 +1,12 @@
+ls4 card start 22:58:21
+ALL DONE 22:58:25
+ls4 master start 22:58:27
+archaeopteryx card start 22:58:33
+archaeopteryx master start 22:58:40
+sailPlane card start 22:58:47
+sailPlane master start 22:58:52
+cub card start 22:58:58
+cub master start 22:59:08
+c172 card start 22:59:17
+c172 master start 22:59:26
+ALL DONE 22:59:33

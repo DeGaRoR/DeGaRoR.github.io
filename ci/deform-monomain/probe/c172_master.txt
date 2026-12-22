@@ -1,0 +1,41 @@
+### c172 master  (builds/cessna172r_2026-11-08.json)
+  cageCfg(0): off [2.224,-0.305,0.000], zRoot 0.585, xMin -2.861, xMax -0.681, yMin 0.599   (design: {"dx0":3.314,"dy0":0.329,"xLE":0.60295,"chord":1.63,"sw":0.15,"tipX":0.15,"span":11,"cg0":[1.09,0.634,0]}; snap.off [2.2240497998111826,-0.3046013698485758])
+  the spar nodes (WF, WR; plane 0) by |z| station, design x - dx0 and y - dy0 (the snapshot-local frame cageCfg uses): 0.53 [WF x -2.47 y 0.90, WR x -1.65 y 0.88, WF x -2.47 y 0.90, WR x -1.65 y 0.88]; 2.18 [WF x -2.47 y 0.97, WR x -1.65 y 0.96, WF x -2.47 y 0.97, WR x -1.65 y 0.96]; 2.52 [WF x -2.47 y 0.98, WR x -1.65 y 0.98, WF x -2.47 y 0.98, WR x -1.65 y 0.98]; 3.84 [WF x -2.40 y 1.04, WR x -1.58 y 1.04, WF x -2.40 y 1.04, WR x -1.58 y 1.04]; 5.50 [WF x -2.32 y 1.10, WR x -1.50 y 1.12, WF x -2.32 y 1.10, WR x -1.50 y 1.12]
+  the wing at |z| = 1.38, 2.48, 3.58, 4.67 m (25/45/65/85 % of the half span): the widest-chord vertex ring within 0.6 m (+-0.03 m) of the static merge and the wing control surfaces (parts surf_ail/flap/brk at their pivots; legs, struts and links left out of the LE/TE):
+    |z| 1.38 (ring at 1.38): x -2.529 .. 2.584, y 0.321 .. 1.042  (3984 vertices)
+    |z| 2.48 (ring at 2.52): x -2.529 .. -0.908, y 0.878 .. 1.091  (912 vertices)
+    |z| 3.58 (ring at 3.03): x -2.491 .. -0.957, y 0.910 .. 1.106  (2808 vertices)
+    |z| 4.67 (ring at 4.67): x -2.365 .. -1.117, y 1.006 .. 1.151  (912 vertices)
+  per mesh: vertices, bound by makeSkinBinding(cageCfg(0)); then at each station bound/total by chord fraction 0-.25 .25-.5 .5-.75 .75-1 (from the station LE/TE above)
+    c8b95a2 [static merge (data.groups)]: 14250 vertices, 11436 bound | |z|1.38: 552/552 84/84 0/0 0/0 | |z|2.48: 216/216 96/96 144/144 180/180 | |z|3.58: 816/816 360/360 456/456 912/912 | |z|4.67: 216/216 120/120 144/144 156/156
+    c98a2ad [static merge (data.groups)]: 12672 vertices, 12672 bound | |z|1.38: - | |z|2.48: - | |z|3.58: - | |z|4.67: -
+    c7d8792 [static merge (data.groups)]: 192 vertices, 192 bound | |z|1.38: - | |z|2.48: - | |z|3.58: - | |z|4.67: -
+    cb9c2cc [static merge (data.groups)]: 37872 vertices, 3312 bound | |z|1.38: - | |z|2.48: - | |z|3.58: - | |z|4.67: -
+    c9aa1a9LcnavLk0.33 [static merge (data.groups)]: 2604 vertices, 2604 bound | |z|1.38: - | |z|2.48: - | |z|3.58: - | |z|4.67: -
+    c99150dLpnav [static merge (data.groups)]: 1404 vertices, 1404 bound | |z|1.38: - | |z|2.48: - | |z|3.58: - | |z|4.67: -
+    c0a8629Lpnav [static merge (data.groups)]: 1404 vertices, 1404 bound | |z|1.38: - | |z|2.48: - | |z|3.58: - | |z|4.67: -
+    c9aa2ab [static merge (data.groups)]: 41508 vertices, 23904 bound | |z|1.38: 768/768 660/660 0/0 0/48 | |z|2.48: - | |z|3.58: - | |z|4.67: -
+    surf_ailR/ccc7a1f [part surf_ailR surf=ailR]: 678 vertices, 678 bound | |z|1.38: - | |z|2.48: - | |z|3.58: - | |z|4.67: 0/0 0/0 0/0 138/138
+    surf_ailR/c9aa2ab [part surf_ailR surf=ailR]: 6264 vertices, 6264 bound | |z|1.38: - | |z|2.48: - | |z|3.58: - | |z|4.67: -
+    surf_ailL/ccc7a1f [part surf_ailL surf=ailL]: 678 vertices, 678 bound | |z|1.38: - | |z|2.48: - | |z|3.58: - | |z|4.67: 0/0 0/0 0/0 138/138
+    surf_ailL/c9aa2ab [part surf_ailL surf=ailL]: 6264 vertices, 6264 bound | |z|1.38: - | |z|2.48: - | |z|3.58: - | |z|4.67: -
+    surf_flapR/c4f9e4f [part surf_flapR surf=flapR]: 954 vertices, 822 bound | |z|1.38: 18/18 120/120 0/0 0/0 | |z|2.48: 0/0 0/0 0/0 138/138 | |z|3.58: 0/0 0/0 0/0 132/132 | |z|4.67: -
+    surf_flapR/c9aa2ab [part surf_flapR surf=flapR]: 6648 vertices, 6648 bound | |z|1.38: 0/0 1596/1596 0/0 0/0 | |z|2.48: - | |z|3.58: - | |z|4.67: -
+    surf_flapL/c4f9e4f [part surf_flapL surf=flapL]: 954 vertices, 822 bound | |z|1.38: 18/18 120/120 0/0 0/0 | |z|2.48: 0/0 0/0 0/0 138/138 | |z|3.58: 0/0 0/0 0/0 132/132 | |z|4.67: -
+    surf_flapL/c9aa2ab [part surf_flapL surf=flapL]: 6648 vertices, 6648 bound | |z|1.38: - | |z|2.48: - | |z|3.58: - | |z|4.67: -
+    ctlLink/c9aa2ab [part ctlLink]: 792 vertices, 792 bound | |z|1.38: - | |z|2.48: - | |z|3.58: - | |z|4.67: -
+    ctlLink/c9aa2ab [part ctlLink]: 792 vertices, 792 bound | |z|1.38: - | |z|2.48: - | |z|3.58: - | |z|4.67: -
+    ctlLink/c9aa2ab [part ctlLink]: 792 vertices, 792 bound | |z|1.38: - | |z|2.48: - | |z|3.58: - | |z|4.67: -
+    ctlLink/c9aa2ab [part ctlLink]: 792 vertices, 792 bound | |z|1.38: - | |z|2.48: - | |z|3.58: - | |z|4.67: -
+    liftstrut/c8fa3b8 [part liftstrut]: 4080 vertices, 0 bound | |z|1.38: 0/120 0/0 0/0 0/0 | |z|2.48: - | |z|3.58: 0/120 0/0 0/0 0/0 | |z|4.67: 0/120 0/0 0/0 0/0
+    liftstrut/cc6ccd3 [part liftstrut]: 7344 vertices, 0 bound | |z|1.38: - | |z|2.48: - | |z|3.58: 0/1238 0/0 0/0 0/0 | |z|4.67: -
+    liftstrut/c98a2ad [part liftstrut]: 1896 vertices, 0 bound | |z|1.38: - | |z|2.48: - | |z|3.58: 0/468 0/0 0/0 0/0 | |z|4.67: -
+  (the control surfaces, parts surf_*, take their own binding in app.js (~4885) with this same cfg - shown as the part rows above)
+  WING TOTAL (static merge + wing surfaces) bound share per chord quarter LE->TE: |z|1.38: 100% 100% - 0% | |z|2.48: 100% 100% 100% 100% | |z|3.58: 100% 100% 100% 100% | |z|4.67: 100% 100% 100% 100%
+  PLACEMENT (snapshot frame, at rest; lattice node = design p - (cg0 + off), cg0 [1.090, 0.634, 0.000], off [2.224, -0.305]):
+    drawn mainsR axle (part pivot) [-1.651, -0.634, -1.092] vs lattice main 114 (AXLEL) [-1.835, -0.594, -1.092] -> off by [0.184, -0.040, 0.000] |d| 0.188
+    drawn mainsL axle (part pivot) [-1.651, -0.634, 1.092] vs lattice main 115 (AXLER) [-1.835, -0.594, 1.092] -> off by [0.184, -0.040, 0.000] |d| 0.188
+    drawn tw axle (part pivot) [-3.291, -0.693, 0.000] vs lattice refs.tw 116 (TW) [-3.470, -0.771, 0.000] -> off by [0.180, 0.078, 0.000] |d| 0.196
+    wing at |z| 2.52: drawn LE x -2.529 TE x -0.908 (chord 1.622, y 0.878..1.091); lattice WF (between 41-42) x -2.466 y 0.981 = 4% chord; WR (45-46) x -1.651 y 0.977 = 54% chord
+    wing at |z| 4.67: drawn LE x -2.365 TE x -1.117 (chord 1.249, y 1.006..1.151); lattice WF (between 42-43) x -2.358 y 1.069 = 1% chord; WR (46-47) x -1.543 y 1.084 = 66% chord
+exit 0

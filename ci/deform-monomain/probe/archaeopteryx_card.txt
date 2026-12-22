@@ -1,0 +1,31 @@
+### archaeopteryx card  (builds/archaeopteryx_2026-11-10.json)
+  cageCfg(0): off [2.039,-0.127,0.000], zRoot 0.349, xMin -2.681, xMax -0.571, yMin 0.574   (design: {"dx0":3.357,"dy0":0.174,"xLE":0.8252500000000002,"chord":1.19,"sw":0.52,"tipX":0.52,"span":13,"cg0":[1.318,0.301,0]}; snap.off [2.0385638578746272,-0.12719234889603276])
+  the spar nodes (WF, WR; plane 0) by |z| station, design x - dx0 and y - dy0 (the snapshot-local frame cageCfg uses): 0.29 [WF x -2.35 y 0.87, WR x -1.76 y 0.86, WF x -2.35 y 0.87, WR x -1.76 y 0.86]; 2.36 [WF x -2.30 y 0.91, WR x -1.70 y 0.90, WF x -2.30 y 0.91, WR x -1.70 y 0.90]; 3.27 [WF x -2.27 y 0.93, WR x -1.68 y 0.92, WF x -2.27 y 0.93, WR x -1.68 y 0.92]; 4.43 [WF x -2.12 y 0.95, WR x -1.52 y 0.94, WF x -2.12 y 0.95, WR x -1.52 y 0.94]; 6.50 [WF x -1.83 y 0.98, WR x -1.24 y 0.98, WF x -1.83 y 0.98, WR x -1.24 y 0.98]
+  the wing at |z| = 1.63, 2.93, 4.23, 5.52 m (25/45/65/85 % of the half span): the widest-chord vertex ring within 0.6 m (+-0.03 m) of the static merge and the wing control surfaces (parts surf_ail/flap/brk at their pivots; legs, struts and links left out of the LE/TE):
+    |z| 1.63 (ring at 1.31): x -2.394 .. 1.735, y 0.555 .. 1.012  (1200 vertices)
+    |z| 2.93 (ring at 2.35): x -2.361 .. -1.245, y 0.757 .. 1.024  (1104 vertices)
+    |z| 4.23 (ring at 3.85): x -2.237 .. -1.249, y 0.837 .. 1.028  (912 vertices)
+    |z| 5.52 (ring at 5.46): x -1.975 .. -1.257, y 0.871 .. 1.009  (3428 vertices)
+  per mesh: vertices, bound by makeSkinBinding(cageCfg(0)); then at each station bound/total by chord fraction 0-.25 .25-.5 .5-.75 .75-1 (from the station LE/TE above)
+    c8b95a2 [static merge (data.groups)]: 21690 vertices, 17796 bound | |z|1.63: 636/636 0/0 0/0 0/0 | |z|2.93: 216/216 96/96 144/144 180/180 | |z|4.23: 216/216 108/108 156/156 156/156 | |z|5.52: 216/216 96/96 156/156 168/168
+    c7d8792 [static merge (data.groups)]: 3648 vertices, 3648 bound | |z|1.63: - | |z|2.93: 48/48 144/144 0/0 0/0 | |z|4.23: - | |z|5.52: -
+    cffc95a [static merge (data.groups)]: 1440 vertices, 0 bound | |z|1.63: 0/0 0/0 0/0 0/288 | |z|2.93: - | |z|4.23: - | |z|5.52: -
+    cb9c2cc [static merge (data.groups)]: 5880 vertices, 1872 bound | |z|1.63: - | |z|2.93: - | |z|4.23: - | |z|5.52: -
+    c9aa2ab [static merge (data.groups)]: 62028 vertices, 38856 bound | |z|1.63: - | |z|2.93: - | |z|4.23: - | |z|5.52: 0/0 0/0 632/632 734/734
+    surf_ailR/ccc7a1f [part surf_ailR surf=ailR]: 954 vertices, 954 bound | |z|1.63: - | |z|2.93: - | |z|4.23: 0/0 0/0 0/0 138/138 | |z|5.52: 0/0 0/0 0/0 138/138
+    surf_ailR/c9aa2ab [part surf_ailR surf=ailR]: 10548 vertices, 10548 bound | |z|1.63: - | |z|2.93: - | |z|4.23: - | |z|5.52: 0/0 0/0 0/0 1150/1150
+    surf_ailL/ccc7a1f [part surf_ailL surf=ailL]: 954 vertices, 954 bound | |z|1.63: - | |z|2.93: - | |z|4.23: 0/0 0/0 0/0 138/138 | |z|5.52: 0/0 0/0 0/0 138/138
+    surf_ailL/c9aa2ab [part surf_ailL surf=ailL]: 10548 vertices, 10548 bound | |z|1.63: - | |z|2.93: - | |z|4.23: - | |z|5.52: -
+    surf_flapR/c4f9e4f [part surf_flapR surf=flapR]: 954 vertices, 546 bound | |z|1.63: 78/78 60/60 0/0 0/0 | |z|2.93: 0/0 0/0 0/0 138/138 | |z|4.23: - | |z|5.52: -
+    surf_flapR/c9aa2ab [part surf_flapR surf=flapR]: 8184 vertices, 8184 bound | |z|1.63: - | |z|2.93: - | |z|4.23: - | |z|5.52: -
+    surf_flapL/c4f9e4f [part surf_flapL surf=flapL]: 954 vertices, 546 bound | |z|1.63: 78/78 60/60 0/0 0/0 | |z|2.93: 0/0 0/0 0/0 138/138 | |z|4.23: - | |z|5.52: -
+    surf_flapL/c9aa2ab [part surf_flapL surf=flapL]: 8184 vertices, 8184 bound | |z|1.63: - | |z|2.93: - | |z|4.23: - | |z|5.52: -
+    surf_elevR/cff8a5a [part surf_elevR surf=elevR]: 480 vertices, 0 bound | |z|1.63: 0/0 0/0 0/0 0/144 | |z|2.93: - | |z|4.23: - | |z|5.52: -
+    surf_elevL/cff8a5a [part surf_elevL surf=elevL]: 480 vertices, 0 bound | |z|1.63: 0/0 0/0 0/0 0/144 | |z|2.93: - | |z|4.23: - | |z|5.52: -
+  (the control surfaces, parts surf_*, take their own binding in app.js (~4885) with this same cfg - shown as the part rows above)
+  WING TOTAL (static merge + wing surfaces) bound share per chord quarter LE->TE: |z|1.63: 100% 100% - 0% | |z|2.93: 100% 100% 100% 100% | |z|4.23: 100% 100% 100% 100% | |z|5.52: 100% 100% 100% 100%
+  PLACEMENT (snapshot frame, at rest; lattice node = design p - (cg0 + off), cg0 [1.318, 0.301, -0.000], off [2.039, -0.127]):
+    drawn mainsR axle (part pivot) [-1.406, -0.238, 0.000] vs lattice main 130 (AXLEC) [-1.519, -0.172, 0.000] -> off by [0.113, -0.066, 0.000] |d| 0.131
+    wing at |z| 2.35: drawn LE x -2.361 TE x -1.245 (chord 1.116, y 0.757..1.024); lattice WF (between 30-32) x -2.298 y 0.910 = 6% chord; WR (31-36) x -1.703 y 0.900 = 59% chord
+    wing at |z| 5.46: drawn LE x -1.975 TE x -1.257 (chord 0.718, y 0.871..1.009); lattice WF (between 34-35) x -1.975 y 0.965 = 0% chord; WR (38-39) x -1.380 y 0.962 = 83% chord
+exit 0
