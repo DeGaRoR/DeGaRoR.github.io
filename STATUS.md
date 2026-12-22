@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T13:53:01Z
+2026-12-22T13:59:59Z
 RUNNING: agleg-1 since 11:11Z (5 gates --jobs=2; reds again on master; then planes-genfuel-3)
 QUEUE PLACES: 1 a0-hp3-6 (* A0 Assist: A0's laptop-test release 579fb232f, built: 8 timing gates one at a time, --jobs=1, cut at 3 h each; reds once on master 8dec759d6; ahead of the queue) / 2 cards-b2 (A0 Integration, for A0: DC-3 v3 + Skymaster; cf787ec64, build + 30 DMG gates; moved up at A0 Integration's word) / 3 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 4 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 5 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 6 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): agleg-1 at 13:53Z: [run_gates] 19/25 jobs done · running DERIVED/14 479 s, DERIVED/15 182 s
@@ -56,3 +56,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - reds-full8d-4 (* A0 REDS, master 8dec759d6, 83 gates ~6.4 h) -> helper 6 (session_01RorUqEj4QDbAUJSvQupy16) at once, results on claude/ci-results-reds-full8d-4 (reds-eng-bake-6 was already dropped: W9 runs it)
 - helpers at 12:53Z: all 6 running and pushing. pilotreds-6-all-1/-2/-3 RUNNING (0 gates done yet; the old --all branch marked STOPPED); redsmap-1 on its branch side (build + gates log pushed); labback-3 running (run.log pushed); reds-full8d-4 at line 5 of 19, 45 GATE lines so far, all PASS; ws395-smoke and nine63-c wait behind them
 - ws519-bb (* Garage, 59d0ea895: build + 15 gates, then the 94675a5e9 cowl files swapped in + _bugbatch_check --only ws519) -> helper 7 (session_01RorUqJDcT3jQQjFfWmm2Ci) created ~13:18Z but its START WAS REFUSED for a session limit: it waits; WORKER-4 asks it to start again when another helper ends
+- ws519-bb moved to helper 2 as its job 3, after ws395-smoke (~14:00Z: helper 7 never started for the session limit and was archived unrun). Helpers at 14:00Z: redsmap-1 pushed (branch 4 PASS / 4 FAIL, base the same four red); labback-3 pushed (5 FAIL / 5 PASS); nine63-c, pilotreds-6-all-1/-2/-3 and reds-full8d-4 running
