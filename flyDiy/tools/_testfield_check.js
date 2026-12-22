@@ -37,7 +37,10 @@ const T = __dirname, ROOT = path.join(T, '..');
 const FILES = { cub: 'builds/cub_2026-09-20_corrected.json', jodel: 'builds/jodel_2026-09-20_corrected.json',
                 c172: 'builds/cessna172r_2026-11-08.json' };
 const FLIGHTS = { cub: { build: 'cub', flat: true }, jodel: { build: 'jodel', flat: true }, c172: { build: 'c172', flat: true },
-                  cubA: { build: 'cub', flat: false }, c172f: { validated: 'floats', flat: true, sea: true } };
+                  cubA: { build: 'cub', flat: false }, cubS: { build: 'cub', flat: true, analyticStrip: true },
+                  c172f: { validated: 'floats', flat: true, sea: true } };
+// (cubS, 22 Dec 2026: the test field with HOME put back to the analytic record's strip - place, length, touchdown zone - so the A/B
+//  against cubA compares the SAME strip, flat ground vs the analytic world, as the check did before the test strip became 2325 m)
 
 // ONE FLIGHT: the pilot's own circuit off HOME, as GATE ACCEPT's flight starts one (settled 10 s, makePilot)
 function fly(name) {
@@ -48,6 +51,8 @@ function fly(name) {
   const def = C.buildGen(C.genMigrateSpec((K.validated ? LB.loadValidated(K.validated) : LB.loadBuild(FILES[K.build])).spec));
   const W = K.flat ? C.makeWorld(0, { flat: true }) : C.makeWorld();
   if (K.sea) return flySea(name, K, C, def, W, wall0);
+  if (K.analyticStrip) { const hA = C.makeWorld().aerodromes.find(a => a.id === 'HOME'), h = W.aerodromes[0];
+    h.x = hA.x; h.len = hA.len; h.tdz = hA.tdz.slice(); }
   const sim = C.makeSim(def, W); sim.reset(0);
   for (let i = 0; i < 600; i++) sim.step(1 / 60);
   const ap = C.makePilot(sim, def, W);
@@ -221,11 +226,18 @@ async function main() {
   const a = R.cubA, f = R.cub;
   if (a && !a.error && f && !f.error) {
     console.log('  cub on the analytic world: ' + a.phase + ' ' + a.outcome + ' at ' + a.at + ', ' + a.t + ' s');
-    // (re-pinned 22 Dec 2026, A0: since the test strip is 2325 m (13/31, the user 22 Dec) and HOME on the analytic world keeps its own length,
-    //  the two circuits no longer fly the same strip: the phases must still match one for one, in order; the time may differ by what the
-    //  strip explains, bounded at 3 % of the analytic circuit (was 3 s on the identical strip; first reading 363 vs 356 s, 1.9 %).)
-    check(Math.abs(a.t - f.t) <= 0.03 * a.t && a.phases.map(p => p[1]).join() === f.phases.map(p => p[1]).join(),
-          'the Cub flies the same circuit on the analytic world (' + a.t + ' s vs ' + f.t + ' s, the same phases, within 3 %)');
+    // (re-pinned 22 Dec 2026, A0: the test strip is 2325 m now (13/31, the user 22 Dec) while HOME on the analytic world keeps its own
+    //  length, so cub (the 2325 m strip) and cubA no longer fly the same strip. The A/B keeps its old bounds - within 3 s, the same phases
+    //  one for one - between cubA and cubS, the test field with HOME put back to the analytic strip: flat ground vs the analytic world on
+    //  the SAME strip, the question this check always asked. The 2325 m circuit is checked above (flies and arrives).)
+    const s2 = R.cubS;
+    if (s2 && !s2.error) {
+      console.log('  cub on the test field, analytic strip: ' + s2.phase + ' ' + s2.outcome + ' at ' + s2.at + ', ' + s2.t + ' s');
+      check(Math.abs(a.t - s2.t) <= 3 && a.phases.map(p => p[1]).join() === s2.phases.map(p => p[1]).join(),
+            'the Cub flies the same circuit on the analytic world as on the flat field, same strip (' + a.t + ' s vs ' + s2.t + ' s, the same phases)');
+    } else check(false, 'the Cub same-strip A/B: ' + ((s2 && s2.error) || 'no flight'));
+    check(a.phases.map(p => p[1]).join() === f.phases.map(p => p[1]).join(),
+          'the 2325 m circuit has the same phases as the analytic one (' + f.t + ' s vs ' + a.t + ' s)');
   } else check(false, 'the Cub A/B: ' + ((a && a.error) || (f && f.error) || 'no flight'));
   try { fs.mkdirSync(path.join(ROOT, 'reports', 'evidence', 'TESTFIELD'), { recursive: true });
         fs.writeFileSync(path.join(ROOT, 'reports', 'evidence', 'TESTFIELD', 'flights.json'), JSON.stringify(R, null, 1)); } catch (e) {}
