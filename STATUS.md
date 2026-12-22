@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T04:31:53Z (UTC)
+- updated: 2026-12-22T04:33:03Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-hp-4 (landing; ref a295de805, 26 lines), at L13
-- last progress: 2026-12-22T04:31:53Z pl-aero3-ski withdrawn
+- running: a0-hp-4 (landing; ref a295de805, 26 lines)
+- last progress: 2026-12-22T04:33:03Z L13 exit 1
 
 ## Queue (in order)
 1. a0-labwater-1 (A0 Integration, Lab water lane WS-476): dfe6f8ec1 [build]; 18 + 2 gates (all node); out claude/ci-results-a0-labwater-1. starts when a0-hp-4 ends
