@@ -289,3 +289,31 @@ GARAGETAPS the desktop (1600x900)
   ok   GARAGETAPS desktop: no page error while tapping
 GATE GARAGETAPS: FAIL
 (exit code 1)
+=== WETFX-PAGE ===
+ok   the Cub carries the wet body's pool (shared, with its contact state)
+  ok   on the stand: the pool hidden, 0 particles alive
+  ok   on the stand: the interaction field off
+  ok   linked before any contact: the spray pool yes (1), the field step yes (1), the field derive yes (1)
+  (programs linked on the stand: 582)
+  ok   the ditch: up to 17 wet groups read by the page in 121 frames (2.02 s of sim)
+  ok   the splash and the plough: up to 1445 particles alive
+  ok   the pool shown 87 frames, the field on 87, 332 stamps
+  ok   the first contact drew with the warmed programs: the spray pool same (1 -> 1), the field step same (1 -> 1), the field derive same (1 -> 1)
+  (programs 582 -> 587 meanwhile, the world's: srgb,atmo.inject | srgb,atmo.inject|hlod:out | srgb,atmo.inject|hlod:out | srgb,atmo.inject | srgb,atmo.inject)
+  ok   no page error ()
+  (after 7.0 s: 60 alive, the CG 0.45 m under the surface, flood 0.09979148697564383)
+  ok   the spray dies down as the aeroplane slows (60 alive against the peak 1445)
+  ok   no page error after 300 frames more
+
+GATE WETFX-PAGE: PASS
+
+──────── summary ────────
+CTXRESTORE PASS    41.8 s
+TREEHIT   PASS   390.9 s
+DMGWALL   FAIL   533.4 s
+COMPSTEPS PASS   486.6 s
+GARAGETAPS FAIL   249.6 s
+WETFX-PAGE PASS   432.1 s
+total           2134.4 s
+
+BATTERY: FAIL — never deliver red.

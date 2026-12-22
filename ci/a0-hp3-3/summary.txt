@@ -25,6 +25,7 @@ LINE 10 exit 0, 435 s | 4 GATE lines, 0 FAIL
 LINE 11/26 start 11:19:34, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,GARAGEVIEW,CARDS,SHEETWORKER,GARAGEBUGS,DMGSETTLE,APHONEST,ROOMMERGE
 LINE 11 exit 1, 795 s | 8 GATE lines, 1 FAIL
 LINE 12/26 start 11:32:52, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WETFX-PAGE,TREEHIT,GARAGETAPS,CTXRESTORE,COMPSTEPS,DMGWALL
+LINE 12 exit 1, 2135 s | 6 GATE lines, 2 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -319,12 +320,15 @@ LINE 12/26 start 11:32:52, from flyDiy/: node tools/run_gates_long.js --no-build
         FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
   APHONEST         PASS       line 11: GATE APHONEST: PASS
   ROOMMERGE        PASS       line 11: GATE ROOMMERGE: PASS
-  WETFX-PAGE       RUNNING    (line 12)
-  TREEHIT          RUNNING    (line 12)
-  GARAGETAPS       RUNNING    (line 12)
-  CTXRESTORE       RUNNING    (line 12)
-  COMPSTEPS        RUNNING    (line 12)
-  DMGWALL          RUNNING    (line 12)
+  WETFX-PAGE       PASS       line 12: GATE WETFX-PAGE: PASS
+  TREEHIT          PASS       line 12: GATE TREEHIT: PASS
+  GARAGETAPS       FAIL       line 12: GATE GARAGETAPS: FAIL
+        FAIL GARAGETAPS phone: the three tabs are there to tap  ({"edTabFinish":"ok","edTabWear":"hidden","edTabShape":"ok","slider topRound":"ok","undo":"ok","redo":"ok","select canopy":"ok","check canClear":"ok","bar inside":"ok","bar aids":"ok","bar sound":"ok","sound card opens":"ok","sound card shuts":"ok","rail camera":"ok","rail display":"ok","display: side view pill":"ok","rail night":"ok","rail controls":"ok","rail graphics":"ok","graphics screen shuts":"ok","rail audio":"ok","rail legend":"ok"})
+  CTXRESTORE       PASS       line 12: GATE CTXRESTORE: PASS
+  COMPSTEPS        PASS       line 12: GATE COMPSTEPS: PASS
+  DMGWALL          FAIL       line 12: GATE DMGWALL: FAIL
+        FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
+        FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
   FREIGHT          NOT RUN YET (line 13)
   SOAR             NOT RUN YET (line 13)
   SNOWFLY          NOT RUN YET (line 13)
@@ -347,4 +351,4 @@ LINE 12/26 start 11:32:52, from flyDiy/: node tools/run_gates_long.js --no-build
   OPENORDER        NOT RUN YET (line 24)
   DMGDETERMINISM   NOT RUN YET (line 25)
 
-SO FAR: PASS 92 / FAIL 4 / NO VERDICT 0
+SO FAR: PASS 96 / FAIL 6 / NO VERDICT 0
