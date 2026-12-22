@@ -1,5 +1,5 @@
-RUNNING a0-cut3-3: L06 of L25 started 2026-12-22T20:30:29Z
-counts: PASS 40 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 72 of 123
+RUNNING a0-cut3-3: L07 of L25 started 2026-12-22T20:31:36Z
+counts: PASS 54 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 58 of 123
 
 == one row per gate (verdict from its own GATE line):
   NIGHTVISIBILITY  | PASS   [L04.log]
@@ -44,20 +44,20 @@ counts: PASS 40 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   PLANEFICHE       | PASS   [L06.log]
   SPAWNSEAT        | PASS   [L06.log]
   WINDRASTER       | PASS   [L06.log]
-  AA               | (not run yet, line 7)
-  CLOUDGHOST       | (not run yet, line 7)
-  CABIN            | (not run yet, line 7)
-  QUADWIN          | (not run yet, line 7)
-  STRUTOPT         | (not run yet, line 7)
-  BC7              | (not run yet, line 7)
-  MISSIONPROPS     | (not run yet, line 7)
-  RPM              | (not run yet, line 7)
-  LAWN             | (not run yet, line 7)
-  INTERIORCUT      | (not run yet, line 7)
-  FLOATS           | (not run yet, line 7)
-  SIMWORKER-START  | (not run yet, line 7)
-  STRIPSURF        | (not run yet, line 7)
-  HOUSE            | (not run yet, line 7)
+  AA               | PASS   [L07.log]
+  CLOUDGHOST       | PASS   [L07.log]
+  CABIN            | PASS   [L07.log]
+  QUADWIN          | PASS   [L07.log]
+  STRUTOPT         | PASS   [L07.log]
+  BC7              | PASS   [L07.log]
+  MISSIONPROPS     | PASS   [L07.log]
+  RPM              | PASS   [L07.log]
+  LAWN             | PASS   [L07.log]
+  INTERIORCUT      | PASS   [L07.log]
+  FLOATS           | PASS   [L07.log]
+  SIMWORKER-START  | PASS   [L07.log]
+  STRIPSURF        | PASS   [L07.log]
+  HOUSE            | PASS   [L07.log]
   HULLOVER         | (not run yet, line 8)
   WEIGHT           | (not run yet, line 8)
   CITYHOST         | (not run yet, line 8)
