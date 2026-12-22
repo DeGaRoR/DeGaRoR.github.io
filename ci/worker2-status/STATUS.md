@@ -669,7 +669,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-hp3-4: all 26 lines done at 16:4x, PASS 110 / FAIL 16 / NO VERDICT 0; the 16 red gates now run once on base 8dec759d6 (B06..B16; B09 and B11 pushed by 16:57; B15 holds DMGGEAR, the long one)
 - 16:58 check: HELPER-C still in dc3v3-b (nothing pushed since 12:07); HELPER-G reds-full8d-2 line 14/16 (PASS 70 / FAIL 6)
 - HELPER-C dc3v3-b: its one line is slow on a cloud CPU: 14 of 32 run_gates jobs done at 16:52 (DMGTYRE running). b1.sh caps the line at 4 h; any gate left without a GATE line then reruns alone (--jobs=1). dc3v3-n (the master side) follows, so both may take many more hours
-- 17:50 check: a0-hp3-4 base runs B09, B11, B13, B14 pushed; B15 (TAILWHEEL, DMGGEAR, DESTTO, APSMOOTH) running since 17:13, then B16, B06, B08 (plan order: 06 08 09 11 13 14 15 16; done so far per driver.out). HELPER-G reds-full8d-2 line 15/16 (PASS 70 / FAIL 6). HELPER-C still in dc3v3-b
+- 17:50 check: a0-hp3-4 base runs B09, B11, B13, B14 pushed; B06, B08 also done; B15 (TAILWHEEL, DMGGEAR, DESTTO, APSMOOTH) running since 17:13, then B16 (ARCHETYPES) last. HELPER-G reds-full8d-2 line 15/16 (PASS 70 / FAIL 6). HELPER-C still in dc3v3-b
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
