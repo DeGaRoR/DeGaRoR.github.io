@@ -724,12 +724,13 @@ const PAVEMENT = (() => {
     }
     for (let i = 0; i < nU; i++) for (let side = 0; side < 2; side++) bent[i * 2 + side] = bend[i * 2 + side] || (i > 0 && bend[i * 2 - 2 + side]) || (i < nU - 1 && bend[i * 2 + 2 + side]) ? 1 : 0;
     const FREE = new Int8Array(nU * nV), free = k => { if (!FREE[k]) FREE[k] = out[k % nV] && !(o.liftAt && o.liftAt(pos[k * 3], pos[k * 3 + 2]) < 1) ? 1 : -1; return FREE[k] > 0 ? 1 : 0; };   // (asked only where something would rise)
+    const got = new Float32Array(nU * nV);   // (the vertex pass's own lift: the two passes together stay within SIDE.cap - sidecap-1 found 1.0 m, 0.5 each)
     for (let i = 0, k = 0; i < nU; i++) for (let j = 0; j < nV; j++, k++) {
       if (!out[j] || !bent[i * 2 + (j > e0 ? 1 : 0)]) continue;
       // (WS-369, A0 22 Dec: capped as the pass between the vertices is - SIDE.cap. Uncapped, the coast roads' outer rows over the sea
       // (the true ground the seabed, -5 m) climbed 5-9 m to the drawn shore: mk_r_graveyard 8.9 m, r5 6.6 m - 1,723 vertices over 0.5 m of 3.1 M)
       const y = Math.min(at(pos[k * 3], pos[k * 3 + 2]) + SIDE.over, pos[k * 3 + 1] + SIDE.cap);
-      if (y > pos[k * 3 + 1] && free(k)) pos[k * 3 + 1] = y;
+      if (y > pos[k * 3 + 1] && free(k)) { got[k] = y - pos[k * 3 + 1]; pos[k * 3 + 1] = y; }
     }
     // between the vertices: each border triangle at its edges' quarters and its inside
     const up = new Float32Array(nU * nV), tri = (a, b, c) => {
@@ -750,7 +751,7 @@ const PAVEMENT = (() => {
       { const sd = j >= e1 ? 1 : 0; if (!bent[i * 2 + sd] && !bent[i * 2 + 2 + sd]) continue; }
       const a = i * nV + j, b = a + nV; tri(a, b, a + 1); tri(a + 1, b, b + 1);
     }
-    for (let k = 0; k < up.length; k++) if (up[k] > 0) pos[k * 3 + 1] += up[k];
+    for (let k = 0; k < up.length; k++) if (up[k] > 0) pos[k * 3 + 1] += Math.min(up[k], SIDE.cap - got[k]);
   }
   const SIDE_AT = [[0.5, 0.5, 0], [0, 0.5, 0.5], [0.5, 0, 0.5], [0.75, 0.25, 0], [0.25, 0.75, 0], [0, 0.75, 0.25], [0, 0.25, 0.75], [0.75, 0, 0.25], [0.25, 0, 0.75], [0.34, 0.33, 0.33]];
 
