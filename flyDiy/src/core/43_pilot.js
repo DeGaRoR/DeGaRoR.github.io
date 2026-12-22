@@ -5968,7 +5968,11 @@ function makePilot(sim, def, world, opts) {
         // NINE-STRIPS (20 Dec): ...NOR THE TURN. With the wind behind it on the base the STOL Cessna rolls into the final 4 m/s fast: the elevator that slows it and
         // holds it round was read as the flap's, the flap was taken back from 0.56 to 0.25 stage by stage in 3 s, and it flew the rest at 27 m/s in the air for 23 and
         // landed 14 m off Old Community's side. In calm the same turn puts full flap out and the elevator FALLS to 0.05. A narrow strip's flap is judged wings level and slowed
-        const turnF = narrowTo() && (Math.abs(ph) > 0.12 || V > ap.VAppr + 1.5);
+        // (NINE-STRIPS-FLARE 3, 22 Dec, GATE PILOT's ultralight at HOME: ...AND ON ANY STRIP IN THE TURN. Nine-strips lets the landing flap out over the turn's
+        // last 80 deg on every strip; held to narrow strips, the turn's elevator past 0.30 took the ultralight's flap back 0.51 -> 0.26 in the turn onto final at
+        // HOME and it flared on 0.26 of its 1.00 (master: half flap through the turn, full once level, the elevator at most 0.16). The bank term is every strip's;
+        // the speed term stays the narrow strip's)
+        const turnF = Math.abs(ph) > 0.12 || (narrowTo() && V > ap.VAppr + 1.5);
         if (P3_ || narrowTo()) deFlap0 = turnF ? null : c.flap >= flapTgt - 0.01 ? null : deFlap0 == null ? deF : deFlap0;
         if (!turnF && FS && c.flap < fLDG - 0.01 && c.flap > fTO && deF > 0.18 && (!(P3_ || narrowTo()) || (deFlap0 != null && deF > deFlap0 + 0.05))) { fLandCap = c.flap; flapTgt = c.flap; say('flap-limited', 'the elevator holds flap ' + c.flap.toFixed(2) + ' at its trim budget — no more'); }
         if (!turnF && FS && c.flap > fTO + 0.01 && deHeld() > 0.30) {
