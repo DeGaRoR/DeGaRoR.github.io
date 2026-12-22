@@ -1,6 +1,6 @@
-2026-12-22T05:04:43Z
-RUNNING: a0-hp-5 since 01:09Z (line 12 of 13 since 04:06Z, 5 of its 10 aeroplanes PASS, list:61 running; up since the 2nd container restart at ~04:04Z, no crash since; DERIVED so far 36 of 37 PASS, list:106 Spitfire (WIP) FAIL; results pushed through line 11, line 12's log so far in out/)
-QUEUE PLACES: 1 a0-hp-5 (running; then line 13, then its reds on base 28eb53644) / 2 a0-boathull-d (DERIVED on 9d9311c70 and master, ~2 h a side) / 3 pl-master-tf / 4 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 5 labback-2 / 6 nine63-master. No helpers in parallel: one heavy job at a time (my owner's rule; a0-hp's README: one lane, nothing beside it). DROPPED/CANCELLED (never started here): a0-sound-3; ws484-rekey-1 (to WORKER-1); dragsame-b. MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10 (texts on claude/ci-results-w5-moved-to-w10).
+2026-12-22T05:06:54Z
+RUNNING: a0-hp-5 since 01:09Z (line 12 of 13 since 04:06Z; no crash since the 2nd container restart at ~04:04Z; DERIVED so far 36 of 37 PASS, list:106 Spitfire (WIP) FAIL; results pushed through line 11)
+QUEUE PLACES: 1 a0-hp-5 (running; then line 13, then its reds on base 28eb53644) / 2 a0-boathull-d (DERIVED on 9d9311c70 and master 28eb53644, ~2 h a side) / 3 pl-master-tf (28eb53644 as sent) / 4 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 5 skis-m2 (master pinned at receipt to b9fafbf67, build, 17 gates) / 6 labback-2 / 7 nine63-master (28eb53644 as sent). NOTE: origin/master moved 28eb53644 -> b9fafbf67 (WS-395); jobs sent with a SHA run that SHA. No helpers in parallel: one heavy job at a time. DROPPED/CANCELLED (never started here): a0-sound-3; ws484-rekey-1 (to WORKER-1); dragsame-b. MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
