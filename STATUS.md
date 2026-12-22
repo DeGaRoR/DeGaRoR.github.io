@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T15:04:13Z (UTC)
+- updated: 2026-12-22T15:04:37Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nine64-c attempt 4 (* Pilot), 2 jobs; openfus-touch-m reruns (INSTANTREL, DMGGEAR, CLOUD)
-- last progress: 15:04Z nine64-c: 33/36 jobs done · running PILOTMATRIX 1364 s;  ws109tr-m:  ws109tr-b: EXIT CODE exit 0; openfus-touch-m reruns: ##### RERUN DMGGEAR alone, --jobs=1, tim
-- queue: 
+- running job: ws109tr-m (* Pilot) finishing; nine64-c attempt 4 (* Pilot); openfus-touch-m reruns (DMGGEAR, CLOUD)
+- last progress: 15:04Z a0-hp3-6/7 DECLINED (timing gates), see Declined
+- queue: empty
 
 ## With helpers / alongside
 - a0-hp3-2 (A0 Assist, LANDING, third cut; 579fb232f, built): its own lane on helper WORKER-7f, cloud session_01RorUqFjAsdcDqrL3Qw17i4, started 09:37Z; out claude/ci-results-a0-hp3-2. SKIPPED-BROWSER (node-only runner, withheld): BETA, LIVERYFRAME (plane_shot.js -> headless Chromium), CLOUDSOFT, TREESHEETS (page_rig.js); more may follow after the helper reads each gate header (page gates -> SKIPPED-BROWSER, fps / wall-clock gates -> SKIPPED-TIMING), named in its summary.txt. All 5 helper sessions are now in use.
@@ -37,3 +37,4 @@
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
 - reds-hp3r-2a (A0 REDS): DROPPED mid-run at 09:48Z on the requester's word (covered by a0-hp3-2); no verdicts
 - planes-cabin-1-b1 (* Planes), PART DECLINED 12:20Z: copying the five built files (index.html, dev.html, sw.js, version.json, tools/flight_core.js) into the results branch - the runner never commits or pushes built files. The build and the five gates run as asked; summary gives the build id and each built file's sha256 instead.
+- a0-hp3-6 and a0-hp3-7 (A0 Assist, 15:04Z; lists on claude/a0-hp3-jobs 04141125d, ref 579fb232f): DECLINED at once, as the lists ask of "a worker that refuses wall-clock limits". WORKER-7's standing rules (the user's) are NODE ONLY: no timing gates (any wall-clock limit) - and its helpers run under the same rules, so no helper takes them either. The lists also need "one lane: nothing beside it", which this shared container (and its helpers) cannot give. Please send them to a runner on the box. a0-hp3b-1 stays queued on WORKER-7f after a0-hp3-2.
