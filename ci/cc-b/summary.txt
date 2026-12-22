@@ -71,3 +71,6 @@ FAIL no tool flies a validated build raw: _cardfuture_check.js, _cardfuzz_check.
 
 ==== totals ====
 FAIL: 6, PASS: 28, SKIPPED-BROWSER: 2  (of 36 rows)
+
+RE-RUN on b8801631d: CARDCORPUS PASS, CARDFUZZ PASS
+FAIL rows: (none)
