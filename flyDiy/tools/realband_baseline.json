@@ -201,6 +201,14 @@
    "moved": [
     "chinookm"
    ]
+  },
+  {
+   "date": "2026-12-22",
+   "reason": "DC3-V3 (the user 22 Dec: \"update the DC3 with the last one I uploaded\"): row 12's card replaced by the user's DC3 v3 (wing and engines 0.24 m forward, 23 seats, 4,028 L in the wings, the tail arm 0.46 m shorter); dc3r ONLY re-taken from real_check dc3r --quick (cloud W10, twice, identical) - archaeo and c172v2 also move on this tree but not by this change: left red for their owners",
+   "core": "ea7daad8996024c8",
+   "moved": [
+    "dc3r"
+   ]
   }
  ],
  "planes": {
@@ -729,58 +737,58 @@
   "dc3r": {
    "stamp": {
     "file": "builds/candidates/dc3_2026-10.json",
-    "blob": "4d2aa98203f3a264574246e7323672e2a0e3fa29",
-    "core": "3fce445188586285"
+    "blob": "9cf5c507127a468222cfabb43c5371f632de13b7",
+    "core": "ea7daad8996024c8"
    },
    "facts": {
-    "empty": 7418.53,
-    "fuelKg": 2239.2
+    "empty": 7799.46,
+    "fuelKg": 2900.16
    },
    "dims": {
     "S": 97.1352,
     "Sh": 18.662,
-    "Sv": 9.11519,
+    "Sv": 8.99984,
     "cRoot": 4.63,
     "cTip": 1.4,
     "hSpan": 8.01753,
-    "height": 5.47601,
-    "length": 19.96,
+    "height": 5.48791,
+    "length": 19.5,
     "span": 29,
     "track": 5.64
    },
    "cases": {
     "min": {
-     "mass": 8048.33,
-     "Vs": 104.888,
-     "V75": 315.187,
-     "Vmax": 350.167,
-     "roc": 11.9019,
-     "LD": 14.4836,
-     "TOgrass": 173,
-     "cgMAC": 52.5202,
-     "sm": 15.0439
+     "mass": 8594.5,
+     "Vs": 108.488,
+     "V75": 317.739,
+     "Vmax": 353.28,
+     "roc": 11.0456,
+     "LD": 14.6824,
+     "TOgrass": 208,
+     "cgMAC": 55.629,
+     "sm": 12.4919
     },
     "typ": {
-     "mass": 8618.13,
-     "Vs": 108.537,
-     "V75": 314.438,
-     "Vmax": 349.676,
-     "roc": 10.9453,
-     "LD": 14.4836,
-     "TOgrass": 187,
-     "cgMAC": 51.856,
-     "sm": 14.7649
+     "mass": 9329.54,
+     "Vs": 113.032,
+     "V75": 316.648,
+     "Vmax": 352.564,
+     "roc": 9.96016,
+     "LD": 14.6824,
+     "TOgrass": 229,
+     "cgMAC": 54.6256,
+     "sm": 13.5933
     },
     "mtow": {
      "mass": 11431,
-     "Vs": 125.001,
-     "V75": 309.477,
-     "Vmax": 346.435,
-     "roc": 7.49491,
-     "LD": 14.4836,
-     "TOgrass": 359,
-     "cgMAC": 51.519,
-     "sm": 14.5441
+     "Vs": 125.116,
+     "V75": 312.755,
+     "Vmax": 349.993,
+     "roc": 7.54929,
+     "LD": 14.6824,
+     "TOgrass": 345,
+     "cgMAC": 58.8867,
+     "sm": 7.39453
     }
    }
   },
