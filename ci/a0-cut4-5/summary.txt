@@ -19,6 +19,6 @@ L05 _mist_default_check.js + _mist_scope_check.js: no GATE line -> NO VERDICT; e
       exit 1
       Mist scopes: selected veil/cloud/card/off paths, unchanged atlas layout, uniforms and no duplicate density library passed.
       exit 0
-L06 CABINFAR NO VERDICT (running)
+L06 CABINFAR PASS
 
-TOTALS so far: 1 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED
+TOTALS so far: 2 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED
