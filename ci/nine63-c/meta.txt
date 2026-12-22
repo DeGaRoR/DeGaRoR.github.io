@@ -19,4 +19,6 @@ commands:
   git worktree add --detach /workspace/j2 b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45
   node flyDiy/tools/build.js   (from the checkout root; not committed)
   cd flyDiy && node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=TOUR,ALTIPORT,UNIFY,RADIALDIV,GLIDE,PILOTMATRIX,WS087,WS109,SKIS,SKISFLY,JOIN,JOINPARITY,DESIGNCHECK,SPECFIX,ARCHETYPES,MISSIONS,DMGTYRE,TESTFIELD
-status: RUNNING
+run_gates exit code: 1
+end_utc=2026-12-22T16:43:57Z
+status: DONE
