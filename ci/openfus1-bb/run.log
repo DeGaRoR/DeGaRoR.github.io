@@ -1,0 +1,46 @@
+WS-008 the open pit's dash
+  ok   WS-008: tigermoth_2026-10 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: tigermoth_2026-10: the panel stands at the rear (the pilot's) pit's fore coaming, behind it - dash z 1.15..1.33, fore arcs at 1.31 / 2.45
+  ok   WS-008: stearman_2026-10 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: stearman_2026-10: the panel stands at the rear (the pilot's) pit's fore coaming, behind it - dash z 0.97..1.18, fore arcs at 1.16 / 2.45
+  ok   WS-008: camel_2026-10 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: camel_2026-10: the panel stands at the pit's fore coaming, behind it - dash z 2.29..2.47, fore arcs at 2.45
+  ok   WS-008: roadster_2026-11 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: roadster_2026-11: the panel stands at the pit's fore coaming, behind it - dash z 2.31..2.47, fore arcs at 2.45
+WS-009 the open pit's front section answers the reference section
+  ok   WS-009: tigermoth_2026-10: every set frame row keeps its deviation as the reference section moves (12 set)
+  ok   WS-009: tigermoth_2026-10: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+  ok   WS-009: stearman_2026-10: every set frame row keeps its deviation as the reference section moves (4 set)
+  ok   WS-009: stearman_2026-10: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+  ok   WS-009: camel_2026-10: every set frame row keeps its deviation as the reference section moves (9 set)
+  ok   WS-009: camel_2026-10: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+  ok   WS-009: roadster_2026-11: every set frame row keeps its deviation as the reference section moves (12 set)
+  ok   WS-009: roadster_2026-11: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+  ok   WS-009: minimax_2026-12-04: every set frame row keeps its deviation as the reference section moves (0 set)
+  ok   WS-009: minimax_2026-12-04: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+WS-058 a cabin tank saved as a strut pod
+  ok   WS-058: the probe read both tanks
+  ok   WS-058: off the strut the tank is billed as the box it draws (litres = a box tank of its drawn size) - saved 0.74 x 0.28 x 0.58 ogive: form box, 55 L drawn 0.280 x 0.280 x 0.740 m; a 0.74 x 0.28 x 0.28 box: 55 L drawn 0.280 x 0.280 x 0.740
+  ok   WS-058: the height row raised, the tank draws taller and its litres follow - height -> 0.40: drawn 0.280 -> 0.400 m, 55 -> 78 L
+WS-047 the half-width readout
+  ok   WS-047: the shared readout exists (CAGE2.cageLenReadout)
+  ok   WS-047: a half-width row reads the whole width - half width 0.35 at 0.745 -> "≈ 0.52 m wide"
+  ok   WS-047: a frame's half-width row too - "≈ 0.60 m wide"
+  ok   WS-047: any other length row reads as before - "≈ 0.26 m", "≈ 1.20 m"
+  ok   WS-047: every half-width slider is caught by the rule - 27 half rows
+  ok   WS-047: the editor's row readout is the shared one
+  ok   WS-047: the Mini-Max reads the cabin it draws - reads ≈ 0.52 m wide, the sheet is 0.53 m across its widest waist (it read "≈ 0.26 m" before)
+GATE BUGBATCH: PASS
+=== MASTER GENERATOR (the rows must be red here) ===
+WS-009 the open pit's front section answers the reference section
+  FAIL WS-009: tigermoth_2026-10: every set frame row keeps its deviation as the reference section moves (12 set) - halfW: frCabWaistW -0.080; halfW: frCabBotW -0.080; halfW: frPaxWaistW -0.080; halfW: frPaxBotW -0.080; halfW: frBoomWaistW -0.080; halfW: frBoomBotW -0.080 (+7)
+  FAIL WS-009: tigermoth_2026-10: the front section and the cockpit move with the cockpit ring (width, roof, keel) - halfW: pilCabB +0.000 vs ring +0.080; halfW: pilCabA +0.000 vs ring +0.080; roofY: pilCabB +0.000 vs ring +0.081; roofY: pilCabA +0.000 vs ring +0.081; keelY: aeroWsA -0.007 vs ring -0.080; keelY: aeroWsB -0.006 vs ring -0.080 (+2)
+  FAIL WS-009: stearman_2026-10: every set frame row keeps its deviation as the reference section moves (4 set) - halfW: frBoomWaistW -0.080; halfW: frBoomBotW -0.080; roofHalfW: frBoomTopW -0.060; keelY: frWinBotY +0.072; waistY: frWinBotY -0.005
+  FAIL WS-009: stearman_2026-10: the front section and the cockpit move with the cockpit ring (width, roof, keel) - keelY: aeroWsA -0.002 vs ring -0.080; keelY: aeroWsB -0.001 vs ring -0.080
+  FAIL WS-009: camel_2026-10: every set frame row keeps its deviation as the reference section moves (9 set) - halfW: frCabWaistW -0.080; halfW: frCabBotW -0.080; halfW: frBoomWaistW -0.080; halfW: frBoomBotW -0.080; roofHalfW: frCabTopW -0.060; roofHalfW: frBoomTopW -0.060 (+4)
+  FAIL WS-009: camel_2026-10: the front section and the cockpit move with the cockpit ring (width, roof, keel) - halfW: pilCabB +0.000 vs ring +0.080; halfW: pilCabA +0.000 vs ring +0.080; roofY: pilCabB +0.000 vs ring +0.081; roofY: pilCabA +0.000 vs ring +0.081; keelY: aeroWsA -0.006 vs ring -0.080; keelY: aeroWsB -0.006 vs ring -0.080 (+2)
+  FAIL WS-009: roadster_2026-11: every set frame row keeps its deviation as the reference section moves (12 set) - halfW: frCabWaistW -0.080; halfW: frCabBotW -0.080; halfW: frPaxWaistW -0.080; halfW: frPaxBotW -0.080; halfW: frBoomWaistW -0.080; halfW: frBoomBotW -0.080 (+7)
+  FAIL WS-009: roadster_2026-11: the front section and the cockpit move with the cockpit ring (width, roof, keel) - halfW: pilCabB +0.000 vs ring +0.080; halfW: pilCabA -0.080 vs ring +0.080; roofY: pilCabB +0.000 vs ring +0.081; roofY: pilCabA -0.081 vs ring +0.081; keelY: aeroWsA -0.008 vs ring -0.080; keelY: aeroWsB -0.008 vs ring -0.080 (+2)
+  ok   WS-009: minimax_2026-12-04: every set frame row keeps its deviation as the reference section moves (0 set)
+  ok   WS-009: minimax_2026-12-04: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+GATE BUGBATCH: FAIL

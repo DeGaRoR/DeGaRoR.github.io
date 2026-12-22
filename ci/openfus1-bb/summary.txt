@@ -1,0 +1,3 @@
+DONE openfus1-bb: run 1 (the branch) exit 0; run 2 (the master generator, --only ws009) exit 1 - both GATE lines and every row word for word are in run.log
+
+ref 20c1f5d17a8943341fd23ce8911f7c0b6ac40830 (claude/garage-openfus-1), no build. Your command as sent, side-run beside the box queue (BUGBATCH is a core gate, wall 60 s; not timing-sensitive). tools/_cage_gen.js was replaced in the worktree only (from b9fafbf67), never committed; the worktree is removed after.
