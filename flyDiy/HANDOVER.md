@@ -322970,3 +322970,9 @@ The user, 20 Dec: "Engines should just be called 1 and 2 and 3, etc, and their m
   A LONE NOSE ENGINE KEEPS THE OLD MOUNT, heavy or not (those aeroplanes must not move by a bit: A0). If one of them breaks a mount in a hard landing, look here first.
 - NOT IN: an engine type or a propeller per engine (the menu says "same as Engine 1" and why). Wing engines come in pairs.
 - Gates: ENGUNITS (the list, the copies against master, the mount), ENGN, PARTS.
+
+## LIVERY (sharkmouth-1): THE SHARK MOUTH, A KIT PATTERN (* Livery, 21 Dec 2026; the user's spec of 12 Nov, "Shark Mouth Livery")
+- WHAT: AERO_KIT gets 'shark mouth' (aeroskin.js), a standard pattern placed like any other (a cowl, under a radial, a twin's nose). The user's five knobs (length, look direction, opening, length, eye position); a black throat and outline, red gums tapering to the corner and a thin lining, white teeth raked aft (11 up, 10 down, a FIXED seed 1937: the same plane always shows the same teeth), a squinting eye. Colours: the kit's slots A (throat, outline, pupil, lid), B (gums, lining), D (teeth, eye). Picked, it sizes the layer to the P-40's (2.10 m tip to corner, 0.70 m opening); then sized by hand. noMirror: it bites forward on both flanks. Polygons only (GATE SKINMAT's recording context sees it all).
+- THE INDEX RULE (GATE LIVERYSTROKE check 1): saved liveries carry kit patterns BY INDEX, so stroke stays at index 15 and every newer pattern is APPENDED after it (the shark mouth is 16). The check pins the index and the append order; a pattern inserted before stroke goes red (mutant fb7861676, caught on the cloud, job sharkmouth-2m).
+- _cage_ui.js: the pattern's pick hook; test_skinmat.js: the pattern draws, its slots, its seed.
+- NOT DONE: in-game stills on a card turn (none during the card hold).

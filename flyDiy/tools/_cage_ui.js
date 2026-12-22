@@ -5905,6 +5905,10 @@ function buildDecPanel() {
           // (LIVERY-5: a flag keeps its hand placement - `fit: 0`; a pattern's ground arrives transparent - `clr0`)
           if (patOf(q + 'Pat').asp && patOf(q + 'Pat').fit !== 0) DEC[q + 'Fit'] = 1;
           if (patOf(q + 'Pat').clr0 != null) DEC[q + 'Clr'] = patOf(q + 'Pat').clr0;
+          // THE SHARK MOUTH (21 Dec): a pattern may arrive with its own colours and size (`pick`: the user's "Warbird,
+          // shark mouth" - black, red and white at a P-40's size), sized and moved by hand after like any layer
+          const pk = patOf(q + 'Pat').pick;
+          if (pk) for (const f in pk) if ((q + f) in DEC) DEC[q + f] = pk[f];
           redo();
         }, det);
       refresh.push(() => {
