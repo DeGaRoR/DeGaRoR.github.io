@@ -15,7 +15,7 @@
 // (Not the plain build's comparison GATE INSTANT makes: the first build after a change that moved the sit publishes in
 //  the frame the previous draw measured, by design and on both ways - the Cub's floats ticked, 0.2 mm in uCraftInv.)
 // Usage: node --max-old-space-size=8192 tools/_instant_pick_check.js [--builds cub,dc3,cessna,pc6] [--only k1,k2]
-//        [--all] [--max N]
+//        [--all] [--max N] [--bvar pick|buckets]
 //   default rows: the gear's (retract, fold, the third wheel) and the stepper rows the user named (cabin windows),
 //   where the build shows them; --all: every visible pick row of the editor (--max caps it). Exit 1 on any difference.
 'use strict';
@@ -29,6 +29,9 @@ const WANT = opt('builds', 'cub,dc3,cessna,pc6').split(',');
 const SHD = require('./_shard.js');
 const ALL = argv.includes('--all'), MAX = +opt('max', 400);
 const ONLY = opt('only', null) ? opt('only').split(',') : null;
+// --bvar pick | buckets: a bisecting knob - the 'before' way drops only the pick (a whole build, the buckets on) or only
+// the buckets (the pick, the buckets off); default both (what the gate holds)
+const BVAR = opt('bvar', 'both');
 const DEFAULT_ROWS = ['gearRetract', 'gearFold', 'gearTri', 'paxWinN', 'gearType', 'gearFloats', 'lever', 'lightSw', 'dial'];
 const log = s => console.log('  ' + s);
 const SETTLE = +opt('settle', 1500);
@@ -118,7 +121,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     const settle = async () => { long(); await noseSettled(); long(); await noseSettled(); U.build(); await P.until(() => false, SETTLE); await noseSettled(); };
     const way = async (r, old) => {
       await settle();
-      U.pickFast = old ? false : undefined; W.EDITLOCAL_OFF = !!old;
+      U.pickFast = old && BVAR !== 'buckets' ? false : undefined; W.EDITLOCAL_OFF = !!old && BVAR !== 'pick';
       const rl0 = U.release ? U.release.n : 0, rw0 = U.release ? U.release.whole : 0;
       let backF;
       try { backF = pickOnce(r); } finally { U.pickFast = undefined; W.EDITLOCAL_OFF = false; }
@@ -128,7 +131,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       const relTxt = relN ? 'release plan [' + ((L && L.why) || '') + '; floor ' + ((L && L.floor) || '') + (L && L.sliced ? '; sliced ' + L.sliced : '') + '] '
         : relW ? 'whole (' + ((L && L.whole) || '') + ')' : 'whole';
       // (the old way's own sliced detail layers and the CG handshake: the timers run the same span both ways)
-      U.pickFast = old ? false : undefined; W.EDITLOCAL_OFF = !!old;
+      U.pickFast = old && BVAR !== 'buckets' ? false : undefined; W.EDITLOCAL_OFF = !!old && BVAR !== 'pick';
       try { await P.until(() => false, SETTLE); await noseSettled(); } finally { U.pickFast = undefined; W.EDITLOCAL_OFF = false; }
       const out = { h: hash(), F: JSON.parse(run(FP)), relTxt };
       backF();
