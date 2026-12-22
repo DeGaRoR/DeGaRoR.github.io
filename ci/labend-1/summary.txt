@@ -1,4 +1,4 @@
-RUNNING (partial log)
+DONE 2026-12-22T04:56:54Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
 LABEND PASS
 TESTFIELD FAIL | first failing line: FAIL HOME is the analytic record: place, heading, length, width, elevation, touchdown zone
   FAIL rows (2), word for word:
@@ -55,3 +55,4 @@ Log section lines:
 ### cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=LABEND,TESTFIELD,LINEUP,TAXICLEAR,TOUR,ONEWAYLAND,ALTIPORT
 ### run_gates exit 1
 ### BEFORE table: FLYDIY_CORE=/tmp/before_core.js node tools/_labend_check.js --table (core of a295de805)
+### command exit 0

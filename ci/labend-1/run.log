@@ -496,3 +496,6 @@ GATE LABEND: the Lab test field, the take-off way from the stand (table only)
   cub:1.0: wind 1.0 m/s -> toward +x (far end), roll from x -2186, taxi 2448 m, lift-off at 356 s, CLIMB [wind 1.0, taxi 2450 m] (39 s wall)
   cub:1.4d: wind 1.4 m/s -> toward +x (far end), roll from x -2186, taxi 2448 m, lift-off at 356 s, CLIMB [wind 1.0, taxi 2450 m] (35 s wall)
   cub:3.0: wind 3.0 m/s -> toward +x (far end), roll from x -2186, taxi 2448 m, lift-off at 355 s, CLIMB [wind 3.0, taxi 2450 m] (39 s wall)
+  cub:1.6: wind 1.6 m/s -> toward +x (far end), roll from x -2186, taxi 2448 m, lift-off at 356 s, CLIMB [wind 1.6, taxi 2450 m] (35 s wall)
+  c172:1.0: wind 1.0 m/s -> toward +x (far end), roll from x -2186, taxi 2444 m, lift-off at 362 s, CLIMB [wind 1.0, taxi 2451 m] (80 s wall)
+### command exit 0
