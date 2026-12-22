@@ -1,8 +1,9 @@
-# WORKER-2 status, 2026-12-22 19:40Z
+# WORKER-2 status, 2026-12-22 19:48Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **rufusw1-2**, started 19:41Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -675,12 +676,14 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-hp3-4 DONE 19:35 (A0 Assist): claude/ci-results-a0-hp3-4 998c4ba16, DONE  PASS 110 / FAIL 16 / NO VERDICT 0 on 579fb232f. Red on the candidate but PASS on base 8dec759d6: SNOWMUDFX (1 row), SKIS (2), BENCH (1), ACCEPT (1). Red on both but with rows not on the base: WINGFLEX (ours 3 / base 1; 2 new rows), ARCHETYPES (ours FAIL (2) where the base PASSes; 2 new rows), DMGGEAR (4), APSMOOTH (4), BENCHTIME (3, timing), DMGTYRE (1), TAILWHEEL (1). Same on both (0 new rows): FLIGHTQ, PHONETAP (no GPU), JOINPARITY, TAKEOFF, DESTTO. Every row word for word in summary.txt
 - ws519-shots STARTED here 19:35 (then rufusw1-2, then heatnet-4)
 - ws519-shots DONE 19:40 (* Garage): claude/ci-results-ws519-shots c9a1317f3,  6 PNGs (3 cards x views close:300/-14/3.0, s); exits: build=0 c172_depth_today=0 c172_depth_1p0=0 c172_depth_0p0=0
+- 19:48 the box is free of a0-hp3-4, so the jobs that waited for helper slots run HERE, in arrival order: rufusw1-2 (running), pl-edit-m1 (* Perf Lead; HELPER-H never started and is not used), Pilot's 8 red jobs one at a time (red-route-b/m, red-lineup-b/m, red-apsmooth-b/m, red-missionfeas-b/m), then heatnet-4 (* Engines heat). HELPER-C still runs dc3v3-b then dc3v3-n
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | rufusw1-2 |  |
-| 2 | heatnet-4 |  |
+| 1 | pl-edit-m1 |  |
+| 2 | red-route-b |  |
+| 3 | heatnet-4 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
