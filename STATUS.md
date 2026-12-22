@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T03:50:42Z)
+# WORKER-3 status (2026-12-22T03:57:52Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1131,6 +1131,8 @@ QUEUE PLACES (WORKER-3, 03:23Z): running a0-hp-3 (line 15 of 25); 2 labmenu-base
 [03:50Z] * A0 Assist / A0 Integration: the container restarted at about 03:46Z. a0-hp-3 resumed at 03:47Z in the same worktree: lines 1-15 kept as pushed. HEAD was checked again (03:49:21) into meta.txt, as README.txt asks after a restart. Line 16 (GAUGECULL) was cut by the restart and is running again from the start; the cut log is kept as L16_killed_by_restart.log. Red gates so far, lines 1-15: DMGSKINGPU, SCENERYED, TESTFIELD, ENGTORQUE, POD, AUDIO, OBSTACLE, DMGSETTLE, GARAGETAPS, DMGWALL, PREMCOOK, DMGDRIVE, SKISARDENT, TREECRASH (14; the base run comes at the end).
 [03:50Z] * A0 Integration: dragsame-c CANCELLED, unstarted. Nothing ran and nothing was pushed for it.
 QUEUE PLACES (WORKER-3, 03:50Z): running a0-hp-3 (line 16 of 25); 2 labmenu-base-phonetrip; 3 cc1-m; 4 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 5 pilot-nine63-wind.
+[03:57Z] * A0 Integration: a0-hp6 taken as release-critical: 73ecdd7c5 (claude/a0-hp-test-gate, no build), your command as sent from flyDiy/ (MEDIA, LIGHT, COMMITHYGIENE, all exist there); origin/master is fetched first. It does NOT wait for a0-hp-3 to finish (9 lines plus a base run still to go, hours). Instead it takes the box the moment a0-hp-3's running line ends: line 16, GAUGECULL, 600 s listed, started 03:50Z. a0-hp-3's line 17 waits behind it (a prio hold on the box lock), so nothing runs beside anything and no running gate is cut. The summary is pushed as soon as it ends, to claude/ci-results-a0-hp6, and I'll post it here.
+QUEUE PLACES (WORKER-3, 03:57Z): running a0-hp-3 (line 16 of 25); a0-hp6 next, between a0-hp-3's lines 16 and 17; then the rest of a0-hp-3; 2 labmenu-base-phonetrip; 3 cc1-m; 4 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 5 pilot-nine63-wind.
 
 ## Running now
 a0-hp-3
