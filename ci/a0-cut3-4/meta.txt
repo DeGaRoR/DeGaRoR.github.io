@@ -1,0 +1,15 @@
+job: a0-cut3-4 (A0 Assist, HOTFIX CANDIDATE a0-cut3; list a0-cut3-4.txt + README.txt on claude/a0-cut3-jobs ee11a9443)
+runner: WORKER-7 (cloud), itself: the helper it was given to (WORKER-7b) did not wake; one lane on this container (WORKER-7's own reruns stopped for it)
+ref: 1bcac9b094a611a7f434e84d58b5aa15277133da (claude/a0-cut3, BUILT: no build)
+HEAD 1bcac9b094a611a7f434e84d58b5aa15277133da, checked (list line 2; also by git log in the worktree)
+utc start: 2026-12-22T16:02:03Z
+utc end: (running)
+nproc: 4
+node: v22.24.0
+commands: every non-# line of a0-cut3-4.txt, from flyDiy/, in order, with bash (run.log heads each with "##### LINE n/N" and the command really run)
+withheld (node-only runner, the user's standing rules):
+  SKIPPED-BROWSER: PHONETAP (tools/page_rig.js), PRECISE (tools/plane_shot.js -> headless Chromium), DMGGLASS (require('playwright').chromium), SOFTGPU (tools/soft_still.js + playwright), IMPSHARE (tools/page_rig.js)
+  SKIPPED-TIMING: BENCHTIME (a wall-clock benchmark gate)
+  a line's --only list is run without the withheld gates, otherwise unchanged; a browser watchdog stops any other gate that starts Chrome (then SKIPPED-BROWSER)
+  gates with one wall-clock row inside (WORLD, PAVEMENT, PREMISES, ACCEPT) run; a FAIL that is only such a row is noted in summary.txt, verdict kept
+run_gates_long.js is made by list line 3 and is never committed.
