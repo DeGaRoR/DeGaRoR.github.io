@@ -1,0 +1,122 @@
+===== 2026-12-22T10:36:01Z START (flyDiy/ of 9cf992c46): node tools/run_gates.js --only=SKISFLY,SKISARDENT,SNOWFLY,PILOT,PILOTCANFLY --jobs=2
+tools/flight_core.js (5227.4 KB), index.html (21225.6 KB), dev.html (153.6 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 262fa4f8b40c (496 named inputs), 2347 ms
+[run_gates] 0/7 jobs done · running SKISARDENT 30 s, SKISFLY 30 s
+[run_gates] 0/7 jobs done · running SKISARDENT 60 s, SKISFLY 60 s
+[run_gates] 0/7 jobs done · running SKISARDENT 90 s, SKISFLY 90 s
+[run_gates] 0/7 jobs done · running SKISARDENT 120 s, SKISFLY 120 s
+[run_gates] 0/7 jobs done · running SKISARDENT 150 s, SKISFLY 150 s
+[run_gates] 0/7 jobs done · running SKISARDENT 180 s, SKISFLY 180 s
+[run_gates] 0/7 jobs done · running SKISARDENT 210 s, SKISFLY 210 s
+[run_gates] 0/7 jobs done · running SKISARDENT 240 s, SKISFLY 240 s
+[run_gates] 0/7 jobs done · running SKISARDENT 270 s, SKISFLY 270 s
+[run_gates] 0/7 jobs done · running SKISARDENT 300 s, SKISFLY 300 s
+[run_gates] 0/7 jobs done · running SKISARDENT 330 s, SKISFLY 330 s
+[run_gates] 0/7 jobs done · running SKISARDENT 360 s, SKISFLY 360 s
+[run_gates] 0/7 jobs done · running SKISARDENT 390 s, SKISFLY 390 s
+[run_gates] 0/7 jobs done · running SKISARDENT 420 s, SKISFLY 420 s
+[run_gates] 0/7 jobs done · running SKISARDENT 450 s, SKISFLY 450 s
+[run_gates] 0/7 jobs done · running SKISARDENT 480 s, SKISFLY 480 s
+[run_gates] 0/7 jobs done · running SKISARDENT 510 s, SKISFLY 510 s
+[run_gates] 0/7 jobs done · running SKISARDENT 540 s, SKISFLY 540 s
+[run_gates] 0/7 jobs done · running SKISARDENT 571 s, SKISFLY 570 s
+[run_gates] 0/7 jobs done · running SKISARDENT 601 s, SKISFLY 601 s
+[run_gates] 0/7 jobs done · running SKISARDENT 631 s, SKISFLY 631 s
+[run_gates] 1/7 jobs done · running SKISARDENT 661 s, SNOWFLY 13 s
+[run_gates] 1/7 jobs done · running SKISARDENT 691 s, SNOWFLY 43 s
+[run_gates] 1/7 jobs done · running SKISARDENT 721 s, SNOWFLY 73 s
+[run_gates] 1/7 jobs done · running SKISARDENT 751 s, SNOWFLY 103 s
+[run_gates] 1/7 jobs done · running SKISARDENT 781 s, SNOWFLY 133 s
+[run_gates] 1/7 jobs done · running SKISARDENT 811 s, SNOWFLY 163 s
+[run_gates] 1/7 jobs done · running SKISARDENT 841 s, SNOWFLY 193 s
+[run_gates] 1/7 jobs done · running SKISARDENT 871 s, SNOWFLY 223 s
+[run_gates] 1/7 jobs done · running SKISARDENT 901 s, SNOWFLY 253 s
+[run_gates] 1/7 jobs done · running SKISARDENT 931 s, SNOWFLY 283 s
+[run_gates] 1/7 jobs done · running SKISARDENT 961 s, SNOWFLY 313 s
+[run_gates] 1/7 jobs done · running SKISARDENT 991 s, SNOWFLY 344 s
+[run_gates] 1/7 jobs done · running SKISARDENT 1021 s, SNOWFLY 374 s
+[run_gates] 1/7 jobs done · running SKISARDENT 1051 s, SNOWFLY 404 s
+[run_gates] 1/7 jobs done · running SKISARDENT 1081 s, SNOWFLY 434 s
+[run_gates] 1/7 jobs done · running SKISARDENT 1111 s, SNOWFLY 464 s
+[run_gates] 1/7 jobs done · running SKISARDENT 1141 s, SNOWFLY 494 s
+[run_gates] 1/7 jobs done · running SKISARDENT 1171 s, SNOWFLY 524 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1201 s, PILOT/0 1 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1231 s, PILOT/0 31 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1261 s, PILOT/0 61 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1291 s, PILOT/0 91 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1321 s, PILOT/0 121 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1351 s, PILOT/0 151 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1381 s, PILOT/0 181 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1411 s, PILOT/0 211 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1441 s, PILOT/0 241 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1471 s, PILOT/0 271 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1501 s, PILOT/0 301 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1531 s, PILOT/0 331 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1561 s, PILOT/0 361 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1591 s, PILOT/0 391 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1621 s, PILOT/0 421 s
+[run_gates] 3/7 jobs done · running SKISARDENT 1651 s, PILOT/1 10 s
+[run_gates] 4/7 jobs done · running PILOT/1 40 s, PILOT/2 6 s
+[run_gates] 4/7 jobs done · running PILOT/1 70 s, PILOT/2 36 s
+[run_gates] 4/7 jobs done · running PILOT/1 100 s, PILOT/2 67 s
+[run_gates] 4/7 jobs done · running PILOT/1 130 s, PILOT/2 97 s
+[run_gates] 4/7 jobs done · running PILOT/1 160 s, PILOT/2 127 s
+[run_gates] 4/7 jobs done · running PILOT/1 190 s, PILOT/2 157 s
+[run_gates] 4/7 jobs done · running PILOT/1 220 s, PILOT/2 187 s
+[run_gates] 4/7 jobs done · running PILOT/1 250 s, PILOT/2 217 s
+[run_gates] 4/7 jobs done · running PILOT/1 280 s, PILOT/2 247 s
+[run_gates] 4/7 jobs done · running PILOT/1 310 s, PILOT/2 277 s
+[run_gates] 5/7 jobs done · running PILOT/2 307 s, PILOTCANFLY 19 s
+[run_gates] 6/7 jobs done · running PILOT/2 337 s
+[run_gates] 6/7 jobs done · running PILOT/2 367 s
+[run_gates] 6/7 jobs done · running PILOT/2 397 s
+=== PILOT ===
+--- shard 0/3 (441.6 s) ---
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 134 s wall]
+GATE PILOT: PASS
+--- shard 1/3 (320.8 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+--- shard 2/3 (411.6 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+=== PILOTCANFLY ===
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  (36.5 s)
+GATE PILOTCANFLY: PASS
+=== SKISFLY ===
+  touchdown 1.28 m/s, deepest ski 0.0 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its wheels with the skis up
+GATE SKISFLY: PASS
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":1036.9,"maxSkiSinkCm":19.3,"maxSoftZcm":19.3,"skiPos":[1,1],"landing":{"run":89,"sink":-1.36,"V":22,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":27,"stopLeft":93},"stopLeft":35,"wallS":1631}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":73.32,"ph":"TAXI","V":0.52,"tail":{"s":69.1,"off":-4,"clr":0.11,"ground":1038.7},"cg":{"s":74.6,"off":-7.3},"reason":null},"damage":{"yields":34,"breaks":0,"over":false,"reason":null},"phase":"TAXI","t":150,"maxSkiSinkCm":21.2,"maxSoftZcm":21.2,"skiPos":[],"roll":null,"vLiftoff":null,"tRoll":null,"holdSlide":null,"to15m":null,"stripLeftAtLiftoff":null,"wallS":753}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":1036.9,"ph":"ROLLOUT","V":6.83,"tail":{"s":195.8,"off":3.1,"clr":0.44,"ground":1053.6},"cg":{"s":202.3,"off":4},"reason":null},"damage":{"yields":4579,"breaks":11,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT","t":1041.1,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":1581}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":135,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"roll":49,"vLiftoff":28,"tRoll":93.2,"holdSlide":29.2,"to15m":215,"stripLeftAtLiftoff":127,"wallS":706}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 22 m/s, run 89 m, stopped with 35 m left, no damage
+  ok   ...the skis in powder: a 19.3 cm rut (the fresh top's decimetres, not the layer's bottom)
+  FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+  ok   PACKED, TAKE-OFF: off in 49 m (127 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4579 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (2)
+(exit code 1)
+=== SNOWFLY ===
+  FLOWN ON SKIS (the PC-6, SKIS' fixture): PENDING - tools/fixtures/test_copies/pc6_skis.json lands with SKIS
+  (553 s)
+GATE SNOWFLY: PASS
+
+──────── summary ────────
+PILOT     PASS   441.6 s  [3 shards]
+PILOTCANFLY PASS    46.2 s
+SKISFLY   PASS   647.4 s
+SKISARDENT FAIL  1675.0 s
+SNOWFLY   PASS   553.0 s
+total           3363.2 s
+wall            2086.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== 2026-12-22T11:10:50Z EXIT 1
