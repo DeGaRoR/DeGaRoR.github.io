@@ -1031,3 +1031,26 @@ total            356.1 s
 
 BATTERY: PASS
 # exit 0 (end 2026-12-22T03:50:37Z)
+### node tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE
+# (dir: /workspace/wt/src/flyDiy, start 2026-12-22T03:51:59Z)
+=== COMMITHYGIENE ===
+note: 37 commit(s) since origin/master (merge-base 28eb53644)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+fresh build e28cbb998c3d (496 named inputs) in /tmp/flydiy-built-jsxKeG
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 5eb726c697's committed index.html, dev.html, sw.js, version.json differ from the fresh build
+  the outputs were last committed in 775ec2db0 "SOUND (built): index.html, dev.html, sw.js, version.json - build b1f807d42886"
+  build inputs moved since 775ec2db0: 4 committed (flyDiy/src/viewer/audio/audio.js, flyDiy/src/viewer/audio/music.js, flyDiy/src/viewer/audio/src_engine.js, flyDiy/src/viewer/flight_recorder.js)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     4.1 s
+BUILT     PASS     7.4 s
+total             11.5 s
+wall               7.4 s  (jobs 2)
+
+BATTERY: PASS
+# exit 0 (end 2026-12-22T03:52:08Z)
