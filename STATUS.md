@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T17:01:13Z (UTC)
+- updated: 2026-12-22T17:04:19Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
@@ -10,7 +10,7 @@
 - planes-ws518-a1 (from * Planes, d1048070d claude/planes-ws518-slice, build db9e7e9a5d09): 14 gates (13 run, CARDS SKIPPED-BROWSER), running HERE side by side with b1 since 15:47Z (DERIVED's 18 shards make this long). out: claude/ci-results-planes-ws518-a1
 - planes-ws518-b1 (from * Planes, 212015fd8 claude/newcards5-wip, build 90c2766ac04c): the same, running HERE since 15:47Z. out: claude/ci-results-planes-ws518-b1
 - reds-dsim-bis-1 (from * A0 REDS, ac6a6b6e2): the built first-parent bisect (bis.sh, GOODS f9f813191 2b2a52772, BAD 8dec759d6, PROBE _designcheck_check.js --only=sim). TAKEN BY the baron-1 helper (session_01RorUqH99HhE78KGn7AXtBf) in its own worktree, 15:37Z. out: claude/ci-results-reds-dsim-bis-1
-- cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. Handed to the roster-cards P4 helper, 15:37Z. out: claude/ci-results-cards-m3a
+- cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. Handed at 15:37Z to the roster-cards P4 helper, which did not wake; moved at 17:04Z to the garageids-2 helper (P4 told to drop it). out: claude/ci-results-cards-m3a
 - cards-m3b (from A0 Integration, master 8dec759d6, built): 30 damage gates; DMGCERTCOST, DMGDETERMINISM and DMGGLASS SKIPPED-BROWSER (the last two launch Chromium through playwright when it is installed). Handed to the nine63-d/pilot helper, 15:37Z. out: claude/ci-results-cards-m3b
 - ninefl-4 (from * Pilot, 086f9be7e claude/nine-strips-flare, built): pilot_trace ultralight --stand, then PILOT,WS109,STOL,NINESTRIPS,TOUR,APSIMTIME --jobs=2 (all node, checked). Handed to the reused heads-1 helper at 14:49Z. out: claude/ci-results-ninefl-4
 
