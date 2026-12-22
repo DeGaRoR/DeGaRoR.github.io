@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: ea7daad8996024c8
+// body-sha256: f0cb2314ebce3e01
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -17224,7 +17224,14 @@ const SKI_RULES = {
                        //    references' "the protruding tyre ploughs, so it is worse in deep snow")
   drop: 0.06,          // m: a wheel-ski's bottom below the tyre, skis down
   protThird: 0.06,     // m: the tailwheel / nose wheel below its ski ("a few inches": past its tyre's deflection under the tail's load)
-  time: 15,            // s: a hydraulic wheel-ski's cycle ([EST] 10-20, no source)
+  time: 15,            // s: a hydraulic wheel-ski's cycle, the PC-6-class kit's ([EST] 10-20, no source)
+  // THE CYCLE BY THE KIT'S SIZE (A0-SKIS, 22 Dec; WS-247's third report, the user: "not seeing skis move"): one 15 s cycle
+  // for every wheel-ski moved a Cub's 9 cm at 6 mm/s - nothing to see unless you stare for 15 s. The cylinders and the
+  // pump grow with the load they lift: a Cub-class kit (600 kg design gross) cycles in `timeLight`, the PC-6-class (1450
+  // kg and over) in `time`, linear between ([EST], no source - the same standing as the 15 s; a spec's own gear.ski.time
+  // still prevails)
+  timeLight: 4, timeG: [600, 1450],
+  cycle(g) { const [a, b] = this.timeG; return g >= b ? this.time : g <= a ? this.timeLight : this.timeLight + (this.time - this.timeLight) * (g - a) / (b - a); },
   // MASS per ski, kg = rig + mounting x (k0 + kA x A), A the bottom skins' outline (m2), by the shell's material:
   // aluminium through the Aero M1500 / M2000 / M3000H (7.3 / 9.1 / 13.2 kg at 0.34 / 0.52 / 0.74 m2), glassfibre through
   // the Airglas LW3600 (28.6 kg with rigging at 1.16 m2, a penetration ski), carbon through the Summit SS2300 (27 lb =
@@ -17381,7 +17388,7 @@ function skiResolve(S, gross) {
   M.kg = kg(M, kind); M.usd = usd(M, kind); M.cdA = cda(M, kind, M.ped);
   if (T) { T.kg = kg(T, T.kind); T.usd = usd(T, T.kind); T.cdA = cda(T, T.kind, S.gear.twR || 0.1); }
   const packKg = kind === 'retract' ? R.packKg(gross > 0 ? gross : 700) : 0;
-  return { kind, mat, mains: M, third: T, time: kind === 'retract' ? (K.time > 0 ? K.time : R.time) : 0,
+  return { kind, mat, mains: M, third: T, time: kind === 'retract' ? (K.time > 0 ? K.time : R.cycle(gross > 0 ? gross : 700)) : 0,
            inc: K.inc != null ? K.inc : R.inc, droop: R.droop, bottom: K.bottom === 'alu' ? 'alu' : 'uhmw',
            packKg, packUsd: kind === 'retract' ? R.packUsd : 0,
            kg: 2 * M.kg + (T ? T.kg : 0) + packKg, usd: 2 * M.usd + (T ? T.usd : 0) + (kind === 'retract' ? R.packUsd : 0),
@@ -19263,6 +19270,10 @@ function makeSim(def, world) {
   // own laws (the sole's sliding - no brake -, its edges' side grip, the plough of everything sunk); returns the TYRE's
   // share (0: none), which the wheel pass below rolls, brakes and steers as any wheel (twLine for a tail ski's wheel)
   let skiSoft = false;                                // this node's tyre on a soft layer is the ski's (the wheel pass adds no sink)
+  // A0-SKIS (22 Dec): A SKI NODE THE GROUND PASS SKIPS (the cone's and the height box's skips: clear of the ground) touches
+  // nothing - skiGround is not called there, and its last contact stayed: out.skiLoad held the ground's load all the flight,
+  // and c.on kept the drawn ski lying along the slope instead of on its check cable. Readouts and the drawing only
+  function skiAir(c) { c.fnS = c.fnT = 0; c.load = 0; c.on = 0; c.z = 0; }
   function skiGround(c, i, i3, gy, dt) {
     const sc = world && world.surface ? world.surface(p[i3], p[i3+2]) : -1;
     const SO = sc >= SOFT_MIN ? GROUND_SOFT[sc] : undefined, SX = SO !== undefined && SO.skis ? SO : undefined;   // (SX: the row's ski fields)
@@ -22309,10 +22320,10 @@ function makeSim(def, world) {
       if (coneLive) {
         const dx = p[i3] - gcx[i], dz = p[i3+2] - gcz[i];
         const c = p[i3+1] - rC[i] - gcy[i] - GROUND_CONE_EPS;
-        if (c > 0 && c * c > coneS2 * (dx * dx + dz * dz)) { out.gndSkipped++; continue; }
+        if (c > 0 && c * c > coneS2 * (dx * dx + dz * dz)) { out.gndSkipped++; if (SKI !== null && SKI.of[i] >= 0) skiAir(SKI.C[SKI.of[i]]); continue; }
         gy = gH(p[i3], p[i3+2]); gcx[i] = p[i3]; gcz[i] = p[i3+2]; gcy[i] = gy; out.gndSampled++;
       } else if (hbLive && p[i3+1] - rC[i] > hbH && p[i3] >= hbX0 && p[i3] <= hbX1 && p[i3+2] >= hbZ0 && p[i3+2] <= hbZ1) {
-        out.gndSkipped++; continue;
+        out.gndSkipped++; if (SKI !== null && SKI.of[i] >= 0) skiAir(SKI.C[SKI.of[i]]); continue;
       } else { gy = gH ? gH(p[i3], p[i3+2]) : 0; if (hbLive) out.gndSampled++; }
       if (envLive && (kE = ENVK[i]) >= 0 && ENVL[kE]) {   // ROUGH GROUND: the tandem cam off the frame's profile
         const o = kE * 7, lf = ENVO[o+6];
