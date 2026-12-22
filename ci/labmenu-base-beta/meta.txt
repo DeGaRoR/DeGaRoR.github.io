@@ -3,7 +3,7 @@ ref: a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
 HEAD (checked out, detached): a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
 origin/master at start: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
 start UTC: 2026-12-22T02:52:51Z
-end UTC: (running)
+end UTC: 2026-12-22T02:54:43Z (stopped: browser gate)
 nproc: 4
 node: v22.24.0
 commands (cwd = repo root of the worktree):

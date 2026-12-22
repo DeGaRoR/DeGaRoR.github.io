@@ -1,1 +1,3 @@
 ### WORKER-10 job labmenu-base-beta  ref=a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4  sha=a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4  start 2026-12-22T02:52:51Z
+### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=BETA
+### 2026-12-22T02:54:43Z STOPPED by WORKER-10: GATE BETA launches headless Chromium (_beta_check.js -> tools/plane_shot.js -> /opt/pw-browsers/chromium, plus tools/_serve.js). Browser gates are refused on this node-only worker. Processes killed; no verdict taken.
