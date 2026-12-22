@@ -1,12 +1,13 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T03:34:51Z (UTC)
+- updated: 2026-12-22T03:36:03Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-hp-4 (landing; ref a295de805, 26 lines)
-- last progress: 2026-12-22T03:34:51Z a0-labwater-1 queued; a0-hp-4 at: L11
+- last progress: 2026-12-22T03:36:03Z labend-3 queued; a0-hp-4 at L11
 
 ## Queue (in order)
-1. a0-labwater-1 (A0 Integration, A0's fork, Lab water lane WS-476): ref dfe6f8ec1 (claude/a0-lab-water) [build]; batch 1 TESTFIELD,WORKSHOP,PHONETRIP,FLOATS,FLOATSCLASSIC,FLOATLETTERS,FLOATKIT,HYDRODYN,WATER,WATERDAMP,WATERRAMP,STRIPSURF,SKIS,STOL,WORLD,HYDRO,BEAMSIMD,COMMITHYGIENE; batch 2 SEAPLANE,FLOATSCLASSIC-WATER; out claude/ci-results-a0-labwater-1. Queued at 03:34Z, after the landing job a0-hp-4 (A0's word: a0-hp-* first)
+1. a0-labwater-1 (A0 Integration, A0's fork, Lab water lane WS-476): ref dfe6f8ec1 (claude/a0-lab-water) [build]; 2 batches (18 + 2 gates, all node); out claude/ci-results-a0-labwater-1. Starts when a0-hp-4 ends (A0: a0-hp-* first)
+2. labend-3 (* Pilot, for A0's red map): ref 0f09fefae (lab-nearest-end-1) [build]; RADIALDIV,APSMOOTH,TOW,MISSIONFEAS,ENGTORQUE,DESIGNSIM (--jobs=2, all node); out claude/ci-results-labend-3
 
 ## Finished jobs
 (none)
