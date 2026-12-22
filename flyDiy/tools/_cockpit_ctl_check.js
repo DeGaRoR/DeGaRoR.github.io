@@ -1,0 +1,220 @@
+#!/usr/bin/env node
+// _cockpit_ctl_check.js - GATE COCKPITCTL (WS-492, the user 22 Dec 2026: "ensure all inside controls are clickable, appear
+// when their counterpart is selected only, every option that needs an inside control has one"). The study:
+// flydiy-notes/reports/COCKPIT-CONTROLS-STUDY-2026-12-22.md; its census of the plane list's 100 cards.
+//
+//   node tools/_cockpit_ctl_check.js            -> "GATE COCKPITCTL: PASS|FAIL"
+//   node tools/_cockpit_ctl_check.js --fast     -> the source and node halves only (A, B, C; seconds), no card builds
+//
+// A. WS-493 CLICKABLE - THE PICKS (the flight's source, src/viewer/app.js): the pick regex takes every drawn lever the hand
+//    should take - edCtl_throttle (thr), edCtl_throttle2..4 (thr2..thr4, each its engine's: the census' 14 multi-engine
+//    cards), edCtl_airbrake (the LS4-alike's blue handle) - and still the flap lever, the brake knob, the fuel selector, the
+//    trim wheel, a second seat's copy (#2); nothing else (edCtl_throttle5, edCtl_stick). The static controls' grips (the
+//    join's ctlSpots: the hand brake lever, drawn into the cabin's bags) become unseen pads with their pick key; the join
+//    carries CAGE_CREW.spots into that row.
+// B. WS-493 / WS-494 - EACH PICK FIRES ITS ACTION AND THE SIM STATE MOVES (src/viewer/cockpit.js + src/viewer/input.js in
+//    node, the real modules): engine 2's lever dragged writes ctl.eng[1].thr and leaves engine 1's alone (engine 4's
+//    ctl.eng[3]); the blue handle clicked steps a fifth out and back in from full, dragged follows the hand, and reaches
+//    ctl.airbrake; the hand brake lever clicked sets the parking brake (ctl.brake 1 in the frame) and releases it; ON A
+//    BATTERY BUILD the fuel valve is gone - the U key does nothing and a selector at OFF never stops the motor (the fuel
+//    build still stops on OFF).
+// C. WS-494 - THE BRAKES' COUNTERPART (tools/_gear_gen.js brakeModel, through the headless layers): a pure hull (s1On 0) and
+//    plain floats brake nothing (on false); a wheeled hull, amphibious floats, a landplane and a car keep theirs.
+// D. THE CARDS AS BUILT (the page's own layers, tools/_scene_headless.js with the crew and the panel, each card through the
+//    load door):
+//    - WS-494: no fuel selector on the battery builds (the Electric trainer, the Archaeopteryx-alike), one on the Cub; no
+//      parking brake knob on a pure hull (Boat lab: Aft blade pusher), on plain floats (the C172 floats) or on the LS4-alike's
+//      sailplane drum, one on the Cub and on the PC-6 on amphibious Wiplines;
+//    - WS-493: the Cub with the hand lever (brkCtl 2) publishes its grip (CAGE_CREW.spots 'hbrake'), within 0.30 m of the
+//      seat; the DC-3-alike draws its second engine lever;
+//    - WS-495: the Risen and the LS4-alike, whose plates are full, draw their gear selector (edGauge_gear) - in its add-on
+//      box under the plate - and name no 'gear' in the overflow.
+'use strict';
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..'), argv = process.argv.slice(2), FAST = argv.includes('--fast');
+const R = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
+let FAIL = 0;
+const check = (ok, msg, detail) => { if (!ok) FAIL++; console.log((ok ? '  ok    ' : '  FAIL  ') + msg + (detail != null && detail !== '' ? ' | ' + detail : '')); return ok; };
+const near = (a, b, e) => Math.abs(a - b) <= (e == null ? 1e-6 : e);
+
+// ---- A. the picks (source) ------------------------------------------------------------------------------------------
+console.log('A. the picks (app.js, the join)');
+const app = R('src/viewer/app.js'), join = R('tools/_cage_join.js');
+{
+  const m = /const mp = (\/\^edCtl_[^\n]*?\/)\.exec\(pt\.ctl\.name \|\| ''\);\n\s*if \(mp\) \{\n(?:\s*const big = [^\n]*\n)?\s*picks\.push\(\{ obj: pg, key: ([^\n]*?) \}\);/.exec(app);
+  check(!!m, 'the ctlMove pick: its regex and its key, as app.js writes them');
+  if (m) {
+    // eslint-disable-next-line no-eval
+    const re = eval(m[1]);
+    const keyOf = name => { const mp = re.exec(name); if (!mp) return null; return eval(m[2]); };   // (the key expression, run on this match)
+    const want = { edCtl_throttle: 'thr', edCtl_throttle2: 'thr2', edCtl_throttle3: 'thr3', edCtl_throttle4: 'thr4', edCtl_airbrake: 'airbrake',
+                   edCtl_flap: 'flap', 'edCtl_flap#2': 'flap', edCtl_brake: 'brake', edCtl_fuel: 'fuel', edCtl_trim: 'trim', 'edCtl_throttle2#2': 'thr2',
+                   edCtl_throttle5: null, edCtl_stick: null, edCtl_pedalL: null, edCtl_doorL: null, edCtl_throttleX: null };
+    const bad = Object.keys(want).filter(n => keyOf(n) !== want[n]);
+    check(!bad.length, 'every lever the hand should take is a pick, with its own key (engines 2-4, the blue handle); nothing else', bad.map(n => n + ' -> ' + keyOf(n) + ' (want ' + want[n] + ')').join(', '));
+  }
+  const iS = app.indexOf('data.ctlSpots'), body = iS > 0 ? app.slice(iS, iS + 1400) : '';
+  check(iS > 0 && /picks\.push\(\{ obj: pad, key: String\(sp\.key\) \}\)/.test(body) && /pad\.visible = false/.test(body) && /pickPad = 1/.test(body),
+    'the static controls\' grips (data.ctlSpots) become unseen pick pads with their key');
+  check(/window\.CAGE_CREW && window\.CAGE_CREW\.spots/.test(join) && /\.\.\.\(ctlSpots\.length \? \{ ctlSpots \} : \{\}\)/.test(join),
+    'the join carries CAGE_CREW.spots into the payload (no row when there is none: old payloads as they were)');
+}
+
+// ---- B. each pick fires its action (cockpit.js + input.js in node) ---------------------------------------------------
+console.log('B. the picks fire their actions (cockpit.js, input.js)');
+const THREE = require(path.join(ROOT, 'vendor', 'three.min.js'));
+const C = require(path.join(__dirname, 'flight_core.js'));
+global.genSystemsResolve = C.genSystemsResolve; global.makeBus = C.makeBus; global.GEN_INSTR = C.GEN_INSTR;
+const cl = o => JSON.parse(JSON.stringify(o));
+const withSys = (sy, extra) => C.resolveSpec(Object.assign(cl(C.GEN_DEFAULT), { systems: sy }, extra || {})).spec;
+const INPmod = { exports: {} };
+new Function('module', 'window', R('src/viewer/input.js'))(INPmod, undefined);
+const INP_API = INPmod.exports;
+const CKm = require(path.join(ROOT, 'src', 'viewer', 'cockpit.js'));
+function rig(battery) {
+  const I = INP_API.make({});
+  global.window = { FLYDIY_INPUT: I };
+  const CK = CKm.make(THREE);
+  const grp = new THREE.Group();
+  const model = { grp, gauges: [], lamps: [], mats: {}, meshes: {}, people: [], data: { lights: { on: false }, people: [] } };
+  const eng = [{ running: true, key: 'both', crank: 0 }, { running: true, key: 'both', crank: 0 }];
+  const stops = [];
+  const sim = { out: { Veas: 0, vs: 0, roll: 0, pitch: 0, hdg: 0, r: 0, beta: 0, rpm: [0, 0], rpmEng: [0, 0], nz: 1 },
+                fuel: battery ? { kind: 'battery', kWh: 2, soc: 0.8, frac: 1 } : { kind: 'fuel', frac: 0.8, litres: 35 }, eng,
+                ctl: { thr: 1, brake: 0, eng: [{ on: 1, thr: 1 }, { on: 1, thr: 1 }, { on: 1, thr: 1 }, { on: 1, thr: 1 }], airbrake: 0 },
+                cgPos: () => [0, 120, 0], setEngine: (i, p) => { stops.push([i, p]); if (p.running === false) eng[i].running = false; } };
+  const spec = battery ? withSys({ fit: 'minimal' }, { energy: { kind: 'battery', kWh: 2 } }) : withSys({ fit: 'basic' });
+  CK.bind(model, model.data, sim, spec, { fieldElev: 100 });
+  return { I, CK, sim, eng, stops };
+}
+const pk = key => ({ pick: key, obj: null, c: { law: 'pick:' + key, drive: key } });
+const drag = (CK, g, dyPx) => { CK.dragStart(g, 300); CK.dragTo(300 - dyPx); return CK.dragEnd(0); };
+try {
+  const { I, CK, sim } = rig(false);
+  const ctl = () => { const c = cl(sim.ctl); I.update(1 / 60, []); I.write(c); return c; };
+  const c0 = ctl();
+  check(near(c0.eng[1].thr, 1) && near(c0.eng[0].thr, 1), 'engine levers untouched: every engine on the main throttle', JSON.stringify(c0.eng.map(e => e.thr)));
+  check(CK.click(pk('thr2'), 0) === true, 'engine 2\'s lever: a click takes hold of it');
+  drag(CK, pk('thr2'), -75);                                   // pulled back half its travel (150 px), from full
+  const c1 = ctl();
+  check(near(c1.eng[1].thr, 0.5, 0.02) && near(c1.eng[0].thr, 1), 'engine 2\'s lever dragged back half way: ctl.eng[1].thr 0.5, engine 1 still the main throttle\'s', JSON.stringify(c1.eng.map(e => e.thr)));
+  drag(CK, pk('thr4'), -150);
+  const c2 = ctl();
+  check(near(c2.eng[3].thr, 0, 0.02) && near(c2.eng[1].thr, 0.5, 0.02) && near(c2.eng[2].thr, 1), 'engine 4\'s lever dragged to idle: ctl.eng[3].thr 0, engines 2 and 3 as they were', JSON.stringify(c2.eng.map(e => e.thr)));
+  // the blue handle
+  check(near(I.airbrake(), 0) && CK.click(pk('airbrake'), 0) === true && near(I.airbrake(), 0.2), 'the blue handle: a click a fifth out', I.airbrake());
+  for (let i = 0; i < 4; i++) CK.click(pk('airbrake'), 0);
+  const fullOut = I.airbrake();
+  CK.click(pk('airbrake'), 0);
+  check(near(fullOut, 1) && near(I.airbrake(), 0), 'the blue handle: five clicks full out, the sixth back in', fullOut + ' -> ' + I.airbrake());
+  drag(CK, pk('airbrake'), 90);
+  const c3 = ctl();
+  check(near(I.airbrake(), 0.6, 0.02) && near(c3.airbrake, 0.6, 0.02), 'the blue handle dragged 90 px up: 0.6 out, and ctl.airbrake carries it', c3.airbrake);
+  // the hand brake lever
+  CK.park = false;
+  check(CK.click(pk('hbrake'), 0) === true && CK.park === true, 'the hand brake lever: a click sets the parking brake');
+  sim.ctl.brake = 0; CK.frame(1 / 60, sim, { t: 1 });
+  check(sim.ctl.brake === 1, 'the hand brake lever: ...and the frame holds the mains (ctl.brake 1)', sim.ctl.brake);
+  CK.click(pk('hbrake'), 0);
+  check(CK.park === false, 'the hand brake lever: a second click releases it');
+} catch (e) { check(false, 'B threw: ' + (e && e.stack || e).toString().split('\n').slice(0, 3).join(' / ')); }
+try {
+  const F = rig(false);
+  F.CK.sw.fuel = 0; F.CK.frame(1 / 60, F.sim, { t: 1 });
+  check(F.stops.some(s => s[1].running === false), 'a fuel build: the selector at OFF stops the engine (the valve, as before)');
+  const B = rig(true);
+  const was = B.CK.sw.fuel, did = B.CK.dashAction('fuelSel');
+  check(!did && B.CK.sw.fuel === was, 'a battery build: the fuel selector\'s key does nothing (no valve)', 'did ' + did + ', fuel ' + was + ' -> ' + B.CK.sw.fuel);
+  B.CK.sw.fuel = 0; B.CK.frame(1 / 60, B.sim, { t: 1 });
+  check(!B.stops.some(s => s[1].running === false) && B.eng[0].running, 'a battery build: a selector at OFF never stops the motor', JSON.stringify(B.stops));
+} catch (e) { check(false, 'B (fuel) threw: ' + (e && e.stack || e).toString().split('\n').slice(0, 3).join(' / ')); }
+
+// ---- C + D: the layers ------------------------------------------------------------------------------------------------
+let SH = null, W = null;
+const layers = () => {
+  if (SH) return W;
+  SH = require(path.join(__dirname, '_scene_headless.js'));
+  for (const f of ['_bay_site.js', '_vessel_gen.js', '_vessel_mesh.js', '_cage_energy.js']) SH.EXCLUDE.delete(f);
+  const C0 = SH.context({ include: SH.WHOLE_LAYERS });
+  SH.stubCanvas();
+  check(!C0.errors.length, 'the headless layers load (the crew and the panel included)', C0.errors.length ? C0.errors[0] : '');
+  W = C0.ctx;
+  return W;
+};
+console.log('C. the brakes\' counterpart (brakeModel)');
+{
+  const W2 = layers(), GG = W2.GEAR_GEN;
+  const on = P => GG.brakeModel(P).on;
+  check(!on({ hullOn: 1, s1On: 0, s1Brake: 1 }), 'a pure hull (s1On 0) brakes nothing');
+  check(!on({ gearFloats: 1, s1On: 1, s1Brake: 1 }) && !on({ gearFloats: 1, s1On: 0, s1Brake: 1 }), 'plain floats brake nothing');
+  check(on({ hullOn: 1, s1On: 1, s1Brake: 1 }) && on({ gearFloats: 1, fltAmph: 1, s1Brake: 1 }) && on({ s1Brake: 1 }) && on({}) && on({ whBrake: 2 }),
+    'a wheeled hull, amphibious floats, a landplane (and one with no rows) and a car keep their brakes');
+  check(!on({ s1Brake: 0 }), 'brakes off on the mains stay off');
+}
+if (!FAST) {
+  console.log('D. the cards as built');
+  const W2 = layers();
+  const LB = require('./_load_build.js');
+  const ce = console.error, cw = console.warn, clg = console.log;
+  const build = (file, over) => {
+    const doc = JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
+    const spec = LB.gameSpec(doc);
+    if (spec.ref) delete spec.ref;
+    console.error = () => {}; console.warn = () => {}; console.log = () => {};
+    let r = null, err = null;
+    try { r = SH.sceneBuild(JSON.parse(JSON.stringify(spec)), { over: over || {}, garage: spec, inGame: true }); } catch (e) { err = e; }
+    console.error = ce; console.warn = cw; console.log = clg;
+    if (err || !r) { check(false, file + ': built', String(err && err.message || err)); return null; }
+    if (r.errors && r.errors.length) console.log('    (' + path.basename(file) + ': ' + r.errors.length + ' layer errors, first: ' + String(r.errors[0]).split('\n')[0].slice(0, 160) + ')');
+    const has = nm => { let n = 0; r.scene.traverse(o => { if (o.name === nm || o.name.lastIndexOf(nm + '#', 0) === 0) { let v = true; for (let q = o; q; q = q.parent) if (q.visible === false) v = false; if (v) n++; } }); return n; };
+    const CR = W2.CAGE_CREW || {}, PL = W2.CAGE_PANEL && W2.CAGE_PANEL.last ? W2.CAGE_PANEL.last() : null;
+    return { r, has, spots: (CR.spots || []).map(s => s.key), spotObjs: CR.spots || [], A: CR.A, layout: PL && PL.layout ? PL.layout : PL };
+  };
+  const CARDS = {
+    cub: 'builds/cub_2026-09-20_corrected.json', elec: 'builds/candidates/electric_trainer.json', arch: 'builds/archaeopteryx_2026-11-10.json',
+    hull: 'builds/boatlab/aftBlade.json', floats: 'builds/cessna172r_floats_2026-11-08.json', ls4: 'builds/candidates/ls4_2026-11.json',
+    pc6amph: null, dc3: 'builds/candidates/dc3_2026-10.json', risen: 'builds/player/risen_2026-12-04.json'
+  };
+  {   // the plane list's own rows for the two that move about (row 4 the C172 floats (career), row 58 the PC-6 on Wiplines)
+    const L = JSON.parse(R('builds/lists/plane_lists.json'));
+    const row = n => (L.planes || []).find(p => p.n === n);
+    if (!fs.existsSync(path.join(ROOT, CARDS.floats)) && row(4)) CARDS.floats = row(4).file;
+    if (row(58)) CARDS.pc6amph = row(58).file;
+  }
+  const t0 = Date.now();
+  const cub = build(CARDS.cub);
+  if (cub) {
+    check(cub.has('edCtl_fuel') === 1, 'the Cub (fuel): its fuel selector', cub.has('edCtl_fuel'));
+    check(cub.has('edCtl_brake') === 1, 'the Cub (disc brakes): its parking brake knob', cub.has('edCtl_brake'));
+  }
+  for (const [k, lab] of [['elec', 'the Electric trainer'], ['arch', 'the Archaeopteryx-alike']]) {
+    const b = build(CARDS[k]);
+    if (b) check(b.has('edCtl_fuel') === 0, lab + ' (a battery build): no fuel selector', b.has('edCtl_fuel'));
+  }
+  for (const [k, lab] of [['hull', 'Boat lab: Aft blade pusher (a pure hull)'], ['floats', 'the C172 on plain floats']]) {
+    const b = CARDS[k] && build(CARDS[k]);
+    if (b) check(b.has('edCtl_brake') === 0, lab + ': no parking brake knob (no wheels to brake)', b.has('edCtl_brake'));
+  }
+  if (CARDS.pc6amph) { const b = build(CARDS.pc6amph); if (b) check(b.has('edCtl_brake') === 1, 'the PC-6 on amphibious Wiplines: its parking brake knob (wheels in the floats)', b.has('edCtl_brake')); }
+  const hb = build(CARDS.cub, { brkCtl: 2 });
+  if (hb) {
+    const sp = hb.spotObjs.find(s => s.key === 'hbrake');
+    let d = null;
+    if (sp) { sp.obj.updateWorldMatrix(true, false); const p = new W2.THREE.Vector3().setFromMatrixPosition(sp.obj.matrixWorld);
+      const seat = hb.r.scene.getObjectByName('cageLayer:crew'); if (seat) { const q = new W2.THREE.Box3().setFromObject(seat); d = q.distanceToPoint(p); } }
+    check(!!sp && d != null && d < 0.30, 'the Cub with the hand lever (brkCtl 2): its grip published (CAGE_CREW.spots hbrake), in the cabin', sp ? 'spot ' + (d == null ? '?' : d.toFixed(3) + ' m off the crew') : 'spots ' + JSON.stringify(hb.spots));
+  }
+  const dc3 = build(CARDS.dc3);
+  if (dc3) check(dc3.has('edCtl_throttle2') >= 1, 'the DC-3-alike: its second engine lever (the pick regex takes it)', dc3.has('edCtl_throttle2'));
+  for (const [k, lab] of [['ls4', 'the LS4-alike'], ['risen', 'the Risen']]) {
+    const b = build(CARDS[k]);
+    if (!b) continue;
+    const L = b.layout, over = L ? (L.overflow || []).concat(L.extraOverflow || []) : null;
+    check(b.has('edGauge_gear') === 1 && over && !over.includes('gear'), lab + ' (retracts, a full plate): its gear selector drawn, none in the overflow' + (L && L.gear && L.gear.under ? ' (under the plate)' : ''),
+      'edGauge_gear ' + b.has('edGauge_gear') + ', overflow ' + JSON.stringify(over));
+    if (k === 'ls4') check(b.has('edCtl_brake') === 0, 'the LS4-alike (the sailplane\'s drum, the blue handle\'s brake): no parking brake knob', b.has('edCtl_brake'));
+  }
+  console.log('  (cards built in ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s)');
+}
+console.log('GATE COCKPITCTL: ' + (FAIL ? 'FAIL (' + FAIL + ')' : 'PASS'));
+process.exit(FAIL ? 1 : 0);

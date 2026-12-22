@@ -857,6 +857,10 @@ const GATES = [
   // PERF-SLIDERS: the dash's gear selector placed by the cheap search (_panel_gen.js placeGear: the plate's outline asked
   // once a column) stands where the plain search put it - 2 000 random dashes, the old function kept in the check
   { id: 'PANELGEAR', file: '_panel_gear_check.js', tier: 'core', wall: 120 },
+  // WS-492 (the user 22 Dec: "all inside controls are clickable, appear when their counterpart is selected only"): the
+  // picks (engines 2-4, the blue handle, the hand brake's grip) fire their actions and move the sim; no fuel selector on a
+  // battery build, no parking brake where no wheel brakes; a full plate's gear selector under it (the Risen, the LS4-alike)
+  { id: 'COCKPITCTL', file: '_cockpit_ctl_check.js', tier: 'core', wall: 600 },
   // G2071 (GARAGE-LAPTOP): the shed's shadow cache (shed_shadow.js) draws what the full pass draws - per light, the bake's
   // casters + the live pass's == the full pass's, each once (at rest, a prop moved, a prop hidden, a lamp moved, the key
   // held by the day's step); retro's shed frame under 40 % of the full pass's draws (the page in node, the Jodel)
