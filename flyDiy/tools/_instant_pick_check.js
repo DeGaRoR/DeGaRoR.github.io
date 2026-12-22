@@ -61,7 +61,9 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     const long = () => { U.sheetKeep = false; W.RELEASE_FAST_OFF = true; W.EDITLOCAL_OFF = true; cgPin = cgUsed;
       try { U.build(); } finally { U.sheetKeep = true; W.RELEASE_FAST_OFF = false; W.EDITLOCAL_OFF = false; cgPin = null; } };
     // the pick rows the editor shows now: id p_<key>, a select, a checkbox, or a stepper's text field between its - and +
-    const vis = e => e && e.offsetParent !== null && !e.disabled;
+    // shown: enabled and no ancestor hidden by its style (a row its `when` hides, a group the expert switch hides); a row
+    // in a folded group counts - the builder unfolds it (the node page's offsetParent is null inside a folded <details>)
+    const vis = e => { if (!e || e.disabled) return false; for (let n = e; n && n !== D; n = n.parentNode) if (n.style && n.style.display === 'none') return false; return true; };
     const rowsNow = () => {
       const out = [];
       for (const e of D.querySelectorAll('[id^="p_"]')) {

@@ -1856,6 +1856,13 @@ let RELEASE = false;
 // as a release's (G1451: what moved, what a preview left stale) with the float layer always run. buildCg() is that build
 // (_cage_energy's handshake calls it, after the hand is off the sliders)
 let CG_ONLY = false;
+// EDIT-LOCAL (22 Dec 2026): the build is a pick's (mkRow pick, buildPick) - a release with no drag before it. A pick whose
+// plan reaches the gear or the floats goes whole (PICK_WHOLE): GATE INSTANTPICK found three such picks on the DC-3 that
+// did not land where the whole build lands - the gear's fold kind (the nacelle wells' skin on the other shader branch,
+// AEROSKIN_SURF), the floats ticked (the wing tanks laid out 1.5 % off), the gear lever (the wing wells cut from another
+// pose, the spec) - and a whole build is what those picks always were. Every other pick keeps the plan.
+let PICK = false;
+const PICK_WHOLE = new Set(['gear', 'float']);
 function buildCg() { CG_ONLY = true; try { build(); } finally { CG_ONLY = false; } }
 // EDIT-LOCAL (22 Dec 2026): A PICK MADE OUTSIDE THE ROWS - the instruments' list (a dial ticked, a tier, the units): a
 // release, as a row's pick is (mkRow pick), with the layers named run as well - they read state no P key holds (the
@@ -1866,8 +1873,8 @@ function buildPick(force) {
   if (!U || U.pickFast === false) { build(); return; }
   const rf0 = U.releaseForce;
   if (force && force.length) U.releaseForce = (Array.isArray(rf0) ? rf0 : []).concat(force);
-  geBegin(); RELEASE = true;
-  try { build(); } finally { RELEASE = false; U.releaseForce = rf0; geEnd('pick', 'instruments'); }
+  geBegin(); RELEASE = true; PICK = true;
+  try { build(); } finally { RELEASE = false; PICK = false; U.releaseForce = rf0; geEnd('pick', 'instruments'); }
 }
 function dragSettleSoon() {
   if (DRAG_T) clearTimeout(DRAG_T);
@@ -2692,7 +2699,8 @@ function* buildSteps() {
     // TURNED (the mount's rotation, to 1e-6) sends the release whole. GATE INSTANTREL's s1Z rows hold it.
     const rotOf = k => { const e = String(k).split(','); return e.length === 16 ? [0, 1, 2, 4, 5, 6, 8, 9, 10].map(i => (+e[i]).toFixed(6)).join(',') : String(k); };
     const sitTurned = !!(rplan && CRAFT_KEY != null && rotOf(craftKey()) !== rotOf(CRAFT_KEY) && !rplan.why.includes('sheet') && !(Array.isArray(RF) && RF.length));
-    if (rplan && !crewMoved && !wingMoved && !sitTurned) {
+    const pickGear = !!(rplan && PICK && CH.layers.some((l, i) => rplan.run[i] && PICK_WHOLE.has(l.name)));
+    if (rplan && !crewMoved && !wingMoved && !sitTurned && !pickGear) {
       // PHONE-EDIT-PERF: THE CRAFT FRAME FROM WHERE THE LAST DRAW PUT THE MOUNT - what a whole build measures before its layers
       // (G1301; G1443's deformed drag measures it the same way after its draw). The layers that publish in it (the
       // weathering's sources: applyWeather, every release) then publish in this one
@@ -2725,7 +2733,7 @@ function* buildSteps() {
       }
       return;
     }
-    RELEASE_INFO.whole++; RELEASE_INFO.last = { whole: crewMoved ? 'the crew moved in the drag' : wingMoved ? 'the wing moved under its engines' : sitTurned ? 'the sit turned under the crew' : (why || 'no plan') };
+    RELEASE_INFO.whole++; RELEASE_INFO.last = { whole: crewMoved ? 'the crew moved in the drag' : wingMoved ? 'the wing moved under its engines' : sitTurned ? 'the sit turned under the crew' : pickGear ? 'a pick that reaches the gear' : (why || 'no plan') };
     GE.why = RELEASE_INFO.last.whole;
   }
   LAST_SHEET = built;
@@ -3304,8 +3312,8 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
   // picks the rows and builds the same rows the long way. `CAGE_UI.pickFast = false`: the whole build, as before.
   const pick = v => {
     if (window.CAGE_UI && window.CAGE_UI.pickFast === false) { oninput(v); return; }
-    GE.key = k; geBegin(); RELEASE = true;
-    try { oninput(v); } finally { RELEASE = false; geEnd('pick', k); }
+    GE.key = k; geBegin(); RELEASE = true; PICK = true;
+    try { oninput(v); } finally { RELEASE = false; PICK = false; geEnd('pick', k); }
   };
   if (names && !isTwoNames) {            // ---- dropdown ----
     meta.kind = 'select';
