@@ -1,0 +1,8 @@
+job: nine64-b (* Pilot)
+ref: d39611a2072aa77f9f3200e63b07512f40832be7 (claude/nine-strips, its built files committed: no build; replaces nine63-b and labend-4, both dropped unrun) in /workspace/wt
+cmd (from flyDiy, capped at 4 h outside): node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=GEN,PILOT,PILOTCANFLY,TAKEOFF,PILOTACT,TAXICLEAR,LINEUP,SLOPE,TAILWHEEL,MONOWHEEL,FLIGHTQ,PROFILE,DESTTO,ROUTE,STOL,APSMOOTH,SPITFIX,GEAR,HEADING
+a gate whose section shows a killed child or has no GATE line runs once more alone (--jobs=1): L01_rerun_<GATE>.log
+start: 2026-12-22T12:49:45Z
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD d39611a2072aa77f9f3200e63b07512f40832be7, checked (/workspace/wt)
+end: 2026-12-22T16:06:19Z
