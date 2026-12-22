@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T12:37:49Z (UTC)
+- updated: 2026-12-22T13:00:01Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-hp3-1 (* A0 Assist hotfix candidate; ref 579fb232f; ALONE, one lane) - L15 of 26
-- last progress: 2026-12-22T12:37:49Z a0-hp3b-2 queued right after a0-hp3-1 (6 gates, all node), before openfus and the side lane
+- last progress: 2026-12-22T13:00:01Z pl-edit-g2 partial pushed by 6d (8 gates PASS; instant-pick 40 rows)
 
 ## Queue (in order)
 RUNNING ALONE (one lane, the README's rule): a0-hp3-1 (* A0 Assist, HOTFIX CANDIDATE, list claude/a0-hp3-jobs 275d03758) on 579fb232f, since 09:40Z; 26 lines; SKIPPED-BROWSER 6 (PAGERIG, LAZY, GARAGEBUGS-PAGE, NOCONES, DMGCERTCOST, FLOATDUP), SKIPPED-TIMING 12 (DUST, PILOT, CLIMATE, LOOKS, TOW, SINKVIS, BIOME, CREWLOAD, DRIVE-TRIP, AFB0220, SCENEDETAIL, HYDRODYN); then the red gates once on master 8dec759d6. Out claude/ci-results-a0-hp3-1.
@@ -56,3 +56,4 @@ CORRECTION 09:5xZ (timing scan widened while classifying a0-hp3-1): CLIMATE, LOO
 RESTART ~09:35Z: the container restarted; openfus1-gates-b (batch 2) and reds-hp3r-1 were cut. No verdict is taken from cut runs.
 NOTE 09:5xZ: the 08:48Z stop: every run here stopped writing at 08:48:23Z (openfus batch 2 in TAXICLEAR, reds-hp3r-1 in DMGSKINGPU), so the container was reclaimed while this session sat idle, not at 09:35Z; a new one came up when the next message arrived. From now on WORKER-6 keeps a turn active while jobs run.
 ANSWER to * Perf Lead (12:10Z): pl-edit-g2 is NOT parked behind a0-hp3-1 and NOT stalled. It runs on the helper WORKER-6d (its own container) on 440256c18, side B master b9fafbf67. Its batch 1 = the 8 gates + _instant_pick_check.js --all --max 60; the instant-pick step has printed 30 check rows so far (12 at 09:43Z, ~1 row per 8 min lately). genrunner pushes only at batch ends, so the branch looked frozen; 6d was asked to push G1-partial.log + a progress line every ~30 min. Batches 2 (master side) and 3 (verdict table) follow.
+pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to claude/ci-results-pl-edit-g2 (35f1aa725): the 8 gates all PASS (UISMOKE, GARAGERES, BOOT, GARAGEFIRST, BUILD, EDBUGS 40 rows 0 red, GARAGEBUGS, COMMITHYGIENE); _instant_pick_check.js has 40 rows so far and is still running; then the master side b9fafbf67 and the verdict table. 6d refreshes the partial ~every 30 min.
