@@ -1,0 +1,7 @@
+sidecap-3 (WORKER-8): world/road-side 10914f8f8, built; PAVEMENT CONTACT TERRAINMATCH --jobs=2. Compared with sidecap-1 (f8e7df6dc), sidecap-2 (28f412816), master 8dec759d6 (sidelate-1's master log). Verdicts from each gate's own GATE line; red rows word for word.
+
+PAVEMENT      sidecap-3 PENDING | sidecap-1 FAIL | sidecap-2 FAIL | master PASS
+CONTACT       sidecap-3 PENDING | sidecap-1 FAIL | sidecap-2 FAIL | master FAIL
+TERRAINMATCH  sidecap-3 PENDING | sidecap-1 FAIL | sidecap-2 FAIL | master FAIL
+
+totals (sidecap-3): 3 PENDING; RUNNING
