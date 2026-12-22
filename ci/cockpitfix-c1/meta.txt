@@ -1,0 +1,11 @@
+job: cockpitfix-c1
+ref: 32b72611f5a399978ceb061271ad400b359b3b23
+HEAD (checked out, detached): 32b72611f5a399978ceb061271ad400b359b3b23
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T06:59:04Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+commands (cwd = repo root of the worktree):
+  node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2  --only=COCKPITCTL,PANELGEAR,INPUT,GEAR,BRAKEDRAW,RETRACT,CREWSEATS,CREWLOAD,CREWSYM,SEATS,CABIN,JOIN,SAVE,PARTS,SKISEL,WATERTANK,TOW,FLOATKIT,TAILWHEEL,SAILPLANE,ENGINELESS,COMMITHYGIENE
+runner: WORKER-10 (cloud), node only
