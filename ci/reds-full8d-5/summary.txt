@@ -135,7 +135,29 @@ DESIGNCHECK      FAIL       line 6
     | DESIGNCHECK: 31/32 ok, 1 FAIL
 TANKMOUNT        PASS       line 6
     GATE TANKMOUNT: PASS
-line 7: running (not counted yet)
+NIGHTEXPOSURE    PASS       line 7
+    GATE NIGHTEXPOSURE: PASS
+PHONETAP         FAIL       line 7
+    GATE PHONETAP: FAIL (2)
+    | [1.2s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+    | [1.8s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+FMIST            PASS       line 7
+    GATE FMIST: PASS
+LIGHT            PASS       line 7
+    GATE LIGHT: PASS
+ROLLANIM         PASS       line 7
+    GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+    GATE ROLLANIM: PASS
+DMGSETTLE        FAIL       line 7
+    GATE DMGSETTLE: FAIL
+    |   FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+    |   FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+    |   FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+SHEDSHADOW       PASS       line 7
+    GATE SHEDSHADOW: PASS
+LINKFLEX         PASS       line 7
+    GATE LINKFLEX: PASS
+line 8: running (not counted yet)
 
-gate rows so far: PASS 52 / FAIL 6 / NO VERDICT 0 / SKIP 0
+gate rows so far: PASS 58 / FAIL 8 / NO VERDICT 0 / SKIP 0
 DERIVED planes: PASS 0 / FAIL 0 / NO VERDICT 0

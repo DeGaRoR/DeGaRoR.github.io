@@ -6,7 +6,7 @@ build: none (--no-build; the ref is built)
 list: full8d/reds-full8d-5.txt @ 3dfee2d6196a2dbecc3419bb99d4c23badd95bb5
 nproc=4
                total        used        free      shared  buff/cache   available
-Mem:              15           1           6           0           7          14
+Mem:              15           2           6           0           7          13
 Swap:              0           0           0
 
 commands (in order):
@@ -40,3 +40,5 @@ line 05 start 2026-12-22T12:31:42Z end 2026-12-22T12:50:58Z exit 1 :: node tools
 LINEDONE 5
 line 06 start 2026-12-22T12:50:58Z end 2026-12-22T12:56:58Z exit 1 :: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNCHECK,TANKMOUNT
 LINEDONE 6
+line 07 start 2026-12-22T12:56:58Z end 2026-12-22T13:08:50Z exit 1 :: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,PHONETAP,FMIST,LIGHT,ROLLANIM,DMGSETTLE,SHEDSHADOW,LINKFLEX
+LINEDONE 7
