@@ -15,7 +15,7 @@ ROUNDTRIP     | FAIL (5)                           | FAIL (5)                   
 MIRROWN       | PASS                               | PASS                               | 
 GFX           | PASS                               | PASS                               | 
 LOOKS         | PASS                               | PASS                               | 
-LIGHT         | -                                  | -                                  | 
+LIGHT         | PASS                               | PASS                               | 
 SCENERYED     | -                                  | -                                  | 
 TERRAINMATCH  | -                                  | -                                  | 
 WATERRAMP     | -                                  | -                                  | 

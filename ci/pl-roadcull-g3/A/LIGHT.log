@@ -1,0 +1,10 @@
+=== LIGHT ===
+sources: shed 7 [key lamps desk stove panels env sky], world 6 [sun hemi env sky runway lamps]; ground bounce 1
+GATE LIGHT: PASS
+
+──────── summary ────────
+LIGHT     PASS    10.4 s
+total             10.4 s
+
+BATTERY: PASS
+(exit 0, 22:57:13)
