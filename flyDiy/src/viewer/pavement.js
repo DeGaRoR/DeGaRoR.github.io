@@ -726,7 +726,9 @@ const PAVEMENT = (() => {
     const FREE = new Int8Array(nU * nV), free = k => { if (!FREE[k]) FREE[k] = out[k % nV] && !(o.liftAt && o.liftAt(pos[k * 3], pos[k * 3 + 2]) < 1) ? 1 : -1; return FREE[k] > 0 ? 1 : 0; };   // (asked only where something would rise)
     for (let i = 0, k = 0; i < nU; i++) for (let j = 0; j < nV; j++, k++) {
       if (!out[j] || !bent[i * 2 + (j > e0 ? 1 : 0)]) continue;
-      const y = at(pos[k * 3], pos[k * 3 + 2]) + SIDE.over;
+      // (WS-369, A0 22 Dec: capped as the pass between the vertices is - SIDE.cap. Uncapped, the coast roads' outer rows over the sea
+      // (the true ground the seabed, -5 m) climbed 5-9 m to the drawn shore: mk_r_graveyard 8.9 m, r5 6.6 m - 1,723 vertices over 0.5 m of 3.1 M)
+      const y = Math.min(at(pos[k * 3], pos[k * 3 + 2]) + SIDE.over, pos[k * 3 + 1] + SIDE.cap);
       if (y > pos[k * 3 + 1] && free(k)) pos[k * 3 + 1] = y;
     }
     // between the vertices: each border triangle at its edges' quarters and its inside

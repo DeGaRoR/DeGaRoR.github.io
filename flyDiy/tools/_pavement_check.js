@@ -146,6 +146,11 @@ const hAt = (x, z) => 20 + 3 * Math.sin(x / 90) + 2 * Math.cos(z / 70);
   const p1 = on.attributes.position.array, p0 = off.attributes.position.array, q = on.attributes.aPav.array; let moved = 0, low = 0;
   for (let k = 0; k < p1.length / 3; k++) { if (q[k * 4 + 2] >= -1e-6 && p1[k * 3 + 1] !== p0[k * 3 + 1]) moved++; if (p1[k * 3 + 1] < p0[k * 3 + 1] || p1[k * 3] !== p0[k * 3] || p1[k * 3 + 2] !== p0[k * 3 + 2]) low++; }
   verdict(moved === 0 && low === 0 && on.index.count === off.index.count, `road's border: the road and its edge do not move (${moved} vertices), the border only rises (${low} otherwise), ${on.index.count / 3} triangles either way`);
+  // (WS-369) no vertex rises more than SIDE.cap - a deep drop beside the road (the coast's seabed under the outer rows) is not climbed
+  { const deep = (x, z) => { const v = side(x, z); return Math.abs(v) > 4.5 ? 20 - 8 : 20; };
+    const od = Object.assign({}, o, { heightAt: deep }), d1 = P.roadGeometry(THREE, od), d0 = P.roadGeometry(THREE, Object.assign({}, od, { side: false })), q1 = d1.attributes.position.array, q0 = d0.attributes.position.array; let mx = 0, any = 0;
+    for (let k = 1; k < q1.length; k += 3) { const L = q1[k] - q0[k]; if (L > mx) mx = L; if (L > 1e-6) any++; }
+    verdict(any > 0 && mx <= P.SIDE.cap + 1e-4, `road's border: beside an 8 m drop no vertex climbs more than SIDE.cap ${P.SIDE.cap} m (${any} raised, the most ${f(mx * 1000, 0)} mm)`); }
   const over = P.roadGeometry(THREE, Object.assign({}, o, { liftAt: () => 0 })), over0 = P.roadGeometry(THREE, Object.assign({}, o, { liftAt: () => 0, side: false }));
   verdict(over.attributes.position.array.every((y, k) => y === over0.attributes.position.array[k]), "road's border: over another pavement it stays as it was");
   const PRES = /const PL = \{ res: \[(\d+),/.exec(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_premises.js'), 'utf8'));
