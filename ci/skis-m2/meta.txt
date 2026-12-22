@@ -1,0 +1,12 @@
+SHA: b9fafbf677f9fcfe2038fc0f3a1dc6038607798a
+HEAD check: git rev-parse HEAD in worktree = b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (match)
+origin/master at start: b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (fetched: git fetch -q origin master:refs/remotes/origin/master)
+UTC start (build): Tue Dec 22 05:10:45 UTC 2026
+UTC start (gates): Tue Dec 22 05:10:49 UTC 2026
+UTC end: Tue Dec 22 06:17:57 UTC 2026
+CPUs: 4
+Commands:
+  git worktree add --detach <wt> b9fafbf677f9fcfe2038fc0f3a1dc6038607798a
+  node flyDiy/tools/build.js   (exit 0, not committed; build.log)
+  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=INPUT,SKIS,SKISEL,PANEL,PANELGEAR,UISMOKE,GEAR,GEARFALL,RETRACT,FLAPS,SIMWORKER,PILOTACT,SKISFLY,SKISARDENT,SNOWFLY,PILOT,PILOTCANFLY
+  battery exit line: BATTERY: FAIL — never deliver red.
