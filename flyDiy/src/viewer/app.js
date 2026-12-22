@@ -24767,11 +24767,16 @@
   // B9 (G1021): the table's three - the snapshot (G680: its builds a task each), C4a's bake, the spec applied - so the
   // boot commits the aeroplane exactly as a roll-out does, and records the build it committed (the first roll-out skips them)
   const bootTrip = tripOpen('boot');
-  const bootTripStep = id => { const s = TRIP_BY[id]; bootStep(s.id, s.label, s.w, () => tripRun(s, bootTrip)); };
+  // (bid: the boot screen's own id when the trip step's clashes with a boot step's - 'restore' is also the certificate's)
+  const bootTripStep = (id, bid) => { const s = TRIP_BY[id]; bootStep(bid || s.id, s.label, s.w, () => tripRun(s, bootTrip)); };
   // B9 (G1020): THE WORLD, IN THE ONE LOADING - its build, the town and its parked aeroplanes, the forest ring, the world
   // at rest round the stand - BEFORE the build is committed: the parked aeroplanes' captures put the player's build back
   // through the editor, and the build's export moves after them; committed first, the first roll-out found it changed
   if (!GARAGE_ONLY && !GF_BOOT) for (const id of ['world', 'town', 'parking', 'trees', 'ring', 'settle']) bootTripStep(id);   // G2100
+  // ROUNDTRIP (22 Dec): the roll-out's 'restore' step (RESTORE, 13 Nov: the side hangars at their stages) joined TRIP_STEPS
+  // but never this list, so its key was first recorded by roll-out 1, which ran it ("ran restore"); recorded here, the first
+  // roll-out finds it unchanged (garage-first's GF_IDS always had it; the phone's trip turns it off by its own `when`)
+  if (!GARAGE_ONLY && !GF_BOOT) bootTripStep('restore', 'hangars');
   // THE PARKED AEROPLANES (G411): the world's aircraft objects were stood as
   // empty holders at the world step (the editor did not exist yet); each is
   // captured now through the editor - a round trip, the user's build put back
