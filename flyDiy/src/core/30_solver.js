@@ -3616,7 +3616,7 @@ function makeSim(def, world) {
     // asserted.
     const PS = atmosPropScale(sig, ASP, FLAT, CRIT);
     out.rho = rho; out.sigma = sig; out.easK = easK;
-    if (subOut) { out.densityAlt = AIR.densityAlt(hAir); out.oatC = AIR.T(hAir) - 273.15; }   // (subOut: readouts, the last substep's)
+    if (subOut || roPass) { out.densityAlt = AIR.densityAlt(hAir); out.oatC = AIR.T(hAir) - 273.15; }   // (subOut: readouts, the last substep's; roPass: the frame's last pass, AEROSTEP)
     out.powerK = PS.power; out.thrustK = PS.kT;
 
     // world samples: ONE terrain height (ground effect) and ONE wind vector
@@ -3665,7 +3665,7 @@ function makeSim(def, world) {
       // Tper * nE spread evenly, to the bit.
       const lev = LEV;
       const EO = ENG_OF, cnt = ENG_CNT;   // (constant per def: hoisted, PHYSICS PERF 2026-09-24)
-      const Ti = out.thrustPer; Ti.length = nE;
+      const Ti = out.thrustPer; if (Ti.length !== nE) Ti.length = nE;   // (PHYS-FAST: a length write every substep is not free)
       T = 0;
       for (let i = 0; i < nE; i++) {
         // the panel arc: a stopped engine pulls nothing (every engine runs
@@ -3766,7 +3766,7 @@ function makeSim(def, world) {
         if (!probe) aicFresh = false;
       }
       applyInduction();
-      if (subOut) out.tailEps = out.V > 0.5 ? measureTailEps() / out.V : 0;
+      if (subOut || roPass) out.tailEps = out.V > 0.5 ? measureTailEps() / out.V : 0;
     } else out.tailEps = 0;
     GamPrev.set(Gam);
 
@@ -4815,18 +4815,18 @@ function makeSim(def, world) {
     // between two spare nodes
     bmW = BEAM_SIMD_ON && n + 2 <= BEAM_SIMD_N && nb <= BEAM_SIMD_B ? beamSimd() : null;
     if (bmW === null) return;
-    const W = bmW;
+    const W = bmW; bmWF = W.F.subarray(0, N3B);   // (PHYS-FAST: the module's forces as one view, made once a frame, for the block copy back)
     for (let i = 0; i < nb; i++) { const j = i * 3; W.A[i] = bmA[i] * 8; W.B[i] = bmB[i] * 8; W.L0[i] = bmN[j]; W.K[i] = bmN[j+1]; W.C[i] = bmN[j+2]; W.T[i] = bmT[i] === 1 ? -1n : 0n; }
     if (nb & 1) { W.A[nb] = N3B * 8; W.B[nb] = (N3B + 3) * 8; W.L0[nb] = 1; W.K[nb] = 0; W.C[nb] = 0; W.T[nb] = 0n;
       for (let k = 0; k < 6; k++) W.P[N3B + k] = W.V[N3B + k] = W.F[N3B + k] = 0; W.P[N3B + 3] = 1; }
   }
   const N3B = n * 3, BEAM_SIMD_ON = !(P_.beamSimd === false);   // (params.beamSimd false: the plain loop, a gate's control)
-  let bmW = null;
+  let bmW = null, bmWF = null;
   function beamPassFlat() {
     if (bmW !== null) {
       bmW.P.set(p); bmW.V.set(v); bmW.F.set(f);
       if (bmW.run(nb) === 1) {
-        const F = bmW.F; for (let i = 0; i < N3B; i++) f[i] = F[i];
+        f.set(bmWF);   // (PHYS-FAST: the forces back in one block copy - the same numbers - not a loop of N3B)
         if (subOut) { const S = bmW.S; for (let i = 0; i < nb; i++) bmS[i] = S[i]; }
         return;
       }
@@ -4852,9 +4852,33 @@ function makeSim(def, world) {
     }
   }
   function beamStrains() { for (let i = 0; i < nb; i++) { const b = beams[i]; b.strain = (bmS[i] - b.L0) / b.L0 * b.sK; } }
+  // AEROSTEP (the user, 22 Dec, on the EliteBook's physics: "sounds tempting. The only thing I wanna avoid is a significantly
+  // different flight behaviour between workshop and world... If you think differences are minor over the small circuit, then OK"):
+  // THE AIR'S FORCES ARE WORKED OUT EVERY AERO_K-TH SUBSTEP, and held for the substeps between. The substeps are as many as the
+  // STRUCTURE asks (its stiffest member's stability bound, 4500 a second on the Cub); the air changes on the aeroplane's own time -
+  // a gust, a pitch, a roll - tens of milliseconds, so 1500 evaluations a second still sample it twenty times over its quickest
+  // motion. The aero pass was a third of the step. ONE MODEL FOR EVERYONE: the Lab and the full game, on every machine (never a
+  // weak-PC mode - the difference the user forbids). What is held is the pass's force on each node (the weight is not: it is
+  // written fresh every substep, the fuel burning); the pass keeps no clock of its own (no dt inside), so nothing integrates
+  // wrongly between. AERO_K 1 is the old stepping, every bit (the build's params.aeroStep, else the page's dev ?aerostep=1|3,
+  // FLYDIY_AEROSTEP - the worker's from its init -, else AEROSTEP_DEFAULT)
+  const AEROSTEP_DEFAULT = 3;
+  const AERO_K = Math.max(1, Math.min(6, (P_.aeroStep ?? (typeof FLYDIY_AEROSTEP === 'number' ? FLYDIY_AEROSTEP : AEROSTEP_DEFAULT)) | 0));
+  const fAero = AERO_K > 1 ? new Float64Array(n * 3) : null;
+  let aeroPh = 0;   // the substep's place in its group of AERO_K (0: the pass runs), back to 0 at every frame's start (step)
+  // AEROSTEP-RO (GATE AUDIO, REDS 22 Dec): the readouts aeroPass writes only on the frame's last substep (subOut) were never
+  // written when that substep held the air (out.oatC undefined). The frame's LAST PASS writes them instead: subLeft (the
+  // substeps left in the frame, this one counted, set by step's loops) <= AERO_K at a pass means no pass follows in the frame.
+  // Readouts only (nothing in a substep reads them): the forces and every hash unchanged.
+  let roPass = false, subLeft = 1;
   function substep(dt) {
     for (let i = 0; i < n; i++) { f[i*3]=0; f[i*3+1]=G*m[i]; f[i*3+2]=0; }
-    aeroPass(false);
+    if (AERO_K === 1) aeroPass(false);
+    else {
+      if (aeroPh === 0) { roPass = subLeft <= AERO_K; aeroPass(false); roPass = false; for (let i = 0, i3 = 0; i < n; i++, i3 += 3) { fAero[i3] = f[i3]; fAero[i3+1] = f[i3+1] - G*m[i]; fAero[i3+2] = f[i3+2]; } }
+      else for (let i = 0, i3 = 0; i < n; i++, i3 += 3) { f[i3] += fAero[i3]; f[i3+1] += fAero[i3+1]; f[i3+2] += fAero[i3+2]; }
+      if (++aeroPh === AERO_K) aeroPh = 0;
+    }
     // G1470: debris (every member broken) keeps its weight and nothing of the air's
     if (DMG.orphans.length) for (const i of DMG.orphans) { f[i*3] = 0; f[i*3+1] = G*m[i]; f[i*3+2] = 0; }
     if (out.trq) out.trqAero = trqOf();
@@ -5252,10 +5276,11 @@ function makeSim(def, world) {
     // G1898.10: no cut (always so with the layer off) - master's own loop, no per-substep flag
     // G1883 (DMG-WINDBREAK): an instrument's per-substep reader (sim.onSubstep) takes the second loop; unset, one compare a frame
     if (BEAM_FLAT && !armed && !postLive && subHook === null && !occRec && sub > 0) { beamFlatten(); bmFlat = true; }   // BEAM-FLAT
-    if (nCut0 === 0 && subHook === null && !occRec) for (let s = 0; s < sub; s++) { subOut = !bmFlat || s === sub - 1; substep(dt); simT += dt; burn(dt); }
+    aeroPh = 0; subLeft = 1;   // AEROSTEP: every frame's first substep works the air out
+    if (nCut0 === 0 && subHook === null && !occRec) for (let s = 0; s < sub; s++) { subOut = !bmFlat || s === sub - 1; subLeft = sub - s; substep(dt); simT += dt; burn(dt); }
     else for (let s = 0; s < sub; s++) {
       clMs = nCut0 > 0 && (armed || s === sub - 1);
-      subOut = !bmFlat || s === sub - 1;
+      subOut = !bmFlat || s === sub - 1; subLeft = sub - s;
       if (clMs) cutX();
       substep(dt);
       if (clMs) clCuts();

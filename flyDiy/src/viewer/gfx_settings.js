@@ -1135,6 +1135,7 @@
       const i = ORDER.indexOf(r.preset);
       if (i < 0) return { to: null, why: 'not a preset (' + r.preset + ')' };
       if (i === 0) return { to: null, why: 'the lightest preset already' };
+      if (r.floor && i <= ORDER.indexOf(r.floor)) return { to: null, why: 'the lightest rung of the full game already (' + r.floor + ')' };   // WS-455: the phone rung is the light experience's, never a step down
       return { to: ORDER[i - 1], why: (+r.fps).toFixed(1) + ' fps in the ' + r.kind + ' on ' + r.preset };
     }
     // the state the page is in: 'shed', 'ground' (the stand and the taxi), else null (in the air, under a screen, paused away)
@@ -1233,7 +1234,7 @@
       // editor's rebuilds, not the picture's - no reading (GARAGE-LAG's case is not the graphics card's)
       if (k === 'shed' && t - st.inputT < P.WIN_MS) { st.since = t - P.SETTLE_MS; return; }
       const m = measure(P.WIN_MS);
-      const r = Object.assign({ preset: S.preset, kind: k, stepped: st.stepped, explicit: explicit() }, m);
+      const r = Object.assign({ preset: S.preset, kind: k, stepped: st.stepped, explicit: explicit(), floor: (W.PROFILE && W.PROFILE.name === 'phone') ? null : 'potato' }, m);
       const d = decide(r); st.reading = Object.assign({ verdict: d.why }, m, { kind: k });
       // G1997b THE PLATEAU (A0, the laptop's ?diag: its card changed state mid-run, ~3x): a step needs TWO readings running under the
       // floor in the same state - one slow window (a clock ramp, a transient) is not a machine's class
@@ -1303,6 +1304,9 @@
   const GROUP_PAGE = { perf: 'display', light: 'sky', terrain: 'ground', water: 'water', sky: 'sky', post: 'effects', town: 'town', ui: 'ui' };
   const pages = () => { const named = new Set([].concat(...SCREEN.map(c => c.rows)).concat(['mirror'])), out = SCREEN.map(c => ({ k: c.k, label: c.label, rows: c.rows.slice() }));
     for (const g of GROUPS) for (const k of g.rows) if (!named.has(k)) { const pg = out.find(c => c.k === (GROUP_PAGE[g.k] || 'display')); pg.rows.push(k); named.add(k); }
+    // WS-458: the pages and rows that do nothing in the Workshop (profile.js WORKSHOP.gfxPage / gfxRow)
+    const P = W && W.PROFILE;
+    if (P && P.wsHide && P.workshop && P.workshop()) return out.filter(c => !P.wsHide('gfxPage', c.k)).map(c => Object.assign(c, { rows: c.rows.filter(r => !P.wsHide('gfxRow', r)) }));
     return out; };
   const SCREEN_LABEL = { aa: 'anti-aliasing', ground: 'ground textures', bands: 'forest detail', fps: 'frame rate', eye: 'auto exposure' };
   // the restart a row needs: 'always' (the page is rebuilt), 'on' (only turning it on), or none
@@ -1402,7 +1406,9 @@
   #gfxScreen .gsNav{display:block;overflow:hidden auto;border-right:1px solid var(--g-hair);border-bottom:0;padding:4px 6px}
   #gfxScreen .gsNav button{width:100%;min-height:36px;padding:6px 8px;font-size:12px;letter-spacing:0;white-space:normal}
   #gfxScreen .gsRow{grid-template-columns:130px minmax(0,1fr);gap:10px;padding:7px 0}}
-html.phone #gfxScreen :is(.gsRungs,.gsNav){scrollbar-width:none}html.phone #gfxScreen :is(.gsRungs,.gsNav)::-webkit-scrollbar{display:none}`;
+html.phone #gfxScreen :is(.gsRungs,.gsNav){scrollbar-width:none}html.phone #gfxScreen :is(.gsRungs,.gsNav)::-webkit-scrollbar{display:none}
+/* WS-455: the experience switch stays in the head on every screen (the sideways phone hides the head's other buttons) */
+#gfxScreen .gsHead .gsBtn.gsExp{display:inline-block;white-space:nowrap}`;
   const SCR = (() => {
     let root = null, P = null, cat = 'display', opts = {};
     const D = () => W.document;
@@ -1452,6 +1458,7 @@ html.phone #gfxScreen :is(.gsRungs,.gsNav){scrollbar-width:none}html.phone #gfxS
       const pp = pendingPreset(P), sug = suggested();
       const rungs = root.querySelector('.gsRungs'); rungs.textContent = '';
       for (const p of Object.keys(PRESETS)) {
+        if (p === 'laptop' && pp !== 'laptop' && S.preset !== 'laptop' && !(W.PROFILE && W.PROFILE.name === 'phone')) continue;   // WS-455: the phone rung is the light experience's, not the full game's (shown while it is the choice)
         const R = RUNG[p] || ['', PRESET_LABEL[p] || p, ''];
         const b = el('button', 'gsRung' + (pp === p ? ' on' : '')); b.type = 'button';
         b.appendChild(el('b', null, R[0])); b.appendChild(el('span', null, R[1])); b.appendChild(el('small', null, R[2]));
@@ -1497,6 +1504,14 @@ html.phone #gfxScreen :is(.gsRungs,.gsNav){scrollbar-width:none}html.phone #gfxS
       const head = el('div', 'gsHead'); head.appendChild(el('h2', null, 'Graphics'));
       if (W.WELCOME && W.WELCOME.recheck && !opts.noReload) { const b = el('button', 'gsBtn', 'Detect my computer'); b.type = 'button';
         b.title = 'read the graphics card and the memory again and pick the suggested rung'; b.onclick = () => W.WELCOME.recheck().then(p => { if (p && PRESETS[p] && root) pickPreset(p); }); head.appendChild(b); }
+      // WS-455 (the user 22 Dec: "an option in the menu for now, so it can be switched back"): THE EXPERIENCE, either way -
+      // remembered, and the page loaded again in it (profile.js expSwitch; the names are profile.js EXP)
+      if (W.PROFILE && W.PROFILE.expSwitch && W.PROFILE.EXP && !opts.noReload) {
+        const to = W.PROFILE.name === 'phone' ? 'desktop' : 'phone';
+        const b = el('button', 'gsBtn gsExp', 'Switch to ' + W.PROFILE.EXP[to]); b.type = 'button';
+        b.title = (W.PROFILE.EXP_WHY && W.PROFILE.EXP_WHY[to] || '') + ' - remembered; the game loads again';
+        b.onclick = () => W.PROFILE.expSwitch(to); head.appendChild(b);
+      }
       const measured = HW.last();
       if (measured && measured.to === S.preset && PRESETS[measured.from]) {
         const back = el('button', 'gsBtn', 'Back to ' + PRESET_LABEL[measured.from]);

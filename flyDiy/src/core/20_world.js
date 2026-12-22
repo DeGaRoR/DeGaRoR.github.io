@@ -250,6 +250,11 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   // sea lane (the analytic coordinates mean nothing on it)
   if (ISL) { aerodromes.splice(1); aerodromes[0].elev = PADH; }
   if (FLAT) { aerodromes.splice(1); aerodromes[0].surface = SURFACE.PAVED; }   // (the test field: HOME alone, at 0 - paved, WS-391: the user, 19 Dec)
+  // (the user 22 Dec: "give the test runway the same length as 13/31"): Jolene's 13/31 is 2325 m; the test strip keeps its heading, and its
+  // touchdown target stays 20 % in from the threshold it is landed over (G381), the same rule as before
+  // (then: "the apron is not at the start of the runway anymore... Should be at the start"): the end beside the apron and the hangar (x = x + len/2)
+  // stays where it was, the strip grows the other way
+  if (FLAT) { const h = aerodromes[0], e = h.x + h.len / 2; h.len = 2325; h.x = e - h.len / 2; h.tdz = [h.x - h.len / 2 + 0.2 * h.len, h.z]; }
   // an island with premises: the analytic HOME record goes the moment the
   // premises declare one (setPremises below); the shim record stays until then
   // landing meadows: blend terrain toward the height at each meadow centre.
@@ -922,13 +927,19 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
       obstacles.add({ x: b.x, z: b.z, yaw: -b.rot, y0: terrainH(b.x, b.z), shape: sh, tag: 'settle' });
     }
   }
+  // PHYS-FAST (Perf Lead, 22 Dec): the solver asks this every substep (75 a frame on the Cub) - nine keys built as strings and nine
+  // Map lookups each time. The grid is filled once above and never changes, so the same cell gives the same list in the same order:
+  // the last cell's answer is kept and handed out again while the aeroplane stays in it (the same numbers, the same order)
+  let tnCx = NaN, tnCz = NaN; const tnLast = [];
   function treesNear(x, z, out) {
-    out.length = 0;
     const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
+    if (cx === tnCx && cz === tnCz) { out.length = 0; for (let i = 0; i < tnLast.length; i++) out.push(tnLast[i]); return out; }
+    out.length = 0;
     for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
       const cell = grid.get(`${cx + a},${cz + b}`);
       if (cell) for (const i of cell) out.push(i);
     }
+    tnCx = cx; tnCz = cz; tnLast.length = 0; for (let i = 0; i < out.length; i++) tnLast.push(out[i]);
     return out;
   }
 

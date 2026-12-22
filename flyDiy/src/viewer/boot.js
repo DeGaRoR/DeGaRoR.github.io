@@ -119,17 +119,22 @@
   // cache - is the graphics driver's work and can take far longer than any step; the block says why, and
   // its bar counts the programs the driver has linked. While programs are pending the step is live: it re-arms
   // the idle watchdog and the hard one waits (a slow machine compiling is not a stuck boot; app.js's stall cap ends a hang).
-  function shaders(done, total, warm) {
+  // WS-452 (the user, 22 Dec: "It keeps updating total shader count from 20 to 120, so the bar is meaningless"): the TOTAL is
+  // known before the compile or not given at all - app.js's shaderProgress passes the count this pass ended on at its last
+  // visit (fixed for the whole load), or null on a first visit: then the block counts the programs ready without a total,
+  // and its bar and the main bar's step creep on time. pending: programs still linking (the watchdogs' "alive" without a total)
+  function shaders(done, total, warm, pending) {
     const box = $('bootShader');
     if (done === null || done === undefined) { B._shaderT = 0; B._shaderN = -1; if (box) box.hidden = true; return; }
-    if (done !== B._shaderN) { if (B._shaderN === undefined || B._shaderN < 0) rec('shaders', { total }); B._shaderN = done; }
-    if (done < total) { B._shaderT = now(); armWatch(); }   // the driver is still at it: alive (the caller's stall cap ends a hang)
-    if (total) sub(done / total);                           // G640: the compile step's own count moves the main bar too
+    const known = total > 0;
+    if (done !== B._shaderN) { if (B._shaderN === undefined || B._shaderN < 0) rec('shaders', { total: known ? total : null }); B._shaderN = done; }
+    if (pending === undefined ? (known && done < total) : pending) { B._shaderT = now(); armWatch(); }   // the driver is still at it: alive (the caller's stall cap ends a hang)
+    if (known) sub(Math.min(done / total, pending ? 0.99 : 1));   // G640: the compile step's own count moves the main bar too (never full while one links)
     if (!box) return;
     box.hidden = false;
     const bar = $('bootShaderBar'), fill = bar && bar.firstElementChild;
-    if (fill) fill.style.width = (total ? Math.min(100, done / total * 100) : 0).toFixed(1) + '%';
-    const n = $('bootShaderN'); if (n) n.textContent = done + ' / ' + total + ' shaders ready';
+    if (fill) fill.style.width = (known ? Math.min(pending ? 99 : 100, done / total * 100) : 0).toFixed(1) + '%';
+    const n = $('bootShaderN'); if (n) n.textContent = known ? Math.min(done, total) + ' / ' + total + ' shaders ready' : done + ' shaders ready (the first time on this machine: the count is learnt now)';
     // the words: the markup's (a first launch, an update), or - when this browser had compiled this very
     // build before - the cache it has lost
     const tx = $('bootShaderText');
@@ -159,7 +164,35 @@
   // `w` says this machine ran the untimed steps before (hist._pace, 0.3-10) - a first roll-out on a slow box
   const pace = () => { const p = hist()._pace; return p > 0 ? p : 1; };
   const timed = s => { const r = row(), m = r && r[hid(s)]; return m > 0 ? m : 0; };
-  const expMs = s => timed(s) || (hid(s) === 'compile:cold' ? COLD_MS : (s.w || 1) * MS_PER_W * pace());
+  // WS-452 (the user on an Intel HD 620 laptop, 22 Dec: "the global bar percentages do not reflect the actual time steps
+  // take"): a FIRST visit weighed every step by its `w` x 150 ms - the garage boot's 'compile' 2.1 s (20 s cold) and 'first
+  // light' 1.5 s, where a 1060 / 1660 took 50 s and 20 s: the bar ran to half in seconds and sat there for minutes. Now:
+  // (1) a step this browser timed in ANOTHER list of the same set weighs that (h._steps: the roll-out's list is whatever
+  //     Go left - it was a new row, untimed, nearly every time);
+  // (2) a step never timed here weighs the MEASURED median of its machine class (PRIOR, below) x this machine's pace;
+  // (3) only a step in neither weighs its `w` as before.
+  // PRIOR: the medians of the first loads in the user's and the testers' flight logs (BOOT.log, 10-21 Dec), per class -
+  // weak = the Phone / 1 laptop / 2 retro presets (GTX 1060 and 1660 Ti: 9 garage boots, 3 full roll-outs), strong = the
+  // others (RTX 3080: 6 and 2), phone = the phone profile (Adreno 650: 5). 'compile:cold' is a first compile of the build;
+  // a warm compile has no prior (its `w`). _landing: the wait after the last step (the last assets, the quiet frames)
+  const PRIOR = {
+    weak: { garage: { treeBins: 5, aircraft: 2155, garage: 926, editor: 367, seed: 2790, snapshot: 1114, spec: 676, restore: 193, 'compile:cold': 50157, firstFrame: 20430, recheck: 26, _landing: 5483 },
+            rollout: { world: 47548, town: 5304, parking: 1590, ring: 9065, settle: 15332, upload: 2723, worldCompile: 14906, frames: 3420, craft: 26181, _landing: 5254 } },
+    strong: { garage: { treeBins: 2, aircraft: 1206, garage: 532, editor: 176, seed: 1118, snapshot: 359, spec: 296, restore: 35, 'compile:cold': 12711, firstFrame: 2971, recheck: 9, _landing: 884 },
+              rollout: { world: 14012, town: 2538, parking: 376, ring: 1413, settle: 10815, upload: 716, worldCompile: 4010, frames: 2087, craft: 1922, _landing: 1491 } },
+    phone: { garage: { aircraft: 1488, editor: 933, seed: 3483, snapshot: 1825, spec: 835, recheck: 29, _landing: 1858 },
+             rollout: { worldCompile: 157, frames: 1102, _landing: 1072 } },
+  };
+  function klass() {
+    try { const W = typeof window !== 'undefined' ? window : null; if (!W) return 'strong';
+      if (W.PROFILE && W.PROFILE.name === 'phone') return 'phone';
+      const p = W.GFX && typeof W.GFX.get === 'function' ? W.GFX.get().preset : null;
+      return /^(laptop|potato|retro)$/.test(p || '') ? 'weak' : 'strong'; } catch (e) { return 'strong'; }
+  }
+  const elsewhere = s => { const T = hist()._steps, r = T && T[B.set], m = r && r[hid(s)]; return m > 0 ? m : 0; };
+  const prior = s => { const r = PRIOR[B._klass || klass()], t = r && r[B.set], m = t && t[hid(s)]; return m > 0 ? m * pace() : 0; };
+  const expMs = s => timed(s) || elsewhere(s) || prior(s) || (hid(s) === 'compile:cold' ? COLD_MS : (s.w || 1) * MS_PER_W * pace());
+  const landPrior = () => { const T = hist()._steps, r = T && T[B.set]; if (r && r._landing > 0) return r._landing; const P = PRIOR[B._klass || klass()], t = P && P[B.set]; return t && t._landing > 0 ? t._landing : LAND_MS; };
   // inside a step: 73 % of it at the expected time, 88 % at twice it, 0.92 at most
   const creep = (t, E) => 0.92 * (1 - Math.exp(-1.6 * Math.max(0, t) / Math.max(E, 50)));
   function assetFrac() {
@@ -167,11 +200,13 @@
     for (const k of B.required) { const e = B.keys[k]; if (!e) continue; req += e.expected; got += Math.min(e.landed, e.expected); }
     return req ? got / req : 0;
   }
+  // WS-452: the garage boot's whole before run() - the class's measured steps (cold) and landing, not a flat 15 s
+  function bootPrior() { const P = PRIOR[klass()], t = P && P.garage; if (!t) return BOOT_MS; let n = 0; for (const k in t) n += t[k]; return n > 0 ? n : BOOT_MS; }
   // the whole bar at time t, if nothing reports before then
   function estimate(t) {
     if (B.state === 'ready' || B.state === 'gone' || B.state === 'waiting') return 1;
     if (!B._runT) {   // before run(): the scripts' share of the garage boot
-      const h = hist(), S = h._scripts > 0 ? h._scripts : SCRIPTS_MS, R = h._boot > 0 ? h._boot : BOOT_MS;
+      const h = hist(), S = h._scripts > 0 ? h._scripts : SCRIPTS_MS, R = h._boot > 0 ? h._boot : bootPrior();
       // the island's own read (the page's loader: phase('world', 'reading the island', done / fetched)) is most of it
       const own = B.current && B.current.id === 'world' ? 0.9 * (B.frac || 0) : 0;
       return Math.max(creep(t - T0, S), own) * S / (S + R);
@@ -216,8 +251,9 @@
     const h = hist(), r = h[B._key] || (h[B._key] = {});
     const mix = (o, n) => (o > 0 ? Math.round(0.5 * o + 0.5 * n) : Math.round(n));
     let sum = 0;
-    for (const id in B._runMs) { const ms = Math.min(B._runMs[id], 90000); r[id] = mix(r[id], ms); sum += ms; }
-    if (B._landT) { const ms = Math.min(now() - B._landT, 60000); r._landing = mix(r._landing, ms); sum += ms; }
+    const T = h._steps || (h._steps = {}), m = T[B.set] || (T[B.set] = {});   // WS-452: the set's steps, whatever the list
+    for (const id in B._runMs) { const ms = Math.min(B._runMs[id], 90000); r[id] = mix(r[id], ms); m[id] = mix(m[id], ms); sum += ms; }
+    if (B._landT) { const ms = Math.min(now() - B._landT, 60000); r._landing = mix(r._landing, ms); m._landing = mix(m._landing, ms); sum += ms; }
     if (B._preW) { h._scripts = mix(h._scripts, Math.min(B._preW, 90000)); h._boot = mix(h._boot, sum); }
     if (B._paceD > 0) { const p = Math.max(0.3, Math.min(10, B._paceN / B._paceD)); h._pace = +(h._pace > 0 ? 0.5 * h._pace + 0.5 * p : p).toFixed(3); }
     sset(HKEY, JSON.stringify(h));
@@ -537,11 +573,11 @@
     B._preW = B._runT ? 0 : Math.max(0, t - T0);   // the garage boot: the scripts took this long
     B._runT = t; B._runMs = {}; B._landT = 0; B._stepE = 0;
     B._key = B.set + ':' + (B.steps[0] ? B.steps[0].id : '') + ':' + B.steps.length;
-    B._coldRun = cold();
+    B._coldRun = cold(); B._klass = klass();
     B._E = B.steps.map(expMs);
-    B._Edef = B.steps.map(s => !timed(s) && hid(s) !== 'compile:cold'); B._paceN = 0; B._paceD = 0;
+    B._Edef = B.steps.map(s => !timed(s) && !elsewhere(s) && hid(s) !== 'compile:cold'); B._paceN = 0; B._paceD = 0;
     for (const e of B._E) B.weights += e;
-    { const r = row(); B._landW = r && r._landing > 0 ? r._landing : LAND_MS; }
+    { const r = row(); B._landW = r && r._landing > 0 ? r._landing : landPrior(); }
     rec('run', { set: B.set, steps: B.steps.length });
     if (!B._readyP) B._readyP = new Promise(r => { B._readyRes = r; });
     if (typeof window !== 'undefined') window.FLYDIY_READY = B._readyP;

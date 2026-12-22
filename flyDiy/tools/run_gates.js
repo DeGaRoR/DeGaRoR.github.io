@@ -494,6 +494,14 @@ const GATES = [
   // is still this physics' answer, else computed again) to the bit; the store (IndexedDB) - a record's checks, the round
   // trip (in headless Chromium when Playwright is here: a second page load stamps from it in under 50 ms). Two at once
   { id: 'DMGCERTCOST', file: '_dmg_certcost_check.js', tier: 'core', weight: 2, wall: 300 },
+  // WS-457 (the user 22 Dec: "the camera still 'sees' a hangar hitbox"): the Workshop's test flight holds nothing of the full world
+  { id: 'WORKSHOP', file: '_workshop_check.js', tier: 'core', wall: 20 },
+  // WS-455 (the user 22 Dec: "the phone experience is not a graphic setting, but the whole experience"): the light experience
+  // offered on the welcome below the full game's minimum, switched either way from GRAPHICS, out of the full game's rungs
+  { id: 'EXPERIENCE', file: '_experience_check.js', tier: 'core', wall: 20 },
+  // WS-453 (the user's EliteBook, 22 Dec: the first flight at 27 % of real time while the certificate ran 270 s beside it):
+  // the certificate held between its cases while the flight is behind real time (app.js certPace, bench_worker.js 'pace')
+  { id: 'CERTPACE', file: '_certpace_check.js', tier: 'core', wall: 20 },
   // G1883-G1884 (DMG-WINDBREAK): the 3 m/s taxi into a trunk IN A WIND breaks no engine mount - the page's staging (settled in
   // the wind, 3 m/s, the throttle shut, a trunk 6 m ahead) in steady winds 0-10 m/s from 12 directions on the Cub, the Jodel
   // and the metal Cessna, the page's own wind (steady and the climate's gust field), the floatplanes on the water; the

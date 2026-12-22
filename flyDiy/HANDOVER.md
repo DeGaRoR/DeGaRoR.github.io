@@ -322913,3 +322913,55 @@ row is red on the old source. Nothing drawn or planted changes; no setting chang
 - The user, 21 Dec, a laptop's first visit: "In a first visit, I'd want the cub latest version to be loaded, not the new plane menu." The garage already stood the plane list's Cub (row 1) on a fresh profile (BETA-TRIAGE, 3 Dec), but the first-launch chooser (new_plane.js, which holds the render loop) opened over it 400 ms after the boot.
 - Now garage.js sets window.GARAGE_FIRST_CUB_P at once on a fresh profile (true: the Cub is coming; false: no list, no row 1, a build saved meanwhile) and design_flow.js's first-launch door opens the chooser only on false. New Aeroplane stays one click away; the story starter, a career and NEWPLANE-LATE still keep it shut as before. ?newplane=1 asks for the Cub as ?firstcub=1 does. A plane list silent for 8 s (a stalled fetch) counts as no Cub: the chooser opens, and a late list stands no Cub under it (Assist).
 - GATE NEWPLANE 5 (new): both blocks lifted from the source and run on stubs. A first visit and a rig with ?newplane=1: the Cub, the chooser closed; no row 1 in the list, or a list that never answers: the chooser opens. On master 28eb53644 the first two are red (the Cub and the chooser both; the rig neither Cub nor closed chooser).
+
+## ENGINES (width-1): THE BIG-BORE FLAT ENGINES DRAWN TO THEIR MAKERS' WIDTHS (* Livery, 21 Dec 2026; USER fast track)
+- THE FAULT: the five big-bore flat presets drew 4.5-5 in too wide (O-320 36.9 in against Lycoming's 32.24; IO-360 / O-540 38.5 against 33.37; IO-550 38.7 against 34.04; IO-720 38.5 against 34.25). The cylinder's reach (cylK) was one constant, and _eng_mesh.js drew the head at a fixed height above the fins, so cylK alone could not narrow it.
+- THE FIX: _eng_mesh.js scales the fin top and the head with the reach (cylK / 1.85); _eng_page.js PRESETS give the five their cylK (1.393 / 1.352 / 1.352 / 1.407 / 1.438), each citing the maker's width. Drawn now: 32.2 / 33.4 / 33.4 / 34.0 / 34.2 in. A-65, O-200 and W-670 unchanged; heights move little.
+- THE RULE for a new flat preset (caseK 1, inches): cylK = ((W - 0.137 b)/2 - 1.55 s - 0.51 b) / b, W the maker's width, b the bore, s the stroke (matches the measured values to 0.002).
+- WHAT CHANGES ON SCREEN: the engine, not the cowl. A card's cowl keeps its fitted size, so the noses do not narrow; where the old engine poked out (PA-18 floats: the heads through the cowl sides; Cessna STOL: in the inlets) it now sits inside. Before/after pictures of 7 cards (card turn 21 Dec 21:30).
+- LEFT FOR LATER: the cowl refit per card (narrower noses) after the release (USER via A0); lengths are short (O-320 26.4 against 29.05 in); the IO-550 draws taller than its 20.41 in.
+
+## WS-455 EXPERIENCE - THE LIGHT EXPERIENCE AND THE FULL GAME ARE A CHOICE, NOT A GRAPHICS RUNG (22 Dec 2026, Perf Lead)
+
+- **The user, 22 Dec** (via A0): "offer the phone version on weak PCs, I agree" - "the phone experience is not a graphic
+  setting, but the whole experience. It needs update of the welcome screen, and an option in the menu for now, so it can be
+  switched back (or changed to other settings). Maybe we need to rename that?" (after flying ?profile=phone on the EliteBook:
+  "much more adapted").
+- **The names**: profile.js `PROFILE.EXP` = { phone: 'Workshop', desktop: 'Full game' } (A0's proposal, waiting for the
+  user) and `EXP_WHY`; nothing else spells them (GATE EXPERIENCE 2c), so a rename is one word.
+- **Remembered**: `flydiy.experience` = 'phone' | 'desktop'. profile.js makes a page with a stored 'phone' the phone profile
+  before anything boots (?profile= still wins for the page).
+- **The welcome** (welcome.js decide -> out.offer): a machine BELOW THE FULL GAME'S MINIMUM (`belowMin`: the GPU table's
+  'laptop' class - integrated and phone parts - or 2 threads or fewer) with no choice yet is offered the light experience
+  first, once, even on a card already seen (the EliteBook's own case). "Start the Workshop" is the phone profile at once (its
+  own preset, no welcome, no menu); "Play the full game anyway" goes on to the welcome and the menu as before. Never on a rig,
+  localhost, ?gfx= or ?profile=. A phone stays the phone profile unless its player chose the full game. A player who took
+  the light one and then switched to the full game is asked the full game's graphics once.
+- **GRAPHICS**: a head button "Switch to the Workshop" / "Switch to the Full game" (profile.js expSwitch: remembered, the page
+  loaded again, ?profile= dropped), kept on the sideways phone's head.
+- **The full game's lists**: the phone rung (laptop, "0 phone") leaves the welcome's pills and the graphics rungs, shown only
+  while it is the current choice (a player already on it sees where they are); the welcome lifts a 'laptop' suggestion to
+  1 Laptop; the runtime step-down stops at 1 Laptop (HW decide's `floor`). GATE GFX's class table and GATE HWCOV's rows are
+  unchanged (the class suggestion stays 'laptop'; the floor only when given).
+- **Gate**: GATE EXPERIENCE (tools/_experience_check.js; run_gates core, wall 20).
+- **Not done**: the light experience on a PC keeps the phone's touch layout as the user flew it; the "below minimum = only the
+  free online version" product line (the user's (1)) is the Steam split, later.
+
+## WS-453 CERTPACE - THE CERTIFICATE WAITS WHILE THE FLIGHT IS BEHIND REAL TIME (22 Dec 2026, Perf Lead)
+
+- **Why** (the user's EliteBook log, i5-7xxxU 2 cores / 4 threads, HD 620, ?profile=phone, the Cub): the certificate asked at
+  the roll-out (G1831) ran 270 s on the bench's thread (8-24 s in node on the box) and fought the physics worker and the page
+  for the two cores. The first flight's physics step was 95 ms (27 % of real time) from 70 s to 280 s, then 25 ms within the
+  same 15 s as the bench's thread ended; the page's own work fell from 30 to 12 ms a frame. The user's note at that moment:
+  "suddenly got smoother physics when going straight".
+- **What**: app.js certPace, called each frame while a certificate is on its way, holds the job BETWEEN TWO OF ITS CASES
+  (bench_worker.js 'pace': the job kept, its loop on a 250 ms timer) while the physics worker reports a dilation under 0.95;
+  it lets it go in the garage, or after 5 s back at real time (a quick machine runs it as before). The flight already starts
+  on D1a's limits until the stamp lands, so a held certificate is what every flight's first seconds were. A case already
+  running finishes first (one case is the granularity: ~1-2 s on the box, ~20 s on that laptop). The holds go to the flight
+  log ('cert' events) and to CERT_STATE (held, holds, heldMs).
+- **Gate**: GATE CERTPACE (tools/_certpace_check.js; run_gates core, wall 20): the real worker body on fake timers (held: no
+  case moves; let go: one answer), the real certPace on stubs (real time never holds; behind, one hold; 4 s back still held,
+  past 5 s let go; the garage lets go at once; a replaced job held afresh), and the wiring.
+- **Not done**: the step itself on that CPU (19-25 ms airborne for the Cub, so 0.7-0.9 of real time at best) - that is the
+  per-substep cost, a separate item.

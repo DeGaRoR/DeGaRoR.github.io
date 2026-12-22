@@ -598,6 +598,9 @@
   // an aeroplane that is itself inside the box.
   let flShedBox = null;          // {x0,x1,z0,z1,y1}, set on roll-out
   function worldShedBox() {
+    // WS-457 (the user, 22 Dec, the Workshop's test flight: "the camera still 'sees' a hangar hitbox, and avoids that zone"): the box is
+    // HOME's hangar from the site table and the save, not from anything drawn - on the test field (render_field.js: no hangar) there is none
+    if (typeof FIELD_VIEW !== 'undefined' && typeof world !== 'undefined' && FIELD_VIEW.on(world)) return null;
     if (typeof siteOf !== 'function' || typeof siteHangarBox !== 'function') return null;
     const site = siteOf('HOME'), H = site && site.hangar;
     if (!H) return null;
@@ -1268,7 +1271,17 @@
   // shed's place (studio.js) - the phone's room (PROFILE room 'studio'); on the desktop an option, OFF by default (the
   // user: "an option only if it comes for free"): the default garage pays three boolean reads and nothing else
   const STUDIO_PHONE = (() => { try { return !!(window.PROFILE && window.PROFILE.is && window.PROFILE.is('room', 'studio')); } catch (e) { return false; } })();
-  let studioOn = STUDIO_PHONE || prefGet('flydiy.garageStudio', '0') === '1', studio = null;
+  // WS-451 (the user on an Intel HD 620 laptop, 22 Dec, after ?profile=phone: "Garage was great, and on phone settings, it
+  // should always be this version"): THE PHONE PRESET'S GARAGE ON A PC - the desktop profile on the '0 Phone' preset (gfx
+  // 'laptop') stands the studio by default (the player's own choice in MENU > View, once made, wins: the pref) and holds the
+  // world until Go (gfHeld: nothing built behind the garage; Go builds it under the roll-out's screen, as the phone page does
+  // on a driver without parallel compile). Subtraction only: the island, the roll-out, hand flying and the desktop's layout
+  // stay; every other preset is as it was. ?litegarage=0 turns it off for this page (the measure's other arm)
+  const LITE_GARAGE = (() => { try {
+    if (/[?&]litegarage=0(&|$)/.test(location.search || '')) return false;
+    if (window.PROFILE && window.PROFILE.name === 'phone') return false;   // (the phone's own profile has its studio and its hold)
+    return !!(window.GFX && window.GFX.get && window.GFX.get().preset === 'laptop'); } catch (e) { return false; } })();
+  let studioOn = STUDIO_PHONE || prefGet('flydiy.garageStudio', LITE_GARAGE ? '1' : '0') === '1', studio = null;
   // G3791 (PHONE-TESTFLIGHT): THE PHONE'S TEST FLIGHT - a phone page booted with the test-flight intent (profile.js
   // PROFILE.flight: boot 'testfield'). It rolls out on the pilot's circuit as the boot lifts (bootOpts.done), the hand is
   // not offered (setManual), and every way back to the shed is the garage page again (rollInScreen -> PROFILE.flyEnd)
@@ -8010,7 +8023,7 @@
         .then(() => KG.children.length ? compileSliced(KG, tgt, scene, false, inW) : null)
         .then(() => warmDrawSliced(scene, tgt, null, mine.concat(KEPT), inW));
     } catch (e) { job = Promise.reject(e); }
-    return shaderProgress(job.then(done, e => { done(); console.warn('scuff prelink:', e && e.message); }), 'world', 60000);
+    return shaderProgress(job.then(done, e => { done(); console.warn('scuff prelink:', e && e.message); }), 'world', 60000, 'scuff');
   }
   // ROW 14 (the user, 22 Nov: "less than 250 ms freeze on crash, and no sky blue screen"; "a crash could cause up to 10
   // seconds of full freeze"): THE CRASH'S OWN PROGRAMS, linked and first drawn HERE under the screen, right after the
@@ -8083,7 +8096,7 @@
     } catch (e) { job = Promise.reject(e); }
     const CP = model.crashPre = { n: CG.children.length, gatherMs: +(performance.now() - t0).toFixed(1), prog0, at: inGarage ? 'garage' : 'world', t0 };
     CP.job = shaderProgress(job.then(done, e => { done(); console.warn('crash prelink:', e && e.message); })
-      .then(() => { CP.wallMs = Math.round(performance.now() - t0); CP.programs = prog0 != null && renderer.info.programs ? renderer.info.programs.length - prog0 : null; CP.done = true; }), 'world', 60000);
+      .then(() => { CP.wallMs = Math.round(performance.now() - t0); CP.programs = prog0 != null && renderer.info.programs ? renderer.info.programs.length - prog0 : null; CP.done = true; }), 'world', 60000, 'crash');
     return CP.job;
   }
   // THE RECORDS: the break path's own (brkCageRec - the same record a break would make, off the break list until one
@@ -17078,7 +17091,32 @@
       } else compute();
     } catch (e) { console.warn('certificate:', e && e.message); }
   }
-  if (typeof window !== 'undefined') window.CERT_STATE = () => ({ last: certLast, pending: !!certJob, cached: certCache.size,
+  // WS-453 (the user's EliteBook, i5-7xxxU 2 cores / 4 threads, 22 Dec log): THE CERTIFICATE WAITS WHILE THE FLIGHT IS BEHIND
+  // REAL TIME. Asked at the roll-out, it took 270 s on that CPU (8-24 s on the box) and fought the physics worker for the
+  // two cores: the first flight's step 95 ms (27 % of real time) until it finished, then 25 ms within the same 15 s ("suddenly
+  // got smoother physics"). The flight starts on D1a's limits until the stamp lands anyway (above), so the job is only
+  // PACED: held between two of its cases (bench_worker.js 'pace') while the physics worker reports a dilation under 0.95,
+  // let go in the garage, or after 5 s at real time (a quick machine: as before). A machine at real time never holds it
+  let certHeld = false, certHeldJob = null, certFastT = 0, certHolds = 0, certHeldMs = 0, certHeldT = 0;
+  function certPace() {
+    const job = certJob;
+    if (certHeld && (!job || !job.w || certHeldJob !== job)) { certHeld = false; certHeldJob = null; certHeldMs += perfNow() - certHeldT; }   // (a job done, killed or replaced: its thread is gone, a new one starts unheld)
+    if (!job || !job.w) return;
+    const wp = (!inGarage && typeof SIMW !== 'undefined' && SIMW) ? SIMW.perf() : null;
+    const live = !!(wp && wp.live), now = perfNow();
+    let hold = certHeld;
+    if (live && wp.dil < 0.95) { hold = true; certFastT = 0; }
+    else if (certHeld) {
+      if (!live) hold = false;
+      else { if (!certFastT) certFastT = now; if (now - certFastT > 5000) hold = false; }
+    }
+    if (hold === certHeld) return;
+    certHeld = hold;
+    if (hold) { certHolds++; certHeldT = now; certHeldJob = job; } else { certHeldMs += now - certHeldT; certHeldJob = null; }
+    job.w.post({ kind: 'pace', hold });
+    try { if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('cert', hold ? null : Math.round(now - certHeldT), hold ? 'held: the flight is behind real time (dilation ' + (live ? wp.dil.toFixed(2) : '-') + ')' : 'let go' + (inGarage ? ' (the garage)' : ' (the flight at real time)')); } catch (e) {}
+  }
+  if (typeof window !== 'undefined') window.CERT_STATE = () => ({ last: certLast, pending: !!certJob, cached: certCache.size, held: certHeld, holds: certHolds, heldMs: Math.round(certHeldMs),
     stamped: !!(sim && typeof sim.cert === 'function' && sim.cert()) });
   function rollOut(after, sync) {      // `after` runs when the aeroplane is on the stand and on screen (S3)
     if (GARAGE_ONLY) return;           // G2100: the phone garage has no world to roll out into
@@ -17596,7 +17634,7 @@
     // PHONE-LIGHT (WS-391, the user 19 Dec, off a phone's log: 51 s from Go to flying, two freezes of 21.5 and 8.3 s on a queue of 163
     // programs, 95 of them never drawn): the phone's test flight never comes back to this page's garage (PROFILE.flyEnd reloads it), so
     // nothing is linked for the shed's lights, the reflection probe, the scuff awake or a crash
-    if (PHONE_FLY) return shaderProgress(Promise.all(jobs).catch(e => console.warn('craft compile:', e && e.message)), 'world', 60000);
+    if (PHONE_FLY) return shaderProgress(Promise.all(jobs).catch(e => console.warn('craft compile:', e && e.message)), 'world', 60000, 'craftPhone');
     try { for (const q of shadowFoldProto(model).children.slice()) KG.add(q); } catch (e) { console.warn('craft compile: the shadow fold', e && e.message); }   // (the fold's own programs: shadowFoldProto)
     if (KG.children.length) jobs.push(compileSliced(KG, aa && aa.target ? aa.target() : null, scene, false, inW));
     if (typeof PROG_WARM !== 'undefined' && PROG_WARM.depthVariants) {
@@ -17606,7 +17644,7 @@
       try { const { helper } = inW(() => PROG_WARM.depthVariants(THREE, renderer, KG.children.length ? [craft, KG] : [craft], { kinds })); jobs.push(compileSliced(helper, PLAIN_RT(), scene, true, inW)); }
       catch (e) { console.warn('craft depth compile:', e && e.message); }
     }
-    return shaderProgress(Promise.all(jobs).catch(e => console.warn('craft compile:', e && e.message)), 'world', 60000)
+    return shaderProgress(Promise.all(jobs).catch(e => console.warn('craft compile:', e && e.message)), 'world', 60000, 'craft')
       // (?latelinks=1: not at all - a measure; ?latelinks=bg: not under the boot's screen but behind the garage - lateBgArm)
       .then(() => { if (LAB.lateLinks) { LAB.lateSkipped++; return true; } if (LAB.lateBg && !lateBgRevealed()) { LAB.lateSkipped++; lateBgArm(); return true; } return false; })
       .then(late => late ? null : Promise.resolve().then(() => scuffPrelink(inW))
@@ -17655,7 +17693,7 @@
       // ...and the shadow fold's, which the world gives the aeroplane later and the next shot brings back here (ROUNDTRIP's roll-out 3, A0 REDS 15 Dec)
       .then(() => { const P = typeof PROG_WARM !== 'undefined' ? shadowFoldProto(model) : null; if (!P || !P.children.length) return null;
         const { helper } = PROG_WARM.depthVariants(THREE, renderer, [P], { kinds: shadowKinds(gs) }); return helper.children.length ? compileSliced(helper, PLAIN_RT(), gs, true, inS) : null; })
-      .catch(e => console.warn('craft shed compile:', e && e.message)), 'garage', 60000);
+      .catch(e => console.warn('craft shed compile:', e && e.message)), 'garage', 60000, 'garageCraft');
   }
   // The village pool exists before its first update but can still be unarmed.
   // Key prelinks with the count that the flight will use, then restore the
@@ -18337,7 +18375,7 @@
         const tgt = aa && aa.target ? aa.target() : null, warn = e => console.warn('world compile:', e && e.message);
         return shaderProgress((LAB.wcSliced || gfLive())   // (?boot=garagefirst behind a live garage: the dress in every task too) (?wcsliced=1: the dress in every task, as 'frames' - craftInWorld's own hold spans tasks)
           ? compileSliced(scene, tgt, null, false, craftInWorldNow).catch(warn).then(() => compileDepthVariants(scene, true, craftInWorldNow))
-          : compilePass(scene, tgt).catch(warn).then(() => compileDepthVariants()), 'world', 240000);
+          : compilePass(scene, tgt).catch(warn).then(() => compileDepthVariants()), 'world', 240000, 'worldCompile');
       });
     } },
     // two frames of the world rendered under the overlay: the passes, the
@@ -18356,11 +18394,11 @@
       // unsliced, compileAsync built every new depth program's source in one task - 21 of them here, a 983 ms task
       tripRungs(t);   // (a trip that did not run 'images' - new graphics, Fly's settle - re-keys them here)
       return craftInWorld(() => (worldSettle(true), shaderProgress(Promise.all([compileSliced(scene, aa && aa.target ? aa.target() : null, null, false, craftInWorldNow).then(() => compileDepthVariants(scene, true, craftInWorldNow)).catch(e => console.warn('catch-up compile:', e && e.message)),
-        t && t.rungLinks]), 'world', 60000))   // G730: and the parked rungs' links (never draw ahead of the links)
+        t && t.rungLinks]), 'world', 60000, 'craftWorld'))   // G730: and the parked rungs' links (never draw ahead of the links)
         // G732: what the catch-up compile's programs hand the shaders (the hooks' textures), uploaded a slice a task, and
         // every program linked, before the first frame draws them (the boot's warm draw from the stand is a first frame too)
         .then(() => typeof renderer.initTexture === 'function' ? uploadSliced(scene, 'frames', 'first light') : null)
-        .then(() => shaderProgress(programsReady(30000), 'world', 60000))
+        .then(() => shaderProgress(programsReady(30000), 'world', 60000, 'ready'))
         // (?boot=garagefirst, the garage ON SCREEN: the world's first draws go OFF SCREEN - one stand-in a program into the frame's
         //  own target, a slice a task (worldViewWarmDraw, the settings screen's), then the shadow pass's; the six whole views
         //  from the stand would land on the canvas. ?gfwarm=0: none here, Go's world phase runs this step once more for them)
@@ -18441,13 +18479,15 @@
   // world stays built for every later trip. ?phbehind=1 builds behind the garage anyway (the measure's other arm);
   // ?phbehind=0 holds on any driver (GATE PHONETRIP: the node page links "in parallel" and runs garage-first only on ?boot=garagefirst).
   function gfHeld() {
+    if (typeof LITE_GARAGE !== 'undefined' && LITE_GARAGE) return 'held for Go (the Phone preset\'s garage, WS-451)';   // WS-451: nothing built behind a Phone preset's garage
     if (typeof PHONE_PAGE === 'undefined' || !PHONE_PAGE) return false;   // (GATE GARAGEFIRST's sandbox has no PHONE_PAGE)
     try { const m = /[?&]phbehind=([01])(&|$)/.exec(location.search || ''); if (m) return m[1] === '0'; } catch (e) {}   // (?phbehind=0 holds on any driver: the node gate)
     try { return !(renderer.extensions && renderer.extensions.has && renderer.extensions.has('KHR_parallel_shader_compile')); } catch (e) { return true; }
   }
   function gfArm() {
     const G = LAB.gfS; if (G.armed) return; G.armed = true;
-    if (gfHeld()) { G.held = true; G.why = 'held for the first Test (no parallel shader compile)'; gfEvent(null, 'the world held for the first Test - this driver links on the page'); return; }
+    const hw = gfHeld();
+    if (hw) { G.held = true; G.why = typeof hw === 'string' ? hw : 'held for the first Test (no parallel shader compile)'; gfEvent(null, typeof hw === 'string' ? 'the world held for Go - the Phone preset\'s garage builds nothing behind it (WS-451)' : 'the world held for the first Test - this driver links on the page'); return; }
     try { for (const k of ['pointerdown', 'pointermove', 'wheel', 'keydown']) window.addEventListener(k, () => { G.inputAt = performance.now(); }, { capture: true, passive: true }); } catch (e) {}
     const wait = () => {
       if (G.done || G.running) return;
@@ -18592,13 +18632,13 @@
     const steps = [
       { id: 'compile', label: 'the new settings', w: 10, fn: () => shaderProgress(compileSliced(sc, aa && aa.target ? aa.target() : null)
           .then(() => garage ? null : compileDepthVariants(scene, true)).then(() => garage ? null : rungPrelink())   // G730: the parked rungs re-key too
-          .catch(e => console.warn('settings compile:', e && e.message)), garage ? 'garage' : 'world', 60000) },
+          .catch(e => console.warn('settings compile:', e && e.message)), garage ? 'garage' : 'world', 60000, 'settings') },
       // G879: what joined the scene while it compiled (the settings freeze's two real links: the cover's grass1 and a plain
       // Standard, first keyed on the first frame), linked; then every program's first draw, a slice a task, under the
       // screen (warmDrawSliced); then the frames
       { id: 'frames', label: 'first light', w: 2, fn: () => Promise.resolve(garage ? programsReadyIn(sc, 20000) : programsReady(20000))
           .then(() => garage ? null : shaderProgress(compileSliced(sc, aa && aa.target ? aa.target() : null).then(() => compileDepthVariants(scene, true))
-            .catch(e => console.warn('settings catch-up compile:', e && e.message)), 'world', 60000))
+            .catch(e => console.warn('settings catch-up compile:', e && e.message)), 'world', 60000, 'settingsWorld'))
           .then(() => garage ? programsReadyIn(sc, 20000) : programsReady(20000))
           .then(() => warmDrawSliced(sc, aa && aa.target ? aa.target() : null, 'first light'))
           .then(() => garage ? null : worldViewWarmDraw())
@@ -20938,7 +20978,7 @@
     if (shedStale) list.push({ id: 'shedCompile', label: 'compiling the shed', w: 6, fn: () => { t.steps.push({ id: 'shedCompile', ran: true, key: gfxKey(), was: tripKeys.shedCompile, why: 'key' });
       return shaderProgress(compileSliced(hangarScene, ensureEnvRT()).then(() => compileSliced(hangarScene, aa && aa.target ? aa.target() : null))
         .then(() => compileDepthVariants(hangarScene, true)).then(() => compileXrayVariants()).then(() => { tripKeys.shedCompile = gfxKey(); })
-        .catch(e => console.warn('settle compile:', e && e.message)), 'garage', 60000); } });
+        .catch(e => console.warn('settle compile:', e && e.message)), 'garage', 60000, 'shed'); } });
     // a new stand's parked aeroplanes are captured a step a task, the editor holding a foreign aeroplane between them:
     // nothing is drawn meanwhile (the roll-out screen's rule)
     const parks = list.some(x => x.id === 'town' || x.id === 'parking') && PK_ASYNC();
@@ -21186,7 +21226,8 @@
     camera(body) {
       const eyeWhy = flEyeWhy();
       // G3646: the free camera is a developer's (the user 25 Oct: "free goes to dev") - shown with Dev on
-      flPills(body, FL_CAM.filter(c => !FL2 || c.k !== 'free' || flDevOn || photoOn || cam.mode === 'free').map(c => ({ label: c.k, value: c.k,
+      flPills(body, FL_CAM.filter(c => !FL2 || c.k !== 'free' || flDevOn || photoOn || cam.mode === 'free')
+                         .filter(c => !(window.PROFILE && window.PROFILE.wsHide && window.PROFILE.wsHide('cam', c.k))).map(c => ({ label: c.k, value: c.k,
                                        why: c.k === 'cockpit' ? eyeWhy : null })),
               o => o.value === cam.mode, o => flCamMode(o.value));
       // G441 (A4): the head look, as a switch (the L key presses it; Escape leaves it)
@@ -22811,7 +22852,9 @@
       const i = out.findIndex(o => o.k === (a.before || 'main'));
       out.splice(i < 0 ? out.length : i, 0, r);
     }
-    return out;
+    // WS-458: the rows that do nothing in the Workshop (profile.js WORKSHOP.menu.hide)
+    const P = window.PROFILE;
+    return P && P.wsHide ? out.filter(o => !P.wsHide('menu', o.k)) : out;
   }
   const gmEsc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const gmPageOf = k => GM_ADD.filter(a => a.k === k && a.page)[0] || GM_PAGES[k] || null;
@@ -22923,7 +22966,7 @@
     gmBtn.hidden = off || alt;
     if (off) { gmOpen(false); return; }
     const fl2 = FL2 && document.body.classList.contains('fl2') && !inGarage;   // G3645: the flight's corner
-    const fr = $('frEntry'), row = (fl2 ? [gmBtn, $('flMapB'), $('flShotB'), $('flEyeB')] : [alt ? null : gmBtn, $('mapEntry'), inGarage && fr && !fr.hidden ? fr : null]).filter(Boolean), gap = 8;   // (G3728: the burger stands in for the pill)
+    const fr = $('frEntry'), row = (fl2 ? [gmBtn, $('flMapB'), $('flShotB'), $('flEyeB'), ($('flShedB') && !$('flShedB').hidden ? $('flShedB') : null)] : [alt ? null : gmBtn, $('mapEntry'), inGarage && fr && !fr.hidden ? fr : null]).filter(Boolean), gap = 8;   // (G3728: the burger stands in for the pill)
     const word = fl2 ? 'II' : 'MENU'; if (gmBtn.textContent !== word) gmBtn.textContent = word;
     const w = row.map(e => e.offsetWidth || 0), tot = w.reduce((a, b) => a + b, 0) + gap * (row.length - 1);
     // the shed: one row under the shed's top bar, from its left edge (the 25 Oct stills: centred at the top it covered
@@ -23105,6 +23148,13 @@
     bEye.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.4 10-6.4S22 12 22 12s-3.6 6.4-10 6.4S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>';
     bMap.onclick = () => { gmOpen(false); if (!gmMap($('mapEntry') ? 'contracts' : null)) gmTab(); };
     bEye.onclick = () => flCamNext();
+    // WS-458 (the user 22 Dec: "Have back to the shed in a similar look at the view icon"): the Workshop's way back, a corner icon like the view's - the
+    // top bar it lived in is hidden there (profile.js WORKSHOP); it presses the bar's own The shed, so the two can never differ. The full game keeps the bar
+    const bShedC = mk('button', 'flShedB', 'flCornB', '', 'Back to the shed');
+    // (the user 22 Dec: "looks too much like a home icon. Use the hangar icon we had plus an arrow back"): the hangar switch's arch (hangar_switch.js 'works'), a back arrow in its door
+    bShedC.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 20V11C2.5 6.6 6.8 3.8 12 3.8s9.5 2.8 9.5 7.2V20"/><path d="M1.5 20h21"/><path d="M16.5 15H7.5"/><path d="M10.5 12 7.5 15l3 3"/></svg>';
+    bShedC.onclick = () => { const b = $('bHangar2'); if (b) b.click(); };
+    bShedC.hidden = !(window.PROFILE && window.PROFILE.workshop && window.PROFILE.workshop());
     // G3648 PHOTO MODE (the user 25 Oct: 'a button for photo mode, on the top left, next to the contract access') and G3741
     // (the user: "clicking on it hides all but the button, reclicking on it automatically screenshot, dl the screenshot in
     // PNG and re displays the interface"): the first press is the screenshot mode (shotSet) with this button left on the
@@ -23204,7 +23254,7 @@
     bShot.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.2h3.6l1.6-2.4h6.6l1.6 2.4h3.6v10.6H3.5Z"/><circle cx="12" cy="13.2" r="3.4"/></svg>';
     bShot.onclick = () => { gmOpen(false); shotSet(true); };   // photo mode (photoHook): the bar has the shutter and Done
     window.FLYDIY_PHOTO = { take: photoTake, name: photoName, on: () => photoOn, done: () => shotSet(false) };
-    document.body.appendChild(bMap); document.body.appendChild(bShot); document.body.appendChild(bEye);
+    document.body.appendChild(bMap); document.body.appendChild(bShot); document.body.appendChild(bEye); document.body.appendChild(bShedC);
     // the minimap: a button while it is put away, an x on it to put it away
     const bMm = mk('button', 'flMmB', 'flCornB', '', 'The minimap: show');
     bMm.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/></svg>';
@@ -24063,6 +24113,8 @@
   // G1898: ?damage=1|0 - the damage layer for this page's flights (and the worker's, through its init), ahead of
   // GEN_DAMAGE_DEFAULT; a build's own params.damage still wins
   try { const m = /[?&]damage=([01])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_DAMAGE = m[1] === '1'; } catch (e) {}
+  // AEROSTEP (dev, the user's test 22 Dec: the old stepping and the new on the same build): ?aerostep=1 the air every substep, 3 the shipped
+  try { const m = /[?&]aerostep=([1-6])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_AEROSTEP = +m[1]; } catch (e) {}
   try { if (/[?&]scuff=0(&|$)/.test(location.search || '')) window.FLYDIY_SCUFF = false; } catch (e) {}   // G2004: the damage drawn, off (the A/B)
   const SIMW_ON = (() => { try { const m = /[?&]simw=([01])(&|$)/.exec(location.search || ''); if (m) return m[1] === '1';
     const p = prefGet('flydiy.simw', ''); if (p === '0' || p === '1') return p === '1'; } catch (e) {} return SIMW_DEFAULT; })();
@@ -24143,6 +24195,7 @@
     const fdt = pc.dt, tLoop0 = perfNow();
     let physMs = 0, simDt = 0, ran = 0;
     simwRan = -1;                      // G820: -1 = no worker frame this frame (the page's own, or nothing flies)
+    if (certJob) certPace();           // WS-453: the certificate held while the flight is behind real time
     // MANUAL CONTROLS (G200): the hand is read FIRST, every frame, in the shed
     // and in the air — the toggle and the view keys work under the AP, and
     // a stand with a real hand on it shows THAT instead of the sweep below.
@@ -24942,12 +24995,21 @@
   // 20 s flat, and the frames step then froze the page ~3 min on the ground's link with no word; now the
   // step waits, explained, with the count); the programs still pending then are kept in window.__SLOWPROGS.
   const SHADER_WARM = 'flydiy.shaders.warm';
-  function shaderProgress(p, site, stallMs) {
+  // WS-452 (the user on an Intel HD 620 laptop, 22 Dec: "It keeps updating total shader count from 20 to 120, so the bar is
+  // meaningless"): the count below ADDS every program it meets pending, and compileSliced hands the driver a group a task -
+  // so the total grew all through the compile. Now THE TOTAL IS FIXED AT THE START: the count this pass (its name) ended on
+  // the last time on this machine at this preset (SHADER_N), or none on a first visit (boot.js then counts without a total);
+  // the pass's own end writes it for the next load. A warm pass (few pending) never lowers a cold pass's count
+  const SHADER_N = 'flydiy.shaders.n';
+  function shaderTotalKey(site, name) { let pr = ''; try { pr = (window.GFX && GFX.get ? GFX.get().preset : '') || ''; } catch (e) {} return site + '|' + (name || '?') + '|' + pr; }
+  function shaderTotalGet(k) { try { const m = JSON.parse(localStorage.getItem(SHADER_N) || '{}'); return m && m[k] > 0 ? m[k] : 0; } catch (e) { return 0; } }
+  function shaderTotalSet(k, n, warm) { try { const m = JSON.parse(localStorage.getItem(SHADER_N) || '{}') || {}; if (!(n > 0)) return; if (warm && m[k] >= n) return; m[k] = n; localStorage.setItem(SHADER_N, JSON.stringify(m)); } catch (e) {} }
+  function shaderProgress(p, site, stallMs, name) {
     if (typeof BOOT === 'undefined' || typeof BOOT.shaders !== 'function' || !renderer.info || !renderer.info.programs) return p;
     const build = (typeof window !== 'undefined' && window.FLYDIY_BUILD) || 'dev';
     const key = SHADER_WARM + ':' + site;
     let warm = false; try { warm = localStorage.getItem(key) === build; } catch (e) {}
-    const t0 = performance.now(), showAt = warm ? 6000 : 1200, seen = new Set();
+    const t0 = performance.now(), showAt = warm ? 6000 : 1200, seen = new Set(), nKey = shaderTotalKey(site, name), total = shaderTotalGet(nKey);   // WS-452: fixed for the load (0: not known)
     let live = true, shown = false, lastDone = -1, lastT = t0, stalled = null;
     const stall = new Promise(res => { stalled = res; });
     const poll = () => {
@@ -24957,8 +25019,8 @@
       const t = performance.now();
       if (done !== lastDone) { lastDone = done; lastT = t; }
       if (!shown && seen.size > done && t - t0 >= showAt) shown = true;
-      if (shown) BOOT.shaders(done, seen.size, warm);
-      else if (seen.size && typeof BOOT.sub === 'function') BOOT.sub(done / seen.size);   // G640: the step's own count moves the main bar
+      if (shown) BOOT.shaders(done, total || null, warm, seen.size > done);   // WS-452: the total never grows during a load
+      else if (total && typeof BOOT.sub === 'function') BOOT.sub(Math.min(done / total, seen.size > done ? 0.99 : 1));   // G640: the step's own count moves the main bar (a known total only)
       if (stallMs && t - lastT > stallMs) {
         try { window.__SLOWPROGS = [...seen].filter(pr => !pr.isReady()).map(pr => pr.name + ' | ' + String(pr.cacheKey).slice(0, 160)); } catch (e) {}
         stalled('stall'); return;
@@ -24967,7 +25029,7 @@
     };
     poll();
     const end = v => { live = false; BOOT.shaders(null);
-      if (v !== 'stall') try { localStorage.setItem(key, build); } catch (e) {}
+      if (v !== 'stall') { try { localStorage.setItem(key, build); } catch (e) {} shaderTotalSet(nKey, seen.size, warm); }   // WS-452: the next load's total
       if (window.FLYDIY_LOG_COMPILE) console.log('shaders (' + site + '): ' + seen.size + ' pending programs, ' + Math.round(performance.now() - t0) + ' ms' + (v === 'stall' ? ' (stalled)' : '')); };
     return Promise.race([Promise.resolve(p), stall]).then(v => { end(v); return v; }, e => { end(); throw e; });
   }
@@ -25448,7 +25510,7 @@
       // depth/distance programs in the existing lit-scene state before that draw.
       .then(() => compileDepthVariants(hangarScene, true, probeCompileDress))
       .then(() => { done(); return pass(aa && aa.target ? aa.target() : null); })
-      .then(() => compileDepthVariants(hangarScene, true)), 'garage'))   // G680: its shadow pass and the full-screen passes too
+      .then(() => compileDepthVariants(hangarScene, true)), 'garage', 0, 'pmrem'))   // G680: its shadow pass and the full-screen passes too
       .then(() => (typeof renderer.initTexture === 'function') ? uploadSliced(hangarScene, 'compile', 'uploading the textures') : null)   // G999: not in the first frame
       .then(() => GARAGE_WARM ? garageWarmDraw() : null)   // FREEZE A (?garagewarm=1): the first draws, under this screen
       .then(() => { tripKeys.shedCompile = gfxKey(); })   // B9: the graphics the shed was compiled for (the Fly press re-checks)

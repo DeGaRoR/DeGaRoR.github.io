@@ -329,5 +329,82 @@ Promise.resolve().then(() => Promise.resolve()).then(() => {
   B.hide();
   ok('a lifted screen\'s chain finishing under a newer one neither advances it nor speaks on it');
   if (!resolved) fail('whenReady() did not resolve');
-  console.log('GATE BOOT: PASS');
+  // ---- 13 + 14 (WS-452, the user on an Intel HD 620 laptop, 22 Dec: "It keeps updating total shader count from 20 to 120, so the
+  // bar is meaningless, and the global bar percentages do not reflect the actual time steps take") ----------------------------
+  { // 13a: a FIRST visit on a weak machine (2 retro) weighs the garage boot's steps by the class's MEASURED medians, not their w
+    sandbox.localStorage.removeItem('flydiy.boot.ms'); sandbox.localStorage.removeItem('flydiy.shaders.warm:garage'); B._hist = null;
+    sandbox.GFX = { get: () => ({ preset: 'retro' }) };
+    const W = { treeBins: 1, aircraft: 6, garage: 15, editor: 12, seed: 8, snapshot: 10, restore: 1, compile: 14, firstFrame: 10, recheck: 2 };
+    const PR = { treeBins: 5, aircraft: 2155, garage: 926, editor: 367, seed: 2790, snapshot: 1114, restore: 193, compile: 50157, firstFrame: 20430, recheck: 26 };
+    B.show('garage', {});
+    B.run(Object.keys(W).map(id => ({ id, label: id, w: W[id], fn: () => { sandbox.__t += 100; } })), { set: 'garage', require: [] });
+    const E = B._E || [], ids = Object.keys(W), sum = E.reduce((a, b) => a + b, 0), share = id => E[ids.indexOf(id)] / sum;
+    const off = ids.filter((id, i) => Math.abs(E[i] - PR[id]) > 1);
+    if (off.length) fail('WS-452: a first visit on retro does not weigh the steps by the class table: ' + off.map(id => id + ' ' + E[ids.indexOf(id)] + ' (want ' + PR[id] + ')').join(', '));
+    if (!(Math.abs(B.weights - sum) <= 1) || !(share('compile') + share('firstFrame') > 0.6)) fail('WS-452: the cold compile and the first light are not most of a weak machine\'s first boot: ' + (share('compile') + share('firstFrame')).toFixed(2));
+    if (!(B._landW > 5000)) fail('WS-452: the landing of a weak machine\'s first boot weighs ' + B._landW + ' ms, not its measured ~5.5 s');
+    B.frame(); B.frame(); B.frame();
+    const wOld = ids.map(id => id === 'compile' ? 20000 : W[id] * 150), wSum = wOld.reduce((x, y) => x + y, 0);   // (before: a cold compile 20 s, the rest w x 150 ms)
+    ok('a first visit on a weak machine weighs every step by the measured table (first light ' + Math.round(100 * share('firstFrame')) + ' % of the bar, the w gave it ' + Math.round(100 * wOld[ids.indexOf('firstFrame')] / wSum) + ' %; the cold compile + first light ' + Math.round(100 * (share('compile') + share('firstFrame'))) + ' %, the w ' + Math.round(100 * (wOld[ids.indexOf('compile')] + wOld[ids.indexOf('firstFrame')]) / wSum) + ' %)');
+  }
+  { // 13b: a step this browser timed in ANOTHER list of the same set weighs that, not the table nor its w (the roll-out's list is what Go left)
+    sandbox.GFX = { get: () => ({ preset: 'gamer' }) };
+    B.show('rollout', {});
+    B.run([{ id: 'world', label: 'w', w: 20, fn: () => { sandbox.__t += 9000; } }, { id: 'town', label: 't', w: 8, fn: () => { sandbox.__t += 700; } }, { id: 'ring', label: 'r', w: 30, fn: () => { sandbox.__t += 4321; } }],
+      { set: 'rollout', require: [], quietFrames: 1 });
+    B.frame(); B.frame();
+    B.show('rollout', {});
+    B.run([{ id: 'ring', label: 'r', w: 30, fn: () => {} }], { set: 'rollout', require: [] });
+    if (!(B._E && Math.abs(B._E[0] - 4321) <= 2)) fail('WS-452: a step timed in another list of the set is not weighed by its time: ring ' + (B._E && B._E[0]));
+    B.frame(); B.frame();
+    ok('a step timed in another list of its set weighs that time (ring ' + B._E[0] + ' ms)');
+    delete sandbox.GFX;
+  }
+  { // 13c: the shaders' block with no total says so (no "x / y"), with a total it caps at it
+    B.show('rollout', {});
+    B.shaders(37, null, false, true); const a = els.bootShaderN.textContent;
+    B.shaders(130, 120, false, true); const b = els.bootShaderN.textContent;
+    B.shaders(null);
+    if (/\//.test(a) || !/^37 shaders ready/.test(a) || b !== '120 / 120 shaders ready') fail('WS-452: the block reads "' + a + '" and "' + b + '"');
+    ok('the shaders\' block counts without a total when none is known ("' + a.slice(0, 40) + '..."), and caps at a known one');
+    B.hide();
+  }
+  { // 14: app.js's shaderProgress - THE TOTAL NEVER GROWS DURING A LOAD. Run on a driver that is handed 20 programs, then 20 more
+    // a poll up to 120 (compileSliced's groups): the first visit passes no total; its end keeps 120; the next load passes 120, fixed
+    const app = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8').replace(/\r\n/g, '\n');
+    const a0 = app.indexOf('  const SHADER_WARM = '), a1 = app.indexOf('\n  // one compile pass', a0);
+    if (a0 < 0 || a1 < 0) fail('WS-452: shaderProgress not found in app.js');
+    const mem = new Map(), LS = { getItem: k => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)) };
+    const load = () => {
+      let t = 0; const q = [], progs = [], calls = [];
+      const R = { info: { programs: progs } }, BT = { shaders: (d, tot) => { if (d !== null) calls.push(tot); }, sub: () => {} };
+      const mk = new Function('renderer', 'BOOT', 'localStorage', 'window', 'GFX', 'performance', 'setTimeout', 'console', app.slice(a0, a1) + '\nreturn shaderProgress;');
+      const W = { FLYDIY_BUILD: 'b1', GFX: { get: () => ({ preset: 'laptop' }) } };
+      const SP = mk(R, BT, LS, W, W.GFX, { now: () => t }, (f, ms) => q.push(f), { log() {} });
+      let res; const p = new Promise(r => { res = r; });
+      SP(p, 'world', 60000, 'worldCompile');
+      let cur = 0;   // the poll's number: a program links 50 polls (7.5 s) after the driver was handed it
+      for (let i = 0; i < 100 && q.length; i++) {
+        t += 150; cur = i;
+        if (progs.length < 120 && i >= 9) for (let k = 0; k < 20; k++) { const born = i; progs.push({ isReady: () => cur - born > 50 }); }
+        const f = q.shift(); f();
+        if (i === 70) res();
+      }
+      return { calls, done: () => new Promise(r => setTimeout(r, 0)) };
+    };
+    const A = load();
+    return A.done().then(() => {
+      const B2 = load();
+      return B2.done().then(() => {
+        const grow = c => c.some((v, i) => i && v !== c[0]);
+        const kept = JSON.parse(mem.get('flydiy.shaders.n') || '{}')['world|worldCompile|laptop'];
+        if (!A.calls.length || !B2.calls.length) fail('WS-452: the shaders\' block never showed (' + A.calls.length + ', ' + B2.calls.length + ')');
+        if (grow(A.calls) || A.calls[0] !== null) fail('WS-452: a first visit\'s total is not "none": ' + JSON.stringify([...new Set(A.calls)]));
+        if (kept !== 120) fail('WS-452: the pass\'s end did not keep its count for the next load: ' + kept);
+        if (grow(B2.calls) || B2.calls[0] !== 120) fail('WS-452: the total moved during a load: ' + JSON.stringify([...new Set(B2.calls)]));
+        ok('the shaders\' total never grows during a load: none on a first visit, then the ' + kept + ' the last load ended on, fixed (' + B2.calls.length + ' polls)');
+        console.log('GATE BOOT: PASS');
+      });
+    });
+  }
 });
