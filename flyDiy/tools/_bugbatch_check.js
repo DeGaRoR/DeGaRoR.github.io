@@ -257,6 +257,16 @@ if (want('ws006')) {
     const zOf = n => { const r = R.rings.find(x => x.name === n); return r && r.lv && r.lv.waist ? r.lv.waist.z : null; };
     const zDeck = (zOf('ring') + zOf('aeroWsA')) / 2, hit = C2.cageZoneAt(Z, zDeck);
     let shown = false; try { shown = !!owner && (!owner.when || !!owner.when(cage)); } catch (e) {}
+    // the Front section's column reads a number on every row (the still of 22 Dec: 'front roundness' read NaN on the
+    // Tiger Moth - the card does not save aeroRound, and the row had no absent value): every row the part claims shows a
+    // finite value through the page's own `absent` rule when the card leaves the key out
+    { const bad = []; const rowsOf = new Map(); const wk = a => { if (!Array.isArray(a)) return; if (typeof a[0] === 'string' && a.length >= 5 && typeof a[2] === 'number') { rowsOf.set(a[0], a); return; } for (const x of a) wk(x); };
+      wk(W.CAGE_PAGE.groupsOverride);
+      for (const k of ROWS) { const r = rowsOf.get(k); if (!r) { bad.push(k + ' no row'); continue; }
+        const o = r.find((x, i) => i >= 5 && x && typeof x === 'object' && !Array.isArray(x)) || {};
+        let v = cage[k]; if (v == null && o.absent != null) v = typeof o.absent === 'function' ? o.absent(cage) : o.absent;
+        if (!(v != null && isFinite(+v))) bad.push(k + ' ' + v); }
+      verdict('WS-006: ' + key + ': every Front section row reads a number', !bad.length, bad.join(', ')); }
     verdict('WS-006: ' + key + ': a click on the forward decking selects the Front section', hit === 'front' && shown,
       'the decking at z ' + zDeck.toFixed(2) + ' answers ' + hit + ' (zones ' + Z.map(q => q.key).join(' ') + ')' + (owner && !shown ? '; the part is hidden on this card' : ''));
   }
