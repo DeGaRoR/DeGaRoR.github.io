@@ -74,8 +74,8 @@ const CLASSES = {
   "Client Cub": ["story", "builds/cub_2026-09-20.json", "N1938J"],
   // ("Cessna 172 (career)", list:40 B-CESS: retired by the user 13 Nov, "one official Cessna" - list:50; now a test copy)
   "Cessna 172 floats (career)": ["story", "bugReports/cessnaFloatsWOrks.json", "B-CESF"],
-  "Blue Plane": ["original", "builds/player/blue_plane_2026-12-20.json", "DART20"],     // (the user 20 Dec: their own design, not a recreation)
-  "Blue Plane 4": ["original", "builds/player/blue_plane_4_2026-12-20.json", "DART40"], // (the user 20 Dec: its four-seat sister, the red Dart 40; WS-517 22 Dec)
+  "Dart 20": ["original", "builds/player/blue_plane_2026-12-20.json", "DART20"],        // (the user 20 Dec: their own design, not a recreation; named "Dart 20" 22 Dec)
+  "Dart 40": ["original", "builds/player/blue_plane_4_2026-12-20.json", "DART40"],      // (the user 20 Dec: its four-seat sister; named "Dart 40" 22 Dec, WS-517)
   "The Bee": ["original", "builds/player/the_bee_2026-12-21.json", "D-BEPE"],         // (the user 21 Dec: their own, after the bumblebee)
   "Baron": ["original", "builds/player/baron_2026-12-20.json", "W670NR"],           // (the user 22 Dec: "push it in the roster"; reg = the one painted on the card, name = default until the user names it)
   "Cessna STOL": ["story", "builds/cessna_stol_2026-12-07.json", "C-STOL"],   // (the user 7 Dec, WS-233: "Yes, add it" - the short-strip Cessna, CONTRACT_DESIGNS c172stol)
