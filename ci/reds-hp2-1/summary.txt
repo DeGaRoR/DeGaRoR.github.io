@@ -1,1 +1,18 @@
-(running, started 2026-12-22T03:33:38Z)
+== GATE lines per gate per side (B / C) ==
+SKIS: B PENDING | C PENDING
+SOFTGROUND: B PENDING | C PENDING
+DMGTYRE: B PENDING | C PENDING
+FLIGHTQ: B PENDING | C PENDING
+BENCH: B PENDING | C PENDING
+DERIVED: B PENDING | C PENDING
+SLOPE: B PENDING | C PENDING
+DMGWRECK: B PENDING | C PENDING
+MEDIA: B PENDING | C PENDING
+AUDIO: B PENDING | C PENDING
+
+totals: B 10 PENDING | C 10 PENDING
+
+== FAIL rows only on one side (word for word) ==
+
+== same FAIL rows on both sides, other figures ==
+(none)
