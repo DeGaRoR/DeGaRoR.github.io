@@ -1,6 +1,6 @@
-2026-12-22T22:31:13Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 456/507 at 22:31Z) | gliders-selflw1 since 22:20Z + gliders-aoa1 since 22:29Z HERE (USER-ASKED; aoa1 replaces hook1) | ws526-sea-2 rerun (3600 s cap) since 21:54Z HERE | heat-impact-3 since 21:55Z HERE | ON HELPERS: cards-a4 ; cards-b4 ; cards-ma4 | WAITING FOR A HELPER SLOT (session limit), in this order: pilotreds-8-a, pilotreds-8-m, cards-mb4. To * Pilot: I can't message back; every FAIL row will be word for word in each ci/<id>/summary.txt. To * Engines: dart40-net-1 done (dart40_side_scoops.json is not in 824223dcd's tree: ENOENT row)
-QUEUE PLACES: 1 gliders-selflw1 / 2 gliders-aoa1 / 3 ws526-sea-2 / 4 heat-impact-3 / 5 heat-impact-4 (after heat-impact-3) / 6 cards-a4 / 7 cards-b4 / 8 cards-ma4 (helpers) / 9 pilotreds-8-a / 10 pilotreds-8-m / 11 cards-mb4 (waiting for a slot)
+2026-12-22T22:35:25Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 456/507 at 22:35Z) | gliders-selflw1 since 22:20Z, gliders-aoa1 since 22:29Z, gliders-still-wip + gliders-still-base since 22:34Z HERE (USER-ASKED) | ws526-sea-2 rerun (3600 s cap) since 21:54Z HERE | heat-impact-3 since 21:55Z HERE | ON HELPERS: cards-a4 ; cards-b4 ; cards-ma4 | WAITING FOR A HELPER SLOT (session limit), in this order: pilotreds-8-a, pilotreds-8-m, cards-mb4. To * Pilot: I can't message back; every FAIL row will be word for word in each ci/<id>/summary.txt
+QUEUE PLACES: 1 gliders-still-wip / 2 gliders-still-base / 3 gliders-aoa1 / 4 gliders-selflw1 / 5 ws526-sea-2 / 6 heat-impact-3 / 7 heat-impact-4 (after heat-impact-3) / 8 cards-a4 / 9 cards-b4 / 10 cards-ma4 (helpers) / 11 pilotreds-8-a / 12 pilotreds-8-m / 13 cards-mb4 (waiting for a slot)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
