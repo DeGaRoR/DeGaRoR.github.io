@@ -861,32 +861,52 @@
  {
   "id": "DMGFALL",
   "line": 10,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGFALL: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ROLLSND",
   "line": 10,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ROLLSND: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PROCURE",
   "line": 10,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PROCURE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "TANKMOUNT",
   "line": 10,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE TANKMOUNT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ENGINELESS",
   "line": 10,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ENGINELESS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "GFX",

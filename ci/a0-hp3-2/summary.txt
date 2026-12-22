@@ -1,4 +1,4 @@
-COUNTS 77 PASS / 6 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 35 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 82 PASS / 6 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 30 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 PACKINPUTS       line4  PASS
     GATE PACKINPUTS: PASS
@@ -182,11 +182,16 @@ DMGDAMP          line9  FAIL
 PREMRASTER       line9  FAIL
     GATE PREMRASTER: FAIL
     row: FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
-DMGFALL          line10  PENDING (line running)
-ROLLSND          line10  PENDING (line running)
-PROCURE          line10  PENDING (line running)
-TANKMOUNT        line10  PENDING (line running)
-ENGINELESS       line10  PENDING (line running)
+DMGFALL          line10  PASS
+    GATE DMGFALL: PASS
+ROLLSND          line10  PASS
+    GATE ROLLSND: PASS
+PROCURE          line10  PASS
+    GATE PROCURE: PASS
+TANKMOUNT        line10  PASS
+    GATE TANKMOUNT: PASS
+ENGINELESS       line10  PASS
+    GATE ENGINELESS: PASS
 GFX              line11  PENDING
 ATMO             line11  PENDING
 FMIST            line11  PENDING
