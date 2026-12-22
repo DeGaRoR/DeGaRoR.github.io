@@ -657,7 +657,7 @@
     const A = NF.A, Rn = NF.R;
     // (init: the prior a node is held to where its set cannot say is its PIECE's rigid turn this frame - the aeroplane's
     // own, or the part's that came off - not its last turn, which a tumbling wreck leaves behind)
-    let PR = null;
+    let PR = null, PC = null;
     if (init) {
       const nP = pc ? Math.max(1, D.nPc || 1) : 1, S = new Float64Array(nP * 6), cnt = new Int32Array(nP);
       for (let i = 0; i < n; i++) { const k = pc ? pc[i] : 0; cnt[k]++; for (let j = 0; j < 3; j++) { S[k * 6 + j] += rest[i * 3 + j]; S[k * 6 + 3 + j] += live[i * 3 + j]; } }
@@ -667,9 +667,19 @@
         G[g] += px * qx; G[g + 1] += px * qy; G[g + 2] += px * qz; G[g + 3] += py * qx; G[g + 4] += py * qy; G[g + 5] += py * qz; G[g + 6] += pz * qx; G[g + 7] += pz * qy; G[g + 8] += pz * qz; }
       PR = NF.PR && NF.PR.length === nP * 9 ? NF.PR : (NF.PR = new Float64Array(nP * 9)); const PQ = NF.PQ && NF.PQ.length === nP * 4 ? NF.PQ : (NF.PQ = new Float64Array(nP * 4));
       for (let k = 0; k < nP; k++) { if (cnt[k] >= 3) polar(G, k * 9, PQ, k * 4, PR, k * 9); else { PR.set(Rn.subarray(0, 9), k * 9); } }
+      PC = cnt;
     }
     for (let i = 0; i < n; i++) {
       const a0 = NF.off[i], a1 = NF.off[i + 1], m = a1 - a0;
+      // DMGSETTLE (Deform 22 Dec): A BROKEN END TURNS WITH ITS PIECE. A node a broken member left (an end) has lost the half of
+      // its neighbourhood that said its turn: what is left (a member or two, the far side gone) fits a turn the piece does not
+      // make, and a vertex left on that node alone (its other nodes across the break, or on the other piece) swings its lever
+      // with it - the metal Cessna's cabin pillar and taper 45-49 cm into the ground on a piece lying flat on it (10 Dec,
+      // settle_links: S2BL8's 55 cm arm, S3TL14 / S3TR15 cut apart by #19 on one piece). Such a node takes its PIECE's rigid
+      // turn (the Horn fit of all its piece's nodes, above) - the frame both the CPU ride and the GPU's (ND, rideMirror) read
+      if (PC) { let end = false; const k = pc ? pc[i] : 0;
+        if (PC[k] >= 3) for (const bi of T.adj[i]) if (D.broken[bi]) { end = true; break; }
+        if (end) { for (let j = 0; j < 4; j++) NF.q[i * 4 + j] = NF.PQ[k * 4 + j]; for (let j = 0; j < 9; j++) Rn[i * 9 + j] = PR[k * 9 + j]; continue; } }
       if (m < 2) continue;                               // a node with no live member (debris): it keeps its last turn
       let rx = 0, ry = 0, rz = 0, lx = 0, ly = 0, lz = 0;
       for (let j = a0; j < a1; j++) { const i3 = NF.nb[j] * 3; rx += rest[i3]; ry += rest[i3 + 1]; rz += rest[i3 + 2]; lx += live[i3]; ly += live[i3 + 1]; lz += live[i3 + 2]; }
