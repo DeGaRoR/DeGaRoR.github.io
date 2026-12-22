@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 95a7e78978130e6d
+// body-sha256: 7f978dc736741f4e
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -60058,11 +60058,13 @@ function genCertBack(S, f) {
 // toward their rigid fit (linear: they barely turn) and the regularisation; to a micrometre or 40 rounds
 // (bench-one-1: `cap` - optional, Float64Array(nb * 2): each member's tension and compression caps, the force it carries
 //  at most (perfectly plastic past it; its tangent the geometric part alone). Without it, every bit as before)
-function genCertForces(sysOf, F, cap) {
+function genCertForces(sysOf, F, cap, u0) {
   const S = sysOf(null); if (!S) return null;
   const def = S.def, n = F.length / 3, dof = S.dof, B = def.beams, P = S.X, N = S.N;
   const u = new Float64Array(n * 3), x = new Float64Array(n * 3), r = new Float64Array(N);
   const out = new Float64Array(B.length), E = new Float64Array(B.length * 4);
+  // (WS-505: u0, a converged answer of a nearby load - the bench's capped continuation walks the load up from it)
+  if (u0) u.set(u0);
   const resid = () => {
     for (let i = 0; i < n * 3; i++) x[i] = P[i] + u[i];
     r.fill(0);
@@ -60148,12 +60150,12 @@ function genCertForces(sysOf, F, cap) {
     // a step capped at 2 cm a node (the frame's own deflections are centimetres; a larger step is the slack modes'
     // linear guess, never the answer)
     let ym = 0; for (let i = 0; i < N; i++) if (Math.abs(y[i]) > ym) ym = Math.abs(y[i]);
-    if (it > 0 && ym > 0.02) { const q = 0.02 / ym; for (let i = 0; i < N; i++) y[i] *= q; }
+    if ((it > 0 || u0) && ym > 0.02) { const q = 0.02 / ym; for (let i = 0; i < N; i++) y[i] *= q; }
     du = 0;
     for (let i = 0; i < n * 3; i++) if (dof[i] >= 0) { const d = y[dof[i]]; u[i] += d; if (Math.abs(d) > du) du = Math.abs(d); }
   }
   resid();
-  out.U = i => u[i]; out.iters = it; out.conv = du;
+  out.U = i => u[i]; out.u = u; out.iters = it; out.conv = du;
   return out;
 }
 
@@ -60367,17 +60369,53 @@ function genLoadStatic(def, cfg) {
         if (oU[bi] > cap[bi * 2] || -oU[bi] > cap[bi * 2 + 1]) any = true;
       });
       let first = null;
+      // WS-505 (22 Dec, the Baron again: past the false tear, "the wing gives way by 3.3 g" - exactly where its first member
+      // reaches its cap, while the rig to destruction, on the certificate's lower limits, yields at 3.30 g and holds 5.96 g):
+      // THE CAPPED ANSWER BY CONTINUATION. A capped solve started from nothing at a load past the first cap does not converge
+      // (the plastic tangent, members chattering at their caps) and its unconverged state was read for a collapse. The load
+      // is walked up instead, each increment warm-started from the last converged answer (the capped member law is a force
+      // of the stretch alone, so any converged answer below is a fair start), the increment grown while the frame is
+      // elastic and kept small once a member sits at its cap (below), halved when one does not
+      // converge; a COLLAPSE is the load no increment down to 0.02 g reaches - no equilibrium (the old rule's "tip past the
+      // bench's cap" read an unconverged state; a converged one is an answer). The converged answers are kept: each load
+      // case starts from the nearest one below it (an elastic answer inside every cap among them)
+      const path = [];
+      const cappedAt = nz => {
+        let st = null;
+        for (const q of path) if (q.g <= nz + 1e-9 && (!st || q.g > st.g)) st = q;
+        if (st && Math.abs(st.g - nz) < 1e-9) return { out: st.out };
+        // (the step: doubled, up to 1 g, while the frame is elastic - no member at its cap: there the answer at a load does not
+        //  depend on the path; at most 0.1 g once a member sits at its cap - there it does: the capped members' FORCES are
+        //  set, but their stretches, which the travel test reads, follow the path; the small steps follow the bags as they go
+        //  on, as the rig does (an adaptive step that grew past the caps tore the Baron at 5.6 g where the 0.1 g walk held it,
+        //  W10 deform-benchtime-baron); halved where an increment does not converge)
+        const nCap = o => { let c = 0; for (let bi = 0; bi < nb; bi++) if (o[bi] >= cap[bi * 2] || -o[bi] >= cap[bi * 2 + 1]) c++; return c; };
+        let g = st ? st.g : 0, u = st ? st.out.u : null, out = st ? st.out : null, h = out && nCap(out) ? 0.1 : 0.5;
+        while (g < nz - 1e-9) {
+          const gn = Math.min(nz, g + h), o = genCertForces(sys, genCertBench(def, gn).F, cap, u);
+          if (o && o.conv < 1e-3) {
+            g = gn; out = o; u = o.u.slice(); path.push({ g, out: Object.assign(o, { u }) });
+            h = nCap(o) ? Math.min(0.1, h * 2) : Math.min(1, h * 2);
+          } else { h *= 0.5; if (h < 0.02) return { collapse: true, at: gn }; }
+        }
+        return out ? { out } : { collapse: true, at: nz };
+      };
       if (any) {
         // the ramp in steps (the plastic path depends on the order members reach their caps): the bags from the limit up
         const steps = [LIM, (LIM + ULT) / 2, ULT];
         for (const nz of steps) {
-          const bc = genCertBench(def, nz), out = genCertForces(sys, bc.F, cap);
-          // (a plastic solve that stops short of its micrometre - members chattering at their caps - is a collapse only when the
-          //  wing has really run away: its tip past the bench's cap of the semispan; otherwise it is yielding and held, as the rig)
-          if (!out) { first = { at: nz, bi: -1, cls: 'wing', how: 'collapse', seam: null }; break; }
-          if (!(out.conv < 1e-3)) { const rN = riseOf(out), tipN = 100 * (rN[rN.length - 1] - r0[r0.length - 1]) / res.semi;
-            if (!isFinite(tipN) || tipN > (cfg.tipCap || 15)) { first = { at: nz, bi: -1, cls: 'wing', how: 'collapse', seam: null }; break; } }
-          const x = i => b0.pos[i] + out.U(i);
+          const bc = genCertBench(def, nz);
+          // WS-505 (22 Dec, the user's Baron "BROKE UP at 2.2 g, the left engine mount" while the bench to destruction held
+          // 5.96 g): THE ELASTIC ANSWER FIRST. When the plain solve converges with every member inside its own yield and crush
+          // force, it IS the capped problem's answer (nothing yields, nothing goes) - the capped Newton, started from nothing,
+          // can overshoot a cap on its way, take the plastic tangent and wander off unconverged (the Baron at 2.2 g: 38 members
+          // "at their caps" whose true forces were 1-52 kN, the mount fitting at 41.8 kN against its 1.7 kN), and a member was
+          // called torn off that wander. Only a load the elastic frame cannot carry goes to the capped solve
+          const el = genCertForces(sys, bc.F);
+          if (el && el.conv < 1e-3 && !def.beams.some((bm, bi) => el[bi] > cap[bi * 2] || -el[bi] > cap[bi * 2 + 1])) { path.push({ g: nz, out: Object.assign(el, { u: el.u.slice() }) }); continue; }
+          const ca = cappedAt(nz);
+          if (ca.collapse) { first = { at: nz, bi: -1, cls: 'wing', how: 'collapse', seam: null }; break; }
+          const out = ca.out, x = i => b0.pos[i] + out.U(i);
           DS.beams.forEach((b, bi) => {
             if (first && first.at <= nz) return;
             const k = kT(def.beams[bi]); if (!(k > 0)) return;
