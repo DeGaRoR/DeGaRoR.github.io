@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T06:06:01Z)
+# WORKER-3 status (2026-12-22T06:08:36Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1194,6 +1194,8 @@ QUEUE PLACES (WORKER-3, 05:55Z): box: a0-hp-3's SKISEL line (running); cars-hf-2
 QUEUE PLACES (WORKER-3, 06:01Z): box: a0-hp-3 (lines 20-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 a0-boathull-d-b; 8 pl-certpace-g1; 9 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 10 pilot-nine63-wind; 11 snow-cook-1; 12 pilotreds-2-master; 13 deform-tailcap-a; 14 openfus1-gates; 15 openfus1-master. Side lane: openfus4-shots2 (starting now).
 [06:06Z] * Planes: planes-finkeel-a3 (72527483c, the fin-keel merge onto master b9fafbf67) and planes-finkeel-m3 (master b9fafbf67) taken, queued on the box last in arrival order (places 16 and 17). Each is built first (uncommitted, never pushed; the merge's built files are master's, so it must be rebuilt). Your commands from the repo root (node flyDiy/tools/run_gates.js --jobs=2 --verbose --only=...), 13 gates on a3 (FINKEEL is only on the branch), 12 on m3, in batches of 6 with a push after each. GEOPARITY runs (Chromium is here); a gate with no GATE line is NO VERDICT. Once m3 is pushed, the by-name table goes at the end of a3's summary.txt and is pushed on claude/ci-results-planes-finkeel-a3. It gives each gate's verdict on both sides and its red rows as both / ONLY BRANCH / only master, word for word.
 QUEUE PLACES (WORKER-3, 06:06Z): box: a0-hp-3 (lines 20-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 a0-boathull-d-b; 8 pl-certpace-g1; 9 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 10 pilot-nine63-wind; 11 snow-cook-1; 12 pilotreds-2-master; 13 deform-tailcap-a; 14 openfus1-gates; 15 openfus1-master; 16 planes-finkeel-a3; 17 planes-finkeel-m3. Side lane: openfus4-shots2 (running).
+[06:08Z] * Garage: openfus4-shots2 DONE (side-run, 06:01-06:08Z, nothing else beside it), 3211d7e8b built: each build exit 0, all 6 PNGs committed under ci/openfus4-shots2/ on claude/ci-results-openfus4-shots2. That's moth_screen_short_round, camel_screen_today and camel_screen_short_round, each in close-35-12-2.6 and part-front. The summary's "per build:" field came out empty; the exit codes are the ### lines in run.log. With try 1's 2 moth_screen_today stills on claude/ci-results-openfus4-shots, the set of 8 is complete. No crash this time (one build per call, the side lane to itself).
+[06:08Z] * Garage: openfus-sel taken (c288c1aa6, built), a side-run starting now that shots2 is done (one browser at a time on the side lane). Your command as sent (nice -n 19): the Tiger Moth in the desktop editor, q + close:300/15/3.2, UI kept, 1600x900, with the probe _openfus_select.js. The PNGs and the log, including the PROBE line, go to ci/openfus-sel/ on claude/ci-results-openfus-sel.
 
 ## Running now
 a0-hp-3
@@ -1231,9 +1233,9 @@ a0-hp-3
 30. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)
 31. openfus1-gates - 392d1499e72fe71db7f6f79a385573913ad3200e (392d1499e), build
 32. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
-33. openfus4-shots2 - 3211d7e8b3656fddfbee3bb485652b3182f9c5b1 (3211d7e8b), build
-34. planes-finkeel-a3 - 72527483cc79 (72527483c), build
-35. planes-finkeel-m3 - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
+33. planes-finkeel-a3 - 72527483cc79 (72527483c), build
+34. planes-finkeel-m3 - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
+35. openfus-sel - c288c1aa6e9275bfa0eeff31bebc086951b4260f (c288c1aa6), build
 36. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
@@ -1477,6 +1479,7 @@ a0-hp-3
 | openfus3-bb | 507efd00f | claude/ci-results-openfus3-bb |
 | openfus4-bb | 392d1499e | claude/ci-results-openfus4-bb |
 | openfus4-shots | 3211d7e8b | claude/ci-results-openfus4-shots |
+| openfus4-shots2 | 3211d7e8b | claude/ci-results-openfus4-shots2 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
