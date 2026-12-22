@@ -338,6 +338,8 @@ function make(THREE) {
       sim.ctl.trim = INP2 && typeof INP2.trim === 'function' ? INP2.trim() : 0;
       sim.ctl.fuel = +CK.sw.fuel || 0;
     }
+    // WS-494: a battery build has no fuel valve (no selector drawn, the U key inert): its motor never stops on it
+    if (CK.energy && CK.energy.kind === 'battery') CK.sw.fuel = 3;
     if ((+CK.sw.fuel || 0) === 0 && E.running && sim.setEngine) {
       const n = sim.eng ? sim.eng.length : 1;
       for (let e = 0; e < n; e++) sim.setEngine(e, { running: false });
@@ -669,9 +671,20 @@ function make(THREE) {
       }
       else if (g.pick === 'ski' && INP3 && INP3.fire) { INP3.fire('ski'); did = true; }   // SKIS: the selector's click
       else if (g.pick === 'brake') { CK.park = !CK.park; did = true; }
-      else if (g.pick === 'fuel') { const i = clamp(Math.round(+CK.sw.fuel || 0), 0, 3); CK.sw.fuel = (i + 1) % 4; did = true; }
+      else if (g.pick === 'fuel' && !(CK.energy && CK.energy.kind === 'battery')) { const i = clamp(Math.round(+CK.sw.fuel || 0), 0, 3); CK.sw.fuel = (i + 1) % 4; did = true; }
       else if (g.pick === 'trim' && INP3 && INP3.setTrim) { INP3.setTrim((INP3.trim() || 0) + 0.05); did = true; }
       else if (g.pick === 'thr') did = true;               // G364: a click holds it; the drag moves it
+      // WS-493: ENGINES 2..4 (a twin's, a trimotor's, a four's own levers, edCtl_throttle2..4): a click holds it, the drag
+      // writes its engine's lever (input.js eng2..eng4, ctl.eng[i].thr - the solver's per-engine record)
+      else if (/^thr[2-4]$/.test(g.pick)) did = true;
+      // WS-493: THE BLUE HANDLE (airbrakes): a click a fifth further out, from full back in (the flap lever's cycle)
+      else if (g.pick === 'airbrake' && INP3 && INP3.setAirbrake && INP3.airbrake) {
+        const a = +INP3.airbrake() || 0;
+        INP3.setAirbrake(a >= 0.999 ? 0 : Math.min(1, a + 0.2)); did = true;
+      }
+      // WS-493: THE HAND BRAKE LEVER (brkCtl 2): a click pulls it onto its pawl, the parking brake (both mains), again
+      // releases it - the knob's own state (CK.park, written to ctl.brake every frame)
+      else if (g.pick === 'hbrake') { CK.park = !CK.park; did = true; }
       else if (g.pick === 'gear') did = CK.gearSet(null);  // GEAR-LEVER: a click throws the selector to its other end
       else if (g.pick === 'gps') {                         // G2813: a tap on the GPS's glass (gps_face.js touch)
         const GP = typeof window !== 'undefined' ? window.FLYDIY_GPS : null;
@@ -716,10 +729,12 @@ function make(THREE) {
     // G318: the trim wheel, the fuel selector and the flap lever move under
     // the mouse too (the 4e idiom: up is clockwise / a notch up / lever up)
     if (g.pick === 'gear') { CK.grab = { g, y0: y, v0: 0, moved: false }; return true; }   // GEAR-LEVER: up or down by the hand
-    if (g.pick === 'trim' || g.pick === 'fuel' || g.pick === 'flap' || g.pick === 'thr') {
+    if (g.pick === 'trim' || g.pick === 'fuel' || g.pick === 'flap' || g.pick === 'thr' || /^thr[2-4]$/.test(g.pick) || g.pick === 'airbrake') {
       const W4 = typeof window !== 'undefined' ? window : {};
       const INP4 = W4.FLYDIY_INPUT;
-      const v0 = g.pick === 'trim' ? (INP4 && INP4.trim ? INP4.trim() : 0)
+      const v0 = /^thr[2-4]$/.test(g.pick) ? (INP4 && INP4.axis ? +INP4.axis('eng' + g.pick[3]) || 0 : 0)   // WS-493
+               : g.pick === 'airbrake' ? (INP4 && INP4.airbrake ? +INP4.airbrake() || 0 : 0)                    // WS-493
+               : g.pick === 'trim' ? (INP4 && INP4.trim ? INP4.trim() : 0)
                : g.pick === 'fuel' ? clamp(Math.round(+CK.sw.fuel || 0), 0, 3)
                : g.pick === 'thr' ? (INP4 && INP4.axis ? +INP4.axis('throttle') || 0 : 0)   // G364
                : (INP4 && INP4.state ? INP4.state().flapI : 0);
@@ -743,6 +758,14 @@ function make(THREE) {
     else if (G.g.pick === 'thr') {                      // G364: the lever follows the hand, 150 px the travel
       const W7 = typeof window !== 'undefined' ? window : {};
       if (W7.FLYDIY_INPUT && W7.FLYDIY_INPUT.setAxis) W7.FLYDIY_INPUT.setAxis('throttle', clamp(G.v0 + dy / 150, 0, 1));
+    }
+    else if (/^thr[2-4]$/.test(G.g.pick)) {             // WS-493: an engine's own lever, 150 px its travel (the main one's)
+      const W8 = typeof window !== 'undefined' ? window : {};
+      if (W8.FLYDIY_INPUT && W8.FLYDIY_INPUT.setAxis) W8.FLYDIY_INPUT.setAxis('eng' + G.g.pick[3], clamp(G.v0 + dy / 150, 0, 1));
+    }
+    else if (G.g.pick === 'airbrake') {                 // WS-493: the blue handle pulled up / aft is out, 150 px its travel
+      const W9 = typeof window !== 'undefined' ? window : {};
+      if (W9.FLYDIY_INPUT && W9.FLYDIY_INPUT.setAirbrake) W9.FLYDIY_INPUT.setAirbrake(clamp(G.v0 + dy / 150, 0, 1));
     }
     else if (G.g.pick === 'gear') {                     // GEAR-LEVER: the lever moved up is gear UP, down is DOWN (20 px)
       if (Math.abs(dy) > 20) CK.gearSet(dy > 0 ? 0 : 1);
@@ -802,7 +825,7 @@ function make(THREE) {
       CK.setKey(KEY_STEPS[i]); did = true;
     }
     else if (id === 'park') { CK.park = !CK.park; if (!CK.park && CK.sim && CK.sim.ctl) CK.sim.ctl.brake = 0; did = true; }
-    else if (id === 'fuelSel') { const i = clamp(Math.round(+CK.sw.fuel || 0), 0, 3); CK.sw.fuel = (i + 1) % 4; did = true; }
+    else if (id === 'fuelSel' && !(CK.energy && CK.energy.kind === 'battery')) { const i = clamp(Math.round(+CK.sw.fuel || 0), 0, 3); CK.sw.fuel = (i + 1) % 4; did = true; }   // (WS-494: no valve on a pack)
     if (did) CK.glow(0);
     return did;
   };

@@ -1064,6 +1064,8 @@
       ski: () => skiH, skiFrom: f => { skiPosFn = typeof f === 'function' ? f : null; },   // SKIS: the selector, the skis' place
       dump: () => dumpH,                     // WATER TANKS: the dump valve (1 open)
       airbrake: () => abH,                   // AIRBRAKES: the blue handle (0 in .. 1 out)
+      // WS-493: the cockpit's own hand on the blue handle (cockpit.js 'airbrake' pick: a click a fifth further, the drag)
+      setAirbrake: v => { abH = clamp(Math.round(fin(v, abH) * 100) / 100, 0, 1); touchedAt = t; },
       opt: k => profile.opts ? profile.opts[k] : undefined,
       // HOTAS-2: an action's value (a held button's ramp, an axis' out) - no allocation, read every frame by the head;
       // liveAx: an axis's value while a device owns it (it moved, or it holds it), else null (the dimmers' axes)

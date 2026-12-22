@@ -4522,10 +4522,14 @@
           // unseen pad each (the switches' idiom, cockpit.js padSwitches)
           // G364: ...and the throttle (key 'thr'): its lever is big enough
           // to be its own pad, in every ctlThr mode
-          const mp = /^edCtl_(flap|brake|fuel|trim|throttle)(#|$)/.exec(pt.ctl.name || '');
+          // WS-493: ...and a multi-engine build's levers 2..4 (edCtl_throttle2..4, keys thr2..thr4: each its own engine's)
+          // and the sailplane's blue handle (edCtl_airbrake) - drawn and moving since, never a pick (the study's census:
+          // 14 cards with a lever the hand could not take, the LS4-alike's handle). Big enough to be their own pads
+          const mp = /^edCtl_(flap|brake|fuel|trim|throttle([2-4])?|airbrake)(#|$)/.exec(pt.ctl.name || '');
           if (mp) {
-            picks.push({ obj: pg, key: mp[1] === 'throttle' ? 'thr' : mp[1] });
-            if (mp[1] !== 'throttle') {
+            const big = mp[1].lastIndexOf('throttle', 0) === 0 || mp[1] === 'airbrake';
+            picks.push({ obj: pg, key: mp[1] === 'throttle' ? 'thr' : mp[2] ? 'thr' + mp[2] : mp[1] });
+            if (!big) {
               const pad = new THREE.Mesh(new THREE.SphereGeometry(mp[1] === 'flap' ? 0.05 : 0.035, 8, 6),
                 (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'basic', { transparent: true, opacity: 0, depthWrite: false, colorWrite: false }, 'aircraft / cockpit / pick pad'));  // pre-ok: colorWrite false
               pad.userData.pickPad = 1;
@@ -5097,6 +5101,19 @@
     // G1121: the kept live meshes (the cabin's; the hybrid's exterior) out of the graph until they are drawn
     for (const F of [fold, foldIn, foldEye]) if (F && F.park) F.park();
     wreckBuild.folds = [fold, foldIn, foldEye].filter(F => F && F.live);   // (DMG-D4b: the hybrid's folds - GATE DMGUPLOAD reads their members' visibility)
+    // WS-493: THE STATIC CONTROLS THE HAND TAKES (the join's ctlSpots: the hand brake lever, drawn into the cabin's own
+    // bags) - an unseen pad at each grip, answered by the ray and never drawn (the G318 pads' idiom); key 'hbrake'
+    for (const sp of (Array.isArray(data.ctlSpots) ? data.ctlSpots : [])) {
+      if (!sp || !Array.isArray(sp.p) || !THREE.SphereGeometry) continue;
+      const pad = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6),
+        (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'basic', { transparent: true, opacity: 0, depthWrite: false, colorWrite: false }, 'aircraft / cockpit / pick pad'));  // pre-ok: colorWrite false
+      pad.position.set(sp.p[0], sp.p[1], sp.p[2]);
+      pad.userData.pickPad = 1;
+      pad.visible = false;
+      pad.name = 'edSpot_' + sp.key;
+      grp.add(pad);
+      picks.push({ obj: pad, key: String(sp.key) });
+    }
     const people = buildPeople(data, grp, ctlMoves);   // live crew
     if (CUTFOLD) brkCutFold(grp);   // CUTFOLD (?cutfold=1): the crash's cut folded into every material's own program, before its first compile (the crew too)
     // G357: THE CAPTURE'S MAP, AND ITS INVERSE. The snapshot stores every

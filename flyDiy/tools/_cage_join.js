@@ -3772,6 +3772,20 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
     // RETRACT GM3 (WYSIWYG): THE ONE KINEMATICS' RECORD as the gear layer posed it (its frame: the cage's metres) and
     // the capture's map of that frame (rotP, linear: Mp p = rotP(-p.z, p.y, p.x)) - app.js poses every part with the
     // core's gearMechPose and carries each matrix through Mp (T' = Mp T Mp^-1), the very function the garage ran
+    // WS-493: THE STATIC CONTROLS' GRIPS (the crew layer's spots: the hand brake lever, drawn into the cabin's bags), each
+    // point off its own object's world matrix into the cage frame (the cockpit controls' pivots' road, axleC), then into
+    // the model frame as a pivot is (rotP) - the flight puts an unseen pick pad there. None, no row (old payloads as they were)
+    const ctlSpots = [];
+    try {
+      for (const sp of ((window.CAGE_CREW && window.CAGE_CREW.spots) || [])) {
+        if (!sp || !sp.obj || !sp.obj.matrixWorld) continue;
+        let vis = true; for (let q = sp.obj; q && q !== mount; q = q.parent) if (q.visible === false) vis = false;
+        if (!vis) continue;
+        sp.obj.updateWorldMatrix(true, false);
+        const q = new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().multiplyMatrices(inv, sp.obj.matrixWorld));
+        ctlSpots.push({ key: sp.key, p: rotP(-q.z, q.y, q.x).map(u => +u.toFixed(4)) });
+      }
+    } catch (e) {}
     let gearMech = null;
     try {
       const GM = window.CAGE_GEAR && window.CAGE_GEAR.mech;
@@ -3789,6 +3803,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
              ...(window.CAGE_CREW && window.CAGE_CREW.job ? { crewJob: window.CAGE_CREW.job } : {}),
              ...(gearSwing ? { gearSwing } : {}),
              ...(gearMech ? { gearMech } : {}),          // RETRACT GM3
+             ...(ctlSpots.length ? { ctlSpots } : {}),   // WS-493: the hand brake lever's grip (a pick)
              debris,                     // G1860: the static merge's non-member parts ([tag, bucket, v0, v1])
              ...(seatIds.length ? { seatFar } : {}),   // CABIN-FAR: the low seats, and which objects are seats
              layers,                     // G1859: the static vertices' layers and objects ([layer, bucket, v0, v1, object])

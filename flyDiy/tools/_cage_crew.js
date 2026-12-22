@@ -243,6 +243,18 @@ function ctlShift(g, P, kx, ky, kz) {
 // group and re-runs solveGripJob against the grip where it now is. What
 // stays baked (the passengers) keeps G210.2's frozen pose.
 let CTL_MOVING = [], LIVE_CREW = [];
+// WS-493: THE STATIC CONTROLS THE HAND TAKES - a control drawn into the cabin's own bags (no part, no new draw: the hand
+// brake lever, WS-241) gets a SPOT, an empty Object3D at its grip in the frame its meshes are in; the join carries each
+// spot's point and key, and the flight puts an unseen pick pad there (app.js). { key, obj }
+let CTL_SPOTS = [];
+function spotAt(parent, key, p) {
+  const o = new THREE.Object3D();
+  o.position.set(p[0], p[1], p[2]);
+  o.name = 'edSpot_' + key;
+  parent.add(o);
+  CTL_SPOTS.push({ key, obj: o });
+  return o;
+}
 // a throttle lever's full travel (rad, forward from the drawn idle) and a
 // push-pull rod's, as a fraction of its length
 // (the wall and quadrant levers are DRAWN leaning ~45 deg forward already,
@@ -670,7 +682,11 @@ function buildPedals(g, A, P, sx, hb) {
     K.bolt(pl0, [xb, yA + rA + 0.0055, zA], [0, -1, 0], 0.003, 0.012);                                 // the pinch bolt
   }
   // WS-241: the pilot's hand-lever brake in these bags (static, the same materials: no new draw)
-  if (hb && !hb.done) hb.done = drawHandBrake(A, P, hb.pilot, hb.sbs, { cast: cast0, frame: steel0, plated: pl0 });
+  if (hb && !hb.done) {
+    const B = { cast: cast0, frame: steel0, plated: pl0 };
+    hb.done = drawHandBrake(A, P, hb.pilot, hb.sbs, B);
+    if (hb.done && B.grip) spotAt(g, 'hbrake', B.grip);     // WS-493: its grip, a pick for the flight
+  }
   steel0.mesh(g, M.frame); cast0.mesh(g, M.cast);            // (the plated bag closes after the cables)
   // ---- EACH PEDAL: G240, a pedal swings on the axle. Both hang off one
   // bar, so pushing one sends the other back — the two take the same drive
@@ -1414,6 +1430,22 @@ function crewBrake(P) {
   const B = GG.brakeModel(P);
   return B.on && B.kind !== 'car' ? B : null;
 }
+// WS-494: THE PARKING BRAKE KNOB'S COUNTERPART - brakes on the mains (brakeModel on: the mains have wheels and
+// brakes), not the sailplane's drum; without the gear module (the bench) the knob stays, as it always did
+function crewParkKnob(P) {
+  const GG = typeof window !== 'undefined' && window.GEAR_GEN;
+  if (!GG || !GG.brakeModel) return true;
+  const B = GG.brakeModel(P);
+  return !!(B.on && B.kind !== 'sail');
+}
+// WS-494: THE FUEL SELECTOR'S COUNTERPART - fuel: the game's spec (GARAGE_SPEC) says what the energy is; a battery pack
+// has no fuel valve (the pack's POWER key is its switch). No spec (the bench): fuel, as before
+function crewBattery() {
+  try {
+    const S = window.GARAGE_SPEC && window.GARAGE_SPEC.get && window.GARAGE_SPEC.get();
+    return !!(S && S.energy && S.energy.kind === 'battery');
+  } catch (e) { return false; }
+}
 // THE HAND BRAKE LEVER (brkCtl 2 on a powered build: the Jodel's, a Champ's - both mains together, no differential): a
 // cast quadrant on the floor - between the seats on a side-by-side, else at the pilot's left by the wall - its pawl
 // sector, the lever leaning forward at rest with its grip and the release button, a horn under the pivot and its cable
@@ -1426,6 +1458,7 @@ function buildHandBrake(g0, A, P, pilot, sbs) {
   const B = { cast: K.Bag(), frame: K.Bag(), plated: K.Bag() };
   if (!drawHandBrake(A, P, pilot, sbs, B)) return null;
   B.cast.mesh(g0, M.cast); B.frame.mesh(g0, M.frame); B.plated.mesh(g0, M.plated);
+  if (B.grip) spotAt(g0, 'hbrake', B.grip);                 // WS-493: its grip, a pick for the flight
   return { obj: null, label: 'hand brake' };
 }
 function drawHandBrake(A, P, pilot, sbs, B) {
@@ -1456,6 +1489,7 @@ function drawHandBrake(A, P, pilot, sbs, B) {
   K.revolve(plated, K.add(piv, K.mul(dir, Lh - 0.088)), dir, [[0.0095, 0], [0.0115, 0.010], [0.0115, 0.080],
                                                                [0.0085, 0.088], [0, 0.088]], 14);     // its grip
   K.revolve(plated, K.add(tip, K.mul(dir, -0.002)), dir, [[0.0055, 0], [0.0055, 0.008], [0, 0.009]], 10);   // the release
+  B.grip = K.add(piv, K.mul(dir, Lh - 0.044));                                                         // (WS-493: the grip's middle)
   const horn = [x, piv[1] - 0.022, piv[2] + 0.010];
   K.lug(frame, horn, X, [0, -1, 0.4], 0.0042, 0.004, 0.020);
   const onFire = A.zFire != null && A.zFire > z + 0.10, zE = onFire ? A.zFire - 0.008 : z + 0.45;
@@ -3512,6 +3546,7 @@ function holesSet(list) {
 
 PAGE.post = ({ scene, spec, mesh, P, stat }) => {
   CTL_MOVING = [];                     // G240: this build's moving controls
+  CTL_SPOTS = [];                      // WS-493: ...and the static ones the hand takes
   LIVE_CREW = [];                      // live crew: this build's skeletons
   if (window.CAGE_CHAR && window.CAGE_CHAR.clearAnims) window.CAGE_CHAR.clearAnims();
   if (group) {
@@ -3684,9 +3719,13 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
     // AIRBRAKES: the blue handle (a build with brakes only) - with no throttle, on the left wall, in the free hand
     const abH = buildAirbrakeHandle(tg, A, P, pilot.x, pilot, !thr);
     if (!thr && abH) st1.thr = abH;
-    buildBrakeKnob(tg, A, P, pilot.x);
+    // WS-494 (the user 22 Dec: "all inside controls appear when their counterpart is selected only"): the parking brake
+    // knob only where the mains have brakes to hold - none on a pure hull or plain floats (no wheels: brakeModel off),
+    // none on the sailplane's drum (the blue handle's end of travel is its brake); no gear module (the bench): as before
+    if (crewParkKnob(P)) buildBrakeKnob(tg, A, P, pilot.x);
     if (!hbReq.done) buildHandBrake(tg, A, P, pilot, sbs);   // WS-241: a hand-lever brake's lever (brkCtl 2), when no pedals took it
-    buildFuelSelector(tg, A, P, pilot.x, pilot);
+    // WS-494: no fuel selector on a battery build (its OFF stopped the motor: a fuel valve on an electric aeroplane)
+    if (!crewBattery()) buildFuelSelector(tg, A, P, pilot.x, pilot);
     buildTrimWheel(tg, A, P, pilot.x, pilot);
     buildShoulderFurniture(tg, A, P, mesh, pilot);          // G375: the door levers, the jacks, the intercom
   } catch (e) { console.warn('controls (G318):', e); }
@@ -4188,6 +4227,8 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
     // for the join. Filled as they are drawn, so a station without a stick
     // publishes nothing rather than a part with no geometry.
     moving: CTL_MOVING,
+    // WS-493: the static controls' grips (the hand brake lever), for the join: { key, obj }
+    spots: CTL_SPOTS,
     // LIVE CREW: the occupants that fly as skeletons (see markLive), and the
     // solver the flown side runs on them — the editor's own, not a copy
     live: LIVE_CREW,
