@@ -11,12 +11,12 @@ STOL           PASS  [PASS]
 GEOPARITY      pending
 BENCH          pending
 DERIVED        pending
-UISMOKE        pending
+UISMOKE        PASS  [PASS]
 ARCHETYPES     pending
 PARTS          pending
-GEN            pending
+GEN            PASS  [PASS / PASS / PASS / PASS]
 SPECFIX        pending
-counts: pending 13, PASS 1
+counts: pending 11, PASS 3
 
 gate verdicts a1 (each gate's own GATE line, every shard):
 COWL           pending
@@ -28,12 +28,12 @@ STOL           PASS  [PASS]
 GEOPARITY      pending
 BENCH          pending
 DERIVED        pending
-UISMOKE        pending
+UISMOKE        PASS  [PASS]
 ARCHETYPES     pending
 PARTS          pending
-GEN            pending
+GEN            PASS  [PASS / PASS / PASS / PASS]
 SPECFIX        pending
-counts: pending 13, PASS 1
+counts: pending 11, PASS 3
 
 ==== FAIL rows word for word (b1) ====
 
