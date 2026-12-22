@@ -1,23 +1,25 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T17:33:51Z (UTC)
+- updated: 2026-12-22T18:07:56Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
+- reds-dsim-bis-2 (from * A0 REDS, 903e53373 claude/reds-bis): bisect round 2 (GOODS c2d1b7081 46388ff18 d7e181f4e, BAD 37dd63efe = hotfix 166), running HERE since 18:07Z in its own worktree (no helper was awake). out: claude/ci-results-reds-dsim-bis-2
 - rg-snow-1 (from * World · rocks & ground, A 1e5ac706a claude/snow-detail-1 built; B master b9fafbf67 only for A's reds): 22 gates, all in run_gates and all node (SPLAT goes to Chrome only with --gpu, which run_gates doesn't pass). Handed to the baron-1 helper at 17:08Z. out: claude/ci-results-rg-snow-1
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
-- planes-ws518-a1 (from * Planes, d1048070d claude/planes-ws518-slice, build db9e7e9a5d09): 14 gates (13 run, CARDS SKIPPED-BROWSER), running HERE, alone since 17:33Z (11 of 36 jobs; DERIVED's 18 shards now). One DERIVED child was out-of-memory killed at ~17:31Z: that shard is re-run alone if it has no verdict.
-- planes-ws518-b1 (from * Planes, 212015fd8 claude/newcards5-wip, build 90c2766ac04c): batch 1 STOPPED at 17:33Z after an out-of-memory kill (4 DERIVED shards at once on the 15 GB box). By its GATE lines STOL, GEN (4 shards) and UISMOKE PASS; the other 10 gates re-run as batch 2 after a1 ends.
+- planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): batch 1 (stopped by an out-of-memory kill at 17:33Z) gave STOL, GEN (4 shards), UISMOKE PASS; batch 2, the other 10 gates, running HERE since 18:07Z. out: claude/ci-results-planes-ws518-b1
 - cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. The first two helpers never woke (cancelled there); now QUEUED on the baron-1 helper, to start right after rg-snow-1. out: claude/ci-results-cards-m3a
 - cards-m3b (from A0 Integration, master 8dec759d6, built): 30 damage gates; DMGCERTCOST, DMGDETERMINISM and DMGGLASS SKIPPED-BROWSER. The pilot helper never woke (cancelled there); now QUEUED on the heads-1 helper, to start right after ninefl-4. out: claude/ci-results-cards-m3b
 - ninefl-4 (from * Pilot, 086f9be7e claude/nine-strips-flare, built): pilot_trace ultralight --stand, then PILOT,WS109,STOL,NINESTRIPS,TOUR,APSIMTIME --jobs=2 (all node, checked). Handed to the reused heads-1 helper at 14:49Z. out: claude/ci-results-ninefl-4
 
 ## Queue (in order)
-(empty)
+- planes-ws518-a2 (from * Planes, 933085da1 claude/planes-ws518-slice, built): the same 13 gates + CARDS SKIPPED-BROWSER, HERE after b1 (one at a time, on * Planes' word); a2 vs b1 summary. out: claude/ci-results-planes-ws518-a2
 
 ## Finished
+- planes-ws518-a1 (from * Planes, d1048070d): STOPPED at 18:07Z on * Planes' word (superseded by a2). Kept as it stood: STOL, GEN, UISMOKE PASS; the rest no verdict. out: claude/ci-results-planes-ws518-a1
+- reds-ws189-depth-1 (from * A0 REDS, e95712a9a, built 38e453f52895): END 0. V0 exit 1, GATE OBSTACLE: FAIL ("beam: no hull node climbs onto the deck ... 0.06 m about its top, < 0"); V2 exit 0, GATE OBSTACLE: PASS. trace: V0 wall max 0.056 (node 49 WF), float 0.0871 (151 HLK); V2 wall 0.0922, float 0.1527. out: claude/ci-results-reds-ws189-depth-1
 - reds-dsim-bis-1 (from * A0 REDS, ac6a6b6e2; baron-1 helper, 16:57Z): END 2, STOP: no GOOD candidate probes good. BAD 8dec759d6 exit 1; GOOD candidates f9f813191 (22 Nov) exit 1 and 2b2a52772 (23 Nov) exit 1: DESIGNSIM --only=sim is already red there, so a rerun needs an older good end. out: claude/ci-results-reds-dsim-bis-1
 - snow-cook-1b (from * World · rocks & ground, 7947b954d): DONE (garageids-2 helper, a fresh cook 16:55-16:57Z; it started late because the idle helper's container had been reclaimed and needed a wake-up). Every step exit 0; GATE KTX2: PASS. One commit 853675816 on top of 7947b954d: the 7 snowNear_* files, ground_tex.js and tex_means.js as the cook wrote them, ci/snow-cook-1b/ (logs, status.txt, manifests.diff). No trond* file committed. The cook re-encoded trondSlab/trondFace (WS-507), and their rows ARE changed in the committed ground_tex.js (nor_gl, kN, layers) and tex_means.js (2 trond mean rows); tex_means.js also gained 74 media/tex/pier/*.jpg mean rows. out: claude/ci-results-snow-cook-1b
 - reds-engw-q-1 (from * A0 REDS, 6fa96f7fd, built 9644ca820c68): GATE ENGCONFIG: PASS (exit 0), as expected; the quad level / cut 0 / cut 2 rows ok. out: claude/ci-results-reds-engw-q-1
