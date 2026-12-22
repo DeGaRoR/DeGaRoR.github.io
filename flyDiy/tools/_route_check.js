@@ -10,7 +10,7 @@
 //   node tools/_route_check.js                  -> "GATE ROUTE: PASS|FAIL"
 //   node tools/_route_check.js --show           -> the per-point lines
 //   node tools/_route_check.js --only fly:cub   a part of it
-//   node tools/_route_check.js --selftest       -> negative verification (a doctored profile and a doctored pilot go red)
+//   node tools/_route_check.js --selftest       -> negative verification (a doctored profile and a doctored pilot go red; WP1 missed in the route)
 //
 // A. THE MODEL (no flight): a record normalises (junk points dropped, the end and the margin sound, JSON round trip);
 //    a new point's default is ROUTE_AGL_DEFAULT over the highest ground about it; MSL <-> AGL keeps the altitude; the
@@ -25,7 +25,8 @@
 // B. THE FLIGHTS (fly:<build>): the same 5-point route over Jolene (170 / 350 / 300 / 220 / 170 m MSL - climbs, a
 //    descent over the sea, a descent back to the field), its profile CLEAN for that aeroplane at drawing time; armed on
 //    the ground, taken over at the climb-out; then, against the gate's own trace:
-//      every point captured inside its radius (routeCaptureR: the fly-by's own miss at that corner + 80 m, >= 150 m;
+//      every point captured inside its radius (routeCaptureR: the fly-by's own miss at that corner + 80 m, >= 150 m; a corner
+//        over 120 deg a fly-over, 150 m (PILOT-REDS, A0's (a'));
 //        WP1's corner the join's, from where the route was joined)
 //      the altitude at each point within +-15 m of the drawn one
 //      the vertical speed asked inside TECS's published limits every step, the one flown inside them (+0.5 m/s, 1 s mean;
@@ -273,7 +274,14 @@ function flight(key, end, check, doctor, persona, toId, midToId) {
       const Lg = I.legs && I.legs[I.legI];
       if (I.route !== ap.drawn || !Lg || I.to !== Lg.name || !(Math.abs(I.h - ap.afcs.sel.alt) < 1e-6)) pubBad++;
     } else if (startT != null && endT == null) endT = ap.t;
-    if (startT != null) for (let i = 0; i < best.length; i++) {
+    // PILOT-REDS (22 Dec, A0's call (ii)): THE TRACE COUNTS THE ROUTE'S OWN PASSES - the ROUTE phase, and the hold's orbit
+    // through the last point (LOITER) - the span the pilot's own capture (ap.drawn.cap) records, so the two agree by
+    // construction and a point is judged where the route flew it. It counted every pass to the end of the flight: from
+    // HOME's near end (the LINEUP G772 departure, c0efb2e30) fly:dest's circuit into w2 passes 128 m from WP1 at t=852,
+    // 240 s after the route ended at 612 s, at the circuit's height (+18.3 m), while the route's own pass was 228 m at
+    // +7.9. A pass that misses a point inside the route still fails: --selftest moves the flown WP1 3 km west (the 'captured
+    // inside' row must go red on fly:dest, whose circuit would have rescued it)
+    if (startT != null && (I.phase === 'ROUTE' || ap.phase === 'LOITER')) for (let i = 0; i < best.length; i++) {
       const d = Math.hypot(R.pts[i].x - c[0], R.pts[i].z - c[2]);
       if (d < best[i].d) { best[i].d = d; best[i].dh = c[1] - hB[i]; best[i].t = ap.t; }
     }
@@ -367,11 +375,13 @@ if (SELF) {
   // (2) a pilot handed the route with every altitude 60 m higher than drawn (the +-15 m check must go red)
   const neg = await battery({
     profile: (R, W, perf) => { const P = C.routeProfile(R, W, { perf, from: null }); P.unsafe = false; P.conflicts = []; P.steep = []; P.ok = true; P.warnings = []; P.pts.forEach(p => { p.ok = true; p.why = ''; }); P.minClr = 999; return P; },
-    flown: R => Object.assign({}, R, { pts: R.pts.map(p => Object.assign({}, p, { alt: p.alt + 60 })) }),
-  }, ONLY || ['model', 'fly:cub']);
-  const caught = ['under a hill is red', 'too steep', 'm +-15'].filter(k => neg.some(f => f.includes(k)));
+    flown: R => Object.assign({}, R, { pts: R.pts.map((p, i) => Object.assign({}, p, { alt: p.alt + 60 }, i === 0 ? { x: p.x - 3000 } : {})) }),
+  }, ONLY || ['model', 'fly:cub', 'fly:dest']);
+  // (3) PILOT-REDS (A0's (ii)): the flown WP1 also 3 km west of the drawn one (its mirror across HOME) - the route's own pass misses it, and the
+  // trace bounded to the route must still say so (fly:dest's circuit passes the drawn WP1 inside its radius later)
+  const caught = ['under a hill is red', 'too steep', 'm +-15', 'WP1 captured inside'].filter(k => neg.some(f => f.includes(k)));
   console.log('selftest: ' + neg.length + ' failures under the doctored profile / pilot; caught: ' + caught.join(', '));
-  const ok = caught.length === 3;
+  const ok = caught.length === 4;
   console.log('GATE ROUTE: ' + (ok ? 'PASS' : 'FAIL') + ' (selftest)');
   process.exit(ok ? 0 : 1);
 }
