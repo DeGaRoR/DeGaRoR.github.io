@@ -1,15 +1,21 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T14:49:22Z (UTC)
+- updated: 2026-12-22T15:38:03Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
+- reds-eng-write-1 (from * A0 REDS, ac6a6b6e2, no build): ci/reds-bis/engwrite.sh, running HERE since 15:37Z. out: claude/ci-results-reds-eng-write-1
+- reds-dsim-bis-1 (from * A0 REDS, ac6a6b6e2): the built first-parent bisect (bis.sh, GOODS f9f813191 2b2a52772, BAD 8dec759d6, PROBE _designcheck_check.js --only=sim). TAKEN BY the baron-1 helper (session_01RorUqH99HhE78KGn7AXtBf) in its own worktree, 15:37Z. out: claude/ci-results-reds-dsim-bis-1
+- cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. Handed to the roster-cards P4 helper, 15:37Z. out: claude/ci-results-cards-m3a
+- cards-m3b (from A0 Integration, master 8dec759d6, built): 30 damage gates; DMGCERTCOST, DMGDETERMINISM and DMGGLASS SKIPPED-BROWSER (the last two launch Chromium through playwright when it is installed). Handed to the nine63-d/pilot helper, 15:37Z. out: claude/ci-results-cards-m3b
 - ninefl-4 (from * Pilot, 086f9be7e claude/nine-strips-flare, built): pilot_trace ultralight --stand, then PILOT,WS109,STOL,NINESTRIPS,TOUR,APSIMTIME --jobs=2 (all node, checked). Handed to the reused heads-1 helper at 14:49Z. out: claude/ci-results-ninefl-4
 - snow-cook-1b (from * World · rocks & ground, 7947b954d claude/snow-cook-src; WORKER-3 handed it over): a FRESH cook (npm install, pip, ground_tex_prep, tex_means, _ktx2_check) in a new tree, handed to the reused garageids-2 helper at 13:09Z. out: one commit on top of 7947b954d with only the 7 snowNear_* files, ground_tex.js, tex_means.js and ci/snow-cook-1b/ (no trond* file). out: claude/ci-results-snow-cook-1b
 
 ## Queue (in order)
+- planes-ws518-a1 (from * Planes, d1048070d claude/planes-ws518-slice, built): 14 gates, CARDS SKIPPED-BROWSER. Next HERE, side by side with b1. out: claude/ci-results-planes-ws518-a1
+- planes-ws518-b1 (from * Planes, 212015fd8 claude/newcards5-wip, built): the same 14 gates. Next HERE, with a1. out: claude/ci-results-planes-ws518-b1
 (empty)
 
 ## Finished
