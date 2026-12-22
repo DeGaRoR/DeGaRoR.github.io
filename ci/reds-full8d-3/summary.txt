@@ -12,6 +12,8 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
 ##### L5 exit 1 (19:35:16)
 ##### L6 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STABILATOR,PROCURE,RODROW,JOIN,ENGINELESS (19:35:21)
 ##### L6 exit 0 (19:44:56)
+##### L7 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAGERIG,CARDS,GARAGERES,LAZY,TREEHIT,CTXRESTORE,ROCKMAP (19:45:00)
+##### L7 exit 1 (20:02:31)
 
 == one row per gate (own GATE line):
   CUTFOLD          | PASS
@@ -75,13 +77,13 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
   RODROW           | PASS
   JOIN             | PASS
   ENGINELESS       | PASS
-  PAGERIG          | -
-  CARDS            | -
-  GARAGERES        | -
-  LAZY             | -
-  TREEHIT          | -
-  CTXRESTORE       | -
-  ROCKMAP          | -
+  PAGERIG          | PASS
+  CARDS            | PASS
+  GARAGERES        | PASS
+  LAZY             | FAIL (1)
+  TREEHIT          | PASS
+  CTXRESTORE       | PASS
+  ROCKMAP          | PASS
   SOAR             | -
   CONTACT          | -
   ENGUNITS         | -
@@ -107,6 +109,8 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
     FAIL dc3r moved, the core changed (3fce445188586285 -> 95a7e78978130e6d): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
     FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
     FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+--- LAZY: FAIL (1)
+    FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
 
 OOM kills since the container restart: 3
   [ 7031.819795] Memory cgroup out of memory: Killed process 23669 (node) total-vm:57949920kB, anon-rss:4661668kB, file-rss:33548kB, shmem-rss:0kB, UID:0 pgtables:34128kB oom_score_adj:0

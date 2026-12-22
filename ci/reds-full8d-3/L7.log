@@ -1,0 +1,225 @@
+##### L7 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAGERIG,CARDS,GARAGERES,LAZY,TREEHIT,CTXRESTORE,ROCKMAP (19:45:00)
+=== CTXRESTORE ===
+PASS the page is on the phone profile (the studio room)
+PASS the garage scene stands in the studio with its baked reflections (scene.environment; bakes 1)
+PASS the renderer's canvas is reachable
+PASS the restore re-baked the studio (STUDIO.restores 0 -> 1)
+PASS the scene's environment is a NEW texture after the restore (the old render target's pixels went with the context)
+PASS the wing span slider exists
+PASS the negative control: right after a move the autosave does NOT hold it yet (wgSpan 10.7, moved to 16.55) - the 400 ms wait is real
+PASS after the pause the autosave holds it (wgSpan 16.55)
+PASS a move followed AT ONCE by pagehide is in the autosave (wgSpan 29.95, moved to 29.95)
+GATE CTXRESTORE: PASS
+=== GARAGERES ===
+PASS the desktop page on the laptop preset (desktop, laptop)
+PASS the laptop preset (0 Phone) carries the user's 50 % (USER 10 Dec; the GFX scale 0.5)
+PASS the garage keeps its resolution at boot, on the preset's own 50 % (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5 on laptop, buffer 300x150)
+PASS the garage keeps its resolution at boot, the player's 50 % picked (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5 on laptop, buffer 300x150)
+PASS the garage keeps its resolution after the player picked 0.67 in it (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.67 on custom, buffer 300x150)
+PASS the garage keeps its resolution after the player picked 0.85 in it (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.85 on custom, buffer 300x150)
+PASS Fly rolls out (the flight)
+PASS the flight draws at the picked scale (the player's 0.85) (draw scale 0.85, the GFX scale 0.85 on custom, buffer 255x128)
+PASS the flight draws at the picked scale after the player picked 0.5 in flight (draw scale 0.5, the GFX scale 0.5 on laptop, buffer 150x75)
+PASS the way back (#bHangar2) reaches the garage
+PASS the garage keeps its resolution after the way back (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5 on laptop, buffer 300x150)
+GATE GARAGERES: PASS
+=== TREEHIT ===
+1. the island's collidable woodland
+  ok   Jolene composes in node
+  ok   trees rooted over the analytic treeline (165 m) are collidable: 5417 of 24636
+  ok   every collidable tree stands on the tree map's TREE class (0 off it)
+  ok   HOME stands over 24 m (31.7 m): the case the old altitude gate missed
+2. the solver meets a trunk at any elevation
+  ok   the three runs finite and rolling (8.5 m/s at the most)
+  ok   with no tree the aeroplane rolls through the place (83.4 m)
+  ok   at 0 m the trunk stops it (the CG got to 58.3 m of 60)
+  ok   at 300 m the trunk stops it too (58.3 m of 60) - the altitude gate is gone
+  ok   with the woodland cylinders off (world.woodSolid false: the game page and its worker) the same tree is not met (83.4 m)
+3. the trunk rule, the bins, the worker's world
+  ok   a 15 m realistic fir (crown 0.28 H): r 0.3 m, the trunk to 10.05 m
+  ok   a 25 m maple (crown 0.45 H): r 0.5 m, the trunk splits at 12.5 m
+  ok   20 000 points (half beside a trunk) against the brute force: 0 differ; 3400 trunks in 2 sets, the island-wide set on 64 m cells
+  ok   a set dropped goes whole (400 left)
+  ok   the worker's world takes the page's tset / tdrop (3000 trunks, version 1)
+  ok   and its tclear
+  ok   the worker world takes wsolid (woodSolid false); a world no viewer stands on keeps its cylinders
+4. a flight into a forest-fill trunk
+  ok   the fill's rule, a 15 m fir: taxied at it, the trunk stops the aeroplane (the CG to 58.8 m of 60; 83.2 m with none)
+  ok   the fill's rule, a 15 m fir: across the span, 0.7 m -> 60, 1.5 m -> 62, 2.5 m -> 69 (the wing broke on it: 3 members, a crash), 3.5 m -> 63, 4.5 m -> 63 m (the CG past the trunk's line by 5 m at most, or the wing broken on it)
+  ok   the fill's rule, a 15 m fir: flown at it (4 m AGL, 30 m/s): 23840 beam contacts, 18.2 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+5. the census: every tree drawn within 1 km of the aeroplane on HOME's stand (the page in node)
+  ok   the page booted and rolled out (275 s)
+       kind       drawn   collidable now   before
+       fill       44402            44402        3
+       wood           0                0        0
+       prem          30               30        0
+  ok   every fill tree drawn is collidable (44402 of 44402; before: 3)
+  ok   every woodland tree drawn - its neighbours and the placed ones too - is collidable (0 of 0; before: 0)
+  ok   every premises tree drawn is collidable (30 of 30; before: 0)
+  ok   the world holds 160698 trunks in 22 sets (20 fill chunk parts round the aeroplane, the premises)
+  ok   no woodland cylinder collides unseen (112 physics seeds within 1000 m, woodSolid false, 0 woodland trees drawn)
+  ok   no page error
+       the page's fill trunk nearest the stand (59 m): r 0.30 m, 3.7 m long
+  ok   a fill trunk of 8 m or more round the stand
+       the nearest of 8 m or more (76 m): r 0.30 m, 8.0 m long
+  ok   the page's own fill trunk: taxied at it, the trunk stops the aeroplane (the CG to 58.8 m of 60; 83.2 m with none)
+  ok   the page's own fill trunk: across the span, 0.7 m -> 60, 1.5 m -> 62, 2.5 m -> 69 (the wing broke on it: 3 members, a crash), 3.5 m -> 63, 4.5 m -> 63 m (the CG past the trunk's line by 5 m at most, or the wing broken on it)
+  ok   the page's own 8.0 m fill trunk: flown at it (4 m AGL, 30 m/s): 23840 beam contacts, 18.2 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+  30/30 checks
+GATE TREEHIT: PASS
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+=== ROCKMAP ===
+ok   1 the far rock map is awake by default (no ?rocks=1), map 2048 px, atlas 1024 px, plan budget 1.5 ms a frame  [on true, px 2048, atlas 1024, budget 1.5]
+ok   2 THE SAME ROCKS: every rock the map plans round mt_strip / tw_ski is one the ring plants (same subject, x, z), sqrt(K) wider; a thinned cell keeps about 1 / K of them  [1314 live cells, 28439 map rocks of 56124 ring rocks, K seen 2/1 (subalpine 2, scree 1), stray 0, size off 0; thinned cells keep 28205 of 55890 (1.01 x 1/2)]
+ok   4 NOTHING ON A STRIP round mt_strip / tw_ski: no bush sprite where the world keeps the bushes out (world.bushAeroBlocked - its clearances, and a strip's outline once WS-117 lands), no rock on a strip's surface (wid/2)  [0 inside]
+ok   3 THE COAST UNCHANGED (round nv_strip, the shore): the shingle / shore keep K 1 and their map plans exactly the ring's rocks  [K shingle 1 shore 1; 118 live cells round nv_strip, 118 identical, 0 differ]
+ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 0.85 ms (max 4.2), total 1375 ms, instances 66428]
+ok   6 THE MAP PAINTS at mt_strip: cells planned, rocks in the map, rendered  [planned 8978, rocks 59848, renders 3, sprites 45, last plan 0.01 ms]
+ok   7a NO MAP WITH THE COVER OFF: the menu's cover row on 'off' - nothing planned, rendered or read at a fresh place, no programs warmed  [{"asleep":true,"planned":0,"renders":0,"rect":0,"warm":null}]
+ok   7b ...the row back on (live, no reload): the map plans, renders and is read again  [{"asleep":false,"planned":4489,"renders":1,"rect":1,"warm":true}]
+ok   8a THE ROCKS' RING, ITS GROUND ASKED UNDER THE STONES ONLY: every rock the one planted with every node asked, value for value, round six airfields  [7744 rocks]
+ok   8b ...and at most 40 nodes a cell asked round each (all of them: 289)  [HOME 430 rocks, 8.4 nodes a cell; mt_strip 2540 rocks, 19.9 nodes a cell; nv_strip 965 rocks, 9.5 nodes a cell; w2 407 rocks, 7.6 nodes a cell; w11 1676 rocks, 12.6 nodes a cell; w14 1726 rocks, 14.4 nodes a cell]
+ok   9a THE ROCKS ARE NOT STARVED: 20 s at 55 m/s over HOME with the frame's ledger spent before their turn on every frame, no cell of theirs missing inside 300 m  [0 of 600 frames with a cell missing inside 300 m, at most 220 missing in all, 280 waiting at the end, 125 planted (at least 69), 400 frames on the share, 22 clock calls a cell]
+ok   9b ...and nothing planted on a frame that draws the sun map (one in three)  [0 of 200]
+ok   9c ...for at most the share and the cell it had started: 1.5 ms on any frame, 1.00 on the mean (a cell = 1 ms)  [mean 0.43, most 1.05 ms]
+ok   9d THE SAME FLIGHT SPOILED IS SEEN: without the share rocks are missing inside 300 m  [259 of 600 frames with a cell missing inside 300 m, at most 354 missing in all, 414 waiting at the end, 0 planted]
+ok   9e ...without the sun map's rule something is planted on its frames  [148 of 200]
+ok   9f ...with a share four times too big it costs more than 9c allows  [mean 1.15, most 2.47 ms]
+GATE ROCKMAP: PASS
+=== PAGERIG ===
+ok   1 exports start, cli, parseViews, REAL_GPU, SIMT
+  ok   2a a good views file (array, or { views }) parses
+  ok   2b empty / unsafe name / no position / no yaw / a name twice: refused
+  ok   3 REAL_GPU: NVIDIA / Intel yes; SwiftShader, llvmpipe, none: no
+  ok   4a no Page.captureScreenshot (headless shows the canvas see-through)
+  ok   4b Chrome killed by its own PID tree, never by a pattern
+  ok   4c the flydiy.* localStorage wipe, once per tab
+  ok   4d the hard cap (exit 3), disarmed by close()
+  ok   4e flying = BOOT gone + mode-fly + no rollShot + no mode-ws + the sim's clock
+  ok   4f headless=new, a fresh profile folder of its own
+  ok   4k flyStep: the cover up -> wait (whatever the presses), down -> press until the tries are spent, then stop; flying -> done
+  ok   4l COVER: BOOT not 'gone' or busy() -> up, BOOT.current named; gone and idle -> down; no BOOT -> down
+  ok   4m fly() presses Go only past flyStep's 'wait' (one press site besides the live run's), the cover waited up to 6 min
+  ok   4g the grab: FLYDIY_AA.render wrapped, readPixels after it
+  ok   4h the page-side code (the grab hook, WHY, the flying test) parses
+  ok   7a the anchor is the sim CG, the camera target agreeing
+  ok   7b a camera target far from the CG (stale after fly / place): noted, the CG wins
+  ok   7c a CG at the origin or none: the camera target, said so
+  ok   7d an aim at the world origin (the craft() Group trap) or nothing readable: a MISS, never an eye
+  ok   7e in frame: ahead yes (NDC 0.05, 0.025), behind the eye no, off to the side no, no camera no
+  ok   7f the anchor reads sim.cgPos() + camGet(); nothing aims at FLIGHT_PROBE.craft()
+  ok   7g a near view and eyeNear read the CG now; a near view grabs with the craft check on
+  ok   7h before a plane-relative grab the CG is projected; two misses stop the run
+  ok   7i skipToLineUp clicks the game's own #bSkip (CLI --skip)
+  ok   7j _serve.js by absolute path from the repo served (a copy of page_rig.js elsewhere still serves)
+  ok   7k fly() anchors on the CG and records whether the chase camera has it in frame
+  ok   7l the frame-rate probe parses; the settle floor is 20 frames a second
+  ok   7m place() and every CLI view wait for the frame rate to come back before the grab
+  ok   7n a BLANK grab settles and grabs once more (capped wait), the second frame returned as it is
+  ok   7o the launch dialog: water / trailer clicked when open, nothing when closed or absent (a land build), a missing button named
+  ok   7p fly() answers it after each Go (default 'On the water', fly({ launch: 'trailer' }) / CLI --launch trailer)
+  ok   7q the holds named (fleet screen, new plane; none when absent or throwing); ONE Escape on the page; the AA rate probe parses
+  ok   7r fly() closes an open screen (Escape), wants AA renders > 0 a second, else throws naming the hold; WHY reports uiHolds
+  ok   5 the CLI without arguments: usage, exit 2
+  ok   8a a loss is read while it lasts AND after the restore; another canvas is not the game's
+  ok   8b listened for from before the page loads
+  ok   8c a grab checks before the frame and after its read-back, before the picture is handed over
+  ok   8e a caller that ends with exit(0) after a loss leaves 4; its own failure code stands
+  ok   8d a clean run passes; a loss throws, and keeps throwing after a page reload; allowLoss (a probe that loses it on purpose) only reports
+  ok   4i the grab hook on a fake page: rows flipped upright, alpha opaque, top/bottom means, not blank {"w":4,"h":10,"frame":7,"mean":122,"sd":72.77,"bgShare":0,"blank":false,"topMean":240,"botMean":10,"eye":[1,2,3],"fov":50}
+  ok   4j a frame never drawn: a MISS after 5 s, not a hang
+  (the page half runs by hand in a GPU slot: --gpu)
+GATE PAGERIG: PASS
+=== LAZY ===
+ok   one career_core.<h8>.js beside the page (career_core.965f04ea.js)
+  ok   career_core.965f04ea.js: named by its own sha256 (965f04ea)
+  ok   MANIFEST.career: the fourteen career-only modules (G2741: + 79_story.js; G3260: + 78b_routes.js; G3230: + 79b_tech.js; MISSIONS-P1/P2: + 73b_missions.js, 73c_mission_run.js) (72_contract_data.js, 73_contracts.js, 73b_missions.js, 73c_mission_run.js, 74_career.js, 75_career_wire.js, 76_economy.js, 76_procure.js, 76_pilots.js, 76_freight.js, 77_freight_load.js, 78b_routes.js, 79_story.js, 79b_tech.js)
+  ok   career_core = the nine modules concatenated in MANIFEST.core's order (686.2 KB)
+  ok   index.html inlines none of the nine (a signature each: const CONTRACT_FIELDS = { | const CONTRACT_KINDS = ['con | const MISSION_PACK_WHAT = 'f | const MISSION_RUN_V = 1; | const CAREER_V = 2; | const CAREER_MAP_LOOK = { fi | const ECON_V = 1; | const PROCURE_V = 1; | const FREIGHT_V = 1; | const PILOTS_V = 1; | const FREIGHT_LOAD_V = 1; | const ROUTES_V = 1; | const STORY_V = 1; | const TECH_V = 1;)
+  ok   index.html inlines every other core module (73)
+  ok   the page's career loader names career_core.965f04ea.js
+  ok   dev.html tags exactly the nine data-career (14) and its promote skips them outside the rule
+  ok   dev.html's promote: data-career only under FLYDIY_CAREER_WANT()
+  ok   tools/flight_core.js = every MANIFEST.core module in order, the nine included (5228.3 KB)
+  ok   the page's core runs alone
+  ok   before the career: none of its 716 globals exists
+  ok   career_core.965f04ea.js runs right after it
+  ok   after it, every career global the page names resolves (559 names across app.js, world_boot.js, map_menu.js, freight_load.js and the core)
+  ok   a new career's map record (careerNew + careerMapRecord) = flight_core.js's
+  ok   the price book (KIT_PRICES, the shells) = flight_core.js's
+  ok   the stage maxes (76_stages over CONTRACT_TRACKS) = flight_core.js's
+  ok   the first contract board (contractJobs) = flight_core.js's
+  ok   the physics worker's core list (SIM_HOST_CORE, 16 names) names none of the career's: it imports tools/flight_core.js whole and calls nothing of it
+  ok   one route_draw.<h8>.js beside the page (route_draw.551be74d.js)
+  ok   route_draw.551be74d.js: named by its own sha256 (551be74d)
+  ok   route_draw.551be74d.js = src/viewer/route_draw.js verbatim under its header (32.4 KB)
+  ok   route_draw.551be74d.js runs alone and declares no global (it registers ROUTE_DRAW_UI)
+  ok   index.html inlines none of the drawing (G.ROUTE_DRAW_UI = ROUTE_DRAW; | function drawProfile() { | function hitLeg(bx, by) {)
+  ok   index.html inlines route_lazy.js (window.ROUTE_DRAW, the door app.js calls)
+  ok   index.html keeps 38c_route.js and 44_vprofile.js (the pilot's - core, the worker flies them too)
+  ok   the page's route loader names route_draw.551be74d.js
+  ok   dev.html tags route_draw.js data-routedraw, ahead of route_lazy.js
+  ok   dev.html's promote: data-routedraw only under FLYDIY_ROUTE_WANT()
+  ok   sw.js lists this build's career_core.965f04ea.js (CAREER_KEEP)
+  ok   install with a career page open: career_core.965f04ea.js precached (1 fetch)
+  ok   install with sandbox pages open: nothing fetched, nothing cached
+  ok   the career loader's word: cached
+  ok   a fetch of it is answered from the cache (no network)
+  ok   a fetch of it uncached: from the network, cached on the way through
+  ok   another build's career_core is not this worker's to answer
+  ok   activate sweeps a superseded career_core and keeps this build's (and media/)
+  ok   sw.js lists this build's route_draw.551be74d.js (ROUTE_KEEP)
+  ok   install: route_draw.551be74d.js not fetched (a page asks for it)
+  ok   the page's word (the drawing ran): route_draw.551be74d.js cached
+  ok   a fetch of it is answered from the cache (no network)
+  ok   a fetch of it uncached: from the network, cached on the way through
+  ok   another build's route_draw is not this worker's to answer
+  ok   activate sweeps a superseded route_draw and keeps this build's (and media/)
+  ok   scripts and pages are still never the worker's (app.js passes through)
+  ok   default: app.js ran (21 s, 3354 requests, 1198 from the worker)
+  ok   default: app.js saw no career code (typeof careerNew / procureBuyModel / freightLoadNew undefined)
+  ok   THE DEFAULT SANDBOX NEVER REQUESTS career_core (none of 3354)
+  ok   default: no page error
+  ok   THE DEFAULT SANDBOX NEVER REQUESTS route_draw (none of 3354; app.js saw no drawing)
+  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+  ok   ?career=1: career_core.965f04ea.js requested (request #3 of 1027)
+  ok   ?career=1: answered and run BEFORE app.js (its setter saw careerNew, procureBuyModel, freightLoadNew) - fetched by 154 ms, app.js at 10274 ms
+  ok   ?career=1: requested ahead of the promoted payloads (#3 < #823)
+  ok   ?career=1: app.js's career door is up (FLYDIY_CAREER)
+  ok   ?career=1: no page error
+  ok   ?career=1: sw.js holds career_core.965f04ea.js after the visit
+  ok   OFFLINE: a second ?career=1 boot with career_core.965f04ea.js's network blocked boots the career from sw.js's cache
+  ok   ?map=1: career_core.965f04ea.js requested (request #3 of 1027)
+  ok   ?map=1: answered and run BEFORE app.js (its setter saw careerNew, procureBuyModel, freightLoadNew) - fetched by 201 ms, app.js at 11482 ms
+  ok   ?map=1: requested ahead of the promoted payloads (#3 < #823)
+  ok   ?map=1: app.js's procure door is up (FLYDIY_PROCURE)
+  ok   ?map=1: no page error
+  ok   ?freight=1: career_core.965f04ea.js requested (request #3 of 1029)
+  ok   ?freight=1: answered and run BEFORE app.js (its setter saw careerNew, procureBuyModel, freightLoadNew) - fetched by 199 ms, app.js at 10778 ms
+  ok   ?freight=1: requested ahead of the promoted payloads (#3 < #823)
+  ok   ?freight=1: app.js's freight door is up (FLYDIY_FREIGHT)
+  ok   ?freight=1: no page error
+  ok   armed: route_draw.551be74d.js requested at boot, ahead of the promoted payloads (#3 < #823 of 1027)
+  ok   armed: run BEFORE app.js (its setter saw ROUTE_DRAW_UI bound to the door)
+  ok   armed: the drawing has it armed and the first flight's pilot holds it ({"armed":true,"name":"lazy","drawn":"armed"})
+  ok   armed: no page error
+  ok   armed: sw.js holds route_draw.551be74d.js after the visit
+  ok   OFFLINE: a second armed boot with route_draw.551be74d.js's network blocked runs the drawing from sw.js's cache, before app.js
+  the request lists in 107 s
+GATE LAZY: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+CTXRESTORE PASS    39.0 s
+GARAGERES PASS   177.1 s
+TREEHIT   PASS   344.6 s
+CARDS     PASS     2.3 s
+ROCKMAP   PASS   372.1 s
+PAGERIG   PASS     5.2 s
+LAZY      FAIL   110.7 s
+total           1051.0 s
+
+BATTERY: FAIL — never deliver red.
+##### L7 exit 1 (20:02:31)
