@@ -1,0 +1,45 @@
+PARTIAL (still running) - roster-cards P3, ref c2fcd207 (claude/baron-roster-wip): 1 PASS, 1 FAIL, 34 NO VERDICT of 36 gates.
+
+gate        | verdict (from the gate's own GATE line, every shard)
+----------------------------------------------------------------------
+PILLAR      | NO VERDICT (no GATE line yet - still running)
+PILOT       | PASS / PASS / PASS  [3 shards]
+PILOTCANFLY | NO VERDICT (no GATE line yet - still running)
+PILOTS      | NO VERDICT (no GATE line yet - still running)
+PLAN        | NO VERDICT (no GATE line yet - still running)
+PLANEFICHE  | NO VERDICT (no GATE line yet - still running)
+PLANELISTS  | NO VERDICT (no GATE line yet - still running)
+POD         | NO VERDICT (no GATE line yet - still running)
+PRICE       | NO VERDICT (no GATE line yet - still running)
+PROCURE     | NO VERDICT (no GATE line yet - still running)
+PROFILE     | NO VERDICT (no GATE line yet - still running)
+PROPCLEAR   | NO VERDICT (no GATE line yet - still running)
+QSCUT       | NO VERDICT (no GATE line yet - still running)
+ROLLSND     | NO VERDICT (no GATE line yet - still running)
+ROUGHWHEEL  | NO VERDICT (no GATE line yet - still running)
+ROUTES      | NO VERDICT (no GATE line yet - still running)
+SIMWORKER   | NO VERDICT (no GATE line yet - still running)
+SNAPSHOTS   | NO VERDICT (no GATE line yet - still running)
+SNOWFLY     | NO VERDICT (no GATE line yet - still running)
+STICKERFIT  | NO VERDICT (no GATE line yet - still running)
+STOL        | FAIL
+STORY       | NO VERDICT (no GATE line yet - still running)
+STRUTOPT    | NO VERDICT (no GATE line yet - still running)
+TAILSKIN    | NO VERDICT (no GATE line yet - still running)
+TAXICLEAR   | NO VERDICT (no GATE line yet - still running)
+TECH        | NO VERDICT (no GATE line yet - still running)
+TIPROW      | NO VERDICT (no GATE line yet - still running)
+UNIFY       | NO VERDICT (no GATE line yet - still running)
+WEARPRICE   | NO VERDICT (no GATE line yet - still running)
+WEARTAB     | NO VERDICT (no GATE line yet - still running)
+WHEELSIZE   | NO VERDICT (no GATE line yet - still running)
+WINGFLEX    | NO VERDICT (no GATE line yet - still running)
+WINGSTRUCT  | NO VERDICT (no GATE line yet - still running)
+NACELLE     | NO VERDICT (no GATE line yet - still running)
+REALBAND    | NO VERDICT (no GATE line yet - still running)
+TAKEOFF     | NO VERDICT (no GATE line yet - still running)
+
+================ FAIL rows, word for word, by gate ================
+[STOL]
+    FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: floatplane def fly draw, da62 def fly draw, twinBush def fly draw, p38 def fly draw, trimotor def fly draw, fourEngine def fly draw
+    FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def DIFFERS, 4 s DIFFERS, drawing DIFFERS, design check + sheet DIFFERS (warn Vref 65.66 km/h, Vs0 50.51, TO 52 m)
