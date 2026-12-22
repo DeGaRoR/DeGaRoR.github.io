@@ -2,8 +2,20 @@ RUNNING (partial; pushed when a K ends and every ~10 min)
 
 Per-gate verdicts from each gate's own GATE line, per K:
 --- K=default ---
-DMGFABRIC NO VERDICT (no section in the log: not run or cut)
+DMGFABRIC FAIL | first failing line: FAIL  cub t25: damage OFF - the base's bits (c539d4d9a315), no tie store
+  FAIL rows (9), word for word:
+    FAIL  cub t25: damage OFF - the base's bits (c539d4d9a315), no tie store
+    FAIL  cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (1668a7fcfbf9)
+    FAIL  cub t0: damage OFF - the base's bits (eff3b02f15fd), no tie store
+    FAIL  cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (0ce9e27d7201)
+    FAIL  cub t0: damage ON, no covered panel parted - the base's bits (0ce9e27d7201)
+    FAIL  metal t25: damage OFF - the base's bits (2f886ac95c0c), no tie store
+    FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (43053cd8e878)
+    FAIL  metal t0: damage OFF - the base's bits (1d40de628027), no tie store
+    FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (b3f0f787956a)
 POD NO VERDICT (no section in the log: not run or cut)
-DMGSKINGPU NO VERDICT (no section in the log: not run or cut)
+DMGSKINGPU FAIL | first failing line: FAIL  the shader's mirror = the CPU's exact riding: positions within 0.0167 mm in the world over 3089088 vertex poses on 432 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":3.933,"mesh":"members","v":12421,"ulpWorld":0.00000381,"drawn":60.7}); the CPU path's own float32 storage up to 0.0021 mm; every one finite; 18972 ambiguous (two turns 180 deg apart: either blend is one)
+  FAIL rows (1), word for word:
+    FAIL  the shader's mirror = the CPU's exact riding: positions within 0.0167 mm in the world over 3089088 vertex poses on 432 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":3.933,"mesh":"members","v":12421,"ulpWorld":0.00000381,"drawn":60.7}); the CPU path's own float32 storage up to 0.0021 mm; every one finite; 18972 ambiguous (two turns 180 deg apart: either blend is one)
 
-TOTALS: 0 PASS, 0 FAIL, 3 NO VERDICT, 0 SKIPPED (of 3)
+TOTALS: 0 PASS, 2 FAIL, 1 NO VERDICT, 0 SKIPPED (of 3)
