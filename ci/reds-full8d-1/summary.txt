@@ -10,6 +10,7 @@ LINE 03/19 start 19:55:06, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 03 exit 0, 4 s | 14 GATE lines
 LINE 04/19 start 19:55:13, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SINKVIS,STRUT,AERO,MIRROWN,DERELICT,STRIPGROUND,DEFAULT,MISSIONS,MUDCOAT,KNIFE,RWYKIT,WORLDRENDER,VEHICLE,PLANEFICHE
 LINE 04 exit 0, 60 s | 14 GATE lines
+LINE 05/19 start 19:56:16, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSCENE,GROUNDQUERY,CLOUDGHOST,SMALLFAR,VIEW,HYDRODYN,NODUMMY,CLIMATE,LIVERY,BATTPLACE,CLIP,WEIGHT,MATLIB,ENGDRAWN
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -42,20 +43,20 @@ LINE 04 exit 0, 60 s | 14 GATE lines
   WORLDRENDER      PASS       line 04: GATE WORLDRENDER: PASS
   VEHICLE          PASS       line 04: GATE VEHICLE: PASS
   PLANEFICHE       PASS       line 04: GATE PLANEFICHE: PASS
-  INTROSCENE       NOT RUN YET (line 05)
-  GROUNDQUERY      NOT RUN YET (line 05)
-  CLOUDGHOST       NOT RUN YET (line 05)
-  SMALLFAR         NOT RUN YET (line 05)
-  VIEW             NOT RUN YET (line 05)
-  HYDRODYN         NOT RUN YET (line 05)
-  NODUMMY          NOT RUN YET (line 05)
-  CLIMATE          NOT RUN YET (line 05)
-  LIVERY           NOT RUN YET (line 05)
-  BATTPLACE        NOT RUN YET (line 05)
-  CLIP             NOT RUN YET (line 05)
-  WEIGHT           NOT RUN YET (line 05)
-  MATLIB           NOT RUN YET (line 05)
-  ENGDRAWN         NOT RUN YET (line 05)
+  INTROSCENE       RUNNING    (line 05)
+  GROUNDQUERY      RUNNING    (line 05)
+  CLOUDGHOST       RUNNING    (line 05)
+  SMALLFAR         RUNNING    (line 05)
+  VIEW             RUNNING    (line 05)
+  HYDRODYN         RUNNING    (line 05)
+  NODUMMY          RUNNING    (line 05)
+  CLIMATE          RUNNING    (line 05)
+  LIVERY           RUNNING    (line 05)
+  BATTPLACE        RUNNING    (line 05)
+  CLIP             RUNNING    (line 05)
+  WEIGHT           RUNNING    (line 05)
+  MATLIB           RUNNING    (line 05)
+  ENGDRAWN         RUNNING    (line 05)
   METKIT           NOT RUN YET (line 06)
   HINGE            NOT RUN YET (line 06)
   LIVERYFRAME      NOT RUN YET (line 06)
