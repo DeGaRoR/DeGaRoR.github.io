@@ -1,11 +1,12 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T14:03:26Z (UTC)
+- updated: 2026-12-22T14:49:22Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
+- ninefl-4 (from * Pilot, 086f9be7e claude/nine-strips-flare, built): pilot_trace ultralight --stand, then PILOT,WS109,STOL,NINESTRIPS,TOUR,APSIMTIME --jobs=2 (all node, checked). Handed to the reused heads-1 helper at 14:49Z. out: claude/ci-results-ninefl-4
 - snow-cook-1b (from * World · rocks & ground, 7947b954d claude/snow-cook-src; WORKER-3 handed it over): a FRESH cook (npm install, pip, ground_tex_prep, tex_means, _ktx2_check) in a new tree, handed to the reused garageids-2 helper at 13:09Z. out: one commit on top of 7947b954d with only the 7 snowNear_* files, ground_tex.js, tex_means.js and ci/snow-cook-1b/ (no trond* file). out: claude/ci-results-snow-cook-1b
 
 ## Queue (in order)
