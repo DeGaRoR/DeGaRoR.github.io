@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T23:42:06Z
+2026-12-22T23:42:28Z
 RUNNING: pl-edit-a-dc3 r4 since 22:55Z (1a3b839cb, _instant_pick_check --builds dc3 --all, ALONE; slower per row)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3-r4 at 23:34Z: 
@@ -170,3 +170,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - car3-a re-pointed by * Garage ~23:45Z to claude/garage-car-3 8cee8495a (DRIVETRAFFIC loads CORE_MATH first); not yet pushed on 920aec2aa; helper 25 told: run on 8cee8495a if not started, else push 920a's and re-run on 8cee8495a
 - deform-w4-finroot (* Deform ~23:47Z, after ls4g: master 8dec759d6, PC-6s/C172/Cub: (1) drop cases as is / fin+stab mass ~0 / tail wheel unloaded -> fin's own load or fuselage bending; (2) PC-6/B2-H4 parked dynamic side gusts 25 / 35 / 25+-10 at 1.8/4.3/6 Hz) -> helper 23 after ls4g
 - ws522-cowl2 DONE (helper 25, 5f24a16ef): GATE COWL: PASS (exit 0). car3-a ran in parallel with it (on 920aec2aa, before Garage's re-point reached it)
+- car3-a on 920aec2aa DONE (helper 25; before Garage's re-point reached it): GATE DRIVETRAFFIC: FAIL (ONCOMING, YIELD, MEET, GUEST; GUEST ran, no CORE_MATH throw), GATE DRIVE-TRIP: FAIL (TRIP), GATE VEHICLE: PASS (exits 1 1 0). Re-run on 8cee8495a asked of helper 25 (into ci/car3-a/8cee/)
