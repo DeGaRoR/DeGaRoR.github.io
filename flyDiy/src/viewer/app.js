@@ -8095,7 +8095,7 @@
   function damageRekey() {
     if (!model || !craft || model.gen) return null;
     const running = model.crashPre && model.crashPre.job && !model.crashPre.done ? model.crashPre.job : null;
-    return Promise.resolve(running).then(() => scuffPrelink(craftInWorldNow)).then(() => { model.crashPre = null; return crashPrelink(craftInWorldNow); });
+    return Promise.resolve(running).catch(() => {}).then(() => scuffPrelink(craftInWorldNow)).then(() => { model.crashPre = null; return crashPrelink(craftInWorldNow); });
   }
   // THE RECORDS: the break path's own (brkCageRec - the same record a break would make, off the break list until one
   // comes), only for groups something draws with a pair; ms: the time they may take (Infinity: all of them). The pose
