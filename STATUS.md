@@ -1,13 +1,13 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T17:46:53Z (UTC)
+- updated: 2026-12-22T18:13:05Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-hp3-1 (* A0 Assist hotfix candidate; ref 579fb232f; ALONE, one lane) - the 8 red gates on the base 8dec759d6 (ROUTE now)
-- last progress: 2026-12-22T17:46:53Z a0-cut3-8 DONE on 6d: 11/11 PASS
+- running: a0-hp3-1 (* A0 Assist hotfix candidate; ref 579fb232f; ALONE, one lane) - the 8 red gates on the base 8dec759d6 (BOOTLIFT now)
+- last progress: 2026-12-22T18:13:05Z ws522-b (* Garage) queued, side lane #5
 
 ## Queue (in order)
 RUNNING ALONE (one lane, the README's rule): a0-hp3-1 (* A0 Assist, HOTFIX CANDIDATE, list claude/a0-hp3-jobs 275d03758) on 579fb232f, since 09:40Z; 26 lines; SKIPPED-BROWSER 6 (PAGERIG, LAZY, GARAGEBUGS-PAGE, NOCONES, DMGCERTCOST, FLOATDUP), SKIPPED-TIMING 12 (DUST, PILOT, CLIMATE, LOOKS, TOW, SINKVIS, BIOME, CREWLOAD, DRIVE-TRIP, AFB0220, SCENEDETAIL, HYDRODYN); then the red gates once on master 8dec759d6. Out claude/ci-results-a0-hp3-1.
-NEXT AFTER a0-hp3b-2 (landing, one lane each, here, in this order; each skipped if its helper started it first): a0-cut3-2 (6f asked), a0-cut3-3 (6b asked), a0-cut4-2, a0-cut4-3, a0-cut4-1 (6c asked). RUNNING ON HELPERS: a0-cut3-1 on 6e since ~15:50Z. Helpers 6b/6c/6d/6f wait for the org container limit. WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
+NEXT AFTER a0-hp3b-2 (landing, one lane each, here, in this order; each skipped if its helper started it first): a0-cut3-2 (6d asked after cut3-8, but 6d took another job, pl-edit-pa, from elsewhere; 6f blocked), a0-cut3-3 (6b asked), a0-cut4-2, a0-cut4-3, a0-cut4-1 (6c asked). RUNNING ON HELPERS: a0-cut3-1 on 6e since ~15:50Z. Helpers 6b/6c/6d/6f wait for the org container limit. WORKER-7: cut3-4..7, cut4-4..7. Then openfus + the side lane below.
 ORDER DECIDED (11:5xZ, WORKER-6, on the user's word to decide): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
  NEXT, also alone (one lane): a0-hp3b-2 (* A0 Assist, list 04141125d) on 983b725fa (claude/a0-hp-test-3b, built): CABINLAMP,GARAGEBUGS,BUGBATCH,CREWSYM,HULL,TANKBAYS, all node (GARAGEBUGS runs --only=node), nothing skipped; red ones once on master 8dec759d6; out claude/ci-results-a0-hp3b-2.
@@ -18,6 +18,7 @@ THEN (automatic, when a0-hp3-1 ends):
  2. dc3v3-pics (A0): a7ba2a271 [build]; PLANELISTS,MEDIA,PLANEFICHE (BETA SKIPPED-BROWSER).
  3. skis2-g1 (A0-SKIS): ecd0b6e00; 12 gates (PILOT SKIPPED-TIMING).
  4. labback-4 (* Pilot): 487066681; 9 gates (TESTFIELD SKIPPED-TIMING), UNIFY whole output.
+ 5. ws522-b (* Garage): f5f5f048b, [build], 6 gates EDBUGS,DESIGN,BUILD,SAVE,FRAMES,FIT, all node. Not a landing job, so it waits behind the one-lane landing lists (a0-hp3-1 base run, a0-hp3b-2, a0-cut3/cut4 lists); first chance is the side lane, beside openfus.
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
