@@ -26,6 +26,8 @@ LINE 11/19 start 22:09:39, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 11 exit 0, 821 s | 1 GATE lines
 LINE 12/19 start 22:23:23, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATDUP
 LINE 12 exit 0, 208 s | 1 GATE lines
+LINE 13/19 start 22:26:53, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX
+LINE 13 exit 0, 391 s | 1 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -141,7 +143,7 @@ LINE 12 exit 0, 208 s | 1 GATE lines
         FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
   RETRACT          PASS       line 11: GATE RETRACT: PASS
   FLOATDUP         PASS       line 12: GATE FLOATDUP: PASS
-  HITBOX           NOT RUN YET (line 13)
+  HITBOX           PASS       line 13: GATE HITBOX: PASS
   PAVEXACT         NOT RUN YET (line 14)
   SIMWORKER-PAGE   NOT RUN YET (line 15)
   SIMWORKER-EDGES  NOT RUN YET (line 16)
@@ -149,4 +151,4 @@ LINE 12 exit 0, 208 s | 1 GATE lines
   DERIVED          NOT RUN YET (line 18)
   IMPSHARE         NOT RUN YET (line 19)
 
-SO FAR: PASS 73 / FAIL 6 / NO VERDICT 0 (DERIVED counted per aeroplane)
+SO FAR: PASS 74 / FAIL 6 / NO VERDICT 0 (DERIVED counted per aeroplane)
