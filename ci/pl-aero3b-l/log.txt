@@ -1,0 +1,400 @@
+[run_gates] 0/6 jobs done · running TREECRASH/0 30 s
+[run_gates] 0/6 jobs done · running TREECRASH/0 60 s
+[run_gates] 0/6 jobs done · running TREECRASH/0 90 s
+[run_gates] 0/6 jobs done · running TREECRASH/0 120 s
+[run_gates] 0/6 jobs done · running TREECRASH/0 150 s
+[run_gates] 0/6 jobs done · running TREECRASH/0 180 s
+[run_gates] 0/6 jobs done · running TREECRASH/0 210 s
+[run_gates] 0/6 jobs done · running TREECRASH/0 240 s
+[run_gates] 0/6 jobs done · running TREECRASH/0 270 s
+[run_gates] 0/6 jobs done · running TREECRASH/0 300 s
+[run_gates] 0/6 jobs done · running TREECRASH/0 330 s
+[run_gates] 0/6 jobs done · running TREECRASH/0 360 s
+[run_gates] 0/6 jobs done · running TREECRASH/0 390 s
+[run_gates] 0/6 jobs done · running TREECRASH/0 420 s
+[run_gates] 0/6 jobs done · running TREECRASH/0 450 s
+[run_gates] 0/6 jobs done · running TREECRASH/0 480 s
+[run_gates] 0/6 jobs done · running TREECRASH/0 511 s
+[run_gates] 1/6 jobs done · running TREECRASH/1 30 s
+[run_gates] 1/6 jobs done · running TREECRASH/1 60 s
+[run_gates] 1/6 jobs done · running TREECRASH/1 90 s
+[run_gates] 1/6 jobs done · running TREECRASH/1 120 s
+[run_gates] 1/6 jobs done · running TREECRASH/1 150 s
+[run_gates] 1/6 jobs done · running TREECRASH/1 180 s
+[run_gates] 1/6 jobs done · running TREECRASH/1 210 s
+[run_gates] 1/6 jobs done · running TREECRASH/1 240 s
+[run_gates] 1/6 jobs done · running TREECRASH/1 270 s
+[run_gates] 1/6 jobs done · running TREECRASH/1 300 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 10 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 40 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 70 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 100 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 130 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 160 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 190 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 220 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 250 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 280 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 310 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 340 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 370 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 400 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 430 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 460 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 490 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 520 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 550 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 580 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 610 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 640 s
+[run_gates] 2/6 jobs done · running TREECRASH/2 670 s
+[run_gates] 3/6 jobs done · running PILOT/0 16 s, PILOT/1 16 s
+[run_gates] 3/6 jobs done · running PILOT/0 47 s, PILOT/1 47 s
+[run_gates] 3/6 jobs done · running PILOT/0 77 s, PILOT/1 77 s
+[run_gates] 3/6 jobs done · running PILOT/0 107 s, PILOT/1 107 s
+[run_gates] 3/6 jobs done · running PILOT/0 137 s, PILOT/1 137 s
+[run_gates] 3/6 jobs done · running PILOT/0 167 s, PILOT/1 167 s
+[run_gates] 4/6 jobs done · running PILOT/0 197 s, PILOT/2 12 s
+[run_gates] 4/6 jobs done · running PILOT/0 227 s, PILOT/2 42 s
+[run_gates] 5/6 jobs done · running PILOT/2 72 s
+[run_gates] 5/6 jobs done · running PILOT/2 102 s
+[run_gates] 5/6 jobs done · running PILOT/2 132 s
+[run_gates] 5/6 jobs done · running PILOT/2 162 s
+[run_gates] 5/6 jobs done · running PILOT/2 192 s
+[run_gates] 5/6 jobs done · running PILOT/2 222 s
+=== PILOT ===
+--- shard 0/3 (236.0 s) ---
+-- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
+   8s rejected-takeoff — not accelerating (0.00 m/s^2 at V=0.2) — thrust is going nowhere
+  ok     heavy: no NaN
+  ok     heavy: the takeoff is REJECTED
+  ok     heavy: rejected and stopped inside 60 s
+  ok     heavy: never airborne (agl max 0.0 m)
+  ok     heavy: the verdict says why, on the record
+-- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
+   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
+  ok     stance: the airframe was pitched onto its third wheel
+  ok     stance: the short leg keeps its direction
+  ok     stance: the short leg stays under a fifth of strain
+  ok     stance: the level drop is worse than the stance on the same build
+-- HOVER: rotax582 + 360 kg cargo --
+   (flown in another shard)
+-- CARD: the stock build, asked for 70 m and 25 m/s --
+   (flown in another shard)
+-- FAST: the stock build, asked for 50 m/s it does not have --
+   148.6s cant-hold-speed — full throttle holds 147 of the 180 km/h asked
+  ok     fast: the pilot still completes, flying what it CAN
+  ok     fast: an impossible speed ask is SAID, not silently missed
+  ok     fast: the flown speed is the aeroplane's truth (41.2 m/s of 50 asked)
+-- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
+   (flown in another shard)
+-- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
+   (flown in another shard)
+-- TRIKE: the stock build on a nosewheel --
+   lift-off run 143 m of a 151 m sheet
+  ok     trike: the tricycle completes its circuit
+  ok     trike: lifts off inside 1.5x the sheet run (143 of 151 m)
+  ok     trike: a landing, not an arrival (0.59 m/s)
+-- TRIKE-XWIND: the user's pusher across 2 m/s --
+   (flown in another shard)
+-- FLAPS + STATUS: the ultralight fixture from the stand --
+   (flown in another shard)
+-- BOX: the modes as a device, over the pilot and over a hand --
+   alt 0.7 m, hdg 0.0 deg, ias 0.1 m/s, vs 0.03 m/s | hand da 0.05, alt 4.8 m | nav xtk 2 m, 2017 m nearer | completed at 559 s
+  ok     box: no NaN
+  ok     box: the phase and the status say the box is flying
+  ok     box: ALT holds the selected altitude (0.7 m off)
+  ok     box: HDG holds the selected heading (0.0 deg off)
+  ok     box: SPD holds the selected airspeed (0.1 m/s off)
+  ok     box: VS holds the selected vertical speed (0.03 m/s off)
+  ok     box: an axis released to the hand is left untouched (da 0.05)
+  ok     box: ALT still holds while the hand rolls (4.8 m)
+  ok     box: NAV direct-to converges on the course (xtk 2 m)
+  ok     box: NAV closes on the waypoint (2017 m nearer)
+  ok     box: the pilot resumes on disengage and lands
+-- LAND-WAY: the landing way the pilot would plan from here --
+   (flown in another shard)
+-- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
+   (flown in another shard)
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   showcase {"on":true,"ratio":0.848,"Vs0":11.82,"VsPlain0":13.95} | kit {"on":false,"ratio":1.018,"Vs0":14.05,"VsPlain0":13.8}
+  ok     STOL: the showcase STOL Cub qualifies (its Vs0 0.848 x its wing without the devices)
+  ok     STOL: the kit Cub does not (the elevator-held Vs0, 1.018 x - its tail cannot use the slot)
+   validated: cub null, jodel null, metal null, floats null, twinFloats null, petrel null, rufus null, c172 null
+  ok     STOL: no validated build (cub, jodel, metal, floats, twinFloats, petrel, rufus, c172) carries a STOL device - the law is never even probed
+   qualified: expert true, bush true, club false, student false, hamfist false | custom true, custom with the knob off false
+  ok     STOL: the qualification - the expert and the bush pilot fly the law; the club pilot, the student, the ham-fist do not; the knob decides a custom person
+   the shakedown's stolGain {"gain":0.847702457922663,"VsPlain0":13.948696302015467}, the first ap.stol read with it 0 ms
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 55 s wall]
+GATE PILOT: PASS
+[stderr]
+SHARD 0/3: 5 of 13 heavy jobs
+--- shard 1/3 (184.7 s) ---
+-- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
+   (flown in another shard)
+-- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
+   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
+  ok     stance: the airframe was pitched onto its third wheel
+  ok     stance: the short leg keeps its direction
+  ok     stance: the short leg stays under a fifth of strain
+  ok     stance: the level drop is worse than the stance on the same build
+-- HOVER: rotax582 + 360 kg cargo --
+   39.6s rejected-takeoff — nose-over: 12 deg nose-down on the wheels at V=21.3 — the thrust line is pushing the nose into the ground (a high pusher, the mains under the CG)
+  ok     hover: no NaN
+  ok     hover: put back down = a rejected takeoff
+  ok     hover: the wont-climb (or rejected-takeoff) verdict is on the record
+  ok     hover: down and stopped inside 150 s — the donor hangs here forever
+-- CARD: the stock build, asked for 70 m and 25 m/s --
+   (flown in another shard)
+-- FAST: the stock build, asked for 50 m/s it does not have --
+   (flown in another shard)
+-- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
+  ok     good: no NaN
+  ok     good: full stop inside 440 s
+  ok     good: outcome is completed
+  ok     good: no rejection and no giving up on a sound aeroplane
+  ok     good: the landing run came back (227 m)
+  ok     good: touched within 200 m of the aim (72 m)
+  ok     good: a landing, not an arrival (0.62 m/s)
+   77.5s vx-climb — ground ahead above the aeroplane — climbing at Vx 24.3 m/s until clear
+   second leg: TAXI STOP HOLD ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED | completed at 433 s
+  ok     again: a second leg was flown from the stopped pose
+  ok     again: it taxied (the turn-around) to a hold before rolling
+  ok     again: the second circuit completes inside 560 s
+  ok     again: no rejection and no lost taxi on the turn-around
+-- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
+   (flown in another shard)
+-- TRIKE: the stock build on a nosewheel --
+   (flown in another shard)
+-- TRIKE-XWIND: the user's pusher across 2 m/s --
+   roll: pursuit 3.1 deg, 0 rudder reversals, bank 1.3 deg on the ground, lift-off -0.5 m off the centreline after 113 m of a 115 m sheet
+  ok     trike-xwind: the pusher completes its circuit across the wind
+  ok     trike-xwind: the roll holds its pursuit line (3.1 deg, bound 12)
+  ok     trike-xwind: no rudder limit cycle on the roll (0 reversals past 0.2, bound 4)
+  ok     trike-xwind: wings level on three wheels (1.3 deg of bank on the ground, bound 5)
+  ok     trike-xwind: lifts off near the centreline (-0.5 m, bound 5)
+  ok     trike-xwind: rotates, not floats (113 of 115 m sheet, bound 1.6x)
+-- FLAPS + STATUS: the ultralight fixture from the stand --
+   (flown in another shard)
+-- BOX: the modes as a device, over the pilot and over a hand --
+   (flown in another shard)
+-- LAND-WAY: the landing way the pilot would plan from here --
+   calm: from the +hdg end 1 (wind 0.0), from the -hdg end -1 (wind 0.0)
+   wind along hdg: from the +hdg end -1 (wind 8.0), from the -hdg end -1 (wind 8.0)
+   wind against hdg: from the +hdg end 1 (wind 8.0), from the -hdg end 1 (wind 8.0)
+  ok     LAND-WAY: landWayFrom answers { u (unit), way +-1 along the runway heading, why } from both ends
+  ok     LAND-WAY: asking changes nothing (dirWhy, phase, verdicts as they were)
+  ok     LAND-WAY: 8 m/s down the runway - both ends answer into the wind
+  ok     LAND-WAY: no aerodrome or no point - null
+   finalFrom calm: way 1 aim -125,0 (-395 m along from the centre) aimY 1 gs 5.8 % | way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 %
+   finalFrom wind along hdg: way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 % | way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 %
+  ok     FINAL-FROM: { u, way, why, aim, aimY, gs, dIaf } - the way landWayFrom gives, a finite aim, a slope in 2-30 %, the IAF out
+  ok     FINAL-FROM: the aim is on the centreline through the field, inside the strip
+  ok     FINAL-FROM: asking plans nothing (frame, aim, slope, plan, approach as they were; nothing said)
+-- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
+   (flown in another shard)
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+[stderr]
+SHARD 1/3: 4 of 13 heavy jobs
+--- shard 2/3 (223.1 s) ---
+-- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
+   (flown in another shard)
+-- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
+   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
+  ok     stance: the airframe was pitched onto its third wheel
+  ok     stance: the short leg keeps its direction
+  ok     stance: the short leg stays under a fifth of strain
+  ok     stance: the level drop is worse than the stance on the same build
+-- HOVER: rotax582 + 360 kg cargo --
+   (flown in another shard)
+-- CARD: the stock build, asked for 70 m and 25 m/s --
+   0s card-clamped — speed 25.0 m/s asked, 25.5 m/s flown (92 km/h) — not slower than the approach, not absurd
+  ok     card: the carded circuit completes
+  ok     card: the ask is on the report, unclamped
+  ok     card: held the asked altitude (78 m of 70)
+  ok     card: held the asked speed (25.5 m/s of 25)
+-- FAST: the stock build, asked for 50 m/s it does not have --
+   (flown in another shard)
+-- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
+   (flown in another shard)
+-- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
+   190.4s vx-climb — ground ahead above the aeroplane — climbing at Vx 24.3 m/s until clear
+   landed along [1,0] in 544 s
+  ok     wind: the windy circuit completes
+  ok     wind: the landing is INTO the wind
+  ok     wind: touched within 200 m of the aim (50 m)
+-- TRIKE: the stock build on a nosewheel --
+   (flown in another shard)
+-- TRIKE-XWIND: the user's pusher across 2 m/s --
+   (flown in another shard)
+-- FLAPS + STATUS: the ultralight fixture from the stand --
+   51.6s vx-climb — ground ahead above the aeroplane — climbing at Vx 18.5 m/s until clear
+   flap at the flare 1.00 | roll status: accelerating to rotation speed [RWY PITCH SET]
+  ok     flaps: the flapped build completes from the stand
+  ok     flaps: the flare flies the build's own landing flap (1.00 of 1.00)
+  ok     status: the roll says its goal and its conditions (airspeed, runway left)
+  ok     status: the AFCS modes are annunciated
+-- BOX: the modes as a device, over the pilot and over a hand --
+   (flown in another shard)
+-- LAND-WAY: the landing way the pilot would plan from here --
+   (flown in another shard)
+-- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
+   stock Cub (GATE STOL's baseline lap): lift-off run 105.5 m, landing 93 m
+   STOL Cub:   completed, lift-off run 37.5 m, landing {"run":28,"sink":1.32,"V":11.2,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":25,"stopLeft":1047}, appr {"tq":"short","Vref":14.2,"aimIn":10,"gs":0.12,"stol":true}, dep {"technique":"short","Vx":16.5,"runNeed":52,"len":1100,"surface":0,"stol":true}
+  ok     STOL: the showcase flies the STOL law - the plan says so, landed first time
+  ok     STOL: the approach slope 6.8 deg (gsStol 0.12 = 6.8 deg)
+  ok     STOL: a three-point touch at the stall (11.2 m/s for a Vs0 of 11.82, three true) and not hard (1.32 m/s, 1.6 at most)
+  ok     STOL: the landing roll 28 m, at most 0.60 x the stock Cub's 93 m
+  ok     STOL: on the aim (15 m past it, 30 m at most)
+  ok     STOL: the lift-off run 37.5 m under 0.6 x the stock Cub's 105.5
+   [STOL part: 45 s wall]
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+[stderr]
+SHARD 2/3: 4 of 13 heavy jobs
+=== TREECRASH ===
+--- shard 0/3 (510.8 s) ---
+(368 s, 6 of 18 build parts of 2 builds [shard 0/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
+Cub (a 36 s, c 88 s, b 64 s):
+1. the table
+  ok    404 members, every one with a section and a GEN_CRASH material (tubeFabric, wood)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.64 (wing, tension)); at 5.7 g HELD, 0 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 0.95 (wing, tension)
+  ok    a flown pull from 42 m/s to the limit (the wing's load 3.87 W; the CG then reading 2.77 g): nothing yields; the worst member 0.82 (fus, tension)
+  ok    a drop at 2.13 m/s (7.00 ft/s, FAR 23.473): 1.67 g, nothing yields; the worst member 0.71 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.93 g, nothing yields; the worst member 0.84 (gear, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.23 g at the most): nothing yields; the worst member 0.23 (gear, compression)
+3. a taxi into a trunk, a wingtip brush
+  ok    taxied at 3 m/s into a trunk: a dent (the nose crushed 17 cm, its spinner; 0 members set, 0 of the nose broken, 0 J), no crash; the spinner took it - the blades never met the trunk, the engine idling; back 0.08 m from where it stopped
+  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (3774 contacts), 0 members set, no crash
+4. a flight into a trunk at 30 m/s
+  ok    the centreline: CRASHED (a fus member broke at 1.32 s), 103 members broken (32 of the wing), 26.3 kJ of plastic work, 22.64 g; finite; the kinetic energy at most 100.0 % of the impact's
+  ok    the wing 2.5 m out: CRASHED (a wing member broke at 1.37 s), 54 members broken (36 of the wing), 13.7 kJ of plastic work, 16.11 g; finite; the kinetic energy at most 100.0 % of the impact's
+5. reset heals
+  ok    after a crash, reset() and the same taxi: the fresh sim's bits (dcdc962c20ff / dcdc962c20ff)
+Cessna floats (a 82 s, c 368 s, b 39 s):
+1. the table
+  ok    543 members, every one with a section and a GEN_CRASH material (alloy, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 1.00 (wing, tension)); at 5.7 g HELD, 14 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.47 (wing, tension)
+  ok    a flown pull from 65 m/s to the limit (the wing's load 3.89 W; the CG then reading 2.71 g): nothing yields; the worst member 0.82 (wing, tension)
+  ok    a drop at 2.50 m/s (8.19 ft/s, FAR 23.473): 1.66 g, nothing yields; the worst member 0.34 (wing, tension)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.71 g, nothing yields; the worst member 0.42 (wing, tension)
+  ok    a circuit with the pilot (null, 340 s, 1.25 g at the most): nothing yields; the worst member 0.29 (wing, tension)
+   (a floatplane: the trunk runs are the land builds')
+6. the water - Cub
+  ok    a 5 m/s level pancake: the worst member 2.41 (wing, compression); 21 set {"fus":11,"wing":10}, 0 broken, the slam 523 kPa, 2 hull slice(s) holed, 6.07 g, dented, no crash; the damage follows the beams' own loads
+  ok    a 100 km/h nose-in ditch (4 m/s, 10 deg): the worst member 3.21 (gear, tension); 26 set {"fus":7,"wing":19}, 20 broken, the slam 298 kPa, 1 hull slice(s) holed, 8.53 g, CRASHED (a gear member broke); the damage follows the beams' own loads
+  ok    SEVERE: 180 km/h, 10 m/s, 60 deg nose-in: the worst member 7.13 (gear, tension); 88 set {"fus":41,"wing":39,"tail":8}, 79 broken, the slam 445 kPa, 5 hull slice(s) holed, 13.44 g, CRASHED (a wing member broke) - must yield, break and crash; the damage follows the beams' own loads
+7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)
+  ok    Cub, 30 m/s trunk, the centreline: every member crashed, a wing member broken, finite, the energy bounded - broken 122 [103-130], pieces 6 [5-7], work 37.6 [23.7-44.9], mountOff 16/16, cowlOff 16/16 (kJ for the work)
+  ok    cub/trunk0 against the reference: broken p 1.000, pieces p 0.450, work p 0.692, mountOff p 1.000, cowlOff p 1.000
+  ok    Jodel, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 84 [62-110], pieces 5 [4-8], work 3.8 [2.7-4.9], mountOff 0/16, cowlOff 0/16 (kJ for the work)
+  ok    jodel/trunk25 against the reference: broken p 0.895, pieces p 0.814, work p 0.300, mountOff p 1.000, cowlOff p 1.000
+        (the ensembles: 143 s)
+  24/24 checks
+GATE TREECRASH: PASS
+[stderr]
+SHARD 0/3: 8 of 24 heavy jobs
+--- shard 1/3 (320.4 s) ---
+(174 s, 6 of 18 build parts of 2 builds [shard 1/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
+Jodel (a 45 s, c 155 s, b 52 s):
+1. the table
+  ok    502 members, every one with a section and a GEN_CRASH material (wood, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.64 (wing, tension)); at 5.7 g HELD, 0 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 0.95 (wing, tension)
+  ok    a flown pull from 49 m/s to the limit (the wing's load 3.95 W; the CG then reading 2.25 g): nothing yields; the worst member 0.63 (gear, tension)
+  ok    a drop at 2.18 m/s (7.15 ft/s, FAR 23.473): 1.84 g, nothing yields; the worst member 0.64 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 2.19 g, nothing yields; the worst member 0.84 (gear, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.23 g at the most): nothing yields; the worst member 0.17 (gear, tension)
+3. a taxi into a trunk, a wingtip brush
+  ok    taxied at 3 m/s into a trunk: a dent (the nose crushed 16 cm, its spinner; 0 members set, 0 of the nose broken, 0 J), no crash; the spinner took it - the blades never met the trunk, the engine idling; back 0.15 m from where it stopped
+  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (3966 contacts), 0 members set, no crash
+4. a flight into a trunk at 30 m/s
+  ok    the centreline: CRASHED (a fus member broke at 1.30 s), 131 members broken (68 of the wing), 12.3 kJ of plastic work, 33.00 g; finite; the kinetic energy at most 100.0 % of the impact's
+  ok    the wing 2.5 m out: CRASHED (a wing member broke at 1.35 s), 59 members broken (50 of the wing), 4.5 kJ of plastic work, 4.74 g; finite; the kinetic energy at most 100.0 % of the impact's
+5. reset heals
+  ok    after a crash, reset() and the same taxi: the fresh sim's bits (8c00a2d72071 / 8c00a2d72071)
+twin floatplane (a 39 s, c 166 s, b 37 s):
+1. the table
+  ok    500 members, every one with a section and a GEN_CRASH material (tubeFabric, wood)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.56 (wing, compression)); at 5.7 g HELD, 0 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 0.83 (wing, compression)
+  ok    a flown pull from 43 m/s to the limit (the wing's load 3.84 W; the CG then reading 2.85 g): nothing yields; the worst member 0.70 (tail, compression)
+  ok    a drop at 2.13 m/s (7.00 ft/s, FAR 23.473): 1.67 g, nothing yields; the worst member 0.26 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.86 g, nothing yields; the worst member 0.37 (wing, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.44 g at the most): nothing yields; the worst member 0.25 (tail, compression)
+   (a floatplane: the trunk runs are the land builds')
+6. the water - twin floatplane
+  ok    a float nose-in (90 km/h, 5 m/s, 20 deg): the worst member 1.26 (gear, tension); 0 set, 1 broken, 4.96 g, CRASHED (a gear member broke); the damage follows the beams' own loads
+  ok    SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the worst member 21.55 (gear, tension); 105 set {"fus":43,"wing":44,"tail":16,"gear":2}, 94 broken, 24.35 g, CRASHED (broke up: the fuselage parted (TPB off the core)) - must yield, break and crash; the damage follows the beams' own loads
+7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)
+  ok    Cub, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 54 [51-56], pieces 3 [3-4], work 13.7 [13.5-13.9], mountOff 0/16, cowlOff 0/16 (kJ for the work)
+  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+  ok    metal Cessna, 30 m/s trunk, the centreline: every member crashed, a wing member broken, finite, the energy bounded - broken 142 [116-174], pieces 9 [8-13], work 70.9 [42.0-90.8], mountOff 16/16, cowlOff 16/16 (kJ for the work)
+  FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+        (the ensembles: 146 s)
+  21/23 checks
+GATE TREECRASH: FAIL
+[stderr]
+SHARD 1/3: 8 of 24 heavy jobs
+(exit code 1)
+--- shard 2/3 (683.8 s) ---
+(486 s, 6 of 18 build parts of 2 builds [shard 2/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
+metal Cessna (a 56 s, c 186 s, b 64 s):
+1. the table
+  ok    495 members, every one with a section and a GEN_CRASH material (alloy, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 1.00 (wing, tension)); at 5.7 g HELD — over yield, 32 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.48 (wing, tension)
+  ok    a flown pull from 69 m/s to the limit (the wing's load 4.13 W; the CG then reading 1.59 g): nothing yields; the worst member 0.94 (tail, compression)
+  ok    a drop at 2.56 m/s (8.41 ft/s, FAR 23.473): 2.13 g, nothing yields; the worst member 0.71 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 2.33 g, nothing yields; the worst member 0.85 (gear, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.21 g at the most): nothing yields; the worst member 0.25 (gear, compression)
+3. a taxi into a trunk, a wingtip brush
+  ok    taxied at 3 m/s into a trunk: a dent (the nose crushed 30 cm, its prop; 0 members set, 0 of the nose broken, 0 J), no crash; the prop struck, the engine stopped; back 0.01 m from where it stopped
+  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (38463 contacts), 0 members set, no crash
+4. a flight into a trunk at 30 m/s
+  ok    the centreline: CRASHED (a gear member broke at 1.23 s), 116 members broken (37 of the wing), 39.2 kJ of plastic work, 29.05 g; finite; the kinetic energy at most 100.0 % of the impact's
+  ok    the wing 2.5 m out: CRASHED (a gear member broke at 1.23 s), 36 members broken (21 of the wing), 19.0 kJ of plastic work, 7.19 g; finite; the kinetic energy at most 100.0 % of the impact's
+5. reset heals
+  ok    after a crash, reset() and the same taxi: the fresh sim's bits (3360c48b5918 / 3360c48b5918)
+Super Petrel (a 127 s, c 486 s, b 158 s):
+1. the table
+  ok    845 members, every one with a section and a GEN_CRASH material (carbon, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+  ok    a flown pull from 53 m/s to the limit (the wing's load 3.84 W; the CG then reading 3.02 g): nothing yields; the worst member 0.86 (wing, compression)
+  ok    a drop at 2.27 m/s (7.46 ft/s, FAR 23.473): 1.56 g, nothing yields; the worst member 0.18 (fus, tension)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.67 g, nothing yields; the worst member 0.34 (wing, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.20 g at the most): nothing yields; the worst member 0.41 (tail, compression)
+3. a taxi into a trunk, a wingtip brush
+  ok    taxied at 3 m/s into a trunk: a dent (the nose crushed 0 cm, its null; 2 members set, 0 of the nose broken, 17 J), no crash; the spinner took it - the blades never met the trunk, the engine idling; back 0.63 m from where it stopped
+  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (130829 contacts), 0 members set, no crash
+4. a flight into a trunk at 30 m/s
+  ok    the centreline: CRASHED (a gear member broke at 1.28 s), 388 members broken (115 of the wing), 40.5 kJ of plastic work, 16.47 g; finite; the kinetic energy at most 100.0 % of the impact's
+  ok    the wing 2.5 m out: CRASHED (a wing member broke at 1.33 s), 227 members broken (158 of the wing), 3.1 kJ of plastic work, 7.52 g; finite; the kinetic energy at most 100.0 % of the impact's
+5. reset heals
+  ok    after a crash, reset() and the same taxi: the fresh sim's bits (6c6e8ec17527 / 6c6e8ec17527)
+7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)
+  ok    Jodel, 30 m/s trunk, the centreline: every member crashed, a wing member broken, finite, the energy bounded - broken 150 [143-158], pieces 8 [7-9], work 16.3 [11.2-19.9], mountOff 16/16, cowlOff 16/16 (kJ for the work)
+  ok    jodel/trunk0 against the reference: broken p 0.257, pieces p 0.465, work p 0.534, mountOff p 1.000, cowlOff p 1.000
+  ok    metal Cessna, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 64 [37-115], pieces 5 [4-8], work 19.9 [7.8-36.6], mountOff 0/16, cowlOff 0/16 (kJ for the work)
+  ok    metal/trunk25 against the reference: broken p 0.428, pieces p 0.193, work p 0.638, mountOff p 1.000, cowlOff p 1.000
+        (the ensembles: 197 s)
+  25/26 checks
+GATE TREECRASH: FAIL
+[stderr]
+SHARD 2/3: 8 of 24 heavy jobs
+(exit code 1)
+
+──────── summary ────────
+PILOT     PASS   236.0 s  [3 shards]
+TREECRASH FAIL   683.8 s  [3 shards]
+total            919.8 s
+wall            1922.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
