@@ -1,21 +1,21 @@
-RUNNING a0-hp-4: L03 of L26 started 2026-12-22T02:54:35Z
-counts: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 6 / not run yet 120 of 126
+RUNNING a0-hp-4: L04 of L26 started 2026-12-22T02:54:39Z
+counts: PASS 14 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 6 / not run yet 106 of 126
 
 == one row per gate (verdict from its own GATE line):
-  SCENERYLIGHTS    | (not run yet, line 4)
-  WORLDRAIL        | (not run yet, line 4)
-  REFLOCK          | (not run yet, line 4)
-  BENCHREPORT      | (not run yet, line 4)
-  HWCOV            | (not run yet, line 4)
-  HISTORY          | (not run yet, line 4)
-  ENERGYBASE       | (not run yet, line 4)
-  FLIGHTEVIDENCE   | (not run yet, line 4)
-  LOADS            | (not run yet, line 4)
-  TUTORLOCK        | (not run yet, line 4)
-  STOREDRAW        | (not run yet, line 4)
-  PATCHBOUNDS      | (not run yet, line 4)
-  PROPS            | (not run yet, line 4)
-  SURF             | (not run yet, line 4)
+  SCENERYLIGHTS    | PASS   [L04.log]
+  WORLDRAIL        | PASS   [L04.log]
+  REFLOCK          | PASS   [L04.log]
+  BENCHREPORT      | PASS   [L04.log]
+  HWCOV            | PASS   [L04.log]
+  HISTORY          | PASS   [L04.log]
+  ENERGYBASE       | PASS   [L04.log]
+  FLIGHTEVIDENCE   | PASS   [L04.log]
+  LOADS            | PASS   [L04.log]
+  TUTORLOCK        | PASS   [L04.log]
+  STOREDRAW        | PASS   [L04.log]
+  PATCHBOUNDS      | PASS   [L04.log]
+  PROPS            | PASS   [L04.log]
+  SURF             | PASS   [L04.log]
   SEATS            | (not run yet, line 5)
   FADES            | (not run yet, line 5)
   ASSETBUDGET      | (not run yet, line 5)
