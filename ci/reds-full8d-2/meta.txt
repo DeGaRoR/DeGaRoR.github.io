@@ -16,3 +16,12 @@ each line run with bash from /workspace/wt/flyDiy, in order, capped at 4 h a lin
 one lane: both worktree locks held for the whole job, nothing else runs; HEAD checked and origin/master fetched before line 1 (hchk); line 1 makes tools/run_gates_long.js (never committed) and is redone on any restart
 origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (/workspace/wt)
+job: reds-full8d-2
+ref: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master after hotfix 2, BUILT: no build step) in /workspace/wt
+list: full8d/reds-full8d-2.txt from claude/reds-full-jobs 3dfee2d61 (16 lines); README.txt beside it
+start: 2026-12-22T12:29:46Z
+node: v22.24.0; nproc 4
+each line run with bash from /workspace/wt/flyDiy, in order, capped at 4 h a line; logs L<NN>.log; a gate with no GATE line or killed for memory: once more alone --jobs=1, L<NN>_rerun_<GATE>.log
+one lane: both worktree locks held for the whole job, nothing else runs; HEAD checked and origin/master fetched before line 1 (hchk); line 1 makes tools/run_gates_long.js (never committed) and is redone on any restart
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (/workspace/wt)

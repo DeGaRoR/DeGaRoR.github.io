@@ -1,0 +1,4 @@
+===== LINE 4/16 2026-12-22T12:29:05Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,CREWLOAD,SIMWORKER-START,STRIPSURF,DESIGN,PODEDITOR,HEADING
+Terminated
+CAP: the whole run stopped at 14400 s (2026-12-22T12:29:34Z)
+Terminated
