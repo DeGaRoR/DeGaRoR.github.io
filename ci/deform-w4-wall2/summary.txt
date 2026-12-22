@@ -1,0 +1,16 @@
+DONE deform-w4-wall2 - GATE DMGWALL (b718b8661, --only metal): FAIL
+leak shares, metal nosein (inh): b718b866 16.956 % past 1 mm, 3362/803946 past 1 cm, worst 4.62 cm | master 8dec759d (rerun, same as deform-w4-wall) 15.257 %, 5662/839366, worst 4.43 cm; none past 5 cm on either.
+
+FAIL rows (b718, --only metal), word for word:
+  FAIL  metal nosein: the wall out past 1 mm 16.956 % <= 2 % (the base 5.60 %)
+  FAIL  metal nosein: past 1 cm 3362 of 803946 (<= 0.1 %)
+32 checks, 2 failed, 440 s
+GATE DMGWALL: FAIL
+
+(2) The place and its covering triangle ride the SAME nodes but DIFFERENT pieces' turns. This holds for all 10 deepest places on both refs.
+- Each place has vp 0. It blends the turn of S2TR#11 (pc0) only, with S3TR#15 / S3BR#13 / S3TL#14 (pc1) as POS-ONLY slots, weights ~0.47 / 0.51.
+- Its covering triangle (body t1558-t1560) has corner 0 on vp 0 (S2TR#11 0.558 turn, S3TR#15 0.44 POS-ONLY): angle to the place 0 deg.
+- Corners 1 and 2 are on vp 1, blending S3TR#15 / S3BR#13 / S3TL#14 with S2TR#11 POS-ONLY. On b718 they are 163.97-179.03 deg from the place's turn; on master 92.77-177.39 deg.
+- The node sets are the same except S2TL#10 at weight 0.002, which is only in corner 0 (9/10 places on b718, 7/10 on master; the rest share every node). b718's 10 deepest are all 'joint' places in frames f16-f18 (t 0.32-0.35 s). Master's include reveal/toele places (f179) and late frames (f218).
+(1) By-section and by-node tables for both refs are in diag.txt. Both refs show the same top nodes: S3TL#14, S3TR#15 (pc1), S2TL#10, S2TR#11 (pc0). No leak rides a wheel node.
+Correction to deform-w4-wall: 'vp == cvp in every leak' there compared the covering triangle's first corner only (see meta.txt).

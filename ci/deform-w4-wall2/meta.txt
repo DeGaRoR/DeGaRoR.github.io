@@ -1,0 +1,24 @@
+job: deform-w4-wall2 (WORKER-4's follow-up to deform-w4-wall)
+refs: b718b8661a520817db57542f4987402618bc71ee (claude/deform-settle-wip) and master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+git rev-parse HEAD: b718 worktree b718b8661a520817db57542f4987402618bc71ee; master worktree 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+builds: reused from deform-w4-settle (b718, node tools/build.js exit 0) and deform-w4-wall (master, exit 0); nothing committed in either.
+check (3): cd flyDiy (b718) && timeout 3000 node tools/_dmg_wall_check.js --only metal > run.log 2>&1 -> exit 1; UTC 2026-12-22T15:42:42Z / 2026-12-22T15:50:02Z
+nproc: 4   node -v: v22.24.0
+
+PROBE: probe_mk.js builds probe_wall2_<ref>.js from each ref's own tools/_dmg_wall_study.js (the study the check spawns). It keeps the
+study verbatim, plus deform-w4-wall's leak record and, at each leak of scheme inh, the place's and its covering triangle's slots,
+kept for each place (group+place) at its deepest frame. The 10 deepest distinct places are written out.
+runs (both refs, in parallel, the arguments and env the check gives its metal job), UTC 2026-12-22T15:41:18Z / 2026-12-22T15:42:30Z:
+  cd flyDiy && FLYDIY_CERT=1 node --max-old-space-size=6144 tools/_probe_wall2.js --build metal --cases nosein --schemes base,inh --out .. --probe ..
+  full outputs: probe_b718.log, probe_master.log.
+Master was RERUN here: it gives the same line as deform-w4-wall, 'inh leak 128063/839366 (0.15257, >1cm 5662, >5cm 0, worst 0.0443 m)'.
+b718's probe line 'inh leak 136318/803946 (0.16956, >1cm 3362 ...)' equals the check's run.log rows (16.956 %, 3362 of 803946).
+how (2) is obtained: slots = every k with R.w2[u*K+k] != 0 (node R.wi, weight); piece = D.pc[node] that frame; POS-ONLY = the
+record's own piece array R.pc[node] differs from R.vp[u] (onNodes then skips that slot's turn and keeps its position); the covering
+triangle = the one the study measures against (its wallMap), its 3 corner indices resolved by C.rep; each vertex's turn = onNodes'
+rule re-computed from NF.q (dominant = the first strict max of w2; the sign-aligned w2 blend over non-POS-ONLY slots; normalised);
+angle = 2 acos |q_place . q_corner| in degrees. 'vp' = R.vp of the place / of the corner (the piece its record assigns it).
+by-section / by-node tables: probe_tab.js (deform-w4-wall's probe_tab.js, made to tolerate the record without per-leak covering slots).
+CORRECTION to deform-w4-wall's summary: its line 'the place's piece (vp) equals its covering triangle's (cvp) in every leak' compared
+the covering triangle's FIRST corner only (I[t*3]). Here, for each of the 10 deepest places on both refs, corners 1 and 2 have vp 1
+while the place has vp 0.
