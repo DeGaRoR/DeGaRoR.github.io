@@ -1,11 +1,12 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T22:46:25Z (UTC)
+- updated: 2026-12-22T23:13:02Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
+- reds-ws189-pd65 / pd10 / pd12 (from * A0 REDS, 2c5f3a96a, built): ksweep V9 P3 with d0 0.065 / 0.10 / 0.12 + wsweep. pd65 and pd10 side by side HERE since 23:13Z, then pd12 (two at a time beside the landing run). out: claude/ci-results-reds-ws189-pd65 / -pd10 / -pd12
 - planes-cabin-1-a4 (from * Planes for A0 Assist, 5612afd65 = claude/ready/planes-cabin-1-1, built): the WS-518 81-gate list; a LANDING job (cut 5, Wed midday), RUNNING HERE since 22:38Z (built, HEAD checked), ahead of b1 batch 3. Its master side is planes-ws518-m1 (no new master run); summary: a4 vs m1 by gate, with the differing rows. out: claude/ci-results-planes-cabin-1-a4
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 - planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): batch 2 DONE 22:38Z. b1's 13 so far: PASS 10 (COWL, COOL, JOIN, STOL, GEOPARITY, BENCH, UISMOKE, PARTS, GEN, SPECFIX); FAIL: ARCHETYPES (shards 2 and 3: Caravan-alike, Archaeopteryx-alike, LS4-alike circuits) and JOINPARITY (3: metal Cessna / twin floatplane node vs page mass); DERIVED NO VERDICT, shards 6, 8 and 17 CUT at 1800 s (the other 15 PASS), each re-run alone after cab; CARDS node part PASS. Batch 3 (the 64 other gates) runs HERE after planes-cabin-1-a4. out: claude/ci-results-planes-ws518-b1
