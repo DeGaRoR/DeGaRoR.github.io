@@ -23,6 +23,9 @@
 //   6. THE TWIN-BOOM FIXTURE (REPORT): the boom's root and station pulls
 // Run: node tools/_dmg_clusters_check.js   (one final `GATE DMGCLUSTERS: PASS|FAIL`; the builds in parallel children)
 //      node tools/_dmg_clusters_check.js --build <key> [--trace <file>]   (one build's numbers as JSON on its last line)
+//      node tools/_dmg_clusters_check.js --selftest   (the fin row's mutants: a fin's predicted mode flipped (--mode-flip, on
+//                                                      the floats, predicted twist) and a stray break added (--stray-add, on
+//                                                      the Cub): each must go red on its fin row; --only k1,k2 runs those builds)
 'use strict';
 const path = require('path'), fs = require('fs');
 const argv = process.argv.slice(2);
@@ -198,8 +201,28 @@ if (MAIN && argv[0] === '--build') {
   };
   const nd = i => def.nodes[i].p;
   // the fin: a side load, n g on the fin's own nodes, ramped
-  for (const c of X.cuts.filter(c => c.cls === 'fin' && c.kind === 'root'))
-    pull('the ' + c.tag + ' pulled sideways (n g on the fin, ramped)', c.tag, 'root', ct => ({ free: new Set(ct.P), body: [0, 0, 1], lim: ct.Mu, secs: 12 }), { cut: 'root', why: 'bend' });
+  // DMGCLUSTERS (Deform 22 Dec, A0's yes): THE MODE THE GEOMETRY PREDICTS. The row asked 'bend' of every fin. A side load
+  // at the fin's mass centroid (the pull: n g on every part node along +z) loads the root cut, about its reference centre
+  // and its axes as built (a = ax, the twist; u = lat made square to a, Mu; v = a x u, Mv - clCuts' own), by shares of its
+  // limits: bend hypot(Mu1/Mu, Mv1/Mv), twist |T1|/T (clCuts' rb, rt). The larger is the mode the root must part by. The
+  // Cessna on floats' fin sits 0.782 m aft of its cut's centre and 0.143 m above it (the land metal Cessna 0.474 / 0.646,
+  // the Cub 0.591 / 0.382, the Jodel 0.556 / 0.396): predicted twist/bend 2.57, flown 2.55 (W4 deform-w4-clusters2) - it
+  // parts by twist, as its drawing says. Any other mode, or a member broken outside its own group, stays red (the selftest's
+  // mutants: --mode-flip, --stray-add)
+  const finPred = ct => {
+    const cd = def.clusters.find(q => q.tag === ct.tag), S = cd && cd.dmg; if (!S || !S.ax || !S.lat) return { mode: 'bend', b: null, t: null };
+    const P = i => def.nodes[i].p, sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const nrm = a => { const l = Math.hypot(...a) || 1; return a.map(x => x / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const a = nrm(sub(P(S.ax[1]), P(S.ax[0]))); let u = sub(P(S.lat[1]), P(S.lat[0])); const du = dot(u, a); u = nrm(u.map((x, j) => x - du * a[j])); const v = cross(a, u);
+    const refN = S.ref || S.root, rc = [0, 1, 2].map(j => refN.reduce((q, i) => q + P(i)[j], 0) / refN.length);
+    let M = 0; const cg = [0, 0, 0]; for (const i of ct.P) { M += sim.m[i]; for (let j = 0; j < 3; j++) cg[j] += sim.m[i] * P(i)[j]; } for (let j = 0; j < 3; j++) cg[j] /= M;
+    const Mo = cross(sub(cg, rc), [0, 0, 1]), b = Math.hypot(dot(Mo, u) / ct.Mu, dot(Mo, v) / ct.Mv), t = Math.abs(dot(Mo, a)) / ct.T;
+    let mode = t > b ? 'twist' : 'bend'; if (argv.includes('--mode-flip')) mode = mode === 'twist' ? 'bend' : 'twist';   // (the mutant)
+    return { mode, b, t };
+  };
+  for (const c of X.cuts.filter(c => c.cls === 'fin' && c.kind === 'root')) { const pr = finPred(c);
+    pull('the ' + c.tag + ' pulled sideways (n g on the fin, ramped)', c.tag, 'root', ct => ({ free: new Set(ct.P), body: [0, 0, 1], lim: ct.Mu, secs: 12 }), { cut: 'root', why: pr.mode, pred: pr });
+    if (argv.includes('--stray-add') && pulls.length) pulls[pulls.length - 1].stray += 1; }   // (the mutant: one break outside its group)
   // a tube's root: a vertical load on what hangs on it (n g on the tail, ramped)
   // (the flood stops at every root cut of the same kind: a twin boom's tail joins both booms, which stay on their wing)
   const sameCls = ct => X.cuts.filter(q => q.kind === 'root' && q.cls === ct.cls).flatMap(q => q.X);
@@ -259,7 +282,19 @@ const kNm = x => (x / 1000).toFixed(2);
 const f2 = x => (x == null ? '-' : x.toFixed(2)), f3 = x => (x == null ? '-' : x.toFixed(3));
 if (MAIN) (async () => {
   const { spawn } = require('child_process');
-  const keys = VALID.concat(['twinBoom']), t0 = Date.now(), extra = argv.filter(a => a === '--quick');
+  if (argv.includes('--selftest')) {
+    // the fin row's two mutants, side by side: each must go red on its fin row (and the children must run)
+    const go = args => new Promise(res => { const c = spawn(process.execPath, [__filename].concat(args), { stdio: ['ignore', 'pipe', 'pipe'] }); let so = ''; c.stdout.on('data', d => { so += d; }); c.on('close', st => res({ st, so })); });
+    const [mf, sa] = await Promise.all([go(['--only', 'floats', '--mode-flip']), go(['--only', 'cub', '--stray-add'])]);
+    const red = (x, re) => x.st !== 0 && /GATE DMGCLUSTERS: FAIL/.test(x.so) && !/the child ran/.test(x.so) && re.test(x.so);
+    const a = red(mf, /FAIL +the FIN pulled sideways/), b = red(sa, /FAIL +the FIN pulled sideways/);
+    console.log('-- the floats\' fin, its predicted mode flipped (twist -> bend): ' + (a ? 'red on its fin row' : 'NOT red on its fin row'));
+    console.log('-- the Cub\'s fin, one stray break added: ' + (b ? 'red on its fin row' : 'NOT red on its fin row'));
+    console.log('SELFTEST DMGCLUSTERS: ' + (a && b ? 'PASS' : 'FAIL'));
+    process.exit(a && b ? 0 : 1);
+  }
+  const only = argv.includes('--only') ? argv[argv.indexOf('--only') + 1].split(',') : null;
+  const keys = only || VALID.concat(['twinBoom']), t0 = Date.now(), extra = argv.filter(a => a === '--quick' || a === '--mode-flip' || a === '--stray-add');
   const run = k => new Promise(res => {
     const c = spawn(process.execPath, [__filename, '--build', k, ...extra], { stdio: ['ignore', 'pipe', 'pipe'] });
     let so = '', se = ''; c.stdout.on('data', d => { so += d; }); c.stderr.on('data', d => { se += d; });
@@ -298,7 +333,8 @@ if (MAIN) (async () => {
         p.rigid && p.rigid.dmax < 0.01 && p.rigid.moved > 0.05;
       const msg = p.lab + ': ' + (p.ev ? p.ev.tag + ' ' + p.ev.cut + ' by ' + p.ev.why + ' at ' + f2(p.ev.t) + ' s (' + kNm(p.ev.M) + ' kN.m bending, ' + kNm(p.ev.T) + ' torque; limits ' + kNm(p.lim.Mu) + ' / ' + kNm(p.lim.Mv) + ' / ' + kNm(p.lim.T) + ')'
         + ', ' + p.broken + ' members broken (' + (p.ev.grp || 'its bay') + ', ' + p.stray + ' others), the part rigid to ' + (p.rigid ? (1000 * p.rigid.dmax).toFixed(1) + ' mm and ' + f2(p.rigid.moved) + ' m off' : '-') + '; clusters now ' + p.clusters.join(', ') : 'NOTHING PARTED');
-      if (valid) yes(ok, msg); else rep((ok ? '(clean) ' : '(NOT clean) ') + msg);
+      const msgP = p.expect.pred ? msg + '; the mode its geometry predicts ' + p.expect.why + ' (shares per unit side load: bend ' + (p.expect.pred.b != null ? p.expect.pred.b.toExponential(3) : '-') + ', twist ' + (p.expect.pred.t != null ? p.expect.pred.t.toExponential(3) : '-') + (p.expect.pred.b ? ', twist/bend ' + (p.expect.pred.t / p.expect.pred.b).toFixed(3) : '') + ')' : msg;
+      if (valid) yes(ok, msgP); else rep((ok ? '(clean) ' : '(NOT clean) ') + msgP);
       if (p.resetOk !== null && p.resetOk !== undefined) {
         const m2 = p.tag + ' split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)';
         if (valid) yes(p.resetOk, m2); else rep((p.resetOk ? '(ok) ' : '(NOT ok) ') + m2);
@@ -314,10 +350,14 @@ if (MAIN) (async () => {
         // MASTER-GREEN 8 Nov (re-pinned): since G2640 (t52c, on master in t57 14 Oct: _cage_join measures the fin where it is
         // drawn - vX 5.14 -> 4.30 m, 0.84 m nearer the boom root) the root reaches 0.962 of its limit here and HOLDS (it was
         // 1.003 when this row was written, 7 Oct). The overload still lands where the structure says: the worst cut of the
-        // airframe is the boom's root, in bending, held to a band round the measured 0.962 - under 0.93 or a part = red
+        // airframe is the boom's root, in bending, held to a band round the measured 0.962 - under 0.93 or a part = red.
+        // RE-PINNED 22 Dec (Deform, A0's yes): PHYSICS-AUDIT step 5 (3dcc43bb11, the floats' drag, 22 Nov; on master by the
+        // merge cc0bf3f4cb, 23 Nov) moved the peak 0.966 -> 0.905; 0.897 on master 8dec759d6 (W4 deform-w4-clusters2 bisect,
+        // 23 commits). The pin's own margin is kept, not widened: 0.962 - 0.930 = 0.032 under it, so the floor is
+        // 0.897 - 0.032 = 0.865. Nothing parts stays required
         else if (w.boom) { const wb = worst(w.pk);
-          yes(w.finite && wb.tag === 'ROD' && wb.kind === 'root' && wb.mode === 'bend' && wb.r >= 0.93 && w.cl.length === 0 && wb.r < 1,
-              msg + ' - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts'); }
+          yes(w.finite && wb.tag === 'ROD' && wb.kind === 'root' && wb.mode === 'bend' && wb.r >= 0.865 && w.cl.length === 0 && wb.r < 1,
+              msg + ' - the overload lands on the boom (ROD) root, in bending, at 0.865-1.00 of its limit (0.897 since the floats\' drag, PHYSICS-AUDIT step 5), nothing parts'); }
         else { yes(w.finite, msg + ' - finite'); rep(w.lab + ': the float fittings ' + (w.cl.some(c => /^FLT/.test(c.tag)) || w.groups.some(g => /^float/.test(g)) ? 'LET GO' : 'held') + ' (§7.4)'); }
       }
     }
