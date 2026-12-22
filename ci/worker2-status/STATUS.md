@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 13:16Z
+# WORKER-2 status, 2026-12-22 13:18Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -648,6 +648,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-full8d-2 on HELPER-G: lines 1-5 of 16 pushed (b77119860), PASS 54 / FAIL 1 so far (L05 SLOPE FAIL (3))
 - HELPER-H (pl-edit-m1) still held back by the session limit at 12:55; finished helpers stay counted until archived (asked the user)
 - cc2-b DONE on HELPER-B: claude/ci-results-cc2-b d82de8d40, FAIL: PASS 11 / FAIL 1 / NO VERDICT 0: ROUNDTRIP FAIL (5) (roll-out 1/3 step+links rows; 23 MB uploaded in the first 40 frames, limit 16 MB); build EXIT 0. HELPER-B finished, no job cut by the 2 h cap (reds-hp3t-k3's commit header reads 0/0/0 only because run3.sh writes no summary.txt: its verdicts are in run.log)
+- ws519-shots (* Garage, 3 stills cards on 2baf8b2e4) queued here FIRST after a0-hp3-4 (one lane; a0-hp3-4 is on line 15/26, several hours left; no helper slot free: the session limit holds HELPER-H back)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
