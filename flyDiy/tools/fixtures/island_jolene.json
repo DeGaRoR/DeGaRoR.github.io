@@ -16076,6 +16076,7 @@
     "falloff": 6,
     "clear": 2,
     "bed": true,
+    "smooth": 9,
     "poles": "off",
     "rail": "off"
    },
