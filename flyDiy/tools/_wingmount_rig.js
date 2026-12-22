@@ -8,8 +8,10 @@
 const fs = require('fs'), path = require('path');
 const T = __dirname, ROOT = path.join(T, '..');
 const C = require(path.join(T, 'flight_core.js'));
-// THE GAME'S SPEC (22 Dec, the correction): the load door's join (tools/_load_build.js gameSpec), as app.js api.loadStatic
-// reads genSpec - never the raw card file: the raw Baron 'broke at 2.2 g' where the game's certificate HELD (over yield)
+// THE GAME'S SPEC: the load door's join (tools/_load_build.js gameSpec), as app.js api.loadStatic reads genSpec. (22 Dec:
+// on the Baron and the Lazair the joined and the raw file solve the same; the bench check's verdict is genLoadStatic's with
+// the damage layer on (GEN_DAMAGE_DEFAULT) - BROKE UP at 2.2 g - while the fiche page's stepped rig (66c genFicheLoad,
+// makeLoadTest, no member limits) reads HELD - over yield: two answers in the game, not a rig fault)
 const LB = require(path.join(T, '_load_build.js'));
 const R = C.GEN_RULES || (C.GEN && C.GEN.RULES);
 const files = process.argv.slice(2).length ? process.argv.slice(2)
