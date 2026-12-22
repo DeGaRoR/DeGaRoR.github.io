@@ -60,3 +60,29 @@ start 2026-12-22T14:30:20Z HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 [run_gates] 3/20 jobs done · running RADIALDIV 629 s, TERRAINMATCH 322 s
 [run_gates] 3/20 jobs done · running RADIALDIV 659 s, TERRAINMATCH 352 s
 [run_gates] 3/20 jobs done · running RADIALDIV 689 s, TERRAINMATCH 382 s
+[run_gates] 3/20 jobs done · running RADIALDIV 719 s, TERRAINMATCH 412 s
+[run_gates] 3/20 jobs done · running RADIALDIV 749 s, TERRAINMATCH 442 s
+[run_gates] 3/20 jobs done · running RADIALDIV 779 s, TERRAINMATCH 472 s
+[run_gates] 4/20 jobs done · running RADIALDIV 809 s, ALTIPORT/0 29 s
+[run_gates] 4/20 jobs done · running RADIALDIV 839 s, ALTIPORT/0 59 s
+[run_gates] 4/20 jobs done · running RADIALDIV 869 s, ALTIPORT/0 89 s
+[run_gates] 4/20 jobs done · running RADIALDIV 899 s, ALTIPORT/0 119 s
+[run_gates] 4/20 jobs done · running RADIALDIV 929 s, ALTIPORT/0 149 s
+[run_gates] 4/20 jobs done · running RADIALDIV 960 s, ALTIPORT/0 179 s
+[run_gates] 4/20 jobs done · running RADIALDIV 990 s, ALTIPORT/0 209 s
+[run_gates] 4/20 jobs done · running RADIALDIV 1020 s, ALTIPORT/0 239 s
+[run_gates] 4/20 jobs done · running RADIALDIV 1050 s, ALTIPORT/0 269 s
+[run_gates] 4/20 jobs done · running RADIALDIV 1080 s, ALTIPORT/0 299 s
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
+[run_gates] 5/20 jobs done · running ALTIPORT/0 329 s, ALTIPORT/1 26 s
+[run_gates] 5/20 jobs done · running ALTIPORT/0 359 s, ALTIPORT/1 56 s
+[run_gates] 5/20 jobs done · running ALTIPORT/0 389 s, ALTIPORT/1 86 s
+[run_gates] 5/20 jobs done · running ALTIPORT/0 419 s, ALTIPORT/1 116 s
+[run_gates] 5/20 jobs done · running ALTIPORT/0 449 s, ALTIPORT/1 146 s
+[run_gates] 5/20 jobs done · running ALTIPORT/0 479 s, ALTIPORT/1 176 s
+[run_gates] 5/20 jobs done · running ALTIPORT/0 509 s, ALTIPORT/1 206 s

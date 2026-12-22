@@ -533,18 +533,18 @@ PILOTPAGE        line26  SKIPPED-BROWSER (withheld by the runner: its header - p
       FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
   (base rows not in ours: 0)
 
-### RADIALDIV: ours FAIL | base PENDING
+### RADIALDIV: ours FAIL | base FAIL
   ours GATE: GATE RADIALDIV: FAIL (3)
-  base GATE: 
+  base GATE: GATE RADIALDIV: FAIL (3)
   OUR ROWS (3):
     FAIL mosquito: FLIGHT airborne inside 300 s
       FAIL mosquito_1: FLIGHT airborne inside 300 s
       FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
-  BASE ROWS (0):
-  OUR ROWS NOT WORD FOR WORD ON THE BASE (3):
+  BASE ROWS (3):
     FAIL mosquito: FLIGHT airborne inside 300 s
       FAIL mosquito_1: FLIGHT airborne inside 300 s
       FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+  OUR ROWS NOT WORD FOR WORD ON THE BASE (0):
   (base rows not in ours: 0)
 
 ### ALTIPORT: ours FAIL | base PENDING
