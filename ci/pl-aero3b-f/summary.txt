@@ -1,0 +1,475 @@
+note: tools/run_gates_long.js is absent at this ref: ran tools/run_gates.js with the same flags (--only selects listed gates whatever their tier). PHYSFAST is not a gate id at this ref (no similar id; run_gates would exit 2 and run nothing), so it was left out and the rest run.
+
+ref sha: 2e118528dedc18cd56abfdf6c5c9ac6593a8a081
+exit code: 1
+
+== GATE lines ==
+GATE BEAMSIMD: PASS
+GATE SUBSTEP: PASS
+GATE FLIGHTREC: PASS
+GATE AUDIO: PASS
+GATE STOL: FAIL
+GATE TAKEOFF: FAIL
+GATE TAXICLEAR: FAIL (9)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: PASS
+GATE LINEUP: FAIL (6)
+GATE TAILWHEEL: FAIL (1)
+GATE DMGDRIVE: PASS
+GATE DMGPAGEW: PASS
+GATE DMGWRECK: PASS
+GATE REALBAND: FAIL
+
+== FAIL rows (all gates) ==
+PASS   a session with a 150 ms freeze, 4 s at 20 fps climbing, a 40 fps taxi, a 1.2 s task: frame100 FAIL, slow3s FAIL, stand50 PASS, taxi50 FAIL, task1s FAIL
+  FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+  FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+  FAIL dc3r moved, the core changed (3fce445188586285 -> c9d4fb2eceb6f126): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+STOL      FAIL   276.4 s
+TAKEOFF   FAIL   339.7 s
+TAXICLEAR FAIL   638.4 s  [4 shards]
+LINEUP    FAIL   366.3 s
+TAILWHEEL FAIL   411.0 s
+REALBAND  FAIL   276.2 s
+BATTERY: FAIL — never deliver red.
+
+== red gate STOL: every row verbatim ==
+1. OFF IS THE BITS (34 cards against fixtures/stol_baseline.json.gz)
+  ok   every card builds, flies 4 s and draws to the bit master 1a223f427 did
+  ok   the fixture holds the six validated builds as the game ships them (cub jodel metal floats twinFloats rufus)
+  ok   the wing layer's PAGE.defaults are the STOL rows' "off" (wgSlat 0, wgSlatSpan 1, wgVG 0, wgFence 0, wgCuff 0, wgCuffSpan 0.4, wgDroop 0, wgFowlerGrow 0)
+  ok   the hull-types rows' "off" here is the core's (genStolCageOff drops all 12)
+  ok   the neutral engine dials here are the core's (genStolCageOff drops all 40)
+  ok   cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+  ok   jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  ok   metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+  ok   twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+  ok   rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+  ok   a stol record of null is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   a stol record of {} is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   a stol record of every device 0 is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   the certificate fingerprint: stol null === absent (no certificate withdrawn)
+  ok   ...and a slat IS a different aeroplane
+  ok   the procurement fingerprint: the same rule
+  ok   the merge takes a device back off (the join states null, A3) and the aeroplane is the old one
+2. THE SPEC
+  ok   the tips are APPENDED (every saved wgTip index keeps its meaning): square clipped rounded elliptic hoerner winglet endplate drooped upturned
+  ok   GEN_SLATS: none, slot, auto (the cage index)
+  ok   genStolOf clamps every field and drops what it does not know: {"slat":"slot","slatSpan":1,"vg":1,"fences":2,"cuff":1,"cuffSpan":0.2,"droop":0.5,"grow":1}
+  ok   an unknown slat or a non-object is "off"
+  ok   genStolCage: a P without the rows says nothing (undefined)
+  ok   ...the default rows say null (STATED, A3)
+  ok   ...and a set of rows the record: {"slat":"auto","slatSpan":0.6,"vg":1,"fences":1,"droop":0.25,"grow":1}
+  ok   the droop row: index 0 / 1 / 2 -> droop 0 / 0.25 / 0.50 of a plain flap's travel (10.0 / 20.0 deg)
+  ok   the join: no rows -> no key; default rows -> null; a slat -> the record
+  ok   genStolLocked: nothing locked without a shop; the pack named when it is missing; ungated options never lock
+  ok   the Leading-edge tiles: greyed without the pack, live with it, live with no shop at all
+  ok   design row wgSlat: every tile has its drawing
+  ok   design row wgVG: every tile has its drawing
+  ok   design row wgFence: every tile has its drawing
+  ok   design row wgCuff: every tile has its drawing
+  ok   design row wgDroop: every tile has its drawing
+  ok   design row wgFowlerGrow: every tile has its drawing
+  ok   the wgSlat tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgVG tiles are the row's twin and write it alone, every value (0 1)
+  ok   the wgFence tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgCuff tiles are the row's twin and write it alone, every value (0 1)
+  ok   the wgDroop tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgFowlerGrow tiles are the row's twin and write it alone, every value (0 1)
+  ok   the Wing tips row offers Endplate and Drooped, in table order (and the lab upturned tip hidden with the switch off)
+3. THE PHYSICS (the Savannah-alike, as baked)
+       clean      CLmax 1.56 at 18.00 deg, Vs 70.1 km/h, D(2 deg) 398.7 N, D(12 deg) 978.8 N
+       slot       CLmax 2.04 at 25.75 deg, Vs 61.9 km/h, D(2 deg) 436.9 N, D(12 deg) 1014.4 N
+       auto slat  CLmax 2.15 at 27.50 deg, Vs 60.5 km/h, D(2 deg) 402.8 N, D(12 deg) 979.4 N
+       VGs        CLmax 1.72 at 20.50 deg, Vs 66.8 km/h, D(2 deg) 403.8 N, D(12 deg) 983.6 N
+       cuff       CLmax 1.58 at 18.00 deg, Vs 69.9 km/h, D(2 deg) 405.9 N, D(12 deg) 998.1 N
+       fences x2  CLmax 1.59 at 19.25 deg, Vs 69.5 km/h, D(2 deg) 407.7 N, D(12 deg) 987.3 N
+       endplate   CLmax 1.56 at 17.50 deg, Vs 70.5 km/h, D(2 deg) 413.1 N, D(12 deg) 975.1 N
+       (square)   CLmax 1.56 at 18.00 deg, Vs 70.1 km/h, D(2 deg) 398.7 N, D(12 deg) 978.8 N
+  ok   the fixed slot: Vs x0.883 (in 0.80..0.92 - the 701 / Storch class)
+  ok   ...its stall attitude moves by its dAs (7.75 deg, 8.0 declared)
+  ok   the automatic slat out-lifts the fixed slot once it is out (Vs 0.863)
+  ok   the fixed slot pays its gap drag at cruise (D x1.096 at 2 deg)
+  ok   the automatic slat pays only its seam at cruise (D x1.0102)
+  ok   ...a seam that is a tenth of the fixed slot's gap drag (4.1 N of 38.2 N)
+  ok   VGs: Vs x0.953 (the kit sheets' 3-5 mph on a Cub: 0.92..0.98)
+  ok   ...for under 2 % of cruise drag (x1.0128)
+  ok   the cuff: no worse a stall (x0.997) and its nose camber lifts below it
+  ok   fences price their area (CdA 0.0161 m2)
+  ok   the endplate: span efficiency up (eAR 16.17 vs square 14.94), its plates priced (CdA 0.0305 m2)
+  ok   ...and at climb alpha the endplate wing is the cheaper one (D(12) 975.1 vs 978.8 N)
+  ok   slot: the analytic stall moves with the measured one (analytic/measured 1.006 vs 1.022 clean)
+  ok   auto: the analytic stall moves with the measured one (analytic/measured 1.006 vs 1.022 clean)
+  ok   VGs: the analytic stall moves with the measured one (analytic/measured 1.014 vs 1.022 clean)
+  ok   the automatic slat's strips carry its gain as `sa` (deploys), not as a fixed dAs
+  ok   droop and growth do nothing flaps-up (clean CLmax and drag the same bits)
+  ok   drooped ailerons: + 0.095 CLmax flaps-down, and their drag
+  ok   Fowler growth: the same CLmax to within 8 % (2.14 vs 2.17 - the stand-in dCl was fitted to it) on a steeper lift curve, the grown chord's (0.0807 vs 0.0772 /deg)
+  ok   growth swaps the Fowler's stand-in camber for the slotted row's and grows the flapped strips only
+  ok   everything at once is capped (the stall moves 12.25 deg, cap 12.6)
+3b. TODAY'S PHYSICS (G2822): the stall angle as flown, the design check, the ladder, the damage layer
+  ok   no STOL strip: the wing's stall angle is the section's own, the same bits
+  ok   the fixed slot's wing stalls 6.92 deg later, area-weighted (8.02 on the slatted strips)
+  ok   fixed slot: CLmax +31 % (published 25..45), the stall 7.8 deg later (6..11), Vs x0.883
+  ok   automatic slat: CLmax +38 % (published 25..50), the stall 9.5 deg later (6..12), Vs x0.863
+  ok   VGs: CLmax +10 % (published 6..18), the stall 2.5 deg later (1..4), Vs x0.953
+  ok   ctl.flare: the slatted wing's stall is further from the stop (1.05 x Vs pass, clean 1 pass)
+  ok   no drooped aileron, no ctl.droop row
+       drooped 10 deg: 0.83 x the undrooped roll, warn - full aileron at 93.02 km/h, full flap: 83 % of the undrooped roll moment, pb/2V 0.226 (the cruise roll damping)
+       drooped 20 deg: 0.71 x the undrooped roll, warn - full aileron at 93.02 km/h, full flap: 71 % of the undrooped roll moment, pb/2V 0.194 (the cruise roll damping)
+  ok   drooping ailerons keep 83 % / 71 % of their roll at 10 / 20 deg (>= 60 %, less the further they droop)
+  ok   Vref 80.5 km/h on the slot (clean 90.7), 1.30 x the measured Vs0
+  ok   the touchdown attitude 15.03 deg is solved under the slatted wing's own cap (21.71)
+  ok   damage ON; the body's axial CdA is the clean one net of its cooling term (0.4694 m2) and the fences + endplates' 0.0467 m2 ride the strips (0.0467)
+  ok   an endplate alone: its plate's drag on each tip strip, no stall-angle term
+  ok   the right wing let go (18 members, 2 break groups): every right STOL strip parts with it, every left one stays on the core
+  ok   the devices' drawing (4280 vertices) hangs on wing nodes, one side each (0 astray): it comes off with its wing
+  ok   Fowler growth: the flapped lift slope x1.049 on the reference area, the grown area's c'/c x1.053 (within 10 %)
+4. THE DRAWING
+  ok   the fixed slot stands proud of the leading edge (588 vertices)
+  ok   ...over its own span: inboard edge at 2.30 m, half the 4.60 m semispan
+  ok   the VG row: 70 vanes, each a two-faced blade
+  ok   ...standing on the upper skin
+  ok   two fences a side, drawn at the strips' stations (1.74, 2.85 m)
+  ok   the endplate stands at the tip, outboard of the skin
+  ok   ...a plate 0.88 m tall, above and below the chord
+  ok   the drooped tip bends down (0.183 m below the Hoerner tip at the very end)
+  ok   drooping ailerons ride the flap lever (drive2 flap, 14.0 deg at full flap, the flap's own sense each side)
+5. THE BENCH (the makers' figures; Vs km/h, rolls m; measured / published (gap))
+   ICP Savannah S (Rotax 912, 100 hp) at 600 kg, devices {"slat":"slot"} (lands flapless - the trim solver's verdict)
+     Vs1 clean  without   77.3 ( +49 %)   with   67.7 ( +30 %)   sheet 52
+     Vs0 flaps  without   65.6 ( +46 %)   with   59.3 ( +32 %)   sheet 45
+     TO roll    without  162.0 (+170 %)   with  163.0 (+172 %)   sheet 60
+     LDG roll~  without   94.9 ( +36 %)   with   72.6 (  +4 %)   sheet 70
+     src: ICP data (perf_study REAL.savannah): Vs 52 km/h clean / 45 flaps, TO run 60 m, landing 70 m at 600 kg; the family flies a slatted wing (the classic) or a VG wing (the VG / S) - measured here with the fixed slot
+  ok   savannah Vs1: the devices move it toward the sheet (gap 49 -> 30 %) and not 15 % past it
+  ok   savannah Vs0: the devices move it toward the sheet (gap 46 -> 32 %) and not 15 % past it
+  ok   savannah LDG: the devices move it toward the sheet (gap 36 -> 4 %) and not 15 % past it
+  ok   savannah: the take-off roll is not lengthened past the devices' drag (162 -> 163 m)
+   Piper PA-18-150 Super Cub at 794 kg, devices {"vg":1} (lands flapless - the trim solver's verdict)
+     Vs1 clean  without   75.2 (  -1 %)   with   71.1 (  -6 %)   sheet 76
+     Vs0 flaps  without   66.5 (  -4 %)   with   63.4 (  -8 %)   sheet 69
+     TO roll    without  110.0 ( +80 %)   with  108.0 ( +77 %)   sheet 61
+     LDG roll~  without   89.8 ( -16 %)   with   80.3 ( -25 %)   sheet 107
+     src: POH PA-18-150: stall 47 mph flaps up / 43 mph flaps 50 deg at 1750 lb, ground roll 200 ft, landing roll 350 ft; the usual Micro VG kit
+  ok   supercub: the kit buys 4.1 km/h of clean stall (its claim: 3-8)
+  ok   supercub: the stock aeroplane is the POH's (Vs1 -1 %)
+  ok   supercub: the take-off roll is not lengthened past the devices' drag (110 -> 108 m)
+   Just Aircraft Highlander (Rotax 912 ULS) at 599 kg, devices {"vg":1,"droop":0.35}
+     Vs1 clean  without   64.9 (     -)   with   61.4 (     -)   sheet -
+     Vs0 flaps  without   56.7 ( +26 %)   with   53.2 ( +18 %)   sheet 45
+     TO roll    without  102.0 (+240 %)   with   97.0 (+223 %)   sheet 30
+     LDG roll~  without   51.0 ( +11 %)   with   44.9 (  -2 %)   sheet 46
+     src: Just Aircraft: stall 28 mph (flaps; no clean figure published), take-off 100 ft, landing 150 ft at 1320 lb; VGs and drooping ailerons stand in for its STOL kit
+  ok   highlander Vs0: the devices move it toward the sheet (gap 26 -> 18 %) and not 15 % past it
+  ok   highlander LDG: the devices move it toward the sheet (gap 11 -> 2 %) and not 15 % past it
+  ok   highlander: the take-off roll is not lengthened past the devices' drag (102 -> 97 m)
+6. THE USER'S CUB WITH A STOL KIT (tools/fixtures/test_copies/stol_cub_kit.json, flown)
+  ok   the editor's rows (wgSlat 1, wgVG 1, wgTip 7, wgDroop 1) join to the kit: {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+  ok   the game's snapshot: both ailerons ride the flap lever, 10.0 deg, each with its own side's flap sense
+     stock / kit             Vs1 km/h      Vs0 km/h      Vref km/h     TO (plaque) m   lift-off run m   landing roll m   lands
+     stock (master's lap)     57.6          51.8          67.3          158            105.5             93.0           flaps
+     STOL kit (flown here)    48.2  -16 %   42.4  -18 %   65.7   -2 %   116  -27 %     100.1   -5 %      77.0  -17 %    flaps   [completed, 387 s, 44 s wall]
+     the kit's design check: pitch.sm 0.024 (warn), ctl.elevator 0.077, ctl.flare 1.18 (warn), ctl.aileron 0.417, ctl.droop 0.99, ctl.rudder 11.6
+  ok   the kit's clean stall 16 % lower (the slot's -12..-17 % and the VGs' -6..-8 %, not simply added: 12..25 %)
+  ok   the elevator holds 55.6 km/h at the touchdown (the slatted stall 42.4; ctl.flare 1.18 warn): the ladder's Vs0 is the held 50.6, flaps down
+  ok   an approach no faster than the stock one: Vref 65.7 km/h (stock 67.3; R/STOL claims 15-25 mph slower - on this Cub the elevator decides)
+  ok   the kit's drooped ailerons keep their roll on the approach: 0.99 x, pass
+  ok   the pilot flies the kit's whole circuit: completed
+  ok   a shorter lift-off run (100.1 vs 105.5 m)
+  ok   the landing roll held to the stock one's neighbourhood (77 vs 93 m, <= +25 %: the touchdown is the elevator's, not the wing's)
+7. THE WEIGHTS AND PRICES (GEN_STOL.cost, the ledger's 'stol' row)
+  ok   no device, no row: the plain Savannah-alike's ledger has no 'stol'
+  ok   a fixed slot bills 3.68 kg and 1288 at its catalogue line (0.8 kg / 280 per metre)
+  ok   the automatic slat over the same span weighs and costs its tracks: 5.52 kg, 1932
+  ok   a VG row is grams and a kit price: 0.63 kg, 1100
+  ok   two fences a side: 1 kg, 360
+  ok   the droop's mixer and rods: 3 kg, 900
+  ok   the two tips bill their own: endplates 3 kg, drooped tips 1.2 kg
+  ok   the slat's mass on the front spar (x 0.71 m), the droop's on the rear (x 1.43 m)
+  ok   a full kit (full-span slot, VGs, droop, drooped tips): 12.2 kg, 5176 on a 61004 airframe
+8. THE SHOWCASE STOL CUB (builds/candidates/stol_cub_showcase.json)
+  ok   the editor's rows join to the showcase: rotax915_carbon, wheel radius 0.390 m, {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+  ok   the bigger tail: elevator chord 0.66 (stock 0.41), stab span 3.54 m (stock 2.84)
+  ok   the take-off run halved and more: plaque 56 m (stock 158)
+  ok   the clean stall 49.2 km/h (stock 57.6)
+  ok   the elevator holds the slatted stall in the flare on its own tank: the ladder's Vs0 42.6 km/h, the wing's 42.6, flaps down
+       on the stock's tank ({"litres":45,"tank":"nose"}) the elevator holds 43.5 km/h, the wing's 43.4
+  ok   a slower approach: Vref 56.6 km/h (stock 67.3)
+  ok   the kit is billed: 13.6 kg, 5596
+  ok   the design check: warn (ctl.flare 1.1, roll.spiral 15.61)
+9. THE STOL LAW AT THE TOUCH (the showcase: bush calm, expert in gusts, expert across 2 m/s)
+     bush   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":28,"sink":1.32,"V":11.2,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":25,"stopLeft":1047},"touches":1,"td":{"bank":-0.9,"sink":1.32,"V":11.2}}
+     gust   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":1.2,"Vref":14.8,"stol":true},"landing":{"run":28,"sink":1.41,"V":11.8,"offCentre":1,"pastAim":20,"k":1,"three":false,"onStrip":true,"tdIn":30,"stopLeft":1042},"touches":1,"td":{"bank":-1.6,"sink":1.41,"V":11.8}}
+     xwind  {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":28,"sink":1.32,"V":11.3,"offCentre":0.2,"pastAim":16,"k":1,"three":true,"onStrip":true,"tdIn":26,"stopLeft":1047},"touches":1,"td":{"bank":-1,"sink":1.32,"V":11.3}}
+  ok   bush: the STOL law flew it and landed first time (completed)
+  ok   bush (calm): three-point, one touch, 1.32 m/s at 11.2 m/s (three true, 1 touch(es)); roll 28 m
+  ok   gust: the STOL law flew it and landed first time (completed)
+  ok   gust: the day reads 1.2 m/s of gust - over stolGustMax 0.75, the gusty branch armed
+  ok   gust: one touch (1), bank -1.6 deg at the touch (< 5), 1.41 m/s (<= 1.6) at 11.8 m/s; roll 28 m
+  ok   xwind: the STOL law flew it and landed first time (completed)
+  ok   xwind 2 m/s: one touch (1), bank -1 deg at the touch (< 5), 1.32 m/s (<= 1.6) at 11.3 m/s; roll 28 m
+     [section 9: 74 s wall]
+SELFTEST (each break must be caught)
+  ok   selftest: an empty stol key on one strip moves the def hash
+  ok   selftest: an inserted tip is caught by the append rule
+  ok   selftest: a slot with no dAs fails the Vs band
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+FAILED CHECKS: floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+(134 checks)
+GATE STOL: FAIL
+(exit code 1)
+
+== red gate TAKEOFF: every row verbatim ==
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 18.2 s CPU, 17.7 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.4 Vr 24.7 Vlof 28.3 (1.16 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax 9.1 deg/s  run 355 m  to 15 m 520 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+[run_gates] 12/16 jobs done · running TAXICLEAR/3 317 s
+[run_gates] 12/16 jobs done · running TAXICLEAR/3 347 s
+[run_gates] 12/16 jobs done · running TAXICLEAR/3 377 s
+[run_gates] 12/16 jobs done · running TAXICLEAR/3 407 s
+[run_gates] 12/16 jobs done · running TAXICLEAR/3 437 s
+[run_gates] 12/16 jobs done · running TAXICLEAR/3 467 s
+[run_gates] 12/16 jobs done · running TAXICLEAR/3 497 s
+[run_gates] 12/16 jobs done · running TAXICLEAR/3 527 s
+[run_gates] 12/16 jobs done · running TAXICLEAR/3 557 s
+[run_gates] 12/16 jobs done · running TAXICLEAR/3 587 s
+[run_gates] 12/16 jobs done · running TAXICLEAR/3 617 s
+
+== red gate TAXICLEAR: every row verbatim ==
+--- shard 0/4 (358.4 s) ---
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  11a the Cessna 172 (F-HCSN) 360 turn-around plans, the tightest -1.25 m over its need (w11 end1 -150 m the Cessna 172 (F-HCSN))
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 63 s
+GATE TAXICLEAR: FAIL (9)
+[stderr]
+SHARD 0/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 1/4 (317.1 s) ---
+Jolene: 525 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 0 (), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 11 (aaaaaaaaaaa), w8 12 (aaaaaaarrrrr), w1 4 (saar), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaarrrrrr), w12 0 (), w13 12 (aaaaarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 3 (rrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (), w20 12 (aaaarrrrrrrr), w21 12 (aaaaaarrrrrr), w22 0 (), w23 12 (rrrrrrrrrrrr), w24 1 (r); 51211 rows in 3.3 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 1/4] in 298 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 2/4 (355.5 s) ---
+KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 61 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   360 turn-around plans, the tightest 2.14 m over its need (tw_ski end1 -25 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 99 s, the wing 5.56 m off (prop ob:tw_o19 at (314.7, -7809.3) in TAXI, t 70 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 2/4] in 147 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 2/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 3/4 (638.4 s) ---
+the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        360 turn-around plans, the tightest 3.34 m over its need (tw_ski end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: airborne at 71 s, the wing 5.10 m off (prop ob:tw_o19 at (314.0, -7808.6) in TAXI, t 40 s), 0 contacts | 
+  11 the turn-around [shard 3/4] in 571 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: PASS
+[stderr]
+SHARD 3/4: 4 of 16 heavy jobs
+
+== red gate LINEUP: every row verbatim ==
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+GATE LINEUP: FAIL (6)
+(exit code 1)
+
+== red gate TAILWHEEL: every row verbatim ==
+A. THE STEERABLE WHEEL (law 1)
+  ok   A1 the Cub pivots 180 deg on the brake in 4.73 s, the CG within 0.19 spans (<= 2), broken out at 1.25 s
+  ok   A1 ...released, it re-locks (4.52 s) and rolls straight (7.9 deg < 10)
+  ok   A2 cub: a brake-free 180 deg on full rudder and power in 4.28 s (< 20), the circle 2.07 m
+  ok   A2 jodel: a brake-free 180 deg on full rudder and power in 4.2 s (< 20), the circle 1.98 m
+  ok   A2 rufus: a brake-free 180 deg on full rudder and power in 3.35 s (< 20), the circle 1.63 m
+  ok   A3 cub: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 1.31 deg, the roll-out 5.56 deg, the touchdown 1.11 m/s
+  ok   A3 jodel: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 0.9 deg, the roll-out 3.1 deg, the touchdown 1.21 m/s
+  ok   A3 rufus: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 0.77 deg, the roll-out 2.12 deg, the touchdown 0.74 m/s
+B. THE LOCKABLE WHEEL (law 2, the DC-3)
+  ok   B locked: the DC-3's full-power roll holds 0.26 deg / 0.29 m (< 2, < 2), never castoring
+  ok   B unlocked: the brake pivot turns 180 deg in 14.33 s (< 40)
+C. FIXED AND THE SKID (laws 3, 4), the Tiger Moth-alike
+  ok   C the skid build stands on its shoe (law 4)
+  ok   C the skid stops it from 12 m/s on grass, no brake, in 62.43 m / 13.5 s (the wheel's 123.2 m / 21.18 s)
+  ok   C ...on pavement in 65.36 m (its wheel's 228.36 m: the mains roll further there, the shoe drags harder)
+  ok   C fixed: the take-off roll 7.23 deg (< 10)
+D. TWIN BOOMS, A TAILWHEEL A BOOM
+  ok   D it stands on both tail contacts (clear [0,0] m) and both mains, deck 4.58 deg
+  ok   D it rolls straight at full power (0.04 deg)
+  ok   D it turns 180 deg on the brake in 4.57 s within 0.23 spans
+  ok   D it flies HOME's circuit and lands (1.53 m/s), the roll-out 1.95 deg
+E. THE INVERTED V ON TWIN BOOMS, ON ITS TIP WHEELS
+  ok   E it stands on its two tip wheels (the V at 30 deg, clear [0,0] m), deck 1.29 deg tail-down
+  ok   E it turns 180 deg on the brake in 5.85 s within 0.23 spans
+  ok   E it takes off, flies HOME's circuit and lands (2.58 m/s), the roll-out 4.25 deg (< 20)
+F. THE INVERTED V'S CONTROLS AND VOLUMES
+  ok   F 25 deg: dYaw/dr 8142 (twin conv 5478), dPitch/de 16133 (11398), x-talk 1.0 %
+  ok   F 25 deg: S 5.99 m2, the design check's Vh 0.922 (pass) Vv 0.032 (pass) on its projections
+  ok   F 35 deg: dYaw/dr 10768 (twin conv 5478), dPitch/de 14097 (11398), x-talk 0.5 %
+  ok   F 35 deg: S 3.58 m2, the design check's Vh 0.45 (pass) Vv 0.035 (pass) on its projections
+  ok   F 45 deg: dYaw/dr 17057 (twin conv 5478), dPitch/de 15576 (11398), x-talk 0.3 %
+  ok   F 45 deg: S 4.81 m2, the design check's Vh 0.45 (pass) Vv 0.072 (pass) on its projections
+  ok   F 55 deg: dYaw/dr 27611 (twin conv 5478), dPitch/de 17551 (11398), x-talk 0.1 %
+  ok   F 55 deg: S 7.30 m2, the design check's Vh 0.45 (pass) Vv 0.147 (pass) on its projections
+G. OLD SAVES
+  ok   G a spec's twSwivel: true clamps to twMode 'lock' (lock)
+  ok   G no key: the steerable wheel (params.twMode absent = law 1)
+  ok   G the Cub saved with s2Steer 0 / 1 / 2 loads as steerable / steerable / lock
+I. THE V FROM THE BOOMS, THE OTHER THREE WAYS
+  ok   I down & out: stands on its two tip wheels (clear [0,0] m), deck 0.31 deg tail-down
+  ok   I down & out: turns 180 deg on the brake in 6.12 s within 0.23 spans
+  FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+  ok   I up & in: stands on its two boom tailwheels (clear [0,0] m), deck 4.58 deg tail-down
+  ok   I up & in: turns 180 deg on the brake in 7.7 s within 0.26 spans
+  ok   I up & in: takes off, flies HOME's circuit and lands (2.5 m/s), the roll-out 1 deg (< 20)
+  ok   I up & out: stands on its two boom tailwheels (clear [0,0] m), deck 4.58 deg tail-down
+  ok   I up & out: turns 180 deg on the brake in 6.82 s within 0.25 spans
+  ok   I up & out: takes off, flies HOME's circuit and lands (1.37 m/s), the roll-out 4.53 deg (< 20)
+  ok   I downOut 25 deg: dYaw/dr 8518, dPitch/de 16152 (the conventional's signs), x-talk 0.9 % (< 4)
+  ok   I downOut 40 deg: dYaw/dr 13915, dPitch/de 14836 (the conventional's signs), x-talk 0.4 % (< 4)
+  ok   I downOut 55 deg: dYaw/dr 28244, dPitch/de 17723 (the conventional's signs), x-talk 0.2 % (< 4)
+  ok   I upIn 25 deg: dYaw/dr 7941, dPitch/de 15726 (the conventional's signs), x-talk 1.9 % (< 4)
+  ok   I upIn 40 deg: dYaw/dr 13118, dPitch/de 14419 (the conventional's signs), x-talk 1.7 % (< 4)
+  ok   I upIn 55 deg: dYaw/dr 26548, dPitch/de 17240 (the conventional's signs), x-talk 3.0 % (< 4)
+  ok   I upOut 25 deg: dYaw/dr 7902, dPitch/de 15708 (the conventional's signs), x-talk 1.9 % (< 4)
+  ok   I upOut 40 deg: dYaw/dr 13047, dPitch/de 14450 (the conventional's signs), x-talk 1.7 % (< 4)
+  ok   I upOut 55 deg: dYaw/dr 26869, dPitch/de 17599 (the conventional's signs), x-talk 2.9 % (< 4)
+  ok   I the clamp: an unknown way drops (undefined), an inward V keeps no reach (undefined), an outward one's 5 m reads 2
+J. THE PUSHER WITH THE A (the chooser's path)
+  ok   J the A on the chooser's twin-boom pusher taildragger: the disc clears the tail by 3.35 m, Vv 0.031 Vh 0.489, the deck 6.34 deg (named, not counted: join: prop: through the wing (15 of 288 points) | stance: three-point deck 6.34 deg (7-17))
+  ok   J the inverted V on the chooser's twin-boom pusher taildragger: the disc clears the tail by 3.41 m, Vv 0.031 Vh 0.489, the deck 9.82 deg (named, not counted: join: prop: through the wing (15 of 288 points))
+H. THE INVERTED V'S HARDWARE
+  ok   H down & in build_v8_twin-boom_2026-09-11: the links 0.09 / 0.09 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 15 mm / 15 mm
+  ok   H down & in Twin_busher_floats_2: the links 0.10 / 0.10 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 33 mm / 33 mm
+  ok   H down & in build_v10_engcfg_pushpull_2026-10-22: the links 0.14 / 0.14 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 18 mm / 19 mm
+  ok   H down & out build_v8_twin-boom_2026-09-11: the links 0.09 / 0.09 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 15 mm / 15 mm
+  ok   H down & out Twin_busher_floats_2: the links 0.10 / 0.10 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 33 mm / 33 mm
+  ok   H down & out build_v10_engcfg_pushpull_2026-10-22: the links 0.14 / 0.14 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 19 mm / 18 mm
+  ok   H up & in build_v8_twin-boom_2026-09-11: the links 0.11 / 0.11 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 16 mm / 16 mm
+  ok   H up & in Twin_busher_floats_2: the links 0.12 / 0.12 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 33 mm / 34 mm
+  ok   H up & in build_v10_engcfg_pushpull_2026-10-22: the links 0.15 / 0.15 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 18 mm / 18 mm
+  ok   H up & out build_v8_twin-boom_2026-09-11: the links 0.11 / 0.11 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 16 mm / 16 mm
+  ok   H up & out Twin_busher_floats_2: the links 0.12 / 0.12 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 34 mm / 33 mm
+  ok   H up & out build_v10_engcfg_pushpull_2026-10-22: the links 0.15 / 0.15 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 18 mm / 18 mm
+K. THE V HUNG DOWN ON A SINGLE BOOM (LAZAIR)
+  ok   K1 the drawn V at -25 deg: the panels mirrored true, the tips 0.826,-0.465,-1.834 / -0.826,-0.465,-1.834 under the root (-0.047), a wheel contact under each true (-0.826,-0.595,-1.834 / 0.826,-0.595,-1.834), the fin layer stood down
+  ok   K1 the join: tail.type v, vAngle -25, Svt 1.6589 m2 = the drawn panels' 1.6589 m2 
+  ok   K1 the drawn ruddervators' trailing edges to port on dr > 0: 19 mm / 19 mm
+  ok   K2 the V at +30 deg: dPitchUp/de 22008 (> 0), dYawLeft/dr 13844 (> 0), the rudder's pitch 0.5 % (< 2), at zero input yaw 0.0e+0 roll 2.3e-13
+  ok   K2 the V at -30 deg: dPitchUp/de 21811 (> 0), dYawLeft/dr 14089 (> 0), the rudder's pitch 0.5 % (< 2), at zero input yaw -5.7e-14 roll 8.0e-13
+  ok   K2 the tail's sideslip roll couple at 30 deg: up -182.8, hung down 222.8 N m (opposite signs)
+  ok   K2 the V at +55 deg: dPitchUp/de 23841 (> 0), dYawLeft/dr 36843 (> 0), the rudder's pitch 1.3 % (< 2), at zero input yaw -5.7e-14 roll 6.3e-13
+  ok   K2 the V at -55 deg: dPitchUp/de 23036 (> 0), dYawLeft/dr 37216 (> 0), the rudder's pitch 1.6 % (< 2), at zero input yaw 0.0e+0 roll 5.7e-13
+  ok   K2 the tail's sideslip roll couple at 55 deg: up -612.8, hung down 784.3 N m (opposite signs)
+  ok   K3 off: no tip contact - the Chinook's one tailwheel on the centreline (z 0.000), no vTip, no tw2, no extra wheels
+  ok   K3 as the tail wheel: the tail contacts are the two tips (z -0.826 / 0.826, drawn x -0.826 / 0.826), 2 tail nodes, no other
+  ok   K3 as the tail wheel: it stands on its mains and both tip wheels, clear 0.000 / -0.000 / -0.000 / -0.000 m (< 0.03), nothing else down (none)
+  ok   K3 extra wheels on the Cessna's tricycle: two more contacts at the tips (5.50,0.49,-0.82 / 5.50,0.49,0.82), castoring, the nose wheel and the mains where they were
+  ok   K4 vtD 0.30 / vtFork 0.10: the drawn wheel R 0.15 / 0.15, its hub -120 mm, the flown contact R 0.15, -120 mm (-120 each)
+  ok   K5 the Chinook as a Lazair: it stands on its two tip wheels (the V at -25 deg, clear [0,0] m), deck 1.34 deg tail-down
+  ok   K5 it turns 180 deg on the brake in 7.1 s within 0.19 spans
+  ok   K5 it takes off, flies HOME's circuit and lands (0.86 m/s), the roll-out 0.55 deg (< 20)
+K9-K10. THE SWIVEL ON ITS AXIS (WS-076)
+  ok   K9 the PC-6 (its oleo tail) pivots on the brake and is released: broken out 3x (1.3 s), re-engaged 3x (4.55 s), -180 deg, 120 substeps
+  ok   K9 the wheel on its cylinder's line after every substep: 0 mm off (< 1; the hold's worst correction 0.0633 mm), the stroke 191.39 mm
+  ok   K9 the fork's angle (out.twAng) steps under 2 deg a substep: 1.7377 deg worst, 1.7377 at the breakout and the re-engage
+  ok   K9 the drawn rig coaxial: the slider, the V's bands and the cables' ears ride the travel along the axis only (3 of 3), the slider and the collar turn by the solver's fork (2 of 2)
+  ok   K10 the Cub's take-off roll never castors (no breakout): the castor's own constants (wRl, E) cannot touch it - b3727dd2133a848a = b3727dd2133a848a
+  ok   K10 the DC-3's locked roll never castors: the lock's settling rate cannot touch it - 46dbefdbfeba0bfe = 46dbefdbfeba0bfe
+(411 s)
+GATE TAILWHEEL: FAIL (1)
+(exit code 1)
+
+== red gate REALBAND: every row verbatim ==
+selftest red on a stall speed 2 % up: archaeo moved, build and core unchanged: min Vs 40.3172 -> 41.123544
+  selftest red on the empty mass 5 kg up: archaeo moved, build and core unchanged: empty 81.1432 -> 86.1432
+  selftest red on the margin a point up: archaeo moved, build and core unchanged: min sm 19.9934 -> 20.9934
+  selftest red on the span 2 % up: archaeo moved, build and core unchanged: span 13.5 -> 13.77
+  selftest red on a plane taken out of the live set: archaeo: in the baseline but no longer live (--write to drop it)
+  selftest red on a live plane with no baseline: archaeo: no baseline row (a new live plane: --write to take it in)
+  note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
+  FAIL dc3r moved, the core changed (3fce445188586285 -> c9d4fb2eceb6f126): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+  18 planes in 276 s
+GATE REALBAND: FAIL
+(exit code 1)
+
+== gate time table ==
+──────── summary ────────
+BEAMSIMD  PASS   207.9 s
+SUBSTEP   PASS    29.2 s
+FLIGHTREC PASS     1.5 s
+AUDIO     PASS   222.2 s
+STOL      FAIL   276.4 s
+TAKEOFF   FAIL   339.7 s
+TAXICLEAR FAIL   638.4 s  [4 shards]
+LINEUP    FAIL   366.3 s
+TAILWHEEL FAIL   411.0 s
+DMGDRIVE  PASS   587.4 s
+DMGPAGEW  PASS   322.4 s
+DMGWRECK  PASS   134.1 s
+REALBAND  FAIL   276.2 s
+total           3812.7 s
+wall            3456.4 s  (jobs 2)
+BATTERY: FAIL — never deliver red.

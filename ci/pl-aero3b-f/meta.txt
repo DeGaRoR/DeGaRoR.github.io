@@ -1,0 +1,9 @@
+ref: 2e118528dedc18cd56abfdf6c5c9ac6593a8a081
+sha: 2e118528dedc18cd56abfdf6c5c9ac6593a8a081
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=STOL,TAKEOFF,TAILWHEEL,TAXICLEAR,LINEUP,BEAMSIMD,AUDIO,REALBAND,DMGWRECK,DMGPAGEW,DMGDRIVE,SUBSTEP,FLIGHTREC
+start: 2026-12-22T04:58:35Z
+end: 2026-12-22T05:56:11Z
+node: v22.24.0
+nproc: 4
+exit: 1
+note: tools/run_gates_long.js is absent at this ref: ran tools/run_gates.js with the same flags (--only selects listed gates whatever their tier). PHYSFAST is not a gate id at this ref (no similar id; run_gates would exit 2 and run nothing), so it was left out and the rest run.
