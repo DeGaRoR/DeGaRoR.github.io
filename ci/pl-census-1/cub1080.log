@@ -1,0 +1,21 @@
+$ node tools/perf/fly_plateau.js --soft --side a --spawn w15 --build builds/cub_2026-09-20_corrected.json --q gfx=gamer --qa  --cap 3000 --boot 1800 --census --size 1920x1080 --secs 60 --out ci/pl-census-1/cub1080
+[12:30:55] page_rig: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[12:30:55] page_rig: SEEDED localStorage before the load: flydiy.wip, flydiy.route, flydiy.flManual (a failure must be retried without the seed)
+[12:30:55] page_rig: load http://localhost:46033/flyDiy/index.html?gfx=gamer&pace=1
+[12:32:43] page_rig: boot gone after 107 s
+[12:32:50] page_rig: PAGE_RIG ok
+[12:33:01] page_rig: Go pressed (1 of 8)
+[12:33:07] page_rig: the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+[12:33:23] page_rig: the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+[12:33:39] page_rig: the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+[12:33:56] page_rig: the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its geometry"}
+[12:34:12] page_rig: the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: paved: its geometry"}
+[12:37:08] fly_pair a: FAILED Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+    at Timeout.<anonymous> (/tmp/claude-0/s/644629377003/scratchpad/census_clone/flyDiy/tools/page_rig.js:234:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+[12:37:18] fly_pair a: {
+  whyFailed: 'page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr',
+  errors: []
+}
+(exit code 2)

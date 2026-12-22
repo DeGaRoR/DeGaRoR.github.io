@@ -1,0 +1,60 @@
+ref sha: d96ca316dc4dc7e8ed57f6d8287d6eca34d8e181 (branch claude/perf-census-1; built tree, no build ran; checked out from a fresh partial clone because this worker's main clone could not fetch it while GitHub prepared the history)
+
+run 1 (5120x1440): exit 2
+run 1 failed (exit 2) or never climbed at 5K inside the cap: retried as asked with --fromgo --secs 240 (cub5k_fromgo.log, out ci/pl-census-1/cub5k_fromgo); retry exit 2
+run 2 (1920x1080): exit 2
+
+== cub5k.log: notes, errors and the last lines ==
+$ node tools/perf/fly_plateau.js --soft --side a --spawn w15 --build builds/cub_2026-09-20_corrected.json --q gfx=gamer --qa  --cap 3000 --boot 1800 --census --size 5120x1440 --secs 60 --out ci/pl-census-1/cub5k
+[12:23:13] fly_pair a: FAILED Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+    at Timeout.<anonymous> (/tmp/claude-0/s/644629377003/scratchpad/census_clone/flyDiy/tools/page_rig.js:234:173)
+  errors: []
+--- tail ---
+    at Timeout.<anonymous> (/tmp/claude-0/s/644629377003/scratchpad/census_clone/flyDiy/tools/page_rig.js:234:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+[12:23:23] fly_pair a: {
+  whyFailed: 'page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr',
+  errors: []
+}
+(exit code 2)
+
+-- ci/pl-census-1/cub5k/fly_a.json: res.census, top owners per frame (o1: name, draws, k tris) --
+(no census in the json)
+
+== cub5k_fromgo.log: notes, errors and the last lines ==
+$ node tools/perf/fly_plateau.js --soft --side a --spawn w15 --build builds/cub_2026-09-20_corrected.json --q gfx=gamer --qa  --cap 3000 --boot 1800 --census --size 5120x1440 --fromgo --secs 240 --out ci/pl-census-1/cub5k_fromgo
+[12:30:41] fly_pair a: FAILED Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+    at Timeout.<anonymous> (/tmp/claude-0/s/644629377003/scratchpad/census_clone/flyDiy/tools/page_rig.js:234:173)
+  errors: []
+--- tail ---
+    at Timeout.<anonymous> (/tmp/claude-0/s/644629377003/scratchpad/census_clone/flyDiy/tools/page_rig.js:234:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+[12:30:51] fly_pair a: {
+  whyFailed: 'page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr',
+  errors: []
+}
+(exit code 2)
+
+-- ci/pl-census-1/cub5k_fromgo/fly_a.json: res.census, top owners per frame (o1: name, draws, k tris) --
+(no census in the json)
+
+== cub1080.log: notes, errors and the last lines ==
+$ node tools/perf/fly_plateau.js --soft --side a --spawn w15 --build builds/cub_2026-09-20_corrected.json --q gfx=gamer --qa  --cap 3000 --boot 1800 --census --size 1920x1080 --secs 60 --out ci/pl-census-1/cub1080
+[12:37:08] fly_pair a: FAILED Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+    at Timeout.<anonymous> (/tmp/claude-0/s/644629377003/scratchpad/census_clone/flyDiy/tools/page_rig.js:234:173)
+  errors: []
+--- tail ---
+    at Timeout.<anonymous> (/tmp/claude-0/s/644629377003/scratchpad/census_clone/flyDiy/tools/page_rig.js:234:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+[12:37:18] fly_pair a: {
+  whyFailed: 'page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr',
+  errors: []
+}
+(exit code 2)
+
+-- ci/pl-census-1/cub1080/fly_a.json: res.census, top owners per frame (o1: name, draws, k tris) --
+(no census in the json)
+

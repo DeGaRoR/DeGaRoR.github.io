@@ -1,0 +1,7 @@
+{
+ "side": "a",
+ "q": "gfx=gamer&pace=1",
+ "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "secs": 60,
+ "error": "Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat\n    at Timeout.<anonymous> (/tmp/claude-0/s/644629377003/scratchpad/census_clone/flyDiy/tools/page_rig.js:234:173)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)"
+}
