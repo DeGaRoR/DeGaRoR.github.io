@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T19:38:14Z
+2026-12-22T19:41:21Z
 RUNNING: pl-edit-a-dc3 since 17:17Z (build, then _instant_pick_check --builds dc3 --all, alone; several hours)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3 at 19:33Z: 
@@ -116,3 +116,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-w4-power DONE (helper 8, probe): piece #12 on 3275ea774 (stick) / 7c2b86a4d, mean W over 12-15 s: the TIE PASS feeds +3.541 / +1.380 W, and integrate + the clusters' shapeMatch/twistHold leave a net +3.832 / -0.056 W (two terms of ~+214 and ~-210 W that almost cancel), against friction -3.090, member dampers -1.803, gravity -1.810 W; the 8 tail nodes swing at 3.20-3.25 Hz (no-hold 1.50 Hz) on members only (no hinge; HTR/HTL also on 2 wires each to TPT#29/TPB#28); TPB#28 friction stuck -0.03 W, sliding -3.02 W. Helper 8 now runs stick card_B; helper 18, never started, archived
 - deform-w4-pair (* Deform ~19:25Z, A0 Assist's CUT 5 landing proof: 5bec0331f = master + settle-1 + wallfold-1 + benchtorn-1; DMGWALL, DMGSETTLE, DMGSKIN, BENCHTORN + the wall selftest) -> WORKER-4 itself, FIRST among Deform's jobs: starts as soon as fincut's two cert runs end (load 8 now); fincut's 12-gate card battery (helper 21, not started) comes after it
 - deform-w4-fincut step 2 light part DONE (WORKER-4 19:02-19:37Z, pushed): 6b09a3e9b GATE DMGCLUSTERS: FAIL - metal fin by member (0.72 s) and the JODEL's fin by member (NEW; bend on 7c2b), the floats' fin now parts by bend and passes, the twin's fin and SEVERE row pass; SELFTEST PASS (3 mutants red); the cert tables identical but for timings (DMGCERT PASS/PASS, no FIN line). The 12-gate card battery waits for helper 21
+- settle3 master_B DONE (helper 12, 8dec759d6): PASS 17 / FAIL 3 / NO VERDICT 0 of 20 (FAIL: DMGCLUSTERS, DMGSETTLE, DMGLOOK); checked in run.log. UNIFY on master (stick) running on helper 12
