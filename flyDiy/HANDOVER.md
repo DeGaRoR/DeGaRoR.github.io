@@ -29,6 +29,13 @@ validation anchors, and the roadmap.
    `SHARD i/N: k of K` line must agree — nothing dropped, nothing flown
    twice). Measured G416 under peers' load: core 2 h 15 min sequential →
    see the G416 entry for the after.
+   A GATE LONGER THAN THE 1800 s CUT IS SPLIT, NEVER GIVEN A BIGGER TIMER
+   (REDS 14 Dec, A0): `--jobs=1` shards nothing, so a sharded row run alone
+   is one process; a row whose whole run passes the cut carries
+   `shardAlone: true` and runs as its N shards one after another even at
+   `--jobs=1`, each with its own timer (TAXICLEAR, TOW, TREECRASH, DMGUPLOAD).
+   A shard near the cut is split further in the gate (`_shard.js` take),
+   not timed longer: a timeout is not a verdict.
    TIERS (2026-08-11, user call; re-cut G184): core = GEN + PILOT + FLEX +
    STRESS + LOAD + UISMOKE + the editor's gates + the cheap world/skin/codec
    gates; full = ARCHETYPES + PILOTMATRIX + SEAPLANE + HOTHIGH (the slow
@@ -322343,6 +322350,21 @@ WHY: the user wants the engines to be "a properly managed dynamic number", each 
 - Cloud, WORKER-2, on 91a01202d (all four, the same game sources as this build): UISMOKE, BOOT, GFX, MIRROWN, WATER, REFLOCK, LAKEBED, ASSETS (red since 175, green again), PROGRAMS, MATLIB, WORLDRENDER, FLIGHTREC PASS. FRAMECOST red with the same 16 rows as hotfix 187.
 - Not measured: mirover's gain at w15, and its picture at a seaplane dock.
 
+## TAXICLEAR GIVES A VERDICT INSIDE THE 1800 s CUT (16 Dec 2026, REDS, claude/reds-29, gates only)
+- Run alone it passed run_gates' 1800 s cut and gave no verdict. No timer was raised and no check is loosened.
+- run_gates `shardAlone: true` (a159a9167): a sharded row is still run as its N shards at --jobs=1, one after another, each with
+  its own timer (TAXICLEAR, TOW, TREECRASH, DMGUPLOAD). The ritual above says so.
+- The gate's heavy jobs go from 10 to 16 (a159a9167), taken one by one: sections 1-5, 6-8, each flight from the mill, 10, each job
+  of 11, 12.
+- flyOut ends when the pilot has ended the flight (7f7b0acda): STOPPED is 43_pilot.js's terminal phase (throttle 0, the brakes
+  held). Once the aeroplane is in it and still (under 2 cm in a 10 s window), the flight ends. Before, the Cessna's dare from the
+  mill (row 9) was rejected on the roll and then stepped, parked, to the 360 s limit. Box shard 2/4: 1147 -> 400 s; every row the
+  same word for word except the flight's end time.
+- Cloud, WORKER-3, --jobs=1, on b0ede3277: the four shards 328, 245, 277 and 475 s. FAIL 3, the rows master has, word for word
+  (a0-181c, a0-183b): 1 the Chinook's footprint, 11b and 11c the altiport's tram station.
+- No weaker: every row still runs, in one shard or another; a flight ends early only once the pilot has ended it and the aeroplane
+  stands still, so nothing more could be read.
+
 ## READY claude/ready/pilot-landing-way-1 (PILOT, 16 Dec 2026) - THE WAY IN THAT DOES NOT GO THROUGH THE HILL (fix 1 of 2)
 The fault (live, e723d4d08, flown in node from HOME in calm air): the autopilot's Cub flies its final into a hill at w4 Mountainside Strip (1.1 km short) and at
 mn_strip Copperhead Mine Street (1.85 km short). It also breaks at w11 Cabin Lake Meadow and w17 Barely A Strip: those two are bowls and are FIX 2.
@@ -322437,3 +322459,457 @@ src/viewer/pavement.js, constants of the program's text (CUTS_DEF), both ON on e
 - Holds foldwarm-2 (33649566d), its entry above; app.js only.
 - Cloud, WORKER-4 (a0-192a), on 4e2a8f711 (the same game sources as this build): UISMOKE, BOOT, ASSETS, PROGRAMS, MATLIB, SHADOWSKY, HWCOV, FLIGHTREC PASS. ROUNDTRIP trips:cub: the first 40 frames of the three flights link 0 / 0 / 0 programs; 2 known FAIL rows (roll-out 1 runs a restore step; roll-out 3 links 1). FRAMECOST the same 16 rows as hotfix 187, by name and number. SHEDSHADOW 2 known rows, both number 9, as on plain 186.
 - Not measured: the milliseconds it saves on a real PC; ROUNDTRIP was run on the Cub only.
+
+## READY claude/ready/pilot-bowl-land-1 (PILOT, 16 Dec 2026) - A STRIP IN A BOWL IS LANDED FROM INSIDE IT (fix 2 of 2)
+The fault (live up to hotfix 192): at w11 Cabin Lake Meadow (330-450 m of hill 1.2 km out at BOTH ends; the user's own strip) and w17 Barely A Strip the autopilot flew a straight
+final into the hill. No straight final at the aeroplane's slope clears them, either way.
+- BOWL-LAND (43_pilot.js bowlPlan + flyBowl): asked only when the planned final goes into the ground or the trees. The longest final that clears them, and beside it a circle
+  tangent to the line at its start, flown down as a spiral of 10 % whose last turn clears the ground and the trees all round, 15 % either side of it. Over the rim, down
+  inside, out on the short final, committed. The side, the length and the radius are the ones with the most room; a circle with 32 m of it is taken before any with less.
+  The circle is flown at the approach speed, at 26 deg of bank, on the radius that speed turns with the day's wind behind it.
+- THE CIRCLE IS THE TRACK'S: the nose leads into the wind by the drift it measures. Held by the nose alone the 8 kt carried the Cub 44 m wide where the plan had read 18 m.
+- THE OLD ROUTE ENDS WITH THE CIRCLE: the final lets go of the route only with the nose within 11 deg of the strip, and 8 kt across asks 14 of crab: the Cub banked back
+  after the old route, touched 3 m off the line and left the strip.
+- THE FLARE ONTO ANY SLOPE OF 10 % OR MORE AT THE AIM, marked an altiport or not (altiGrade). w17 climbs 16 % and is no altiport: the Cub flared for level ground, met the slope at
+  about 4.6 m/s across it and struck its propeller, while the report's own sink said 1.6. By the strips' profiles no other strip outside the altiports is touched by it.
+- 25_airfield.js: where the approach itself is past the aeroplane's slope the go-around is said "not weighed" (the final is the short one from inside the hills).
+FLOWN:
+- The Cub > w11 (the circle from 3 km out in the air; calm, 8 kt from 70, 160, 250, 340): lands in all five, nearest ground or tree 40-45 m in any direction, at most 0.4 m off the
+  line, 1.3-1.8 m/s across the slope, 117-177 m left, nothing bent.
+- The Cub > w17 (the same; calm, 8 kt from 70, 250): lands in all three, no propeller strike, 0.5-0.7 m/s across the slope, 67-99 m left, nothing bent. TWO WEAK POINTS: the hill BESIDE the
+  last turn is 33 m from the Cub's centre at its nearest (about 28 m from the wingtip; 63 m or more of height under it), and no gate measures the side yet; and from 70 deg it
+  touched 2.2 m off the line of a strip 5 m wide, one wheel at the edge.
+- The way in over the rim at w11: the Cub, flown from 3 km out in the air: nearest ground or tree 393 m (8 kt from 250) and 352 m (8 kt from 70) on the way to the first turn; then 45 m and 41 m on the last one.
+- The STOL Cessna > w11: **BY HAND TONIGHT.** It lands undamaged where live flies it into the hill, but outside what the gate lets the Cub do. From 250: nearest ground or tree 33 m on the circle,
+  357 m on the way in, 3.1 m/s across the slope, 1.4 m off the line, 121 m left. From 70: 37 m, 350 m, 1.6 m/s, 5.8 m OFF THE LINE of a strip 7 m wide (it came back within
+  5.5 m before it stopped), called unstable by the pilot and landed, 36 m left.
+- The Jodel > w11: **BY HAND TONIGHT.** Calm, 4 kt from 250 and 8 kt from 70: lands undamaged, at most 2.1 m off the line. 8 kt from 250: IT BREAKS. The circle is good (45 m from anything),
+  then the short final drifts off the line in the crosswind and never comes back: 43 m beside it and 37 m short of the strip at the touch, 7.4 m/s across a 31 % bank, the tail breaks.
+- PLANE BY PLANE AGAINST LIVE, from 3 km out in the air, 8 kt from 250: NO STEP BACK, for every aeroplane flown. LIVE LANDS NONE: of 14 flights 11 break the aeroplane
+  against the hills, and three at w17 had not landed after 20 minutes: the Cub and the Rufus with the propeller struck and down to 6 m/s or less, the Chinook with its frame bent.
+  With this one, w11: the Cub, the Chinook, the Rufus land undamaged at most 0.4 m off the line, the official Beaver 2.3 m off (78 m left; whether it accepts the trip on the stand is not checked),
+  the STOL Cessna as above, the Jodel breaks. w17: the Cub and the Chinook land undamaged 0.7 m off; the STOL Cessna on the line but 3.2 m/s across a 35 % slope, 30 m left; the C172 undamaged
+  5.2 m off, beside the strip, 3.9 m/s across 37 %; the Jodel undamaged 13.9 m off, beside the strip; the Rufus lands 2.2 m off and STRIKES ITS PROPELLER; the official Beaver BREAKS ITS TAIL 6 m off.
+  NOT FLOWN: other winds for the Chinook, the Rufus, the Beaver and the C172 (and at w17 for the Jodel and the STOL Cessna); any aeroplane not named here (the DC-3 among them).
+- FOR THE PLAYER TONIGHT: w11 on autopilot: Cub, Chinook, Rufus; by hand: Jodel, STOL Cessna. w17 on autopilot: Cub, Chinook; by hand: every other.
+- Whole flights of the Cub from HOME, 8 kt from 250, nothing bent in any: w11 0.4 m off the line, 172 m left (its roll: below); mn_strip 0.1 m off, 168 m left; w4 3.2 m off, on the strip, 146 m
+  left; w17 0.6 m off, on three points, no propeller strike, 103 m left.
+- THE CUB'S ROLL AT w11, measured on a second whole flight in the same wind: it leaves the 7 m strip 54 m in at about 8 m/s, its centre at most 2 m past the edge (5.5 m off the line, 63 m in, 5 m/s),
+  and is back on it 72 m in on power; it stops at the top 0.2 m off the line, nothing bent. On that side no house, fence or prop within 22 m of the edge and no forest within 40 m. The forest stands 11 m from
+  the OTHER edge, 46 m in, and its drawn trunks ARE SOLID in the game (TREE_HITS); these flights' world has the premises' trees but not that forest's trunks. The ground beside the strip is steep: 20-30 %
+  on the side it leaves, 30-60 % on the other. Live has no roll to compare: it never lands there.
+WHO GOES: each aeroplane's own refusal stands, said on the stand. The C172 declines w11 (242 m of landing run on 235 m of strip), the user's Beaver too (298 m).
+NOT INSIDE: the official Beaver card of 4 Dec (its tail can break in the turn on its own stand, an older fault; the user's own Beaver made that turn, flew HOME > w2 and landed undamaged, one flight), the Cessna's hard short landings and its crash at tw_ski, taxi4-2, the turn-around.
+GATES:
+- FINALCLEAR: fix 1's twelve rows (w11 and w17) are GONE, its WHY list is empty. It has a row D: the last turn of every circle planned clears the ground and the trees by 30 m.
+  **ONE ROW RED, NEW WITH THIS LANDING, PILOT'S, NOT LIVE'S:** "D w11 stol: the circle down inside the hills clears them by 30 m (lowest 29 m, 684 m of turn before the final; 192 m
+  round onto a 581 m final)". Live plans that aeroplane's straight final 216 m under the hill. WHY: the pilot reads its circle every 10 degrees (33 m apart on this one) and finds the 32 m
+  it wants, the gate reads every 2 m and finds 29 between two points. The bar stays at 30. NEXT (17 Dec): the pilot checks the circle it picks as finely, and the gate reads the side distance too;
+  the final in a crosswind holds the line (the Jodel, the STOL Cessna); and whether a go-around is possible on the bowl's short final, which is committed today.
+  The report's "on the strip" is judged where the aeroplane STOPS (half the width + 2 m), not where it touched.
+  The other eleven circles have 33 m or more by the gate's reading (the Cub: w11 35, w17 43).
+- ALTIPORT has a case 6: the Cub HOME > w17 and > w11 in the game's flight, damage on; a propeller strike is a fault, and the sink ACROSS THE SLOPE at the touch is at most 2.5 m/s.
+  CALIBRATION (the flare before this, the same row): w17 RED, propeller struck, 3.9 m/s across an 11 % slope; with this one PASS, 0.33 m/s across 9.6 %.
+- THE WIDE ONES, on 90e51f3b2 (these sources on hotfix 190; 191 and 192 touch no src/core): WS109, STORY PASS; TOUR 7 rows, UNIFY 5, ALTIPORT 7, DESTTO 1 (store:cub), MISSIONFEAS 2 (3d):
+  all live's, word for word. THE FINAL LIST on this very commit is in the ready's message. A 12 % turn tried for the STOL Cessna was never used: 6760 plans each side, 0 lines different; dropped.
+
+## READY claude/ready/names-runways-1 (World · piers, 16 Dec 2026): RUNWAY NAMES (the user, 16 Dec: "Ensure all runways have proper names."; World · piers). The 32 runways of the island each had a
+name already; what still printed ids were the texts round them. About 30 builders read through fieldName / placeWord /
+playerHangarWord now: the autopilot's circuit and taxi-in lines (43), the car's lines (vehicle_drive), the loading screen
+("laying out the world: Cabin Lake Meadow"; the yield's label stays 'strip w11', the logs and gates key on it), the hangar
+refusals (71), the acceptance rows (72_accept), the empty stand's panel and card, the story's "at HOME" (79), and every
+"CONTRACT_FIELDS' name, else the id". No id, save, log or route changes. Ridgeback is the hill, Fishing Village Strip its strip:
+eight briefs that land you there say the strip's name; the night medevac names both. Radio Jolene: wx.softStrip.1 says the old
+"Tamgas Hill strip", so radio_talk.js HELD keeps it off the air until it is recorded again (the new line: radio_bible.md);
+its two neighbours take turns. GATE NAMES: row 6 (every runway of the record is in the table, the contract fields and the
+map under one name; no id, "strip N" or duplicate: a strip new in a save goes red until it is named), row 7 (the texts above,
+any id written into a line, a landing at "Ridgeback"), row 8 (no take the radio can play carries an old name).
+
+## HULL-OVER: THE AEROPLANE'S OWN REFLECTION ONLY WHERE WATER CAN SHOW IT (16 Dec 2026, Perf Lead, claude/ready/hullover-1)
+
+- perf-lead-hullover-1 (Perf Lead): the aeroplane's own reflection was drawn again every frame on dry land, when the land lies inside a lake's bounding box and the aeroplane is less than 200 m above the lake's level. At The Pass (177 m over a lake) that was 7.3 to 7.6 ms of the page in every frame from the pilot's seat (RTX 3080, Gamer, 5120x1440, 8 windows; 0.02 ms from outside there). Now the drawn water is asked along the line from the eye to the aeroplane, where its reflection has to lie; and an aeroplane whose mirror image is wholly behind the eye is skipped (it took the whole frame). Over water the picture is the same: the same camera, rectangle and weight. ?hullover=0 brings the old rule back. GATE HULLOVER (new).
+- On by default, like MIR-OVER (A0, 16 Dec), because no pixel changes. NOT MEASURED: the gain with this very build; the graphics card showed none when the reflection was switched off altogether.
+
+## HOTFIX 194 (16 Dec 2026, A0 · Assist): THE RUNWAY NAMES + HULL-OVER (on hotfix 193, Pilot's BOWL-LAND; build 572bc173cfa8)
+
+- Holds names-runways-1 (6200f9a86), its entry above; merged on 065eb4a71 without a conflict (both touch 43_pilot.js, the names only its spoken lines), and hullover-1 (51cabb804), its entry above too.
+- On the joint build, box: NAMES, APHONEST, PILOT (the names on BOWL-LAND, before hullover); BOOT, UISMOKE, SIMWORKER, HULLOVER, WATER, MIRROWN on the whole of it: PASS; NAMES --selftest 27 of 27. The lane's own 25 of 25 on hotfix 192.
+- Looked at in the game (RTX 3080, a visible window): the loading screen said "laying out the world: Cove Land (coarse)" and seven more strips by name; the empty stand's panel and its card said "the medium hangar at Cabin Lake Meadow"; 95 loading lines, none with a raw id. Not looked at: the hangar refusals, the car's lines and the radio.
+
+## DEFAULTS-2 (World, 16 Dec 2026): THE PRESETS' GROUND, AND ONE TABLE THAT HOLDS EVERY DEFAULT (on hotfix 192)
+The user via A0: "Ensure that Dylan ships with updated defaults for our preset configs (current, gamer, etc.)". Proposal E2: gamer's ground goes from lean far (far1) and
+current's from lean to TEXTURED WITH THE BOG'S PONDS; their shadows stay (gamer full, current near); retro keeps quick+ and gets the smaller far-rock map and the simpler mud.
+- Why textured: 3080, 5120 x 1440, gamer, no limiter, Plateau Wild Strip's approach at 60 m, the card's median of 5 s a turn, lean and textured by turns: lean 31.4 ms (30.7-32.0),
+  textured 25.6 (five turns 25.5-25.7, the first 30.8), far1 36.3 and 37.6. The rule set before the run: 3 ms or more, 5 of 6 pairs. On a busy box textured was level with lean, and
+  its first turns after a change of ground were too: not explained. Current: Perf Lead's figures, 1440p 22.0 -> 19.6, 1080p 18.1 -> 16.6, standing at that strip.
+- What textured leaves out against lean: the relief and the gloss of the ground's textures, the second and third texture of a terrain type; far meadows are smoother, the bog greener,
+  a pond's shore is a smooth rim and its water shows no bed.
+- THE BOG'S PONDS ON TEXTURED (WS-364): ground_v2.js stage 2 draws them by the splat's own law (mask, edge, level place, margin, water, gloss and its dulling with distance; no texture
+  read); GATE SPLAT 3b holds the two texts together. The first version left the dulling out, and far ponds shone sky-blue: compared from the same eye at 265 m, 490 m and into a low sun.
+- The presets' descriptions are made of their own rows (GROUND_WORDS, SHADOW_WORDS), so they can't say what a preset no longer does.
+- pv 17: a player ON current or gamer takes that preset's rows as they are now, once. A custom mix keeps its own: whether its ground was picked or came with the preset
+  can't be told from what is saved. Somebody on the preset who clicked the same ground by hand moves too.
+- GFX.groundTier(): the far rocks' map (render_world) and how deep the mud is drawn (pavement mudTier) read the ground row as well, so a new ground on a preset moved them
+  unseen. GAMER AND ULTRA KEEP THE FULL ROCK MAP (2048) AND THE FULL MUD on any ground but plain; current keeps the smaller ones it had; retro takes current's (A0, 16 Dec):
+  quick+ (hotfix 186) had brought it the full ones without a decision. Three pairs of retro: 0.01 to 0.08 % of the pixels moved. The mud on a wet strip was not looked at.
+- QUICK, QUICK+ AND PLAIN DRAW NO BOG POND: whole ponds beside HOME are dry meadow there, on live as well; the menu's words say so now. The plants had
+  followed the ponds all the same: they ask the ground now (splat api.pools), and render_world poolAt answers 0 where it paints none, so no log floats on dry land and the grass covers the place; a live change of ground
+  plants the grass again (the trees, put down at the load, stay).
+- GATE GFX: ONE TABLE, six presets by 34 rows, plus the rows no preset sets, with who decided each; a default that moves without it fails by name. Its check of gamer's
+  shadows at boot follows the table and looks at the world's own shadows too: stricter than the hand-written value it replaces.
+- NOT IN THIS LANDING: proposal D (lean on both, claude/preset-defaults-d192-w), the ponds on quick+ and plain (WS-364), the 7 to 15 s
+  freeze when another ground is picked for the first time in a session (WS-365).
+- GATES (2fb2afb33, cloud): GFX SPLAT WATER GFXLOOK PROGRAMS WORLDRENDER LOOKS COVER LAWN MUDLADDER PAVEMENT HULLWARM BOOT UISMOKE PASS; ROCKMAP PASS alone (its cost row failed beside another
+  job). FRAMECOST FAIL (16), the rows of PAVE-EXIT's own run before 191, two of them 4 calls lower; ROUNDTRIP FAIL (5), all among the 7 rows on 188, the two link rows of the first 40 frames pass.
+
+## HOTFIX 195 (16 Dec 2026, A0 · Assist): THE PRESET DEFAULTS (on hotfix 194; build 3224a5f57cc8)
+
+- Holds DEFAULTS-2, its entry above: proposal E2 (1b6a883c2): gamer and current TEXTURED WITH THE BOG'S PONDS; retro keeps quick+ with the smaller far-rock map and the simpler mud. The choice: A0, 16 Dec 16:00, under the user's "updated defaults for our preset configs".
+- On hotfix 194, cloud (WORKER-1): GFX, SPLAT, UISMOKE, BOOT, COMMITHYGIENE, BUILT PASS (e2m-1).
+- over the bog near 13/31 (3080, World, 16 Dec 15:10+): lean 30.2 ms, textured with ponds 22.2.
+
+## EVEN-WAIT: THE 30 FPS LIMITER'S OWN LATE FRAMES (16 Dec 2026, Perf Lead, claude/ready/evenwait-1) - OFF BY DEFAULT
+
+- perf-lead-evenwait-1 (Perf Lead): under the 30 fps limit, a frame whose work takes 17 to 31 ms gets the browser's next tick the moment it ends, before 33 ms have passed; the limiter refuses it, and the next one comes about 17 ms later: late, with the page idle in between. 9 late gaps in 10 of the 16 Dec logs were this (Gamer low over the forest, and from the pilot's seat; RTX 3080); the average still read 30. With ?evenwait=1 the page waits the missing milliseconds with a timer and draws then. A screen whose ticks fit the limit is never touched, nor are 60, auto's 60, off and scripted browsers. GATE EVENWAIT (new).
+- Off by default: the log times when a frame STARTS, not when it reaches the screen. The user judges it on their own screen with ?evenwait=1; it becomes the default only on their word.
+- Not the cause of steady 20 on the 1660 Ti: in its long logs only 3 to 7 % of the late frames are of this kind.
+
+## THREE GATES PUT RIGHT: SHEDSHADOW, HOUSEWORKER, WORLDRENDER (16 Dec 2026, REDS, claude/reds-35, gates only)
+- SHEDSHADOW, 2 rows red since SHED-GLASS (2ab16e5e8, the user 14 Dec: plain shed panes on retro and current). The gate runs on retro
+  and looked for the transmission glass. Now a row holds retro's plain glass (nothing drawn into the transmission target), and the
+  old rows are read on the panes gamer and ultra build (0.90), same limits. Cloud and box: PASS.
+  No weaker: every old row and limit stands, retro's plain glass is a new row, and "no pane found", once a silent skip, is a FAIL.
+- HOUSEWORKER, red on a race: the parked aeroplanes register their obstacles on the premises' tick, and nothing ticks the world in the
+  shed. The gate now gives those ticks. Its own tag on the finishes' materials made userData a circle, which the tick's material
+  signature walked for ever: the tag is a Symbol now. Cloud: PASS, every row, no aeroplane pending.
+  No weaker: no row is gone and none has a tolerance; an aeroplane that never registers its obstacle still fails by name.
+- WORLDRENDER, red in about 2 runs of 5 ("impostor instances 49697 != canopy instances 48690"): it counted the meshes as they are
+  made and stopped after 60 frames, at times inside a chunk, whose impostor mesh is made first (render_world.js buildGen). Nothing
+  of a chunk joins the scene before its last slice, so the player misses no tree. The gate now streams to the planting's end, no
+  tolerance, and holds on every frame that a chunk's impostor mesh enters the scene with all its trees. Cloud: the old gate FAIL 1
+  of 10 (always with a chunk under way), the new PASS 8 of 8; two planted faults (a species without room in the impostor mesh, one
+  tree in 50 never written) FAIL.
+- DERIVED (hotfix 191, an aeroplane a process) takes `shardAlone: true` too: 18 shards at --jobs=1, each with its own timer.
+
+## THE LOADING LINE SHOWS THE NAME ALONE (16 Dec 2026, World · piers, claude/ready/names-loading-1)
+
+LOADING LINE (World · piers; Assist saw it on 194). "laying out the world: Cove Land (coarse)": the builder's word behind a strip's
+name ("(coarse)", ": its geometry") is no longer shown, only the name. app.js, shown text alone: the step's own label, which the
+logs and gates key on, is the same. GATE NAMES row 7 runs the page's own rule on the three labels a strip's step can give.
+
+## HOTFIX 196 (16 Dec 2026, A0 · Assist): EVEN-WAIT (OFF BY DEFAULT), THE LOADING LINE, REDS-35 (on hotfix 195; build 365c29e08fa5)
+
+- Holds evenwait-1 (d089fa630), names-loading-1 (6cbbbd51f) and reds-35-1 (4832cffaf), their entries above. Without ?evenwait=1 the loop runs as before: waitMs answers -1 and no timer is set (read in the diff).
+- The joint gates on this build and their verdicts are in the landing report (lanes/A0-ASSIST.md, 16 Dec), run before the push.
+- Cloud, evenwait on hotfix 192 with the same code (pl-evenwait-2): SIMWORKER-EDGES FAIL (2), the two rows Perf Lead read word for word on plain 191. TAXICLEAR stays red on three rows of master (1, 11b, 11c).
+- Not measured: what evenwait does in the running game.
+
+## GARAGE FLOOR (16 Dec 2026, Garage): THE FLOOR STAYS LIT, WITH ITS SHADOWS (the user: "the ground looks really dark here, more than on the 3080. Lights from the roof go on and off, it's odd")
+
+- Three faults on live, each hiding the next, so they land together:
+  1. THE HANGAR'S OUTDOOR SHADOW WAS DRAWN OVER THE FLOOR INDOORS. `gview:shadow` (garage_view.js, since the door view of 22 Nov) is one sheet that multiplies what lies under it by what is left of the light without the sun. It covered the hangar's footprint too, 4 mm under the floor, and trusted the floor to hide it; its polygonOffset (-3, needed over the apron) beats 4 mm at a floor's angle. Lamps, sun and reflection went dark together once the door's scene landed, then bluish with the world's colours, and came back when a cloud covered the sun. Now the room's floor (roomFloor, the side gallery included) is cut out of the sheet's shape (GARAGE_VIEW.shadowShape). No new program, nothing per frame: the shape is rebuilt when the sun has moved, as before.
+  2. THE ROOM LOST ITS SHADOWS once the world had loaded: the clouds through the door are marched first in the frame and used up the shadow store's one bake (shed_shadow.js), so every static depth was stored empty. Only the shed's own render takes the bake now.
+  3. THE APRON'S NEAR PICTURE WAS PAINTED OVER THE FLOOR INSIDE THE DOOR (its own commit, 459361c23): `gview:ground:near`, 1 cm under the floor, the same kind of polygonOffset (-2). A pale strip about 5 m deep, hidden under the dark sheet on live while the sun shines. Every decal of the scene is cut along the room's floor once, at the build (GARAGE_VIEW.cutFloor); nothing per frame. Over the floor before, now 0.000 m2: 180 m2 (main hangar), 292 (large), 108 (small).
+- Mean brightness of the floor on the card (RTX 3080, 1600 x 900, the C172R, afternoon; after opening / 25 s / 60 s / after a clock change):
+  - live 192, Gamer: 61 / 23 / 76 (bluish) / 81
+  - the sheet's cut alone, Gamer: 62 / 62 / 130 / 92 (no shadows left: the sun on the whole floor)
+  - both, Gamer: 62 / 62 / 73 / 65 (75 at 85 s)
+  - both, Retro: 62 / 62 / 73 / 65
+  - all three on hotfix 195, Gamer: 62 / 62 / 73 / 66; Retro: 62 / 62 / 75 / 66
+  A cloud passing over the sun moves these numbers by itself.
+- Also looked at: into the world and back (2, 14 and 40 s after the return, Gamer and Retro, with the first two fixes: lit, shadows there), and the view out of the door in full sun, Gamer and Retro, with all three: the hangar's shadow on the apron is as live's and runs up to the sill, and the strip is gone.
+- The large and the small hangar, Gamer, in the sun, 60 s after going in: both with the door in view, floor lit, shadows there, the shadow outside running up to the sill.
+- Not claimed: the user's 1660 was not tested.
+- GATE GARAGEVIEW 4d (the shape over the floor for 144 suns: 0.000 m2; its outdoor part unchanged; control: at least 396 m2 at the cabin strip and 750 m2 at home when uncut) and 5o; 4e (the decals: nothing over the floor, all of it kept outdoors, each new corner's attributes its triangle's own mix; control: at least 108 m2 uncut) and 5p. Red on live's page: live has no such shape, so 4d and 5o fail there for its absence (4e and 5p were not run on live's page). GATE SHEDSHADOW 10: another scene drawn first in the frame, the bake still holds the shed's casters; its two glass rows 9 follow REDS' e73005e9d.
+- FRAMECOST: red on the same 16 boot/garage rows as hotfix 194 itself (landing: Cub 12,933 and Cessna 14,913 draws, as on 194; GL calls 4 lower on both). No row is new and none is higher.
+- The floor lift (the x4 reflection tried the same day) is dropped: that darkness was faults 1 and 2.
+
+## HOTFIX 197 (16 Dec 2026, A0 · Assist): THE HANGAR FLOOR (on hotfix 196; build cf4c8ad97c1b)
+
+- Holds garage-floor-1 (0da4cf5d6), its entry above. Merged on 196 without a conflict; GATE SHEDSHADOW holds both the glass rows of reds-35-1 and the new row 10.
+- The joint gates on this build and their verdicts are in the landing report (lanes/A0-ASSIST.md, 16 Dec), run before the push.
+
+## TREE SHEETS: ONLY THE FAR PICTURES A TREE CAN BE DEALT (16 Dec 2026, World · piers, claude/ready/world-tree-sheets-1)
+
+TREE SHEETS (World · piers, A0's ask of 15 Dec; on top of IMP-SHARE). A far tree's flat picture is made only if a tree can be dealt
+it: imp_hold.js made / deal are the one rule, and with TREE_MIX.furnished at 1 (the user's ruling: only full trees) no 'stand'
+picture is ever dealt, so the 15 living models' stand sheets are not baked, not reserved (IMPA.room skips a series with
+made === false) and not uploaded by the warm step. On the island 32 sheets, were 49 after IMP-SHARE. The developer slider below 1
+makes them again (TREE_MIX.apply). A tree dealt a series without a sheet is counted and said (TREE_FILL.sheetStat().missing, an
+event in the flight log). Left without sheets by name: maple (only Metlakatla's streets name it, which the game cuts). New GATE
+TREESHEETS: the rules in node, the page by name, the slider down and back.
+
+## HOTFIX 198 (16 Dec 2026, A0 · Assist): THE TREE SHEETS (on hotfix 197; build 9be5f4586834)
+
+- Holds world-tree-sheets-1 (14defd541), its entry above. Its memory saving is calculated, not measured on a card.
+- On hotfix 195 (450540ad2): WORLDRENDER, the gate of reds-35-1, PASS 8 of 8 (box; the old gate was red once there, WORKER-5, the fault reds-35-1 describes); FRAMECOST the same 16 rows as on 194, none higher.
+- The joint gates on this build and their verdicts are in the landing report (lanes/A0-ASSIST.md, 16 Dec), run before the push.
+- GATE TREESHEETS takes about 38 minutes on a cloud worker and run_gates cuts it at 1800 s: in a battery it gives no verdict until it is split (the ritual: split, never a bigger timer; asked of World · piers). Run directly it does: node tools/_treesheets_check.js.
+
+## BUILDERS-HANDBOOK-1 (16 Dec 2026, Builder's handbook): THE HANDBOOK ON THE LOADING SCREEN
+
+- 30 looping chapters (01A-12A) that teach design and piloting with the fiche's drawings of official planes: src/viewer/handbook/ (README.md there: the files, approved and open, start/stop/step, size, timers). The boot panel keeps one line (the global bar) while a chapter shows; a picker pages through them; ?handbook=0 turns it off.
+- boot.js gains two hooks (BOOT.onShow / onHide); body.html the #bootHb host; build.js inlines the handbook after boot.js (+43 KB gzipped); GATE MEDIA reads media/handbook/ through BARE_DIRS.
+- New GATE HANDBOOK (core, 0.1 s); --fit runs tools/handbook/hb_fit.js (the real boot screen, 13 sizes, PASS 30 x 13). The claims against the code and the handbooks: tools/handbook/CLAIMS.md (09-12 open with the user; only 12A measured).
+
+## HOTFIX 199: THE HANDBOOK ON THE LOADING SCREEN, 'SMOOTHER TIMING' IN THE GRAPHICS MENU (16 Dec 2026, A0)
+
+- builders-handbook-1 (d9249785f), its entry above; the user, 16 Dec: "check that out and integrate if possible". Its chapters 09-12 had no verdict from the user yet.
+- The row 'smoother timing' (gfx_settings.js evenwait: free, off by default; Display, under steady 20) drives FLYDIY_PACE.evenWait: the limiter's even wait without the flag (the user: "make it an option in the graphics"). ?evenwait=1 still works: an untouched 'off' never tells the clock. GATE EVENWAIT holds the row and its apply line; GATE GFX's table has it.
+
+## HOTFIX 200: JOLENE MAP REV 40, THE USER'S AFB (41) SAVE (16 Dec 2026, A0; WS-336)
+
+The user, 16 Dec: "I'd rather that you publish the changes, and we might have a few things to iron out later, but at least the latest version is in place. We'll also call it Dylan."
+
+- What it gives: the strip Deer's Bar (w24, 247.5 x 5 m, grass, unlit) with eight roads r63-r70 (29 km); Cabin Lake Meadow (w11) an altiport with its stand, hut, field shed, lookout cab and boats; the Cabin Lake sea lane about 500 m over; Hiking Strip (w8) 390 x 15 m; The Ridge (w12) a wider band.
+- How: World - map reds' claude/afb41-rev40-wip3 (51f457b37, on c1d0e0def) merged on 199 (sources clean, only the built files conflicted), the island cooked again on the joint tree. Merged item by item on rev 39: tools/fixtures/scenery_ship_afb41.json names every difference from the save (GATE SCENERYED 15). The user's calls (13-15 Dec): w11 stays 7 m wide, AFB (41)'s Cabin Lake Meadow set replaces rev 39's, w24's name, the field shed s82 stays.
+- 25_airfield.js fleetSpots: a parking spot's flatness is tested at every footprint's corners, as GATE TAXICLEAR 10 measures it (w11 10 -> 9 spots).
+- Gate pins that follow the user's content, by name: 33 runways (MAPBAKE, TAXICLEAR 10, CONTRACTS), spots (STORAGE), map sizes (MAPBAKE), RWYLIGHTS r67 / r64, RWYKIT w24 unlit, PAVEMENT 14 w11's own rutBand / bareSide, RWYTREES' areas.
+- KNOWN, SHIPPED BY NAME, NOT RE-PINNED: (1) TAXICLEAR 11a, the C172 at w11: the shed covers the strip's last 5.9 m and the pilot's turn-around does not yet stop before it (Pilot; the user: not a priority). (2) CONTACT road side: the ground over the new roads' faded border (13345 points, 424 with claude/road-side-wip, which lands on its own once its page wait is gone). (3) w24: the Cub flew the circuit in one wind; with wind (3, 1.4) it turned off and ended on its back. (4) PREMRASTER, PREMCOOK, SCENERYED 20b: the same rows as before rev 40.
+- NOT run on this tree: the full battery, TAXICLEAR / DESTTO / RWYTREES (30 min each), FRAMECOST, flights. After Sat 19 Dec: plans/WEEK-2026-12-19-PLAN.md section 3 in flydiy-notes.
+- Gates on this tree (box, 16 Dec 22:22): PASS BUILT COMMITHYGIENE MEDIA PREMISES CITYCOOK TOWNKIT AFB0220 MAPBAKE NAMES CONTRACTS STORAGE RWYKIT RWYLIGHTS PAVEMENT GARAGEVIEW STRIPSURF STAND FLEET SITE GAMEPREM WORLD SPAWNSEAT HANDBOOK BOOT SIMWORKER SIMWORKER-START WORLDRENDER; UISMOKE after its map pins followed the save (31 places: + Deer's Bar, Cabin Lake Meadow an altiport; 138 roads: + r63..r70).
+- RED, by name: PREMCOOK (the known row, worst 47.0 mm); SCENERYED 20b (a stopwatch: 2535 ms of 2500); PLANELISTS (since 199: the handbook's two plane files in tools/handbook have no list row, A0's to fix); STRIPWORKER 'load' (8 rows: the early ground links key another program than the final 'v2s2' ground; it passed on 184b, the textured default came in 195: believed from 195, not proven on 199; an early link that builds the wrong program is loading time lost, World).
+
+## HOTFIX 201: THE HANDBOOK TAKEN OFF THE LOADING SCREEN (18 Dec 2026, A0, EMERGENCY)
+
+The user, 18 Dec: "The loading screens aren't OK yet, and the phone interface is stuck on it. Revert that please, Emergency and hot fix. Can't share the beta as it is." And: "the picture of the plane is not yet loaded when the animation begins, with an empty plane. Will need further testing."
+
+- git revert of 72ca00452 (BUILDERS-HANDBOOK-1) on 200: src/viewer/handbook/, media/handbook/, tools/handbook/, GATE HANDBOOK, the build's handbook block and css, boot.js onShow/onHide, body.html #bootHb, MEDIA's BARE_DIRS line. The loading screen is 198's again. The sections above (BUILDERS-HANDBOOK-1, HOTFIX 199) are history.
+- The work is kept whole on claude/ready/builders-handbook-1 (and in 72ca00452). Before it comes back: the phone (stuck on the loading screen), each chapter's pictures loaded before its animation starts (no empty plane), the user's tests.
+- PLANELISTS: its red since 199 (tools/handbook/cub_*.json) leaves with the files.
+
+## HOTFIX 202: FIREFOX HIDES THE GRAPHICS CARD'S NAME (19 Dec 2026, A0; WS-382)
+
+The user, 18 Dec, at a tester's (RTX 5060 Ti): Firefox "only detected a gtx600-something"; Edge was right. "yes please" to the fix.
+
+- Firefox gives one old model for a whole family, ending in ", or similar" (GTX 980 = any GeForce from the 900 series to an RTX 50). welcome.js read it as a GTX 600-900: the laptop preset.
+- welcome.js gpuHidden: such a name is 'current' (the middle), the card says the name is hidden, the choices stand open with which card takes which preset. cleanGpu gives it its own key, so who was given the old answer is asked once more. Firefox's old or integrated families (GTX 480, Intel HD) keep the light presets; a real GTX 980 is read as before.
+- GATE GFX: 5 names and the decision (FIREFOX-NAME rows). Seen in the page with the tester's own string.
+- Not touched: Firefox's slow loading and its garage stall (WS-380), Jolene at 20 fps (WS-383).
+## CABINFAR: THE CABIN DRAWN SIMPLE FROM OUTSIDE (16 Dec 2026, * Planes · fleet fixes, WS-299; on hotfix 195)
+
+- For the player: from any view but the cockpit the aeroplane's cabin is one simple mesh in one draw. The full cabin stays built and posed, only hidden, and is back on the cockpit's first frame, in the hangar, and as soon as the cabin is hurt. The option is in the graphics settings; ?cabinfar=0 turns it off. New file src/viewer/cabin_far.js; its header says what the mesh holds and when it gives way.
+- Draws from the chase, today (the gauge cull included) to simple, counted in node at 1600 x 900 by tools/cabin_draws.js on 442f28fc5 (the same one mesh): Cub 1168 to 1084 (-84), C172 1179 to 1087 (-92), Jodel 1172 to 1079 (-93), PC-6 1146 to 1067 (-79), Beaver 1157 to 1071 (-86); 39 to 49 material changes fewer. GATE CABINFAR reads 63 to 70: its canvas is node's 300 x 150, where the gauge cull has already hidden 41 to 59 gauges. Shadow draws and programs unchanged. NOT MEASURED: milliseconds on a real PC.
+- THE DAMAGE RULE. The simple cabin goes, once, and stays gone until the repair, when any of these is true: a triangle is torn out of one of the cabin's own meshes, whatever broke (skin_break.js's own count, read as it moves); a member is broken in the fuselage round the cabin, or anywhere else the cabin's parts are tied to, the gear apart; one of those fuselage nodes is on a loose piece; a lasting bend there of 3 cm or more. A firm landing that breaks nothing never switches it.
+- Why the tear count: the first rule counted fuselage members only. In the stills of 16 Dec a C172 in a tree had its sill torn and its panel split, and the simple cabin stood there whole. A 7 m/s drop then showed a list of members is not enough: 6 gear members broken and nothing else, 99 cabin triangles gone.
+- GATE CABINFAR, new: C17 (each dial is seen on the simple dash), C18 (a tree 2.5 m to the side at 7 m/s), C19 (a drop, harder until something breaks). C18 and C19 read the tears off the meshes, not through the rule. With the old rule planted the C172 fails C10, C18 and C19 and nothing else. PASS on the C172, Cub, Jodel, Beaver and PC-6 (C19 breaks the first four at 7 m/s, the PC-6 at 10: at 7 nothing breaks on it and the simple cabin stays).
+- Seen in the game, RTX 3080, 1600 x 900, pairs on one held frame: by day the same from 1 m to the chase; at night, close, the panel is a little lighter than the full one. After a tree strike the two pictures match.
+- What is different on purpose: needles stay where they were, lit lamps do not glow, parts under 4 cm are gone (the C172's white tape on the dash among them), the seats are the low level (the user, 15 Dec: "the seats get a low LOD"; on the C172 its top has a corner at 1 m).
+- Found, not fixed here: the Cub's throttle plate and its nine stops stand 2 to 3 mm out through the left door, on live too; with the simple cabin the stops are gone and the plate stays. A PC-6 standing still takes permanent sets within seconds of the roll-out (* Deform has it); C5 reads its mark as it goes on for that reason.
+- Gates: on hotfix 195 (37bd50b09): GFX, GAUGECULL, HULLOVER, BOOT, UISMOKE, BUILT, COMMITHYGIENE PASS (cabinfar-18, build df35b2168619); CABINFAR on the C172 PASS (cabinfar-19). On hotfix 192 (7d3b6f16d, cabinfar-14 and -15): CABINFAR on the five planes, GAUGECULL, JOIN, PROGRAMS, DASH, PANEL, GFX, UISMOKE, BOOT, COOL, DMGINST, BUILT, COMMITHYGIENE PASS; FRAMECOST (16 rows) and JOINPARITY (3 rows) FAIL, the same rows and numbers as plain 192.
+- ON THE PHONE'S TEST FLIGHT (WS-391) THE SIMPLE CABIN STAYS OFF (A0 · Assist, at the merge of 19 Dec): its cabin has no dials to picture since PHONE-LIGHT 2, and the simple one wears the dials' own program, which that flight drops. The phone draws what the user saw on 19 Dec.
+- The default: the user's yes of 16 Dec 20:39 ("totally OK, can't see the difference").
+- AT THE ROLL-OUT (A0 · Assist, 19 Dec; app.js cabinWarm): the simple mesh wears a new copy of the dials' material, so the link guard left its first draw out while the whole cabin was already hidden: one frame with no cabin (GATE LINKFRAME 12 on the light-slots branch). It is compiled behind the roll-out's screen now, and one triangle of it drawn off screen: its 0.6 MB of buffers no longer go up in the first flight frames (GATE ROUNDTRIP, first plane: 15.3 to 15.9 MB without this).
+- The option sits on the Display page of the graphics menu (MENU-SPLIT, 19 Dec).
+## HOTFIX 203: THE LOOKS OF 19 DECEMBER (19 Dec 2026, A0; WS-392, WS-393, WS-397; on d8e237922, build 27a4a3128462; entry written by A0 · Assist from the commits)
+
+- Vegetation, final (VEG-FINAL, WS-393): no plant on a strip, ferns in the ground, one round light on flowers, bushes and trees (half on the 3D trees, a quarter on the far ones), far trees matched with a dark foot. The windsock stands on its own ground.
+- The Chinook STOL's tail wheel (TAIL-STRUT, WS-397): the garage writes some gear rows only when chosen and the merge kept the old ones for ever, so a tail wheel put back from the oleo strut to the leaf spring flew on the rigid strut. genSpecMerge drops the rows the new gear doesn't state; clampSpec repairs a saved plane whose cage doesn't draw the strut. GATE SPECFIX: two round trips more; LEAVES row 4.
+- The textured ground looking ahead (FAR-DETAIL, WS-392): past the distance where a tile gets small the same texture goes on at 4 x its size, then 16 x. Live dial: WORLD.ground.splat().farDetail({ on, px, k, max }).
+- Five grounds: lowest, low, medium, high, highest (plain, quick+, textured, lean far, full); lean and quick left the menu, a saved one moves once (pv 18).
+- Shadows by preset: off on retro, near on current, full on gamer and ultra.
+- The trees' far shade thins out over its outer part: no square line that moves with the aeroplane (FAR-EDGE). Fallen logs and sticks at one lightness (DEBRIS-LUM), a trunk against the sun keeps its sky light (BARK-FILL), more contrast in the hand-drawn bushes (BUSH-CONTRAST), the flowers' and bushes' pictures at one lightness and saturation (PICTURE-LEVEL).
+- The graphics screen (MENU-SPLIT): 'Ground & forest' (24 rows) is Ground & runways, Trees, Grass, Plants & rocks. GATE GFX: no page over nine rows; far trees moved from Display to Trees.
+- ?recmem=1: the whole graphics memory account with who asked for each piece (window.GPU_MEM).
+- Measured by A0, RTX 3080, 1440p, Gamer: the card's frame 16.9 ms before, 16.8 after.
+- After it, the same evening (87f68efbb, the user: "gamer goes to high"): the Gamer preset's ground is 'high', from 'medium'.
+## HOTFIX 204: THE SIMPLE CABIN FROM OUTSIDE (19 Dec 2026, A0 · Assist; WS-299; on 87f68efbb, build e37796dc8f70)
+
+- For the player: seen from outside, the cabin is one simple mesh, 79 to 93 draws fewer a frame from the chase. 'Cabin from outside' on the Display page puts the full one back. The entry CABINFAR above has the rules (damage, cockpit, shed, phone).
+- Gates on this build: BOOT, UISMOKE, UISMOKE-PHONE, UISMOKE-PHONEFLY, SIMWORKER, GFX, GAUGECULL, HULLOVER, TREES, TREE, SWAY, COVER, LEAVES, SPECFIX, BUILT, COMMITHYGIENE PASS. In the cloud, on the same cabin sources over d8e237922: CABINFAR PASS; LINKFRAME's lift part PASS with light slots on top.
+- Red as on the live version: JOINPARITY 3, ROUNDTRIP 5, FRAMECOST 16.
+- GATE FRAMECOST has four new ALLOW rows, boot/rollout:landing: the cabin's 0.63 MB (Cub) and 0.77 MB (Cessna) go up behind the roll-out's screen and no longer in the first flight frames, to the byte, and that one off-screen draw walks the scene once.
+## HOTFIX 205: THE WATER, THE USER'S PICK ON A LIVE PAGE (19 Dec 2026, A0 and A0 · Assist; on hotfix 204)
+
+- water.js, the user: "slower + sharper is the best". The reflection is captured at 0.8 of the screen with 4 samples (was 0.4 and none), capped at 2 million pixels (maxPx); the ripples go at 0.41 of their old speed (driftK, a new dial). With the old numbers the trees' reflection changed abruptly at every few centimetres of the eye's move.
+- The price: about 90 MB more graphics memory where reflections are on (A0's estimate). Uncapped, 0.8 cost about 12 ms more than 0.4 by the shore at 5120 x 1440 on the 3080, hence the cap.
+- The fog fixes judged on the same page are not in it: they are being reworked and come as their own hotfix.
+## ROCK-TONE-1: LIGHTER NEW STONES (19 Dec 2026, World · rocks & ground; WS-341)
+
+The user, 19 Dec: "the rocks themselves are too dark now, and that's my fault for asking for darker rocks. Get them a little lighter please." Then, judging 0.9 live: "lighter still is the best setting for the new stones."
+
+- cover_ring.js, the new look: the stones at 0.9 of their undarkened brightness (rockTone), was 0.5. The far map's pictures of them lighten with it. The far marks' own change (rock-dark-1) is not in this commit and was on the page the user judged.
+- GATE COVER 18c: was at most 0.6 a channel, now exactly 0.9 of the same stone undarkened, stone by stone.
+- Not in it: the dark patches under far and strip stones (claude/ready/rock-dark-1, held until the user has seen them).
+## HOTFIX 206: THE LIGHTER STONES (19 Dec 2026, World · rocks & ground, landed by A0 · Assist; on hotfix 205)
+
+- ROCK-TONE-1 above, as it came: the new stones at 0.9 of their undarkened brightness, was 0.5. The stones' marks on the ground do not change.
+- Gates on build 13864b44a80c: COVER (18c: exactly 0.9), MATLIB, SPECFIX, GFX, BOOT, SIMWORKER, UISMOKE, UISMOKE-PHONE, BUILT, COMMITHYGIENE PASS; FRAMECOST 16 red rows, the live version's own, same numbers.
+- GATE WORLDRENDER crashed on the live version since VEG-FINAL (a2b66ea82): its stand-in for three.js had no Vector2. Added; it passes. No check in it changed.
+## HOTFIX 207: SEVENTEEN RED GATES REPAIRED (20 Dec 2026, A0 REDS, landed by A0 · Assist; on hotfix 206)
+
+- Claimed green by claude/ready/reds-41-1 (48e96d5d6): ASSETS, PROGRAMS, HULLWARM, SHADOWSKY, NODUMMY, PODEDITOR, STRIPWORKER, RWYTREES (five shards now), REFBLOCK, SCENES, PARTS, POSTFX, FRAMES, LIGHT, GARAGETAPS, TREEHIT, HOTHIGH. Each changed row has its reason in its file; no limit moved.
+- In the game: the textured ground's program is the drawn one from the build on (WS-378, splat_ground.js, render_world.js); the phone field's materials come from MATLIB, same parameters; ?scene=dock berths 0.76 m off the float (was 0.60), clear of its mooring ball; the stock Chinook drops two rows nothing read.
+- Still red on that branch as on the live version: ARCHETYPES, ENGCONFIG.
+- An eighteenth, with hotfix 208: COVERGROW and COVERBLOCKS 7 ask 'the planting does run late' on a simulated clock, because the user's unthinned grass plants on time on a real one (71 or 436 late, limit 100). Shipped: 58898 late, 3 whole (limit 20); with the old fault put back 58901 whole. No limit moved.
+## ROCK-DARK-2: NO DARK PATCHES UNDER THE FAR AND THE STRIP STONES (20 Dec 2026, World · rocks & ground; WS-341, R1)
+
+The user, 19 Dec, on two pictures of the hill by Jolene AFB: "the dark patches we need to fix for the rocks ... a blended color, a much lighter color, and much less regular borders of the shape ... this same issue happens around the strips ... the size is not matching well." Then, 20 Dec, shown these marks on the live page (the far stones on the hill, the stones beside strip w3, midday): "the stones look good I think, good for now."
+
+- On top of ROCK-TONE-1 (the stones' own 0.9).
+- The far stones (rock_map.js, the ground's read in render_world.js): each was its own near-black picture at full strength, one in eight, 2.8 x too wide, so clusters ran into blots. Now a soft mark with a broken edge, the ground's own brightness x0.85, 0.8 of the way (uRockTone): 12 % darker at most. One stone in two (rockFarK), 1.4 x wider. The far bushes are mixed as before. WORLD.ground.rockMap().tone({ keep, mix }) changes both live.
+- The strip stones' shade (rockPartsOf, standRocks): was a round black disc at 0.5. Now the stone's own outline at the ground, turned with it, 12 % at most; shades over one another share it.
+- GATE ROCKDARK (new): both marks at most 15 % under the ground round them, each strip shade on its own stone, four planted faults seen.
+- Row changed, its reason in the file: ROCKMAP 2 reads the thinning in force (2), was the mix's 8.
+- ROCKMAP 5 (a stopwatch, limit 1.5 ms): 1.66 ms here, 1.55 and 1.63 on master 87f68efbb, red on both; FAR-PLAN-1 brings it under.
+- No frame time measured. The ground reads the same one map as before plus a few sums; the strip shades keep their one mesh a cell.
+## THE MIST, FOUR STEPS (20 Dec 2026, A0, judged by the user on a live page; WS-304)
+
+- clouds.js, each a step of CLOUDS.S.depthSel (?cldsel=0 = none): 1, the mist's depth comes from the texel its colour leans on (the dashed outline of a hidden peak); 2, FOG-DISC, last frame's distance brought to this frame's eye and axis (the circle in the middle of the fog); 3, FOG-UNDER, a second quad lays the mist where something nearer stands now (swaying trees, the strip of a fast turn); 4, FOG-OVER, a third quad gives the sky's samples beside a crown the sky's own cloud (the light line over the treetops at dawn). FOG-IN: the sky starts at 0.9 of the far plane (bare rims from inside a cloud). Default 4.
+- The price: two more full-screen draws when mist or cloud is drawn, about +3 ms of GPU at 5120 x 1440 in rain (A0's measure on the test page, before the candidate).
+- GATE CLOUDGHOST holds each step; tools/look1_temporal.js takes sel 0 to 4.
+
+## FAR-PLAN-2: THE FAR ROCKS PLANNED IN HALF THE TIME, THE SAME PICTURE (20 Dec 2026, World · rocks & ground; GATE ROCKMAP 5)
+
+GATE ROCKMAP row 5 was red on master by itself: 1.55 and 1.63 ms a cell in two runs on the user's desktop, limit 1.5.
+
+- What was paid for nothing (cover_ring.js): the far plan of a 32 m cell asked the world at all 81 nodes of its lattice, then read the few under its stones and bushes; and it took each stone's height and tilt, which the rock map does not use.
+- Now a far node is asked when something stands on it (G.need), its ground colour only for a stone that takes it (G.needCol); a stone on the wrong ground is refused before the slope's five heights (each stone has its own random stream, so it is the same stone refused); no height, no tilt for the rock map (placeRocks' flat). The near ring's lattice is asked whole, as before.
+- Proof: every mark's kind, place, size, turn and colour fingerprinted on master 87f68efbb and on this, 16 sets (four airfields, the new and the classic rocks, the far plan and the near ring's own stones): identical.
+- Row 5: 0.73 ms a cell on master's thinning (1180 ms for the 2 km square, master 2502 and 2626), 0.95 ms with ROCK-DARK-2's one stone in two (1.66 before). The limit is untouched.
+- For the player: the far rocks' map round a new place is planned in about half the processor time; the 1.5 ms a frame it may take is the same. No frame time measured in the game.
+
+## VEG-LOOK + VEG-FAR: THE PLANTS' LIGHT, COLOUR AND DISTANCE (20 Dec 2026, World · rocks & ground; WS-393, the last vegetation change before the freeze)
+
+The user, 20 Dec, judging live on A0's test page (3080, Gamer, midday) with sliders; the grass confirmed after it was planted anew: "Grass is still good." Every number is the user's, one named constant each, on every level that draws the plant.
+
+- The grass (cover_ring.js PICK.grass): smoothness 1 (was the trees' 0.5), contrast 1.05 (was 0.35), brightness x0.86, roots 1 over 1.4 of the tuft (0.6 over 0.8) down to 0.003 (0.05). It keeps its own colour over the ground's: pulled at its own lightness toward a green-yellow (trees.js GRASS_HOLD_FS, uGH 1.00, 0.43), a program of its own for the field's two materials.
+- The big bushes, leaves only (trees.js SHRUB_PICK): smoothness 0.76 (1), contrast 2.21 round the picture's own mean, brightness x1.32, colour x0.90. The ferns: 0.80, contrast 1.00 (0.6), brightness x0.89, colour x1.20, darker roots. Flowers and bushes: roots 0.41 of the way to 1 over 1.4 (ROOT_DEEP). The red bushes: light x1.30, roots 0.20. The water lilies, on uniforms of their own: brightness x0.28, contrast 1.60, colour x0.55, hue -0.04.
+- The trees' brightness x0.70 (trees.js TREE_LIGHT), living and dead, leaves and bark, models and far pictures. The page's slider also darkened the stones, the logs and the cliffs, which ride the same master; here they keep the light they were judged at.
+- The root's floor is per kind now (it was one 0.05 for all, and held every root back). A plant's own smoothness still rises with the moon. The mown lawn is as it was: not judged.
+- The distances, Gamer and Ultra's 'full' ground cover (cover_ring.js DENSITY): grass to 100 m unthinned (90, taper 1), half its tufts beyond 45 m; the bigger rocks to 800 m (300). Gamer's trees: 'near trees, light edge', 50 / 80 / 120 m (50 / 120 / 120), the same triangle budget; a player ON Gamer takes it once (pv 20). Ultra keeps its trees to 270 m; Current and below are as they were.
+- The painted far rocks still fade in from 50 to 220 m: their map also holds the far bushes and the small stones, whose meshes end there.
+- A trap: KIND_MASTER.flower (light 0.18) is never applied at start, only when its dial moves; the flowers are their pictures as they are, and that is what was judged.
+- GATE COVER 21 and 22 (new), 8f, 8n, 8o re-pinned to the picks.
+- Not judged: dawn, night, rain, the phone, levels under Gamer, where the field ends against the far ground. Not measured on this build: frame time; whether the rocks' ring keeps up above about 65 m/s.
+
+## ROCK-GRID + RING-STILL: THE ROCKS TO 800 m KEEP UP IN FLIGHT (20 Dec 2026, World · rocks & ground; WS-393; GATE ROCKMAP 8, GATE COVER 23)
+
+With the rocks' ring at 800 m (VEG-FAR above) its planting fell behind a 55 m/s pass over HOME: 185 to 262 cells of 64 m still waiting at its end (the user's 3080). The user's 800 m stays; a cell is made cheap instead.
+
+- What was paid for nothing (cover_ring.js subGridNow): a cell of the rocks' ring asked the world at all 289 nodes of its 4 m lattice and stood about two rocks on it. Now a node is asked when a stone stands on it (G.need, FAR-PLAN's rule), whole, its colour with it: 8 to 20 nodes a cell. The dial everyNode 1, or ?rockgrid=0, asks every node as before. nodeAt (the instrument) asks its own node.
+- Proof: every rock value for value (shape, place, size, turn, lean, colour) with every node asked: 3567 cells, 16193 rocks at eleven airfields, none differs. GATE ROCKMAP 8a and 8b (new) hold it round six airfields: 7744 rocks, at most 40 nodes a cell; red with the old way put back, red with a wrong node filled.
+- In node a HOME cell went from 6.45 to 0.34 ms. Cells near and far cost the same; nearly every cell planted on the pass was seen, so choosing cells by distance or direction would have saved little and lost rocks.
+- On the card (5120x1440, gamer, 55 m/s, one page, new / old / new): waiting cells at the end 0 / 205 / 0; processor 26.5 / 27.1 / 26.2 ms a frame, the cover slot 8.1 / 8.7 / 8.0. One switch each way: the ms is near the noise, the queue is not.
+- RING-STILL (GATE COVER 23): the plants', the grass's and the rocks' objects never move, so three's matrix walk stops at each ring's root. Not timed by itself.
+- The release candidate (aa9f56c709a0) against master (c9c01f78bd3c), two loads each, settled passes, median ms of processor: flying 26.5 and 30.4 against 24.4 and 28.0; standing 18.2 and 19.7 against 14.6 and 17.9; late frames (over 40 ms) in 20 s 32 and 61 against 29 and 45. Both hold a 33.3 ms median frame; the graphics time sits at the frame limit and ranks nothing. Card memory about +1070 MiB (the far trees' 2048 px sheets). One load of each build ran about 4 ms slower than the other, cause unknown: compared pair by pair the candidate costs about 2 ms more in flight.
+- TF-BOUND (3a90d3e17), counted on the same loads: no transform feedback error in six loads of the candidate, 3 in 6 before it.
+- Open: the first pass after a load can still fall behind (402 cells once in two loads, 301 late frames; master did the like, 335, on another load). The rings share 6 ms a frame and the rocks come last, a likely reason, not tested. Not measured: above 55 m/s, other cards.
+
+## HOTFIX 208: ONE RELEASE FROM 87f68efbb, 204 TO 208 TOGETHER (20 Dec 2026, A0 and A0 · Assist)
+
+Hotfixes 204 to 207 above never went live on their own. They go live with this one, as one tested release: the simple cabin, the water, the lighter stones, the seventeen repaired gates, the softer marks under the stones (ROCK-DARK-2), the mist (THE MIST, FOUR STEPS), FAR-PLAN-2, the plants (VEG-LOOK + VEG-FAR), the far trees' pictures at double size, no tufts on mown ground, ROCK-GRID + RING-STILL, and the skin fix below.
+
+- No tufts on mown ground (cover_ring.js mownK 0, was 0.1), the user: "really useless. Either we get rid of it altogether, or we increase the size at least by 2". GATE LAWN 5 says so by default, and still finds them with the old number put back.
+- The far trees' pictures: 1536 and 2048 on the 'far trees' row, 2048 by default from Current up (the user's pick). About 1.1 GB more graphics memory on Gamer. NOT measured on cards under 8 GB that start on Current (RTX 2060, RTX 3050, RX 5600); the row turns it down. GTX 1060 and 1660 Ti start on Retro and stay at 1024.
+- TF-BOUND (skin_gpu.js): the browser refused a transform feedback draw in 3 of 6 loads, because three's last ARRAY_BUFFER stayed bound. It is unbound before the pass: 0 in 6 loads. GATE DMGSKINGPU has the row, red without the line.
+- The simple cabin holds with the held pose: a solver that broke down no longer switches the drawn cabin (GATE SIMDIVERGE). The mist's three composites are made at one site (GATE ASSETS).
+- GATE CABINFAR C8: both pages start each window with the near shadow map and its list of parts drawn anew, because each page redraws on its own beat of 2 s. The redraw of the switch itself is counted apart and printed, and left out of the comparison on purpose: the game does switch, and a switch costs one near redraw. The row names what moved; a simple cabin made to move turns it red under its own name.
+- What it costs on the 3080 at home, 5120x1440, Gamer, against the live version, two loads each: processor flying 26.5 and 30.4 ms against 24.4 and 28.0, standing 18.2 and 19.7 against 14.6 and 17.9; late frames over 40 ms in 20 s 32 and 61 against 29 and 45. The same build differs by up to 4 ms between loads. So home is a little slower; the home30 train follows to win time back, how much is not measured on top of this release.
+- Counted in node (3a90d3e17, before ROCK-GRID): draws a frame 2 to 6 % down, GL calls 8 to 10 % down; the tree rungs' shadow draws up (36 to 52 standing, 64 to 96 taxiing, the Cub). Once at the roll-out's landing step, more matrix updates and 2.1 MB of texture (WS-401).
+- GATES COVERGROW and COVERBLOCKS 7: the user's grass is no longer thinned by distance, so at 25 m/s its planting hardly runs late (71 or 436 plants as the machine pleased, 104388 before) and the row 'does run late here' flipped. It is now asked of a second run on a simulated clock (0.5 ms a look, 58898 late on any machine); the limits stay (100 late, 20 whole). Both directions: 3 plants whole as shipped, 58901 with the old fault put back, which COVERGROW now does itself. Slower still (1 ms a look) the finer tiers are never planted in flight and the old fault cannot show.
+- Gates: the whole set by name on b6bf9edd5 (435 pass), then each later part's own gates on its sources. DERIVED 41 of 42. Red as on the live version: FRAMECOST's 16 rows word for word, Spitfire (WIP) in DERIVED, and the live version's red list; nothing red on the release alone is left unexplained. tools/_mist_default_check.js (in no battery) is out of date, its fix comes with reds-43.
+## HOTFIX 209 (IN PREPARATION): 30 FPS AT HOME, AND A REFUSED FILE (20 Dec 2026, A0 and A0 · Assist)
+
+COOK-RETRY (WS-402), found on the live page, older than hotfix 208:
+- One refused island file, or a refused manifest, lost the WHOLE ISLAND: the plain test world loaded instead. One refused ground cell of the ~800 threw away the whole cook for the session, in the page's loader and in both workers. GitHub Pages refused 5 of 938 files once, about ten minutes after a release, and served all five on the second ask.
+- Now a refused or cut file is asked twice more (after 0.4 to 0.8 s, then 1.5 to 3 s, random); a 404 only once. A cell that never comes is left out alone and worked out in the game as without a cook. One text, simHostFetchAgain in sim_host.js; build.js lifts it into the page's loader between its markers.
+- No limit on how many files are asked for at once: 100 at a time gave 0 refusals in 800 on a warm cache, the 5 refusals came at 6 at a time. The server's cold cache after a release is the likely cause, inferred, not shown.
+- The flight log's header has worldFetch (page, flight worker, house worker: asked, refused once, asked again, never came, cells left out); analyze_log.js prints it as one line.
+- GATE COOKRETRY: the three readers over a scripted server, and the ground with one cell missing in the middle of w2 and one at the patch's edge: inside bit for bit the ground without a cook, outside bit for bit the full cook, at most 0.016 mm apart, no step at the border. The old rule and a cell 1 cm off are both seen.
+- What losing the whole cook costs (hotfix 208's live build, every ground cell refused in the page, cold cache, 3080, Gamer, 5120x1440, A B B A, the box shared with other jobs): the roll-out screen stays 137.2 and 140.8 s instead of 101.3 and 100.8, about 38 s more. The garage is the same (50 to 52 s). NOT measured: the load with one cell missing, and this build's own load.
+
+HOME30 (claude/home30-7), the user: "30 FPS comfortable at home". 3080, Gamer, 5120x1440:
+- Ground: sets the mask gives nothing aren't read, only the tile that shows is decoded, the far ground past its detail fade is drawn by the light text, the ground under solid pavement isn't shaded (PAVE-UNDER); the patch and solid things are drawn before the ground they hide (PATCH-FIRST, SOLID-FIRST).
+- Reflection: a lake draws only what its water can show, in 2 to 5 parts by the eye's speed; clouds behind reflected trees (an old fault, fixed). It fades out by 105 m from the shore instead of 150 (the user: "105 m ok for now. Have an option in the UI"): the menu row 'lake reflections', near = 105 m (default) or far = 150 m (LAKE-REACH); ?mirlakein= still wins.
+- Small far things under 4 px aren't drawn (SMALL-FAR). Planting rests on the sun map's frame above 15 m/s (PLANT-CALM), and the rocks' ring has 0.5 ms of its own (ROCK-SHARE).
+- Strips: triangles by distance (STRIP-NEAR-LOD), and nothing drawn past the last place a soft strip can show (STRIP-REACH; ?stripreach=0 = before).
+- EDGE-EXIT (pavement.js): a road, apron or strip pixel past its faded edge leaves the shader early. At Plateau, 5120x1440, 3080: 1.2 ms of 28 looking one way, 2.3 the other. GATE MICRO 9c holds the law. Pixel compare at Plateau (A0, stills, pixels off by more than 12 levels): 0.11 % between two shots of the same build, 0.32 % with the exit switched off, 0.60 % switched on again; so the change is no bigger than what the scene moves by itself (animals, clouds, grass), and no difference was seen. One strip, stills only, not a full proof.
+- Times, measured on the claude/live-look-1 builds and NOT on this tree: late frames over 40 ms in taxi, take-off and climb from HOME, the Cub 13.1 to 3.3 %, the Cessna 4.6 to 2.6 %. STRIP-REACH at Plateau, lock off: 1.2 ms of 28.4 (spread 0.35).
+- NOT tested: this tree on a card, hotfix 208 and home30 together, GTX 1060 and 1660 Ti, the phone, Retro's look.
+
+Hotfix 208's entry says 435 gates pass on b6bf9edd5; it was 436 (EDBUGS counted). It also says nothing red on the release alone is left unexplained: wrong. SKINMAT was red on 208 alone. The whole set ran on b6bf9edd5, before the held-pose commit 02da6b561 pushed a line out of that check's reach, and SKINMAT was not run again. The game's order is right; REDS-48 below repairs the check. Lesson: whatever joins after the whole set needs every gate that READS the changed files, or the whole set again.
+
+## REDS-48: GATE SKINMAT reads the order of the bake and the pose, not a distance (20 Dec 2026, REDS, for A0)
+
+- SKINMAT went red on hotfix 208 (6167a7873): "the flown model never bakes its rest place before its first flight pose". The order in the game is right. The check wanted `restBake()` within 300 characters of poseModel's head, and POSE-HOLD's two lines (02da6b561, the simple cabin holds with the held pose) pushed it further.
+- tools/test_skinmat.js now RUNS app.js's own poseModel and craftInWorld on stand-ins, up to the first thing that happens to the flown model: its rest place baked, or anything of it written. The bake must come first in the first flight frame and under the roll-out's screen; a held frame (a solver that broke down) touches nothing.
+- The reader proves itself in every run: in the garage, and with the bake taken out, it must see the pose's first write.
+- Planted in app.js, each red: the bake after the matrix write, no bake, a write before the bake, the bake in the garage only, the held frame's return gone, craftInWorld posing first. 900 more characters and a plain line before the bake: green. ~3 s as before. Nothing of the game changed.
+
+## LIVERY-10: TEN LIVERY LAYERS (* Livery, 20 Dec 2026)
+
+The user, 10 Dec: "Let's go to 10 ... Chop off a couple of test or stickers slots if required."
+
+- TEN LAYERS (AERO_KIT_LAYERS, rows m6* to m10*), absent = off: a saved plane draws as before. The panel offers four texts and two stickers (were six and four); a plane that wears text 5-6 or sticker 3-4 still shows, edits and draws them.
+- 22 MARKING SLOTS IN LESS SPACE THAN 15 (aeroskin.js AERO_MAXD): a slot is three vec4, not five - its switches and its metal share one float (aeroDecPack / aeroDecUnpack, the shader unpacks with the same shifts). 66 vectors for 75, so every skin shader has nine rows fewer. The loop still stops at the slots the plane uses (uDecN).
+- NO BIGGER ATLAS: layers 6-10 take the pages this plane leaves unused (aeroKitPlaces); when they run out the last ones are cut in four cells, so a layer is drawn smaller, never dropped. Layers 1-5 alone sit where they always did.
+- A PAGE CHANGES HANDS (aeroPageClaim): the painter that takes a page drops the others' memory of it, or a text switched back on would keep the layer's paint under its letters.
+- A ROW THE PANEL DOES NOT OFFER says so in data-off; the editor's applyVis, which writes every Finish row's display last, reads it. Without that the two texts and two stickers were listed greyed on every plane (seen on the card; the gate had read the line and not run it).
+- GATE LIVERY10 (new): 28 checks and 13 mutants; the panel's offer and the editor's pass are run, not read. tools/uniform_count.js (new) counts the skin's uniform rows by stage, page in node.
+- SLOTS, rows in the heaviest fragment shader, five layers (10 Dec's master) then ten: phone garage 144, 135; phone in flight 174, 165; laptop garage 292, 283; gamer 317, 308.
+- THE SAME CESSNA, engunits-4 against this, RTX 3080, laptop preset, 2560x1440, A B B A. Picture: no pixel of the aeroplane differs more than between two runs of one version. The aeroplane's own GPU time (the card's timer round the draw, 560 draws, median): 2.50, 3.14, 2.53, 2.49 ms; in the 3.14 run the empty shed was slow too, so no clear cost, a few tenths not excluded. First garage load with shaders the driver has never seen: 69.2, 69.4, 66.9, 68.9 s, the same.
+- LAYERS COST WHEN WORN: that Cessna with ten layers (11 slots) +0.35 and +0.70 ms; with all the panel offers (19 slots) +0.70 ms (3.16 against 2.46 in one page, the whole scene's quartiles 5.4 and 8.4). A first reading of 6.96 ms came from a page that had stopped giving frames (whole scene 6.6 and 14.2) and is not believed.
+- NOT DONE: no figure on a GTX 1060, where a fully dressed plane seen close matters most. The new rows have not been tried with a finger on a phone.
+- ON MASTER 6167a7873 WITHOUT THE ENGINE WORK (livery-10-2, A0: the user asked for the ten layers today): the same source change; the figures above were read on engunits-4 against engunits-4 with this, and were not read again here.
+
+## WRECK-REST: a wreck at rest is drawn as it stands again (20 Dec 2026, A0)
+
+- A tear sample no frame will read is let go (app.js brkCage, once the groups are final). A part that came loose leaves the groups, so its open sample was neither answered nor timed out, and the whole wreck was posed again every frame for as long as it lay there.
+- Measured once, on one wreck (the metal Cessna, trees off Plateau's end, 3080, 5120x1440, nine loose parts): brkCage 44.5 ms a frame, 0.6 with the nine samples cleared by hand on the live page; frames 15.7 to 20 a second.
+- With the fix built in, the same aeroplane at the same strip, one crash (35 parts gone, 133 records): no sample open, the rest return taken on 238 of 238 frames, 'scene' 0.7 ms a frame, 29.6 frames a second lying there. The camera did not stand at exactly the same spot as in the first run.
+- A first form (0338e8606, never landed) looked for the loose parts in the groups, where wreckHide had already taken them out: it could not fire. Seen by running the file's own lines on two stand-in legs.
+- GATE DMGPAGEW 7: a sample opened on every record as the wreck comes to lie; none may be open over the last seconds. window.FLYDIY_REST_LOOSEASK = true puts the old fault back for its selftest; not a setting. The Cub's crash loses no part from the groups, so at first the row was blind (the old fault stayed green). It now takes one real gear leg off model.stretchRigs as the wreck comes to lie, as wreckHide does: with the fix 0 of 127 samples open and 1318 of 1319 frames at rest; with the old fault that leg's stays open and 0 of 1319 are. wreckHide itself isn't called (it is not on window): a change in it is not seen.
+- NOT tried: other aeroplanes, a wreck in water, the phone.
+
+## CREW-LOG: the flight log says whether the pilot and the passengers were drawn (21 Dec 2026, Perf Lead; GATE FLIGHTREC)
+The user, 02:40: "We'll have to seriously address the pilot missing in most of my flights. The log should be able to tell if the pilot
+is rendered, and the passengers." Before this the log only had the census' 'aircraft / characters / body and clothes' rows, and only when
+the camera happened to look at them: nothing said whose body, or why one was missing.
+- `src/viewer/crew_log.js` (in the build right after flight_recorder.js) writes a 'crew' event at the flight's start, on every camera
+  mode change, when a body is built, goes, shows or hides (looked at once a second), every 10 s and at the flight's end. Per body (the
+  live people of model.people, a load's passengers seated after a stop - app.js FST.pax - and the bake's crew buckets, mats[k].char):
+  seat, role, kind, character key, built, in the scene, visible up the parent chain (and the first hidden ancestor's name), on the main
+  camera's layer, LOD level, material ok, drawn by the main pass (three's own test redone for the MAIN camera after the last frame:
+  shown up the chain, on its layer, a material that draws, frustumCulled off or the bounding sphere in the frustum; the shadow and mirror
+  passes do not count; NO onBeforeRender on a crew mesh - the first version hung one and GATE FRAMECOST's cessna stand/taxi
+  cb.onBeforeRender rose 4 -> 11 on a0-cand4-1), the hips' distance from the seat point, the camera's distance, on screen; and the counters since the
+  flight's start (frames, drawn, on screen, drawn while on screen - the pilot's 'on screen' leaves out the cockpit view). Expected: the
+  spec's seats / occupied / pilots / pax and the card's pilOn / cabOcc / paxOcc1-6. ?reccrew=0 turns it off. app.js: CREWL, ticked from
+  the recorder's frame hook (FR_HOOKS.frame); a new flown model is a new flight.
+- `tools/crew_read.js` reads them: "pilot drawn N % of flight frames, passengers ...", then per flight and per body the share drawn, the
+  share while on screen and, when not drawn, why (not built, not in the scene, hidden by X, off the layer, its material, adrift).
+  analyze_log.js prints it in the session lines, perf/log_read.js as section 8.
+- GATE FLIGHTREC (CREW-LOG rows): a real three scene, a live pilot and a baked passenger drawn by the main and a mirror camera: clean =
+  100 % both; THE PLANTED FAULT, the pilot's seat hidden, reads 0 % "NOW hidden (flCrew1)"; the main camera looking away while the
+  mirror sees the crew reads 0 %; no crew mesh wears a callback of the log's; the wiring.
+
+## GRASS-LOG: THE FLIGHT LOG'S 'grass' LINE CARRIES ITS NUMBERS AGAIN (2026-12-20, World ground; branch claude/grass-log-1)
+GRASS-GAPS (03ca09029, 15 Dec) writes one 'grass' event a second while the eye moves: how many of the field's cells are not planted or
+not drawn yet, how near the nearest gap is, the eye's speed and height. It went out EMPTY: the recorder's door is
+FLIGHT_REC.event(kind, ms, detail), and cover_ring.js handed it four values, the numbers in a fourth place nobody reads. So a log saved
+between that landing and this one has the 'grass' lines, each with null where the numbers belong: read nothing about missing grass from
+it, neither "none missing" nor "some". Every other caller of the door was read: none has the slip.
+GATE COVER did not see it because its stand-in recorder had the same fourth place; the stand-in has the real door's order now, and the
+row is red on the old source. Nothing drawn or planted changes; no setting changes.
+
+## PILOT-SNAP: the pilot flies even when his body landed after the load's sync (21 Dec 2026, REDS, for A0; the user: "the pilot missing in most of my flights")
+
+- THE CAUSE, found in the code and reproduced headless (not yet seen on a page): garage.js's load runs BUILD_SYNC at once, and the snapshot freezes the flown aeroplane while the racer's body (ch20) may still be loading. An undressed occupant is neither live (markLive wants its character) nor baked (nothing posed to bake), so the snapshot has no pilot. The body lands, charRebuild dresses the SHED's crew, the garage shows the pilot - and every roll-out of the same build skipped the snapshot (TANK-LOOP, 51d841ef9, 2 Dec: same build key, no sync) and flew the frozen payload, without its pilot, until an edit changed the key. It fits "most flights" (load, roll out, no edit), "missing from the flight's start", a card that never fails in node (the body is ready at once there) and the dates (the skip 2 Dec, the first reports 4-12 Dec).
+- THE FIX: the crew layer stamps who is drawn in which body (CAGE_CREW.bodies: 'edCrew1:ch20', '-' while undressed), and the roll-out's snapshot key (app.js snapKey) carries it. A body that lands changes the key, so the next roll-out takes the snapshot again with the pilot; a crew that did not change keeps the same key, and TANK-LOOP's skip holds.
+- GATE CREWSEATS 8a-8c: the racer held on the wire for one build (8a: stamped undressed, the snapshot flies the co-pilot only - the fault's state), landed (8b: the stamp changes, the snapshot flies the pilot), the same build again (8c: the same stamp). 7h: the key reads the stamp. Four planted readings each turn their row red; without the fix 8a-8c and 7h are red. tools/_load_build.js hands the probe its rebuild (W.__rebuild, only with FLYDIY_JOIN_PROBE).
+- PILOT-SNAP 2 (A0's yes, 21 Dec): a roll-out WHILE the body is still loading (CAGE_CREW_PENDING) waits for it before the snapshot, 3 s at most (CREW_SEAT_CAP_MS), the loading line saying "seating the pilot..."; at the cap it goes as it is (that flight without the body, the next roll-out's key takes it). crewSeatWait returns null when nothing is pending, so the step runs as before. It waits only for a seat still UNDRESSED (crewUndressed: the stamp's ":-") with a character on the wire: CAGE_CREW_PENDING alone stayed true through a roll-out for other bodies (the page proof 21 Dec: 3.4 s waited with the pilot dressed). THE PAGE PROOF (21 Dec, page_rig, the user's Skymaster save restored as the working build, fresh page, roll out with no edit): base fcc24a5eb flew NO people 5 runs of 5 (the garage's snapshot had none from the load and never got them); the fix flew the pilot 5 of 5; the garage usable at the same time (51 s both: the hold sits inside the boot's own wait for the crew). The default Cub kept its pilot on the base (4 runs): on a rig it is the boot's synchronous default, no loadSpec, so its snapshot comes after the crew landed. GATE CREWSEATS 8d: the C172 build restored through the load chain, app.js's OWN snapKey moves when the body lands and holds after; the base's snapKey turns it red (a selftest doctor). Also found: on a slow line the boot gives up on the crew (WS-409). GATE CREWSEATS 7i (the step waits, then snapshots) and 9a-9c (app.js's own crewSeatWait on clocks: a body landing in 0.4 s is waited for, one that never lands goes at 3 s, nothing pending is no wait); three planted waits each red.
+
+## CAR-SHAPE: a parked car is hit where it is drawn, not 1.6 m beside it (22 Dec 2026, * World, WS-286; the user: a tail broke short of af_car1 at HOME)
+
+- THE CAUSE: a vehicle's contact shape was rasterised in 0.5 m cells, so its box stood up to a cell's diagonal outside the model: the user's af_car1 at HOME was hit 1.06 m to its side (its shape 1.50 m wide), and a tail broke 0.46 m short of the drawn car.
+- THE FIX: OBSTACLES.propCell (src/core/29_obstacles.js): a vehicle (by the model's name in hitAdd) is cut in 7 cm cells; the overhang is a cell's diagonal at most (0.099 m). One rule for the cars by the houses and in the lots, the editor's props, the traffic and the cars parked along the streets (scenery_life.js: their box at a car's cell, one shape a size). The rasteriser's 64-sample cap is 512 under 0.5 m (no hole in a lorry's side); the physics worker gets the page's own shape as before; 0.5 and 1 m shapes are the same to the bit. The callers' lines (hashed by the premises cook) are unchanged.
+- COST: ~3.1 MB and ~0.4 s at HOME, at load only. Convex slices were measured and left (0.34 m off at the median, twice the query).
+- GATE OBSTACLE 3b: a car's shape within 0.1 m of its model, the four sloping arms by name, the streets' parked cars. The wall row ('against the wall under a third of throttle...') is red on master too, word for word: not this change's.
+- GATE SIMWORKER-EDGES: red on master and on this branch with DIFFERENT rows: the test's own taxi drives into a car (on master into af_car2 at step 1688; here, with the cars where they are drawn, it rolls further and capsizes at step 3696). REDS' EDGES-HAND (beaa4832c, in the second cut) gives the test a hand on the taxi; with it on top of this branch the gate PASSES (box, 22 Dec, 2021 s). This branch does not carry it.
+
+## WS-450: A FIRST VISIT STANDS THE CUB, NOT THE NEW-PLANE CHOOSER (21 Dec 2026, * Planes · fleet fixes; on master 28eb53644)
+
+- The user, 21 Dec, a laptop's first visit: "In a first visit, I'd want the cub latest version to be loaded, not the new plane menu." The garage already stood the plane list's Cub (row 1) on a fresh profile (BETA-TRIAGE, 3 Dec), but the first-launch chooser (new_plane.js, which holds the render loop) opened over it 400 ms after the boot.
+- Now garage.js sets window.GARAGE_FIRST_CUB_P at once on a fresh profile (true: the Cub is coming; false: no list, no row 1, a build saved meanwhile) and design_flow.js's first-launch door opens the chooser only on false. New Aeroplane stays one click away; the story starter, a career and NEWPLANE-LATE still keep it shut as before. ?newplane=1 asks for the Cub as ?firstcub=1 does. A plane list silent for 8 s (a stalled fetch) counts as no Cub: the chooser opens, and a late list stands no Cub under it (Assist).
+- GATE NEWPLANE 5 (new): both blocks lifted from the source and run on stubs. A first visit and a rig with ?newplane=1: the Cub, the chooser closed; no row 1 in the list, or a list that never answers: the chooser opens. On master 28eb53644 the first two are red (the Cub and the chooser both; the rig neither Cub nor closed chooser).

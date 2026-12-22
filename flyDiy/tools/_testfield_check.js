@@ -93,14 +93,17 @@ async function main() {
   check(pts.every(([x, z]) => F.waterH(x, z) === -Infinity), 'no water anywhere (waterH -Infinity)');
   check(F.aerodromes.length === 1 && F.aerodromes[0].id === 'HOME', 'HOME alone in the registry (' + F.aerodromes.map(a => a.id).join(', ') + ')');
   const hA = A.aerodromes.find(a => a.id === 'HOME'), hF = F.aerodromes[0];
-  check(['x', 'z', 'hdg', 'len', 'wid', 'elev', 'surface'].every(k => hF[k] === hA[k]) && JSON.stringify(hF.tdz) === JSON.stringify(hA.tdz),
-        'HOME is the analytic record: place, heading, length, width, elevation, surface, touchdown zone');
+  check(['x', 'z', 'hdg', 'len', 'wid', 'elev'].every(k => hF[k] === hA[k]) && JSON.stringify(hF.tdz) === JSON.stringify(hA.tdz),
+        'HOME is the analytic record: place, heading, length, width, elevation, touchdown zone');
+  // (re-pinned 19 Dec 2026, WS-391: the user asked for a paved strip on the test field - "one runway as simple as possible ... preferably paved")
+  check(hF.surface === F.SURFACE.PAVED, 'HOME is paved on the test field (surface ' + hF.surface + ')');
   const site = typeof C.siteOf === 'function' ? C.siteOf('HOME') : (typeof C.AIRFIELD_SITE !== 'undefined' ? C.AIRFIELD_SITE : null);
   if (site) check(!!site.hangar && (site.buildings || []).length === 0, 'its site: the hangar, the one building');
   check(F.trees.length === 0 && F.treesNear(-520, 0, []).length === 0, 'no tree (' + F.trees.length + ')');
   check(F.settlements.length === 0 && F.roadNet.roads.length === 0 && F.roadNet.buildings.length === 0, 'no settlement, road or building box');
   check(F.genStrips.n === 0 && F.hydro.rivers.length === 0 && F.hydro.lakeCount === 0, 'no generated strip, no river, no lake');
-  check(pts.every(([x, z]) => F.surface(x, z) === F.SURFACE.GRASS), 'grass everywhere off the strip and on it (HOME is a grass strip)');
+  const onHome = (x, z) => Math.abs(x - hF.x) <= hF.len / 2 && Math.abs(z - hF.z) <= hF.wid / 2;   // (HOME lies along x)
+  check(pts.every(([x, z]) => F.surface(x, z) === (onHome(x, z) ? F.SURFACE.PAVED : F.SURFACE.GRASS)), 'grass everywhere off the strip, paved on it');
   // ---- THE TRUNK
   console.log('THE TRUNK');
   check(!!A.aerodromes.find(a => a.id === 'SEA') && A.trees.length > 1000 && A.hydro.rivers.length > 0 && A.terrainH(-6460, -2680) > 100,

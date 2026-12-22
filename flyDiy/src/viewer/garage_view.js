@@ -148,6 +148,32 @@ var GARAGE_VIEW = (() => {
     if (!d || !(d.HD > 0) || !(d.HW > 0)) return null;
     return { x0: -d.HD, x1: d.HD, z0: -d.HW, z1: d.HW + (d.lean > 0 ? +d.lean : 0) };
   }
+  // THE SHED'S SHADOW ON THE GROUND, as a shape (the room's frame): the block's hull thrown along the light d (toward the light),
+  // LESS the room's own floor F { x0, x1, z0, z1 } - four convex pieces round it, SH_N points each, a piece's last point repeated.
+  // (16 Dec 2026, the user: "the ground looks really dark here": the sheet lay 4 mm under the floor and trusted it to hide the sheet,
+  // but the sheet's polygonOffset (it must win over the apron) beats 4 mm at a floor's angle: the whole floor INDOORS was multiplied
+  // by what is left of the light without the sun, so the lamps went dark with it. Nothing of it stands indoors now.)
+  const SH_N = 14;
+  const shadowIndex = () => { const I = []; for (let p = 0; p < 4; p++) for (let i = 1; i < SH_N - 1; i++) I.push(p * SH_N, p * SH_N + i, p * SH_N + i + 1); return I; };
+  function shadowShape(d, D, F, y) {
+    // the block's top points thrown to the ground (a point at height h lands h / d.y along the light, capped at 400 m), and the
+    // footprint's corners: their hull
+    const P = [], add = (x, h, z) => { const t = Math.min(400, h / d[1]); P.push([x - d[0] * t, z - d[2] * t]); };
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { add(sx * D.HD, 0, sz * D.HW); add(sx * D.HD, D.EAVE, sz * D.HW); }
+    add(-D.HD, D.RIDGE || D.EAVE + 2.6, 0); add(D.HD, D.RIDGE || D.EAVE + 2.6, 0);
+    P.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o2, a, b) => (a[0] - o2[0]) * (b[1] - o2[1]) - (a[1] - o2[1]) * (b[0] - o2[0]), lo = [], up = [];
+    for (const p of P) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+    for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+    const H = lo.slice(0, -1).concat(up.slice(0, -1)), out = new Float32Array(4 * SH_N * 3);
+    // the part of a convex polygon where s * (axis k) <= s * v
+    const cut = (Q, k, v, s) => { const R = []; for (let i = 0; i < Q.length; i++) { const a = Q[i], b = Q[(i + 1) % Q.length], da = s * (a[k] - v), db = s * (b[k] - v);
+      if (da <= 0) R.push(a); if ((da < 0 && db > 0) || (da > 0 && db < 0)) { const t = da / (da - db); R.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]); } } return R; };
+    const mid = F ? cut(cut(H, 0, F.x0, -1), 0, F.x1, 1) : [];
+    const pieces = F ? [cut(H, 0, F.x0, 1), cut(H, 0, F.x1, -1), cut(mid, 1, F.z0, 1), cut(mid, 1, F.z1, -1)] : [H];
+    for (let p = 0; p < 4; p++) { const Q = pieces[p] && pieces[p].length > 2 ? pieces[p] : [[0, 0]];
+      for (let i = 0; i < SH_N; i++) { const q = Q[Math.min(i, Q.length - 1)], j = 3 * (p * SH_N + i); out[j] = q[0]; out[j + 1] = y; out[j + 2] = q[1]; } }
+    return out;
+  }
   // underFloor(P, I, R, F, top) -> { pos, n }: every vertex of a triangle whose plan (its box, in the room's frame) reaches over
   // the floor F is held no higher than `top` (the room's y; R = the scene's place in the room: its yaw's cos / sin and position).
   // A copy of P when a vertex moves (n of them), P itself when none does. The triangles outside the floor that share a held
@@ -161,6 +187,24 @@ var GARAGE_VIEW = (() => {
     let out = P, n = 0; const yTop = top - R.y;
     for (let v = 0; v < N; v++) if (mark[v] && P[3 * v + 1] > yTop) { if (out === P) out = new Float32Array(P); out[3 * v + 1] = yTop; n++; }
     return { pos: out, n };
+  }
+  // cutFloor(A, I, R, F) -> { A, I }: a decal LESS the room's floor F: its triangles over the floor dropped, the ones that cross
+  // its edge cut along it (A = { name: [array, item size] }, position first; the new corners take every attribute's own mix).
+  // (16 Dec 2026: the apron's near picture reaches ~5 m in at the door, 1 cm under the floor, and its polygonOffset beats 1 cm at a
+  // floor's angle: the apron was painted over the floor inside the door, as the shed's own shadow was)
+  function cutFloor(A, I, R, F) {
+    const P = A.position[0], names = Object.keys(A), add = names.map(() => []), idx = []; let N = P.length / 3;
+    const X = v => P[3 * v] * R.c - P[3 * v + 2] * R.s + R.x, Z = v => P[3 * v] * R.s + P[3 * v + 2] * R.c + R.z;
+    const clip = (Q, k, v, s) => { const O = []; for (let i = 0; i < Q.length; i++) { const a = Q[i], b = Q[(i + 1) % Q.length], da = s * (a[k] - v), db = s * (b[k] - v);
+      if (da <= 0) O.push(a); if ((da < 0 && db > 0) || (da > 0 && db < 0)) { const t = da / (da - db); O.push(a.map((q, j) => q + t * (b[j] - q))); } } return O; };
+    for (let t = 0; t + 2 < I.length; t += 3) { const T = [I[t], I[t + 1], I[t + 2]], Q = T.map((v, j) => [X(v), Z(v), j === 0 ? 1 : 0, j === 1 ? 1 : 0, j === 2 ? 1 : 0]);
+      if (Math.max(Q[0][0], Q[1][0], Q[2][0]) <= F.x0 || Math.min(Q[0][0], Q[1][0], Q[2][0]) >= F.x1 || Math.max(Q[0][1], Q[1][1], Q[2][1]) <= F.z0 || Math.min(Q[0][1], Q[1][1], Q[2][1]) >= F.z1) { idx.push(T[0], T[1], T[2]); continue; }
+      const mid = clip(clip(Q, 0, F.x0, -1), 0, F.x1, 1);
+      for (const p of [clip(Q, 0, F.x0, 1), clip(Q, 0, F.x1, -1), clip(mid, 1, F.z0, 1), clip(mid, 1, F.z1, -1)]) { if (p.length < 3) continue;
+        const at = N; for (const q of p) { names.forEach((n, k) => { const a = A[n][0], w = A[n][1]; for (let c = 0; c < w; c++) add[k].push(q[2] * a[w * T[0] + c] + q[3] * a[w * T[1] + c] + q[4] * a[w * T[2] + c]); }); N++; }
+        for (let i = 1; i < p.length - 1; i++) idx.push(at, at + i, at + i + 1); } }
+    const out = {}; names.forEach((n, k) => { const a = A[n][0], b = new a.constructor(a.length + add[k].length), r = a.constructor === Float32Array ? add[k] : add[k].map(Math.round); b.set(a); b.set(r, a.length); out[n] = [b, A[n][1]]; });
+    return { A: out, I: N > 65535 ? new Uint32Array(idx) : new Uint16Array(idx) };
   }
 
   // ---- the scene, in a shed's room frame ---------------------------------------------------------------------------------
@@ -191,11 +235,14 @@ var GARAGE_VIEW = (() => {
       const g = new THREE.BufferGeometry();
       let pos = arr(M.pos);
       if (FL && (M.kind === 'ground' || M.kind === 'decal')) { const U2 = underFloor(pos, arr(M.idx), toRoom, FL, M.kind === 'decal' ? S.sill / 2 : S.sill); pos = U2.pos; held += U2.n; }
+      let nrm = M.nrm && arr(M.nrm), uv = M.uv && arr(M.uv), col = M.col && arr(M.col), idx = arr(M.idx);
+      if (FL && M.kind === 'decal') { const A = { position: [pos, 3] }; if (nrm) A.normal = [nrm, 3]; if (uv) A.uv = [uv, 2]; if (col) A.color = [col, 4];
+        const K = cutFloor(A, idx, toRoom, FL); pos = K.A.position[0]; idx = K.I; if (nrm) nrm = K.A.normal[0]; if (uv) uv = K.A.uv[0]; if (col) col = K.A.color[0]; }
       g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      if (M.nrm) g.setAttribute('normal', new THREE.BufferAttribute(arr(M.nrm), 3, M.nrm.t === 'i8'));   // (signed bytes, normalised: the bin's diet)
-      if (M.uv) g.setAttribute('uv', new THREE.BufferAttribute(arr(M.uv), 2));
-      if (M.col) g.setAttribute('color', new THREE.BufferAttribute(arr(M.col), M.kind === 'decal' ? 4 : 3));
-      g.setIndex(new THREE.BufferAttribute(arr(M.idx), 1));
+      if (nrm) g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3, M.nrm.t === 'i8'));   // (signed bytes, normalised: the bin's diet)
+      if (uv) g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      if (col) g.setAttribute('color', new THREE.BufferAttribute(col, M.kind === 'decal' ? 4 : 3));
+      g.setIndex(new THREE.BufferAttribute(idx, 1));
       if (!M.nrm) g.computeVertexNormals();
       g.computeBoundingSphere();
       const map = M.tex ? pack.tex[M.tex] : null;
@@ -211,25 +258,16 @@ var GARAGE_VIEW = (() => {
     }
     // THE SHED'S OWN SHADOW ON THE APRON (the game's door view shows it; the room's key light only shadows the shed's box): the
     // shed's block (its eave box and its ridge) thrown along the light onto the apron - one dark fan, in the ROOM's frame, moved
-    // when the light has moved; under the room's floor inside the walls, so only the apron wears it
+    // when the light has moved; the room's own footprint is cut out of it (shadowShape), so only the apron wears it
     let shadow = null, shDir = null; const D = o.dims;
-    if (D) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12 * 3), 3)); g.setIndex([0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 5, 0, 5, 6, 0, 6, 7, 0, 7, 8, 0, 8, 9, 0, 9, 10, 0, 10, 11]);
+    if (D) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(4 * SH_N * 3), 3)); g.setIndex(shadowIndex());
       shadow = new THREE.Mesh(g, MATLIB.make(THREE, 'basic', {   /* pre-ok: a multiply by what is left of the light (a ratio, no radiance of its own) */ color: 0xffffff, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, toneMapped: false, depthWrite: false, fog: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }, 'garage / door view / shadow'));
       shadow.name = 'gview:shadow'; shadow.renderOrder = 4; shadow.frustumCulled = false; shadow.userData.outdoor = true; shadow.visible = false; mats.push(shadow.material); }
     // (f: what is LEFT of the light in the shadow, channel by channel - the sky's share; without it, 1 - k on all three)
     const throwShadow = (d, k, f) => { if (!shadow) return; if (!(d[1] > 0.035) || !(k > 0.01)) { shadow.material.color.setRGB(1, 1, 1); return; }
       if (f) shadow.material.color.setRGB(f[0], f[1], f[2]); else shadow.material.color.setRGB(1 - k, 1 - k, 1 - k);
       if (shDir && d[0] * shDir[0] + d[1] * shDir[1] + d[2] * shDir[2] > 0.99999) return; shDir = d.slice();
-      // the block's top points thrown to the ground (a point at height h lands h / d.y along the light, capped at 400 m), and the
-      // footprint's corners: their hull, wound as a fan about its first point
-      const P = [], add = (x, y, z) => { const t = Math.min(400, y / d[1]); P.push([x - d[0] * t, z - d[2] * t]); };
-      for (const sx of [-1, 1]) for (const sz of [-1, 1]) { add(sx * D.HD, 0, sz * D.HW); add(sx * D.HD, D.EAVE, sz * D.HW); }
-      add(-D.HD, D.RIDGE || D.EAVE + 2.6, 0); add(D.HD, D.RIDGE || D.EAVE + 2.6, 0);
-      P.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o2, a, b) => (a[0] - o2[0]) * (b[1] - o2[1]) - (a[1] - o2[1]) * (b[0] - o2[0]), lo = [], up = [];
-      for (const p of P) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
-      for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
-      const H = lo.slice(0, -1).concat(up.slice(0, -1)), A = shadow.geometry.attributes.position;
-      for (let i = 0; i < 12; i++) { const p = H[Math.min(i, H.length - 1)]; A.setXYZ(i, p[0], S.sill + 0.016, p[1]); }
+      const A = shadow.geometry.attributes.position; A.array.set(shadowShape(d, D, FL, S.sill + 0.016));
       A.needsUpdate = true; };
     const E = [0, 0, 0], lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], LAST = { ex: 1, kRoom: 1, exG: 1, world: false, bake: false };
     return { group, shadow, mats,
@@ -284,7 +322,7 @@ var GARAGE_VIEW = (() => {
       },
       dispose() { group.traverse(m => { if (m.geometry) m.geometry.dispose(); }); for (const m of mats) m.dispose(); for (const k of Object.keys(pack.tex)) pack.tex[k].dispose(); } };
   }
-  return { S, find, load, build, roomFloor, underFloor, light: U };
+  return { S, find, load, build, roomFloor, underFloor, cutFloor, shadowShape, shadowIndex, light: U };
 })();
 if (typeof window !== 'undefined') window.GARAGE_VIEW = GARAGE_VIEW;
 if (typeof module !== 'undefined' && module.exports) module.exports = GARAGE_VIEW;

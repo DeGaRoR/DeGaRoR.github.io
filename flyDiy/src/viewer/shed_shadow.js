@@ -313,7 +313,12 @@ var SHED_SHADOW = (function () {
   function arm(Ls, newSet, why) {
     const SM = R.shadowMap, orig = SM.render;
     armed = { SM, orig };
+    // ONLY THE SHED'S OWN RENDER TAKES THE BAKE (16 Dec, the real card): three runs its shadow pass in EVERY render(), and once the
+    // world has loaded the clouds through the door are marched first in the frame (app.js gviewCloudPre, a full-screen quad's scene):
+    // the one-shot bake was spent on that scene, the static depths stored EMPTY and marked good - the plane's, the trolley's and the
+    // windows' shadows gone from the floor until something moved
     SM.render = function (T, sc, cam) {
+      if (sc !== SC) return orig.call(SM, T, sc, cam);
       disarm();
       try { bake(Ls, newSet, why, L2 => orig.call(SM, L2, sc, cam)); } catch (e) { ST.err = String(e && e.message || e); for (const [, E] of LT) E.valid = false; }
       setLive();

@@ -340,7 +340,7 @@ function careerCrashReset(doc, slot, from) {
   delete d.fleet[slot].damage;
   if (typeof playerWearReset === 'function') d = playerWearReset(d, slot).doc;
   const W = playerWhere(d, slot);
-  const place = W.aero ? (CONTRACT_FIELDS[W.aero] ? CONTRACT_FIELDS[W.aero].name : W.aero) : 'its hangar';
+  const place = W.aero ? (CONTRACT_FIELDS[W.aero] ? CONTRACT_FIELDS[W.aero].name : fieldName(W.aero)) : 'its hangar';
   return { ok: true, doc: d, why: '', where: W, line: { k: 'crash', ok: false, text: contractText('ev.crash', { n: place }) } };
 }
 // the load the tracked contract asks for now (the plate's default cargo): the first open sub's load
@@ -395,7 +395,7 @@ function careerAcceptHook(verdictOf) {
 function careerEventLines(res, before, after) {
   const out = [], T = contractText;
   const title = id => { const r = careerContract(after || before, id) || careerContract(before, id); return r ? T(r.title, contractVars(r)) : id; };
-  const nm = id => (CONTRACT_FIELDS[id] ? CONTRACT_FIELDS[id].name : id);
+  const nm = id => (CONTRACT_FIELDS[id] ? CONTRACT_FIELDS[id].name : fieldName(id));
   const ev = (res && res.events) || [];
   // one line for what moved: a sub inside its finished stage says nothing more, a finished stage inside its finished
   // contract neither

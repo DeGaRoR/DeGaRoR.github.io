@@ -86,6 +86,39 @@ for (const P of PK.packs) {
       if (!(fit < 0)) bad4c++;
       rep.push(s.id + ' (' + (2 * js.HD) + ' x ' + (F.z1 - F.z0) + ' m): cooked ' + (raw > -1e8 ? (raw >= 0 ? '+' : '') + raw.toFixed(2) : 'none') + ' m, stood ' + (fit > -1e8 ? (fit >= 0 ? '+' : '') + fit.toFixed(2) : 'none') + ' m' + (held ? ' (' + held + ' held under)' : '')); }
     ok(!bad4c, '4c ' + P.id + ': no ground or decal over a room\'s slab rises through its floor, as the page stands the scene (WS-055)', rep.join('; ')); }
+  // 4d THE SHED'S OWN SHADOW STAYS OUTDOORS (16 Dec 2026, the user: "the ground looks really dark here"). The sheet that shades the
+  // apron multiplies whatever it is drawn over, and it was drawn over the room's floor too (4 mm under it, its polygonOffset wins):
+  // the lamps' light went dark with the sun's. Measured on the shape the page draws, for suns all round and from 3 to 80 degrees:
+  // no part of it over the room's floor, and outdoors not a square metre of the shadow lost.
+  { const GV = require(path.join(ROOT, 'src', 'viewer', 'garage_view.js')), SH = (worldOf(S.world, S.fixture).C || {}).SHELLS || {}, rep = []; let in4d = 0, lost4d = 0, ctrl = 1e9;
+    // the area of a triangle list inside a rectangle (each triangle clipped to it), and its whole area
+    const area = (A, I, R) => { let a = 0; for (let t = 0; t < I.length; t += 3) { let Q = [0, 1, 2].map(k => [A[3 * I[t + k]], A[3 * I[t + k] + 2]]);
+      if (R) for (const [k, v, s] of [[0, R.x0, -1], [0, R.x1, 1], [1, R.z0, -1], [1, R.z1, 1]]) { const N = []; for (let i = 0; i < Q.length; i++) { const p = Q[i], q = Q[(i + 1) % Q.length], f = s * (p[k] - v), g = s * (q[k] - v); if (f <= 0) N.push(p); if (f * g < 0) { const u = f / (f - g); N.push([p[0] + u * (q[0] - p[0]), p[1] + u * (q[1] - p[1])]); } } Q = N; }
+      let b = 0; for (let i = 0; i < Q.length; i++) { const p = Q[i], q = Q[(i + 1) % Q.length]; b += p[0] * q[1] - q[0] * p[1]; } a += Math.abs(b) / 2; } return a; };
+    for (const s of P.sheds) { const js = J.sheds.find(q => q.id === s.id) || {}, ss = S.sheds.find(q => q.id === s.id) || {}, gal = SH[ss.shell] && SH[ss.shell].galleries, D = { HD: js.HD, HW: js.HW, EAVE: js.EAVE || 6, RIDGE: js.RIDGE, lean: gal ? +gal.lean || 0 : 0 };
+      if (!(js.HD > 0 && js.HW > 0) || !GV.shadowShape) { in4d = 1e9; rep.push(s.id + ': ' + (GV.shadowShape ? 'no dims' : 'the page has no such shape (shadowShape)')); continue; }
+      const F = GV.roomFloor(D), I = GV.shadowIndex(); let hi = 0, lo = 0;
+      for (const el of [3, 8, 20, 34, 55, 80]) for (let az = 0; az < 360; az += 15) { const e = el * Math.PI / 180, z = az * Math.PI / 180, d = [Math.cos(e) * Math.cos(z), Math.sin(e), Math.cos(e) * Math.sin(z)];
+        const cutA = GV.shadowShape(d, D, F, 0), all = GV.shadowShape(d, D, null, 0), inside = area(cutA, I, F), was = area(all, I, F);
+        hi = Math.max(hi, inside); lo = Math.max(lo, Math.abs(area(cutA, I) - (area(all, I) - was)) / Math.max(1, area(all, I))); ctrl = Math.min(ctrl, was); }
+      in4d = Math.max(in4d, hi); lost4d = Math.max(lost4d, lo); rep.push(s.id + ': ' + hi.toFixed(3) + ' m2 over the floor, the shadow outdoors kept to ' + (100 * lo).toFixed(4) + ' %'); }
+    ok(in4d < 0.01 && lost4d < 1e-4, '4d ' + P.id + ': the shed\'s outdoor shadow has no part over the room\'s floor, and keeps all of itself outdoors', rep.join('; '));
+    ok(ctrl > 10 && ctrl < 1e9, '4d CONTROL ' + P.id + ': the same measure sees the uncut shadow over the floor', ctrl.toFixed(0) + ' m2 at the least');
+    // 4e THE APRON'S NEAR PICTURE STAYS OUTDOORS (the same day, the same fault: 1 cm under the floor, its polygonOffset wins): every
+    // decal as the page cuts it - nothing over the room's floor, the rest whole, each new corner's attributes the mix of its triangle's
+    const rep2 = []; let in4e = 0, lost4e = 0, ctrl2 = 0, mix = 0;
+    for (const s of P.sheds) { const js = J.sheds.find(q => q.id === s.id) || {}, ss = S.sheds.find(q => q.id === s.id) || {}, gal = SH[ss.shell] && SH[ss.shell].galleries, F = GV.roomFloor({ HD: js.HD, HW: js.HW, lean: gal ? +gal.lean || 0 : 0 });
+      const c = Math.cos(s.ry), sn = Math.sin(s.ry), dx = J.origin[0] - s.x, dz = J.origin[2] - s.z, R = { c, s: sn, x: dx * c - dz * sn, y: 0, z: dx * sn + dz * c };
+      if (!F || !GV.cutFloor) { in4e = 1e9; rep2.push(s.id + ': ' + (F ? 'the page has no such cut (cutFloor)' : 'no dims')); continue; }
+      const toR = p => { const o = new Float64Array(p.length); for (let i = 0; i < p.length; i += 3) { o[i] = p[i] * c - p[i + 2] * sn + R.x; o[i + 2] = p[i] * sn + p[i + 2] * c + R.z; } return o; };
+      for (const M of J.meshes) { if (M.kind !== 'decal') continue; const get = (a, T, n) => new T(B.buffer.slice(B.byteOffset + a.at, B.byteOffset + a.at + a.n * n));
+        const pos = get(M.pos, Float32Array, 4), idx = M.idx.t === 'u32' ? get(M.idx, Uint32Array, 4) : get(M.idx, Uint16Array, 2);
+        // (a second attribute made of the position itself: what the cut gives a new corner must be that corner's own place)
+        const K = GV.cutFloor({ position: [pos, 3], mix: [Float32Array.from(pos), 3] }, idx, R, F), A0 = toR(pos), A1 = toR(K.A.position[0]), was = area(A0, idx, F), all = area(A0, idx), now = area(A1, K.I, F);
+        K.A.mix[0].forEach((v, i) => { mix = Math.max(mix, Math.abs(v - K.A.position[0][i])); });
+        in4e = Math.max(in4e, now); ctrl2 = Math.max(ctrl2, was); lost4e = Math.max(lost4e, Math.abs(area(A1, K.I) - (all - was)) / all); rep2.push(s.id + ' ' + M.name + ': ' + was.toFixed(0) + ' -> ' + now.toFixed(3) + ' m2 over the floor of ' + all.toFixed(0)); } }
+    ok(in4e < 0.05 && lost4e < 1e-4 && mix < 1e-4, '4e ' + P.id + ': no part of the apron\'s near picture over the room\'s floor, all of it kept outdoors', rep2.join('; '));
+    ok(ctrl2 > 10, '4e CONTROL ' + P.id + ': the same measure sees the cooked picture over the floor', ctrl2.toFixed(0) + ' m2'); }
 }
 // 5 the page's seams
 { const src = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), build = src('tools/build.js'), han = src('src/viewer/hangar.js'), gv = src('src/viewer/garage_view.js'), app = src('src/viewer/app.js');
@@ -100,6 +133,8 @@ for (const P of PK.packs) {
   // (and 24 Nov, GATE PROGRAMS 7: both material sites carry MATLIB's owner argument - the scene's and the shed's shadow)
   ok(/fog: false/.test(gv) && /MATLIB\.make\(THREE, 'basic', Object\.assign\(\{ fog: false \}, p\), 'garage \/ door view \/ scene'\)/.test(gv) && /, 'garage \/ door view \/ shadow'\)\);/.test(gv) && !/MeshStandardMaterial/.test(gv) && !/'std'|'house'|'cut'|'glass'|'glow'/.test(gv) && /customProgramCacheKey = \(\) => 'gview-lit' \+ \(nrm \? '-n' : ''\)/.test(gv),
     '5e the scene\'s materials carry the WORLD\'s light themselves (unlit for three: no room lamp, no probe, no room fog), two program keys at most');
+  ok(/A\.array\.set\(shadowShape\(d, D, FL, S\.sill \+ 0\.016\)\)/.test(gv), '5o the sheet the page draws is that shape, cut to the same floor the ground is held under (shadowShape, roomFloor)');
+  ok(/if \(FL && M\.kind === 'decal'\) \{[^\n]*\n\s*const K = cutFloor\(A, idx, toRoom, FL\);/.test(gv), '5p the page cuts every decal of the scene by the room\'s floor (cutFloor)');
   ok(/GV_LAST = \[day, /.test(han) && /if \(GV_LAST && B\.update\) B\.update\(GV_LAST\[0\], GV_LAST\[1\]\)/.test(han), '5g a scene that lands takes the last day of the room at once (it stood black at the boot hour until the clock moved)');
   // THE DOOR VIEW AS THE GAME SHOWS IT (the user, 22 Nov: "why are we not just using the same method?")
   { const rw = src('src/viewer/render_world.js');

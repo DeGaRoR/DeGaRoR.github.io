@@ -22,7 +22,11 @@
 // heavy loop round-robin); the gate passes only when every shard passed and
 // the shards' partition lines agree. A row's `weight` is the slots it takes
 // (PILOTMATRIX runs its own 4-job pool). --jobs=1 sorts nothing and shards
-// nothing: the sequential battery, in this order, as before.
+// nothing: the sequential battery, in this order, as before - BUT a row
+// declared `shardAlone: true` is still run as its N shards, one after the
+// other, each with its own timeout: a gate whose whole run is longer than the
+// 1800 s cut gives a verdict per shard, never a CUT (REDS 14 Dec, A0: TAXICLEAR
+// run alone on the cloud was cut at 1800 s on both sides, hotfix 173).
 const { spawn } = require('child_process');
 const fs = require('fs');
 const os = require('os');
@@ -58,6 +62,8 @@ const GATES = [
   { id: 'PLOTQUERY', file: '_plotquery_check.js', tier: 'core' },
   { id: 'PATCHBOUNDS', file: '_patchbounds_check.js', tier: 'core' },
   { id: 'PACECADENCE', file: '_pacecadence_check.js', tier: 'core' },
+  // EVEN-WAIT (perf lead, 16 Dec): under the 30 cap a 17-31 ms frame is followed by one on time (?evenwait=1, off by default)
+  { id: 'EVENWAIT', file: '_evenwait_check.js', tier: 'core' },
   // STEADY-20 (the user 14 Dec): the even 20 under the 30 cap when most frames miss 33 ms - app.js PACE in a vm on a modelled 60 Hz screen
   { id: 'STEADY20', file: '_steady20_check.js', tier: 'core' },
   { id: 'SCENERYLIGHTS', file: '_scenerylights_check.js', tier: 'core' },
@@ -80,6 +86,8 @@ const GATES = [
   // PHYSICS PERF (2026-09-24): hyp2 / hyp3 are Math.hypot to the bit - the solver's hot loops call
   // them, and the trajectory is the same bits only while they are; seconds
   { id: 'HYPOT', file: '_hypot_check.js', tier: 'core' },
+  // WS-391: the members' loop two at a time (WebAssembly) and the flat loop are the plain loop to the bit, flown and crashed; ~2.5 min
+  { id: 'BEAMSIMD', file: '_beamsimd_check.js', tier: 'core', wall: 150 },
   // G580: the integrator's step on the springs, the dampers it can carry - never above the old rule,
   // every cut damper overdamped, the network inside the stability margin (4 000-pass eigenvalues); ~15 s
   { id: 'SUBSTEP', file: '_substep_check.js', tier: 'core' },
@@ -186,7 +194,7 @@ const GATES = [
   { id: 'PILOTACT', file: '_pilotact_check.js', tier: 'core', weight: 3, wall: 300 },
   // G710: the way out of every Jolene stand bent round the parked aeroplanes (planned, for the stock
   // build's and the aluminium C172's span, and flown off HOME's stand past the Cub); ~40 s
-  { id: 'TAXICLEAR', file: '_taxiclear_check.js', tier: 'core', shards: 4, wall: 400 },   // MILL-TAXI G1925-G1929: + every stand and route against every solid thing (the cook's grids, props, cars, trunks), the procedural seeds, the mill flown; G2490 ALTIPORT-TAXI: + 11 the turn-around from where a landing stopped (sections 1-10 one job in shard 0)
+  { id: 'TAXICLEAR', file: '_taxiclear_check.js', tier: 'core', shards: 4, shardAlone: true, wall: 400 },   // MILL-TAXI G1925-G1929: + every stand and route against every solid thing (the cook's grids, props, cars, trunks), the procedural seeds, the mill flown; G2490 ALTIPORT-TAXI: + 11 the turn-around from where a landing stopped (sections 1-10 one job in shard 0)
   // G1965-G1974 ISLAND-TOUR: the strips (the approach census against the forest the fill plants, the turn pads, the
   // mine's apron; ~1 min, shard 0) and THE TOUR - the user's Cub, the aluminium C172 and the float Cessna round every
   // location they may use, damage ON, landing, turning round on the pad, taking off, back at HOME (one tour a shard,
@@ -287,7 +295,7 @@ const GATES = [
   // TOW-LAUNCH phase 3: THE GLIDER AUTO-TOW - the motorglider (engine off) on 400 m of line behind the Conquer down Jolene
   // AFB's 13/31 (src/vehicle/tow.js: the line through sim.onSubstep + sim.impulse, no solver change): lift-off, the climb,
   // the release at the top, the glide; the pilot's key; a weak link that breaks; the line's cost a frame; ~1 min
-  { id: 'TOW', file: '_tow_check.js', tier: 'core', shards: 3, wall: 1800 },   // REDS 13 Dec: ~1790 s whole on the box (cut at 1800 s) - three shards, the longest ~1020 s (CIRCUIT archaeopteryx)
+  { id: 'TOW', file: '_tow_check.js', tier: 'core', shards: 3, shardAlone: true, wall: 1800 },   // REDS 13 Dec: ~1790 s whole on the box (cut at 1800 s) - three shards, the longest ~1020 s (CIRCUIT archaeopteryx)
   { id: 'TRAILER', file: '_trailer_check.js', tier: 'core', wall: 140 },
   // STABILATOR (1 Dec, the user: "another option as a stab type" - the PA-28's and the Jodel D112's all-moving tailplane):
   // absent = the elevator to the bit; a stabilator on the elevator's footing (its travel x K, matched = the default
@@ -446,7 +454,7 @@ const GATES = [
   // builds); a taxi into a trunk dents, a 30 m/s flight into one crashes with a wing broken; reset heals. Three builds at once.
   // G1833 (DMG-D2a): flown on THE CERTIFICATE's limits (the game's, with the layer on): the load test clean to its limit and
   // held at its ultimate, the pull read to the limit; `--physics` flies D1a's physics limits as before
-  { id: 'TREECRASH', file: '_treecrash_check.js', tier: 'core', weight: 3, shards: 3, wall: 1300 },   // REDS 13 Dec: three shards (the 1800 s wall on both sides; the gate's header)   // (G2354: + the 30 m/s ensembles)
+  { id: 'TREECRASH', file: '_treecrash_check.js', tier: 'core', weight: 3, shards: 3, shardAlone: true, wall: 1300 },   // REDS 13 Dec: three shards (the 1800 s wall on both sides; the gate's header)   // (G2354: + the 30 m/s ensembles)
   // G1810-G1817 (DMG-D1a MEMBERS): the seams and the break groups (closed sets, in the generator and in the solver), Euler on
   // the tube members, the seam rules, spruce's ragged break, the kink floor, nothing armed parked, and the break order on
   // the bench to destruction and in the trunk flights (the first group to let go is a fitting's). Three builds at once
@@ -526,7 +534,7 @@ const GATES = [
   // DMG-D4b: what the GPU holds after a wreck is what the CPU holds (the page in node, the worker: crash -> the shed ->
   // roll-out; every drawn buffer of the flown model shadowed off the GL, GPU copy = CPU array; damage off: no extra upload).
   // The hybrid bake's folds are not made in node (no GPU bake): their heal upload is box-proved, not gated here
-  { id: 'DMGUPLOAD', file: '_dmg_upload_check.js', tier: 'full', weight: 3, shards: 3, wall: 900 },   // REDS 13 Dec: three shards (the 1800 s wall on both sides; the gate's header)   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 29.6 min a core run for a narrow check; the nightly --all runs it
+  { id: 'DMGUPLOAD', file: '_dmg_upload_check.js', tier: 'full', weight: 3, shards: 3, shardAlone: true, wall: 900 },   // REDS 13 Dec: three shards (the 1800 s wall on both sides; the gate's header)   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 29.6 min a core run for a narrow check; the nightly --all runs it
   // GATE DMGCRASHUI (DMG-D4b, train 41): after a crash the crew is never drawn outside the wreck, a damaged aeroplane is not
   // certified (sim.damage().structural, the same inline and under the worker), and the card names it - worker and inline
   { id: 'DMGCRASHUI', file: '_dmg_crash_ui_check.js', tier: 'full', weight: 3, wall: 900 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 10.4 min a core run for a narrow check; the nightly --all runs it
@@ -653,6 +661,8 @@ const GATES = [
   // terrainH at the stand and the taxi (the Cub, the metal Cessna) and per boot step; tools/perf/framecost_baseline.json.
   // Two page runs in parallel child processes (weight 2; ~3 min and ~3.6 GB each on a 4-core cloud box)
   { id: 'FRAMECOST', file: '_framecost_check.js', tier: 'core', weight: 2, wall: 180 },
+  // CABIN-FAR (WS-299): the cabin simplified outside the cockpit; the cockpit view draws what it did (node pages, on and ?cabinfar=0)
+  { id: 'CABINFAR', file: '_cabinfar_check.js', tier: 'core', weight: 2, wall: 600 },
   // WS-299 GAUGECULL: the panel's moving parts under 4 px are not drawn outside the cockpit; the cockpit draws what it did (two node pages, ON and ?gaugecull=0, compared)
   { id: 'GAUGECULL', file: '_gaugecull_check.js', tier: 'core', weight: 2, wall: 600 },
   { id: 'ROUNDTRIP', file: '_roundtrip_check.js', tier: 'core', wall: 800 },
@@ -667,6 +677,7 @@ const GATES = [
   // build, the end state one refined mesh a strip, unmerged. Two page processes one after the other
   { id: 'STRIPWORKER', file: '_stripworker_check.js', tier: 'core', wall: 480 },
   { id: 'ROADLOD', file: '_roadlod_check.js', tier: 'core' },   // ROAD-FAR-LOD (13 Dec): the merged road's index composed far/near under the far-strip law's three steps (full / coarse 450 m / auto 450 m x the view's factor); node only
+  { id: 'SMALLFAR', file: '_smallfar_check.js', tier: 'core' },   // SMALL-FAR (20 Dec): a guard rail, a house's trim, a yard's prop too small to be seen is not drawn (its layer, never visible); node only
   { id: 'STRIPINC', file: '_stripinc_check.js', tier: 'core', wall: 300 },   // WS-132: after a scenery edit, the strips stood again one by one = a full repaint, strip by strip; unmerged at load
   // PERF-WORLDBUILD (22 Nov 2026): the premises' patch sampled from the house worker's answers (?patchw=1) is the page's own,
   // byte for byte, every chunk read from the worker; the other families untouched. Two page processes one after the other
@@ -781,6 +792,9 @@ const GATES = [
   // widens until it swallows the cowl - its polygons, the corner, the mirrors, the whitelisted formula parser (a refuse
   // table), every saved build's kit layers byte-identical to pre-stroke master, the chequer's 64 x 64
   { id: 'LIVERYSTROKE', file: '_livery_stroke_check.js', tier: 'core', wall: 20 },
+  // TEN LAYERS (LIVERY-10, 16 Dec): 22 slots of three vec4, where layers 6-10 are drawn (a page the aeroplane leaves unused, cut
+  // in four when they run out) over every combination, nothing dropped, the packing, a page changing hands; eleven mutants
+  { id: 'LIVERY10', file: '_livery10_check.js', tier: 'core', wall: 30 },
   // THE WEATHERING (G345): the module's GLSL rules, its tables, its load order
   { id: 'WEATHER', file: '_weather_check.js', tier: 'core' },
   // THE SURFACE FIELD (G66): the coordinate AEROSKIN tiles and structures on
@@ -839,7 +853,7 @@ const GATES = [
   // "do the mains stand off the centreline", the crew layer no longer re-runs on every tick of the gear's station) - per
   // aeroplane and derived row, three walks from the same aeroplane (ON, OFF, OFF: the two OFF name the noise), the scene's
   // fingerprint and the resolved spec; core: the DC-3-alike and the Super Petrel, full: every aeroplane a player can open
-  { id: 'DERIVED', file: '_derived_check.js', tier: 'core', shards: 18, wall: 2400 },   // REDS 16 Dec: an aeroplane a process, 18 shards (the gate's header) - one process for the list was killed by memory on 16 GB and overran 1800 s
+  { id: 'DERIVED', file: '_derived_check.js', tier: 'core', shards: 18, shardAlone: true, wall: 2400 },   // REDS 16 Dec: an aeroplane a process, 18 shards (the gate's header) - one process for the list was killed by memory on 16 GB and overran 1800 s
   // PERF-SLIDERS: the dash's gear selector placed by the cheap search (_panel_gen.js placeGear: the plate's outline asked
   // once a column) stands where the plain search put it - 2 000 random dashes, the old function kept in the check
   { id: 'PANELGEAR', file: '_panel_gear_check.js', tier: 'core', wall: 120 },
@@ -1233,6 +1247,9 @@ const GATES = [
   // generators, the page's placement code lifted from render_premises.js: a red here is a STALE cook - re-cook), the
   // cooked raster loads under the flag and reads the lazy raster to 0.05 mm, a stale cell is refused (~3 min)
   { id: 'PREMCOOK', file: '_premcook_check.js', tier: 'core', wall: 200 },
+  // A REFUSED FILE COSTS THAT FILE (WS-402): the page's island loader and both workers over a scripted server (503, a cut body, 404, every
+  // cell refused), and the ground with one cooked cell missing against the full cook and the ground without one (~2 min, reads the BUILT page)
+  { id: 'COOKRETRY', file: '_cookretry_check.js', tier: 'core', wall: 200 },
   // THE TOWN ON TEXTURE ARRAYS (G574): house_tarr.js's shader edits on r186's own program after the house
   // generator's real hooks, the classify by hook identity, the merge (world, the sag baked, one slot a finish), the
   // host's wiring (~2 s)
@@ -1305,6 +1322,7 @@ const GATES = [
   // front; rain and water wash it; seeded (~12 s; --selftest, --show)
   { id: 'DEPOSITCOST', file: '_depositcost_check.js', tier: 'core', wall: 10 },   // PERF-LEAD 10 Dec: the mud and dust blurred only where there can be any (22 ms every 0.25 s of a roll) - the old function's numbers to the bit
   { id: 'MIRROWN', file: '_mirrown_check.js', tier: 'core', wall: 20 },   // PERF-LEAD 10 Dec: the water's mirror captured only for the water that can read it (?mirown=1, off)
+  { id: 'HULLOVER', file: '_hullover_check.js', tier: 'core', wall: 20 },   // PERF-LEAD 16 Dec: the aeroplane's own reflection only where the drawn water can show it (?hullover=0: the lake's whole box, as before)
   { id: 'MUDDEPOSIT', file: '_muddeposit_check.js', tier: 'core', wall: 45 },
   { id: 'GFXLOOK', file: '_gfxlook_check.js', tier: 'core', wall: 10 },   // GROUND-FX: the dust and the mud in the world editor (16 Nov)
   // SNOW-MUD FINISH (15 Nov): THE CUB, THE C172 (list:50) AND THE PC-6 FLOWN ON MUD - the pilot's circuits from HOME on
@@ -1346,11 +1364,13 @@ const GATES = [
   // the ground paths and a 5 % surface in 'map' (core, ~1 min); under --all the fill's own trees in the page harness per
   // variant and the circuits flown in 'map' (~20 min). WEIGHT 4, THE WHOLE POOL: its page children (up to 6 GB heap each,
   // one at a time) beside ROUNDTRIP's page and an ARCHETYPES shard took a 15 GB cloud box out of memory (measured)
-  { id: 'RWYTREES', file: '_rwytrees_check.js', tier: 'core', weight: 4, shards: 4, wall: 1200 },   // (AFB39: shard 0 the core and the pages, 1-3 a circuit each - the whole met the 1 800 s limit on a cloud worker)
+  { id: 'RWYTREES', file: '_rwytrees_check.js', tier: 'core', weight: 4, shards: 5, wall: 1200 },   // (AFB39: the whole met the 1 800 s limit on a cloud worker; REDS 19 Dec: shard 0 the core, 1 the pages, 2-4 a circuit each - the core and the pages together took 1 775 s)
   { id: 'COVERBOOT', file: '_coverboot_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-152: the cover ring's boot block runs to its end (rockSync lost in L40F, 17 Nov)
   { id: 'ROCKMAP', file: '_rockmap_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-139: the far rock map awake, the ring's own rocks, its cost
+  { id: 'ROCKDARK', file: '_rockdark_check.js', tier: 'core' },   // R1 (19 Dec): a far stone's mark and a strip stone's shade, at most 15 % under the ground round them; the shade fits its stone
   { id: 'IMPHOLD', file: '_imphold_check.js', tier: 'core', wall: 30 },   // WS-171: a forced EMPTY / BLACK impostor bake keeps its species' far cards hidden (never black), the retry scheduled
   { id: 'NOCONES', file: '_nocones_check.js', tier: 'core', wall: 1200 },   // WS-171 reopened (7 Dec): the game never draws the cone trees - the fill's settle hook always registered (before / inside / after the build's fill yield), a SwiftShader boot with the tree maps held: no cone drawn, the real trees take over
+  { id: 'TREESHEETS', file: '_treesheets_check.js', tier: 'core', wall: 3600 },   // A0 15 Dec: the far trees' sheets are the ones a tree can be planted with, all of them and no other (32 on the island, were 49 after IMP-SHARE); a planted tree without its sheet fails; the developer slider makes the stand sheets
   { id: 'IMPSHARE', file: '_impshare_check.js', tier: 'core', wall: 1200 },   // IMP-SHARE (Perf Lead 16 Dec, the 3 GB card): the dead trees' stand and snag draw the rungs' flat picture - each baked afresh equals it byte for byte - no empty layer held, every row its own cut and size
   // THE SCENERY'S LIFE (2026-09-23): the procedural kit, the placement laws on a synthetic premises, the draw's
   // distances, the hooks (~1 s)
@@ -1739,7 +1759,7 @@ const skipped = GATES.filter(g => !(only && !only.includes(g.id)) && coreOnly &&
 // one job per gate, or per shard when the pool can use them
 const jobList = [];
 for (const g of selected) {
-  const n = jobs > 1 && g.shards > 1 ? g.shards : 1;
+  const n = (jobs > 1 || g.shardAlone) && g.shards > 1 ? g.shards : 1;   // (shardAlone: the header - REDS 14 Dec)
   for (let i = 0; i < n; i++) {
     const key = n > 1 ? `${g.id}/${i}` : g.id;
     const rec = wallTab[key] && wallTab[key][mode];

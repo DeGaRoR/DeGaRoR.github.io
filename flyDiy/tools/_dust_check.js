@@ -7,6 +7,9 @@
 //   2. THE WEATHER   a dry take-off raises a cloud that outlives 30 s; damp raises less; wet raises no dust and throws mud
 //   3. THE SOURCES   the run-up's blast alone raises dust (V = 0); a landing raises less than a take-off; paved raises none;
 //                    a puddle throws mud, never dust
+//   3c. PAVED UNDER THE WHEELS (the user 21 Dec: "pacific is tarmac, but it emits dust like gravel") the page's own class
+//                    lookup on Jolene's record: every point the wheels feel PAVED raises the paved class (Pacific read SAND:
+//                    its sand area held the runway deeper than the runway did); there no grit and next to no dust, prop wash too
 //   4. THE POOLS     never past their size; old puffs merge (a take-off is tens of puffs); every tier
 //   5. THE DRAW      on the real three (no GL): one batch, far to near, the live count drawn, the near fade when the cover
 //                    passes the tier's budget, nothing drawn when nothing lives
@@ -24,7 +27,7 @@ const DUST = require('../src/viewer/dust.js');
 global.MATLIB = require('../src/viewer/matlib.js');   // the batch's material comes from the library (AS4a), as in the page
 let fails = 0, checks = 0; let THREE_OK = null;
 const ok = m => { checks++; console.log('  ok   ' + m); }, fail = m => { checks++; fails++; console.log('  FAIL ' + m); };
-const yes = (c, m) => (c ? ok : fail)(m);
+const yes = (c, m, why) => (c ? ok : fail)(m + (!c && why ? ' - ' + why : ''));
 const T0 = Date.now();
 
 console.log('1. the wiring');
@@ -129,6 +132,60 @@ console.log('3. the sources');
     st.props.push({ x: x + 1.5, y: 1.3, z: 0, ax: 1, ay: 0.02, az: 0, R: 0.92, wash: washOf(V, 1) }); return st; };
   const tx = run(taxiS, { T: 10 }), rl = run(rollS, { T: 10 });
   yes(tx.massEnd > 0 && tx.massEnd < 0.2 * rl.massEnd, 'a taxi (6 m/s, 0.3 power) raises little (the user, 9 Nov): ' + tx.massEnd.toFixed(0) + ' vs the 20 m/s roll: ' + rl.massEnd.toFixed(0) + ' over 10 s'); }
+
+// ---- 3c. PAVED UNDER THE WHEELS (PAVED-DUST, the user 21 Dec ~02:50: "pacific is tarmac, but it emits dust like gravel"): the
+// page's own class lookup (app.js dustMake env.cls and its tables, lifted as written) on the island's own record (Jolene,
+// composed in node): every point of a strip, a road or a paved polygon whose surface the wheels feel PAVED (5) raises the paved
+// class. It read SAND at Pacific Airfield: pavedAt answers the pavement a point lies DEEPEST in, and the user's sand area a54
+// holds the whole runway and taxiway deeper than the 30 m runway does. Then the paved class at Pacific through the sources: a
+// take-off, a landing's touch-down and a run-up's prop wash throw no grit and raise next to no dust
+console.log('3c. paved under the wheels (Pacific, every paved strip, road and apron of Jolene)');
+{
+  global.CORE_MATH = global.CORE_MATH || require('./flight_core').CORE_MATH;
+  const PM = require('../src/core/27_premises.js'), a = src('src/viewer/app.js'), grab = re => { const m = a.match(re); return m ? m[0] : null; };
+  const T = [grab(/const DUST_SURF = \[[^\]]*\];/), grab(/const DUST_CLS = \{[^}]*\};/), grab(/const DUST_BY_CODE = \{[^}]*\};/)];
+  const C = grab(/\n {6}cls\(x, z\) \{\n[\s\S]*?\n {6}\},\n/), LINE = /\n {8}if \(s === 5\) return DUST_CLS\.paved;/;
+  yes(T.every(Boolean) && !!C, 'the page\'s own class lookup (app.js dustMake env.cls) and its tables found');
+  if (T.every(Boolean) && C) {
+    const mk = (body, world) => new Function('world', T.join('\n') + '\nreturn { ' + body.trim().replace(/,$/, '') + ' };')(world);
+    const O = PM.compose(JSON.parse(src('tools/fixtures/island_jolene.json')), { terrainH: () => 10, waterH: () => -Infinity }, { noPlace: true });
+    const world = { surface: (x, z) => { const s = O.surfaceAt(x, z); return s >= 0 ? s : 0; }, premises: { overlay: O } };
+    const env = mk(C, world), old = mk(C.replace(LINE, ''), world), NM = DUST.CLASSES, PAVED = NM.indexOf('paved');
+    // the points: every land strip along its length every 20 m on the centreline and 1 m in from each edge, every road's line
+    // every 20 m, every paved polygon's corners pulled 1 m toward its middle; kept where the wheels feel PAVED
+    const L = O.rec.layers, pts = [];
+    for (const r of L.runways) { if (!r.c || +r.surface === 4 || r.look === 'none') continue;
+      const d = [Math.cos(r.hdg), Math.sin(r.hdg)], n = [-d[1], d[0]];
+      for (let u = -r.len / 2 + 5; u <= r.len / 2 - 5; u += 20) for (const v of r.wid > 3 ? [0, r.wid / 2 - 1, 1 - r.wid / 2] : [0])
+        pts.push({ id: r.id, lx: r.c[0] + d[0] * u + n[0] * v, lz: r.c[1] + d[1] * u + n[1] * v }); }
+    for (const rd of L.roads) for (let i = 1; i < (rd.pts || []).length; i++) { const p = rd.pts[i - 1], q = rd.pts[i], len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      for (let s = 0; s < len; s += 20) pts.push({ id: rd.id, lx: p[0] + (q[0] - p[0]) * s / len, lz: p[1] + (q[1] - p[1]) * s / len }); }
+    for (const pp of O.pavePolys) { let cx = 0, cz = 0; for (const q of pp.poly) { cx += q[0] / pp.poly.length; cz += q[1] / pp.poly.length; }
+      for (const q of pp.poly) { const dl = Math.hypot(cx - q[0], cz - q[1]) || 1; pts.push({ id: pp.id, lx: q[0] + (cx - q[0]) / dl, lz: q[1] + (cz - q[1]) / dl }); } }
+    let n5 = 0; const bad = [], was = new Map(), pac = { n: 0, bad: 0, old: 0, oldAs: new Map() };
+    for (const p of pts) {
+      const w = O.frame.toWorld(p.lx, p.lz); if (world.surface(w[0], w[1]) !== 5) continue;
+      n5++; const ci = env.cls(w[0], w[1]), co = old.cls(w[0], w[1]);
+      if (ci !== PAVED) bad.push(p.id + ' (' + p.lx.toFixed(0) + ', ' + p.lz.toFixed(0) + ') ' + (NM[ci] || 'none'));
+      if (co !== PAVED) was.set(p.id, (was.get(p.id) || 0) + 1);
+      if (p.id === 'w20') { pac.n++; if (ci !== PAVED) pac.bad++; if (co !== PAVED) { pac.old++; pac.oldAs.set(NM[co] || 'none', (pac.oldAs.get(NM[co] || 'none') || 0) + 1); } }
+    }
+    const rw = L.runways.find(r => r.id === 'w20');
+    yes(!!rw && /^(asphalt|concrete|worn)$/.test(rw.look) && pac.n >= 150 && pac.bad === 0,
+      'Pacific Airfield (w20, ' + (rw ? rw.look : '?') + '): all ' + pac.n + ' of its points the wheels feel paved raise the paved class', bad.filter(s => /^w20 /.test(s)).slice(0, 4).join('; '));
+    yes(pac.old >= 100, 'the row bites: without the PAVED line the same lookup read ' + pac.old + ' of them as ' + Array.from(pac.oldAs).map(e => e[1] + ' ' + e[0]).join(', ') + ' (the user\'s report)');
+    yes(n5 >= 2000 && !bad.length, 'every paved strip, road and apron of Jolene: ' + n5 + ' points the wheels feel paved, ' + bad.length + ' raise another class', bad.slice(0, 6).join('; '));
+    console.log('       (the fix changes ' + Array.from(was.values()).reduce((s, v) => s + v, 0) + ' of them, on ' + was.size + ' pavements: ' +
+      Array.from(was).sort((x, y) => y[1] - x[1]).slice(0, 10).map(e => e[0] + ' ' + e[1]).join(', ') + ')');
+    // the class Pacific's centre line now reads, through the sources
+    const c0 = O.frame.toWorld(rw.c[0], rw.c[1]), ciP = env.cls(c0[0], c0[1]);
+    const dirtT = run(takeoff, { T: 20 }), dirtL = run(landing, { T: 20 }), dirtR = run(runup, { T: 15 });
+    const pT = run(takeoff, { T: 20, cls: ciP }), pL = run(landing, { T: 20, cls: ciP }), pR = run(runup, { T: 15, cls: ciP });
+    yes(ciP === PAVED && pT.maxG === 0 && pL.maxG === 0 && pR.maxG === 0, 'Pacific\'s centre line (' + (NM[ciP] || 'none') + '): no grit thrown by a take-off, a touch-down or a run-up\'s prop wash (' + pT.maxG + ', ' + pL.maxG + ', ' + pR.maxG + ' grit)');
+    yes(pT.massEnd < 0.05 * dirtT.massEnd && pL.massEnd < 0.05 * dirtL.massEnd && pR.massEnd <= 0.05 * dirtR.massEnd,
+      'and next to no dust (under 5 % of a dirt strip\'s): take-off ' + pT.massEnd.toFixed(2) + ' vs ' + dirtT.massEnd.toFixed(1) + ', touch-down ' + pL.massEnd.toFixed(2) + ' vs ' + dirtL.massEnd.toFixed(1) + ', prop wash ' + pR.massEnd.toFixed(2) + ' vs ' + dirtR.massEnd.toFixed(1) + ' optical m^2');
+  }
+}
 
 console.log('4. the pools');
 {

@@ -22,7 +22,7 @@
 //     2 x 2 quad's derivatives would mix two scales: the grain is off there anyway). No normal array, no roughness:
 //     the ring's material is lit as the plain ground's is.
 //   - one projection a pixel: the facet's dominant plane (top, or the side it faces) - no triplanar sum.
-//   NOT IN S0 (named, each a later stage's): the normals and roughness (S1), the second code's set and the pools (S2),
+//   NOT IN S0 (named, each a later stage's): the normals and roughness (S1), the second code's set (S2; the pools: WS-364, stage 2, below),
 //   the far sets and the near / far band (S3), a type's 2nd / 3rd sets, the per-texel recolour, R1's rock (S4), the
 //   beach's sea-facing turn, the wet margins of the banks.
 //
@@ -48,6 +48,10 @@ const GROUND_V2 = (() => {
   // stage 1 with the dominant set's texture worn in COLOUR, not its luminance alone - the same 3 fetches at the 256 px level,
   // the texel over its set's mean rgb (uV2Set.w packs the mean's chroma), so the plain colour stays the area's mean and the
   // texture's own colours (the moss in the gravel, the needles on the floor) show near
+  // THE BOG'S PONDS (WS-364, the user's pictures of 16 Dec: whole ponds beside HOME were dry meadow on 'textured'): stage 2 draws them as the splat
+  // does - the same mask (gfPoolAt, its edge and margin with the distance, the level-place ramp), the same still water, the same 0.03 gloss - on the
+  // pixel's share of muskeg (3) and scrub (7; not its dense part, 14, nor the bank). Registers only, no fetch. Stages 0 and 1 have none yet
+  const POOLS = [2];
   const STAGES = [0, 1, 2];
   // the set mean's chroma (rgb over its luminance; g follows from the luminance) packed in one float: r8 x 256 + b8, 4 / 255 a step
   const chromaPack = c => { const l = Math.max(1e-4, lumOf(c)), q = v => Math.max(0, Math.min(255, Math.round(v / l * 63.75))); return q(c[0]) * 256 + q(c[2]); };
@@ -66,6 +70,10 @@ const GROUND_V2 = (() => {
       // x the mip bias over the splat's (1 = the 256 px level), y the grain's strength, z / w the tile's span in pixels
       // where the grain fades in (none under z, whole from w), so a tile of a few pixels costs no fetch
       uV2K: { value: V4(1, 1, 4, 10) },
+      // FAR-DETAIL (WS-392, the user 19 Dec: "drops detail far too quickly, and we end up with visible plain colours"): past the
+      // distance where a tile is small on the screen the same texture goes on at 4 x its size, then 16 x ... two sizes crossed, so a
+      // tile always spans some pixels. x on / off, y the pixels a tile spans at least (pixE below), z the strength kept on the larger sizes, w the largest size (a power of 4)
+      uV2O: { value: V4(1, 64, 1.35, 4) },
       uV2On: { value: 0 },   // the splat's R.on: off = the stack alone (F8's splat switch)
       // S0.2: each code's sets as the splat resolves them (near: uSMatA under uSNearN; far: uSMatF, an absent far set its
       // near one, under uSFarN) - rgb the set's graded mean, w 1 when the set is drawn (A's always, -1 for no code)
@@ -130,14 +138,14 @@ const GROUND_V2 = (() => {
   }`;
   // G: GROUND_FIELDS (its GLSL and constants) - stage 1 needs it; without it stage 1 compiles as stage 0
   const glslCommon = (stage, G) => {
-    const patch = stage >= 1 && G && G.glsl && G.C && G.C.mix;
+    const patch = stage >= 1 && G && G.glsl && G.C && G.C.mix, pools = patch && POOLS.includes(stage);
     return `${stage >= 2 ? '\n#define V2_TEX' : ''}
   uniform highp sampler2DArray uSplat;
   uniform float uSplatOn, uV2On;
   uniform vec4 uSSplit, uSSplit2, uSDist, uSDist2, uSHex, uSFilt, uSCon, uSBank, uSBank2;
   uniform vec2 uSSeam;
   uniform vec4 uV2Col[${NCODE}], uV2Set[${NCODE}], uV2Far[${NCODE}];
-  uniform vec4 uV2K;
+  uniform vec4 uV2K, uV2O;
   float gV2fb = 0.0;   // S0.1: the near -> far crossing at this pixel (the splat's detail band, uSDist.x .. y)
 ${patch ? `#define V2_PATCH
   uniform vec4 uSMatM[${NCODE}], uSVary[${NCODE}];
@@ -162,7 +170,11 @@ ${patch ? `#define V2_PATCH
     return c;
   }` : `
   vec3 v2C(int i){ return mix(uV2Col[i].rgb, uV2Far[i].rgb, gV2fb); }`}
-  // (the splat's outputs the hook's normal / roughness splices would read: a v2 program has none of those splices)
+${pools ? `#define V2_POOLS
+  uniform vec4 uSPud, uSPud2;
+  uniform vec2 uSNrm;
+  float gV2pool = 0.0, gV2poolR = 0.05;   // the open water's share here and its roughness: the hook reads them (glslRough)
+` : ''}  // (the splat's outputs the hook's normal / roughness splices would read: a v2 program has none of those splices)
   // THE FOUR SLOTS of the 2 x 2 kernel (code, weight), in registers: no array written at a computed index
   int gV2k0 = -1, gV2k1 = -1, gV2k2 = -1, gV2k3 = -1;
   float gV2w0 = 0.0, gV2w1 = 0.0, gV2w2 = 0.0, gV2w3 = 0.0, gV2sea = 0.0;
@@ -224,6 +236,9 @@ ${patch ? `#define V2_PATCH
     vec2 xz = vWPi.xz, p = xz;
     float slope = degrees(acos(clamp(nGeo.y, 0.0, 1.0)));
     float pixM = max(length(fwidth(vWPi.xz)), 1e-4);   // here, before any branch: the derivative is the whole quad's
+    // FAR-DETAIL: the footprint as the sampler sees it (16 x anisotropic): its long side over 8, never under its short one - at a
+    // grazing angle (a runway's sides from the cockpit) the tile keeps its own size further out
+    float pixE; { vec2 ax = dFdx(vWPi.xz), ay = dFdy(vWPi.xz); float ll = max(length(ax), length(ay)); pixE = max(max(ll * 0.125, abs(ax.x * ay.y - ax.y * ay.x) / max(ll, 1e-5)), 1e-4); }
     if (uSSplit2.z > 0.0) { vec2 q = xz / 23.0; p += (vec2(gVnoise(q), gVnoise(q + 77.0)) - 0.5) * 2.0 * uSSplit2.z; }
     // THE 2 x 2 KERNEL: the four cell centres round the point, bilinear (one tap on a one-code cell)
     vec2 g = (p - uGGrid.xy) / uGCell - 0.5;
@@ -288,12 +303,20 @@ ${patch ? `#define V2_PATCH
       int dc = v2DomOf(dom, sC, sO, sD, bank);
       vec4 L = uV2Col[dc], S = uV2Set[dc];
       // the grain fades in where a tile spans uV2K.z .. w pixels, and out across a border (the dominant's share 0.45 .. 0.65)
-      float k = uV2K.y * smoothstep(uV2K.z, uV2K.w, S.x / pixM) * smoothstep(0.45, 0.65, wd);
+      // (FAR-DETAIL: f = how many times 4 x the tile must grow to span uV2O.y pixels; size A takes the even powers, B the odd ones, each
+      // changes only where the other one has the whole weight - no seam in the derivatives)
+      float f = uV2O.x > 0.5 ? clamp(0.5 * log2(max(pixE * uV2O.y / S.x, 1.0)), 0.0, uV2O.w) : 0.0, fl = min(floor(f), uV2O.w - 1.0);
+      float fr = smoothstep(0.25, 0.75, f - fl), odd = mod(fl, 2.0), oA = fl + odd, oB = fl + 1.0 - odd, wB = odd > 0.5 ? 1.0 - fr : fr;
+      float sA = S.x * exp2(2.0 * oA), sB = S.x * exp2(2.0 * oB);
+      float k = uV2K.y * (uV2O.x > 0.5 ? mix(1.0, uV2O.z, min(f, 1.0)) : smoothstep(uV2K.z, uV2K.w, S.x / pixM)) * smoothstep(0.45, 0.65, wd);
       if (L.w >= 0.0 && k > 0.01) {
         // ONE PROJECTION: the facet's dominant plane (flat ground: the top)
         vec3 an = abs(nTri);
         vec2 st = an.y >= max(an.x, an.z) * 1.2 ? vWPi.xz : (an.x > an.z ? vWPi.zy : vWPi.xy);
-        vec3 tx = v2Grain(L.w, st / S.x, S.z < 0.5 && uSHex.y > 0.5);
+        bool hx = S.z < 0.5 && uSHex.y > 0.5;
+        vec3 tx = vec3(0.0);
+        if (wB < 0.999) tx = v2Grain(L.w, st / sA, hx);
+        if (wB > 0.001) tx = mix(tx, v2Grain(L.w, st / sB, hx), wB);
         float r = gLuma(tx) / S.y;
         float ck = mix(uSCon.x, uSCon.y, smoothstep(uSCon.z, max(uSCon.w, uSCon.z + 1.0), d));
         rel = mix(1.0, pow(max(r, 1e-3), ck), k);
@@ -310,6 +333,22 @@ ${patch ? `#define V2_PATCH
 #else
     col *= rel;
 #endif
+#ifdef V2_POOLS
+    // (the splat's sPools + its 'the pools' lines in sMatPass, the weights the kernel's)
+    if (uSPud.y > 0.0) {
+      float wp = ((gV2k0 == 3 ? gV2w0 : gV2k0 == 7 ? gV2w0 * (1.0 - sD) : 0.0) + (gV2k1 == 3 ? gV2w1 : gV2k1 == 7 ? gV2w1 * (1.0 - sD) : 0.0)
+               + (gV2k2 == 3 ? gV2w2 : gV2k2 == 7 ? gV2w2 * (1.0 - sD) : 0.0) + (gV2k3 == 3 ? gV2w3 : gV2k3 == 7 ? gV2w3 * (1.0 - sD) : 0.0)) / wt * (1.0 - bank);
+      float lev = uSPud2.w > 0.01 ? clamp((uSPud2.w - slope) / (uSPud2.w * 0.5), 0.0, 1.0) : 1.0;
+      if (wp > 0.004 && lev > 0.0) {
+        float pf = clamp(distance(xz, cameraPosition.xz) / 500.0, 0.0, 1.0);
+        float pm = gfPoolAt((xz + vec2(uSPud.x)) * uSPud.w, uSPud.y, uSPud.z * (1.0 + uSPud2.x * pf)) * lev, rim = uSPud2.y * pf;
+        float deep = rim > 0.001 ? smoothstep(rim, 1.0, pm) : 1.0;
+        col = mix(col, mix(col * uSPud2.z, vec3(0.022, 0.030, 0.034), deep), pm * wp);
+        rel = mix(rel, 1.0, pm * deep * wp); gV2pool = pm * deep * wp;
+        // its gloss dulls with the pixel's footprint and is gone in the far tier, as the splat's (its gSRough line): without it a far pond shone sky-blue
+        gV2poolR = mix(clamp(max(0.03, min(1.0, uSFilt.y * sqrt(pixM))), 0.05, 1.0), 1.0, uSDist2.x * smoothstep(uSDist.z, uSDist.w, d));
+      } }
+#endif
     // THE MACRO (the splat's: the imagery's colour and brightness wearing the grain, less on a face and on the bank's rock),
     // then the far tier dissolving into it
     vec3 mac = macro * uSSeam.y;
@@ -324,8 +363,12 @@ ${patch ? `#define V2_PATCH
   { vec3 gNs = inverseTransformDirection(normalize(vNormal), viewMatrix); gNs *= gNs.y < 0.0 ? -1.0 : 1.0;
     t = v2Ground(t, gNs, gN, can, (gA.b * 255.0 - 128.0) * 4.0, lsd); }
 `;
+  // after roughnessmap_fragment (a Standard ring): the open water's gloss, the splat's 0.03 and its dulling with distance (gV2poolR), under its 'sheen' lever (uSNrm.y); '' for a stage without
+  const glslRough = stage => POOLS.includes(stage) ? `
+  if (gV2pool > 0.0) roughnessFactor = mix(roughnessFactor, 1.0 - (1.0 - gV2poolR) * uSNrm.y, gV2pool);
+` : '';
   const stageOf = search => { const m = /[?&]ground=v2s(\d+)(?:&|$)/.exec(search || ''); const n = m ? +m[1] : -1; return STAGES.includes(n) ? n : -1; };
-  return { NCODE, STAGES, uniforms, fill, glslCommon, glslMap, stageOf };
+  return { NCODE, STAGES, POOLS, uniforms, fill, glslCommon, glslMap, glslRough, stageOf };
 })();
 if (typeof window !== 'undefined') window.GROUND_V2 = GROUND_V2;
 if (typeof module !== 'undefined' && module.exports) module.exports = GROUND_V2;

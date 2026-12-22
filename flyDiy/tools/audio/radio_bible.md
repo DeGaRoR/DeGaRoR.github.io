@@ -46,11 +46,17 @@ No real person, family, tribe, council, church, school or business from the real
 sacred or cultural specifics are borrowed. Nobody is a caricature. The texture is generic remote Alaska: skiffs,
 smokehouses, berry picking, the barge, the float plane, gravel strips, the community hall, rain.
 
+## Lines to record again
+
+Held off the air in `src/viewer/audio/radio_talk.js` (HELD) until then; change the line in `radio_gen.js`, render it, then take its row off HELD.
+
+- `wx.softStrip.1` says "Tamgas Hill strip" (the old name). To record: "After this rain, Fishing Village Strip will be soft, so land uphill and take off downhill."
+
 ## The places Norman names
 
 The harbour and its fuel dock, the float plane dock, the boardwalk, the community hall, the fire hall, the school,
 the clinic, the library (one room above the store), the store, the cafe, the boat works, the sawmill at the head of
-the bay, the old cannery, the point, the narrows, the creek mouth, the gravel strips: the field, Tamgas Hill strip,
+the bay, the old cannery, the point, the narrows, the creek mouth, the gravel strips: the field, Fishing Village Strip,
 East Point clearing, the Skyline strip up top.
 
 ## The cast

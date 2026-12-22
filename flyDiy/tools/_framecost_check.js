@@ -303,6 +303,12 @@ const ALLOW = [
     .map(e => ({ key: e.split(':')[0], build: '*', upTo: +e.split(':')[1], why: 'the outbuildings at lod 1: another bag set, their programs interleave (+12 switches)', g: 'G800' })),
   //  - the band's three programs (the lod-1 town arriving at 150 m, the town material's plain and glass leaving there) and
   //    the lod-1 houses' G566 clone, linked by hlodWarm as the village's cells bake, in the frames before the lift;
+  // CABINFAR (WS-299, A0 ASSIST 19 Dec): the simple cabin is readied behind the roll-out's screen (app.js cabinWarm). To the byte what left the
+  // first flight frames (GATE ROUNDTRIP, first 40 frames: Cub 15 936 186 -> 15 305 594, Cessna 23 889 282 -> 23 116 446 = master's own)
+  { key: 'boot/rollout:landing/bytes.bufferData', build: 'cub', upTo: 630592, why: 'the simple cabin\'s mesh goes up behind the roll-out\'s screen, not in flight', g: 'CABINFAR' },
+  { key: 'boot/rollout:landing/bytes.bufferData', build: 'cessna', upTo: 772836, why: 'the simple cabin\'s mesh goes up behind the roll-out\'s screen, not in flight', g: 'CABINFAR' },
+  { key: 'boot/rollout:landing/three.updateMatrixWorld', build: 'cub', upTo: 11036, why: 'that one off-screen draw walks the world scene once, behind the screen', g: 'CABINFAR' },
+  { key: 'boot/rollout:landing/three.updateMatrixWorld', build: 'cessna', upTo: 11743, why: 'that one off-screen draw walks the world scene once, behind the screen', g: 'CABINFAR' },
   { key: 'boot/rollout:landing/links', build: '*', upTo: 4, why: 'the band\'s programs linked as the cells bake, under the screen', g: 'G801' },
   //  - THE VIRTUAL CLOCK: the town step's 84 lod-1 house builds take harness time, and what the page budgets in milliseconds
   //    (the ring's planting, the forest fill, the cover's grow) lands in other frames: the rest. With 40 warm-up frames the

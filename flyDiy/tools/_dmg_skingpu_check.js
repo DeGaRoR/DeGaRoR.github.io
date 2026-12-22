@@ -478,6 +478,27 @@ const yes = (ok, msg) => { checks++; if (!ok) fails++; console.log('  ' + (ok ? 
     const miss = steps.filter(x => V.indexOf(x) < 0);
     yes(!miss.length, 'RIDE_VS carries the mirror\'s steps (the 8 slots on the dominant\'s hemisphere, the normalised turn, the offset turned, the drape, the frame, B^T n)' + (miss.length ? ' - MISSING ' + JSON.stringify(miss) : ''));
   }
+  // TF-BOUND (20 Dec; the rig's log: "A transform feedback buffer that would be written to is also bound to a non-transform-feedback
+  // target"): the real frame() on a GL that only keeps its bindings, entered with a drawer's own buffer as three's last ARRAY_BUFFER:
+  // no feedback draw may write a buffer bound elsewhere, and three's binding is given back
+  {
+    const run = last => { const bound = {}, tf = [null, null], bad = [], G0 = Object.assign({}, SG.G); let n = 0;
+      const D = { posBuf: { b: 'pos' }, nrmBuf: { b: 'nrm' }, wBuf: { b: 'w' }, wSink: { b: 'sink' }, vao: {}, vaoW: {}, tex: [0, 1, 2, 3, 4], views: null, np: 4, nV: 4, wantW: true,
+        recs: [{ vo: 0, ci: 0, p0: 0, R: { active: true, nv: 4, dv: 0, dvUp: 0, pl: [0, 1, 2, 3] } }] };
+      const gl = new Proxy({}, { get: (t, k) => k === 'bindBuffer' ? (tg, b) => { bound[tg] = b; } : k === 'bindBufferRange' || k === 'bindBufferBase' ? (tg, i, b) => { tf[i] = b; }
+        : k === 'getParameter' ? p => (p === 'ARRAY_BUFFER_BINDING' ? bound.ARRAY_BUFFER || null : null)
+        : k === 'drawArrays' ? () => { n++; for (const b of tf) for (const tg in bound) if (b && bound[tg] === b && tg !== 'TRANSFORM_FEEDBACK_BUFFER') bad.push(b.b + ' at ' + tg); }
+        : /^[A-Z0-9_]+$/.test(String(k)) ? (/^TEXTURE0$/.test(k) ? 0 : /^TEXTURE1$/.test(k) ? 1 : String(k)) : () => ({}) });
+      bound.ARRAY_BUFFER = last ? D[last] : null; const was = bound.ARRAY_BUFFER;
+      Object.assign(SG.G, { gl, loc: { tx: [1, 2, 3, 4, 5] }, prog: {}, tf: {}, nd: null, ndW: 0, rAll: null, rAllN: 0, pendAll: null });
+      let err = null;
+      try { SG.frame({ SB: { packNodes() {}, packPlaces() {} }, rest: [], n: 1, NF: [], live: [], cg: [0, 0, 0], Mi: [1, 0, 0, 0, 1, 0, 0, 0, 1], B: [1, 0, 0, 0, 1, 0, 0, 0, 1], down: [0, -1, 0], tag: 0, drawers: [D], pxOf: () => [0, 0, 0], base: () => 0 }); }
+      catch (e) { err = String(e && e.stack || e).slice(0, 300); }
+      for (const k of Object.keys(SG.G)) if (!(k in G0)) delete SG.G[k]; Object.assign(SG.G, G0);
+      return { n, bad, err, back: bound.ARRAY_BUFFER === was }; };
+    const r = [run('posBuf'), run('nrmBuf'), run('wBuf'), run(null)];
+    yes(r.every(x => !x.err && x.n === 2 && !x.bad.length && x.back), 'TF-BOUND: three\'s last ARRAY_BUFFER a drawer\'s own: no feedback draw writes a buffer bound elsewhere, and three\'s binding is given back - ' + JSON.stringify(r));
+  }
   const outI = argv.indexOf('--out');
   if (outI >= 0) { fs.mkdirSync(path.dirname(argv[outI + 1]), { recursive: true }); fs.writeFileSync(argv[outI + 1], JSON.stringify(R, null, 1)); }
   console.log('  ' + (checks - fails) + '/' + checks + ' checks');

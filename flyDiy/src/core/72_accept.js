@@ -597,7 +597,7 @@ function acceptVerdict(crit, evidence) {
     } else {
       // takeoffAt / landAt: the logbook's rows under this fingerprint
       const id = acceptAeroOf(c), need = acceptLoadOf(c);
-      row.need = (c.k === 'takeoffAt' ? 'a take-off from ' : 'a landing and stop at ') + id + (need.occupants != null ? ' with ' + need.occupants + ' aboard' : '');
+      row.need = (c.k === 'takeoffAt' ? 'a take-off from ' : 'a landing and stop at ') + placeWord(id) + (need.occupants != null ? ' with ' + need.occupants + ' aboard' : '');
       const rowsF = ((ev.flights) || []).filter(f => f && acceptFpOk(ev, f.fp) && acceptLoadOk(need, { occupants: f.occ, payloadKg: f.payloadKg }));
       const hit = rowsF.filter(f => c.k === 'takeoffAt'
         ? f.from === id && f.sink != null                                   // it left that strip and arrived somewhere
@@ -605,7 +605,7 @@ function acceptVerdict(crit, evidence) {
       const last = hit[hit.length - 1];
       row.ok = !!last; row.value = last ? id : null;
       row.status = last ? 'ok' : 'needs-flight';
-      row.source = last ? 'the logbook: ' + (last.from || '?') + ' → ' + (last.at || last.to || '?') + ' on ' + (last.on || '?') + (last.run != null ? ', landing run ' + last.run + ' m' : '')
+      row.source = last ? 'the logbook: ' + placeWord(last.from) + ' → ' + placeWord(last.at || last.to) + ' on ' + (last.on || '?') + (last.run != null ? ', landing run ' + last.run + ' m' : '')
                         : 'not yet done there' + (((ev.flights) || []).some(f => f && !acceptFpOk(ev, f.fp)) ? ' (earlier flights were of another build)' : '');
     }
     // THE MARGIN, for the bonus: how far past the line, as a fraction of it

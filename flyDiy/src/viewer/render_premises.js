@@ -778,6 +778,11 @@ function make(THREE, scene, world, rec0, opts) {
   // GTX 660 taxi paid ~6 ms a million triangles and the patch was the taxi's largest owner (780 k of 4.1 M at tolPx 1)
   // (G3088) the far merges: the blocks' coarsest levels kept by block key (src), the super-cells' merged meshes (cells);
   // ?patchfar=0 the blocks alone, as before
+  // PATCH-FIRST (the user, 20 Dec: '30 FPS comfortable at home'): THE PATCH BEFORE THE FINE TILES IT LIES ON. Both cover the same ground - at HOME
+  // 52 % of the screen - and the tiles were drawn first (-0.4, then the patch at -0.3): every near ground pixel was shaded whole twice, the first time
+  // to be painted over. First, the patch's depth turns the tiles' pixels away before they are shaded: 3.0-4.6 ms at 5120 x 1440 on a 3080 (the strip,
+  // the hangar, east, the stand), the same picture (the depth test settles who shows, not the order). ?patchfirst=0: -0.3, as before
+  const PATCH_ORDER = typeof location !== 'undefined' && /[?&]patchfirst=0(&|$)/.test(location.search || '') ? -0.3 : -0.42;
   const FAR = { on: !(typeof location !== 'undefined' && /[?&]patchfar=0(&|$)/.test(location.search || '')), src: new Map(), cells: new Map(), group: null, n: 0 };
   const PL = { res: [2, 4, 8, 16], block: 8, focal: 1160, minQuads: 25, skirt: [0.5, 1, 2, 3],
                tolPx: (typeof window !== 'undefined' && window.GFX && typeof window.GFX.budget === 'function' && window.GFX.budget().patchTolPx > 1) ? window.GFX.budget().patchTolPx : 1 };
@@ -1204,7 +1209,7 @@ function make(THREE, scene, world, rec0, opts) {
         const mesh = new THREE.Mesh(g, matOwn(B.k));
         // (G3088) the coarsest level's arrays, kept for its super-cell's far merge (before the upload releases them)
         if (FAR.on && L === PL.res.length - 1) FAR.src.set(bk, { k: B.k, mat: mesh.material, pos: pos.subarray(0, v * 3), nrm: nrm.subarray(0, v * 3), uv: uv.subarray(0, v * 2), pav: pav ? pav.subarray(0, v) : null, idx: idx.slice(), lp: [cx, lod.position.y, cz], d });
-        mesh.receiveShadow = true; mesh.name = 'premises:patch'; mesh.renderOrder = -0.3;   // the ground, after the occluders (render_world.js ORDER_NOTE)
+        mesh.receiveShadow = true; mesh.name = 'premises:patch'; mesh.renderOrder = PATCH_ORDER;   // the ground, after the occluders (render_world.js ORDER_NOTE)
         mesh.matrixAutoUpdate = false;
         lod.addLevel(mesh, d);
         if (L === 0) tris0 += idx.length / 3;
@@ -1264,7 +1269,7 @@ function make(THREE, scene, world, rec0, opts) {
       g.setIndex(new THREE.BufferAttribute(A.idx, 1)); g.computeBoundingSphere();
       if (typeof GPU_ONLY_GEO === 'function') GPU_ONLY_GEO(g, true);
       const mesh = new THREE.Mesh(g, mem[0][1].mat);
-      mesh.receiveShadow = true; mesh.name = 'premises:patchfar'; mesh.renderOrder = -0.3; mesh.visible = false;
+      mesh.receiveShadow = true; mesh.name = 'premises:patchfar'; mesh.renderOrder = PATCH_ORDER; mesh.visible = false;
       mesh.position.set(origin[0], origin[1], origin[2]); mesh.updateMatrix(); mesh.matrixAutoUpdate = false;
       FAR.group.add(mesh); THREE.Object3D.prototype.updateMatrixWorld.call(mesh, true); mesh.matrixWorldAutoUpdate = false;
       const need = mem.map(x => { const q = x[1]; W.set(q.lp[0], q.lp[1], q.lp[2]).applyMatrix4(patch.matrixWorld); return [W.x, W.y, W.z, q.d]; });
@@ -1611,7 +1616,7 @@ function make(THREE, scene, world, rec0, opts) {
         const marks = RS.marks === 'none' ? { rects: [], segs: [], wid: rd.w } : PAV.roadMarks(pr.length, rd.w, RS.cls, RS.recipe);
         if (RS.marks === 'edges') marks.rects = marks.rects.filter(r => !(r[5] > 0)); else if (RS.marks === 'centre') marks.rects = marks.rects.filter(r => r[5] > 0);
         const rb = geo.boundingSphere, rKeep = rb ? stripBoxesNear(rb.center.x - rb.radius, rb.center.z - rb.radius, rb.center.x + rb.radius, rb.center.z + rb.radius, null) : [];
-        const mat = PAV.make(THREE, { lib, cls: RS.cls, marks, road: true, wx: RS.wx, recipe: RS.recipe, band: RS.band, keep: rKeep, fadeA: rd.fadeA, fadeB: rd.fadeB, side: !!(rd.sided || rd.taxiway), geo });   // G981: the junctions; G980: a taxiway's sides; G925: a row of the table
+        const mat = PAV.make(THREE, { lib, cls: RS.cls, marks, road: true, wx: RS.wx, recipe: RS.recipe, band: RS.band, keep: rKeep, fadeA: rd.fadeA, fadeB: rd.fadeB, side: !!(rd.sided || rd.taxiway), geo, under: RSP.refine ? RSP.sinkD0 : null });   // G981: the junctions; G980: a taxiway's sides; G925: a row of the table
         const m = new THREE.Mesh(geo, mat); m.renderOrder = 3; m.receiveShadow = true; m.name = 'road:' + rd.id;   // culled by its own sphere (G663) m.userData.premId = rd.id;
         G.roads.add(m);
         // (PERF-WORLDBUILD, 23 Nov 2026: under a host's budget the rail and the line are steps of their own - the rail's plan
@@ -1673,6 +1678,7 @@ function make(THREE, scene, world, rec0, opts) {
         m.renderOrder = c.order; m.receiveShadow = true; m.name = k + ':merged'; m.userData.pavMerged = true;
         if (o.game && k === 'road' && PAV.roadLod) PAV.roadLod(THREE, c.geo);   // ROAD-FAR-LOD: the far roads' coarse rows (pavement.js)
         G.roads.add(m); made.push(m);
+        if (o.game && PAV.underMerged) yield* PAV.underMerged(THREE, m);   // PAVE-UNDER: the ground under the solid aprons and taxiways is not shaded
       }
       for (const m of list) { G.roads.remove(m); m.geometry.dispose(); }
       if (!part && RC.on && o.editing && o.editing()) PC.merged[k] = { ids: list.map(m => (m.name || '').replace(/^(road|pave):/, '')).sort().join(','), meshes: made };   // (G3101)
@@ -1707,7 +1713,7 @@ function make(THREE, scene, world, rec0, opts) {
         stats.marks = (stats.marks || 0) + AM.rects.length + AM.segs.length;
       }
       const bs = geo.boundingSphere, keep = bs ? stripBoxesNear(bs.center.x - bs.radius, bs.center.z - bs.radius, bs.center.x + bs.radius, bs.center.z + bs.radius, null) : [];
-      const mat = PAV.make(THREE, { lib, cls: RS.cls, marks, poly: true, wx: RS.wx, recipe: RS.recipe, band: RS.band, keep, geo });   // G925: a row of the table
+      const mat = PAV.make(THREE, { lib, cls: RS.cls, marks, poly: true, wx: RS.wx, recipe: RS.recipe, band: RS.band, keep, geo, under: PSP.refine ? PSP.sinkD0 : null });   // G925: a row of the table; PAVE-UNDER
       const m = new THREE.Mesh(geo, mat); m.renderOrder = 2 + (pp.z || 0) * 0.01; m.receiveShadow = true; m.name = 'pave:' + pp.id; m.userData.premId = pp.id;
       G.roads.add(m);
       { const F = !part && PC.map.get(pp.id); if (F) { F.mesh = m; F.row = geo.userData.pavRow || null; } }   // (G3101: filed for the next rebuild)
@@ -3528,6 +3534,36 @@ function make(THREE, scene, world, rec0, opts) {
              tableMs: KT.tableMs, packMs: KT.packMs, hostMs: KT.hostMs, pack: KT.man ? { src: KT.man.pack.src, bytes: KT.man.pack.bytes } : null,
              host: H ? Object.assign({}, H.stats, { draws: H.drawsNow(), rungs: H.rungs(), lookCount: H.lookCount() }) : null };
   }
+  // ---- SMALL-FAR (A0, the user 20 Dec 2026: '30 FPS comfortable at home'): WHAT IS TOO SMALL TO BE SEEN IS NOT DRAWN ---------------
+  // HOME's climb-out at 5120 x 1440 drew 60-80 things a view that no pixel shows: 44 guard rails, every one over 2 km away (one mesh a
+  // run, a beam of 0.31 m = 0.25 px), 20 house trims, 8 yard props, 7 tram parts. Hidden, five views differ from themselves no more than
+  // twice running does (moving trees, clouds), and the frame's CPU is 1-2 ms shorter (the 90th of a hundred 5). THE LAW: past `near` metres a
+  // mesh whose whole size is under `px` pixels goes; a guard rail, long and thin, by its beam: under `thin` of a pixel. Back `hyst` sooner
+  // than it goes, so nothing blinks. One of its four groups every 7th frame (each looked at again within a second at 30), all of them at once
+  // when the view narrows (a zoom). `px` is 4 and not 8: at 8 a village across the lake lost the white dots of its smallest houses; at 4
+  // six views (three towns, the lake's far shore, HOME) keep every spot of 8 x 8 px, and HOME still drops 119 of the 136 small ones. It is the mesh's LAYER that is emptied, never `visible`, which the detail cuts, the far town and
+  // the menu own. Nothing that moves by itself but the trams (their matrices are kept). ?smallfar=0 = drawn as before.
+  const SMALLF = { on: !!o.game && !(typeof location !== 'undefined' && /[?&]smallfar=0(?:&|$)/.test(location.search || '')), px: 4, thin: 0.35, near: 600, hyst: 0.2, at: 0, K: 0, hidden: 0, groups: ['roads', 'houses', 'lots', 'tram'] };
+  let SMALLV = null;
+  function smallOne(m, e, K) {
+    if (!m.isMesh || m.isInstancedMesh || m.isSkinnedMesh || m.isBatchedMesh) return;
+    const g = m.geometry; if (!g) return; if (!g.boundingSphere) g.computeBoundingSphere();
+    const u = m.userData, was = u.smallFar === 1, M = m.matrixWorld.elements, b = g.boundingSphere;
+    const k = Math.sqrt(Math.max(M[0] * M[0] + M[1] * M[1] + M[2] * M[2], M[4] * M[4] + M[5] * M[5] + M[6] * M[6], M[8] * M[8] + M[9] * M[9] + M[10] * M[10])), r = b.radius * k;
+    SMALLV.copy(b.center).applyMatrix4(m.matrixWorld);
+    const d = Math.max(1, Math.hypot(SMALLV.x - e.x, SMALLV.y - e.y, SMALLV.z - e.z) - r), h = was ? 1 + SMALLF.hyst : 1;
+    const gone = SMALLF.on && d * h > SMALLF.near && (u.thin > 0 ? u.thin * K / d < SMALLF.thin * h : 2 * r * K / d < SMALLF.px * h);
+    if (gone === was) return;
+    if (gone) { u.smallFar = 1; u.smallMask = m.layers.mask; m.layers.mask = 0; SMALLF.hidden++; } else { u.smallFar = 0; m.layers.mask = u.smallMask || 1; SMALLF.hidden--; }
+  }
+  function smallFarTick(e, K, all) {
+    if (!SMALLF.on && !SMALLF.hidden) return;
+    if (!SMALLV) SMALLV = new THREE.Vector3();
+    const each = m => smallOne(m, e, K);
+    if (all || !SMALLF.on || K > SMALLF.K * 1.1) { SMALLF.K = K; for (const n of SMALLF.groups) G[n].traverse(each); return; }
+    SMALLF.K = Math.min(SMALLF.K, K); SMALLF.at = (SMALLF.at + 1) % SMALLF.groups.length;
+    G[SMALLF.groups[SMALLF.at]].traverseVisible(each);
+  }
   // ---- THE TOWN METER AND THE NEAR RING (G3415-G3416, CITY-B; futureDesigns/CITY-2.0-PLAN-2026-10-20.md) ---------------
   // The user, 18 Oct: "Even when the town is only a few boxes, it impacts frame evenness like crazy." At 6.4 km Metlakatla ON
   // was +16 draws and +4 ms of loop: per-object CPU, the town's ticks over every plot. THE METER: every town-owned tick of
@@ -3624,6 +3660,7 @@ function make(THREE, scene, world, rec0, opts) {
     if (typeof WALK_SKIP !== 'undefined' && WALK_SKIP.on) WALK_SKIP.tick(THREE, G, FROZEN_GROUPS, root);   // (?mwfix=1: what stands frozen leaves three's matrix walk)
     if (freezeTick % 10 === 5 && FAR.cells.size && o.eye) farTick(o.eye());   /* (G3088) */
     t1 = tmNow(); TM.ms[TMI.freeze] += t1 - t; t = t1;
+    if ((SMALLF.on || SMALLF.hidden) && freezeTick % 7 === 3 && o.eye && o.focalPx) { const e = o.eye(); if (e) smallFarTick(e, o.focalPx()); }   // SMALL-FAR
     if (PWR && PWR.cull && freezeTick % 20 === 0 && o.eye) { const e = o.eye(); if (e) stats.cables = PWR.cull(e); }
     TM.ms[TMI.pwr] += tmNow() - t;
   }
@@ -4082,8 +4119,13 @@ function make(THREE, scene, world, rec0, opts) {
     const e = grp.matrixWorld.elements;
     return { x: e[12], z: e[14], yaw: Math.atan2(e[8], e[0]), y0: e[13], shape };
   }
+  // CAR-SHAPE (16 Dec 2026): A VEHICLE'S CELL IS 7 CM (OBSTACLES.propCell), wherever it stands - by a house, in a lot, placed by
+  // the editor, on the road. One rule, here, read from the model's own name (props.js propPlace 'prop:<key>'; a traffic car's
+  // hitShare is its key); the callers keep their 0.5 m (their lines are lifted and hashed by the premises cook)
+  const vehCell = (grp, cell) => { const ud = grp.userData, m = /^prop:(.+)$/.exec(grp.name || ''), k = (ud && ud.hitShare) || (m && m[1]); return k && OBSTACLES.propCell(k) < cell ? OBSTACLES.propCell(k) : cell; };
   function hitAdd(grp, tag, cell, then) {
     const R = OBS(); if (!R || !grp) return 0;
+    cell = vehCell(grp, cell || 0.5);
     if (!hitReady(grp)) { PENDING_HIT.push({ grp, tag, cell: cell || 0.5, then }); return 0; }
     let air = null;
     if (tag === 'item' && grp.userData && grp.userData.hitPieces) try { air = piecesOf(grp); } catch (e) { console.warn('obstacle: the pieces of an item', e && e.message); }
@@ -5474,6 +5516,7 @@ function make(THREE, scene, world, rec0, opts) {
   const R = {
     root, groups: G, stats,
     lotsNear,   // G3210: the lots' cells drawn near the eye only (render_world, every 10 frames)
+    smallFar: SMALLF, smallFarTick,   // SMALL-FAR
     townMeter, townFrame: new Float64Array(3), town: TM,   // G3415: the town meter (render_world reads it once a frame; [ms, items, KB] of the last frame; TM.parts / TM.lastParts by part)
     ring: () => ({ houses: HR.ring ? Object.assign({}, HR.ring.stats) : null, cells: HRC.ring ? Object.assign({}, HRC.ring.stats) : null, lots: LOTR.ring ? Object.assign({}, LOTR.ring.stats) : null, unsettled: HR.unsettled.size, on: RING_ON }),   // G3416: the near rings
     rebuild, rebuildSteps, preview, previewEnd, editEnd, step, dispose, ghost, ghostModel, hit, handles, pickHandle, scaleHandles, heightAt, tick, trams: () => Array.from(TRAMS.keys()),

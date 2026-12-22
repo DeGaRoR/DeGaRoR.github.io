@@ -199,7 +199,7 @@ console.log('\n3. THE LAWS');
             /mD \*= min\(1\.0, mLim \/ max\(length\(mD\), 1\.0e-4\)\);/.test(w) &&
             !/muv = mp\.xy \/ mp\.w \* 0\.5 \+ 0\.5 \+ /.test(w),
       "the slope walks the POINT on the water (the mirrored eye's reflected ray back to the plane), never the capture's uv");
-    verdict(/U\.uWMirror4\.value\.set\((?:mirW|MIR\.w), MIR\.perturb, MIR\.lod, waterY\);/.test(w) && W.mirror.perturb > 0 && W.mirror.perturb <= 0.25,
+    verdict(/U\.uWMirror4\.value\.set\(wK, MIR\.perturb, MIR\.lod, P\.last\.wy\);/.test(w) && /wy: waterY, margin \}/.test(w) && W.mirror.perturb > 0 && W.mirror.perturb <= 0.25,
       `the mirror's plane rides uWMirror4.w (the walk needs it) and the walk is capped at ${(W.mirror.perturb * 100).toFixed(0)} % of the view distance`);
     // THE CEILING IS A FADE, NOT A CLIFF (G522): the weight rides uWMirror4.x and the shader MIXES by it, so
     // the hand-over to the probe dissolves; and the move threshold scales with the eye's height, or raising
@@ -288,7 +288,24 @@ console.log('\n3. THE LAWS');
       verdict(/if \(live && MIR\.last && !vis\) \{ MIR\.skipped\+\+; return false; \}/.test(mp), 'a live capture is skipped while the newest answered frame drew no water pixel (the last capture stays bound)');
       // the node harness's recording GL has no queries: the capture always runs there (and FRAMECOST counts it)
       S.ok = false; const v = W.waterSeen(); S.ok = null;
-      verdict(v === true, 'a context with no occlusion queries answers seen (the capture runs)'); }
+      verdict(v === true, 'a context with no occlusion queries answers seen (the capture runs)');
+      // WS-395: no capture looks above the ceiling or far from the sea, so nothing reads the queries there - the water's draws must not pile
+      // them up (12-26 min of them = the first capture's 10-19 s freeze): asked only while read (a poll in the last second), never past the cap
+      { let made = 0; const cq = gl.createQuery; gl.createQuery = () => { made++; return cq(); }; let why = '';
+        try {
+          W.set({ mirror: 'live' }); S.ok = null; S.frame = 0; S.pending = []; S.issued = {}; S.any = {}; S.base = 0; S.lastAnswered = 0; S.lastTrue = -1;
+          fr(2); fr(2); fr(2);
+          S.pollT = performance.now() - 5000; made = 0; for (let i = 0; i < 3000; i++) { mesh.onBeforeRender(); mesh.onAfterRender(); }
+          const gap = made, gapPend = S.pending.length;
+          S.pollT = performance.now(); for (let i = 0; i < 3000; i++) { mesh.onBeforeRender(); mesh.onAfterRender(); }
+          const capped = S.pending.length;
+          fr(0); fr(0); fr(0); const drained = S.pending.length; const back = [fr(2), fr(2), fr(2), fr(2)];
+          why = 'asked in the gap ' + gap + ' (pending ' + gapPend + '), pending at most ' + capped + ', after 3 polls ' + drained + ', back ' + back.map(Number).join('');
+          if (!(gap === 0 && gapPend <= 4 && capped <= 512 && capped >= 400 && drained === 0 && back[3] === true)) why = 'FAIL ' + why;
+        } catch (e) { why = 'FAIL ' + String(e && e.message); }
+        finally { W.set({ mirror: m0 }); gl.createQuery = cq; }
+        verdict(!/^FAIL/.test(why) && /performance\.now\(\) - seen\.pollT < SEEN_FRESH_MS/.test(w) && /const SEEN_CAP = 512, SEEN_FRESH_MS = 1000;/.test(w) && /keep = \[\]; seen\.pollT = performance\.now\(\);/.test(w),
+          "WS-395: the water's draws ask a query only while a capture reads them (a poll in the last second) and never past 512 pending - no pile-up for the first capture after a long stretch without one (" + why + ')'); } }
     // THE PROTOTYPES (G2831-G2833, ?wrefl=b|c|bc - the redesign's P0 look): without the switch NOTHING of them is in the page -
     // no hull sampler in the water program (its sampler budget, G424), no shader block, the switch's flags all off
     { verdict(W.proto && W.proto.mode === null && W.proto.hull && W.proto.shadow && W.proto.ring && !W.proto.seaOff && !W.proto.legacy && /#ifdef W_HULL\s*\n\s*uniform sampler2D uWHull;/.test(W.GLSL.frag),
@@ -301,8 +318,13 @@ console.log('\n3. THE LAWS');
       { const M = W.mirror, mp2 = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function obliqueClip('));
         verdict(W.proto.ring && M.ringD0 === 1000 && M.ringD1 === 1300 && M.ringH0 === 300 && M.ringH1 === 400 && M.ringD1 > M.ringD0 && M.ringH1 > M.ringH0,
           `the ring: full to ${M.ringD0} m from land and ${M.ringH0} m up, gone by ${M.ringD1} / ${M.ringH1} m (the fades outside the user's numbers); AUTO's, the default (?wrefl=legacy: none)`);
-        verdict(W.mirror.ringSky === true && /if \(opts\.sky && \(!RG \|\| MIR\.ringSky\)\)/.test(mp2) && /if \(opts\.clouds && \(!RG \|\| MIR\.ringSky\)\)/.test(mp2) && /const inland = 1 - sstep\(0, MIR\.ringIn, MIR\.waterD\);/.test(mp2) && /const sea = \(1 - sstep\(MIR\.ringH0, MIR\.ringH1, eyeAgl\)\) \* \(1 - sstep\(MIR\.ringD0, MIR\.ringD1, ld\)\);/.test(mp2) && /ringW = lake \? inland : \(bay > 0 \? sea \+ \(1 - sea\) \* bay : sea\) \* inland;/.test(mp2) && W.mirror.ringIn > 0,
+        verdict(W.mirror.ringSky === true && /if \(opts\.sky && \(!RG \|\| MIR\.ringSky\)\)/.test(mp2) && /if \(opts\.clouds && \(!RG \|\| MIR\.ringSky\)\)/.test(mp2) && /const inland = 1 - sstep\(0, lake \? MIR\.lakeIn : MIR\.ringIn, MIR\.waterD\);/.test(mp2) && /const sea = \(1 - sstep\(MIR\.ringH0, MIR\.ringH1, eyeAgl\)\) \* \(1 - sstep\(MIR\.ringD0, MIR\.ringD1, ld\)\);/.test(mp2) && /ringW = lake \? inland : \(bay > 0 \? sea \+ \(1 - sea\) \* bay : sea\) \* inland;/.test(mp2) && W.mirror.ringIn > 0,
           'the ring keeps the sky and the clouds in its capture (MIR.ringSky, G2839 (b): one sky within the ring; false = the probe through alpha 0), weighted by height x distance to land'); }
+      // LAKE-REACH (the user, 20 Dec: "105 m ok for now. Have an option in the UI"): the menu's row moves the lake's inland fade alone, live
+      { const M = W.mirror, l0 = M.lakeIn, r0 = M.ringIn; W.set({ lakeReach: 'far' }); const far = M.lakeIn; W.set({ lakeReach: 'near' }); const near = M.lakeIn;
+        W.set({ mirror: M.mode }); const kept = M.lakeIn; M.lakeInQ = true; W.set({ lakeReach: 'far' }); const named = M.lakeIn; M.lakeInQ = false;
+        verdict(l0 === 105 && near === 105 && far === 150 && M.ringIn === r0 && kept === 105 && named === 105,
+          `the lake's mirror is gone by ${near} m from its shore, by ${far} m with 'lake reflections: far'; the sea's ${r0} m stays, and ?mirlakein= is left alone`); M.lakeIn = l0; }
       // LAKES KEEP THE FULL MIRROR (the user, 20 Oct) and the hull's reflection is off with the mirror (A0, 22 Oct: OFF = the sky only)
       { const mp3 = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function obliqueClip('));
         verdict(/let ringW = 1; const lake = Math\.abs\(waterY - MIR\.seaY\) > 0\.5, RG = RING && !lake;/.test(mp3) && /const skipList = RG && MIR\.ringSkip \?/.test(mp3) && /mc\.far = Math\.min\(camera\.far, RG \? MIR\.ringFar : MIR\.far\);/.test(mp3),

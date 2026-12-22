@@ -167,13 +167,14 @@ for (const [name, build] of [['GEN', buildGen]]) {
 // the bench does, so this checks the sheet the player will actually read.
 console.log('--- 3. electric against piston, in the same thin air ---');
 {
-  const sheetOf = (eng, custom) => {
+  const sheetOf = (eng, custom, propD) => {
     // CANONICAL SHAPE: `engines: [{ type }]`. A flat `engine` key is silently
     // overwritten by the normaliser, and the build comes back as the default
     // A-65 with no complaint — which made the first cut of this section
     // "prove" that electric and piston behave identically.
     const def = buildGen(Object.assign({}, GEN_DEFAULT,
-      { engines: [custom ? { type: eng, custom } : { type: eng }] }));
+      { engines: [custom ? { type: eng, custom } : { type: eng }] },
+      propD ? { prop: Object.assign({}, GEN_DEFAULT.prop, { D: propD }) } : {}));
     const d = genDensityAlt(def);
     if (!d) return null;
     const isa = d.cases.filter(c => c.id === 'isa')[0];
@@ -186,9 +187,12 @@ console.log('--- 3. electric against piston, in the same thin air ---');
   // THE TURBINE (2026-09-05, TURBOPROP §2): the SAME airframe and the same
   // 59.6 kW as the piston, as a custom row — only the lapse law differs, so
   // the difference measured is the flat rating's and nothing else's
+  // ...AND THE SAME PROPELLER, stated (REDS, 19 Dec): since ENGINE-DIALS (75e9863bb, 11 Nov) a bare custom engine gets the
+  // generic 1.80 m disc, no longer its type row's 1.73 m - the turbine left the ground in 155 m against the piston's 158 on
+  // the bigger propeller alone. On the piston's own disc: 158 -> 159 m, the kerosene's metre
   const tur = sheetOf('rotax912_warp', {
     name: 'test turbine 60 kW', mass: 58, powerW: 59600, rpm: 2200,
-    aspiration: 'turbine', family: 'turbine', cooling: 'liquid', flatK: 1.3 });
+    aspiration: 'turbine', family: 'turbine', cooling: 'liquid', flatK: 1.3 }, pis && pis.def.params.prop.D);
   if (!pis || !ele) fail('no density-altitude sheet for one of the builds');
   else {
     if (!tur) fail('no density-altitude sheet for the turbine build');
@@ -197,6 +201,7 @@ console.log('--- 3. electric against piston, in the same thin air ---');
         `DA ${tur.hot.densAlt.toFixed(0)} m: ${tur.hot.TORun} m / ${tur.hot.climbRate.toFixed(2)} m/s ` +
         `on ${(tur.hot.power * 100).toFixed(0)}% power  (x${tur.ratio.toFixed(3)})`);
       yes(tur.hot.aspiration === 'turbine', 'the turbine custom row reached the solver');
+      yes(tur.def.params.prop.D === pis.def.params.prop.D, `on the piston's own propeller (${tur.def.params.prop.D} m against ${pis.def.params.prop.D} m)`);
       yes(tur.hot.power === 1,
           `flat-rated: still 100% power at DA ${tur.hot.densAlt.toFixed(0)} m (sigma ${tur.hot.sigma.toFixed(3)})`);
       yes(tur.ratio < pis.ratio,

@@ -3383,9 +3383,7 @@ window.CAGE_PAGE = {
       "cw_stubSqBot": 0.35,
       "fpLegacy": {
         "pilotWho": 2,
-        "dumSize": 1,
-        "paxSize": 1,
-        "dumMarkers": 1
+        "paxSize": 1
       },
       "paxSeatType": 0,
       "wsShoulder": 0,

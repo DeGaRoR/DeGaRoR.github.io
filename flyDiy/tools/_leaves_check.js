@@ -76,10 +76,12 @@ for (const key of ['cub', 'jodel', 'beaver']) {
   const a = legOf(C.buildGen(specOf('cub', null))), b = legOf(C.buildGen(specOf('cub', 1)));
   ok(a.k === b.k && a.c === b.c, '4 no key is one leaf, to the bit', a.k + '/' + a.c + ' vs ' + b.k + '/' + b.c);
   const cl = (key, n, extra) => { const S = specOf(key, n); Object.assign(S.gear, extra || {}); return C.clampSpec(S) || S; };
-  const tri = cl('c172', 3), one = cl('cub', 1), ole = cl('cub', 3, { twOleo: { len: 0.4 } }), keep = cl('cub', 3), big = cl('cub', 9);
+  const tri = cl('c172', 3), one = cl('cub', 1), ole = (() => { const S = specOf('cub', 3); S.cage = Object.assign({}, S.cage, { s2_twStyle: 1 }); S.gear.twOleo = { len: 0.4 }; return C.clampSpec(S) || S; })(),   // (19 Dec, WS-397: the cage says the strut, as the join writes it - a strut the cage doesn't draw is dropped at the load)
+        stale = cl('cub', 3, { twOleo: { len: 0.4 } }), keep = cl('cub', 3), big = cl('cub', 9);
   ok(tri.gear.twLeaves == null, '4 the clamp drops the key on a tricycle');
   ok(one.gear.twLeaves == null, '4 the clamp drops a one-leaf key');
   ok(ole.gear.twLeaves == null, '4 the clamp drops the key on the PC-6 oleo tail');
+  ok(ole.gear.twOleo && !stale.gear.twOleo && stale.gear.twLeaves === 3, '4 the strut stays where the cage draws it; a stale one goes and the leaves fly', JSON.stringify([!!ole.gear.twOleo, !!stale.gear.twOleo, stale.gear.twLeaves]));
   ok(keep.gear.twLeaves === 3 && big.gear.twLeaves === 4, '4 the clamp keeps 2-4 on a leaf-spring taildragger (9 -> 4)', keep.gear.twLeaves + ', ' + big.gear.twLeaves);
 }
 

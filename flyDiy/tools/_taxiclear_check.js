@@ -50,6 +50,13 @@
 //  12 THE PLOTS (G2310 PREM-S3): every plot of Jolene's record (premises contract v1.34) off solids, the strip, the routes
 //     and the tie-down spots; every plot's own way out censused as a stand's; calibrated (the mine's shed's would-be way)
 // ~3-5 min (the island world, the cook read twice, four taxis); 11 (G2490) ~20 min more of one core - in 4 shards ~7 min wall.
+// SIXTEEN HEAVY JOBS (REDS 14 Dec, A0: run alone on the cloud the gate was cut at 1800 s on both sides, hotfix 173; its shard
+// 0 - sections 1-10 as one job + two of 11's - took 1616-1642 s there and 1743 s on the box). Measured on the box (master
+// aa4c9e6d2): 1-5 115 s, 6-8 and the Cessna's mill flight 982 s, the Cub's 71 s, the Jodel's 224 s, 10 and 12 ~3 s. So: 1-5
+// one job, 6-8 one, each of 9's three flights one, 10 one, then 11's nine as before, then 12 one - dealt round-robin, every
+// row in exactly one shard. 9 puts the mill's solid things in the world in the shard(s) that fly from the mill (MILL_IN),
+// and 11 then adds the rest (with the mill where 9 did not run) - each flight sees the world it saw before. Unsharded, all
+// of it runs here in file order, as before
 'use strict';
 const fs = require('fs'), path = require('path');
 const T = __dirname;
@@ -75,10 +82,11 @@ const BUILDS = [{ key: 'stock', name: 'stock build' }, { key: METAL, name: 'Cess
 // (G3077: declared at the top - inside sections 1-10's block shards 1-3 never had it and threw at 11c's wing row; and its
 // regex held a backspace character where \b was meant, so the 1.45 m never applied)
 const wingNeed = (B, at) => (B.key === METAL && /house[34]\b/.test(at || '')) ? 1.45 : 1.5;
-// G2490 (ALTIPORT-TAXI): THE GATE IN SHARDS (run_gates `shards: 3`). Sections 1-10 are ONE heavy job (tools/_shard.js take:
-// shard 0); 11's plans and flights are jobs of their own, dealt round-robin. Unsharded, everything runs here, as before
+// G2490 (ALTIPORT-TAXI): THE GATE IN SHARDS (run_gates `shards: 4`, REDS 14 Dec: sixteen heavy jobs - the header). Heavy job 1
+// is sections 1-5 (and 11a's through-strip row); 6-8, each of 9's flights, 10, 11's plans and flights and 12 are jobs of their
+// own, dealt round-robin. Unsharded, everything runs here, as before
 const SHD = require(path.join(T, '_shard.js'));
-const BASE = SHD.take();
+const BASE = SHD.take();   // heavy job 1: sections 1-5
 
 // 1 the footprint table against the archetypes' own nodes
 if (BASE) {
@@ -191,7 +199,8 @@ const SH = L.islandObstacles(C, 'jolene', 'town').concat(L.treeTrunks(WI)).conca
 const IX = L.index(SH);
 const tags = {}; for (const q of SH) tags[q.tag] = (tags[q.tag] || 0) + 1;
 check(tags.item > 50 && tags.house > 100 && tags.prop > 1000 && tags.tree > 1000 && tags.aircraft >= 5, '6 the obstacle set is the shipped one', Object.entries(tags).map(e => e.join(' ')).join(', '));
-if (BASE) {   // sections 6-10 (G2490: shard 0)
+const J68 = SHD.take();   // heavy job 2: sections 6-8 (REDS 14 Dec)
+if (J68) {   // sections 6-8
 const showRows = (rows, label) => {
   let n = 0;
   for (const r of rows) {
@@ -230,17 +239,23 @@ for (const seed of [0, 1, 6, 12, 42]) {
   check(b0.worst.d < 2 && /clinic$/.test(b0.worst.what.id), '8 calibration: the old south U-turn passes the clinic inside 2 m', b0.worst.d.toFixed(2) + ' m to ' + L.fmtWhat(b0.worst.what));
   check(r.stand.d < 8.5 && /airtaxi$/.test(r.stand.what.id), '8 calibration: the old stand stood inside 8.5 m of the air taxi office', r.stand.d.toFixed(2) + ' m');
 }
-// 9 flown from the mill
-{
+}   // (J68: sections 6-8)
+// 9 flown from the mill (REDS 14 Dec: a heavy job a flight - 3, 4, 5; the mill's solid things go into the world in a shard
+// that flies one, MILL_IN, and the obstacle row prints in the Cessna's)
+const JODEL = (() => { const key = path.join(T, '..', 'builds', 'jodel_2026-09-20_corrected.json'); return { key, name: 'the Jodel', def: C.buildGen(PT.specOf(key).spec) }; })();
+const B9 = VB.filter(b => b.key !== 'stock').concat([JODEL]), J9 = B9.map(() => SHD.take()), MILL_IN = J9.some(Boolean);
+if (MILL_IN) {
   const a = WI.aerodromes.find(q => q.id === 'mn_strip'), s = C.siteOf('mn_strip');
   const put = L.intoWorld(C, WI, SH, a.x, a.z, 600);
-  check(put.obstacles > 150 && WI.obstacles.count >= put.obstacles, '9 the mill\'s obstacles are in the world', put.obstacles + ' obstacles, ' + put.trunks + ' trunks');
+  if (J9[0]) check(put.obstacles > 150 && WI.obstacles.count >= put.obstacles, '9 the mill\'s obstacles are in the world', put.obstacles + ' obstacles, ' + put.trunks + ' trunks');
   // PILOT-UNIFY (the user, 13 Nov via A0: "It doesn't matter that the Cessna can't take off from Jumbo Mine. But the CUB must be
   // able to do it, and the JODEL must be able to do it"): THE JODEL FLIES FROM THE MILL TOO - the validated Jodel
   // (builds/jodel_2026-09-20_corrected.json), the same three rows, by the one autopilot. (The Cessna's case becomes its said
   // decline at the hold once the go / no-go reads the surface and the slope - L40c)
-  const JODEL = (() => { const key = path.join(T, '..', 'builds', 'jodel_2026-09-20_corrected.json'); return { key, name: 'the Jodel', def: C.buildGen(PT.specOf(key).spec) }; })();
-  for (const B of VB.filter(b => b.key !== 'stock').concat([JODEL])) {
+  // (JODEL and B9 above, before the takes)
+  for (let i9 = 0; i9 < B9.length; i9++) {
+    if (!J9[i9]) continue;
+    const B = B9[i9];
     const F = L.flyOut(C, WI, IX, B.def, a, s);
     // PILOT-GONOGO (THE USER'S RULING, 13 Nov, via A0: "It doesn't matter that the Cessna can't take off from Jumbo Mine. But the CUB must
     // be able to do it, and the JODEL must be able to do it"): THE CESSNA'S ROW ALONE passes on a take-off DECLINED AT THE HOLD, said
@@ -265,13 +280,14 @@ for (const seed of [0, 1, 6, 12, 42]) {
 // 3 m off every solid thing, every validated build's routes its half-span + 3 m off - and no two spots overlapping; the
 // list the same on a second call; HOME's first spots its painted stands; a CALIBRATION: the stand's own box and a box
 // on the mill read as faults
-{
+if (SHD.take()) {   // heavy job 6 (REDS 14 Dec)
   const foots = {}; for (const k in C.GP_PARKED_FOOT) { const f = C.GP_PARKED_FOOT[k]; foots[k] = { half: f[0], fwd: f[1], aft: f[2] }; }
   foots.default = { half: C.GP_PARKED_DEFAULT[0], fwd: C.GP_PARKED_DEFAULT[1], aft: C.GP_PARKED_DEFAULT[2] };
   const t0 = Date.now(), SC = L.spotCensus(C, WI, IX, VB, foots);
   // (G3014: the user's rev 26 shipped strips 10 and 11 (w5, w6) - ten runways; the count is the shipped record's)
   // (the user's Jolene AFB (39) save, 5 Dec, landed at their word 6 Dec: + w20 Pacific Airfield, w21 its gravel, w22 Long Lake, w23 Glider Field - 28 -> 32)
-  const NRW = 32;   // (rev 27: w7, the North East strip; rev 28: w4 strip 9, w8 strip 13; G3097: w1 the Cabin Strip; CABIN-LAKE: cb_sea; OBSERVATORY-SITE: mt_strip; AFB-0220: xw_rough; SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + w9-w14; the user's AFB (24) export: + w15; the user's AFB (30) export, merged on (24): + w16-w19)
+  // (the user's Jolene AFB (41) save, map rev 40: + w24 Deer's Bar - 32 -> 33)
+  const NRW = 33;   // (rev 27: w7, the North East strip; rev 28: w4 strip 9, w8 strip 13; G3097: w1 the Cabin Strip; CABIN-LAKE: cb_sea; OBSERVATORY-SITE: mt_strip; AFB-0220: xw_rough; SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + w9-w14; the user's AFB (24) export: + w15; the user's AFB (30) export, merged on (24): + w16-w19)
   check(WI.aerodromes.length === NRW && SC.per.length === NRW, '10 Jolene\'s ' + NRW + ' runways', SC.per.map(p => p.id).join(' '));
   for (const p of SC.per) {
     // a field with no room stands no spot (never a bad one): every candidate it had was refused by a rule
@@ -306,7 +322,6 @@ for (const seed of [0, 1, 6, 12, 42]) {
   check(bm && wm < 3, '10 calibration: a box on the mill reads inside 3 m of a solid thing', bm ? wm.toFixed(2) + ' m' : 'no mill');
   console.log('  10 the fleet\'s spots: ' + SC.per.map(p => p.id + ' ' + p.n + ' (' + p.kinds + ')').join(', ') + '; ' + n + ' rows in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s');
 }
-}   // (BASE: sections 6-10)
 
 // 11 THE TURN-AROUND FROM WHERE A LANDING STOPPED (G2490, ALTIPORT-TAXI). The game, 8 Oct (train 40, the user's Cub, the
 // 8 kt day, damage on): landed uphill at the Skyline altiport, the slope roll-on stopped it on the level part 33 m from the
@@ -328,18 +343,18 @@ for (const seed of [0, 1, 6, 12, 42]) {
 //     obstacle, no trunk, no crash, the wing 1.5 m off every footprint (9's bound, and 9's rule since G2530: a footprint
 //     flown over with 15 m under the lowest node is cleared - _taxiclear_lib wingSpan); and the calibration flown: the Cub at
 //     the altiport with the pilot blind goes into the station
-//   (run_gates `shards: 4`: sections 1-10 one job in shard 0, each plan census, the calibration and each flight a job)
+//   (run_gates `shards: 4`: each plan census, the calibration and each flight a job - jobs 7-15 of the sixteen, the header)
 {
   const t0 = Date.now();
   const LB = [{ key: path.join(T, '..', 'builds', 'cub_2026-09-20_corrected.json'), name: "the user's Cub" },
               { key: path.join(T, '..', 'builds', 'jodel_2026-09-20_corrected.json'), name: 'the Jodel' },
               { key: METAL, name: 'the Cessna 172 (F-HCSN)' }]
     .map(B => { const sp = PT.specOf(B.key).spec; return Object.assign({}, B, { def: C.buildGen(C.genMigrateSpec ? C.genMigrateSpec(sp) : sp) }); });
-  // the solid things near every land strip into the world (9, in shard 0, put the mill's: the rest, and every strip's
-  // trunks again - intoWorld's trunks are one set)
+  // the solid things near every land strip into the world (9, where it flew in this process - MILL_IN - put the mill's: the
+  // rest, and every strip's trunks again - intoWorld's trunks are one set)
   const mn = WI.aerodromes.find(q => q.id === 'mn_strip');
   const land = WI.aerodromes.filter(q => !q.water && q.kind !== 'water');
-  const keep = SH.filter(s => land.some(q => Math.hypot(s.x - q.x, s.z - q.z) - (s.r || 0) < 700 + q.len / 2) && (!BASE || s.tag === 'tree' || Math.hypot(s.x - mn.x, s.z - mn.z) - (s.r || 0) > 600));
+  const keep = SH.filter(s => land.some(q => Math.hypot(s.x - q.x, s.z - q.z) - (s.r || 0) < 700 + q.len / 2) && (!MILL_IN || s.tag === 'tree' || Math.hypot(s.x - mn.x, s.z - mn.z) - (s.r || 0) > 600));
   const put = L.intoWorld(C, WI, keep, 0, 0, Infinity);
   check(WI.obstacles.count > 300, '11 every land strip\'s solid things are in the world', WI.obstacles.count + ' obstacles, ' + put.trunks + ' trunks');
   const fmt = q => (isFinite(q.d) ? q.d.toFixed(2) + ' m (' + q.what + ')' : 'nothing near');
@@ -459,7 +474,7 @@ for (const seed of [0, 1, 6, 12, 42]) {
 // as long as they don't collide with a plane"): a prop by the plot's footprint is NOT a fault - the plot's solid row reads
 // every solid thing BUT the props (IXP); a prop fails only where it meets a plane, and those rows stand on the full index
 // (IX, props in): the fleet's spots (10, and the spots row below), every stand and route (6), a plot's own way (below).
-if (BASE) {
+if (SHD.take()) {   // heavy job 16 (REDS 14 Dec)
   const pave = L.paveOf(WI), inp = L.spotInputs(WI, IX, pave), IXP = L.index(SH.filter(q => q.tag !== 'prop' && q.tag !== 'prop?'));   // ('prop?': a prop whose key has no box, a 0.6 m disc)
   const foot = id => { for (const a in C.BASE_OFFERS) { const P = C.BASE_OFFERS[a].plots[id]; if (!P) continue; let HW = 0, HD = 0;
     for (const sh of P.shells) { const d = (P.dims && P.dims[sh]) || C.SHELLS[sh].dims; HW = Math.max(HW, d.HW); HD = Math.max(HD, d.HD); } return { HW, HD }; } return null; };

@@ -825,6 +825,7 @@ const WATER = (() => {
     tier: 'full',                      // simple | full (gfx_settings); S.on is the dev kill switch (an A/B, not a tier)
     detailL: [3.2, 0.75],              // the two tile lengths (m)
     detailK: 1.0,                      // the detail band's strength
+    driftK: 0.41,                      // the tiles' speed, x the phase speed of their own length (the user, 19 Dec: "the ripples are too fast"; was 1 - 0.41 = the speed of the waves drawn in the tile)
     shoreFade: 3.0,                    // m of field the sea fades over
     lakeK: 1.2, lakeCap: 8.0,          // a lake's depth per metre of its field, and its cap
     reflKeep: 1, slant: 1,             // G794: the reflection kept whole over a thin column; the column's slanted path (0, 0 = G460's)
@@ -1222,18 +1223,24 @@ const WATER = (() => {
   //   seaY: the sea's drawn plane (render_world seaPlaneY), the plane before any water was under the eye
   //   res 0.4 (was 0.5; the user's pick 13 Oct, A0's option (b)): the capture at 0.4 of the frame each way x the guard band -
   //     ~36 % fewer pixels than 0.5; the pass was 4.2-5.9 ms GPU at 0.5 on gamer (frame_perf ABBA 13 Oct)
-  const MIR = { mode: 'off', every: 3.0, minGap: 0.25, moveM: 3, turnDeg: 3, jumpM: 15, jumpDeg: 12, fadeFrom: 500, maxAgl: 900, moveAgl: 0.05, guard: 1.25, res: 0.4, perturb: 0.15, lod: 5.0, far: 4000, w: 0, rt: null, cam: null, last: null, t: 0, lastT: -1e9, on: false, ms: 0,
+  //   res 0.8 + ringSamples 4 (the user, 19 Dec 2026, on a live page: "slower + sharper is the best"; were 0.4 and 0): the reflection of the
+  //     trees changed abruptly at every few cm of the eye's move. maxPx caps the capture's pixels, so a very wide screen does not pay for
+  //     it in full: at 5120x1440 an uncapped 0.8 cost about 12 ms more than 0.4 by the shore (57 against 45, RTX 3080, two passes)
+  const MIR = { mode: 'off', every: 3.0, minGap: 0.25, moveM: 3, turnDeg: 3, jumpM: 15, jumpDeg: 12, fadeFrom: 500, maxAgl: 900, moveAgl: 0.05, guard: 1.25, res: 0.8, maxPx: 2e6, perturb: 0.15, lod: 5.0, far: 4000, w: 0, rt: null, cam: null, last: null, t: 0, lastT: -1e9, on: false, ms: 0,
     adoptAgl: 200, slideS: 0.35, seaY: 0, plane: null, planeT: null, eyePrev: null, skip: [], skipped: 0, captures: 0, calls: 0, capturing: false,
     // G2836 (?wrefl=ring): full to ringD0 m from land and ringH0 m over the water, gone by ringD1 / ringH1 (the fades OUTSIDE the
     // user's 1 km / 300 m - A0); the cost's dials: nth (a capture every nth frame), ringSkip (no grass / cover / route helpers in
     // the capture), scissor (only the rows under the water's horizon rasterised), ringSamples (no clouds in it: no MSAA needed)
-    ringD0: 1000, ringD1: 1300, ringH0: 300, ringH1: 400, nth: 1, ringSkip: true, scissor: true, ringSamples: 0, ringW: 0, landD: Infinity, landAt: null, frameN: 0,
+    ringD0: 1000, ringD1: 1300, ringH0: 300, ringH1: 400, nth: 1, ringSkip: true, scissor: true, ringSamples: 4, ringW: 0, landD: Infinity, landAt: null, frameN: 0,
     // (round 2, 19 Oct: the capture is GEOMETRY-bound - 4.6-5.9 ms GPU at any resolution, ~11 M triangles): ringOffset narrows the mirror
     // camera's FRUSTUM to the rows under the water's horizon (setViewOffset: culling drops what no water pixel reads, not just the fill);
     // ringFar caps the capture's far plane
     ringOffset: false, ringFar: 4000, skyK: 1, skyGain: 0, ringSky: true,
     // (round 2, A0 19 Oct: 'a ring near the shore' - HOME must pay nothing) over land the ring fades by the eye's distance to WATER, gone by ringIn m inland
     ringIn: 150, waterD: 0,
+    // (A0, 20 Dec; the user: '30 FPS comfortable at home') a LAKE's mirror is gone by lakeIn m from its shore, not 150: the Cub climbing out of HOME paid
+    // the whole capture (770 draws, 14-26 ms) for a pond 126 m off that showed it at 7 %. Near and over a lake it is full, as it was. ?mirlakein=150 = before
+    lakeIn: 105, lakeNear: 105, lakeInQ: false,   // (lakeInQ: ?mirlakein named it, the menu's row leaves it alone)
     // PERF-LEAD LAB (22 Nov, both OFF by default; the user: "look into an optimization method for that mirror ... one of the best
     // features of the game"). The journey's log: the capture ran 19 % of a normal flight, 62 % of that above 400 m (lakes and bays
     // keep it to 900 m), every frame, 8.8 ms of submission at the median and twice the frame's triangles.
@@ -1250,6 +1257,16 @@ const WATER = (() => {
     // dots (?mirdots=1, with own; ON BY DEFAULT ON A REAL PAGE since 14 Dec, as own: ?mirdots=0 is the kill switch of both): no capture for a few dots of water - A FEW DOTS OF WATER, below.
     // dotsShare: the share of the canvas one grid point stands for; dotsS: the seconds its mean looks back over
     dots: false, dotsShare: 0.001, dotsS: 1, dotsSkip: 0,
+    // MIR-CULL (A0, 20 Dec; the user: '30 FPS comfortable at home'): what a capture cannot show is not drawn in it - mirrorCull, below. ?mircull=0 = before.
+    // smallPx: the least radius, in the capture's pixels; thinR: the radius (m) a guard rail or a cable is judged by; culled: the last capture's [seen, flat, outside, small]
+    // MIRROR PARTS (A0, 20 Dec; the user: '30 FPS comfortable at home'): a capture is drawn over 2 to 5 frames (`parts` the most) - the
+    // sky, the clouds and a share of the scene in the first, the rest after - into a picture of its own that is shown when it is whole (rtB: the one on
+    // the water meanwhile). Nothing is left out of it; it is a few frames old. Only where that age cannot show: a capture is replaced 2 N frames after it was
+    // begun, and over them the eye moves under splitK of its distance to the water (more, as the mirror's weight fades) - 4.5 m at 25 m, looked at
+    // side by side, held against fresh: N is the most that allows, inside the capture's guard band; the first one, a cut, a fast turn
+    // = whole at once, as before. Between the two, the read follows the eye (followK: what a pond shows stands beyond it). ?mirsplit=0 = before
+    split: true, parts: 5, splitK: 0.18, followK: 0.6, part: null, rtB: null, calls0: 0, halves: 0, shown: null,
+    cull: true, perLake: true, smallPx: 1.5, thinR: 0.5, culled: [0, 0, 0, 0], cullMs: 0,
     overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
     starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
   // ?mirpace ON BY DEFAULT ON A REAL PAGE since 23 Nov 2026 (the user, 22:10: "turn on all switches leading to good results, we
@@ -1262,11 +1279,14 @@ const WATER = (() => {
   { const S = typeof location !== 'undefined' ? (location.search || '') : '';
     const qp = /[?&]mirpace=([0-9.]+)(?:&|$)/.exec(S);
     if (qp && +qp[1] > 0) { MIR.pace = true; if (+qp[1] !== 1) MIR.paceK = +qp[1] / 100; }
+    MIR.cull = !/[?&]mircull=0(?:&|$)/.test(S); MIR.perLake = !/[?&]mirperlake=0(?:&|$)/.test(S);   // PER LAKE (mirrorCull)
+    MIR.split = !/[?&]mirsplit=0(?:&|$)/.test(S);   // MIRROR PARTS
+    { const li = /[?&]mirlakein=([0-9.]+)(?:&|$)/.exec(S); if (li && +li[1] > 0) { MIR.lakeIn = Math.min(MIR.ringIn, +li[1]); MIR.lakeInQ = true; } }
     MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S); MIR.dots = /[?&]mirdots=1(?:&|$)/.test(S); MIR.own = MIR.dots || /[?&]mirown=1(?:&|$)/.test(S); }
   let DOTS_PROG = null;   // (the grid's test is in the water's program only on a page that wants it: resolved at the first water material, after app.js's
   // real-page default - 14 Dec - set MIR.dots; null until then reads as off)
   // G2620 THE PRE-EXPOSURE: a capture holds the radiance of the P it was taken at - a switch re-captures at once
-  if (typeof LIGHT_RIG !== 'undefined' && LIGHT_RIG.onPre) LIGHT_RIG.onPre(() => { MIR.last = null; });
+  if (typeof LIGHT_RIG !== 'undefined' && LIGHT_RIG.onPre) LIGHT_RIG.onPre(() => { MIR.last = null; MIR.part = null; });
   const mirrorTmp = {};
   // mirrorPlane(under, eye, dt): the plane the capture mirrors about (G2830). `under` is the drawn water's level under the
   // eye (else under the CG), null over land. The plane is ADOPTED from it only while the eye is low over that water,
@@ -1289,13 +1309,19 @@ const WATER = (() => {
   // the stand with the sea behind a hangar) pays nothing; one where a sliver of water shows draws the last capture for
   // the frames its answer takes. A context with no queries (the node harness's recording GL) answers 'seen' - the
   // capture always runs there.
-  const seen = { frame: 0, pending: [], issued: {}, any: {}, base: 0, lastAnswered: 0, lastTrue: -1, ok: null, mask: 0 };   // (frames up to `base` were never asked: no answer yet)
+  // WS-395 (22 Dec): the 10.5 s freeze of the user's log (3kqf, 2591 s) and the rig's 15-19 s repro of it. The water's hooks asked a query on EVERY
+  // water draw while the reflection was on, but only seenPoll (a capture's waterSeen) read and freed them - and no capture looks above the ceiling or
+  // far from the sea. So a 12-26 min stretch without a capture piled up tens of thousands of queries, and the first capture after it walked and freed
+  // them all: the GPU process busy ~15 s (renderer blocked on a full command buffer). Now a draw asks only while the answers are read (a poll in the
+  // last second) and never past SEEN_CAP pending; the first capture after a gap answers "in doubt" as a fresh start does (seenDoubt: capture).
+  const SEEN_CAP = 512, SEEN_FRESH_MS = 1000;
+  const seen = { frame: 0, pending: [], issued: {}, any: {}, base: 0, lastAnswered: 0, lastTrue: -1, ok: null, mask: 0, pollT: -1e12, dropped: 0 };   // (frames up to `base` were never asked: no answer yet)
   function seenOk() {
     if (seen.ok === null) { const gl = timer.gl; seen.ok = !!(gl && typeof gl.createQuery === 'function' && typeof gl.beginQuery === 'function' && gl.ANY_SAMPLES_PASSED_CONSERVATIVE); }
     return seen.ok;
   }
   function seenPoll() {
-    const gl = timer.gl, keep = [];
+    const gl = timer.gl, keep = []; seen.pollT = performance.now();
     for (const h of seen.pending) {
       if (gl.getQueryParameter(h.q, gl.QUERY_RESULT_AVAILABLE)) { if (gl.getQueryParameter(h.q, gl.QUERY_RESULT)) seen.any[h.f] |= h.k; gl.deleteQuery(h.q); seen.issued[h.f]--; }
       else keep.push(h);
@@ -1495,7 +1521,7 @@ const WATER = (() => {
     if (auto && !RING && !hasUnder) { if (MIR.on || MIR.last) mirrorOff(); MIR.w = 0; return false; }
     const now = (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
     const dtc = MIR.t ? Math.min(0.5, now - MIR.t) : 0;
-    MIR.t = now;
+    MIR.t = now; const calls0 = MIR.calls0++;
     const waterY = auto && !RING ? under : mirrorPlane(under, camera.position, dtc);
     const eyeAgl = camera.position.y - waterY;
     const always = MIR.mode === 'live', live = always || auto;   // live: captured every frame; always: no ceiling either
@@ -1526,7 +1552,7 @@ const WATER = (() => {
     // weight. Over open water (calm 1) the ring is exactly as it was
     const bay = lake ? 0 : 1 - calmAtCPU(camera.position.x, camera.position.z); MIR.bay = bay;
     if (RING) { const ld = ringLandDist(camera.position, opts.isLand || MIR.landAt, now, waterY);
-      const inland = 1 - sstep(0, MIR.ringIn, MIR.waterD);
+      const inland = 1 - sstep(0, lake ? MIR.lakeIn : MIR.ringIn, MIR.waterD);
       const sea = (1 - sstep(MIR.ringH0, MIR.ringH1, eyeAgl)) * (1 - sstep(MIR.ringD0, MIR.ringD1, ld));
       ringW = lake ? inland : (bay > 0 ? sea + (1 - sea) * bay : sea) * inland; MIR.ringW = ringW; }   // (round 2: x the inland fade)
     MIR.w = mirW * ringW;
@@ -1539,7 +1565,16 @@ const WATER = (() => {
     const wK = MIR.w * MIR.ownK;
     let due = live || !MIR.last;
     // (PERF-LEAD LAB, ?mirpace) the live capture KEPT while the eye has barely moved for its height: the weight still follows every frame
-    if (live && MIR.pace && MIR.last && MIR.rt) {
+    // MIRROR PARTS: the step of this eye, and the next part of a capture begun
+    const EP = MIR.eyeP || (MIR.eyeP = { x: pos.x, y: pos.y, z: pos.z, n: -1 }), step = EP.n === calls0 - 1 ? Math.hypot(pos.x - EP.x, pos.y - EP.y, pos.z - EP.z) : Infinity;
+    EP.x = pos.x; EP.y = pos.y; EP.z = pos.z; EP.n = calls0;
+    const turnOf = L => 2 * Math.acos(Math.min(1, Math.abs(q.x * L.qx + q.y * L.qy + q.z * L.qz + q.w * L.qw)));
+    const reach = MIR.splitK * Math.max(eyeAgl, MIR.waterD === Infinity ? 0 : MIR.waterD) / Math.max(0.2, wK), partsN = Math.min(MIR.parts, Math.floor(reach / Math.max(1e-6, 2 * step)));
+    const halves = MIR.split && live && !!MIR.last && MIR.shown && partsN >= 2 && turnOf(MIR.last) <= 0.5 * (MIR.last.margin || 0) && Math.abs(waterY - MIR.last.wy) <= 0.05;
+    const part = MIR.part; MIR.part = null;
+    if (part && halves && part.n === calls0 - 1) { mirrorSecond(renderer, scene, opts, part); if (part.rest.length) { part.n = calls0; MIR.part = part; mirrorFollow(pos); U.uWMirror4.value.x = wK; } else mirrorShow(part, pos, wK, size0(renderer)); return true; }
+    if (MIR.shown && MIR.last && live) mirrorFollow(pos);
+    if (!part && live && MIR.pace && MIR.last && MIR.rt) {
       const L = MIR.last, moved = Math.hypot(pos.x - L.x, pos.y - L.y, pos.z - L.z), turned = 2 * Math.acos(Math.min(1, Math.abs(q.x * L.qx + q.y * L.qy + q.z * L.qz + q.w * L.qw)));
       if (++MIR.paceN < MIR.paceMax && moved <= eyeAgl * MIR.paceK && turned <= 0.8 * (L.margin || 0) && Math.abs(waterY - L.wy) <= 0.05) { U.uWMirror4.value.x = wK; MIR.kept++; return false; }
     }
@@ -1564,8 +1599,10 @@ const WATER = (() => {
     if (!due) return false;
     const size = renderer.getDrawingBufferSize ? renderer.getDrawingBufferSize(mirrorTmp.v2 || (mirrorTmp.v2 = new THREE.Vector2())) : { x: 1920, y: 1080 };
     const G = Math.max(1, MIR.guard || 1);   // (the guard band keeps the capture's texel density: the target grows with it)
-    const w = Math.max(64, Math.round(size.x * MIR.res * G)), h = Math.max(64, Math.round(size.y * MIR.res * G));
+    const rk = Math.min(MIR.res * G, Math.sqrt(MIR.maxPx / Math.max(1, size.x * size.y)));   // maxPx: the capture's pixels, guard band included
+    const w = Math.max(64, Math.round(size.x * rk)), h = Math.max(64, Math.round(size.y * rk));
     const smp = RG ? MIR.ringSamples : 2;
+    if (halves && MIR.rt && MIR.shown === MIR.rt) { const b = MIR.rtB; MIR.rtB = MIR.rt; MIR.rt = b; }   // (the one on the water is never drawn into by halves)
     if (!MIR.rt || MIR.rt.width !== w || MIR.rt.height !== h || MIR.rt.samples !== smp) {
       if (MIR.rt) MIR.rt.dispose();
       // (a depth texture: the clouds' march reads the capture's depth, as it reads the frame's - and the capture is
@@ -1611,6 +1648,11 @@ const WATER = (() => {
     const cc = renderer.getClearColor(mirrorTmp.cc || (mirrorTmp.cc = new THREE.Color())), ca = renderer.getClearAlpha();
     const t0 = performance.now();
     renderer.shadowMap.autoUpdate = false;
+    // THE LAKES' RECTANGLE FROM THE FIRST CLEAR ON (A0, 20 Dec): the sky, the clouds' composite and every resolve are bound by it too (a target's scissor binds
+    // its blits), and the mips are made once, by the last draw - 4.5 ms of card at 5120 x 1440 went to the empty picture before a tree was in it
+    const RB = MIR.cull ? mirrorRect(camera, waterY, G) : null; let sc = false; if (MIR.last) MIR.rt.texture.generateMipmaps = false;
+    if (RB && RB.R) { const R = RB.R, px = v => Math.max(0, Math.min(1, (v + 1) / 2)), sx = Math.floor(px(R[0]) * w), sy = Math.floor(px(R[1]) * h);
+      MIR.rt.scissor.set(sx, sy, Math.max(1, Math.ceil(px(R[2]) * w) - sx), Math.max(1, Math.ceil(px(R[3]) * h) - sy)); MIR.rt.scissorTest = true; sc = true; }
     renderer.setRenderTarget(MIR.rt); renderer.setClearColor(0x000000, 0); renderer.autoClear = false; renderer.clear();
     // THE SKY FIRST (G460.11.3): the dome is a small sphere parented to the MAIN camera, so it rides the wrong eye
     // during the capture and the oblique clip would kill it anyway (the mirrored eye is under the water plane).
@@ -1652,7 +1694,12 @@ const WATER = (() => {
     // for the mirrored eye into this capture (opts.clouds = CLOUDS.draw), composited by the scene's cloud quad -
     // with the FRAME's far (the composite writes its depth against log2(far + 1): a cloud 10 km out under the
     // capture's capped far read as depth > 1 and was clipped - no cloud in the mirror, G460.11.1)
-    if (opts.clouds && (!RG || MIR.ringSky)) { try { opts.clouds(renderer, mc, MIR.rt); } catch (e) {} }
+    // CLOUDS BEHIND (A0, 20 Dec): they are composited HERE, over the sky and under the scene. The quad used to be drawn in the scene's pass, its depth in the
+    // ordinary projection against a scene whose depth is bent by the oblique plane below: a cloud low on the horizon won over the trees of the far bank,
+    // and a pond showed white where the forest stood. The depth is cleared after it: nothing of it stands before the scene
+    const cq = typeof CLOUDS !== 'undefined' && CLOUDS.compositeMesh ? CLOUDS.compositeMesh() : null;
+    if (opts.clouds && (!RG || MIR.ringSky)) { try { opts.clouds(renderer, mc, MIR.rt); } catch (e) {}
+      if (cq && cq.visible && cq.parent && MIR.cloudsFirst !== false) { const par = cq.parent, cs = MIR.cloudScene || (MIR.cloudScene = new THREE.Scene()); cs.add(cq); renderer.autoClear = false; renderer.setRenderTarget(MIR.rt); renderer.render(cs, mc); par.add(cq); renderer.clear(false, true, true); cq.visible = false; } }
     if (skyPar) { const sky = opts.sky; sky.position.set(0, 0, 0); skyPar.add(sky); }
     // the scene's own far CAPPED (the capture's cost is its draw calls; the decor past it is the sky's in the reflection)
     mc.far = Math.min(camera.far, RG ? MIR.ringFar : MIR.far); mc.updateProjectionMatrix();
@@ -1679,8 +1726,7 @@ const WATER = (() => {
     // (G2836 ring guard) THE SCISSOR: a water pixel reads the capture at its own screen row (G460.11.4: projected uv = pixel uv on y),
     // so only the rows under the water's horizon (+ a margin for the slope's walk and the edge fade) are ever read - the rest is not
     // rasterised. The horizon: the plane's far points along the view's left / centre / right headings, through the MAIN camera
-    let sc = false;
-    if (RG && MIR.scissor && !MIR.ringOffset) {
+    if (!sc && RG && MIR.scissor && !MIR.ringOffset) {
       const yTop = ringHorizon(THREE, camera, pos, waterY);
       if (Number.isFinite(yTop)) {
         const yC = Math.min(1, (yTop + 0.12) / G);   // the capture's NDC is the frame's / G (the guard band)
@@ -1688,22 +1734,118 @@ const WATER = (() => {
         if (rows < h) { MIR.rt.scissor.set(0, 0, w, rows); MIR.rt.scissorTest = true; renderer.setRenderTarget(MIR.rt); sc = true; MIR.rows = rows / h; }   // (the TARGET's scissor: three applies it on binding)
       }
     }
+    if (MIR.cull) mirrorCull(scene, camera, mc, waterY, G, h, RB);
+    const rest = halves ? mirrorHalf(scene, partsN) : null; MIR.rt.texture.generateMipmaps = !rest;
     MIR.capturing = true;
-    try { renderer.render(scene, mc); } finally { MIR.capturing = false; for (const o of skipped) o.visible = true; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
-    MIR.calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0; MIR.captures++; MIR.paceN = 0;
+    try { renderer.render(scene, mc); } finally { MIR.capturing = false; mirrorUncull(); for (const o of skipped) o.visible = true; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
+    MIR.calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0;
     scene.background = bg;
     renderer.setClearColor(cc, ca); renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm;
     for (const m of hidden) m.visible = true;
     for (const o of hiddenObj) o.visible = true;
     MIR.ms = performance.now() - t0;
-    MIR.last = { x: pos.x, y: pos.y, z: pos.z, qx: q.x, qy: q.y, qz: q.z, qw: q.w, wy: waterY, margin }; MIR.lastT = MIR.t; MIR.on = true;
-    U.uWMirror.value = MIR.rt.texture;
-    U.uWMirrorVP.value.multiplyMatrices(mc.projectionMatrix, mc.matrixWorldInverse);
-    U.uWMirror4.value.set(MIR.w, MIR.perturb, MIR.lod, waterY);   // x: the mirror's WEIGHT (G522, the altitude fade); w: the mirror's plane, which the slope's walk needs (G460.11.9)
-    if (MIR.ownK < 1) U.uWMirror4.value.x = wK;   // (?mirown: coming in)
-    U.uWRes.value.set(size.x, size.y);
+    const P = { n: calls0, rest, sc, last: { x: pos.x, y: pos.y, z: pos.z, qx: q.x, qy: q.y, qz: q.z, qw: q.w, wy: waterY, margin } };
+    if (rest) { MIR.part = P; U.uWMirror4.value.x = wK; return true; }   // (the water keeps the picture it has)
+    mirrorShow(P, pos, wK, size);
     return true;
   }
+  const size0 = renderer => renderer.getDrawingBufferSize ? renderer.getDrawingBufferSize(mirrorTmp.v2 || (mirrorTmp.v2 = U.uWRes.value.clone())) : { x: 1920, y: 1080 };
+  // mirrorShow(P, pos, wK, size): the capture P is whole - it goes on the water, its texture, its matrix and its plane together
+  function mirrorShow(P, pos, wK, size) { const mc = MIR.cam;
+    MIR.captures++; MIR.paceN = 0; MIR.last = P.last; MIR.lastT = MIR.t; MIR.on = true; MIR.shown = MIR.rt;
+    U.uWMirror.value = MIR.rt.texture;
+    U.uWMirrorVP.value.multiplyMatrices(mc.projectionMatrix, mc.matrixWorldInverse); (MIR.vp || (MIR.vp = U.uWMirrorVP.value.clone())).copy(U.uWMirrorVP.value);
+    U.uWMirror4.value.set(wK, MIR.perturb, MIR.lod, P.last.wy);   // x: the mirror's WEIGHT (G522, the altitude fade; ?mirown: coming in); w: the mirror's plane, which the slope's walk needs (G460.11.9)
+    U.uWRes.value.set(size.x, size.y);
+    mirrorFollow(pos); }
+  // mirrorFollow(pos): the read of a capture taken from another place: what stands far behind the water keeps its direction from the eye, the water's
+  // edge its place - followK between the two. (nothing at the eye it was taken from)
+  function mirrorFollow(pos) { const L = MIR.last, k = MIR.split ? MIR.followK : 0, M = MIR.vp; if (!M || !U) return; const e = U.uWMirrorVP.value.copy(M).elements;
+    const x = -k * (pos.x - L.x), y = k * (pos.y - L.y), z = -k * (pos.z - L.z); if (x || y || z) for (let r = 0; r < 4; r++) e[12 + r] += e[r] * x + e[4 + r] * y + e[8 + r] * z; }
+  // mirrorHalf(scene, N): what the cull left, in N parts of like weight (a draw, or 100 000 triangles); the see-through things and the points and lines wait
+  // for the last, when all that is solid stands. The first stays in this draw; returns the others, a Set each
+  function mirrorHalf(scene, N) { const rest = [], sum = [0]; for (let i = 1; i < N; i++) { rest.push(new Set()); sum.push(0); }
+    scene.traverseVisible(o => { if (!o.layers.mask || !(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return;
+      const g = o.geometry, n = g ? (g.index ? g.index.count : g.attributes.position ? g.attributes.position.count : 0) / 3 : 0, c = 1 + n * (o.isInstancedMesh ? o.count : 1) / 1e5;
+      const late = !o.isMesh || (Array.isArray(o.material) ? o.material.some(m => m && m.transparent) : o.material && o.material.transparent);
+      let k = N - 1; if (!late) for (let i = k = 0; i < N; i++) if (sum[i] < sum[k]) k = i;
+      sum[k] += c; if (k) { rest[k - 1].add(o); CULLED.push(o, o.layers.mask); o.layers.mask = 0; } });
+    return rest; }
+  // mirrorSecond: the next part, over those before it, through the same eye
+  function mirrorSecond(renderer, scene, opts, P) { const t0 = performance.now(), mc = MIR.cam, hidden = [], hiddenObj = [], now = P.rest.shift();
+    for (const m of (opts.hideMaterials || [])) if (m && m.visible !== false) { m.visible = false; hidden.push(m); }
+    if (mat && mat.visible) { mat.visible = false; hidden.push(mat); }
+    for (const o of (opts.hide || [])) if (o && o.visible) { o.visible = false; hiddenObj.push(o); }
+    const prevT = renderer.getRenderTarget(), ac = renderer.autoClear, sm = renderer.shadowMap.autoUpdate, bg = scene.background;
+    renderer.shadowMap.autoUpdate = false; renderer.autoClear = false; scene.background = null; CULLED.length = 0;
+    scene.traverseVisible(o => { if (o.layers.mask && (o.isMesh || o.isPoints || o.isLine || o.isSprite) && !now.has(o)) { CULLED.push(o, o.layers.mask); o.layers.mask = 0; } });
+    const mw = scene.matrixWorldAutoUpdate; scene.matrixWorldAutoUpdate = false;   // (where things stood when the first half was drawn)
+    MIR.rt.texture.generateMipmaps = !P.rest.length; MIR.rt.scissorTest = P.sc; renderer.setRenderTarget(MIR.rt); MIR.capturing = true;
+    try { renderer.render(scene, mc); } finally { MIR.capturing = false; scene.matrixWorldAutoUpdate = mw; mirrorUncull(); MIR.rt.scissorTest = false; scene.background = bg; renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm;
+      for (const m of hidden) m.visible = true; for (const o of hiddenObj) o.visible = true; }
+    MIR.calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0; MIR.halves++; MIR.ms = performance.now() - t0; }
+  // MIR-CULL (A0, 20 Dec 2026; the Cub's climb-out of HOME at 5120 x 1440: 920 draws and 20 M triangles a capture, 17 ms of submission and 12 ms of
+  // GPU, for a pond in a corner of the picture). Three things a capture cannot show are left out of it, for that draw alone:
+  //   OUTSIDE - a lake's capture is read inside the lakes' own rectangles on the screen (+ the ripples' walk: the ring's 0.12 of the frame, the same
+  //     angle across): what stands outside the cone of that rectangle is culled by its sphere, and the target's scissor is that rectangle. Lakes
+  //     only, their levels within the shader's 3 m of the plane; a river or the sea on the plane = the whole frame, as before
+  //   FLAT - a pavement, a paved or merged road, its depth skin: the mirrored eye is UNDER the plane and looks up, it never sees the top of a level slab
+  //   SMALL - a thing under smallPx of the capture's pixels in radius (a guard rail, a cable: by thinR, not by its chunk's sphere)
+  // By the layers mask, not `visible`: a mesh's children keep their own say. mirrorUncull gives every mask back (the capture's finally)
+  const CULLED = [], MIR_FLAT = /^(road:merged|pave:merged|pavement:)/, MIR_THIN = /^(rail|poles):/;
+  // lakesRect(camera, quads, T): the screen's rectangle (NDC) of the lakes within reach of the plane T, null when none is in view
+  // (all: an array that takes each lake's own rectangle - PER LAKE, below)
+  function lakesRect(camera, quads, T, all, G) {
+    const A = camera.projectionMatrix.elements, B = camera.matrixWorldInverse.elements, V = [];
+    for (let c = 0; c < 4; c++) for (const q of [0, 1, 3]) V.push(A[q] * B[c * 4] + A[4 + q] * B[c * 4 + 1] + A[8 + q] * B[c * 4 + 2] + A[12 + q] * B[c * 4 + 3]);   // (x, y, w) by column
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const SIDE = [p => p[2] - 0.2, p => G * p[2] + p[0], p => G * p[2] - p[0], p => G * p[2] + p[1], p => G * p[2] - p[1]];   // (the capture's own frame, G wider than the screen: a kept one is read while the eye turns)
+    for (const q of quads) { if (Math.abs(q.y - T) >= OWN_M) continue;
+      let a = [[q.x0, q.z0], [q.x1, q.z0], [q.x1, q.z1], [q.x0, q.z1]].map(([x, z]) => [0, 1, 2].map(r => V[r] * x + V[3 + r] * q.y + V[6 + r] * z + V[9 + r]));
+      for (const f of SIDE) { const b = [];   // (clipped to the frame, the near side first)
+        for (let i = 0; i < a.length; i++) { const p = a[i], n = a[(i + 1) % a.length], d = f(p), e = f(n); if (d >= 0) b.push(p); if ((d >= 0) !== (e >= 0)) { const t = d / (d - e); b.push([p[0] + (n[0] - p[0]) * t, p[1] + (n[1] - p[1]) * t, p[2] + (n[2] - p[2]) * t]); } }
+        a = b; if (!a.length) break; }
+      if (!a.length) continue;
+      let a0 = Infinity, b0 = Infinity, a1 = -Infinity, b1 = -Infinity;
+      for (const p of a) { const x = p[0] / p[2], y = p[1] / p[2]; a0 = Math.min(a0, x); a1 = Math.max(a1, x); b0 = Math.min(b0, y); b1 = Math.max(b1, y); }
+      if (all) all.push([a0, b0, a1, b1]); x0 = Math.min(x0, a0); x1 = Math.max(x1, a1); y0 = Math.min(y0, b0); y1 = Math.max(y1, b1); }
+    return x1 >= x0 ? [x0, y0, x1, y1] : null;
+  }
+  // mirrorRect(camera, waterY, G): {R, all} - the part of the capture that is ever read, in its own NDC (R, null: the whole of it), and each lake's own
+  function mirrorRect(camera, waterY, G) {
+    const lakesOnly = OWN.quads && Math.abs(waterY - MIR.seaY) >= OWN_M && !(MIR.own ? seen.mask & 8 : true);   // (the bodies seen: none of them a river's)
+    const all = MIR.perLake ? [] : null, R = lakesOnly ? lakesRect(camera, OWN.quads, waterY, all, G) : null; if (!R) return { R: null, all: null };
+    const mx = 0.12 / Math.max(1, camera.aspect) + 0.02, wide = R => [(R[0] - mx) / G, (R[1] - 0.12) / G, (R[2] + mx) / G, (R[3] + 0.12) / G];   // the capture's NDC is the frame's / G
+    return { R: wide(R), all: all && all.length && all.length <= 8 ? all.map(wide) : null };
+  }
+  function mirrorCull(scene, camera, mc, waterY, G, h, RB) {
+    const t0 = performance.now(), N = MIR.culled; N[0] = N[1] = N[2] = N[3] = 0; CULLED.length = 0;
+    if (!RB) RB = mirrorRect(camera, waterY, G); const R = RB.R; let L = null;
+    if (R) {
+      const A = mc.projectionMatrix.elements, B = mc.matrixWorldInverse.elements, at = (r, c) => A[r] * B[c * 4] + A[4 + r] * B[c * 4 + 1] + A[8 + r] * B[c * 4 + 2] + A[12 + r] * B[c * 4 + 3];
+      const plane = (r, s, k) => { const p = [0, 1, 2, 3].map(c => s * (at(r, c) - k * at(3, c))), l = Math.hypot(p[0], p[1], p[2]) || 1; return p.map(v => v / l); };
+      const cone = R => [plane(0, 1, R[0]), plane(0, -1, R[2]), plane(1, 1, R[1]), plane(1, -1, R[3])];
+      // PER LAKE (A0, 20 Dec): two ponds at the two sides of the picture made one cone with everything between them in it - each has its own now, and
+      // a thing outside every one of them is out (over 8 lakes in view: the one cone round them all)
+      L = RB.all ? RB.all.map(cone) : [cone(R)]; }
+    // THE AEROPLANE'S PARTS are never frustum-culled by three (their skins move): here each is judged by its own sphere + 4 m, so an aeroplane that
+    // no pond can show costs the capture nothing (112 draws). Without a cone (a river, the sea) they all stay, as before
+    const CRAFT = L && MIR.perLake ? new Set() : null; if (CRAFT) for (const c of scene.children) if (/^craft/.test(c.name || '')) c.traverse(o => { if (o.isMesh) CRAFT.add(o); });
+    const e0 = mc.matrixWorld.elements, cx = e0[12], cy = e0[13], cz = e0[14], foc = h / 2 / Math.tan(Math.PI / 360 * mc.fov), out = (o, k) => { CULLED.push(o, o.layers.mask); o.layers.mask = 0; N[k]++; };
+    scene.traverseVisible(o => { if (!o.isMesh || !o.layers.mask) return; N[0]++;
+      if (MIR_FLAT.test(o.name)) return out(o, 1);
+      const own = CRAFT && CRAFT.has(o); if (!o.frustumCulled && !own) return;
+      const s = o.boundingSphere || (o.isInstancedMesh || o.isBatchedMesh || !o.geometry ? null : o.geometry.boundingSphere); if (!s) return;
+      const e = o.matrixWorld.elements, c = s.center, x = e[0] * c.x + e[4] * c.y + e[8] * c.z + e[12], y = e[1] * c.x + e[5] * c.y + e[9] * c.z + e[13], z = e[2] * c.x + e[6] * c.y + e[10] * c.z + e[14];
+      const r = (own ? 4 : 0) + s.radius * Math.sqrt(Math.max(e[0] * e[0] + e[1] * e[1] + e[2] * e[2], e[4] * e[4] + e[5] * e[5] + e[6] * e[6], e[8] * e[8] + e[9] * e[9] + e[10] * e[10]));
+      if (L && L.every(C => C.some(p => p[0] * x + p[1] * y + p[2] * z + p[3] < -r))) return out(o, 2);
+      if (!o.frustumCulled) return;
+      const d = Math.hypot(x - cx, y - cy, z - cz), thin = MIR_THIN.test(o.name);
+      if ((thin ? MIR.thinR : r) * foc < MIR.smallPx * Math.max(0.1, thin ? d - r : d)) out(o, 3); });
+    MIR.cullMs = performance.now() - t0;
+    return R;
+  }
+  function mirrorUncull() { for (let i = 0; i < CULLED.length; i += 2) CULLED[i].layers.mask = CULLED[i + 1]; CULLED.length = 0; }
   // obliqueClip(THREE, mc, waterY, RZ): mc's near plane made the water plane y = waterY (Lengyel; three's Reflector), so
   // nothing under the water is captured. (G650) Lengyel's form is for OpenGL's [-1, 1] clip: under the reversed buffer the
   // matrix is first made the OpenGL one (the same frustum, reversedDepth false), bent, then taken to reversed [0, 1]
@@ -1733,7 +1875,7 @@ const WATER = (() => {
     if (v && v.enabled) { left += v.offsetX * w / v.fullWidth; top -= v.offsetY * h / v.fullHeight; w *= v.width / v.fullWidth; h *= v.height / v.fullHeight; }
     return [left, left + w, top, top - h];
   }
-  function mirrorOff() { MIR.on = false; MIR.last = null; MIR.plane = MIR.planeT = null; MIR.eyePrev = null; OWN.prev = null; MIR.ownOff = false; if (U) U.uWMirror4.value.x = 0; }
+  function mirrorOff() { MIR.on = false; MIR.last = null; MIR.part = null; MIR.plane = MIR.planeT = null; MIR.eyePrev = null; OWN.prev = null; MIR.ownOff = false; if (U) U.uWMirror4.value.x = 0; }
 
   // ---- THE AIRCRAFT'S OWN REFLECTION (G2831, prototype b - ?wrefl=b / bc) ---------------------------------------------
   // The user (13 Oct): "all coastal screenshots are at risk of looking wrong without it". A second, tiny planar capture: the
@@ -1741,9 +1883,21 @@ const WATER = (() => {
   // a margin), the scene drawn with every top-level object hidden but the aircraft and the lights - alpha 0 around the hull,
   // so the shader keeps the sky (or the lake's mirror) there. Weighted by the aircraft's height over the water (full under
   // nearAgl, gone by farAgl: a speck the wind smears out) and, per pixel, by (1 - roughness)^2.
-  const HULL = { res: 0.5, margin: 0.12, nearAgl: 30, farAgl: 200, perturb: 0.15, lod: 5.0, maxPx: 1024, w: 0, on: false, ms: 0, calls: 0, rt: null, cam: null, r: 0, rAt: -1e9, c: null };
+  const HULL = { res: 0.5, margin: 0.12, nearAgl: 30, farAgl: 200, perturb: 0.15, lod: 5.0, maxPx: 1024, w: 0, on: false, ms: 0, calls: 0, rt: null, cam: null, r: 0, rAt: -1e9, c: null, overBox: false, dry: 0, behind: 0 };
   const hullTmp = {};
   function hullOff() { HULL.on = false; HULL.w = 0; if (U && U.uWHull4) U.uWHull4.value.x = 0; }
+  // HULL-OVER (perf lead, 16 Dec 2026; ?hullover=0 as before): IS THERE WATER WHERE THE REFLECTION WOULD LIE? waterY comes from waterDrawY, which
+  // answers for a lake's whole bounding box: at The Pass (dry land, 177 m over a lake's level) the pilot's seat drew the aeroplane again every
+  // frame, 7 ms, for a reflection no pixel could show. The spot that mirrors a point of the aeroplane lies on the straight line, seen from above,
+  // from the eye to that point: so the drawn water is asked along it, over the aeroplane's width, and all round it. One yes is enough
+  function hullWet(at, ex, ez, cx, cz, r) {
+    let dx = cx - ex, dz = cz - ez; const d = Math.hypot(dx, dz), n = Math.max(1, Math.min(48, Math.ceil(d / 10)));
+    if (d > 1e-6) { dx /= d; dz /= d; } else { dx = 1; dz = 0; }
+    for (let i = 0; i <= n; i++) { const t = d * i / n, x = ex + dx * t, z = ez + dz * t, s = r * i / n;
+      if (at(x, z) || at(x - dz * s, z + dx * s) || at(x + dz * s, z - dx * s)) return true; }
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; if (at(cx + r * Math.cos(a), cz + r * Math.sin(a))) return true; }
+    return false;
+  }
   function hullRender(THREE, renderer, scene, camera, waterY, root, opts) {
     opts = opts || {};
     if (!PROTO.hull || MIR.mode === 'off' || !U || !root || !root.parent || !(waterY !== null && waterY !== undefined && Number.isFinite(waterY))) { if (HULL.on) hullOff(); return false; }
@@ -1770,6 +1924,7 @@ const WATER = (() => {
     const agl = C.y - HULL.r * 0.3 - waterY;
     const w = agl <= HULL.nearAgl ? 1 : Math.max(0, 1 - (agl - HULL.nearAgl) / Math.max(1, HULL.farAgl - HULL.nearAgl));
     if (w <= 0.001 || camera.position.y - waterY <= 0.1) { if (HULL.on) hullOff(); return false; }
+    if (opts.overAt && !HULL.overBox && !hullWet(opts.overAt, camera.position.x, camera.position.z, C.x, C.z, HULL.r)) { HULL.dry++; if (HULL.on) hullOff(); return false; }
     if (!HULL.cam) HULL.cam = new THREE.PerspectiveCamera();
     const mc = HULL.cam;
     if (typeof UI_LAYER !== 'undefined') UI_LAYER.blind(mc);
@@ -1785,15 +1940,16 @@ const WATER = (() => {
     mc.updateProjectionMatrix(); mc.updateMatrixWorld(true);
     // the rectangle: the sphere's box corners through the mirrored eye (no offset yet), in the frame's pixels
     const size = renderer.getDrawingBufferSize ? renderer.getDrawingBufferSize(hullTmp.v2 || (hullTmp.v2 = new THREE.Vector2())) : { x: 1920, y: 1080 };
-    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, behind = false;
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, behind = 0;
     const p = hullTmp.p || (hullTmp.p = new THREE.Vector3());
     for (let i = 0; i < 8; i++) {
       p.set(C.x + (i & 1 ? 1 : -1) * HULL.r, C.y + (i & 2 ? 1 : -1) * HULL.r, C.z + (i & 4 ? 1 : -1) * HULL.r);
-      p.applyMatrix4(mc.matrixWorldInverse); if (p.z > -mc.near) { behind = true; continue; }
+      p.applyMatrix4(mc.matrixWorldInverse); if (p.z > -mc.near) { behind++; continue; }
       p.applyMatrix4(mc.projectionMatrix);
       const px = (p.x * 0.5 + 0.5) * size.x, py = (0.5 - p.y * 0.5) * size.y;
       x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py);
     }
+    if (behind === 8 && !HULL.overBox) { HULL.behind++; if (HULL.on) hullOff(); return false; }   // (HULL-OVER: wholly behind the eye - it took the whole frame too)
     if (behind) { x0 = 0; y0 = 0; x1 = size.x; y1 = size.y; }   // the eye inside the sphere (the cockpit): the whole frame
     const mx = (x1 - x0) * HULL.margin, my = (y1 - y0) * HULL.margin;
     x0 = Math.max(0, Math.floor(x0 - mx)); y0 = Math.max(0, Math.floor(y0 - my)); x1 = Math.min(size.x, Math.ceil(x1 + mx)); y1 = Math.min(size.y, Math.ceil(y1 + my));
@@ -1842,7 +1998,7 @@ const WATER = (() => {
     // (G2830: the same hooks ask whether the draw left a pixel - THE WATER SEEN - while the mirror is live; one query of a
     // kind at a time, and the two kinds are different targets, so the timer and the occlusion nest freely)
     mesh.onBeforeRender = (r3, s3, c3, g3, m3, group) => {
-      if ((MIR.mode === 'live' || MIR.mode === 'auto') && seenOk()) { const gl = timer.gl; oq = gl.createQuery(); ok = ownBit(kind, group); ot = MIR.own ? gl.ANY_SAMPLES_PASSED : gl.ANY_SAMPLES_PASSED_CONSERVATIVE; gl.beginQuery(ot, oq); }   // (?mirown: the exact answer)
+      if ((MIR.mode === 'live' || MIR.mode === 'auto') && seenOk() && (seen.pending.length < SEEN_CAP && performance.now() - seen.pollT < SEEN_FRESH_MS || (seen.dropped++, false))) { const gl = timer.gl; oq = gl.createQuery(); ok = ownBit(kind, group); ot = MIR.own ? gl.ANY_SAMPLES_PASSED : gl.ANY_SAMPLES_PASSED_CONSERVATIVE; gl.beginQuery(ot, oq); }   // (?mirown: the exact answer)
       // (PERF-1 P1: the timer on the frames the flight recorder gives the subsystems - FLIGHT_REC.gpuMay)
       if (!timer.on || !timer.ext || !(typeof FLIGHT_REC === 'undefined' || !FLIGHT_REC.gpuMay || FLIGHT_REC.gpuMay())) return; q = timer.gl.createQuery(); timer.gl.beginQuery(timer.ext.TIME_ELAPSED_EXT, q); };
     mesh.onAfterRender = (r3, s3, c3, g3, m3, group) => {
@@ -2143,10 +2299,11 @@ const WATER = (() => {
     if (!o) return;
     if ('tier' in o) setTier(o.tier);
     // (G2830: an unknown value is OFF - the menu offers off / auto / live ('on'); 'periodic' only when a rig names it)
+    if ('lakeReach' in o && !MIR.lakeInQ) MIR.lakeIn = o.lakeReach === 'far' ? MIR.ringIn : Math.min(MIR.ringIn, MIR.lakeNear);   // LAKE-REACH (gfx_settings)
     if ('mirror' in o) { const m0 = MIR.mode; MIR.mode = o.mirror === 'live' || o.mirror === 'auto' || o.mirror === 'periodic' ? o.mirror : 'off';
       if (MIR.mode === 'off' || MIR.mode !== m0) mirrorOff();   // (a change of mode starts from no capture, no plane)
       if (MIR.mode !== 'live' && MIR.mode !== 'auto') { if (timer.gl) for (const h of seen.pending) timer.gl.deleteQuery(h.q); seen.pending = []; seen.issued = {}; seen.any = {}; seen.base = seen.lastAnswered = seen.frame; seen.lastTrue = -1; } }
-    for (const k of ['displace', 'detail', 'sigma', 'foam', 'dbg', 'detailK', 'shoreFade', 'lakeK', 'lakeCap', 'foldQ', 'reflKeep', 'slant', 'lap', 'wet']) if (k in o) S[k] = o[k];
+    for (const k of ['displace', 'detail', 'sigma', 'foam', 'dbg', 'detailK', 'driftK', 'shoreFade', 'lakeK', 'lakeCap', 'foldQ', 'reflKeep', 'slant', 'lap', 'wet']) if (k in o) S[k] = o[k];
     if ('on' in o) S.on = !!o.on;
     if ('timer' in o) timer.on = !!o.timer;
     if (o.detailL) S.detailL = o.detailL.slice();
@@ -2231,7 +2388,7 @@ const WATER = (() => {
     for (let i = 0; i < trains.length; i++) { const w = trains[i]; let p = (w.om * t - w.ph) % TWO_PI; if (p < 0) p += TWO_PI; U.uWTrA.value[i].z = p; }
     // each tile scrolls along the wind at the phase speed of its own length, wrapped to its tile
     const c0 = Math.sqrt(9.81 * S.detailL[0] / TWO_PI), c1 = Math.sqrt(9.81 * S.detailL[1] / TWO_PI);
-    U.uWDrift.value.set((c0 * t) % S.detailL[0], 0, (c1 * t * 0.85) % S.detailL[1], 0.31 * S.detailL[1]);
+    U.uWDrift.value.set((c0 * S.driftK * t) % S.detailL[0], 0, (c1 * S.driftK * t * 0.85) % S.detailL[1], 0.31 * S.detailL[1]);
   }
 
   // ---- THE MIRROR: the shipped GLSL, transpiled, is the JS the buoys and the gate read -------------
@@ -2276,7 +2433,7 @@ const WATER = (() => {
   const API = { lamps, nightSea: NIGHT_SEA, glint: GLINT, NTR, S, PRESETS, BODIES, GLSL: { gerstner: GLSL_GERSTNER, gerstnerN: GLSL_GERSTNER_N, frag: GLSL_FRAG_PARS },
     make, material, tag, hook, setTime, time, bodyOptics, WATER_TYPES, setSea, seaChanged, setWind, setSDF, setInteraction, setNear, set, setTier, frame,
     gerstnerJS, gerstnerFromGLSL, sigma2JS, roughJS, bakeTile, bakeTileSteps, makeTile, makeTileSteps, paintTestV, watch, stats,
-    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, dotsGridOf, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
+    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, dotsGridOf, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds, lakesRect, mirrorCull, mirrorUncull,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
     stamp, fieldStep, fieldOn, fieldProbe, warmList, setSubmerged, SUB_N: 12, setSlicks, SLICK_N: 6, setHullMask, hullMaskAt, dry: DRY, DRY_N, field: F, FIELD_N, FIELD_M, FIELD_LEVELS: LEVELS, fieldKernel, fieldKernelGain, kernelResponse, kernelSum, KERN_P,
     get uniforms() { return U; }, get trains() { return trains; }, get clock() { return T; } };
   if (typeof window !== 'undefined') window.WATER = API;

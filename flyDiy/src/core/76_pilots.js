@@ -408,7 +408,7 @@ function pilotsBoatHome(doc, id) {
   if (!pilotsHired(doc).includes(id)) return plNo(doc, id + ' is not on the roster');
   if (pilotsOnRoute(doc, id)) return plNo(doc, pilotsName(id) + ' flies a route: end it first');
   const home = plHome(doc);
-  if (pilotsPlace(doc, id) === home) return plNo(doc, pilotsName(id) + ' is already at ' + home);
+  if (pilotsPlace(doc, id) === home) return plNo(doc, pilotsName(id) + ' is already at ' + placeWord(home));
   const d = plClone(doc), P = d.career.pilots[id];
   P.aero = home; P.plane = null;
   return { ok: true, doc: d, why: '' };
@@ -470,7 +470,7 @@ function pilotsCanFly(doc, id, at, leg) {
   if (at && here !== at) {
     const boat = at === plHome(doc);
     const F = CONTRACT_FIELDS[here];
-    const vars = { name: pilotsName(id), at: F ? F.name : here };
+    const vars = { name: pilotsName(id), at: F ? F.name : fieldName(here) };
     const key = boat ? 'pilot.refuse.boat' : 'pilot.refuse.away';
     return { ok: false, kind: 'away', key, vars, boat, why: pilotsText(key, vars) };
   }
@@ -543,7 +543,7 @@ function pilotsCard(doc, id, world) {
     level: pilotsText(PILOTS_LEVEL[R.profile.base] || 'pilot.level.club'),
     skills: R.traits.map(t => (PILOTS_TEXT['pilot.skill.' + t] ? pilotsText('pilot.skill.' + t) : pilotsText('pilot.trait.' + t))),
     signOn: pilotsSignOn(id), wage: pilotsWage(id), hired, onOffer: !hired && pilotsOffers(doc).includes(id),
-    at, atName: atRow ? (atRow.name || at) : null, atXZ: atRow ? [atRow.c ? atRow.c[0] : atRow.x, atRow.c ? atRow.c[1] : atRow.z] : null,
+    at, atName: atRow ? (atRow.name || fieldName(at)) : null, atXZ: atRow ? [atRow.c ? atRow.c[0] : atRow.x, atRow.c ? atRow.c[1] : atRow.z] : null,
     plane: rec && hired ? rec.plane || null : null, route: rec && hired ? rec.route || null : null,
     flights: rec ? rec.log.length : 0, landings, grown: Math.round(G.f * 100), ceiling: R.grow ? R.grow.ceiling : null,
     picked: pilotsPicked(doc) === id,

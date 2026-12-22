@@ -93,6 +93,8 @@ const FULL = process.env.GATES_CORE !== '1' || argv.includes('--all');
 // (AFB39, 10 Dec; A0: "the full sweep, split into parts so that it finishes ... No higher time limit". On a 4-core cloud worker the three
 // pages of 7 took 1 383 s and the circuits of 8 met the runner's 1 800 s: FOUR SHARDS - 0 the core and the pages, every strip in every
 // variant; 1, 2, 3 a circuit each. No --shard: the whole gate in one process, as before. In the core tier shard 0 is the gate)
+// (REDS, 19 Dec: that shard 0 took 1 775 s alone on the same cloud worker, 25 s under the limit, and met it on a busy box: FIVE SHARDS -
+// 0 the core, 1 the pages (7, with the one world its rows read), 2, 3, 4 a circuit each. Every row as it was, no limit moved)
 const SH = require('./_shard.js');
 let bad = 0;
 const check = (ok, what, detail) => { if (!ok) bad++; console.log((ok ? '  ok   ' : '  FAIL ') + what + (detail ? '  (' + detail + ')' : '')); return ok; };
@@ -101,8 +103,9 @@ const f1 = v => (v === Infinity || v == null ? '  -  ' : v.toFixed(1).padStart(5
 // THE PAGE CHILDREN FIRST (full): each is the whole page (~3.6 GB, up to a 6 GB heap), and they run before this
 // process composes its own three Jolenes, so the two never hold their memory at once (a 15 GB cloud box, measured)
 const pageRaw = {};
-if (FULL) SH.take();   // the partition's first job: the pages, shard 0's
-if (FULL && SH.first) for (const v of VARIANTS) {
+const CORE = FULL ? SH.take() : SH.first;   // the partition's first job: the core's rows (shard 0)
+const PAGES = FULL && SH.take();            // its second: the pages (shard 1)
+if (PAGES) for (const v of VARIANTS) {
   const t0 = Date.now();
   const r = spawnSync(process.execPath, ['--max-old-space-size=6000', __filename, '--page', v], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 1800000 });
   pageRaw[v] = { line: (r.stdout || '').split('\n').filter(l => l.startsWith('PAGE ')).pop() || null, status: r.status, err: String(r.stderr || '').slice(-400), secs: (Date.now() - t0) / 1000 };
@@ -110,9 +113,9 @@ if (FULL && SH.first) for (const v of VARIANTS) {
 
 const txt = fs.readFileSync(FX, 'utf8');
 const worlds = {};
-for (const v of SH.first ? VARIANTS : FULL ? ['map'] : []) worlds[v] = IN.islandWorld('jolene', { premises: txt, rwyTrees: v });
+for (const v of CORE ? VARIANTS : PAGES ? ['today'] : FULL ? ['map'] : []) worlds[v] = IN.islandWorld('jolene', { premises: txt, rwyTrees: v });
 const R_OF = Tr => 0.7 * Tr.s + 0.12;                                      // the solver's tree cylinder (30_solver.js)
-if (!SH.first) {   // (AFB39) shards 1-3: their circuit in 'map', and nothing else (the core tier has none: shard 0 is the gate)
+if (!CORE && !PAGES) {   // (AFB39) the circuits' shards: their circuit in 'map', and nothing else (the core tier has none: shard 0 is the gate)
   if (FULL) flown();
   console.log('GATE RWYTREES: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));
   process.exit(bad ? 1 : 0);
@@ -122,6 +125,17 @@ const land = O0.rec.layers.runways.filter(r => +r.surface !== 4);
 const HALF = Math.max(...Object.values(C.GP_PARKED_FOOT).map(f => f[0]));   // the widest parked footprint's half-span
 const widest = Object.entries(C.GP_PARKED_FOOT).find(([, f]) => f[0] === HALF)[0];
 const frame = r => { const E = [Math.cos(r.hdg), Math.sin(r.hdg)]; return p => { const dx = p[0] - r.c[0], dz = p[1] - r.c[1]; return [dx * E[0] + dz * E[1], -dx * E[1] + dz * E[0]]; }; };
+
+if (!CORE) {   // the pages' shard: the rows of 7 alone, on today's record and runways (nothing of 1-6, 9, 10: shard 0's)
+  console.log('GATE RWYTREES - the trees by the runways (the pages)');
+  const tv = {}; for (const r of land) for (const s of ['L', 'R']) tv[r.id + ' ' + s] = { vis: {} };
+  const pg = pagesRows(tv);
+  for (const r of land) for (const s of ['L', 'R']) console.log('  ' + (r.id + ' ' + s).padEnd(12) + 'visible (for/open)  ' + VARIANTS.map(v => { const q = tv[r.id + ' ' + s].vis[v]; return v + ' ' + (q ? f1(q[0]) + '/' + f1(q[1]) : '-'); }).join(' | '));
+  for (const k of ['taxiway', 'apron', 'road']) console.log('  ' + k.padEnd(12) + 'visible  ' + VARIANTS.map(v => v + ' ' + (pg[v] && pg[v].kinds ? f1(pg[v].kinds[k]) : '-')).join(' | '));
+  flown();   // (takes none: the partition's count)
+  console.log('GATE RWYTREES: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));
+  process.exit(bad ? 1 : 0);
+}
 
 // 1 the clearances, named, and lifted by the variant
 console.log('GATE RWYTREES - the trees by the runways (' + (FULL ? 'core + full' : 'core') + ')');
@@ -143,7 +157,9 @@ console.log('GATE RWYTREES - the trees by the runways (' + (FULL ? 'core + full'
   //  four strips and areas + 3 boxes - 23, measured)
   // (AFB39, 10 Dec - the user's AFB (39) save: + the eight no-trees areas they drew by the strips, a46 a48 a50 a51 a62 a63 a71 a72, read as
   //  fans - 13; + 3 boxes, Pacific Airfield's w20 and w21 and the Glider Field w23 - 26, measured on 3c7f1b93d)
-  check(by('fan').length === 13 && by('box').length === 26 && by('shoulder').join() === '',
+  // (AFB41, 15 Dec - the user's AFB (41) save: + the two no-trees areas they drew, a73 by w16 Top of the World and a78 by w24 Deer's Bar - 15;
+  //  + 1 box, w24 Deer's Bar - 27, measured on 8ed67faef)
+  check(by('fan').length === 15 && by('box').length === 27 && by('shoulder').join() === '',
     '1 Jolene\'s runway clearances are named', 'fans ' + by('fan').join(' ') + ' | boxes ' + by('box').length + ' | shoulders ' + by('shoulder').join(' '));
   for (const v of VARIANTS) {
     const O = worlds[v].premises.overlay, off = O.rwyClearances().filter(c => c.off), kinds = [...new Set(off.map(c => c.kind))].sort().join('+') || 'none';
@@ -251,8 +267,9 @@ const kindsCol = {};
 }
 
 // 7 the fill, per variant (full)
-const page = {};
-if (FULL) {
+const page = PAGES ? pagesRows(table) : {};
+function pagesRows(table) {
+  const page = {};
   for (const v of VARIANTS) {
     const R0 = pageRaw[v], line = R0.line;
     if (!line) { check(false, '7 ' + v + ': the page harness ran', 'exit ' + R0.status + ' ' + R0.err); continue; }
@@ -275,6 +292,7 @@ if (FULL) {
   const four = ['HOME L', 'HOME R', 'w2 L', 'w2 R'], vis = k => page.map && page.today && table[k].vis.map && table[k].vis.today;
   const nearer = four.filter(k => vis(k) && (table[k].vis.map[0] < table[k].vis.today[0] || (vegNear(k) && table[k].vis.map[0] <= table[k].vis.today[0])));
   check(nearer.length === 4, '7 map: the visible forest of 13/31 and 02/20 nearer than today on every side (as near where the record plants its own: ' + (four.filter(vegNear).join(', ') || 'none') + ')', nearer.join(', ') + ' | ' + four.map(k => vis(k) ? k + ' ' + table[k].vis.today[0].toFixed(1) + ' -> ' + table[k].vis.map[0].toFixed(1) : k + ' ?').join(', '));
+  return page;
 }
 
 // 8 the circuit flown in 'map' (full)

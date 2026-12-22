@@ -159,6 +159,65 @@ function genAttXAft(K, p, o, B) {
   const L = Math.hypot(x, y, z) || 1e-9; o[0] = x / L; o[1] = y / L; o[2] = z / L;
   return o;
 }
+// BEAM-SIMD (WS-391, 19 Dec 2026): THE MEMBERS' LOOP TWO AT A TIME. beamPassFlat (30_solver) is three-fifths divisions and a square root,
+// and a processor does two of them in one instruction (WebAssembly's 128-bit numbers - the phone's, the PC's). The same IEEE operations
+// in the same order on each member, and the forces put on the nodes one member after the other: every bit is the plain loop's (GATE
+// BEAMSIMD). The module is written here, byte by byte (under 1 KB, no tool): one per realm, its memory shared by the sims (a step is
+// never interrupted by another). null where the browser has none: the plain loop. run() answers 0 when a length was zero or not a finite
+// number - nothing has been written to the sim then, and the plain loop does that substep by its own rules
+const BEAM_SIMD_N = 680, BEAM_SIMD_B = 4094;
+let beamSimd_;
+function beamSimd() {
+  if (beamSimd_ !== undefined) return beamSimd_;
+  beamSimd_ = null;
+  if (typeof WebAssembly !== 'object') return null;
+  const P = 0, V = 16384, F = 32768, A = 49152, B = 65536, L0 = 81920, K = 114688, C = 147456, T = 180224, S = 212992;
+  const u = n => { const o = []; do { let b = n & 127; n >>>= 7; if (n) b |= 128; o.push(b); } while (n); return o; };
+  const sl = n => { const o = []; for (;;) { const b = n & 127; n >>= 7; if ((n === 0 && !(b & 64)) || (n === -1 && (b & 64))) { o.push(b); return o; } o.push(b | 128); } };
+  const q = (op, ...r) => [0xFD, ...u(op), ...r], g = i => [0x20, i], t = i => [0x21, i], ic = n => [0x41, ...sl(n)];
+  // locals: 0 nb (a parameter); 1 i, 2 a0, 3 b0, 4 a1, 5 b1 (i32); then the pairs of numbers
+  const dx = 6, dy = 7, dz = 8, ax = 9, ay = 10, az = 11, M = 12, q0 = 13, q1 = 14, s1 = 15, Ln = 16, vr = 17, l0 = 18, Fb = 19, ok = 20;
+  const ADD = q(0xf0), SUB = q(0xf1), MUL = q(0xf2), DIV = q(0xf3), AND = q(0x4e);
+  const two = (base, a, b) => [...g(a), ...q(0x5d, 3, ...u(base)), ...t(21), ...g(b), ...g(21), ...q(0x57, 3, ...u(base), 1)];   // [a], then [b] beside it
+  const ld = base => [...g(1), ...ic(3), 0x74, ...q(0, 3, ...u(base))];
+  const i4 = (base, to) => [...g(1), ...ic(2), 0x74, 0x28, 2, ...u(base), ...t(to)];
+  const diff = (base, k) => [...two(base + k * 8, 3, 5), ...two(base + k * 8, 2, 4), ...SUB];
+  const put = (n, k, f, lane, op) => [...g(n), ...g(n), 0x2b, 3, ...u(F + k * 8), ...g(f), ...q(0x21, lane), op, 0x39, 3, ...u(F + k * 8)];
+  const cst = x => { const b = new Uint8Array(new Float64Array([x, x]).buffer); return q(12, ...b); };
+  const body = [
+    ...cst(1), ...cst(1), ...q(0x47), ...t(ok),
+    0x03, 0x40,
+      ...i4(A, 2), ...i4(B, 3), ...i4(A + 4, 4), ...i4(B + 4, 5),
+      ...diff(P, 0), ...t(dx), ...diff(P, 1), ...t(dy), ...diff(P, 2), ...t(dz),
+      ...g(dx), ...q(0xec), ...t(ax), ...g(dy), ...q(0xec), ...t(ay), ...g(dz), ...q(0xec), ...t(az),
+      ...g(ax), ...g(ay), ...q(0xf5), ...g(az), ...q(0xf5), ...t(M),
+      ...g(ok), ...g(M), ...cst(0), ...q(0x4a), ...AND, ...g(M), ...cst(Infinity), ...q(0x49), ...AND, ...t(ok),
+      ...g(ax), ...g(M), ...DIV, 0x22, ax, ...g(ax), ...MUL, ...t(q0),
+      ...g(ay), ...g(M), ...DIV, 0x22, ay, ...g(ay), ...MUL, ...t(q1),
+      ...g(q0), ...g(q1), ...ADD, ...t(s1),
+      ...g(az), ...g(M), ...DIV, ...t(az),
+      ...g(s1), ...g(az), ...g(az), ...MUL, ...g(s1), ...g(q0), ...SUB, ...g(q1), ...SUB, ...SUB, ...ADD, ...q(0xef), ...g(M), ...MUL, ...t(Ln),
+      ...g(dx), ...g(Ln), ...DIV, ...t(dx), ...g(dy), ...g(Ln), ...DIV, ...t(dy), ...g(dz), ...g(Ln), ...DIV, ...t(dz),
+      ...diff(V, 0), ...g(dx), ...MUL, ...diff(V, 1), ...g(dy), ...MUL, ...ADD, ...diff(V, 2), ...g(dz), ...MUL, ...ADD, ...t(vr),
+      ...g(1), ...ic(3), 0x74, ...g(Ln), ...q(11, 3, ...u(S)),
+      ...ld(L0), ...t(l0),
+      ...ld(K), ...g(Ln), ...g(l0), ...SUB, ...MUL, ...ld(C), ...g(vr), ...MUL, ...ADD,
+      ...ld(T), ...g(Ln), ...g(l0), ...q(0x4b), ...AND, ...q(0x4f), ...t(Fb),
+      ...g(Fb), ...g(dx), ...MUL, ...t(dx), ...g(Fb), ...g(dy), ...MUL, ...t(dy), ...g(Fb), ...g(dz), ...MUL, ...t(dz),
+      ...[0, 1].flatMap(l => [[l ? 4 : 2, 0xa0], [l ? 5 : 3, 0xa1]].flatMap(([n, op]) => [dx, dy, dz].flatMap((f, k) => put(n, k, f, l, op)))),
+      ...g(1), ...ic(2), 0x6a, 0x22, 1, ...g(0), 0x48, 0x0d, 0,
+    0x0b,
+    ...g(ok), ...q(0xc3), 0x0b];
+  const fn = [2, 5, 0x7f, 16, 0x7b, ...body], sec = (id, c) => [id, ...u(c.length), ...c];
+  const bytes = new Uint8Array([0, 0x61, 0x73, 0x6d, 1, 0, 0, 0, ...sec(1, [1, 0x60, 1, 0x7f, 1, 0x7f]), ...sec(3, [1, 0]), ...sec(5, [1, 1, 4, 4]),
+    ...sec(7, [2, 1, 0x72, 0, 0, 1, 0x6d, 2, 0]), ...sec(10, [1, ...u(fn.length), ...fn])]);
+  try {
+    const x = new WebAssembly.Instance(new WebAssembly.Module(bytes)).exports, b = x.m.buffer;
+    beamSimd_ = { run: x.r, P: new Float64Array(b, P, 2048), V: new Float64Array(b, V, 2048), F: new Float64Array(b, F, 2048), A: new Int32Array(b, A, 4096), B: new Int32Array(b, B, 4096),
+                  L0: new Float64Array(b, L0, 4096), K: new Float64Array(b, K, 4096), C: new Float64Array(b, C, 4096), T: new BigInt64Array(b, T, 4096), S: new Float64Array(b, S, 4096) };
+  } catch (e) { if (typeof process !== 'undefined' && process.env && process.env.BEAMSIMD_DEBUG) console.log('BEAM-SIMD:', e.message); }
+  return beamSimd_;
+}
 function makeSim(def, world) {
   // WS-068: a rod boom's frame turns with its box (genAttFrame); null - every other build - is the old frame, every byte
   const ATT = genAttFrame(def), ATTB = new Array(9);
@@ -296,17 +355,18 @@ function makeSim(def, world) {
   // the bay's geometry now: centroids, axis, both rings' phase, the twist,
   // the length and the two moments of inertia about the axis
   function twistGeom(r0, r1) {
-    const cen = r => { let x = 0, y = 0, z = 0, M = 0;
-      for (const i of r) { x += p[i*3] * m[i]; y += p[i*3+1] * m[i]; z += p[i*3+2] * m[i]; M += m[i]; }
-      return [x / M, y / M, z / M]; };
-    const c0 = cen(r0), c1 = cen(r1);
+    const cen = (r, o) => { let x = 0, y = 0, z = 0, M = 0;
+      for (let k = 0; k < r.length; k++) { const i = r[k], i3 = i*3, mi = m[i]; x += p[i3] * mi; y += p[i3+1] * mi; z += p[i3+2] * mi; M += mi; }
+      o[0] = x / M; o[1] = y / M; o[2] = z / M; return o; };
+    const c0 = cen(r0, [0, 0, 0]), c1 = cen(r1, [0, 0, 0]);
     let ax = c1[0] - c0[0], ay = c1[1] - c0[1], az = c1[2] - c0[2];
     const L = hyp3(ax, ay, az);
     if (L < 1e-6) return null;
     ax /= L; ay /= L; az /= L;
     const perp = (i, c) => { let x = p[i*3] - c[0], y = p[i*3+1] - c[1], z = p[i*3+2] - c[2];
       const d = x * ax + y * ay + z * az; return [x - d * ax, y - d * ay, z - d * az]; };
-    const inertia = (r, c) => { let I = 0; for (const i of r) { const q = perp(i, c); I += m[i] * (q[0]*q[0] + q[1]*q[1] + q[2]*q[2]); } return I; };
+    const inertia = (r, c) => { let I = 0; for (let k = 0; k < r.length; k++) { const i = r[k], i3 = i*3, x = p[i3] - c[0], y = p[i3+1] - c[1], z = p[i3+2] - c[2],
+      d = x * ax + y * ay + z * az, q0 = x - d * ax, q1 = y - d * ay, q2 = z - d * az; I += m[i] * (q0*q0 + q1*q1 + q2*q2); } return I; };
     const u = perp(r0[0], c0), v = perp(r1[0], c1);
     const lu = hyp3(u[0], u[1], u[2]), lv = hyp3(v[0], v[1], v[2]);
     if (lu < 1e-6 || lv < 1e-6) return null;
@@ -527,7 +587,7 @@ function makeSim(def, world) {
   // (and the trunk contact's crush state, G1883 below: each member's deepest intrusion and the substep it was last in contact)
   const TK_RU = 10, tkIm = new Float64Array(beams.length), tkIt = new Int32Array(beams.length).fill(-2);
   let tkSub = 0;
-  const nb = beams.length;
+  const nb = beams.length, BEAM_FLAT = !(P_.beamFlat === false);   // (BEAM-FLAT: params.beamFlat false = the old loop, a gate's control)
   const DMG = { yields: 0, breaks: 0, work: 0, broken: [], firstBreak: null, firstYield: null,
                 crashed: false, reason: null, at: null, dented: false, propStrike: false, propAt: null, rest: null, restFrom: null, fall: false,
                 sinking: false, sunk: null, wreckAt: null, deep: null, deepCg: null, deepAt: null,   // WS-174 (dmgOver)
@@ -3020,6 +3080,11 @@ function makeSim(def, world) {
   const pG = new Float64Array(NPL), pS = new Float64Array(NPL), pDz = new Float64Array(NPL), pEDz = new Float64Array(NPL);
   const sgOf = new Float64Array(NST);
   for (const j of WS) sgOf[j] = def.strips[j].side < 0 ? -1 : 1;
+  // BEAM-FLAT: the pairs and the strips' weights flat (the target's place, the source, what the pair is for; a strip's nodes x 3)
+  const PQt = new Int32Array(NP), PQj = new Int32Array(NP), PQv = new Uint8Array(NP), PQs = new Uint8Array(NP);
+  for (let q = 0; q < NP; q++) { const k = def.strips[pairs[q][0]].kind; PQt[q] = pairs[q][0]; PQj[q] = pairs[q][1]; PQv[q] = pairs[q][2] ? 1 : 0; PQs[q] = k === 'stab' || k === 'vtail' ? 1 : 0; }
+  const SWO = new Int32Array(def.strips.length + 1), SWI = [], SWW = [];
+  def.strips.forEach((st, j) => { for (const [i, w] of st.w) { SWI.push(i * 3); SWW.push(w); } SWO[j+1] = SWI.length; });
   function weighSources() {
     if (LOADING === 'uniform') { for (const j of WS) Wg[j] = Gam[j]; return; }
     pG.fill(0); pDz.fill(0); pEDz.fill(0);
@@ -3034,10 +3099,10 @@ function makeSim(def, world) {
   function applyInduction() {
     vi.fill(0); weighSources();
     for (let q = 0; q < NP; q++) {
-      if (!pairs[q][2]) continue;
-      const g = Wg[pairs[q][1]];
+      if (PQv[q] === 0) continue;
+      const g = Wg[PQj[q]];
       if (!g) continue;
-      const ti = pairs[q][0];
+      const ti = PQt[q];
       vi[ti*3] += AIC[q*3] * g; vi[ti*3+1] += AIC[q*3+1] * g; vi[ti*3+2] += AIC[q*3+2] * g;
     }
   }
@@ -3048,10 +3113,10 @@ function makeSim(def, world) {
     // wing sources; the strips are then averaged, not summed)
     let eps = 0, nT = 0, last = -1; weighSources();
     for (let q = 0; q < NP; q++) {
-      const ti = pairs[q][0], st = def.strips[ti];
-      if (st.kind !== 'stab' && st.kind !== 'vtail') continue;
+      if (PQs[q] === 0) continue;
+      const ti = PQt[q];
       if (ti !== last) { nT++; last = ti; }
-      const g = Wg[pairs[q][1]];
+      const g = Wg[PQj[q]];
       if (!g) continue;
       // downwash = induced velocity against the tail's normal (yUp for a stab)
       eps += -(AIC[q*3]*yUp[0] + AIC[q*3+1]*yUp[1] + AIC[q*3+2]*yUp[2]) * g;
@@ -3551,7 +3616,7 @@ function makeSim(def, world) {
     // asserted.
     const PS = atmosPropScale(sig, ASP, FLAT, CRIT);
     out.rho = rho; out.sigma = sig; out.easK = easK;
-    out.densityAlt = AIR.densityAlt(hAir); out.oatC = AIR.T(hAir) - 273.15;
+    if (subOut) { out.densityAlt = AIR.densityAlt(hAir); out.oatC = AIR.T(hAir) - 273.15; }   // (subOut: readouts, the last substep's)
     out.powerK = PS.power; out.thrustK = PS.kT;
 
     // world samples: ONE terrain height (ground effect) and ONE wind vector
@@ -3701,7 +3766,7 @@ function makeSim(def, world) {
         if (!probe) aicFresh = false;
       }
       applyInduction();
-      out.tailEps = out.V > 0.5 ? measureTailEps() / out.V : 0;
+      if (subOut) out.tailEps = out.V > 0.5 ? measureTailEps() / out.V : 0;
     } else out.tailEps = 0;
     GamPrev.set(Gam);
 
@@ -3758,7 +3823,13 @@ function makeSim(def, world) {
       }
       // --- local velocity + position via attach weights ---
       let vx=0, vy=0, vz=0, spx=0, spy=0, spz=0;
-      for (const [i, w] of (SWL ? SWL[stripIdx] : st.w)) {   // G1820: a split strip's weights
+      if (SWL === null) {   // BEAM-FLAT: the same weights in the same order, off the flat arrays
+        for (let q = SWO[stripIdx], e = SWO[stripIdx+1]; q < e; q++) {
+          const i = SWI[q], w = SWW[q];
+          vx+=v[i]*w; vy+=v[i+1]*w; vz+=v[i+2]*w;
+          spx+=p[i]*w; spy+=p[i+1]*w; spz+=p[i+2]*w;
+        }
+      } else for (const [i, w] of SWL[stripIdx]) {   // G1820: a split strip's weights
         vx+=v[i*3]*w; vy+=v[i*3+1]*w; vz+=v[i*3+2]*w;
         spx+=p[i*3]*w; spy+=p[i*3+1]*w; spz+=p[i*3+2]*w;
       }
@@ -3831,9 +3902,10 @@ function makeSim(def, world) {
       }
       let Cl, Cd;
       if (st.stol === undefined && st.dr === undefined) {
-        [Cl, Cd] = fl > 0
+        const PO = fl > 0
           ? polar(al, P, sig, (FP.dCl0 || 0) * fl, (FP.dCd0 || 0) * fl, (FP.dAStall || 0) * fl)
           : polar(al, P, sig);
+        Cl = PO[0]; Cd = PO[1];
       } else {
         // G2820: THE STOL WING. A slat, a slot, VGs or a cuff move the
         // STALL ANGLE (dAStall goes negative: the lift curve runs on past
@@ -3857,7 +3929,7 @@ function makeSim(def, world) {
           dAS -= Math.min(SR.mx, g);
         }
         if (st.dr && ctl.flap > 0) { dCl += st.dr.dCl * ctl.flap; dCd += st.dr.dCd * ctl.flap; dAS += (st.dr.dAs || 0) * ctl.flap; }
-        [Cl, Cd] = polar(al, P, sig, dCl, dCd, dAS);
+        const PO = polar(al, P, sig, dCl, dCd, dAS); Cl = PO[0]; Cd = PO[1];
       }
       // AIRBRAKES: on the strips a brake spans, the lift it spoils and the plate's drag, at the handle (GEN_RULES.airbrake)
       if (st.ab !== undefined && ctl.airbrake > 0 && ABK) { const e = ctl.airbrake * st.ab; Cl *= 1 - ABK.spoil * e; Cd += ABK.cd * e; }
@@ -3890,7 +3962,9 @@ function makeSim(def, world) {
         if (out.dump) out.dump.push({ side: st.side, t: st.t, wash: st.wash,
           al: al*57.3, Fy, ch: st.chord }); }
       else if (st.kind === 'stab' || st.kind === 'vtail') out.stabFy += Fy;
-      for (const [i, w] of (SWL ? SWL[stripIdx] : st.w)) {
+      if (SWL === null) for (let q = SWO[stripIdx], e = SWO[stripIdx+1]; q < e; q++) {
+        const i = SWI[q], w = SWW[q]; f[i] += Fx*w; f[i+1] += Fy*w; f[i+2] += Fz*w;
+      } else for (const [i, w] of SWL[stripIdx]) {
         f[i*3] += Fx*w; f[i*3+1] += Fy*w; f[i*3+2] += Fz*w;
       }
       // wing pitching moment as front/rear spar couple (d = spar spacing 0.78 m)
@@ -4727,12 +4801,64 @@ function makeSim(def, world) {
       Q.bottomed = (Q.bottomed || 0) + 1;
     }
   }
+  // BEAM-FLAT (WS-391, 19 Dec 2026: the phone's processor asks 23.5 ms a step of the user's Cherokee, 149 substeps of 502 members,
+  // against 16.7): THE MEMBERS' LOOP ON FLAT ARRAYS. On a frame nothing can yield or break in (not armed, no post-break pass, no
+  // instrument: step()), the members' numbers cannot change under the substeps: they are copied once a frame and the loop reads
+  // six flat arrays instead of 502 objects. The same operations in the same order - hyp3 (01_) written out for finite numbers,
+  // its first term's zero carry dropped (0 + q, then (q - 0) - q, are exact), so every bit is the old loop's; a number that is not
+  // finite goes to hyp3 itself. The strain is the frame's last substep's, as it always read between frames.
+  const bmA = new Int32Array(nb), bmB = new Int32Array(nb), bmT = new Uint8Array(nb), bmN = new Float64Array(nb * 3), bmS = new Float64Array(nb);
+  let bmFlat = false, subOut = true;   // (subOut: this substep writes the readouts nothing in a substep reads - false on a plain frame's but the last)
+  function beamFlatten() {
+    for (let i = 0, j = 0; i < nb; i++, j += 3) { const b = beams[i]; bmA[i] = b.a * 3; bmB[i] = b.b * 3; bmT[i] = b.tens ? 1 : 0; bmN[j] = b.L0; bmN[j+1] = b.k; bmN[j+2] = b.c; }
+    // BEAM-SIMD: the same numbers in the module's memory (a node's place in bytes); an odd count gets a partner of no stiffness
+    // between two spare nodes
+    bmW = BEAM_SIMD_ON && n + 2 <= BEAM_SIMD_N && nb <= BEAM_SIMD_B ? beamSimd() : null;
+    if (bmW === null) return;
+    const W = bmW;
+    for (let i = 0; i < nb; i++) { const j = i * 3; W.A[i] = bmA[i] * 8; W.B[i] = bmB[i] * 8; W.L0[i] = bmN[j]; W.K[i] = bmN[j+1]; W.C[i] = bmN[j+2]; W.T[i] = bmT[i] === 1 ? -1n : 0n; }
+    if (nb & 1) { W.A[nb] = N3B * 8; W.B[nb] = (N3B + 3) * 8; W.L0[nb] = 1; W.K[nb] = 0; W.C[nb] = 0; W.T[nb] = 0n;
+      for (let k = 0; k < 6; k++) W.P[N3B + k] = W.V[N3B + k] = W.F[N3B + k] = 0; W.P[N3B + 3] = 1; }
+  }
+  const N3B = n * 3, BEAM_SIMD_ON = !(P_.beamSimd === false);   // (params.beamSimd false: the plain loop, a gate's control)
+  let bmW = null;
+  function beamPassFlat() {
+    if (bmW !== null) {
+      bmW.P.set(p); bmW.V.set(v); bmW.F.set(f);
+      if (bmW.run(nb) === 1) {
+        const F = bmW.F; for (let i = 0; i < N3B; i++) f[i] = F[i];
+        if (subOut) { const S = bmW.S; for (let i = 0; i < nb; i++) bmS[i] = S[i]; }
+        return;
+      }
+    }
+    for (let i = 0, j = 0; i < nb; i++, j += 3) {
+      const a = bmA[i], b = bmB[i];
+      let dx = p[b] - p[a], dy = p[b+1] - p[a+1], dz = p[b+2] - p[a+2];
+      const ax = Math.abs(dx), ay = Math.abs(dy), az = Math.abs(dz);
+      let M = ax > ay ? ax : ay; if (az > M) M = az;
+      let L;
+      if (M > 0 && M < Infinity && ax === ax && ay === ay && az === az) {
+        const x = ax / M, y = ay / M, z = az / M, q0 = x * x, q1 = y * y, s1 = q0 + q1;
+        L = Math.sqrt(s1 + (z * z - ((s1 - q0) - q1))) * M || 1e-9;
+      } else L = hyp3(dx, dy, dz) || 1e-9;
+      dx /= L; dy /= L; dz /= L;
+      const va = v[a], va1 = v[a+1], va2 = v[a+2];
+      const vrel = (v[b] - va) * dx + (v[b+1] - va1) * dy + (v[b+2] - va2) * dz, L0 = bmN[j];
+      bmS[i] = L;
+      const Fb = (bmT[i] === 1 && L <= L0) ? 0 : bmN[j+1] * (L - L0) + bmN[j+2] * vrel;
+      const fx = Fb * dx, fy = Fb * dy, fz = Fb * dz;
+      f[a] += fx; f[a+1] += fy; f[a+2] += fz;
+      f[b] -= fx; f[b+1] -= fy; f[b+2] -= fz;
+    }
+  }
+  function beamStrains() { for (let i = 0; i < nb; i++) { const b = beams[i]; b.strain = (bmS[i] - b.L0) / b.L0 * b.sK; } }
   function substep(dt) {
     for (let i = 0; i < n; i++) { f[i*3]=0; f[i*3+1]=G*m[i]; f[i*3+2]=0; }
     aeroPass(false);
     // G1470: debris (every member broken) keeps its weight and nothing of the air's
     if (DMG.orphans.length) for (const i of DMG.orphans) { f[i*3] = 0; f[i*3+1] = G*m[i]; f[i*3+2] = 0; }
     if (out.trq) out.trqAero = trqOf();
+    if (bmFlat) beamPassFlat(); else
     for (let bi = 0; bi < nb; bi++) {
       const b = beams[bi];
       const a3=b.a*3, b3=b.b*3;
@@ -5125,9 +5251,11 @@ function makeSim(def, world) {
     // projection has run, the parts that came off re-formed rigid - all out here, so substep() is the base's
     // G1898.10: no cut (always so with the layer off) - master's own loop, no per-substep flag
     // G1883 (DMG-WINDBREAK): an instrument's per-substep reader (sim.onSubstep) takes the second loop; unset, one compare a frame
-    if (nCut0 === 0 && subHook === null && !occRec) for (let s = 0; s < sub; s++) { substep(dt); simT += dt; burn(dt); }
+    if (BEAM_FLAT && !armed && !postLive && subHook === null && !occRec && sub > 0) { beamFlatten(); bmFlat = true; }   // BEAM-FLAT
+    if (nCut0 === 0 && subHook === null && !occRec) for (let s = 0; s < sub; s++) { subOut = !bmFlat || s === sub - 1; substep(dt); simT += dt; burn(dt); }
     else for (let s = 0; s < sub; s++) {
       clMs = nCut0 > 0 && (armed || s === sub - 1);
+      subOut = !bmFlat || s === sub - 1;
       if (clMs) cutX();
       substep(dt);
       if (clMs) clCuts();
@@ -5136,6 +5264,7 @@ function makeSim(def, world) {
       if (occRec) genOccSub(OCC, OCS, p, v, dt, simT);
       if (subHook !== null) subHook(s, dt);
     }
+    if (bmFlat) { bmFlat = false; beamStrains(); }
     if (softLive) out.softF /= sub;                  // SNOW-MUD FINISH: softF summed over the substeps -> the frame's mean drag (N)
     if (WDEF !== null) waterFrame(dtFrame);         // WATER TANKS: the dump valve, once a frame
     readPanel(dtFrame);

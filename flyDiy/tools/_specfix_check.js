@@ -307,6 +307,9 @@ else {
     // on through the merge. Not GEN_FIELDS rows (the join's own), so not in the coverage list above: their own cases
     { cage: { s2Steer: 2 }, paths: ['gear.twMode'] },
     { cage: { brkHold: 2 }, paths: ['gear.brakes'] },
+    // (19 Dec, the user's Chinook STOL: its tail went from the oleo strut back to the leaf spring, the strut flew on and the tail broke)
+    { cage: { s2_twStyle: 1, s2_twLegDrop: 0.3 }, paths: ['gear.twOleo'], tail: 1 },
+    { cage: { s2_twLeaves: 3 }, paths: ['gear.twLeaves'], tail: 1 },
   ];
   {
     const covered = new Set([].concat(...ROWS.map(r => r.paths)));

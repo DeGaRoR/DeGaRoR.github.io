@@ -474,7 +474,7 @@ const contractFollowKey = rec => 'ct.' + String(rec.base || rec.id).split('+')[0
 // a criterion as words (MAP's card): its label with the value (a strip by its name) and the load it is judged at
 function contractCritWords(c, fields, text) {
   const F = fields || CONTRACT_FIELDS, K = CONTRACT_CRIT_KINDS[c.k] || CONTRACT_CRIT_NEXT[c.k] || {};
-  const v = K.unit === 'strip' ? (F[c.v] ? F[c.v].name : c.v)
+  const v = K.unit === 'strip' ? (F[c.v] ? F[c.v].name : fieldName(c.v))
     : K.unit === 'shell' ? ((typeof SHELLS !== 'undefined' && SHELLS[c.v] ? SHELLS[c.v].name : c.v) + (c.at && c.at.dims ? ' (' + 2 * c.at.dims.HW + ' x ' + 2 * c.at.dims.HD + ' m, eave ' + c.at.dims.EAVE + ' m)' : ''))
     : (c.v === true ? '' : c.v);
   let at = '';
@@ -1088,7 +1088,7 @@ function contractJobById(seed, id, opts) {
 function contractVars(rec, fields, text) {
   const F = fields || CONTRACT_FIELDS, subs = contractSubsOf(rec);
   const s = subs.find(x => x.do === 'carry') || subs.find(x => x.do === 'survey') || subs[0] || {};
-  const nm = id => (F[id] ? F[id].name : id);
+  const nm = id => (F[id] ? F[id].name : fieldName(id));
   const words = u => contractLoadWords(u.load, u.goods || rec.goods, text);
   const v = { from: nm(s.from), to: nm(s.to), at: nm(s.at), load: words(s), then: '' };
   const key = rec && rec.shape && CONTRACT_THEN[rec.shape];
@@ -1187,7 +1187,7 @@ function contractCritDiff(a, b) {
 function contractSubOnStop(rec, sub, prog, stop, hooks, career) {
   const at = stop.aero, row = stop.row || {}, aboard = stop.load || {};
   const F = CONTRACT_FIELDS;
-  const nm = id => (F[id] ? F[id].name : id || 'nowhere');
+  const nm = id => (F[id] ? F[id].name : fieldName(id) || 'nowhere');
   // (G2340 FREIGHT) THE LOAD ABOARD IS THE LOADED ITEMS when the stop carries them: every item of the job's load
   // (by id) is aboard; with no items loaded, the typed kilos stand in (the fallback, as before)
   const itemsMissing = L => (Array.isArray(L.items) && L.items.length && Array.isArray(aboard.items))

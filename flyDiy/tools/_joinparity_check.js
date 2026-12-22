@@ -247,6 +247,9 @@ const DOORS = {
     // Cub's PATH; plane_shot boots the real garage and brings the file in through the fleet's Import button (#gFile ->
     // garage.js readFile -> loadSpec), the player's own door - no GARAGE_SPEC.set, no storage seeding, nothing built in node)
     '_garagetaps_check', '_precise_check',
+    // (CABIN-FAR, WS-299: GATE CABINFAR and its counter boot the page under node (_page_node.js) with the file as its autosave
+    // (flydiy.wip) - the page's own load chain)
+    '_cabinfar_check', 'cabin_draws',
     // (GAUGECULL, WS-299: GATE GAUGECULL boots the page under node (_page_node.js) with the file as its autosave (flydiy.wip) -
     // the page's own load chain)
     '_gaugecull_check'],

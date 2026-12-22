@@ -21,6 +21,8 @@
 //   C6 BACK TO THE CHASE: the first chase frame after the cockpit hides gauges again, by exactly their meshes against OFF.
 //   C7 THE SOURCE: gaugeCull runs after placeCamera and its two overrides, before the render; no material and no program are
 //      made by it (no `new THREE.*Material` nor onBeforeCompile in its text).
+// Both pages draw the WHOLE cabin outside (?cabinfar=0): the simple one (cabin_far.js, GATE CABINFAR) draws no gauge, and
+// the cull works where it is not drawn - the option off, a hurt cabin, a generated model. C16 of GATE CABINFAR holds that.
 // Usage: node tools/_gaugecull_check.js [--build builds/x.json[,...]]   (one final `GATE GAUGECULL: PASS|FAIL`)
 'use strict';
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
@@ -31,7 +33,7 @@ const T = 4;
 // ---- one page (a child process): --page <build> <on|off> <out.json>
 async function page(build, mode, out) {
   const { openPage } = require('./_page_node.js');
-  const P = await openPage({ quiet: true, storage: { 'flydiy.wip': fs.readFileSync(path.join(ROOT, build), 'utf8') }, query: 'simw=0' + (mode === 'off' ? '&gaugecull=0' : '') });
+  const P = await openPage({ quiet: true, storage: { 'flydiy.wip': fs.readFileSync(path.join(ROOT, build), 'utf8') }, query: 'simw=0&cabinfar=0' + (mode === 'off' ? '&gaugecull=0' : '') });
   const W = P.win, rec = {};
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
   W.document.getElementById('bGo').click();

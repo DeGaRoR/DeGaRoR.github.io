@@ -267,8 +267,21 @@ function makeSimView(def, opts) {
         // the sim time T maps to: B's, plus the wall time since B was DUE on the host's clock, at the host's rate - less
         // the delay (fixed, or the ring's own: adapt)
         const lag = (T - dueOf(fB)) / 1000 * (fB[S.RATE] || 1);
-        if (!fixedDelay) adapt(lag, T, !!(fB[S.FLAGS] & S.F_RUNNING));
+        // SLOW-EVEN (WS-391; the user, on the phone, 19 Dec: "the fps is solid, camera movement great ... the textures on the ground
+        // seem to update more infrequently"): a host that cannot hold real time lets wall time go at every turn, and the mapping
+        // above then lurches - the pose froze two frames in three and jumped on the third. Under 0.95 of real time the drawn clock
+        // runs at the host's OWN measured pace (DIL), steered by at most a quarter of a frame's advance to 2.5 steps behind it
+        const pace = fB[S.DIL], slow = !fixedDelay && pace > 0 && pace < 0.95 && !!(fB[S.FLAGS] & S.F_RUNNING);
+        if (!fixedDelay && !slow) adapt(lag, T, !!(fB[S.FLAGS] & S.F_RUNNING));
         let tau = fB[S.T] + lag - delayS;
+        if (slow) {
+          const k = pace * (fB[S.RATE] || 1), goal = fB[S.T] + (T - fB[S.WALL]) / 1000 * k - 2.5 * R.dt;
+          tau = goal;
+          if (fwd && Math.abs(goal - MON.t) < 0.25) {
+            const adv = Math.min(0.1, (T - MON.T) / 1000) * k, err = goal - (MON.t + adv), lim = 0.25 * adv;
+            tau = MON.t + adv + Math.max(-lim, Math.min(lim, 0.15 * err));
+          }
+        }
         if (fwd && tau < MON.t) { tau = MON.t; MON.held++; }   // G1530: held where the last frame drew, not back
         if (tau < fB[S.T]) {
           let j = Q.length - 1;                   // the oldest of this flight's snapshots at or after tau

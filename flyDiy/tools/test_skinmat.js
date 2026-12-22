@@ -1064,10 +1064,28 @@ if (process.argv.includes('--selftest')) {
   check(A.AERO_DEC_MODE === undefined || true, 'noop');
   const modes = /const AERO_DEC_MODE = \{ field: 0, side: 1, plan: 2 \};/.test(SRC);
   check(modes, 'projector: the three projection modes are not declared');
-  check(/U\.uDecD\.value\[i\]\.set\(/.test(SRC),
+  // (LIVERY-10, 10 Dec: the switches share uDecC.w - aeroDecPack; the same questions, asked of the packed value)
+  check(/U\.uDecC\.value\[i\]\.set\([^;]*aeroDecPack\(\{\s*mode: AERO_DEC_MODE\[d\.mode\] \|\| 0,/.test(SRC),
         'projector: the mode and class flags are not packed');
-  check(/on\.body \? 1 : 0, on\.wing \? 1 : 0, on\.tail \? 1 : 0/.test(SRC),
+  check(/body: on\.body \? 1 : 0, wing: on\.wing \? 1 : 0, tail: on\.tail \? 1 : 0/.test(SRC),
         'projector: the class flags are not one per class');
+  {
+    // EVERY LEGAL SLOT THROUGH THE PACK, A 32-BIT FLOAT AND BACK: the switches exact, the metal within 1/4000
+    let bad = 0, n = 0, worst = 0;
+    for (let bits = 0; bits < 16; bits++) for (let mode = 0; mode < 3; mode++) for (let nm = 0; nm < 2; nm++)
+      for (let sdf = 0; sdf < 3; sdf++) for (let one = 0; one < 3; one++) for (const metal of [0, 0.05, 0.35, 0.5, 0.999, 1]) {
+        const q = { body: bits & 1, wing: bits >> 1 & 1, tail: bits >> 2 & 1, stab: bits >> 3 & 1, mode, noMirror: nm, sdf, one, metal };
+        const r = A.aeroDecUnpack(Math.fround(A.aeroDecPack(q)));
+        n++;
+        for (const k in q) if (k !== 'metal' && r[k] !== q[k]) { bad++; break; }
+        worst = Math.max(worst, Math.abs(r.metal - metal));
+      }
+    check(bad === 0 && worst < 1 / 4000, 'projector: a slot\'s switches do not survive the pack', bad + ' of ' + n + ', metal off by ' + worst);
+    check(SRC.includes('int dBits = int(floor(uDecC[di].w));') && SRC.includes('float dMetal = fract(uDecC[di].w) * 2.0;') &&
+          SRC.includes('float onMe = float((dBits >> int(clamp(uG5.w, 0.0, 3.0) + 0.5)) & 1);') && SRC.includes('float mode = float((dBits >> 4) & 3);') &&
+          SRC.includes('float dNoMir = float((dBits >> 6) & 1);') && SRC.includes('float dSdf = float((dBits >> 7) & 3);') && SRC.includes('float aOne = float((dBits >> 9) & 3);'),
+          'projector: the shader does not unpack the bits aeroDecPack writes');
+  }
 
   // 5 — the shader picks the coordinate by MIXING, never by branching around
   //     a texture fetch: divergent flow makes the mip level undefined, which
@@ -1180,9 +1198,41 @@ if (process.argv.includes('--selftest')) {
         'rest: the rest place is baked in buildModel again - every garage change pays a copy of every skin vertex');
   check(/function restBake\(\) \{\s*if \(!model \|\| model\.restBaked \|\| !model\.grp\) return;\s*model\.restBaked = true;\s*if \(window\.AEROSKIN && window\.AEROSKIN\.aeroRestBake\) window\.AEROSKIN\.aeroRestBake\(THREE, model\.grp\);/.test(APP),
         'rest: the bake is not once per model (model.restBaked)');
-  check(/function poseModel\(catchUp\) \{[\s\S]{0,300}if \(!inGarage && !model\.restBaked\) restBake\(\);/.test(APP) &&
-        /model\.grp\.visible = true; restBake\(\); if \(!craftGrpVis\[1\]/.test(APP),
-        'rest: the flown model never bakes its rest place before its first flight pose (poseModel head, craftInWorld under the screen)');
+  // THE BAKE COMES BEFORE THE FIRST POSE WRITE - the ORDER, run (REDS, 20 Dec 2026, for A0; was "restBake within 300 characters of
+  // poseModel's head", which POSE-HOLD's two lines pushed out of reach with the order still right). app.js's own functions run on
+  // stand-ins until the first thing that happens to the flown model: its rest place baked, or anything of it written
+  {
+    const fnSrc = name => { const i = APP.indexOf('\n  function ' + name + '('), j = APP.indexOf('\n  }\n', i); return i < 0 || j < 0 ? null : APP.slice(i, j + 4); };
+    const STOP = {};
+    const first = (call, o) => {                       // -> 'bake' | 'write <what>' | 'pose' | 'none' (it came back) | 'threw ...'
+      let ev = 'none', left = 2e5; const hit = e => { ev = e; throw STOP; }, tick = () => { if (--left < 0) throw new Error('no end'); };
+      // anything the functions read that is not the model: callable, readable, 0 as a number, four long as a list
+      const any = new Proxy(function () {}, { get: (_, k) => { tick(); return k === Symbol.toPrimitive ? () => 0 : k === Symbol.iterator ? function* () { for (let q = 0; q < 4; q++) yield 0; } : any; },
+        set: () => true, has: () => true, apply: () => { tick(); return any; }, construct: () => any });
+      // the model: a set, or a call that is not a plain read, is a write
+      const wr = path => new Proxy(function () {}, { get: (_, k) => k === Symbol.toPrimitive ? () => 0 : wr(path + '.' + String(k)), set: (_, k) => hit('write ' + path + '.' + String(k)),
+        apply: () => /\.(get\w*|traverse\w*|clone|is\w+)$/.test(path) ? any : hit('write ' + path + '()') });
+      const own = Object.assign({ gen: true, grp: wr('model.grp') }, o.model);
+      const model = new Proxy(own, { set: (t, k, v) => { if (k === 'restBaked') { t[k] = v; return true; } return hit('write model.' + String(k)); } });
+      const V = Object.assign({ model, skinMode: 0, inGarage: false, poseHeld: false, POSE_MAX: 1e7, poseLast: {}, THREE: any, craftAway: 0, craftHome: null, craftGrpVis: null,
+        sim: new Proxy({ p: o.p || [0, 1, 2], t: 1, cgVel: () => [30, 0, 0] }, { get: (t, k) => k in t ? t[k] : any }),
+        window: { AEROSKIN: { aeroRestBake: () => hit('bake') } } }, o.scope);
+      const S = new Proxy(V, { has: (_, k) => typeof k === 'string' && !(k in globalThis) || k in V, get: (t, k) => {
+        if (k === Symbol.unscopables) return undefined; if (k in t) return t[k];
+        const src = o.cut && k === call ? o.cut(fnSrc(k)) : fnSrc(k); return (t[k] = src ? new Function('S', 'with (S) { ' + src + '\nreturn ' + k + '; }')(S) : any); } });
+      try { S[call](...(o.args || [])); } catch (e) { if (e !== STOP) ev = 'threw ' + (e && e.message); }
+      return ev;
+    };
+    const fly = first('poseModel', {});
+    check(fly === 'bake', 'rest: the flown model is written before its rest place is baked (poseModel, the first flight frame)', fly);
+    const held = first('poseModel', { p: [0, NaN, 2] });
+    check(held === 'none', 'rest: a held frame (the solver broke down) touches the flown model', held);
+    const lent = { visible: false }, world = first('craftInWorld', { args: [() => {}], model: { grp: lent }, scope: { inGarage: true, WF: {}, gfLive: () => false, poseModel: () => { throw new Error('posed first'); } } });
+    check(world === 'bake' && lent.visible === true, 'rest: the craft is posed in the world, under the roll-out\'s screen, before its rest place is baked (craftInWorld)', world);
+    // ...and the reader is not blind: in the garage nothing is baked and the pose's first write is seen; nor with the bake taken out of the flight frame
+    const shed = first('poseModel', { scope: { inGarage: true } }), none = first('poseModel', { cut: t => t.replace(/restBake\(\)/g, '0') });
+    check(/^write model\.grp/.test(shed) && /^write model\.grp/.test(none), 'rest: the order\'s reader does not see a pose write (garage / no bake)', shed + ' / ' + none);
+  }
   {
     // run, not pattern-matched: the bake copies the built place with w 2, only on an aeroskin mesh, once
     const attr = (array, itemSize) => ({ array, itemSize, count: array.length / itemSize });
@@ -1965,14 +2015,15 @@ function kitGate() {
   //     layers, the registration, its wing copy, the certification strip and
   //     the master is nine (the image channels are gone); a cap below that is
   //     a marking the builder placed and cannot see.
-  const need = A.AERO_KIT_LAYERS + 4 + (A.AERO_TXT_N || 0);   // LIVERY-TEXT: + the six text pieces
+  // LIVERY-10: + the texts and the stickers the panel offers, + the drop shadow's two
+  const need = A.AERO_KIT_LAYERS + 4 + A.AERO_TXT_OFFER + A.AERO_VINYL_OFFER + 2;
   check(A.AERO_MAXD >= need,
     'kit: the decal array cannot hold every marking the panel offers',
     A.AERO_MAXD + ' < ' + need);
   const KP = A.AERO_KIT_PAGES || [];
-  check(KP.length === A.AERO_KIT_LAYERS && KP.every(p => p > 0 && p < 6) && new Set(KP).size === KP.length
+  check(KP.length === 5 && KP.every(p => p > 0 && p < 6) && new Set(KP).size === KP.length
         && KP.slice(0, 3).join(',') === '3,4,5',
-    'kit: a layer off its own page (0 the registration, 6-7 the stickers; layers 1-3 on 3-5 as saved)', KP.join(','));
+    'kit: a layer 1-5 off its own page (0 the registration, 6-7 the stickers; layers 1-3 on 3-5 as saved)', KP.join(','));
 
   // 3 — EVERY PATTERN ARRIVES WITH ITS OWN CONTROLS. The panel is generated
   //     from this table, so a pattern that declares no knob names, no ranges
@@ -2031,9 +2082,9 @@ function kitGate() {
   const pages = all.map(l => l.page);
   check(new Set(pages).size === pages.length,
     'kit: two layers share an atlas page', pages.join(','));
-  // LIVERY-5: pages 1-5 (the image channels' 1 and 2 are kit layers 4 and 5); 0 is the registration, 6 and 7 the
-  // certification strip and the master
-  check(pages.every(p => p >= 1 && p <= 5),
+  // LIVERY-5: pages 1-5 are layers 1-5's; 0 is the registration, 6 and 7 the certification strip and the master. LIVERY-10:
+  // layers 6-10 take pages this aeroplane leaves unused (a text's, the shadow's, the stickers' - GATE LIVERY10)
+  check(pages.slice(0, 5).join(',') === '3,4,5,1,2' && pages.every(p => p >= 1 && p !== 6 && p !== 7 && p < 16),
     'kit: a layer has taken the registration\'s or a sticker\'s page',
     pages.join(','));
 
@@ -2094,10 +2145,10 @@ function kitGate() {
           .place.noMirror === 1,
     'kit: a kit layer mirrors on the far flank like a registration — a sweep ' +
     'would rise aft on one side of the aeroplane and fore on the other');
-  check(SRC.indexOf('float mir = mix(aeroSideF, 1.0, step(0.5, uDecC[di].w))') >= 0,
+  check(SRC.indexOf('float mir = mix(aeroSideF, 1.0, step(0.5, dNoMir))') >= 0,
     'kit: the shader has no per-decal mirror — either every marking mirrors ' +
     '(and paint is wrong) or none does (and the registration reads backwards)');
-  check(SRC.indexOf('U.uDecC.value[i].set(') >= 0 && SRC.indexOf('d.noMirror ? 1 : 0)') >= 0,
+  check(SRC.indexOf('U.uDecC.value[i].set(') >= 0 && SRC.indexOf('noMirror: d.noMirror ? 1 : 0,') >= 0,
     'kit: the mirror flag is never written into the uniform, so the shader ' +
     'reads a zero that means “mirror” for everything');
   // AND THE REGISTRATION MUST NOT TAKE IT. Letters that stop mirroring read

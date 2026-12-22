@@ -133,7 +133,7 @@ function houseWorkerBody(G, port) {
     const island = G.ISLAND_GEN.makeIsland(boot);
     st.world = G.makeWorld(0, { premises: m.premises, island });
     st.initMs = now() - t0;
-    port.post({ cmd: 'ready', ms: st.initMs });
+    port.post({ cmd: 'ready', ms: st.initMs, fetched: boot.fetched || null });
   }
   function fetchCook(base, name, variant) {
     const gz = buf => new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(b => new Uint8Array(b));
@@ -142,7 +142,7 @@ function houseWorkerBody(G, port) {
       if (!pi || !pi.raster) return null;
       const got = [];
       return Promise.all(pi.raster.cells.filter(c => !variant || !c.in || c.in.indexOf(variant) >= 0).map(c => fetch(base + c.src).then(res => { if (!res.ok) throw new Error(c.src + ' ' + res.status); return res.arrayBuffer(); })
-        .then(gz).then(u => got.push({ ci: c.c[0], cj: c.c[1], sig: c.sig, bytes: u })))).then(() => ({ raster: got }));
+        .then(gz).then(u => got.push({ ci: c.c[0], cj: c.c[1], sig: c.sig, bytes: u })).catch(() => {}))).then(() => (got.length ? { raster: got } : null));   // WS-402: a cell that does not come is that cell baked, not all of them
     }).catch(() => null);
   }
   async function compose(m) {
@@ -444,7 +444,7 @@ const HOUSE_WORKER = (() => {
   }
   function msg(m) {
     if (!m) return;
-    if (m.cmd === 'ready') { S.ready = true; S.initMs = m.ms; S.why = 'on'; }
+    if (m.cmd === 'ready') { S.ready = true; S.initMs = m.ms; S.fetched = m.fetched || null; S.why = 'on'; }
     else if (m.cmd === 'composed') { S.composed = m.epoch; S.composeMs = m.ms; }
     else if (m.cmd === 'stats') S.stats = m.stats;
     else if (m.cmd === 'fail') { fail('the worker: ' + m.why); return; }
@@ -469,7 +469,7 @@ const HOUSE_WORKER = (() => {
     set onResult(f) { onResult = f; }, set onFail(f) { onFail = f; }, set onStrip(f) { onStrip = f; }, set onPatch(f) { onPatch = f; }, set onMatmap(f) { onMatmap = f; }, set onPave(f) { onPave = f; },
     // a promise that settles on the worker's next message (the town step waits on it instead of spinning)
     next: () => new Promise(res => { if (!S.on) res(); else waiters.push(res); }),
-    stats: () => Object.assign({ on: S.on, why: S.why, ready: S.ready, failed: S.failed, results: S.got, initMs: Math.round(S.initMs), composeMs: Math.round(S.composeMs) }, S.stats),
+    stats: () => Object.assign({ on: S.on, why: S.why, ready: S.ready, failed: S.failed, results: S.got, fetched: S.fetched || null, initMs: Math.round(S.initMs), composeMs: Math.round(S.composeMs) }, S.stats),
   };
   return api;
 })();

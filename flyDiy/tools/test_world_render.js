@@ -135,6 +135,8 @@ const ctx2d = () => new Proxy({}, {
 global.document = { createElement: () => ({ width: 0, height: 0, getContext: ctx2d }) };
 const THREE = {
   Vector3: V3, Matrix4: Mat4, Color: Col, Quaternion: class { setFromAxisAngle() { return this; } },
+  // (20 Dec: render_world makes a Vector2 for the impostors' foot since VEG-FINAL, a2b66ea82; the stub had none and the world build threw)
+  Vector2: class { constructor(x, y) { this.x = x || 0; this.y = y || 0; } set(x, y) { this.x = x; this.y = y; return this; } copy(v) { return this.set(v.x, v.y); } },
   // the impostor bake saves and restores the renderer's viewport and scissor
   // through these (a tile viewport left behind is what drew the whole game in
   // a 128 px square), so the stub carries them
@@ -341,7 +343,22 @@ for (const k of ['worldUpdate', 'minimap', 'minimapBox', 'scene', 'camera', 'gro
   }
 }
 // stream a few chunks in, as flying over the world would
-for (let i = 0; i < 60; i++) WF.worldUpdate([0, 120, 0]);
+// ...AND TO THE PLANTING'S END (REDS, 16 Dec; A0: "it must wait for the planting's end, no tolerance"). A chunk is built in slices of
+// a few ms (render_world buildGen, G1297): its one impostor mesh is made first, at the whole chunk's size, its canopies subject by
+// subject after it, and NOTHING joins the scene before the last slice. This gate counts the meshes as they are MADE, so a stop at 60
+// frames sat, when the clock fell so, inside a chunk: "impostor instances 49697 != canopy instances 48690", red in about 2 runs of
+// 5. So the ring is streamed until nothing is under way, and the half the player would see is held on every frame of it: a chunk's
+// impostor mesh enters the scene with every one of its trees
+{
+  const seen = new Set(); let part = 0, came = 0, f = 0;
+  const look = () => { for (const o of scene.children) if (o.isInstancedMesh && o.userData && o.userData.fill && o.geometry && o.geometry.tag === 'plane' && !seen.has(o)) {
+    seen.add(o); came++; if (o.count !== o.capacity || o.mats.some(m => !m)) part++; } };
+  const busy = () => { const r = WF.ringStat && WF.ringStat(); return !r || r.busy; };
+  for (; f < 60 || (busy() && f < 6000); f++) { WF.worldUpdate([0, 120, 0]); look(); }
+  console.log(`the ring planted: ${f} frames, ${came} fill chunks entered the scene, ${part} of them not whole`);
+  chk(!busy(), 'the forest was still being planted after ' + f + ' frames - the tier counts below would read a half-built chunk');
+  chk(came > 20 && part === 0, part ? part + ' fill chunks entered the scene with trees missing from their impostor mesh' : 'only ' + came + ' fill chunks entered the scene');
+}
 // THE API ANSWERS (G460.11.5): every function the frame loop calls on WF is CALLED here - a name that lives in a
 // build block and is read from the returned object throws once a frame and kills the rest of the loop (waterDrawY
 // read WSH: the world rendered without its ground for two landings before a console caught it)

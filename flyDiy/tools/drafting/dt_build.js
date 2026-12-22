@@ -95,10 +95,14 @@
     const vis = o => { for (let q = o; q; q = q.parent) if (q.visible === false) return false; return true; };
     let engZ = -1e9; const engPts = [];
     let phase = 0, fi = 0, meshes = null, mi = 0, ti = 0, out = null;
+    // EVERY STEP MOVES ON (REDS, 19 Dec 2026: on a machine whose clock ticks between two reads a step(0) was late before its first
+    // face, did nothing and the job never ended - GATE REFBLOCK): the clock may end a step only once it has done a block
+    let worked = false;
+    const late = until => { if (worked && now() > until) return true; worked = true; return false; };
     // ---- collect, in the garage's world (x span, y up, z fore) ----
     function faces(until) {
       for (; fi < sh.F.length; fi++) {
-        if ((fi & 63) === 0 && now() > until) return false;
+        if ((fi & 63) === 0 && late(until)) return false;
         const f = sh.F[fi];
         if (f.v.length < 3) continue;
         // the INSIDE is kept as its own part: never measured, but a check of its own - seen from outside, it is a hole
@@ -125,7 +129,7 @@
         const o = meshes[mi][0], part = meshes[mi][1];
         const p = o.geometry.attributes.position, idx = o.geometry.index, n = idx ? idx.count : p.count;
         for (; ti + 2 < n; ti += 3) {
-          if ((ti % 768) === 0 && ti && now() > until) return false;
+          if ((ti % 768) === 0 && ti && late(until)) return false;
           for (let e = 0; e < 3; e++) {
             v.fromBufferAttribute(p, idx ? idx.getX(ti + e) : ti + e).applyMatrix4(o.matrixWorld);
             if (inv) v.applyMatrix4(inv);
@@ -156,7 +160,7 @@
     }
     return {
       step(ms) {
-        const until = now() + (ms == null ? Infinity : ms);
+        const until = now() + (ms == null ? Infinity : ms); worked = false;
         if (phase === 0) { if (!faces(until)) return false; phase = 1; }
         if (phase === 1) { listMeshes(); phase = 2; }
         if (phase === 2) { if (!meshTris(until)) return false; phase = 3; }

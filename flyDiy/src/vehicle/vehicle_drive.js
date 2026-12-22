@@ -734,11 +734,11 @@ function makeDriver(car, G, tune) {
   }
   function plan(to, why) {
     let R = route(to);
-    if (!R) { say('no-route', 'no road to ' + to); D.phase = 'IDLE'; return 'none'; }
+    if (!R) { say('no-route', 'no road to ' + placeName(to)); D.phase = 'IDLE'; return 'none'; }
     if (R.kind === 'drive') {
       const P = G.places[to];
       startLeg({ poly: legPoly(R.nodes.slice(0, -1), [P.x, P.z]), stop: true, then: 'arrive', w: legW(R.nodes) });
-      say('route', (why || 'route') + ': ' + Math.round(R.cost) + ' m to ' + to);
+      say('route', (why || 'route') + ': ' + Math.round(R.cost) + ' m to ' + placeName(to));
       return 'replan';
     }
     let U = null, Rt = R;
@@ -750,7 +750,7 @@ function makeDriver(car, G, tune) {
     if (!U && R.drive) {
       const P = G.places[to];
       startLeg({ poly: legPoly(R.drive.nodes.slice(0, -1), [P.x, P.z]), stop: true, then: 'arrive', w: legW(R.drive.nodes) });
-      say('route', (why || 'route') + ': ' + Math.round(R.drive.cost) + ' m to ' + to + ' (no U-turn fits: on the long way)');
+      say('route', (why || 'route') + ': ' + Math.round(R.drive.cost) + ' m to ' + placeName(to) + ' (no U-turn fits: on the long way)');
       return 'replan';
     }
     if (!U) { D.phase = 'IDLE'; return 'none'; }
@@ -758,7 +758,7 @@ function makeDriver(car, G, tune) {
     const s0 = vehSiteToWorld(U.site, U.plan.start, 0, 0);
     D.man = { site: U.site, plan: U.plan, apron: R.apron };
     const atStart = Math.hypot(s0.x - pose().x, s0.z - pose().z) < 1.0 && Math.abs(car.out.u) < 0.3;
-    say('route', (why || 'route') + ': a U-turn (' + U.plan.family + ', margin ' + U.plan.margin + ' m) at ' + placeName(R.apron) + ', then ' + to);
+    say('route', (why || 'route') + ': a U-turn (' + U.plan.family + ', margin ' + U.plan.margin + ' m) at ' + placeName(R.apron) + ', then ' + placeName(to));
     if (atStart) beginManoeuvre();
     else startLeg({ poly: legPoly(R.nodes.filter(n => n !== turnPlace(R.apron).node), [s0.x, s0.z]), stop: true, then: 'manoeuvre', w: legW(R.nodes) });
     return 'uturn';
@@ -777,8 +777,8 @@ function makeDriver(car, G, tune) {
     if (!G.places[to]) return 'none';
     if (to === D.to && D.phase !== 'ARRIVED' && D.phase !== 'IDLE') return 'same';
     D.to = to;
-    if (D.phase === 'MANOEUVRE') { D.queued = to; say('new-destination', to + ' - after the manoeuvre'); return 'queued'; }
-    say('new-destination', 'the destination is now ' + to);
+    if (D.phase === 'MANOEUVRE') { D.queued = to; say('new-destination', placeName(to) + ' - after the manoeuvre'); return 'queued'; }
+    say('new-destination', 'the destination is now ' + placeName(to));
     return plan(to, D.phase === 'DRIVE' ? 're-planned from here' : 'route');
   };
   // one control step (call before car.step(dt))
@@ -835,7 +835,7 @@ function makeDriver(car, G, tune) {
       }
       if (D.leg.then === 'manoeuvre') { beginManoeuvre(); return; }
       D.phase = 'ARRIVED'; c.thr = 0; c.brake = 1;
-      say('arrived', 'at ' + D.to);
+      say('arrived', 'at ' + placeName(D.to));
     }
   };
   return D;

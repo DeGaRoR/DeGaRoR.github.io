@@ -366,7 +366,7 @@ const storyOf = doc => (doc && doc.mode === 'career' && doc.career && doc.career
 // plot on offer -> refused with the reason (the start stays at HOME's garage and the page says why; never a guess).
 function storyGrantCabin(d, aero, plot) {
   const O = typeof BASE_OFFERS !== 'undefined' && BASE_OFFERS[aero], P = O && O.plots[plot || aero];
-  if (!P) return 'no shed to hold at ' + aero + ' (BASE_OFFERS has no plot there)';
+  if (!P) return 'no shed to hold at ' + placeWord(aero);
   const id = plot || aero, shell = P.shells[0];
   if (!d.sheds[id]) d.sheds[id] = { shell, kits: (P.kits || []).slice(), base: aero, tenure: 'own',
     dims: Object.assign({}, SHELLS[shell].dims, (P.dims && P.dims[shell]) || {}), price: 0, since: 0, story: true };
@@ -470,7 +470,7 @@ const STORY_SLOTS = { starter: 'Rufus', client: 'Client Cub' };
 // THE CABIN'S SHED: the smallest shell (the field's), sized as HOME's own field option so the Rufus's 10.9 m passes its
 // door; a plot the cabin's aerodrome offers (BASE_OFFERS) gives its own id, kits and dims instead
 const STORY_CABIN_SHED = { shell: 'field', dims: { HW: 9, HD: 10, EAVE: 4.0 }, kits: ['park', 'bench'] };
-const STORY_NO_CABIN = 'No strip on the island is the cabin yet (name one "Cabin…" in the scenery editor): the story starts at HOME.';
+const STORY_NO_CABIN = 'No strip on the island is the cabin yet (name one "Cabin…" in the scenery editor): the story starts at ' + fieldName('HOME') + '.';
 // T5 (Q1: the generated list is held, the story's own goals shown instead): the story's three quick jobs are the authored
 // openers of three contractors - a pickup, a survey, a small load (72_contract_data.js; the narrative pack may re-author)
 const STORY_JOBS = ['field.02'];   // TUTORIAL v2: ONE job (STORY_JOB below), not three
@@ -496,7 +496,7 @@ const stClone = o => JSON.parse(JSON.stringify(o));
 const stNo = (doc, why) => ({ ok: false, doc, why });
 // an aerodrome's name in words, its runway's numbers off ('Jolene AFB 13/31' -> 'Jolene AFB', as the map's cwBase)
 const storyAeroName = (id, aeros) => { const a = (aeros || []).find(x => x && x.id === id);
-  const n = (a && a.name) || (typeof CONTRACT_FIELDS !== 'undefined' && CONTRACT_FIELDS[id] && CONTRACT_FIELDS[id].name) || id;
+  const n = (a && a.name) || (typeof CONTRACT_FIELDS !== 'undefined' && CONTRACT_FIELDS[id] && CONTRACT_FIELDS[id].name) || fieldName(id);
   return String(n).replace(/\s+\d{2}[LRC]?\/\d{2}[LRC]?$/, ''); };
 
 // the cabin's shed: the plot its aerodrome offers a field shell on (its id, dims and kits), else the aerodrome's own id
@@ -576,7 +576,7 @@ function storyApply(doc, e, o) {
   let line = null;
   if (e.k === 'hangar') {
     const id = PREM_MAIN;
-    if (!d.sheds[id]) return stNo(doc, 'no hangar at HOME');
+    if (!d.sheds[id]) return stNo(doc, 'no hangar at ' + storyAeroName('HOME'));
     const was = !!d.sheds[id].locked;
     delete d.sheds[id].locked;
     // STORY-HOME-FIX (F3): the hangar has been the player's since the start (STORY-1): the handing over - its ledger line,
@@ -596,7 +596,7 @@ function storyApply(doc, e, o) {
     D.career.airframes[slot] = { from: 'story', story: 'client', owner: 'client', factory: false, modified: false, paid: 0, at: clock };
     D.career.story = s;
     const outside = !!(out && out.ok);
-    return { ok: true, doc: D, why: '', line: outside ? 'The client’s Cub is parked outside the hangar at HOME.' : 'The client’s Cub is in the hangar at HOME.',
+    return { ok: true, doc: D, why: '', line: outside ? 'The client’s Cub is parked outside the hangar at ' + storyAeroName('HOME') + '.' : 'The client’s Cub is in the hangar at ' + storyAeroName('HOME') + '.',
              where: outside ? 'outside' : r.ok ? (r.hangar || r.kind) : null };
   } else if (e.k === 'giftPlane') {
     const slot = s.planes.gift || s.planes.client;

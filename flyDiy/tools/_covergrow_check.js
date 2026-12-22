@@ -18,11 +18,12 @@ const RING = argv.includes('--ring') ? argv[argv.indexOf('--ring') + 1] : null; 
 function stage(ringFile, game) {   // game: the game's own ground plants (trees_pack.js: every species, its densities and sizes, as boxes) and mixes - grassland, borders and forest by the strip
   const B = boot(), { THREE, ctx } = B, real = () => Number(process.hrtime.bigint()) / 1e6;
   // the clock: a frame's start plus the real time spent since (the budgets are real ms, the eye's speed is the gate's)
-  const CK = { base: 1000, at: real(), ledger: false, slow: 1 };   // (slow: a machine that many times slower, for the budgets)
+  const CK = { base: 1000, at: real(), ledger: false, slow: 1, look: null, looks: 0 };   // (slow: a machine that many times slower, for the budgets)
+    // (look: no real time at all - every look at the clock in a frame is that many ms after the one before, so any machine gives the same run)
     // (ledger: the rings share the frame's planting ms, as in the page; off, none)
-  ctx.performance = { now: () => CK.base + (real() - CK.at) * CK.slow };
+  ctx.performance = { now: () => CK.look !== null ? CK.base + CK.look * CK.looks++ : CK.base + (real() - CK.at) * CK.slow };
   ctx.document = ctx.document || {}; ctx.document.timeline = { get currentTime() { return CK.ledger ? CK.base : null; } };
-  const frame = dt => { CK.base += dt || DT; CK.at = real(); };
+  const frame = dt => { CK.base += dt || DT; CK.at = real(); CK.looks = 0; };
   B.load(path.join('src', 'viewer', 'trees.js'));
   const t = new THREE.Texture(); t.image = { width: 4, height: 4 };
   const mat = () => new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.3, side: THREE.DoubleSide });
@@ -111,7 +112,7 @@ function mem(W) { let bytes = 0, meshes = 0; for (const n of NAMES) W.R[n].root.
 const POP = 0.35;
 const pc = (a, b) => b > 0 ? (100 * a / b).toFixed(2) + ' %' : '0 of 0';
 function pops(T, o) {
-  const W = T.set(false, true), TR = T.set(true, true); if (o.rule) W.R.grass.set(o.rule);
+  if (o.look) T.CK.look = o.look; const W = T.set(false, true), TR = T.set(true, true); if (o.rule) W.R.grass.set(o.rule);
   const N = Math.round(o.secs * 1000 / o.dt), L = T.ctx.TREE_LEAF, NM = ['cover', 'grass'], res = {}, at = f => [10 + 2 * Math.sin(f / 40), 2.5, o.v * f * o.dt / 1000];
   W.eye(...at(0)); for (let i = 0; i < 1500; i++) { T.frame(o.dt); W.update(); if (i > 40 && NM.every(n => { const s = W.R[n].stat(); return !s.queued && !s.dirty && !s.tierUp && !s.pending && !s.growing; })) break; }
   const pe = { x: 0, y: 0, z: 0 }, mark = () => { const e = W.camera.position; pe.x = e.x; pe.y = e.y; pe.z = e.z; }; mark();   // (pe: the frame before's eye)
@@ -135,7 +136,7 @@ function pops(T, o) {
       for (const k of fresh) r.seen.add(cellOf(n, k)); r.pop += p; if (p > 50) r.frames++; if (p > r.worst) r.worst = p; r.prev = now; }
     mark();
     // (after the look: the truth's rings share the grow's clock, and their planting moves it on by seconds)
-    if (f % Math.round(1000 / o.dt) === 0) { res.mb = Math.max(res.mb, mem(W).MB); T.CK.slow = 1; TR.eye(...at(f)); for (const n of NM) TR.R[n].replant(); TR.update(); TR.update(); for (const n of NM) { const q = against(drawn(T, W, n), drawn(T, TR, n)); res[n].miss += q.miss; res[n].tot += q.tot; } T.CK.slow = o.slow || 1; } }
+    if (f % Math.round(1000 / o.dt) === 0) { res.mb = Math.max(res.mb, mem(W).MB); T.CK.slow = 1; if (o.look) T.CK.look = 0; TR.eye(...at(f)); for (const n of NM) TR.R[n].replant(); TR.update(); TR.update(); for (const n of NM) { const q = against(drawn(T, W, n), drawn(T, TR, n)); res[n].miss += q.miss; res[n].tot += q.tot; } T.CK.slow = o.slow || 1; if (o.look) T.CK.look = o.look; } }
   T.CK.slow = 1; res.N = N; res.slot = slot; return res;
 }
 const md = (a, p) => { if (!a.length) return '-'; const s = Float64Array.from(a).sort(); return s[Math.min(s.length - 1, Math.floor(p * s.length))].toFixed(1); };
@@ -149,11 +150,33 @@ if (argv.includes('--pops')) {   // --pops [<ring.js> ...]: the table, at the ga
 }
 console.log('GATE COVERGROW');
 {
+  // PLANT-CALM STAYS OFF (A0 20 Dec): it left the field's grass missing near the eye at speed (cover_ring.js CALM's note), so it is off unless the URL
+  // says ?plantcalm=1, in the cover's rings and in the far trees' fill (render_world.js FILL.calm). A fixed calm comes back with its own proof and these rows
+  const vm = require('vm'), K0 = stage().K, RW = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_world.js'), 'utf8'), CR = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'cover_ring.js'), 'utf8');
+  const fillM = /FILL\.calm = ([^;]+);/.exec(RW), ringM = /try \{ (if \(\/\[\?&\]plantcalm=1[^\n]*?CALM\.on = true;) \} catch/.exec(CR);
+  const fill = q => { try { return vm.runInNewContext(fillM[1], { location: { search: q } }); } catch (e) { return 'threw ' + e.message; } };
+  const ring = q => { try { const c = { location: { search: q }, CALM: { on: false } }; vm.runInNewContext(ringM[1], c); return c.CALM.on; } catch (e) { return 'threw ' + e.message; } };
+  ok(K0.CALM && K0.CALM.on === false, 'PLANT-CALM off: the cover\'s rings with no URL flag have CALM.on false', K0.CALM && K0.CALM.on);
+  ok(!!fillM && !!ringM && fill('') === false && ring('') === false && fill('?plantcalm=0') === false && fill('?plantcalm=1') === true && ring('?plantcalm=1') === true,
+     'PLANT-CALM off: the far trees\' FILL.calm and the rings are false with no flag, true only on ?plantcalm=1', 'fill ' + (fillM && [fill(''), fill('?plantcalm=1')]) + ', ring ' + (ringM && [ring(''), ring('?plantcalm=1')]));
+}
+{
   // late plants grow (the user at take-off speed, 10 Dec): 25 m/s at 18 frames a second on a machine half as fast, where the planting runs
   // late (late: the fade already showed the plant's place over POP when it came; a run with none proves nothing)
   const r = pops(stage(), { v: 25, dt: 55, slow: 2, secs: 8 });
-  ok(r.grass.late > 100, '25 m/s: the field\'s planting does run late here', r.grass.late + ' plants');
+  // (20 Dec: 'the planting does run late here' is asked of the run below. On the user's grass - no thinning, half the tufts beyond 45 m - this one
+  // had 71 late plants or 436 as the machine pleased, the grass before it 104388: it no longer tests that. Its other rows stay)
   for (const n of ['cover', 'grass']) { const q = r[n]; ok(q.n > 1000 && q.pop <= 20, '25 m/s, late: no plant of the ' + n + ' appears whole', q.pop + ' popped, the most in a frame ' + q.worst); ok(q.fell <= 20, '...and a rebuilt block starts no grow again (' + n + ')', q.fell + ' shrank'); }
+  // THE SAME FLIGHT ON A SIMULATED CLOCK (20 Dec; A0: the slowness simulated in the gate, the limits as they were): every look at the clock costs
+  // 0.5 ms, so the planting runs late the same way on every machine. Not slower still: at 1 ms the finer tiers are never planted in flight, and the
+  // fault this guards (the added plants standing whole at once) has no place to show. Found: 58898 late, 3 whole; with the old fault 58901 whole
+  const s = pops(stage(), { v: 25, dt: 55, look: 0.5, secs: 8 });
+  ok(s.grass.late > 100, '25 m/s, a simulated slow machine: the field\'s planting does run late here', s.grass.late + ' plants');
+  for (const n of ['cover', 'grass']) { const q = s[n]; ok(q.n > 1000 && q.pop <= 20, '25 m/s, a simulated slow machine: no plant of the ' + n + ' appears whole', q.pop + ' popped, the most in a frame ' + q.worst); ok(q.fell <= 20, '...and there too a rebuilt block starts no grow again (' + n + ')', q.fell + ' shrank'); }
+  // the control: the ring with the old fault put back (a finer tier's added plants take the birth of their cell) must pop, or this run proves nothing
+  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'cover_ring.js'), 'utf8'), cut = src.replace('else if (!at) keepBirths(cell, was);', 'else if (!at) cell.born = was.born;');
+  const f = path.join(require('os').tmpdir(), 'covergrow_control_' + process.pid + '.js'); fs.writeFileSync(f, cut); let c; try { c = pops(stage(f), { v: 25, dt: 55, look: 0.5, secs: 8 }); } finally { fs.unlinkSync(f); }
+  ok(cut !== src && c.grass.pop > 1000 && c.grass.frames >= 3, 'the control: with the old fault put back the grass appears whole, and not in one frame only', c.grass.pop + ' popped, ' + c.grass.frames + ' frames with over 50');
 }
 console.log('GATE COVERGROW: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

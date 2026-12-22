@@ -517,7 +517,9 @@ if (plots.length) {
   // (RE-PINNED 30 Nov, SCENERY-SHIP-23: the user's Jolene AFB (23) save joins their new road r50 to r1 at its node 94 (junction id
   //  j12) - r1 is AFB (23)'s now, bit for bit: the save the ship manifest names, row 15's)
   // (AFB39, 10 Dec: the user re-drew r1's south end - it starts on Cedar Harbour's streets now - r1 is AFB (39)'s, bit for bit)
-  const M28 = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'scenery_ship_afb39.json'), 'utf8'));
+  // (AFB41, map rev 40: the user's AFB (41) save joins strip 29's roads to r1 (j25, j21); made before rev 39, it carries r1 without
+  //  (39)'s start on Cedar Harbour's streets - its manifest's fieldPatches.r1 carries it, as SCENERY-SHIP-30's did)
+  const M28 = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'scenery_ship_afb41.json'), 'utf8'));
   const S28 = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', M28.save), 'utf8'));
   // (SCENERY-SHIP-30: a save made on an older island carries r1 without (23)'s join - the manifest's fieldPatches.r1 carries it, as row 15 reads it)
   const K = { road: Object.assign({}, (S28.premises || S28).layers.roads.find(r => r.id === 'r1'), (M28.fieldPatches || {}).r1 || {}), sha256: M28.sha256, save: null };
@@ -632,7 +634,11 @@ if (plots.length) {
   // (AFB39, 10 Dec: the user's Jolene AFB (39) save ships - made on the shipped island, so every older patch and rename is IN it: its own
   //  manifest, scenery_ship_afb39.json, names only what master changed since and what the landing moved, each with its why. afb19's stays:
   //  GATE AFB0220 and MUDLADDER hold their parts to it. The save was made with the town ON: the town is compared too, entry by entry)
-  const M = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'scenery_ship_afb39.json'), 'utf8'));
+  // (AFB41, map rev 40, 14 Dec: the user's Jolene AFB (41) save ships - made on an OLDER island (3874be80b, before rev 39) and merged item
+  //  by item onto rev 39: its manifest, scenery_ship_afb41.json, holds back what rev 39 removed (except), renumbers its new ids rev 39
+  //  already held (renames), and patches the fields rev 39 changed after its base (fieldPatches), each with its why; w11's width held at
+  //  7 m (the user, 13 Dec: "defaults OK, width 7"). afb39's stays beside it as the record of that ship)
+  const M = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'scenery_ship_afb41.json'), 'utf8'));
   const stxt = fs.readFileSync(path.join(TOOLS, 'fixtures', M.save), 'utf8');
   check(require('crypto').createHash('sha256').update(stxt).digest('hex') === M.sha256, '15 the save beside the manifest is the user\'s, byte for byte (' + M.sha256.slice(0, 16) + ')');
   const B = PG.unwrap(stxt).rec, A0 = PG.unwrap(fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 'utf8')).rec;

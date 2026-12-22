@@ -51,6 +51,7 @@ var STUDIO = (function () {
   // the reflections: a dark dome, three soft boxes, one PMREM (null when the renderer cannot)
   function bakeEnv(THREE, renderer, L) {
     if (!THREE.PMREMGenerator || !renderer || !renderer.setRenderTarget) return null;
+    if (typeof window !== 'undefined' && window.PROFILE && window.PROFILE.flight) return null;   // WS-391: the phone's flight page never shows its studio
     const es = new THREE.Scene(), geos = [], mats = [];
     const mk = (geo, color, side) => { const m = (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'basic', { color, side: side || THREE.FrontSide }, 'garage / studio / reflection boxes'); geos.push(geo); mats.push(m); return new THREE.Mesh(geo, m); };
     es.add(mk(new THREE.SphereGeometry(20, 16, 8), L.dome, THREE.BackSide));
