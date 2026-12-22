@@ -85,3 +85,9 @@ GATE STOL: PASS
 [run_gates] 3/34 jobs done · running ROUNDTRIP 1641 s, GEN/0 328 s
 [run_gates] 3/34 jobs done · running ROUNDTRIP 1671 s, GEN/0 358 s
 [run_gates] 3/34 jobs done · running ROUNDTRIP 1701 s, GEN/0 388 s
+[run_gates] 3/34 jobs done · running ROUNDTRIP 1731 s, GEN/0 418 s
+[run_gates] 3/34 jobs done · running ROUNDTRIP 1761 s, GEN/0 448 s
+[run_gates] 3/34 jobs done · running ROUNDTRIP 1791 s, GEN/0 478 s
+[run_gates] 4/34 jobs done · running GEN/0 508 s, GEN/1 21 s
+[run_gates] 4/34 jobs done · running GEN/0 538 s, GEN/1 51 s
+[run_gates] 4/34 jobs done · running GEN/0 568 s, GEN/1 81 s
