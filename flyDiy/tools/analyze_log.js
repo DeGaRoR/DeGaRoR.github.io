@@ -8,7 +8,9 @@
 //
 // Prints:
 //   - the session: build, browser, GPU, screen / canvas / DPR, graphics settings, the CREW (crew_read.js: "pilot drawn N % of
-//     flight frames, passengers ...", per body and why not), aeroplane, the recorder's cost,
+//     flight frames, passengers ...", per body and why not), the SOUND (snd_read.js: its state at the start and the save, the
+//     settings changed, the songs and stations and who chose them, the radio breaks, the engine voice, the levels), aeroplane,
+//     the recorder's cost,
 //     the loading screens (each run of the boot's steps with their ms). Times are PAGE time (s since the page began)
 //   - per PHASE (boot, shed, stand, taxi, take-off, climb, cruise, descent, approach, landing, paused): frames,
 //     seconds, mean fps, the fps percentiles (p50 / p10 / p1 - the frame interval's p50 / p90 / p99 inverted), the
@@ -379,6 +381,7 @@ function analyze(log, opt) {
     gtasks: events.filter(e => e.kind === 'gtask').map(e => ({ t: e.t, ms: e.ms, name: String(e.detail) })),
     glLoss: { events: events.filter(e => e.kind === 'contextlost' || e.kind === 'contextrestored').map(e => ({ t: e.t, kind: e.kind, detail: e.detail })), before: (H.glLoss && H.glLoss.before) || null } };
   A.crew = require('./crew_read.js').read(log);   // CREW-LOG (A0 21 Dec): the pilot and the passengers, drawn or not
+  A.snd = require('./snd_read.js').read(log);   // SND-LOG (the user 22 Dec): the sound - its state, the settings, the music, the engine voice
   Object.defineProperty(A, 'rows', { value: rows, enumerable: false });   // G3322: --trace's (kept out of --json)
   return A;
 }
@@ -475,6 +478,7 @@ function report(A, opt) {
     const w = [q('page', H.worldFetch.page), q('flight worker', H.worldFetch.flight), q('house worker', H.worldFetch.houses)].filter(Boolean); if (w.length) L.push('  island files: ' + w.join('; ')); }
   if (H.pace) L.push('  frame clock ' + H.pace.mode + (H.pace.legacy ? ' (rig clock)' : '') + ', cap ' + H.pace.cap + ', auto went down ' + (H.pace.stats ? H.pace.stats.down : '?') + 'x / up ' + (H.pace.stats ? H.pace.stats.up : '?') + 'x');
   if (A.crew) { L.push('  crew ' + (A.crew.summary || A.crew.lines[0])); if (A.crew.summary) for (const l of A.crew.lines) L.push('    ' + l); }   // CREW-LOG (crew_read.js)
+  if (A.snd) { L.push('  ' + (A.snd.summary || 'sound: ' + A.snd.lines[0])); if (A.snd.summary) for (const l of A.snd.lines) L.push('    ' + l); }   // SND-LOG (snd_read.js)
   if (H.aircraft) L.push('  aeroplane ' + (H.aircraft.name || H.aircraft.key || '?') + ', ' + (H.aircraft.nodes || '?') + ' nodes, ' + (H.aircraft.massKg || '?') + ' kg');
   if (H.overhead) L.push('  the recorder: ' + (H.overhead.frameUsMean != null ? H.overhead.frameUsMean + ' us a frame, measured live on ' + H.overhead.sampled + ' sampled frames (max ' + H.overhead.frameUsMax + ' us; budget 200)' + (H.overhead.gpuTimerUsMean ? ' + the GPU timer\'s GL calls ' + H.overhead.gpuTimerUsMean + ' us'  : '') : H.overhead.endUsMean + ' us a frame at its end()') + (H.gpuTimer ? '; GPU timer: ' + H.gpuTimer.ok + ' frames timed, ' + H.gpuTimer.disjoint + ' disjoint, another module\'s timer seen ' + H.gpuTimer.foreignFrames + 'x' : '; no GPU timer in this browser'));
   L.push('  ' + A.frames + ' frames' + (A.revealT != null ? ', the reveal at ' + ts(A.revealT) + (A.revealInferred ? ' (INFERRED: no reveal marked - the first running flight frame; G1995)' : '') + (A.reveals.length > 1 ? ' (the roll-out screen went ' + A.reveals.length + ' times: ' + A.reveals.map(ts).join(', ') + ')' : '') : ', NO REVEAL (the roll-out screen never went)') + '; events: ' + Object.keys(A.evCount).map(k => k + ' ' + A.evCount[k]).join(', '));
