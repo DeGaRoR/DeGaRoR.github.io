@@ -1,16 +1,21 @@
 reds-eng-bake-1: no gates (bake job). One line per SHA from bake.log: SHA OK/FAIL (write exit, files copied).
-4e7c3484afb6549a4aab52e67e073569170b6cf8 FAIL(write exit 1) STALE-CORE (not baked: copied files are the SHA's committed ones), 0 s, files 
-acd749be804c3e0729f6537283d69531b7bad958 FAIL(write exit 1) STALE-CORE (not baked: copied files are the SHA's committed ones), 0 s, files 
-dd99df416fee6cadd2460435d0b98270dcbf5288 FAIL(write exit 1) STALE-CORE (not baked: copied files are the SHA's committed ones), 0 s, files 
-bbf615a286187f2460b41ea09e4bfbd6f5e8dace OK, 50 s, files 
-3474b288cdf86f97e2ce12841573c3ecb7dc6b61 FAIL(write exit 1) STALE-CORE (not baked: copied files are the SHA's committed ones), 1 s, files 
-a3a6b357b3955a3d8ed7b3de3f47d3c0d47a2798 FAIL(write exit 1) STALE-CORE (not baked: copied files are the SHA's committed ones), 0 s, files 
-ac0d2e1f25dd632657e691491122ad47e622e496 FAIL(write exit 1) STALE-CORE (not baked: copied files are the SHA's committed ones), 0 s, files 
-d98ed610fc26cf7607eacb3012932c76728807cb OK, 57 s, files 
-133a33d819b2ea5470ea9eac0379ee8672efbef7 FAIL(write exit 1) STALE-CORE (not baked: copied files are the SHA's committed ones), 0 s, files 
-c52beccb2ed6f66ae2c537c4e37a9639db67a471 FAIL(write exit 1) STALE-CORE (not baked: copied files are the SHA's committed ones), 0 s, files 
-fd6637a6e1b95b9351ceec9b99eb115d85ac4bec OK, 71 s, files 
-188822f1ea66eb2b5a5bedc6f327722fd4d9c2df OK, 64 s, files 
-e6f28a1338f102238deed6795d5eee4c478dc271 OK, 78 s, files 
-23d8eeab228c3854806bfc1f0dcfab2c38f643c5 OK, 68 s, files 
-totals: 14/18 SHAs baked, 8 with non-zero write exit, 0 worktree failures, 8 STALE CORE; RUNNING
+4e7c3484afb6549a4aab52e67e073569170b6cf8 FAIL(write exit 1) STALE-CORE (not baked: copied files are the SHA's committed ones), 0 s, files 3
+acd749be804c3e0729f6537283d69531b7bad958 FAIL(write exit 1) STALE-CORE (not baked: copied files are the SHA's committed ones), 0 s, files 3
+dd99df416fee6cadd2460435d0b98270dcbf5288 FAIL(write exit 1) STALE-CORE (not baked: copied files are the SHA's committed ones), 0 s, files 3
+bbf615a286187f2460b41ea09e4bfbd6f5e8dace OK, 50 s, files 3
+3474b288cdf86f97e2ce12841573c3ecb7dc6b61 FAIL(write exit 1) STALE-CORE (not baked: copied files are the SHA's committed ones), 1 s, files 3
+a3a6b357b3955a3d8ed7b3de3f47d3c0d47a2798 FAIL(write exit 1) STALE-CORE (not baked: copied files are the SHA's committed ones), 0 s, files 3
+ac0d2e1f25dd632657e691491122ad47e622e496 FAIL(write exit 1) STALE-CORE (not baked: copied files are the SHA's committed ones), 0 s, files 3
+d98ed610fc26cf7607eacb3012932c76728807cb OK, 57 s, files 3
+133a33d819b2ea5470ea9eac0379ee8672efbef7 FAIL(write exit 1) STALE-CORE (not baked: copied files are the SHA's committed ones), 0 s, files 3
+c52beccb2ed6f66ae2c537c4e37a9639db67a471 FAIL(write exit 1) STALE-CORE (not baked: copied files are the SHA's committed ones), 0 s, files 3
+fd6637a6e1b95b9351ceec9b99eb115d85ac4bec OK, 71 s, files 3
+188822f1ea66eb2b5a5bedc6f327722fd4d9c2df OK, 64 s, files 3
+e6f28a1338f102238deed6795d5eee4c478dc271 OK, 78 s, files 3
+23d8eeab228c3854806bfc1f0dcfab2c38f643c5 OK, 68 s, files 3
+d10ab1d8b813afa679464305ce89a732f615b5a9 OK, 63 s, files 3
+227d73544b400fe0f957762de115e2c602b11ad3 OK, 58 s, files 3
+28eb53644d1633992c9a4fd50a2f758dd4221a6e OK, 61 s, files 3
+7d059d2ebec1ff29c5280fee42b8c511fb644abb OK, 61 s, files 3
+totals: 18/18 SHAs processed, 8 with non-zero write exit, 0 worktree failures, 8 STALE CORE; DONE
+NOTE (W8): STALE CORE = the SHA's committed tools/flight_core.js was built from other src/core sources than the SHA holds, so engconfig_fixtures.js threw before writing (see bake/<sha>.log); the 3 files copied for those SHAs are the committed, unbaked ones. The command was run exactly as given. Re-run options for those 8 SHAs (a new job): node tools/build.js in each worktree before --write (bakes from src), or FLYDIY_STALE_OK=1 (bakes with the committed stale core).
