@@ -3069,3 +3069,19 @@ wall            1525.7 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 ##### END LINE 9 exit 1 2026-12-22T16:44:02Z
 ##### LINE 10/25 2026-12-22T16:44:02Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN
+[run_gates] 0/10 jobs done · running WINCH 30 s, RODROW 30 s
+[run_gates] 0/10 jobs done · running WINCH 60 s, RODROW 60 s
+[run_gates] 0/10 jobs done · running WINCH 90 s, RODROW 90 s
+[run_gates] 0/10 jobs done · running WINCH 120 s, RODROW 120 s
+[run_gates] 0/10 jobs done · running WINCH 150 s, RODROW 150 s
+[run_gates] 0/10 jobs done · running WINCH 180 s, RODROW 180 s
+[run_gates] 0/10 jobs done · running WINCH 210 s, RODROW 210 s
+[run_gates] 0/10 jobs done · running WINCH 240 s, RODROW 240 s
+[run_gates] 0/10 jobs done · running WINCH 270 s, RODROW 270 s
+[run_gates] 0/10 jobs done · running WINCH 300 s, RODROW 300 s
+[run_gates] 0/10 jobs done · running WINCH 330 s, RODROW 330 s
+[run_gates] 0/10 jobs done · running WINCH 360 s, RODROW 360 s
+[run_gates] 0/10 jobs done · running WINCH 390 s, RODROW 390 s
+[run_gates] 0/10 jobs done · running WINCH 420 s, RODROW 420 s
+[run_gates] 1/10 jobs done · running RODROW 450 s, WATERTANK 12 s
+[run_gates] 1/10 jobs done · running RODROW 480 s, WATERTANK 42 s
