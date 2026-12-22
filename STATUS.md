@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T18:24:45Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 9.54 7.42 6.79
+- State: ALIVE. Updated: 2026-12-22T18:24:52Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 9.41 7.43 6.80
 
 ## Running now (here)
 - deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, side by side, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 each (run_gates builds) -> claude/ci-results-deform-bt1-five
@@ -35,7 +35,7 @@
 
 ## Lanes (each job holds while an INSTANT runs)
 - T1: thrplate-1 RUNNING (since 17:38Z), then ws498-1 (* Planes)
-- T2: deform-benchworker-gates RUNNING since 16:55Z ref=6c3f08a63 (detail below); then deform-settle-a (Deform) CARD b718b8661 vs MASTER 8dec759d6 [build each], 12 gates --jobs=2 + _dmg_settle_check --out settle_<side>.json -> claude/ci-results-deform-settle-a
+- T2: deform-settle-a RUNNING since 18:18Z: (Deform) CARD b718b8661 vs MASTER 8dec759d6 [build each], 12 gates --jobs=2 + _dmg_settle_check --out settle_<side>.json -> claude/ci-results-deform-settle-a
     settle-a SKIPPED-BROWSER both sides: DMGGLASS, DMGDETERMINISM (each launches Chromium via playwright when installed, and it is installed here). DMGLOOK runs, its wall-clock rows flagged.
 
 ## (the lane S order, detail)
