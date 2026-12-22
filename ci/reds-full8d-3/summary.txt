@@ -1,0 +1,98 @@
+reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). ref = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master after hotfix 2), built as committed, not built here, nothing committed. The list: claude/reds-full-jobs 3dfee2d61 full8d/reds-full8d-3.txt (README.txt: the rules), 82 gates, each line run with bash from flyDiy/ in order, alone on the box (HEAD check: meta.txt; tools/run_gates_long.js = run_gates.js with a 3 h timer, uncommitted, never committed). Verdicts from each gate's own GATE line only; no GATE line = NO VERDICT with its reason (CUT, THROW, OOM, SKIP), never PASS or FAIL. A NO VERDICT gate runs once more alone (--jobs=1), and both are reported. Red rows = rows with FAIL or ✗, and the red-row marks ! (SCENERYED), X cells and REGRESSED (PILOTMATRIX), DIFFER (INSTANT). BASE: each red gate once on 8dec759d6 (master, the live release; built as committed, HEAD checked) in its own worktree, unless a full log on exactly 8dec759d6 is kept: then it is named.
+
+##### L1 (make run_gates_long.js) (8dec759d6): cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)" (19:08:13)
+##### L1 (make run_gates_long.js) exit 0 (19:08:13)
+##### L2 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CUTFOLD,REFLOCK,HISTORY,SCENES,LOADS,LIFE,TUTORLOCK,PERFBENCH,REF,STARTER,ASSETBUDGET,PROPFIT,REALREFS,ELEC (19:08:13)
+##### L2 exit 0 (19:08:22)
+
+== one row per gate (own GATE line):
+  CUTFOLD          | PASS
+  REFLOCK          | PASS
+  HISTORY          | PASS
+  SCENES           | PASS
+  LOADS            | PASS
+  LIFE             | PASS
+  TUTORLOCK        | PASS
+  PERFBENCH        | PASS
+  REF              | PASS
+  STARTER          | PASS
+  ASSETBUDGET      | PASS
+  PROPFIT          | PASS
+  REALREFS         | PASS
+  ELEC             | PASS
+  EDBUGS           | -
+  BUGPILL          | -
+  SKINMAT          | -
+  TIPROW           | -
+  FARSLOTS         | -
+  FIT              | -
+  DRYHULL          | -
+  DRAFTING         | -
+  SPITFIX          | -
+  IDLEPROP         | -
+  NAMES            | -
+  WORLD            | -
+  INTROSTATE       | -
+  EVENWAIT         | -
+  NAV              | -
+  FITMANUAL        | -
+  BLUEPRINT        | -
+  ROCKDARK         | -
+  RPM              | -
+  INTERIORCUT      | -
+  FLOATS           | -
+  KITHOST          | -
+  WINGROWS         | -
+  PANELGEAR        | -
+  TANKBAYS         | -
+  SAILPLANE        | -
+  LODS             | -
+  TOWNKIT          | -
+  WEARPRICE        | -
+  ROUGHWHEEL       | -
+  HYDROTRIM        | -
+  DMGNOSEOVER      | -
+  PHYSPAGES        | -
+  DMGFABRIC        | -
+  COVERGROW        | -
+  PREMISES         | -
+  DESIGNSIM        | -
+  PILLAR           | -
+  POD              | -
+  DRIVE-TRIP       | -
+  REALBAND         | -
+  STICKERFIT       | -
+  STABILATOR       | -
+  PROCURE          | -
+  RODROW           | -
+  JOIN             | -
+  ENGINELESS       | -
+  PAGERIG          | -
+  CARDS            | -
+  GARAGERES        | -
+  LAZY             | -
+  TREEHIT          | -
+  CTXRESTORE       | -
+  ROCKMAP          | -
+  SOAR             | -
+  CONTACT          | -
+  ENGUNITS         | -
+  PLAN             | -
+  TREECRASH        | -
+  SIMWORKER-FLOAT  | -
+  STRIPINC         | -
+  PROFILE          | -
+  BETA             | -
+  DMGCRASHUI       | -
+  ROUNDTRIP        | -
+  WALKSKIP         | -
+  TREESHEETS       | -
+  OPENORDER        | -
+  DERIVED (a part of the 42 aeroplanes, a process each) - a row per aeroplane:
+
+== every FAIL row, word for word:
+
+OOM kills since the container restart: 3
+  [ 7031.819795] Memory cgroup out of memory: Killed process 23669 (node) total-vm:57949920kB, anon-rss:4661668kB, file-rss:33548kB, shmem-rss:0kB, UID:0 pgtables:34128kB oom_score_adj:0
+  [ 7407.356923] Memory cgroup out of memory: Killed process 25517 (chrome) total-vm:1529881952kB, anon-rss:1409568kB, file-rss:2136kB, shmem-rss:90760kB, UID:0 pgtables:6644kB oom_score_adj:300
+  [ 7483.129124] Memory cgroup out of memory: Killed process 24675 (node) total-vm:58664956kB, anon-rss:5347108kB, file-rss:33040kB, shmem-rss:0kB, UID:0 pgtables:48120kB oom_score_adj:0
