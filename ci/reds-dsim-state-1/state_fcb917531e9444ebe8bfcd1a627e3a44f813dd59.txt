@@ -1,0 +1,8 @@
+== cub: DOWNWIND at t 60.5 s, phase DOWNWIND; at entry: bank 15.04 [15.04..15.04], pitch -2.49 [-2.49..-2.49], h 114.26 [114.26..114.26], v 28.93 [28.93..28.93], vs 0.42 [0.42..0.42]
+   the trim window (the last 4 s of 25, phase DOWNWIND): bank -0.31 [-0.61..-0.08], pitch -4.47 [-4.49..-4.46], h 115.66 [115.52..115.81], v 31.44 [31.42..31.46], vs -0.07 [-0.08..-0.06]
+   averaged controls: de -0.0700, da 0.0002, dr -0.0491, thr 0.6046
+   hands off, the first 4 s (no bank kick): bank 0.22 [-0.08..0.54], pitch -4.41 [-4.46..-4.36], h 115.43 [115.37..115.52], v 31.46 [31.45..31.46], vs -0.04 [-0.06..-0.01]
+== mosquito_3: DOWNWIND at t 44.1 s, phase DOWNWIND; at entry: bank 15.30 [15.30..15.30], pitch 0.64 [0.64..0.64], h 138.95 [138.95..138.95], v 40.63 [40.63..40.63], vs -0.25 [-0.25..-0.25]
+   the trim window (the last 4 s of 25, phase DOWNWIND): bank -0.69 [-0.96..0.27], pitch 0.56 [0.56..0.58], h 135.27 [135.17..135.35], v 41.85 [41.82..41.88], vs -0.05 [-0.05..-0.03]
+   averaged controls: de -0.0092, da 0.0063, dr -0.0390, thr 0.3276
+   hands off, the first 4 s (no bank kick): bank -1.38 [-1.88..-0.86], pitch 0.58 [0.56..0.61], h 135.10 [135.06..135.17], v 41.90 [41.88..41.92], vs -0.03 [-0.05..-0.01]

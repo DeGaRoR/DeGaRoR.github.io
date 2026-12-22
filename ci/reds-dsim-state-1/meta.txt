@@ -1,0 +1,8 @@
+job reds-dsim-state-1 (from * A0 REDS)
+ref 95e4a9b9bb6aaf8cd2a3db35344e651a2ce25982 (a REDS probe, never to land)
+start 2026-12-22T23:03:31Z; nproc 4; node v22.24.0
+ran on WORKER-8 itself (no helper can start: session limit); a watcher kills this job if MemAvailable < 1.2 GB (a landing job runs beside it)
+worktree /workspace/wt-reds-dsim-state-1; built there only, never committed
+cmd (repo root): OUT=ci/reds-dsim-state-1 bash ci/reds-dsim/states.sh fcb917531e9444ebe8bfcd1a627e3a44f813dd59 192baadafbedc49a62a2573d22efaa15a6475916 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+note: ran beside reds-ws189-4ab's A side
+end 2026-12-22T23:09:55Z; exit 0; guard never fired

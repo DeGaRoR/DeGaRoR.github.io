@@ -1,0 +1,33 @@
+reds-dsim-state-1 (a probe, not a gate run: no GATE lines); its output word for word:
+(run.txt, then each state_*.txt)
+fcb917531e9444ebe8bfcd1a627e3a44f813dd59 exit 0
+192baadafbedc49a62a2573d22efaa15a6475916 exit 0
+8dec759d69ab53a0ca2d5745bd10ef3e4429c302 exit 0
+END 0
+--- state_192baadafbedc49a62a2573d22efaa15a6475916.txt
+== cub: DOWNWIND at t 101.4 s, phase DOWNWIND; at entry: bank 11.98 [11.98..11.98], pitch 7.47 [7.47..7.47], h 255.61 [255.61..255.61], v 22.57 [22.57..22.57], vs 2.80 [2.80..2.80]
+   the trim window (the last 4 s of 25, phase DOWNWIND): bank 0.02 [-0.16..0.09], pitch -1.64 [-2.33..-0.91], h 304.69 [303.54..305.46], v 27.25 [26.89..27.50], vs 0.48 [0.18..0.71]
+   averaged controls: de -0.0370, da 0.0010, dr -0.0833, thr 0.6587
+   hands off, the first 4 s (no bank kick): bank 0.07 [0.04..0.10], pitch -2.25 [-2.44..-1.74], h 305.87 [305.46..306.54], v 27.92 [27.50..28.22], vs 0.27 [0.15..0.55]
+== mosquito_3: DOWNWIND at t 63.1 s, phase DOWNWIND; at entry: bank 15.64 [15.64..15.64], pitch 4.71 [4.71..4.71], h 305.29 [305.29..305.29], v 31.16 [31.16..31.16], vs 0.44 [0.44..0.44]
+   the trim window (the last 4 s of 25, phase DOWNWIND): bank -0.42 [-0.78..-0.10], pitch 3.58 [3.57..3.60], h 306.03 [305.92..306.15], v 31.75 [31.74..31.77], vs -0.06 [-0.06..-0.05]
+   averaged controls: de 0.0931, da 0.0009, dr -0.0477, thr 0.2061
+   hands off, the first 4 s (no bank kick): bank 0.28 [-0.09..0.66], pitch 3.62 [3.57..3.68], h 305.83 [305.78..305.92], v 31.78 [31.77..31.78], vs -0.03 [-0.06..-0.00]
+--- state_8dec759d69ab53a0ca2d5745bd10ef3e4429c302.txt
+== cub: DOWNWIND at t 101.1 s, phase DOWNWIND; at entry: bank 12.58 [12.58..12.58], pitch 7.20 [7.20..7.20], h 253.18 [253.18..253.18], v 22.95 [22.95..22.95], vs 2.93 [2.93..2.93]
+   the trim window (the last 4 s of 25, phase DOWNWIND): bank 0.07 [-0.12..0.12], pitch -0.44 [-1.04..0.34], h 304.89 [303.88..305.49], v 25.09 [24.90..25.20], vs 0.41 [0.12..0.74]
+   averaged controls: de -0.0030, da 0.0015, dr -0.0875, thr 0.6042
+   hands off, the first 4 s (no bank kick): bank 0.05 [-0.01..0.12], pitch -1.24 [-1.36..-0.98], h 305.66 [305.49..305.91], v 25.55 [25.20..25.84], vs 0.10 [0.05..0.26]
+== mosquito_3: DOWNWIND at t 59.5 s, phase DOWNWIND; at entry: bank 14.12 [14.12..14.12], pitch 4.79 [4.79..4.79], h 304.98 [304.98..304.98], v 29.59 [29.59..29.59], vs 0.49 [0.49..0.49]
+   the trim window (the last 4 s of 25, phase DOWNWIND): bank -0.35 [-0.77..-0.00], pitch 3.65 [3.63..3.67], h 306.01 [305.93..306.07], v 30.00 [29.99..30.01], vs -0.04 [-0.05..-0.03]
+   averaged controls: de 0.1073, da 0.0003, dr -0.0529, thr 0.2020
+   hands off, the first 4 s (no bank kick): bank 0.42 [0.00..0.84], pitch 3.67 [3.63..3.74], h 305.86 [305.82..305.93], v 30.02 [30.01..30.02], vs -0.03 [-0.05..0.00]
+--- state_fcb917531e9444ebe8bfcd1a627e3a44f813dd59.txt
+== cub: DOWNWIND at t 60.5 s, phase DOWNWIND; at entry: bank 15.04 [15.04..15.04], pitch -2.49 [-2.49..-2.49], h 114.26 [114.26..114.26], v 28.93 [28.93..28.93], vs 0.42 [0.42..0.42]
+   the trim window (the last 4 s of 25, phase DOWNWIND): bank -0.31 [-0.61..-0.08], pitch -4.47 [-4.49..-4.46], h 115.66 [115.52..115.81], v 31.44 [31.42..31.46], vs -0.07 [-0.08..-0.06]
+   averaged controls: de -0.0700, da 0.0002, dr -0.0491, thr 0.6046
+   hands off, the first 4 s (no bank kick): bank 0.22 [-0.08..0.54], pitch -4.41 [-4.46..-4.36], h 115.43 [115.37..115.52], v 31.46 [31.45..31.46], vs -0.04 [-0.06..-0.01]
+== mosquito_3: DOWNWIND at t 44.1 s, phase DOWNWIND; at entry: bank 15.30 [15.30..15.30], pitch 0.64 [0.64..0.64], h 138.95 [138.95..138.95], v 40.63 [40.63..40.63], vs -0.25 [-0.25..-0.25]
+   the trim window (the last 4 s of 25, phase DOWNWIND): bank -0.69 [-0.96..0.27], pitch 0.56 [0.56..0.58], h 135.27 [135.17..135.35], v 41.85 [41.82..41.88], vs -0.05 [-0.05..-0.03]
+   averaged controls: de -0.0092, da 0.0063, dr -0.0390, thr 0.3276
+   hands off, the first 4 s (no bank kick): bank -1.38 [-1.88..-0.86], pitch 0.58 [0.56..0.61], h 135.10 [135.06..135.17], v 41.90 [41.88..41.92], vs -0.03 [-0.05..-0.01]
