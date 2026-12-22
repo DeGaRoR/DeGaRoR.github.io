@@ -1,0 +1,10 @@
+HEAD 521198311abbd431d83a3ee2c5925782f5aa29d7
+start 2026-12-22T22:50:20Z
+build: build exit 0, never committed; build 10e71f2ffb30
+end 2026-12-22T23:09:27Z
+HEAD check: match
+ref 521198311 (origin/claude/gliders-wip); node tools/build.js in the throwaway worktree, as the job asks (never committed; output in build.log)
+cmd (from flyDiy/, nice 5): mkdir -p ci/gliders-fix3 && timeout 300 node tools/glider_still.js archae --hands > ci/gliders-fix3/still_hands.log 2>&1; echo "still rc=$?"; for p in archae ls4; do for m in cartow winch; do timeout 900 node tools/glider_probe.js $p $m w23 --T=600 --trace --dt=2 > ci/gliders-fix3/${p}_$m.log 2>&1; echo "$p $m rc=$?"; grep -E "BREAK|RELEASED|LIFT|AOA PEAK|END|CRASH" ci/gliders-fix3/${p}_$m.log | head -6 | cut -c1-260; done; done
+summary.txt = that command's stdout, unedited
+WORKER-5's reading of still_hands.log: hands true; fastest node 5.18 m/s at 3.7 s (yields 436), then at 4.2 s yields 1413, breaks 1, first {beam 581, cls tail} - the log stops there (45 lines). (gliders-still-wip on 6450ad288: node 133:SK at 35.12 m/s, break at 4.4 s.)
+nproc 4; node v22.23.5
