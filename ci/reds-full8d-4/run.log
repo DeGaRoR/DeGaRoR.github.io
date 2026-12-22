@@ -144,6 +144,30 @@ total            749.7 s
 
 BATTERY: PASS
 ### L11 exit 0
+### L12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PARKED
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (f78a66a730ee): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 323338 tris under the Cub, 323338 under the metal Cessna; geometry f2b028710f5cb143 / f2b028710f5cb143, atlas 496e36fadd6742e9 / 496e36fadd6742e9 (51 s)
+  11 arch:c172: 322314 tris under the Cub, 322314 under the metal Cessna; geometry 7e2bd1fb8234b07d / 7e2bd1fb8234b07d, atlas c876f740794f8594 / c876f740794f8594 (40 s)
+  11b arch:c172: 1 inside-only buckets, 6062 triangles; in the cut 0; silhouette x 10773 / 10773, y 59164 / 59164, z 23233 / 23233; doctored 6062
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 387824 tris under the Cub, 377258 under the metal Cessna; geometry f1b5afaafda2201f / ac5939b6b0eab073, atlas 3141abafa3193ce5 / 3fcafdae5a6f5f23
+  281 checks
+GATE PARKED: PASS
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+
+──────── summary ────────
+PARKED    PASS   662.2 s
+total            662.2 s
+
+BATTERY: PASS
+### L12 exit 0
 ### L2: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COOKWAIT,WORLDRAIL,CAGEFIT,SWAY,REFBLOCK,CARDDRAG,SCENERY,ROADLOD,WINGSPLIT,SURF,WIRES,UILAYER,FLIGHTREC,ANIMALS
 === COOKWAIT ===
 ok   successful CDP response cancels deadline and keeps value
