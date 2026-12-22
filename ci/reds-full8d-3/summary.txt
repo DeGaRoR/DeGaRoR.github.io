@@ -26,6 +26,8 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
 ##### L12 exit 0 (21:13:52)
 ##### L13 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA (21:13:57)
 ##### L13 exit 1 (21:20:10)
+##### L14 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI (21:20:16)
+##### L14 exit 0 (21:42:15)
 
 == one row per gate (own GATE line):
   CUTFOLD          | PASS
@@ -105,7 +107,7 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
   STRIPINC         | PASS
   PROFILE          | PASS
   BETA             | FAIL
-  DMGCRASHUI       | -
+  DMGCRASHUI       | PASS
   ROUNDTRIP        | -
   WALKSKIP         | -
   TREESHEETS       | -
