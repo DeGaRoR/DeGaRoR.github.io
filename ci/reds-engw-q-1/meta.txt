@@ -1,0 +1,3 @@
+SHA 6fa96f7fd8f03deec54acb798c5e2b0a29259397, HEAD checked, build 9644ca820c68
+cmd (worktree root): mkdir -p ci/reds-engw-q-1 && cd flyDiy && node tools/build.js > ../ci/reds-engw-q-1/build.log 2>&1; echo "build exit $?" >> ../ci/reds-engw-q-1/build.log; node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ENGCONFIG > ../ci/reds-engw-q-1/gates.log 2>&1; echo "exit $?" >> ../ci/reds-engw-q-1/gates.log
+UTC 2026-12-22T16:25:22Z - 16:36:22Z; nproc 4, node v22.24.0
