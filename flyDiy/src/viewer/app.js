@@ -22432,6 +22432,145 @@
     }
     GAUGE_CULL.last = { d, k, T: GAUGE_CULL.T }; GAUGE_CULL.n++;
   }
+  // ---- GARAGE-BATCH (WS-469, the HP laptop 22 Dec) ---------------------------------------------------------------------
+  // THE GARAGE'S AEROPLANE IS DRAWN IN FEWER CALLS, THE SAME PICTURE (to float rounding: the HP's A/B, 4 views, a few edge
+  // pixels at 2-3 of 255). The editor's aeroplane is ~500 meshes (the Cub)
+  // to ~800 (the DC-3) - the panel's dials, the crew, the lamps, the gear, the engine - over ~110-125 materials, and on the HP
+  // laptop (HD 620) three's per-draw work (the vertex arrays, the attributes, the matrices, the uniforms) is the garage's
+  // frame: 47 ms (Cub) and 62 ms (DC-3) a frame while the camera moves. Before the garage's render, the meshes that have NOT
+  // MOVED for a while are swapped for one merged copy per material (in world space, their matrices baked in, a mirrored
+  // part's triangles turned back) and swapped back right after: picking, the highlights, the editor's visibility switches and
+  // every edit see the original meshes exactly as before, and a mesh that moves (a hand, a part being dragged, a rebuilt
+  // layer) is drawn on its own until it has stood still again. Left alone (drawn as they are): see-through materials (their
+  // order), skinned / instanced / morphing meshes, multi-material and grouped geometries, a partial draw range, custom
+  // shaders and onBeforeCompile / onBeforeRender hooks, object-space normal maps, displacement, other render layers, the
+  // highlight overlays. ?gbatch=0 turns it off; window.GARAGE_BATCH.stats() says what it merged.
+  const GARAGE_BATCH = (() => {
+    const q = (typeof location !== 'undefined' && location.search) ? location.search.match(/[?&]gbatch=([^&]*)/) : null;
+    const B = { on: !(q && (q[1] === '0' || q[1] === 'off')), STILL: 20, MIN: 2, frame: 0, built: 0, lastMs: 0,
+      root: null, grp: null, per: new Map(), groups: new Map(), hidden: [], active: false,
+      stats() { let merged = 0, meshes = 0, solo = 0; for (const g of this.groups.values()) if (g.mesh) { merged++; meshes += g.members.length; }
+        for (const e of this.per.values()) if (e.ok && !e.batched) solo++;
+        return { on: this.on, groups: merged, meshesMerged: meshes, solo, builds: this.built, lastMs: this.lastMs }; } };
+    const STOCK = m => m && (m.isMeshStandardMaterial || m.isMeshPhysicalMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial || m.isMeshBasicMaterial || m.isMeshMatcapMaterial || m.isMeshToonMaterial);
+    const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+    function eligible(o, rootLayers) {
+      if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.isBatchedMesh || (o.userData && o.userData.edHi)) return false;
+      const m = o.material, g = o.geometry;
+      if (!m || Array.isArray(m) || !STOCK(m) || m.visible === false || m.transparent || m.opacity < 1 || m.alphaHash || m.depthTest === false || m.depthWrite === false) return false;
+      if (own(m, 'onBeforeCompile') || own(m, 'customProgramCacheKey') || m.displacementMap || (m.normalMap && m.normalMapType === 1)) return false;   // (1: THREE.ObjectSpaceNormalMap)
+      if (own(o, 'onBeforeRender') || own(o, 'onAfterRender') || o.morphTargetInfluences || o.layers.mask !== rootLayers || o.customDepthMaterial || o.customDistanceMaterial) return false;
+      if (!g || !g.isBufferGeometry || !g.attributes.position || (g.groups && g.groups.length) || (g.morphAttributes && g.morphAttributes.position)) return false;
+      const n = g.index ? g.index.count : g.attributes.position.count;
+      if (g.drawRange.start !== 0 || (g.drawRange.count !== Infinity && g.drawRange.count < n)) return false;
+      for (const k in g.attributes) { const a = g.attributes[k]; if (a.isInterleavedBufferAttribute || a.isInstancedBufferAttribute || !a.array) return false; }
+      return true;
+    }
+    // a mesh's pose and contents, as one number (its world matrix, material, geometry and the geometry's versions)
+    const f32 = new Float32Array(1), u32 = new Uint32Array(f32.buffer);
+    function sig(o) {
+      let h = (o.material.id * 2654435761) ^ (o.geometry.id * 40503);
+      const e = o.matrixWorld.elements; for (let i = 0; i < 16; i++) { f32[0] = e[i]; h = Math.imul(h ^ u32[0], 16777619); }
+      const g = o.geometry; for (const k in g.attributes) h = Math.imul(h ^ (g.attributes[k].version + 7), 16777619);
+      if (g.index) h = Math.imul(h ^ (g.index.version + 13), 16777619);
+      return h >>> 0;
+    }
+    const attrSig = g => Object.keys(g.attributes).sort().map(k => { const a = g.attributes[k]; return k + a.itemSize + (a.normalized ? 'n' : '') + a.array.constructor.name; }).join(',');
+    const keyOf = o => o.material.uuid + '|' + o.renderOrder + '|' + (o.castShadow ? 1 : 0) + (o.receiveShadow ? 1 : 0) + (o.frustumCulled ? 1 : 0) + '|' + attrSig(o.geometry);
+    const v3 = new THREE.Vector3(), nm = new THREE.Matrix3();
+    function merge(members) {
+      let nv = 0, ni = 0; for (const o of members) { const g = o.geometry; nv += g.attributes.position.count; ni += g.index ? g.index.count : g.attributes.position.count; }
+      const g0 = members[0].geometry, out = new THREE.BufferGeometry(), arrs = {};
+      for (const k in g0.attributes) { const a = g0.attributes[k]; arrs[k] = new a.array.constructor(nv * a.itemSize); }
+      const idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+      let vo = 0, io = 0;
+      for (const o of members) {
+        const g = o.geometry, M = o.matrixWorld, cnt = g.attributes.position.count, flip = M.determinant() < 0;
+        nm.getNormalMatrix(M);
+        for (const k in g.attributes) {
+          const a = g.attributes[k], d = arrs[k], s = a.itemSize, base = vo * s;
+          if (k === 'position') for (let i = 0; i < cnt; i++) { v3.fromBufferAttribute(a, i).applyMatrix4(M); d[base + i * 3] = v3.x; d[base + i * 3 + 1] = v3.y; d[base + i * 3 + 2] = v3.z; }
+          else if (k === 'normal') for (let i = 0; i < cnt; i++) { v3.fromBufferAttribute(a, i).applyMatrix3(nm).normalize(); d[base + i * 3] = v3.x; d[base + i * 3 + 1] = v3.y; d[base + i * 3 + 2] = v3.z; }
+          else if (k === 'tangent') for (let i = 0; i < cnt; i++) { v3.set(a.getX(i), a.getY(i), a.getZ(i)).transformDirection(M); d[base + i * 4] = v3.x; d[base + i * 4 + 1] = v3.y; d[base + i * 4 + 2] = v3.z; d[base + i * 4 + 3] = flip ? -a.getW(i) : a.getW(i); }
+          else d.set(a.array.subarray(0, cnt * s), base);
+        }
+        if (g.index) { const s = g.index.array, n = g.index.count;
+          if (flip) for (let i = 0; i < n; i += 3) { idx[io + i] = s[i] + vo; idx[io + i + 1] = s[i + 2] + vo; idx[io + i + 2] = s[i + 1] + vo; }
+          else for (let i = 0; i < n; i++) idx[io + i] = s[i] + vo;
+          io += n;
+        } else {
+          if (flip) for (let i = 0; i < cnt; i += 3) { idx[io + i] = vo + i; idx[io + i + 1] = vo + i + 2; idx[io + i + 2] = vo + i + 1; }
+          else for (let i = 0; i < cnt; i++) idx[io + i] = vo + i;
+          io += cnt;
+        }
+        vo += cnt;
+      }
+      for (const k in arrs) { const a = g0.attributes[k]; out.setAttribute(k, new THREE.BufferAttribute(arrs[k], a.itemSize, a.normalized)); }
+      out.setIndex(new THREE.BufferAttribute(idx, 1));
+      out.computeBoundingSphere(); out.computeBoundingBox();
+      return out;
+    }
+    function drop(g) { if (g.mesh) { if (g.mesh.parent) g.mesh.parent.remove(g.mesh); g.mesh.geometry.dispose(); g.mesh = null; } for (const o of g.members) { const e = B.per.get(o); if (e) e.batched = false; } g.members = []; }
+    function reset() { for (const g of B.groups.values()) drop(g); B.groups.clear(); B.per.clear(); if (B.grp && B.grp.parent) B.grp.parent.remove(B.grp); B.grp = null; }
+    // before the garage's render: the merged copies stand in for the still meshes
+    B.begin = function (root) {
+      B.active = false;
+      if (!B.on || !root) { if (B.groups.size) reset(); return; }
+      if (root !== B.root) { reset(); B.root = root; }
+      let top = root; while (top.parent) top = top.parent;
+      if (!B.grp) { B.grp = new THREE.Group(); B.grp.name = 'garageBatch'; B.grp.matrixAutoUpdate = false; B.grp.visible = false; }
+      if (B.grp.parent !== top) top.add(B.grp);
+      root.updateWorldMatrix(true, true);
+      // the copies hold world positions: their group undoes whatever the scene's own root carries (identity in the shed)
+      if (top.matrixAutoUpdate) top.updateMatrix(); B.grp.matrix.copy(top.matrix).invert(); B.grp.matrixWorldNeedsUpdate = true;
+      const t0 = performance.now(), f = ++B.frame, seen = new Set(), want = new Map();
+      const rl = root.layers.mask;
+      // (gOrd: a group above with a renderOrder of its own sorts its meshes as a block - those are left as they are)
+      const walk = (o, gOrd) => {
+        if (!o.visible) return;
+        if (o.isGroup && o.renderOrder) gOrd = true;
+        if (o.isMesh) {
+          let e = B.per.get(o);
+          if (!e) { e = { s: 0, still: f, ok: false, batched: false, key: '' }; B.per.set(o, e); }
+          seen.add(o);
+          e.ok = !gOrd && eligible(o, rl);
+          if (e.ok) { const s = sig(o); if (s !== e.s) { e.s = s; e.still = f; e.key = keyOf(o); } }
+          if (e.ok && f - e.still >= B.STILL) { let w = want.get(e.key); if (!w) want.set(e.key, w = []); w.push(o); }
+        }
+        const ch = o.children; for (let i = 0; i < ch.length; i++) if (ch[i] !== B.grp) walk(ch[i], gOrd);
+      };
+      walk(root, false);
+      for (const o of B.per.keys()) if (!seen.has(o)) B.per.delete(o);
+      // a group is rebuilt when its members changed (one moved, came, went or was swapped); a group of one is drawn as it is
+      for (const [k, g] of B.groups) if (!want.has(k) || want.get(k).length < B.MIN) { drop(g); B.groups.delete(k); }
+      let built = false;
+      for (const [k, list] of want) {
+        if (list.length < B.MIN) continue;
+        let g = B.groups.get(k);
+        const same = g && g.members.length === list.length && g.members.every((o, i) => o === list[i] && B.per.get(o).s === g.sigs[i]);
+        if (same) continue;
+        if (g) drop(g); else B.groups.set(k, g = { members: [], sigs: [], mesh: null });
+        const mesh = new THREE.Mesh(merge(list), list[0].material);
+        mesh.matrixAutoUpdate = false; mesh.renderOrder = list[0].renderOrder; mesh.castShadow = list[0].castShadow; mesh.receiveShadow = list[0].receiveShadow;
+        mesh.frustumCulled = list[0].frustumCulled; mesh.name = 'garageBatch:' + (list[0].material.name || list[0].material.type);
+        B.grp.add(mesh); g.mesh = mesh; g.members = list.slice(); g.sigs = list.map(o => B.per.get(o).s);
+        for (const o of list) B.per.get(o).batched = true;
+        built = true;
+      }
+      if (built) { B.built++; B.lastMs = +(performance.now() - t0).toFixed(1); }
+      // the swap: the merged copies drawn, their members not (put back in end())
+      const H = B.hidden; H.length = 0;
+      for (const g of B.groups.values()) if (g.mesh) for (const o of g.members) { o.visible = false; H.push(o); }
+      B.grp.visible = H.length > 0; B.active = H.length > 0;
+    };
+    B.end = function () {
+      const H = B.hidden; for (let i = 0; i < H.length; i++) H[i].visible = true; H.length = 0;
+      if (B.grp) B.grp.visible = false; B.active = false;
+    };
+    B.reset = reset;
+    return B;
+  })();
+  if (typeof window !== 'undefined') window.GARAGE_BATCH = GARAGE_BATCH;
   function flCamera() {
     if (!FL.ready) return;
     if (inGarage) {                       // the shed has the editor's camera
@@ -24555,8 +24694,12 @@
     // built behind it, a row changed in it.) The target is rebuilt only at a garage <-> flight crossing on a scale under 1, and the
     // auto scale sits out the garage (aa_resolve.js setFloor). GATE PHONETRIP's and GATE GARAGERES's resolution rows
     if (aa && aa.setFloor && GARAGE_FULL) aa.setFloor(inGarage && !introAt ? 1 : 0);
-    if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
-    else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
+    const gbOn = inGarage && !introAt;   // GARAGE-BATCH: the still meshes drawn merged, for this render only
+    if (gbOn) GARAGE_BATCH.begin(window.CAGE_UI_SCENE || null); else if (GARAGE_BATCH.groups.size) GARAGE_BATCH.reset();
+    try {
+      if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
+      else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
+    } finally { if (GARAGE_BATCH.active) GARAGE_BATCH.end(); }
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the
     // recorder's frame times - and puts nothing on the screen: the Cub's crash read "worst frame 233 ms" while the screen
     // stood still (or showed the page) for 4-9 s (the user, 23 Nov: "the 200 ms quoted before are rubbish, it freezes for
