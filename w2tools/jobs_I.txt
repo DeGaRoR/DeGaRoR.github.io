@@ -1,0 +1,3 @@
+# jobs_I.txt: red-route-b then red-route-m (* Pilot, on A0's order: one red per job, B built here, A master no build)
+bash $W2S/r1.sh red-route-b 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 1 "the reds helper's tip 4f2e7a268, built here" "* Pilot, the B side of the ROUTE red" ROUTE >> $W2S/driver.out 2>&1
+bash $W2S/r1.sh red-route-m 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 0 "origin/master 8dec759d6, no build" "* Pilot, the A side (master) of the ROUTE red" ROUTE >> $W2S/driver.out 2>&1

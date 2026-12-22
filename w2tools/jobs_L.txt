@@ -1,0 +1,4 @@
+# jobs_L.txt: red-missionfeas-b then red-missionfeas-m (* Pilot, on A0's order: one red per job, B built here, A master no build)
+bash $W2S/r1.sh red-missionfeas-b 086f9be7ee7429315b6701fa5d1323e08193793d 1 "claude/nine-strips-flare 086f9be7e, built here" "* Pilot, the B side of the MISSIONFEAS red" MISSIONFEAS >> $W2S/driver.out 2>&1
+bash $W2S/r1.sh red-missionfeas-m 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 0 "origin/master 8dec759d6, no build" "* Pilot, the A side (master) of the MISSIONFEAS red" MISSIONFEAS >> $W2S/driver.out 2>&1
+bash $W2S/ws519s.sh >> $W2S/driver.out 2>&1
