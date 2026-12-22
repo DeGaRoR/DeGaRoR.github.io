@@ -1,0 +1,51 @@
+===== ALONE AGAIN 2026-12-22T12:13:33Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=FLOATS
+=== FLOATS ===
+BUILD
+   123 nodes, 500 beams, gross 474.6 kg; floats: L 4.60 m, beam 0.64 m, scale 1.000, 27.2 kg each, the pair displaces 1448 kg to the deck (3.05 x gross); step at x 1.22, keel y -0.46, track 1.60 m; substeps 103
+PASS two floats, two rigid clusters of 15 nodes (five stations, G451)
+PASS the step keels are the mains' refs, no third wheel
+PASS the pair displaces 3.05 x the gross (bound 1.5; the rule is 1.8)
+PASS the sea at (0, 1600): level 0, bed -44.5 m
+
+SETTLE (dropped from 0.3 m, throttle 0)
+   at rest: L/W 1.000, draft at the step 0.264 m, trim 2.39 deg, roll 0.14 deg (max 0.16 through the drop), max beam strain 0.0038
+PASS the settle stays finite
+PASS the water carries the weight: L/W 1.000 (bound +-3 %)
+PASS draft at the step 0.264 m (bound 0.15-0.40)
+PASS trim 2.39 deg nose-up at rest (bound 0.5-10)
+PASS level in roll: 0.14 deg at rest, 0.16 max
+PASS the frame's max strain 0.0038 (bound 0.06)
+
+TAKEOFF (full throttle from rest, stick back, the planing attitude held from 9 m/s)
+   hump R/W 0.154 at 6.9 m/s; steps ventilated to 1.00 before lift-off; airborne at 7.9 s, 25.6 m/s; max roll 2.32 deg
+PASS the take-off stays finite
+PASS a hump of R/W 0.154 at 6.9 m/s (bound 0.10-0.45, under 14 m/s)
+PASS on the step: R/W 0.145 at most (at 14.5 m/s; bound 0.35), the trim between 3.1 and 4.3 deg (bound -1..12)
+PASS the steps ventilate before lift-off (1.00)
+PASS airborne inside 30 s (7.9 s)
+PASS roll under 5 deg through the run (2.32)
+
+LANDING (trimmed approach at 1.3 Vs, quarter throttle, 1 m/s down; throttle to idle at the touch)
+   Vs 16.4 -> approach 21.3 m/s; elevator 0.182 trims -0.93 m/s down
+   touch at 13.55 s, sinking 1.08 m/s; the water's lift frame by frame: 0.03 0.16 0.36 0.56 0.76 0.88 0.97 1.01 1.02 1.00 ... first peak 1.023 W after 9 frames; largest one-frame change 0.203 W; peak 1.023 W (the first contact); 20 s on: V 2.9 m/s; the aileron held wings level (|da| <= 0.110)
+   skips after the touch (the stick held at the approach's, throttle 0.1): 3
+     re-touch 1 at 17.75 s: 18.7 m/s, sinking 2.14 m/s, trim 2.1 deg; one-frame 1.046 W, peak 2.221 W
+     re-touch 2 at 20.30 s: 16.1 m/s, sinking 2.80 m/s, trim -0.6 deg; one-frame 1.925 W, peak 3.264 W
+     re-touch 3 at 21.45 s: 13.3 m/s, sinking 1.48 m/s, trim 23.7 deg; one-frame 0.494 W, peak 1.991 W
+OWED the hands-off arrival skips 3 time(s) and 3 re-touch(es) pass the touchdown's bounds (worst: 1.925 W in a frame, 3.264 W) - a fast (1.3 Vs) touch with no pilot: the landing is not flown after the touch (HANDOVER G2030-G2034, FLOATS)
+PASS the landing stays finite
+PASS the touch at 1.08 m/s down (bound 0.35-1.6)
+PASS the water's lift climbs over 9 frames to its first peak (bound 3)
+PASS no frame adds more than 0.203 W (bound 0.35)
+PASS the touchdown peaks at 1.023 W (bound 2)
+PASS an idle taxi 20 s after the touch: 2.9 m/s (bound 5)
+
+GATE FLOATS: PASS
+
+──────── summary ────────
+FLOATS    PASS    41.3 s
+total             41.3 s
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-22T12:14:14Z

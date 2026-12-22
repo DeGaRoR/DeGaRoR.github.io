@@ -1,0 +1,15 @@
+===== ALONE AGAIN 2026-12-22T12:31:15Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=HYDRO
+=== HYDRO ===
+bank slope max 1.371 (bound 2.0)
+wet fraction 53.8%
+A0 sweep riverCells: 4824 >= 2924 >= 1953
+hydro: 528 reaches | 175.8 km | 365 lakes (28168 cells) | bake 527 ms | 14 checks, 0 failed
+GATE HYDRO: PASS
+
+──────── summary ────────
+HYDRO     PASS     5.3 s
+total              5.3 s
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-22T12:31:20Z

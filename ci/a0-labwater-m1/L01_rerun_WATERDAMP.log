@@ -1,0 +1,57 @@
+===== ALONE AGAIN 2026-12-22T12:17:41Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=WATERDAMP
+=== WATERDAMP ===
+1 THE DECAY (ditched at 22 m/s, sinking 1 m/s, throttle closed; 1 s windows, the line out)
+PASS the worker steps 1/60 (SIM_HOST_DT) - the page's step; the runs below are both paths'
+   the user's Cub, the floating ditch (damage off): per second 140 311 92 150 121 50 94 31 14 9 12 9 ... mm; under 1 cm p-p from 11 s; 10-30 s at most 12.0 mm (information, WS-174)
+PASS the user's Cub's floating ditch stays finite over 30 s
+   the metal Cessna, the floating ditch (damage off): per second 149 751 334 51 7 4 11 7 7 3 1 2 ... mm; under 1 cm p-p from 18 s; 10-30 s at most 18.5 mm (information, WS-174)
+PASS the metal Cessna's floating ditch stays finite over 30 s
+   the user's Cub: crashed true (an impact of 9 g), over at 1.30 s, sinking from 1.30 s, out of sight at 30.77 s; the solver's median frame 4.82 ms sinking against 2.17 ms floating; the ditch that is no crash: crashed false, its CG -0.68 m over the water at 90 s
+PASS the user's Cub crashed into the sea: the crash over, the wreck SINKING from the over to out of sight, no NaN
+PASS the user's Cub's wreck goes below the surface and out of view 29.5 s after the over (bound 45 s; the user 6 Dec, WS-174)
+FAIL the user's Cub: no runaway cost - the median frame sinking 4.82 ms within 2 x the floating ditch's 2.17 ms
+PASS the user's Cub's ditching that is no crash (damage on, 22 m/s, 1 m/s) still floats: no crash, never sinking, afloat at 90 s (CG -0.68 m)
+   the metal Cessna: crashed true (an impact of 9 g), over at 1.42 s, sinking from 1.42 s, out of sight at 21.20 s; the solver's median frame 7.20 ms sinking against 6.03 ms floating; the ditch that is no crash: crashed false, its CG -0.49 m over the water at 90 s
+PASS the metal Cessna crashed into the sea: the crash over, the wreck SINKING from the over to out of sight, no NaN
+PASS the metal Cessna's wreck goes below the surface and out of view 19.8 s after the over (bound 45 s; the user 6 Dec, WS-174)
+PASS the metal Cessna: no runaway cost - the median frame sinking 7.20 ms within 2 x the floating ditch's 6.03 ms
+PASS the metal Cessna's ditching that is no crash (damage on, 22 m/s, 1 m/s) still floats: no crash, never sinking, afloat at 90 s (CG -0.49 m)
+
+2 THE CONTROL (the old law: 32_hydro.js WB_OPT all 0)
+PASS the old law's Cub never settles under 1 cm by 30 s (never; 20-30 s at least 21.5 mm every second - the limit cycle)
+
+3 THE HELD RATE (radiation off: the held compute against the force computed every substep)
+   held, the fixes            10 s windows: 1925.2 / 106.3 / 27.6 mm
+   every substep (old law)    10 s windows: 1928.6 / 95.8 / 28.1 mm
+   held, the old law          10 s windows: 1929.8 / 105.4 / 37.8 mm
+OPEN the held force is the force: the 10-20 / 20-30 s oscillation 106.3 mm / 27.6 mm held against 95.8 mm / 28.1 mm every substep (bound 2 mm) [owner WATER-LOOK: the held rate against the substep once the rocking is not damped by the old rigid damper (DMG-DAMP G1885), opened 2026-10-09]
+OPEN ...and the old law held is not (37.8 mm at 20-30 s: the cap on the buoyancy, the last compute's air share, the held pose) [owner WATER-LOOK: the held rate against the substep once the rocking is not damped by the old rigid damper (DMG-DAMP G1885), opened 2026-10-09]
+
+4 THE PROP (the Cub ditched, the throttle left at 0.6)
+   damage off: the disc wet at 0.40 s, thrust after 0 N, seized false, drowned true; damage on: wet at 0.40 s, {"eng":0,"what":"water","t":0.38333333333334724}
+PASS damage OFF: the disc meets the water at 0.40 s (bound 1 s), the engine stalls - no thrust after it, the starter cannot catch with the disc under, nothing seized, no strike
+PASS damage ON: a prop strike (water at 0.38 s), the engine seized, no thrust after it
+PASS dry on its strip the engine runs (729 N) and `out` never carries propWet
+
+5 THE FLOATS
+PASS the Cessna on floats: no wet body, 8 s on the water at a quarter throttle with the disc never wet and every engine running (749 N)
+PASS the twin on floats: no wet body, 8 s on the water at a quarter throttle with the disc never wet and every engine running (599 N)
+
+6 THE CRASH ENDING CLOSES THE THROTTLE
+PASS the worker's step: the lever at 0.6 stays 0.6 in flight, and is 0 once the crash is over (0.6 -> 0)
+PASS app.js script() (the inline path) closes the throttle on the same condition
+PASS sim_host.js's crash verdict carries the wreck's sinking and sunk (the worker's page sees them)
+PASS app.js's crash watch holds a sinking wreck until it is out of sight (WATCH_SINK at most), hides it sunk and ends the flight
+
+(wall 171 s)
+
+GATE WATERDAMP: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+WATERDAMP FAIL   171.9 s
+total            171.9 s
+
+BATTERY: FAIL — never deliver red.
+Terminated
+===== EXIT 1 2026-12-22T12:20:33Z

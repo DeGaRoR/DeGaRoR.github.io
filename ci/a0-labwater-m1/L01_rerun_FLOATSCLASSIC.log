@@ -1,0 +1,41 @@
+===== ALONE AGAIN 2026-12-22T12:14:14Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=FLOATSCLASSIC
+=== FLOATSCLASSIC ===
+ABSENT - the Wipline line is what it was
+  ok    every Wipline hull (15 rows + DEF) hashes to the pin taken off master
+  ok    a Wipline preset carries no EDO key (the join writes none)
+  ok    a Wipline section has no dome (yt === yd everywhere)
+CATALOG - the EDO rows
+  ok    EDO 1320: the measured hull, its height solved for 599 kg: H 0.495 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 1650: the measured hull, its height solved for 748 kg: H 0.533 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 2000: the measured hull, its height solved for 907 kg: H 0.568 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 2440: the measured hull, its height solved for 1107 kg: H 0.607 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 2870: the measured hull, its height solved for 1302 kg: H 0.641 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 4580: the measured hull, its height solved for 2077 kg: H 0.749 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 7170: the measured hull, its height solved for 3252 kg: H 0.869 m = 0.80 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.09 %, bare deck
+  ok    EDO 78-28000: the measured hull, its height solved for 13154 kg: H 1.259 m = 0.73 of the beam (the plan's formers 0.67-0.83); drawn closed and outward, drawn/physics 0.08 %, bare deck
+DOME - the section and the reserve
+  ok    the measured section a third up the forebody: the side leans in 20.4 deg (formers 19-30) to a shoulder 0.69 of the half-beam out (0.63-0.74), 0.71 up the topside (0.53-0.77), the arc leaving it at 36.3 deg (tangent-ish: no knuckle)
+  ok    the measured profile: the keel within 0.011 of the depth of the plan's eight points, the step 0.12 of the depth deep at 0.573 L, the stern 0.39 of the depth deep (plan 0.39), a level deck
+  ok    the fluted bottom: the ridge 8.0 % of the half-beam under the V ahead of the step (formers A, B, D: 7.4-9), the flutes concave, a straight V at the bow (0.0 %) and aft of the step (0.0 %); the physics' ridge holds the flutes' area
+  ok    the EDO 2000 at the plan's proportions holds 907 kg at 4.72 m (15.5 ft hull; the owners' 16 ft is bumper to transom)
+  ok    levelVolume to the deck = volDeck (the section family and the panels agree)
+  ok    the dome is honest: the same rows flat-decked hold 1140 kg, domed 907 kg, and the advisor's reserve reads the dome
+WEIGHT AND PRICE - every model carries both, the ledger bills the pair in place of the wheels
+  ok    every catalogue row has a price and a hull mass (23 rows)
+  ok    the sourced figures: an EDO 2000 pair 263 lb installed (119 kg), a Model 78 float 2,284 lb (1036 kg), an EDO 2000 pair 15,000 credits rigged
+  ok    a catalogue price is its own family's: a Wipline row's name kept on a hull turned EDO is priced as an EDO
+JOIN - the style rides the game's own load path
+  ok    as saved: the PA-18's float record names no style
+  ok    style row 1: the record carries the EDO deck over the same rows (same length and beam)
+  ok    the vintage ventral flies its own area: the tail's Sv 1.058 -> 1.076 m2 (+0.0184, the lobe's 0.841 c h against the plate's)
+  ok    the frame flies the dome (911 kg to the deck against the flat deck's 1171)
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,993 cr), the same rows as an EDO 15,600 (17,674 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+
+──────── summary ────────
+FLOATSCLASSIC PASS    39.0 s
+total             39.0 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-22T12:14:53Z

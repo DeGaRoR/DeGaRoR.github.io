@@ -1,0 +1,9 @@
+job: a0-labwater-m1 (A0 Integration, from A0's fork: the Lab water lane, WS-476; the master side for a by-name compare)
+ref: 28eb53644d1633992c9a4fd50a2f758dd4221a6e (origin/master, cand7; built here as asked: node flyDiy/tools/build.js, never committed) in /workspace/wt
+cmd from the repo root, in 2 batches, --jobs=3 (nproc 4 - 1), each capped at 4 h outside: lines.txt
+a gate whose section shows a killed child or has no GATE line runs once more alone (--jobs=1): L<NN>_rerun_<GATE>.log
+start: 2026-12-22T12:10:04Z
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD 28eb53644d1633992c9a4fd50a2f758dd4221a6e, checked (/workspace/wt)
+build: ===== EXIT 0 2026-12-22T12:10:07Z
+line 1: memory kills 0

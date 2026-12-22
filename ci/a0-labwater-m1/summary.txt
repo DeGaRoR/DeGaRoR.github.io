@@ -1,0 +1,28 @@
+a0-labwater-m1: batch 1/2 in 12:35:25
+a0-labwater-m1 (A0 Integration): ref 28eb53644d1633992c9a4fd50a2f758dd4221a6e (origin/master, cand7), built here first (not committed); 2 batches from the repo root (lines.txt)
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
+
+L01 TESTFIELD      NO VERDICT (ENV (no such gate on this ref))  | alone again --jobs=1: PASS
+L01 WORKSHOP       NO VERDICT (ENV (no such gate on this ref))  | alone again --jobs=1: NO VERDICT (ENV (no such gate on this ref))
+L01 PHONETRIP      NO VERDICT (ENV (no such gate on this ref))  | alone again --jobs=1: PASS
+L01 FLOATS         NO VERDICT (ENV (no such gate on this ref))  | alone again --jobs=1: PASS
+L01 FLOATSCLASSIC  NO VERDICT (ENV (no such gate on this ref))  | alone again --jobs=1: PASS
+L01 FLOATLETTERS   NO VERDICT (ENV (no such gate on this ref))  | alone again --jobs=1: PASS
+L01 FLOATKIT       NO VERDICT (ENV (no such gate on this ref))  | alone again --jobs=1: PASS
+L01 HYDRODYN       NO VERDICT (ENV (no such gate on this ref))  | alone again --jobs=1: PASS
+L01 WATER          NO VERDICT (ENV (no such gate on this ref))  | alone again --jobs=1: PASS
+L01 WATERDAMP      NO VERDICT (ENV (no such gate on this ref))  | alone again --jobs=1: FAIL (1)
+L01 WATERRAMP      NO VERDICT (ENV (no such gate on this ref))  | alone again --jobs=1: PASS
+L01 STRIPSURF      NO VERDICT (ENV (no such gate on this ref))  | alone again --jobs=1: PASS
+L01 SKIS           NO VERDICT (ENV (no such gate on this ref))  | alone again --jobs=1: PASS
+L01 STOL           NO VERDICT (ENV (no such gate on this ref))  | alone again --jobs=1: PASS
+L01 WORLD          NO VERDICT (ENV (no such gate on this ref))  | alone again --jobs=1: PASS
+L01 HYDRO          NO VERDICT (ENV (no such gate on this ref))  | alone again --jobs=1: PASS
+L01 BEAMSIMD       NO VERDICT (ENV (no such gate on this ref))  | alone again --jobs=1: PASS
+L01 COMMITHYGIENE  NO VERDICT (ENV (no such gate on this ref))  | alone again --jobs=1: PASS
+L02 SEAPLANE       not run yet
+L02 FLOATSCLASSIC-WATER not run yet
+
+== L01.log: ===== LINE 1/2 2026-12-22T12:10:07Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=TESTFIELD,WORKSHOP,PHONETRIP,FLOATS,FLOATSCLASSIC,FLOATLETTERS,FLOATKIT,HYDRODY -> ===== EXIT 2 2026-12-22T12:10:07Z
+  WATERDAMP (alone again) FAIL rows, word for word:
+      FAIL the user's Cub: no runaway cost - the median frame sinking 4.82 ms within 2 x the floating ditch's 2.17 ms

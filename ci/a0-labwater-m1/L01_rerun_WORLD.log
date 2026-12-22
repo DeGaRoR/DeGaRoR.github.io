@@ -1,0 +1,12 @@
+===== ALONE AGAIN 2026-12-22T12:30:57Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=WORLD
+=== WORLD ===
+perf: 1e6 terrainH calls in 1050 ms (1.05 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 0 failed
+GATE WORLD: PASS
+
+──────── summary ────────
+WORLD     PASS    18.0 s
+total             18.0 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-22T12:31:15Z

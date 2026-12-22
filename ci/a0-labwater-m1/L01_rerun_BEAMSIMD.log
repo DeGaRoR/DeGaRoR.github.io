@@ -1,0 +1,18 @@
+===== ALONE AGAIN 2026-12-22T12:31:20Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=BEAMSIMD
+=== BEAMSIMD ===
+ok   the WebAssembly module builds here (a null would compare the flat loop with itself)
+  ok   Cub, take-off (404 members): two at a time 450adae9b080e1af, flat 450adae9b080e1af, plain 450adae9b080e1af
+  ok   Cub, crash (404 members): two at a time 2fa3a97062f7970d, flat 2fa3a97062f7970d, plain 2fa3a97062f7970d
+  ok   Cub: the crash broke parts (30)
+  ok   Cessna 172, take-off (495 members): two at a time 2154a147a3d77cd7, flat 2154a147a3d77cd7, plain 2154a147a3d77cd7
+  ok   Cessna 172, crash (495 members): two at a time 50e80fe32d38b9b0, flat 50e80fe32d38b9b0, plain 50e80fe32d38b9b0
+  ok   Cessna 172: the crash broke parts (53)
+GATE BEAMSIMD: PASS
+
+──────── summary ────────
+BEAMSIMD  PASS   243.8 s
+total            243.8 s
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-22T12:35:24Z

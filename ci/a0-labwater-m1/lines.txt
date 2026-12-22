@@ -1,0 +1,2 @@
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=TESTFIELD,WORKSHOP,PHONETRIP,FLOATS,FLOATSCLASSIC,FLOATLETTERS,FLOATKIT,HYDRODYN,WATER,WATERDAMP,WATERRAMP,STRIPSURF,SKIS,STOL,WORLD,HYDRO,BEAMSIMD,COMMITHYGIENE
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=SEAPLANE,FLOATSCLASSIC-WATER
