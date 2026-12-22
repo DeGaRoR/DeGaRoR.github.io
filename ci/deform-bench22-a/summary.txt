@@ -1,1 +1,38 @@
-DONE 2026-12-22T09:03:45Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+DONE 2026-12-22T09:03:45Z: ### command exit 0.
+deform-bench22-a origin/master 8dec759d6 [build, uncommitted] (the 'before' table), the probe bench22.js from claude/deform-probes-2212 (sed'ed to resolve flyDiy/tools). A probe: no GATE line, no verdict. Its whole output, word for word:
+
+bugReports/cessnaFloatsWOrks.json                              | HELD | ult 79 % | 154 ms
+builds/archaeopteryx_2026-11-10.json                           | HELD | ult 18 % | 105 ms
+builds/candidates/build_v7_ultralight_2026-09-05_floats.json   | HELD | ult 26 % | 104 ms
+builds/candidates/camel_2026-10.json                           | HELD | ult 17 % | 223 ms
+builds/candidates/carbon_cub_ss.json                           | HELD | ult 20 % | 84 ms
+builds/candidates/cub_chord160.json                            | HELD | ult 24 % | 60 ms
+builds/candidates/dc3_2026-10.json                             | HELD — over yield | ult 1644 % | 633 ms
+builds/candidates/electric_trainer.json                        | BROKE UP at 3.8 g | ult 124 % | 184 ms | #158 wing  tension Lb 1.62e+0 plain 2.8 kN vs limit 66.6 kN FALSE BREAK?
+builds/candidates/jodel_geo.json                               | HELD | ult 57 % | 107 ms
+builds/candidates/ls4_2026-11.json                             | NOT SOLVED | ult - | 298 ms
+builds/candidates/pa18_floats_chord160.json                    | HELD | ult 38 % | 168 ms
+builds/candidates/pc6_drafting_2026-11-11.json                 | HELD — over yield | ult 206 % | 70 ms
+builds/candidates/pc6_floats_2026-11-13.json                   | HELD — over yield | ult 255 % | 153 ms
+builds/candidates/ruckus_2026-11-09.json                       | HELD | ult 29 % | 39 ms
+builds/candidates/ruckus_std_2026-11-09.json                   | HELD | ult 24 % | 30 ms
+builds/candidates/stearman_2026-10.json                        | BROKE UP at 4.75 g | ult 325 % | 304 ms | #477 wire fitting tension Lb 3.19e+0 plain 25.6 kN vs limit 22.0 kN
+builds/candidates/stol_cub_showcase.json                       | HELD | ult 27 % | 56 ms
+builds/candidates/superpetrel_V4_2.json                        | BROKE UP at 5.7 g | ult 115 % | 1332 ms
+builds/candidates/tigermoth_2026-10.json                       | BROKE UP at 5.7 g | ult 22 % | 429 ms | #475 wire fitting tension Lb 3.11e+0 plain 16.8 kN vs limit 16.1 kN
+builds/cessna172_floats_2026-11.json                           | not in this tree
+builds/cessna172r_2026-11-08.json                              | HELD — over yield | ult 104 % | 40 ms
+builds/cessna172r_floats_2026-11-08.json                       | not in this tree
+builds/chinook_2026-09-21_corrected.json                       | HELD | ult 34 % | 27 ms
+builds/cub_2026-09-20.json                                     | HELD | ult 25 % | 49 ms
+builds/cub_2026-09-20_corrected.json                           | HELD | ult 25 % | 38 ms
+builds/jodel_2026-09-20_corrected.json                         | HELD | ult 58 % | 102 ms
+builds/pa18_floats_2026-10-23.json                             | HELD | ult 40 % | 101 ms
+tools/fixtures/build_v7_ultralight_2026-09-05.json             | HELD | ult 23 % | 54 ms
+tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json   | HELD | ult 28 % | 7 ms
+tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json | HELD | ult 97 % | 78 ms
+tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json | HELD | ult 84 % | 39 ms
+tools/fixtures/test_copies/superpetrel_V4_1.json               | BROKE UP at 5.7 g | ult 29 % | 643 ms | #280 wing  compression Lb 2.40e-1 plain 45.4 kN vs limit 42.8 kN
+### 32 files, 1 suspected false breaks
+### probe exit 0
+### command exit 0
