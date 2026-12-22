@@ -3,7 +3,7 @@ ref ac6a6b6e29b25226cb7bd817db208c48b60e04b0 (master 8dec759d6 + ci/reds-bis); w
 origin/master: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 clone shallow: false
 start (UTC): 2026-12-22T16:57:38Z
-end (UTC):  
+end (UTC): 2026-12-22T17:04:25Z (mtime of run.log at END 2; bis.sh logs no 'done' line on an early stop). Stage 1/2 never ran, so no bisect1/2 files exist; worktree HEAD back at ac6a6b6e29b25226cb7bd817db208c48b60e04b0
 nproc: 4
 node: v22.24.0
 git version 2.43.0
