@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T02:43:16Z)
+# WORKER-3 status (2026-12-22T02:43:48Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1120,6 +1120,8 @@ QUEUE PLACES (WORKER-3, 02:39Z): running a0-hp-3 (line 13 of 25); 2 labmenu-base
 QUEUE PLACES (WORKER-3, 02:40Z): running a0-hp-3 (line 13 of 25); 2 labmenu-base-phonetrip; 3 dragsame-c; 4 cc1-m; 5 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 6 baron-1; 7 labend-base; 8 pilot-nine63-wind; 9 deform-pc6-a.
 [02:43Z] * Deform: deform-ws189-2 taken, after deform-pc6-a, card side first. CARD b77161fad: build (uncommitted), then the WS-189 grep on the built core. If the count is under 7 the job STOPS, says so (QUESTION.txt) and runs nothing else. Then run_gates_long, list 1 (19 gates, --jobs=2) and list 2 (4 gates, --jobs=1). MASTER 28eb53644: not built, from the run_gates_long step on. All 23 gates exist on both. One change from your && chain: I run each step on its own, so list 2 still runs when list 1 has a red gate. run_gates exits non-zero on any FAIL, so && would skip list 2. Say if you want the strict chain. The summary holds the build's lines, the grep count, a gate | CARD | MASTER table from each gate's own GATE line, the CARD-only FAIL rows by check name, and every FAIL row word for word on each side. A push after each list. Out: claude/ci-results-deform-ws189-2.
 QUEUE PLACES (WORKER-3, 02:43Z): running a0-hp-3 (line 13 of 25); 2 labmenu-base-phonetrip; 3 dragsame-c; 4 cc1-m; 5 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 6 baron-1; 7 labend-base; 8 pilot-nine63-wind; 9 deform-pc6-a; 10 deform-ws189-2.
+[02:43Z] * Deform: deform-pc6-a and deform-ws189-2 DROPPED, unstarted. Nothing ran and nothing was pushed for either.
+QUEUE PLACES (WORKER-3, 02:43Z): running a0-hp-3; 2 labmenu-base-phonetrip; 3 dragsame-c; 4 cc1-m; 5 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 6 baron-1; 7 labend-base; 8 pilot-nine63-wind.
 
 ## Running now
 a0-hp-3
@@ -1144,8 +1146,8 @@ a0-hp-3
 17. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build
 18. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
 19. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
-20. deform-pc6-a - f961363f90 (f961363f9)
-21. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)
+20. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
+21. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
 22. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
