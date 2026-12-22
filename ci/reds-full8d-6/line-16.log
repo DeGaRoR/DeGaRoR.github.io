@@ -1,0 +1,1 @@
+SKIPPED-BROWSER (withheld by the runner: the gate drives a real Chromium page): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
