@@ -1,4 +1,4 @@
-RUNNING pilot-turnaround-1: batch 1 of 3 since 2026-12-22T06:01:59Z
+RUNNING pilot-turnaround-1: batch 2 of 3 since 2026-12-22T06:03:53Z
 G1 exit 0: cd flyDiy && DBG=1 node tools/pilot_one_turnaround.js cub nv_strip
 G2 (not run yet)
 G3 (not run yet)
