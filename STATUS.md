@@ -1,14 +1,13 @@
-2026-12-22T17:54:19Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 154/507 at 17:54Z) | reds-jp5-2 since 17:54Z HERE (browser page, ~6 min, nice 10) | ON HELPERS: derived106-1 ; pilotreds-7-b since 16:12Z ; cards-a4 since 17:40Z | WAITING FOR A HELPER SLOT (start refused: session limit): cards-b4, cards-ma4, cards-mb4
-QUEUE PLACES: 1 reds-jp5-2 (here) / 2 derived106-1 / 3 pilotreds-7-b / 4 cards-a4 (helpers) / 5 cards-b4 / 6 cards-ma4 / 7 cards-mb4 (waiting for a slot)
+2026-12-22T18:10:38Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 156/507 at 18:10Z) | heat-impact-1 since 18:10Z HERE (HEATNET + impact table, nice 10) | ON HELPERS: derived106-1 ; pilotreds-7-b since 16:12Z ; cards-a4 since 17:40Z | WAITING FOR A HELPER SLOT (start refused: session limit): cards-b4, cards-ma4, cards-mb4
+QUEUE PLACES: 1 heat-impact-1 (here) / 2 derived106-1 / 3 pilotreds-7-b / 4 cards-a4 (helpers) / 5 cards-b4 / 6 cards-ma4 / 7 cards-mb4 (waiting for a slot)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 114; every result is on its claude/ci-results-<id> branch)
-ws405-3 DONE 2026-12-21T14:18Z (93f6b3262: 4 PASS; CLOUDSOFT page ran)
+(last 36 of 115; every result is on its claude/ci-results-<id> branch)
 a0-rollanim-1 DONE 2026-12-21T14:43Z bc76b27a6 (ROLLANIM x6: ours P/F/P, base F/P/P; each FAIL 64.1 vs 64)
 a0-cand7-2 DONE 2026-12-21T15:50Z (28eb53644 CLOUDSOFT PASS 1348 s, pages ran)
 rg-treerows-2 DROPPED by owner before start, 18:42Z (nothing ran)
@@ -44,3 +43,4 @@ cockpitfix-c2 DONE 11:03Z (helper session_01RorUqEA13mJcChuNQU9mQ1) push 1d71516
 - wingflex-bisect-1 DONE (helper; push 502d8de95): culprit bb769870b 'ARCHETYPES: the stock Chinook re-imported verbatim from its corrected file' (tools/_cage_page5.js + _arch_check.js; no src/core): arch chinook 0.62 -> 1.12 % in one step (parent bab27dd1d 0.62), twice each; lead 00251b5d2 does not cross (0.62 both sides); gate's row bakes the ARCHETYPE - verified from steps/probes
 - dc3v3-rb4 DONE (here; push 59f07f06e; 123b8cd79 built fe1d18ca0c0d): PLANELISTS/MEDIA/PLANEFICHE PASS, REALBAND FAIL (pa18f, petrel42 moved, core 3fce4451 -> 0db1318a: the rows realband-dry-1 re-took on 3b); dc3r not red
 - wingflex-ck-1: CANCELLED by * Planes before start (A0: WINGFLEX stays red); nothing run
+- reds-jp5-2 DONE (here; push 40b2a8152; 8dec759d6): page twinFloats exit 0 (fixture rewritten, 21+/17-), then GATE JOINPARITY: 3 FAIL (metal Cessna node=page; twin floatplane float station x 1.21968/page 1.29226; metal Cessna engine nodes)
