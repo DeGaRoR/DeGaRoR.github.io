@@ -8,3 +8,27 @@
 HEAD dccb99fc21c17e9b6da140645f7bc99801dc254a, checked
 
 ##### S2-head exit 0 (2026-12-22T17:11:35Z)
+
+##### G1 (2026-12-22T17:11:58Z): cd /workspace/wt-pl-edit-pb && cd flyDiy && node tools/build.js && node --max-old-space-size=8192 tools/_instant_pick_check.js --builds cub --only lightSw,crewOn
+tools/flight_core.js (5226.1 KB), index.html (21228.8 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 680cd7a52861 (496 named inputs), 2585 ms
+  == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  pick rows: crewOn(check) lightSw(check)
+  crewOn         check  now: release plan [panel(always) cowlAft(always) ext(always); floor put back; sliced light energy]   objects 700/203  DIFFER 698 + spec 9203ed10a089cf58 vs b58baa03799f2308  (115 s)
+     @1 now:    Mesh #  # true # 0 # 0,0,0.68,0,0.13218,0.66703,0, ..@1769: 0,0,0],[0,0,0,0]]},uDecN:{value:1},uFootA:{value:[0.427,-2.157,-0.127,-0.541]},uFootB:{value:[0,0.05,0.15,0.9]},uGain:{value:[3,1.15,8.5]},uGainW:{value:[4.3,2.2,15]},uGdBox:{value
+     before: Mesh #  # true # 0 # 0,0,0.68,0,0.13218,0.66703,0, ..@1769: 0,0,0],[0,0,0,0]]},uDecN:{value:1},uFootA:{value:[0.427,-2.161,0.002,-0.412]},uFootB:{value:[0,0.05,0.15,0.9]},uGain:{value:[3,1.15,8.5]},uGainW:{value:[4.3,2.2,15]},uGdBox:{value:
+     @3 now:    Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@19: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     before: Group # cageLayer:cowl # true # 0 # 0,0,1,0,0.1943 ..@19: Group # cageLayer:cowl # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     @4 now:    Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@8: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     before: Group # cageLayer:cowl # true # 0 # 0,0,1,0,0.1943 ..@8: Group # cageLayer:cowl # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.60701,1.30996,0,1 #  # 
+  lightSw        check  now: release plan [panel(always) cowlAft(always) ext(always); floor put back; sliced light energy]   objects 700/632  DIFFER 449  (104 s)
+     @251 now:    Group # edSwitch_key # true # 0 # 0.00518,-0.00103 ..@35: Group # edSwitch_key # true # 0 # 0.00518,-0.00103,0.99999,0,0.19438,0.98093,0,0,-0.98091,0.19438,0.00528,0,-2.15673,1.26924,0.22,1 #  # 
+     before: Group # edSwitch_key # true # 0 # 0,0,1,0,0.19438, ..@35: Group # edSwitch_key # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.15704,1.2693,0.06,1 #  # 
+     @252 now:    Mesh # edGauge_ao # true # 2 # 0.00518,-0.00103,0. ..@32: Mesh # edGauge_ao # true # 2 # 0.00518,-0.00103,0.99999,0,0.19438,0.98093,0,0,-0.98091,0.19438,0.00528,0,-2.15673,1.26924,0.22,1 # 4:6:-0.0012:0.0952:28
+     before: Mesh # edGauge_ao # true # 2 # 0,0,1,0,0.19438,0.9 ..@32: Mesh # edGauge_ao # true # 2 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.15704,1.2693,0.06,1 # 4:6:-0.0012:0.0952:28:aCav,normal,position,uv: 
+     @253 now:    Mesh #  # true # 0 # 0.00518,-0.00103,0.99999,0,0. ..@22: Mesh #  # true # 0 # 0.00518,-0.00103,0.99999,0,0.19438,0.98093,0,0,-0.98091,0.19438,0.00528,0,-2.15673,1.26924,0.22,1 # 432:2304:-0.9744:-3.9
+     before: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,- ..@22: Mesh #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,-2.15704,1.2693,0.06,1 # 432:2304:-0.9744:-3.9304:3474285:aCav,normal,po
+  wall cub: 498 s
+  2 row(s) differ
+GATE INSTANTPICK: FAIL (2 row(s) differ)
+
+##### G1 exit 1 (2026-12-22T17:20:19Z)
