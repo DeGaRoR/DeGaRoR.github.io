@@ -1,4 +1,4 @@
-a0-hp3-4: line 21/26 in 15:34:05
+a0-hp3-4: line 22/26 in 15:40:43
 a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -125,7 +125,7 @@ L18 STRIPINC         PASS
 L19 PAVEXACT         PASS
 L20 HOUSEWORKER      PASS
 L21 DMGCRASHUI       PASS
-L22 PHONETRIP        not run yet
+L22 PHONETRIP        PASS
 L23 DMGUPLOAD        not run yet
 L24 SOFTGPU          not run yet
 L25 IMPSHARE         not run yet
@@ -207,5 +207,6 @@ note: LODS, POSEBACK, FLEX, PROPCLEAR print two GATE lines, one of information a
 == L19.log: ===== LINE 19/26 2026-12-22T14:37:04Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT -> ===== EXIT 0 2026-12-22T14:46:35Z
 == L20.log: ===== LINE 20/26 2026-12-22T14:46:39Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER -> ===== EXIT 0 2026-12-22T15:06:21Z
 == L21.log: ===== LINE 21/26 2026-12-22T15:06:25Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI -> ===== EXIT 0 2026-12-22T15:34:05Z
+== L22.log: ===== LINE 22/26 2026-12-22T15:34:09Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP -> ===== EXIT 0 2026-12-22T15:40:43Z
 
-counts so far: PASS 103 / FAIL 16 / NO VERDICT 0
+counts so far: PASS 104 / FAIL 16 / NO VERDICT 0
