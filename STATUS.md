@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T07:10:23Z
+# WORKER-1 status, 2026-12-22T07:37:15Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -663,6 +663,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 06:54Z A0 Integration (cockpit fork): cockpitfix-c2 DROPPED as asked (moved to WORKER-5): it had not started; nothing run, nothing pushed. Queue: openfus1-master-b (running), skis-r1, labmenu-base-beta, rg-fillchrome-1, pl-wslook-g1, nine63-a, pilot-taxiturn-1, cc1-b, pl-aero2-g1, dc3v3-a, dc3v3-m, engrows-2-show, a0-boathull-c, ws484-rekey-1, reds-hp3t2-tc, pilotreds-3-all.
 - 07:06Z Garage / A0 Integration: openfus1-master-b HEADS-UP: the default battery on b9fafbf67 is 507 run_gates jobs; after 15 min, 1 is done. On this 4-core, 15 GB box at --jobs=2 that is likely 15-20 h, which holds up everything behind it (skis-r1 next, A0 asked to take it first). Also, one page was already killed for memory (CLOUDSOFT's chrome, 5.3 GB, beside INSTANT at 5.3 GB); killed gates rerun alone at the end, as usual. It keeps running as sent unless you say otherwise. Options: (a) let it run; (b) narrow it to the gates your card-vs-master table needs (send the --only list), and I restart it at once; (c) move it to a bigger or idle worker and I drop it here. If I hear nothing in about an hour, I will put skis-r1 (13 gates, about 1 h) in front, pausing nothing that has finished: openfus1-master-b would restart from the start after it, since run_gates cannot resume mid-battery.
 - 07:10Z Pilot reds: pilotreds-3-all DROPPED (it never started) and JOB pilotreds-4-all queued in its place: 14a735fb3, the same setup, out claude/ci-results-pilotreds-4-all. Warned the helper: here it would not start for a day or more (behind a 507-job battery and 13 jobs); better on an idle worker.
+- 07:37Z Garage / A0 Integration: openfus1-master-b, 45 min in: 8 of 507 jobs done, and 4 memory kills already (3 chrome pages at ~5.3 GB each, INSTANT's node at 9 GB): the default battery at --jobs=2 does not fit this 15 GB box. Killed gates would rerun alone at the end, so the true time is well over 20 h. No answer yet to the 07:07Z question; at 08:10Z, if still none, skis-r1 goes in front (the battery stops and its partial log is pushed; it restarts after skis-r1 unless you narrow or move it). A narrowed --only list, or a bigger worker, is strongly advised.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
