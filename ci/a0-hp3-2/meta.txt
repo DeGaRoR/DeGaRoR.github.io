@@ -7,3 +7,5 @@ Lines skipped because their list became empty: line20 (BETA), line24 (CLOUDSOFT)
 Exact commands: see the first line of each lineN.log; the job's own list is copied in list.txt.
 2026-12-22T09:50:07Z line4 start: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PACKINPUTS,COOKWAIT,CUTFOLD,STAND,ENGID,PACE,LIVERYTEXT,FLOWNBAKE,LIFE,CARDDRAG,CARS,NAVAID,COWL,HYPOT -> line4.log
 2026-12-22T09:50:30Z line4 end rc=0
+2026-12-22T09:50:33Z line4-rerun-COWL start: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COWL -> line4-rerun-COWL.log
+2026-12-22T09:50:56Z line4-rerun-COWL end rc=0

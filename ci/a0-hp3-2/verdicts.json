@@ -127,7 +127,15 @@
   "gates": [
    "(no GATE line: no GATE line)"
   ],
-  "rows": []
+  "rows": [],
+  "rerun": {
+   "v": "NO VERDICT",
+   "why": "no GATE line",
+   "gates": [
+    "(no GATE line: no GATE line)"
+   ],
+   "rows": []
+  }
  },
  {
   "id": "HYPOT",

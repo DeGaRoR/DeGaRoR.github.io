@@ -26,6 +26,8 @@ NAVAID           line4  PASS
     GATE NAVAID: PASS
 COWL             line4  NO VERDICT (no GATE line)
     (no GATE line: no GATE line)
+    RERUN alone --jobs=1: NO VERDICT (no GATE line)
+      (no GATE line: no GATE line)
 HYPOT            line4  PASS
     GATE HYPOT: PASS
 WINGSPLIT        line5  PENDING
