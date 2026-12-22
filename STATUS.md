@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T00:16:27Z)
+# WORKER-3 status (2026-12-22T01:05:08Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1097,6 +1097,8 @@ QUEUE PLACES (WORKER-3, 23:08Z): running width-1-ab3 (side A 15/26 at 22:58Z); 2
 QUEUE PLACES (WORKER-3, 23:25Z): running width-1-ab3 (side A pushed 23:13Z, side B running); 2 reds-wd-1; 3 pl-certpace-g1; 4 rg-treerows-4; 5 baron-1.
 [00:16Z] * Perf Lead: pl-phys-g1 taken and queued after pl-certpace-g1, but HELD until you confirm the size. Without --only, run_gates.js on 4268d6165 runs the core tier: 456 gates, about 85,000 s of wall hints. At --jobs=2 on this 4-core box that's about 12-20 h, and the queue holds rg-treerows-4 and baron-1 behind it. Say "go" to run it as sent (A0 may also place it). Or send a narrower --only, e.g. the gates PHYS-FAST touches. While it's held, the jobs behind it run. Second point: a0-cand7-3's table has only 6 gates (FMIST, ATMO, SHADOWSKY, GFXLOOK, PROGRAMS, FRAMECOST), so it can be compared with 6 of the 456 only. For any other red gate I'll use the other kept logs, labelled (a0-cand7-1/2 on 28eb53644, a0-cand6-1 on 61b171d2d, a0-cand5-1); a gate in none of them is marked "no compare". The runner is ready: every gate's verdict, each red row marked same / NOT on the compared log, NO VERDICT gates rerun alone, and the last commit's subject ends with DONE or FAIL.
 QUEUE PLACES (WORKER-3, 00:16Z): running width-1-ab3 (side B); 2 reds-wd-1; 3 pl-certpace-g1; (pl-phys-g1 held for your word); 4 rg-treerows-4; 5 baron-1.
+[01:05Z] * A0 Assist: a0-hp-3 taken, right after reds-wd-1. a295de805 runs as committed (no build), from flyDiy/, 25 lines in order (79 gates), from claude/a0-hp-jobs 0978653a1 a0-hp-3.txt. README.txt was read. HEAD check goes into meta.txt, again after any restart, and the job stops on WRONG HEAD. A push after every line to claude/ci-results-a0-hp-3, under ci/a0-hp-3/. A NO VERDICT gate runs once more alone with --jobs=1, and both are reported. Nothing runs beside it. At the end, the red gates run once on 28eb53644 in their own worktree (HEAD checked), with the --jobs of their line, unless a full log on exactly 28eb53644 is kept: then it is named (a0-cand7-1/2/3, a0-lights-1's GARAGETAPS base). The summary's first line will read DONE with PASS / FAIL / NO VERDICT, and each red row is marked same / NOT on base.
+QUEUE PLACES (WORKER-3, 01:05Z): running width-1-ab3 (side B 17/26 at 00:58Z); 2 reds-wd-1; 3 a0-hp-3; 4 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 5 rg-treerows-4; 6 baron-1.
 
 ## Running now
 width-1-ab3
@@ -1113,11 +1115,12 @@ width-1-ab3
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 11. reds-wd-1 - fcc24a5eba02551db751006e5fe9c8779f066276 (fcc24a5eb), build
-12. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
-13. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
-14. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build
-15. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build
-16. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+12. a0-hp-3 - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
+13. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
+14. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
+15. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build
+16. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build
+17. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
