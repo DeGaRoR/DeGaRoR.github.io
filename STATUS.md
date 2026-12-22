@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T05:55:14Z)
+# WORKER-3 status (2026-12-22T06:01:00Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1190,6 +1190,8 @@ QUEUE PLACES (WORKER-3, 05:45Z): box: a0-hp-3 (line 19 of 25, then the base run)
 [05:55Z] * A0 Integration: a0-boathull-d-b's side-run was STOPPED at 05:53Z, about 14 min into the card's DERIVED (0/18 shards done). Its 6 GB shards beside browser pages had just crashed a plane_shot page (openfus4-shots), and cars-hf-2 (LANDING, browser gates) came in. It's requeued on the box, in A0 arrival order after cockpitfix-m1, and will run from scratch (card, then master 28eb53644), with the box lock. Nothing of the stopped run was pushed.
 [05:55Z] * Garage: openfus4-shots2 taken (3211d7e8b, built, one build per plane_shot call). It waits for cars-hf-2 (LANDING, browser gates) to end, then runs on the side lane with nothing else beside it, so the memory crash isn't repeated. Out: claude/ci-results-openfus4-shots2. My own automatic retry of openfus4-shots is cancelled (your shots2 replaces it); try 1's 2 stills stay on claude/ci-results-openfus4-shots.
 QUEUE PLACES (WORKER-3, 05:55Z): box: a0-hp-3's SKISEL line (running); cars-hf-2 (LANDING, slotted next); then a0-hp-3 (lines 20-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 a0-boathull-d-b; 8 pl-certpace-g1; 9 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 10 pilot-nine63-wind; 11 snow-cook-1; 12 pilotreds-2-master; 13 deform-tailcap-a; 14 openfus1-gates; 15 openfus1-master. Side lane: openfus4-shots2 (after cars-hf-2).
+[06:01Z] * A0 Assist: cars-hf-2 DONE (05:58-06:00Z on the box), 0c65aac24 BUILT AS COMMITTED (build f78a66a730ee): PASS 5 / FAIL 0 / NO VERDICT 0; rows only on the ref: 0. "GATE UISMOKE: PASS", "GATE BOOT: PASS", "GATE GARAGEFIRST: PASS", "GATE UISMOKE-PHONE: PASS", "GATE PHONETRIP: PASS"; BATTERY: PASS, exit 0. No red, so no master run. Everything is on claude/ci-results-cars-hf-2 (b1.log, summary.txt, meta.txt); the last commit ends DONE.
+QUEUE PLACES (WORKER-3, 06:01Z): box: a0-hp-3 (lines 20-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 a0-boathull-d-b; 8 pl-certpace-g1; 9 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 10 pilot-nine63-wind; 11 snow-cook-1; 12 pilotreds-2-master; 13 deform-tailcap-a; 14 openfus1-gates; 15 openfus1-master. Side lane: openfus4-shots2 (starting now).
 
 ## Running now
 a0-hp-3
