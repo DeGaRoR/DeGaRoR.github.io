@@ -1,0 +1,5 @@
+job a0-rt-fix-3 from A0 Integration (a fork): two sides, no build
+ref c4c17a7b0b917ad5704bf13aefeab89924cbe735 (claude/a0-roundtrip)
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-22T05:37:34Z
+NOTE: the sent cmd had no --no-build (run_gates.js then rebuilds); the job says 'no build', so --no-build is added on both sides, nothing else changed
