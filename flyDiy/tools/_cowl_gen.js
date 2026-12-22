@@ -85,6 +85,8 @@ const P={
   lidRW:null, lidRTop:null, lidRBot:null,
   // PROPER-COWLS: the head cylinders, merged into the skin (cylOn 0 = none)
   cylOn:0, cylAz:0, cylOff:0.3, cylR:0.12, cylZ0:0.1, cylZ1:0.4, cylNose:0.1, cylTail:0.15, cylRin:0, cylOffIn:null, cylBlend:0.025, cylOgive:0, cylProfile:0, cylFront:0.7, cylInlet:0, cylVert:1, cylSq:0.5, cylLipT:null, cylDuctLen:null, cylDuctEnd:null, cylDuctBack:null,
+  // WS-522: the cut-outs (holeN 0 = none; the drawn windows' outline, no frame and no glass - THE CUT-OUTS, below)
+  holeN:0, holeShape:0, holeProj:0, holeZ:0.25, holePitch:0.15, holeY:0, holeW:0.14, holeH:0.10, holeR:0.02, holeTopK:1, holeSkew:0,
   gillOn:0, gillN:6, gillZ:0.35, gillY:0.5, gillL:0.22, gillH:0.12, gillSlant:25, gillLip:0.012, gillT:0.004, gillUp:null,   // (CAR-1: null = centred; gillUp, the car's height, wins over gillY when set)
   grilleOn:0, grilleN:9, grilleBar:0.012, grilleSet:0.03, grilleHBar:1, capOn:0, capR:0.032, capBack:0.07, grilleNum:0, grilleNumH:0.5, grilleRows:0, lampOn:0, lampR:0.085, lampGap:0.06, lampY:0.05, lampBack:0.10, lampIn:0, blinkOn:0, blinkY:0,   // CAR-1: the grille, the radiator cap (off)
   // chin scoop
@@ -830,11 +832,71 @@ function buildSurface(group,mats,aps){
   const V=(i,j)=>[px[i][j],py[i][j],pz[i][j],nx[i][j],ny[i][j],nz[i][j]];
   const mix=(A,B,t)=>A.map((v,k)=>v+(B[k]-v)*t);
 
+  // WS-522 THE CUT-OUTS: a grid cell a hole may reach is drawn as a finer grid on the same surface (surfPoint), every
+  // small cell clipped by the apertures and then by each hole; no hole (holeN absent) = not one cell differs
+  const HL=holeList(); HOLES_DRAWN=HL.map(()=>0);
+  const polyArea=pg=>{ let a=0;
+    for(let q=1;q+1<pg.length;q++){ const A=pg[0],B=pg[q],C=pg[q+1];
+      const u=[B[0]-A[0],B[1]-A[1],B[2]-A[2]], v=[C[0]-A[0],C[1]-A[1],C[2]-A[2]];
+      a+=Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])/2; }
+    return a; };
+  const clipBy=(poly,gf)=>{
+    const N=poly.length; if(!N) return poly;
+    const gs=poly.map(gf);
+    if(gs.every(v=>v>=0)) return poly;
+    if(gs.every(v=>v<0)) return [];
+    const out=[];
+    for(let q=0;q<N;q++){ const A=poly[q], B=poly[(q+1)%N], ga=gs[q], gb=gs[(q+1)%N];
+      if(ga>=0) out.push(A);
+      if((ga>=0)!==(gb>=0)) out.push(mix(A,B,ga/(ga-gb))); }
+    return out; };
+  const nearHoles=(i,j,j2)=>{
+    if(i>=NROW-1) return null;
+    let hit=null;
+    for(let k=0;k<HL.length;k++){ const o=HL[k];
+      let u0=Infinity,u1=-Infinity,w0=Infinity,w1=-Infinity,any=false;
+      for(const [a,b] of [[i,j],[i,j2],[i+1,j2],[i+1,j]]){
+        const uv=holeUV(o,px[a][b],py[a][b],pz[a][b],nx[a][b],ny[a][b]); if(!uv) continue; any=true;
+        u0=Math.min(u0,uv[0]); u1=Math.max(u1,uv[0]); w0=Math.min(w0,uv[1]); w1=Math.max(w1,uv[1]); }
+      if(!any) continue;
+      const m=2*o.step;
+      if(u1<o.z0-m||u0>o.z1+m||w1<o.v0-m||w0>o.v1+m) continue;
+      (hit=hit||[]).push(k);
+    }
+    return hit;
+  };
+  const emitFine=(i,j,j2,ks)=>{
+    const c=[V(i,j),V(i,j2),V(i+1,j2),V(i+1,j)];
+    let edge=0; for(let q=0;q<4;q++){ const A=c[q],B=c[(q+1)%4]; edge=Math.max(edge,Math.hypot(B[0]-A[0],B[1]-A[1],B[2]-A[2])); }
+    const st=Math.min(...ks.map(k=>HL[k].step))*1.5, m=clamp(Math.ceil(edge/st),1,32);
+    const dth=angDiff(AZ[j2],AZ[j]), z0=pz[i][j], z1=pz[i+1][j];
+    const S=[];
+    for(let a=0;a<=m;a++){ const t=a/m, row=[];
+      for(let b=0;b<=m;b++){ const s=b/m, th=AZ[j]+dth*s, z=z0+(z1-z0)*t, p=surfPoint(th,z);
+        // the normal: the four corners' blended (the coarse cell's own shading, carried across it)
+        const w=[(1-s)*(1-t),s*(1-t),s*t,(1-s)*t];
+        let n=[0,1,2].map(e=>w[0]*c[0][3+e]+w[1]*c[1][3+e]+w[2]*c[2][3+e]+w[3]*c[3][3+e]);
+        const L=Math.hypot(n[0],n[1],n[2])||1; n=n.map(v=>v/L);
+        row.push([p[0],p[1],z,n[0],n[1],n[2]]); }
+      S.push(row); }
+    for(let a=0;a<m;a++) for(let b=0;b<m;b++){
+      let poly=[S[a][b],S[a][b+1],S[a+1][b+1],S[a+1][b]];
+      for(let k=0;k<aps.length&&poly.length;k++) poly=clipBy(poly,v=>apG(aps[k],v[0],v[1]));
+      for(const k of ks){ if(!poly.length) break;
+        const before=polyArea(poly), o=HL[k];
+        poly=clipBy(poly,v=>holeG(o,v[0],v[1],v[2],v[3],v[4]));
+        HOLES_DRAWN[k]+=before-polyArea(poly); }
+      for(let q=1;q+1<poly.length;q++)
+        for(const v of [poly[0],poly[q],poly[q+1]]){ pos.push(v[0],v[1],v[2]); nor.push(v[3],v[4],v[5]); }
+    }
+  };
+
   for(let i=0;i<R-1;i++){
     for(let j=0;j<SEG;j++){
       if(cutA>0 && Math.abs(angDiff(AZ[j]+angDiff(AZ[(j+1)%SEG],AZ[j])/2,cutC))<cutA/2) continue;
       if(Math.round(P.exCut)===1 && inExCut(AZ[j]+angDiff(AZ[(j+1)%SEG],AZ[j])/2, 0.5*(pz[i][j]+pz[i+1][j]))) continue;
       const j2=(j+1)%SEG;
+      if(HL.length){ const ks=nearHoles(i,j,j2); if(ks){ emitFine(i,j,j2,ks); continue; } }
       let poly=[V(i,j),V(i,j2),V(i+1,j2),V(i+1,j)];
       let gv=[[i,j],[i,j2],[i+1,j2],[i+1,j]];
       for(let k=0;k<aps.length && poly.length;k++){
@@ -1231,6 +1293,154 @@ function cowlNormalAt(th,z){
   const p=surfPoint(th,z);
   const out=(p[0]*n[0]+(p[1]-spineY(z))*n[1])>=0?1:-1;   // point it outward
   return [out*n[0]/L,out*n[1]/L,out*n[2]/L];
+}
+
+/* ======================== THE CUT-OUTS (WS-522) ========================
+   The user, 22 Dec: "reuse the drawn windows mechanism without the joint to cut into cowls and properly account for
+   that. That would allow sticking cylinders outside of the cowl ... any such opening would be accounted for".
+   A row of holeN holes in the skin, each the DRAWN WINDOW's own outline (KNIFE_GEN.knifeOutline: rounded quad with its
+   top width and top shift, or an oval) - no frame, no glass, no joint: the skin is opened. Laid like the cage's drawn
+   windows: from the side (holeProj 0: station z, height y, both flanks mirrored), from the top (1) or from below (2)
+   (station z, lateral centre x = holeY: centred = one hole, else a mirrored pair). Cowl frame, metres (x starboard,
+   y up, z 0 at the firewall end). A hole is cut where the skin FACES the view it was drawn in (the near flank), so a
+   side hole never goes through the roof. holeN 0 (absent) = none: not one point of any cowl moves.
+   The skin (buildSurface) is refined round each hole so a small one has a clean edge; the panel lines and camlocs in
+   a hole go (trimHoles); cutOpenings() measures each hole on the surface for the heat network (spec.cooling.openings,
+   the interface agreed with * Engines · heat: { what:'cutout', A, n, pos, normal, end, item }); coolHeads counts a
+   head in a hole as in the wind (headsCut). */
+function knifeLib(){
+  if(typeof KNIFE_GEN!=='undefined') return KNIFE_GEN;
+  if(typeof window!=='undefined'&&window.KNIFE_GEN) return window.KNIFE_GEN;
+  try{ return typeof require==='function'?require('./_knife_gen.js'):null; }catch(e){ return null; }
+}
+function holeList(){
+  const n=Math.max(0,Math.min(6,Math.round(+P.holeN||0)));
+  if(!n) return [];
+  const K=knifeLib(); if(!K||!K.knifeOutline) return [];
+  const proj=clamp(Math.round(+P.holeProj||0),0,2);
+  const W=Math.max(0.01,+P.holeW||0), H=Math.max(0.01,+P.holeH||0), vC=+P.holeY||0;
+  const mir=proj===0||Math.abs(vC)>1e-6, step=clamp(Math.min(W,H)/24,0.0015,0.008);
+  const out=[];
+  for(let i=0;i<n;i++){
+    const w={ shape:Math.round(+P.holeShape||0)===1?'ellipse':'rect', z:(+P.holeZ||0)+i*(+P.holePitch||0), y:vC, w:W, h:H,
+              r:Math.max(0,+P.holeR||0), rr:null, topK:P.holeTopK==null?1:Math.max(0,+P.holeTopK), skew:+P.holeSkew||0, step };
+    const pts=K.knifeOutline(w);
+    if(!pts||pts.length<3) continue;
+    let z0=Infinity,z1=-Infinity,v0=Infinity,v1=-Infinity,a2=0;
+    for(let k=0;k<pts.length;k++){ const p=pts[k], q=pts[(k+1)%pts.length];
+      z0=Math.min(z0,p[0]); z1=Math.max(z1,p[0]); v0=Math.min(v0,p[1]); v1=Math.max(v1,p[1]); a2+=p[0]*q[1]-q[0]*p[1]; }
+    out.push({ item:i, proj, mir, n:mir?2:1, pts, z0, z1, v0, v1, area:Math.abs(a2)/2, step });
+  }
+  return out;
+}
+// the point in the hole's drawing plane, or null where the skin faces away from that view (n: the outward normal)
+function holeUV(o,x,y,z,nx,ny){
+  if(o.proj===0) return (x*nx>0&&Math.abs(nx)>0.05)?[z,y]:null;
+  if(o.proj===1) return ny>0.05?[z,o.mir?Math.abs(x):x]:null;
+  return ny<-0.05?[z,o.mir?Math.abs(x):x]:null;
+}
+// signed distance to the outline (negative inside)
+function polySD(pts,u,v){
+  let inside=false, d2=Infinity;
+  for(let i=0,j=pts.length-1;i<pts.length;j=i++){
+    const a=pts[j], b=pts[i];
+    if(((a[1]>v)!==(b[1]>v)) && (u<(b[0]-a[0])*(v-a[1])/(b[1]-a[1])+a[0])) inside=!inside;
+    const ex=b[0]-a[0], ey=b[1]-a[1], L=ex*ex+ey*ey;
+    let t=L>0?((u-a[0])*ex+(v-a[1])*ey)/L:0; t=t<0?0:t>1?1:t;
+    const dx=a[0]+t*ex-u, dy=a[1]+t*ey-v; d2=Math.min(d2,dx*dx+dy*dy);
+  }
+  const d=Math.sqrt(d2); return inside?-d:d;
+}
+const HOLE_FAR=0.05;
+function holeG(o,x,y,z,nx,ny){
+  const uv=holeUV(o,x,y,z,nx,ny);
+  if(!uv) return HOLE_FAR;
+  if(uv[0]<o.z0-HOLE_FAR||uv[0]>o.z1+HOLE_FAR||uv[1]<o.v0-HOLE_FAR||uv[1]>o.v1+HOLE_FAR) return HOLE_FAR;
+  return polySD(o.pts,uv[0],uv[1]);
+}
+// which hole a point of the engine sits in (its projection inside an outline, on the hole's own side of the spine for
+// a top / bottom hole; a side hole is on both flanks): the hole's index in the list, else -1
+function holeAtPt(HL,x,y,z){
+  for(let k=0;k<HL.length;k++){
+    const o=HL[k];
+    let uv;
+    if(o.proj===0) uv=[z,y];
+    else { const up=y>spineY(z); if(up!==(o.proj===1)) continue; uv=[z,o.mir?Math.abs(x):x]; }
+    if(uv[0]<o.z0||uv[0]>o.z1||uv[1]<o.v0||uv[1]>o.v1) continue;
+    if(polySD(o.pts,uv[0],uv[1])<0) return k;
+  }
+  return -1;
+}
+// what each hole took out of the drawn skin, m2 (both flanks), set by buildSurface: the check's other side of cutOpenings
+let HOLES_DRAWN=[];
+function holesDrawn(){ return HOLES_DRAWN.slice(); }
+// THE OPENINGS: each hole measured on the surface itself (a fine (theta, z) scan of surfPoint over the hole's stations):
+// A = one hole's open area (the starboard one of a mirrored pair), pos its area centre on the skin, normal the skin's
+// there. A hole that misses the skin (drawn off the cowl) is no opening and is not listed.
+function cutOpenings(){
+  const HL=holeList(); if(!HL.length) return [];
+  const ze=zEnd(), out=[];
+  for(const o of HL){
+    const za=Math.max(aftStart(),o.z0), zb=Math.min(ze,o.z1);
+    if(!(zb>za)) continue;
+    const NT=480, NZ=clamp(Math.ceil((zb-za)/0.003),12,200);
+    const G=[];
+    for(let a=0;a<=NZ;a++){ const z=za+(zb-za)*a/NZ, r=[];
+      for(let t=0;t<=NT;t++){ const th=TAU*t/NT, p=surfPoint(th,z); r.push([p[0],p[1],z]); }
+      G.push(r); }
+    let A=0, sx=0, sy=0, sz=0;
+    for(let a=0;a<NZ;a++) for(let t=0;t<NT;t++){
+      const p00=G[a][t], p01=G[a][t+1], p10=G[a+1][t], p11=G[a+1][t+1];
+      const d1=[p11[0]-p00[0],p11[1]-p00[1],p11[2]-p00[2]], d2=[p01[0]-p10[0],p01[1]-p10[1],p01[2]-p10[2]];
+      let n=[d1[1]*d2[2]-d1[2]*d2[1], d1[2]*d2[0]-d1[0]*d2[2], d1[0]*d2[1]-d1[1]*d2[0]];
+      const L=Math.hypot(n[0],n[1],n[2]); if(!(L>0)) continue;
+      const cx=(p00[0]+p01[0]+p10[0]+p11[0])/4, cy=(p00[1]+p01[1]+p10[1]+p11[1])/4, cz=(p00[2]+p01[2]+p10[2]+p11[2])/4;
+      if(n[0]*cx+n[1]*(cy-spineY(cz))<0) n=[-n[0],-n[1],-n[2]];
+      if(o.mir&&!(cx>0)) continue;                     // the starboard hole of a pair
+      if(holeG(o,cx,cy,cz,n[0]/L,n[1]/L)>=0) continue;
+      const dA=L/2; A+=dA; sx+=cx*dA; sy+=cy*dA; sz+=cz*dA;
+    }
+    if(!(A>1e-7)) continue;
+    // the centre, put back on the skin: the surface point nearest the area centre (its own theta, at its station)
+    const zc=sz/A;
+    let thc=0, best=Infinity;
+    for(let t=0;t<720;t++){ const th=TAU*t/720, p=surfPoint(th,zc), d=(p[0]-sx/A)**2+(p[1]-sy/A)**2; if(d<best){ best=d; thc=th; } }
+    for(let h=TAU/1440;h>1e-6;h/=2) for(const th of [thc-h,thc+h]){ const p=surfPoint(th,zc), d=(p[0]-sx/A)**2+(p[1]-sy/A)**2; if(d<best){ best=d; thc=th; } }
+    const pc=surfPoint(thc,zc), nc=cowlNormalAt(thc,zc), r5=v=>+v.toFixed(5), r4=v=>+v.toFixed(4);
+    out.push({ what:'cutout', A:r5(A), n:o.n, pos:[r5(pc[0]),r5(pc[1]),r5(zc)], normal:nc.map(r4), end:'side', item:o.item });
+  }
+  return out;
+}
+// the panel lines, camlocs and oil door that fell in a hole go with it: every triangle of the meshes added from child
+// `from` on whose centre lies in a hole (the skin's facing read at that point) is dropped
+function trimHoles(group,from){
+  const HL=holeList(); if(!HL.length||!group) return;
+  const kids=group.children.slice(from||0);
+  const inHole=(x,y,z)=>{
+    const th=Math.atan2(y-spineY(z),x), n=cowlNormalAt(th,clamp(z,0,zEnd()));
+    for(const o of HL) if(holeG(o,x,y,z,n[0],n[1])<0) return true;
+    return false;
+  };
+  for(const root of kids) root.traverse(m=>{
+    const g=m.isMesh&&m.geometry; if(!g||!g.attributes||!g.attributes.position) return;
+    const P3=g.attributes.position.array, I=g.index?g.index.array:null;
+    const nT=I?I.length/3:P3.length/9;
+    const keep=[]; let drop=0;
+    for(let t=0;t<nT;t++){
+      const a=I?I[3*t]:3*t, b=I?I[3*t+1]:3*t+1, c=I?I[3*t+2]:3*t+2;
+      const x=(P3[3*a]+P3[3*b]+P3[3*c])/3, y=(P3[3*a+1]+P3[3*b+1]+P3[3*c+1])/3, z=(P3[3*a+2]+P3[3*b+2]+P3[3*c+2])/3;
+      if(inHole(x,y,z)) drop++; else keep.push(a,b,c);
+    }
+    if(!drop) return;
+    if(I) g.setIndex(keep);
+    else {
+      for(const name of Object.keys(g.attributes)){
+        const at=g.attributes[name], k=at.itemSize, src=at.array, dst=new Float32Array(keep.length*k);
+        for(let q=0;q<keep.length;q++) for(let e=0;e<k;e++) dst[q*k+e]=src[keep[q]*k+e];
+        g.setAttribute(name,new THREE.Float32BufferAttribute(dst,k));
+      }
+    }
+  });
 }
 
 /* ---- THE SIDE GILLS (PROPER-COWLS, the user, 8 Nov: "little side shark fins ... like the Carbon Cub's ... real 3D,
@@ -2374,6 +2584,8 @@ function coolOpenings(aps){
     out.cylInlet=2*area(ri,ri*cylVert(),cylN()); out.face+=out.cylInlet;
   }
   for(const k of ['face','scoop','scoopAlt','nacInlet','exit','gills','cylInlet']) out[k]=+out[k].toFixed(5);
+  // WS-522: the cut-outs, one entry each (the key only when a hole opens the skin: every cowl before keeps its object)
+  if(+P.holeN>0){ const cuts=cutOpenings(); if(cuts.length) out.cutouts=cuts; }
   return out;
 }
 
@@ -2387,8 +2599,11 @@ function coolHeads(R, toCowl){
   const L=R&&R.place;
   if(!L||!L.ang||!L.ang.length||!(L.cylLen>0)||!(L.headR>0)) return null;
   const ze=toCowl?zEnd():0, NR=12, NT=6;
-  let out=0, all=0;
+  // WS-522: a head in a cut-out is in the wind (its frontal counted out, and apart as `cut`, per cylinder in `cyl`)
+  const HL=toCowl?holeList():[], cyl=HL.length?[]:null;
+  let out=0, all=0, cut=0;
   for(let i=0;i<L.ang.length;i++){
+    const cy=cyl?{ i, out:0, cut:0, item:null }:null;
     const a=L.ang[i], s=Math.sin(a), c=Math.cos(a), px=Math.cos(a), py=-Math.sin(a), z=L.zOf(L.stn[i]);
     const dA=(L.cylLen/NR)*(2*L.headR/NT);
     for(let u=0;u<NR;u++) for(let v=0;v<NT;v++){
@@ -2397,12 +2612,17 @@ function coolHeads(R, toCowl){
       if(!toCowl){ out+=dA; continue; }
       const q=toCowl(s*r+px*t, c*r+py*t, z);
       if(q[2]<0) continue;
-      if(q[2]>ze||sectF(q[0],q[1],q[2])>=1) out+=dA;
+      if(!cyl){ if(q[2]>ze||sectF(q[0],q[1],q[2])>=1) out+=dA; continue; }
+      const hk=q[2]<=ze?holeAtPt(HL,q[0],q[1],q[2]):-1;
+      if(hk>=0||q[2]>ze||sectF(q[0],q[1],q[2])>=1){ out+=dA; cy.out+=dA;
+        if(hk>=0){ cut+=dA; cy.cut+=dA; if(cy.item==null) cy.item=HL[hk].item; } }
     }
+    if(cy) cyl.push({ i, out:+cy.out.toFixed(5), cut:+cy.cut.toFixed(5), item:cy.item });
   }
+  if(cyl) return { out:+out.toFixed(5), all:+all.toFixed(5), cut:+cut.toFixed(5), cyl };
   return { out:+out.toFixed(5), all:+all.toFixed(5) };
 }
 
-const COWL_API = { cutCylJoin, cylNorm, cylShape, surfPointU, buildCylinders, buildCylFillet, cylMerge, coolOpenings, coolHeads, gillsFit, buildGills, buildGrille, buildCap, buildLamps, buildBlinkers, exitAt, inExCut, TAU, P, MATERIALS, PRESETS, lerp, clamp, smooth, sqExp, superPt, angDiff, SEG, zEnd, lidRadius, spineY, bez, mkCurve, eSqAftTop, eSqAftBot, eDeckH, eKeelH, eWaist, prepareLid, seamInset, sectionAtZ, sectPt, lobeAt, surfPoint, sectF, pierceZ, equalise, prepareMesh, apertureList, fitAperture, apG, buildSurface, aftStart, fwGeom, fwLipProfile, sectNormal2, buildFirewallLip, lipProfile, buildLips, buildDetail, cowlNormalAt, loftRings, fan, buildScoop, buildAft, spinProfile, coneBaseZ, axisXY, bladePlaneZ, coneRadiusAtBlade, buildNose, naca, airfoilLoop, propGeometry, cowlFitEngine, cowlApplyEngine, cowlSizeToEngine };
+const COWL_API = { holeList, holeAtPt, cutOpenings, holesDrawn, trimHoles, cutCylJoin, cylNorm, cylShape, surfPointU, buildCylinders, buildCylFillet, cylMerge, coolOpenings, coolHeads, gillsFit, buildGills, buildGrille, buildCap, buildLamps, buildBlinkers, exitAt, inExCut, TAU, P, MATERIALS, PRESETS, lerp, clamp, smooth, sqExp, superPt, angDiff, SEG, zEnd, lidRadius, spineY, bez, mkCurve, eSqAftTop, eSqAftBot, eDeckH, eKeelH, eWaist, prepareLid, seamInset, sectionAtZ, sectPt, lobeAt, surfPoint, sectF, pierceZ, equalise, prepareMesh, apertureList, fitAperture, apG, buildSurface, aftStart, fwGeom, fwLipProfile, sectNormal2, buildFirewallLip, lipProfile, buildLips, buildDetail, cowlNormalAt, loftRings, fan, buildScoop, buildAft, spinProfile, coneBaseZ, axisXY, bladePlaneZ, coneRadiusAtBlade, buildNose, naca, airfoilLoop, propGeometry, cowlFitEngine, cowlApplyEngine, cowlSizeToEngine };
 if (typeof module !== 'undefined') module.exports = COWL_API;
 if (typeof window !== 'undefined') window.COWL_GEN = COWL_API;

@@ -823,12 +823,30 @@ function cageJoinSpec(P, M, T) {
     // writes its heads alone (all in the wind: the bare engine's own figure)
     const hd = typeof window !== 'undefined' ? window.CAGE_COOL_HEADS : null;
     const heads = hd && typeof hd === 'object' ? { headsOut: +hd.out || 0, headsAll: +hd.all || 0 } : { headsOut: null, headsAll: null };
+    // (WS-522: a card that had cut-outs, before this join replaces its cooling - the garage merges per key, so a hole
+    // taken away must write its keys back as null)
+    const hadCut = !!(spec.cooling && (spec.cooling.openings != null || spec.cooling.headsCut != null));
     if (co && typeof co === 'object')
       spec.cooling = Object.assign({ face: +co.face || 0, scoop: +co.scoop || 0, scoopAlt: +co.scoopAlt || 0, scoopRev: co.scoopRev ? 1 : 0,
                        nacInlet: +co.nacInlet || 0, exit: +co.exit || 0, gills: +co.gills || 0,
                        units: Array.isArray(co.units) ? co.units.map(u => ({ aft: u.aft ? 1 : 0, k: +u.k || 1, turned: u.scoopTurned ? 1 : 0 })) : null }, heads);
     else if (hd && typeof hd === 'object' && (P.cowlOn != null && !+P.cowlOn))
       spec.cooling = Object.assign({ face: 0, scoop: 0, scoopAlt: 0, scoopRev: 0, nacInlet: 0, exit: 0, gills: 0, units: null }, heads);
+    // WS-522 (the interface agreed with * Engines · heat): the cut-outs as openings, one entry per hole ({ what: 'cutout',
+    // A m2 of one hole, n 1 / 2 mirrored, pos / normal in the cowl frame, end, item }) - on the shared cowl, or on a
+    // unit wearing its own; the heads standing in a hole (headsCut, m2 of headsOut). Written only when a hole opens the
+    // skin, so every card without one keeps its bytes
+    if (spec.cooling && co && typeof co === 'object') {
+      const ent = L => L.map(e => ({ what: 'cutout', A: +e.A || 0, n: e.n === 2 ? 2 : 1, pos: e.pos.slice(), normal: e.normal.slice(), end: e.end || 'side', item: e.item | 0 }));
+      if (Array.isArray(co.cutouts) && co.cutouts.length) spec.cooling.openings = ent(co.cutouts);
+      if (Array.isArray(co.units) && Array.isArray(spec.cooling.units))
+        co.units.forEach((u, k) => { const c = u && u.own && u.own.cutouts; if (Array.isArray(c) && c.length && spec.cooling.units[k]) spec.cooling.units[k].openings = ent(c); });
+      if (hd && typeof hd === 'object' && hd.cut != null && (spec.cooling.openings || hd.cut > 0)) spec.cooling.headsCut = +hd.cut || 0;
+    }
+    if (hadCut && spec.cooling) {
+      if (spec.cooling.openings == null) spec.cooling.openings = null;
+      if (spec.cooling.headsCut == null) spec.cooling.headsCut = null;
+    }
   }
   // G52: the wing's fore-aft station, from the wing layer's own anchor
   if (typeof M.wingXLE === 'number' && isFinite(M.wingXLE)) {

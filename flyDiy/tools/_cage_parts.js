@@ -1053,6 +1053,7 @@ const CAGE_PARTS = [
                       'cw_scoopLipDepth', 'cw_scoopDuct']],
       ['air and exhaust exit', ['cw_exitGap', 'cw_exitHold', 'cw_exitLen', 'cw_exCut', 'cw_exRampH', 'cw_exCutSpan', 'cw_exCutLen', 'cw_exCutAz']],   // PROPER-COWLS
       ['side gills', ['cw_gillOn', 'cw_gillN', 'cw_gillZ', 'cw_gillY', 'cw_gillL', 'cw_gillUp', 'cw_gillH', 'cw_gillSlant', 'cw_gillLip', 'cw_gillT']],   // PROPER-COWLS
+      ['cut-outs', ['cw_holeN', 'cw_holeShape', 'cw_holeProj', 'cw_holeZ', 'cw_holePitch', 'cw_holeY', 'cw_holeW', 'cw_holeH', 'cw_holeTopK', 'cw_holeSkew', 'cw_holeR']],   // WS-522
       ['grille & radiator cap', ['cw_grilleOn', 'cw_grilleN', 'cw_grilleBar', 'cw_grilleSet', 'cw_grilleHBar', 'cw_grilleRows', 'cw_grilleNum', 'cw_grilleNumH', 'cw_capOn', 'cw_capR', 'cw_capBack',
                                  'cw_lampOn', 'cw_lampR', 'cw_lampGap', 'cw_lampY', 'cw_lampBack', 'cw_lampIn', 'cw_blinkOn', 'cw_blinkY']],   // CAR-1
       // G3914: the pusher nacelle's air inlet (in the tail cone's tip)

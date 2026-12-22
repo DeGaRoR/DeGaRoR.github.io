@@ -86,6 +86,21 @@ const COWL_ROWS = [
     { k: 'gillLip', label: 'hood height (m)', lo: 0.003, hi: 0.03, step: 0.0005, when: 'P.gillOn>0' },
     { k: 'gillT', label: 'panel thickness (m)', lo: 0.0015, hi: 0.012, step: 0.0005, when: 'P.gillOn>0' },
   ] },
+  // ---- WS-522 (the user, 22 Dec): CUT-OUTS - the drawn windows' outline cut through the cowl, no frame, no glass;
+  // every hole counted as an opening for the cooling air, a head standing in one cooled in the wind ----
+  { id: 'g_hole', name: 'Cut-outs', rows: [
+    { k: 'holeN', label: 'cut-outs (holes in the skin, no frame)', lo: 0, hi: 6, step: 1 },
+    { k: 'holeShape', label: 'shape', lo: 0, hi: 1, step: 1, names: ['rounded', 'oval'], when: 'P.holeN>0' },
+    { k: 'holeProj', label: 'drawn', lo: 0, hi: 2, step: 1, names: ['from the side (both flanks)', 'from the top', 'from below'], when: 'P.holeN>0' },
+    { k: 'holeZ', label: 'first station (m from the firewall)', lo: 0, hi: 2.5, step: 0.005, when: 'P.holeN>0' },
+    { k: 'holePitch', label: 'pitch (m)', lo: 0.02, hi: 1, step: 0.005, when: 'P.holeN>1' },
+    { k: 'holeY', label: 'centre: height (side) / off the centreline (top, below) (m)', lo: -0.8, hi: 0.8, step: 0.005, when: 'P.holeN>0' },
+    { k: 'holeW', label: 'width, along the cowl (m)', lo: 0.01, hi: 1.2, step: 0.005, when: 'P.holeN>0' },
+    { k: 'holeH', label: 'height (m)', lo: 0.01, hi: 0.8, step: 0.005, when: 'P.holeN>0' },
+    { k: 'holeTopK', label: 'top width ×', lo: 0, hi: 2, step: 0.01, when: 'P.holeN>0 && !(P.holeShape>0)' },
+    { k: 'holeSkew', label: 'top shift (m)', lo: -0.4, hi: 0.4, step: 0.005, when: 'P.holeN>0 && !(P.holeShape>0)' },
+    { k: 'holeR', label: 'corner radius (m)', lo: 0, hi: 0.3, step: 0.002, when: 'P.holeN>0 && !(P.holeShape>0)' },
+  ] },
   // ---- PROPER-COWLS: the way out at the bottom of the aft edge ----
   { id: 'g_exit', name: 'Air and exhaust exit', rows: [
     { k: 'exitGap', label: 'bottom lowered under the firewall\'s (m)', lo: 0, hi: 0.08, step: 0.002 },

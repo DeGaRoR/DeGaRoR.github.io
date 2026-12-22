@@ -79,6 +79,7 @@ const ABSENT_AT = { apLift: 0, wAftTop: 1, wAftBot: 1, inletOn: 0, inletW: 0.42,
   faceRing: 0, waistF: null,
   exitGap: 0, exitSpan: 140, exitLen: 0.45, exitHold: 0, keelShoulder: null, keelRound: null, deckShoulder: null, deckRound: null, scoopFollow: 0, scoopHold: 0, scoopWFit: 0, scoopTaperH: 1, scoopTaperW: 1, scoopRev: 0, scoopTop: 0, scoopAft: 0, lobeCount: 0, lobeT2: null, lobeStream: 0, lobeNose: 0.94, lobeTail: 0.04, partArc: 0, podFit: 0, cylOn: 0, cylAz: 0, cylOff: 0.3, cylR: 0.12, cylZ0: 0.1, cylZ1: 0.4, cylNose: 0.1, cylTail: 0.15, cylRin: 0, cylOffIn: null, cylBlend: 0.025, cylOgive: 0, cylProfile: 0, cylFront: 0.7, cylInlet: 0, cylVert: 1, cylSq: 0.5, cylLipT: null, cylDuctLen: null, cylDuctEnd: null, cylDuctBack: null, lidRW: null, lidRTop: null, lidRBot: null, exRampH: 0.04, exCut: 0, exCutSpan: 50, exCutLen: 0.12, exCutAz: 270,
   gillOn: 0, gillN: 6, gillZ: 0.35, gillY: 0.5, gillL: 0.22, gillH: 0.12, gillSlant: 25, gillLip: 0.012, gillT: 0.004, tailHold: 0, inletBand: 0, gillUp: null,
+  holeN: 0, holeShape: 0, holeProj: 0, holeZ: 0.25, holePitch: 0.15, holeY: 0, holeW: 0.14, holeH: 0.10, holeR: 0.02, holeTopK: 1, holeSkew: 0,   // WS-522: the cut-outs
   grilleOn: 0, grilleN: 9, grilleBar: 0.012, grilleSet: 0.03, grilleHBar: 1, capOn: 0, capR: 0.032, capBack: 0.07,
   grilleNum: 0, grilleNumH: 0.5, grilleRows: 0, lampOn: 0, lampR: 0.085, lampGap: 0.06, lampY: 0.05, lampBack: 0.10, lampIn: 0, blinkOn: 0, blinkY: 0 };   // PROPER-COWLS: the exit   // PROPER-COWLS: faceRing, waistF (null = follows waist)   // (PETREL-LS: tailHold, the tail cone's held height; inletBand, the inlet's even band)
 const cowlDef = { cowlOn: 1, fitNose: 2, cowlGap: 0.0 };
@@ -1608,7 +1609,10 @@ function cowlPlace(ctx, again) {
   // G94: the fasteners, the parting line and the oil door — the three things
   // that say this panel comes off. Guarded, because the cowl module is shared
   // with a bench that may predate them.
+  const nDet0 = cowl.children.length;
   if (CW.buildDetail) CW.buildDetail(cowl, M);
+  // WS-522: the panel lines, camlocs and oil door that fall in a cut-out go with the skin (nothing without one)
+  if (CW.trimHoles && +CW.P.holeN > 0) CW.trimHoles(cowl, nDet0);
   if (CW.buildGills) CW.buildGills(cowl, M);          // PROPER-COWLS: the side gills (off unless gillOn)
   if (CW.buildCylinders) CW.buildCylinders(cowl, M);  // PROPER-COWLS: the head cylinders + their fillet (off unless cylOn)
   if (CW.buildGrille) CW.buildGrille(cowl, M);        // CAR-1: the grille (off unless grilleOn)
