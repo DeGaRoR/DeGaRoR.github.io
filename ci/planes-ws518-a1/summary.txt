@@ -1,0 +1,49 @@
+IN PROGRESS - JOB planes-ws518-a1. CARDS: SKIPPED-BROWSER (its page part launches Chromium; this runner is node only). The other 13 gates run; verdicts only from each gate's own GATE line (every shard).
+Compared side by side with planes-ws518-b1 (run at the same time on the same 4-core box); 'by name' = the row's text with every number stripped.
+
+gate verdicts a1 (each gate's own GATE line, every shard):
+COWL           pending
+COOL           pending
+CARDS          SKIPPED-BROWSER
+JOIN           pending
+JOINPARITY     pending
+STOL           pending
+GEOPARITY      pending
+BENCH          pending
+DERIVED        pending
+UISMOKE        pending
+ARCHETYPES     pending
+PARTS          pending
+GEN            pending
+SPECFIX        pending
+counts: pending 14
+
+gate verdicts b1 (each gate's own GATE line, every shard):
+COWL           pending
+COOL           pending
+CARDS          SKIPPED-BROWSER
+JOIN           pending
+JOINPARITY     pending
+STOL           pending
+GEOPARITY      pending
+BENCH          pending
+DERIVED        pending
+UISMOKE        pending
+ARCHETYPES     pending
+PARTS          pending
+GEN            pending
+SPECFIX        pending
+counts: pending 14
+
+==== FAIL rows word for word (a1) ====
+
+==== FAIL rows word for word (b1) ====
+
+==== red rows only on a1 (by name, numbers stripped) ====
+(none)
+
+==== red rows only on b1 (by name) ====
+(none)
+
+==== same row on both, numbers differ (a1 then b1) ====
+(none)

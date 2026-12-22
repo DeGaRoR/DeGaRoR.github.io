@@ -1,0 +1,5 @@
+SHA d1048070df9df3a879f587db88f04aba4e84d088 (claude/planes-ws518-slice), HEAD checked; build db9e7e9a5d09 (node tools/build.js, exit 0; not committed)
+cmd (in flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=COWL,COOL,JOIN,JOINPARITY,STOL,GEOPARITY,BENCH,DERIVED,UISMOKE,ARCHETYPES,PARTS,GEN,SPECFIX
+(the job's cmd was build.js && run_gates.js --only=<14> --jobs=2: built once, then --no-build; --verbose added for the rows; CARDS left out as a browser gate)
+start 2026-12-22T15:47:17Z
+nproc 4, node v22.24.0; run side by side with the other job (2 x --jobs=2 on 4 cores)
