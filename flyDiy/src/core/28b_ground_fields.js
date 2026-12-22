@@ -144,7 +144,8 @@ const GROUND_FIELDS = (() => {
     knobs: {
       cliffLo: 32, cliffHi: 42, oldLo: 14, oldHi: 20, denseLo: 1, denseHi: 2.5,   // the derived codes: rock -> cliff by slope (deg), forest -> old / scrub -> dense by canopy (m)
       splatWobble: 9, splatBlend: 3, beachRot: 90, triK: 8,
-      detailFrom: 150, detailTo: 900, macroFrom: 800, macroTo: 6000, macroMix: 0.85, macroNear: 0.5, macroLum: 0.55, albedoNorm: 1, macroExp: 2.2,   // macroLum (2026-09-21): how much of the IMAGERY'S brightness the near ground keeps (see splat_ground sSplat)   // macroExp is the BENCH's (its light); the game's macro is the lit stack: 1
+      detailFrom: 150, detailTo: 900, macroFrom: 800, macroTo: 6000, macroMix: 0.85, macroNear: 0.5, macroLum: 0.55, albedoNorm: 1, macroExp: 2.2, snowDetail: 0.8,   // WS-488: the far snow keeps 80 % of its texel's own detail under the flat stack colour (0 = as before)
+        // macroLum (2026-09-21): how much of the IMAGERY'S brightness the near ground keeps (see splat_ground sSplat)   // macroExp is the BENCH's (its light); the game's macro is the lit stack: 1
       hDepth: 0.02, seamDepth: 0.34, hexOn: 1, hexN: 2, hexRot: 180, nrmK: 3, specK: 0.6,
       sheen: 1,   // the GAME's lever on the sets' roughness (the near ring is a Standard material, 2026-09-21): 1 = the sets' own, 0 = matte (specK is the bench's Blinn strength)
       pudCell: 0, pudCover: 0.32, pudEdge: 0.01, pudSlope: 3, lakeEdge: 1,

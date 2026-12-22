@@ -108,9 +108,11 @@ const SPLAT_GROUND = (() => {
   // contrast about its mean, w the selection's softness (0 hard .. 1 soft)
   uniform vec4 uSRecol[${NLIB}], uSRecol2[${NLIB}];
   uniform vec4 uSFilt;    // x the mip bias, y the specular anti-alias, z/w the normal's fade from / gone by (m; 0 = no fade)
+  uniform float uSSnowD;  // WS-488: how much of the texel's own detail (rel) the far snow keeps (0 = the flat stack colour, as before)
   uniform vec4 uSCon;     // the detail's contrast: x near, y far, z from (m), w to (m)
   uniform float uSMaskL;  // the recolour's selection shown in magenta on this set (-1 = off)
   uniform float uSRecolOn;   // 1 when any set is recoloured or a mask is shown: the recolour is one uniform branch per set otherwise
+  float gSSnow = 0.0;  // WS-488: the stack's snow cover at this pixel (render_world snowA x the snow layer's opacity), set by glslMap before sSplat
   float gSRel = 1.0;   // sMat's texel over its set's mean, read by sSplat per candidate
   uniform vec4 uSSplit, uSSplit2, uSDist, uSDist2, uSHex, uSPud, uSPud2, uSVeg;
   uniform float uSSkip;   // SET-SKIP: how far (of the mask, 0..1) a set may trail the leading one and still be read (sTriplet)
@@ -1051,6 +1053,11 @@ const SPLAT_GROUND = (() => {
 #ifdef GS_TRDBG
     return vec3(gTrR, gTrGw, mw);   // (ROCK-STUDY's probe strip 'trdbg': red the rock's share after the exposure, green the grass's share inside the rock's sample, blue the far tier's weight)
 #endif
+    // THE FAR SNOW KEEPS ITS GRAIN (WS-488, the user 22 Dec: "the snow textures are really low resolution and lacking detail"): above
+    // the snowline the stack is ONE flat colour (render_world's snow layer), and from 800 m out the far tier dissolves the ground into it
+    // (macroMix 0.85) - the snowy peaks seen from the air were 85 % flat white. Under snow only, the macro wears the texel's own detail
+    // (rel: the sample this pixel ALREADY read over its set's mean) - no fetch more, and no other surface's far look moves (gSSnow 0)
+    mac *= mix(1.0, rel, uSSnowD * gSSnow);
     return mix(col, mac, mw * (1.0 - gTrR));   // (R1, 17 Nov: the far tier dissolves the ground into the map's colour - never the ROCK: "nothing should have the macro pattern fade")
   }
 `;
@@ -1059,6 +1066,7 @@ const SPLAT_GROUND = (() => {
   // (SHORES-2 G1957: the slope the splat reads is the SMOOTH normal - the vertex normals, interpolated - not the facet's
   // gN: a code switched by slope followed the mesh's triangles; the lighting has always used this one)
   if (uSplatOn > 0.5) { vec3 gNs = inverseTransformDirection(normalize(vNormal), viewMatrix); gNs *= gNs.y < 0.0 ? -1.0 : 1.0;
+    gSSnow = uLOn[4] != 0 ? snowA * uLOp[4] : 0.0;   // (WS-488: the stack's snow cover, for the far snow's grain)
     t = sSplat(t, gNs, gN, can, guv, (gA.b * 255.0 - 128.0) * 4.0, lsd); }
 `;
   // after normal_fragment_maps: the sets' relief bends the shading normal (view space)
@@ -1314,7 +1322,7 @@ const SPLAT_GROUND = (() => {
       uSGrade: { value: Array.from({ length: NLIB }, () => new THREE.Vector4(1, 1, 1, 1)) },
       uSRecol: { value: Array.from({ length: NLIB }, () => new THREE.Vector4(0, 0, 0, 0)) },
       uSRecol2: { value: Array.from({ length: NLIB }, () => new THREE.Vector4(1, 1, 1, 0.5)) },
-      uSFilt: { value: V4() }, uSCon: { value: new THREE.Vector4(1, 1, 0, 1) }, uSMaskL: { value: -1 }, uSRecolOn: { value: 0 },
+      uSFilt: { value: V4() }, uSCon: { value: new THREE.Vector4(1, 1, 0, 1) }, uSSnowD: { value: 0 }, uSMaskL: { value: -1 }, uSRecolOn: { value: 0 },
       uSGloss: { value: new Float32Array(NLIB).fill(1) }, uSLum: { value: new Float32Array(NLIB).fill(0.2) },
       uSGrass: { value: new Float32Array(NLIB).fill(0) }, uSGrassC: { value: V4() },
       uSSplit: { value: V4() }, uSSplit2: { value: V4() }, uSDist: { value: V4() }, uSDist2: { value: V4() }, uSHex: { value: V4() }, uSPud: { value: V4() }, uSPud2: { value: V4() }, uSVeg: { value: V4() },
@@ -1361,6 +1369,7 @@ const SPLAT_GROUND = (() => {
         for (const k of LIB) { const g = R.grade[k]; if (g && ((g.hue || 0) !== 0 || (g.contrast !== undefined && +g.contrast !== 1) || (g.selWidth || 0) > 0)) on = 1; }
         U.uSRecolOn.value = on; }
       U.uSFilt.value.set(K.lodBias || 0, K.specAA || 0, K.nrmFadeFrom || 0, K.nrmFadeTo || 0);
+      U.uSSnowD.value = K.snowDetail === undefined ? 0 : +K.snowDetail;   // WS-488
       U.uSCon.value.set(K.conNear === undefined ? 1 : K.conNear, K.conFar === undefined ? 1 : K.conFar, K.conFrom || 0, K.conTo || 1);
       const an = Math.max(1, K.aniso | 0);
       for (const t of [U.uSplat.value, U.uSplatN.value]) if (t && t.image && t.image.depth > 1 && t.anisotropy !== an) { t.anisotropy = an; t.needsUpdate = true; }
