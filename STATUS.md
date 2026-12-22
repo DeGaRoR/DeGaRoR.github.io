@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-22 20:52Z
+# WORKER-2 status, 2026-12-22 20:59Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **red-lineup-b**, started 20:52Z
+- **red-lineup-m**, started 20:58Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -681,6 +681,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pl-edit-m1 DONE 20:18 (* Perf Lead): claude/ci-results-pl-edit-m1 a61f6c1da on master b9fafbf67: INSTANT FAIL (4 rows differ: halfW, roofY, noseDroop, dashBack each DIFFER 311, noise 324) and DERIVED FAIL (list:106 Spitfire (WIP)), so all three reds are on that master too; both logs whole
 - red-route-b DONE 20:35 (* Pilot, B = 4f2e7a268 built): claude/ci-results-red-route-b f9244c9fc, ROUTE FAIL: fly:cub WP1 at 175 m +-15 - +18.3 m; fly:cub the pilot's own captures agree with the trace - 228 114 25 17 0; fly:metal profile not clean (WP1 climbs 2.6 m/s, plan limit +2.5); fly:metal WP1 +33.4 m; fly:metal vertical speed 0.7 s outside (worst 0.61 m/s past). red-route-m (master) running
 - red-route-m DONE 20:52 (* Pilot, A = master 8dec759d6): claude/ci-results-red-route-m 35ed57b26, ROUTE FAIL too but with other rows: master has fly:jodel and fly:metal 'the hands: reversals on the route under PILOTACT's 12/min' (dr 15.2 and 23.6 /min); shared with B only the fly:metal 'drawn profile is clean' row. B's own rows (not on master): fly:cub WP1 +18.3 m, fly:cub captures vs trace, fly:metal WP1 +33.4 m, fly:metal vertical speed 0.7 s outside. red-lineup-b running
+- red-lineup-b DONE 20:58 (* Pilot, B = 4f2e7a268 built): claude/ci-results-red-lineup-b a9fbe49d2, LINEUP FAIL (1): FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s. red-lineup-m running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -690,6 +691,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| red-lineup-b | 20:58 | end | FAIL  PASS 0 / FAIL 1 / NO VERDICT 0; red-lineup-b (* Pilot, the B side of the LINEUP red): ref 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (the reds helper's tip 4f2e7a268, built here), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 LINEUP         FAIL (1); FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate: |
 | red-route-m | 20:52 | end | FAIL  PASS 0 / FAIL 1 / NO VERDICT 0; red-route-m (* Pilot, the A side (master) of the ROUTE red): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master 8dec759d6, no build), no build; one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 ROUTE          PASS / FAIL / FAIL; FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate: |
 | red-route-b | 20:35 | end | FAIL  PASS 0 / FAIL 1 / NO VERDICT 0; red-route-b (* Pilot, the B side of the ROUTE red): ref 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (the reds helper's tip 4f2e7a268, built here), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 ROUTE          FAIL / FAIL / FAIL; FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate: |
 | pl-edit-m1 | 20:18 | end | DONE pl-edit-m1  INSTANT FAIL / DERIVED FAIL; pl-edit-m1 (* Perf Lead, FORK-EDIT) on b9fafbf677f9fcfe2038fc0f3a1dc6038607798a; verdicts from each check's own GATE line only; both logs whole: instant_master.log, derived106_master.log; the command's output: log.txt; INSTANT (cub; halfW,roofY,noseDroop,dashBack): FAIL: GATE INSTANT: FAIL (4 row(s) differ); DERIVED (list:106): FAIL: GATE DERIVED: FAIL; FAIL / DIFFER rows, word for word: |
