@@ -1,0 +1,3 @@
+RUNNING pl-edit-pa2
+G1 (not run yet)
+(no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE )
