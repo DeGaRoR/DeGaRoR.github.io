@@ -293,3 +293,7 @@ core /tmp/core_base.js PHYSICS_V 11 GEN_CERT_V 7, 135 builds
 100 (Test copy: the user's Lazair (Nov 24)): unsolved 0, held 0, over 1e6 N 0/384, largest 24 kN, 28.6 s
 101 (Test copy: the user's Minimax (Nov 24)): unsolved 0, held 0, over 1e6 N 0/457, largest 25 kN, 27.5 s
 102 (Beaver): unsolved 0, held 0, over 1e6 N 0/465, largest 419 kN, 28.3 s
+103 (Christen Eagle): unsolved 0, held 0, over 1e6 N 0/646, largest 25 kN, 44.2 s
+104 (Lazair): unsolved 0, held 0, over 1e6 N 0/456, largest 464 kN, 33.0 s
+105 (Mini-Max): unsolved 0, held 0, over 1e6 N 0/371, largest 34 kN, 13.2 s
+106 (Spitfire (WIP)): unsolved 0, held 0, over 1e6 N 0/490, largest 208 kN, 36.6 s
