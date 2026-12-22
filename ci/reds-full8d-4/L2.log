@@ -55,7 +55,7 @@ PASS   the tail up at 3.00 s, the LIFTOFF at 6.00 s, the veer after it 35.6 deg,
 PASS   the wind at the start: 4 m/s from 0, cross -4.00 (from the left), head -0.02
 PASS   the report prints the flight and the take-off (132 lines)
 PASS   the same log as v1: the take-off found off the track (reference 90.0, the track over the first 30 m (no heading column: a v1 log)), no tail, no controls, the report prints
-PASS 6 the recorder's own time: 2.75 us a frame over 100000 frames of the loop's hook sequence (2 steps, 3 renders, 6 laps; budget 200 us, asserted < 20 us in node); its end() self-timed 0.85 us
+PASS 6 the recorder's own time: 2.75 us a frame over 100000 frames of the loop's hook sequence (2 steps, 3 renders, 6 laps; budget 200 us, asserted < 20 us in node); its end() self-timed 0.81 us
 PASS   its allocation: 0.87 bytes a frame over 20 000 frames (the whole hook sequence with its sampled self-timing, a clock that cannot box): the frame's path allocates nothing
 PASS 7 the build's MANIFEST loads flight_recorder.js (at 2) before render_world, gfx_settings and app
 PASS   app.js: begin after the frame clock says the frame is ours, end before PACE.end, end(false) on the boot's hold
@@ -264,21 +264,21 @@ GATE REFBLOCK: PASS
 
 ──────── summary ────────
 COOKWAIT  PASS     0.0 s
-FLIGHTREC PASS     1.7 s
-SWAY      PASS     0.1 s
-SCENERY   PASS     0.4 s
+FLIGHTREC PASS     1.6 s
+SWAY      PASS     0.2 s
+SCENERY   PASS     0.3 s
 ANIMALS   PASS     2.4 s
 WORLDRAIL PASS     0.1 s
-ROADLOD   PASS     0.6 s
-UILAYER   PASS     1.7 s
+ROADLOD   PASS     0.5 s
+UILAYER   PASS     1.8 s
 CARDDRAG  PASS     0.2 s
-SURF      PASS     1.0 s
+SURF      PASS     0.9 s
 WINGSPLIT PASS     1.2 s
 CAGEFIT   PASS     0.1 s
-WIRES     PASS     1.1 s
+WIRES     PASS     1.0 s
 REFBLOCK  PASS     0.2 s
-total             10.8 s
-wall               5.4 s  (jobs 2)
+total             10.5 s
+wall               5.2 s  (jobs 2)
 
 BATTERY: PASS
 ### L2 exit 0
