@@ -1,1 +1,14 @@
-DONE 2026-12-22T19:53:20Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+DONE. reds-ws189-big-k2 (* A0 REDS) ref 47c052ec5: ci/reds-ws189/ksweep.sh as given, WV=7, KS="2.0" x DS="1.0" (one build, uncommitted; the DRIFT knob took: grep count 1). sweep.txt ends 'END 0'. Files: reds-ws189-big-k2/{sweep.txt, V*_K*_C*_D*.log, trace.txt, build.log}.
+
+run | GATE OBSTACLE | FAIL rows (word for word) | the wall row
+V7_K2.0_C1_D1.0 |  |  | 1.46 m/s into / off
+
+== sweep.txt, whole ==
+build exit 0
+1
+V7 K2.0 C1 D1.0 exit 1 |  wall: 1.46 m/s into / off
+END 0
+
+== trace.txt, whole ==
+V7 K2.0 C- D1.0 pid 24956 {"n":0,"fyMax":0,"at":null}
+V7 K2.0 C- D1.0 pid 24936 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0749,"node":[49,"WF"],"n":406},"float":{"max":9.8684,"node":[106,"WB"],"n":20342}}}
