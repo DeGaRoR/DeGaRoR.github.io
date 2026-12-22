@@ -11,4 +11,4 @@ p4 (WORKER-10): TOTALS: 18 shards: 16 PASS, 1 FAIL (17/18: list:106 Spitfire (WI
 Notes:
 - The parts ran at different times on a shared, often busy 4-core box; a cut (NO VERDICT) is a timeout, not a verdict.
 - p3's worktree_dirty.txt: the uncommitted build's own outputs (dev.html, index.html, sw.js, version.json), as expected from [build]; nothing committed.
-- Browser/timing: none of these parts ran a gate that launches Chromium; see each part's summary for its own SKIPPED lines, if any.
+- Browser/timing: not re-checked here for p1 and p2 (the helpers ran them); each part's own summary says what it skipped. p3 and p4 skipped nothing.
