@@ -8,3 +8,5 @@ cmd: cd flyDiy && node tools/run_gates.js --no-build --only=SKISARDENT,NINESTRIP
 note: --verbose was not in the sender's command, so a gate's own output shows only if run_gates prints it for a red; run alone on this 4-core box
 UTC start: 2026-12-22T07:22:32Z
 UTC end: 2026-12-22T11:39:50Z
+
+SKISARDENT re-run: cd flyDiy && (untracked copy) tools/run_gates_long.js = run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000'; node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISARDENT; UTC 2026-12-22T11:40:29Z - 12:18:34Z, exit 1. Log: skisardent_long.log

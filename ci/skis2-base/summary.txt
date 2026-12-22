@@ -1,8 +1,8 @@
-PARTIAL skis2-base (SKISARDENT being re-run alone with the 3 h runner copy; see below)
+DONE skis2-base: 3 PASS / 6 FAIL / 0 NO VERDICT (SKISARDENT, cut at 1800 s in the battery, re-run alone with the 3 h runner copy: GATE SKISARDENT: FAIL (3), 2284.7 s)
 ref d39611a2072aa77f9f3200e63b07512f40832be7 (claude/nine-strips' built head), HEAD checked, no build. cmd: cd flyDiy && node tools/run_gates.js --no-build --only=SKISARDENT,NINESTRIPS,ALTIPORT,UNIFY,WS109,SKISFLY,SNOWFLY,SKISEL,PILOT --jobs=2
 
 GATE table (each gate's own GATE line, every shard):
-SKISARDENT  NO VERDICT - CUT: [spawn error] ETIMEDOUT after 1800000 ms
+SKISARDENT  FAIL (3)  [battery: NO VERDICT - CUT at 1800 s; re-run alone, 3 h runner copy: GATE SKISARDENT: FAIL (3)]
 NINESTRIPS  FAIL  (PASS / PASS / PASS / PASS / FAIL (1) / PASS / PASS / PASS / PASS / PASS)
 ALTIPORT    FAIL  (FAIL (2) / FAIL (1) / FAIL (4) / FAIL (1))
 UNIFY       FAIL  (FAIL / FAIL / FAIL / FAIL)
@@ -12,7 +12,7 @@ SNOWFLY     PASS  (PASS)
 SKISEL      PASS  (PASS)
 PILOT       FAIL  (PASS / PASS / FAIL)
 
-Counts by gate: 3 PASS (SKISFLY, SNOWFLY, SKISEL), 5 FAIL (NINESTRIPS 1 of 10 shards, ALTIPORT 4 of 4, UNIFY 4 of 4, WS109 1 of 4, PILOT 1 of 3), 1 NO VERDICT (SKISARDENT CUT at 1800 s).
+Counts by gate: 3 PASS (SKISFLY, SNOWFLY, SKISEL), 6 FAIL (SKISARDENT 3 rows [re-run alone], NINESTRIPS 1 of 10 shards, ALTIPORT 4 of 4, UNIFY 4 of 4, WS109 1 of 4, PILOT 1 of 3), 0 NO VERDICT.
 
 =========== each FAIL gate's last 40 lines ===========
 ----- NINESTRIPS (last 40 lines of its block)
@@ -269,3 +269,31 @@ the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi,
 [run_gates] 28/29 jobs done · running SKISEL 1495 s
 
 Note: run alone on this 4-core cloud box except for small jobs; wall 15438 s.
+
+
+=========== SKISARDENT re-run alone (the 3 h runner copy: run_gates.js with the 1800 s default timeout raised to 10800 s, untracked, the gate unchanged), the whole output ===========
+run_gates_long.js made: exit 0
+cmd: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISARDENT  (UTC start 2026-12-22T11:40:29Z)
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"DOWNWIND","t":1500,"maxSkiSinkCm":3.8,"maxSoftZcm":3.8,"skiPos":[],"landing":null,"stopLeft":null,"wallS":2248}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":73.8,"maxSkiSinkCm":18.9,"maxSoftZcm":18.9,"skiPos":[0.98],"roll":63,"vLiftoff":22.2,"tRoll":34.4,"holdSlide":14.5,"to15m":269,"stripLeftAtLiftoff":119,"wallS":363}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"DOWNWIND","t":1500,"maxSkiSinkCm":0,"maxSoftZcm":0,"skiPos":[],"landing":null,"stopLeft":null,"wallS":2234}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":129,"maxSkiSinkCm":0.7,"maxSoftZcm":0.7,"skiPos":[1],"roll":63,"vLiftoff":28.1,"tRoll":87.4,"holdSlide":15.4,"to15m":225,"stripLeftAtLiftoff":113,"wallS":643}
+  FAIL POWDER, LANDING uphill: the skis down at the touchdown (), undefined m in at undefined m/s, run undefined m, stopped with null m left, no damage
+  FAIL ...the skis in powder: a 3.8 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 63 m (119 m of the strip left), 15 m over the lift-off point at 269 m, no damage
+  ok   PACKED, TAKE-OFF: off in 63 m (113 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (3)
+(exit code 1)
+
+──────── summary ────────
+SKISARDENT FAIL  2284.7 s
+total           2284.7 s
+
+BATTERY: FAIL — never deliver red.
+exit 1 (UTC end 2026-12-22T12:18:34Z)
+
+NOTE: both landing legs (powder and packed) end in DOWNWIND at t 1500 s with no landing record (landing null), so the landing rows read undefined/null: the pilot never landed in the 1500 s the gate gives it. Read from the JSON rows above, not a judgement of the gate.

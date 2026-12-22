@@ -1,0 +1,23 @@
+run_gates_long.js made: exit 0
+cmd: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISARDENT  (UTC start 2026-12-22T11:40:29Z)
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"DOWNWIND","t":1500,"maxSkiSinkCm":3.8,"maxSoftZcm":3.8,"skiPos":[],"landing":null,"stopLeft":null,"wallS":2248}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":73.8,"maxSkiSinkCm":18.9,"maxSoftZcm":18.9,"skiPos":[0.98],"roll":63,"vLiftoff":22.2,"tRoll":34.4,"holdSlide":14.5,"to15m":269,"stripLeftAtLiftoff":119,"wallS":363}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"DOWNWIND","t":1500,"maxSkiSinkCm":0,"maxSoftZcm":0,"skiPos":[],"landing":null,"stopLeft":null,"wallS":2234}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":129,"maxSkiSinkCm":0.7,"maxSoftZcm":0.7,"skiPos":[1],"roll":63,"vLiftoff":28.1,"tRoll":87.4,"holdSlide":15.4,"to15m":225,"stripLeftAtLiftoff":113,"wallS":643}
+  FAIL POWDER, LANDING uphill: the skis down at the touchdown (), undefined m in at undefined m/s, run undefined m, stopped with null m left, no damage
+  FAIL ...the skis in powder: a 3.8 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 63 m (119 m of the strip left), 15 m over the lift-off point at 269 m, no damage
+  ok   PACKED, TAKE-OFF: off in 63 m (113 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (3)
+(exit code 1)
+
+──────── summary ────────
+SKISARDENT FAIL  2284.7 s
+total           2284.7 s
+
+BATTERY: FAIL — never deliver red.
+exit 1 (UTC end 2026-12-22T12:18:34Z)
