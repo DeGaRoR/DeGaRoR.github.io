@@ -297,3 +297,9 @@ GATE STOL: FAIL
 [run_gates] 7/23 jobs done · running ALTIPORT/0 1006 s, ALTIPORT/1 915 s
 [run_gates] 7/23 jobs done · running ALTIPORT/0 1036 s, ALTIPORT/1 945 s
 [run_gates] 7/23 jobs done · running ALTIPORT/0 1066 s, ALTIPORT/1 975 s
+[run_gates] 7/23 jobs done · running ALTIPORT/0 1096 s, ALTIPORT/1 1005 s
+[run_gates] 8/23 jobs done · running ALTIPORT/1 1035 s, ALTIPORT/2 22 s
+[run_gates] 8/23 jobs done · running ALTIPORT/1 1065 s, ALTIPORT/2 52 s
+[run_gates] 8/23 jobs done · running ALTIPORT/1 1095 s, ALTIPORT/2 82 s
+[run_gates] 8/23 jobs done · running ALTIPORT/1 1125 s, ALTIPORT/2 112 s
+[run_gates] 8/23 jobs done · running ALTIPORT/1 1155 s, ALTIPORT/2 142 s
