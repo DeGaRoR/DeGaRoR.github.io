@@ -35,8 +35,8 @@ PATCHBOUNDS   p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 PASS | side
 WORLDRENDER   p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 PASS | sidecap-3 not run | master(sidelate-1 br) PASS
 COMMITHYGIENE p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 PASS | sidecap-3 not run | master(sidelate-1 br) PASS
 BUILT         p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 PASS | sidecap-3 not run | master(sidelate-1 br) PASS
-PATCHWORKER   p36-2 PENDING | road-side(sidelate-1 br) PASS | sidecap-1 not run | sidecap-3 not run | master(sidelate-1 br) PASS
+PATCHWORKER   p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 not run | sidecap-3 not run | master(sidelate-1 br) PASS
 
-rows red on p36-2 but on no road-side tip: none so far
+rows red on p36-2 but on no road-side tip: NONE
 
-totals (p36-2): 6 PASS, 2 FAIL, 1 PENDING; RUNNING
+totals (p36-2): 7 PASS, 2 FAIL; DONE

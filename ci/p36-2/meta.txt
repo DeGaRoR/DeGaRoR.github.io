@@ -4,3 +4,5 @@ start UTC: 2026-12-22T17:03:27Z  nproc: 4  node: v22.24.0
 from flyDiy/ (built files never committed): node tools/build.js ; node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=PAVEMENT,STRIPINC,CONTACT,TERRAINMATCH,PATCHBOUNDS,WORLDRENDER,COMMITHYGIENE,BUILT ; then node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=PATCHWORKER (alone)
 comparison: road-side's tips = sidelate-1 branch side (ac0ea8277, all these gates) + sidecap-1 (f8e7df6dc) + sidecap-3 (10914f8f8, PAVEMENT/CONTACT/TERRAINMATCH); master 8dec759d6 = sidelate-1's master log; no new master run
 box: master's TOUR (reds-tour-m-1, a non-landing job) was running beside it at the start; a watcher kills that TOUR run if MemAvailable < 1.2 GB, to keep this job whole
+end UTC: 2026-12-22T17:31:55Z
+end UTC: 2026-12-22T17:32:34Z
