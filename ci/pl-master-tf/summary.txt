@@ -1,4 +1,4 @@
-job pl-master-tf @ 28eb53644d1633992c9a4fd50a2f758dd4221a6e — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+job pl-master-tf @ 28eb53644d1633992c9a4fd50a2f758dd4221a6e — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########

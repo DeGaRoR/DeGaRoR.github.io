@@ -1,7 +1,7 @@
 job: pl-master-tf
 sha: 28eb53644d1633992c9a4fd50a2f758dd4221a6e (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 
 [g1]
 start 2026-12-22T06:11:42Z
