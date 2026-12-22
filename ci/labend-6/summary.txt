@@ -1,4 +1,9 @@
-DONE 2026-12-22T08:51:37Z: ### command exit 1. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+DONE 2026-12-22T08:51:37Z. labend-6 c2725ff60 (claude/lab-nearest-end), no build (committed); one run_gates call as given, --jobs=2 --verbose. Verdicts from each gate's own GATE line.
+
+UNIFY: ALL FOUR SHARDS PRINTED ONLY TABLE - UNIFY shard 0/4: TABLE only; 1/4: TABLE only; 2/4: TABLE only; 3/4: TABLE only.
+  CAUSE: a WORKER-10 runner bug, not the branch. My job template put the gate list in the environment as ONLY=<list> (meant for my summarizer), and _unify_check.js runs a row only if process.env.ONLY is unset or equals that row's id, so every flight row was skipped. (GLIDE reads ONLY too; it is not in this list.)
+  So the UNIFY PASS below is NOT a verdict on the flight rows. UNIFY is being re-run alone in the same worktree with ONLY unset: unify.log + an updated line here when it ends. The other 7 gates do not read ONLY.
+
 TESTFIELD PASS
 LABEND PASS
 LINEUP FAIL | first failing line: FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
@@ -18,6 +23,3 @@ BUILT PASS
 COMMITHYGIENE PASS
 
 TOTALS: 6 PASS, 2 FAIL, 0 NO VERDICT, 0 SKIPPED (of 8)
-
-Log section lines:
-### command exit 1
