@@ -1,4 +1,4 @@
-job a0-hp-5 @ a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 — PARTIAL: 10 batch(es) ended (auto-pushed as each ends)
+job a0-hp-5 @ a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 — PARTIAL: 11 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -64,6 +64,20 @@ the gates' own lines:
    GATE DERIVED: PASS
      FAIL list:106 Spitfire (WIP)
 
+== L11: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L11.sh | start 2026-12-22T03:20:03Z | end 2026-12-22T04:03:56Z rc=0
+the gates' own lines:
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+
 == restarts
    2026-12-22T03:19:24Z: the container restarted at about 03:1xZ, stopping line 11 one aeroplane in (list:111 had just started; its partial log kept as L11_cut_by_restart.log, not read for any verdict). HEAD checked again after the restart (line 2's own test: 'HEAD checked'). Line 11 runs again whole; lines 1-10 stand as run.
 
@@ -119,6 +133,19 @@ the gates' own lines:
    DERIVED list:110: PASS (exit 0)
    DERIVED list:54: PASS (exit 0)
 
+-- L11: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L11.sh | end 2026-12-22T04:03:56Z rc=0
+   DERIVED list:111: PASS (exit 0)
+   DERIVED list:97: PASS (exit 0)
+   DERIVED list:107: PASS (exit 0)
+   DERIVED list:58: PASS (exit 0)
+   DERIVED list:18: PASS (exit 0)
+   DERIVED list:104: PASS (exit 0)
+   DERIVED list:27: PASS (exit 0)
+   DERIVED list:57: PASS (exit 0)
+   DERIVED list:105: PASS (exit 0)
+   DERIVED list:21: PASS (exit 0)
+   DERIVED list:24: PASS (exit 0)
+
 ==== L01 ====
 (no gate sections: probe output, see the log)
 
@@ -151,6 +178,9 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 (no gate sections: probe output, see the log)
 
 ==== L10 ====
+(no gate sections: probe output, see the log)
+
+==== L11 ====
 (no gate sections: probe output, see the log)
 
 ==== L11_cut_by_restart ====
