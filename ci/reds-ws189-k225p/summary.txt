@@ -1,1 +1,26 @@
-DONE 2026-12-22T21:09:10Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+DONE. reds-ws189-k225p (* A0 REDS) ref 41edf5728: ci/reds-ws189/ksweep.sh as given, WV=7, WS189P=1, KS="2.25" x DS="1.0 1.25 1.5 1.75 2.0" (one build, uncommitted; the DRIFT knob took: grep count 1). sweep.txt ends 'END 0'. Files: reds-ws189-k225p/{sweep.txt, V*_K*_C*_D*.log, trace.txt, build.log}.
+
+run | GATE OBSTACLE | FAIL rows (word for word) | the wall row
+V7_K2.25_C1_P1_D1.0 | PASS |  | 1.46 m/s into / off
+V7_K2.25_C1_P1_D1.25 | PASS |  | 1.46 m/s into / off
+V7_K2.25_C1_P1_D1.5 | PASS |  | 1.46 m/s into / off
+V7_K2.25_C1_P1_D1.75 | PASS |  | 1.46 m/s into / off
+V7_K2.25_C1_P1_D2.0 | PASS |  | 1.46 m/s into / off
+
+== sweep.txt, whole ==
+build exit 0
+1
+V7 K2.25 C1 P1 D1.0 exit 0 |  wall: 1.46 m/s into / off
+V7 K2.25 C1 P1 D1.25 exit 0 |  wall: 1.46 m/s into / off
+V7 K2.25 C1 P1 D1.5 exit 0 |  wall: 1.46 m/s into / off
+V7 K2.25 C1 P1 D1.75 exit 0 |  wall: 1.46 m/s into / off
+V7 K2.25 C1 P1 D2.0 exit 0 |  wall: 1.46 m/s into / off
+END 0
+
+== trace.txt, whole ==
+V7 K2.25 C- P1 D1.0 pid 31417 {"n":0,"fyMax":0,"at":null}
+V7 K2.25 C- P1 D1.0 pid 31405 {"n":785,"fyMax":125.50409617897581,"at":[107,"WB",0.5,0.0041,-0.839],"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0717,"node":[49,"WF"],"n":389},"float":{"max":0.0837,"node":[151,"HLK"],"n":23659}}}
+V7 K2.25 C- P1 D1.25 pid 31472 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0717,"node":[49,"WF"],"n":389},"float":{"max":0.0973,"node":[151,"HLK"],"n":19906}}}
+V7 K2.25 C- P1 D1.5 pid 31627 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0717,"node":[49,"WF"],"n":389},"float":{"max":0.111,"node":[151,"HLK"],"n":18359}}}
+V7 K2.25 C- P1 D1.75 pid 31686 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0717,"node":[49,"WF"],"n":389},"float":{"max":0.1263,"node":[151,"HLK"],"n":23171}}}
+V7 K2.25 C- P1 D2.0 pid 31832 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0717,"node":[49,"WF"],"n":389},"float":{"max":0.1452,"node":[151,"HLK"],"n":21970}}}
