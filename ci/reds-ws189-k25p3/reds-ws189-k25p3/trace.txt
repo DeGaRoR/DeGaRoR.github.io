@@ -1,2 +1,4 @@
 V7 K2.5 C- P3 D1.0 pid 2230 {"n":0,"fyMax":0,"at":null}
 V7 K2.5 C- P3 D1.0 pid 1919 {"n":161,"fyMax":84.29268933393503,"at":[106,"WB",0.5,0.0005,-1.27],"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0688,"node":[49,"WF"],"n":378},"float":{"max":0.0803,"node":[151,"HLK"],"n":21114}}}
+V7 K2.5 C- P3 D1.25 pid 2328 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0688,"node":[49,"WF"],"n":378},"float":{"max":0.0933,"node":[151,"HLK"],"n":18884}}}
+V7 K2.5 C- P3 D1.5 pid 2499 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0688,"node":[49,"WF"],"n":378},"float":{"max":0.1064,"node":[151,"HLK"],"n":17647}}}
