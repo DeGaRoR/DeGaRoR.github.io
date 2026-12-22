@@ -26,6 +26,8 @@ LINE 11/26 start 11:19:34, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 11 exit 1, 795 s | 8 GATE lines, 1 FAIL
 LINE 12/26 start 11:32:52, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WETFX-PAGE,TREEHIT,GARAGETAPS,CTXRESTORE,COMPSTEPS,DMGWALL
 LINE 12 exit 1, 2135 s | 6 GATE lines, 2 FAIL
+LINE 13/26 start 12:08:30, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,SOAR,SNOWFLY,PREMCOOK
+LINE 13 exit 1, 906 s | 4 GATE lines, 2 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -329,10 +331,11 @@ LINE 12 exit 1, 2135 s | 6 GATE lines, 2 FAIL
   DMGWALL          FAIL       line 12: GATE DMGWALL: FAIL
         FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
         FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
-  FREIGHT          NOT RUN YET (line 13)
-  SOAR             NOT RUN YET (line 13)
-  SNOWFLY          NOT RUN YET (line 13)
-  PREMCOOK         NOT RUN YET (line 13)
+  FREIGHT          FAIL       line 13: GATE FREIGHT: FAIL (2 of 2570)
+  SOAR             PASS       line 13: GATE SOAR: PASS
+  SNOWFLY          PASS       line 13: GATE SNOWFLY: PASS
+  PREMCOOK         FAIL       line 13: GATE PREMCOOK: FAIL
+        FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
   INSTANTREL       NOT RUN YET (line 14)
   GEN              NOT RUN YET (line 14)
   FLOATSCLASSIC-WATER NOT RUN YET (line 14)
@@ -351,4 +354,4 @@ LINE 12 exit 1, 2135 s | 6 GATE lines, 2 FAIL
   OPENORDER        NOT RUN YET (line 24)
   DMGDETERMINISM   NOT RUN YET (line 25)
 
-SO FAR: PASS 96 / FAIL 6 / NO VERDICT 0
+SO FAR: PASS 98 / FAIL 8 / NO VERDICT 0
