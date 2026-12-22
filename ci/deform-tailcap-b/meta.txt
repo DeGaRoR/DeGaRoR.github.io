@@ -1,0 +1,11 @@
+job: deform-tailcap-b
+ref: c5fa383edab815a5281e52799a6761ff5f0c74e8
+HEAD (checked out, detached): c5fa383edab815a5281e52799a6761ff5f0c74e8
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T06:17:12Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  echo "### WORKER-10: the BIPLANE runs are TIMED (test_biplane.js: PERF and \"a biplane builds in under 3x the stock\", a wall-clock check): SKIPPED-TIMING on this shared, loaded, node-only worker. Everything else word for word."; cd flyDiy && for R in b5f499ef8 c5fa383ed a295de805; do echo "##### REF $R"; git checkout -q $R && node tools/build.js > /dev/null && grep -o "PHYSICS_V = [0-9]*\|GEN_CERT_V = [0-9]*" tools/flight_core.js | head -2; echo "### TAILCAP $R"; node tools/_tailcap_check.js; echo "### BIPLANE $R runs 1-3: SKIPPED-TIMING"; git checkout -q -- . ; done
+runner: WORKER-10 (cloud), node only
