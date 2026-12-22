@@ -1,0 +1,116 @@
+=== OPENORDER ===
+GATE OPENORDER: 36 rows
+  the page up, 231 s
+      1 Piper Cub after the page's own: 22 s, 0 errors, 12 layers drawn
+      2 Jodel D112 after Piper Cub: 27 s, 0 errors, 12 layers drawn
+      8 Chinook after Jodel D112: 25 s, 1 errors, 10 layers drawn
+      9 Stearman-alike after Chinook: 26 s, 0 errors, 13 layers drawn
+     10 Tiger Moth-alike after Stearman-alike: 35 s, 0 errors, 14 layers drawn
+     12 DC-3-alike after Tiger Moth-alike: 50 s, 0 errors, 12 layers drawn
+     25 PA-18 on floats after DC-3-alike: 42 s, 0 errors, 12 layers drawn
+     41 Super Petrel LS after PA-18 on floats: 61 s, 0 errors, 16 layers drawn
+     47 Carbon Cub SS after Super Petrel LS: 28 s, 0 errors, 11 layers drawn
+     50 Cessna 172 after Carbon Cub SS: 36 s, 0 errors, 12 layers drawn
+     53 Ruckus Solo 103 after Cessna 172: 22 s, 0 errors, 11 layers drawn
+     54 Ruckus Back-Country after Ruckus Solo 103: 18 s, 0 errors, 11 layers drawn
+     61 Electric trainer after Ruckus Back-Country: 28 s, 0 errors, 11 layers drawn
+     85 Archaeopteryx-alike after Electric trainer: 32 s, 0 errors, 12 layers drawn
+     97 LS4-alike after Archaeopteryx-alike: 25 s, 0 errors, 10 layers drawn
+      6 Twin busher floats 4b after LS4-alike: 67 s, 0 errors, 13 layers drawn
+     13 STOL Cub after Twin busher floats 4b: 25 s, 1 errors, 11 layers drawn
+     17 ugly bi after STOL Cub: 41 s, 0 errors, 14 layers drawn
+     18 mosquito after ugly bi: 35 s, 0 errors, 12 layers drawn
+     21 pusherLight after mosquito: 23 s, 1 errors, 11 layers drawn
+     22 twinBoomFail after pusherLight: 22 s, 0 errors, 13 layers drawn
+     23 B-ITES after twinBoomFail: 28 s, 0 errors, 12 layers drawn
+     27 Ultralight twin on floats after B-ITES: 51 s, 0 errors, 12 layers drawn
+     26 Client Cub after Ultralight twin on floats: 29 s, 0 errors, 12 layers drawn
+     57 PC-6 Turbo Porter after Client Cub: 39 s, 0 errors, 12 layers drawn
+     58 PC-6 on Wiplines after PC-6 Turbo Porter: 91 s, 0 errors, 12 layers drawn
+    102 Beaver after PC-6 on Wiplines: 34 s, 0 errors, 11 layers drawn
+    103 Christen Eagle after Beaver: 34 s, 0 errors, 14 layers drawn
+    104 Lazair after Christen Eagle: 33 s, 0 errors, 9 layers drawn
+    105 Mini-Max after Lazair: 22 s, 0 errors, 11 layers drawn
+    106 Spitfire (WIP) after Mini-Max: 42 s, 0 errors, 13 layers drawn
+    107 Chinook STOL after Spitfire (WIP): 33 s, 0 errors, 10 layers drawn
+    108 Garage Touring Prototype after Chinook STOL: 32 s, 0 errors, 12 layers drawn
+    109 PA-28 Cherokee after Garage Touring Prototype: 41 s, 0 errors, 12 layers drawn
+    110 Pipistrel Starter after PA-28 Cherokee: 24 s, 0 errors, 12 layers drawn
+    111 Risen after Pipistrel Starter: 31 s, 0 errors, 11 layers drawn
+  PASS 111 Risen: the same after Pipistrel Starter and after Risen
+  PASS 110 Pipistrel Starter: the same after PA-28 Cherokee and after Risen
+  PASS 109 PA-28 Cherokee: the same after Garage Touring Prototype and after Pipistrel Starter
+  PASS 108 Garage Touring Prototype: the same after Chinook STOL and after PA-28 Cherokee
+  FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+         errors.0: absent | "prop: through the body (3 points), through the rod boom (59 mm of blade past it)"
+         drawn.eng.lo.1: 0.1605 | 0.0825
+         drawn.eng.hi.1: 1.3581 | 1.2801
+         spec.engines.0.y: 1.1148844903082218 | 1.0368844903082217
+  PASS 106 Spitfire (WIP): the same after Mini-Max and after Chinook STOL
+  PASS 105 Mini-Max: the same after Lazair and after Spitfire (WIP)
+  FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: 0.1353 | 0.0493
+         drawn.eng.hi.1: 1.1887 | 1.1027
+         spec.engines.0.y: 1.2532839796185022 | 1.1672839796185022
+         spec.engines.1.y: 1.2532839796185022 | 1.1672839796185022
+  PASS 103 Christen Eagle: the same after Beaver and after Lazair
+  FAIL 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -1.0477 | -0.9837
+         drawn.eng.hi.1: 0.8623 | 0.9263
+         spec.engines.0.y: 0.5915327247447825 | 0.6555327247447824
+  PASS 58 PC-6 on Wiplines: the same after PC-6 Turbo Porter and after Beaver
+  PASS 57 PC-6 Turbo Porter: the same after Client Cub and after PC-6 on Wiplines
+  PASS 26 Client Cub: the same after Ultralight twin on floats and after PC-6 Turbo Porter
+  PASS 27 Ultralight twin on floats: the same after B-ITES and after Client Cub
+  PASS 23 B-ITES: the same after twinBoomFail and after Ultralight twin on floats
+  PASS 22 twinBoomFail: the same after pusherLight and after B-ITES
+  FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+         errors.0: "prop: through the rod boom (18 mm of blade past it)" | absent
+         drawn.eng.lo.1: -0.4578 | -0.3888
+         drawn.eng.hi.1: 1.1322 | 1.2012
+         spec.engines.0.y: 0.9753572155608696 | 1.0443572155608698
+  PASS 18 mosquito: the same after ugly bi and after pusherLight
+  PASS 17 ugly bi: the same after STOL Cub and after mosquito
+  PASS 13 STOL Cub: the same after Twin busher floats 4b and after ugly bi
+  PASS 6 Twin busher floats 4b: the same after LS4-alike and after STOL Cub
+  PASS 97 LS4-alike: the same after Archaeopteryx-alike and after Twin busher floats 4b
+  FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -0.596 | -0.508
+         drawn.eng.hi.1: 0.354 | 0.442
+         spec.engines.0.y: 0.3102214293918418 | 0.39822142939184174
+  PASS 61 Electric trainer: the same after Ruckus Back-Country and after Archaeopteryx-alike
+  FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -0.5393 | -0.7433
+         drawn.eng.hi.1: 0.8281 | 0.6241
+         spec.engines.0.y: 0.7054480511168608 | 0.5014480511168609
+  FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -0.8369 | -1.0409
+         drawn.eng.hi.1: 0.7631 | 0.5591
+         spec.engines.0.y: 0.7054480511168608 | 0.5014480511168609
+  PASS 50 Cessna 172: the same after Carbon Cub SS and after Ruckus Solo 103
+  PASS 47 Carbon Cub SS: the same after Super Petrel LS and after Cessna 172
+  PASS 41 Super Petrel LS: the same after PA-18 on floats and after Carbon Cub SS
+  PASS 25 PA-18 on floats: the same after DC-3-alike and after Super Petrel LS
+  PASS 12 DC-3-alike: the same after Tiger Moth-alike and after PA-18 on floats
+  PASS 10 Tiger Moth-alike: the same after Stearman-alike and after DC-3-alike
+  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -1.2244 | -1.0724
+         drawn.eng.hi.1: 1.2756 | 1.4276
+         spec.engines.0.y: 0.49235242281886465 | 0.6443524228188646
+  FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+         errors.0: "prop: through the body (3 points), through the rod boom (48 mm of blade past it)" | absent
+         drawn.eng.lo.1: 0.0844 | 0.2364
+         drawn.eng.hi.1: 1.282 | 1.434
+         spec.engines.0.y: 1.0448844903082217 | 1.1968844903082219
+         spec.tail.stabH: 0.05160263796725616 | 0.05160263796725608
+  PASS 2 Jodel D112: the same after Piper Cub and after Chinook
+  PASS 1 Piper Cub: the same after the page's own and after Jodel D112
+  2665 s
+GATE OPENORDER: FAIL (9)
+(exit code 1)
+
+──────── summary ────────
+OPENORDER FAIL  2665.5 s
+total           2665.5 s
+
+BATTERY: FAIL — never deliver red.

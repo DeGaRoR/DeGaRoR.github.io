@@ -48,6 +48,8 @@ LINE 22/26 start 15:17:10, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 22 exit 1, 482 s | 1 GATE lines, 1 FAIL
 LINE 23/26 start 15:25:16, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
 LINE 23 exit 1, 1031 s | 1 GATE lines, 1 FAIL
+LINE 24/26 start 15:42:30, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
+LINE 24 exit 1, 2665 s | 1 GATE lines, 1 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -432,7 +434,16 @@ LINE 23 exit 1, 1031 s | 1 GATE lines, 1 FAIL
         INSTANT   FAIL  1030.8 s
         total           1030.8 s
         BATTERY: FAIL — never deliver red.
-  OPENORDER        NOT RUN YET (line 24)
+  OPENORDER        FAIL       line 24: GATE OPENORDER: FAIL (9)
+        FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+        FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+        FAIL 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+        FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
   DMGDETERMINISM   NOT RUN YET (line 25)
 
-SO FAR: PASS 108 / FAIL 13 / NO VERDICT 0
+SO FAR: PASS 108 / FAIL 14 / NO VERDICT 0
