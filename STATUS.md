@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy
-- updated: 2026-12-22T18:34:59Z (UTC)
+- state: busy (2 jobs)
+- updated: 2026-12-22T18:53:26Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-h-pre-1 (from * A0 REDS; LANDING pre-check, 669c6b917, build + 8 gates)
-- last progress: 18:34Z reds-ws189-k175 FINISHED; reds-h-pre-1: 0/14 jobs done · running SIMWORKER-EDGES 2042 s
+- running job: reds-h-pre-1 (LANDING pre-check, 669c6b917) AND reds-ws189-k125c20 (090c14161 sweep)
+- last progress: 18:53Z reds-h-pre-1: 1/14 jobs done · running INSTANT 586 s, TOUR/0 586 s; k125c20 started
 - queue: empty
 
 ## Finished jobs
