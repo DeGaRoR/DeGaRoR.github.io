@@ -3,3 +3,6 @@ patch 252 lines, start 16:08:55
 c3c35c5d2 exit 0 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.49 m/s into / off the wall; along its face 0.  ok beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)  | hp-test-3: merge the hp-test gate tree (73ecdd7c5)
 d5989519e exit 0 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.49 m/s into / off the wall; along its face 0.  ok beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)  | hp-test-3: merge perf-aerostep-3 (2e118528d)
 653ea66fc exit 0 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.49 m/s into / off the wall; along its face 0.  ok beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)  | hp-test-3: merge a0-skis-1 (7972210de, WS-247)
+1fc21c4e9 exit 0 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.49 m/s into / off the wall; along its face 0.  ok beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)  | hp-test-3: merge a0-slope-1 (535b4692c)
+done 16:27:18
+END 0
