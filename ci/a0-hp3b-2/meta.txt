@@ -4,3 +4,5 @@ worker WORKER-6, nproc 4, node v22.24.0; one lane: nothing ran beside it
 SKIPPED (node-only worker; taken out of their lines, nothing else in the commands changed): 
 start 2026-12-22T18:32:33Z
 L01: 2026-12-22T18:32:33Z -> 2026-12-22T18:32:33Z exit 0: git fetch -q origin master:refs/remotes/origin/master
+L02: 2026-12-22T18:32:38Z -> 2026-12-22T18:32:38Z exit 0: test "$(git rev-parse HEAD)" = "983b725faaef0f35d65b0e34f606bcf24248b146" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+HEAD 983b725faaef0f35d65b0e34f606bcf24248b146, checked (2026-12-22T18:32:38Z)
