@@ -1,0 +1,3 @@
+DONE openfus-p3: exit 0 (a probe, not a gate: the full output is run.log)
+
+ref 89b72031a044c38342a0ffa76b0782e7a99acf58 (claude/garage-openfus-wip), no build. From the repo root: node --max-old-space-size=4096 flyDiy/tools/_openfus_probe3.js (side-run beside the box queue).
