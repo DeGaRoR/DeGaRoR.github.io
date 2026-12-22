@@ -204,3 +204,23 @@ twinFloats
 112 checks, 2 failed, 533 s
 GATE DMGWALL: FAIL
 (exit code 1)
+=== COMPSTEPS ===
+GATE COMPSTEPS - build ff02daf9c9f2; inline {"on":false,"used":false}, steps {"on":true,"used":true}
+0. the workers' switches: inline stripw off, patchw off, roadw off | steps stripw off, patchw off, roadw off
+1. the standing premises while the steps ran: looked at 571 yields, 0 without them; swapped at the end
+2. the overlay: aerodromes 33, animals 22, excludes 336, issues 7, items 195, links 1, objects 430, parks 0, plots 427, trees 3557, runways 33 - 11 of 11 hash the same
+   the world's aerodromes: 33 / 33, the same; the zones' memo: inline {"gen":1,"hits":5,"misses":22}, steps {"gen":1,"hits":5,"misses":22}
+3. family           meshes    vertices   triangles   digest inline      digest steps
+   far terrain          16      571428     1078272   cfd8bf2d47ad9a13   cfd8bf2d47ad9a13
+   pave                 16      697569     1352440   335f5fc6fdba6e0e   335f5fc6fdba6e0e
+   pavement             56     2004425     2142351   7fb7234a9934aa35   7fb7234a9934aa35
+   poles               251      480400      886592   105849a62e36f26e   105849a62e36f26e
+   premises:patch     1437     7236397    13212208   a5649bfb9e1b0eb1   a5649bfb9e1b0eb1
+   rail                143     3426054     1142018   306b4bf132a4430b   306b4bf132a4430b
+   road                 45     2965201     2159100   14066aee7e6ffd3a   14066aee7e6ffd3a
+   town:far             13       12240        6424   fe00afb01e3a1f89   fe00afb01e3a1f89
+   townkit               2     1232338      664232   30bc9202227a2f38   30bc9202227a2f38
+   the build's big texture uploads: 4 / 4, the same bytes (3095x3920 24264800 780b59d99cbde72f, 3095x3920 48529600 0b4d239846d5b666, 3095x3920 48529600 25808215dbf012ea, 3095x3920 48529600 4f1e60d510fe5e2b)
+4. REPORT (node ms): inline, the one task 10169.8 ms | in steps: 572 steps, 8679 ms in all, the longest 252 ms (a site), 101 over 20 ms, 13 over 50 ms
+   by label (n, sum, longest): a site 153 / 1835 / 252 | the roads 1 / 209 / 209 | a station 6 / 894 / 199 | the shelves 1 / 160 / 160 | the swap 1 / 138 / 138 | a wood 209 / 3588 / 50 | plots 186 / 1730 / 46 | the overlay 1 / 40 / 40 | the built links 7 / 56 / 17 | the renderer (make) 1 / 11 / 11 | the runways 1 / 11 / 11 | the records 1 / 6 / 6 | the placement 1 / 1 / 1 | the links 1 / 0 / 0 | the wood 1 / 0 / 0 | the parks 1 / 0 / 0
+GATE COMPSTEPS: PASS
