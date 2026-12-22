@@ -10,3 +10,7 @@ browser gates dropped from their --only lines (NODE ONLY worker): DMGCERTCOST (l
 2026-12-22T03:58:19Z line 2 end
 2026-12-22T03:58:22Z line 3 start: --jobs=2 --only=ALTIPORT,TAXICLEAR,RETRACT,FLEET,PLANEFICHE,FLOATS,SIMWORKER-START,HULLOVER
 2026-12-22T05:03:32Z line 3 end
+2026-12-22T05:03:35Z line 4 start: --jobs=2 --only=SOAR,SNOWFLY,GEN,FLOATSCLASSIC-WATER,DMGDRIVE,SKISARDENT,WS109,TREECRASH
+2026-12-22T07:06:33Z line 8 start (here): --jobs=1 --only=CERTPACE
+2026-12-22T07:06:33Z line 8 end
+2026-12-22T07:21:50Z line 4 end (loop stopped; lines 5-7 split to helpers, line 8 here)

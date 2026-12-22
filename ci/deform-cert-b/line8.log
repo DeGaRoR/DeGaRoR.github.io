@@ -1,0 +1,23 @@
+cmd: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CERTPACE
+=== CERTPACE ===
+ok   1a held between two cases: no case moves over 200 turns, the job kept on a timer, nothing posted  (cases 2 -> 2, timers 1, posted 0)
+  ok   1b let go: it finishes and posts its answer once  (cases 5, posted 1)
+  ok   1c a 'pace' only paces: it returns before any job is replaced
+  ok   2. certPace found in app.js
+  ok   2a a flight at real time (dilation 1) never holds it  (0 posts)
+  ok   2b behind real time (dilation 0.5): one hold, posted once over 20 s  ([{"kind":"pace","hold":true}])
+  ok   2c back at real time for 4 s: still held
+  ok   2d past 5 s at real time: let go (a quick machine runs it as before)  ({"kind":"pace","hold":false})
+  ok   2e held again, then the garage lets it go at once  (4 posts)
+  ok   2f a replaced job (a new thread, unheld) is held afresh, not believed held  (5 -> 6)
+  ok   2g a finished job clears the hold; the holds are in the flight log ('cert' events) and counted  (held 28100 ms over 4 holds)
+  ok   3a the frame paces the certificate while one is on its way
+  ok   3b CERT_STATE says whether it is held, how often and for how long
+GATE CERTPACE: PASS
+
+──────── summary ────────
+CERTPACE  PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS
+exit 0
