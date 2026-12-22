@@ -360,6 +360,7 @@ const ENG_DEFAULT = {
   headR: 1.46,             // head diameter / bore
   caseK: 1.0,              // scales the derived crankcase radius
   cylK: 1.85,              // cylinder projection beyond the stroke, / bore
+  coverStyle: 0,           // the rocker cover plate: 0 the generic pillow, 1-3 a maker's flat plate (_eng_mesh.js COVER_REAL)
   sump: 0.55,              // sump + induction depth below the case, / caseR
   pitch: 1.30,             // station spacing / bore
   flangeR: 0.44, flangeLen: 0.055,   // prop flange, metres for the length

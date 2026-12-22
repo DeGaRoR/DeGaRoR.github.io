@@ -164,6 +164,7 @@ const EM = (() => {
     case: 'emCase', ridge: 'emRidge', sump: 'emSump', acc: 'emAcc',
     pad: 'emPad',
     barrel: 'emBarrel', fin: 'emFin', head: 'emHead', rocker: 'emRocker',
+    headFin: 'emHeadFin',   // the head's fins: the heads' finish row, not the barrels' (21 Dec)
     rod: 'emRod', intake: 'emIntake', exhaust: 'emExhaust',
     plug: 'emPlug', ceramic: 'emCeramic', lead: 'emLead',
     mag: 'emMag', cap: 'emMagCap',
@@ -196,6 +197,62 @@ const EM = (() => {
   // -------------------------------------------------------------------------
   // BUILD
   // -------------------------------------------------------------------------
+  // THE MAKERS' ROCKER COVERS (21 Dec 2026, the user: "a good cylinder plate, as flat as realistic"), per bore. Sources
+  // (v verified, s secondary, d derived from a scaled drawing, about 5 %): Lycoming installation manuals 60297-43
+  // (O-540-A4E5, parallel valve) and 60297-45 (IO-540-AG1A5, angle valve), their front and side views scaled off the
+  // printed 33.37 / 34.25 in widths and the 4.75 in propeller bolt circle; supplier listings for the gasket 06B26669
+  // (6 x 6 in), the cover LW-15330 (6 x 5.5 x 2 in) and Continental's 658002 (IO-550, 6.38 x 3 x 1.25 in).
+  //   fa / up    the plate's outline along the crank / across the bank (up on a boxer)        d (1, 2) s (3)
+  //   (on the drawings the Lycoming plates sit high, +3.7 / -1.8 in about the axis: DRAWN ON THE AXIS, the user, 21 Dec:
+  //   "the octagonal ones do not line up with the cylinders")
+  //   depth      flange base to face (1: 1.4 in beyond a 0.3 in flange; 2: 0.5 in; 3: 1.25 in)  d / s - DRAWN 13 %
+  //              SLIMMER (the user, 21 Dec: "make them a tad slimmer"): 1 0.33 -> 0.287, 2 0.155 -> 0.135, 3 0.24 -> 0.209
+  //   top        2: the trapezoid's top, a share of its width (3.4 / 6.3 in)                    d
+  //   screws     6 on the parallel valve's octagon, 8 on the angle valve's                      d
+  //   cut        the octagon's corner cut, of the smaller side                                  d
+  // Continental 3: the listing gives no orientation; drawn long along the crank (UNVERIFIED, the user steers).
+  // Rotax 4 (912 / 914 / 915 / 916 family): Illustrated Parts Catalog 912/914 Ed4 R4 fig 72-20-00-3 - ONE central
+  // Allen screw M6x30 with its washer and O-ring, an O-ring seal 105 x 2.5 in the rim, "ROTAX" cast across (v); the size
+  // scaled off Installation Manual 912 Series Ed3 R0 figs 5.4 / 5.5 by its 576 mm width (d, about 5 mm): 108 mm along
+  // the crank x 93 mm, a rounded top and chamfered lower corners, 41 mm deep with its rim (-13 %: 0.45 of the 79.5 mm
+  // bore); its centre 15 mm below the axis on the drawing, DRAWN ON THE AXIS (the user).
+  const COVER_REAL = {
+    1: { name: 'Lycoming parallel valve', shape: 'oct', fa: 1.09, up: 1.06, depth: 0.287, flange: 0.06,
+         land: 0.13, draft: 0.03, cut: 0.26, screws: 6, screw0: 0.5 },
+    2: { name: 'Lycoming angle valve', shape: 'trap', fa: 1.23, top: 0.54, up: 1.06, depth: 0.135,
+         flange: 0.045, land: 0.12, draft: 0.02, cut: 0.16, screws: 8, screw0: 0.5 },
+    3: { name: 'Continental (IO-550)', shape: 'rect', fa: 1.215, up: 0.57, depth: 0.209, flange: 0.055,
+         land: 0.15, draft: 0.03, cut: 0.20, screws: 8, screw0: 0.5 },
+    4: { name: 'Rotax', shape: 'rotax', fa: 1.36, up: 1.17, depth: 0.45, flange: 0.11, land: 0.06, draft: 0.05,
+         cut: 0.30, cutTop: 0.34, screws: 0, centre: 1, screw0: 0.5 },
+  };
+  // the plate's outline, [along the crank, across the bank], centred: a polygon whose corners are cut (the octagon) and
+  // each resulting vertex softened by two points (no knife corner in the shading), the cut's midpoint kept; counter-clockwise
+  const coverOutline = (CV, b) => {
+    const hw = CV.fa * b / 2, hh = CV.up * b / 2, tw = (CV.top || 1) * CV.fa * b / 2;
+    const corners = CV.shape === 'trap' ? [[hw, -hh], [tw, hh], [-tw, hh], [-hw, -hh]]
+                                        : [[hw, -hh], [hw, hh], [-hw, hh], [-hw, -hh]];
+    const cutB = CV.cut * Math.min(CV.fa, CV.up) * b, cutT = (CV.cutTop || CV.cut) * Math.min(CV.fa, CV.up) * b;
+    const soft = (CV.shape === 'rotax' ? 0.07 : 0.03) * b, pts = [];
+    const n = corners.length;
+    const lerpTo = (p, q, d) => { const L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [p[0] + (q[0] - p[0]) * d / L, p[1] + (q[1] - p[1]) * d / L]; };
+    for (let i = 0; i < n; i++) {
+      const p = corners[i], pv = corners[(i + n - 1) % n], nx = corners[(i + 1) % n];
+      const cut = p[1] > 0 ? cutT : cutB;
+      const a = lerpTo(p, pv, cut), c = lerpTo(p, nx, cut);
+      // soften both new vertices (each between the long side and the cut)
+      // (and the cut's MIDPOINT: five points a corner, so the face's quad grid has its corners exactly on the cuts)
+      pts.push(lerpTo(a, pv, soft), lerpTo(a, c, soft), [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2], lerpTo(c, a, soft), lerpTo(c, nx, soft));
+    }
+    // fa / up are the OUTER sizes the sources give: the cuts and softening must not eat them (the trapezoid's slanted
+    // sides lost 13 mm on the IO-720) - stretch the cut outline back to them
+    let mx = 0, my = 0; for (const q of pts) { mx = Math.max(mx, Math.abs(q[0])); my = Math.max(my, Math.abs(q[1])); }
+    return pts.map(q => [q[0] * hw / (mx || hw), q[1] * hh / (my || hh)]);
+  };
+  // the plate's cost cap, triangles a cylinder (its box + the plate + its screws; GATE ENGHEADS): no dearer than the
+  // generic cover and its screws it replaces (1436 on the IO-360)
+  const PLATE_TRIS = 1500;
+
   function engMeshBuild(spec) {
     // ARCH COMPATIBILITY IS COERCED BEFORE RESOLVE (G24.15), so the
     // physics and the mesh always agree and no UI combination throws:
@@ -2394,7 +2451,7 @@ const EM = (() => {
                   0.10 * b,
                   P.twoStroke ? null
                     : { z: -0.14 * b, w: 0.19 * b, floor: 0.42 * b },
-                  c.e2, ENGM_MAT.fin);
+                  c.e2, ENGM_MAT.headFin);
       }
       if (P.liquid) {
         // the coolant outlet boss on the head crown — UNDERSIDE when the
@@ -2617,6 +2674,103 @@ const EM = (() => {
     if (!P.twoStroke && cyls.length) {
       const hT = cyls[0].headTop, rO = cyls[0].rockerOut;
       const rockerCover = (o2, dir2, e2C, Wb, idx) => {
+      // THE MAKER'S PLATE (the user, 21 Dec 22:08-22:21: "maybe these cylinder heads could be slightly flatter?",
+      // "if realistic", "pro quality of modeling, proper shading, beveling", "it's really the outside plate that needs
+      // detail ... Just a good cylinder plate, as flat as realistic"). A flat engine whose preset names its maker's
+      // cover (coverStyle, COVER_REAL) draws that cover: a flange with a bevelled edge and its screws on the land, a
+      // shallow box with drafted walls and a chamfered face, on a flat-sided rocker box cast with the head. The face
+      // stands where the pillow's crown stood, so the dressed width - the maker's width - does not move.
+      const sty = Math.round(+R.P.coverStyle || 0);
+      const CV0 = (!radial && !inline && !vee) ? COVER_REAL[sty] : null;
+      // the editor's rows over the shape's sourced size (0 / absent = the shape's own)
+      const CV = CV0 && Object.assign({}, CV0, {
+        fa: +R.P.coverW || CV0.fa, up: +R.P.coverH || CV0.up, depth: +R.P.coverD || CV0.depth,
+        top: +R.P.coverTop || CV0.top, screws: Math.round(+R.P.coverScrews) || CV0.screws });
+      if (CV) {
+        const fa = CV.fa * b, up = CV.up * b, off = (CV.off || 0) * b;   // none in the table: ON THE CYLINDER'S AXIS (the user, 21 Dec)
+        const tFace = rO + P.rockerBoss * b + 0.020 * b, t0 = tFace - CV.depth * b;
+        const fl = CV.flange * b, bv = 0.012 * b;
+        const sh = coverOutline(CV, b);
+        const oC = mad(o2, e2C, off);
+        // the rocker box (head metal) from inside the head out to the flange
+        part('rockerBox' + idx);
+        prism(oC, dir2, Z, e2C, sh, Math.min(hT - 0.04 * b, t0 - 0.06 * b), t0, ENGM_MAT.head, false, false, 0.016 * b);
+        part('rocker' + idx);
+        const k = bv / (0.5 * Math.min(fa, up));
+        const land = 1 - CV.land;                     // the body's wall, in from the flange's edge by the screws' land
+        const seq = [
+          { t: t0, f: 1 },
+          { t: t0 + fl - bv, f: 1 },
+          { t: t0 + fl, f: 1 - k },                   // flange edge bevel
+          { t: t0 + fl, f: land + k },                // the land (the screws sit on it)
+          { t: t0 + fl + 0.6 * bv, f: land },         // wall root
+          { t: tFace - 1.6 * bv, f: land - CV.draft },// the drafted wall
+          { t: tFace - 0.5 * bv, f: land - CV.draft - 0.8 * k },
+          { t: tFace, f: land - CV.draft - 2 * k },   // the face chamfer
+        ];
+        let prev = null;
+        for (const s of seq) {
+          const rg = ringShape(mad(oC, dir2, s.t), Z, e2C, sh.map(p => [p[0] * s.f, p[1] * s.f]));
+          if (prev) band(rg, prev, ENGM_MAT.rocker);
+          prev = rg;
+        }
+        // THE FACE IS A QUAD PATCH, NO POLE (A0, round 1's wire: the fan's long slivers are not game-ready): one inset
+        // loop, then its 4n points as the border of an n x n grid of quads, the inside relaxed (Laplace) - flat, all
+        // quads, nothing meets at a centre. The loop starts on a corner, so the grid's corners sit on the plate's.
+        { const fI = (land - CV.draft - 2 * k) * 0.62;
+          const rg = ringShape(mad(oC, dir2, tFace), Z, e2C, sh.map(p => [p[0] * fI, p[1] * fI]));
+          band(rg, prev, ENGM_MAT.rocker); prev = rg; }
+        if (prev.length % 4 === 0) {
+          const n = prev.length / 4, rg = prev.slice(2).concat(prev.slice(0, 2));   // start on corner 0's cut midpoint
+          const G = [];
+          for (let i = 0; i <= n; i++) { G.push([]); for (let j = 0; j <= n; j++) G[i].push(null); }
+          const bnd = (q) => q < n ? [q, 0] : q < 2 * n ? [n, q - n] : q < 3 * n ? [n - (q - 2 * n), n] : [0, n - (q - 3 * n)];
+          for (let q = 0; q < 4 * n; q++) { const [i, j] = bnd(q); G[i][j] = V[rg[q]].slice(); }
+          let avg = [0, 0, 0]; for (const ix of rg) avg = add(avg, V[ix]); avg = mul(avg, 1 / rg.length);
+          for (let i = 1; i < n; i++) for (let j = 1; j < n; j++) G[i][j] = avg.slice();
+          for (let it = 0; it < 40; it++)
+            for (let i = 1; i < n; i++) for (let j = 1; j < n; j++)
+              G[i][j] = mul(add(add(G[i - 1][j], G[i + 1][j]), add(G[i][j - 1], G[i][j + 1])), 0.25);
+          const I = G.map((row, i) => row.map((p, j) => {
+            if (i === 0 || j === 0 || i === n || j === n) { for (let q = 0; q < 4 * n; q++) { const [a, c] = bnd(q); if (a === i && c === j) return rg[q]; } }
+            return v(p); }));
+          for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+            const qd = [I[i][j], I[i + 1][j], I[i + 1][j + 1], I[i][j + 1]];
+            if (true) qd.reverse();                       // the cap faces out (capFan's flip)
+            quad(qd[0], qd[1], qd[2], qd[3], ENGM_MAT.rocker);
+          }
+        } else capAuto(prev, mad(oC, dir2, tFace), ENGM_MAT.rocker, true);
+        if (P.screws && CV.centre) {
+          // ONE CENTRAL SCREW (the Rotax): a low round boss on the face, the Allen screw's washer and head on it
+          part('rockerScrew' + idx, 'solid', 3);
+          const fc = mad(oC, dir2, tFace);
+          lathe(fc, dir2, null, [{ t: -0.01 * b, r: 0.15 * b }, { t: 0.035 * b, r: 0.15 * b }, { t: 0.05 * b, r: 0.12 * b }], ENGM_MAT.rocker, false, true, S.detail);
+          bolt(mad(fc, dir2, 0.05 * b), dir2, 0.05 * b, ENGM_MAT.flange);
+        }
+        if (P.screws && CV.screws > 0) {
+          const nS = CV.screws;
+          part('rockerScrew' + idx, 'solid', 2 * nS);
+          const fS = 1 - 0.45 * CV.land, cum = [0];
+          for (let i2 = 1; i2 <= sh.length; i2++) {
+            const a3 = sh[i2 - 1], b3 = sh[i2 % sh.length];
+            cum.push(cum[i2 - 1] + Math.hypot(b3[0] - a3[0], b3[1] - a3[1]));
+          }
+          const tot = cum[cum.length - 1];
+          // from the bottom edge's middle (the closing segment's), so the screws sit symmetric about the axis
+          const s0 = tot - 0.5 * (cum[sh.length] - cum[sh.length - 1]);
+          for (let q = 0; q < nS; q++) {
+            const s2 = (s0 + (q + CV.screw0) / nS * tot) % tot;
+            let i2 = 0;
+            while (i2 + 1 < cum.length - 1 && cum[i2 + 1] < s2) i2++;
+            const a3 = sh[i2], b3 = sh[(i2 + 1) % sh.length];
+            const f2 = (s2 - cum[i2]) / ((cum[i2 + 1] - cum[i2]) || 1);
+            bolt(mad(mad(mad(oC, dir2, t0 + fl), e2C, (a3[1] + (b3[1] - a3[1]) * f2) * fS),
+                     Z, (a3[0] + (b3[0] - a3[0]) * f2) * fS),
+                 dir2, 0.026 * b, ENGM_MAT.flange);
+          }
+        }
+        return;
+      }
         part('rocker' + idx);
         const bv = 0.030 * b, bw = P.rockerBossW;
         const rEff = Math.min(P.rockerR, 0.48 * Math.min(Wb / b, P.rockerH));
@@ -3339,7 +3493,7 @@ const EM = (() => {
         finN: 5, headFins: 0, leads: 0, plumb: 0 } },
   ];
 
-  return { ENGM_DEFAULT, ENGM_PARAMS, ENGM_MAT, ENGM_LODS, engMeshBuild };
+  return { ENGM_DEFAULT, ENGM_PARAMS, ENGM_MAT, ENGM_LODS, engMeshBuild, COVER_REAL, PLATE_TRIS };
 })();
 
 if (typeof module !== 'undefined') module.exports = EM;

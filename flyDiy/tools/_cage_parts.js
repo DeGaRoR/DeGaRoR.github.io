@@ -944,7 +944,7 @@ const CAGE_PARTS = [
     // are painted, and the user asked for the block and the covers by name.
     // Without this claim the three sections land in the root's 'unclaimed'
     // bucket, which is a home but not an ANSWER.
-    sections: ['engBlock', 'engJug', 'engCover', 'engMount', 'pylon'],   // (PETREL-LS: the faired pylons' own livery section)
+    sections: ['engBlock', 'engJug', 'engHead', 'engCover', 'engMount', 'pylon'],   // (PETREL-LS: the faired pylons' own livery section)
     groups: [
       // (G2760: what the trunk leaves here is the thrust line and the mount's
       // own dials — no second 'fitted' heading under the trunk's)
@@ -976,7 +976,10 @@ const CAGE_PARTS = [
                           'eng_rockerW', 'eng_rockerH', 'eng_rockerR',
                           'eng_rockerBoss', 'eng_rockerBossW',
                           'eng_rodPos', 'eng_finShape', 'eng_rockerSpan',
-                          'eng_baseFins']],
+                          'eng_baseFins',
+                          // heads-1: the cylinder plates' own shape rows (0 = the shape's own; _eng_mesh.js COVER_REAL)
+                          'eng_coverStyle', 'eng_coverW', 'eng_coverH', 'eng_coverD',
+                          'eng_coverTop', 'eng_coverScrews']],
       ['induction + exhaust', ['eng_injected', 'eng_airStyle',
                                'eng_airbox', 'eng_intake', 'eng_exStyle',
                                'eng_exDrop', 'eng_exOut', 'eng_exAim',
