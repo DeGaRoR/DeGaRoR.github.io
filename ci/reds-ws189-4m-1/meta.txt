@@ -1,0 +1,11 @@
+job: reds-ws189-4m-1
+ref: 24c3b4f7b716145913e9083c3a03804056dec581
+HEAD (checked out, detached): 24c3b4f7b716145913e9083c3a03804056dec581
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T21:27:18Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  mkdir -p ci/reds-ws189-4m-1 && (cd flyDiy && node tools/build.js > ../ci/reds-ws189-4m-1/build.log 2>&1; echo "build exit $?" >> ../ci/reds-ws189-4m-1/build.log; node tools/run_gates.js --no-build --jobs=2 --verbose --only=OBSTACLE,DMGTYRE,DMGSCAR,DMGGEAR,DMGCLUSTERS,DMGDAMP,DMGSETTLE,DMGWALL,DMGLOOK,TAXICLEAR,HITBOX,COMMITHYGIENE > ../ci/reds-ws189-4m-1/gates.log 2>&1; echo "exit $?" >> ../ci/reds-ws189-4m-1/gates.log; git checkout -q -- .); WV=0 OUT=ci/reds-ws189-4m-1/sweep KS="1" DS="1.0 1.25 1.5 1.75 2.0" bash ci/reds-ws189/ksweep.sh; echo "END 0" >> ci/reds-ws189-4m-1/done.txt; grep "^GATE " ci/reds-ws189-4m-1/gates.log; tail -1 ci/reds-ws189-4m-1/gates.log; cat ci/reds-ws189-4m-1/sweep/sweep.txt ci/reds-ws189-4m-1/done.txt
+runner: WORKER-10 (cloud), node only
