@@ -1,0 +1,11 @@
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.5 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+WINCH vT 18.4 m/s, weak 2.6 kN, hook nodes 2
+REST lowest node 132 at 0.100 m above the ground; wheels on ground 2; pitch -8.0 deg
+   3.3 LIFT-OFF 17.1 m/s, 17 m from the start
+  54.5 RELEASED 444 m (the top of the launch (the back-release: the line 70° up)), line max 2.29 kN
+  56.5 PHASE GLIDE agl 447 V 13.9
+ 440.3 PHASE FLARE agl 3 V 17.3
+ 444.5 PHASE ROLLOUT agl 1 V 16.3
+ 452.4 BREAK x1 (total 1) agl 0.5 V 4.8 gPeak 1.7 first {"beam":45,"cls":"fus","t":454.3933333591415,"seam":"opening","grp":-1,"how":"kink"}
+ 452.4 CRASHED: a fus member broke at 454.4000000258095
+END archae winch: phase ROLLOUT, outcome null; at w2 (24 m from its centre), surface 5, wet ?; breaks 1, yields 4777, crashed true (a fus member broke), gPeak 1.7; glider Jolene AFB 02/20 burn>downwind>base>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
