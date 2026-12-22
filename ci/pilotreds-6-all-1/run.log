@@ -1,2 +1,62 @@
 [run_gates] 0/178 jobs done · running PILOTPAGE 30 s, TUTORFLY 30 s, SKISARDENT 30 s
 [run_gates] 0/178 jobs done · running PILOTPAGE 60 s, TUTORFLY 60 s, SKISARDENT 60 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 90 s, TUTORFLY 90 s, SKISARDENT 90 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 120 s, TUTORFLY 120 s, SKISARDENT 120 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 150 s, TUTORFLY 150 s, SKISARDENT 150 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 180 s, TUTORFLY 180 s, SKISARDENT 180 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 210 s, TUTORFLY 210 s, SKISARDENT 210 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 240 s, TUTORFLY 240 s, SKISARDENT 240 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 270 s, TUTORFLY 270 s, SKISARDENT 270 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 300 s, TUTORFLY 300 s, SKISARDENT 300 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 330 s, TUTORFLY 330 s, SKISARDENT 330 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 360 s, TUTORFLY 360 s, SKISARDENT 360 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 390 s, TUTORFLY 390 s, SKISARDENT 390 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 420 s, TUTORFLY 420 s, SKISARDENT 420 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 450 s, TUTORFLY 450 s, SKISARDENT 450 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 480 s, TUTORFLY 480 s, SKISARDENT 480 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 510 s, TUTORFLY 510 s, SKISARDENT 510 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 541 s, TUTORFLY 541 s, SKISARDENT 541 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 571 s, TUTORFLY 571 s, SKISARDENT 571 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 601 s, TUTORFLY 601 s, SKISARDENT 601 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 631 s, TUTORFLY 631 s, SKISARDENT 631 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 661 s, TUTORFLY 661 s, SKISARDENT 661 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 691 s, TUTORFLY 691 s, SKISARDENT 691 s
+[run_gates] 0/178 jobs done · running PILOTPAGE 721 s, TUTORFLY 721 s, SKISARDENT 721 s
+[run_gates] 1/178 jobs done · running TUTORFLY 751 s, SKISARDENT 751 s, IMPSHARE 30 s, FINALCLEAR 30 s
+[run_gates] 1/178 jobs done · running TUTORFLY 781 s, SKISARDENT 781 s, IMPSHARE 60 s, FINALCLEAR 60 s
+[run_gates] 1/178 jobs done · running TUTORFLY 811 s, SKISARDENT 811 s, IMPSHARE 90 s, FINALCLEAR 90 s
+[run_gates] 1/178 jobs done · running TUTORFLY 841 s, SKISARDENT 841 s, IMPSHARE 120 s, FINALCLEAR 120 s
+[run_gates] 1/178 jobs done · running TUTORFLY 871 s, SKISARDENT 871 s, IMPSHARE 150 s, FINALCLEAR 150 s
+[run_gates] 1/178 jobs done · running TUTORFLY 901 s, SKISARDENT 901 s, IMPSHARE 180 s, FINALCLEAR 180 s
+[run_gates] 2/178 jobs done · running TUTORFLY 931 s, SKISARDENT 931 s, IMPSHARE 210 s, BATTPLACE 18 s
+[run_gates] 3/178 jobs done · running TUTORFLY 961 s, SKISARDENT 961 s, IMPSHARE 240 s, ENGUNITS 18 s
+[run_gates] 3/178 jobs done · running TUTORFLY 991 s, SKISARDENT 991 s, IMPSHARE 270 s, ENGUNITS 48 s
+[run_gates] 3/178 jobs done · running TUTORFLY 1021 s, SKISARDENT 1021 s, IMPSHARE 300 s, ENGUNITS 78 s
+[run_gates] 3/178 jobs done · running TUTORFLY 1051 s, SKISARDENT 1051 s, IMPSHARE 330 s, ENGUNITS 108 s
+[run_gates] 3/178 jobs done · running TUTORFLY 1081 s, SKISARDENT 1081 s, IMPSHARE 360 s, ENGUNITS 138 s
+[run_gates] 3/178 jobs done · running TUTORFLY 1111 s, SKISARDENT 1111 s, IMPSHARE 390 s, ENGUNITS 168 s
+[run_gates] 3/178 jobs done · running TUTORFLY 1141 s, SKISARDENT 1141 s, IMPSHARE 420 s, ENGUNITS 198 s
+[run_gates] 3/178 jobs done · running TUTORFLY 1171 s, SKISARDENT 1171 s, IMPSHARE 450 s, ENGUNITS 228 s
+[run_gates] 3/178 jobs done · running TUTORFLY 1201 s, SKISARDENT 1201 s, IMPSHARE 480 s, ENGUNITS 258 s
+[run_gates] 4/178 jobs done · running TUTORFLY 1231 s, IMPSHARE 510 s, ENGUNITS 288 s, ROUNDTRIP 11 s
+[run_gates] 4/178 jobs done · running TUTORFLY 1261 s, IMPSHARE 540 s, ENGUNITS 318 s, ROUNDTRIP 41 s
+[run_gates] 4/178 jobs done · running TUTORFLY 1291 s, IMPSHARE 570 s, ENGUNITS 348 s, ROUNDTRIP 71 s
+[run_gates] 4/178 jobs done · running TUTORFLY 1321 s, IMPSHARE 601 s, ENGUNITS 378 s, ROUNDTRIP 101 s
+[run_gates] 4/178 jobs done · running TUTORFLY 1351 s, IMPSHARE 631 s, ENGUNITS 408 s, ROUNDTRIP 131 s
+[run_gates] 4/178 jobs done · running TUTORFLY 1381 s, IMPSHARE 661 s, ENGUNITS 438 s, ROUNDTRIP 161 s
+[run_gates] 4/178 jobs done · running TUTORFLY 1411 s, IMPSHARE 691 s, ENGUNITS 468 s, ROUNDTRIP 191 s
+[run_gates] 5/178 jobs done · running TUTORFLY 1441 s, ENGUNITS 498 s, ROUNDTRIP 221 s, RADIALDIV 2 s
+[run_gates] 5/178 jobs done · running TUTORFLY 1471 s, ENGUNITS 528 s, ROUNDTRIP 251 s, RADIALDIV 32 s
+[run_gates] 5/178 jobs done · running TUTORFLY 1501 s, ENGUNITS 558 s, ROUNDTRIP 281 s, RADIALDIV 62 s
+[run_gates] 5/178 jobs done · running TUTORFLY 1531 s, ENGUNITS 588 s, ROUNDTRIP 311 s, RADIALDIV 92 s
+[run_gates] 5/178 jobs done · running TUTORFLY 1561 s, ENGUNITS 618 s, ROUNDTRIP 341 s, RADIALDIV 122 s
+[run_gates] 5/178 jobs done · running TUTORFLY 1591 s, ENGUNITS 648 s, ROUNDTRIP 371 s, RADIALDIV 152 s
+[run_gates] 5/178 jobs done · running TUTORFLY 1621 s, ENGUNITS 678 s, ROUNDTRIP 402 s, RADIALDIV 182 s
+[run_gates] 5/178 jobs done · running TUTORFLY 1651 s, ENGUNITS 708 s, ROUNDTRIP 432 s, RADIALDIV 212 s
+[run_gates] 6/178 jobs done · running TUTORFLY 1681 s, ROUNDTRIP 462 s, RADIALDIV 242 s, WINCH 11 s
+[run_gates] 6/178 jobs done · running TUTORFLY 1712 s, ROUNDTRIP 492 s, RADIALDIV 272 s, WINCH 41 s
+[run_gates] 6/178 jobs done · running TUTORFLY 1742 s, ROUNDTRIP 522 s, RADIALDIV 302 s, WINCH 71 s
+[run_gates] 6/178 jobs done · running TUTORFLY 1772 s, ROUNDTRIP 552 s, RADIALDIV 332 s, WINCH 101 s
+[run_gates] 6/178 jobs done · running TUTORFLY 1802 s, ROUNDTRIP 582 s, RADIALDIV 362 s, WINCH 131 s
+[run_gates] 6/178 jobs done · running TUTORFLY 1832 s, ROUNDTRIP 612 s, RADIALDIV 392 s, WINCH 161 s
+[run_gates] 6/178 jobs done · running TUTORFLY 1862 s, ROUNDTRIP 642 s, RADIALDIV 422 s, WINCH 191 s
