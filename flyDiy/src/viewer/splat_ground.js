@@ -1188,7 +1188,7 @@ const SPLAT_GROUND = (() => {
       // showing between the trunks is a green that belongs to the leaves. So the forest floor takes
       // no gain either: it is the photograph's own brown, and the trees over it are the green.
       const ROCK = /^(rocks[A-Z]|rocky[A-Z]|cliff|pebble|forestAir|darkRock)$/;   // (darkRock: the bank, SHORES-2)
-      const MINERAL = /^(beach|coast[A-Za-z]*|dirt|mud|snowAir)$/;
+      const MINERAL = /^(beach|coast[A-Za-z]*|dirt|mud|snowAir|snowNear)$/;   // (snowNear: snow near the eye, WS-488 - one luminance gain, as the aerial)
       for (const k in num) {
         const g = num[k].map(v => v / den[k]);
         if (ROCK.test(k)) { out[k] = [1, 1, 1]; }   // rock, and the forest floor: the photograph's own tone

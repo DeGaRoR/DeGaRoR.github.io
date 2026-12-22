@@ -589,7 +589,7 @@ function checkMineral(quiet) {
   // ground and then stands the drawn trees on top, counting the canopy twice. It ships brown
   // (0.126/0.083/0.026) and the gain made it green (0.019/0.030/0.009) and six times darker.
   const ROCK_AS_SHIPPED = ['rocksA', 'rocksB', 'rocksG', 'rockyA', 'rockyB', 'cliff', 'pebble', 'forestAir', 'darkRock'];
-  const MUST_KEEP_HUE = ['beach', 'coastA', 'coastSand', 'dirt', 'mud', 'snowAir'];
+  const MUST_KEEP_HUE = ['beach', 'coastA', 'coastSand', 'dirt', 'mud', 'snowAir', 'snowNear'];
   const moved = [];
   for (const k of ROCK_AS_SHIPPED) {
     const g = norm[k]; if (!g) continue;
