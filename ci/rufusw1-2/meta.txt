@@ -1,0 +1,7 @@
+job: rufusw1-2 (* Pilot, WS-515: the Cabin Strip circuit from the stand, as PILOTPAGE's cabin_expert leg)
+ref: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master as committed, no build) in /workspace/wt
+cmd (from flyDiy, capped at 2 h outside): mkdir -p ci/rufusw1-2 && R=builds/rufus_2026-10-18_certified.json; node --max-old-space-size=3500 tools/pilot_trace.js $R --world jolene --from w1 --to w1 --stand --day-wind 1,131 --max 1500 --csv ci/rufusw1-2/w1c.csv --json ci/rufusw1-2/w1c.json > ci/rufusw1-2/w1c.txt 2>&1; echo "w1c exit $?"; node --max-old-space-size=3500 tools/pilot_trace.js $R --world jolene --from w1 --to w1 --stand --max 1500 --csv ci/rufusw1-2/w1calm.csv --json ci/rufusw1-2/w1calm.json > ci/rufusw1-2/w1calm.txt 2>&1; echo "w1calm exit $?"
+start: 2026-12-22T19:41:03Z
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (/workspace/wt)
+end: 2026-12-22T20:01:33Z; ===== EXIT 0 2026-12-22T20:01:33Z

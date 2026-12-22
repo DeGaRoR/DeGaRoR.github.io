@@ -1,0 +1,249 @@
+{
+ "key": "builds/rufus_2026-10-18_certified.json",
+ "name": "build",
+ "from": "w1",
+ "to": "w1",
+ "style": "normal",
+ "profile": "expert",
+ "seed": null,
+ "floats": false,
+ "tail": "file",
+ "slope": 0,
+ "surface": null,
+ "weather": null,
+ "day": "2026-06-21 10:00:00 AKDT",
+ "outcome": "completed",
+ "phase": "STOPPED",
+ "t": 784.8,
+ "phases": [
+  "TAXI@0",
+  "STOP@51.4",
+  "HOLD@51.7",
+  "ROLL@53.7",
+  "LIFTOFF@59.8",
+  "CLIMB@63.5",
+  "ENROUTE@225.6",
+  "BASE@299.1",
+  "FINAL@327",
+  "FLARE@681.1",
+  "ROLLOUT@684.6",
+  "STOPPED@784.8"
+ ],
+ "goArounds": 0,
+ "verdicts": [
+  "13s pivot: a 162 deg turn tighter than the wheels steer (9.6 m) — turning on the spot",
+  "28.8s pivot: a turn of 57 deg that the wheels (9.6 m) cannot steer on the route - turning on the spot",
+  "59.2s committed-takeoff: past the point of stopping at V=13.7 with 241 m left — Vr in 7 m, continuing",
+  "63.5s tight-zone: climbing straight out until past the tight zone, 3564 m ahead",
+  "138.5s ceiling-accepted: still climbing 0.18 m/s — flying the circuit at 306 m",
+  "225.6s protocol-overridden: the left-hand circuit declared at Cabin Strip is flown right-hand — the terrain on that side",
+  "225.6s designed-approach: flying the approach drawn for Cabin Strip: the slope from 4923 m out at 323 m, turning in on the left",
+  "694.8s slope: stopped on a 2.9 % grade — rolling 190 m on to the level part"
+ ],
+ "slopeRoll": {
+  "end": "timeout",
+  "short": 58
+ },
+ "takeoff": {
+  "run": 42,
+  "Vlo": 15.4,
+  "lifts": 3,
+  "qMax": 6.2
+ },
+ "climb": {
+  "hTurn": null,
+  "vsMean": 1.97
+ },
+ "legs": [
+  {
+   "name": "ENROUTE",
+   "overshoot": 15,
+   "settleT": 8,
+   "rollRev": 0.1
+  },
+  {
+   "name": "BASE",
+   "overshoot": 1,
+   "settleT": 14.4,
+   "rollRev": 0.7
+  }
+ ],
+ "final": {
+  "captureT": 467.3,
+  "aboveRms": 1,
+  "vRms": 0.15,
+  "vErrMean": 0.02,
+  "thrMin": 0.33,
+  "thrMax": 0.43
+ },
+ "flare": {
+  "entryAgl": -10.21,
+  "entryVs": -1.5,
+  "t0": 681.05,
+  "dur": 3.5
+ },
+ "arrivals": [
+  {
+   "dw": false,
+   "dwV": null,
+   "dwVoverVref": null,
+   "Vbase": 21.2,
+   "baseLost": -0.7,
+   "rollOut": null,
+   "finalLen": null,
+   "finalT": 354,
+   "lineP50": 1,
+   "lineP95": 188,
+   "lowP50": 0,
+   "lowP95": 0,
+   "signedP50": -1,
+   "flapT": 2.9,
+   "end": "FLARE"
+  }
+ ],
+ "track": {
+  "xtRms": 1.9,
+  "n": 4625
+ },
+ "bounces": 0,
+ "pitchMax": 16.7,
+ "taxiIn": null,
+ "stab": {
+  "gateH": 91,
+  "finals": 1,
+  "ga": 0,
+  "committed": null,
+  "worst": {
+   "vLo": 0,
+   "vHi": 0,
+   "dev": 0.01,
+   "sink": 0.59,
+   "xt": 0
+  }
+ },
+ "landing": {
+  "sink": 0.88,
+  "V": 13.2,
+  "VoverVs": 1.07,
+  "pastAim": 4,
+  "off": 0.1,
+  "run": 60,
+  "three": false,
+  "drift": -0.03
+ },
+ "activity": {
+  "taxi": {
+   "s": 54,
+   "da": 58.1,
+   "dr": 24.6,
+   "de": 4.5
+  },
+  "takeoff": {
+   "s": 10,
+   "da": 12,
+   "dr": 22,
+   "de": 16
+  },
+  "climb": {
+   "s": 162,
+   "da": 0,
+   "dr": 0,
+   "de": 2.2
+  },
+  "legs": {
+   "s": 74,
+   "da": 1.6,
+   "dr": 4.9,
+   "de": 4.1
+  },
+  "base": {
+   "s": 28,
+   "da": 70,
+   "dr": 36,
+   "de": 6
+  },
+  "final": {
+   "s": 354,
+   "da": 0.2,
+   "dr": 2,
+   "de": 0.7
+  },
+  "landing": {
+   "s": 104,
+   "da": 23.7,
+   "dr": 10.4,
+   "de": 4
+  }
+ },
+ "rollout": {
+  "maxE": 1.3,
+  "zeroX": 0,
+  "maxDr": 0.29,
+  "xtEnd": -0.3
+ },
+ "Vs": 15,
+ "VsLanding": 12.3,
+ "VAppr": 14.8,
+ "appr": {
+  "technique": "short",
+  "Vref": 14.8,
+  "Vbase": 14.8,
+  "gust": 0,
+  "aimIn": 23,
+  "flap": 1,
+  "len": 383.3,
+  "surface": 6,
+  "runNeed": 83,
+  "gs": 0.1,
+  "reqGs": 0.017,
+  "gsWhy": "type",
+  "obst": {
+   "d": 600,
+   "h": 10.1
+  },
+  "designed": {
+   "dFaf": 4923,
+   "hFaf": 323,
+   "hSlope": 494
+  }
+ },
+ "dep": {
+  "technique": "normal",
+  "Vx": 18,
+  "runNeed": 76,
+  "len": 383.3,
+  "surface": 6
+ },
+ "circuit": {
+  "hand": "right",
+  "hC": 514,
+  "join": "straight",
+  "declared": {
+   "hand": "left",
+   "height": null,
+   "join": "straight"
+  }
+ },
+ "mass": 364,
+ "sheet": {
+  "Vs": 14.74,
+  "Vs0": 12.32,
+  "Vref": 16.01,
+  "Vrot": 14.9,
+  "Vx": 18.01,
+  "Vy": 20.7,
+  "Vbg": 19.64,
+  "Vms": 14.93,
+  "Vcruise": 33.1,
+  "climbMax": 5.04,
+  "sinkMin": 2.14,
+  "LDbest": 8.03,
+  "TORun": 76,
+  "LDGrun": 83.26,
+  "mass": 365.59
+ },
+ "tecs": true,
+ "path": true,
+ "wall": 532,
+ "csv": "ci/rufusw1-2/w1calm.csv"
+}
