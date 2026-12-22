@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T23:45:53Z (UTC)
+- updated: 2026-12-22T23:55:20Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: a0-cut3-4 (A0 Assist, LANDING) HERE, one lane; helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, a0-cut4-5 on 7d, a0-reds-1 then ninefl-5 on 7f, a0-cut4-8 on 7b; paused: nine64-c reruns (RADIALDIV, TOUR)
-- last progress: 23:45Z a0-cut3-4: 22/25 lines; 3/4 jobs done · running ARCHETYPES/2 1664 s
+- running job: a0-bisect-twin (A0 Assist, PRIORITY) HERE + the end of a0-cut3-4 (A0 Assist, LANDING) HERE; helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, a0-cut4-5 on 7d, a0-reds-1 then ninefl-5 on 7f, a0-cut4-8 on 7b; paused: nine64-c reruns (RADIALDIV, TOUR)
+- last progress: 23:55Z a0-bisect-twin (PRIORITY): 7/14 lines; a0-cut3-4: 22/25 lines; 3/4 jobs done · running ARCHETYPES/2 1664 s
 - queue: after a0-cut3-4, nine64-c reruns RADIALDIV + TOUR
 
 ## With helpers / alongside
@@ -19,6 +19,7 @@
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
 - a0-cut4-8 (A0 Assist, LANDING, 65ce3a232 built: TREEWALK, WORLDRENDER, TREES, RWYTREES, BUILT, COMMITHYGIENE, then FRAMECOST alone, by row vs 8dec759d6): STARTED ~21:47Z on WORKER-7b (sent 20:44Z); out claude/ci-results-a0-cut4-8
 - a0-reds-1 (A0 Assist, LANDING, 7dae9881e built: BUILT, COMMITHYGIENE, ENGCONFIG, INSTANT): STARTED ~23:21Z on WORKER-7f (sent 20:44Z), ninefl-5 next there; out claude/ci-results-a0-reds-1
+- a0-bisect-twin (A0 Assist, PRIORITY: ARCHETYPES twinBush per commit of claude/a0-hp-test-3b's chain + FREIGHT on 2): HERE, started 23:47Z (no fresh helper possible: all 5 exist, idle ones wait on the org container limit); out claude/ci-results-a0-bisect-twin
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
