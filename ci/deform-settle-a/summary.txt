@@ -1,1 +1,1 @@
-RUNNING (partial log)
+STOPPED 18:45Z by WORKER-10 (run 1: the card side at 4 of 14 gates, no verdict used): deform-bt1-five (a landing job, A0 Assist's CUT 5) needs the memory - settle-a's CABINFAR children take ~5.3 GB each and bt1-five's DERIVED ones ~3.2 GB. RE-QUEUED: deform-settle-a runs again from scratch right after bt1-five; this branch will then hold the full result. Run 1's partial logs: run1_stopped/.
