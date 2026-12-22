@@ -5,3 +5,19 @@
 # (dir: /workspace/wt/src/flyDiy, start 2026-12-22T03:26:49Z)
 SOURCE HEAD checked
 # exit 0 (end 2026-12-22T03:26:49Z)
+### node tools/build.js
+# (dir: /workspace/wt/src/flyDiy, start 2026-12-22T03:26:54Z)
+tools/flight_core.js (5230.0 KB), index.html (21284.0 KB), dev.html (153.2 KB), career_core.65dfde37.js (686.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build e28cbb998c3d (496 named inputs), 3166 ms
+# exit 0 (end 2026-12-22T03:26:57Z)
+### (SKIPPED per WORKER-10 ruling A: git add/commit/push claude/a0-sound-built lines not run)
+### git status --short
+# (dir: /workspace/wt/src/flyDiy, start 2026-12-22T03:26:57Z)
+ M dev.html
+ M index.html
+ M sw.js
+ M version.json
+# exit 0 (end 2026-12-22T03:26:58Z)
+### node -e "process.stdout.write(require('./version.json').build||'')"; echo
+# (dir: /workspace/wt/src/flyDiy, start 2026-12-22T03:26:58Z)
+e28cbb998c3d
+# exit 0 (end 2026-12-22T03:26:58Z)
