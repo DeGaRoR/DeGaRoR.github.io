@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 12:23Z
+# WORKER-2 status, 2026-12-22 12:29Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -638,6 +638,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 12:06Z HELPERS STARTED (the user allowed it): A skis-b1, nine64-b | B reds-hp3t-k3, cc2-b | C dc3v3-b, dc3v3-n | D a0-labwater-m1, a0-boathull-m, a0-rt-fix-1, cockpitfix-stills2 | E pl-lite-g1, pl-ws458-g1, baron-2, rg-treerows-5. Each runs WORKER-2's own runners (kit: claude/ci-results-worker2-tools) and pushes to the same claude/ci-results-<job> branches. WORKER-2 itself keeps a0-hp3-4 (line 14/26 now).
 - rufusw1-1 (Pilot, WS-515: 3 pilot_trace legs of the Rufus to w1 on master 8dec759d6) on HELPER-F (started 12:13Z)
 - reds-full8d-2 (A0 REDS, the full count of master 8dec759d6, 16 lines ~6.4 h) on HELPER-G (started 12:24Z), in parallel instead of after a0-hp3-4 (separate machine, so no lane is shared); its own rules: README full8d/README.txt
+- pl-edit-m1 (* Perf Lead, the master side of INSTANT cub + DERIVED list:106, on b9fafbf67) given to HELPER-H, whose start was refused for a session limit at 12:29; it starts when another helper ends (F's rufusw1-1 is short)
+- 12:27 helper check: A, C, D, E, F, G started and running; B running (its 12:09 run goes on; a detach attempt was blocked and waits on a prompt nobody needs to answer); background tasks stop at 2 h, so G resumes and B/C push a cut job as NO VERDICT
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
