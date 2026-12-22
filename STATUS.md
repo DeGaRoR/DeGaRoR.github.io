@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-22T15:07:00Z
+2026-12-22T15:13:12Z
 RUNNING: agleg-1 since 14:16Z (master side: ARCHETYPES,DERIVED,JOINPARITY on 8dec759d6)
-QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
-PROGRESS (refreshed every 20 min while a job runs): agleg-1 at 14:53Z: [run_gates] 3/23 jobs done · running ARCHETYPES/2 1257 s, DERIVED/0 164 s
+QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 3 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 4 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 5 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 6 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
+PROGRESS (refreshed every 20 min while a job runs): agleg-1 at 15:13Z: [run_gates] 6/23 jobs done · running DERIVED/2 360 s, DERIVED/3 209 s
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
