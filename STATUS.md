@@ -1,12 +1,11 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T18:35:31Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 8.59 11.31 9.46
+- State: ALIVE. Updated: 2026-12-22T18:47:02Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.99 3.85 6.20
 
 ## Running now (here)
-- deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (run_gates builds). RUN 2 since 18:38Z, the sides ONE AFTER THE OTHER (card first, ~1.5 h each): run 1 ran them at once and the box ran out of memory at 18:30Z (DERIVED: 18 shards, a ~3.2 GB child per shard; two card children were killed), so run 1 is void (kept in run1_stopped/) -> claude/ci-results-deform-bt1-five
+- deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (run_gates builds). RUN 2 since 18:45:52Z, the sides ONE AFTER THE OTHER (card first, ~1.5 h each): run 1 ran them at once and the box ran out of memory at 18:30Z (DERIVED: 18 shards, a ~3.2 GB child per shard; two card children were killed), so run 1 is void (kept in run1_stopped/) -> claude/ci-results-deform-bt1-five
     SKIPPED-BROWSER both sides: BETA (boots the real garage through plane_shot.js = headless Chromium).
-- reds-ws189-k125 (* A0 REDS) ref=e766b0703: ksweep.sh K=1.25 x drift 1.0..2.0 under V7 -> claude/ci-results-reds-ws189-k125
 
 ## MY MISTAKE 17:52Z: a stray branch claude/ci-results-deform-x
 - A typo in a push command also pushed reds-ws189-d-a's result commit (d9ffe5292) to a NEW branch, claude/ci-results-deform-x. It is NOT a Deform job: it is the same commit as claude/ci-results-reds-ws189-d-a, nothing else. The git proxy refuses deletes here (HTTP 403), so it stays; anyone may ignore it or delete it.
@@ -37,8 +36,7 @@
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
 ## Lanes (each job holds while an INSTANT runs)
-- T1: thrplate-1 RUNNING (since 17:38Z), then ws498-1 (* Planes)
-- T2: deform-settle-a RUNNING since 18:18Z: (Deform) CARD b718b8661 vs MASTER 8dec759d6 [build each], 12 gates --jobs=2 + _dmg_settle_check --out settle_<side>.json -> claude/ci-results-deform-settle-a
+- T3 (after bt1-five): deform-settle-a, from scratch (run 1 STOPPED 18:45Z at 4/14 on its card side so the landing job gets the memory: CABINFAR children ~5.3 GB each): (Deform) CARD b718b8661 vs MASTER 8dec759d6 [build each], 12 gates --jobs=2 + _dmg_settle_check --out settle_<side>.json -> claude/ci-results-deform-settle-a
     settle-a SKIPPED-BROWSER both sides: DMGGLASS, DMGDETERMINISM (each launches Chromium via playwright when installed, and it is installed here). DMGLOOK runs, its wall-clock rows flagged.
 
 
@@ -52,6 +50,9 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- reds-ws189-k125 (* A0 REDS) e766b0703: K1.25 under V7: GATE OBSTACLE PASS at every drift 1.0-2.0, no FAIL row; the wall row 1.46 m/s on all; trace.txt pushed -> claude/ci-results-reds-ws189-k125
+- ws498-1 (* Planes) 34c7780b5 [build]: 9 PASS, 0 FAIL -> claude/ci-results-ws498-1
+- thrplate-1 (* Planes) f789f2718 [build]: 22 PASS, 2 FAIL (CREWSKIN, CREWLOAD), table vs master 8dec759d6 in its summary -> claude/ci-results-thrplate-1
 - deform-benchworker-gates (Deform, WS-513) 6c3f08a63 [build]: 15 PASS, 1 FAIL (ENGCONFIG, the same 7 rows as on master word for word); DMGDRIVE PASS (cut on master); SHEETWORKER PASS; _benchtorn_check --selftest PASS; SKIPPED-TIMING BENCHTIME, DMGCERTCOST; built-files branch DECLINED -> claude/ci-results-deform-benchworker-gates
 - reds-ws189-w-2 (* A0 REDS) aa41126d8: V2 PASSES OBSTACLE at wall throttle 0.30/0.35/0.40/0.45; at 0.25 two rows FAIL (no-wall roll-through 70.9 m; the wall row 1.67 m/s) -> claude/ci-results-reds-ws189-w-2
 - reds-ws189-d-a (* A0 REDS) f7709d8b3: V0 FAIL only at D1.5 (beam climb 0.06 m); V1 and V5 PASS at D1.25-1.75, FAIL at D1.0 (beam lower wing 0.29 m) and D2.0 (beam climb 0.01 m) -> claude/ci-results-reds-ws189-d-a
