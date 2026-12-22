@@ -1,12 +1,13 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T07:06:33Z (UTC)
+- updated: 2026-12-22T07:22:32Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (all 5 allowed helper sessions in use running Livery jobs, per the user's "you may spawn new cloud sessions if required, up to 5 more")
 
 ## Running
-- deform-cert-b (from * Deform, c5fa383ed, built uncommitted, run_gates_long.js): lines 1-3 done here; line 4 finishing here; lines split at 07:2xZ: line 5 -> the reused heads-1 helper, line 6 -> the reused baron-1 helper, line 7 -> the reused P4 helper, line 8 (CERTPACE) here. Browser gates DMGCERTCOST, PILOTPAGE, CARDS = SKIPPED-BROWSER. out: claude/ci-results-deform-cert-b
+- skis2-base (from A0 Integration's A0-SKIS fork, d39611a20 = claude/nine-strips, no build): 9 gates, here, started 07:5xZ. out: claude/ci-results-skis2-base
+- deform-cert-b (from * Deform, c5fa383ed, built uncommitted, run_gates_long.js): lines 1-4 and 8 done here (line 4: 5 PASS / 3 FAIL; line 8 CERTPACE PASS); lines split at 07:2xZ: line 5 -> the reused heads-1 helper, line 6 -> the reused baron-1 helper, line 7 -> the reused P4 helper, line 8 (CERTPACE) here. Browser gates DMGCERTCOST, PILOTPAGE, CARDS = SKIPPED-BROWSER. out: claude/ci-results-deform-cert-b
 (All gates named in the three Livery jobs checked node-only: GARAGEIDS/ENGHEADS/JOINPARITY boot dev.html inside node via _page_node.js.)
 
 ## Queue (in order)
