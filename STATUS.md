@@ -1,22 +1,25 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T04:04:58Z (UTC)
+- updated: 2026-12-22T04:15:21Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (4 of 5 allowed helper sessions running Livery jobs, per the user's "you may spawn new cloud sessions if required, up to 5 more")
 
 ## Running
+- reds-wdr-1 (URGENT, from * A0 REDS, 3d16f61f9, no build): OUT=ci/reds-wdr-1 bash ci/reds-hp3/wdproof.sh (DMGWRECK + release log). Started 04:20Z. out: claude/ci-results-reds-wdr-1 (claude/ci-results-reds-wd-1 left untouched, per REDS' correction)
+- reds-cap-1 (URGENT, from * A0 REDS, 3d16f61f9): OUT=ci/reds-cap-1 bash ci/reds-hp3/capture.sh in a throwaway worktree. Started 04:23Z. out: claude/ci-results-reds-cap-1
 - deform-cert-b (from * Deform, c5fa383ed claude/deform-cert-wip, built uncommitted): 8 lines through run_gates_long.js, here, one after another. Started 03:22Z. Push after each line. Line 1 done 03:44Z: 5 PASS / 3 FAIL (SLOPE, DMGWRECK, BEAMSIMD); line 2 done 03:58Z; line 3 running. Browser gates DMGCERTCOST, PILOTPAGE, CARDS = SKIPPED-BROWSER.
-- heads-1 (from * Livery): handed to helper session "[CLOUD] WORKER-9 helper: heads-1" (03:26Z). out: claude/ci-results-heads-1
-- garageids-2 (from * Livery): handed to helper "[CLOUD] WORKER-9 helper: garageids-2" (03:26Z). out: claude/ci-results-garageids-2
+- heads-1 (from * Livery): IN PROGRESS, handed to helper session "[CLOUD] WORKER-9 helper: heads-1" (03:26Z). out: claude/ci-results-heads-1
+- garageids-2 (from * Livery): IN PROGRESS (attempt 1: GARAGEIDS OOM/CUT with 3 lines in parallel; helper re-running one line at a time), handed to helper "[CLOUD] WORKER-9 helper: garageids-2" (03:26Z). out: claude/ci-results-garageids-2
 - baron-1 (from * Livery): handed to helper "[CLOUD] WORKER-9 helper: baron-1" (03:26Z). out: claude/ci-results-baron-1
-- nine63-d + master-pilotreds (from * Pilot): handed to helper "[CLOUD] WORKER-9 helper: nine63-d + master-pilotreds" (03:36Z). out: claude/ci-results-nine63-d, claude/ci-results-master-pilotreds (TOW, MISSIONFEAS, DESIGNSIM checked node-only)
 (All gates named in the three Livery jobs checked node-only: GARAGEIDS/ENGHEADS/JOINPARITY boot dev.html inside node via _page_node.js.)
 
 ## Queue (in order)
 (empty)
 
 ## Finished
+- nine63-d (from * Pilot, b7f1c939, helper): TOW shard0 FAIL, shards 1-2 PASS, DESIGNSIM FAIL, MISSIONFEAS PASS. out: claude/ci-results-nine63-d
+- master-pilotreds (from * Pilot, master, helper): TOW shard0 FAIL, shards 1-2 PASS, DESIGNSIM FAIL, MISSIONFEAS FAIL (2). Only on master: MISSIONFEAS 3d TAXI-HOME. out: claude/ci-results-master-pilotreds
 - engtorque-1 (from * Pilot, 0b183eefd, no build): ENGTORQUE PASS, PILOTACT PASS, COMMITHYGIENE PASS, TAKEOFF FAIL (turn-around, cub, East Point). 03:54Z-04:08Z. out: claude/ci-results-engtorque-1
 - ws450-3 (from * Planes, ca9fd071e): 8 PASS / 0 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER (_beta_check.js). out: claude/ci-results-ws450-3
 - reds-hp4g-1 (from * A0 REDS): A a295de80 = AUDIO FAIL, OBSTACLE FAIL, MICRO FAIL; master = AUDIO PASS, OBSTACLE FAIL, MICRO FAIL; GARAGETAPS SKIPPED-BROWSER. Only on A: AUDIO NUMBERS. out: claude/ci-results-reds-hp4g-1
