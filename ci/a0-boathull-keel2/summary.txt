@@ -1,11 +1,24 @@
-DONE 2026-12-22T07:35:44Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
-BOATLAB FAIL | first failing line: FAIL seawind: B4 the drawn keel +6.0 cm from the keel the water floats (median of 54 stations, p10 +4.7, p90 +78.5; within 3 cm)
-  FAIL rows (1), word for word:
-    FAIL seawind: B4 the drawn keel +6.0 cm from the keel the water floats (median of 54 stations, p10 +4.7, p90 +78.5; within 3 cm)
+DONE 2026-12-22T07:35:44Z. a0-boathull-keel2 e178fef6f (claude/a0-boathull), no build (committed): 1 PASS, 1 FAIL, 0 NO VERDICT (of 2). Verdicts from each gate's own GATE line.
+
+BOATLAB FAIL
 HULL PASS
 
-TOTALS: 1 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIPPED (of 2)
+== FIX lines (tools/_boatlab_check.js --keel builds/boatlab/<c>.json joined | grep ^KEEL), word for word ==
+FIX seawind KEEL {"mode":"joined","n":54,"med":0.05988252335025834,"p10":0.0468661463444735,"p90":0.7848608072200673,"hullY":0.005838378359498075}
+FIX pylonTractor KEEL {"mode":"joined","n":60,"med":0.0027749075323149075,"p10":-0.0025939062925053324,"p90":0.7188815998031557,"hullY":-0.010662054150984313}
 
-Log section lines:
-### run_gates exit 1
-### command exit 0
+== BOATLAB B4 rows, word for word (every card) ==
+  ok   aftBlade: B4 the drawn keel -0.0 cm from the keel the water floats (median of 53 stations, p10 -1.9, p90 +56.8; within 3 cm)
+  FAIL seawind: B4 the drawn keel +6.0 cm from the keel the water floats (median of 54 stations, p10 +4.7, p90 +78.5; within 3 cm)
+  ok   pylonTractor: B4 the drawn keel +0.3 cm from the keel the water floats (median of 60 stations, p10 -0.3, p90 +71.9; within 3 cm)
+  ok   be103: B4 the drawn keel +0.1 cm from the keel the water floats (median of 53 stations, p10 -1.0, p90 +45.9; within 3 cm)
+  ok   tandem: B4 the drawn keel +0.0 cm from the keel the water floats (median of 53 stations, p10 -0.6, p90 +46.4; within 3 cm)
+  ok   rodBoat: B4 the drawn keel -0.0 cm from the keel the water floats (median of 38 stations, p10 -1.0, p90 +6.8; within 3 cm)
+  ok   twoStep: B4 the drawn keel +0.0 cm from the keel the water floats (median of 55 stations, p10 -2.8, p90 +81.1; within 3 cm)
+  ok   fourBare: B4 the drawn keel +0.2 cm from the keel the water floats (median of 56 stations, p10 -0.5, p90 +65.0; within 3 cm)
+  ok   pushAft: B4 the drawn keel -0.0 cm from the keel the water floats (median of 22 stations, p10 -1.7, p90 +0.3; within 3 cm)
+  ok   superpetrel_V4_2: B4 the drawn keel -0.0 cm from the keel the water floats (median of 36 stations, p10 -1.0, p90 +101.2; within 3 cm)
+
+== every FAIL row, word for word ==
+
+Previous run (a0-boathull-keel, febc821d4) had the same single red row: seawind B4 +6.0 cm.
