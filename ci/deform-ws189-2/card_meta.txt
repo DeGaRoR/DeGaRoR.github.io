@@ -1,0 +1,13 @@
+SHA: b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad, equals origin/claude/ws189-wall-2 at fetch time)
+UTC job start: 2026-12-22T02:57:40Z
+UTC list1 start: 2026-12-22T03:08:44Z  end: 2026-12-22T06:23:39Z
+UTC list2 start: 2026-12-22T06:28:16Z  end: 2026-12-22T07:07:46Z
+UTC this push: 2026-12-22T07:08:23Z
+nproc: 4
+node: v22.24.0
+commands (from flyDiy/ in worktree /workspace/wt/card):
+  node tools/build.js
+  node -e "...replace('job.gate.timeout || 1800_000','10800_000') -> tools/run_gates_long.js" (untracked copy, per-gate timer 3 h)
+  list 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=OBSTACLE,DMGTYRE,DMGSCAR,DMGGEAR,DMGNOSE,DMGCLUSTERS,DMGDAMP,DMGMEMBERS,DMGFABRIC,DMGWRECK,DMGINST,DMGCERT,DMGLOOK,PIERS,FLOATS,TAXICLEAR,AFB0220,SIMWORKER,TREECRASH
+  list 2: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSETTLE,DMGWALL,HITBOX,PARKED
+  lists run one after the other (list 2 started after list 1 ended)
