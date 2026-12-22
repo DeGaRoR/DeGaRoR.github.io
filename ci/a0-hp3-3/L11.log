@@ -1,0 +1,420 @@
+=== DMGSETTLE ===
+(115 s; X 1 cm over / 6 under, Y 2 cm over / 25 under, debris 2 cm)
+Cub:
+  a trunk at 30 m/s, the centreline: 89 broken, 2 pieces at 15 s
+    piece CORE (96 nodes, 469.5 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -2.1 cm (MNTBR) - covering -40.7 cm (firewall), anything drawn -66.0 cm (cdfe3e7:cowl), fastest node 0.271 m/s
+    piece #92 (1 nodes, 7.8 kg; AXLEL): lowest node 0.0 cm (AXLEL) - covering - cm (null), anything drawn - cm (null), fastest node 0 m/s
+  ok    cub trunk-0: the crash flown finite
+  ok    cub trunk-0: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    cub trunk-0: every detached piece's lowest node on the ground ( cm; within +1 / -6)
+  ok    cub trunk-0: every detached piece's covering ON the ground, not over it ( cm; within +2 / -25)
+  ok    cub trunk-0: no island rides a loose piece (0): each went as a body
+  ok    cub trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  a trunk at 30 m/s, the wing 2.5 m out: 12 broken, 2 pieces at 15 s
+    piece CORE (93 nodes, 456.7 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -3.8 cm (WF) - covering -12.9 cm (c7d8792), anything drawn -12.9 cm (c7d8792:wing), fastest node 0.002 m/s
+    piece #48 (4 nodes, 20.6 kg; WF,WR): lowest node -0.1 cm (WF) - covering -26.5 cm (c8b95a2), anything drawn -26.5 cm (c8b95a2:wing), fastest node 0 m/s
+  ok    cub trunk-2.5: the crash flown finite
+  ok    cub trunk-2.5: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    cub trunk-2.5: every detached piece's lowest node on the ground (-0.1 cm; within +1 / -6)
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  ok    cub trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    cub trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  stand-in wheel+leg (31 points): 20/20 at rest, 20 held, its lowest drawn point -1.0..0.0 cm, the last asleep at 4.73 s
+  ok    cub wheel+leg: every drop at rest, held, on the ground
+  stand-in eng+prop (12 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 4.44 s
+  ok    cub eng+prop: every drop at rest, held, on the ground
+  stand-in cowl (26 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.2 s
+  ok    cub cowl: every drop at rest, held, on the ground
+  stand-in spinner (25 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.99 s
+  ok    cub spinner: every drop at rest, held, on the ground
+  stand-in pane (18 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.6 s
+  ok    cub pane: every drop at rest, held, on the ground
+Jodel:
+  a trunk at 30 m/s, the centreline: 32 broken, 2 pieces at 15 s
+    piece CORE (102 nodes, 464.1 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.4 cm (TW) - covering 32.0 cm (body), anything drawn 12.1 cm (woodFrame), fastest node 0.157 m/s
+    piece #97 (13 nodes, 5.6 kg; FIN,VF,VR,VX): lowest node -0.0 cm (VX) - covering -3.7 cm (c9aa4b0), anything drawn -4.1 cm (c9aa2ab:hinge), fastest node 0 m/s
+  ok    jodel trunk-0: the crash flown finite
+  ok    jodel trunk-0: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    jodel trunk-0: every detached piece's lowest node on the ground (-0.0 cm; within +1 / -6)
+  ok    jodel trunk-0: every detached piece's covering ON the ground, not over it (-3.7 cm; within +2 / -25)
+  ok    jodel trunk-0: no island rides a loose piece (0): each went as a body
+  ok    jodel trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  a trunk at 30 m/s, the wing 2.5 m out: 17 broken, 2 pieces at 15 s
+    piece CORE (102 nodes, 464.1 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.3 cm (TW) - covering 32.1 cm (body), anything drawn 30.7 cm (cb9c2cc:access), fastest node 0.427 m/s
+    piece #97 (13 nodes, 5.6 kg; FIN,VF,VR,VX): lowest node -0.0 cm (VX) - covering -3.7 cm (c9aa4b0), anything drawn -4.0 cm (c9aa2ab:hinge), fastest node 0 m/s
+  ok    jodel trunk-2.5: the crash flown finite
+  ok    jodel trunk-2.5: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    jodel trunk-2.5: every detached piece's lowest node on the ground (-0.0 cm; within +1 / -6)
+  ok    jodel trunk-2.5: every detached piece's covering ON the ground, not over it (-3.7 cm; within +2 / -25)
+  ok    jodel trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    jodel trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  stand-in wheel+leg (29 points): 20/20 at rest, 20 held, its lowest drawn point -0.8..0.0 cm, the last asleep at 6.39 s
+  ok    jodel wheel+leg: every drop at rest, held, on the ground
+  stand-in eng+prop (12 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.94 s
+  ok    jodel eng+prop: every drop at rest, held, on the ground
+  stand-in cowl (26 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.2 s
+  ok    jodel cowl: every drop at rest, held, on the ground
+  stand-in spinner (25 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.99 s
+  ok    jodel spinner: every drop at rest, held, on the ground
+  stand-in pane (18 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.6 s
+  ok    jodel pane: every drop at rest, held, on the ground
+metal Cessna:
+  a trunk at 30 m/s, the centreline: 105 broken, 5 pieces at 15 s
+    piece CORE (54 nodes, 979.9 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.5 cm (ENGL) - covering -54.1 cm (body), anything drawn -63.7 cm (cdfe3e7:cowl), fastest node 0.149 m/s
+    piece #12 (44 nodes, 56.4 kg; S3BL,S3BR,S3TL,S3TR,S4BL,S4BR): lowest node -0.2 cm (TPB) - covering -42.4 cm (pillarPassenger), anything drawn -53.5 cm (headliner), fastest node 0.004 m/s
+    piece #97 (17 nodes, 8.9 kg; FIN,VF,VR,VX): lowest node -0.1 cm (VX) - covering -4.7 cm (c8b95a2), anything drawn -4.7 cm (c9aa2ab:hinge), fastest node 0 m/s
+    piece #115 (1 nodes, 13.6 kg; AXLER): lowest node 0.0 cm (AXLER) - covering - cm (null), anything drawn - cm (null), fastest node 0 m/s
+    piece #116 (1 nodes, 10.6 kg; TW): lowest node 0.0 cm (TW) - covering - cm (null), anything drawn - cm (null), fastest node 0 m/s
+  ok    metal trunk-0: the crash flown finite
+  ok    metal trunk-0: every detached piece still at 15 s (fastest 0.004 m/s)
+  ok    metal trunk-0: every detached piece's lowest node on the ground (-0.2, -0.1 cm; within +1 / -6)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
+  ok    metal trunk-0: no island rides a loose piece (0): each went as a body
+  ok    metal trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  a trunk at 30 m/s, the wing 2.5 m out: 32 broken, 2 pieces at 15 s
+    piece CORE (56 nodes, 1004.1 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.4 cm (TW) - covering -50.3 cm (c8b95a2), anything drawn -50.3 cm (c8b95a2:wing), fastest node 0.011 m/s
+    piece #12 (61 nodes, 65.4 kg; S3BL,S3BR,S3TL,S3TR,S4BL,S4BR): lowest node -0.3 cm (S5BL) - covering -9.7 cm (taper), anything drawn -17.5 cm (cc8ccd2:access), fastest node 0.014 m/s
+  ok    metal trunk-2.5: the crash flown finite
+  ok    metal trunk-2.5: every detached piece still at 15 s (fastest 0.014 m/s)
+  ok    metal trunk-2.5: every detached piece's lowest node on the ground (-0.3 cm; within +1 / -6)
+  ok    metal trunk-2.5: every detached piece's covering ON the ground, not over it (-9.7 cm; within +2 / -25)
+  ok    metal trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    metal trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  stand-in wheel+leg (29 points): 20/20 at rest, 20 held, its lowest drawn point -0.9..0.0 cm, the last asleep at 6.68 s
+  ok    metal wheel+leg: every drop at rest, held, on the ground
+  stand-in eng+prop (12 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.94 s
+  ok    metal eng+prop: every drop at rest, held, on the ground
+  stand-in cowl (26 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.2 s
+  ok    metal cowl: every drop at rest, held, on the ground
+  stand-in spinner (25 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.99 s
+  ok    metal spinner: every drop at rest, held, on the ground
+  stand-in pane (18 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.6 s
+  ok    metal pane: every drop at rest, held, on the ground
+51 checks, 2 failed
+GATE DMGSETTLE: FAIL
+(exit code 1)
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+=== SPLAT ===
+1. THE RECIPE'S SHAPE (28b_ground_fields.js RECIPE)
+PASS library: 22 sets, keys unique
+PASS library: every row [key, metres > 0]
+PASS codes: a contiguous run 2..17 (2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+PASS names: 0..17 named
+PASS the shader's constants hold them: NCODE 17 > 16 (code 17 rides slot 1 (the lake slot), emptied by the vote), NLIB 24 >= 22
+PASS every code's row well-formed and naming library sets
+PASS knobs in range, the split pairs ordered, the parallax off
+PASS grades: 12 sets, a hex gain and a saturation each, a gloss in 0..1 where given
+PASS CODES derived from RECIPE cleanly (period = 6 x cell, sharp = 2 x sharpness, the near pair)
+PASS GROUND_FIELDS.selfCheck(): the fields finite and in 0..1
+1c. A MINERAL SET KEEPS ITS HUE (the gains normGains computes on the island)
+PASS the arrays hold the 13 of 22 sets Jolene's codes name, in the library's order (not built: rocksA, leaves, rockyB, lush, pebble, dry, darkRock, trondSlab, trondFace)
+PASS the one-code flag matches the 5 x 5 brute force on 200000 of Jolene's cells (0 off), 35.8 % of land cells vote with one tap; the code under it untouched
+PASS the one-code flags in steps are the one-task flags byte for byte (230 yields)
+PASS 13 sets carry a gain from the imagery
+PASS every rock set AND the forest floor are their shipped tone, gain 1/1/1: 5 checked
+PASS the other mineral sets take ONE luminance gain, not a colour: 6 checked, all neutral
+PASS the vegetation sets still take the imagery's colour (2 of 2 have a per-channel gain)
+2. THE MANIFEST vs THE STORE (ground_tex.js libs.splat, media/tex/ground/)
+PASS the manifest's order is RECIPE.library (22 of 22 sets, in order)
+PASS each set's metres are the library's
+PASS every set at 512
+PASS a mean colour per set, linear 0..1
+PASS four maps + the cooked layers per set present under media/tex/ground/ (110)
+PASS no data: URI in the manifest
+3. THE SHADER'S RULES (the GLSL splat_ground.js splices)
+   real muskeg on Jolene with the slope gate: 2.71 km2, 1.49 % water, 7 ponds/km2, median 336 m2, largest 12992 m2
+PASS no textureGrad / textureLod anywhere in the splat (fxc internal error on a sampler2DArray)
+PASS the two arrays declared highp sampler2DArray
+PASS the arrays read with implicit texture()
+PASS the full programs' code and candidate loops bound by uniforms (uSNCode, uSNCand)
+PASS the lean program's candidate loop bound by a uniform (uSNSlot) - unrolled it inlines the material chain per iteration
+PASS no constant-bound loop over the candidates
+PASS no local arrays in the lean program's vote or candidates (the slots and six registers)
+PASS the one-code cell votes with one tap (bit 7), every code read masks the bit
+PASS the sample chain inlined small (full): call sites sMatPass 1, sTriplet 1, sSet 3, sTile 3, sFetch 3 (1, 1, <=3, <=3, <=3)
+PASS the sample chain inlined small (lean): call sites sMatPass 1, sTriplet 1, sSet 3, sTile 3, sFetch 3 (1, 1, <=3, <=3, <=3)
+PASS no loop inside the sample chain (nested in the candidate loop it costs the GPU)
+PASS the colour array decoded in the shader (no sRGB array upload: GL 1281) - in the fetch itself (R1's green decodes its own too)
+PASS R1 (full): the rock rides the material chain - its own functions call none of it, sTrPost once, sTrExpo once, no loop, 1 plain texture reads in the post (<=3)
+PASS R1 (lean): the rock rides the material chain - its own functions call none of it, sTrPost once, sTrExpo once, no loop, 1 plain texture reads in the post (<=3)
+PASS no `out` parameter on the sample chain (one struct through it)
+PASS the one struct Smp { c, n }
+PASS the sets' roughness reaches roughnessFactor (the Standard ring), faded to matte at the macro range, the sheen knob its lever, widened by the pixel's footprint (the specular AA, 2026-09-24)
+PASS no backtick in the spliced GLSL (a backtick in a GLSL comment closes the JS template)
+PASS the hex fetches keep their corner across an edge, full and lean (G2610): 0 of 147 straddling pairs change a weighted corner (the old order: 147 of 147)
+PASS the island's near ring is a MeshStandardMaterial (metalness 0), the analytic ring a Lambert
+PASS the premises patch clones a Lambert TWIN under the same hook (15 units; a Standard clone asks 17 and fails to link)
+PASS the hook cuts the IBL irradiance (the hemisphere stays the world's one ambient)
+PASS the hook fades both specular lobes (the probe's and the sun's) out by roughness 0.9: dry ground is the Lambert it was
+PASS the sets' roughness spliced after roughnessmap_fragment
+PASS the plain ground's programs carry no splat (SP null, every splice through SP, keyed ':plain')
+PASS every ground program takes the splat's uniforms in every state (plain included): a cached program never meets a plain compile's uniforms
+PASS a plain ground fetches no set until a step asks (ensure on plain(false), a grow before it builds nothing)
+PASS the forest floor's grass mask is the texel's value against the set's own mean
+PASS it recolours at CONSTANT VALUE - the photograph keeps its light and dark
+PASS and the target is MEASURED from the open-ground sets, not a constant
+PASS the pond block measures its own distance (far, 0 at the eye and 1 by 500 m)
+PASS the shore's width rides it (pudFar)
+PASS the wet margin rides it too (pudRim) - nothing softens up close
+PASS GROUND_FIELDS.glsl embeds the JS table's constants
+PASS the splat splices GROUND_FIELDS.glsl verbatim
+PASS the JS primitive has no lattice wrap (a % here is a period, and a period is a grid)
+PASS the GLSL primitive has no lattice wrap
+PASS the tiled primitive is gone, not left standing beside the new one (a comment may still name it)
+PASS the puddles : 0.0 % of 389 sampled points repeat 133.333 m away
+PASS the puddles : 0.0 % of 389 sampled points repeat 400 m away
+PASS the set mask: 0.0 % of 1168 sampled points repeat 150 m away
+PASS the set mask: 0.0 % of 1168 sampled points repeat 300 m away
+PASS the blotch  : 0.0 % of 1500 sampled points repeat 1152 m away
+PASS the blotch  : 0.0 % of 1500 sampled points repeat 2304 m away
+PASS 7 ponds per km2 of muskeg (4-20: it was 105 when the user called it noise)
+PASS 3 of them per km2 are under 200 m2 (bound 10: it was 67 - those are what read as speckles)
+PASS the median pond is 336 m2 = 21 m across (>= 200 m2: it was 112)
+PASS 1.49 % of the muskeg is water (0.4-3 %: it was 4.85)
+PASS the shader gates the pools by the ground slope (gSSlope)
+PASS render_world runs the SAME ramp on the CPU, so the tufts and the debris agree
+PASS uSNCode 17, uSNCand 8 (C[8]), uSNSlot 34 (the lean program's codes x 2 passes: by code - a quad's neighbours sample a type in the same iteration)
+3b. THE GROUND v2 PROGRAM (ground_v2.js, WS-216: the splat's rules on its text, dormant)
+PASS v2: the S0 text is spliced by the splat (v2Common + v2Map, the map calls v2Ground)
+PASS v2: no textureGrad / textureLod (fxc internal error on a sampler2DArray)
+PASS v2: the colour array declared highp sampler2DArray
+PASS v2 S0: no normal array (uSplatN neither declared nor read - one sampler fewer than lean)
+PASS v2: the array's fetch sites 3 (3 at most - the hex corners, the first the plain tile's too: fxc inlines every one)
+PASS v2: the code grid read at ONE texelFetch site (v2CodeAt, 1-4 calls)
+PASS v2 S0: no loop at all
+PASS v2: no local or global arrays outside the uniforms (indexable temps spill to memory on D3D)
+PASS v2: no out / inout parameter
+PASS v2: the colour decoded in the shader (no sRGB array upload, GL 1281)
+PASS v2: every uniform it declares is in the ground's one uniforms object (G1531) - 18 declared
+PASS v2: the colour table and set rows are 17 wide (the splat NCODE: the bank rides slot 1)
+PASS v2 DORMANT: no ?ground=, no strip - the splat as it was (stage -1, the key unchanged)
+PASS v2: ?ground=v2s0 draws stage 0 (keyed :v2s0, never the plain ground under it)
+PASS v2 stage 0: no breakup text (TERRAIN STEP 1 as measured: no mask noise, no uSMatM / uSVary)
+PASS v2 stage 0: the texture's luminance alone (no V2_TEX: TERRAIN STEP 1 as measured)
+PASS v2 stage 0: no pond drawn, and api.pools says so
+PASS render_world: the ponds' gloss spliced, and the plants ask the ground whether it paints them
+PASS render_world splices v2's text in the splat's place (common, map under the apron skip; no normal / roughness splice)
+PASS v2: the S0 text is spliced by the splat (v2Common + v2Map, the map calls v2Ground)
+PASS v2: no textureGrad / textureLod (fxc internal error on a sampler2DArray)
+PASS v2: the colour array declared highp sampler2DArray
+PASS v2 S0: no normal array (uSplatN neither declared nor read - one sampler fewer than lean)
+PASS v2: the array's fetch sites 3 (3 at most - the hex corners, the first the plain tile's too: fxc inlines every one)
+PASS v2: the code grid read at ONE texelFetch site (v2CodeAt, 1-4 calls)
+PASS v2 S0: no loop at all
+PASS v2: no local or global arrays outside the uniforms (indexable temps spill to memory on D3D)
+PASS v2: no out / inout parameter
+PASS v2: the colour decoded in the shader (no sRGB array upload, GL 1281)
+PASS v2: every uniform it declares is in the ground's one uniforms object (G1531) - 26 declared
+PASS v2: the colour table and set rows are 17 wide (the splat NCODE: the bank rides slot 1)
+PASS v2 DORMANT: no ?ground=, no strip - the splat as it was (stage -1, the key unchanged)
+PASS v2: ?ground=v2s1 draws stage 1 (keyed :v2s1, never the plain ground under it)
+PASS v2 stage 1: the fields' mask noise and the vary spliced (V2_PATCH, gfMixNoise, v2MixN, gfShade)
+PASS v2 stage 1: the per-code set rows near and far, 17 wide
+PASS v2 stage 1: the texture's luminance alone (no V2_TEX: TERRAIN STEP 2 as measured)
+PASS v2 stage 1: no pond drawn, and api.pools says so
+PASS render_world: the ponds' gloss spliced, and the plants ask the ground whether it paints them
+PASS render_world splices v2's text in the splat's place (common, map under the apron skip; no normal / roughness splice)
+PASS v2: the S0 text is spliced by the splat (v2Common + v2Map, the map calls v2Ground)
+PASS v2: no textureGrad / textureLod (fxc internal error on a sampler2DArray)
+PASS v2: the colour array declared highp sampler2DArray
+PASS v2 S0: no normal array (uSplatN neither declared nor read - one sampler fewer than lean)
+PASS v2: the array's fetch sites 3 (3 at most - the hex corners, the first the plain tile's too: fxc inlines every one)
+PASS v2: the code grid read at ONE texelFetch site (v2CodeAt, 1-4 calls)
+PASS v2 S0: no loop at all
+PASS v2: no local or global arrays outside the uniforms (indexable temps spill to memory on D3D)
+PASS v2: no out / inout parameter
+PASS v2: the colour decoded in the shader (no sRGB array upload, GL 1281)
+PASS v2: every uniform it declares is in the ground's one uniforms object (G1531) - 29 declared
+PASS v2: the colour table and set rows are 17 wide (the splat NCODE: the bank rides slot 1)
+PASS v2 DORMANT: no ?ground=, no strip - the splat as it was (stage -1, the key unchanged)
+PASS v2: ?ground=v2s2 draws stage 2 (keyed :v2s2, never the plain ground under it)
+PASS v2 stage 1: the fields' mask noise and the vary spliced (V2_PATCH, gfMixNoise, v2MixN, gfShade)
+PASS v2 stage 1: the per-code set rows near and far, 17 wide
+PASS v2 stage 2: the texture worn in colour (V2_TEX: the texel over its set's mean rgb)
+PASS v2 stage 2: every drawn code's set mean chroma packed in uV2Set.w (r8 x 256 + b8)
+PASS v2 stage 2: the bog's ponds by the splat's own law (mask, edge, level place, margin, water, gloss and its dulling with distance)
+PASS render_world: the ponds' gloss spliced, and the plants ask the ground whether it paints them
+PASS render_world splices v2's text in the splat's place (common, map under the apron skip; no normal / roughness splice)
+3c. THE FAR GROUND IN THE LIGHT TEXT (splat_ground.js farCommon / farMap), AND THE SETS THAT CANNOT SHOW
+PASS far light: on for the row that asks one far set inside its own fade, keyed :farl; ?farlight=0 and every other row: the splat as it was
+PASS far light: high (3 sets near, 1 far, 100-400 m) draws it from the fade's end (400 m); highest, medium's blend and lean never do
+PASS far light: one program - no uniform and no function declared twice, every uniform in the ground's one object (70 uniforms, 49 functions)
+PASS far light: past the line v2Ground and no relief, inside it the splat whole
+PASS render_world splices it, never in an inspection program
+PASS set skip: a set is left out only past 0.85 of the mask's lead (>= 0.8: the sets' heights would have to differ by more; blend depth 0.02)
+4. (--gpu not asked: the sampler census on Jolene and the fxc probe need Chrome; node tools/_splat_check.js --gpu)
+GATE SPLAT: PASS
+=== GARAGEBUGS ===
+GARAGE-CAM the garage opens with the eye in the room
+  ok   app.js has garageEyeFit, and garageFraming calls it in every room  (found)
+  ok   placeCamera still orbits x on cos(az) and z on sin(az) (the axes this row uses)
+  ok   the eye is 1.2 m or more inside every wall, in every shed  (8845 rooms, 0 outside, nearest eye 4.718 m)
+  ok   the club's own framing is as it was  ({"az":-2.5,"el":0.22,"dist":14})
+  ok   CONTROL the old test leaves the room (the row sees the fault)  (4494 of 8845, worst {"clear":-12.63,"HW":24,"HD":5,"gx":0,"gz":0,"span":29})
+  ok   the roll-out shot's eye is inside the shed, not out beside its door  (24 shots, the nearest to the door plane 0.630 m)
+  ok   the wing goes past that eye at 0.6 m or more (A0: it may pass close, never through the camera)  (the nearest tip 0.800 m)
+WS-148 the yoke's height, the stick's base
+  ok   WS-148: the Cessna's yoke found (its collar on the panel, its wheel)
+  ok   WS-148: yoke height +0.10 m moves the collar and the wheel up together  (collar 0.100 m, wheel 0.100 m (the master: the collar stayed, and no such row))
+  ok   WS-148: ...and nothing else: the same side, the wheel as far off the collar  (collar to wheel -0.198 -> -0.198 m)
+  ok   WS-148: the row unset (the saved card) is the row at 0 - the yoke where it always was
+  ok   WS-148 guard: the Cub's centre stick found
+  ok   WS-148 guard: a centre stick's `stick up` moves its floor fitting with the grip (the whole stick)  (pivot 0.050 m for 0.05)
+WS-129 the Mini-Max's struts to the wheels
+  ok   WS-129: the strut pillar's 'on the main gear' draws the Mini-Max's struts (2 a side) and the frame is braced by them  (4 drawn, frame strut, spec strutAxle true (the master: none drawn - the wing's preview frame never had the axle foot))
+  ok   WS-129: ...each foot on its side's drawn main axle (outboard of the wheel)  (the worst foot at 0.580 of a limit (out -0.000, up 0.055, fore -0.058 m), 2 axles drawn)
+  ok   WS-129: a build saved with the old 'strut foot' row draws the same  (4 drawn, the worst foot at 0.580 of a limit)
+  ok   WS-129: without the pick, nothing moves (a mid wing's fuselage struts stay under GEN_RULES.strutMinOffset - WS-128, parked)  (0 drawn, frame cantilever box)
+GATE GARAGEBUGS: PASS
+=== ROOMMERGE ===
+PASS the garage has its room
+  PASS 1 the shell merged  [{"sources":715,"meshes":16,"kept":78}]
+  PASS 2 THE SAME TRIANGLES: the merged room == its sources (oriented, world space, material, casts, order)  [843401 vs 843401 tris, 0 unmatched ]
+  PASS 3 the garage frame: at least 300 fewer draws outside the shadow maps  [1108 -> 781]
+  PASS 3 the shadow cache bakes the merged shell (fewer, bigger casters; no more live)  [baked 1343 -> 644, live 3 -> 3]
+  PASS 4 every dressable part's material is still worn by a visible mesh  [14 parts]
+  PASS 5 off and on again: the same soup  [0 unmatched]
+  PASS 5 the exterior build carries no room merge (render_world merges it its own way)
+  PASS 5 opts.merge false: the room built unmerged  [null]
+GATE ROOMMERGE: PASS
+=== GARAGEVIEW ===
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+  PASS 1 jolene_cabin: its site file names the same world, field and sheds
+  PASS 2a jolene_cabin: every shed stands where the scene was cooked (w1)
+  PASS 2b jolene_cabin: cooked from today's record (rev 23)
+  PASS 3a jolene_cabin: every file the scene names is there (17)
+  PASS 3b jolene_cabin: every array lies inside scene.bin
+  PASS 3c jolene_cabin: every mesh but the far ring wears a picture (the look is whole)
+  PASS 3d jolene_cabin: under the budget - 109753 triangles (160000), scene.bin 5.69 MB (6), pictures 10.38 MB (24) and about 57 MB on the GPU (96), 7 meshes (10)
+  PASS 4a jolene_cabin: the scene's origin within 300 m of every shed (0 m)
+  INFO 4b jolene_cabin: the ground 2-12 m out of each door against its sill: w1 -0.00 m
+  PASS 4c jolene_cabin: no ground or decal over a room's slab rises through its floor, as the page stands the scene (WS-055)  [w1 (22 x 18 m): cooked -0.01 m, stood -0.01 m (64 held under)]
+  PASS 4d jolene_cabin: the shed's outdoor shadow has no part over the room's floor, and keeps all of itself outdoors  [w1: 0.000 m2 over the floor, the shadow outdoors kept to 0.0000 %]
+  PASS 4d CONTROL jolene_cabin: the same measure sees the uncut shadow over the floor  [396 m2 at the least]
+  PASS 4e jolene_cabin: no part of the apron's near picture over the room's floor, all of it kept outdoors  [w1 ground:near:w1: 108 -> 0.000 m2 over the floor of 1560]
+  PASS 4e CONTROL jolene_cabin: the same measure sees the cooked picture over the floor  [108 m2]
+  PASS 1 jolene_home: its site file names the same world, field and sheds
+  PASS 2a jolene_home: every shed stands where the scene was cooked (HOME, HOME.2)
+  PASS 2b jolene_home: cooked from today's record (rev 23)
+  PASS 3a jolene_home: every file the scene names is there (19)
+  PASS 3b jolene_home: every array lies inside scene.bin
+  PASS 3c jolene_home: every mesh but the far ring wears a picture (the look is whole)
+  PASS 3d jolene_home: under the budget - 110885 triangles (160000), scene.bin 5.58 MB (6), pictures 12.63 MB (24) and about 58 MB on the GPU (96), 9 meshes (10)
+  PASS 4a jolene_home: the scene's origin within 300 m of every shed (35, 35 m)
+  INFO 4b jolene_home: the ground 2-12 m out of each door against its sill: HOME 0.00 m; HOME.2 -0.07 m
+  PASS 4c jolene_home: no ground or decal over a room's slab rises through its floor, as the page stands the scene (WS-055)  [HOME (25 x 30 m): cooked -0.01 m, stood -0.01 m (104 held under); HOME.2 (60 x 50 m): cooked +0.20 m, stood -0.02 m (129 held under)]
+  PASS 4d jolene_home: the shed's outdoor shadow has no part over the room's floor, and keeps all of itself outdoors  [HOME: 0.000 m2 over the floor, the shadow outdoors kept to 0.0000 %; HOME.2: 0.000 m2 over the floor, the shadow outdoors kept to 0.0000 %]
+  PASS 4d CONTROL jolene_home: the same measure sees the uncut shadow over the floor  [750 m2 at the least]
+  PASS 4e jolene_home: no part of the apron's near picture over the room's floor, all of it kept outdoors  [HOME ground:near:HOME: 180 -> 0.000 m2 over the floor of 2340; HOME ground:near:HOME.2: 0 -> 0.000 m2 over the floor of 2770; HOME.2 ground:near:HOME: 0 -> 0.000 m2 over the floor of 2340; HOME.2 ground:near:HOME.2: 292 -> 0.000 m2 over the floor of 2770]
+  PASS 4e CONTROL jolene_home: the same measure sees the cooked picture over the floor  [292 m2]
+  PASS 5a the build manifest carries garage_view.js after hangar_view.js
+  PASS 5b the room stands a scene by its shed's place in the world (gviewFrom, SHED_W)
+  PASS 5c the hand-drawn outdoors stay down while a scene stands (outdoorsShow)
+  PASS 5d the scene is placed by the shed's TRUE yaw (no siteToLocal quarter turn)
+  PASS 5e the scene's materials carry the WORLD's light themselves (unlit for three: no room lamp, no probe, no room fog), two program keys at most
+  PASS 5o the sheet the page draws is that shape, cut to the same floor the ground is held under (shadowShape, roomFloor)
+  PASS 5p the page cuts every decal of the scene by the room's floor (cutFloor)
+  PASS 5g a scene that lands takes the last day of the room at once (it stood black at the boot hour until the clock moved)
+  PASS 5h the world hands its light for a day on stand-in lights, with no renderer (WORLD_RIG.lightFor: nothing of the world moves)
+  PASS 5i the room asks the world's light BEFORE its own applyDay, and only while a scene stands (the dome's scale and the night grade are written back for the room)
+  PASS 5j the clouds through the door are the game's own pass, from the room's eye stood in the world (the world's branch of the hook unchanged)
+  PASS 5k the room's probe is shot at the room's level and the frame's draw puts the day back; the game's composite material is never disposed with a room
+  PASS 5l the programs of a scene link OFF the frame (built held down, compileSliced, then shown), behind one entry point (GARAGE_VIEW.prelink, GARAGE_VIEW.ready)
+  PASS 5m the first scene of a session waits for the garage to have run (never inside a boot step); the boot list may ask earlier through prelink()
+  PASS 5n the scene's first load never starts while a roll-out shot plays (its fetch, build and links wait for the shed)
+  PASS 5f app.js asks for the room's scene by its world, field and shed, behind the room (gviewTick, GARAGE_VIEW.find)
+GATE GARAGEVIEW: PASS
+=== SHEETWORKER ===
+1 THE THREAD (bench_worker.js's Blob source in a real thread, against the main thread)
+  ok   the source asks the core by its sha (as the page does with versioned) and hands genShakedown to the body
+  ok   unversioned (the bench's own tests) it asks exactly as before
+  ok   cub: the thread's sheet is the main thread's to the bit (105 keys)
+  ok   cub: the def signature equal (nodes 97, beams 404, mass 476.138 kg)
+  ok   jodel: the thread's sheet is the main thread's to the bit (105 keys)
+  ok   jodel: the def signature equal (nodes 115, beams 502, mass 463.847 kg)
+  ok   c172: the thread's sheet is the main thread's to the bit (104 keys)
+  ok   c172: the def signature equal (nodes 117, beams 495, mass 1006.056 kg)
+  ok   floats: the thread's sheet is the main thread's to the bit (104 keys)
+  ok   floats: the def signature equal (nodes 130, beams 533, mass 1007.850 kg)
+  ok   twinf: the thread's sheet is the main thread's to the bit (105 keys)
+  ok   twinf: the def signature equal (nodes 127, beams 519, mass 476.532 kg)
+  ok   metal: the thread's sheet is the main thread's to the bit (104 keys)
+  ok   metal: the def signature equal (nodes 117, beams 495, mass 1006.056 kg)
+  ok   synthA: the thread's sheet is the main thread's to the bit (105 keys)
+  ok   synthA: the def signature equal (nodes 97, beams 404, mass 486.230 kg)
+  ok   synthB: the thread's sheet is the main thread's to the bit (104 keys)
+  ok   synthB: the def signature equal (nodes 117, beams 495, mass 1006.983 kg)
+  ok   the strip's ledger sheet (jodel) equal to the bit
+  ok   a sheet that throws answers {error} with its seq (the page then computes it, meeting the same error)
+  ok   the thread imported the two files it names: src/viewer/bench_worker.js?v=B1, tools/flight_core.js?v=c0re
+  (main thread 14935 ms, the thread's own runs 15328 ms, section 33.5 s)
+2 THE LINK (sheet_link.js on a fake clock and a fake thread)
+  ok   a drag of 10 ticks runs ONE sheet, after the hand lifts, for the aeroplane it ends on (posted during the drag 0, after 1, delivered drag9)
+  ok   a newer aeroplane terminates the computing thread at once, runs on a fresh one, and the superseded answer is dropped (kills 1, threads 2, delivered B, aborted 1, dropped 1)
+  ok   the aeroplane already computing is not asked twice; the latest reader gets the answer
+  ok   a cancel of the computing sheet terminates its thread
+  ok   a finished job keeps its thread (threads made: 2)
+  ok   another lane waits for the computing sheet and runs after it (no abort across lanes)
+  ok   no Worker (the node page): the very first request says false - the caller computes at once, as before - and so does every later one (no worker here)
+  ok   a thread that dies fails every job waiting and kills the link
+  ok   one error fails its job over to the page (the link lives, on a fresh thread); two in a row kill the link
+  ok   the same aeroplane asked every 100 ms: posted once, at its first settle (t 300 ms), never starved
+  ok   a held flag that never clears: the sheet is asked after holdMaxMs (0 -> 1)
+3 THE PAGE (source)
+  ok   the posts: with the thread up and no answer known, buildIndicators asks the thread and keeps the standing posts dimmed - before any shakeOf; a link that does not take it (the node page) falls to the page's run
+  ok   G1302's post-idle readouts ask the thread first, the page path only when the link does not take it
+  ok   an answer is believed only on the def's signature (else the link is killed) and kept as the page's own run
+  ok   the stand asks for the def it has (its key) with the spec its def was built from and the page's options
+  ok   a sheet the page computed itself (the bench, the roll-out) stops the thread's
+  ok   ?sheetw=0 keeps the old page path; the thread asks the core by its sha
+  ok   the plaque keeps its numbers dimmed and says UPDATING while the sheet computes, never blank, never unmarked
+  ok   the dimmed posts are rebuilt when the sheet lands (thread or page)
+  ok   the editor says when a hand is on a slider (or its settle build or its release build is owed)
+  ok   the design strip asks its own lane and fills in place
+  ok   the bench worker runs the sheet job
+  ok   the build lists sheet_link.js before app.js
+  ok   dev.html carries the link, the job and the wiring (built)
+  ok   index.html carries the link, the job and the wiring (built)
+  ok   the node page refuses an unasked Blob worker (the gates keep the old path)
+47/47 checks
+GATE SHEETWORKER: PASS
+=== APHONEST ===
+1 THE WORDS (src/viewer/ap_why.js against 43_pilot.js's own reasons)
+  high on the slope                    -> too high on the approach
+  off the centreline by                -> not lined up with the runway (14 m to the side)
+  terrain under the approach           -> the ground under the approach is too close
+  past the aim at                      -> still 9 m up over the touchdown point
+  final took                           -> the final approach took too long (241 s)
+  fast on the short final:             -> too fast for the short strip (112 km/h, it wants 99)
+  unstabilised approach at             -> the approach was not steady at 85 m: too fast (112 km/h, it wants 97)
+  under the strip                      -> too low, 420 m short of the strip
+  floating with                        -> it floated too long: only 95 m of strip left
+  floating on the short field with     -> it floated too long: 80 m of strip left, 120 m needed to stop
+  flown off the flare:                 -> it flew off the end of the strip in the flare (47 m up)
+  bounced                              -> it bounced 2.4 m back up off the touchdown (87 km/h)
+  divert: Diverting to Strip 13 | Jumbo Mine Street is too short today: landing at 84 km/h needs 231 m to stop, only 180 m are left
+2 THE PAGE UNDER THE PHYSICS WORKER (dev.html?simw=1, the default build)
+  start: {"from":"HOME","to":"HOME"} in TAXI, plan CIRCUIT by boot; T1 Jolene AFB 02/20, T2 Jolene AFB 02R/20L
+  A route after the worker's To: {"from":"HOME","to":"w2"} (copies 1), rows ["New destination: Jolene AFB 02/20"]
+  B manual on true, off true; plan {"to":"CIRCUIT","by":"boot","live":{"from":"HOME","to":"w2"}} -> {"to":"CIRCUIT","by":"boot","live":{"from":"HOME","to":"w2"}}; rows ["Autopilot on: flying to Jolene AFB 02/20, as planned"]
+  C go-around rows ["Going around at Jolene AFB 02/20: too high on the approach"]
+  C divert rows ["Diverting to Jolene AFB 02R/20L: Jolene AFB 02/20 is too short today: landing at 84 km/h needs 231 m to stop, only 180 m are left"]; route {"from":"w2","to":"xw_rough"}; trip "Jolene AFB 13/31 → Jolene AFB 02R/20L · diverted"
+  C #apWhy {"hidden":false,"text":"Diverting to Jolene AFB 02R/20LJolene AFB 02/20 is too short today: landing at 84 km/h needs 231 m to stop, only 180 m are leftGoing around at Jolene AFB 02/20too high on the approachAutopilot onflying to Jolene AFB 02/20, as planned","inTop":true,"fl2":true,"fold":true,"dot":true}
+  C map layer {"err":null,"ring":true,"cross":false,"line":true}
+  (298 s, 7375 MB)
+GATE APHONEST: PASS
+
+──────── summary ────────
+DMGSETTLE FAIL   114.8 s
+CARDS     PASS     2.6 s
+SPLAT     PASS     6.1 s
+GARAGEBUGS PASS    78.1 s
+ROOMMERGE PASS   253.1 s
+GARAGEVIEW PASS     8.6 s
+SHEETWORKER PASS    33.8 s
+APHONEST  PASS   298.3 s
+total            795.4 s
+
+BATTERY: FAIL — never deliver red.

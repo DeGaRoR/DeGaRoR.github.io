@@ -1,0 +1,766 @@
+DONE a0-hp3-3: PASS 108 / FAIL 15 / NO VERDICT 0
+
+a0-hp3-3 (A0 Assist + A0 Integration, HOTFIX CANDIDATE a0-hp3, the third cut; list a0-hp3-3.txt of claude/a0-hp3-jobs 275d03758, README read): on 579fb232f (claude/a0-hp-test-3, build ff02daf9c9f2, committed: no build), clean worktree; HEADCHECK and HEAD <sha>, checked in meta.txt. Every non-comment line of the list run with bash from flyDiy/ in order, red or not, pushed after every line: L<nn>.log = list line nn (1 the master fetch, 2 the HEAD check, 3 the uncommitted 3 h copy run_gates_long.js, never committed, 4-25 the gate lines). A gate with no GATE line or a killed page ran once more alone, --jobs=1 (L<nn>_<GATE>_alone.log; both reported). Line 26: no full log on exactly 8dec759d6 was found among the pushed ci-results branches, so every red gate ran once on the base 8dec759d6 (master, the live release), built as it is, HEAD checked, its own worktree, at its line's --jobs (B26_*.log; no GATE line there: once more alone). Below: one row per gate (its own GATE line; NO VERDICT with the reason), every FAIL row word for word; then per red gate our rows, the base's rows and the rows NOT word for word on the base.
+HEADCHECK git rev-parse HEAD = 579fb232f62113cce0a2ee6207a11171e43aea23 = the job's ref 579fb232f62113cce0a2ee6207a11171e43aea23
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-22T10:23:23Z)
+LINE 01/26 start 10:23:23, from flyDiy/: git fetch -q origin master:refs/remotes/origin/master   # FIRST: a fresh origin/master for COMMITHYGIENE
+LINE 01 exit 0, 1 s | 
+LINE 02/26 start 10:23:26, from flyDiy/: test "$(git rev-parse HEAD)" = "579fb232f62113cce0a2ee6207a11171e43aea23" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job
+LINE 02 exit 0, 0 s | HEAD checked 
+LINE 03/26 start 10:23:29, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+LINE 03 exit 0, 0 s | 
+LINE 04/26 start 10:23:32, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,STEADY20,TOTEM,LIVERYREACH,CAGEFIT,SWAY,SHADOWSKY,WS156,GROUNDBOX,FLEET,PACECADENCE,SCENERY,ENGINE,PERFBENCH
+LINE 04 exit 0, 3 s | 14 GATE lines, 0 FAIL
+LINE 05/26 start 10:23:37, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONLIVE,PANEL,GENPAIRS,WIRES,PROPFIT,WORKBENCH,TECH,ANIMALS,FLAPS,PLOTQUERY,FLOATLETTERS,GEO,BUILD,DEPOSITCOST
+LINE 05 exit 0, 16 s | 14 GATE lines, 0 FAIL
+LINE 06/26 start 10:23:56, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FARSLOTS,LIVERYSTICKERS,DEFAULT,PWA,MISSIONS,MUDCOAT,FRAMES,SPITFIX,GFXLOOK,PRICE,NAMES,PLANEFICHE,SPAWNSEAT,WINDRASTER
+LINE 06 exit 0, 104 s | 14 GATE lines, 0 FAIL
+LINE 07/26 start 10:25:43, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,CLOUDGHOST,CABIN,QUADWIN,STRUTOPT,BC7,MISSIONPROPS,RPM,LAWN,INTERIORCUT,FLOATS,SIMWORKER-START,STRIPSURF,HOUSE
+LINE 07 exit 0, 155 s | 14 GATE lines, 0 FAIL
+LINE 08/26 start 10:30:03, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLOVER,WEIGHT,CITYHOST,ENGDRAWN,METKIT,NEWPLANE,HINGE,DMGPOD,BRAKEDRAW,MAPBAKE,DMGMEMBERS,DMGSKINGPU,SCENERYED,SPECFIX
+LINE 08 exit 1, 616 s | 14 GATE lines, 1 FAIL
+LINE 09/26 start 10:40:22, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BIPLANE,COVERGROW,DMGSKIN,AUDIOENG,TESTFIELD,ENGTORQUE,DMGPLOUGH,POD,DMGFLOATTO,CANDIDATES,KTX2,AUDIO,OBSTACLE,PILOTACT
+LINE 09 exit 1, 1912 s | 14 GATE lines, 2 FAIL
+LINE 10/26 start 11:12:16, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TRAILER,WIPLINE,DMGCOMPOSITE,MUDFLY
+LINE 10 exit 0, 435 s | 4 GATE lines, 0 FAIL
+LINE 11/26 start 11:19:34, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,GARAGEVIEW,CARDS,SHEETWORKER,GARAGEBUGS,DMGSETTLE,APHONEST,ROOMMERGE
+LINE 11 exit 1, 795 s | 8 GATE lines, 1 FAIL
+LINE 12/26 start 11:32:52, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WETFX-PAGE,TREEHIT,GARAGETAPS,CTXRESTORE,COMPSTEPS,DMGWALL
+LINE 12 exit 1, 2135 s | 6 GATE lines, 2 FAIL
+LINE 13/26 start 12:08:30, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,SOAR,SNOWFLY,PREMCOOK
+LINE 13 exit 1, 906 s | 4 GATE lines, 2 FAIL
+LINE 14/26 start 12:23:39, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INSTANTREL,GEN,FLOATSCLASSIC-WATER,DMGDRIVE
+LINE 14 exit 0, 2035 s | 9 GATE lines, 0 FAIL
+LINE 15/26 start 12:57:40, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISARDENT,WS109,TREECRASH
+LINE 15 exit 1, 2609 s | 8 GATE lines, 3 FAIL
+LINE 16/26 start 13:41:12, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL
+LINE 16 exit 0, 637 s | 1 GATE lines, 0 FAIL
+LINE 17/26 start 13:51:52, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
+LINE 17 exit 0, 378 s | 1 GATE lines, 0 FAIL
+LINE 18/26 start 13:58:13, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
+LINE 18 exit 0, 845 s | 1 GATE lines, 0 FAIL
+LINE 19/26 start 14:12:21, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
+LINE 19 exit 0, 871 s | 1 GATE lines, 0 FAIL
+LINE 20/26 start 14:26:55, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
+LINE 20 exit 1, 1122 s | 1 GATE lines, 1 FAIL
+LINE 21/26 start 14:45:40, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
+LINE 21 exit 0, 1887 s | 1 GATE lines, 0 FAIL
+LINE 22/26 start 15:17:10, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
+LINE 22 exit 1, 482 s | 1 GATE lines, 1 FAIL
+LINE 23/26 start 15:25:16, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+LINE 23 exit 1, 1031 s | 1 GATE lines, 1 FAIL
+LINE 24/26 start 15:42:30, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
+LINE 24 exit 1, 2665 s | 1 GATE lines, 1 FAIL
+LINE 25/26 start 16:26:58, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM
+LINE 25 exit 1, 1162 s | 1 GATE lines, 1 FAIL
+LINE 26/26 start 16:46:23: every red gate with no full log on exactly 8dec759d6 runs once on 8dec759d6 (master, the live release), built as it is, HEAD checked, its own worktree
+LINE 26: needs 8dec759d6: SCENERYED POD OBSTACLE DMGSETTLE GARAGETAPS DMGWALL FREIGHT PREMCOOK SKISARDENT TREECRASH ROUNDTRIP PILOTMATRIX INSTANT OPENORDER DMGDETERMINISM
+BASE HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (2026-12-22T16:46:52Z), built as it is: "build":"f78a66a730ee"
+LINE 26 base: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSETTLE,GARAGETAPS,DMGWALL,ROUNDTRIP,PILOTMATRIX,INSTANT,OPENORDER,DMGDETERMINISM
+LINE 26 base exit 1 | 8 GATE lines
+LINE 26 base: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYED,POD,OBSTACLE,FREIGHT,PREMCOOK,SKISARDENT,TREECRASH
+LINE 26 base exit 1 | 9 GATE lines
+LINE 26 exit 0, 10290 s | base done
+
+# one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
+  NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
+  STEADY20         PASS       line 04: GATE STEADY20: PASS
+  TOTEM            PASS       line 04: GATE TOTEM: PASS
+  LIVERYREACH      PASS       line 04: GATE LIVERYREACH: PASS
+  CAGEFIT          PASS       line 04: GATE CAGEFIT: PASS
+  SWAY             PASS       line 04: GATE SWAY: PASS
+  SHADOWSKY        PASS       line 04: GATE SHADOWSKY: PASS
+  WS156            PASS       line 04: GATE WS156: PASS
+  GROUNDBOX        PASS       line 04: GATE GROUNDBOX: PASS
+  FLEET            PASS       line 04: GATE FLEET: PASS
+  PACECADENCE      PASS       line 04: GATE PACECADENCE: PASS
+  SCENERY          PASS       line 04: GATE SCENERY: PASS
+  ENGINE           PASS       line 04: GATE ENGINE: PASS
+  PERFBENCH        PASS       line 04: GATE PERFBENCH: PASS
+        FAIL 1 the game menu's row "Benchmark"
+        FAIL 1 the resume disarms first (a reload in the run starts nothing)
+        FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+        FAIL 2 until.stoppedAt: STOPPED on that strip
+        FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+        FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+        FAIL 6 cold AND warm: a second launch with the cache kept
+  MISSIONLIVE      PASS       line 05: GATE MISSIONLIVE: PASS
+  PANEL            PASS       line 05: GATE PANEL: PASS
+  GENPAIRS         PASS       line 05: GATE GENPAIRS: PASS
+  WIRES            PASS       line 05: GATE WIRES: PASS
+  PROPFIT          PASS       line 05: GATE PROPFIT: PASS
+  WORKBENCH        PASS       line 05: GATE WORKBENCH: PASS
+  TECH             PASS       line 05: GATE TECH: PASS
+  ANIMALS          PASS       line 05: GATE ANIMALS: PASS
+  FLAPS            PASS       line 05: GATE FLAPS: PASS
+  PLOTQUERY        PASS       line 05: GATE PLOTQUERY: PASS
+  FLOATLETTERS     PASS       line 05: GATE FLOATLETTERS: PASS
+  GEO              PASS       line 05: GATE GEO: PASS
+  BUILD            PASS       line 05: GATE BUILD: PASS
+  DEPOSITCOST      PASS       line 05: GATE DEPOSITCOST: PASS
+  FARSLOTS         PASS       line 06: GATE FARSLOTS: PASS
+  LIVERYSTICKERS   PASS       line 06: GATE LIVERYSTICKERS: PASS
+  DEFAULT          PASS       line 06: GATE DEFAULT: PASS
+  PWA              PASS       line 06: GATE PWA: PASS
+  MISSIONS         PASS       line 06: GATE MISSIONS: PASS
+  MUDCOAT          PASS       line 06: GATE MUDCOAT: PASS
+  FRAMES           PASS       line 06: GATE FRAMES: PASS
+  SPITFIX          PASS       line 06: GATE SPITFIX: PASS
+  GFXLOOK          PASS       line 06: GATE GFXLOOK: PASS
+  PRICE            PASS       line 06: GATE PRICE: PASS
+  NAMES            PASS       line 06: GATE NAMES: PASS
+  PLANEFICHE       PASS       line 06: GATE PLANEFICHE: PASS
+  SPAWNSEAT        PASS       line 06: GATE SPAWNSEAT: PASS
+  WINDRASTER       PASS       line 06: GATE WINDRASTER: PASS
+  AA               PASS       line 07: GATE AA: PASS
+  CLOUDGHOST       PASS       line 07: GATE CLOUDGHOST: PASS
+  CABIN            PASS       line 07: GATE CABIN: PASS
+  QUADWIN          PASS       line 07: GATE QUADWIN: PASS
+  STRUTOPT         PASS       line 07: GATE STRUTOPT: PASS
+  BC7              PASS       line 07: GATE BC7: PASS
+  MISSIONPROPS     PASS       line 07: GATE MISSIONPROPS: PASS
+  RPM              PASS       line 07: GATE RPM: PASS
+  LAWN             PASS       line 07: GATE LAWN: PASS
+  INTERIORCUT      PASS       line 07: GATE INTERIORCUT: PASS
+  FLOATS           PASS       line 07: GATE FLOATS: PASS
+  SIMWORKER-START  PASS       line 07: GATE SIMWORKER-START: PASS
+  STRIPSURF        PASS       line 07: GATE STRIPSURF: PASS
+  HOUSE            PASS       line 07: GATE HOUSE: PASS
+  HULLOVER         PASS       line 08: GATE HULLOVER: PASS
+  WEIGHT           PASS       line 08: GATE WEIGHT: PASS
+  CITYHOST         PASS       line 08: GATE CITYHOST: PASS
+  ENGDRAWN         PASS       line 08: GATE ENGDRAWN: PASS
+  METKIT           PASS       line 08: GATE METKIT: PASS
+  NEWPLANE         PASS       line 08: GATE NEWPLANE: PASS
+  HINGE            PASS       line 08: GATE HINGE: PASS
+  DMGPOD           PASS       line 08: GATE DMGPOD: PASS
+  BRAKEDRAW        PASS       line 08: GATE BRAKEDRAW: PASS
+        FAIL  disc (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  disc (as drawn) on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
+        FAIL  disc (as drawn) on 8" (R 0.10): the rotor - a turned annulus 40.1 mm thick, 27-73 mm (the rim's seat 51)
+        FAIL  disc (as drawn) on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  disc (as drawn) on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  drum (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  drum (as drawn) on 8" (R 0.10): the rotor turns true (its centroid 2.45 mm off the axle)
+        FAIL  drum (as drawn) on 8" (R 0.10): no rotor
+        FAIL  heel drums on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums on 8" (R 0.10): the rotor turns true (its centroid 2.45 mm off the axle)
+        FAIL  heel drums on 8" (R 0.10): no rotor
+        FAIL  heel drums, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums, cable on 8" (R 0.10): the rotor turns true (its centroid 3.45 mm off the axle)
+        FAIL  heel drums, cable on 8" (R 0.10): no rotor
+        FAIL  single discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
+        FAIL  single discs on 8" (R 0.10): the rotor - a turned annulus 40.1 mm thick, 27-73 mm (the rim's seat 51)
+        FAIL  single discs on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  single discs on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  single discs, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs, cable on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
+        FAIL  single discs, cable on 8" (R 0.10): the rotor - a turned annulus 40.1 mm thick, 27-73 mm (the rim's seat 51)
+        FAIL  single discs, cable on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  single discs, cable on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  double discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  double discs on 8" (R 0.10): the rotor turns true (its centroid 23.05 mm off the axle)
+        FAIL  double discs on 8" (R 0.10): the rotor - a turned annulus 41.6 mm thick, 27-72 mm (the rim's seat 51)
+        FAIL  double discs on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  double discs on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  disc (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  disc (as drawn) on 6.00-6 (R 0.21): the rotor turns true (its centroid 32.36 mm off the axle)
+        FAIL  disc (as drawn) on 6.00-6 (R 0.21): the rotor - a turned annulus 48.5 mm thick, 32-106 mm (the rim's seat 75)
+        FAIL  disc (as drawn) on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  disc (as drawn) on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  drum (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  drum (as drawn) on 6.00-6 (R 0.21): the rotor turns true (its centroid 3.48 mm off the axle)
+        FAIL  drum (as drawn) on 6.00-6 (R 0.21): no rotor
+        FAIL  heel drums on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums on 6.00-6 (R 0.21): the rotor turns true (its centroid 3.48 mm off the axle)
+        FAIL  heel drums on 6.00-6 (R 0.21): no rotor
+        FAIL  heel drums, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums, cable on 6.00-6 (R 0.21): the rotor turns true (its centroid 4.78 mm off the axle)
+        FAIL  heel drums, cable on 6.00-6 (R 0.21): no rotor
+        FAIL  single discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs on 6.00-6 (R 0.21): the rotor turns true (its centroid 32.36 mm off the axle)
+        FAIL  single discs on 6.00-6 (R 0.21): the rotor - a turned annulus 48.5 mm thick, 32-106 mm (the rim's seat 75)
+        FAIL  single discs on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  single discs on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  single discs, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs, cable on 6.00-6 (R 0.21): the rotor turns true (its centroid 32.36 mm off the axle)
+        FAIL  single discs, cable on 6.00-6 (R 0.21): the rotor - a turned annulus 48.5 mm thick, 32-106 mm (the rim's seat 75)
+        FAIL  single discs, cable on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  single discs, cable on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  double discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  double discs on 6.00-6 (R 0.21): the rotor turns true (its centroid 37.59 mm off the axle)
+        FAIL  double discs on 6.00-6 (R 0.21): the rotor - a turned annulus 50.0 mm thick, 32-106 mm (the rim's seat 75)
+        FAIL  double discs on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  double discs on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  disc (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  disc (as drawn) on 26" tundra (R 0.33): the rotor turns true (its centroid 36.68 mm off the axle)
+        FAIL  disc (as drawn) on 26" tundra (R 0.33): the rotor - a turned annulus 53.2 mm thick, 34-120 mm (the rim's seat 85)
+        FAIL  disc (as drawn) on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  disc (as drawn) on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  drum (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  drum (as drawn) on 26" tundra (R 0.33): the rotor turns true (its centroid 3.90 mm off the axle)
+        FAIL  drum (as drawn) on 26" tundra (R 0.33): no rotor
+        FAIL  drum (as drawn) on 26" tundra (R 0.33): the backing plate over the drum's mouth, the wheel cylinder on it (73 mm)
+        FAIL  heel drums on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums on 26" tundra (R 0.33): the rotor turns true (its centroid 3.90 mm off the axle)
+        FAIL  heel drums on 26" tundra (R 0.33): no rotor
+        FAIL  heel drums on 26" tundra (R 0.33): the backing plate over the drum's mouth, the wheel cylinder on it (73 mm)
+        FAIL  heel drums, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums, cable on 26" tundra (R 0.33): the rotor turns true (its centroid 5.34 mm off the axle)
+        FAIL  heel drums, cable on 26" tundra (R 0.33): no rotor
+        FAIL  single discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs on 26" tundra (R 0.33): the rotor turns true (its centroid 36.68 mm off the axle)
+        FAIL  single discs on 26" tundra (R 0.33): the rotor - a turned annulus 53.2 mm thick, 34-120 mm (the rim's seat 85)
+        FAIL  single discs on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  single discs on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  single discs, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs, cable on 26" tundra (R 0.33): the rotor turns true (its centroid 36.68 mm off the axle)
+        FAIL  single discs, cable on 26" tundra (R 0.33): the rotor - a turned annulus 53.2 mm thick, 34-120 mm (the rim's seat 85)
+        FAIL  single discs, cable on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  single discs, cable on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  double discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  double discs on 26" tundra (R 0.33): the rotor turns true (its centroid 41.97 mm off the axle)
+        FAIL  double discs on 26" tundra (R 0.33): the rotor - a turned annulus 54.8 mm thick, 34-118 mm (the rim's seat 85)
+        FAIL  double discs on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+        FAIL  double discs on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+        FAIL  disc (as drawn) on 8" (R 0.10): 6132 triangles (budget 2600)
+        FAIL  single discs on 8" (R 0.10): 6132 triangles (budget 2600)
+        FAIL  single discs, cable on 8" (R 0.10): 6132 triangles (budget 2600)
+        FAIL  double discs on 8" (R 0.10): 7044 triangles (budget 4200)
+        FAIL  disc (as drawn) on 6.00-6 (R 0.21): 6132 triangles (budget 2600)
+        FAIL  single discs on 6.00-6 (R 0.21): 6132 triangles (budget 2600)
+        FAIL  single discs, cable on 6.00-6 (R 0.21): 6132 triangles (budget 2600)
+        FAIL  double discs on 6.00-6 (R 0.21): 7044 triangles (budget 4200)
+        FAIL  disc (as drawn) on 26" tundra (R 0.33): 6132 triangles (budget 2600)
+        FAIL  single discs on 26" tundra (R 0.33): 6132 triangles (budget 2600)
+        FAIL  single discs, cable on 26" tundra (R 0.33): 6132 triangles (budget 2600)
+        FAIL  double discs on 26" tundra (R 0.33): 7044 triangles (budget 4200)
+        FAIL  disc (as drawn) on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+        FAIL  disc (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  drum (as drawn) on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+        FAIL  drum (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+        FAIL  heel drums on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums, cable on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+        FAIL  heel drums, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+        FAIL  single discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs, cable on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+        FAIL  single discs, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  double discs on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+        FAIL  double discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  sailplane drum on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+        FAIL  sailplane drum on 8" (R 0.10): 288 triangles (budget 1400)
+        FAIL  sailplane drum on 8" (R 0.10): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+        FAIL  sailplane drum on 8" (R 0.10): its cam lever for the handle's cable
+        FAIL  disc (as drawn) on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+        FAIL  disc (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  drum (as drawn) on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+        FAIL  drum (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+        FAIL  heel drums on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums, cable on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+        FAIL  heel drums, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+        FAIL  single discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs, cable on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+        FAIL  single discs, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  double discs on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+        FAIL  double discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  sailplane drum on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+        FAIL  sailplane drum on 6.00-6 (R 0.21): 288 triangles (budget 1400)
+        FAIL  sailplane drum on 6.00-6 (R 0.21): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+        FAIL  sailplane drum on 6.00-6 (R 0.21): its cam lever for the handle's cable
+        FAIL  disc (as drawn) on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+        FAIL  disc (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  drum (as drawn) on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+        FAIL  drum (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+        FAIL  heel drums on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  heel drums, cable on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+        FAIL  heel drums, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+        FAIL  single discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  single discs, cable on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+        FAIL  single discs, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  double discs on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+        FAIL  double discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+        FAIL  sailplane drum on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+        FAIL  sailplane drum on 26" tundra (R 0.33): 288 triangles (budget 1400)
+        FAIL  sailplane drum on 26" tundra (R 0.33): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+        FAIL  sailplane drum on 26" tundra (R 0.33): its cam lever for the handle's cable
+        FAIL  heel drums, cable on 8" (R 0.10): the cam lever on the backing plate (48 mm vs the plate's 48)
+        FAIL  heel drums, cable on 6.00-6 (R 0.21): the cam lever on the backing plate (68 mm vs the plate's 68)
+        FAIL  heel drums, cable on 26" tundra (R 0.33): the cam lever on the backing plate (77 mm vs the plate's 77)
+        FAIL  sailplane drum on 8" (R 0.10): nothing of the brake inside the tyre (brakehw 0.3 mm into it, -36 mm across)
+        FAIL  sailplane drum on 8" (R 0.10): the brake's record (sail, its port 1.14 R off the axle, inboard)
+        FAIL  sailplane drum on 8" (R 0.10): hidden in the hub (0.74 R)
+        FAIL  sailplane drum on 6.00-6 (R 0.21): hidden in the hub (0.51 R)
+        FAIL  sailplane drum on 26" tundra (R 0.33): hidden in the hub (0.37 R)
+        FAIL  sailplane drum on 26" tundra (R 0.33): its cam lever for the handle's cable
+        FAIL  drum (as drawn) on 8" (R 0.10): the brake's record (drum, its port 0.56 R off the axle, inboard)
+        FAIL  heel drums on 8" (R 0.10): the brake's record (drum, its port 0.56 R off the axle, inboard)
+        FAIL  disc (as drawn) on 6.00-6 (R 0.21): the brake's record (disc, its port 0.50 R off the axle, inboard)
+        FAIL  drum (as drawn) on 6.00-6 (R 0.21): the brake's record (drum, its port 0.50 R off the axle, inboard)
+        FAIL  heel drums on 6.00-6 (R 0.21): the brake's record (drum, its port 0.50 R off the axle, inboard)
+        FAIL  heel drums, cable on 6.00-6 (R 0.21): the brake's record (drum, its port 0.50 R off the axle, inboard)
+        FAIL  single discs on 6.00-6 (R 0.21): the brake's record (disc, its port 0.50 R off the axle, inboard)
+        FAIL  single discs, cable on 6.00-6 (R 0.21): the brake's record (disc, its port 0.50 R off the axle, inboard)
+        FAIL  double discs on 6.00-6 (R 0.21): the brake's record (double, its port 0.56 R off the axle, inboard)
+        FAIL  sailplane drum on 6.00-6 (R 0.21): the brake's record (sail, its port 0.50 R off the axle, inboard)
+        FAIL  sailplane drum, bicycle wheel on 6.00-6 (R 0.21): the brake's record (sail, its port 0.50 R off the axle, inboard)
+        FAIL  disc (as drawn) on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
+        FAIL  drum (as drawn) on 26" tundra (R 0.33): the brake's record (drum, its port 0.50 R off the axle, inboard)
+        FAIL  heel drums on 26" tundra (R 0.33): the brake's record (drum, its port 0.50 R off the axle, inboard)
+        FAIL  heel drums, cable on 26" tundra (R 0.33): the brake's record (drum, its port 0.50 R off the axle, inboard)
+        FAIL  single discs on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
+        FAIL  single discs, cable on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
+        FAIL  double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.50 R off the axle, inboard)
+        FAIL  sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.50 R off the axle, inboard)
+  MAPBAKE          PASS       line 08: GATE MAPBAKE: PASS
+  DMGMEMBERS       PASS       line 08: GATE DMGMEMBERS: PASS
+  DMGSKINGPU       PASS       line 08: GATE DMGSKINGPU: PASS
+  SCENERYED        FAIL       line 08: GATE SCENERYED: FAIL (1)
+        ! 20b ...and with Metlakatla put back under 2500 ms (4155 ms, 442 plots; 3.95 s before G3081 on the flight world)
+  SPECFIX          PASS       line 08: GATE SPECFIX: PASS
+  BIPLANE          PASS       line 09: GATE BIPLANE: PASS
+  COVERGROW        PASS       line 09: GATE COVERGROW: PASS
+  DMGSKIN          PASS       line 09: GATE DMGSKIN: PASS
+  AUDIOENG         PASS       line 09: GATE AUDIOENG: PASS
+  TESTFIELD        PASS       line 09: GATE TESTFIELD: PASS
+  ENGTORQUE        PASS       line 09: GATE ENGTORQUE: PASS
+  DMGPLOUGH        PASS       line 09: GATE DMGPLOUGH: PASS
+  POD              FAIL       line 09: GATE POD: FAIL
+        FAIL floats: pod off, the whole def is the base's bytes (c3cf46f1:181090)
+        FAIL floats: pod off, the shakedown sheet is the base's bytes (eacab22e:9943)
+  DMGFLOATTO       PASS       line 09: GATE DMGFLOATTO: PASS
+  CANDIDATES       PASS       line 09: GATE CANDIDATES: PASS
+  KTX2             PASS       line 09: GATE KTX2: PASS
+  AUDIO            PASS       line 09: GATE AUDIO: PASS
+  OBSTACLE         FAIL       line 09: GATE OBSTACLE: FAIL
+        FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+  PILOTACT         PASS       line 09: GATE PILOTACT: PASS
+  TRAILER          PASS       line 10: GATE TRAILER: PASS
+  WIPLINE          PASS       line 10: GATE WIPLINE: PASS
+  DMGCOMPOSITE     PASS       line 10: GATE DMGCOMPOSITE: PASS
+  MUDFLY           PASS       line 10: GATE MUDFLY: PASS
+  SPLAT            PASS       line 11: GATE SPLAT: PASS
+  GARAGEVIEW       PASS       line 11: GATE GARAGEVIEW: PASS
+  CARDS            PASS       line 11: GATE CARDS: PASS
+  SHEETWORKER      PASS       line 11: GATE SHEETWORKER: PASS
+  GARAGEBUGS       PASS       line 11: GATE GARAGEBUGS: PASS
+  DMGSETTLE        FAIL       line 11: GATE DMGSETTLE: FAIL
+        FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+        FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
+  APHONEST         PASS       line 11: GATE APHONEST: PASS
+  ROOMMERGE        PASS       line 11: GATE ROOMMERGE: PASS
+  WETFX-PAGE       PASS       line 12: GATE WETFX-PAGE: PASS
+  TREEHIT          PASS       line 12: GATE TREEHIT: PASS
+  GARAGETAPS       FAIL       line 12: GATE GARAGETAPS: FAIL
+        FAIL GARAGETAPS phone: the three tabs are there to tap  ({"edTabFinish":"ok","edTabWear":"hidden","edTabShape":"ok","slider topRound":"ok","undo":"ok","redo":"ok","select canopy":"ok","check canClear":"ok","bar inside":"ok","bar aids":"ok","bar sound":"ok","sound card opens":"ok","sound card shuts":"ok","rail camera":"ok","rail display":"ok","display: side view pill":"ok","rail night":"ok","rail controls":"ok","rail graphics":"ok","graphics screen shuts":"ok","rail audio":"ok","rail legend":"ok"})
+  CTXRESTORE       PASS       line 12: GATE CTXRESTORE: PASS
+  COMPSTEPS        PASS       line 12: GATE COMPSTEPS: PASS
+  DMGWALL          FAIL       line 12: GATE DMGWALL: FAIL
+        FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
+        FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
+  FREIGHT          FAIL       line 13: GATE FREIGHT: FAIL (2 of 2570)
+        (its red rows are not in the FAIL form; the block, ok rows and GATE lines left out:)
+        - c172stol: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)
+        - c172f: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)
+        2570 checks (cards measured)
+        (exit code 1)
+  SOAR             PASS       line 13: GATE SOAR: PASS
+  SNOWFLY          PASS       line 13: GATE SNOWFLY: PASS
+  PREMCOOK         FAIL       line 13: GATE PREMCOOK: FAIL
+        FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+  INSTANTREL       PASS       line 14: GATE INSTANTREL: PASS (3 GATE lines, one per shard)
+  GEN              PASS       line 14: GATE GEN: PASS (4 GATE lines, one per shard)
+  FLOATSCLASSIC-WATER PASS       line 14: GATE FLOATSCLASSIC-WATER: PASS
+  DMGDRIVE         PASS       line 14: GATE DMGDRIVE: PASS
+  SKISARDENT       FAIL       line 15: GATE SKISARDENT: FAIL (1)
+        FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+  WS109            PASS       line 15: GATE WS109: PASS (4 GATE lines, one per shard)
+  TREECRASH        FAIL       line 15: GATE TREECRASH: FAIL + GATE TREECRASH: FAIL (3 GATE lines, one per shard)
+        FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+        FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+        FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+  GAUGECULL        PASS       line 16: GATE GAUGECULL: PASS
+  PROFILE          PASS       line 17: GATE PROFILE: PASS
+  SKIP-AMPHIB      PASS       line 18: GATE SKIP-AMPHIB: PASS
+  SKISEL           PASS       line 19: GATE SKISEL: PASS
+  ROUNDTRIP        FAIL       line 20: GATE ROUNDTRIP: FAIL (5)
+        FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+        FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+        FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+        FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+        FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  SIMWORKER-EDGES  PASS       line 21: GATE SIMWORKER-EDGES: PASS
+  PILOTMATRIX      FAIL       line 22: GATE PILOTMATRIX: FAIL (6 regressed)
+        REGRESSED cub:HOME:x2: verdict true -> warn
+        REGRESSED cub:HOME:x4: verdict warn -> false
+        REGRESSED cub:HOME:x4: swing 15 -> 27.4
+        REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+        REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+        REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+  INSTANT          FAIL       line 23: GATE INSTANT: FAIL (4 row(s) differ)
+        (its red rows are not in the FAIL form; the block, ok rows and GATE lines left out:)
+        dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (10.9 s)
+        @0 short: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  #
+        long:  Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  #
+        @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  #
+        long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  #
+        @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  #
+        long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  #
+        footwell, crew: short {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}  long {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}
+        writes, short:
+        -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+        -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+        -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+        -2.161/0.002/-0.412  flownBlock (app.js:3964:16) < buildModel (app.js:3976:5) < setAircraft (app.js:9922:13)
+        -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19068:30)
+        writes, long:
+        -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+        shoulderT    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (8.2 s)
+        wall cub: 417 s (boot 226 s; slowest rows dashBack 11 s, noseDroop 10 s, seatH 10 s)
+        == metal  boot spec fff949ef96fe7078  chain ok, 17 layers
+        wgSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (15.6 s)
+        wgChord      previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (14.5 s)
+        stSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (12.7 s)
+        s1X          previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (14.6 s)
+        seatH        previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (15.3 s)
+        paxLen       previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.1 s)
+        halfW        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.4 s)
+        roofY        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.9 s)
+        noseDroop    previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.8 s)
+        rimW         previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (15.3 s)
+        dashDepth    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (14.0 s)
+        frCabTopW    (no visible slider)
+        dashBack     previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (15.3 s)
+        shoulderT    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (14.4 s)
+        wall metal: 613 s (boot 308 s; slowest rows wgSpan 16 s, rimW 15 s, dashBack 15 s)
+        4 row(s) differ
+        (exit code 1)
+        ──────── summary ────────
+        INSTANT   FAIL  1030.8 s
+        total           1030.8 s
+        BATTERY: FAIL — never deliver red.
+  OPENORDER        FAIL       line 24: GATE OPENORDER: FAIL (9)
+        FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+        FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+        FAIL 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+        FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+  DMGDETERMINISM   FAIL       line 25: GATE DMGDETERMINISM: FAIL
+        FAIL  the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos (node tools/_core_math_sites.js --apply)
+        FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+        FAIL  cub/noseover/on: Chromium 158.0.8127.88 1ff1343600d445e7 (24 broken, 10813.0 J) - node bcea26cb3899473d (24)
+        FAIL  cub/trunk0/on: Chromium 158.0.8127.88 c495d975aa91bf67 (104 broken, 26586.2 J) - node e98a055d9b5078ac (103)
+        FAIL  cub/trunk25/on: Chromium 158.0.8127.88 cea36f7795141833 (54 broken, 13699.4 J) - node d465c0968e95d505 (54)
+        FAIL  cub/trunk0/off: Chromium 158.0.8127.88 f734fe71d2a1bde8 (0 broken, 0.0 J) - node ab0a43ffebdf2175 (0)
+        FAIL  cub/flight/off: Chromium 158.0.8127.88 55d468227ba5dbd2 (0 broken, 0.0 J) - node 5f553beb754fecab (0)
+        FAIL  jodel/taxi/on: Chromium 158.0.8127.88 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+        FAIL  jodel/noseover/on: Chromium 158.0.8127.88 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+        FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 96ce733b5ccc3de2 (131 broken, 12262.4 J) - node 698de62e2f5cdd9f (131)
+        FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 0c46178ba6d4d6c9 (59 broken, 4533.2 J) - node 1b4accb78be3acdf (59)
+        FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 75d57c0119f4d226 (0 broken, 0.0 J) - node 8886fabe0c7c5d04 (0)
+        FAIL  jodel/flight/off: Chromium 158.0.8127.88 52626914665975ff (0 broken, 0.0 J) - node b159f7f3474e6ea2 (0)
+        FAIL  metal/taxi/on: Chromium 158.0.8127.88 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+        FAIL  metal/noseover/on: Chromium 158.0.8127.88 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+        FAIL  metal/trunk0/on: Chromium 158.0.8127.88 42ed3467f5aacf0c (116 broken, 39283.9 J) - node 2789b85a9583bb38 (116)
+        FAIL  metal/trunk25/on: Chromium 158.0.8127.88 cccc1c2897a0360f (36 broken, 19037.2 J) - node 8d43ef740da205ed (36)
+        FAIL  metal/trunk0/off: Chromium 158.0.8127.88 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
+        FAIL  metal/flight/off: Chromium 158.0.8127.88 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
+        FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+
+DONE a0-hp3-3: PASS 108 / FAIL 15 / NO VERDICT 0
+
+# every red gate of a0-hp3-3 (579fb232f) against the base 8dec759d6 (master, the live release): our rows, the base rows, the rows NOT word for word on the base
+  SCENERYED: ours FAIL, 1 FAIL rows
+    base: this job B26_j2_SCENERYED_POD_OBSTACLE_FREIGHT_PREMCOOK_SKISARDENT_TREECRASH.log (once on 8dec759d6, HEAD checked): GATE SCENERYED: FAIL (1)
+      ours, NOT on base:  ! 20b ...and with Metlakatla put back under 2500 ms (4155 ms, 442 plots; 3.95 s before G3081 on the flight world)
+      base only:          ! 20b ...and with Metlakatla put back under 2500 ms (3736 ms, 442 plots; 3.95 s before G3081 on the flight world)
+  POD: ours FAIL, 2 FAIL rows
+    base: this job B26_j2_SCENERYED_POD_OBSTACLE_FREIGHT_PREMCOOK_SKISARDENT_TREECRASH.log (once on 8dec759d6, HEAD checked): GATE POD: PASS
+      ours, NOT on base:  FAIL floats: pod off, the whole def is the base's bytes (c3cf46f1:181090)
+      ours, NOT on base:  FAIL floats: pod off, the shakedown sheet is the base's bytes (eacab22e:9943)
+  OBSTACLE: ours FAIL, 1 FAIL rows
+    base: this job B26_j2_SCENERYED_POD_OBSTACLE_FREIGHT_PREMCOOK_SKISARDENT_TREECRASH.log (once on 8dec759d6, HEAD checked): GATE OBSTACLE: FAIL
+      ours, same on base: FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+  DMGSETTLE: ours FAIL, 2 FAIL rows
+    base: this job B26_j1_DMGSETTLE_GARAGETAPS_DMGWALL_ROUNDTRIP_PILOTMATRIX_INSTANT_O.log (once on 8dec759d6, HEAD checked): GATE DMGSETTLE: FAIL
+      ours, same on base: FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+      ours, NOT on base:  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
+      base only:          FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+      base only:          FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+  GARAGETAPS: ours FAIL, 1 FAIL rows
+    base: this job B26_j1_DMGSETTLE_GARAGETAPS_DMGWALL_ROUNDTRIP_PILOTMATRIX_INSTANT_O.log (once on 8dec759d6, HEAD checked): GATE GARAGETAPS: PASS
+      ours, NOT on base:  FAIL GARAGETAPS phone: the three tabs are there to tap  ({"edTabFinish":"ok","edTabWear":"hidden","edTabShape":"ok","slider topRound":"ok","undo":"ok","redo":"ok","select canopy":"ok","check canClear":"ok","bar inside":"ok","bar aids":"ok","bar sound":"ok","sound card opens":"ok","sound card shuts":"ok","rail camera":"ok","rail display":"ok","display: side view pill":"ok","rail night":"ok","rail controls":"ok","rail graphics":"ok","graphics screen shuts":"ok","rail audio":"ok","rail legend":"ok"})
+  DMGWALL: ours FAIL, 2 FAIL rows
+    base: this job B26_j1_DMGSETTLE_GARAGETAPS_DMGWALL_ROUNDTRIP_PILOTMATRIX_INSTANT_O.log (once on 8dec759d6, HEAD checked): GATE DMGWALL: FAIL
+      ours, NOT on base:  FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
+      ours, NOT on base:  FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
+      base only:          FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+      base only:          FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+  FREIGHT: ours FAIL, 4 FAIL rows
+    base: this job B26_j2_SCENERYED_POD_OBSTACLE_FREIGHT_PREMCOOK_SKISARDENT_TREECRASH.log (once on 8dec759d6, HEAD checked): GATE FREIGHT: PASS
+      ours, NOT on base:  - c172stol: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)
+      ours, NOT on base:  - c172f: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)
+      ours, NOT on base:  2570 checks (cards measured)
+      ours, NOT on base:  (exit code 1)
+  PREMCOOK: ours FAIL, 1 FAIL rows
+    base: this job B26_j2_SCENERYED_POD_OBSTACLE_FREIGHT_PREMCOOK_SKISARDENT_TREECRASH.log (once on 8dec759d6, HEAD checked): GATE PREMCOOK: FAIL
+      ours, same on base: FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+  SKISARDENT: ours FAIL, 1 FAIL rows
+    base: this job B26_j2_SCENERYED_POD_OBSTACLE_FREIGHT_PREMCOOK_SKISARDENT_TREECRASH.log (once on 8dec759d6, HEAD checked): GATE SKISARDENT: FAIL (2)
+      ours, NOT on base:  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+      base only:          FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4579 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+      base only:          FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+  TREECRASH: ours FAIL, 3 FAIL rows
+    base: this job B26_j2_SCENERYED_POD_OBSTACLE_FREIGHT_PREMCOOK_SKISARDENT_TREECRASH.log (once on 8dec759d6, HEAD checked): GATE TREECRASH: PASS + GATE TREECRASH: FAIL + GATE TREECRASH: FAIL
+      ours, NOT on base:  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+      ours, NOT on base:  FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+      ours, NOT on base:  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+      base only:          FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
+      base only:          FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
+      base only:          FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+  ROUNDTRIP: ours FAIL, 3 FAIL rows
+    base: this job B26_j1_DMGSETTLE_GARAGETAPS_DMGWALL_ROUNDTRIP_PILOTMATRIX_INSTANT_O.log (once on 8dec759d6, HEAD checked): GATE ROUNDTRIP: FAIL (5)
+      ours, same on base: FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      ours, same on base: FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      ours, same on base: FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  PILOTMATRIX: ours FAIL, 6 FAIL rows
+    base: this job B26_j1_DMGSETTLE_GARAGETAPS_DMGWALL_ROUNDTRIP_PILOTMATRIX_INSTANT_O.log (once on 8dec759d6, HEAD checked): GATE PILOTMATRIX: FAIL (6 regressed)
+      ours, same on base: REGRESSED cub:HOME:x2: verdict true -> warn
+      ours, same on base: REGRESSED cub:HOME:x4: verdict warn -> false
+      ours, NOT on base:  REGRESSED cub:HOME:x4: swing 15 -> 27.4
+      ours, same on base: REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+      ours, same on base: REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+      ours, same on base: REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+      base only:          REGRESSED cub:HOME:x4: swing 15 -> 25.1
+  INSTANT: ours FAIL, 75 FAIL rows
+    base: this job B26_j1_DMGSETTLE_GARAGETAPS_DMGWALL_ROUNDTRIP_PILOTMATRIX_INSTANT_O.log (once on 8dec759d6, HEAD checked): GATE INSTANT: FAIL (4 row(s) differ)
+      ours, same on base: == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+      ours, NOT on base:  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.4 s)
+      ours, NOT on base:  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (7.5 s)
+      ours, NOT on base:  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (6.9 s)
+      ours, NOT on base:  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.7 s)
+      ours, NOT on base:  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (10.2 s)
+      ours, NOT on base:  paxLen       previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (8.3 s)
+      ours, NOT on base:  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (10.2 s)
+      ours, same on base: @0 short: Group #  # true # 0 # 0,0,1,0,0.19456,0.98089,0,0, ..@78: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  #
+      ours, same on base: long:  Group #  # true # 0 # 0,0,1,0,0.19456,0.98089,0,0, ..@78: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  #
+      ours, same on base: @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1945 ..@92: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  #
+      ours, same on base: long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1945 ..@92: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  #
+      ours, same on base: @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19456,0.980 ..@85: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  #
+      ours, same on base: long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19456,0.980 ..@85: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  #
+      ours, same on base: footwell, crew: short {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+      ours, same on base: writes, short:
+      ours, same on base: -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+      ours, NOT on base:  -2.161/0.002/-0.412  flownBlock (app.js:3964:16) < buildModel (app.js:3976:5) < setAircraft (app.js:9922:13)
+      ours, NOT on base:  -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19068:30)
+      ours, same on base: writes, long:
+      ours, NOT on base:  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (9.8 s)
+      ours, same on base: @0 short: Group #  # true # 0 # 0,0,1,0,0.19429,0.98094,0,0, ..@79:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  #
+      ours, same on base: long:  Group #  # true # 0 # 0,0,1,0,0.19429,0.98094,0,0, ..@79:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  #
+      ours, same on base: @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1942 ..@93:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  #
+      ours, same on base: long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1942 ..@93:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  #
+      ours, same on base: @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19429,0.980 ..@86:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  #
+      ours, same on base: long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19429,0.980 ..@86:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  #
+      ours, same on base: footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}
+      ours, same on base: -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+      ours, NOT on base:  -2.157/-0.125/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19068:30)
+      ours, NOT on base:  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.4 s)
+      ours, same on base: @0 short: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  #
+      ours, same on base: long:  Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  #
+      ours, same on base: @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  #
+      ours, same on base: long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  #
+      ours, same on base: @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  #
+      ours, same on base: long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  #
+      ours, same on base: footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+      ours, NOT on base:  rimW         previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (9.3 s)
+      ours, NOT on base:  dashDepth    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (8.5 s)
+      ours, same on base: frCabTopW    (no visible slider)
+      ours, NOT on base:  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (10.9 s)
+      ours, same on base: @0 short: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  #
+      ours, same on base: long:  Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  #
+      ours, same on base: @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  #
+      ours, same on base: long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  #
+      ours, same on base: @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  #
+      ours, same on base: long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  #
+      ours, same on base: footwell, crew: short {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}  long {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}
+      ours, same on base: -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+      ours, same on base: -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+      ours, NOT on base:  -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19068:30)
+      ours, NOT on base:  shoulderT    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (8.2 s)
+      ours, NOT on base:  wall cub: 417 s (boot 226 s; slowest rows dashBack 11 s, noseDroop 10 s, seatH 10 s)
+      ours, same on base: == metal  boot spec fff949ef96fe7078  chain ok, 17 layers
+      ours, NOT on base:  wgSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (15.6 s)
+      ours, NOT on base:  wgChord      previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (14.5 s)
+      ours, NOT on base:  stSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (12.7 s)
+      ours, NOT on base:  s1X          previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (14.6 s)
+      ours, NOT on base:  seatH        previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (15.3 s)
+      ours, NOT on base:  paxLen       previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.1 s)
+      ours, NOT on base:  halfW        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.4 s)
+      ours, NOT on base:  roofY        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.9 s)
+      ours, NOT on base:  noseDroop    previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.8 s)
+      ours, NOT on base:  rimW         previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (15.3 s)
+      ours, NOT on base:  dashDepth    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (14.0 s)
+      ours, NOT on base:  dashBack     previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (15.3 s)
+      ours, NOT on base:  shoulderT    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (14.4 s)
+      ours, NOT on base:  wall metal: 613 s (boot 308 s; slowest rows wgSpan 16 s, rimW 15 s, dashBack 15 s)
+      ours, same on base: 4 row(s) differ
+      ours, same on base: (exit code 1)
+      ours, NOT on base:  ──────── summary ────────
+      ours, NOT on base:  INSTANT   FAIL  1030.8 s
+      ours, NOT on base:  total           1030.8 s
+      ours, NOT on base:  BATTERY: FAIL — never deliver red.
+      base only:          -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19022:30)
+      base only:          -2.157/-0.125/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19022:30)
+      base only:          -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19022:30)
+      base only:          -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+      base only:          dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (13.8 s)
+      base only:          dashBack     previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (16.1 s)
+      base only:          dashDepth    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (10.9 s)
+      base only:          dashDepth    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (14.8 s)
+      base only:          halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (11.1 s)
+      base only:          halfW        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.9 s)
+      base only:          noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (11.7 s)
+      base only:          noseDroop    previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (15.0 s)
+      base only:          paxLen       previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (10.4 s)
+      base only:          paxLen       previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (15.8 s)
+      base only:          rimW         previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (10.8 s)
+      base only:          rimW         previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (15.6 s)
+      base only:          roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (11.5 s)
+      base only:          roofY        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.7 s)
+      base only:          s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (10.1 s)
+      base only:          s1X          previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (14.3 s)
+      base only:          seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (11.3 s)
+      base only:          seatH        previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (15.0 s)
+      base only:          shoulderT    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (9.7 s)
+      base only:          shoulderT    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (13.4 s)
+      base only:          stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (8.4 s)
+      base only:          stSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (13.4 s)
+      base only:          wall cub: 472 s (boot 247 s; slowest rows dashBack 14 s, noseDroop 12 s, roofY 12 s)
+      base only:          wall metal: 685 s (boot 369 s; slowest rows wgSpan 16 s, dashBack 16 s, paxLen 16 s)
+      base only:          wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (9.9 s)
+      base only:          wgChord      previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (15.6 s)
+      base only:          wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (10.0 s)
+      base only:          wgSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (16.1 s)
+  OPENORDER: ours FAIL, 9 FAIL rows
+    base: this job B26_j1_DMGSETTLE_GARAGETAPS_DMGWALL_ROUNDTRIP_PILOTMATRIX_INSTANT_O.log (once on 8dec759d6, HEAD checked): GATE OPENORDER: FAIL (9)
+      ours, same on base: FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+      ours, same on base: FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+      ours, same on base: FAIL 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle - spec 1, errors 0, notes 0, drawn 2 differ
+      ours, same on base: FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+      ours, same on base: FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+      ours, same on base: FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+      ours, same on base: FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+      ours, same on base: FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+      ours, same on base: FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+  DMGDETERMINISM: ours FAIL, 20 FAIL rows
+    base: this job B26_j1_DMGSETTLE_GARAGETAPS_DMGWALL_ROUNDTRIP_PILOTMATRIX_INSTANT_O.log (once on 8dec759d6, HEAD checked): GATE DMGDETERMINISM: FAIL
+      ours, same on base: FAIL  the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos (node tools/_core_math_sites.js --apply)
+      ours, same on base: FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+      ours, NOT on base:  FAIL  cub/noseover/on: Chromium 158.0.8127.88 1ff1343600d445e7 (24 broken, 10813.0 J) - node bcea26cb3899473d (24)
+      ours, NOT on base:  FAIL  cub/trunk0/on: Chromium 158.0.8127.88 c495d975aa91bf67 (104 broken, 26586.2 J) - node e98a055d9b5078ac (103)
+      ours, NOT on base:  FAIL  cub/trunk25/on: Chromium 158.0.8127.88 cea36f7795141833 (54 broken, 13699.4 J) - node d465c0968e95d505 (54)
+      ours, NOT on base:  FAIL  cub/trunk0/off: Chromium 158.0.8127.88 f734fe71d2a1bde8 (0 broken, 0.0 J) - node ab0a43ffebdf2175 (0)
+      ours, NOT on base:  FAIL  cub/flight/off: Chromium 158.0.8127.88 55d468227ba5dbd2 (0 broken, 0.0 J) - node 5f553beb754fecab (0)
+      ours, same on base: FAIL  jodel/taxi/on: Chromium 158.0.8127.88 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+      ours, same on base: FAIL  jodel/noseover/on: Chromium 158.0.8127.88 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+      ours, NOT on base:  FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 96ce733b5ccc3de2 (131 broken, 12262.4 J) - node 698de62e2f5cdd9f (131)
+      ours, NOT on base:  FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 0c46178ba6d4d6c9 (59 broken, 4533.2 J) - node 1b4accb78be3acdf (59)
+      ours, NOT on base:  FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 75d57c0119f4d226 (0 broken, 0.0 J) - node 8886fabe0c7c5d04 (0)
+      ours, NOT on base:  FAIL  jodel/flight/off: Chromium 158.0.8127.88 52626914665975ff (0 broken, 0.0 J) - node b159f7f3474e6ea2 (0)
+      ours, same on base: FAIL  metal/taxi/on: Chromium 158.0.8127.88 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+      ours, same on base: FAIL  metal/noseover/on: Chromium 158.0.8127.88 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+      ours, NOT on base:  FAIL  metal/trunk0/on: Chromium 158.0.8127.88 42ed3467f5aacf0c (116 broken, 39283.9 J) - node 2789b85a9583bb38 (116)
+      ours, NOT on base:  FAIL  metal/trunk25/on: Chromium 158.0.8127.88 cccc1c2897a0360f (36 broken, 19037.2 J) - node 8d43ef740da205ed (36)
+      ours, NOT on base:  FAIL  metal/trunk0/off: Chromium 158.0.8127.88 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
+      ours, NOT on base:  FAIL  metal/flight/off: Chromium 158.0.8127.88 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
+      ours, same on base: FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+      base only:          FAIL  cub/flight/off: Chromium 158.0.8127.88 e61cf1c42e6c975c (0 broken, 0.0 J) - node f223d3aeaf5aa2de (0)
+      base only:          FAIL  cub/noseover/on: Chromium 158.0.8127.88 3c047991db91fe28 (24 broken, 10812.8 J) - node 89d80d17594e1788 (24)
+      base only:          FAIL  cub/trunk0/off: Chromium 158.0.8127.88 2ac9efa5937c59ff (0 broken, 0.0 J) - node e00dd797df7e752e (0)
+      base only:          FAIL  cub/trunk0/on: Chromium 158.0.8127.88 b258e35b4c1e6110 (105 broken, 26867.6 J) - node 5efbd7e4dbf72ad9 (104)
+      base only:          FAIL  cub/trunk25/on: Chromium 158.0.8127.88 d2754e4c10722e16 (54 broken, 13775.6 J) - node 75e60fbc611b188b (54)
+      base only:          FAIL  jodel/flight/off: Chromium 158.0.8127.88 b892269e4d2e53e7 (0 broken, 0.0 J) - node f1c77bb852ce4072 (0)
+      base only:          FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 497b3ae25db834b9 (0 broken, 0.0 J) - node 27e2b5ae60d69d62 (0)
+      base only:          FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 1c77f7f078233732 (137 broken, 12196.7 J) - node 65b75bda27ee2c21 (137)
+      base only:          FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 1e10a058a2dfc380 (59 broken, 4518.4 J) - node e6ffc7773017feac (59)
+      base only:          FAIL  metal/flight/off: Chromium 158.0.8127.88 c9e894d89500a7af (0 broken, 0.0 J) - node d99126a6fc13fd01 (0)
+      base only:          FAIL  metal/trunk0/off: Chromium 158.0.8127.88 3ca814e627121175 (0 broken, 0.0 J) - node 4835ec96dc73f596 (0)
+      base only:          FAIL  metal/trunk0/on: Chromium 158.0.8127.88 4efc4e4c61ecbbf8 (117 broken, 39093.1 J) - node fdd9da0101ecbda6 (117)
+      base only:          FAIL  metal/trunk25/on: Chromium 158.0.8127.88 4fb0af25cf692d8e (35 broken, 19407.9 J) - node b78581d9f0477133 (35)
+
+# our red rows NOT word for word on the base (65)
+  SCENERYED: ! 20b ...and with Metlakatla put back under 2500 ms (4155 ms, 442 plots; 3.95 s before G3081 on the flight world)
+  POD: FAIL floats: pod off, the whole def is the base's bytes (c3cf46f1:181090)
+  POD: FAIL floats: pod off, the shakedown sheet is the base's bytes (eacab22e:9943)
+  DMGSETTLE: FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
+  GARAGETAPS: FAIL GARAGETAPS phone: the three tabs are there to tap  ({"edTabFinish":"ok","edTabWear":"hidden","edTabShape":"ok","slider topRound":"ok","undo":"ok","redo":"ok","select canopy":"ok","check canClear":"ok","bar inside":"ok","bar aids":"ok","bar sound":"ok","sound card opens":"ok","sound card shuts":"ok","rail camera":"ok","rail display":"ok","display: side view pill":"ok","rail night":"ok","rail controls":"ok","rail graphics":"ok","graphics screen shuts":"ok","rail audio":"ok","rail legend":"ok"})
+  DMGWALL: FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
+  DMGWALL: FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
+  FREIGHT: - c172stol: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)
+  FREIGHT: - c172f: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)
+  FREIGHT: 2570 checks (cards measured)
+  FREIGHT: (exit code 1)
+  SKISARDENT: FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+  TREECRASH: FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+  TREECRASH: FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+  TREECRASH: FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+  PILOTMATRIX: REGRESSED cub:HOME:x4: swing 15 -> 27.4
+  INSTANT: wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.4 s)
+  INSTANT: wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (7.5 s)
+  INSTANT: stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (6.9 s)
+  INSTANT: s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.7 s)
+  INSTANT: seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (10.2 s)
+  INSTANT: paxLen       previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (8.3 s)
+  INSTANT: halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (10.2 s)
+  INSTANT: -2.161/0.002/-0.412  flownBlock (app.js:3964:16) < buildModel (app.js:3976:5) < setAircraft (app.js:9922:13)
+  INSTANT: -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19068:30)
+  INSTANT: roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (9.8 s)
+  INSTANT: -2.157/-0.125/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19068:30)
+  INSTANT: noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.4 s)
+  INSTANT: rimW         previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (9.3 s)
+  INSTANT: dashDepth    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (8.5 s)
+  INSTANT: dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (10.9 s)
+  INSTANT: -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19068:30)
+  INSTANT: shoulderT    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (8.2 s)
+  INSTANT: wall cub: 417 s (boot 226 s; slowest rows dashBack 11 s, noseDroop 10 s, seatH 10 s)
+  INSTANT: wgSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (15.6 s)
+  INSTANT: wgChord      previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (14.5 s)
+  INSTANT: stSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (12.7 s)
+  INSTANT: s1X          previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (14.6 s)
+  INSTANT: seatH        previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (15.3 s)
+  INSTANT: paxLen       previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.1 s)
+  INSTANT: halfW        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.4 s)
+  INSTANT: roofY        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.9 s)
+  INSTANT: noseDroop    previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.8 s)
+  INSTANT: rimW         previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (15.3 s)
+  INSTANT: dashDepth    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (14.0 s)
+  INSTANT: dashBack     previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (15.3 s)
+  INSTANT: shoulderT    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (14.4 s)
+  INSTANT: wall metal: 613 s (boot 308 s; slowest rows wgSpan 16 s, rimW 15 s, dashBack 15 s)
+  INSTANT: ──────── summary ────────
+  INSTANT: INSTANT   FAIL  1030.8 s
+  INSTANT: total           1030.8 s
+  INSTANT: BATTERY: FAIL — never deliver red.
+  DMGDETERMINISM: FAIL  cub/noseover/on: Chromium 158.0.8127.88 1ff1343600d445e7 (24 broken, 10813.0 J) - node bcea26cb3899473d (24)
+  DMGDETERMINISM: FAIL  cub/trunk0/on: Chromium 158.0.8127.88 c495d975aa91bf67 (104 broken, 26586.2 J) - node e98a055d9b5078ac (103)
+  DMGDETERMINISM: FAIL  cub/trunk25/on: Chromium 158.0.8127.88 cea36f7795141833 (54 broken, 13699.4 J) - node d465c0968e95d505 (54)
+  DMGDETERMINISM: FAIL  cub/trunk0/off: Chromium 158.0.8127.88 f734fe71d2a1bde8 (0 broken, 0.0 J) - node ab0a43ffebdf2175 (0)
+  DMGDETERMINISM: FAIL  cub/flight/off: Chromium 158.0.8127.88 55d468227ba5dbd2 (0 broken, 0.0 J) - node 5f553beb754fecab (0)
+  DMGDETERMINISM: FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 96ce733b5ccc3de2 (131 broken, 12262.4 J) - node 698de62e2f5cdd9f (131)
+  DMGDETERMINISM: FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 0c46178ba6d4d6c9 (59 broken, 4533.2 J) - node 1b4accb78be3acdf (59)
+  DMGDETERMINISM: FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 75d57c0119f4d226 (0 broken, 0.0 J) - node 8886fabe0c7c5d04 (0)
+  DMGDETERMINISM: FAIL  jodel/flight/off: Chromium 158.0.8127.88 52626914665975ff (0 broken, 0.0 J) - node b159f7f3474e6ea2 (0)
+  DMGDETERMINISM: FAIL  metal/trunk0/on: Chromium 158.0.8127.88 42ed3467f5aacf0c (116 broken, 39283.9 J) - node 2789b85a9583bb38 (116)
+  DMGDETERMINISM: FAIL  metal/trunk25/on: Chromium 158.0.8127.88 cccc1c2897a0360f (36 broken, 19037.2 J) - node 8d43ef740da205ed (36)
+  DMGDETERMINISM: FAIL  metal/trunk0/off: Chromium 158.0.8127.88 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
+  DMGDETERMINISM: FAIL  metal/flight/off: Chromium 158.0.8127.88 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)

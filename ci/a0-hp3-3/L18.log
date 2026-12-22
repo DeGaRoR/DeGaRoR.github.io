@@ -1,0 +1,19 @@
+=== SKIP-AMPHIB ===
+== LAND: builds/candidates/superpetrel_V4_2.json at HOME (go ok), the button pressed on the taxi
+  before: phase TAXI, wheels 3, hydro true, button hidden false disabled false; the worker {"phase":"live","reason":null,"live":true,"flightInline":null,"inline":0,"flights":1,"placeOk":true,"placeDiff":null,"strays":0,"dead":null}
+PASS 1 SHOWN: the button on the stand - hidden false, disabled false (phase TAXI, 3 wheels down)
+  after:  phase ROLL, moved 709.7 m; the worker {"phase":"live","reason":null,"live":true,"flightInline":null,"inline":0,"flights":2,"placeOk":true,"placeDiff":null,"strays":0,"dead":null}
+  later:  phase ROLL, t 15.0 s; the worker {"phase":"live","reason":null,"live":true,"flightInline":null,"inline":0,"flights":2,"placeOk":true,"placeDiff":null,"strays":0,"dead":null}
+PASS 2 SKIPPED: the aeroplane went from the stand to the line-up, 709.7 m (> 20)
+PASS 3 WORKER KEPT IT: live true/true, flights dropped to the page 0, placement true, strays 0
+PASS 4 LINED UP: phase ROLL after the skip, ROLL 600 frames on (t 5.0 -> 15.0 s, 105.4 m)
+== WATER: builds/candidates/superpetrel_V4_2.json at SEA (go ok)
+  phase ROLL -> ROLL, wheels 2, button hidden true/true; the worker {"phase":"live","reason":null,"live":true,"flightInline":null,"inline":0,"flights":1,"placeOk":true,"placeDiff":null,"strays":0,"dead":null}
+PASS 5 WATER: the button hidden on the water (true, true), the worker flies it (live true)
+GATE SKIP-AMPHIB: PASS
+
+──────── summary ────────
+SKIP-AMPHIB PASS   844.5 s
+total            844.5 s
+
+BATTERY: PASS
