@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: busy
-- updated: 2026-12-22T19:36:19Z (UTC)
+- state: busy (2 jobs)
+- updated: 2026-12-22T19:54:39Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-h-pre-1 (from * A0 REDS; LANDING pre-check, 669c6b917, build + 8 gates)
-- last progress: 19:36Z reds-ws189-k250 FINISHED; reds-h-pre-1: 3/14 jobs done · running TOUR/1 1785 s, TOUR/2 306 s
-- queue: empty
+- running job: reds-h-pre-1 (LANDING pre-check, 669c6b917) AND reds-ws189-v0p (a8090904a sweep)
+- last progress: 19:54Z reds-h-pre-1: 6/14 jobs done · running TOUR/3 746 s, ALTIPORT/0 324 s; v0p started
+- queue: 1. reds-ws189-ctl (from * A0 REDS; a8090904a, two ksweeps) - starts by itself when v0p ends
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
