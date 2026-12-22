@@ -494,7 +494,16 @@ function siteRunwayModel(aero, world, opts) {
     for (const [d, g, h] of scans[k]) { if (d > dMax) break; if (g > reqGs) { reqGs = g; obst = { d, h: Math.round(h * 10) / 10 }; } }
     return { reqGs: Math.round(reqGs * 1e4) / 1e4, obst };
   };
-  return { R, hAt, grade, dir, ground, floor, reqTo };
+  // NINE-STRIPS cut 2 (21 Dec): ...AND FROM THE AIM THAT IS FLOWN. reqGs reads every obstacle from the threshold at the screen height; an aim
+  // `aimIn` metres down the strip crosses the threshold higher, and the slope it needs is the one whose line through that aim clears
+  // every obstacle by `clear`. A 7.6 m tree 25 m before Jolene 13/31 asked 17 deg (the 8.9 deg cap) of an approach aimed 514 m in, which
+  // needs 2.4 deg: the user's flapless Skymaster flew a circuit built for 8.9 deg, 16 m high twice, and went around twice
+  const reqFrom = (k, dMax, aimIn) => {
+    let reqGs = 0, obst = null; const tH = dir[k].thrH;
+    for (const [d, , h] of scans[k]) { if (d > dMax) break; const g = (h - tH + clear) / (d + Math.max(0, aimIn)); if (g > reqGs) { reqGs = g; obst = { d, h: Math.round(h * 10) / 10 }; } }
+    return { reqGs: Math.round(reqGs * 1e4) / 1e4, obst };
+  };
+  return { R, hAt, grade, dir, ground, floor, reqTo, reqFrom };
 }
 // THE DIRECTION, SCORED. One number per direction over the model, a wind
 // and the aeroplane's limits (`lim`: gs, gsMax, gammaClimb, LDGrun, TORun,
