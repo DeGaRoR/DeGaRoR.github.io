@@ -629,9 +629,8 @@ function genLoadStatic(def, cfg) {
       // THE CAPPED ANSWER BY CONTINUATION. A capped solve started from nothing at a load past the first cap does not converge
       // (the plastic tangent, members chattering at their caps) and its unconverged state was read for a collapse. The load
       // is walked up instead, each increment warm-started from the last converged answer (the capped member law is a force
-      // of the stretch alone, so any converged answer below is a fair start), the increment grown while no new member
-      // reaches its cap (the bench check runs at the bench button and at every test-flight arming: A0 22 Dec, no card
-      // slower than master's worst), halved when one does not
+      // of the stretch alone, so any converged answer below is a fair start), the increment grown while the frame is
+      // elastic and kept small once a member sits at its cap (below), halved when one does not
       // converge; a COLLAPSE is the load no increment down to 0.02 g reaches - no equilibrium (the old rule's "tip past the
       // bench's cap" read an unconverged state; a converged one is an answer). The converged answers are kept: each load
       // case starts from the nearest one below it (an elastic answer inside every cap among them)
@@ -640,18 +639,18 @@ function genLoadStatic(def, cfg) {
         let st = null;
         for (const q of path) if (q.g <= nz + 1e-9 && (!st || q.g > st.g)) st = q;
         if (st && Math.abs(st.g - nz) < 1e-9) return { out: st.out };
-        // (the step: doubled, up to 1 g, while no new member reaches its cap - the frame is the same spring; held where one
-        //  does; halved where an increment does not converge. Only convergence needs the small steps: the answer at a load
-        //  does not depend on the path to it)
+        // (the step: doubled, up to 1 g, while the frame is elastic - no member at its cap: there the answer at a load does not
+        //  depend on the path; at most 0.1 g once a member sits at its cap - there it does: the capped members' FORCES are
+        //  set, but their stretches, which the travel test reads, follow the path; the small steps follow the bags as they go
+        //  on, as the rig does (an adaptive step that grew past the caps tore the Baron at 5.6 g where the 0.1 g walk held it,
+        //  W10 deform-benchtime-baron); halved where an increment does not converge)
         const nCap = o => { let c = 0; for (let bi = 0; bi < nb; bi++) if (o[bi] >= cap[bi * 2] || -o[bi] >= cap[bi * 2 + 1]) c++; return c; };
-        let g = st ? st.g : 0, u = st ? st.out.u : null, out = st ? st.out : null, h = 0.5, c0 = out ? nCap(out) : 0;
+        let g = st ? st.g : 0, u = st ? st.out.u : null, out = st ? st.out : null, h = out && nCap(out) ? 0.1 : 0.5;
         while (g < nz - 1e-9) {
           const gn = Math.min(nz, g + h), o = genCertForces(sys, genCertBench(def, gn).F, cap, u);
           if (o && o.conv < 1e-3) {
             g = gn; out = o; u = o.u.slice(); path.push({ g, out: Object.assign(o, { u }) });
-            const c1 = nCap(o);
-            if (c1 <= c0) h = Math.min(1, h * 2);
-            c0 = c1;
+            h = nCap(o) ? Math.min(0.1, h * 2) : Math.min(1, h * 2);
           } else { h *= 0.5; if (h < 0.02) return { collapse: true, at: gn }; }
         }
         return out ? { out } : { collapse: true, at: nz };
