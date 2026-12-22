@@ -100,3 +100,5 @@ BATTERY: FAIL — never deliver red.
 ##### RERUN INSTANTREL alone, --jobs=1, timeout 10800 s (run_gates_long.js = run_gates.js with the default timeout 1800_000 -> 10800_000), start 2026-12-22T13:20:43Z
 ##### cmd: cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --jobs=1 --no-build --only=INSTANTREL
 ##### STOPPED by WORKER-7 at 2026-12-22T13:31:32Z: the landing card openfus-touch-c2's PARKED was OOM-killed beside this INSTANTREL rerun; INSTANTREL goes again (alone) after c2's PARKED rerun - no verdict from this cut attempt
+##### RERUN INSTANTREL alone, --jobs=1, timeout 10800 s (run_gates_long.js = run_gates.js with the default timeout 1800_000 -> 10800_000), start 2026-12-22T13:45:46Z
+##### cmd: cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --jobs=1 --no-build --only=INSTANTREL
