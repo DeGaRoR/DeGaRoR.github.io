@@ -12,3 +12,5 @@ Exact commands: see the first line of each lineN.log; the job's own list is copi
 2026-12-22T09:50:58Z line5 start: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGSPLIT,STARTER,SAVE,HANGAR,FLIGHTREC,SNAPSHOTS,LIVERYSTROKE,EDBUGS,AERO,SKIN,HYDRO,DERELICT,SETTLE,PROGRAMS -> line5.log
 2026-12-22T09:51:19Z note: a COWL rerun at 09:50 came from a summary-parser bug (COWL had GATE COWL: PASS); its log was dropped, the parser fixed
 2026-12-22T09:51:21Z line5 end rc=0
+2026-12-22T09:51:23Z line6 start: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGSMITH,WEATHERPLAN,DRYHULL,WINGSTRUCT,TREES,KNIFE,STORYPACK,IDLEPROP,VEHICLE,SITE,CITYCOOK,HONEST,HULLWARM,EVENWAIT -> line6.log
+2026-12-22T09:53:26Z line6 end rc=1

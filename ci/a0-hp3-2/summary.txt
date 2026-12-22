@@ -1,4 +1,4 @@
-COUNTS 28 PASS / 0 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 90 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 41 PASS / 1 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 76 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 PACKINPUTS       line4  PASS
     GATE PACKINPUTS: PASS
@@ -56,20 +56,35 @@ SETTLE           line5  PASS
     GATE SETTLE: PASS
 PROGRAMS         line5  PASS
     GATE PROGRAMS: PASS
-WINGSMITH        line6  PENDING
-WEATHERPLAN      line6  PENDING
-DRYHULL          line6  PENDING
-WINGSTRUCT       line6  PENDING
-TREES            line6  PENDING
-KNIFE            line6  PENDING
-STORYPACK        line6  PENDING
-IDLEPROP         line6  PENDING
-VEHICLE          line6  PENDING
-SITE             line6  PENDING
-CITYCOOK         line6  PENDING
-HONEST           line6  PENDING
-HULLWARM         line6  PENDING
-EVENWAIT         line6  PENDING
+WINGSMITH        line6  PASS
+    GATE WINGSMITH: PASS
+WEATHERPLAN      line6  PASS
+    GATE WEATHERPLAN: PASS
+DRYHULL          line6  PASS
+    GATE DRYHULL: PASS
+WINGSTRUCT       line6  PASS
+    GATE WINGSTRUCT: PASS
+TREES            line6  PASS
+    GATE TREES: PASS
+KNIFE            line6  PASS
+    GATE KNIFE: PASS
+STORYPACK        line6  FAIL
+    GATE STORYPACK: FAIL
+    row:   FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+IDLEPROP         line6  PASS
+    GATE IDLEPROP: PASS
+VEHICLE          line6  PASS
+    GATE VEHICLE: PASS
+SITE             line6  PASS
+    GATE SITE: PASS
+CITYCOOK         line6  PASS
+    GATE CITYCOOK: PASS
+HONEST           line6  PASS
+    GATE HONEST: PASS
+HULLWARM         line6  PASS
+    GATE HULLWARM: PASS
+EVENWAIT         line6  PASS
+    GATE EVENWAIT: PASS
 FOG              line7  PENDING
 CHARS            line7  PENDING
 RAYINDEX         line7  PENDING

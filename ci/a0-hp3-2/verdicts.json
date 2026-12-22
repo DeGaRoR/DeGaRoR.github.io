@@ -284,72 +284,144 @@
  {
   "id": "WINGSMITH",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WINGSMITH: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WEATHERPLAN",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WEATHERPLAN: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DRYHULL",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DRYHULL: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WINGSTRUCT",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WINGSTRUCT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "TREES",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE TREES: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "KNIFE",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE KNIFE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "STORYPACK",
   "line": 6,
-  "v": "PENDING"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE STORYPACK: FAIL"
+  ],
+  "rows": [
+   "  FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)"
+  ]
  },
  {
   "id": "IDLEPROP",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE IDLEPROP: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "VEHICLE",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE VEHICLE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SITE",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SITE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CITYCOOK",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CITYCOOK: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HONEST",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HONEST: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HULLWARM",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HULLWARM: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "EVENWAIT",
   "line": 6,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE EVENWAIT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "FOG",
