@@ -10,3 +10,10 @@ Then poll (calls well under 9 min) until /workspace/worker6/QUEUE-EMPTY exists. 
 - jobs-c/: a0-labwater-1, a0-boathull-svg, a0-rt-fix-3 (A0's). jobs-d/: labend-3, pilot-turnaround-1, pl-edit-g2.
 - The job files already hold the node-only skips (GARAGEBUGS-PAGE, CARDS in pl-edit-g2) and the --no-build fix in a0-rt-fix-3; run them as they are.
 - If the container restarts mid-job: rerun that job from the start (genrunner.js on its file from jobs/running-*), say so in its meta, and continue the queue.
+
+## listrunner.js (README-style lists: a0-hp / a0-cut sets)
+`KITDIR=<this kit dir> node listrunner.js cut3/cN.json` from the kit dir: makes the worktree /workspace/wt-<id> at the ref (no build: the
+build is committed), the out checkout out-<id> on claude/ci-results-<id>, runs every line in order (the skipped gates are taken out of
+their lines: cut3/skip.json, with the file:line reason of each), pushes ci/<id>/ after every line, reruns a NO VERDICT gate alone
+--jobs=1, then runs the red gates once on the base 8dec759d6 (reusing a base log of the same gate on the same base commit, HEAD checked,
+from the claude/ci-results-a0-hp3-N branches; the reuse is named in meta.txt). Writes DONE on summary.txt's first line at the end.

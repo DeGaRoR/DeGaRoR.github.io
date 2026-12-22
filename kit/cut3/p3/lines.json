@@ -1,0 +1,149 @@
+[
+ {
+  "n": 1,
+  "cmd": "git fetch -q origin master:refs/remotes/origin/master",
+  "orig": "git fetch -q origin master:refs/remotes/origin/master   # FIRST: a fresh origin/master for COMMITHYGIENE"
+ },
+ {
+  "n": 2,
+  "cmd": "test \"$(git rev-parse HEAD)\" = \"1bcac9b094a611a7f434e84d58b5aa15277133da\" && echo \"HEAD checked\" || { echo WRONG HEAD; exit 9; }",
+  "orig": "test \"$(git rev-parse HEAD)\" = \"1bcac9b094a611a7f434e84d58b5aa15277133da\" && echo \"HEAD checked\" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job"
+ },
+ {
+  "n": 3,
+  "cmd": "node -e \"const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)\"",
+  "orig": "node -e \"const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)\""
+ },
+ {
+  "n": 4,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,STEADY20,TOTEM,LIVERYREACH,CAGEFIT,SWAY,SHADOWSKY,WS156,GROUNDBOX,FLEET,PACECADENCE,SCENERY,ENGINE,PERFBENCH",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,STEADY20,TOTEM,LIVERYREACH,CAGEFIT,SWAY,SHADOWSKY,WS156,GROUNDBOX,FLEET,PACECADENCE,SCENERY,ENGINE,PERFBENCH",
+  "note": ""
+ },
+ {
+  "n": 5,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONLIVE,PANEL,GENPAIRS,WIRES,PROPFIT,WORKBENCH,TECH,ANIMALS,FLAPS,PLOTQUERY,FLOATLETTERS,GEO,BUILD",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONLIVE,PANEL,GENPAIRS,WIRES,PROPFIT,WORKBENCH,TECH,ANIMALS,FLAPS,PLOTQUERY,FLOATLETTERS,GEO,BUILD,DEPOSITCOST",
+  "note": "dropped: DEPOSITCOST"
+ },
+ {
+  "n": 6,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FARSLOTS,LIVERYSTICKERS,DEFAULT,PWA,MISSIONS,FRAMES,SPITFIX,GFXLOOK,PRICE,NAMES,PLANEFICHE,SPAWNSEAT,WINDRASTER",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FARSLOTS,LIVERYSTICKERS,DEFAULT,PWA,MISSIONS,MUDCOAT,FRAMES,SPITFIX,GFXLOOK,PRICE,NAMES,PLANEFICHE,SPAWNSEAT,WINDRASTER",
+  "note": "dropped: MUDCOAT"
+ },
+ {
+  "n": 7,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,CLOUDGHOST,CABIN,QUADWIN,STRUTOPT,BC7,MISSIONPROPS,RPM,LAWN,INTERIORCUT,FLOATS,SIMWORKER-START,STRIPSURF,HOUSE",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,CLOUDGHOST,CABIN,QUADWIN,STRUTOPT,BC7,MISSIONPROPS,RPM,LAWN,INTERIORCUT,FLOATS,SIMWORKER-START,STRIPSURF,HOUSE",
+  "note": ""
+ },
+ {
+  "n": 8,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLOVER,WEIGHT,CITYHOST,ENGDRAWN,METKIT,NEWPLANE,HINGE,DMGPOD,BRAKEDRAW,MAPBAKE,DMGMEMBERS,DMGSKINGPU,SPECFIX",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLOVER,WEIGHT,CITYHOST,ENGDRAWN,METKIT,NEWPLANE,HINGE,DMGPOD,BRAKEDRAW,MAPBAKE,DMGMEMBERS,DMGSKINGPU,SCENERYED,SPECFIX",
+  "note": "dropped: SCENERYED"
+ },
+ {
+  "n": 9,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERGROW,DMGSKIN,AUDIOENG,ENGTORQUE,DMGPLOUGH,POD,DMGFLOATTO,CANDIDATES,KTX2,AUDIO,OBSTACLE,PILOTACT",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BIPLANE,COVERGROW,DMGSKIN,AUDIOENG,TESTFIELD,ENGTORQUE,DMGPLOUGH,POD,DMGFLOATTO,CANDIDATES,KTX2,AUDIO,OBSTACLE,PILOTACT",
+  "note": "dropped: BIPLANE,TESTFIELD"
+ },
+ {
+  "n": 10,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WIPLINE,DMGCOMPOSITE,MUDFLY",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TRAILER,WIPLINE,DMGCOMPOSITE,MUDFLY",
+  "note": "dropped: TRAILER"
+ },
+ {
+  "n": 11,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEVIEW,GARAGEBUGS,DMGSETTLE,APHONEST,ROOMMERGE",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,GARAGEVIEW,CARDS,SHEETWORKER,GARAGEBUGS,DMGSETTLE,APHONEST,ROOMMERGE",
+  "note": "dropped: SPLAT,CARDS,SHEETWORKER"
+ },
+ {
+  "n": 12,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WETFX-PAGE,TREEHIT,CTXRESTORE,COMPSTEPS,DMGWALL",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WETFX-PAGE,TREEHIT,GARAGETAPS,CTXRESTORE,COMPSTEPS,DMGWALL",
+  "note": "dropped: GARAGETAPS"
+ },
+ {
+  "n": 13,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,SOAR,SNOWFLY,PREMCOOK",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,SOAR,SNOWFLY,PREMCOOK",
+  "note": ""
+ },
+ {
+  "n": 14,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INSTANTREL,GEN,FLOATSCLASSIC-WATER,DMGDRIVE",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INSTANTREL,GEN,FLOATSCLASSIC-WATER,DMGDRIVE",
+  "note": ""
+ },
+ {
+  "n": 15,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISARDENT,WS109,TREECRASH",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISARDENT,WS109,TREECRASH",
+  "note": ""
+ },
+ {
+  "n": 16,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL",
+  "note": ""
+ },
+ {
+  "n": 17,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE",
+  "note": ""
+ },
+ {
+  "n": 18,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB",
+  "note": ""
+ },
+ {
+  "n": 19,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL",
+  "note": ""
+ },
+ {
+  "n": 20,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP",
+  "note": ""
+ },
+ {
+  "n": 21,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES",
+  "note": ""
+ },
+ {
+  "n": 22,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX",
+  "note": ""
+ },
+ {
+  "n": 23,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT",
+  "note": ""
+ },
+ {
+  "n": 24,
+  "cmd": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER",
+  "orig": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER",
+  "note": ""
+ },
+ {
+  "n": 25,
+  "cmd": null,
+  "orig": "node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM",
+  "note": "whole line skipped: DMGDETERMINISM"
+ }
+]
