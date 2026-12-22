@@ -1,6 +1,6 @@
-RUNNING a0-rt-fix-3
+RUNNING a0-rt-fix-3: batch 1 of 3 since 2026-12-22T05:37:56Z
 G1 (not run yet)
 G2 (not run yet)
 G3 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(A|B) (VERDICT|FAILROW|exit|HEAD)|^B: origin/master)
-files: / (3 files, from /workspace/wt-a0-rt-fix-3/flyDiy/ci/a0-rt-fix-3), / (3 files, from /workspace/wt-a0-rt-fix-3-B/flyDiy/ci/a0-rt-fix-3)
+files: / (5 files, from /workspace/wt-a0-rt-fix-3/flyDiy/ci/a0-rt-fix-3), / (5 files, from /workspace/wt-a0-rt-fix-3-B/flyDiy/ci/a0-rt-fix-3)
