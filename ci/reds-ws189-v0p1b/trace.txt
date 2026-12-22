@@ -1,0 +1,5 @@
+V0 K1 C- P1 D1.0 pid 20850 {"n":1021,"fyMax":283.4941983210023,"at":[106,"WB",0.5,0.0131,-0.701],"cur":[183,"TFD","float"],"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.066,"node":[151,"HLK"],"n":14634}}}
+V0 K1 C- P1 D1.25 pid 20995 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.0765,"node":[151,"HLK"],"n":14586}}}
+V0 K1 C- P1 D1.5 pid 21052 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.0871,"node":[151,"HLK"],"n":15534}}}
+V0 K1 C- P1 D1.75 pid 21184 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.0978,"node":[151,"HLK"],"n":16915}}}
+V0 K1 C- P1 D2.0 pid 21258 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.1098,"node":[151,"HLK"],"n":17143}}}
