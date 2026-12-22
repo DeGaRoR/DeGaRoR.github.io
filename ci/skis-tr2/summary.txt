@@ -1,1 +1,1 @@
-RUNNING (partial log)
+NO VERDICT. Superseded by skis-tr2b (see claude/ci-results-skis-tr2b). First run 07:26Z failed: the worktree was never created (disk full; 'cd: /workspace/wt/skis-tr2: No such file'). The 07:44Z relaunch was stopped by WORKER-10 about 2 min in, before it printed anything, when A0 sent skis-tr2b, the same run in its own layout.
