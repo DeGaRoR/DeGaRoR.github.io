@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-22T01:05:45Z
+2026-12-22T01:12:48Z
 RUNNING: planes-cabin-1-a2 since 00:59Z (21 gates, --jobs=2; then the by-name comparison with planes-cabin-1-m)
-QUEUE PLACES: 1 a0-hp-4 (* A0 Assist, the hotfix release for tonight; a295de805, list a0-hp-4.txt: 26 lines (23 gate lines, 126 gates), no build; reds on the base 28eb53644; a0- first) / 2 planes-cabin-1-m (* Planes; master 6167a7873, 19 gates with BOATLAB) / 3 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 4 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built) / 5 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min) / 6 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 7 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 8 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates) / 9 heads-1 (* Livery; line A a272f6863 vs line B master 28eb53644, built; 30 gates each)
+QUEUE PLACES: 1 a0-hp-4 (* A0 Assist, the hotfix release for tonight; a295de805, list a0-hp-4.txt: 26 lines (23 gate lines, 126 gates), no build; reds on the base 28eb53644; a0- first) / 2 pl-exp-g4 (* Perf Lead; 2aabdcd61 source only: build then 8 gates; a pl- job, after the a0- job) / 3 planes-cabin-1-m (* Planes; master 6167a7873, 19 gates with BOATLAB) / 4 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 5 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built) / 6 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min) / 7 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 8 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 9 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates) / 10 heads-1 (* Livery; line A a272f6863 vs line B master 28eb53644, built; 30 gates each)
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
