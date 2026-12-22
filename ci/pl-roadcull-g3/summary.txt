@@ -9,7 +9,7 @@ PAVEMENT      | PASS                               | PASS                       
 PAVEXACT      | PASS                               | PASS                               | 
 PREMISES      | PASS                               | PASS                               | 
 FRAMECOST     | FAIL (15)                          | FAIL (15)                          | red on both
-INSTANT       | -                                  | -                                  | 
+INSTANT       | FAIL (4 row(s) differ)             | FAIL (4 row(s) differ)             | red on both
 BOOT          | -                                  | -                                  | 
 ROUNDTRIP     | -                                  | -                                  | 
 MIRROWN       | -                                  | -                                  | 
