@@ -38,6 +38,8 @@ LINE 17/26 start 13:51:52, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 17 exit 0, 378 s | 1 GATE lines, 0 FAIL
 LINE 18/26 start 13:58:13, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
 LINE 18 exit 0, 845 s | 1 GATE lines, 0 FAIL
+LINE 19/26 start 14:12:21, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
+LINE 19 exit 0, 871 s | 1 GATE lines, 0 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -360,7 +362,7 @@ LINE 18 exit 0, 845 s | 1 GATE lines, 0 FAIL
   GAUGECULL        PASS       line 16: GATE GAUGECULL: PASS
   PROFILE          PASS       line 17: GATE PROFILE: PASS
   SKIP-AMPHIB      PASS       line 18: GATE SKIP-AMPHIB: PASS
-  SKISEL           NOT RUN YET (line 19)
+  SKISEL           PASS       line 19: GATE SKISEL: PASS
   ROUNDTRIP        NOT RUN YET (line 20)
   SIMWORKER-EDGES  NOT RUN YET (line 21)
   PILOTMATRIX      NOT RUN YET (line 22)
@@ -368,4 +370,4 @@ LINE 18 exit 0, 845 s | 1 GATE lines, 0 FAIL
   OPENORDER        NOT RUN YET (line 24)
   DMGDETERMINISM   NOT RUN YET (line 25)
 
-SO FAR: PASS 106 / FAIL 10 / NO VERDICT 0
+SO FAR: PASS 107 / FAIL 10 / NO VERDICT 0
