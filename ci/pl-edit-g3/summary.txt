@@ -46,3 +46,27 @@ total           1235.2 s
 
 BATTERY: FAIL — never deliver red.
 (exit 1)
+
+== ADDENDUM (worker, 18:30:14) ==
+COMMITHYGIENE's FAIL in run 1 was the worker's checkout, not the card: 'no base ref (origin/master or master) to judge against' (the clone had no origin/master). Rerun with origin/master = 8dec759d6 present: GATE COMMITHYGIENE: PASS, 0 findings, 9 commits since origin/master (merge-base b9fafbf67) - log_COMMITHYGIENE_rerun.txt.
+So the reds are INSTANTPICK (4 shards: 4, 5, 1, 4 rows differ) and INSTANT (4 rows differ).
+
+== the differing rows (INSTANTPICK run 1, INSTANT run 2), word for word ==
+INSTANTPICK|   lightSw        check  now: release plan [crew(lightSw) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 632/632  DIFFER 3  (88 s)
+INSTANTPICK|   gearFloats     check  now: whole (a pick that reaches the gear)  objects 690/690  DIFFER 3  (126 s)
+INSTANTPICK|   gearRetract    check  now: whole (a pick that reaches the gear)  objects 764/764  DIFFER 8  (91 s)
+INSTANTPICK|   dial           dial   now: release plan [crew(forced) panel(always) cowlAft(always) eng(forced) access(forced) light(forced) energy(forced) ext(always); floor kept]   objects 705/705  DIFFER 3  (88 s)
+INSTANTPICK|   lightSw        check  now: release plan [crew(lightSw) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1113/1113  DIFFER 3  (197 s)
+INSTANTPICK|   gearFold       select now: whole (a pick that reaches the gear)  objects 1165/1165  DIFFER 3  (191 s)
+INSTANTPICK|   gearFloats     check  now: whole (a pick that reaches the gear)  objects 1104/1104  DIFFER 3  (269 s)
+INSTANTPICK|   gearRetract    check  now: whole (a pick that reaches the gear)  objects 1114/1114  DIFFER 3  (227 s)
+INSTANTPICK|   lever          lever  now: whole (a pick that reaches the gear)  objects 1181/1181  DIFFER 3  (218 s)
+INSTANTPICK|   gearRetract    check  now: whole (a pick that reaches the gear)  objects 1045/1045  DIFFER 9  (150 s)
+INSTANTPICK|   lightSw        check  now: release plan [crew(lightSw) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 792/792  DIFFER 3  (159 s)
+INSTANTPICK|   gearFloats     check  now: whole (a pick that reaches the gear)  objects 842/842  DIFFER 3  (280 s)
+INSTANTPICK|   gearRetract    check  now: whole (a pick that reaches the gear)  objects 913/913  DIFFER 3  (172 s)
+INSTANTPICK|   dial           dial   now: release plan [crew(forced) panel(always) cowlAft(always) eng(forced) access(forced) light(forced) energy(forced) ext(always); floor kept]   objects 860/860  DIFFER 408  (175 s)
+INSTANT|   halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (12.6 s)
+INSTANT|   roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (12.8 s)
+INSTANT|   noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (12.6 s)
+INSTANT|   dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (11.5 s)
