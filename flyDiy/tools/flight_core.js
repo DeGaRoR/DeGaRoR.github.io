@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 2ee8fc800a5c5299
+// body-sha256: c9d4fb2eceb6f126
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -22297,9 +22297,12 @@ function makeSim(def, world) {
   let roPass = false, subLeft = 1;
   // AEROSTEP-GROUND (A0 22 Dec, GATE SKISARDENT: the PC-6 could not taxi out in powder on K 3 - the propwash on the tail at a
   // crawl is what a held pass under-samples): ON THE GROUND OR THE WATER THE AIR IS WORKED OUT EVERY SUBSTEP, as before
-  // AEROSTEP. A frame after one where any node pressed on the ground (gTouch, the ground pass) or a float was wet steps at K 1;
-  // in the air at AERO_K, where the saving is. The first frame counts as touching (a sim starts on its wheels): a run that
+  // AEROSTEP. A frame after one where any node was within 3 cm of the ground (gTouch, the ground pass; wheelsOnGround's margin) or a float was wet: K 1;
+  // in the air at AERO_K, where the saving is. And under AERO_VLOW of airspeed, wherever: a sim is set down from a few cm
+  // (its first frames fall, nothing pressing), a crawl hops, a roll's first metres bounce - all K 1 (measured: the Cub's
+  // reset fell for 2 frames at K 3, and every take-off hash after it moved). The first frame counts as touching. A run that
   // stays on the ground is K 1 to the bit (a taxi, a take-off roll up to the lift-off, a landing from its touchdown frame on).
+  const AERO_VLOW = 15;   // m/s, the out.V the last pass wrote (under any of our aeroplanes' stall)
   let gTouch = true, kF = AERO_K;
   function substep(dt) {
     for (let i = 0; i < n; i++) { f[i*3]=0; f[i*3+1]=G*m[i]; f[i*3+2]=0; }
@@ -22367,8 +22370,8 @@ function makeSim(def, world) {
       if (SKI !== null && SKI.of[i] >= 0) { FnT = skiGround(SKI.C[SKI.of[i]], i, i3, gy, dt); if (!(FnT > 0)) continue; }
       else skiSoft = false;
       const pen = FnT !== null ? 1 : gy + (GR !== null && GW[i] ? rC[i] - GR.lift * GH[i] : rC[i]) - p[i3+1];   // RETRACT-1: the plane rises with the wheel
+      if (pen > -0.03) gTouch = true;                // AEROSTEP-GROUND: on the ground this frame (wheelsOnGround's 3 cm)
       if (pen <= 0) continue;
-      gTouch = true;                                 // AEROSTEP-GROUND: something pressed on the ground this frame
       if (NOSE_G[i]) noseGnd |= NOSE_G[i];           // G1470: the nose on the ground - the prop has struck it (LAZAIR-TWIN: whose)
       // TOW-LAUNCH: the terrain's normal (n = (-gx, 1, -gz)/|.|); exactly flat -> the old lines, bit for bit
       let snx = 0, sny = 1, snz = 0;
@@ -22708,7 +22711,7 @@ function makeSim(def, world) {
     // G1883 (DMG-WINDBREAK): an instrument's per-substep reader (sim.onSubstep) takes the second loop; unset, one compare a frame
     if (BEAM_FLAT && !armed && !postLive && subHook === null && !occRec && sub > 0) { beamFlatten(); bmFlat = true; }   // BEAM-FLAT
     aeroPh = 0; subLeft = 1;   // AEROSTEP: every frame's first substep works the air out
-    kF = (AERO_K === 1 || gTouch || (HY && HY.wet > 0)) ? 1 : AERO_K; gTouch = false;   // AEROSTEP-GROUND
+    kF = (AERO_K === 1 || gTouch || !(out.V >= AERO_VLOW) || (HY && HY.wet > 0)) ? 1 : AERO_K; gTouch = false;   // AEROSTEP-GROUND
     if (nCut0 === 0 && subHook === null && !occRec) for (let s = 0; s < sub; s++) { subOut = !bmFlat || s === sub - 1; subLeft = sub - s; substep(dt); simT += dt; burn(dt); }
     else for (let s = 0; s < sub; s++) {
       clMs = nCut0 > 0 && (armed || s === sub - 1);
