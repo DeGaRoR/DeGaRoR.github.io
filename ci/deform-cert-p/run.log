@@ -307,3 +307,6 @@ core /tmp/core_base.js PHYSICS_V 11 GEN_CERT_V 7, 135 builds
 114 (Boat lab: Aft blade pusher): unsolved 0, held 0, over 1e6 N 0/586, largest 91 kN, 44.5 s
 115 (Boat lab: Fin tractor on tip floats): unsolved 0, held 0, over 1e6 N 0/686, largest 124 kN, 75.7 s
 116 (Boat lab: Pylon tractor): unsolved 0, held 0, over 1e6 N 0/565, largest 59 kN, 46.4 s
+117 (Boat lab: Twin on the hull): unsolved 0, held 0, over 1e6 N 0/674, largest 191 kN, 62.7 s
+118 (Boat lab: Tandem pylon push-pull): unsolved 0, held 0, over 1e6 N 0/580, largest 55 kN, 48.7 s
+### command exit 0
