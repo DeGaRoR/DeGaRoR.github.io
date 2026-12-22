@@ -36,7 +36,10 @@ function cfgOf(spec) {
 function pageText(D, phone) {
   const o = phone ? { name: 'x', reg: 'F-TEST', sig: 'Wingsmith', layout: { screen: 'phone', theme: 'dark', w: 360, h: null } }
                   : { theme: 'sheet', name: 'x', reg: 'F-TEST', sig: 'Wingsmith' };
-  try { return FP.svg('integrity', D, o).replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&'); } catch (e) { return 'THROW ' + e.message; }
+  // (the words as read: every text run's content joined by one space - the phone's title wraps a long headline over lines)
+  let svg; try { svg = FP.svg('integrity', D, o); } catch (e) { return 'THROW ' + e.message; }
+  const words = [...svg.matchAll(/>([^<>]+)</g)].map(m => m[1].trim()).filter(Boolean).join(' ');
+  return (words + ' ' + (/NaN|undefined|Infinity/.test(svg) ? 'NaN' : '')).replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 }
 function expectHead(L) {
   if (L.verdict === 'HELD') return 'Held 5.7 g with nothing bent';
@@ -66,7 +69,7 @@ function judge(r, tag) {
     ok(!s.startsWith('THROW') && s.includes(want) && !/NaN|undefined|Infinity/.test(s),
        tag + k + ' PAGE (' + (phone ? 'phone' : 'desktop') + ') ' + (s.startsWith('THROW') ? s : 'does not lead with "' + want + '"'));
     if (L.rigVerdict && L.rigVerdict !== L.verdict && L.rigVerdict !== 'HELD')
-      ok(!s.includes('>' + L.rigVerdict + '<'), tag + k + ' PAGE (' + (phone ? 'phone' : 'desktop') + ') still prints the old rig\'s "' + L.rigVerdict + '"');
+      ok(!s.includes(L.rigVerdict), tag + k + ' PAGE (' + (phone ? 'phone' : 'desktop') + ') still prints the old rig\'s "' + L.rigVerdict + '"');
   }
   notes.push(`${tag}${k.padEnd(11)} ${L.verdict}${L.breakAt != null ? ' at ' + L.breakAt.toFixed(2) + ' g' : ''}${f1 ? ', first #' + f1.bi + ' ' + f1.cls + ' ' + f1.how : ''} (the old rig: ${L.rigVerdict}; ultimate ${B.ultYield != null ? B.ultYield.toFixed(0) + ' % of yield' : '-'})`);
 }
