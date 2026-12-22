@@ -1093,6 +1093,10 @@
       try { if (W.GFX && W.GFX.get) H.gfx = W.GFX.get(); } catch (e) {}
       // VRAM-3b: the far trees' cards this load builds (px), the row and the card's memory by its name (GB) - the 1024 / 512 choice
       try { if (W.GFX && W.GFX.budget) { const b = W.GFX.budget(); H.farTrees = { px: 8 * (b.impTile > 0 ? b.impTile : 128), row: b.farTrees || null, cardGB: b.card || null }; } } catch (e) {}
+      // WS-402: the island's files as the server gave them - asked, refused once, asked again, never came, and the prepared ground's cells
+      // this load did without (worked out in the game) - for the page and its two workers
+      try { const M = W.FLYDIY_SIMW && W.FLYDIY_SIMW.state ? W.FLYDIY_SIMW.state() : null, K = W.HOUSE_WORKER && W.HOUSE_WORKER.stats ? W.HOUSE_WORKER.stats() : null;
+            H.worldFetch = { page: W.FLYDIY_WORLD_FETCH || null, flight: M && M.fetched || null, houses: K && K.fetched || null }; } catch (e) {}
       try { if (W.FLYDIY_PACE && W.FLYDIY_PACE.state) H.pace = W.FLYDIY_PACE.state(); } catch (e) {}
       try { if (W.FLYDIY_AA && W.FLYDIY_AA.tier) H.aa = W.FLYDIY_AA.tier(); } catch (e) {}
       try { if (W.POST_FX && W.POST_FX.catcher) H.catcher = W.POST_FX.catcher.summary(); } catch (e) {}   // G1357: the frame catcher's count and its own cost

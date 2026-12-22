@@ -246,6 +246,20 @@ var COVER_RING = (() => {
   // LEDGER_MS - and the cover's cell is built over as many frames as it takes (cellGen below). The frame is the rAF's
   // (document.timeline.currentTime, one value for every callback of a frame); none in node, where every update is its own frame.
   const LEDGER_MS = 6, LEDGER = { at: null, spent: 0 };
+  // PLANT-CALM (A0 20 Dec; the user: '30 FPS comfortable at home', the Cub's climb-out at 5120 x 1440): from lift-off the cover and the field planted
+  // 4 + 3 ms on EVERY frame, for cells at the far edge of their rings, on top of the frame that redraws the world's sun map (5 ms, one frame in
+  // three). A ring whose nearest missing cell is past `far` of its reach is calm: it plants on `k` of its budget, and not at all on a sun map's
+  // frame. The moment a gap comes nearer, the whole budget is back - a low fast pass plants as before. Only for an eye
+  // faster than `speed` m/s: (the rocks' own ring only rests on the sun map's frame: since ROCK-GRID its cells
+  // cost next to nothing, and at 40 % it falls behind.) Standing or taxiing, the ring fills at its full budget and is done - every frame that plants sends its batches'
+  // matrices whole (the Cessna's taxi: 120 frames were not enough, 574 KB a frame against 96). ?plantcalm=0 = before
+  // OFF BY DEFAULT (A0 Assist 20 Dec, A0's call): COVERGROW's rig on the game's plants at 30 fps, real clock, slow cores: the grass missing
+  // with it 4.1 / 2.8 % at 25 m/s and 34.7 / 35.9 % at 50 m/s, without it 0 / 0 and 11.8 / 11.0 %, nearly all inside 55 % of the reach (nearest
+  // gap 9 m). A fixed calm comes back with its own proof; ?plantcalm=1 = on, as shipped in the tree before this line
+  const CALM = { on: false, k: 0.4, far: 0.55, speed: 15, n: 0, held: 0 };
+  try { if (/[?&]plantcalm=1(?:&|$)/.test(location.search)) CALM.on = true; } catch (e) {}
+  // will this frame redraw the world's sun map (render_world.js SHADOW_RATE: counted after the rings' update)
+  const sunMapFrame = () => { const R = typeof window !== 'undefined' && window.SHADOW_RATE; return !!(R && R.due && R.due()); };
   const ledgerFrame = () => (typeof document !== 'undefined' && document.timeline && document.timeline.currentTime != null) ? document.timeline.currentTime : null;
   const ledgerOpen = () => { const at = ledgerFrame(); if (at === null) return true; if (at !== LEDGER.at) { LEDGER.at = at; LEDGER.spent = 0; } return LEDGER.spent < LEDGER_MS; };
   const ledgerAdd = ms => { const at = ledgerFrame(); if (at === null) return; if (at !== LEDGER.at) { LEDGER.at = at; LEDGER.spent = 0; } LEDGER.spent += ms; };
@@ -428,7 +442,7 @@ var COVER_RING = (() => {
     const FSET = (FIELD || ROCKS) && LEAF.fadeSet ? LEAF.fadeSet() : null;
     const S = ROCKS
       ? { on: true, cell: 32, reach: 380, near: 140, taper: 0.5, aglFull: 200, aglOff: 450, aglPre: 520, preBudgetMs: 1, density: 2, shrubs: 0, rocks: 1, rockSplit: 0.45,
-          rockSkin: 1, rockTone: 0.9, everyNode: 0, hitMin: 0.5, farBush: 0, budgetMs: 2, maxCells: 1000, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, batch: true, lead: 4, grow: 0.8, growNear: 140, trunc: 1 }
+          rockSkin: 1, rockTone: 0.9, everyNode: 0, hitMin: 0.5, farBush: 0, budgetMs: 2, shareMs: 0.5, maxCells: 1000, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, batch: true, lead: 4, grow: 0.8, growNear: 140, trunc: 1 }
       : FIELD
       ? { on: true, cell: 16, reach: 90, near: 15, taper: 1, aglFull: 27, aglOff: 90, density: 1, shrubs: 0, rocks: 0, budgetMs: 3, maxCells: 1400, blockBudget: 4, debrisKinds: 4, castMinH: 99, batch: false,
           aglPre: 150, preBudgetMs: 2, lead: 4, grow: 0.8, growNear: 60,
@@ -452,7 +466,7 @@ var COVER_RING = (() => {
           aglPre: 260, preBudgetMs: 2, lead: 4, grow: 0.8, growNear: 140, trunc: 1 };   // G670/G671: the grow, the pre-grow and the lead (update)   // density 2 (2026-09-22, the user: "the grass is really too sparse")
     // THE FIELD SHIPS OFF until its cost is cut (A0, train 43: the dials early, the field behind its editor switch - VEGETATION > the
     // grass field > 'the field'; the world look keeps the user's choice). ?grassfield=1 / 0 forces it for a rig; FIELD_ON the default
-    if (ROCKS) { try { const m = /[?&]rocklayer=([01])/.exec(location.search); if (m) S.on = m[1] === '1'; if (/[?&]rockgrid=0(&|$)/.test(location.search)) S.everyNode = 1; } catch (e) {} }   // ?rocklayer=0: the rocks as before (the first ring's, to 220 m)
+    if (ROCKS) { try { const m = /[?&]rocklayer=([01])/.exec(location.search); if (m) S.on = m[1] === '1'; if (/[?&]rockgrid=0(&|$)/.test(location.search)) S.everyNode = 1; if (/[?&]rockshare=0(&|$)/.test(location.search)) S.shareMs = 0; } catch (e) {} }   // ?rocklayer=0: the rocks as before (the first ring's, to 220 m)
     if (FIELD && !LAWN) { S.on = FIELD_ON; try { const m = /[?&]grassfield=([01])/.exec(location.search); if (m) S.on = m[1] === '1'; } catch (e) {}
       try { const m = /[?&]mownk=([0-9.]+)/.exec(location.search); if (m && isFinite(+m[1])) S.mownK = Math.max(0, Math.min(1, +m[1])); } catch (e) {}   // MOWN-K's rig (above the lawn's take)
       try { const m = /[?&]fieldwide=([0-9.]+)/.exec(location.search); if (m && isFinite(+m[1])) S.wideRig = Math.max(0.1, Math.min(1, +m[1])); } catch (e) {} }   // FIELD-WIDE's rig: wins over the menu's row
@@ -466,7 +480,7 @@ var COVER_RING = (() => {
     const cellKey = (cx, cz) => (cx + 32768) * 65536 + (cz + 32768);
     const protos = new Map();           // species key -> [{ key, w, parts:[{geo, mat}], h, kind }]
     let pend = null;   // cover-split-1: the cell in the making { key, g } (the cover's main ring; null in the field / the lawn)
-    const STAT = { built: 0, lastMs: 0, maxMs: 0, live: 0, queued: 0, instances: 0, agl: 0, mixAt: null, by: {}, scarSkip: 0, floorSkip: 0, outSkip: 0, nodes: 0 };   // (nodes: the lattice points asked, ROCK-GRID)
+    const STAT = { built: 0, lastMs: 0, maxMs: 0, live: 0, queued: 0, instances: 0, agl: 0, mixAt: null, by: {}, scarSkip: 0, floorSkip: 0, outSkip: 0, nodes: 0, shared: 0 };   // (nodes: the lattice points asked, ROCK-GRID; shared: the frames that planted on ROCK-SHARE)
     const ALP = { cells: 0, worstMs: 0, sets: 0, ops: 0, hits: 0, logged: '', t: 0 };   // the alpine rocks' counter (PERF-LEAD's line)
     let flowerTex = new Map();
     const root = new THREE.Group(); root.name = LAWN ? 'coverRingLawn' : 'coverRing'; scene.add(root);   // (water.js skips /^coverRing/: both)
@@ -2206,7 +2220,8 @@ var COVER_RING = (() => {
         if (!cells.has(cellKey(cx, cz))) { const ax = mx - lx, az = mz - lz; queue.push([Math.min(d2, ax * ax + az * az), cx, cz]); }
       }
       queue.sort((a, b) => a[0] - b[0]);
-      const t0 = performance.now(), budget = hidden ? S.preBudgetMs : S.budgetMs;
+      const t0 = performance.now(), calm = CALM.on && !hidden && !!queue.length && Math.hypot(EYE.vx, EYE.vz) > CALM.speed && queue[0][0] > (CALM.far * S.reach) ** 2, rest = calm && sunMapFrame();
+      const budget = rest ? 0 : (hidden ? S.preBudgetMs : S.budgetMs) * (calm && !ROCKS ? CALM.k : 1); if (calm) CALM.n++; if (rest) CALM.held++;   // (PLANT-CALM)
       // THE FIELD'S TIERS (G2563): a cell is planted for the nearest the eye now is to it (3-D: across the ground to its square,
       // and the height), less 40 % - the eye may come that much closer before the cell needs its next slice; within `near`
       // the whole stream. Nearer than that, it is planted again (the prefix and the next slice; its birth kept, so nothing
@@ -2217,7 +2232,11 @@ var COVER_RING = (() => {
       const tierFor = d => (!FIELD || !S.tier || d <= S.near * 0.5) ? 0 : d * 0.6;
       // cover-split-1: the cover's cell in the making goes on first (at least one step a frame: it always finishes), then new cells
       // while the ring's budget and the frame's ledger last; the field and the lawn still build a cell whole, on the ledger
-      const room = () => performance.now() - t0 < budget && ledgerOpen();
+      // ROCK-SHARE (20 Dec; the first pass after a load at HOME, 55 m/s: 402 of the rocks' cells waiting at its end): the rings share the frame's
+      // ledger and the rocks come last, so while the cover and the field catch up they had nothing at all. A frame whose ledger is spent before
+      // the rocks' turn gives them `shareMs` of their own, over the ledger - but none on the sun map's frame. 0 = before (?rockshare=0)
+      const share = ROCKS && S.shareMs > 0 && !ledgerOpen() && !sunMapFrame(); if (share) STAT.shared++;
+      const room = () => { const ms = performance.now() - t0; return ms < budget && (share ? ms < S.shareMs : ledgerOpen()); };
       const step = () => { const hold = BIO && BIO.hold && !BIO.held; if (hold) BIO.hold(true);
         try { do { const r = pend.g.next(); if (r.done) { pend = null; return; } } while (room()); } finally { if (hold) BIO.hold(false); } };
       if (pend && room()) step();
@@ -2300,7 +2319,7 @@ var COVER_RING = (() => {
     function gapLog(t) {
       if (t - gapT < 1000 || !S.on || S.off || !pack || !BIO || !root.visible) return;
       gapT = t; const FR = (typeof window !== 'undefined' && window.FLIGHT_REC) || null; if (!FR || !FR.event) return;
-      const G = gaps(); if (G.v > 1 || G.m || G.l) FR.event('grass', null, null, G);
+      const G = gaps(); if (G.v > 1 || G.m || G.l) FR.event('grass', null, G);   // (the door is event(kind, ms, detail): the recorder puts the time in itself)
     }
     function update() {
       const t0 = performance.now(), b0 = STAT.built; STAT.plantMs = 0; STAT.blockMs = 0; STAT.blockN = 0;
@@ -2413,6 +2432,6 @@ var COVER_RING = (() => {
     for (const g of rings) if (g && g.scar) { const a = g.scar(prims); for (const k in r) r[k] += a[k]; }
     return r;
   }
-  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
+  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS, CALM, LEDGER, LEDGER_MS };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
 })();
 if (typeof window !== 'undefined') window.COVER_RING = COVER_RING;

@@ -7,7 +7,8 @@
 //        flight columns between page seconds a and b)
 //
 // Prints:
-//   - the session: build, browser, GPU, screen / canvas / DPR, graphics settings, aeroplane, the recorder's cost,
+//   - the session: build, browser, GPU, screen / canvas / DPR, graphics settings, the CREW (crew_read.js: "pilot drawn N % of
+//     flight frames, passengers ...", per body and why not), aeroplane, the recorder's cost,
 //     the loading screens (each run of the boot's steps with their ms). Times are PAGE time (s since the page began)
 //   - per PHASE (boot, shed, stand, taxi, take-off, climb, cruise, descent, approach, landing, paused): frames,
 //     seconds, mean fps, the fps percentiles (p50 / p10 / p1 - the frame interval's p50 / p90 / p99 inverted), the
@@ -377,6 +378,7 @@ function analyze(log, opt) {
     gedits: events.filter(e => e.kind === 'gedit').map(e => Object.assign({ t: e.t, ms: e.ms }, e.detail && typeof e.detail === 'object' ? e.detail : {})),
     gtasks: events.filter(e => e.kind === 'gtask').map(e => ({ t: e.t, ms: e.ms, name: String(e.detail) })),
     glLoss: { events: events.filter(e => e.kind === 'contextlost' || e.kind === 'contextrestored').map(e => ({ t: e.t, kind: e.kind, detail: e.detail })), before: (H.glLoss && H.glLoss.before) || null } };
+  A.crew = require('./crew_read.js').read(log);   // CREW-LOG (A0 21 Dec): the pilot and the passengers, drawn or not
   Object.defineProperty(A, 'rows', { value: rows, enumerable: false });   // G3322: --trace's (kept out of --json)
   return A;
 }
@@ -468,7 +470,11 @@ function report(A, opt) {
   if (H.gpu) L.push('  GPU ' + (H.gpu.unmaskedRenderer || H.gpu.renderer || '?') + ' (' + (H.gpu.unmaskedVendor || H.gpu.vendor || '?') + ')');
   L.push('  screen ' + (H.screen ? H.screen.w + 'x' + H.screen.h : '?') + '  canvas ' + (H.canvas ? H.canvas.w + 'x' + H.canvas.h : '?') + '  DPR ' + (H.dpr || '?') + '  cores ' + (H.cores || '?') + (H.memGB ? '  ' + H.memGB + ' GB' : ''));
   if (H.gfx) L.push('  graphics ' + Object.keys(H.gfx).map(k => k + '=' + H.gfx[k]).join(' '));
+  // WS-402: the island's files as the server gave them (a log older than it has no line)
+  if (H.worldFetch) { const q = (n, s) => s ? n + ' ' + s.asked + ' asked, ' + s.failed + ' refused once, ' + s.retried + ' asked again, ' + s.gone + ' never came, ' + s.left + ' ground cells left out' : null;
+    const w = [q('page', H.worldFetch.page), q('flight worker', H.worldFetch.flight), q('house worker', H.worldFetch.houses)].filter(Boolean); if (w.length) L.push('  island files: ' + w.join('; ')); }
   if (H.pace) L.push('  frame clock ' + H.pace.mode + (H.pace.legacy ? ' (rig clock)' : '') + ', cap ' + H.pace.cap + ', auto went down ' + (H.pace.stats ? H.pace.stats.down : '?') + 'x / up ' + (H.pace.stats ? H.pace.stats.up : '?') + 'x');
+  if (A.crew) { L.push('  crew ' + (A.crew.summary || A.crew.lines[0])); if (A.crew.summary) for (const l of A.crew.lines) L.push('    ' + l); }   // CREW-LOG (crew_read.js)
   if (H.aircraft) L.push('  aeroplane ' + (H.aircraft.name || H.aircraft.key || '?') + ', ' + (H.aircraft.nodes || '?') + ' nodes, ' + (H.aircraft.massKg || '?') + ' kg');
   if (H.overhead) L.push('  the recorder: ' + (H.overhead.frameUsMean != null ? H.overhead.frameUsMean + ' us a frame, measured live on ' + H.overhead.sampled + ' sampled frames (max ' + H.overhead.frameUsMax + ' us; budget 200)' + (H.overhead.gpuTimerUsMean ? ' + the GPU timer\'s GL calls ' + H.overhead.gpuTimerUsMean + ' us'  : '') : H.overhead.endUsMean + ' us a frame at its end()') + (H.gpuTimer ? '; GPU timer: ' + H.gpuTimer.ok + ' frames timed, ' + H.gpuTimer.disjoint + ' disjoint, another module\'s timer seen ' + H.gpuTimer.foreignFrames + 'x' : '; no GPU timer in this browser'));
   L.push('  ' + A.frames + ' frames' + (A.revealT != null ? ', the reveal at ' + ts(A.revealT) + (A.revealInferred ? ' (INFERRED: no reveal marked - the first running flight frame; G1995)' : '') + (A.reveals.length > 1 ? ' (the roll-out screen went ' + A.reveals.length + ' times: ' + A.reveals.map(ts).join(', ') + ')' : '') : ', NO REVEAL (the roll-out screen never went)') + '; events: ' + Object.keys(A.evCount).map(k => k + ' ' + A.evCount[k]).join(', '));

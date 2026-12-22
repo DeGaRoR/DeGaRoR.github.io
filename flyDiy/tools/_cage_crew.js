@@ -4254,6 +4254,12 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
   }
   DBG.ghost = ghost;
   DBG.job = JOB ? JSON.stringify(JOB) : null;
+  // PILOT-SNAP (REDS, 21 Dec 2026, the user: "the pilot missing in most of my flights"): WHO IS DRAWN, AND IN WHICH BODY -
+  // each occupant's figure and the character it wears ('-' while its body is still on the wire). The roll-out keys its
+  // snapshot on it (app.js snapKey): a load's sync froze the flown aeroplane while the racer was still loading (an
+  // undressed chain is neither live nor baked: no pilot), the body landed and dressed the shed's crew, and every
+  // roll-out of the same build skipped the snapshot (TANK-LOOP, 2 Dec) and flew the frozen one without its pilot
+  DBG.bodies = occs.map(o => o.fig.name + ':' + (o.char ? o.char.key : '-')).join(',');
   {
     const aboard = seats.filter(s2 => s2.filled).length;
     notes.push('aboard ' + aboard + '/' + seats.length);

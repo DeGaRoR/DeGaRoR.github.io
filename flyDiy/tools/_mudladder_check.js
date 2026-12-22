@@ -178,7 +178,7 @@ console.log('E. the colour');
   }
   const app = src('src/viewer/app.js'), rw = src('src/viewer/render_world.js');
   yes(/PAVEMENT\.groundWxColor\(W\.cls, W\)/.test(app) && /world\.wxAt\(/.test(app), 'the projections take the strip\'s rung colour (app.js: world.wxAt -> PAVEMENT.groundWxColor -> the dust\'s setGround)');
-  yes(/if \(sc === 11 \|\| sc === 12\) return DUST_CLS\.mud/.test(app), 'a weather dirt strip on a mud rung throws mud');
+  yes(/if \((sc?) === 11 \|\| \1 === 12\) return DUST_CLS\.mud/.test(app), 'a weather dirt strip on a mud rung throws mud');   // (PAVED-DUST 21 Dec named the surface s, not sc: the same test, either name)
   yes(/world\.soilNow\(\)/.test(app), 'the dust and the puddles read the world\'s soil (the override included)');
   yes(/PAV\.setGroundWx\(THREE, W\.part, st\)/.test(rw) && /wxGroundFrame\(\)/.test(rw) && /O\.wearAtWorld/.test(rw), 'the drawn strip follows its rung (render_world: the row re-applied, a bumpy one re-draped)');
   // the aprons, pads and roads of a weather look (the user: "the aprons around should probably follow the same trend")
