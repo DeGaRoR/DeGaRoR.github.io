@@ -2416,3 +2416,19 @@ BATTERY: PASS
 [run_gates] 0/14 jobs done · running DMGTYRE 30 s
 [run_gates] 0/14 jobs done · running DMGTYRE 60 s
 [run_gates] 0/14 jobs done · running DMGTYRE 90 s
+[run_gates] 0/14 jobs done · running DMGTYRE 120 s
+[run_gates] 0/14 jobs done · running DMGTYRE 150 s
+[run_gates] 0/14 jobs done · running DMGTYRE 180 s
+[run_gates] 0/14 jobs done · running DMGTYRE 210 s
+[run_gates] 0/14 jobs done · running DMGTYRE 240 s
+[run_gates] 0/14 jobs done · running DMGTYRE 270 s
+[run_gates] 1/14 jobs done · running FLIGHTQ 27 s, HOTHIGH 27 s
+[run_gates] 1/14 jobs done · running FLIGHTQ 57 s, HOTHIGH 57 s
+[run_gates] 1/14 jobs done · running FLIGHTQ 87 s, HOTHIGH 87 s
+[run_gates] 1/14 jobs done · running FLIGHTQ 117 s, HOTHIGH 117 s
+[run_gates] 2/14 jobs done · running HOTHIGH 147 s, SKIS 30 s
+[run_gates] 2/14 jobs done · running HOTHIGH 177 s, SKIS 60 s
+[run_gates] 2/14 jobs done · running HOTHIGH 207 s, SKIS 90 s
+[run_gates] 2/14 jobs done · running HOTHIGH 237 s, SKIS 120 s
+[run_gates] 2/14 jobs done · running HOTHIGH 267 s, SKIS 150 s
+[run_gates] 3/14 jobs done · running SKIS 180 s, SOFTGROUND 10 s
