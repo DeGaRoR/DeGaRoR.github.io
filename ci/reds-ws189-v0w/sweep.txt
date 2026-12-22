@@ -1,0 +1,7 @@
+build exit 0
+1
+V0 T0.3 exit 1 |  ok 1.27 m/s into / off worst speed back 2.22 
+V0 T0.35 exit 1 |  ok 1.49 m/s into / off worst speed back 2.91 
+V0 T0.4 exit 1 |  ok 1.30 m/s into / off worst speed back 3.19 
+V0 T0.45 exit 1 |  ok 1.10 m/s into / off worst speed back 3.54 
+END 0

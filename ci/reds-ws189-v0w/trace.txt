@@ -1,0 +1,5 @@
+V0 K- C- P0 D- pid 23529 {"n":0,"fyMax":0,"at":null}
+V0 K- C- P0 D- pid 23516 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0236,"node":[49,"WF"],"n":156},"float":{"max":0.0871,"node":[151,"HLK"],"n":15534}}}
+V0 K- C- P0 D- pid 23580 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.0871,"node":[151,"HLK"],"n":15534}}}
+V0 K- C- P0 D- pid 23631 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0716,"node":[49,"WF"],"n":380},"float":{"max":0.0871,"node":[151,"HLK"],"n":15534}}}
+V0 K- C- P0 D- pid 23699 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0838,"node":[49,"WF"],"n":414},"float":{"max":0.0871,"node":[151,"HLK"],"n":15534}}}

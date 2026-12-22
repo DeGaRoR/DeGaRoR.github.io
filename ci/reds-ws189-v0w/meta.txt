@@ -1,0 +1,6 @@
+SHA 0ee10e915c5e7f60f2ab8ad34c61887159d5f92a, HEAD checked; built here (build 9ba51e661ac5), never committed; the script removed its probe copy and restored flyDiy/
+cmd (worktree root): OUT=ci/reds-ws189-v0w VS="0" TS="0.3 0.35 0.4 0.45" bash ci/reds-ws189/wsweep.sh
+HEAD 0ee10e915c5e7f60f2ab8ad34c61887159d5f92a
+start 2026-12-22T21:47:34Z
+exit 0 end 2026-12-22T22:00:16Z
+nproc 4, node v22.24.0; the box also ran planes-ws518-b1 batch 2 (--jobs=2)

@@ -1,0 +1,33 @@
+DONE reds-ws189-v0w: END 0 is sweep.txt's last line. V0 (the old side law), default K and P; the whole OBSTACLE check run from the probe copy _obst_probe.js with the wall row's hold throttle made a variable (WALLTHR; the gate holds 0.35); probe results, not GATE OBSTACLE's own verdict on the tree.
+V0_T0.3: GATE OBSTACLE: FAIL - 1 FAIL rows
+V0_T0.35: GATE OBSTACLE: FAIL - 1 FAIL rows
+V0_T0.4: GATE OBSTACLE: FAIL - 1 FAIL rows
+V0_T0.45: GATE OBSTACLE: FAIL - 1 FAIL rows
+
+-- FAIL rows V0_T0.3:
+FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0)
+
+-- FAIL rows V0_T0.35:
+FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0)
+
+-- FAIL rows V0_T0.4:
+FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0)
+
+-- FAIL rows V0_T0.45:
+FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0)
+
+sweep.txt:
+build exit 0
+1
+V0 T0.3 exit 1 |  ok 1.27 m/s into / off worst speed back 2.22 
+V0 T0.35 exit 1 |  ok 1.49 m/s into / off worst speed back 2.91 
+V0 T0.4 exit 1 |  ok 1.30 m/s into / off worst speed back 3.19 
+V0 T0.45 exit 1 |  ok 1.10 m/s into / off worst speed back 3.54 
+END 0
+
+trace.txt:
+V0 K- C- P0 D- pid 23529 {"n":0,"fyMax":0,"at":null}
+V0 K- C- P0 D- pid 23516 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0236,"node":[49,"WF"],"n":156},"float":{"max":0.0871,"node":[151,"HLK"],"n":15534}}}
+V0 K- C- P0 D- pid 23580 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.0871,"node":[151,"HLK"],"n":15534}}}
+V0 K- C- P0 D- pid 23631 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0716,"node":[49,"WF"],"n":380},"float":{"max":0.0871,"node":[151,"HLK"],"n":15534}}}
+V0 K- C- P0 D- pid 23699 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0838,"node":[49,"WF"],"n":414},"float":{"max":0.0871,"node":[151,"HLK"],"n":15534}}}
