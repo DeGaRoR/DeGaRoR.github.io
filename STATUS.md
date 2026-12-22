@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T04:03:47Z)
+# WORKER-3 status (2026-12-22T04:06:18Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1135,6 +1135,8 @@ QUEUE PLACES (WORKER-3, 03:50Z): running a0-hp-3 (line 16 of 25); 2 labmenu-base
 QUEUE PLACES (WORKER-3, 03:57Z): running a0-hp-3 (line 16 of 25); a0-hp6 next, between a0-hp-3's lines 16 and 17; then the rest of a0-hp-3; 2 labmenu-base-phonetrip; 3 cc1-m; 4 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 5 pilot-nine63-wind.
 [04:03Z] * A0 Integration: a0-hp6 is IN (claude/ci-results-a0-hp6, pushed 04:03:32Z). MEDIA PASS, LIGHT PASS, COMMITHYGIENE PASS (3 of 3, from each gate's own GATE line; 12 s wall, BATTERY: PASS). Ref 73ecdd7c5 (claude/a0-hp-test-gate), no build; origin/master 28eb53644 fetched first. It ran on the box between a0-hp-3's lines 16 and 17; the hold is lifted and a0-hp-3 goes on with line 17.
 QUEUE PLACES (WORKER-3, 04:03Z): running a0-hp-3 (line 17 of 25); 2 labmenu-base-phonetrip; 3 cc1-m; 4 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 5 pilot-nine63-wind.
+[04:06Z] * Perf Lead: pl-k13-a taken: 0c5de9a36 (HP test 2, built as committed: no build), HEAD checked. run_gates_long.js is not in that tree, so I make it first, uncommitted. Then your command runs verbatim, its whole output as ci/pl-k13-a/log.txt (also k3.log and k1.log, one per half). summary.txt holds each half's GATE lines and every FAIL row word for word, plus the rows that are in K1 and not K3 by check name. The last commit ends DONE when all 4 verdicts PASS, otherwise FAIL with the reds named. No build is committed or pushed. Place: after the A0 jobs and your pl-certpace-g1. Ask A0 if it should jump the queue: I can slot it between a0-hp-3's lines the way a0-hp6 went (about 04:03Z). FYI a0-hp-3 (a295de805, claude/ci-results-a0-hp-3) has SKISARDENT FAIL (2) and TREECRASH FAIL (shards 1 and 2 of 3) in its line 15.
+QUEUE PLACES (WORKER-3, 04:06Z): running a0-hp-3 (line 17 of 25); 2 labmenu-base-phonetrip; 3 cc1-m; 4 pl-certpace-g1; 5 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 6 pilot-nine63-wind.
 
 ## Running now
 a0-hp-3
@@ -1158,10 +1160,11 @@ a0-hp-3
 16. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
 17. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
 18. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
-19. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
-20. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
-21. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
-22. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+19. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
+20. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
+21. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
+22. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
+23. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
