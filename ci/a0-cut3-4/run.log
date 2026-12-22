@@ -3959,3 +3959,37 @@ PASS Super Petrel, battery placed by hand: node = page: n 184/184 nb 845/845 mas
      (REPORT, not judged - the unplaced build's own gap is check 1's) metal Cessna, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: node vs page n 117/117 nb 495/495 mass 1072.980/1065.303 kg, worst 2.08e-1 - FIRST: node 0 (S0BL).m 4.989240149608551 vs 4.981733003089209, carried {"st":0.45,"y":0.5,"x":0.4}, billed on ring 3 (aft fuselage) / page 3 (aft fuselage)
 GATE JOINPARITY: 3 FAIL
 (exit code 1)
+=== COVERBOOT ===
+ok   1 nothing held till after the build threw (WORLD.afterBuildErrs() empty, no 'world: after the build' / 'cover ring:' line)  [0 recorded]
+ok   2 the cover ring's boot block ran to its end (the cliffs' api made) and the stand cards stay off by default (?stands=1 only)  [stand cards off, cliffs made]
+ok   3 the graphics menu reached the ring: GFX.reapply ran once the cover ring was made (G1460)  [1 call(s) after the ring]
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 25096 inst, 203 live cells; rocks' ring 1153 inst, 580 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== LINKFLEX ===
+GATE LINKFLEX - the wing's control rods ride the wing's flex (the T-RUEX, the page in node, a 2 g wing on the stand)
+  PASS the T-RUEX is rolled out with its drawn links  [8 link rigs]
+  PASS the rule names the wing's rods (ail / flap / brk)  [ailR flapR ailL flapL rud rud elevR elevL]
+  PASS 1 every wing rod has a flex binding  [ailR:792 flapR:792 ailL:792 flapL:792]
+    controls at the reference {"da":0,"flap":0}, now {"da":0.0076,"flap":0}
+    ailR: the aileron by the horn moved 6.7 cm, the rod's end 6.7 cm, apart 0.00 cm
+    flapR: the aileron by the horn moved 0.2 cm, the rod's end 0.2 cm, apart 0.03 cm
+    ailL: the aileron by the horn moved 6.8 cm, the rod's end 6.8 cm, apart 0.00 cm
+    flapL: the aileron by the horn moved 0.2 cm, the rod's end 0.2 cm, apart 0.03 cm
+  PASS 2 the wing bent: each aileron by its rod's horn moved >= 2 cm (the flaps sit inboard, by the strut)  [ailR 6.7 flapR 0.2 ailL 6.8 flapL 0.2]
+  PASS 3 every rod's horn end moved with its surface, within 1 cm  [ailR 0.00 cm flapR 0.03 cm ailL 0.00 cm flapL 0.03 cm]
+  PASS NEGATIVE CONTROL: without the binding the aileron rods part from the bent wing by > 1 cm  [ailR 6.4 cm flapR 0.2 cm ailL 6.3 cm flapL 0.2 cm]
+  PASS no page error
+GATE LINKFLEX: PASS
+
+──────── summary ────────
+COVERIDLE PASS     0.0 s
+GARAGERES PASS   250.5 s
+JOINPARITY FAIL   186.7 s
+COVERBOOT PASS   384.6 s
+LINKFLEX  PASS   396.4 s
+total           1218.2 s
+
+BATTERY: FAIL — never deliver red.
+##### END LINE 11 exit 1 2026-12-22T17:40:55Z
+##### LINE 12/25 2026-12-22T17:40:55Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
