@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T20:43:34Z (UTC)
+- updated: 2026-12-22T20:52:36Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: a0-cut3-4 (A0 Assist, LANDING) HERE, one lane; helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, a0-cut4-5 on 7d, ninefl-5 on 7f; paused: nine64-c reruns (RADIALDIV, TOUR)
-- last progress: 20:43Z a0-cut3-4: 14/25 lines; 3/6 jobs done · running DESTTO/0 490 s, DESTTO/1 490 s
-- queue: ninefl-5 HERE after a0-cut3-4 if 7f still has no container; nine64-c reruns RADIALDIV + TOUR
+- running job: a0-cut3-4 (A0 Assist, LANDING) HERE, one lane; helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, a0-cut4-5 on 7d, a0-reds-1 then ninefl-5 on 7f, a0-cut4-8 on 7b (7b, 7f: no container yet); paused: nine64-c reruns (RADIALDIV, TOUR)
+- last progress: 20:52Z a0-cut3-4: 14/25 lines; 4/6 jobs done · running DESTTO/1 1031 s, DESTTO/2 185 s
+- queue: after a0-cut3-4, HERE whatever has no container yet: a0-reds-1, a0-cut4-8 (landing), then ninefl-5; nine64-c reruns RADIALDIV + TOUR
 
 ## With helpers / alongside
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
@@ -17,6 +17,8 @@
 - ninefl-5 (* Pilot, e7f7f0e1b built: final_probe c172:HOME:student, jodel:w4:expert + WS109,NINESTRIPS,STOL,ALTIPORT,PILOT,TAKEOFF): on WORKER-7f (cloud session_01RorUqFjAsdcDqrL3Qw17i4, free after a0-hp3b-1), sent 17:33Z; out claude/ci-results-ninefl-5
 - ws522-a (* Garage): CANCELLED 19:56Z by the requester (moved to WORKER-4 as ws522-ab); WORKER-7b told to drop it (it never got a container, so it never started)
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
+- a0-cut4-8 (A0 Assist, LANDING, 65ce3a232 built: TREEWALK, WORLDRENDER, TREES, RWYTREES, BUILT, COMMITHYGIENE, then FRAMECOST alone, by row vs 8dec759d6): sent to WORKER-7b 20:44Z (container limit: may wait); HERE after a0-cut3-4 if not started; out claude/ci-results-a0-cut4-8
+- a0-reds-1 (A0 Assist, LANDING, 7dae9881e built: BUILT, COMMITHYGIENE, ENGCONFIG, INSTANT): sent to WORKER-7f 20:44Z, before its ninefl-5 (container limit: may wait); HERE after a0-cut3-4 if not started; out claude/ci-results-a0-reds-1
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
