@@ -1,0 +1,302 @@
+##### batch 1 on the ref (bb0f33a48): node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=SIMWORKER-EDGES,OBSTACLE,HITBOX,PREMISES (04:32:43)
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 30 s, HITBOX 30 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 60 s, HITBOX 60 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 90 s, HITBOX 90 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 120 s, HITBOX 120 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 150 s, HITBOX 150 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 180 s, HITBOX 180 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 210 s, HITBOX 210 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 240 s, HITBOX 240 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 270 s, HITBOX 270 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 300 s, HITBOX 300 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 330 s, HITBOX 330 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 360 s, HITBOX 360 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 390 s, HITBOX 390 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 420 s, HITBOX 420 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 450 s, HITBOX 450 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 480 s, HITBOX 480 s
+[run_gates] 1/4 jobs done · running SIMWORKER-EDGES 510 s, PREMISES 22 s
+[run_gates] 1/4 jobs done · running SIMWORKER-EDGES 541 s, PREMISES 52 s
+[run_gates] 1/4 jobs done · running SIMWORKER-EDGES 571 s, PREMISES 82 s
+[run_gates] 2/4 jobs done · running SIMWORKER-EDGES 601 s, OBSTACLE 19 s
+[run_gates] 2/4 jobs done · running SIMWORKER-EDGES 631 s, OBSTACLE 49 s
+[run_gates] 2/4 jobs done · running SIMWORKER-EDGES 661 s, OBSTACLE 79 s
+[run_gates] 2/4 jobs done · running SIMWORKER-EDGES 691 s, OBSTACLE 109 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 721 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 751 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 781 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 811 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 841 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 871 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 901 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 931 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 961 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 991 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1021 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1051 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1081 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1111 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1141 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1171 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1201 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1231 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1261 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1291 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1321 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1351 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1381 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1411 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1441 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1471 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1501 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1531 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1561 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1592 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1622 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1652 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1682 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1712 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1742 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1772 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1802 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1832 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1862 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1892 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1922 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1952 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 1982 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 2012 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 2042 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 2072 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 2102 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 2132 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 2162 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 2192 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 2222 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 2252 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 2282 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 2312 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 2342 s
+[run_gates] 3/4 jobs done · running SIMWORKER-EDGES 2372 s
+=== SIMWORKER-EDGES ===
+== cub: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1800 / 1912 / 300 / 601 steps; simw 1800 / 1912 / 300 / 601
+    flight 0 (roll-out / worker init): 900 steps, 899 frames compared
+    flight 1 (reset / worker init): 956 steps, 955 frames compared
+    flight 2 (reset / worker init): 300 steps, 299 frames compared
+    flight 3 (reset / worker init): 600 steps (NaN from step 601: the divergence), 600 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART skip@1800->DEPART manualAir@2812 manualAirOff@3112->CLIMB scenery@3412 sceneryLeft@3412 restart@3712 restarted@3716 shed@4012 rolledOut@4012 diverge@4612 diverged@4613(sim-diverged)
+  inline the hand: 4.338 -> 0.001 m/s, throttle 0, brakes 1; the pilot 5 s later: TAXI, 3.766 m/s, 11.3 m on, 0.41 m off its route
+  simw the hand: 4.338 -> 0.001 m/s, throttle 0, brakes 1; the pilot 5 s later: TAXI, 3.766 m/s, 11.3 m on, 0.41 m off its route
+  inline hands off in the air: step 2812 (12 after 2800), LIFTOFF, 1.32 m up, 20.679 m/s -> 11.1 m, 20.736 m/s, then CLIMB
+  simw hands off in the air: step 2812 (12 after 2800), LIFTOFF, 1.32 m up, 20.679 m/s -> 11.1 m, 20.736 m/s, then CLIMB
+  the shed: 60 / 60 frames of the control sweep, equal, the levers moving; simw in the shed: 0 commands posted, live false, 0 step batches
+  main-thread solver steps in the flights: inline 4613, simw 0 (other sims on the page: 1807 / 1807)
+  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 2830 seen 2829, wvBad 0, strays 0, the world made in the shed in 10225 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 491, the points), edits 1
+  inline at the edit, before: {"step":1500,"cg":[-122.67,622.13],"v":3.77,"axis":[-0.82,-0.13,-0.56],"hit":[],"near":[]}
+  inline at the edit, after:  {"step":1500,"cg":[-122.67,622.13],"v":3.77,"axis":[-0.82,-0.13,-0.56],"hit":[],"near":[]}
+  simw at the edit, before: {"step":1500,"cg":[-122.67,622.13],"v":3.77,"axis":[-0.82,-0.13,-0.56],"hit":[],"near":[]}
+  simw at the edit, after:  {"step":1500,"cg":[-122.67,622.13],"v":3.77,"axis":[-0.82,-0.13,-0.56],"hit":[],"near":[]}
+  wall: inline 564 s, simw 486 s; rss 6060 / 8356 MB
+  ok   cub: 2756 steps and 2753 frames bit-identical across every edge
+== cessna: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1800 / 2338 / 300 / 601 steps; simw 1800 / 2338 / 300 / 601
+    flight 0 (roll-out / worker init): 900 steps, 899 frames compared
+    flight 1 (reset / worker init): 1169 steps, 1168 frames compared
+    flight 2 (reset / worker init): 300 steps, 299 frames compared
+    flight 3 (reset / worker init): 600 steps (NaN from step 601: the divergence), 600 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART skip@1800->DEPART manualAir@3238 manualAirOff@3538->CLIMB scenery@3838 sceneryLeft@3838 restart@4138 restarted@4142 shed@4438 rolledOut@4438 diverge@5038 diverged@5039(sim-diverged)
+  inline the hand: 4.01 -> 0.001 m/s, throttle 0, brakes 1; the pilot 5 s later: TAXI, 5.105 m/s, 10.9 m on, 0.18 m off its route
+  simw the hand: 4.01 -> 0.001 m/s, throttle 0, brakes 1; the pilot 5 s later: TAXI, 5.105 m/s, 10.9 m on, 0.18 m off its route
+  inline hands off in the air: step 3238 (438 after 2800), LIFTOFF, 1.91 m up, 30.526 m/s -> 12.97 m, 30.045 m/s, then CLIMB
+  simw hands off in the air: step 3238 (438 after 2800), LIFTOFF, 1.91 m up, 30.526 m/s -> 12.97 m, 30.045 m/s, then CLIMB
+  the shed: 60 / 60 frames of the control sweep, equal, the levers moving; simw in the shed: 0 commands posted, live false, 0 step batches
+  main-thread solver steps in the flights: inline 5039, simw 0 (other sims on the page: 1787 / 1787)
+  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 3043 seen 3042, wvBad 0, strays 0, the world made in the shed in 18649 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 491, the points), edits 1
+  inline at the edit, before: {"step":1500,"cg":[-106.7,631.06],"v":5.11,"axis":[-0.87,-0.02,-0.48],"hit":[],"near":[]}
+  inline at the edit, after:  {"step":1500,"cg":[-106.7,631.06],"v":5.11,"axis":[-0.87,-0.02,-0.48],"hit":[],"near":[]}
+  simw at the edit, before: {"step":1500,"cg":[-106.7,631.06],"v":5.11,"axis":[-0.87,-0.02,-0.48],"hit":[],"near":[]}
+  simw at the edit, after:  {"step":1500,"cg":[-106.7,631.06],"v":5.11,"axis":[-0.87,-0.02,-0.48],"hit":[],"near":[]}
+  wall: inline 648 s, simw 683 s; rss 6106 / 8123 MB
+  ok   cessna: 2969 steps and 2966 frames bit-identical across every edge
+GATE SIMWORKER-EDGES: PASS
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== OBSTACLE ===
+1. the shape
+  ok   a 4.5 x 1.8 x 1.5 box at 0.5 m is 4 x 10 occupied cells, top 1.5 (40, 1.5)
+  ok   a point near the roof goes UP 0.25
+  ok   a point deep in a grounded box goes UP, never into the ground (1.05)
+  ok   a point by the side wall goes SIDEWAYS, outward, in the world frame (0.76,0.00,-0.24)
+  ok   a point by the nose goes out through the nose
+  ok   outside, above and below are free
+  ok   under a deck on posts the air is free
+  ok   just under its underside a point goes DOWN (-0.10)
+  ok   WS-193: a point near the roof that came from above goes UP 0.25
+  ok   WS-193: ...and so does one riding the roof (the solver's +Infinity) 0.25
+  ok   WS-193: the same height come in through the side wall goes SIDEWAYS, outward, never up (0.76,0.00,-0.24)
+  ok   WS-193: deep in a grounded box, come from above, goes UP, never into the ground (1.05)
+  ok   WS-193: deep in a grounded box, come in through the side, goes SIDEWAYS, never into the ground (1.24,0.00,-0.38)
+  ok   WS-193: just under a deck's underside, come from below, goes DOWN (-0.10)
+  ok   WS-193: ...come in through its edge, goes SIDEWAYS, out over the edge (1.30,0.00,0.00)
+2. the registry
+  ok   two added, maxTop the taller
+  ok   near() answers by bin
+  ok   move re-bins and turns
+  ok   remove drops the bins and re-reads maxTop
+  ok   a thing astride a bin edge is in both bins
+3. the discrepancy against the baked meshes
+  ok   101 baked props rasterised from their own geometry
+  ok   every vertex of every mesh lies inside its shape (worst miss 0.0000 m)
+  ok   no shape reaches more than a cell (0.5 m) outside its mesh's box (worst 0.000 m) - the 1 m rule holds by construction
+  ok   no prop off the rule
+3b. a vehicle: no contact further than 0.1 m from the car (CAR-SHAPE)
+  ok   59 vehicle models, cell 0.07 m
+  ok   no contact further than 0.1 m from any of them (0.2 from the four with a sloping arm or ladder): worst machine_crane 0.171, machine_loader 0.136, truck_fire 0.122, machine_excavator 0.117 m; median 0.072; 4 models over
+  ok   no hole: every 2 cm of every model lies in its shape
+  ok   the planner's plan distance is the nearest cell's, on 2360 points (0 differ)
+  the cost: the raster 3.8 ms a model at the median, 44 at most; 27 KB at the median, 149 at most
+  ok   the page gives a placed car and a traffic car 0.07 m, a boat and a house their own cell
+  ok   a car parked along a street: its box at the same cell, at most 6.0 cm past the car
+4. the solver stops at a wall
+  ok   both runs finite and rolling (8.8 m/s at the most)
+  ok   with no wall the aeroplane rolls through the place (86.2 m)
+  ok   against the wall the solver reports nodes in contact (2 at the most)
+  ok   the nose never passes the far face of the wall (70.2 m of 78)
+  ok   the CG stays this side of the wall (62.5 m of 70)
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+5. the world
+  ok   the analytic world registers its 132 settlement buildings (132)
+  ok   a settlement building answers near() at its own place
+6. WS-193: a seaplane at a float pier
+  ok   a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out SIDEWAYS through the flank, never up (worst vertical 0.00 m, worst cosine to the flank's normal 1.00)
+  ok   a node riding the float's deck stays on it (UP 0.17 m)
+  ok   the trestle walk's pile (its column 0.1 m from the fixture's point, battered 4.0 deg: out along its own face) pushes a node 5 cm inside it SIDEWAYS, never up, with and without the way in (-0.083,-0.007,-0.055)
+  ok   bow: 1.5 m/s into the float - the hull meets it (3 nodes in contact at the most), the simulation finite
+  ok   bow: it stays upright (the worst roll 1.1 deg, < 20)
+  ok   bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.08 m about its top, < 0)
+  ok   bow: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint never over it, < 0.25; master 0.79 beam on)
+  ok   bow: it bumps, it does not ride up (the CG rises 0.02 m at the most, < 0.15; back off the float 1.74 m/s, reported)
+  ok   beam: 1.5 m/s into the float - the hull meets it (3 nodes in contact at the most), the simulation finite
+  ok   beam: it stays upright (the worst roll 5.5 deg, < 20)
+  ok   beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)
+  ok   beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint -0.19 m, < 0.25; master 0.79 beam on)
+  ok   beam: it bumps, it does not ride up (the CG rises 0.01 m at the most, < 0.15; back off the float 0.41 m/s, reported)
+51 checks, 1 failed
+GATE OBSTACLE: FAIL
+(exit code 1)
+=== HITBOX ===
+1. the pieces
+  ok   a cube's hull is its six faces  (6 faces)
+  ok   a flat set is no piece
+  ok   a point by the shared face goes UP (its own nearest external face), not into the next piece  (0.000,0.250,0.000)
+  ok   a point by the end goes out through the end  (0.150,0.000,0.000)
+  ok   outside, under and over are free
+  ok   a piece clear of the ground pushes a point just under its floor DOWN  (0.000,-0.100,0.000)
+  ok   a piece on the ground never pushes a node into it  (0.850,0.000,0.000)
+  ok   the yaw carries the push into the world frame  (0.115,0.000,-0.097)
+2. every archetype from its spec
+  ok   cub stands a shape  (62 pieces, 106 ms)
+  ok   pietenpol stands a shape  (68 pieces, 58 ms)
+  ok   tigermoth stands a shape  (84 pieces, 110 ms)
+  ok   stearman stands a shape  (102 pieces, 120 ms)
+  ok   camel stands a shape  (112 pieces, 190 ms)
+  ok   pittsAlike stands a shape  (87 pieces, 81 ms)
+  ok   sesqui stands a shape  (104 pieces, 86 ms)
+  ok   jodel stands a shape  (44 pieces, 26 ms)
+  ok   c172 stands a shape  (45 pieces, 30 ms)
+  ok   chinook stands a shape  (61 pieces, 45 ms)
+  ok   caravan stands a shape  (50 pieces, 56 ms)
+  ok   rv stands a shape  (43 pieces, 43 ms)
+  ok   savannah stands a shape  (44 pieces, 31 ms)
+  ok   ul1 stands a shape  (48 pieces, 30 ms)
+  --   floatplane: floats (no mains: the mesh raster stands it)
+  ok   pusherPod stands a shape  (61 pieces, 71 ms)
+  ok   motorglider stands a shape  (52 pieces, 73 ms)
+  ok   radial stands a shape  (52 pieces, 78 ms)
+  ok   etrainer stands a shape  (57 pieces, 67 ms)
+  ok   ttail stands a shape  (43 pieces, 39 ms)
+  ok   vtail stands a shape  (53 pieces, 59 ms)
+  ok   mw5 stands a shape  (49 pieces, 33 ms)
+  ok   archaeopteryx stands a shape  (35 pieces, 46 ms)
+  ok   ls4 stands a shape  (53 pieces, 104 ms)
+  ok   da62 stands a shape  (48 pieces, 49 ms)
+  ok   twinBush stands a shape  (51 pieces, 32 ms)
+  ok   skymaster stands a shape  (54 pieces, 43 ms)
+  ok   p38 stands a shape  (60 pieces, 58 ms)
+  ok   pushPull stands a shape  (56 pieces, 35 ms)
+  ok   trimotor stands a shape  (49 pieces, 45 ms)
+  ok   fourEngine stands a shape  (51 pieces, 53 ms)
+  ok   beaver stands a shape  (45 pieces, 40 ms)
+  ok   31 archetypes stand an analytic shape
+  ok   the wing's reach is the spec's half-span on every one (to 2 mm: a bowed tip's last loft row stands at sin(0.965 x 90 deg) of its radius, as drawn)  (worst 1.7 mm, camel)
+  ok   each in a fraction of a second  (slowest 190 ms (first calls pay the JIT))
+3. the captures (the page in node)
+  ok   arch:cub captured
+  ok   arch:cub stands its spec shape  (63 pieces)
+  --   arch:cub: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   arch:cub a: every wing vertex inside the shape  (17292 vertices, worst 0.1 cm)
+  ok   arch:cub a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 1.8 cm)
+  ok   arch:cub b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (191850 samples, worst 1.8 cm at 0.881,1.642,0.629)
+  ok   arch:cub b: the tip reaches 5.349 m against the drawn tip's 5.349 (-0.0 cm)  (the old 0.5 m raster reached 5.500: 15.1 cm past it)
+  ok   arch:cub c: tail within 45.0 cm of the shape  (28500 vertices, worst 13.0 cm at -3.388,0.357,0.200)
+  ok   arch:cub c: fuselage within 30.0 cm of the shape  (42216 vertices, worst 10.3 cm at 1.979,1.833,0.000)
+  ok   arch:cub c: hardware within 45.0 cm of the shape  (159738 vertices, worst 22.9 cm at -0.116,1.596,0.000)
+  ok   arch:cub c: wheels within 5.0 cm of the shape  (63852 vertices, worst 0.6 cm at 1.980,0.254,0.995)
+  ok   arch:cub c: legs within 35.0 cm of the shape  (60936 vertices, worst 20.6 cm at 1.993,0.457,-0.198)
+  ok   arch:cub c: struts within 45.0 cm of the shape  (20856 vertices, worst 6.9 cm at 1.229,0.583,-0.520)
+  ok   arch:cub c: engine within 20.0 cm of the shape  (133032 vertices, worst 0.6 cm at 3.175,2.490,-0.001)
+  ok   arch:cub e: the spec shape costs less than the raster it replaces  (115 ms against 185 ms (walk + 0.5 m raster, 181416 tris); 25.4 KB against 5.4 KB)
+  ok   arch:c172 captured
+  ok   arch:c172 stands its spec shape  (46 pieces)
+  --   arch:c172: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   arch:c172 a: every wing vertex inside the shape  (11898 vertices, worst 0.1 cm)
+  ok   arch:c172 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.9 cm)
+  ok   arch:c172 b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (1043317 samples, worst 1.1 cm at 0.970,2.122,-5.461)
+  ok   arch:c172 b: the tip reaches 5.500 m against the drawn tip's 5.500 (-0.0 cm)  (the old 0.5 m raster reached 6.000: 50.0 cm past it)
+  ok   arch:c172 c: tail within 45.0 cm of the shape  (27804 vertices, worst 25.9 cm at -4.117,2.556,-0.000)
+  ok   arch:c172 c: fuselage within 30.0 cm of the shape  (80664 vertices, worst 14.2 cm at 2.455,1.777,-0.000)
+  ok   arch:c172 c: hardware within 45.0 cm of the shape  (138720 vertices, worst 12.4 cm at -2.366,1.259,-0.324)
+  ok   arch:c172 c: wheels within 5.0 cm of the shape  (71280 vertices, worst 0.6 cm at 1.109,0.226,1.359)
+  ok   arch:c172 c: legs within 35.0 cm of the shape  (51720 vertices, worst 25.3 cm at 0.705,0.191,1.270)
+  ok   arch:c172 c: struts within 45.0 cm of the shape  (12912 vertices, worst 15.1 cm at 2.323,1.734,-2.462)
+  ok   arch:c172 c: engine within 20.0 cm of the shape  (135732 vertices, worst 8.4 cm at 4.068,1.285,0.000)
+  ok   arch:c172 e: the spec shape costs less than the raster it replaces  (38 ms against 118 ms (walk + 0.5 m raster, 179656 tris); 21.0 KB against 7.2 KB)
+  ok   arch:jodel captured
+  ok   arch:jodel stands its spec shape  (45 pieces)
+  --   arch:jodel: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   arch:jodel a: every wing vertex inside the shape  (12048 vertices, worst 0.1 cm)
+  ok   arch:jodel a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.2 cm)
+  ok   arch:jodel b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (608156 samples, worst 1.1 cm at 1.376,1.161,-4.119)
+  ok   arch:jodel b: the tip reaches 4.150 m against the drawn tip's 4.150 (-0.0 cm)  (the old 0.5 m raster reached 4.500: 35.0 cm past it)
+  ok   arch:jodel c: tail within 45.0 cm of the shape  (31824 vertices, worst 39.7 cm at -1.088,1.348,0.000)
+  ok   arch:jodel c: fuselage within 30.0 cm of the shape  (38712 vertices, worst 16.5 cm at 2.147,1.791,0.000)
+  ok   arch:jodel c: hardware within 45.0 cm of the shape  (153768 vertices, worst 22.8 cm at 1.360,1.838,0.002)
+  ok   arch:jodel c: wheels within 5.0 cm of the shape  (63852 vertices, worst 0.6 cm at 2.498,0.230,1.076)
+  ok   arch:jodel c: legs within 35.0 cm of the shape  (36072 vertices, worst 16.5 cm at 2.450,0.573,0.883)
+  ok   arch:jodel c: engine within 20.0 cm of the shape  (130692 vertices, worst 5.2 cm at 3.417,1.033,-0.079)
+  ok   arch:jodel e: the spec shape costs less than the raster it replaces  (63 ms against 119 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
+  ok   stock build d: its wingtip node rides at 2.128 m, in a parked wing's band  (arch:c172's drawn wing reaches 5.500 m out at that height)
+  ok   stock build d: its wingtip's track 10 cm clear of arch:c172's drawn wing - NO contact  (0 node-steps in contact; the old raster: 100 (the user's bug))
+  ok   stock build d: 1 cm into arch:c172's drawn wing - contact  (104 node-steps)
+  ok   Cub d: its wingtip node rides at 1.853 m, in a parked wing's band  (arch:cub's drawn wing reaches 5.319 m out at that height)
+  ok   Cub d: its wingtip's track 10 cm clear of arch:cub's drawn wing - NO contact  (0 node-steps in contact; the old raster: 150 (the user's bug))
+  ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+89/89 checks
+GATE HITBOX: PASS
+
+──────── summary ────────
+SIMWORKER-EDGES PASS  2381.1 s
+PREMISES  PASS    93.2 s
+OBSTACLE  FAIL   124.5 s
+HITBOX    PASS   488.7 s
+total           3087.5 s
+wall            2381.1 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+##### batch 1 on the ref exit 1 (05:12:24)

@@ -1,0 +1,25 @@
+PARTIAL cars-hf-1: PASS 3 / FAIL 1 / NO VERDICT 8 (12 gates); red: OBSTACLE; rows only on the ref: 0
+
+cars-hf-1 (A0 Assist, LANDING; hotfix candidate master b9fafbf67 + cars-shape-1 (WS-286) + REDS' EDGES-HAND). ref = bb0f33a485565b80c7cdf0813388292e8bf8ce4c (claude/a0-cars-hf), built here with node flyDiy/tools/build.js (uncommitted, never pushed; build id in meta.txt); HEAD checked; origin/master fetched first.
+From the repo root: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=<12>, in batches of 4 (b1-b3.log). Each gate red on the ref then ran once on master b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (built as committed, no build): base.log. Verdicts only from each gate's own GATE line.
+
+##### batch 1 on the ref (bb0f33a48): node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=SIMWORKER-EDGES,OBSTACLE,HITBOX,PREMISES (04:32:43)
+##### batch 1 on the ref exit 1 (05:12:24)
+
+== gate | ref | master (master only for the gates red on the ref)
+  SIMWORKER-EDGES  | ref PASS                                         | master -
+  OBSTACLE         | ref FAIL                                         | master -
+  HITBOX           | ref PASS                                         | master -
+  PREMISES         | ref PASS                                         | master -
+  CITYHOST         | ref -                                            | master -
+  WORLDRENDER      | ref -                                            | master -
+  PROGRAMS         | ref -                                            | master -
+  PREMRASTER       | ref -                                            | master -
+  PREMCOOK         | ref -                                            | master -
+  WATER            | ref -                                            | master -
+  BOOT             | ref -                                            | master -
+  UISMOKE          | ref -                                            | master -
+
+== each gate red on the ref: FAIL rows word for word, ref and master; ONLY ON THE REF marks a row not word for word on master (leading spaces and a trailing '(N s)' left out of the comparison):
+--- OBSTACLE: ref FAIL | master -
+    ref:      FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
