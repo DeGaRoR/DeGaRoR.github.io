@@ -1,3 +1,11 @@
+pl-master-tf DONE 2026-12-22T06:32:30Z on 28eb53644 (built, as sent; HEAD checked MATCH): 5 PASS / 0 FAIL / 0 NO VERDICT. Each from the gate's own GATE line, every shard read:
+   TESTFIELD	PASS
+   PHONETRIP	PASS
+   BEAMSIMD	PASS
+   COMPSTEPS	PASS
+   GFX	PASS
+(run_gates exit 0, 06:11:42-06:31:38Z. COMPSTEPS also prints an earlier 'GATE COMPSTEPS - build ...' info line; its verdict line is 'GATE COMPSTEPS: PASS', line 361 of g1.log.)
+
 job pl-master-tf @ 28eb53644d1633992c9a4fd50a2f758dd4221a6e — PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 

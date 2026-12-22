@@ -8,3 +8,4 @@ start 2026-12-22T06:11:42Z
 cmd: git rev-parse HEAD; cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=TESTFIELD,PHONETRIP,BEAMSIMD,COMPSTEPS,GFX; echo "run_gates exit $?"
 end 2026-12-22T06:31:38Z rc=0
 
+pl-master-tf DONE 2026-12-22T06:32:30Z; HEAD 28eb53644d1633992c9a4fd50a2f758dd4221a6e checked
