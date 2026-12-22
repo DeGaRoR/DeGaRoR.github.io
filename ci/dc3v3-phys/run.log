@@ -4,3 +4,17 @@ tools/flight_core.js (5226.1 KB), index.html (21219.8 KB), dev.html (153.2 KB), 
 list_56                              26 KB  HELD  BROKE AT 6.02 g  115 s
 cand_dc3_2026-10.json                27 KB  HELD — over yield  BROKE AT 13.58 g  172 s
 fiche_physics_bake: 2 of 2
+=== REALBAND ===
+selftest red on a stall speed 2 % up: archaeo moved, build and core unchanged: min Vs 40.3172 -> 41.123544
+  selftest red on the empty mass 5 kg up: archaeo moved, build and core unchanged: empty 81.1432 -> 86.1432
+  selftest red on the margin a point up: archaeo moved, build and core unchanged: min sm 19.9934 -> 20.9934
+  selftest red on the span 2 % up: archaeo moved, build and core unchanged: span 13.5 -> 13.77
+  selftest red on a plane taken out of the live set: archaeo: in the baseline but no longer live (--write to drop it)
+  selftest red on a live plane with no baseline: archaeo: no baseline row (a new live plane: --write to take it in)
+  note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
+  FAIL dc3r moved, its build file changed (4d2aa9820 -> 9cf5c5071): empty 7418.53 -> 7799.46; fuelKg 2239.2 -> 2900.16; Sv 9.11519 -> 8.99984; length 19.96 -> 19.5; min mass 8048.33 -> 8594.5; min Vs 104.888 -> 108.488; min roc 11.9019 -> 11.0456; min TOgrass 173 -> 208; min cgMAC 52.5202 -> 55.629; min sm 15.0439 -> 12.4919; typ mass 8618.13 -> 9329.54; typ Vs 108.537 -> 113.032; typ roc 10.9453 -> 9.96016; typ TOgrass 187 -> 229; typ cgMAC 51.856 -> 54.6256; typ sm 14.7649 -> 13.5933; mtow V75 309.477 -> 312.755; mtow Vmax 346.435 -> 349.993; mtow cgMAC 51.519 -> 58.8867; mtow sm 14.5441 -> 7.39453
+  FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+  18 planes in 728 s
+GATE REALBAND: FAIL
+(exit code 1)
