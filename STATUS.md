@@ -1,6 +1,6 @@
-2026-12-22T23:17:44Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 457/507 at 23:17Z) | ws526-sea-2 rerun (3600 s cap) since 21:54Z HERE (4 of 5 cards done) | heat-impact-4 since 23:07Z HERE | ON HELPERS: cards-b4 ; cards-ma4 ; cards-mb4 (start asked 23:18Z) | cards-a4 verified (rows complete; DERIVED/OPENORDER red but incomplete: shards with no GATE line) - rerun of those two alone on 123b8cd79 queued HERE after pl-aero-g1
-QUEUE PLACES: 1 ws526-sea-2 / 2 heat-impact-4 (here) / 3 cards-b4 / 4 cards-ma4 / 5 cards-mb4 (helpers) / 6 cards-a4 rerun DERIVED,OPENORDER (here, after pl-aero-g1)
+2026-12-22T23:22:38Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 457/507 at 23:22Z) | gliders-fix4 since 23:22Z HERE (USER-ASKED) | ws526-sea-2 rerun (3600 s cap) since 21:54Z HERE (4 of 5 cards done) | heat-impact-4 since 23:07Z HERE | ON HELPERS: cards-b4 ; cards-ma4 ; cards-mb4 (start asked 23:18Z, not connected yet) | cards-a4 verified (rows complete; DERIVED/OPENORDER red but incomplete) - rerun of those two alone queued HERE after pl-aero-g1
+QUEUE PLACES: 1 gliders-fix4 / 2 ws526-sea-2 / 3 heat-impact-4 (here) / 4 cards-b4 / 5 cards-ma4 / 6 cards-mb4 (helpers) / 7 cards-a4 rerun DERIVED,OPENORDER (here, after pl-aero-g1)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
