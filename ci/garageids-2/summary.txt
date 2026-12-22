@@ -1,2 +1,66 @@
-IN PROGRESS — job garageids-2. Attempt 1 (A,B,C in parallel) gave no GARAGEIDS verdicts: memory pressure (OOM kill of C's gate, exit code null)
-and A/B GARAGEIDS CUT by ETIMEDOUT after 1500000 ms. A's other 8 gates: PASS. GARAGEIDS is being re-run one line at a time (B, C, A).
+DONE — job garageids-2. Counts: 8 PASS, 0 FAIL, 1 NO VERDICT on A; 1 NO VERDICT on B; 1 NO VERDICT on C (GARAGEIDS CUT on every line).
+
+Why GARAGEIDS has no verdict: run_gates.js gives GARAGEIDS a fixed timeout of 1_500_000 ms. On this box (4 cores, 16 GB) one
+GARAGEIDS run with nothing else running gets only through the first (piston, Christen Eagle) boot in that time and is killed with
+"[spawn error] ETIMEDOUT after 1500000 ms". No "GATE GARAGEIDS:" line was printed on any line. It needs a faster or less loaded machine
+(or the gate's own timeout looked at by its owner; I didn't touch it). Attempt 1 ran A, B and C in parallel: C's gate was OOM-killed
+(exit code null, no rows) and A and B were CUT at 1500 s. Attempt 2 ran GARAGEIDS for each line alone, one after another (B, C, A),
+with the same command and --jobs=1 --only=GARAGEIDS. All three were CUT at 1500 s again.
+
+LINE A  ref 401d879c4311ec3dbbade41de4716f861c989ffd  (attempt 1: --jobs=2 --only=GARAGEIDS,ENGID,PARTS,ENGINEDIALS,SAVE,ENGINE,PROPFIT,REFLOCK,JOIN)
+  GATE REFLOCK: PASS
+  GATE JOIN: PASS
+  GATE ENGINE: PASS
+  GATE ENGID: PASS
+  GATE ENGINEDIALS: PASS
+  GATE SAVE: PASS
+  GATE PARTS: PASS
+  GATE PROPFIT: PASS
+  GARAGEIDS: NO VERDICT, CUT (ETIMEDOUT after 1500000 ms, no GATE line; attempt 1 and the solo attempt 2)
+  Rows printed before the cut (attempt 2, solo):
+    PASS piston (the Christen Eagle, Lycoming IO-360): the page flies the piston engine
+    PASS piston (the Christen Eagle, Lycoming IO-360): the walk reached the garage pages (216 view x part pages)
+    PASS piston (the Christen Eagle, Lycoming IO-360): 1 no id is held by two elements, on any of the 216 pages
+    PASS piston (the Christen Eagle, Lycoming IO-360): 2 no two shared sections on screen share a fold key, on any page
+    PASS piston (the Christen Eagle, Lycoming IO-360): 3 at the root, each of 284 section headings folds its own section only
+    PASS piston (the Christen Eagle, Lycoming IO-360): the engine keys drawn twice are read off the editor (at least six)
+    PASS piston (the Christen Eagle, Lycoming IO-360): 4 each engine key drawn twice gives its id to the family flown (eng_bmepK, eng_massK, eng_rpm, eng_leads, eng_plumb, eng_liquid, eng_geared, eng_gearRatio)
+    PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate id is caught by 1
+    PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a shared section is on screen to copy
+    PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate section ("craft/livery") is caught by 2
+    [spawn error] ETIMEDOUT after 1500000 ms
+    (exit code null)
+  As expected? PARTLY. The 8 other gates PASS. GARAGEIDS has no verdict, though every piston row (checks 1-4 and the selftests) PASSes.
+
+LINE B  ref d1ba82f5555c6c7fec2e279fabef8391c2388a1e  (--jobs=1 --only=GARAGEIDS)
+  GARAGEIDS: NO VERDICT, CUT (ETIMEDOUT after 1500000 ms, no GATE line; attempt 1 and the solo attempt 2)
+  Rows printed before the cut (attempt 2, solo). FAIL rows word for word:
+    PASS piston (the Christen Eagle, Lycoming IO-360): the page flies the piston engine
+    PASS piston (the Christen Eagle, Lycoming IO-360): the walk reached the garage pages (216 view x part pages)
+    FAIL piston (the Christen Eagle, Lycoming IO-360): 1 no id is held by two elements, on any of the 216 pages  (shape/craft: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/design: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/fuselage: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/nose: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/cabin: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/glazing: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK)
+    PASS piston (the Christen Eagle, Lycoming IO-360): 2 no two shared sections on screen share a fold key, on any page
+    PASS piston (the Christen Eagle, Lycoming IO-360): 3 at the root, each of 284 section headings folds its own section only
+    FAIL piston (the Christen Eagle, Lycoming IO-360): the engine keys drawn twice are read off the editor (at least six)
+    PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate id is caught by 1
+    PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a shared section is on screen to copy
+    PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate section ("craft/livery") is caught by 2
+    [spawn error] ETIMEDOUT after 1500000 ms
+    (exit code null)
+  As expected? NO VERDICT. The rows show check 1 FAIL as the job expects, but the gate never gave a GATE line.
+
+LINE C  ref 9d7a409f011d1cc90395fbfab875d64490616e8e  (--jobs=1 --only=GARAGEIDS)
+  GARAGEIDS: NO VERDICT. Attempt 1: OOM-killed (exit code null, no rows). Attempt 2 (solo): CUT (ETIMEDOUT after 1500000 ms, no GATE line).
+  Rows printed before the cut (attempt 2, solo). FAIL rows word for word:
+    PASS piston (the Christen Eagle, Lycoming IO-360): the page flies the piston engine
+    PASS piston (the Christen Eagle, Lycoming IO-360): the walk reached the garage pages (216 view x part pages)
+    PASS piston (the Christen Eagle, Lycoming IO-360): 1 no id is held by two elements, on any of the 216 pages
+    FAIL piston (the Christen Eagle, Lycoming IO-360): 2 no two shared sections on screen share a fold key, on any page  (finish/craft: craft/livery)
+    FAIL piston (the Christen Eagle, Lycoming IO-360): 3 at the root, each of 284 section headings folds its own section only  (finish: "livery" folded 2 | finish: "livery" folded 2)
+    PASS piston (the Christen Eagle, Lycoming IO-360): the engine keys drawn twice are read off the editor (at least six)
+    PASS piston (the Christen Eagle, Lycoming IO-360): 4 each engine key drawn twice gives its id to the family flown (eng_bmepK, eng_massK, eng_rpm, eng_leads, eng_plumb, eng_liquid, eng_geared, eng_gearRatio)
+    PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate id is caught by 1
+    PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a shared section is on screen to copy
+    PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate section ("craft/livery") is caught by 2
+    [spawn error] ETIMEDOUT after 1500000 ms
+    (exit code null)
+  As expected? NO VERDICT. The rows show checks 2 and 3 FAIL naming "livery" as the job expects, but the gate never gave a GATE line.

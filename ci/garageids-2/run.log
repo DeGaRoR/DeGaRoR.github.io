@@ -1037,3 +1037,77 @@ BATTERY: FAIL — never deliver red.
 GATES_EXIT 1
 END 2026-12-22T03:34:55Z
 
+################ LINE B attempt2 ################
+START 2026-12-22T03:55:12Z
+CMD node flyDiy/tools/run_gates.js --no-build --verbose --jobs=1 --only=GARAGEIDS
+=== GARAGEIDS ===
+PASS piston (the Christen Eagle, Lycoming IO-360): the page flies the piston engine
+  PASS piston (the Christen Eagle, Lycoming IO-360): the walk reached the garage pages (216 view x part pages)
+  FAIL piston (the Christen Eagle, Lycoming IO-360): 1 no id is held by two elements, on any of the 216 pages  (shape/craft: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/design: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/fuselage: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/nose: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/cabin: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/glazing: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK)
+  PASS piston (the Christen Eagle, Lycoming IO-360): 2 no two shared sections on screen share a fold key, on any page
+  PASS piston (the Christen Eagle, Lycoming IO-360): 3 at the root, each of 284 section headings folds its own section only
+  FAIL piston (the Christen Eagle, Lycoming IO-360): the engine keys drawn twice are read off the editor (at least six)
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate id is caught by 1
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a shared section is on screen to copy
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate section ("craft/livery") is caught by 2
+[spawn error] ETIMEDOUT after 1500000 ms
+(exit code null)
+
+──────── summary ────────
+GARAGEIDS FAIL  1500.4 s
+total           1500.4 s
+
+BATTERY: FAIL — never deliver red.
+GATES_EXIT 1
+END 2026-12-22T04:20:12Z
+
+################ LINE C attempt2 ################
+START 2026-12-22T04:20:12Z
+CMD node flyDiy/tools/run_gates.js --no-build --verbose --jobs=1 --only=GARAGEIDS
+=== GARAGEIDS ===
+PASS piston (the Christen Eagle, Lycoming IO-360): the page flies the piston engine
+  PASS piston (the Christen Eagle, Lycoming IO-360): the walk reached the garage pages (216 view x part pages)
+  PASS piston (the Christen Eagle, Lycoming IO-360): 1 no id is held by two elements, on any of the 216 pages
+  FAIL piston (the Christen Eagle, Lycoming IO-360): 2 no two shared sections on screen share a fold key, on any page  (finish/craft: craft/livery)
+  FAIL piston (the Christen Eagle, Lycoming IO-360): 3 at the root, each of 284 section headings folds its own section only  (finish: "livery" folded 2 | finish: "livery" folded 2)
+  PASS piston (the Christen Eagle, Lycoming IO-360): the engine keys drawn twice are read off the editor (at least six)
+  PASS piston (the Christen Eagle, Lycoming IO-360): 4 each engine key drawn twice gives its id to the family flown (eng_bmepK, eng_massK, eng_rpm, eng_leads, eng_plumb, eng_liquid, eng_geared, eng_gearRatio)
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate id is caught by 1
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a shared section is on screen to copy
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate section ("craft/livery") is caught by 2
+[spawn error] ETIMEDOUT after 1500000 ms
+(exit code null)
+
+──────── summary ────────
+GARAGEIDS FAIL  1500.5 s
+total           1500.5 s
+
+BATTERY: FAIL — never deliver red.
+GATES_EXIT 1
+END 2026-12-22T04:45:13Z
+
+################ LINE A attempt2 ################
+START 2026-12-22T04:45:13Z
+CMD node flyDiy/tools/run_gates.js --no-build --verbose --jobs=1 --only=GARAGEIDS
+=== GARAGEIDS ===
+PASS piston (the Christen Eagle, Lycoming IO-360): the page flies the piston engine
+  PASS piston (the Christen Eagle, Lycoming IO-360): the walk reached the garage pages (216 view x part pages)
+  PASS piston (the Christen Eagle, Lycoming IO-360): 1 no id is held by two elements, on any of the 216 pages
+  PASS piston (the Christen Eagle, Lycoming IO-360): 2 no two shared sections on screen share a fold key, on any page
+  PASS piston (the Christen Eagle, Lycoming IO-360): 3 at the root, each of 284 section headings folds its own section only
+  PASS piston (the Christen Eagle, Lycoming IO-360): the engine keys drawn twice are read off the editor (at least six)
+  PASS piston (the Christen Eagle, Lycoming IO-360): 4 each engine key drawn twice gives its id to the family flown (eng_bmepK, eng_massK, eng_rpm, eng_leads, eng_plumb, eng_liquid, eng_geared, eng_gearRatio)
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate id is caught by 1
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a shared section is on screen to copy
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate section ("craft/livery") is caught by 2
+[spawn error] ETIMEDOUT after 1500000 ms
+(exit code null)
+
+──────── summary ────────
+GARAGEIDS FAIL  1500.6 s
+total           1500.6 s
+
+BATTERY: FAIL — never deliver red.
+GATES_EXIT 1
+END 2026-12-22T05:10:14Z
+

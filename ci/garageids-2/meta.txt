@@ -1,0 +1,14 @@
+origin/master: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+nproc: 4   memory: 16 GB, no swap   node: v22.24.0
+Line A: ref 401d879c4311ec3dbbade41de4716f861c989ffd  HEAD check: 401d879c4311ec3dbbade41de4716f861c989ffd
+Line B: ref d1ba82f5555c6c7fec2e279fabef8391c2388a1e  HEAD check: d1ba82f5555c6c7fec2e279fabef8391c2388a1e
+Line C: ref 9d7a409f011d1cc90395fbfab875d64490616e8e  HEAD check: 9d7a409f011d1cc90395fbfab875d64490616e8e
+Build (each worktree, uncommitted): node flyDiy/tools/build.js  (all BUILD_EXIT 0)
+Attempt 1 (A, B, C in parallel, started 2026-12-22T03:28:54Z):
+  A: node flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=GARAGEIDS,ENGID,PARTS,ENGINEDIALS,SAVE,ENGINE,PROPFIT,REFLOCK,JOIN   start 2026-12-22T03:28:57Z end 2026-12-22T03:53:58Z
+  B: node flyDiy/tools/run_gates.js --no-build --verbose --jobs=1 --only=GARAGEIDS   start 2026-12-22T03:28:57Z end 2026-12-22T03:53:58Z
+  C: node flyDiy/tools/run_gates.js --no-build --verbose --jobs=1 --only=GARAGEIDS   start 2026-12-22T03:28:57Z end 2026-12-22T03:34:55Z  (the kernel OOM-killed the gate process)
+Attempt 2 (GARAGEIDS only, one line at a time): node flyDiy/tools/run_gates.js --no-build --verbose --jobs=1 --only=GARAGEIDS
+  B: 2026-12-22T03:55:12Z -> 2026-12-22T04:20:12Z
+  C: 2026-12-22T04:20:12Z -> 2026-12-22T04:45:13Z
+  A: 2026-12-22T04:45:13Z -> 2026-12-22T05:10:14Z
