@@ -1,5 +1,5 @@
-RUNNING a0-cut3-2: L11 of L26 started 2026-12-22T19:33:15Z
-counts: PASS 86 / FAIL 6 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 21 of 123
+RUNNING a0-cut3-2: L12 of L26 started 2026-12-22T19:46:14Z
+counts: PASS 88 / FAIL 7 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 18 of 123
 
 == one row per gate (verdict from its own GATE line):
   PACKINPUTS       | PASS   [L04.log]
@@ -99,9 +99,9 @@ counts: PASS 86 / FAIL 6 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   NACLAG           | PASS   [L11.log]
   CLOCKBAKE        | PASS   [L11.log]
   DMGHEAL          | PASS   [L11.log]
-  SIMDIVERGE       | (not run yet, line 12)
-  PATCHWORKER      | (not run yet, line 12)
-  FRAMECOST        | (not run yet, line 12)
+  SIMDIVERGE       | PASS   [L12.log]
+  PATCHWORKER      | PASS   [L12.log]
+  FRAMECOST        | FAIL (15 FAIL rows)   [L12.log]
   SKISFLY          | (not run yet, line 13)
   GLIDE            | (not run yet, line 13)
   TERRAINMATCH     | (not run yet, line 13)
@@ -151,3 +151,20 @@ counts: PASS 86 / FAIL 6 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
 --- PREMRASTER: FAIL
    GATE PREMRASTER: FAIL
     FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+--- FRAMECOST: FAIL
+   GATE FRAMECOST: FAIL (15)
+      FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+      FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
