@@ -1,0 +1,2 @@
+x rc=0
+xspotcentre rc=0

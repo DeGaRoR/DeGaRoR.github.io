@@ -1,0 +1,5 @@
+DONE  gliders-still-base (b377e6554d2a5c148ec5878c2306d49d2051cb09, no build, committed core fresh)
+x rc=0
+xspotcentre rc=0
+
+Read from the logs (WORKER-5): both runs (lineup and centre) are identical in every printed figure: launch wheel none; the glider banks from 0 to 11.9 deg by 3.7 s and settles about 11 deg by 8 s, one wingtip skid touching (gap -0.005 at 3.8 s), the other at 2.5 m; the two wheels stay on; yields 0, breaks 0 throughout; first node over 0.5 m/s: 35:WF at t 0.10.

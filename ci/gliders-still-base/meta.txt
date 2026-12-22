@@ -1,0 +1,8 @@
+HEAD b377e6554d2a5c148ec5878c2306d49d2051cb09
+start 2026-12-22T22:34:44Z
+no build (as sent); committed core: {"ok":true,"judged":true,"header":"95a7e78978130e6d","now":"95a7e78978130e6d"}
+end 2026-12-22T22:38:45Z
+HEAD check: match
+ref b377e6554 (origin/claude/gliders-probe); no build
+cmd (from flyDiy/, nice 5): mkdir -p ci/gliders-still-base && for v in "" "--spot=centre"; do n=$(echo "x$v" | tr -cd "a-z"); timeout 300 node tools/glider_still.js archae $v > ci/gliders-still-base/still_$n.log 2>&1; echo "$n rc=$?"; done  (rc lines: rc.txt)
+nproc 4; node v22.23.5
