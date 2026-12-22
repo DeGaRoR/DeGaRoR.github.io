@@ -146,3 +146,7 @@ core tools/flight_core.js PHYSICS_V 11 GEN_CERT_V 8, 135 builds
 50 (Cessna 172): unsolved 0, held 0, over 1e6 N 0/495, largest 52 kN, 27.5 s
 61 (Electric trainer): unsolved 6 (rollR,rollL,rudRA,rudLA,impactNoseL,impactNoseR), held 375, over 1e6 N 0/508, largest 58 kN, 43.3 s
 4 (Cessna 172 floats (career)): unsolved 0, held 0, over 1e6 N 0/543, largest 65 kN, 38.9 s
+7 (Rufus): unsolved 4 (elevUpDuL,elevDownDuR,rudRA,rudLA), held 184, over 1e6 N 0/395, largest 21 kN, 21.8 s
+26 (Client Cub): unsolved 0, held 0, over 1e6 N 0/404, largest 14 kN, 18.7 s
+40 (Test copy: B-CESS, the aluminium C172 (2026-09-26)): unsolved 0, held 0, over 1e6 N 0/452, largest 67 kN, 29.3 s
+6 (Twin busher floats 4b): unsolved 0, held 0, over 1e6 N 0/649, largest 47 kN, 60.9 s
