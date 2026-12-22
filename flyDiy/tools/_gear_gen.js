@@ -2274,7 +2274,9 @@ function legOleo(bags, AF, P, st, sgn) {
   // (RETRACT P2, the PBY-5A's mains - `RT.free`, the Canso handbook's Figs 12-13: the oleo stands UPRIGHT outboard of
   // the hull, its head at the side's fitting height, held by the side strut and the V-strut (the gear layer's links),
   // not on a trunnion in the structure - its head goes up and in with it)
-  const trunn = RT && RT.free ? [axleIn[0], RT.kneeB ? axleIn[1] + RT.kneeB : Math.max(F.p[1], axleIn[1] + 2.2 * st.R), axleIn[2]]   // (P2: the folding knee's leg, its length solved)
+  // (ANGLED-LEG, WS-482: `RT.knee` - the angled leg's bend, wherever its angle puts it: the strut runs from it to the axle)
+  const trunn = RT && RT.knee ? RT.knee.slice()
+    : RT && RT.free ? [axleIn[0], RT.kneeB ? axleIn[1] + RT.kneeB : Math.max(F.p[1], axleIn[1] + 2.2 * st.R), axleIn[2]]   // (P2: the folding knee's leg, its length solved)
     : RT ? off(F.p, F.n, -RT.in) : off(F.p, F.n, 0.009 + P.oleoDia * 0.42);
   const dir = nrm(sub(axleIn, trunn));
   // INLINE-FORK (proto 17 Nov, the Virus; the user: "the attachment point is coming from a position backward of it ... it

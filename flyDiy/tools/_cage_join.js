@@ -674,6 +674,9 @@ function cageJoinSpec(P, M, T) {
     const s1leg = spec.gear.retract ? 2 : Math.round(P.s1Leg);
     spec.gear.suspension =
       s1leg === 0 ? 'spring' : s1leg === 2 ? 'oleo' : s1leg === 4 ? 'lever' :
+      // ANGLED-LEG (WS-482): the angled leg flies its OUTER SECTION's suspension (agSusp: 0 the telescopic oleo, the one
+      // kind for now - the retract week's blade and rotating kinds slot in here, WS-483)
+      s1leg === 5 ? (['oleo'][Math.round(+P.s1_agSusp || 0)] || 'oleo') :
       ['spring', 'bungee', 'oleo', 'oleo'][Math.round(P.s1_shockKind)] || 'bungee';   // (12 Nov: 3, the piston, an oleo)
     // (WILGA-GEAR: the trailing link wears no wheel fairing - the gear layer draws none, clampSpec says so too)
     if (spec.gear.suspension === 'lever') spec.gear.fairing = 'none';
