@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T19:54:56Z
+2026-12-22T19:57:57Z
 RUNNING: pl-edit-a-dc3 since 17:17Z (build, then _instant_pick_check --builds dc3 --all, alone; several hours)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3 at 19:53Z: 
@@ -119,3 +119,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - settle3 master_B DONE (helper 12, 8dec759d6): PASS 17 / FAIL 3 / NO VERDICT 0 of 20 (FAIL: DMGCLUSTERS, DMGSETTLE, DMGLOOK); checked in run.log. UNIFY on master (stick) running on helper 12
 - ws522-ab (* Garage ~19:48Z, moved from W6/W7: f5f5f048b, _cowl_check.js + 10 gates) -> helper 22 (session_01RorUqEGopuPKMhDJrprkvv), REFUSED a start, waiting; or the next helper to finish (helper 12 after UNIFY)
 - deform-w4-stick master_UNIFY DONE (helper 12, 8dec759d6): GATE UNIFY: FAIL on all 4 shards, 5 FAIL rows (4 STRIP HOME>tw_ski, 1 TAIL Cessna 172); checked. Helper 12 now offered ws522-ab; helper 22, never started, archived
+- ws522-ab DONE (helper 12, * Garage, f5f5f048b): PASS 9 / FAIL 1 / NO VERDICT 0 of 10; _cowl_check.js exit 1 (GATE COWL: FAIL); the one FAIL row, the same in run.log and cowl.txt: '...its entry: what cutout, end side, item 0, pos on the skin, the normal facing its view' (the side cut-out, mirrored pair); checked. Helper 12 now offered fincut's 12 card gates; helper 21, never started, archived
