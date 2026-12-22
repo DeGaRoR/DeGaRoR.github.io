@@ -1,1 +1,18 @@
-DONE 2026-12-22T11:08:16Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+DONE 2026-12-22T11:08:16Z: ### command exit 0.
+agleg-dmg (A0, WS-482): _dmg_gear_check.js --part petrel <part>, five parts, branch 165b22a63 (claude/a0-angled-leg, built) then master 28eb53644 (a (built) commit, its own worktree /tmp/agm). timeout 1500 s each. NO run_gates, so no GATE line: these are the gate's raw child results, not a verdict.
+All 10 runs exit 0 (index.txt), each log one RESULT json line.
+
+BRANCH vs MASTER: all five parts are BYTE-IDENTICAL (cmp), xw, circ, ops, bracket, rows; a field-by-field JSON walk finds 0 differences.
+So the raw Super Petrel results the gate judges are the same on master as on the branch. If the gate's 4 petrel FAIL rows come from these parts, master would show the same rows. (The judging code, _dmg_gear_check.js, is the same file on both refs; run_gates.js differs by one line.)
+A FACT TO WEIGH: the gate's 'petrel' key is built from tools/fixtures/test_copies/superpetrel_V4_1.json (tools/_load_build.js:57, through _treecrash_lib.js's defOf). The branch changes builds/candidates/superpetrel_V4_2.json, not that fixture, so the gate's Super Petrel rows don't see that file change. (The branch's gear code changes, _cage_gear.js / _gear_gen.js / flight_core.js, also left these results unchanged.)
+
+branch xw exit 0
+branch circ exit 0
+branch ops exit 0
+branch bracket exit 0
+branch rows exit 0
+master xw exit 0
+master circ exit 0
+master ops exit 0
+master bracket exit 0
+master rows exit 0
