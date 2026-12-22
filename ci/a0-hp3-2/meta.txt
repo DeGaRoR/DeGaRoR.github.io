@@ -49,3 +49,4 @@ Exact commands: see the first line of each lineN.log; the job's own list is copi
 2026-12-22T14:22:42Z ALL LINES DONE
 2026-12-22T14:30:19Z base worktree HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (want 8dec759d69ab53a0ca2d5745bd10ef3e4429c302)
 2026-12-22T14:30:20Z base start: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STORYPACK,DESIGNSIM,MICRO,REALBAND,DMGDAMP,PREMRASTER,FRAMECOST,TERRAINMATCH,DMGCLUSTERS,LINEUP,DMGSCAR,RADIALDIV,ALTIPORT,TAXICLEAR
+2026-12-22T15:48:59Z base end rc=1
