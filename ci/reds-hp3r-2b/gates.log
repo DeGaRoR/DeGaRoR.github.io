@@ -232,3 +232,24 @@ Super Petrel:
 GATE DMGDRIVE: PASS
 [run_gates] 1/5 jobs done · running DMGPAGEW 14 s
 [run_gates] 1/5 jobs done · running DMGPAGEW 44 s
+[run_gates] 1/5 jobs done · running DMGPAGEW 74 s
+[run_gates] 1/5 jobs done · running DMGPAGEW 104 s
+[run_gates] 1/5 jobs done · running DMGPAGEW 134 s
+[run_gates] 1/5 jobs done · running DMGPAGEW 164 s
+[run_gates] 1/5 jobs done · running DMGPAGEW 194 s
+[run_gates] 1/5 jobs done · running DMGPAGEW 224 s
+[run_gates] 1/5 jobs done · running DMGPAGEW 254 s
+[run_gates] 1/5 jobs done · running DMGPAGEW 284 s
+[run_gates] 1/5 jobs done · running DMGPAGEW 314 s
+[run_gates] 1/5 jobs done · running DMGPAGEW 344 s
+=== DMGPAGEW ===
+GATE DMGPAGEW - under the physics worker a crash's breaks reach the page (dev.html?simw=1&damage=1, the user's Cub, a trunk at 30 m/s)
+  the flight: {"phase":"live","reason":null,"placeOk":true,"live":true}; placed true; 302 frames, 12.033 s of sim time; the worker's verdict {"reason":"a fus member broke"}; wall 373 s, 7535 MB
+  the page: {"br":107,"firstT":1.367,"recs":127,"riding":751176,"wreck":true,"gone":8,"bodies":8}; the mirror's dmgState on the page's sim
+  the longest drawn live edges at the end: {"t":12.05,"past":0,"worst":[{"rec":2,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-44.4,"len":0.037,"rest":0.021,"tri":1594},{"rec":7,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-44.4,"len":0.037,"rest":0.021,"tri":16870},{"rec":10,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-47,"len":0.018,"rest":0.01,"tri":942},{"rec":3,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-47.9,"len":0.052,"rest":0.033,"tri":3528},{"rec":6,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-49.1,"len":0.039,"rest":0.025,"tri":446},{"rec":4,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-49.3,"len":0.034,"rest":0.022,"tri":1638}]}
+  the cut-through at the end: {"recs":50,"copies":11556,"clipped":9954,"meshes":51,"bad":0,"built":59,"refills":613}
+  the wreck lying, the last 2 s of 7 s more: {"frames":120,"rested":118,"why":{"moved":2,"unposed":0,"event":0,"recs":0,"bind":0,"tear":0,"wall":0,"flip":0},"cageMs":8.5,"cageMax":3.7,"secs":7,"win":2,"asked":127,"open":0,"loose":1,"looseHeld":1,"looseOpen":0}
+  ok    the worker's breaks on the page, the skin break and the debris ran there
+GATE DMGPAGEW: PASS
+[run_gates] 2/5 jobs done · running DMGWRECK 2 s
+[run_gates] 2/5 jobs done · running DMGWRECK 32 s
