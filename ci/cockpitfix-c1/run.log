@@ -90,3 +90,10 @@
 [run_gates] 6/24 jobs done · running TOW/2 403 s, RETRACT 94 s
 [run_gates] 6/24 jobs done · running TOW/2 433 s, RETRACT 124 s
 [run_gates] 6/24 jobs done · running TOW/2 463 s, RETRACT 154 s
+[run_gates] 6/24 jobs done · running TOW/2 493 s, RETRACT 184 s
+[run_gates] 7/24 jobs done · running RETRACT 214 s, WATERTANK 7 s
+[run_gates] 7/24 jobs done · running RETRACT 244 s, WATERTANK 37 s
+[run_gates] 7/24 jobs done · running RETRACT 274 s, WATERTANK 67 s
+[run_gates] 7/24 jobs done · running RETRACT 304 s, WATERTANK 97 s
+[run_gates] 7/24 jobs done · running RETRACT 334 s, WATERTANK 127 s
+[run_gates] 7/24 jobs done · running RETRACT 364 s, WATERTANK 157 s
