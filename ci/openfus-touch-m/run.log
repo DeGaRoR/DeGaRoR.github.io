@@ -342,3 +342,866 @@ GATE SUBSTEP: PASS
 [run_gates] 52/54 jobs done · running CLOUD 1510 s
 [run_gates] 52/54 jobs done · running CLOUD 1540 s
 [run_gates] 52/54 jobs done · running CLOUD 1570 s
+[run_gates] 52/54 jobs done · running CLOUD 1600 s
+[run_gates] 52/54 jobs done · running CLOUD 1630 s
+[run_gates] 52/54 jobs done · running CLOUD 1660 s
+[run_gates] 52/54 jobs done · running CLOUD 1690 s
+[run_gates] 52/54 jobs done · running CLOUD 1720 s
+[run_gates] 52/54 jobs done · running CLOUD 1750 s
+[run_gates] 52/54 jobs done · running CLOUD 1780 s
+=== CLOUD ===
+1. the cover is the cover
+  ok   st cover 0.1: covered fraction 0.100
+  ok   st cover 0.1: coverage in [0,1], height in [0.7,1]
+  ok   st cover 0.3: covered fraction 0.300
+  ok   st cover 0.3: coverage in [0,1], height in [0.7,1]
+  ok   st cover 0.5: covered fraction 0.500
+  ok   st cover 0.5: coverage in [0,1], height in [0.7,1]
+  ok   st cover 0.7: covered fraction 0.700
+  ok   st cover 0.7: coverage in [0,1], height in [0.7,1]
+  ok   st cover 0.9: covered fraction 0.900
+  ok   st cover 0.9: coverage in [0,1], height in [0.7,1]
+  ok   sc cover 0.1: covered fraction 0.100
+  ok   sc cover 0.1: coverage in [0,1], height in [0.6,1]
+  ok   sc cover 0.3: covered fraction 0.300
+  ok   sc cover 0.3: coverage in [0,1], height in [0.6,1]
+  ok   sc cover 0.5: covered fraction 0.500
+  ok   sc cover 0.5: coverage in [0,1], height in [0.6,1]
+  ok   sc cover 0.7: covered fraction 0.700
+  ok   sc cover 0.7: coverage in [0,1], height in [0.6,1]
+  ok   sc cover 0.9: covered fraction 0.900
+  ok   sc cover 0.9: coverage in [0,1], height in [0.6,1]
+  ok   cuh cover 0.1: covered fraction 0.100
+  ok   cuh cover 0.1: coverage in [0,1], height in [0.55,1]
+  ok   cuh cover 0.3: covered fraction 0.300
+  ok   cuh cover 0.3: coverage in [0,1], height in [0.55,1]
+  ok   cuh cover 0.5: covered fraction 0.500
+  ok   cuh cover 0.5: coverage in [0,1], height in [0.55,1]
+  ok   cuh cover 0.7: covered fraction 0.700
+  ok   cuh cover 0.7: coverage in [0,1], height in [0.55,1]
+  ok   cuh cover 0.9: covered fraction 0.900
+  ok   cuh cover 0.9: coverage in [0,1], height in [0.55,1]
+  ok   cu cover 0.1: covered fraction 0.100
+  ok   cu cover 0.1: coverage in [0,1], height in [0.5,1]
+  ok   cu cover 0.3: covered fraction 0.300
+  ok   cu cover 0.3: coverage in [0,1], height in [0.5,1]
+  ok   cu cover 0.5: covered fraction 0.500
+  ok   cu cover 0.5: coverage in [0,1], height in [0.5,1]
+  ok   cu cover 0.7: covered fraction 0.700
+  ok   cu cover 0.7: coverage in [0,1], height in [0.5,1]
+  ok   cu cover 0.9: covered fraction 0.900
+  ok   cu cover 0.9: coverage in [0,1], height in [0.5,1]
+  ok   cb cover 0.1: covered fraction 0.100
+  ok   cb cover 0.1: coverage in [0,1], height in [0.6,1]
+  ok   cb cover 0.3: covered fraction 0.300
+  ok   cb cover 0.3: coverage in [0,1], height in [0.6,1]
+  ok   cb cover 0.5: covered fraction 0.500
+  ok   cb cover 0.5: coverage in [0,1], height in [0.6,1]
+  ok   cb cover 0.7: covered fraction 0.700
+  ok   cb cover 0.7: coverage in [0,1], height in [0.6,1]
+  ok   cb cover 0.9: covered fraction 0.900
+  ok   cb cover 0.9: coverage in [0,1], height in [0.6,1]
+  ok   ac cover 0.1: covered fraction 0.100
+  ok   ac cover 0.1: coverage in [0,1], height in [0.7,1]
+  ok   ac cover 0.3: covered fraction 0.300
+  ok   ac cover 0.3: coverage in [0,1], height in [0.7,1]
+  ok   ac cover 0.5: covered fraction 0.500
+  ok   ac cover 0.5: coverage in [0,1], height in [0.7,1]
+  ok   ac cover 0.7: covered fraction 0.700
+  ok   ac cover 0.7: coverage in [0,1], height in [0.7,1]
+  ok   ac cover 0.9: covered fraction 0.900
+  ok   ac cover 0.9: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.1: covered fraction 0.100
+  ok   as cover 0.1: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.3: covered fraction 0.300
+  ok   as cover 0.3: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.5: covered fraction 0.500
+  ok   as cover 0.5: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.7: covered fraction 0.700
+  ok   as cover 0.7: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.9: covered fraction 0.900
+  ok   as cover 0.9: coverage in [0,1], height in [0.7,1]
+  ok   cover 0: no cloud anywhere
+  ok   cover 1: cloud everywhere
+  ok   the mean coverage rises with the cover
+2. the profile
+  ok   st: the profile is 0 at the base and the top, in [0,1] between
+  ok   st: the profile fills the column somewhere (peak 1.00)
+  ok   st: a half-height column is nowhere fuller than a full one
+  ok   st: the mean fill is a sane constant (0.725)
+  ok   sc: the profile is 0 at the base and the top, in [0,1] between
+  ok   sc: the profile fills the column somewhere (peak 1.00)
+  ok   sc: a half-height column is nowhere fuller than a full one
+  ok   sc: the mean fill is a sane constant (0.820)
+  ok   cuh: the profile is 0 at the base and the top, in [0,1] between
+  ok   cuh: the profile fills the column somewhere (peak 1.00)
+  ok   cuh: a half-height column is nowhere fuller than a full one
+  ok   cuh: the mean fill is a sane constant (0.850)
+  ok   cu: the profile is 0 at the base and the top, in [0,1] between
+  ok   cu: the profile fills the column somewhere (peak 1.00)
+  ok   cu: a half-height column is nowhere fuller than a full one
+  ok   cu: the mean fill is a sane constant (0.870)
+  ok   cb: the profile is 0 at the base and the top, in [0,1] between
+  ok   cb: the profile fills the column somewhere (peak 1.00)
+  ok   cb: a half-height column is nowhere fuller than a full one
+  ok   cb: the mean fill is a sane constant (0.910)
+  ok   ac: the profile is 0 at the base and the top, in [0,1] between
+  ok   ac: the profile fills the column somewhere (peak 1.00)
+  ok   ac: a half-height column is nowhere fuller than a full one
+  ok   ac: the mean fill is a sane constant (0.775)
+  ok   as: the profile is 0 at the base and the top, in [0,1] between
+  ok   as: the profile fills the column somewhere (peak 1.00)
+  ok   as: a half-height column is nowhere fuller than a full one
+  ok   as: the mean fill is a sane constant (0.750)
+  ok   the types thicken st < sc < cu < cb
+3. the layer
+  ok   the day's base, the type's thickness
+  ok   the base is clamped to 120..5000 m
+  ok   an unknown type (or no day) is cumulus
+  ok   the overrides are honoured
+4. the column
+  ok   the summed column optical depth rises with the cover
+  ok   a clear map has no column
+  ok   the map tiles over the span
+  ok   a drift of one span is the same map
+  ok   a full column's optical depth is the profile's fill x the height x sigma (47.4)
+5. determinism
+  ok   the same seed, cover and type is the same map to the bit
+  ok   a different seed is a different map
+6. the splice rules
+  ok   clouds.js has no hook of its own (the shadow rides ATMO.inject)
+  ok   the shadow is spliced into exactly the two lights chunks, in install(): SC.lights_pars_begin SC.lights_fragment_begin
+  ok   the sun's colour is multiplied by the cloud transmittance under the CLOUD_SHADOW define
+  ok   the shadow tile is read from the aerial-perspective atlas - no sampler added to the world's programs
+  ok   the atlas carries the tile above the AP rows and publishes its geometry
+  ok   ATMO.inject hands the shadow its scalars; the AP pass writes only its own rows
+  ok   the trees' own leaf terms take the cloud shadow
+  ok   the resolve pass has the PRE hook (G436.7): the march runs before the scene, off the previous frame's depth, with THIS frame's camera (G650)
+  ok   app.js marches before the scene and dims the flare by the column
+  ok   the composite is a quad IN the world scene at the cloud's depth (reversed float or log, as the renderer runs - PERF 2026-09-23), last, tested per MSAA sample (the 1-px line round the aeroplane)
+  ok   the composite filters premultiplied (an empty texel must not darken its neighbour)
+  ok   the pass carries its own GPU timer
+  ok   one march text serves the fullscreen pass and the dome (the probe, the shed)
+  ok   the world's probe bakes the layer and re-bakes as it drifts (the water reflects the clouds)
+  ok   ATMO.makeProbe takes the decorator and the dirty test (with the live cap beside it - the ground under the craft, 2026-09-22)
+  ok   the hemisphere rises under the cloud at the eye and whitens (sky_light cloudT)
+  ok   the shed sees the layer on its backdrop, depth-tested behind its walls (G436.2), and its key takes the column (the dome keeps its scale)
+  ok   the clouds update every frame, before the sun-move gate (the drift, the eye, the shadow's scalars)
+  ok   the dome carries the cirrus veil
+  ok   the mist takes the in-cloud slab (the ONE copy of the mist GLSL)
+  ok   clouds.js writes the veil and the slab from the day (the slab: the deck the eye is in)
+  ok   ?cloud=<cover>[,<type>][;<cover>,<type>[,<base>]]* on the URL
+  ok   the clouds panel carries the low deck's cover and type
+  ok   the day slot no longer draws the cover itself; the day panel opens the clouds flyout
+  ok   the WORLD editor carries the cover and the type
+  ok   the OVERCAST mood follows the day's cover (moodFor), it does not set it
+  ok   the march is GLSL3 (a sampler3D needs it)
+  ok   the composite is tone-mapped and encoded by three's own chunks (the target is display-space)
+  ok   the march takes the aerial perspective and the mist from ATMO (one splice, shared)
+  ok   and applies them at the cloud's own mean distance
+  ok   no wall clock: the drift is the day's seconds
+  ok   the pass samples the core's maps and layers (one field)
+  ok   the GLSL profile is the core's profile, verbatim (per deck)
+  ok   render_world retired the billboard puffs and hands the day to the clouds
+  ok   the GRAPHICS menu has the clouds row in every preset
+  ok   the resolve pass carries the depth texture and the overlay hook
+  ok   both files are in the build
+7. several decks (A6): the field
+  ok   layers(): the low deck first, the upper decks after, in order
+  ok   the first deck is layer(day): the dewpoint base, the day's cover
+  ok   an upper deck without a base takes its type's alt
+  ok   the decks never overlap: each base above the deck below plus the gap (a base of 100 m is lifted)
+  ok   at most MAX_LAYERS decks
+  ok   no cloudUpper: one deck, layer() itself
+  ok   a deck over a cumulonimbus rides above its 4 km top, under 12 km
+  ok   type st carries erode, period and alt
+  ok   type sc carries erode, period and alt
+  ok   type cuh carries erode, period and alt
+  ok   type cu carries erode, period and alt
+  ok   type cb carries erode, period and alt
+  ok   type ac carries erode, period and alt
+  ok   type as carries erode, period and alt
+  ok   the sheets erode less than the heaps (stratus < stratocumulus < cumulus)
+  ok   altocumulus and altostratus are types (the upper decks' own)
+  ok   upperWith() births a missing deck and patches the named one
+  ok   upperWith() on no decks
+  ok   the day publishes cloudUpper (sanitised, two at most) and cloudLayers
+7a. the sky you see is the effective one (WEATHER-FIXES F1, 2026-11-03)
+  ok   no effective fields: the declared cover and type, exactly
+  ok   an effective cover equal to the declared: the declared, exactly
+  ok   a front's overcast and its cumulonimbus are the drawn low deck (0.37 cuh -> 0.97 cb)
+  ok   a 0.37 -> 0.95 ramp in 0.001s draws 13 covers, 0.05 apart (the map re-fits on each)
+  ok   a front barely begun leaves the declared deck alone
+  ok   clamped to 1
+  ok   clouds.js draws CLOUD_FIELD.layers(day) - the effective sky
+7b. several decks + the look: the march (static)
+  ok   the weather maps are one 2D array texture, a slice a deck
+  ok   the per-deck numbers are arrays of MAXL
+  ok   density and weather take the deck
+  ok   the march walks the decks' segments in the order of their entry
+  ok   a deck stands in the softened shadow of the decks above it
+  ok   the shadow tile bakes every deck, an upper deck shifted along the sun to the first deck's middle
+  ok   the array sampler declares its precision (ESSL 3.00 has no default for it)
+  ok   the noise bake is stretched to the byte by its measured percentiles (the slab's cause)
+  ok   the worley fbm erodes by subtraction (the type's erode), never from lf - 1
+  ok   the cover fit: the map inflated until the sky's share (four hemispheres from the ground) is the deck's cover - one step a frame, the read asynchronous
+  ok   the fit waits 300 ms for a slider and runs even with the clock paused
+  ok   erode and period are the type's, scaled / overridden by the dials (G460.4: rounded to divide the span, so the shadow tile wraps without a seam)
+  ok   the deck noise and the detail noise tile over the span (no seam at the shadow tile's wrap)
+  ok   the ambient falls with the depth toward the sun (a core darker than a fringe)
+  ok   sunT sums the column over the decks above the point
+  ok   the probe reports the noise's percentiles (the instrument that found the slab)
+  ok   the clouds panel carries the upper decks (cover, type, base)
+  ok   the flight rail has the clouds item and mounts the panel with the day clock
+  ok   the panel: presets, the decks, the veil, the look, the motion, the render
+  ok   the look is saved as flydiy.clouds and applied at load; the weather is saved with the day (WEATHER-SEASON: its DECLARED decks, never a plan's)
+  ok   clouds_ui.js is in the build
+  ok   the day panel: the conditions through #selCond, the presets ("set the clock", G2650), the hour, the date, the rate through the clock
+  ok   the flight rail's day slot mounts it, the plate refreshed, the clouds a flyout away
+  ok   the shed's night flyout mounts it, the clouds in a fold beside it, the borrowed light rows in their own (the tree's mood select not borrowed)
+  ok   the clouds and the day share the rail's row vocabulary (railRows)
+  ok   #selTime is gone: the presets are pills, DAY_CLOCK the one state
+  ok   the quick bar's time button opens the time menu on the clock, not the mood
+  ok   day_ui.js is in the build
+  ok   a mood picked by hand moves the hour only - the weather stays the day's (no OVERCAST preset)
+  ok   the tree's OVERCAST mood is offered greyed - it follows the clouds (hangar.moodFor)
+  ok   the flight rail has NIGHT: the day panel, the aeroplane's switches, the world's sources
+  ok   the lights rule: nav, beacon and the panel at night, the landing light low and moving, the taxi light low and slow
+  ok   the rule runs by hand too; a switch the hand set is the hand's until the next sunset or sunrise
+  ok   the pilot no longer carries its own lights (one rule, the cockpit's)
+  ok   the light layer publishes drive(levels) and re-applies it after a rebuild
+  ok   the drive restores the DESIGN's level (recorded from the rows, not from a cached material the night may have driven); the dial faces keep their base
+  ok   the shed applies the pilot's rule (nav, beacon, the panel - no beam from a stand) at night and takes it off at sunrise
+  ok   every land strip stands its lights (standStrip) and the analytic HOME too
+  ok   white lenses down both edges every 60 m, six green ones across each threshold (the core's places, none on another strip or a pavement)
+  ok   the lights are declared on the world switchboard and honour its mute
+  ok   on from two degrees of sun down through the horizon, the level divided back through the exposure schedule, every frame before the sun-moved guard
+  ok   a light is a sharp core of the lens's angular size (1.5 px at least) whose brightness falls with the distance; the fixtures keep their true size and are frustum-culled
+  ok   one instanced fixture mesh and one glow layer a strip; a repainted strip takes both out of the drive
+  ok   a CONSTANT pool of eight point lights on the premises root, assigned within 500 m
+  ok   the pool is re-assigned every 30 frames to the nearest published lamps; the level is the bench's night divided by the live exposure base
+  ok   every built thing publishes its lamps, its finish's lit panes and its smoke to the pool
+  ok   declared on the world switchboard as lamps, driven each frame by the day (the runway lights' fade), reachable for the F8 dial
+  ok   the chimney smoke is a haze lit by the sky (an unlit column no more)
+  ok   the overlays keep their own colour through the exposure, and the PAPI is no overlay any more
+  ok   the PAPI's lenses take the runway lights' level (and a day level), their colour the eye's angle, muted with the runway lights
+  ok   props.js publishes propSetGlowOf: the author's intensity kept, the levels of detail with it, a prop built later takes the last k
+  ok   the pool drives the published fixtures' glow by the day (the lenses' law) and the mute takes it to nothing
+  ok   the WORLD editor carries the upper decks
+  ok   F8 carries the upper decks, erode and the cover fit
+  ok   the rig that judges the sky (tools/cloud_shot.js) is there
+8. the drift is wrapped to the span before it is uploaded (G1050: the rims re-dealt every clock step)
+  ok   clouds.js defines wrapSpan (drift mod span)
+  ok   the uploaded drift is in [0, span) after a long day (secs 1e7, 3e7)
+  ok   the wrap moves the drift by whole spans only (the field the GPU draws is unchanged)
+  ok   the uploaded drift keeps under 1 cm of float32 (worst 1.19 mm; unwrapped it was 1-16 m)
+  ok   the wrap is ON by default (S.driftWrap 1; 0 = the old upload, an A/B dial)
+  ok   the decks' drift uniforms (uDriftA) are wrapped
+  ok   the shadow tile's drift (uCloudP) is wrapped
+  ok   the wrap's premise: the noise periods divide the span, the shadow tile wraps (fract)
+9. the composite never samples the depth it draws into (G1532: 'current' drew no cloud from train 25 to 38)
+  ok   clouds.js: the clouds' depth is depthFor(r, target) (a null one skips the frame), never the target's depth texture directly
+  ok   depthFor: the attachment only when multisampled (the resolve is what is read - the MSAA path unchanged); at zero samples a blitted copy (S.depthCopy 1 by default; 0 = the old read, an A/B dial)
+  ok   the feedback tracker: own depth at 0 samples 3/3 draws, at 4 samples 0, a blitted copy 0 ({"own0":3,"own4":0,"copy0":0})
+  ok   9d WS-224: a swapped / disposed depth texture (the source's or the copy's) makes three's copy throw the weak-map key error; bound once it copies; a healthy target copies ({"swapped":"THROW Invalid value used as weak map key","swapped+bind":"ok","disposed":"THROW Invalid value used as weak map key","disposed+bind":"ok","healthy":"ok","destDisposed":"THROW Invalid value used as weak map key","destDisposed+bind":"ok"})
+  ok   the shipped presets with clouds on, read from gfx_settings.js: potato, retro, current, gamer, ultra
+  ok   potato: the clouds live, the composite drawn, no feedback draw (samples 4, composite 6 draws, feedbacks 0, 387 s)
+  ok   retro: the clouds live, the composite drawn, no feedback draw (samples 4, composite 6 draws, feedbacks 0, 345 s)
+  ok   current: the clouds live, the composite drawn, no feedback draw (samples 8, composite 6 draws, feedbacks 0, 328 s)
+  ok   gamer: the clouds live, the composite drawn, no feedback draw (samples 8, composite 6 draws, feedbacks 0, 359 s)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+=== SEATS ===
+5 the cabin seat
+6 the mass reaches the build
+GATE SEATS: PASS
+=== DMGGEAR ===
+
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+=== ROLLANIM ===
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  941 checks
+GATE ROLLANIM: PASS
+=== MEDIA ===
+  4872 references from 112 manifests, 4872 files in media/ · index.html 20.74 MiB, 6.99 MiB gzipped (budget 7), +3.7 KB over d04930a7 (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 21752012 B (21242.2 KB, 7160.5 KB gzipped) · the career core career_core.965f04ea.js 686.5 KB (218.0 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed
+GATE MEDIA: PASS
+=== BUILD ===
+  ok     the clock, the date and the run all ride the save envelope
+
+GATE BUILD: PASS
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 113 names over 9 layers
+GATE SKINMAT: PASS
+=== LIVERYREACH ===
+second plane: map + repaint (3 meshes moved, the swap alone left the copy)
+LIVERYREACH: 24 pass, 0 fail
+GATE LIVERYREACH: PASS
+=== LIVERY ===
+292 checks: A -> B and back, the boot, the pool key (11 dials both ways), the source, the struts on every build
+GATE LIVERY: PASS
+=== LIVERYTEXT ===
+72 checks
+GATE LIVERYTEXT: PASS
+=== LIVERYSTICKERS ===
+stol-river 0.09%; grizzly-range 0.12%; orca 0.14%; winged-prop 0.06%; midnight-valley 0.16%; northern-shield 0.23%; bear-paw 0.14%; true-north 0.09%; bull-moose 0.10%; lighthouse 0.12%; glassy-panorama 0.15%; alaska 0.08%; 76 builds held
+  153 / 153 checks
+GATE LIVERYSTICKERS: PASS
+=== LIVERYSTROKE ===
+livery stroke: 104 passed, 0 failed
+GATE LIVERYSTROKE: PASS
+=== LIVERY10 ===
+livery 10: 28 checks and 13 mutants, 0 failed
+GATE LIVERY10: PASS
+=== WEATHER ===
+layers 25, colours 8, substrates 37, benches 37
+GATE WEATHER: PASS
+=== EDBUGS ===
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+=== REFLOCK ===
+  ok     3 mkRow gives every `link` row its linkEl (the rule's link key)
+  ok     3 the pages declare locked rows: 46 follow, 18 link - all drawn by mkRow, all locked by rowLock
+GATE REFLOCK: PASS
+=== FIT ===
+field index: 7080 samples, 38094 hits, walked both ways, 0 differ
+  332 fittings measured on 6 builds (fuselage against the mesh, cowl against its own surface), 50 on the wing checked as declarations and drawn in the page
+GATE FIT: PASS
+=== INSTANT ===
+== cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (18.8 s)
+  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (15.9 s)
+  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (13.7 s)
+  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (16.7 s)
+  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (22.4 s)
+  paxLen       previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (20.7 s)
+  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (23.7 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19456,0.98089,0,0, ..@78: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19456,0.98089,0,0, ..@78: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1945 ..@92: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1945 ..@92: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19456,0.980 ..@85: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19456,0.980 ..@85: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  # 
+     footwell, crew: short {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19022:30)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (24.1 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19429,0.98094,0,0, ..@79:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19429,0.98094,0,0, ..@79:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1942 ..@93:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1942 ..@93:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19429,0.980 ..@86:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19429,0.980 ..@86:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  # 
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+     -2.157/-0.125/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19022:30)
+   writes, long:
+     -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (21.0 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  # 
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19022:30)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  rimW         previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (21.1 s)
+  dashDepth    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (18.0 s)
+  frCabTopW    (no visible slider)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (22.3 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  # 
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}  long {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}
+   writes, short:
+     -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+     -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19022:30)
+   writes, long:
+     -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  shoulderT    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (14.4 s)
+  wall cub: 1047 s (boot 644 s; slowest rows roofY 24 s, halfW 24 s, seatH 22 s)
+(exit code null)
+=== INSTANTREL ===
+--- shard 0/3 (631.9 s) ---
+== dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the wing moved under its engines)  (42.4 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1182/1182  same  (noise 3)  release: whole (the wing moved under its engines)  (34.1 s)
+(exit code null)
+--- shard 1/3 (835.0 s) ---
+== petrel  boot spec c2b15f798b0186cf  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (86.4 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (42.9 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (40.6 s)
+(exit code null)
+--- shard 2/3 (756.7 s) ---
+== cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (31.1 s)
+  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (25.7 s)
+  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (20.8 s)
+  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (27.5 s)
+  s1Z          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the sit turned under the crew)  (38.1 s)
+  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (39.7 s)
+  wall cub: 756 s (boot 466 s; slowest rows seatH 40 s, s1Z 38 s, wgSpan 31 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 2/3: 1 of 3 heavy jobs
+(shard partition disagrees: none none 1/3 — a heavy job was dropped or flown twice)
+=== FRAMES ===
+  ok     PROFILE page {"frPaxBulgeH":-0.2,"frPaxLoops":2}: bends 4 run rings only, cage closed
+  ok     PROFILE page: one bay — inert without loops, a former loop with them
+GATE FRAMES: PASS
+=== KNIFE ===
+  ok     BUBBLE triangle stands 0.064 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE triangle a row at 0 is the flat window
+GATE KNIFE: PASS
+=== BUGBATCH ===
+  ok   WS-047: the editor's row readout is the shared one
+  ok   WS-047: the Mini-Max reads the cabin it draws - reads ≈ 0.52 m wide, the sheet is 0.53 m across its widest waist (it read "≈ 0.26 m" before)
+GATE BUGBATCH: PASS
+=== QUADWIN ===
+  ok     5 SAVE the quad's corners save and load back exact  [8 rows]
+30 checks
+GATE QUADWIN: PASS
+[run_gates] 53/54 jobs done · running NACLAG 10 s
+[run_gates] 53/54 jobs done · running NACLAG 40 s
+[run_gates] 53/54 jobs done · running NACLAG 70 s
+[run_gates] 53/54 jobs done · running NACLAG 100 s
+[run_gates] 53/54 jobs done · running NACLAG 130 s
+[run_gates] 53/54 jobs done · running NACLAG 160 s
+=== NACLAG ===
+
+all checks pass (167 s)
+GATE NACLAG: PASS
+=== JOINPARITY ===
+== 1. node's load path against the page's own spec (tools/fixtures/join_parity_page.json) ==
+PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel)
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+PASS Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0
+PASS Jodel            node = page: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 2.22e-16
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+PASS Cessna floats    the float station (the page's CG handshake, declared): x 1.22720 / page 1.22720, y -1.09042 / page -1.09042 (within 5 mm)
+PASS Cessna floats    node = page: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 1.88e-16
+PASS twin floatplane  the float station (the page's CG handshake, declared): x 1.21968 / page 1.21939, y -0.45508 / page -0.45884 (within 5 mm)
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+PASS Super Petrel     node = page: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 9.16e-16
+== 2. the file as written is NOT the game's aeroplane (the pre-G1985 loaders) ==
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+PASS Cub: the nose tank's nodes as written 0.924 m over the firewall's foot, in the game 0.924; 476.14 kg as written (box), 477.30 in the game (deck, the tank 45 L)
+== 3. the chain is a pure function of its inputs ==
+PASS metal Cessna: two fresh computations and the cache agree to the byte
+PASS Cub: two fresh computations and the cache agree to the byte
+== 4. the game's spec saved and opened again (question 4) ==
+PASS Cub              save -> open: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0, engines[0].x -0.8920 carried
+PASS Jodel            save -> open: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 0.00e+0, engines[0].x -0.9855 carried
+PASS metal Cessna     save -> open: n 117/117 nb 495/495 mass 1069.480/1069.480 kg, worst 0.00e+0, engines[0].x -0.6035 carried
+PASS Cessna floats    save -> open: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 0.00e+0, engines[0].x -1.1619 carried
+PASS twin floatplane  save -> open: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0
+PASS Super Petrel     save -> open: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 0.00e+0
+== 5. every loader of a validated build goes through tools/_load_build.js ==
+PASS the legacy list only shrinks: 19 of at most 19, every one still raw (owner Deform)
+PASS the incoming list only shrinks: 5 of at most 5
+  OPEN pod_still.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN pod_trials.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_check.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_fly.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _radialdiv_check.js reads a validated build raw [owner RADIAL-DIVERGE, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+PASS no tool flies a validated build raw (111 declared doors)
+PASS pilot_trace.js loads saved builds through tools/_load_build.js
+PASS _treecrash_lib.js loads saved builds through tools/_load_build.js
+PASS _tour_lib.js loads saved builds through tools/_load_build.js
+== 6. a battery placed by hand rides the load chain (WS-252) ==
+PASS Super Petrel, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: the rows ride node's load chain (carried {"st":0.45,"y":0.5,"x":0.4})
+PASS Super Petrel, battery placed by hand: billed on the same ring on both paths, node 3 (aft fuselage) / page 3 (aft fuselage), moved from the unplaced build
+PASS Super Petrel, battery placed by hand: node = page: n 184/184 nb 845/845 mass 581.573/581.573 kg, worst 9.16e-16
+     (REPORT, not judged - the unplaced build's own gap is check 1's) metal Cessna, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: node vs page n 117/117 nb 495/495 mass 1072.980/1065.303 kg, worst 2.08e-1 - FIRST: node 0 (S0BL).m 4.989240149608551 vs 4.981733003089209, carried {"st":0.45,"y":0.5,"x":0.4}, billed on ring 3 (aft fuselage) / page 3 (aft fuselage)
+GATE JOINPARITY: 3 FAIL
+(exit code 1)
+=== STARTER ===
+3 starters, 4 architectures, 3 doors
+GATE STARTER: PASS
+=== FLOATKIT ===
+
+FLOATKIT: 21/21 ok
+GATE FLOATKIT: PASS
+=== SAVE ===
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1179 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== BENCH ===
+
+166/166 checks
+GATE BENCH: PASS
+=== BENCHREPORT ===
+ok   selftest S6 goes red on its break
+ok   selftest S4 goes red on its break
+GATE BENCHREPORT: PASS
+=== SIMWORKER ===
+
+52 checks, 0 failed, 169.7 s
+GATE SIMWORKER: PASS
+=== SHEETWORKER ===
+  ok   the node page refuses an unasked Blob worker (the gates keep the old path)
+47/47 checks
+GATE SHEETWORKER: PASS
+=== GEAR ===
+3 leg families, 18 declared bags, 38504 triangles measured
+  tundra 31": lugs 1.55 % R proud, 4064 tris (standard 4400, smooth tundra 2464)
+GATE GEAR: PASS
+=== PARTS ===
+  ceilingLoop by zone: tail 224, boom 112, pax 16, taper 8
+  floorLoop by zone: tail 240, boom 136, pax 160, cabin 272, nose 272, taper 8, aftCabin 16, aftDeck 8
+GATE PARTS: PASS
+=== ENGUNITS ===
+PASS 5 no card's spec carries a cage engUnits
+
+GATE ENGUNITS: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 291 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== SPITFIX ===
+  ok     the range brackets the flown CG 0.953 (0.953 .. 0.998)
+  30 of 30 checks
+GATE SPITFIX: PASS
+=== ARCHETYPES ===
+--- shard 0/4 (1411.2 s) ---
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 0/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+--- shard 1/4 (1235.0 s) ---
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 1/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+--- shard 2/4 (1929.3 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Tiger Moth-alike: flies the DRAWN tail
+  ok     Tiger Moth-alike: clamp did not bite the declared span
+  ok     Tiger Moth-alike: clamp did not bite the declared chord
+  ok     Tiger Moth-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.6/15 · TORun 170.0/300 · staticMargin 0.1/0.15
+  ok     Tiger Moth-alike: no NaN in flight
+  ok     Tiger Moth-alike: the circuit completes
+  ok     Tiger Moth-alike: full stop inside 700 s
+  sesquiplane: flies the DRAWN tail
+  ok     sesquiplane: clamp did not bite the declared span
+  ok     sesquiplane: clamp did not bite the declared chord
+  ok     sesquiplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 32.7/50 · LD 7.9/12 · TORun 317.0/420
+  ok     sesquiplane: no NaN in flight
+  ok     sesquiplane: the circuit completes
+  ok     sesquiplane: full stop inside 700 s
+  Caravan-alike: flies the DRAWN tail
+  ok     Caravan-alike: clamp did not bite the declared span
+  ok     Caravan-alike: clamp did not bite the declared chord
+  ok     Caravan-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 62.0/50 · LD 11.0/12 · TORun 118.0/420
+  ok     Caravan-alike: no NaN in flight
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  Twin-582 floatplane: flies the DRAWN tail
+  ok     Twin-582 floatplane: clamp did not bite the declared span
+  ok     Twin-582 floatplane: clamp did not bite the declared chord
+  ok     Twin-582 floatplane: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 73.0/300 · staticMargin 0.1/0.15
+  ok     Twin-582 floatplane: no NaN in flight
+  ok     Twin-582 floatplane: the circuit completes
+  ok     Twin-582 floatplane: full stop inside 700 s
+  Electric trainer: flies the DRAWN tail
+  ok     Electric trainer: clamp did not bite the declared span
+  ok     Electric trainer: clamp did not bite the declared chord
+  ok     Electric trainer: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.3/15 · TORun 77.0/300 · staticMargin 0.3/0.15
+  ok     Electric trainer: no NaN in flight
+  ok     Electric trainer: the circuit completes
+  ok     Electric trainer: full stop inside 700 s
+  Archaeopteryx-alike: flies the DRAWN tail
+  ok     Archaeopteryx-alike: clamp did not bite the declared span
+  ok     Archaeopteryx-alike: clamp did not bite the declared chord
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.2/22 · Vs 12.9/16 · wingLoad 16.6/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ok     Archaeopteryx-alike: full stop inside 900 s
+  Skymaster-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     Skymaster-alike: clamp did not bite the declared span
+  ok     Skymaster-alike: clamp did not bite the declared chord
+  ok     Skymaster-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 57.2/50 · LD 5.8/12 · TORun 121.0/420
+  ok     Skymaster-alike: no NaN in flight
+  ok     Skymaster-alike: the circuit completes
+  ok     Skymaster-alike: full stop inside 700 s
+  Four-engine starter: flies the DRAWN tail
+  ok     Four-engine starter: clamp did not bite the declared span
+  ok     Four-engine starter: clamp did not bite the declared chord
+  ok     Four-engine starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 54.4/50 · LD 7.0/12 · TORun 91.0/420
+  ok     Four-engine starter: no NaN in flight
+  ok     Four-engine starter: the circuit completes
+  ok     Four-engine starter: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 2/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (3)
+[stderr]
+SHARD 2/4: 8 of 32 heavy jobs
+(exit code 1)
+--- shard 3/4 (1395.8 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Stearman-alike: flies the DRAWN tail
+  ok     Stearman-alike: clamp did not bite the declared span
+  ok     Stearman-alike: clamp did not bite the declared chord
+  ok     Stearman-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 20.4/15 · TORun 177.0/300 · staticMargin 0.1/0.15
+  ok     Stearman-alike: no NaN in flight
+  ok     Stearman-alike: the circuit completes
+  ok     Stearman-alike: full stop inside 700 s
+  Jodel-alike: flies the DRAWN tail
+  ok     Jodel-alike: clamp did not bite the declared span
+  ok     Jodel-alike: clamp did not bite the declared chord
+  ok     Jodel-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 36.0/50 · LD 7.6/12 · TORun 183.0/420
+  ok     Jodel-alike: no NaN in flight
+  ok     Jodel-alike: the circuit completes
+  ok     Jodel-alike: full stop inside 700 s
+  RV-alike: flies the DRAWN tail
+  ok     RV-alike: clamp did not bite the declared span
+  ok     RV-alike: clamp did not bite the declared chord
+  ok     RV-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.4/50 · LD 9.5/12 · TORun 156.0/420
+  ok     RV-alike: no NaN in flight
+  ok     RV-alike: the circuit completes
+  ok     RV-alike: full stop inside 700 s
+  Pod-and-boom pusher: flies the DRAWN tail
+  ok     Pod-and-boom pusher: clamp did not bite the declared span
+  ok     Pod-and-boom pusher: clamp did not bite the declared chord
+  ok     Pod-and-boom pusher: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 132.0/300 · staticMargin 0.1/0.15
+  ok     Pod-and-boom pusher: no NaN in flight
+  ok     Pod-and-boom pusher: the circuit completes
+  ok     Pod-and-boom pusher: full stop inside 700 s
+  T-tail tourer: flies the DRAWN tail
+  ok     T-tail tourer: clamp did not bite the declared span
+  ok     T-tail tourer: clamp did not bite the declared chord
+  ok     T-tail tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 47.9/50 · LD 7.7/12 · TORun 119.0/420
+  ok     T-tail tourer: no NaN in flight
+  ok     T-tail tourer: the circuit completes
+  ok     T-tail tourer: full stop inside 700 s
+  LS4-alike: flies the DRAWN tail
+  ok     LS4-alike: clamp did not bite the declared span
+  ok     LS4-alike: clamp did not bite the declared chord
+  ok     LS4-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.8/22 · Vs 24.5/16 · wingLoad 60.4/34
+  ok     LS4-alike: no NaN in flight
+  FAIL   LS4-alike: the circuit completes — capsized
+  ok     LS4-alike: full stop inside 900 s
+  P-38-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     P-38-alike: clamp did not bite the declared span
+  ok     P-38-alike: clamp did not bite the declared chord
+  ok     P-38-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): climbRate 9.0/8 · wingLoad 46.0/60 · staticMargin 0.0/0.08
+  ok     P-38-alike: no NaN in flight
+  ok     P-38-alike: the circuit completes
+  ok     P-38-alike: full stop inside 700 s
+  Beaver-alike: flies the DRAWN tail
+  ok     Beaver-alike: clamp did not bite the declared span
+  ok     Beaver-alike: clamp did not bite the declared chord
+  ok     Beaver-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 134.0/180 · Vs 23.7/13 · climbGrad 0.3/0.12
+  ok     Beaver-alike: no NaN in flight
+  ok     Beaver-alike: the circuit completes
+  ok     Beaver-alike: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 3/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
+[stderr]
+SHARD 3/4: 8 of 32 heavy jobs
+(exit code 1)
+=== REFBLOCK ===
+  ok   the column is cut by the panel's own visibility pass (editor.js applyVis reads the guide's set)
+  60 table pixels round-tripped, worst 3.1e-15 m
+GATE REFBLOCK: PASS
+=== PARKED ===
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 387824 tris under the Cub, 377258 under the metal Cessna; geometry f1b5afaafda2201f / ac5939b6b0eab073, atlas 3141abafa3193ce5 / 3fcafdae5a6f5f23
+  281 checks
+GATE PARKED: PASS
+=== PODEDITOR ===
+cub:  belly pod fitted volume hold volume 120 L shape 0.61 nose fairing 22 % tail fairing 30 % position fore / aft auto 1.07 m door left side right side mounting bolted strapped dimensions length 2.00 m width 0.56 m depth 0.28 m what it does hold 120 L · floor 0.50 m² (73 kg rated) weight · price +9.9 kg empty · 2,901 cr cost take-off +5 m · climb −0.14 m/s · cruise −1.0 km/h drag 0.024 m² · cruise −1.0 km/h · range −3 km CG empty +27 mm (24.8 % MAC) CG full +167 mm with 73 kg · margin 0.06 level, tail up 0.46 m three-p
+  40 checks, 0 failed (35 s)
+GATE PODEDITOR: PASS
+=== TECH ===
+  ok   the same aeroplane without the occasion flag is not listed at segment 1
+all tech rows hold
+GATE TECH: PASS
+=== WEARTAB ===
+physics: 11 saved builds - def x1 at 0 / 0, write-then-clear byte for byte, an age withdraws nothing
+GATE WEARTAB: PASS
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+=== NODUMMY ===
+  ok   a re-saved file reloads the same (the alias does not apply twice)
+  ok   a new file carries no fpLegacy
+GATE NODUMMY: PASS
+=== ENERGY ===
+4 bodies swept, 88 sections measured, 87777 litres of interior
+GATE ENERGY: PASS
+=== PANEL ===
+GATE PANEL: PASS
+=== ENGCONFIG ===
+1 IDENTITY - the saved builds and the single mounts, digested against master (1bcd01d3e + the landing notch)
+  1 IDENTITY: retired 8 Dec (the build digests; tools/retired/README.md; --pin still prints the table)
+2 CLAMP - the exact lists keep their engines; every other list clamps as before
+  ok    [nose, pusher] keeps both, one engine type, the rear hand mirrored (o200_eprops/1 o200_eprops/-1)
+  ok    [nose, wing, wing] keeps three, the pair mirrored off its port entry
+  ok    [wing x4] keeps four, the outer pair outboard (z 1.5 1.5 3 3)
+  ok    every other list: one engine, or the classic pair (a lone wing entry doubled)
+  ok    genEngLayoutOf: a layout only for the exact lists (the classic pair is not one)
+3 LATTICE / 4 SHAKEDOWN - each layout built, balanced, on paper
+  ok    skymaster: 124 nodes, 531 beams - finite true, no zero member true, mirrored true
+  ok    skymaster: nEngines 2, engineOf [0,0,1,1] - every engine on its own mount nodes
+  ok    skymaster: the extra engines weigh what they weigh (+207 kg for 1 x 138 kg dry)
+  ok    skymaster: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    skymaster: static margin 0.234, flyable circuit true (mass 790 kg, Vs 22.9 m/s)
+  ok    skymaster: the rear disc clears the booms by 0.210 m and turns 3.95 m ahead of the stab
+  ok    skymaster: the props counter-rotate (the rear engine turned round) - torque and P-factor cancel in pairs
+  ok    tri: 101 nodes, 423 beams - finite true, no zero member true, mirrored true
+  ok    tri: nEngines 3, engineOf [0,0,1,2] - every engine on its own mount nodes
+  ok    tri: the extra engines weigh what they weigh (+241 kg for 2 x 80 kg dry)
+  ok    tri: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    tri: static margin 0.206, flyable circuit true (mass 701 kg, Vs 21.6 m/s)
+  ok    quad: 100 nodes, 432 beams - finite true, no zero member true, mirrored true
+  ok    quad: nEngines 4, engineOf [0,1,2,3] - every engine on its own mount nodes
+  ok    quad: the extra engines weigh what they weigh (+368 kg for 3 x 80 kg dry)
+  ok    quad: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    quad: static margin 0.153, flyable circuit true (mass 828 kg, Vs 23.5 m/s)
+5 FLIGHT - a straight downwind, wings level; every engine, then one cut (10 s)
+  ok    skymaster level, every engine: beta 0.06 deg, roll 0.51 deg, r 0.15 deg/s, -0.7 m in 10 s at 39.5 m/s
+  ok    tri       level, every engine: beta 0.13 deg, roll 0.32 deg, r 0.08 deg/s, -0.7 m in 10 s at 37.2 m/s
+  FAIL  quad level: never wings-level on the downwind
+  ok    CONTROL twin      cut  0: beta 8.25 deg, r 9.75 deg/s, roll 9.4, hdg 5.65 deg, alt -5.0 m, rudder 0.248, thrust [-132 845] N - an asymmetric cut is seen
+  ok    skymaster cut  0: beta 0.08 deg, r 0.17 deg/s, roll 0.6, hdg 0.11 deg, alt -7.4 m, rudder 0.004, thrust [-251 1350] N - centreline: small yaw
+  ok    skymaster cut  1: beta 0.05 deg, r 0.15 deg/s, roll 0.5, hdg 0.07 deg, alt -6.7 m, rudder 0.003, thrust [1360 -249] N - centreline: small yaw
+  ok    REFERENCE single    cut  0: beta 8.62 deg, r 14.80 deg/s, roll 23.5, hdg -47.73 deg, alt -29.3 m, rudder 0.118, thrust [-100] N - a single's own power cut (its torque, P-factor and swirl go)
+  ok    tri       cut  0: beta 1.00 deg, r 1.07 deg/s, roll 0.4, hdg -0.30 deg, alt -4.3 m, rudder 0.048, thrust [-221 600 600] N - the nose engine: no thrust couple, a yaw under the single's power cut (8.62 deg)
+  ok    tri       cut  1: beta 4.39 deg, r 5.65 deg/s, roll 5.6, hdg -0.88 deg, alt -2.8 m, rudder 0.145, thrust [595 -219 595] N - a wing engine: a yaw, under the twin's
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+6 CERTIFY - the certificate and the bench to the ultimate (damage on)
+  ok    skymaster certificate: 531 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (57002 ms)
+  ok    tri       certificate: 423 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (37501 ms)
+  ok    quad      certificate: 432 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (41884 ms)
+7 EDITOR - the join and the design tiles
+  ok    join: engMount 0-3 -> the lists they always were (nose | pusher | wingTop | wing,wing)
+  ok    join: engMount 4 / 5 / 6 -> push-pull / three / four (nose,pusher | nose,wing,wing | wing,wing,wing,wing)
+  ok    join: each push-pull entry carries its own drawn station (nose flange -1.1, pusher 2.9 / 0.50)
+  ok    join -> resolved: pushPull, the pusher at its drawn station, the rear hand the nose's mirror
+  ok    join: the four's pairs each tops-inward (1,-1,1,-1)
+  ok    tile Push-pull: engMount 4, twin booms at 1.24 (the disc's radius + 0.30), the nose cowl on
+  ok    tile Three: engMount 5, the nose keeps its cowl, the nacelles a tail
+  ok    tile Four: engMount 6, the outer pair outboard of the inner
+  ok    tile Single: a layout goes back to the nose
+  ok    the Engines row's Three / Four / Push-pull tiles are live
+  ok    the Engines row reads the layout back
+  ok    designBake (the birth intent) carries the push-pull (nose,pusher)
+8 PHYSICS - the propeller's moments, the wakes, the break groups
+  ok    TORQUE skymaster: reaction 473.9 / -473.9 N.m, net 0.0e+0; angular momentum 186.3 / 186.3 (hands 1,-1), net 0.0e+0 - they cancel in pairs
+  ok    TORQUE tri: every engine's reaction 201.3 N.m the same hand - the sum 604.0 N.m, 3 x a single's
+  ok    TORQUE quad: every engine's reaction 201.3 N.m the same hand - the sum 805.4 N.m, 4 x a single's
+  ok    WAKES tri: the tail in the nose's wake (15 strips), the wing in the nose's or its nacelle's
+  ok    WAKES skymaster: the stab in the centreline's series wake (12 strips), the boom fins out of it (4), no wing strip blown by the pusher
+  ok    WAKES quad: no tail wash (between the nacelles), each of the four discs blows its own wing strips
+  ok    WAKES tri in the solver: every disc 24.2 / 24.2 / 24.2 m/s; the nose off -0.1 / 24.7 / 24.7 (the mean disc would say 19.8 on the tail); a wing off 25.6 / -0.1 / 25.6
+  ok    WAKES skymaster in the solver: the series wake 49.0 m/s over one disc's 33.8; the nose off: the pusher's own 36.4
+  ok    DAMAGE skymaster: a mount break group per engine (eng, engAft), 0 engine issues, 8 other (the twin boom's own: 8)
+  ok    DAMAGE tri: a mount break group per engine (eng, engL, engR), 0 engine issues, 0 other (the twin boom's own: 0)
+  ok    DAMAGE quad: a mount break group per engine (engL, engL2, engR, engR2), 0 engine issues, 0 other (the twin boom's own: 0)
+9 FIXTURES - the example builds (tools/fixtures/build_v10_engcfg_*): loaded as the game loads them, design-checked, flown, certified
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  ok    pushpull  cut  1: beta 0.07 deg, r 0.11 deg/s, roll 0.4, hdg -0.07 deg, alt -6.5 m, rudder 0.003, thrust [1346 -254] N - flies the circuit, one engine cut
+  ok    pushpull  certificate: 552 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    trimotor  cut  0: beta 0.66 deg, r 0.79 deg/s, roll 0.4, hdg -0.09 deg, alt -5.9 m, rudder 0.034, thrust [-270 576 576] N - flies the circuit, one engine cut
+  ok    trimotor  certificate: 408 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    four      cut  2: beta 6.14 deg, r 7.16 deg/s, roll 9.5, hdg 1.61 deg, alt -3.1 m, rudder 0.225, thrust [473 473 -307 473] N - flies the circuit, one engine cut
+  ok    four      certificate: 413 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
+(exit code 1)
+
+──────── summary ────────
+SUBSTEP   PASS    54.2 s
+CLOUD     FAIL  1800.0 s
+SEATS     PASS     2.3 s
+DMGGEAR   FAIL  1800.0 s
+ROLLANIM  PASS   107.2 s
+MEDIA     PASS     2.7 s
+BUILD     PASS     2.5 s
+SKINMAT   PASS     6.5 s
+LIVERYREACH PASS     0.1 s
+LIVERY    PASS    56.7 s
+LIVERYTEXT PASS     0.3 s
+LIVERYSTICKERS PASS    12.4 s
+LIVERYSTROKE PASS     6.9 s
+LIVERY10  PASS    10.2 s
+WEATHER   PASS    16.6 s
+EDBUGS    PASS     5.9 s
+REFLOCK   PASS     0.1 s
+FIT       PASS    17.4 s
+INSTANT   FAIL  1340.1 s
+INSTANTREL FAIL   835.0 s  [3 shards]
+FRAMES    PASS    21.5 s
+KNIFE     PASS    34.4 s
+BUGBATCH  PASS   109.6 s
+QUADWIN   PASS     3.3 s
+NACLAG    PASS   167.0 s
+JOINPARITY FAIL   280.8 s
+STARTER   PASS     2.1 s
+FLOATKIT  PASS    58.8 s
+SAVE      PASS     2.5 s
+BENCH     PASS   122.6 s
+BENCHREPORT PASS     0.1 s
+SIMWORKER PASS   170.4 s
+SHEETWORKER PASS    76.4 s
+GEAR      PASS     1.8 s
+PARTS     PASS    14.8 s
+ENGUNITS  PASS  1004.0 s
+DESIGN    PASS    29.8 s
+SPITFIX   PASS    23.4 s
+ARCHETYPES FAIL  1929.3 s  [4 shards]
+REFBLOCK  PASS     0.3 s
+PARKED    PASS   954.5 s
+PODEDITOR PASS    35.8 s
+TECH      PASS     3.9 s
+WEARTAB   PASS     9.8 s
+PROCURE   PASS   275.9 s
+NODUMMY   PASS     0.6 s
+ENERGY    PASS    53.3 s
+PANEL     PASS     1.8 s
+ENGCONFIG FAIL   676.3 s
+total           12141.9 s
+wall            10486.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+EXIT CODE 1
