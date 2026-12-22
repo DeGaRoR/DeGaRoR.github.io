@@ -3,4 +3,8 @@ reds-eng-bake-4: no gates (bake job). One line per SHA in bake.log order (2 run 
 0717ef4c17dcbecd01d95a5cced62efce6997cae OK, built, 157 s, files 3
 2ec561921ace9539fcbcfd15cc305482824e39e2 OK, built, 208 s, files 3
 8d56cac43bf57c0543b7d70b01a7d693bbd6d508 OK, built, 211 s, files 3
-totals: 4/37 SHAs processed: 4 OK, 0 non-zero write exit, 3 built, 1 asis, 0 worktree failures; RUNNING
+2b2a5277207decd3a30f0ccdb6c65f0900aa69bb OK, built, 200 s, files 3
+d1f80677555b5b83d99aa790406e4d0dcfc713ca OK, asis, 199 s, files 3
+ff35738a338ec02ec642eb52c7811030a7c4535c OK, asis, 178 s, files 3
+45d2e27f096a29251a98406f7b84138d74bfa49f OK, built, 167 s, files 3
+totals: 8/37 SHAs processed: 8 OK, 0 non-zero write exit, 5 built, 3 asis, 0 worktree failures; RUNNING
