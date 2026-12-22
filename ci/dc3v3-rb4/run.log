@@ -1,0 +1,68 @@
+== node flyDiy/tools/build.js (not committed)
+tools/flight_core.js (5258.6 KB), index.html (21329.9 KB), dev.html (153.6 KB), career_core.17fcaf6d.js (687.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build fe1d18ca0c0d (496 named inputs), 4520 ms
+## build exit 0
+== node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=REALBAND,PLANELISTS,MEDIA,PLANEFICHE   (from the worktree root, nice 10)
+## start 2026-12-22T17:23:30Z
+[run_gates] 0/4 jobs done · running REALBAND 30 s
+[run_gates] 0/4 jobs done · running REALBAND 60 s
+[run_gates] 0/4 jobs done · running REALBAND 90 s
+[run_gates] 0/4 jobs done · running REALBAND 120 s
+[run_gates] 0/4 jobs done · running REALBAND 151 s
+[run_gates] 0/4 jobs done · running REALBAND 181 s
+[run_gates] 0/4 jobs done · running REALBAND 211 s
+[run_gates] 0/4 jobs done · running REALBAND 241 s
+[run_gates] 0/4 jobs done · running REALBAND 271 s
+[run_gates] 0/4 jobs done · running REALBAND 301 s
+[run_gates] 0/4 jobs done · running REALBAND 331 s
+[run_gates] 0/4 jobs done · running REALBAND 361 s
+[run_gates] 0/4 jobs done · running REALBAND 391 s
+[run_gates] 0/4 jobs done · running REALBAND 421 s
+[run_gates] 0/4 jobs done · running REALBAND 452 s
+[run_gates] 0/4 jobs done · running REALBAND 482 s
+[run_gates] 0/4 jobs done · running REALBAND 512 s
+[run_gates] 0/4 jobs done · running REALBAND 542 s
+[run_gates] 0/4 jobs done · running REALBAND 572 s
+[run_gates] 0/4 jobs done · running REALBAND 602 s
+[run_gates] 0/4 jobs done · running REALBAND 632 s
+[run_gates] 0/4 jobs done · running REALBAND 662 s
+[run_gates] 0/4 jobs done · running REALBAND 692 s
+[run_gates] 0/4 jobs done · running REALBAND 722 s
+[run_gates] 0/4 jobs done · running REALBAND 753 s
+[run_gates] 0/4 jobs done · running REALBAND 783 s
+=== PLANELISTS ===
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== REALBAND ===
+note: the DC-3 stands 5.49 m high, 0.33 m over the book's 5.16 m (tail down; WS-237 counts its four tail leaves)
+  selftest red on a stall speed 2 % up: archaeo moved, build and core unchanged: min Vs 40.3172 -> 41.123544
+  selftest red on the empty mass 5 kg up: archaeo moved, build and core unchanged: empty 81.1432 -> 86.1432
+  selftest red on the margin a point up: archaeo moved, build and core unchanged: min sm 19.9934 -> 20.9934
+  selftest red on the span 2 % up: archaeo moved, build and core unchanged: span 13.5 -> 13.77
+  selftest red on a plane taken out of the live set: archaeo: in the baseline but no longer live (--write to drop it)
+  selftest red on a live plane with no baseline: archaeo: no baseline row (a new live plane: --write to take it in)
+  note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
+  FAIL pa18f moved, the core changed (3fce445188586285 -> 0db1318ab11277d6): empty 565.363 -> 546.971; min mass 659.843 -> 641.451; min Vs 67.3861 -> 66.3736; min roc 5.14074 -> 5.37563; min TOgrass 112 -> 105; min cgMAC 19.3171 -> 21.112; min sm 21.2849 -> 19.5149; typ mass 694.323 -> 675.931; typ Vs 69.1243 -> 68.1341; typ roc 4.7652 -> 4.981; typ TOgrass 119 -> 112; typ cgMAC 19.8761 -> 21.5947; typ sm 20.6448 -> 18.9481; mtow cgMAC 29.6426 -> 31.4289; mtow sm 10.9249 -> 9.0928
+  FAIL petrel42 moved, the core changed (3fce445188586285 -> 0db1318ab11277d6): empty 376.956 -> 370.998; min mass 464.056 -> 458.098; min cgMAC 38.1533 -> 37.4586; min sm 0.204252 -> 0.955932; typ mass 491.156 -> 485.198; typ cgMAC 37.2604 -> 36.5935; typ sm 1.3106 -> 2.03316; mtow cgMAC 27.8023 -> 27.0884; mtow sm 12.2234 -> 13.0578
+  18 planes in 790 s
+GATE REALBAND: FAIL
+(exit code 1)
+=== MEDIA ===
+  4881 references from 112 manifests, 4881 files in media/ · index.html 20.85 MiB, 7.03 MiB gzipped (budget 7.5), +0.0 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 21860051 B (21347.7 KB, 7195.7 KB gzipped) · the career core career_core.17fcaf6d.js 687.4 KB (218.3 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed
+GATE MEDIA: PASS
+[run_gates] 3/4 jobs done · running PLANEFICHE 21 s
+=== PLANEFICHE ===
+selftest: 59 of 59 caught
+GATE PLANEFICHE: PASS
+
+──────── summary ────────
+PLANELISTS PASS    10.8 s
+REALBAND  FAIL   789.6 s
+MEDIA     PASS     2.5 s
+PLANEFICHE PASS    28.2 s
+total            831.1 s
+wall             820.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+## run_gates exit 1 2026-12-22T17:37:10Z

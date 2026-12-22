@@ -1,0 +1,10 @@
+job dc3v3-rb4 (from A0 Integration)
+ref claude/a0-dc3-v3 = 123b8cd796f722dbbf372bf45436965f4771871d
+HEAD 123b8cd796f722dbbf372bf45436965f4771871d
+HEAD check: match
+start 2026-12-22T17:23:25Z
+end 2026-12-22T17:37:10Z
+build: node flyDiy/tools/build.js -> exit 0, build fe1d18ca0c0d (not committed)
+cmd (from the worktree root): node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=REALBAND,PLANELISTS,MEDIA,PLANEFICHE
+ran on WORKER-5's machine at nice 10 beside pl-aero-g1 (the helper's start was refused for a session limit), so REALBAND's 790 s is slow, not a cut
+nproc 4; node v22.23.5
