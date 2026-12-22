@@ -1,7 +1,27 @@
 RUNNING a0-boathull-svg: batch 2 of 3 since 2026-12-22T05:32:50Z
 G1 exit 0: rm -rf /tmp/bk/after /tmp/bk/before && echo '/tmp/bk cleared (no stale SVGs collected)'
    /tmp/bk cleared (no stale SVGs collected)
-G2 (not run yet)
+G2 exit 0: cd flyDiy && mkdir -p /tmp/bk/after /tmp/bk/before && for c in aftBlade seawind pylonTractor be103 tandem rodBoat twoStep fourBare pushAft; do node tools/boat_keel_side.js builds/boatlab/$c.json /tmp/bk/after/$c.svg --title "$c (fix)"; done; node tools/boat_keel_side.js builds/candidates/superpetrel_V4_2.json /tmp/bk/after/superpetrel.svg --title "Super Petrel (fix)"; git show 28eb53644d1633992c9a4fd50a2f758dd4221a6e:flyDiy/tools/_cage_join.js > tools/_cage_join.js && for c in aftBlade seawind pylonTractor be103 tandem rodBoat twoStep fourBare pushAft; do node tools/boat_keel_side.js builds/boatlab/$c.json /tmp/bk/before/$c.svg --title "$c (master)"; done; node tools/boat_keel_side.js builds/candidates/superpetrel_V4_2.json /tmp/bk/before/superpetrel.svg --title "Super Petrel (master)"; git checkout tools/_cage_join.js
+   BOAT_KEEL_SIDE builds/boatlab/aftBlade.json gap -1.7 cm -> /tmp/bk/after/aftBlade.svg
+   BOAT_KEEL_SIDE builds/boatlab/seawind.json gap -3.1 cm -> /tmp/bk/after/seawind.svg
+   BOAT_KEEL_SIDE builds/boatlab/pylonTractor.json gap -0.0 cm -> /tmp/bk/after/pylonTractor.svg
+   BOAT_KEEL_SIDE builds/boatlab/be103.json gap -2.4 cm -> /tmp/bk/after/be103.svg
+   BOAT_KEEL_SIDE builds/boatlab/tandem.json gap -0.0 cm -> /tmp/bk/after/tandem.svg
+   BOAT_KEEL_SIDE builds/boatlab/rodBoat.json gap -0.8 cm -> /tmp/bk/after/rodBoat.svg
+   BOAT_KEEL_SIDE builds/boatlab/twoStep.json gap -1.8 cm -> /tmp/bk/after/twoStep.svg
+   BOAT_KEEL_SIDE builds/boatlab/fourBare.json gap 0.0 cm -> /tmp/bk/after/fourBare.svg
+   BOAT_KEEL_SIDE builds/boatlab/pushAft.json gap 0.0 cm -> /tmp/bk/after/pushAft.svg
+   BOAT_KEEL_SIDE builds/candidates/superpetrel_V4_2.json gap 0.1 cm -> /tmp/bk/after/superpetrel.svg
+   BOAT_KEEL_SIDE builds/boatlab/aftBlade.json gap 57.5 cm -> /tmp/bk/before/aftBlade.svg
+   BOAT_KEEL_SIDE builds/boatlab/seawind.json gap 55.5 cm -> /tmp/bk/before/seawind.svg
+   BOAT_KEEL_SIDE builds/boatlab/pylonTractor.json gap 59.2 cm -> /tmp/bk/before/pylonTractor.svg
+   BOAT_KEEL_SIDE builds/boatlab/be103.json gap 56.8 cm -> /tmp/bk/before/be103.svg
+   BOAT_KEEL_SIDE builds/boatlab/tandem.json gap 59.2 cm -> /tmp/bk/before/tandem.svg
+   BOAT_KEEL_SIDE builds/boatlab/rodBoat.json gap 58.2 cm -> /tmp/bk/before/rodBoat.svg
+   BOAT_KEEL_SIDE builds/boatlab/twoStep.json gap 57.4 cm -> /tmp/bk/before/twoStep.svg
+   BOAT_KEEL_SIDE builds/boatlab/fourBare.json gap 59.2 cm -> /tmp/bk/before/fourBare.svg
+   BOAT_KEEL_SIDE builds/boatlab/pushAft.json gap 59.2 cm -> /tmp/bk/before/pushAft.svg
+   BOAT_KEEL_SIDE builds/candidates/superpetrel_V4_2.json gap 0.1 cm -> /tmp/bk/before/superpetrel.svg
 G3 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^BOAT_KEEL_SIDE |restored|cleared)
-files: after/ (0 files, from /tmp/bk/after), before/ (0 files, from /tmp/bk/before)
+files: after/ (10 files, from /tmp/bk/after), before/ (10 files, from /tmp/bk/before)

@@ -1,0 +1,21 @@
+BOAT_KEEL_SIDE builds/boatlab/aftBlade.json gap -1.7 cm -> /tmp/bk/after/aftBlade.svg
+BOAT_KEEL_SIDE builds/boatlab/seawind.json gap -3.1 cm -> /tmp/bk/after/seawind.svg
+BOAT_KEEL_SIDE builds/boatlab/pylonTractor.json gap -0.0 cm -> /tmp/bk/after/pylonTractor.svg
+BOAT_KEEL_SIDE builds/boatlab/be103.json gap -2.4 cm -> /tmp/bk/after/be103.svg
+BOAT_KEEL_SIDE builds/boatlab/tandem.json gap -0.0 cm -> /tmp/bk/after/tandem.svg
+BOAT_KEEL_SIDE builds/boatlab/rodBoat.json gap -0.8 cm -> /tmp/bk/after/rodBoat.svg
+BOAT_KEEL_SIDE builds/boatlab/twoStep.json gap -1.8 cm -> /tmp/bk/after/twoStep.svg
+BOAT_KEEL_SIDE builds/boatlab/fourBare.json gap 0.0 cm -> /tmp/bk/after/fourBare.svg
+BOAT_KEEL_SIDE builds/boatlab/pushAft.json gap 0.0 cm -> /tmp/bk/after/pushAft.svg
+BOAT_KEEL_SIDE builds/candidates/superpetrel_V4_2.json gap 0.1 cm -> /tmp/bk/after/superpetrel.svg
+BOAT_KEEL_SIDE builds/boatlab/aftBlade.json gap 57.5 cm -> /tmp/bk/before/aftBlade.svg
+BOAT_KEEL_SIDE builds/boatlab/seawind.json gap 55.5 cm -> /tmp/bk/before/seawind.svg
+BOAT_KEEL_SIDE builds/boatlab/pylonTractor.json gap 59.2 cm -> /tmp/bk/before/pylonTractor.svg
+BOAT_KEEL_SIDE builds/boatlab/be103.json gap 56.8 cm -> /tmp/bk/before/be103.svg
+BOAT_KEEL_SIDE builds/boatlab/tandem.json gap 59.2 cm -> /tmp/bk/before/tandem.svg
+BOAT_KEEL_SIDE builds/boatlab/rodBoat.json gap 58.2 cm -> /tmp/bk/before/rodBoat.svg
+BOAT_KEEL_SIDE builds/boatlab/twoStep.json gap 57.4 cm -> /tmp/bk/before/twoStep.svg
+BOAT_KEEL_SIDE builds/boatlab/fourBare.json gap 59.2 cm -> /tmp/bk/before/fourBare.svg
+BOAT_KEEL_SIDE builds/boatlab/pushAft.json gap 59.2 cm -> /tmp/bk/before/pushAft.svg
+BOAT_KEEL_SIDE builds/candidates/superpetrel_V4_2.json gap 0.1 cm -> /tmp/bk/before/superpetrel.svg
+Updated 1 path from the index
