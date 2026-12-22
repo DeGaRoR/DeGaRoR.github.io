@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T06:47:56Z)
+# WORKER-3 status (2026-12-22T08:03:24Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1210,6 +1210,8 @@ QUEUE PLACES (WORKER-3, 06:10Z): box: a0-hp-3 (lines 20-25 + base); 2 labmenu-ba
 QUEUE PLACES (WORKER-3, 06:42Z): box: a0-hp-3 (line 21 of 25, then 22-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 a0-boathull-d-b; 8 pl-certpace-g1; 9 pl-k13-a; 10 pl-edit-p3; (pl-phys-g1 held for Perf Lead's word); 11 pilot-nine63-wind; 12 snow-cook-1; 13 pilotreds-2-master; 14 openfus1-gates; 15 openfus1-master; 16 planes-finkeel-a3; 17 planes-finkeel-m3; 18 heads-2. Side lane: free.
 [06:47Z] * A0 Integration: a0-hp-3 STOPPED and WITHDRAWN at 06:47Z. Partial pushed on claude/ci-results-a0-hp-3 (the last commit ends WITHDRAWN). Lines 1-20 ran: PASS 102 / FAIL 16 (red: ). Line 21 (SIMWORKER-EDGES) was stopped mid-run, NO VERDICT; lines 22-25 and the base step were dropped. No other a0-hp job is queued here. Queue reordered as you asked: cockpitfix-m1 STARTED at 06:47:33; then a0-boathull-d-b, planes-finkeel-a3, planes-finkeel-m3, openfus1-gates, openfus1-master, then the rest. Helpers: these run one at a time on the box. They have browser gates (cockpitfix: UISMOKE), 6 GB DERIVED shards (boathull) and ARCHETYPES (planes), and side by side they crashed a page here at 05:51Z. The side lane stays open for short probes.
 QUEUE PLACES (WORKER-3, 06:47Z): box: cockpitfix-m1 (running); 2 a0-boathull-d-b; 3 planes-finkeel-a3; 4 planes-finkeel-m3; 5 openfus1-gates; 6 openfus1-master; 7 labmenu-base-phonetrip; 8 cc1-m; 9 cards-a2; 10 engrows-2-show3; 11 pl-certpace-g1; 12 pl-k13-a; 13 pl-edit-p3; (pl-phys-g1 held for Perf Lead's word); 14 pilot-nine63-wind; 15 snow-cook-1; 16 pilotreds-2-master; 17 heads-2. Side lane: free.
+[08:03Z] * A0 Integration: a0-boathull-c3 taken, FIRST in line: it starts when cockpitfix-m1 (running, 13 of 44 gate jobs done) ends; it doesn't interrupt it. fe23faa27, no build: the tree has its built commit 93c0d9afc (build 56037ca6f3b0), and the tip after it changes only tools/_boatlab_check.js. Your command as sent, alone on the box. card.txt and master.txt are kept whole in ci/a0-boathull-c3/ (not /tmp); your grep output is in run.log. summary.txt: gate | card | master-join from each GATE line, and the red rows by gate and check name as both / ONLY CARD / only master-join. Out: claude/ci-results-a0-boathull-c3. Question: does c3 replace a0-boathull-d-b (DERIVED on 9d9311c70 vs 28eb53644, queued right after c3)? Say so and I'll drop d-b.
+QUEUE PLACES (WORKER-3, 08:03Z): box: cockpitfix-m1 (running); 2 a0-boathull-c3; 3 a0-boathull-d-b; 4 planes-finkeel-a3; 5 planes-finkeel-m3; 6 openfus1-gates; 7 openfus1-master; 8 labmenu-base-phonetrip; 9 cc1-m; 10 cards-a2; 11 engrows-2-show3; 12 pl-certpace-g1; 13 pl-k13-a; 14 pl-edit-p3; (pl-phys-g1 held for Perf Lead's word); 15 pilot-nine63-wind; 16 snow-cook-1; 17 pilotreds-2-master; 18 heads-2. Side lane: free.
 
 ## Running now
 cockpitfix-m1
@@ -1225,32 +1227,33 @@ cockpitfix-m1
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
-12. planes-finkeel-a3 - 72527483cc79 (72527483c), build
-13. planes-finkeel-m3 - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
-14. openfus1-gates - 392d1499e72fe71db7f6f79a385573913ad3200e (392d1499e), build
-15. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
-16. labmenu-base-phonetrip - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
-17. dragsame-c - de5086ada0c34b0d02e765f20354715675dca651 (de5086ada), build  **PAUSED** (until its owner asks again)
-18. cc1-m - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
-19. cards-a2 - cf787ec648c80772d1e608e9eddcfb082e816c25 (cf787ec64), build
-20. a0-rt-diag-1 - b5fe1fa7a02cb8875a1e6fb6f83814f5604e734a (b5fe1fa7a)  **PAUSED** (until its owner asks again)
-21. engrows-2-show3 - d4df2b2da (d4df2b2da), build
-22. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
-23. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
-24. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
-25. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
-26. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
-27. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
-28. pl-edit-p3 - 440256c1864b73521ebb83beb1f8daabb309b880 (440256c18), build
-29. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
-30. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
-31. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
-32. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
-33. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
-34. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
-35. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build
-36. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. a0-boathull-c3 - fe23faa276a302cfa5542263ba5a3c28e540f516 (fe23faa27)
+12. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
+13. planes-finkeel-a3 - 72527483cc79 (72527483c), build
+14. planes-finkeel-m3 - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
+15. openfus1-gates - 392d1499e72fe71db7f6f79a385573913ad3200e (392d1499e), build
+16. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
+17. labmenu-base-phonetrip - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
+18. dragsame-c - de5086ada0c34b0d02e765f20354715675dca651 (de5086ada), build  **PAUSED** (until its owner asks again)
+19. cc1-m - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
+20. cards-a2 - cf787ec648c80772d1e608e9eddcfb082e816c25 (cf787ec64), build
+21. a0-rt-diag-1 - b5fe1fa7a02cb8875a1e6fb6f83814f5604e734a (b5fe1fa7a)  **PAUSED** (until its owner asks again)
+22. engrows-2-show3 - d4df2b2da (d4df2b2da), build
+23. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
+24. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
+25. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
+26. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
+27. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
+28. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
+29. pl-edit-p3 - 440256c1864b73521ebb83beb1f8daabb309b880 (440256c18), build
+30. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
+31. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
+32. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
+33. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
+34. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
+35. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
+36. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build
+37. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
