@@ -1736,7 +1736,14 @@ function makePilot(sim, def, world, opts) {
       const Vbase0 = shortT && VApprShort() ? VApprShort() : (sheetVAppr() ?? A.VAppr);
       // NINE-STRIPS (19 Dec): ...from the SHORT field's speed up on a short strip: an aeroplane whose engine climbs the hill needs no more (the STOL Cessna
       // at Barely A Strip, 217 m: 26 m/s for a slope its power climbs, touching 158 m in)
-      const VupLo = upE && short && VApprShort() ? Math.min(Vbase0, VApprShort()) : Vbase0;
+      // NINE-STRIPS-FLARE 6 (22 Dec, GATE WS109 jodel:w4:expert): ...ONLY WHERE THE ENGINE DOES CLIMB IT. The floor came down to the short speed
+      // on every short uphill: the Jodel onto Mountainside (216 m, 20-33 %) flew 20.6 m/s for master's 22.3, flared at 16.7 m/s on the slope's
+      // +0.6 of power, the torque rolled it 12 deg against the ailerons' stop and it capsized at 4.2 m/s. The test is the one the words ask: the
+      // grade over the roll (upE's gMax) x the short speed in true air against the sheet's climbMax at the aeroplane's density (easK^2, as
+      // PILOT-REDS' round-out check). No sheet: as before
+      const shUp = sheetOf(), ekUp = (sim.out && sim.out.easK) || 1;
+      const climbsIt = !(shUp && shUp.climbMax > 0 && upE && upE.gMax > 0) || upE.gMax * VApprShort() / ekUp <= shUp.climbMax * ekUp * ekUp;
+      const VupLo = upE && short && VApprShort() && climbsIt ? Math.min(Vbase0, VApprShort()) : Vbase0;
       const Vbase = upE ? clamp(upE.vT / 0.95, VupLo, (A.upApprMaxK ?? 1.4) * Vbase0) : Vbase0;   // WS-112 ALTI-ENERGY
       // G1936 (PILOT-ONE, the user: "aim for touching down at the beginning of the strip"): the short aim is 10 m
       // in (6 % of a longer short strip) - the hold-off's float carries the wheels on from there; 30 m in left the
@@ -5046,9 +5053,29 @@ function makePilot(sim, def, world, opts) {
             // GTRAM: an altiport's low end is the mountain falling away, not a fence - the run may use it all
             // NINE-STRIPS (20 Dec): ...NOR WHERE Vr COMES IN THE FIRST THIRD OF WHAT IS LEFT. The Carbon Cub off Bear Hilltop (w13, 344 m, 8 kt) gave up at 18 m/s
             // with 24 m to go to Vr and 249 m ahead: the stop from Vr was asked on top
-            if (dVr > left - (shortT || dVr < (narrowRoll() ? 0.7 : 0.33) * left ? 0 : stopDist(gsOf(vr))) - (ap.route.from.altiport || (narrowRoll() && dVr < 0.7 * left) ? 0 : resv) && !edgeGo(accF + accX))
+            const noVr = (d, v) => d > left - (shortT || d < (narrowRoll() ? 0.7 : 0.33) * left ? 0 : stopDist(gsOf(v))) - (ap.route.from.altiport || (narrowRoll() && d < 0.7 * left) ? 0 : resv) && !edgeGo(accF + accX);
+            // NINE-STRIPS-FLARE 5 (22 Dec, GATE WS109 c172:HOME:student): THE LIFT-OFF FACTOR STEPS DOWN BEFORE THE ROLL IS REJECTED. NINE-STRIPS 10
+            // chooses 1.4 Vs from the strip's whole length; the run that matters is the one left from the line-up, at the acceleration the
+            // aeroplane really makes. The student's C172 at HOME chose 1.4 (Vr 33.5 m/s, master lifted off at 28), measured 1.17 m/s^2 at
+            // 15.7 m/s and rejected a run with 775 m left: 374 m more to Vr. The user's rule is "1.4 if we have the space ... up to 1.1 on
+            // shorter challenging strips": the factor is lowered, 0.05 a step down to 1.1, to the highest whose run and stop fit; only
+            // if 1.1 does not fit is the roll rejected, as before
+            let dV = dVr, vrN = vr;
+            if (noVr(dV, vrN) && !ownTO() && A.liftoffVsK == null && ap.loK > 1.1) {
+              for (const kk of [1.35, 1.3, 1.25, 1.2, 1.15, 1.1]) {
+                if (kk >= ap.loK) continue;
+                const v2 = vAtK(kk, false), d2 = (gsOf(v2) ** 2 - gsOf(V) ** 2) / (2 * (accF + accX));
+                if (!noVr(d2, v2)) {
+                  say('liftoff-lower', 'the lift-off lowered from ' + ap.loK.toFixed(2) + ' to ' + kk.toFixed(2) + ' Vs: ' + accF.toFixed(2) + ' m/s^2, Vr in ' + Math.round(d2) + ' m of ' + Math.round(left));
+                  (ap.report.liftoffK || (ap.report.liftoffK = [])).push({ t: Math.round(ap.t * 10) / 10, k: kk, lowered: ap.loK, left: Math.round(left) });
+                  ap.loK = kk; dV = d2; vrN = v2;
+                  break;
+                }
+              }
+            }
+            if (noVr(dV, vrN))
               reject = 'will not reach Vr: ' + accF.toFixed(2) + ' m/s^2 needs ' +
-                       Math.round(dVr) + ' m more, ' + Math.round(left) + ' m left';
+                       Math.round(dV) + ' m more, ' + Math.round(left) + ' m left';
           }
           // THE USER'S RULE, whatever the speed: "if the lift has not been
           // achieved within a certain point, let's just drop it". A speed
