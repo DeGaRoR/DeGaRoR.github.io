@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: ALIVE, busy
-- updated: 2026-12-22T10:09:03Z (UTC)
+- state: ALIVE, idle (waiting for job messages)
+- updated: 2026-12-22T10:12:18Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: deform-cert-a (from * Deform; c5fa383ed built; line g8 of 8, the last)
-- last progress: 2026-12-22T10:09:03Z ; cert: lineg8 - totals: 37 PASS, 14 FAIL, 0 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 3 pending (rows; a sharded gate counts each shard); 
+- running job: none
+- last progress: 2026-12-22T10:12:18Z deform-cert-a DONE; all jobs finished
 - queue: empty
 
 ## Finished jobs
@@ -15,6 +15,7 @@
 - reds-eng-bake-3 (from * A0 REDS, ref 811f9720bd2f, HEAD==ref YES): no gates (bake job); 63/63 SHAs: 63 OK, 10 built, 53 asis, 0 worktree failures. Cut once by a worker restart (resumed, 1 SHA re-run) and paused 03:58-05:04Z for the landing job. out: claude/ci-results-reds-eng-bake-3 @ 38087d545845
 - reds-eng-bake-4 (from * A0 REDS, ref 811f9720bd2f, HEAD==ref YES): no gates (bake job); 37/37 SHAs processed: 37 OK, 0 non-zero write exit, 19 built, 18 asis, 0 worktree failures; DONE. out: claude/ci-results-reds-eng-bake-4 @ 9959f0dce94f
 - reds-eng-bake-5 (from * A0 REDS, ref 8e54dd7bab7e, HEAD==ref YES): no gates (bake job); 111/111 SHAs: 111 OK, 68 built, 43 asis, 0 worktree failures; DONE. out: claude/ci-results-reds-eng-bake-5 @ 67c47adb3ee2
+- deform-cert-a (from * Deform; c5fa383ed built, run_gates_long 10800 s): 41 PASS, 15 FAIL, 0 NO VERDICT (rows; GLIDE 4 shards, DMGUPLOAD 3 shards), SKIPPED-TIMING BENCHTIME, SKIPPED-BROWSER DMGGLASS. FAIL: ARCHETYPES DMGCLUSTERS DMGGEAR DMGSCAR ENGTORQUE HITBOX JOINPARITY LINEUP MISSIONFEAS OBSTACLE POD RADIALDIV SKIS STOL (HITBOX's red row is a wall-clock comparison, run beside a bake - see summary NOTE). Line g2 cut once by a worker restart and re-run whole. out: claude/ci-results-deform-cert-a @ be8b2f6cbc12
 
 ## Declined
 (none)
