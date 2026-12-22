@@ -1,6 +1,6 @@
-2026-12-22T15:57:37Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 102/507 at 15:57Z) | HERE, light: boom-bisect-1 since 15:13Z (helper start refused: session limit; stale committed cores built in the throwaway worktree, never committed) ; wingflex-m1 since 15:46Z (run 1 cut by my own 580 s limit, rerun from 16:00Z) | ON HELPERS: reds-full8d-5, newcards-5-b, derived106-1 (PAINT is no gate id; runs the other 8)
-QUEUE PLACES: 1 reds-full8d-5 (helper) / 2 newcards-5-b (helper) / 3 derived106-1 (helper) / 4 boom-bisect-1 (here, light) / 5 wingflex-m1 (here, light)
+2026-12-22T16:07:50Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 102/507 at 16:07Z) | HERE, light: boom-bisect-1 since 15:13Z (helper start refused: session limit; stale committed cores built in the throwaway worktree, never committed) ; wingflex-m1 since 15:46Z (run 1 cut by my own 580 s limit, rerun from 16:00Z) | ON HELPERS: reds-full8d-5, newcards-5-b (line 1 pushed), derived106-1 (PAINT is no gate id; runs the other 8)
+QUEUE PLACES: 1 reds-full8d-5 (helper) / 2 newcards-5-b (helper) / 3 derived106-1 (helper) / 4 boom-bisect-1 (here, light) / 5 wingflex-m1 (here, light) / 6 pilotreds-7-b WAITING: its helper session exists but its start was refused for a session limit; it starts when a running helper ends (too heavy to run beside pl-aero-g1 here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
