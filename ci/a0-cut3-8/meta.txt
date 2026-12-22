@@ -8,3 +8,4 @@ L02: 2026-12-22T17:05:17Z -> 2026-12-22T17:05:17Z exit 0: test "$(git rev-parse 
 HEAD bc6551fe3b279e6913bb71b89ae44e8d2b154b93, checked (2026-12-22T17:05:17Z)
 L03: 2026-12-22T17:05:19Z -> 2026-12-22T17:05:19Z exit 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
 L04: 2026-12-22T17:05:21Z -> 2026-12-22T17:06:58Z exit 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BC7,TARR,PACKINPUTS,ASSETS,BLDLIGHT,CITYHOST,GLLOSS,KITHOST,METKIT,BUILT,COMMITHYGIENE
+end 2026-12-22T17:07:01Z
