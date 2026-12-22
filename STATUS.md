@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T17:48:33Z
+2026-12-22T17:50:54Z
 RUNNING: pl-edit-a-dc3 since 17:17Z (build, then _instant_pick_check --builds dc3 --all, alone; several hours)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3 at 17:33Z: 
@@ -95,3 +95,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-w4-hop DONE on helper 9: the card seals 0.05 s after first contact because its fuselage breaks up in that frame (TPB parts from the core at t 1.3743 s, frame 83; DMG.brokeUp and DMG.over set at once; the seal at 1.383 s); on master the fuselage never parts and DMG.over comes at 4.383 s. clusters2 next on helper 9
 - deform-w4-chatter DONE on helper 8 (probe): no stick-slip flip and no Fn bounce; on e633fb277 the sliding contacts stay clamped (0 flips) and slide steadily just under SCRAPE_HOLD 0.2 m/s; the metal core's shake is a member ringing against pinned nodes (WB#66); on 7c2b86a4d piece #12 is 2.4x slower. wallfold3 next on helper 8
 - deform-w4-stick (* Deform ~17:50Z: claude/deform-stick-wip 3275ea774, a stick-slip law): step 1 (settle.txt + the chatter table) -> helper 8 as its job 10, between wallfold3's steps; step 2 (card vs master, 40 node gates + STOL, UNIFY) only if DMGSETTLE has no new red: WORKER-4 arranges it (master side can share settle3's master halves, the same master 8dec759d6 and the same 40 gates)
+- deform-w4-scar4l (* Deform ~17:55Z: A0's yes to rewriting DMGSCAR 4L; e57a20a2b card, master with the new gate file, and the --selftest) -> helper 9 as its job 5, ahead of clusters2 (low priority)
