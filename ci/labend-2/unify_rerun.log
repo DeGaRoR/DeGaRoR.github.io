@@ -1,0 +1,106 @@
+### 2026-12-22T09:41:40Z HEAD 0f09fefae09ff688a6a354d7c209c841f08538a6 (WORKER-10 re-run: labend-2's UNIFY saw ONLY=<gate list> in its environment, a WORKER-10 runner bug, so it ran only TABLE)
+### node flyDiy/tools/build.js (uncommitted)
+tools/flight_core.js (5231.1 KB), index.html (21276.8 KB), dev.html (153.2 KB), career_core.65dfde37.js (686.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 0e25c284ea08 (496 named inputs), 3816 ms
+### build exit 0
+### env -u ONLY node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=UNIFY
+[run_gates] 0/4 jobs done · running UNIFY/0 30 s, UNIFY/1 30 s
+[run_gates] 0/4 jobs done · running UNIFY/0 60 s, UNIFY/1 60 s
+[run_gates] 0/4 jobs done · running UNIFY/0 90 s, UNIFY/1 90 s
+[run_gates] 0/4 jobs done · running UNIFY/0 120 s, UNIFY/1 120 s
+[run_gates] 0/4 jobs done · running UNIFY/0 150 s, UNIFY/1 150 s
+[run_gates] 0/4 jobs done · running UNIFY/0 180 s, UNIFY/1 180 s
+[run_gates] 0/4 jobs done · running UNIFY/0 210 s, UNIFY/1 210 s
+[run_gates] 0/4 jobs done · running UNIFY/0 240 s, UNIFY/1 240 s
+[run_gates] 0/4 jobs done · running UNIFY/0 270 s, UNIFY/1 270 s
+[run_gates] 0/4 jobs done · running UNIFY/0 300 s, UNIFY/1 300 s
+[run_gates] 0/4 jobs done · running UNIFY/0 330 s, UNIFY/1 330 s
+[run_gates] 0/4 jobs done · running UNIFY/0 360 s, UNIFY/1 360 s
+[run_gates] 0/4 jobs done · running UNIFY/0 390 s, UNIFY/1 390 s
+[run_gates] 0/4 jobs done · running UNIFY/0 420 s, UNIFY/1 420 s
+[run_gates] 1/4 jobs done · running UNIFY/0 450 s, UNIFY/2 3 s
+[run_gates] 1/4 jobs done · running UNIFY/0 480 s, UNIFY/2 33 s
+[run_gates] 1/4 jobs done · running UNIFY/0 510 s, UNIFY/2 63 s
+[run_gates] 1/4 jobs done · running UNIFY/0 541 s, UNIFY/2 93 s
+[run_gates] 1/4 jobs done · running UNIFY/0 571 s, UNIFY/2 123 s
+[run_gates] 1/4 jobs done · running UNIFY/0 601 s, UNIFY/2 153 s
+[run_gates] 1/4 jobs done · running UNIFY/0 631 s, UNIFY/2 183 s
+[run_gates] 1/4 jobs done · running UNIFY/0 661 s, UNIFY/2 213 s
+[run_gates] 1/4 jobs done · running UNIFY/0 691 s, UNIFY/2 243 s
+[run_gates] 1/4 jobs done · running UNIFY/0 721 s, UNIFY/2 274 s
+[run_gates] 2/4 jobs done · running UNIFY/0 751 s, UNIFY/3 28 s
+[run_gates] 2/4 jobs done · running UNIFY/0 781 s, UNIFY/3 58 s
+[run_gates] 2/4 jobs done · running UNIFY/0 811 s, UNIFY/3 88 s
+[run_gates] 2/4 jobs done · running UNIFY/0 841 s, UNIFY/3 119 s
+[run_gates] 2/4 jobs done · running UNIFY/0 871 s, UNIFY/3 149 s
+[run_gates] 2/4 jobs done · running UNIFY/0 901 s, UNIFY/3 179 s
+[run_gates] 2/4 jobs done · running UNIFY/0 931 s, UNIFY/3 209 s
+[run_gates] 2/4 jobs done · running UNIFY/0 961 s, UNIFY/3 239 s
+[run_gates] 2/4 jobs done · running UNIFY/0 991 s, UNIFY/3 269 s
+[run_gates] 2/4 jobs done · running UNIFY/0 1021 s, UNIFY/3 299 s
+[run_gates] 2/4 jobs done · running UNIFY/0 1051 s, UNIFY/3 329 s
+[run_gates] 2/4 jobs done · running UNIFY/0 1081 s, UNIFY/3 359 s
+[run_gates] 2/4 jobs done · running UNIFY/0 1111 s, UNIFY/3 389 s
+[run_gates] 3/4 jobs done · running UNIFY/0 1141 s
+[run_gates] 3/4 jobs done · running UNIFY/0 1171 s
+[run_gates] 3/4 jobs done · running UNIFY/0 1201 s
+[run_gates] 3/4 jobs done · running UNIFY/0 1231 s
+[run_gates] 3/4 jobs done · running UNIFY/0 1261 s
+=== UNIFY ===
+--- shard 0/4 (1270.9 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.0 m off, sink 1.79, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (447.2 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.0 m off, sink 0.40, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.3 m off, sink 0.37, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: FAIL
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (275.1 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.29, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (401.9 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 3.6 m off, sink 1.71, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+(exit code 1)
+
+──────── summary ────────
+UNIFY     FAIL  1270.9 s  [4 shards]
+total           1270.9 s
+wall            1270.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+### run_gates exit 1 2026-12-22T10:02:55Z
