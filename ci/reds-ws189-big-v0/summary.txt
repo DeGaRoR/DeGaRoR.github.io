@@ -1,1 +1,26 @@
-DONE 2026-12-22T20:05:55Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+DONE. reds-ws189-big-v0 (* A0 REDS) ref 47c052ec5: ci/reds-ws189/ksweep.sh as given, WV=0, KS="1" x DS="1.0 1.25 1.5 1.75 2.0" (one build, uncommitted; the DRIFT knob took: grep count 1). sweep.txt ends 'END 0'. Files: reds-ws189-big-v0/{sweep.txt, V*_K*_C*_D*.log, trace.txt, build.log}.
+
+run | GATE OBSTACLE | FAIL rows (word for word) | the wall row
+V0_K1_C1_D1.0 | PASS |  | 1.49 m/s into / off
+V0_K1_C1_D1.25 | PASS |  | 1.49 m/s into / off
+V0_K1_C1_D1.5 | FAIL | FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0)  | 1.49 m/s into / off
+V0_K1_C1_D1.75 | PASS |  | 1.49 m/s into / off
+V0_K1_C1_D2.0 | PASS |  | 1.49 m/s into / off
+
+== sweep.txt, whole ==
+build exit 0
+1
+V0 K1 C1 D1.0 exit 0 |  wall: 1.49 m/s into / off
+V0 K1 C1 D1.25 exit 0 |  wall: 1.49 m/s into / off
+V0 K1 C1 D1.5 exit 1 |   FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float| wall: 1.49 m/s into / off
+V0 K1 C1 D1.75 exit 0 |  wall: 1.49 m/s into / off
+V0 K1 C1 D2.0 exit 0 |  wall: 1.49 m/s into / off
+END 0
+
+== trace.txt, whole ==
+V0 K1 C- D1.0 pid 25345 {"n":0,"fyMax":0,"at":null}
+V0 K1 C- D1.0 pid 25331 {"n":1021,"fyMax":283.4941983210023,"at":[106,"WB",0.5,0.0131,-0.701],"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.066,"node":[151,"HLK"],"n":14634}}}
+V0 K1 C- D1.25 pid 25446 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.0765,"node":[151,"HLK"],"n":14537}}}
+V0 K1 C- D1.5 pid 25564 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.0871,"node":[151,"HLK"],"n":15534}}}
+V0 K1 C- D1.75 pid 25660 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.0978,"node":[151,"HLK"],"n":16915}}}
+V0 K1 C- D2.0 pid 26027 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.1086,"node":[151,"HLK"],"n":17049}}}
