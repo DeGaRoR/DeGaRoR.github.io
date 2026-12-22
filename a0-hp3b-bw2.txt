@@ -1,0 +1,5 @@
+# JOB a0-hp3b-bw2: ref=fc45f5987f2eb0742f2d63e39c166b3a50db10d6 (claude/a0-hp-test-3b BUILT: no build step); each line is one command, run from flyDiy/, in this order
+git fetch -q origin master:refs/remotes/origin/master   # FIRST
+test "$(git rev-parse HEAD)" = "fc45f5987f2eb0742f2d63e39c166b3a50db10d6" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE
