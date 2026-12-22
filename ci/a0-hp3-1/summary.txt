@@ -1,5 +1,5 @@
-RUNNING a0-hp3-1: L14 of L26 started 2026-12-22T11:17:43Z
-counts: PASS 90 / FAIL 4 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 11 of 123
+RUNNING a0-hp3-1: L15 of L26 started 2026-12-22T12:01:14Z
+counts: PASS 91 / FAIL 7 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 7 of 123
 
 == one row per gate (verdict from its own GATE line):
   BOOT             | PASS   [L04.log]
@@ -110,10 +110,10 @@ counts: PASS 90 / FAIL 4 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   MISSIONFEAS      | FAIL (2 FAIL rows)   [L14.log]
   DMGWIND          | PASS   [L14.log]
   STORESPOT        | PASS   [L14.log]
-  FINALCLEAR       | (not run yet, line 15)
-  UNIFY            | (not run yet, line 15)
-  TOUR             | (not run yet, line 15)
-  ROUTE            | (not run yet, line 15)
+  FINALCLEAR       | PASS   [L15.log]
+  UNIFY            | FAIL [4 shards] (5 FAIL rows)   [L15.log]
+  TOUR             | FAIL [4 shards] (7 FAIL rows)   [L15.log]
+  ROUTE            | FAIL [3 shards] (3 FAIL rows)   [L15.log]
   TUTORFLY         | (not run yet, line 16)
   FLOATDUP         | SKIPPED-BROWSER (node-only worker): _floatdup_check.js:57 spawns headless Chrome
   POSEHIDDEN       | (not run yet, line 18)
@@ -152,3 +152,32 @@ counts: PASS 90 / FAIL 4 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
    GATE MISSIONFEAS: FAIL (2)
     FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
       FAIL 3d ...and stops on the stand  (913.4 m)
+--- UNIFY: FAIL
+   shard 0: GATE UNIFY: FAIL
+    FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+   shard 1: GATE UNIFY: FAIL
+    FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+   shard 2: GATE UNIFY: FAIL
+    FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+   shard 3: GATE UNIFY: FAIL
+    FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+--- TOUR: FAIL
+   shard 0: GATE TOUR: FAIL (2)
+      FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+      FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.7 m (the hold 110 m in))
+   shard 1: GATE TOUR: FAIL (4)
+      FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+      FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: an impact of 9 g; yield: 51 member(s) yielded (first: {"beam":131,"cls":"fus","t":915.3049381909682}); break: 1 member(s) broke; prop-strike: the propeller struck (ground, t 915.3); dent: the airframe dented)
+      FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+      FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+   shard 2: GATE TOUR: FAIL (1)
+      FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
+   shard 3: GATE TOUR: PASS
+--- ROUTE: FAIL
+   shard 0: GATE ROUTE: PASS
+   shard 1: GATE ROUTE: FAIL
+      FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+   shard 2: GATE ROUTE: FAIL
+      FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+      FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
