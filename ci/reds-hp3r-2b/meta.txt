@@ -1,0 +1,9 @@
+REF f020d5a3bf6eeeeb39282dbfdbfef27f68bb5b12 (claude/ready/reds-hp3-1), HEAD checked: git rev-parse HEAD = f020d5a3bf6eeeeb39282dbfdbfef27f68bb5b12
+origin/master: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+build: none (BUILT as committed, build 0a89a91a8f1e per the job); working tree clean before the run
+UTC start: 2026-12-22T09:57:44Z
+UTC end:   (running)
+nproc: 4
+node: v22.24.0
+command (from the worktree's repo root):
+  mkdir -p ci/reds-hp3r-2b && cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGWRECK,DMGDRIVE,DMGPAGEW,COMMITHYGIENE,BUILT > ../ci/reds-hp3r-2b/gates.log 2>&1; echo "exit $?" >> ../ci/reds-hp3r-2b/gates.log
