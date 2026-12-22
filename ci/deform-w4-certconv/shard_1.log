@@ -20,3 +20,18 @@
 2026-12-22T21:51:03.236Z 58 tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json bad 4 governing 50 verdict BROKE AT 5.96 g (46407 ms)
 2026-12-22T21:53:01.546Z 61 tools/fixtures/test_copies/dc3_2026-10.json bad 5 governing 379 verdict BROKE AT 14.38 g (118310 ms)
 2026-12-22T21:54:10.160Z 64 tools/fixtures/test_copies/mosquito.json bad 2 governing 122 verdict BROKE AT 5.39 g (68614 ms)
+2026-12-22T21:55:21.850Z 67 tools/fixtures/test_copies/mosquito_3.json bad 1 governing 51 verdict BROKE AT 5.89 g (71690 ms)
+2026-12-22T21:57:11.577Z 70 tools/fixtures/test_copies/spitfire_wip_2026-10.json bad 5 governing 113 verdict BROKE UP (109727 ms)
+2026-12-22T21:57:41.442Z 73 tools/fixtures/test_copies/ruckus_struts_2026-11-10.json bad 3 governing 296 verdict BROKE AT 8.07 g (29864 ms)
+2026-12-22T21:58:29.352Z 76 tools/fixtures/test_copies/cessna172_stol_kit.json bad 0 governing 0 verdict BROKE AT 6.04 g (47910 ms)
+2026-12-22T21:59:33.042Z 79 tools/fixtures/test_copies/minimax_derived_2026-11-24.json bad 5 governing 122 verdict BROKE AT 14.26 g (63690 ms)
+2026-12-22T22:00:31.002Z 82 builds/player/lazair_2026-12-04.json bad 5 governing 300 verdict BROKE AT 9.79 g (57960 ms)
+2026-12-22T22:01:14.943Z 85 builds/player/chinook_stol_2026-12-04.json bad 15 governing 524 verdict BROKE UP (43940 ms)
+2026-12-22T22:02:04.168Z 88 builds/player/pipistrel_starter_2026-12-04.json bad 7 governing 265 verdict BROKE AT 6.06 g (49224 ms)
+2026-12-22T22:03:11.206Z 91 builds/cessna_stol_2026-12-07.json bad 1 governing 0 verdict BROKE AT 6.14 g (67038 ms)
+2026-12-22T22:04:49.893Z 94 builds/boatlab/pylonTractor.json bad 2 governing 13 verdict BROKE UP (98685 ms)
+2026-12-22T22:06:33.481Z 97 builds/boatlab/rodBoat.json bad 19 governing 600 verdict BROKE UP (103588 ms)
+2026-12-22T22:08:29.520Z 100 builds/boatlab/pushAft.json bad 2 governing 509 verdict BROKE UP (116039 ms)
+2026-12-22T22:09:09.933Z 103 builds/client_cub_upgraded_2026-11-13.json bad 2 governing 41 verdict BROKE AT 6.00 g (40413 ms)
+SHARD-END 1/3
+EXIT=0

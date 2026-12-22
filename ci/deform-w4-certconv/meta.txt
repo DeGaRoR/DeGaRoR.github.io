@@ -1,0 +1,10 @@
+job: deform-w4-certconv (node probe, no gates)
+SHA asked: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master); worktree re-made (git worktree add --detach) in a new container
+git rev-parse HEAD (worktree): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+build: cd flyDiy && node tools/build.js   exit code 0   UTC 2026-12-22T21:31:33Z -> 2026-12-22T21:31:35Z   (not committed)
+runs: cd flyDiy && node <scratch>/certconv_probe.js <s> 3 <scratch>/cc_<s>.jsonl for s = 0, 1, 2, three detached shards (setsid nohup ... &), UTC 2026-12-22T21:33:26Z -> shard ends 2026-12-22T22:10:33Z / 2026-12-22T22:09:09Z / 2026-12-22T22:07:33Z, each EXIT=0
+an earlier start of the same shards (UTC about 21:32) was stopped by me after about 1 minute: the probe's "is a build" check read spec.geom, which a loaded spec does not have, so every build was rejected. Fixed to wings / fuselage and restarted from scratch; its partial output is not used.
+in-memory core edits (66_gen_cert): genCertForces stores out.rmax and out.umax; genCertifySteps' put() calls globalThis.__PUT(name, Fb)
+git status --porcelain after (worktree): (empty)
+nproc: 4
+node -v: v22.24.0

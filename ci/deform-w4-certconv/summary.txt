@@ -1,8 +1,72 @@
-PARTIAL deform-w4-certconv (probe only) on master 8dec759d6: 63 builds; any case conv >= 1e-3: 49; any such case governing a member: 49; validated set with one: Archaeopteryx [builds/archaeopteryx_2026-11-10.json], Cessna 172 [builds/cessna172r_2026-11-08.json], PC-6 on wheel-skis [tools/fixtures/test_copies/pc6_skis.json], PC-6/B2-H4 [builds/candidates/pc6_drafting_2026-11-11.json], STOL Cub [builds/candidates/carbon_cub_ss.json], build [builds/candidates/pa18_floats_chord160.json], jodelD112 [builds/candidates/jodel_geo.json], jodelD112 [builds/jodel_2026-09-20_corrected.json], piperCub [builds/candidates/cub_chord160.json], piperCub [builds/cub_2026-09-20_corrected.json]
+DONE deform-w4-certconv (probe only) on master 8dec759d6: 104 builds; any case conv >= 1e-3: 83; any such case governing a member: 81; validated set with one: LB.VALIDATED cub (134), petrel (985), twinFloats (477), metal (62), jodel (48) - not floats (bugReports/cessnaFloatsWOrks.json: every case converged); the Archaeopteryx (654); the PC-6 drafting (540) and the PC-6 on skis (547) - not the PC-6 on Wiplines (all converged); REAL-FIGURES rows: pc6_drafting 540, chinook_corrected 497, archaeopteryx 654, cub_chord160 102, carbon_cub_ss 67, jodel_geo 51, pa18_floats_chord160 30 (ruckus_std, ruckus, c172r_wipline2350_stcprop, pc6_floats: none)
 
-Builds attempted: 64 (loaded and certified: 63; not loaded / errors: 1).
+Probe only: no gate was run and no GATE verdict is claimed. Every number below is read from results.jsonl / shard_*.log (one JSON line per build, written as each build finished).
+Ref: origin/master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, worktree re-made in a new container, built (exit 0, not committed). The core was compiled IN MEMORY with two instrumentation edits; tracked files are unchanged (meta.txt).
+Method: every build went through tools/_load_build.js loadBuild (the game's chain, as glider_probe.js and the ls4 jobs), then buildGen(genMigrateSpec(spec)) on the instrumented core, then genCertify. Each static case's genCertForces result reaches put(name, Fb) in genCertifySteps; the wrap records its conv, iters, max |u| and max residual under that case name.
+ - GOVERNS: the number of members whose final envelope that case set, read from the certificate's own byT / byC (genCertCombine, 66_gen_cert.js 1220-1271: the max over the cases, then the mirror rule (1257-1260) and the mount-kind rule (1267-1270), which copy byT / byC with the value). A member counts once per case, even if the case set both its tension and its compression.
+ - The verdict is genFicheDestroy with that certificate attached (the bench to destruction); limit g is cert.limit.
+Builds (build_list.txt): plane_lists.json rows with a file (row 52, builds/cessna172r_floats_2026-11-08.json, is MISSING on disk), builds/*.json, tools/fixtures/test_copies/*.json, and the files of LB.VALIDATED (the twin floatplane with its patch, as its own entry). Each distinct file counted once: 105 entries, 104 certified, 1 not loaded (the missing file). Load notes (lb.errors) appeared on 2 builds and are kept in results.jsonl: stol_cub_showcase (the drawn elevChord 0.664 flies clamped), dc3_study_fullsize (the drawn vHeight 3.009 m flies clamped).
+The validated set:
+ - LB.VALIDATED in tools/_load_build.js (the code's "the user's validated builds (the gates' BUILDS)": cub, jodel, metal, floats, twinFloats, petrel).
+ - Every plane_lists.json row whose row text contains "REAL-FIGURES" (flagged with the words found).
+ - The Archaeopteryx (file name archaeopteryx).
+ - The PC-6 (file name pc6).
+ No separate REAL-FIGURES file list was found: "REAL-FIGURES" appears in plane_lists.json and candidates/index.json notes, edits files, MASS-BUDGET.md, and in garage.js, fiche_physics.js and 61_gen_frame.js.
+
+Per case, across the fleet (builds where it ended with conv >= 1e-3 / members it governs in total):
+  elevDownD     48 builds,  2005 members
+  elevDownDuL   46 builds,   915 members
+  rudLA         42 builds,  2056 members
+  elevDownDuR   40 builds,   980 members
+  rudRA         40 builds,  8561 members
+  elevUpDuR     32 builds,   712 members
+  elevUpDuL     31 builds,  2363 members
+  elevUpD       25 builds,  1475 members
+  rollL         16 builds,   130 members
+  impactNoseL   15 builds,   454 members
+  impactNoseR   15 builds,   443 members
+  rollR         14 builds,   395 members
+  pullA         13 builds,    11 members
+  pullAq        12 builds,    14 members
+  pullDq        11 builds,    41 members
+  flapF         11 builds,     0 members
+  pullD         10 builds,     8 members
+  gSideR        10 builds,    12 members
+  gSideL        10 builds,    57 members
+  gTailSideR     5 builds,     2 members
+  gTailSideL     5 builds,   203 members
+  impactNose     3 builds,    66 members
+  gBrake         3 builds,    13 members
+  negC           2 builds,     1 members
+  gTailObs       2 builds,   873 members
+  crashFwd       2 builds,     0 members
+  gNoseSideL     2 builds,     2 members
+  gyro371a       1 builds,     0 members
+  gyro371b       1 builds,     0 members
+  gyro371c       1 builds,     0 members
+  gyro371d       1 builds,     0 members
+  gNoseSideR     1 builds,     0 members
+  side363R       1 builds,     0 members
+  side363L       1 builds,     0 members
+  (472 of the 472 conv >= 1e-3 solves stopped at genCertForces' 60-round limit)
+  builds whose only unconverged cases are 1e-6 < conv < 1e-3: 3
+
+Builds attempted: 105 (loaded and certified: 104; not loaded / errors: 1).
 
 == SORTED (most members governed by a case with conv >= 1e-3 first) ==
+ 985 governed | superpetrel_V4_1.json | tools/fixtures/test_copies/superpetrel_V4_1.json | nb 845 | limit 3.8 g | verdict BROKE AT 6.45 g  ** VALIDATED(LB.VALIDATED petrel)
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 8.724 m |r|max 3.185e+07 N governs 723
+       conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 2.69 m |r|max 5.01e+06 N governs 105
+       conv>=1e-3: elevUpDuR    conv 0.02 m iters 60 max|u| 3.82 m |r|max 1.024e+07 N governs 51
+       conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 3 m |r|max 6.38e+06 N governs 40
+       conv>=1e-3: impactNoseL  conv 0.02 m iters 60 max|u| 0.4966 m |r|max 913.3 N governs 21
+       conv>=1e-3: impactNoseR  conv 0.02 m iters 60 max|u| 0.4965 m |r|max 787.7 N governs 14
+       conv>=1e-3: elevUpDuL    conv 0.02 m iters 60 max|u| 4.122 m |r|max 1.167e+07 N governs 12
+       conv>=1e-3: pullDq       conv 0.02 m iters 60 max|u| 0.4282 m |r|max 846.9 N governs 10
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 7.114 m |r|max 2.477e+07 N governs 7
+       conv>=1e-3: gNoseSideL   conv 0.02 m iters 60 max|u| 0.09246 m |r|max 111.3 N governs 2
+       conv>=1e-3: flapF        conv 0.01694 m iters 60 max|u| 0.3411 m |r|max 629 N governs 0
+       conv>=1e-3: gSideL       conv 0.02 m iters 60 max|u| 0.1603 m |r|max 738.9 N governs 0
  905 governed | superpetrel_V0.json | tools/fixtures/test_copies/superpetrel_V0.json | nb 821 | limit 3.8 g | verdict BROKE AT 9.70 g
        conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 15.15 m |r|max 5.182e+07 N governs 799
        conv>=1e-3: elevUpD      conv 0.02 m iters 60 max|u| 1.263 m |r|max 5503 N governs 45
@@ -44,6 +108,26 @@ Builds attempted: 64 (loaded and certified: 63; not loaded / errors: 1).
        conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 0.3486 m |r|max 64.42 N governs 0
        1e-6<conv<1e-3: gNoseAft     conv 3.303e-05 m iters 60 max|u| 0.06032 m governs 0
        1e-6<conv<1e-3: gNoseFwd     conv 1.236e-05 m iters 60 max|u| 0.05629 m governs 0
+ 600 governed | Boat lab: Rod boat | builds/boatlab/rodBoat.json | nb 563 | limit 3.8 g | verdict BROKE UP
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 106.3 m |r|max 4.602e+08 N governs 527
+       conv>=1e-3: elevUpDuR    conv 0.02 m iters 60 max|u| 89.79 m |r|max 3.802e+08 N governs 31
+       conv>=1e-3: gSideL       conv 0.02 m iters 60 max|u| 2.732 m |r|max 6.137e+06 N governs 29
+       conv>=1e-3: pullDq       conv 0.02 m iters 60 max|u| 5.664 m |r|max 1.897e+07 N governs 4
+       conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 76.04 m |r|max 3.241e+08 N governs 4
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 13.68 m |r|max 5.017e+07 N governs 3
+       conv>=1e-3: gSideR       conv 0.02 m iters 60 max|u| 2.734 m |r|max 6.142e+06 N governs 2
+       conv>=1e-3: pullA        conv 0.02 m iters 60 max|u| 6.94 m |r|max 2.501e+07 N governs 0
+       conv>=1e-3: pullD        conv 0.02 m iters 60 max|u| 5.621 m |r|max 1.91e+07 N governs 0
+       conv>=1e-3: pullAq       conv 0.02 m iters 60 max|u| 7.056 m |r|max 2.483e+07 N governs 0
+       conv>=1e-3: rollR        conv 0.02 m iters 60 max|u| 15.27 m |r|max 6.191e+07 N governs 0
+       conv>=1e-3: rollL        conv 0.00207 m iters 60 max|u| 0.3434 m |r|max 113.9 N governs 0
+       conv>=1e-3: flapF        conv 0.02 m iters 60 max|u| 7.61 m |r|max 2.741e+07 N governs 0
+       conv>=1e-3: elevUpD      conv 0.02 m iters 60 max|u| 14 m |r|max 4.759e+07 N governs 0
+       conv>=1e-3: elevUpDuL    conv 0.02 m iters 60 max|u| 63.27 m |r|max 2.641e+08 N governs 0
+       conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 49.53 m |r|max 2.08e+08 N governs 0
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 90.85 m |r|max 3.927e+08 N governs 0
+       conv>=1e-3: impactNoseL  conv 0.02 m iters 60 max|u| 5.824 m |r|max 1.735e+07 N governs 0
+       conv>=1e-3: impactNoseR  conv 0.02 m iters 60 max|u| 5.824 m |r|max 1.735e+07 N governs 0
  592 governed | pusherLight | builds/candidates/build_v8_pusher_2026-09-11.json | nb 400 | limit 3.8 g | verdict BROKE UP
        conv>=1e-3: elevUpDuL    conv 0.02 m iters 60 max|u| 2.855 m |r|max 1.843e+06 N governs 243
        conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 2.036 m |r|max 1.268e+06 N governs 171
@@ -147,6 +231,60 @@ Builds attempted: 64 (loaded and certified: 63; not loaded / errors: 1).
        conv>=1e-3: pullDq       conv 0.02 m iters 60 max|u| 0.3319 m |r|max 13.66 N governs 0
        conv>=1e-3: rollR        conv 0.02 m iters 60 max|u| 0.7748 m |r|max 150.7 N governs 0
        conv>=1e-3: flapF        conv 0.02 m iters 60 max|u| 0.4012 m |r|max 176.2 N governs 0
+ 535 governed | LS4-alike | builds/candidates/ls4_2026-11.json | nb 492 | limit 5.3 g | verdict BROKE AT 3.32 g
+       conv>=1e-3: elevUpDuR    conv 0.02 m iters 60 max|u| 5.289 m |r|max 2.81e+07 N governs 196
+       conv>=1e-3: elevUpDuL    conv 0.02 m iters 60 max|u| 5.289 m |r|max 2.81e+07 N governs 181
+       conv>=1e-3: elevUpD      conv 0.02 m iters 60 max|u| 1.707 m |r|max 5.333e+04 N governs 33
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 3.208 m |r|max 1.075e+07 N governs 31
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 3.208 m |r|max 1.075e+07 N governs 18
+       conv>=1e-3: rollR        conv 0.02 m iters 60 max|u| 3.46 m |r|max 1.2e+07 N governs 16
+       conv>=1e-3: impactNoseL  conv 0.006135 m iters 60 max|u| 0.8484 m |r|max 2105 N governs 15
+       conv>=1e-3: impactNoseR  conv 0.006135 m iters 60 max|u| 0.8484 m |r|max 2105 N governs 15
+       conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 2.315 m |r|max 5.763e+06 N governs 12
+       conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 2.315 m |r|max 5.763e+06 N governs 10
+       conv>=1e-3: gSideR       conv 0.01669 m iters 60 max|u| 0.7856 m |r|max 1066 N governs 4
+       conv>=1e-3: pullD        conv 0.02 m iters 60 max|u| 1.337 m |r|max 2114 N governs 2
+       conv>=1e-3: rollL        conv 0.02 m iters 60 max|u| 3.46 m |r|max 1.2e+07 N governs 2
+       conv>=1e-3: gSideL       conv 0.01669 m iters 60 max|u| 0.7856 m |r|max 1066 N governs 0
+       conv>=1e-3: gTailSideR   conv 0.02 m iters 60 max|u| 0.2169 m |r|max 589.7 N governs 0
+       conv>=1e-3: gTailSideL   conv 0.02 m iters 60 max|u| 0.2169 m |r|max 589.7 N governs 0
+       1e-6<conv<1e-3: pullA        conv 1.363e-05 m iters 60 max|u| 1.313 m governs 0
+       1e-6<conv<1e-3: pullDq       conv 0.0008145 m iters 60 max|u| 1.345 m governs 0
+       1e-6<conv<1e-3: elevDownD    conv 0.0007674 m iters 60 max|u| 0.3531 m governs 36
+ 524 governed | chinook_stol_2026-12-04.json | builds/player/chinook_stol_2026-12-04.json | nb 422 | limit 3.8 g | verdict BROKE UP
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 9.096 m |r|max 1.364e+07 N governs 336
+       conv>=1e-3: elevUpDuL    conv 0.02 m iters 60 max|u| 6.339 m |r|max 9.064e+06 N governs 57
+       conv>=1e-3: elevUpD      conv 0.02 m iters 60 max|u| 1.64 m |r|max 5.579e+05 N governs 37
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 1.402 m |r|max 4.168e+05 N governs 33
+       conv>=1e-3: rollL        conv 0.02 m iters 60 max|u| 1.197 m |r|max 1.629e+05 N governs 15
+       conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 4.917 m |r|max 6.569e+06 N governs 15
+       conv>=1e-3: elevUpDuR    conv 0.02 m iters 60 max|u| 3.535 m |r|max 3.379e+06 N governs 13
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 6.524 m |r|max 8.529e+06 N governs 9
+       conv>=1e-3: pullA        conv 0.02 m iters 60 max|u| 1.172 m |r|max 1796 N governs 7
+       conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 2.184 m |r|max 1.368e+06 N governs 2
+       conv>=1e-3: pullD        conv 0.02 m iters 60 max|u| 1.038 m |r|max 1637 N governs 0
+       conv>=1e-3: pullAq       conv 0.02 m iters 60 max|u| 1.188 m |r|max 2216 N governs 0
+       conv>=1e-3: pullDq       conv 0.02 m iters 60 max|u| 1.033 m |r|max 1505 N governs 0
+       conv>=1e-3: rollR        conv 0.02 m iters 60 max|u| 0.9009 m |r|max 269.7 N governs 0
+       conv>=1e-3: flapF        conv 0.02 m iters 60 max|u| 1.082 m |r|max 7.577e+04 N governs 0
+ 512 governed | Boat lab: Fin tractor on tip floats | builds/boatlab/seawind.json | nb 686 | limit 3.8 g | verdict BROKE AT 6.90 g
+       conv>=1e-3: impactNoseR  conv 0.02 m iters 60 max|u| 0.8529 m |r|max 6.322e+04 N governs 203
+       conv>=1e-3: impactNoseL  conv 0.02 m iters 60 max|u| 0.8526 m |r|max 6.331e+04 N governs 133
+       conv>=1e-3: impactNose   conv 0.02 m iters 60 max|u| 0.6994 m |r|max 4.343e+04 N governs 65
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 1.063 m |r|max 1.73e+04 N governs 55
+       conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 1.06 m |r|max 1.003e+04 N governs 32
+       conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 1.05 m |r|max 1.29e+04 N governs 24
+       1e-6<conv<1e-3: pullD        conv 2.768e-06 m iters 60 max|u| 0.238 m governs 0
+ 509 governed | Boat lab: Twin-boom pusher | builds/boatlab/pushAft.json | nb 698 | limit 3.8 g | verdict BROKE UP
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 1.689 m |r|max 9.679e+05 N governs 297
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 1.684 m |r|max 9.613e+05 N governs 212
+ 507 governed | Rufus | tools/fixtures/test_copies/rufus_2026-10-18.json | nb 395 | limit 3.8 g | verdict BROKE UP
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 2.041 m |r|max 1.175e+06 N governs 316
+       conv>=1e-3: elevUpD      conv 0.02 m iters 60 max|u| 1.108 m |r|max 728.4 N governs 80
+       conv>=1e-3: elevUpDuL    conv 0.02 m iters 60 max|u| 1.727 m |r|max 7.641e+05 N governs 66
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.9891 m |r|max 1087 N governs 30
+       conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 1.174 m |r|max 2.43e+05 N governs 9
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 1.117 m |r|max 1.652e+05 N governs 6
  497 governed | chinook_modified_2026-12-04.json | builds/player/chinook_modified_2026-12-04.json | nb 422 | limit 3.8 g | verdict BROKE UP
        conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 13.98 m |r|max 2.947e+07 N governs 326
        conv>=1e-3: elevUpDuL    conv 0.02 m iters 60 max|u| 11.35 m |r|max 2.162e+07 N governs 78
@@ -166,6 +304,41 @@ Builds attempted: 64 (loaded and certified: 63; not loaded / errors: 1).
        conv>=1e-3: gTailSideL   conv 0.02 m iters 60 max|u| 1.096 m |r|max 8.303e+04 N governs 0
        1e-6<conv<1e-3: impactNoseL  conv 2.544e-05 m iters 60 max|u| 0.2846 m governs 6
        1e-6<conv<1e-3: impactNoseR  conv 2.544e-05 m iters 60 max|u| 0.2846 m governs 0
+ 497 governed | birdman | builds/chinook_2026-09-21_corrected.json | nb 422 | limit 3.8 g | verdict BROKE UP  ** REAL-FIGURES row (REAL-FIGURES and flight gates.)
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 13.98 m |r|max 2.947e+07 N governs 326
+       conv>=1e-3: elevUpDuL    conv 0.02 m iters 60 max|u| 11.35 m |r|max 2.163e+07 N governs 78
+       conv>=1e-3: elevUpD      conv 0.02 m iters 60 max|u| 2.271 m |r|max 1.077e+06 N governs 26
+       conv>=1e-3: rollL        conv 0.02 m iters 60 max|u| 2.114 m |r|max 1.394e+06 N governs 24
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 1.802 m |r|max 9.448e+05 N governs 22
+       conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 9.354 m |r|max 1.763e+07 N governs 11
+       conv>=1e-3: pullAq       conv 0.02 m iters 60 max|u| 1.123 m |r|max 4324 N governs 2
+       conv>=1e-3: elevUpDuR    conv 0.02 m iters 60 max|u| 7.781 m |r|max 1.315e+07 N governs 2
+       conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 5.991 m |r|max 9.672e+06 N governs 2
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 10.97 m |r|max 2.222e+07 N governs 2
+       conv>=1e-3: gTailSideL   conv 0.02 m iters 60 max|u| 1.096 m |r|max 8.304e+04 N governs 2
+       conv>=1e-3: pullA        conv 0.02 m iters 60 max|u| 1.161 m |r|max 4686 N governs 0
+       conv>=1e-3: pullD        conv 0.02 m iters 60 max|u| 1.142 m |r|max 4063 N governs 0
+       conv>=1e-3: pullDq       conv 0.02 m iters 60 max|u| 1.13 m |r|max 3526 N governs 0
+       conv>=1e-3: flapF        conv 0.02 m iters 60 max|u| 1.053 m |r|max 6.253e+04 N governs 0
+       conv>=1e-3: gTailSideR   conv 0.02 m iters 60 max|u| 1.096 m |r|max 8.304e+04 N governs 0
+       1e-6<conv<1e-3: impactNoseL  conv 1.295e-06 m iters 60 max|u| 0.2847 m governs 4
+       1e-6<conv<1e-3: impactNoseR  conv 1.295e-06 m iters 60 max|u| 0.2847 m governs 2
+ 495 governed | garage_touring_prototype_2026-12-04.json | builds/player/garage_touring_prototype_2026-12-04.json | nb 470 | limit 3.8 g | verdict BROKE AT 5.44 g
+       conv>=1e-3: rollR        conv 0.02 m iters 60 max|u| 1.759 m |r|max 1.679e+06 N governs 176
+       conv>=1e-3: elevUpD      conv 0.02 m iters 60 max|u| 0.4553 m |r|max 5899 N governs 67
+       conv>=1e-3: elevUpDuL    conv 0.0142 m iters 60 max|u| 1.226 m |r|max 5602 N governs 62
+       conv>=1e-3: rollL        conv 0.02 m iters 60 max|u| 1.713 m |r|max 1.201e+06 N governs 56
+       conv>=1e-3: elevUpDuR    conv 0.02 m iters 60 max|u| 1.055 m |r|max 1.628e+04 N governs 44
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 0.8888 m |r|max 2.021e+04 N governs 41
+       conv>=1e-3: impactNoseR  conv 0.02 m iters 60 max|u| 0.9552 m |r|max 9235 N governs 27
+       conv>=1e-3: impactNoseL  conv 0.02 m iters 60 max|u| 0.9552 m |r|max 9235 N governs 20
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 0.8015 m |r|max 8360 N governs 2
+       conv>=1e-3: pullA        conv 0.02 m iters 60 max|u| 0.2261 m |r|max 686.8 N governs 0
+       conv>=1e-3: pullAq       conv 0.02 m iters 60 max|u| 0.2261 m |r|max 686.8 N governs 0
+       1e-6<conv<1e-3: pullDq       conv 4.637e-06 m iters 60 max|u| 0.2678 m governs 0
+       1e-6<conv<1e-3: elevDownDuR  conv 0.0002487 m iters 60 max|u| 0.3439 m governs 8
+       1e-6<conv<1e-3: gSideR       conv 0.0004224 m iters 60 max|u| 0.3115 m governs 2
+       1e-6<conv<1e-3: gSideL       conv 0.0004224 m iters 60 max|u| 0.3115 m governs 0
  488 governed | flydiy-build | tools/fixtures/test_copies/build_v7_twin_2026-09-04.json | nb 409 | limit 3.8 g | verdict BROKE UP
        conv>=1e-3: elevUpDuL    conv 0.02 m iters 60 max|u| 2.513 m |r|max 1.803e+06 N governs 272
        conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 1.464 m |r|max 4.799e+05 N governs 112
@@ -183,6 +356,14 @@ Builds attempted: 64 (loaded and certified: 63; not loaded / errors: 1).
        conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 1.055 m |r|max 1.364e+04 N governs 13
        conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 0.7429 m |r|max 615.9 N governs 7
        conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 1.067 m |r|max 8.093e+04 N governs 3
+ 480 governed | Rufus | tools/fixtures/test_copies/rufus_2026-10-18_certified.json | nb 395 | limit 3.8 g | verdict BROKE UP
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 1.447 m |r|max 4.59e+05 N governs 327
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.6002 m |r|max 204.1 N governs 53
+       conv>=1e-3: elevUpDuL    conv 0.02 m iters 60 max|u| 1.311 m |r|max 1.529e+05 N governs 41
+       conv>=1e-3: elevUpDuR    conv 0.02 m iters 60 max|u| 1.255 m |r|max 197.4 N governs 36
+       conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 1.055 m |r|max 1.364e+04 N governs 13
+       conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 0.7429 m |r|max 615.9 N governs 7
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 1.067 m |r|max 8.093e+04 N governs 3
  477 governed | flydiy-build | builds/candidates/build_v7_ultralight_2026-09-05_floats.json | nb 500 | limit 3.8 g | verdict BROKE AT 7.16 g
        conv>=1e-3: elevUpDuL    conv 0.02 m iters 60 max|u| 1.392 m |r|max 2.499e+05 N governs 164
        conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 1.124 m |r|max 1.817e+05 N governs 136
@@ -192,9 +373,38 @@ Builds attempted: 64 (loaded and certified: 63; not loaded / errors: 1).
        conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 1.061 m |r|max 4356 N governs 16
        conv>=1e-3: elevUpDuR    conv 0.02 m iters 60 max|u| 1.383 m |r|max 2.36e+05 N governs 10
        1e-6<conv<1e-3: elevUpD      conv 0.0006224 m iters 60 max|u| 0.8049 m governs 99
+ 477 governed | flydiy-build | tools/fixtures/build_v7_ultralight_2026-09-05.json#twinFloats | nb 500 | limit 3.8 g | verdict BROKE AT 7.16 g  ** VALIDATED(LB.VALIDATED twinFloats)
+       conv>=1e-3: elevUpDuL    conv 0.02 m iters 60 max|u| 1.392 m |r|max 2.499e+05 N governs 164
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 1.124 m |r|max 1.817e+05 N governs 136
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.5289 m |r|max 243.4 N governs 67
+       conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 1.06 m |r|max 5176 N governs 58
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 1.126 m |r|max 1.738e+05 N governs 26
+       conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 1.061 m |r|max 4356 N governs 16
+       conv>=1e-3: elevUpDuR    conv 0.02 m iters 60 max|u| 1.383 m |r|max 2.36e+05 N governs 10
+       1e-6<conv<1e-3: elevUpD      conv 0.0006224 m iters 60 max|u| 0.8049 m governs 99
+ 466 governed | chinook_2026-09-21.edits.json | builds/chinook_2026-09-21.edits.json | nb 438 | limit 3.8 g | verdict BROKE UP
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 1.323 m |r|max 3.512e+05 N governs 277
+       conv>=1e-3: elevUpD      conv 0.002667 m iters 60 max|u| 0.6685 m |r|max 70.67 N governs 59
+       conv>=1e-3: elevUpDuL    conv 0.02 m iters 60 max|u| 1.288 m |r|max 7954 N governs 34
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.4709 m |r|max 596.7 N governs 29
+       conv>=1e-3: elevDownDuL  conv 0.005409 m iters 60 max|u| 1.032 m |r|max 83.4 N governs 28
+       conv>=1e-3: elevDownDuR  conv 0.004067 m iters 60 max|u| 1.036 m |r|max 61.44 N governs 26
+       conv>=1e-3: elevUpDuR    conv 0.02 m iters 60 max|u| 1.284 m |r|max 7819 N governs 13
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 1.11 m |r|max 1.581e+05 N governs 0
+       1e-6<conv<1e-3: gSideR       conv 0.0002424 m iters 60 max|u| 0.1823 m governs 2
+       1e-6<conv<1e-3: gSideL       conv 0.0002424 m iters 60 max|u| 0.1823 m governs 0
  441 governed | Twin busher floats | tools/fixtures/test_copies/Twin_busher_floats_2.json | nb 731 | limit 3.8 g | verdict BROKE AT 6.68 g
        conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 1.17 m |r|max 8.659e+04 N governs 279
        conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 1.171 m |r|max 8.587e+04 N governs 162
+ 409 governed | risen_2026-12-04.json | builds/player/risen_2026-12-04.json | nb 345 | limit 3.8 g | verdict BROKE AT 5.93 g
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 7.622 m |r|max 1.795e+07 N governs 280
+       conv>=1e-3: elevUpD      conv 0.02 m iters 60 max|u| 2.428 m |r|max 2.567e+06 N governs 73
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 1.71 m |r|max 7.976e+05 N governs 56
+       conv>=1e-3: elevUpDuL    conv 0.02 m iters 60 max|u| 2.428 m |r|max 2.567e+06 N governs 0
+       conv>=1e-3: elevUpDuR    conv 0.02 m iters 60 max|u| 2.428 m |r|max 2.567e+06 N governs 0
+       conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 1.71 m |r|max 7.976e+05 N governs 0
+       conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 1.71 m |r|max 7.976e+05 N governs 0
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 6.912 m |r|max 1.593e+07 N governs 0
  407 governed | flydiy-build | tools/fixtures/build_v7_ultralight_2026-09-05.json | nb 409 | limit 3.8 g | verdict BROKE AT 6.01 g
        conv>=1e-3: elevUpD      conv 0.02 m iters 60 max|u| 0.8416 m |r|max 772.3 N governs 140
        conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 1.118 m |r|max 1.569e+04 N governs 82
@@ -210,6 +420,11 @@ Builds attempted: 64 (loaded and certified: 63; not loaded / errors: 1).
        conv>=1e-3: elevUpD      conv 0.02 m iters 60 max|u| 0.8407 m |r|max 4.847e+05 N governs 90
        conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 2.614 m |r|max 8.256e+05 N governs 37
        conv>=1e-3: elevUpDuR    conv 0.02 m iters 60 max|u| 0.8618 m |r|max 5.286e+04 N governs 26
+ 369 governed | beaver_2026-12-04.json | builds/player/beaver_2026-12-04.json | nb 465 | limit 3.8 g | verdict BROKE UP
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 2.281 m |r|max 1.226e+06 N governs 170
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.6123 m |r|max 1.273e+04 N governs 100
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 2.171 m |r|max 9.941e+05 N governs 87
+       conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 0.3703 m |r|max 1998 N governs 12
  342 governed | DC-3 (full size) | builds/candidates/dc3_2026-10.json | nb 621 | limit 3.8 g | verdict BROKE AT 12.90 g
        conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 2.82 m |r|max 7.9e+05 N governs 105
        conv>=1e-3: elevUpDuL    conv 0.01588 m iters 60 max|u| 1.163 m |r|max 8988 N governs 99
@@ -222,9 +437,44 @@ Builds attempted: 64 (loaded and certified: 63; not loaded / errors: 1).
  312 governed | Twin busher floats 4b | builds/candidates/Twin_busher_floats_4b.json | nb 649 | limit 3.8 g | verdict BROKE AT 14.60 g
        conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 1.269 m |r|max 3.573e+05 N governs 238
        conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 1.25 m |r|max 3.522e+05 N governs 74
+ 300 governed | lazair_2026-12-04.json | builds/player/lazair_2026-12-04.json | nb 456 | limit 3 g | verdict BROKE AT 9.79 g
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 2.637 m |r|max 1.624e+06 N governs 184
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 2.637 m |r|max 1.624e+06 N governs 116
+       conv>=1e-3: rollL        conv 0.003383 m iters 60 max|u| 0.4836 m |r|max 13.85 N governs 0
+       conv>=1e-3: side363R     conv 0.02 m iters 60 max|u| 0.01521 m |r|max 80.9 N governs 0
+       conv>=1e-3: side363L     conv 0.02 m iters 60 max|u| 0.01521 m |r|max 80.9 N governs 0
+       1e-6<conv<1e-3: elevUpD      conv 0.0002539 m iters 60 max|u| 0.07475 m governs 14
+       1e-6<conv<1e-3: elevUpDuL    conv 0.0002539 m iters 60 max|u| 0.07475 m governs 0
+       1e-6<conv<1e-3: elevUpDuR    conv 0.0002539 m iters 60 max|u| 0.07475 m governs 0
  300 governed | Twin busher floats 3 | tools/fixtures/test_copies/Twin_busher_floats_3.json | nb 747 | limit 3.8 g | verdict BROKE AT 9.37 g
        conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 1.212 m |r|max 8.218e+04 N governs 246
        conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 1.215 m |r|max 7.897e+04 N governs 54
+ 296 governed | Ruckus (round struts, jury) | tools/fixtures/test_copies/ruckus_struts_2026-11-10.json | nb 407 | limit 3.8 g | verdict BROKE AT 8.07 g
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 1.072 m |r|max 2.664e+04 N governs 188
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.463 m |r|max 162.6 N governs 86
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 1.076 m |r|max 2.362e+04 N governs 22
+       1e-6<conv<1e-3: elevUpD      conv 2.642e-05 m iters 60 max|u| 0.5541 m governs 83
+ 275 governed | minimax_2026-12-04.json | builds/player/minimax_2026-12-04.json | nb 371 | limit 3.8 g | verdict BROKE UP
+       conv>=1e-3: elevUpDuL    conv 0.02 m iters 60 max|u| 0.9894 m |r|max 1116 N governs 67
+       conv>=1e-3: elevUpD      conv 0.02 m iters 60 max|u| 0.9869 m |r|max 3552 N governs 63
+       conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 0.4759 m |r|max 180 N governs 34
+       conv>=1e-3: impactNoseL  conv 0.02 m iters 60 max|u| 0.1999 m |r|max 6596 N governs 31
+       conv>=1e-3: impactNoseR  conv 0.02 m iters 60 max|u| 0.1999 m |r|max 6596 N governs 30
+       conv>=1e-3: pullDq       conv 0.01556 m iters 60 max|u| 1.497 m |r|max 9101 N governs 25
+       conv>=1e-3: elevUpDuR    conv 0.0113 m iters 60 max|u| 0.9912 m |r|max 2333 N governs 12
+       conv>=1e-3: pullD        conv 0.02 m iters 60 max|u| 1.426 m |r|max 1.304e+04 N governs 6
+       conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 0.4685 m |r|max 143.4 N governs 6
+       conv>=1e-3: pullAq       conv 0.02 m iters 60 max|u| 1.015 m |r|max 3408 N governs 1
+       conv>=1e-3: pullA        conv 0.02 m iters 60 max|u| 0.9693 m |r|max 1171 N governs 0
+ 265 governed | pipistrel_starter_2026-12-04.json | builds/player/pipistrel_starter_2026-12-04.json | nb 495 | limit 3.8 g | verdict BROKE AT 6.06 g
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 1.12 m |r|max 1.526e+04 N governs 224
+       conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 0.7805 m |r|max 883 N governs 24
+       conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 0.3197 m |r|max 482.7 N governs 15
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 0.8265 m |r|max 1041 N governs 2
+       conv>=1e-3: pullAq       conv 0.001661 m iters 60 max|u| 0.3658 m |r|max 40.99 N governs 0
+       conv>=1e-3: gSideR       conv 0.02 m iters 60 max|u| 0.04469 m |r|max 512.9 N governs 0
+       conv>=1e-3: gSideL       conv 0.02 m iters 60 max|u| 0.04469 m |r|max 512.9 N governs 0
+       1e-6<conv<1e-3: elevUpDuL    conv 0.0004094 m iters 60 max|u| 0.8817 m governs 48
  230 governed | build | tools/fixtures/test_copies/_bench_fixture_build.json | nb 404 | limit 3.8 g | verdict BROKE AT 7.68 g
        conv>=1e-3: elevUpD      conv 0.02 m iters 60 max|u| 0.3123 m |r|max 1270 N governs 87
        conv>=1e-3: elevUpDuL    conv 0.02 m iters 60 max|u| 0.3703 m |r|max 1341 N governs 77
@@ -240,6 +490,10 @@ Builds attempted: 64 (loaded and certified: 63; not loaded / errors: 1).
        conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.1864 m |r|max 410.8 N governs 34
        conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 0.2037 m |r|max 1411 N governs 17
        conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 0.2939 m |r|max 1455 N governs 2
+ 160 governed | christen_eagle_2026-12-04.json | builds/player/christen_eagle_2026-12-04.json | nb 646 | limit 6 g | verdict BROKE AT 6.23 g
+       conv>=1e-3: elevUpDuL    conv 0.02 m iters 60 max|u| 0.2789 m |r|max 2322 N governs 96
+       conv>=1e-3: elevUpDuR    conv 0.02 m iters 60 max|u| 0.2788 m |r|max 2322 N governs 64
+       1e-6<conv<1e-3: elevDownD    conv 9.664e-06 m iters 60 max|u| 0.168 m governs 33
  152 governed | flydiy-build | tools/fixtures/test_copies/flydiy-build (3).json | nb 614 | limit 3.8 g | verdict BROKE AT 4.63 g
        conv>=1e-3: elevUpD      conv 0.02 m iters 60 max|u| 0.8858 m |r|max 89.47 N governs 152
  146 governed | pawnee | builds/candidates/pawnee (1).json | nb 404 | limit 3.8 g | verdict BROKE AT 6.11 g
@@ -260,6 +514,18 @@ Builds attempted: 64 (loaded and certified: 63; not loaded / errors: 1).
        conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 0.2077 m |r|max 784.3 N governs 56
        conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.1138 m |r|max 235.9 N governs 40
        conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 0.26 m |r|max 709.5 N governs 38
+ 132 governed | garage_lag_cub_wip.json | tools/fixtures/test_copies/garage_lag_cub_wip.json | nb 404 | limit 3.8 g | verdict BROKE AT 6.01 g
+       conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 0.2044 m |r|max 769.8 N governs 48
+       conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 0.2557 m |r|max 621.7 N governs 44
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.1158 m |r|max 262.3 N governs 38
+       conv>=1e-3: rollR        conv 0.001666 m iters 60 max|u| 0.05921 m |r|max 70.87 N governs 2
+ 122 governed | Minimax (derived: the user's 24 Nov build, the spec only - the prop aid's fixture) | tools/fixtures/test_copies/minimax_derived_2026-11-24.json | nb 457 | limit 3.8 g | verdict BROKE AT 14.26 g
+       conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 0.2031 m |r|max 90.61 N governs 46
+       conv>=1e-3: impactNoseL  conv 0.002421 m iters 60 max|u| 0.1135 m |r|max 664.4 N governs 36
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.184 m |r|max 60.3 N governs 24
+       conv>=1e-3: elevUpDuR    conv 0.01262 m iters 60 max|u| 0.2868 m |r|max 938.7 N governs 8
+       conv>=1e-3: impactNoseR  conv 0.002421 m iters 60 max|u| 0.1135 m |r|max 664.4 N governs 8
+       1e-6<conv<1e-3: rudRA        conv 0.0002275 m iters 60 max|u| 0.4994 m governs 115
  122 governed | mosquito | tools/fixtures/test_copies/mosquito.json | nb 481 | limit 3.8 g | verdict BROKE AT 5.39 g
        conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 0.2294 m |r|max 1803 N governs 63
        conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.2175 m |r|max 597.4 N governs 59
@@ -273,10 +539,23 @@ Builds attempted: 64 (loaded and certified: 63; not loaded / errors: 1).
        conv>=1e-3: pullAq       conv 0.02 m iters 60 max|u| 0.2581 m |r|max 94.2 N governs 0
        conv>=1e-3: rollR        conv 0.02 m iters 60 max|u| 0.1314 m |r|max 225.5 N governs 0
        1e-6<conv<1e-3: elevUpDuL    conv 1.314e-05 m iters 60 max|u| 0.9286 m governs 136
+ 113 governed | Spitfire (WIP) | tools/fixtures/test_copies/spitfire_wip_2026-10.json | nb 490 | limit 3.8 g | verdict BROKE UP
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 1.491 m |r|max 4.543e+04 N governs 99
+       conv>=1e-3: elevDownDuR  conv 0.003323 m iters 60 max|u| 0.8096 m |r|max 954.7 N governs 9
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.7029 m |r|max 1925 N governs 5
+       conv>=1e-3: impactNoseL  conv 0.02 m iters 60 max|u| 0.7721 m |r|max 5.252e+04 N governs 0
+       conv>=1e-3: impactNoseR  conv 0.02 m iters 60 max|u| 0.7721 m |r|max 5.252e+04 N governs 0
+ 112 governed | Tiger Moth (round body, open cockpits) | tools/fixtures/test_copies/tigermoth_2026-10.json | nb 685 | limit 3.8 g | verdict BROKE AT 5.34 g
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 0.1736 m |r|max 1011 N governs 57
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.1829 m |r|max 95.45 N governs 55
  110 governed | piperCub STOL | tools/fixtures/test_copies/stol_cub_kit.json | nb 404 | limit 3.8 g | verdict BROKE AT 6.02 g
        conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 0.1959 m |r|max 702.6 N governs 66
        conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.1066 m |r|max 227.5 N governs 44
        conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 0.1912 m |r|max 483.6 N governs 0
+ 110 governed | DC-3 study (full size, today's clamps) | tools/fixtures/test_copies/dc3_study_fullsize_2026-10-23.json | nb 535 | limit 3.8 g | verdict BROKE AT 5.53 g
+       conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 1.687 m |r|max 4.335e+04 N governs 62
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 1.677 m |r|max 3.932e+04 N governs 48
+       conv>=1e-3: crashFwd     conv 0.02 m iters 60 max|u| 0.06386 m |r|max 8153 N governs 0
  102 governed | piperCub | builds/candidates/cub_chord160.json | nb 404 | limit 3.8 g | verdict BROKE AT 6.01 g  ** REAL-FIGURES row (REAL-FIGURES-3)
        conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 0.215 m |r|max 884.2 N governs 54
        conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.124 m |r|max 279.9 N governs 48
@@ -294,16 +573,25 @@ Builds attempted: 64 (loaded and certified: 63; not loaded / errors: 1).
   66 governed | build | builds/pa18_floats_2026-10-23.json | nb 486 | limit 3.8 g | verdict BROKE AT 6.06 g
        conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 0.3026 m |r|max 1040 N governs 48
        conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 0.3223 m |r|max 1039 N governs 18
+  62 governed | mosquito | tools/fixtures/test_copies/mosquito_1.json | nb 481 | limit 3.8 g | verdict BROKE AT 5.08 g
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.2173 m |r|max 657.3 N governs 52
+       conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 0.2319 m |r|max 655.1 N governs 10
   62 governed | Cessna 172 | builds/cessna172r_2026-11-08.json | nb 495 | limit 3.8 g | verdict BROKE AT 6.50 g  ** VALIDATED(LB.VALIDATED metal)
        conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.3757 m |r|max 92.59 N governs 62
   61 governed | Carbon Cub SS with the belly pod | tools/fixtures/test_copies/carbon_cub_ss_pod.json | nb 417 | limit 3.8 g | verdict BROKE AT 5.99 g
        conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.1879 m |r|max 405.2 N governs 43
        conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 0.1989 m |r|max 1312 N governs 16
        conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 0.2963 m |r|max 405.7 N governs 2
+  60 governed | pa28_cherokee_2026-12-04.json | builds/player/pa28_cherokee_2026-12-04.json | nb 502 | limit 3.8 g | verdict BROKE AT 6.48 g
+       conv>=1e-3: elevUpDuL    conv 0.02 m iters 60 max|u| 0.3272 m |r|max 2363 N governs 52
+       conv>=1e-3: elevUpDuR    conv 0.02 m iters 60 max|u| 0.3053 m |r|max 2063 N governs 6
+       conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 0.1601 m |r|max 1268 N governs 2
   55 governed | Tiger Moth (round body, open cockpits) | builds/candidates/tigermoth_2026-10.json | nb 685 | limit 3.8 g | verdict BROKE AT 5.46 g
        conv>=1e-3: rudRA        conv 0.02 m iters 60 max|u| 0.1597 m |r|max 1347 N governs 55
   51 governed | jodelD112 | builds/candidates/jodel_geo.json | nb 502 | limit 3.8 g | verdict BROKE AT 6.06 g  ** REAL-FIGURES row (REAL-FIGURES: the D.112 wing)
        conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 0.2387 m |r|max 1159 N governs 51
+  51 governed | mosquito | tools/fixtures/test_copies/mosquito_3.json | nb 521 | limit 3.8 g | verdict BROKE AT 5.89 g
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.1139 m |r|max 277.7 N governs 51
   50 governed | Trimotor (three Rotax 912) | tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json | nb 408 | limit 3.8 g | verdict BROKE AT 5.96 g
        conv>=1e-3: impactNoseL  conv 0.02 m iters 60 max|u| 0.06584 m |r|max 1842 N governs 47
        conv>=1e-3: gSideR       conv 0.02 m iters 60 max|u| 0.06864 m |r|max 2726 N governs 2
@@ -318,6 +606,9 @@ Builds attempted: 64 (loaded and certified: 63; not loaded / errors: 1).
   48 governed | jodelD112 | builds/jodel_2026-09-20_corrected.json | nb 502 | limit 3.8 g | verdict BROKE AT 6.09 g  ** VALIDATED(LB.VALIDATED jodel)
        conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.1906 m |r|max 82.59 N governs 48
        1e-6<conv<1e-3: elevDownDuR  conv 1.276e-06 m iters 60 max|u| 0.2072 m governs 58
+  41 governed | Client Cub upgraded | builds/client_cub_upgraded_2026-11-13.json | nb 404 | limit 3.8 g | verdict BROKE AT 6.00 g
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.1628 m |r|max 452.7 N governs 41
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 0.257 m |r|max 708.7 N governs 0
   30 governed | Camel (round body, open cockpit) | builds/candidates/camel_2026-10.json | nb 659 | limit 3.8 g | verdict BROKE AT 6.59 g
        conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 0.1705 m |r|max 912 N governs 16
        conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.1595 m |r|max 156.9 N governs 14
@@ -326,8 +617,21 @@ Builds attempted: 64 (loaded and certified: 63; not loaded / errors: 1).
        conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.275 m |r|max 495.4 N governs 30
        conv>=1e-3: rollL        conv 0.02 m iters 60 max|u| 0.1267 m |r|max 572.3 N governs 0
        conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 0.2962 m |r|max 949.8 N governs 0
+  27 governed | Boat lab: Two-step hull | builds/boatlab/twoStep.json | nb 565 | limit 3.8 g | verdict BROKE UP
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.2422 m |r|max 93.89 N governs 27
   20 governed | B-ITES | builds/candidates/B-ITES.json | nb 470 | limit 3.8 g | verdict BROKE AT 13.51 g
        conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 0.1518 m |r|max 394.1 N governs 20
+  13 governed | Boat lab: Pylon tractor | builds/boatlab/pylonTractor.json | nb 565 | limit 3.8 g | verdict BROKE UP
+       conv>=1e-3: elevDownD    conv 0.02 m iters 60 max|u| 0.2398 m |r|max 134.1 N governs 13
+       conv>=1e-3: rudRA        conv 0.001615 m iters 60 max|u| 0.237 m |r|max 189.6 N governs 0
+  12 governed | mosquito | tools/fixtures/test_copies/mosquito_2.json | nb 485 | limit 3.8 g | verdict BROKE AT 4.92 g
+       conv>=1e-3: elevDownDuR  conv 0.02 m iters 60 max|u| 0.184 m |r|max 613.3 N governs 12
+       1e-6<conv<1e-3: pullDq       conv 0.0009239 m iters 60 max|u| 0.2685 m governs 5
+  10 governed | Client Cub on floats | builds/client_cub_floats_2026-11-13.json | nb 495 | limit 3.8 g | verdict BROKE AT 10.13 g
+       conv>=1e-3: rollR        conv 0.02 m iters 60 max|u| 0.1153 m |r|max 809 N governs 10
+       conv>=1e-3: elevDownDuL  conv 0.02 m iters 60 max|u| 0.1905 m |r|max 743.4 N governs 0
+       conv>=1e-3: elevDownDuR  conv 0.00192 m iters 60 max|u| 0.2841 m |r|max 68.59 N governs 0
+       conv>=1e-3: rudLA        conv 0.02 m iters 60 max|u| 0.2713 m |r|max 773.4 N governs 0
    8 governed | cessna172 | tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json | nb 467 | limit 3.8 g | verdict BROKE AT 6.22 g
        conv>=1e-3: elevUpDuR    conv 0.02 m iters 60 max|u| 0.2882 m |r|max 2138 N governs 8
    8 governed | JodelGlass | tools/fixtures/test_copies/composite_jodel_2026-10-07.json | nb 502 | limit 3.8 g | verdict BROKE AT 6.10 g
@@ -335,10 +639,22 @@ Builds attempted: 64 (loaded and certified: 63; not loaded / errors: 1).
    2 governed | Four (wing nacelles, four Rotax 912) | tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json | nb 413 | limit 3.8 g | verdict BROKE AT 6.03 g
        conv>=1e-3: gBrake       conv 0.02 m iters 60 max|u| 0.04482 m |r|max 2760 N governs 2
        conv>=1e-3: crashFwd     conv 0.02 m iters 60 max|u| 0.04902 m |r|max 709.7 N governs 0
+   0 governed | Lazair | tools/fixtures/test_copies/lazair_user_2026-11-24.json | nb 384 | limit 3 g | verdict BROKE AT 5.72 g
+       conv>=1e-3: gyro371a     conv 0.02 m iters 60 max|u| 0.05872 m |r|max 1481 N governs 0
+       conv>=1e-3: gyro371b     conv 0.02 m iters 60 max|u| 0.05836 m |r|max 1137 N governs 0
+       conv>=1e-3: gyro371c     conv 0.02 m iters 60 max|u| 0.05872 m |r|max 1481 N governs 0
+       conv>=1e-3: gyro371d     conv 0.02 m iters 60 max|u| 0.05836 m |r|max 1137 N governs 0
+       1e-6<conv<1e-3: elevUpD      conv 0.0002451 m iters 60 max|u| 0.05245 m governs 4
+       1e-6<conv<1e-3: elevUpDuL    conv 0.0002451 m iters 60 max|u| 0.05245 m governs 0
+       1e-6<conv<1e-3: elevUpDuR    conv 0.0002451 m iters 60 max|u| 0.05245 m governs 0
+   0 governed | cessna STOL | builds/cessna_stol_2026-12-07.json | nb 495 | limit 3.8 g | verdict BROKE AT 6.14 g
+       conv>=1e-3: rollL        conv 0.003182 m iters 60 max|u| 0.08018 m |r|max 265.8 N governs 0
    0 governed | Ruckus (standard) | builds/candidates/ruckus_std_2026-11-09.json | nb 383 | limit 3.8 g | verdict BROKE AT 6.21 g  ** REAL-FIGURES row (REAL-FIGURES (the user 12 Nov)
        1e-6<conv<1e-3: elevDownD    conv 4.084e-06 m iters 60 max|u| 0.1731 m governs 30
    0 governed | Ruckus | builds/candidates/ruckus_2026-11-09.json | nb 383 | limit 3.8 g | verdict BROKE AT 6.20 g  ** REAL-FIGURES row (REAL-FIGURES (the user 12 Nov)
        1e-6<conv<1e-3: pullD        conv 0.0008686 m iters 60 max|u| 0.1231 m governs 0
+   0 governed | Cessna 172 STOL kit | tools/fixtures/test_copies/cessna172r_stol_kit.json | nb 495 | limit 3.8 g | verdict BROKE AT 6.22 g
+       1e-6<conv<1e-3: elevDownDuR  conv 0.0005585 m iters 60 max|u| 0.4133 m governs 72
 
 == BUILDS WITH EVERY STATIC CASE CONVERGED (conv <= 1e-6) ==
    Stearman (round body, open cockpits) | builds/candidates/stearman_2026-10.json | limit 3.8 g | verdict BROKE AT 4.11 g
@@ -353,6 +669,12 @@ Builds attempted: 64 (loaded and certified: 63; not loaded / errors: 1).
    Push-pull (Skymaster layout) | tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json | limit 3.8 g | verdict BROKE AT 6.02 g
    cessnaMetal + belly pod | tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json | limit 3.8 g | verdict BROKE AT 6.06 g
    DC-3 study (0.62 scale) | tools/fixtures/test_copies/dc3_study_2026-10-23.json | limit 3.8 g | verdict BROKE AT 11.26 g
+   cessnaMetal STOL kit + elevator | tools/fixtures/test_copies/cessna172_stol_kit.json | limit 3.8 g | verdict BROKE AT 6.04 g
+   spitfire_wip_2026-12-04.json | builds/player/spitfire_wip_2026-12-04.json | limit 6 g | verdict BROKE AT 13.42 g
+   Boat lab: Aft blade pusher | builds/boatlab/aftBlade.json | limit 3.8 g | verdict BROKE UP
+   Boat lab: Twin on the hull | builds/boatlab/be103.json | limit 3.8 g | verdict BROKE AT 5.78 g
+   Boat lab: Tandem pylon push-pull | builds/boatlab/tandem.json | limit 3.8 g | verdict BROKE UP
+   Boat lab: Four bare engines | builds/boatlab/fourBare.json | limit 3.8 g | verdict BROKE AT 14.42 g
 
 == NOT LOADED / ERRORS (each with its reason, word for word) ==
    builds/cessna172r_floats_2026-11-08.json (from plane_lists n=52 (FILE MISSING)): file missing on disk
