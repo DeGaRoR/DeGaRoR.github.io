@@ -8,7 +8,7 @@ ROADLOD       | PASS                               | PASS                       
 PAVEMENT      | PASS                               | PASS                               | 
 PAVEXACT      | PASS                               | PASS                               | 
 PREMISES      | PASS                               | PASS                               | 
-FRAMECOST     | -                                  | -                                  | 
+FRAMECOST     | FAIL (15)                          | FAIL (15)                          | red on both
 INSTANT       | -                                  | -                                  | 
 BOOT          | -                                  | -                                  | 
 ROUNDTRIP     | -                                  | -                                  | 
@@ -23,3 +23,33 @@ ASSETS        | -                                  | -                          
 CONTACT       | -                                  | -                                  | 
 MEDIA         | -                                  | -                                  | 
 
+FRAMECOST A|   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+FRAMECOST A|   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+FRAMECOST A|   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+FRAMECOST A|   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+FRAMECOST A|   FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+FRAMECOST A|   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+FRAMECOST A|   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+FRAMECOST A|   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+FRAMECOST A|   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+FRAMECOST A|   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+FRAMECOST A|   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+FRAMECOST A|   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+FRAMECOST A|   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+FRAMECOST A|   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+FRAMECOST A|   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+FRAMECOST B|   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+FRAMECOST B|   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+FRAMECOST B|   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+FRAMECOST B|   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+FRAMECOST B|   FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+FRAMECOST B|   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+FRAMECOST B|   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+FRAMECOST B|   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+FRAMECOST B|   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+FRAMECOST B|   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+FRAMECOST B|   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+FRAMECOST B|   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+FRAMECOST B|   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+FRAMECOST B|   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+FRAMECOST B|   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
