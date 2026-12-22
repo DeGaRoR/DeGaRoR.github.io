@@ -24,3 +24,4 @@ L17: NOT RUN - whole line skipped: FLOATDUP (SKIPPED-BROWSER): node tools/run_ga
 L18: 2026-12-22T18:45:14Z -> 2026-12-22T18:54:23Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
 L19: 2026-12-22T18:54:26Z -> 2026-12-22T19:02:16Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PARKED
 L20: NOT RUN - whole line skipped: NOCONES (SKIPPED-BROWSER): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCONES
+L21: NOT RUN - whole line skipped: DMGCERTCOST (SKIPPED-BROWSER): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCERTCOST
