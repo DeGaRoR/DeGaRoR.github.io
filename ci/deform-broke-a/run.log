@@ -1,0 +1,25 @@
+== beaver_2026-12-04.json nodes 111 members 465
+ park: broken 0 bent 0 set 0.00 % crashed false 
+ roll: broken 0 bent 0 set 0.00 % crashed false 
+ turn: broken 16 bent 7 set 0.61 % crashed true a tail member broke first {"beam":370,"cls":"tail","t":3.1455999999996926,"seam":"fitting","grp":6,"how":"tension"}
+   3.15s #370 VX-TPB (tail) v 1.58
+   3.15s #357 VF-TPT (tail) v 1.58
+   3.15s #358 VF-TPB (tail) v 1.58
+   3.15s #359 VF-S7TL (tail) v 1.58
+   3.15s #360 VF-S7TR (tail) v 1.58
+   3.15s #361 VR-TPT (tail) v 1.58
+   3.15s #362 VR-TPB (tail) v 1.58
+   3.15s #363 VR-S7TL (tail) v 1.58
+   3.15s #364 VR-S7TR (tail) v 1.58
+   3.15s #365 VX-TPT (tail) v 1.58
+   3.15s #366 VX-TPB (tail) v 1.58
+   3.15s #367 VX-S7TL (tail) v 1.58
+   3.15s #368 VX-S7TR (tail) v 1.58
+   3.15s #369 VX-TPT (tail) v 1.58
+   3.15s #371 VX-S7TL (tail) v 1.58
+   3.15s #372 VX-S7TR (tail) v 1.58
+== pc6_drafting_2026-11-11.json nodes 124 members 517
+ park: broken 0 bent 0 set 0.00 % crashed false 
+ roll: broken 0 bent 0 set 0.00 % crashed false 
+ turn: broken 0 bent 1 set 7.04 % crashed false 
+### command exit 0
