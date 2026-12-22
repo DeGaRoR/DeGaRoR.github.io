@@ -1,5 +1,5 @@
-RUNNING a0-cut3-1: L05 of L26 started 2026-12-22T15:53:01Z
-counts: PASS 25 / FAIL 1 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 79 of 123
+RUNNING a0-cut3-1: L06 of L26 started 2026-12-22T15:53:24Z
+counts: PASS 37 / FAIL 1 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 67 of 123
 
 == one row per gate (verdict from its own GATE line):
   BOOT             | PASS   [L04.log]
@@ -31,18 +31,18 @@ counts: PASS 25 / FAIL 1 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   TREE             | PASS   [L05.log]
   WEATHER          | PASS   [L05.log]
   LOOKS            | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _looks_check.js:86 ok(ms < 1500, 'the field is made in the scene's build time')
-  BLDLIGHT         | (not run yet, line 6)
-  UPDATE           | (not run yet, line 6)
-  LAKEBED          | (not run yet, line 6)
-  PARTS            | (not run yet, line 6)
-  CGBAND           | (not run yet, line 6)
-  QSPARITY         | (not run yet, line 6)
-  RWYKIT           | (not run yet, line 6)
-  WORLDRENDER      | (not run yet, line 6)
-  STARTCHOOSER     | (not run yet, line 6)
-  GAMEPREM         | (not run yet, line 6)
-  WETFX            | (not run yet, line 6)
-  INTROSCENE       | (not run yet, line 6)
+  BLDLIGHT         | PASS   [L06.log]
+  UPDATE           | PASS   [L06.log]
+  LAKEBED          | PASS   [L06.log]
+  PARTS            | PASS   [L06.log]
+  CGBAND           | PASS   [L06.log]
+  QSPARITY         | PASS   [L06.log]
+  RWYKIT           | PASS   [L06.log]
+  WORLDRENDER      | PASS   [L06.log]
+  STARTCHOOSER     | PASS   [L06.log]
+  GAMEPREM         | PASS   [L06.log]
+  WETFX            | PASS   [L06.log]
+  INTROSCENE       | PASS   [L06.log]
   SCENEDETAIL      | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _scenedetail_check.js: assert(b-a<50) us per frame, measured with performance.now()
   POSTFX           | (not run yet, line 7)
   STRESS           | (not run yet, line 7)
