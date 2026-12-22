@@ -288,3 +288,8 @@ core /tmp/core_base.js PHYSICS_V 11 GEN_CERT_V 7, 135 builds
 89 (Test copy: Ruckus, round struts and jury): unsolved 0, held 0, over 1e6 N 0/407, largest 11 kN, 15.1 s
 84 (Test copy: Cub, garage-lag save): unsolved 0, held 0, over 1e6 N 0/404, largest 14 kN, 13.0 s
 97 (LS4-alike): unsolved 0, held 0, over 1e6 N 76/492, largest 4621 kN, 47.3 s
+98 (Test copy: light metal Cessna with the STOL kit): unsolved 0, held 0, over 1e6 N 0/452, largest 31 kN, 22.4 s
+99 (Test copy: Cessna 172 with the STOL kit): unsolved 0, held 0, over 1e6 N 0/495, largest 48 kN, 27.1 s
+100 (Test copy: the user's Lazair (Nov 24)): unsolved 0, held 0, over 1e6 N 0/384, largest 24 kN, 28.6 s
+101 (Test copy: the user's Minimax (Nov 24)): unsolved 0, held 0, over 1e6 N 0/457, largest 25 kN, 27.5 s
+102 (Beaver): unsolved 0, held 0, over 1e6 N 0/465, largest 419 kN, 28.3 s
