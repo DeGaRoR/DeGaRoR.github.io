@@ -24,7 +24,7 @@
 //          and nothing was ever drawn. (1) THE DOOR: the app behind the cover is inert (#ui, #edView) and #bGo refuses - no
 //          roll-out, the garage chain goes on. (2) THE NET: a Go past the door (BOOT.state read 'gone' for that one click, as any
 //          future path might) - the roll-out lands, the world is drawn: the loop started.
-//   hard   BOOT.opt.hard set to 1 ms as the boot reaches 'world' (the slow machine's case): the boot is NOT lifted while
+//   hard   BOOT.opt.hard set to 1.5 s as the boot reaches 'world' (the slow machine's case): the boot is NOT lifted while
 //          its chain still lands steps (G1995's watchdog) - it ends on its own ('ready'), never 'hard timeout'
 //
 //   node tools/_bootlift_check.js                       the gate (the three children, one after the other)
@@ -100,11 +100,20 @@ async function child(which) {
       gl: R && R.gl ? { renderer: R.gl.renderer, timer: R.gl.ext.EXT_disjoint_timer_query_webgl2 } : null, worst: R ? R.worst : null, text: D.text ? D.text().split(String.fromCharCode(10)).length : 0,
       restored: JSON.stringify(W.GFX ? W.GFX.get() : null) === g0, held: W.GFX && W.GFX.hw ? W.GFX.hw.state().ticks : null };
   } else if (which === 'hard') {
-    // as the boot reaches the world (its slowest steps ahead), the hard timeout shrinks to 1 ms: only a chain that has
-    // STOPPED moving may be lifted now
+    // as the boot reaches the world (its slowest steps ahead), the hard timeout shrinks to 1.5 virtual s, under the watchdog's
+    // first look (it looks every 2 s): only a chain that has STOPPED moving may be lifted from here on
     await P.until(() => reached(W, 'world'), V_MAX);
-    if (W.BOOT && W.BOOT.opt) W.BOOT.opt.hard = 1;
-    await P.until(() => W.BOOT.state === 'gone', V_MAX);
+    // (not 1 ms, as it was: boot.js lifts ANY chain at five times the timeout, the last resort (G1995), and 5 ms is past at
+    // the first look - that row passed only while the chain ended before any look, so it never read the rule it is named for.
+    // out.looks counts the looks taken past the timeout with the chain still running: none = the row proves nothing = red)
+    const HARD = 1500; out.looks = 0;
+    let armed = W.BOOT ? W.BOOT._watchArmed : 0;
+    if (W.BOOT && W.BOOT.opt) W.BOOT.opt.hard = HARD;
+    await P.until(() => {
+      const B = W.BOOT;
+      if (B._watchArmed !== armed) { armed = B._watchArmed; if (armed - B.opt.t0 >= HARD) out.looks++; }
+      return B.state === 'gone';
+    }, V_MAX);
     const L = bootLog(W);
     out.end = { state: W.BOOT.state, ready: L.some(e => e.k === 'ready'), fails: L.filter(e => e.k === 'fail').map(e => e.reason), steps: L.filter(e => e.k === 'step').map(e => e.id), vS: Math.round(P.clock.t / 1000) };
   } else if (which === 'under') {
@@ -175,7 +184,8 @@ function verdict(r) {
     ok(d.restored, 'diag: the graphics put back exactly as they were');
   }
   if (r.which === 'hard') {
-    ok(r.end.state === 'gone' && r.end.ready && !r.end.fails.some(f => /hard timeout/.test(f)), 'hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ' + JSON.stringify(r.end.fails) + ', ' + r.end.vS + ' virtual s)');
+    ok(r.end.state === 'gone' && r.end.ready && !r.end.fails.some(f => /hard timeout/.test(f)), 'hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ' + JSON.stringify(r.end.fails) + ', ' + r.end.vS + ' virtual s)');
+    ok(r.looks > 0 || !r.end.ready, 'hard: the watchdog looked past the timeout while the chain still ran (' + r.looks + ' looks: none = the row above proves nothing)');
   }
   ok(!r.errors.length, r.which + ': no page error (' + JSON.stringify(r.errors).slice(0, 300) + ')');
   return { lines, bad };

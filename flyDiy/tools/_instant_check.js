@@ -78,7 +78,10 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     // its way) get their frames, as in a browser, and each way is read once its tank has settled (noseSettled).
     // (Not TANK_AUTO_SYNC: that shapes inside the build and writes back mid-build - a path a browser never takes)
     W.requestAnimationFrame = fn => (fn && fn.name === 'tick' && W.TANK_NOSE_PENDING && W.TANK_NOSE_PENDING() ? W.setTimeout(fn, 16) : 0);
-    const noseSettled = () => P.until(() => !(W.TANK_NOSE_PENDING && W.TANK_NOSE_PENDING()), 60000);
+    // WS-260b (10 Dec): ...AND ONCE ITS CAPACITY IS WRITTEN BACK. The shaping's last slice asks for the commit 120 ms later
+    // (commitLater), and that commit puts the aeroplane back on the stand: a way read between the two was read under the
+    // tank before, and the next one under this tank. A browser's player never stops there; both ways wait for it alike
+    const noseSettled = () => P.until(() => !(W.TANK_NOSE_PENDING && W.TANK_NOSE_PENDING()) && !(W.TANK_COMMIT_PENDING && W.TANK_COMMIT_PENDING()), 60000);
     const hash = () => { try { return crypto.createHash('sha1').update(JSON.stringify(W.CAGE_JOIN.export())).digest('hex').slice(0, 16); } catch (e) { return 'ERR ' + e.message; } };
     log('== ' + bk + '  boot spec ' + hash() + '  chain ' + (W.CAGE_CHAIN ? (W.CAGE_CHAIN.ok ? 'ok' : 'NOT OK: ' + W.CAGE_CHAIN.why) + ', ' + W.CAGE_CHAIN.layers.length + ' layers' : 'absent'));
     // FLOAT-CG (GPS-STALL, 3 Nov): a floatplane's station after the load - GATE JOINPARITY's float row (gear.floats x/y),

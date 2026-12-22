@@ -322913,3 +322913,15 @@ row is red on the old source. Nothing drawn or planted changes; no setting chang
 - The user, 21 Dec, a laptop's first visit: "In a first visit, I'd want the cub latest version to be loaded, not the new plane menu." The garage already stood the plane list's Cub (row 1) on a fresh profile (BETA-TRIAGE, 3 Dec), but the first-launch chooser (new_plane.js, which holds the render loop) opened over it 400 ms after the boot.
 - Now garage.js sets window.GARAGE_FIRST_CUB_P at once on a fresh profile (true: the Cub is coming; false: no list, no row 1, a build saved meanwhile) and design_flow.js's first-launch door opens the chooser only on false. New Aeroplane stays one click away; the story starter, a career and NEWPLANE-LATE still keep it shut as before. ?newplane=1 asks for the Cub as ?firstcub=1 does. A plane list silent for 8 s (a stalled fetch) counts as no Cub: the chooser opens, and a late list stands no Cub under it (Assist).
 - GATE NEWPLANE 5 (new): both blocks lifted from the source and run on stubs. A first visit and a rig with ?newplane=1: the Cub, the chooser closed; no row 1 in the list, or a list that never answers: the chooser opens. On master 28eb53644 the first two are red (the Cub and the chooser both; the rig neither Cub nor closed chooser).
+## REDS-43: RED CHECKS, THE BATCH AFTER HOTFIX 204 (20 Dec 2026, A0 REDS; GATES INSTANT SIMWORKER-EDGES MICRO BOOTLIFT ROUNDTRIP TOUR ALTIPORT)
+
+In the game:
+- The editor's aeroplane follows the floor a commit moves (WS-260b, Garage's claude/ci/instant-sit-4): GATE INSTANT green.
+- The old hangar's step ('restore', 4981a7434, 13 Nov) runs inside the one loading (app.js bootTripStep 'world'), not in the first roll-out. GATE ROUNDTRIP's row for it is green. STILL RED there: roll-out 3 links 1 program (the shadow program of compileCraftShed, A0's) and the Cessna 172 uploads 22 MB in the first 40 frames after roll-out 1 (limit 16; the Cub is inside). Not traced.
+
+The checks:
+- SIMWORKER-EDGES: World's EDGES-HAND. The script steers clear of the parked cars (its 5 s with nothing held ran through them); stricter, rows HAND and AIR added.
+- MICRO: today's map lists are read from the save and its manifest.
+- BOOTLIFT 'hard': the timeout is 1.5 virtual s and the row counts the watchdog's looks past it. At 1 ms its last resort (five times it) was past at the first look, so any chain over 2 s was lifted. A watchdog made blind turns it red.
+- TOUR, ALTIPORT: the game's day is read from DAY_CLOCK, not 8 kt / 250 deg (1 kt / 131 deg since the user's 4 Dec default). The flights are unchanged; both gates stay red on the pilot's own rows.
+- tools/_mist_default_check.js (on no list): potato and retro have clouds since 4 Dec and take the cloud pass, laptop alone keeps the veil.
