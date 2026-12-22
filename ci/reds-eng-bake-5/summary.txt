@@ -5,4 +5,6 @@ bed6cad383e8b2fa611b71ffb1576dc3f6d561a8 OK, asis, 158 s, files 3
 47a8f900129f864b6811e8c3f73391b809ada9df OK, asis, 174 s, files 3
 1903e06825b107e68dee03ed8fe7a788ef18d851 OK, asis, 155 s, files 3
 580253c4e0fe8a3850fe61ff971515482a6e7728 OK, asis, 153 s, files 3
-totals: 6/111 SHAs processed: 6 OK, 0 non-zero write exit, 0 built, 6 asis, 0 worktree failures; RUNNING
+b9ce0e764a1870859e92f22738fc3a67cf223da6 OK, built, 175 s, files 3
+315efcaef9b1910dc7124726a07fe9af8f952a7f OK, built, 173 s, files 3
+totals: 8/111 SHAs processed: 8 OK, 0 non-zero write exit, 2 built, 6 asis, 0 worktree failures; RUNNING
