@@ -1,3 +1,5 @@
+HITBOX RE-RUN for reds-ws189-4m-1 (* A0 REDS) ref 24c3b4f7b [build], alone, 23:28-23:38Z: GATE HITBOX: PASS (462.5 s, jobs 3). The first run in reds-ws189-4m-1 was killed by the 22:46:54Z OOM (NO VERDICT), WORKER-10s fault.
+
 DONE 2026-12-22T23:38:15Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is run.log, the runner's own output run.log.
 HITBOX PASS
 
