@@ -226,13 +226,15 @@ const OBSTACLES = (() => {
       } else C = G.cells[gj * G.nx + gi];
       if (!C) return null;
     }
-    let best = Infinity, bx = 0, by = 0, bz = 0, any = false;
+    let best = Infinity, bx = 0, by = 0, bz = 0, any = false, bTd = 0, bHalf = 0, cut = false;   // REDS PROBE (never to land): WS189P
     const nC = C ? C.length : L.length;
     for (let c = 0; c < nC; c++) {
       const i = C ? C[c] : c, pc = L[i];
       if (!inBox(pc.bb, lx, y, lz) || sdist(pc, lx, y, lz) > 0) continue;
       any = true;
       const P = pc.planes, grounded = pc.bb[1] < 0.25;
+      let td = Infinity; for (let m = 0; m < P.length; m += 4) td = Math.min(td, P[m + 3] - (P[m] * lx + P[m + 1] * y + P[m + 2] * lz));
+      let pBest = Infinity, pm = -1;
       const noUp = y0 !== undefined && y0 < pc.bb[4], noDown = y0 !== undefined && y0 > pc.bb[1];
       for (let m = 0; m < P.length; m += 4) {
         const depth = P[m + 3] - (P[m] * lx + P[m + 1] * y + P[m + 2] * lz);
@@ -243,12 +245,19 @@ const OBSTACLES = (() => {
         let inner = false;
         for (let j = 0; j < L.length && !inner; j++) if (j !== i && inBox(L[j].bb, qx, qy, qz) && sdist(L[j], qx, qy, qz) < 0) inner = true;
         if (inner) continue;                                      // a face shared with the next piece is no way out
-        best = depth; bx = P[m]; by = P[m + 1]; bz = P[m + 2];
+        pBest = depth; pm = m;
       }
+      if (pm < 0) continue;
+      let lo = Infinity; const b = pc.bb; for (let c8 = 0; c8 < 8; c8++) lo = Math.min(lo, P[pm] * b[c8 & 1 ? 3 : 0] + P[pm + 1] * b[c8 & 2 ? 4 : 1] + P[pm + 2] * b[c8 & 4 ? 5 : 2]);
+      const half = (P[pm + 3] - lo) / 2;
+      if (globalThis.FLYDIY_WS189P && pBest > half) { cut = true; continue; }
+      if (pBest < best) { best = pBest; bx = P[pm]; by = P[pm + 1]; bz = P[pm + 2]; bTd = td; bHalf = half; }
     }
     if (!any) return null;
-    if (best === Infinity) { best = S.top - y; bx = 0; by = 1; bz = 0; }   // deep in a knot of pieces: over the top
-    return [bx, by, bz, best];
+    if (best === Infinity && cut) return null;                  // REDS PROBE: every allowed face past its piece's half: no push
+    if (best === Infinity) { best = S.top - y; bx = 0; by = 1; bz = 0; bTd = best; bHalf = Infinity; }   // deep in a knot of pieces: over the top
+    const q = [bx, by, bz, best]; q.td = bTd; q.half = bHalf; if (globalThis.FLYDIY_WS189T) globalThis.FLYDIY_WS189T.q = q;
+    return q;
   }
 
   // ---- A PARKED AEROPLANE FROM ITS OWN SPEC (G1060) -------------------------------------------------------------
@@ -513,7 +522,7 @@ const OBSTACLES = (() => {
       const q = penPieces(S, lx, py - rec.y0, lz, ly0); if (!q) return null;
       const o = out || [0, 0, 0], e = q[3] + MARGIN;
       o[0] = (q[0] * rec.c + q[2] * rec.s) * e; o[1] = q[1] * e; o[2] = (-q[0] * rec.s + q[2] * rec.c) * e;
-      if (o.length > 3) o[3] = q[3];
+      if (o.length > 3) o[3] = globalThis.FLYDIY_WS189P ? q.td : q[3];
       return o;
     }
     const i = Math.floor((lx - S.ox) / S.cell), j = Math.floor((lz - S.oz) / S.cell);
