@@ -1,0 +1,8 @@
+DONE reds-eng-write-1: script exit 0, END 0 is gate.log's last line.
+GATE ENGCONFIG: FAIL (on the written tree)
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+compare_before: pushpull, trimotor, four DIFFER from the saved files (exit 1); write: all 3 written (exit 0); compare_after: all 3 'the saved file is the bake' (exit 0); pin: exit 0
+diffstat: 3 files changed, 458 insertions(+), 208 deletions(-) (four 245, pushpull 219, trimotor 202 lines)
+the three written cards: fixtures/build_v10_engcfg_{pushpull,trimotor,four}_2026-10-22.json

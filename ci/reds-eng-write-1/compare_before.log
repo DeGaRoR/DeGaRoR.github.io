@@ -1,0 +1,4 @@
+pushpull: DIFFERS from the saved file (run --write after a deliberate change)
+trimotor: DIFFERS from the saved file (run --write after a deliberate change)
+four: DIFFERS from the saved file (run --write after a deliberate change)
+exit 1

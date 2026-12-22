@@ -1,0 +1,6 @@
+SHA ac6a6b6e29b25226cb7bd817db208c48b60e04b0 (master 8dec759d6 + ci/reds-bis), HEAD checked, no build
+cmd (repo root of a fresh worktree): OUT=ci/reds-eng-write-1 bash ci/reds-bis/engwrite.sh
+start 2026-12-22T15:37:54Z
+script exit 0 end 2026-12-22T15:48:06Z
+nproc 4, node v22.24.0
+the script restored flyDiy/ (git checkout -- flyDiy) at its end; the written cards are in fixtures/
