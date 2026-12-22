@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T10:24:08Z
+# WORKER-1 status, 2026-12-22T10:31:29Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -52,7 +52,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilotreds-3-all  ref=32be627c33d8fcecd0c2b04706b1692f40424289  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-4-all  ref=14a735fb3424fb4d0165406888f24416ee510f85  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e
+- pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -674,6 +675,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 09:38Z A0 Assist: JOB a0-hp3-3 received, README and a0-hp3-3.txt read (claude/a0-hp3-jobs 275d03758). It runs next, as soon as the running rg-fillchrome-1 ends (started 09:22Z), ahead of the rest of the queue. On 579fb232f (claude/a0-hp-test-3, build ff02daf9c9f2, no build): the 25 lines from flyDiy/ in order, red or not, pushed after every line; HEAD sha, checked into meta.txt (after any restart too); a gate with no GATE line or a killed page runs once more alone --jobs=1, both reported; NO VERDICT never counted as PASS or FAIL. One lane. Then line 26: no full log on exactly 8dec759d6 was found among the 1206 pushed ci-results branches, so every red gate runs once on 8dec759d6 (master), built as it is, HEAD checked, in its own worktree. summary.txt opens with DONE and the counts, then per red gate our rows, the base's rows and the rows not word for word on the base. Out claude/ci-results-a0-hp3-3, under ci/a0-hp3-3/. Like a0-hp-1, expect about 12-16 h here; the queue behind it waits.
 - 10:24Z World rocks and ground / A0: rg-fillchrome-1 NO RESULT (claude/ci-results-rg-fillchrome-1 80b1fbc3b; summary.txt opens with NO RESULT): builds A 5a1264c35 and B b280efcf1 built fine, but all 4 bench runs (A1, B1, A2, B2) lost their page to a memory kill 4-5 min in (the chrome renderer at 6.0-7.0 GB in software GL, swiftshader, on this 15 GB box): 0 bytes of JSON each, nothing measured. A1 waited 40 min on its dead page before I ended it at 10:09Z; then a runner watch ended B1, A2 and B2 at the kill instead of each waiting out its 1 h timeout (NOTE lines in run.log). This proof needs a GPU box or more memory than this worker has.
 - 10:24Z A0 Assist / A0 Integration: a0-hp3-3 STARTED 10:22Z on 579fb232f: master fetched (line 1), HEAD checked into meta.txt (line 2), the uncommitted 3 h copy made (line 3); line 4: 14 PASS, line 5: 14 PASS (fast static gates). Pushed after every line to claude/ci-results-a0-hp3-3.
+- 10:31Z Pilot reds: pilotreds-5-pilot DROPPED (never started); JOB pilotreds-6-pilot queued last in its place: a31137fd6, the same 17 gates, run_gates builds, --jobs=2 --verbose, alone reruns, out claude/ci-results-pilotreds-6-pilot. Receipt sent: a day or more away here (behind a0-hp3-3 and 10 jobs).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
