@@ -1,0 +1,26 @@
+# JOB a0-cut4-4: ref=4320f7a86ee187261baa56f78bc0d87eb6ba392f (claude/a0-cut4, BUILT: no build step); each line is one command, run from flyDiy/, in this order
+git fetch -q origin master:refs/remotes/origin/master   # FIRST: a fresh origin/master for COMMITHYGIENE
+test "$(git rev-parse HEAD)" = "4320f7a86ee187261baa56f78bc0d87eb6ba392f" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,WORLDRAIL,REFLOCK,BENCHREPORT,HWCOV,HISTORY,ENERGYBASE,FLIGHTEVIDENCE,LOADS,TUTORLOCK,STOREDRAW,PATCHBOUNDS,PROPS,SURF
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SEATS,FADES,ASSETBUDGET,DAY,REALREFS,STORAGE,ELEC,STORY,PLANETHUMB,WEARTAB,SKINMAT,TIPROW,PIERS,STRIPGROUND
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RWYLIGHTS,FIT,WATER,MASS,DRAFTING,CLOCK,QSCUT,LEAVES,DRAG,SNOWMUDFX,ANIMOTION,PLANELISTS,WORLD,FLOATSCLASSIC
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSTATE,GROUNDQUERY,SOILWET,NAV,FITMANUAL,SHOULDER,PARKING,PLAYER,NODUMMY,UISMOKE-PHONE,CERTGATES,MIXLEAD,FLOATKIT,KITHOST
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGN,PODEDITOR,PAVEMENT,ROCKS,MOUNT,DRAGROWS,LODS,PHONELAND,GEARFALL,BENCHTIME,MUDDEPOSIT,HULL,POSEBACK,DASH
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AIDS,FLIGHTQ,WHEELSIZE,PILOTCANFLY,HOTHIGH,PREMISES,SKIS,BENCH,SOFTGROUND,TAILSKIN,WATERDAMP,STAGES,FENCES,DMGTYRE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,PHONETAP,PRECISE,GARAGERES,DMGGLASS,LINKFLEX,JOINPARITY,COVERBOOT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,TAKEOFF
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
