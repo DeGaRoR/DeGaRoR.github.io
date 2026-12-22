@@ -1,5 +1,5 @@
 RUNNING — partial: 0 gates printed so far (of 508 jobs)
-last progress: [run_gates] 12/508 jobs done · running RADIALDIV 408 s, TOW/0 359 s
+last progress: [run_gates] 24/508 jobs done · running DESTTO/1 257 s, DESTTO/2 50 s
 heatnet-5 on ef4dc56ab: PASS 0 / FAIL 0 / NO VERDICT 0 of 0 gates; red on the branch only: none
 
 == verdict per gate ==
