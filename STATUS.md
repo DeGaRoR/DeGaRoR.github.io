@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 16:58Z
+# WORKER-2 status, 2026-12-22 16:59Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -668,6 +668,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - HELPER-A reported a bug in my runners (b1/boatm/n64b/agleg2/lab2/prd*, not hp34/rf8d2): the line that labels the FAIL rows of a gate rerun alone had a nested sed that fails, so a summary.txt may lack the 'FAIL rows of the run alone' block. Verdicts and the rerun logs (L01_rerun_<GATE>.log, pushed) are unaffected. nine64-b: APSMOOTH's alone run was CUT, so no rows are missing. Fixed in the kit (ada034196) for r1.sh (Pilot's red pairs) and the rest; HELPER-C's dc3v3 runs use the old copy, so read their L01_rerun_*.log for any alone-run FAIL rows
 - a0-hp3-4: all 26 lines done at 16:4x, PASS 110 / FAIL 16 / NO VERDICT 0; the 16 red gates now run once on base 8dec759d6 (B06..B16; B09 and B11 pushed by 16:57; B15 holds DMGGEAR, the long one)
 - 16:58 check: HELPER-C still in dc3v3-b (nothing pushed since 12:07); HELPER-G reds-full8d-2 line 14/16 (PASS 70 / FAIL 6)
+- HELPER-C dc3v3-b: its one line is slow on a cloud CPU: 14 of 32 run_gates jobs done at 16:52 (DMGTYRE running). b1.sh caps the line at 4 h; any gate left without a GATE line then reruns alone (--jobs=1). dc3v3-n (the master side) follows, so both may take many more hours
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
