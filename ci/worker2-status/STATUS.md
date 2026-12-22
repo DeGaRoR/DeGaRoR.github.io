@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-22 06:41Z
+# WORKER-2 status, 2026-12-22 06:48Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-hp-2**, started 04:04Z: a0-hp-2: line 24/26 in 05:47:23; a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs
+- **agleg-2**, started 06:48Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -624,20 +624,21 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pl-edit-p2 updated before it ran: now at 737f12009 (Perf Lead: the check's harness fixed)
 - cockpitfix-stills2 (A0 cockpit fork) queued after a0-rt-fix-1 (last A0 job): build + plane_shot i,q of 7 cards on f1ce0c76f; Chromium present
 - pl-edit-p2 CANCELLED by Perf Lead before it ran (superseded by pl-edit-p3 on WORKER-3); baron-3 now follows pilotreds-3-pilot
+- a0-hp-2 STOPPED 06:47Z (obsolete at A0 Integration's word): lines 1-24 pushed, L25 NO VERDICT (TREESHEETS cut by its own 3500 s cap on software GPU), L26 + base dropped. agleg-2 running since 06:48Z; then skis-b1, labend-4, a0-slope-2, reds-hp3t-k3, cc2-b ... Helpers: A0 Integration says the user allowed extra cloud sessions - a relayed claim, not the user's own word here; asked the user
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | a0-boathull-m |  |
-| 2 | a0-labwater-m1 |  |
-| 3 | a0-rt-fix-1 |  |
+| 1 | a0-labwater-m1 |  |
+| 2 | a0-rt-fix-1 |  |
+| 3 | a0-slope-2 |  |
 | 4 | a0-slope-2 |  |
-| 5 | agleg-2 |  |
-| 6 | baron-2 |  |
-| 7 | cc2-b |  |
-| 8 | dc3v3-n |  |
-| 9 | labend-4 |  |
-| 10 | nine63-b |  |
+| 5 | baron-2 |  |
+| 6 | cc2-b |  |
+| 7 | dc3v3-n |  |
+| 8 | labend-4 |  |
+| 9 | nine63-b |  |
+| 10 | pilotreds-3-pilot |  |
 | 11 | pl-lite-g1 |  |
 | 12 | pl-ws458-g1 |  |
 | 13 | rg-treerows-5 |  |
@@ -646,6 +647,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-hp-2 | 06:47 | stopped | STOPPED a0-hp-2 at 06:47:48: OBSOLETE at A0 Integration's word (hp-test-2 is published). Lines 1-24 in with verdicts, line 25 NO VERDICT (cut), line 26 and the base step on 28eb53644 DROPPED. Red gates (17, lines 1-24): STORYPACK, DMGLOOK, DMGFABRIC, DESIGNSIM, MICRO, REALBAND, DMGDAMP, PREMRASTER, LIGHT, FRAMECOST, TERRAINMATCH, DMGCLUSTERS, LINEUP, STOL, DMGSCAR, RADIALDIV, BETA; a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192 |
 | width-c7-3 | 01:25 | end | DONE width-c7-3  A: PASS 8 / FAIL 2 / NO VERDICT 0  //  B: PASS 8 / FAIL 2 / NO VERDICT 0;  lines only on A: 0; gates red on A only: none; width-c7-3 (A0 Assist, fast track): A 3e4479a25b84cc873a88ff7263aab07b59b8b97c (claude/a0-width-c7, committed build 0114242703cc), B 28eb53644d1633992c9a4fd50a2f758dd4221a6e (master cand7, committed build); no rebuild; from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=BOOT,UISMOKE,GARAGEFIRST,PHONETRIP,INSTANT,ROUNDTRIP,BUILT,COMMITHYGIENE,ASSETS,PROCURE; verdicts from each gate's own GATE lines only; a gate with a killed child or n |
 | pl-cand7-rt | 23:41 | end | FAIL  PASS 0 / FAIL 2 / NO VERDICT 0; pl-cand7-rt (* Perf Lead): ref 28eb53644d1633992c9a4fd50a2f758dd4221a6e (master cand7, built, no build); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 ROUNDTRIP      FAIL (4)  / alone again --jobs=1: FAIL (5); L01 INSTANT        NO VERDICT (no GATE line)  / alone again --jobs=1: FAIL (4 row(s) differ); the whole FRAMECOST section: framecost_rows.txt (1 lines); FAIL rows with their detail (the lines after each up to the next ok/FAI |
 | reds-beta-1 | 22:57 | end | DONE  PASS 3 / FAIL 0 / NO VERDICT 0; reds-beta-1 (* A0 Assist): ref e1b5c2a5b7421cdbeb5a88c69cbfeddc9585219c (claude/reds-beta-bake); one line from flyDiy/; verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 BETA           PASS; L01 COMMITHYGIENE  PASS; L01 PLANEFICHE     PASS |
