@@ -1,0 +1,6 @@
+job pl-edit-a-dc3 r3 (* Perf Lead, FORK-EDIT: 'the harness changed'; run 2 on 8ae2cdc9c was stopped before it started and has no verdict)
+ref 46dae0de7a840455eb457e5612d579cc459a3d71 (claude/perf-editlocal-1 tip); worktree rev-parse 46dae0de7a840455eb457e5612d579cc459a3d71
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+nproc 4; node v22.23.5; ALONE: nothing else runs on WORKER-4 beside it
+build: cd flyDiy && node tools/build.js exit 0, 2026-12-22T20:54:09Z - 2026-12-22T20:54:12Z (not committed)
+check: cd flyDiy && node --max-old-space-size=8192 tools/_instant_pick_check.js --builds dc3 --all  start 2026-12-22T20:54:12Z

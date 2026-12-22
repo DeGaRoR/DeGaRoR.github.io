@@ -1,0 +1,6 @@
+RUNNING pl-edit-a-dc3 r3 on 46dae0de7 (claude/perf-editlocal-1): no GATE line yet
+rows printed so far:  (same as before: , DIFFER: )
+
+== every DIFFER row (word for word) ==
+
+== FAIL lines ==
