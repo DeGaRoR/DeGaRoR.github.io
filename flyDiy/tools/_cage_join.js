@@ -1825,7 +1825,10 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
                               ...(Math.round(+P.hullTipPlane || 0) === 1 && +P.w2On ? { plane: 1 } : {}) },   // (HULL-B45)
                        ...(+P.hullSpon ? { spon: { on: 1, mode: Math.round(+P.hullSpon) === 1 ? 'stub' : Math.round(+P.hullSpon) === 3 ? 'root' : 'float', kg: +P.hullSponKg, y: +P.hullSponY, x: +P.hullSponX, w: +P.hullSponW,
                                                    c: +P.hullSponC, k: +P.hullSponK, t: +P.hullSponT } } : {}) };
-            const sF = TB.sta.find(s => s.x === 0) || TB.sta[0];
+            // (A0-BOATHULL: the step's row as the frame reads it - HYDRO.sectionOf(HP, -1e-9), the forebody's last row at the step.
+            // `x === 0` with no exact 0 in the raw table fell back to the BOW row (the Seawind: a gunwale 7.5 cm lower there, the boat
+            // drawn +6 cm over its floated keel, GATE BOATLAB B4); the nearest row at or ahead of the step is the step's)
+            const sF = TB.sta.reduce((q, r) => r.x <= 1e-6 && (!q || r.x > q.x) ? r : q, null) || TB.sta[0];
             // A0-BOATHULL (the user, 22 Dec: the lab's boats "hover 1 m over the water in game"): the frame's mains on a hull are
             // the step's GUNWALES (61_gen_frame.js: DL[2]/DR[2] at yS + yd), so the calibration's point is the gunwale (deckY);
             // pairing them with the chine (yc) drew every pure hull yd - yc (~0.59 m) over its flown keel. chineY stays for the record
