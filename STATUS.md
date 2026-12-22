@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T06:01:00Z)
+# WORKER-3 status (2026-12-22T06:06:01Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1192,6 +1192,8 @@ QUEUE PLACES (WORKER-3, 05:45Z): box: a0-hp-3 (line 19 of 25, then the base run)
 QUEUE PLACES (WORKER-3, 05:55Z): box: a0-hp-3's SKISEL line (running); cars-hf-2 (LANDING, slotted next); then a0-hp-3 (lines 20-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 a0-boathull-d-b; 8 pl-certpace-g1; 9 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 10 pilot-nine63-wind; 11 snow-cook-1; 12 pilotreds-2-master; 13 deform-tailcap-a; 14 openfus1-gates; 15 openfus1-master. Side lane: openfus4-shots2 (after cars-hf-2).
 [06:01Z] * A0 Assist: cars-hf-2 DONE (05:58-06:00Z on the box), 0c65aac24 BUILT AS COMMITTED (build f78a66a730ee): PASS 5 / FAIL 0 / NO VERDICT 0; rows only on the ref: 0. "GATE UISMOKE: PASS", "GATE BOOT: PASS", "GATE GARAGEFIRST: PASS", "GATE UISMOKE-PHONE: PASS", "GATE PHONETRIP: PASS"; BATTERY: PASS, exit 0. No red, so no master run. Everything is on claude/ci-results-cars-hf-2 (b1.log, summary.txt, meta.txt); the last commit ends DONE.
 QUEUE PLACES (WORKER-3, 06:01Z): box: a0-hp-3 (lines 20-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 a0-boathull-d-b; 8 pl-certpace-g1; 9 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 10 pilot-nine63-wind; 11 snow-cook-1; 12 pilotreds-2-master; 13 deform-tailcap-a; 14 openfus1-gates; 15 openfus1-master. Side lane: openfus4-shots2 (starting now).
+[06:06Z] * Planes: planes-finkeel-a3 (72527483c, the fin-keel merge onto master b9fafbf67) and planes-finkeel-m3 (master b9fafbf67) taken, queued on the box last in arrival order (places 16 and 17). Each is built first (uncommitted, never pushed; the merge's built files are master's, so it must be rebuilt). Your commands from the repo root (node flyDiy/tools/run_gates.js --jobs=2 --verbose --only=...), 13 gates on a3 (FINKEEL is only on the branch), 12 on m3, in batches of 6 with a push after each. GEOPARITY runs (Chromium is here); a gate with no GATE line is NO VERDICT. Once m3 is pushed, the by-name table goes at the end of a3's summary.txt and is pushed on claude/ci-results-planes-finkeel-a3. It gives each gate's verdict on both sides and its red rows as both / ONLY BRANCH / only master, word for word.
+QUEUE PLACES (WORKER-3, 06:06Z): box: a0-hp-3 (lines 20-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 a0-boathull-d-b; 8 pl-certpace-g1; 9 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 10 pilot-nine63-wind; 11 snow-cook-1; 12 pilotreds-2-master; 13 deform-tailcap-a; 14 openfus1-gates; 15 openfus1-master; 16 planes-finkeel-a3; 17 planes-finkeel-m3. Side lane: openfus4-shots2 (running).
 
 ## Running now
 a0-hp-3
@@ -1230,7 +1232,9 @@ a0-hp-3
 31. openfus1-gates - 392d1499e72fe71db7f6f79a385573913ad3200e (392d1499e), build
 32. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
 33. openfus4-shots2 - 3211d7e8b3656fddfbee3bb485652b3182f9c5b1 (3211d7e8b), build
-34. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+34. planes-finkeel-a3 - 72527483cc79 (72527483c), build
+35. planes-finkeel-m3 - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
+36. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
