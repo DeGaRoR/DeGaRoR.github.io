@@ -1,0 +1,41 @@
+=== GARAGEBUGS-PAGE ===
+WS-147 a view changes only by its own control (the real garage, SwiftShader)
+  ok   WS-147: the garage booted and the probe ran  ()
+  ok   WS-147 (every view ON): the views are set by their own controls  ({"interior":true,"xray":1,"xrayBox":true,"cutaway":true,"ghostBox":true,"cowlA":0.15})
+  ok   WS-147 (every view ON): the Controls selected in the tree - no view moved  ()
+  ok   WS-147 (every view ON): a controls row edited (stick fwd) - no view moved  ()
+  ok   WS-147 (every view ON): the Engine selected in the tree - no view moved  ()
+  ok   WS-147 (every view ON): the livery (finish) tab - no view moved  ()
+  ok   WS-147 (every view ON): the Engine selected again, in the livery tab - no view moved  ()
+  ok   WS-147 (every view ON): the shape tab again - no view moved  ()
+  ok   WS-147 (every view ON): a rebuild - no view moved  ()
+  ok   WS-147 (every view OFF): the views are set by their own controls  ({"interior":false,"xray":0,"xrayBox":false,"cutaway":false,"ghostBox":false,"cowlA":1})
+  ok   WS-147 (every view OFF): the Controls selected in the tree - no view moved  ()
+  ok   WS-147 (every view OFF): a controls row edited (stick fwd) - no view moved  ()
+  ok   WS-147 (every view OFF): the Engine selected in the tree - no view moved  ()
+  ok   WS-147 (every view OFF): the livery (finish) tab - no view moved  ()
+  ok   WS-147 (every view OFF): the Engine selected again, in the livery tab - no view moved  ()
+  ok   WS-147 (every view OFF): the shape tab again - no view moved  ()
+  ok   WS-147 (every view OFF): a rebuild - no view moved  ()
+  ok   WS-253: no garage row's widget leaves its row (the shape tab, the finish tab with a sticker open)  ( (rows 48))
+  ok   WS-253b: the sticker's twelve mark buttons show their pictures, not numbers  (buttons 12, with a picture 12 (-27 on the desktop: numbers - the fill ran before the buttons were made))
+  ok   LOAD-WAIT: the wait card is up the moment a plane is picked (a file)  ()
+  ok   LOAD-WAIT: ...still up when the build starts, a frame painted before it  ({"shown":true,"frames":4,"look":{"name":"load_wait_probe","dots":3,"an":["running:opacity","running:opacity","running:opacity"],"px":17,"edge":"5px","box":[22,977,308,1030],"vw":1920,"vh":1080}})
+  ok   LOAD-WAIT: ...and gone once the plane stands  (after: false)
+  ok   WS-248: the card is 17 px, amber-edged, with the plane’s name  ({"name":"load_wait_probe","dots":3,"an":["running:opacity","running:opacity","running:opacity"],"px":17,"edge":"5px","box":[22,977,308,1030],"vw":1920,"vh":1080})
+  ok   WS-248: ...three dots, each pulsing on opacity alone (a compositor animation)  (["running:opacity","running:opacity","running:opacity"])
+  ok   WS-248: ...in the bottom-left corner, off the middle of the view (GATE CARDS)  ([22,977,308,1030])
+  ok   WS-248: ...and no dot animation left once the card is gone  (left 0)
+TANK-LOOP no rebuild without a hand, the skin as its box says (the real garage, SwiftShader, a water tank)
+  ok   TANK-LOOP: the garage booted with a water tank, the bench ran, the probe ran  (water tanks 1)
+  ok   TANK-LOOP: after one drag the build is synced once and saved once  (whole-spec updates 0, commits 1, bench passes 1, builds 1 (the master: 4, 5, 6, 8 on the user's DC-3))
+  ok   TANK-LOOP: then nothing rebuilds without a hand (20 s)  (builds 0, updates 0, commits 0)
+  ok   TANK-LOOP: see inside ticked, the skin faded  ({"box":true,"xray":1,"faded":43})
+  ok   TANK-LOOP: ...and after the drag and its re-check the skin is still as the box says  ({"box":true,"xray":1,"faded":43} (the master: the box ticked, xray 0, the faded meshes 40 -> 8))
+GATE GARAGEBUGS-PAGE: PASS
+
+──────── summary ────────
+GARAGEBUGS-PAGE PASS   332.7 s
+total            332.7 s
+
+BATTERY: PASS
