@@ -1,6 +1,6 @@
-2026-12-22T17:41:46Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 146/507 at 17:41Z) | ON HELPERS: derived106-1 ; pilotreds-7-b since 16:12Z ; cards-a4 since 17:40Z | WAITING FOR A HELPER SLOT (start refused: session limit; started as soon as a helper ends): cards-b4, cards-ma4, cards-mb4
-QUEUE PLACES: 1 derived106-1 / 2 pilotreds-7-b / 3 cards-a4 (running on helpers) / 4 cards-b4 / 5 cards-ma4 / 6 cards-mb4 (waiting for a slot)
+2026-12-22T17:54:19Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 154/507 at 17:54Z) | reds-jp5-2 since 17:54Z HERE (browser page, ~6 min, nice 10) | ON HELPERS: derived106-1 ; pilotreds-7-b since 16:12Z ; cards-a4 since 17:40Z | WAITING FOR A HELPER SLOT (start refused: session limit): cards-b4, cards-ma4, cards-mb4
+QUEUE PLACES: 1 reds-jp5-2 (here) / 2 derived106-1 / 3 pilotreds-7-b / 4 cards-a4 (helpers) / 5 cards-b4 / 6 cards-ma4 / 7 cards-mb4 (waiting for a slot)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
