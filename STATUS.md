@@ -1,11 +1,12 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T18:07:56Z (UTC)
+- updated: 2026-12-22T18:24:32Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
+- reds-ws189-k150 (from * A0 REDS, e766b0703, built): ksweep.sh K 1.5 x D 1.0..2.0, running HERE since 18:24Z beside the bisect. out: claude/ci-results-reds-ws189-k150
 - reds-dsim-bis-2 (from * A0 REDS, 903e53373 claude/reds-bis): bisect round 2 (GOODS c2d1b7081 46388ff18 d7e181f4e, BAD 37dd63efe = hotfix 166), running HERE since 18:07Z in its own worktree (no helper was awake). out: claude/ci-results-reds-dsim-bis-2
 - rg-snow-1 (from * World · rocks & ground, A 1e5ac706a claude/snow-detail-1 built; B master b9fafbf67 only for A's reds): 22 gates, all in run_gates and all node (SPLAT goes to Chrome only with --gpu, which run_gates doesn't pass). Handed to the baron-1 helper at 17:08Z. out: claude/ci-results-rg-snow-1
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
@@ -15,7 +16,7 @@
 - ninefl-4 (from * Pilot, 086f9be7e claude/nine-strips-flare, built): pilot_trace ultralight --stand, then PILOT,WS109,STOL,NINESTRIPS,TOUR,APSIMTIME --jobs=2 (all node, checked). Handed to the reused heads-1 helper at 14:49Z. out: claude/ci-results-ninefl-4
 
 ## Queue (in order)
-- planes-ws518-a2 (from * Planes, 933085da1 claude/planes-ws518-slice, built): the same 13 gates + CARDS SKIPPED-BROWSER, HERE after b1 (one at a time, on * Planes' word); a2 vs b1 summary. out: claude/ci-results-planes-ws518-a2
+- planes-ws518-a2 (from * Planes): ON HOLD on * Planes' word (the slice moved again; the final ref follows). b1 finishes first.
 
 ## Finished
 - planes-ws518-a1 (from * Planes, d1048070d): STOPPED at 18:07Z on * Planes' word (superseded by a2). Kept as it stood: STOL, GEN, UISMOKE PASS; the rest no verdict. out: claude/ci-results-planes-ws518-a1
