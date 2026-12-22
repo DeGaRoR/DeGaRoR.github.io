@@ -10,6 +10,8 @@ LINE 03/27 start 02:32:39, from flyDiy/: node -e "const f=require('fs');const a=
 LINE 03 exit 0, 0 s | 
 LINE 04/27 start 02:32:41, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOOT,TREEPACKJS,HANGARVIEW,BEACON,GARAGEFIRST,REFBLOCK,SCENES,RAIN,ENGINEDIALS,ROUTES,PILOTS,ROADLOD,REF,GEAR
 LINE 04 exit 0, 2 s | 14 GATE lines, 0 FAIL
+LINE 05/27 start 02:32:46, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TARR,BOOMBOX,UILAYER,OBSTFRAME,ATMOS,MEDIA,SINKVIS,GROUNDLIB,STRUT,BUGPILL,MIRROWN,DUST,TREE,WEATHER
+LINE 05 exit 1, 19 s | 14 GATE lines, 1 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 04: GATE BOOT: PASS
@@ -26,20 +28,21 @@ LINE 04 exit 0, 2 s | 14 GATE lines, 0 FAIL
   ROADLOD          PASS       line 04: GATE ROADLOD: PASS
   REF              PASS       line 04: GATE REF: PASS
   GEAR             PASS       line 04: GATE GEAR: PASS
-  TARR             NOT RUN YET (line 05)
-  BOOMBOX          NOT RUN YET (line 05)
-  UILAYER          NOT RUN YET (line 05)
-  OBSTFRAME        NOT RUN YET (line 05)
-  ATMOS            NOT RUN YET (line 05)
-  MEDIA            NOT RUN YET (line 05)
-  SINKVIS          NOT RUN YET (line 05)
-  GROUNDLIB        NOT RUN YET (line 05)
-  STRUT            NOT RUN YET (line 05)
-  BUGPILL          NOT RUN YET (line 05)
-  MIRROWN          NOT RUN YET (line 05)
-  DUST             NOT RUN YET (line 05)
-  TREE             NOT RUN YET (line 05)
-  WEATHER          NOT RUN YET (line 05)
+  TARR             PASS       line 05: GATE TARR: PASS
+  BOOMBOX          PASS       line 05: GATE BOOMBOX: PASS
+  UILAYER          PASS       line 05: GATE UILAYER: PASS
+  OBSTFRAME        PASS       line 05: GATE OBSTFRAME: PASS
+  ATMOS            PASS       line 05: GATE ATMOS: PASS
+  MEDIA            FAIL       line 05: GATE MEDIA: FAIL
+        FAIL index.html is 7.01 MiB gzipped against a declared 7 MiB budget — the first load is getting heavy for a player
+  SINKVIS          PASS       line 05: GATE SINKVIS: PASS
+  GROUNDLIB        PASS       line 05: GATE GROUNDLIB: PASS
+  STRUT            PASS       line 05: GATE STRUT: PASS
+  BUGPILL          PASS       line 05: GATE BUGPILL: PASS
+  MIRROWN          PASS       line 05: GATE MIRROWN: PASS
+  DUST             PASS       line 05: GATE DUST: PASS
+  TREE             PASS       line 05: GATE TREE: PASS
+  WEATHER          PASS       line 05: GATE WEATHER: PASS
   LOOKS            NOT RUN YET (line 06)
   BLDLIGHT         NOT RUN YET (line 06)
   UPDATE           NOT RUN YET (line 06)
@@ -136,4 +139,4 @@ LINE 04 exit 0, 2 s | 14 GATE lines, 0 FAIL
   TOW              NOT RUN YET (line 25)
   RWYTREES         NOT RUN YET (line 26)
 
-SO FAR: PASS 14 / FAIL 0 / NO VERDICT 0
+SO FAR: PASS 27 / FAIL 1 / NO VERDICT 0
