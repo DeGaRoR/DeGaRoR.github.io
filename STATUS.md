@@ -1,12 +1,13 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T10:19:04Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 16.18 13.04 10.56
+- State: ALIVE. Updated: 2026-12-22T10:20:01Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 16.92 13.76 10.96
 
 ## Running now (here)
 Landing lanes first (A0 / ready candidates):
 - E1: openfus-touch-c (A0 via * Garage, first in line) ref=94675a5e9 [build] GATES_CORE=1, 47 gates --jobs=2, then INSTANT alone (~10 GB) -> claude/ci-results-openfus-touch-c
-    SKIPPED-BROWSER: PRECISE (plane_shot.js -> headless Chromium), SHEETWORKER (drives Chrome) - DECLINED, though the job asked to run its browser gates "on your Chromium": this worker is node only. ROLLANIM and SIMWORKER run; their wall-clock rows are flagged.
+    SKIPPED-BROWSER: PRECISE (plane_shot.js -> headless Chromium) - DECLINED, though the job asked to run its browser gates "on your Chromium": this worker is node only. ROLLANIM and SIMWORKER run; their wall-clock rows are flagged.
+    SHEETWORKER: I first held it back as a browser gate - WRONG (run_gates gives it no --browser: node, worker_threads). It runs alone right after E1 in the same tree and joins this summary.
 - E2: deform-benchtorn-gates-base master 8dec759d6, 14 gates (SKIPPED-TIMING: DMGCERTCOST; ACCEPT and DMGCERT run, one wall-clock row each flagged) -> claude/ci-results-deform-benchtorn-gates-base
 - H: dc3v3-phys (A0) ref=a7ba2a271 [build] bake dc3 + list:56 physics, then MEDIA,REALBAND -> claude/ci-results-dc3v3-phys
 - I: agleg-dmg (A0, WS-482) ref=165b22a63 (built): _dmg_gear_check --part petrel xw/circ/ops/bracket/rows, branch then master 28eb53644, timeout 1500 s each -> claude/ci-results-agleg-dmg
@@ -24,9 +25,12 @@ Landing lanes first (A0 / ready candidates):
 - Lost to it: deform-buildtime-a (its worktree was never made, so the probe ran in the wrong folder; output lost), a0-boathull-keel2 and deform-buildtime-b (worktree add failed), skis-tr2 ("cd: flyDiy: No such file").
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
+## Running (Deform, small)
+- deform-sheetworker-pair: _sheetworker_check.js + --selftest directly (no --browser), master 8dec759d6 then benchworker-wip 6c3f08a63, two sections -> claude/ci-results-deform-sheetworker-pair
+
 ## Next (lane J, starts when E1, E2 and H end, beside lane F)
 - deform-benchworker-gates (Deform, WS-513) ref=6c3f08a63 [build, uncommitted] 15 gates --jobs=2 + _benchtorn_check --selftest -> claude/ci-results-deform-benchworker-gates
-    SKIPPED-BROWSER: SHEETWORKER. SKIPPED-TIMING: BENCHTIME, DMGCERTCOST. DECLINED: its 'commit ONLY the built files ... push claude/deform-benchworker-built' step (this worker never commits or pushes built files) - someone allowed to commit built files must make that branch.
+    SHEETWORKER runs (node as run_gates runs it). SKIPPED-TIMING: BENCHTIME, DMGCERTCOST. DECLINED: its 'commit ONLY the built files ... push claude/deform-benchworker-built' step (this worker never commits or pushes built files) - someone allowed to commit built files must make that branch.
 
 ## Local queue (lane F, starts when E1, E2 and H end)
 1. ninefl-2 (* Pilot, replaces ninefl-1) ref=7bc91b7f0 (claude/nine-strips-flare fix 2) [build] 8 gates --jobs=2 -> claude/ci-results-ninefl-2
@@ -100,7 +104,7 @@ Landing lanes first (A0 / ready candidates):
 - labmenu-base-beta  BETA SKIPPED-BROWSER -> claude/ci-results-labmenu-base-beta
 
 ## Declined
-- deform-benchworker-gates-base2 (SHEETWORKER, BENCHTIME on master): both refused (browser; timing) - nothing run; its branch says so.
+- deform-benchworker-gates-base2: BENCHTIME refused (timing). SHEETWORKER: my 'browser' refusal was WRONG (corrected on its branch); Deform replaced it with deform-sheetworker-pair (running).
 - deform-bwshot (a timing probe in headless Chromium, playwright): browser + timing - nothing run; its branch says so. Run on the box.
 - deform-benchworker-gates, its built-files commit + push of claude/deform-benchworker-built (the gates themselves run, see above).
 - deform-tailcap-b, its BIPLANE runs: test_biplane.js is timed ("a biplane builds in under 3x the stock", PERF) - a wall-clock check: SKIPPED-TIMING.
