@@ -1,9 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T03:52:50Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.13 3.67 2.54
+- State: ALIVE. Updated: 2026-12-22T04:04:29Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.76 4.47 3.36
 
 ## Running now (here)
+- reds-hp3-1  URGENT (blocks A0 hp-test-2) ref=4564d6aed, no build, ci/reds-hp3/run.sh K=default,1,2 - started 04:03Z, put before all queued work -> claude/ci-results-reds-hp3-1 (pushed as each K ends)
 - CONTAINER RESTART at 03:34Z killed labend-1, labend-2 and deform-cert-p mid-run (no verdicts lost: none had been taken). Restarted:
 - labend-1      ref=0f09fefae [build]  restarted 03:36Z -> claude/ci-results-labend-1 (the cut first run kept as run1-cut-by-container-restart.log)
 - deform-cert-p ref=c5fa383ed [build, uncommitted] probes, restarted 03:36Z -> claude/ci-results-deform-cert-p (+ fleet_new.json, fleet_base.json)
