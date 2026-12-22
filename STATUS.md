@@ -1,11 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T21:18:18Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.43 4.45 4.13
+- State: ALIVE. Updated: 2026-12-22T21:30:43Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 7.61 6.39 5.18
 
 ## Running now (here)
-- NEXT after k25p3: reds-ws189-4m-1 (* A0 REDS) ref=24c3b4f7b [build]: 12 gates (OBSTACLE, DMGTYRE, DMGSCAR, DMGGEAR, DMGCLUSTERS, DMGDAMP, DMGSETTLE, DMGWALL, DMGLOOK, TAXICLEAR, HITBOX, COMMITHYGIENE; all node, checked one level down too) + the V0 sweep; DMGLOOK's wall-clock row will be flagged -> claude/ci-results-reds-ws189-4m-1
-- reds-ws189-k25p3 (* A0 REDS) ref=0ee10e915: ksweep.sh WV=7 P3 K2.5 x drift 1.0..2.0 -> claude/ci-results-reds-ws189-k25p3; started 21:21Z
+- reds-ws189-4m-1 RUNNING since 21:27Z: (* A0 REDS) ref=24c3b4f7b [build]: 12 gates (OBSTACLE, DMGTYRE, DMGSCAR, DMGGEAR, DMGCLUSTERS, DMGDAMP, DMGSETTLE, DMGWALL, DMGLOOK, TAXICLEAR, HITBOX, COMMITHYGIENE; all node, checked one level down too) + the V0 sweep; DMGLOOK's wall-clock row will be flagged -> claude/ci-results-reds-ws189-4m-1
 - deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (run_gates builds). RUN 2 since 18:45:52Z, the sides ONE AFTER THE OTHER (card first, ~1.5 h each; card side DONE 20:54Z; master side running since 20:54Z): run 1 ran them at once and the box ran out of memory at 18:30Z (DERIVED: 18 shards, a ~3.2 GB child per shard; two card children were killed), so run 1 is void (kept in run1_stopped/) -> claude/ci-results-deform-bt1-five
     SKIPPED-BROWSER both sides: BETA (boots the real garage through plane_shot.js = headless Chromium).
 
@@ -42,6 +41,8 @@
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
 ## Lanes (each job holds while an INSTANT runs)
+- PL (* Planes · fleet fixes), after 4m-1, each step waiting for 8 GB free and no CABINFAR running: openorder-2 (25ba1db27) then genfuel-4 (d2924de53). Each: branch built here + its --only list; master 8dec759d6 (committed build) the same list; FAIL rows word for word, branch vs master. genfuel-4 adds the load-door fuel table (litres, tanks and place, fuel kg, take-off kg, CG % MAC) for pc6_skis and every plane-list card whose fuel moves, Beaver row 102 always shown. GENFUEL has no row on master (branch only).
+    DECLINED in both: step 1, the commit of the built files and its push to claude/planes-openorder-2 / claude/planes-genfuel-4 (this worker never commits or pushes built files; no new SHA or build id from here - the build id of the uncommitted build is in the log).
 - T3 (after bt1-five): deform-settle-a, from scratch (run 1 STOPPED 18:45Z at 4/14 on its card side so the landing job gets the memory: CABINFAR children ~5.3 GB each): (Deform) CARD b718b8661 vs MASTER 8dec759d6 [build each], 12 gates --jobs=2 + _dmg_settle_check --out settle_<side>.json -> claude/ci-results-deform-settle-a
     settle-a SKIPPED-BROWSER both sides: DMGGLASS, DMGDETERMINISM (each launches Chromium via playwright when installed, and it is installed here). DMGLOOK runs, its wall-clock rows flagged.
 
@@ -56,6 +57,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- reds-ws189-k25p3 (* A0 REDS) 0ee10e915: V7 P3 K2.5: GATE OBSTACLE PASS at every drift 1.0-2.0, no FAIL row; wall 1.47 m/s -> claude/ci-results-reds-ws189-k25p3
 - cards-br (claude/a0-dc3-v3 123b8cd79) and cards-brm (master 8dec759d6) (A0 Integration): CARDS PASS on both (56 ok); its node-only part (--no-browser) PASS on both (10 ok). DMGDETERMINISM, DMGGLASS SKIPPED-BROWSER; DMGCERTCOST SKIPPED-TIMING: NOT RUN, they need a Playwright-Chromium runner -> claude/ci-results-cards-br, -brm
 - reds-ws189-k225p (* A0 REDS) 41edf5728: V7 P1 K2.25: GATE OBSTACLE PASS at every drift 1.0-2.0, no FAIL row; wall 1.46 m/s -> claude/ci-results-reds-ws189-k225p
 - reds-ws189-k2p1b (* A0 REDS) 41edf5728: V7 P1 K2.0: PASS at D1.25-2.0; FAIL at D1.0 (beam lower wing 0.28 m, < 0.25); wall 1.46 m/s -> claude/ci-results-reds-ws189-k2p1b
