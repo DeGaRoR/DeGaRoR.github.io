@@ -1,0 +1,20 @@
+DONE reds-wd2-1: s0 (as is) GATE DMGWRECK: FAIL; s1 (cabin solid off by the WDNOSOLID=1 preload, a probe, not a verdict on the tree) GATE DMGWRECK: PASS
+ref 820c35b18a29a0244c8a71c1a89b865c9a2c27d2 (HEAD checked, see meta.txt), no build
+
+s0 FAIL rows, word for word:
+  FAIL  the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 25.4 cm of the 60 fps rest
+
+s1 FAIL rows: none (the 12-vs-60 fps rows of s1, word for word:)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 3 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+
+releases: releases_s0.jsonl 34 lines, releases_s1.jsonl 34 lines.
+Files: dmgwreck_s0.log, dmgwreck_s1.log, releases_s0.jsonl, releases_s1.jsonl, run.log (wdproof2.sh's own), meta.txt.
+Note: ran alongside two --jobs=2 batteries on a 4-core cloud box (load ~11).

@@ -1,0 +1,10 @@
+job: reds-wd2-1 (from * A0 REDS)
+ref: 820c35b18a29a0244c8a71c1a89b865c9a2c27d2 (claude/reds-hp3)
+HEAD: 820c35b18a29a0244c8a71c1a89b865c9a2c27d2
+origin/master: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+no build (built as committed)
+nproc: 4, node v22.24.0
+cmd (repo root): OUT=ci/reds-wd2-1 bash ci/reds-hp3/wdproof2.sh
+note: ran alongside deform-cert-b and roster-cards P2 (each --jobs=2) on this 4-core box
+UTC start: 2026-12-22T04:49:54Z
+UTC end: 2026-12-22T05:04:47Z
