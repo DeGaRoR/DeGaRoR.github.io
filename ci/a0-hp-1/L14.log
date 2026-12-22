@@ -119,3 +119,51 @@ REPORT: THE PAGE'S IMPACT SPEED (started at 3.6 m/s: the trunk met at ~3 m/s, as
   --    REPORT the Cub, no wind, started at 3.6 m/s, the trunk across the nose (-0.45..0.45 m): none of 19 break the mount
   12/12 checks
 GATE DMGWIND: PASS
+[run_gates] 2/4 jobs done · running MISSIONFEAS 29 s, STORESPOT 29 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 59 s, STORESPOT 59 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 89 s, STORESPOT 89 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 119 s, STORESPOT 119 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 149 s, STORESPOT 149 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 179 s, STORESPOT 179 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 209 s, STORESPOT 209 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 239 s, STORESPOT 239 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 269 s, STORESPOT 269 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 299 s, STORESPOT 299 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 329 s, STORESPOT 329 s
+[run_gates] 2/4 jobs done · running MISSIONFEAS 359 s, STORESPOT 359 s
+[run_gates] 3/4 jobs done · running STORESPOT 389 s
+[run_gates] 3/4 jobs done · running STORESPOT 419 s
+[run_gates] 3/4 jobs done · running STORESPOT 449 s
+[run_gates] 3/4 jobs done · running STORESPOT 479 s
+[run_gates] 3/4 jobs done · running STORESPOT 509 s
+[run_gates] 3/4 jobs done · running STORESPOT 540 s
+[run_gates] 3/4 jobs done · running STORESPOT 570 s
+[run_gates] 3/4 jobs done · running STORESPOT 600 s
+[run_gates] 3/4 jobs done · running STORESPOT 630 s
+[run_gates] 3/4 jobs done · running STORESPOT 660 s
+[run_gates] 3/4 jobs done · running STORESPOT 690 s
+[run_gates] 3/4 jobs done · running STORESPOT 720 s
+[run_gates] 3/4 jobs done · running STORESPOT 750 s
+[run_gates] 3/4 jobs done · running STORESPOT 780 s
+[run_gates] 3/4 jobs done · running STORESPOT 810 s
+[run_gates] 3/4 jobs done · running STORESPOT 840 s
+[run_gates] 3/4 jobs done · running STORESPOT 870 s
+=== STORESPOT ===
+(879 s)
+GATE STORESPOT: PASS
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (912.9 m)
+  (384 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+MONOWHEEL PASS   278.4 s
+DMGWIND   PASS   743.5 s
+STORESPOT PASS   894.2 s
+MISSIONFEAS FAIL   384.2 s
+total           2300.3 s
+wall            1916.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
