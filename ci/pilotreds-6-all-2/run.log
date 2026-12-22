@@ -413,3 +413,180 @@
 [run_gates] 73/189 jobs done · running ROUTE/0 287 s, ROUTE/1 271 s, ROUTE/2 249 s, STICKERFIT 209 s
 [run_gates] 73/189 jobs done · running ROUTE/0 317 s, ROUTE/1 301 s, ROUTE/2 280 s, STICKERFIT 239 s
 [run_gates] 73/189 jobs done · running ROUTE/0 347 s, ROUTE/1 331 s, ROUTE/2 310 s, STICKERFIT 269 s
+[run_gates] 74/189 jobs done · running ROUTE/0 377 s, ROUTE/1 361 s, ROUTE/2 340 s, ENGTORQUE 14 s
+[run_gates] 74/189 jobs done · running ROUTE/0 407 s, ROUTE/1 391 s, ROUTE/2 370 s, ENGTORQUE 44 s
+[run_gates] 74/189 jobs done · running ROUTE/0 437 s, ROUTE/1 421 s, ROUTE/2 400 s, ENGTORQUE 74 s
+[run_gates] 75/189 jobs done · running ROUTE/0 467 s, ROUTE/1 451 s, ROUTE/2 430 s, MATLIB 25 s
+[run_gates] 75/189 jobs done · running ROUTE/0 497 s, ROUTE/1 481 s, ROUTE/2 460 s, MATLIB 55 s
+[run_gates] 76/189 jobs done · running ROUTE/0 527 s, ROUTE/1 511 s, ROUTE/2 490 s, VILLAGE 18 s
+[run_gates] 76/189 jobs done · running ROUTE/0 557 s, ROUTE/1 541 s, ROUTE/2 520 s, VILLAGE 48 s
+[run_gates] 76/189 jobs done · running ROUTE/0 587 s, ROUTE/1 571 s, ROUTE/2 550 s, VILLAGE 78 s
+[run_gates] 77/189 jobs done · running ROUTE/0 617 s, ROUTE/1 601 s, VILLAGE 108 s, JOINPARITY 17 s
+[run_gates] 78/189 jobs done · running ROUTE/0 647 s, ROUTE/1 631 s, JOINPARITY 47 s, HEADING 8 s
+[run_gates] 78/189 jobs done · running ROUTE/0 677 s, ROUTE/1 661 s, JOINPARITY 77 s, HEADING 38 s
+[run_gates] 81/189 jobs done · running ROUTE/1 691 s, JOINPARITY 107 s, AIDS 6 s, MAPBAKE 3 s
+[run_gates] 81/189 jobs done · running ROUTE/1 722 s, JOINPARITY 137 s, AIDS 36 s, MAPBAKE 33 s
+[run_gates] 82/189 jobs done · running ROUTE/1 752 s, JOINPARITY 167 s, AIDS 66 s, CLOCK 1 s
+[run_gates] 84/189 jobs done · running ROUTE/1 782 s, JOINPARITY 197 s, LIVERYSET 12 s, INTERIORCUT 3 s
+[run_gates] 87/189 jobs done · running LIVERYSET 42 s, INTERIORCUT 33 s, DRIVE-TRIP 18 s, QSCUT 15 s
+[run_gates] 90/189 jobs done · running LIVERYSET 72 s, DRIVE-TRIP 48 s, PODEDITOR 18 s, STRIPSURF 16 s
+=== NIGHTEXPOSURE ===
+GATE NIGHTEXPOSURE: PASS
+=== PACKINPUTS ===
+GATE PACKINPUTS: PASS
+=== FLIGHTEVIDENCE ===
+GATE FLIGHTEVIDENCE: PASS
+=== GROUNDQUERY ===
+  ok   core hyp2: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  6 checks
+GATE GROUNDQUERY: PASS
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
+=== SCENERYLIGHTS ===
+GATE SCENERYLIGHTS: PASS
+=== INPUT ===
+  club/keys: bank held 39° (ArrowRight → right), pitch +8.9° → re-engaged: peak |pitch| 11°, peak bank 32°, bank at 20-25 s 0.0°, alt loss 7 m, ENROUTE OK
+215/215 checks
+GATE INPUT: PASS
+[run_gates] 103/189 jobs done · running DRIVE-TRIP 78 s, WINGROWS 23 s, DRAFTING 9 s, ATMOS 3 s
+=== ATMOS ===
+  ok   and clearing the weather restores the exact zero
+ISA to 0.2% over 11 km; sea level exact; hot-and-high 420 m / 35 C = DA 1133 m, sigma 0.896, piston thrust 89%, electric 96%
+GATE ATMOS: PASS
+=== PACE ===
+PASS   a rig: nothing drawn between steps (0 swaps), the newest step as before
+PASS   the positions moved outside the steps (a reset): the pair dropped, the aeroplane drawn where it now is (x -500)
+GATE PACE: PASS
+=== DAY ===
+  ok   07_day.js has no Date, no THREE, no DOM
+four sites to the minute; the day boots 2026-06-21 10:00:00 AKDT, sun 45.8 deg at 118.3
+GATE DAY: PASS
+=== CLOCK ===
+780 checks
+GATE CLOCK: PASS
+=== FOG ===
+  ok   it is live - no restart
+22 checks, 0 failed
+GATE FOG: PASS
+[run_gates] 118/189 jobs done · running DRIVE-TRIP 108 s, CLOUD 26 s, ANIMALS 1 s, SEATS 1 s
+[run_gates] 126/189 jobs done · running DRIVE-TRIP 138 s, CLOUD 56 s, COVERBLOCKS 28 s, CONTACT 6 s
+[run_gates] 126/189 jobs done · running DRIVE-TRIP 168 s, CLOUD 86 s, COVERBLOCKS 58 s, CONTACT 36 s
+[run_gates] 127/189 jobs done · running CLOUD 116 s, COVERBLOCKS 88 s, CONTACT 66 s, RWYKIT 22 s
+[run_gates] 134/189 jobs done · running CLOUD 146 s, COVERBLOCKS 118 s, CONTACT 96 s, FITMANUAL 14 s
+[run_gates] 135/189 jobs done · running CLOUD 176 s, COVERBLOCKS 148 s, CONTACT 126 s, CLIP 6 s
+[run_gates] 135/189 jobs done · running CLOUD 206 s, COVERBLOCKS 178 s, CONTACT 156 s, CLIP 36 s
+[run_gates] 138/189 jobs done · running CLOUD 236 s, COVERBLOCKS 208 s, CONTACT 186 s, ENGMESH 2 s
+[run_gates] 138/189 jobs done · running CLOUD 266 s, COVERBLOCKS 238 s, CONTACT 216 s, ENGMESH 32 s
+[run_gates] 142/189 jobs done · running CLOUD 296 s, COVERBLOCKS 268 s, CONTACT 246 s, SHOULDER 5 s
+[run_gates] 143/189 jobs done · running CLOUD 326 s, COVERBLOCKS 298 s, CONTACT 276 s, NEWPLANE 22 s
+[run_gates] 143/189 jobs done · running CLOUD 356 s, COVERBLOCKS 328 s, CONTACT 306 s, NEWPLANE 52 s
+[run_gates] 146/189 jobs done · running CLOUD 387 s, COVERBLOCKS 358 s, CONTACT 336 s, PREMISES 21 s
+[run_gates] 146/189 jobs done · running CLOUD 417 s, COVERBLOCKS 388 s, CONTACT 366 s, PREMISES 51 s
+[run_gates] 146/189 jobs done · running CLOUD 447 s, COVERBLOCKS 418 s, CONTACT 396 s, PREMISES 81 s
+[run_gates] 146/189 jobs done · running CLOUD 477 s, COVERBLOCKS 448 s, CONTACT 426 s, PREMISES 111 s
+[run_gates] 150/189 jobs done · running CLOUD 507 s, COVERBLOCKS 478 s, CONTACT 456 s, CITYHOST 5 s
+[run_gates] 151/189 jobs done · running CLOUD 537 s, COVERBLOCKS 508 s, CONTACT 486 s, OBSTACLE 2 s
+[run_gates] 151/189 jobs done · running CLOUD 567 s, COVERBLOCKS 538 s, CONTACT 516 s, OBSTACLE 32 s
+[run_gates] 153/189 jobs done · running CLOUD 597 s, COVERBLOCKS 568 s, OBSTACLE 62 s, PAVEMENT 2 s
+[run_gates] 153/189 jobs done · running CLOUD 627 s, COVERBLOCKS 598 s, OBSTACLE 92 s, PAVEMENT 32 s
+[run_gates] 159/189 jobs done · running CLOUD 657 s, COVERBLOCKS 628 s, OBSTACLE 122 s, PRICE 20 s
+[run_gates] 165/189 jobs done · running CLOUD 687 s, COVERBLOCKS 658 s, ENERGY 18 s, PLANELISTS 4 s
+[run_gates] 172/189 jobs done · running CLOUD 717 s, COVERBLOCKS 688 s, REALBAND 5 s
+[run_gates] 172/189 jobs done · running CLOUD 747 s, COVERBLOCKS 718 s, REALBAND 36 s
+[run_gates] 172/189 jobs done · running CLOUD 777 s, COVERBLOCKS 748 s, REALBAND 66 s
+[run_gates] 172/189 jobs done · running CLOUD 807 s, COVERBLOCKS 778 s, REALBAND 96 s
+[run_gates] 172/189 jobs done · running CLOUD 837 s, COVERBLOCKS 808 s, REALBAND 126 s
+[run_gates] 172/189 jobs done · running CLOUD 867 s, COVERBLOCKS 838 s, REALBAND 156 s
+[run_gates] 172/189 jobs done · running CLOUD 897 s, COVERBLOCKS 868 s, REALBAND 186 s
+[run_gates] 172/189 jobs done · running CLOUD 927 s, COVERBLOCKS 898 s, REALBAND 216 s
+[run_gates] 172/189 jobs done · running CLOUD 957 s, COVERBLOCKS 928 s, REALBAND 246 s
+[run_gates] 173/189 jobs done · running CLOUD 987 s, COVERBLOCKS 959 s
+[run_gates] 174/189 jobs done · running CLOUD 1017 s, DMGDRIVE 8 s
+[run_gates] 174/189 jobs done · running CLOUD 1047 s, DMGDRIVE 38 s
+[run_gates] 174/189 jobs done · running CLOUD 1077 s, DMGDRIVE 68 s
+[run_gates] 174/189 jobs done · running CLOUD 1107 s, DMGDRIVE 98 s
+[run_gates] 174/189 jobs done · running CLOUD 1137 s, DMGDRIVE 128 s
+[run_gates] 174/189 jobs done · running CLOUD 1167 s, DMGDRIVE 158 s
+[run_gates] 174/189 jobs done · running CLOUD 1197 s, DMGDRIVE 188 s
+[run_gates] 174/189 jobs done · running CLOUD 1227 s, DMGDRIVE 218 s
+[run_gates] 174/189 jobs done · running CLOUD 1257 s, DMGDRIVE 248 s
+[run_gates] 174/189 jobs done · running CLOUD 1287 s, DMGDRIVE 278 s
+[run_gates] 174/189 jobs done · running CLOUD 1317 s, DMGDRIVE 308 s
+[run_gates] 174/189 jobs done · running CLOUD 1347 s, DMGDRIVE 338 s
+[run_gates] 174/189 jobs done · running CLOUD 1377 s, DMGDRIVE 368 s
+[run_gates] 174/189 jobs done · running CLOUD 1407 s, DMGDRIVE 398 s
+[run_gates] 174/189 jobs done · running CLOUD 1437 s, DMGDRIVE 428 s
+[run_gates] 174/189 jobs done · running CLOUD 1467 s, DMGDRIVE 459 s
+[run_gates] 174/189 jobs done · running CLOUD 1497 s, DMGDRIVE 489 s
+[run_gates] 174/189 jobs done · running CLOUD 1527 s, DMGDRIVE 519 s
+[run_gates] 174/189 jobs done · running CLOUD 1557 s, DMGDRIVE 549 s
+[run_gates] 174/189 jobs done · running CLOUD 1587 s, DMGDRIVE 579 s
+[run_gates] 174/189 jobs done · running CLOUD 1618 s, DMGDRIVE 609 s
+[run_gates] 174/189 jobs done · running CLOUD 1648 s, DMGDRIVE 639 s
+=== CLOUD ===
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
+=== RAIN ===
+  ok    12a the streaks are made on a day that rains somewhere (while it is still dry here), never on a dry day
+  ok    12b linked off the frame (compileAsync), hidden until the link lands - no draw links it in the frame
+GATE RAIN: PASS
+=== FLAPS ===
+GEN : clean CLmax=1.53 Vs=17.6 | flapped CLmax=2.09 Vs=15.0 | ratio=0.856 | drag x3.45
+AP servo: flap after 1 s = 0.200 (rate 0.2/s) | full at t=5 s
+GATE FLAPS: PASS
+=== FLIGHTSCRIPT ===
+  ok   5 a sample a second, each with its phase, height and speed  (632 samples for 633 s)
+every check passed
+GATE FLIGHTSCRIPT: PASS
+=== NAV ===
+  ok     units: 100 m = 328.1 ft
+  ok     units: degrees wrap and difference
+GATE NAV: PASS
+=== STRIPSURF ===
+(25.3 s)
+GATE STRIPSURF: PASS
+=== SOFTGROUND ===
+(144 s)
+GATE SOFTGROUND: PASS
+=== TAKEOFF ===
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.1 m, past an end -6.1 m, off the surface 0.0 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+GATE TAKEOFF: PASS
+[run_gates] 175/189 jobs done · running DMGDRIVE 669 s
+[run_gates] 175/189 jobs done · running DMGDRIVE 699 s
+[run_gates] 175/189 jobs done · running DMGDRIVE 729 s
+[run_gates] 175/189 jobs done · running DMGDRIVE 759 s
+[run_gates] 175/189 jobs done · running DMGDRIVE 789 s
+[run_gates] 175/189 jobs done · running DMGDRIVE 819 s
+[run_gates] 175/189 jobs done · running DMGDRIVE 849 s
+[run_gates] 175/189 jobs done · running DMGDRIVE 879 s
+[run_gates] 175/189 jobs done · running DMGDRIVE 909 s
+[run_gates] 176/189 jobs done · running SOFTGPU 10 s
+[run_gates] 176/189 jobs done · running SOFTGPU 40 s
+[run_gates] 176/189 jobs done · running SOFTGPU 70 s
+[run_gates] 176/189 jobs done · running SOFTGPU 100 s
+[run_gates] 176/189 jobs done · running SOFTGPU 130 s
+[run_gates] 176/189 jobs done · running SOFTGPU 160 s
+[run_gates] 176/189 jobs done · running SOFTGPU 190 s
+[run_gates] 176/189 jobs done · running SOFTGPU 220 s
+[run_gates] 176/189 jobs done · running SOFTGPU 250 s
+[run_gates] 176/189 jobs done · running SOFTGPU 280 s
+[run_gates] 176/189 jobs done · running SOFTGPU 310 s
+[run_gates] 176/189 jobs done · running SOFTGPU 340 s
+[run_gates] 176/189 jobs done · running SOFTGPU 370 s
+[run_gates] 176/189 jobs done · running SOFTGPU 400 s
+[run_gates] 177/189 jobs done · running DMGWALL 30 s
+[run_gates] 177/189 jobs done · running DMGWALL 60 s
+[run_gates] 177/189 jobs done · running DMGWALL 90 s
+[run_gates] 177/189 jobs done · running DMGWALL 120 s
+[run_gates] 177/189 jobs done · running DMGWALL 150 s
+[run_gates] 177/189 jobs done · running DMGWALL 180 s
+[run_gates] 177/189 jobs done · running DMGWALL 210 s
+[run_gates] 177/189 jobs done · running DMGWALL 240 s
+[run_gates] 177/189 jobs done · running DMGWALL 270 s
+[run_gates] 177/189 jobs done · running DMGWALL 300 s
+[run_gates] 177/189 jobs done · running DMGWALL 330 s
+[run_gates] 177/189 jobs done · running DMGWALL 360 s
+[run_gates] 177/189 jobs done · running DMGWALL 390 s
+[run_gates] 177/189 jobs done · running DMGWALL 420 s
