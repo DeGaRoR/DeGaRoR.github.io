@@ -21,3 +21,501 @@ tools/flight_core.js (5230.0 KB), index.html (21284.0 KB), dev.html (153.2 KB), 
 # (dir: /workspace/wt/src/flyDiy, start 2026-12-22T03:26:58Z)
 e28cbb998c3d
 # exit 0 (end 2026-12-22T03:26:58Z)
+### node tools/run_gates.js --no-build --jobs=2 --verbose --only=FLIGHTREC,AUDIO,AUDIOENG,MIXLEAD,ROLLSND
+# (dir: /workspace/wt/src/flyDiy, start 2026-12-22T03:27:05Z)
+[run_gates] 0/5 jobs done · running AUDIOENG 30 s, MIXLEAD 30 s
+[run_gates] 1/5 jobs done · running AUDIOENG 60 s, ROLLSND 26 s
+[run_gates] 1/5 jobs done · running AUDIOENG 90 s, ROLLSND 56 s
+[run_gates] 1/5 jobs done · running AUDIOENG 120 s, ROLLSND 86 s
+[run_gates] 1/5 jobs done · running AUDIOENG 150 s, ROLLSND 116 s
+=== FLIGHTREC ===
+PASS gpu memory: texture upload allocates
+PASS gpu memory: re-upload replaces a level
+PASS gpu memory: mipmaps count each level once
+PASS gpu memory: framebuffer texture moves to the target column
+PASS gpu memory: texture deletion frees target storage
+PASS gpu memory: compressed upload uses its specified byte count
+PASS gpu memory: buffer upload counts the element range
+PASS gpu memory: buffer deletion frees storage
+PASS gpu memory: MSAA allocates per sample and updates the peak and unowned bytes
+PASS gpu memory: renderbuffer deletion preserves the peak
+PASS the module publishes window.FLIGHT_REC
+PASS 1 each slot has its section's time (script 0.40, solver 2.00, world 1.50 with prem 0.50 / cover 0.25 out, render 3.00 with shadow 1.50 out)
+PASS   the split sums to the work (10.150 = 10.150 ms)
+PASS   the wall interval 33.3 ms, steps owed 2 / taken 2
+PASS   draws 9 and triangles 2500 (renderer.info after each render, summed)
+PASS   the probe: agl 100, speed 41, phase CLIMB, camera chase, flags 66
+PASS   G3322 the flight's columns: hdg 271.5, pitch 11.25, bank -3.5, beta 1.5, ias 22.5, ail 0.25 elev -0.125 rud -0.375 thr 1 brake 0 brd 0.5 flap 0.25, pilot club, wind 4.5 m/s from 250; 52 columns
+PASS   a link in the frame: shader 5.00 ms (link 2 + the status wait 3), render still 3.00, events link 2, linkwait 3
+PASS 3 the GL wrappers return what the GL returns (link-ret, log-of-7, true, other-35), the link made once
+PASS   render() and the shadow map's render() pass their arguments and return their values (5 renders, 5 shadow passes)
+PASS   the GPU time of the frame: 8 of 12 frames timed so far (3 in 4 are the recorder's; read in batches every 4th frame), 5 ms each, never nested
+PASS   another module's timer mid-frame, unasked: theirs ok, ours yielded (frame flagged, no GPU time, rogue 1) and stays off (0 of ours in the next 30 frames)
+PASS   a timer that asks: it timed 8 of 32 frames (refused 24), the recorder 30 of 30 it asked for, nested 0, rogue still 1
+PASS 2 a 400 ms interval is KEPT: dt 400, flagged freeze, an event (1), counted (1)
+PASS   the meter counts it: max 400 ms, 6.9 fps over the window
+PASS   a 3 s gap with the page hidden: flagged away (80), not a freeze (still 1)
+PASS   ...and the meter leaves it out (max 16.7 ms)
+PASS   a frame abandoned mid-loop is closed by the next begin (its world 4 ms kept)
+PASS   a held frame (the loading screen's) is a row flagged noRender
+PASS 4 3000 frames through a 1024 ring: chunks 0,1,2,3,4,5,6,7,8,9,10 handed on as they fill, chunk 5 holds frames 1280-1535 (x 1280..1535)
+PASS   the log's JSON parses: the ring's last 1024 frames (x 1976..2999), the header's 52 columns
+PASS   G3322 the header: format v2, the flight's 15 columns with their units, the pilot's codes, 0 flights
+PASS 5 a clean session: the phases boot 60, stand 60, taxi 56, take-off 60, climb 40, cruise 33 fps; the reveal found
+PASS   every ROLLOUT target PASS on it: frame100 PASS, slow3s PASS, stand50 PASS, taxi50 PASS, task1s PASS
+PASS   a session with a 150 ms freeze, 4 s at 20 fps climbing, a 40 fps taxi, a 1.2 s task: frame100 FAIL, slow3s FAIL, stand50 PASS, taxi50 FAIL, task1s FAIL
+PASS   the worst frame: 150 ms at the stand, with the long task and the link in its interval and the frame before's split
+PASS   the longest stretch below 30 fps: 4.00 s in the climb
+PASS   the frame-length distribution: <20 67 % · 20-40 28 % · 40-60 5.6 % · 60-100 0 % · 100-250 1 fr · 250-1000 0 % · >1000 0 % | p50 16.7 p90 25 p99 50 p99.9 50 ms | >1.5x cap 5.6 %, >3x 0.070 % | >100 ms 1, >1 s 0 (1439 fr)
+PASS   under the hand (the autopilot's phase ignored): boot 239, stand 120, taxi 120, take-off 120, climb 120, cruise 120, descent 120
+PASS   two reveals (a screen lifted by its timeout, then for good): scored from the first (2 reveals, 299 frames scored)
+PASS   the report prints (97 lines)
+PASS 5b G3322 one 'flight' event at the flight's start (asked 1x): HOME > w3, club, damage true; the header's flight is it
+PASS   the take-off: from HOLD, the reference heading 90.24 (the nose), the roll's rudder -0.30..0.30 with 2 reversals, its heading most off 5.7 deg
+PASS   the tail up at 3.00 s, the LIFTOFF at 6.00 s, the veer after it 35.6 deg, then CLIMB
+PASS   the wind at the start: 4 m/s from 0, cross -4.00 (from the left), head -0.02
+PASS   the report prints the flight and the take-off (133 lines)
+PASS   the same log as v1: the take-off found off the track (reference 90.0, the track over the first 30 m (no heading column: a v1 log)), no tail, no controls, the report prints
+PASS 6 the recorder's own time: 2.43 us a frame over 100000 frames of the loop's hook sequence (2 steps, 3 renders, 6 laps; budget 200 us, asserted < 20 us in node); its end() self-timed 0.69 us
+PASS   its allocation: 0.87 bytes a frame over 20 000 frames (the whole hook sequence with its sampled self-timing, a clock that cannot box): the frame's path allocates nothing
+PASS 7 the build's MANIFEST loads flight_recorder.js (at 2) before render_world, gfx_settings and app
+PASS   app.js: begin after the frame clock says the frame is ours, end before PACE.end, end(false) on the boot's hold
+PASS   app.js: a held frame (holdRender) reports itself to PACE.end flagged held, and the pace counts nothing of it (REVEAL)
+PASS   flight_recorder: header() makes no GL call (the GPU named once in wrapGL, rec.gpuInfo) - GARAGE-LINK
+PASS   the ratchet: a task under a screen span leaves taskWorst for screenTaskWorst (60), but a 1 s task under a screen still counts in tasks1s (batch A: no task over 1 s in any load); the screen's rows gated on their own; a run without spans reads as before (GATE-SCREEN)
+PASS   rollout_perf: BOOT.state from the first frame; a frame overlapping a screen leaves over100, a task the worst task (the 1 s count keeps every task), for gates.screen; the JSON carries the spans (GATE-SCREEN)
+PASS   app.js: a world setting changed in the shed starts the world's link from the shed (worldPrelinkGfx: re-keyed only, per-task dress, no hold) - the roll-out's worldCompile finds it linked (REVEAL)
+PASS   app.js: in the shed the settings screen waits for the shed's own programs (programsReadyIn over the shed scene's materials, every key) - not the world's links REVEAL started behind it (the 24 s screen, 14 Dec)
+PASS   app.js: the pilot's script and each solver step pushed (slots 0 and 1 are script and solver)
+PASS   app.js: the six laps in the loop
+PASS   render_world.js: the premises step, the cover ring and the fill pushed; a build is an event
+PASS   gfx_settings.js: the meter and the log's rows mounted, a setting an event, the freezes in the readout
+PASS   the F8 panel and the flyout's `frame rate` read rendered frames (no count of hud() calls or rAF callbacks)
+PASS CENSUS one event per 10 s, not per frame (2 for 4 frames over 35 s, two within 2 s)
+PASS CENSUS the owner's draws, triangles, geometry and texture KB, each buffer counted once (runway ["screen","runway",2,2000,35,256]; want 2 draws, 2000 tris, 35 KB, 256 KB)
+PASS CENSUS instances multiply the triangles; the shadow pass apart, each render target its own pass (passes {"screen":[2,2000,0,0,0],"water mirror":[1,1000,512,256,0]}, town ["water mirror","town/house",1,1000,4,0], shadow ["town/house",1,1000], tot {"draws":3,"tris":3000,"shDraws":1,"shTris":1000,"geoMB":0,"texMB":0.3})
+PASS FR-POSE: the recorder's heading, pitch, bank ... are NaN from a sim's reset (wrapped once by the probe) until this flight's first solver step - never the last flight's pose through a load
+PASS CENSUS-FIELD: the census names a mesh by its own censusOwner first; the grass field's and the lawn's tufts are 'cover / grass field / tufts' and 'cover / lawn / tufts', never the forest's row
+PASS SIMW-LOG: a flight the worker does not take writes one simw event with the reason, not one a frame ([["simw",{"flown":"page","reason":"not the garage aeroplane (jodel)","wasLive":false,"n":1}]])
+PASS SIMW-LOG: a dropped flight says whether it was live, and the worker taking one is written too
+PASS CREW-LOG: a clean flight reads the pilot and the baked passenger drawn 100 %, the events at the start, every 10 s, the camera change and the end, and no crew mesh wears a callback of the log's (pilot drawn 100 % of flight frames, passengers 100 % (1 bodies) / start,every 10 s,camera,end)
+PASS CREW-LOG (the planted fault): the pilot's seat hidden reads 0 % and says it is hidden by flCrew1 (pilot drawn 0 % of flight frames, passengers 100 % (1 bodies) | flight at 0 s - 13 s (page time): 399 frames (0 in the cockpit view), camera chase; expected 1 pilot(s), 1 passenger(s), card pilOn 1, seats 11 |   pilot seat 1 (live ch01): drawn 0 % of its 399 frames, 0 % of the 399 with its seat on screen - NOW hidden (flCrew1), 12 m from the camera |   passenger (baked ch20): drawn 100 % of its 399 frames, 100 % of the 399 with its seat on screen, 13.2 m from the camera)
+PASS CREW-LOG: the main camera looking away while the mirror sees the crew counts nothing - only the main pass draws count (pilot drawn 0 % of flight frames, passengers 0 % (1 bodies))
+PASS CREW-LOG: wired - crew_log.js in the build after the recorder, its tick in the recorder's frame hook, its events as 'crew', both log readers print the crew
+PASS SND-LOG: a setting changed before the recorder is kept and handed on (old -> new, where, by what), the gesture logs the whole state at the start (the worklet missing: not a secure page), an unchanged setting logs nothing (set,start,set [["snd",{"what":"set","k":"music","from":0.6,"to":0.3,"where":"world","via":"panel","atMs":1234}],["snd",{"what":"start","state":{"state":"running","ctx":"running","rate":48000,"worklet":false,"noWorklet":"not a secure page (https or localhost needed)","secure":false,"where":"world","silent":false,")
+PASS SND-LOG: the 5 s sample reads the seven buses' gains and their levels (an analyser each, made once: 7; {"what":"level","ctx":"running","where":"world","gain":{"master":0.8,"aircraft":1,"aircraft.ext":1,"aircraft.int":0,"ambience":0.401,"music":0.3,"ui":0.7},"rms":{"master":-20,"aircraft":-20,"aircraft.ext":-20,"aircraft.int":-20,"ambience":-20,"music":-20,"ui":-20},"peak":{"master":-20,"aircraft":-20,"aircraft.ext":-20,"aircraft.int":-20,"ambience":-20,"music":-20,"ui":-20}})
+PASS SND-LOG: the engine source logs its voice silent and why (no AudioWorklet: not a secure page) ([["engine",{"voice":"silent","why":"no AudioWorklet: not a secure page (https or localhost needed)"}]])
+PASS SND-LOG: snd_read.js reads the sound back - the summary says no worklet and the engine silent, the settings old -> new (sound: running, NO WORKLET (not a secure page (https or localhost needed)), engine voice silent (no AudioWorklet: not a secure page (https or localhost needed)), 0 songs, 2 setting changes, 0 radio breaks | at the start: running (context running); NO WORKLET: not a secure page (https or localhost needed) - no engine, propeller or wind voices; master 80 %, engine 100 %, aircraft 100 %, environment 80 %, music 30 %, interface 70 %; music in flight off, while loading on, in the garage off, mute unfocused on, headset off; in the world | at the save:  running (context running); NO WORKLET: not a secure page (https or localhost needed) - no engine, propeller or wind voices; master 80 %, engine 100 %, aircraft 100 %, environment 80 %, music 30 %, interface 70 %; music in flight on, while loading on, in the garage off, mute unfocused on, headset off; in the world | 1.2 s  set music 60 % -> 30 % in the world (panel) | 0.1 s  sound started)
+PASS SND-LOG: wired - the recorder's header carries the sound at its start and now, its 5 s sampler reads the buses; music.js logs the songs, stations, skips and radio breaks with who made them (the keys [ ], the panel, the boombox); the panel's settings say so; both log readers print the sound
+GATE FLIGHTREC: PASS
+[run_gates] 4/5 jobs done · running AUDIO 16 s
+[run_gates] 4/5 jobs done · running AUDIO 46 s
+[run_gates] 4/5 jobs done · running AUDIO 76 s
+[run_gates] 4/5 jobs done · running AUDIO 107 s
+[run_gates] 4/5 jobs done · running AUDIO 137 s
+[run_gates] 4/5 jobs done · running AUDIO 167 s
+[run_gates] 4/5 jobs done · running AUDIO 197 s
+[run_gates] 4/5 jobs done · running AUDIO 227 s
+=== AUDIO ===
+ok   STALL
+  ok   CEILING
+  ok   MENUMUSIC
+  ok   MIX
+  FAIL NUMBERS: 17 failure(s)
+         cub (the user's): speed of sound 340.2940673828125 (want NaN)
+         cub (the user's): engine 0 tip Mach 0.6219000220298767 (want NaN)
+         cub (the user's): engine 0 helical tip Mach 0.6219082474708557 (want NaN)
+         jodel: speed of sound 340.2940673828125 (want NaN)
+         jodel: engine 0 tip Mach 0.5958311557769775 (want NaN)
+         jodel: engine 0 helical tip Mach 0.5958375334739685 (want NaN)
+         cessna (custom flat-4): speed of sound 340.2940673828125 (want NaN)
+         cessna (custom flat-4): engine 0 tip Mach 0.6606941223144531 (want NaN)
+         cessna (custom flat-4): engine 0 helical tip Mach 0.6606993675231934 (want NaN)
+         cessna metal (O-540): speed of sound 340.2940673828125 (want NaN)
+         cessna metal (O-540): engine 0 tip Mach 0.6606941223144531 (want NaN)
+         cessna metal (O-540): engine 0 helical tip Mach 0.6606993675231934 (want NaN)
+         twin 582: speed of sound 340.2940673828125 (want NaN)
+         twin 582: engine 0 tip Mach 0.6709417700767517 (want NaN)
+         twin 582: engine 0 helical tip Mach 0.6709864735603333 (want NaN)
+         twin 582: engine 1 tip Mach 0.6709417700767517 (want NaN)
+         twin 582: engine 1 helical tip Mach 0.6709864735603333 (want NaN)
+  ok   CONTACTS
+  ok   BUDGET
+  ok   GESTURE
+  ok   SILENCE
+  ok   SETTINGS
+  ok   SOURCES
+  ok   WIRING
+  ok   MUSIC_CAT
+  ok   MUSIC_CTX
+  ok   MUSIC_SHUFFLE
+  ok   MUSIC_GAPS
+  ok   MUSIC_XFADE
+  ok   MUSIC_DUCK
+  ok   MUSIC_BUDGET
+  ok   MUSIC_CREDITS
+  ok   MUSIC_WIRING
+  ok   RADIO_STATIONS
+  ok   RADIO_PICKER
+  ok   RADIO_TALK
+  ok   RADIO_BUDGET
+  ok   RADIO_WIRING
+  ok   RADIO_CLIPS
+  ok   RADIO_LIVE
+  ok   RADIO_LINT
+  ok   RADIO_HORIZON
+  ok   RADIO_WX
+  ok   RADIO_XFADE
+  ok   VOICE_LICENCE
+  ok   AFMODEL
+  ok   AFVOICE
+  ok   AFALLOC
+  ok   AFFLOWN
+  ok   AFSOURCE
+  ok   CRASH
+  ok   SAMPLES
+  ok   INERT
+  ok   SP_CABIN
+  ok   SP_DOPPLER
+  ok   SP_ABSORB
+  ok   SP_XFADE
+  ok   SP_IR
+  ok   SP_GRAPH
+  ok   SP_BUDGET
+  ok   SP_CRAFT
+  ok   AMBPLACES
+  ok   AMBJOLENE
+  ok   AMBSMOOTH
+  ok   AMBAGL
+  ok   AMBLUFS
+  ok   AMBGESTURE
+  ok   AMBBUDGET
+  ok   AMBALLOC
+  ok   AMBMUFFLE
+  ok   AMBSAMPLES
+  ok   AMBWIRING
+  ok   AMBDRAWN
+  ok   AMBRECORD
+  ok   AMBINERT
+  ok   AMBEDITOR
+  ok   EMITHABITAT
+  ok   EMITRATE
+  ok   EMITAGL
+  ok   EMITOBJECTS
+  ok   EMITGESTURE
+  ok   EMITPLAY
+  ok   EMITBUDGET
+  ok   EMITALLOC
+  ok   EMITWIRING
+  ok   EMITSAMPLES
+  ok   ANIMAP
+  ok   ANIBLOW
+  ok   ANIELK
+  ok   ANILAND
+  ok   ANIGULL
+  ok   ANIMILL
+  ok   ANIPLAY
+  ok   ANIALLOC
+  ok   VOICE_CAT
+  ok   VOICE_PLAY
+  ok   VOICE_WIRING
+  ok   SHUTTER
+  info update(): heap +4920 B over 10 000 frames (0.49 B a frame), 0 GC in the window
+  info update(): 3.10 us mean, 220 us worst over 10 000 frames (node, two sources; budget 300 us)
+  info the INLINE solver (the Cub): 1097.7 B a frame - its wheelContacts() object at 30 Hz, not AUDIO's (the worker, on by default: 0)
+  info RADIO_HORIZON: repeat-free for 2.20 h (the worst of 12 runs: four weathers x three seeds, 22 Radio Jolene tracks, a break every 2), repeat rate over six hours 55 %
+  info wind (ext): 15 m/s -64.6 dB 1857 Hz | 30 m/s -47.8 dB 2539 Hz | 50 m/s -35.0 dB 3308 Hz | 70 m/s -26.6 dB 3987 Hz | 90 m/s -20.4 dB 4591 Hz
+  info the cabin at 50 m/s: open cockpit +15.0 dB over a closed cabin (interior wind)
+  info ground at 15 m/s (row dB): 0 -38.4, 1 -33.5, 2 -33.4, 3 -36.4, 5 -42.5, 6 -34.8, 7 -38.2; the closest pair 0/2 at 2.2 dB
+  info touchdown energy at severity 0.2 / 0.5 / 0.9: -49.7 / -43.7 / -38.1 dB
+  info airframe process(): every layer on 31.5 us per 128-frame block (1.18 % of real time), heap 0.02 B a block, 0 GC
+  info the Cub's firm landing (the real solver): mains touch at 0.58 s, severity 0.65 (sink -1.88 m/s)
+  info cub_firm_landing ext: peak 0.154, -36.8 dB rms, DC 3.5e-5
+  info cub_firm_landing int: peak 0.063, -46.1 dB rms, DC 7.2e-6
+  info cessna_paved_landing ext: peak 0.317, -35.0 dB rms, DC 2.8e-5
+  info cessna_paved_landing int: peak 0.131, -41.9 dB rms, DC 6.1e-6
+  info floats_water_landing ext: peak 0.454, -23.4 dB rms, DC 1.0e-5
+  info floats_water_landing int: peak 0.241, -29.3 dB rms, DC 8.3e-6
+  info the Cessna's stall (the real solver): the reed on at 11.06 s, alpha 0.229 rad, stall 0.304 (band from 0.229)
+  info cessna_stall ext: peak 0.047, -42.9 dB rms, DC -8.9e-8
+  info cessna_stall int: peak 0.034, -44.2 dB rms, DC -1.2e-7
+  info the airframe source in AUDIO.update: 0.03 B a steady frame, 0 GC, 0 params scheduled
+  info update() with the three sources + space.js, the aeroplane passing the eye at 60 m/s (a fresh process): heap +5208 B over 10 000 frames (0.52 B a frame), 0 GC, 13.2 us a frame (with the test's own node shift), 7.9 params scheduled a frame
+  info update() with the three sources + space.js, the aeroplane passing the eye at 60 m/s (a fresh process (TurboFan alone, --no-maglev)): heap +6856 B over 10 000 frames (0.69 B a frame), 0 GC, 12.7 us a frame (with the test's own node shift), 7.9 params scheduled a frame
+  info update() with the three sources + space.js, the roll-out shot's aeroplane rolling to and fro by the door at walking pace (a fresh process (THE ROLL-OUT SHOT: in the shed, rolling out of the door)): heap +176616 B over 10 000 frames (17.66 B a frame; the shed's own room mode, the same process: 7.22 B a frame), 0 GC, 12.5 us a frame (with the test's own node shift), 6.3 params scheduled a frame
+  info the ambience on gamer: peak 21.3 / 24 MB decoded, 6 / 6 beds at once, 62 fetches, 54 loops, 51 releases over 3 min
+  info the ambience on potato: peak 5.5 / 8 MB decoded, 3 / 3 beds at once, 49 fetches, 43 loops, 40 releases over 3 min
+  info the ambience in AUDIO.update: 5.10 B a moving frame (~1522 gains scheduled in the window), 0 GC; 0 params scheduled standing still
+  info the emitters over 2 h of walk (gamer): crow 114, eagle 16, gull 48, owl 8, loon 2, dog 4, door 4, pickup 0, creak 0, bell 0, whaleblow 0, orcablow 0, elk 0, bear 0, doe 0, thrush 5; at most 3 at once; the dog 4 in 1440 s of village by day
+  info the emitters on gamer: peak 7.46 / 8 MB decoded (one-shots), 5 releases in 7.5 min, procedural 0 KB
+  info the emitters on potato: peak 2.79 / 3 MB decoded (one-shots), 2 releases in 7.5 min, procedural 0 KB
+  info the emitters in AUDIO.update: 1.98 B a frame over the page without them (47 params, 9 calls in the window; their own after those: -1.94 B a frame), 0 GC
+  info the animals: the reader 2.0 us for 47 rows, 0.00 B a read over a loop doing nothing; the model with them 9.4 us a frame vs 3.1 us without (+6.3 us), 0.37 B a frame over the twin, 2 calls
+  info VOICE_CAT: 352 takes, 34.8 min, 12.15 MB of voice (aim 12 MB)
+  info the music's update(): heap +5064 B over 100 000 frames in the shed with a track playing (0.051 B a frame), 0 GC, 0.114 us a frame
+  info the radio's update() under a talk: heap +7128 B over 100 000 frames, 0 GC
+  info the radio's update() under a talk of TAKES: heap +5288 B over 100 000 frames, 0 GC
+  info engine at pitch 1.212: 70.00 -> 84.84 Hz (x1.2120)
+  info engine at pitch 0.85: 70.00 -> 59.50 Hz (x0.8500)
+  info prop at pitch 1.212: 70.00 -> 84.84 Hz (x1.2120)
+  info prop at pitch 0.85: 70.00 -> 59.50 Hz (x0.8500)
+  info the 60 m/s pass: the ring's doppler within 0.001 % of c/(c - v_r(te)), the delay within 0.07 ms
+  info club 30 x 25 x 7 m: RT60 500 Hz measured 3.12 s, Sabine 3.13 s
+  info club 30 x 25 x 7 m: RT60 1000 Hz measured 3.12 s, Sabine 3.22 s
+  info field 14 x 18 x 3.6 m: RT60 500 Hz measured 2.24 s, Sabine 2.15 s
+  info field 14 x 18 x 3.6 m: RT60 1000 Hz measured 2.28 s, Sabine 2.31 s
+  info a baked craft (the Cub's A-65): 5 loops of 0.85 s at 644 / 1472 / 1815 / 2078 / 2300 rpm; tiers 3 km engine-only, 200 m full, 8 km silent
+  info doppler across a 1 s block (50 m/s toward a still listener, 40 m off): x1.1692; vs the same flight with no block, before swung 11.29 %, now within 0.007 %
+  info the chase camera (riding along 40 m aside): before swung 2.18 %, now within 0.000 %; the travel time held within 2.82 ms
+  info cub (the user's)         prop 2116 / engine 2116 rpm, firing 70.5 Hz (4 cyl), BPF 70.5 Hz (2 blades), tip M 0.622
+  info jodel                    prop 2116 / engine 2116 rpm, firing 70.5 Hz (4 cyl), BPF 70.5 Hz (2 blades), tip M 0.596
+  info cessna (custom flat-4)   prop 2254 / engine 2254 rpm, firing 75.1 Hz (4 cyl), BPF 75.1 Hz (2 blades), tip M 0.661
+  info cessna metal (O-540)     prop 2254 / engine 2254 rpm, firing 75.1 Hz (4 cyl), BPF 75.1 Hz (2 blades), tip M 0.661
+  info cessna on floats         prop 2369 / engine 2369 rpm, firing 79.0 Hz (4 cyl), BPF 79.0 Hz (2 blades), tip M 0.751
+  info twin 582                 prop 2283 / engine 5981 rpm, firing 199.4 Hz (2 cyl, 2-stroke), BPF 76.1 Hz (2 blades), tip M 0.671 | prop 2283 / engine 5981 rpm, firing 199.4 Hz (2 cyl, 2-stroke), BPF 76.1 Hz (2 blades), tip M 0.671
+  FAIL SELF-TEST "four-stroke firing at rpm/60 x cyl": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "BPF off a blade too many": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the speed of sound mis-constant": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "engine rpm = prop rpm": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "a switched-off engine pulls": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the two-stroke fallback lost": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the custom count unread": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the stall alpha deaf to the flaps": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the engine emits no start": the anchor is found 0 times in src/viewer/audio/src_engine.js (want 1)
+  ok   SELF-TEST the sources are byte-identical after 425 mutations (875f62bced15)
+  FAIL SELF-TEST the restored sources are the ones checked green - red: NUMBERS
+  FAIL SELF-TEST 416 / 425 mutations caught
+GATE AUDIO: FAIL (12)
+(exit code 1)
+=== MIXLEAD ===
+ok   cruiseCockpit
+  info cruiseCockpit   e+p -20.3 LUFS (3 s), airframe -37.2 (3 s) / -35.2 (0.4 s), music -30.8, ambience null | master peak -9.4 dBFS, GR max 0 dB
+  ok   idleChase
+  info idleChase       e+p -38.6 LUFS (3 s), airframe null (3 s) / null (0.4 s), ambience -47.3 | master peak -23.8 dBFS, GR max 0 dB
+  ok   brakeCockpit
+  info brakeCockpit    e+p -26.8 LUFS (3 s), airframe -42.8 (3 s) / -41.3 (0.4 s), ambience null, brakes -42.7 | master peak -19.3 dBFS, GR max 0 dB
+  ok   brakeChase
+  info brakeChase      e+p -23.9 LUFS (3 s), airframe -37 (3 s) / -35.5 (0.4 s), ambience null, brakes -37 | master peak -15.4 dBFS, GR max 0 dB
+  ok   touchdownChase
+  info touchdownChase  e+p -36.8 LUFS (3 s), airframe -40.9 (3 s) / -34.2 (0.4 s), ambience null | master peak -17.9 dBFS, GR max 0 dB
+  ok   climbTop
+  info climbTop        | master peak -7.5 dBFS, GR max 0 dB
+  ok   SELF-TEST "the brakes' old held squeal" turns brakeCockpit / brakeChase red: cockpit taxi on the brakes: the brakes alone sit 9.8 LU under the engine (want >= 11)
+  ok   SELF-TEST "the chirp's old level" turns touchdownChase red: chase touchdown: the airframe's momentary max is 8.5 LU over the idling engine (want <= +3)
+  ok   SELF-TEST "the touchdown's old level" turns touchdownChase red: chase touchdown: the airframe's momentary max is 5.8 LU over the idling engine (want <= +3)
+  ok   SELF-TEST "the engine's trim lost" turns cruiseCockpit / idleChase red: cockpit cruise: the music sits 2.5 LU under the engine (want >= 10)
+  ok   SELF-TEST "the music's old trim" turns cruiseCockpit red: cockpit cruise: the music sits 6.5 LU under the engine (want >= 10)
+  ok   SELF-TEST "a cabin wind 13 dB hotter" turns cruiseCockpit red: cockpit cruise: the engine leads the airframe by 5.2 LU (want >= 8)
+  ok   SELF-TEST "the cockpit pushed into the limiter" turns climbTop red: the engine at 200 %, cockpit climb: the master peaks at 0.5 dBFS (want <= -1)
+  ok   SELF-TEST the sources are byte-identical after 7 mutations (ece0f66b08a2)
+  ok   SELF-TEST 7 / 7 mutations caught
+GATE MIXLEAD: PASS
+=== ROLLSND ===
+THE SHOT'S PHASES (the club shed, the garage's own framing: the app's front shot), seconds:
+    the user's Cub (A-65)                start 2.10 + check 3.30 + roll 5.59 = 10.99  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Jodel D112 (A-65)                start 2.10 + check 3.30 + roll 5.39 = 10.79  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Cessna 172 (flat four 5.9 L)     start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 229 rpm, idle 686, the roll's 0.14 throttle 1056 rpm)
+    the twin-582 (two Rotax 582)         start 4.30 + check 3.30 + roll 5.55 = 13.15  (2 engines, crank 290 rpm, idle 1820, the roll's 0.14 throttle 2803 rpm)
+    a turboprop (the metal Cessna on a PT6A-114A) start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 250 rpm, idle 1900, the roll's 0.14 throttle 1900 rpm)
+  20 / 20 mutations caught; 129.2 s
+GATE ROLLSND: PASS
+=== AUDIOENG ===
+§1 CONFIG
+  ok     cessna by its custom name (the sound row set aside): 4 cyl flat, 2 firings/rev, from custom.name
+  ok     cub[0]: 4 cyl flat four-stroke, gear 1, 2 firings/rev, from table
+  ok     cub[0]: firing order 1-3-2-4 even (offsets 0, 0.5, 0.75, 0.25)
+  ok     jodel[0]: 4 cyl flat four-stroke, gear 1, 2 firings/rev, from table
+  ok     jodel[0]: firing order 1-3-2-4 even (offsets 0, 0.5, 0.75, 0.25)
+  ok     cessna[0]: 4 cyl flat four-stroke, gear 1, 2 firings/rev, from spec.sound
+  ok     cessna[0]: firing order 1-3-2-4 even (offsets 0, 0.5, 0.75, 0.25)
+  ok     cessnaFloats[0]: 6 cyl flat four-stroke, gear 1, 3 firings/rev, from table
+  ok     cessnaFloats[0]: firing order 1-4-5-2-3-6 even (offsets 0, 0.5, 0.3333, 0.8333, 0.6667, 0.1667)
+  ok     twin582[0]: 2 cyl inline two-stroke, gear 2.62, 2 firings/rev, from table
+  ok     twin582[0]: firing order 1-2 even (offsets 0, 0.5)
+  ok     twin582[1]: 2 cyl inline two-stroke, gear 2.62, 2 firings/rev, from table
+  ok     twin582[1]: firing order 1-2 even (offsets 0, 0.5)
+  ok     radial orders: 7 -> 1-3-5-7-2-4-6; 14 -> 1-10-5-14-9-4-13-8-3-12-7-2-11-6 (the R-1830's)
+  ok     an electric row has no piston voice
+  ok     the declared table matches the editor's 38 piston presets
+  ok     the join's sound row (CAGE_ENG_SOUND) equals the table on all 38
+  ok     the two fantasy presets get their OWN cylinders from the join (the table says A-65)
+§2 FIRING
+  ok     cub @48 kHz: firing peak within 0.02 % (<= 3), prominence >= 45 dB (>= 10) [644:21.5->21.5 975:32.5->32.5 1306:43.5->43.5 1638:54.6->54.6 1969:65.6->65.6 2300:76.7->76.7]
+  ok     cub @44.1 kHz: firing peak within 0.01 % (<= 3), prominence >= 45 dB (>= 10) [644:21.5->21.5 975:32.5->32.5 1306:43.5->43.5 1638:54.6->54.6 1969:65.6->65.6 2300:76.7->76.7]
+  ok     jodel @48 kHz: firing peak within 0.02 % (<= 3), prominence >= 45 dB (>= 10) [644:21.5->21.5 975:32.5->32.5 1306:43.5->43.5 1638:54.6->54.6 1969:65.6->65.6 2300:76.7->76.7]
+  ok     cessna @48 kHz: firing peak within 0.01 % (<= 3), prominence >= 43 dB (>= 10) [686:22.9->22.9 1039:34.6->34.6 1392:46.4->46.4 1744:58.1->58.1 2097:69.9->69.9 2450:81.7->81.7]
+  ok     cessnaFloats @48 kHz: firing peak within 0.01 % (<= 3), prominence >= 37 dB (>= 10) [721:36.1->36.0 1092:54.6->54.6 1463:73.1->73.1 1833:91.7->91.7 2204:110.2->110.2 2575:128.8->128.7]
+  ok     twin582 @48 kHz: firing peak within 0.00 % (<= 3), prominence >= 53 dB (>= 10) [1820:60.7->60.7 2756:91.9->91.9 3692:123.1->123.1 4628:154.3->154.3 5564:185.5->185.5 6500:216.7->216.7]
+  ok     twin582 @44.1 kHz: firing peak within 0.00 % (<= 3), prominence >= 47 dB (>= 10) [1820:60.7->60.7 2756:91.9->91.9 3692:123.1->123.1 4628:154.3->154.3 5564:185.5->185.5 6500:216.7->216.7]
+§3 HYGIENE
+  ok     26 renders: finite, peak 0.356 (< 0.9), DC: mean 6.1e-5 (< 1e-3), worst 1-s mean 4.5e-3 (< 1e-2), no subnormal output
+  ok     a free ring-down, 20 s, sleep off: 0 subnormals in 1762 pipe cells x 80 scans + the output (the bias holds them off)
+  ok     40 s after a hot shutdown: asleep, 0 subnormals in 1762 pipe cells + the output
+  ok     NaN / Infinity / negative parameters and a NaN in a pipe: finite, and the voice recovers
+§4 ALLOC
+  ok     process() over 20 000 blocks (run, crank, run-down, ticks): 0 GCs, heap 22.4 kB (0 GCs, < 64 kB)
+§5 SEED
+  ok     seed 7 twice: bit-identical renders
+  ok     seed 8: a different render
+§6 LIFE
+  ok     the crank (setEngine's 1.5 s, 1.18 s seen): voice 195-266 rpm (100-300) while the solver reads 4.4 rpm (a cranking engine is not turning, to the solver)
+  ok     the catch at 2.10 s: surge to 904 rpm over the solver's idle 644 (> +15 %), within 5 % of it by 4 s
+  ok     the run-down from 638 rpm: under 30 % of idle after 1.00 s (> 0.8; the solver: at once), stopped after 1.98 s (< 4.5)
+  ok     after-shutdown ticking, 10-24 s, 2-8 kHz: hot 31 dB vs cold -300 dB (> 40 dB apart)
+  ok     misfires: 84 % of 320 cycles starving (> 30), 0.0 % in cruise (< 3)
+  ok     combustion jitter: sd 0.328 at idle vs 0.050 in cruise (idle > 2x)
+  ok     control output: engine 5000 rpm, prop 1908 rpm (gear 2.62)
+  ok     the blower: the M-14P whistles at 3200 Hz (+45 dB), the O-540 does not (+9 dB)
+§7 CPU
+  ok     cub: 0.060 ms per 128-frame block (< 1.0; real time is 2.67 ms)
+  ok     cessna: 0.049 ms per 128-frame block (< 1.0; real time is 2.67 ms)
+  ok     cessnaFloats: 0.107 ms per 128-frame block (< 1.0; real time is 2.67 ms)
+  ok     twin582: 0.050 ms per 128-frame block (< 1.0; real time is 2.67 ms)
+§8 INERT
+  ok     cub: resolveSpec + buildGen + 4 s of the solver bit-identical with the sound row (0.2 MB compared, the row carried through the resolve)
+  ok     jodel: resolveSpec + buildGen + 4 s of the solver bit-identical with the sound row (0.2 MB compared, the row carried through the resolve)
+  ok     cessna: resolveSpec + buildGen + 4 s of the solver bit-identical with the sound row (0.2 MB compared, the row carried through the resolve)
+  ok     cessnaFloats: resolveSpec + buildGen + 4 s of the solver bit-identical with the sound row (0.7 MB compared, the row carried through the resolve)
+  ok     twin582: resolveSpec + buildGen + 4 s of the solver bit-identical with the sound row (0.2 MB compared, the row carried through the resolve)
+§9 REVIEW
+  ok     cub starter: centroid 347 Hz (< 600; was 1076), strongest bin 2.5 dB over its third octave (< 12: no tone)
+  ok     cub starter: -61.8 dB RMS (<= -46.4: 10 under the whine's -36.4); the cranking engine -60.7 dB(A) over the starter's -67.6 (>= it)
+  ok     cub the catch -53.4 dB(A) over the cranking -59.4 (>= +4: the first firings louder)
+  ok     jodel starter: centroid 347 Hz (< 600; was 1076), strongest bin 2.5 dB over its third octave (< 12: no tone)
+  ok     jodel starter: -61.8 dB RMS (<= -46.4: 10 under the whine's -36.4); the cranking engine -60.7 dB(A) over the starter's -67.6 (>= it)
+  ok     jodel the catch -53.4 dB(A) over the cranking -59.4 (>= +4: the first firings louder)
+  ok     cessna starter: centroid 273 Hz (< 600; was 926), strongest bin 3.0 dB over its third octave (< 12: no tone)
+  ok     cessna starter: -62.0 dB RMS (<= -46.4: 10 under the whine's -36.4); the cranking engine -59.9 dB(A) over the starter's -69.6 (>= it)
+  ok     cessna the catch -51.7 dB(A) over the cranking -59.2 (>= +4: the first firings louder)
+  ok     cessnaFloats starter: centroid 256 Hz (< 600; was 785), strongest bin 3.5 dB over its third octave (< 12: no tone)
+  ok     cessnaFloats starter: -62.6 dB RMS (<= -46.4: 10 under the whine's -36.4); the cranking engine -63.1 dB(A) over the starter's -70.6 (>= it)
+  ok     cessnaFloats the catch -47.8 dB(A) over the cranking -62.3 (>= +4: the first firings louder)
+  ok     twin582 starter: centroid 468 Hz (< 600; was 670), strongest bin 2.9 dB over its third octave (< 12: no tone)
+  ok     twin582 starter: -66.2 dB RMS (<= -46.4: 10 under the whine's -36.4); the cranking engine -68.6 dB(A) over the starter's -70.0 (>= it)
+  ok     twin582 the catch -50.8 dB(A) over the cranking -65.6 (>= +4: the first firings louder)
+  ok     cessna ticks: 80, median 2.25 ms to -20 dB (< 5; was 36): dry, no ring
+  ok     cessna ticks: spectral flatness 1.5-8 kHz 0.984 (> 0.35; was 0.25): broadband, no pitch
+  ok     cessna ticks: loudest -10.8 dB re the idle's RMS (<= -6; was +10.1)
+  ok     the tick hook: 70 messages for 70 ticks; synth 0 leaves -600 dB (< -150)
+  ok     cub/starve clicks: the loudest cough -6.4 dB re the running RMS (<= -3.7: 6 under the old +2.3; > -17.7: still heard)
+  ok     twin582/runup clicks: the loudest cough -4.9 dB re the running RMS (<= -1.8: 6 under the old +4.2; > -15.8: still heard)
+  ok     twin582/sweep clicks: the loudest cough -9.8 dB re the running RMS (<= -3.6: 6 under the old +2.4; > -17.6: still heard)
+  ok     twin582: both summed -1.0 dB re one (<= +1; was +6); piston voices: twin 2, Cub 1; each at -3.01 dB
+§P1 PCONFIG
+  ok     cub: piston, 2 blades, D 1.91 m, gear 1, no gear teeth, = the block
+  ok     jodel: piston, 2 blades, D 1.83 m, gear 1, no gear teeth, = the block
+  ok     cessna: piston, 2 blades, D 1.905 m, gear 1, no gear teeth, = the block
+  ok     cessnaMetal: piston, 2 blades, D 1.905 m, gear 1, no gear teeth, = the block
+  ok     cessnaFloats: piston, 2 blades, D 2.06 m, gear 1, no gear teeth, = the block
+  ok     twin582: piston, 2 blades, D 1.91 m, gear 2.62, 21 gear teeth, = the block
+  ok     pt6: turbine, 3 blades, D 2.69 m, gear 1, no gear teeth, = the block
+  ok     electric: electric, 2 blades, D 1.91 m, gear 1, no gear teeth, = the block
+§P2 BPF
+  ok     cub: BPF within 0.01 % (<= 3), prominence >= 53 dB (>= 20) [920:30.7->30.7 1380:46.0->46.0 1840:61.3->61.3 2300:76.7->76.7]
+  ok     jodel: BPF within 0.01 % (<= 3), prominence >= 53 dB (>= 20) [920:30.7->30.7 1380:46.0->46.0 1840:61.3->61.3 2300:76.7->76.7]
+  ok     cessna: BPF within 0.01 % (<= 3), prominence >= 54 dB (>= 20) [980:32.7->32.7 1470:49.0->49.0 1960:65.3->65.3 2450:81.7->81.7]
+  ok     cessnaMetal: BPF within 0.01 % (<= 3), prominence >= 54 dB (>= 20) [980:32.7->32.7 1470:49.0->49.0 1960:65.3->65.3 2450:81.7->81.7]
+  ok     cessnaFloats: BPF within 0.01 % (<= 3), prominence >= 50 dB (>= 20) [1030:34.3->34.3 1545:51.5->51.5 2060:68.7->68.7 2575:85.8->85.8]
+  ok     twin582: BPF within 0.01 % (<= 3), prominence >= 49 dB (>= 20) [992:33.1->33.1 1489:49.6->49.6 1985:66.2->66.2 2481:82.7->82.7]
+  ok     pt6: BPF within 0.01 % (<= 3), prominence >= 53 dB (>= 20) [760:38.0->38.0 1140:57.0->57.0 1520:76.0->76.0 1900:95.0->95.0]
+  ok     electric: BPF within 0.00 % (<= 3), prominence >= 52 dB (>= 20) [1000:33.3->33.3 1500:50.0->50.0 2000:66.7->66.7 2500:83.3->83.3]
+§P3 GEARBOX
+  ok     582 full static: firing 199.3 -> 199.3 Hz (+56 dB), BPF 76.1 -> 76.1 Hz (+55 dB): both, distinct (x2.62)
+  ok     582 gear mesh (21 teeth): 2093 -> 2093 Hz (+75 dB, >= 20)
+  ok     the Cub (direct drive): firing = BPF = 70.5 -> 70.5 Hz; no gear whine at 741 Hz (+10 dB, < 12)
+§P4 SNARL
+  ok     upper-harmonic share (>= 3.5 BPF over the fundamental) rises with tip Mach [0.7: -12.1 (+0.0), 0.8: -7.1 (+0.0), 0.9: 0.8 (+2.5), 0.95: 4.8 (+3.6), 1: 8.0 (+4.0)] dB
+  ok     the snarl: 0.0 dB below Mh 0.8 (<= 0.5), +3.6 dB at Mh 0.95-1.0 (>= 3) over the Gutin-only voice
+§P5 PHYGIENE
+  ok     23 engine+prop renders: finite, peak 0.417 (< 0.9), DC mean 3.9e-4 (< 1e-3), worst 1-s mean 5.6e-3 (< 1e-2), no subnormal in the output or the voices' states (0)
+  ok     30 s after a shutdown (Cub, PT6, electric): the prop asleep, 0 subnormals in the states
+  ok     NaN / Infinity / negative parameters and a NaN in a filter state: finite, and the prop recovers
+§P6 PALLOC
+  ok     prop (driven + fallback), turbine, electric process() over 20 000 blocks through every state: 0 GCs, heap 12.9 kB (0 GCs, < 64 kB)
+§P7 PLIFE
+  ok     the Cub's crank: the prop turns with the engine voice (BPF 8.8 Hz) while the solver says 0 rpm
+  ok     the run-down: 0.4 s after the key off the BPF is 65 % of idle (> 30), at 5.5 s 0 % (< 5)
+  ok     PT6: Ng 52.0 % at idle (52), 101.0 % at full power (101), 69 % 2 s after shutdown (> 30: the whine down)
+  ok     PT6 idle: the first compressor stage at Ng x 26 = 8450 -> 8450 Hz (+57 dB)
+  ok     PT6 beta buzz: 1.00 at taxi (> 0.5), 0.00 in the climb (0)
+  ok     E-811 at 2000 rpm: the torque ripple 6 x 10 pole pairs = 2000 -> 2000 Hz (+121 dB), x4.2 louder at full current
+  ok     the chop at BPF (76.7 Hz) in the broadband's envelope: +32 dB climbing, 8.5 dB deeper than level (>= 6)
+§P8 PCPU
+  ok     cub: prop 0.013 ms per 128-frame block (< 0.5) — real time is 2.67 ms
+  ok     twin582: prop 0.016 ms per 128-frame block (< 0.5) — real time is 2.67 ms
+  ok     pt6: prop 0.012 ms per 128-frame block (< 0.5), turbine 0.008 ms (< 0.3) — real time is 2.67 ms
+  ok     electric: prop 0.013 ms per 128-frame block (< 0.5), electric 0.014 ms (< 0.3) — real time is 2.67 ms
+§P9 SOURCE
+  ok     the Cub: 1 engine voice, 1 prop, the engine's output 1 -> the prop's input 0 (1 edge), the prop module loaded first
+  ok     a new aeroplane (the twin 582): 2 engines, 2 props, each prop on its own engine's output 1; the old prop's edges 0 (0)
+  ok     pt6: 1 turbine voice, 1 prop, 0 piston voices, driver output 1 -> prop (1)
+  ok     electric: 1 electric voice, 1 prop, 0 piston voices, driver output 1 -> prop (1)
+  ok     a steady frame: the prop and driver params scheduled 0 times over 120 frames (0)
+  ok     AUDIO.update with the engine + prop sources, the twin 582 then the PT6 (rpm and thrust moving): 0 GCs over 2 x 10 000 frames, heap 5.3 kB (the smaller window, < 256), 940 schedules, 5.8 us a frame
+NEGATIVE CONTROLS (each sabotage must turn its section red)
+  ok     §1 CONFIG / drift: red — cessnaFloats[0]: 4 cyl flat four-stroke, gear 1, 2 firings/rev, from table
+  ok     §1 CONFIG / parse: red — cessna by its custom name (the sound row set aside): 4 cyl flat, 2 firings/rev, from table
+  ok     §1 CONFIG / firing: red — cub[0]: firing order 1-3-2-4 even (offsets 0, 0.55, 0.75, 0.25)
+  ok     §2 FIRING / cyl: red — cub @48 kHz: firing peak within 24.75 % (<= 3), prominence >= 13 dB (>= 10) [644:21.5->16.2 1638:54.6->54.6 23
+  ok     §2 FIRING / stroke: red — cub @48 kHz: firing peak within 8.38 % (<= 3), prominence >= 6 dB (>= 10) [644:21.5->20.0 1638:54.6->59.2 2300
+  ok     §3 HYGIENE / nan: red — 1 renders: finite, peak 0.108 (< 0.9), DC: mean NaN (< 1e-3), worst 1-s mean NaN (< 1e-2), no subnormal output
+  ok     §3 HYGIENE / clip: red — 1 renders: finite, peak 1.302 (< 0.9), DC: mean 2.0e-11 (< 1e-3), worst 1-s mean 6.9e-3 (< 1e-2), no subnormal
+  ok     §3 HYGIENE / dc: red — 1 renders: finite, peak 0.118 (< 0.9), DC: mean 1.0e-2 (< 1e-3), worst 1-s mean 1.1e-2 (< 1e-2), no subnormal 
+  ok     §3 HYGIENE / denormal: red — a free ring-down, 20 s, sleep off: 8565 subnormals in 1762 pipe cells x 80 scans + the output (the bias holds 
+  ok     §3 HYGIENE / nanguard: red — a NaN left in the output is caught
+  ok     §4 ALLOC / alloc: red — process() over 20 000 blocks (run, crank, run-down, ticks): 0 GCs, heap 5967.0 kB (0 GCs, < 64 kB)
+  ok     §5 SEED / seed: red — seed 7 twice: bit-identical renders
+  ok     §6 LIFE / crank: red — the crank (setEngine's 1.5 s, 1.18 s seen): voice 440-600 rpm (100-300) while the solver reads 4.4 rpm (a cran
+  ok     §6 LIFE / nocatch: red — the catch at 2.10 s: surge to 644 rpm over the solver's idle 644 (> +15 %), within 5 % of it by 4 s
+  ok     §6 LIFE / rundown: red — the run-down from 0 rpm: under 30 % of idle after 0.02 s (> 0.8; the solver: at once), stopped after 0.02 s (<
+  ok     §6 LIFE / ticks: red — after-shutdown ticking, 10-24 s, 2-8 kHz: hot -300 dB vs cold -300 dB (> 40 dB apart)
+  ok     §6 LIFE / misfire: red — misfires: 0 % of 414 cycles starving (> 30), 0.0 % in cruise (< 3)
+  ok     §6 LIFE / ctl: red — control output: engine 5000 rpm, prop 5000 rpm (gear 2.62)
+  ok     §6 LIFE / blower: red — the blower: the M-14P whistles at 3118 Hz (+9 dB), the O-540 does not (+9 dB)
+  ok     §7 CPU / cpu: red — cub: 2.000 ms per 128-frame block (< 1.0; real time is 2.67 ms)
+  ok     §8 INERT / physics: red — cub: resolveSpec + buildGen + 4 s of the solver bit-identical with the sound row (0.2 MB compared, the row car
+  ok     §9 REVIEW / whine: red — cub starter: centroid 1074 Hz (< 600; was 1076), strongest bin 29.0 dB over its third octave (< 12: no tone)
+  ok     §9 REVIEW / loudstarter: red — cub starter: -40.2 dB RMS (<= -46.4: 10 under the whine's -36.4); the cranking engine -60.7 dB(A) over the sta
+  ok     §9 REVIEW / flatcatch: red — cub the catch -60.2 dB(A) over the cranking -53.1 (>= +4: the first firings louder)
+  ok     §9 REVIEW / ring: red — cessna ticks: 99, median 41.75 ms to -20 dB (< 5; was 36): dry, no ring
+  ok     §9 REVIEW / tone: red — cessna ticks: spectral flatness 1.5-8 kHz 0.068 (> 0.35; was 0.25): broadband, no pitch
+  ok     §9 REVIEW / loudtick: red — cessna ticks: loudest 8.5 dB re the idle's RMS (<= -6; was +10.1)
+  ok     §9 REVIEW / hook: red — the tick hook: 0 messages for 70 ticks; synth 0 leaves -78 dB (< -150)
+  ok     §9 REVIEW / crack: red — cub/starve clicks: the loudest cough 14.0 dB re the running RMS (<= -3.7: 6 under the old +2.3; > -17.7: still
+  ok     §9 REVIEW / locked: red — twin582: both summed +6.0 dB re one (<= +1; was +6); piston voices: twin 2, Cub 1; each at -3.01 dB
+  ok     §P1 PCONFIG / blades: red — cub: piston, 3 blades, D 1.91 m, gear 1, no gear teeth, = the block — blades 3 (want 2)
+  ok     §P1 PCONFIG / pinion: red — twin582: piston, 2 blades, D 1.91 m, gear 2.62, 23 gear teeth, = the block — pinion 23 (want 21), pinion 23 (w
+  ok     §P2 BPF / blades: red — cub: BPF within 8.93 % (<= 3), prominence >= 8 dB (>= 20) [1150:38.3->41.6 2300:76.7->69.8]
+  ok     §P3 GEARBOX / gear: red — 582 full static: firing 199.3 -> 206.2 Hz (+28 dB), BPF 76.1 -> 72.1 Hz (+8 dB): both, distinct (x2.86)
+  ok     §P3 GEARBOX / whine: red — 582 gear mesh (21 teeth): 2093 -> 2054 Hz (+19 dB, >= 20)
+  ok     §P4 SNARL / snarl: red — the snarl: 0.0 dB below Mh 0.8 (<= 0.5), +0.0 dB at Mh 0.95-1.0 (>= 3) over the Gutin-only voice
+  ok     §P5 PHYGIENE / nan: red — 1 engine+prop renders: finite, peak 0.156 (< 0.9), DC mean NaN (< 1e-3), worst 1-s mean NaN (< 1e-2), no subno
+  ok     §P5 PHYGIENE / clip: red — 1 engine+prop renders: finite, peak 1.867 (< 0.9), DC mean 1.0e-3 (< 1e-3), worst 1-s mean 1.4e-2 (< 1e-2), no
+  ok     §P5 PHYGIENE / dc: red — 1 engine+prop renders: finite, peak 0.166 (< 0.9), DC mean 9.9e-3 (< 1e-3), worst 1-s mean 1.0e-2 (< 1e-2), no
+  ok     §P5 PHYGIENE / sleep: red — 30 s after a shutdown (Cub, PT6, electric): the prop NOT ASLEEP, 0 subnormals in the states
+  ok     §P5 PHYGIENE / nanguard: red — NaN / Infinity / negative parameters and a NaN in a filter state: finite, and the prop recovers
+  ok     §P6 PALLOC / alloc: red — prop (driven + fallback), turbine, electric process() over 20 000 blocks through every state: 0 GCs, heap 2825
+  ok     §P7 PLIFE / unwired: red — the Cub's crank: the prop turns with the engine voice (BPF 0.0 Hz) while the solver says 0 rpm
+  ok     §P7 PLIFE / ngidle: red — PT6: Ng 70.0 % at idle (52), 101.0 % at full power (101), 69 % 2 s after shutdown (> 30: the whine down)
+  ok     §P7 PLIFE / poles: red — E-811 at 2000 rpm: the torque ripple 6 x 10 pole pairs = 2000 -> 2058 Hz (+13 dB), x4.2 louder at full current
+  ok     §P7 PLIFE / chop: red — the chop at BPF (76.7 Hz) in the broadband's envelope: +6 dB climbing, 0.0 dB deeper than level (>= 6)
+  ok     §P8 PCPU / cpu: red — cub: prop 2.000 ms per 128-frame block (< 0.5) — real time is 2.67 ms
+  ok     §P9 SOURCE / wire: red — the Cub: 1 engine voice, 1 prop, the engine's output 1 -> the prop's input 0 (0 edges), the prop module loaded
+  ok     §P9 SOURCE / sched: red — a steady frame: the prop and driver params scheduled 960 times over 120 frames (0)
+  ok     §P9 SOURCE / rebuild: red — a new aeroplane (the twin 582): 2 engines, 0 props, each prop on its own engine's output 1; the old prop's edg
+  ok     §P9 SOURCE / hook: red — the Cub: 1 engine voice, 1 prop, the engine's output 1 -> the prop's input 0 (0 edges), the prop module loaded
+  ok     §P9 SOURCE / srcalloc: red — AUDIO.update with the engine + prop sources, the twin 582 then the PT6 (rpm and thrust moving): 0 GCs over 2 x
+(171 s)
+GATE AUDIOENG: PASS
+
+──────── summary ────────
+FLIGHTREC PASS     1.5 s
+AUDIO     FAIL   229.6 s
+MIXLEAD   PASS    33.9 s
+ROLLSND   PASS   129.7 s
+AUDIOENG  PASS   172.7 s
+total            567.4 s
+wall             393.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+# exit 1 (end 2026-12-22T03:33:38Z)
