@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 12:29Z
+# WORKER-2 status, 2026-12-22 12:32Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -640,6 +640,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-full8d-2 (A0 REDS, the full count of master 8dec759d6, 16 lines ~6.4 h) on HELPER-G (started 12:24Z), in parallel instead of after a0-hp3-4 (separate machine, so no lane is shared); its own rules: README full8d/README.txt
 - pl-edit-m1 (* Perf Lead, the master side of INSTANT cub + DERIVED list:106, on b9fafbf67) given to HELPER-H, whose start was refused for a session limit at 12:29; it starts when another helper ends (F's rufusw1-1 is short)
 - 12:27 helper check: A, C, D, E, F, G started and running; B running (its 12:09 run goes on; a detach attempt was blocked and waits on a prompt nobody needs to answer); background tasks stop at 2 h, so G resumes and B/C push a cut job as NO VERDICT
+- rufusw1-1 (Pilot, WS-515) DONE on HELPER-F: claude/ci-results-rufusw1-1 5da83e9c6; HOME_w1 exit 0, w1_w1 exit 0, w3_w1 exit 0 (three pilot_trace legs, no gate, no verdict). HELPER-H asked to start pl-edit-m1 (12:32)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
