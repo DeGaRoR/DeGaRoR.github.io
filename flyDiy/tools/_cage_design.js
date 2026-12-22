@@ -3333,6 +3333,8 @@ const ARCHETYPES = [
                     // (GLIDERS WS-524: its line force, the maker's - 80 daN, the ideal pull of its car tow and winch; the weak link
                     //  GEN_RULES.towLine.weakK x it)
                     towLine: 80,
+                    // (GLIDERS WS-524: the maker's quick-release auxiliary wheel under the nose skid - its take-off on grass)
+                    s2LaunchWheel: 1,
                     // THE DRIVE (the user, 10-11 Nov: the engine "right in the back of the pilot at the bottom", on the aft
                     // bulkhead - "the pillar is where the aft bulkhead is where the engine is"): the pusher on the
                     // bulkhead, no cowl; a shaft aft (cw_noseOff) to the small prop just past the aft pod's tip, its

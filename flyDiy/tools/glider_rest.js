@@ -17,6 +17,7 @@ const def = C.buildGen(C.genMigrateSpec(lb.spec));
 const sim = C.makeSim(def, W); sim.reset(0);
 C.placeAtAerodrome(sim, a); C.seatOnGround(sim, (x, z) => W.terrainH(x, z), def.refs);   // (the page's lineup: placed, the wheels seated on their ground)
 const R = def.refs || {};
+console.log('LAUNCH WHEEL ' + (def.params && def.params.launchWheel ? 'fitted' : 'none') + '; nose-hook node ' + JSON.stringify(R.towHook || null));
 console.log('PLANE ' + plane + ' mass ' + f(sim.totalM, 0) + ' kg at ' + a.id + '; gear ' + JSON.stringify(lb.spec.gear) + '; refs ' +
   Object.keys(R).filter(k => /gear|wheel|axle|skid|nose|tail|mono|contact|tow/i.test(k)).map(k => k + '=' + JSON.stringify(R[k]).slice(0, 60)).join(' '));
 const pitchOf = () => -Math.asin(sim.axes()[0][1]) * 57.3;
@@ -41,6 +42,6 @@ if (E.length && !(def.spec.prop && def.spec.prop.none)) {
     const v = sim.cgVel(), c = sim.cgPos(), o = sim.out || {};
     console.log('  THR t ' + s + ' s: V ' + f(Math.hypot(v[0], v[2])) + ' m/s, moved ' + f(Math.hypot(c[0] - c0[0], c[2] - c0[2]), 1) + ' m, pitch ' + f(pitchOf(), 1) +
       ', thrust ' + f(o.thrust, 0) + ' N, rpm ' + JSON.stringify(o.rpm) + ', power ' + f(o.powerK, 2) + ', thrustK ' + f(o.thrustK, 2) + ', wheels ' + sim.wheelsOnGround() +
-      (E[0] ? ', eng0 running ' + E[0].running + ' key ' + E[0].key : ''));
+      (E[0] ? ', eng0 running ' + E[0].running + ' key ' + E[0].key : '') + (o.launchWheelOff != null ? ', launch wheel off at ' + f(o.launchWheelOff, 1) : ''));
   }
 }
