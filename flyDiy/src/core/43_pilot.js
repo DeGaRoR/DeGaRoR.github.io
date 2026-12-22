@@ -1059,6 +1059,36 @@ function makePilot(sim, def, world, opts) {
   // pilot - it writes ctl.ski only when its own choice changes (or nobody has chosen: a reset left null), so the player's
   // press under the autopilot (app.js skiKeyUnderAP, the key and the cockpit's selector) holds until the pilot's next decision
   let skiSet;
+  // A0-SKIS-2 (WS-501, 22 Dec; GATE SKISARDENT's packed landing, red on master): A BRAKELESS ARRIVAL. No brake reaches a ski's
+  // sole (30_solver's skiStep: the brake is the tyre element's alone) - an arrival on a plain ski kit, or on a hydraulic wheel-ski
+  // the selector will set down for the destination's ground (the SKISEL rule below: a SNOW-MUD row with `skis`), stops on the
+  // sole's friction and the ground's rise ONLY. The PC-6 at Ardent's packed strip touched 30 m in at 23.4 m/s, its brake demand at
+  // 1 doing nothing, and slid over the top end into the bank (4579 yields, broke up). A real B2-H4 has its reversing propeller;
+  // the game has none. So, on a brakeless arrival only - every arrival with brakes (wheels, a wheel-ski with its skis up, the
+  // penetration ski whose tyre stands below the sole) is untouched, and WS-112's uphill energy plan (upE, "an altiport uphill
+  // touch is meant to be fast": a fast touch AND the brakes) stays the arrival WITH brakes:
+  //   the aim at the threshold (5 m in), the short technique (the slowest touch), no upE; the uphill's power roll taken at the
+  //   touch (a ski cannot hold on the grade: its breakout is under it); and THE ENERGY CHECK in the flare (below, FLARE): the
+  //   stop the sole and the rise give from the speed held must fit the strip left with a margin, else round again (twice, then
+  //   committed - the existing count)
+  const brakelessTo = (to) => {
+    const K = def.parts && def.parts.ski;
+    if (!K || !to) return false;
+    if (K.kind === 'plain') return true;
+    if (!SKISEL || !world || typeof world.surface !== 'function' || !Number.isFinite(to.x)) return false;
+    const c = world.surface(to.x, to.z);
+    return typeof GROUND_SOFT !== 'undefined' && !!(GROUND_SOFT[c] && GROUND_SOFT[c].skis);
+  };
+  // metres the sole stops in from v at (x, z) running along (ux, uz): its kinetic friction on the ground there (GROUND_SKI_MU)
+  // and every metre of rise (energy: 1/2 v^2 = g rise + mu g d); Infinity if it is still moving after dMax
+  const skiStopIn = (v, x, z, ux, uz, dMax) => {
+    const c = world && typeof world.surface === 'function' ? world.surface(x, z) : -1;
+    const mu = typeof GROUND_SKI_MU !== 'undefined' && GROUND_SKI_MU[c] ? GROUND_SKI_MU[c][0] : 0.10;
+    let E = 0.5 * v * v, h0 = groundH(x, z);
+    for (let d = 1; d <= dMax; d++) { const h = groundH(x + ux * d, z + uz * d); E -= 9.81 * (h - h0) + 9.81 * mu; h0 = h; if (E <= 0) return d; }
+    return Infinity;
+  };
+  const SKI_STOP_K = 0.85;   // of the strip left: the energy check's margin (A0-SKIS-2) [EST]
   // GEAR-LEVER: an amphibian on FLOATS (the take-off from the water waits for the wheels up; the hull amphibian keeps its
   // validated run)
   const AMPHF_TO = AMPHG && !!(def.spec && def.spec.gear && def.spec.gear.type === 'floats');
@@ -1672,6 +1702,7 @@ function makePilot(sim, def, world, opts) {
       // it - the aeroplane's limits. Null under a 2 m rise or a 3 % mean grade: every flat strip flies as before
       const upE = (() => {
         if (water || !to.len || !world || typeof world.terrainH !== 'function') return null;
+        if (brakelessTo(to)) return null;   // (A0-SKIS-2: the fast uphill touch is an arrival WITH brakes - a brakeless one touches slowest)
         const gS = q => { const P = wp(F, q, 0); return groundH(P[0], P[1]); };
         const a0 = to.len < 700 ? sThr + Math.max(60, 0.12 * to.len) : Math.max(A.xAim, sThr + 40), h0 = gS(a0);
         let hTop = h0, sTop = a0;
@@ -1704,6 +1735,8 @@ function makePilot(sim, def, world, opts) {
       // every person lands short (GATE UNIFY's EMERG, list:50 at Cannery's 310 m: the student's normal approach touched
       // 150 m in and stopped 75 m past the end; the expert's short one 87 m in, 59 m left)
       if (PRA && PRF.field && !water && !(unpowL && short) && !upE) technique = PRF.field;   // (WS-112: an upslope's energy is every person's)
+      const brkless = !water && brakelessTo(to);
+      if (brkless) technique = 'short';   // A0-SKIS-2: a brakeless arrival touches at its slowest, every person (above)
       const shortT = technique === 'short';
       // THE STRIP DECIDES (12 Nov, FIT-PROCEDURE; the user: "the pilot should be able to decide what technique to use, at
       // least for the expert and the STOL ... automatically switch into the technique or a normal easy landing technique
@@ -1747,7 +1780,8 @@ function makePilot(sim, def, world, opts) {
       const back = (shortT && ap.aimBack && ap.aimBack.to === to) ? ap.aimBack.m : 0;
       // STOL-PILOT: the STOL aim is 10 m in on any strip (the ACS's short-field touchdown: 0 to +100 ft past the point
       // chosen; a STOL wing has no float to carry it on from there)
-      const aim = shortT ? sThr + Math.max((stolT ? 10 : Math.max(10, 0.06 * to.len)) - back, -10)
+      const aim = brkless ? sThr + Math.max(5 - back, -10)   // A0-SKIS-2: a brakeless arrival aims at the threshold, 5 m in (earlier after a float)
+                : shortT ? sThr + Math.max((stolT ? 10 : Math.max(10, 0.06 * to.len)) - back, -10)
                 : to.len < 700 ? sThr + Math.max(60, 0.12 * to.len)
                 : Math.max(A.xAim, sThr + 40);
       const FS0 = def.params.flaps;
@@ -1756,6 +1790,7 @@ function makePilot(sim, def, world, opts) {
                   runNeed: runNeed != null ? Math.round(runNeed) : null };
       if (stolT) ap.appr.stol = stolL0 ? Object.assign({}, stolSheet()) : { strip: true };   // STOL-PILOT: the sheet that engaged it, or the short strip (absent on every other plan)
       if (feelT) ap.appr.feel = true;
+      if (brkless) ap.appr.brakeless = true;   // A0-SKIS-2 (absent on every arrival with brakes)
       if (upE) { ap.appr.up = Object.assign({ V0: Math.round(Vbase0 * 10) / 10 }, upE); ap.appr.up.short = upE.vT / 0.95 > (A.upApprMaxK ?? 1.4) * Vbase0; }   // WS-112: the uphill's energy plan (absent on every other plan)   // PILOT-UNIFY: the feel short field flown (absent on every other plan)
       ap.report.appr = ap.appr;
       ap.xAim = aim; ap.shortFld = technique === 'short'; ap.VAppr = Vbase + 0.5 * gust;
@@ -6207,6 +6242,19 @@ function makePilot(sim, def, world, opts) {
         if (ap.shortFld && phaseT > 0.5 && aglG > 0.3 && aglG < 1.0 && left < stopDistShort(V) && (ap.gaN || 0) < 2 && !committed) {
           ap.aimBack = { to, m: (ap.aimBack && ap.aimBack.to === to ? ap.aimBack.m : 0) + Math.max(0, stopDistShort(V) - left) + 10 };   // G1949: the next aim, earlier (planArrival)
           SV.pitchK = SV.pitchDK = 1; SV.IthMaxT = 0.15; SV.IthGain = null; goAround('floating on the short field with ' + Math.round(left) + ' m left, ' + Math.round(stopDistShort(V)) + ' m to stop'); break; }
+        // A0-SKIS-2: A BRAKELESS FLARE IS JUDGED ON ITS ENERGY - in ground effect (0.2-1.5 m), the stop the sole and the rise give
+        // from the speed along the strip (1 s more of float first) must fit SKI_STOP_K of the strip then left, else power and round
+        // again (twice, then committed: the count above), the next aim earlier by the shortfall (aimBack)
+        if (ap.appr && ap.appr.brakeless && phaseT > 0.5 && aglG > 0.2 && aglG < 1.5 && (ap.gaN || 0) < 2 && !committed) {
+          const vAl = Math.max(0, vcg[0] * F.ux + vcg[2] * F.uz), fl = vAl * 1.0;
+          const dS = skiStopIn(vAl, cg[0] + F.ux * fl, cg[2] + F.uz * fl, F.ux, F.uz, Math.max(0, left - fl) + 50);
+          if (dS > SKI_STOP_K * (left - fl)) {
+            ap.aimBack = { to, m: (ap.aimBack && ap.aimBack.to === to ? ap.aimBack.m : 0) + Math.max(0, Math.min(60, (Number.isFinite(dS) ? dS : left) - SKI_STOP_K * (left - fl))) };
+            SV.pitchK = SV.pitchDK = 1; SV.IthMaxT = 0.15; SV.IthGain = null;
+            goAround('no brakes on skis: ' + vAl.toFixed(1) + ' m/s over the ground needs ' + (Number.isFinite(dS) ? Math.round(dS) + ' m' : 'more than the strip') + ' of sole and slope, ' + Math.round(left - fl) + ' m left');
+            break;
+          }
+        }
         // FLARE-LOST (23 Nov; ALTIPORT 4, the metal Cessna at Skyline): A FLARE FLOWN AWAY FROM THE STRIP IS NOT A LANDING. Committed
         // (strip-short, committed-unstable) every go-around above is shut - but the touch at 34 m/s bounced it off the altiport's
         // end, the ground fell away, and it 'flared' 200 m up for 600 s ('gave-up', then capsized). Committing is to the strip,
@@ -6715,7 +6763,7 @@ function makePilot(sim, def, world, opts) {
         const upNow = !!(ap.appr && ap.appr.up);
         if (!flatRoll && !bounceOn && !sim.hydro && (upNow ? onG >= 1 : onG >= 2 && phaseT > 0.5) && ap.tdInfo && gGrade > 0.03) {
           const top = topAhead();
-          if (top && (upNow || top.steep || Vg < (A.slopeRollV ?? 3) + 2)) {
+          if (top && (upNow || top.steep || (ap.appr && ap.appr.brakeless) || Vg < (A.slopeRollV ?? 3) + 2)) {   // (A0-SKIS-2: a sole cannot hold on the grade - the push from the touch)
             landRep(); flatRoll = top; flatRoll.thr = c.thr; ap.budget = Math.max(ap.budget || 0, ap.t + 120);
             say('slope', 'rolling up a ' + (gGrade * 100).toFixed(1) + ' % grade - power on to the top, ' + Math.round(top.d) + ' m'); break;
           }
