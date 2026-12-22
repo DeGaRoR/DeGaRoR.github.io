@@ -55,3 +55,26 @@ GATE DERIVED: PASS
 ## exit 0
 ## DERIVED list:58
   GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:58 PC-6 on Wiplines  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     (settled: NOT the same after 6 builds)
+     the stand   objects 878/878  DIFFER 19  (noise 8)  (spec noise)  layers that read every row: on [], off []
+       @700 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@87: 0,0,1,0,0,-1,0,0,0,0,2.86483,0,1 # 30:156:-27.94281:-94.04508:16292:aCav,normal,position: # MeshPhysicalMaterial||98a2ad|000000|1|false|2|true|true|false|0|true|0.8|0.48|0|{"AEROSK
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@87: 0,0,1,0,0,-1,0,0,0,0,2.86483,0,1 # 30:156:-27.94281:-94.04507:16292:aCav,normal,position: # MeshPhysicalMaterial||98a2ad|000000|1|false|2|true|true|false|0|true|0.8|0.48|0|{"AEROSK
+       @701 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@87: 0,0,1,0,0,-1,0,0,0,0,2.86483,0,1 # 70:384:-58.7604:-220.95299:94867:aCav,normal,position: # MeshPhysicalMaterial||c6ccd3|000000|1|false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSK
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@87: 0,0,1,0,0,-1,0,0,0,0,2.86483,0,1 # 70:384:-58.7604:-220.95298:94867:aCav,normal,position: # MeshPhysicalMaterial||c6ccd3|000000|1|false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSK
+       @705 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@93: 0,0,-1,0,0,0,0,2.86483,0,1 # 560:2880:-1282.71399:-5131.08365:5631244:aCav,normal,position: # MeshPhysicalMaterial||6e757e|000000|1|false|2|true|true|false|0|true|0.8|0.48|0|{"AERO
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@93: 0,0,-1,0,0,0,0,2.86483,0,1 # 560:2880:-1282.71399:-5131.08362:5631244:aCav,normal,position: # MeshPhysicalMaterial||6e757e|000000|1|false|2|true|true|false|0|true|0.8|0.48|0|{"AERO
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (529 s, peak memory 5.4 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 1 failures; crew runs saved in the ticks: 0
+  FAIL list:58 PC-6 on Wiplines
+  1 aeroplanes here: 0 the same in both modes, 1 differ (list:58), 0 without a verdict
+GATE DERIVED: FAIL
+## exit 1
+## DERIVED list:18
+  GATE DERIVED: 1 aeroplanes, a process each
