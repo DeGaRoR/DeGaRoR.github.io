@@ -1,12 +1,12 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T05:55:26Z (UTC)
+- updated: 2026-12-22T06:14:35Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (all 5 allowed helper sessions in use running Livery jobs, per the user's "you may spawn new cloud sessions if required, up to 5 more")
 
 ## Running
-- cc-b (from A0 Integration, fbc5082ef, build): handed to the reused heads-1 helper (05:37Z), in 3 batches (ROUNDTRIP and CANDIDATES alone). BETA and GARAGEBUGS SKIPPED-BROWSER. out: claude/ci-results-cc-b
+- cc-b (from A0 Integration, fbc5082ef, build): handed to the reused heads-1 helper (05:37Z), in 3 batches (ROUNDTRIP and CANDIDATES alone). BETA and GARAGEBUGS SKIPPED-BROWSER. Amendment (06:2xZ): after it, CARDCORPUS,CARDFUZZ re-run on b8801631d (the branch's new head) into ci/cc-b/b8801631d/. out: claude/ci-results-cc-b
 - deform-cert-b (from * Deform, c5fa383ed claude/deform-cert-wip, built uncommitted): 8 lines through run_gates_long.js, here, one after another. Started 03:22Z. Push after each line. Line 1 done 03:44Z: 5 PASS / 3 FAIL (SLOPE, DMGWRECK, BEAMSIMD); line 2 done 03:58Z; line 3 running. Browser gates DMGCERTCOST, PILOTPAGE, CARDS = SKIPPED-BROWSER.
 (All gates named in the three Livery jobs checked node-only: GARAGEIDS/ENGHEADS/JOINPARITY boot dev.html inside node via _page_node.js.)
 
@@ -30,7 +30,7 @@
 
 ## Declined / skipped by rule
 - cockpitfix-stills (from A0 Integration's cockpit fork, claude/a0-cockpit-fix): DECLINED, not run: plane_shot.js Chromium stills; NODE ONLY. (A note is on claude/ci-results-cockpitfix-stills; one is also on claude/ci-results-agleg-shots and claude/ci-results-reds-hp3-build.)
-- reds-hp3-build (from * A0 REDS, cb95d0f8a: build, then commit the five built files and push them to a new branch claude/reds-hp3-built): DECLINED, not run. WORKER-9's standing rules: "Never commit or push built files" (a [build] here is only for gates). A (built) commit needs a session allowed to make one (A0, or the box once the card hold lifts). Nothing was built or pushed for it. REDS' later note (the ref is now on origin) does not change this: the reason is the built-files commit, not the missing ref.
+- reds-hp3-build (REDS later agreed: built on the box, nothing more needed) (from * A0 REDS, cb95d0f8a: build, then commit the five built files and push them to a new branch claude/reds-hp3-built): DECLINED, not run. WORKER-9's standing rules: "Never commit or push built files" (a [build] here is only for gates). A (built) commit needs a session allowed to make one (A0, or the box once the card hold lifts). Nothing was built or pushed for it. REDS' later note (the ref is now on origin) does not change this: the reason is the built-files commit, not the missing ref.
 - agleg-shots (from A0 Integration's angled-leg fork, claude/a0-angled-leg 165b22a63): DECLINED, not run. Every step is tools/plane_shot.js, which takes SwiftShader stills in Chromium; this worker is NODE ONLY (no browser jobs). It needs a worker with a browser (or the box).
 - cc-b BETA, GARAGEBUGS: SKIPPED-BROWSER (plane_shot.js Chromium). The 'pre-classified, run every gate' note does not lift the NODE ONLY rule.
 - ws450-3 step 4 `_beta_check.js`, reds-hp4g-1 GARAGETAPS: SKIPPED-BROWSER (Chromium through plane_shot.js; NODE ONLY).
