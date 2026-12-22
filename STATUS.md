@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T23:43:17Z
+2026-12-22T23:44:19Z
 RUNNING: pl-edit-a-dc3 r4 since 22:55Z (1a3b839cb, _instant_pick_check --builds dc3 --all, ALONE; slower per row)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3-r4 at 23:34Z: 
@@ -173,3 +173,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - car3-a on 920aec2aa DONE (helper 25; before Garage's re-point reached it): GATE DRIVETRAFFIC: FAIL (ONCOMING, YIELD, MEET, GUEST; GUEST ran, no CORE_MATH throw), GATE DRIVE-TRIP: FAIL (TRIP), GATE VEHICLE: PASS (exits 1 1 0). Re-run on 8cee8495a asked of helper 25 (into ci/car3-a/8cee/)
 - deform-w4-noseland DONE (helper 9, card 3d8aa5d11 vs master, 15 gates + the scar selftest): card PASS 9 / FAIL 6, master PASS 10 / FAIL 5; red on the card only: STOL (2 rows: c172/caravan/.../fourEngine fly differ from master 1a223f427's bits; metal 4 s DIFFERS; distance lines identical); DMGSCAR card 1 row vs master 2 (master-only: the 10 ft/s wheels drop records no scar); TAXICLEAR/DMGGEAR/DMGTYRE/PILOTMATRIX the same rows; SELFTEST DMGSCAR PASS; nothing skipped
 - deform-w4-ls4g DONE (helper 23, 071bcf8a1 = Game's 47471222e + cert fix round 2 81be9df97, probe only): bench to destruction identical to ls4f's B to the digits (4.54 g; first beam 125 33(WR)-10(S2TL) wing fitting/kink at 2.75 g, cert cap 9.87 kN); genLoadStatic NOT SOLVED; cert.unconv 5 -> 3 (pullAq, pullDq, and the cert's own bench case still: conv 0.047 m, res 3.36, 60 rounds); cert 45885 ms; max rounds 175. Helper 23 now on finroot
+- deform-w4-certfix3 (* Deform ~23:50Z: b66c97047 = round 2 81be9df97 + Tstatic/kV2 dropped from 51 POWERPLANTS rows): (1) 63-build certificates on 81be vs b66c, identical except the key?; (2) 17 gates b66c vs master (ENGCUSTOM = gate id ENGINE; POD digest rows; ENGCONFIG quad level on master) -> helper 9 (free), in parallel with finroot on helper 23
