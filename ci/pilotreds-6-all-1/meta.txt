@@ -13,9 +13,9 @@ run_gates exit: still running
 nproc: 4
 free -g:
                total        used        free      shared  buff/cache   available
-Mem:              15           9           4           0           1           6
+Mem:              15           1          13           0           1          14
 Swap:              0           0           0
 node -v: v22.24.0
-OOM check (dmesg): [ 5220.556024] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
-[ 5220.556083] oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=/,mems_allowed=0,oom_memcg=/process_api/01a29da6-6912-773a-ae7e-ee86daf4ce7d/claude-code-bash,task_memcg=/process_api/01a29da6-6912-773a-ae7e-ee86daf4ce7d/claude-code-bash,task=node,pid=6393,uid=0
-[ 5220.556145] Memory cgroup out of memory: Killed process 6393 (node) total-vm:57512456kB, anon-rss:4197796kB, file-rss:34588kB, shmem-rss:0kB, UID:0 pgtables:39112kB oom_score_adj:0
+OOM check (dmesg): [ 9634.847123] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[ 9634.847161] oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=/,mems_allowed=0,oom_memcg=/process_api/01a29da6-6912-773a-ae7e-ee86daf4ce7d/claude-code-bash,task_memcg=/process_api/01a29da6-6912-773a-ae7e-ee86daf4ce7d/claude-code-bash,task=node,pid=9341,uid=0
+[ 9634.847209] Memory cgroup out of memory: Killed process 9341 (node) total-vm:72128596kB, anon-rss:7479696kB, file-rss:36756kB, shmem-rss:0kB, UID:0 pgtables:56452kB oom_score_adj:0

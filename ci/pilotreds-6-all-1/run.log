@@ -374,3 +374,64 @@ GATE ONEWAYLAND: PASS
 [run_gates] 157/178 jobs done · running SKISEL 519 s, SIMWORKER-PLACE 393 s
 [run_gates] 157/178 jobs done · running SKISEL 549 s, SIMWORKER-PLACE 423 s
 [run_gates] 157/178 jobs done · running SKISEL 579 s, SIMWORKER-PLACE 453 s
+[run_gates] 157/178 jobs done · running SKISEL 609 s, SIMWORKER-PLACE 483 s
+[run_gates] 157/178 jobs done · running SKISEL 639 s, SIMWORKER-PLACE 513 s
+[run_gates] 157/178 jobs done · running SKISEL 669 s, SIMWORKER-PLACE 543 s
+[run_gates] 157/178 jobs done · running SKISEL 699 s, SIMWORKER-PLACE 573 s
+[run_gates] 157/178 jobs done · running SKISEL 729 s, SIMWORKER-PLACE 603 s
+[run_gates] 157/178 jobs done · running SKISEL 759 s, SIMWORKER-PLACE 633 s
+[run_gates] 157/178 jobs done · running SKISEL 789 s, SIMWORKER-PLACE 663 s
+[run_gates] 157/178 jobs done · running SKISEL 819 s, SIMWORKER-PLACE 694 s
+[run_gates] 157/178 jobs done · running SKISEL 849 s, SIMWORKER-PLACE 724 s
+[run_gates] 157/178 jobs done · running SKISEL 879 s, SIMWORKER-PLACE 754 s
+[run_gates] 157/178 jobs done · running SKISEL 909 s, SIMWORKER-PLACE 784 s
+[run_gates] 157/178 jobs done · running SKISEL 939 s, SIMWORKER-PLACE 814 s
+[run_gates] 157/178 jobs done · running SKISEL 969 s, SIMWORKER-PLACE 844 s
+[run_gates] 157/178 jobs done · running SKISEL 999 s, SIMWORKER-PLACE 874 s
+[run_gates] 158/178 jobs done · running SIMWORKER-PLACE 904 s, CABINFAR 3 s
+[run_gates] 158/178 jobs done · running SIMWORKER-PLACE 934 s, CABINFAR 33 s
+[run_gates] 158/178 jobs done · running SIMWORKER-PLACE 964 s, CABINFAR 63 s
+[run_gates] 158/178 jobs done · running SIMWORKER-PLACE 994 s, CABINFAR 94 s
+[run_gates] 158/178 jobs done · running SIMWORKER-PLACE 1024 s, CABINFAR 124 s
+[run_gates] 158/178 jobs done · running SIMWORKER-PLACE 1054 s, CABINFAR 154 s
+[run_gates] 158/178 jobs done · running SIMWORKER-PLACE 1084 s, CABINFAR 184 s
+[run_gates] 158/178 jobs done · running SIMWORKER-PLACE 1114 s, CABINFAR 214 s
+[run_gates] 158/178 jobs done · running SIMWORKER-PLACE 1144 s, CABINFAR 244 s
+[run_gates] 158/178 jobs done · running SIMWORKER-PLACE 1174 s, CABINFAR 274 s
+[run_gates] 158/178 jobs done · running SIMWORKER-PLACE 1204 s, CABINFAR 304 s
+[run_gates] 158/178 jobs done · running SIMWORKER-PLACE 1234 s, CABINFAR 334 s
+[run_gates] 159/178 jobs done · running CABINFAR 364 s, DMGCERTCOST 16 s
+[run_gates] 159/178 jobs done · running CABINFAR 394 s, DMGCERTCOST 47 s
+[run_gates] 159/178 jobs done · running CABINFAR 424 s, DMGCERTCOST 77 s
+[run_gates] 159/178 jobs done · running CABINFAR 454 s, DMGCERTCOST 107 s
+[run_gates] 159/178 jobs done · running CABINFAR 484 s, DMGCERTCOST 137 s
+[run_gates] 159/178 jobs done · running CABINFAR 514 s, DMGCERTCOST 167 s
+[run_gates] 159/178 jobs done · running CABINFAR 544 s, DMGCERTCOST 197 s
+[run_gates] 159/178 jobs done · running CABINFAR 574 s, DMGCERTCOST 227 s
+[run_gates] 159/178 jobs done · running CABINFAR 604 s, DMGCERTCOST 257 s
+[run_gates] 160/178 jobs done · running CABINFAR 634 s, APHONEST 27 s
+[run_gates] 160/178 jobs done · running CABINFAR 664 s, APHONEST 57 s
+[run_gates] 160/178 jobs done · running CABINFAR 694 s, APHONEST 87 s
+[run_gates] 160/178 jobs done · running CABINFAR 724 s, APHONEST 117 s
+[run_gates] 160/178 jobs done · running CABINFAR 754 s, APHONEST 147 s
+[run_gates] 160/178 jobs done · running CABINFAR 784 s, APHONEST 177 s
+[run_gates] 161/178 jobs done · running APHONEST 207 s, FRAMECOST 28 s
+[run_gates] 161/178 jobs done · running APHONEST 237 s, FRAMECOST 58 s
+[run_gates] 161/178 jobs done · running APHONEST 267 s, FRAMECOST 88 s
+[run_gates] 161/178 jobs done · running APHONEST 297 s, FRAMECOST 118 s
+[run_gates] 162/178 jobs done · running FRAMECOST 148 s, DMGSCUFF 20 s
+[run_gates] 162/178 jobs done · running FRAMECOST 178 s, DMGSCUFF 50 s
+[run_gates] 162/178 jobs done · running FRAMECOST 208 s, DMGSCUFF 80 s
+[run_gates] 163/178 jobs done · running FRAMECOST 238 s, DMGPOD 9 s
+[run_gates] 163/178 jobs done · running FRAMECOST 268 s, DMGPOD 39 s
+[run_gates] 164/178 jobs done · running FRAMECOST 298 s
+[run_gates] 164/178 jobs done · running FRAMECOST 328 s
+[run_gates] 164/178 jobs done · running FRAMECOST 358 s
+[run_gates] 164/178 jobs done · running FRAMECOST 388 s
+[run_gates] 165/178 jobs done · running DMGHULL 28 s
+[run_gates] 165/178 jobs done · running DMGHULL 58 s
+[run_gates] 165/178 jobs done · running DMGHULL 88 s
+[run_gates] 165/178 jobs done · running DMGHULL 118 s
+[run_gates] 165/178 jobs done · running DMGHULL 148 s
+[run_gates] 165/178 jobs done · running DMGHULL 178 s
+[run_gates] 166/178 jobs done · running DMGNOSE 17 s

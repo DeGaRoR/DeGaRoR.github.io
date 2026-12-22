@@ -1,5 +1,5 @@
-RUNNING pilotreds-6-all-1 (part 1 of 3, 167 gates) on a31137fd6: 157/178 jobs done; gates printed so far 23: PASS 21 / FAIL 2 / NO VERDICT(so far) 0
-now running: SKISEL 579 s, SIMWORKER-PLACE 453 s
+RUNNING pilotreds-6-all-1 (part 1 of 3, 167 gates) on a31137fd6: 166/178 jobs done; gates printed so far 23: PASS 21 / FAIL 2 / NO VERDICT(so far) 0
+now running: DMGNOSE 17 s
 
 verdicts (from each gate's own GATE line; list of gates from run_gates' summary block — not yet printed, so from the === sections so far):
   COVERIDLE      PASS
