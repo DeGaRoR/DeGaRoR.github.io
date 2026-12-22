@@ -22,6 +22,8 @@ a0-hp3-5 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp3, A0's laptop-test 
 ##### L10 exit 0 (12:44:11)
 ##### L11 (579fb232f): cd flyDiy && for n in 111 97 107 58 18 104 27 57 105 21 24; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 11 of 42; a row per aeroplane in summary.txt (12:44:14)
 ##### L11 exit 0 (13:37:28)
+##### L12 (579fb232f): cd flyDiy && for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 10 of 42; a row per aeroplane in summary.txt (13:37:31)
+##### L12 exit 0 (14:22:09)
 
 == one row per gate (own GATE line):
   ROCKDARK         | PASS
@@ -91,6 +93,16 @@ a0-hp3-5 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp3, A0's laptop-test 
   list:21 pusherLight: ok
   list:24 Pawnee: ok
   DERIVED (a part of the 42 aeroplanes, a process each) - a row per aeroplane:
+  list:103 Christen Eagle: ok
+  list:8 Chinook: ok
+  list:1 Piper Cub: ok
+  list:113 Cessna STOL: ok
+  list:53 Ruckus Solo 103: ok
+  list:61 Electric trainer: ok
+  list:109 PA-28 Cherokee: ok
+  list:108 Garage Touring Prototype: ok
+  list:38 sailPlane: ok
+  list:7 Rufus: ok
   SMALLFAR         | -
   LIVERY10         | -
   COMMITHYGIENE    | -
