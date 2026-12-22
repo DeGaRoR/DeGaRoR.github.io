@@ -87,8 +87,12 @@ const IN = 0.0254;
 const PRESETS = {
   'continental A-65': {},
   'continental O-200': { bore: 4.0625 * IN, stroke: 3.875 * IN, rpm: 2750 },
+  // ENGINE WIDTH (21 Dec, the user: "they feel a little large ... I couldn't fit the Cherokee's engine in its cowl"):
+  // the big-bore Lycomings and Continentals drew 4-5 in wider than their makers' figures (cylK 1.85 was set on the
+  // A-65's small bore). Each takes the reach that draws its MAKER'S WIDTH (Lycoming installation manuals / TCDS):
+  // IO-360-L2A 33.37 in, O-320-E2D 32.24, O-540-A4E5 33.37 (the B2C5's sibling), IO-550-N 34.04, IO-720-A1A 34.25
   'lycoming IO-360': { bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2700,
-    injected: 1, rodPos: 1 },
+    injected: 1, rodPos: 1, cylK: 1.352 },
   'jabiru 2200': { bore: 0.0975, stroke: 0.074, rpm: 3300 },
   'VW 2180': { bore: 0.0922, stroke: 0.0818, rpm: 3200, genOn: 0,
     rockerSpan: 1 },
@@ -156,13 +160,13 @@ const PRESETS = {
   // and their ceiling. The firewalls of the radials follow the R-985's rule
   // of thumb (sized from the heads the resolve builds).
   'lycoming O-320': { bore: 5.125 * IN, stroke: 3.875 * IN, rpm: 2700,
-    rodPos: 1 },
+    rodPos: 1, cylK: 1.393 },
   'lycoming O-540': { cyl: 6, bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2575,
-    rodPos: 1, exStyle: 2 },
+    rodPos: 1, exStyle: 2, cylK: 1.352 },
   'continental IO-550': { cyl: 6, bore: 5.25 * IN, stroke: 4.25 * IN,
-    rpm: 2700, injected: 1, exStyle: 2 },
+    rpm: 2700, injected: 1, exStyle: 2, cylK: 1.407 },
   'lycoming IO-720': { cyl: 8, bore: 5.125 * IN, stroke: 4.375 * IN,
-    rpm: 2650, injected: 1, rodPos: 1, exStyle: 2 },
+    rpm: 2650, injected: 1, rodPos: 1, exStyle: 2, cylK: 1.438 },
   'rotax 915 iS': { bore: 0.084, stroke: 0.061, rpm: 5800, liquid: 1,
     geared: 1, injected: 1, airStyle: 1, blower: 1, boost: 1.35,
     critAlt: 4600 },

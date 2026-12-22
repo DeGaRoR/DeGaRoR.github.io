@@ -1601,8 +1601,13 @@ const EM = (() => {
       // facet to 0.1 mm. V only, so nothing drawn before this moves.
       const caseD = vee ? caseDistAlong(Math.sin(a), Math.cos(a)) : cR;
       const rr0 = caseD * 0.96;                 // barrel root, buried in the case
-      const finTop = L.r0 + R.P.stroke + 0.55 * b;   // fin zone ends, head begins
-      const headTop = finTop + 0.85 * b;
+      // THE HEAD FOLLOWS THE REACH (ENGINE WIDTH, 21 Dec: the user could not fit the Cherokee's IO-360 in its cowl): the
+      // fin zone and the head are shares of the cylinder's reach beyond its stroke (cylK, 1.85 bores on the A-65 they were
+      // measured on), so a catalogue engine drawn to its maker's width keeps its head under its rocker cover. At 1.85
+      // every number is the one drawn before.
+      const reach = (+R.P.cylK || 1.85) / 1.85;
+      const finTop = L.r0 + R.P.stroke + 0.55 * b * reach;   // fin zone ends, head begins
+      const headTop = finTop + 0.85 * b * reach;
       const rockerOut = L.rTip;                 // the DRESSED width IS the envelope's
       // the frame is engResolve's own placement rule: an angle about the
       // crank — flat gives lateral cylinders, inline vertical ones

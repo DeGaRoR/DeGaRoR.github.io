@@ -322923,3 +322923,10 @@ controller (the ledger has no controller row), turbines the TCDS dry weight.
   2 300) and the Rotec R3600 (80 x 80 mm, 3 600, 3:2) presets. Also on the dry convention: Rotax 912 UL 52.7, 912 iS
   59.2, 915 iS 77.8, 916 iS 81.4, Jabiru 2200 56.6 kg. Held, no primary source: PZL-3SR, R-680, TSIO-360, TIO-360.
   Lane file: flydiy-notes/lanes/ENGINE-ROWS.md.
+
+## ENGINES (width-1): THE BIG-BORE FLAT ENGINES DRAWN TO THEIR MAKERS' WIDTHS (* Livery, 21 Dec 2026; USER fast track)
+- THE FAULT: the five big-bore flat presets drew 4.5-5 in too wide (O-320 36.9 in against Lycoming's 32.24; IO-360 / O-540 38.5 against 33.37; IO-550 38.7 against 34.04; IO-720 38.5 against 34.25). The cylinder's reach (cylK) was one constant, and _eng_mesh.js drew the head at a fixed height above the fins, so cylK alone could not narrow it.
+- THE FIX: _eng_mesh.js scales the fin top and the head with the reach (cylK / 1.85); _eng_page.js PRESETS give the five their cylK (1.393 / 1.352 / 1.352 / 1.407 / 1.438), each citing the maker's width. Drawn now: 32.2 / 33.4 / 33.4 / 34.0 / 34.2 in. A-65, O-200 and W-670 unchanged; heights move little.
+- THE RULE for a new flat preset (caseK 1, inches): cylK = ((W - 0.137 b)/2 - 1.55 s - 0.51 b) / b, W the maker's width, b the bore, s the stroke (matches the measured values to 0.002).
+- WHAT CHANGES ON SCREEN: the engine, not the cowl. A card's cowl keeps its fitted size, so the noses do not narrow; where the old engine poked out (PA-18 floats: the heads through the cowl sides; Cessna STOL: in the inlets) it now sits inside. Before/after pictures of 7 cards (card turn 21 Dec 21:30).
+- LEFT FOR LATER: the cowl refit per card (narrower noses) after the release (USER via A0); lengths are short (O-320 26.4 against 29.05 in); the IO-550 draws taller than its 20.41 in.
