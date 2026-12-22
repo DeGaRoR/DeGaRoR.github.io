@@ -99,14 +99,22 @@ OBSTACLE FAIL
     GATE OBSTACLE: FAIL
 PILOTACT PASS
 DMGCOMPOSITE PASS
-[line g5] not started
-CERTGATES PENDING
-GEARFALL PENDING
-HULL PENDING
-WHEELSIZE PENDING
-PILOTCANFLY PENDING
-HOTHIGH PENDING
-SKIS PENDING
+[line g5] ended 2026-12-22T06:35:23Z exit 1
+CERTGATES PASS
+GEARFALL PASS
+HULL PASS
+WHEELSIZE PASS
+PILOTCANFLY PASS
+HOTHIGH PASS
+SKIS FAIL
+      FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 43a30230c110, 300 steps 3ddbe2e2f99c (base 67eaf6303c49 / 92c4c3242a44 / 4ca749961afd)
+      FAIL builds/jodel_2026-09-20_corrected.json: def 9ea24a29c4b0, sheet 69672458d2a2, 300 steps c27376ef57e3 (base 9ea24a29c4b0 / c9f7b25e9ea7 / d2c30578b0e1)
+      FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def f3c7cf4cfd09, sheet 03159d5589a6, 300 steps caf77bb59fd1 (base 7d6cae2bf46c / fba08e64edf5 / f3042235f18a)
+      FAIL bugReports/cessnaFloatsWOrks.json: def 3c574f61597d, sheet 9f88702dec19, 300 steps 7193692676b0 (base 6a39238b168c / a023941c176e / 3aba2179f974)
+      FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def 2c9a9cf687e9, sheet 60529da00d25, 300 steps d963a31785f6 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
+      FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def b0fc23c9aabd, sheet 41951d17d77d, 300 steps e38665648355 (base 0d6b6bcd054c / 6682c697af89 / 513022955c4e)
+      FAIL builds/candidates/carbon_cub_ss.json: def 951fb723ce84, sheet ff264874bece, 300 steps 454adf12212b (base 951fb723ce84 / 924834f2cdda / fb7e5546378d)
+    GATE SKIS: FAIL (7)
 [line g6] not started
 DMGGEAR PENDING
 ARCHETYPES PENDING
@@ -120,4 +128,4 @@ JOINPARITY PENDING
 DMGCRASHUI PENDING
 DMGUPLOAD PENDING
 
-totals: 26 PASS, 9 FAIL, 0 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 16 pending (rows; a sharded gate counts each shard)
+totals: 32 PASS, 10 FAIL, 0 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 9 pending (rows; a sharded gate counts each shard)
