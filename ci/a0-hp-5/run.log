@@ -33,6 +33,31 @@ exit 1
 Mist scopes: selected veil/cloud/card/off paths, unchanged atlas layout, uniforms and no duplicate density library passed.
 exit 0
 
+################ BASE_L07 ################
+start 2026-12-22T06:11:29Z
+cmd: git rev-parse HEAD; cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L07.sh
+end 2026-12-22T06:11:30Z rc=0
+
+28eb53644d1633992c9a4fd50a2f758dd4221a6e
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module '/tmp/claude-0/s/667929134728/scratchpad/hp5base/flyDiy/tools/_linkframe_check.js'
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.23.5
+exit 1
+
 ################ BASE_derived ################
 start 2026-12-22T05:52:42Z
 cmd: git rev-parse HEAD; cd flyDiy && for n in 106; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done
