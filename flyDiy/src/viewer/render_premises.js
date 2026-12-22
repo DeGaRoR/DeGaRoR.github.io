@@ -2382,7 +2382,7 @@ function make(THREE, scene, world, rec0, opts) {
         const g = (gst.s - c.s) * c.dir - c.K.L / 2 - gst.L / 2;
         if (g > -1 && g < 80) {
           const vg = gst.dir === c.dir ? gst.v : 0;
-          if (g < c.K.L + 6) c.v = Math.min(c.v, vg * 0.9);
+          if (vg > 0.3 && g < c.K.L + 6) c.v = Math.min(c.v, vg * 0.9);   // (a stopped van: the braking cap below, 2 m short)
           c.v = Math.min(c.v, Math.sqrt(vg * vg + 6 * Math.max(0, g - 2)));
         }
       }
