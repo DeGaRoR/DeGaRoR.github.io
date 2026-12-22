@@ -3,5 +3,12 @@ reds-dsim1-1 (WORKER-8): verdicts from each gate's own GATE line (one per shard)
 build: f78a66a730ee build exit 0
 sim.log: GATE DESIGNSIM: PASS  exit 0
 
+COMMITHYGIENE PASS   [GATE COMMITHYGIENE: PASS]
+DESIGNCHECK FAIL   [GATE DESIGNCHECK: FAIL]
+      VALIDATED - no FAIL row
+      FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+      DESIGNCHECK: 31/32 ok, 1 FAIL
+DESIGNSIM PASS   [GATE DESIGNSIM: PASS]
+BUILT PASS   [GATE BUILT: PASS]
 
-totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
+totals: 3 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIP; DONE
