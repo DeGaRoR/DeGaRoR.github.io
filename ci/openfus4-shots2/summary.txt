@@ -1,0 +1,4 @@
+DONE openfus4-shots2: 6 PNGs committed under ci/openfus4-shots2/; per build: 
+
+ref 3211d7e8b3656fddfbee3bb485652b3182f9c5b1 (claude/garage-openfus-wip), built here (uncommitted, never pushed). Your command as sent (one build per plane_shot call, under nice -n 19), side-run with the side lane otherwise free (it waited for cars-hf-2 (LANDING, browser gates) to end: openfus4-shots crashed for memory beside a DERIVED run). The node output is run.log; each build exit code is its ### line there.
+Files: camel_screen_short_round_close-35-12-2.6.png camel_screen_short_round_part-front.png camel_screen_today_close-35-12-2.6.png camel_screen_today_part-front.png moth_screen_short_round_close-35-12-2.6.png moth_screen_short_round_part-front.png

@@ -1,0 +1,13 @@
+origin/master b9fafbf67 (fetched at job start)
+job: openfus4-shots2
+ref: 3211d7e8b3656fddfbee3bb485652b3182f9c5b1
+sha: 3211d7e8b3656fddfbee3bb485652b3182f9c5b1
+start: 2026-12-22T06:01:19Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: mkdir -p ci/openfus4-shots2; cd flyDiy && nice -n 19 node tools/_openfus_cards2.js && for c in moth_screen_short_round camel_screen_today camel_screen_short_round; do nice -n 19 node tools/plane_shot.js --build _openfus_cards/$c.json --views close:35/12/2.6,part:front --out ../ci/openfus4-shots2 ; echo "### $c exit $?"; done; cd ..; (cd ci/openfus4-shots2 && ls -A | grep -vxE "run.log|build.log|summary.txt|meta.txt|ids.txt|extrafiles" > extrafiles); printf "%s\n\n%s\n%s\n" "DONE openfus4-shots2: $(grep -c "\.png$" ci/openfus4-shots2/extrafiles) PNGs committed under ci/openfus4-shots2/; per build: $(grep -h "^### " $OUTLOG 2>/dev/null | paste -sd" ")" "ref 3211d7e8b3656fddfbee3bb485652b3182f9c5b1 (claude/garage-openfus-wip), built here (uncommitted, never pushed). Your command as sent (one build per plane_shot call, under nice -n 19), side-run with the side lane otherwise free (it waited for cars-hf-2 (LANDING, browser gates) to end: openfus4-shots crashed for memory beside a DERIVED run). The node output is run.log; each build exit code is its ### line there." "Files: $(paste -sd" " ci/openfus4-shots2/extrafiles)" > ci/openfus4-shots2/summary.txt
+exit: 0
+end: 2026-12-22T06:08:23Z
+out: claude/ci-results-openfus4-shots2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
