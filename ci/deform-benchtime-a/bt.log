@@ -1,0 +1,7 @@
+### round 1 fix
+TIME superpetrel_V4_2.json                        median 719 ms (min 532, max 947) | BROKE UP at 5.7 g
+TIME dc3_2026-10.json                             median 279 ms (min 263, max 562) | HELD — over yield
+TIME superpetrel_V4_1.json                        median 374 ms (min 312, max 577) | BROKE UP at 5.7 g
+TIME stearman_2026-10.json                        median 209 ms (min 189, max 252) | BROKE UP at 4.75 g
+TIME tigermoth_2026-10.json                       median 204 ms (min 168, max 223) | BROKE UP at 5.7 g
+TIME electric_trainer.json                        median 79 ms (min 66, max 109) | BROKE UP at 4.75 g
