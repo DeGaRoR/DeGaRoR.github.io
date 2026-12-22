@@ -20,5 +20,6 @@ FIX pylonTractor KEEL {"mode":"joined","n":60,"med":0.0027749075323149075,"p10":
   ok   superpetrel_V4_2: B4 the drawn keel -0.0 cm from the keel the water floats (median of 36 stations, p10 -1.0, p90 +101.2; within 3 cm)
 
 == every FAIL row, word for word ==
+BOATLAB:   FAIL seawind: B4 the drawn keel +6.0 cm from the keel the water floats (median of 54 stations, p10 +4.7, p90 +78.5; within 3 cm)
 
 Previous run (a0-boathull-keel, febc821d4) had the same single red row: seawind B4 +6.0 cm.
