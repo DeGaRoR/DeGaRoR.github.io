@@ -1,0 +1,9 @@
+member #310 cls fus seam fitting L0 0.000 m; k 2.421e+6 (not softened)
+softened members: 108 of 530; substeps 120 true 200
+STATIC true box (kTrue, the bench): 0 g -0.8 kN, 1 g -0.3 kN, 2.2 g 1.7 kN, 3.8 g 3.5 kN, 5.7 g 5.4 kN
+STATIC flight box (k): 0 g -0.8 kN, 1 g -0.4 kN, 2.2 g 1.3 kN, 3.8 g 2.8 kN, 5.7 g 4.6 kN
+RIG sim member k 2.421e+6
+RIG dynamic: 1 g -2.0 kN, 2.2 g 1.8 kN, 3.8 g 3.5 kN, 5.7 g 5.4 kN; peak 5.5 kN; state keys phase,n,nTarget,tipPct,tipM,defl,z,semi,worstPct,worstCls,worstBeam,limitPct,ultPct,limitYield,ultYield,verdict,done,W,ok,why
+LIMITS own fy0 49.5 kN fu 49.5 kN fc0 32.6 kN etu 0 ecu 0.03
+### probe exit 0
+### command exit 0
