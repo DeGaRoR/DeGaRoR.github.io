@@ -1,0 +1,7 @@
+LS4-alike (file tail) HOME calm · normal
+  ROLL@0 ABORT@8 STOPPED@8
+  departure: short · Vx 25.7 m/s · run needed 2823 m of 1100
+  control reversals /min (da dr de): takeoff 0 0 0 · landing 0 0 0
+  ! 8s rejected-takeoff: not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere
+  rejected-takeoff at 8 s (111 s wall)
+{"key":"builds/candidates/ls4_2026-11.json","name":"LS4-alike","from":"HOME","to":"HOME","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"rejected-takeoff","phase":"STOPPED","t":8,"phases":["ROLL@0","ABORT@8","STOPPED@8"],"goArounds":0,"verdicts":["8s rejected-takeoff: not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere"],"slopeRoll":null,"takeoff":null,"climb":{"hTurn":null,"vsMean":null},"legs":[],"final":null,"flare":null,"arrivals":[],"track":{"xtRms":null,"n":0},"bounces":0,"pitchMax":-99,"taxiIn":null,"stab":null,"landing":null,"activity":{"takeoff":{"s":8,"da":0,"dr":0,"de":0},"landing":{"s":0,"da":0,"dr":0,"de":0}},"rollout":null,"Vs":21.4,"VsLanding":21.4,"VAppr":27.6,"appr":null,"dep":{"technique":"short","Vx":25.7,"runNeed":2823,"len":1100,"surface":0},"circuit":null,"mass":482,"sheet":{"Vs":21.22,"Vs0":21.22,"Vref":27.59,"Vrot":21.1,"Vx":25.67,"Vy":29.5,"Vbg":27.92,"Vms":21.22,"Vcruise":33.1,"climbMax":0.12,"sinkMin":1.01,"LDbest":24.35,"TORun":2823,"LDGrun":229.54,"mass":481.71},"tecs":true,"path":true,"wall":111}

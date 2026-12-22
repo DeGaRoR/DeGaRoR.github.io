@@ -1,0 +1,2 @@
+bash: line 1: 25905 Killed                  timeout -s USR2 -k 30 300 node --report-on-signal --report-signal=SIGUSR2 --report-directory=ci/gliders-hang/jolene tools/pilot_trace.js builds/candidates/ls4_2026-11.json --from HOME --to HOME --world jolene > ci/gliders-hang/jolene/trace.log 2>&1
+rc=137

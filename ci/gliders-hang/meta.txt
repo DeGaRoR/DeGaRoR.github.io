@@ -1,0 +1,14 @@
+job gliders-hang (from * Game, USER-ASKED WS-524)
+ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; HEAD check: match; no build (master's committed core, fresh)
+HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start 2026-12-22T20:31:51Z
+end 2026-12-22T20:33:44Z
+start2 2026-12-22T20:35:38Z
+end2 2026-12-22T20:41:08Z
+start3 2026-12-22T20:41:25Z
+
+1. as sent (from flyDiy/, nice 5): mkdir -p ci/gliders-hang && (timeout -s USR2 -k 30 300 node --report-on-signal --report-signal=SIGUSR2 --report-directory=ci/gliders-hang tools/pilot_trace.js builds/candidates/ls4_2026-11.json > ci/gliders-hang/trace.log 2>&1; echo "rc=$?")  -> trace.log, rc.txt
+2. as the job asks when no report appears: the same with a 120 s timeout -> rerun120/
+3. WORKER-5's addition: the flags of the run that hung in ws526-to-1 (--from HOME --to HOME --world jolene), same 300 s USR2 report -> jolene/
+4. WORKER-5's addition: node --prof on that same --world jolene run, cut at 150 s (timeout -k 10 150); node --prof-process of the V8 tick log -> prof/prof_processed.txt (the raw isolate-*.v8.log, 35.8 MB, is not committed)
+nproc 4; node v22.23.5

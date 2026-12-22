@@ -1,0 +1,88 @@
+DONE  no diagnostic report was written in any run.
+
+1. as sent (no --world): rc=0 after ~111 s wall - NOT a hang: the LS4 rejects its take-off at 8 s. trace.log, word for word:
+LS4-alike (file tail) HOME calm · normal
+  ROLL@0 ABORT@8 STOPPED@8
+  departure: short · Vx 25.7 m/s · run needed 2823 m of 1100
+  control reversals /min (da dr de): takeoff 0 0 0 · landing 0 0 0
+  ! 8s rejected-takeoff: not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere
+  rejected-takeoff at 8 s (111 s wall)
+   (its last line is the JSON summary, in trace.log)
+
+2. rerun, 120 s timeout: rc=0 - the same rejected take-off at 8 s (rerun120/trace.log). No report.
+
+3. --from HOME --to HOME --world jolene (the ws526-to-1 flags), 300 s USR2: HANGS - no output at all (trace.log empty), and SIGUSR2 wrote NO report; killed by timeout -k at 330 s:
+   bash: line 1: 25905 Killed                  timeout -s USR2 -k 30 300 node --report-on-signal --report-signal=SIGUSR2 --report-directory=ci/gliders-hang/jolene tools/pilot_trace.js builds/candidates/ls4_2026-11.json --from HOME --to HOME --world jolene > ci/gliders-hang/jolene/trace.log 2>&1
+   rc=137
+
+4. the same --world jolene run under node --prof for 150 s (rc=124): it is not blocked; it computes. The top of the V8 profile (prof/prof_processed.txt):
+ [JavaScript]:
+   ticks  total  nonlib   name
+  17412   18.8%   20.0%  Builtin: LoadIC_Megamorphic
+   8122    8.7%    9.3%  JS: *giveWay /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:5290:19
+   7105    7.7%    8.2%  JS: *aeroPass /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:21014:20
+   6505    7.0%    7.5%  JS: *wasm-function[0]
+   3851    4.1%    4.4%  JS: *<anonymous> /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:11708:27
+   3295    3.5%    3.8%  JS: *substep /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:22294:19
+   2443    2.6%    2.8%  JS: *inPoly /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:10409:16
+   2101    2.3%    2.4%  JS: *applyInduction /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:20538:26
+   1956    2.1%    2.2%  Builtin: MathHypot
+   1705    1.8%    2.0%  JS: *integrate /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:21836:21
+   1507    1.6%    1.7%  JS: *fsin /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:160:16
+   1451    1.6%    1.7%  JS: *terrainH /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:5148:20
+   1418    1.5%    1.6%  JS: *_fdRem /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:102:18
+   1389    1.5%    1.6%  JS: *fcos /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:167:16
+   ...
+ [Summary]:
+   ticks  total  nonlib   name
+  85357   91.9%   98.1%  JavaScript
+    889    1.0%    1.0%  C++
+   2015    2.2%    2.3%  GC
+   5841    6.3%          Shared libraries
+    771    0.8%          Unaccounted
+
+ [Bottom up (heavy) profile]:
+  Note: percentage shows a share of a particular caller in the total
+  amount of its parent calls.
+  Callers occupying less than 1.0% are not shown.
+
+   ticks parent  name
+  17412   18.8%  Builtin: LoadIC_Megamorphic
+   9184   52.7%    JS: *substep /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:22294:19
+   8634   94.0%      JS: *step /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:22643:16
+   6453   74.7%        JS: ^runTrace /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:111:18
+   6453  100.0%          JS: ~<anonymous> /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:1:1
+   6453  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+   2181   25.3%        JS: ~runTrace /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:111:18
+   2181  100.0%          JS: ~<anonymous> /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:1:1
+   2181  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+    550    6.0%      JS: ^step /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:22643:16
+    331   60.2%        JS: ^runTrace /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:111:18
+    331  100.0%          JS: ~<anonymous> /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:1:1
+    331  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+    217   39.5%        JS: ~runTrace /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:111:18
+    217  100.0%          JS: ~<anonymous> /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:1:1
+    217  100.0%            JS: ~<anonymous> node:internal/main/run_main_module:1:1
+   6554   37.6%    JS: *giveWay /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:5290:19
+   5649   86.2%      JS: *substep /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:22294:19
+   5312   94.0%        JS: *step /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:22643:16
+   4046   76.2%          JS: ^runTrace /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:111:18
+   4046  100.0%            JS: ~<anonymous> /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:1:1
+   1266   23.8%          JS: ~runTrace /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:111:18
+   1266  100.0%            JS: ~<anonymous> /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:1:1
+    337    6.0%        JS: ^step /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:22643:16
+    216   64.1%          JS: ^runTrace /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:111:18
+    216  100.0%            JS: ~<anonymous> /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:1:1
+    121   35.9%          JS: ~runTrace /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:111:18
+    121  100.0%            JS: ~<anonymous> /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:1:1
+    884   13.5%      JS: *islandSurface /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:5680:25
+    872   98.6%        JS: *substep /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:22294:19
+    872  100.0%          JS: *step /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:22643:16
+    872  100.0%            JS: ^runTrace /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:111:18
+   1471    8.4%    JS: *islandSurface /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:5680:25
+   1448   98.4%      JS: *substep /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:22294:19
+   1448  100.0%        JS: *step /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:22643:16
+   1448  100.0%          JS: ^runTrace /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:111:18
+   1448  100.0%            JS: ~<anonymous> /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/pilot_trace.js:1:1
+
+   8122    8.7%  JS: *giveWay /tmp/claude-0/s/667929134728/scratchpad/glh/flyDiy/tools/flight_core.js:5290:19
