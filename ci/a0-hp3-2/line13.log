@@ -1,0 +1,21 @@
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,GLIDE,TERRAINMATCH,DMGNOSE
+start 2026-12-22T11:18:35Z HEAD 579fb232f62113cce0a2ee6207a11171e43aea23
+[run_gates] 0/7 jobs done · running DMGNOSE 30 s
+[run_gates] 0/7 jobs done · running DMGNOSE 60 s
+[run_gates] 0/7 jobs done · running DMGNOSE 90 s
+[run_gates] 0/7 jobs done · running DMGNOSE 120 s
+[run_gates] 0/7 jobs done · running DMGNOSE 150 s
+[run_gates] 0/7 jobs done · running DMGNOSE 180 s
+[run_gates] 0/7 jobs done · running DMGNOSE 210 s
+[run_gates] 0/7 jobs done · running DMGNOSE 240 s
+[run_gates] 0/7 jobs done · running DMGNOSE 270 s
+[run_gates] 0/7 jobs done · running DMGNOSE 300 s
+[run_gates] 0/7 jobs done · running DMGNOSE 330 s
+[run_gates] 0/7 jobs done · running DMGNOSE 360 s
+[run_gates] 0/7 jobs done · running DMGNOSE 390 s
+[run_gates] 0/7 jobs done · running DMGNOSE 420 s
+[run_gates] 0/7 jobs done · running DMGNOSE 450 s
+[run_gates] 1/7 jobs done · running SKISFLY 22 s, TERRAINMATCH 22 s
+[run_gates] 1/7 jobs done · running SKISFLY 52 s, TERRAINMATCH 52 s
+[run_gates] 1/7 jobs done · running SKISFLY 82 s, TERRAINMATCH 82 s
+[run_gates] 1/7 jobs done · running SKISFLY 112 s, TERRAINMATCH 112 s

@@ -229,10 +229,10 @@ FRAMECOST        line12  FAIL
     row:   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
     row:   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
     row:   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-SKISFLY          line13  PENDING
-GLIDE            line13  PENDING
-TERRAINMATCH     line13  PENDING
-DMGNOSE          line13  PENDING
+SKISFLY          line13  PENDING (line running)
+GLIDE            line13  PENDING (line running)
+TERRAINMATCH     line13  PENDING (line running)
+DMGNOSE          line13  PENDING (line running)
 DMGCLUSTERS      line14  PENDING
 PLAN             line14  PENDING
 LINEUP           line14  PENDING
