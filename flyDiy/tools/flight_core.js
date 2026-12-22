@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 95a7e78978130e6d
+// body-sha256: 83b76277876306d3
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -11766,7 +11766,7 @@ const PAVE_BAND = { concrete: 4, asphalt: 1.5, gravel: 2.5, dirt: 1.5, sand: 1, 
 // WHAT A `pav` MAY SAY (v1.16's per-entry knobs, mirrored from src/viewer/pavement.js's ENTRY_KNOBS,
 // which GATE PAVEMENT holds equal): the record is validated against these so a misspelt key is an
 // ISSUE and not a silent no-op - `pav: { mark: 'none' }` used to be read, ignored and never reported
-const PAV_KEYS = ['paintAge', 'crackK', 'rubberK', 'laneW', 'wet', 'mossK', 'patchK', 'rutBand', 'bareSide', 'marks'];   // (WS-113: rutBand, bareSide)
+const PAV_KEYS = ['paintAge', 'crackK', 'rubberK', 'laneW', 'wet', 'mossK', 'patchK', 'rutBand', 'bareSide', 'stoneW', 'stoneThin', 'marks'];   // (WS-113: rutBand, bareSide; WS-389: stoneW, stoneThin)
 // THE PARKING STANDS (v1.21, 2026-09-23, the user: "you may also further design a parking area for
 // planes, with clear ground markings"): a material polygon may carry `stands` - a row of aircraft
 // stands painted on it, each a lead-in line with a nose-stop bar across its end, drawn in the
