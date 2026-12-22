@@ -1,0 +1,202 @@
+### CERT tree
+== builds/candidates/pc6_drafting_2026-11-11.json core tree PHYSICS_V 10 certified in 24 s, substeps 120/200
+  pullA          pull     542891.9 kN  push        0.0 kN  IMPOSSIBLE on 467 members
+  pullD          pull     582932.7 kN  push        0.0 kN  IMPOSSIBLE on 467 members
+  negC           pull     204084.6 kN  push       20.1 kN  IMPOSSIBLE on 441 members
+  pullAq         pull      88916.3 kN  push        0.0 kN  IMPOSSIBLE on 431 members
+  pullDq         pull     326473.8 kN  push        0.0 kN  IMPOSSIBLE on 470 members
+  rollR          pull     351756.7 kN  push        0.0 kN  IMPOSSIBLE on 455 members
+  rollL          pull     410487.2 kN  push        0.0 kN  IMPOSSIBLE on 475 members
+  flapF          pull     280104.1 kN  push        0.0 kN  IMPOSSIBLE on 468 members
+  elevUpD        pull    3164885.0 kN  push        0.0 kN  IMPOSSIBLE on 473 members
+  elevUpDuL      pull    2587438.4 kN  push        0.0 kN  IMPOSSIBLE on 473 members
+  elevUpDuR      pull    2631456.8 kN  push        0.0 kN  IMPOSSIBLE on 505 members
+  elevDownD      pull    3982157.3 kN  push        0.0 kN  IMPOSSIBLE on 473 members
+  elevDownDuL    pull    3516389.7 kN  push        0.0 kN  IMPOSSIBLE on 473 members
+  elevDownDuR    pull    3546568.4 kN  push        0.0 kN  IMPOSSIBLE on 474 members
+  rudRA          pull     593581.7 kN  push        0.0 kN  IMPOSSIBLE on 516 members
+  rudLA          pull     517673.8 kN  push        0.0 kN  IMPOSSIBLE on 515 members
+  crashFwd       pull          3.4 kN  push        0.7 kN
+  crashUp        pull          5.7 kN  push        5.2 kN
+  crashDown      pull         10.5 kN  push       11.3 kN
+  crashSideR     pull          3.0 kN  push        3.0 kN
+  crashSideL     pull          3.0 kN  push        3.0 kN
+  impactNose     pull     679571.5 kN  push       25.6 kN  IMPOSSIBLE on 463 members
+  impactNoseL    pull     862163.8 kN  push        0.0 kN  IMPOSSIBLE on 514 members
+  impactNoseR    pull     862163.8 kN  push        0.0 kN  IMPOSSIBLE on 514 members
+  torque361      pull         12.6 kN  push       13.7 kN
+  side363R       pull          4.0 kN  push        4.0 kN
+  side363L       pull          4.0 kN  push        4.0 kN
+  gyro371a       pull          8.9 kN  push        7.6 kN
+  gyro371b       pull          8.9 kN  push        7.6 kN
+  gyro371c       pull         12.5 kN  push        9.9 kN
+  gyro371d       pull         12.5 kN  push        9.9 kN
+  bench          pull         96.1 kN  push       62.5 kN
+  drop           pull         32.0 kN  push       43.3 kN
+  dropLevel      pull         28.7 kN  push       30.3 kN
+  dropOne        pull         36.1 kN  push       40.7 kN
+  drop473        pull         22.4 kN  push       23.0 kN
+  taxiRough      pull         24.5 kN  push       35.2 kN
+  gSideR         pull      91168.5 kN  push        0.0 kN  IMPOSSIBLE on 413 members
+  gSideL         pull      91168.5 kN  push        0.0 kN  IMPOSSIBLE on 413 members
+  gBrake         pull     243476.6 kN  push       33.7 kN  IMPOSSIBLE on 443 members
+  gTailObs       pull    6027270.0 kN  push       35.1 kN  IMPOSSIBLE on 471 members
+  gTailSideR     pull    5344290.2 kN  push        0.0 kN  IMPOSSIBLE on 516 members
+  gTailSideL     pull    5344290.2 kN  push        0.0 kN  IMPOSSIBLE on 516 members
+  flown          pull         67.2 kN  push       43.0 kN
+  flownElev      pull         60.4 kN  push       41.3 kN
+  flownRud       pull         25.3 kN  push       20.1 kN
+  flownElevF     pull         34.9 kN  push       28.5 kN
+  ENVELOPE: 516 of 517 members over 1e6 N; flown g 3.9501093502758824 reached true drop g 2.3537621594272857
+### CERT aero
+== builds/candidates/pc6_drafting_2026-11-11.json core /tmp/core_aero.js PHYSICS_V 10 certified in 20 s, substeps 120/200
+  pullA          pull     542891.9 kN  push        0.0 kN  IMPOSSIBLE on 467 members
+  pullD          pull     582932.7 kN  push        0.0 kN  IMPOSSIBLE on 467 members
+  negC           pull     204084.6 kN  push       20.1 kN  IMPOSSIBLE on 441 members
+  pullAq         pull      88916.3 kN  push        0.0 kN  IMPOSSIBLE on 431 members
+  pullDq         pull     326473.8 kN  push        0.0 kN  IMPOSSIBLE on 470 members
+  rollR          pull     351756.7 kN  push        0.0 kN  IMPOSSIBLE on 455 members
+  rollL          pull     410487.2 kN  push        0.0 kN  IMPOSSIBLE on 475 members
+  flapF          pull     280104.1 kN  push        0.0 kN  IMPOSSIBLE on 468 members
+  elevUpD        pull    3164885.0 kN  push        0.0 kN  IMPOSSIBLE on 473 members
+  elevUpDuL      pull    2587438.4 kN  push        0.0 kN  IMPOSSIBLE on 473 members
+  elevUpDuR      pull    2631456.8 kN  push        0.0 kN  IMPOSSIBLE on 505 members
+  elevDownD      pull    3982157.3 kN  push        0.0 kN  IMPOSSIBLE on 473 members
+  elevDownDuL    pull    3516389.7 kN  push        0.0 kN  IMPOSSIBLE on 473 members
+  elevDownDuR    pull    3546568.4 kN  push        0.0 kN  IMPOSSIBLE on 474 members
+  rudRA          pull     593581.7 kN  push        0.0 kN  IMPOSSIBLE on 516 members
+  rudLA          pull     517673.8 kN  push        0.0 kN  IMPOSSIBLE on 515 members
+  crashFwd       pull          3.4 kN  push        0.7 kN
+  crashUp        pull          5.7 kN  push        5.2 kN
+  crashDown      pull         10.5 kN  push       11.3 kN
+  crashSideR     pull          3.0 kN  push        3.0 kN
+  crashSideL     pull          3.0 kN  push        3.0 kN
+  impactNose     pull     679571.5 kN  push       25.6 kN  IMPOSSIBLE on 463 members
+  impactNoseL    pull     862163.8 kN  push        0.0 kN  IMPOSSIBLE on 514 members
+  impactNoseR    pull     862163.8 kN  push        0.0 kN  IMPOSSIBLE on 514 members
+  torque361      pull         12.6 kN  push       13.7 kN
+  side363R       pull          4.0 kN  push        4.0 kN
+  side363L       pull          4.0 kN  push        4.0 kN
+  gyro371a       pull          8.9 kN  push        7.6 kN
+  gyro371b       pull          8.9 kN  push        7.6 kN
+  gyro371c       pull         12.5 kN  push        9.9 kN
+  gyro371d       pull         12.5 kN  push        9.9 kN
+  bench          pull         96.1 kN  push       62.5 kN
+  drop           pull         32.0 kN  push       43.3 kN
+  dropLevel      pull         28.7 kN  push       30.3 kN
+  dropOne        pull         36.1 kN  push       40.7 kN
+  drop473        pull         22.4 kN  push       23.0 kN
+  taxiRough      pull         24.5 kN  push       35.2 kN
+  gSideR         pull      91168.5 kN  push        0.0 kN  IMPOSSIBLE on 413 members
+  gSideL         pull      91168.5 kN  push        0.0 kN  IMPOSSIBLE on 413 members
+  gBrake         pull     243476.6 kN  push       33.7 kN  IMPOSSIBLE on 443 members
+  gTailObs       pull    6027270.0 kN  push       35.1 kN  IMPOSSIBLE on 471 members
+  gTailSideR     pull    5344290.2 kN  push        0.0 kN  IMPOSSIBLE on 516 members
+  gTailSideL     pull    5344290.2 kN  push        0.0 kN  IMPOSSIBLE on 516 members
+  flown          pull         67.1 kN  push       43.0 kN
+  flownElev      pull         60.4 kN  push       41.3 kN
+  flownRud       pull         25.3 kN  push       20.2 kN
+  flownElevF     pull         34.9 kN  push       28.5 kN
+  ENVELOPE: 516 of 517 members over 1e6 N; flown g 3.9446174227538773 reached true drop g 2.3537620596000326
+### CERT bundle
+== builds/candidates/pc6_drafting_2026-11-11.json core /tmp/core_bundle.js PHYSICS_V 10 certified in 23 s, substeps 120/200
+  pullA          pull         59.0 kN  push       41.5 kN
+  pullD          pull         58.6 kN  push       35.1 kN
+  negC           pull         22.8 kN  push       31.0 kN
+  pullAq         pull         60.4 kN  push       43.7 kN
+  pullDq         pull         59.4 kN  push       35.6 kN
+  rollR          pull         24.9 kN  push       14.1 kN
+  rollL          pull         24.9 kN  push       13.8 kN
+  flapF          pull         12.0 kN  push        7.8 kN
+  elevUpD        pull         48.3 kN  push       36.6 kN
+  elevUpDuL      pull         44.8 kN  push       33.0 kN
+  elevUpDuR      pull         47.4 kN  push       33.0 kN
+  elevDownD      pull         23.2 kN  push       27.6 kN
+  elevDownDuL    pull         25.4 kN  push       25.9 kN
+  elevDownDuR    pull         25.5 kN  push       27.0 kN
+  rudRA          pull         35.8 kN  push       25.4 kN
+  rudLA          pull         30.2 kN  push       19.8 kN
+  crashFwd       pull          3.4 kN  push        0.7 kN
+  crashUp        pull          5.7 kN  push        5.2 kN
+  crashDown      pull         10.5 kN  push       11.3 kN
+  crashSideR     pull          3.0 kN  push        3.0 kN
+  crashSideL     pull          3.0 kN  push        3.0 kN
+  impactNose     pull         29.3 kN  push       25.4 kN
+  impactNoseL    pull         37.8 kN  push       66.4 kN
+  impactNoseR    pull         37.8 kN  push       66.4 kN
+  torque361      pull         12.6 kN  push       13.7 kN
+  side363R       pull          4.0 kN  push        4.0 kN
+  side363L       pull          4.0 kN  push        4.0 kN
+  gyro371a       pull          8.9 kN  push        7.6 kN
+  gyro371b       pull          8.9 kN  push        7.6 kN
+  gyro371c       pull         12.5 kN  push        9.9 kN
+  gyro371d       pull         12.5 kN  push        9.9 kN
+  bench          pull         96.1 kN  push       62.5 kN
+  drop           pull         32.0 kN  push       43.3 kN
+  dropLevel      pull         28.7 kN  push       30.3 kN
+  dropOne        pull         36.1 kN  push       40.7 kN
+  drop473        pull         22.4 kN  push       23.0 kN
+  taxiRough      pull         24.5 kN  push       35.2 kN
+  gSideR         pull         13.3 kN  push       14.5 kN
+  gSideL         pull         13.3 kN  push       14.5 kN
+  gBrake         pull         10.0 kN  push       16.4 kN
+  gTailObs       pull          5.9 kN  push        6.0 kN
+  gTailSideR     pull         15.2 kN  push       13.4 kN
+  gTailSideL     pull         15.2 kN  push       13.4 kN
+  flown          pull         67.1 kN  push       43.0 kN
+  flownElev      pull         60.4 kN  push       41.3 kN
+  flownRud       pull         25.3 kN  push       20.2 kN
+  flownElevF     pull         34.9 kN  push       28.5 kN
+  ENVELOPE: 0 of 517 members over 1e6 N; flown g 3.948305898386172 reached true drop g 2.353762290480198
+### CERT h177
+== builds/candidates/pc6_drafting_2026-11-11.json core /tmp/core_h177.js PHYSICS_V 10 certified in 25 s, substeps 120/200
+  pullA          pull     542891.9 kN  push        0.0 kN  IMPOSSIBLE on 467 members
+  pullD          pull     582932.7 kN  push        0.0 kN  IMPOSSIBLE on 467 members
+  negC           pull     204084.6 kN  push       20.1 kN  IMPOSSIBLE on 441 members
+  pullAq         pull      88916.3 kN  push        0.0 kN  IMPOSSIBLE on 431 members
+  pullDq         pull     326473.8 kN  push        0.0 kN  IMPOSSIBLE on 470 members
+  rollR          pull     351756.7 kN  push        0.0 kN  IMPOSSIBLE on 455 members
+  rollL          pull     410487.2 kN  push        0.0 kN  IMPOSSIBLE on 475 members
+  flapF          pull     280104.1 kN  push        0.0 kN  IMPOSSIBLE on 468 members
+  elevUpD        pull    3164885.0 kN  push        0.0 kN  IMPOSSIBLE on 473 members
+  elevUpDuL      pull    2587438.4 kN  push        0.0 kN  IMPOSSIBLE on 473 members
+  elevUpDuR      pull    2631456.8 kN  push        0.0 kN  IMPOSSIBLE on 505 members
+  elevDownD      pull    3982157.3 kN  push        0.0 kN  IMPOSSIBLE on 473 members
+  elevDownDuL    pull    3516389.7 kN  push        0.0 kN  IMPOSSIBLE on 473 members
+  elevDownDuR    pull    3546568.4 kN  push        0.0 kN  IMPOSSIBLE on 474 members
+  rudRA          pull     593581.7 kN  push        0.0 kN  IMPOSSIBLE on 516 members
+  rudLA          pull     517673.8 kN  push        0.0 kN  IMPOSSIBLE on 515 members
+  crashFwd       pull          3.4 kN  push        0.7 kN
+  crashUp        pull          5.7 kN  push        5.2 kN
+  crashDown      pull         10.5 kN  push       11.3 kN
+  crashSideR     pull          3.0 kN  push        3.0 kN
+  crashSideL     pull          3.0 kN  push        3.0 kN
+  impactNose     pull     679571.5 kN  push       25.6 kN  IMPOSSIBLE on 463 members
+  impactNoseL    pull     862163.8 kN  push        0.0 kN  IMPOSSIBLE on 514 members
+  impactNoseR    pull     862163.8 kN  push        0.0 kN  IMPOSSIBLE on 514 members
+  torque361      pull         12.6 kN  push       13.7 kN
+  side363R       pull          4.0 kN  push        4.0 kN
+  side363L       pull          4.0 kN  push        4.0 kN
+  gyro371a       pull          8.9 kN  push        7.6 kN
+  gyro371b       pull          8.9 kN  push        7.6 kN
+  gyro371c       pull         12.5 kN  push        9.9 kN
+  gyro371d       pull         12.5 kN  push        9.9 kN
+  bench          pull         96.1 kN  push       62.5 kN
+  drop           pull         32.0 kN  push       43.3 kN
+  dropLevel      pull         28.7 kN  push       30.3 kN
+  dropOne        pull         36.1 kN  push       40.7 kN
+  drop473        pull         22.4 kN  push       23.0 kN
+  taxiRough      pull         24.5 kN  push       35.2 kN
+  gSideR         pull      91168.5 kN  push        0.0 kN  IMPOSSIBLE on 413 members
+  gSideL         pull      91168.5 kN  push        0.0 kN  IMPOSSIBLE on 413 members
+  gBrake         pull     243476.6 kN  push       33.7 kN  IMPOSSIBLE on 443 members
+  gTailObs       pull    6027270.0 kN  push       35.1 kN  IMPOSSIBLE on 471 members
+  gTailSideR     pull    5344290.2 kN  push        0.0 kN  IMPOSSIBLE on 516 members
+  gTailSideL     pull    5344290.2 kN  push        0.0 kN  IMPOSSIBLE on 516 members
+  flown          pull         67.2 kN  push       43.0 kN
+  flownElev      pull         60.4 kN  push       41.3 kN
+  flownRud       pull         25.3 kN  push       20.1 kN
+  flownElevF     pull         34.9 kN  push       28.5 kN
+  ENVELOPE: 516 of 517 members over 1e6 N; flown g 3.9501093502758824 reached true drop g 2.3537621594272857
+### TURN tree
+== pc6_drafting_2026-11-11.json mass 1692 kg, certified in 25 s, largest certified pull 9040905 kN IMPOSSIBLE

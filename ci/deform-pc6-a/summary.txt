@@ -1,1 +1,6 @@
 RUNNING (partial log)
+### CERT tree
+### CERT aero
+### CERT bundle
+### CERT h177
+### TURN tree
