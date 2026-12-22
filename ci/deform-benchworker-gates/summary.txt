@@ -3,7 +3,7 @@ deform-benchworker-gates (Deform, WS-513) ref 6c3f08a63 (claude/deform-benchwork
 SKIPPED-TIMING: BENCHTIME (a timing gate), DMGCERTCOST (a cost gate: a wall-clock ceiling + a headless-Chromium part). SHEETWORKER RUN (node: run_gates gives it no --browser) - PASS.
 Wall-clock rows: ACCEPT and DMGCERT each carry one (ms < 50); both PASS.
 DECLINED: the commit of the built files as "WS-513 (built)" and the push of claude/deform-benchworker-built - this worker never commits or pushes built files; someone allowed to must make that branch.
-Against master 8dec759d6 (deform-benchtorn-gates-base, the same 14 of these gates): ENGCONFIG FAILs there too, with the same 7 rows by count; DMGDRIVE was cut there (NO VERDICT) and PASSes here.
+Against master 8dec759d6 (deform-benchtorn-gates-base, the same 14 of these gates): ENGCONFIG FAILs there too, the same 7 rows word for word; DMGDRIVE was cut there (NO VERDICT) and PASSes here.
 ACCEPT PASS
 DMGCERT PASS
 DMGCOMPOSITE PASS
