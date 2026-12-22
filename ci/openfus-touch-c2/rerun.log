@@ -1,2 +1,13 @@
 ##### RERUN PARKED (its first try was OOM-killed at 13:30:57Z beside another battery), start 2026-12-22T13:31:48Z
 ##### cmd: cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=1 --no-build --only=PARKED
+=== PARKED ===
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 387824 tris under the Cub, 377258 under the metal Cessna; geometry f1b5afaafda2201f / ac5939b6b0eab073, atlas 3141abafa3193ce5 / 3fcafdae5a6f5f23
+  281 checks
+GATE PARKED: PASS
+
+──────── summary ────────
+PARKED    PASS   833.1 s
+total            833.1 s
+
+BATTERY: PASS
+EXIT CODE 0

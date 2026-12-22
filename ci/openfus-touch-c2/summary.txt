@@ -17,6 +17,8 @@ note (WORKER-7): PARKED's first try is NO VERDICT = OOM: the kernel killed its p
 ENGUNITS PASS in 1658 s on the card (master side, openfus-touch-m: PASS in 1004 s; same container, the 1800 s default timeout kept). The card ran with 4 gate processes on the 4 CPUs (nine64-c 2, INSTANT rerun 1, this 1); the master side also with 4 (nine64-c 2, its own 2).
 
 rerun of PARKED:
-PARKED PENDING (not printed yet)
+PARKED PASS
 
-totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 1 PENDING (run still going) of 1
+totals: 1 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED of 1
+run_gates exit code 0
+  run_gates summary row: PARKED    PASS   833.1 s
