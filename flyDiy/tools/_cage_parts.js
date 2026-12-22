@@ -398,7 +398,7 @@ const CAGE_PARTS = [
       // opening shares (the coaming is the window joints' strip, the screens
       // are glazing: their sections stay those parts')
       ['opening', ['cpOpen', 'openCut', 'openFore', 'openAft', 'openRim',
-                   'openScreen', 'openScreenH', 'openScreenRake']],
+                   'openScreen', 'openScreenH', 'openScreenRake', 'openScreenW', 'openScreenRound']],
     ] },
 
   // the section leaves the design draws under Cabin. Each is a real material

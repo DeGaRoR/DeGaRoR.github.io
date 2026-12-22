@@ -12,13 +12,14 @@
 //           reference row moved in the editor carries every SET frame row by its derived move (cageRefRide), so the
 //           round body's windscreen pair and a fitted cockpit move with the cockpit ring, a chine (floorY) under the
 //           keel rides the keel (the Mini-Max) - five open-pit cards
+//   WS-035  the open pits' screens take a width (a share of the fore arc, centred) and a rounded top - five open-pit cards
 //   WS-047  a half-width row reads out the WHOLE width in metres: the Mini-Max's "half width" 0.35 (cage units, one
 //           side) is a 0.52 m cabin, and it read "0.350 ≈ 0.26 m" (the user: "the Mini-Max says 35 cm"); the readout
 //           is checked against the cabin the sheet really draws
 //   WS-489  the opening rows every pit shares (cut, decking, coaming, screens) show for a 4th passenger bay opened
 //           alone - they read the cockpit and bays 1-3 only
 //
-//   node tools/_bugbatch_check.js [--only ws006,ws008,ws009,ws047,ws489] [--verbose]
+//   node tools/_bugbatch_check.js [--only ws006,ws008,ws009,ws035,ws047,ws489] [--verbose]
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -258,6 +259,42 @@ if (want('ws006')) {
     let shown = false; try { shown = !!owner && (!owner.when || !!owner.when(cage)); } catch (e) {}
     verdict('WS-006: ' + key + ': a click on the forward decking selects the Front section', hit === 'front' && shown,
       'the decking at z ' + zDeck.toFixed(2) + ' answers ' + hit + ' (zones ' + Z.map(q => q.key).join(' ') + ')' + (owner && !shown ? '; the part is hidden on this card' : ''));
+  }
+}
+
+// ---- WS-035: more windscreen choices for the open pits -----------------------------------------------------------
+// the screens on the decking ahead of each opening (G3511) had a height and a rake only. Two rows join them: the
+// screen's WIDTH (a share of the pit's fore arc, centred: a short aero screen) and its ROUNDED TOP (the corners swept
+// down). On the five open-pit cards (screens on): the page carries both rows; width 0.4 draws screens about 0.4 of the
+// full arc's span; rounding 0.8 draws the ends lower than the middle; both absent draw what the card draws today (the
+// battery's card gates hold the bits)
+if (want('ws035')) {
+  console.log('WS-035 more windscreen choices for the open pits');
+  const rowsHave = new Set(); const walk = a => { if (!Array.isArray(a)) return; if (typeof a[0] === 'string' && a.length >= 5 && typeof a[2] === 'number') { rowsHave.add(a[0]); return; } for (const x of a) walk(x); };
+  walk(W.CAGE_PAGE.groupsOverride);
+  verdict('WS-035: the page carries the screen width and top rounding rows', rowsHave.has('openScreenW') && rowsHave.has('openScreenRound'),
+    ['openScreenW', 'openScreenRound'].map(k => k + (rowsHave.has(k) ? ' yes' : ' no')).join(', '));
+  const CARDS = ['builds/candidates/tigermoth_2026-10.json', 'builds/candidates/stearman_2026-10.json', 'builds/candidates/camel_2026-10.json',
+    'builds/candidates/roadster_2026-11.json', 'builds/player/minimax_2026-12-04.json'];
+  const screens = P => { const sh = C2.cageSheet(P).mesh, pts = new Map();
+    for (const f of sh.F) if (f.m === 'windshield' && f.att) for (const i of f.v) pts.set(i, sh.V[i]);
+    return [...pts.values()]; };
+  for (const rel of CARDS) {
+    const key = path.basename(rel, '.json'), cage = Object.assign(C2.cageFromSpec(specOfFile(rel)), { openScreen: 1 });
+    const p0 = screens(cage);
+    if (!p0.length) { verdict('WS-035: ' + key + ' draws its screens', false, 'no screen faces'); continue; }
+    const span = pts => Math.max(...pts.map(p => Math.abs(p[0])));
+    const pW = screens(Object.assign({}, cage, { openScreenW: 0.4 }));
+    const r = pW.length ? span(pW) / span(p0) : 0;
+    verdict('WS-035: ' + key + ': screen width 0.4 draws a screen 0.4 of the arc\'s span', pW.length > 0 && Math.abs(r - 0.4) < 0.06,
+      'span ' + span(p0).toFixed(3) + ' -> ' + (pW.length ? span(pW).toFixed(3) : '-') + ' (x' + r.toFixed(2) + ')');
+    // the top line: the highest point near the ends against the highest near the middle (above each pit's base)
+    const pR = screens(Object.assign({}, cage, { openScreenRound: 0.8 })), s0 = span(p0);
+    const topRise = (pts, inner) => { const sel = pts.filter(p => inner ? Math.abs(p[0]) < 0.2 * s0 : Math.abs(p[0]) > 0.9 * s0);
+      return sel.length ? Math.max(...sel.map(p => p[1])) : NaN; };
+    const d0 = topRise(p0, true) - topRise(p0, false), dR = topRise(pR, true) - topRise(pR, false);
+    verdict('WS-035: ' + key + ': top rounding 0.8 sweeps the screen\'s ends down', isFinite(dR) && dR > d0 + 0.05,
+      'middle-over-ends ' + (isFinite(d0) ? d0.toFixed(3) : '-') + ' -> ' + (isFinite(dR) ? dR.toFixed(3) : '-'));
   }
 }
 

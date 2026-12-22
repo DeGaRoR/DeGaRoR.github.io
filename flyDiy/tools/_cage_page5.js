@@ -769,6 +769,10 @@ window.CAGE_PAGE = {
          { when: P => (P => (['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0) || (+P.paxCount >= 4 && +P.paxOpen4 > 0)))(P) && +P.openScreen, dim: 'len' }],
         ['openScreenRake', 'screen rake', 0, 70, 1,
          { when: P => (P => (['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0) || (+P.paxCount >= 4 && +P.paxOpen4 > 0)))(P) && +P.openScreen }],
+        // WS-035: the screen's width (a share of the pit's fore arc, centred) and its rounded top; absent = the whole arc,
+        // the straight top
+        ['openScreenW', 'screen width', 0.15, 1.00, 0.01, { absent: 1, when: P => (P => (['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0) || (+P.paxCount >= 4 && +P.paxOpen4 > 0)))(P) && +P.openScreen }],
+        ['openScreenRound', 'screen top rounding', 0.00, 0.90, 0.01, { absent: 0, when: P => (P => (['cpOpen', 'paxOpen1', 'paxOpen2', 'paxOpen3'].some(k => +P[k] > 0) || (+P.paxCount >= 4 && +P.paxOpen4 > 0)))(P) && +P.openScreen }],
       ], 'open'],
       ['doors', [
         ['doorOn',    'pilot door',     0, 1, 1],
