@@ -1,0 +1,1 @@
+ABORT: the record does not round-trip byte for byte with 1-space JSON

@@ -1,0 +1,13 @@
+JOB ws534-cabin (WORKER-10 helper)
+ref SHA: 54c8672edfb4ddce31992d2303f367b18ce849dd (worktree /workspace/wt/cabin, full history, HEAD checked)
+origin/master: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (not used: the job stopped)
+UTC start: 2026-12-22T23:31:55Z
+UTC end: 2026-12-22T23:33:53Z
+nproc: 4
+node: v22.24.0
+commands (from the worktree root):
+  git fetch -q origin master:refs/remotes/origin/master +refs/heads/claude/garage-car-5:refs/remotes/origin/claude/garage-car-5
+  git worktree add --detach /workspace/wt/cabin 54c8672edfb4ddce31992d2303f367b18ce849dd
+  test "$(git rev-parse HEAD)" = "54c8672edfb4ddce31992d2303f367b18ce849dd" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+  bash flyDiy/_ws534/job.sh ws534-cabin
+  (diagnosis, read-only: a node one-liner comparing the fixture with JSON.stringify(JSON.parse(raw), null, 1))

@@ -1,0 +1,12 @@
+STOPPED: the draft ABORTED (job.sh step 1, flyDiy/_ws534/cabin_lot.js): 'ABORT: the record does not round-trip byte for byte with 1-space JSON'.
+Nothing else ran: no drive, no data or (baked) commit, no cook, no push of claude/garage-car-5-cooked, no build, no gates. drive.txt, cook.txt and commits.txt do not exist (job.sh exits before writing them).
+cooked tip SHA: none (the worktree's HEAD is still 54c8672edfb4ddce31992d2303f367b18ce849dd; its tree is unchanged, git status shows only the untracked ci/ dir)
+
+ref: claude/garage-car-5 = 54c8672edfb4ddce31992d2303f367b18ce849dd (had not moved); origin/master at the time = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+
+Why (read-only check, nothing changed): tools/fixtures/island_jolene.json at 54c8672 is not in JSON.stringify(J, null, 1) form.
+  The first difference is at byte 388: the file has '"x0": -5180.0,' (frame.extent) where JSON.stringify writes '-5180,'.
+  raw 628761 bytes vs re-serialised 627715 bytes (1046 bytes shorter); 523 lines in the file hold a number written with a trailing '.0'.
+  So cabin_lot.js's round-trip guard refuses to write the record. The record (or the guard) needs fixing on the garage branch before this job can run.
+
+Gates: none run (the job stops at the draft abort). Verdict counts: 0 PASS, 0 FAIL, 0 NO VERDICT.
