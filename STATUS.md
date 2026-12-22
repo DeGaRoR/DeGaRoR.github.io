@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T18:24:52Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 9.41 7.43 6.80
+- State: ALIVE. Updated: 2026-12-22T18:24:58Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 8.98 7.40 6.80
 
 ## Running now (here)
 - deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, side by side, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 each (run_gates builds) -> claude/ci-results-deform-bt1-five
@@ -38,10 +38,6 @@
 - T2: deform-settle-a RUNNING since 18:18Z: (Deform) CARD b718b8661 vs MASTER 8dec759d6 [build each], 12 gates --jobs=2 + _dmg_settle_check --out settle_<side>.json -> claude/ci-results-deform-settle-a
     settle-a SKIPPED-BROWSER both sides: DMGGLASS, DMGDETERMINISM (each launches Chromium via playwright when installed, and it is installed here). DMGLOOK runs, its wall-clock rows flagged.
 
-## (the lane S order, detail)
-1. ninefl-2 (* Pilot, replaces ninefl-1) ref=7bc91b7f0 (claude/nine-strips-flare fix 2) [build] 8 gates --jobs=2 -> claude/ci-results-ninefl-2
-2. roster-base P3 ref=801e13aac [build] -> claude/ci-results-roster-base-p3
-3. thrplate-1 + ws498-1 (* Planes), side by side -> claude/ci-results-thrplate-1, claude/ci-results-ws498-1
 
 ## Not run (already landed elsewhere)
 - dc3v3-pics (A0): WORKER-7 pushed complete results on the SAME SHA a7ba2a271 at 08:48Z (claude/ci-results-dc3v3-pics: PLANELISTS PASS, MEDIA FAIL, PLANEFICHE PASS, BETA SKIPPED-BROWSER). "Whichever lands first": not re-run here, no -pics2. Say so if a second run is wanted (BETA would be SKIPPED-BROWSER here too).
