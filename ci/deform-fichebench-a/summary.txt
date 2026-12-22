@@ -1,1 +1,2 @@
 RUNNING (partial log)
+fb.log:GATE FICHEBENCH: FAIL (4)

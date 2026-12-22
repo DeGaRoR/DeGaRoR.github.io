@@ -1,0 +1,16 @@
+tools/flight_core.js (5229.3 KB), index.html (21227.0 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 2493a1644d8b (496 named inputs), 3522 ms
+  baron: not in this tree (builds/player/baron_2026-12-20.json), not checked
+  cub         HELD (the old rig: HELD; ultimate 25 % of yield)
+  jodel       HELD (the old rig: HELD; ultimate 58 % of yield)
+  metal       HELD — over yield (the old rig: HELD — over yield; ultimate 104 % of yield)
+  floats      HELD (the old rig: HELD; ultimate 79 % of yield)
+  twinFloats  HELD (the old rig: HELD; ultimate 26 % of yield)
+  petrel      BROKE UP at 5.70 g, first #280 wing compression (the old rig: BROKE UP; ultimate 29 % of yield)
+  SELFTEST-1 cub         BROKE UP at 1.00 g, first #0 wing tension (the old rig: HELD; ultimate 25 % of yield)
+  selftest: both planted faults caught
+  FAIL cub PAGE (phone) does not lead with "Held 5.7 g with nothing bent"
+  FAIL jodel PAGE (phone) does not lead with "Held 5.7 g with nothing bent"
+  FAIL floats PAGE (phone) does not lead with "Held 5.7 g with nothing bent"
+  FAIL twinFloats PAGE (phone) does not lead with "Held 5.7 g with nothing bent"
+  44 checks, 151 s
+GATE FICHEBENCH: FAIL (4)
