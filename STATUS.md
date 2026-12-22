@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T09:24:36Z (UTC)
+- updated: 2026-12-22T09:32:22Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: nine64-c (* Pilot) - d39611a2, no build, 18 gates (36 jobs), --jobs=2; attempt 3 started 2026-12-22T09:16:49Z (1 and 2 killed by container restarts); out claude/ci-results-nine64-c
-- last progress: 09:24Z [run_gates] 0/36 jobs done · running SKISFLY 450 s, RADIALDIV 450 s; totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 18 PENDING (run still going) of 18
+- last progress: 09:32Z [run_gates] 1/36 jobs done · running RADIALDIV 901 s, ARCHETYPES/0 206 s; totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 18 PENDING (run still going) of 18
 - queue: empty
 
 ## With helpers / alongside
@@ -22,6 +22,7 @@
 - planes-cabin1-retake (* Planes 1/3; 7fea8b8ab): exit 0, 8 rows re-taken (old core = recorded YES for all), stol_baseline.json.gz rewritten and copied; 2026-12-22T08:35:29Z - 2026-12-22T08:40:07Z; out claude/ci-results-planes-cabin1-retake
 - dc3v3-pics (A0, a7ba2a271, built): PLANELISTS PASS, MEDIA FAIL (fiche_physics.js references media/fiches/list_56/physics.json, not on disk), PLANEFICHE PASS, BETA SKIPPED-BROWSER (it launched Chromium via plane_shot.js; stopped by the runner); out claude/ci-results-dc3v3-pics
 - cockpitfix-pd (A0 cockpit fork, 32b72611f): debug copy of PARTS run; 4 DBG lines (brkCtl, brkLine x expert false/true: reach@brkHold1 false, shown false, whenVals false/true), PARTS FAIL as before; out claude/ci-results-cockpitfix-pd
+- cockpitfix-c3 (A0 cockpit fork, 801909b7d, no build): BRAKEDRAW, PARTS, COCKPITCTL, COMMITHYGIENE all PASS (BATTERY PASS); new parking-brake row on 7 cards; out claude/ci-results-cockpitfix-c3
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
