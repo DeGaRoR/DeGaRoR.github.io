@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 1dc4e8a6acb0f523
+// body-sha256: 52e0105d0a593e99
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -30918,6 +30918,13 @@ function makePilot(sim, def, world, opts) {
   // not the nose - Jolene's calm day was settled by the stand's heading alone (0.12 points: a 0.4 % grade
   // against the nose), which sent the aeroplane on a 1.7 km taxi when 0.9 km went to the other end
   const TAXI_K = 1.0 / 1000;
+  // LAB-NEAREST-END (A0 22 Dec, the Lab's test field, 2325 m): ...AND A BREATH OF AIR IS CALM. The wind is 3 points a m/s of
+  // headwind, so between the two ways 6 x hw: the HP laptop's "calm" day (0.41 m/s from 131 deg) outweighed the 1 point of
+  // a kilometre's taxi, and every Lab flight back-taxied the whole strip to take off from its far end (the flip at hw ~0.37
+  // m/s on 2325 m). Leaving from off the strip, with the ways out measured, a wind under CALM_TO_W (Beaufort 0-1, calm and
+  // light air) is not scored: the way out decides, then the slope and the climb-out as before. Planned once, at DEPART.
+  // From CALM_TO_W up, and every landing, as before to the bit
+  const CALM_TO_W = 1.5;
   // G2080 ENGINE-TORQUE: ON THE WATER THE TORQUE CHOOSES THE CROSSWIND'S SIDE. The propeller's reaction torque heels a
   // floatplane at full power (the Lycoming hand: left float down), and across the wind the downwind float is the one
   // that buries - the water-loop (FAA-H-8083-23: "right aileron control is usually required to offset the effect of
@@ -30953,7 +30960,10 @@ function makePilot(sim, def, world, opts) {
       // 1:15 surface); the cone does not refuse it. The wind on it is the roll's to judge (the go / no-go below)
       let Ms = M;
       if (tko) Ms = Object.assign({}, M, { dir: M.dir.map(D => (D.u[0] * pref[0] + D.u[1] * pref[1]) > 0 && D.reqClimb > 0 ? Object.assign({}, D, { reqClimb: 0 }) : D) });
-      const sc = siteScoreDirections(Ms, w, dirLim(mode || 'land'), pref, typeof a.landHdg === 'number' || tko);
+      const calmTO = mode === 'takeoff' && !!taxiLen && taxiLen.some(L => isFinite(L)) && Math.hypot(w[0], w[1]) < CALM_TO_W
+        && (a.len || 0) >= 2 * runNeeded();   // LAB-NEAREST-END (a strip with room: a short one keeps the breeze's say, the roll's go / no-go never waits on it)
+      const sc = siteScoreDirections(Ms, calmTO ? null : w, dirLim(mode || 'land'), pref, typeof a.landHdg === 'number' || tko);
+      if (calmTO) sc.why = sc.why.map(y => (y ? y + ', ' : '') + 'calm ' + Math.hypot(w[0], w[1]).toFixed(1) + ' m/s');
       // G2080: the torque's side, in the scorer's points (3 a m/s of headwind, G772's scale)
       const tq = M.dir.map(D => 3 * tqBonus(a, D.u, w, mode));
       if (tq[0] || tq[1]) { sc.score = sc.score.map((x, i) => x + tq[i]); sc.k = sc.score[0] >= sc.score[1] ? 0 : 1; }
