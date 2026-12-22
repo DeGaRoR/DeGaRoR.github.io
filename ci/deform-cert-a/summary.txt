@@ -1,0 +1,66 @@
+deform-cert-a (WORKER-8) - card side, ref c5fa383ed (built, uncommitted), tools/run_gates_long.js (per-gate timeout 10800 s).
+One row per gate from its OWN `GATE <ID>: ...` line (a sharded gate: one verdict per shard); no GATE line = NO VERDICT + reason. Every FAIL row of a red gate word for word below its row.
+
+SKIPPED-TIMING: BENCHTIME (a wall-clock gate; W8 is node-only, no timing gates)
+SKIPPED-BROWSER: DMGGLASS (its part G launches playwright Chromium, which is on this box; W8 runs no browser)
+[line 0] ended 2026-12-22T03:36:14Z exit 0: HEAD checked
+[line 1] not started
+[line 2] not started
+[line g1] not started
+CGBAND PENDING
+STRESS PENDING
+HYDRODYN PENDING
+IMPHOLD PENDING
+ROUGHWHEEL PENDING
+HYDROTRIM PENDING
+DMGNOSEOVER PENDING
+PHYSPAGES PENDING
+[line g2] not started
+MONOWHEEL PENDING
+MISSIONFEAS PENDING
+DMGWIND PENDING
+TUTORFLY PENDING
+SETTLE PENDING
+DRYHULL PENDING
+WINGSTRUCT PENDING
+IDLEPROP PENDING
+[line g3] not started
+SKISFLY PENDING
+GLIDE PENDING
+DMGNOSE PENDING
+DMGCLUSTERS PENDING
+LINEUP PENDING
+STOL PENDING
+DMGSCAR PENDING
+RADIALDIV PENDING
+[line g4] not started
+ENGTORQUE PENDING
+DMGPLOUGH PENDING
+POD PENDING
+DMGFLOATTO PENDING
+CANDIDATES PENDING
+OBSTACLE PENDING
+PILOTACT PENDING
+DMGCOMPOSITE PENDING
+[line g5] not started
+CERTGATES PENDING
+GEARFALL PENDING
+HULL PENDING
+WHEELSIZE PENDING
+PILOTCANFLY PENDING
+HOTHIGH PENDING
+SKIS PENDING
+[line g6] not started
+DMGGEAR PENDING
+ARCHETYPES PENDING
+[line g7] not started
+HITBOX PENDING
+RECDIVERGE PENDING
+SIMWORKER-PAGE PENDING
+SIMWORKER-PLACE PENDING
+[line g8] not started
+JOINPARITY PENDING
+DMGCRASHUI PENDING
+DMGUPLOAD PENDING
+
+totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 48 pending (rows; a sharded gate counts each shard)
