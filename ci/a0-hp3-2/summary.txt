@@ -1,4 +1,4 @@
-COUNTS 102 PASS / 14 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 2 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 103 PASS / 14 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 1 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 PACKINPUTS       line4  PASS
     GATE PACKINPUTS: PASS
@@ -323,7 +323,8 @@ RECDIVERGE       line19  PASS
 BETA             line20  SKIPPED-BROWSER (withheld by the runner: tools/plane_shot.js -> headless Chromium (WORKER-7's list))
 STRIPWORKER      line21  PASS
     GATE STRIPWORKER: PASS
-SIMWORKER-PAGE   line22  PENDING (line running)
+SIMWORKER-PAGE   line22  PASS
+    GATE SIMWORKER-PAGE: PASS
 SIMWORKER-PLACE  line23  PENDING
 CLOUDSOFT        line24  SKIPPED-BROWSER (withheld by the runner: tools/page_rig.js -> headless Chrome, SwiftShader (WORKER-7's list))
 TREESHEETS       line25  SKIPPED-BROWSER (withheld by the runner: tools/page_rig.js -> Chrome page (WORKER-7's list))

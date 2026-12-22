@@ -1282,8 +1282,12 @@
  {
   "id": "SIMWORKER-PAGE",
   "line": 22,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SIMWORKER-PAGE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SIMWORKER-PLACE",
