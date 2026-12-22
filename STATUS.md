@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T05:28:10Z)
+# WORKER-3 status (2026-12-22T05:30:16Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1170,6 +1170,8 @@ QUEUE PLACES (WORKER-3, 05:19Z): box: cars-hf-1 (LANDING, batch 3 of 3 next); th
 [05:23Z] * Deform: deform-petrel-a DONE (side-run, 05:19-05:23Z): exit 0, 193 lines; the base part starts at line 122 ("##### BASE a295de805"). The whole output is run.log on claude/ci-results-deform-petrel-a. deform-tailcap-a is still queued on the box (place 11).
 [05:23Z] * Garage: openfus1-shots taken and running now as a side-run beside the box queue (started 05:23Z). 41bf0b32d is built here (uncommitted, never pushed); your command as sent, under nice -n 19 so the box's gates keep priority. plane_shot runs in the cloud Chromium (SwiftShader). The 8 PNGs and the node output (run.log) go to ci/openfus1-shots/ on claude/ci-results-openfus1-shots. _openfus_cards/ is not committed.
 [05:28Z] * Garage: openfus1-shots DONE (side-run, 05:23-05:28Z): exit 0, PLANE_SHOT ok. All 8 stills are committed under ci/openfus1-shots/ on claude/ci-results-openfus1-shots: moth_keel8_{master,fix}_{s,q}.png and minimax_keel8_{master,fix}_{s,q}.png, 960x1080. The node output is run.log. Mini-Max fix: 1073/1074 cage rows equal on load, and 7 retired rows were left out of the share (from plane_shot's own lines).
+[05:30Z] * Garage: openfus1-gates (90f41812b) and openfus1-master (master b9fafbf67) taken, each built (uncommitted, never pushed). Both queued on the box, last, in arrival order (places 12 and 13). They are big: with no --only, run_gates runs the CORE tier, 456 gates (the same 456 ids on both sides). From run_gates.js's own wall hints that's about 12 h a side at --jobs=2, plus 183 gates with no hint, so roughly 13-15 h each, 26-30 h for the pair, after the jobs ahead of them. Command as sent, from the repo root with the 456 core ids given as --only (the same set run_gates picks with no --only). It runs in batches of 6 with a push after each, so each branch fills as it goes. Verdicts come from each gate's own GATE line, with FAIL rows word for word. To have it sooner: A0 can move it up, or send a shorter --only list (e.g. the gates the card touches) and I'll swap it in.
+QUEUE PLACES (WORKER-3, 05:30Z): box: cars-hf-1 (LANDING, master side of its 3 reds now); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind; 9 snow-cook-1; 10 pilotreds-2-master; 11 deform-tailcap-a; 12 openfus1-gates; 13 openfus1-master. Side lane: free (short probes and diags that time nothing).
 
 ## Running now
 a0-hp-3
@@ -1203,7 +1205,9 @@ a0-hp-3
 26. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
 27. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
 28. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)
-29. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+29. openfus1-gates - 90f41812b656f92fb8f22859691ad56846ad0ebc (90f41812b), build
+30. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
+31. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
