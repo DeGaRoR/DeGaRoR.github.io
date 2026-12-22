@@ -1,0 +1,135 @@
+===== BUILD (ref 5a8c95e71): cd flyDiy && node tools/build.js (UTC 2026-12-22T22:14:15Z -> 2026-12-22T22:14:18Z, rc=0) =====
+tools/flight_core.js (5231.2 KB), index.html (21229.6 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build a0daa5065748 (496 named inputs), 2505 ms
+
+===== RUN 1: cd flyDiy && node ls4e_probe.js   UTC 2026-12-22T22:15:12Z -> 2026-12-22T22:16:06Z =====
+(stopped in section 4: eigSym missing from the probe (its copy step failed); run 2 also had the 1->2 g load per g. Fixed in run 3 = the pushed probe)
+LS4 card 97 (builds/candidates/ls4_2026-11.json): migrated wings[0].sparCap 2.9, tail.drawn 1, cage.wgSparCap 2.9, cage.tailDrawn 1
+def nodes 110 beams 500 substeps 200 substepsTrue undefined
+
+== (1) DESTROY AND STATIC
+card: genCertify 32564 ms limit 5.3 ult 7.95; static case solves 31, conv >= 1e-3: 14 [rollR conv 0.020 it 60 r 1.3e+5; rollL conv 0.020 it 60 r 1.3e+5; elevUpD conv 0.020 it 60 r 1.8e+5; elevUpDuL conv 0.020 it 60 r 1.3e+7; elevUpDuR conv 0.020 it 60 r 1.3e+7; elevDownD conv 0.020 it 60 r 1525.2; elevDownDuL conv 0.020 it 60 r 4.9e+6; elevDownDuR conv 0.020 it 60 r 4.9e+6; rudRA conv 0.020 it 60 r 8.7e+6; rudLA conv 0.020 it 60 r 8.7e+6; impactNoseL conv 0.002 it 60 r 300.8; impactNoseR conv 0.002 it 60 r 300.8; gSideR conv 0.014 it 60 r 1005.0; gSideL conv 0.020 it 60 r 1136.7]
+card: genFicheDestroy 9244 ms {"verdict":"BROKE AT 6.44 g","yieldAt":6.44416666666666,"breakAt":6.44416666666666,"brokeAt":6.44416666666666,"brokeKey":"wing0R:root","brokeSeam":"fitting","nBroken":76} first {"i":147,"tags":"33(WR)-43(WB)","cls":"wing","seam":"bond","A_mm2":226.3157894736842,"fu_kN":23.223617695342547,"fc0_kN":67.89473684210525,"how":"kink"}
+genLoadStatic (damage forced on): {"ok":false,"why":"the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)","verdict":"NOT SOLVED","limitPct":null,"ultPct":null,"ultYield":null}
+
+== (2) THE BENCH WITH OWN CAPS (no certificate): genLoadStatic's system at 1 / 2 / 3 g; caps fu / fc0 of a damage-on sim, cert null
+bench nz 1: iters 10 conv 9.890e-7 m
+bench nz 2: iters 60 conv 0.020 m
+bench nz 3: iters 38 conv 1.546e-7 m
+semispan (the last load station's |z|) 7.500 m
+the 5 wing members first to their own cap:
+  beam 174 43(WB)-44(WB) wing/bond mat glass A 500.3 mm2; F 1/2/3 g 17.732 / 31.853 / 43.738 kN; per g 14.121 kN (T); cap 99.428 kN (fu 99.428 fc0 150.097); at cap 6.79 g; eta 0.202
+  beam 207 52(WF)-53(WR) wing/bond mat glass A 248.6 mm2; F 1/2/3 g 8.362 / 15.021 / 21.908 kN; per g 6.659 kN (T); cap 47.599 kN (fu 47.599 fc0 74.593); at cap 6.89 g; eta 0.042
+  beam 265 63(WB)-64(WB) wing/bond mat glass A 500.3 mm2; F 1/2/3 g 17.732 / 31.853 / 43.738 kN; per g 14.121 kN (T); cap 102.077 kN (fu 102.077 fc0 150.097); at cap 6.97 g; eta 0.202
+  beam 176 42(WB)-34(WF) wing/bond mat glass A 500.3 mm2; F 1/2/3 g 15.148 / 27.734 / 38.313 kN; per g 12.586 kN (T); cap 92.383 kN (fu 92.383 fc0 150.097); at cap 7.14 g; eta 0.202
+  beam 116 32(WF)-33(WR) wing/bond mat glass A 248.6 mm2; F 1/2/3 g 8.362 / 15.021 / 21.908 kN; per g 6.659 kN (T); cap 51.610 kN (fu 51.610 fc0 74.593); at cap 7.49 g; eta 0.042
+matched by end positions (master's 303: (2.055,0.355,-+0.316); master's 174: (2.055,0.355,0.316)-(1.633,0.505,2.71)): 303 -> 303, 174 -> 174
+  303: beam 303 63(WB)-43(WB) wing/- mat glass A 721.1 mm2; F 1/2/3 g 28.992 / 50.598 / 71.809 kN; per g 21.607 kN (T); cap 211.364 kN (fu 211.364 fc0 211.364); at cap 9.44 g; eta 0.000
+  174: beam 174 43(WB)-44(WB) wing/bond mat glass A 500.3 mm2; F 1/2/3 g 17.732 / 31.853 / 43.738 kN; per g 14.121 kN (T); cap 99.428 kN (fu 99.428 fc0 150.097); at cap 6.79 g; eta 0.202
+
+== (4) THE LOWEST ELASTIC MODE (free) and the unconverged cases
+/tmp/claude-0/s/252488231960/scratchpad/ls4e_probe.js:31
+  const E = eigSym(K, N), tol = 1e-9 * E.val[N - 1], zero = E.val.filter(v => v < tol).length, v = E.vec[zero], amp = new Float64Array(n);
+            ^
+
+ReferenceError: eigSym is not defined
+    at lowest (/tmp/claude-0/s/252488231960/scratchpad/ls4e_probe.js:31:13)
+    at Object.<anonymous> (/tmp/claude-0/s/252488231960/scratchpad/ls4e_probe.js:83:12)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0
+EXIT=1
+
+===== RUN 2: cd flyDiy && node ls4e_probe.js   UTC 2026-12-22T22:17:02Z -> 2026-12-22T22:17:47Z =====
+(stopped in section 4: eigSym missing from the probe (its copy step failed); run 2 also had the 1->2 g load per g. Fixed in run 3 = the pushed probe)
+LS4 card 97 (builds/candidates/ls4_2026-11.json): migrated wings[0].sparCap 2.9, tail.drawn 1, cage.wgSparCap 2.9, cage.tailDrawn 1
+def nodes 110 beams 500 substeps 200 substepsTrue undefined
+
+== (1) DESTROY AND STATIC
+card: genCertify 34702 ms limit 5.3 ult 7.95; static case solves 31, conv >= 1e-3: 14 [rollR conv 0.020 it 60 r 1.3e+5; rollL conv 0.020 it 60 r 1.3e+5; elevUpD conv 0.020 it 60 r 1.8e+5; elevUpDuL conv 0.020 it 60 r 1.3e+7; elevUpDuR conv 0.020 it 60 r 1.3e+7; elevDownD conv 0.020 it 60 r 1525.2; elevDownDuL conv 0.020 it 60 r 4.9e+6; elevDownDuR conv 0.020 it 60 r 4.9e+6; rudRA conv 0.020 it 60 r 8.7e+6; rudLA conv 0.020 it 60 r 8.7e+6; impactNoseL conv 0.002 it 60 r 300.8; impactNoseR conv 0.002 it 60 r 300.8; gSideR conv 0.014 it 60 r 1005.0; gSideL conv 0.020 it 60 r 1136.7]
+card: genFicheDestroy 9092 ms {"verdict":"BROKE AT 6.44 g","yieldAt":6.44416666666666,"breakAt":6.44416666666666,"brokeAt":6.44416666666666,"brokeKey":"wing0R:root","brokeSeam":"fitting","nBroken":76} first {"i":147,"tags":"33(WR)-43(WB)","cls":"wing","seam":"bond","A_mm2":226.3157894736842,"fu_kN":23.223617695342547,"fc0_kN":67.89473684210525,"how":"kink"}
+genLoadStatic (damage forced on): {"ok":false,"why":"the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)","verdict":"NOT SOLVED","limitPct":null,"ultPct":null,"ultYield":null}
+
+== (2) THE BENCH WITH OWN CAPS (no certificate): genLoadStatic's system at 1 / 2 / 3 g; caps fu / fc0 of a damage-on sim, cert null
+bench nz 1: iters 10 conv 9.890e-7 m
+bench nz 2: iters 60 conv 0.020 m
+bench nz 3: iters 38 conv 1.546e-7 m
+semispan (the last load station's |z|) 7.500 m
+the 5 wing members first to their own cap:
+  beam 174 43(WB)-44(WB) wing/bond mat glass A 500.3 mm2; F 1/2/3 g 17.732 / 31.853 / 43.738 kN; per g 14.121 kN (T); cap 99.428 kN (fu 99.428 fc0 150.097); at cap 6.79 g; eta 0.202
+  beam 207 52(WF)-53(WR) wing/bond mat glass A 248.6 mm2; F 1/2/3 g 8.362 / 15.021 / 21.908 kN; per g 6.659 kN (T); cap 47.599 kN (fu 47.599 fc0 74.593); at cap 6.89 g; eta 0.042
+  beam 265 63(WB)-64(WB) wing/bond mat glass A 500.3 mm2; F 1/2/3 g 17.732 / 31.853 / 43.738 kN; per g 14.121 kN (T); cap 102.077 kN (fu 102.077 fc0 150.097); at cap 6.97 g; eta 0.202
+  beam 176 42(WB)-34(WF) wing/bond mat glass A 500.3 mm2; F 1/2/3 g 15.148 / 27.734 / 38.313 kN; per g 12.586 kN (T); cap 92.383 kN (fu 92.383 fc0 150.097); at cap 7.14 g; eta 0.202
+  beam 116 32(WF)-33(WR) wing/bond mat glass A 248.6 mm2; F 1/2/3 g 8.362 / 15.021 / 21.908 kN; per g 6.659 kN (T); cap 51.610 kN (fu 51.610 fc0 74.593); at cap 7.49 g; eta 0.042
+matched by end positions (master's 303: (2.055,0.355,-+0.316); master's 174: (2.055,0.355,0.316)-(1.633,0.505,2.71)): 303 -> 303, 174 -> 174
+  303: beam 303 63(WB)-43(WB) wing/- mat glass A 721.1 mm2; F 1/2/3 g 28.992 / 50.598 / 71.809 kN; per g 21.607 kN (T); cap 211.364 kN (fu 211.364 fc0 211.364); at cap 9.44 g; eta 0.000
+  174: beam 174 43(WB)-44(WB) wing/bond mat glass A 500.3 mm2; F 1/2/3 g 17.732 / 31.853 / 43.738 kN; per g 14.121 kN (T); cap 99.428 kN (fu 99.428 fc0 150.097); at cap 6.79 g; eta 0.202
+
+== (4) THE LOWEST ELASTIC MODE (free) and the unconverged cases
+/tmp/claude-0/s/252488231960/scratchpad/ls4e_probe.js:31
+  const E = eigSym(K, N), tol = 1e-9 * E.val[N - 1], zero = E.val.filter(v => v < tol).length, v = E.vec[zero], amp = new Float64Array(n);
+            ^
+
+ReferenceError: eigSym is not defined
+    at lowest (/tmp/claude-0/s/252488231960/scratchpad/ls4e_probe.js:31:13)
+    at Object.<anonymous> (/tmp/claude-0/s/252488231960/scratchpad/ls4e_probe.js:83:12)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0
+EXIT=1
+
+===== RUN 3: cd flyDiy && node ls4e_probe.js   UTC 2026-12-22T22:19:07Z -> 2026-12-22T22:24:35Z =====
+LS4 card 97 (builds/candidates/ls4_2026-11.json): migrated wings[0].sparCap 2.9, tail.drawn 1, cage.wgSparCap 2.9, cage.tailDrawn 1
+def nodes 110 beams 500 substeps 200 substepsTrue undefined
+
+== (1) DESTROY AND STATIC
+card: genCertify 37684 ms limit 5.3 ult 7.95; static case solves 31, conv >= 1e-3: 14 [rollR conv 0.020 it 60 r 1.3e+5; rollL conv 0.020 it 60 r 1.3e+5; elevUpD conv 0.020 it 60 r 1.8e+5; elevUpDuL conv 0.020 it 60 r 1.3e+7; elevUpDuR conv 0.020 it 60 r 1.3e+7; elevDownD conv 0.020 it 60 r 1525.2; elevDownDuL conv 0.020 it 60 r 4.9e+6; elevDownDuR conv 0.020 it 60 r 4.9e+6; rudRA conv 0.020 it 60 r 8.7e+6; rudLA conv 0.020 it 60 r 8.7e+6; impactNoseL conv 0.002 it 60 r 300.8; impactNoseR conv 0.002 it 60 r 300.8; gSideR conv 0.014 it 60 r 1005.0; gSideL conv 0.020 it 60 r 1136.7]
+card: genFicheDestroy 11442 ms {"verdict":"BROKE AT 6.44 g","yieldAt":6.44416666666666,"breakAt":6.44416666666666,"brokeAt":6.44416666666666,"brokeKey":"wing0R:root","brokeSeam":"fitting","nBroken":76} first {"i":147,"tags":"33(WR)-43(WB)","cls":"wing","seam":"bond","A_mm2":226.3157894736842,"fu_kN":23.223617695342547,"fc0_kN":67.89473684210525,"how":"kink"}
+genLoadStatic (damage forced on): {"ok":false,"why":"the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)","verdict":"NOT SOLVED","limitPct":null,"ultPct":null,"ultYield":null}
+
+== (2) THE BENCH WITH OWN CAPS (no certificate): genLoadStatic's system at 1 / 2 / 3 g; caps fu / fc0 of a damage-on sim, cert null
+bench nz 1: iters 10 conv 9.890e-7 m
+bench nz 2: iters 60 conv 0.020 m
+bench nz 3: iters 38 conv 1.546e-7 m
+semispan (the last load station's |z|) 7.500 m
+the 5 wing members first to their own cap:
+  beam 207 52(WF)-53(WR) wing/bond mat glass A 248.6 mm2; F 1/2/3 g 8.362 / 15.021 / 21.908 kN; per g (1->3 g) 6.773 kN (T); cap 47.599 kN (fu 47.599 fc0 74.593); at cap 6.79 g (linear from 1 and 3 g); eta 0.042
+  beam 174 43(WB)-44(WB) wing/bond mat glass A 500.3 mm2; F 1/2/3 g 17.732 / 31.853 / 43.738 kN; per g (1->3 g) 13.003 kN (T); cap 99.428 kN (fu 99.428 fc0 150.097); at cap 7.28 g (linear from 1 and 3 g); eta 0.202
+  beam 116 32(WF)-33(WR) wing/bond mat glass A 248.6 mm2; F 1/2/3 g 8.362 / 15.021 / 21.908 kN; per g (1->3 g) 6.773 kN (T); cap 51.610 kN (fu 51.610 fc0 74.593); at cap 7.39 g (linear from 1 and 3 g); eta 0.042
+  beam 265 63(WB)-64(WB) wing/bond mat glass A 500.3 mm2; F 1/2/3 g 17.732 / 31.853 / 43.738 kN; per g (1->3 g) 13.003 kN (T); cap 102.077 kN (fu 102.077 fc0 150.097); at cap 7.49 g (linear from 1 and 3 g); eta 0.202
+  beam 176 42(WB)-34(WF) wing/bond mat glass A 500.3 mm2; F 1/2/3 g 15.148 / 27.734 / 38.313 kN; per g (1->3 g) 11.583 kN (T); cap 92.383 kN (fu 92.383 fc0 150.097); at cap 7.67 g (linear from 1 and 3 g); eta 0.202
+matched by end positions (master's 303: (2.055,0.355,-+0.316); master's 174: (2.055,0.355,0.316)-(1.633,0.505,2.71)): 303 -> 303, 174 -> 174
+  303: beam 303 63(WB)-43(WB) wing/- mat glass A 721.1 mm2; F 1/2/3 g 28.992 / 50.598 / 71.809 kN; per g (1->3 g) 21.409 kN (T); cap 211.364 kN (fu 211.364 fc0 211.364); at cap 9.52 g (linear from 1 and 3 g); eta 0.000
+  174: beam 174 43(WB)-44(WB) wing/bond mat glass A 500.3 mm2; F 1/2/3 g 17.732 / 31.853 / 43.738 kN; per g (1->3 g) 13.003 kN (T); cap 99.428 kN (fu 99.428 fc0 150.097); at cap 7.28 g (linear from 1 and 3 g); eta 0.202
+
+== (4) THE LOWEST ELASTIC MODE (free) and the unconverged cases
+rigid/near-zero 6; lowest elastic 26.991; next 26.99 167.70 301.02 814.07 907.79; top nodes 76 HF 1.00, 85 HF 1.00, 72 HTL 0.99, 73 HTR 0.99, 79 HR 0.99, 88 HR 0.99, 82 HB 0.98, 91 HB 0.98, 75 HF 0.75, 84 HF 0.75, 78 HR 0.74, 87 HR 0.74
+unconverged cases (conv >= 1e-3): 14
+
+== (3) THE sparCap SWEEP: needed (brokeAt 6.44 g)
+sparCap 2.5: genCertify 57734 ms limit 5.3 ult 7.95; static case solves 31, conv >= 1e-3: 15 [pullA conv 0.010 it 60 r 2545.2; rollR conv 0.020 it 60 r 1.5e+5; rollL conv 0.020 it 60 r 1.5e+5; elevUpD conv 0.020 it 60 r 1.9e+5; elevUpDuL conv 0.020 it 60 r 1.3e+7; elevUpDuR conv 0.020 it 60 r 1.3e+7; elevDownD conv 0.020 it 60 r 708.3; elevDownDuL conv 0.020 it 60 r 4.7e+6; elevDownDuR conv 0.020 it 60 r 4.7e+6; rudRA conv 0.020 it 60 r 8.5e+6; rudLA conv 0.020 it 60 r 8.5e+6; gSideR conv 0.002 it 60 r 138.2; gSideL conv 0.002 it 60 r 138.2; gTailSideR conv 0.020 it 60 r 228.5; gTailSideL conv 0.020 it 60 r 228.5]
+sparCap 2.5: genFicheDestroy 10158 ms {"verdict":"BROKE AT 6.53 g","yieldAt":6.531249999999993,"breakAt":6.531249999999993,"brokeAt":6.531249999999993,"brokeKey":"wing0R:root","brokeSeam":"fitting","nBroken":72} first {"i":147,"tags":"33(WR)-43(WB)","cls":"wing","seam":"bond","A_mm2":226.3157894736842,"fu_kN":20.07578802449605,"fc0_kN":67.89473684210525,"how":"kink"}
+sparCap 3.2: genCertify 56823 ms limit 5.3 ult 7.95; static case solves 31, conv >= 1e-3: 14 [pullDq conv 0.020 it 60 r 5454.3; rollR conv 0.020 it 60 r 1.2e+5; rollL conv 0.020 it 60 r 1.2e+5; elevUpD conv 0.020 it 60 r 1.9e+5; elevUpDuL conv 0.020 it 60 r 1.3e+7; elevUpDuR conv 0.020 it 60 r 1.3e+7; elevDownDuL conv 0.020 it 60 r 5.0e+6; elevDownDuR conv 0.020 it 60 r 5.0e+6; rudRA conv 0.020 it 60 r 8.9e+6; rudLA conv 0.020 it 60 r 8.9e+6; gSideR conv 0.020 it 60 r 256.2; gSideL conv 0.020 it 60 r 256.2; gTailSideR conv 0.020 it 60 r 151.6; gTailSideL conv 0.020 it 60 r 151.6]
+sparCap 3.2: genFicheDestroy 8836 ms {"verdict":"BROKE AT 6.38 g","yieldAt":6.380833333333327,"breakAt":6.380833333333327,"brokeAt":6.380833333333327,"brokeKey":"wing0R:root","brokeSeam":"fitting","nBroken":70} first {"i":147,"tags":"33(WR)-43(WB)","cls":"wing","seam":"bond","A_mm2":226.3157894736842,"fu_kN":31.063535746248547,"fc0_kN":67.89473684210525,"how":"kink"}
+sparCap 3.6: genCertify 57598 ms limit 5.3 ult 7.95; static case solves 31, conv >= 1e-3: 9 [rollR conv 0.020 it 60 r 1.1e+5; rollL conv 0.020 it 60 r 1.1e+5; elevUpD conv 0.020 it 60 r 1.9e+5; elevUpDuL conv 0.020 it 60 r 1.3e+7; elevUpDuR conv 0.020 it 60 r 1.3e+7; elevDownDuL conv 0.020 it 60 r 5.2e+6; elevDownDuR conv 0.020 it 60 r 5.2e+6; rudRA conv 0.020 it 60 r 9.2e+6; rudLA conv 0.020 it 60 r 9.2e+6]
+sparCap 3.6: genFicheDestroy 9565 ms {"verdict":"BROKE AT 6.29 g","yieldAt":6.293749999999994,"breakAt":6.293749999999994,"brokeAt":6.293749999999994,"brokeKey":"wing0R:root","brokeSeam":"fitting","nBroken":69} first {"i":147,"tags":"33(WR)-43(WB)","cls":"wing","seam":"bond","A_mm2":226.3157894736842,"fu_kN":30.555233227608245,"fc0_kN":67.89473684210525,"how":"kink"}
+sparCap 4: genCertify 66814 ms limit 5.3 ult 7.95; static case solves 31, conv >= 1e-3: 12 [pullA conv 0.010 it 60 r 8233.9; rollR conv 0.020 it 60 r 9.9e+4; rollL conv 0.020 it 60 r 9.9e+4; elevUpD conv 0.020 it 60 r 1.9e+5; elevUpDuL conv 0.020 it 60 r 1.4e+7; elevUpDuR conv 0.020 it 60 r 1.4e+7; elevDownDuL conv 0.020 it 60 r 5.3e+6; elevDownDuR conv 0.020 it 60 r 5.3e+6; rudRA conv 0.020 it 60 r 9.4e+6; rudLA conv 0.020 it 60 r 9.4e+6; impactNoseL conv 0.002 it 60 r 342.7; impactNoseR conv 0.002 it 60 r 342.7]
+sparCap 4: genFicheDestroy 9689 ms {"verdict":"BROKE AT 6.21 g","yieldAt":6.206666666666661,"breakAt":6.206666666666661,"brokeAt":6.214583333333327,"brokeKey":"wing0L:root","brokeSeam":"fitting","nBroken":72} first {"i":147,"tags":"33(WR)-43(WB)","cls":"wing","seam":"bond","A_mm2":226.3157894736842,"fu_kN":27.39157584196716,"fc0_kN":67.89473684210525,"how":"kink"}
+points (x, brokeAt): 2.50 -> 6.53, 2.90 -> 6.44, 3.20 -> 6.38, 3.60 -> 6.29, 4.00 -> 6.21
+x for 8.2 g (linear between the bracketing points): not bracketed
+PROBE-END
+EXIT=0
+
+===== side note: beam 147's geometry (plain built core of 5a8c95e71, node -e) =====
+147 wing bond WR [ 2.055, 0.472, 0.316 ] WB [ 2.055, 0.355, 0.316 ] L 0.117 dz/L 0.000 A 226.3 tube? glass

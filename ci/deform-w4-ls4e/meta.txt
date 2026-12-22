@@ -1,0 +1,10 @@
+job: deform-w4-ls4e (node probe, no gates)
+ref asked: claude/gliders-wip 5a8c95e712274439ca9f86bbb8d6bda6a1ae3f28 (NOTE: when fetched at about 22:15 UTC, origin/claude/gliders-wip's tip had moved on to 35a33832b1c080b75993656678dfb26ae299a532; the asked SHA was used)
+git rev-parse HEAD (own worktree, git worktree add --detach): 5a8c95e712274439ca9f86bbb8d6bda6a1ae3f28
+build: cd flyDiy && node tools/build.js   exit code 0   UTC 2026-12-22T22:14:15Z -> 2026-12-22T22:14:18Z   (not committed)
+runs: cd flyDiy && node <scratch>/ls4e_probe.js, detached (setsid nohup ... &); run 1 UTC 2026-12-22T22:15:12Z -> 2026-12-22T22:16:06Z exit 1; run 2 2026-12-22T22:17:02Z -> 2026-12-22T22:17:47Z exit 1; run 3 (the pushed probe) 2026-12-22T22:19:07Z -> 2026-12-22T22:24:35Z exit 0
+ran beside: nothing (the certconv shards had finished at 22:11 UTC, before this job started)
+in-memory core edits: certconv's two instrumentation lines (66_gen_cert: genCertForces' out.rmax; put() reports each case); the sweep sets wings[0].sparCap on an in-memory copy of the migrated spec
+git status --porcelain after (worktree): the build's own outputs only, as every build leaves them:  M flyDiy/dev.html; M flyDiy/index.html; M flyDiy/sw.js; M flyDiy/tools/flight_core.js; M flyDiy/version.json;
+nproc: 4
+node -v: v22.24.0

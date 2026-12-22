@@ -1,0 +1,24 @@
+DONE deform-w4-ls4e (probe only) on 5a8c95e71: breaks at 6.44 g (first beam 147 33(WR)-43(WB) / bond / kink); static not solved (NOT SOLVED, holds no g); 303 at own cap 9.52 g, 174 7.28 g; x for ~8.2 g: none in 2.5-4.0 (6.53 -> 6.21 g, falling; the first break is a member sparCap does not scale); lowest elastic 26.99; unconverged cases 14
+
+Probe only: no gate was run and no GATE verdict is claimed. Every number below was read in run.log (run 3; runs 1-2 stopped on a probe bug in section 4 and printed the same sections 1-2 numbers, except run 2's per-g figures, which came from the unconverged 2 g solve).
+Ref: claude/gliders-wip 5a8c95e712274439ca9f86bbb8d6bda6a1ae3f28 in its own worktree (rev-parse checked), built (exit 0, not committed). The branch tip had moved on to 35a33832b when fetched; the asked SHA was used.
+The LS4 is card 97 (builds/candidates/ls4_2026-11.json), loaded through _load_build.js as in ls4 / ls4d. The card has cage.wgSparCap 2.9 and cage.tailDrawn 1; the migrated spec has wings[0].sparCap 2.9 and tail.drawn 1. The def has 110 nodes and 500 beams.
+
+(1) genFicheDestroy (the certificate attached): "BROKE AT 6.44 g"; yieldAt = breakAt = brokeAt = 6.444 g; part off wing0R:root, fitting; 76 broken. The first member is beam 147, 33(WR)-43(WB), wing, bond, glass, A 226.3 mm2, fu 23.224 kN (fc0 67.895 kN), how "kink". Beam 147 is the root box's vertical web: WR (2.055, 0.472, 0.316) to WB (2.055, 0.355, 0.316), 0.117 m long, no spanwise extent (dz/L 0.000).
+ genLoadStatic (damage forced on): ok false, "NOT SOLVED" ("the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)"). It holds no g and names no capped member.
+ For reference, master 8dec759d6 (ls4 / ls4d): BROKE AT 3.32 g, first beam 303, tension.
+(2) THE BENCH WITH OWN CAPS (no certificate; genLoadStatic's system at 1 / 2 / 3 g; the 2 g solve did NOT converge (60 rounds, conv 0.020 m), so load per g is taken from 1 and 3 g, both converged (conv 9.9e-7 / 1.5e-7 m); semispan 7.500 m). The 5 wing members first to their own cap:
+  beam 207 52(WF)-53(WR) bond, glass, A 248.6 mm2: 6.773 kN/g (T), cap fu 47.599 kN, at cap 6.79 g, eta 0.042
+  beam 174 43(WB)-44(WB) bond, glass, A 500.3 mm2: 13.003 kN/g (T), cap fu 99.428 kN, at cap 7.28 g, eta 0.202
+  beam 116 32(WF)-33(WR) bond, glass, A 248.6 mm2: 6.773 kN/g (T), cap fu 51.610 kN, at cap 7.39 g, eta 0.042
+  beam 265 63(WB)-64(WB) bond, glass, A 500.3 mm2: 13.003 kN/g (T), cap fu 102.077 kN, at cap 7.49 g, eta 0.202
+  beam 176 42(WB)-34(WF) bond, glass, A 500.3 mm2: 11.583 kN/g (T), cap fu 92.383 kN, at cap 7.67 g, eta 0.202
+ Beams 303 and 174 were matched by their master end positions and keep their indices:
+  303 63(WB)-43(WB), no seam, glass, A 721.1 mm2 (master 239.2): 21.409 kN/g (T), cap 211.364 kN (master 65.427), at cap 9.52 g (master 2.97), eta 0.000
+  174 43(WB)-44(WB), bond, A 500.3 mm2 (master 226.3): 13.003 kN/g, cap 99.428 kN, at cap 7.28 g
+ So x2.9 moved the root cross member from 2.97 to 9.52 g. The first members to their own cap are now the CHORDWISE root bonds 207 / 116 (WF-WR at eta 0.042, A 248.6 mm2, not scaled: sparCap applies only to members with |dz| >= 0.7 L).
+(3) The sweep was needed (6.44 g is under 7.95). wings[0].sparCap was set on the migrated spec in memory, and each point is a full genCertify + genFicheDestroy:
+  x 2.5 -> BROKE AT 6.53 g | x 2.9 (the card) -> 6.44 | x 3.2 -> 6.38 | x 3.6 -> 6.29 | x 4.0 -> 6.21 (4.0 is GEN_RULES.sparCap.max).
+ The first break at every point is beam 147 33(WR)-43(WB), bond, kink, A 226.3 mm2. Its certified fu moves with x (20.076 / 23.224 / 31.064 / 30.555 / 27.392 kN) as the envelope changes, while its section does not. 8.2 g is NOT bracketed: no x in 2.5-4.0 gets there, and the break g FALLS slowly as x rises. The member to lift is the root box's web (147 and its likes: the WR-WB verticals and the WF-WR chordwise bonds at the root), not the spanwise caps.
+(4) Lowest elastic lambda (free): 26.991 (master 8.379; ls4c's drawn=1 trial 25.463). 6 rigid modes. Next: 167.70 301.02 814.07 907.79. Top nodes: 76/85 HF 1.00, 72/73 HTL/HTR 0.99, 79/88 HR 0.99, 82/91 HB 0.98, 75/84 HF 0.75, 78/87 HR 0.74: the outer stab and its tips, as ls4d found.
+ The certificate's static cases with conv >= 1e-3: 14 of 31 (rollR, rollL, elevUpD, elevUpDuL, elevUpDuR, elevDownD, elevDownDuL, elevDownDuR, rudRA, rudLA, impactNoseL, impactNoseR, gSideR, gSideL, all at 60 rounds). The sweep's builds have 15 / 14 / 9 / 12.
