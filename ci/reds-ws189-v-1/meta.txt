@@ -1,0 +1,11 @@
+job: reds-ws189-v-1
+ref: b557e7b121ada777fe87003829793c53dbaf3f53
+HEAD (checked out, detached): b557e7b121ada777fe87003829793c53dbaf3f53
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T16:42:38Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  OUT=ci/reds-ws189-v-1 bash ci/reds-ws189/vsweep.sh; cat ci/reds-ws189-v-1/sweep.txt; echo "== trace.txt"; cat ci/reds-ws189-v-1/trace.txt
+runner: WORKER-10 (cloud), node only
