@@ -2075,7 +2075,9 @@ function makePilot(sim, def, world, opts) {
       if (!nodes.length || Math.hypot(nodes[nodes.length - 1].x - L.A[0], nodes[nodes.length - 1].z - L.A[1]) > 1) add(L.A[0], L.A[1], nodes.length ? rOf(speedOf(L), k === 0 && climbMode) : 0);
       // the corner at B turns into N at the speed the SLOWER of the two legs asks
       const Vc = N ? Math.min(speedOf(L), speedOf(N)) : speedOf(L);
-      add(L.B[0], L.B[1], N ? rOf(Vc, k === 0 && climbMode) : 0);
+      // PILOT-REDS (A0's (a')): a drawn corner over 120 deg is flown over, not filleted (38c_route ROUTE_FLYOVER_T)
+      const flyOver = !!(N && L.drawn && N.drawn && N.A && N.B && routeTurnOf(L.A, L.B, N.B) > ROUTE_FLYOVER_T);
+      add(L.B[0], L.B[1], N && !flyOver ? rOf(Vc, k === 0 && climbMode) : 0);
       if (P3_) L.rB = N ? Math.round(rOf(Vc, k === 0 && climbMode)) : 0;   // G3914: the 3-D line's fillet, the path's own
       if (L.bowl) break;
     }
@@ -3119,6 +3121,9 @@ function makePilot(sim, def, world, opts) {
         const bA = climbMode ? Math.min(bankLim, A.bankClimb ?? 0.35) : bankLim;
         const Rg = Math.max(Vg, 8) ** 2 / (9.81 * Math.tan(bA));
         ant = Rg * Math.tan(Math.min(Math.acos(dot), 2.6) / 2) + 0.5 * Vg * bA / (A.bankSlew ?? 0.18);
+        // PILOT-REDS (22 Dec, A0's (a')): a drawn corner sharper than 120 deg is a FLY-OVER - the leg is flown to the point
+        // and the turn begins there (38c_route ROUTE_FLYOVER_T, PANS-OPS' fly-by limit)
+        if (L.drawn && nextL.drawn && Math.acos(dot) > ROUTE_FLYOVER_T) ant = 0;
       }
       return { done: rem <= ant, rem, xt: -rx * g.uz + rz * g.ux, s, len: g.len };
     };
