@@ -830,11 +830,12 @@ ok('  ...and reports that it already fits', big.fits);
       ok('a cut-out ' + name + ': the skin loses what cutOpenings reports (A x n within 3 %), and at least the outline\'s own area',
          !!e && e.n === want && Math.abs(took - e.A * e.n) < 0.03 * took && Math.abs(drawn - took) < 0.01 * took && e.A >= 0.99 * HL[0].area,
          e ? 'took ' + f(took, 5) + ' m2, A ' + e.A + ' x ' + e.n + ', outline ' + f(HL[0].area, 5) : '(no entry)');
-      const n = e && e.normal, s = e && C.sectF(e.pos[0], e.pos[1], e.pos[2]);
+      // on the skin: its distance to the real surface at its station (surfPoint, cheeks included - sectF leaves the lobes out)
+      const n = e && e.normal, s = e && (() => { let b = Infinity; for (let t = 0; t < 2880; t++) { const p = C.surfPoint(2 * Math.PI * t / 2880, e.pos[2]); b = Math.min(b, Math.hypot(p[0] - e.pos[0], p[1] - e.pos[1])); } return b; })();
       const faces = n && (proj === 0 ? n[0] > 0.5 : proj === 1 ? n[1] > 0.5 : n[1] < -0.5);
       ok('...its entry: what cutout, end side, item 0, pos on the skin, the normal facing its view',
-         !!e && e.what === 'cutout' && e.end === 'side' && e.item === 0 && Math.abs(s - 1) < 0.05 && faces && Math.abs(Math.hypot(...n) - 1) < 1e-3,
-         e ? JSON.stringify({ pos: e.pos, normal: e.normal, sectF: +f(s, 3) }) : '');
+         !!e && e.what === 'cutout' && e.end === 'side' && e.item === 0 && s < 0.002 && faces && Math.abs(Math.hypot(...n) - 1) < 1e-3,
+         e ? JSON.stringify({ pos: e.pos, normal: e.normal, offSkin: +f(s, 4) }) : '');
     }
     // a row of two at a pitch: two entries; a hole off the skin: none at all
     Object.assign(C.P, P0, { holeN: 2, holeProj: 0, holeZ: 0.12, holePitch: 0.15, holeY: C.spineY(0.2), holeW: 0.08, holeH: 0.08, holeR: 0.01 });
