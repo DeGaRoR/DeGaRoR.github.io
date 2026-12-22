@@ -1,4 +1,4 @@
-RUNNING a0-hp3-1: L16 of L26 started 2026-12-22T13:19:19Z
+RUNNING a0-hp3-1: L17 skipped (browser) 2026-12-22T13:53:10Z
 counts: PASS 92 / FAIL 7 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 6 of 123
 
 == one row per gate (verdict from its own GATE line):
