@@ -168,3 +168,8 @@ core tools/flight_core.js PHYSICS_V 11 GEN_CERT_V 8, 135 builds
 93 (Test copy: Carbon Cub SS with the pod (GATE SKIS)): unsolved 0, held 0, over 1e6 N 0/417, largest 18 kN, 22.5 s
 94 (Test copy: Carbon Cub SS on skis (GATE SKIS)): unsolved 0, held 0, over 1e6 N 0/395, largest 18 kN, 23.0 s
 95 (Test copy: PC-6 on skis (GATES SKIS, SNOWFLY)): unsolved 0, held 0, over 1e6 N 0/526, largest 83 kN, 34.7 s
+96 (Test copy: flying boat on the launch trailer (GATE TRAILER)): unsolved 0, held 0, over 1e6 N 0/565, largest 73 kN, 47.3 s
+3 (Test copy: Wilga-class host (the Sep corrected C172; GATE WILGAGEAR only - its other readers move to list:50 in ONE-CESSNA)): unsolved 0, held 0, over 1e6 N 0/467, largest 74 kN, 29.6 s
+14 (Test copy: Cub with the STOL kit): unsolved 0, held 0, over 1e6 N 0/404, largest 15 kN, 18.3 s
+16 (Test copy: Cub with the drawn rear window): unsolved 0, held 0, over 1e6 N 0/404, largest 14 kN, 17.0 s
+19 (Test copy: Birdman (the Chinook as first saved)): unsolved 3 (elevDownDuR,rudRA,rudLA), held 184, over 1e6 N 0/391, largest 23 kN, 21.5 s
