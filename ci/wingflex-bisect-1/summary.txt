@@ -1,0 +1,4 @@
+IN PROGRESS (outer first-parent search done; in-merge bisection running)
+Outer search: last good FP#215 25abe88c8 (0.62 %), first bad FP#216 6f308818a "world-bench-2: merge master 2d9accb9d" (1.12 %).
+Lead 00251b5d2 (HOTFIX 54) and its ^1 dffa6a78b both read 0.62 %: the lead does not cross.
+Gate birth c0d6fcd38: NO VERDICT (arch chinook: loads (CAGE2 not loaded)); join commit 0b5b23b5a reads 0.62 %.

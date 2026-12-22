@@ -1,0 +1,7 @@
+start UTC: Tue Dec 22 16:19:33 UTC 2026
+nproc: 4; node: v22.24.0
+per probe: git worktree add --detach <scratch>/wb <sha>; check git rev-parse HEAD == sha;
+  freshness: node -e "...require('<wt>/flyDiy/tools/_core_fresh.js').fresh('<wt>/flyDiy/tools/flight_core.js')..." ; if core-STALE: node tools/build.js in the throwaway worktree (never committed)
+  cd <wt>/flyDiy && timeout 900 node tools/_wingflex_check.js --verbose [--only=chinook if the gate source knows --only] 2>&1 | grep -i chinook
+  git worktree remove --force <wt>
+searches: outer = binary search over git rev-list --first-parent --reverse c0d6fcd38..8dec759d6 lines 135 (00251b5d2, good) .. 499 (8dec759d6, bad), stepping to a neighbour on NO VERDICT.

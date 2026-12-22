@@ -1,0 +1,68 @@
+===== 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 END-bad  2026-12-22 07:07:29 +0100 Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off swing, * Pilot; tools only)
+HEAD=8dec759d69ab53a0ca2d5745bd10ef3e4429c302 freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=1
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
+===== c0d6fcd386abb584f433cc8f81b842fba6ca2f31 END-gate-birth  2026-12-01 00:54:12 +0100 WS-122/WS-124: strut feet braced across the floor; wing control rods ride the flex; GATE WINGFLEX + LINKFLEX
+HEAD=c0d6fcd386abb584f433cc8f81b842fba6ca2f31 freshness=core-STALE ; core was STALE -> built in the worktree (build exit 0) ; args=--verbose  ; exit=1
+  FAIL arch chinook: loads (CAGE2 not loaded)
+
+===== 0b5b23b5a70257796fb730aaeccf3db53d9cad7c JOIN-fp27  2026-12-01 15:24:48 +0100 train L40U: merge claude/ready/ws122-wing-flex-1 (WS-122/WS-124 wing flex, cb9d33414)
+HEAD=0b5b23b5a70257796fb730aaeccf3db53d9cad7c freshness=core-STALE ; core was STALE -> built in the worktree (build exit 0) ; args=--verbose --only=chinook ; exit=0
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+
+===== dffa6a78b9b50bb58879c2d13211c03138054d0d LEAD-parent  2026-12-06 18:02:35 +0100 HOTFIX 44-53 (built): index.html, dev.html, sw.js, version.json, flight_core.js after radio-loading-1, ws171-hold-1, spitfire-radiators-1, editor-wins-21/22, perf-lead-30/31, reds-3/4, dmgtyre-settle-1 on master 1e57761cf
+HEAD=dffa6a78b9b50bb58879c2d13211c03138054d0d freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=0
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+
+===== 00251b5d2266ad1cf477f3fc5b27e65c04f104ca LEAD-merge  2026-12-06 19:22:38 +0100 HOTFIX 54: merge claude/ready/ws068-mount-reland-1 (WS-068 / WS-192, the Chinook's engine mount braced fore-aft again)
+HEAD=00251b5d2266ad1cf477f3fc5b27e65c04f104ca freshness=core-STALE ; core was STALE -> built in the worktree (build exit 0) ; args=--verbose --only=chinook ; exit=0
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+
+===== 14bb2b98cbd04927ed41f0f5b1f363586e8eef61 FP#317  2026-12-14 14:48:58 +0100 AB-SWEEP garage: the room split - no props / no shell (the room is ~60 % of the garage's scene pass on the 3080)
+HEAD=14bb2b98cbd04927ed41f0f5b1f363586e8eef61 freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=1
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
+===== f1a3dfa0346e0b2eea411bd4a29e679f2ae3129a FP#226  2026-12-10 01:26:24 +0100 hotfix 150 (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js
+HEAD=f1a3dfa0346e0b2eea411bd4a29e679f2ae3129a freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=1
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
+===== 186b27019b020b0cadb8f3bd84bfb06d4c1d717d FP#180  2026-12-08 08:34:09 +0100 hotfix 88: merge claude/ready/reds-10
+HEAD=186b27019b020b0cadb8f3bd84bfb06d4c1d717d freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=0
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+
+===== e39d1b22e588a8955e752f7af3b7acb75fe68149 FP#203  2026-12-09 01:24:54 +0100 world-cover-look: ?covercut=0 (the 6 Dec planting) and the plant time on ground_cost's rows, for the user's stills page
+HEAD=e39d1b22e588a8955e752f7af3b7acb75fe68149 freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=0
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+
+===== 8a8e55582910b882c092213bdd0c6036b70644b6 FP#214  2026-12-09 04:52:04 +0100 world-bench: rebuild (built)
+HEAD=8a8e55582910b882c092213bdd0c6036b70644b6 freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=0
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+
+===== c17096fbc3e16c3e5492b320811cbf7539921d8b FP#220  2026-12-09 21:05:00 +0100 world-bench-3 (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js
+HEAD=c17096fbc3e16c3e5492b320811cbf7539921d8b freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=1
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
+===== 62530fc553c9032dfa50150b9beca448c8f4c2ef FP#217  2026-12-09 17:46:09 +0100 world-bench-2 (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js
+HEAD=62530fc553c9032dfa50150b9beca448c8f4c2ef freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=1
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
+===== 25abe88c8bc009d34c5a317a5ec2b45b23f432c3 FP#215  2026-12-09 14:35:28 +0100 ground_cost.js: a free eye has no orbit cam; the ground row's own v2 strip is kept (9 Dec stills turn)
+HEAD=25abe88c8bc009d34c5a317a5ec2b45b23f432c3 freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=0
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+
+===== 6f308818a916780d9a95699e56b7741c97c39f50 FP#216  2026-12-09 17:45:58 +0100 world-bench-2: merge master 2d9accb9d (the graphics rows: the cover rows and master's far strips row both kept)
+HEAD=6f308818a916780d9a95699e56b7741c97c39f50 freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=1
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
