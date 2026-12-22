@@ -1,3 +1,4 @@
+DONE a0-hp3-5: PASS 7 / FAIL 1 / NO VERDICT 0 (8 gates); red: DERIVED; red rows same on base: 2, NOT on base: 0
 a0-hp3-5 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp3, A0's laptop-test release, third cut, every registered gate once on one commit; this is WORKER-3's list). ref = 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, build ff02daf9c9f2; built as committed, not built here, nothing committed). The list: claude/a0-hp3-jobs 275d03758 a0-hp3-5.txt (README.txt: the rules), each line run with bash from flyDiy/ in order (line 1 fetches origin/master, line 2 checks HEAD: meta.txt; tools/run_gates_long.js = run_gates.js with a 3 h timer, uncommitted, never committed). Verdicts from each gate's own GATE line only; no GATE line = NO VERDICT with its reason (CUT, THROW, OOM, SKIP), never PASS or FAIL. A NO VERDICT gate runs once more alone (--jobs=1), and both are reported. Red rows = rows with FAIL or ✗, and the red-row marks ! (SCENERYED), X cells and REGRESSED (PILOTMATRIX), DIFFER (INSTANT). BASE: each red gate once on 8dec759d6 (master, the live release; built as committed, HEAD checked) in its own worktree, unless a full log on exactly 8dec759d6 is kept: then it is named.
 
 ##### L1 (579fb232f): cd flyDiy && git fetch -q origin master:refs/remotes/origin/master   # FIRST: a fresh origin/master for COMMITHYGIENE (09:36:28)
@@ -123,3 +124,8 @@ OOM kills since the container restart: 3
   [ 7031.819795] Memory cgroup out of memory: Killed process 23669 (node) total-vm:57949920kB, anon-rss:4661668kB, file-rss:33548kB, shmem-rss:0kB, UID:0 pgtables:34128kB oom_score_adj:0
   [ 7407.356923] Memory cgroup out of memory: Killed process 25517 (chrome) total-vm:1529881952kB, anon-rss:1409568kB, file-rss:2136kB, shmem-rss:90760kB, UID:0 pgtables:6644kB oom_score_adj:300
   [ 7483.129124] Memory cgroup out of memory: Killed process 24675 (node) total-vm:58664956kB, anon-rss:5347108kB, file-rss:33040kB, shmem-rss:0kB, UID:0 pgtables:48120kB oom_score_adj:0
+
+== each red row, word for word, marked same on base / NOT on base (leading spaces and a trailing '(N s)' time left out of the comparison; the base log named per gate):
+--- vs DERIVED (L14): here FAIL (shard 17/18 FAIL; 17 shard(s) PASS) | base FAIL (shard 17/18 FAIL; 17 shard(s) PASS), from base_run.log (run here on 8dec759d6, --jobs=2)
+    same on base:      s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+    same on base:   FAIL list:106 Spitfire (WIP)
