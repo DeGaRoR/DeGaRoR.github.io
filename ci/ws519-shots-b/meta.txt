@@ -1,0 +1,13 @@
+origin/master 8dec759d6 (fetched at job start)
+job: ws519-shots-b
+ref: 2baf8b2e45fe4fb0afe599c6775659084f9b520e
+sha: 2baf8b2e45fe4fb0afe599c6775659084f9b520e
+start: 2026-12-22T19:01:46Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: mkdir -p ci/ws519-shots-b; cd flyDiy && for c in c172_depth_today c172_depth_1p0 c172_depth_0p0; do nice -n 19 node tools/plane_shot.js --build _ws519_cards/$c.json --views close:300/-14/3.0,s --out ../ci/ws519-shots-b; echo "### $c exit $?"; done
+exit: 0
+end: 2026-12-22T19:07:04Z
+out: claude/ci-results-ws519-shots-b (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
