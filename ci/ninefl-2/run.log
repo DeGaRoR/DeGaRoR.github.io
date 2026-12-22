@@ -254,3 +254,9 @@ GATE STOL: FAIL
 [run_gates] 3/23 jobs done · running UNIFY/0 689 s, UNIFY/1 366 s
 [run_gates] 3/23 jobs done · running UNIFY/0 719 s, UNIFY/1 396 s
 [run_gates] 3/23 jobs done · running UNIFY/0 749 s, UNIFY/1 426 s
+[run_gates] 4/23 jobs done · running UNIFY/0 779 s, UNIFY/2 20 s
+[run_gates] 4/23 jobs done · running UNIFY/0 809 s, UNIFY/2 50 s
+[run_gates] 5/23 jobs done · running UNIFY/2 80 s, UNIFY/3 5 s
+[run_gates] 5/23 jobs done · running UNIFY/2 110 s, UNIFY/3 35 s
+[run_gates] 5/23 jobs done · running UNIFY/2 140 s, UNIFY/3 65 s
+[run_gates] 5/23 jobs done · running UNIFY/2 170 s, UNIFY/3 95 s
