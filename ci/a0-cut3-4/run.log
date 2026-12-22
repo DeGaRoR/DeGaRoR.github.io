@@ -4562,3 +4562,19 @@ wall            1848.4 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 ##### END LINE 14 exit 1 2026-12-22T19:00:25Z
 ##### LINE 15/25 2026-12-22T19:00:25Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
+[run_gates] 0/6 jobs done · running DMGGEAR 30 s
+[run_gates] 0/6 jobs done · running DMGGEAR 60 s
+[run_gates] 0/6 jobs done · running DMGGEAR 90 s
+[run_gates] 0/6 jobs done · running DMGGEAR 120 s
+[run_gates] 0/6 jobs done · running DMGGEAR 150 s
+[run_gates] 0/6 jobs done · running DMGGEAR 180 s
+[run_gates] 0/6 jobs done · running DMGGEAR 210 s
+[run_gates] 0/6 jobs done · running DMGGEAR 240 s
+[run_gates] 0/6 jobs done · running DMGGEAR 270 s
+[run_gates] 0/6 jobs done · running DMGGEAR 300 s
+[run_gates] 0/6 jobs done · running DMGGEAR 330 s
+[run_gates] 0/6 jobs done · running DMGGEAR 360 s
+[run_gates] 0/6 jobs done · running DMGGEAR 390 s
+[run_gates] 0/6 jobs done · running DMGGEAR 420 s
+[run_gates] 0/6 jobs done · running DMGGEAR 450 s
+[run_gates] 0/6 jobs done · running DMGGEAR 480 s
