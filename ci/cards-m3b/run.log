@@ -368,3 +368,63 @@ cmd (from the repo root): node --max-old-space-size=2048 flyDiy/tools/run_gates.
 [run_gates] 16/29 jobs done · running DMGUPLOAD/1 408 s
 [run_gates] 16/29 jobs done · running DMGUPLOAD/1 438 s
 [run_gates] 16/29 jobs done · running DMGUPLOAD/1 468 s
+[run_gates] 16/29 jobs done · running DMGUPLOAD/1 498 s
+[run_gates] 16/29 jobs done · running DMGUPLOAD/1 529 s
+[run_gates] 16/29 jobs done · running DMGUPLOAD/1 559 s
+[run_gates] 16/29 jobs done · running DMGUPLOAD/1 589 s
+[run_gates] 16/29 jobs done · running DMGUPLOAD/1 619 s
+[run_gates] 16/29 jobs done · running DMGUPLOAD/1 649 s
+[run_gates] 16/29 jobs done · running DMGUPLOAD/1 679 s
+[run_gates] 16/29 jobs done · running DMGUPLOAD/1 709 s
+[run_gates] 16/29 jobs done · running DMGUPLOAD/1 739 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 23 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 53 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 83 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 113 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 143 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 173 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 203 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 234 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 264 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 294 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 324 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 354 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 384 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 414 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 444 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 474 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 504 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 534 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 564 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 594 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 624 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 654 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 684 s
+[run_gates] 17/29 jobs done · running DMGUPLOAD/2 714 s
+[run_gates] 18/29 jobs done · running DMGNOSEOVER 11 s, DMGINST 11 s
+[run_gates] 18/29 jobs done · running DMGNOSEOVER 41 s, DMGINST 41 s
+[run_gates] 18/29 jobs done · running DMGNOSEOVER 71 s, DMGINST 71 s
+[run_gates] 19/29 jobs done · running DMGINST 101 s, DMGDAMP 5 s
+[run_gates] 19/29 jobs done · running DMGINST 131 s, DMGDAMP 35 s
+[run_gates] 19/29 jobs done · running DMGINST 161 s, DMGDAMP 65 s
+[run_gates] 19/29 jobs done · running DMGINST 191 s, DMGDAMP 95 s
+[run_gates] 19/29 jobs done · running DMGINST 221 s, DMGDAMP 125 s
+[run_gates] 20/29 jobs done · running DMGDAMP 155 s
+[run_gates] 20/29 jobs done · running DMGDAMP 185 s
+[run_gates] 21/29 jobs done · running DMGHEAL 26 s
+[run_gates] 21/29 jobs done · running DMGHEAL 56 s
+[run_gates] 21/29 jobs done · running DMGHEAL 86 s
+[run_gates] 21/29 jobs done · running DMGHEAL 116 s
+[run_gates] 21/29 jobs done · running DMGHEAL 146 s
+[run_gates] 21/29 jobs done · running DMGHEAL 176 s
+[run_gates] 21/29 jobs done · running DMGHEAL 206 s
+[run_gates] 21/29 jobs done · running DMGHEAL 236 s
+[run_gates] 21/29 jobs done · running DMGHEAL 266 s
+[run_gates] 21/29 jobs done · running DMGHEAL 296 s
+[run_gates] 21/29 jobs done · running DMGHEAL 326 s
+[run_gates] 21/29 jobs done · running DMGHEAL 357 s
+[run_gates] 21/29 jobs done · running DMGHEAL 387 s
+[run_gates] 22/29 jobs done · running DMGFLOATTO 8 s
+[run_gates] 22/29 jobs done · running DMGFLOATTO 38 s
+[run_gates] 22/29 jobs done · running DMGFLOATTO 68 s
+[run_gates] 22/29 jobs done · running DMGFLOATTO 98 s
