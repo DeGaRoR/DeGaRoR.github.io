@@ -303,6 +303,30 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
     '; THE GARAGE ROADSTER (' + (RS.car && RS.car.name || 'car_roadster.json') + ', its measured sheet) HOME -> the village: ' + D2.phase + ' in ' + f(t / 60, 1) + ' min, ' + f(dV, 2) + ' m from the stop, ' +
     f(vmax * 3.6, 0) + ' km/h at most, ' + f(off, 2) + ' m off the road at worst');
 }
+// ---- CARPARKS (WS-534, the user 22 Dec: "we'll place areas of type car park that will act as the point to reach for the car.
+// Maybe you can already use this principle ... starting with the ferry dock"): every parking area of the record is a 'P <where>'
+// destination (vehicle_island.js viCarParks: areas within 150 m one car park); the ferry's (a22 + a23, beside the ferry o93 in
+// the far-south harbour) is 'P the ferry dock', on HOME's network; the van drives there from HOME and parks INSIDE the lot,
+// at its middle, the body on its paving ----
+{
+  const parks = VI.viCarParks(REC), ids = parks.map(p => p.id), ferry = parks.find(p => p.lot.areas.includes('a22'));
+  const onNet = parks.filter(p => G.places[p.id]);
+  const L0 = Dr.vehGraphLocate(G, G.places.HOME.x, G.places.HOME.z, 0), DA = Dr.vehDijkstra(G, L0.ahead, null), DB = Dr.vehDijkstra(G, L0.behind, null);
+  const km = id => Math.min(DA.dist[G.places[id].node], DB.dist[G.places[id].node]) / 1000;
+  let drive = 'not driven', ok = false;
+  if (ferry && G.places[ferry.id]) {
+    const car3 = V.makeVehicle(V.vehicleDef(SHEET), W), P = G.places.HOME;
+    car3.place(P.x, P.z, Dr.vehFaceToward(G, P.x, P.z, Math.atan2(P.dz, P.dx), ferry.id)); for (let i = 0; i < 30; i++) car3.step(1 / 60);
+    const D3 = Dr.makeDriver(car3, G, DRV), a3 = D3.setDest(ferry.id);
+    let t3 = 0; while (t3 < 3600 && !['ARRIVED', 'STUCK', 'IDLE'].includes(D3.phase)) { D3.step(1 / 60); car3.step(1 / 60); t3 += 1 / 60; }
+    const e = car3.refPoint(), dC = Math.hypot(e[0] - ferry.lot.c[0], e[2] - ferry.lot.c[1]);
+    const paved = car3.footprint().every(c => W.surface(c[0], c[1]) === 5);
+    ok = a3 !== 'none' && D3.phase === 'ARRIVED' && dC < 1.5 && paved;
+    drive = 'HOME -> ' + ferry.name + ': setDest ' + a3 + ', ' + D3.phase + ' in ' + f(t3 / 60, 1) + ' min, parked ' + f(dC, 2) + ' m from the lot\'s middle (< 1.5), the body on its paving: ' + (paved ? 'yes' : 'NO');
+  }
+  row('CARPARKS', !!ferry && ferry.name === 'P the ferry dock' && onNet.length === parks.length && parks.length >= 3 && ok,
+    'car parks on the map: ' + parks.map(p => p.name + ' (' + p.lot.areas.join('+') + (G.places[p.id] ? ', ' + f(km(p.id), 1) + ' km, ' + f(G.places[p.id].off, 0) + ' m off a road' : ', NOT on the network') + ')').join('; ') + '; ' + drive);
+}
 // ---- PAGE: the drive mode's wiring, by its source (the browser rig is tools/drive_shot.js) ----
 {
   const B = require(path.join(ROOT, 'tools', 'build.js'));
