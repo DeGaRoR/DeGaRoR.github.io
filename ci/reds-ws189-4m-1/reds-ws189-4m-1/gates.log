@@ -155,3 +155,9 @@
 [run_gates] 8/15 jobs done · running HITBOX 354 s, TAXICLEAR/0 242 s
 [run_gates] 8/15 jobs done · running HITBOX 384 s, TAXICLEAR/0 272 s
 [run_gates] 8/15 jobs done · running HITBOX 414 s, TAXICLEAR/0 302 s
+[run_gates] 8/15 jobs done · running HITBOX 444 s, TAXICLEAR/0 332 s
+[run_gates] 9/15 jobs done · running TAXICLEAR/0 362 s, TAXICLEAR/1 13 s
+[run_gates] 9/15 jobs done · running TAXICLEAR/0 392 s, TAXICLEAR/1 43 s
+[run_gates] 9/15 jobs done · running TAXICLEAR/0 422 s, TAXICLEAR/1 73 s
+[run_gates] 9/15 jobs done · running TAXICLEAR/0 452 s, TAXICLEAR/1 103 s
+[run_gates] 10/15 jobs done · running TAXICLEAR/1 133 s, TAXICLEAR/2 11 s
