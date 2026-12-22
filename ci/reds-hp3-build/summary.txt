@@ -1,0 +1,3 @@
+DECLINED reds-hp3-build by [CLOUD] WORKER-9 at 2026-12-22T05:55:23Z UTC - not run.
+The job is a build whose five built files are committed and pushed to claude/reds-hp3-built. WORKER-9's standing rule: never commit or push built files (a build here is only ever for gates). The ref's presence on origin was not the reason: cb95d0f8a was not fetched or built. A (built) commit needs a session allowed to make one.
+See claude/ci-results-worker9-status STATUS.md.
