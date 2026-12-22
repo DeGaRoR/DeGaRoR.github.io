@@ -1,0 +1,110 @@
+83 processes; 81 wrapped POWERPLANTS
+not wrapped (never defined POWERPLANTS): {'run_gates.js ': 1, '_rollsnd_check.js': 1}
+a65_sensenich74      Tstatic  src/core/00_registry.js:1001                   68  by {'_rpm_check.js': 68}
+      stack: src/core/00_registry.js:1001 Object.genShaftRpm <- tools/_rpm_check.js:53 at <- tools/_rpm_check.js:54 run <- tools/_rpm_check.js:192 Object.<anonymous>
+a65_sensenich74      kV2      src/core/00_registry.js:1001                   68  by {'_rpm_check.js': 68}
+      stack: src/core/00_registry.js:1001 Object.genShaftRpm <- tools/_rpm_check.js:53 at <- tools/_rpm_check.js:54 run <- tools/_rpm_check.js:192 Object.<anonymous>
+rotax912_warp        Tstatic  src/core/00_registry.js:1001                    2  by {'_rpm_check.js': 2}
+      stack: src/core/00_registry.js:1001 Object.genShaftRpm <- tools/_rpm_check.js:89 run <- tools/_rpm_check.js:192 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous>
+rotax912_warp        kV2      src/core/00_registry.js:1001                    2  by {'_rpm_check.js': 2}
+      stack: src/core/00_registry.js:1001 Object.genShaftRpm <- tools/_rpm_check.js:89 run <- tools/_rpm_check.js:192 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous>
+emrax228_3blade      Tstatic  src/core/60_gen_spec.js:5707                    1  by {'_rpm_check.js': 1}
+      stack: src/core/60_gen_spec.js:5707 genClone <- src/core/60_gen_spec.js:5707 genClone <- src/core/60_gen_spec.js:5707 genClone <- src/core/60_gen_spec.js:5575 genNormaliseSpec
+emrax228_3blade      kV2      src/core/60_gen_spec.js:5707                    1  by {'_rpm_check.js': 1}
+      stack: src/core/60_gen_spec.js:5707 genClone <- src/core/60_gen_spec.js:5707 genClone <- src/core/60_gen_spec.js:5707 genClone <- src/core/60_gen_spec.js:5575 genNormaliseSpec
+a65_sensenich74      Tstatic  src/core/64_gen_build.js:1041                  21  by {'_engconfig_check.js': 10, '_pod_check.js': 8, '_pod_bytes.js ': 2, '_rpm_check.js': 1}
+      stack: src/core/64_gen_build.js:1041 genSpecAtFuel <- src/core/64_gen_build.js:923 Object.genShakedown <- tools/_engconfig_check.js:361 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous>
+a65_sensenich74      kV2      src/core/64_gen_build.js:1041                  21  by {'_engconfig_check.js': 10, '_pod_check.js': 8, '_pod_bytes.js ': 2, '_rpm_check.js': 1}
+      stack: src/core/64_gen_build.js:1041 genSpecAtFuel <- src/core/64_gen_build.js:923 Object.genShakedown <- tools/_engconfig_check.js:361 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous>
+io360_mccauley       Tstatic  src/core/64_gen_build.js:1041                  10  by {'_engconfig_check.js': 10}
+      stack: src/core/64_gen_build.js:1041 genSpecAtFuel <- src/core/64_gen_build.js:923 Object.genShakedown <- tools/_engconfig_check.js:361 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous>
+io360_mccauley       kV2      src/core/64_gen_build.js:1041                  10  by {'_engconfig_check.js': 10}
+      stack: src/core/64_gen_build.js:1041 genSpecAtFuel <- src/core/64_gen_build.js:923 Object.genShakedown <- tools/_engconfig_check.js:361 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous>
+o540_hartzell        Tstatic  src/core/64_gen_build.js:1041                   3  by {'_pod_check.js': 2, '_pod_bytes.js ': 1}
+      stack: src/core/64_gen_build.js:1041 genSpecAtFuel <- src/core/64_gen_build.js:923 Object.genShakedown <- tools/_pod_check.js:95 fixtures <- tools/_pod_check.js:732 main
+o540_hartzell        kV2      src/core/64_gen_build.js:1041                   3  by {'_pod_check.js': 2, '_pod_bytes.js ': 1}
+      stack: src/core/64_gen_build.js:1041 genSpecAtFuel <- src/core/64_gen_build.js:923 Object.genShakedown <- tools/_pod_check.js:95 fixtures <- tools/_pod_check.js:732 main
+rotax582_ivo         Tstatic  src/core/64_gen_build.js:1041                   3  by {'_pod_check.js': 2, '_pod_bytes.js ': 1}
+      stack: src/core/64_gen_build.js:1041 genSpecAtFuel <- src/core/64_gen_build.js:923 Object.genShakedown <- tools/_pod_check.js:95 fixtures <- tools/_pod_check.js:732 main
+rotax582_ivo         kV2      src/core/64_gen_build.js:1041                   3  by {'_pod_check.js': 2, '_pod_bytes.js ': 1}
+      stack: src/core/64_gen_build.js:1041 genSpecAtFuel <- src/core/64_gen_build.js:923 Object.genShakedown <- tools/_pod_check.js:95 fixtures <- tools/_pod_check.js:732 main
+rotax912_warp        Tstatic  src/core/64_gen_build.js:1041                  10  by {'_engconfig_check.js': 10}
+      stack: src/core/64_gen_build.js:1041 genSpecAtFuel <- src/core/64_gen_build.js:923 Object.genShakedown <- tools/_engconfig_check.js:491
+rotax912_warp        kV2      src/core/64_gen_build.js:1041                  10  by {'_engconfig_check.js': 10}
+      stack: src/core/64_gen_build.js:1041 genSpecAtFuel <- src/core/64_gen_build.js:923 Object.genShakedown <- tools/_engconfig_check.js:491
+rotax915_carbon      Tstatic  src/core/64_gen_build.js:1041                   2  by {'test_pilot.js --shard=0/3': 1, 'test_pilot.js --shard=2/3': 1}
+      stack: src/core/64_gen_build.js:1041 genSpecAtFuel <- src/core/64_gen_build.js:923 Object.genShakedown <- tools/test_pilot.js:647 stolShow <- tools/test_pilot.js:674
+rotax915_carbon      kV2      src/core/64_gen_build.js:1041                   2  by {'test_pilot.js --shard=0/3': 1, 'test_pilot.js --shard=2/3': 1}
+      stack: src/core/64_gen_build.js:1041 genSpecAtFuel <- src/core/64_gen_build.js:923 Object.genShakedown <- tools/test_pilot.js:647 stolShow <- tools/test_pilot.js:674
+a65_sensenich74      Tstatic  src/core/66_gen_cert.js:178                    21  by {'_dmg_drive_check.js ': 8, '_engconfig_check.js ': 2, '_pod_check.js': 2, '_pod_bytes.js ': 2, '_dmg_certcost_check.js': 3, '_dmg_certcost_check.js ': 4}
+      stack: src/core/66_gen_cert.js:178 genCertKey <- src/core/66_gen_cert.js:1212 genCertifySteps <- src/core/66_gen_cert.js:988 Object.genCertify <- tools/_treecrash_lib.js:79 certOf
+a65_sensenich74      kV2      src/core/66_gen_cert.js:178                    21  by {'_dmg_drive_check.js ': 8, '_engconfig_check.js ': 2, '_pod_check.js': 2, '_pod_bytes.js ': 2, '_dmg_certcost_check.js': 3, '_dmg_certcost_check.js ': 4}
+      stack: src/core/66_gen_cert.js:178 genCertKey <- src/core/66_gen_cert.js:1212 genCertifySteps <- src/core/66_gen_cert.js:988 Object.genCertify <- tools/_treecrash_lib.js:79 certOf
+io360_mccauley       Tstatic  src/core/66_gen_cert.js:178                     2  by {'_engconfig_check.js ': 2}
+      stack: src/core/66_gen_cert.js:178 genCertKey <- src/core/66_gen_cert.js:1212 genCertifySteps <- src/core/66_gen_cert.js:988 Object.genCertify <- tools/_engconfig_check.js:119 certCase
+io360_mccauley       kV2      src/core/66_gen_cert.js:178                     2  by {'_engconfig_check.js ': 2}
+      stack: src/core/66_gen_cert.js:178 genCertKey <- src/core/66_gen_cert.js:1212 genCertifySteps <- src/core/66_gen_cert.js:988 Object.genCertify <- tools/_engconfig_check.js:119 certCase
+o540_hartzell        Tstatic  src/core/66_gen_cert.js:178                     7  by {'_dmg_drive_check.js ': 4, '_pod_bytes.js ': 1, '_dmg_certcost_check.js ': 2}
+      stack: src/core/66_gen_cert.js:178 genCertKey <- src/core/66_gen_cert.js:1212 genCertifySteps <- src/core/66_gen_cert.js:988 Object.genCertify <- tools/_treecrash_lib.js:79 certOf
+o540_hartzell        kV2      src/core/66_gen_cert.js:178                     7  by {'_dmg_drive_check.js ': 4, '_pod_bytes.js ': 1, '_dmg_certcost_check.js ': 2}
+      stack: src/core/66_gen_cert.js:178 genCertKey <- src/core/66_gen_cert.js:1212 genCertifySteps <- src/core/66_gen_cert.js:988 Object.genCertify <- tools/_treecrash_lib.js:79 certOf
+rotax582_ivo         Tstatic  src/core/66_gen_cert.js:178                     7  by {'_dmg_drive_check.js ': 4, '_pod_bytes.js ': 1, '_dmg_certcost_check.js ': 2}
+      stack: src/core/66_gen_cert.js:178 genCertKey <- src/core/66_gen_cert.js:1212 genCertifySteps <- src/core/66_gen_cert.js:988 Object.genCertify <- tools/_treecrash_lib.js:79 certOf
+rotax582_ivo         kV2      src/core/66_gen_cert.js:178                     7  by {'_dmg_drive_check.js ': 4, '_pod_bytes.js ': 1, '_dmg_certcost_check.js ': 2}
+      stack: src/core/66_gen_cert.js:178 genCertKey <- src/core/66_gen_cert.js:1212 genCertifySteps <- src/core/66_gen_cert.js:988 Object.genCertify <- tools/_treecrash_lib.js:79 certOf
+rotax912_warp        Tstatic  src/core/66_gen_cert.js:178                     2  by {'_engconfig_check.js ': 2}
+      stack: src/core/66_gen_cert.js:178 genCertKey <- src/core/66_gen_cert.js:1212 genCertifySteps <- src/core/66_gen_cert.js:988 Object.genCertify <- tools/_engconfig_check.js:119 certCase
+rotax912_warp        kV2      src/core/66_gen_cert.js:178                     2  by {'_engconfig_check.js ': 2}
+      stack: src/core/66_gen_cert.js:178 genCertKey <- src/core/66_gen_cert.js:1212 genCertifySteps <- src/core/66_gen_cert.js:988 Object.genCertify <- tools/_engconfig_check.js:119 certCase
+rotax912is_warp      Tstatic  src/core/66_gen_cert.js:178                     6  by {'_dmg_drive_check.js ': 4, '_dmg_certcost_check.js ': 2}
+      stack: src/core/66_gen_cert.js:178 genCertKey <- src/core/66_gen_cert.js:1212 genCertifySteps <- src/core/66_gen_cert.js:988 Object.genCertify <- tools/_treecrash_lib.js:79 certOf
+rotax912is_warp      kV2      src/core/66_gen_cert.js:178                     6  by {'_dmg_drive_check.js ': 4, '_dmg_certcost_check.js ': 2}
+      stack: src/core/66_gen_cert.js:178 genCertKey <- src/core/66_gen_cert.js:1212 genCertifySteps <- src/core/66_gen_cert.js:988 Object.genCertify <- tools/_treecrash_lib.js:79 certOf
+a65_sensenich74      Tstatic  tools/_dmg_certcost_check.js:89                 2  by {'_dmg_certcost_check.js ': 2}
+      stack: tools/_dmg_certcost_check.js:89 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous> <- node:internal/modules/cjs/loader:1913 Object..js <- node:internal/modules/cjs/loader:1505 Module.load
+a65_sensenich74      kV2      tools/_dmg_certcost_check.js:89                 2  by {'_dmg_certcost_check.js ': 2}
+      stack: tools/_dmg_certcost_check.js:89 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous> <- node:internal/modules/cjs/loader:1913 Object..js <- node:internal/modules/cjs/loader:1505 Module.load
+o540_hartzell        Tstatic  tools/_dmg_certcost_check.js:89                 1  by {'_dmg_certcost_check.js ': 1}
+      stack: tools/_dmg_certcost_check.js:89 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous> <- node:internal/modules/cjs/loader:1913 Object..js <- node:internal/modules/cjs/loader:1505 Module.load
+o540_hartzell        kV2      tools/_dmg_certcost_check.js:89                 1  by {'_dmg_certcost_check.js ': 1}
+      stack: tools/_dmg_certcost_check.js:89 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous> <- node:internal/modules/cjs/loader:1913 Object..js <- node:internal/modules/cjs/loader:1505 Module.load
+rotax582_ivo         Tstatic  tools/_dmg_certcost_check.js:89                 1  by {'_dmg_certcost_check.js ': 1}
+      stack: tools/_dmg_certcost_check.js:89 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous> <- node:internal/modules/cjs/loader:1913 Object..js <- node:internal/modules/cjs/loader:1505 Module.load
+rotax582_ivo         kV2      tools/_dmg_certcost_check.js:89                 1  by {'_dmg_certcost_check.js ': 1}
+      stack: tools/_dmg_certcost_check.js:89 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous> <- node:internal/modules/cjs/loader:1913 Object..js <- node:internal/modules/cjs/loader:1505 Module.load
+rotax912is_warp      Tstatic  tools/_dmg_certcost_check.js:89                 1  by {'_dmg_certcost_check.js ': 1}
+      stack: tools/_dmg_certcost_check.js:89 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous> <- node:internal/modules/cjs/loader:1913 Object..js <- node:internal/modules/cjs/loader:1505 Module.load
+rotax912is_warp      kV2      tools/_dmg_certcost_check.js:89                 1  by {'_dmg_certcost_check.js ': 1}
+      stack: tools/_dmg_certcost_check.js:89 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous> <- node:internal/modules/cjs/loader:1913 Object..js <- node:internal/modules/cjs/loader:1505 Module.load
+a65_sensenich74      Tstatic  tools/_pod_bytes.js:29                          2  by {'_pod_bytes.js ': 2}
+      stack: tools/_pod_bytes.js:29 digest <- tools/_pod_bytes.js:45 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous> <- node:internal/modules/cjs/loader:1913 Object..js
+a65_sensenich74      kV2      tools/_pod_bytes.js:29                          2  by {'_pod_bytes.js ': 2}
+      stack: tools/_pod_bytes.js:29 digest <- tools/_pod_bytes.js:45 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous> <- node:internal/modules/cjs/loader:1913 Object..js
+o540_hartzell        Tstatic  tools/_pod_bytes.js:29                          1  by {'_pod_bytes.js ': 1}
+      stack: tools/_pod_bytes.js:29 digest <- tools/_pod_bytes.js:45 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous> <- node:internal/modules/cjs/loader:1913 Object..js
+o540_hartzell        kV2      tools/_pod_bytes.js:29                          1  by {'_pod_bytes.js ': 1}
+      stack: tools/_pod_bytes.js:29 digest <- tools/_pod_bytes.js:45 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous> <- node:internal/modules/cjs/loader:1913 Object..js
+rotax582_ivo         Tstatic  tools/_pod_bytes.js:29                          1  by {'_pod_bytes.js ': 1}
+      stack: tools/_pod_bytes.js:29 digest <- tools/_pod_bytes.js:45 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous> <- node:internal/modules/cjs/loader:1913 Object..js
+rotax582_ivo         kV2      tools/_pod_bytes.js:29                          1  by {'_pod_bytes.js ': 1}
+      stack: tools/_pod_bytes.js:29 digest <- tools/_pod_bytes.js:45 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous> <- node:internal/modules/cjs/loader:1913 Object..js
+a65_sensenich74      Tstatic  tools/_pod_check.js:75                          2  by {'_pod_check.js': 2}
+      stack: tools/_pod_check.js:75 digest <- tools/_pod_check.js:134 runChecks <- tools/_pod_check.js:742 main <- node:internal/process/task_queues:103 process.processTicksAndRejections
+a65_sensenich74      kV2      tools/_pod_check.js:75                          2  by {'_pod_check.js': 2}
+      stack: tools/_pod_check.js:75 digest <- tools/_pod_check.js:134 runChecks <- tools/_pod_check.js:742 main <- node:internal/process/task_queues:103 process.processTicksAndRejections
+o540_hartzell        Tstatic  tools/_pod_check.js:75                          1  by {'_pod_check.js': 1}
+      stack: tools/_pod_check.js:75 digest <- tools/_pod_check.js:134 runChecks <- tools/_pod_check.js:742 main <- node:internal/process/task_queues:103 process.processTicksAndRejections
+o540_hartzell        kV2      tools/_pod_check.js:75                          1  by {'_pod_check.js': 1}
+      stack: tools/_pod_check.js:75 digest <- tools/_pod_check.js:134 runChecks <- tools/_pod_check.js:742 main <- node:internal/process/task_queues:103 process.processTicksAndRejections
+rotax582_ivo         Tstatic  tools/_pod_check.js:75                          1  by {'_pod_check.js': 1}
+      stack: tools/_pod_check.js:75 digest <- tools/_pod_check.js:134 runChecks <- tools/_pod_check.js:742 main <- node:internal/process/task_queues:103 process.processTicksAndRejections
+rotax582_ivo         kV2      tools/_pod_check.js:75                          1  by {'_pod_check.js': 1}
+      stack: tools/_pod_check.js:75 digest <- tools/_pod_check.js:134 runChecks <- tools/_pod_check.js:742 main <- node:internal/process/task_queues:103 process.processTicksAndRejections
+a65_sensenich74      Tstatic  tools/test_gen.js:314                           8  by {'test_gen.js --shard=0/4': 2, 'test_gen.js --shard=1/4': 2, 'test_gen.js --shard=2/4': 2, 'test_gen.js --shard=3/4': 2}
+      stack: tools/test_gen.js:314 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous> <- node:internal/modules/cjs/loader:1913 Object..js <- node:internal/modules/cjs/loader:1505 Module.load
+a65_sensenich74      kV2      tools/test_gen.js:315                           8  by {'test_gen.js --shard=0/4': 2, 'test_gen.js --shard=1/4': 2, 'test_gen.js --shard=2/4': 2, 'test_gen.js --shard=3/4': 2}
+      stack: tools/test_gen.js:315 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous> <- node:internal/modules/cjs/loader:1913 Object..js <- node:internal/modules/cjs/loader:1505 Module.load
+a65_sensenich74      Tstatic  tools/test_gen.js:369                           4  by {'test_gen.js --shard=0/4': 1, 'test_gen.js --shard=1/4': 1, 'test_gen.js --shard=2/4': 1, 'test_gen.js --shard=3/4': 1}
+      stack: tools/test_gen.js:369 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous> <- node:internal/modules/cjs/loader:1913 Object..js <- node:internal/modules/cjs/loader:1505 Module.load
+a65_sensenich74      kV2      tools/test_gen.js:369                           4  by {'test_gen.js --shard=0/4': 1, 'test_gen.js --shard=1/4': 1, 'test_gen.js --shard=2/4': 1, 'test_gen.js --shard=3/4': 1}
+      stack: tools/test_gen.js:369 Object.<anonymous> <- node:internal/modules/cjs/loader:1781 Module.<anonymous> <- node:internal/modules/cjs/loader:1913 Object..js <- node:internal/modules/cjs/loader:1505 Module.load

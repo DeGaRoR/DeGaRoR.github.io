@@ -1,0 +1,94 @@
+src/core/66_gen_cert.js:178: 42 distinct (row, field), 276 reads
+    a65_sensenich74      Tstatic     36  DMGCERTCOST 7, DMGDRIVE 8, ENGCONFIG 2, POD 2, POD (child _pod_bytes.js) 2, fleet (a), certkey phase 15
+    a65_sensenich74      kV2         36  DMGCERTCOST 7, DMGDRIVE 8, ENGCONFIG 2, POD 2, POD (child _pod_bytes.js) 2, fleet (a), certkey phase 15
+    clerget9b_wood       Tstatic      1  fleet (a), certkey phase 1
+    clerget9b_wood       kV2          1  fleet (a), certkey phase 1
+    e811_velis           Tstatic      5  fleet (a), certkey phase 5
+    e811_velis           kV2          5  fleet (a), certkey phase 5
+    eppg_direct_130      Tstatic      1  fleet (a), certkey phase 1
+    eppg_direct_130      kV2          1  fleet (a), certkey phase 1
+    gipsymajor1_wood     Tstatic      2  fleet (a), certkey phase 2
+    gipsymajor1_wood     kV2          2  fleet (a), certkey phase 2
+    io360_mccauley       Tstatic      7  ENGCONFIG 2, fleet (a), certkey phase 5
+    io360_mccauley       kV2          7  ENGCONFIG 2, fleet (a), certkey phase 5
+    m14p_v530            Tstatic      3  fleet (a), certkey phase 3
+    m14p_v530            kV2          3  fleet (a), certkey phase 3
+    merlin66_rotol4      Tstatic      2  fleet (a), certkey phase 2
+    merlin66_rotol4      kV2          2  fleet (a), certkey phase 2
+    o200_eprops          Tstatic      1  fleet (a), certkey phase 1
+    o200_eprops          kV2          1  fleet (a), certkey phase 1
+    o320_mccauley        Tstatic      2  fleet (a), certkey phase 2
+    o320_mccauley        kV2          2  fleet (a), certkey phase 2
+    o540_hartzell        Tstatic     16  DMGCERTCOST 2, DMGDRIVE 4, POD (child _pod_bytes.js) 1, fleet (a), certkey phase 9
+    o540_hartzell        kV2         16  DMGCERTCOST 2, DMGDRIVE 4, POD (child _pod_bytes.js) 1, fleet (a), certkey phase 9
+    pt6a27_hartzell3     Tstatic      3  fleet (a), certkey phase 3
+    pt6a27_hartzell3     kV2          3  fleet (a), certkey phase 3
+    r1830_hs23e50        Tstatic      4  fleet (a), certkey phase 4
+    r1830_hs23e50        kV2          4  fleet (a), certkey phase 4
+    r985_hs2b20          Tstatic      1  fleet (a), certkey phase 1
+    r985_hs2b20          kV2          1  fleet (a), certkey phase 1
+    rotax277_pusher      Tstatic      2  fleet (a), certkey phase 2
+    rotax277_pusher      kV2          2  fleet (a), certkey phase 2
+    rotax582_ivo         Tstatic     20  DMGCERTCOST 2, DMGDRIVE 4, POD (child _pod_bytes.js) 1, fleet (a), certkey phase 13
+    rotax582_ivo         kV2         20  DMGCERTCOST 2, DMGDRIVE 4, POD (child _pod_bytes.js) 1, fleet (a), certkey phase 13
+    rotax912_warp        Tstatic      8  ENGCONFIG 2, fleet (a), certkey phase 6
+    rotax912_warp        kV2          8  ENGCONFIG 2, fleet (a), certkey phase 6
+    rotax912is_warp      Tstatic     10  DMGCERTCOST 2, DMGDRIVE 4, fleet (a), certkey phase 4
+    rotax912is_warp      kV2         10  DMGCERTCOST 2, DMGDRIVE 4, fleet (a), certkey phase 4
+    rotax915_carbon      Tstatic     12  fleet (a), certkey phase 12
+    rotax915_carbon      kV2         12  fleet (a), certkey phase 12
+    rotax916_carbon      Tstatic      1  fleet (a), certkey phase 1
+    rotax916_carbon      kV2          1  fleet (a), certkey phase 1
+    w670_hs2b            Tstatic      1  fleet (a), certkey phase 1
+    w670_hs2b            kV2          1  fleet (a), certkey phase 1
+src/core/00_registry.js:1001: 4 distinct (row, field), 140 reads
+    a65_sensenich74      Tstatic     68  RPM 68
+    a65_sensenich74      kV2         68  RPM 68
+    rotax912_warp        Tstatic      2  RPM 2
+    rotax912_warp        kV2          2  RPM 2
+src/core/64_gen_build.js:1041: 12 distinct (row, field), 98 reads
+    a65_sensenich74      Tstatic     21  ENGCONFIG 10, POD 8, POD (child _pod_bytes.js) 2, RPM 1
+    a65_sensenich74      kV2         21  ENGCONFIG 10, POD 8, POD (child _pod_bytes.js) 2, RPM 1
+    io360_mccauley       Tstatic     10  ENGCONFIG 10
+    io360_mccauley       kV2         10  ENGCONFIG 10
+    o540_hartzell        Tstatic      3  POD 2, POD (child _pod_bytes.js) 1
+    o540_hartzell        kV2          3  POD 2, POD (child _pod_bytes.js) 1
+    rotax582_ivo         Tstatic      3  POD 2, POD (child _pod_bytes.js) 1
+    rotax582_ivo         kV2          3  POD 2, POD (child _pod_bytes.js) 1
+    rotax912_warp        Tstatic     10  ENGCONFIG 10
+    rotax912_warp        kV2         10  ENGCONFIG 10
+    rotax915_carbon      Tstatic      2  PILOT 2
+    rotax915_carbon      kV2          2  PILOT 2
+tools/_dmg_certcost_check.js:89: 8 distinct (row, field), 10 reads
+    a65_sensenich74      Tstatic      2  DMGCERTCOST 2
+    a65_sensenich74      kV2          2  DMGCERTCOST 2
+    o540_hartzell        Tstatic      1  DMGCERTCOST 1
+    o540_hartzell        kV2          1  DMGCERTCOST 1
+    rotax582_ivo         Tstatic      1  DMGCERTCOST 1
+    rotax582_ivo         kV2          1  DMGCERTCOST 1
+    rotax912is_warp      Tstatic      1  DMGCERTCOST 1
+    rotax912is_warp      kV2          1  DMGCERTCOST 1
+tools/test_gen.js:314: 1 distinct (row, field), 8 reads
+    a65_sensenich74      Tstatic      8  GEN 8
+tools/test_gen.js:315: 1 distinct (row, field), 8 reads
+    a65_sensenich74      kV2          8  GEN 8
+tools/test_gen.js:369: 2 distinct (row, field), 8 reads
+    a65_sensenich74      Tstatic      4  GEN 4
+    a65_sensenich74      kV2          4  GEN 4
+tools/_pod_check.js:75: 6 distinct (row, field), 8 reads
+    a65_sensenich74      Tstatic      2  POD 2
+    a65_sensenich74      kV2          2  POD 2
+    o540_hartzell        Tstatic      1  POD 1
+    o540_hartzell        kV2          1  POD 1
+    rotax582_ivo         Tstatic      1  POD 1
+    rotax582_ivo         kV2          1  POD 1
+tools/_pod_bytes.js:29: 6 distinct (row, field), 8 reads
+    a65_sensenich74      Tstatic      2  POD (child _pod_bytes.js) 2
+    a65_sensenich74      kV2          2  POD (child _pod_bytes.js) 2
+    o540_hartzell        Tstatic      1  POD (child _pod_bytes.js) 1
+    o540_hartzell        kV2          1  POD (child _pod_bytes.js) 1
+    rotax582_ivo         Tstatic      1  POD (child _pod_bytes.js) 1
+    rotax582_ivo         kV2          1  POD (child _pod_bytes.js) 1
+src/core/60_gen_spec.js:5707: 2 distinct (row, field), 2 reads
+    emrax228_3blade      Tstatic      1  RPM 1
+    emrax228_3blade      kV2          1  RPM 1

@@ -1,0 +1,30 @@
+job: deform-w4-ppread (for * Deform) - a PROBE: no GATE verdict claimed for the census; gate verdicts only from GATE lines
+SHA asked: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master)
+worktree: git worktree add --detach /workspace/wtd 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; git rev-parse HEAD: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+build (from flyDiy/): node tools/build.js   exit 0   UTC 2026-12-22T22:44:58Z -> 2026-12-22T22:45:01Z   (not committed; the built files came out byte-identical to the committed ones)
+git status --porcelain after everything: (empty)
+nproc: 4   node -v: v22.24.0
+
+THE HOOK: pp_hook.js, loaded into every node process with NODE_OPTIONS="--require <abs>/pp_hook.js" (children inherit it), log dir in
+PP_LOG_DIR. Where the code text DEFINES `const POWERPLANTS = {` (00_registry.js inside tools/flight_core.js), it is changed in memory: the
+line that closes the literal gets `__ppHook(POWERPLANTS, file)` appended on the same line (no line number moves). __ppHook swaps every
+row's prop for a Proxy whose get trap counts reads of Tstatic / kV2 by (row, field, first caller frame file:line) with a 5-frame stack.
+Covers require() (Module.prototype._compile) and vm (createContext / runInContext / runInNewContext / runInThisContext / Script).
+Per process: <pid>.json (pid_logs.tgz): wrapped (POWERPLANTS reached), reads. Nothing on disk in the checkout is changed.
+Built-file line numbers (tools/flight_core.js:N) are mapped to src/core/<file>:<line> by exact unique line text (mapline.py).
+
+(a) THE FLEET: fleet_probe.js, from flyDiy/, 3 detached shards (entries 0-34, 35-69, 70-104):
+    PP_LOG_DIR=<dir> NODE_OPTIONS="--require <abs>/pp_hook.js" node fleet_probe.js fleet_<s>.jsonl <a> <z>    UTC 2026-12-22T22:46:23Z -> 2026-12-22T22:54:39Z, each EXIT=0
+    The list: certconv_probe.js's buildList (ci/deform-w4-certconv/ on claude/ci-results-deform-w4-certconv, same master):
+    105 entries, 104 loaded and flown, 1 file missing on disk (builds/cessna172r_floats_2026-11-08.json). The job said "the 63";
+    certconv's list has 105 entries (104 certified), so all of them were taken.
+    Per build: load = LB.loadBuild (tools/_load_build.js, as certconv / glider_probe), build = C.buildGen(C.genMigrateSpec(spec)),
+    sim = C.makeWorld() + C.makeSim(def, W) + reset(0), fly = ctl.thr 1, brake 0, 120 steps of 1/60 s (2 s), and an EXTRA phase
+    certkey = C.genCertKey(def) (not in the job; added to show the cert key's reads, kept apart).
+(b) THE GATES, from flyDiy/, detached:
+    PP_LOG_DIR=<dir> NODE_OPTIONS="--require <abs>/pp_hook.js" node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=GEN,ENGCONFIG,ENGINEDIALS,RPM,ROLLSND,DMGDRIVE,POD,PILOT,HYDRO,CERTGATES,DMGCERTCOST,BENCH > gates.log 2>&1
+    exit 1   UTC 2026-12-22T22:54:57Z -> 2026-12-22T23:33:40Z
+    Gate ids checked in run_gates.js first: DRIVE has NO gate id (no "id: 'DRIVE'"; the only *DRIVE* id is DMGDRIVE; 33_drive.js is a
+    core file), so it was left out; the other 12 exist.
+    ENGCONFIG was red with the hook, so it was run once WITHOUT the hook (NODE_OPTIONS unset), same tree:
+    node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ENGCONFIG > base_engconfig.log 2>&1   exit 1   UTC 2026-12-22T23:33:57Z -> 2026-12-22T23:36:36Z

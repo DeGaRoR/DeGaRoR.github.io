@@ -1,0 +1,68 @@
+DONE deform-w4-ppread (probe only) on master 8dec759d6: 84 distinct (row, field, caller) reads; callers: src/core/66_gen_cert.js:178, src/core/00_registry.js:1001, src/core/64_gen_build.js:1041, src/core/60_gen_spec.js:5707, tools/test_gen.js:314, tools/test_gen.js:315, tools/test_gen.js:369, tools/_dmg_certcost_check.js:89, tools/_pod_check.js:75, tools/_pod_bytes.js:29; only the cert key and the A-65 anchor: no
+
+Probe only: no GATE verdict is claimed for the census. Numbers are from this run's own output (fleet.jsonl, fleet_*.log, pid_logs.tgz,
+gates_reads.txt, distinct.txt). Method, commands and times: meta.txt. "Caller" = the line that did the read (the first stack frame);
+the next frames are in gates_reads.txt.
+
+WHAT READS Tstatic / kV2 OFF A POWERPLANTS ROW (84 distinct (row, field, caller), counts summed over everything run):
+  src/core/66_gen_cert.js:178  genCertKey: JSON.stringify(genCertKeySpec(def.spec)) hashes spec.pplant (the row); 42 distinct, 276 reads.
+      Builds: all 104 fleet builds (but only in the EXTRA certkey phase), 21 rows. Gates: DMGDRIVE, DMGCERTCOST, ENGCONFIG, POD (+ its
+      _pod_bytes.js child), via genCertify -> genCertifySteps (66_gen_cert.js:1212).                                    THE CERT KEY
+  src/core/00_registry.js:1001 genShaftRpm reads p.Tstatic / p.kV2 (V0 = sqrt(Tstatic / kV2) unless p.V1); 140 reads, rows
+      a65_sensenich74 (68 + 68) and rotax912_warp (2 + 2), ALL from GATE RPM passing the row's prop itself:
+      tools/_rpm_check.js:53 C.genShaftRpm(pp.engine, pp.prop, ...) and :89 C.genShaftRpm(r912.engine, r912.prop, ...).
+  src/core/64_gen_build.js:1041 genSpecAtFuel: const cs = JSON.parse(JSON.stringify(S)) - a COPY of the spec (spec.pplant carries the
+      row) from genShakedown (64_gen_build.js:923); 98 reads, rows a65_sensenich74, io360_mccauley, o540_hartzell, rotax582_ivo,
+      rotax912_warp, rotax915_carbon. Gates: ENGCONFIG, POD (+ _pod_bytes.js), RPM, PILOT (test_pilot.js:647 stolShow).
+  src/core/60_gen_spec.js:5707 genClone (in genNormaliseSpec, 60_gen_spec.js:5575): a COPY; 2 reads, emrax228_3blade, GATE RPM.
+  tools/test_gen.js:314 / 315 / 369: the A-65 anchor's calibration (const reg = POWERPLANTS.a65_sensenich74.prop; eT / eK vs the
+      default build's synthesised prop, and its report line); 8 + 8 + 8 reads (Tstatic, kV2, both at 369), GATE GEN, 2 / 1 per shard.
+                                                                                                                       THE A-65 ANCHOR
+  tools/_dmg_certcost_check.js:89  the gate's own tag: fnv(JSON.stringify(def.spec)) (a hash of the spec); 10 reads, GATE DMGCERTCOST,
+      rows a65_sensenich74, o540_hartzell, rotax582_ivo, rotax912is_warp.
+  tools/_pod_check.js:75, tools/_pod_bytes.js:29  digest(): JSON.stringify(o, ...) of the build (a hash); 8 + 8 reads, GATE POD, rows
+      a65_sensenich74, o540_hartzell, rotax582_ivo.
+  Every (row, field, caller) with its count and who hit it: distinct.txt (and distinct.json).
+
+So: no, not only the cert key and the A-65 anchor. Besides them: GATE RPM feeds the row's prop straight to genShaftRpm (_rpm_check.js
+53 / 89); two spec copies read the row whole (genSpecAtFuel's JSON copy, genNormaliseSpec's genClone); two gates hash the spec with
+the row in it (DMGCERTCOST's tag, POD's digest). Of the readers Deform named, the only one seen reading was GATE RPM (_rpm_check:53).
+None of 30_solver:230, 32_hydro:2021, 33_drive:116, 43_pilot:507/516/564/567, 62_gen_aero:707 fired a read in any fleet build or
+gate run: every one of the 104 fleet builds came out of buildGen with def.params.prop set (fleet.jsonl hasParamsProp), so the
+fallbacks were never taken. The fleet's load / build / sim / 2 s flight phases read Tstatic / kV2 0 times on all 104 builds.
+app.js:9539 and rollanim.js:278 are page / viewer code: no page gate was run here. GATE ROLLSND loads rollanim.js; its lawOf
+(_rollsnd_check.js:143) took P.prop (no read seen). GATE ENGINEDIALS: 0 reads.
+
+WHERE THE HOOK COULD NOT LOOK (limits, read them before trusting a zero):
+  - a COPY loses the Proxy: what genSpecAtFuel's JSON copy and genClone hand on is a plain object, and later reads of the copy's
+    pplant.prop.Tstatic are not seen. The copy itself is listed above.
+  - per process (pid_logs.tgz): 83 gate-run processes, 81 wrapped POWERPLANTS. The 2 that did not: run_gates.js itself, and
+    _rollsnd_check.js's first process, which only respawns itself (_rollsnd_check.js:45, spawnSync) - its child wrapped it.
+    All 105 fleet processes (the probe and _load_build.js --child) wrapped it. So no gate's POWERPLANTS was out of reach.
+
+(a) THE FLEET: 105 entries (certconv's list), 104 loaded, built, made into a sim and flown 2 s; 1 not loaded:
+  28 builds/cessna172r_floats_2026-11-08.json: file missing on disk (as in certconv). No other errors.
+
+(b) GATE VERDICTS WITH THE PROXY (from each gate's own GATE line, gates.log):
+  GEN          PASS (4 shards: 0/4 PASS, 1/4 PASS, 2/4 PASS, 3/4 PASS)
+  PILOT        PASS (3 shards: 0/3 PASS, 1/3 PASS, 2/3 PASS)
+  DMGCERTCOST  PASS
+  DMGDRIVE     PASS
+  ROLLSND      PASS
+  ENGINEDIALS  PASS
+  BENCH        PASS
+  POD          PASS
+  CERTGATES    PASS
+  RPM          PASS
+  HYDRO        PASS
+  ENGCONFIG    FAIL, its FAIL rows word for word:
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  DRIVE        not run: no such gate id in run_gates.js.
+  ENGCONFIG WITHOUT the proxy (same master, base_engconfig.log): GATE ENGCONFIG: FAIL with the SAME 7 FAIL rows (diff of the FAIL lines:
+  identical). So the proxy changed no verdict: ENGCONFIG is red on master 8dec759d6 itself, hook or no hook.
