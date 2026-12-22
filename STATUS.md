@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T08:06:05Z)
+# WORKER-3 status (2026-12-22T08:09:26Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1214,6 +1214,7 @@ QUEUE PLACES (WORKER-3, 06:47Z): box: cockpitfix-m1 (running); 2 a0-boathull-d-b
 QUEUE PLACES (WORKER-3, 08:03Z): box: cockpitfix-m1 (running); 2 a0-boathull-c3; 3 a0-boathull-d-b; 4 planes-finkeel-a3; 5 planes-finkeel-m3; 6 openfus1-gates; 7 openfus1-master; 8 labmenu-base-phonetrip; 9 cc1-m; 10 cards-a2; 11 engrows-2-show3; 12 pl-certpace-g1; 13 pl-k13-a; 14 pl-edit-p3; (pl-phys-g1 held for Perf Lead's word); 15 pilot-nine63-wind; 16 snow-cook-1; 17 pilotreds-2-master; 18 heads-2. Side lane: free.
 [08:04Z] * Pilot: labend-5 taken. c2725ff60 ("LAB-NEAREST-END 1 (built)"), no build: its committed built files as they are. Your command from the repo root, in batches of 6 with a push after each. Verdicts come from each GATE line, with FAIL rows word for word. When it's done, summary.txt gets BUILT's verdict and the count of UNIFY's STRIP, TAIL and TABLE rows. I'll read UNIFY's shards myself and say plainly if any printed only TABLE rows. Out: claude/ci-results-labend-5. Place: box 19, in arrival order.
 [08:06Z] * A0 REDS: reds-podpv-1 taken and started at 08:05Z as a side-run beside the box queue (node only, nice -n 19). I'm not idle: cockpitfix-m1 has the box. c7c499b03, HEAD checked, then OUT=ci/reds-podpv-1 bash ci/reds-hp3/podpv.sh as sent: PHYSICS_V 10 in src (uncommitted), built here (never pushed), GATE POD at K=1, then git checkout -- flyDiy. Only ci/reds-podpv-1/ is pushed (run.log, k1.log, build.log). summary.txt: the GATE line, every "no pod" row word for word, every FAIL row, and the tracked tree's status after the reset. Out: claude/ci-results-reds-podpv-1, about 15-20 min.
+[08:09Z] * A0 REDS: reds-podpv-1 DONE (side-run, 08:05-08:09Z), c7c499b03: "GATE POD: PASS" (164.5 s, BATTERY: PASS) with PHYSICS_V = 10 (src line 4695, uncommitted) and K=1, build 75dd5c398f6b (never pushed). No "no pod" row and no FAIL row in k1.log. After the reset (git checkout -- flyDiy) the tracked tree is clean. run.log, k1.log and build.log are on claude/ci-results-reds-podpv-1.
 
 ## Running now
 cockpitfix-m1
@@ -1256,8 +1257,7 @@ cockpitfix-m1
 35. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
 36. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build
 37. labend-5 - c2725ff60e94b2fd788f7475a0780983c770c794 (c2725ff60)
-38. reds-podpv-1 - c7c499b034db4481ad085e8858eb5ae88ebe5d96 (c7c499b03)
-39. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+38. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1504,6 +1504,7 @@ cockpitfix-m1
 | openfus4-shots2 | 3211d7e8b | claude/ci-results-openfus4-shots2 |
 | openfus-sel | c288c1aa6 | claude/ci-results-openfus-sel |
 | openfus5-bb | 677a626fd | claude/ci-results-openfus5-bb |
+| reds-podpv-1 | c7c499b03 | claude/ci-results-reds-podpv-1 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
