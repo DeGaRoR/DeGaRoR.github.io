@@ -1,0 +1,150 @@
+cmd: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPAGEW,DMGOCCUPANT,PARKED
+=== DMGPAGEW ===
+GATE DMGPAGEW - under the physics worker a crash's breaks reach the page (dev.html?simw=1&damage=1, the user's Cub, a trunk at 30 m/s)
+  the flight: {"phase":"live","reason":null,"placeOk":true,"live":true}; placed true; 302 frames, 12.033 s of sim time; the worker's verdict {"reason":"a fus member broke"}; wall 281 s, 7599 MB
+  the page: {"br":103,"firstT":1.367,"recs":132,"riding":775572,"wreck":true,"gone":7,"bodies":7}; the mirror's dmgState on the page's sim
+  the longest drawn live edges at the end: {"t":12.05,"past":0,"worst":[{"rec":4,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-45.2,"len":0.026,"rest":0.014,"tri":992},{"rec":7,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-45.2,"len":0.026,"rest":0.014,"tri":9356},{"rec":17,"name":null,"kind":"nearest","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-46.7,"len":0.021,"rest":0.012,"tri":16145},{"rec":6,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-47.1,"len":0.018,"rest":0.01,"tri":922},{"rec":2,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-47.8,"len":0.022,"rest":0.013,"tri":1007},{"rec":3,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-47.8,"len":0.033,"rest":0.02,"tri":5801}]}
+  the cut-through at the end: {"recs":52,"copies":11129,"clipped":9496,"meshes":53,"bad":0,"built":64,"refills":758}
+  the wreck lying, the last 2 s of 7 s more: {"frames":120,"rested":24,"why":{"moved":43,"unposed":0,"event":0,"recs":0,"bind":0,"tear":53,"wall":0,"flip":0},"cageMs":430.7,"cageMax":5,"secs":7,"win":2,"asked":132,"open":119,"loose":1,"looseHeld":1,"looseOpen":0}
+  FAIL  THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear 53 of 120 frames, 119 of 132 samples still open (a loose part's goes with it: app.js brkCage)
+  FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 24 of 120 frames (wants half or more); why {"moved":43,"unposed":0,"event":0,"recs":0,"bind":0,"tear":53,"wall":0,"flip":0}
+GATE DMGPAGEW: FAIL
+(exit code 1)
+=== DMGOCCUPANT ===
+GATE DMGOCCUPANT (G2373-G2377) - each occupant's band after a crash: one of ["Unharmed","Light injuries","Heavy injuries","Life threatening","Fatal injuries"], the criteria behind it here only
+== the source
+  the card's code (showArrival, occLines, drawArrNotes): 131 string literals, no injury word
+== the criteria's numerics
+  the DRI of a 10 g step: 14.856 (closed form 14.857)
+  a 30 g, 0.1 s uniform pulse: Eiband voluntary 1.200 at 0.1 s, moderate 0.667 at 0.1 s (want 1.200 / 0.667 at 0.1 s)
+  FAR 23.562's pulse just under the test (25.2 g, 12.4 m/s): past false, Heavy injuries (by restraint); 15 % over the peak and 10 % over the dV: past true, Heavy injuries
+== Cub (cub)
+  taxi          no record - every seat Unharmed   [no crash; contact 2.9 g; 0 broken; 51.2 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 1.5 | Eiband x 0.09/0.06, y 0.00/0.00 (voluntary/moderate) | peak x 3.8 y 0.0 z 1.4 g, dV x 3.1 z 0.3 m/s | restraint 3.1/18.0 g | space 1.00, cell x1.00 | by -
+  noseover      Pilot: Unharmed   [crashed: a gear member broke; contact 2.9 g; 24 broken; 14.4 s]
+      Pilot        DRI 3.2 | Eiband x 0.14/0.09, y 0.11/0.07 (voluntary/moderate) | peak x 8.8 y 3.6 z 5.3 g, dV x 4.4 z 1.9 m/s | restraint 3.6/18.0 g | space 0.99, cell x1.01 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 3.2 | Eiband x 0.14/0.09, y 0.11/0.07 (voluntary/moderate) | peak x 8.8 y 3.6 z 5.3 g, dV x 4.4 z 1.9 m/s | restraint 3.6/18.0 g | space 0.99, cell x1.01 | by -
+  far473        no record - every seat Unharmed   [no crash; contact 2.1 g; 0 broken; 8.4 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 3.5 | Eiband x 0.01/0.01, y 0.00/0.00 (voluntary/moderate) | peak x 0.5 y 0.1 z 3.3 g, dV x 0.3 z 1.6 m/s | restraint 0.4/18.0 g | space 1.00, cell x1.00 | by -
+  hard          no record - every seat Unharmed   [no crash; contact 2.9 g; 0 broken; 7.3 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 5.8 | Eiband x 0.03/0.02, y 0.00/0.00 (voluntary/moderate) | peak x 1.5 y 0.1 z 4.7 g, dV x 0.6 z 4.4 m/s | restraint 0.7/18.0 g | space 1.00, cell x1.00 | by -
+  trunk0        Pilot: Fatal injuries   [crashed: a fus member broke; contact 23.6 g; 101 broken; 6.4 s]
+      Pilot        DRI 21.8 | Eiband x 0.54/0.36, y 0.30/0.19 (voluntary/moderate) | peak x 169.6 y 12.0 z 115.5 g, dV x 28.8 z 9.8 m/s PAST 23.562 | restraint 9.2/18.0 g | space 0.00, cell x4.18 | by space
+  trunk25       Pilot: Heavy injuries   [crashed: a wing member broke; contact 16.1 g; 55 broken; 5.6 s]
+      Pilot        DRI 8.4 | Eiband x 0.56/0.36, y 0.67/0.42 (voluntary/moderate) | peak x 24.7 y 16.2 z 14.0 g, dV x 12.4 z 5.6 m/s | restraint 19.6/18.0 g FAILED | space 0.78, cell x1.06 | by restraint
+  damage OFF: occupants none, damage().occ absent, payloads 0; the recorder on / off / again: e76d5454 / e76d5454 / e76d5454, the same bands and criteria
+  an intact flight (30 s level, damage ON): buffers none, events 0, payloads 0, armed frames 0, 368.9 m up
+== Jodel (jodel)
+  taxi          no record - every seat Unharmed   [no crash; contact 2.8 g; 0 broken; 79.0 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 2.3 | Eiband x 0.09/0.06, y 0.00/0.00 (voluntary/moderate) | peak x 3.2 y 0.1 z 1.8 g, dV x 3.1 z 0.4 m/s | restraint 3.0/18.0 g | space 1.00, cell x1.01 | by -
+  noseover      Pilot: Unharmed   [crashed: a gear member broke; contact 7.4 g; 17 broken; 24.1 s]
+      Pilot        DRI 10.8 | Eiband x 0.29/0.19, y 0.12/0.07 (voluntary/moderate) | peak x 18.7 y 5.0 z 21.5 g, dV x 5.5 z 3.7 m/s | restraint 7.2/18.0 g | space 0.99, cell x1.01 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 10.8 | Eiband x 0.29/0.19, y 0.12/0.07 (voluntary/moderate) | peak x 18.7 y 5.0 z 21.5 g, dV x 5.5 z 3.7 m/s | restraint 7.2/18.0 g | space 0.99, cell x1.01 | by -
+  far473        no record - every seat Unharmed   [no crash; contact 3.3 g; 0 broken; 10.8 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 7.3 | Eiband x 0.01/0.01, y 0.00/0.00 (voluntary/moderate) | peak x 0.5 y 0.3 z 5.5 g, dV x 0.4 z 2.6 m/s | restraint 0.4/18.0 g | space 1.00, cell x1.00 | by -
+  hard          Pilot: Unharmed   [no crash; contact 4.7 g; 0 broken; 11.8 s]
+      Pilot        DRI 10.4 | Eiband x 0.02/0.01, y 0.00/0.00 (voluntary/moderate) | peak x 0.7 y 0.4 z 7.7 g, dV x 0.5 z 4.7 m/s | restraint 0.6/18.0 g | space 1.00, cell x1.00 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 10.4 | Eiband x 0.02/0.01, y 0.00/0.00 (voluntary/moderate) | peak x 0.7 y 0.4 z 7.7 g, dV x 0.5 z 4.7 m/s | restraint 0.6/18.0 g | space 1.00, cell x1.00 | by -
+  trunk0        Pilot: Fatal injuries   [crashed: a fus member broke; contact 30.9 g; 144 broken; 8.6 s]
+      Pilot        DRI 27.6 | Eiband x 2.81/1.87, y 0.72/0.45 (voluntary/moderate) | peak x 167.7 y 44.6 z 93.0 g, dV x 34.7 z 8.2 m/s PAST 23.562 | restraint 58.3/18.0 g FAILED | space 0.65, cell x1.62 | by eibandX
+  trunk25       Pilot: Unharmed   [crashed: a wing member broke; contact 5.8 g; 64 broken; 11.7 s]
+      Pilot        DRI 14.5 | Eiband x 0.18/0.12, y 0.36/0.23 (voluntary/moderate) | peak x 25.0 y 11.2 z 26.2 g, dV x 4.8 z 4.6 m/s | restraint 2.6/18.0 g | space 0.99, cell x1.01 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 14.5 | Eiband x 0.18/0.12, y 0.36/0.23 (voluntary/moderate) | peak x 25.0 y 11.2 z 26.2 g, dV x 4.8 z 4.6 m/s | restraint 2.6/18.0 g | space 0.99, cell x1.01 | by -
+  damage OFF: occupants none, damage().occ absent, payloads 0; the recorder on / off / again: bb93952 / bb93952 / bb93952, the same bands and criteria
+  an intact flight (30 s level, damage ON): buffers none, events 0, payloads 0, armed frames 0, 234.5 m up
+== metal Cessna (metal)
+  taxi          no record - every seat Unharmed   [no crash; contact 1.9 g; 0 broken; 82.7 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 1.5 | Eiband x 0.05/0.03, y 0.00/0.00 (voluntary/moderate) | peak x 1.8 y 0.0 z 1.3 g, dV x 2.8 z 0.2 m/s | restraint 1.8/18.0 g | space 1.00, cell x1.00 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 1.5 | Eiband x 0.05/0.03, y 0.00/0.00 (voluntary/moderate) | peak x 1.8 y 0.0 z 1.3 g, dV x 2.8 z 0.2 m/s | restraint 1.8/18.0 g | space 1.00, cell x1.00 | by -
+  noseover      Pilot: Unharmed, Co-pilot: Unharmed   [crashed: a gear member broke; contact 4.1 g; 15 broken; 26.1 s]
+      Pilot        DRI 3.7 | Eiband x 0.12/0.08, y 0.05/0.03 (voluntary/moderate) | peak x 9.0 y 2.3 z 3.1 g, dV x 4.5 z 2.1 m/s | restraint 3.9/18.0 g | space 1.00, cell x1.01 | by -
+      Co-pilot     DRI 3.6 | Eiband x 0.12/0.08, y 0.05/0.03 (voluntary/moderate) | peak x 9.0 y 2.3 z 3.1 g, dV x 4.3 z 2.2 m/s | restraint 3.7/18.0 g | space 1.00, cell x1.01 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 3.7 | Eiband x 0.12/0.08, y 0.05/0.03 (voluntary/moderate) | peak x 9.0 y 2.3 z 3.1 g, dV x 4.5 z 2.1 m/s | restraint 3.9/18.0 g | space 1.00, cell x1.01 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 3.6 | Eiband x 0.12/0.08, y 0.05/0.03 (voluntary/moderate) | peak x 9.0 y 2.3 z 3.1 g, dV x 4.3 z 2.2 m/s | restraint 3.7/18.0 g | space 1.00, cell x1.01 | by -
+  far473        no record - every seat Unharmed   [no crash; contact 4.0 g; 0 broken; 13.4 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 7.3 | Eiband x 0.01/0.01, y 0.01/0.00 (voluntary/moderate) | peak x 0.5 y 0.3 z 5.6 g, dV x 0.5 z 2.8 m/s | restraint 0.3/18.0 g | space 1.00, cell x1.00 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 7.3 | Eiband x 0.01/0.01, y 0.00/0.00 (voluntary/moderate) | peak x 0.5 y 0.1 z 5.6 g, dV x 0.5 z 2.8 m/s | restraint 0.3/18.0 g | space 1.00, cell x1.00 | by -
+  hard          Pilot: Unharmed, Co-pilot: Unharmed   [no crash; contact 5.6 g; 0 broken; 12.6 s]
+      Pilot        DRI 10.6 | Eiband x 0.02/0.01, y 0.01/0.01 (voluntary/moderate) | peak x 1.0 y 0.4 z 7.8 g, dV x 0.6 z 5.0 m/s | restraint 0.5/18.0 g | space 1.00, cell x1.00 | by -
+      Co-pilot     DRI 10.6 | Eiband x 0.02/0.01, y 0.01/0.00 (voluntary/moderate) | peak x 1.0 y 0.2 z 7.8 g, dV x 0.6 z 5.0 m/s | restraint 0.5/18.0 g | space 1.00, cell x1.00 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 10.6 | Eiband x 0.02/0.01, y 0.01/0.01 (voluntary/moderate) | peak x 1.0 y 0.4 z 7.8 g, dV x 0.6 z 5.0 m/s | restraint 0.5/18.0 g | space 1.00, cell x1.00 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 10.6 | Eiband x 0.02/0.01, y 0.01/0.00 (voluntary/moderate) | peak x 1.0 y 0.2 z 7.8 g, dV x 0.6 z 5.0 m/s | restraint 0.5/18.0 g | space 1.00, cell x1.00 | by -
+  trunk0        Pilot: Fatal injuries, Co-pilot: Fatal injuries   [crashed: broke up: the fuselage parted (TPB off the core); contact 29.2 g; 112 broken; 7.9 s]
+      Pilot        DRI 45.1 | Eiband x 0.48/0.32, y 0.96/0.60 (voluntary/moderate) | peak x 364.7 y 78.2 z 207.8 g, dV x 29.5 z 14.9 m/s PAST 23.562 | restraint 3.4/18.0 g | space 0.00, cell x2.84 | by dri
+      Co-pilot     DRI 44.2 | Eiband x 0.56/0.37, y 1.03/0.64 (voluntary/moderate) | peak x 365.3 y 81.0 z 206.5 g, dV x 30.5 z 14.5 m/s PAST 23.562 | restraint 5.0/18.0 g | space 0.00, cell x2.84 | by dri
+  trunk25       Pilot: Unharmed, Co-pilot: Unharmed   [crashed: a gear member broke; contact 8.3 g; 40 broken; 12.7 s]
+      Pilot        DRI 10.3 | Eiband x 0.36/0.24, y 0.21/0.13 (voluntary/moderate) | peak x 29.0 y 5.2 z 19.9 g, dV x 7.5 z 6.8 m/s | restraint 6.1/18.0 g | space 0.99, cell x1.02 | by -
+      Co-pilot     DRI 10.0 | Eiband x 0.29/0.19, y 0.25/0.16 (voluntary/moderate) | peak x 20.5 y 6.7 z 19.3 g, dV x 6.9 z 6.6 m/s | restraint 6.8/18.0 g | space 0.99, cell x1.02 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 10.3 | Eiband x 0.36/0.24, y 0.21/0.13 (voluntary/moderate) | peak x 29.0 y 5.2 z 19.9 g, dV x 7.5 z 6.8 m/s | restraint 6.1/18.0 g | space 0.99, cell x1.02 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 10.0 | Eiband x 0.29/0.19, y 0.25/0.16 (voluntary/moderate) | peak x 20.5 y 6.7 z 19.3 g, dV x 6.9 z 6.6 m/s | restraint 6.8/18.0 g | space 0.99, cell x1.02 | by -
+  damage OFF: occupants none, damage().occ absent, payloads 0; the recorder on / off / again: 4fd89ace / 4fd89ace / 4fd89ace, the same bands and criteria
+  an intact flight (30 s level, damage ON): buffers none, events 0, payloads 0, armed frames 0, 309.2 m up
+== Cessna floats (floats)
+  far473w       no record - every seat Unharmed   [no crash; contact 3.3 g; 0 broken; 121.6 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 5.6 | Eiband x 0.11/0.07, y 0.02/0.02 (voluntary/moderate) | peak x 4.8 y 0.7 z 5.9 g, dV x 2.8 z 4.6 m/s | restraint 3.0/18.0 g | space 0.98, cell x1.01 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 5.5 | Eiband x 0.11/0.07, y 0.02/0.01 (voluntary/moderate) | peak x 4.8 y 0.5 z 5.8 g, dV x 2.8 z 4.7 m/s | restraint 3.1/18.0 g | space 0.98, cell x1.01 | by -
+  float-nosein  no record - every seat Unharmed   [no crash; contact 3.3 g; 0 broken; 12.3 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 4.5 | Eiband x 0.11/0.07, y 0.02/0.01 (voluntary/moderate) | peak x 5.4 y 0.8 z 6.2 g, dV x 6.7 z 3.4 m/s | restraint 3.2/18.0 g | space 0.98, cell x1.01 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 4.5 | Eiband x 0.11/0.07, y 0.03/0.02 (voluntary/moderate) | peak x 5.3 y 0.8 z 6.2 g, dV x 6.7 z 3.4 m/s | restraint 3.2/18.0 g | space 0.98, cell x1.01 | by -
+  nosein-water  Pilot: Fatal injuries, Co-pilot: Fatal injuries   [crashed: broke up: the fuselage parted (TPB off the core); contact 28.3 g; 68 broken; 8.7 s]
+      Pilot        DRI 34.7 | Eiband x 1.79/1.14, y 0.52/0.32 (voluntary/moderate) | peak x 121.3 y 17.5 z 51.8 g, dV x 26.9 z 12.7 m/s PAST 23.562 | restraint 62.8/18.0 g FAILED | space 0.97, cell x1.15 | by dri
+      Co-pilot     DRI 34.1 | Eiband x 1.71/1.14, y 0.77/0.48 (voluntary/moderate) | peak x 125.1 y 22.9 z 53.5 g, dV x 26.9 z 13.4 m/s PAST 23.562 | restraint 44.6/18.0 g FAILED | space 0.96, cell x1.15 | by dri
+  damage OFF: occupants none, damage().occ absent, payloads 0; the recorder on / off / again: 8af106d1 / 8af106d1 / 8af106d1, the same bands and criteria
+== twin floatplane (twinFloats)
+  far473w       no record - every seat Unharmed   [no crash; contact 2.5 g; 0 broken; 82.1 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 6.1 | Eiband x 0.05/0.03, y 0.01/0.00 (voluntary/moderate) | peak x 2.2 y 0.2 z 4.8 g, dV x 2.4 z 4.2 m/s | restraint 1.6/18.0 g | space 1.00, cell x1.00 | by -
+  float-nosein  Pilot: Unharmed   [crashed: a gear member broke; contact 5.0 g; 1 broken; 15.9 s; ran on 1.60 s to the close]
+      Pilot        DRI 7.1 | Eiband x 0.11/0.08, y 0.02/0.01 (voluntary/moderate) | peak x 5.0 y 0.5 z 6.7 g, dV x 4.9 z 5.1 m/s | restraint 3.9/18.0 g | space 1.00, cell x1.01 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 7.1 | Eiband x 0.11/0.08, y 0.02/0.01 (voluntary/moderate) | peak x 5.0 y 0.5 z 6.7 g, dV x 4.9 z 5.1 m/s | restraint 3.9/18.0 g | space 1.00, cell x1.01 | by -
+  nosein-water  Pilot: Heavy injuries   [crashed: broke up: the fuselage parted (TPB off the core); contact 22.4 g; 69 broken; 12.8 s]
+      Pilot        DRI 0.7 | Eiband x 0.28/0.19, y 0.02/0.01 (voluntary/moderate) | peak x 35.2 y 2.4 z 23.5 g, dV x 6.5 z 19.5 m/s PAST 23.562 | restraint 4.9/18.0 g | space 0.99, cell x1.02 | by far562
+  damage OFF: occupants none, damage().occ absent, payloads 0; the recorder on / off / again: b02fde57 / b02fde57 / b02fde57, the same bands and criteria
+== Cub, the rear seat filled (cubFull)
+  taxi          no record - every seat Unharmed   [no crash; contact 2.9 g; 0 broken; 50.4 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 1.5 | Eiband x 0.09/0.06, y 0.00/0.00 (voluntary/moderate) | peak x 3.8 y 0.0 z 1.4 g, dV x 3.1 z 0.3 m/s | restraint 3.1/18.0 g | space 1.00, cell x1.00 | by -
+  far473        no record - every seat Unharmed   [no crash; contact 2.1 g; 0 broken; 8.9 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 3.5 | Eiband x 0.01/0.01, y 0.00/0.00 (voluntary/moderate) | peak x 0.5 y 0.1 z 3.3 g, dV x 0.3 z 1.6 m/s | restraint 0.4/18.0 g | space 1.00, cell x1.00 | by -
+  trunk0        Pilot: Fatal injuries   [crashed: a fus member broke; contact 23.6 g; 101 broken; 7.7 s]
+      Pilot        DRI 21.8 | Eiband x 0.54/0.36, y 0.30/0.19 (voluntary/moderate) | peak x 169.6 y 12.0 z 115.5 g, dV x 28.8 z 9.8 m/s PAST 23.562 | restraint 9.2/18.0 g | space 0.00, cell x4.18 | by space
+  trunk25       Pilot: Heavy injuries   [crashed: a wing member broke; contact 16.1 g; 55 broken; 7.6 s]
+      Pilot        DRI 8.4 | Eiband x 0.56/0.36, y 0.67/0.42 (voluntary/moderate) | peak x 24.7 y 16.2 z 14.0 g, dV x 12.4 z 5.6 m/s | restraint 19.6/18.0 g FAILED | space 0.78, cell x1.06 | by restraint
+  damage OFF: occupants none, damage().occ absent, payloads 0; the recorder on / off / again: e76d5454 / e76d5454 / e76d5454, the same bands and criteria
+  an intact flight (30 s level, damage ON): buffers none, events 0, payloads 0, armed frames 0, 368.9 m up
+== the page (dev.html?simw=1&damage=1, the user's Cub under the physics worker, a trunk at 30 m/s)
+  live true, the mirror's occView true; the bands reached the page at 3.38 s; the card at 12.42 s (over true); verdict "a fus member broke"; 7540 MB
+  the card's rows: [["outcome","crashed"],["certificate","Not certified - the aeroplane was damaged: the fuselage broke"],["Pilot","Fatal injuries"],["flight time","12 s"],["distance","0.0 km"],["peak strain","2179.04 %"]]
+  the scan: the card clean; the page's text clean (116990 chars)
+== the table (bands only)
+  Cub                       taxi: Unharmed | noseover: Pilot Unharmed | far473: Unharmed | hard: Unharmed | trunk0: Pilot Fatal injuries | trunk25: Pilot Heavy injuries
+  Jodel                     taxi: Unharmed | noseover: Pilot Unharmed | far473: Unharmed | hard: Pilot Unharmed | trunk0: Pilot Fatal injuries | trunk25: Pilot Unharmed
+  metal Cessna              taxi: Unharmed | noseover: Pilot Unharmed / Co-pilot Unharmed | far473: Unharmed | hard: Pilot Unharmed / Co-pilot Unharmed | trunk0: Pilot Fatal injuries / Co-pilot Fatal injuries | trunk25: Pilot Unharmed / Co-pilot Unharmed
+  Cessna floats             far473w: Unharmed | float-nosein: Unharmed | nosein-water: Pilot Fatal injuries / Co-pilot Fatal injuries
+  twin floatplane           far473w: Unharmed | float-nosein: Pilot Unharmed | nosein-water: Pilot Heavy injuries
+  Cub, the rear seat filled taxi: Unharmed | far473: Unharmed | trunk0: Pilot Fatal injuries | trunk25: Pilot Heavy injuries
+  (wall 369 s)
+GATE DMGOCCUPANT: PASS
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (8dcbb773b5de): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 322798 tris under the Cub, 322798 under the metal Cessna; geometry 1c026859c638ee5d / 1c026859c638ee5d, atlas 496e36fadd6742e9 / 496e36fadd6742e9 (31 s)
+  11 arch:c172: 322314 tris under the Cub, 322314 under the metal Cessna; geometry 7e2bd1fb8234b07d / 7e2bd1fb8234b07d, atlas c876f740794f8594 / c876f740794f8594 (28 s)
+  11b arch:c172: 1 inside-only buckets, 6062 triangles; in the cut 0; silhouette x 10773 / 10773, y 59164 / 59164, z 23233 / 23233; doctored 6062
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 387284 tris under the Cub, 376718 under the metal Cessna; geometry df33e09f7eab87f9 / a04d7ca30bb71d5b, atlas 3141abafa3193ce5 / 3fcafdae5a6f5f23
+  281 checks
+GATE PARKED: PASS
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+
+──────── summary ────────
+DMGPAGEW  FAIL   280.7 s
+DMGOCCUPANT PASS   369.1 s
+PARKED    PASS   475.6 s
+total           1125.4 s
+
+BATTERY: FAIL — never deliver red.
+exit 1
