@@ -15,6 +15,7 @@ note: the container's kernel OOM-killed at least one process during the run (har
 git status --porcelain after (branch worktree):
  M flyDiy/dev.html
  M flyDiy/index.html
+ M flyDiy/reports/evidence/ACCEPT/flights.json
  M flyDiy/sw.js
  M flyDiy/tools/flight_core.js
  M flyDiy/version.json
