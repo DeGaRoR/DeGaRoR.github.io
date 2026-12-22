@@ -1,0 +1,9 @@
+GATE DMGWALL: FAIL
+  FAIL  metal nosein: the wall out past 1 mm 14.528 % <= 2 % (the base 0.66 %)
+32 checks, 1 failed, 476 s
+
+card 49a57d1de8e0c1ba9f937d9ddb53714f5bd06775 (git rev-parse HEAD 49a57d1de8e0c1ba9f937d9ddb53714f5bd06775); build: cd flyDiy && node tools/build.js -> exit 0 (uncommitted)
+command: cd flyDiy && timeout 3000 node tools/_dmg_wall_check.js --only metal > metal.txt 2>&1 -> exit 1; UTC 2026-12-22T16:02:50Z / 2026-12-22T16:10:46Z; nproc 4; node v22.24.0
+metal nosein row on the card, word for word:
+  ok    metal nosein: past 1 cm 86 of 821729 (<= 0.1 %)
+  ok    metal nosein: past 5 cm 0 of 821729
