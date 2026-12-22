@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T07:26:07Z (UTC)
+- updated: 2026-12-22T07:27:11Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: openfus1-gates-b (* Garage; ref 392d1499e)
-- last progress: 2026-12-22T07:26:07Z queued skis2-g1 (behind dc3v3-pics); PILOT found to carry a wall-clock check
+- last progress: 2026-12-22T07:27:11Z checked 6c's a0-boathull-svg + a0-rt-fix-3; told 6d its pl-edit-g2 run is on the obsolete 857849f1e, rerun at 440256c18
 
 ## Queue (in order)
 1. dc3v3-pics (A0 Integration): a7ba2a271 [build]; PLANELISTS,MEDIA,PLANEFICHE (BETA SKIPPED-BROWSER); out claude/ci-results-dc3v3-pics. Starts after openfus1-gates-b.
@@ -18,6 +18,8 @@
 - a0-hp-4 PARTIAL, DROPPED 06:47Z at A0's word (a0-hp-1..5 obsolete: hp-test-2 published, hp-test-3 replaces them). L01-L15 ran; L16 cut; L17-L26 and the base run not done. PASS 97 / FAIL 11 / NO VERDICT 1 / SKIPPED 6 / not run 11 of 126; red: FLIGHTQ,SKIS,BENCH,SOFTGROUND,DMGTYRE,JOINPARITY,TAKEOFF,WINGFLEX,TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH -> claude/ci-results-a0-hp-4 (fab6e5c)
 - cockpitfix-c1 WITHDRAWN at 06:55Z, not started here: A0's cockpit fork moved it to WORKER-7 (this queue is 10-15 h)
 - a0-boathull-diag: DONE a0-boathull-diag on b320dd867: 1 commands run (exit codes below) -> claude/ci-results-a0-boathull-diag
+- a0-boathull-svg (A0-BOATHULL, run by the helper WORKER-6c, checked here): DONE on 2ebd38900 (HEAD checked, no build). G1-G3 exit 0. 20 BOAT_KEEL_SIDE lines: after/ gaps -3.1..0.1 cm, before/ gaps 55.5..59.2 cm (superpetrel 0.1 cm both). 20 SVGs in after/ and before/. _cage_join.js restored clean -> claude/ci-results-a0-boathull-svg
+- a0-rt-fix-3 (A0, run by the helper WORKER-6c, checked here): DONE on c4c17a7b0, side B origin/master 8dec759d6 (HEAD checked). A: PHONETRIP PASS / BOOTLIFT FAIL ("hard = 1 ms from the world on - never lifted while steps land", hard timeout, 2 virtual s) / INSTANT FAIL (4 row(s) differ: paxLen, halfW, roofY, noseDroop deformed 4/4). B (master): the same 3 verdicts, the same BOOTLIFT row -> claude/ci-results-a0-rt-fix-3
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
