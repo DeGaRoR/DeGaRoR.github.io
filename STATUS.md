@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T23:46:33Z
+2026-12-22T23:49:01Z
 RUNNING: pl-edit-a-dc3 r4 since 22:55Z (1a3b839cb, _instant_pick_check --builds dc3 --all, ALONE; slower per row)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3-r4 at 23:34Z: 
@@ -177,3 +177,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - * Deform ~23:55Z, cert fix round 3 on new branch claude/deform-certconv2-wip (575b38134 -> 81be9df97 -> cae68bbb2 round 3 -> 6bd15909f POWERPLANTS drop; old certconv-wip superseded): deform-w4-ls4h (LS4 on claude/deform-pair3 b09db3c7e = 47471222e + cae68bbb2) -> helper 23 FIRST, ahead of finroot; certfix3 re-pointed on helper 9 to cae68bbb2 vs 6bd15909f (side R also stands in for certfix2); certfix2 DROPPED (helper 20 had not started it); certfix gates (575b) finish on helper 20
 - car3-a on 8cee8495a DONE (helper 25, ci/car3-a/8cee/): GATE DRIVETRAFFIC FAIL (ONCOMING, YIELD, MEET, GUEST), DRIVE-TRIP FAIL (TRIP), VEHICLE PASS (exits 1 1 0); same verdicts and rows as on 920aec2aa, timings aside; no CORE_MATH throw on either SHA. Helper 25 free
 - deform-w4-nosestol (* Deform ~23:57Z: STOL section 1 per card/build on noseland's card 3d8aa5d11 vs master - gear type, which of def/fly 4 s/drawing/check differs, largest 4-s move) -> helper 25 (free)
+- heatnet-6 (* Engines · heat ~00:00Z, queue after heatnet-5: claude/engines-heat-wip 5a6b423c3, build + the FULL battery --jobs=2, same files as heatnet-5 + master comparison for reds) -> helper 20 after its certfix gates (heatnet-5 on helper 19 at 91/508 jobs)
