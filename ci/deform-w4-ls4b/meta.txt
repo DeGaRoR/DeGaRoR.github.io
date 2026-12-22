@@ -1,0 +1,13 @@
+job: deform-w4-ls4b (node probe, no gates)
+SHA asked: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master); the worktree of deform-w4-ls4, reused
+git rev-parse HEAD (worktree): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+build: cd flyDiy && node tools/build.js, exit 0, UTC 2026-12-22T20:47:42Z -> 2026-12-22T20:47:44Z (the deform-w4-ls4 build; not committed)
+run 1: cd flyDiy && node <scratch>/ls4b_probe.js ls4      UTC 2026-12-22T20:56:00Z -> 2026-12-22T20:56:01Z  exit 1 (probe bug in section 3, fixed)
+run 2: same                                               UTC 2026-12-22T20:57:07Z -> 2026-12-22T20:57:08Z  exit 1 (probe bug in section 3, fixed)
+run 3: same (the pushed probe)                            UTC 2026-12-22T20:58:03Z -> 2026-12-22T20:58:05Z  exit 0
+run 4: cd flyDiy && node <scratch>/ls4b_probe.js others   UTC 2026-12-22T20:59:05Z -> 2026-12-22T20:59:23Z  exit 0
+every run detached (setsid nohup ... &)
+git status --porcelain after (worktree): (empty)
+nproc: 4
+node -v: v22.24.0
+section 3 / 3b use a TRACED copy of tools/flight_core.js compiled in memory: two trace hooks added to genCertForces (one line at the end of each Newton round, one where the tangent factors) and genCertRelieve exported; no other change
