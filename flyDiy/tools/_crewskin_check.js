@@ -111,22 +111,26 @@ for (const [name, build] of BUILDS) {
   ok(o.length === 0, `${name}: no crew part stands out through the outer skin by more than ${TOL * 1000} mm`, o.length ? `${o.length} out: ${show(o)}` : '');
   if (argv.includes('--report')) for (const r of o) console.log('    ' + JSON.stringify(Object.assign({}, r, { m: undefined })));
   if (argv.includes('--selftest')) {
-    // the doctored reading: the outermost crew mesh on the left wall that the reading JUDGES, pushed 8 mm outboard. (The
-    // outermost of all may sit where no side wall is outer skin - ahead of the cabin, the fuel valve at z 2.09 - and a
-    // ray that meets no wall is not judged, by design: a move planted there proves nothing. The THRPLATE run on W10
-    // planted it there once the quadrant was seated 3 mm in, and found nothing.)
+    // the doctored reading: the crew mesh that comes CLOSEST to the outer skin on the left wall (its largest depth, the
+    // reading's own measure), pushed 8 mm outboard. (Not the largest x: the skin is wider at other stations, and once the
+    // quadrant was seated 3 mm in, the outermost part sat well inside it - the THRPLATE runs on W10 and W5 planted the
+    // move there and it stayed inside, "nothing found". A part that clears its skin by less than 4 mm must stand out by
+    // more than 4 mm once moved 8 mm.)
     const crewM = D.meshes.filter(m => m.layer === 'crew' && !m.skinned);
-    let best = null, bx = 0;
+    let best = null, bd = -0.004;
     for (const m of crewM) {
       if (m.P.length < 24) continue;
-      let x = -9, pm = null;
-      for (let i = 0; i < m.P.length; i += 3) if (m.P[i] / 1000 > x) { x = m.P[i] / 1000; pm = [m.P[i] / 1000, m.P[i + 1] / 1000, m.P[i + 2] / 1000]; }
-      if (x > bx && pm && depth(I, pm) != null) { bx = x; best = m; }
+      let dm = -Infinity;
+      for (let i = 0; i + 2 < m.P.length; i += 3) {
+        if (m.P[i] <= 0) continue;                                 // the left wall: +x, the side the move pushes out
+        const dd = depth(I, [m.P[i] / 1000, m.P[i + 1] / 1000, m.P[i + 2] / 1000]); if (dd != null && dd > dm) dm = dd;
+      }
+      if (dm > bd) { bd = dm; best = m; }
     }
     if (!best) { ok(false, `${name} selftest: a crew part to move`); continue; }
     const moved = Object.assign({}, best, { P: best.P.map((v, i) => (i % 3 === 0 ? v + Math.sign(v || 1) * 8 : v)) });
     const o2 = partsOut(D.meshes.map(m => (m === best ? moved : m)), I);
-    ok(o2.some(r => r.m === moved && r.mm > 4), `${name} selftest: ${best.name} moved 8 mm outboard is found out`, o2.length ? show(o2) : 'nothing found');
+    ok(o2.some(r => r.m === moved && r.mm > 4), `${name} selftest: ${best.name} (its nearest point ${(bd * 1000).toFixed(1)} mm to the skin) moved 8 mm outboard is found out`, o2.length ? show(o2) : 'nothing found');
   }
 }
 console.log('GATE CREWSKIN: ' + (fails ? 'FAIL' : 'PASS'));
