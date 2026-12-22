@@ -1,0 +1,6 @@
+V7 K2.25 C- D1.0 pid 12943 {"n":0,"fyMax":0,"at":null}
+V7 K2.25 C- D1.0 pid 12920 {"n":1,"fyMax":20806.773996761676,"at":[106,"WB",0.5,0.1909,-291.2],"d":{"wall":{"max":0.0717,"node":[49,"WF"],"n":389},"float":{"max":9.8931,"node":[106,"WB"],"n":15544}}}
+V7 K2.25 C- D1.25 pid 13041 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0717,"node":[49,"WF"],"n":389},"float":{"max":0.0973,"node":[151,"HLK"],"n":19772}}}
+V7 K2.25 C- D1.5 pid 13080 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0717,"node":[49,"WF"],"n":389},"float":{"max":0.111,"node":[151,"HLK"],"n":18359}}}
+V7 K2.25 C- D1.75 pid 17067 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0717,"node":[49,"WF"],"n":389},"float":{"max":0.1248,"node":[151,"HLK"],"n":23031}}}
+V7 K2.25 C- D2.0 pid 17340 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0717,"node":[49,"WF"],"n":389},"float":{"max":0.1387,"node":[151,"HLK"],"n":21489}}}
