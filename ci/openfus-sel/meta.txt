@@ -1,0 +1,13 @@
+origin/master b9fafbf67 (fetched at job start)
+job: openfus-sel
+ref: c288c1aa6e9275bfa0eeff31bebc086951b4260f
+sha: c288c1aa6e9275bfa0eeff31bebc086951b4260f
+start: 2026-12-22T06:08:47Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: mkdir -p ci/openfus-sel; cd flyDiy && nice -n 19 node tools/plane_shot.js --build builds/candidates/tigermoth_2026-10.json --views q,close:300/15/3.2 --keep-ui --query profile=desktop --size 1600x900 --probe tools/_openfus_select.js --out ../ci/openfus-sel; rc=$?; cd ..; (cd ci/openfus-sel && ls -A | grep -vxE "run.log|build.log|summary.txt|meta.txt|ids.txt|extrafiles" > extrafiles); printf "%s\n\n%s\n%s\n" "DONE openfus-sel: exit $rc; $(grep -c "\.png$" ci/openfus-sel/extrafiles) PNGs committed under ci/openfus-sel/ (the PROBE line is in run.log)" "ref c288c1aa6e9275bfa0eeff31bebc086951b4260f (claude/garage-openfus-wip), built here (uncommitted, never pushed). Your command as sent (under nice -n 19), side-run beside the box queue, one browser at a time on the side lane." "Files: $(paste -sd" " ci/openfus-sel/extrafiles)" > ci/openfus-sel/summary.txt
+exit: 0
+end: 2026-12-22T06:13:35Z
+out: claude/ci-results-openfus-sel (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

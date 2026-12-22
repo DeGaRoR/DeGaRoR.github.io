@@ -1,0 +1,4 @@
+DONE openfus-sel: exit 6; 2 PNGs committed under ci/openfus-sel/ (the PROBE line is in run.log)
+
+ref c288c1aa6e9275bfa0eeff31bebc086951b4260f (claude/garage-openfus-wip), built here (uncommitted, never pushed). Your command as sent (under nice -n 19), side-run beside the box queue, one browser at a time on the side lane.
+Files: tigermoth_2026-10_close-300-15-3.2.png tigermoth_2026-10_q_FAIL.png
