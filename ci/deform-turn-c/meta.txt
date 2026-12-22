@@ -1,0 +1,11 @@
+job: deform-turn-c
+ref: 3aec9af11
+HEAD (checked out, detached): 3aec9af11478b84c875584d2107d278ba468dc1f
+origin/master at start: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+start UTC: 2026-12-22T03:36:21Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  cd flyDiy && test "$(git rev-parse HEAD)" = "3aec9af11$(git rev-parse HEAD | cut -c10-)" ; git fetch -q origin claude/deform-probes-2212 && mkdir -p tools/_deform_probe && for f in lib turn; do git show 2d9998757:flyDiy/tools/_deform_probe/$f.js > tools/_deform_probe/$f.js; done && timeout 900 node tools/_deform_probe/turn.js builds/candidates/pc6_drafting_2026-11-11.json 2>&1 | tee ../deform-turn-c.log
+runner: WORKER-10 (cloud), node only
