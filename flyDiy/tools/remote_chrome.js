@@ -68,5 +68,9 @@ async function closeTarget(id, cmd) {
 }
 // the page's address as the remote sees it
 const pageBase = () => 'http://' + LAN_HOST + ':' + PORT;
+// a FRESH PROFILE for our origin only: the remote Chrome's profile lives on, so the last run's localStorage, IndexedDB,
+// caches and service worker on this origin would be read as the player's (BETA's "a fresh profile stands row 1" saw the
+// previous boot's plane, 22 Dec). Only this origin is touched, never the user's other sites or the game on 8125.
+async function freshOrigin(cmd) { const r = await cmd('Storage.clearDataForOrigin', { origin: pageBase(), storageTypes: 'all' }); return !(r && r.error); }
 
-module.exports = { enabled, REMOTE, LAN_HOST, PORT, lock, unlock, lockFile, openTarget, closeTarget, pages, pageBase };
+module.exports = { enabled, REMOTE, LAN_HOST, PORT, lock, unlock, lockFile, openTarget, closeTarget, pages, pageBase, freshOrigin };

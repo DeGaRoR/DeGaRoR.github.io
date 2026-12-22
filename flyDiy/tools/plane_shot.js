@@ -471,6 +471,7 @@ async function shoot(o) {
     const url = (RC.enabled() ? RC.pageBase() : 'http://localhost:' + o.servePort) + '/flyDiy/' + o.page + '?profile=' + (/(^|&)profile=desktop(&|$)/.test(opt('query') || '') ? 'desktop' : 'phone') + '&gfx=' + (/^[a-z]+$/.test(o.gfx || '') ? o.gfx : 'laptop') + '&intro=0&idle=0&phmat=' + (o.phmat === 'lite' ? 'lite' : 'full')
               + (opt('query') ? '&' + opt('query') : '');   // idle=0 (NEW-PLANE): PHONE-1a's idle hold froze the frame and the in-frame check read 0 %
     log('page', url);
+    if (B.remote) log('remote: a fresh profile for ' + RC.pageBase() + ': ' + (await RC.freshOrigin(C.cmd) ? 'its storage cleared' : 'CLEAR FAILED'));
     await C.cmd('Page.navigate', { url });
     await until('the garage', '!!(window.BOOT && BOOT.state === "gone" && BOOT.set === "garage" && BOOT.stepI >= (BOOT.steps || []).length && !BOOT.current && window.FLIGHT_PROBE && window.CAGE_UI && window.GARAGE_SPEC)', 2000);
     R.t.boot = +((Date.now() - T0) / 1000).toFixed(1);

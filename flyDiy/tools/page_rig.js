@@ -267,6 +267,7 @@ async function start(o) {
     const url = (REM ? RC.pageBase() : 'http://localhost:' + sport) + '/flyDiy/' + (o.page || 'index.html') + (o.q ? '?' + o.q : '');
     log('load ' + url); rig.url = url;
     const navigationStarted = Date.now();
+    if (REM) log('REMOTE: a fresh profile for ' + RC.pageBase() + ': ' + (await RC.freshOrigin(cmd) ? 'its storage cleared' : 'CLEAR FAILED'));
     await cmd('Page.navigate', { url });
     if (REM) setTimeout(async () => { try { const r = await cmd('Runtime.evaluate', { expression: 'location.href + " secure=" + window.isSecureContext', returnByValue: true }); log('REMOTE page ' + ((r.result || {}).result || {}).value); } catch (e) {} }, 3000);
     // Optional diagnostic before the normal boot wait. Throwing closes this
