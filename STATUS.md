@@ -1,14 +1,18 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T23:31:02Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.29 4.33 5.15
+- State: ALIVE. Updated: 2026-12-22T23:35:18Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.27 5.76 5.60
 
 ## Running now (here)
-- lane PL: openorder-2 (* Planes · fleet fixes) 25ba1db27 running since 23:15Z; genfuel-4 after it.
+- ws515-ab (* Pilot) light probe: side M c87407f6f running since 23:31Z, then side B e511b7e56 -> claude/ci-results-ws515-ab
 - lane HB: reds-ws189-4m-1-hitbox (HITBOX alone, re-run after the OOM) running; then lane DV: the deform-bt1-five MASTER DERIVED for list:38 + list:97 only; then lane T3 (deform-settle-a).
 - ws534-cabin (* Garage, ref 54c8672ed as updated): HANDED to my existing idle helper session (a0-sound-2 helper, no new spawn: all 5 are used) at 23:33Z, as A0 asked through * Garage; it pushes claude/garage-car-5-cooked and claude/ci-results-ws534-cabin.
 - deform-monomain and deform-tipfloat (Deform): their probes are DONE and pushed (part 1 of each); their gates (CLIP, DMGWALL, DMGSKIN, CAGEFIT, JOIN, JOINPARITY, SNAPSHOTS: one master run serves both, same SHA 8dec759d6) wait in the queue below.
     SKIPPED-BROWSER both sides: BETA (boots the real garage through plane_shot.js = headless Chromium).
+
+## OOM 23:32-23:34Z (MY MISTAKE, the second tonight)
+- The kernel killed two OPENORDER shards of openorder-2 (~5 GB each) while my HITBOX re-run (5.5 GB) shared the box with lane PL: the lane's 8 GB check passed between shards. I STOPPED openorder-2 at 23:35Z (run 1 void, claude/ci-results-openorder-2 run1_stopped/) to save the HITBOX re-run, and re-queued openorder-2 then genfuel-4 from scratch.
+- FROM NOW ON ONE HEAVY LANE AT A TIME, in this order: HB (HITBOX re-run) -> DV (bt1-five master 2 planes) -> T3 (deform-settle-a) -> PL2 (openorder-2, genfuel-4) -> the join gates (deform-monomain, deform-tipfloat, one master run). Only light node probes run beside them.
 
 ## OOM 22:44-22:46Z (MY MISTAKE)
 - CONFIRMED VICTIM: reds-ws189-4m-1 HITBOX (killed 22:46:54Z, NO VERDICT). Re-run alone on its ref -> claude/ci-results-reds-ws189-4m-1-hitbox, in lane HB right after deform-bt1-five; lane T3 (settle-a) follows it.
@@ -47,7 +51,7 @@
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
 ## Lanes (each job holds while an INSTANT runs)
-- QUEUED, in order: the join gates for deform-monomain (card 930d13e9b) and deform-tipfloat (card c6e91e1d6) + one master run; ws515-ab (* Pilot: M c87407f6f and B e511b7e56, [build] + tools/_p_ws515.js --csv, one after the other, light).
+- QUEUED after PL2, in order: the join gates for deform-monomain (card 930d13e9b) and deform-tipfloat (card c6e91e1d6) + one master run.
 - PL (* Planes · fleet fixes), after 4m-1, each step waiting for 8 GB free and no CABINFAR running: openorder-2 (25ba1db27) then genfuel-4 (d2924de53). Each: branch built here + its --only list; master 8dec759d6 (committed build) the same list; FAIL rows word for word, branch vs master. genfuel-4 adds the load-door fuel table (litres, tanks and place, fuel kg, take-off kg, CG % MAC) for pc6_skis and every plane-list card whose fuel moves, Beaver row 102 always shown. GENFUEL has no row on master (branch only).
     DECLINED in both: step 1, the commit of the built files and its push to claude/planes-openorder-2 / claude/planes-genfuel-4 (this worker never commits or pushes built files; no new SHA or build id from here - the build id of the uncommitted build is in the log).
 - HB (after bt1-five, waits for 8 GB free): reds-ws189-4m-1-hitbox, then it starts T3.
