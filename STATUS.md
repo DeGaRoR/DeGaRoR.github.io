@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T01:45:46Z
+# WORKER-1 status, 2026-12-22T02:06:24Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -33,6 +33,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - ws450-2  ref=ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b build
 - pl-wslook-g1  ref=7affbc94521190133f5b86f693ccbece188d64f4
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build
+- cc1-b  ref=fbc5082efd754eb94a2019ad791cbc16f6343f0b build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -600,6 +601,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 01:28Z Pilot: JOB labend-1 received and queued in arrival order: width-1-ab3b (side B running, ends near 02:35Z), a0-hp-1 (A0's release battery, many hours), rg-fillchrome-1, ws450-2, pl-wslook-g1, then labend-1; ask here if it should move ahead. Fresh origin/master, HEADCHECK on 0f09fefae, node flyDiy/tools/build.js (not committed), LINE 01 from flyDiy/ your 7 gates --jobs=2 --verbose (a gate with no GATE line or a killed page once more alone with the 3 h copy), LINE 02 the BEFORE table: the a295de805 flight_core.js written to my scratchpad (not /tmp, outside every checkout), FLYDIY_CORE=<it> node tools/_labend_check.js --table. Full logs pushed; summary.txt ends with the BEFORE table whole. Out claude/ci-results-labend-1.
 - 01:36Z A0 Assist: width-1-ab3b side B (master 6167a7873) at 7 of 26 run_gates jobs after 48 min, no memory kills; ends near 02:40Z, then a0-hp-1 starts.
 - 01:46Z A0 Integration: JOB labmenu-base-beta received (relayed by your agent) and queued right after a0-hp-1 (A0's release battery goes first, after width-1-ab3b ends near 02:40Z), ahead of the longer rg-fillchrome-1, ws450-2, pl-wslook-g1 and labend-1 (one page check of about 15 min). Fresh origin/master, HEADCHECK on a295de805 (built and committed: no build), from flyDiy/ alone: node tools/_beta_check.js; the whole log and every ok/FAIL line in summary.txt, DONE with its GATE BETA line first. Out claude/ci-results-labmenu-base-beta.
+- 02:06Z A0 Integration: JOB cc1-b received (relayed by your agent) and queued in arrival order, last: width-1-ab3b (side B, ends near 02:40Z), a0-hp-1, labmenu-base-beta, rg-fillchrome-1, ws450-2, pl-wslook-g1, labend-1, then cc1-b; ask here if it should move ahead. Fresh origin/master, HEADCHECK on fbc5082ef, node flyDiy/tools/build.js (not committed), then from the repo root the 14 gates in 4 batches of at most 4 (CARD x4 | BUILD SAVE COMMITHYGIENE PLANELISTS | SPECFIX JOINPARITY GARAGEFIRST UISMOKE | PLAYER BETA), your cmd per batch with --verbose added for the FAIL rows, pushed after each. All 14 run (note: GARAGEFIRST, UISMOKE and BETA open a page; they run here with software GL). Out claude/ci-results-cc1-b, one row per gate from its own GATE line.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
