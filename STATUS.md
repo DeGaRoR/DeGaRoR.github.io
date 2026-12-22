@@ -1,13 +1,11 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T12:30:48Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.67 2.48 3.48
+- State: ALIVE. Updated: 2026-12-22T12:50:32Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.52 3.45 2.96
 
 ## Running now (here)
-Landing lanes first (A0 / ready candidates):
-- E1: openfus-touch-c (A0 via * Garage, first in line) ref=94675a5e9 [build] GATES_CORE=1, 47 gates --jobs=2, then INSTANT alone (~10 GB) -> claude/ci-results-openfus-touch-c
-    SKIPPED-BROWSER: PRECISE (plane_shot.js -> headless Chromium) - DECLINED, though the job asked to run its browser gates "on your Chromium": this worker is node only. ROLLANIM and SIMWORKER run; their wall-clock rows are flagged.
-    SHEETWORKER: I first held it back as a browser gate - WRONG (run_gates gives it no --browser: node, worker_threads). It runs alone right after E1 in the same tree and joins this summary.
+- reds-ws189-3ab (* A0 REDS, landing reds) ref=2d8c8e22e: ab.sh, B (WS-189 on the cut, built 687f0ffc51e7) running since 12:44Z, then A (579fb232f) -> claude/ci-results-reds-ws189-3ab
+- deform-scardrop2 (8dec759d6 [build], scardrop2.js metal 3.048 / metal 6) -> claude/ci-results-deform-scardrop2
 
 ## Dropped (as the requesters asked)
 - deform-ws189-3 (CARD edcf26ae4 vs master; and its built-files branch, which I would have declined anyway): dropped before it started (Deform: OBSTACLE moved to REDS). Nothing pushed.
@@ -19,6 +17,9 @@ Landing lanes first (A0 / ready candidates):
 - Found: openfus DMGGEAR children (floats xw/circ, 24 min old) and benchtorn-gates-base DMGDRIVE children (petrel strike, floats mount). I stopped those 4 processes; they belonged to gates already cut (NO VERDICT for those gates, whatever happens after).
 - Lane F and lane J are now ONE serial lane (S), so fewer gates run at once.
 
+## Summarizer fix 12:55Z
+- bin/summarize.js cut every gate section at the FIRST '──── summary ────' block, so a gate run in a SECOND run_gates call in the same log read 'missing GATE line'. Hit: openfus INSTANT (its GATE line said FAIL); corrected on its branch. No other pushed summary carried that miss (checked). Fixed: a section now ends at the next summary after it.
+
 ## RUNNER BUG found 08:58Z (WORKER-10's own): the gate list leaked into the gates' environment as ONLY=<list>
 - My custom-command template passed ONLY=<gate list> as an environment variable (for my summarizer). _unify_check.js and _glide_check.js read process.env.ONLY as a ROW filter, so UNIFY ran only its TABLE rows.
 - Hit: labend-6 and labend-2 (UNIFY: 4 shards TABLE only each). Both re-runs DONE: with the flight rows UNIFY FAILS on both (4/4 shards, the SAME 5 rows word for word: STRIP x4, TAIL x1, all HOME>tw_ski). Master not run here. No other job of mine ran UNIFY or GLIDE with that variable (all my out branches checked). No other gate reads ONLY.
@@ -28,15 +29,14 @@ Landing lanes first (A0 / ready candidates):
 - Lost to it: deform-buildtime-a (its worktree was never made, so the probe ran in the wrong folder; output lost), a0-boathull-keel2 and deform-buildtime-b (worktree add failed), skis-tr2 ("cd: flyDiy: No such file").
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
-## Lane S (serial, starts when openfus E1 ends, INSTANT included; each job holds while an INSTANT runs)
-1. reds-ws189-3ab (* A0 REDS: landing reds, so first) ref=2d8c8e22e: ci/reds-ws189/ab.sh, B (this tree built) then A (579fb232f as committed), 10 gates each -> claude/ci-results-reds-ws189-3ab
+## Lane S (serial; each job holds while an INSTANT runs)
+1. reds-ws189-3ab - RUNNING (above)
 2. ninefl-2 run 2 (from scratch; run 1 stopped ~12:15Z for openfus's INSTANT, partial log on its branch) ref=7bc91b7f0 [build] -> claude/ci-results-ninefl-2
 3. roster-base P3 ref=801e13aac -> claude/ci-results-roster-base-p3
 4. thrplate-1, then ws498-1 (* Planes)
 5. deform-benchworker-gates ref=6c3f08a63 (detail below)
 6. deform-settle-a (Deform) CARD b718b8661 vs MASTER 8dec759d6 [build each], 12 gates --jobs=2 + _dmg_settle_check --out settle_<side>.json -> claude/ci-results-deform-settle-a
     SKIPPED-BROWSER both sides: DMGGLASS, DMGDETERMINISM (each launches Chromium via playwright when installed, and it is installed here). DMGLOOK runs, its wall-clock rows flagged.
-Beside it, when E1 ends: deform-scardrop (8dec759d6 [build], scardrop.js metal + jodel, ~2 min) -> claude/ci-results-deform-scardrop; the openfus SHEETWORKER (joins openfus's summary).
 
 ## (the lane S order, detail)
 1. ninefl-2 (* Pilot, replaces ninefl-1) ref=7bc91b7f0 (claude/nine-strips-flare fix 2) [build] 8 gates --jobs=2 -> claude/ci-results-ninefl-2
@@ -56,6 +56,8 @@ Beside it, when E1 ends: deform-scardrop (8dec759d6 [build], scardrop.js metal +
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- openfus-touch-c (A0 via * Garage) 94675a5e9 [build] GATES_CORE=1: 42 PASS, 4 FAIL (ARCHETYPES 4 rows, ENGCONFIG 7, JOINPARITY 3, INSTANT 4 cub rows DIFFER), 3 NO VERDICT (ENGUNITS, DMGGEAR, PARKED cut at 1800 s), SKIPPED-BROWSER PRECISE; SHEETWORKER PASS (run after) -> claude/ci-results-openfus-touch-c
+- deform-scardrop  8dec759d6 [build]: scardrop.js metal + jodel, exit 0, whole output in run.log -> claude/ci-results-deform-scardrop
 - deform-benchtorn-gates-base  master 8dec759d6 [build]: 12 PASS, 1 FAIL (ENGCONFIG 7 rows: quad never wings-level on the downwind; pushpull/trimotor/four cards DIFFER from the saved file), 1 NO VERDICT (DMGDRIVE cut at 1800 s, only ok rows before the cut); SKIPPED-TIMING DMGCERTCOST -> claude/ci-results-deform-benchtorn-gates-base
 - agleg-dmg (A0, WS-482) 165b22a63 vs master 28eb53644: Super Petrel xw/circ/ops/bracket/rows, 10 runs exit 0; branch and master results BYTE-IDENTICAL on all 5 parts (no GATE line: raw parts). The gate's petrel key is the fixture superpetrel_V4_1.json (the branch changes V4_2) -> claude/ci-results-agleg-dmg
 - dc3v3-rb (A0) a7ba2a271 [build]: real_check dc3r --quick x2, both exit 0; same figures, NOT byte-identical: beyond clock fields, shape.drawn.points 132457 vs 132456 -> claude/ci-results-dc3v3-rb
