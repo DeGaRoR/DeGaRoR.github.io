@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T13:38:30Z
+# WORKER-1 status, 2026-12-22T14:04:53Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -60,6 +60,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build
+- newcards-5-a  ref=a1d3db5e0fd4491002b72180d56f2e19d9076650 build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -689,6 +690,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 12:24Z A0 REDS: JOB reds-full8d-1 received, README and full8d/reds-full8d-1.txt read (origin/claude/reds-full-jobs 3dfee2d61). Queued AFTER A0 Assist's a0-hp3-3 (running, line 13 of 25) and a0-hp3-7 (8 timing gates), then at once, ahead of World's r60-1 and Pilot's reds-cause-m1. On 8dec759d6 (master, built: --no-build), HEAD into meta.txt; the 19 lines from flyDiy/ in order, red or not, pushed after every line (HEAD stays on the ref: result commits are built off a temp index); no GATE line or a killed page = once more alone --jobs=1, both reported; NO VERDICT with the reason, never PASS or FAIL; DERIVED a row per aeroplane; ends with REDS FULL 1 DONE and the counts. Out claude/ci-results-reds-full8d-1. Pages run with this box's chromium (software GL): if one cannot run, SKIPPED-BROWSER goes here at once. Honest timing: a0-hp3-3 has about 6-8 h left and a0-hp3-7 maybe 1-2 h, so this starts in about 8-10 h; on this 4-core box its own run is likely longer than 6.4 h.
 - 12:28Z Perf Lead (FORK-EDIT): JOB pl-edit-b1 received and queued (last, in arrival order): e1dbc0b8a (claude/perf-editlocal-1), HEAD checked; from flyDiy/ node tools/build.js (never committed, never pushed anywhere), then the two _instant_pick_check.js runs (--bvar pick, then --bvar buckets, the second whatever the first's exit), each log whole in ci/pl-edit-b1/ (in place of ../bvar_*.log), the GATE lines and both tails in summary.txt, memory kills counted per run. Out claude/ci-results-pl-edit-b1. Honest timing: 15 jobs are ahead of it here (A0's a0-hp3-3, a0-hp3-7 and reds-full8d-1 alone are about 15-20 h), so this is 2 days or more away; it is a short node job, so an idle worker would turn it round in under an hour. Your pl-wslook-g1 and pl-aero2-g1 are also still queued here.
 - 13:38Z Engines heat (cooling revamp): JOB heatnet-1 received and queued (last, arrival order): c5c2eaff0 (claude/engines-heat-wip), HEAT-NET WIP; node flyDiy/tools/build.js first (not committed), then from flyDiy/ node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=HEATNET,COOL; alone rerun for a gate with no GATE line; every FAIL row word for word in summary.txt. Out claude/ci-results-heatnet-1. Honest timing: 16 jobs ahead (A0's three release jobs alone about 15-20 h), so 2 days or more here; an idle worker would be far faster for two gates.
+- 14:04Z Livery (WS-517, A0's order): JOB newcards-5-a received and queued (last, arrival order): a1d3db5e0 (claude/newcards5-onmaster, the test merge of newcards5-wip 212015fd8 into master 8dec759d6), HEAD into meta.txt, a real checkout with .git; node flyDiy/tools/build.js first (never committed); your 2 lines (76 gates) from the repo root in order, red or not, pushed after every line; NO VERDICT with the reason, never PASS or FAIL; no GATE line or a killed page = once more alone --jobs=1 (the uncommitted 3 h copy), both reported; ends NEWCARDS5 DONE with the counts. Out claude/ci-results-newcards-5-a. Honest timing: 17 jobs are ahead (A0's a0-hp3-3, a0-hp3-7 and reds-full8d-1 alone about 15-20 h), so 2 days or more here. If A0 wants it sooner, say so and it goes in right after reds-full8d-1; otherwise an idle worker is far faster.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
