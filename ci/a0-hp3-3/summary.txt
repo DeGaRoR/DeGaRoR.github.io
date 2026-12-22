@@ -18,6 +18,7 @@ LINE 07/26 start 10:25:43, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 07 exit 0, 155 s | 14 GATE lines, 0 FAIL
 LINE 08/26 start 10:30:03, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLOVER,WEIGHT,CITYHOST,ENGDRAWN,METKIT,NEWPLANE,HINGE,DMGPOD,BRAKEDRAW,MAPBAKE,DMGMEMBERS,DMGSKINGPU,SCENERYED,SPECFIX
 LINE 08 exit 1, 616 s | 14 GATE lines, 1 FAIL
+LINE 09/26 start 10:40:22, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BIPLANE,COVERGROW,DMGSKIN,AUDIOENG,TESTFIELD,ENGTORQUE,DMGPLOUGH,POD,DMGFLOATTO,CANDIDATES,KTX2,AUDIO,OBSTACLE,PILOTACT
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -281,20 +282,20 @@ LINE 08 exit 1, 616 s | 14 GATE lines, 1 FAIL
   SCENERYED        FAIL       line 08: GATE SCENERYED: FAIL (1)
         ! 20b ...and with Metlakatla put back under 2500 ms (4155 ms, 442 plots; 3.95 s before G3081 on the flight world)
   SPECFIX          PASS       line 08: GATE SPECFIX: PASS
-  BIPLANE          NOT RUN YET (line 09)
-  COVERGROW        NOT RUN YET (line 09)
-  DMGSKIN          NOT RUN YET (line 09)
-  AUDIOENG         NOT RUN YET (line 09)
-  TESTFIELD        NOT RUN YET (line 09)
-  ENGTORQUE        NOT RUN YET (line 09)
-  DMGPLOUGH        NOT RUN YET (line 09)
-  POD              NOT RUN YET (line 09)
-  DMGFLOATTO       NOT RUN YET (line 09)
-  CANDIDATES       NOT RUN YET (line 09)
-  KTX2             NOT RUN YET (line 09)
-  AUDIO            NOT RUN YET (line 09)
-  OBSTACLE         NOT RUN YET (line 09)
-  PILOTACT         NOT RUN YET (line 09)
+  BIPLANE          RUNNING    (line 09)
+  COVERGROW        RUNNING    (line 09)
+  DMGSKIN          RUNNING    (line 09)
+  AUDIOENG         RUNNING    (line 09)
+  TESTFIELD        RUNNING    (line 09)
+  ENGTORQUE        RUNNING    (line 09)
+  DMGPLOUGH        RUNNING    (line 09)
+  POD              RUNNING    (line 09)
+  DMGFLOATTO       RUNNING    (line 09)
+  CANDIDATES       RUNNING    (line 09)
+  KTX2             RUNNING    (line 09)
+  AUDIO            RUNNING    (line 09)
+  OBSTACLE         RUNNING    (line 09)
+  PILOTACT         RUNNING    (line 09)
   TRAILER          NOT RUN YET (line 10)
   WIPLINE          NOT RUN YET (line 10)
   DMGCOMPOSITE     NOT RUN YET (line 10)
