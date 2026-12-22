@@ -1,0 +1,13 @@
+STEP 1 deform-w4-stick - GATE DMGSETTLE: FAIL (3 FAIL rows)
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.1, -4.0 cm; within +2 / -25)
+  FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.344 m/s)
+No REPORT row. Verdict and rows copied from settle.txt's own lines (line 93: "GATE DMGSETTLE: FAIL").
+
+meta:
+  ref claude/deform-stick-wip 3275ea774e9fbcdb5f9d47bb4c76144e594202a2; worktree git worktree add --detach; git rev-parse HEAD = 3275ea774e9fbcdb5f9d47bb4c76144e594202a2
+  build: cd flyDiy && node tools/build.js -> exit 0 (started 2026-12-22T17:53:13Z)
+  check: node tools/_dmg_settle_check.js > settle.txt 2>&1 -> exit 1; UTC 2026-12-22T17:53:20Z - 2026-12-22T17:57:32Z
+  load: run beside deform-w4-wallfold3 step 2 (the full DMGWALL check on another worktree, par 3) on the same 4-CPU machine, as WORKER-4 asked; load average 3.24 just before the start
+  nproc 4; node v22.24.0
+  chatter.txt follows in the next push.
