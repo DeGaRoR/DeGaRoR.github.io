@@ -1,0 +1,42 @@
+===== LINE 25/26 2026-12-22T16:36:07Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
+=== IMPSHARE ===
+ok   1 shared while the sheet waits for its verdict: hidden with it
+  ok   2 the verdict shows both rows, each at its own size (5, 7)
+  ok   3 shared after the verdict: shown; the uniforms name the sheets (row 2 -> 0, row 3 -> 2)
+  ok   4 a bad sheet hides both, the good retry shows both
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:45307/flyDiy/index.html?gfx=potato
+  .    boot gone after 91 s
+  .    PAGE_RIG ok
+  .    gl ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: materials: the map"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Pacific Airfield Gravel"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"growing the forest 17 / 147"}
+  .    the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"first light 289 / 289"}
+  .    fly check after press 1: sim t -1 -> 0, body fl2 mode-fly
+  .    Go pressed (2 of 8), the cover up 102 s so far
+  .    fly check after press 2: sim t 0.11666666666666609 -> 0.15000000000000077, body fl2 mode-fly
+  .    flying; the aircraft (cgPos) at [-152.14,31.73,618.2]; in the chase frame true {"x":0,"y":0,"z":0.0261,"front":true,"dist":19.15}
+  info 36 rows, 32 sheets, 32 layers held at 512 px; shared: dead_conifer|Coniferous Dead Tree_13/snag; dead_conifer|Coniferous Dead Tree 2_14/snag; dead_deciduous|DeciduousDead1_29/snag; dead_deciduous|DeciduousDead2_28/snag
+  ok   5 4 series draw a sheet already baked, all of them the dead species' stand and snag
+  ok   6 no empty layer held (32 held, 32 used)
+  ok   7 every row names its sheet and keeps its own size and cut (0 / 0 wrong)
+  info dead_conifer|Coniferous Dead Tree_13/snag: colour 0 bytes differ of 25356 drawn, normals 0 of 18865
+  info dead_conifer|Coniferous Dead Tree 2_14/snag: colour 0 bytes differ of 36836 drawn, normals 0 of 27281
+  info dead_deciduous|DeciduousDead1_29/snag: colour 0 bytes differ of 68632 drawn, normals 0 of 63576
+  info dead_deciduous|DeciduousDead2_28/snag: colour 0 bytes differ of 10348 drawn, normals 0 of 7682
+  ok   8 baked afresh, all 4 are the sheets they draw, byte for byte, in both maps
+  ok   9 no page exception (0)
+  .    626 s
+GATE IMPSHARE: PASS
+
+──────── summary ────────
+IMPSHARE  PASS   625.5 s
+total            625.5 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-22T16:46:32Z
