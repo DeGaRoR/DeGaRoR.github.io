@@ -1,0 +1,4 @@
+WORKER-6d note on G2 (exit 1): not an infrastructure fault, so the job was not rerun and no command was changed.
+pilot_one_turnaround.js:20 at 28eb53644 opens flyDiy/builds/cessna172_2026-09-20_corrected.json, which is not in that commit
+(the commit has builds/cessna172r_2026-11-08.json). Its cub and jodel lines were printed before the throw (see G2.log); cessna172 has no line.
+G3 TAXICLEAR's own line: GATE TAXICLEAR: FAIL (11) (whole log in G3-TAXICLEAR-full.log).
