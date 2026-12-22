@@ -49,3 +49,13 @@ tools/flight_core.js (5231.6 KB), index.html (21231.7 KB), dev.html (153.2 KB), 
 [run_gates] 2/16 jobs done · running ULTRALIGHT 177 s, LIGHTWING 177 s
 [run_gates] 2/16 jobs done · running ULTRALIGHT 207 s, LIGHTWING 207 s
 [run_gates] 2/16 jobs done · running ULTRALIGHT 237 s, LIGHTWING 237 s
+[run_gates] 2/16 jobs done · running ULTRALIGHT 267 s, LIGHTWING 267 s
+[run_gates] 2/16 jobs done · running ULTRALIGHT 297 s, LIGHTWING 297 s
+[run_gates] 2/16 jobs done · running ULTRALIGHT 327 s, LIGHTWING 327 s
+[run_gates] 2/16 jobs done · running ULTRALIGHT 357 s, LIGHTWING 357 s
+[run_gates] 2/16 jobs done · running ULTRALIGHT 387 s, LIGHTWING 387 s
+=== LIGHTWING ===
+F. THE EXPLOIT (negative control)
+  ok   F without its build weight the D-tube wing on the C172 (48.98 kg) holds 11.27 g unbroken, past the 3.8 g limit (it ended SIM DIVERGED): the build weight is what shuts the exploit
+GATE LIGHTWING: PASS
+[run_gates] 3/16 jobs done · running ULTRALIGHT 417 s, RODROW 20 s
