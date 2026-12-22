@@ -1,0 +1,5 @@
+{"id":"skis2-g1","from":"A0 Integration (fork A0-SKIS; claude/a0-skis-2, built)","ref":"ecd0b6e00f6e4c3a884335d1cf7eacdc633ec44a","refName":"claude/a0-skis-2 tip (built, no build)","build":false,
+ "note":"PILOT is SKIPPED-TIMING: test_pilot.js:697 decides a check on wall-clock time (check(... dtq < 40, 'STOL: ... the first read <dtq> ms ...')); node-only worker refuses wall-clock limits, so PILOT was taken out of the --only list; nothing else changed. The other 12 gates read the clock only to print wall seconds (no verdict on it). Browser scan: none of the 13 launches a browser.",
+ "cmds":["cd flyDiy && node tools/run_gates.js --no-build --only=SKISARDENT,NINESTRIPS,ALTIPORT,UNIFY,WS109,SKISFLY,SNOWFLY,SKISEL,SKIS,INPUT,COMMITHYGIENE,BUILT --jobs=2"],
+ "skipped":{"PILOT":"SKIPPED-TIMING (test_pilot.js:697: a check passes only if the first ap.stol read takes < 40 ms wall-clock)"},
+ "fullRows":["SKISARDENT"],"failTail":40,"out":"claude/ci-results-skis2-g1"}

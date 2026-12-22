@@ -1,0 +1,5 @@
+{"id":"dc3v3-pics","from":"A0 Integration (the DC-3 v3 card branch with its pictures)","ref":"a7ba2a271394e188b4ae023239ec5098ffba8245","refName":"claude/a0-dc3-v3 (built locally, never committed)","build":true,
+ "note":"BETA is SKIPPED-BROWSER (it boots the real garage in Chrome via tools/plane_shot.js; node-only worker), taken out of the --only list; nothing else changed.",
+ "cmds":["node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=PLANELISTS,MEDIA,PLANEFICHE"],
+ "skipped":{"BETA":"SKIPPED-BROWSER (boots the real garage in Chrome via tools/plane_shot.js; node-only worker)"},
+ "logTxt":true,"out":"claude/ci-results-dc3v3-pics"}
