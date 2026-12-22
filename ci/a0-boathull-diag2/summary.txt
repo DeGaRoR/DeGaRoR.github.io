@@ -1,4 +1,4 @@
-RUNNING a0-boathull-diag2: batch 1 of 1 since 2026-12-22T07:40:39Z
+DONE a0-boathull-diag2 on 7454666e2: 1 commands run (exit codes below)
 G1 exit 0: cd flyDiy && node --max-old-space-size=4096 tools/_diag/boathull_diag2.js
    BOATDIAG2 {"card":"seawind","off":[0.6356,-0.0415],"cg0Join":[1.819,0.7402,0,842.0304],"cgGame":[1.8697,0.7946,0],"dCG":[0.0506,0.0544,0],"mainsJoinY":[0.8238,0.8238],"mainsGameY":[0.8238,0.8238],"mainsJoinX":2.0406,"mainsGameX":2.0406,"hullPosJoin":[2.0406,0.0058,0],"hullPosGame":[2.0406,0.0058,0],"nodesJoin":144,"nodesGame":144,"massJoin":842.0304,"massGame":849.4041}
    BOATDIAG2 {"card":"pylonTractor","off":[1.4471,-0.4603],"cg0Join":[1.0153,1.151,0.0001,912.614],"cgGame":[1.0153,1.151,0.0001],"dCG":[0,0,0],"mainsJoinY":[0.8237,0.8237],"mainsGameY":[0.8237,0.8237],"mainsJoinX":1.262,"mainsGameX":1.262,"hullPosJoin":[1.262,-0.0107,0],"hullPosGame":[1.262,-0.0107,0],"nodesJoin":133,"nodesGame":133,"massJoin":912.614,"massGame":912.614}
