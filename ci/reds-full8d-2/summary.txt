@@ -1,4 +1,4 @@
-reds-full8d-2: line 9/16 in 15:30:44
+reds-full8d-2: line 10/16 in 15:40:46
 reds-full8d-2 (* A0 REDS, the fresh full count of master): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master after hotfix 2, BUILT: no build); list full8d/reds-full8d-2.txt from claude/reds-full-jobs 3dfee2d61, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 1; never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -81,7 +81,7 @@ L09 WINGFLEX         FAIL (1)
 L09 UNIFY            4x FAIL / FAIL / FAIL / FAIL
 L09 WS109            4x PASS / PASS / PASS / PASS
 L09 APSMOOTH         FAIL
-L10 NOCONES          not run yet
+L10 NOCONES          PASS
 L11 DMGCERTCOST      not run yet
 L12 BOOTLIFT         not run yet
 L13 PHONETRIP        not run yet
@@ -123,5 +123,6 @@ note: POSEBACK, GLIDE, GEN, WS109 print two GATE lines, one of information and o
         FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
         FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
         FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.51), hands da/dr/de 73.03/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.73 m (<= 10), 12.68 s never captured (judged)
+== L10.log: ===== LINE 10/16 2026-12-22T15:30:47Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCONES -> ===== EXIT 0 2026-12-22T15:40:46Z
 
-counts so far: PASS 71 / FAIL 6 / NO VERDICT 0
+counts so far: PASS 72 / FAIL 6 / NO VERDICT 0
