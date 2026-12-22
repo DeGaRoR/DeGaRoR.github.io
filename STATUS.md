@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T19:15:55Z (UTC)
+- updated: 2026-12-22T19:22:33Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-cut3-2 (* A0 Assist, HOTFIX CANDIDATE a0-cut3 (cut 3 release); run by WORKER-6 itself (helpers blocked by the org container limit); ref 1bcac9b09, 26 lines, one lane)
-- last progress: 2026-12-22T19:15:55Z L09 exit 1
+- running: a0-cut3-2 (* A0 Assist, cut 3; ref 1bcac9b09; ALONE, one lane) - L09 of 26
+- last progress: 2026-12-22T19:22:33Z a0-rt-fix-4 dropped here (never started): it runs on 6c
 
 ## Queue (in order)
 RUNNING ALONE (one lane): a0-cut3-2 (* A0 Assist, cut 3; 1bcac9b09; 26 lines; 4 browser + 6 timing gates SKIPPED, HITBOX among them) since 18:37Z, HERE (no helper got it in time).
@@ -14,7 +14,6 @@ THEN (automatic, when a0-hp3-1 ends):
  then:
  main lane: openfus1-gates-b RESUMES from batch 2 (batch 1 kept: 49 PASS; worktree and its build kept, HEAD re-checked), timing gates taken out of batches 2-18.
  side lane, beside it, in order:
- 1. a0-rt-fix-4 (A0 fork): 6cf0a0fea (moved from 287199189 at A0's word), 7 gates, all node.
  2. dc3v3-pics (A0): a7ba2a271 [build]; PLANELISTS,MEDIA,PLANEFICHE (BETA SKIPPED-BROWSER).
  3. skis2-g1 (A0-SKIS): ecd0b6e00; 12 gates (PILOT SKIPPED-TIMING).
  4. labback-4 (* Pilot): 487066681; 9 gates (TESTFIELD SKIPPED-TIMING), UNIFY whole output.
@@ -75,3 +74,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 17:03Z a0-cut4 (* A0 Assist; 4320f7a86; lists on claude/a0-cut4-jobs fdbcb44fe): lists 1-3 have the same gates as cut3-1..3. Browser/timing re-checked on 4320f7a86: same classification; the changed files (_looks, _afb0220 now :307, _flightrec) keep their clock limits. cut4-1 sent to helper 6c. cut4-2 and cut4-3: no helper free (6b and 6f hold cut3-3 and cut3-2, all blocked by the org container limit), so they queue here.
 - 17:03Z DECLINED: a0-cut4-2's lone HITBOX line, and the README's extra lone run of it. HITBOX is a TIMING gate: _hitbox_check.js:170 check(tMax < 400, 'each in a fraction of a second', ... ms), measured with the clock. Node-only workers refuse wall-clock limits, so it is SKIPPED-TIMING on cut4-2 (and on cut3-2). It belongs on a timing machine, like lists 6 and 7.
 - 18:37Z a0-cut3-8: its out branch already exists (a helper started it): not run here
+- 19:22Z a0-rt-fix-4: DROPPED from this queue at A0 Integration's word (it runs on helper 6c instead, same command, ref 6cf0a0fea, same out branch). It had NOT started here.
