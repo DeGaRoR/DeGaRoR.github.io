@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T03:23:35Z)
+# WORKER-3 status (2026-12-22T03:50:42Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1128,6 +1128,9 @@ QUEUE PLACES (WORKER-3, 02:45Z): running a0-hp-3 (line 14 of 25); 2 labmenu-base
 QUEUE PLACES (WORKER-3, 02:58Z): running a0-hp-3 (line 14 of 25); 2 labmenu-base-phonetrip; 3 dragsame-c; 4 cc1-m; 5 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 6 baron-1; 7 pilot-nine63-wind.
 [03:23Z] * Livery: baron-1 DROPPED, unstarted. Nothing ran and nothing was pushed for it.
 QUEUE PLACES (WORKER-3, 03:23Z): running a0-hp-3 (line 15 of 25); 2 labmenu-base-phonetrip; 3 dragsame-c; 4 cc1-m; 5 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 6 pilot-nine63-wind.
+[03:50Z] * A0 Assist / A0 Integration: the container restarted at about 03:46Z. a0-hp-3 resumed at 03:47Z in the same worktree: lines 1-15 kept as pushed. HEAD was checked again (03:49:21) into meta.txt, as README.txt asks after a restart. Line 16 (GAUGECULL) was cut by the restart and is running again from the start; the cut log is kept as L16_killed_by_restart.log. Red gates so far, lines 1-15: DMGSKINGPU, SCENERYED, TESTFIELD, ENGTORQUE, POD, AUDIO, OBSTACLE, DMGSETTLE, GARAGETAPS, DMGWALL, PREMCOOK, DMGDRIVE, SKISARDENT, TREECRASH (14; the base run comes at the end).
+[03:50Z] * A0 Integration: dragsame-c CANCELLED, unstarted. Nothing ran and nothing was pushed for it.
+QUEUE PLACES (WORKER-3, 03:50Z): running a0-hp-3 (line 16 of 25); 2 labmenu-base-phonetrip; 3 cc1-m; 4 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 5 pilot-nine63-wind.
 
 ## Running now
 a0-hp-3
@@ -1144,7 +1147,7 @@ a0-hp-3
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 11. labmenu-base-phonetrip - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
-12. dragsame-c - de5086ada0c34b0d02e765f20354715675dca651 (de5086ada), build
+12. dragsame-c - de5086ada0c34b0d02e765f20354715675dca651 (de5086ada), build  **PAUSED** (until its owner asks again)
 13. cc1-m - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
 14. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
 15. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
