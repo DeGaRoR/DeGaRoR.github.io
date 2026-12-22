@@ -1,0 +1,6 @@
+RUNNING a0-boathull-svg
+G1 (not run yet)
+G2 (not run yet)
+G3 (not run yet)
+(no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^BOAT_KEEL_SIDE |restored|cleared)
+files: after/ (0 files, from /tmp/bk/after), before/ (0 files, from /tmp/bk/before)
