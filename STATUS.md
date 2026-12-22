@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T12:19:46Z (UTC)
+- updated: 2026-12-22T12:27:45Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: nine64-c attempt 4 (* Pilot) + openfus-touch-m attempt 2 (A0 via * Garage), both here, 2 jobs each
-- last progress: 12:19Z nine64-c: 8/36 jobs done · running TOUR/2 1065 s, TOUR/3 283 s;  openfus-touch-m: 52/54 jobs done · running CLOUD 489 s; 
-- queue: ninefl-3|* Pilot|received 11:48Z
+- last progress: 12:27Z nine64-c: 9/36 jobs done · running TOUR/3 764 s, UNIFY/0 255 s;  openfus-touch-m: 52/54 jobs done · running CLOUD 969 s; 
+- queue: ninefl-3|* Pilot|received 11:48Z;planes-cabin-1-b1|* Planes|received 12:20Z
 
 ## With helpers / alongside
 - a0-hp3-2 (A0 Assist, LANDING, third cut; 579fb232f, built): its own lane on helper WORKER-7f, cloud session_01RorUqFjAsdcDqrL3Qw17i4, started 09:37Z; out claude/ci-results-a0-hp3-2. SKIPPED-BROWSER (node-only runner, withheld): BETA, LIVERYFRAME (plane_shot.js -> headless Chromium), CLOUDSOFT, TREESHEETS (page_rig.js); more may follow after the helper reads each gate header (page gates -> SKIPPED-BROWSER, fps / wall-clock gates -> SKIPPED-TIMING), named in its summary.txt. All 5 helper sessions are now in use.
@@ -28,3 +28,4 @@
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
 - reds-hp3r-2a (A0 REDS): DROPPED mid-run at 09:48Z on the requester's word (covered by a0-hp3-2); no verdicts
+- planes-cabin-1-b1 (* Planes), PART DECLINED 12:20Z: copying the five built files (index.html, dev.html, sw.js, version.json, tools/flight_core.js) into the results branch - the runner never commits or pushes built files. The build and the five gates run as asked; summary gives the build id and each built file's sha256 instead.
