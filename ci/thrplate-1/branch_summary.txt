@@ -1,0 +1,30 @@
+CREWSKIN FAIL | first failing line: FAIL Cub selftest: edCtl<cageLayer:crew moved 8 mm outboard is found out  (nothing found)
+  FAIL rows (1), word for word:
+    FAIL Cub selftest: edCtl<cageLayer:crew moved 8 mm outboard is found out  (nothing found)
+CREWSYM PASS
+CREWSEATS PASS
+CREWLOAD FAIL | first failing line: FAIL SELF-TEST the mutant without the guard rebuilds on every build (the old loop) and turns A red  (mutant builds 5 in 9 s)
+  FAIL rows (1), word for word:
+    FAIL SELF-TEST the mutant without the guard rebuilds on every build (the old loop) and turns A red  (mutant builds 5 in 9 s)
+SHOULDER PASS
+PILOTS PASS
+SEATS PASS
+CLIP PASS
+FIT PASS
+FITMANUAL PASS
+CAGEFIT PASS
+CABINFAR PASS
+PANEL PASS
+DASH PASS
+PARTS PASS
+NODUMMY PASS
+GEN PASS [4 shards: PASS PASS PASS PASS]
+SKINMAT PASS
+ROLLANIM PASS
+DESIGN PASS
+SAVE PASS
+INPUT PASS
+COMMITHYGIENE PASS
+BUILT PASS
+
+TOTALS: 22 PASS, 2 FAIL, 0 NO VERDICT, 0 SKIPPED (of 24)
