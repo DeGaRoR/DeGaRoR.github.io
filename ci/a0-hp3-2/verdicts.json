@@ -911,8 +911,12 @@
  {
   "id": "GFX",
   "line": 11,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE GFX: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ATMO",
@@ -937,20 +941,32 @@
  {
   "id": "LIGHT",
   "line": 11,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE LIGHT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ROLLANIM",
   "line": 11,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ROLLANIM: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "NACLAG",
   "line": 11,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE NACLAG: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CLOCKBAKE",
@@ -965,8 +981,12 @@
  {
   "id": "DMGHEAL",
   "line": 11,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGHEAL: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SIMDIVERGE",
