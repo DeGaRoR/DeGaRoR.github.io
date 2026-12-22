@@ -2,4 +2,5 @@ SHA 212015fd840ef0dfc7a92f7be92c7afc028c462a (claude/newcards5-wip), HEAD checke
 cmd (in flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=COWL,COOL,JOIN,JOINPARITY,STOL,GEOPARITY,BENCH,DERIVED,UISMOKE,ARCHETYPES,PARTS,GEN,SPECFIX
 (the job's cmd was build.js && run_gates.js --only=<14> --jobs=2: built once, then --no-build; --verbose added for the rows; CARDS left out as a browser gate)
 start 2026-12-22T15:47:17Z
+batch 1 STOPPED by WORKER-9 at 2026-12-22T17:33:27Z: out of memory with 4 DERIVED shards at once (2 per side); b1 re-runs its unfinished gates after a1 ends
 nproc 4, node v22.24.0; run side by side with the other job (2 x --jobs=2 on 4 cores)
