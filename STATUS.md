@@ -1,15 +1,16 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T03:26:47Z (UTC)
+- updated: 2026-12-22T03:36:01Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, BUSY (3 helper sessions running Livery jobs, per the user's "you may spawn new cloud sessions if required, up to 5 more")
+- state: ALIVE, BUSY (4 of 5 allowed helper sessions running Livery jobs, per the user's "you may spawn new cloud sessions if required, up to 5 more")
 
 ## Running
 - deform-cert-b (from * Deform, c5fa383ed claude/deform-cert-wip, built uncommitted): 8 lines through run_gates_long.js, here, one after another. Started 03:22Z. Push after each line. Browser gates DMGCERTCOST, PILOTPAGE, CARDS = SKIPPED-BROWSER.
 - heads-1 (from * Livery): handed to helper session "[CLOUD] WORKER-9 helper: heads-1" (03:26Z). out: claude/ci-results-heads-1
 - garageids-2 (from * Livery): handed to helper "[CLOUD] WORKER-9 helper: garageids-2" (03:26Z). out: claude/ci-results-garageids-2
 - baron-1 (from * Livery): handed to helper "[CLOUD] WORKER-9 helper: baron-1" (03:26Z). out: claude/ci-results-baron-1
+- nine63-d + master-pilotreds (from * Pilot): handed to helper "[CLOUD] WORKER-9 helper: nine63-d + master-pilotreds" (03:36Z). out: claude/ci-results-nine63-d, claude/ci-results-master-pilotreds (TOW, MISSIONFEAS, DESIGNSIM checked node-only)
 (All gates named in the three Livery jobs checked node-only: GARAGEIDS/ENGHEADS/JOINPARITY boot dev.html inside node via _page_node.js.)
 
 ## Queue (in order)
