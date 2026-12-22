@@ -14,3 +14,17 @@ FIX builds/boatlab/twoStep.json joined KEEL {"mode":"joined","n":55,"med":0.0004
 FIX builds/boatlab/twoStep.json raw KEEL {"mode":"raw","n":55,"med":0.0004214936857467322,"p10":-0.02795417255791033,"p90":0.8113778140013612,"hullY":-0.010641927680905994}
 FIX builds/boatlab/fourBare.json joined KEEL {"mode":"joined","n":56,"med":0.0023592695514239592,"p10":-0.005248990767030892,"p90":0.649606813399822,"hullY":-0.010674543233255784}
 FIX builds/boatlab/fourBare.json raw KEEL {"mode":"raw","n":56,"med":0.0023592695514239592,"p10":-0.005248990767030892,"p90":0.649606813399822,"hullY":-0.010674543233255784}
+FIX builds/boatlab/pushAft.json joined KEEL {"mode":"joined","n":22,"med":-0.0003254382014902246,"p10":-0.016643198606990484,"p90":0.0025811727708394683,"hullY":-0.010614735658438512}
+FIX builds/boatlab/pushAft.json raw KEEL {"mode":"raw","n":22,"med":-0.0003254382014902246,"p10":-0.016643198606990484,"p90":0.0025811727708394683,"hullY":-0.010614735658438512}
+FIX builds/candidates/superpetrel_V4_2.json joined KEEL {"mode":"joined","n":36,"med":-0.00018046615606359673,"p10":-0.009929181273497845,"p90":1.0119935487507619,"hullY":0.0028094238024874985}
+FIX builds/candidates/superpetrel_V4_2.json raw KEEL {"mode":"raw","n":36,"med":0.011239495530239285,"p10":0.003054383728384069,"p90":0.04593353834440306,"hullY":0.0028094238024874985}
+MASTER builds/boatlab/aftBlade.json joined KEEL {"mode":"joined","n":53,"med":0.5918528066991366,"p10":0.5729289740993031,"p90":1.1602840033089254,"hullY":-0.010641927680905994}
+MASTER builds/boatlab/aftBlade.json raw KEEL {"mode":"raw","n":53,"med":0.5918528066991366,"p10":0.5729289740993031,"p90":1.1602840033089254,"hullY":-0.010641927680905994}
+MASTER builds/boatlab/seawind.json joined KEEL {"mode":"joined","n":54,"med":0.6456425233502583,"p10":0.6326261463444736,"p90":1.3706208072200674,"hullY":0.005838378359498075}
+MASTER builds/boatlab/seawind.json raw KEEL {"mode":"raw","n":54,"med":0.6456425233502583,"p10":0.6326261463444736,"p90":1.3706208072200674,"hullY":0.005838378359498075}
+MASTER builds/boatlab/pylonTractor.json joined KEEL {"mode":"joined","n":60,"med":0.594874907532315,"p10":0.5895060937074947,"p90":1.3109815998031558,"hullY":-0.010662054150984313}
+MASTER builds/boatlab/pylonTractor.json raw KEEL {"mode":"raw","n":60,"med":0.594874907532315,"p10":0.5895060937074947,"p90":1.3109815998031558,"hullY":-0.010662054150984313}
+MASTER builds/boatlab/be103.json joined KEEL {"mode":"joined","n":53,"med":0.5927464137370673,"p10":0.5824812760947562,"p90":1.0508124512739898,"hullY":-0.010641927680905994}
+MASTER builds/boatlab/be103.json raw KEEL {"mode":"raw","n":53,"med":0.5927464137370673,"p10":0.5824812760947562,"p90":1.0508124512739898,"hullY":-0.010641927680905994}
+MASTER builds/boatlab/tandem.json joined KEEL {"mode":"joined","n":53,"med":0.5925190147105133,"p10":0.5856268401116447,"p90":1.0563218753513406,"hullY":-0.010641725263340618}
+MASTER builds/boatlab/tandem.json raw KEEL {"mode":"raw","n":53,"med":0.5925190147105133,"p10":0.5856268401116447,"p90":1.0563218753513406,"hullY":-0.010641725263340618}
