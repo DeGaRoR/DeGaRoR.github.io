@@ -1,5 +1,5 @@
-RUNNING a0-hp-4: L08 of L26 started 2026-12-22T02:58:10Z
-counts: PASS 69 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 6 / not run yet 51 of 126
+RUNNING a0-hp-4: L09 of L26 started 2026-12-22T03:02:14Z
+counts: PASS 78 / FAIL 5 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 6 / not run yet 37 of 126
 
 == one row per gate (verdict from its own GATE line):
   SCENERYLIGHTS    | PASS   [L04.log]
@@ -72,20 +72,20 @@ counts: PASS 69 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   HULL             | PASS   [L08.log]
   POSEBACK         | PASS   [L08.log]
   DASH             | PASS   [L08.log]
-  AIDS             | (not run yet, line 9)
-  FLIGHTQ          | (not run yet, line 9)
-  WHEELSIZE        | (not run yet, line 9)
-  PILOTCANFLY      | (not run yet, line 9)
-  HOTHIGH          | (not run yet, line 9)
-  PREMISES         | (not run yet, line 9)
-  SKIS             | (not run yet, line 9)
-  BENCH            | (not run yet, line 9)
-  SOFTGROUND       | (not run yet, line 9)
-  TAILSKIN         | (not run yet, line 9)
-  WATERDAMP        | (not run yet, line 9)
-  STAGES           | (not run yet, line 9)
-  FENCES           | (not run yet, line 9)
-  DMGTYRE          | (not run yet, line 9)
+  AIDS             | PASS   [L09.log]
+  FLIGHTQ          | FAIL (1 FAIL rows)   [L09.log]
+  WHEELSIZE        | PASS   [L09.log]
+  PILOTCANFLY      | PASS   [L09.log]
+  HOTHIGH          | PASS   [L09.log]
+  PREMISES         | PASS   [L09.log]
+  SKIS             | FAIL (7 FAIL rows)   [L09.log]
+  BENCH            | FAIL (1 FAIL rows)   [L09.log]
+  SOFTGROUND       | FAIL (17 FAIL rows)   [L09.log]
+  TAILSKIN         | PASS   [L09.log]
+  WATERDAMP        | PASS   [L09.log]
+  STAGES           | PASS   [L09.log]
+  FENCES           | PASS   [L09.log]
+  DMGTYRE          | FAIL (5 FAIL rows)   [L09.log]
   BOATLAB          | (not run yet, line 10)
   GPSFACE          | (not run yet, line 10)
   WATERTANK        | (not run yet, line 10)
@@ -130,3 +130,44 @@ counts: PASS 69 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   CERTPACE         | (not run yet, line 26)
 
 == every FAIL / NO VERDICT row, word for word:
+--- FLIGHTQ: FAIL
+   GATE FLIGHTQ: FAIL (1)
+      FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+--- SKIS: FAIL
+   GATE SKIS: FAIL (7)
+      FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 43a30230c110, 300 steps 3ddbe2e2f99c (base 67eaf6303c49 / 92c4c3242a44 / 4ca749961afd)
+      FAIL builds/jodel_2026-09-20_corrected.json: def 9ea24a29c4b0, sheet 24542910a387, 300 steps 2c75ad35d28f (base 9ea24a29c4b0 / c9f7b25e9ea7 / d2c30578b0e1)
+      FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def 7d28f004b973, sheet 9b678c2015ac, 300 steps dd74c1325864 (base 7d6cae2bf46c / fba08e64edf5 / f3042235f18a)
+      FAIL bugReports/cessnaFloatsWOrks.json: def 57b1004c0db6, sheet bf727e662868, 300 steps ff229c510f70 (base 6a39238b168c / a023941c176e / 3aba2179f974)
+      FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def 2c9a9cf687e9, sheet dbf5cc78c364, 300 steps 95a27a5a8da4 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
+      FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def 0d6b6bcd054c, sheet 60872b323ee6, 300 steps 0f4cad15df68 (base 0d6b6bcd054c / 6682c697af89 / 513022955c4e)
+      FAIL builds/candidates/carbon_cub_ss.json: def 951fb723ce84, sheet ff264874bece, 300 steps 454adf12212b (base 951fb723ce84 / 924834f2cdda / fb7e5546378d)
+--- BENCH: FAIL
+   GATE BENCH: FAIL
+      FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 10; now 10, 11)
+--- SOFTGROUND: FAIL
+   GATE SOFTGROUND: FAIL (17)
+    FAIL A the legacy roll stock:0 ends where master left it - [-23.14935803480735,1.3829161966981824,4.475500146967503] vs [-23.15037761398586,1.3828806457128475,4.471738711860101]
+      FAIL A the legacy roll stock:1 ends where master left it - [-21.728290642817104,1.360486450373176,4.200976471817188] vs [-21.7282671902867,1.3604575999417852,4.201785506094915]
+      FAIL A the legacy roll stock:2 ends where master left it - [-13.606389450536838,1.3307169997618007,5.820410340563764] vs [-13.606440958461443,1.3307080518741041,5.820174195380537]
+      FAIL A the legacy roll stock:3 ends where master left it - [-18.729372163500038,1.3780160127643566,4.491505897811223] vs [-18.72923670033569,1.378012130947012,4.492018321450758]
+      FAIL A the legacy roll stock:4 ends where master left it - [-0.6945219714258732,1.2090871789356916,0.3575702916581332] vs [-0.6944923875486265,1.2090871529092622,0.3573939569792884]
+      FAIL A the legacy roll stock:5 ends where master left it - [-25.588817334031877,1.2306124879279776,4.6752526079790275] vs [-25.589146142309474,1.230550994604815,4.675246113282375]
+      FAIL A the legacy roll stock:6 ends where master left it - [-24.436099518824243,1.4156725266122756,4.90411756102815] vs [-24.43629752818023,1.4156854907069345,4.904050507433613]
+      FAIL A the legacy roll stock:7 ends where master left it - [-18.729372163500038,1.3780160127643566,4.491505897811223] vs [-18.72923670033569,1.378012130947012,4.492018321450758]
+      FAIL A the legacy roll tri:0 ends where master left it - [-20.153748455570252,1.2813475086246033,16.60018654607999] vs [-20.155953725881947,1.281347527043989,16.598132814001907]
+      FAIL A the legacy roll tri:1 ends where master left it - [-19.43436570744995,1.281672420115403,14.866161910109199] vs [-19.436249138098376,1.2816723491092676,14.864224512494346]
+      FAIL A the legacy roll tri:2 ends where master left it - [-12.854579605938325,1.2805646001077844,6.602758688397633] vs [-12.855094994348669,1.2805646035274205,6.601869430556451]
+      FAIL A the legacy roll tri:3 ends where master left it - [-16.739845668898468,1.2811905160603299,10.837045374288332] vs [-16.741020815841487,1.2811907998947656,10.835558977631072]
+      FAIL A the legacy roll tri:4 ends where master left it - [-0.07584836188325418,1.2734406582556126,-0.11258929343182682] vs [-0.07581540431874127,1.2734406552888522,-0.11263526785613587]
+      FAIL A the legacy roll tri:5 ends where master left it - [-21.216612867151575,1.3061484676123263,20.59173826605278] vs [-21.220504040557486,1.3059758405004975,20.58868416978552]
+      FAIL A the legacy roll tri:6 ends where master left it - [-20.48349134884407,1.2809171202681986,17.820980810603466] vs [-20.486195585855725,1.280917090545182,17.81860624150381]
+      FAIL A the legacy roll tri:7 ends where master left it - [-16.739845668898468,1.2811905160603299,10.837045374288332] vs [-16.741020815841487,1.2811907998947656,10.835558977631072]
+      FAIL A all 16 legacy rolls bit-identical to 6ccacc63c - 0 / 16
+--- DMGTYRE: FAIL
+   GATE DMGTYRE: FAIL (5)
+    FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+    FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+    FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.7 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
