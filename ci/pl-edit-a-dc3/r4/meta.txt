@@ -4,3 +4,4 @@ origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 nproc 4; node v22.23.5; ALONE: nothing else runs on WORKER-4 beside it
 build: cd flyDiy && node tools/build.js exit 0, 2026-12-22T22:55:41Z - 2026-12-22T22:55:44Z (not committed)
 check: cd flyDiy && node --max-old-space-size=8192 tools/_instant_pick_check.js --builds dc3 --all  start 2026-12-22T22:55:44Z
+r4 STOPPED by WORKER-4 at 2026-12-22T23:56:13Z on * Perf Lead's request (pl-edit-d0: 'superseded: the harness now checks the old way's spec B against C'); its check was killed after 8 rows. NO VERDICT. Replaced by pl-edit-d0 at 53a1aa716 (--part 0/4).
