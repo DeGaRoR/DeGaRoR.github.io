@@ -631,7 +631,7 @@ function cageJoinSpec(P, M, T) {
                     skin: r3(d.skin), skinL: r3(d.skinL), beam: r3(d.beam), notchAt: r3(d.notchAt), mat: d.mat === 'carbon' ? null : d.mat,
                     ped: null, prot: null, drop: null, time: null, third: null };
         if (d.kind === 'plain') o.ped = r3(d.h); else o.prot = r3(d.prot);
-        if (d.kind === 'retract') { o.drop = r3(d.drop); o.time = 15; }
+        if (d.kind === 'retract') o.drop = r3(d.drop);   // (the cycle: 29c_ski's, by the kit's size - A0-SKIS 22 Dec; was a fixed 15 s)
         const t = SKd.find(u => u.kind === 'T');
         if (t) o.third = { L: r3(t.dims.L), W: r3(t.dims.W), tip: r3(t.dims.tip), at: r3(t.dims.at), skin: r3(t.dims.skin), skinL: r3(t.dims.skinL), ...(t.dims.kind !== 'plain' ? { prot: r3(t.dims.prot) } : {}) };
         spec.gear.ski = o;

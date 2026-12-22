@@ -38,6 +38,9 @@ const SNOW_ALT = 960, SNOW_R = 600;           // the summit's snowfield: the str
 const persona = opt('persona', 'expert');
 // --lineup: the take-off from the line-up (the game's skip to line-up: G3302) - the stand's taxi and its pivot left out
 const LINEUP = argv.includes('--lineup');
+// --trace <prefix> (A0-SKIS 22 Dec): the roll's frames at 10 Hz to <prefix>.<case>.<leg>.tsv (speed, along / across the strip, ground,
+// throttle, brake demand, the ski selector and position, the skis' loads, yields) and every pilot's word in the ARDENT line
+const TRACE = opt('trace', null);
 const legs = opt('legs', 'land,to').split(',');
 const pick = opt('case', 'all');
 const names = pick === 'all' ? Object.keys(CASES) : pick.split(',');
@@ -78,6 +81,7 @@ function fly(cs, leg) {
               mass: +sim.totalM.toFixed(0), fuelL: sim.fuel ? +sim.fuel.litres.toFixed(0) : null, persona };
   let c0 = null, t = 0, ph = null, rollAt = null, offAt = null, screenAt = null, maxSink = 0, maxSoftZ = 0, skiPos = [], vMax = 0;
   let tdAt = null, stopAt = null, lastSay = 0, firstY = null;
+  const trace = [];
   const says = [];
   const tMax = leg === 'land' ? 1500 : 150;
   for (let k = 0; k < tMax * 60; k++) {
@@ -117,6 +121,10 @@ function fly(cs, leg) {
                  clr: +(q[1] - W.terrainH(q[0], q[2])).toFixed(2), ground: +W.terrainH(q[0], q[2]).toFixed(1) },
                  cg: { s: +along(cg[0], cg[2]).toFixed(1), off: +across(cg[0], cg[2]).toFixed(1) }, reason: D.reason || null };
     }
+    if (TRACE && k % 6 === 0 && (leg === 'to' ? ph !== 'CLIMB' : (ph === 'FLARE' || ph === 'ROLLOUT' || ph === 'STOPPED' || ph === 'TAXI'))) {
+      const c = sim.ctl, hh = W.terrainH(cg[0], cg[2]);
+      trace.push([t.toFixed(1), ph, Vg.toFixed(2), along(cg[0], cg[2]).toFixed(1), across(cg[0], cg[2]).toFixed(1), hh.toFixed(2), (+c.thr || 0).toFixed(2), (+c.brake || 0).toFixed(2), c.ski == null ? '-' : c.ski, (+out.ski || 0).toFixed(2), (Array.from(out.skiLoad || [], x => (+x).toFixed(0)).join('/')), D ? D.yields : 0].join('\t'));
+    }
     if (D && D.over) break;
   }
   r.firstYield = firstY;
@@ -140,6 +148,7 @@ function fly(cs, leg) {
     r.stopLeft = stopAt ? +(STRIP.len / 2 - Math.abs(stopAt.s)).toFixed(0) : null;
   }
   r.says = says.slice(-12);
+  if (TRACE) { fs.writeFileSync(TRACE + '.' + cs.name + '.' + leg + '.tsv', 't\tphase\tVg\ts\toff\tground\tthr\tbrake\tskiSel\tski\tskiLoad\tyields\n' + trace.join('\n') + '\n'); r.says = says; }
   return r;
 }
 
