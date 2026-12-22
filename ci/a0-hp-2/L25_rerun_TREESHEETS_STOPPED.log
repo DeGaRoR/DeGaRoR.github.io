@@ -1,0 +1,5 @@
+(STOPPED BY WORKER-2 at A0 Integration's word 06:47Z, 94 s in; its CAP line below is that stop, not a time-out)
+===== ALONE AGAIN 2026-12-22T06:45:47Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
+/tmp/claude-0/s/227682572163/scratchpad/cap.sh: line 6: 19369 Killed                  sleep $T
+CAP: the whole run stopped at 14400 s (2026-12-22T06:47:21Z)
+Terminated
