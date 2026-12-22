@@ -22,3 +22,14 @@ builds/cessna172r_2026-11-08.json                              | HELD — over y
 builds/cessna172r_floats_2026-11-08.json                       | not in this tree
 builds/chinook_2026-09-21_corrected.json                       | HELD | ult 34 % | 27 ms
 builds/cub_2026-09-20.json                                     | HELD | ult 25 % | 49 ms
+builds/cub_2026-09-20_corrected.json                           | HELD | ult 25 % | 38 ms
+builds/jodel_2026-09-20_corrected.json                         | HELD | ult 58 % | 102 ms
+builds/pa18_floats_2026-10-23.json                             | HELD | ult 40 % | 101 ms
+tools/fixtures/build_v7_ultralight_2026-09-05.json             | HELD | ult 23 % | 54 ms
+tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json   | HELD | ult 28 % | 7 ms
+tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json | HELD | ult 97 % | 78 ms
+tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json | HELD | ult 84 % | 39 ms
+tools/fixtures/test_copies/superpetrel_V4_1.json               | BROKE UP at 5.7 g | ult 29 % | 643 ms | #280 wing  compression Lb 2.40e-1 plain 45.4 kN vs limit 42.8 kN
+### 32 files, 1 suspected false breaks
+### probe exit 0
+### command exit 0
