@@ -1,0 +1,7 @@
+reds-hp3t2-tc3 (WORKER-8): GATE TREECRASH per K, from each shard's own GATE line; every FAIL row word for word. No GATE line = NO VERDICT.
+
+build: exit 0, build b84c8a8a5702 (expected build b84c8a8a5702: MATCH)
+K=default: RUNNING
+K=1: PENDING
+
+totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 2 pending (rows: one per shard per K); RUNNING

@@ -1,0 +1,7 @@
+job: reds-hp3t2-tc3 (from * A0 REDS; TREECRASH for hp-test-3)
+ref: 100397105331713cf1e3dd6d800a886c9a5c80e3 (claude/reds-hp3t2)  HEAD: 100397105331713cf1e3dd6d800a886c9a5c80e3  HEAD==ref: YES
+start UTC: 2026-12-22T11:40:58Z  nproc: 4  node: v22.24.0  RAM: 15 GB
+setup: flyDiy/tools/run_gates_long.js made by the usual one-liner (job.gate.timeout || 1800_000 -> 10800_000), uncommitted
+cmd (repo root): BUILD=1 G=TREECRASH RG=run_gates_long.js NOCAP=1 OUT=ci/reds-hp3t2-tc3 bash ci/reds-hp3/run3.sh
+K=1 run: AEROK=1 NODE_OPTIONS=--require=ci/reds-hp3/aerok.js (sets globalThis.FLYDIY_AEROSTEP only; no gate file touched)
+concurrency: started while sidelate-1's two PATCHWORKER re-runs ran (one gate at a time) on this 4-core box
