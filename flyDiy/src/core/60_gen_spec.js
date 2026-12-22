@@ -2271,8 +2271,8 @@ const GEN_COOL = {
   //   cpGill    the gills' hoods add their own suction over a flush opening (Cp - kf sin(theta))
   //   dpNeed    (H1a's one figure, kept for an engine the law below cannot read) the fins' pressure drop, Pa
   //   gap       the propeller's disc stands this far ahead of the cowl's propeller end, m
-  // H1c, THE FINS' PRESSURE DROP PER ENGINE (genHeatDpNeed), at the MAKERS' condition - a standard-day climb - so a hot day
-  // asks more of the openings by itself:
+  // H1c, THE FINS' PRESSURE DROP PER ENGINE (genHeatDpNeed), at the air the HOT climb needs (the installation figure is what
+  // the airframe must give in its certification cooling test, judged hot-day corrected; impact table 2, 22 Dec):
   //   an engine's own GEN_COOL.engines row's dpNeed when a maker gives one; else
   //   AIR-COOLED HEADS: dpRef x (power per cylinder / cylRef) ^ dpExp - anchored on Lycoming's installation figure for
   //     the O-320, 5.5 in H2O = 1370 Pa at 40 hp a cylinder (the O-360's 6.5 in at 45 hp a cylinder gives the exponent

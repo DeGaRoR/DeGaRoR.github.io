@@ -162,7 +162,7 @@ console.log('RING AND BAND (H1b, WS-520 1/1b: the cowl outside its firewall, the
   ok(p.m > 0 && p.m_i[iR] > 0, 'a pusher\'s turned cowl takes its air in by the ring (' + p.m_i[iR].toFixed(3) + ' kg/s)');
 }
 
-console.log('THE FINS\' DROP PER ENGINE (H1c, 5.2-5/6: genHeatDpNeed, the makers\' condition)');
+console.log('THE FINS\' DROP PER ENGINE (H1c, 5.2-5/6: genHeatDpNeed, at the hot climb\'s need)');
 {
   const PP = k => C.POWERPLANTS[k], inH2O = Pa => Pa / 249.09;
   const dp = (k, EF) => { const E = PP(k).engine; return C.genHeatDpNeed({ type: k }, E, E.cooling === 'liquid' ? 'liquid' : 'air', EF || {}); };

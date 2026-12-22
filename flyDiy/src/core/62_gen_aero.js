@@ -996,9 +996,11 @@ function genCoolingOne(S, o, k) {
   // climb needs (GEN_COOL.net.dpNeed: one figure until H1c gives each engine its own); no outlet is sized for you
   const KN = K.net || {};
   const NET = GEN_RULES.heatNet && op.kind === 'measured' && !duct && path !== 'turbine' && path !== 'electric' ? genHeatOpenings(S, op) : null;
-  // (H1c: the engine's own drop, genHeatDpNeed, at the makers' condition - the standard-day climb's need)
-  const DP = NET ? genHeatDpNeed(EN, eng, path, EF) : null, hS = NET ? air(makeAtmos({ dISA: 0 }), 0, climbK, VC, false) : null;
-  const kCore = NET && hS.need > 0 ? 2 * hS.rho * DP.dp / (hS.need * hS.need) : 0;
+  // (H1c: the engine's own drop, genHeatDpNeed, at the air the HOT climb needs - the makers' installation figure is what
+  // the airframe must give in its certification cooling test, judged corrected to the hot day; table 2 showed that setting it
+  // at the standard day's smaller need counts the hot day twice)
+  const DP = NET ? genHeatDpNeed(EN, eng, path, EF) : null;
+  const kCore = NET && h0.need > 0 ? 2 * h0.rho * DP.dp / (h0.need * h0.need) : 0;
   const uz = op.pushes ? 1 : -1;                                  // which way the flight comes along the cowl (its mounting)
   const netCase = (A, h, pFrac, Veas, ground, size) => {
     const rho = A.rho(h), sig = A.sigma(h), Tc = A.T(h) - 273.15;
