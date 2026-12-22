@@ -33,8 +33,19 @@ DMGSKINGPU FAIL | first failing line: FAIL  the shader's mirror = the CPU's exac
 
 TOTALS: 0 PASS, 3 FAIL, 0 NO VERDICT, 0 SKIPPED (of 3)
 --- K=1 ---
-DMGFABRIC NO VERDICT (no section in the log: not run or cut)
-POD NO VERDICT (no section in the log: not run or cut)
+DMGFABRIC PASS
+POD FAIL | first failing line: FAIL cub: no pod - the certificate (7d868309:379128) and 300 flown steps (5949104c) are the base core's, to the bit
+  FAIL rows (6), word for word:
+    FAIL cub: no pod - the certificate (7d868309:379128) and 300 flown steps (5949104c) are the base core's, to the bit
+    FAIL jodel: no pod - the certificate (c3468044:472538) and 300 flown steps (183a4463) are the base core's, to the bit
+    FAIL c172: no pod - the certificate (41e2c3ec:477546) and 300 flown steps (75044baa) are the base core's, to the bit
+    FAIL floats: no pod - the certificate (5ea0640e:501839) and 300 flown steps (42e43c3) are the base core's, to the bit
+    FAIL twinf: no pod - the certificate (f6b6a41f:473239) and 300 flown steps (75894bbb) are the base core's, to the bit
+    FAIL metal: no pod - the certificate (41e2c3ec:477546) and 300 flown steps (75044baa) are the base core's, to the bit
+DMGSKINGPU PASS
+
+TOTALS: 2 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIPPED (of 3)
+--- K=2 ---
 DMGSKINGPU NO VERDICT (no section in the log: not run or cut)
 
-TOTALS: 0 PASS, 0 FAIL, 3 NO VERDICT, 0 SKIPPED (of 3)
+TOTALS: 0 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED (of 1)

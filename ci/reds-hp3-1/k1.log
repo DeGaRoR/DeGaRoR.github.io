@@ -12,3 +12,220 @@
 [run_gates] 1/3 jobs done · running POD 138 s
 [run_gates] 1/3 jobs done · running POD 168 s
 [run_gates] 1/3 jobs done · running POD 198 s
+[run_gates] 2/3 jobs done · running DMGSKINGPU 5 s
+[run_gates] 2/3 jobs done · running DMGSKINGPU 35 s
+[run_gates] 2/3 jobs done · running DMGSKINGPU 65 s
+[run_gates] 2/3 jobs done · running DMGSKINGPU 95 s
+[run_gates] 2/3 jobs done · running DMGSKINGPU 125 s
+[run_gates] 2/3 jobs done · running DMGSKINGPU 155 s
+[run_gates] 2/3 jobs done · running DMGSKINGPU 185 s
+=== DMGSKINGPU ===
+(199 s, 5 builds, damage on; the bound: 0.1 mm, 1 deg)
+Cub:
+  the skin as the snapshot stores it: 9 groups, 64356 vertices (unwelded), 21452 triangles
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 104 broken, 18 frames with a new break, 220 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0278 mm in the world over 3217800 vertex poses on 450 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":1.683,"mesh":"flapR","v":695,"ulpWorld":2.38e-7,"drawn":2.5}); the CPU path's own float32 storage up to 0.0028 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0001 deg (bound 1 deg) (worst {"t":2.35,"mesh":"members","v":9014,"lg":0.7189833007707827,"lt":0.7189833663788722}); 258300 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 162 record-events (58 skipped whole; the weights compared on places bound in both - up to 5833 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 3355 torn (the CPU's full tear 3355): 0 it tore that this still draws (0 more gone here by an event instead), 3352 later (up to 4 frames), 3 earlier; the worst live edge past the bound on any frame 759.1 mm (the CPU's 119.4 mm) [the GPU path's worst: {"frameFromFirstBreak":4,"simT":1.4,"mesh":"flapL","tri":18,"excessMm":759.1,"worldCentroid":[-38.52,305.65,-0.62],"cpuSameFrame":"torn (dead 2)","runFramesGpu":0}]; the longest live edge at the end (the CPU path, any kind): {"over":0.102,"len":0.748,"rest":0.646,"mesh":"skin","tri":1877,"noTear":false,"fabric":true,"held":false,"cov":true} (before the reach fix: {"over":1.897,"len":1.898,"rest":0.001,"mesh":"flapR","tri":277,"noTear":false,"fabric":true,"held":false,"cov":true}); FABRIC held covering (the CPU path): up to 158 triangles held at once (29 before the reach fix, which drew 1898 gone against 1850 now at the end), 30 torn past HELD; the longest a live edge stood past the bound: GPU path 4 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0556 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 1.57 ms (666), on the read-back places 0.38 ms (657); packing the stale places 105.8 ms in all; the CPU riding (what the GPU now does) 19.97 ms a frame; the nodes' frames 0.57 ms a frame; the events 2277.5 ms in all
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a wing member broke), 54 broken, 12 frames with a new break, 219 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0746 mm in the world over 3024732 vertex poses on 423 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":4.767,"mesh":"skin","v":212,"ulpWorld":2.38e-7,"drawn":2.5}); the CPU path's own float32 storage up to 0.0010 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":4.567,"mesh":"members","v":14930,"lg":0.9561179278526887,"lt":0.9561178185950907}); 242802 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 108 record-events (96 skipped whole; the weights compared on places bound in both - up to 5833 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 3000 torn (the CPU's full tear 3001): 1 it tore that this still draws (0 more gone here by an event instead), 3000 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 476.4 mm (the CPU's 438.9 mm) [the GPU path's worst: {"frameFromFirstBreak":76,"simT":2.617,"mesh":"flapR","tri":53,"excessMm":476.4,"worldCentroid":[-69.39,300.77,-2.7],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.074,"len":0.479,"rest":0.405,"mesh":"skin","tri":5266,"noTear":false,"fabric":true,"held":true,"cov":true} (before the reach fix: {"over":5.012,"len":5.384,"rest":0.371,"mesh":"flapR","tri":55,"noTear":false,"fabric":true,"held":false,"cov":true}); FABRIC held covering (the CPU path): up to 1402 triangles held at once (380 before the reach fix, which drew 1368 gone against 1013 now at the end), 739 torn past HELD; the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.1493 mm; at most max(3, 1 %)): 12 exempted; 12 torn later past one period that the CPU tore within 0.2 mm of the bound (float32's reach: up to 7 frames) [{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2742,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0091,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2744,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2745,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2746,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2747,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2748,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2749,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2750,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2751,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2752,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2753,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2755,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0}]; misses (transients between the read-backs, past the bound at most 1 frames on the GPU path) [{"mesh":"ailR","t":79,"frame":253,"overFramesGpu":1}]
+    the cost (node): a check - the full tear 1.71 ms (657), on the read-back places 0.45 ms (657); packing the stale places 26.9 ms in all; the CPU riding (what the GPU now does) 22.95 ms a frame; the nodes' frames 0.25 ms a frame; the events 1437.4 ms in all
+  a nose-over on a 0.35 m stump at 12 m/s: CRASHED (a gear member broke), 24 broken, 11 frames with a new break, 299 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0204 mm in the world over 3732648 vertex poses on 522 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":4.433,"mesh":"skin","v":1748,"ulpWorld":2.38e-7,"drawn":2}); the CPU path's own float32 storage up to 0.0005 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":7.133,"mesh":"skin","v":8205,"lg":1.002968086864606,"lt":1.0029681364919685}); 299628 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 99 record-events (47 skipped whole; the weights compared on places bound in both - up to 5833 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 141 torn (the CPU's full tear 141): 0 it tore that this still draws (0 more gone here by an event instead), 141 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 16.7 mm (the CPU's 10.5 mm) [the GPU path's worst: {"frameFromFirstBreak":175,"simT":5.933,"mesh":"ailR","tri":130,"excessMm":16.7,"worldCentroid":[-20.4,301.13,3.69],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.08,"len":0.726,"rest":0.646,"mesh":"skin","tri":1877,"noTear":false,"fabric":true,"held":false,"cov":false} (before the reach fix: {"over":0.153,"len":0.559,"rest":0.406,"mesh":"ailR","tri":93,"noTear":false,"fabric":true,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0407 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 1.35 ms (900), on the read-back places 0.31 ms (900); packing the stale places 25.8 ms in all; the CPU riding (what the GPU now does) 17.33 ms a frame; the nodes' frames 0.38 ms a frame; the events 372.2 ms in all
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): over on its back: CRASHED (a wing member broke), 69 broken, 10 frames with a new break, 239 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0147 mm in the world over 3089088 vertex poses on 432 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":2.533,"mesh":"members","v":3571,"ulpWorld":0.00000381,"drawn":37.4}); the CPU path's own float32 storage up to 0.0021 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":0.433,"mesh":"ailL","v":481,"lg":0.9990420548134891,"lt":0.9990421077681579}); 247968 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 90 record-events (11 skipped whole; the weights compared on places bound in both - up to 5833 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 4375 torn (the CPU's full tear 4375): 0 it tore that this still draws (0 more gone here by an event instead), 4375 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 1667.3 mm (the CPU's 548.0 mm) [the GPU path's worst: {"frameFromFirstBreak":10,"simT":0.183,"mesh":"skin","tri":1578,"excessMm":1667.3,"worldCentroid":[-6.08,-1.65,1.59],"cpuSameFrame":"torn (dead 2)","runFramesGpu":0}]; the longest live edge at the end (the CPU path, any kind): {"over":0.106,"len":0.751,"rest":0.646,"mesh":"skin","tri":5096,"noTear":false,"fabric":true,"held":false,"cov":true} (before the reach fix: {"over":0.783,"len":0.966,"rest":0.183,"mesh":"skin","tri":5783,"noTear":false,"fabric":true,"held":false,"cov":true}); FABRIC held covering (the CPU path): up to 423 triangles held at once (160 before the reach fix, which drew 1847 gone against 1701 now at the end), 171 torn past HELD; the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0294 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.64 ms (720), on the read-back places 0.16 ms (720); packing the stale places 13.1 ms in all; the CPU riding (what the GPU now does) 9.79 ms a frame; the nodes' frames 0.18 ms a frame; the events 444.3 ms in all
+Jodel:
+  the skin as the snapshot stores it: 8 groups, 67482 vertices (unwelded), 22494 triangles
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 32 broken, 4 frames with a new break, 222 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0272 mm in the world over 2631798 vertex poses on 312 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":1.35,"mesh":"skin","v":7460,"ulpWorld":5.96e-8,"drawn":0.9}); the CPU path's own float32 storage up to 0.0010 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":1.817,"mesh":"members","v":42101,"lg":0.9988333211671309,"lt":0.9988333984605046}); 134316 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 32 record-events (12 skipped whole; the weights compared on places bound in both - up to 6933 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (8 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 205 torn (the CPU's full tear 205): 0 it tore that this still draws (0 more gone here by an event instead), 205 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 103.7 mm (the CPU's 35.0 mm) [the GPU path's worst: {"frameFromFirstBreak":1,"simT":1.317,"mesh":"skin","tri":2472,"excessMm":103.7,"worldCentroid":[-39.03,301.54,-0.77],"cpuSameFrame":"torn (dead 2)","runFramesGpu":null}]; the longest live edge at the end (the CPU path, any kind): {"over":0.026,"len":0.907,"rest":0.881,"mesh":"members","tri":4167,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":0.026,"len":0.907,"rest":0.881,"mesh":"members","tri":4167,"noTear":false,"fabric":false,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0544 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 1.94 ms (592), on the read-back places 0.47 ms (592); packing the stale places 117.5 ms in all; the CPU riding (what the GPU now does) 20.94 ms a frame; the nodes' frames 0.80 ms a frame; the events 1431.0 ms in all
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): over on its back: CRASHED (an impact of 9 g), 30 broken, 2 frames with a new break, 235 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0068 mm in the world over 2766762 vertex poses on 328 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":3.3,"mesh":"members","v":42157,"ulpWorld":0.00000191,"drawn":20.7}); the CPU path's own float32 storage up to 0.0011 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":1,"mesh":"members","v":15009,"lg":0.9766206968065664,"lt":0.9766207683168208}); 141204 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 16 record-events (0 skipped whole; the weights compared on places bound in both - up to 6933 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (8 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 439 torn (the CPU's full tear 439): 0 it tore that this still draws (0 more gone here by an event instead), 439 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 128.4 mm (the CPU's 22.4 mm) [the GPU path's worst: {"frameFromFirstBreak":1,"simT":0.1,"mesh":"skin","tri":2476,"excessMm":128.4,"worldCentroid":[-4.09,0.31,-0.77],"cpuSameFrame":"torn (dead 2)","runFramesGpu":null}]; the longest live edge at the end (the CPU path, any kind): {"over":0.069,"len":0.636,"rest":0.566,"mesh":"members","tri":3593,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":0.077,"len":0.118,"rest":0.041,"mesh":"skin","tri":39,"noTear":false,"fabric":true,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0137 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 1.59 ms (632), on the read-back places 0.40 ms (624); packing the stale places 12.2 ms in all; the CPU riding (what the GPU now does) 20.62 ms a frame; the nodes' frames 0.37 ms a frame; the events 246.5 ms in all
+metal Cessna:
+  the skin as the snapshot stores it: 8 groups, 65676 vertices (unwelded), 21892 triangles
+  a trunk at 30 m/s, the centreline: CRASHED (broke up: the fuselage parted (TPB off the core)), 105 broken, 18 frames with a new break, 223 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0240 mm in the world over 3480828 vertex poses on 424 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":1.667,"mesh":"skin","v":7106,"ulpWorld":4.77e-7,"drawn":7.1}); the CPU path's own float32 storage up to 0.0067 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0001 deg (bound 1 deg) (worst {"t":1.8,"mesh":"members","v":33905,"lg":0.724307662040984,"lt":0.7243075322160012}); 175218 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 144 record-events (59 skipped whole; the weights compared on places bound in both - up to 7037 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (8 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 1560 torn (the CPU's full tear 1560): 0 it tore that this still draws (0 more gone here by an event instead), 1560 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 1802.2 mm (the CPU's 1241.5 mm) [the GPU path's worst: {"frameFromFirstBreak":4,"simT":1.35,"mesh":"flapR","tri":1,"excessMm":1802.2,"worldCentroid":[-37.38,301.8,1.17],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.143,"len":1.718,"rest":1.575,"mesh":"members","tri":1581,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":2.882,"len":3.883,"rest":1.001,"mesh":"skin","tri":4356,"noTear":false,"fabric":false,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0481 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 1.61 ms (600), on the read-back places 0.36 ms (592); packing the stale places 109.6 ms in all; the CPU riding (what the GPU now does) 18.48 ms a frame; the nodes' frames 0.66 ms a frame; the events 1522.9 ms in all
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): over on its back: CRASHED (broke up: the fuselage parted (TPB off the core)), 46 broken, 7 frames with a new break, 235 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0126 mm in the world over 2955420 vertex poses on 360 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":2.1,"mesh":"members","v":41174,"ulpWorld":0.00000763,"drawn":68.5}); the CPU path's own float32 storage up to 0.0057 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0001 deg (bound 1 deg) (worst {"t":2.1,"mesh":"skin","v":1507,"lg":0.7092016126462837,"lt":0.7092016165318321}); 148770 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 56 record-events (107 skipped whole; the weights compared on places bound in both - up to 7037 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (8 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 61 torn (the CPU's full tear 61): 0 it tore that this still draws (0 more gone here by an event instead), 61 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 31.0 mm (the CPU's 30.1 mm) [the GPU path's worst: {"frameFromFirstBreak":91,"simT":1.6,"mesh":"members","tri":9176,"excessMm":31,"worldCentroid":[-44.04,3.29,-1.18],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.037,"len":0.867,"rest":0.83,"mesh":"flapR","tri":1,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":0.037,"len":0.867,"rest":0.83,"mesh":"flapR","tri":1,"noTear":false,"fabric":false,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0252 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 1.70 ms (632), on the read-back places 0.35 ms (624); packing the stale places 16.6 ms in all; the CPU riding (what the GPU now does) 18.71 ms a frame; the nodes' frames 0.60 ms a frame; the events 391.4 ms in all
+Cessna floats:
+  the skin as the snapshot stores it: 9 groups, 72684 vertices (unwelded), 24228 triangles
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 93 broken, 9 frames with a new break, 232 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.1045 mm in the world over 3343464 vertex poses on 414 record-frames (666 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); the worst past 0.1 mm 0.1045 mm {"t":3.95,"mesh":"skin","v":8738,"L":1.01425,"e":0.151,"bound":0.000212,"sumW1":-7.963e-8,"cg":1311.5,"sumWxCg":0.0001044}; worst {"t":3.95,"mesh":"skin","v":8738,"ulpWorld":2.38e-7,"drawn":2.3}); the CPU path's own float32 storage up to 0.0074 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0001 deg (bound 1 deg) (worst {"t":0.85,"mesh":"skin","v":706,"lg":0.7124595480090231,"lt":0.7124594953862619}); 154560 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 81 record-events (60 skipped whole; the weights compared on places bound in both - up to 7982 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 2127 torn (the CPU's full tear 2127): 0 it tore that this still draws (0 more gone here by an event instead), 2127 later (up to 4 frames), 0 earlier; the worst live edge past the bound on any frame 194.3 mm (the CPU's 154.0 mm) [the GPU path's worst: {"frameFromFirstBreak":19,"simT":0.45,"mesh":"flapL","tri":198,"excessMm":194.3,"worldCentroid":[-1.77,-2.05,1296.72],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.067,"len":0.938,"rest":0.871,"mesh":"members","tri":11017,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":0.927,"len":1.097,"rest":0.17,"mesh":"skin","tri":2668,"noTear":false,"fabric":false,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 4 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.2091 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 1.88 ms (702), on the read-back places 0.55 ms (693); packing the stale places 119.8 ms in all; the CPU riding (what the GPU now does) 25.31 ms a frame; the nodes' frames 1.03 ms a frame; the events 1729.4 ms in all
+twin floatplane:
+  the skin as the snapshot stores it: 9 groups, 67212 vertices (unwelded), 22404 triangles
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 3 frames with a new break, 235 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.1370 mm in the world over 2822904 vertex poses on 378 record-frames (3984 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); the worst past 0.1 mm 0.1370 mm {"t":4,"mesh":"skin","v":7280,"L":0.99869,"e":0.063,"bound":0.000277,"sumW1":1.043e-7,"cg":1312.8,"sumWxCg":0.0001369}; worst {"t":4,"mesh":"skin","v":7280,"ulpWorld":5.96e-8,"drawn":0.7}); the CPU path's own float32 storage up to 0.0011 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":0.9,"mesh":"skin","v":8702,"lg":0.9878913782052416,"lt":0.9878914235232017}); 138600 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 27 record-events (20 skipped whole; the weights compared on places bound in both - up to 7197 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 816 torn (the CPU's full tear 816): 0 it tore that this still draws (0 more gone here by an event instead), 816 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 144.7 mm (the CPU's 136.2 mm) [the GPU path's worst: {"frameFromFirstBreak":13,"simT":0.3,"mesh":"skin","tri":2620,"excessMm":144.7,"worldCentroid":[-0.89,-1.77,1293.15],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.034,"len":0.369,"rest":0.334,"mesh":"flapR","tri":377,"noTear":false,"fabric":true,"held":false,"cov":false} (before the reach fix: {"over":0.141,"len":0.201,"rest":0.059,"mesh":"flapR","tri":264,"noTear":false,"fabric":true,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.2740 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 1.80 ms (711), on the read-back places 0.46 ms (702); packing the stale places 96.9 ms in all; the CPU riding (what the GPU now does) 23.79 ms a frame; the nodes' frames 0.98 ms a frame; the events 1364.8 ms in all
+  ok    app.js: the GPU riding (brkGpu) is reached once, inside brkCage past the damage state's guard (nothing broken: it returns first); its program is linked there (at the first break) and by the roll-out's crash prelink (row 14: once a model, the switch respected) - nowhere else
+  ok    no material, program key, define or onBeforeCompile is touched by the GPU riding (app.js G1818 block, skin_gpu.js): the drawn buffers change, never a program
+  ok    skin_gpu.js makes nothing at load (no program, no GL object; node loads it bare)
+  ok    without WebGL2 the program is never made and the CPU rides (no WebGL2)
+  ok    app.js poseModel: a group the wreck rides whole skips its rig row (6 rows: rigs, struts, legs, surfaces, anchored, links) only while the page holds a break, only for an active whole-riding record with its rest normals; nothing broken: every row as the base
+  ok    sim_link.js attach mirrors the view's damage state on the page's sim (saved and given back at detach) and app.js dmgNow reads it first: under the worker the breaks reach the page (GATE DMGPAGEW flies it)
+  ok    RIDE_VS carries the mirror's steps (the 8 slots on the dominant's hemisphere, the normalised turn, the offset turned, the drape, the frame, B^T n)
+  ok    TF-BOUND: three's last ARRAY_BUFFER a drawer's own: no feedback draw writes a buffer bound elsewhere, and three's binding is given back - [{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true}]
+  58/58 checks
+GATE DMGSKINGPU: PASS
+=== DMGFABRIC ===
+(223 s)
+1. the panels
+  ok    cub: 41 covered panels, 50.42 m2, all fabric ({"fabric":41})
+  ok    jodel: 41 covered panels, 45.32 m2, all fabric ({"fabric":41})
+  ok    metal: 44 covered panels, 58 m2, all sheet ({"sheet":44})
+  ok    floats: 40 covered panels, 60.53 m2, all sheet ({"sheet":40})
+  ok    twinFloats: 16 covered panels, 43.2 m2, all fabric ({"fabric":16})
+2. none when intact
+  ok    cub: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    jodel: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    metal: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    floats: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    twinFloats: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+3. the ties in a crash (the certificate stamped)
+  cub trunk25: 4 ties made (fabric), 1 torn (1 at birth), first 0.0598 s after contact, the tears at [2.2616]; held / pieces at 0.5 / 1 / 2 / 4 s: 1/2 1/2 3/4 2/4; the covering took 1.14 kJ
+  ok    cub trunk25: the covering is tied across the parting (4 ties)
+  ok    cub trunk25: no tie before the first break
+  ok    cub trunk25: tension only - never a push, nothing while slack (20656 substeps with ties)
+  ok    cub trunk25: a live tie never past its strain at break (the worst live 11.21 %)
+  ok    cub trunk25: every torn tie tore by strain, past eu over its slack length (the least 379.78 %)
+  ok    cub trunk25: a pair is tied once, ever
+  ok    cub trunk25: the covering HOLDS the struck wing - fewer held pieces than pieces on every frame a tie is live (276 / 276 frames)
+  ok    cub trunk25: read every 1 / 2 / 6 / 30 fixed steps (60 / 30 / 10 / 2 fps) - the same ties, torn at the same instants, the same bits (b82710b73639 b82710b73639 b82710b73639 b82710b73639)
+  cub trunk0: 2 ties made (fabric), 0 torn (0 at birth), first 0.0584 s after contact, the tears at []; held / pieces at 0.5 / 1 / 2 / 4 s: 11/12 13/14 13/14 13/14; the covering took 0.52 kJ
+  ok    cub trunk0: the covering is tied across the parting (2 ties)
+  ok    cub trunk0: no tie before the first break
+  ok    cub trunk0: tension only - never a push, nothing while slack (20962 substeps with ties)
+  ok    cub trunk0: a live tie never past its strain at break (the worst live 7.62 %)
+  ok    cub trunk0: every torn tie tore by strain, past eu over its slack length (the least - (none torn))
+  ok    cub trunk0: a pair is tied once, ever
+  jodel trunk25: 5 ties made (fabric), 5 torn (5 at birth), first 0.0893 s after contact, the tears at [0.0893,0.0893,0.0893,0.0893,0.0893]; held / pieces at 0.5 / 1 / 2 / 4 s: 4/4 4/4 4/4 4/4; the covering took 0.00 kJ
+  ok    jodel trunk25: the covering is tied across the parting (5 ties)
+  ok    jodel trunk25: no tie before the first break
+  ok    jodel trunk25: tension only - never a push, nothing while slack (33077 substeps with ties)
+  ok    jodel trunk25: a live tie never past its strain at break (the worst live 0.00 %)
+  ok    jodel trunk25: every torn tie tore by strain, past eu over its slack length (the least 28.45 %)
+  ok    jodel trunk25: a pair is tied once, ever
+  metal trunk0: 15 ties made (sheet 15), 11 torn (10 at birth), first 0.0816 s after contact, the tears at [0.0816,0.0816,0.1267,0.1267,0.1267,0.1267,0.1267,0.1267,0.1362,0.1362,0.1393]; held / pieces at 0.5 / 1 / 2 / 4 s: 8/10 8/10 8/10 8/10; the covering took 4.27 kJ
+  ok    metal trunk0: the covering is tied across the parting (15 ties)
+  ok    metal trunk0: no tie before the first break
+  ok    metal trunk0: tension only - never a push, nothing while slack (37814 substeps with ties)
+  ok    metal trunk0: a live tie never past its strain at break (the worst live 14.96 %)
+  ok    metal trunk0: every torn tie tore by strain, past eu over its slack length (the least 15.06 %)
+  ok    metal trunk0: a pair is tied once, ever
+4-5. the base's bytes
+  ok    cub t25: damage OFF - the base's bits (5cf495852b9a), no tie store
+  ok    cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (3980ffef0633)
+    cub t25, damage ON: 2 ties made - the run is its own (d42ecf15adca, the base 3980ffef0633)
+  ok    cub t0: damage OFF - the base's bits (aaa8a6439dc3), no tie store
+  ok    cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5c79c5f643b4)
+  ok    cub t0: damage ON, no covered panel parted - the base's bits (5c79c5f643b4)
+  ok    metal t25: damage OFF - the base's bits (57c94f341794), no tie store
+  ok    metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (afc6683be9f2)
+    metal t25, damage ON: 4 ties made - the run is its own (38a2bf082f2a, the base afc6683be9f2)
+  ok    metal t0: damage OFF - the base's bits (16863cc26460), no tie store
+  ok    metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5a88b36e2779)
+    metal t0, damage ON: 4 ties made - the run is its own (44ae99a3d188, the base 5a88b36e2779)
+6. the drawing agrees (the hop)
+  ok    no tie key in a payload before a tie is made (77 payloads)
+  ok    the live and the torn ties reach the page's state on every payload once made (73 payloads, 0 off)
+  ok    a tear is a payload of its own (3)
+  48/48 checks
+GATE DMGFABRIC: PASS
+=== POD ===
+-- the clearance, per build and attitude (the default pod: 2.0 x 0.56 x 0.28 m) --
+  cub    level, tail up 0.0 deg: 0.459 m | three-point, at rest 11.2 deg: 0.190 m | mains 0.000 -> fits
+  jodel  level, tail up 0.0 deg: 0.504 m | three-point, at rest 13.1 deg: 0.222 m | mains 0.211 -> fits
+  c172   level, at rest 0.0 deg: 0.197 m | rotated to the tail strike 15.8 deg: 0.268 m | mains 0.257 -> fits
+  floats at rest on the water 0.0 deg: 0.455 m -> fits
+  twinf  at rest on the water 0.0 deg: 0.297 m -> fits
+  metal  level, at rest 0.0 deg: 0.197 m | rotated to the tail strike 15.8 deg: 0.268 m | mains 0.257 -> fits
+  -- the drag and its cost (measured on each aeroplane's own probe) --
+  cub    CdA 0.0239 m2 (4.1 % of the body) · cruise 112.9 -> 111.9 km/h (-0.90 %) · climb -0.036 m/s · VCruise (clamped) 112.7 -> 112.0 · range 375 -> 372 km
+  jodel  CdA 0.0241 m2 (5.9 % of the body) · cruise 125.8 -> 122.5 km/h (-2.55 %) · climb -0.058 m/s · VCruise (clamped) 127.4 -> 122.4 · range 424 -> 407 km
+  c172   CdA 0.0237 m2 (6.8 % of the body) · cruise 193.5 -> 189.5 km/h (-2.04 %) · climb -0.066 m/s · VCruise (clamped) 194.8 -> 190.4 · range 1250 -> 1222 km
+  floats CdA 0.0238 m2 (5.4 % of the body) · cruise 214.5 -> 211.3 km/h (-1.52 %) · climb -0.066 m/s · VCruise (clamped) 204.1 -> 205.2 · range 104 -> 105 km
+  twinf  CdA 0.0238 m2 (2.4 % of the body) · cruise 141.3 -> 140.2 km/h (-0.78 %) · climb -0.037 m/s · VCruise (clamped) 130.0 -> 131.4 · range 111 -> 112 km
+  metal  CdA 0.0237 m2 (6.8 % of the body) · cruise 193.5 -> 189.5 km/h (-2.04 %) · climb -0.066 m/s · VCruise (clamped) 194.8 -> 190.4 · range 1250 -> 1222 km
+  cub    full 73 kg: CG 24.1 -> 34.0 % MAC, margin 0.163 -> 0.064, the corners' range 24.1-38.5 % (inside), -7 kg against the design gross · bench: POD FITS
+  jodel  full 73 kg: CG 27.4 -> 32.4 % MAC, margin 0.035 -> -0.015, -7 kg against the design gross · bench: POD REFUSED — full, its static margin is -0.01
+  c172   full 73 kg: CG 23.2 -> 23.7 % MAC, margin 0.304 -> 0.298, -87 kg against the design gross · bench: POD FITS
+  floats full 73 kg: CG 30.0 -> 30.9 % MAC, margin 0.209 -> 0.200, -86 kg against the design gross · bench: POD FITS
+  twinf  full 72 kg: CG 31.0 -> 32.1 % MAC, margin 0.145 -> 0.134, 76 kg against the design gross · bench: POD FITS
+  metal  full 73 kg: CG 23.2 -> 23.7 % MAC, margin 0.304 -> 0.298, -87 kg against the design gross · bench: POD FITS
+  the Cub, pod full (73 kg), certified in 31.6 s: the fittings carry 9.7 kg / 9.7 kg / 31.7 kg / 31.7 kg; pod limit share of the node's certified envelope 2 % / 2 % / 14 % / 14 %
+  -- the acceptance leg (5 min, 75 % throttle, HOME + 300 m, calm) --
+  cub    TAS 127.1 / 124.7 / 121.8 km/h · flow 10.89 / 10.89 / 10.89 · range 347 / 340 / 332 km (off / on / full)
+  jodel  TAS 137.7 / 133.6 / 125.2 km/h · flow 10.89 / 10.89 / 10.89 · range 376 / 364 / 342 km (off / on / full)
+  c172   TAS 195.9 / 192 / 189.2 km/h · flow 26.57 / 26.57 / 26.57 · range 1076 / 1055 / 1040 km (off / on / full)
+  -- BELLY-POD-2: the volume the editor sets, mapped by the core (genPodFromVolume) --
+  cub    60 L @0 2.322x0.387x0.194 | 250 L @0 3.666x0.611x0.306 | 60 L @0.5 1.754x0.439x0.219 | 250 L @0.5 2.714x0.678x0.339 | 60 L @1 1.082x0.541x0.271 | 250 L @1 1.843x0.921x0.461
+  jodel  60 L @0 2.43x0.405x0.203 | 250 L @0 3.774x0.629x0.315 | 60 L @0.5 1.772x0.443x0.222 | 250 L @0.5 2.79x0.698x0.349 | 60 L @1 1.085x0.543x0.271 | 250 L @1 1.7x0.85x0.425
+  c172   60 L @0 2.477x0.413x0.206 | 250 L @0 3.587x0.598x0.299 | 60 L @0.5 1.836x0.459x0.23 | 250 L @0.5 2.781x0.695x0.348 | 60 L @1 1.102x0.551x0.275 | 250 L @1 1.723x0.862x0.431
+  floats 60 L @0 2.346x0.391x0.196 | 250 L @0 3.663x0.61x0.305 | 60 L @0.5 1.764x0.441x0.221 | 250 L @0.5 2.746x0.687x0.343 | 60 L @1 1.085x0.542x0.271 | 250 L @1 1.696x0.848x0.424
+  twinf  60 L @0 2.373x0.396x0.198 | 250 L @0 4.146x0.691x0.346 | 60 L @0.5 1.76x0.44x0.22 | 250 L @0.5 3.124x0.781x0.391 | 60 L @1 1.084x0.542x0.271 | 250 L @1 2.101x1.05x0.525
+  metal  60 L @0 2.477x0.413x0.206 | 250 L @0 3.587x0.598x0.299 | 60 L @0.5 1.836x0.459x0.23 | 250 L @0.5 2.781x0.695x0.348 | 60 L @1 1.102x0.551x0.275 | 250 L @1 1.723x0.862x0.431
+  -- the flown pod (61_gen_frame G2678): its nodes, its mass, its members, the step --
+  FAIL cub: no pod - the certificate (7d868309:379128) and 300 flown steps (5949104c) are the base core's, to the bit
+  FAIL jodel: no pod - the certificate (c3468044:472538) and 300 flown steps (183a4463) are the base core's, to the bit
+  FAIL c172: no pod - the certificate (41e2c3ec:477546) and 300 flown steps (75044baa) are the base core's, to the bit
+  FAIL floats: no pod - the certificate (5ea0640e:501839) and 300 flown steps (42e43c3) are the base core's, to the bit
+  FAIL twinf: no pod - the certificate (f6b6a41f:473239) and 300 flown steps (75894bbb) are the base core's, to the bit
+  FAIL metal: no pod - the certificate (41e2c3ec:477546) and 300 flown steps (75044baa) are the base core's, to the bit
+  the drawn pod: cub 0 draws · cub 6 draws, 16890 tris · c172 6 draws, 16970 tris · floats 6 draws, 17010 tris (23962 ms headless)
+  (the flights: 788 s wall on 4 processes; reports/evidence/POD/flights.json)
+  414 checks, 6 failed (222 s)
+GATE POD: FAIL
+(exit code 1)
+
+──────── summary ────────
+DMGSKINGPU PASS   198.9 s
+DMGFABRIC PASS   222.8 s
+POD       FAIL   222.4 s
+total            644.1 s
+wall             644.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
