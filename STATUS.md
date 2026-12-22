@@ -1,16 +1,13 @@
-2026-12-22T22:35:25Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 456/507 at 22:35Z) | gliders-selflw1 since 22:20Z, gliders-aoa1 since 22:29Z, gliders-still-wip + gliders-still-base since 22:34Z HERE (USER-ASKED) | ws526-sea-2 rerun (3600 s cap) since 21:54Z HERE | heat-impact-3 since 21:55Z HERE | ON HELPERS: cards-a4 ; cards-b4 ; cards-ma4 | WAITING FOR A HELPER SLOT (session limit), in this order: pilotreds-8-a, pilotreds-8-m, cards-mb4. To * Pilot: I can't message back; every FAIL row will be word for word in each ci/<id>/summary.txt
-QUEUE PLACES: 1 gliders-still-wip / 2 gliders-still-base / 3 gliders-aoa1 / 4 gliders-selflw1 / 5 ws526-sea-2 / 6 heat-impact-3 / 7 heat-impact-4 (after heat-impact-3) / 8 cards-a4 / 9 cards-b4 / 10 cards-ma4 (helpers) / 11 pilotreds-8-a / 12 pilotreds-8-m / 13 cards-mb4 (waiting for a slot)
+2026-12-22T22:46:13Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 456/507 at 22:46Z) | gliders-selflw1 since 22:20Z HERE (USER-ASKED) | ws526-sea-2 rerun (3600 s cap) since 21:54Z HERE | heat-impact-3 since 21:55Z HERE | ON HELPERS: cards-a4 ; cards-b4 ; cards-ma4 | WAITING FOR A HELPER SLOT (session limit), in this order: pilotreds-8-a, pilotreds-8-m, cards-mb4. To * Pilot: I can't message back; every FAIL row will be word for word in each ci/<id>/summary.txt
+QUEUE PLACES: 1 gliders-selflw1 / 2 ws526-sea-2 / 3 heat-impact-3 / 4 heat-impact-4 (after heat-impact-3) / 5 cards-a4 / 6 cards-b4 / 7 cards-ma4 (helpers) / 8 pilotreds-8-a / 9 pilotreds-8-m / 10 cards-mb4 (waiting for a slot)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 139; every result is on its claude/ci-results-<id> branch)
-cockpitfix-c2 DONE 11:03Z (helper session_01RorUqEA13mJcChuNQU9mQ1) push 1d715160d: 32b72611f 4 PASS / 1 FAIL (DERIVED shard 17/18 list:106 Spitfire WIP; its s1X walk rows the same as on 28eb53644, from a0-hp-5's base log) / 0 NV; re-read here
-- pilotreds-2m-b DONE (helper; push 4f251c4b2; 28eb53644, no build): 1 PASS (ONEWAYLAND) / 16 FAIL / 0 NO VERDICT - verified by WORKER-5 from run.log (every shard; all 61 FAIL rows in summary)
-- newcards-5-b DONE (helper; push 4307baa5c + WORKER-5's 8d2e2e1c9; a1d3db5e0 built): 32 PASS / 5 FAIL (TAKEOFF, TAXICLEAR sh0-2, UNIFY all 4, REALBAND dc3r/archaeo/c172v2, WINGFLEX arch chinook 1.12 %) / 0 NO VERDICT; DERIVED 123,124 PASS - verified from run.log; its summary lacked most FAIL rows -> WORKER-5 added fail_rows.txt (all FAIL rows)
+(last 36 of 142; every result is on its claude/ci-results-<id> branch)
 - wingflex-m1 DONE (here; push 5344070b3; master 8dec759d6, committed build): GATE WINGFLEX: FAIL (1) - FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]; 18 KNOWN; --selftest GATE WINGFLEX: PASS
 - realband-dry-1 DONE (helper; push aa978804d; 86206e6c4 built): line 1 --write wrote 24 figures (pa18f 15, petrel42 9), no GATE line, exit 0; line 2 GATE REALBAND: PASS (18 planes, 0 FAIL rows); baseline diff 61+/26- - verified from the logs
 - boom-bisect-1 DONE (here; push 3fab1f7d0): culprit 4ab3c819d HULL-B50 composite recalibration (carbon k x0.55, lin x0.45; src/core/60_gen_spec.js); parent d8e59d31c GOOD 2.83, culprit BAD 4.20, twice each; stale cores built in the throwaway worktree (noted)
@@ -44,3 +41,6 @@ cockpitfix-c2 DONE 11:03Z (helper session_01RorUqEA13mJcChuNQU9mQ1) push 1d71516
 - dart40-net-1 DONE (here; 824223dcd built): exit 0; blue_plane_4 PASS->FAIL T2 0.799 engine, cure none (0.897); dart40_side_scoops ERR ENOENT - the file is not in that tree
 - gliders-hook1: replaced by gliders-aoa1 before it started (as * Game asked); nothing run
 - gliders-a4 DONE (here; ec83a93c5 built): noline/hook2/hook1/card: all crash, tail beam 535 kink at ~5.5 s, no motion; the line is not the cause
+- gliders-still-base DONE (here; b377e6554 no build): lineup = centre: banks to ~11 deg onto one wingtip skid, no yields/breaks
+- gliders-still-wip DONE (here; 6450ad288 built): x/centre/nolw = base (wingtip, no break); hands: node 133 SK runs away to 35 m/s, tail beam 581 breaks 4.4 s
+- gliders-aoa1 DONE (here; a1e436f97 built): rest w2 banks 10.7 deg no break; ls4 cartow no break, 'LIFT-OFF' at 29.5 s but h 1 to the end; ls4 winch released 374 m, glide, no break; geardip hook rows
