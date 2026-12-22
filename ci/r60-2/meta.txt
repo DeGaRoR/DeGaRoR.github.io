@@ -1,0 +1,28 @@
+JOB r60-2 (World, WS-286: Pacific's paved lane r60 gets "smooth": 9), results branch claude/ci-results-r60-2
+nproc: 4
+node -v: v22.24.0
+
+BRANCH side: requested 46c2248885606682a2ddad0ad1e36565d76c567e
+  git rev-parse HEAD in its worktree: 46c2248885606682a2ddad0ad1e36565d76c567e
+  (one commit on 8dec759d6; git diff --stat HEAD~1: flyDiy/tools/fixtures/island_jolene.json | 1 +, flyDiy/tools/fixtures/scenery_ship_afb39.json | 5 ++++-)
+  build (from flyDiy/): node tools/build.js   -> branch build exit 0   (not committed)
+  gates (from flyDiy/): node tools/run_gates.js --no-build --jobs=2 --only=PREMISES,SCENERYED,MICRO,CONTACT,TERRAINMATCH,PREMRASTER,PREMCOOK,PATCHBOUNDS,AFB0220,TAXICLEAR,PARKED,OBSTACLE,WORLDRENDER,COMMITHYGIENE,BUILT 2>&1 | tee branch_run.log
+  run UTC: 2026-12-22T17:25:44Z -> 2026-12-22T18:05:40Z  (run_gates exit 1)
+  (build started just before the run start; its own start time was not recorded)
+  git status --porcelain after:
+     M flyDiy/dev.html
+     M flyDiy/index.html
+     M flyDiy/sw.js
+     M flyDiy/version.json
+
+MASTER side (only the 8 gates red on the branch): requested 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+  git rev-parse HEAD in its worktree: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+  build (from flyDiy/): node tools/build.js   -> master build exit 0   (not committed); build UTC start 2026-12-22T18:06:10Z
+  gates (from flyDiy/): node tools/run_gates.js --no-build --jobs=2 --only=TAXICLEAR,CONTACT,TERRAINMATCH,SCENERYED,PREMRASTER,PREMCOOK,OBSTACLE,MICRO 2>&1 | tee master_run.log
+  run UTC: 2026-12-22T18:06:13Z -> 2026-12-22T18:37:49Z  (run_gates exit 1)
+  git status --porcelain after:
+    (empty: clean)
+
+Note: World wrote the gates as bare names after run_gates.js; run_gates reads only --only=, so bare names would start
+the whole core battery: WORKER-4 turned them into the --only list above. The branch's git status lines above are the
+build's outputs (index.html, dev.html, sw.js, version.json), lagging the source commit as GATE BUILT reports; nothing in either checkout was committed.

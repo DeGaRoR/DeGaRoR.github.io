@@ -1,0 +1,133 @@
+r60-2 on 46c224888: PASS 7 / FAIL 8 / NO VERDICT 0 of 15 gates; red on the branch only: none (all 8 red gates are also FAIL on master 8dec759d6; at row level PREMCOOK has 12 FAIL rows on the branch only)
+
+Verdicts are read from each gate's own 'GATE <ID>: PASS/FAIL' line(s) in branch_run.log / master_run.log.
+TAXICLEAR runs as 4 shards; the gate is FAIL if any shard's GATE line says FAIL.
+
+== by gate (branch 46c224888 / master 8dec759d6) ==
+PREMISES       branch PASS  [GATE PREMISES: PASS]   master not run (green on the branch)
+SCENERYED      branch FAIL  [GATE SCENERYED: FAIL (1)]   master FAIL [GATE SCENERYED: FAIL (1)]
+MICRO          branch FAIL  [GATE MICRO: FAIL]   master FAIL [GATE MICRO: FAIL]
+CONTACT        branch FAIL  [GATE CONTACT: FAIL]   master FAIL [GATE CONTACT: FAIL]
+TERRAINMATCH   branch FAIL  [GATE TERRAINMATCH: FAIL]   master FAIL [GATE TERRAINMATCH: FAIL]
+PREMRASTER     branch FAIL  [GATE PREMRASTER: FAIL]   master FAIL [GATE PREMRASTER: FAIL]
+PREMCOOK       branch FAIL  [GATE PREMCOOK: FAIL]   master FAIL [GATE PREMCOOK: FAIL]
+PATCHBOUNDS    branch PASS  [GATE PATCHBOUNDS: PASS]   master not run (green on the branch)
+AFB0220        branch PASS  [GATE AFB0220: PASS]   master not run (green on the branch)
+TAXICLEAR      branch FAIL  [GATE TAXICLEAR: FAIL (9) | GATE TAXICLEAR: FAIL (1) | GATE TAXICLEAR: FAIL (1) | GATE TAXICLEAR: PASS]   master FAIL [GATE TAXICLEAR: FAIL (9) | GATE TAXICLEAR: FAIL (1) | GATE TAXICLEAR: FAIL (1) | GATE TAXICLEAR: PASS]
+PARKED         branch PASS  [GATE PARKED: PASS]   master not run (green on the branch)
+OBSTACLE       branch FAIL  [GATE OBSTACLE: FAIL]   master FAIL [GATE OBSTACLE: FAIL]
+WORLDRENDER    branch PASS  [GATE WORLDRENDER: PASS]   master not run (green on the branch)
+COMMITHYGIENE  branch PASS  [GATE COMMITHYGIENE: PASS]   master not run (green on the branch)
+BUILT          branch PASS  [GATE BUILT: PASS]   master not run (green on the branch)
+
+== FAIL rows of each red gate, compared word for word ==
+(a FAIL row is a line starting 'FAIL' or, in SCENERYED, '!'; copied word for word)
+
+--- SCENERYED: branch 1 FAIL rows, master 1; on both 0, only on the branch 1, only on master 1
+ on both:
+   (none)
+ only on the branch:
+   ! 20b ...and with Metlakatla put back under 2500 ms (3387 ms, 442 plots; 3.95 s before G3081 on the flight world)   [differs from a master row only in numbers]
+ only on master:
+   ! 20b ...and with Metlakatla put back under 2500 ms (3670 ms, 442 plots; 3.95 s before G3081 on the flight world)   [differs from a branch row only in numbers]
+
+--- MICRO: branch 1 FAIL rows, master 1; on both 1, only on the branch 0, only on master 0
+ on both:
+   FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+ only on the branch:
+   (none)
+ only on master:
+   (none)
+
+--- CONTACT: branch 7 FAIL rows, master 7; on both 6, only on the branch 1, only on master 1
+ on both:
+   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+   FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+   FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+   FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+   FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+ only on the branch:
+   FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473174 <= 8301)   [differs from a master row only in numbers]
+ only on master:
+   FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)   [differs from a branch row only in numbers]
+
+--- TERRAINMATCH: branch 15 FAIL rows, master 15; on both 15, only on the branch 0, only on master 0
+ on both:
+   FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+   FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+   FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+   FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+   FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+   FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+   FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+   FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+   FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+   FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+   FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+   FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))
+   FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
+   FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+ only on the branch:
+   (none)
+ only on master:
+   (none)
+
+--- PREMRASTER: branch 1 FAIL rows, master 1; on both 1, only on the branch 0, only on master 0
+ on both:
+   FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+ only on the branch:
+   (none)
+ only on master:
+   (none)
+
+--- PREMCOOK: branch 13 FAIL rows, master 1; on both 1, only on the branch 12, only on master 0
+ on both:
+   FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+ only on the branch:
+   FAIL default: the record is the one cooked (3cbd787043a87d5b / f76d6c91f19f5f77)
+   FAIL default: the placements hash as cooked - 568 things, 68874e9d5e5172fe / 0c758236f5f9b028
+   FAIL default: every place cell as cooked, byte for byte (78 cells, 1 differ)
+   FAIL default: the tallies as cooked, byte for byte (568 entries, e52df381892e8e1c)
+   FAIL town: the record is the one cooked (aeeaec3a7ee09e23 / 53a4dad4762c267e)
+   FAIL town: the placements hash as cooked - 1052 things, 6329ac294ab9bf36 / 2cbbf5fe89cbd716
+   FAIL town: every place cell as cooked, byte for byte (107 cells, 1 differ)
+   FAIL town: the tallies as cooked, byte for byte (1052 entries, e2e1f7a43790739d)
+   FAIL every raster cell as cooked: its signature and its bytes (973 cells, 4 differ)
+   FAIL default: every cooked cell of the variant taken (774 taken, 117 refused; 776 cooked, 115 of the other variant's to refuse)
+   FAIL nothing baked under the cook, only decoded (49145 tiles decoded in 2667 ms, 0.054 ms a tile; 416 baked)
+   FAIL default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (568 things, hash 68874e9d5e5172fe / 0c758236f5f9b028, 1 cells differ; 23.2 s)
+ only on master:
+   (none)
+
+--- TAXICLEAR: branch 11 FAIL rows, master 11; on both 11, only on the branch 0, only on master 0
+ on both:
+   FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+   FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+   FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+   FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+   FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+ only on the branch:
+   (none)
+ only on master:
+   (none)
+
+--- OBSTACLE: branch 1 FAIL rows, master 1; on both 1, only on the branch 0, only on master 0
+ on both:
+   FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+ only on the branch:
+   (none)
+ only on master:
+   (none)
+
+== SKIP rows ==
+branch: none printed as SKIP
+master: none printed as SKIP
+(not a SKIP row, for the record: CONTACT prints an 'ok' row on both sides: "ok   skipped by its own id, 13/31 does not answer for itself  (null)")
