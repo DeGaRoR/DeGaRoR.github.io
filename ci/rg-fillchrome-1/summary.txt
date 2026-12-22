@@ -1,0 +1,18 @@
+rg-fillchrome-1 (World rocks and ground, TREE-ROWS Chrome proof for A0, no gates): A 5a1264c35 (claude/tree-rows-1) and B b280efcf1 (claude/tree-walk-2), each built in its own worktree (not committed); probe from 4b094f12f; runs A, B, A, B alone, software GL; in progress.
+
+HEADCHECK git rev-parse HEAD = 4b094f12f9ef140389e39a4f61a9b885ce24f6b8 = the job's ref 4b094f12f9ef140389e39a4f61a9b885ce24f6b8
+LINE 01/6 start 09:23:08: the probe copied outside the checkouts; builds A 5a1264c35 and B b280efcf1 each in its own detached worktree, HEAD checked, built (not committed); bench_eval copies with the soft-GL flags
+probe copy /tmp/claude-0/s/347597138356/scratchpad/fc/probe_fillchrome.js, git blob 3178f3a2a5be318c001e8c679ba82a7e5dee7b77
+BUILD A HEAD 5a1264c357137af6466e1c492ca6ba86ff76a152, checked
+BUILD A build exit 0 | "build":"43250351436d"
+BUILD B HEAD b280efcf1eb879d69a120e79fcc52135c5207592, checked
+BUILD B build exit 0 | "build":"5801289c7b8b"
+LINE 01 exit 0, 36 s | 2 builds, 2 bench_eval copies (flags added: --use-angle=swiftshader --use-gl=angle --enable-unsafe-swiftshader, as page_rig soft; --no-sandbox comes from the box's google-chrome wrapper)
+
+# per run (the JSON whole in <run>.json; stderr in <run>.err)
+  run1_A (build A): NOT RUN YET
+  run1_B (build B): NOT RUN YET
+  run2_A (build A): NOT RUN YET
+  run2_B (build B): NOT RUN YET
+
+# whole.walkMsPerGen: A mean - (of 0), B mean - (of 0); A minus B: not yet
