@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 14:51Z
+# WORKER-2 status, 2026-12-22 15:04Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -661,11 +661,12 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - rg-treerows-5 DONE on HELPER-E (it had started before the drop): claude/ci-results-rg-treerows-5 0a5f02a85: A PASS 11 / FAIL 1 / NO VERDICT 0, FRAMECOST FAIL (19), nothing else red so no B run. * World rocks & ground: it ran once; WORKER-9's rg-treerows-6 may be dropped or kept, your call. HELPER-E finished all 5 lines
 - 14:24 check: still running: HELPER-A nine64-b, HELPER-C dc3v3-b then dc3v3-n (nothing pushed yet), HELPER-G reds-full8d-2 line 8/16 (PASS 67 / FAIL 2). a0-hp3-4 here: line 16/26 done 14:22 (ARCHETYPES red), PASS 98 / FAIL 16. HELPER-H (pl-edit-m1) and ws519-shots wait for a free slot
 - rufusw1-2 (* Pilot, WS-515: Cabin Strip circuit w1->w1 from the stand, game day + calm, master 8dec759d6, no build) queued here after ws519-shots (both after a0-hp3-4)
+- * Pilot's 8 red jobs (red-route-b/m, red-lineup-b/m, red-apsmooth-b/m, red-missionfeas-b/m; B built here, A master no build) are ready in the kit as 4 helper lists (I-L, a B/A pair each; rufusw1-2 rides with K, ws519-shots with L). NOT started yet: the cloud session limit is reached (HELPER-H has waited since 12:29); finished helpers must be archived first, which waits on the user. Not run on this box beside a0-hp3-4 (one lane: its timing gates)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | ws519-shots |  |
+| 1 | rufusw1-2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
