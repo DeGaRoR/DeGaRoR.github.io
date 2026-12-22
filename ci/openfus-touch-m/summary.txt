@@ -96,3 +96,19 @@ SKINMAT PASS
 
 totals: 42 PASS, 3 FAIL, 4 NO VERDICT, 0 SKIPPED of 49
 run_gates exit code 1
+
+notes on the main run (WORKER-7):
+PRECISE SKIPPED-BROWSER  (withheld before the run: tools/plane_shot.js boots headless Chromium) -> of the 50 gates asked: 42 PASS, 3 FAIL, 4 NO VERDICT, 1 SKIPPED-BROWSER
+CLOUD    NO VERDICT = CUT: the run's 1800 s per-job timeout (ETIMEDOUT) stopped it while it walked the presets (potato 387 s, retro 345 s, current 328 s, gamer 359 s passed; ultra not reached). Not a FAIL.
+DMGGEAR  NO VERDICT = CUT: ETIMEDOUT at 1800 s (the row's own wall is 1800 s, so the cloud CPU had no head-room). Not a FAIL.
+INSTANT  NO VERDICT = OOM: killed by the kernel at 10:41Z (8.2 GB RSS while nine64-c's gates shared the 15 GB container). Not a FAIL.
+INSTANTREL NO VERDICT on 2 of 3 shards = OOM: two shards killed by the kernel (~11:47Z and ~11:56Z, ~6 GB RSS each); the third shard printed GATE INSTANTREL: PASS. The "shard partition disagrees" line follows from the two dead shards. Not a FAIL.
+the browser watchdog stopped nothing in this run.
+FAILs are the gates' own: ARCHETYPES (shards 2/4 and 3/4: Caravan-alike, Archaeopteryx-alike, LS4-alike circuits), ENGCONFIG (quad never wings-level; the three cards DIFFER from the saved files), JOINPARITY (metal Cessna and twin floatplane node mass vs the page capture of 2026-12-08).
+reruns: INSTANT, INSTANTREL, DMGGEAR and CLOUD go again ALONE (--jobs=1, with a 10800 s timeout), in that order, after the main run; their log is ci/openfus-touch-m/rerun.log and their verdicts are appended below as each ends.
+
+rerun verdicts (alone, --jobs=1, 10800 s timeout), from each gate's own GATE line:
+INSTANT  RUNNING
+INSTANTREL  (not started)
+DMGGEAR  (not started)
+CLOUD  (not started)

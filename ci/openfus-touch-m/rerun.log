@@ -1,0 +1,2 @@
+##### RERUN INSTANT alone, --jobs=1, timeout 10800 s (run_gates_long.js = run_gates.js with the default timeout 1800_000 -> 10800_000), start 2026-12-22T12:44:41Z
+##### cmd: cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --jobs=1 --no-build --only=INSTANT
