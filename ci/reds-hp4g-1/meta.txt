@@ -1,0 +1,10 @@
+job: reds-hp4g-1 (from * A0 REDS)
+UTC start: 2026-12-22T02:58:36Z
+nproc: 4
+node: v22.24.0
+per side (from <worktree>/flyDiy, committed build, no build): node tools/run_gates.js --no-build --jobs=2 --verbose --only=AUDIO,MICRO,OBSTACLE
+GARAGETAPS: SKIPPED-BROWSER (dropped from --only: this worker is NODE ONLY)
+worktrees: /tmp/claude-0/s/877877209957/scratchpad/w_<sha> (in place of /tmp/w_<sha>)
+a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 start 2026-12-22T02:58:36Z
+a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 end 2026-12-22T03:04:09Z
+28eb53644d1633992c9a4fd50a2f758dd4221a6e start 2026-12-22T03:04:09Z
