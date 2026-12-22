@@ -1,9 +1,12 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T18:14:07Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.52 5.46 6.96
+- State: ALIVE. Updated: 2026-12-22T18:24:45Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 9.54 7.42 6.79
 
 ## Running now (here)
+- deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, side by side, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 each (run_gates builds) -> claude/ci-results-deform-bt1-five
+    SKIPPED-BROWSER both sides: BETA (boots the real garage through plane_shot.js = headless Chromium).
+- reds-ws189-k125 (* A0 REDS) ref=e766b0703: ksweep.sh K=1.25 x drift 1.0..2.0 under V7 -> claude/ci-results-reds-ws189-k125
 
 ## MY MISTAKE 17:52Z: a stray branch claude/ci-results-deform-x
 - A typo in a push command also pushed reds-ws189-d-a's result commit (d9ffe5292) to a NEW branch, claude/ci-results-deform-x. It is NOT a Deform job: it is the same commit as claude/ci-results-reds-ws189-d-a, nothing else. The git proxy refuses deletes here (HTTP 403), so it stays; anyone may ignore it or delete it.
@@ -53,6 +56,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-benchworker-gates (Deform, WS-513) 6c3f08a63 [build]: 15 PASS, 1 FAIL (ENGCONFIG, the same 7 rows as on master word for word); DMGDRIVE PASS (cut on master); SHEETWORKER PASS; _benchtorn_check --selftest PASS; SKIPPED-TIMING BENCHTIME, DMGCERTCOST; built-files branch DECLINED -> claude/ci-results-deform-benchworker-gates
 - reds-ws189-w-2 (* A0 REDS) aa41126d8: V2 PASSES OBSTACLE at wall throttle 0.30/0.35/0.40/0.45; at 0.25 two rows FAIL (no-wall roll-through 70.9 m; the wall row 1.67 m/s) -> claude/ci-results-reds-ws189-w-2
 - reds-ws189-d-a (* A0 REDS) f7709d8b3: V0 FAIL only at D1.5 (beam climb 0.06 m); V1 and V5 PASS at D1.25-1.75, FAIL at D1.0 (beam lower wing 0.29 m) and D2.0 (beam climb 0.01 m) -> claude/ci-results-reds-ws189-d-a
 - roster-base (merged) 801e13aac: P1 30 PASS/6 FAIL/2 NO VERDICT, P2 31 PASS/7 FAIL, P3 27 PASS/9 FAIL, P4 18 shards 16 PASS/1 FAIL/1 cut; each part's files under ci/roster-base/<part>/ -> claude/ci-results-roster-base
