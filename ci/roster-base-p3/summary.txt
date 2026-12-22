@@ -1,6 +1,6 @@
 RUNNING (partial)
 PILLAR NO VERDICT (no section in the log: not run or cut)
-PILOT NO VERDICT (no section in the log: not run or cut)
+PILOT PASS [3 shards: PASS PASS PASS]
 PILOTCANFLY NO VERDICT (no section in the log: not run or cut)
 PILOTS NO VERDICT (no section in the log: not run or cut)
 PLAN NO VERDICT (no section in the log: not run or cut)
@@ -39,4 +39,4 @@ NACELLE NO VERDICT (no section in the log: not run or cut)
 REALBAND NO VERDICT (no section in the log: not run or cut)
 TAKEOFF NO VERDICT (no section in the log: not run or cut)
 
-TOTALS: 0 PASS, 1 FAIL, 35 NO VERDICT, 0 SKIPPED (of 36)
+TOTALS: 1 PASS, 1 FAIL, 34 NO VERDICT, 0 SKIPPED (of 36)
