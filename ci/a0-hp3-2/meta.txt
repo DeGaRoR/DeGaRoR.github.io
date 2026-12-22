@@ -35,3 +35,4 @@ Exact commands: see the first line of each lineN.log; the job's own list is copi
 2026-12-22T12:59:32Z line16 start: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RETRACT -> line16.log
 2026-12-22T13:09:15Z line16 end rc=0
 2026-12-22T13:09:18Z line17 start: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT -> line17.log
+2026-12-22T13:19:23Z line17 end rc=0
