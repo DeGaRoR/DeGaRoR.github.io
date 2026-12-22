@@ -1,0 +1,4 @@
+$ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,GARAGERES,LINKFLEX,JOINPARITY,COVERBOOT
+# UTC start 2026-12-22T21:25:19Z
+=== COVERIDLE ===
+GATE COVERIDLE: PASS

@@ -3910,3 +3910,8 @@ wall            1694.7 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ## LINE EXIT CODE 1 at 2026-12-22T21:25:17Z
+=================== line-11.log
+$ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,GARAGERES,LINKFLEX,JOINPARITY,COVERBOOT
+# UTC start 2026-12-22T21:25:19Z
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
