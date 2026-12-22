@@ -590,3 +590,9 @@ SHARD 2/3: 4 of 13 heavy jobs
 [run_gates] 24/44 jobs done · running TAXICLEAR/3 603 s, STICKERFIT 130 s
 [run_gates] 24/44 jobs done · running TAXICLEAR/3 633 s, STICKERFIT 160 s
 [run_gates] 24/44 jobs done · running TAXICLEAR/3 663 s, STICKERFIT 190 s
+[run_gates] 24/44 jobs done · running TAXICLEAR/3 693 s, STICKERFIT 220 s
+[run_gates] 24/44 jobs done · running TAXICLEAR/3 723 s, STICKERFIT 250 s
+[run_gates] 24/44 jobs done · running TAXICLEAR/3 753 s, STICKERFIT 280 s
+[run_gates] 24/44 jobs done · running TAXICLEAR/3 783 s, STICKERFIT 310 s
+[run_gates] 25/44 jobs done · running TAXICLEAR/3 813 s, SIMWORKER 13 s
+[run_gates] 25/44 jobs done · running TAXICLEAR/3 844 s, SIMWORKER 43 s
