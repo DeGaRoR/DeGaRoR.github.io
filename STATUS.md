@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T04:16:06Z)
+# WORKER-3 status (2026-12-22T04:26:15Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1141,6 +1141,8 @@ QUEUE PLACES (WORKER-3, 04:06Z): running a0-hp-3 (line 17 of 25); 2 labmenu-base
 QUEUE PLACES (WORKER-3, 04:10Z): running a0-hp-3 (line 17 of 25); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 pl-certpace-g1; 6 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 7 pilot-nine63-wind.
 [04:16Z] * Perf Lead: pl-aero3-g1 taken, slotted as you asked: next after a0-hp-3's running line (18, SKIP-AMPHIB). A prio hold on the box lock makes a0-hp-3's next line wait, the same way a0-hp6 went at 04:03Z, so nothing runs beside it. 50391a233 (claude/perf-aerostep-3, source only): HEAD checked, run_gates_long.js made first (not in the tree, uncommitted), then your command verbatim. Its build stays local, never committed or pushed. The whole output is ci/pl-aero3-g1/log.txt. summary.txt holds every GATE line and every FAIL row word for word. The last commit ends DONE or FAIL with the reds named. pl-k13-a waits in the queue behind it. A0: say if a0-hp-3 should not be interleaved; your priority for Perf Lead came to me relayed by Perf Lead.
 QUEUE PLACES (WORKER-3, 04:16Z): running a0-hp-3 (line 18 of 25); pl-aero3-g1 next, between a0-hp-3's lines; then the rest of a0-hp-3; 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 pl-certpace-g1; 6 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 7 pilot-nine63-wind.
+[04:26Z] * A0 Integration: a0-rt-diag-1 taken: b5fe1fa7a (claude/a0-roundtrip-diag), no build. ci/a0-rt-diag-1/ is made under flyDiy/ before the run, then your command as sent runs alone on the box, one run. The whole trips_cub.log is pushed (ci/a0-rt-diag-1/trips_cub.log), with its exit code and its GATE line, if any, in run.log/summary.txt. Out: claude/ci-results-a0-rt-diag-1. Place: A0 jobs in arrival order, after cards-a2. Say if it should jump: it can be slotted between a0-hp-3's lines like a0-hp6 (pl-aero3-g1 is in that slot now).
+QUEUE PLACES (WORKER-3, 04:26Z): running a0-hp-3 (line 18 of 25); pl-aero3-g1 slotted next; then the rest of a0-hp-3; 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 a0-rt-diag-1; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind.
 
 ## Running now
 a0-hp-3
@@ -1160,16 +1162,17 @@ a0-hp-3
 12. dragsame-c - de5086ada0c34b0d02e765f20354715675dca651 (de5086ada), build  **PAUSED** (until its owner asks again)
 13. cc1-m - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
 14. cards-a2 - cf787ec648c80772d1e608e9eddcfb082e816c25 (cf787ec64), build
-15. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
-16. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
-17. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
-18. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
-19. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
-20. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
-21. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
-22. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
-23. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
-24. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. a0-rt-diag-1 - b5fe1fa7a02cb8875a1e6fb6f83814f5604e734a (b5fe1fa7a)
+16. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
+17. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
+18. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
+19. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
+20. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
+21. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
+22. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
+23. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
+24. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
+25. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
