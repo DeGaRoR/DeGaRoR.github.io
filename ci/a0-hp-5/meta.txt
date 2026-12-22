@@ -1,7 +1,7 @@
 job: a0-hp-5
 sha: a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (checked with git rev-parse: HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (2026-12-22T01:09:17Z))
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 7 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
 
 [L01]
 start 2026-12-22T01:09:14Z
@@ -37,4 +37,9 @@ end 2026-12-22T01:23:51Z rc=0
 start 2026-12-22T01:23:54Z
 cmd: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L07.sh
 end 2026-12-22T01:23:54Z rc=0
+
+[L08]
+start 2026-12-22T01:23:57Z
+cmd: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L08.sh
+end 2026-12-22T01:23:57Z rc=0
 
