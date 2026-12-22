@@ -1,0 +1,62 @@
+build metal (495 members); clusters: SHELL/shell, FIN/fin
+cuts: SHELL root grp=- X=[62,63,64,65,66,67,68,69,70,71]; SHELL station grp=- X=[82,83,84,85,86,87,88,89,90,91]; FIN root grp=fin:attach X=[396,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411]
+
+PULL: the FIN pulled sideways (n g on the fin, ramped)  (the check expects: cut root, why bend; the intended cut FIN root, its group fin:attach, X = 16 members, limits Mu 4965 / Mv 24643 / T 14227 N.m)
+  rig: 200 substeps a frame (dt 8.333e-5 s), ramp rate 3.6981e+1 per s; frames run 117; first cluster event at 1.4500 s; breaks total 16; cluster events 1
+  trace  frame 0 t 0.01667 s lam 0.000: cut rb 0.000 (bend/limit), rt 0.000 (twist/limit), Mb 1, Tq 0
+  trace  frame 10 t 0.18333 s lam 6.164: cut rb 0.072 (bend/limit), rt 0.018 (twist/limit), Mb 356, Tq -261
+  trace  frame 20 t 0.35 s lam 12.327: cut rb 0.151 (bend/limit), rt 0.038 (twist/limit), Mb 750, Tq -541
+  trace  frame 30 t 0.51667 s lam 18.491: cut rb 0.207 (bend/limit), rt 0.053 (twist/limit), Mb 1029, Tq -761
+  trace  frame 40 t 0.68333 s lam 24.654: cut rb 0.289 (bend/limit), rt 0.074 (twist/limit), Mb 1437, Tq -1047
+  trace  frame 50 t 0.85 s lam 30.818: cut rb 0.354 (bend/limit), rt 0.090 (twist/limit), Mb 1756, Tq -1287
+  trace  frame 60 t 1.01667 s lam 36.981: cut rb 0.420 (bend/limit), rt 0.108 (twist/limit), Mb 2087, Tq -1532
+  trace  frame 70 t 1.18333 s lam 43.145: cut rb 0.498 (bend/limit), rt 0.127 (twist/limit), Mb 2473, Tq -1806
+  trace  frame 80 t 1.35 s lam 49.309: cut rb 0.556 (bend/limit), rt 0.143 (twist/limit), Mb 2760, Tq -2028
+  #1  frame 86 sub 129 (pull) t 1.44417 s lam 53.007: member 409 tail VX-TPB, how tension; IN the cut X
+  #2  frame 86 sub 129 (pull) t 1.44417 s lam 53.007: member 396 tail VF-TPT, how cut; IN the cut X
+  #3  frame 86 sub 129 (pull) t 1.44417 s lam 53.007: member 397 tail VF-TPB, how group; IN the cut X
+  #4  frame 86 sub 129 (pull) t 1.44417 s lam 53.007: member 398 tail VF-S6TL, how group; IN the cut X
+  #5  frame 86 sub 129 (pull) t 1.44417 s lam 53.007: member 399 tail VF-S6TR, how group; IN the cut X
+  #6  frame 86 sub 129 (pull) t 1.44417 s lam 53.007: member 400 tail VR-TPT, how group; IN the cut X
+  #7  frame 86 sub 129 (pull) t 1.44417 s lam 53.007: member 401 tail VR-TPB, how group; IN the cut X
+  #8  frame 86 sub 129 (pull) t 1.44417 s lam 53.007: member 402 tail VR-S6TL, how group; IN the cut X
+  #9  frame 86 sub 129 (pull) t 1.44417 s lam 53.007: member 403 tail VR-S6TR, how group; IN the cut X
+  #10  frame 86 sub 129 (pull) t 1.44417 s lam 53.007: member 404 tail VX-TPT, how group; IN the cut X
+  #11  frame 86 sub 129 (pull) t 1.44417 s lam 53.007: member 405 tail VX-TPB, how group; IN the cut X
+  #12  frame 86 sub 129 (pull) t 1.44417 s lam 53.007: member 406 tail VX-S6TL, how group; IN the cut X
+  #13  frame 86 sub 129 (pull) t 1.44417 s lam 53.007: member 407 tail VX-S6TR, how group; IN the cut X
+  #14  frame 86 sub 129 (pull) t 1.44417 s lam 53.007: member 408 tail VX-TPT, how group; IN the cut X
+  #15  frame 86 sub 129 (pull) t 1.44417 s lam 53.007: member 410 tail VX-S6TL, how group; IN the cut X
+  #16  frame 86 sub 129 (pull) t 1.44417 s lam 53.007: member 411 tail VX-S6TR, how group; IN the cut X
+  CLUSTER EVENT  frame 86 sub 129 t 1.44417 s: FIN root by member (ratio 0.000, Mb 411, T -1254, grp fin:attach)
+  trace  frame 86 t 1.45 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 87 t 1.46667 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 88 t 1.48333 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 89 t 1.5 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 90 t 1.51667 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 91 t 1.53333 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 92 t 1.55 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 93 t 1.56667 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 94 t 1.58333 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 95 t 1.6 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 96 t 1.61667 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 97 t 1.63333 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 98 t 1.65 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 99 t 1.66667 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 100 t 1.68333 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 101 t 1.7 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 102 t 1.71667 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 103 t 1.73333 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 104 t 1.75 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 105 t 1.76667 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 106 t 1.78333 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 107 t 1.8 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 108 t 1.81667 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 109 t 1.83333 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 110 t 1.85 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 111 t 1.86667 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 112 t 1.88333 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 113 t 1.9 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 114 t 1.91667 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 115 t 1.93333 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254
+  trace  frame 116 t 1.95 s lam 0.000: cut rb 0.042 (bend/limit), rt 0.088 (twist/limit), Mb 411, Tq -1254

@@ -1,0 +1,10 @@
+job: deform-w4-clusters   out branch: claude/ci-results-deform-w4-clusters
+ref: master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302   git rev-parse HEAD (worktree): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+worktree: git worktree add --detach <dir> 8dec759d6 (the same worktree as deform-w4-nose's master side; nothing committed in it;
+  it holds an uncommitted modification to flyDiy/reports/evidence/DMG-SCAR2/gate_dmgscar.json written by job 1's scar check)
+build (from flyDiy/): node tools/build.js -> build 0 (build.log)
+command (from flyDiy/): ( time node tools/_dmg_clusters_check.js ) > run.log 2>&1   -> exit 1
+UTC: start 2026-12-22T17:24:41Z (incl. the build), end 2026-12-22T17:35:46Z; the check reports (661 s, 6 builds); bash time real 11m1s
+probes (from flyDiy/ of the same worktree, after the check ended): node probe/cl_probe.js metal fin; node probe/cl_probe.js floats fin;
+  node probe/cl_water_probe.js twinFloats  (run side by side; outputs probe/*.log)
+nproc: 4   node -v: v22.24.0

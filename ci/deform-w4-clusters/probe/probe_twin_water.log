@@ -1,0 +1,57 @@
+
+=== waterCase(twinFloats, V 25 m/s, sink 5, pitch 20, secs 4, probe: true (the cut PEAKS, nothing breaks under the probe))
+  frame 0 t 0.017: ROD root rb 0.026 rt 0.002; crashed false, breaks 0
+  frame 10 t 0.183: ROD root rb 0.484 rt 0.040; crashed false, breaks 0
+  frame 20 t 0.350: ROD root rb 0.073 rt 0.006; crashed false, breaks 0
+  frame 30 t 0.517: ROD root rb 0.361 rt 0.028; crashed false, breaks 0
+  frame 40 t 0.683: ROD root rb 0.296 rt 0.025; crashed false, breaks 0
+  frame 50 t 0.850: ROD root rb 0.224 rt 0.013; crashed false, breaks 0
+  frame 60 t 1.017: ROD root rb 0.044 rt 0.002; crashed false, breaks 0
+  frame 70 t 1.183: ROD root rb 0.169 rt 0.014; crashed false, breaks 0
+  frame 80 t 1.350: ROD root rb 0.077 rt 0.005; crashed false, breaks 0
+  frame 90 t 1.517: ROD root rb 0.198 rt 0.018; crashed false, breaks 0
+  frame 100 t 1.683: ROD root rb 0.091 rt 0.007; crashed false, breaks 0
+  frame 110 t 1.850: ROD root rb 0.037 rt 0.002; crashed false, breaks 0
+  frame 120 t 2.017: ROD root rb 0.089 rt 0.008; crashed false, breaks 0
+  frame 130 t 2.183: ROD root rb 0.055 rt 0.004; crashed false, breaks 0
+  frame 140 t 2.350: ROD root rb 0.049 rt 0.003; crashed false, breaks 0
+  frame 150 t 2.517: ROD root rb 0.211 rt 0.021; crashed false, breaks 0
+  frame 160 t 2.683: ROD root rb 0.621 rt 0.052; crashed false, breaks 0
+  frame 170 t 2.850: ROD root rb 0.687 rt 0.062; crashed false, breaks 0
+  frame 180 t 3.017: ROD root rb 0.147 rt 0.014; crashed false, breaks 0
+  frame 190 t 3.183: ROD root rb 0.041 rt 0.004; crashed false, breaks 0
+  frame 200 t 3.350: ROD root rb 0.103 rt 0.010; crashed false, breaks 0
+  frame 210 t 3.517: ROD root rb 0.153 rt 0.015; crashed false, breaks 0
+  frame 220 t 3.683: ROD root rb 0.067 rt 0.011; crashed false, breaks 0
+  frame 230 t 3.850: ROD root rb 0.044 rt 0.001; crashed false, breaks 0
+  per-frame peak of each cut (max of rb, rt read after each frame): ROD root 0.895 (rb 0.895, rt 0.075) at frame 167; ROD station 0.660 (rb 0.660, rt 0.056) at frame 167; FIN root 0.037 (rb 0.037, rt 0.020) at frame 168; FLTL root 0.024 (rb 0.016, rt 0.024) at frame 9; FLTR root 0.024 (rb 0.016, rt 0.024) at frame 9
+  damagePeak (per substep, as the check reads it): ROD root bend 0.897 twist 0.075; ROD station bend 0.693 twist 0.060; FIN root bend 0.042 twist 0.020; FLTL root bend 0.022 twist 0.025; FLTR root bend 0.022 twist 0.025
+  end: breaks 0, cluster events 0, groups -, crashed false (null)
+
+=== waterCase(twinFloats, V 25 m/s, sink 5, pitch 20, secs 4, damage ON)
+  frame 0 t 0.017: ROD root rb 0.026 rt 0.002; crashed false, breaks 0
+  frame 10 t 0.183: ROD root rb 0.484 rt 0.040; crashed false, breaks 0
+  frame 20 t 0.350: ROD root rb 0.073 rt 0.006; crashed false, breaks 0
+  frame 30 t 0.517: ROD root rb 0.361 rt 0.028; crashed false, breaks 0
+  frame 40 t 0.683: ROD root rb 0.296 rt 0.025; crashed false, breaks 0
+  frame 50 t 0.850: ROD root rb 0.224 rt 0.013; crashed false, breaks 0
+  frame 60 t 1.017: ROD root rb 0.044 rt 0.002; crashed false, breaks 0
+  frame 70 t 1.183: ROD root rb 0.169 rt 0.014; crashed false, breaks 0
+  frame 80 t 1.350: ROD root rb 0.077 rt 0.005; crashed false, breaks 0
+  frame 90 t 1.517: ROD root rb 0.198 rt 0.018; crashed false, breaks 0
+  frame 100 t 1.683: ROD root rb 0.091 rt 0.007; crashed false, breaks 0
+  frame 110 t 1.850: ROD root rb 0.037 rt 0.002; crashed false, breaks 0
+  frame 120 t 2.017: ROD root rb 0.089 rt 0.008; crashed false, breaks 0
+  frame 130 t 2.183: ROD root rb 0.055 rt 0.004; crashed false, breaks 0
+  frame 140 t 2.350: ROD root rb 0.049 rt 0.003; crashed false, breaks 0
+  frame 150 t 2.517: ROD root rb 0.211 rt 0.021; crashed false, breaks 0
+  frame 160 t 2.683: ROD root rb 0.621 rt 0.052; crashed false, breaks 0
+  frame 170 t 2.850: ROD root rb 0.687 rt 0.062; crashed false, breaks 0
+  frame 180 t 3.017: ROD root rb 0.147 rt 0.014; crashed false, breaks 0
+  frame 190 t 3.183: ROD root rb 0.041 rt 0.004; crashed false, breaks 0
+  frame 200 t 3.350: ROD root rb 0.103 rt 0.010; crashed false, breaks 0
+  frame 210 t 3.517: ROD root rb 0.153 rt 0.015; crashed false, breaks 0
+  frame 220 t 3.683: ROD root rb 0.067 rt 0.011; crashed false, breaks 0
+  frame 230 t 3.850: ROD root rb 0.044 rt 0.001; crashed false, breaks 0
+  per-frame peak of each cut (max of rb, rt read after each frame): ROD root 0.895 (rb 0.895, rt 0.075) at frame 167; ROD station 0.660 (rb 0.660, rt 0.056) at frame 167; FIN root 0.037 (rb 0.037, rt 0.020) at frame 168; FLTL root 0.024 (rb 0.016, rt 0.024) at frame 9; FLTR root 0.024 (rb 0.016, rt 0.024) at frame 9
+  end: breaks 0, cluster events 0, groups -, crashed false (null)

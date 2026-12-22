@@ -1,0 +1,10 @@
+DONE - GATE DMGCLUSTERS: FAIL (93/96 checks) on master 8dec759d6
+FAIL rows (word for word, run.log):
+  [metal Cessna] FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+  [Cessna floats] FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  [twin floatplane] FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.897 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+Key lines (probes, see diag.txt for how each number was read; each probe reproduces its check row):
+  metal FIN: first break member 409 (tail VX-TPB) in TENSION, then 396 VF-TPT (cut) and 14 more (group), all at frame 86 sub 129 (t 1.444 s); all 16 in the FIN root cut / fin:attach (the right cluster). The cut was at 0.556 of its bend limit at frame 80; the mode 'member' (not 'bend') is the only failing term.
+  floats FIN: 363 VF-TPT (cut) then 15 (group), frame 255 sub 132 (t 4.261 s); all 16 in the FIN root cut / fin:attach. Twist leads bend ~2.5:1 all through the ramp; parts at twist 1.000, bend 0.385: mode 'twist' (not 'bend') is the only failing term.
+  twin SEVERE: 0 members break, 0 cluster events; ROD root bend peak 0.897, under the row's 0.93 lower edge (the row wants 0.93-1.00).
+Other REPORT rows: run.log (float fittings held x3; the twin-boom fixture's pulls all "(clean)", station resets "(ok)").
