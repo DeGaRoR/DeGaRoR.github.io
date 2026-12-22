@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy (3 jobs)
-- updated: 2026-12-22T23:29:53Z (UTC)
+- state: busy
+- updated: 2026-12-22T23:40:22Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-ws189-4ab (A side) AND reds-dsim1-1 (d556aeec9) AND reds-dsim1-m (master 8dec759d6)
-- last progress: 23:29Z dsim1-1 and dsim1-m started; 4ab A: 0/14 jobs done · running DMGGEAR 1591 s
+- running job: reds-ws189-4ab (7edf76140 A/B; A side)
+- last progress: 23:40Z reds-dsim1-1 + reds-dsim1-m FINISHED; 4ab A: 1/14 jobs done · running DMGSCAR 478 s
 - queue: empty
 
 ## Finished jobs
@@ -37,6 +37,8 @@
 - reds-h-pre-1 (from * A0 REDS, LANDING pre-check; 669c6b9171ad built 99a5a1a3c32a exit 0): 9 PASS, 5 FAIL, 0 NO VERDICT. PASS: INSTANT, BOOTLIFT, MICRO, ENGCONFIG, TOUR shards 2+3, ALTIPORT shard 3, HINGE, SIMWORKER-EDGES. FAIL: TOUR shard0 (1), shard1 (3), ALTIPORT shard0 (1), shard1 (2), shard2 (3) - every red row the SAME as reds-43m-1 (only wall-clock seconds in 2 phase lines differ; vs_reds-43m-1.txt). out: claude/ci-results-reds-h-pre-1 @ f2c3cf2f65eb
 - reds-ws189-k300 (from * A0 REDS; 0ee10e915 WS189P=3, builds exit 0): END 0. d (V7 K3.0 D1.0-2.0): all 5 exit 0, no FAIL row, wall 1.47 m/s. w (V7 K3.0 T0.3-0.45): all 4 ok (back 2.22 / 2.91 / 3.19 / 3.53). Both trace.txt committed. out: claude/ci-results-reds-ws189-k300 @ 8b7d97fabc4d
 - reds-dsim-state-1 (from * A0 REDS; 95e4a9b9b states.sh): END 0, all 3 SHAs exit 0 (builds fc09dd8c14df / 47035fec95b1 / f78a66a730ee); state_*.txt committed. W8 NOTE: the script leaves earlier SHAs' added files in the index - 0 at step 2, 587 at step 3 (data/media only, no src/*.js); step 3's build id equals master's committed f78a66a730ee, so no effect seen (W8_NOTE_leftovers.txt). out: claude/ci-results-reds-dsim-state-1 @ 0d05bb11e497
+- reds-dsim1-1 (from * A0 REDS; d556aeec9 built f78a66a730ee): direct DESIGNSIM run PASS (exit 0); gates 3 PASS 1 FAIL: DESIGNSIM PASS, COMMITHYGIENE PASS, BUILT PASS, DESIGNCHECK FAIL ('200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)', 31/32 ok - the same row as master). out: claude/ci-results-reds-dsim1-1 @ f6a90e4b6c11
+- reds-dsim1-m (from * A0 REDS; master 8dec759d6 built f78a66a730ee): direct DESIGNSIM run FAIL (exit 1); gates 2 PASS 2 FAIL: DESIGNSIM FAIL (cub: predicted spiral root 0.0457 /s, flown 0.0953 /s; mosquito_3: predicted -0.0466 /s, flown 0.0177 /s), DESIGNCHECK FAIL (the same post row as dsim1-1), COMMITHYGIENE PASS, BUILT PASS. out: claude/ci-results-reds-dsim1-m @ 3ca86a8e49bd
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
