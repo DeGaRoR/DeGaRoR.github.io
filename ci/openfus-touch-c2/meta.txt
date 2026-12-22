@@ -3,7 +3,7 @@ runner: WORKER-7 (cloud)
 ref: claude/garage-openfus-r1 94675a5e93d3d668dc2d7c7a331c02d51125a5f7
 build: node flyDiy/tools/build.js (built files not committed)
 utc start: 2026-12-22T12:53:37Z
-utc end: (running)
+utc end: 2026-12-22T13:45:41Z (main run ended 13:31Z with PARKED OOM-killed; PARKED rerun 13:31:48Z-2026-12-22T13:45:41Z: cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=1 --no-build --only=PARKED)
 nproc: 4
 node: v22.24.0
 command (repo root of a worktree at the ref): node flyDiy/tools/build.js, then
