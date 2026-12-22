@@ -1,4 +1,4 @@
-DONE pilotreds-6-all-1 (part 1 of 3, 167 gates) on a31137fd6: PASS 146 / FAIL 18 / NO VERDICT 4
+DONE pilotreds-6-all-1 (part 1 of 3, 167 gates) on a31137fd6: PASS 146 / FAIL 18 / NO VERDICT 3
 
 verdicts (from each gate's own GATE line; list of gates from run_gates' summary block):
   COVERIDLE      PASS
@@ -168,7 +168,6 @@ verdicts (from each gate's own GATE line; list of gates from run_gates' summary 
   WINGFLEX       FAIL
   OBSTFRAME      PASS
   STRIPGROUND    PASS
-  BATTERY:       NO VERDICT
 
 FAIL rows, word for word:
 --- RADIALDIV
@@ -273,4 +272,15 @@ NO VERDICT gates (a timeout, crash, kill or missing GATE line is NO VERDICT):
     (exit code null)
 --- POSEHIDDEN: killed by signal (exit code null), no GATE line; last 20 lines:
     (exit code null)
---- BATTERY:: no section in log (not run / cut); last 20 lines:
+
+OOM (dmesg, memory cgroup out of memory, times = boot + dmesg seconds, UTC; the machine has 15 GB, no swap; part 1 started 12:24:25, so the first kill belongs to the stopped --all run):
+  12:20:25 Memory cgroup out of memory: Killed process 892 (chrome) anon-rss 5883700 kB
+  12:46:12 Memory cgroup out of memory: Killed process 3385 (chrome) anon-rss 5598200 kB
+  13:02:04 Memory cgroup out of memory: Killed process 5032 (node) anon-rss 8213796 kB
+  13:30:44 Memory cgroup out of memory: Killed process 6308 (chrome) anon-rss 3820580 kB
+  13:34:37 Memory cgroup out of memory: Killed process 6191 (node) anon-rss 8370104 kB
+  13:34:37 Memory cgroup out of memory: Killed process 6393 (node) anon-rss 4197796 kB
+  14:36:32 Memory cgroup out of memory: Killed process 9104 (node) anon-rss 4625668 kB
+  14:45:05 Memory cgroup out of memory: Killed process 9215 (node) anon-rss 5265776 kB
+  14:48:11 Memory cgroup out of memory: Killed process 9341 (node) anon-rss 7479696 kB
+  The NO VERDICT gates STRIPINC and POSEHIDDEN ended on a signal (exit code null), which fits these kills; the log does not say which gate each killed pid belonged to. Among the FAIL gates, APHONEST ('child exit null SIGKILL'), CABINFAR, ROUNDTRIP and PILOTPAGE have FAIL rows that report a child page/process exiting with null or no page target, which may also come from these kills; their verdict above is still the gate's own GATE ... FAIL line.
