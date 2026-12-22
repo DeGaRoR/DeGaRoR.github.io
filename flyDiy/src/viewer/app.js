@@ -14855,6 +14855,11 @@
   // not go says why on the same panel, with an OK. kind: 'go' | 'bad' | null (down). PHONE_FLY_UX.note() is the gates'
   const PHONE_FLY_NOTE = { kind: null, text: '' };
   const PHONE_FLY_FLOATS = 'The test field has no water: take the floats off to test-fly here.';
+  // WS-476 (the user 22 Dec: "what about floats? ... a simple blue surface and markers, and proper physics as always"): the test field has
+  // its water lane now (20_world.js LABW, the SEA record), and a float build's roll-out puts it there (applyRoute's water start, as in the
+  // world); an amphibian rolls from the strip, as it does at HOME. The refusal stays only for a field that has no water lane (a world
+  // already made without one); the garage page has no world - the flight page it hands off to is made by the same core
+  const fieldNoWater = () => { try { return !!(typeof world !== 'undefined' && world && world.flat && !(world.aerodromes || []).some(a => a && a.kind === 'water')); } catch (e) { return false; } };
   let phoneFlyT = 0;
   function phoneFlyNote(kind, text) {
     PHONE_FLY_NOTE.kind = kind || null; PHONE_FLY_NOTE.text = kind ? String(text || '') : '';
@@ -14878,7 +14883,7 @@
   // the phone's ask (the menu's line, the plaque's button): the screen first, then the bench's own row (bench.js
   // BENCH_RUN: its card, its arming) a beat later, so the screen is painted before the build's sync and the reload's wait
   function phoneFlyAsk() {
-    if (floatsOn()) { phoneFlyNote('bad', PHONE_FLY_FLOATS); return false; }
+    if (floatsOn() && fieldNoWater()) { phoneFlyNote('bad', PHONE_FLY_FLOATS); return false; }
     phoneFlyNote('go', phoneFlyGoing());
     setTimeout(() => {
       const R = window.BENCH_RUN;
@@ -14898,11 +14903,11 @@
     if (!inGarage) return false;
     // G3791 (PHONE-TESTFLIGHT): THE PHONE GARAGE HANDS OFF - it has no world; the build is synced and committed (the WIP
     // the flight page restores), the card kept for the next load, and the page reloads on the test field
-    // (profile.js flyStart; false when the profile has no test flight). Floats: the test field has no water (v1)
+    // (profile.js flyStart; false when the profile has no test flight). Floats: the test field's water lane (WS-476; v1 refused them)
     // PHONE-TESTFLIGHT-UX (24 Nov): and it SAYS SO - the hand-off screen from here to the reload's own (phoneFlyNote), or
     // why it did not go, in plain words; every way in (the menu's line, the plaque's button, the bench's row) comes here
     if (GARAGE_ONLY) {
-      if (floatsOn()) { phoneFlyNote('bad', PHONE_FLY_FLOATS); return false; }
+      if (floatsOn() && fieldNoWater()) { phoneFlyNote('bad', PHONE_FLY_FLOATS); return false; }
       try { if (window.CAGE_UI) syncBuild(); if (window.GARAGE_SPEC && window.GARAGE_SPEC.commit) window.GARAGE_SPEC.commit(); } catch (e) {
         console.warn('flyDiy: the build could not be kept for the test flight -', e && e.message);
         phoneFlyNote('bad', 'Could not keep the build for the test flight, so nothing flew. Try again.'); return false; }
@@ -14913,7 +14918,7 @@
       return went;
     }
     // MOBILE-LOOP 3: the one-page trip rolls out on the test field in this page (below, the desktop's own); floats as above
-    if (PHONE_PAGE && floatsOn()) { phoneFlyNote('bad', PHONE_FLY_FLOATS); return false; }
+    if (PHONE_PAGE && floatsOn() && fieldNoWater()) { phoneFlyNote('bad', PHONE_FLY_FLOATS); return false; }
     const fp = card && card.fp;
     rollOut(() => {
       if (PHONE_PAGE) phoneFlyNote(null);   // (MOBILE-LOOP 3: the hand-off screen went with the reload; here, with the roll-out)
@@ -23076,7 +23081,7 @@
   // (fly 'testfield'): the bench's own row run (bench.js BENCH_RUN), which hands off to the test field (startTestFlight)
   // (the profile asked directly: GARAGE_ONLY is declared further down, in its temporal dead zone here)
   if (window.FLYDIY_MENU && window.PROFILE && window.PROFILE.is && window.PROFILE.is('boot', 'garage')) try {
-    // PHONE-TESTFLIGHT-UX (24 Nov): the line stays with floats on (a press says why: the test field has no water) and
+    // PHONE-TESTFLIGHT-UX (24 Nov): the line stays with floats on (WS-476: they fly from the field's water lane now) and
     // says what it does (phoneFlyAsk: the hand-off screen, or the reason it did not go)
     window.FLYDIY_MENU.add({ k: 'testflight', label: 'Test flight', sec: 'Flight', before: 'controls',
       when: () => inGarage && !!(window.PROFILE && window.PROFILE.is && window.PROFILE.is('fly', 'testfield')),
