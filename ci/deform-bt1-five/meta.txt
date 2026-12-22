@@ -2,10 +2,10 @@ job: deform-bt1-five
 ref: 011e7bda90f8d3ad5e1c290c9902d55b1ae66dc7
 HEAD (checked out, detached): 011e7bda90f8d3ad5e1c290c9902d55b1ae66dc7
 origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
-start UTC: 2026-12-22T18:35:15Z
-end UTC: 2026-12-22T18:38:35Z
+start UTC: 2026-12-22T18:45:35Z
+end UTC: (running)
 nproc: 4
 node: v22.24.0
 command (bash -c, cwd = worktree root):
-  echo "### SKIPPED-BROWSER on both sides: BETA (tools/_beta_check.js boots the real garage through tools/plane_shot.js = headless Chromium). Otherwise the command as given: node tools/run_gates.js --only=PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (no --no-build: run_gates builds, uncommitted). RUN 2: the sides one after the other (card, then master) - run 1 ran them at once and the box ran out of memory (DERIVEDs children ~3.2 GB each
+  echo "### SKIPPED-BROWSER on both sides: BETA (tools/_beta_check.js boots the real garage through tools/plane_shot.js = headless Chromium). Otherwise the command as given: node tools/run_gates.js --only=PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (no --no-build: run_gates builds, uncommitted). RUN 2: the sides one after the other (card, then master) - run 1 ran them at once and the box ran out of memory (the DERIVED children ~3.2 GB each; two card children were killed), so run 1 is void."; R=$(pwd); M=/workspace/wt/deform-bt1-five-master; O=$R/ci/deform-bt1-five; mkdir -p $O; echo "### card $(git -C $R rev-parse HEAD) $(date -u +%T)"; ( cd $R/flyDiy && node tools/run_gates.js --only=PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 > $O/card_gates.log 2>&1; echo "### card run_gates exit $? $(date -u +%T)" ); grep "^GATE " $O/card_gates.log; git -C /workspace/DeGaRoR.github.io worktree add -q --detach $M 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; echo "### master $(git -C $M rev-parse HEAD) $(date -u +%T)"; ( cd $M/flyDiy && node tools/run_gates.js --only=PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 > $O/master_gates.log 2>&1; echo "### master run_gates exit $? $(date -u +%T)" ); grep "^GATE " $O/master_gates.log; git -C /workspace/DeGaRoR.github.io worktree remove --force $M
 runner: WORKER-10 (cloud), node only
