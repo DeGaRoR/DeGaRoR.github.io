@@ -5075,11 +5075,36 @@ function makeSim(def, world) {
         let vx=v[i3], vz=v[i3+2], vy = 0;
         if (!flat) { const vn = vx * snx + v[i3+1] * sny + vz * snz; vx -= vn * snx; vy = v[i3+1] - vn * sny; vz -= vn * snz; }   // TOW-LAUNCH: the slide in the tangent plane
         const sp = flat ? hyp2(vx, vz) : Math.sqrt(vx * vx + vy * vy + vz * vz);
+        // DMGSETTLE (Deform 22 Dec): THE SCRAPE STICKS (Coulomb's static friction, the substep's own). Under SCRAPE_HOLD the
+        // force that stops the node in this substep - its own momentum (m v / dt) and the tangential force it carries
+        // (the airframe's members, gravity's share on a slope) - is taken whole when it is inside the Coulomb limit
+        // (0.8 Fn): the node sticks. Past it the node slides, the limit against its slide. The kinetic law alone (m / dt
+        // at low speed) stopped the momentum but let the carried force through, f dt / m a substep: a wreck lying on
+        // flat grass crept under its own members' pull - the metal Cessna's tail, 30 m/s into a trunk 2.5 m out, slid
+        // at both contacts (TPB 1.6, HR 4.4 cm/s) long after its rock had died (W4 deform-w4-settle2). (A first try,
+        // e633fb277, scaled the WHOLE stopping force to the limit: past it, its share against the members pushed the
+        // slide along - W4 deform-w4-chatter.) Over SCRAPE_HOLD the law is master's, to the bit
+        if (sp < SCRAPE_HOLD) {
+          let tx = f[i3], ty = flat ? 0 : f[i3+1], tz = f[i3+2];
+          if (!flat) { const tn = tx * snx + ty * sny + tz * snz; tx -= tn * snx; ty -= tn * sny; tz -= tn * snz; }
+          const md = m[i] / dt, lim = 0.8 * Fn;
+          let Fx = -md * vx - tx, Fy = -md * vy - ty, Fz = -md * vz - tz;
+          const Fm = Math.sqrt(Fx * Fx + Fy * Fy + Fz * Fz);
+          if (Fm > lim) {                                // it slides: the limit against the slide (or, from rest, the pull)
+            const ux = sp > 1e-6 ? vx / sp : -Fx / Fm, uy = sp > 1e-6 ? vy / sp : -Fy / Fm, uz = sp > 1e-6 ? vz / sp : -Fz / Fm;
+            Fx = -lim * ux; Fy = -lim * uy; Fz = -lim * uz;
+          }
+          f[i3] += Fx; f[i3+2] += Fz;
+          if (!flat) { f[i3+1] += Fy; cIy += Fy * dt; }
+          cIx += Fx * dt; cIz += Fz * dt;
+        }
         if (sp > 1e-6) {
           const kf = Math.min(0.8 * Fn / sp, m[i]/dt);
-          f[i3] -= kf*vx; f[i3+2] -= kf*vz;
-          if (!flat) { f[i3+1] -= kf * vy; cIy -= kf * vy * dt; }
-          cIx -= kf * vx * dt; cIz -= kf * vz * dt;
+          if (sp >= SCRAPE_HOLD) {
+            f[i3] -= kf*vx; f[i3+2] -= kf*vz;
+            if (!flat) { f[i3+1] -= kf * vy; cIy -= kf * vy * dt; }
+            cIx -= kf * vx * dt; cIz -= kf * vz * dt;
+          }
           if (SCR !== null) scarHit(SCR, i, p[i3], p[i3+2], Fn, v[i3+1], kf * sp * sp, dt);   // G2357: the contact, read (DMG-SCAR)
           if (PODS !== null && PODS[i] >= 0) { const P4 = DMG.pod, k = PODS[i]; P4.slide[k] += sp * dt; P4.work[k] += kf * sp * sp * dt; P4.n++;
             if (Fn > P4.fnPeak[k]) P4.fnPeak[k] = Fn; if (P4.tFirst < 0) P4.tFirst = simT; }   // G3463: the pod's scrape, read
