@@ -1,6 +1,7 @@
 STOPPED at 2026-12-22T04:31:32Z on the requester's word (A0 REDS: superseded by aerostep-3).
 Side B (master 28eb5364) was 7/27 jobs in; side C (253f1002) never started here (its helper WORKER-7c was told to stop too; anything it pushed is on claude/ci-results-reds-hp2-1-c).
 run_gates prints a gate only once every earlier gate in its table is done, so only AUDIO and SOFTGROUND printed; the other finished jobs died unprinted with run_gates = NO VERDICT.
+Side C partial (helper WORKER-7c, stopped 04:35:26Z; whole file ci/reds-hp2-1/C-summary.txt on claude/ci-results-reds-hp2-1-c): AUDIO PASS, SOFTGROUND FAIL (17) - B had SOFTGROUND PASS, so its 17 FAIL rows are C-only.
 
 == GATE lines per gate per side (B / C) ==
 B: build exit 1  (side B is never built: this is the command's `[ $S = $C ]` test failing, as intended)
