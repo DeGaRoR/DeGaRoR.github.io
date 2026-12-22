@@ -1,6 +1,6 @@
-2026-12-22T12:40:02Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 57/507 at 12:33Z) | ON HELPERS: reds-full8d-5 since 12:23Z (session_01RorUqFdQc8TYHmDTqjXm6W, lines 1-4 of 16 pushed) ; pilotreds-2m-b since 12:40Z (session_01RorUqJVKWfgaqTQihuSv4t)
-QUEUE PLACES: 1 reds-full8d-5 (helper) / 2 pilotreds-2m-b (helper) / (a new job goes to a new helper)
+2026-12-22T14:04:45Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 77/507 at 14:04Z) | ON HELPERS: reds-full8d-5 since 12:23Z (session_01RorUqFdQc8TYHmDTqjXm6W) ; pilotreds-2m-b since 12:40Z (session_01RorUqJVKWfgaqTQihuSv4t) ; newcards-5-b since 14:05Z (session_01RorUqDunJ9T6jjFPQmUdDM)
+QUEUE PLACES: 1 reds-full8d-5 (helper) / 2 pilotreds-2m-b (helper) / 3 newcards-5-b (helper) / (a new job goes to a new helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
