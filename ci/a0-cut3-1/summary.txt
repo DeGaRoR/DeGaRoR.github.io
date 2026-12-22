@@ -1,5 +1,5 @@
-RUNNING a0-cut3-1: L04 of L26 started 2026-12-22T15:52:56Z
-counts: PASS 14 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 91 of 123
+RUNNING a0-cut3-1: L05 of L26 started 2026-12-22T15:53:01Z
+counts: PASS 25 / FAIL 1 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 79 of 123
 
 == one row per gate (verdict from its own GATE line):
   BOOT             | PASS   [L04.log]
@@ -16,20 +16,20 @@ counts: PASS 14 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   ROADLOD          | PASS   [L04.log]
   REF              | PASS   [L04.log]
   GEAR             | PASS   [L04.log]
-  TARR             | (not run yet, line 5)
-  BOOMBOX          | (not run yet, line 5)
-  UILAYER          | (not run yet, line 5)
-  OBSTFRAME        | (not run yet, line 5)
-  ATMOS            | (not run yet, line 5)
-  MEDIA            | (not run yet, line 5)
+  TARR             | PASS   [L05.log]
+  BOOMBOX          | PASS   [L05.log]
+  UILAYER          | PASS   [L05.log]
+  OBSTFRAME        | PASS   [L05.log]
+  ATMOS            | PASS   [L05.log]
+  MEDIA            | FAIL (1 FAIL rows)   [L05.log]
   SINKVIS          | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _sinkvis_check.js:98 yes(us < 5, 'the frame's work under 5 us')
-  GROUNDLIB        | (not run yet, line 5)
-  STRUT            | (not run yet, line 5)
-  BUGPILL          | (not run yet, line 5)
-  MIRROWN          | (not run yet, line 5)
+  GROUNDLIB        | PASS   [L05.log]
+  STRUT            | PASS   [L05.log]
+  BUGPILL          | PASS   [L05.log]
+  MIRROWN          | PASS   [L05.log]
   DUST             | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _dust_check.js:387 yes(dry.ms99 < 1.0, 'p99 under 1 ms a frame')
-  TREE             | (not run yet, line 5)
-  WEATHER          | (not run yet, line 5)
+  TREE             | PASS   [L05.log]
+  WEATHER          | PASS   [L05.log]
   LOOKS            | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _looks_check.js:86 ok(ms < 1500, 'the field is made in the scene's build time')
   BLDLIGHT         | (not run yet, line 6)
   UPDATE           | (not run yet, line 6)
@@ -127,3 +127,6 @@ counts: PASS 14 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   RWYTREES         | (not run yet, line 26)
 
 == every FAIL / NO VERDICT row, word for word:
+--- MEDIA: FAIL
+   GATE MEDIA: FAIL
+      FAIL index.html is 7.03 MiB gzipped against a declared 7 MiB budget — the first load is getting heavy for a player
