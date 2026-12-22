@@ -1,0 +1,9 @@
+JOB reds-eng-bake-6b
+ref 1c81edf5803200a11d7d5c4761c3ef17b3dee1eb (claude/reds-eng-bisect) HEAD=1c81edf5803200a11d7d5c4761c3ef17b3dee1eb MATCH
+clone shallow: false; all 29 SHAs in shas6.txt resolve to commit (git cat-file -t)
+origin/master: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start (UTC): 2026-12-22T11:15:02Z
+end (UTC): 
+nproc: 4
+node: v22.24.0
+command (repo root of the worktree): OUT=ci/reds-eng-bake-6b bash ci/reds-eng/bake2.sh $(cat ci/reds-eng/shas6.txt)

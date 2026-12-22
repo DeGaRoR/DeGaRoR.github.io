@@ -1,0 +1,18 @@
+tools/flight_core.js (4897.9 KB), index.html (19096.3 KB), dev.html (149.4 KB), career_core.cc162210.js (676.0 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build ab45eb950abb (471 named inputs), 3015 ms
+/tmp/eb_448e0817a/flyDiy/tools/_load_build.js:110
+  if (!out || !out.spec) throw new Error('_load_build: the page chain failed (exit ' + r.status + '): ' +
+                         ^
+
+Error: _load_build: the page chain failed (exit 1): ReferenceError: genCatNz is not defined |     at genDesignGross (/tmp/eb_448e0817a/flyDiy/tools/flight_core.js:49256:15) |     at genFrame (/tmp/eb_448e0817a/flyDiy/tools/flight_core.js:49314:14) |     at Object.buildGen (/tmp/eb_448e0817a/flyDiy/tools/flight_core.js:54632:14) |     at cgModel (/tmp/eb_448e0817a/flyDiy/tools/_load_build.js:206:39) |     at /tmp/eb_448e0817a/flyDiy/tools/_load_build.js:208:23 
+    at Object.gameSpecFull (/tmp/eb_448e0817a/flyDiy/tools/_load_build.js:110:32)
+    at bake (/tmp/eb_448e0817a/flyDiy/tools/engconfig_fixtures.js:33:18)
+    at Object.<anonymous> (/tmp/eb_448e0817a/flyDiy/tools/engconfig_fixtures.js:45:15)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0
