@@ -1,21 +1,20 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T17:32:12Z (UTC)
+- updated: 2026-12-22T17:40:59Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: a0-cut3-4 (A0 Assist, LANDING) HERE, one lane; helpers: a0-hp3b-1 on 7f, reds-full8d-6 on 7e, a0-cut3-5 on 7c; a0-cut4-4 sent to 7b (slow to wake), a0-cut4-5 on 7d; paused: nine64-c reruns (RADIALDIV, TOUR)
-- last progress: 17:32Z a0-cut3-4: 10/25 lines; 9/10 jobs done · running JOIN 409 s
-- queue: a0-cut4-4 HERE if 7b has not started it; then nine64-c reruns RADIALDIV + TOUR
+- running job: a0-cut3-4 (A0 Assist, LANDING) HERE, one lane; helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, a0-cut4-5 on 7d, ninefl-5 on 7f; paused: nine64-c reruns (RADIALDIV, TOUR)
+- last progress: 17:40Z a0-cut3-4: 11/25 lines; 9/10 jobs done · running JOIN 409 s
+- queue: nine64-c reruns RADIALDIV + TOUR (after a0-cut3-4)
 
 ## With helpers / alongside
-- a0-hp3b-1 (A0 Assist, LANDING, 983b725fa): on WORKER-7f (cloud session_01RorUqFjAsdcDqrL3Qw17i4), next after a0-hp3-2 (done); out claude/ci-results-a0-hp3b-1
-- reds-full8d-6 (A0 REDS, master full count, 8dec759d6): on WORKER-7e (cloud session_01RorUqGsUUAt4ahv7C4wt9Y, reused after m3), started ~12:29Z; out claude/ci-results-reds-full8d-6; browser gates SKIPPED-BROWSER as they are found (named in its summary)
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
 - a0-cut3-4 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): HERE, one lane, started 16:04Z (WORKER-7b did not wake for it in 25 min: dropped there). Withheld: PHONETAP, PRECISE, DMGGLASS, SOFTGPU, IMPSHARE (SKIPPED-BROWSER), BENCHTIME (SKIPPED-TIMING); out claude/ci-results-a0-cut3-4
 - a0-cut3-5 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): moved to WORKER-7c (cloud session_01RorUqErCWZBmAT3S986CBz) 16:28Z, after WORKER-7d did not wake in 50 min (dropped there); out claude/ci-results-a0-cut3-5
-- a0-cut4-4 (A0 Assist, LANDING, cut 4, 4320f7a86 built; same list as a0-cut3-4): sent to WORKER-7b 17:08Z; if it has not started when a0-cut3-4 ends here, WORKER-7 drops it there and runs it HERE; out claude/ci-results-a0-cut4-4
+- a0-cut4-4 (A0 Assist, LANDING, cut 4, 4320f7a86 built; same list as a0-cut3-4): moved 17:33Z to WORKER-7e (cloud session_01RorUqGsUUAt4ahv7C4wt9Y, free after reds-full8d-6; WORKER-7b never woke, dropped there); out claude/ci-results-a0-cut4-4
 - a0-cut4-5 (A0 Assist, LANDING, cut 4, 4320f7a86 built): on WORKER-7d (sent 17:08Z, started); out claude/ci-results-a0-cut4-5
+- ninefl-5 (* Pilot, e7f7f0e1b built: final_probe c172:HOME:student, jodel:w4:expert + WS109,NINESTRIPS,STOL,ALTIPORT,PILOT,TAKEOFF): on WORKER-7f (cloud session_01RorUqFjAsdcDqrL3Qw17i4, free after a0-hp3b-1), sent 17:33Z; out claude/ci-results-ninefl-5
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
@@ -37,6 +36,8 @@
 - ws109tr-b (* Pilot, 086f9be7e built): final_probe exit 0 - c172:HOME:student rejected-takeoff (153 s), jodel:w4:expert capsized (590 s); CSVs + probe.json + stdout pushed; out claude/ci-results-ws109tr-b
 - a0-hp3-2 (A0 Assist, LANDING, 579fb232f built; helper WORKER-7f): DONE 104 PASS / 14 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING, with the base 8dec759d6 comparison; out claude/ci-results-a0-hp3-2
 - openfus-touch-m (A0 via * Garage, master 8dec759d6 built): DONE after reruns: 44 PASS, 5 FAIL (ARCHETYPES, ENGCONFIG, JOINPARITY, INSTANT, DMGGEAR), 0 NO VERDICT, 1 SKIPPED-BROWSER (PRECISE) of 50; main run had 4 NO VERDICT (2 CUT, 2 OOM), all rerun alone; out claude/ci-results-openfus-touch-m
+- reds-full8d-6 (A0 REDS, master 8dec759d6 full count; helper WORKER-7e): done 16:00Z - 79 PASS, 9 FAIL, 0 NO VERDICT, 3 SKIPPED-BROWSER, 0 SKIPPED-TIMING; out claude/ci-results-reds-full8d-6
+- a0-hp3b-1 (A0 Assist, LANDING, 983b725fa; helper WORKER-7f): DONE 16:15Z - 10 PASS / 2 FAIL / 0 NO VERDICT / 0 SKIPPED; out claude/ci-results-a0-hp3b-1
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
