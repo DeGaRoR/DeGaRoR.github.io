@@ -850,6 +850,9 @@ function garageInit(api) {
     if (p.shape) { const why = window.NEW_PLANE && window.NEW_PLANE.openShape ? window.NEW_PLANE.openShape(p.shape) : 'the chooser is not loaded'; if (why) alert(p.name + ': ' + why); return; }
     if (p.stock) { loadStock(p.stock); return; }
     if (p.gen) { waitOn(p.name).go(() => loadSpec(api.defaults(), '')); return; }
+    // WS-498 (22 Dec, the cockpit census: row 52's floats C172 failed to load in the dev's list): a row whose file RIDES
+    // another branch (`rides`, not landed - the dev's only, never a player's) has no file here; say so, fetch nothing
+    if (p.rides) { alert(p.name + ': its file waits on branch ' + p.rides + ' (not landed yet), so there is nothing to load here.'); return; }
     const w = waitOn(p.name);
     return fetch(p.file.split('/').map(encodeURIComponent).join('/'))
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })

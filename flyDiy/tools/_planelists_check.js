@@ -194,6 +194,10 @@ function pageRows(S) {
   need('garage', /for \(const k in p\.over \|\| \{\}\) g\.spec\[k\] = Object\.assign\(\{\}, g\.spec\[k\], p\.over\[k\]\);\s*(?:w\.go\(\(\) => \{\s*)?loadSpec\(g\.spec, '', null, null, null, lvOf\(g\), g\.ref\)/, 'a row opens unnamed, no plaque, its sections laid over, with the file\'s own liveries and reference (PC6-LIVERIES, REF-WIZARD)');
   need('fleet', /g\.planeLists\(\)\.then\(l => \{ lists = l/, 'the Fleet reads the lists through the garage');
   need('fleet', /if \(t\.kind === 'list'\) \{ if \(t\.why\) return; return loadNow\(\(\) => g\.openListed\(t\.p\)\)/, 'a list tile opens through the garage (openListed), behind the spinner');
+  // WS-498 (22 Dec, the cockpit census: row 52's floats C172 failed to load in the dev's list): a row whose file rides another
+  // branch has no file here - the garage's door refuses it without a fetch, and the Fleet greys it with its branch named
+  need('garage', /if \(p\.rides\) \{ alert\(p\.name \+ ': its file waits on branch ' \+ p\.rides[^\n]*return; \}\n    const w = waitOn\(p\.name\);/, "the garage's list door refuses a row whose file rides another branch, before any fetch (WS-498)");
+  need('fleet', /if \(p\.rides\) why = 'Waits on branch ' \+ p\.rides/, 'the Fleet greys a row whose file rides another branch, its branch named (WS-498)');
   need('fleet', /const CLASSES = \[\['reproduction', 'Reproductions'\], \['story', 'Story'\], \['original', 'Originals'\], \['wip', 'Work in progress'\],/, "the player's four classes first, in the list's order");
   if (/plane_lists/.test(S.core)) bad.push('core: the career, the Market and the contracts must not read the lists');
   // internal + notes: the dev's, the garage's own filter on stubs
@@ -288,6 +292,8 @@ function canonFiles(L, files, read) {
     await red('a player plane reading review/', rows(edit(o => { o.planes.find(p => p.n === 38).file = 'builds/candidates/review/stol_cub_kit.json'; })));
     await red('a Market file gone', listRows(lists, index, thumbs, f => f !== contractFiles[0] && exists(f), contractFiles));
     await red('the filter shows internal to a player', pageRows(Object.assign({}, S, { garage: S.garage.replace("(dev || (PLAYER_CLASSES.includes(p.list) && labOk(p) && !p.rides))", 'true') })));
+    await red('the garage fetches a rides row again (WS-498)', pageRows(Object.assign({}, S, { garage: S.garage.replace(/    if \(p\.rides\) \{[^\n]*\n/, '') })));
+    await red('the Fleet offers a rides row as loadable (WS-498)', pageRows(Object.assign({}, S, { fleet: S.fleet.replace(/      if \(p\.rides\) why = [^\n]*\n/, '') })));
     await red('the stock shelf back', pageRows(Object.assign({}, S, { garage: S.garage + '\n<div class="gfStock"></div>' })));
     await red('the Fleet without its All planes tab', pageRows(Object.assign({}, S, { fleet: S.fleet.replace('data-tab="all">All planes<', 'data-tab="all"><') })));
     await red('the chooser without its official group', pageRows(Object.assign({}, S, { np: S.np.replace("poolCards(g0.officialPool, 'official', 'official')", '0') })));
