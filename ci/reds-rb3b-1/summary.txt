@@ -1,1 +1,10 @@
-DONE 2026-12-22T15:27:52Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+reds-rb3b-1 (* A0 REDS) 86206e6c4 (claude/a0-hp-test-3b), built uncommitted (build ace982a33d23; build exit 0): run_gates --no-build --jobs=2 --verbose --only=REALBAND. Run by WORKER-10 itself (no helper: all 5 spawns used).
+
+REALBAND FAIL | first failing line: FAIL pa18f moved, the core changed (3fce445188586285 -> 0db1318ab11277d6): empty 565.363 -> 546.971; min mass 659.843 -> 641.451; min Vs 67.3861 -> 66.3736; min roc 5.14074 -> 5.37563; min TOgrass 112 -> 105; min cgMAC 19.3171 -> 21.112; min sm 21.2849 -> 19.5149; typ mass 694.323 -> 675.931; typ Vs 69.1243 -> 68.1341; typ roc 4.7652 -> 4.981; typ TOgrass 119 -> 112; typ cgMAC 19.8761 -> 21.5947; typ sm 20.6448 -> 18.9481; mtow cgMAC 29.6426 -> 31.4289; mtow sm 10.9249 -> 9.0928
+  FAIL rows (2), word for word:
+    FAIL pa18f moved, the core changed (3fce445188586285 -> 0db1318ab11277d6): empty 565.363 -> 546.971; min mass 659.843 -> 641.451; min Vs 67.3861 -> 66.3736; min roc 5.14074 -> 5.37563; min TOgrass 112 -> 105; min cgMAC 19.3171 -> 21.112; min sm 21.2849 -> 19.5149; typ mass 694.323 -> 675.931; typ Vs 69.1243 -> 68.1341; typ roc 4.7652 -> 4.981; typ TOgrass 119 -> 112; typ cgMAC 19.8761 -> 21.5947; typ sm 20.6448 -> 18.9481; mtow cgMAC 29.6426 -> 31.4289; mtow sm 10.9249 -> 9.0928
+    FAIL petrel42 moved, the core changed (3fce445188586285 -> 0db1318ab11277d6): empty 376.956 -> 370.998; min mass 464.056 -> 458.098; min cgMAC 38.1533 -> 37.4586; min sm 0.204252 -> 0.955932; typ mass 491.156 -> 485.198; typ cgMAC 37.2604 -> 36.5935; typ sm 1.3106 -> 2.03316; mtow cgMAC 27.8023 -> 27.0884; mtow sm 12.2234 -> 13.0578
+
+TOTALS: 0 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIPPED (of 1)
+
+Files: reds-rb3b-1/gates.log (the whole battery output), reds-rb3b-1/build.log; run.log is the runner's.
