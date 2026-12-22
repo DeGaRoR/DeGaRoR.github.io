@@ -123,3 +123,63 @@
 [run_gates] 15/189 jobs done · running GAUGECULL 422 s, ARCHETYPES/0 342 s, ARCHETYPES/1 129 s
 [run_gates] 15/189 jobs done · running GAUGECULL 452 s, ARCHETYPES/0 372 s, ARCHETYPES/1 159 s
 [run_gates] 15/189 jobs done · running GAUGECULL 482 s, ARCHETYPES/0 402 s, ARCHETYPES/1 189 s
+[run_gates] 15/189 jobs done · running GAUGECULL 512 s, ARCHETYPES/0 432 s, ARCHETYPES/1 219 s
+[run_gates] 15/189 jobs done · running GAUGECULL 542 s, ARCHETYPES/0 462 s, ARCHETYPES/1 249 s
+[run_gates] 15/189 jobs done · running GAUGECULL 572 s, ARCHETYPES/0 492 s, ARCHETYPES/1 279 s
+[run_gates] 15/189 jobs done · running GAUGECULL 602 s, ARCHETYPES/0 522 s, ARCHETYPES/1 309 s
+[run_gates] 15/189 jobs done · running GAUGECULL 632 s, ARCHETYPES/0 552 s, ARCHETYPES/1 340 s
+[run_gates] 15/189 jobs done · running GAUGECULL 662 s, ARCHETYPES/0 582 s, ARCHETYPES/1 370 s
+[run_gates] 15/189 jobs done · running GAUGECULL 692 s, ARCHETYPES/0 612 s, ARCHETYPES/1 400 s
+[run_gates] 15/189 jobs done · running GAUGECULL 722 s, ARCHETYPES/0 642 s, ARCHETYPES/1 430 s
+[run_gates] 15/189 jobs done · running GAUGECULL 752 s, ARCHETYPES/0 672 s, ARCHETYPES/1 460 s
+[run_gates] 15/189 jobs done · running GAUGECULL 782 s, ARCHETYPES/0 702 s, ARCHETYPES/1 490 s
+[run_gates] 15/189 jobs done · running GAUGECULL 812 s, ARCHETYPES/0 732 s, ARCHETYPES/1 520 s
+[run_gates] 15/189 jobs done · running GAUGECULL 842 s, ARCHETYPES/0 762 s, ARCHETYPES/1 550 s
+[run_gates] 16/189 jobs done · running ARCHETYPES/0 792 s, ARCHETYPES/1 580 s, SKIP-AMPHIB 2 s
+[run_gates] 16/189 jobs done · running ARCHETYPES/0 822 s, ARCHETYPES/1 610 s, SKIP-AMPHIB 32 s
+[run_gates] 16/189 jobs done · running ARCHETYPES/0 853 s, ARCHETYPES/1 640 s, SKIP-AMPHIB 62 s
+[run_gates] 16/189 jobs done · running ARCHETYPES/0 883 s, ARCHETYPES/1 670 s, SKIP-AMPHIB 92 s
+[run_gates] 16/189 jobs done · running ARCHETYPES/0 913 s, ARCHETYPES/1 700 s, SKIP-AMPHIB 122 s
+[run_gates] 16/189 jobs done · running ARCHETYPES/0 943 s, ARCHETYPES/1 730 s, SKIP-AMPHIB 152 s
+[run_gates] 16/189 jobs done · running ARCHETYPES/0 973 s, ARCHETYPES/1 760 s, SKIP-AMPHIB 182 s
+[run_gates] 16/189 jobs done · running ARCHETYPES/0 1003 s, ARCHETYPES/1 790 s, SKIP-AMPHIB 212 s
+[run_gates] 16/189 jobs done · running ARCHETYPES/0 1033 s, ARCHETYPES/1 820 s, SKIP-AMPHIB 242 s
+[run_gates] 16/189 jobs done · running ARCHETYPES/0 1063 s, ARCHETYPES/1 850 s, SKIP-AMPHIB 272 s
+[run_gates] 16/189 jobs done · running ARCHETYPES/0 1093 s, ARCHETYPES/1 880 s, SKIP-AMPHIB 302 s
+[run_gates] 16/189 jobs done · running ARCHETYPES/0 1123 s, ARCHETYPES/1 910 s, SKIP-AMPHIB 332 s
+[run_gates] 17/189 jobs done · running ARCHETYPES/1 940 s, SKIP-AMPHIB 362 s, ARCHETYPES/2 10 s
+[run_gates] 18/189 jobs done · running SKIP-AMPHIB 392 s, ARCHETYPES/2 40 s, ARCHETYPES/3 5 s
+[run_gates] 18/189 jobs done · running SKIP-AMPHIB 422 s, ARCHETYPES/2 70 s, ARCHETYPES/3 35 s
+[run_gates] 18/189 jobs done · running SKIP-AMPHIB 452 s, ARCHETYPES/2 100 s, ARCHETYPES/3 65 s
+[run_gates] 18/189 jobs done · running SKIP-AMPHIB 482 s, ARCHETYPES/2 130 s, ARCHETYPES/3 95 s
+[run_gates] 18/189 jobs done · running SKIP-AMPHIB 512 s, ARCHETYPES/2 160 s, ARCHETYPES/3 125 s
+[run_gates] 18/189 jobs done · running SKIP-AMPHIB 542 s, ARCHETYPES/2 190 s, ARCHETYPES/3 155 s
+[run_gates] 18/189 jobs done · running SKIP-AMPHIB 572 s, ARCHETYPES/2 220 s, ARCHETYPES/3 185 s
+[run_gates] 18/189 jobs done · running SKIP-AMPHIB 602 s, ARCHETYPES/2 250 s, ARCHETYPES/3 215 s
+[run_gates] 18/189 jobs done · running SKIP-AMPHIB 632 s, ARCHETYPES/2 280 s, ARCHETYPES/3 245 s
+[run_gates] 18/189 jobs done · running SKIP-AMPHIB 662 s, ARCHETYPES/2 310 s, ARCHETYPES/3 275 s
+[run_gates] 18/189 jobs done · running SKIP-AMPHIB 692 s, ARCHETYPES/2 340 s, ARCHETYPES/3 305 s
+[run_gates] 18/189 jobs done · running SKIP-AMPHIB 722 s, ARCHETYPES/2 370 s, ARCHETYPES/3 335 s
+[run_gates] 18/189 jobs done · running SKIP-AMPHIB 752 s, ARCHETYPES/2 400 s, ARCHETYPES/3 365 s
+[run_gates] 18/189 jobs done · running SKIP-AMPHIB 782 s, ARCHETYPES/2 430 s, ARCHETYPES/3 395 s
+[run_gates] 18/189 jobs done · running SKIP-AMPHIB 812 s, ARCHETYPES/2 460 s, ARCHETYPES/3 425 s
+[run_gates] 18/189 jobs done · running SKIP-AMPHIB 842 s, ARCHETYPES/2 490 s, ARCHETYPES/3 455 s
+[run_gates] 18/189 jobs done · running SKIP-AMPHIB 872 s, ARCHETYPES/2 520 s, ARCHETYPES/3 485 s
+[run_gates] 18/189 jobs done · running SKIP-AMPHIB 902 s, ARCHETYPES/2 550 s, ARCHETYPES/3 515 s
+[run_gates] 19/189 jobs done · running ARCHETYPES/2 580 s, ARCHETYPES/3 545 s, PLAN 26 s, STORESPOT 26 s
+[run_gates] 19/189 jobs done · running ARCHETYPES/2 610 s, ARCHETYPES/3 575 s, PLAN 56 s, STORESPOT 56 s
+[run_gates] 19/189 jobs done · running ARCHETYPES/2 640 s, ARCHETYPES/3 605 s, PLAN 86 s, STORESPOT 86 s
+[run_gates] 19/189 jobs done · running ARCHETYPES/2 670 s, ARCHETYPES/3 635 s, PLAN 116 s, STORESPOT 116 s
+[run_gates] 19/189 jobs done · running ARCHETYPES/2 700 s, ARCHETYPES/3 665 s, PLAN 146 s, STORESPOT 146 s
+[run_gates] 19/189 jobs done · running ARCHETYPES/2 730 s, ARCHETYPES/3 695 s, PLAN 176 s, STORESPOT 176 s
+[run_gates] 19/189 jobs done · running ARCHETYPES/2 760 s, ARCHETYPES/3 725 s, PLAN 206 s, STORESPOT 206 s
+[run_gates] 19/189 jobs done · running ARCHETYPES/2 790 s, ARCHETYPES/3 755 s, PLAN 236 s, STORESPOT 236 s
+[run_gates] 19/189 jobs done · running ARCHETYPES/2 820 s, ARCHETYPES/3 785 s, PLAN 266 s, STORESPOT 266 s
+[run_gates] 19/189 jobs done · running ARCHETYPES/2 851 s, ARCHETYPES/3 815 s, PLAN 296 s, STORESPOT 296 s
+[run_gates] 19/189 jobs done · running ARCHETYPES/2 881 s, ARCHETYPES/3 845 s, PLAN 326 s, STORESPOT 326 s
+[run_gates] 20/189 jobs done · running ARCHETYPES/2 911 s, PLAN 356 s, STORESPOT 356 s, FLOATSCLASSIC-WATER 10 s
+[run_gates] 21/189 jobs done · running ARCHETYPES/2 941 s, STORESPOT 386 s, FLOATSCLASSIC-WATER 40 s, TOUR/0 7 s
+[run_gates] 21/189 jobs done · running ARCHETYPES/2 971 s, STORESPOT 416 s, FLOATSCLASSIC-WATER 70 s, TOUR/0 37 s
+[run_gates] 21/189 jobs done · running ARCHETYPES/2 1001 s, STORESPOT 446 s, FLOATSCLASSIC-WATER 100 s, TOUR/0 67 s
+[run_gates] 21/189 jobs done · running ARCHETYPES/2 1031 s, STORESPOT 476 s, FLOATSCLASSIC-WATER 130 s, TOUR/0 97 s
+[run_gates] 21/189 jobs done · running ARCHETYPES/2 1061 s, STORESPOT 506 s, FLOATSCLASSIC-WATER 160 s, TOUR/0 127 s
