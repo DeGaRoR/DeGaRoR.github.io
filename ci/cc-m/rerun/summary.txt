@@ -1,0 +1,6 @@
+RE-RUN ALONE (WORKER-10): INSTANT was OOM-killed at 05:19Z and ROUNDTRIP cut at the runner's 1800 s in the main run; each re-run alone, one run_gates call each, same worktree (28eb53644 + build 4d970a251712). RUNNING
+
+INSTANT NO VERDICT (no section in the log: not run or cut)
+ROUNDTRIP NO VERDICT (no section in the log: not run or cut)
+
+TOTALS: 0 PASS, 0 FAIL, 2 NO VERDICT, 0 SKIPPED (of 2)
