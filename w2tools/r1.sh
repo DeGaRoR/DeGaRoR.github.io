@@ -2,7 +2,7 @@
 # r1.sh <id> <sha> <build 1|0> <branch text> <from text> <gates>: optional build (node tools/build.js, never committed), then one line from flyDiy/:
 #   node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=<gates>; killed / GATE-less gates once more alone (--jobs=1); push the log, the GATE table and every FAIL row
 S=${W2S:?}; ID=$1; REF=$2; BLD=$3; BR=$4; FROM=$5; GL=$6; O=$S/out-$ID; W=/workspace/wt; OUT=claude/ci-results-$ID
-P="node --max-old-space-size=3500 tools/run_gates.js --no-build"; L="$P --verbose --jobs=2 --only=$GL"
+P="node --max-old-space-size=${R1MEM:-3500} tools/run_gates.js --no-build"; L="$P --verbose --jobs=2 --only=$GL"
 G=/sys/fs/cgroup/memory/$(grep memory /proc/self/cgroup | cut -d: -f3); oc() { awk '/oom_kill /{print $2}' $G/memory.oom_control 2>/dev/null; }
 exec 9>$S/wt.lock; flock 9; mkdir -p $O; echo "START $ID $(date -u +%T)"
 cd /workspace/DeGaRoR.github.io && git fetch -q origin $REF || { echo "REF MISSING $ID"; exit 2; }
