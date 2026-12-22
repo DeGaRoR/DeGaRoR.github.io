@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T09:40:31Z (UTC)
+- updated: 2026-12-22T09:40:36Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-hp3-1 (* A0 Assist hotfix candidate; ref 579fb232f; one lane, nothing beside it)
-- last progress: 2026-12-22T09:40:31Z a0-hp3-1 starts (openfus ended, side lane drained)
+- running: a0-hp3-1 (* A0 Assist, hotfix candidate; ref 579fb232f, 26 lines, one lane)
+- last progress: 2026-12-22T09:40:36Z L01 exit 0
 
 ## Queue (in order)
 0. reds-hp3r-1 (* A0 REDS, hp-test-3's ready = landing): f020d5a3b (built, --no-build); DMGFABRIC,DMGWRECK,DMGSKINGPU,DMGDRIVE,DMGPAGEW,COMMITHYGIENE,BUILT; all node, nothing skipped; out claude/ci-results-reds-hp3r-1. RUNNING in the side lane since 08:25Z, beside openfus (~30 min).
