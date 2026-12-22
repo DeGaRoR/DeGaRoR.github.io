@@ -1541,14 +1541,25 @@
   // (nodeFrames' piece turns PQ); rebuild: an event this frame (the held bits and the pieces moved). Returns the triangles
   // removed now
   const WALL_FOLD = Math.PI / 18, WALL_FOLD_C = Math.cos(WALL_FOLD / 2);
+  // the pieces a covering triangle rides: its corners' own (vp) and every piece their kept weights reach (a held covering
+  // reaches across the parting by its weights even with its three corners on one piece - the stretch it is drawn with:
+  // W4 deform-w4-wallfold2, the leaks left at 10 deg all under such triangles, the place a few % of weight off its corner's
+  // on a node the other piece carried 180 deg away). A welded copy reads its place's weights (rep)
+  const _pcs = [];
+  function piecesOf(C, ct) {
+    _pcs.length = 0; const K = C.K, wi = C.wi, w2 = C.w2, pc = C.pc, rp = C.rep, i0 = C.idx0;
+    for (let q = 0; q < 3; q++) { const v = i0[ct * 3 + q], u = rp ? rp[v] : v, o = u * K;
+      if (_pcs.indexOf(C.vp[v]) < 0) _pcs.push(C.vp[v]);
+      if (pc && w2 && wi) for (let k = 0; k < K; k++) if (w2[o + k] !== 0) { const P = pc[wi[o + k]]; if (_pcs.indexOf(P) < 0) _pcs.push(P); } }
+    return _pcs;
+  }
   function wallFold(E, cov, NF, rebuild) {
     const R = E.R, on = E.on; if (!R.active || !R.dead || !on || !NF || !NF.PQ) return 0;
     const i0 = R.idx0, dead = R.dead, tw = E.tw;
     if (rebuild || !E.fold) {
       const L = [];
       const cand = (t, r, ct) => { const C = cov[r] && cov[r].R; if (!C || !C.held || !C.held[ct] || !C.vp || (C.dead && C.dead[ct])) return false;
-        const c0 = C.idx0, a = C.vp[c0[ct * 3]], b = C.vp[c0[ct * 3 + 1]], c = C.vp[c0[ct * 3 + 2]];
-        if (a === b && b === c) return false; L.push(t, r, ct); return true; };
+        if (piecesOf(C, ct).length < 2) return false; L.push(t, r, ct); return true; };
       for (let t = 0; t < R.nt; t++) { if (dead[t]) continue;
         if (tw && tw[t * 2] >= 0) { cand(t, tw[t * 2], tw[t * 2 + 1]); continue; }
         for (let q = 0; q < 3; q++) { const v = i0[t * 3 + q], r = on[v * 2]; if (r >= 0 && cand(t, r, on[v * 2 + 1])) break; } }
@@ -1559,8 +1570,9 @@
     let n = 0;
     for (let j = 0; j < F.length; j += 3) { const t = F[j]; if (dead[t]) continue;
       const C = cov[F[j + 1]].R, ct = F[j + 2]; if (C.dead && C.dead[ct]) continue;
-      const c0 = C.idx0, a = C.vp[c0[ct * 3]], b = C.vp[c0[ct * 3 + 1]], c = C.vp[c0[ct * 3 + 2]];
-      if (apart(a, b) || apart(b, c) || apart(a, c)) { dead[t] = 4; R.idx[t * 3] = R.idx[t * 3 + 1] = R.idx[t * 3 + 2] = i0[t * 3]; n++; } }
+      const P = piecesOf(C, ct); let go = false;
+      for (let x = 0; x < P.length && !go; x++) for (let y = x + 1; y < P.length; y++) if (apart(P[x], P[y])) { go = true; break; }
+      if (go) { dead[t] = 4; R.idx[t * 3] = R.idx[t * 3 + 1] = R.idx[t * 3 + 2] = i0[t * 3]; n++; } }
     R.removed += n; R.followed = (R.followed || 0) + n; R.folded = (R.folded || 0) + n;
     return n;
   }
