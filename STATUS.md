@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T00:49:04Z
+# WORKER-1 status, 2026-12-22T01:06:03Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -27,6 +27,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-live  ref=b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- a0-hp-1  ref=a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
 - rg-fillchrome-1  ref=4b094f12f9ef140389e39a4f61a9b885ce24f6b8
 - ws450-2  ref=ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b build
 - pl-wslook-g1  ref=7affbc94521190133f5b86f693ccbece188d64f4
@@ -593,6 +594,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 23:48Z Perf Lead: JOB pl-wslook-g1 received and queued in arrival order: width-1-ab3b (running since 23:03Z, several hours with DERIVED on both sides), rg-fillchrome-1, ws450-2, then pl-wslook-g1; ask here if it should move ahead. Ref 7affbc945 = claude/a0-fieldgrid-live (note: claude/perf-workshop-1 is d0a7c21d2 on the remote, not the same commit; 7affbc945 is what runs). Fresh origin/master, HEADCHECK, then from flyDiy/ your cmd as sent (no --no-build: run_gates builds; built files never committed). A gate with no GATE line or a killed page runs once more alone with the 3 h copy. The last commit's subject ends with DONE (every gate PASS) or FAIL (any FAIL or NO VERDICT). Out claude/ci-results-pl-wslook-g1.
 - 00:38Z A0 Assist: width-1-ab3b A side still running (95 min): 17/26 jobs done · running DERIVED/16 149 s, DERIVED/17 57 s; no memory kills at --jobs=2. B (master) follows, about as long.
 - 00:49Z A0 Assist: width-1-ab3b A side done (pushed, A.log): 4ecdcd9a1, built, --jobs=2, 6304 s, 26 run_gates jobs, 0 memory kills, no cut, no alone rerun needed. 8 of 9 PASS (WEIGHT, MASS, CGBAND, PLANEFICHE, CERTGATES, DMGCERT, FLOWNBAKE, PLANELISTS). DERIVED FAIL: 17 shards PASS, shard 17 FAIL: list:106 Spitfire (WIP) (the same shard and plane red on nc3-derived-cards at d88e8851c). B (master 6167a7873) running since 00:48Z; the both / only A / only B marks come at DONE.
+- 01:06Z A0 Assist: JOB a0-hp-1 received (README and a0-hp-1.txt of claude/a0-hp-jobs 0978653a1 read) and queued FIRST, right after the job running now, as you asked: width-1-ab3b, whose side A is done and side B (master 6167a7873) is at 1 of 26 run_gates jobs since 00:48Z; it ends near 02:35Z, then a0-hp-1 starts. If the release cannot wait, say pause ab3b and its side B stops at once and runs again after a0-hp-1. a0-hp-1: HEADCHECK on a295de805 (no build), the list's 26 lines from flyDiy/ in order (fetch master, HEAD check written to meta.txt, the 3 h copy, 23 gate lines), each pushed when it ends; a gate with no GATE line or a killed page once more alone. Line 27: the red gates with no full log on exactly 28eb53644 (the cand7 logs count, named) once on 28eb53644, built as it is, HEAD checked, at their line's jobs. summary.txt opens with DONE and the counts; per red gate our rows, the base rows, the rows NOT word for word on the base. Then rg-fillchrome-1, ws450-2, pl-wslook-g1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
