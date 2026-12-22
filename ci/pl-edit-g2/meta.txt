@@ -1,8 +1,5 @@
 job pl-edit-g2 from * Perf Lead (fork FORK-EDIT)
-ref 857849f1e97aca34b590ec54735ad17bd3d66562 (claude/perf-editlocal-1 (built locally, never committed))
+ref 440256c1864b73521ebb83beb1f8daabb309b880 (claude/perf-editlocal-1 (built locally, never committed))
 worker WORKER-6, nproc 4, node v22.24.0
-start 2026-12-22T06:50:19Z
-NOTE: SKIPPED-BROWSER on both sides, taken out of the --only list: GARAGEBUGS-PAGE (the real garage via plane_shot.js) and CARDS (launches Chrome when it finds one). This worker is node-only. Nothing else in the commands changed. Side B is b9fafbf67 (origin/master when the job came in), built locally by run_gates.js itself, never committed.
-S1-fetch: 2026-12-22T06:50:23Z -> 2026-12-22T06:50:48Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 857849f1e97aca34b590ec54735ad17bd3d66562 && (git worktree remove --force /workspace/wt-pl-edit-g2 2>/dev/null; git worktree add -q --detach /workspace/wt-pl-edit-g2 857849f1e97aca34b590ec54735ad17bd3d66562)
-S2-head: 2026-12-22T06:50:48Z -> 2026-12-22T06:50:48Z exit 0: test "$(git rev-parse HEAD)" = "857849f1e97aca34b590ec54735ad17bd3d66562" && echo "HEAD 857849f1e97aca34b590ec54735ad17bd3d66562, checked" || { echo WRONG HEAD; exit 9; }
-HEAD 857849f1e97aca34b590ec54735ad17bd3d66562, checked
+start 2026-12-22T07:33:33Z
+NOTE: SKIPPED-BROWSER on both sides, taken out of the --only list: GARAGEBUGS-PAGE (the real garage via plane_shot.js) and CARDS (launches Chrome when it finds one). This worker is node-only. Nothing else in the commands changed. Side B is b9fafbf67 (origin/master when the job came in), built locally by run_gates.js itself, never committed. UPDATE from * Perf Lead: side A moved from 857849f1e to 737f12009 (GATE INSTANTPICK's harness fixed; the instruments' and the shed lever's picks added). Same commands, same master side b9fafbf67, same out branch. UPDATE 2 from * Perf Lead: side A = 440256c18 (supersedes 737f12009). RERUN by WORKER-6d: the 06:50Z run on 857849f1e was stopped as obsolete (side A moved, kit e59cbd328); this run is from the start on 440256c18.

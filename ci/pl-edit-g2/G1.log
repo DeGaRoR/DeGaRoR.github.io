@@ -1,0 +1,170 @@
+tools/flight_core.js (5226.1 KB), index.html (21225.1 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 65f0dea3b107 (496 named inputs), 2950 ms
+tools/flight_core.js (5226.1 KB), index.html (21225.1 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 65f0dea3b107 (496 named inputs), 2470 ms
+[run_gates] 0/8 jobs done · running GARAGERES 30 s, UISMOKE 30 s
+[run_gates] 0/8 jobs done · running GARAGERES 60 s, UISMOKE 60 s
+[run_gates] 0/8 jobs done · running GARAGERES 90 s, UISMOKE 90 s
+[run_gates] 0/8 jobs done · running GARAGERES 120 s, UISMOKE 120 s
+[run_gates] 0/8 jobs done · running GARAGERES 150 s, UISMOKE 150 s
+[run_gates] 0/8 jobs done · running GARAGERES 180 s, UISMOKE 180 s
+[run_gates] 0/8 jobs done · running GARAGERES 210 s, UISMOKE 210 s
+=== UISMOKE ===
+G1090 the top bar holds one size over 47 texts (29 phase labels): desktop 540 x 143, desktop small 448 x 76, phone screen x 132, phone small screen x 76; the pilot's area 35 px, two lines clamped + the plan line
+ran app block: raf x1997, handlers wired: _ce1002 _ce1008 _ce1015 _ce1019 _ce102 _ce1023 _ce1027 _ce1031 _ce1035 _ce1039 _ce1043 _ce1047 _ce105 _ce1051 _ce1055 _ce1061 _ce1065 _ce1069 _ce1072 _ce1078 _ce108 _ce1081 _ce1082 _ce1083 _ce1086 _ce1096 _ce1097 _ce1101 _ce1104 _ce111 _ce1115 _ce1123 _ce1126 _ce1132 _ce1136 _ce114 _ce1142 _ce1146 _ce1150 _ce1154 _ce1158 _ce1166 _ce1172 _ce1175 _ce1182 _ce1183 _ce1187 _ce1188 _ce1189 _ce1190 _ce1191 _ce1192 _ce1212 _ce1217 _ce1218 _ce1219 _ce1220 _ce1221 _ce1224 _ce1228 _ce1232 _ce1236 _ce124 _ce1240 _ce1244 _ce1248 _ce1252 _ce1256 _ce1260 _ce1265 _ce1266 _ce1267 _ce1270 _ce1274 _ce1278 _ce1282 _ce1289 _ce1292 _ce1297 _ce1298 _ce1300 _ce1301 _ce1302 _ce1305 _ce1309 _ce1313 _ce1317 _ce1323 _ce1330 _ce1334 _ce1338 _ce1342 _ce1346 _ce1350 _ce1354 _ce1358 _ce1362 _ce1366 _ce1370 _ce1376 _ce1380 _ce1384 _ce1387 _ce1393 _ce1396 _ce1397 _ce1398 _ce1401 _ce1411 _ce1412 _ce1416 _ce1419 _ce1427 _ce143 _ce1432 _ce1433 _ce1434 _ce1435 _ce1436 _ce1437 _ce1438 _ce1439 _ce1441 _ce1444 _ce1446 _ce1450 _ce1451 _ce1452 _ce1453 _ce1454 _ce1459 _ce1461 _ce1465 _ce1471 _ce1475 _ce1480 _ce1481 _ce1483 _ce1484 _ce1487 _ce1491 _ce1495 _ce1499 _ce1503 _ce1507 _ce1511 _ce1515 _ce1526 _ce1530 _ce1534 _ce1538 _ce1546 _ce1552 _ce1555 _ce1559 _ce1567 _ce1572 _ce1573 _ce1574 _ce1575 _ce1576 _ce1577 _ce1578 _ce1579 _ce1581 _ce1584 _ce1586 _ce159 _ce1590 _ce1591 _ce1592 _ce1593 _ce1594 _ce1599 _ce1601 _ce1623 _ce1629 _ce1633 _ce164 _ce1641 _ce1644 _ce1655 _ce1659 _ce1663 _ce1671 _ce1674 _ce1685 _ce1689 _ce1693 _ce1701 _ce1704 _ce1708 _ce1719 _ce1723 _ce1727 _ce1735 _ce1738 _ce1742 _ce1753 _ce1761 _ce1762 _ce1765 _ce1774 _ce1782 _ce1785 _ce1789 _ce180 _ce1800 _ce1804 _ce1808 _ce1816 _ce1819 _ce1830 _ce1834 _ce185 _ce201 _ce206 _ce222 _ce227 _ce243 _ce248 _ce264 _ce269 _ce288 _ce307 _ce326 _ce34 _ce345 _ce364 _ce383 _ce39 _ce402 _ce421 _ce444 _ce463 _ce486 _ce497 _ce505 _ce508 _ce514 _ce518 _ce524 _ce528 _ce532 _ce536 _ce540 _ce548 _ce55 _ce554 _ce557 _ce564 _ce565 _ce570 _ce573 _ce578 _ce579 _ce581 _ce582 _ce585 _ce589 _ce593 _ce597 _ce60 _ce603 _ce610 _ce614 _ce618 _ce622 _ce626 _ce630 _ce634 _ce638 _ce642 _ce646 _ce650 _ce656 _ce660 _ce664 _ce667 _ce673 _ce676 _ce677 _ce678 _ce681 _ce691 _ce692 _ce696 _ce699 _ce707 _ce712 _ce713 _ce714 _ce715 _ce716 _ce717 _ce718 _ce719 _ce721 _ce724 _ce726 _ce730 _ce731 _ce732 _ce733 _ce734 _ce739 _ce74 _ce741 _ce75 _ce76 _ce763 _ce769 _ce77 _ce777 _ce778 _ce78 _ce783 _ce786 _ce79 _ce792 _ce797 _ce80 _ce801 _ce805 _ce809 _ce81 _ce813 _ce817 _ce821 _ce825 _ce829 _ce833 _ce837 _ce84 _ce841 _ce845 _ce848 _ce856 _ce859 _ce87 _ce870 _ce878 _ce879 _ce882 _ce891 _ce90 _ce902 _ce910 _ce913 _ce919 _ce923 _ce929 _ce93 _ce933 _ce937 _ce941 _ce945 _ce953 _ce959 _ce96 _ce962 _ce969 _ce970 _ce975 _ce978 _ce983 _ce984 _ce986 _ce987 _ce99 _ce990 _ce994 _ce998 bAP bArrivalHangar bArrivalKeep bBring bEdit bGo bHangar2 bLog bMood bPause bReset bSkin bSkip bWhy edClose flLine mm pfdFold selAc selCond selDest selPersona selPilot tabBench tabDesign
+GATE UISMOKE: PASS
+[run_gates] 1/8 jobs done · running GARAGERES 240 s, GARAGEBUGS 4 s
+=== GARAGERES ===
+PASS the way back (#bHangar2) reaches the garage
+PASS the garage keeps its resolution after the way back (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5 on laptop, buffer 300x150)
+GATE GARAGERES: PASS
+=== BOOT ===
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+GATE BOOT: PASS
+=== GARAGEFIRST ===
+  ok   5d no step ran twice and none was skipped by the join
+  ok   5e the picture's hold is released when the join ends
+GATE GARAGEFIRST: PASS
+=== BUILD ===
+  ok     the clock, the date and the run all ride the save envelope
+
+GATE BUILD: PASS
+=== EDBUGS ===
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+[run_gates] 7/8 jobs done · running GARAGEBUGS 34 s
+[run_gates] 7/8 jobs done · running GARAGEBUGS 64 s
+=== GARAGEBUGS ===
+  ok   WS-129: a build saved with the old 'strut foot' row draws the same  (4 drawn, the worst foot at 0.580 of a limit)
+  ok   WS-129: without the pick, nothing moves (a mid wing's fuselage struts stay under GEN_RULES.strutMinOffset - WS-128, parked)  (0 drawn, frame cantilever box)
+GATE GARAGEBUGS: PASS
+=== COMMITHYGIENE ===
+note: 1 commit(s) since origin/master (merge-base b9fafbf67)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+UISMOKE   PASS   236.1 s
+GARAGERES PASS   245.2 s
+BOOT      PASS     0.1 s
+GARAGEFIRST PASS     0.2 s
+BUILD     PASS     2.2 s
+EDBUGS    PASS     4.2 s
+GARAGEBUGS PASS    84.5 s
+COMMITHYGIENE PASS     1.1 s
+total            573.6 s
+wall             320.6 s  (jobs 2)
+
+BATTERY: PASS
+  == dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+  pick rows: canopy(select) canClear(check) certCat(select) wingOn(check) gearOn(check) crewOn(check) aeroNose(check) hullOn(check) cowlLoops(step) noseJointOn(check) cpOpen(check) glazeOn(check) glazeMat(select) wsToWaist(check) bubble(check) paxWinShape(select) paxWinProj(check) win2N(step) win3N(step) winPilotPanel(check) skylight(check) doorOn(check) seatType(select) seatLayout(check) paxSeatType(select) ctlRuns(check) ctlStick(select) ctlThr(select) ctlPed(select) consoleOn(check) flapCtl(check) floorOn(check) intDash(check) dashHood(check) dashStyle(check) dashLegs(select) shoulderOn(check) shoulderRun(check) hdlOn(check) wallTrimOn(check) ohConsoleOn(check) pilOn(check) cabOcc(check) cabWho(select) pilHandsApart(check) paxFeetOn(check) lightOn(check) lightSw(check) li_navFit(check) li_beaconFit(check) li_taxiFit(check) li_landFit(check) li_floodFit(check) li_instrFit(check) li_pedalFit(check) li_paxFit(check) li_taxi(check) li_beacon(check) li_land(check) li_nav(check)
+  canopy         select whole (the sheet moved)  objects 1137/1137  same  (noise 3)  (24 s)
+  canClear       check  none  objects 1181/1181  same  (noise 3)  (9 s)
+  certCat        select whole (the sheet moved)  objects 1181/1181  same  (noise 3)  (23 s)
+  wingOn         check  none  objects 1181/1181  same  (noise 3)  (9 s)
+  gearOn         check  none  objects 1181/1181  same  (noise 3)  (9 s)
+  crewOn         check  none  objects 1181/1181  same  (noise 3)  (9 s)
+  aeroNose       check  none  objects 1181/1181  same  (noise 3)  (9 s)
+  hullOn         check  none  objects 1181/1181  same  (noise 3)  (10 s)
+  cowlLoops      step   whole (the sheet moved)  objects 1181/1181  same  (noise 3)  (27 s)
+  noseJointOn    check  none  objects 1181/1181  same  (noise 3)  (10 s)
+  cpOpen         check  none  objects 1181/1181  same  (noise 3)  (9 s)
+  glazeOn        check  none  objects 1181/1181  same  (noise 3)  (10 s)
+  glazeMat       select whole (the sheet moved)  objects 1181/1181  same  (noise 3)  (19 s)
+  wsToWaist      check  none  objects 1181/1181  same  (noise 3)  (9 s)
+  bubble         check  none  objects 1181/1181  same  (noise 3)  (9 s)
+  paxWinShape    select whole (the sheet moved)  objects 1181/1181  same  (noise 3)  (22 s)
+  paxWinProj     check  none  objects 1181/1181  same  (noise 3)  (9 s)
+  win2N          step   whole (the sheet moved)  objects 1181/1181  same  (noise 3)  (22 s)
+  win3N          step   whole (the sheet moved)  objects 1181/1181  same  (noise 3)  (24 s)
+  winPilotPanel  check  none  objects 1181/1181  same  (noise 3)  (8 s)
+  skylight       check  none  objects 1181/1181  same  (noise 3)  (7 s)
+  doorOn         check  none  objects 1181/1181  same  (noise 3)  (8 s)
+  seatType       select whole (the sheet moved)  objects 1183/1183  same  (noise 3)  (20 s)
+  seatLayout     check  none  objects 1181/1181  same  (noise 3)  (7 s)
+  paxSeatType    select whole (the sheet moved)  objects 1169/1169  same  (noise 3)  (19 s)
+  ctlRuns        check  none  objects 1181/1181  same  (noise 3)  (7 s)
+  ctlStick       select whole (the sheet moved)  objects 1167/1167  same  (noise 3)  (20 s)
+  ctlThr         select release plan [crew(ctlThr) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy] 0.1 ms  objects 1171/1171  same  (noise 3)  (19 s)
+  ctlPed         select release plan [crew(ctlPed) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy] 0.1 ms  objects 1134/1134  same  (noise 3)  (18 s)
+  consoleOn      check  none  objects 1181/1181  same  (noise 3)  (8 s)
+  flapCtl        check  none  objects 1181/1181  same  (noise 3)  (8 s)
+  floorOn        check  none  objects 1181/1181  same  (noise 3)  (8 s)
+  intDash        check  none  objects 1181/1181  same  (noise 3)  (7 s)
+  dashHood       check  none  objects 1181/1181  same  (noise 3)  (8 s)
+  dashStyle      check  none  objects 1181/1181  same  (noise 3)  (8 s)
+  dashLegs       select whole (the sheet moved)  objects 1181/1181  same  (noise 3)  (20 s)
+  shoulderOn     check  none  objects 1181/1181  same  (noise 3)  (8 s)
+  shoulderRun    check  none  objects 1181/1181  same  (noise 3)  (8 s)
+  hdlOn          check  none  objects 1181/1181  same  (noise 3)  (7 s)
+  wallTrimOn     check  none  objects 1181/1181  same  (noise 3)  (8 s)
+  ohConsoleOn    check  none  objects 1181/1181  same  (noise 3)  (7 s)
+  pilOn          check  none  objects 1181/1181  same  (noise 3)  (7 s)
+  cabOcc         check  none  objects 1181/1181  same  (noise 3)  (7 s)
+  cabWho         select whole (the sheet moved)  objects 1178/1178  same  (noise 3)  (21 s)
+  pilHandsApart  check  none  objects 1181/1181  same  (noise 3)  (7 s)
+  paxFeetOn      check  none  objects 1181/1181  same  (noise 3)  (7 s)
+  lightOn        check  none  objects 1181/1181  same  (noise 3)  (7 s)
+  lightSw        check  none  objects 1181/1181  same  (noise 3)  (9 s)
+  li_navFit      check  none  objects 1181/1181  same  (noise 3)  (9 s)
+  li_beaconFit   check  none  objects 1181/1181  same  (noise 3)  (8 s)
+  li_taxiFit     check  none  objects 1181/1181  same  (noise 3)  (8 s)
+  li_landFit     check  none  objects 1181/1181  same  (noise 3)  (7 s)
+  li_floodFit    check  none  objects 1181/1181  same  (noise 3)  (8 s)
+  li_instrFit    check  none  objects 1181/1181  same  (noise 3)  (8 s)
+  li_pedalFit    check  none  objects 1181/1181  same  (noise 3)  (8 s)
+  li_paxFit      check  none  objects 1181/1181  same  (noise 3)  (9 s)
+  li_taxi        check  none  objects 1181/1181  same  (noise 3)  (9 s)
+  li_beacon      check  none  objects 1181/1181  same  (noise 3)  (8 s)
+  li_land        check  none  objects 1181/1181  same  (noise 3)  (8 s)
+  li_nav         check  none  objects 1181/1181  same  (noise 3)  (7 s)
+  wall dc3: 1610 s
+  == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  pick rows: canopy(select) canClear(check) certCat(select) wingOn(check) gearOn(check) crewOn(check) aeroNose(check) hangOn(check) hullOn(check) cowlLoops(step) noseJointOn(check) cpOpen(check) glazeOn(check) glazeMat(select) wsToWaist(check) bubble(check) paxWinShape(select) paxWinQ5On(check) win2N(step) win3N(step) winPilotPanel(check) skylight(check) doorOn(check) doorGone(check) rimDoor(check) seatType(select) seatLayout(check) pilotRear(check) paxSeatType(select) ctlRuns(check) ctlStick(select) ctlThr(select) ctlPed(select) consoleOn(check) flapCtl(check) floorOn(check) intDash(check) dashHood(check) dashStyle(check) dashLegs(select) shoulderOn(check) shoulderRun(check) doorPanelOn(check) hdlOn(check) wallTrimOn(check) ohConsoleOn(check) pilOn(check) pilHandsApart(check) paxFeetOn(check) lightOn(check) lightSw(check) li_navFit(check) li_beaconFit(check) li_taxiFit(check) li_landFit(check) li_floodFit(check) li_instrFit(check) li_pedalFit(check) li_paxFit(check) li_taxi(check)
+  canopy         select whole (the sheet moved)  objects 700/700  DIFFER 6  (noise 3)  (12 s)
+     @495 short: Mesh # edCrewPick # true # 0 # 0,0,0.01,0,-0.00981 ..@149: 6475,0.10339,0,1 # 27488:149601:-2426129.71004:-9702464.65155:560906556:position: # MeshBasicMaterial||ffffff||1|false|0|true|true|false|0|false|||0|{}||{cageUni:1,progOwner:editor
+     long:  Mesh # edCrewPick # true # 0 # 0,0,0.01,0,-0.00981 ..@149: 6475,0.10339,0,1 # 27488:149601:-2426129.71004:-9702464.65156:560906556:position: # MeshBasicMaterial||ffffff||1|false|0|true|true|false|0|false|||0|{}||{cageUni:1,progOwner:editor
+     @615 short: Mesh # edHinge_rud_metal # true # 0 # 0,0,1,0,0.19 ..@120: 7,0,0,-0.98077,0.19517,0,0,0,0.93881,0,1 # 1476:8172:-3329.96864:-13310.23414:41833590:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true|
+     long:  Mesh # edHinge_rud_metal # true # 0 # 0,0,1,0,0.19 ..@120: 7,0,0,-0.98077,0.19517,0,0,0,0.93881,0,1 # 1476:8172:-3329.97427:-13310.25692:41833590:aCav,normal,position: # MeshPhysicalMaterial||ff9c00|000000|1|false|2|true|true|false|0|true|
+     @648 short: Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19517, ..@113: 8077,0,0,-0.98077,0.19517,0,0,0,0.93881,0,1 # 212:1218:-300.30427:-1205.53972:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.
+     long:  Mesh # edLamp_beacon # true # 0 # 0,0,1,0,0.19517, ..@113: 8077,0,0,-0.98077,0.19517,0,0,0,0.93881,0,1 # 212:1218:-300.29693:-1205.5103:928277:aCav,normal,position: # MeshStandardMaterial||9aa1a9|ff2412|1|false|2|true|true|false|0|true|0.7
+  canClear       check  none  objects 700/700  DIFFER 323  (noise 3)  (5 s)
+     @1 short: Mesh #  # true # 0 # 0,0,0.68,0,0.13218,0.66703,0, ..@925: 0],[0,0,1,0],[0,0,1,0],[0,0,1,0]]},uCraftInv:{value:[0,0.98077,0.19517,0,0,-0.19517,0.98077,0,1,0,0,0,0,0.18323,-0.92076,1]},uDecA:{value:[[3.2,0.15,0.34884,0.34884],[0,0,0,0],[0,0
+     long:  Mesh #  # true # 0 # 0,0,0.68,0,0.13218,0.66703,0, ..@925: 0],[0,0,1,0],[0,0,1,0],[0,0,1,0]]},uCraftInv:{value:[0,0.98093,0.19438,0,0,-0.19438,0.98093,0,1,0,0,0,0,0.182,-0.91844,1]},uDecA:{value:[[3.2,0.15,0.34884,0.34884],[0,0,0,0],[0,0,0
+     @2 short: Mesh #  # true # -1 # 0,0,0.68,0,0.13218,0.66703,0 ..@709: |tGdMud=null|tGrunge=tex::256x256|uA=0.35|uCraftInv=[0,0.98077,0.19517,0,0,-0.19517,0.98077,0,1,0,0,0,0,0.18323,-0.92076,1]|uFres=1.18|uGdBox=[0,0,0,1]|uGdDim=[1,1,1,0]|uGdDustC=[0
+     long:  Mesh #  # true # -1 # 0,0,0.68,0,0.13218,0.66703,0 ..@709: |tGdMud=null|tGrunge=tex::256x256|uA=0.35|uCraftInv=[0,0.98093,0.19438,0,0,-0.19438,0.98093,0,1,0,0,0,0,0.182,-0.91844,1]|uFres=1.18|uGdBox=[0,0,0,1]|uGdDim=[1,1,1,0]|uGdDustC=[0.4
+     @5 short: Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.19438,0.9 ..@627: 0],[0,0,1,0],[0,0,1,0],[0,0,1,0]]},uCraftInv:{value:[0,0.98077,0.19517,0,0,-0.19517,0.98077,0,1,0,0,0,0,0.18323,-0.92076,1]},uDecA:{value:[[3.2,0.15,0.34884,0.34884],[0,0,0,0],[0,0
+     long:  Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.19438,0.9 ..@627: 0],[0,0,1,0],[0,0,1,0],[0,0,1,0]]},uCraftInv:{value:[0,0.98093,0.19438,0,0,-0.19438,0.98093,0,1,0,0,0,0,0.182,-0.91844,1]},uDecA:{value:[[3.2,0.15,0.34884,0.34884],[0,0,0,0],[0,0,0
+  certCat        select whole (the sheet moved)  objects 700/700  same  (noise 3)  (9 s)
+  wingOn         check  none  objects 700/700  same  (noise 3)  (5 s)
+  gearOn         check  none  objects 700/700  same  (noise 3)  (5 s)
+  crewOn         check  none  objects 700/700  same  (noise 3)  (4 s)
+  aeroNose       check  none  objects 700/700  same  (noise 3)  (5 s)
+  hangOn         check  none  objects 700/700  same  (noise 3)  (5 s)
+  hullOn         check  none  objects 700/700  same  (noise 3)  (4 s)
+  cowlLoops      step   whole (the sheet moved)  objects 700/700  DIFFER 309  (noise 326)  (13 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93604,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93604,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93604,0,1 #  # 
+  noseJointOn    check  none  objects 700/700  same  (noise 3)  (5 s)
+  cpOpen         check  none  objects 700/700  same  (noise 3)  (4 s)
+  glazeOn        check  none  objects 700/700  same  (noise 3)  (4 s)
+  glazeMat       select whole (the sheet moved)  objects 700/700  same  (noise 3)  (9 s)
+  wsToWaist      check  none  objects 700/700  same  (noise 3)  (4 s)
+  bubble         check  none  objects 700/700  same  (noise 3)  (5 s)
+  paxWinShape    select whole (the sheet moved)  objects 700/700  same  (noise 3)  (12 s)
+  paxWinQ5On     check  none  objects 700/700  same  (noise 3)  (5 s)
+  win2N          step   whole (the sheet moved)  objects 700/700  same  (noise 3)  (11 s)
+  win3N          step   whole (the sheet moved)  objects 700/700  same  (noise 3)  (11 s)
+  winPilotPanel  check  none  objects 700/700  same  (noise 3)  (4 s)
+  skylight       check  none  objects 700/700  same  (noise 3)  (4 s)
+  doorOn         check  none  objects 700/700  same  (noise 3)  (4 s)
+  doorGone       check  none  objects 700/700  same  (noise 3)  (4 s)
+  rimDoor        check  none  objects 700/700  same  (noise 3)  (4 s)
+  seatType       select whole (the sheet moved)  objects 698/698  same  (noise 3)  (11 s)
+  seatLayout     check  none  objects 700/700  same  (noise 3)  (4 s)
+  pilotRear      check  none  objects 700/700  same  (noise 3)  (5 s)
+  paxSeatType    select whole (the sheet moved)  objects 700/700  same  (noise 3)  (10 s)
+  ctlRuns        check  none  objects 700/700  same  (noise 3)  (4 s)
