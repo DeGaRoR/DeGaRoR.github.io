@@ -1,5 +1,5 @@
-RUNNING a0-cut3-2: L05 of L26 started 2026-12-22T18:37:45Z
-counts: PASS 27 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 86 of 123
+RUNNING a0-cut3-2: L06 of L26 started 2026-12-22T18:38:13Z
+counts: PASS 40 / FAIL 1 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 72 of 123
 
 == one row per gate (verdict from its own GATE line):
   PACKINPUTS       | PASS   [L04.log]
@@ -30,20 +30,20 @@ counts: PASS 27 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   DERELICT         | PASS   [L05.log]
   SETTLE           | PASS   [L05.log]
   PROGRAMS         | PASS   [L05.log]
-  WINGSMITH        | (not run yet, line 6)
-  WEATHERPLAN      | (not run yet, line 6)
-  DRYHULL          | (not run yet, line 6)
-  WINGSTRUCT       | (not run yet, line 6)
-  TREES            | (not run yet, line 6)
-  KNIFE            | (not run yet, line 6)
-  STORYPACK        | (not run yet, line 6)
-  IDLEPROP         | (not run yet, line 6)
-  VEHICLE          | (not run yet, line 6)
-  SITE             | (not run yet, line 6)
-  CITYCOOK         | (not run yet, line 6)
-  HONEST           | (not run yet, line 6)
-  HULLWARM         | (not run yet, line 6)
-  EVENWAIT         | (not run yet, line 6)
+  WINGSMITH        | PASS   [L06.log]
+  WEATHERPLAN      | PASS   [L06.log]
+  DRYHULL          | PASS   [L06.log]
+  WINGSTRUCT       | PASS   [L06.log]
+  TREES            | PASS   [L06.log]
+  KNIFE            | PASS   [L06.log]
+  STORYPACK        | FAIL (1 FAIL rows)   [L06.log]
+  IDLEPROP         | PASS   [L06.log]
+  VEHICLE          | PASS   [L06.log]
+  SITE             | PASS   [L06.log]
+  CITYCOOK         | PASS   [L06.log]
+  HONEST           | PASS   [L06.log]
+  HULLWARM         | PASS   [L06.log]
+  EVENWAIT         | PASS   [L06.log]
   FOG              | (not run yet, line 7)
   CHARS            | (not run yet, line 7)
   RAYINDEX         | (not run yet, line 7)
@@ -127,3 +127,6 @@ counts: PASS 27 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   PILOTPAGE        | SKIPPED-BROWSER (node-only worker): _pilotpage_check.js runs tools/tour_real.js and rollout_perf.js (Chrome)
 
 == every FAIL / NO VERDICT row, word for word:
+--- STORYPACK: FAIL
+   GATE STORYPACK: FAIL
+      FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
