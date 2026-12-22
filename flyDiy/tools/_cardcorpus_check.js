@@ -17,7 +17,8 @@
 //      (report.adjusted empty: the cleaner is for hostile files, not for ours);
 //   5. every file lands on GEN_SPEC_V and builds (genNormaliseSpec + buildGen), its mass finite, and keeps its pinned
 //      fingerprint: the version landed, planes, engines (count and type), gear, fuselage material, span and wing area
-//      (+-0.5 %), and the parts it names that this game lacks (pinned too: a part that vanishes from the game turns red).
+//      (+-0.5 %), the rows the migrators write (wing 0's stations, the interior tile, no retired wgSweep), and the parts
+//      it names that this game lacks (pinned too: a part that vanishes from the game turns red).
 //      MASS IS NOT PINNED (only finite and > 0): the engines' and materials' rows change it on purpose (ENGINE ROWS), and
 //      a corpus that went red on every honest physics change would be re-pinned until it meant nothing;
 //   6. THE PAGE'S OWN CHAIN (tools/_load_build.js: the editor's layers, the join, the merge - the aeroplane the game flies)
@@ -56,17 +57,20 @@ function fingerprint(Cx, text) {
   if (!R.ok) return { err: 'refused: ' + R.report.refused };
   const N = Cx.genNormaliseSpec(clone(R.card.spec));
   const def = Cx.buildGen(N);
-  const g = def.params.gen, S = def.spec || N;
+  const g = def.params.gen, S = def.spec || N, w0 = Array.isArray(N.wings) ? N.wings[0] : null;
   return {
     fp: { v: N.v, planes: g.planes, span: r4(g.span), Sw: r4(g.Sw), engines: (S.engines || []).map(e => e && e.type).join('+'),
           gear: S.gear && S.gear.type, material: S.fuselage && S.fuselage.material,
-          unknown: R.report.unknown.map(u => u.path + '=' + u.got).join(' ') },
+          unknown: R.report.unknown.map(u => u.path + '=' + u.got).join(' '),
+          // THE ROWS THE MIGRATORS WRITE (5: the wing stations, 9: the interior tile) - a lift that changes no span or area
+          // (the v5 sweep -> stations lift draws the same wing) must still show when it is lost
+          rows: [w0 && w0.tipX, w0 && w0.crankX, w0 && w0.sweep, N.cage && N.cage.intCons, N.cage && ('wgSweep' in N.cage)].map(x => (x == null ? '-' : String(r4(x)))).join('/') },
     mass: g.mass, adjusted: R.report.adjusted, stated: R.report.v,
   };
 }
 const fpDiff = (a, b) => {
   const out = [];
-  for (const k of ['v', 'planes', 'engines', 'gear', 'material', 'unknown']) if (String(a[k]) !== String(b[k])) out.push(k + ' ' + b[k] + ' -> ' + a[k]);
+  for (const k of ['v', 'planes', 'engines', 'gear', 'material', 'unknown', 'rows']) if (String(a[k]) !== String(b[k])) out.push(k + ' ' + b[k] + ' -> ' + a[k]);
   for (const k of ['span', 'Sw']) if (!(Math.abs(a[k] - b[k]) <= TOL * Math.max(1e-9, Math.abs(b[k])))) out.push(k + ' ' + b[k] + ' -> ' + a[k]);
   return out;
 };
@@ -144,7 +148,7 @@ function checkFiles(man, dirList, readFile, masterMan, label) {
   ok(thrown.length === 0, 'every file builds (genNormaliseSpec + buildGen) without a throw' + (thrown.length ? ': ' + thrown.slice(0, 3).join('; ') : ''));
   ok(massBad.length === 0, 'every built mass is a finite positive number' + (massBad.length ? ': ' + massBad.slice(0, 3).join('; ') : ''));
   ok(unpinned.length === 0, 'every file has a pinned fingerprint' + (unpinned.length ? ': ' + unpinned.length + ' not (node tools/_cardcorpus_check.js --pin-new)' : ''));
-  ok(moved.length === 0, 'every file keeps its fingerprint (version landed, planes, engines, gear, material, span, area, unknown parts)' +
+  ok(moved.length === 0, 'every file keeps its fingerprint (version landed, planes, engines, gear, material, span, area, the migrated rows, unknown parts)' +
      (moved.length ? ': ' + moved.length + ' moved - ' + moved.slice(0, 4).join('; ') : ''));
   console.log('  info   slowest file through door + build: ' + worst + ' ms');
   // 6. the page's own chain, one file per stated version

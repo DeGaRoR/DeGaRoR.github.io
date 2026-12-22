@@ -29,7 +29,8 @@
     "engines": "rotax582_ivo",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -58,7 +59,8 @@
     "engines": "io360_mccauley",
     "gear": "tricycle",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -87,7 +89,8 @@
     "engines": "io360_mccauley",
     "gear": "floats",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -116,7 +119,8 @@
     "engines": "e811_velis",
     "gear": "tricycle",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/0/-/1/false"
    }
   },
   {
@@ -145,7 +149,8 @@
     "engines": "rotax582_ivo",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -174,7 +179,8 @@
     "engines": "rotax582_ivo+rotax582_ivo",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.3/-/-/1/false"
    }
   },
   {
@@ -203,7 +209,8 @@
     "engines": "rotax915_carbon",
     "gear": "floats",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-0.05/-/3/false"
    }
   },
   {
@@ -232,7 +239,8 @@
     "engines": "rotax916_carbon",
     "gear": "floats",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "1.6/-0.05/-/3/false"
    }
   },
   {
@@ -261,7 +269,8 @@
     "engines": "rotax915_carbon",
     "gear": "floats",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.4/-0.05/-/3/false"
    }
   },
   {
@@ -290,7 +299,8 @@
     "engines": "rotax582_ivo+rotax582_ivo",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -319,7 +329,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "glass",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/0/0/5/false"
    }
   },
   {
@@ -348,7 +359,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -387,7 +399,8 @@
     "engines": "rotax912is_warp",
     "gear": "tricycle",
     "material": "carbon",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/0/false"
    }
   },
   {
@@ -426,7 +439,8 @@
     "engines": "rotax912is_warp",
     "gear": "tricycle",
     "material": "carbon",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/0/false"
    }
   },
   {
@@ -465,7 +479,8 @@
     "engines": "rotax912is_warp",
     "gear": "tricycle",
     "material": "carbon",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/0/false"
    }
   },
   {
@@ -494,7 +509,8 @@
     "engines": "o540_hartzell",
     "gear": "tricycle",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -523,7 +539,8 @@
     "engines": "o540_hartzell",
     "gear": "floats",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -552,7 +569,8 @@
     "engines": "o200_eprops",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/0/0/2/false"
    }
   },
   {
@@ -581,7 +599,8 @@
     "engines": "rotax915_carbon",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -610,7 +629,8 @@
     "engines": "o540_hartzell",
     "gear": "tricycle",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -639,7 +659,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "-/-/0/2/false"
    }
   },
   {
@@ -668,7 +689,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.8938/0.4022/0/2/false"
    }
   },
   {
@@ -697,7 +719,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/2/false"
    }
   },
   {
@@ -726,7 +749,8 @@
     "engines": "rotax582_ivo",
     "gear": "tricycle",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -765,7 +789,8 @@
     "engines": "clerget9b_wood",
     "gear": "taildragger",
     "material": "wood",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/2/false"
    }
   },
   {
@@ -794,7 +819,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -823,7 +849,8 @@
     "engines": "m14p_v530",
     "gear": "taildragger",
     "material": "carbon",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/0/false"
    }
   },
   {
@@ -862,7 +889,8 @@
     "engines": "w670_hs2b",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -891,7 +919,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -920,7 +949,8 @@
     "engines": "rotax915_carbon",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -949,7 +979,8 @@
     "engines": "a65_sensenich74+a65_sensenich74",
     "gear": "floats",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "-/-/-/1/false"
    }
   },
   {
@@ -978,7 +1009,8 @@
     "engines": "o540_hartzell",
     "gear": "floats",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -1007,7 +1039,8 @@
     "engines": "eppg_direct_130",
     "gear": "tricycle",
     "material": "softShell",
-    "unknown": ""
+    "unknown": "",
+    "rows": "-/-/-/6/false"
    }
   },
   {
@@ -1036,7 +1069,8 @@
     "engines": "rotax915_carbon",
     "gear": "hull",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -1065,7 +1099,8 @@
     "engines": "rotax915_carbon+rotax915_carbon",
     "gear": "hull",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -1094,7 +1129,8 @@
     "engines": "rotax582_ivo+rotax582_ivo+rotax582_ivo+rotax582_ivo",
     "gear": "hull",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -1123,7 +1159,8 @@
     "engines": "rotax912_warp",
     "gear": "hull",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -1152,7 +1189,8 @@
     "engines": "o540_hartzell",
     "gear": "hull",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -1181,7 +1219,8 @@
     "engines": "rotax915_carbon",
     "gear": "hull",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -1210,7 +1249,8 @@
     "engines": "rotax915_carbon",
     "gear": "hull",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -1239,7 +1279,8 @@
     "engines": "rotax912_warp+rotax912_warp",
     "gear": "hull",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -1268,7 +1309,8 @@
     "engines": "o540_hartzell",
     "gear": "hull",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -1297,7 +1339,8 @@
     "engines": "io360_mccauley",
     "gear": "tricycle",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/3/false"
    }
   },
   {
@@ -1326,7 +1369,8 @@
     "engines": "rotax916_carbon",
     "gear": "floats",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.5/-/-/3/false"
    }
   },
   {
@@ -1355,7 +1399,8 @@
     "engines": "rotax912_warp",
     "gear": "tricycle",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -1384,7 +1429,8 @@
     "engines": "rotax582_ivo+rotax582_ivo",
     "gear": "floats",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -1413,7 +1459,8 @@
     "engines": "rotax582_ivo",
     "gear": "tricycle",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -1452,7 +1499,8 @@
     "engines": "clerget9b_wood",
     "gear": "taildragger",
     "material": "wood",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/2/false"
    }
   },
   {
@@ -1481,7 +1529,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -1510,7 +1559,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -1539,7 +1589,8 @@
     "engines": "r1830_hs23e50+r1830_hs23e50",
     "gear": "taildragger",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "2.85/0/-/3/false"
    }
   },
   {
@@ -1568,7 +1619,8 @@
     "engines": "e811_velis",
     "gear": "tricycle",
     "material": "glass",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/0/-/5/false"
    }
   },
   {
@@ -1597,7 +1649,8 @@
     "engines": "e811_velis",
     "gear": "tricycle",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/0/-/1/false"
    }
   },
   {
@@ -1626,7 +1679,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "wood",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/0/0/2/false"
    }
   },
   {
@@ -1655,7 +1709,8 @@
     "engines": "e811_velis",
     "gear": "taildragger",
     "material": "glass",
-    "unknown": ""
+    "unknown": "",
+    "rows": "-/-/-/5/false"
    }
   },
   {
@@ -1684,7 +1739,8 @@
     "engines": "m14p_v530",
     "gear": "taildragger",
     "material": "carbon",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/0/false"
    }
   },
   {
@@ -1713,7 +1769,8 @@
     "engines": "o320_mccauley",
     "gear": "floats",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -1742,7 +1799,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -1771,7 +1829,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "-/-/-/3/false"
    }
   },
   {
@@ -1800,7 +1859,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "-/-/-/3/false"
    }
   },
   {
@@ -1829,7 +1889,8 @@
     "engines": "a65_sensenich74",
     "gear": "tricycle",
     "material": "wood",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/2/false"
    }
   },
   {
@@ -1858,7 +1919,8 @@
     "engines": "rotax582_ivo",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -1887,7 +1949,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -1926,7 +1989,8 @@
     "engines": "w670_hs2b",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -1955,7 +2019,8 @@
     "engines": "rotax915_carbon",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -1994,7 +2059,8 @@
     "engines": "rotax912is_warp",
     "gear": "tricycle",
     "material": "carbon",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/0/false"
    }
   },
   {
@@ -2033,7 +2099,8 @@
     "engines": "gipsymajor1_wood",
     "gear": "taildragger",
     "material": "wood",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.37/-/-/2/false"
    }
   },
   {
@@ -2072,7 +2139,8 @@
     "engines": "o200_eprops",
     "gear": "taildragger",
     "material": "wood",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/2/false"
    }
   },
   {
@@ -2101,7 +2169,8 @@
     "engines": "a65_sensenich74",
     "gear": "tricycle",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -2130,7 +2199,8 @@
     "engines": "o540_hartzell",
     "gear": "tricycle",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -2159,7 +2229,8 @@
     "engines": "rotax582_ivo",
     "gear": "taildragger",
     "material": "aluTube",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/4/false"
    }
   },
   {
@@ -2188,7 +2259,8 @@
     "engines": "rotax915_carbon",
     "gear": "floats",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -2217,7 +2289,8 @@
     "engines": "rotax915_carbon",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -2246,7 +2319,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -2275,7 +2349,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -2304,7 +2379,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "wood",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/0/0/2/false"
    }
   },
   {
@@ -2333,7 +2409,8 @@
     "engines": "o320_mccauley",
     "gear": "floats",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -2362,7 +2439,8 @@
     "engines": "r985_hs2b20",
     "gear": "taildragger",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/3/false"
    }
   },
   {
@@ -2391,7 +2469,8 @@
     "engines": "rotax582_ivo",
     "gear": "taildragger",
     "material": "aluTube",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/4/false"
    }
   },
   {
@@ -2420,7 +2499,8 @@
     "engines": "rotax582_ivo",
     "gear": "taildragger",
     "material": "aluTube",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/4/false"
    }
   },
   {
@@ -2459,7 +2539,8 @@
     "engines": "io360_mccauley",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.5/-/-/1/false"
    }
   },
   {
@@ -2488,7 +2569,8 @@
     "engines": "io360_mccauley",
     "gear": "tricycle",
     "material": "glass",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/-/-/5/false"
    }
   },
   {
@@ -2517,7 +2599,8 @@
     "engines": "rotax277_pusher+rotax277_pusher",
     "gear": "tricycle",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/0/-/1/false"
    }
   },
   {
@@ -2546,7 +2629,8 @@
     "engines": "rotax582_ivo",
     "gear": "taildragger",
     "material": "wood",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/2/false"
    }
   },
   {
@@ -2575,7 +2659,8 @@
     "engines": "io360_mccauley",
     "gear": "tricycle",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.25/0.25/-/3/false"
    }
   },
   {
@@ -2604,7 +2689,8 @@
     "engines": "e811_velis",
     "gear": "tricycle",
     "material": "glass",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/0/-/5/false"
    }
   },
   {
@@ -2633,7 +2719,8 @@
     "engines": "rotax912is_warp",
     "gear": "tricycle",
     "material": "carbon",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.2/0.05/-/0/false"
    }
   },
   {
@@ -2662,7 +2749,8 @@
     "engines": "merlin66_rotol4",
     "gear": "taildragger",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/3/false"
    }
   },
   {
@@ -2691,7 +2779,8 @@
     "engines": "rotax912_warp",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -2720,7 +2809,8 @@
     "engines": "a65_sensenich74",
     "gear": "tricycle",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -2749,7 +2839,8 @@
     "engines": "a65_sensenich74",
     "gear": "tricycle",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -2778,7 +2869,8 @@
     "engines": "a65_sensenich74",
     "gear": "tricycle",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -2807,7 +2899,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -2836,7 +2929,8 @@
     "engines": "rotax582_ivo+rotax582_ivo",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -2865,7 +2959,8 @@
     "engines": "rotax915_carbon",
     "gear": "floats",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-0.05/-/3/false"
    }
   },
   {
@@ -2894,7 +2989,8 @@
     "engines": "rotax915_carbon",
     "gear": "floats",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "1.6/-0.05/-/3/false"
    }
   },
   {
@@ -2923,7 +3019,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/2/false"
    }
   },
   {
@@ -2952,7 +3049,8 @@
     "engines": "o540_hartzell",
     "gear": "floats",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/0/3/false"
    }
   },
   {
@@ -2981,7 +3079,8 @@
     "engines": "rotax912_warp+rotax912_warp+rotax912_warp+rotax912_warp",
     "gear": "tricycle",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/3/false"
    }
   },
   {
@@ -3010,7 +3109,8 @@
     "engines": "io360_mccauley+io360_mccauley",
     "gear": "tricycle",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/3/false"
    }
   },
   {
@@ -3039,7 +3139,8 @@
     "engines": "rotax912_warp+rotax912_warp+rotax912_warp",
     "gear": "tricycle",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/3/false"
    }
   },
   {
@@ -3068,7 +3169,8 @@
     "engines": "rotax582_ivo+rotax582_ivo",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.3/-/-/1/false"
    }
   },
   {
@@ -3097,7 +3199,8 @@
     "engines": "e811_velis",
     "gear": "tricycle",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -3126,7 +3229,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/2/false"
    }
   },
   {
@@ -3155,7 +3259,8 @@
     "engines": "a65_sensenich74",
     "gear": "floats",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -3184,7 +3289,8 @@
     "engines": "a65_sensenich74",
     "gear": "floats",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -3213,7 +3319,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -3242,7 +3349,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -3271,7 +3379,8 @@
     "engines": "a65_sensenich74",
     "gear": "tricycle",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -3300,7 +3409,8 @@
     "engines": "o540_hartzell",
     "gear": "tricycle",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -3329,7 +3439,8 @@
     "engines": "a65_sensenich74",
     "gear": "tricycle",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -3358,7 +3469,8 @@
     "engines": "o540_hartzell",
     "gear": "tricycle",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -3387,7 +3499,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "glass",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/0/0/5/false"
    }
   },
   {
@@ -3416,7 +3529,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -3445,7 +3559,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -3474,7 +3589,8 @@
     "engines": "r1830_hs23e50+r1830_hs23e50",
     "gear": "taildragger",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "2.85/0/-/3/false"
    }
   },
   {
@@ -3503,7 +3619,8 @@
     "engines": "r1830_hs23e50+r1830_hs23e50",
     "gear": "taildragger",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/3/false"
    }
   },
   {
@@ -3532,7 +3649,8 @@
     "engines": "o540_hartzell",
     "gear": "taildragger",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   },
   {
@@ -3561,7 +3679,8 @@
     "engines": "e811_velis",
     "gear": "tricycle",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -3590,7 +3709,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -3619,7 +3739,8 @@
     "engines": "rotax277_pusher+rotax277_pusher",
     "gear": "tricycle",
     "material": "aluTube",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.14/-/-/4/false"
    }
   },
   {
@@ -3648,7 +3769,8 @@
     "engines": "rotax582_ivo",
     "gear": "taildragger",
     "material": "wood",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/2/false"
    }
   },
   {
@@ -3677,7 +3799,8 @@
     "engines": "m14p_v530",
     "gear": "taildragger",
     "material": "carbon",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/0/false"
    }
   },
   {
@@ -3706,7 +3829,8 @@
     "engines": "rotax915_carbon",
     "gear": "taildragger",
     "material": "carbon",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/0/false"
    }
   },
   {
@@ -3735,7 +3859,8 @@
     "engines": "rotax915_carbon",
     "gear": "taildragger",
     "material": "carbon",
-    "unknown": ""
+    "unknown": "",
+    "rows": "-0.05/-0.1/0/0/false"
    }
   },
   {
@@ -3764,7 +3889,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "-/-/-/3/false"
    }
   },
   {
@@ -3793,7 +3919,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -3822,7 +3949,8 @@
     "engines": "rotax912_warp",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/1/false"
    }
   },
   {
@@ -3851,7 +3979,8 @@
     "engines": "merlin66_rotol4",
     "gear": "taildragger",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/3/false"
    }
   },
   {
@@ -3880,7 +4009,8 @@
     "engines": "a65_sensenich74",
     "gear": "taildragger",
     "material": "tubeFabric",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/0/1/false"
    }
   },
   {
@@ -3919,7 +4049,8 @@
     "engines": "rotax912is_warp",
     "gear": "hull",
     "material": "carbon",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/0/false"
    }
   },
   {
@@ -3958,7 +4089,8 @@
     "engines": "rotax912is_warp",
     "gear": "tricycle",
     "material": "carbon",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0/-/-/0/false"
    }
   },
   {
@@ -3997,7 +4129,8 @@
     "engines": "gipsymajor1_wood",
     "gear": "taildragger",
     "material": "wood",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.37/-/-/2/false"
    }
   },
   {
@@ -4026,7 +4159,8 @@
     "engines": "o540_hartzell",
     "gear": "hull",
     "material": "alloy",
-    "unknown": ""
+    "unknown": "",
+    "rows": "0.15/0/-/3/false"
    }
   }
  ]

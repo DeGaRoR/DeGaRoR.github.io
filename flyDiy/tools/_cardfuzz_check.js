@@ -50,23 +50,30 @@ function hostile() {
       else if (Array.isArray(v) && v[0] && typeof v[0] === 'object') walk(v[0], p.concat(k, 0));
     }
   })(C.GEN_DEFAULT, []);
-  // (six rows a file, one of each poison: every row meets one, the set stays a few hundred files)
-  for (let i0 = 0; i0 < leaves.length; i0 += VAR.length) {
-    const sp = clone(CUB.spec), said = [];
-    leaves.slice(i0, i0 + VAR.length).forEach((p, j0) => {
-      let h = sp;
-      for (let j = 0; j < p.length - 1; j++) { if (h[p[j]] == null || typeof h[p[j]] !== 'object') h[p[j]] = typeof p[j + 1] === 'number' ? [] : {}; h = h[p[j]]; }
-      h[p[p.length - 1]] = VAR[j0]; said.push(p.join('.') + '=' + JSON.stringify(VAR[j0]));
-    });
-    add('rows ' + said.join(' '), text(env(sp)));
+  // (row i meets poison i % 6; ONE poison per file, six rows a file - a poison that throws early in the old door never
+  //  hides a quieter one, e.g. a section where a number stands, which the old door built as a NaN mass)
+  for (let v = 0; v < VAR.length; v++) {
+    const mine = leaves.filter((p, i) => i % VAR.length === v);
+    for (let i0 = 0; i0 < mine.length; i0 += 6) {
+      const sp = clone(CUB.spec), said = [];
+      for (const p of mine.slice(i0, i0 + 6)) {
+        let h = sp;
+        for (let j = 0; j < p.length - 1; j++) { if (h[p[j]] == null || typeof h[p[j]] !== 'object') h[p[j]] = typeof p[j + 1] === 'number' ? [] : {}; h = h[p[j]]; }
+        h[p[p.length - 1]] = VAR[v]; said.push(p.join('.'));
+      }
+      add('rows ' + said.join(' ') + ' = ' + JSON.stringify(VAR[v]), text(env(sp)));
+    }
   }
-  // cage rows (four a file, one of each poison)
+  // cage rows (row i meets poison i % 4; one poison per file, eight rows a file)
   const CV = ['abc', '__INF__', { x: 1 }, [1, 2]];
   const CK = Object.keys(CUB.spec.cage || {});
-  for (let i0 = 0; i0 < CK.length; i0 += CV.length) {
-    const sp = clone(CUB.spec), said = [];
-    CK.slice(i0, i0 + CV.length).forEach((k, j0) => { sp.cage[k] = CV[j0]; said.push('cage.' + k + '=' + JSON.stringify(CV[j0])); });
-    add(said.join(' '), text(env(sp)));
+  for (let v = 0; v < CV.length; v++) {
+    const mine = CK.filter((k, i) => i % CV.length === v);
+    for (let i0 = 0; i0 < mine.length; i0 += 8) {
+      const sp = clone(CUB.spec), ks = mine.slice(i0, i0 + 8);
+      for (const k of ks) sp.cage[k] = CV[v];
+      add('cage ' + ks.join(' ') + ' = ' + JSON.stringify(CV[v]), text(env(sp)));
+    }
   }
   // prototype keys (written into the TEXT: a JS object literal cannot carry a __proto__ key)
   const base = JSON.stringify(CUB);
@@ -139,7 +146,7 @@ function garageDoor(H, noCard) {
   const bad = [], counts = { refused: 0, opened: 0, threw: 0, trialRefused: 0 };
   for (const h of H) {
     const S = shelf({ seed: [['flydiy.wip', seedWip], ['flydiy.build.Keep me', seedWip]], noCard });
-    const before = { wip: S.wip(), slot: S.slot('Keep me'), keys: S.store._map.size };
+    const before = { wip: S.wip(), slot: S.slot('Keep me'), keys: S.store._map.size, stand: JSON.stringify(S.spec()) };
     let r;
     try { r = S.importText(h.t, 'hostile.json'); }
     catch (e) { counts.threw++; bad.push(h.label + ': the import THREW out of the door (' + String(e.message).slice(0, 60) + ')'); continue; }
@@ -149,6 +156,7 @@ function garageDoor(H, noCard) {
       counts.refused++;
       if (r.alerts.some(a => /cannot be built/.test(a))) counts.trialRefused++;
       if (touched) bad.push(h.label + ': refused, but the autosave or a slot changed');
+      else if (JSON.stringify(S.spec()) !== before.stand) bad.push(h.label + ': refused, but the stand now holds the file\u2019s plane (the next autosave writes it)');
     } else if (r.alerts.length) {
       bad.push(h.label + ': an alert that is not a refusal: ' + r.alerts[0].slice(0, 80));
       if (touched && S.wip() !== before.wip) {
@@ -172,9 +180,11 @@ const t0 = Date.now();
 const A = coreDoor(H);
 ok(A.bad.length === 0, 'THE CORE DOOR (cardRead): never throws, a refusal says why, an opened card builds with a finite mass and plain prototypes, Object.prototype clean' +
    (A.bad.length ? ': ' + A.bad.length + ' - ' + A.bad.slice(0, 3).join('; ') : '') + ' [' + A.counts.refused + ' refused, ' + A.counts.opened + ' opened (' + A.counts.adjusted + ' with values reset)]');
-const B = garageDoor(H, false);
+const warn0 = console.warn; let refusedSaves = 0; console.warn = m => { if (/NOT saved/.test(String(m))) refusedSaves++; else warn0(m); };
+let B; try { B = garageDoor(H, false); } finally { console.warn = warn0; }
 ok(B.bad.length === 0, 'THE GARAGE\u2019S DOOR: no throw out of the import, a refused file leaves the autosave and the slots byte for byte, an opened one stands with a finite mass' +
    (B.bad.length ? ': ' + B.bad.length + ' - ' + B.bad.slice(0, 3).join('; ') : '') + ' [' + B.counts.refused + ' refused, ' + B.counts.opened + ' opened]');
+ok(refusedSaves === 0, 'no opened file makes the record writer refuse the autosave (a non-finite value let past the door: the stand would hold a plane no reload brings back)' + (refusedSaves ? ': ' + refusedSaves + ' refused' : ''));
 // 3. A GENERATOR THAT THROWS on a file (a bug a beta tester's file finds first): the core run inside the door's vm, its
 //    buildGen replaced by one that throws (and the page's apply calling it, as the page's does) - the import must be
 //    refused by the trial build: no throw, one message, the stand's plane, the autosave and the slots untouched
@@ -184,7 +194,7 @@ function sabotaged(noCard) {
   let ctx = null;
   const S = shelf({ coreInVm: true, seed: [['flydiy.wip', seedWip], ['flydiy.build.Keep me', seedWip]],
                     api: { apply: sp => { if (ctx) ctx.buildGen(sp); } },
-                    sabotage: c => { ctx = c; c.__realBuild = c.buildGen; if (noCard) { delete c.cardRead; delete c.cardImportName; } } });
+                    sabotage: c => { ctx = c; c.__realBuild = c.buildGen; if (noCard) { c.cardRead = undefined; c.cardImportName = undefined; } } });   // (noCard: a global function cannot be deleted - shadowed)
   const stand0 = JSON.stringify(S.spec()), before = { wip: S.wip(), slot: S.slot('Keep me'), n: S.store._map.size };
   ctx.buildGen = () => { throw new Error('a generator bug'); };
   let threw = null, r = { alerts: [] };
