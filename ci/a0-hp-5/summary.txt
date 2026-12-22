@@ -1,4 +1,4 @@
-job a0-hp-5 @ a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 — PARTIAL: 17 batch(es) ended (auto-pushed as each ends)
+job a0-hp-5 @ a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 — PARTIAL: 18 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -112,6 +112,10 @@ the gates' own lines:
 the gates' own lines:
       NONE
 
+== BASE_L08: git rev-parse HEAD; cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L08.sh | start 2026-12-22T06:11:35Z | end 2026-12-22T06:11:35Z rc=0
+the gates' own lines:
+      NONE
+
 == restarts
    2026-12-22T03:19:24Z: the container restarted at about 03:1xZ, stopping line 11 one aeroplane in (list:111 had just started; its partial log kept as L11_cut_by_restart.log, not read for any verdict). HEAD checked again after the restart (line 2's own test: 'HEAD checked'). Line 11 runs again whole; lines 1-10 stand as run.
    2026-12-22T04:04:58Z: the container restarted again at about 04:04Z, seconds into line 12 (list:103 had just started; partial log kept as L12_cut_by_restart.log, not read for any verdict). HEAD checked again ('HEAD checked'). Line 12 runs again whole; lines 1-11 stand.
@@ -122,6 +126,9 @@ the gates' own lines:
    (no GATE line) exit codes: exit 1, exit 0; last lines: } | Node.js v22.23.5 | Mist scopes: selected veil/cloud/card/off paths, unchanged atlas layout, uniforms and no duplicate density library passed.
 
 -- BASE_L07: git rev-parse HEAD; cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L07.sh | end 2026-12-22T06:11:30Z rc=0
+   (no GATE line: THROW (file missing on this ref)) exit codes: exit 1; last lines:   requireStack: [] | } | Node.js v22.23.5
+
+-- BASE_L08: git rev-parse HEAD; cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L08.sh | end 2026-12-22T06:11:35Z rc=0
    (no GATE line: THROW (file missing on this ref)) exit codes: exit 1; last lines:   requireStack: [] | } | Node.js v22.23.5
 
 -- BASE_derived: git rev-parse HEAD; cd flyDiy && for n in 106; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done | end 2026-12-22T06:11:18Z rc=0
@@ -214,6 +221,9 @@ the gates' own lines:
 (no gate sections: probe output, see the log)
 
 ==== BASE_L07 ====
+(no gate sections: probe output, see the log)
+
+==== BASE_L08 ====
 (no gate sections: probe output, see the log)
 
 ==== BASE_derived ====
