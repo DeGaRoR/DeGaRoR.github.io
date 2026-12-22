@@ -1,0 +1,12 @@
+job: master-pilotreds
+ref SHA: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+worktree HEAD: 28eb53644d1633992c9a4fd50a2f758dd4221a6e (HEAD check: OK, equal)
+origin/master SHA: 28eb53644d1633992c9a4fd50a2f758dd4221a6e (equal to ref)
+build: none (committed build used; version.json build 4d970a251712)
+UTC start: 2026-12-22T03:38:21Z
+UTC end: ~2026-12-22T04:03:35Z (gates wall 1512.8 s)
+nproc: 4
+node: v22.24.0
+concurrency: ran at the same time as job nine63-d (each --jobs=2) on 4 cores
+command (from the worktree root):
+  cd flyDiy && node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=TOW,MISSIONFEAS,DESIGNSIM
