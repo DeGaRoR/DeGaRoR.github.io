@@ -1,0 +1,10 @@
+job: skis2-base (from A0 Integration's fork A0-SKIS; base side of skis2-g1)
+ref: d39611a2072aa77f9f3200e63b07512f40832be7 (claude/nine-strips' built head)
+HEAD checked: d39611a2072aa77f9f3200e63b07512f40832be7
+origin/master: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+no build (built head, committed build used)
+nproc: 4, node v22.24.0
+cmd: cd flyDiy && node tools/run_gates.js --no-build --only=SKISARDENT,NINESTRIPS,ALTIPORT,UNIFY,WS109,SKISFLY,SNOWFLY,SKISEL,PILOT --jobs=2
+note: --verbose was not in the sender's command, so a gate's own output shows only if run_gates prints it for a red; run alone on this 4-core box
+UTC start: 2026-12-22T07:22:32Z
+UTC end: 2026-12-22T11:39:50Z
