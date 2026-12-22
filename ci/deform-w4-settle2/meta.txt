@@ -1,0 +1,34 @@
+job: deform-w4-settle2 (WORKER-4's follow-up to deform-w4-settle)
+ref SHA: b718b8661a520817db57542f4987402618bc71ee (claude/deform-settle-wip)
+git rev-parse HEAD (the job-1 detached worktree, reused): b718b8661a520817db57542f4987402618bc71ee
+build: reused from job 1 (cd flyDiy && node tools/build.js -> exit 0, build 97893a1a823d; uncommitted)
+no gate run in this job (diagnostics only).
+nproc: 4   node -v: v22.24.0
+
+PROBE: probe_mk.js generates probe_settle2.js from tools/_dmg_settle_check.js at this SHA. The child path (--build <key>) is kept
+verbatim. Patches: (1) one hook right after the frame's 'if (W.bodies.length) WD.step(W, 1 / 60, env);', where NF, R.w and sim
+are what the check leaves them that frame; it runs only for case trunk-2.5 and prints S1 (cub, the last frame f=899, t=15) and
+S2 (metal, every frame t>=12); (2) the stand-in drops skipped (out.standins = []).
+runs: cd flyDiy && node --max-old-space-size=6144 tools/_probe_settle2.js --build metal  (UTC 2026-12-22T15:35:49Z / 2026-12-22T15:37:45Z)
+      cd flyDiy && node --max-old-space-size=6144 tools/_probe_settle2.js --build cub    (re-run with R.sag/R.ride added; ended 2026-12-22T15:39:08Z)
+full output: probe_cub.log, probe_metal.log (each ends with the child's RESULT line, the same flight as the check's).
+Reproduction check: probe_cub.log RESULT trunk-2.5 end: piece #48 covering -26.5 cm, as run.log on claude/ci-results-deform-w4-settle.
+
+(1) how each number is obtained (S1):
+ piece = D.pc[48]; vertices = live (non-dead triangle) cover-class (cv == SB.INH.cover) vertices with R.vp == piece, resolved to
+ R.rep, the 10 lowest by drawn R.w y. y values are in cm over the 300 m ground.
+ drawn = R.w[v*3+1] (what the check reads); (a) = SB.onNodes(R, v, NF, rest, sim.p, base) (the module's own function, base = R.g.pos);
+ (b) = onNodes' formula with only the slots whose node is on the piece, w2 renormalised: weighted live and rest centroids, the
+ sign-aligned weighted blend of NF.q (sign taken against the heaviest own slot), normalised;
+ (c) = sum_k w_k (live_i + R_i (x - rest_i)) / sum w, with R_i = NF.R[i] (the row-major matrix nodeFrames writes beside NF.q);
+ (d) = (c) with R_i = NF.PR[core piece] for the slots whose node is on the core piece;
+ upside down = the piece's NF.PR y-column (the rest up axis in the world) and y-row, and its yy entry (= that column dotted with
+ world up); the same for NF.PR[core];
+ rest height = the signed distance of the vertex's rest position R.g.pos from the least-squares plane of the piece's 4 nodes at rest
+ (the covariance's smallest eigenvector by Jacobi, oriented +y; the 4 nodes lie in it, residuals 0); R.sag = the record's drape.
+(2) S2 every frame: piece = D.pc[12]; velocities = sim.v of every node on that piece tagged HF, HR, HB or HTR (these tags name 25
+ nodes, all listed) and of the contact nodes = piece nodes with sim.p.y - (sim.r - so) - 300 < 0.01 (the check's height, without
+ its wheel term; no wheel is on this piece); v_cm = sum m v / M over the piece (sim.m); omega = I^-1 L about the centre of mass
+ (L = sum m r x (v - v_cm), I = sum m (|r|^2 E - r r^T)). probe_an.js reads those lines: sign changes per component, the mean
+ crossing gap x 2 as the period, each half-cycle's peak, the ratio of each peak to the same-sign peak one cycle before; the net
+ centre-of-mass move; contact nodes' horizontal speed and its integral over the frames in contact.
