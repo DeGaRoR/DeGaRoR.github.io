@@ -1,4 +1,4 @@
-RUNNING pl-edit-g2
+RUNNING pl-edit-g2: batch 1 of 3 since 2026-12-22T06:50:52Z
 G1 (not run yet)
 G2 (not run yet)
 G3 (not run yet)
