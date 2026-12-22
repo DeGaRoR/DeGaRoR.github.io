@@ -26,3 +26,45 @@ GATE PLANEFICHE: PASS
 GATE PHYSPAGES: PASS
 GATE CERTGATES: PASS
 ### master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 20:54:19
+### master run_gates exit 1 23:25:50
+GATE MEDIA: PASS
+GATE DERIVED [shard 0/18]: 42 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 1/18]: 42 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 2/18]: 42 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 3/18]: 42 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 4/18]: 42 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 5/18]: 42 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 6/18]: 42 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 7/18]: 42 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 8/18]: 42 aeroplanes, a process each
+GATE DERIVED [shard 9/18]: 42 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 10/18]: 42 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 11/18]: 42 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 12/18]: 42 aeroplanes, a process each
+GATE DERIVED: FAIL
+GATE DERIVED [shard 13/18]: 42 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 14/18]: 42 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 15/18]: 42 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 16/18]: 42 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 17/18]: 42 aeroplanes, a process each
+GATE DERIVED: FAIL
+GATE FLOWNBAKE: PASS
+GATE PLANEFICHE: PASS
+GATE PHYSPAGES: PASS
+GATE CERTGATES: PASS
+### command exit 0
