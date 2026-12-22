@@ -1,17 +1,16 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T15:55:24Z (UTC)
+- updated: 2026-12-22T15:56:29Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reruns of cut gates: openfus-touch-m (CLOUD, alone) and nine64-c (RADIALDIV, then TOUR alone); landing a0-cut3-4/-5 on helpers 7b/7d, a0-hp3-2 then a0-hp3b-1 on 7f
-- last progress: 15:55Z nine64-c reruns: ##### RERUN RADIALDIV --jobs=1 ; openfus-touch-m reruns: ##### RERUN CLOUD alone, --job
+- last progress: 15:56Z nine64-c reruns: ##### RERUN RADIALDIV --jobs=1 ; openfus-touch-m reruns: ##### END CLOUD exit 0 2026-12 [ALL DONE]
 - queue: empty
 
 ## With helpers / alongside
-- a0-hp3-2 (A0 Assist, LANDING, third cut; 579fb232f, built): its own lane on helper WORKER-7f, cloud session_01RorUqFjAsdcDqrL3Qw17i4, started 09:37Z; out claude/ci-results-a0-hp3-2. SKIPPED-BROWSER (node-only runner, withheld): BETA, LIVERYFRAME (plane_shot.js -> headless Chromium), CLOUDSOFT, TREESHEETS (page_rig.js); more may follow after the helper reads each gate header (page gates -> SKIPPED-BROWSER, fps / wall-clock gates -> SKIPPED-TIMING), named in its summary.txt. All 5 helper sessions are now in use.
 - openfus-touch-m (A0 via * Garage): main run DONE 12:44Z (42 PASS, 3 FAIL, 4 NO VERDICT, 1 SKIPPED-BROWSER); reruns alone HERE: INSTANT FAIL (4 rows differ), then INSTANTREL, DMGGEAR, CLOUD (10800 s timeout); out claude/ci-results-openfus-touch-m
-- a0-hp3b-1 (A0 Assist, LANDING, 983b725fa): queued on WORKER-7f, right after a0-hp3-2 in the same lane; out claude/ci-results-a0-hp3b-1
+- a0-hp3b-1 (A0 Assist, LANDING, 983b725fa): on WORKER-7f (cloud session_01RorUqFjAsdcDqrL3Qw17i4), next after a0-hp3-2 (done); out claude/ci-results-a0-hp3b-1
 - reds-full8d-6 (A0 REDS, master full count, 8dec759d6): on WORKER-7e (cloud session_01RorUqGsUUAt4ahv7C4wt9Y, reused after m3), started ~12:29Z; out claude/ci-results-reds-full8d-6; browser gates SKIPPED-BROWSER as they are found (named in its summary)
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
 - a0-cut3-4 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): its own lane on WORKER-7b (cloud session_01RorUqFqkWPCjtbUkguVvL9, reused), sent 15:39Z; browser gates SKIPPED-BROWSER and BENCHTIME SKIPPED-TIMING as the helper finds them (named in its summary); out claude/ci-results-a0-cut3-4
@@ -35,6 +34,7 @@
 - ninefl-m1 (* Pilot, master 8dec759d6 no build; helper WORKER-7b): PILOT PASS (3/3), WS109 PASS (4/4); ultralight trace exit 0 (completed 347.3 s, 0 go-arounds); out claude/ci-results-ninefl-m1
 - ws109tr-m (* Pilot, master 8dec759d6 no build): final_probe exit 0 - c172:HOME:student completed 374 s, 0 GA; jodel:w4:expert completed 554 s, 0 GA (the branch side: rejected-takeoff and capsized); CSVs + probe.json + stdout pushed; out claude/ci-results-ws109tr-m
 - ws109tr-b (* Pilot, 086f9be7e built): final_probe exit 0 - c172:HOME:student rejected-takeoff (153 s), jodel:w4:expert capsized (590 s); CSVs + probe.json + stdout pushed; out claude/ci-results-ws109tr-b
+- a0-hp3-2 (A0 Assist, LANDING, 579fb232f built; helper WORKER-7f): DONE 104 PASS / 14 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING, with the base 8dec759d6 comparison; out claude/ci-results-a0-hp3-2
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
