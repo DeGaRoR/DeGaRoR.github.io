@@ -1,4 +1,4 @@
-DONE  PASS 8 / FAIL 0 / NO VERDICT 0
+DONE (battery DONE; workshop_full 0 FAIL; mutant caught (4a red))  PASS 8 / FAIL 0 / NO VERDICT 0
 pl-ws458-g1 (* Perf Lead): ref d0a7c21d2876d0a6e46f14ac1e5f561da53bce7f (claude/perf-workshop-1, built, no build); one line from flyDiy/ (lines.txt)
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
@@ -39,3 +39,7 @@ FRAMECOST against a0-cand7-3's table (claude/ci-results-a0-cand7-3 run.log, on 2
     FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
   every "a -> b" line here that is not word for word on cand7-3 (0; FAIL rows included):
     none
+
+== after the battery: node tools/_workshop_check.js on the ref: exit 0, 0 FAIL row(s) (workshop_full.txt)
+== the mutant (render_field.js from 08d542c6f; rows 4a must be red): mutant caught (4a red) (workshop_mut_ground.txt)
+  FAIL 4a render_field.js names the ground and adds it to the scene - in code, not in a comment

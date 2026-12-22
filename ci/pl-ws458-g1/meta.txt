@@ -7,3 +7,7 @@ start: 2026-12-22T12:58:34Z
 origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 HEAD d0a7c21d2876d0a6e46f14ac1e5f561da53bce7f, checked (/workspace/wt)
 end: 2026-12-22T13:00:38Z
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD d0a7c21d2876d0a6e46f14ac1e5f561da53bce7f, checked (/workspace/wt)
+workshop_full: node tools/_workshop_check.js from flyDiy on the ref: exit 0
+mutant: render_field.js from 08d542c6f8b723fa420fc5cb49056f553167fc19, exit 1; file put back (tree clean)
