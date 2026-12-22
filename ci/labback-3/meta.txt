@@ -1,0 +1,14 @@
+job: labback-3 (replaces labback-1)
+sha: 487066681a0e6658e2b56551a017c6382b3c68fc (claude/lab-backtrack, "LAB-BACKTRACK 1 (built)")
+checked out HEAD: 487066681a0e6658e2b56551a017c6382b3c68fc
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+build: none (--no-build; built files committed)
+start_utc=2026-12-22T12:14:30Z
+cpus: 4
+memory: 15 GiB
+node: v22.24.0
+commands:
+  git fetch -q origin master:refs/remotes/origin/master
+  git worktree add --detach /workspace/j1 487066681a0e6658e2b56551a017c6382b3c68fc
+  cd flyDiy && node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=LABEND,TESTFIELD,LINEUP,TAXICLEAR,TOUR,ONEWAYLAND,ALTIPORT,UNIFY,BUILT,COMMITHYGIENE
+status: RUNNING
