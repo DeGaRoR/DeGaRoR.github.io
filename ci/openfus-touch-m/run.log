@@ -271,3 +271,23 @@ build exit 0
 [run_gates] 13/54 jobs done · running ENGCONFIG 517 s, BENCH 72 s
 [run_gates] 13/54 jobs done · running ENGCONFIG 547 s, BENCH 102 s
 [run_gates] 14/54 jobs done · running ENGCONFIG 577 s, SIMWORKER 9 s
+[run_gates] 14/54 jobs done · running ENGCONFIG 607 s, SIMWORKER 39 s
+[run_gates] 14/54 jobs done · running ENGCONFIG 637 s, SIMWORKER 69 s
+[run_gates] 14/54 jobs done · running ENGCONFIG 667 s, SIMWORKER 99 s
+[run_gates] 16/54 jobs done · running SIMWORKER 129 s, BUGBATCH 8 s
+[run_gates] 16/54 jobs done · running SIMWORKER 159 s, BUGBATCH 38 s
+[run_gates] 17/54 jobs done · running BUGBATCH 68 s, JOINPARITY 19 s
+[run_gates] 17/54 jobs done · running BUGBATCH 98 s, JOINPARITY 49 s
+[run_gates] 18/54 jobs done · running JOINPARITY 79 s, SPITFIX 19 s
+[run_gates] 19/54 jobs done · running JOINPARITY 109 s, ROLLANIM 25 s
+[run_gates] 19/54 jobs done · running JOINPARITY 139 s, ROLLANIM 56 s
+[run_gates] 19/54 jobs done · running JOINPARITY 169 s, ROLLANIM 86 s
+[run_gates] 20/54 jobs done · running JOINPARITY 199 s, LIVERY10 8 s
+[run_gates] 22/54 jobs done · running JOINPARITY 229 s, PODEDITOR 21 s
+[run_gates] 23/54 jobs done · running JOINPARITY 259 s, SUBSTEP 16 s
+[run_gates] 24/54 jobs done · running SUBSTEP 46 s, CLOUD 8 s
+=== SUBSTEP ===
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.71
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+[run_gates] 30/54 jobs done · running CLOUD 38 s, LIVERY 7 s

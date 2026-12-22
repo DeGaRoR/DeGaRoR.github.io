@@ -41,11 +41,11 @@ SHEETWORKER PENDING (not printed yet)
 SIMWORKER PENDING (not printed yet)
 SPITFIX PENDING (not printed yet)
 STARTER PENDING (not printed yet)
-SUBSTEP PENDING (not printed yet)
+SUBSTEP PASS
 TECH PENDING (not printed yet)
 WEARTAB PENDING (not printed yet)
 WEATHER PENDING (not printed yet)
 BUILD PENDING (not printed yet)
 SKINMAT PENDING (not printed yet)
 
-totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 49 PENDING (run still going) of 49
+totals: 1 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 48 PENDING (run still going) of 49
