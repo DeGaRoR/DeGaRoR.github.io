@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T06:47:36Z (UTC)
+- updated: 2026-12-22T06:48:01Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: openfus1-gates-b (* Garage (from A0, first in line): the full core node battery for one ready covering WS-009/489/006/035; ref 392d1499e)
-- last progress: 2026-12-22T06:47:36Z openfus1-gates-b: started
+- running: openfus1-gates-b (* Garage, a ready; 392d1499e; 18 batches, ~10-15 h)
+- last progress: 2026-12-22T06:48:01Z a0-hp-4 dropped as obsolete (partial pushed); openfus1-gates-b started
 
 ## Queue (in order)
 1. cockpitfix-c1 (A0 Integration (via its cockpit fork)): ref d8a73d5d7, 1 batch(es) -> claude/ci-results-cockpitfix-c1
@@ -32,3 +32,4 @@
 - TIMING FLAG (05:38Z): GATE WATERDAMP has a wall-clock row (_waterdamp_check.js:108, 'no runaway cost - the median frame sinking X ms within 2 x the floating ditch's Y ms', from performance.now()). This worker missed it when WATERDAMP was in a0-hp-4 L09 (PASS there) and in a0-labwater-1 (FAIL there, on that row alone). On a shared cloud box that row measures the machine, so neither verdict says anything about the code. WATERDAMP is SKIPPED-TIMING in a0-labwater-cmp, and from now on in every job here.
 - openfus1-gates-b (* Garage): the sent cmd was the whole core battery (no --only). Skipped here, node-only rule: SKIPPED-BROWSER CLOUDSOFT, PHONETAP, DMGCERTCOST, DMGGLASS, DMGDETERMINISM, CARDS, GARAGEBUGS-PAGE, BETA, PRECISE, GARAGETAPS, SHEETWORKER, NOCONES, TREESHEETS, IMPSHARE, PAGERIG, LAZY. SKIPPED-TIMING BENCHTIME, WATERDAMP, SOILWET, TESTFIELD, PREMISES, BIPLANE, TAKEOFF, DMGSCUFF, ROCKMAP, DUST, SNOWMUDFX (each has a verdict row on a measured time). They need the box. The timing list comes from a code scan for clock-measured verdicts; a timing row that is phrased differently could have been missed.
 - TIMING FLAG on a0-hp-4: its list held SOILWET (L7), PREMISES (L9), WATERDAMP (L9), SNOWMUDFX (L6), ROCKMAP (L12) and TAKEOFF (L13), which have verdict rows on measured time. They ran there before this was seen. Their verdicts on this cloud box partly measure the machine. a0-hp-4's summary will say so at the end.
+- 06:48Z A0: a0-hp-1..5 obsolete -> a0-hp-4 dropped (partial pushed). Queue in A0's order: openfus1-gates-b, cockpitfix-c1, dc3v3-pics. 'a0-slope / labwater leftovers': no such job has reached this worker (a0-labwater-1 and a0-labwater-cmp are DONE). Send the job text and it joins the queue.
