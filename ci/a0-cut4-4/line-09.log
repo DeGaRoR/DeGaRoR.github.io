@@ -4,3 +4,27 @@ $ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AIDS,FLIGHTQ
 [run_gates] 0/14 jobs done · running DMGTYRE 60 s
 [run_gates] 0/14 jobs done · running DMGTYRE 90 s
 [run_gates] 0/14 jobs done · running DMGTYRE 120 s
+[run_gates] 0/14 jobs done · running DMGTYRE 150 s
+[run_gates] 0/14 jobs done · running DMGTYRE 180 s
+[run_gates] 0/14 jobs done · running DMGTYRE 210 s
+[run_gates] 0/14 jobs done · running DMGTYRE 240 s
+[run_gates] 1/14 jobs done · running FLIGHTQ 9 s, HOTHIGH 9 s
+[run_gates] 1/14 jobs done · running FLIGHTQ 39 s, HOTHIGH 39 s
+[run_gates] 1/14 jobs done · running FLIGHTQ 69 s, HOTHIGH 69 s
+[run_gates] 2/14 jobs done · running HOTHIGH 99 s, SKIS 1 s
+[run_gates] 2/14 jobs done · running HOTHIGH 129 s, SKIS 31 s
+[run_gates] 2/14 jobs done · running HOTHIGH 159 s, SKIS 61 s
+[run_gates] 2/14 jobs done · running HOTHIGH 189 s, SKIS 91 s
+[run_gates] 2/14 jobs done · running HOTHIGH 219 s, SKIS 121 s
+[run_gates] 2/14 jobs done · running HOTHIGH 249 s, SKIS 151 s
+[run_gates] 3/14 jobs done · running SKIS 181 s, SOFTGROUND 20 s
+[run_gates] 3/14 jobs done · running SKIS 211 s, SOFTGROUND 50 s
+[run_gates] 3/14 jobs done · running SKIS 241 s, SOFTGROUND 80 s
+[run_gates] 5/14 jobs done · running SOFTGROUND 110 s, TAILSKIN 4 s
+[run_gates] 5/14 jobs done · running SOFTGROUND 140 s, TAILSKIN 34 s
+[run_gates] 6/14 jobs done · running TAILSKIN 64 s, BENCH 17 s
+[run_gates] 6/14 jobs done · running TAILSKIN 94 s, BENCH 47 s
+[run_gates] 6/14 jobs done · running TAILSKIN 124 s, BENCH 77 s
+[run_gates] 7/14 jobs done · running TAILSKIN 154 s, STAGES 14 s
+[run_gates] 7/14 jobs done · running TAILSKIN 184 s, STAGES 44 s
+[run_gates] 7/14 jobs done · running TAILSKIN 214 s, STAGES 74 s
