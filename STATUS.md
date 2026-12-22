@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-22 16:59Z
+# WORKER-2 status, 2026-12-22 17:50Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-hp3-4**, started 10:02Z: a0-hp3-4: base for L11 in 16:56:51; a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d037
+- **a0-hp3-4**, started 10:02Z: a0-hp3-4: base for L14 in 17:13:07; a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d037
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -669,6 +669,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-hp3-4: all 26 lines done at 16:4x, PASS 110 / FAIL 16 / NO VERDICT 0; the 16 red gates now run once on base 8dec759d6 (B06..B16; B09 and B11 pushed by 16:57; B15 holds DMGGEAR, the long one)
 - 16:58 check: HELPER-C still in dc3v3-b (nothing pushed since 12:07); HELPER-G reds-full8d-2 line 14/16 (PASS 70 / FAIL 6)
 - HELPER-C dc3v3-b: its one line is slow on a cloud CPU: 14 of 32 run_gates jobs done at 16:52 (DMGTYRE running). b1.sh caps the line at 4 h; any gate left without a GATE line then reruns alone (--jobs=1). dc3v3-n (the master side) follows, so both may take many more hours
+- 17:50 check: a0-hp3-4 base runs B09, B11, B13, B14 pushed; B15 (TAILWHEEL, DMGGEAR, DESTTO, APSMOOTH) running since 17:13, then B16, B06, B08 (plan order: 06 08 09 11 13 14 15 16; done so far per driver.out). HELPER-G reds-full8d-2 line 15/16 (PASS 70 / FAIL 6). HELPER-C still in dc3v3-b
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
