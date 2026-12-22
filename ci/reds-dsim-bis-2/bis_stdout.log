@@ -3,3 +3,5 @@ PROBE: node --max-old-space-size=4096 tools/_designcheck_check.js --only=sim
 BAD end 37dd63efe96692bd189d68e2703d9680c03cead2 probe exit 1
 GOOD candidate c2d1b7081 probe exit 1
 GOOD candidate 46388ff18 probe exit 1
+GOOD candidate d7e181f4e probe exit 0
+== stage 1: first-parent d7e181f4e..37dd63efe96692bd189d68e2703d9680c03cead2

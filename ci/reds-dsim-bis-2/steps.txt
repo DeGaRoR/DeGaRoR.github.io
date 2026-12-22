@@ -1,3 +1,4 @@
 37dd63efe exit 1 | 2026-12-12 HANDOVER: hotfix 166 - the aircraft detail row (C18) and the cliff rocks (WS-218)
 c2d1b7081 exit 1 | 2026-12-12 HANDOVER: hotfix 165 - no sky textures, the car fixes, the arrival card, one graphics screen
 46388ff18 exit 1 | 2026-12-10 HANDOVER: hotfix 163 - the ground cover at speed, STOL's record, BUILD green
+d7e181f4e exit 0 | 2026-10-25 train L25c (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 6ff6c5c68
