@@ -5075,11 +5075,26 @@ function makeSim(def, world) {
         let vx=v[i3], vz=v[i3+2], vy = 0;
         if (!flat) { const vn = vx * snx + v[i3+1] * sny + vz * snz; vx -= vn * snx; vy = v[i3+1] - vn * sny; vz -= vn * snz; }   // TOW-LAUNCH: the slide in the tangent plane
         const sp = flat ? hyp2(vx, vz) : Math.sqrt(vx * vx + vy * vy + vz * vz);
+        // DMGSETTLE (Deform 22 Dec): THE SCRAPE HOLDS AS A WHEEL DOES (THE HOLD, above). Under SCRAPE_HOLD a node on the
+        // ground takes the tangential force it carries (gravity's share on a slope, the airframe's members) up to its
+        // Coulomb limit, the damper on top: the kinetic law alone is a damper at low speed (m / dt), and a wreck lying on
+        // flat grass crept under its own members' pull - the metal Cessna's tail, 30 m/s into a trunk 2.5 m out, slid at
+        // both contacts (TPB 1.6, HR 4.4 cm/s, +57 mm in 3 s) under a rock that had died away (W4 deform-w4-settle2)
+        const kf = sp > 1e-6 ? Math.min(0.8 * Fn / sp, m[i]/dt) : 0;
+        {
+          let Fx = -kf * vx, Fy = flat ? 0 : -kf * vy, Fz = -kf * vz;
+          if (sp < SCRAPE_HOLD) {
+            let tx = f[i3], ty = flat ? 0 : f[i3+1], tz = f[i3+2];
+            if (!flat) { const tn = tx * snx + ty * sny + tz * snz; tx -= tn * snx; ty -= tn * sny; tz -= tn * snz; }
+            Fx -= tx; Fy -= ty; Fz -= tz;
+            const Fm = Math.sqrt(Fx * Fx + Fy * Fy + Fz * Fz), lim = 0.8 * Fn;
+            if (Fm > lim) { const sc = lim / Fm; Fx *= sc; Fy *= sc; Fz *= sc; }
+          }
+          f[i3] += Fx; f[i3+2] += Fz;
+          if (!flat) { f[i3+1] += Fy; cIy += Fy * dt; }
+          cIx += Fx * dt; cIz += Fz * dt;
+        }
         if (sp > 1e-6) {
-          const kf = Math.min(0.8 * Fn / sp, m[i]/dt);
-          f[i3] -= kf*vx; f[i3+2] -= kf*vz;
-          if (!flat) { f[i3+1] -= kf * vy; cIy -= kf * vy * dt; }
-          cIx -= kf * vx * dt; cIz -= kf * vz * dt;
           if (SCR !== null) scarHit(SCR, i, p[i3], p[i3+2], Fn, v[i3+1], kf * sp * sp, dt);   // G2357: the contact, read (DMG-SCAR)
           if (PODS !== null && PODS[i] >= 0) { const P4 = DMG.pod, k = PODS[i]; P4.slide[k] += sp * dt; P4.work[k] += kf * sp * sp * dt; P4.n++;
             if (Fn > P4.fnPeak[k]) P4.fnPeak[k] = Fn; if (P4.tFirst < 0) P4.tFirst = simT; }   // G3463: the pod's scrape, read
