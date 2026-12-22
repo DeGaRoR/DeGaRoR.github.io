@@ -31,3 +31,7 @@ list_85                              25 KB  HELD  BROKE AT 6.21 g  315 s
 cand_ls4_2026-11.json                20 KB  BROKE UP  BROKE AT 3.32 g  202 s
 cand_pc6_floats_2026-11-13.json      26 KB  HELD — over yield  BROKE AT 10.01 g  358 s
 list_8                               16 KB  HELD  BROKE UP  128 s
+list_102                             20 KB  HELD  BROKE UP  93 s
+list_103                             27 KB  HELD — over yield  BROKE AT 6.23 g  83 s
+list_105                             15 KB  HELD  BROKE UP  46 s
+list_104                             18 KB  HELD  BROKE AT 9.79 g  87 s
