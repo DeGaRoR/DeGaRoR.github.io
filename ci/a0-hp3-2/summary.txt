@@ -1,4 +1,4 @@
-COUNTS 95 PASS / 8 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 15 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 97 PASS / 8 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 13 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 PACKINPUTS       line4  PASS
     GATE PACKINPUTS: PASS
@@ -256,9 +256,11 @@ TERRAINMATCH     line13  FAIL
 DMGNOSE          line13  PASS
     GATE DMGNOSE: PASS
 DMGCLUSTERS      line14  PENDING (line running)
-PLAN             line14  PENDING (line running)
+PLAN             line14  PASS
+    GATE PLAN: PASS
 LINEUP           line14  PENDING (line running)
-STOL             line14  PENDING (line running)
+STOL             line14  PASS
+    GATE STOL: PASS
 DMGSCAR          line15  PENDING
 RADIALDIV        line15  PENDING
 ALTIPORT         line15  PENDING

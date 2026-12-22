@@ -1105,8 +1105,12 @@
  {
   "id": "PLAN",
   "line": 14,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PLAN: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "LINEUP",
@@ -1117,8 +1121,12 @@
  {
   "id": "STOL",
   "line": 14,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STOL: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGSCAR",
