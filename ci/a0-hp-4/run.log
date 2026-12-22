@@ -1411,3 +1411,423 @@ wall              85.0 s  (jobs 2)
 BATTERY: PASS
 
 ##### L06 exit 0 (2026-12-22T02:56:36Z)
+
+##### L07 (2026-12-22T02:56:40Z): cd /workspace/wt-a0-hp-4/flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSTATE,GROUNDQUERY,SOILWET,NAV,FITMANUAL,SHOULDER,PARKING,PLAYER,NODUMMY,UISMOKE-PHONE,CERTGATES,MIXLEAD,FLOATKIT,KITHOST
+=== INTROSTATE ===
+GATE INTROSTATE: PASS
+=== GROUNDQUERY ===
+ok   Math.hypot: exact end-distance parity on 6984 endpoint/interior/tie/degenerate/closed/fallback samples
+  ok   Math.hypot: nearby long-road query avoids the full scan (8 vs 2500 distance operations)
+  ok   Math.hypot: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  ok   core hyp2: exact end-distance parity on 6984 endpoint/interior/tie/degenerate/closed/fallback samples
+  ok   core hyp2: nearby long-road query avoids the full scan (8 vs 2500 distance operations)
+  ok   core hyp2: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  6 checks
+GATE GROUNDQUERY: PASS
+=== MIXLEAD ===
+ok   cruiseCockpit
+  info cruiseCockpit   e+p -20.3 LUFS (3 s), airframe -37.2 (3 s) / -35.2 (0.4 s), music -30.8, ambience null | master peak -9.4 dBFS, GR max 0 dB
+  ok   idleChase
+  info idleChase       e+p -38.6 LUFS (3 s), airframe null (3 s) / null (0.4 s), ambience -47.9 | master peak -23.5 dBFS, GR max 0 dB
+  ok   brakeCockpit
+  info brakeCockpit    e+p -26.8 LUFS (3 s), airframe -42.8 (3 s) / -41.3 (0.4 s), ambience null, brakes -42.7 | master peak -19.3 dBFS, GR max 0 dB
+  ok   brakeChase
+  info brakeChase      e+p -23.9 LUFS (3 s), airframe -37 (3 s) / -35.5 (0.4 s), ambience null, brakes -37 | master peak -15.4 dBFS, GR max 0 dB
+  ok   touchdownChase
+  info touchdownChase  e+p -36.8 LUFS (3 s), airframe -40.9 (3 s) / -34.2 (0.4 s), ambience null | master peak -17.9 dBFS, GR max 0 dB
+  ok   climbTop
+  info climbTop        | master peak -7.5 dBFS, GR max 0 dB
+  ok   SELF-TEST "the brakes' old held squeal" turns brakeCockpit / brakeChase red: cockpit taxi on the brakes: the brakes alone sit 9.8 LU under the engine (want >= 11)
+  ok   SELF-TEST "the chirp's old level" turns touchdownChase red: chase touchdown: the airframe's momentary max is 8.5 LU over the idling engine (want <= +3)
+  ok   SELF-TEST "the touchdown's old level" turns touchdownChase red: chase touchdown: the airframe's momentary max is 5.8 LU over the idling engine (want <= +3)
+  ok   SELF-TEST "the engine's trim lost" turns cruiseCockpit / idleChase red: cockpit cruise: the music sits 2.5 LU under the engine (want >= 10)
+  ok   SELF-TEST "the music's old trim" turns cruiseCockpit red: cockpit cruise: the music sits 6.5 LU under the engine (want >= 10)
+  ok   SELF-TEST "a cabin wind 13 dB hotter" turns cruiseCockpit red: cockpit cruise: the engine leads the airframe by 5.2 LU (want >= 8)
+  ok   SELF-TEST "the cockpit pushed into the limiter" turns climbTop red: the engine at 200 %, cockpit climb: the master peaks at 0.5 dBFS (want <= -1)
+  ok   SELF-TEST the sources are byte-identical after 7 mutations (1c546573968f)
+  ok   SELF-TEST 7 / 7 mutations caught
+GATE MIXLEAD: PASS
+=== SOILWET ===
+1. the build
+  ok   SOIL_WET is in the core and exported
+  ok   after the plan it integrates (tools/build.js MANIFEST)
+  ok   pure: no clock, no random, no THREE, no DOM
+2. one source
+  ok   the same instant twice
+  ok   the same after the caches are cleared
+  ok   one result object, reused (no allocation a frame)
+  ok   walked 60 h an hour at a time = each instant set directly (0 differ)
+  ok   the fields DIRT-STRIP and the dust read: wet, cls{dirt,sand,gravel,grass} in 0..1, rainNow, hoursDry, mud
+3. the season
+  ok   every storm day (rain >= 0.9) is mud by 17:00 (4 of 4)
+  ok   three dry days make dust: dirt under 0.06 at 15:00 (22 of 22 such days)
+  ok   the day after a storm, sand is the driest and turf the wettest at noon (4 of 4)
+  ok   the first dry day after a storm: the next dawn is damper than its evening (the subsoil re-wets the top overnight) (3 of 3)
+4. smooth
+  ok   the high block every 5 min: the largest step 0.0238 (at 2026-07-21 12:35:00 AKDT) < 0.04
+5. no plan
+  ok   the sandbox's dry day: dry (0.050)
+  ok   force holds the instant at its value
+  ok   force null hands it back
+  ok   no day: dry
+6. the cost
+       a new hour's two windows 1.10 ms (cold), a frame's call 0.39 us
+  ok   a frame's call under 10 us (0.39 us)
+  ok   a cold hour under 60 ms (1.1 ms; an hour boundary warm is one window: the cache)
+19 checks, 0.2 s
+GATE SOILWET: PASS
+=== NAV ===
+-- leg geometry --
+  ok     geom: a leg along +x has DTK 0
+  ok     geom: along-track and remaining add to the length
+  ok     geom: +z off a +x course is RIGHT of course (+xt)
+-- flight plan, sequencing by anticipation --
+  ok     plan: the corner is sequenced BEFORE the fix (turn anticipation)
+  ok     plan: the active waypoint moves on to the next
+  ok     plan: the new DTK is the next leg's (90 deg = +z)
+  ok     plan: the last waypoint is held and flagged arrived, never dropped
+-- direct-to and the readouts --
+  ok     readouts: 150 m right of course reads CDI -0.5 (fly left)
+  ok     readouts: BRG points at the waypoint
+  ok     readouts: DIS is the distance to the waypoint
+  ok     readouts: TRK and GS come from the velocity
+  ok     readouts: ETE = DIS / GS
+-- vnav --
+  ok     vnav: the VS that reaches the target at the fix
+-- units --
+  ok     units: 10 m/s = 19.44 kt
+  ok     units: 1 m/s = 196.85 fpm
+  ok     units: 100 m = 328.1 ft
+  ok     units: degrees wrap and difference
+GATE NAV: PASS
+[run_gates] 6/14 jobs done · running UISMOKE-PHONE 9 s, FITMANUAL 1 s
+=== UISMOKE-PHONE ===
+the welcome: a rig on localhost and ?mode=sandbox skip every screen, FLYDIY_MODE 'sandbox', nothing held
+the career flag: ?career=1 and ?mode=career -> FLYDIY_MODE 'career' (no screen); ?career=10 / ?career=0 -> the sandbox; the career READY (G2740); ?mode=career chooses a career (FLYDIY_CAREER_ID), ?career=1 none (G3360)
+the career flag in app.js: 36 calls into the career outside its page half, every one behind CAREER_DEV (?career=1 -> flydiy.career.dev; the welcome career -> flydiy.career.<FLYDIY_CAREER_ID>; the sandbox keeps flydiy.player)
+the wallet in app.js: 10 calls into the economy outside its page half, every one behind CAREER_DEV; the save asks first (the sandbox: never)
+the story in app.js: 15 calls into the story outside its page half, every one behind CAREER_DEV; the half behind STORY_PAGE (the player's career; ?career=1 keeps none)
+the loading view in app.js: behind ?career=1 / ?freight=1 (FREIGHT_PAGE), the door and the entry with it; the stop carries the accepted items; freight_load.js lazy
+the strapped load in app.js: behind ?career=1 / ?freight=1, aboard at the roll-out after the fingerprint, off in the shed, the stop's next stage; freight_strap.js lazy
+map: the map screen and its pack are lazy names only (no static tag, nothing inlined)
+map: the MAP entry: none in the sandbox (no flag, ?map=10, ?scenery=1); one with ?map=1 or in the career mode; nothing of the screen fetched before the press, then the pack and the screen
+map: the list is the whole interface (no right panel, no provider tabs; the switch Contracts · Fleet · Pilots · Market on top): 11 rows (type dot, title, pay, mark), the customers the contractor sections (2 + 3 + 2 + 2 + 2 = 11), coloured by type {"survey":2,"cargo":6,"pax":1,"build":2}
+map: every paragraph (11): who + what + the pay, the runways condensed ("Copperhead Mine Street 250 × 18 m gravel, 347 m up → Greywater Dock 1 500 m water lane · 14 km"), the ✗'s reason, ONE button (Track); no per-plane table
+map: ✓ / ✗ only on surface vs gear against the fleet: parts ✗ "No one plane of yours lands on both water and land (Copperhead Mine Street, Greywater Dock)."; payload / seats / runs never move a mark; an amphibian clears them; wheels-only ✗ water, floats-only ✗ land; builds unmarked
+map: the place filter: 31 places (Jolene AFB 8, Fishing Village Strip 2, Greywater Dock 2, Cedar Harbour Seaplane Base 2, Copperhead Mine Street 4, East Point Clearing 1, Skyline Altiport 3, Cannery Runway 0, Old Community Runway 0, New Community Runway 0, Mountainside Strip 0, Hiking Strip 0, Cabin Strip 0, Cabin Lake 0, Ardent Altiport 0, Cove Land 0, Cove Sea 0, Cabin Lake Meadow 0, The Ridge 0, Bear Hilltop 0, Forest Air Club 0, Plateau Wild Strip 0, Top of the World Strip 0, Barely A Strip 0, Sand Bar 0, High Lake 0, Pacific Airfield 0, Pacific Airfield Gravel 0, Long Lake 0, Glider Field 0, Deer's Bar 0), each listing exactly the contracts involving it, under "At <place> ✕"
+map: Track: one gesture accepts and tracks, a second tap untracks; the tracked row starred
+map: the map: a badge per place at the fit (19 px), names + 22 hotspots from the second step (24 px), rings + counts + places + runway facts closer (34 px), close up every runway at true scale (Jolene AFB 13/31 and 02/20 with their designators; the lane buoyed, the gravel edge-marked); the open contract ringed in its type colour
+map: the infrastructure: at the fit 16 settlements, 92 main roads, the tramway (2 stations); from 2x all 138 roads (1 tracks dashed); from 3x 427 houses + 195 site footprints; the bands 0 / 1 / 2 by zoom; the labels from the middle zoom clear of the badges (the town and the cannery named once); nothing of it a tap target, pointer-events none
+map: no auto-zoom: opening a row (any list), the switch, a marker or a place filter leaves the view as it was
+map: the gear rule equals 25_airfield.js stripAllows on the 8 strips x 4 gears
+map: ONE LOOK: the screen reads editor.css's 17 --ed-* tokens (16 used, none restated, no --mm-* left); IBM Plex Sans upright everywhere (33 font rules, no serif face / italic / IM Fell / Georgia); the verbs .verb.pri / .verb, the selects the rows', the switch the segmented control, the zoom and scale the plate; the labels by size and weight (town 700 16 px > village 14 > works 12.5)
+map: NOHOVER: no title= / hover in the map screen or its entry; R1: every target >= 48 px; R20: the map (none) and the list / sheet (pan-y) apart; no image drag or text selection; the phone's bottom sheet; the picture is the user's AI map (media/map/jolene_art.1b6f317e.jpg)
+map: the real record (a new career, careerNew + careerMapRecord): 20 rows (4 + 4 + 4 + 4 + 4), every paragraph contractPay's pay, both ends, no unresolved key, ONE Track; the voucher's Cub (wheels) marks 3 water jobs ✗, the rest ✓
+map: the real fleet: the Cub judged by its certificate's gear, a kit not read yet left out; both drawn where they stand; the aerobatic box held out
+map: the night line (G2665): 6 night jobs on new careers' maps, each paragraph states its window, every runway lit / unlit and the moon ("arrive 00:00-01:00 · Old Community Runway lit · Copperhead Mine Street lit · crescent moon, down · night pay +15 %, moonless +20 %"); 1 unlit water jobs at night ✓ for a fleet on floats (never a ✗)
+map: MAP-GROUP (G2710): 7872 group x sort x filter views (each filter at each value, every pair, with and without the place filter; the fixture and the real record) deterministic and order-proof; the sections in the legend's / CONTRACT_PROVIDERS' order, shown + hidden = the unfiltered count, each filter's "n hidden" its own; the order monotone, ties by id; the tracked row first and never gone (5024 times outside the filters, marked); ✓ / ✗ unchanged; 4 night jobs tagged; the map's rings and badges follow the list (31 places dimmed by "water")
+map: MAP-EDGE (G2730): the painting's edge sampled as a ring (48 segments a side, the outer 0.3-1.5 %, the img's look saturate(1.08) contrast(1.02) applied; the band's mean exactly, 2.9 levels from the sea under the waves, the land unseen), ONE 374x457 canvas in the stage (the painting's transform; baked once per painting in a worker - the same functions, byte for byte - or after the img's decode, never in place()), faded over 397 px (14 %) with a 43 px rim over the painting; the outer colour = the page's #004279 exactly (max 0 over 5416 texels); the seam <= 1 levels, the fade's steps <= 2, the painting untouched inside the rim; no pointer
+map: the Fleet: 2 rows (✈, the name, the payload), the paragraph "Tied down at Jolene AFB 13/31. 2 seats · 90 kg payload · on wheels · 375 km range · 113 km/h Not certified: run the bench", no button; the place filter; a marker per aeroplane at its base, sized to the zoom (17 -> 31 px)
+map: the Pilots (real record): Brian (hired), Bryce (4000), Remy (1500), Megan (7000); a row each (initials, the name, flights / the fee), the paragraph (the line, flies like, the traits, the place), Hire or Flies next + Fire; kit a marker at HOME; the fixture: with the career
+map: the Market: 4 models of 4 makers (validated builds only; seats, payload, gear, range, the price, the gear chosen here, ONE Buy / Take free in the sandbox; the voucher pays a stock Scout), 4 used listings (where they stand, the facts, the price, Buy where it stands), each a marker at its aerodrome; the drawing board rows
+the loading screen: 11 steps in order, lifted on frame 0
+the sandbox without the flag: no FLYDIY_CAREER, no career plate
+the sandbox without the flags: no FLYDIY_FREIGHT, no LOAD entry
+the sandbox without the flags: no FLYDIY_STRAP, no strap drawing
+the boot without an armed route: the door up (window.ROUTE_DRAW), route_draw.551be74d.js never asked for
+the sandbox without the flag: no FLYDIY_ECON, no wallet line
+the phone garage: no sim worker, preset laptop, roll-out refused (still in the garage after 10 frames)
+the plaque's Test flight: the bench's row run, the intent stored, the page reloaded, the screen "Taking Garage Special to the test field…"
+a refused hand-off: "Could not start the test flight: this browser would not open the test field. Try again, or reload the page." with an OK
+a busy bench: "The bench is busy: wait for its check or flight to finish, then try again."
+the menu's Test flight line: the same ask ("Could not start the test flight. Try again, or reload the page.")
+phone.css: 185 selectors, every one under html.phone (or hiding a phone-only element)
+STORAGE (phone): the view (inside 1/2, outside 1/6, long-term 1), a refusal with its reason, tap-then-column and a drop moved the aeroplanes (✓ Jodel inside 2); Fly off
+GATE UISMOKE-PHONE: PASS
+=== FITMANUAL ===
+ok   the Cub builds clean through the layers  [0 errors]
+  ok   the access layer publishes its auto sites (CAGE_ACCESS.auto)
+  ok   1 reset to auto (every hand row null) places every fitting exactly as no row does  [14 placed]
+  ok   1 the save of a build nobody placed by hand carries no hand row (old files byte-identical)  []
+  ok   4 the Cub's step (the table does not fit one: sill under 0.62 m) is not drawn while nobody placed it
+  ok   2 fuelCap is placed by hand  [1 sites]
+  ok   2 fuelCap (centre) stands on the skin  [0.00 mm]
+  ok   2 fuelCap (centre) stands at the asked fore/aft  [asked -0.450 m, got -0.4500]
+  ok   2 doorHandle is placed by hand  [2 sites]
+  ok   2 doorHandle (star) stands on the skin  [0.00 mm]
+  ok   2 doorHandle (star) stands at the asked fore/aft  [asked 0.930 m, got 0.9300]
+  ok   2 doorHandle (star) stands at the asked height  [asked 56 %, got 56.00 %]
+  ok   2 doorHandle (port) stands on the skin  [0.00 mm]
+  ok   2 doorHandle (port) stands at the asked fore/aft  [asked 0.930 m, got 0.9300]
+  ok   2 doorHandle (port) stands at the asked height  [asked 56 %, got 56.00 %]
+  ok   2 step is placed by hand  [2 sites]
+  ok   2 step (star) stands on the skin  [0.00 mm]
+  ok   2 step (star) stands at the asked fore/aft  [asked 1.300 m, got 1.3000]
+  ok   2 step (star) stands at the asked height  [asked 6 %, got 6.00 %]
+  ok   2 step (port) stands on the skin  [0.00 mm]
+  ok   2 step (port) stands at the asked fore/aft  [asked 1.300 m, got 1.3000]
+  ok   2 step (port) stands at the asked height  [asked 6 %, got 6.00 %]
+  ok   4 placed by hand, the Cub's step is fitted (drawn, and in the layer's rows)
+  ok   2 nothing unplaced with the hand rows set  []
+  ok   3 no snap: the step asked 10 mm further aft moves 10 mm  [10.09 mm]
+  ok   5 the placement group is in the normal panel (not expert)
+  ok   5 every fitting (but the cowl's oil door) has its fore/aft and height rows  []
+  ok   5 no placement row is expert-only
+  ok   5 a row follows its auto site (what unticking writes)  [follow 0.8989 auto 0.8989]
+  ok   6 every fitting (but the cowl's oil door) has its across row  []
+  ok   6 the C172's nav aerial is a centreline fitting, its auto across 0  [{"kind":"spine","z":2.209,"h":null,"x":0}]
+  ok   6 the C172 draws one nav aerial  [1 sites]
+  ok   6 across 0 places every fitting exactly as no row does
+  ok   6 asked 0.1 m across, the nav aerial is placed
+  ok   6 asked 0.1 m across, it stands on the skin  [0.00 mm]
+  ok   6 asked 0.1 m across, it stands there  [got 0.1000 m]
+  ok   6 asked 0.1 m across, it keeps its station  [station 1.91, got 1.9100]
+  ok   6 asked -0.1 m across, the nav aerial is placed
+  ok   6 asked -0.1 m across, it stands on the skin  [0.00 mm]
+  ok   6 asked -0.1 m across, it stands there  [got -0.1000 m]
+  ok   6 asked -0.1 m across, it keeps its station  [station 1.91, got 1.9100]
+  ok   6 asked 0.60 m across (past the section), it clamps on the skin within the half-width  [x 0.508 m, half-width 0.509, off skin 0.00 mm]
+  (19.2 s; the Cub's auto sites: fuelCap {"kind":"spine","z":-0.364,"h":null,"x":0}, doorHandle {"kind":"flank","z":0.8989,"h":55.0968}, step {"kind":"flank","z":0.9906,"h":22.3026})
+42 checks
+GATE FITMANUAL: PASS
+[run_gates] 9/14 jobs done · running FLOATKIT 27 s, PARKING 5 s
+=== FLOATKIT ===
+CLASS
+  ok     'climb' is master's fm 0.530 (G3443 reverted)
+  ok     'seaplane' is its own class, fm 0.630 (FM 0.50)
+  ok     'auto' never picks 'seaplane' (GEN_PROP_AUTO_ORDER: 'climb', 'standard', 'cruise')
+  ok     GEN_SEAPLANE_PROPS['Wipline 2350'] = McCauley 1A200/WFA8243 (82 x 43 in)
+KIT
+  ok     the float layer publishes its kit and its card (CAGE_FLOAT_KIT / _CARD)
+  ok     the first look records and fires nothing
+  ok     floats on, no catalogue model: the propeller unchanged (floats, D 1.905)
+  ok     the 2100 (no certified propeller listed): unchanged
+  ok     the 2350: the McCauley fitted (D 2.083, 2 blades, material 2, pitch seaplane)
+  ok     the old propeller kept in the cage (1.905 m, 2, alu, standard)
+  ok     a builder's change after the fit is not fought
+  ok     a model with no row: the old propeller back exactly (D 1.905, pitch standard)
+  ok     the floats off: the old propeller back (D 1.905, pitch standard)
+  ok     A LOAD NEVER REFITS: a saved 2350 floatplane opened keeps its propeller
+CARD
+  ok     the card names the propeller and the one it replaces
+  ok     the ventral fin, the water rudders, the weight (+138 kg) and the gross (1,157 kg)
+  ok     OK and undo, shown
+  ok     undo puts the floats off and rebuilds
+FLOWN
+  ok     joined as the game loads it: prop D 2.083, 2 blades, alu, seaplane
+  ok     the 82 x 43 pulls 3081 N standing (FM 0.50 on 118 kW: ~3,075)
+  ok     the land 172 flies its own propeller: 1.905 m, standard, 2198 N
+
+FLOATKIT: 21/21 ok
+GATE FLOATKIT: PASS
+=== SHOULDER ===
+PASS stock                    parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  33 ms
+PASS wide cabin               parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  22 ms
+PASS narrow cabin             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  17 ms
+PASS no pax bay               parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 400/400 cm3  14 ms
+PASS two pax bays             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  16 ms
+PASS two pax, cabin run       parts 6 (1/-1)  faces 1032  open 0 over 0  nan 0  vol 574/574/425/574/574/425 cm3  27 ms
+PASS bubble                   parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 431/431 cm3  15 ms
+PASS bubble + door            parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 428/428 cm3  19 ms
+PASS open canopy              parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 427/427 cm3  14 ms
+PASS mirrored pod             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 404/404 cm3  32 ms
+PASS pod + bubble             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 406/406 cm3  11 ms
+PASS pod, cabin run           parts 4 (1/-1)  faces 944  open 0 over 0  nan 0  vol 404/404/404/404 cm3  25 ms
+PASS pod + bubble, cabin run  parts 4 (1/-1)  faces 944  open 0 over 0  nan 0  vol 406/406/406/406 cm3  21 ms
+PASS no door                  parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 428/428 cm3  17 ms
+PASS sill down                parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  15 ms
+PASS exploded                 parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  18 ms
+PASS round + tube             parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  16 ms
+PASS round bottom + wood      parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  11 ms
+PASS drawn pax, cabin run     parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 425/425 cm3  15 ms
+PASS no dash                  parts 4 (1/-1)  faces 704  open 0 over 0  nan 0  vol 427/101/427/101 cm3  22 ms
+PASS no interior              parts 4 (1/-1)  faces 704  open 0 over 0  nan 0  vol 427/101/427/101 cm3  15 ms
+PASS wide lip                 parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 1069/1069 cm3  17 ms
+PASS narrow lip               parts 2 (1/-1)  faces 472  open 0 over 0  nan 0  vol 472/472 cm3  25 ms
+--- door panel
+PASS stock                    panels 2
+PASS no shoulder              panels 2
+PASS wide cabin               panels 2
+PASS narrow cabin             panels 2
+PASS pax door                 panels 4
+PASS exploded                 panels 2
+PASS sill down                panels 2
+PASS round + tube             panels 2
+PASS wood                     panels 2
+PASS aluminium                panels 2
+PASS no interior              panels 2
+PASS deep margin              panels 2
+PASS no pocket                panels 2
+  seat vs panel face (page scale): face 338 mm, side-by-side seat edge 353 mm, single 240 mm — the seat is already through the liner on this cabin
+--- throttle
+PASS stock station, W 0.07    closed true  slot none
+PASS up 0.40, W 0.05          closed true  slot face  z 2.417..2.499  clipped at the edge
+PASS up 0.40, W 0.07          closed true  slot none
+PASS up 0.55, W 0.07          closed true  slot top  z 2.342..2.394  clipped at the edge
+PASS up 0.55, W 0.10          closed true  slot top  z 2.342..2.394  clipped at the edge
+PASS stock station, W 0.07 (flat flank) closed true  slot none
+PASS up 0.40, W 0.05 (flat flank) closed true  slot face  z 2.417..2.483  clipped at the edge
+PASS up 0.40, W 0.07 (flat flank) closed true  slot none
+PASS up 0.55, W 0.07 (flat flank) closed true  slot top  z 2.367..2.506
+PASS up 0.55, W 0.10 (flat flank) closed true  slot top  z 2.367..2.506
+GATE SHOULDER: PASS
+=== PARKING ===
+ok   1 an area with parking fills with park spots  (3 of 12)
+  ok   1 the area's spots come first, before any apron or row spot
+  ok   1 every park spot's four corners inside the area
+  ok   2 parking.max caps the area (2), the field's max the list
+  ok   3 the same area without parking: no park spot
+  ok   4 a circle area (24-gon, r 20 m) fills, every corner inside the circle  (1)
+  ok   5 27_premises carries `parking` onto the paved polygon
+  ok   5 fleetField takes a parking area as its own
+  ok   5 the cook (paveOf) hands parking on to fleetSpots
+  ok   5 the editor's draw section has the parking row
+  ok   6 applyRoute starts from the chain (a tie-down spot still first)
+  ok   6 the front when it is free
+  ok   6 else the first free cooked spot, the parking areas first (hdg = -ry)
+  ok   6 else the line-up; the page says which (FLYDIY_START_WHY)
+GATE PARKING: PASS
+=== KITHOST ===
+the kit: 33 archetypes, 496 records (23.5 s)
+  D 1984 corners on the terrain, worst 0.53 cm (250 mirrored, 281 stretched records)
+  F REPORT: 139 of 427 kit houses wear exactly their unique house's texture sets and paint; the sets that differ (C3a's 48 finish sets): trimSet 140, roofSet 188, deckSet 142, floorSet 171, wallSet 128, postSet 118, stoneSet 63
+  G the full table: batch 2 meshes / 531 instances; instanced 312 meshes; 312 geometries, 1196350 vertices, 35.7 MB of vertex + index data, 489 looks, built in 481 ms
+  64/64 checks, 24.9 s
+GATE KITHOST: PASS
+=== PLAYER ===
+54 checks
+GATE PLAYER: PASS
+=== CERTGATES ===
+selftest the need: a board job needs nothing: red (ok)
+  selftest the plane: a modified maker's plane keeps its certificate: red (ok)
+  selftest the plane: any fingerprint holds: red (ok)
+  selftest accept: no refusal: red (ok)
+  selftest the stop: no refusal: red (ok)
+  selftest the save: the signature kept on a new f3: red (ok)
+  selftest shady: pays the board rate: red (ok)
+  selftest shady: a passenger: red (ok)
+  selftest shady: no crash loss: red (ok)
+  selftest shady: offered at the first refresh: red (ok)
+  selftest the page: no sign at the roll-out: red (ok)
+  selftest the page: no certificate at the stop: red (ok)
+  selftest the page: no fleet card line: red (ok)
+  ok   need: a board job needs the commercial certificate (job:field:0:0)
+  ok   need: a board survey needs the commercial certificate (A)
+  ok   need: the Trust's loan job needs the commercial certificate
+  ok   need: a client order needs the commercial certificate
+  ok   need: a timed competition needs the commercial certificate
+  ok   need: an unpaid empty flight needs the airworthiness certificate
+  ok   need: an unpaid flight with a passenger needs the commercial certificate
+  ok   need: a shady job needs nothing
+  ok   plane: a maker's airframe holds both
+  ok   plane: a modified airframe with no signature holds none
+  ok   plane: the story's starter (pre-certified) holds both
+  ok   plane: the story's starter modified holds none
+  ok   plane: the client's Cub holds none until its bench
+  ok   plane: a signature pass + warn holds both (a warn is a certificate)
+  ok   plane: a signature with a commercial fail holds the airworthiness one only
+  ok   plane: a failed bench holds none
+  ok   plane: a signature on another fingerprint holds none
+  ok   plane: a signature on its own fingerprint holds both
+  ok   plane: the fleet card says "airworthy ✓ · commercial ✗ (doors)"
+  ok   plane: the fleet card of an unsigned plane says "run the bench"
+  ok   bench: no current check signs nothing
+  ok   bench: held + a commercial fail signs safe only, "doors" named
+  ok   bench: the airworthiness tests not held sign neither
+  ok   bench: careerSign writes a clone
+  ok   bench: the same signature leaves the same document
+  ok   accept: a job refused with no certified plane, the words name it (This job needs a commercial certificate, and none of your aeroplanes holds one: run the bench)
+  ok   accept: an airworthy-only fleet is refused a board job
+  ok   accept: a commercially certified plane takes the job
+  ok   accept: a maker's plane takes the job
+  ok   accept: a fleet with no plane at all (a new career before its voucher) is not refused
+  ok   stop: an uncertified plane moves nothing, the job stays accepted (not certified for this job (it needs a commercial certificate; no commercial certificate): nothing picked up, nothing delivered)
+  ok   stop: a certified plane is judged exactly as a stop with no certificate facts (moved)
+  ok   stop: the record carries the certificate only when handed one
+  ok   stop: careerOnStop keeps the job accepted (B)
+  ok   save: a new f3 drops the signature
+  ok   save: a signature on the saved build is kept
+  ok   shady: none at the first refresh (epoch 0)
+  ok   shady: exactly one per refresh from the second (40/40)
+  ok   shady: never a passenger
+  ok   shady: a parcel weighs 5-20 kg
+  ok   shady: a parcel, a survey, a ferry ({"survey":15,"parcel":18,"ferry":7})
+  ok   shady: leans to the short strips (33/40 to a strip of 400 m or less)
+  ok   shady: pays 1.5x the board's pay for the same record
+  ok   shady: no reputation
+  ok   shady: accepted with no certified plane
+  ok   shady: an uncertified plane is not refused at the stop (Cabin Strip was not overflown)
+  ok   shady: a crash fails it and costs every provider 0.5
+  ok   shady: a crashed one is not offered again
+  ok   page: app.js signs (careerSignNow)
+  ok   page: the bench's change signs (syncGoLabel)
+  ok   page: the roll-out signs and warns
+  ok   page: the next leg warns
+  ok   page: the stop record carries the flying plane's certificate
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+=== NODUMMY ===
+ok   the scan read the code tree (1999 files)
+  ok   the one allowed block (cageFromSpec's migrations) was found
+  ok   no reference to the retired figure outside the load migration
+  ok   the racer is ch20 (CAGE_CHAR.RACER)
+  ok   ch20 is a declared character (chars_table.py)
+  ok   CAGE_CHAR publishes RACER
+  ok   the pilot seat wears the racer (or the career's hired pilot), nothing else
+  ok   the crew reads no pilot pick and the old co-pilot pick
+  ok   the solver chain is the Mixamo joints by name (no translation table)
+  ok   no stand-in bone table and no stature scale in the crew layer
+  ok   no character, no body
+  ok   every character at its own height (scale 1)
+  ok   the eye point is read off the character's own head
+  ok   each dressed occupant gets its posed body
+  ok   _cage_page5.js: no stature, pilot-pick or eye-marker row
+  ok   _cage_parts.js: no stature, pilot-pick or eye-marker row
+  ok   the kept row pilOn is in the page and the parts table
+  ok   the kept row cabWho is in the page and the parts table
+  ok   the kept row pilElbows is in the page and the parts table
+  ok   the kept row pilKnees is in the page and the parts table
+  ok   the kept row pilRecline is in the page and the parts table
+  ok   the kept row pilHandGrip is in the page and the parts table
+  ok   the kept row pilFist is in the page and the parts table
+  ok   the kept row pilIdle is in the page and the parts table
+  ok   the kept row pilHandsApart is in the page and the parts table
+  ok   the kept row pilFistL is in the page and the parts table
+  ok   the kept row pilFistR is in the page and the parts table
+  ok   the kept row pilGripL is in the page and the parts table
+  ok   the kept row pilGripR is in the page and the parts table
+  ok   the Crew part claims no livery section
+  ok   the highlight draws a character as a skinned copy on its own skeleton
+  ok   the highlight never outlines the pick body
+  ok   the silhouette rim follows the skinned normal
+  ok   the tank's crew clearance skips the bind pose
+  ok   the renamed rows arrive with their saved values
+  ok   the co-pilot pick is renumbered (5 -> 4)
+  ok   the retired rows ride unread in fpLegacy
+  ok   no old key survives the round trip
+  ok   a re-saved file reloads the same (the alias does not apply twice)
+  ok   a new file carries no fpLegacy
+GATE NODUMMY: PASS
+
+──────── summary ────────
+INTROSTATE PASS     0.0 s
+GROUNDQUERY PASS     1.7 s
+MIXLEAD   PASS    27.1 s
+SOILWET   PASS     0.4 s
+NAV       PASS     0.1 s
+UISMOKE-PHONE PASS    11.9 s
+FITMANUAL PASS    19.2 s
+FLOATKIT  PASS    32.9 s
+SHOULDER  PASS     6.8 s
+PARKING   PASS     6.4 s
+KITHOST   PASS    25.0 s
+PLAYER    PASS     0.3 s
+CERTGATES PASS    21.3 s
+NODUMMY   PASS     0.3 s
+total            153.4 s
+wall              86.7 s  (jobs 2)
+
+BATTERY: PASS
+
+##### L07 exit 0 (2026-12-22T02:58:07Z)
