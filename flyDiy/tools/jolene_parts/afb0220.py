@@ -262,7 +262,12 @@ W2_PATCH = {'wid': BAND_W, 'band': 1.5, 'falloff': 8,
             'pav': {'rubberK': 0, 'laneW': 5, 'crackK': 1, 'mossK': 1, 'patchK': 0.3, 'paintAge': 1.2, 'wet': 0.6, 'stoneW': 25, 'stoneThin': 2},
             # THE BUMPINESS (the user 16 Nov ~23:00, red marks on the Jolene Airstrips table: 02/20 two dots = chaos 0.4)
             # the user's AFB (39) save (12 Dec): rougher, with puddles - chaos 0.4 -> 0.6, ruts 0, puddles 0.7
-            'micro': {'chaos': 0.6, 'seed': 2, 'ruts': 0, 'puddles': 0.7},
+            # WS-386 / 02/20 PROFILE (the user's strip check, 19 Dec: "the profile is far more detailed than other runways"): chaos 0.6
+            # also derived an 18 cm SWELL (25 / 12 m rolls) and 4.8 cm LUMPS (3.5 / 1.8 m), a bush strip's relief on concrete - the
+            # centre line's bumps 5.2 cm every 8 m (13/31 none, Pacific 0.5, Forest Air Club 2.2, the gravel 02R/20L beside it 4.6).
+            # Both 0: 2.5 cm, 40 -> 16 cm from lowest to highest. chaos, seed and rocks unchanged, so the ISO roughness, the holes and
+            # their puddles and the 2336 visible stones (the user 20 Dec: "Keep the visible stones") are the same, stone for stone
+            'micro': {'chaos': 0.6, 'seed': 2, 'ruts': 0, 'puddles': 0.7, 'swell': 0, 'lumps': 0},
             # SCENERY-CLEANUP-3 (the user 1 Dec ~16:55: "airstrips with big trees should just be closed on that approach instead, I
             # forgot to do it"): the approach over end 1 is closed - trees 16 m tall 200 m out, 4.8 deg (the runway kit's survey,
             # ws138/steep_ends.json): 02/20 is ONE-WAY, landed over end 0 (its far obstacle a ridge 5 km out), left back over it,

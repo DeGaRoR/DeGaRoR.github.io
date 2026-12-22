@@ -17147,7 +17147,9 @@
      "chaos": 0.6,
      "seed": 2,
      "ruts": 0,
-     "puddles": 0.7
+     "puddles": 0.7,
+     "swell": 0,
+     "lumps": 0
     },
     "departure": 0,
     "kit": {
