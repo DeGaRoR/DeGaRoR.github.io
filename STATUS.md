@@ -1,11 +1,12 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T18:40:27Z (UTC)
+- updated: 2026-12-22T18:49:46Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
+- reds-ws189-k125c15 (from * A0 REDS, 090c14161, built): ksweep.sh V8 K1.25 C1.5 x D 1.0..2.0, running HERE since 18:49Z. out: claude/ci-results-reds-ws189-k125c15
 - reds-dsim-bis-2 (from * A0 REDS, 903e53373 claude/reds-bis): bisect round 2 (GOODS c2d1b7081 46388ff18 d7e181f4e, BAD 37dd63efe = hotfix 166): c2d1b7081 and 46388ff18 probe red, d7e181f4e good, so stage 1 is bisecting d7e181f4e..37dd63efe (~9 steps); running HERE since 18:07Z in its own worktree (no helper was awake). out: claude/ci-results-reds-dsim-bis-2
 - rg-snow-1 (from * World · rocks & ground, A 1e5ac706a claude/snow-detail-1 built; B master b9fafbf67 only for A's reds): 22 gates, all in run_gates and all node (SPLAT goes to Chrome only with --gpu, which run_gates doesn't pass). Handed to the baron-1 helper at 17:08Z. out: claude/ci-results-rg-snow-1
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
