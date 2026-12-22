@@ -288,7 +288,24 @@ console.log('\n3. THE LAWS');
       verdict(/if \(live && MIR\.last && !vis\) \{ MIR\.skipped\+\+; return false; \}/.test(mp), 'a live capture is skipped while the newest answered frame drew no water pixel (the last capture stays bound)');
       // the node harness's recording GL has no queries: the capture always runs there (and FRAMECOST counts it)
       S.ok = false; const v = W.waterSeen(); S.ok = null;
-      verdict(v === true, 'a context with no occlusion queries answers seen (the capture runs)'); }
+      verdict(v === true, 'a context with no occlusion queries answers seen (the capture runs)');
+      // WS-395: no capture looks above the ceiling or far from the sea, so nothing reads the queries there - the water's draws must not pile
+      // them up (12-26 min of them = the first capture's 10-19 s freeze): asked only while read (a poll in the last second), never past the cap
+      { let made = 0; const cq = gl.createQuery; gl.createQuery = () => { made++; return cq(); }; let why = '';
+        try {
+          W.set({ mirror: 'live' }); S.ok = null; S.frame = 0; S.pending = []; S.issued = {}; S.any = {}; S.base = 0; S.lastAnswered = 0; S.lastTrue = -1;
+          fr(2); fr(2); fr(2);
+          S.pollT = performance.now() - 5000; made = 0; for (let i = 0; i < 3000; i++) { mesh.onBeforeRender(); mesh.onAfterRender(); }
+          const gap = made, gapPend = S.pending.length;
+          S.pollT = performance.now(); for (let i = 0; i < 3000; i++) { mesh.onBeforeRender(); mesh.onAfterRender(); }
+          const capped = S.pending.length;
+          fr(0); fr(0); fr(0); const drained = S.pending.length; const back = [fr(2), fr(2), fr(2), fr(2)];
+          why = 'asked in the gap ' + gap + ' (pending ' + gapPend + '), pending at most ' + capped + ', after 3 polls ' + drained + ', back ' + back.map(Number).join('');
+          if (!(gap === 0 && gapPend <= 4 && capped <= 512 && capped >= 400 && drained === 0 && back[3] === true)) why = 'FAIL ' + why;
+        } catch (e) { why = 'FAIL ' + String(e && e.message); }
+        finally { W.set({ mirror: m0 }); gl.createQuery = cq; }
+        verdict(!/^FAIL/.test(why) && /performance\.now\(\) - seen\.pollT < SEEN_FRESH_MS/.test(w) && /const SEEN_CAP = 512, SEEN_FRESH_MS = 1000;/.test(w) && /keep = \[\]; seen\.pollT = performance\.now\(\);/.test(w),
+          "WS-395: the water's draws ask a query only while a capture reads them (a poll in the last second) and never past 512 pending - no pile-up for the first capture after a long stretch without one (" + why + ')'); } }
     // THE PROTOTYPES (G2831-G2833, ?wrefl=b|c|bc - the redesign's P0 look): without the switch NOTHING of them is in the page -
     // no hull sampler in the water program (its sampler budget, G424), no shader block, the switch's flags all off
     { verdict(W.proto && W.proto.mode === null && W.proto.hull && W.proto.shadow && W.proto.ring && !W.proto.seaOff && !W.proto.legacy && /#ifdef W_HULL\s*\n\s*uniform sampler2D uWHull;/.test(W.GLSL.frag),
