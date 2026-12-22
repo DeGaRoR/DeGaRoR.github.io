@@ -1,0 +1,7 @@
+stolfly-2 (WORKER-8): 6351f0115 built; verdicts from each gate's own GATE line (one per shard for sharded gates), every FAIL row word for word; no GATE line = NO VERDICT.
+
+build: 1b8173ed1375 build exit 0
+
+STOL PENDING
+
+totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP, 1 pending (rows; a sharded gate one per shard); RUNNING
