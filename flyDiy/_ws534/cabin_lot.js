@@ -7,7 +7,7 @@ const ROOT = path.join(__dirname, '..'), FIX = path.join(ROOT, 'tools', 'fixture
 const PG = require(path.join(ROOT, 'src', 'core', '27_premises.js'));
 const raw = fs.readFileSync(FIX, 'utf8'), J = JSON.parse(raw), REC = J.rec || J, L = REC.layers;
 const nl = raw.endsWith('\n') ? '\n' : '';
-if (JSON.stringify(J, null, 1) + nl !== raw) { console.log('ABORT: the record does not round-trip byte for byte with 1-space JSON'); process.exit(1); }
+// (the record is not JSON.stringify's own form - the editor writes '-5180.0': the area goes in as TEXT, the rest of the file untouched)
 if (L.areas.some(a => a.id === 'a79')) { console.log('ABORT: a79 exists'); process.exit(1); }
 const s42 = L.sites.find(s => s.id === 's42'), r47 = L.roads.find(r => r.id === 'r47');
 if (!s42 || !r47) { console.log('ABORT: s42 or r47 missing'); process.exit(1); }
@@ -37,6 +37,16 @@ console.log('cabin inside the lot (+2 m): ' + cabinIn + '; other roads through i
 if (cabinIn || roadsIn.length || areasIn.length || sitesNear.length) { console.log('ABORT: the lot is not clear'); process.exit(1); }
 console.log(JSON.stringify(area));
 if (process.argv.includes('--dry')) process.exit(0);
-L.areas.push(area);
-fs.writeFileSync(FIX, JSON.stringify(J, null, 1) + nl);
+// the areas array's end: from its opening line, the bracket that closes it (strings skipped)
+const k0 = raw.indexOf('\n  "areas": ['); if (k0 < 0 || raw.indexOf('\n  "areas": [', k0 + 1) >= 0) { console.log('ABORT: the areas array is not found once'); process.exit(1); }
+let i = raw.indexOf('[', k0), depth = 0, inStr = false, end = -1;
+for (; i < raw.length; i++) { const ch = raw[i]; if (inStr) { if (ch === '\\') i++; else if (ch === '"') inStr = false; continue; } if (ch === '"') inStr = true; else if (ch === '[' || ch === '{') depth++; else if (ch === ']' || ch === '}') { depth--; if (depth === 0) { end = i; break; } } }
+if (end < 0) { console.log('ABORT: the areas array does not close'); process.exit(1); }
+let j = end; while (j > 0 && /\s/.test(raw[j - 1])) j--;   // the last item's end
+const txt = JSON.stringify(area, null, 1).split('\n').map(l => '   ' + l).join('\n');
+const out = raw.slice(0, j) + ',\n' + txt + raw.slice(j);
+// the proof: the new file parses to the old record plus a79, nothing else
+const J2 = JSON.parse(out), A2 = (J2.rec || J2).layers.areas; L.areas.push(area);
+if (JSON.stringify(J2) !== JSON.stringify(J) || A2[A2.length - 1].id !== 'a79') { console.log('ABORT: the written record is not the old one plus a79'); process.exit(1); }
+fs.writeFileSync(FIX, out);
 console.log('written: ' + FIX);
