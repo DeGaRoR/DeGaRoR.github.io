@@ -7,11 +7,14 @@ LIGHT PENDING (not printed yet)
 PREMRASTER PENDING (not printed yet)
 REALBAND PENDING (not printed yet)
 STORYPACK PENDING (not printed yet)
-DMGSETTLE PENDING (not printed yet)
+DMGSETTLE FAIL  ((exit code 1))
+      FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+      FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+      FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
 DMGSKINGPU PENDING (not printed yet)
 DMGWALL PENDING (not printed yet)
 ENGTORQUE PENDING (not printed yet)
 POD PENDING (not printed yet)
 SCENERYED PENDING (not printed yet)
 
-totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 15 PENDING (run still going) of 15
+totals: 0 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIPPED, 14 PENDING (run still going) of 15
