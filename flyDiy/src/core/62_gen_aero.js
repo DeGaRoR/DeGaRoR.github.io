@@ -773,6 +773,145 @@ function genCoolOpen(S, k) {
   const capOut = pushes ? outA : kf * n(C.exit);
   return { kind: 'measured', k: ki, pushes, nEng, nBody, inA, outA, bareA, radA: radA / nEng, exitSized: !(capOut > 0), parts };
 }
+// ---- HEAT-NET (H1, * Engines · heat, 22 Dec 2026; plans/HEAT-SYSTEM-REVAMP-2026-12-22.md, GEN_RULES.heatNet) ----
+// THE ENGINE BAY AS A SMALL AIR NETWORK. Every opening is an orifice between the bay and the outside air at ITS OWN local
+// pressure, read from where it sits and which way it faces; the cylinders' fins are a resistance inside the bay, between
+// the bay on the propeller's side (U) and the bay on the firewall's side (L). The network is solved for the two bay
+// pressures, and each opening comes out an inlet or an outlet by the sign of its own pressure difference. No 'puller' or
+// 'pusher' law: the propeller enters as a pressure field (an actuator disc), and what a tractor and a pusher do follows
+// from where the openings sit against it. The cowl's own frame (the WS-520 openings, agreed with * Planes 22 Dec): x
+// starboard, y up, z = 0 at the firewall end and +z towards the propeller, metres; the disc stands GEN_COOL.net.gap ahead
+// of the propeller end. What the engine's mounting says is only which way the flight comes along that frame (u, the
+// downstream direction): from +z on a tractor, from -z on a pusher whose cowl is turned round - geometry, not a preset.
+
+// THE SOLVER (pure, for the gate): o = { open: [{ A, n, Cd, node: 'U'|'L', p, rho }], kCore, rhoCore, iter }
+// - an opening passes m = Cd A n sqrt(2 rho |p - p_node|), into the bay when its outside pressure is the higher;
+// - the fins pass m = sqrt(2 rho |pU - pL| / kCore) from U to L (dp = kCore m^2 / (2 rho)).
+// Every branch is monotone in its pressure difference, so a nested bisection brackets the answer: pU for a given pL (the
+// net inflow at U falls as pU rises), then pL (the net inflow at L, U answering, falls as pL rises). A fixed count of
+// steps: bit for bit. Returns the bay pressures, each opening's flow (+ in), the fins' flow and the mass residual, kg/s.
+function genHeatSolve(o) {
+  const open = o.open || [], N = o.iter > 0 ? o.iter : 64, k = o.kCore, rc = o.rhoCore;
+  const orif = (B, dp) => { const m = B.Cd * B.A * (B.n || 1) * Math.sqrt(2 * B.rho * Math.abs(dp)); return dp >= 0 ? m : -m; };
+  const core = dp => { if (!(k > 0)) return 0; const m = Math.sqrt(2 * rc * Math.abs(dp) / k); return dp >= 0 ? m : -m; };
+  let lo = Infinity, hi = -Infinity;
+  for (const B of open) { if (B.p < lo) lo = B.p; if (B.p > hi) hi = B.p; }
+  if (!open.length) return { pU: 0, pL: 0, m: [], mCore: 0, resid: 0 };
+  if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
+  const netAt = (node, p) => { let s = 0; for (const B of open) if (B.node === node) s += orif(B, B.p - p); return s; };
+  const hasU = open.some(B => B.node === 'U'), hasL = open.some(B => B.node === 'L');
+  const pUof = pL => {
+    if (!hasU) return pL;
+    let a = lo, b = hi;
+    for (let i = 0; i < N; i++) { const c = 0.5 * (a + b); if (netAt('U', c) - core(c - pL) > 0) a = c; else b = c; }
+    return 0.5 * (a + b);
+  };
+  let pL;
+  if (!hasL) pL = null;
+  else {
+    let a = lo, b = hi;
+    for (let i = 0; i < N; i++) { const c = 0.5 * (a + b), pU = pUof(c); if (netAt('L', c) + core(pU - c) > 0) a = c; else b = c; }
+    pL = 0.5 * (a + b);
+  }
+  let pU;
+  if (pL === null) {                                              // every opening on the propeller's side: one bay
+    let a = lo, b = hi;
+    for (let i = 0; i < N; i++) { const c = 0.5 * (a + b); if (netAt('U', c) > 0) a = c; else b = c; }
+    pU = pL = 0.5 * (a + b);
+  } else pU = pUof(pL);
+  const m = open.map(B => orif(B, B.p - (B.node === 'U' ? pU : pL)));
+  const mCore = hasU && hasL ? core(pU - pL) : 0;
+  let rU = -mCore, rL = mCore;
+  open.forEach((B, i) => { if (B.node === 'U') rU += m[i]; else rL += m[i]; });
+  return { pU, pL, m, mCore, resid: Math.max(Math.abs(rU), Math.abs(rL)) };
+}
+
+// THE PROPELLER'S PRESSURE FIELD (an actuator disc; pressures over the free stream's static, Pa): e = { V, rho, T, R, zd, uz }
+// - V the free stream, rho its density, T the thrust, R the disc's radius, zd its station on the cowl's z, uz the
+//   downstream direction along z (-1: the flight comes from +z, a tractor; +1: from -z, a pusher's turned cowl);
+// - the induced velocity w from T = 2 rho A w (V + w); along the axis the flow is V + w (1 + d / sqrt(d^2 + R^2)), d the
+//   distance downstream of the disc (Froude's disc: V far ahead, V + w at the disc, V + 2w far behind), inside the stream
+//   tube's radius at d (continuity), with a soft edge 0.1 R wide;
+// - behind the disc the total pressure carries the disc's jump T/A (a soft step 0.1 R thick), ahead of it the free
+//   stream's; the static is the total less the local dynamic pressure: the inflow's SUCTION ahead of the disc, the
+//   slipstream's higher total behind it, both from one law.
+// Returns at(z, r) = { p, q, v }.
+function genHeatField(e) {
+  const V = Math.max(0, e.V), rho = e.rho, R = Math.max(0.05, e.R), A = Math.PI * R * R, T = Math.max(0, e.T);
+  const w = T > 0 ? 0.5 * (-V + Math.sqrt(V * V + 2 * T / (rho * A))) : 0;
+  const dP = T / A, q0 = 0.5 * rho * V * V;
+  return (z, r) => {
+    const d = (z - e.zd) * e.uz;
+    const f = 1 + d / Math.sqrt(d * d + R * R);                   // 0 far ahead, 1 at the disc, 2 far behind
+    const vax = V + w * f;
+    const Rs = vax > 1e-9 ? R * Math.sqrt((V + w) / vax) : R;     // the stream tube through the disc
+    const chi = Math.max(0, Math.min(1, (Rs + 0.05 * R - Math.abs(r)) / (0.1 * R)));
+    const v = V + chi * w * f;
+    const step = Math.max(0, Math.min(1, 0.5 + d / (0.1 * R)));
+    const p0 = q0 + chi * step * dP;
+    const q = 0.5 * rho * v * v;
+    return { p: p0 - q, q, v };
+  };
+}
+
+// THE OPENINGS, as the network takes them: spec.cooling.openings when the cowl layer writes it (WS-520 6b: { what, A, end,
+// n, item, dir, pos, normal }; one item = the starboard mouth, mirrored to -x when n is 2), else today's fixed keys read
+// as openings (face, scoop, the nacelle's inlet, the lowered bottom, the gills), each at its usual place and facing on
+// the cowl. `cutout` (WS-522, the cowl's cut-outs, H4) and `ring` / `band` (WS-520, H1b) are openings like any other.
+// Each comes out with its node: the propeller's half of the cowl is U, the firewall's half L.
+function genHeatOpenings(S, op) {
+  const C = S.cooling && typeof S.cooling === 'object' ? S.cooling : {}, cw = S.cowl || {};
+  const L = cw.len > 0 ? cw.len : 0.6, hw = cw.halfW > 0 ? cw.halfW : 0.3, hh = (cw.top > 0 ? cw.top : 0.3) + (cw.bot > 0 ? cw.bot : 0.3);
+  const Rc = Math.sqrt(hw * hh / 2);                              // the cowl's equivalent radius
+  const U = (Array.isArray(C.units) && C.units[op.k]) || {}, kf = +U.k > 0 ? +U.k : 1, turned = !!+U.turned;
+  const n0 = v => Math.max(0, +v || 0);
+  const nrm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+  // where each kind sits and looks when the drawing gives no pos / normal (cowl frame)
+  const AT = {
+    face:     { pos: [0, 0, L], normal: [0, 0, 1], r: 0.5 * Rc },
+    scoopFwd: { pos: [0, -Rc, 0.5 * L], normal: [0, 0, 1] },
+    scoopAft: { pos: [0, -Rc, 0.5 * L], normal: [0, 0, -1] },
+    nacInlet: { pos: [0, 0, 0], normal: [0, 0, -1], r: 0.5 * Rc },
+    exit:     { pos: [0, -Rc, 0], normal: [0, 0, -1] },
+    ring:     { pos: [0, -Rc, 0], normal: [0, 0, -1] },
+    band:     { pos: [Rc, 0, 0], normal: nrm([1, 0, -1]) },
+    gills:    { pos: [Rc, 0, 0.1 * L], normal: nrm([0.5, 0, -0.87]) },
+    cutout:   { pos: [Rc, 0, 0.5 * L], normal: [1, 0, 0] },
+    cabinHeat:{ pos: [0, 0.5 * Rc, 0], normal: [0, 0, -1], dir: 'out' },
+  };
+  const list = [];
+  const add = (what, A, n, base, o) => {
+    if (!(A > 0)) return;
+    const pos = o && Array.isArray(o.pos) ? o.pos.map(Number) : base.pos, normal = nrm(o && Array.isArray(o.normal) ? o.normal.map(Number) : base.normal);
+    const r = o && Array.isArray(o.pos) ? Math.hypot(pos[0], pos[1]) : (base.r != null ? base.r : Math.hypot(pos[0], pos[1]));
+    list.push({ what, A, n: n > 0 ? n : 1, pos, normal, r, node: pos[2] >= 0.5 * L ? 'U' : 'L', gill: what === 'gills',
+                dir: (o && o.dir) || base.dir || null, item: o && o.item != null ? o.item : null });
+  };
+  const OP = Array.isArray(U.openings) ? U.openings : Array.isArray(C.openings) ? C.openings : null;
+  if (OP) for (const o of OP) {
+    const base = AT[o.what] || (o.what === 'scoop' ? (o.end === 'firewall' ? AT.scoopAft : AT.scoopFwd) : o.end === 'prop' ? AT.face : AT.exit);
+    add(o.what, kf * n0(o.A), +o.n || 1, base, o);
+  } else {
+    add('face', kf * n0(C.face), 1, AT.face);
+    const rev = turned ? !+C.scoopRev : !!+C.scoopRev;
+    add('scoop', kf * n0(turned ? C.scoopAlt : C.scoop), 1, rev ? AT.scoopAft : AT.scoopFwd);
+    add('nacInlet', kf * n0(C.nacInlet), 1, AT.nacInlet);
+    add('exit', kf * n0(C.exit), 1, AT.exit);
+    add('gills', kf * n0(C.gills), 1, AT.gills);
+  }
+  return { list, L, Rc };
+}
+
+// ONE OPENING'S OUTSIDE PRESSURE: the local static + the local dynamic pressure x Cp by facing. c = how much the mouth
+// looks into the local flow (1 into it, 0 flush, -1 aft): into it, Cp rises to etaR (the ram); aft, it falls to the
+// base pressure; flush, the surface's own (the cowl's shoulder at the propeller end, else the mid-body), the gills' hoods
+// adding their suction
+function genHeatOpenP(B, at, uz, K, L) {
+  const c = -B.normal[2] * uz;
+  const flush = (B.pos[2] > 0.7 * L ? K.cpShoulder : K.cpFlush) + (B.gill ? K.cpGill : 0);
+  const cp = c >= 0 ? flush + (K.etaR - flush) * c * c : flush + (K.cpBase - flush) * (-c);
+  return at.p + at.q * cp;
+}
 function genCooling(S, o) {
   const ks = genCoolBodyEngines(S);
   const per = ks.map(k => genCoolingOne(S, o, k));
@@ -804,6 +943,7 @@ function genCoolingOne(S, o, k) {
   const bareA = op.kind === 'bare' ? (path === 'turbine' || path === 'electric' ? 0 : op.bareA) : (path === 'air' ? op.bareA : 0);
   const out = { kind: op.kind, k: op.k, path, coolKW: th.coolKW, pushes: op.pushes, nEng: op.nEng,
                 inA: op.inA + op.radA, outA: op.outA, bareA, radA: op.radA, exitSized: op.exitSized, parts: op.parts };
+  if (GEN_RULES.heatNet && op.kind === 'measured') out.exitSized = false;   // (HEAT-NET: no outlet is sized for you)
   if (op.kind === 'legacy' && !(op.radA > 0)) return out;
   if (op.kind === 'legacy') out.kind = 'measured';                // the radiators are measured whatever the cowl
   const duct = op.radA > 0 && op.radA >= op.inA;                  // the air goes through a radiator duct
@@ -840,7 +980,51 @@ function genCoolingOne(S, o, k) {
   const h0 = air(HOT, K.hot.h, climbK, VC, false);
   const Aeng = K.passages * h0.need / (h0.rho * h0.Vin);
   const inv2 = f => f > 0 && isFinite(f) ? 1 / (f * f) : (f === Infinity ? 0 : Infinity);
-  const caseAt = (A, h, pFrac, Veas, ground) => {
+  // HEAT-NET (H1, GEN_RULES.heatNet; off = the series below, bit for bit): a measured cowl that is no radiator duct is
+  // solved as the bay's air network. The fins' resistance from the pressure drop the makers give at the air the hot
+  // climb needs (GEN_COOL.net.dpNeed: one figure until H1c gives each engine its own); no outlet is sized for you
+  const KN = K.net || {};
+  const NET = GEN_RULES.heatNet && op.kind === 'measured' && !duct && path !== 'turbine' && path !== 'electric' ? genHeatOpenings(S, op) : null;
+  const kCore = NET && h0.need > 0 ? 2 * h0.rho * KN.dpNeed / (h0.need * h0.need) : 0;
+  const uz = op.pushes ? 1 : -1;                                  // which way the flight comes along the cowl (its mounting)
+  const netCase = (A, h, pFrac, Veas, ground, size) => {
+    const rho = A.rho(h), sig = A.sigma(h), Tc = A.T(h) - 273.15;
+    const pr = pFrac * atmosPowerRatio(sig, asp, eng.flatK || 1, crit);
+    const Q = th.coolKW * pr * 1000, need = Q / (K.cp * dT(Tc)), P = pr * kW * 1000;
+    const V = ground ? K.taxi.V : Veas / Math.sqrt(sig);
+    const T = ground ? CORE_MATH.pow(K.FM * P, 2 / 3) * CORE_MATH.pow(2 * rho * Adisc, 1 / 3) : K.etaClimb * P / Math.max(1, V);
+    const F = genHeatField({ V, rho, T, R: D / 2, zd: NET.L + KN.gap, uz });
+    const base = NET.list.map(B => ({ A: B.A, n: B.n, Cd: KN.Cd, node: B.node, rho, p: genHeatOpenP(B, F(B.pos[2], B.r), uz, KN, NET.L) }));
+    const Vin = F(NET.L, 0.5 * NET.Rc).v, Vh = F(0.5 * NET.L, NET.Rc).v;
+    const bare = K.kappaBare * rho * Vh * bareA;
+    const solve = (sIn, sOut, dir) => genHeatSolve({ open: base.map((B, i) => Object.assign({}, B, { A: B.A * (dir && dir[i] > 0 ? sIn : dir && dir[i] < 0 ? sOut : 1) })), kCore, rhoCore: rho, iter: KN.iter });
+    const sol = solve(1, 1, null), flow = Math.abs(sol.mCore), pass = flow + bare;
+    // what binds: the largest pressure drop - across an inlet, the fins or an outlet (no way out at all: the outlet)
+    let dIn = 0, dOut = 0, anyOut = false;
+    base.forEach((B, i) => { const dp = B.p - (B.node === 'U' ? sol.pU : sol.pL); if (sol.m[i] > 0) dIn = Math.max(dIn, dp); else if (sol.m[i] < 0) { anyOut = true; dOut = Math.max(dOut, -dp); } });
+    const dEng = Math.abs(sol.pU - sol.pL);
+    const limit = !anyOut || (dOut >= dIn && dOut >= dEng) ? 'outlet' : dEng > dIn ? 'engine' : 'inlet';
+    const r = { rho, oatC: Tc, Q: Q / 1000, dT: dT(Tc), need, pass, flow, bare, margin: need > 0 ? pass / need : Infinity, Vin, limit,
+                inNeed: null, inPass: null, outNeed: null, outPass: null,
+                net: { pU: sol.pU, pL: sol.pL, mCore: sol.mCore, resid: sol.resid, V, rho, open: base.map((B, i) => ({ what: NET.list[i].what, node: B.node, A: B.A, n: B.n, p: B.p, m: sol.m[i], nz: NET.list[i].normal[2] })) } };
+    if (size) {
+      // the inlets (or the outlets) as drawn x s that pass m x the need: their area then (Infinity: never, the rest binds)
+      const dir = sol.m.map(v => v > 0 ? 1 : v < 0 ? -1 : 0);
+      const sumA = sgn => base.reduce((a, B, i) => a + (dir[i] === sgn ? B.A * B.n : 0), 0);
+      const sizeAt = (m, sgn) => {
+        const t = m * need - bare; if (!(t > 0)) return 0;
+        const A0 = sumA(sgn); if (!(A0 > 0)) return Infinity;
+        const passAt = s => Math.abs(solve(sgn > 0 ? s : 1, sgn < 0 ? s : 1, dir).mCore);
+        if (passAt(64) < t) return Infinity;
+        let a = 0, b = 64; for (let i = 0; i < 40; i++) { const c = 0.5 * (a + b); if (passAt(c) < t) a = c; else b = c; }
+        return b * A0;
+      };
+      r.inNeed = sizeAt(1, 1); r.inPass = sizeAt(K.warn, 1); r.outNeed = sizeAt(1, -1); r.outPass = sizeAt(K.warn, -1);
+    }
+    return r;
+  };
+  const caseAt = (A, h, pFrac, Veas, ground, noSize) => {
+    if (NET) return netCase(A, h, pFrac, Veas, ground, !noSize);
     const { rho, Tc, Q, need, Vin } = air(A, h, pFrac, Veas, ground);
     const fIn = K.ivr * rho * Vin * out.inA, fEng = rho * Vin * Aeng;
     const fOut = op.exitSized ? Infinity : K.ivr * rho * Vin * op.outA / K.outRatio;
@@ -869,7 +1053,7 @@ function genCoolingOne(S, o, k) {
   // the case the caller is IN (the cockpit's needle: o.at = { air: an atmosphere, h, pFrac, Veas, ground })
   if (oo.at && oo.at.air) {
     const a = oo.at;
-    out.at = caseAt(a.air, a.h || 0, Math.max(0, Math.min(1, +a.pFrac || 0)), Math.max(0, +a.Veas || 0), !!a.ground);
+    out.at = caseAt(a.air, a.h || 0, Math.max(0, Math.min(1, +a.pFrac || 0)), Math.max(0, +a.Veas || 0), !!a.ground, true);
     if (oo.atOnly) return out;
   }
   out.hot = caseAt(HOT, K.hot.h, climbK, VC, false);
@@ -884,10 +1068,20 @@ function genCoolingOne(S, o, k) {
   // Equivalent free-stream areas (m2): the air over rho V_inlet
   const H = out.hot;
   const needEq = Math.max(0, H.need - H.bare) / (H.rho * H.Vin), flowEq = H.flow / (H.rho * H.Vin);
-  const Aeff = op.exitSized ? needEq : Math.max(needEq, flowEq);
+  const Aeff = NET ? needEq : op.exitSized ? needEq : Math.max(needEq, flowEq);
   // the cruise's dynamic pressure over the inlet's: the flow rides the slipstream, the momentum is lost on the free stream
   const fC = out.cruise.Vin / (VCr / Math.sqrt(ATMOS_ISA.sigma(0)));
   let cda = 2 * Aeff * fC * (1 - r);
+  // HEAT-NET: the momentum each outlet loses at the cruise, D = sum m (V - Ve cos), Ve the jet through its mouth and cos
+  // how much it points downstream (a jet aft gives some back; one blown sideways or forward loses all and more); never
+  // less than the needed air's figure above (a starved engine overheats - its margin says so - and does not fly faster)
+  if (NET && out.cruise.net) {
+    const Nc = out.cruise.net, V = Nc.V;
+    let Dn = 0;
+    for (const B of Nc.open) if (B.m < 0) { const m = -B.m, Ve = m / (Nc.rho * KN.Cd * B.A * B.n); Dn += m * (V - Ve * B.nz * uz); }
+    const q = 0.5 * Nc.rho * V * V;
+    if (q > 0) cda = Math.max(cda, Math.max(0, Dn) / q);          // (the jet's own recovery is in Ve cos: no r here)
+  }
   // MEREDITH: a radiator duct's heat as thrust, k M^2 Q at the cruise (a cowl gets none)
   let meredithN = 0;
   if (duct) {

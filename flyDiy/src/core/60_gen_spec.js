@@ -2260,6 +2260,20 @@ const GEN_COOL = {
   engines: { merlin66_rotol4: { Tlim: 125, climbK: 0.8 } },
   // the oil's red line, C (a light aero engine's 118 C / 245 F): the cockpit's needle reaches it at exactly enough air
   oilRed: 118,
+  // HEAT-NET (H1, GEN_RULES.heatNet; the plan's 3.3): every opening an orifice between the bay and the air AT ITS OWN
+  // local pressure, p = p_local + q_local x Cp(facing); starting values from the NACA cowling reports and Hoerner, to be
+  // replaced per engine by the makers' cooling data (H1c):
+  //   Cd        an opening's discharge coefficient (sharp to rounded edges 0.6-0.8)
+  //   etaR      a mouth facing the local flow recovers etaR of its dynamic pressure (clean lip 0.8-0.95)
+  //   cpFlush   a flush opening along the mid-body, Cp (-0.05 to -0.15)
+  //   cpShoulder a flush opening on the cowl's propeller-end shoulder, the forward 30 % (-0.3 to -0.6)
+  //   cpBase    an opening facing aft, the base pressure (-0.1 to -0.25)
+  //   cpGill    the gills' hoods add their own suction over a flush opening (Cp - kf sin(theta))
+  //   dpNeed    the pressure drop across the fins, Pa, at the air the hot climb needs (the makers' installation figure:
+  //             a light flat engine 3-6 in H2O; ~5 in = 1250 Pa until H1c gives each engine its own)
+  //   gap       the propeller's disc stands this far ahead of the cowl's propeller end, m
+  //   iter      the solver's bisection steps (fixed: the same flight gives the same numbers, bit for bit)
+  net: { Cd: 0.65, etaR: 0.85, cpFlush: -0.10, cpShoulder: -0.40, cpBase: -0.20, cpGill: -0.15, dpNeed: 1250, gap: 0.10, iter: 64 },
 };
 
 const GEN_GAUGE = {
@@ -4569,6 +4583,10 @@ const GEN_RULES = {
   // featherweight build: no construction row for it yet). reports/evidence/MASS-SCALE-2026-11-09/biplane_sweep.txt
   trussSparK:  [0.35, 1],
   trussBoxK:   1,
+  // HEAT-NET (H1, * Engines · heat, 22 Dec 2026; plans/HEAT-SYSTEM-REVAMP-2026-12-22.md): the cowl as an AIR NETWORK
+  // (62_gen_aero genHeatSolve / genHeatField / genHeatOpenings, GEN_COOL.net). OFF: the series law as it was, bit for
+  // bit; on only after the impact table has gone to the user
+  heatNet:     false,
 };
 
 // SECTIONS (G3). The spec is organised the way the aeroplane is, and the way
