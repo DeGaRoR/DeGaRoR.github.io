@@ -1,0 +1,10 @@
+job: sidecap-2 (from * World, WS-369)
+ref: world/road-side 28f412816e4ea01d6d6b0cc9b8ac1c160f26f5bf  HEAD 28f412816e4ea01d6d6b0cc9b8ac1c160f26f5bf  worktree /workspace/wt-sidecap-2
+start UTC: 2026-12-22T12:37:40Z  nproc: 4  node: v22.24.0
+from flyDiy/ (built files never committed):
+  1. node tools/build.js
+  2. node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=PAVEMENT,CONTACT,TERRAINMATCH,PATCHBOUNDS,WORLDRENDER,COMMITHYGIENE,BUILT
+  3. node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=PATCHWORKER
+  4. git show origin/world/road-lift:flyDiy/tools/_wip/roadside/lift.js > /tmp/lift.js (road-lift @ 08413077107d05e4f40762cf446063214c9a3c6d) && node --max-old-space-size=6144 /tmp/lift.js "$PWD/tools" > ci/sidecap-2/ci-lift-cap2.log
+comparison: with sidecap-1 (f8e7df6dc) and master 8dec759d6 (sidelate-1 logs), no new master run
+concurrency: reds-hp3t2-tc3 (TREECRASH K=1) then reds-43m-1 ran beside it

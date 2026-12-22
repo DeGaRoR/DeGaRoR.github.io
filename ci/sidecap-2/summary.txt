@@ -1,0 +1,18 @@
+sidecap-2 (WORKER-8): world/road-side 28f412816, built; 7 gates --jobs=2, PATCHWORKER alone. Compared with sidecap-1 (f8e7df6dc) and master 8dec759d6 (sidelate-1's master logs; PATCHWORKER: solo re-runs). Verdicts from each gate's own GATE line; red rows word for word.
+
+PAVEMENT       sidecap2 PENDING | sidecap-1 FAIL | master PASS
+CONTACT        sidecap2 PENDING | sidecap-1 FAIL | master FAIL
+TERRAINMATCH   sidecap2 PENDING | sidecap-1 FAIL | master FAIL
+PATCHBOUNDS    sidecap2 PASS | sidecap-1 PASS | master PASS
+WORLDRENDER    sidecap2 PENDING | sidecap-1 PASS | master PASS
+COMMITHYGIENE  sidecap2 PENDING | sidecap-1 PASS | master PASS
+BUILT          sidecap2 PENDING | sidecap-1 PASS | master PASS
+PATCHWORKER    sidecap2 PENDING | sidecap-1 PASS (alone) | master PASS (alone)
+
+CONTACT "Jolene road side": pending
+PAVEMENT "beside an 8 m drop" row: not seen yet
+
+lift.js (road-lift's tools/_wip/roadside/lift.js on this tree) - ci-lift-cap2.log:
+   pending
+
+totals (sidecap-2): 7 PENDING, 1 PASS; RUNNING
