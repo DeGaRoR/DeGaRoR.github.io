@@ -1,16 +1,13 @@
-2026-12-22T23:22:38Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 457/507 at 23:22Z) | gliders-fix4 since 23:22Z HERE (USER-ASKED) | ws526-sea-2 rerun (3600 s cap) since 21:54Z HERE (4 of 5 cards done) | heat-impact-4 since 23:07Z HERE | ON HELPERS: cards-b4 ; cards-ma4 ; cards-mb4 (start asked 23:18Z, not connected yet) | cards-a4 verified (rows complete; DERIVED/OPENORDER red but incomplete) - rerun of those two alone queued HERE after pl-aero-g1
-QUEUE PLACES: 1 gliders-fix4 / 2 ws526-sea-2 / 3 heat-impact-4 (here) / 4 cards-b4 / 5 cards-ma4 / 6 cards-mb4 (helpers) / 7 cards-a4 rerun DERIVED,OPENORDER (here, after pl-aero-g1)
+2026-12-22T23:36:03Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 458/507 at 23:36Z; the DMG group now) | gliders-fix4 since 23:22Z HERE (USER-ASKED) | heat-impact-4 since 23:07Z HERE | ON HELPERS: cards-ma4 ; cards-mb4 (start refused again 23:33Z; asked again each time a helper ends) | heads-3 (* Livery, A0's order) queued HERE right after pl-aero-g1: A 220d0ea55 lines 1-3 + built files, then B 5a71de4a3 lines 2-3; results pushed after each line
+QUEUE PLACES: 1 gliders-fix4 / 2 heat-impact-4 (here) / 3 heads-3 (here, after pl-aero-g1) / 4 cards-ma4 / 5 cards-mb4 (helpers) / 6 cards-a4 rerun DERIVED,OPENORDER (here, after heads-3)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 147; every result is on its claude/ci-results-<id> branch)
-- wingflex-bisect-1 DONE (helper; push 502d8de95): culprit bb769870b 'ARCHETYPES: the stock Chinook re-imported verbatim from its corrected file' (tools/_cage_page5.js + _arch_check.js; no src/core): arch chinook 0.62 -> 1.12 % in one step (parent bab27dd1d 0.62), twice each; lead 00251b5d2 does not cross (0.62 both sides); gate's row bakes the ARCHETYPE - verified from steps/probes
-- dc3v3-rb4 DONE (here; push 59f07f06e; 123b8cd79 built fe1d18ca0c0d): PLANELISTS/MEDIA/PLANEFICHE PASS, REALBAND FAIL (pa18f, petrel42 moved, core 3fce4451 -> 0db1318a: the rows realband-dry-1 re-took on 3b); dc3r not red
-- wingflex-ck-1: CANCELLED by * Planes before start (A0: WINGFLEX stays red); nothing run
+(last 36 of 150; every result is on its claude/ci-results-<id> branch)
 - reds-jp5-2 DONE (here; push 40b2a8152; 8dec759d6): page twinFloats exit 0 (fixture rewritten, 21+/17-), then GATE JOINPARITY: 3 FAIL (metal Cessna node=page; twin floatplane float station x 1.21968/page 1.29226; metal Cessna engine nodes)
 - heat-impact-1 DONE (here; 48db50ba8 built): HEATNET PASS; heat_impact exit 0, PASS->FAIL 45, FAIL->PASS 0, of 120 rows (dart40_side_scoops row included)
 - thrplate-2 DONE (here; 0581d7de0 built 0757f4c44ae9): COMMITHYGIENE PASS, CREWSKIN FAIL (selftest 'edCtl moved 8 mm outboard is found out (nothing found)'), BUILT PASS; master+files: row 1 FAIL (10 out), selftest ok - branch NOT as expected
@@ -44,3 +41,6 @@ BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a
 - heat-impact-3 DONE (here; 93d2f67ba built): HEATNET PASS; heat_impact exit 0, PASS->FAIL 45, FAIL->PASS 0, of 120 rows
 - gliders-fix3 DONE (here; 521198311 built): still --hands: fastest node 5.9 m/s (was 35), tail beam 581 still breaks 4.2 s; archae cartow beam 581 at 6.0 s / winch beam 535 at 5.9 s; ls4 cartow rejected-takeoff (car stopped, released 1 m); ls4 winch released 372 m, COMPLETED
 - cards-a4 DONE (helper cfb81b83f; verified + note 'rows complete; DERIVED/OPENORDER incomplete'): PASS 39 / FAIL 12; rerun DERIVED,OPENORDER alone queued here after pl-aero-g1
+- cards-b4 DONE (helper b3ed7753a; verified by WORKER-5: 30 verdicts match, 45 FAIL rows all in summary): PASS 21 / FAIL 9 on 123b8cd79 - DMGGEAR, DMGCERTCOST, DMGCLUSTERS, DMGSETTLE, DMGWALL, DMGDAMP (4), DMGTYRE (5), DMGSCAR (2 of 111), DMGDETERMINISM
+- ws526-sea-2 DONE (here; run 2 at 3600 s): 6/41/25 airborne (lift-off 23.0/26.0/22.4 s), 25 lands (FLARE/ROLLOUT), 117 rejected-takeoff stuck on the hump at 3.4 m/s, 122 NO VERDICT (cut 3600 s)
+- ws526-sea-2 DONE (here; run 2 at 3600 s): 6/41/25 airborne (lift-off 23.0/26.0/22.4 s), 25 lands (FLARE/ROLLOUT), 117 rejected-takeoff stuck on the hump at 3.4 m/s, 122 NO VERDICT (cut 3600 s)
