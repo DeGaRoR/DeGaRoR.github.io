@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T11:40:08Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.90 4.38 6.02
+- State: ALIVE. Updated: 2026-12-22T12:09:58Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.71 5.68 7.06
 
 ## Running now (here)
 Landing lanes first (A0 / ready candidates):
@@ -27,7 +27,8 @@ Landing lanes first (A0 / ready candidates):
 - Lost to it: deform-buildtime-a (its worktree was never made, so the probe ran in the wrong folder; output lost), a0-boathull-keel2 and deform-buildtime-b (worktree add failed), skis-tr2 ("cd: flyDiy: No such file").
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
-## Lane S (serial, beside E1 since 11:45Z; each job holds while openfus's INSTANT step, ~10 GB, runs): ninefl-2 (RUNNING) -> roster-base P3 -> thrplate-1 -> ws498-1 -> deform-benchworker-gates
+## Lane S (serial, starts when openfus E1 ends, INSTANT included): ninefl-2 (run 2, from scratch) -> roster-base P3 -> thrplate-1 -> ws498-1 -> deform-benchworker-gates
+- ninefl-2 run 1 started 11:45Z beside E1 and was STOPPED ~12:15Z (2 of 23 done): openfus (landing, first) is at 50/52 and its INSTANT step (~10 GB) must run alone on this 15 GB box. Run 1's partial log is on its branch (run_stopped1.log).
 - deform-benchworker-gates (Deform, WS-513) ref=6c3f08a63 [build, uncommitted] 15 gates --jobs=2 + _benchtorn_check --selftest -> claude/ci-results-deform-benchworker-gates
     SHEETWORKER runs (node as run_gates runs it). SKIPPED-TIMING: BENCHTIME, DMGCERTCOST. DECLINED: its 'commit ONLY the built files ... push claude/deform-benchworker-built' step (this worker never commits or pushes built files) - someone allowed to commit built files must make that branch.
 
