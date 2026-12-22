@@ -1,4 +1,4 @@
-job a0-hp-5 @ a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 — PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
+job a0-hp-5 @ a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 — PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -36,6 +36,19 @@ the gates' own lines:
 the gates' own lines:
       NONE
 
+== L09: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L09.sh | start 2026-12-22T01:24:00Z | end 2026-12-22T02:22:53Z rc=0
+the gates' own lines:
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+
 ==== ROWS (this runner's reading: verdicts only from each gate's own GATE lines; no GATE line = NO VERDICT with the reason) ====
 
 -- L01: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L01.sh | end 2026-12-22T01:09:14Z rc=0
@@ -61,6 +74,18 @@ the gates' own lines:
 
 -- L08: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L08.sh | end 2026-12-22T01:23:57Z rc=0
    (no GATE line: THROW (file missing on this ref)) exit codes: exit 1; last lines:   requireStack: [] | } | Node.js v22.23.5
+
+-- L09: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L09.sh | end 2026-12-22T02:22:53Z rc=0
+   DERIVED list:41: PASS (exit 0)
+   DERIVED list:2: PASS (exit 0)
+   DERIVED list:11: PASS (exit 0)
+   DERIVED list:22: PASS (exit 0)
+   DERIVED list:4: PASS (exit 0)
+   DERIVED list:85: PASS (exit 0)
+   DERIVED list:23: PASS (exit 0)
+   DERIVED list:6: PASS (exit 0)
+   DERIVED list:13: PASS (exit 0)
+   DERIVED list:26: PASS (exit 0)
 
 ==== L01 ====
 (no gate sections: probe output, see the log)
@@ -88,5 +113,8 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 (no gate sections: probe output, see the log)
 
 ==== L08 ====
+(no gate sections: probe output, see the log)
+
+==== L09 ====
 (no gate sections: probe output, see the log)
 
