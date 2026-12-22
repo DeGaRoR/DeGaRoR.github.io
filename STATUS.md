@@ -1,10 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T21:10:02Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.56 4.25 4.01
+- State: ALIVE. Updated: 2026-12-22T21:17:38Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.15 4.13 4.02
 
 ## Running now (here)
-- cards-br (claude/a0-dc3-v3 123b8cd79) then cards-brm (master 8dec759d6) (A0 Integration) [build]: CARDS only; REFUSED: DMGDETERMINISM, DMGGLASS = SKIPPED-BROWSER, DMGCERTCOST = SKIPPED-TIMING (+Chromium part) - they need a Playwright-Chromium runner -> claude/ci-results-cards-br, -brm; started 21:12Z
+- reds-ws189-k25p3 (* A0 REDS) ref=0ee10e915: ksweep.sh WV=7 P3 K2.5 x drift 1.0..2.0 -> claude/ci-results-reds-ws189-k25p3; started 21:21Z
 - deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (run_gates builds). RUN 2 since 18:45:52Z, the sides ONE AFTER THE OTHER (card first, ~1.5 h each; card side DONE 20:54Z; master side running since 20:54Z): run 1 ran them at once and the box ran out of memory at 18:30Z (DERIVED: 18 shards, a ~3.2 GB child per shard; two card children were killed), so run 1 is void (kept in run1_stopped/) -> claude/ci-results-deform-bt1-five
     SKIPPED-BROWSER both sides: BETA (boots the real garage through plane_shot.js = headless Chromium).
 
@@ -16,6 +16,9 @@
 - deform-ws189-3 (CARD edcf26ae4 vs master; and its built-files branch, which I would have declined anyway): dropped before it started (Deform: OBSTACLE moved to REDS). Nothing pushed.
 - deform-benchtorn-gates-card (7116863e5): stopped 09:57Z at 0/15, superseded -> its branch says so. deform-benchtorn-gates-card2 (d551ddf01): dropped before it started (Deform 10:1xZ: superseded; the card battery comes later as a new job); no branch.
 - ninefl-1 (23073a516): replaced by ninefl-2 (* Pilot: its ref is out of date). Its branch holds only the stopped run 1.
+
+## MY MISTAKE 21:12Z: CARDS ran its browser part
+- I took CARDS for a node gate (a CSS scan); its part D spawns headless Chrome itself (/usr/bin/google-chrome = /opt/pw-browsers/chromium). It ran whole on cards-br and cards-brm, against my node-only rule. Both branches say so, carry the verdict as run, and add the gate's own --no-browser reading. My Chrome watcher (which had the wrong path pattern) now also matches /opt/pw-browsers/chromium and google-chrome.
 
 ## OOM 18:30Z
 - deform-bt1-five run 1 (both sides at once: four DERIVED children of ~3.2 GB) ran the box out of memory; the kernel killed 2 of the card side's DERIVED children. Only that job was hit; it re-runs with its sides in sequence.
@@ -52,6 +55,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- cards-br (claude/a0-dc3-v3 123b8cd79) and cards-brm (master 8dec759d6) (A0 Integration): CARDS PASS on both (56 ok); its node-only part (--no-browser) PASS on both (10 ok). DMGDETERMINISM, DMGGLASS SKIPPED-BROWSER; DMGCERTCOST SKIPPED-TIMING: NOT RUN, they need a Playwright-Chromium runner -> claude/ci-results-cards-br, -brm
 - reds-ws189-k225p (* A0 REDS) 41edf5728: V7 P1 K2.25: GATE OBSTACLE PASS at every drift 1.0-2.0, no FAIL row; wall 1.46 m/s -> claude/ci-results-reds-ws189-k225p
 - reds-ws189-k2p1b (* A0 REDS) 41edf5728: V7 P1 K2.0: PASS at D1.25-2.0; FAIL at D1.0 (beam lower wing 0.28 m, < 0.25); wall 1.46 m/s -> claude/ci-results-reds-ws189-k2p1b
 - reds-ws189-ctl2 (* A0 REDS) 41edf5728: v0 (V0 K1 D1.5) FAIL, the same beam climb row 0.06 m; k2 (V7 K2.0 D1.0) PASS, no throw -> claude/ci-results-reds-ws189-ctl2
