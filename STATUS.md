@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 04:14Z
+# WORKER-2 status, 2026-12-22 04:15Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -606,6 +606,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - the container restarted ~04:03 UTC during a0-hp-2 line 19: restarted 04:04 (lines 1-3 again, HEAD a295de805 checked), resumed at line 19; every waiter restarted, queue unchanged
 - pilotreds-1-pilot (Pilot - reds) queued after rg-treerows-5: run_gates --only=13 gates as given (builds itself) on 67a229968
 - pl-aero3-m (Perf Lead) queued after pilotreds-1-pilot: 17 gates on master 28eb53644 with run_gates_long.js; whole log as log.txt
+- pl-aero3-m moved to next after a0-hp-2 (Perf Lead's word that A0 gave Perf Lead priority on W1-W5 for the hp-test release blocker; not confirmed by A0 here)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -614,10 +615,9 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 2 | cc2-b |  |
 | 3 | dc3v3-n |  |
 | 4 | nine63-b |  |
-| 5 | pilotreds-1-pilot |  |
-| 6 | pl-lite-g1 |  |
-| 7 | pl-ws458-g1 |  |
-| 8 | rg-treerows-5 |  |
+| 5 | pl-lite-g1 |  |
+| 6 | pl-ws458-g1 |  |
+| 7 | rg-treerows-5 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
