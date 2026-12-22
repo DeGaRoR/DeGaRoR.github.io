@@ -34,6 +34,8 @@ LINE 15/26 start 12:57:40, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 15 exit 1, 2609 s | 8 GATE lines, 3 FAIL
 LINE 16/26 start 13:41:12, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL
 LINE 16 exit 0, 637 s | 1 GATE lines, 0 FAIL
+LINE 17/26 start 13:51:52, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
+LINE 17 exit 0, 378 s | 1 GATE lines, 0 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -354,7 +356,7 @@ LINE 16 exit 0, 637 s | 1 GATE lines, 0 FAIL
         FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
         FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
   GAUGECULL        PASS       line 16: GATE GAUGECULL: PASS
-  PROFILE          NOT RUN YET (line 17)
+  PROFILE          PASS       line 17: GATE PROFILE: PASS
   SKIP-AMPHIB      NOT RUN YET (line 18)
   SKISEL           NOT RUN YET (line 19)
   ROUNDTRIP        NOT RUN YET (line 20)
@@ -364,4 +366,4 @@ LINE 16 exit 0, 637 s | 1 GATE lines, 0 FAIL
   OPENORDER        NOT RUN YET (line 24)
   DMGDETERMINISM   NOT RUN YET (line 25)
 
-SO FAR: PASS 104 / FAIL 10 / NO VERDICT 0
+SO FAR: PASS 105 / FAIL 10 / NO VERDICT 0
