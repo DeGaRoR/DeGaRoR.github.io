@@ -129,7 +129,7 @@ function runCase(k, c, damage, opt) {
   let payloads = 0;
   const stepEvery = Math.round(60 / (opt.fps || 60));
   let accDt = 0;
-  // (WS-489: the debris is handed the cabin and the flight's clock as of the LAST frame its batch carries - the page's rule,
+  // (WS-491: the debris is handed the cabin and the flight's clock as of the LAST frame its batch carries - the page's rule,
   // app.js wreckFrame: a flush before a release carries the frames before this one, so the frame before's cabin)
   let cab = null, cabT = 0;
   const wstep = (dt) => { IN.env.solid = null; IN.env.clock = cabT; IN.env.cabin = cab; WD.step(W, dt, IN.env); };
@@ -179,7 +179,7 @@ function runCase(k, c, damage, opt) {
       rel.push({ id, kind: cnd.kind, why: cnd.why, crush: cnd.crush, t: sim.t, body: B });
     }
     accDt += 1 / 60;
-    // (G1862.1: the live cabin bays of the core are solid to the bodies - built by the layer at its own ticks, WS-489)
+    // (G1862.1: the live cabin bays of the core are solid to the bodies - built by the layer at its own ticks, WS-491)
     cabT = sim.t; cab = { p: Float64Array.from(sim.p), v: Float64Array.from(sim.v), bays: BY.filter(B => B.n.every(i => !st.pc || st.pc[i] === 0)) };
     if ((f + 1) % stepEvery === 0) { wstep(accDt); accDt = 0; }
   };

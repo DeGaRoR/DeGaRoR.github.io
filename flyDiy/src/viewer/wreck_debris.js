@@ -276,7 +276,7 @@
   // ---- THE STEP: every body awake, at DT a substep, for the frame's dt. env: { ground(x, z) -> m, water(x, z) -> m or
   // null (no water there) } ----
   const _R = new Float64Array(9);
-  // WS-489 (REDS' proof, 22 Dec: GATE DMGWRECK's frame-rate row, 25.4 cm at 12 against 60 fps; 0.0 cm with the cabin solid off):
+  // WS-491 (REDS' proof, 22 Dec: GATE DMGWRECK's frame-rate row, 25.4 cm at 12 against 60 fps; 0.0 cm with the cabin solid off):
   // THE CABIN SOLID ON THE BODIES' OWN CLOCK, NOT THE FRAME'S. A frame handed step() one solid (its own bays) for every substep it
   // carried: at 12 fps a pane born at the cabin was pushed through five frames' substeps by the LAST frame's bays (a cabin
   // that had not yet come to rest at the batch's start counted as still), at 60 by each frame's, and its throw - then its
