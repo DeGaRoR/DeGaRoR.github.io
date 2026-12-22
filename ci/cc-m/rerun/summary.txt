@@ -1,6 +1,22 @@
-RE-RUN ALONE (WORKER-10): INSTANT was OOM-killed at 05:19Z and ROUNDTRIP cut at the runner's 1800 s in the main run; each re-run alone, one run_gates call each, same worktree (28eb53644 + build 4d970a251712). DONE 2026-12-22T06:58:57Z
+RE-RUN ALONE (WORKER-10): INSTANT was OOM-killed at 05:19Z and ROUNDTRIP cut at the runner's 1800 s in the main run; each re-run alone (one run_gates call each, same worktree: 28eb53644 + build 4d970a251712). DONE 2026-12-22T08:31:39Z
 
 INSTANT FAIL
-ROUNDTRIP NO VERDICT (no section in the log: not run or cut)
 
-TOTALS: 0 PASS, 1 FAIL, 1 NO VERDICT, 0 SKIPPED (of 2)
+TOTALS: 0 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIPPED (of 1)
+  INSTANT's differing rows (its own form: DIFFER), word for word:
+      halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (16.8 s)
+      roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (15.2 s)
+      noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (15.2 s)
+      dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (17.8 s)
+      4 row(s) differ
+    GATE INSTANT: FAIL (4 row(s) differ)
+
+ROUNDTRIP FAIL | first failing line: FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL rows (5), word for word:
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+
+TOTALS: 0 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIPPED (of 1)
