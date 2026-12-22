@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 04:55Z
+# WORKER-2 status, 2026-12-22 05:01Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
-- **a0-hp-2**, started 04:04Z: a0-hp-2: line 21/26 in 04:35:25; a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs
+- **a0-hp-2**, started 04:04Z: a0-hp-2: line 22/26 in 05:01:13; a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -617,22 +617,24 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pilotreds-1-pilot DROPPED before it ran (superseded); pilotreds-2-pilot (Pilot - reds) in its place after rg-treerows-5: 16 gates on 9c00646ca, as given (builds itself)
 - openfus-p1b (Garage, ~1 min probe) queued last, after pilotreds-2-pilot (WORKER-1 has it too)
 - pl-edit-p2 (Perf Lead, FORK-EDIT) queued last, after openfus-p1b: build + _instant_pick_check.js --builds dc3,pc6 on 85dc0b19a
+- agleg-2 (A0 Integration, WS-482) queued after a0-rt-fix-1: 26 gates on 165b22a63, reds again on master under master/
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | a0-boathull-m |  |
 | 2 | a0-labwater-m1 |  |
-| 3 | a0-slope-2 |  |
-| 4 | baron-2 |  |
-| 5 | cc2-b |  |
-| 6 | dc3v3-n |  |
-| 7 | nine63-b |  |
-| 8 | openfus-p1b |  |
-| 9 | pilotreds-2-pilot |  |
-| 10 | pl-lite-g1 |  |
-| 11 | pl-ws458-g1 |  |
-| 12 | rg-treerows-5 |  |
+| 3 | a0-rt-fix-1 |  |
+| 4 | a0-slope-2 |  |
+| 5 | baron-2 |  |
+| 6 | cc2-b |  |
+| 7 | dc3v3-n |  |
+| 8 | nine63-b |  |
+| 9 | openfus-p1b |  |
+| 10 | pilotreds-2-pilot |  |
+| 11 | pl-lite-g1 |  |
+| 12 | pl-ws458-g1 |  |
+| 13 | rg-treerows-5 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
