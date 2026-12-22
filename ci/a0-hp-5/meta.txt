@@ -1,7 +1,8 @@
 job: a0-hp-5
 sha: a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (checked with git rev-parse: HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (2026-12-22T01:09:17Z)
 HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (2026-12-22T03:19:24Z, after the container restart)
-HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (2026-12-22T03:19:48Z))
+HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (2026-12-22T03:19:48Z)
+HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (2026-12-22T04:04:52Z, after the 2nd container restart))
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
 state: PARTIAL: 11 batch(es) ended (auto-pushed as each ends)
 
@@ -63,4 +64,8 @@ end 2026-12-22T04:03:56Z rc=0
 [L11_cut_by_restart]
 start 2026-12-22T03:17:13Z
 cmd: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L11.sh
+
+[L12_cut_by_restart]
+start 2026-12-22T04:03:59Z
+cmd: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L12.sh
 
