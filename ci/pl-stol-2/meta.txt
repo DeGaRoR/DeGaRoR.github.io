@@ -1,0 +1,6 @@
+refs: 0c5de9a36 eaf720927 2e118528d
+shas: 0c5de9a36dfd857bb3acc28507c236ea5b616341 eaf72092786b7ed37e429a43966d3422b8d48f62 2e118528dedc18cd56abfdf6c5c9ac6593a8a081 
+cmd: cd flyDiy && node tools/_stol_check.js --selftest (per ref, output in ci/pl-stol-2/<ref>.txt)
+start: 2026-12-22T08:41:56Z
+end: 2026-12-22T09:02:18Z
+node: v22.24.0
