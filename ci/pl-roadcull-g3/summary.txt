@@ -14,7 +14,7 @@ BOOT          | PASS                               | PASS                       
 ROUNDTRIP     | FAIL (5)                           | FAIL (5)                           | red on both
 MIRROWN       | PASS                               | PASS                               | 
 GFX           | PASS                               | PASS                               | 
-LOOKS         | -                                  | -                                  | 
+LOOKS         | PASS                               | PASS                               | 
 LIGHT         | -                                  | -                                  | 
 SCENERYED     | -                                  | -                                  | 
 TERRAINMATCH  | -                                  | -                                  | 

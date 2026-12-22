@@ -1,0 +1,47 @@
+=== LOOKS ===
+GATE LOOKS
+  ok   1 the border laws found in render_premises.js (PATCH_TUCK .. buildPatch)
+  ok   1 the patch's vertices tuck by patchDepth and PATCH_TUCK
+  ok   1 the rings' groundSink is the premises' ringSink
+  ok   1 a point ON the patch's edge is 0 deep, low side and high side  (0 / 0)
+  ok   1 depth is the distance to the nearest unbuilt chunk (a chunk with no unbuilt neighbour: the extent's)  (10, 54)
+  ok   1 outside the patch: 0
+  ok   1 the ring sinks 0 at the edge and within ring0, the full sink past ring1  (ring0 4 ring1 28 sink 4)
+  ok   1 the ring's sink never decreases inward
+  ok   1 the drawn ground dips at most 0.55 m across a border (the old laws: 3.85 m)  (0.51 m)
+  ok   1 the walk sees the old trench (a check of the check)  (3.85 m)
+  ok   2 the lake field and the sea rule found in render_world.js (lakeR, lakeTexels .. isSea)
+  ok   2 the ground (and the water, the same texture) read the drawn lakes' field
+  ok   2 a lake the premises filled draws no quad
+  ok   2 Jolene composed with its premises (island_node)
+  (page: lakes: 33 field texels the composed ground fills, not drawn as water)
+  ok   2 the field is made in the scene's build time  (340 ms)
+  ok   2 the pond beside 02/20 (241, 599) is a lake of the island  (level 28.65)
+  ok   2 02/20's pond: no more water on 02/20 than the user accepted (rev 28: 9 texels on the strip, 28 left of the pond - the user's ruling, 14 Oct)  (texels left 28, on 02/20 (+2 m) 0)
+  ok   2 no lake is left to the sea without the sea under it  (0 left to the sea)
+  ok   2 the lens on the way to East Point (10000, -9050) is a lake with its quad  (level 2.67)
+  ok   2 a natural lake keeps its field  (480 of 480)
+  ok   2 the physics' field is untouched (the renderer's is a copy)  (33 texels erased in the copy)
+  ok   3 the near patch and the far plane cut each other by ONE test on the still plane
+  ok   3 the patch's waves fade to the coast (the vertex reads the coast field)
+  ok   3 the far plane's grid found in render_world.js
+  ok   3 the far plane's cells within 35 km of its middle are 1 km at most  (1000 m)
+  ok   3 it reaches 200 km every way on under 20 k vertices  (7921 vertices)
+  ok   3 every triangle faces up
+  ok   3 a river segment within 20 m of the coast is not drawn
+  ok   3 a river segment running into a drawn lake is not drawn (no ribbon hangs over a lake)
+  ok   4 the pavement library found in pavement.js
+  ok   4 the splat ground's arrays come from the cooked layers (GROUND_LIB.pack) - no canvas in splat_ground.js
+  ok   4 no canvas in the pavement library either
+  ok   4 a library with a failed layer file calls back (it never did: every later pavement kept stale arrays)
+  ok   4 the failed layer is the set's mean colour (sRGB) over a flat normal; the landed one its cooked planes  (124,89,63,7,9)
+  ok   4 the failure is said on the console
+  ok   5 the cover ring refuses the drawn water (wetBy: the drawn lakes' field and waterDrawY; the first ring at 0.3 m, the grass field at lakeMargin by a lake)
+GATE LOOKS: PASS
+
+──────── summary ────────
+LOOKS     PASS    11.0 s
+total             11.0 s
+
+BATTERY: PASS
+(exit 0, 22:57:00)
