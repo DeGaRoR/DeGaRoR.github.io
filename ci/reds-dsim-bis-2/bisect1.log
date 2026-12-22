@@ -14,3 +14,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 15 revisions left to test after this (roughly 4 steps)
 [eff1be2b4a65941806e742286e27720af8e94847] G3914: heavy aeroplanes land again: the flap stage gives way to the elevator
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 7 revisions left to test after this (roughly 3 steps)
+[8eda39a80f1aeaf1363a1049920341ab50f54bfc] train L31c: merge origin/claude/ready/buoy-lamps
+running 'bash' '/tmp/reds-bis/step.sh'
