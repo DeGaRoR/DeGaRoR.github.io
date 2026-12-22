@@ -1382,7 +1382,7 @@ function make(THREE, scene, world, rec0, opts) {
   const ROAD_SIDE = !(typeof location !== 'undefined' && /[?&]roadside=0(?:&|$)/.test(location.search || ''));   // WS-336 (pavement.js sideOver): a road's border over the drawn ground; ?roadside=0 as before
   // WS-369 (A0 22 Dec): THE BORDER LAID LATER. The rule made the page wait 3-4.5 s more for the roads (the card, 22 Dec), so the roads the
   // worker builds for the first frame come WITHOUT it (?roadside=0's bytes, today's wait); once the player flies (the boot gone, mode-fly,
-  // nothing waited on, 3 s steady) the worker builds those again WITH it at its lowest priority (house_worker PRI.side), the far roads
+  // nothing waited on, 20 s steady) the worker builds those again WITH it at its lowest priority (house_worker PRI.side), the far roads
   // first and the player's own last, and only their heights and normals come back, laid into the drawn geometry SIDELATE.budget vertices a
   // frame (pavement.js sideApply: the same bytes as a side-on build, GATE PAVEMENT 1c). ?roadsidelate=0: the rule inside the build as before.
   // A road built here (no worker, an edit, a miss) carries the rule at once, as before
@@ -1453,7 +1453,7 @@ function make(THREE, scene, world, rec0, opts) {
   function sideTick() {
     const S = SIDEL;
     if (S.epoch !== GEO.epoch || ROADW.epoch !== GEO.epoch) return;   // (a rebuild under way: paveAsk starts it again)
-    if (S.state === 'idle') { if (freezeTick % 30) return; if (!sideReady()) { S.ready = 0; return; } if (++S.ready >= 6) sideAsk(); return; }   // (6 looks 30 frames apart: ~3 s steady)
+    if (S.state === 'idle') { if (freezeTick % 30) return; if (!sideReady()) { S.ready = 0; return; } if (++S.ready >= 40) sideAsk(); return; }   // (40 looks 30 frames apart: 20 s steady at 60 fps - the world settled first, A0 22 Dec)
     if (!S.q.length) { if (S.state === 'asked' && !S.jobs.size) { S.state = 'done'; S.tDone = performance.now(); } return; }
     const t0 = performance.now(); let left = PAV.SIDELATE.budget;
     while (left > 0 && S.q.length) {
