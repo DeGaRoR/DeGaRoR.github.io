@@ -1,0 +1,9 @@
+HEAD a0f4dff6c2271f1085d4ad4d2d019409544e335b
+start 2026-12-22T21:49:50Z
+committed core: fresh
+no build (as sent)
+end 2026-12-22T21:56:17Z
+HEAD check: match
+ref a0f4dff6c (origin/claude/gliders-probe); no build (committed core fresh)
+cmd (from flyDiy/, nice 5): mkdir -p ci/gliders-rest-base && for p in archae ls4; do timeout 600 node tools/glider_rest.js $p w23 > ci/gliders-rest-base/$p.log 2>&1; echo "$p rc=$?"; done  (rc lines: rc.txt)
+nproc 4; node v22.23.5

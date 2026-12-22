@@ -1,0 +1,4 @@
+DONE  gliders-rest-base (a0f4dff6c2271f1085d4ad4d2d019409544e335b, no build)
+archae rc=0
+ls4 rc=0
+(the logs archae.log and ls4.log are the whole outputs)
