@@ -16,6 +16,7 @@ LINE 06/27 start 02:33:07, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 06 exit 0, 63 s | 14 GATE lines, 0 FAIL
 LINE 07/27 start 02:34:13, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSTFX,STRESS,BACKGUARD,BAY,BLUEPRINT,HYDRODYN,ECON,BIOME,CLIMATE,CREWLOAD,FIN,ENGMESH,BATTPLACE,CLIP
 LINE 02 rerun 02:34:13 exit 0 | HEAD checked (the first try said WRONG HEAD because this runner's own per-line result commits had moved HEAD on top of the ref, only ci/ differing; HEAD put back on a295de805, result pushes no longer move it; first try kept in L02_first_wrong.log)
+LINE 07 exit 0, 151 s | 14 GATE lines, 0 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 04: GATE BOOT: PASS
@@ -61,20 +62,20 @@ LINE 02 rerun 02:34:13 exit 0 | HEAD checked (the first try said WRONG HEAD beca
   WETFX            PASS       line 06: GATE WETFX: PASS
   INTROSCENE       PASS       line 06: GATE INTROSCENE: PASS
   SCENEDETAIL      PASS       line 06: GATE SCENEDETAIL: PASS
-  POSTFX           RUNNING    (line 07)
-  STRESS           RUNNING    (line 07)
-  BACKGUARD        RUNNING    (line 07)
-  BAY              RUNNING    (line 07)
-  BLUEPRINT        RUNNING    (line 07)
-  HYDRODYN         RUNNING    (line 07)
-  ECON             RUNNING    (line 07)
-  BIOME            RUNNING    (line 07)
-  CLIMATE          RUNNING    (line 07)
-  CREWLOAD         RUNNING    (line 07)
-  FIN              RUNNING    (line 07)
-  ENGMESH          RUNNING    (line 07)
-  BATTPLACE        RUNNING    (line 07)
-  CLIP             RUNNING    (line 07)
+  POSTFX           PASS       line 07: GATE POSTFX: PASS
+  STRESS           PASS       line 07: GATE STRESS: PASS
+  BACKGUARD        PASS       line 07: GATE BACKGUARD: PASS
+  BAY              PASS       line 07: GATE BAY: PASS
+  BLUEPRINT        PASS       line 07: GATE BLUEPRINT: PASS
+  HYDRODYN         PASS       line 07: GATE HYDRODYN: PASS
+  ECON             PASS       line 07: GATE ECON: PASS
+  BIOME            PASS       line 07: GATE BIOME: PASS
+  CLIMATE          PASS       line 07: GATE CLIMATE: PASS
+  CREWLOAD         PASS       line 07: GATE CREWLOAD: PASS
+  FIN              PASS       line 07: GATE FIN: PASS
+  ENGMESH          PASS       line 07: GATE ENGMESH: PASS
+  BATTPLACE        PASS       line 07: GATE BATTPLACE: PASS
+  CLIP             PASS       line 07: GATE CLIP: PASS
   PANELGEAR        NOT RUN YET (line 08)
   HEADING          NOT RUN YET (line 08)
   MATLIB           NOT RUN YET (line 08)
@@ -143,4 +144,4 @@ LINE 02 rerun 02:34:13 exit 0 | HEAD checked (the first try said WRONG HEAD beca
   TOW              NOT RUN YET (line 25)
   RWYTREES         NOT RUN YET (line 26)
 
-SO FAR: PASS 41 / FAIL 1 / NO VERDICT 0
+SO FAR: PASS 55 / FAIL 1 / NO VERDICT 0
