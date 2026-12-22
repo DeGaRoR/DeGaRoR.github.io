@@ -701,7 +701,7 @@ const PAVEMENT = (() => {
   // where the border crosses another pavement (o.liftAt < 1: the ground there is sunk). Where the border's own vertices show an
   // even slope (SIDE.flat: no bend over 3 cm, along or across, here or a station either way) the lattice cannot pass the lift: no
   // ground is read there, which is most of a road
-  const SIDE = { grid: 2, over: 0.01, cap: 0.5, flat: 0.03 };
+  const SIDE = { grid: 2, over: 0.01, cap: 0.5, capAll: 1.0, flat: 0.03 };   // (capAll: the two passes together - a 45 deg bank on the 2 m lattice needs more than cap 0.5 (GATE PAVEMENT 1b, sidecap-2), the sea's 5-9 m climbs none of it)
   function sideOver(pos, U, V, nU, halfW, o) {
     const nV = V.length, R = SIDE.grid, M = new Map(), out = V.map(v => Math.abs(v) > halfW + 1e-6);
     const h = (i, j) => { const k = i > -16384 && i < 16384 && j > -16384 && j < 16384 ? (i + 16384) * 32768 + j + 16384 : -1 - (i * 1048576 + j);   // (a small integer key: 30 bits for 32 km either way at 2 m)
@@ -724,7 +724,7 @@ const PAVEMENT = (() => {
     }
     for (let i = 0; i < nU; i++) for (let side = 0; side < 2; side++) bent[i * 2 + side] = bend[i * 2 + side] || (i > 0 && bend[i * 2 - 2 + side]) || (i < nU - 1 && bend[i * 2 + 2 + side]) ? 1 : 0;
     const FREE = new Int8Array(nU * nV), free = k => { if (!FREE[k]) FREE[k] = out[k % nV] && !(o.liftAt && o.liftAt(pos[k * 3], pos[k * 3 + 2]) < 1) ? 1 : -1; return FREE[k] > 0 ? 1 : 0; };   // (asked only where something would rise)
-    const got = new Float32Array(nU * nV);   // (the vertex pass's own lift: the two passes together stay within SIDE.cap - sidecap-1 found 1.0 m, 0.5 each)
+    const got = new Float32Array(nU * nV);   // (the vertex pass's own lift: the two passes together stay within SIDE.capAll)
     for (let i = 0, k = 0; i < nU; i++) for (let j = 0; j < nV; j++, k++) {
       if (!out[j] || !bent[i * 2 + (j > e0 ? 1 : 0)]) continue;
       // (WS-369, A0 22 Dec: capped as the pass between the vertices is - SIDE.cap. Uncapped, the coast roads' outer rows over the sea
@@ -751,7 +751,7 @@ const PAVEMENT = (() => {
       { const sd = j >= e1 ? 1 : 0; if (!bent[i * 2 + sd] && !bent[i * 2 + 2 + sd]) continue; }
       const a = i * nV + j, b = a + nV; tri(a, b, a + 1); tri(a + 1, b, b + 1);
     }
-    for (let k = 0; k < up.length; k++) if (up[k] > 0) pos[k * 3 + 1] += Math.min(up[k], SIDE.cap - got[k]);
+    for (let k = 0; k < up.length; k++) if (up[k] > 0) pos[k * 3 + 1] += Math.min(up[k], SIDE.capAll - got[k]);
   }
   const SIDE_AT = [[0.5, 0.5, 0], [0, 0.5, 0.5], [0.5, 0, 0.5], [0.75, 0.25, 0], [0.25, 0.75, 0], [0, 0.75, 0.25], [0, 0.25, 0.75], [0.75, 0, 0.25], [0.25, 0, 0.75], [0.34, 0.33, 0.33]];
 
