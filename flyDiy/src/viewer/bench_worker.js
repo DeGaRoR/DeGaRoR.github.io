@@ -391,6 +391,14 @@ function benchWorkerBody(CORE, BW) {
         // PHYSICS-PAGES: the fiche's physics pages' data (66c genFichePages: the load test, the bench to destruction, the
         // drag, the electrics, the tanks, the model) - a minute at most on a strong wing, off the page; one answer
         post({ kind: 'fiche', seq: job.seq, data: CORE.genFichePages ? CORE.genFichePages(CORE.buildGen(job.spec), { cert: job.cert || null, propOff: job.propOff || null }) : null });
+      } else if (job.kind === 'static') {
+        // WS-513 (A0 22 Dec, the user: big freezes first): THE BENCH CHECK'S WING LINE (66_gen_cert genLoadStatic, as app.js
+        // loadStatic calls it on the page) off the page - the continuation past a cap walks the load in 0.1 g steps (the
+        // Baron ~1.8 s), a freeze at the bench button when it ran there. The page's damage switch comes with the job
+        // (job.damage: FLYDIY_DAMAGE / GEN_DAMAGE_DEFAULT are the page's), set on the def as genLoadStatic reads it; one answer
+        const d = CORE.buildGen(job.spec);
+        if (typeof job.damage === 'boolean' && !(d.params && d.params.damage != null)) d.params = Object.assign({}, d.params, { damage: job.damage });
+        post({ kind: 'static', seq: job.seq, L: CORE.genLoadStatic ? CORE.genLoadStatic(d, job.cfg || {}) : null });
       } else if (job.kind === 'levers') {
         // DESIGN-AIDS: the static margin's levers (64c genAidLevers: the aeroplane rebuilt with the wing 0.1 m aft and the
         // stabiliser 10 % bigger) - two buildGens, off the page; one answer
@@ -421,7 +429,11 @@ function benchWorkerSource(base, ver, coreVer) {
     'importScripts(' + JSON.stringify(base + 'tools/flight_core.js' + q(coreVer)) + ');\n' +
     'const CORE = { buildGen, makeSim, makeLoadTest, makeCrosswindProbe, makeWorld, genSurfKey, genCertify, genCertAttach, GEN_LOAD_ULT, genShakedown,\n' +
     '  genCertifySteps: typeof genCertifySteps === "function" ? genCertifySteps : null,\n' +
-    '  genAidLevers: typeof genAidLevers === "function" ? genAidLevers : null };\n' +
+    '  genAidLevers: typeof genAidLevers === "function" ? genAidLevers : null,\n' +
+    // (WS-513: the bench check's wing line; and the fiche's physics pages, which the 'fiche' job has asked for since
+    //  PHYSICS-PAGES but this list never carried - the job answered null, the page "put the plane on the stand")
+    '  genLoadStatic: typeof genLoadStatic === "function" ? genLoadStatic : null,\n' +
+    '  genFichePages: typeof genFichePages === "function" ? genFichePages : null };\n' +
     '(' + benchWorkerBody.toString() + ')(CORE, BW);\n';
 }
 
