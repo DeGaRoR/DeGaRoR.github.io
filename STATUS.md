@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 12:32Z
+# WORKER-2 status, 2026-12-22 12:56Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -641,6 +641,12 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pl-edit-m1 (* Perf Lead, the master side of INSTANT cub + DERIVED list:106, on b9fafbf67) given to HELPER-H, whose start was refused for a session limit at 12:29; it starts when another helper ends (F's rufusw1-1 is short)
 - 12:27 helper check: A, C, D, E, F, G started and running; B running (its 12:09 run goes on; a detach attempt was blocked and waits on a prompt nobody needs to answer); background tasks stop at 2 h, so G resumes and B/C push a cut job as NO VERDICT
 - rufusw1-1 (Pilot, WS-515) DONE on HELPER-F: claude/ci-results-rufusw1-1 5da83e9c6; HOME_w1 exit 0, w1_w1 exit 0, w3_w1 exit 0 (three pilot_trace legs, no gate, no verdict). HELPER-H asked to start pl-edit-m1 (12:32)
+- skis-b1 DONE on HELPER-A: claude/ci-results-skis-b1 04b55e0a6, PASS 14 / FAIL 0 / NO VERDICT 0 (on 9cf992c46 as named)
+- reds-hp3t-k3 DONE on HELPER-B: claude/ci-results-reds-hp3t-k3 8870ddd5a (K=default, no cap): DMGDRIVE PASS, DMGFABRIC FAIL, DMGPAGEW PASS, DMGSKINGPU PASS, DMGWRECK FAIL, POD FAIL, STOL FAIL; log kdefault.log
+- a0-labwater-m1 DONE on HELPER-D: claude/ci-results-a0-labwater-m1 7b6f0f272, FAIL: PASS 18 / FAIL 1 / NO VERDICT 1. WORKSHOP is not a gate on 28eb53644 (ENV), so the batch of line 1 was refused and every gate in it ran alone --jobs=1. The one FAIL is WATERDAMP (a frame-time row, on a cloud CPU): "FAIL the user's Cub: no runaway cost - the median frame sinking 4.82 ms within 2 x the floating ditch's 2.17 ms"
+- a0-boathull-m DONE on HELPER-D: claude/ci-results-a0-boathull-m 6d312374e, FAIL: PASS 15 / FAIL 1: BOATLAB, B4 rows (drawn keel at the step +52 to +59 cm from the flown keel on aftBlade, seawind, pylonTractor, be103, tandem; within 3 cm)
+- reds-full8d-2 on HELPER-G: lines 1-5 of 16 pushed (b77119860), PASS 54 / FAIL 1 so far (L05 SLOPE FAIL (3))
+- HELPER-H (pl-edit-m1) still held back by the session limit at 12:55; finished helpers stay counted until archived (asked the user)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
