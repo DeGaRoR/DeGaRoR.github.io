@@ -1,0 +1,11 @@
+job: a0-boathull-keel
+ref: febc821d4c1287dc376232f2daba0eb80282500f
+HEAD (checked out, detached): febc821d4c1287dc376232f2daba0eb80282500f
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T06:33:54Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  cd flyDiy && L="builds/boatlab/aftBlade.json builds/boatlab/seawind.json builds/boatlab/pylonTractor.json builds/boatlab/be103.json builds/boatlab/tandem.json builds/boatlab/rodBoat.json builds/boatlab/twoStep.json builds/boatlab/fourBare.json builds/boatlab/pushAft.json builds/candidates/superpetrel_V4_2.json"; for f in $L; do for m in joined raw; do echo "FIX $f $m $(node --max-old-space-size=4096 tools/_boatlab_check.js --keel $f $m | grep "^KEEL")"; done; done; git show 28eb53644d1633992c9a4fd50a2f758dd4221a6e:flyDiy/tools/_cage_join.js > tools/_cage_join.js; for f in $L; do for m in joined raw; do echo "MASTER $f $m $(node --max-old-space-size=4096 tools/_boatlab_check.js --keel $f $m | grep "^KEEL")"; done; done; git checkout tools/_cage_join.js; node tools/run_gates.js --no-build --only=BOATLAB --jobs=1; echo "### run_gates exit $?"
+runner: WORKER-10 (cloud), node only
