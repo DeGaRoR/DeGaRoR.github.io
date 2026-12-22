@@ -1,11 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T08:04:11Z (UTC)
+- updated: 2026-12-22T08:13:22Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: openfus1-gates-b (* Garage; ref 392d1499e) + beside it a0-boathull-c3b (A0-BOAT ready; fe23faa27; card side then master's join)
-- last progress: 2026-12-22T08:04:11Z a0-boathull-c3b started beside openfus (CARDS SKIPPED-BROWSER, WATERDAMP SKIPPED-TIMING)
+- running: openfus1-gates-b (* Garage; ref 392d1499e) + beside it a0-boathull-c3b (A0-BOAT ready; fe23faa27)
+- last progress: 2026-12-22T08:13:22Z c3b card side 6/14 GATE lines (all PASS so far); reds-hp3r-1 queued to start beside openfus when c3b ends
 
 ## Queue (in order)
+0. reds-hp3r-1 (* A0 REDS, hp-test-3's ready = landing): f020d5a3b (built, --no-build); DMGFABRIC,DMGWRECK,DMGSKINGPU,DMGDRIVE,DMGPAGEW,COMMITHYGIENE,BUILT --jobs=2 --verbose, all node (nothing skipped); out claude/ci-results-reds-hp3r-1. Starts beside openfus as soon as a0-boathull-c3b ends (~08:40Z), ~30 min.
 1. dc3v3-pics (A0 Integration): a7ba2a271 [build]; PLANELISTS,MEDIA,PLANEFICHE (BETA SKIPPED-BROWSER); out claude/ci-results-dc3v3-pics. Starts after openfus1-gates-b.
 2. skis2-g1 (A0-SKIS): ecd0b6e00 (built, no build); SKISARDENT,NINESTRIPS,ALTIPORT,UNIFY,WS109,SKISFLY,SNOWFLY,SKISEL,SKIS,INPUT,COMMITHYGIENE,BUILT --jobs=2 (PILOT SKIPPED-TIMING: test_pilot.js:697 dtq < 40 ms wall-clock); pushes GATE table + each FAIL's last 40 lines + SKISARDENT full output; out claude/ci-results-skis2-g1. Starts after dc3v3-pics. No helper slot left (5/5 used); openfus (a landing job) holds the 4 CPUs ~10-15 h from 06:47Z. A0 can ask to move it ahead of openfus.
 
