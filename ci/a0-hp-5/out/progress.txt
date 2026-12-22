@@ -1,0 +1,1 @@
+2026-12-22T05:04:38Z line 12 so far: 5 of 10 aeroplanes PASS (103 8 1 113 53), list:61 running; out/L12_so_far.log is the log as it stands (replaced by L12.log when the line ends)

@@ -187,6 +187,9 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 ==== L11_cut_by_restart ====
 (still running)
 
+==== L12 ====
+(still running)
+
 ==== L12_cut_by_restart ====
 (still running)
 
