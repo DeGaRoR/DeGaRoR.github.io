@@ -1,0 +1,22 @@
+tools/flight_core.js (5226.1 KB), index.html (21220.7 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 05c42ffc920d (496 named inputs), 2174 ms
+  == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  pick rows: canopy(select) canClear(check) certCat(select) wingOn(check) gearOn(check) crewOn(check) aeroNose(check) hangOn(check) hullOn(check) cowlLoops(step) noseJointOn(check) cpOpen(check) glazeOn(check) glazeMat(select) wsToWaist(check) bubble(check) paxWinShape(select) paxWinQ5On(check) win2N(step) win3N(step) winPilotPanel(check) skylight(check) doorOn(check) doorGone(check) rimDoor(check) seatType(select) seatLayout(check) pilotRear(check) paxSeatType(select) ctlRuns(check) ctlStick(select) ctlThr(select) ctlPed(select) consoleOn(check) flapCtl(check) floorOn(check) intDash(check) dashHood(check) dashStyle(check) dashLegs(select)
+  canopy         select now: whole  objects 700/700  same as before  (102 s)
+  canClear       check  now: whole  objects 700/700  same as before  (103 s)
+  certCat        select now: whole  objects 700/700  same as before  (89 s)
+  wingOn         check  now: whole  objects 651/651  same as before  (80 s)
+  gearOn         check  now: whole  objects 663/663  same as before  (80 s)
+  crewOn         check  now: whole  objects 203/203  DIFFER 203  (107 s)
+     @0 now:    Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     before: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93604,0,1 #  # 
+     @1 now:    Mesh #  # true # 0 # 0,0,0.68,0,0.13218,0.66703,0, ..@80:  0,0,0.68,0,0.13218,0.66703,0,0,-0.66703,0.13218,0,0,0,0.93629,0,1 # 21194:101280:29513.69675:118176.18719:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;2754
+     before: Mesh #  # true # 0 # 0,0,0.68,0,0.13218,0.66703,0, ..@80:  0,0,0.68,0,0.13218,0.66703,0,0,-0.66703,0.13218,0,0,0,0.93604,0,1 # 21194:101280:29513.69675:118176.18719:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;2754
+     @2 now:    Mesh #  # true # -1 # 0,0,0.68,0,0.13218,0.66703,0 ..@81:  0,0,0.68,0,0.13218,0.66703,0,0,-0.66703,0.13218,0,0,0,0.93629,0,1 # 21194:101280:29513.69675:118176.18719:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;2754
+     before: Mesh #  # true # -1 # 0,0,0.68,0,0.13218,0.66703,0 ..@81:  0,0,0.68,0,0.13218,0.66703,0,0,-0.66703,0.13218,0,0,0,0.93604,0,1 # 21194:101280:29513.69675:118176.18719:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;2754
+  aeroNose       check  now: whole  objects 497/497  DIFFER 432  (107 s)
+     @0 now:    Group #  # true # 0 # 0,0,1,0,0.19456,0.98089,0,0, ..@78: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93745,0,1 #  # 
+     before: Group #  # true # 0 # 0,0,1,0,0.19456,0.98089,0,0, ..@78: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93784,0,1 #  # 
+     @1 now:    Mesh #  # true # 0 # 0,0,0.68,0,0.1323,0.66701,0,0 ..@78:  # 0,0,0.68,0,0.1323,0.66701,0,0,-0.66701,0.1323,0,0,0,0.93745,0,1 # 21583:102720:32338.63774:129574.32793:108847709:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;2754
+     before: Mesh #  # true # 0 # 0,0,0.68,0,0.1323,0.66701,0,0 ..@78:  # 0,0,0.68,0,0.1323,0.66701,0,0,-0.66701,0.1323,0,0,0,0.93784,0,1 # 21583:102720:32338.63774:129574.32793:108847709:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;2754
+     @2 now:    Mesh #  # true # -1 # 0,0,0.68,0,0.1323,0.66701,0, ..@79:  # 0,0,0.68,0,0.1323,0.66701,0,0,-0.66701,0.1323,0,0,0,0.93745,0,1 # 21583:102720:32338.63774:129574.32793:108847709:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;2754
+     before: Mesh #  # true # -1 # 0,0,0.68,0,0.1323,0.66701,0, ..@79:  # 0,0,0.68,0,0.1323,0.66701,0,0,-0.66701,0.1323,0,0,0,0.93784,0,1 # 21583:102720:32338.63774:129574.32793:108847709:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;2754
