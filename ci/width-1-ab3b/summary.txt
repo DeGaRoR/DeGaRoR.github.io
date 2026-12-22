@@ -13,17 +13,17 @@ LINE B: from /workspace/wt-w3-master: node flyDiy/tools/run_gates.js --no-build 
 
 # per gate: A = 4ecdcd9a1 (claude/width-wip, built) | B = master 6167a7873 (its committed build); every FAIL line word for word
   WEIGHT      A GATE WEIGHT: PASS | B GATE WEIGHT: PASS
-  MASS        A GATE MASS: PASS | B NOT RUN YET
+  MASS        A GATE MASS: PASS | B GATE MASS: PASS
   CGBAND      A GATE CGBAND: PASS | B NOT RUN YET
   DERIVED     A DERIVED shards PASS 17 / FAIL 1 / NO VERDICT 0 of 18 | B NOT RUN YET
       A:         shard 17: FAIL list:106 Spitfire (WIP)
   PLANEFICHE  A GATE PLANEFICHE: PASS | B NOT RUN YET
   CERTGATES   A GATE CERTGATES: PASS | B NOT RUN YET
-  DMGCERT     A GATE DMGCERT: PASS | B NOT RUN YET
+  DMGCERT     A GATE DMGCERT: PASS | B GATE DMGCERT: PASS
   FLOWNBAKE   A GATE FLOWNBAKE: PASS | B NOT RUN YET
-  PLANELISTS  A GATE PLANELISTS: PASS | B NOT RUN YET
+  PLANELISTS  A GATE PLANELISTS: PASS | B GATE PLANELISTS: PASS
 
-A: PASS 8 / FAIL 1 / NO VERDICT 0 | B: PASS 1 / FAIL 0 / NO VERDICT 0 (of 9 gates)
+A: PASS 8 / FAIL 1 / NO VERDICT 0 | B: PASS 4 / FAIL 0 / NO VERDICT 0 (of 9 gates)
 
 # FAIL lines ONLY A (width-wip) (1)
   DERIVED: shard 17: FAIL list:106 Spitfire (WIP)
