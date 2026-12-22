@@ -277,3 +277,8 @@ core /tmp/core_base.js PHYSICS_V 11 GEN_CERT_V 7, 135 builds
 74 (Test copy: DC-3 study, full size): unsolved 0, held 0, over 1e6 N 0/535, largest 454 kN, 46.7 s
 75 (Test copy: Mosquito repro): unsolved 0, held 0, over 1e6 N 0/481, largest 69 kN, 38.9 s
 76 (Test copy: Mosquito repro 1): unsolved 0, held 0, over 1e6 N 0/481, largest 70 kN, 39.5 s
+77 (Test copy: Mosquito repro 2): unsolved 0, held 0, over 1e6 N 0/485, largest 48 kN, 42.8 s
+78 (Test copy: Mosquito repro 3): unsolved 0, held 0, over 1e6 N 0/521, largest 41 kN, 41.1 s
+79 (Test copy: Rufus as found (Oct 18)): unsolved 0, held 0, over 1e6 N 0/395, largest 489 kN, 20.3 s
+80 (Test copy: Rufus repro (before its certificate)): unsolved 0, held 0, over 1e6 N 0/395, largest 167 kN, 23.3 s
+81 (Test copy: Spitfire WIP card): unsolved 0, held 0, over 1e6 N 0/490, largest 384 kN, 46.2 s
