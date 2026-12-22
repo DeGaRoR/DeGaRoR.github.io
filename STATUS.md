@@ -1,14 +1,15 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T05:06:29Z (UTC)
+- updated: 2026-12-22T05:15:41Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (all 5 allowed helper sessions in use running Livery jobs, per the user's "you may spawn new cloud sessions if required, up to 5 more")
 
 ## Running
+- deform-wreckfps-t1 (URGENT, from * A0 REDS for * Deform, 77b533fbb, build) + DMGDAMP, DMGLOOK added: handed to the reused garageids-2 helper (05:26Z). out: claude/ci-results-deform-wreckfps-t1
+- deform-wreckfps-t1b (URGENT, base side, 0c5de9a36dfd8, no build; claude/a0-hp-test's tip has moved to 460b30a05 which does not contain it, so the SHA itself is used): same helper. out: claude/ci-results-deform-wreckfps-t1b
 - deform-cert-b (from * Deform, c5fa383ed claude/deform-cert-wip, built uncommitted): 8 lines through run_gates_long.js, here, one after another. Started 03:22Z. Push after each line. Line 1 done 03:44Z: 5 PASS / 3 FAIL (SLOPE, DMGWRECK, BEAMSIMD); line 2 done 03:58Z; line 3 running. Browser gates DMGCERTCOST, PILOTPAGE, CARDS = SKIPPED-BROWSER.
 - heads-1 (from * Livery): IN PROGRESS, handed to helper session "[CLOUD] WORKER-9 helper: heads-1" (03:26Z). out: claude/ci-results-heads-1
-- garageids-2 (from * Livery): IN PROGRESS (attempt 1: GARAGEIDS OOM/CUT with 3 lines in parallel; helper re-running one line at a time), handed to helper "[CLOUD] WORKER-9 helper: garageids-2" (03:26Z). out: claude/ci-results-garageids-2
 (All gates named in the three Livery jobs checked node-only: GARAGEIDS/ENGHEADS/JOINPARITY boot dev.html inside node via _page_node.js.)
 
 ## Queue (in order)
@@ -16,6 +17,7 @@
 - roster-cards (from * Livery, c2fcd2074): P1 handed to the reused Pilot helper (04:33Z); P4 DERIVED to helper "[CLOUD] WORKER-9 helper: roster-cards P4" (04:34Z); P2 running HERE since 04:47Z (alongside deform-cert-b); P3 handed to the reused baron-1 helper (05:16Z). out: claude/ci-results-roster-cards (ci/roster-cards/P<n>/)
 
 ## Finished
+- garageids-2 (from * Livery, helper): A 8 PASS + GARAGEIDS NO VERDICT (CUT); B and C GARAGEIDS NO VERDICT (CUT, the 1500 s gate timeout; attempt 1 also had an OOM). Expectations NOT checked: GARAGEIDS needs a longer timeout or a quieter box. out: claude/ci-results-garageids-2
 - reds-wd2-1 (from * A0 REDS, 820c35b18): s0 as is GATE DMGWRECK: FAIL (12-vs-60 fps row, 25.4 cm); s1 cabin solid off (probe) GATE DMGWRECK: PASS; 34 releases each. 04:55Z-05:05Z. out: claude/ci-results-reds-wd2-1
 - baron-1 (from * Livery, helper): A efa816b9 17 PASS / 6 FAIL; master 17 PASS / 6 FAIL; the same gates red on both, no check name red only on A. out: claude/ci-results-baron-1
 - reds-cap-1 (from * A0 REDS, 3d16f61f9): captures done, exit 0 x3 (_pod_base.json, stol_baseline.json.gz copied). 04:15Z-04:39Z. out: claude/ci-results-reds-cap-1
