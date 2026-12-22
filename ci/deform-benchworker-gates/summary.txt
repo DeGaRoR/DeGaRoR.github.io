@@ -19,3 +19,5 @@ COMMITHYGIENE NO VERDICT (no section in the log: not run or cut)
 TOTALS: 0 PASS, 0 FAIL, 16 NO VERDICT, 0 SKIPPED (of 16)
 
 Log section lines:
+### SHEETWORKER RUNS (run_gates gives it no --browser: node, worker_threads). SKIPPED-TIMING: BENCHTIME (a timing gate), DMGCERTCOST (a cost gate: a wall-clock ceiling + a headless-Chromium part). ACCEPT and DMGCERT run; one wall-clock row each (ms < 50), flagged. DECLINED: the commit of the built files and the push of claude/deform-benchworker-built (this worker never commits or pushes built files).
+### build exit 0
