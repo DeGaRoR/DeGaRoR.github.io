@@ -1,10 +1,9 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T15:28:12Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.56 6.70 6.31
+- State: ALIVE. Updated: 2026-12-22T15:38:13Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.33 3.13 4.69
 
 ## Running now (here)
-- reds-ws189-3ab (* A0 REDS, landing reds) ref=2d8c8e22e: ab.sh, B DONE 14:03Z (B.log pushed; all 10 gates FAIL except 1 of 4 TAXICLEAR shards), A (579fb232f as committed) running since 14:04Z -> claude/ci-results-reds-ws189-3ab
 
 ## Dropped (as the requesters asked)
 - deform-ws189-3 (CARD edcf26ae4 vs master; and its built-files branch, which I would have declined anyway): dropped before it started (Deform: OBSTACLE moved to REDS). Nothing pushed.
@@ -31,7 +30,6 @@
 - deform-noseleg-p2 (Deform): WAITING for 38fdd3d5a to reach origin (claude/deform-noseleg-wip is still 3519924c4 at 13:40Z); checks every minute for 2 h, then runs at once. The scar check's whole output goes up as scar_full.log -> claude/ci-results-deform-noseleg-p2
 
 ## Lane S (serial; each job holds while an INSTANT runs)
-1. reds-ws189-3ab - RUNNING (above)
 2. ninefl-2 run 2 - RUNNING since 14:27Z beside REDS's A side (started once A's DMGGEAR, 1447 s on B, was done, to keep it clear of the 1800 s cut) (from scratch; run 1 stopped ~12:15Z for openfus's INSTANT, partial log on its branch) ref=7bc91b7f0 [build] -> claude/ci-results-ninefl-2
 3. roster-base P3 ref=801e13aac -> claude/ci-results-roster-base-p3
 4. thrplate-1, then ws498-1 (* Planes)
@@ -57,6 +55,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- reds-ws189-3ab (* A0 REDS) 2d8c8e22e: A (cut 579fb232f) vs B (WS-189 on the cut): the SAME verdict on all 10 gates (10 FAIL each, TAXICLEAR shards FAIL/FAIL/FAIL/PASS both); same FAIL rows on 8 gates; OBSTACLE differs (A: the wall rebound row; B: the beam row); DMGLOOK's 2 rows differ but are wall-clock rows (flagged) -> claude/ci-results-reds-ws189-3ab
 - reds-rb3b-1 (* A0 REDS) 86206e6c4 [build]: REALBAND FAIL, 2 rows (pa18f, petrel42 moved: the core changed 3fce4451 -> 0db1318a). NO HELPER: all 5 spawns used; WORKER-10 ran it itself -> claude/ci-results-reds-rb3b-1
 - deform-noseleg-p  3519924c4 [build]: scardrop/scardrop2 probes exit 0; GATE DMGSCAR: FAIL (2 of 111); the scar check re-run whole (scar_full.log): the 2 FAIL rows are '1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar' and '4L the live trail: strokes on the page from 1.267 s, the seal at 1.383 s ...' (word for word in the summary) -> claude/ci-results-deform-noseleg-p
 - deform-scardrop2  8dec759d6 [build]: scardrop2.js metal 3.048 + metal 6, exit 0, whole output in run.log -> claude/ci-results-deform-scardrop2
