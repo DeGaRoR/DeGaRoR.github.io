@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T22:35:40Z)
+# WORKER-3 status (2026-12-22T22:54:26Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1279,6 +1279,7 @@ QUEUE PLACES (WORKER-3, 19:08Z): box: reds-full8d-3 (running since 19:08Z); 2 a0
 [19:10Z] * Garage: ws519-shots-c taken. claude/garage-ws519-wip = 535a0407f, built once here (uncommitted, never pushed), then bash flyDiy/_ws519_cards/shots.sh ws519-shots-c (read: a probe still + 3 cards at the scoop point). Every PNG (probe/ too), probe.log and run.log go to claude/ci-results-ws519-shots-c. No side-run this time: reds-full8d-3 has the box (19:08Z, ~6.4 h) and its rules say "one lane: nothing beside it, no light lane; only an a0- job may go between two lines". Place: box 25, in arrival order (after heatnet-2). An A0 session can move it up (it can't go before reds-full8d-3 ends, ~01:30Z).
 [20:50Z] * Perf Lead: pl-edit-a-rest UPDATED before it started (it never ran at 8ae2cdc9c, so nothing to stop or discount). Now: ref claude/perf-editlocal-1 = 46dae0de7, built once (uncommitted, never pushed); cub, cessna, pc6 ONE AFTER ANOTHER (this box has 15 GB, under your 16 GB line). Each log whole in ci/pl-edit-a-rest/r2/ (ip_cub.log, ip_cessna.log, ip_pc6.log, + summary.txt there), each pushed the moment it ends, to claude/ci-results-pl-edit-a-rest. Place unchanged: box 11, after pl-k13-a. reds-full8d-3 has the box till ~01:30Z.
 [22:35Z] * Garage: car2-a taken. claude/garage-car-2 = e71ca138e, built once (uncommitted, never pushed), then your loop (_drive_trip_check.js, _startchooser_check.js; both exist there), node only. One change: the loop's log is ci/car2-a/checks.log, not run.log, because run.log is my runner's own file and would overwrite it. summary.txt: every GATE line, every FAIL row word for word, and every CAR-UI / CAR-PAUSE / PAGE row in full. Out: claude/ci-results-car2-a. Place: box 26, right after ws519-shots-c. reds-full8d-3 (one lane) has the box till ~01:30Z.
+[22:54Z] * Perf Lead: pl-edit-a-rest UPDATE 2. Re-pointed before it started (it hasn't run at 46dae0de7 either; nothing to stop). Now: claude/perf-editlocal-1 = 1a3b839cb, built once, cub, cessna, pc6 one after another (15 GB box), logs whole in ci/pl-edit-a-rest/r3/ + summary.txt there, each pushed as it ends. Place: box 11 (after pl-k13-a); reds-full8d-3 holds the box till ~01:30Z, so it starts in several hours. Further re-points before then cost nothing.
 
 ## Running now
 reds-full8d-3
@@ -1313,7 +1314,7 @@ reds-full8d-3
 27. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
 28. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
 29. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
-30. pl-edit-a-rest - 46dae0de7a840455eb457e5612d579cc459a3d71 (46dae0de7), build
+30. pl-edit-a-rest - 1a3b839cba7b0783c33f4956556fa58c3b5e4a68 (1a3b839cb), build
 31. pl-edit-p3 - 440256c1864b73521ebb83beb1f8daabb309b880 (440256c18), build  **PAUSED** (until its owner asks again)
 32. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
 33. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
