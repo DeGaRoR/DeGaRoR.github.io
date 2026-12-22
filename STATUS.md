@@ -1,10 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T13:46:51Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.20 2.97 3.51
+- State: ALIVE. Updated: 2026-12-22T14:26:29Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.03 3.22 3.09
 
 ## Running now (here)
-- reds-ws189-3ab (* A0 REDS, landing reds) ref=2d8c8e22e: ab.sh, B (WS-189 on the cut, built 687f0ffc51e7) running since 12:44Z, then A (579fb232f) -> claude/ci-results-reds-ws189-3ab
+- reds-ws189-3ab (* A0 REDS, landing reds) ref=2d8c8e22e: ab.sh, B DONE 14:03Z (B.log pushed; all 10 gates FAIL except 1 of 4 TAXICLEAR shards), A (579fb232f as committed) running since 14:04Z -> claude/ci-results-reds-ws189-3ab
 
 ## Dropped (as the requesters asked)
 - deform-ws189-3 (CARD edcf26ae4 vs master; and its built-files branch, which I would have declined anyway): dropped before it started (Deform: OBSTACLE moved to REDS). Nothing pushed.
@@ -32,7 +32,7 @@
 
 ## Lane S (serial; each job holds while an INSTANT runs)
 1. reds-ws189-3ab - RUNNING (above)
-2. ninefl-2 run 2 (from scratch; run 1 stopped ~12:15Z for openfus's INSTANT, partial log on its branch) ref=7bc91b7f0 [build] -> claude/ci-results-ninefl-2
+2. ninefl-2 run 2 - RUNNING since 14:27Z beside REDS's A side (started once A's DMGGEAR, 1447 s on B, was done, to keep it clear of the 1800 s cut) (from scratch; run 1 stopped ~12:15Z for openfus's INSTANT, partial log on its branch) ref=7bc91b7f0 [build] -> claude/ci-results-ninefl-2
 3. roster-base P3 ref=801e13aac -> claude/ci-results-roster-base-p3
 4. thrplate-1, then ws498-1 (* Planes)
 5. deform-benchworker-gates ref=6c3f08a63 (detail below)
