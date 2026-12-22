@@ -2,25 +2,41 @@
  {
   "id": "BUILT",
   "line": 4,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE BUILT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "COMMITHYGIENE",
   "line": 4,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE COMMITHYGIENE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ENGCONFIG",
   "line": 4,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ENGCONFIG: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "INSTANT",
   "line": 4,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE INSTANT: PASS"
+  ],
+  "rows": []
  }
 ]
