@@ -272,10 +272,10 @@ LINEUP           line14  FAIL
     row:   FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
 STOL             line14  PASS
     GATE STOL: PASS
-DMGSCAR          line15  PENDING
-RADIALDIV        line15  PENDING
-ALTIPORT         line15  PENDING
-TAXICLEAR        line15  PENDING
+DMGSCAR          line15  PENDING (line running)
+RADIALDIV        line15  PENDING (line running)
+ALTIPORT         line15  PENDING (line running)
+TAXICLEAR        line15  PENDING (line running)
 RETRACT          line16  PENDING
 SIMWORKER-FLOAT  line17  PENDING
 HITBOX           line18  PENDING
