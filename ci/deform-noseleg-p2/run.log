@@ -118,3 +118,44 @@ f225 pitch -2.59 TPB 70.6 mains 0.1/-0.2 nw 0.2 vy main -0.00 nw 0.02 nz 0.99
 f230 pitch -2.49 TPB 69.6 mains -0.0/-0.3 nw 0.3 vy main -0.01 nw 0.02 nz 1.00
 f235 pitch -2.45 TPB 69.3 mains -0.1/-0.3 nw 0.4 vy main -0.01 nw 0.00 nz 1.00
 ### _dmg_scar_check.js | grep -B2 -A2 FAIL|metal Cessna|GATE (as asked; the whole output is scar_full.log)
+GATE DMGSCAR (871 s, 3 builds, the certificate stamped)
+the user's Cub:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+--
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 38 slides in 16 chains (30 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 5 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 24.2 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 38 slides in 15 chains (34 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 7 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 29.1 m2 of hull
+the metal Cessna:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  ok    1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (53ffbf74e90c)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (5 primitives)
+--
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (484e13f1c40b)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 2 scar payload(s) (one a sealed event), 2770 B of scar in 147 damage payloads (107089 B in all)
+  FAIL  4L the live trail: strokes on the page from 1.26666666666658 s, the seal at 1.3833333333331717 s (the first contact 1.3333333333332038 s); 240 strokes, at most 6 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v3), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing; prop stoppage
+--
+  REPORT  the Jodel, 30 m/s into a trunk, 2.5 m out: culls 186 tufts, 280 shrubs, 34 debris (3 cells, 16.43 ms); the decal 13572 triangles, 453.6 KB, 35.07 ms
+  REPORT  the Jodel, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 47 tufts, 8 shrubs, 4 debris (2 cells, 0.65 ms); the decal 2464 triangles, 95.3 KB, 4.66 ms
+  REPORT  the metal Cessna, a nose-over at 4 m/s: culls 15 tufts, 0 shrubs, 1 debris (1 cells, 0.54 ms); the decal 1152 triangles, 36.4 KB, 21.97 ms
+  REPORT  the metal Cessna, 30 m/s into a trunk, the centreline: culls 66 tufts, 48 shrubs, 11 debris (3 cells, 6.67 ms); the decal 3108 triangles, 105.6 KB, 8.48 ms
+  REPORT  the metal Cessna, 30 m/s into a trunk, 2.5 m out: culls 165 tufts, 218 shrubs, 36 debris (3 cells, 4.9 ms); the decal 7180 triangles, 240 KB, 7.89 ms
+  REPORT  the metal Cessna, a severe drop onto the wheels at 6 m/s: culls 26 tufts, 0 shrubs, 1 debris (1 cells, 0.46 ms); the decal 0 triangles, 0 KB, 0.01 ms
+  REPORT  the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 53 tufts, 32 shrubs, 7 debris (2 cells, 0.72 ms); the decal 1050 triangles, 40.2 KB, 5.87 ms
+  ok    2S the user's Cub, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff over the runway's layers - its lowest vertex terrainH + 0.08 m (the ribbon +0.04, a pavement side +0.08), drawn at renderOrder 6.5 (the ribbon 5, its paint 6)
+  ok    2S the user's Cub, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff reads from the chase camera - it darkens the runway (concreteA) 45 %, worn asphalt (asphaltW) 45 %, the apron (concreteD) 49 % (alpha-weighted; 30 % or more), 0.4 m wide = 35.9 px at 14.979999999999999 m (10 or more)
+  ok    2S the Jodel, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff over the runway's layers - its lowest vertex terrainH + 0.08 m (the ribbon +0.04, a pavement side +0.08), drawn at renderOrder 6.5 (the ribbon 5, its paint 6)
+  ok    2S the Jodel, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff reads from the chase camera - it darkens the runway (concreteA) 52 %, worn asphalt (asphaltW) 51 %, the apron (concreteD) 56 % (alpha-weighted; 30 % or more), 0.4 m wide = 46.3 px at 11.620000000000001 m (10 or more)
+  ok    2S the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff over the runway's layers - its lowest vertex terrainH + 0.08 m (the ribbon +0.04, a pavement side +0.08), drawn at renderOrder 6.5 (the ribbon 5, its paint 6)
+  ok    2S the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff reads from the chase camera - it darkens the runway (concreteA) 53 %, worn asphalt (asphaltW) 52 %, the apron (concreteD) 57 % (alpha-weighted; 30 % or more), 2.14 m wide = 186.9 px at 15.399999999999999 m (10 or more)
+  ok    2 water: a slide from dry ground into the water - its scar stops at the shore (3 primitives, none over the water)
+  ok    2J the join: a node skipping 8 times along the ground (blows of 600 J, under eBlow 970 J) is ONE gouge of 8 slides (1 gouge(s) of 8, 0.69 m wide, 0.272 m deep), no crater (0)
+--
+  ok    2J a 3 kJ blow that stops alone: a crater (1), no gouge (0)
+  109/111 checks
+GATE DMGSCAR: FAIL (2 of 111)
+### command exit 0
