@@ -19,3 +19,19 @@ M  flyDiy/src/core/29_obstacles.js
 M  flyDiy/src/core/30_solver.js
 M  flyDiy/tools/_obstacle_check.js
 == A (the cut 579fb232f, built as committed) 14:03:59
+A exit 1
+A GATE TAXICLEAR: FAIL (9)
+A GATE TAXICLEAR: FAIL (1)
+A GATE TAXICLEAR: FAIL (1)
+A GATE TAXICLEAR: PASS
+A GATE DMGGEAR: FAIL
+A GATE DMGCLUSTERS: FAIL
+A GATE DMGSETTLE: FAIL
+A GATE DMGWALL: FAIL
+A GATE DMGLOOK: FAIL
+A GATE DMGDAMP: FAIL (4)
+A GATE DMGTYRE: FAIL (5)
+A GATE DMGSCAR (478 s, 3 builds, the certificate stamped)
+A GATE DMGSCAR: FAIL (2 of 111)
+A GATE OBSTACLE: FAIL
+END 15:31:00
