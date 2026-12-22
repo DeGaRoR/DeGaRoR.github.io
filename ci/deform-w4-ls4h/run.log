@@ -1,0 +1,24 @@
+===== run: node ls4h_probe.js B on b09db3c7e (UTC 2026-12-22T23:54:16Z -> 2026-12-22T23:55:37Z); mode B = ls4f's part (2) =====
+LS4 card 97 (builds/candidates/ls4_2026-11.json) on B: cage.wgSparCap 2.65, migrated wings[0].sparCap 2.65, tail.drawn 1; nodes 110 beams 500; rest mass (sum of node masses) 541.92 kg
+
+== (2) B: THE CERTIFICATE, THE BENCH TO DESTRUCTION, genLoadStatic
+B: genCertify 50669 ms, v 8, limit 5.3 ult 7.95; static case solves 31, conv >= 1e-3: 0
+B: cert.unconv (absent)
+B: load-stepped cases 3 [pullAq steps 5 conv 1.3473e-7 res 5.340e-9 it 234; pullDq steps 5 conv 1.1269e-7 res 4.190e-9 it 230; bench steps 5 conv 9.9062e-7 res 7.093e-10 it 197]
+B: solve rounds max 234, past 60: 14
+B: genFicheDestroy 12587 ms {"verdict":"BROKE AT 6.90 g","yieldAt":6.895416666666659,"breakAt":6.6104166666666595,"brokeAt":6.895416666666659,"brokeKey":"wing0R:root","brokeSeam":"fitting","nBroken":92} first {"i":117,"tags":"32(WF)-11(S2TR)","cls":"wing","seam":"fitting","A_mm2":327.83186081002555,"fu_kN":11.773482245145939,"fc0_kN":13.82380461579588,"how":"tension"}
+genLoadStatic (damage forced on, 447 ms): {"ok":true,"why":null,"verdict":"HELD — over yield","limitPct":20.699151785783894,"ultPct":30.348753854315625,"ultYield":192.10345337192027}
+PROBE-END
+EXIT=0
+
+===== for comparison: ls4g's run on 071bcf8a1, copied from ci/deform-w4-ls4g/run.log (its probe had no load-step field) =====
+LS4 card 97 (builds/candidates/ls4_2026-11.json) on B: cage.wgSparCap 2.65, migrated wings[0].sparCap 2.65, tail.drawn 1; nodes 110 beams 500; rest mass (sum of node masses) 541.92 kg
+
+== (2) B: THE CERTIFICATE, THE BENCH TO DESTRUCTION, genLoadStatic
+B: genCertify 45885 ms, v 8, limit 5.3 ult 7.95; static case solves 31, conv >= 1e-3: 3 [pullAq conv 0.0031 res 1.644 it 66; pullDq conv 0.0188 res 3.019 it 66; bench conv 0.0472 res 3.362 it 60]
+B: cert.unconv 3 [pullAq conv 0.0031 res 1.644 it 66; pullDq conv 0.0188 res 3.019 it 66; bench conv 0.0472 res 3.362 it 60]
+B: solve rounds max 175, past 60: 13
+B: genFicheDestroy 8459 ms {"verdict":"BROKE AT 4.54 g","yieldAt":2.7549999999999977,"breakAt":2.7549999999999977,"brokeAt":4.536249999999991,"brokeKey":"wing0R:root","brokeSeam":"fitting","nBroken":63} first {"i":125,"tags":"33(WR)-10(S2TL)","cls":"wing","seam":"fitting","A_mm2":327.83186081002555,"fu_kN":9.87268791719039,"fc0_kN":9.834955824300767,"how":"kink"}
+genLoadStatic (damage forced on, 71 ms): {"ok":false,"why":"the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)","verdict":"NOT SOLVED","limitPct":null,"ultPct":null,"ultYield":null}
+PROBE-END
+EXIT=0

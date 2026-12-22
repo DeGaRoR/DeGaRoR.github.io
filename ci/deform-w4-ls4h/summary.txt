@@ -1,0 +1,28 @@
+DONE deform-w4-ls4h (probe only) on b09db3c7e: cert breaks at 6.90 g (first beam 117 32(WF)-11(S2TR) wing fitting / tension at 6.61 g), static solved (HELD — over yield: limitPct 20.70, ultPct 30.35, ultYield 192.1), cert.unconv 0 (none), load-stepped cases 3 (pullAq, pullDq, bench), cert 50669 ms
+
+The LS4 (card 97, builds/candidates/ls4_2026-11.json; wgSparCap 2.65, tail.drawn 1, 110 nodes, 500 beams).
+ref: claude/deform-pair3 b09db3c7e999dafac0403d53c01d739dcd04b3f5. 47471222e and cae68bbb2 are both its ancestors (checked with merge-base).
+The probe is ls4f's, with one added field: each case's out.steps (round 3 sets out.steps = 5 on a solve it retried in load steps). It runs in mode "B" (part (2)). Numbers are from run.log.
+
+                         b09db3c7e (round 3, this job)                       071bcf8a1 (round 2, ls4g)
+genCertify               50669 ms, v 8, limit 5.3 / ult 7.95                 45885 ms, v 8, limit 5.3 / ult 7.95
+static solves >= 1e-3    0 of 31                                             3 of 31
+cert.unconv              absent (none)                                       3: pullAq conv 0.0031 res 1.644 it 66; pullDq conv 0.0188 res 3.019 it 66;
+                                                                                bench conv 0.0472 res 3.362 it 60
+load-stepped cases       3, each 5 steps:                                    (no load steps on that ref)
+                          pullAq conv 1.35e-7 m res 5.34e-9 it 234;
+                          pullDq conv 1.13e-7 m res 4.19e-9 it 230;
+                          bench  conv 9.91e-7 m res 7.09e-10 it 197
+max solve rounds         234 (14 solves past 60)                             175 (13 solves past 60)
+genFicheDestroy          BROKE AT 6.90 g (breakAt 6.61, yieldAt 6.90,         BROKE AT 4.54 g (breakAt 2.755, yieldAt 2.755, brokeAt 4.536),
+                         brokeAt 6.90), wing0R:root fitting, 92 broken        wing0R:root fitting, 63 broken
+first member             beam 117 32(WF)-11(S2TR) wing fitting tension,       beam 125 33(WR)-10(S2TL) wing fitting kink,
+                         A 327.8 mm2, cert caps fu 11.773 / fc0 13.824 kN     A 327.8 mm2, cert caps fu 9.873 / fc0 9.835 kN
+genLoadStatic            ok, verdict "HELD — over yield", limitPct 20.70,      NOT SOLVED ("the static equilibrium did not converge (a mechanism
+                         ultPct 30.35, ultYield 192.1 (447 ms)                in the wing: a slack or missing member)")
+
+"The g it holds": genLoadStatic reports a verdict and percentages, not a g. Its verdict is HELD (over yield) through the ultimate it tests. I give its fields as printed.
+For comparison, ls4f's A line (gliders-wip 47471222e, without Deform's solve fix, own certificate) was:
+- BROKE AT 7.00 g, breakAt 6.61, first beam 117 32(WF)-11(S2TR) fitting tension, cert caps fu 11.773 / fc0 13.824 kN, 74 broken;
+- 14 static cases unconverged on that ref.
+Round 3 now gives the same first member and caps, at 6.90 g.
