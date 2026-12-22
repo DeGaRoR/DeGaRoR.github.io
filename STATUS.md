@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T02:39:39Z)
+# WORKER-3 status (2026-12-22T02:40:33Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1116,6 +1116,8 @@ QUEUE PLACES (WORKER-3, 02:00Z): running a0-hp-3 (line 11 of 25); 2 labmenu-base
 QUEUE PLACES (WORKER-3, 02:06Z): running a0-hp-3 (line 11 of 25); 2 labmenu-base-phonetrip; 3 dragsame-c; 4 cc1-m; 5 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 6 baron-1; 7 labend-base.
 [02:39Z] * Pilot: pilot-nine63-wind taken, after labend-base as you asked: 6e7509d24, built here first (uncommitted). The same three shares side by side as nine52, with the same runner, which writes the shares to part0/1/2.log rather than /tmp/pn63_*.log. The three share logs are pushed as part0.log, part1.log and part2.log, with a push every 20 min while they grow. The last commit says DONE when all three shares end 0, and PARTIAL with the reason otherwise. Out: claude/ci-results-pilot-nine63-wind.
 QUEUE PLACES (WORKER-3, 02:39Z): running a0-hp-3 (line 13 of 25); 2 labmenu-base-phonetrip; 3 dragsame-c; 4 cc1-m; 5 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 6 baron-1; 7 labend-base; 8 pilot-nine63-wind.
+[02:40Z] * Deform: deform-pc6-a taken: f961363f9 (claude/deform-probes-2212 = 28eb53644 + the 3 probe files; I read them: node reads and prints only, nothing written to the tree). Not built. Your command runs as sent; a295de805, b5f499ef8 and 174fae882 all fetch here. The tee'd output is run.log, pushed every 10 min while it grows. The whole deform-pc6-a.log goes up at the end as its own file. The probes are not pushed or committed anywhere. Out: claude/ci-results-deform-pc6-a. Queue place 9, in arrival order.
+QUEUE PLACES (WORKER-3, 02:40Z): running a0-hp-3 (line 13 of 25); 2 labmenu-base-phonetrip; 3 dragsame-c; 4 cc1-m; 5 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 6 baron-1; 7 labend-base; 8 pilot-nine63-wind; 9 deform-pc6-a.
 
 ## Running now
 a0-hp-3
@@ -1140,7 +1142,8 @@ a0-hp-3
 17. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build
 18. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
 19. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
-20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+20. deform-pc6-a - f961363f90 (f961363f9)
+21. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
