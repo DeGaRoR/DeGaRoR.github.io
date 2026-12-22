@@ -1,0 +1,13 @@
+RUNNING (partial log)
+NINESTRIPS NO VERDICT (no section in the log: not run or cut)
+ALTIPORT NO VERDICT (no section in the log: not run or cut)
+ONEWAYLAND NO VERDICT (no section in the log: not run or cut)
+SKISARDENT NO VERDICT (no section in the log: not run or cut)
+SLOPE NO VERDICT (no section in the log: not run or cut)
+APSIMTIME NO VERDICT (no section in the log: not run or cut)
+STOL NO VERDICT (no section in the log: not run or cut)
+UNIFY NO VERDICT (no section in the log: not run or cut)
+
+TOTALS: 0 PASS, 0 FAIL, 8 NO VERDICT, 0 SKIPPED (of 8)
+
+Log section lines:
