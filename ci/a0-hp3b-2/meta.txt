@@ -1,0 +1,6 @@
+job a0-hp3b-2 (from * A0 Assist; a0-hp3b: the hp-test-3 cut + hp3-skis-1 + reds-45-1, reds-47-1, reds-tw-guard-1, reds-beta-1); list: claude/a0-hp3-jobs 04141125d a0-hp3b-2.txt (README.txt = the rules)
+ref 983b725faaef0f35d65b0e34f606bcf24248b146 (claude/a0-hp-test-3b, BUILT: no build step); base for the red gates 8dec759d6 (master, the live release; built as committed, HEAD checked)
+worker WORKER-6, nproc 4, node v22.24.0; one lane: nothing ran beside it
+SKIPPED (node-only worker; taken out of their lines, nothing else in the commands changed): 
+start 2026-12-22T18:32:33Z
+L01: 2026-12-22T18:32:33Z -> 2026-12-22T18:32:33Z exit 0: git fetch -q origin master:refs/remotes/origin/master

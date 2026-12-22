@@ -1,0 +1,12 @@
+RUNNING a0-hp3b-2: L01 of L04 started 2026-12-22T18:32:33Z
+counts: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 0 / not run yet 6 of 6
+
+== one row per gate (verdict from its own GATE line):
+  CABINLAMP        | (not run yet, line 4)
+  GARAGEBUGS       | (not run yet, line 4)
+  BUGBATCH         | (not run yet, line 4)
+  CREWSYM          | (not run yet, line 4)
+  HULL             | (not run yet, line 4)
+  TANKBAYS         | (not run yet, line 4)
+
+== every FAIL / NO VERDICT row, word for word:
