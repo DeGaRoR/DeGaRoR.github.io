@@ -1,0 +1,554 @@
+[run_gates] 0/24 jobs done · running DMGHULL 30 s
+[run_gates] 0/24 jobs done · running DMGHULL 60 s
+[run_gates] 0/24 jobs done · running DMGHULL 90 s
+[run_gates] 0/24 jobs done · running DMGHULL 120 s
+[run_gates] 0/24 jobs done · running DMGHULL 150 s
+[run_gates] 1/24 jobs done · running DMGWIND 26 s
+[run_gates] 1/24 jobs done · running DMGWIND 56 s
+[run_gates] 1/24 jobs done · running DMGWIND 86 s
+[run_gates] 1/24 jobs done · running DMGWIND 116 s
+[run_gates] 1/24 jobs done · running DMGWIND 146 s
+[run_gates] 1/24 jobs done · running DMGWIND 176 s
+[run_gates] 1/24 jobs done · running DMGWIND 206 s
+[run_gates] 1/24 jobs done · running DMGWIND 236 s
+[run_gates] 1/24 jobs done · running DMGWIND 266 s
+[run_gates] 1/24 jobs done · running DMGWIND 296 s
+[run_gates] 1/24 jobs done · running DMGWIND 326 s
+[run_gates] 1/24 jobs done · running DMGWIND 356 s
+[run_gates] 1/24 jobs done · running DMGWIND 386 s
+[run_gates] 1/24 jobs done · running DMGWIND 416 s
+[run_gates] 1/24 jobs done · running DMGWIND 446 s
+[run_gates] 1/24 jobs done · running DMGWIND 476 s
+[run_gates] 1/24 jobs done · running DMGWIND 506 s
+[run_gates] 1/24 jobs done · running DMGWIND 536 s
+[run_gates] 2/24 jobs done · running DMGDRIVE 29 s
+[run_gates] 2/24 jobs done · running DMGDRIVE 59 s
+[run_gates] 2/24 jobs done · running DMGDRIVE 90 s
+[run_gates] 2/24 jobs done · running DMGDRIVE 120 s
+[run_gates] 2/24 jobs done · running DMGDRIVE 150 s
+[run_gates] 2/24 jobs done · running DMGDRIVE 180 s
+[run_gates] 2/24 jobs done · running DMGDRIVE 210 s
+[run_gates] 2/24 jobs done · running DMGDRIVE 240 s
+[run_gates] 2/24 jobs done · running DMGDRIVE 270 s
+[run_gates] 2/24 jobs done · running DMGDRIVE 300 s
+[run_gates] 2/24 jobs done · running DMGDRIVE 330 s
+[run_gates] 2/24 jobs done · running DMGDRIVE 360 s
+[run_gates] 2/24 jobs done · running DMGDRIVE 390 s
+[run_gates] 2/24 jobs done · running DMGDRIVE 420 s
+[run_gates] 2/24 jobs done · running DMGDRIVE 450 s
+[run_gates] 2/24 jobs done · running DMGDRIVE 480 s
+[run_gates] 2/24 jobs done · running DMGDRIVE 510 s
+[run_gates] 3/24 jobs done · running DMGCLUSTERS 8 s
+[run_gates] 3/24 jobs done · running DMGCLUSTERS 38 s
+[run_gates] 3/24 jobs done · running DMGCLUSTERS 68 s
+[run_gates] 3/24 jobs done · running DMGCLUSTERS 98 s
+[run_gates] 3/24 jobs done · running DMGCLUSTERS 128 s
+[run_gates] 3/24 jobs done · running DMGCLUSTERS 158 s
+[run_gates] 3/24 jobs done · running DMGCLUSTERS 188 s
+[run_gates] 3/24 jobs done · running DMGCLUSTERS 218 s
+[run_gates] 3/24 jobs done · running DMGCLUSTERS 248 s
+[run_gates] 3/24 jobs done · running DMGCLUSTERS 278 s
+[run_gates] 3/24 jobs done · running DMGCLUSTERS 308 s
+[run_gates] 3/24 jobs done · running DMGCLUSTERS 338 s
+[run_gates] 3/24 jobs done · running DMGCLUSTERS 368 s
+[run_gates] 3/24 jobs done · running DMGCLUSTERS 398 s
+[run_gates] 3/24 jobs done · running DMGCLUSTERS 428 s
+[run_gates] 4/24 jobs done · running DMGLOOK 25 s
+[run_gates] 5/24 jobs done · running DMGPLOUGH 22 s
+[run_gates] 5/24 jobs done · running DMGPLOUGH 52 s
+[run_gates] 5/24 jobs done · running DMGPLOUGH 83 s
+[run_gates] 6/24 jobs done · running DMGCOMPOSITE 14 s
+[run_gates] 6/24 jobs done · running DMGCOMPOSITE 44 s
+[run_gates] 6/24 jobs done · running DMGCOMPOSITE 74 s
+[run_gates] 6/24 jobs done · running DMGCOMPOSITE 104 s
+[run_gates] 7/24 jobs done · running PILOT/0 29 s, PILOT/1 29 s
+[run_gates] 7/24 jobs done · running PILOT/0 59 s, PILOT/1 59 s
+[run_gates] 7/24 jobs done · running PILOT/0 89 s, PILOT/1 89 s
+[run_gates] 7/24 jobs done · running PILOT/0 119 s, PILOT/1 119 s
+[run_gates] 7/24 jobs done · running PILOT/0 149 s, PILOT/1 149 s
+[run_gates] 8/24 jobs done · running PILOT/0 179 s, PILOT/2 25 s
+[run_gates] 9/24 jobs done · running PILOT/2 55 s, DMGNOSEOVER 18 s
+[run_gates] 10/24 jobs done · running PILOT/2 85 s, TAILSKIN 3 s
+[run_gates] 10/24 jobs done · running PILOT/2 115 s, TAILSKIN 34 s
+[run_gates] 10/24 jobs done · running PILOT/2 145 s, TAILSKIN 64 s
+[run_gates] 10/24 jobs done · running PILOT/2 175 s, TAILSKIN 94 s
+[run_gates] 12/24 jobs done · running PILOT/2 205 s, TREEHIT 1 s
+=== PILOT ===
+--- shard 0/3 (191.7 s) ---
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 35 s wall]
+GATE PILOT: PASS
+--- shard 1/3 (154.4 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+--- shard 2/3 (205.0 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+=== SKIN ===
+still airframe: 16 buckets -> 13 meshes (merged 5 into 2), skipped {"moves":2,"lamp":2,"crew":2,"clear":2,"posed":1}
+
+GATE SKIN: PASS
+[run_gates] 13/24 jobs done · running TREEHIT 31 s
+[run_gates] 13/24 jobs done · running TREEHIT 61 s
+[run_gates] 13/24 jobs done · running TREEHIT 92 s
+[run_gates] 13/24 jobs done · running TREEHIT 122 s
+[run_gates] 13/24 jobs done · running TREEHIT 152 s
+[run_gates] 13/24 jobs done · running TREEHIT 182 s
+[run_gates] 13/24 jobs done · running TREEHIT 212 s
+=== TREEHIT ===
+  ok   the page's own 8.0 m fill trunk: flown at it (4 m AGL, 30 m/s): 23840 beam contacts, 18.2 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+  30/30 checks
+GATE TREEHIT: PASS
+=== DMGWIND ===
+  --    REPORT the Cub, no wind, started at 3.6 m/s, the trunk across the nose (-0.45..0.45 m): none of 19 break the mount
+  12/12 checks
+GATE DMGWIND: PASS
+=== DMGCLUSTERS ===
+(433 s, 6 builds)
+Cub:
+1. the cuts (break limits: bending about the weak axis / the other / torque, kN.m; the first-yield share)
+  ok    1 clusters, each with its root cut: FIN root 6.68 / 20.29 / 11.71 (fin:attach)
+2. the measure is the statics (pinned, the part and what hangs on it at 5 g)
+  ok    FIN root: read 0.08 kN.m, the statics 0.08 (13 nodes)
+3. nothing parts in normal operations (the worst cut's peak load over its break limit; its first-yield share)
+  ok    load test 5.7 g, the wing: 0.001 (FIN root, bend; 0.00 of first yield)
+  ok    load test 5.7 g, the fin: 0.038 (FIN root, twist; 0.06 of first yield)
+  ok    load test 5.7 g, the stab: 0.011 (FIN root, bend; 0.02 of first yield)
+  ok    flown pull (TREECRASH's, from 42 m/s): 0.011 (FIN root, bend; 0.02 of first yield)
+  ok    drop at FAR 23.473 (7.0 ft/s): 0.012 (FIN root, bend; 0.02 of first yield)
+  ok    drop at 10 ft/s: 0.016 (FIN root, bend; 0.02 of first yield)
+  ok    a circuit with the pilot: 0.018 (FIN root, bend; 0.03 of first yield)
+  ok    parked 10 s, damage on: nothing parts, no frame armed once settled (worst cut 0.001)
+  ok    the two drops with damage on: no cluster parts
+4. the parts come off cleanly
+  ok    the FIN pulled sideways (n g on the fin, ramped): FIN root by bend at 2.85 s (6.68 kN.m bending, -10.35 torque; limits 6.68 / 20.29 / 11.71), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.20 m off; clusters now FIN:13
+Jodel:
+1. the cuts (break limits: bending about the weak axis / the other / torque, kN.m; the first-yield share)
+  ok    2 clusters, each with its root cut: SHELL root 74.59 / 75.39 / 86.58 (its bay); SHELL station 52.21 / 52.77 / 60.60 (its bay); FIN root 0.76 / 3.01 / 1.74 (fin:attach)
+2. the measure is the statics (pinned, the part and what hangs on it at 5 g)
+  ok    SHELL root: read 4.02 kN.m, the statics 4.02 (52 nodes)
+  ok    SHELL station: read 1.74 kN.m, the statics 1.74 (44 nodes)
+  ok    FIN root: read 0.07 kN.m, the statics 0.07 (13 nodes)
+3. nothing parts in normal operations (the worst cut's peak load over its break limit; its first-yield share)
+  ok    load test 5.7 g, the wing: 0.001 (SHELL root, bend; 0.00 of first yield)
+  ok    load test 5.7 g, the fin: 0.401 (FIN root, bend; 0.46 of first yield)
+  ok    load test 5.7 g, the stab: 0.000 (FIN root, bend; 0.00 of first yield)
+  ok    flown pull (TREECRASH's, from 49 m/s): 0.166 (FIN root, bend; 0.19 of first yield)
+  ok    drop at FAR 23.473 (7.2 ft/s): 0.046 (FIN root, bend; 0.05 of first yield)
+  ok    drop at 10 ft/s: 0.064 (FIN root, bend; 0.07 of first yield)
+  ok    a circuit with the pilot: 0.102 (FIN root, twist; 0.12 of first yield)
+  ok    parked 10 s, damage on: nothing parts, no frame armed once settled (worst cut 0.010)
+  ok    the two drops with damage on: no cluster parts
+4. the parts come off cleanly
+  ok    the FIN pulled sideways (n g on the fin, ramped): FIN root by bend at 2.93 s (0.76 kN.m bending, -1.07 torque; limits 0.76 / 3.01 / 1.74), 16 members broken (fin:attach, 0 others), the part rigid to 0.1 mm and 1.15 m off; clusters now SHELL:22, FIN:13
+  ok    the SHELL levered over an obstacle at its mid-span station (bay 2; the station pushed up, the tail down): SHELL station by bend at 4.78 s (52.21 kN.m bending, 9.48 torque; limits 52.21 / 52.77 / 60.60), 10 members broken (its bay, 0 others), the part rigid to 0.1 mm and 1.00 m off; clusters now SHELL:12, FIN:17, SHELL/aft:10
+  ok    SHELL split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+metal Cessna:
+1. the cuts (break limits: bending about the weak axis / the other / torque, kN.m; the first-yield share)
+  ok    2 clusters, each with its root cut: SHELL root 44.89 / 46.20 / 52.54 (its bay); SHELL station 31.42 / 32.34 / 36.78 (its bay); FIN root 4.96 / 24.64 / 14.23 (fin:attach)
+2. the measure is the statics (pinned, the part and what hangs on it at 5 g)
+  --    SHELL root: the part is half the aeroplane
+  ok    SHELL station: read 3.01 kN.m, the statics 3.01 (53 nodes)
+  ok    FIN root: read 0.01 kN.m, the statics 0.01 (17 nodes)
+3. nothing parts in normal operations (the worst cut's peak load over its break limit; its first-yield share)
+  ok    load test 5.7 g, the wing: 0.001 (SHELL root, twist; 0.00 of first yield)
+  ok    load test 5.7 g, the fin: 0.286 (FIN root, bend; 0.45 of first yield)
+  ok    load test 5.7 g, the stab: 0.004 (SHELL twist bay, twist)
+  ok    flown pull (TREECRASH's, from 69 m/s): 0.507 (SHELL root, bend; 0.51 of first yield)
+  ok    drop at FAR 23.473 (8.4 ft/s): 0.143 (SHELL root, bend; 0.14 of first yield)
+  ok    drop at 10 ft/s: 0.194 (SHELL root, bend; 0.19 of first yield)
+  ok    a circuit with the pilot: 0.113 (FIN root, bend; 0.18 of first yield)
+  ok    parked 10 s, damage on: nothing parts, no frame armed once settled (worst cut 0.063)
+  ok    the two drops with damage on: no cluster parts
+4. the parts come off cleanly
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+  ok    the SHELL levered over an obstacle at its mid-span station (bay 2; the station pushed up, the tail down): SHELL station by bend at 4.02 s (31.43 kN.m bending, 3.61 torque; limits 31.42 / 32.34 / 36.78), 10 members broken (its bay, 0 others), the part rigid to 0.2 mm and 1.07 m off; clusters now SHELL:12, FIN:21, SHELL/aft:10
+  ok    SHELL split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+Cessna floats:
+1. the cuts (break limits: bending about the weak axis / the other / torque, kN.m; the first-yield share)
+  ok    4 clusters, each with its root cut: SHELL root 67.21 / 59.63 / 71.95 (its bay); SHELL station 47.05 / 41.74 / 50.36 (its bay); FIN root 6.85 / 25.27 / 14.59 (fin:attach); FLTL root 2825.46 / 2901.96 / 256.85 (floatL:strut); FLTR root 2825.46 / 2901.96 / 256.85 (floatR:strut)
+2. the measure is the statics (pinned, the part and what hangs on it at 5 g)
+  ok    SHELL root: read 7.87 kN.m, the statics 7.87 (51 nodes)
+  ok    SHELL station: read 2.69 kN.m, the statics 2.69 (43 nodes)
+  ok    FIN root: read 0.16 kN.m, the statics 0.16 (13 nodes)
+  ok    FLTL root: read 0.59 kN.m, the statics 0.60 (15 nodes)
+  ok    FLTR root: read 0.59 kN.m, the statics 0.60 (15 nodes)
+3. nothing parts in normal operations (the worst cut's peak load over its break limit; its first-yield share)
+  ok    load test 5.7 g, the wing: 0.000 (SHELL root, twist; 0.00 of first yield)
+  ok    load test 5.7 g, the fin: 0.144 (FIN root, twist; 0.23 of first yield)
+  ok    load test 5.7 g, the stab: 0.001 (SHELL twist bay, twist)
+  ok    flown pull (TREECRASH's, from 65 m/s): 0.319 (SHELL root, bend; 0.32 of first yield)
+  ok    drop at FAR 23.473 (8.2 ft/s), onto the water: 0.212 (SHELL root, bend; 0.21 of first yield)
+  ok    drop at 10 ft/s, onto the water: 0.254 (SHELL root, bend; 0.25 of first yield)
+  ok    the 5 m/s level pancake on the water: 0.566 (SHELL root, bend; 0.57 of first yield)
+  ok    a circuit with the pilot (on the water): 0.101 (SHELL root, bend; 0.10 of first yield)
+  ok    parked 10 s, damage on: nothing parts, no frame armed once settled (worst cut 0.028)
+  ok    the two drops with damage on: no cluster parts
+4. the parts come off cleanly
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  ok    the SHELL levered over an obstacle at its mid-span station (bay 2; the station pushed up, the tail down): SHELL station by bend at 4.20 s (47.05 kN.m bending, 5.99 torque; limits 47.05 / 41.74 / 50.36), 10 members broken (its bay, 0 others), the part rigid to 0.1 mm and 1.13 m off; clusters now SHELL:12, FIN:17, FLTL:15, FLTR:15, SHELL/aft:10
+  ok    SHELL split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+  ok    the FLTL dug in (its bow driven up and aft, ramped): FLTL root by member at 0.95 s (279.58 kN.m bending, -24.09 torque; limits 2825.46 / 2901.96 / 256.85), 12 members broken (floatL:strut, 0 others), the part rigid to 0.0 mm and 0.52 m off; clusters now SHELL:22, FIN:17, FLTL:15, FLTR:15
+  ok    the FLTR dug in (its bow driven up and aft, ramped): FLTR root by member at 0.95 s (279.58 kN.m bending, 24.09 torque; limits 2825.46 / 2901.96 / 256.85), 12 members broken (floatR:strut, 0 others), the part rigid to 0.0 mm and 0.52 m off; clusters now SHELL:22, FIN:17, FLTL:15, FLTR:15
+5. the water
+  ok    the float nose-in at its own V_S0 (90 km/h, 5.0 m/s, 20 deg): the worst cut 0.595 (SHELL root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - finite
+  REPORT  the float nose-in at its own V_S0 (90 km/h, 5.0 m/s, 20 deg): the float fittings held (§7.4)
+  ok    SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the worst cut 2.109 (SHELL root, bend); the floats' roots FLTL 0.05 bend / 0.14 twist, FLTR 0.05 bend / 0.14 twist; damage on: SHELL root by bend at 0.15 s, SHELL station by bend at 0.15 s, FIN root by bend at 0.44 s; groups eng:mount@0.182 wing0L:strut@0.398 fin:attach@0.445 stab:attach@0.476; CRASHED (broke up: the fuselage parted (TPB off the core)) - finite
+  REPORT  SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the float fittings held (§7.4)
+twin floatplane:
+1. the cuts (break limits: bending about the weak axis / the other / torque, kN.m; the first-yield share)
+  ok    4 clusters, each with its root cut: ROD root 10.31 / 10.31 / 9.35 (its bay); ROD station 7.22 / 7.22 / 6.55 (its bay); FIN root 7.91 / 36.12 / 20.86 (fin:attach); FLTL root 620.59 / 634.54 / 104.84 (floatL:strut); FLTR root 620.59 / 634.54 / 104.84 (floatR:strut)
+  ok    ROD: its mid-span station at bay 2 (at 0.7 of the tube), the twist limits per bay 9.35 / 9.35 / 6.55 / 9.35
+2. the measure is the statics (pinned, the part and what hangs on it at 5 g)
+  ok    ROD root: read 3.63 kN.m, the statics 3.65 (57 nodes)
+  ok    ROD station: read 1.66 kN.m, the statics 1.65 (49 nodes)
+  ok    FIN root: read 0.19 kN.m, the statics 0.19 (13 nodes)
+  ok    FLTL root: read 0.30 kN.m, the statics 0.30 (15 nodes)
+  ok    FLTR root: read 0.30 kN.m, the statics 0.30 (15 nodes)
+3. nothing parts in normal operations (the worst cut's peak load over its break limit; its first-yield share)
+  ok    load test 5.7 g, the wing: 0.000 (ROD station, bend; 0.00 of first yield)
+  ok    load test 5.7 g, the fin: 0.057 (FIN root, twist; 0.08 of first yield)
+  ok    load test 5.7 g, the stab: 0.007 (ROD twist bay, twist)
+  ok    flown pull (TREECRASH's, from 43 m/s): 0.833 (ROD root, bend; 1.55 of first yield)
+  ok    drop at FAR 23.473 (7.0 ft/s), onto the water: 0.349 (ROD root, bend; 0.65 of first yield)
+  ok    drop at 10 ft/s, onto the water: 0.561 (ROD root, bend; 1.04 of first yield)
+  ok    the float nose-in at its own V_S0 (51 km/h, 2.8 m/s, 20 deg): 0.874 (ROD root, bend; 1.62 of first yield)
+  ok    a circuit with the pilot (on the water): 0.304 (ROD root, bend; 0.56 of first yield)
+  ok    parked 10 s, damage on: nothing parts, no frame armed once settled (worst cut 0.106)
+  ok    the two drops with damage on: no cluster parts
+4. the parts come off cleanly
+  ok    the FIN pulled sideways (n g on the fin, ramped): FIN root by bend at 9.93 s (26.16 kN.m bending, -16.15 torque; limits 7.91 / 36.12 / 20.86), 16 members broken (fin:attach, 0 others), the part rigid to 0.1 mm and 1.01 m off; clusters now ROD:22, FIN:13, FLTL:15, FLTR:15
+  ok    the ROD loaded down at its tail (n g on the tube and the tail, ramped): ROD root by bend at 1.23 s (10.31 kN.m bending, 0.75 torque; limits 10.31 / 10.31 / 9.35), 10 members broken (its bay, 0 others), the part rigid to 3.6 mm and 0.70 m off; clusters now ROD:18, FIN:17, FLTL:15, FLTR:15
+  ok    the ROD levered over an obstacle at its mid-span station (bay 2; the station pushed up, the tail down): ROD station by bend at 3.10 s (7.22 kN.m bending, 0.53 torque; limits 7.22 / 7.22 / 6.55), 10 members broken (its bay, 0 others), the part rigid to 1.0 mm and 0.69 m off; clusters now ROD:12, FIN:17, FLTL:15, FLTR:15, ROD/aft:10
+  ok    ROD split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+  ok    the ROD twisted (a torque on its last ring, ramped): ROD station by twist at 2.13 s (1.15 kN.m bending, -6.55 torque; limits 7.22 / 7.22 / 6.55), 10 members broken (its bay, 0 others), the part rigid to 1.4 mm and 0.75 m off; clusters now ROD:12, FIN:17, FLTL:15, FLTR:15, ROD/aft:10
+  ok    the FLTL dug in (its bow driven up and aft, ramped): FLTL root by member at 1.25 s (37.77 kN.m bending, 9.44 torque; limits 620.59 / 634.54 / 104.84), 12 members broken (floatL:strut, 0 others), the part rigid to 0.0 mm and 0.96 m off; clusters now ROD:22, FIN:17, FLTL:15, FLTR:15
+  ok    the FLTR dug in (its bow driven up and aft, ramped): FLTR root by member at 1.25 s (37.77 kN.m bending, -9.44 torque; limits 620.59 / 634.54 / 104.84), 12 members broken (floatR:strut, 0 others), the part rigid to 0.0 mm and 0.96 m off; clusters now ROD:22, FIN:17, FLTL:15, FLTR:15
+5. the water
+  ok    the float nose-in at its own V_S0 (51 km/h, 2.8 m/s, 20 deg): the worst cut 0.874 (ROD root, bend); the floats' roots FLTL 0.01 bend / 0.01 twist, FLTR 0.01 bend / 0.01 twist; damage on: no cluster parts; groups -
+  ok    SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the worst cut 9.392 (ROD root, bend); the floats' roots FLTL 0.10 bend / 0.12 twist, FLTR 0.11 bend / 0.12 twist; damage on: ROD root by bend at 0.08 s; groups -; CRASHED (broke up: the fuselage parted (TPB off the core)) - finite
+  REPORT  SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the float fittings held (§7.4)
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.897 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+twin boom (FIXTURE, report only):
+1. the cuts (break limits: bending about the weak axis / the other / torque, kN.m; the first-yield share)
+  ok    4 clusters, each with its root cut: BML root 25.10 / 20.45 / 20.23 (boomL:attach); BML station 17.57 / 14.31 / 14.16 (its bay); BMR root 25.10 / 20.45 / 20.23 (boomR:attach); BMR station 17.57 / 14.31 / 14.16 (its bay); FINR root 5.61 / 41.50 / 23.96 (finR:attach); FINL root 5.61 / 41.50 / 23.96 (finL:attach)
+  ok    BML: its mid-span station at bay 1 (at 0.7 of the tube), the twist limits per bay 20.23 / 14.16
+  ok    BMR: its mid-span station at bay 1 (at 0.7 of the tube), the twist limits per bay 20.23 / 14.16
+4. the parts come off cleanly (the FIXTURE: reported)
+  REPORT  (clean) the FINR pulled sideways (n g on the fin, ramped): FINR root by bend at 1.98 s (5.62 kN.m bending, 2.31 torque; limits 5.61 / 41.50 / 23.96), 16 members broken (finR:attach, 0 others), the part rigid to 0.0 mm and 0.90 m off; clusters now BML:17, BMR:17, FINR:13, FINL:17
+  REPORT  (clean) the FINL pulled sideways (n g on the fin, ramped): FINL root by bend at 1.98 s (5.62 kN.m bending, 2.31 torque; limits 5.61 / 41.50 / 23.96), 16 members broken (finL:attach, 0 others), the part rigid to 0.0 mm and 0.90 m off; clusters now BML:17, BMR:17, FINR:17, FINL:13
+  REPORT  (clean) the BML loaded down at its tail (n g on the tube and the tail, ramped): BML root by bend at 3.58 s (25.07 kN.m bending, -0.11 torque; limits 25.10 / 20.45 / 20.23), 24 members broken (boomL:attach, 0 others), the part rigid to 0.5 mm and 0.59 m off; clusters now BML:9, BMR:17, FINR:17, FINL:17
+  REPORT  (clean) the BMR loaded down at its tail (n g on the tube and the tail, ramped): BMR root by bend at 3.58 s (25.07 kN.m bending, 0.11 torque; limits 25.10 / 20.45 / 20.23), 24 members broken (boomR:attach, 0 others), the part rigid to 0.5 mm and 0.59 m off; clusters now BML:17, BMR:9, FINR:17, FINL:17
+  REPORT  (clean) the BML levered over an obstacle at its mid-span station (bay 1; the station pushed up, the tail down): BML station by bend at 3.27 s (17.57 kN.m bending, -0.02 torque; limits 17.57 / 14.31 / 14.16), 6 members broken (its bay, 0 others), the part rigid to 0.1 mm and 0.77 m off; clusters now BML:14, BMR:17, FINR:17, FINL:16, BML/aft:3
+  REPORT  (ok) BML split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+  REPORT  (clean) the BMR levered over an obstacle at its mid-span station (bay 1; the station pushed up, the tail down): BMR station by bend at 3.27 s (17.57 kN.m bending, 0.02 torque; limits 17.57 / 14.31 / 14.16), 6 members broken (its bay, 0 others), the part rigid to 0.1 mm and 0.77 m off; clusters now BML:17, BMR:14, FINR:16, FINL:17, BMR/aft:3
+  REPORT  (ok) BMR split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+  93/96 checks
+GATE DMGCLUSTERS: FAIL
+(exit code 1)
+[run_gates] 14/24 jobs done · running DMGSETTLE 3 s
+[run_gates] 14/24 jobs done · running DMGSETTLE 33 s
+[run_gates] 14/24 jobs done · running DMGSETTLE 63 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 25 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 55 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 85 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 115 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 145 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 175 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 205 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 235 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 265 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 295 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 325 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 355 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 385 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 415 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 446 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 476 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 506 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 536 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 566 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 596 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 626 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 656 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 686 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 716 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 746 s
+[run_gates] 15/24 jobs done · running DMGUPLOAD/0 776 s
+[run_gates] 16/24 jobs done · running DMGUPLOAD/1 3 s
+[run_gates] 16/24 jobs done · running DMGUPLOAD/1 33 s
+[run_gates] 16/24 jobs done · running DMGUPLOAD/1 63 s
+[run_gates] 16/24 jobs done · running DMGUPLOAD/1 93 s
+[run_gates] 16/24 jobs done · running DMGUPLOAD/1 123 s
+[run_gates] 16/24 jobs done · running DMGUPLOAD/1 153 s
+[run_gates] 16/24 jobs done · running DMGUPLOAD/1 183 s
+[run_gates] 16/24 jobs done · running DMGUPLOAD/1 213 s
+[run_gates] 16/24 jobs done · running DMGUPLOAD/1 243 s
+[run_gates] 16/24 jobs done · running DMGUPLOAD/1 273 s
+[run_gates] 16/24 jobs done · running DMGUPLOAD/1 303 s
+[run_gates] 16/24 jobs done · running DMGUPLOAD/1 333 s
+[run_gates] 16/24 jobs done · running DMGUPLOAD/1 363 s
+[run_gates] 16/24 jobs done · running DMGUPLOAD/1 393 s
+[run_gates] 16/24 jobs done · running DMGUPLOAD/1 423 s
+[run_gates] 17/24 jobs done · running DMGUPLOAD/2 11 s
+[run_gates] 17/24 jobs done · running DMGUPLOAD/2 41 s
+[run_gates] 17/24 jobs done · running DMGUPLOAD/2 71 s
+[run_gates] 17/24 jobs done · running DMGUPLOAD/2 101 s
+[run_gates] 17/24 jobs done · running DMGUPLOAD/2 131 s
+[run_gates] 17/24 jobs done · running DMGUPLOAD/2 161 s
+[run_gates] 17/24 jobs done · running DMGUPLOAD/2 191 s
+[run_gates] 17/24 jobs done · running DMGUPLOAD/2 221 s
+[run_gates] 17/24 jobs done · running DMGUPLOAD/2 251 s
+[run_gates] 17/24 jobs done · running DMGUPLOAD/2 281 s
+[run_gates] 17/24 jobs done · running DMGUPLOAD/2 311 s
+[run_gates] 17/24 jobs done · running DMGUPLOAD/2 341 s
+[run_gates] 17/24 jobs done · running DMGUPLOAD/2 371 s
+[run_gates] 17/24 jobs done · running DMGUPLOAD/2 401 s
+[run_gates] 17/24 jobs done · running DMGUPLOAD/2 431 s
+[run_gates] 17/24 jobs done · running DMGUPLOAD/2 461 s
+[run_gates] 18/24 jobs done · running DMGFLOATTO 15 s
+[run_gates] 18/24 jobs done · running DMGFLOATTO 45 s
+[run_gates] 18/24 jobs done · running DMGFLOATTO 75 s
+[run_gates] 19/24 jobs done · running DMGSKIN 28 s
+[run_gates] 19/24 jobs done · running DMGSKIN 58 s
+=== DMGSKIN ===
+  ok    app.js: the skin's break path (38 calls) runs only through brkGen / brkCage, each returning at once unless the damage state holds a broken member
+  160/160 checks
+GATE DMGSKIN: PASS
+=== DMGUPLOAD ===
+--- shard 0/3 (803.2 s) ---
+  cub FLY AGAIN after the crash (damage OFF): the crash {"br":0,"wreck":0,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; removed triangles at the crash 0 meshes, after Fly again []; hidden fresh 167 / after 167; members against their fold []; the wreck layer idle
+  ok    cub Fly again (damage OFF): every part back, nothing hidden or removed
+GATE DMGUPLOAD: PASS
+--- shard 1/3 (442.2 s) ---
+  cub: fold buffers checked fresh 44, after 44 (by class {"mesh":239,"still":7,"fold":44})
+  cub: the wreck objects at the crash {"twins":0,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+GATE DMGUPLOAD: PASS
+--- shard 2/3 (476.2 s) ---
+  cub Fly again: the wreck objects at the crash {"twins":21,"ws":0}, after {"twins":0,"ws":0,"extra":[]}
+  ok    cub Fly again (damage on): every part back, nothing hidden or removed
+GATE DMGUPLOAD: PASS
+=== DMGSETTLE ===
+(68 s; X 1 cm over / 6 under, Y 2 cm over / 25 under, debris 2 cm)
+Cub:
+  a trunk at 30 m/s, the centreline: 80 broken, 2 pieces at 15 s
+    piece CORE (96 nodes, 469.5 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.9 cm (MNTBR) - covering -39.0 cm (firewall), anything drawn -58.4 cm (cdfe3e7:cowl), fastest node 0.275 m/s
+    piece #92 (1 nodes, 7.8 kg; AXLEL): lowest node 0.0 cm (AXLEL) - covering - cm (null), anything drawn - cm (null), fastest node 0 m/s
+  ok    cub trunk-0: the crash flown finite
+  ok    cub trunk-0: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    cub trunk-0: every detached piece's lowest node on the ground ( cm; within +1 / -6)
+  ok    cub trunk-0: every detached piece's covering ON the ground, not over it ( cm; within +2 / -25)
+  ok    cub trunk-0: no island rides a loose piece (0): each went as a body
+  ok    cub trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  a trunk at 30 m/s, the wing 2.5 m out: 12 broken, 2 pieces at 15 s
+    piece CORE (93 nodes, 456.7 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -3.8 cm (WF) - covering -12.9 cm (c7d8792), anything drawn -12.9 cm (c7d8792:wing), fastest node 0.003 m/s
+    piece #48 (4 nodes, 20.6 kg; WF,WR): lowest node -0.1 cm (WF) - covering -26.5 cm (c8b95a2), anything drawn -26.5 cm (c8b95a2:wing), fastest node 0 m/s
+  ok    cub trunk-2.5: the crash flown finite
+  ok    cub trunk-2.5: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    cub trunk-2.5: every detached piece's lowest node on the ground (-0.1 cm; within +1 / -6)
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  ok    cub trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    cub trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  stand-in wheel+leg (31 points): 20/20 at rest, 20 held, its lowest drawn point -1.0..0.0 cm, the last asleep at 4.73 s
+  ok    cub wheel+leg: every drop at rest, held, on the ground
+  stand-in eng+prop (12 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 4.44 s
+  ok    cub eng+prop: every drop at rest, held, on the ground
+  stand-in cowl (26 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.2 s
+  ok    cub cowl: every drop at rest, held, on the ground
+  stand-in spinner (25 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.99 s
+  ok    cub spinner: every drop at rest, held, on the ground
+  stand-in pane (18 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.6 s
+  ok    cub pane: every drop at rest, held, on the ground
+Jodel:
+  a trunk at 30 m/s, the centreline: 32 broken, 2 pieces at 15 s
+    piece CORE (102 nodes, 464.1 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.4 cm (TW) - covering 32.0 cm (body), anything drawn 12.2 cm (woodFrame), fastest node 0.164 m/s
+    piece #97 (13 nodes, 5.6 kg; FIN,VF,VR,VX): lowest node -0.0 cm (VX) - covering -3.7 cm (c9aa4b0), anything drawn -4.1 cm (c9aa2ab:hinge), fastest node 0 m/s
+  ok    jodel trunk-0: the crash flown finite
+  ok    jodel trunk-0: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    jodel trunk-0: every detached piece's lowest node on the ground (-0.0 cm; within +1 / -6)
+  ok    jodel trunk-0: every detached piece's covering ON the ground, not over it (-3.7 cm; within +2 / -25)
+  ok    jodel trunk-0: no island rides a loose piece (0): each went as a body
+  ok    jodel trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  a trunk at 30 m/s, the wing 2.5 m out: 17 broken, 2 pieces at 15 s
+    piece CORE (102 nodes, 464.1 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.3 cm (TW) - covering 32.1 cm (body), anything drawn 30.7 cm (cb9c2cc:access), fastest node 0.445 m/s
+    piece #97 (13 nodes, 5.6 kg; FIN,VF,VR,VX): lowest node -0.0 cm (VX) - covering -3.7 cm (c9aa4b0), anything drawn -4.2 cm (c9aa2ab:hinge), fastest node 0 m/s
+  ok    jodel trunk-2.5: the crash flown finite
+  ok    jodel trunk-2.5: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    jodel trunk-2.5: every detached piece's lowest node on the ground (-0.0 cm; within +1 / -6)
+  ok    jodel trunk-2.5: every detached piece's covering ON the ground, not over it (-3.7 cm; within +2 / -25)
+  ok    jodel trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    jodel trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  stand-in wheel+leg (29 points): 20/20 at rest, 20 held, its lowest drawn point -0.8..0.0 cm, the last asleep at 6.39 s
+  ok    jodel wheel+leg: every drop at rest, held, on the ground
+  stand-in eng+prop (12 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.94 s
+  ok    jodel eng+prop: every drop at rest, held, on the ground
+  stand-in cowl (26 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.2 s
+  ok    jodel cowl: every drop at rest, held, on the ground
+  stand-in spinner (25 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.99 s
+  ok    jodel spinner: every drop at rest, held, on the ground
+  stand-in pane (18 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.6 s
+  ok    jodel pane: every drop at rest, held, on the ground
+metal Cessna:
+  a trunk at 30 m/s, the centreline: 105 broken, 5 pieces at 15 s
+    piece CORE (54 nodes, 979.9 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.8 cm (ENGL) - covering -49.1 cm (pillarCabin), anything drawn -49.1 cm (pillarCabin), fastest node 0.297 m/s
+    piece #12 (44 nodes, 56.4 kg; S3BL,S3BR,S3TL,S3TR,S4BL,S4BR): lowest node -0.2 cm (TPB) - covering -45.0 cm (taper), anything drawn -54.0 cm (cc8ccd2:access), fastest node 0.001 m/s
+    piece #97 (17 nodes, 8.9 kg; FIN,VF,VR,VX): lowest node -0.1 cm (VX) - covering -4.0 cm (c8b95a2), anything drawn -4.0 cm (c8b95a2:fin), fastest node 0 m/s
+    piece #115 (1 nodes, 13.6 kg; AXLER): lowest node 0.0 cm (AXLER) - covering - cm (null), anything drawn - cm (null), fastest node 0 m/s
+    piece #116 (1 nodes, 10.6 kg; TW): lowest node 0.0 cm (TW) - covering - cm (null), anything drawn - cm (null), fastest node 0 m/s
+  ok    metal trunk-0: the crash flown finite
+  ok    metal trunk-0: every detached piece still at 15 s (fastest 0.001 m/s)
+  ok    metal trunk-0: every detached piece's lowest node on the ground (-0.2, -0.1 cm; within +1 / -6)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+  ok    metal trunk-0: no island rides a loose piece (0): each went as a body
+  ok    metal trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  a trunk at 30 m/s, the wing 2.5 m out: 33 broken, 2 pieces at 15 s
+    piece CORE (56 nodes, 1004.1 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -1.8 cm (MNTTL) - covering -12.6 cm (c8b95a2), anything drawn -12.6 cm (c8b95a2:wing), fastest node 0.106 m/s
+    piece #12 (61 nodes, 65.4 kg; S3BL,S3BR,S3TL,S3TR,S4BL,S4BR): lowest node -0.4 cm (TPB) - covering -8.2 cm (c8b95a2), anything drawn -8.2 cm (c8b95a2:stab), fastest node 0.08 m/s
+  ok    metal trunk-2.5: the crash flown finite
+  FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+  ok    metal trunk-2.5: every detached piece's lowest node on the ground (-0.4 cm; within +1 / -6)
+  ok    metal trunk-2.5: every detached piece's covering ON the ground, not over it (-8.2 cm; within +2 / -25)
+  ok    metal trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    metal trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  stand-in wheel+leg (29 points): 20/20 at rest, 20 held, its lowest drawn point -0.9..0.0 cm, the last asleep at 6.68 s
+  ok    metal wheel+leg: every drop at rest, held, on the ground
+  stand-in eng+prop (12 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.94 s
+  ok    metal eng+prop: every drop at rest, held, on the ground
+  stand-in cowl (26 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.2 s
+  ok    metal cowl: every drop at rest, held, on the ground
+  stand-in spinner (25 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.99 s
+  ok    metal spinner: every drop at rest, held, on the ground
+  stand-in pane (18 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.6 s
+  ok    metal pane: every drop at rest, held, on the ground
+51 checks, 3 failed
+GATE DMGSETTLE: FAIL
+(exit code 1)
+=== DMGDRIVE ===
+  --    the teardown's internal damage (seeded, 15 %): AOPA, 2007 (the DEFORM doc §10.2's line: only 10-20 % of the engines torn down after a strike show internal damage) 10-20 % - a ratio for the bill, never a gate
+  162/162 checks
+GATE DMGDRIVE: PASS
+=== DMGNOSEOVER ===
+  ok    metal home 12 m/s (the 172 on its nosewheel): no strike, no nose contact, not damaged
+  52/52 checks
+GATE DMGNOSEOVER: PASS
+[run_gates] 20/24 jobs done · running DMGPAGEW 14 s
+[run_gates] 20/24 jobs done · running DMGPAGEW 44 s
+[run_gates] 20/24 jobs done · running DMGPAGEW 74 s
+[run_gates] 20/24 jobs done · running DMGPAGEW 104 s
+[run_gates] 20/24 jobs done · running DMGPAGEW 134 s
+[run_gates] 20/24 jobs done · running DMGPAGEW 164 s
+[run_gates] 20/24 jobs done · running DMGPAGEW 194 s
+[run_gates] 20/24 jobs done · running DMGPAGEW 224 s
+=== DMGPAGEW ===
+  the wreck lying, the last 2 s of 7 s more: {"frames":1319,"rested":1318,"why":{"moved":1,"unposed":0,"event":0,"recs":0,"bind":0,"tear":0,"wall":0,"flip":0},"cageMs":16.8,"cageMax":3.7,"secs":7,"win":2,"asked":127,"open":0,"loose":1,"looseHeld":1,"looseOpen":0}
+  ok    the worker's breaks on the page, the skin break and the debris ran there
+GATE DMGPAGEW: PASS
+[run_gates] 21/24 jobs done · running DMGWRECK 22 s
+[run_gates] 21/24 jobs done · running DMGWRECK 52 s
+[run_gates] 21/24 jobs done · running DMGWRECK 82 s
+=== DMGWRECK ===
+  ok    app.js: the wreck path (debris, the strike's drawing, the cockpit rule) only through wreckFrame, returning at once unless the damage state holds damage or an engine has seized
+  153/153 checks
+GATE DMGWRECK: PASS
+=== DMGLOOK ===
+PASS cub trunk-0 (7 s, broken 66, 219 event frames, slots 10 max 10) a. off = master: 0 record-events differ
+PASS cub trunk-0 (7 s, broken 66, 219 event frames, slots 10 max 10) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+FAIL cub trunk-0 (7 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 8.36 ms over 26 events (measure 5.4 ms once); stations {"whole":3,"unparted":6,"station":57}
+PASS cub trunk-0 (7 s, broken 66, 219 event frames, slots 10 max 10) d. the pose: 1 slots @82, 10 slots @191, 10 slots @300 - modes {"crack1":4,"stub3":2,"stub1":15}
+PASS cub trunk-2.5 (4 s, broken 10, 219 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS cub trunk-2.5 (4 s, broken 10, 219 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS cub trunk-2.5 (4 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.13 ms over 7 events (measure 1.7 ms once); stations {"whole":2,"unparted":2,"station":6}
+PASS cub trunk-2.5 (4 s, broken 10, 219 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS cub noseover (5 s, broken 18, 299 event frames, slots 1 max 1) a. off = master: 0 record-events differ
+PASS cub noseover (5 s, broken 18, 299 event frames, slots 1 max 1) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS cub noseover (5 s, broken 18, 299 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.07 ms over 7 events (measure 1.6 ms once); stations {"whole":9,"unparted":0,"station":9}
+PASS cub noseover (5 s, broken 18, 299 event frames, slots 1 max 1) d. the pose: 1 slots @78, 1 slots @219, 1 slots @360 - modes {"stub1":3}
+PASS cub taxi (3 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+PASS jodel trunk-0 (7 s, broken 26, 222 event frames, slots 1 max 1) a. off = master: 0 record-events differ
+PASS jodel trunk-0 (7 s, broken 26, 222 event frames, slots 1 max 1) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS jodel trunk-0 (7 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.49 ms over 4 events (measure 1.0 ms once); stations {"whole":16,"unparted":6,"station":4}
+PASS jodel trunk-0 (7 s, broken 26, 222 event frames, slots 1 max 1) d. the pose: 1 slots @81, 1 slots @191, 1 slots @300 - modes {"stub3":3}
+PASS jodel trunk-2.5 (6 s, broken 17, 219 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS jodel trunk-2.5 (6 s, broken 17, 219 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS jodel trunk-2.5 (6 s, broken 17, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.68 ms over 2 events (measure 0.6 ms once); stations {"whole":16,"unparted":0,"station":1}
+PASS jodel trunk-2.5 (6 s, broken 17, 219 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS jodel noseover (6 s, broken 5, 301 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS jodel noseover (6 s, broken 5, 301 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS jodel noseover (6 s, broken 5, 301 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.10 ms over 1 events (measure 0.4 ms once); stations {"whole":4,"unparted":0,"station":1}
+PASS jodel noseover (6 s, broken 5, 301 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS jodel taxi (4 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+PASS metal trunk-0 (10 s, broken 91, 223 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS metal trunk-0 (10 s, broken 91, 223 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS metal trunk-0 (10 s, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.75 ms over 19 events (measure 0.4 ms once); stations {"whole":34,"unparted":18,"station":39}
+PASS metal trunk-0 (10 s, broken 91, 223 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS metal trunk-2.5 (6 s, broken 27, 220 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS metal trunk-2.5 (6 s, broken 27, 220 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+FAIL metal trunk-2.5 (6 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 5.97 ms over 9 events (measure 0.1 ms once); stations {"whole":10,"unparted":4,"station":13}
+PASS metal trunk-2.5 (6 s, broken 27, 220 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS metal noseover (7 s, broken 11, 305 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS metal noseover (7 s, broken 11, 305 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS metal noseover (7 s, broken 11, 305 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.22 ms over 2 events (measure 0.3 ms once); stations {"whole":9,"unparted":0,"station":2}
+PASS metal noseover (7 s, broken 11, 305 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS metal taxi (5 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+(33 s)
+GATE DMGLOOK: FAIL
+(exit code 1)
+=== DMGHULL ===
+
+(42 runs in 154 s on 4 processes)
+GATE DMGHULL: PASS
+=== DMGPLOUGH ===
+
+(37 runs in 99 s on 4 processes)
+GATE DMGPLOUGH: PASS
+=== DMGFLOATTO ===
+
+(24 runs in 77 s on 4 processes)
+GATE DMGFLOATTO: PASS
+=== DMGCOMPOSITE ===
+  REPORT  trunk25: 149 broken, 0.7 kJ of member work, steel set 4, CRASHED (a wing member broke), back 0.00 m
+13/13 checks, 105 s
+GATE DMGCOMPOSITE: PASS
+[run_gates] 22/24 jobs done · running DMGSCUFF 16 s
+[run_gates] 22/24 jobs done · running DMGSCUFF 47 s
+=== DMGSCUFF ===
+  ok    the solver records the slide only behind DMG_ON (3 call sites)
+(116/116 checks, 55 s)
+GATE DMGSCUFF: PASS
+=== TAILSKIN ===
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  MEMBER: 42 cards, 171 tail skins; the alloy stab's member print 0.0011,0.03,0.12,0.3 (the wing's 0.0011,0.03,0.12,0.3)
+GATE TAILSKIN: PASS
+[run_gates] 23/24 jobs done · running DMGPOD 21 s
+=== DMGPOD ===
+  metal Cessna, a CARGO-ONLY pod (fittings for 9 g forward alone), gear up, 1.5 m/s: torn off, freight lost - slid 35.4 m, worn 0.01 mm, members set 16 / broken 16 of 22, groups [pod:mount], peak loads 1.9 / 2.1 / 2.7 / 2.5 kN; structural: DAMAGED - belly pod torn off at its fittings - slid 35 m, worn 0.0 mm; its freight LOST with it
+  58 checks, 0 failed (37 s)
+GATE DMGPOD: PASS
+
+──────── summary ────────
+PILOT     PASS   205.0 s  [3 shards]
+SKIN      PASS     2.3 s
+TREEHIT   PASS   238.7 s
+DMGWIND   PASS   536.9 s
+DMGCLUSTERS FAIL   432.9 s
+DMGSKIN   PASS    74.0 s
+DMGUPLOAD PASS   803.2 s  [3 shards]
+DMGSETTLE FAIL    67.9 s
+DMGDRIVE  PASS   532.3 s
+DMGNOSEOVER PASS    44.2 s
+DMGPAGEW  PASS   232.1 s
+DMGWRECK  PASS    95.3 s
+DMGLOOK   FAIL    32.7 s
+DMGHULL   PASS   154.3 s
+DMGPLOUGH PASS    98.8 s
+DMGFLOATTO PASS    77.6 s
+DMGCOMPOSITE PASS   104.7 s
+DMGSCUFF  PASS    55.4 s
+TAILSKIN  PASS   119.9 s
+DMGPOD    PASS    37.2 s
+total           3945.4 s
+wall            4850.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

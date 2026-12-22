@@ -1,0 +1,13 @@
+job: deform-w4-settle3, master side, half B (WORKER-4 helper 12, job 2)
+master SHA requested: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+git rev-parse HEAD (fresh detached worktree): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+build: cd flyDiy && node tools/build.js -> exit 0 (build f78a66a730ee); nothing committed from the checkout
+command (from flyDiy/), run DETACHED via setsid nohup <script> > nohup.log 2>&1 < /dev/null &:
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGWIND,DMGCLUSTERS,DMGSKIN,DMGUPLOAD,DMGSETTLE,DMGDRIVE,DMGNOSEOVER,DMGPAGEW,DMGWRECK,DMGLOOK,DMGHULL,DMGPLOUGH,DMGFLOATTO,DMGCOMPOSITE,DMGSCUFF,DMGPOD,TREEHIT,SKIN,TAILSKIN,PILOT > run.log 2>&1
+  (the same script then runs --only=UNIFY on this checkout, after this run ends; its results go to the stick branch)
+run_gates exit code: 1 (last line: "BATTERY: FAIL — never deliver red.")
+UTC start (build): 2026-12-22T18:19:23Z
+UTC start (gates): 2026-12-22T18:19:31Z
+UTC end: 2026-12-22T19:40:22Z
+nproc: 4
+node -v: v22.24.0

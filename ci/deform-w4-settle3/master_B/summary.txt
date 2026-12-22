@@ -1,0 +1,49 @@
+master_B on 8dec759d6: PASS 17 / FAIL 3 / NO VERDICT 0 of 20 gates
+
+Master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, node only, half B (the same 20 gates as card_B).
+Verdicts (from each gate's own GATE line in run.log; sharded gates print one GATE line per shard):
+GATE PILOT: PASS
+GATE PILOT: PASS
+GATE PILOT: PASS
+GATE SKIN: PASS
+GATE TREEHIT: PASS
+GATE DMGWIND: PASS
+GATE DMGCLUSTERS: FAIL
+GATE DMGSKIN: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGSETTLE: FAIL
+GATE DMGDRIVE: PASS
+GATE DMGNOSEOVER: PASS
+GATE DMGPAGEW: PASS
+GATE DMGWRECK: PASS
+GATE DMGLOOK: FAIL
+GATE DMGHULL: PASS
+GATE DMGPLOUGH: PASS
+GATE DMGFLOATTO: PASS
+GATE DMGCOMPOSITE: PASS
+GATE DMGSCUFF: PASS
+GATE TAILSKIN: PASS
+GATE DMGPOD: PASS
+
+FAIL rows, word for word:
+
+DMGCLUSTERS:
+[metal Cessna]
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+[Cessna floats]
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+[twin floatplane]
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.897 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+  93/96 checks
+
+DMGSETTLE:
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+  FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+51 checks, 3 failed
+
+DMGLOOK:
+FAIL cub trunk-0 (7 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 8.36 ms over 26 events (measure 5.4 ms once); stations {"whole":3,"unparted":6,"station":57}
+FAIL metal trunk-2.5 (6 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 5.97 ms over 9 events (measure 0.1 ms once); stations {"whole":10,"unparted":4,"station":13}
