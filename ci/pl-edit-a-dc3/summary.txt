@@ -1,5 +1,5 @@
-RUNNING pl-edit-a-dc3 on 8ae2cdc9c (claude/perf-editlocal-1): no GATE line yet
-rows printed so far: 22 (same as before: 0, DIFFER: 22)
+DONE pl-edit-a-dc3 on 8ae2cdc9c (claude/perf-editlocal-1): NO VERDICT (exit 137, no GATE INSTANTPICK line)
+rows printed so far: 25 (same as before: 0, DIFFER: 25)
 
 every DIFFER row, word for word:
   canopy         select now: whole (the sheet moved)  objects 1137/1137  DIFFER 3  (199 s)
@@ -24,3 +24,6 @@ every DIFFER row, word for word:
   winPilotPanel  check  now: whole (the sheet moved)  objects 1137/1137  DIFFER 871  (605 s)
   skylight       check  now: whole (the sheet moved)  objects 1150/1150  DIFFER 289  (621 s)
   doorOn         check  now: whole (the sheet moved)  objects 1153/1153  DIFFER 3  (468 s)
+  seatType       select now: release plan [crew(seatType) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1152/1152  DIFFER 3  (430 s)
+  seatLayout     check  now: release plan [crew(seatLayout) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 994/994  DIFFER 3  (425 s)
+  paxSeatType    select now: release plan [crew(paxSeatType) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1138/1138  DIFFER 3  (417 s)

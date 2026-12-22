@@ -5,3 +5,5 @@ commands: cd flyDiy && node tools/build.js (not committed) && node --max-old-spa
 run alone on WORKER-4 (heavy lock, light lane closed): nproc 4, 15 GiB, no swap; node v22.23.5
 start: 2026-12-22T17:17:36Z
 build exit 0 (2026-12-22T17:17:39Z)
+check exit 137; end: 2026-12-22T20:39:50Z
+git status --porcelain of the checkout after (never committed): 4 entries
