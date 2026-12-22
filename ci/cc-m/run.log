@@ -39,3 +39,9 @@ tools/flight_core.js (5226.1 KB), index.html (21219.8 KB), dev.html (153.2 KB), 
 [run_gates] 1/34 jobs done · running INSTANT 1021 s, ROUNDTRIP 380 s
 [run_gates] 1/34 jobs done · running INSTANT 1051 s, ROUNDTRIP 410 s
 [run_gates] 2/34 jobs done · running ROUNDTRIP 440 s, STOL 11 s
+[run_gates] 2/34 jobs done · running ROUNDTRIP 470 s, STOL 41 s
+[run_gates] 2/34 jobs done · running ROUNDTRIP 500 s, STOL 71 s
+[run_gates] 2/34 jobs done · running ROUNDTRIP 530 s, STOL 101 s
+[run_gates] 2/34 jobs done · running ROUNDTRIP 560 s, STOL 131 s
+[run_gates] 2/34 jobs done · running ROUNDTRIP 590 s, STOL 161 s
+[run_gates] 2/34 jobs done · running ROUNDTRIP 620 s, STOL 191 s
