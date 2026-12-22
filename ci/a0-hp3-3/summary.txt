@@ -12,6 +12,7 @@ LINE 04/26 start 10:23:32, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 04 exit 0, 3 s | 14 GATE lines, 0 FAIL
 LINE 05/26 start 10:23:37, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONLIVE,PANEL,GENPAIRS,WIRES,PROPFIT,WORKBENCH,TECH,ANIMALS,FLAPS,PLOTQUERY,FLOATLETTERS,GEO,BUILD,DEPOSITCOST
 LINE 05 exit 0, 16 s | 14 GATE lines, 0 FAIL
+LINE 06/26 start 10:23:56, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FARSLOTS,LIVERYSTICKERS,DEFAULT,PWA,MISSIONS,MUDCOAT,FRAMES,SPITFIX,GFXLOOK,PRICE,NAMES,PLANEFICHE,SPAWNSEAT,WINDRASTER
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -49,20 +50,20 @@ LINE 05 exit 0, 16 s | 14 GATE lines, 0 FAIL
   GEO              PASS       line 05: GATE GEO: PASS
   BUILD            PASS       line 05: GATE BUILD: PASS
   DEPOSITCOST      PASS       line 05: GATE DEPOSITCOST: PASS
-  FARSLOTS         NOT RUN YET (line 06)
-  LIVERYSTICKERS   NOT RUN YET (line 06)
-  DEFAULT          NOT RUN YET (line 06)
-  PWA              NOT RUN YET (line 06)
-  MISSIONS         NOT RUN YET (line 06)
-  MUDCOAT          NOT RUN YET (line 06)
-  FRAMES           NOT RUN YET (line 06)
-  SPITFIX          NOT RUN YET (line 06)
-  GFXLOOK          NOT RUN YET (line 06)
-  PRICE            NOT RUN YET (line 06)
-  NAMES            NOT RUN YET (line 06)
-  PLANEFICHE       NOT RUN YET (line 06)
-  SPAWNSEAT        NOT RUN YET (line 06)
-  WINDRASTER       NOT RUN YET (line 06)
+  FARSLOTS         RUNNING    (line 06)
+  LIVERYSTICKERS   RUNNING    (line 06)
+  DEFAULT          RUNNING    (line 06)
+  PWA              RUNNING    (line 06)
+  MISSIONS         RUNNING    (line 06)
+  MUDCOAT          RUNNING    (line 06)
+  FRAMES           RUNNING    (line 06)
+  SPITFIX          RUNNING    (line 06)
+  GFXLOOK          RUNNING    (line 06)
+  PRICE            RUNNING    (line 06)
+  NAMES            RUNNING    (line 06)
+  PLANEFICHE       RUNNING    (line 06)
+  SPAWNSEAT        RUNNING    (line 06)
+  WINDRASTER       RUNNING    (line 06)
   AA               NOT RUN YET (line 07)
   CLOUDGHOST       NOT RUN YET (line 07)
   CABIN            NOT RUN YET (line 07)

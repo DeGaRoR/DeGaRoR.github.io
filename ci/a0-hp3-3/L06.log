@@ -1,0 +1,10 @@
+[run_gates] 4/14 jobs done · running MISSIONS 9 s, NAMES 2 s
+=== WINDRASTER ===
+GATE WINDRASTER: PASS
+=== FARSLOTS ===
+ok   7 checks
+GATE FARSLOTS: PASS
+=== SPAWNSEAT ===
+22 checks, 0 failed
+GATE SPAWNSEAT: PASS
+[run_gates] 8/14 jobs done · running NAMES 32 s, DEFAULT 5 s
