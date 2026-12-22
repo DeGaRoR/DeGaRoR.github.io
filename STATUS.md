@@ -1,23 +1,32 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T08:34:28Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.49 2.94 2.67
+- State: ALIVE. Updated: 2026-12-22T08:53:55Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 9.02 7.46 6.10
 
 ## Running now (here)
-- labend-6 (* Pilot; the ready lab-nearest-end-1, A0's Lab fast-track: LANDING, first) ref=c2725ff60, no build, 8 gates --jobs=2, started 08:33Z -> claude/ci-results-labend-6
-- skis-tr3 (A0-SKIS) ref=58211289f [build, uncommitted] _skis_ardent land legs, powder first, started 08:32Z -> claude/ci-results-skis-tr3
-- deform-fichebench-a (Deform, WS-505) ref=8eed46b8c [build]: FICHEBENCH done (GATE FICHEBENCH: FAIL (4)), PHYSPAGES / MEDIA running -> claude/ci-results-deform-fichebench-a
+- skis-tr3 (A0-SKIS) ref=58211289f [build, uncommitted] land legs, powder first, started 08:32Z -> claude/ci-results-skis-tr3
+- skis-tr4 (A0-SKIS, with A0's word; beside tr3 as asked) ref=f4acb3d52 [build, uncommitted] land legs, started 08:58Z -> claude/ci-results-skis-tr4
+- labend-6 UNIFY re-run alone (see the runner bug below), same worktree, ONLY unset -> claude/ci-results-labend-6 (unify.log)
+- then labend-2 UNIFY re-run alone on 0f09fefae [build], ONLY unset -> claude/ci-results-labend-2 (unify_rerun.log)
+- deform-fichebake-a (Deform, WS-505) ref=8eed46b8c [build] fiche_physics_bake --jobs 2 -> claude/ci-results-deform-fichebake-a
+- deform-bench22-a (Deform, WS-505, the 'before' table) origin/master 8dec759d6 [build] -> claude/ci-results-deform-bench22-a
+
+## RUNNER BUG found 08:58Z (WORKER-10's own): the gate list leaked into the gates' environment as ONLY=<list>
+- My custom-command template passed ONLY=<gate list> as an environment variable (for my summarizer). _unify_check.js and _glide_check.js read process.env.ONLY as a ROW filter, so UNIFY ran only its TABLE rows.
+- Hit: labend-6 (UNIFY: 4 shards TABLE only) and labend-2 (UNIFY: 4 shards TABLE only). Their UNIFY PASS is NOT a verdict on the flight rows; both summaries say so; both re-run alone with ONLY unset (above). No other job of mine ran UNIFY or GLIDE with that variable (all my out branches checked). No other gate reads ONLY.
+- Fixed: the variable is now SUMONLY in the template and in every job still queued.
 
 ## INCIDENT ~07:25Z: disk full (98%, the session's disk allowance spent by finished worktrees)
 - Lost to it: deform-buildtime-a (its worktree was never made, so the probe ran in the wrong folder; output lost), a0-boathull-keel2 and deform-buildtime-b (worktree add failed), skis-tr2 ("cd: flyDiy: No such file").
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
 ## Local queue (lane A, in order)
-1. deform-mount310-a (Deform, WS-505; short, ahead of fichebake as asked) ref=74af347f0 [build] -> claude/ci-results-deform-mount310-a
-2. deform-fichebake-a (Deform, WS-505) ref=8eed46b8c [build] -> claude/ci-results-deform-fichebake-a
-3. ninefl-1 (* Pilot, for A0-SKIS) ref=23073a516 (claude/nine-strips-flare) [build] 8 gates --jobs=2 (APSIMTIME vetted: sim time, no wall-clock limit) -> claude/ci-results-ninefl-1
-4. roster-base P3 ref=801e13aac [build] -> claude/ci-results-roster-base-p3   (back here: its helper declined a second job)
-5. thrplate-1 + ws498-1 (* Planes), side by side -> claude/ci-results-thrplate-1, claude/ci-results-ws498-1   (back here: its helper declined a second job)
+1. ninefl-1 (* Pilot, for A0-SKIS) ref=23073a516 (claude/nine-strips-flare) [build] 8 gates --jobs=2, after fichebake (APSIMTIME vetted: sim time, no wall-clock limit; UNIFY will run with ONLY unset) -> claude/ci-results-ninefl-1
+2. roster-base P3 ref=801e13aac [build] -> claude/ci-results-roster-base-p3   (back here: its helper declined a second job)
+3. thrplate-1 + ws498-1 (* Planes), side by side -> claude/ci-results-thrplate-1, claude/ci-results-ws498-1   (back here: its helper declined a second job)
+
+## Not run (already landed elsewhere)
+- dc3v3-pics (A0): WORKER-7 pushed complete results on the SAME SHA a7ba2a271 at 08:48Z (claude/ci-results-dc3v3-pics: PLANELISTS PASS, MEDIA FAIL, PLANEFICHE PASS, BETA SKIPPED-BROWSER). "Whichever lands first": not re-run here, no -pics2. Say so if a second run is wanted (BETA would be SKIPPED-BROWSER here too).
 
 ## Running on helper cloud sessions (spawned by WORKER-10: 5 of the 5 allowed; no more will be spawned)
 - roster-base P1 -> claude/ci-results-roster-base-p1
@@ -29,6 +38,10 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- labend-6 (* Pilot, LANDING) c2725ff60, no build: 6 PASS (TESTFIELD, LABEND, ONEWAYLAND, UNIFY*, BUILT, COMMITHYGIENE), 2 FAIL (LINEUP 6 rows - jolene w17/w18/HOME cub; TAKEOFF 1 row - turn-around cub East Point), 0 NO VERDICT. *UNIFY ran TABLE only on all 4 shards (runner bug above): re-run running -> claude/ci-results-labend-6
+- deform-fichebench-a  8eed46b8c: FICHEBENCH FAIL (4 rows: cub/jodel/floats/twinFloats PAGE (phone) does not lead with "Held 5.7 g with nothing bent"), PHYSPAGES PASS, MEDIA PASS -> claude/ci-results-deform-fichebench-a
+- deform-fichebench-b  2e60f9617: GATE FICHEBENCH: PASS -> claude/ci-results-deform-fichebench-b
+- deform-mount310-a, deform-capped310-a  74af347f0: probes, exit 0, whole output in each summary -> claude/ci-results-deform-mount310-a, claude/ci-results-deform-capped310-a
 - cc-m ROUNDTRIP re-run alone: GATE ROUNDTRIP: FAIL (5 rows: roll-outs 1 and 3 run a step / link; 23 MB uploaded in the first 40 frames, under 16 wanted) -> claude/ci-results-cc-m (rerun/summary.txt, with the INSTANT re-run: FAIL, 4 rows DIFFER). cc-m final: 27 PASS + 4 FAIL (DESIGNCHECK, JOINPARITY, INSTANT, ROUNDTRIP), 0 NO VERDICT left, BETA SKIPPED-BROWSER.
 - deform-twocert-a  74af347f0 [build] twocert probe on the Baron: probe exit 0 -> claude/ci-results-deform-twocert-a
 - deform-buildtime-b  c5fa383ed: exit 0, the four tailStrength lines x 2 rounds with the load beside them -> claude/ci-results-deform-buildtime-b
