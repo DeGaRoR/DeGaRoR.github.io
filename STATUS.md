@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T07:41:43Z (UTC)
+- updated: 2026-12-22T07:41:45Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-boathull-diag2 (A0 Integration (A0-BOAT, first in line; runs beside openfus1-gates-b: ~3 min, node only); ref 7454666e2)
-- last progress: 2026-12-22T07:41:43Z a0-boathull-diag2: DONE
+- running: none
+- last progress: 2026-12-22T07:41:45Z a0-boathull-diag2 finished
 
 ## Queue (in order)
 1. dc3v3-pics (A0 Integration): a7ba2a271 [build]; PLANELISTS,MEDIA,PLANEFICHE (BETA SKIPPED-BROWSER); out claude/ci-results-dc3v3-pics. Starts after openfus1-gates-b.
@@ -20,6 +20,7 @@
 - a0-boathull-diag: DONE a0-boathull-diag on b320dd867: 1 commands run (exit codes below) -> claude/ci-results-a0-boathull-diag
 - a0-boathull-svg (A0-BOATHULL, run by the helper WORKER-6c, checked here): DONE on 2ebd38900 (HEAD checked, no build). G1-G3 exit 0. 20 BOAT_KEEL_SIDE lines: after/ gaps -3.1..0.1 cm, before/ gaps 55.5..59.2 cm (superpetrel 0.1 cm both). 20 SVGs in after/ and before/. _cage_join.js restored clean -> claude/ci-results-a0-boathull-svg
 - a0-rt-fix-3 (A0, run by the helper WORKER-6c, checked here): DONE on c4c17a7b0, side B origin/master 8dec759d6 (HEAD checked). A: PHONETRIP PASS / BOOTLIFT FAIL ("hard = 1 ms from the world on - never lifted while steps land", hard timeout, 2 virtual s) / INSTANT FAIL (4 row(s) differ: paxLen, halfW, roofY, noseDroop deformed 4/4). B (master): the same 3 verdicts, the same BOOTLIFT row -> claude/ci-results-a0-rt-fix-3
+- a0-boathull-diag2: DONE a0-boathull-diag2 on 7454666e2: 1 commands run (exit codes below) -> claude/ci-results-a0-boathull-diag2
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
