@@ -1,0 +1,24 @@
+DONE  branch: COMMITHYGIENE PASS / CREWSKIN FAIL / BUILT PASS (2 PASS, 1 FAIL, 0 NO VERDICT); selftest row: branch FAIL, master ok
+
+NOT AS EXPECTED on the branch: expected 'branch row 1 ok + selftest ok'. Row 1 is ok; the selftest row FAILs. Its part is now edFloor (nearest point 0.3 mm to the skin); moved 8 mm outboard it reads 3.6 mm out, 194/680 out, and the row is still FAIL. Master is as expected (row 1 FAIL, 10 out; selftest ok on edCtl, 5.4 mm).
+
+== branch bd1b477c2 (built build 0757f4c44ae9), run_gates GATE lines, word for word:
+GATE COMMITHYGIENE: PASS
+GATE CREWSKIN: FAIL
+GATE BUILT: PASS
+CREWSKIN FAIL rows, word for word:
+  FAIL Cub selftest: edFloor<cageLayer:crew (its nearest point 0.3 mm to the skin) moved 8 mm outboard is found out  (edFloor<cageLayer:crew 3.6 mm, 194/680 out, z 0.28..2.35, y -0.59..-0.45, |x| 0.316)
+
+== branch _crewskin_check.js --selftest (crewskin_branch.txt), whole:
+  ok   Cub: the crew layer and the outer skin were read  (281 crew meshes, 2970 skin triangles)
+  ok   Cub: no crew part stands out through the outer skin by more than 2 mm
+  FAIL Cub selftest: edFloor<cageLayer:crew (its nearest point 0.3 mm to the skin) moved 8 mm outboard is found out  (edFloor<cageLayer:crew 3.6 mm, 194/680 out, z 0.28..2.35, y -0.59..-0.45, |x| 0.316)
+GATE CREWSKIN: FAIL
+## exit 1
+
+== master 8dec759d6 + the branch's two files, _crewskin_check.js --selftest (crewskin_master.txt), whole:
+  ok   Cub: the crew layer and the outer skin were read  (281 crew meshes, 2970 skin triangles)
+  FAIL Cub: no crew part stands out through the outer skin by more than 2 mm  (10 out: edCtl<cageLayer:crew 5.4 mm, 4/8 out, z 1.92..1.93, y -0.07..-0.05, |x| 0.364 | edCtl<cageLayer:crew 5.2 mm, 4/8 out, z 1.92..1.94, y -0.07..-0.06, |x| 0.364 | edCtl<cageLayer:crew 4.9 mm, 4/8 out, z 1.93..1.94, y -0.08..-0.06, |x| 0.364 | edCtl<cageLayer:crew 4.6 mm, 4/8 out, z 1.93..1.95, y -0.08..-0.07, |x| 0.364 | edCtl<cageLayer:crew 4.3 mm, 4/8 out, z 1.94..1.95, y -0.09..-0.08, |x| 0.364 | edCtl<cageLayer:crew 4 mm, 4/8 out, z 1.94..1.96, y -0.1..-0.08, |x| 0.364 | +4 more)
+  ok   Cub selftest: edCtl<cageLayer:crew (its nearest point 5.4 mm to the skin) moved 8 mm outboard is found out  (edCtl<cageLayer:crew 21.9 mm, 4/8 out, z 1.92..1.93, y -0.07..-0.05, |x| 0.372 | edCtl<cageLayer:crew 5.2 mm, 4/8 out, z 1.92..1.94, y -0.07..-0.06, |x| 0.364 | edCtl<cageLayer:crew 4.9 mm, 4/8 out, z 1.93..1.94, y -0.08..-0.06, |x| 0.364 | edCtl<cageLayer:crew 4.6 mm, 4/8 out, z 1.93..1.95, y -0.08..-0.07, |x| 0.364 | edCtl<cageLayer:crew 4.3 mm, 4/8 out, z 1.94..1.95, y -0.09..-0.08, |x| 0.364 | edCtl<cageLayer:crew 4 mm, 4/8 out, z 1.94..1.96, y -0.1..-0.08, |x| 0.364 | +4 more)
+GATE CREWSKIN: FAIL
+## exit 1

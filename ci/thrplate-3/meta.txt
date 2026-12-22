@@ -1,0 +1,10 @@
+job thrplate-3 (from * Planes · fleet fixes)
+branch HEAD bd1b477c2baf31ac6e87a8d13d5d12c30dcdb79c
+master HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD checks: branch bd1b477c2baf31ac6e87a8d13d5d12c30dcdb79c match; master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 match
+start 2026-12-22T19:10:40Z
+end 2026-12-22T19:13:16Z
+branch build: node flyDiy/tools/build.js -> exit 0, build 0757f4c44ae9 (not committed)
+branch cmds (from flyDiy/): node tools/run_gates.js --no-build --jobs=2 --verbose --only=CREWSKIN,COMMITHYGIENE,BUILT ; node tools/_crewskin_check.js --selftest > crewskin_branch.txt
+master side: worktree of 8dec759d6 (committed build, not rebuilt); git checkout bd1b477c2 -- flyDiy/tools/_crewskin_check.js flyDiy/tools/_crewskin_probe.js (master_laid_in.txt); from flyDiy/: node tools/_crewskin_check.js --selftest > crewskin_master.txt
+ran at nice 10 on WORKER-5's machine beside pl-aero-g1 and ws526-to-1; nproc 4; node v22.23.5
