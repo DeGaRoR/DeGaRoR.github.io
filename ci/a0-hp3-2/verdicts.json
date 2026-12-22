@@ -1226,7 +1226,12 @@
  {
   "id": "RETRACT",
   "line": 16,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE RETRACT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SIMWORKER-FLOAT",

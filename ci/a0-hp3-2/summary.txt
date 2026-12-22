@@ -1,4 +1,4 @@
-COUNTS 97 PASS / 14 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 7 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 98 PASS / 14 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 6 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 PACKINPUTS       line4  PASS
     GATE PACKINPUTS: PASS
@@ -312,7 +312,8 @@ TAXICLEAR        line15  FAIL
     row:   FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
     row:   FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
     row:   FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
-RETRACT          line16  PENDING
+RETRACT          line16  PASS
+    GATE RETRACT: PASS
 SIMWORKER-FLOAT  line17  PENDING
 HITBOX           line18  PENDING
 RECDIVERGE       line19  PENDING
