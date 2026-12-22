@@ -97,6 +97,7 @@ NACELLE          PASS       line 5
     GATE NACELLE: PASS
 SCENERYED        FAIL       line 5
     GATE SCENERYED: FAIL (1)
+    |   ! 20b ...and with Metlakatla put back under 2500 ms (3112 ms, 442 plots; 3.95 s before G3081 on the flight world)
 ONEWAYLAND       PASS       line 5
     GATE ONEWAYLAND: PASS
 HOTHIGH          PASS       line 5
