@@ -2,3 +2,9 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 260 revisions left to test after this (roughly 8 steps)
 [3a2f5d91d3c9f22886bc59a3e00da8b54d7dd587] L32g: re-trigger Pages (deploy of c09b63f54 hit GitHub's 10 min timeout; no change)
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 129 revisions left to test after this (roughly 7 steps)
+[eae624e1410af45c30e46c6dd63b69f9dee58b86] PHONE-1b (built): index.html, dev.html, sw.js, version.json built from the knee-fix merge
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 64 revisions left to test after this (roughly 6 steps)
+[af8116aa9b1c2151f42e7b3d443410fc53933574] train L31b (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 2f0d5dd28
+running 'bash' '/tmp/reds-bis/step.sh'

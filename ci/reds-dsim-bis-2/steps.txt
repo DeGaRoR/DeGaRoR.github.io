@@ -3,3 +3,5 @@ c2d1b7081 exit 1 | 2026-12-12 HANDOVER: hotfix 165 - no sky textures, the car fi
 46388ff18 exit 1 | 2026-12-10 HANDOVER: hotfix 163 - the ground cover at speed, STOL's record, BUILD green
 d7e181f4e exit 0 | 2026-10-25 train L25c (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 6ff6c5c68
 4596a3d75 exit 1 | 2026-11-15 train L40d: merge origin/claude/ready/petrel-skin-livery
+3a2f5d91d exit 1 | 2026-11-06 L32g: re-trigger Pages (deploy of c09b63f54 hit GitHub's 10 min timeout; no change)
+eae624e14 exit 0 | 2026-11-03 PHONE-1b (built): index.html, dev.html, sw.js, version.json built from the knee-fix merge
