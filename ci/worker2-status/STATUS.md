@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 18:13Z
+# WORKER-2 status, 2026-12-22 18:23Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -672,6 +672,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 17:50 check: a0-hp3-4 base runs B09, B11, B13, B14 pushed; B06, B08 also done; B15 (TAILWHEEL, DMGGEAR, DESTTO, APSMOOTH) running since 17:13, then B16 (ARCHETYPES) last. HELPER-G reds-full8d-2 line 15/16 (PASS 70 / FAIL 6). HELPER-C still in dc3v3-b
 - heatnet-4 (* Engines heat: build, then HEATNET,COOL,COWL,JOIN,JOINPARITY,ARCHETYPES --jobs=2 --verbose at 4096 MB, on e207beebc claude/engines-heat-wip) queued here after rufusw1-2 (order here: a0-hp3-4 base step, ws519-shots, rufusw1-2, heatnet-4); the full verbose log (L01.log, HEATNET's REPORT lines) and summary.txt with every FAIL row will be pushed
 - HELPER-C dc3v3-b: its one line hit b1.sh's 4 h cap at 26/32 gates (18:11Z); run_gates prints no GATE lines until the end, so all 30 gates now rerun alone (--jobs=1): several more hours. dc3v3-n will run with the line cap raised to 10 h (kit ced2d31bb, B1CAP) so it is not lost the same way
+- reds-full8d-2 DONE on HELPER-G: claude/ci-results-reds-full8d-2 b648bdd9: REDS FULL 2 DONE  PASS 75 / FAIL 8 / NO VERDICT 0. FAIL: SLOPE, JOINPARITY, MISSIONFEAS, WINGFLEX, UNIFY, APSMOOTH, BOOTLIFT, INSTANT (rows word for word in summary.txt). No gate refused SwiftShader, no memory kills, no reruns. Lines 4, 9 and 14 were each cut once (a restart, the 2 h task cap) and redone in full. HELPER-G finished
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
