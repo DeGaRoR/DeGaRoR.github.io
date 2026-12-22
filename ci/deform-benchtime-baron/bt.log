@@ -1,0 +1,8 @@
+### round 1 fix
+TIME baron_2026-12-20.json                        median 1425 ms (min 1023, max 1592) | BROKE UP at 5.6 g
+### round 1 base
+TIME baron_2026-12-20.json                        median 257 ms (min 232, max 416) | BROKE UP at 2.2 g
+### round 2 fix
+TIME baron_2026-12-20.json                        median 1220 ms (min 1107, max 1366) | BROKE UP at 5.6 g
+### round 2 base
+TIME baron_2026-12-20.json                        median 326 ms (min 244, max 571) | BROKE UP at 2.2 g

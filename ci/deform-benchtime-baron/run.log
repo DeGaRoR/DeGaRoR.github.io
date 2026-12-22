@@ -1,0 +1,11 @@
+### load at start: 8.50 9.08 8.27 7/251 24002 (nproc 4); a timing probe, no limit, on a shared busy machine: fix and base interleaved
+### round 1 fix
+TIME baron_2026-12-20.json                        median 1425 ms (min 1023, max 1592) | BROKE UP at 5.6 g
+### round 1 base
+TIME baron_2026-12-20.json                        median 257 ms (min 232, max 416) | BROKE UP at 2.2 g
+### round 2 fix
+TIME baron_2026-12-20.json                        median 1220 ms (min 1107, max 1366) | BROKE UP at 5.6 g
+### round 2 base
+TIME baron_2026-12-20.json                        median 326 ms (min 244, max 571) | BROKE UP at 2.2 g
+### load at end: 8.35 8.96 8.27 8/255 24178
+### command exit 0
