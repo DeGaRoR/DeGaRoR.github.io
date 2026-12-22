@@ -1,0 +1,119 @@
+labback-3 @ 487066681a0e: BATTERY FAIL - 5 gates FAIL (TAXICLEAR, TOUR, ALTIPORT, UNIFY, LINEUP), 5 PASS (ONEWAYLAND, TESTFIELD, LABEND, COMMITHYGIENE, BUILT); UNIFY flight rows: 10 (no shard TABLE-only)
+
+Verdicts per gate/shard (from each gate's own "GATE <ID>: PASS|FAIL" line in run.log):
+  TAXICLEAR shard 0/4: GATE TAXICLEAR: FAIL (9)
+  TAXICLEAR shard 1/4: GATE TAXICLEAR: FAIL (1)
+  TAXICLEAR shard 2/4: GATE TAXICLEAR: FAIL (1)
+  TAXICLEAR shard 3/4: GATE TAXICLEAR: PASS
+  TOUR shard 0/4: GATE TOUR: FAIL (2)
+  TOUR shard 1/4: GATE TOUR: FAIL (4)
+  TOUR shard 2/4: GATE TOUR: FAIL (1)
+  TOUR shard 3/4: GATE TOUR: PASS
+  ALTIPORT shard 0/4: GATE ALTIPORT: FAIL (2)
+  ALTIPORT shard 1/4: GATE ALTIPORT: FAIL (2)
+  ALTIPORT shard 2/4: GATE ALTIPORT: FAIL (4)
+  ALTIPORT shard 3/4: GATE ALTIPORT: PASS
+  UNIFY shard 0/4: GATE UNIFY: FAIL
+  UNIFY shard 1/4: GATE UNIFY: FAIL
+  UNIFY shard 2/4: GATE UNIFY: FAIL
+  UNIFY shard 3/4: GATE UNIFY: FAIL
+  LINEUP: GATE LINEUP: FAIL (6)
+  ONEWAYLAND: GATE ONEWAYLAND: PASS
+  TESTFIELD: GATE TESTFIELD: PASS
+  LABEND: GATE LABEND: PASS
+  COMMITHYGIENE: GATE COMMITHYGIENE: PASS
+  BUILT: GATE BUILT: PASS
+
+FAIL rows, word for word (run.log line: row):
+  [TAXICLEAR]
+  --- shard 0/4 (304.1 s) ---
+  140: FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  145:   FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  146:   FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  147:   FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  148:   FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  149:   FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  150:   FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  151:   FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  152:   FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  --- shard 1/4 (266.2 s) ---
+  163:   FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  --- shard 2/4 (348.4 s) ---
+  176:   FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  --- shard 3/4 (632.1 s) ---
+  [TOUR]
+  --- shard 0/4 (1352.9 s) ---
+  314:   FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+  315:   FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.7 m (the hold 110 m in))
+  --- shard 1/4 (1069.9 s) ---
+  323:   FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+  324:   FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: a fus member broke; yield: 185 member(s) yielded (first: {"beam":122,"cls":"fus","t":915.2679011539362}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 915.2); dent: the airframe dented)
+  325:   FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+  326:   FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+  --- shard 2/4 (425.1 s) ---
+  334:   FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
+  --- shard 3/4 (462.5 s) ---
+  [ALTIPORT]
+  --- shard 0/4 (509.5 s) ---
+  350:   FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  351:   FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+  --- shard 1/4 (536.4 s) ---
+  360:   FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+  362:   FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 193 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.9146396235506}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 2 nodes))
+  --- shard 2/4 (161.5 s) ---
+  371:   FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+  372:   FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1155,"breaks":53,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1155 member(s) yielded (first: {"beam":392,"cls":"tail","t":381.87152779300385}); break: 53 member(s) broke; prop-strike: the propeller struck (ground, t 376.6); dent: the airframe dented; obstacle: a node inside an obstacle on 18 steps (max 18 nodes))
+  373:   FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1155 member(s) yielded (first: {"beam":392,"cls":"tail","t":381.87152779300385}); break: 53 member(s) broke; prop-strike: the propeller struck (ground, t 376.6); dent: the airframe dented; obstacle: a node inside an obstacle on 18 steps (max 18 nodes))
+  374:   FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 850.9 m MSL, 1650.1 m out)
+  --- shard 3/4 (122.7 s) ---
+  [UNIFY]
+  --- shard 0/4 (701.9 s) ---
+  394: FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+  395: FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+  --- shard 1/4 (320.5 s) ---
+  407: FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+  --- shard 2/4 (132.1 s) ---
+  420: FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+  --- shard 3/4 (145.2 s) ---
+  432: FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+  [LINEUP]
+  439: FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  440:   FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  441:   FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  442:   FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  443:   FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  444:   FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.26 m, 3.53 deg
+  [ONEWAYLAND]
+  [TESTFIELD]
+  [LABEND]
+  [COMMITHYGIENE]
+  [BUILT]
+
+UNIFY family counts per shard (rows starting 'ok   <FAMILY> ' / 'FAIL <FAMILY> '):
+  shard 0/4: TABLE(ok) TABLE(ok) TABLE(ok) TABLE(ok) TABLE(ok) STRIP(FAIL) TAIL(FAIL) EMERG(ok)
+  shard 1/4: TABLE(ok) TABLE(ok) TABLE(ok) TABLE(ok) TABLE(ok) STRIP(FAIL) GLIDE(ok) ARCH(ok)
+  shard 2/4: TABLE(ok) TABLE(ok) TABLE(ok) TABLE(ok) TABLE(ok) STRIP(FAIL) GLIDE(ok)
+  shard 3/4: TABLE(ok) TABLE(ok) TABLE(ok) TABLE(ok) TABLE(ok) STRIP(FAIL) EMERG(ok)
+  shard 0/4: TABLE 5, STRIP 1 (FAIL), TAIL 1 (FAIL), EMERG 1 (ok)  -> flight rows 3
+  shard 1/4: TABLE 5, STRIP 1 (FAIL), GLIDE 1 (ok), ARCH 1 (ok)    -> flight rows 3
+  shard 2/4: TABLE 5, STRIP 1 (FAIL), GLIDE 1 (ok)                 -> flight rows 2
+  shard 3/4: TABLE 5, STRIP 1 (FAIL), EMERG 1 (ok)                 -> flight rows 2
+  shards that printed ONLY TABLE: none
+  total flight rows: 10 (5 FAIL: STRIP x4, TAIL x1; 5 ok: EMERG x2, GLIDE x2, ARCH x1)
+
+Summary table (run_gates' own):
+──────── summary ────────
+TAXICLEAR FAIL   632.1 s  [4 shards]
+TOUR      FAIL  1352.9 s  [4 shards]
+ALTIPORT  FAIL   536.4 s  [4 shards]
+UNIFY     FAIL   701.9 s  [4 shards]
+LINEUP    FAIL   313.6 s
+ONEWAYLAND PASS   121.2 s
+TESTFIELD PASS    88.6 s
+LABEND    PASS   105.2 s
+COMMITHYGIENE PASS     4.5 s
+BUILT     PASS     4.4 s
+total           3860.8 s
+wall            4143.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
