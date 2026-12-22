@@ -143,3 +143,9 @@
 [run_gates] 6/15 jobs done · running DMGSETTLE 146 s
 [run_gates] 7/15 jobs done · running DMGDAMP 24 s, HITBOX 24 s
 [run_gates] 7/15 jobs done · running DMGDAMP 54 s, HITBOX 54 s
+[run_gates] 7/15 jobs done · running DMGDAMP 84 s, HITBOX 84 s
+[run_gates] 8/15 jobs done · running HITBOX 114 s, TAXICLEAR/0 2 s
+[run_gates] 8/15 jobs done · running HITBOX 144 s, TAXICLEAR/0 32 s
+[run_gates] 8/15 jobs done · running HITBOX 174 s, TAXICLEAR/0 62 s
+[run_gates] 8/15 jobs done · running HITBOX 204 s, TAXICLEAR/0 92 s
+[run_gates] 8/15 jobs done · running HITBOX 234 s, TAXICLEAR/0 122 s
