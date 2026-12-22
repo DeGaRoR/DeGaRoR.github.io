@@ -35,4 +35,5 @@ f4aa1428e8efb5a01ade192beca4394685c5defe OK, asis, 146 s, files 3
 a8ec17e2ec1b50d85e31fdc6827e3c8364a0a879 OK, asis, 140 s, files 3
 181f00dded82939aeb941a8ed26b547cfd0162cf OK, asis, 137 s, files 3
 08929769386ad9465a16055eba79a0c61db43647 OK, asis, 166 s, files 3
-totals: 36/37 SHAs processed: 36 OK, 0 non-zero write exit, 19 built, 17 asis, 0 worktree failures; RUNNING
+bddb81b0f2748a00e86ec9d3cd760221662f2de0 OK, asis, 121 s, files 3
+totals: 37/37 SHAs processed: 37 OK, 0 non-zero write exit, 19 built, 18 asis, 0 worktree failures; DONE
