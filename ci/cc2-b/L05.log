@@ -1,0 +1,19 @@
+===== LINE 5/5 2026-12-22T13:16:01Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=PARTS,REFBLOCK
+=== PARTS ===
+  ceilingLoop by zone: tail 224, boom 112, pax 16, taper 8
+  floorLoop by zone: tail 240, boom 136, pax 160, cabin 272, nose 272, taper 8, aftCabin 16, aftDeck 8
+GATE PARTS: PASS
+=== REFBLOCK ===
+  ok   the column is cut by the panel's own visibility pass (editor.js applyVis reads the guide's set)
+  60 table pixels round-tripped, worst 3.1e-15 m
+GATE REFBLOCK: PASS
+
+──────── summary ────────
+PARTS     PASS    11.5 s
+REFBLOCK  PASS     0.3 s
+total             11.8 s
+wall              11.5 s  (jobs 2)
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-22T13:16:13Z

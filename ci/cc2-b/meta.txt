@@ -10,3 +10,4 @@ line 1: memory kills 0
 line 2: memory kills 0
 line 3: memory kills 0
 line 4: memory kills 0
+line 5: memory kills 0
