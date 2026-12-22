@@ -1,7 +1,48 @@
-DONE 2026-12-22T22:28:43Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
-NONE NO VERDICT (no section in the log: not run or cut)
+DONE. reds-ws189-pd3 (* A0 REDS) ref 2c5f3a96a: the command as given (WS189D=0.03 WS189P=3, V9): d/ = ksweep.sh (drift 1.0..2.0), w/ = wsweep.sh (wall-hold throttle 0.3..0.45); each its own build, uncommitted. done.txt ends 'END 0'; d/sweep.txt ends 'END 0', w/sweep.txt ends 'END 0'. Knobs took (grep counts): d 1, w 1.
 
-TOTALS: 0 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED (of 1)
+run | GATE OBSTACLE | FAIL rows (word for word) | the wall row | worst speed back
+d/V9_K1_C1_P3_D1.0 | FAIL | FAIL beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint 0.28 m, < 0.25; master 0.79 beam on)  | 1.49 m/s into / off | worst speed back 2.91 m/s
+d/V9_K1_C1_P3_D1.25 | PASS |  | 1.49 m/s into / off | worst speed back 2.91 m/s
+d/V9_K1_C1_P3_D1.5 | FAIL | FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0)  | 1.49 m/s into / off | worst speed back 2.91 m/s
+d/V9_K1_C1_P3_D1.75 | PASS |  | 1.49 m/s into / off | worst speed back 2.91 m/s
+d/V9_K1_C1_P3_D2.0 | PASS |  | 1.49 m/s into / off | worst speed back 2.91 m/s
+w/V9_T0.3 | FAIL | FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0)  | 1.27 m/s into / off | worst speed back 2.22 m/s
+w/V9_T0.35 | FAIL | FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0)  | 1.49 m/s into / off | worst speed back 2.91 m/s
+w/V9_T0.4 | FAIL | FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0)  | 1.30 m/s into / off | worst speed back 3.19 m/s
+w/V9_T0.45 | FAIL | FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0)  | 1.10 m/s into / off | worst speed back 3.54 m/s
 
-Log section lines:
-### command exit 0
+d/: V9 (D0.03, P3) FAILs at D1.0 (beam lower wing 0.28 m) and D1.5 (beam climb 0.06 m), PASSes at D1.25, 1.75, 2.0; wall 1.49 m/s on all. w/: the wall row passes at every throttle (1.27 / 1.49 / 1.30 / 1.10 m/s; worst speed back 2.22 -> 3.54 m/s with the throttle), and each run FAILs only the beam climb row - wsweep keeps the stock drift 1.5, the same row as d/D1.5.
+
+== d/sweep.txt, whole ==
+build exit 0
+1
+V9 K1 C1 P3 D1.0 exit 1 |   FAIL beam: the lower wing passes over the deck at its own height, it is not lifted onto | wall: 1.49 m/s into / off
+V9 K1 C1 P3 D1.25 exit 0 |  wall: 1.49 m/s into / off
+V9 K1 C1 P3 D1.5 exit 1 |   FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float| wall: 1.49 m/s into / off
+V9 K1 C1 P3 D1.75 exit 0 |  wall: 1.49 m/s into / off
+V9 K1 C1 P3 D2.0 exit 0 |  wall: 1.49 m/s into / off
+END 0
+== d/trace.txt, whole ==
+V9 K1 C- P3 d00.03 D1.0 pid 9072 {"n":0,"fyMax":0,"at":null}
+V9 K1 C- P3 d00.03 D1.0 pid 9050 {"n":1069,"fyMax":307.6821032699536,"at":[106,"WB",0.5,0.0161,-0.167],"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0561,"node":[49,"WF"],"n":347},"float":{"max":0.0664,"node":[151,"HLK"],"n":13394}}}
+V9 K1 C- P3 d00.03 D1.25 pid 9200 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0561,"node":[49,"WF"],"n":347},"float":{"max":0.0768,"node":[151,"HLK"],"n":14833}}}
+V9 K1 C- P3 d00.03 D1.5 pid 9387 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0561,"node":[49,"WF"],"n":347},"float":{"max":0.0874,"node":[151,"HLK"],"n":15951}}}
+V9 K1 C- P3 d00.03 D1.75 pid 9516 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0561,"node":[49,"WF"],"n":347},"float":{"max":0.098,"node":[151,"HLK"],"n":16679}}}
+V9 K1 C- P3 d00.03 D2.0 pid 9723 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0561,"node":[49,"WF"],"n":347},"float":{"max":0.11,"node":[151,"HLK"],"n":17269}}}
+
+== w/sweep.txt, whole ==
+build exit 0
+1
+V9 T0.3 exit 1 |  ok 1.27 m/s into / off worst speed back 2.22 
+V9 T0.35 exit 1 |  ok 1.49 m/s into / off worst speed back 2.91 
+V9 T0.4 exit 1 |  ok 1.30 m/s into / off worst speed back 3.19 
+V9 T0.45 exit 1 |  ok 1.10 m/s into / off worst speed back 3.54 
+END 0
+== w/trace.txt, whole ==
+V9 K- C- P3 d00.03 D- pid 10075 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0239,"node":[49,"WF"],"n":157},"float":{"max":0.0874,"node":[151,"HLK"],"n":15951}}}
+V9 K- C- P3 d00.03 D- pid 10219 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0561,"node":[49,"WF"],"n":347},"float":{"max":0.0874,"node":[151,"HLK"],"n":15951}}}
+V9 K- C- P3 d00.03 D- pid 10412 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0717,"node":[49,"WF"],"n":380},"float":{"max":0.0874,"node":[151,"HLK"],"n":15951}}}
+V9 K- C- P3 d00.03 D- pid 10606 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0839,"node":[49,"WF"],"n":414},"float":{"max":0.0874,"node":[151,"HLK"],"n":15951}}}
+
+== done.txt ==
+END 0
