@@ -281,3 +281,9 @@ GATE STOL: FAIL
 [run_gates] 6/44 jobs done · running PILOT/1 198 s, PILOT/2 0 s
 [run_gates] 6/44 jobs done · running PILOT/1 228 s, PILOT/2 30 s
 [run_gates] 6/44 jobs done · running PILOT/1 258 s, PILOT/2 60 s
+[run_gates] 6/44 jobs done · running PILOT/1 288 s, PILOT/2 90 s
+[run_gates] 7/44 jobs done · running PILOT/2 120 s, PROCURE 1 s
+[run_gates] 7/44 jobs done · running PILOT/2 150 s, PROCURE 31 s
+[run_gates] 7/44 jobs done · running PILOT/2 180 s, PROCURE 61 s
+[run_gates] 7/44 jobs done · running PILOT/2 210 s, PROCURE 91 s
+[run_gates] 7/44 jobs done · running PILOT/2 240 s, PROCURE 121 s
