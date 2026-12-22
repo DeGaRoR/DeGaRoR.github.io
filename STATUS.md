@@ -1,7 +1,8 @@
 # WORKER-4 status
-2026-12-22T06:05:56Z
+2026-12-22T06:49:11Z
 RUNNING: planes-cabin-1-m since 03:57Z (19 gates, --jobs=2; then the comparisons for -a and -a2)
 QUEUE PLACES: 1 a0-rt-fix-2 (A0 Integration, a fork; two sides: A c4c17a7b0 claude/a0-roundtrip, B origin/master's head; 10 gates each; a0- first) / 2 pl-k13-b (* Perf Lead; 0c5de9a36, 5 gates twice: K3 default and K1 FLYDIY_AEROSTEP=1; a pl- job, first after the running job) / 3 skis-b2 (A0 Integration, A0-SKIS; 9cf992c46, build + 5 gates; moved up at A0 Integration's order, ahead of cards-b2) / 4 agleg-1 (A0 Integration, the A0 angled-leg fork; 165b22a63, 5 gates with the addendum, reds again on master; where A0's jobs go) / 5 cards-b2 (A0 Integration, for A0: DC-3 v3 + Skymaster; cf787ec64, build + 30 DMG gates; moved up at A0 Integration's word) / 6 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 7 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built) / 8 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min) / 9 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 10 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 11 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates) / 12 labback-1 (* Pilot; 9f3008bad, build + 7 gates) / 13 nine63-c (* Pilot; b7f1c9398, build + 18 gates; after labback-1)
+PROGRESS (refreshed every 20 min while a job runs): planes-cabin-1-m at 06:49Z: [run_gates] 24/45 jobs done · running DERIVED/6 1013 s, DERIVED/8 152 s
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
