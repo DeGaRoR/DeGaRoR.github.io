@@ -1,0 +1,7 @@
+DONE reds-ws189-depth-1: END 0. V0 exit 1 (GATE OBSTACLE: FAIL), V2 exit 0 (GATE OBSTACLE: PASS).
+V0 FAIL row: FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0)
+
+trace.txt (the deepest side contact per obstacle tag, one line per process):
+V0 pid 8575 {"n":0,"fyMax":0,"at":null}
+V0 pid 8483 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.0871,"node":[151,"HLK"],"n":15534}}}
+V2 pid 8602 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0922,"node":[49,"WF"],"n":503},"float":{"max":0.1527,"node":[151,"HLK"],"n":26501}}}
