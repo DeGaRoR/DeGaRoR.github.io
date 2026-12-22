@@ -3258,7 +3258,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // state but 1 of its 24 views ran before an edge artifact stopped it; nothing visible may change under 'auto' unproven).
   // `dist`: the distance the last compose used
   const ROADLOD = { near: 450, auto: 450, dist: 450, move: 40, every: 15, timing: false, CH: 32, GAP: 1.6, room: 600000, set: new Set(), tris: 0, full: 0, composed: 0, sent: 0, ms: 0,
-    cull: { on: true, margin: 35 * Math.PI / 180, turn: 10 * Math.PI / 180, mode: 'compact', pitchPad: 10 * Math.PI / 180, keepR: 150, yaw: 0, half: 0, dn: 0, cut: 0, kept: 0 } };   // ROAD-CULL (roadLodTick)   // room: indices kept free for the near part; sent: indices sent since the load
+    cull: { on: true,   // mode 'zero' by default (k14, the 1060's interleaved pans, 22 Dec: compose p50 0.5 / p90 1.0 / max 2.2 ms against compact's 1.7 / 2.5 / 3.2, pan p95 49 against 55 (off 60), uploads 1/6)
+    margin: 35 * Math.PI / 180, turn: 10 * Math.PI / 180, mode: 'zero', pitchPad: 10 * Math.PI / 180, keepR: 150, yaw: 0, half: 0, dn: 0, cut: 0, kept: 0 } };   // ROAD-CULL (roadLodTick)   // room: indices kept free for the near part; sent: indices sent since the load
   // roadLod: the mesh REGISTERED at the merge (cheap); its far index is built only the first time the LOD turns on (roadLodBuild),
   // so nothing is held while the roads are FULL (Assist 13 Dec: +15.7 MB arrayBuffers under 'auto' = FULL, the 1060's memory)
   function roadLod(THREE, g) {

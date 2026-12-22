@@ -122,7 +122,7 @@ for (const MODE of ['compact', 'zero']) { R.cull.mode = MODE; const C = R.cull, 
     if (Math.hypot(dx, c.y - eyeP.y, dz) - c.r < R.near) return false; if (half >= Math.PI || h <= c.r + C.keepR) return true;
     let a = Math.abs(Math.atan2(dx, dz) - yaw); if (a > Math.PI) a = 2 * Math.PI - a; return a <= half + Math.asin(Math.min(1, c.r / h)); }); };
   const farSet = cs => { const s = new Set(); for (const c of cs) for (let k = c.f0; k < c.f1; k += 3) s.add(tri(L.far, k)); return s; };
-  if (MODE === 'compact') verdict(!!C && C.on === true && MODE0 === 'compact' && C.margin > 0 && C.turn > 0 && C.turn < C.margin, '7. ROADLOD.cull on by default, compact (margin ' + (C ? Math.round(C.margin * 180 / Math.PI) : '?') + ' deg, a turn past ' + (C ? Math.round(C.turn * 180 / Math.PI) : '?') + ' deg composes at once: inside the margin)');
+  if (MODE === 'compact') verdict(!!C && C.on === true && MODE0 === 'zero' && C.margin > 0 && C.turn > 0 && C.turn < C.margin, '7. ROADLOD.cull on by default, zero (a turn sends only the chunks that change) (margin ' + (C ? Math.round(C.margin * 180 / Math.PI) : '?') + ' deg, a turn past ' + (C ? Math.round(C.turn * 180 / Math.PI) : '?') + ' deg composes at once: inside the margin)');
   R.every = 0; at(0, 30, 0, 1000, 30, 0);   // looking east (+x): the heading atan2(x, z) = +90 deg
   P.roadLodTick(eye, true, R.near, cam);
   const nearC = nearOf(eye, R.near), east = wedge(eye, Math.PI / 2), dE = drawn(), wantE = new Set([...triOf(nearC), ...farSet(east)]);
