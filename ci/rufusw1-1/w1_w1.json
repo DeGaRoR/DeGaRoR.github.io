@@ -1,0 +1,94 @@
+{
+ "key": "tools/fixtures/test_copies/rufus_2026-10-18_certified.json",
+ "name": "Rufus",
+ "from": "w1",
+ "to": "w1",
+ "style": "normal",
+ "profile": "expert",
+ "seed": null,
+ "floats": false,
+ "tail": "file",
+ "slope": 0,
+ "surface": null,
+ "weather": null,
+ "day": "2026-06-21 10:00:00 AKDT",
+ "outcome": "rejected-takeoff",
+ "phase": "STOPPED",
+ "t": 5,
+ "phases": [
+  "ABORT@0",
+  "STOPPED@0"
+ ],
+ "goArounds": 0,
+ "verdicts": [
+  "0s rejected-takeoff: out of runway: 62 m left, Vr in no distance (not accelerating), V=0.4 of 14.9 needed"
+ ],
+ "slopeRoll": null,
+ "takeoff": null,
+ "climb": {
+  "hTurn": null,
+  "vsMean": null
+ },
+ "legs": [],
+ "final": null,
+ "flare": null,
+ "arrivals": [],
+ "track": {
+  "xtRms": null,
+  "n": 0
+ },
+ "bounces": 0,
+ "pitchMax": -99,
+ "taxiIn": null,
+ "stab": null,
+ "landing": null,
+ "activity": {
+  "takeoff": {
+   "s": 0,
+   "da": 0,
+   "dr": 0,
+   "de": 0
+  },
+  "landing": {
+   "s": 5,
+   "da": 0,
+   "dr": 0,
+   "de": 0
+  }
+ },
+ "rollout": null,
+ "Vs": 15,
+ "VsLanding": 12.3,
+ "VAppr": 16,
+ "appr": null,
+ "dep": {
+  "technique": "normal",
+  "Vx": 18,
+  "runNeed": 76,
+  "len": 383.3,
+  "surface": 6
+ },
+ "circuit": null,
+ "mass": 366,
+ "sheet": {
+  "Vs": 14.74,
+  "Vs0": 12.32,
+  "Vref": 16.01,
+  "Vrot": 14.9,
+  "Vx": 18.01,
+  "Vy": 20.7,
+  "Vbg": 19.64,
+  "Vms": 14.93,
+  "Vcruise": 33.1,
+  "climbMax": 5.04,
+  "sinkMin": 2.14,
+  "LDbest": 8.03,
+  "TORun": 76,
+  "LDGrun": 83.26,
+  "mass": 365.59
+ },
+ "tecs": true,
+ "path": true,
+ "wall": 21,
+ "csv": "ci/rufusw1-1/w1_w1.csv"
+}

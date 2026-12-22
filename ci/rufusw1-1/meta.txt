@@ -1,0 +1,7 @@
+job: rufusw1-1 (* Pilot, board item WS-515: the Rufus slips hard onto the cabin strip w1 on short finals)
+ref: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master as committed, no build) in /workspace/wt
+cmd (from flyDiy, capped at 3 h outside): mkdir -p ci/rufusw1-1 && R=tools/fixtures/test_copies/rufus_2026-10-18_certified.json; for leg in HOME:w1 w1:w1 w3:w1; do f=${leg%%:*}; t=${leg##*:}; n=${f}_${t}; node --max-old-space-size=3500 tools/pilot_trace.js $R --world jolene --from $f --to $t --day-wind 1,131 --max 2400 --csv ci/rufusw1-1/$n.csv --json ci/rufusw1-1/$n.json > ci/rufusw1-1/$n.txt 2>&1; echo "$n exit $?"; done
+start: 2026-12-22T12:15:25Z
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (/workspace/wt)
+end: 2026-12-22T12:31:32Z; ===== EXIT 0 2026-12-22T12:31:32Z

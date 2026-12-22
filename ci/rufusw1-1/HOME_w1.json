@@ -1,0 +1,243 @@
+{
+ "key": "tools/fixtures/test_copies/rufus_2026-10-18_certified.json",
+ "name": "Rufus",
+ "from": "HOME",
+ "to": "w1",
+ "style": "normal",
+ "profile": "expert",
+ "seed": null,
+ "floats": false,
+ "tail": "file",
+ "slope": 0,
+ "surface": null,
+ "weather": null,
+ "day": "2026-06-21 10:00:00 AKDT",
+ "outcome": "completed",
+ "phase": "STOPPED",
+ "t": 1032.1,
+ "phases": [
+  "ROLL@0",
+  "LIFTOFF@13.5",
+  "CLIMB@17.5",
+  "ENROUTE@51.3",
+  "DOWNWIND@621.4",
+  "BASE@738.7",
+  "FINAL@775.9",
+  "FLARE@929.7",
+  "ROLLOUT@933",
+  "STOPPED@1032.1"
+ ],
+ "goArounds": 0,
+ "verdicts": [
+  "17.5s vx-climb: ground ahead above the aeroplane — climbing at Vx 19.7 m/s until clear",
+  "51.3s protocol-overridden: the left-hand circuit declared at Cabin Strip is flown right-hand — the terrain on that side",
+  "942.1s slope: stopped on a 2.5 % grade — rolling 200 m on to the level part"
+ ],
+ "slopeRoll": {
+  "end": "timeout",
+  "short": 69
+ },
+ "takeoff": {
+  "run": 15,
+  "Vlo": 17.3,
+  "lifts": 2,
+  "qMax": 4.5
+ },
+ "climb": {
+  "hTurn": null,
+  "vsMean": 5.05
+ },
+ "legs": [
+  {
+   "name": "ENROUTE",
+   "overshoot": 8,
+   "settleT": 8,
+   "rollRev": 0.1
+  },
+  {
+   "name": "DOWNWIND",
+   "overshoot": 2,
+   "settleT": 8,
+   "rollRev": 0.1
+  },
+  {
+   "name": "BASE",
+   "overshoot": 2,
+   "settleT": 8,
+   "rollRev": 0.5
+  }
+ ],
+ "final": {
+  "captureT": 780.9,
+  "aboveRms": 0.7,
+  "vRms": 0.32,
+  "vErrMean": -0.02,
+  "thrMin": 0.24,
+  "thrMax": 0.41
+ },
+ "flare": {
+  "entryAgl": 6.02,
+  "entryVs": -1.47,
+  "t0": 929.7166666666667,
+  "dur": 3.3
+ },
+ "arrivals": [
+  {
+   "dw": true,
+   "dwV": 20.7,
+   "dwVoverVref": 1.4,
+   "Vbase": 20.7,
+   "baseLost": 68.7,
+   "rollOut": null,
+   "finalLen": null,
+   "finalT": 153.8,
+   "lineP50": 0,
+   "lineP95": 3,
+   "lowP50": 0,
+   "lowP95": 1,
+   "signedP50": 0,
+   "flapT": 6.7,
+   "end": "FLARE"
+  }
+ ],
+ "track": {
+  "xtRms": 2.4,
+  "n": 41628
+ },
+ "bounces": 1,
+ "pitchMax": 16.8,
+ "taxiIn": null,
+ "stab": {
+  "gateH": 91,
+  "finals": 1,
+  "ga": 0,
+  "committed": null,
+  "worst": {
+   "vLo": 0,
+   "vHi": 0.01,
+   "dev": 0.02,
+   "sink": 0.57,
+   "xt": 0
+  }
+ },
+ "landing": {
+  "sink": 0.86,
+  "V": 13.3,
+  "VoverVs": 1.08,
+  "pastAim": -1,
+  "off": 0.1,
+  "run": 58,
+  "three": false,
+  "drift": 0.01
+ },
+ "activity": {
+  "takeoff": {
+   "s": 17,
+   "da": 4,
+   "dr": 22,
+   "de": 8
+  },
+  "climb": {
+   "s": 34,
+   "da": 3.6,
+   "dr": 1.8,
+   "de": 5.3
+  },
+  "legs": {
+   "s": 570,
+   "da": 4.5,
+   "dr": 8.6,
+   "de": 1.5
+  },
+  "downwind": {
+   "s": 117,
+   "da": 10.7,
+   "dr": 2,
+   "de": 0.5
+  },
+  "base": {
+   "s": 37,
+   "da": 43.6,
+   "dr": 38.7,
+   "de": 8.1
+  },
+  "final": {
+   "s": 154,
+   "da": 5.5,
+   "dr": 10.9,
+   "de": 2.7
+  },
+  "landing": {
+   "s": 102,
+   "da": 41.6,
+   "dr": 11.7,
+   "de": 4.1
+  }
+ },
+ "rollout": {
+  "maxE": 1.2,
+  "zeroX": 0,
+  "maxDr": 0.14,
+  "xtEnd": -0.4
+ },
+ "Vs": 15,
+ "VsLanding": 12.3,
+ "VAppr": 14.8,
+ "appr": {
+  "technique": "short",
+  "Vref": 14.8,
+  "Vbase": 14.8,
+  "gust": 0,
+  "aimIn": 23,
+  "flap": 1,
+  "len": 383.3,
+  "surface": 6,
+  "runNeed": 83,
+  "gs": 0.1,
+  "reqGs": 0.017,
+  "gsWhy": "type",
+  "obst": {
+   "d": 600,
+   "h": 10.1
+  }
+ },
+ "dep": {
+  "technique": "normal",
+  "Vx": 18,
+  "runNeed": 76,
+  "len": 2325,
+  "surface": 5
+ },
+ "circuit": {
+  "hand": "right",
+  "hC": 517,
+  "join": "straight",
+  "declared": {
+   "hand": "left",
+   "height": null,
+   "join": "straight"
+  }
+ },
+ "mass": 363,
+ "sheet": {
+  "Vs": 14.74,
+  "Vs0": 12.32,
+  "Vref": 16.01,
+  "Vrot": 14.9,
+  "Vx": 18.01,
+  "Vy": 20.7,
+  "Vbg": 19.64,
+  "Vms": 14.93,
+  "Vcruise": 33.1,
+  "climbMax": 5.04,
+  "sinkMin": 2.14,
+  "LDbest": 8.03,
+  "TORun": 76,
+  "LDGrun": 83.26,
+  "mass": 365.59
+ },
+ "tecs": true,
+ "path": true,
+ "wall": 483,
+ "csv": "ci/rufusw1-1/HOME_w1.csv"
+}

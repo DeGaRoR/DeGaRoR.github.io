@@ -1,0 +1,75 @@
+rufusw1-1: HOME_w1 exit 0;w1_w1 exit 0;w3_w1 exit 0 (the three legs' exit codes; no gate, no verdict)
+rufusw1-1 (* Pilot, WS-515): pilot_trace.js of rufus_2026-10-18_certified.json on jolene, legs HOME->w1, w1->w1, w3->w1, day wind 1 kt from 131, --max 2400, on 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+
+files:
+  . 4096 bytes
+  .. 4096 bytes
+  HOME_w1.csv 1327026 bytes
+  HOME_w1.json 3776 bytes
+  HOME_w1.txt 4837 bytes
+  meta.txt 865 bytes
+  run.log 86 bytes
+  summary.txt 311 bytes
+  w1_w1.csv 5369 bytes
+  w1_w1.json 1526 bytes
+  w1_w1.txt 1548 bytes
+  w3_w1.csv 1227020 bytes
+  w3_w1.json 3753 bytes
+  w3_w1.txt 4802 bytes
+
+== HOME_w1.txt, the last 25 lines:
+Rufus (file tail) HOME -> w1 calm · normal
+  ROLL@0 LIFTOFF@13.5 CLIMB@17.5 ENROUTE@51.3 DOWNWIND@621.4 BASE@738.7 FINAL@775.9 FLARE@929.7 ROLLOUT@933 STOPPED@1032.1
+  take-off: run 15 m, lift-off 17.3 m/s (2 lift-offs, rotation 4.5 deg/s) · crosswind turn at null m
+  circuit tracking: cross-track rms 2.4 m on the straights · bounces 1
+  ENROUTE   overshoot    8 m  settle 8 s  roll reversals 0.1/min
+  DOWNWIND  overshoot    2 m  settle 8 s  roll reversals 0.1/min
+  BASE      overshoot    2 m  settle 8 s  roll reversals 0.5/min
+  final: captured at 780.9 s · above-slope rms 0.7 m · V-VAppr rms 0.32 (mean -0.02) · thr 0.24..0.41
+  arrival 1: downwind 20.7 m/s (1.4 Vref) · base turn 20.7 m/s, 68.7 m lost on the base · final - m / 153.8 s, rolled out - m above · line |err| p50 0 p95 3 (below 150 m: 0 / 1, signed p50 0) · flap at 6.7 s · -> FLARE
+  flare: from 6.02 m at -1.47 m/s, 3.3 s
+  departure: normal · Vx 18 m/s · run needed 76 m of 2325
+  circuit: right-hand at 517 m, join straight (declared {"hand":"left","height":null,"join":"straight"})
+  approach: short · Vref 14.8 m/s · aim 23 m in · flap 1 · run needed 83 m of 383.3
+  landing: sink 0.86 m/s · 13.3 m/s = 1.08 Vs · -1 m past the aim · 0.1 m off · run 58 m
+  control reversals /min (da dr de): takeoff 4 22 8 · climb 3.6 1.8 5.3 · legs 4.5 8.6 1.5 · downwind 10.7 2 0.5 · base 43.6 38.7 8.1 · final 5.5 10.9 2.7 · landing 41.6 11.7 4.1
+  rollout: max heading 1.2 deg, 0 reversals, rudder 0.14 · -0.4 m off at the stop
+  stabilised approach: gate 91 m, 1 final judged, 0 go-arounds · worst / limit vLo 0 vHi 0.01 dev 0.02 sink 0.57 xt 0
+  ! 17.5s vx-climb: ground ahead above the aeroplane — climbing at Vx 19.7 m/s until clear
+  ! 51.3s protocol-overridden: the left-hand circuit declared at Cabin Strip is flown right-hand — the terrain on that side
+  ! 942.1s slope: stopped on a 2.5 % grade — rolling 200 m on to the level part
+  completed at 1032.1 s (483 s wall)
+{"key":"tools/fixtures/test_copies/rufus_2026-10-18_certified.json","name":"Rufus","from":"HOME","to":"w1","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"completed","phase":"STOPPED","t":1032.1,"phases":["ROLL@0","LIFTOFF@13.5","CLIMB@17.5","ENROUTE@51.3","DOWNWIND@621.4","BASE@738.7","FINAL@775.9","FLARE@929.7","ROLLOUT@933","STOPPED@1032.1"],"goArounds":0,"verdicts":["17.5s vx-climb: ground ahead above the aeroplane — climbing at Vx 19.7 m/s until clear","51.3s protocol-overridden: the left-hand circuit declared at Cabin Strip is flown right-hand — the terrain on that side","942.1s slope: stopped on a 2.5 % grade — rolling 200 m on to the level part"],"slopeRoll":{"end":"timeout","short":69},"takeoff":{"run":15,"Vlo":17.3,"lifts":2,"qMax":4.5},"climb":{"hTurn":null,"vsMean":5.05},"legs":[{"name":"ENROUTE","overshoot":8,"settleT":8,"rollRev":0.1},{"name":"DOWNWIND","overshoot":2,"settleT":8,"rollRev":0.1},{"name":"BASE","overshoot":2,"settleT":8,"rollRev":0.5}],"final":{"captureT":780.9,"aboveRms":0.7,"vRms":0.32,"vErrMean":-0.02,"thrMin":0.24,"thrMax":0.41},"flare":{"entryAgl":6.02,"entryVs":-1.47,"t0":929.7166666666667,"dur":3.3},"arrivals":[{"dw":true,"dwV":20.7,"dwVoverVref":1.4,"Vbase":20.7,"baseLost":68.7,"rollOut":null,"finalLen":null,"finalT":153.8,"lineP50":0,"lineP95":3,"lowP50":0,"lowP95":1,"signedP50":0,"flapT":6.7,"end":"FLARE"}],"track":{"xtRms":2.4,"n":41628},"bounces":1,"pitchMax":16.8,"taxiIn":null,"stab":{"gateH":91,"finals":1,"ga":0,"committed":null,"worst":{"vLo":0,"vHi":0.01,"dev":0.02,"sink":0.57,"xt":0}},"landing":{"sink":0.86,"V":13.3,"VoverVs":1.08,"pastAim":-1,"off":0.1,"run":58,"three":false,"drift":0.01},"activity":{"takeoff":{"s":17,"da":4,"dr":22,"de":8},"climb":{"s":34,"da":3.6,"dr":1.8,"de":5.3},"legs":{"s":570,"da":4.5,"dr":8.6,"de":1.5},"downwind":{"s":117,"da":10.7,"dr":2,"de":0.5},"base":{"s":37,"da":43.6,"dr":38.7,"de":8.1},"final":{"s":154,"da":5.5,"dr":10.9,"de":2.7},"landing":{"s":102,"da":41.6,"dr":11.7,"de":4.1}},"rollout":{"maxE":1.2,"zeroX":0,"maxDr":0.14,"xtEnd":-0.4},"Vs":15,"VsLanding":12.3,"VAppr":14.8,"appr":{"technique":"short","Vref":14.8,"Vbase":14.8,"gust":0,"aimIn":23,"flap":1,"len":383.3,"surface":6,"runNeed":83,"gs":0.1,"reqGs":0.017,"gsWhy":"type","obst":{"d":600,"h":10.1}},"dep":{"technique":"normal","Vx":18,"runNeed":76,"len":2325,"surface":5},"circuit":{"hand":"right","hC":517,"join":"straight","declared":{"hand":"left","height":null,"join":"straight"}},"mass":363,"sheet":{"Vs":14.74,"Vs0":12.32,"Vref":16.01,"Vrot":14.9,"Vx":18.01,"Vy":20.7,"Vbg":19.64,"Vms":14.93,"Vcruise":33.1,"climbMax":5.04,"sinkMin":2.14,"LDbest":8.03,"TORun":76,"LDGrun":83.26,"mass":365.59},"tecs":true,"path":true,"wall":483,"csv":"ci/rufusw1-1/HOME_w1.csv"}
+
+== w1_w1.txt, the last 25 lines:
+Rufus (file tail) w1 calm · normal
+  ABORT@0 STOPPED@0
+  departure: normal · Vx 18 m/s · run needed 76 m of 383.3
+  control reversals /min (da dr de): takeoff 0 0 0 · landing 0 0 0
+  ! 0s rejected-takeoff: out of runway: 62 m left, Vr in no distance (not accelerating), V=0.4 of 14.9 needed
+  rejected-takeoff at 5 s (21 s wall)
+{"key":"tools/fixtures/test_copies/rufus_2026-10-18_certified.json","name":"Rufus","from":"w1","to":"w1","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"rejected-takeoff","phase":"STOPPED","t":5,"phases":["ABORT@0","STOPPED@0"],"goArounds":0,"verdicts":["0s rejected-takeoff: out of runway: 62 m left, Vr in no distance (not accelerating), V=0.4 of 14.9 needed"],"slopeRoll":null,"takeoff":null,"climb":{"hTurn":null,"vsMean":null},"legs":[],"final":null,"flare":null,"arrivals":[],"track":{"xtRms":null,"n":0},"bounces":0,"pitchMax":-99,"taxiIn":null,"stab":null,"landing":null,"activity":{"takeoff":{"s":0,"da":0,"dr":0,"de":0},"landing":{"s":5,"da":0,"dr":0,"de":0}},"rollout":null,"Vs":15,"VsLanding":12.3,"VAppr":16,"appr":null,"dep":{"technique":"normal","Vx":18,"runNeed":76,"len":383.3,"surface":6},"circuit":null,"mass":366,"sheet":{"Vs":14.74,"Vs0":12.32,"Vref":16.01,"Vrot":14.9,"Vx":18.01,"Vy":20.7,"Vbg":19.64,"Vms":14.93,"Vcruise":33.1,"climbMax":5.04,"sinkMin":2.14,"LDbest":8.03,"TORun":76,"LDGrun":83.26,"mass":365.59},"tecs":true,"path":true,"wall":21,"csv":"ci/rufusw1-1/w1_w1.csv"}
+
+== w3_w1.txt, the last 25 lines:
+Rufus (file tail) w3 -> w1 calm · normal
+  ROLL@0 LIFTOFF@12.4 CLIMB@18.2 ENROUTE@50.6 DOWNWIND@545.7 BASE@663 FINAL@700.1 FLARE@854 ROLLOUT@857.4 STOPPED@957.1
+  take-off: run 73 m, lift-off 17.6 m/s (1 lift-off, rotation 3.5 deg/s) · crosswind turn at null m
+  circuit tracking: cross-track rms 3.1 m on the straights · bounces 0
+  ENROUTE   overshoot    3 m  settle 8 s  roll reversals 0.1/min
+  DOWNWIND  overshoot    2 m  settle 8 s  roll reversals 0.1/min
+  BASE      overshoot    2 m  settle 8 s  roll reversals 0.5/min
+  final: captured at 705.1 s · above-slope rms 0.7 m · V-VAppr rms 0.32 (mean -0.02) · thr 0.25..0.41
+  arrival 1: downwind 20.7 m/s (1.4 Vref) · base turn 20.7 m/s, 68.6 m lost on the base · final - m / 153.8 s, rolled out - m above · line |err| p50 0 p95 3 (below 150 m: 0 / 1, signed p50 0) · flap at 6.7 s · -> FLARE
+  flare: from 7.13 m at -1.47 m/s, 3.4 s
+  departure: normal · Vx 18 m/s · run needed 76 m of 542.9
+  circuit: right-hand at 517 m, join straight (declared {"hand":"left","height":null,"join":"straight"})
+  approach: short · Vref 14.8 m/s · aim 23 m in · flap 1 · run needed 83 m of 383.3
+  landing: sink 0.9 m/s · 13.2 m/s = 1.07 Vs · 1 m past the aim · 0.1 m off · run 60 m
+  control reversals /min (da dr de): takeoff 10 38 12 · climb 0 0 7.4 · legs 5.5 11.4 1.7 · downwind 4.1 2 0.5 · base 38.8 35.5 8.1 · final 5.1 11.7 2.7 · landing 39 11.6 4.1
+  rollout: max heading 1.1 deg, 0 reversals, rudder 0.14 · -0.4 m off at the stop
+  stabilised approach: gate 91 m, 1 final judged, 0 go-arounds · worst / limit vLo 0 vHi 0.01 dev 0.02 sink 0.57 xt 0
+  ! 18.2s vx-climb: ground ahead above the aeroplane — climbing at Vx 19.7 m/s until clear
+  ! 50.6s protocol-overridden: the left-hand circuit declared at Cabin Strip is flown right-hand — the terrain on that side
+  ! 867.1s slope: stopped on a 2.7 % grade — rolling 190 m on to the level part
+  completed at 957.1 s (463 s wall)
+{"key":"tools/fixtures/test_copies/rufus_2026-10-18_certified.json","name":"Rufus","from":"w3","to":"w1","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"completed","phase":"STOPPED","t":957.1,"phases":["ROLL@0","LIFTOFF@12.4","CLIMB@18.2","ENROUTE@50.6","DOWNWIND@545.7","BASE@663","FINAL@700.1","FLARE@854","ROLLOUT@857.4","STOPPED@957.1"],"goArounds":0,"verdicts":["18.2s vx-climb: ground ahead above the aeroplane — climbing at Vx 19.7 m/s until clear","50.6s protocol-overridden: the left-hand circuit declared at Cabin Strip is flown right-hand — the terrain on that side","867.1s slope: stopped on a 2.7 % grade — rolling 190 m on to the level part"],"slopeRoll":{"end":"timeout","short":58},"takeoff":{"run":73,"Vlo":17.6,"lifts":1,"qMax":3.5},"climb":{"hTurn":null,"vsMean":5.05},"legs":[{"name":"ENROUTE","overshoot":3,"settleT":8,"rollRev":0.1},{"name":"DOWNWIND","overshoot":2,"settleT":8,"rollRev":0.1},{"name":"BASE","overshoot":2,"settleT":8,"rollRev":0.5}],"final":{"captureT":705.1,"aboveRms":0.7,"vRms":0.32,"vErrMean":-0.02,"thrMin":0.25,"thrMax":0.41},"flare":{"entryAgl":7.13,"entryVs":-1.47,"t0":853.95,"dur":3.4},"arrivals":[{"dw":true,"dwV":20.7,"dwVoverVref":1.4,"Vbase":20.7,"baseLost":68.6,"rollOut":null,"finalLen":null,"finalT":153.8,"lineP50":0,"lineP95":3,"lowP50":0,"lowP95":1,"signedP50":0,"flapT":6.7,"end":"FLARE"}],"track":{"xtRms":3.1,"n":37197},"bounces":0,"pitchMax":16.7,"taxiIn":null,"stab":{"gateH":91,"finals":1,"ga":0,"committed":null,"worst":{"vLo":0,"vHi":0.01,"dev":0.02,"sink":0.57,"xt":0}},"landing":{"sink":0.9,"V":13.2,"VoverVs":1.07,"pastAim":1,"off":0.1,"run":60,"three":false,"drift":-0.01},"activity":{"takeoff":{"s":18,"da":10,"dr":38,"de":12},"climb":{"s":32,"da":0,"dr":0,"de":7.4},"legs":{"s":495,"da":5.5,"dr":11.4,"de":1.7},"downwind":{"s":117,"da":4.1,"dr":2,"de":0.5},"base":{"s":37,"da":38.8,"dr":35.5,"de":8.1},"final":{"s":154,"da":5.1,"dr":11.7,"de":2.7},"landing":{"s":103,"da":39,"dr":11.6,"de":4.1}},"rollout":{"maxE":1.1,"zeroX":0,"maxDr":0.14,"xtEnd":-0.4},"Vs":15,"VsLanding":12.3,"VAppr":14.8,"appr":{"technique":"short","Vref":14.8,"Vbase":14.8,"gust":0,"aimIn":23,"flap":1,"len":383.3,"surface":6,"runNeed":83,"gs":0.1,"reqGs":0.017,"gsWhy":"type","obst":{"d":600,"h":10.1}},"dep":{"technique":"normal","Vx":18,"runNeed":76,"len":542.9,"surface":6},"circuit":{"hand":"right","hC":517,"join":"straight","declared":{"hand":"left","height":null,"join":"straight"}},"mass":363,"sheet":{"Vs":14.74,"Vs0":12.32,"Vref":16.01,"Vrot":14.9,"Vx":18.01,"Vy":20.7,"Vbg":19.64,"Vms":14.93,"Vcruise":33.1,"climbMax":5.04,"sinkMin":2.14,"LDbest":8.03,"TORun":76,"LDGrun":83.26,"mass":365.59},"tecs":true,"path":true,"wall":463,"csv":"ci/rufusw1-1/w3_w1.csv"}
