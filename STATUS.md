@@ -1,15 +1,16 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T04:34:41Z (UTC)
+- updated: 2026-12-22T04:39:55Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-hp-4 (landing; ref a295de805, 26 lines), at L14
-- last progress: 2026-12-22T04:34:41Z reds-hp3t2-k3 delegated to helper WORKER-6b (urgent; this lane is busy)
+- last progress: 2026-12-22T04:39:55Z a0-rt-fix-3 queued
 
 ## Queue (in order)
 1. a0-labwater-1 (A0 Integration, Lab water lane WS-476; starts when a0-hp-4 ends): dfe6f8ec1 [build]; 18 + 2 gates (all node); out claude/ci-results-a0-labwater-1. starts when a0-hp-4 ends
 2. a0-boathull-svg (A0 Integration, A0-BOAT): 2ebd38900 (node tools only, no build); boat_keel_side.js on 9 boatlab builds + the Super Petrel, the fix then master's _cage_join.js; before/*.svg + after/*.svg + the BOAT_KEEL_SIDE lines; out claude/ci-results-a0-boathull-svg (a few minutes)
-3. labend-3 (* Pilot): 0f09fefae [build]; 6 gates --jobs=2; out claude/ci-results-labend-3
-4. pilot-turnaround-1 (* Pilot, short): master 28eb53644 (built); 2 turn-around runs + TAXICLEAR (whole log kept); out claude/ci-results-pilot-turnaround-1
+3. a0-rt-fix-3 (A0 Integration, a fork): A = c4c17a7b0 (claude/a0-roundtrip), B = origin/master head (SHA atop B.log); PHONETRIP,INSTANT,BOOTLIFT --jobs=2, no build (--no-build added: the sent cmd lacked it); A.log + B.log; out claude/ci-results-a0-rt-fix-3
+4. labend-3 (* Pilot): 0f09fefae [build]; 6 gates --jobs=2; out claude/ci-results-labend-3
+5. pilot-turnaround-1 (* Pilot, short): master 28eb53644 (built); 2 turn-around runs + TAXICLEAR (whole log kept); out claude/ci-results-pilot-turnaround-1
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
