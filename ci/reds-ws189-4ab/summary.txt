@@ -1,0 +1,17 @@
+reds-ws189-4ab (WORKER-8): B = 7edf76140 built here, A = 579fb232f621 as committed; --jobs=2 both, run one after the other. Verdicts from each gate's own GATE line; red rows word for word.
+
+OBSTACLE               B PENDING  |  A PENDING
+DMGTYRE                B PENDING  |  A PENDING
+DMGSCAR                B PENDING  |  A PENDING
+DMGGEAR                B PENDING  |  A PENDING
+DMGCLUSTERS            B PENDING  |  A PENDING
+DMGDAMP                B PENDING  |  A PENDING
+DMGSETTLE              B PENDING  |  A PENDING
+DMGWALL                B PENDING  |  A PENDING
+DMGLOOK                B PENDING  |  A PENDING
+TAXICLEAR              B PENDING  |  A PENDING
+HITBOX                 B PENDING  |  A PENDING
+
+rows red on B but not on A: NONE
+
+totals B: {"PENDING":11}   A: {"PENDING":11}   RUNNING

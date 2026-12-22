@@ -1,0 +1,7 @@
+job reds-ws189-4ab (from * A0 REDS)
+ref 7edf761404a70cd1833e425d756cf3007f7905fa (claude/reds-ws189-4t; never to land); A = the cut 579fb232f621 as committed
+start 2026-12-22T21:19:03Z; nproc 4; node v22.24.0; full history
+ran on WORKER-8 itself (helpers cannot start: session limit); nothing else ran on the box
+worktree /workspace/wt-reds-ws189-4ab; B built there only, never committed
+cmd (repo root): OUT=ci/reds-ws189-4ab bash ci/reds-ws189/ab.sh
+browser: the 11 gate files name no browser ('headless' there = node); HITBOX times its steps with process.hrtime - a timing row in it is flagged in summary.txt
