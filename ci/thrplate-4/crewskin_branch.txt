@@ -1,0 +1,6 @@
+== node tools/_crewskin_check.js --selftest  (branch 0685954b4, built)
+  ok   Cub: the crew layer and the outer skin were read  (281 crew meshes, 2970 skin triangles)
+  ok   Cub: no crew part stands out through the outer skin by more than 2 mm
+  ok   Cub selftest: edFloor<cageLayer:crew (its nearest point 0.3 mm to the skin) moved 8 mm out along its rays is found out  (edFloor<cageLayer:crew 8.3 mm, 228/680 out, z 0.06..2.38, y -0.6..-0.42, |x| 0.319)
+GATE CREWSKIN: PASS
+## exit 0
