@@ -1,44 +1,105 @@
-IN PROGRESS — JOB cards-m3b (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 27 PENDING, 3 SKIPPED-BROWSER (rows = gates and shards).
+DONE — JOB cards-m3b (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 22 PASS, 6 FAIL, 1 CUT, 3 SKIPPED-BROWSER (rows = gates and shards).
 Verdict = each gate's / shard's own GATE line. No GATE line = NO VERDICT; a timeout cut = CUT; an OOM kill gets one re-run alone.
 
-gate/shard     | verdict
+gate/shard       | verdict
 ----------------------------------------------------------------------
-DMGCERT        | PENDING
-DMGCLUSTERS    | PENDING
-DMGCOMPOSITE   | PENDING
-DMGDAMP        | PENDING
-DMGDRIVE       | PENDING
-DMGFABRIC      | PENDING
-DMGFALL        | PENDING
-DMGFLOATTO     | PENDING
-DMGGEAR        | PENDING
-DMGHEAL        | PENDING
-DMGHULL        | PENDING
-DMGINST        | PENDING
-DMGINTEGRITY   | PENDING
-DMGMEMBERS     | PENDING
-DMGNOSE        | PENDING
-DMGNOSEOVER    | PENDING
-DMGOCCUPANT    | PENDING
-DMGPLOUGH      | PENDING
-DMGSCAR        | PENDING
-DMGSCUFF       | PENDING
-DMGSETTLE      | PENDING
-DMGSKIN        | PENDING
-DMGTYRE        | PENDING
-DMGUPLOAD      | PENDING
-DMGWALL        | PENDING
-DMGWIND        | PENDING
-DMGWRECK       | PENDING
-DMGCERTCOST    | SKIPPED-BROWSER (a browser gate; not run)
-DMGDETERMINISM | SKIPPED-BROWSER (launches Chromium through playwright when installed; not run)
-DMGGLASS       | SKIPPED-BROWSER (launches Chromium through playwright when installed; not run)
+DMGCERT          | PASS
+DMGCLUSTERS      | FAIL
+DMGCOMPOSITE     | PASS
+DMGDAMP          | FAIL
+DMGDRIVE         | PASS
+DMGFABRIC        | PASS
+DMGFALL          | PASS
+DMGFLOATTO       | PASS
+DMGGEAR          | CUT ([spawn error] ETIMEDOUT after 1800000 ms (exit code null))
+DMGHEAL          | PASS
+DMGHULL          | PASS
+DMGINST          | PASS
+DMGINTEGRITY     | PASS
+DMGMEMBERS       | PASS
+DMGNOSE          | PASS
+DMGNOSEOVER      | PASS
+DMGOCCUPANT      | PASS
+DMGPLOUGH        | PASS
+DMGSCAR          | FAIL
+DMGSCUFF         | PASS
+DMGSETTLE        | FAIL
+DMGSKIN          | PASS
+DMGTYRE          | FAIL
+DMGUPLOAD/0 of 3 | PASS
+DMGUPLOAD/1 of 3 | PASS
+DMGUPLOAD/2 of 3 | PASS
+DMGWALL          | FAIL
+DMGWIND          | PASS
+DMGWRECK         | PASS
+DMGCERTCOST      | SKIPPED-BROWSER (a browser gate; not run)
+DMGDETERMINISM   | SKIPPED-BROWSER (launches Chromium through playwright when installed; not run)
+DMGGLASS         | SKIPPED-BROWSER (launches Chromium through playwright when installed; not run)
 
 ==== every GATE line, word for word ====
-(none yet)
+[DMGCERT] GATE DMGCERT: PASS
+[DMGCLUSTERS] GATE DMGCLUSTERS: FAIL
+[DMGCOMPOSITE] GATE DMGCOMPOSITE: PASS
+[DMGDAMP] GATE DMGDAMP: FAIL (4)
+[DMGDRIVE] GATE DMGDRIVE: PASS
+[DMGFABRIC] GATE DMGFABRIC: PASS
+[DMGFALL] GATE DMGFALL: PASS
+[DMGFLOATTO] GATE DMGFLOATTO: PASS
+[DMGHEAL] GATE DMGHEAL: PASS
+[DMGHULL] GATE DMGHULL: PASS
+[DMGINST] GATE DMGINST: PASS
+[DMGINTEGRITY] GATE DMGINTEGRITY: PASS
+[DMGMEMBERS] GATE DMGMEMBERS: PASS
+[DMGNOSE] GATE DMGNOSE: PASS
+[DMGNOSEOVER] GATE DMGNOSEOVER: PASS
+[DMGOCCUPANT] GATE DMGOCCUPANT (G2373-G2377) - each occupant's band after a crash: one of ["Unharmed","Light injuries","Heavy injuries","Life threatening","Fatal injuries"], the criteria behind it here only
+[DMGOCCUPANT] GATE DMGOCCUPANT: PASS
+[DMGPLOUGH] GATE DMGPLOUGH: PASS
+[DMGSCAR] GATE DMGSCAR (617 s, 3 builds, the certificate stamped)
+[DMGSCAR] GATE DMGSCAR: FAIL (2 of 111)
+[DMGSCUFF] GATE DMGSCUFF: PASS
+[DMGSETTLE] GATE DMGSETTLE: FAIL
+[DMGSKIN] GATE DMGSKIN: PASS
+[DMGTYRE] GATE DMGTYRE: FAIL (5)
+[DMGUPLOAD/0 of 3] GATE DMGUPLOAD: PASS
+[DMGUPLOAD/1 of 3] GATE DMGUPLOAD: PASS
+[DMGUPLOAD/2 of 3] GATE DMGUPLOAD: PASS
+[DMGWALL] GATE DMGWALL: FAIL
+[DMGWIND] GATE DMGWIND: PASS
+[DMGWRECK] GATE DMGWRECK: PASS
 
 ==== every FAIL row, word for word (by gate / shard) ====
-(none)
+-- DMGCLUSTERS --
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.897 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+-- DMGDAMP --
+FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+-- DMGOCCUPANT --
+      Pilot        DRI 8.2 | Eiband x 0.56/0.36, y 0.67/0.41 (voluntary/moderate) | peak x 24.5 y 16.3 z 14.1 g, dV x 12.3 z 5.6 m/s | restraint 19.6/18.0 g FAILED | space 0.79, cell x1.07 | by restraint
+      Pilot        DRI 22.4 | Eiband x 2.80/1.87, y 0.53/0.33 (voluntary/moderate) | peak x 170.7 y 43.7 z 93.5 g, dV x 34.8 z 9.0 m/s PAST 23.562 | restraint 34.5/18.0 g FAILED | space 0.97, cell x1.04 | by eibandX
+      Pilot        DRI 34.7 | Eiband x 1.75/1.11, y 0.52/0.32 (voluntary/moderate) | peak x 120.3 y 17.1 z 51.3 g, dV x 27.0 z 14.2 m/s PAST 23.562 | restraint 61.3/18.0 g FAILED | space 0.96, cell x1.17 | by dri
+      Co-pilot     DRI 34.2 | Eiband x 1.70/1.14, y 0.83/0.52 (voluntary/moderate) | peak x 125.4 y 21.8 z 53.6 g, dV x 27.1 z 13.1 m/s PAST 23.562 | restraint 47.0/18.0 g FAILED | space 0.72, cell x1.17 | by dri
+      Pilot        DRI 8.2 | Eiband x 0.56/0.36, y 0.67/0.41 (voluntary/moderate) | peak x 24.5 y 16.3 z 14.1 g, dV x 12.3 z 5.6 m/s | restraint 19.6/18.0 g FAILED | space 0.79, cell x1.07 | by restraint
+-- DMGSCAR --
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+-- DMGSETTLE --
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+  FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+-- DMGTYRE --
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+-- DMGWALL --
+  FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+  FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
 
 ==== totals ====
-PENDING: 27, SKIPPED-BROWSER: 3  (30 rows)
+PASS: 22, FAIL: 6, CUT: 1, SKIPPED-BROWSER: 3  (32 rows)
