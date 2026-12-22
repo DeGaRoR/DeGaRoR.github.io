@@ -1,12 +1,11 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T04:59:54Z (UTC)
+- updated: 2026-12-22T05:06:29Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (all 5 allowed helper sessions in use running Livery jobs, per the user's "you may spawn new cloud sessions if required, up to 5 more")
 
 ## Running
-- reds-wd2-1 (from * A0 REDS, 820c35b18, no build): OUT=ci/reds-wd2-1 bash ci/reds-hp3/wdproof2.sh (DMGWRECK as is, then cabin solid off by preload). Started 05:06Z. out: claude/ci-results-reds-wd2-1
 - deform-cert-b (from * Deform, c5fa383ed claude/deform-cert-wip, built uncommitted): 8 lines through run_gates_long.js, here, one after another. Started 03:22Z. Push after each line. Line 1 done 03:44Z: 5 PASS / 3 FAIL (SLOPE, DMGWRECK, BEAMSIMD); line 2 done 03:58Z; line 3 running. Browser gates DMGCERTCOST, PILOTPAGE, CARDS = SKIPPED-BROWSER.
 - heads-1 (from * Livery): IN PROGRESS, handed to helper session "[CLOUD] WORKER-9 helper: heads-1" (03:26Z). out: claude/ci-results-heads-1
 - garageids-2 (from * Livery): IN PROGRESS (attempt 1: GARAGEIDS OOM/CUT with 3 lines in parallel; helper re-running one line at a time), handed to helper "[CLOUD] WORKER-9 helper: garageids-2" (03:26Z). out: claude/ci-results-garageids-2
@@ -17,6 +16,7 @@
 - roster-cards (from * Livery, c2fcd2074): P1 handed to the reused Pilot helper (04:33Z); P4 DERIVED to helper "[CLOUD] WORKER-9 helper: roster-cards P4" (04:34Z); P2 running HERE since 04:47Z (alongside deform-cert-b); P3 handed to the reused baron-1 helper (05:16Z). out: claude/ci-results-roster-cards (ci/roster-cards/P<n>/)
 
 ## Finished
+- reds-wd2-1 (from * A0 REDS, 820c35b18): s0 as is GATE DMGWRECK: FAIL (12-vs-60 fps row, 25.4 cm); s1 cabin solid off (probe) GATE DMGWRECK: PASS; 34 releases each. 04:55Z-05:05Z. out: claude/ci-results-reds-wd2-1
 - baron-1 (from * Livery, helper): A efa816b9 17 PASS / 6 FAIL; master 17 PASS / 6 FAIL; the same gates red on both, no check name red only on A. out: claude/ci-results-baron-1
 - reds-cap-1 (from * A0 REDS, 3d16f61f9): captures done, exit 0 x3 (_pod_base.json, stol_baseline.json.gz copied). 04:15Z-04:39Z. out: claude/ci-results-reds-cap-1
 - reds-wdr-1 (URGENT, from * A0 REDS, 3d16f61f9): GATE DMGWRECK FAIL (12-vs-60 fps debris row), 34 releases logged. 04:14Z-04:23Z. out: claude/ci-results-reds-wdr-1 (reds-wd-1 untouched)
@@ -27,6 +27,7 @@
 - reds-hp4g-1 (from * A0 REDS): A a295de80 = AUDIO FAIL, OBSTACLE FAIL, MICRO FAIL; master = AUDIO PASS, OBSTACLE FAIL, MICRO FAIL; GARAGETAPS SKIPPED-BROWSER. Only on A: AUDIO NUMBERS. out: claude/ci-results-reds-hp4g-1
 
 ## Declined / skipped by rule
+- agleg-shots (from A0 Integration's angled-leg fork, claude/a0-angled-leg 165b22a63): DECLINED, not run. Every step is tools/plane_shot.js, which takes SwiftShader stills in Chromium; this worker is NODE ONLY (no browser jobs). It needs a worker with a browser (or the box).
 - cc-b BETA, GARAGEBUGS: SKIPPED-BROWSER (plane_shot.js Chromium). The 'pre-classified, run every gate' note does not lift the NODE ONLY rule.
 - ws450-3 step 4 `_beta_check.js`, reds-hp4g-1 GARAGETAPS: SKIPPED-BROWSER (Chromium through plane_shot.js; NODE ONLY).
 - deform-cert-b DMGCERTCOST (playwright Chromium), PILOTPAGE (headed Chrome on GPU via tour_real.js), CARDS (headless Chromium): SKIPPED-BROWSER, dropped from their --only lines. Asked "browser gates run": DECLINED, this worker is NODE ONLY.
