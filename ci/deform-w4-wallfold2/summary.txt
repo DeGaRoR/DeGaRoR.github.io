@@ -1,0 +1,7 @@
+DONE deform-w4-wallfold2 - GATE DMGWALL (e5499d4ce, --only metal): FAIL - metal nosein past 1 mm 14.517 % (119214/821231), past 1 cm 0, past 5 cm 0, worst 0.87 cm
+FAIL row, word for word:   FAIL  metal nosein: the wall out past 1 mm 14.517 % <= 2 % (the base 0.66 %)
+- Not one remaining leak is under a covering held across a parting: all 119214 place-frames are under covering triangles whose 3 corners are on ONE piece (C.held set on all of them), so the 0-1 / 1-5 / 5-10 / >10 deg bins are all empty. By covering and piece: taper > piece 1 49053, ceilingLoop > piece 1 40998, pillarPassenger > piece 1 10748, body > piece 1 9387, body > piece 0 9028.
+- Depth: max 0.87 cm, mean 0.24 cm. The 10 deepest are all joint beads on piece 1 (vp 1), 0.72-0.87 cm.
+- By node: S3TL#14 48559, S3TR#15 44174 (pc1), S2TR#11 12423, S2TL#10 12357 (pc0), S3BR#13 831, S3BL#12 826 (summed weight). No wheel node.
+- By section: joint > taper 41908, > ceilingLoop 30590, > body 14778, > pillarPassenger 9763; reveal / toele / drawnPane the rest.
+- R.folded per group: joint 229, toele 86, reveal 20, drawnPane 5 = 340 in 4 groups (at 90 deg, 49a57d1d: 155 in 3 records).

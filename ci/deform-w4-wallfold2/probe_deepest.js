@@ -1,0 +1,11 @@
+const J=JSON.parse(require('fs').readFileSync(process.argv[2],'utf8'));
+console.log('the 10 deepest leaking PLACES (each at its own deepest frame; distinct group+place), scheme inh');
+J.DP.forEach((x,k)=>{const sl=a=>a.map(z=>`${z.tag}(w${z.w},pc${z.pc}${z.posOnly?',POS-ONLY':''})`).join(' ');
+ console.log(`\n${k+1}. ${(x.d*100).toFixed(2)} cm at f${x.f} t=${x.t} s: place ${x.sec} v${x.v} (its piece vp ${x.vp})`);
+ console.log(`   place slots: ${sl(x.slots)}`);
+ console.log(`   covering ${x.csec} t${x.ct}:`);
+ x.cov.forEach((c,q)=>console.log(`     corner ${q} (index ${c.u0}${c.u!==c.u0?' -> rep '+c.u:''}, vp ${c.vp}): ${sl(c.slots)} | turn angle to the place's ${c.angToPlace} deg`));
+ const pn=new Set(x.slots.map(z=>z.n)),cn=new Set(x.cov.flatMap(c=>c.slots.map(z=>z.n)));
+ const onlyP=[...pn].filter(n=>!cn.has(n)),onlyC=[...cn].filter(n=>!pn.has(n));
+ const pp=new Set(x.slots.filter(z=>!z.posOnly).map(z=>z.pc)),cp=new Set(x.cov.flatMap(c=>c.slots.filter(z=>!z.posOnly).map(z=>z.pc)));
+ console.log(`   -> nodes only in the place's slots: ${onlyP.map(n=>J.def.nodes[n].tag+'#'+n).join(' ')||'none'}; only in the covering's: ${onlyC.map(n=>J.def.nodes[n].tag+'#'+n).join(' ')||'none'}; pieces whose turn the place blends: ${[...pp].join(',')}, the covering corners: ${[...cp].join(',')}`);});

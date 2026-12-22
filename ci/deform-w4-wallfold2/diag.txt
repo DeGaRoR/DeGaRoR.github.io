@@ -1,0 +1,264 @@
+deform-w4-wallfold2 diagnostics, e5499d4c, metal nosein, scheme inh. Everything is printed by the probe (meta.txt).
+
+(2b) every leak past 1 mm (119214 place-frames), by its covering triangle: corners on 1 piece or held across a parting (corners on >= 2 pieces, the corners' R.vp after C.rep), and the angle between those pieces' NF.PQ turns that frame
+  covering on one piece: 119214 (held flag set on 119214); across a parting: 0 (held flag set on 0; no angle computable on 0)
+  angle 0-1 deg: 0 place-frames
+  angle 1-5 deg: 0 place-frames
+  angle 5-10 deg: 0 place-frames
+  angle >10 deg: 0 place-frames
+  (one piece: depth max 0.87 cm, mean 0.24 cm)
+  across-a-parting leaks by covering section and pieces: 
+  one-piece leaks by covering section and piece: taper:- > piece 1 (49053); ceilingLoop:- > piece 1 (40998); pillarPassenger:- > piece 1 (10748); body:- > piece 1 (9387); body:- > piece 0 (9028)
+
+(2c) R.folded per group at the case end (scheme inh; groups with any):
+  group 19 drawnPane (key sdrawnPane): folded 5, removed 580, followed 214
+  group 20 reveal (key sreveal): folded 20, removed 596, followed 240
+  group 34 joint (key sjoint): folded 229, removed 15043, followed 3600
+  group 36 toele (key stoele): folded 86, removed 3777, followed 520
+  total folded 340 in 4 groups
+
+metal nosein, scheme inh: 119214 leak place-frames past 1 mm over 234 of 237 measured frames (check's tested total printed by the study line in the probe log)
+
+per frame (f = the study measure frame count, t = sim time s): leaks past 1 mm / past 1 cm / deepest cm
+f4(t0.117) 8/0/0.43  f5(t0.133) 36/0/0.44  f6(t0.15) 274/0/0.44  f7(t0.167) 398/0/0.63  f8(t0.183) 777/0/0.77  f9(t0.2) 749/0/0.84  f10(t0.217) 854/0/0.84  f11(t0.233) 1025/0/0.83  f12(t0.25) 1140/0/0.82  f13(t0.267) 1233/0/0.81  f14(t0.283) 1230/0/0.81  f15(t0.3) 1117/0/0.79  f16(t0.317) 1028/0/0.79  f17(t0.333) 841/0/0.73  f18(t0.35) 853/0/0.73  f19(t0.367) 839/0/0.79  f20(t0.383) 817/0/0.79  f21(t0.4) 856/0/0.79  f22(t0.417) 809/0/0.79  f23(t0.433) 881/0/0.79  f24(t0.45) 936/0/0.78  f25(t0.467) 982/0/0.78  f26(t0.483) 989/0/0.78  f27(t0.5) 975/0/0.77  f28(t0.517) 911/0/0.77  f29(t0.533) 908/0/0.78  f30(t0.55) 926/0/0.78  f31(t0.567) 927/0/0.79  f32(t0.583) 950/0/0.79  f33(t0.6) 942/0/0.79  f34(t0.617) 949/0/0.79  f35(t0.633) 949/0/0.80  f36(t0.65) 948/0/0.80  f37(t0.667) 947/0/0.80  f38(t0.683) 967/0/0.81  f39(t0.7) 975/0/0.81  f40(t0.717) 983/0/0.81  f41(t0.733) 964/0/0.81  f42(t0.75) 964/0/0.81  f43(t0.767) 963/0/0.81  f44(t0.783) 960/0/0.81  f45(t0.8) 942/0/0.81  f46(t0.817) 924/0/0.81  f47(t0.833) 895/0/0.80  f48(t0.85) 778/0/0.73  f49(t0.867) 668/0/0.80  f50(t0.883) 527/0/0.78  f51(t0.9) 485/0/0.83  f52(t0.917) 409/0/0.86  f53(t0.933) 357/0/0.87  f54(t0.95) 321/0/0.87  f55(t0.967) 284/0/0.87  f56(t0.983) 261/0/0.86  f57(t1) 194/0/0.86  f58(t1.017) 135/0/0.85  f59(t1.033) 69/0/0.77  f60(t1.05) 39/0/0.65  f61(t1.067) 28/0/0.65  f62(t1.083) 31/0/0.76  f63(t1.1) 28/0/0.64  f64(t1.117) 28/0/0.63  f65(t1.133) 26/0/0.61  f66(t1.15) 40/0/0.55  f67(t1.167) 39/0/0.36  f68(t1.183) 33/0/0.26  f69(t1.2) 27/0/0.25  f70(t1.217) 24/0/0.25  f71(t1.233) 27/0/0.25  f72(t1.25) 30/0/0.28  f73(t1.267) 31/0/0.36  f74(t1.283) 34/0/0.42  f75(t1.3) 34/0/0.44  f76(t1.317) 35/0/0.45  f77(t1.333) 60/0/0.44  f78(t1.35) 99/0/0.44  f79(t1.367) 115/0/0.44  f80(t1.383) 159/0/0.44  f81(t1.4) 210/0/0.44  f82(t1.417) 241/0/0.44  f83(t1.433) 265/0/0.44  f84(t1.45) 314/0/0.52  f85(t1.467) 396/0/0.58  f86(t1.483) 556/0/0.64  f87(t1.5) 625/0/0.69  f88(t1.517) 729/0/0.74  f89(t1.533) 721/0/0.78  f90(t1.55) 722/0/0.81  f91(t1.567) 765/0/0.83  f92(t1.583) 818/0/0.84  f93(t1.6) 881/0/0.84  f94(t1.617) 910/0/0.83  f95(t1.633) 945/0/0.81  f96(t1.65) 920/0/0.79  f97(t1.667) 926/0/0.76  f98(t1.683) 931/0/0.74  f99(t1.7) 934/0/0.70  f100(t1.717) 930/0/0.71  f101(t1.733) 923/0/0.72  f102(t1.75) 922/0/0.72  f103(t1.767) 915/0/0.73  f104(t1.783) 869/0/0.73  f105(t1.8) 870/0/0.73  f106(t1.817) 866/0/0.73  f107(t1.833) 851/0/0.73  f108(t1.85) 836/0/0.73  f109(t1.867) 828/0/0.73  f110(t1.883) 809/0/0.73  f111(t1.9) 784/0/0.73  f112(t1.917) 744/0/0.73  f113(t1.933) 732/0/0.73  f114(t1.95) 704/0/0.72  f115(t1.967) 701/0/0.72  f116(t1.983) 658/0/0.71  f117(t2) 653/0/0.70  f118(t2.017) 687/0/0.70  f119(t2.033) 710/0/0.70  f120(t2.05) 692/0/0.70  f121(t2.067) 632/0/0.70  f122(t2.083) 604/0/0.70  f123(t2.1) 590/0/0.70  f124(t2.117) 578/0/0.70  f125(t2.133) 573/0/0.70  f126(t2.15) 579/0/0.70  f127(t2.167) 588/0/0.70  f128(t2.183) 614/0/0.69  f129(t2.2) 659/0/0.69  f130(t2.217) 694/0/0.67  f131(t2.233) 729/0/0.68  f132(t2.25) 786/0/0.68  f133(t2.267) 802/0/0.71  f134(t2.283) 822/0/0.74  f135(t2.3) 860/0/0.75  f136(t2.317) 833/0/0.76  f137(t2.333) 810/0/0.77  f138(t2.35) 815/0/0.77  f139(t2.367) 831/0/0.77  f140(t2.383) 847/0/0.78  f141(t2.4) 833/0/0.78  f142(t2.417) 831/0/0.78  f143(t2.433) 824/0/0.78  f144(t2.45) 818/0/0.78  f145(t2.467) 799/0/0.78  f146(t2.483) 786/0/0.78  f147(t2.5) 768/0/0.77  f148(t2.517) 756/0/0.77  f149(t2.533) 752/0/0.77  f150(t2.55) 752/0/0.76  f151(t2.567) 738/0/0.75  f152(t2.583) 726/0/0.75  f153(t2.6) 698/0/0.74  f154(t2.617) 682/0/0.73  f155(t2.633) 661/0/0.71  f156(t2.65) 643/0/0.69  f157(t2.667) 623/0/0.68  f158(t2.683) 595/0/0.68  f159(t2.7) 592/0/0.68  f160(t2.717) 601/0/0.67  f161(t2.733) 575/0/0.66  f162(t2.75) 542/0/0.65  f163(t2.767) 538/0/0.63  f164(t2.783) 538/0/0.61  f165(t2.8) 543/0/0.59  f166(t2.817) 535/0/0.56  f167(t2.833) 502/0/0.53  f168(t2.85) 475/0/0.50  f169(t2.867) 404/0/0.46  f170(t2.883) 414/0/0.45  f171(t2.9) 450/0/0.47  f172(t2.917) 418/0/0.50  f173(t2.933) 464/0/0.52  f174(t2.95) 485/0/0.52  f175(t2.967) 480/0/0.50  f176(t2.983) 465/0/0.47  f177(t3) 446/0/0.45  f178(t3.017) 432/0/0.45  f179(t3.033) 400/0/0.45  f180(t3.05) 345/0/0.46  f181(t3.067) 306/0/0.46  f182(t3.083) 286/0/0.46  f183(t3.1) 263/0/0.45  f184(t3.117) 222/0/0.43  f185(t3.133) 173/0/0.44  f186(t3.15) 129/0/0.43  f187(t3.167) 162/0/0.44  f188(t3.183) 103/0/0.43  f189(t3.2) 104/0/0.43  f190(t3.217) 117/0/0.42  f191(t3.233) 137/0/0.43  f192(t3.25) 136/0/0.41  f193(t3.267) 127/0/0.40  f194(t3.283) 95/0/0.39  f195(t3.3) 84/0/0.38  f196(t3.317) 81/0/0.37  f197(t3.333) 91/0/0.36  f198(t3.35) 103/0/0.35  f199(t3.367) 124/0/0.35  f200(t3.383) 134/0/0.36  f201(t3.4) 169/0/0.36  f202(t3.417) 181/0/0.36  f203(t3.433) 197/0/0.37  f204(t3.45) 205/0/0.37  f205(t3.467) 224/0/0.38  f206(t3.483) 228/0/0.39  f207(t3.5) 242/0/0.39  f208(t3.517) 247/0/0.39  f209(t3.533) 249/0/0.40  f210(t3.55) 257/0/0.40  f211(t3.567) 249/0/0.40  f212(t3.583) 232/0/0.39  f213(t3.6) 195/0/0.37  f214(t3.617) 158/0/0.34  f215(t3.633) 110/0/0.31  f216(t3.65) 77/0/0.27  f217(t3.667) 46/0/0.24  f218(t3.683) 31/0/0.23  f219(t3.7) 28/0/0.22  f220(t3.717) 16/0/0.21  f221(t3.733) 14/0/0.20  f222(t3.75) 8/0/0.19  f223(t3.767) 6/0/0.17  f224(t3.783) 6/0/0.16  f225(t3.8) 20/0/0.23  f226(t3.817) 29/0/0.44  f227(t3.833) 41/0/0.44  f228(t3.85) 55/0/0.43  f229(t3.867) 83/0/0.40  f230(t3.883) 102/0/0.38  f231(t3.9) 118/0/0.36  f232(t3.917) 121/0/0.34  f233(t3.933) 124/0/0.34  f234(t3.95) 131/0/0.33  f235(t3.967) 130/0/0.32  f236(t3.983) 125/0/0.29  f237(t4) 119/0/0.28
+
+=== the 10 worst frames (by leak place count past 1 mm) ===
+
+frame f13 t=0.267 s: 1233 places past 1 mm, 0 past 1 cm, deepest 0.81 cm; 56 members broken
+  wall section:layer > covering section:layer (count): joint:- > body:- (383); joint:- > ceilingLoop:- (267); joint:- > pillarPassenger:- (209); joint:- > taper:- (92); reveal:- > ceilingLoop:- (44); toele:- > ceilingLoop:- (44)
+  deepest 3: 0.81 cm joint:- v58436 rides S3TL#14(0.945) S2TL#10(0.031) S3BL#12(0.022) S3BR#13(0.002); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.81 cm joint:- v58484 rides S3TL#14(0.942) S2TL#10(0.04) S3BL#12(0.017) S3BR#13(0.001); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.77 cm joint:- v58532 rides S3TL#14(0.936) S2TL#10(0.051) S3BL#12(0.012) S3BR#13(0.001); its covering tri taper:- t321 rides (slots: see the deepest-places table)
+  nodes ridden by the leaking places (by summed weight, top 6):
+    S3TL#14 structure piece 1 y 1.555 m, in 830 leaks (summed weight 413.2), deepest 0.81 cm; members 7, broken now 2 [64:S2TL#10-S3TL#14, 69:S2TR#11-S3TL#14]
+    S3TR#15 structure piece 1 y 1.561 m, in 841 leaks (summed weight 372.0), deepest 0.70 cm; members 7, broken now 2 [65:S2TR#11-S3TR#15, 68:S2TL#10-S3TR#15]
+    S2TL#10 structure piece 0 y 1.886 m, in 696 leaks (summed weight 224.8), deepest 0.81 cm; members 11, broken now 5 [64:S2TL#10-S3TL#14, 66:S2TL#10-S3BL#12, 68:S2TL#10-S3TR#15, 143:WR#38-S2TL#10, 212:WR#55-S2TL#10]
+    S2TR#11 structure piece 0 y 1.884 m, in 657 leaks (summed weight 214.9), deepest 0.70 cm; members 11, broken now 5 [65:S2TR#11-S3TR#15, 67:S2TR#11-S3BR#13, 69:S2TR#11-S3TL#14, 140:WR#38-S2TR#11, 215:WR#55-S2TR#11]
+    S3BR#13 structure piece 1 y 0.902 m, in 275 leaks (summed weight 3.9), deepest 0.81 cm; members 9, broken now 3 [63:S2BR#9-S3BR#13, 67:S2TR#11-S3BR#13, 70:S2BL#8-S3BR#13]
+    S3BL#12 structure piece 1 y 0.896 m, in 294 leaks (summed weight 3.8), deepest 0.81 cm; members 9, broken now 3 [62:S2BL#8-S3BL#12, 66:S2TL#10-S3BL#12, 71:S2BR#9-S3BL#12]
+
+frame f14 t=0.283 s: 1230 places past 1 mm, 0 past 1 cm, deepest 0.81 cm; 58 members broken
+  wall section:layer > covering section:layer (count): joint:- > ceilingLoop:- (319); joint:- > taper:- (237); joint:- > body:- (222); joint:- > pillarPassenger:- (212); reveal:- > ceilingLoop:- (41); toele:- > ceilingLoop:- (41)
+  deepest 3: 0.81 cm joint:- v58484 rides S3TL#14(0.942) S2TL#10(0.04) S3BL#12(0.017) S3BR#13(0.001); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.80 cm joint:- v58436 rides S3TL#14(0.945) S2TL#10(0.031) S3BL#12(0.022) S3BR#13(0.002); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.76 cm joint:- v58532 rides S3TL#14(0.936) S2TL#10(0.051) S3BL#12(0.012) S3BR#13(0.001); its covering tri taper:- t321 rides (slots: see the deepest-places table)
+  nodes ridden by the leaking places (by summed weight, top 6):
+    S3TL#14 structure piece 1 y 1.503 m, in 853 leaks (summed weight 473.9), deepest 0.81 cm; members 7, broken now 2 [64:S2TL#10-S3TL#14, 69:S2TR#11-S3TL#14]
+    S3TR#15 structure piece 1 y 1.5 m, in 831 leaks (summed weight 415.2), deepest 0.73 cm; members 7, broken now 2 [65:S2TR#11-S3TR#15, 68:S2TL#10-S3TR#15]
+    S2TL#10 structure piece 0 y 1.833 m, in 673 leaks (summed weight 180.6), deepest 0.81 cm; members 11, broken now 5 [64:S2TL#10-S3TL#14, 66:S2TL#10-S3BL#12, 68:S2TL#10-S3TR#15, 143:WR#38-S2TL#10, 212:WR#55-S2TL#10]
+    S2TR#11 structure piece 0 y 1.831 m, in 603 leaks (summed weight 148.4), deepest 0.73 cm; members 11, broken now 5 [65:S2TR#11-S3TR#15, 67:S2TR#11-S3BR#13, 69:S2TR#11-S3TL#14, 140:WR#38-S2TR#11, 215:WR#55-S2TR#11]
+    S3BL#12 structure piece 1 y 0.818 m, in 464 leaks (summed weight 5.9), deepest 0.81 cm; members 9, broken now 3 [62:S2BL#8-S3BL#12, 66:S2TL#10-S3BL#12, 71:S2BR#9-S3BL#12]
+    S3BR#13 structure piece 1 y 0.814 m, in 430 leaks (summed weight 5.2), deepest 0.81 cm; members 9, broken now 3 [63:S2BR#9-S3BR#13, 67:S2TR#11-S3BR#13, 70:S2BL#8-S3BR#13]
+
+frame f12 t=0.25 s: 1140 places past 1 mm, 0 past 1 cm, deepest 0.82 cm; 56 members broken
+  wall section:layer > covering section:layer (count): joint:- > body:- (448); joint:- > pillarPassenger:- (200); joint:- > ceilingLoop:- (154); joint:- > taper:- (72); reveal:- > ceilingLoop:- (41); toele:- > ceilingLoop:- (41)
+  deepest 3: 0.82 cm joint:- v58436 rides S3TL#14(0.945) S2TL#10(0.031) S3BL#12(0.022) S3BR#13(0.002); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.82 cm joint:- v58484 rides S3TL#14(0.942) S2TL#10(0.04) S3BL#12(0.017) S3BR#13(0.001); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.76 cm joint:- v58532 rides S3TL#14(0.936) S2TL#10(0.051) S3BL#12(0.012) S3BR#13(0.001); its covering tri taper:- t321 rides (slots: see the deepest-places table)
+  nodes ridden by the leaking places (by summed weight, top 6):
+    S3TL#14 structure piece 1 y 1.604 m, in 746 leaks (summed weight 361.0), deepest 0.82 cm; members 7, broken now 2 [64:S2TL#10-S3TL#14, 69:S2TR#11-S3TL#14]
+    S3TR#15 structure piece 1 y 1.605 m, in 784 leaks (summed weight 316.1), deepest 0.62 cm; members 7, broken now 2 [65:S2TR#11-S3TR#15, 68:S2TL#10-S3TR#15]
+    S2TR#11 structure piece 0 y 1.957 m, in 624 leaks (summed weight 229.9), deepest 0.62 cm; members 11, broken now 5 [65:S2TR#11-S3TR#15, 67:S2TR#11-S3BR#13, 69:S2TR#11-S3TL#14, 140:WR#38-S2TR#11, 215:WR#55-S2TR#11]
+    S2TL#10 structure piece 0 y 1.958 m, in 696 leaks (summed weight 225.9), deepest 0.82 cm; members 11, broken now 5 [64:S2TL#10-S3TL#14, 66:S2TL#10-S3BL#12, 68:S2TL#10-S3TR#15, 143:WR#38-S2TL#10, 212:WR#55-S2TL#10]
+    S3BR#13 structure piece 1 y 0.977 m, in 208 leaks (summed weight 3.4), deepest 0.82 cm; members 9, broken now 3 [63:S2BR#9-S3BR#13, 67:S2TR#11-S3BR#13, 70:S2BL#8-S3BR#13]
+    S3BL#12 structure piece 1 y 0.975 m, in 234 leaks (summed weight 3.3), deepest 0.82 cm; members 9, broken now 3 [62:S2BL#8-S3BL#12, 66:S2TL#10-S3BL#12, 71:S2BR#9-S3BL#12]
+
+frame f15 t=0.3 s: 1117 places past 1 mm, 0 past 1 cm, deepest 0.79 cm; 62 members broken
+  wall section:layer > covering section:layer (count): joint:- > taper:- (353); joint:- > ceilingLoop:- (333); joint:- > pillarPassenger:- (124); joint:- > body:- (98); reveal:- > ceilingLoop:- (40); toele:- > ceilingLoop:- (40)
+  deepest 3: 0.79 cm joint:- v58436 rides S3TL#14(0.945) S2TL#10(0.031) S3BL#12(0.022) S3BR#13(0.002); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.79 cm joint:- v58484 rides S3TL#14(0.942) S2TL#10(0.04) S3BL#12(0.017) S3BR#13(0.001); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.76 cm joint:- v58532 rides S3TL#14(0.936) S2TL#10(0.051) S3BL#12(0.012) S3BR#13(0.001); its covering tri taper:- t321 rides (slots: see the deepest-places table)
+  nodes ridden by the leaking places (by summed weight, top 6):
+    S3TL#14 structure piece 1 y 1.423 m, in 788 leaks (summed weight 476.7), deepest 0.79 cm; members 7, broken now 2 [64:S2TL#10-S3TL#14, 69:S2TR#11-S3TL#14]
+    S3TR#15 structure piece 1 y 1.426 m, in 769 leaks (summed weight 413.6), deepest 0.73 cm; members 7, broken now 2 [65:S2TR#11-S3TR#15, 68:S2TL#10-S3TR#15]
+    S2TL#10 structure piece 0 y 1.78 m, in 607 leaks (summed weight 128.0), deepest 0.79 cm; members 11, broken now 5 [64:S2TL#10-S3TL#14, 66:S2TL#10-S3BL#12, 68:S2TL#10-S3TR#15, 143:WR#38-S2TL#10, 212:WR#55-S2TL#10]
+    S2TR#11 structure piece 0 y 1.779 m, in 524 leaks (summed weight 84.6), deepest 0.73 cm; members 11, broken now 5 [65:S2TR#11-S3TR#15, 67:S2TR#11-S3BR#13, 69:S2TR#11-S3TL#14, 140:WR#38-S2TR#11, 215:WR#55-S2TR#11]
+    S3BL#12 structure piece 1 y 0.716 m, in 557 leaks (summed weight 6.8), deepest 0.79 cm; members 9, broken now 3 [62:S2BL#8-S3BL#12, 66:S2TL#10-S3BL#12, 71:S2BR#9-S3BL#12]
+    S3BR#13 structure piece 1 y 0.72 m, in 504 leaks (summed weight 6.6), deepest 0.79 cm; members 9, broken now 3 [63:S2BR#9-S3BR#13, 67:S2TR#11-S3BR#13, 70:S2BL#8-S3BR#13]
+
+frame f16 t=0.317 s: 1028 places past 1 mm, 0 past 1 cm, deepest 0.79 cm; 63 members broken
+  wall section:layer > covering section:layer (count): joint:- > taper:- (449); joint:- > ceilingLoop:- (243); joint:- > body:- (95); joint:- > pillarPassenger:- (68); reveal:- > ceilingLoop:- (30); toele:- > ceilingLoop:- (30)
+  deepest 3: 0.79 cm joint:- v58436 rides S3TL#14(0.945) S2TL#10(0.031) S3BL#12(0.022) S3BR#13(0.002); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.79 cm joint:- v58484 rides S3TL#14(0.942) S2TL#10(0.04) S3BL#12(0.017) S3BR#13(0.001); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.76 cm joint:- v58532 rides S3TL#14(0.936) S2TL#10(0.051) S3BL#12(0.012) S3BR#13(0.001); its covering tri taper:- t321 rides (slots: see the deepest-places table)
+  nodes ridden by the leaking places (by summed weight, top 6):
+    S3TL#14 structure piece 1 y 1.351 m, in 701 leaks (summed weight 423.9), deepest 0.79 cm; members 7, broken now 2 [64:S2TL#10-S3TL#14, 69:S2TR#11-S3TL#14]
+    S3TR#15 structure piece 1 y 1.352 m, in 712 leaks (summed weight 404.9), deepest 0.73 cm; members 7, broken now 2 [65:S2TR#11-S3TR#15, 68:S2TL#10-S3TR#15]
+    S2TL#10 structure piece 0 y 1.747 m, in 504 leaks (summed weight 104.4), deepest 0.79 cm; members 11, broken now 5 [64:S2TL#10-S3TL#14, 66:S2TL#10-S3BL#12, 68:S2TL#10-S3TR#15, 143:WR#38-S2TL#10, 212:WR#55-S2TL#10]
+    S2TR#11 structure piece 0 y 1.746 m, in 537 leaks (summed weight 78.4), deepest 0.73 cm; members 11, broken now 5 [65:S2TR#11-S3TR#15, 67:S2TR#11-S3BR#13, 69:S2TR#11-S3TL#14, 140:WR#38-S2TR#11, 215:WR#55-S2TR#11]
+    S3BL#12 structure piece 1 y 0.629 m, in 615 leaks (summed weight 7.9), deepest 0.79 cm; members 9, broken now 3 [62:S2BL#8-S3BL#12, 66:S2TL#10-S3BL#12, 71:S2BR#9-S3BL#12]
+    S3BR#13 structure piece 1 y 0.63 m, in 532 leaks (summed weight 7.9), deepest 0.79 cm; members 9, broken now 3 [63:S2BR#9-S3BR#13, 67:S2TR#11-S3BR#13, 70:S2BL#8-S3BR#13]
+
+frame f11 t=0.233 s: 1025 places past 1 mm, 0 past 1 cm, deepest 0.83 cm; 54 members broken
+  wall section:layer > covering section:layer (count): joint:- > body:- (449); joint:- > pillarPassenger:- (195); joint:- > ceilingLoop:- (73); joint:- > taper:- (72); reveal:- > body:- (31); toele:- > body:- (31)
+  deepest 3: 0.83 cm joint:- v58436 rides S3TL#14(0.945) S2TL#10(0.031) S3BL#12(0.022) S3BR#13(0.002); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.83 cm joint:- v58484 rides S3TL#14(0.942) S2TL#10(0.04) S3BL#12(0.017) S3BR#13(0.001); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.73 cm joint:- v58532 rides S3TL#14(0.936) S2TL#10(0.051) S3BL#12(0.012) S3BR#13(0.001); its covering tri taper:- t321 rides (slots: see the deepest-places table)
+  nodes ridden by the leaking places (by summed weight, top 6):
+    S3TL#14 structure piece 1 y 1.667 m, in 684 leaks (summed weight 312.1), deepest 0.83 cm; members 7, broken now 2 [64:S2TL#10-S3TL#14, 69:S2TR#11-S3TL#14]
+    S3TR#15 structure piece 1 y 1.667 m, in 722 leaks (summed weight 263.3), deepest 0.53 cm; members 7, broken now 2 [65:S2TR#11-S3TR#15, 68:S2TL#10-S3TR#15]
+    S2TR#11 structure piece 0 y 1.993 m, in 564 leaks (summed weight 223.7), deepest 0.53 cm; members 11, broken now 5 [65:S2TR#11-S3TR#15, 67:S2TR#11-S3BR#13, 69:S2TR#11-S3TL#14, 140:WR#38-S2TR#11, 215:WR#55-S2TR#11]
+    S2TL#10 structure piece 0 y 1.994 m, in 642 leaks (summed weight 219.2), deepest 0.83 cm; members 11, broken now 5 [64:S2TL#10-S3TL#14, 66:S2TL#10-S3BL#12, 68:S2TL#10-S3TR#15, 143:WR#38-S2TL#10, 212:WR#55-S2TL#10]
+    S3BL#12 structure piece 1 y 1.07 m, in 184 leaks (summed weight 3.2), deepest 0.83 cm; members 9, broken now 3 [62:S2BL#8-S3BL#12, 66:S2TL#10-S3BL#12, 71:S2BR#9-S3BL#12]
+    S3BR#13 structure piece 1 y 1.071 m, in 158 leaks (summed weight 3.1), deepest 0.83 cm; members 9, broken now 3 [63:S2BR#9-S3BR#13, 67:S2TR#11-S3BR#13, 70:S2BL#8-S3BR#13]
+
+frame f26 t=0.483 s: 989 places past 1 mm, 0 past 1 cm, deepest 0.78 cm; 86 members broken
+  wall section:layer > covering section:layer (count): joint:- > taper:- (433); joint:- > ceilingLoop:- (220); joint:- > body:- (96); joint:- > pillarPassenger:- (71); reveal:- > ceilingLoop:- (28); toele:- > ceilingLoop:- (28)
+  deepest 3: 0.78 cm joint:- v58436 rides S3TL#14(0.945) S2TL#10(0.031) S3BL#12(0.022) S3BR#13(0.002); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.78 cm joint:- v58484 rides S3TL#14(0.942) S2TL#10(0.04) S3BL#12(0.017) S3BR#13(0.001); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.75 cm joint:- v58532 rides S3TL#14(0.936) S2TL#10(0.051) S3BL#12(0.012) S3BR#13(0.001); its covering tri taper:- t321 rides (slots: see the deepest-places table)
+  nodes ridden by the leaking places (by summed weight, top 6):
+    S3TL#14 structure piece 1 y 1.717 m, in 651 leaks (summed weight 417.6), deepest 0.78 cm; members 7, broken now 2 [64:S2TL#10-S3TL#14, 69:S2TR#11-S3TL#14]
+    S3TR#15 structure piece 1 y 1.8 m, in 699 leaks (summed weight 380.1), deepest 0.73 cm; members 7, broken now 2 [65:S2TR#11-S3TR#15, 68:S2TL#10-S3TR#15]
+    S2TR#11 structure piece 0 y 1.559 m, in 522 leaks (summed weight 92.4), deepest 0.73 cm; members 11, broken now 5 [65:S2TR#11-S3TR#15, 67:S2TR#11-S3BR#13, 69:S2TR#11-S3TL#14, 140:WR#38-S2TR#11, 215:WR#55-S2TR#11]
+    S2TL#10 structure piece 0 y 1.583 m, in 478 leaks (summed weight 83.5), deepest 0.78 cm; members 11, broken now 5 [64:S2TL#10-S3TL#14, 66:S2TL#10-S3BL#12, 68:S2TL#10-S3TR#15, 143:WR#38-S2TL#10, 212:WR#55-S2TL#10]
+    S3BL#12 structure piece 1 y 1.055 m, in 603 leaks (summed weight 8.0), deepest 0.78 cm; members 9, broken now 3 [62:S2BL#8-S3BL#12, 66:S2TL#10-S3BL#12, 71:S2BR#9-S3BL#12]
+    S3BR#13 structure piece 1 y 1.138 m, in 497 leaks (summed weight 7.5), deepest 0.78 cm; members 9, broken now 3 [63:S2BR#9-S3BR#13, 67:S2TR#11-S3BR#13, 70:S2BL#8-S3BR#13]
+
+frame f40 t=0.717 s: 983 places past 1 mm, 0 past 1 cm, deepest 0.81 cm; 89 members broken
+  wall section:layer > covering section:layer (count): joint:- > taper:- (397); joint:- > ceilingLoop:- (200); joint:- > body:- (137); joint:- > pillarPassenger:- (71); reveal:- > ceilingLoop:- (27); toele:- > ceilingLoop:- (27)
+  deepest 3: 0.81 cm joint:- v58436 rides S3TL#14(0.945) S2TL#10(0.031) S3BL#12(0.022) S3BR#13(0.002); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.81 cm joint:- v58484 rides S3TL#14(0.942) S2TL#10(0.04) S3BL#12(0.017) S3BR#13(0.001); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.76 cm joint:- v58532 rides S3TL#14(0.936) S2TL#10(0.051) S3BL#12(0.012) S3BR#13(0.001); its covering tri taper:- t321 rides (slots: see the deepest-places table)
+  nodes ridden by the leaking places (by summed weight, top 6):
+    S3TL#14 structure piece 1 y 1.371 m, in 591 leaks (summed weight 383.9), deepest 0.81 cm; members 7, broken now 2 [64:S2TL#10-S3TL#14, 69:S2TR#11-S3TL#14]
+    S3TR#15 structure piece 1 y 1.481 m, in 697 leaks (summed weight 370.7), deepest 0.69 cm; members 7, broken now 2 [65:S2TR#11-S3TR#15, 68:S2TL#10-S3TR#15]
+    S2TR#11 structure piece 0 y 1.347 m, in 542 leaks (summed weight 130.0), deepest 0.69 cm; members 11, broken now 5 [65:S2TR#11-S3TR#15, 67:S2TR#11-S3BR#13, 69:S2TR#11-S3TL#14, 140:WR#38-S2TR#11, 215:WR#55-S2TR#11]
+    S2TL#10 structure piece 0 y 1.389 m, in 477 leaks (summed weight 83.2), deepest 0.81 cm; members 11, broken now 5 [64:S2TL#10-S3TL#14, 66:S2TL#10-S3BL#12, 68:S2TL#10-S3TR#15, 143:WR#38-S2TL#10, 212:WR#55-S2TL#10]
+    S3BL#12 structure piece 1 y 0.64 m, in 554 leaks (summed weight 7.5), deepest 0.81 cm; members 9, broken now 3 [62:S2BL#8-S3BL#12, 66:S2TL#10-S3BL#12, 71:S2BR#9-S3BL#12]
+    S3BR#13 structure piece 1 y 0.751 m, in 498 leaks (summed weight 7.5), deepest 0.81 cm; members 9, broken now 3 [63:S2BR#9-S3BR#13, 67:S2TR#11-S3BR#13, 70:S2BL#8-S3BR#13]
+
+frame f25 t=0.467 s: 982 places past 1 mm, 0 past 1 cm, deepest 0.78 cm; 83 members broken
+  wall section:layer > covering section:layer (count): joint:- > taper:- (406); joint:- > ceilingLoop:- (260); joint:- > body:- (83); joint:- > pillarPassenger:- (65); reveal:- > ceilingLoop:- (31); toele:- > ceilingLoop:- (31)
+  deepest 3: 0.78 cm joint:- v58436 rides S3TL#14(0.945) S2TL#10(0.031) S3BL#12(0.022) S3BR#13(0.002); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.78 cm joint:- v58484 rides S3TL#14(0.942) S2TL#10(0.04) S3BL#12(0.017) S3BR#13(0.001); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.75 cm joint:- v58532 rides S3TL#14(0.936) S2TL#10(0.051) S3BL#12(0.012) S3BR#13(0.001); its covering tri taper:- t321 rides (slots: see the deepest-places table)
+  nodes ridden by the leaking places (by summed weight, top 6):
+    S3TR#15 structure piece 1 y 1.79 m, in 711 leaks (summed weight 406.3), deepest 0.73 cm; members 7, broken now 2 [65:S2TR#11-S3TR#15, 68:S2TL#10-S3TR#15]
+    S3TL#14 structure piece 1 y 1.717 m, in 648 leaks (summed weight 394.8), deepest 0.78 cm; members 7, broken now 2 [64:S2TL#10-S3TL#14, 69:S2TR#11-S3TL#14]
+    S2TR#11 structure piece 0 y 1.594 m, in 536 leaks (summed weight 85.0), deepest 0.73 cm; members 11, broken now 5 [65:S2TR#11-S3TR#15, 67:S2TR#11-S3BR#13, 69:S2TR#11-S3TL#14, 140:WR#38-S2TR#11, 215:WR#55-S2TR#11]
+    S2TL#10 structure piece 0 y 1.62 m, in 449 leaks (summed weight 81.4), deepest 0.78 cm; members 11, broken now 5 [64:S2TL#10-S3TL#14, 66:S2TL#10-S3BL#12, 68:S2TL#10-S3TR#15, 143:WR#38-S2TL#10, 212:WR#55-S2TL#10]
+    S3BR#13 structure piece 1 y 1.137 m, in 497 leaks (summed weight 7.3), deepest 0.78 cm; members 9, broken now 3 [63:S2BR#9-S3BR#13, 67:S2TR#11-S3BR#13, 70:S2BL#8-S3BR#13]
+    S3BL#12 structure piece 1 y 1.063 m, in 573 leaks (summed weight 7.1), deepest 0.78 cm; members 9, broken now 3 [62:S2BL#8-S3BL#12, 66:S2TL#10-S3BL#12, 71:S2BR#9-S3BL#12]
+
+frame f39 t=0.7 s: 975 places past 1 mm, 0 past 1 cm, deepest 0.81 cm; 89 members broken
+  wall section:layer > covering section:layer (count): joint:- > taper:- (397); joint:- > ceilingLoop:- (210); joint:- > body:- (120); joint:- > pillarPassenger:- (71); reveal:- > ceilingLoop:- (28); toele:- > ceilingLoop:- (28)
+  deepest 3: 0.81 cm joint:- v58436 rides S3TL#14(0.945) S2TL#10(0.031) S3BL#12(0.022) S3BR#13(0.002); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.81 cm joint:- v58484 rides S3TL#14(0.942) S2TL#10(0.04) S3BL#12(0.017) S3BR#13(0.001); its covering tri taper:- t322 rides (slots: see the deepest-places table)
+             0.76 cm joint:- v58532 rides S3TL#14(0.936) S2TL#10(0.051) S3BL#12(0.012) S3BR#13(0.001); its covering tri taper:- t321 rides (slots: see the deepest-places table)
+  nodes ridden by the leaking places (by summed weight, top 6):
+    S3TL#14 structure piece 1 y 1.414 m, in 592 leaks (summed weight 385.9), deepest 0.81 cm; members 7, broken now 2 [64:S2TL#10-S3TL#14, 69:S2TR#11-S3TL#14]
+    S3TR#15 structure piece 1 y 1.529 m, in 689 leaks (summed weight 372.1), deepest 0.70 cm; members 7, broken now 2 [65:S2TR#11-S3TR#15, 68:S2TL#10-S3TR#15]
+    S2TR#11 structure piece 0 y 1.333 m, in 530 leaks (summed weight 119.7), deepest 0.70 cm; members 11, broken now 5 [65:S2TR#11-S3TR#15, 67:S2TR#11-S3BR#13, 69:S2TR#11-S3TL#14, 140:WR#38-S2TR#11, 215:WR#55-S2TR#11]
+    S2TL#10 structure piece 0 y 1.38 m, in 467 leaks (summed weight 82.1), deepest 0.81 cm; members 11, broken now 5 [64:S2TL#10-S3TL#14, 66:S2TL#10-S3BL#12, 68:S2TL#10-S3TR#15, 143:WR#38-S2TL#10, 212:WR#55-S2TL#10]
+    S3BL#12 structure piece 1 y 0.687 m, in 554 leaks (summed weight 7.5), deepest 0.81 cm; members 9, broken now 3 [62:S2BL#8-S3BL#12, 66:S2TL#10-S3BL#12, 71:S2BR#9-S3BL#12]
+    S3BR#13 structure piece 1 y 0.802 m, in 506 leaks (summed weight 7.5), deepest 0.81 cm; members 9, broken now 3 [63:S2BR#9-S3BR#13, 67:S2TR#11-S3BR#13, 70:S2BL#8-S3BR#13]
+
+=== the 10 deepest frames (by deepest place) ===
+f53 t0.933: 0.87 cm (357 past 1 mm, 0 past 1 cm)
+f54 t0.95: 0.87 cm (321 past 1 mm, 0 past 1 cm)
+f55 t0.967: 0.87 cm (284 past 1 mm, 0 past 1 cm)
+f52 t0.917: 0.86 cm (409 past 1 mm, 0 past 1 cm)
+f56 t0.983: 0.86 cm (261 past 1 mm, 0 past 1 cm)
+f57 t1: 0.86 cm (194 past 1 mm, 0 past 1 cm)
+f58 t1.017: 0.85 cm (135 past 1 mm, 0 past 1 cm)
+f9 t0.2: 0.84 cm (749 past 1 mm, 0 past 1 cm)
+f10 t0.217: 0.84 cm (854 past 1 mm, 0 past 1 cm)
+f92 t1.583: 0.84 cm (818 past 1 mm, 0 past 1 cm)
+
+=== all frames: nodes ridden by leaking places (summed weight, top 12), class at the last frame ===
+  S3TL#14 structure piece 1 y 1.055 m, in 79508 leaks (summed weight 48559.1), deepest 0.87 cm; members 7, broken now 2 [64:S2TL#10-S3TL#14, 69:S2TR#11-S3TL#14]
+  S3TR#15 structure piece 1 y 0.234 m, in 80377 leaks (summed weight 44174.1), deepest 0.73 cm; members 7, broken now 2 [65:S2TR#11-S3TR#15, 68:S2TL#10-S3TR#15]
+  S2TR#11 structure piece 0 y 0.412 m, in 60566 leaks (summed weight 12423.2), deepest 0.73 cm; members 11, broken now 5 [65:S2TR#11-S3TR#15, 67:S2TR#11-S3BR#13, 69:S2TR#11-S3TL#14, 140:WR#38-S2TR#11, 215:WR#55-S2TR#11]
+  S2TL#10 structure piece 0 y 1.217 m, in 62675 leaks (summed weight 12356.6), deepest 0.87 cm; members 11, broken now 5 [64:S2TL#10-S3TL#14, 66:S2TL#10-S3BL#12, 68:S2TL#10-S3TR#15, 143:WR#38-S2TL#10, 212:WR#55-S2TL#10]
+  S3BR#13 structure piece 1 y 0.009 m, in 56611 leaks (summed weight 830.6), deepest 0.87 cm; members 9, broken now 3 [63:S2BR#9-S3BR#13, 67:S2TR#11-S3BR#13, 70:S2BL#8-S3BR#13]
+  S3BL#12 structure piece 1 y 0.831 m, in 59993 leaks (summed weight 825.7), deepest 0.87 cm; members 9, broken now 3 [62:S2BL#8-S3BL#12, 66:S2TL#10-S3BL#12, 71:S2BR#9-S3BL#12]
+  S2BL#8 structure piece 0 y 1.815 m, in 4486 leaks (summed weight 35.7), deepest 0.45 cm; members 9, broken now 4 [62:S2BL#8-S3BL#12, 70:S2BL#8-S3BR#13, 214:WR#55-S2BL#8, 482:AXLEL#114-S2BL#8]
+  S4TR#19 structure piece 1 y 0.519 m, in 872 leaks (summed weight 3.5), deepest 0.45 cm; members 9, broken now 0
+  S2BR#9 structure piece 0 y 1.009 m, in 3472 leaks (summed weight 2.9), deepest 0.45 cm; members 9, broken now 4 [63:S2BR#9-S3BR#13, 71:S2BR#9-S3BL#12, 142:WR#38-S2BR#9, 485:AXLER#115-S2BR#9]
+  S4TL#18 structure piece 1 y 1.121 m, in 118 leaks (summed weight 0.1), deepest 0.42 cm; members 9, broken now 0
+
+leak place-frames riding ANY wheel node (AXLEL#114,AXLER#115,TW#116): 0 of 119214; riding a node with no member (skin-only): 0 (no node of this build lacks a member)
+all frames by wall section > covering section: joint:- > taper:- (41908); joint:- > ceilingLoop:- (30590); joint:- > body:- (14778); joint:- > pillarPassenger:- (9763); reveal:- > ceilingLoop:- (3949); toele:- > ceilingLoop:- (3949); reveal:- > taper:- (2984); toele:- > taper:- (2984); drawnPane:- > ceilingLoop:- (2510); reveal:- > body:- (1367)
+
+the 10 deepest leaking PLACES (each at its own deepest frame; distinct group+place), scheme inh
+
+1. 0.87 cm at f53 t=0.933 s: place joint:- v57908 (its piece vp 1)
+   place slots: S3TL#14(w0.93,pc1) S3BL#12(w0.06,pc1) S2TL#10(w0.005,pc0,POS-ONLY) S3BR#13(w0.005,pc1)
+   covering taper:- t329:
+     corner 0 (index 987 -> rep 806, vp 1): S3TL#14(w0.882,pc1) S3BL#12(w0.101,pc1) S3BR#13(w0.008,pc1) S4TL#18(w0.007,pc1) S4TR#19(w0.002,pc1) | turn angle to the place's 0 deg
+     corner 1 (index 988 -> rep 986, vp 1): S3TL#14(w0.934,pc1) S3BL#12(w0.054,pc1) S2TL#10(w0.008,pc0,POS-ONLY) S3BR#13(w0.005,pc1) | turn angle to the place's 0 deg
+     corner 2 (index 989, vp 1): S3TL#14(w0.93,pc1) S3BL#12(w0.061,pc1) S2TL#10(w0.005,pc0,POS-ONLY) S3BR#13(w0.005,pc1) | turn angle to the place's 0 deg
+   -> nodes only in the place's slots: none; only in the covering's: S4TL#18 S4TR#19; pieces whose turn the place blends: 1, the covering corners: 1
+
+2. 0.87 cm at f53 t=0.933 s: place joint:- v58052 (its piece vp 1)
+   place slots: S3TL#14(w0.933,pc1) S3BL#12(w0.055,pc1) S2TL#10(w0.007,pc0,POS-ONLY) S3BR#13(w0.005,pc1)
+   covering taper:- t329:
+     corner 0 (index 987 -> rep 806, vp 1): S3TL#14(w0.882,pc1) S3BL#12(w0.101,pc1) S3BR#13(w0.008,pc1) S4TL#18(w0.007,pc1) S4TR#19(w0.002,pc1) | turn angle to the place's 0 deg
+     corner 1 (index 988 -> rep 986, vp 1): S3TL#14(w0.934,pc1) S3BL#12(w0.054,pc1) S2TL#10(w0.008,pc0,POS-ONLY) S3BR#13(w0.005,pc1) | turn angle to the place's 0 deg
+     corner 2 (index 989, vp 1): S3TL#14(w0.93,pc1) S3BL#12(w0.061,pc1) S2TL#10(w0.005,pc0,POS-ONLY) S3BR#13(w0.005,pc1) | turn angle to the place's 0 deg
+   -> nodes only in the place's slots: none; only in the covering's: S4TL#18 S4TR#19; pieces whose turn the place blends: 1, the covering corners: 1
+
+3. 0.87 cm at f53 t=0.933 s: place joint:- v57956 (its piece vp 1)
+   place slots: S3TL#14(w0.931,pc1) S3BL#12(w0.058,pc1) S2TL#10(w0.006,pc0,POS-ONLY) S3BR#13(w0.005,pc1)
+   covering taper:- t329:
+     corner 0 (index 987 -> rep 806, vp 1): S3TL#14(w0.882,pc1) S3BL#12(w0.101,pc1) S3BR#13(w0.008,pc1) S4TL#18(w0.007,pc1) S4TR#19(w0.002,pc1) | turn angle to the place's 0 deg
+     corner 1 (index 988 -> rep 986, vp 1): S3TL#14(w0.934,pc1) S3BL#12(w0.054,pc1) S2TL#10(w0.008,pc0,POS-ONLY) S3BR#13(w0.005,pc1) | turn angle to the place's 0 deg
+     corner 2 (index 989, vp 1): S3TL#14(w0.93,pc1) S3BL#12(w0.061,pc1) S2TL#10(w0.005,pc0,POS-ONLY) S3BR#13(w0.005,pc1) | turn angle to the place's 0 deg
+   -> nodes only in the place's slots: none; only in the covering's: S4TL#18 S4TR#19; pieces whose turn the place blends: 1, the covering corners: 1
+
+4. 0.87 cm at f53 t=0.933 s: place joint:- v58004 (its piece vp 1)
+   place slots: S3TL#14(w0.932,pc1) S3BL#12(w0.057,pc1) S2TL#10(w0.007,pc0,POS-ONLY) S3BR#13(w0.005,pc1)
+   covering taper:- t329:
+     corner 0 (index 987 -> rep 806, vp 1): S3TL#14(w0.882,pc1) S3BL#12(w0.101,pc1) S3BR#13(w0.008,pc1) S4TL#18(w0.007,pc1) S4TR#19(w0.002,pc1) | turn angle to the place's 0 deg
+     corner 1 (index 988 -> rep 986, vp 1): S3TL#14(w0.934,pc1) S3BL#12(w0.054,pc1) S2TL#10(w0.008,pc0,POS-ONLY) S3BR#13(w0.005,pc1) | turn angle to the place's 0 deg
+     corner 2 (index 989, vp 1): S3TL#14(w0.93,pc1) S3BL#12(w0.061,pc1) S2TL#10(w0.005,pc0,POS-ONLY) S3BR#13(w0.005,pc1) | turn angle to the place's 0 deg
+   -> nodes only in the place's slots: none; only in the covering's: S4TL#18 S4TR#19; pieces whose turn the place blends: 1, the covering corners: 1
+
+5. 0.84 cm at f10 t=0.217 s: place joint:- v58484 (its piece vp 1)
+   place slots: S3TL#14(w0.942,pc1) S2TL#10(w0.04,pc0,POS-ONLY) S3BL#12(w0.017,pc1) S3BR#13(w0.001,pc1)
+   covering taper:- t322:
+     corner 0 (index 966 -> rep 536, vp 1): S3TL#14(w0.849,pc1) S2TL#10(w0.148,pc0,POS-ONLY) S3BL#12(w0.003,pc1) | turn angle to the place's 0 deg
+     corner 1 (index 967 -> rep 965, vp 1): S3TL#14(w0.942,pc1) S2TL#10(w0.04,pc0,POS-ONLY) S3BL#12(w0.017,pc1) S3BR#13(w0.001,pc1) | turn angle to the place's 0 deg
+     corner 2 (index 968 -> rep 951, vp 1): S3TL#14(w0.945,pc1) S2TL#10(w0.031,pc0,POS-ONLY) S3BL#12(w0.022,pc1) S3BR#13(w0.002,pc1) | turn angle to the place's 0 deg
+   -> nodes only in the place's slots: none; only in the covering's: none; pieces whose turn the place blends: 1, the covering corners: 1
+
+6. 0.84 cm at f10 t=0.217 s: place joint:- v58436 (its piece vp 1)
+   place slots: S3TL#14(w0.945,pc1) S2TL#10(w0.031,pc0,POS-ONLY) S3BL#12(w0.022,pc1) S3BR#13(w0.002,pc1)
+   covering taper:- t322:
+     corner 0 (index 966 -> rep 536, vp 1): S3TL#14(w0.849,pc1) S2TL#10(w0.148,pc0,POS-ONLY) S3BL#12(w0.003,pc1) | turn angle to the place's 0 deg
+     corner 1 (index 967 -> rep 965, vp 1): S3TL#14(w0.942,pc1) S2TL#10(w0.04,pc0,POS-ONLY) S3BL#12(w0.017,pc1) S3BR#13(w0.001,pc1) | turn angle to the place's 0 deg
+     corner 2 (index 968 -> rep 951, vp 1): S3TL#14(w0.945,pc1) S2TL#10(w0.031,pc0,POS-ONLY) S3BL#12(w0.022,pc1) S3BR#13(w0.002,pc1) | turn angle to the place's 0 deg
+   -> nodes only in the place's slots: none; only in the covering's: none; pieces whose turn the place blends: 1, the covering corners: 1
+
+7. 0.77 cm at f92 t=1.583 s: place joint:- v58532 (its piece vp 1)
+   place slots: S3TL#14(w0.936,pc1) S2TL#10(w0.051,pc0,POS-ONLY) S3BL#12(w0.012,pc1) S3BR#13(w0.001,pc1)
+   covering taper:- t321:
+     corner 0 (index 963 -> rep 536, vp 1): S3TL#14(w0.849,pc1) S2TL#10(w0.148,pc0,POS-ONLY) S3BL#12(w0.003,pc1) | turn angle to the place's 0 deg
+     corner 1 (index 964 -> rep 962, vp 1): S3TL#14(w0.936,pc1) S2TL#10(w0.051,pc0,POS-ONLY) S3BL#12(w0.012,pc1) S3BR#13(w0.001,pc1) | turn angle to the place's 0 deg
+     corner 2 (index 965, vp 1): S3TL#14(w0.942,pc1) S2TL#10(w0.04,pc0,POS-ONLY) S3BL#12(w0.017,pc1) S3BR#13(w0.001,pc1) | turn angle to the place's 0 deg
+   -> nodes only in the place's slots: none; only in the covering's: none; pieces whose turn the place blends: 1, the covering corners: 1
+
+8. 0.73 cm at f24 t=0.45 s: place joint:- v49580 (its piece vp 1)
+   place slots: S3TR#15(w0.942,pc1) S2TR#11(w0.04,pc0,POS-ONLY) S3BR#13(w0.017,pc1) S3BL#12(w0.001,pc1)
+   covering taper:- t262:
+     corner 0 (index 786 -> rep 1, vp 1): S3TR#15(w0.916,pc1) S3BR#13(w0.065,pc1) S2TR#11(w0.013,pc0,POS-ONLY) S3BL#12(w0.006,pc1) | turn angle to the place's 0 deg
+     corner 1 (index 787 -> rep 785, vp 1): S3TR#15(w0.945,pc1) S2TR#11(w0.031,pc0,POS-ONLY) S3BR#13(w0.022,pc1) S3BL#12(w0.002,pc1) | turn angle to the place's 0 deg
+     corner 2 (index 788, vp 1): S3TR#15(w0.942,pc1) S2TR#11(w0.04,pc0,POS-ONLY) S3BR#13(w0.017,pc1) S3BL#12(w0.001,pc1) | turn angle to the place's 0 deg
+   -> nodes only in the place's slots: none; only in the covering's: none; pieces whose turn the place blends: 1, the covering corners: 1
+
+9. 0.72 cm at f31 t=0.567 s: place joint:- v58628 (its piece vp 1)
+   place slots: S3TL#14(w0.929,pc1) S2TL#10(w0.062,pc0,POS-ONLY) S3BL#12(w0.009,pc1) S3BR#13(w0,pc1)
+   covering taper:- t320:
+     corner 0 (index 960 -> rep 536, vp 1): S3TL#14(w0.849,pc1) S2TL#10(w0.148,pc0,POS-ONLY) S3BL#12(w0.003,pc1) | turn angle to the place's 0 deg
+     corner 1 (index 961, vp 1): S3TL#14(w0.928,pc1) S2TL#10(w0.064,pc0,POS-ONLY) S3BL#12(w0.008,pc1) | turn angle to the place's 0 deg
+     corner 2 (index 962, vp 1): S3TL#14(w0.936,pc1) S2TL#10(w0.051,pc0,POS-ONLY) S3BL#12(w0.012,pc1) S3BR#13(w0.001,pc1) | turn angle to the place's 0 deg
+   -> nodes only in the place's slots: none; only in the covering's: none; pieces whose turn the place blends: 1, the covering corners: 1
+
+10. 0.72 cm at f31 t=0.567 s: place joint:- v58580 (its piece vp 1)
+   place slots: S3TL#14(w0.931,pc1) S2TL#10(w0.059,pc0,POS-ONLY) S3BL#12(w0.01,pc1) S3BR#13(w0,pc1)
+   covering taper:- t320:
+     corner 0 (index 960 -> rep 536, vp 1): S3TL#14(w0.849,pc1) S2TL#10(w0.148,pc0,POS-ONLY) S3BL#12(w0.003,pc1) | turn angle to the place's 0 deg
+     corner 1 (index 961, vp 1): S3TL#14(w0.928,pc1) S2TL#10(w0.064,pc0,POS-ONLY) S3BL#12(w0.008,pc1) | turn angle to the place's 0 deg
+     corner 2 (index 962, vp 1): S3TL#14(w0.936,pc1) S2TL#10(w0.051,pc0,POS-ONLY) S3BL#12(w0.012,pc1) S3BR#13(w0.001,pc1) | turn angle to the place's 0 deg
+   -> nodes only in the place's slots: none; only in the covering's: none; pieces whose turn the place blends: 1, the covering corners: 1

@@ -1,0 +1,12 @@
+job: deform-w4-wallfold2
+card: e5499d4ce453909c71837359a4f2df6a1af46bd3 (claude/deform-wallfold-wip, on 49a57d1de); git rev-parse HEAD: e5499d4ce453909c71837359a4f2df6a1af46bd3
+build: cd flyDiy && node tools/build.js -> exit 0 (started 2026-12-22T17:24:59Z); uncommitted.
+step 1: cd flyDiy && timeout 3000 node tools/_dmg_wall_check.js --only metal > metal.txt 2>&1 -> exit 1; UTC 2026-12-22T17:25:07Z 2026-12-22T17:31:54Z
+nproc: 4   node -v: v22.24.0
+step 2, PROBE: probe_mk.js builds probe_wall4.js from the card's tools/_dmg_wall_study.js. It is deform-w4-wall2's probe plus:
+ per leak, the covering triangle's 3 corners' R.vp (after C.rep), C.held[t], and, when the corners are on >= 2 pieces, the largest
+ 2 acos |PQ[a] . PQ[b]| between those pieces' NF.PQ that frame; at the case end, R.folded per group (scheme inh, groups with any),
+ beside R.removed and R.followed.
+run: cd flyDiy && FLYDIY_CERT=1 node --max-old-space-size=6144 tools/_probe_wall4.js --build metal --cases nosein --schemes base,inh --out .. --probe ..
+ UTC 2026-12-22T17:32:42Z / 2026-12-22T17:33:54Z; probe.log. Its line 'inh leak 119214/821231 (0.14517, >1cm 0 ...)' equals the check's row (14.517 %, 0 of 821231).
+tables: probe_tab.js (by section / by node / frames), probe_deepest.js (the 10 deepest places with slots), probe_bins.js (parting and angle bins, R.folded).

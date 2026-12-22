@@ -1,0 +1,6 @@
+build metal: 46 groups, classes {"rigid":144156,"cover":85698,"wall":113616,"keep":20484}
+nosein (43793 ms) broken 129 pieces 7 first 4
+  base   leak 13641/2075776 (0.00657, >1cm 3013, >5cm 425, piece 0, worst 0.7339 m) by {"joint":10723,"windshield":49,"doorPanel":2488,"drawnPane":56,"reveal":83,"paneEdge":123,"toele":81,"fireProof":19,"fireSeal":19}
+         tornNoStrain 5925 overStretched 0 rigid bad 1330770/3385863 worst 2.5573  bayTorn 10  removed 34198 torn 29696 cut 0 followed 0
+  inh    leak 119214/821231 (0.14517, >1cm 0, >5cm 0, piece 0, worst 0.0087 m) by {"drawnPane":4900,"reveal":8851,"joint":97039,"toele":8424}
+         tornNoStrain 1862 overStretched 34773 rigid bad 0/4088250 worst 0  bayTorn 0  removed 38541 torn 7582 cut 23793 followed 4595  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":731}
