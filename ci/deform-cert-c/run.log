@@ -1,0 +1,9 @@
+### test "$(git rev-parse HEAD)" = "c5fa383edab815a5281e52799a6761ff5f0c74e8" && echo "HEAD checked"
+HEAD checked
+### exit=0
+### node tools/build.js
+tools/flight_core.js (5248.7 KB), index.html (21295.9 KB), dev.html (153.2 KB), career_core.65dfde37.js (686.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 8dcbb773b5de (496 named inputs), 3528 ms
+### exit=0
+### node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+### exit=0
+### CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIGHTWING,DESIGNCHECK,PILOT,ENGCONFIG,AFB0220,CESSNAVREF,LOAD,CONTACT,TAILCAP

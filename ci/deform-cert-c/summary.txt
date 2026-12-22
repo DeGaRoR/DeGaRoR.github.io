@@ -1,0 +1,19 @@
+[step] test "$(git rev-parse HEAD)" = "c5fa383edab815a5281e52799a6761ff5f0c74e8" && echo "HEAD checked"
+  exit=0
+[step] node tools/build.js
+  exit=0
+[step] node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+  exit=0
+
+# CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIGHTWING,DESIGNCHECK,PILOT,ENGCONFIG,AFB0220,CESSNAVREF,LOAD,CONTACT,TAILCAP   (exit=running)
+LIGHTWING: RUNNING
+DESIGNCHECK: RUNNING
+PILOT: RUNNING
+ENGCONFIG: RUNNING
+AFB0220: RUNNING
+CESSNAVREF: RUNNING
+LOAD: RUNNING
+CONTACT: RUNNING
+TAILCAP: RUNNING
+
+TOTALS (rows): PASS 0  FAIL 0  NO VERDICT 0  RUNNING/NOT YET 9

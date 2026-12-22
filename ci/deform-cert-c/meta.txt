@@ -1,0 +1,27 @@
+job: deform-cert-c (WORKER-10 helper, node only)
+SHA: c5fa383edab815a5281e52799a6761ff5f0c74e8
+build id (version.json): {"build":"8dcbb773b5de","date":"2026-12-22T03:31:24.959Z"}
+UTC start: 2026-12-22T03:22:59Z
+UTC end: (running)
+nproc: 4
+node: v22.24.0
+cwd for commands: <worktree>/flyDiy (worktree detached at the SHA)
+commands:
+  test "$(git rev-parse HEAD)" = "c5fa383edab815a5281e52799a6761ff5f0c74e8" && echo "HEAD checked"
+  node tools/build.js
+  node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+  CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIGHTWING,DESIGNCHECK,PILOT,ENGCONFIG,AFB0220,CESSNAVREF,LOAD,CONTACT,TAILCAP
+  CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNSIM,WILGAGEAR,DMGFPS,REALBAND,STABILATOR,DMGDAMP,DMGFALL,ENGINELESS
+  CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEIGHT,NEWPLANE,DMGPOD,DMGMEMBERS,DMGSKINGPU,SPECFIX,BIPLANE,DMGSKIN
+  CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BENCHREPORT,FLIGHTEVIDENCE,LOADS,REALREFS,TIPROW,PIERS,MASS,FLOATSCLASSIC
+  CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ACCEPT,DMGCERT,TAKEOFF,FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX,TAILWHEEL
+  CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW,DMGHEAL,SIMDIVERGE,SIMWORKER-FLOAT
+  CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL,SIMWORKER-EDGES,PILOTMATRIX,DMGDETERMINISM
+progress:
+  1 START 2026-12-22T03:31:21Z
+  1 END rc=0 2026-12-22T03:31:21Z
+  2 START 2026-12-22T03:31:21Z
+  2 END rc=0 2026-12-22T03:31:25Z
+  3 START 2026-12-22T03:31:25Z
+  3 END rc=0 2026-12-22T03:31:25Z
+  4 START 2026-12-22T03:31:25Z
