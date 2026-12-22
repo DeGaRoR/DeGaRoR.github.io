@@ -1,0 +1,9 @@
+DONE reds-wdr-1: DMGWRECK FAIL (0 PASS / 1 FAIL / 0 NO VERDICT); 34 debris releases logged to releases.jsonl
+ref 3d16f61f9d89eb0bee806c7ed24a950bcb790dc9 (HEAD checked, see meta.txt), no build
+DMGWRECK  FAIL  (GATE DMGWRECK: FAIL)
+
+FAIL rows, word for word:
+  FAIL  the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 25.4 cm of the 60 fps rest
+
+Files: dmgwreck.log (the gate's full output), releases.jsonl (34 lines), run.log (wdproof.sh's own log), meta.txt.
+Note: ran alongside two other jobs on a 4-core cloud box.

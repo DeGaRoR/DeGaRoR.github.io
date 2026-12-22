@@ -1,0 +1,10 @@
+job: reds-wdr-1 (from * A0 REDS; first sent as reds-wd-1, renamed by REDS' correction)
+ref: 3d16f61f9d89eb0bee806c7ed24a950bcb790dc9 (claude/reds-hp3)
+HEAD: 3d16f61f9d89eb0bee806c7ed24a950bcb790dc9
+origin/master: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+no build (built as committed)
+nproc: 4, node v22.24.0
+cmd (repo root): OUT=ci/reds-wdr-1 bash ci/reds-hp3/wdproof.sh
+note: ran alongside deform-cert-b (--jobs=2) on this 4-core box
+UTC start: 2026-12-22T04:14:41Z
+UTC end: 2026-12-22T04:23:11Z

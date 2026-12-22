@@ -1,0 +1,7 @@
+exit 1
+  FAIL  the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 25.4 cm of the 60 fps rest
+GATE DMGWRECK: FAIL
+DMGWRECK  FAIL   509.0 s
+BATTERY: FAIL — never deliver red.
+34
+END 04:23:11
