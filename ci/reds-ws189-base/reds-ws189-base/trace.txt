@@ -1,2 +1,4 @@
 V0 K1 C- D1.0 pid 20591 {"n":0,"fyMax":0,"at":null}
 V0 K1 C- D1.0 pid 20576 {"n":1021,"fyMax":283.4941983210023,"at":[106,"WB",0.5,0.0131,-0.701],"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.066,"node":[151,"HLK"],"n":14634}}}
+V0 K1 C- D1.25 pid 20689 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.0765,"node":[151,"HLK"],"n":14537}}}
+V0 K1 C- D1.5 pid 20798 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.0871,"node":[151,"HLK"],"n":15534}}}
