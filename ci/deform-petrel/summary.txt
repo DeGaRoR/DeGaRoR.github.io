@@ -1,4 +1,4 @@
-DONE. deform-petrel (Deform), master 8dec759d6, the Super Petrel V4.2 (builds/candidates/superpetrel_V4_2.json), node only (no browser). WORKER-10, 22 Dec 22:45-23:10Z. Probe only: no gate run, no GATE verdict claimed. Whole outputs and scripts beside this file.
+DONE. deform-petrel (Deform), master 8dec759d6, the Super Petrel V4.2 (builds/candidates/superpetrel_V4_2.json), node only (no browser). WORKER-10, 22 Dec 22:36-22:42Z. Probe only: no gate run, no GATE verdict claimed. Whole outputs and scripts beside this file.
 
 (1) MODES (petrel_modes.js: WORKER-4's ls4b_probe.js lines 1-138 verbatim - K as genCertSystem assembles it, kTrue ?? k, the cluster blocks, no eps M; K phi = lambda M phi dense - plus a driver; FREE body, flight system; the def from _load_build.js loadBuild + genMigrateSpec + buildGen)
   PETREL: 184 nodes, 845 beams, 4 wires (b.tens), 5 clusters; N 552 dof; lambda_max 3.561e+8; 6 modes under tol (the 6 rigid) -> no mechanism.
