@@ -1,0 +1,44 @@
+IN PROGRESS — JOB cards-m3b (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 27 PENDING, 3 SKIPPED-BROWSER (rows = gates and shards).
+Verdict = each gate's / shard's own GATE line. No GATE line = NO VERDICT; a timeout cut = CUT; an OOM kill gets one re-run alone.
+
+gate/shard     | verdict
+----------------------------------------------------------------------
+DMGCERT        | PENDING
+DMGCLUSTERS    | PENDING
+DMGCOMPOSITE   | PENDING
+DMGDAMP        | PENDING
+DMGDRIVE       | PENDING
+DMGFABRIC      | PENDING
+DMGFALL        | PENDING
+DMGFLOATTO     | PENDING
+DMGGEAR        | PENDING
+DMGHEAL        | PENDING
+DMGHULL        | PENDING
+DMGINST        | PENDING
+DMGINTEGRITY   | PENDING
+DMGMEMBERS     | PENDING
+DMGNOSE        | PENDING
+DMGNOSEOVER    | PENDING
+DMGOCCUPANT    | PENDING
+DMGPLOUGH      | PENDING
+DMGSCAR        | PENDING
+DMGSCUFF       | PENDING
+DMGSETTLE      | PENDING
+DMGSKIN        | PENDING
+DMGTYRE        | PENDING
+DMGUPLOAD      | PENDING
+DMGWALL        | PENDING
+DMGWIND        | PENDING
+DMGWRECK       | PENDING
+DMGCERTCOST    | SKIPPED-BROWSER (a browser gate; not run)
+DMGDETERMINISM | SKIPPED-BROWSER (launches Chromium through playwright when installed; not run)
+DMGGLASS       | SKIPPED-BROWSER (launches Chromium through playwright when installed; not run)
+
+==== every GATE line, word for word ====
+(none yet)
+
+==== every FAIL row, word for word (by gate / shard) ====
+(none)
+
+==== totals ====
+PENDING: 27, SKIPPED-BROWSER: 3  (30 rows)

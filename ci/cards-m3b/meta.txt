@@ -1,0 +1,10 @@
+JOB cards-m3b (from A0 Integration; master side of the DC-3 v3 + Skymaster card table, the damage gates) — helper of WORKER-9
+SHA: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master)  worktree HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 MATCH
+build id: build f78a66a730ee  (node flyDiy/tools/build.js from the repo root; not committed)
+nproc: 4   node: v22.24.0
+COMMANDS (from the repo root):
+  node flyDiy/tools/build.js
+  node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGCERT,DMGCLUSTERS,DMGCOMPOSITE,DMGDAMP,DMGDRIVE,DMGFABRIC,DMGFALL,DMGFLOATTO,DMGGEAR,DMGHEAL,DMGHULL,DMGINST,DMGINTEGRITY,DMGMEMBERS,DMGNOSE,DMGNOSEOVER,DMGOCCUPANT,DMGPLOUGH,DMGSCAR,DMGSCUFF,DMGSETTLE,DMGSKIN,DMGTYRE,DMGUPLOAD,DMGWALL,DMGWIND,DMGWRECK
+  SKIPPED-BROWSER (not run): DMGCERTCOST, DMGDETERMINISM, DMGGLASS
+  re-runs alone (OOM): 
+UTC: START 2026-12-22T18:19:25Z GATES_START 2026-12-22T18:19:28Z 
