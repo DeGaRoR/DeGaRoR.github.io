@@ -1,15 +1,23 @@
-RUNNING (partial log)
-TESTFIELD NO VERDICT (no section in the log: not run or cut)
-LABEND NO VERDICT (no section in the log: not run or cut)
-LINEUP NO VERDICT (no section in the log: not run or cut)
-ONEWAYLAND NO VERDICT (no section in the log: not run or cut)
+DONE 2026-12-22T08:51:37Z: ### command exit 1. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+TESTFIELD PASS
+LABEND PASS
+LINEUP FAIL | first failing line: FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL rows (6), word for word:
+    FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+    FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+    FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+    FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+    FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.26 m, 3.53 deg
+ONEWAYLAND PASS
 TAKEOFF FAIL | first failing line: FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
   FAIL rows (1), word for word:
     FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 UNIFY PASS [4 shards: PASS PASS PASS PASS]
-BUILT NO VERDICT (no section in the log: not run or cut)
-COMMITHYGIENE NO VERDICT (no section in the log: not run or cut)
+BUILT PASS
+COMMITHYGIENE PASS
 
-TOTALS: 1 PASS, 1 FAIL, 6 NO VERDICT, 0 SKIPPED (of 8)
+TOTALS: 6 PASS, 2 FAIL, 0 NO VERDICT, 0 SKIPPED (of 8)
 
 Log section lines:
+### command exit 1
