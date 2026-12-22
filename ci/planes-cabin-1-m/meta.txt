@@ -1,0 +1,11 @@
+job: planes-cabin-1-m (* Planes)
+ref: 6167a787396a760ac732577eb109f9374f5ebe45 (master); built as committed
+git rev-parse HEAD = 6167a787396a760ac732577eb109f9374f5ebe45 (equals the ref)
+cmd (from flyDiy/, exactly as sent): node tools/run_gates.js --only=GEN,SPECFIX,JOIN,JOINPARITY,DESIGN,DESIGNCHECK,WEIGHT,REALBAND,STOL,TAKEOFF,HITBOX,ARCHETYPES,UNIFY,CARDS,PLANELISTS,DERIVED,WINGROWS,UISMOKE,BOATLAB --jobs=2 --verbose
+NOTE: the command has no --no-build, so run_gates.js first rebuilds in the checkout (require('./build.js').build()); nothing is committed or pushed but ci/; 'git status --porcelain' after the run is below
+node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (SwiftShader)
+NOTE: BOATLAB added to the sent list at * Planes' later ask (~18:55Z), before this side started; its place moved twice at * Planes' ask (~19:58Z, ~20:00Z)
+start: 2026-12-22T03:57:12Z; alone, light lane closed
+git status --porcelain after the run (the rebuild's changes, never committed):
+  (end; 0 lines)
+end: 2026-12-22T08:26:23Z

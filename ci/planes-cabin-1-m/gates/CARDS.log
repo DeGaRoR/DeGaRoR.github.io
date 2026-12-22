@@ -1,0 +1,6 @@
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+[run_gates] 39/45 jobs done · running JOINPARITY 157 s, WINGROWS 11 s
+[run_gates] 40/45 jobs done · running JOINPARITY 187 s, JOIN 6 s
+[run_gates] 41/45 jobs done · running JOIN 36 s, DESIGN 12 s
