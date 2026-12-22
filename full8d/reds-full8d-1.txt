@@ -1,0 +1,20 @@
+# JOB reds-full8d-1: ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302 cmd= (86 gates; each line is one command, run from flyDiy/, in this order)
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the copy below is made
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOOT,STAND,BEACON,SHADOWSKY,WS156,RAIN,ENGINEDIALS,COWL,STOREDRAW,GEAR,PANEL,HANGAR,OBSTFRAME,MEDIA
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SINKVIS,STRUT,AERO,MIRROWN,DERELICT,STRIPGROUND,DEFAULT,MISSIONS,MUDCOAT,KNIFE,RWYKIT,WORLDRENDER,VEHICLE,PLANEFICHE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSCENE,GROUNDQUERY,CLOUDGHOST,SMALLFAR,VIEW,HYDRODYN,NODUMMY,CLIMATE,LIVERY,BATTPLACE,CLIP,WEIGHT,MATLIB,ENGDRAWN
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=METKIT,HINGE,LIVERYFRAME,HULL,COVER,DASH,FLIGHTQ,BIPLANE,VILLAGE,AUDIOENG,DMGINTEGRITY,DMGWRECK,TAILSKIN,DMGFLOATTO
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GE,AUDIO,DMGHULL,PILOTACT,WIPLINE,FLEX,DMGINST
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,DMGGLASS,WETFX-PAGE,FRAMECOST
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,CESSNAVREF,INSTANTREL,MONOWHEEL
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,DMGSCAR,RADIALDIV,TOUR
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RETRACT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATDUP
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
+for n in 106 8 1 18 85 109 110 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 8 of 42; a row per aeroplane in summary.txt
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE

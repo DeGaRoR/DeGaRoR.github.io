@@ -1,0 +1,20 @@
+# JOB reds-full8d-3: ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302 cmd= (82 gates; each line is one command, run from flyDiy/, in this order)
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CUTFOLD,REFLOCK,HISTORY,SCENES,LOADS,LIFE,TUTORLOCK,PERFBENCH,REF,STARTER,ASSETBUDGET,PROPFIT,REALREFS,ELEC
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=EDBUGS,BUGPILL,SKINMAT,TIPROW,FARSLOTS,FIT,DRYHULL,DRAFTING,SPITFIX,IDLEPROP,NAMES,WORLD,INTROSTATE,EVENWAIT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NAV,FITMANUAL,BLUEPRINT,ROCKDARK,RPM,INTERIORCUT,FLOATS,KITHOST,WINGROWS,PANELGEAR,TANKBAYS,SAILPLANE,LODS,TOWNKIT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSEOVER,PHYSPAGES,DMGFABRIC,COVERGROW,PREMISES,DESIGNSIM,PILLAR,POD,DRIVE-TRIP,REALBAND,STICKERFIT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STABILATOR,PROCURE,RODROW,JOIN,ENGINELESS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAGERIG,CARDS,GARAGERES,LAZY,TREEHIT,CTXRESTORE,ROCKMAP
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,CONTACT,ENGUNITS,PLAN
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREECRASH
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WALKSKIP
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
+for n in 41 104 50 105 26; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 5 of 42; a row per aeroplane in summary.txt

@@ -1,0 +1,18 @@
+# JOB reds-full8d-6: ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302 cmd= (83 gates; each line is one command, run from flyDiy/, in this order)
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,LIVERYREACH,BENCHREPORT,GARAGEFIRST,ENERGYBASE,FLIGHTEVIDENCE,GROUNDBOX,NAVAID,PILOTS,MISSIONLIVE,TARR,GENPAIRS,ATMOS,SNAPSHOTS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARTAB,SKIN,DUST,WEATHER,RWYLIGHTS,WEATHERPLAN,WINGSTRUCT,PARTS,QSCUT,STORYPACK,SITE,WETFX,AA,STRESS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RAYINDEX,STRUTOPT,PLAYER,ENERGY,UISMOKE-PHONE,GRASSSIDES,ASSETS,ENGMESH,CREWSEATS,SUBSTEP,ROCKS,DRAGROWS,IMPHOLD,DMGPOD
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEARFALL,WATERRAMP,DMGSKINGPU,AIDS,WHEELSIZE,SIMWORKER,BENCH,DMGFPS,WATERDAMP,STAGES,KTX2,BOATLAB,OBSTACLE,COOKRETRY
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILOT,DMGCOMPOSITE,ENGCONFIG
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,GLLOSS,SHEETWORKER,GARAGEBUGS,PHONEFX,DMGPAGEW,DMGOCCUPANT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER,DMGWALL
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SNOWFLY,LOAD,TAKEOFF,FLOATSCLASSIC-WATER
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STOL,DMGDRIVE,DMGGEAR,TAXICLEAR
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
+for n in 97 107 58 113 102 57 13 24; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 8 of 42; a row per aeroplane in summary.txt

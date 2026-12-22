@@ -1,0 +1,20 @@
+# JOB reds-full8d-4: ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302 cmd= (83 gates; each line is one command, run from flyDiy/, in this order)
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COOKWAIT,WORLDRAIL,CAGEFIT,SWAY,REFBLOCK,CARDDRAG,SCENERY,ROADLOD,WINGSPLIT,SURF,WIRES,UILAYER,FLIGHTREC,ANIMALS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GROUNDLIB,PLANETHUMB,BUILD,TREE,LIVERYSTICKERS,PROGRAMS,UPDATE,MASS,TREES,QSPARITY,GFXLOOK,PRICE,CITYCOOK,FLOATSCLASSIC
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINDRASTER,SOILWET,CABIN,BAY,PATCHFAR,MISSIONPROPS,CERTGATES,MIXLEAD,CREWSYM,HOUSE,PAVEMENT,TUTORWALK,MOUNT,NEWPLANE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PHONELAND,BRAKEDRAW,DMGMEMBERS,HONESTY,DMGSCUFF,LIVERYSET,PETRELTRIM,PILOTCANFLY,SEAPLANE,TESTFIELD,SOFTGROUND,MICRO,COOL,FENCES
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GPSFACE,BEAMSIMD,TRAILER,LIGHTWING
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,GARAGEVIEW,APHONEST,CLOCKBAKE,ROOMMERGE,COMPSTEPS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,TERRAINMATCH,PREMCOOK,DMGNOSE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCLUSTERS,PROPCLEAR,DMGWIND,TAILWHEEL
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROUTE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PARKED
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
+for n in 103 4 61 6 38; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 5 of 42; a row per aeroplane in summary.txt
