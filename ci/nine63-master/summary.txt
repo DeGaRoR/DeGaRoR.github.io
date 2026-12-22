@@ -1,11 +1,184 @@
-IN PROGRESS nine63-master (interim batch, Tue Dec 22 08:02:02 UTC 2026): 26/69 jobs done; 3 of 39 gates have printed their verdicts so far.
+DONE nine63-master: PASS 20 / FAIL 19 / NO VERDICT 0
 
-ref 28eb53644d1633992c9a4fd50a2f758dd4221a6e run as sent (no build: it holds a committed build). NOTE: origin/master had moved to b9fafbf677f9fcfe2038fc0f3a1dc6038607798a at fetch time; this run is the older SHA as sent.
+ref 28eb53644d1633992c9a4fd50a2f758dd4221a6e run as sent (no build: it holds a committed build). NOTE: origin/master had moved on to b9fafbf677f9fcfe2038fc0f3a1dc6038607798a at fetch time; this run is the older SHA as sent, not today's tip.
+39 gates, every shard's GATE line read; each gate's FAIL-row count below matches the count in its own GATE line.
 
-| gate | shards | GATE line(s) | verdict |
-|---|---|---|---|
-| STOL | 1 | GATE STOL: PASS | PASS |
-| GEN | 4 | PASS / PASS / PASS / PASS | PASS |
-| PILOT | 3 | PASS / PASS / PASS | PASS |
+| gate | GATE line(s), per shard | verdict |
+|---|---|---|
+| STOL | PASS | PASS |
+| GEN | PASS / PASS / PASS / PASS | PASS |
+| PILOT | PASS / PASS / PASS | PASS |
+| PILOTCANFLY | PASS | PASS |
+| TAKEOFF | FAIL | FAIL |
+| RADIALDIV | FAIL (3) | FAIL |
+| PILOTACT | PASS | PASS |
+| TAXICLEAR | FAIL (9) / FAIL (1) / FAIL (1) / PASS | FAIL |
+| TOUR | FAIL (2) / FAIL (4) / FAIL (1) / PASS | FAIL |
+| ALTIPORT | FAIL (2) / FAIL (2) / FAIL (4) / PASS | FAIL |
+| GLIDE | PASS / PASS / PASS / PASS | PASS |
+| UNIFY | FAIL / FAIL / FAIL / FAIL | FAIL |
+| LINEUP | FAIL (6) | FAIL |
+| SLOPE | FAIL (3) | FAIL |
+| ONEWAYLAND | PASS | PASS |
+| TAILWHEEL | FAIL (1) | FAIL |
+| MONOWHEEL | PASS | PASS |
+| FLIGHTQ | FAIL (1) | FAIL |
+| PROFILE | PASS | PASS |
+| DESTTO | PASS / FAIL / PASS | FAIL |
+| ROUTE | PASS / FAIL / FAIL | FAIL |
+| TESTFIELD | PASS | PASS |
+| SKIS | PASS | PASS |
+| SKISFLY | PASS | PASS |
+| DMGTYRE | FAIL (5) | FAIL |
+| JOIN | PASS | PASS |
+| DESIGNCHECK | FAIL | FAIL |
+| SPECFIX | PASS | PASS |
+| JOINPARITY | 3 FAIL | FAIL |
+| WS087 | PASS | PASS |
+| WS109 | PASS / PASS / PASS / PASS | PASS |
+| GEAR | PASS | PASS |
+| SPITFIX | PASS | PASS |
+| ARCHETYPES | PASS / PASS / FAIL (3) / FAIL (1) | FAIL |
+| PILOTMATRIX | FAIL (6 regressed) | FAIL |
+| APSMOOTH | FAIL | FAIL |
+| MISSIONS | PASS | PASS |
+| ENGTORQUE | FAIL (2) | FAIL |
+| HEADING | PASS | PASS |
 
-(the other 36 gates: still running)
+FAIL rows, word for word:
+
+== TAKEOFF ==
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+
+== RADIALDIV ==
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+
+== TAXICLEAR (shard 0/4) ==
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+
+== TAXICLEAR (shard 1/4) ==
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+
+== TAXICLEAR (shard 2/4) ==
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+
+== TOUR (shard 0/4) ==
+  FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+  FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.7 m (the hold 110 m in))
+
+== TOUR (shard 1/4) ==
+  FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+  FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: a fus member broke; yield: 169 member(s) yielded (first: {"beam":122,"cls":"fus","t":915.8198764625024}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 915.8); dent: the airframe dented)
+  FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+  FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+
+== TOUR (shard 2/4) ==
+  FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
+
+== ALTIPORT (shard 0/4) ==
+  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+
+== ALTIPORT (shard 1/4) ==
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 1 nodes))
+
+== ALTIPORT (shard 2/4) ==
+  FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":961,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
+
+== UNIFY (shard 0/4) ==
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+
+== UNIFY (shard 1/4) ==
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+
+== UNIFY (shard 2/4) ==
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+
+== UNIFY (shard 3/4) ==
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+
+== LINEUP ==
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+
+== SLOPE ==
+  FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+  FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+  FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+
+== TAILWHEEL ==
+  FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+
+== FLIGHTQ ==
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+
+== DESTTO (shard 1/3) ==
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+
+== ROUTE (shard 1/3) ==
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+
+== ROUTE (shard 2/3) ==
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
+
+== DMGTYRE ==
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+
+== DESIGNCHECK ==
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+
+== JOINPARITY ==
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+
+== ARCHETYPES (shard 2/4) ==
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+
+== ARCHETYPES (shard 3/4) ==
+  FAIL   LS4-alike: the circuit completes — capsized
+
+== PILOTMATRIX ==
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED cub:HOME:x4: verdict warn -> false
+  REGRESSED cub:HOME:x4: swing 15 -> 25.1
+  REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+  REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+
+== APSMOOTH ==
+  FAIL cub level          HOME,w3: completed, h rms 1.32 m (peak 4.99), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.82 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+  FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.55 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+  FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+  FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
+  FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.51), hands da/dr/de 73.03/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.73 m (<= 10), 12.68 s never captured (judged)
+
+== ENGTORQUE ==
+FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
+FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
