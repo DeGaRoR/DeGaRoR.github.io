@@ -706,3 +706,4 @@ total            172.9 s
 
 BATTERY: PASS
 ### L13 2026-12-22T20:57:50Z END rc=0
+### L14 2026-12-22T20:57:52Z START: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DERIVED
