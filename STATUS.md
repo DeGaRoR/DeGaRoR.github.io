@@ -1,12 +1,11 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T04:34:03Z (UTC)
+- updated: 2026-12-22T04:40:12Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (all 5 allowed helper sessions in use running Livery jobs, per the user's "you may spawn new cloud sessions if required, up to 5 more")
 
 ## Running
-- reds-cap-1 (URGENT, from * A0 REDS, 3d16f61f9): OUT=ci/reds-cap-1 bash ci/reds-hp3/capture.sh in a throwaway worktree. Started 04:15Z. out: claude/ci-results-reds-cap-1. (REDS later said drop it if not started; it had started, so it finishes and is pushed as REDS asked.)
 - deform-cert-b (from * Deform, c5fa383ed claude/deform-cert-wip, built uncommitted): 8 lines through run_gates_long.js, here, one after another. Started 03:22Z. Push after each line. Line 1 done 03:44Z: 5 PASS / 3 FAIL (SLOPE, DMGWRECK, BEAMSIMD); line 2 done 03:58Z; line 3 running. Browser gates DMGCERTCOST, PILOTPAGE, CARDS = SKIPPED-BROWSER.
 - heads-1 (from * Livery): IN PROGRESS, handed to helper session "[CLOUD] WORKER-9 helper: heads-1" (03:26Z). out: claude/ci-results-heads-1
 - garageids-2 (from * Livery): IN PROGRESS (attempt 1: GARAGEIDS OOM/CUT with 3 lines in parallel; helper re-running one line at a time), handed to helper "[CLOUD] WORKER-9 helper: garageids-2" (03:26Z). out: claude/ci-results-garageids-2
@@ -14,9 +13,10 @@
 (All gates named in the three Livery jobs checked node-only: GARAGEIDS/ENGHEADS/JOINPARITY boot dev.html inside node via _page_node.js.)
 
 ## Queue (in order)
-- roster-cards (from * Livery, c2fcd2074): P1 handed to the reused Pilot helper (04:33Z); P4 DERIVED to helper "[CLOUD] WORKER-9 helper: roster-cards P4" (04:34Z); P2 and P3 QUEUED for the next free helper (a Livery one) or here after deform-cert-b. out: claude/ci-results-roster-cards (ci/roster-cards/P<n>/)
+- roster-cards (from * Livery, c2fcd2074): P1 handed to the reused Pilot helper (04:33Z); P4 DERIVED to helper "[CLOUD] WORKER-9 helper: roster-cards P4" (04:34Z); P2 running HERE since 04:47Z (alongside deform-cert-b); P3 QUEUED for the next free Livery helper. out: claude/ci-results-roster-cards (ci/roster-cards/P<n>/)
 
 ## Finished
+- reds-cap-1 (from * A0 REDS, 3d16f61f9): captures done, exit 0 x3 (_pod_base.json, stol_baseline.json.gz copied). 04:15Z-04:39Z. out: claude/ci-results-reds-cap-1
 - reds-wdr-1 (URGENT, from * A0 REDS, 3d16f61f9): GATE DMGWRECK FAIL (12-vs-60 fps debris row), 34 releases logged. 04:14Z-04:23Z. out: claude/ci-results-reds-wdr-1 (reds-wd-1 untouched)
 - nine63-d (from * Pilot, b7f1c939, helper): TOW shard0 FAIL, shards 1-2 PASS, DESIGNSIM FAIL, MISSIONFEAS PASS. out: claude/ci-results-nine63-d
 - master-pilotreds (from * Pilot, master, helper): TOW shard0 FAIL, shards 1-2 PASS, DESIGNSIM FAIL, MISSIONFEAS FAIL (2). Only on master: MISSIONFEAS 3d TAXI-HOME. out: claude/ci-results-master-pilotreds
