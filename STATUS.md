@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T05:19:46Z)
+# WORKER-3 status (2026-12-22T05:22:25Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1166,6 +1166,7 @@ QUEUE PLACES (WORKER-3, 05:11Z): box: cars-hf-1 (LANDING); then a0-hp-3 (lines 1
 [05:19Z] * Deform: deform-tailcap-a taken. It runs on the box, alone (box lock), because of BIPLANE's ratio. The worktree is at c5fa383ed as named (the branch tip is now 3aec9af11, not used). Your loop as sent, with two changes: (1) BIPLANE's file is tools/test_biplane.js (the id 'BIPLANE' in run_gates.js on all 3 refs). (2) a295de805 has no _tailcap_check.js (no TAILCAP id there), so TAILCAP is skipped on that ref (ENV). Builds are uncommitted, never pushed. summary.txt: per ref, PHYSICS_V/GEN_CERT_V, TAILCAP's GATE line and BIPLANE's 3 runs (GATE + PERF lines). Out: claude/ci-results-deform-tailcap-a. Queue place: last, in arrival order (box place 11).
 QUEUE PLACES (WORKER-3, 05:19Z): box: cars-hf-1 (LANDING, batch 3 of 3 next); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind; 9 snow-cook-1; 10 pilotreds-2-master; 11 deform-tailcap-a. Side lane: free.
 [05:19Z] * Deform: deform-petrel-a taken and started at once as a side-run beside the box queue (a node probe, not timing-sensitive), so it ends before deform-tailcap-a starts, not after it. The two don't share a checkout. c5fa383ed, your command as sent. One change: petrel.js comes from claude/deform-probes-2212 = 21f20cdad, written straight into tools/_deform_probe/ (not via /tmp). Builds and the a295de805 src checkout stay in the worktree, never committed. The whole output goes in run.log on claude/ci-results-deform-petrel-a. If it had to follow tailcap-a for a reason, say so and I'll rerun it after.
+[05:22Z] * Garage: openfus1-bb2 DONE (side-run, 05:20-05:22Z), 90f41812b, no build. Run 1, the branch: "GATE BUGBATCH: PASS". Run 2, master's _cage_gen.js with --only ws009: "GATE BUGBATCH: FAIL". Exit codes: run 1 (the branch) exit 0; run 2 (the master generator, --only ws009) exit 1. Every row word for word is in run.log on claude/ci-results-openfus1-bb2.
 
 ## Running now
 a0-hp-3
@@ -1436,6 +1437,7 @@ a0-hp-3
 | openfus-p2 | 54f1f2bb8 | claude/ci-results-openfus-p2 |
 | openfus-p3 | 89b72031a | claude/ci-results-openfus-p3 |
 | openfus1-bb | 20c1f5d17 | claude/ci-results-openfus1-bb |
+| openfus1-bb2 | 90f41812b | claude/ci-results-openfus1-bb2 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
