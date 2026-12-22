@@ -1,0 +1,10 @@
+job a0-slope-2b
+ref 535b4692c78b2fddde2e5281e1ddc884c563831b -> 535b4692c78b2fddde2e5281e1ddc884c563831b
+start 2026-12-22T06:48:45Z
+nproc 4
+build 0
+cwd /workspace/wt-job-a0-slope-2b
+cmd:
+W=$PWD; O=$W/ci/a0-slope-2b; mkdir -p $O; C='node tools/run_gates.js --no-build --jobs=2 --verbose --only=SLOPE,COMMITHYGIENE'; echo "LINE 01/1 start $(date -u +%T), from flyDiy/, as committed (no build): $C"; st=$(date +%s); (cd flyDiy && bash -c "$C") > $O/L01.log 2>&1; e=$?; echo "LINE 01 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE (SLOPE|COMMITHYGIENE)' $O/L01.log | paste -sd' ')"; exit $e
+HEADCHECK git rev-parse HEAD = 535b4692c78b2fddde2e5281e1ddc884c563831b = the job's ref 535b4692c78b2fddde2e5281e1ddc884c563831b
+end 2026-12-22T06:51:30Z

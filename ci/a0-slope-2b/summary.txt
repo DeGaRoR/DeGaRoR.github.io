@@ -1,0 +1,35 @@
+DONE a0-slope-2b: exit 0 | GATE SLOPE: PASS GATE COMMITHYGIENE: PASS
+
+a0-slope-2b (A0, first in line; a duplicate of WORKER-2's a0-slope-2, whichever lands first counts): on claude/a0-slope = 535b4692c, as committed (no build), clean worktree, HEADCHECK in meta.txt, origin/master fetched fresh first (MASTERFETCH). From flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=SLOPE,COMMITHYGIENE (L01.log whole); its exit code above and in run.log.
+HEADCHECK git rev-parse HEAD = 535b4692c78b2fddde2e5281e1ddc884c563831b = the job's ref 535b4692c78b2fddde2e5281e1ddc884c563831b
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-22T06:48:54Z)
+LINE 01/1 start 06:48:54, from flyDiy/, as committed (no build): node tools/run_gates.js --no-build --jobs=2 --verbose --only=SLOPE,COMMITHYGIENE
+LINE 01 exit 0, 156 s | GATE SLOPE: PASS GATE COMMITHYGIENE: PASS
+
+# the full SLOPE block (every row with its numbers):
+=== SLOPE ===
+SLOPE: the motorglider (105 nodes) at tw_ski (rows 1-3 on its ground without the micro), grass Crr 0.05; steep station s -13.150000000000006 grade 11.22 %, mild station s -64.85 grade 2.92 %
+  ok   0 the stations: a steep one over Crr and a mild one under it - steep 11.22 %, mild 2.92 %
+  ok   1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.463 m/s2, the law 0.461 (0.3 %), 27.9 m in 10 s
+  ok   2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.629 m/s2, the law -1.629 (0.0 %)
+  ok   2 it stops and rolls back down - vAlong at 8 s -3.28 m/s
+  ok   3 parked on 2.9 % (under Crr), no brake: it stays - 0.08 cm in 2-10 s (0.00 cm in 6-10 s)
+  ok   1b the free roll on the real strip (its micro): it rolls, the bumps cost 0.001-0.006 of Crr on top (measured 0.0038) - Crr paid 0.0538 (grass 0.05, bumps +0.0038), 27.1 m in 10 s, the station 11.39 %
+  ok   2b pushed uphill on the real strip: the bumps cost 0.001-0.006 of Crr on top (measured 0.0042), it rolls back - Crr paid 0.0542 (bumps +0.0042), vAlong at 8 s -3.15 m/s
+  ok   3b parked on the real strip at 3.0 % (under Crr), no brake: it settles (6-10 s under 2 cm; measured 0.87 cm, 3.22 cm in 2-10 s) - 0.87 cm in 6-10 s (3.22 cm in 2-10 s: the settle into the bumps)
+  ok   4 parked on ~9 % with the brakes on: it holds - 0.42 cm in 2-10 s (0.12 cm in 6-10 s)
+  ok   5 parked across ~9 %, no brake: the side grip holds - 1.33 cm across the wheels in 2-10 s (rolled -3.68 cm along them, 3.91 cm in all)
+  ok   5 parked across ~9 %, no brake: it settles - 0.50 cm in 6-10 s
+11 checks, 0 failed
+GATE SLOPE: PASS
+
+# COMMITHYGIENE: its verdict and FAIL rows:
+GATE COMMITHYGIENE: PASS
+
+# the run_gates table:
+SLOPE     PASS   156.4 s
+COMMITHYGIENE PASS     0.8 s
+total            157.2 s
+wall             156.4 s  (jobs 2)
+
+BATTERY: PASS
