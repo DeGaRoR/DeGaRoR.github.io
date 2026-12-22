@@ -338,3 +338,24 @@ master HEAD b9fafbf677f9fcfe2038fc0f3a1dc6038607798a, checked
 master side exit 0
 
 ##### G2 exit 0 (2026-12-22T15:41:15Z)
+
+##### G3 (2026-12-22T15:41:23Z): cd /workspace/wt-pl-edit-g2 && node /workspace/worker6/verdicts.js /workspace/worker6/logs-pl-edit-g2/G1.log | sed 's/^/A /'; grep -E '^GATE ' /workspace/worker6/logs-pl-edit-g2/G1.log | grep -v -E '^GATE (BUILD|COMMITHYGIENE|UISMOKE|BOOT|GARAGEFIRST|GARAGERES|GARAGEBUGS|EDBUGS): ' | sed 's/^/A-OTHER /'; node /workspace/worker6/verdicts.js /workspace/worker6/pl-edit-g2-master/run_gates.log | sed 's/^/M /'
+A VERDICT UISMOKE PASS  (G1.log)
+A VERDICT GARAGERES PASS  (G1.log)
+A VERDICT BOOT PASS  (G1.log)
+A VERDICT GARAGEFIRST PASS  (G1.log)
+A VERDICT BUILD PASS  (G1.log)
+A VERDICT EDBUGS PASS  (G1.log)
+A VERDICT GARAGEBUGS PASS  (G1.log)
+A VERDICT COMMITHYGIENE PASS  (G1.log)
+A-OTHER GATE INSTANTPICK: FAIL (23 row(s) differ)
+M VERDICT UISMOKE PASS  (run_gates.log)
+M VERDICT GARAGERES PASS  (run_gates.log)
+M VERDICT BOOT PASS  (run_gates.log)
+M VERDICT GARAGEFIRST PASS  (run_gates.log)
+M VERDICT BUILD PASS  (run_gates.log)
+M VERDICT EDBUGS PASS  (run_gates.log)
+M VERDICT GARAGEBUGS PASS  (run_gates.log)
+M VERDICT COMMITHYGIENE PASS  (run_gates.log)
+
+##### G3 exit 0 (2026-12-22T15:41:23Z)

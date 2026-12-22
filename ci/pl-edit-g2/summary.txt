@@ -3,6 +3,23 @@ G1 exit 1: cd flyDiy && node tools/build.js && node tools/run_gates.js --only=BU
 G2 exit 0: mkdir -p /workspace/worker6/pl-edit-g2-master && git fetch -q origin b9fafbf677f9fcfe2038fc0f3a1dc6038607798a && (git worktree remove --force /workspace/wt-pl-edit-g2-master 2>/dev/null; git worktree add -q --detach /workspace/wt-pl-edit-g2-master b9fafbf677f9fcfe2038fc0f3a1dc6038607798a) && cd /workspace/wt-pl-edit-g2-master && test "$(git rev-parse HEAD)" = b9fafbf677f9fcfe2038fc0f3a1dc6038607798a && echo 'master HEAD b9fafbf677f9fcfe2038fc0f3a1dc6038607798a, checked' && cd flyDiy && { echo 'master side: b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (origin/master), HEAD checked'; node tools/run_gates.js --only=BUILD,COMMITHYGIENE,UISMOKE,BOOT,GARAGEFIRST,GARAGERES,GARAGEBUGS,EDBUGS --jobs=2; } > /workspace/worker6/pl-edit-g2-master/run_gates.log 2>&1; echo "master side exit $?"
    master HEAD b9fafbf677f9fcfe2038fc0f3a1dc6038607798a, checked
    master side exit 0
-G3 (not run yet)
+G3 exit 0: node /workspace/worker6/verdicts.js /workspace/worker6/logs-pl-edit-g2/G1.log | sed 's/^/A /'; grep -E '^GATE ' /workspace/worker6/logs-pl-edit-g2/G1.log | grep -v -E '^GATE (BUILD|COMMITHYGIENE|UISMOKE|BOOT|GARAGEFIRST|GARAGERES|GARAGEBUGS|EDBUGS): ' | sed 's/^/A-OTHER /'; node /workspace/worker6/verdicts.js /workspace/worker6/pl-edit-g2-master/run_gates.log | sed 's/^/M /'
+   A VERDICT UISMOKE PASS  (G1.log)
+   A VERDICT GARAGERES PASS  (G1.log)
+   A VERDICT BOOT PASS  (G1.log)
+   A VERDICT GARAGEFIRST PASS  (G1.log)
+   A VERDICT BUILD PASS  (G1.log)
+   A VERDICT EDBUGS PASS  (G1.log)
+   A VERDICT GARAGEBUGS PASS  (G1.log)
+   A VERDICT COMMITHYGIENE PASS  (G1.log)
+   A-OTHER GATE INSTANTPICK: FAIL (23 row(s) differ)
+   M VERDICT UISMOKE PASS  (run_gates.log)
+   M VERDICT GARAGERES PASS  (run_gates.log)
+   M VERDICT BOOT PASS  (run_gates.log)
+   M VERDICT GARAGEFIRST PASS  (run_gates.log)
+   M VERDICT BUILD PASS  (run_gates.log)
+   M VERDICT EDBUGS PASS  (run_gates.log)
+   M VERDICT GARAGEBUGS PASS  (run_gates.log)
+   M VERDICT COMMITHYGIENE PASS  (run_gates.log)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(A|M) (VERDICT|FAILROW)|^A-OTHER |^master (HEAD|side exit))
 files: master/ (1 files, from /workspace/worker6/pl-edit-g2-master)
