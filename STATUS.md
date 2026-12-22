@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 03:27Z
+# WORKER-2 status, 2026-12-22 03:35Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -602,15 +602,17 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - baron-2 (Livery lane, WS-404) queued after nine63-b: build + _wingmount_rig.js on 79d60030b; pushes only baron_rig.txt and twins_rig.txt (on top of 28eb53644, so the input file is not carried)
 - dc3v3-b then dc3v3-n (A0 Integration) queued after cc2-b: build + 30 DMG gates on 28083550c (claude/a0-dc3-v3), then on master 28eb53644
 - rg-treerows-5 (World rocks & ground) queued after baron-2 (after the HP release jobs, in arrival order): 12 gates on A 5a1264c35, reds but FRAMECOST on B b280efcf1
+- a0-labwater-m1 (A0 Integration, WS-476) queued after dc3v3-n (landing jobs first): build + 2 batches on master 28eb53644, --jobs=3
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | baron-2 |  |
 | 2 | cc2-b |  |
-| 3 | nine63-b |  |
-| 4 | pl-lite-g1 |  |
-| 5 | pl-ws458-g1 |  |
+| 3 | dc3v3-n |  |
+| 4 | nine63-b |  |
+| 5 | pl-lite-g1 |  |
+| 6 | pl-ws458-g1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
