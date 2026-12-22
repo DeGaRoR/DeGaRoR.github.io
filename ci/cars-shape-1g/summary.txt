@@ -5,7 +5,7 @@ OBSTACLE         branch FAIL | master FAIL
       FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
    branch: GATE OBSTACLE: FAIL
    master: GATE OBSTACLE: FAIL
-HITBOX           branch PENDING | master PASS
+HITBOX           branch PASS | master PASS
 PREMISES         branch PASS | master PASS
 PREMRASTER       branch FAIL | master FAIL
    red on BOTH:
@@ -26,7 +26,7 @@ SIMWORKER-EDGES  branch RE-RUN ALONE ON A FRESH CLOUD MACHINE (first run cut for
       FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
    master: GATE SIMWORKER-EDGES: FAIL (2)
 COMMITHYGIENE    branch PASS | master PASS
-BUILT            branch PENDING | master PASS
+BUILT            branch PASS | master PASS
 
 SKIPPED-BROWSER: none (no gate in the list drives a browser)   SKIPPED-TIMING: none (none in the list, as the job says)
-totals: branch 3 FAIL, 2 PENDING, 5 PASS, 1 RE-RUN | master 4 FAIL, 7 PASS; RUNNING
+totals: branch 3 FAIL, 7 PASS, 1 RE-RUN | master 4 FAIL, 7 PASS; RUNNING

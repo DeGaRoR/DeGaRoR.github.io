@@ -334,3 +334,127 @@ GATE CITYHOST: PASS
 51 checks, 1 failed
 GATE OBSTACLE: FAIL
 (exit code 1)
+=== HITBOX ===
+1. the pieces
+  ok   a cube's hull is its six faces  (6 faces)
+  ok   a flat set is no piece
+  ok   a point by the shared face goes UP (its own nearest external face), not into the next piece  (0.000,0.250,0.000)
+  ok   a point by the end goes out through the end  (0.150,0.000,0.000)
+  ok   outside, under and over are free
+  ok   a piece clear of the ground pushes a point just under its floor DOWN  (0.000,-0.100,0.000)
+  ok   a piece on the ground never pushes a node into it  (0.850,0.000,0.000)
+  ok   the yaw carries the push into the world frame  (0.115,0.000,-0.097)
+2. every archetype from its spec
+  ok   cub stands a shape  (62 pieces, 90 ms)
+  ok   pietenpol stands a shape  (68 pieces, 48 ms)
+  ok   tigermoth stands a shape  (84 pieces, 72 ms)
+  ok   stearman stands a shape  (102 pieces, 102 ms)
+  ok   camel stands a shape  (112 pieces, 155 ms)
+  ok   pittsAlike stands a shape  (87 pieces, 77 ms)
+  ok   sesqui stands a shape  (104 pieces, 115 ms)
+  ok   jodel stands a shape  (44 pieces, 26 ms)
+  ok   c172 stands a shape  (45 pieces, 28 ms)
+  ok   chinook stands a shape  (61 pieces, 35 ms)
+  ok   caravan stands a shape  (50 pieces, 47 ms)
+  ok   rv stands a shape  (43 pieces, 39 ms)
+  ok   savannah stands a shape  (44 pieces, 21 ms)
+  ok   ul1 stands a shape  (48 pieces, 22 ms)
+  --   floatplane: floats (no mains: the mesh raster stands it)
+  ok   pusherPod stands a shape  (61 pieces, 52 ms)
+  ok   motorglider stands a shape  (52 pieces, 65 ms)
+  ok   radial stands a shape  (52 pieces, 66 ms)
+  ok   etrainer stands a shape  (57 pieces, 87 ms)
+  ok   ttail stands a shape  (43 pieces, 50 ms)
+  ok   vtail stands a shape  (53 pieces, 73 ms)
+  ok   mw5 stands a shape  (49 pieces, 36 ms)
+  ok   archaeopteryx stands a shape  (35 pieces, 53 ms)
+  ok   ls4 stands a shape  (53 pieces, 119 ms)
+  ok   da62 stands a shape  (48 pieces, 48 ms)
+  ok   twinBush stands a shape  (51 pieces, 41 ms)
+  ok   skymaster stands a shape  (54 pieces, 95 ms)
+  ok   p38 stands a shape  (60 pieces, 82 ms)
+  ok   pushPull stands a shape  (56 pieces, 50 ms)
+  ok   trimotor stands a shape  (49 pieces, 47 ms)
+  ok   fourEngine stands a shape  (51 pieces, 83 ms)
+  ok   beaver stands a shape  (45 pieces, 38 ms)
+  ok   31 archetypes stand an analytic shape
+  ok   the wing's reach is the spec's half-span on every one (to 2 mm: a bowed tip's last loft row stands at sin(0.965 x 90 deg) of its radius, as drawn)  (worst 1.7 mm, camel)
+  ok   each in a fraction of a second  (slowest 155 ms (first calls pay the JIT))
+3. the captures (the page in node)
+  ok   arch:cub captured
+  ok   arch:cub stands its spec shape  (63 pieces)
+  --   arch:cub: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   arch:cub a: every wing vertex inside the shape  (17292 vertices, worst 0.1 cm)
+  ok   arch:cub a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 1.8 cm)
+  ok   arch:cub b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (191850 samples, worst 1.8 cm at 0.881,1.642,0.629)
+  ok   arch:cub b: the tip reaches 5.349 m against the drawn tip's 5.349 (-0.0 cm)  (the old 0.5 m raster reached 5.500: 15.1 cm past it)
+  ok   arch:cub c: tail within 45.0 cm of the shape  (28500 vertices, worst 13.0 cm at -3.388,0.357,0.200)
+  ok   arch:cub c: fuselage within 30.0 cm of the shape  (42216 vertices, worst 10.3 cm at 1.979,1.833,0.000)
+  ok   arch:cub c: hardware within 45.0 cm of the shape  (159738 vertices, worst 22.9 cm at -0.116,1.596,0.000)
+  ok   arch:cub c: wheels within 5.0 cm of the shape  (63852 vertices, worst 0.6 cm at 1.980,0.254,0.995)
+  ok   arch:cub c: legs within 35.0 cm of the shape  (60936 vertices, worst 20.6 cm at 1.993,0.457,-0.198)
+  ok   arch:cub c: struts within 45.0 cm of the shape  (20856 vertices, worst 6.9 cm at 1.229,0.583,-0.520)
+  ok   arch:cub c: engine within 20.0 cm of the shape  (133032 vertices, worst 0.6 cm at 3.175,2.490,-0.001)
+  ok   arch:cub e: the spec shape costs less than the raster it replaces  (88 ms against 137 ms (walk + 0.5 m raster, 181416 tris); 25.4 KB against 5.4 KB)
+  ok   arch:c172 captured
+  ok   arch:c172 stands its spec shape  (46 pieces)
+  --   arch:c172: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   arch:c172 a: every wing vertex inside the shape  (11898 vertices, worst 0.1 cm)
+  ok   arch:c172 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.9 cm)
+  ok   arch:c172 b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (1043317 samples, worst 1.1 cm at 0.970,2.122,-5.461)
+  ok   arch:c172 b: the tip reaches 5.500 m against the drawn tip's 5.500 (-0.0 cm)  (the old 0.5 m raster reached 6.000: 50.0 cm past it)
+  ok   arch:c172 c: tail within 45.0 cm of the shape  (27804 vertices, worst 25.9 cm at -4.117,2.556,-0.000)
+  ok   arch:c172 c: fuselage within 30.0 cm of the shape  (80664 vertices, worst 14.2 cm at 2.455,1.777,-0.000)
+  ok   arch:c172 c: hardware within 45.0 cm of the shape  (138720 vertices, worst 12.4 cm at -2.366,1.259,-0.324)
+  ok   arch:c172 c: wheels within 5.0 cm of the shape  (71280 vertices, worst 0.6 cm at 1.109,0.226,1.359)
+  ok   arch:c172 c: legs within 35.0 cm of the shape  (51720 vertices, worst 25.3 cm at 0.705,0.191,1.270)
+  ok   arch:c172 c: struts within 45.0 cm of the shape  (12912 vertices, worst 15.1 cm at 2.323,1.734,-2.462)
+  ok   arch:c172 c: engine within 20.0 cm of the shape  (135732 vertices, worst 8.4 cm at 4.068,1.285,0.000)
+  ok   arch:c172 e: the spec shape costs less than the raster it replaces  (103 ms against 158 ms (walk + 0.5 m raster, 179656 tris); 21.0 KB against 7.2 KB)
+  ok   arch:jodel captured
+  ok   arch:jodel stands its spec shape  (45 pieces)
+  --   arch:jodel: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   arch:jodel a: every wing vertex inside the shape  (12048 vertices, worst 0.1 cm)
+  ok   arch:jodel a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.2 cm)
+  ok   arch:jodel b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (608156 samples, worst 1.1 cm at 1.376,1.161,-4.119)
+  ok   arch:jodel b: the tip reaches 4.150 m against the drawn tip's 4.150 (-0.0 cm)  (the old 0.5 m raster reached 4.500: 35.0 cm past it)
+  ok   arch:jodel c: tail within 45.0 cm of the shape  (31824 vertices, worst 39.7 cm at -1.088,1.348,0.000)
+  ok   arch:jodel c: fuselage within 30.0 cm of the shape  (38712 vertices, worst 16.5 cm at 2.147,1.791,0.000)
+  ok   arch:jodel c: hardware within 45.0 cm of the shape  (153768 vertices, worst 22.8 cm at 1.360,1.838,0.002)
+  ok   arch:jodel c: wheels within 5.0 cm of the shape  (63852 vertices, worst 0.6 cm at 2.498,0.230,1.076)
+  ok   arch:jodel c: legs within 35.0 cm of the shape  (36072 vertices, worst 16.5 cm at 2.450,0.573,0.883)
+  ok   arch:jodel c: engine within 20.0 cm of the shape  (130692 vertices, worst 5.2 cm at 3.417,1.033,-0.079)
+  ok   arch:jodel e: the spec shape costs less than the raster it replaces  (32 ms against 107 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
+  ok   stock build d: its wingtip node rides at 2.128 m, in a parked wing's band  (arch:c172's drawn wing reaches 5.500 m out at that height)
+  ok   stock build d: its wingtip's track 10 cm clear of arch:c172's drawn wing - NO contact  (0 node-steps in contact; the old raster: 100 (the user's bug))
+  ok   stock build d: 1 cm into arch:c172's drawn wing - contact  (104 node-steps)
+  ok   Cub d: its wingtip node rides at 1.853 m, in a parked wing's band  (arch:cub's drawn wing reaches 5.319 m out at that height)
+  ok   Cub d: its wingtip's track 10 cm clear of arch:cub's drawn wing - NO contact  (0 node-steps in contact; the old raster: 150 (the user's bug))
+  ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+89/89 checks
+GATE HITBOX: PASS
+=== BUILT ===
+fresh build 0a60deb94bff (496 named inputs) in /tmp/flydiy-built-QjqJL8
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 1f3d346271's committed index.html, dev.html, sw.js, tools/flight_core.js, version.json differ from the fresh build
+  the outputs were last committed in 28eb53644 "cand7: build 4d970a251712 (built)"
+  build inputs moved since 28eb53644: 3 committed (flyDiy/src/core/29_obstacles.js, flyDiy/src/viewer/render_premises.js, flyDiy/src/viewer/scenery_life.js)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+WORLDRENDER PASS    10.8 s
+PROGRAMS  PASS     5.9 s
+COMMITHYGIENE PASS     1.1 s
+SIMWORKER-EDGES FAIL  1588.8 s
+PREMISES  PASS   144.2 s
+PREMRASTER FAIL   489.5 s
+PREMCOOK  FAIL   933.8 s
+CITYHOST  PASS    28.6 s
+OBSTACLE  FAIL   148.4 s
+HITBOX    PASS   567.3 s
+BUILT     PASS     3.1 s
+total           3921.5 s
+
+BATTERY: FAIL — never deliver red.
+===== branch gates END 2026-12-22T05:04:34Z exit 0
