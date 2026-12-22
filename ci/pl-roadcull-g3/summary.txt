@@ -13,7 +13,7 @@ INSTANT       | FAIL (4 row(s) differ)             | FAIL (4 row(s) differ)     
 BOOT          | PASS                               | PASS                               | 
 ROUNDTRIP     | FAIL (5)                           | FAIL (5)                           | red on both
 MIRROWN       | PASS                               | PASS                               | 
-GFX           | -                                  | -                                  | 
+GFX           | PASS                               | PASS                               | 
 LOOKS         | -                                  | -                                  | 
 LIGHT         | -                                  | -                                  | 
 SCENERYED     | -                                  | -                                  | 
