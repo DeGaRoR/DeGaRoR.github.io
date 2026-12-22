@@ -3,3 +3,7 @@ ref 392d1499e72fe71db7f6f79a385573913ad3200e (claude/garage-openfus-4 (built loc
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-22T06:47:34Z
 NOTE: The sent cmd was "node tools/run_gates.js --jobs=2" (the core tier, 456 gates at this ref). This worker refuses browser gates (16) and timing gates (11), so it runs the other 429 core gates with an explicit --only list, in 18 batches (GATES order) so progress is pushed after each. GATES_CORE=1 is set for each batch: run_gates.js sets it for a core run but not with --only, and gates scope their sweeps by it. Built once by tools/build.js ([build]), then --no-build. Everything else is as sent (--jobs=2, --max-old-space-size=4096).
+S1-fetch: 2026-12-22T06:47:38Z -> 2026-12-22T06:48:26Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 392d1499e72fe71db7f6f79a385573913ad3200e && (git worktree remove --force /workspace/wt-openfus1-gates-b 2>/dev/null; git worktree add -q --detach /workspace/wt-openfus1-gates-b 392d1499e72fe71db7f6f79a385573913ad3200e)
+S2-head: 2026-12-22T06:48:26Z -> 2026-12-22T06:48:26Z exit 0: test "$(git rev-parse HEAD)" = "392d1499e72fe71db7f6f79a385573913ad3200e" && echo "HEAD 392d1499e72fe71db7f6f79a385573913ad3200e, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 392d1499e72fe71db7f6f79a385573913ad3200e, checked
+S3-build: 2026-12-22T06:48:26Z -> 2026-12-22T06:48:29Z exit 0: node flyDiy/tools/build.js
