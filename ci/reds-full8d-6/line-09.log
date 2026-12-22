@@ -1,0 +1,13 @@
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SNOWFLY,LOAD,TAKEOFF,FLOATSCLASSIC-WATER
+# UTC start 2026-12-22T13:26:38Z
+[run_gates] 0/4 jobs done · running SNOWFLY 30 s, FLOATSCLASSIC-WATER 30 s
+[run_gates] 0/4 jobs done · running SNOWFLY 60 s, FLOATSCLASSIC-WATER 60 s
+[run_gates] 0/4 jobs done · running SNOWFLY 90 s, FLOATSCLASSIC-WATER 90 s
+[run_gates] 0/4 jobs done · running SNOWFLY 120 s, FLOATSCLASSIC-WATER 120 s
+[run_gates] 0/4 jobs done · running SNOWFLY 150 s, FLOATSCLASSIC-WATER 150 s
+[run_gates] 1/4 jobs done · running SNOWFLY 180 s, TAKEOFF 3 s
+[run_gates] 1/4 jobs done · running SNOWFLY 210 s, TAKEOFF 33 s
+[run_gates] 1/4 jobs done · running SNOWFLY 240 s, TAKEOFF 63 s
+[run_gates] 2/4 jobs done · running TAKEOFF 93 s, LOAD 9 s
+[run_gates] 2/4 jobs done · running TAKEOFF 123 s, LOAD 39 s
+[run_gates] 2/4 jobs done · running TAKEOFF 153 s, LOAD 69 s
