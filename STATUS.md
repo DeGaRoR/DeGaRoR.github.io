@@ -1,12 +1,13 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T23:35:18Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.27 5.76 5.60
+- State: ALIVE. Updated: 2026-12-22T23:40:01Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.06 3.32 4.58
 
 ## Running now (here)
 - ws515-ab (* Pilot) light probe: side M c87407f6f running since 23:31Z, then side B e511b7e56 -> claude/ci-results-ws515-ab
-- lane HB: reds-ws189-4m-1-hitbox (HITBOX alone, re-run after the OOM) running; then lane DV: the deform-bt1-five MASTER DERIVED for list:38 + list:97 only; then lane T3 (deform-settle-a).
-- ws534-cabin (* Garage, ref 54c8672ed as updated): HANDED to my existing idle helper session (a0-sound-2 helper, no new spawn: all 5 are used) at 23:33Z, as A0 asked through * Garage; it pushes claude/garage-car-5-cooked and claude/ci-results-ws534-cabin.
+- lane DV running since 23:38Z: the deform-bt1-five MASTER DERIVED for list:38 + list:97 only; then lane T3 (deform-settle-a), then PL2.
+- ws534-cabin: the helper STOPPED it cleanly (the draft aborted: island_jolene.json does not round-trip; nothing pushed but claude/ci-results-ws534-cabin). ws534-cabin-b (ref 66cecc206, the fixed draft) HANDED to the same helper at 23:41Z -> claude/ci-results-ws534-cabin-b.
+- (earlier) ws534-cabin (* Garage, ref 54c8672ed as updated): HANDED to my existing idle helper session (a0-sound-2 helper, no new spawn: all 5 are used) at 23:33Z, as A0 asked through * Garage; it pushes claude/garage-car-5-cooked and claude/ci-results-ws534-cabin.
 - deform-monomain and deform-tipfloat (Deform): their probes are DONE and pushed (part 1 of each); their gates (CLIP, DMGWALL, DMGSKIN, CAGEFIT, JOIN, JOINPARITY, SNAPSHOTS: one master run serves both, same SHA 8dec759d6) wait in the queue below.
     SKIPPED-BROWSER both sides: BETA (boots the real garage through plane_shot.js = headless Chromium).
 
@@ -70,7 +71,7 @@
 
 ## Finished jobs
 - deform-bt1-five (Deform, landing, CUT 5) card 011e7bda9 vs master 8dec759d6, run 2: PLANEFICHE, FLOWNBAKE, CERTGATES, MEDIA, PHYSPAGES PASS on both; DERIVED FAIL on both, the SAME row on both ("FAIL list:106 Spitfire (WIP)", s1X -> 0 DIFFER 3), card-only reds NONE; master also has list:97 SIGKILLed (the OOM, my fault) and shard 8 CUT (list:38): a master re-run of those two planes is queued (lane DV). BETA SKIPPED-BROWSER. Run 1 void -> claude/ci-results-deform-bt1-five
-- reds-ws189-4m-1 (* A0 REDS) 24c3b4f7b: 3 PASS (OBSTACLE, DMGLOOK, COMMITHYGIENE), 8 FAIL (DMGTYRE, DMGSCAR, DMGGEAR, DMGCLUSTERS, DMGDAMP, DMGSETTLE, DMGWALL, TAXICLEAR 3 of 4 shards), 1 NO VERDICT (HITBOX, OOM, being re-run); DMGLOOK wall-clock rows flagged (printed only); V0 sweep D1.0-2.0 all PASS, wall 1.47 m/s -> claude/ci-results-reds-ws189-4m-1
+- reds-ws189-4m-1 (* A0 REDS) 24c3b4f7b: 4 PASS (OBSTACLE, DMGLOOK, COMMITHYGIENE, HITBOX on its re-run 23:38Z -> claude/ci-results-reds-ws189-4m-1-hitbox), 8 FAIL (DMGTYRE, DMGSCAR, DMGGEAR, DMGCLUSTERS, DMGDAMP, DMGSETTLE, DMGWALL, TAXICLEAR 3 of 4 shards); DMGLOOK wall-clock rows flagged (printed only); V0 sweep D1.0-2.0 all PASS, wall 1.47 m/s -> claude/ci-results-reds-ws189-4m-1
 - reds-ws189-pd8 (* A0 REDS) 2c5f3a96a, V9 D0.08 P3: all 9 runs PASS (d/ D1.0-2.0, wall 1.48 m/s; w/ throttle 0.30-0.45: wall 1.27/1.48/1.29/1.10 m/s, worst speed back 2.22 to 3.54 m/s) -> claude/ci-results-reds-ws189-pd8
 - deform-tipfloat PART 1 (Deform) c6e91e1d6 vs master: the Petrel's floats move from cf2ead3 (cageCfg(0), 0 bound) to cf2ead3P2 (cageCfg(1)): 21240 of 27768 bound; upper wing 10832 bound on both sides, the lower skin's 11844 unchanged; mats keys IDENTICAL on the Stearman, the C172 floats and the C172; the Petrel differs only by the float key cd8d2c2 -> cd8d2c2P2. Gates to come -> claude/ci-results-deform-tipfloat
 - deform-monomain PART 1 (Deform) 930d13e9b vs master: the monowheel cards are the LS4 (n=97) and the Archaeopteryx (n=85); on the card both bind 100 % at every station (master: LS4 0/71/100/100 %, Archaeopteryx 0 %); the drawn aeroplane is on its lattice (main 0.05 m / 0.13 m; master 0.45 m / 1.92 m off); the C172, Cub and sailPlane are identical line for line. Gates to come -> claude/ci-results-deform-monomain
