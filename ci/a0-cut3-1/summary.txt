@@ -1,5 +1,5 @@
-RUNNING a0-cut3-1: L23 of L26 started 2026-12-22T19:19:03Z
-counts: PASS 93 / FAIL 10 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 2 of 123
+RUNNING a0-cut3-1: L24 of L26 started 2026-12-22T19:42:16Z
+counts: PASS 94 / FAIL 10 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 1 of 123
 
 == one row per gate (verdict from its own GATE line):
   BOOT             | PASS   [L04.log]
@@ -122,7 +122,7 @@ counts: PASS 93 / FAIL 10 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this
   DMGCERTCOST      | SKIPPED-BROWSER (node-only worker): _dmg_certcost_check.js launches Chrome (and its verdict 1 is a node wall-clock ceiling)
   CLOUD            | PASS   [L22.log]
   BOOTLIFT         | FAIL (1 FAIL rows)   [L23.log]
-  WALKSKIP         | (not run yet, line 24)
+  WALKSKIP         | PASS   [L24.log]
   TOW              | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _tow_check.js:205 row('PERF', b < a * 1.5 + 0.3) on hrtime-measured frame ms
   RWYTREES         | (not run yet, line 26)
 
