@@ -1,0 +1,23 @@
+RUNNING a0-labwater-1
+TESTFIELD (not run yet)
+WORKSHOP (not run yet)
+PHONETRIP (not run yet)
+FLOATS (not run yet)
+FLOATSCLASSIC (not run yet)
+FLOATLETTERS (not run yet)
+FLOATKIT (not run yet)
+HYDRODYN (not run yet)
+WATER (not run yet)
+WATERDAMP (not run yet)
+WATERRAMP (not run yet)
+STRIPSURF (not run yet)
+SKIS (not run yet)
+STOL (not run yet)
+WORLD (not run yet)
+HYDRO (not run yet)
+BEAMSIMD (not run yet)
+COMMITHYGIENE (not run yet)
+SEAPLANE (not run yet)
+FLOATSCLASSIC-WATER (not run yet)
+
+totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 20 of 20
