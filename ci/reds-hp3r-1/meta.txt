@@ -6,3 +6,4 @@ NOTE: All 7 gates are node only: DMGPAGEW opens the page in node (_page_node.js,
 S1-fetch: 2026-12-22T08:25:26Z -> 2026-12-22T08:25:43Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin f020d5a3bf6eeeeb39282dbfdbfef27f68bb5b12 && (git worktree remove --force /workspace/wt-reds-hp3r-1 2>/dev/null; git worktree add -q --detach /workspace/wt-reds-hp3r-1 f020d5a3bf6eeeeb39282dbfdbfef27f68bb5b12)
 S2-head: 2026-12-22T08:25:43Z -> 2026-12-22T08:25:43Z exit 0: test "$(git rev-parse HEAD)" = "f020d5a3bf6eeeeb39282dbfdbfef27f68bb5b12" && echo "HEAD f020d5a3bf6eeeeb39282dbfdbfef27f68bb5b12, checked" || { echo WRONG HEAD; exit 9; }
 HEAD f020d5a3bf6eeeeb39282dbfdbfef27f68bb5b12, checked
+DROPPED 2026-12-22T09:48:34Z at * A0 REDS' word; partial pushed (DMGDRIVE PASS; the rest CUT at 08:48:23Z)
