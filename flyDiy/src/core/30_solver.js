@@ -1174,8 +1174,13 @@ function makeSim(def, world) {
   // section fully plastic where the material is ductile (a thin tube's Z_p = 4/pi x its I / c), its extreme fibre where
   // it is brittle (spruce, carbon: tu = ty). Its first-yield moment (ty I / c) is reported beside it (clusterCuts' yb,
   // yt) - the census's 'yield' (G1843: why not the break limit, HANDOVER):
-  //   'caps'  the fin: two caps of Acap, d apart (its EI) on its front and rear root posts, s apart. Bending about the
-  //           chord (a side load) f Acap d; in its own plane f Acap s; torque (the posts' shear couple) f/sqrt3 Acap s
+  //   'caps'  the fin: two caps of Acap, d apart (its EI) on its front and rear root posts, s apart, set its omega - and
+  //           its ROOT LIMITS are its real fittings' (DMGCLUSTERS, Deform 22 Dec, A0's yes): the members joining the fin
+  //           to its root read as a bolt group (below), each at the weaker of its own break forces (tension b.fu,
+  //           compression b.fc0: a side moment puts one post in each). The two notional 1 cm2 caps (f Acap d: 54 kN a cap
+  //           on the metal Cessna) stood for a fin root four times stronger than its 16 drawn fittings (11.1 kN tension,
+  //           7.1 kN compression): VX-TPB broke at its own cap while the cut read 0.556 (W4 deform-w4-clusters2). Under
+  //           3 fittings with a break force, the caps' limits as before
   //   'tube'  the rod: f EI / (E r) both ways (x 4/pi ductile), f/sqrt3 GJ / (G r), G = E / 2.6 (the twist's own G)
   //   'oval'  a twin boom: its oval's EI each way over its semi-axis; f/sqrt3 GJ / (G r_mean)
   //   'bolts' a rigid float (G790's: BeamNG's 'prop'): its attachment - the struts and spreader bars ending on it - read
@@ -1265,13 +1270,18 @@ function makeSim(def, world) {
       lim = { Mu: fb * sb * S.EIv / (S.E * S.cv), Mv: fb * sb * S.EIl / (S.E * S.cl), T: fb / SQ3 * S.GJ / (G * S.rT), yb: Math.min(1, ty / (fb * sb)), yt: Math.min(1, ty / fb) };
     }
     const inR = S.root ? nodeSet(S.root) : null;
-    if (S.kind === 'bolts') {
+    const finB = S.kind === 'caps' && S.part && S.part.length > 0;
+    let pts = null;
+    if (S.kind === 'bolts' || finB) {
       // the attachment as a bolt group: the members ending on the part, at their own A and yield, about the keel (a),
       // the deck's beam (u) and the normal (v), round the group's centroid - the rest pose as built
-      const inP = nodeSet(S.part), { X, xs } = cutMembers(inP, null), pts = [];
-      X.forEach((x, j) => { const b = beams[x]; if (!(b.A > 0) || !(b.fu > 0) || !Number.isFinite(b.fu)) return;
-        pts.push({ i: xs[j] > 0 ? b.a : b.b, A: b.A, ty: b.fu / b.A, y: (PEAK ? b.fyP : b.fy0) / b.fu }); });
-      if (pts.length < 3) return;
+      // (a fin: only the members to its root, each at the weaker of its tension and compression break forces)
+      const inP = nodeSet(S.part), { X, xs } = cutMembers(inP, finB ? inR : null); pts = [];
+      X.forEach((x, j) => { const b = beams[x], F = finB ? Math.min(b.fu, b.fc0) : b.fu; if (!(b.A > 0) || !(F > 0) || !Number.isFinite(F)) return;
+        pts.push({ i: xs[j] > 0 ? b.a : b.b, A: b.A, ty: F / b.A, y: Math.min(1, (PEAK ? b.fyP : b.fy0) / F) }); });
+      if (pts.length < 3) { if (!finB) return; pts = null; }
+    }
+    if (pts) {
       const pn = i => def.nodes[i].p, A0 = pn(S.ax[0]), A1 = pn(S.ax[1]), L0 = pn(S.lat[0]), L1 = pn(S.lat[1]);
       let a = [A1[0] - A0[0], A1[1] - A0[1], A1[2] - A0[2]], la = hyp3(a[0], a[1], a[2]); a = a.map(x => x / la);
       let u = [L1[0] - L0[0], L1[1] - L0[1], L1[2] - L0[2]]; const du = u[0] * a[0] + u[1] * a[1] + u[2] * a[2];
@@ -1292,7 +1302,8 @@ function makeSim(def, world) {
       // together: the twin's floats twisted off at 0.94 of it in the certificate's OWN float drop (3.05 m/s; a member there
       // sits at most 1 / 1.5 m = 0.63), and in 23.727's 1.2 x reserve drop at 1.15 - both at once, the aeroplane on its hull
       lim = { Mu: polar(u, 1), Mv: polar(v, 1), T: polar(a, 1), yb: yr, yt: yr };
-      addCut(ci, 'root', S.part, null, lim, { nodes: Int32Array.from(pts.map(q => q.i)), w: Float64Array.from(pts.map(q => q.A)) }, S, -1);
+      addCut(ci, 'root', S.part, finB ? inR : null, lim, { nodes: Int32Array.from(pts.map(q => q.i)), w: Float64Array.from(pts.map(q => q.A)) }, S, -1);
+      if (finB) C.dmgS = S;
       return;
     }
     if (!lim) return;
@@ -5522,7 +5533,7 @@ function makeSim(def, world) {
            // and each tube cluster's twist bays (the worst bay's torque over its limit); `clusters` live (their nodes)
            clusterCuts: () => ({ cuts: CUTS.map((c, k) => ({ k, cl: c.cl, tag: clusters[c.cl] ? clusters[c.cl].tag : null, cls: clusters[c.cl] ? clusters[c.cl].cls : null, kind: c.kind,
                                    Mu: c.Mu, Mv: c.Mv, T: c.T, yb: c.yb, yt: c.yt, rb: c.rb, rt: c.rt, Mb: c.Mb, Tq: c.Tq, pk: c.pk, pkB: c.pkB, pkT: c.pkT, done: c.done,
-                                   grp: c.grp >= 0 ? DGR[c.grp].key : null, P: Array.from(c.P), X: Array.from(c.X), bay: c.bay })),
+                                   grp: c.grp >= 0 ? DGR[c.grp].key : null, P: Array.from(c.P), X: Array.from(c.X), bay: c.bay, ref: Array.from(c.ref), refW: Array.from(c.refW) })),
                                  twist: clusters.map((C, ci) => C.twL0 ? { cl: ci, tag: C.tag, lim: C.twL0.slice(), r: C.twR, pk: C.twPk } : null).filter(x => x),
                                  clusters: clusters.map(C => ({ tag: C.tag, cls: C.cls, off: !!C.off, nodes: Array.from(C.idx), omega: C.omega })) }),   // (G2640: omega read out)
            // G1801: the velocity guard - { vMax, node, peak, fault: null | { why: 'speed' | 'nan', node, v, t } }
