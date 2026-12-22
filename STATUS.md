@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T18:29:52Z
+2026-12-22T18:33:38Z
 RUNNING: pl-edit-a-dc3 since 17:17Z (build, then _instant_pick_check --builds dc3 --all, alone; several hours)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3 at 18:13Z: 
@@ -106,3 +106,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - settle3 card_B DONE (helper 12, 7c2b86a4d): PASS 17 / FAIL 3 / NO VERDICT 0 of 20 (FAIL: DMGCLUSTERS, DMGSETTLE, DMGLOOK); checked in its run.log. Helper 12 now runs settle3 master_B on 8dec759d6 (then UNIFY on master for stick); helper 14, never started, archived
 - pilotreds-6-all-2 DONE (helper 4, a31137fd6, part 2 of 3): PASS 139 / FAIL 27 / NO VERDICT 1 (APSMOOTH, timeout at 1800 s, no GATE line); checked in run.log (27 = 26 "GATE X: FAIL" lines + "GATE JOINPARITY: 3 FAIL"). TOUR shard 0/4 and OPENORDER shards 0-2/4 had no verdict; both gates FAIL from other shards. Helper 4 now runs stick card_A; helper 17 (never started) archived
 - deform-w4-clusters2 DONE (helper 9, 23 commits run): (1) the metal fin's Mu is two notional 1 cm2 caps 9.2 cm apart (54 kN a cap), not its 16 real fittings, so VX-TPB's capacity is far lower than the cut assumes (405 reaches 0.937 of its compression cap at frame 80, yields; 409 breaks at 1.004); (2) the floats' fin centroid sits 0.782 m chordwise / 0.143 m above the cut's ref centre: twist/bend predicted 2.567 (seen 2.55); (3) the twin ROD row read 0.962 at d3ba76652c, moved to 0.905 by 3dcc43bb11 (PHYSICS-AUDIT step 5, 22 Nov), on master via cc0bf3f4cb; 0.897 today. scar4l (not yet pushed) next on helper 9
+- deform-w4-cl3 (* Deform ~18:32Z: 767809814, the clusters check and its --selftest) run by WORKER-4 itself from 18:35Z, light, beside pl-edit-a-dc3 (3 idle CPUs, 9 GB free)
