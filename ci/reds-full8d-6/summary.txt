@@ -127,7 +127,7 @@ CABINFAR PASS  [GATE CABINFAR: PASS]
 ## line 13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
 CLOUD PASS  [GATE CLOUD: PASS]
 ## line 14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
-   (not run yet)
+PILOTMATRIX FAIL  [GATE PILOTMATRIX: FAIL (6 regressed)]
 ## line 15: #SKIP-BROWSER node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM
    (not run yet)
 ## line 16: #SKIP-BROWSER node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
@@ -135,4 +135,4 @@ CLOUD PASS  [GATE CLOUD: PASS]
 ## line 17: for n in 97 107 58 113 102 57 13 24; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; d
    (not run yet)
 
-COUNTS: 71 PASS / 8 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER / 0 SKIPPED-TIMING
+COUNTS: 71 PASS / 9 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER / 0 SKIPPED-TIMING
