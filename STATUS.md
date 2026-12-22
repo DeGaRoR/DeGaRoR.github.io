@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T12:53:23Z (UTC)
+- updated: 2026-12-22T13:02:19Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nine64-c attempt 4 (* Pilot), 2 jobs; openfus-touch-m reruns alone (INSTANT, INSTANTREL, DMGGEAR, CLOUD; --jobs=1)
-- last progress: 12:53Z nine64-c: 13/36 jobs done · running UNIFY/3 418 s, WS109/0 134 s;  openfus-touch-m reruns: ##### RERUN INSTANT alone, --jobs=1, timeout 10800 s (run_ga / 
+- running job: openfus-touch-c2 (* Garage, landing card, ENGUNITS+PARKED, 1 job) + nine64-c attempt 4 (* Pilot), 2 jobs; openfus-touch-m reruns alone (INSTANT, INSTANTREL, DMGGEAR, CLOUD; --jobs=1)
+- last progress: 13:02Z nine64-c: 14/36 jobs done · running WS109/0 674 s, WS109/1 530 s;  openfus-touch-c2 (card, FIRST):  ; openfus-touch-m reruns: ##### RERUN INSTANT alone, --jobs=1, timeout 10800 s (run_ga / 
 - queue: 
 
 ## With helpers / alongside
