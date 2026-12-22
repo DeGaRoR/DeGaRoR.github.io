@@ -38,6 +38,8 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
 ##### L18 exit 0 (04:26:34)
 ##### L19 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL (04:26:40)
 ##### L19 exit 1 (05:57:55)
+##### L20 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP (05:58:03)
+##### L20 exit 1 (06:25:14)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -157,7 +159,7 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
   PROFILE          | PASS
   SKIP-AMPHIB      | PASS
   SKISEL           | FAIL (2)
-  ROUNDTRIP        | -
+  ROUNDTRIP        | FAIL (5)
   SIMWORKER-EDGES  | -
   PILOTMATRIX      | -
   INSTANT          | -
@@ -223,6 +225,12 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
 --- SKISEL: FAIL (2)
   FAIL SIMW: the page ran - child simw exit null SIGKILL
     FAIL INLINE: the page ran - child inline exit null SIGKILL
+--- ROUNDTRIP: FAIL (5)
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+    FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
 
 OOM kills since the container restart: 3
   [ 7031.819795] Memory cgroup out of memory: Killed process 23669 (node) total-vm:57949920kB, anon-rss:4661668kB, file-rss:33548kB, shmem-rss:0kB, UID:0 pgtables:34128kB oom_score_adj:0
