@@ -7,7 +7,7 @@ BETA           SKIPPED-BROWSER (page_rig.js)
 DMGCERTCOST    SKIPPED-BROWSER (page_rig.js)
 PHONETAP       SKIPPED-BROWSER (page_rig.js)
 
-DERIVED in batch 2: shards 6, 8 and 17 CUT at run_gates' 1800 s timeout (the box was shared with REDS probe sweeps); the other 15 shards PASS. CUT, not FAIL.
+DERIVED in batch 2: shards 6, 8 and 17 CUT at run_gates' 1800 s timeout (the box was shared with REDS probe sweeps); the other 15 shards PASS. CUT, not FAIL. Each of the three gets one re-run alone (node tools/_derived_check.js --shard=k/18, 3 h limit) after planes-cabin-1-a4: run_dshards.log. Re-run GATE lines: 
 gate verdicts  (each gate's own GATE line, every shard):
 COWL           PASS  [PASS]
 COOL           PASS  [PASS]
