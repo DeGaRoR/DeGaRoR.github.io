@@ -554,3 +554,4 @@ GATE DERIVED: PASS
 GATE DERIVED: PASS
 ## exit 0
 ### L11 2026-12-22T21:45:41Z END rc=0
+### L12 2026-12-22T21:45:43Z START: for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 10 of 42; a row per aeroplane in summary.txt
