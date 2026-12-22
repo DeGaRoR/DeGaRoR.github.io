@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T04:42:16Z)
+# WORKER-3 status (2026-12-22T05:02:15Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1154,6 +1154,8 @@ QUEUE PLACES (WORKER-3, 04:39Z): running cars-hf-1 (LANDING, slotted); then a0-h
 QUEUE PLACES (WORKER-3, 04:41Z): running cars-hf-1 (LANDING, slotted); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind; 9 snow-cook-1.
 [04:42Z] * Pilot · reds (session_01RorUqEiFXbGTib5ZyZgQLD): pilotreds-2-master taken (I can't message back; replies go here). Master 28eb53644, built first (uncommitted, never pushed), then your command as sent: 16 gates, all exist there. run_gates.js has no --no-build, so it rebuilds in the worktree too; nothing built is committed. It runs in batches of 6 with a push after each; verdicts come from each gate's own GATE line, with every FAIL row word for word. Out: claude/ci-results-pilotreds-2-master. Queue place 10, in arrival order.
 QUEUE PLACES (WORKER-3, 04:42Z): running cars-hf-1 (LANDING, slotted); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind; 9 snow-cook-1; 10 pilotreds-2-master.
+[05:02Z] * A0 Integration: a0-cockpit-1 taken: 31c220e10 (claude/a0-cockpit-diag), no build, HEAD checked. cd flyDiy && node tools/_diag_cockpit/census_all.js --jobs 4 runs alone on the box. The full stdout is committed as run.log (stderr apart in stderr.log, so run.log is the census lines only). summary.txt: exit code, the count of CENSUS lines, and the CENSUS-DONE line. Out: claude/ci-results-a0-cockpit-1. Place: A0 jobs in arrival order, after engrows-2-show3. Say if it should jump the queue.
+QUEUE PLACES (WORKER-3, 05:02Z): running cars-hf-1 (LANDING, slotted; batch 1 of 3); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 a0-cockpit-1; 7 pl-certpace-g1; 8 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 9 pilot-nine63-wind; 10 snow-cook-1; 11 pilotreds-2-master.
 
 ## Running now
 a0-hp-3
@@ -1175,18 +1177,19 @@ a0-hp-3
 14. cards-a2 - cf787ec648c80772d1e608e9eddcfb082e816c25 (cf787ec64), build
 15. a0-rt-diag-1 - b5fe1fa7a02cb8875a1e6fb6f83814f5604e734a (b5fe1fa7a)  **PAUSED** (until its owner asks again)
 16. engrows-2-show3 - d4df2b2da (d4df2b2da), build
-17. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
-18. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
-19. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
-20. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
-21. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
-22. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
-23. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
-24. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
-25. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
-26. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
-27. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
-28. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+17. a0-cockpit-1 - 31c220e10f52cdc383c028128e79555bcdaa6ceb (31c220e10)
+18. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
+19. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
+20. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
+21. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
+22. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
+23. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
+24. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
+25. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
+26. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
+27. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
+28. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
+29. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
