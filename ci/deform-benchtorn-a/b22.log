@@ -1,0 +1,9 @@
+bugReports/cessnaFloatsWOrks.json                              | HELD | ult 79 % | 198 ms
+builds/archaeopteryx_2026-11-10.json                           | HELD | ult 18 % | 208 ms
+builds/candidates/build_v7_ultralight_2026-09-05_floats.json   | HELD | ult 26 % | 149 ms
+builds/candidates/camel_2026-10.json                           | HELD | ult 17 % | 110 ms
+builds/candidates/carbon_cub_ss.json                           | HELD | ult 20 % | 60 ms
+builds/candidates/cub_chord160.json                            | HELD | ult 24 % | 59 ms
+builds/candidates/dc3_2026-10.json                             | HELD — over yield | ult 1644 % | 800 ms
+builds/candidates/electric_trainer.json                        | BROKE UP at 4.75 g | ult 124 % | 344 ms | #189 wing bond tension Lb 1.68e+0 plain 33.1 kN vs limit 42.9 kN FALSE BREAK?
+builds/candidates/jodel_geo.json                               | HELD | ult 57 % | 112 ms

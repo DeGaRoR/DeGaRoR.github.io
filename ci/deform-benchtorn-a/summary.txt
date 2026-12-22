@@ -1,1 +1,2 @@
 RUNNING (partial log)
+bt.log:GATE BENCHTORN: PASS
