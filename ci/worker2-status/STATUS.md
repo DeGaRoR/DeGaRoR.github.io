@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 13:31Z
+# WORKER-2 status, 2026-12-22 13:37Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -651,6 +651,11 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws519-shots (* Garage, 3 stills cards on 2baf8b2e4) queued here FIRST after a0-hp3-4 (one lane; a0-hp3-4 is on line 15/26, several hours left; no helper slot free: the session limit holds HELPER-H back)
 - a0-rt-fix-1 DONE on HELPER-D: claude/ci-results-a0-rt-fix-1 96c36fb46, FAIL: GATE ROUNDTRIP: FAIL (1) (exit 1), the background-loading row: 22 / 40 / 0 MB
 - cockpitfix-stills2 DONE on HELPER-D: claude/ci-results-cockpitfix-stills2 781b495da: 14 of 14 PNGs, plane_shot exit 6 (its own check flags the q views as cut off at the edges). HELPER-D finished all 4 jobs
+- pl-lite-g1 DONE on HELPER-E: claude/ci-results-pl-lite-g1 6b4404593, FAIL: PASS 7 / FAIL 3 / NO VERDICT 0: ROUNDTRIP FAIL (5) (roll-out 1/3 step+links rows; 23 MB in the first 40 frames, limit 16), FRAMECOST FAIL (15) (cub boot/garage counters rose, e.g. draws.total 4098 -> 4180, landing bytes.bufferData 83912 -> 196608); see summary.txt for the third
+- pl-ws458-g1 DONE on HELPER-E: claude/ci-results-pl-ws458-g1 a998f1560: battery PASS 8 / FAIL 0, _workshop_check.js exit 0, its ground mutant caught (4a red)
+- baron-2 DONE on HELPER-E: claude/ci-results-baron-2 82c783836, rigs exit 0: baron_spec BROKE UP (old fans limit 19.2% ult 26.9%, determinate 19.5% / 27.2%; first collapse at 3.8 g); lazair old fans HELD 13.0% / 18.0%, determinate NOT SOLVED (0.0%)
+- reds-full8d-2 on HELPER-G: lines 1-7 of 16 pushed (f1f0a6de3), PASS 66 / FAIL 1 so far
+- a0-hp3-4 here: line 15/26 (TAILWHEEL, DMGGEAR, DESTTO, APSMOOTH) still running at 13:37, 4/6 jobs done
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
