@@ -1,7 +1,6 @@
-RUNNING pilotreds-6-all-1 (part 1 of 3, 167 gates) on a31137fd6: 169/178 jobs done; gates printed so far 23: PASS 21 / FAIL 2 / NO VERDICT(so far) 0
-now running: TAILWHEEL 240 s
+DONE pilotreds-6-all-1 (part 1 of 3, 167 gates) on a31137fd6: PASS 146 / FAIL 18 / NO VERDICT 4
 
-verdicts (from each gate's own GATE line; list of gates from run_gates' summary block — not yet printed, so from the === sections so far):
+verdicts (from each gate's own GATE line; list of gates from run_gates' summary block):
   COVERIDLE      PASS
   NIGHTVISIBILITY PASS
   INTROSTATE     PASS
@@ -25,6 +24,151 @@ verdicts (from each gate's own GATE line; list of gates from run_gates' summary 
   TAXICLEAR      FAIL
   SPAWNSEAT      PASS
   ONEWAYLAND     PASS
+  TAILWHEEL      FAIL
+  MONOWHEEL      PASS
+  HUB            PASS
+  NACELLE        PASS
+  LIGHTWING      PASS
+  ULTRALIGHT     PASS
+  FLIGHTQ        FAIL
+  SAILPLANE      PASS
+  FINALCLEAR     PASS
+  TRAILER        PASS
+  STABILATOR     PASS
+  WINCH          PASS
+  WEIGHT         PASS
+  BIPLANE        PASS
+  MASS           PASS
+  UISMOKE        PASS
+  UISMOKE-PHONE  PASS
+  CTXRESTORE     PASS
+  PHONELAND      PASS
+  PROPS          PASS
+  SCENERY        PASS
+  ASSETBUDGET    PASS
+  CABIN          PASS
+  TREEHIT        PASS
+  SKISARDENT     FAIL
+  BATTPLACE      PASS
+  SKISEL         FAIL
+  DMGCERTCOST    PASS
+  DMGNOSE        PASS
+  DMGFPS         PASS
+  DMGSKIN        PASS
+  DMGLOOK        FAIL
+  DMGHEAL        PASS
+  DMGHULL        PASS
+  DMGCOMPOSITE   PASS
+  DMGSCAR        FAIL
+  DMGOCCUPANT    PASS
+  DMGSCUFF       PASS
+  PROGRAMS       PASS
+  COVERGROW      PASS
+  TREEPACKJS     PASS
+  LAWN           PASS
+  FRAMECOST      FAIL
+  CABINFAR       FAIL
+  ROUNDTRIP      FAIL
+  STRIPWORKER    PASS
+  STRIPINC       NO VERDICT
+  GARAGEFIRST    PASS
+  PWA            PASS
+  UILAYER        PASS
+  PLANETHUMB     PASS
+  REALREFS       FAIL
+  CARDDRAG       PASS
+  FLOATDUP       NO VERDICT
+  FADES          PASS
+  LOOKS          PASS
+  LAKEBED        PASS
+  SPLAT          PASS
+  KTX2           PASS
+  SKINMAT        PASS
+  TAILSKIN       PASS
+  LIVERYFRAME    PASS
+  LIVERYSTROKE   PASS
+  WEATHER        PASS
+  CABINLAMP      PASS
+  BUGPILL        PASS
+  FIT            PASS
+  SHEDSHADOW     PASS
+  HANGARVIEW     PASS
+  GARAGEVIEW     PASS
+  POSEHIDDEN     NO VERDICT
+  HINGE          PASS
+  CAGEFIT        PASS
+  BUGBATCH       PASS
+  QSPARITY       PASS
+  COWL           PASS
+  TIPROW         PASS
+  SPECFIX        PASS
+  ENGID          PASS
+  SAVE           PASS
+  BENCHREPORT    PASS
+  SHEETWORKER    PASS
+  POSEBACK       PASS
+  APHONEST       FAIL
+  WS109          FAIL
+  PILOTPAGE      FAIL
+  SIMWORKER-PLACE PASS
+  RETRACT        PASS
+  LODS           PASS
+  PARTS          PASS
+  ENGUNITS       PASS
+  SPITFIX        PASS
+  STARTCHOOSER   PASS
+  VIEW           PASS
+  DRAGROWS       PASS
+  SITE           PASS
+  HONESTY        PASS
+  PARKING        PASS
+  ROCKS          PASS
+  PATCHFAR       PASS
+  COOKRETRY      PASS
+  TARR           PASS
+  KITHOST        PASS
+  CITYCOOK       PASS
+  FLOWNBAKE      PASS
+  WATER          PASS
+  DRYHULL        PASS
+  SINKVIS        PASS
+  HULLOVER       PASS
+  SNOWFLY        PASS
+  WETFX          PASS
+  COVERBOOT      PASS
+  ROCKDARK       PASS
+  IMPHOLD        PASS
+  IMPSHARE       FAIL
+  PETRELTRIM     PASS
+  FLOATLETTERS   PASS
+  WINGSTRUCT     PASS
+  SEAPLANE       PASS
+  WS156          PASS
+  POD            PASS
+  DMGPOD         PASS
+  CONTRACTS      PASS
+  MISSIONS       PASS
+  STORYPACK      FAIL
+  TUTORWALK      PASS
+  TUTORFLY       PASS
+  ROUTES         PASS
+  ECON           PASS
+  PROCURE        PASS
+  SNAPSHOTS      PASS
+  FREIGHT        PASS
+  NODUMMY        PASS
+  ENERGYBASE     PASS
+  RPM            PASS
+  DASH           PASS
+  HYDRO          PASS
+  AERO           PASS
+  SOAR           PASS
+  PAGERIG        PASS
+  LOAD           PASS
+  WINGFLEX       FAIL
+  OBSTFRAME      PASS
+  STRIPGROUND    PASS
+  BATTERY:       NO VERDICT
 
 FAIL rows, word for word:
 --- RADIALDIV
@@ -37,3 +181,96 @@ GATE RADIALDIV: FAIL (3)
 GATE TAXICLEAR: FAIL (1)
   FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
 GATE TAXICLEAR: FAIL (1)
+--- TAILWHEEL
+  FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+GATE TAILWHEEL: FAIL (1)
+--- FLIGHTQ
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+GATE FLIGHTQ: FAIL (1)
+--- SKISARDENT
+  FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+  FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 7284 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (3)
+--- SKISEL
+  FAIL SIMW+AP: 5 the drawn main skis move UP by the travel (selector) - drawn [0.089,0.043] solver [0.088,0.088]
+GATE SKISEL: FAIL (1)
+--- DMGLOOK
+FAIL cub trunk-0 (8 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 5.40 ms over 26 events (measure 3.3 ms once); stations {"whole":3,"unparted":6,"station":57}
+GATE DMGLOOK: FAIL
+--- DMGSCAR
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+GATE DMGSCAR: FAIL (2 of 111)
+--- FRAMECOST
+  FAIL cub boot/garage:aircraft/world.grHeight rose 502 -> 542
+  FAIL cub boot/garage:aircraft/world.terrainH rose 2948 -> 3136
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FAIL cub boot/garage:scripts/world.terrainH rose 2949 -> 3137
+  FAIL cessna boot/garage:aircraft/world.grHeight rose 522 -> 563
+  FAIL cessna boot/garage:aircraft/world.terrainH rose 2968 -> 3156
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  FAIL cessna boot/garage:scripts/world.terrainH rose 2949 -> 3137
+GATE FRAMECOST: FAIL (21)
+--- CABINFAR
+FAIL RUN cub_2026-09-20_corrected the two pages ran | on exit 0  | off exit null 
+FAIL RUN cessna172r_2026-11-08 the two pages ran | on exit null  | off exit 0 
+FAIL C15 one of the cards at least has door handles to find
+GATE CABINFAR: FAIL (3)
+--- ROUNDTRIP
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  FAIL cessna: the page booted and made its five trips  (exit null: )
+GATE ROUNDTRIP: FAIL (3)
+--- REALREFS
+  FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
+GATE REALREFS: FAIL
+--- APHONEST
+  FAIL child exit null SIGKILL
+GATE APHONEST: FAIL (1)
+--- WS109
+  FAIL 4 the Expert Jodel rolls on power to the top of Skyline  ({"end":"parked-taxi","short":140}, capsized)
+  FAIL 4 the Student Jodel reaches the top of Skyline or parks on the brakes  (null, completed)
+  FAIL 4 jodel:tw_ski:expert completed (no capsize)  (capsized)
+GATE WS109: FAIL (3)
+--- PILOTPAGE
+FAIL cabin_expert (w1 circuit, expert, 0.3 min): no report read (    at /workspace/run6/flyDiy/tools/rollout_perf.js:418:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+FAIL cub_expert (HOME,w3, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/run6/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+FAIL metal_expert (HOME,w2, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/run6/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)) [known: go-around: the user accepted t66's two w2 go-arounds (19 Oct)]
+FAIL floats_expert (SEA,mk_sea, expert, 0.4 min): no leg recorded ([   24.4 s] *** Error: no page target |     at /workspace/run6/flyDiy/tools/tour_real.js:187:19 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5))
+GATE PILOTPAGE: FAIL (4)
+--- IMPSHARE
+  FAIL the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+GATE IMPSHARE: FAIL
+--- STORYPACK
+  FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+GATE STORYPACK: FAIL
+--- WINGFLEX
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX: FAIL (1)
+
+NO VERDICT gates (a timeout, crash, kill or missing GATE line is NO VERDICT):
+--- STRIPINC: killed by signal (exit code null), no GATE line; last 20 lines:
+    GATE STRIPINC - build 9d3bf1c967c9; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+      a strip's length (w2): the material map kept, the same as a full paint
+    (exit code null)
+--- FLOATDUP: cut (timeout), spawn error, killed by signal (exit code null), no GATE line; last 20 lines:
+    THE BUILDER'S PATH (the corrected 172)
+    [spawn error] ETIMEDOUT after 900000 ms
+    (exit code null)
+--- POSEHIDDEN: killed by signal (exit code null), no GATE line; last 20 lines:
+    (exit code null)
+--- BATTERY:: no section in log (not run / cut); last 20 lines:

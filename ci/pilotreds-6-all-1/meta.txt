@@ -9,12 +9,12 @@ command (from checkout root /workspace/run6): node flyDiy/tools/run_gates.js --n
 --only list: 167 gates
 UTC build start: 2026-12-22T12:10:12Z
 UTC run start: 2026-12-22T12:24:25Z
-UTC end: still running
-run_gates exit: still running
+UTC end: 2026-12-22T15:49:49Z
+run_gates exit: EXIT 1
 nproc: 4
 free -g:
                total        used        free      shared  buff/cache   available
-Mem:              15           3          10           0           1          11
+Mem:              15           1          13           0           1          14
 Swap:              0           0           0
 node -v: v22.24.0
 OOM check (dmesg): [ 9634.847123] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
