@@ -1,5 +1,5 @@
-RUNNING a0-hp3-1: L21 skipped (browser) 2026-12-22T14:12:19Z
-counts: PASS 94 / FAIL 7 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 4 of 123
+RUNNING a0-hp3-1: L22 of L26 started 2026-12-22T14:12:23Z
+counts: PASS 95 / FAIL 7 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 3 of 123
 
 == one row per gate (verdict from its own GATE line):
   BOOT             | PASS   [L04.log]
@@ -120,7 +120,7 @@ counts: PASS 94 / FAIL 7 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   PARKED           | PASS   [L19.log]
   NOCONES          | SKIPPED-BROWSER (node-only worker): _nocones_check.js drives tools/page_rig.js (Chrome)
   DMGCERTCOST      | SKIPPED-BROWSER (node-only worker): _dmg_certcost_check.js launches Chrome (and its verdict 1 is a node wall-clock ceiling)
-  CLOUD            | (not run yet, line 22)
+  CLOUD            | PASS   [L22.log]
   BOOTLIFT         | (not run yet, line 23)
   WALKSKIP         | (not run yet, line 24)
   TOW              | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _tow_check.js:205 row('PERF', b < a * 1.5 + 0.3) on hrtime-measured frame ms
