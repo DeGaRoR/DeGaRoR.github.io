@@ -783,6 +783,72 @@ ok('  ...and reports that it already fits', big.fits);
   }
 }
 
+// ---- WS-518: THE CHIN SCOOP AND THE SIDE PAIR ARE INDEPENDENT -------------
+// The user 22 Dec: "control separate for the bottom scoop and the lateral ones". With the pair's own rows written
+// (place, facing, every shape row), moving ANY chin-scoop row leaves the pair's meshes and its share of the openings
+// exactly as they were; moving ANY pair row leaves the chin scoop's meshes and openings exactly as they were. And a
+// cowl with the pair off is bit for bit the cowl with no pair rows at all (absent = nothing drawn, nothing counted).
+{
+  const V3 = function (x, y, z) { this.x = x; this.y = y; this.z = z; };
+  const built = [];
+  global.THREE = {
+    Vector3: V3,
+    BufferGeometry: function () { this.attributes = {}; this.index = null; this.setAttribute = (k, a) => { this.attributes[k] = a; };
+      this.setIndex = i => { this.index = i; }; this.computeVertexNormals = () => {}; },
+    Float32BufferAttribute: function (arr, s) { this.array = arr; this.itemSize = s; this.count = arr.length / s; },
+    Mesh: function (geo, mat) { built.push({ geo, mat }); this.geometry = geo; },
+    DoubleSide: 2,
+  };
+  const grp = { add: () => {} }, mats = { skin: 'skin', steel: 'steel', dark: 'dark', inner: 'inner', lip: 'lip' };
+  const ROWS = new Function(fs.readFileSync(path.join(__dirname, '_cowl_rows.js'), 'utf8') + '\nreturn COWL_ROWS;')();
+  const rowsOf = id => ROWS.find(g => g.id === id).rows.filter(r => !/On$/.test(r.k));
+  const meshSig = fn => {
+    built.length = 0; if (C.prepareLid) C.prepareLid(); fn(grp, mats);
+    let s = 0, n = 0;
+    for (const b of built) { const a = b.geo.attributes.position && b.geo.attributes.position.array; if (!a) continue;
+      for (let i = 0; i < a.length; i++) { s += a[i] * (1 + (i % 7) * 0.13); n++; } }
+    return n + ':' + s.toFixed(7);
+  };
+  // (the openings BY THE WAY THEY FACE, not by key: the pair is filed beside the chin scoop's keys when both face the
+  // same way and in its own when not, so the chin's facing moves the label, never the air the core counts each way)
+  const open = () => { const o = C.coolOpenings(), r = !!o.scoopRev, g = k => +(o[k] || 0);
+    const T = (r ? g('scoop') : g('scoopAlt')) + (r ? g('scoopOppAlt') : g('scoopOpp'));   // mouths facing the firewall end
+    const F = (r ? g('scoopAlt') : g('scoop')) + (r ? g('scoopOpp') : g('scoopOppAlt'));   // mouths facing the propeller
+    return [T, F]; };
+  const pairOpen = () => { const on = open(); C.P.scoop2On = 0; const off = open(); C.P.scoop2On = 1; return on.map((v, i) => (v - off[i]).toFixed(7)).join(','); };
+  const chinOpen = () => { C.P.scoop2On = 0; const o = open().map(v => v.toFixed(7)).join(','); C.P.scoop2On = 1; return o; };
+  const save = Object.assign({}, C.P);
+  const base = () => { for (const k in C.P) delete C.P[k]; Object.assign(C.P, save, C.PRESETS['Working default'].p, {
+    scoopOn: 1, scoopW: 0.09, scoopH: 0.06, scoopLen: 0.3, scoopZ: 0.4,
+    scoop2On: 1, scoop2Rev: 2, scoop2Z: 0.5, scoop2Y: 0.2, scoop2Depth: 0.1, scoop2Len: 0.25, scoop2W: 0.06, scoop2H: 0.045,
+    scoop2Hold: 0.3, scoop2TaperH: 0.9, scoop2TaperW: 0.9, scoop2Sq: 0.3, scoop2Ap: 0.7, scoop2Follow: 0, scoop2Rake: 0.3,
+    scoop2LipH: 0.008, scoop2LipDepth: 0.03, scoop2Duct: 0.08 }); };
+  const nudge = r => { const v = +C.P[r.k], st = r.step || 0.01;
+    if (r.lo === 0 && r.hi === 1 && st === 1) return v > 0.5 ? 0 : 1;
+    const up = Math.min(r.hi, v + st * 5); return up !== v ? up : Math.max(r.lo, v - st * 5); };
+  base();
+  const P0 = meshSig(C.buildScoopPair), PO0 = pairOpen(), C0 = meshSig(C.buildScoop1), CO0 = chinOpen();
+  const chinMoved = [], pairMoved = [];
+  for (const r of rowsOf('g_scoop')) { base(); C.P[r.k] = nudge(r);
+    if (meshSig(C.buildScoopPair) !== P0 || pairOpen() !== PO0) chinMoved.push(r.k); }
+  for (const r of rowsOf('g_scoop2')) { base(); C.P[r.k] = nudge(r);
+    if (meshSig(C.buildScoop1) !== C0 || chinOpen() !== CO0) pairMoved.push(r.k); }
+  ok('WS-518: no chin-scoop row moves or resizes the side pair (' + rowsOf('g_scoop').length + ' rows each moved)',
+     chinMoved.length === 0, chinMoved.length ? 'moved it: ' + chinMoved.join(', ') : '');
+  ok('WS-518: no side-pair row moves or resizes the chin scoop (' + rowsOf('g_scoop2').length + ' rows each moved)',
+     pairMoved.length === 0, pairMoved.length ? 'moved it: ' + pairMoved.join(', ') : '');
+  // and the pair's rows really do something (a check that can't fail by drawing nothing)
+  base(); const live = rowsOf('g_scoop2').filter(r => { base(); C.P[r.k] = nudge(r); return meshSig(C.buildScoopPair) !== P0; });
+  ok('WS-518: every side-pair row moves the pair itself', live.length === rowsOf('g_scoop2').length,
+     'dead: ' + rowsOf('g_scoop2').filter(r => !live.includes(r)).map(r => r.k).join(', '));
+  // the pair off draws nothing and counts nothing
+  base(); C.P.scoop2On = 0; const offSig = meshSig(C.buildScoopPair), offOpen = C.coolOpenings();
+  ok('WS-518: the pair off draws nothing and adds no opening', offSig === '0:0.0000000' && offOpen.scoopOpp == null && offOpen.scoopN == null,
+     offSig);
+  for (const k in C.P) delete C.P[k]; Object.assign(C.P, save);
+  delete global.THREE;
+}
+
 // THE VERDICT CONTRACT (G67.1): this checker joins the battery, and the
 // runner requires BOTH signals — the line and the exit code.
 if (fail) console.log('\n  ' + fail + ' check(s) failed');
