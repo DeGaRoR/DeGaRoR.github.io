@@ -1,0 +1,45 @@
+DONE deform-w4-pair - 5bec0331f (the CUT 5 pair proof): as expected. DMGWALL PASS, DMGSETTLE FAIL on the single row "metal trunk-2.5: every detached piece still at 15 s" only (master's own), DMGSKIN PASS, BENCHTORN PASS; the wall selftest PASS
+
+ref claude/deform-cut5-pair 5bec0331fd8d9d78ab774494d7dd29de373b8e09 (= master 8dec759d6 + settle-1 7c2b86a4d + wallfold-1 89be6fd12 + benchtorn-1 6c3f08a63), built; run by WORKER-4 itself. Commands, exits and times in meta.txt.
+
+gate                | verdict | expected | source
+DMGWALL             | PASS    | PASS         | run.log
+DMGSETTLE           | FAIL    | FAIL (1 row) | run.log
+DMGSKIN             | PASS    | PASS         | run.log
+BENCHTORN           | PASS    | PASS         | run.log
+DMGWALL-SELFTEST    | PASS    | -            | wall_selftest.log
+
+== GATE lines, word for word ==
+run.log:GATE DMGSKIN: PASS
+run.log:GATE DMGSETTLE: FAIL
+run.log:GATE DMGWALL: PASS
+run.log:GATE BENCHTORN: PASS
+wall_selftest.log:GATE DMGWALL-SELFTEST: PASS
+
+== every FAIL row, word for word, with its gate ==
+DMGSETTLE  (metal Cessna:)
+  FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+
+== DMGSETTLE: its ok rows on the covering (the Cub covers, the metal Cessna's) and the rest, word for word ==
+  ok    cub trunk-0: the crash flown finite
+  ok    cub trunk-0: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    cub trunk-0: every detached piece's lowest node on the ground ( cm; within +1 / -6)
+  ok    cub trunk-0: every detached piece's covering ON the ground, not over it ( cm; within +2 / -25)
+  ok    cub trunk-0: no island rides a loose piece (0): each went as a body
+  ok    cub trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  ok    cub trunk-2.5: the crash flown finite
+  ok    cub trunk-2.5: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    cub trunk-2.5: every detached piece's lowest node on the ground (-0.1 cm; within +1 / -6)
+  ok    cub trunk-2.5: every detached piece's covering ON the ground, not over it (-18.8 cm; within +2 / -25)
+  ok    cub trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    cub trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  ok    jodel trunk-0: every detached piece's covering ON the ground, not over it (-3.7 cm; within +2 / -25)
+  ok    jodel trunk-2.5: every detached piece's covering ON the ground, not over it (-3.8 cm; within +2 / -25)
+  ok    metal trunk-0: the crash flown finite
+  ok    metal trunk-0: every detached piece still at 15 s (fastest 0.001 m/s)
+  ok    metal trunk-0: every detached piece's lowest node on the ground (-0.2, -0.1 cm; within +1 / -6)
+  ok    metal trunk-0: every detached piece's covering ON the ground, not over it (-11.8, -4.0 cm; within +2 / -25)
+  ok    metal trunk-0: no island rides a loose piece (0): each went as a body
+  ok    metal trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  ok    metal trunk-2.5: every detached piece's covering ON the ground, not over it (-8.2 cm; within +2 / -25)
+(DMGSETTLE: 50 ok rows, 1 FAIL row)

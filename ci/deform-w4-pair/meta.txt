@@ -1,0 +1,7 @@
+job: deform-w4-pair (from * Deform: A0 Assist's CUT 5 pair proof), run by WORKER-4 itself
+ref: claude/deform-cut5-pair 5bec0331fd8d9d78ab774494d7dd29de373b8e09 (= master 8dec759d6 + settle-1 7c2b86a4d + wallfold-1 89be6fd12 + benchtorn-1 6c3f08a63, merged clean); worktree rev-parse 5bec0331fd8d9d78ab774494d7dd29de373b8e09
+build: node tools/build.js (from flyDiy/), exit 0, 2026-12-22T19:37:38Z - 2026-12-22T19:37:40Z (not committed)
+gates, 2026-12-22T19:37:40Z - 2026-12-22T19:57:19Z, exit 1: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGWALL,DMGSETTLE,DMGSKIN,BENCHTORN  -> run.log
+  (the command as sent was 'node tools/run_gates.js --only=DMGWALL,DMGSETTLE,DMGSKIN,BENCHTORN --jobs=2'; built first "as usual", so --no-build; the heap flag is WORKER-4's usual one)
+selftest, 2026-12-22T19:57:19Z - 2026-12-22T19:58:03Z, exit 0: node --max-old-space-size=4096 tools/_dmg_wall_check.js --selftest  -> wall_selftest.log
+beside: pl-edit-a-dc3 (_instant_pick_check, one process) ran the whole time; nproc 4; node v22.23.5
