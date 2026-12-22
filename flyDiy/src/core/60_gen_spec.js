@@ -3864,7 +3864,7 @@ function genFilletLeft(S, w) {
   return 1 - (1 - GEN_FILLET.left) * Math.min(1, r / GEN_FILLET.full);
 }
 const GEN_CAGE_ROW_NEUTRAL = { stBrace: 0, bpWireSec: 0, wgFillet: 0, eng_bmepK: 1, eng_massK: 1, eng_gearRatio: 1, eng_rpmMax: 0, eng_cs: 0, s1Stiff: 1,
-                               finRudBelow: 0, bpCabPyAt: 0.4, bpCabPyLen: 0.55, wgTipSkid: 0, wgTipSkidH: 0.1,
+                               finRudBelow: 0, bpCabPyAt: 0.4, bpCabPyLen: 0.55, wgTipSkid: 0, wgTipSkidH: 0.1, wgSparCap: 1,
                                ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, s1Ul: 0, aeroAftOver: 0, instPod: 0, towHook: 0, towLine: 0, canClear: 0,
                                brkHold: 0, wgStrutSec: 0, wgJury: 0, certCat: 0, wgBrake: 0, dashHood: 0, rodOn: 1, spinOn: 1, stAllMove: 0, stabUp: 14, stabDn: 4,
                                vtWheels: 0, vtD: 0.2, vtWide: 0, vtFork: 0.03, vtCastor: 0, vtBar: 0, vtBarAt: 0.5 };   // (CAR, 12 Nov: the boom's rod and the spinner's cone, ON by default - every build as it was - absent from every key at 1; GATE STOL found them moving the six validated builds' keys at the TOW-LAUNCH x CAR merge)
@@ -4524,6 +4524,11 @@ const GEN_RULES = {
   // pull plus the snatch of a take-up; ours, not a rule read anywhere). The Archaeopteryx's maker: 80 daN, the ideal
   // line force of its car tow and winch (tools/ref_match/refs/archaeopteryx_bp.json sources)
   towLine: { minDaN: 20, maxDaN: 1000, weakK: 2 },
+  // GLIDERS (WS-524, Deform 22 Dec): THE ROOT SPAR CAPS - wings[0].sparCap (x) multiplies the SECTION (the damage layer's A:
+  // the strength) of the wing's spanwise members by 1 + (x - 1)(1 - eta)^2 (eta the member's middle over the semispan: the
+  // root bending moment's fall outboard), and their mass by the same factor (the laminate added is billed); k stays the
+  // class's (the load share does not move). Absent = every build bit for bit
+  sparCap: { max: 4, spanwise: 0.7 },
   // WATER TANKS (the user, 15 Nov: "remove the ballast option and replace with the tanks ... We need to be able to put
   // tanks, and fill them with water ... they will have a release mechanism, and a particle animation when it releases
   // (water shower). There will be a release point, by default a simple downwards opening"): spec.water.vessels, the
@@ -5951,6 +5956,8 @@ function clampWing(w, S, k) {
     const h = +w.tipSkid;
     if (k === 0 && Number.isFinite(h) && h > 0) w.tipSkid = genClamp(h, GEN_TIP_SKID.h[0], GEN_TIP_SKID.h[1]); else delete w.tipSkid;
   }
+  // GLIDERS (WS-524): THE ROOT SPAR CAPS (GEN_RULES.sparCap) - the first plane's only, x over the class rule; absent or 1 = none
+  if ('sparCap' in w) { const x = +w.sparCap; if (k === 0 && Number.isFinite(x) && x > 1) w.sparCap = Math.round(genClamp(x, 1, GEN_RULES.sparCap.max) * 100) / 100; else delete w.sparCap; }
   // QOL 6 / WS-082: THE PROFILE END PLATE (63_gen_wing) - the first plane's only, its numbers held to their rows' ranges;
   // anything else (null, not an object) is deleted: absent = the flat plate, the bytes it was
   if ('tipPlate' in w) {

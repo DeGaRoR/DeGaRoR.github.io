@@ -293,6 +293,8 @@ function cageJoinSpec(P, M, T) {
       // chord closes from the leading edge only by this share (1: the trailing edge runs straight to the tip) - absent = none
       ...(+P.wgTipTE > 0 ? { tipTE: Math.min(1, +P.wgTipTE) } : {}),
       ...(+P.wgTipSkid ? { tipSkid: +P.wgTipSkidH > 0 ? +P.wgTipSkidH : 0.10 } : {}),
+      // GLIDERS (WS-524): the root spar caps' section over the class rule (GEN_RULES.sparCap) - absent at 1
+      ...(+P.wgSparCap > 1 ? { sparCap: +P.wgSparCap } : {}),
       // QOL 6 / WS-082: the profile end plate (the wing layer's tipPlateOf: absent = the flat plate)
       ...((typeof window !== 'undefined' && window.CAGE_TIP_PLATE_OF) ? window.CAGE_TIP_PLATE_OF(P) : {}),
       // AIRBRAKES (GEN_RULES.airbrake): the boxes' span and the plate's height - absent when off

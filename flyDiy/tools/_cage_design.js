@@ -3581,7 +3581,7 @@ const ARCHETYPES = [
                     finMidY: -0.2, finUY: 0, finLEZ: -0.1, finShoulderZ: 0.15, finSharpBase: 3, finSharpLE: 3,
                     finHeight: 0.98, finChord: 1.12, finChordTip: 0.8, finSweep: 4, wgSpan: 15, wgChord: 0.9,
                     wgChordTip: 0.36, wgTipX: 0.09, wgCrankChord: 0.72, wgCrankX: 0.05, wgWashout: 2.1, wgThick: 15,
-                    wgTipSkid: 1, wgTipSkidH: 0.06, wgCrankAt: 0.6, wgDx: -1.04, wgCons: 6, engOn: 0, cowlOn: 0,
+                    wgTipSkid: 1, wgTipSkidH: 0.06, wgSparCap: 2.9, tailDrawn: 1,   /* GLIDERS WS-524 (Deform 22 Dec): the root spar caps to CS-22 +5.3 g x 1.5 (the row is x the class rule, set by the destroy bench), the T-tail on its fin (the drawn tail) */ wgCrankAt: 0.6, wgDx: -1.04, wgCons: 6, engOn: 0, cowlOn: 0,
                     s1Z: 0.6, s1X: 0, s1R: 0.155, s1Drop: 0.05, s1Fair: 0, s2Drop: 0.05, s2Fair: 0, whProfile: 3,
                     s2_twSpringLen: 0.12, s2_twSpringDrop: 0.02, s2_twLegDrop: 0, gearRetract: 1, gearRetT: 3,
                     gearRetAct: 2, gearFold: 0, gearFoldNose: 0, gearRetFrac: 1, gearWellCut: 0, gearDoors: 2,

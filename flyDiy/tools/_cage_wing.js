@@ -295,6 +295,10 @@ const WING_ITEMS = [
   ['wgPlateAft',  'end plate overhang aft (chords)', 0, 0.5, 0.01, { when: P => tipIsPlate(P) && +P.wgPlateProf, absent: 0.05 }],
   ['wgTipSkid',  'wingtip skid', 0, 1, 1, ['none', 'skid'], { when: P => +P.wingOn }],
   ['wgTipSkidH', 'skid depth under the skin', 0.02, 0.30, 0.005, { when: P => +P.wingOn && +P.wgTipSkid, dim: 'm' }],
+  // GLIDERS (WS-524, Deform 22 Dec): THE ROOT SPAR CAPS - a high-aspect glass wing's spar caps over the class rule's
+  // section (x; 1 = the rule, ABSENT): the LS4's root member reached its cap at 2.97 g where it is built for 5.3 x 1.5.
+  // The section (strength) and the mass grow, k stays the class's (60_gen_spec GEN_RULES.sparCap, 61_gen_frame)
+  ['wgSparCap', 'root spar cap section (x the class rule)', 1, 4, 0.05, { when: P => +P.wingOn, absent: 1 }],
   // AIRBRAKES (the user, 15 Nov, the LS4: "We can model airbrakes, along with their dashboard control"): a sailplane's
   // Schempp-Hirth plates, a box each side behind the spar - where they start along the semispan, how long they run,
   // how high the plate rises (of the local chord); the blue handle in the cockpit, the 7 (in) and 8 (out) keys
@@ -476,7 +480,7 @@ const WING_ITEMS = [
 // generated twin was a second row of the same key that moved nothing)
 const W2_DROP = new Set(['wingOn', 'wgPos', 'wgBrace', 'wgStruts', 'wgStrutZ', 'wgStrutX', 'pilSnap', 'wgStrutPil', 'wgStrutSec', 'wgJury', 'wgStrutAxle', 'wgFillet',   // T2.3: the strut count is the fuselage fan's
                          'wgDx', 'wgDy', 'wgParaH',
-                         'wgTipBow', 'wgTipDroop', 'wgTipFull', 'wgTipSkid', 'wgTipSkidH',
+                         'wgTipBow', 'wgTipDroop', 'wgTipFull', 'wgTipSkid', 'wgTipSkidH', 'wgSparCap',
                          'wgPlateProf', 'wgPlateK', 'wgPlateH', 'wgPlateTop', 'wgPlateBot', 'wgPlateFore', 'wgPlateAft',   // (QOL 6: the first plane's)
                          'wgBrake', 'wgBrakeAt', 'wgBrakeLen', 'wgBrakeH',   // (AIRBRAKES: the first plane's) TIP-SKID too; HULL-B26: the tip's own shape is the first plane's (cageJoinPlane2 writes none)
                          // G2820: the STOL devices are the first plane's in the
