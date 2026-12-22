@@ -109,6 +109,13 @@ reruns: INSTANT, INSTANTREL, DMGGEAR and CLOUD go again ALONE (--jobs=1, with a 
 
 rerun verdicts (alone, --jobs=1, 10800 s timeout), from each gate's own GATE line:
 INSTANT  FAIL  [GATE INSTANT: FAIL (4 row(s) differ) ]  END INSTANT exit 1 2026-12-22T13:20:43Z
+        halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (18.0 s)
+        roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (22.1 s)
+        noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (29.7 s)
+        dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sli
+        wall cub: 791 s (boot 365 s; slowest rows dashBack 34 s, noseDroop 30 s, rimW 24 s)
+        wall metal: 1371 s (boot 772 s; slowest rows wgSpan 36 s, rimW 32 s, seatH 31 s)
+        4 row(s) differ
 INSTANTREL  RUNNING
 DMGGEAR  (not started)
 CLOUD  (not started)
