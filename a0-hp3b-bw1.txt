@@ -1,0 +1,9 @@
+# JOB a0-hp3b-bw1: ref=0ba475b0dda26aece5a777d3b5408baa3b7f172c (claude/a0-hp-test-3b after perf-bootwd-1, UNBUILT: build locally, NEVER commit or push the build); each line is one command, run from flyDiy/, in this order
+git fetch -q origin master:refs/remotes/origin/master   # FIRST
+test "$(git rev-parse HEAD)" = "0ba475b0dda26aece5a777d3b5408baa3b7f172c" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+node tools/build.js
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HWCOV,BOOT,COVERBOOT,GARAGEFIRST
+node tools/_hwcov_check.js --selftest
+# compare by row with pl-bootwd-g1 (claude/ci-results-pl-bootwd-g1): BOOTLIFT's one 'hard timeout' row is master's. BUILT/COMMITHYGIENE run later on Assist's committed build.
