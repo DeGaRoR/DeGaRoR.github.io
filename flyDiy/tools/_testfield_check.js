@@ -130,7 +130,10 @@ async function main() {
   check(mbF < 8, 'the test field takes < 8 MB of heap (' + mbF.toFixed(1) + ')');
   const pts = [[-520, 0], [0, 0], [3000, -5000], [-6460, -2680], [0, 2000], [11999, 11999], [-12000, 12000], [30000, -40000]];
   check(pts.every(([x, z]) => F.terrainH(x, z) === 0), 'the ground is 0 at the strip, the old peak, the old sea, the corners and past them');
-  check(pts.every(([x, z]) => F.waterH(x, z) === -Infinity), 'no water anywhere (waterH -Infinity)');
+  // (re-pinned 22 Dec 2026, WS-476: the user asked for water on the test field - "what about floats? ... a simple blue surface and markers, and
+  //  proper physics" - so the field is dry everywhere BUT the Lab's water lane; these points are all off it, and THE WATER below holds the lane's
+  //  rectangle exactly: water at 0 strictly inside it, none outside)
+  check(pts.every(([x, z]) => F.waterH(x, z) === -Infinity), 'no water off the Lab\'s lane: the strip, the old peak, the old sea, the corners (waterH -Infinity)');
   // (re-pinned 22 Dec 2026, WS-476: the user asked for water on the test field - "what about floats? ... a simple blue surface and markers"; the
   // registry is HOME and the Lab's water lane, SEA, and nothing else)
   check(F.aerodromes.length === 2 && F.aerodromes[0].id === 'HOME' && F.aerodromes[1].id === 'SEA' && F.aerodromes[1].kind === 'water',
@@ -150,7 +153,8 @@ async function main() {
   if (site) check(!!site.hangar && (site.buildings || []).length === 0, 'its site: the hangar, the one building');
   check(F.trees.length === 0 && F.treesNear(-520, 0, []).length === 0, 'no tree (' + F.trees.length + ')');
   check(F.settlements.length === 0 && F.roadNet.roads.length === 0 && F.roadNet.buildings.length === 0, 'no settlement, road or building box');
-  check(F.genStrips.n === 0 && F.hydro.rivers.length === 0 && F.hydro.lakeCount === 0, 'no generated strip, no river, no lake');
+  // (WS-476: the Lab's lane is not a bake lake - the bake stays empty, the lane is its own rectangle, held in THE WATER)
+  check(F.genStrips.n === 0 && F.hydro.rivers.length === 0 && F.hydro.lakeCount === 0, 'no generated strip, no river, no bake lake (the Lab\'s lane is its own rectangle)');
   const onHome = (x, z) => Math.abs(x - hF.x) <= hF.len / 2 && Math.abs(z - hF.z) <= hF.wid / 2;   // (HOME lies along x)
   check(pts.every(([x, z]) => F.surface(x, z) === (onHome(x, z) ? F.SURFACE.PAVED : F.SURFACE.GRASS)), 'grass everywhere off the strip, paved on it');
   // ---- THE WATER (WS-476)
@@ -161,6 +165,14 @@ async function main() {
     console.log('  the lane: ' + S.len + ' x ' + S.wid + ' m, centre ' + S.x + ', ' + S.z + ', spawn ' + S.spawn + ', touchdown target ' + S.tdz);
     check(F.waterH(S.x, S.z) === 0 && F.terrainH(S.x, S.z) < -2 && F.surface(S.x, S.z) === F.SURFACE.WATER, 'its middle: water at 0 over a bed under 2 m, surface WATER');
     check(F.waterH(S.spawn[0], S.spawn[1]) === 0 && F.waterH(S.spawn[0], S.spawn[1]) - F.terrainH(S.spawn[0], S.spawn[1]) > 2, 'its spawn on the water, over 2 m deep');
+    // THE RECTANGLE, EXACTLY: a 5 m lattice over the lane and 40 m round it (offset 0.5 m off every edge line), and points 1 cm either side of
+    // each edge: water at level 0 over a bed under 0 strictly inside the box (the registry box: 20 m ends, 6 m sides), none and dry ground at 0 outside
+    { const hl = S.len / 2 + 20, hw = S.wid / 2 + 6; let n = 0, badP = null;
+      const test = (x, z) => { n++; const inside = Math.abs(x - S.x) < hl && Math.abs(z - S.z) < hw, w = F.waterH(x, z), t = F.terrainH(x, z);
+        const ok = inside ? (w === 0 && t < 0) : (w === -Infinity && t === 0); if (!ok && !badP) badP = [x, z, w, t]; };
+      for (let x = S.x - hl - 40.5; x <= S.x + hl + 40; x += 5) for (let z = S.z - hw - 40.5; z <= S.z + hw + 40; z += 5) test(x, z);
+      for (const e of [-0.01, 0.01]) { for (const sx of [-1, 1]) test(S.x + sx * (hl + e), S.z); for (const sz of [-1, 1]) test(S.x, S.z + sz * (hw + e)); }
+      check(!badP, 'the water is the rectangle ' + (2 * hl) + ' x ' + (2 * hw) + ' m at level 0 exactly (' + n + ' points' + (badP ? '; wrong at ' + badP.join(', ') : '') + ')'); }
     const corners = [[S.len / 2 + 19, S.wid / 2 + 5], [-(S.len / 2 + 19), -(S.wid / 2 + 5)]].map(([u, v]) => [S.x + u, S.z + v]);
     check(corners.every(([x, z]) => F.waterH(x, z) === 0 && F.surface(x, z) === F.SURFACE.WATER), 'water to its registry box\'s margin (20 m ends, 6 m sides)');
     const outs = [[S.x + S.len / 2 + 22, S.z], [S.x, S.z + S.wid / 2 + 8], [S.x, S.z - S.wid / 2 - 8]];
