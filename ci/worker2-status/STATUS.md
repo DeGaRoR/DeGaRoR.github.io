@@ -592,7 +592,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pl-ws458-g1 (Perf Lead, WS-458) queued after pl-lite-g1 on d0a7c21d2; its mutant's source commit 08d542c6f is NOT on origin yet (checked again when the step runs; else ENV:08d542c6f)
 - width-c7-3 (A0 Assist, FAST TRACK) next: A 3e4479a25 / B 28eb53644, 10 gates each, one at a time; pl-lite-g1 and pl-ws458-g1 after it
 - pl-cand7-rt FAIL pushed: ROUNDTRIP alone FAIL (5) and INSTANT alone FAIL (4 rows) - both word for word pl-bootbar-g1's: the two reds are on master cand7 too. width-c7-3 running since 23:55
-- a0-hp-2 (A0 Assist, AHEAD OF THE QUEUE): a0-hp-2.txt (0978653a1, 25 lines) on a295de805, then the reds on base 28eb53644; starts when width-c7-3 (running, side B) ends; pl-lite-g1 and pl-ws458-g1 after it
+- a0-hp-2 (A0 Assist, AHEAD OF THE QUEUE): a0-hp-2.txt (0978653a1, 26 lines) on a295de805, then the reds on base 28eb53644; starts when width-c7-3 (running, side B) ends; pl-lite-g1 and pl-ws458-g1 after it
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
