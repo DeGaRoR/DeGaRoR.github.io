@@ -1,0 +1,23 @@
+== HEAD 8d13e3a57103b9dbc80c918fcc24ce4b8aa0ebf6
+tools/flight_core.js (5228.7 KB), index.html (21220.7 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 6481b5036b85 (495 named inputs), 2876 ms
+build rc=0
+== cmd (flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ACCEPT,AIDS,ALTIPORT,ARCHETYPES,AUDIOENG,BENCH,BOATLAB,BRAKEDRAW,CANDIDATES,CLIP,CONTRACTS,COOL,COWL,CREWSEATS,CTXRESTORE,DERIVED,DESIGNCHECK,DESIGNSIM,DMGMEMBERS,DMGPOD,ECON,ENGCONFIG,ENGINEDIALS,ENGUNITS,FIN,FLEET,FLEX,FREIGHT,GEN,GEOPARITY,GPSFACE,HANDLE,HULL,JOIN,JOINPARITY,LEAVES,LIVERYFRAME,LIVERYSET,LIVERYSTICKERS,LOAD,MEDIA,MISSIONFEAS,MISSIONS,MUDCOAT,NACLAG,NAMES,NEWPLANE,OPENORDER,PARTS,PERFBENCH,PHONEFX,PHONETRIP,PILLAR,PILOT,PILOTCANFLY,PLANEFICHE,PLANELISTS,POD,PRICE,PROCURE,PROFILE,PROPCLEAR,QSCUT,ROLLSND,SIMWORKER,SNAPSHOTS,SPECFIX,STICKERFIT,STOL,STORY,TAILSKIN,TAXICLEAR,TECH,TIPROW,UISMOKE,WINGFLEX,WINGSTRUCT
+[run_gates] 0/113 jobs done · running PHONETRIP 30 s, ENGUNITS 30 s
+[run_gates] 0/113 jobs done · running PHONETRIP 60 s, ENGUNITS 60 s
+[run_gates] 1/113 jobs done · running ENGUNITS 90 s, BRAKEDRAW 8 s
+[run_gates] 1/113 jobs done · running ENGUNITS 120 s, BRAKEDRAW 38 s
+[run_gates] 1/113 jobs done · running ENGUNITS 150 s, BRAKEDRAW 68 s
+[run_gates] 2/113 jobs done · running ENGUNITS 180 s, MISSIONFEAS 21 s
+[run_gates] 2/113 jobs done · running ENGUNITS 210 s, MISSIONFEAS 51 s
+[run_gates] 2/113 jobs done · running ENGUNITS 240 s, MISSIONFEAS 81 s
+[run_gates] 2/113 jobs done · running ENGUNITS 270 s, MISSIONFEAS 111 s
+[run_gates] 2/113 jobs done · running ENGUNITS 300 s, MISSIONFEAS 141 s
+[run_gates] 2/113 jobs done · running ENGUNITS 330 s, MISSIONFEAS 171 s
+[run_gates] 2/113 jobs done · running ENGUNITS 360 s, MISSIONFEAS 201 s
+[run_gates] 2/113 jobs done · running ENGUNITS 390 s, MISSIONFEAS 231 s
+[run_gates] 2/113 jobs done · running ENGUNITS 420 s, MISSIONFEAS 261 s
+[run_gates] 2/113 jobs done · running ENGUNITS 450 s, MISSIONFEAS 291 s
+[run_gates] 2/113 jobs done · running ENGUNITS 480 s, MISSIONFEAS 321 s
+[run_gates] 3/113 jobs done · running MISSIONFEAS 351 s, WINGFLEX 1 s
+[run_gates] 3/113 jobs done · running MISSIONFEAS 381 s, WINGFLEX 31 s
+[run_gates] 4/113 jobs done · running WINGFLEX 61 s, STOL 15 s

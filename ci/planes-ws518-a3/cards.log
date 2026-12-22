@@ -1,0 +1,14 @@
+cmd (flyDiy/): node tools/_cards_check.js --no-browser --verbose
+  ok     S1 the scan reaches the sources - 7 stylesheets, 211 js / html sources, 2172 rules (37 cssText statements)
+  ok     S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host)
+  ok     S1 every allow-list entry still matches a centred rule (the list stays honest) - #ctlPanel, #welcome, music.js#musicCredits, #flReticle, #flWrap, #dfBirth, #npWrap, #hsStore, #gfxScreen
+  ok     S1 the scan sees #arrCard's own rule
+  ok     S1 the scan sees #bAward's own rule
+  ok     S1 the scan sees #bRun's own rule
+  ok     S2 the result cards (#arrCard, #bAward, #bRun) anchor left + bottom: no % left, no top, no right outside a narrow context, no centring translate (rules and bAwIn / bRunIn)
+  ok     S2 #arrCard's base rule anchors left and bottom - left 96px, bottom 96px
+  ok     S2 #bAward's base rule anchors left and bottom - left calc(var(--ws-left, 0px) + 22px), bottom 26px
+  ok     S2 #bRun's base rule anchors left and bottom - left calc(var(--ws-left, 0px) + 22px), bottom 26px
+10 ok, 0 red (D skipped: --no-browser)
+GATE CARDS: PASS
+exit 0
