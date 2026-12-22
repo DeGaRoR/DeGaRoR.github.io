@@ -1,0 +1,11 @@
+job: reds-ws189-walk-b
+ref: 903e53373fef34e6ca14daa43c9c2249c7644593
+HEAD (checked out, detached): 903e53373fef34e6ca14daa43c9c2249c7644593
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T16:09:06Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  echo "### WORKER-10: run by WORKER-10 itself, no helper (all 5 spawns used), side by side with walk-a in its own worktree; started once walk-a was inside its first obstacle check (the script writes the shared /tmp/ws189.patch at its start)"; OUT=ci/reds-ws189-walk-b bash ci/reds-bis/walk189.sh 13096de6a 612192425 7a4bed598 90a50484c 45573ee66; tail -20 ci/reds-ws189-walk-b/walk.txt
+runner: WORKER-10 (cloud), node only
