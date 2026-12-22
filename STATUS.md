@@ -1,11 +1,13 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T23:16:29Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 7.02 5.66 6.69
+- State: ALIVE. Updated: 2026-12-22T23:31:02Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.29 4.33 5.15
 
 ## Running now (here)
+- lane PL: openorder-2 (* Planes · fleet fixes) 25ba1db27 running since 23:15Z; genfuel-4 after it.
+- lane HB: reds-ws189-4m-1-hitbox (HITBOX alone, re-run after the OOM) running; then lane DV: the deform-bt1-five MASTER DERIVED for list:38 + list:97 only; then lane T3 (deform-settle-a).
+- ws534-cabin (* Garage, ref 54c8672ed as updated): HANDED to my existing idle helper session (a0-sound-2 helper, no new spawn: all 5 are used) at 23:33Z, as A0 asked through * Garage; it pushes claude/garage-car-5-cooked and claude/ci-results-ws534-cabin.
 - deform-monomain and deform-tipfloat (Deform): their probes are DONE and pushed (part 1 of each); their gates (CLIP, DMGWALL, DMGSKIN, CAGEFIT, JOIN, JOINPARITY, SNAPSHOTS: one master run serves both, same SHA 8dec759d6) wait in the queue below.
-- deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (run_gates builds). RUN 2 since 18:45:52Z, the sides ONE AFTER THE OTHER (card first, ~1.5 h each; card side DONE 20:54Z; master side running since 20:54Z): run 1 ran them at once and the box ran out of memory at 18:30Z (DERIVED: 18 shards, a ~3.2 GB child per shard; two card children were killed), so run 1 is void (kept in run1_stopped/) -> claude/ci-results-deform-bt1-five
     SKIPPED-BROWSER both sides: BETA (boots the real garage through plane_shot.js = headless Chromium).
 
 ## OOM 22:44-22:46Z (MY MISTAKE)
@@ -45,7 +47,7 @@
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
 ## Lanes (each job holds while an INSTANT runs)
-- QUEUED after PL and T3, in order: the join gates for deform-monomain (card 930d13e9b) and deform-tipfloat (card c6e91e1d6) + one master run; ws534-cabin (* Garage, claude/garage-car-5 512d688dd: job.sh, push claude/garage-car-5-cooked, then 10 gates vs master; job.sh read before it runs).
+- QUEUED, in order: the join gates for deform-monomain (card 930d13e9b) and deform-tipfloat (card c6e91e1d6) + one master run; ws515-ab (* Pilot: M c87407f6f and B e511b7e56, [build] + tools/_p_ws515.js --csv, one after the other, light).
 - PL (* Planes · fleet fixes), after 4m-1, each step waiting for 8 GB free and no CABINFAR running: openorder-2 (25ba1db27) then genfuel-4 (d2924de53). Each: branch built here + its --only list; master 8dec759d6 (committed build) the same list; FAIL rows word for word, branch vs master. genfuel-4 adds the load-door fuel table (litres, tanks and place, fuel kg, take-off kg, CG % MAC) for pc6_skis and every plane-list card whose fuel moves, Beaver row 102 always shown. GENFUEL has no row on master (branch only).
     DECLINED in both: step 1, the commit of the built files and its push to claude/planes-openorder-2 / claude/planes-genfuel-4 (this worker never commits or pushes built files; no new SHA or build id from here - the build id of the uncommitted build is in the log).
 - HB (after bt1-five, waits for 8 GB free): reds-ws189-4m-1-hitbox, then it starts T3.
@@ -63,6 +65,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-bt1-five (Deform, landing, CUT 5) card 011e7bda9 vs master 8dec759d6, run 2: PLANEFICHE, FLOWNBAKE, CERTGATES, MEDIA, PHYSPAGES PASS on both; DERIVED FAIL on both, the SAME row on both ("FAIL list:106 Spitfire (WIP)", s1X -> 0 DIFFER 3), card-only reds NONE; master also has list:97 SIGKILLed (the OOM, my fault) and shard 8 CUT (list:38): a master re-run of those two planes is queued (lane DV). BETA SKIPPED-BROWSER. Run 1 void -> claude/ci-results-deform-bt1-five
 - reds-ws189-4m-1 (* A0 REDS) 24c3b4f7b: 3 PASS (OBSTACLE, DMGLOOK, COMMITHYGIENE), 8 FAIL (DMGTYRE, DMGSCAR, DMGGEAR, DMGCLUSTERS, DMGDAMP, DMGSETTLE, DMGWALL, TAXICLEAR 3 of 4 shards), 1 NO VERDICT (HITBOX, OOM, being re-run); DMGLOOK wall-clock rows flagged (printed only); V0 sweep D1.0-2.0 all PASS, wall 1.47 m/s -> claude/ci-results-reds-ws189-4m-1
 - reds-ws189-pd8 (* A0 REDS) 2c5f3a96a, V9 D0.08 P3: all 9 runs PASS (d/ D1.0-2.0, wall 1.48 m/s; w/ throttle 0.30-0.45: wall 1.27/1.48/1.29/1.10 m/s, worst speed back 2.22 to 3.54 m/s) -> claude/ci-results-reds-ws189-pd8
 - deform-tipfloat PART 1 (Deform) c6e91e1d6 vs master: the Petrel's floats move from cf2ead3 (cageCfg(0), 0 bound) to cf2ead3P2 (cageCfg(1)): 21240 of 27768 bound; upper wing 10832 bound on both sides, the lower skin's 11844 unchanged; mats keys IDENTICAL on the Stearman, the C172 floats and the C172; the Petrel differs only by the float key cd8d2c2 -> cd8d2c2P2. Gates to come -> claude/ci-results-deform-tipfloat
