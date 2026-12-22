@@ -1,0 +1,12 @@
+job: openfus-touch-c2 (from * Garage: the card side of ENGUNITS and PARKED; the master side is openfus-touch-m on the same container)
+runner: WORKER-7 (cloud)
+ref: claude/garage-openfus-r1 94675a5e93d3d668dc2d7c7a331c02d51125a5f7
+build: node flyDiy/tools/build.js (built files not committed)
+utc start: 2026-12-22T12:53:37Z
+utc end: (running)
+nproc: 4
+node: v22.24.0
+command (repo root of a worktree at the ref): node flyDiy/tools/build.js, then
+  cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=1 --no-build --only=ENGUNITS,PARKED
+load beside it: nine64-c (2 jobs) and the openfus-touch-m reruns (1 job) on the same 4-CPU container, much as the master side ran beside nine64-c (its own 2 jobs). The 1800 s default timeout is kept as asked.
+browser watchdog: a gate process that starts Chrome is stopped and marked SKIPPED-BROWSER
