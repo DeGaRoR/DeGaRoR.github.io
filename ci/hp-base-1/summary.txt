@@ -1,20 +1,40 @@
-MEDIA PENDING (not printed yet)
-DESIGNSIM PENDING (not printed yet)
-DMGDAMP PENDING (not printed yet)
-DMGFABRIC PENDING (not printed yet)
-DMGLOOK PENDING (not printed yet)
-LIGHT PENDING (not printed yet)
-PREMRASTER PENDING (not printed yet)
-REALBAND PENDING (not printed yet)
-STORYPACK PENDING (not printed yet)
+MEDIA PASS
+DESIGNSIM FAIL  ((exit code 1))
+      FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+      FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0177 /s (bank doubling stable vs 39.2 s)
+    DESIGNCHECK: 0/2 ok, 2 FAIL
+DMGDAMP FAIL  ((exit code 1))
+    FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+    FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+    FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+    FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+DMGFABRIC PASS
+DMGLOOK FAIL  ((exit code 1))
+    FAIL cub trunk-0 (12 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 11.00 ms over 26 events (measure 2.8 ms once); stations {"whole":3,"unparted":6,"station":57}
+    FAIL metal trunk-2.5 (12 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 3.95 ms over 9 events (measure 0.1 ms once); stations {"whole":10,"unparted":4,"station":13}
+LIGHT PASS
+PREMRASTER FAIL  ((exit code 1))
+    FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+REALBAND FAIL  ((exit code 1))
+      FAIL dc3r moved, the core changed (3fce445188586285 -> ea7daad8996024c8): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+      FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+      FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+STORYPACK FAIL  ((exit code 1))
+      FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
 DMGSETTLE FAIL  ((exit code 1))
       FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
       FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
       FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
-DMGSKINGPU PENDING (not printed yet)
-DMGWALL PENDING (not printed yet)
-ENGTORQUE PENDING (not printed yet)
-POD PENDING (not printed yet)
-SCENERYED PENDING (not printed yet)
+DMGSKINGPU PASS
+DMGWALL FAIL  ((exit code 1))
+      FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+      FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+ENGTORQUE FAIL  ((exit code 1))
+    FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
+    FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
+POD PASS
+SCENERYED FAIL  ((exit code 1))
+      ! 20b ...and with Metlakatla put back under 2500 ms (3296 ms, 442 plots; 3.95 s before G3081 on the flight world)
 
-totals: 0 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIPPED, 14 PENDING (run still going) of 15
+totals: 5 PASS, 10 FAIL, 0 NO VERDICT, 0 SKIPPED of 15
+run_gates exit code 1
