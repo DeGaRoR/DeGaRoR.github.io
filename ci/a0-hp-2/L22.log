@@ -1,0 +1,25 @@
+===== LINE 22/26 2026-12-22T04:35:29Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+=== SIMWORKER-PAGE ===
+== cub: inline vs ?simw=1, 40 s of flight from the roll-out at 2x
+  steps compared 1200 of the 1200 simw published (inline reached 2400, simw showed 2400, posted 2402)
+  page reads compared on 1200 frames (simw 1200 rows, inline 1200)
+  main-thread solver steps in flight: inline 2400, simw 0 (strays 0)
+  simw: phase live, placement true, world version sent 1202 seen 1201, wvBad 0, snapshots 1201, commands 3601, init 759 ms (boot fetch 5207 ms, 79.0 MiB), held 0 frames for it
+  phases: inline ends TAXI, simw ends TAXI; wall: inline 369 s (roll-out 44 s, flight 47 s), simw 383 s (roll-out 57 s, flight 34 s); rss 5314 / 7471 MB
+  ok   cub: 1200 steps and 1200 frames bit-identical, 0 solver steps on the page
+== cessna: inline vs ?simw=1, 40 s of flight from the roll-out at 2x
+  steps compared 1200 of the 1200 simw published (inline reached 2400, simw showed 2400, posted 2402)
+  page reads compared on 1200 frames (simw 1200 rows, inline 1200)
+  main-thread solver steps in flight: inline 2400, simw 0 (strays 0)
+  simw: phase live, placement true, world version sent 1202 seen 1201, wvBad 0, snapshots 1201, commands 3601, init 539 ms (boot fetch 5182 ms, 79.0 MiB), held 0 frames for it
+  phases: inline ends TAXI, simw ends TAXI; wall: inline 412 s (roll-out 73 s, flight 55 s), simw 380 s (roll-out 81 s, flight 39 s); rss 5296 / 7451 MB
+  ok   cessna: 1200 steps and 1200 frames bit-identical, 0 solver steps on the page
+GATE SIMWORKER-PAGE: PASS
+
+──────── summary ────────
+SIMWORKER-PAGE PASS  1544.4 s
+total           1544.4 s
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-22T05:01:13Z
