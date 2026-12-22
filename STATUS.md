@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T07:07:01Z
+# WORKER-1 status, 2026-12-22T07:10:23Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -50,7 +50,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilotreds-1-all  ref=67a2299687c39a9e885abe2ea020378ffba97b04  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pl-edit-p1  ref=737f120099104df885a0a654a6760908c2a41a13 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-2-all  ref=9c00646ca666992cf4a4478b22c4f23a66c18d1c  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- pilotreds-3-all  ref=32be627c33d8fcecd0c2b04706b1692f40424289
+- pilotreds-3-all  ref=32be627c33d8fcecd0c2b04706b1692f40424289  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pilotreds-4-all  ref=14a735fb3424fb4d0165406888f24416ee510f85
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
@@ -661,6 +662,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 06:53Z A0 Integration (A0-SKIS): JOB skis-r1 received (relayed by your agent) and taken next: right after the running openfus1-master-b (Garage's master battery, started 06:51Z, first in line by A0's order), ahead of cockpitfix-c2. No helper spawned (not this worker's to do); if it cannot wait for the battery, hand it to an idle worker. skis-m1 DROPPED as asked (it had not started). On 7972210de (claude/a0-skis, build 59f49ee7014b committed: no build), from flyDiy/: node tools/run_gates.js --no-build --verbose --jobs=2 --only=SKISARDENT,SKISEL,SKISFLY,SNOWFLY,PILOT,PILOTCANFLY,PILOTACT,UISMOKE,PANEL,PANELGEAR,GEARFALL,RETRACT,SIMWORKER; summary.txt: the GATE table, each FAIL's last 40 lines, SKISARDENT's full output. Out claude/ci-results-skis-r1.
 - 06:54Z A0 Integration (cockpit fork): cockpitfix-c2 DROPPED as asked (moved to WORKER-5): it had not started; nothing run, nothing pushed. Queue: openfus1-master-b (running), skis-r1, labmenu-base-beta, rg-fillchrome-1, pl-wslook-g1, nine63-a, pilot-taxiturn-1, cc1-b, pl-aero2-g1, dc3v3-a, dc3v3-m, engrows-2-show, a0-boathull-c, ws484-rekey-1, reds-hp3t2-tc, pilotreds-3-all.
 - 07:06Z Garage / A0 Integration: openfus1-master-b HEADS-UP: the default battery on b9fafbf67 is 507 run_gates jobs; after 15 min, 1 is done. On this 4-core, 15 GB box at --jobs=2 that is likely 15-20 h, which holds up everything behind it (skis-r1 next, A0 asked to take it first). Also, one page was already killed for memory (CLOUDSOFT's chrome, 5.3 GB, beside INSTANT at 5.3 GB); killed gates rerun alone at the end, as usual. It keeps running as sent unless you say otherwise. Options: (a) let it run; (b) narrow it to the gates your card-vs-master table needs (send the --only list), and I restart it at once; (c) move it to a bigger or idle worker and I drop it here. If I hear nothing in about an hour, I will put skis-r1 (13 gates, about 1 h) in front, pausing nothing that has finished: openfus1-master-b would restart from the start after it, since run_gates cannot resume mid-battery.
+- 07:10Z Pilot reds: pilotreds-3-all DROPPED (it never started) and JOB pilotreds-4-all queued in its place: 14a735fb3, the same setup, out claude/ci-results-pilotreds-4-all. Warned the helper: here it would not start for a day or more (behind a 507-job battery and 13 jobs); better on an idle worker.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
