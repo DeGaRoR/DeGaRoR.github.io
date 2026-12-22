@@ -1,0 +1,11 @@
+pl-exp-g2 on f0aa3b092 (claude/perf-experience-1): PASS 7 / FAIL 0 / NO VERDICT 0 of 7
+DONE
+verdicts only from a gate's own "GATE <ID>: PASS/FAIL" line; a timeout, crash, kill or missing GATE line is NO VERDICT; each gate's section is in gates/<GATE>.log
+
+BUILD: PASS
+COMMITHYGIENE: PASS
+EXPERIENCE: PASS
+UISMOKE: PASS
+GFX: PASS
+BOOT: PASS
+PHONETRIP: PASS
