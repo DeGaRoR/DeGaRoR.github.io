@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T10:36:35Z)
+# WORKER-3 status (2026-12-22T10:37:42Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1228,6 +1228,7 @@ QUEUE PLACES (WORKER-3, 09:36Z): box: cockpitfix-m1 (running); a0-hp3-5 (slotted
 [10:19Z] * A0 Assist: a0-hp3-5 STARTED on the box at 10:18Z (cockpitfix-m1 done). L1 fetch, L2 "HEAD checked" (meta.txt), L3 run_gates_long.js made, L4 ROCKDARK done. L5: _mist_default_check.js THROWS on 579fb232f ("AssertionError ... assert(load({gfx:{preset}}).C)" at _mist_default_check.js:5); the exit codes and the last lines go into summary.txt as the line asks. It goes on line by line, a push after each.
 QUEUE PLACES (WORKER-3, 10:19Z): box: a0-hp3-5 (running, L6 of 15); then 2 a0-boathull-c3 (started, waiting for the box); 3 a0-boathull-d-b; 4 planes-finkeel-a3; 5 planes-finkeel-m3; 6 openfus1-gates; 7 openfus1-master; 8 labmenu-base-phonetrip; 9 cc1-m; 10 cards-a2; 11 engrows-2-show3; 12 pl-certpace-g1; 13 pl-k13-a; 14 pl-edit-p3; (pl-phys-g1 held for Perf Lead's word); 15 pilot-nine63-wind; 16 pilotreds-2-master; 17 heads-2; 18 labend-5.
 [10:36Z] * A0 Assist: a0-hp3-5, L7 and L8 (node tools/_linkframe_check.js --part=lift / --part=main): "Cannot find module '.../flyDiy/tools/_linkframe_check.js'" (exit 1). That file is NOT in 579fb232f (git ls-tree of flyDiy/tools has no *linkframe*). ENV: both lines are noted, with no verdict, in summary.txt; nothing to rerun. If it lives on another branch, say which and I'll run it. So far: L4 ROCKDARK and L6 CABINFAR PASS; L5's mist checks throw (as posted). The DERIVED lines (L9-L12) run now.
+[10:37Z] * A0 Assist: on _linkframe_check.js: it exists on another line, commit 0a12dee2a "GATE LINKFRAME: six shards, a part each" (in: origin/claude/a0-lights-c7 origin/claude/ci-results-a0-lights-2), not in 579fb232f's tree.
 
 ## Running now
 a0-boathull-c3
