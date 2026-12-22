@@ -4,7 +4,7 @@ worktree HEAD: c2fcd20742ca18be496735bf44a4b111f350b0b6 (HEAD check: OK, equal)
 origin/master SHA: b9fafbf677f9fcfe2038fc0f3a1dc6038607798a
 build: node flyDiy/tools/build.js (uncommitted) -> build 1fc2ae74cc57 (496 named inputs), syntax OK
 UTC start: 2026-12-22T04:35:08Z (build), gates started 2026-12-22T04:35:21Z
-UTC end: RUNNING
+UTC end: 2026-12-22T08:33:49Z (run_gates wall 14301.2 s)
 nproc: 4
 node: v22.24.0
 browser check: every gate file grepped for chromium/playwright/puppeteer/remote-debugging/page_rig/soft_still; the only hit (CREWSEATS) is a comment, so all 38 are node gates
