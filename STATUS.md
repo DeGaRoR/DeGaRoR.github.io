@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-22T10:32:35Z
-RUNNING: pl-k13-b since 09:33Z (5 gates twice: K3 default, then K1 preload; then planes-genfuel-3)
+2026-12-22T10:35:54Z
+RUNNING: skis-b2 since 10:35Z (build, then 5 gates --jobs=2)
 QUEUE PLACES: 1 a0-boathull-c2 (A0 Integration, for A0-BOAT; 56c3c2720, build + 16 gates twice: the card, then master's _cage_join.js laid over; a0- first) / 2 pl-k13-b (* Perf Lead; 0c5de9a36, 5 gates twice: K3 default and K1 FLYDIY_AEROSTEP=1; a pl- job, first after the running job) / 3 agleg-1 (A0 Integration, the A0 angled-leg fork; 165b22a63, 5 gates with the addendum, reds again on master; where A0's jobs go) / 4 skis-b2 (A0 Integration, A0-SKIS; 1124e1bc0, build + 5 gates; moved up at A0 Integration's order, ahead of cards-b2) / 5 cards-b2 (A0 Integration, for A0: DC-3 v3 + Skymaster; cf787ec64, build + 30 DMG gates; moved up at A0 Integration's word) / 6 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built) / 7 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min) / 8 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 9 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 10 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates) / 11 labback-3 (* Pilot; 487066681, 10 gates, no build; replaces labback-1) / 12 nine63-c (* Pilot; b7f1c9398, build + 18 gates; after labback-3) / 13 pilotreds-6-all (* Pilot; a31137fd6, build + the whole battery --all, 500 gates: many hours; arrival order) / 14 reds-eng-bake-6 (* A0 REDS; 1c81edf58, 29 SHAs baked, ~30-40 min; after pilotreds-6-all)
 PROGRESS (refreshed every 20 min while a job runs): pl-k13-b at 10:32Z: [run_gates] 3/5 jobs done · running STOL 436 s
 LIGHT: closed while a heavy job runs (no light jobs queued)
@@ -48,3 +48,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - a0-rt-fix-2 DONE a0-rt-fix-2: A c4c17a7b0 (claude/a0-roundtrip) PASS 6 / FAIL 3 / NO VERDICT 1 of 10; B origin/master 8dec759d6 PASS 9 / FAIL 1 / NO VERDICT 0 of 10 -> claude/ci-results-a0-rt-fix-2
 - a0-boathull-c2 DONE a0-boathull-c2 on 56c3c2720 (claude/a0-boathull): CARD side PASS 16 / FAIL 0 / NO VERDICT 0 of 16; MASTER-JOIN side (the same tree, master 28eb53644's tools/_cage_jo -> claude/ci-results-a0-boathull-c2
 - pilotreds-5-all REPLACED by pilotreds-6-all at * Pilot's ask (~10:31Z; a31137fd6, one fix later); 5-all never started here
+- pl-k13-b pl-k13-b on 0c5de9a36: K3 (default) PASS 1 / FAIL 4 / NO VERDICT 0; K1 (FLYDIY_AEROSTEP=1) PASS 3 / FAIL 2 / NO VERDICT 0 -> claude/ci-results-pl-k13-b
