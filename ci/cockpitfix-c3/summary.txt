@@ -1,0 +1,33 @@
+GATE COCKPITCTL: PASS
+GATE COMMITHYGIENE: PASS
+GATE BRAKEDRAW: PASS
+GATE PARTS: PASS
+
+BRAKEDRAW PASS
+PARTS PASS
+COCKPITCTL PASS
+COMMITHYGIENE PASS
+
+totals: 4 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED of 4
+run_gates exit code 0
+
+The new BRAKEDRAW row 'the parking brake knob with the brakes only (WS-494 ...)': 8 lines, word for word:
+  ok    Cub: the parking brake knob with the brakes only (WS-494: 3 meshes braked, 0 without brakes)
+  ok    C172: the parking brake knob with the brakes only (WS-494: 3 meshes braked, 0 without brakes)
+  ok    Ruckus (single discs): the parking brake knob with the brakes only (WS-494: 3 meshes braked, 0 without brakes)
+  ok    Chinook STOL (double discs): the parking brake knob with the brakes only (WS-494: 3 meshes braked, 0 without brakes)
+  ok    MiniMax (heel drums): the parking brake knob with the brakes only (WS-494: 3 meshes braked, 0 without brakes)
+  ok    LS4 (sailplane drum): the parking brake knob with the brakes only (WS-494: 0 meshes braked, 0 without brakes)
+  ok    Cub, heel brakes: the parking brake knob with the brakes only (WS-494: 3 meshes braked, 0 without brakes)
+  ok    Cub, hand lever: the parking brake knob with the brakes only (WS-494: 3 meshes braked, 0 without brakes)
+
+run_gates' table:
+──────── summary ────────
+COCKPITCTL PASS   478.4 s
+COMMITHYGIENE PASS     3.5 s
+BRAKEDRAW PASS   315.2 s
+PARTS     PASS    26.2 s
+total            823.3 s
+wall             478.4 s  (jobs 2)
+
+BATTERY: PASS

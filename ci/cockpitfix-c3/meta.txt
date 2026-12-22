@@ -1,0 +1,9 @@
+job: cockpitfix-c3 (from A0 Integration's cockpit fork; landing)
+runner: WORKER-7 (cloud)
+ref: 801909b7dfd9bbdd670516183bcf36f596822407 (claude/a0-cockpit-fix); changes only _brake_draw_check.js and _parts_check.js over 32b72611f; no build
+utc start: 2026-12-22T09:18:31Z
+utc end: 2026-12-22T09:26:32Z
+nproc: 4
+node: v22.24.0
+command (repo root): node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=BRAKEDRAW,PARTS,COCKPITCTL,COMMITHYGIENE
+note: ran alongside nine64-c and openfus-touch-m (2 jobs each) on the same 4-CPU container
