@@ -13,8 +13,10 @@
 //   WS-047  a half-width row reads out the WHOLE width in metres: the Mini-Max's "half width" 0.35 (cage units, one
 //           side) is a 0.52 m cabin, and it read "0.350 ≈ 0.26 m" (the user: "the Mini-Max says 35 cm"); the readout
 //           is checked against the cabin the sheet really draws
+//   WS-489  the opening rows every pit shares (cut, decking, coaming, screens) show for a 4th passenger bay opened
+//           alone - they read the cockpit and bays 1-3 only
 //
-//   node tools/_bugbatch_check.js [--only ws008,ws009,ws047] [--verbose]
+//   node tools/_bugbatch_check.js [--only ws008,ws009,ws047,ws489] [--verbose]
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -201,6 +203,30 @@ if (want('ws047')) {
       'reads ' + R(cage.halfW, 'len', 'half width', FS) + ', the sheet is ' + drawn.toFixed(2) + ' m across its widest waist (it read ' +
       '"≈ ' + (cage.halfW * FS).toFixed(2) + ' m" before)');
   }
+}
+
+// ---- WS-489: the shared opening rows show for every bay -----------------------------------------------------------
+// the opening rows every pit shares (the cut, the decking ahead / behind, the coaming roll, the screens and their
+// height / rake) read their `when` from the cockpit and bays 1-3 only: a 4th passenger bay opened alone (paxOpen4, the
+// only open pit) kept them all hidden. Through the page's own row table: four bays, bay 4 alone open (screens on) - every
+// shared row shows (master: none); bay 4's switch set without a 4th bay - they stay hidden; the cockpit alone - they show
+if (want('ws489')) {
+  console.log('WS-489 the shared opening rows show for every bay');
+  const SHARED = ['openCut', 'openFore', 'openAft', 'openRim', 'openScreen', 'openScreenH', 'openScreenRake'];
+  const rows = new Map();
+  const walk = a => { if (!Array.isArray(a)) return; if (typeof a[0] === 'string' && SHARED.includes(a[0]) && a.length >= 5) { rows.set(a[0], a); return; } for (const x of a) walk(x); };
+  walk(W.CAGE_PAGE.groupsOverride);
+  const whenOf = r => { const o = r.find((x, i) => i >= 5 && x && typeof x === 'object' && !Array.isArray(x)); return o && o.when; };
+  const base = Object.assign({}, C2.CAGE_PARAMS, W.CAGE_PAGE.defaults, { cpOpen: 0, paxOpen1: 0, paxOpen2: 0, paxOpen3: 0, paxOpen4: 0, openScreen: 1 });
+  const shows = P => SHARED.filter(k => { const w = rows.has(k) && whenOf(rows.get(k)); try { return !w || !!w(P); } catch (e) { return false; } });
+  verdict('WS-489: the page carries the ' + SHARED.length + ' shared opening rows', rows.size === SHARED.length, [...rows.keys()].join(' '));
+  const b4 = shows(Object.assign({}, base, { paxCount: 4, paxOpen4: 1 }));
+  verdict('WS-489: four bays, bay 4 alone open: every shared opening row shows', b4.length === SHARED.length,
+    b4.length + ' of ' + SHARED.length + ' show' + (b4.length < SHARED.length ? ' (hidden: ' + SHARED.filter(k => !b4.includes(k)).join(' ') + ')' : ''));
+  const b3 = shows(Object.assign({}, base, { paxCount: 3, paxOpen4: 1 }));
+  verdict('WS-489: bay 4\'s switch without a 4th bay opens nothing: the rows stay hidden', b3.length === 0, b3.length + ' show');
+  const cp = shows(Object.assign({}, base, { cpOpen: 1 }));
+  verdict('WS-489: the cockpit alone open: every shared row shows, as before', cp.length === SHARED.length, cp.length + ' of ' + SHARED.length);
 }
 
 console.log('GATE BUGBATCH: ' + (fail ? 'FAIL' : 'PASS'));
