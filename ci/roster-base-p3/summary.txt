@@ -5,7 +5,7 @@ PILOTCANFLY PASS
 PILOTS NO VERDICT (no section in the log: not run or cut)
 PLAN PASS
 PLANEFICHE NO VERDICT (no section in the log: not run or cut)
-PLANELISTS NO VERDICT (no section in the log: not run or cut)
+PLANELISTS PASS
 POD NO VERDICT (no section in the log: not run or cut)
 PRICE NO VERDICT (no section in the log: not run or cut)
 PROCURE NO VERDICT (no section in the log: not run or cut)
@@ -59,4 +59,4 @@ TAKEOFF FAIL | first failing line: FAIL turn-around (cub, East Point): never off
   FAIL rows (1), word for word:
     FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 
-TOTALS: 6 PASS, 4 FAIL, 26 NO VERDICT, 0 SKIPPED (of 36)
+TOTALS: 7 PASS, 4 FAIL, 25 NO VERDICT, 0 SKIPPED (of 36)
