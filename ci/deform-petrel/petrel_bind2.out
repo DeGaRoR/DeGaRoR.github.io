@@ -1,0 +1,46 @@
+snap.off [1.390296453628947,-0.27572793212019114]
+cageCfg(0) zRoot 0.180 xMin -1.958 xMax -0.558 yMin 0.970 (plane 0)
+cageCfg(1) zRoot 0.645 xMin -1.578 xMax -0.378 yMin -0.071 (plane 1)
+spar nodes plane 0: 16, x -1.658..-1.158 y 1.252..1.383 |z| 0.120..4.440
+spar nodes plane 1: 20, x -1.308..-0.908 y 0.219..0.348 |z| 0.585..3.690
+mats with plane: cf2ead3P2=2
+mats with ves (the tanks): ceef1f3valu, cffffffvsteel, c2e2e33vplastic, cb8402fvplastic
+
+per static-merge group (only those reaching |z| > 0.7): the cfg app.js gives it, bound; and split at y 0.699 (lower plane below):
+  cf2ead3 nv 76866 x -1.484..2.694 y -0.005..1.463 |z| 0.000..4.425 -> cfg plane 0, bound 10832/76866 | lower part (y<cut): 42117 vertices x -1.356..2.694 y -0.005..0.693 |z| 0.000..2.762, bound 0 (with cageCfg(1) it would be 28932)
+  c7d8792 nv 192 x -1.373..-1.126 y 1.127..1.242 |z| 1.970..1.990 -> cfg plane 0, bound 192/192 | lower part (y<cut): 0 vertices none, bound 0 (with cageCfg(1) it would be 0)
+  cf2ead3P2 [plane 2] nv 14262 x -1.102..-0.316 y 0.114..0.428 |z| 0.585..3.639 -> cfg plane 1, bound 11844/14262 | lower part (y<cut): 14262 vertices x -1.102..-0.316 y 0.114..0.428 |z| 0.585..3.639, bound 11844 (with cageCfg(1) it would be 11844)
+  cd2b48c nv 33972 x -1.217..2.709 y -0.246..1.391 |z| 0.000..3.414 -> cfg plane 0, bound 0/33972 | lower part (y<cut): 29196 vertices x -1.217..2.709 y -0.246..0.566 |z| 0.000..3.414, bound 0 (with cageCfg(1) it would be 13032)
+  cc6ccd3 nv 2448 x -3.031..-0.805 y -0.090..0.354 |z| 0.013..0.812 -> cfg plane 0, bound 0/2448 | lower part (y<cut): 2448 vertices x -3.031..-0.805 y -0.090..0.354 |z| 0.013..0.812, bound 0 (with cageCfg(1) it would be 251)
+  c98a2ad nv 672 x -0.895..-0.814 y -0.069..-0.021 |z| 0.626..0.811 -> cfg plane 0, bound 0/672 | lower part (y<cut): 672 vertices x -0.895..-0.814 y -0.069..-0.021 |z| 0.626..0.811, bound 0 (with cageCfg(1) it would be 456)
+  c9aa1a9LcnavLk0.33 nv 2604 x -1.095..-0.994 y 1.387..1.442 |z| 4.367..4.414 -> cfg plane 0, bound 2604/2604 | lower part (y<cut): 0 vertices none, bound 0 (with cageCfg(1) it would be 0)
+  c99150dLpnav nv 1404 x -1.134..-1.086 y 1.387..1.442 |z| 4.367..4.414 -> cfg plane 0, bound 1404/1404 | lower part (y<cut): 0 vertices none, bound 0 (with cageCfg(1) it would be 0)
+  c0a8629Lpnav nv 1404 x -1.134..-1.086 y 1.387..1.442 |z| 4.367..4.414 -> cfg plane 0, bound 1404/1404 | lower part (y<cut): 0 vertices none, bound 0 (with cageCfg(1) it would be 0)
+
+GATE CLIP collect (with the energy layer): vessels / floats / wing2:
+  energy | static | edFuel_0 | aeroPlane none : 1 meshes, 264 vertices
+  energy | static | edFuel_1 | aeroPlane none : 1 meshes, 264 vertices
+  energy | static | edFuel_2 | aeroPlane none : 1 meshes, 264 vertices
+  energy | static | edVessel_i_hard | aeroPlane none : 3 meshes, 2529 vertices
+  energy | static | edVessel_i_mark | aeroPlane none : 3 meshes, 135 vertices
+  energy | static | edVessel_i_seal | aeroPlane none : 3 meshes, 1164 vertices
+  energy | static | edVessel_i_shell | aeroPlane none : 3 meshes, 1188 vertices
+  float | static | (unnamed) | aeroPlane none : 4 meshes, 312 vertices
+  float | static | edHullStrakeL0 | aeroPlane none : 1 meshes, 732 vertices
+  float | static | edHullStrakeR0 | aeroPlane none : 1 meshes, 732 vertices
+  float | static | edTipFloatLHull | aeroPlane none : 1 meshes, 2957 vertices
+  float | static | edTipFloatRHull | aeroPlane none : 1 meshes, 2957 vertices
+  wing | static | (unnamed) | aeroPlane none : 3 meshes, 1794 vertices
+  wing | static | edFit_pitot | aeroPlane none : 1 meshes, 40 vertices
+  wing2 | static | (unnamed) | aeroPlane 2 : 3 meshes, 2642 vertices
+  wing2 | surf:ailL2 | edSurf_ailL2 | aeroPlane 2 : 1 meshes, 207 vertices
+  wing2 | surf:ailL2 | edSurf_ailL2 | aeroPlane none : 1 meshes, 894 vertices
+  wing2 | surf:ailR2 | edSurf_ailR2 | aeroPlane 2 : 1 meshes, 207 vertices
+  wing2 | surf:ailR2 | edSurf_ailR2 | aeroPlane none : 1 meshes, 894 vertices
+
+THE TANK GROUPS (mats.ves) and the floats (vertices at |z| 2.5..2.8, below the lower wing):
+  ceef1f3valu ves "alu" nv 5760 x -2.994..-0.000 y -0.277..0.382 |z| 0.000..0.305 -> cfg plane 0: bound 0/5760 (cageCfg(1) would bind 0)
+  cffffffvsteel ves "steel" nv 7146 x -2.998..0.028 y -0.299..0.407 |z| 0.000..0.333 -> cfg plane 0: bound 0/7146 (cageCfg(1) would bind 0)
+  c2e2e33vplastic ves "plastic" nv 3456 x -2.996..-0.048 y -0.276..0.384 |z| 0.021..0.173 -> cfg plane 0: bound 0/3456 (cageCfg(1) would bind 0)
+  cb8402fvplastic ves "plastic" nv 378 x -2.803..-0.166 y -0.133..0.386 |z| 0.000..0.180 -> cfg plane 0: bound 0/378 (cageCfg(1) would bind 0)
+  floats in cf2ead3: 27768 vertices x -1.346..-0.089 y -0.005..0.200 |z| 2.548..2.762, bound under the cfg app.js gives this group (plane 0): 0; under cageCfg(1): 21240

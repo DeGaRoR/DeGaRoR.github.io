@@ -1,0 +1,56 @@
+objects 157; by cageLayer | join kind:
+  access | static: 4 meshes, 2860 vertices; names: edAcc_static_paint, edAcc_static_metal, edAcc_static_lens, edRodSocket
+  brace | strut: 3 meshes, 3652 vertices; names: edFit_interplane
+  cabPylon | static: 2 meshes, 756 vertices; names: engPylon
+  cowl | static: 13 meshes, 30910 vertices; names: (unnamed)
+  eng | eng: 1 meshes, 18010 vertices; names: (unnamed)
+  eng | prop: 10 meshes, 2968 vertices; names: (unnamed)
+  fin | static: 4 meshes, 2240 vertices; names: (unnamed)
+  fin | surf:rud: 6 meshes, 3828 vertices; names: edSurf_rud
+  float | static: 8 meshes, 7690 vertices; names: edHullStrakeL0, edHullStrakeR0, edTipFloatLHull, (unnamed), edTipFloatRHull
+  gear | gear: 20 meshes, 4144 vertices; names: edLegR, edLegL, edLegT, edCastorT
+  gear | static: 24 meshes, 2702 vertices; names: (unnamed)
+  gear | wheel: 14 meshes, 12854 vertices; names: edWheelR, edWheelL, edWheelT
+  hinge | link:ailL2: 1 meshes, 162 vertices; names: edLink_ailL2
+  hinge | link:ailR2: 1 meshes, 162 vertices; names: edLink_ailR2
+  hinge | link:elevL: 1 meshes, 66 vertices; names: edLink_elevL
+  hinge | link:elevR: 1 meshes, 66 vertices; names: edLink_elevR
+  hinge | link:rud: 2 meshes, 132 vertices; names: edLink_rud, edLink_rud_b
+  hinge | static: 5 meshes, 5500 vertices; names: edHinge_static_metal, edHinge_static_inner, edHinge_edFinSkin_metal, edHinge_edStabSkinR_metal, edHinge_edStabSkinL_metal
+  light | static: 4 meshes, 952 vertices; names: edLamp_nav
+  light | surf:rud: 7 meshes, 919 vertices; names: edSurf_rud
+  stab | static: 7 meshes, 3464 vertices; names: (unnamed)
+  stab | surf:elevL: 4 meshes, 2462 vertices; names: edSurf_elevL
+  stab | surf:elevR: 4 meshes, 2462 vertices; names: edSurf_elevR
+  wing | static: 4 meshes, 1834 vertices; names: (unnamed), edFit_pitot
+  wing2 | static: 3 meshes, 2642 vertices; names: (unnamed)
+  wing2 | surf:ailL2: 2 meshes, 1101 vertices; names: edSurf_ailL2
+  wing2 | surf:ailR2: 2 meshes, 1101 vertices; names: edSurf_ailR2
+
+float / tank / vessel / fuel objects (by name, chain or layer):
+  edHullStrakeL0 | layer float | kind static | chain edHullStrakeL0 < cageLayer:float | nv 732 | bbox(x y z) -0.36..-0.07 -0.32..-0.07 1.25..3.36
+  edHullStrakeR0 | layer float | kind static | chain edHullStrakeR0 < cageLayer:float | nv 732 | bbox(x y z) 0.07..0.36 -0.32..-0.07 1.25..3.36
+  edTipFloatLHull | layer float | kind static | chain edTipFloatLHull < edTipFloatL < cageLayer:float | nv 2957 | bbox(x y z) -2.76..-2.55 -0.07..0.11 0.09..1.35
+  (unnamed) | layer float | kind static | chain  < edTipFloatL < cageLayer:float | nv 136 | bbox(x y z) -2.77..-2.54 0.08..0.20 0.20..0.99
+  (unnamed) | layer float | kind static | chain  < edTipFloatL < cageLayer:float | nv 20 | bbox(x y z) -2.73..-2.58 0.11..0.18 0.58..1.21
+  edTipFloatRHull | layer float | kind static | chain edTipFloatRHull < edTipFloatR < cageLayer:float | nv 2957 | bbox(x y z) 2.55..2.76 -0.07..0.11 0.09..1.35
+  (unnamed) | layer float | kind static | chain  < edTipFloatR < cageLayer:float | nv 136 | bbox(x y z) 2.54..2.77 0.08..0.20 0.20..0.99
+  (unnamed) | layer float | kind static | chain  < edTipFloatR < cageLayer:float | nv 20 | bbox(x y z) 2.58..2.73 0.11..0.18 0.58..1.21
+
+spec.energy vessels: [{"bay":"wing2LE","cap":25,"along":null,"lv":0.65,"form":"cyl"},{"bay":"wing2Root","cap":66,"along":null,"lv":0.65,"form":"cyl"},{"bay":"aftCabin","cap":4,"along":2.565772016665136,"lv":0.21428571428571427,"form":"box"}]
+spec floats: null
+/tmp/claude-0/s/438414216750/scratchpad/probe/petrel_collect.js:19
+console.log('spec.wings (planes): ' + JSON.stringify((spec.wings || []).map(w => w && ({ y: w.y, span: w.span, chord: w.chord, xLE: w.xLE }))) + ' wing ' + JSON.stringify({ y: spec.wing.y, span: spec.wing.span, chord: spec.wing.chord, xLE: spec.wing.xLE }));
+                                                                                                                                                                                          ^
+
+TypeError: Cannot read properties of undefined (reading 'y')
+    at Object.<anonymous> (/tmp/claude-0/s/438414216750/scratchpad/probe/petrel_collect.js:19:187)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0
