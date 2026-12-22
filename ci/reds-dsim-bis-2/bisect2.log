@@ -1,1 +1,7 @@
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 4 revisions left to test after this (roughly 2 steps)
+[192baadafbedc49a62a2573d22efaa15a6475916] G3914 PILOT-1 P2-P4 WIP: the circuit of the rules, one knob (A.p3)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[e654fa186d8cca76d06d8bdbab7c758f26e65e8a] G3911 P0 fix: the phase list kept (phases.push was dropped by the arrivals patch - every trace threw "reading t" at the summary, 3 Nov P1 slot 11:41-11:52)
+running 'bash' '/tmp/reds-bis/step.sh'
