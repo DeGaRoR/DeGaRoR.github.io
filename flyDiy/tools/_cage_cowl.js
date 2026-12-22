@@ -139,6 +139,11 @@ const GROUP = ['2b · cowl', [
   // (FIREWALL RULE: only off the body - a pylon, a nacelle - where the face is the engine's own plate)
   ['cowlGap', 'fore / aft (stand-off from the face)', -0.05, 0.15, 0.002,
    { when: P => +P.cowlOn && [2, 3, 5, 6, 7, 8].includes(Math.round(+P.engMount || 0)) }],
+  // HEAT-NET H1b (WS-520 1b, the user 22 Dec): ON THE BODY, A GAP between the cowl's aft edge and the firewall - the
+  // cowl stands forward by it and the band it opens (aft perimeter x gap) is a way in or out for the engine's air.
+  // ABSENT = 0: every saved card's cowl starts at its firewall, as the FIREWALL RULE has it
+  ['cowlBodyGap', 'gap to the firewall', 0, 0.05, 0.001,
+   { when: P => +P.cowlOn && ![2, 3, 5, 6, 7, 8].includes(Math.round(+P.engMount || 0)), absent: 0 }],
 ].concat(ROWS.filter(g => !SKIP_GROUPS.has(g.id))
              .map(g => [g.id === 'g_aft' ? 'nacelle' : g.name.toLowerCase(), groupItems(g),
                         g.id === 'g_barrel' || g.id === 'g_bowl' || g.id === 'g_scoop' ? 'open' : undefined,
@@ -1433,6 +1438,19 @@ function nacelleOfEngine(P) {
              cowlLen: Math.abs(e.z1 - e.z0) + NAC_MARGIN_L };
   } catch (err) { return null; }
 }
+// HEAT-NET H1b: THE FIREWALL A COWL UNIT SITS ON, as CW.coolRing takes it. On the body: the face's half-sizes and the
+// exponents fitted to its outline (fitSection; none fitted: the cowl's own aft section's, so a fitted cowl reads flush),
+// in the frame of the first unit's shell (a clone scaled to another face is that face scaled back, sx sy). Off the body
+// (a nacelle, a pylon): the bench's stub stands for it, only the stand-off is said. The gap: the stand-off off the body,
+// cowlBodyGap on it (absent 0), over sqrt(kf) so the scaled clone's band comes out right once scaled by kf.
+function coolFw(u, u0, P, kf) {
+  const f = u.face, f0 = u0.face, kk = kf > 0 ? kf : 1;
+  const gap = Math.max(0, f.synthetic ? +P.cowlGap || 0 : +P.cowlBodyGap || 0) / Math.sqrt(kk);
+  if (f.synthetic) return { gap };
+  const sx = u.kind !== u0.kind && f0.halfW > 0 ? f.halfW / f0.halfW : 1, sy = u.kind !== u0.kind && f0.halfH > 0 ? f.halfH / f0.halfH : 1;
+  const fit = fitSection(f), s0 = CW.sectionAtZ(0);
+  return { halfW: f.halfW / sx, halfH: f.halfH / sy, nT: fit && fit.top > 0 ? fit.top : s0.nT, nB: fit && fit.bot > 0 ? fit.bot : s0.nB, gap };
+}
 function cowlPlace(ctx, again) {
   if (CW.__eyeDet0 != null) { CW.P.detail = CW.__eyeDet0; CW.__eyeDet0 = null; }   // G3713: a thrown build's dial
   const { scene, mesh, P, stat } = ctx;
@@ -1582,7 +1600,8 @@ function cowlPlace(ctx, again) {
   // ENGINE-COOLING (futureDesigns/ENGINE-COOLING-2026-11.md): the openings, measured off the cowl this frame draws (m2,
   // per cowl: every engine wears the same one); its own global (CAGE_COOL_OPEN, as CAGE_BOOMS), the join carries them to spec.cooling, the core decides which way each
   // faces (genCoolOpen) and what air they pass (genCooling)
-  if (CW.coolOpenings) { try { window.CAGE_COOL_OPEN = CW.coolOpenings(aps); } catch (e) { window.CAGE_COOL_OPEN = null; } }
+  // (HEAT-NET H1b: with the firewall it sits on - coolFw below - for the ring and the band)
+  if (CW.coolOpenings) { try { window.CAGE_COOL_OPEN = CW.coolOpenings(aps, coolFw(units[0], units[0], P)); } catch (e) { window.CAGE_COOL_OPEN = null; } }
 
   group = new THREE.Group();
   // NAMED for the editor (G76/G77): the part table says which layer a
@@ -1737,9 +1756,10 @@ function cowlPlace(ctx, again) {
     }
     // ON THE SKIN, NOT IN IT: `seat` is how far the fuselage skin domes past
     // the flat firewall cap (noseFace). The builder's stand-off adds to it.
-    // (FIREWALL RULE: the stand-off applies off the body only - a body face's cowl starts at its firewall)
+    // (FIREWALL RULE: the stand-off applies off the body only - a body face's cowl starts at its firewall, unless its
+    // own gap row says otherwise: cowlBodyGap, absent 0)
     ug.position.set(f.x || 0, f.yc,
-                    f.z + (u.aft ? -1 : 1) * ((f.synthetic ? (P.cowlGap || 0) : 0) + (f.seat || 0)));
+                    f.z + (u.aft ? -1 : 1) * ((f.synthetic ? (P.cowlGap || 0) : (+P.cowlBodyGap || 0)) + (f.seat || 0)));
     // THE COWL SHELL EXPLODES WITH THE AIRFRAME (G28, user), forward off
     // the face, scaled like the cage parts (explodeD is cage units, this
     // group is metres, so × FS); the engine layer stages the cone and the
@@ -1749,6 +1769,12 @@ function cowlPlace(ctx, again) {
   });
   scene.add(group);
   window.CAGE_COWL_SHELLS = shells;
+  // HEAT-NET H1b: each unit's ring and band against ITS firewall (a clone scaled to another face: the face scaled back
+  // into the clone's frame, the answer scaled by the area factor)
+  if (window.CAGE_COOL_OPEN && CW.coolRing) units.forEach((u, k) => {
+    try { const R = CW.coolRing(coolFw(u, units[0], P, unitK[k].k)), kf = unitK[k].k || 1;
+          unitK[k].ring = +(R.ring * kf).toFixed(5); unitK[k].band = +(R.band * kf).toFixed(5); } catch (e) { /* no ring said */ }
+  });
   if (window.CAGE_COOL_OPEN) window.CAGE_COOL_OPEN.units = unitK;
 
   applyRowStates(mode);

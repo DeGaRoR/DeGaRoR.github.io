@@ -110,6 +110,48 @@ console.log('MONOTONE (5.2-4, the Cub)');
   ok(none.hot.flow === 0 && none.hot.limit === 'outlet', 'a face and no way out: ' + r3(none.hot.flow) + ' kg/s through the fins, the margin ' + r3(none.hot.margin) + ', the limit ' + none.hot.limit);
 }
 
+console.log('RING AND BAND (H1b, WS-520 1/1b: the cowl outside its firewall, the gap\'s band)');
+{
+  global.THREE = global.THREE || require('../vendor/three.min.js');
+  const CW = require('./_cowl_gen.js');
+  const keep = Object.assign({}, CW.P);
+  CW.P.exitGap = 0; CW.P.aftMode = 0; CW.prepareLid();
+  const s0 = CW.sectionAtZ(0), own = { halfW: s0.a, halfH: s0.bT, nT: s0.nT, nB: s0.nB };
+  const at = (fx, fy, g) => CW.coolRing(Object.assign({}, own, { halfW: fx * own.halfW, halfH: fy * own.halfH, gap: g || 0 }));
+  const inside = at(2, 2), whole = at(0.02, 0.02), r10 = at(1, 1), r09 = at(0.9, 0.9), r08 = at(0.8, 0.8);
+  ok(inside.aftA > 0 && inside.ring === 0 && inside.band === 0, 'a cowl inside a firewall twice its size: no ring, no band (aft section ' + inside.aftA + ' m2)');
+  ok(Math.abs(whole.ring - whole.aftA) < 0.03 * whole.aftA, 'a firewall shrunk to a point: the whole aft section is ring, ' + whole.ring + ' of ' + whole.aftA + ' m2');
+  ok(r08.ring > r09.ring && r09.ring > r10.ring && r10.ring >= 0, 'the smaller the firewall, the bigger the ring: ' + [r10, r09, r08].map(x => x.ring).join(' < ') + ' m2');
+  const flat = at(1.3, 0.8);
+  ok(flat.ring > 0 && flat.ring < flat.aftA, 'a firewall wider but flatter: only the real gaps above and below count, ' + flat.ring + ' m2, never negative');
+  const gap = at(1, 1, 0.02);
+  ok(Math.abs(gap.band - gap.perim * 0.02) < 1e-4 && gap.ring === r10.ring, 'a 2 cm gap: the band is the aft perimeter x the gap, ' + gap.band + ' m2 (' + gap.perim + ' m x 0.02), the ring untouched');
+  const huge = at(0.5, 0.5, 1);
+  ok(huge.ring + huge.band <= huge.aftA + 1e-4, 'capped: the ring and the band never pass the cowl\'s own aft section (' + r3(huge.ring + huge.band) + ' <= ' + huge.aftA + ')');
+  CW.P.exitGap = 0.03; CW.prepareLid();
+  const low = at(1, 1), strip = CW.coolOpenings([], own).exit;
+  ok(low.ring - r10.ring > 0.3 * strip, 'the lowered bottom opens the ring at the keel by ' + r3(low.ring - r10.ring) + ' m2 (today\'s strip ' + strip + ')');
+  CW.P.aftMode = 1; CW.P.exitGap = 0; CW.prepareLid();
+  const cone = CW.coolRing(null);
+  ok(cone.ring === 0 && cone.band === 0, 'a nacelle closed by its tail cone has no aft edge: no ring, no band');
+  Object.assign(CW.P, keep); CW.prepareLid();
+  // the network reads them: the ring holds the lowered bottom (never both), a tractor leaves by it, a pusher takes air by it
+  const base = { cowl: { len: 0.7, halfW: 0.35, top: 0.3, bot: 0.3 }, cooling: { face: 0.05, exit: 0.03, ring: 0.04, band: 0.01, gills: 0 } };
+  const L = C.genHeatOpenings(base, { k: 0 }).list.map(B => B.what);
+  ok(L.indexOf('exit') < 0 && L.indexOf('ring') >= 0 && L.indexOf('band') >= 0, 'with a ring measured the exit strip is inside it, never counted twice (' + L.join(', ') + ')');
+  const U = C.genHeatOpenings(Object.assign({}, base, { cooling: Object.assign({}, base.cooling, { units: [{ k: 0.5, ring: 0.011, band: 0 }] }) }), { k: 0 }).list;
+  const uR = U.find(B => B.what === 'ring'), uF = U.find(B => B.what === 'face');
+  ok(uR && Math.abs(uR.A - 0.011) < 1e-12 && Math.abs(uF.A - 0.025) < 1e-12 && !U.some(B => B.what === 'band'),
+     'a unit\'s own ring is its own size (' + (uR && uR.A) + '), the rest scaled by its area factor (face ' + (uF && uF.A) + ')');
+  const N = C.genHeatOpenings(base, { k: 0 }), rho = 1.13, kCore = 2 * rho * K.dpNeed / 0.36;
+  const run = uz => { const F = C.genHeatField({ V: 30, rho, T: 900, R: 0.9, zd: N.L + K.gap, uz });
+    return C.genHeatSolve({ open: N.list.map(B => ({ A: B.A, n: B.n, Cd: K.Cd, rho, p: C.genHeatOpenP(B, F(B.pos[2], B.r), uz, K, N.L) })), kCore, rhoCore: rho }); };
+  const iR = N.list.findIndex(B => B.what === 'ring'), iB = N.list.findIndex(B => B.what === 'band');
+  const t = run(-1), p = run(1);
+  ok(t.m > 0 && t.m_i[iR] < 0 && t.m_i[iB] < 0, 'a tractor leaves by its ring and its band (' + t.m_i[iR].toFixed(3) + ', ' + t.m_i[iB].toFixed(3) + ' kg/s)');
+  ok(p.m > 0 && p.m_i[iR] > 0, 'a pusher\'s turned cowl takes its air in by the ring (' + p.m_i[iR].toFixed(3) + ' kg/s)');
+}
+
 console.log('REPORT (off -> on; the constants are H1c\'s, nothing ratcheted)');
 for (const [n, d] of defs) {
   R.heatNet = false; const o = coolOf(d);

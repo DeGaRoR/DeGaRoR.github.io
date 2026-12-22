@@ -880,7 +880,14 @@ function genHeatOpenings(S, op) {
     const rev = turned ? !+C.scoopRev : !!+C.scoopRev;
     add('scoop', kf * n0(turned ? C.scoopAlt : C.scoop), 1, rev ? AT.scoopAft : AT.scoopFwd);
     add('nacInlet', kf * n0(C.nacInlet), 1, AT.nacInlet);
-    add('exit', kf * n0(C.exit), 1, AT.exit);
+    // (H1b: a measured ring holds the lowered bottom - the exit strip is inside it, never counted twice; a unit's own
+    // ring and band are already its own size, the cowl's are scaled by its area factor)
+    const hasRing = C.ring != null || U.ring != null;
+    if (!hasRing) add('exit', kf * n0(C.exit), 1, AT.exit);
+    else {
+      add('ring', U.ring != null ? n0(U.ring) : kf * n0(C.ring), 1, AT.ring);
+      add('band', U.band != null ? n0(U.band) : kf * n0(C.band), 1, AT.band);
+    }
     add('gills', kf * n0(C.gills), 1, AT.gills);
   }
   return { list, L, Rc };

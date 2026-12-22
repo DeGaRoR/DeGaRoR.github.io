@@ -2317,7 +2317,7 @@ function cowlSizeToEngine(env, opt) {
 // measures. `face` the front apertures (the central one net of the spinner's disc), `scoop` the scoop's open mouth
 // inside its lip and inset, `scoopRev` 1 when its mouth is turned round (faces -z), `nacInlet` a nacelle cone's inlet
 // (G3914, faces -z), `exit` the lowered bottom's crescent at the aft edge, `gills` the side gills' slots, both sides.
-function coolOpenings(aps){
+function coolOpenings(aps,fw){
   const area=(a,b,n)=>{ if(!(a>0&&b>0)) return 0; let s=0; const N=96;
     for(let i=0;i<N;i++){ const p=superPt(i/N*TAU,a,b,n), q=superPt((i+1)/N*TAU,a,b,n); s+=p[0]*q[1]-q[0]*p[1]; }
     return Math.abs(s)/2; };
@@ -2374,7 +2374,52 @@ function coolOpenings(aps){
     out.cylInlet=2*area(ri,ri*cylVert(),cylN()); out.face+=out.cylInlet;
   }
   for(const k of ['face','scoop','scoopAlt','nacInlet','exit','gills','cylInlet']) out[k]=+out[k].toFixed(5);
+  Object.assign(out, coolRing(fw));
   return out;
+}
+
+// HEAT-NET H1b (WS-520 1 and 1b, the user 22 Dec): THE RING AND THE BAND, the cowl's way out at its firewall end.
+//   ring = the cowl's section at z = 0 AS DRAWN (surfPoint: the lowered bottom, the vertical offset, the lobes) OUTSIDE
+//          the firewall's outline - a set difference along rays from the firewall's centre (the cowl frame's origin),
+//          so a cowl wider but flatter than its firewall counts only its real gaps and never goes negative; 0 when the
+//          cowl sits at or inside its firewall.
+//   band = the cowl's aft PERIMETER x the longitudinal gap between its aft edge and the firewall (the user: "if there's
+//          a gap of say 2 cm ... that needs to be taken into account as an outlet/inlet surface too").
+//   cap  = ring + band never pass the cowl's own aft section (the air inside cannot leave by more than it has; A0 Q5).
+// `fw` (from the cage, per face): { halfW, halfH, nT, nB, gap } - the face's half-sizes and the superellipse exponents
+// fitted to its outline (_cage_cowl.js fitSection), centred on the origin. Without the half-sizes (a face off the body:
+// a nacelle, a pylon) the bench's own stub (aftMode 0) is the firewall, `gap` still read (no `fw`: 0); a tail cone
+// (aftMode 1) carries the shell on aft, so there is no aft edge: 0 and 0.
+// Returns { ring, band, perim, aftA, gap } in m2 / m.
+function coolRing(fw){
+  const NP=192, NR=360, poly=[];
+  for(let i=0;i<NP;i++) poly.push(surfPoint(i/NP*TAU,0));
+  let per=0, ar=0;
+  for(let i=0;i<NP;i++){ const p=poly[i], q=poly[(i+1)%NP]; per+=Math.hypot(q[0]-p[0],q[1]-p[1]); ar+=p[0]*q[1]-q[0]*p[1]; }
+  ar=Math.abs(ar)/2;
+  let sect=null, gap=0;
+  if(fw&&fw.halfW>0&&fw.halfH>0){
+    sect={a:fw.halfW,bT:fw.halfH,bB:fw.halfH,nT:fw.nT>0?fw.nT:2,nB:fw.nB>0?fw.nB:2,yw:0};
+    gap=Math.max(0,+fw.gap||0);
+  } else if(Math.round(P.aftMode)===0){
+    sect={a:P.aftW,bT:P.aftH*P.stubDeckH,bB:P.aftH*P.stubKeelH,nT:sqExp(P.stubSqTop),nB:sqExp(P.stubSqBot),yw:clamp(P.stubWaist,-0.85,0.85)*P.aftH};
+    gap=fw?Math.max(0,+fw.gap||0):0;
+  }
+  if(!sect) return {ring:0,band:0,perim:+per.toFixed(5),aftA:+ar.toFixed(5),gap:0};
+  const fp=[]; for(let i=0;i<NP;i++) fp.push(sectPt(i/NP*TAU,sect));
+  // the farthest crossing of the ray (c, s) from the origin with a closed outline
+  const rayR=(L,c,s)=>{ let best=0;
+    for(let i=0;i<L.length;i++){ const p=L[i], q=L[(i+1)%L.length], dx=q[0]-p[0], dy=q[1]-p[1], den=c*dy-s*dx;
+      if(Math.abs(den)<1e-12) continue;
+      const t=(p[0]*dy-p[1]*dx)/den, u=(p[0]*s-p[1]*c)/den;
+      if(t>0&&u>=0&&u<=1&&t>best) best=t; }
+    return best; };
+  let ring=0; const dphi=TAU/NR;
+  for(let i=0;i<NR;i++){ const ph=(i+0.5)*dphi, c=Math.cos(ph), s=Math.sin(ph), rc=rayR(poly,c,s), rf=rayR(fp,c,s);
+    if(rc>rf) ring+=0.5*(rc*rc-rf*rf)*dphi; }
+  let band=per*gap;
+  if(ring+band>ar&&ring+band>0){ const f=ar/(ring+band); ring*=f; band*=f; }
+  return {ring:+ring.toFixed(5),band:+band.toFixed(5),perim:+per.toFixed(5),aftA:+ar.toFixed(5),gap:+gap.toFixed(4)};
 }
 
 // THE HEADS IN THE WIND (ENGINE-COOLING 3, the user 12 Nov: "on the Client Cub the cylinder heads themselves stick out of
@@ -2403,6 +2448,6 @@ function coolHeads(R, toCowl){
   return { out:+out.toFixed(5), all:+all.toFixed(5) };
 }
 
-const COWL_API = { cutCylJoin, cylNorm, cylShape, surfPointU, buildCylinders, buildCylFillet, cylMerge, coolOpenings, coolHeads, gillsFit, buildGills, buildGrille, buildCap, buildLamps, buildBlinkers, exitAt, inExCut, TAU, P, MATERIALS, PRESETS, lerp, clamp, smooth, sqExp, superPt, angDiff, SEG, zEnd, lidRadius, spineY, bez, mkCurve, eSqAftTop, eSqAftBot, eDeckH, eKeelH, eWaist, prepareLid, seamInset, sectionAtZ, sectPt, lobeAt, surfPoint, sectF, pierceZ, equalise, prepareMesh, apertureList, fitAperture, apG, buildSurface, aftStart, fwGeom, fwLipProfile, sectNormal2, buildFirewallLip, lipProfile, buildLips, buildDetail, cowlNormalAt, loftRings, fan, buildScoop, buildAft, spinProfile, coneBaseZ, axisXY, bladePlaneZ, coneRadiusAtBlade, buildNose, naca, airfoilLoop, propGeometry, cowlFitEngine, cowlApplyEngine, cowlSizeToEngine };
+const COWL_API = { cutCylJoin, cylNorm, cylShape, surfPointU, buildCylinders, buildCylFillet, cylMerge, coolOpenings, coolRing, coolHeads, gillsFit, buildGills, buildGrille, buildCap, buildLamps, buildBlinkers, exitAt, inExCut, TAU, P, MATERIALS, PRESETS, lerp, clamp, smooth, sqExp, superPt, angDiff, SEG, zEnd, lidRadius, spineY, bez, mkCurve, eSqAftTop, eSqAftBot, eDeckH, eKeelH, eWaist, prepareLid, seamInset, sectionAtZ, sectPt, lobeAt, surfPoint, sectF, pierceZ, equalise, prepareMesh, apertureList, fitAperture, apG, buildSurface, aftStart, fwGeom, fwLipProfile, sectNormal2, buildFirewallLip, lipProfile, buildLips, buildDetail, cowlNormalAt, loftRings, fan, buildScoop, buildAft, spinProfile, coneBaseZ, axisXY, bladePlaneZ, coneRadiusAtBlade, buildNose, naca, airfoilLoop, propGeometry, cowlFitEngine, cowlApplyEngine, cowlSizeToEngine };
 if (typeof module !== 'undefined') module.exports = COWL_API;
 if (typeof window !== 'undefined') window.COWL_GEN = COWL_API;

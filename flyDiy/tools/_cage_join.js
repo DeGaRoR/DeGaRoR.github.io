@@ -827,6 +827,14 @@ function cageJoinSpec(P, M, T) {
       spec.cooling = Object.assign({ face: +co.face || 0, scoop: +co.scoop || 0, scoopAlt: +co.scoopAlt || 0, scoopRev: co.scoopRev ? 1 : 0,
                        nacInlet: +co.nacInlet || 0, exit: +co.exit || 0, gills: +co.gills || 0,
                        units: Array.isArray(co.units) ? co.units.map(u => ({ aft: u.aft ? 1 : 0, k: +u.k || 1, turned: u.scoopTurned ? 1 : 0 })) : null }, heads);
+    // HEAT-NET H1b (WS-520 1/1b): the ring (the cowl outside its firewall) and the band (aft perimeter x the gap), for the
+    // whole cowl and per unit - written only while GEN_RULES.heatNet is on, so a card's spec is byte for byte today's
+    // with it off (JOINPARITY re-captures when the flag lands)
+    if (co && typeof co === 'object' && spec.cooling && typeof GEN_RULES !== 'undefined' && GEN_RULES.heatNet) {
+      spec.cooling.ring = +co.ring || 0; spec.cooling.band = +co.band || 0;
+      if (Array.isArray(spec.cooling.units) && Array.isArray(co.units))
+        spec.cooling.units.forEach((u, i) => { const c = co.units[i] || {}; u.ring = +c.ring || 0; u.band = +c.band || 0; });
+    }
     else if (hd && typeof hd === 'object' && (P.cowlOn != null && !+P.cowlOn))
       spec.cooling = Object.assign({ face: 0, scoop: 0, scoopAlt: 0, scoopRev: 0, nacInlet: 0, exit: 0, gills: 0, units: null }, heads);
   }
