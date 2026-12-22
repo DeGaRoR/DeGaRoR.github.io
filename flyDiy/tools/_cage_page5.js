@@ -1040,7 +1040,54 @@ window.CAGE_PAGE = {
         ['fselX',     'fuel selector left', -0.60, 0.60, 0.005, { when: P => +P.crewOn }],
         ['fselY',     'fuel selector up',   -0.60, 0.80, 0.005, { when: P => +P.crewOn }],
         ['fselZ',     'fuel selector fwd',  -1.20, 1.20, 0.005, { when: P => +P.crewOn }],
+        // WS-496 (the user 22 Dec: "all options requiring inside controls are modeled ... basic options for moving"): the
+        // options' own pull knobs' places, offsets from where the crew draws them (+x the pilot's left, +y up, +z forward),
+        // each shown only with its option (the crew layer's CAGE_CREW_PULLS) and ABSENT at 0 (no saved build gains a key)
+        ['wrudX', 'water rudders knob left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('wrud'), absent: 0, dim: 'len' }],
+        ['wrudY', 'water rudders knob up',   -0.40, 0.80, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('wrud'), absent: 0, dim: 'len' }],
+        ['wrudZ', 'water rudders knob fwd',  -0.40, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('wrud'), absent: 0, dim: 'len' }],
+        ['twlockX', 'tailwheel lock knob left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('twlock'), absent: 0, dim: 'len' }],
+        ['twlockY', 'tailwheel lock knob up',   -0.40, 0.80, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('twlock'), absent: 0, dim: 'len' }],
+        ['twlockZ', 'tailwheel lock knob fwd',  -0.40, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('twlock'), absent: 0, dim: 'len' }],
+        ['dumpX', 'water dump knob left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('dump'), absent: 0, dim: 'len' }],
+        ['dumpY', 'water dump knob up',   -0.40, 0.80, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('dump'), absent: 0, dim: 'len' }],
+        ['dumpZ', 'water dump knob fwd',  -0.40, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('dump'), absent: 0, dim: 'len' }],
+        ['gearEmgX', 'gear emergency knob left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('gearEmg'), absent: 0, dim: 'len' }],
+        ['gearEmgY', 'gear emergency knob up',   -0.40, 0.80, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('gearEmg'), absent: 0, dim: 'len' }],
+        ['gearEmgZ', 'gear emergency knob fwd',  -0.40, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('gearEmg'), absent: 0, dim: 'len' }],
+        ['towX', 'tow release knob left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('tow'), absent: 0, dim: 'len' }],
+        ['towY', 'tow release knob up',   -0.40, 0.80, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('tow'), absent: 0, dim: 'len' }],
+        ['towZ', 'tow release knob fwd',  -0.40, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('tow'), absent: 0, dim: 'len' }],
         ['consoleOn', 'centre console', 0, 1, 1],
+        // WS-497 (the user 22 Dec: "the central console is useless as it is, require sizing"): its size - fitted to the
+        // cabin (the gap between the seats, 55 % up to the dash's lip, the seat back to the dash) or each set outright
+        // (0 = the fit's / the old box's), and moved fore and aft; the flap lever and the hand brake onto its top. Every
+        // row ABSENT at 0: the old 21 x 26 cm box
+        ['conFit',    'console size', 0, 1, 1, ['as drawn (21 x 26 cm)', 'fitted to the cabin'], { when: P => +P.crewOn && +P.consoleOn, absent: 0 }],
+        ['conW',      'console width',  0, 0.50, 0.005, { when: P => +P.crewOn && +P.consoleOn, absent: 0, dim: 'len' }],
+        ['conH',      'console height', 0, 0.70, 0.005, { when: P => +P.crewOn && +P.consoleOn, absent: 0, dim: 'len' }],
+        ['conL',      'console length', 0, 1.40, 0.005, { when: P => +P.crewOn && +P.consoleOn, absent: 0, dim: 'len' }],
+        ['conZ',      'console fwd',   -0.40, 0.40, 0.005, { when: P => +P.crewOn && +P.consoleOn, absent: 0, dim: 'len' }],
+        ['flapCon',   'flap lever on the console', 0, 1, 1, ['no', 'yes'], { when: P => (P => +P.crewOn && +P.flapCtl === 0 && (!window.CAGE_FLAPS_FITTED || window.CAGE_FLAPS_FITTED(P)))(P) && +P.consoleOn, absent: 0 }],
+        ['hbCon',     'hand brake on the console', 0, 1, 1, ['no', 'yes'], { when: P => (P => +P.crewOn && !!window.CAGE_CREW_HBRAKE && window.CAGE_CREW_HBRAKE(P))(P) && +P.consoleOn, absent: 0 }],
+        // WS-497: the controls' other moves and sizes (offsets: +x the pilot's left, +y up, +z forward; a size about the
+        // control's foot), each shown only with its control and ABSENT at its default (0, size 1)
+        ['flapY',     'flap lever up', -0.30, 0.60, 0.005, { when: P => +P.crewOn && +P.flapCtl === 0 && (!window.CAGE_FLAPS_FITTED || window.CAGE_FLAPS_FITTED(P)), absent: 0, dim: 'len' }],
+        ['flapS',     'flap lever size', 0.5, 2.0, 0.01, { when: P => +P.crewOn && +P.flapCtl === 0 && (!window.CAGE_FLAPS_FITTED || window.CAGE_FLAPS_FITTED(P)), absent: 1 }],
+        ['trimS',     'trim wheel size', 0.5, 2.0, 0.01, { when: P => +P.crewOn, absent: 1 }],
+        ['parkS',     'parking brake size', 0.5, 2.0, 0.01, { when: P => +P.crewOn && (!window.CAGE_CREW_PARK || window.CAGE_CREW_PARK(P)), absent: 1 }],
+        ['fselS',     'fuel selector size', 0.5, 2.0, 0.01, { when: P => +P.crewOn, absent: 1 }],
+        ['abrX',      'airbrake handle left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && +P.wgBrake > 0, absent: 0, dim: 'len' }],
+        ['abrY',      'airbrake handle up',   -0.40, 0.60, 0.005, { when: P => +P.crewOn && +P.wgBrake > 0, absent: 0, dim: 'len' }],
+        ['abrZ',      'airbrake handle fwd',  -0.60, 0.60, 0.005, { when: P => +P.crewOn && +P.wgBrake > 0, absent: 0, dim: 'len' }],
+        ['abrS',      'airbrake handle size', 0.5, 2.0, 0.01, { when: P => +P.crewOn && +P.wgBrake > 0, absent: 1 }],
+        ['hbX',       'hand brake left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_HBRAKE && window.CAGE_CREW_HBRAKE(P), absent: 0, dim: 'len' }],
+        ['hbY',       'hand brake up',   -0.40, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_HBRAKE && window.CAGE_CREW_HBRAKE(P), absent: 0, dim: 'len' }],
+        ['hbZ',       'hand brake fwd',  -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_HBRAKE && window.CAGE_CREW_HBRAKE(P), absent: 0, dim: 'len' }],
+        ['gearLX',    'gear selector left', -0.40, 0.40, 0.005, { when: P => +P.crewOn && +P.gearRetract > 0, absent: 0, dim: 'len' }],
+        ['gearLY',    'gear selector up',   -0.30, 0.30, 0.005, { when: P => +P.crewOn && +P.gearRetract > 0, absent: 0, dim: 'len' }],
+        ['skiX',      'ski box left', -0.40, 0.40, 0.005, { when: P => +P.crewOn && Math.round(+P.gearSki || 0) === 3 && !+P.gearRetract && !+P.gearFloats, absent: 0, dim: 'len' }],
+        ['skiY',      'ski box up',   -0.30, 0.30, 0.005, { when: P => +P.crewOn && Math.round(+P.gearSki || 0) === 3 && !+P.gearRetract && !+P.gearFloats, absent: 0, dim: 'len' }],
         // G331: THE FLOOR — cut from the cabin at the sill's height (+ the
         // lift); every seat, pedal and console stands on it
         ['floorOn',   'floor',          0, 1, 1],

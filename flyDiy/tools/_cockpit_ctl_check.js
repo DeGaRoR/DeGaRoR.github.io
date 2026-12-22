@@ -29,6 +29,15 @@
 //      seat; the DC-3-alike draws its second engine lever;
 //    - WS-495: the Risen and the LS4-alike, whose plates are full, draw their gear selector (edGauge_gear) - in its add-on
 //      box under the plate - and name no 'gear' in the overflow.
+//    - WS-496: the options' pull knobs, each only with its option - the water rudders' on floats, the tailwheel lock's on the
+//      DC-3-alike, the water dump's on the LS4-alike (its ballast), the emergency extension's on the Risen; none on the Cub;
+//    - WS-497: the console sized (conFit 1) to the C172's cabin - wider than the old 21 cm box, between 12 and 45 cm - and the
+//      old box at its 21 cm when the rows are absent; the flap lever on its top (flapCon 1); a size row (trimS 1.5) grows
+//      the trim wheel by half.
+// E. WS-496 - THE OPTIONS' KNOBS FIRE THE KEYS' STEPS (B's rig): the water rudders' knob steps AUTO -> UP, the tailwheel
+//    lock's unlocks, the dump's opens, the emergency extension's blows the gear down (ctl.gearEmg 1, the handle DOWN), the
+//    tow release's fires the step the page lets go of the line on; the linkage carries each knob's reading (wrDown, twFree,
+//    dump, gearEmg); the solver blows the gear down on ctl.gearEmg; Digit5 binds the emergency extension.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), argv = process.argv.slice(2), FAST = argv.includes('--fast');
@@ -49,6 +58,7 @@ const app = R('src/viewer/app.js'), join = R('tools/_cage_join.js');
     const keyOf = name => { const mp = re.exec(name); if (!mp) return null; return eval(m[2]); };   // (the key expression, run on this match)
     const want = { edCtl_throttle: 'thr', edCtl_throttle2: 'thr2', edCtl_throttle3: 'thr3', edCtl_throttle4: 'thr4', edCtl_airbrake: 'airbrake',
                    edCtl_flap: 'flap', 'edCtl_flap#2': 'flap', edCtl_brake: 'brake', edCtl_fuel: 'fuel', edCtl_trim: 'trim', 'edCtl_throttle2#2': 'thr2',
+                   edCtl_wrud: 'wrud', edCtl_twlock: 'twlock', edCtl_dump: 'dump', edCtl_gearEmg: 'gearEmg', edCtl_tow: 'tow',
                    edCtl_throttle5: null, edCtl_stick: null, edCtl_pedalL: null, edCtl_doorL: null, edCtl_throttleX: null };
     const bad = Object.keys(want).filter(n => keyOf(n) !== want[n]);
     check(!bad.length, 'every lever the hand should take is a pick, with its own key (engines 2-4, the blue handle); nothing else', bad.map(n => n + ' -> ' + keyOf(n) + ' (want ' + want[n] + ')').join(', '));
@@ -128,6 +138,43 @@ try {
   B.CK.sw.fuel = 0; B.CK.frame(1 / 60, B.sim, { t: 1 });
   check(!B.stops.some(s => s[1].running === false) && B.eng[0].running, 'a battery build: a selector at OFF never stops the motor', JSON.stringify(B.stops));
 } catch (e) { check(false, 'B (fuel) threw: ' + (e && e.stack || e).toString().split('\n').slice(0, 3).join(' / ')); }
+
+// ---- E. the options' knobs (B's rig) ----------------------------------------------------------------------------------
+console.log('E. the options\' knobs fire the keys\' steps (cockpit.js, input.js, the linkage, the solver)');
+try {
+  const { I, CK, sim } = rig(false);
+  Object.assign(sim.ctl, { wr: null, twLock: 1, dump: 0, gear: 1 });
+  const step = () => { const c = cl(sim.ctl); const ev = I.update(1 / 60, []); I.write(c); Object.assign(sim.ctl, { wr: c.wr, twLock: c.twLock, dump: c.dump, gear: c.gear, gearEmg: c.gearEmg }); return { c, ev }; };
+  step();
+  check(CK.click(pk('wrud'), 0) === true && step().c.wr === 0, 'the water rudders\' knob: AUTO -> UP (ctl.wr 0)', sim.ctl.wr);
+  CK.click(pk('wrud'), 0);
+  check(step().c.wr === 1, 'the water rudders\' knob again: DOWN (ctl.wr 1)', sim.ctl.wr);
+  check(CK.click(pk('twlock'), 0) === true && step().c.twLock === 0, 'the tailwheel lock\'s knob: unlocked (ctl.twLock 0)', sim.ctl.twLock);
+  check(CK.click(pk('dump'), 0) === true && step().c.dump === 1, 'the water dump\'s knob: open (ctl.dump 1)', sim.ctl.dump);
+  sim.ctl.gear = 0; I.sync && I.sync(sim.ctl);
+  CK.click(pk('gearEmg'), 0);
+  const ge = step().c;
+  check(ge.gearEmg === 1 && ge.gear === 1, 'the emergency extension\'s knob: blown down (ctl.gearEmg 1, the handle DOWN)', JSON.stringify({ gearEmg: ge.gearEmg, gear: ge.gear }));
+  check(CK.click(pk('tow'), 0) === true && step().ev.fired.includes('towRelease'), 'the tow release\'s knob: the towRelease step fires');
+  const Fx = rig(false);
+  delete Fx.sim.ctl.gear; Fx.I.fire('gearEmg');
+  const fc = cl(Fx.sim.ctl); Fx.I.update(1 / 60, []); Fx.I.write(fc);
+  check(!('gearEmg' in fc) && !('gear' in fc), 'a fixed gear: the emergency step writes nothing (no gear key, none given)', JSON.stringify(Object.keys(fc)));
+} catch (e) { check(false, 'E threw: ' + (e && e.stack || e).toString().split('\n').slice(0, 3).join(' / ')); }
+{
+  const act = (INP_API.ACTIONS || []).find(a => a.id === 'gearEmg'), tow = (INP_API.ACTIONS || []).find(a => a.id === 'towRelease');
+  check(!!act && act.keys && act.keys.key === 'Digit5' && !(INP_API.ACTIONS || []).some(a => a !== act && a.keys && Object.values(a.keys).includes('Digit5')),
+    'the emergency extension has its own key (Digit5, no other action on it)');
+  check(!!tow, 'the tow release is a bindable step');
+  check(/fired\.indexOf\('towRelease'\) >= 0 && typeof towOn === 'function' && towOn\(\)\) towOn\(\)\.towRelease\(\)/.test(app), 'the page lets go of the tow line on the towRelease step (app.js)');
+  const CO = require(path.join(ROOT, 'src', 'core', '50_model_codec.js'));
+  const L = CO.makeLinkage(0.1).snap({ wr: 1, twLock: 0, dump: 1, gearEmg: 1 }), L0 = CO.makeLinkage(0.1).snap({ wr: null, twLock: 1, dump: 0 });
+  check(L.wrDown === 1 && L.twFree === 1 && L.dump === 1 && L.gearEmg === 1 && L0.wrDown === 0 && L0.twFree === 0 && L0.dump === 0 && L0.gearEmg === 0,
+    'the linkage carries the knobs\' readings (wrDown, twFree, dump, gearEmg)', JSON.stringify([L.wrDown, L.twFree, L.dump, L.gearEmg, L0.wrDown, L0.twFree]));
+  const sol = R('src/core/30_solver.js');
+  check(/if \(ctl\.gearEmg && !GR\.emerg\) \{ GR\.emerg = true; ctl\.gear = 1; \}/.test(sol) && /ctl\.gear = 1; if \('gearEmg' in ctl\) ctl\.gearEmg = 0;/.test(sol),
+    'the solver blows the gear down on ctl.gearEmg (and a reset clears it)');
+}
 
 // ---- C + D: the layers ------------------------------------------------------------------------------------------------
 let SH = null, W = null;
@@ -213,6 +260,37 @@ if (!FAST) {
     check(b.has('edGauge_gear') === 1 && over && !over.includes('gear'), lab + ' (retracts, a full plate): its gear selector drawn, none in the overflow' + (L && L.gear && L.gear.under ? ' (under the plate)' : ''),
       'edGauge_gear ' + b.has('edGauge_gear') + ', overflow ' + JSON.stringify(over));
     if (k === 'ls4') check(b.has('edCtl_brake') === 0, 'the LS4-alike (the sailplane\'s drum, the blue handle\'s brake): no parking brake knob', b.has('edCtl_brake'));
+  }
+  // WS-496: the options' knobs, each only with its option
+  {
+    const cubK = cub || build(CARDS.cub);
+    const none = cubK ? ['edCtl_wrud', 'edCtl_twlock', 'edCtl_dump', 'edCtl_gearEmg', 'edCtl_tow'].filter(n => cubK.has(n)) : null;
+    check(!!none && !none.length, 'the Cub (none of the options): no option knob', JSON.stringify(none));
+    const fl = CARDS.floats && build(CARDS.floats);
+    if (fl) check(fl.has('edCtl_wrud') === 1, 'the C172 on floats: the water rudders\' knob', fl.has('edCtl_wrud'));
+    if (dc3) check(dc3.has('edCtl_twlock') === 1, 'the DC-3-alike (a lockable tailwheel): the tailwheel lock\'s knob', dc3.has('edCtl_twlock'));
+    const ls = build(CARDS.ls4);
+    if (ls) check(ls.has('edCtl_dump') === 1, 'the LS4-alike (water ballast): the water dump\'s knob', ls.has('edCtl_dump'));
+    const ri = build(CARDS.risen);
+    if (ri) check(ri.has('edCtl_gearEmg') === 1, 'the Risen (retracts): the emergency extension\'s knob', ri.has('edCtl_gearEmg'));
+  }
+  // WS-497: the console's size, a control on its top, a size row
+  if (CARDS.floats) {
+    const c0 = build(CARDS.floats, { consoleOn: 1 }), A0 = W2.CAGE_CREW && W2.CAGE_CREW.A, k0 = A0 && A0.console ? 2 * A0.console.hw : null;
+    check(k0 != null && near(k0, 0.21, 1e-9), 'the C172 with its console, rows absent: the old 21 cm box', k0);
+    const c1 = build(CARDS.floats, { consoleOn: 1, conFit: 1, flapCtl: 0, flapCon: 1 }), A1 = W2.CAGE_CREW && W2.CAGE_CREW.A, C1 = A1 && A1.console;
+    check(!!C1 && 2 * C1.hw >= 0.12 && 2 * C1.hw <= 0.45 && Math.abs(2 * C1.hw - 0.21) > 0.005, 'the console fitted to the cabin (conFit 1): its own width, 12-45 cm', C1 ? (2 * C1.hw).toFixed(3) : 'none');
+    let fy = null;
+    if (c1 && C1) c1.r.scene.traverse(o => { if (fy == null && o.name === 'edCtl_flap') { o.updateWorldMatrix(true, false); fy = new W2.THREE.Vector3().setFromMatrixPosition(o.matrixWorld).y; } });
+    const crew = c1 && c1.r.scene.getObjectByName('cageLayer:crew');
+    let cy = null;
+    if (crew && C1) { crew.updateWorldMatrix(true, false); cy = new W2.THREE.Vector3(0, C1.y, 0).applyMatrix4(crew.matrixWorld).y; }
+    check(fy != null && cy != null && Math.abs(fy - (cy + 0.040)) < 0.05, 'the flap lever on the console (flapCon 1): its pin on the box\'s top', fy != null && cy != null ? 'pin ' + fy.toFixed(3) + ', top ' + cy.toFixed(3) : 'flap ' + fy + ', top ' + cy);
+  }
+  {
+    const size = b => { let o = null; b.r.scene.traverse(q => { if (!o && q.name === 'edCtl_trim') o = q; }); if (!o) return null; const bx = new W2.THREE.Box3().setFromObject(o); return bx.isEmpty() ? null : bx.max.y - bx.min.y; };
+    const a = cub && size(cub), bb = build(CARDS.cub, { trimS: 1.5 }), b = bb && size(bb);
+    check(a != null && b != null && near(b / a, 1.5, 0.02), 'a size row (trimS 1.5) grows the trim wheel by half', a != null && b != null ? (b / a).toFixed(3) : a + ' / ' + b);
   }
   console.log('  (cards built in ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s)');
 }

@@ -651,6 +651,8 @@ function make(THREE) {
     }
     return null;
   };
+  // WS-496: the pull knobs' steps (input.js ids)
+  const PULL_STEP = { wrud: 'waterRudder', twlock: 'twLock', dump: 'dump', gearEmg: 'gearEmg', tow: 'towRelease' };
   // returns true when it took the click
   CK.click = (g, button) => {
     if (!g || !g.c) return false;
@@ -685,6 +687,8 @@ function make(THREE) {
       // WS-493: THE HAND BRAKE LEVER (brkCtl 2): a click pulls it onto its pawl, the parking brake (both mains), again
       // releases it - the knob's own state (CK.park, written to ctl.brake every frame)
       else if (g.pick === 'hbrake') { CK.park = !CK.park; did = true; }
+      // WS-496: THE OPTIONS' PULL KNOBS - each the key's own step (input.js), so the knob, the key and a binding are one
+      else if (PULL_STEP[g.pick] && INP3 && INP3.fire) { INP3.fire(PULL_STEP[g.pick]); did = true; }
       else if (g.pick === 'gear') did = CK.gearSet(null);  // GEAR-LEVER: a click throws the selector to its other end
       else if (g.pick === 'gps') {                         // G2813: a tap on the GPS's glass (gps_face.js touch)
         const GP = typeof window !== 'undefined' ? window.FLYDIY_GPS : null;

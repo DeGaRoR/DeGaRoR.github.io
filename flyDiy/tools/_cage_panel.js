@@ -2488,7 +2488,8 @@ function build(parent, A, P, pilotX) {
     let xA = null;
     for (let i = 0; i <= 80 && xA === null; i++) { const x = -L.xLim + hwA + 0.01 + i * (2 * L.xLim - 2 * hwA - 0.02) / 80; if (clear(x)) xA = x; }
     if (xA === null) xA = -0.55 * L.xLim;
-    const ag = standOn(xA, yA, 0.03);
+    // WS-497: the box's own place, offsets from that spot (skiX / skiY, ABSENT at 0)
+    const ag = standOn(xA + ((P && +P.skiX) || 0), yA + ((P && +P.skiY) || 0), 0.03);
     ag.name = 'edSwitch_ski';                          // the shed's click finds it (G305)
     skiAddonAt(ag);
   }
@@ -2562,7 +2563,9 @@ function build(parent, A, P, pilotX) {
   }
   // ---- GEAR-LEVER: the gear selector and its lamps (L.gear: placed by PANEL_GEN.placeGear, on the plate always)
   if (L.gear) {
-    const gs = standOn(L.gear.x, L.gear.y, 0.03);
+    // WS-497 (the user 22 Dec: "all inside controls have basic options for moving"): the selector's own place, offsets
+    // from the layout's (gearLX / gearLY, ABSENT at 0; the layout's keep-outs are the default's, a moved one is the user's)
+    const gs = standOn(L.gear.x + ((P && +P.gearLX) || 0), L.gear.y + ((P && +P.gearLY) || 0), 0.03);
     gs.name = 'edSwitch_gear';                         // the shed's click finds it (G305)
     let gg = gs;
     // WS-495: A FULL PLATE'S SELECTOR, in its add-on box under the plate's lower edge (PANEL_GEN.placeGearUnder): the

@@ -1293,11 +1293,20 @@ const CAGE_PARTS = [
       ['pitch & roll', ['ctlRuns', 'ctlStick', 'stickX', 'stickY', 'stickZ', 'yokeGap', 'yokeH', 'stickLen', 'stickCrank', 'steerD', 'steerRake', 'steerReach']],
       ['throttle', ['ctlThr', 'thrX', 'thrY', 'thrZ', 'thrLen']],
       ['rudder', ['ctlPed', 'pedalZ', 'pedalH', 'pedalSpread', 'pedalAngle']],
-      ['console', ['consoleOn']],
-      ['flaps', ['flapCtl', 'flapX', 'flapZ']],            // G335, T2.3 (18)
-      ['trim wheel', ['trimX', 'trimY', 'trimZ']],         // G331
-      ['parking brake', ['parkX', 'parkY', 'parkZ']],      // G2791
-      ['fuel selector', ['fselX', 'fselY', 'fselZ']],      // G2791
+      ['console', ['consoleOn', 'conFit', 'conW', 'conH', 'conL', 'conZ', 'flapCon', 'hbCon']],   // WS-497: its size
+      ['flaps', ['flapCtl', 'flapX', 'flapZ', 'flapY', 'flapS']],            // G335, T2.3 (18); WS-497
+      ['trim wheel', ['trimX', 'trimY', 'trimZ', 'trimS']],         // G331; WS-497
+      ['parking brake', ['parkX', 'parkY', 'parkZ', 'parkS']],      // G2791; WS-497
+      ['fuel selector', ['fselX', 'fselY', 'fselZ', 'fselS']],      // G2791; WS-497
+      ['airbrake handle', ['abrX', 'abrY', 'abrZ', 'abrS']],        // WS-497
+      ['hand brake', ['hbX', 'hbY', 'hbZ']],                        // WS-497
+      ['gear selector', ['gearLX', 'gearLY']],                      // WS-497
+      ['ski box', ['skiX', 'skiY']],                                // WS-497
+      ['water rudders knob', ['wrudX', 'wrudY', 'wrudZ']],   // WS-496 (only with its option)
+      ['tailwheel lock knob', ['twlockX', 'twlockY', 'twlockZ']],   // WS-496 (only with its option)
+      ['water dump knob', ['dumpX', 'dumpY', 'dumpZ']],   // WS-496 (only with its option)
+      ['gear emergency knob', ['gearEmgX', 'gearEmgY', 'gearEmgZ']],   // WS-496 (only with its option)
+      ['tow release knob', ['towX', 'towY', 'towZ']],   // WS-496 (only with its option)
       ['floor', ['floorOn']],                 // G331 (WS-010: its heights are the Cabin's)
     ] },
 

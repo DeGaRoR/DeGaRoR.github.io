@@ -10058,6 +10058,9 @@ const CAGE_HULL_ROWS = ['hullBeta', 'hullBetaBow', 'hullBetaA', 'hullStepZ', 'hu
 // the stop at 75), and a save writes the row only when it differs, so no saved build gains a key the game hashes
 // (HULL-B26: the tip's own shape - length 0 / drop 0 = the kind's own, fullness 1 = the aerofoil)
 const CAGE_DEFAULT_ABSENT = { rodOn: 1, spinOn: 1,   // (CAR-1: the rod's tube and the spinner's cone, drawn - absent at 1, as every build before them)
+  wrudX: 0, wrudY: 0, wrudZ: 0, twlockX: 0, twlockY: 0, twlockZ: 0, dumpX: 0, dumpY: 0, dumpZ: 0, gearEmgX: 0, gearEmgY: 0, gearEmgZ: 0, towX: 0, towY: 0, towZ: 0,   // (WS-496: the options' pull knobs' places, where the crew puts them)
+  conFit: 0, conW: 0, conH: 0, conL: 0, conZ: 0, flapCon: 0, hbCon: 0, flapY: 0, flapS: 1, trimS: 1, parkS: 1, fselS: 1,
+  abrX: 0, abrY: 0, abrZ: 0, abrS: 1, hbX: 0, hbY: 0, hbZ: 0, gearLX: 0, gearLY: 0, skiX: 0, skiY: 0,   // (WS-497: the controls' moves and sizes, the console's size)
   canClear: 0, certCat: 0, dashHood: 0, wgBrake: 0, wgBrakeAt: 0.30, wgBrakeLen: 0.16, wgBrakeH: 0.20, towHook: 0, instPod: 0, s1Ul: 0, finRudBelow: 0, ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, pilSnap: 1, doorStop: 75, wgStrutPil: 0, wgTipBow: 0, wgTipDroop: 0, wgTipFull: 1,
   wgTipSkid: 0, wgTipSkidH: 0.10,   // (TIP-SKID: the wingtip skid, off; its depth)
   wgFillet: 0,   // (WING-FILLET: the wing root's fillet radius, none - every build before it)

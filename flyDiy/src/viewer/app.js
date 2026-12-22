@@ -4525,7 +4525,9 @@
           // WS-493: ...and a multi-engine build's levers 2..4 (edCtl_throttle2..4, keys thr2..thr4: each its own engine's)
           // and the sailplane's blue handle (edCtl_airbrake) - drawn and moving since, never a pick (the study's census:
           // 14 cards with a lever the hand could not take, the LS4-alike's handle). Big enough to be their own pads
-          const mp = /^edCtl_(flap|brake|fuel|trim|throttle([2-4])?|airbrake)(#|$)/.exec(pt.ctl.name || '');
+          // WS-496: ...and the options' own pull knobs (the water rudders, the tailwheel lock, the dump, the gear's emergency
+          // extension, the tow release: keys wrud / twlock / dump / gearEmg / tow, the knob's pad as the brake's)
+          const mp = /^edCtl_(flap|brake|fuel|trim|throttle([2-4])?|airbrake|wrud|twlock|dump|gearEmg|tow)(#|$)/.exec(pt.ctl.name || '');
           if (mp) {
             const big = mp[1].lastIndexOf('throttle', 0) === 0 || mp[1] === 'airbrake';
             picks.push({ obj: pg, key: mp[1] === 'throttle' ? 'thr' : mp[2] ? 'thr' + mp[2] : mp[1] });
@@ -24181,6 +24183,8 @@
     if (inpEv && !inGarage && FL.ready && inpEv.fired.length) {
       if (inpEv.fired.indexOf('apToggle') >= 0) setManual(!manual, 'key');
       if (inpEv.fired.indexOf('viewNext') >= 0) flCamNext();
+      // WS-496: the tow release as a step (the cockpit's yellow knob, a binding): the page's own R key's act
+      if (inpEv.fired.indexOf('towRelease') >= 0 && typeof towOn === 'function' && towOn()) towOn().towRelease();
       // G442.3: the dash's bindable steps go to the cockpit, as a click would
       if (CK && CK.dashAction) for (const id of inpEv.fired) CK.dashAction(id);
     }

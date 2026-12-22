@@ -1967,6 +1967,9 @@ function makeSim(def, world) {
     let wow = false;
     for (let i = 0; i < n; i++) if (GW[i]) { const gh = world ? world.terrainH(p[i*3], p[i*3+2]) : 0; if (p[i*3+1] - rCe(i) - gh < 0.03) { wow = true; break; } }
     GR.wow = wow;
+    // WS-496: THE EMERGENCY EXTENSION'S HANDLE (the cockpit's red knob, the gearEmg key): ctl.gearEmg set by the hand blows
+    // the gear down as gearEmergency() does (the autopilot's door); a reset clears it with the rest
+    if (ctl.gearEmg && !GR.emerg) { GR.emerg = true; ctl.gear = 1; }
     const want = GR.emerg || ctl.gear !== 0 ? 1 : 0;
     const target = want < GR.pos && wow ? GR.pos : want;
     const rate = GR.emerg ? 1 / (GEAR_EMERG_T[RET.emerg] || 10)
@@ -3226,7 +3229,7 @@ function makeSim(def, world) {
     if ('airbrake' in ctl) ctl.airbrake = 0;   // (AIRBRAKES: the handle in)
     ctl.twLock = 1;                                  // G3800: the tailwheel lock in (a lockable wheel: straight)
     ctl.wr = null;                                   // G2480: the water rudders back to the rule
-    if (GR) { ctl.gear = 1; GR.pos = 1; GR.lift = 0; GR.emerg = false; GR.moving = 0; GR.cda = P_.fusCdA.slice(); if (WB) WB.lift = null;
+    if (GR) { ctl.gear = 1; if ('gearEmg' in ctl) ctl.gearEmg = 0; GR.pos = 1; GR.lift = 0; GR.emerg = false; GR.moving = 0; GR.cda = P_.fusCdA.slice(); if (WB) WB.lift = null;
               out.gear = 1; out.gearMov = 0; out.gearWow = 1; out.gearEmerg = 0; }   // RETRACT-1: on the ground, on its wheels
     ctl.eng = null;                                  // G194: every lever back to full
     // G348: ...AND AGAIN AT THE FIRST STEP. placeAtAerodrome rotates the

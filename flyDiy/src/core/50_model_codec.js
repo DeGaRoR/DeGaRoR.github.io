@@ -273,7 +273,10 @@ function makeLinkage(tau) {
   // G442.3: `thr0`..`thr3` ride too - each engine's own lever (the pilot's
   // throttle times ctl.eng[i]'s lever, G194's per-engine record; the pilot's
   // throttle alone when there is no record), for a twin's double throttle
-  const KEYS = ['de', 'da', 'dr', 'flap', 'thr', 'brake', 'trim', 'fuel', 'thr0', 'thr1', 'thr2', 'thr3', 'airbrake'];   // (AIRBRAKES: the plates, the blue handle)
+  // WS-496: the options' handles ride too - the water rudders' (DOWN pulled), the tailwheel lock's (OUT pulled), the dump
+  // valve's (OPEN pulled), the gear's emergency extension (pulled once) - each a 0..1 off its own ctl reading
+  const KEYS = ['de', 'da', 'dr', 'flap', 'thr', 'brake', 'trim', 'fuel', 'thr0', 'thr1', 'thr2', 'thr3', 'airbrake',   // (AIRBRAKES: the plates, the blue handle)
+                'wrDown', 'twFree', 'dump', 'gearEmg'];
   const s1 = {}, s2 = {};
   for (const k of KEYS) { s1[k] = 0; s2[k] = 0; }
   const read = (ctl, k) => {
@@ -281,7 +284,9 @@ function makeLinkage(tau) {
       const i = +k[3], e = ctl.eng && ctl.eng[i];
       return (ctl.thr || 0) * (e ? (e.on ? +e.thr : 0) : 1);
     }
-    return ctl[k] || 0;
+    if (k === 'wrDown') return ctl.wr === 1 ? 1 : 0;       // WS-496 (AUTO null, UP 0, DOWN 1)
+    if (k === 'twFree') return ctl.twLock === 0 ? 1 : 0;   // WS-496 (the lock IN 1, OUT 0)
+    return +ctl[k] || 0;
   };
   return {
     step(ctl, dt) {
