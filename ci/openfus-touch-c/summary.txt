@@ -1,4 +1,4 @@
-RUNNING (partial log)
+DONE 2026-12-22T12:42:48Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
 ARCHETYPES FAIL [4 shards: PASS PASS FAIL FAIL] | first failing line: FAIL   Caravan-alike: the circuit completes — null
   FAIL rows (4), word for word:
     FAIL   Caravan-alike: the circuit completes — null
@@ -63,7 +63,7 @@ BUILD PASS
 SKINMAT PASS
 ROLLANIM PASS
 SIMWORKER PASS
-INSTANT NO VERDICT (no section in the log: not run or cut)
+INSTANT NO VERDICT (missing GATE line)
 
 TOTALS: 41 PASS, 3 FAIL, 4 NO VERDICT, 0 SKIPPED (of 48)
 
@@ -74,3 +74,5 @@ Log section lines:
 ### GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --no-build --only=ARCHETYPES,BENCH,BENCHREPORT,BUGBATCH,CLOUD,DESIGN,EDBUGS,ENERGY,ENGCONFIG,ENGUNITS,FIT,FLOATKIT,FRAMES,GEAR,DMGGEAR,INSTANTREL,JOINPARITY,KNIFE,LIVERY10,LIVERY,LIVERYREACH,LIVERYSTROKE,LIVERYTEXT,LIVERYSTICKERS,MEDIA,NACLAG,NODUMMY,PANEL,PARKED,PARTS,PODEDITOR,PROCURE,QUADWIN,REFBLOCK,REFLOCK,SAVE,SEATS,SPITFIX,STARTER,SUBSTEP,TECH,WEARTAB,WEATHER,BUILD,SKINMAT,ROLLANIM,SIMWORKER
 ### run_gates exit 1
 ### GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=1 --no-build --only=INSTANT
+### run_gates exit 1
+### command exit 0
