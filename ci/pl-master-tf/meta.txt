@@ -1,0 +1,5 @@
+job: pl-master-tf
+sha: 28eb53644d1633992c9a4fd50a2f758dd4221a6e (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 0 batch(es) ended (auto-pushed as each ends)
+
