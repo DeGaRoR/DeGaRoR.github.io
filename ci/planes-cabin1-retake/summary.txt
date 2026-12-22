@@ -1,0 +1,4 @@
+planes-cabin1-retake: command exit 0 (build 17ad0f7f2b99 OK; _scratch_stol_retake.js --write).
+moved: 8 (cards c172, caravan, spitfire, vtail, da62, twinBush, beaver; validated build floats); every one: old core = recorded YES.
+WROTE tools/fixtures/stol_baseline.json.gz -> copied here as ci/planes-cabin1-retake/stol_baseline.json.gz (sha256 f1ecfc28c5fed038…; the original at 7fea8b8ab: 366c5132a6c3b21a…).
+retake.log whole is next to it. Built files were rebuilt in the worktree and not committed.

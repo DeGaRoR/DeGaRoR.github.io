@@ -1,0 +1,25 @@
+##### command output (stdout/stderr of the command line)
+tools/flight_core.js (5229.4 KB), index.html (21226.9 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 17ad0f7f2b99 (496 named inputs), 3200 ms
+EXIT CODE 0
+
+##### retake.log
+== cards (recorded master 1a223f427)
+c172         old core = recorded: YES | def e3738c08f2181737 -> 7cf3943003488c39 fly e97439bde5e694eb -> f35eda90daae4505 draw 9ce30458ad486c82 -> 196e79605c7c4618
+     spec cuts the old bounds made: cabin.h 1.45 -> 1.5103; cab.h 1.45 -> 1.5103
+caravan      old core = recorded: YES | def 9980b1c3f774b1ca -> 5c81b2a84cd1e3d5 fly 8fbbfbb548d2cc47 -> 7b4c27fc805db3c7 draw cd27e33998f4fd57 -> 22acc63de9d84685
+     spec cuts the old bounds made: fuselage.tailArm 6.5 -> 7.6988; cabin.len 2.6 -> 3.2035; cab.len 2.6 -> 3.2035; fuse.tailArm 6.5 -> 7.6988
+spitfire     old core = recorded: YES | def 73dfa48b937fb0f0 -> 49e36b7e273a851c fly 5f2b5d9769c11069 -> da94ec180dd0b036 draw 835aecc51cae42a1 -> c0c37d9bc382726f
+     spec cuts the old bounds made: cabin.h 1.45 -> 1.523; cab.h 1.45 -> 1.523
+vtail        old core = recorded: YES | def 5b7ad70309abea6d -> dec3b7fb422eb678 fly dbef957452119672 -> b2ad464a5564c6d4 draw 209a06cd37021fa1 -> 8ed6198500e8baf6
+     spec cuts the old bounds made: fuselage.tailArm 6.5 -> 6.9166; fuse.tailArm 6.5 -> 6.9166
+da62         old core = recorded: YES | def 9c0198ef3d7b994e -> a87a247e5d5b3b39 fly b56f87980afaad84 -> 7a0d7a55f6456be3 draw b4acf74ad3ea788a -> ae54314e16b38005
+     spec cuts the old bounds made: fuselage.tailArm 6.5 -> 6.9166; fuse.tailArm 6.5 -> 6.9166
+twinBush     old core = recorded: YES | def 6a8823beb527301d -> 273f0d262e609ee7 fly f2d45596abd1dfd4 -> a67acceefcd75226 draw 009ed682db01cd6a -> 8346650c8194e94e
+     spec cuts the old bounds made: fuselage.tailArm 6.5 -> 7.6988; cabin.len 2.6 -> 3.2035; cab.len 2.6 -> 3.2035; fuse.tailArm 6.5 -> 7.6988
+beaver       old core = recorded: YES | def 9b2633a282d8ec20 -> 97369cb20c14fe67 fly dd8f6ed54a2eb6a3 -> b233620b528d214d draw cc19ea0b862e808e -> 318cb885483836d8
+     spec cuts the old bounds made: fuselage.tailArm 6.5 -> 6.9166; fuse.tailArm 6.5 -> 6.9166
+== validated builds
+floats       old core = recorded: YES | pass Vref 113.99 km/h, Vs0 87.69, TO 211 m -> pass Vref 114.04 km/h, Vs0 87.72, TO 210 m
+     spec cuts the old bounds made: cabin.h 1.45 -> 1.5103; cab.h 1.45 -> 1.5103
+moved: 8
+WROTE /tmp/claude-0/s/037449165271/scratchpad/jobs/planes-cabin1-retake/flyDiy/tools/fixtures/stol_baseline.json.gz

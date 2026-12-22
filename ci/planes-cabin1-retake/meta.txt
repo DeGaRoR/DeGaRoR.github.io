@@ -1,0 +1,12 @@
+job: planes-cabin1-retake (from * Planes, job 1 of 3, cabin-1)
+runner: WORKER-7 (cloud)
+ref: 7fea8b8ab9a1c0a148ad340c02ae6059b0909d07 (claude/planes-cabin1-wip)
+HEAD: 7fea8b8ab9a1c0a148ad340c02ae6059b0909d07
+utc start: 2026-12-22T08:35:29Z
+utc end: 2026-12-22T08:40:07Z
+nproc: 4
+node: v22.24.0
+command (from the repo root of a worktree at HEAD, after mkdir -p ci/planes-cabin1-retake):
+  cd flyDiy && node tools/build.js && git show 8dec759d6:flyDiy/tools/flight_core.js > /tmp/old_core.js && node tools/_scratch_stol_retake.js /tmp/old_core.js --write > ../ci/planes-cabin1-retake/retake.log 2>&1
+  then: cp flyDiy/tools/fixtures/stol_baseline.json.gz ci/planes-cabin1-retake/
+note: ran alongside nine64-c's gates (2 jobs) on the same 4-CPU container
