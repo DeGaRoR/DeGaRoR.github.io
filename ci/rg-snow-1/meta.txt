@@ -1,0 +1,10 @@
+JOB rg-snow-1
+A 1e5ac706aadc72217832c6388fd6f06157c0467b (claude/snow-detail-1) HEAD=1e5ac706aadc72217832c6388fd6f06157c0467b MATCH; build build 542be416c9cb
+B b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (master b9fafbf67) HEAD=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a MATCH
+origin/master at fetch: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (note: newer than B)
+A: START 2026-12-22T17:09:18Z END 2026-12-22T17:43:51Z 
+nproc: 4
+node: v22.24.0
+build: node flyDiy/tools/build.js (uncommitted), from repo root
+A cmd (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=SPLAT,GROUNDLIB,KTX2,GREENGRASS,COVER,COVERGROW,COVERBLOCKS,FRAMECOST,WORLDRENDER,PREMISES,BLDLIGHT,LIGHT,LOOKS,MEDIA,PAVEMENT,LAWN,ROCKMAP,STAND,SNOWFLY,SNOWMUDFX,DMGSCAR,COMMITHYGIENE
+B cmd (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGSCAR,FRAMECOST,GROUNDLIB  (the gates red on A)
