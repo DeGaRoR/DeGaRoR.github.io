@@ -3,3 +3,4 @@ V7 K1.25 D1.0 pid 15543 {"n":275,"fyMax":148.0178404799722,"at":[106,"WB",0.5,0.
 V7 K1.25 D1.25 pid 16500 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.087,"node":[49,"WF"],"n":477},"float":{"max":0.1226,"node":[151,"HLK"],"n":23993}}}
 V7 K1.25 D1.5 pid 16826 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.087,"node":[49,"WF"],"n":477},"float":{"max":0.1401,"node":[151,"HLK"],"n":23518}}}
 V7 K1.25 D1.75 pid 17166 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.087,"node":[49,"WF"],"n":477},"float":{"max":0.1577,"node":[151,"HLK"],"n":29612}}}
+V7 K1.25 D2.0 pid 17471 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.087,"node":[49,"WF"],"n":477},"float":{"max":0.1755,"node":[151,"HLK"],"n":28968}}}
