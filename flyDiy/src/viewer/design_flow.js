@@ -825,7 +825,11 @@ function maybeAutoOpen() {
     // the garage boot's door only, and only while nothing has been built since the page opened (garage.js writes flydiy.wip
     // every rebuild), both read when it fires
     const late = () => { try { return (window.BOOT && window.BOOT.set && window.BOOT.set !== 'garage') || !!window.localStorage.getItem('flydiy.wip'); } catch (e) { return true; } };
-    ready.then(() => setTimeout(() => { if (!window.FLYDIY_STORY_STARTER && !career() && !late()) openBirth(); }, 400));
+    // WS-450 (the user, 21 Dec: "In a first visit, I'd want the cub latest version to be loaded, not the new plane menu"): the
+    // garage's first-visit Cub (garage.js GARAGE_FIRST_CUB_P) is the door; this chooser opens only when no Cub is coming. New
+    // Aeroplane stays one click away
+    const cubP = () => (window.GARAGE_FIRST_CUB_P && typeof window.GARAGE_FIRST_CUB_P.then === 'function') ? window.GARAGE_FIRST_CUB_P : Promise.resolve(false);
+    ready.then(() => cubP()).then(cub => { if (!cub) setTimeout(() => { if (!window.FLYDIY_STORY_STARTER && !career() && !late()) openBirth(); }, 400); }, () => {});
   } catch (e) {}
 }
 if (typeof window !== 'undefined') {
