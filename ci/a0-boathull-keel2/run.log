@@ -1,0 +1,6 @@
+FIX seawind KEEL {"mode":"joined","n":54,"med":0.05988252335025834,"p10":0.0468661463444735,"p90":0.7848608072200673,"hullY":0.005838378359498075}
+FIX pylonTractor KEEL {"mode":"joined","n":60,"med":0.0027749075323149075,"p10":-0.0025939062925053324,"p90":0.7188815998031557,"hullY":-0.010662054150984313}
+[run_gates] 0/2 jobs done · running BOATLAB 30 s, HULL 30 s
+[run_gates] 0/2 jobs done · running BOATLAB 60 s, HULL 60 s
+[run_gates] 0/2 jobs done · running BOATLAB 90 s, HULL 90 s
+[run_gates] 1/2 jobs done · running BOATLAB 120 s
