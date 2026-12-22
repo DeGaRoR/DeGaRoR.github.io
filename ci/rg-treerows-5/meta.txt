@@ -9,3 +9,5 @@ HEAD 5a1264c357137af6466e1c492ca6ba86ff76a152, checked (/workspace/wt)
 build A: ===== EXIT 0 2026-12-22T13:06:39Z
 A cmd: node tools/run_gates.js --no-build --jobs=2 --verbose --only=TREEWALK,FRAMECOST,WORLDRENDER,TREES,TREE,BIOME,STAND,COVER,COVERGROW,GREENGRASS,COMMITHYGIENE,RWYTREES
 memory kills during A: 0
+B list: none
+end: 2026-12-22T14:00:34Z

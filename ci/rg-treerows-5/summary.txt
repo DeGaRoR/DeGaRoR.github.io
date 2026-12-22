@@ -1,4 +1,4 @@
-rg-treerows-5: batch 1 (A) in 14:00:31; B next
+DONE rg-treerows-5  A: PASS 11 / FAIL 1 / NO VERDICT 0
 rg-treerows-5 (World - rocks & ground, TREE-ROWS final gates): A 5a1264c357137af6466e1c492ca6ba86ff76a152 (claude/tree-rows-1), B b280efcf1eb879d69a120e79fcc52135c5207592 (claude/tree-walk-2) only for gates red on A, FRAMECOST excepted; each built with build.js in its own checkout (not committed)
 verdicts from each gate's own GATE lines only; a gate with a killed child or no GATE line runs once more alone (--jobs=1)
 
