@@ -1,35 +1,35 @@
-JOB newcards-4 - PARTIAL (2026-12-22T08:27:59Z)
+JOB newcards-4 - PARTIAL (2026-12-22T08:35:32Z)
 LINE A: 068dba94636670754a8f6e77824a3d28b9ead2b7 (claude/newcards4-wip), HEAD checked, build b673845fad95
 LINE B: origin/master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, HEAD checked, build f78a66a730ee
 nproc 4, node v22.24.0; builds uncommitted
 cmd 1 (repo root, both lines): node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=LIVERYSTICKERS,MEDIA,PLANELISTS,PLANEFICHE,LEAVES,LIVERY,LIVERYSET,LIVERYTEXT,NAMES,CANDIDATES,NEWPLANE,FLEET,SAVE,JOIN,BUILT,COMMITHYGIENE
-  A: 2026-12-22T08:19:02Z -> 2026-12-22T08:27:17Z exit 0 | B: 2026-12-22T08:27:17Z ->  exit 
+  A: 2026-12-22T08:19:02Z -> 2026-12-22T08:27:17Z exit 0 | B: 2026-12-22T08:27:17Z -> 2026-12-22T08:35:09Z exit 0
 cmd 2 (LINE A, flyDiy/): node --max-old-space-size=4096 tools/_derived_check.js --planes 123,126 > derived.txt 2>&1   (run under timeout 5400 = the 90 min cap)
-   ->  exit 
+  2026-12-22T08:35:09Z ->  exit 
 
 gate | A | B
-LIVERYSTICKERS | PASS | (not run yet)
-MEDIA | PASS | (not run yet)
-PLANELISTS | PASS | (not run yet)
-PLANEFICHE | PASS | (not run yet)
-LEAVES | PASS | (not run yet)
-LIVERY | PASS | (not run yet)
-LIVERYSET | PASS | (not run yet)
-LIVERYTEXT | PASS | (not run yet)
-NAMES | PASS | (not run yet)
-CANDIDATES | PASS | (not run yet)
-NEWPLANE | PASS | (not run yet)
-FLEET | PASS | (not run yet)
-SAVE | PASS | (not run yet)
-JOIN | PASS | (not run yet)
-BUILT | PASS | (not run yet)
-COMMITHYGIENE | PASS | (not run yet)
+LIVERYSTICKERS | PASS | PASS
+MEDIA | PASS | PASS
+PLANELISTS | PASS | PASS
+PLANEFICHE | PASS | PASS
+LEAVES | PASS | PASS
+LIVERY | PASS | PASS
+LIVERYSET | PASS | PASS
+LIVERYTEXT | PASS | PASS
+NAMES | PASS | PASS
+CANDIDATES | PASS | PASS
+NEWPLANE | PASS | PASS
+FLEET | PASS | PASS
+SAVE | PASS | PASS
+JOIN | PASS | PASS
+BUILT | PASS | PASS
+COMMITHYGIENE | PASS | PASS
 
 FAIL rows on A (verbatim):
   (none)
 
 Rows red only on A:
-  (none; B not run yet)
+  (none)
 
 derived.txt (LINE A, --planes 123,126):
   (not run yet)
