@@ -1,7 +1,18 @@
 RUNNING dc3v3-m3: batch 1 of 1 since 2026-12-22T05:36:49Z
-PLANELISTS (not run yet)
-NEWPLANE (not run yet)
-ENGCONFIG (not run yet)
-COOL (not run yet)
+PLANELISTS PASS
+NEWPLANE PASS
+ENGCONFIG FAIL | FAIL  quad level: never wings-level on the downwind (+6 more FAIL rows in G1.log)
+COOL PASS
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 4 of 4
+totals: PASS 3 / FAIL 1 / NO VERDICT 0 / SKIPPED 0 of 4
+
+== every FAIL / NO VERDICT row, word for word:
+--- ENGCONFIG: FAIL
+   GATE ENGCONFIG: FAIL
+      FAIL  quad level: never wings-level on the downwind
+      FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+      FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+      FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+      FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+      FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+      FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
