@@ -1,0 +1,6 @@
+job reds-ws189-k250 (from * A0 REDS)
+ref 090c141611d3468125644612493d28b94db4c78d (claude/reds-ws189-probe; a probe, never to land)
+start 2026-12-22T19:24:18Z; nproc 4; node v22.24.0
+ran on WORKER-8 itself (no helper can start: session limit); a watcher kills this job if MemAvailable < 1.2 GB (a landing job runs beside it)
+worktree /workspace/wt-reds-ws189-k250; built there only, never committed
+cmd (repo root): WV=7 OUT=ci/reds-ws189-k250 KS="2.5" DS="1.0 1.25 1.5 1.75 2.0" bash ci/reds-ws189/ksweep.sh
