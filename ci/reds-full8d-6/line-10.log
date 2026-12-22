@@ -1,0 +1,5 @@
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STOL,DMGDRIVE,DMGGEAR,TAXICLEAR
+# UTC start 2026-12-22T13:38:02Z
+[run_gates] 0/7 jobs done · running DMGGEAR 30 s
+[run_gates] 0/7 jobs done · running DMGGEAR 60 s
+[run_gates] 0/7 jobs done · running DMGGEAR 90 s
