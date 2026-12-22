@@ -179,3 +179,6 @@ core tools/flight_core.js PHYSICS_V 11 GEN_CERT_V 8, 135 builds
 33 (Test copy: Twin busher 2): unsolved 0, held 0, over 1e6 N 0/731, largest 73 kN, 83.5 s
 34 (Test copy: Twin busher 3): unsolved 0, held 0, over 1e6 N 0/747, largest 62 kN, 87.1 s
 51 (Test copy: 172R on Wipline 2350, STC prop (REAL-FIGURES c172rf; retiring: what REAL-FIGURES tests for the floats is decided in ONE-CESSNA, with them)): unsolved 0, held 0, over 1e6 N 0/558, largest 106 kN, 43.1 s
+42 (Test copy: Super Petrel V0): unsolved 2 (rudRA,rudLA), held 179, over 1e6 N 0/821, largest 190 kN, 101.5 s
+31 (Test copy: flydiy-build 3): unsolved 0, held 0, over 1e6 N 0/614, largest 33 kN, 33.9 s
+57 (PC-6 Turbo Porter): unsolved 0, held 0, over 1e6 N 0/517, largest 96 kN, 32.0 s
