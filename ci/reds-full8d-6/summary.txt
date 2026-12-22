@@ -47,7 +47,22 @@ DRAGROWS PASS  [GATE DRAGROWS: PASS]
 IMPHOLD PASS  [GATE IMPHOLD: PASS]
 DMGPOD PASS  [GATE DMGPOD: PASS]
 ## line 5: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEARFALL,WATERRAMP,DMGSKINGPU,AIDS,WHEELSIZE,SIMWORKER,BENCH,DMGFPS,WATERDAMP,STAGES,KTX2,BOAT
-   (not run yet)
+GEARFALL PASS  [GATE GEARFALL: PASS]
+WATERRAMP PASS  [GATE WATERRAMP: PASS]
+DMGSKINGPU PASS  [GATE DMGSKINGPU: PASS]
+AIDS PASS  [GATE AIDS: PASS]
+WHEELSIZE PASS  [GATE WHEELSIZE: PASS]
+SIMWORKER PASS  [GATE SIMWORKER: PASS]
+BENCH PASS  [GATE BENCH: PASS]
+DMGFPS PASS  [GATE DMGFPS: PASS]
+WATERDAMP FAIL  [GATE WATERDAMP: FAIL (1)]
+    FAIL the user's Cub: no runaway cost - the median frame sinking 4.93 ms within 2 x the floating ditch's 1.48 ms
+STAGES PASS  [GATE STAGES: PASS]
+KTX2 PASS  [GATE KTX2: PASS]
+BOATLAB PASS  [GATE BOATLAB: PASS]
+OBSTACLE FAIL  [GATE OBSTACLE: FAIL]
+      FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+COOKRETRY PASS  [GATE COOKRETRY: PASS]
 ## line 6: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILOT,DMGCOMPOSITE,ENGCONFIG
    (not run yet)
 ## line 7: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,GLLOSS,SHEETWORKER,PHONEFX,DMGPAGEW,DMGOCCUPANT
@@ -73,4 +88,4 @@ DMGPOD PASS  [GATE DMGPOD: PASS]
 ## line 17: for n in 97 107 58 113 102 57 13 24; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; d
    (not run yet)
 
-COUNTS: 41 PASS / 1 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 0 SKIPPED-TIMING
+COUNTS: 53 PASS / 3 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 0 SKIPPED-TIMING
