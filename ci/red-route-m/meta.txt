@@ -1,0 +1,11 @@
+job: red-route-m (* Pilot, the A side (master) of the ROUTE red)
+ref: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master 8dec759d6, no build) in /workspace/wt
+no build, as asked (the ref as committed)
+cmd (from flyDiy/, capped at 4 h outside): node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=ROUTE
+a gate whose section shows a killed child or has no GATE line runs once more alone (--jobs=1): L01_rerun_<GATE>.log
+start: 2026-12-22T20:35:52Z
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (/workspace/wt)
+build: ===== no build: EXIT 0 (as asked)
+memory kills during the line: 0
+end: 2026-12-22T20:52:01Z

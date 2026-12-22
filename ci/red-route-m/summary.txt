@@ -1,0 +1,17 @@
+FAIL  PASS 0 / FAIL 1 / NO VERDICT 0
+red-route-m (* Pilot, the A side (master) of the ROUTE red): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master 8dec759d6, no build), no build; one line from flyDiy/ (lines.txt)
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
+
+L01 ROUTE          PASS / FAIL / FAIL
+
+== L01.log: ===== LINE 1/1 2026-12-22T20:35:53Z: node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=ROUTE -> ===== EXIT 1 2026-12-22T20:52:01Z
+  ROUTE FAIL rows, word for word:
+        FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+        FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+        FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
+
+FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:
+  ROUTE:
+      FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+      FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+      FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
