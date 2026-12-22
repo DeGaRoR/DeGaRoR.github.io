@@ -11,7 +11,7 @@
 //   the inside); a vertex beyond it by more than 2 mm is OUT. A ray that meets no skin (beyond the body's ends, a panel
 //   edge) is not judged - poke.py's "1000mm" rows.
 //   1  <plane>: no crew part out (each part out is named, with its depth, the vertices out and where)
-//   S  --selftest: one crew part moved 8 mm outboard must turn row 1 red, and the reading must find it
+//   S  --selftest: the crew part nearest the skin pushed 8 mm out along its rays must turn row 1 red, and the reading must find it
 //   node tools/_crewskin_check.js [--selftest] [--report]
 'use strict';
 const fs = require('fs');
@@ -128,9 +128,17 @@ for (const [name, build] of BUILDS) {
       if (dm > bd) { bd = dm; best = m; }
     }
     if (!best) { ok(false, `${name} selftest: a crew part to move`); continue; }
-    const moved = Object.assign({}, best, { P: best.P.map((v, i) => (i % 3 === 0 ? v + Math.sign(v || 1) * 8 : v)) });
+    // pushed 8 mm along the reading's own ray (out from the section's axis, (0, yc(z))): a part on the belly's curve
+    // pushed in x moved only 3.6 mm along its ray (thrplate-3, the floor's edge), so the move is radial, every point
+    const Q = best.P.slice();
+    for (let i = 0; i + 2 < Q.length; i += 3) {
+      const c = I.yc(Q[i + 2] / 1000); if (c == null) continue;
+      const rx = Q[i] / 1000, ry = Q[i + 1] / 1000 - c, L = Math.hypot(rx, ry); if (L < 1e-6) continue;
+      Q[i] += 8 * rx / L; Q[i + 1] += 8 * ry / L;
+    }
+    const moved = Object.assign({}, best, { P: Q });
     const o2 = partsOut(D.meshes.map(m => (m === best ? moved : m)), I);
-    ok(o2.some(r => r.m === moved && r.mm > 4), `${name} selftest: ${best.name} (its nearest point ${(bd * 1000).toFixed(1)} mm to the skin) moved 8 mm outboard is found out`, o2.length ? show(o2) : 'nothing found');
+    ok(o2.some(r => r.m === moved && r.mm > 4), `${name} selftest: ${best.name} (its nearest point ${(bd * 1000).toFixed(1)} mm to the skin) moved 8 mm out along its rays is found out`, o2.length ? show(o2) : 'nothing found');
   }
 }
 console.log('GATE CREWSKIN: ' + (fails ? 'FAIL' : 'PASS'));
