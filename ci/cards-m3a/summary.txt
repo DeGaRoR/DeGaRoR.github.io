@@ -1,66 +1,239 @@
-PARTIAL (1/52 gates finished) - cards-m3a, master 8dec759d. Rows (gate or shard): 1 SKIPPED-BROWSER, 51 NO VERDICT, 1 PASS
+DONE - cards-m3a, master 8dec759d. Rows (gate or shard): 1 SKIPPED-BROWSER, 67 PASS, 18 FAIL
 
 CARDS           | SKIPPED-BROWSER (taken out of the run: launches Chromium)
-PLANELISTS      | NO VERDICT (not finished yet)
-NEWPLANE        | NO VERDICT (not finished yet)
-ALTIPORT        | NO VERDICT (not finished yet)
-BOATLAB         | NO VERDICT (not finished yet)
-CANDIDATES      | NO VERDICT (not finished yet)
-CONTRACTS       | NO VERDICT (not finished yet)
-CREWSEATS       | NO VERDICT (not finished yet)
-DERELICT        | NO VERDICT (not finished yet)
-DERIVED         | NO VERDICT (not finished yet)
-DMGPOD          | NO VERDICT (not finished yet)
-ECON            | NO VERDICT (not finished yet)
-ENGINEDIALS     | NO VERDICT (not finished yet)
-ENGUNITS        | NO VERDICT (not finished yet)
-ENGCONFIG       | NO VERDICT (not finished yet)
-FINALCLEAR      | NO VERDICT (not finished yet)
-FLOATSCLASSIC   | NO VERDICT (not finished yet)
-FREIGHT         | NO VERDICT (not finished yet)
-INSTANT         | NO VERDICT (not finished yet)
-INSTANTREL      | NO VERDICT (not finished yet)
-JOIN            | NO VERDICT (not finished yet)
-LEAVES          | NO VERDICT (not finished yet)
-LIVERYFRAME     | NO VERDICT (not finished yet)
-MEDIA           | NO VERDICT (not finished yet)
-MISSIONFEAS     | NO VERDICT (not finished yet)
-OPENORDER       | NO VERDICT (not finished yet)
-PLANEFICHE      | NO VERDICT (not finished yet)
-PRICE           | NO VERDICT (not finished yet)
-PROCURE         | NO VERDICT (not finished yet)
-STICKERFIT      | NO VERDICT (not finished yet)
-STORY           | NO VERDICT (not finished yet)
-TAILSKIN        | NO VERDICT (not finished yet)
-TECH            | NO VERDICT (not finished yet)
-TIPROW          | NO VERDICT (not finished yet)
-LIVERYSTICKERS  | NO VERDICT (not finished yet)
-LIVERYSET       | NO VERDICT (not finished yet)
-CLIP            | NO VERDICT (not finished yet)
-FIN             | NO VERDICT (not finished yet)
-GEOPARITY       | NO VERDICT (not finished yet)
+PLANELISTS      | PASS
+NEWPLANE        | PASS
+ALTIPORT 0/4    | FAIL (2)
+ALTIPORT 1/4    | FAIL (2)
+ALTIPORT 2/4    | FAIL (4)
+ALTIPORT 3/4    | PASS
+BOATLAB         | PASS
+CANDIDATES      | PASS
+CONTRACTS       | PASS
+CREWSEATS       | PASS
+DERELICT        | PASS
+DERIVED 0/18    | PASS
+DERIVED 1/18    | PASS
+DERIVED 2/18    | PASS
+DERIVED 3/18    | PASS
+DERIVED 4/18    | PASS
+DERIVED 5/18    | PASS
+DERIVED 6/18    | PASS
+DERIVED 7/18    | PASS
+DERIVED 8/18    | PASS
+DERIVED 9/18    | PASS
+DERIVED 10/18   | PASS
+DERIVED 11/18   | PASS
+DERIVED 12/18   | PASS
+DERIVED 13/18   | PASS
+DERIVED 14/18   | PASS
+DERIVED 15/18   | PASS
+DERIVED 16/18   | PASS
+DERIVED 17/18   | FAIL
+DMGPOD          | PASS
+ECON            | PASS
+ENGINEDIALS     | PASS
+ENGUNITS        | PASS
+ENGCONFIG       | FAIL
+FINALCLEAR      | PASS
+FLOATSCLASSIC   | PASS
+FREIGHT         | PASS
+INSTANT         | FAIL (4 row(s) differ)
+INSTANTREL 0/3  | PASS
+INSTANTREL 1/3  | PASS
+INSTANTREL 2/3  | PASS
+JOIN            | PASS
+LEAVES          | PASS
+LIVERYFRAME     | PASS
+MEDIA           | PASS
+MISSIONFEAS     | FAIL (2)
+OPENORDER 0/4   | FAIL (2)
+OPENORDER 1/4   | FAIL (3)
+OPENORDER 2/4   | FAIL (1)
+OPENORDER 3/4   | FAIL (2)
+PLANEFICHE      | PASS
+PRICE           | PASS
+PROCURE         | PASS
+STICKERFIT      | PASS
+STORY           | PASS
+TAILSKIN        | PASS
+TECH            | PASS
+TIPROW          | PASS
+LIVERYSTICKERS  | PASS
+LIVERYSET       | PASS
+CLIP            | PASS
+FIN             | PASS
+GEOPARITY       | PASS
 STOL            | PASS
-DESIGNCHECK     | NO VERDICT (not finished yet)
-LOAD            | NO VERDICT (not finished yet)
-FLEX            | NO VERDICT (not finished yet)
-BENCH           | NO VERDICT (not finished yet)
-NAMES           | NO VERDICT (not finished yet)
-MUDCOAT         | NO VERDICT (not finished yet)
-MISSIONS        | NO VERDICT (not finished yet)
-PILOTCANFLY     | NO VERDICT (not finished yet)
-TAXICLEAR       | NO VERDICT (not finished yet)
-ARCHETYPES      | NO VERDICT (not finished yet)
-TAILWHEEL       | NO VERDICT (not finished yet)
-WS156           | NO VERDICT (not finished yet)
-COOL            | NO VERDICT (not finished yet)
+DESIGNCHECK     | FAIL
+LOAD            | PASS
+FLEX 0/3        | PASS
+FLEX 1/3        | PASS
+FLEX 2/3        | PASS
+BENCH           | PASS
+NAMES           | PASS
+MUDCOAT         | PASS
+MISSIONS        | PASS
+PILOTCANFLY     | PASS
+TAXICLEAR 0/4   | FAIL (9)
+TAXICLEAR 1/4   | FAIL (1)
+TAXICLEAR 2/4   | FAIL (1)
+TAXICLEAR 3/4   | PASS
+ARCHETYPES 0/4  | PASS
+ARCHETYPES 1/4  | PASS
+ARCHETYPES 2/4  | FAIL (3)
+ARCHETYPES 3/4  | FAIL (1)
+TAILWHEEL       | FAIL (1)
+WS156           | PASS
+COOL            | PASS
 
 == every GATE line, word for word
 GATE STOL: PASS
+GATE PILOTCANFLY: PASS
+GATE TAXICLEAR: FAIL (9)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: PASS
+GATE ALTIPORT: FAIL (2)
+GATE ALTIPORT: FAIL (2)
+GATE ALTIPORT: FAIL (4)
+GATE ALTIPORT: PASS
+GATE TAILWHEEL: FAIL (1)
+GATE LEAVES: PASS
+GATE FINALCLEAR: PASS
+GATE PLANELISTS: PASS
+GATE BOATLAB: PASS
+GATE MEDIA: PASS
+GATE TAILSKIN: PASS
+GATE LIVERYFRAME: PASS
+GATE STICKERFIT: PASS
+GATE LIVERYSET: PASS
+GATE LIVERYSTICKERS: PASS
+GATE INSTANT: FAIL (4 row(s) differ)
+GATE INSTANTREL: PASS
+GATE INSTANTREL: PASS
+GATE INSTANTREL: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: FAIL
+GATE CLIP: PASS
+GATE FIN: PASS
+GATE JOIN: PASS
+GATE GEOPARITY: PASS
+GATE TIPROW: PASS
+GATE DESIGNCHECK: FAIL
+GATE OPENORDER: FAIL (2)
+GATE OPENORDER: FAIL (3)
+GATE OPENORDER: FAIL (1)
+GATE OPENORDER: FAIL (2)
+GATE CREWSEATS: PASS
+GATE ENGINEDIALS: PASS
+GATE BENCH: PASS
+GATE COOL: PASS
+GATE ENGUNITS: PASS
+GATE NEWPLANE: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: FAIL (3)
+GATE ARCHETYPES: FAIL (1)
+GATE MUDCOAT: PASS
+GATE FLOATSCLASSIC: PASS
+GATE PLANEFICHE: PASS
+GATE WS156: PASS
+GATE DMGPOD: PASS
+GATE CONTRACTS: PASS
+GATE MISSIONS: PASS
+GATE MISSIONFEAS: FAIL (2)
+GATE STORY: PASS
+GATE CANDIDATES: PASS
+GATE NAMES: PASS
+GATE TECH: PASS
+GATE ECON: PASS
+GATE PRICE: PASS
+GATE PROCURE: PASS
+GATE FREIGHT: PASS
+GATE DERELICT: PASS
+GATE FLEX: PASS
+GATE FLEX: PASS
+GATE FLEX: PASS
+GATE LOAD: PASS
+GATE ENGCONFIG: FAIL
 
 == every FAIL row, word for word, by gate
+[ALTIPORT]
+  [0/4]   FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  [0/4]   FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+  [1/4]   FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+  [1/4]   6 the user's Cub HOME > w11: FAIL HOME > w11            1141 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 335.8 m / 362.6 m, clear 10.3 m (ground) | td sink 0.75 m/s, 13.8 m/s, run 43 m, off -0.4 m | fuel 25.8 L | FAULTS yield (194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821})); dent (the airframe dented); obstacle (a node inside an obstacle on 2 steps (max 1 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (453 s)
+  [1/4]   FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 1 nodes))
+  [2/4] the metal Cessna: FAIL HOME > tw_ski         1138 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 169.2 m | final 1677.8 m / 824.4 m, clear 18.4 m (ground) | td - | fuel 16.4 L | warnings lineup-timeout at 284.9 s; go-around at 673.5 s; go-around at 889.4 s | FAULTS off-strip (the landing roll left tw_ski's box); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007})); break (18 member(s) broke); prop-strike (the propeller struck (ground, t 1133.5)); dent (the airframe dented); obstacle (a node inside an obstacle on 5 steps (max 7 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (666 s)
+  [2/4]   FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+  [2/4]   FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":961,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  [2/4]   FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  [2/4]   FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
+[DERIVED]
+  [17/18]   FAIL list:106 Spitfire (WIP)
+[ENGCONFIG]
+    FAIL  quad level: never wings-level on the downwind
+    FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+    FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+    FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+    FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+    FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+    FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+[MISSIONFEAS]
+  FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+    FAIL 3d ...and stops on the stand  (913.6 m)
+[OPENORDER]
+  [0/4]   FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+  [0/4]   FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+  [1/4]   FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+  [1/4]   FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+  [1/4]   FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+  [2/4]   FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+  [3/4]   FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+  [3/4]   FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+[DESIGNCHECK]
+  VALIDATED - no FAIL row
+    FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  DESIGNCHECK: 31/32 ok, 1 FAIL
+[TAXICLEAR]
+  [0/4] FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  [0/4]   FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  [0/4]   FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [0/4]   FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [0/4]   FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [0/4]   FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [0/4]   FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [0/4]   FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [0/4]   FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [1/4]   FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  [2/4]   FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+[ARCHETYPES]
+  [2/4]   FAIL   Caravan-alike: the circuit completes — null
+  [2/4]   FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  [2/4]   FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  [3/4]   FAIL   LS4-alike: the circuit completes — capsized
+[TAILWHEEL]
+    FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
 
 == totals
   SKIPPED-BROWSER: 1
-  NO VERDICT: 51
-  PASS: 1
-  by gate (53 incl. CARDS): 1 SKIPPED-BROWSER, 51 NO VERDICT, 1 PASS
+  PASS: 67
+  FAIL: 18
+  by gate (53 incl. CARDS): 1 SKIPPED-BROWSER, 42 PASS, 10 FAIL

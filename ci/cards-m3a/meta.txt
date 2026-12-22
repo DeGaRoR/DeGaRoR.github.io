@@ -2,6 +2,7 @@ JOB cards-m3a
 SHA 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master); worktree HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 checked
 build id: build f78a66a730ee
 START 2026-12-22T18:01:23Z
+END 2026-12-22T22:19:39Z
 nproc: 4
 node: v22.24.0
 commands (repo root of the worktree):
