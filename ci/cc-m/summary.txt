@@ -34,3 +34,7 @@ GEN NO VERDICT (no section in the log: not run or cut)
 TOTALS: 0 PASS, 0 FAIL, 31 NO VERDICT, 0 SKIPPED (of 31)
 
 Log section lines:
+### WORKER-10: BETA removed from the list: GATE BETA spawns tools/plane_shot.js (headless Chromium) - a browser gate, SKIPPED-BROWSER on this node-only worker. Everything else word for word.
+### cd flyDiy && node tools/build.js
+### build exit 0
+### node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=BUILD,SAVE,COMMITHYGIENE,PLANELISTS,SPECFIX,JOINPARITY,GARAGEFIRST,UISMOKE,PLAYER,ROUNDTRIP,CANDIDATES,SAILPLANE,SKIS,SKISFLY,STOL,DRAFTING,LIVERYFRAME,LIVERYSET,ENERGYBASE,PARTS,REFBLOCK,GARAGEBUGS,EDBUGS,WIPLINE,DESIGNCHECK,INSTANT,FLEET,PRICE,HONESTY,FLOATSCLASSIC,GEN
