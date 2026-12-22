@@ -8,3 +8,4 @@ from flyDiy/ (built files never committed):
   4. git show origin/world/road-lift:flyDiy/tools/_wip/roadside/lift.js > /tmp/lift.js (road-lift @ 08413077107d05e4f40762cf446063214c9a3c6d) && node --max-old-space-size=6144 /tmp/lift.js "$PWD/tools" > ci/sidecap-1/ci-lift-cap.log
 comparison: with sidelate-1's logs (branch ac0ea8277, master 8dec759d6; claude/ci-results-sidelate-1), no new master run
 concurrency: reds-hp3t2-tc3 (TREECRASH, one shard at a time, ~1 GB) ran beside it
+end UTC: 2026-12-22T12:31:52Z

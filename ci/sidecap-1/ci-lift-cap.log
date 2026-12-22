@@ -1,0 +1,24 @@
+roads 138 vertices 3138456 raised 206139
+by distance outside the edge (m): n raised / >1 cm / >5 cm / >50 cm / max (m)
+  <= 0.25: 0 / 0 / 0 / 0 / 0.000
+  <= 0.5: 842 / 668 / 245 / 2 / 0.829
+  <= 1: 14708 / 11708 / 5824 / 290 / 1.000
+  <= 2: 33104 / 26428 / 13006 / 94 / 0.988
+  <= 3: 37639 / 29593 / 13960 / 40 / 1.000
+  <= 5: 52298 / 37446 / 13744 / 395 / 1.000
+  <= inf: 67548 / 50012 / 21993 / 1133 / 1.000
+roads by max lift: mk_r_graveyard 1 m (779 >5 cm), r3 1 m (1779 >5 cm), r5 1 m (3338 >5 cm), r21 1 m (218 >5 cm), r28 1 m (381 >5 cm), r30 1 m (551 >5 cm), r38 1 m (1219 >5 cm), r41 1 m (487 >5 cm), r45 1 m (5387 >5 cm), r48 1 m (326 >5 cm)
+TOP spots (60 m apart):
+  {"road":"mk_r_graveyard","look":"worn","w":7.4,"x":-4187.3,"z":-8426.6,"L":1,"out":7.8,"shoulder":7.8,"yGround":-5,"y0":-4.93,"y1":-3.93}
+  {"road":"mk_r_graveyard","look":"worn","w":7.4,"x":-4275.7,"z":-8280.9,"L":1,"out":6.69,"shoulder":7.8,"yGround":-5,"y0":-4.93,"y1":-3.93}
+  {"road":"r3","look":"asphalt","w":6,"x":-2772.4,"z":-7670.4,"L":1,"out":8.5,"shoulder":8.5,"yGround":39.71,"y0":39.78,"y1":40.78}
+  {"road":"r5","look":"worn","w":6.2,"x":-1093,"z":-2940.7,"L":1,"out":10,"shoulder":11,"yGround":-5,"y0":-4.93,"y1":-3.93}
+  {"road":"r5","look":"worn","w":6.2,"x":-1030.4,"z":-2936.1,"L":1,"out":5,"shoulder":11,"yGround":-4.37,"y0":-4.3,"y1":-3.3}
+  {"road":"r5","look":"worn","w":6.2,"x":-968.4,"z":-2928.2,"L":1,"out":7,"shoulder":11,"yGround":-5,"y0":-4.93,"y1":-3.93}
+  {"road":"r5","look":"worn","w":6.2,"x":-909.6,"z":-2914.5,"L":1,"out":11,"shoulder":11,"yGround":-5,"y0":-4.93,"y1":-3.93}
+  {"road":"r5","look":"worn","w":6.2,"x":-849.9,"z":-2897.5,"L":1,"out":11,"shoulder":11,"yGround":-5,"y0":-4.93,"y1":-3.93}
+  {"road":"r5","look":"worn","w":6.2,"x":-712.2,"z":-2801.9,"L":1,"out":11,"shoulder":11,"yGround":-5,"y0":-4.93,"y1":-3.93}
+  {"road":"r5","look":"worn","w":6.2,"x":-666.5,"z":-2763,"L":1,"out":9,"shoulder":11,"yGround":-5,"y0":-4.93,"y1":-3.93}
+  {"road":"r5","look":"worn","w":6.2,"x":-614.8,"z":-2731.4,"L":1,"out":7,"shoulder":11,"yGround":-5,"y0":-4.93,"y1":-3.93}
+  {"road":"r5","look":"worn","w":6.2,"x":-561.4,"z":-2699.4,"L":1,"out":10,"shoulder":11,"yGround":-5,"y0":-4.93,"y1":-3.93}
+===== lift.js exit 0 2026-12-22T12:31:52Z

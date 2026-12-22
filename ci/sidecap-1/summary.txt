@@ -40,6 +40,18 @@ PATCHWORKER    sidecap PASS (alone) | sidelate branch PASS (alone) | master PASS
 CONTACT "Jolene road side": stays CURED on sidecap (not red; red on master 8dec759d6: FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301))
 
 lift.js (road-lift's tools/_wip/roadside/lift.js on this tree) - ci-lift-cap.log:
-   pending
+   roads 138 vertices 3138456 raised 206139
+   by distance outside the edge (m): n raised / >1 cm / >5 cm / >50 cm / max (m)
+     <= 0.25: 0 / 0 / 0 / 0 / 0.000
+     <= 0.5: 842 / 668 / 245 / 2 / 0.829
+     <= 1: 14708 / 11708 / 5824 / 290 / 1.000
+     <= 2: 33104 / 26428 / 13006 / 94 / 0.988
+     <= 3: 37639 / 29593 / 13960 / 40 / 1.000
+     <= 5: 52298 / 37446 / 13744 / 395 / 1.000
+     <= inf: 67548 / 50012 / 21993 / 1133 / 1.000
+   roads by max lift: mk_r_graveyard 1 m (779 >5 cm), r3 1 m (1779 >5 cm), r5 1 m (3338 >5 cm), r21 1 m (218 >5 cm), r28 1 m (381 >5 cm), r30 1 m (551 >5 cm), r38 1 m (1219 >5 cm), r41 1 m (487 >5 cm), r45 1 m (5387 >5 cm), r48 1 m (326 >5 cm)
+   TOP spots (60 m apart):
+   ===== lift.js exit 0 2026-12-22T12:31:52Z
+   
 
-totals (sidecap): 3 FAIL, 5 PASS; RUNNING
+totals (sidecap): 3 FAIL, 5 PASS; DONE
