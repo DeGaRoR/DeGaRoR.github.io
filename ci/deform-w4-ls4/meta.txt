@@ -1,0 +1,10 @@
+job: deform-w4-ls4 (node probe, no gates)
+SHA asked: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master)
+git rev-parse HEAD (worktree, git worktree add --detach): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+build: cd flyDiy && node tools/build.js   exit code: 0   UTC 2026-12-22T20:47:42Z -> 2026-12-22T20:47:44Z   (not committed)
+run 1: cd flyDiy && node <scratch>/ls4_probe.js > probe.log 2>&1   (detached: setsid nohup ... &)   UTC 2026-12-22T20:49:21Z -> 2026-12-22T20:50:06Z   exit 0
+run 2: same command, probe with section (1c) added (= the pushed ls4_probe.js)   UTC 2026-12-22T20:50:37Z -> 2026-12-22T20:51:21Z   exit 0
+git status --porcelain after (worktree): (empty)
+nproc: 4
+node -v: v22.24.0
+the LS4 loaded: plane_lists.json n=97 "LS4-alike" D-4LS4 builds/candidates/ls4_2026-11.json, via tools/_load_build.js loadBuild then buildGen(genMigrateSpec(spec)) - as tools/glider_probe.js on claude/gliders-wip (read with git show e6f265cf7:flyDiy/tools/glider_probe.js)
