@@ -1,6 +1,6 @@
-2026-12-22T03:21:36Z
-RUNNING: a0-hp-5 since 01:09Z (line 11 of 13 again since 03:21Z: the container restarted ~03:1xZ and cut it one aeroplane in; lines 1-10 stand; DERIVED so far 20 of 21 PASS, list:106 Spitfire (WIP) FAIL)
-QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644) / 2 pl-master-tf / 3 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 4 garageids-2 / 5 labback-2 / 6 nine63-master. MOVED TO WORKER-10 (A0 Assist, 02:43Z): engrows-2-ab, dragsame-b, labmenu2-tip, cc3-b; full texts on branch claude/ci-results-w5-moved-to-w10, file ci/w5-moved-to-w10/jobs-moved-to-w10.md.
+2026-12-22T03:23:37Z
+RUNNING: a0-hp-5 since 01:09Z (line 11 of 13 again since 03:21Z after the container restart; lines 1-10 stand; DERIVED so far 20 of 21 PASS, list:106 Spitfire (WIP) FAIL)
+QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644) / 2 pl-master-tf / 3 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 4 labback-2 / 5 nine63-master. MOVED: garageids-2 to WORKER-9 (* Livery, 03:2xZ; never started here); engrows-2-ab, dragsame-b, labmenu2-tip, cc3-b to WORKER-10 (full texts on branch claude/ci-results-w5-moved-to-w10, file ci/w5-moved-to-w10/jobs-moved-to-w10.md).
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -8,8 +8,7 @@ Finished jobs:
 - RULE (A0 Assist, 21:39Z): every job starts with git fetch -q origin master:refs/remotes/origin/master (built into the job start).
 - RULE (own, 22 Dec 00:1xZ): a sharded gate is read from EVERY shard's own GATE line (bin/gatever.js); a shard with none = NO VERDICT. Corrections pushed for width-1-ab (ARCHETYPES) and nc3-node-base (OPENORDER).
 
-(last 36 of 91; every result is on its claude/ci-results-<id> branch)
-a0-c8-4 (42a820d79): DONE 12:5xZ, CABINFAR x3 PASS; 960 FAIL(1) cessna; counter-test bites
+(last 36 of 92; every result is on its claude/ci-results-<id> branch)
 rg-rockgrid-1 (c2410f7ff): DONE 13:2xZ, 8 PASS, FRAMECOST 16 + COVERGROW 1 red on base 3a90d3e17 too
 a0-small3-2 (312990b1d): DONE 14:1xZ, PLANELOAD/GARAGEBUGS/CABINFAR PASS; ROUNDTRIP 6 (1 row not on m); FRAMECOST 16 = m
 reds-taxi42d-1 (9dce0709b): DONE 14:1xZ, ENGTORQUE PASS, FLIGHTQ FAIL (1, Birdman rejected-takeoff)
@@ -45,3 +44,4 @@ engrows-1-ab CANCELLED by owner before start, 21:05Z (superseded by engrows-2-ab
 width-1-ab DONE 2026-12-21T22:08Z (4ecdcd9a1 vs master 6167a7873, 30 gates both halves: A 23P/7F, B 24P/6F after the 00:10Z CORRECTION (ARCHETYPES FAIL in shards 2-3 on both); only PROCURE differs)
 width-c7-2 DONE 2026-12-22T01:09Z (A f621667b1 vs master 28eb53644, 15 gates: both 11P/4F, same 14 FAIL rows; push 2daca8a15)
 engrows-2-ab WITHDRAWN 2026-12-22T02:5xZ -> WORKER-10 (A_b1 done here; partial on its branch)
+garageids-2 DROPPED 2026-12-22T03:2xZ -> WORKER-9 (never started here)
