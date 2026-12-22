@@ -46,7 +46,14 @@ const BUILDS = ['cub', 'jodel', 'metal', 'floats', 'twinFloats'];
 // last bits of a sine, by design (GATE DMGDETERMINISM). The 172 runs it: set 4 m up at 30 m/s it meets the GROUND on its
 // nose leg before the trunk (GATE DMGWRECK's trunk-0, 8 Dec); the Cub meets the trunk in the air and its rows stand.
 // Was: metal-t25 on/off d6723680defb/aea50092b484, metal-t0 390b95d024b3/97c68a72f870.
-const BASE = { 'cub-t25-on': '3980ffef0633', 'cub-t25-off': '5cf495852b9a', 'cub-t0-on': '5c79c5f643b4', 'cub-t0-off': 'aaa8a6439dc3', 'metal-t25-on': 'afc6683be9f2', 'metal-t25-off': '57c94f341794', 'metal-t0-on': '5a88b36e2779', 'metal-t0-off': '16863cc26460' };
+// RE-PINNED 22 Dec 2026 (REDS, hp-test-3; A0: "confirm each pin's reference is the old stepping ... re-pin with that written
+// reason"): all 8 -> AEROSTEP's core (PHYSICS_V 11: perf-aerostep-3 746863de5, the air's forces every 3rd substep in the air,
+// every substep on the ground). Why: these digests hash the whole flown physics and AEROSTEP changes every airborne step by
+// design. PROVEN: the same tree with the old stepping forced (FLYDIY_AEROSTEP = 1, a NODE_OPTIONS preload) flies all 8 to the
+// old pins exactly (W7 reds-hp3t-k1 and W10 reds-hp3-1 K=1: GATE DMGFABRIC PASS), so nothing else moved them; the new values
+// are W6 reds-hp3t2-k3's (built b84c8a8a5702). Section 5's intent is now also held on ONE core (the rows below the table:
+// ties on or disabled fly the same bits) - green on both cores. Was: 'cub-t25-on': '3980ffef0633', 'cub-t25-off': '5cf495852b9a', 'cub-t0-on': '5c79c5f643b4', 'cub-t0-off': 'aaa8a6439dc3', 'metal-t25-on': 'afc6683be9f2', 'metal-t25-off': '57c94f341794', 'metal-t0-on': '5a88b36e2779', 'metal-t0-off': '16863cc26460'
+const BASE = { 'cub-t25-on': '6bac9423cb69', 'cub-t25-off': 'edf1b40a2b4e', 'cub-t0-on': '5e2498b7046e', 'cub-t0-off': '746f4266876a', 'metal-t25-on': '7d416245bada', 'metal-t25-off': '89590b42ae30', 'metal-t0-on': 'b094394c649b', 'metal-t0-off': '601d02d202ed' };
 const CRASH = [['cub', 'trunk25'], ['cub', 'trunk0'], ['jodel', 'trunk25'], ['metal', 'trunk0']];
 const KIND = { cub: 'fabric', jodel: 'fabric', metal: 'sheet', floats: 'sheet', twinFloats: 'fabric' };
 
