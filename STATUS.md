@@ -1,9 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T16:32:57Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.33 5.63 6.77
+- State: ALIVE. Updated: 2026-12-22T16:42:38Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.16 4.35 5.53
 
 ## Running now (here)
+- reds-ws189-v-1 (* A0 REDS) ref=b557e7b12: vsweep.sh - one build, GATE OBSTACLE under WS189V=0..6 (ws189v.js preload, read first: it sets the variant and appends a trace line) -> claude/ci-results-reds-ws189-v-1
 
 ## Dropped (as the requesters asked)
 - deform-ws189-3 (CARD edcf26ae4 vs master; and its built-files branch, which I would have declined anyway): dropped before it started (Deform: OBSTACLE moved to REDS). Nothing pushed.
