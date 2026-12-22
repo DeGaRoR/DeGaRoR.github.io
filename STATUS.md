@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T13:26:03Z (UTC)
+- updated: 2026-12-22T13:31:10Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: openfus-touch-c2 (* Garage, landing card, ENGUNITS+PARKED, 1 job) + nine64-c attempt 4 (* Pilot), 2 jobs; openfus-touch-m reruns alone (INSTANT, INSTANTREL, DMGGEAR, CLOUD; --jobs=1)
-- last progress: 13:26Z nine64-c: 16/36 jobs done · running WS109/2 1354 s, WS109/3 188 s;  openfus-touch-c2 (card, FIRST):  ; openfus-touch-m reruns: ##### RERUN INSTANTREL alone, --jobs=1, timeout 10800 s (run / 
+- last progress: 13:31Z nine64-c: 16/36 jobs done · running WS109/2 1654 s, WS109/3 489 s;  openfus-touch-c2 (card, FIRST):  EXIT CODE 1; openfus-touch-m reruns: ##### RERUN INSTANTREL alone, --jobs=1, timeout 10800 s (run / 
 - queue: 
 
 ## With helpers / alongside
