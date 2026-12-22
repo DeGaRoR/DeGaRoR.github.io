@@ -1,0 +1,6 @@
+CREWLOAD FAIL | first failing line: FAIL A: it is retried on the clock (0, +2, +6 s from the first fetch)  (builds at [17520] ms, fetches at [16633,19646,23647] ms)
+  FAIL rows (2), word for word:
+    FAIL A: it is retried on the clock (0, +2, +6 s from the first fetch)  (builds at [17520] ms, fetches at [16633,19646,23647] ms)
+    FAIL SELF-TEST the mutant without the guard rebuilds on every build (the old loop) and turns A red  (mutant builds 4 in 9 s)
+
+TOTALS: 0 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIPPED (of 1)

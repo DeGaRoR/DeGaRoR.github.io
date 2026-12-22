@@ -1,0 +1,22 @@
+### [master 8dec759d6] node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=CREWLOAD
+[run_gates] 0/1 jobs done · running CREWLOAD 30 s
+=== CREWLOAD ===
+GATE CREWLOAD - a failed character retries on a clock, not on every build
+  ok   charAt skips a failed key until its retry (the CHAR_FAIL guard, once)
+  ok   A: the pilot's character was asked for (the crew layer ran, the registry in scope)  (key ch20)
+  ok   A: a key that never comes rebuilds ONCE over 9 s (G1985's settle), not on every build  (builds at [17520] ms, fetches at [16633,19646,23647] ms)
+  FAIL A: it is retried on the clock (0, +2, +6 s from the first fetch)  (builds at [17520] ms, fetches at [16633,19646,23647] ms)
+  ok   A: and it stays an undressed seat
+  ok   B: a key that lands on its retry: the settle, then ONE rebuild when it lands  (builds at [2007,4015] ms, fetches at [1161,3945] ms)
+  ok   B: and the character is ready
+  FAIL SELF-TEST the mutant without the guard rebuilds on every build (the old loop) and turns A red  (mutant builds 4 in 9 s)
+GATE CREWLOAD: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+CREWLOAD  FAIL    51.0 s
+total             51.0 s
+wall              51.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+### exit 1
