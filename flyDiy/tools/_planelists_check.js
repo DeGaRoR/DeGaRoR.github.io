@@ -76,7 +76,7 @@ const CLASSES = {
   "Cessna 172 floats (career)": ["story", "bugReports/cessnaFloatsWOrks.json", "B-CESF"],
   "Blue Plane": ["original", "builds/player/blue_plane_2026-12-20.json", "DART20"],     // (the user 20 Dec: their own design, not a recreation)
   "The Bee": ["original", "builds/player/the_bee_2026-12-21.json", "D-BEPE"],         // (the user 21 Dec: their own, after the bumblebee)
-  "Baron": ["original", "builds/player/baron_2026-12-20.json", "N915BR"],           // (the user 22 Dec: "push it in the roster"; name + reg = defaults until the user names them)
+  "Baron": ["original", "builds/player/baron_2026-12-20.json", "W670NR"],           // (the user 22 Dec: "push it in the roster"; reg = the one painted on the card, name = default until the user names it)
   "Cessna STOL": ["story", "builds/cessna_stol_2026-12-07.json", "C-STOL"],   // (the user 7 Dec, WS-233: "Yes, add it" - the short-strip Cessna, CONTRACT_DESIGNS c172stol)
   "Twin busher floats 4b": ["original", "builds/candidates/Twin_busher_floats_4b.json", "F-FORE"],
   "Ultralight twin on floats": ["original", "builds/candidates/build_v7_ultralight_2026-09-05_floats.json", "F-JTWF"],
