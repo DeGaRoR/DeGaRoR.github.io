@@ -1,4 +1,4 @@
-COUNTS 7 PASS / 1 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 4 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 10 PASS / 1 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 1 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 COMMITHYGIENE    line4  PASS
     GATE COMMITHYGIENE: PASS
@@ -16,7 +16,10 @@ SCENERYED        line4  PASS
     GATE SCENERYED: PASS
 DMGLOOK          line5  PASS
     GATE DMGLOOK: PASS
-HITBOX           line5  PENDING (line running)
-PREMCOOK         line5  PENDING (line running)
-PREMRASTER       line5  PENDING (line running)
+HITBOX           line5  PASS
+    GATE HITBOX: PASS
+PREMCOOK         line5  PASS
+    GATE PREMCOOK: PASS
+PREMRASTER       line5  PASS
+    GATE PREMRASTER: PASS
 REALBAND         line6  PENDING

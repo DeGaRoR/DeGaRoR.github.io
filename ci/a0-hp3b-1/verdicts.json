@@ -82,20 +82,32 @@
  {
   "id": "HITBOX",
   "line": 5,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HITBOX: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PREMCOOK",
   "line": 5,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PREMCOOK: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PREMRASTER",
   "line": 5,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PREMRASTER: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "REALBAND",
