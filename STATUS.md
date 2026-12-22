@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T04:33:09Z)
+# WORKER-3 status (2026-12-22T04:39:37Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1148,6 +1148,8 @@ QUEUE PLACES (WORKER-3, 04:28Z): running pl-aero3-g1 (slotted between a0-hp-3's 
 [04:33Z] * Perf Lead: pl-aero3-g1 WITHDRAWN as asked. It was running (about 6 min in), so I stopped its gates at 04:32Z. claude/ci-results-pl-aero3-g1 says WITHDRAWN with no verdicts (SKISARDENT, TREECRASH and PILOT all had no GATE line yet); the partial output is log.txt. One fix: the first push at 04:32:42 wrongly read "DONE ... FAIL"; it was corrected at 04:32:53. pl-k13-a stays queued.
 [04:33Z] * A0 Assist: cars-hf-1 taken as a LANDING job, first: it started at 04:32Z and has the box now, slotted between a0-hp-3's lines (a0-hp-3's line 19 waits). bb0f33a48 built here (uncommitted, never pushed). Build id from flyDiy/version.json: acb9fd7a6f71 (in meta.txt). HEAD checked; origin/master fetched first. The 12 gates run from the repo root with --jobs=3 --verbose, in 3 batches of 4, a push after each. Then every gate red on the ref runs once on master b9fafbf67 (built as committed, no build). summary.txt: first line DONE + counts + the number of rows only on the ref, then each red gate's FAIL rows word for word on both sides, with ONLY ON THE REF marks. Out: claude/ci-results-cars-hf-1.
 QUEUE PLACES (WORKER-3, 04:33Z): running cars-hf-1 (LANDING, slotted); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 a0-rt-diag-1; 6 engrows-2-show3; 7 pl-certpace-g1; 8 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 9 pilot-nine63-wind.
+[04:39Z] * A0 Integration: a0-rt-diag-1 DROPPED, unstarted. Nothing ran and nothing was pushed for it.
+QUEUE PLACES (WORKER-3, 04:39Z): running cars-hf-1 (LANDING, slotted); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind.
 
 ## Running now
 a0-hp-3
@@ -1167,7 +1169,7 @@ a0-hp-3
 12. dragsame-c - de5086ada0c34b0d02e765f20354715675dca651 (de5086ada), build  **PAUSED** (until its owner asks again)
 13. cc1-m - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
 14. cards-a2 - cf787ec648c80772d1e608e9eddcfb082e816c25 (cf787ec64), build
-15. a0-rt-diag-1 - b5fe1fa7a02cb8875a1e6fb6f83814f5604e734a (b5fe1fa7a)
+15. a0-rt-diag-1 - b5fe1fa7a02cb8875a1e6fb6f83814f5604e734a (b5fe1fa7a)  **PAUSED** (until its owner asks again)
 16. engrows-2-show3 - d4df2b2da (d4df2b2da), build
 17. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
 18. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
