@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy (2 jobs)
-- updated: 2026-12-22T22:04:48Z (UTC)
+- state: busy
+- updated: 2026-12-22T22:27:38Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-ws189-4ab (7edf76140 A/B, 11 gates each side) AND reds-ws189-k300 (0ee10e915 sweeps)
-- last progress: 22:04Z 4ab B side: 2/14 jobs done · running DMGSCAR 321 s; k300 started
+- running job: reds-ws189-4ab (7edf76140 A/B, 11 gates each side)
+- last progress: 22:27Z reds-ws189-k300 FINISHED; 4ab B side: 3/14 jobs done · running DMGCLUSTERS 756 s
 - queue: empty
 
 ## Finished jobs
@@ -35,6 +35,7 @@
 - reds-ws189-v0p (from * A0 REDS; a8090904a ksweep.sh WV=0 WS189P=1 KS=1, build exit 0): END 0, 5 runs D1.0-2.0: D1.0 exit 1,D1.25 exit 1,D1.5 exit 1,D1.75 exit 1,D2.0 exit 1, FAIL rows word for word in sweep.txt; trace.txt committed. out: claude/ci-results-reds-ws189-v0p @ 9e9725eec5e0
 - reds-ws189-ctl (from * A0 REDS; a8090904a, build exit 0 x2): END 0. v0 (WV=0 KS=1 D1.5): exit 1, 'FAIL a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out', wall 1.49 m/s; k2 (WV=7 KS=2.0 D1.0): exit 1, the same flank FAIL row, wall 1.46 m/s. Folders incl. trace.txt committed. out: claude/ci-results-reds-ws189-ctl @ 687fb4b64e2a
 - reds-h-pre-1 (from * A0 REDS, LANDING pre-check; 669c6b9171ad built 99a5a1a3c32a exit 0): 9 PASS, 5 FAIL, 0 NO VERDICT. PASS: INSTANT, BOOTLIFT, MICRO, ENGCONFIG, TOUR shards 2+3, ALTIPORT shard 3, HINGE, SIMWORKER-EDGES. FAIL: TOUR shard0 (1), shard1 (3), ALTIPORT shard0 (1), shard1 (2), shard2 (3) - every red row the SAME as reds-43m-1 (only wall-clock seconds in 2 phase lines differ; vs_reds-43m-1.txt). out: claude/ci-results-reds-h-pre-1 @ f2c3cf2f65eb
+- reds-ws189-k300 (from * A0 REDS; 0ee10e915 WS189P=3, builds exit 0): END 0. d (V7 K3.0 D1.0-2.0): all 5 exit 0, no FAIL row, wall 1.47 m/s. w (V7 K3.0 T0.3-0.45): all 4 ok (back 2.22 / 2.91 / 3.19 / 3.53). Both trace.txt committed. out: claude/ci-results-reds-ws189-k300 @ 8b7d97fabc4d
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
