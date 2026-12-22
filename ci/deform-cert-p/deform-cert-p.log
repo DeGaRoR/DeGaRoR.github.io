@@ -141,3 +141,7 @@ core tools/flight_core.js PHYSICS_V 11 GEN_CERT_V 8, 135 builds
 41 (Super Petrel LS): unsolved 0, held 0, over 1e6 N 104/845, largest 2294 kN, 90.4 s
 53 (Ruckus Solo 103): unsolved 0, held 0, over 1e6 N 0/383, largest 9 kN, 29.9 s
 54 (Ruckus Back-Country): unsolved 0, held 0, over 1e6 N 0/383, largest 16 kN, 17.4 s
+47 (Carbon Cub SS): unsolved 0, held 0, over 1e6 N 0/395, largest 17 kN, 18.4 s
+50 (Cessna 172): unsolved 0, held 0, over 1e6 N 0/495, largest 52 kN, 27.5 s
+61 (Electric trainer): unsolved 6 (rollR,rollL,rudRA,rudLA,impactNoseL,impactNoseR), held 375, over 1e6 N 0/508, largest 58 kN, 43.3 s
+4 (Cessna 172 floats (career)): unsolved 0, held 0, over 1e6 N 0/543, largest 65 kN, 38.9 s
