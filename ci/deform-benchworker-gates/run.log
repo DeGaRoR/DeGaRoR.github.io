@@ -87,3 +87,17 @@ GATE RODROW: PASS
 [run_gates] 5/16 jobs done · running ULTRALIGHT 1078 s, ACCEPT 30 s
 [run_gates] 5/16 jobs done · running ULTRALIGHT 1108 s, ACCEPT 60 s
 [run_gates] 5/16 jobs done · running ULTRALIGHT 1138 s, ACCEPT 90 s
+[run_gates] 5/16 jobs done · running ULTRALIGHT 1168 s, ACCEPT 120 s
+[run_gates] 5/16 jobs done · running ULTRALIGHT 1198 s, ACCEPT 150 s
+[run_gates] 5/16 jobs done · running ULTRALIGHT 1228 s, ACCEPT 180 s
+=== ULTRALIGHT ===
+  ok   G the kit billed ultralight: +2.04 kg on the gear's row (GEN_RULES.ulGear.retractKg 2)
+  ok   G it flies as a retract: params.retract with the tail wheel fixed (fixedTw true), the sim's gear present
+GATE ULTRALIGHT: PASS
+=== SAILPLANE ===
+  ok   C 170 L in the wings (wingRoot 140, wingPanel 30), dumped in 3.4 min
+  ok   C 30 s at 300 m with the valve open: finite true, the water 170.0 -> 145.0 kg
+GATE SAILPLANE: PASS
+[run_gates] 6/16 jobs done · running ACCEPT 210 s, BENCHTORN 19 s
+[run_gates] 6/16 jobs done · running ACCEPT 240 s, BENCHTORN 49 s
+[run_gates] 6/16 jobs done · running ACCEPT 270 s, BENCHTORN 79 s

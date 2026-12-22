@@ -7,8 +7,8 @@ ENGCONFIG NO VERDICT (no section in the log: not run or cut)
 LIGHTWING PASS
 POD NO VERDICT (no section in the log: not run or cut)
 RODROW PASS
-SAILPLANE NO VERDICT (no section in the log: not run or cut)
-ULTRALIGHT NO VERDICT (no section in the log: not run or cut)
+SAILPLANE PASS
+ULTRALIGHT PASS
 WILGAGEAR NO VERDICT (no section in the log: not run or cut)
 BENCH NO VERDICT (no section in the log: not run or cut)
 PHYSPAGES NO VERDICT (no section in the log: not run or cut)
@@ -16,7 +16,7 @@ SHEETWORKER NO VERDICT (no section in the log: not run or cut)
 BENCHTORN NO VERDICT (no section in the log: not run or cut)
 COMMITHYGIENE NO VERDICT (no section in the log: not run or cut)
 
-TOTALS: 2 PASS, 0 FAIL, 14 NO VERDICT, 0 SKIPPED (of 16)
+TOTALS: 4 PASS, 0 FAIL, 12 NO VERDICT, 0 SKIPPED (of 16)
 
 Log section lines:
 ### SHEETWORKER RUNS (run_gates gives it no --browser: node, worker_threads). SKIPPED-TIMING: BENCHTIME (a timing gate), DMGCERTCOST (a cost gate: a wall-clock ceiling + a headless-Chromium part). ACCEPT and DMGCERT run; one wall-clock row each (ms < 50), flagged. DECLINED: the commit of the built files and the push of claude/deform-benchworker-built (this worker never commits or pushes built files).
