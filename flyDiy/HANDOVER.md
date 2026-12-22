@@ -322913,3 +322913,29 @@ row is red on the old source. Nothing drawn or planted changes; no setting chang
 - The user, 21 Dec, a laptop's first visit: "In a first visit, I'd want the cub latest version to be loaded, not the new plane menu." The garage already stood the plane list's Cub (row 1) on a fresh profile (BETA-TRIAGE, 3 Dec), but the first-launch chooser (new_plane.js, which holds the render loop) opened over it 400 ms after the boot.
 - Now garage.js sets window.GARAGE_FIRST_CUB_P at once on a fresh profile (true: the Cub is coming; false: no list, no row 1, a build saved meanwhile) and design_flow.js's first-launch door opens the chooser only on false. New Aeroplane stays one click away; the story starter, a career and NEWPLANE-LATE still keep it shut as before. ?newplane=1 asks for the Cub as ?firstcub=1 does. A plane list silent for 8 s (a stalled fetch) counts as no Cub: the chooser opens, and a late list stands no Cub under it (Assist).
 - GATE NEWPLANE 5 (new): both blocks lifted from the source and run on stubs. A first visit and a rig with ?newplane=1: the Cub, the chooser closed; no row 1 in the list, or a list that never answers: the chooser opens. On master 28eb53644 the first two are red (the Cub and the chooser both; the rig neither Cub nor closed chooser).
+
+## NEW-CARDS-4: THE USER'S BLUE PLANE, THE BEE AND BARON JOIN THE ROSTER (* Livery, 22 Dec 2026; the user 20-22 Dec)
+- ROWS: 123 Blue Plane (DART20, a twin-boom pusher, Rotax 916), 125 The Bee (D-BEPE, Rotax 915, 6.5 m span) and 126 Baron (W670NR, a light twin, two Rotax 915s on wing mounts), list "original", all three official. The cards are the user's json byte for byte (the Baron less its flight log and blueprint block, which stay private). Row 124 (the DC-3 v3) left this cut: the user's newest DC-3 goes to row 12 in A0's fork ("keep the NC number").
+- THE BARON, AS DRAWN (the user 22 Dec: "Baron as drawn, keep its true certificate"): steel wing, centre section removed. Its CERTIFICATE IS UNDER REVIEW (WS-505): the bench check (genLoadStatic, damage layer on) says BROKE UP at 2.2 g, the left engine mount's tube (CGE-WF) first, but Deform's force probe shows fitting #310 carries only 1.7 kN there (limit 49.5 kN): it looks like a false break in the bench check itself (the capped re-solve / a zero-travel fitting strain); Deform owns the fix (probe deform-capped310-a). The fiche page reads "HELD - over yield, broke at 5.96 g" (the stepped rig, 66c genFicheLoad, no member limits). The card ships as drawn either way. The determinate wing mount (WS-404: the wing first, at 2.6 g) is NOT on this cut - held for the strutted-wing case (the Lazair) and GATE WINGMOUNT.
+- REGISTRATION: the Baron's is the one painted on the user's card (W670NR); its name "Baron" is the lane's default until the user names it.
+- PICTURES: thumbs + heroes (list_123/125/126), fiches + physics (list_126 baked on this tree, A0's GPU slot 22 Dec 08:21: take-off 382 m). Card gates: the cloud roster-cards table (the cards vs the same tree without them).
+## NEW-CARDS-5 (WS-517, 22 Dec): THE USER'S DART 40 JOINS AS ROW 124; ROWS 123 + 124 ARE "DART 20" AND "DART 40"
+- The user (22 Dec 14:10, the second time they asked): "I don't see the red dart 40, only the blue dart 20." Their Blue
+  Plane 4 card (20 Dec) was HELD on 21 Dec on its cooling (the bench then: 0.66 x the air at 38 C, IO-550) and the
+  question never reached them; it sat on claude/newcards3-bp4-local (064cffbd9, now pushed). A0 for the user (22 Dec,
+  "default to all your questions"): AS DRAWN, the user's design untouched; the real fix is the cooling revamp
+  (* Engines · heat, WS-520) and the scoop list (WS-518).
+- The user (22 Dec 14:20): "Blue Plane should be called dart 20 and blue plane 4 dart 40". A name change only: each
+  card's "name" fields, the plane list, GATE PLANELISTS' table keys. File paths and registrations (DART20, DART40)
+  stay; each card is otherwise the user's json byte for byte.
+- Row 124 "Dart 40" (list "original", reg DART40, builds/player/blue_plane_4_2026-12-20.json): the official order
+  123, 124, 125, 126 (only add).
+- ITS COOLING, today's code: cool.climb FAIL 0.66 x the air needed (limit: the outlet, its pusher face round the
+  spinner), cool.taxi WARN 0.69. cool.climb is a SAFE-tier row: the bench reads "FLIES, BUT THE DESIGN FAILS", the
+  airworthiness certificate is WITHHELD and the commercial one fails. It flies. The Dart 20: cool.climb WARN 1.04
+  (certified, with a note).
+- GATE LIVERYSTICKERS: the Dart 40 wears one sticker of its own (vn1), in the table beside the Dart 20 and the Baron
+  (a card-only red, fixed there, nothing re-pinned).
+- PICTURES: thumbs + heroes + fiches + physics for list_123 (its new name) and list_124, on this tree built (A0's GPU
+  slot 22 Dec 14:53): Dart 40 HELD - over yield, breaks at 6.36 g; Dart 20 5.94 g. The built files are newcards-4's
+  byte for byte (b673845fad95: the plane list and the cards are not build inputs).
