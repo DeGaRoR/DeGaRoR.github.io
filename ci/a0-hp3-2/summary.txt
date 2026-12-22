@@ -1,4 +1,4 @@
-COUNTS 90 PASS / 6 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 22 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 90 PASS / 7 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 21 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 PACKINPUTS       line4  PASS
     GATE PACKINPUTS: PASS
@@ -208,9 +208,25 @@ CLOCKBAKE        line11  PASS
     GATE CLOCKBAKE: PASS
 DMGHEAL          line11  PASS
     GATE DMGHEAL: PASS
-SIMDIVERGE       line12  PENDING
-PATCHWORKER      line12  PENDING
-FRAMECOST        line12  PENDING
+SIMDIVERGE       line12  PENDING (line running)
+PATCHWORKER      line12  PENDING (line running)
+FRAMECOST        line12  FAIL
+    GATE FRAMECOST: FAIL (15)
+    row:   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    row:   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    row:   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    row:   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+    row:   FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+    row:   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+    row:   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+    row:   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    row:   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    row:   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    row:   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+    row:   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+    row:   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+    row:   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+    row:   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 SKISFLY          line13  PENDING
 GLIDE            line13  PENDING
 TERRAINMATCH     line13  PENDING
