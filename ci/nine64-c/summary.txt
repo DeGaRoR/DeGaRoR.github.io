@@ -90,7 +90,12 @@ ALTIPORT FAIL  [0/4 FAIL, 1/4 FAIL, 2/4 FAIL, 3/4 FAIL]  ((exit code 1); (exit c
       FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":3911,"sink":-2.08,"V":29.8,"offCentre":8.7,"pastAim":169,"k":1,"three":false,"onStrip":false,"tdIn":179,"stopLeft":-3756}, faults off-strip: the landing roll left tw_ski's box)
       FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.9 m MSL, 1677.1 m out)
       FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)b: the run fits the 333.7 m strip from its top end with 10 m to spare (the pilot lines up 36 m below the top: Pilot's)  (327.4 m)
-UNIFY PENDING (not printed yet)
+UNIFY FAIL  [0/4 FAIL, 1/4 FAIL, 2/4 FAIL, 3/4 FAIL]  ((exit code 1); (exit code 1); (exit code 1); (exit code 1))
+    FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+    FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+    FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+    FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
 RADIALDIV NO VERDICT  (no GATE line, (exit code null))
     -- last lines:
     [run_gates] 9/36 jobs done · running TOUR/3 884 s, UNIFY/0 375 s
@@ -101,12 +106,12 @@ RADIALDIV NO VERDICT  (no GATE line, (exit code null))
     [run_gates] 9/36 jobs done · running TOUR/3 1034 s, UNIFY/0 526 s
     [run_gates] 9/36 jobs done · running TOUR/3 1064 s, UNIFY/0 556 s
     [run_gates] 9/36 jobs done · running TOUR/3 1094 s, UNIFY/0 586 s
-GLIDE PENDING (not printed yet)
+GLIDE PASS  [0/4 PASS, 1/4 PASS, 2/4 PASS, 3/4 PASS]
 PILOTMATRIX PENDING (not printed yet)
 WS087 PENDING (not printed yet)
 WS109 PENDING (not printed yet)
-SKIS PENDING (not printed yet)
-SKISFLY PENDING (not printed yet)
+SKIS PASS
+SKISFLY PASS
 JOIN PENDING (not printed yet)
 JOINPARITY PENDING (not printed yet)
 DESIGNCHECK PENDING (not printed yet)
@@ -114,6 +119,6 @@ SPECFIX PENDING (not printed yet)
 ARCHETYPES PENDING (not printed yet)
 MISSIONS PENDING (not printed yet)
 DMGTYRE PENDING (not printed yet)
-TESTFIELD PENDING (not printed yet)
+TESTFIELD PASS
 
-totals: 0 PASS, 2 FAIL, 1 NO VERDICT, 0 SKIPPED, 15 PENDING (run still going) of 18
+totals: 4 PASS, 3 FAIL, 1 NO VERDICT, 0 SKIPPED, 10 PENDING (run still going) of 18
