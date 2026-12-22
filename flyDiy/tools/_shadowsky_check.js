@@ -219,7 +219,8 @@ const SN = new Function('THREE', src('src/viewer/shadow_near.js') + '\nreturn SH
   ok(/const coverWanted = \(\) => !\(world && world\.island\) \|\| COVER\.island === 'on';/.test(rw) && /if \(!coverWanted\(\)\) \{ COVER\.on\.value = 0;/.test(rw) && /island: 'off' \}/.test(rw), '4 render_world: the canopy cover pass is off on an island by default');
   ok(/userPaused = !running;/.test(app) && /window\.FLYDIY_HELD = !inGarage && !running && userPaused;/.test(app), '4 app: FLYDIY_HELD is the Pause button\'s');
   ok(/window\.FLYDIY_HELD\) \? 0 :/.test(rw) && /premTramLast && !\(typeof window !== 'undefined' && window\.FLYDIY_HELD\)/.test(rw), '4 render_world: the sea, the sway and the premises\' wall clock hold while paused');
-  ok(/turned > turnLim/.test(wa) && /margin \};/.test(wa) && /Math\.atan\(tv \* G\)/.test(wa), '4 water: the capture has a guard band; a turn re-captures only near its edge');
+  // (home30, 20 Dec 2026: the capture is drawn in parts, so its pose and margin wait in the parts' record and become the shown one's at the end - both ends are read)
+  ok(/turned > turnLim/.test(wa) && /const turnLim = Math\.max\([^\n]*0\.8 \* \(L\.margin \|\| 0\)\);/.test(wa) && /last: \{[^\n}]*wy: waterY, margin \}/.test(wa) && /MIR\.last = P\.last/.test(wa) && /Math\.atan\(tv \* G\)/.test(wa), '4 water: the capture has a guard band; a turn re-captures only near its edge');
   const gx = src('src/viewer/gfx_settings.js');
   ok(/near: \{ on: true, map: 2048, far: false, world: false \}/.test(gx) && /worldShadow: sh\.world !== false/.test(gx) && /sun\.shadow\.camera\.layers\.set\(SUNW\.on \? SHADOW_NEAR\.FAR_LAYER : SUNW\.EMPTY\)/.test(rw) && /SUNW\.dirty \|\| \(SUNW\.on && /.test(rw), '4 shadows near: the sun keeps casting (no relink), its camera on an empty layer, its map drawn once - the craft map alone');
   ok(/if \(RZ\) mc\._reversedDepth = true;/.test(wa), '4 water: the mirror camera is reversed before its first draw (three would recompute its projection and wipe the clip)');
@@ -286,7 +287,10 @@ const SN = new Function('THREE', src('src/viewer/shadow_near.js') + '\nreturn SH
   ok(!empty.far && empty.v1 === 'craft,hangar' && /craft/.test(empty.v0) && hidden() === 'none' && N.FARH.empty > 0, '5 G1126: a far camera on an empty layer draws nothing (the \'near\' tier); the near map as before; all shown again', `far ${empty.far || 'nothing'}, v1 ${empty.v1}, hidden ${hidden()}`);
   N.S.farEmpty = false; const drew = frame(true, near); N.S.farEmpty = true;
   ok(drew.far === was.far, '5 G1126 (as it was, farEmpty off): the empty layer filtered nothing - the whole world into the far map', 'far ' + drew.far);
-  ok(/if \(window\.SHADOW_NEAR && SHADOW_NEAR\.hook\) SHADOW_NEAR\.hook\(renderer\);/.test(src('src/viewer/app.js')), '5 G1125: app.js hooks the renderer\'s shadow pass');
+  // (REDS, 19 Dec 2026: WS-391, the user's bare phone field, has no near shadow map - its sun casts none - so that ONE page skips the
+  // hook, by that ONE switch; on every other page the hook is unconditional, as before. The field is held to casting no shadow)
+  ok(/if \(window\.SHADOW_NEAR && SHADOW_NEAR\.hook(?: && !PHONE_FLY)?\) SHADOW_NEAR\.hook\(renderer\);/.test(src('src/viewer/app.js')), '5 G1125: app.js hooks the renderer\'s shadow pass (every page but the phone\'s bare field)');
+  ok(/const PHONE_FLY = \(\(\) => \{ try \{ return !!\(window\.PROFILE && window\.PROFILE\.flight\); \}/.test(src('src/viewer/app.js')) && /sun\.castShadow = false;/.test(src('src/viewer/render_field.js')) && !/castShadow = true/.test(src('src/viewer/render_field.js')), '5 WS-391: the page that skips the hook is the phone\'s flight page alone, and its field casts no shadow');
 }
 
 // ---- 6 G1359.1: THE NEAR UNIFORMS ARE BOUND, NOT THREE'S CLONE ---------------------------------------------------

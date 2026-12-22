@@ -224,6 +224,30 @@
       (typeof location !== 'undefined' && /[?&]keepframe=1(&|$)/.test(location.search || '')) ? { preserveDrawingBuffer: true } : {},
       RZ ? { reversedDepthBuffer: true } : { logarithmicDepthBuffer: true }));
   const TSL_ON = !!renderer.isWebGPURenderer;
+  // SOLID-FIRST (A0, 20 Dec 2026; the user: '30 FPS comfortable at home'): ORDER_NOTE's rule (render_world.js) for everything nobody gave an
+  // order. The trees, the cover and the aeroplane say renderOrder -1 (occluders before the ground); the houses, the hangars, the props, the
+  // stones and the runway's fixtures stood at the default 0, after it: every ground pixel behind them was shaded first (HOME looking north,
+  // 5120 x 1440: 38.8 -> 35.2 ms of GPU). An opaque thing at 0 that tests and writes the depth sorts with the occluders; what lies ON the
+  // ground (a polygon offset, no depth write, transparent) and whatever asked for an order of its own stay where they were. Inside a material
+  // the nearest first, by the distance to its sphere: three's z is the mesh's ORIGIN, which is the world's for every merged mesh.
+  // The depth test decides the picture, not the order: the same pixels. ?solidfirst=0 = before.
+  const SOLID_FIRST = !(typeof location !== 'undefined' && /[?&]solidfirst=0(&|$)/.test(location.search || ''));
+  const solidSort = (() => {
+    let eye = null, v = null;
+    const prep = s => {   // (a render item is pooled: read once a frame, per object)
+      const m = s.material, o = s.object, b = o.boundingSphere || (s.geometry && s.geometry.boundingSphere); v = v || eye.clone();
+      s.sfF = renderer.info.render.frame; s.sfO = o;
+      s.sfK = s.renderOrder === 0 && m.depthWrite && m.depthTest && !m.polygonOffset && !m.stencilWrite && m.colorWrite !== false ? -1 : s.renderOrder;
+      if (b && b.radius > 0) s.sfD = Math.max(0, v.copy(b.center).applyMatrix4(o.matrixWorld).distanceTo(eye) - b.radius); else s.sfD = v.setFromMatrixPosition(o.matrixWorld).distanceTo(eye);
+    };
+    const sort = (s, t) => {
+      const f = renderer.info.render.frame; if (s.sfF !== f || s.sfO !== s.object) prep(s); if (t.sfF !== f || t.sfO !== t.object) prep(t);
+      return s.groupOrder - t.groupOrder || s.sfK - t.sfK || s.material.id - t.material.id || (s.materialVariant || 0) - (t.materialVariant || 0) || s.sfD - t.sfD || s.id - t.id;
+    };
+    sort.eye = p => { eye = p; };
+    return sort;
+  })();
+  if (typeof window !== 'undefined') window.FLYDIY_SOLIDFIRST = { on: SOLID_FIRST, sort: solidSort, set: b => renderer.setOpaqueSort(b ? solidSort : null) };
   if (typeof window !== 'undefined') { window.FLYDIY_TSL_ON = TSL_ON; window.FLYDIY_RENDERER = renderer; }   // the graphics menu's tone/exposure rows drive it
   // THE PERF LAB'S SWITCHES (PERF-LEAD, 22 Nov 2026). Each is OPT-IN by the URL and changes nothing without it: one
   // question each for a same-build A/B on the box (tools/perf/load_matrix.sh), not features.
@@ -443,6 +467,7 @@
   // fog wall; an island shows its whole geometry - the far mesh is the asset at
   // eps 4 - and the logarithmic depth buffer makes 100 km free
   const camera = new THREE.PerspectiveCamera(46, 1, 0.5, (typeof window !== 'undefined' && window.ISLAND_BOOT) ? 100000 : 7000);
+  solidSort.eye(camera.position); if (SOLID_FIRST && !TSL_ON && renderer.setOpaqueSort) renderer.setOpaqueSort(solidSort);   // SOLID-FIRST, above
   // G1370 (UI-LAYER): the eye is the ONE camera that sees the in-world helpers (ui_layer.js) - the mirror, the probes
   // and the bakers are born blind to them; photo mode (shotSet) takes the layer off again
   const UIL = (typeof UI_LAYER !== 'undefined') ? UI_LAYER : null;
@@ -5393,6 +5418,7 @@
   // recorder's 'diverged' event says what broke (endFlight). One pass over the nodes a frame; FLYDIY_NANGUARD_OFF: the old page
   const POSE_MAX = 1e7;
   const poseLast = { t: null, v: null };              // the last sound frame of the flight: its time, the CG's speed (the recorder's line)
+  let poseHeld = false;                               // this frame's pose is the held one (poseModel): the cabin's switch holds with it
   function poseSound() {
     const p = sim && sim.p;
     if (!p || window.FLYDIY_NANGUARD_OFF) return true;
@@ -5406,7 +5432,8 @@
     // a generated model keeps posing in Frame mode: mode 2 hides the covering
     // and shows the tube truss, which is still the same rigged mesh
     if (!model || (skinMode === 2 && !model.gen)) return;
-    if (!poseSound()) return;                           // POSE-HOLD
+    poseHeld = !poseSound();
+    if (poseHeld) return;                               // POSE-HOLD
     if (!inGarage && !model.restBaked) restBake();      // G2750: the first flight frame, before its pose writes
     // G179: THE POSE IS PINNED TO THE STRUCTURE. `cg` here is sim.bodyOrigin()
     // — the firewall ring, the datum the axes are already taken from — not
@@ -6962,6 +6989,15 @@
     wsWreck(D, K, o);                                     // WING-STRUCTURE: the wing's inside, at its first broken member
     for (const s2 of model.wsRigs || []) groups.push([s2, null, s2.posAttr, s2.base, null, false]);
     for (let i = groups.length - 1; i >= 0; i--) if (groups[i][0].wreckGone) groups.splice(i, 1);   // (a part gone loose: DMG-D4b's debris)
+    // WRECK-REST (20 Dec): A TEAR SAMPLE NO FRAME WILL READ IS LET GO. The records are read group by group below; one whose part
+    // left the groups (wreckHide takes a loose part off its list) or that is not active is never visited, so its open sample was
+    // neither answered nor timed out, and the rest return above (no sample in flight) was never taken: the whole wreck posed
+    // again every frame, 44 ms each, for as long as it lay there (a Cessna in the trees off Plateau, nine parts).
+    // window.FLYDIY_REST_LOOSEASK = true: as before - GATE DMGPAGEW's selftest
+    if (window.FLYDIY_REST_LOOSEASK !== true && BRK.recs.some(R => R.tearAsk != null)) {
+      const read = new Set(); for (const g of groups) if (g[0].brkR && g[0].brkR.active) read.add(g[0].brkR);
+      for (const R of BRK.recs) if (R.tearAsk != null && !read.has(R)) { R.tearAsk = null; R.heldAsk = undefined; R.askState = null; }
+    }
     if (K.inhOn != null && K.inhOn !== inhOn) brkInhReset(groups);   // (?wallbind flipped: every record made again)
     K.inhOn = inhOn;
     // (train 41: the reach fix's A/B - window.FLYDIY_SKIN_REACHCOPIES = true judges FABRIC's held covering at the copy corners
@@ -9440,11 +9476,18 @@
       wind: () => LKW(),
       cls(x, z) {
         // (SNOW-MUD LADDER: a weather dirt strip on a mud rung throws MUD - its pavement says 'dirt', its ground says 11 / 12)
-        if (world && world.surface) { const sc = world.surface(x, z); if (sc === 11 || sc === 12) return DUST_CLS.mud; }
+        const s = world && world.surface ? world.surface(x, z) : 0;
+        if (s === 11 || s === 12) return DUST_CLS.mud;
+        // (PAVED-DUST, the user 21 Dec: "pacific is tarmac, but it emits dust like gravel"): WHAT THE WHEELS FEEL PAVED RAISES PAVED
+        // DUST. pavedAt answers the pavement the point lies DEEPEST in, and the user's sand area round Pacific Airfield (a54) holds
+        // the whole runway and taxiway deeper than the 30 m runway does: the wheels, the touch-down and the prop's wash read SAND
+        // (grit, fines 0.45) on the asphalt the wheels feel PAVED (AFB39: a paved strip or road is felt over an area of priority 0
+        // or less). The surface's PAVED (5) answers first; GATE DUST 3c holds it on every paved strip, road and apron of Jolene
+        if (s === 5) return DUST_CLS.paved;
         const O = world && world.premises && world.premises.overlay;
         const q = O && O.pavedAt ? O.pavedAt(x, z, 0) : null;
         if (q && q.cls != null && DUST_CLS[q.cls] != null && !DUST_BY_CODE[q.cls]) return DUST_CLS[q.cls];
-        const s = world && world.surface ? world.surface(x, z) : 0, c = DUST_SURF[s];
+        const c = DUST_SURF[s];
         return c === -1 || c == null ? -1 : DUST_CLS[c];
       },
       wet: ci => { const R = wetR.R; if (!R) return 0; const k = DUST.CLASSES[ci]; return R.cls[k] != null ? R.cls[k] : R.cls.dirt; },
@@ -9838,6 +9881,7 @@
     buildShadowProxy();
     curKey = key;
     if (model) {
+      if (window.CABIN_FAR) CABIN_FAR.drop(model);
       craft.remove(model.grp);
       // G2400 (FREIGHT-STRAP): the strapped load's group is not the model's to give back (fsSync hangs it on the new one)
       try { if (FST.flight && FST.flight.parent) FST.flight.parent.remove(FST.flight); } catch (e) {}
@@ -14430,8 +14474,9 @@
     // berth's lane (laneD: the lane's d, inboard < 0) - on the finger's far half: a guide pile stands on its near half at
     // the root (x -5.0 .. -4.2, z 1.2 .. 3.0 in the collider), and the main float's flank piles reach z 1.0
     berth: { o: [-4.2, 1.6], u: [0, 1], n: [1, 0], at: 9, s: [0, 13], laneD: -1.2, via: [[2.5, 0.6], [-5.4, 0.6]] },
-    clear: 0.60,             // its hull / floats this far off the DRAWN edge: the float's collider (1 m cells on the item's
-                             // lattice) runs 0.4 m past it - at 0.30 the floats sat in it and were shoved up the side (8 Dec)
+    clear: 0.76,             // its hull / floats this far off the DRAWN edge (at 0.30 they sat in the float's collider and were shoved
+                             // up the side, 8 Dec). 0.60 -> 0.76, 19 Dec: WS-190's float has a mooring ball at the finger's end, its
+                             // collider 0.70 m out, 4.4 m fore of the station (GATE SCENES)
     // the cargo, deck-local (x along, z across: +-1.6 the flanks), on the main float's +x reach out from under the trestle
     // and off the walkers' lane
     cargo: [['pallets_stack', 6.4, 0.7, 0.2], ['crate_wood_a', 7.9, 0.8, 1.4], ['crate_wood_b', 7.7, -0.1, 0.6],
@@ -17062,7 +17107,7 @@
     }
     const trip = tripOpen('rollout');
     tripSync = null;                   // this trip's export, read once by the aircraft's keys
-    const toWorld = () => { rollOutStand(); tripPhase(trip, 'world', () => { tripClose(trip); reveal(); }); };
+    const toWorld = () => { rollOutStand(); tripPhase(trip, 'world', () => { cabinReady(); tripClose(trip); reveal(); }); };   // (the screen still up: no frame is drawn before it lifts)
     const anim = () => { if (sync) rollAnim(trip, toWorld); else toWorld(); };
     if (sync && window.CAGE_UI) tripPhase(trip, 'craft', anim); else anim();
   }
@@ -17316,7 +17361,16 @@
   });
   const buildKey = () => { if (!tripSync) tripSync = tripExport(); return tripSync ? tripSync.key : null; };
   // G2715 (CREW-SEATS): the snapshot's key = the build's + the job the crew layer seats (none: the build's key alone)
-  const snapKey = k => (k != null && window.FLYDIY_CREW_JOB ? k + '|crew ' + JSON.stringify(window.FLYDIY_CREW_JOB) : k);
+  // PILOT-SNAP (REDS, 21 Dec 2026, the user: "the pilot missing in most of my flights"): ...and the crew's BODIES (the crew
+  // layer's CAGE_CREW.bodies): a character that lands after the snapshot changes the key, so the next roll-out takes the
+  // snapshot again with the pilot dressed - the same build whose crew stood undressed at its load's sync no longer flies
+  // that frozen payload (TANK-LOOP's skip keeps holding for a build whose crew did not change)
+  const snapKey = k => {
+    if (k == null) return k;
+    const job = window.FLYDIY_CREW_JOB ? '|crew ' + JSON.stringify(window.FLYDIY_CREW_JOB) : '';
+    const bodies = window.CAGE_CREW && typeof window.CAGE_CREW.bodies === 'string' ? '|bodies ' + window.CAGE_CREW.bodies : '';
+    return k + job + bodies;
+  };
   // THE STAND, off the route's inputs (applyRoute's own reading, the sim untouched): where the boot grows the ring and
   // the town before the aeroplane has left the shed, and the world's key after
   // G2630: the last finite CG the frame drew (a NaN pose keeps it; the stand, else the origin, before any)
@@ -18089,11 +18143,41 @@
     t.rungs = rungStandIns();
     t.rungLinks = t.rungs ? craftInWorld(() => { worldSettle(); return rungPrelink(t.rungs); }) : null;
   }
+  // PILOT-SNAP 2 (A0, 21 Dec 2026, for the user's "the pilot missing in most of my flights"): A ROLL-OUT WHILE THE CREW'S BODY
+  // IS STILL ON THE WIRE (CAGE_CREW_PENDING: a character loading, or its rebuild armed) WAITS FOR IT before the snapshot, so
+  // that flight has its pilot too - never silently (the loading line says "seating the pilot") and never for long: at
+  // CREW_SEAT_CAP_MS it goes as it is (that flight without the body; the next roll-out's key takes it, PILOT-SNAP).
+  // null when nothing is pending (the step runs as before, in the same task); else a promise of { waited, timedOut }
+  const CREW_SEAT_CAP_MS = 3000;
+  const crewUndressed = () => /:-(,|$)/.test(String(window.CAGE_CREW && window.CAGE_CREW.bodies || ''));
+  function crewSeatWait(pending, phase, capMs) {
+    if (!pending()) return null;
+    const t0 = Date.now();
+    return new Promise(res => {
+      const tick = () => {
+        const ms = Date.now() - t0;
+        if (!pending()) { res({ waited: ms, timedOut: false }); return; }
+        if (ms >= capMs) { res({ waited: ms, timedOut: true }); return; }
+        try { phase(Math.min(0.9, ms / capMs)); } catch (e) {}
+        setTimeout(tick, 50);
+      };
+      try { phase(0); } catch (e) {}
+      setTimeout(tick, 50);
+    });
+  }
   const TRIP_STEPS = [
     // ---- THE AIRCRAFT: from the shed, the build committed (G680's sync, cut in its three) and its programs
     // G2715 (CREW-SEATS): ...and on the crew the job seats (CAGE_CREW_JOB): a load's passengers are the snapshot's people
     { id: 'snapshot', part: 'craft', label: 'committing your build', w: 8, key: () => snapKey(buildKey()),
-      fn: () => runGen(syncSnapshotSteps(tripSync), 'snapshot', 'committing your build') },
+      // PILOT-SNAP 2 (A0 21 Dec, for the user): a body still on the wire is waited for, 3 s at most, the line saying so
+      fn: () => {
+        const go = () => runGen(syncSnapshotSteps(tripSync), 'snapshot', 'committing your build');
+        // only a SEAT STILL UNDRESSED (the crew's stamp: 'edCrew1:-') with a character on the wire: CAGE_CREW_PENDING alone stays
+        // true through the roll-out for other bodies (the page proof, 21 Dec: 3.4 s waited with the pilot already dressed)
+        const w = crewSeatWait(() => typeof window.CAGE_CREW_PENDING === 'function' && !!window.CAGE_CREW_PENDING() && crewUndressed(),
+          f => BOOT.phase('snapshot', 'seating the pilot\u2026', f), CREW_SEAT_CAP_MS);
+        return w ? w.then(r => { window.FLYDIY_CREW_WAIT = r; return go(); }) : go();
+      } },
     // C4a (G870) / C4b (G875): THE FLOWN BAKE (flown_bake.js) - the snapshot's exterior and cabin baked into their atlases,
     // or read from the IndexedDB cache. G1027: the landed interface, FLOWN_BAKE.step({ payload, spec, phase, rebuild }) ->
     // stats | null (null: the live shader flies); the spec is the one that WILL fly (the snapshot's). Between the snapshot
@@ -22261,6 +22345,28 @@
     return FL_REVEAL_K;
   }
   const flUp = new THREE.Vector3();
+  // CABIN-FAR (WS-299, the user 15 Dec): outside the cockpit view the cabin is drawn simplified (src/viewer/cabin_far.js:
+  // the panel one texture, the low seats, the pedals, throttle and stick or yoke still models); whole again in the cockpit,
+  // in the shed, and from a broken or lastingly bent member round the cabin until the repair. No gauge is drawn then; GAUGECULL, below, works whenever the whole cabin is the one drawn outside.
+  const cabinToDef = v => wreckToDef()(v);
+  function cabinReady() { if (window.CABIN_FAR && !PHONE_FLY && model && !model.gen) { CABIN_FAR.ready(THREE, model); cabinWarm(); } }   // made under the roll-out's screen (~0.15 s)
+  // (A0 ASSIST, 19 Dec, GATE LINKFRAME 12: its material is a new copy of the dials', so the link guard left its first draw out - and the
+  // whole cabin was hidden that same frame: one frame of flight with no cabin at all. Compiled here, still under the screen, the craft in
+  // the world as the frame will find it; the program is the dials' own, already linked.
+  // Then one triangle of it drawn off screen: its 0.6 MB of buffers and its picture go up here, not in the flight - GATE ROUNDTRIP's
+  // 'no background loading in flight': 15.3 -> 15.9 MB on the first plane. Compiled first, or the guard would leave this draw out too)
+  function cabinWarm() {
+    const F = model.cabinFar; if (!F || typeof PROG_WARM === 'undefined' || typeof renderer.compileAsync !== 'function') return;
+    try { const G = new THREE.Group(); for (const o of F.far) G.add(PROG_WARM.standIn(o, o.material));
+      const T = aa && aa.target ? aa.target() : null; craftInWorldNow(() => compilePass(G, T, scene)).catch(() => {});
+      warmDrawSliced(scene, T, null, F.far, craftInWorldNow); } catch (e) { console.warn('cabin far warm:', e && e.message); }
+  }
+  function cabinFar() {
+    // (PHONE-LIGHT, WS-391: not on the phone's test flight - its cabin has no dials to picture, and the simple one wears the dials' program, dropped there)
+    if (!window.CABIN_FAR || PHONE_FLY || !model || model.gen) return;
+    const D = inGarage ? null : dmgNow();
+    CABIN_FAR.frame(THREE, model, cam.mode === 'cockpit', inGarage, D, def, cabinToDef, poseHeld);
+  }
   // WS-299 GAUGECULL (* Planes, A0 for the Dylan release, 15 Dec): THE PANEL'S MOVING PARTS UNDER 4 PX ARE NOT DRAWN
   // OUTSIDE THE COCKPIT. The census (asks/WS-299-part-census.md): a flown aeroplane draws 52-70 hands, cards, switches
   // and knobs (model.gauges, the join's 'gauge' parts), one draw each, and at the chase 49-69 of them cover under 4 px
@@ -22309,6 +22415,7 @@
   function gaugeShowAll(m) { for (const g of m.gauges) if (g.gcHid) { g.obj.visible = true; g.gcHid = false; } GAUGE_CULL.last = null; }
   function gaugeCull() {
     const m = model; if (!m || !m.gauges || !m.gauges.length || !m.grp) return;
+    if (m.cabinFar && m.cabinFar.simple) return;   // CABIN-FAR draws no gauge at all; the frame the whole cabin is back, this decides again
     if (GAUGE_CULL.model !== m) gaugeCullPrep(m);
     if (!GAUGE_CULL.on || inGarage || cam.mode === 'cockpit' || !camera.isPerspectiveCamera) { if (GAUGE_CULL.last !== 'all') { gaugeShowAll(m); GAUGE_CULL.last = 'all'; } return; }
     m.grp.updateWorldMatrix(true, false);
@@ -23850,7 +23957,7 @@
   let frAp = null;
   // WS-160b: the hooks handed to the recorder, kept - endFlight raises the 'flight' event itself for an ending the frame's
   // hook never saw running (a divergence in the flight's first frames)
-  let FR_HOOKS = null;
+  let FR_HOOKS = null, CREWL = null;
   const FR_R2D = 180 / Math.PI;
   let frStepped = false;   // FR-POSE: a solver step ran since the sim's last reset (the recorder's pose is this flight's)
   const FR = (window.FLIGHT_REC && window.FLIGHT_REC.attach) ? window.FLIGHT_REC.attach(renderer, FR_HOOKS = {
@@ -23887,6 +23994,7 @@
       R.pilot = ap && typeof ap.profile === 'string' ? ap.profile : '';
       R.windSpec = (world && world.day) ? world.day.wind : null;   // the day's declared wind (a reference; the recorder compares it every 64th frame)
       if (ap && ap !== frAp && running && !inGarage) { frAp = ap; R.newFlight = true; }   // a new pilot flying: the 'flight' event
+      if (CREWL) CREWL.tick();   // CREW-LOG: the crew's 'crew' events (crew_log.js)
     },
     // G3322: THE FLIGHT, AS IT BEGINS (the recorder's 'flight' event and its header; tools/log_replay.js turns it into a
     // run): the build's identity (the spec's name and an FNV-1a hash of it as loaded - tools/log_replay.js hashes the
@@ -23920,6 +24028,15 @@
       return out;
     },
   }) : null;
+  // CREW-LOG (A0 21 Dec; the user: "the log should be able to tell if the pilot is rendered, and the passengers"): crew_log.js's
+  // 'crew' events - per body aboard (the live people, a load's passengers seated after a stop, the bake's crew buckets) built,
+  // visible, drawn by the main pass, adrift from its seat, and the counters since the flight's start. In the world only (the
+  // garage is not a flight); a new flown model (its group) is a new flight. ?reccrew=0 turns it off
+  if (FR && window.CREW_LOG && !window.CREW_LOG.off && window.FLIGHT_REC.event)
+    CREWL = window.CREW_LOG.make({ THREE, model: () => model, extra: () => FST.pax, jobHidden: () => FST.hidden, camera: () => camera,
+      mode: () => cam.mode, pilotKey: () => (CK && CK.pilotKey) || null, spec: () => (def && def.spec) || genSpec, params: () => (def && def.params) || null,
+      scene: () => scene, flying: () => !inGarage && !!model, now: () => performance.now(),
+      event: d => window.FLIGHT_REC.event('crew', null, d) });
   // G815 (C1b): ?simw=1 - THE SOLVER ON ITS OWN THREAD (sim_link.js over sim_host.js / sim_view.js).
   // G820 (C1c): THE DEFAULT CANDIDATE. SIMW_DEFAULT is the one line that decides what a page without a word gets
   // (the coordinator's box measurement - HANDOVER G820-G829 - decides it); `?simw=0` / `?simw=1` or localStorage
@@ -24293,6 +24410,7 @@
     placeCamera();
     if (typeof ROLLANIM !== 'undefined') ROLLANIM.camera();   // B10: the shot's eye over the orbit's
     if (CAREER_DEV && introAt) storyIntroPlace();             // G3380: the opening's eye over the orbit's
+    cabinFar();                                               // CABIN-FAR: the eye is placed, the render is next
     gaugeCull();                                              // WS-299 GAUGECULL: the eye is placed, the render is next
     // (The part callout used to be re-projected here every other frame. It is
     // gone — it sat on the one thing it was naming — and the frame loop got
@@ -24381,6 +24499,12 @@
       if (flD) for (let k = 0; k < flD.length; k++) { const r = flD[k].rec; if (r && r.hull && r.P && r.P.table && r.tetra && r.tetraLocal) { recD = r; break; } }
       if (recD) WATER.setHullMask('craft', recD.P.table, recD.tetra, recD.tetraLocal, sim.p);
       else if (WATER.dry && WATER.dry.on) WATER.setHullMask('craft', null);
+    }
+    // WS-405 (the user, 21 Dec: clouds laid over the aeroplane): the clouds read the depth plainly - not moved as if the world stood still -
+    // as near as the aeroplane reaches, wherever the eye is (chase, zoomed out, the cockpit): the eye's distance to it, its half-span, 10 m
+    if (typeof CLOUDS !== 'undefined' && CLOUDS.S && sim && sim.cgPos && !inGarage) {
+      const cN = sim.cgPos(), spN = def && def.params && def.params.gen && def.params.gen.span > 0 ? def.params.gen.span : 12;
+      CLOUDS.S.rpNearAuto = Math.hypot(camera.position.x - cN[0], camera.position.y - cN[1], camera.position.z - cN[2]) + 0.5 * Math.max(12, spN) + 10;
     }
     if (window.WATER && WATER.mirrorRender && !inGarage && WF) {
       // THE MIRROR'S PLANE IS THE DRAWN SURFACE (G460.11.4), not the physics' waterH: a procedural lake can sit

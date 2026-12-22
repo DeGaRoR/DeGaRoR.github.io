@@ -184,6 +184,7 @@ function crewFlapsFitted(P) {
 if (typeof window !== 'undefined') window.CAGE_FLAPS_FITTED = crewFlapsFitted;
 function buildSeat(parent, A, P, sx, zBack, sbs, SP, pl) {
   const g = seatGeom(A, P, sx, zBack, sbs, SP);
+  const gSeat = Object.assign({}, g);                            // CABIN-FAR: the seat's own numbers, before the builder reads them
   const SG = typeof window !== 'undefined' ? window.SEAT_GEN : null;
   // THE PASSENGERS' OWN SEAT (the user: "maybe that should be a flag too, pilot and passenger seats"): `paxSeatType`
   // dresses every passenger bay's seat; absent or -1 = as the pilots', or the pilots' preset's own cabin seat
@@ -198,6 +199,8 @@ function buildSeat(parent, A, P, sx, zBack, sbs, SP, pl) {
   const r = SG ? SG.build(parent, A, P, g, Object.assign({}, SP, { pax: isPax }), sbs) : null;
   // THE LAP BELTS ARE GONE (2026-09-20, the user, on the 172) and with the seat library no seat carries a belt (the
   // user, 2 Nov: "drop the seat belts for all"); a saved `seatBelt` is read and ignored.
+  // CABIN-FAR (WS-299): what built this seat, so the capture can build it once more at the low level (_cage_join.js seatFar)
+  if (r) parent.userData.seatArgs = { A, P, g: gSeat, SP: Object.assign({}, SP, { pax: isPax }), sbs };
   if (r) return { panY: r.panY, floor: r.floor, szc: r.szc, hw: r.hw, backH: r.backH, rake: r.rake, kg: r.kg };
   // no library on the page (a bench that did not load it): the seat's numbers, nothing drawn, no mass
   return { panY: g.panY, floor: g.floor, szc: g.szc, hw: g.hw, backH: g.backH, rake: g.rake, kg: 0 };
@@ -4251,6 +4254,12 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
   }
   DBG.ghost = ghost;
   DBG.job = JOB ? JSON.stringify(JOB) : null;
+  // PILOT-SNAP (REDS, 21 Dec 2026, the user: "the pilot missing in most of my flights"): WHO IS DRAWN, AND IN WHICH BODY -
+  // each occupant's figure and the character it wears ('-' while its body is still on the wire). The roll-out keys its
+  // snapshot on it (app.js snapKey): a load's sync froze the flown aeroplane while the racer was still loading (an
+  // undressed chain is neither live nor baked: no pilot), the body landed and dressed the shed's crew, and every
+  // roll-out of the same build skipped the snapshot (TANK-LOOP, 2 Dec) and flew the frozen one without its pilot
+  DBG.bodies = occs.map(o => o.fig.name + ':' + (o.char ? o.char.key : '-')).join(',');
   {
     const aboard = seats.filter(s2 => s2.filled).length;
     notes.push('aboard ' + aboard + '/' + seats.length);

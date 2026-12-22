@@ -135,6 +135,8 @@ const ctx2d = () => new Proxy({}, {
 global.document = { createElement: () => ({ width: 0, height: 0, getContext: ctx2d }) };
 const THREE = {
   Vector3: V3, Matrix4: Mat4, Color: Col, Quaternion: class { setFromAxisAngle() { return this; } },
+  // (20 Dec: render_world makes a Vector2 for the impostors' foot since VEG-FINAL, a2b66ea82; the stub had none and the world build threw)
+  Vector2: class { constructor(x, y) { this.x = x || 0; this.y = y || 0; } set(x, y) { this.x = x; this.y = y; return this; } copy(v) { return this.set(v.x, v.y); } },
   // the impostor bake saves and restores the renderer's viewport and scissor
   // through these (a tile viewport left behind is what drew the whole game in
   // a 128 px square), so the stub carries them
