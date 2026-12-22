@@ -38,7 +38,7 @@ function flyAndMeasure(H, o) {
   // start / CAP_CLOSE + CAP_SLACK, the gap never growing more than CAP_GROW past its smallest - and the overshoot past the
   // plan after the capture (the side away from where it came from; either side when it started captured) <= the gate's
   const CAP_M = 5, CAP_CLOSE = 1.0, CAP_SLACK = 30, CAP_GROW = 10;
-  let legPh = null, legCap = false, legPre = [], legSide = 0, preS = 0, preMax = 0, overshoot = 0, uncapS = 0;
+  let legPh = null, legCap = false, legPre = [], legSide = 0, preS = 0, preMax = 0, overshoot = 0, uncapS = 0, legHP = null;
   const capBreach = [];
   const closeLeg = () => {
     if (legPre.length) {
@@ -49,7 +49,7 @@ function flyAndMeasure(H, o) {
     }
     if (!legCap && legPre.length) { for (const q of legPre) { lvl.push(q.e); lvlVs.push(q.vs); lvlN++; maxBankLvl = Math.max(maxBankLvl, q.b); } uncapS += legPre.length / 60; }
     else if (legCap) { preS += legPre.length / 60; for (const q of legPre) preMax = Math.max(preMax, Math.abs(q.e)); }
-    legPre = []; legCap = false; legSide = 0; };
+    legPre = []; legCap = false; legSide = 0; legHP = null; };
   for (let k = 0; k < 60 * max; k++) {
     H.step(); t += 1 / 60;
     const ap = H.ap, ph = ap.phase, m = ap._m || {}, D = ap.dbg || {};
@@ -71,15 +71,29 @@ function flyAndMeasure(H, o) {
       }
     }
     const hP = ap.intent && ap.intent.h;
-    if (ph !== legPh) { closeLeg(); legPh = ph; }
+    // PILOT-REDS (22 Dec; the Pilot coordinator: "count a leg as level only once pattern altitude is captured, with every
+    // threshold left as it is"): THE CLIMB TO THE CIRCUIT IS ONE APPROACH TO ONE CAPTURE, WHATEVER LEG IT CROSSES. G3914's
+    // 1,000 ft circuit turns crosswind below it, as it should (AC 90-66C: within 300 ft of the pattern altitude), and the
+    // climb goes on into the downwind: the Jodel's crosswind (hP 336 m from 214 m, 26 s) never captured, was judged whole
+    // (51.7 m rms) and its downwind held 0.4 m. A leg left uncaptured whose next level leg asks the SAME height carries its
+    // approach into that leg (and across a step of the plan's height, below): the capture is judged there by the same closing
+    // law (<= gap / CAP_CLOSE + CAP_SLACK s, the gap never growing more than CAP_GROW), and a height never captured in any
+    // level leg is still judged whole
+    if (ph !== legPh) {
+      const carry = !legCap && legPre.length > 0 && LEVEL.has(ph) && legHP != null && hP != null && isFinite(hP) && Math.abs(hP - legHP) < 1;
+      if (!carry) closeLeg();
+      legPh = ph;
+    }
     if (LEVEL.has(ph) && !onG && m.agl > 40 && hP != null && isFinite(hP)) {
       const dh = hP0 == null ? 0 : (hP - hP0) * 60;
       if (Math.abs(dh) < 0.3) {
         const e = m.alt - hP;
         if (!legCap && Math.abs(e) < CAP_M) { legCap = true; legSide = legPre.length ? Math.sign(legPre[0].e) : 0; }
         if (legCap) { lvl.push(e); lvlVs.push(m.vs); lvlN++; maxBankLvl = Math.max(maxBankLvl, Math.abs(m.bank || 0)); overshoot = Math.max(overshoot, legSide ? -legSide * e : Math.abs(e)); }
-        else legPre.push({ e, vs: m.vs, b: Math.abs(m.bank || 0) });
-      } else closeLeg();   // the plan stepped (a new height asked - the crosswind's first row still carries the climb's): a new capture
+        else { legPre.push({ e, vs: m.vs, b: Math.abs(m.bank || 0) }); legHP = hP; }
+      } else if (legCap || !legPre.length) closeLeg();   // the plan stepped (a new height asked - the crosswind's first row still carries the climb's): a new capture
+      // (PILOT-REDS: ...but an approach not yet captured is carried across the step - the Mosquito's climb to its 326 m enroute
+      //  height met the plan's 326 > 319 > 321 > 326 m wobble at 305-315 s and was judged whole twice, 12 s at up to 111 m)
     }
     hP0 = hP;
     // G3305: the speed the energy loop asks (TECS Vc: iasF + the adaptations), the air's velocity at the CG (sim.out)
