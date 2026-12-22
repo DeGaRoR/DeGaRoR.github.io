@@ -1,2 +1,2 @@
-bash: -c: line 1: unexpected EOF while looking for matching `"'
-### command exit 2
+### SKIPPED-BROWSER on both sides: BETA (tools/_beta_check.js boots the real garage through tools/plane_shot.js = headless Chromium). Otherwise the command as given: node tools/run_gates.js --only=PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (no --no-build: run_gates builds, uncommitted). RUN 2: the sides one after the other (card, then master) - run 1 ran them at once and the box ran out of memory (the DERIVED children ~3.2 GB each; two card children were killed), so run 1 is void.
+### card 011e7bda90f8d3ad5e1c290c9902d55b1ae66dc7 18:45:52
