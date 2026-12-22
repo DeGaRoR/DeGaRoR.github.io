@@ -1,0 +1,66 @@
+===== LINE 26/26 2026-12-22T16:46:37Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WORKSHOP,EXPERIENCE,CERTPACE   # new on this branch
+=== WORKSHOP ===
+ok   1. worldShedBox found in app.js
+  ok   1a on the test field (render_field.js draws the world: no hangar) the camera has no shed box  (null)
+  ok   1b everywhere else HOME's hangar box as before (its ridge EAVE + 2.6)  ({"x0":1,"x1":19,"z0":8,"z1":32,"y1":7.6})
+  ok   2a the roll-out sets the camera's box from worldShedBox (keepOutOfShed reads only that)
+  ok   2b worldShedBox is the camera code's one reader of the site's hangar box (siteHangarBox calls in app.js: 1)  (4 callers)
+  ok   3a profile.js WORKSHOP: hides only in the Workshop (the phone profile), nothing on the full game
+  ok   3b the menu's rows found (28)
+  ok   3c the menu: every one placed, kept or hidden (28)
+  ok   3c the menu: the table names nothing that is gone
+  ok   3d the camera page: every one placed, kept or hidden (6)
+  ok   3d the camera page: the table names nothing that is gone
+  ok   3e the graphics pages: every one placed, kept or hidden (11)
+  ok   3e the graphics pages: the table names nothing that is gone
+  ok   3f the hidden graphics rows are rows of the screen
+  ok   3g the hidden screen controls all exist (a rename would leave one showing)
+  ok   3h the Workshop's style hides every one of them, under html.phone
+  ok   3i the menu reads the table (gmRows)
+  ok   3j the camera page reads the table
+  ok   3k the graphics screen reads the table (pages)
+  ok   3l the phone profile lays the style
+  ok   4a render_field.js names the ground and adds it to the scene - in code, not in a comment
+  ok   4b ...and the runway and the sky
+GATE WORKSHOP: PASS
+=== EXPERIENCE ===
+ok   1a an HD 620 (the user's EliteBook) with no choice is offered the light experience - on a first visit and on a card already seen; a choice made (either way) is never asked again  (true, Intel integrated graphics, true, , )
+  ok   1b a GTX 1060 on 4 threads is not offered; on 2 threads it is (the processor); a 3080 is not  (, true, 2 processor threads, )
+  ok   1c a phone is the phone profile with no card; a phone whose player chose the full game keeps it  (phone, )
+  ok   1d never offered to a rig, on localhost, beside ?gfx= or ?profile=  (false, false, false, false, false)
+  ok   1f a player who took the light experience and then switched to the full game is asked its graphics once (the welcome); still in the light one, nothing  (welcome, none)
+  ok   1e the class suggestion is unchanged (GATE GFX holds it): the full game's welcome lifts its pick to 1 Laptop itself
+  ok   2a a stored 'phone' makes the page the phone profile before the boot; ?profile= wins for the page; 'desktop' or nothing is the trunk  (, desktop, phone, desktop, desktop)
+  ok   2b the switch remembers the choice and loads the page again, a ?profile= dropped (it would win); an unknown name is refused  (desktop, /flyDiy/index.html?fleet=0, phone, 1)
+  ok   2c the two names live in profile.js only (EXP: Wingsmith Lab / Wingsmith): a rename is one word
+  ok   3a the welcome's pills leave the phone rung out of the full game (unless it is the pick), and its suggestion lifts to 1 Laptop
+  ok   3b the graphics rungs leave it out too, shown only while it is the choice (a player already on it sees where they are)
+  ok   3c the runtime step-down stops at 1 Laptop in the full game (retro -> potato still), the light experience's own pages as before  ([null,"potato","laptop"])
+  ok   4a GRAPHICS switches the experience either way (remembered, loaded again), on every screen (the sideways phone's head keeps it)
+  ok   4b the welcome offers it first (the light experience at once: its own preset, no menu; the full game goes on to its welcome and menu)
+GATE EXPERIENCE: PASS
+=== CERTPACE ===
+ok   1a held between two cases: no case moves over 200 turns, the job kept on a timer, nothing posted  (cases 2 -> 2, timers 1, posted 0)
+  ok   1b let go: it finishes and posts its answer once  (cases 5, posted 1)
+  ok   1c a 'pace' only paces: it returns before any job is replaced
+  ok   2. certPace found in app.js
+  ok   2a a flight at real time (dilation 1) never holds it  (0 posts)
+  ok   2b behind real time (dilation 0.5): one hold, posted once over 20 s  ([{"kind":"pace","hold":true}])
+  ok   2c back at real time for 4 s: still held
+  ok   2d past 5 s at real time: let go (a quick machine runs it as before)  ({"kind":"pace","hold":false})
+  ok   2e held again, then the garage lets it go at once  (4 posts)
+  ok   2f a replaced job (a new thread, unheld) is held afresh, not believed held  (5 -> 6)
+  ok   2g a finished job clears the hold; the holds are in the flight log ('cert' events) and counted  (held 28100 ms over 4 holds)
+  ok   3a the frame paces the certificate while one is on its way
+  ok   3b CERT_STATE says whether it is held, how often and for how long
+GATE CERTPACE: PASS
+
+──────── summary ────────
+WORKSHOP  PASS     0.1 s
+EXPERIENCE PASS     0.1 s
+CERTPACE  PASS     0.1 s
+total              0.3 s
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-22T16:46:37Z
