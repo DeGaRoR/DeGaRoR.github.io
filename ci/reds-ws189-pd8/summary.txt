@@ -1,7 +1,46 @@
-DONE 2026-12-22T22:48:24Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
-NONE NO VERDICT (no section in the log: not run or cut)
+DONE. reds-ws189-pd8 (* A0 REDS) ref 2c5f3a96a: the command as given (WS189D=0.08 WS189P=3, V9): d/ = ksweep.sh (drift 1.0..2.0), w/ = wsweep.sh (wall-hold throttle 0.3..0.45); each its own build, uncommitted. done.txt ends 'END 0'; d/sweep.txt ends 'END 0', w/sweep.txt ends 'END 0'. Knobs took (grep counts): d 1, w 1.
 
-TOTALS: 0 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED (of 1)
+run | GATE OBSTACLE | FAIL rows (word for word) | the wall row | worst speed back
+d/V9_K1_C1_P3_D1.0 | PASS |  | 1.48 m/s into / off | worst speed back 2.91 m/s
+d/V9_K1_C1_P3_D1.25 | PASS |  | 1.48 m/s into / off | worst speed back 2.91 m/s
+d/V9_K1_C1_P3_D1.5 | PASS |  | 1.48 m/s into / off | worst speed back 2.91 m/s
+d/V9_K1_C1_P3_D1.75 | PASS |  | 1.48 m/s into / off | worst speed back 2.91 m/s
+d/V9_K1_C1_P3_D2.0 | PASS |  | 1.48 m/s into / off | worst speed back 2.91 m/s
+w/V9_T0.3 | PASS |  | 1.27 m/s into / off | worst speed back 2.22 m/s
+w/V9_T0.35 | PASS |  | 1.48 m/s into / off | worst speed back 2.91 m/s
+w/V9_T0.4 | PASS |  | 1.29 m/s into / off | worst speed back 3.19 m/s
+w/V9_T0.45 | PASS |  | 1.10 m/s into / off | worst speed back 3.54 m/s
 
-Log section lines:
-### command exit 0
+== d/sweep.txt, whole ==
+build exit 0
+1
+V9 K1 C1 P3 D1.0 exit 0 |  wall: 1.48 m/s into / off
+V9 K1 C1 P3 D1.25 exit 0 |  wall: 1.48 m/s into / off
+V9 K1 C1 P3 D1.5 exit 0 |  wall: 1.48 m/s into / off
+V9 K1 C1 P3 D1.75 exit 0 |  wall: 1.48 m/s into / off
+V9 K1 C1 P3 D2.0 exit 0 |  wall: 1.48 m/s into / off
+END 0
+== d/trace.txt, whole ==
+V9 K1 C- P3 d00.08 D1.0 pid 11441 {"n":0,"fyMax":0,"at":null}
+V9 K1 C- P3 d00.08 D1.0 pid 11354 {"n":4498,"fyMax":120.24031061960346,"at":[106,"WB",0.5,0.0024,-1.276],"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0574,"node":[49,"WF"],"n":355},"float":{"max":0.0685,"node":[151,"HLK"],"n":21364}}}
+V9 K1 C- P3 d00.08 D1.25 pid 11713 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0574,"node":[49,"WF"],"n":355},"float":{"max":0.0786,"node":[151,"HLK"],"n":15594}}}
+V9 K1 C- P3 d00.08 D1.5 pid 12006 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0574,"node":[49,"WF"],"n":355},"float":{"max":0.0889,"node":[151,"HLK"],"n":15406}}}
+V9 K1 C- P3 d00.08 D1.75 pid 12426 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0574,"node":[49,"WF"],"n":355},"float":{"max":0.0994,"node":[151,"HLK"],"n":18347}}}
+V9 K1 C- P3 d00.08 D2.0 pid 13318 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0574,"node":[49,"WF"],"n":355},"float":{"max":0.1114,"node":[151,"HLK"],"n":17852}}}
+
+== w/sweep.txt, whole ==
+build exit 0
+1
+V9 T0.3 exit 0 |  ok 1.27 m/s into / off worst speed back 2.22 
+V9 T0.35 exit 0 |  ok 1.48 m/s into / off worst speed back 2.91 
+V9 T0.4 exit 0 |  ok 1.29 m/s into / off worst speed back 3.19 
+V9 T0.45 exit 0 |  ok 1.10 m/s into / off worst speed back 3.54 
+END 0
+== w/trace.txt, whole ==
+V9 K- C- P3 d00.08 D- pid 13639 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0249,"node":[49,"WF"],"n":169},"float":{"max":0.0889,"node":[151,"HLK"],"n":15406}}}
+V9 K- C- P3 d00.08 D- pid 13976 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0574,"node":[49,"WF"],"n":355},"float":{"max":0.0889,"node":[151,"HLK"],"n":15406}}}
+V9 K- C- P3 d00.08 D- pid 14248 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0726,"node":[49,"WF"],"n":383},"float":{"max":0.0889,"node":[151,"HLK"],"n":15406}}}
+V9 K- C- P3 d00.08 D- pid 15012 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0847,"node":[49,"WF"],"n":415},"float":{"max":0.0889,"node":[151,"HLK"],"n":15406}}}
+
+== done.txt ==
+END 0
