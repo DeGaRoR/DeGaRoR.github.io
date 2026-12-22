@@ -13,3 +13,4 @@ withheld (node-only runner, the user's standing rules):
   a line's --only list is run without the withheld gates, otherwise unchanged; a browser watchdog stops any other gate that starts Chrome (then SKIPPED-BROWSER)
   gates with one wall-clock row inside (WORLD, PAVEMENT, PREMISES, ACCEPT) run; a FAIL that is only such a row is noted in summary.txt, verdict kept
 run_gates_long.js is made by list line 3 and is never committed.
+note: the PRIORITY job a0-bisect-twin started at 23:47Z on this container beside the list's last real line (23, DMGUPLOAD); lines 24-25 are withheld (SOFTGPU, IMPSHARE)
