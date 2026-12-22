@@ -1,0 +1,9 @@
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEARFALL,WATERRAMP,DMGSKINGPU,AIDS,WHEELSIZE,SIMWORKER,BENCH,DMGFPS,WATERDAMP,STAGES,KTX2,BOATLAB,OBSTACLE,COOKRETRY
+# UTC start 2026-12-22T12:35:03Z
+[run_gates] 0/14 jobs done · running DMGFPS 30 s
+[run_gates] 0/14 jobs done · running DMGFPS 60 s
+[run_gates] 0/14 jobs done · running DMGFPS 90 s
+[run_gates] 1/14 jobs done · running DMGSKINGPU 13 s
+[run_gates] 1/14 jobs done · running DMGSKINGPU 43 s
+[run_gates] 1/14 jobs done · running DMGSKINGPU 73 s
+[run_gates] 2/14 jobs done · running COOKRETRY 27 s, BOATLAB 27 s
