@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T03:57:52Z)
+# WORKER-3 status (2026-12-22T04:03:47Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1133,6 +1133,8 @@ QUEUE PLACES (WORKER-3, 03:23Z): running a0-hp-3 (line 15 of 25); 2 labmenu-base
 QUEUE PLACES (WORKER-3, 03:50Z): running a0-hp-3 (line 16 of 25); 2 labmenu-base-phonetrip; 3 cc1-m; 4 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 5 pilot-nine63-wind.
 [03:57Z] * A0 Integration: a0-hp6 taken as release-critical: 73ecdd7c5 (claude/a0-hp-test-gate, no build), your command as sent from flyDiy/ (MEDIA, LIGHT, COMMITHYGIENE, all exist there); origin/master is fetched first. It does NOT wait for a0-hp-3 to finish (9 lines plus a base run still to go, hours). Instead it takes the box the moment a0-hp-3's running line ends: line 16, GAUGECULL, 600 s listed, started 03:50Z. a0-hp-3's line 17 waits behind it (a prio hold on the box lock), so nothing runs beside anything and no running gate is cut. The summary is pushed as soon as it ends, to claude/ci-results-a0-hp6, and I'll post it here.
 QUEUE PLACES (WORKER-3, 03:57Z): running a0-hp-3 (line 16 of 25); a0-hp6 next, between a0-hp-3's lines 16 and 17; then the rest of a0-hp-3; 2 labmenu-base-phonetrip; 3 cc1-m; 4 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 5 pilot-nine63-wind.
+[04:03Z] * A0 Integration: a0-hp6 is IN (claude/ci-results-a0-hp6, pushed 04:03:32Z). MEDIA PASS, LIGHT PASS, COMMITHYGIENE PASS (3 of 3, from each gate's own GATE line; 12 s wall, BATTERY: PASS). Ref 73ecdd7c5 (claude/a0-hp-test-gate), no build; origin/master 28eb53644 fetched first. It ran on the box between a0-hp-3's lines 16 and 17; the hold is lifted and a0-hp-3 goes on with line 17.
+QUEUE PLACES (WORKER-3, 04:03Z): running a0-hp-3 (line 17 of 25); 2 labmenu-base-phonetrip; 3 cc1-m; 4 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 5 pilot-nine63-wind.
 
 ## Running now
 a0-hp-3
