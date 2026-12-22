@@ -4,7 +4,7 @@ ref: d39611a2072aa77f9f3200e63b07512f40832be7 (claude/nine-strips, built files c
 HEAD: d39611a2072aa77f9f3200e63b07512f40832be7
 build: NONE (as committed)
 utc start: 2026-12-22T09:49:03Z (attempt 4; attempts 1-3 (08:11Z, 08:32Z, 09:17Z) were killed when this idle cloud container was reclaimed (08:24Z, 08:45:35Z, ~09:33Z), each 1/36 jobs in: attempt1-3-cut.log)
-utc end: (running)
+utc end: main run 2026-12-22T15:29:30Z (EXIT CODE 1); reruns of RADIALDIV and TOUR after it: rerun.log
 nproc: 4
 node: v22.24.0
 command (from the repo root of a worktree at HEAD, verbatim):

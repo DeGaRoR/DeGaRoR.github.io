@@ -145,3 +145,18 @@ TESTFIELD PASS
 
 totals: 8 PASS, 9 FAIL, 1 NO VERDICT, 0 SKIPPED of 18
 run_gates exit code 1
+
+notes on the main run (WORKER-7):
+RADIALDIV NO VERDICT = CUT: the 1800 s default timeout (ETIMEDOUT) stopped it before it printed a line (its row's wall is 700 s; 4 gate processes shared the 4 CPUs all day). Not a FAIL. Rerun below.
+TOUR shard 1/4 NO VERDICT = CUT at the row's own 3600 s timeout (ETIMEDOUT); shards 0/4 FAIL (2) and 2/4 FAIL (1) are the gate's own verdicts, 3/4 PASS. Rerun of the whole gate below.
+UNIFY, asked by * Pilot (flight rows, not only TABLE): every shard flew flight rows after the 5 TABLE rows -
+  shard 0/4: STRIP FAIL (the user's Cub, the expert), TAIL FAIL (Cessna 172 HOME>tw_ski, the expert), EMERG ok (Cessna 172, the student)
+  shard 1/4: STRIP FAIL (the archetype cub, the expert), GLIDE ok (motorglider, the expert), ARCH ok (Archaeopteryx card, the expert)
+  shard 2/4: STRIP FAIL (the user's Cub, the bush pilot), GLIDE ok (motorglider, the club pilot)
+  shard 3/4: STRIP FAIL (the user's Cub, the club pilot), EMERG ok (Cessna 172, the expert)
+  no shard printed only TABLE.
+the browser watchdog stopped nothing in this run.
+
+reruns (run_gates_long.js: the default timeout 10800 s; a row's own timeout stays), from each gate's own GATE line(s):
+RADIALDIV  RUNNING
+TOUR  (not started)
