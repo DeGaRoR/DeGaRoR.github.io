@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T08:25:24Z (UTC)
+- updated: 2026-12-22T08:25:43Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-hp3r-1 (* A0 REDS (hp-test-3's ready); ref f020d5a3b)
-- last progress: 2026-12-22T08:25:24Z reds-hp3r-1: started
+- running: openfus1-gates-b (* Garage; ref 392d1499e) + beside it reds-hp3r-1 (* A0 REDS ready; f020d5a3b)
+- last progress: 2026-12-22T08:25:43Z a0-boathull-c3b DONE: card 14/14 PASS; master-join BOATLAB FAIL (9 B4 rows), rest PASS. reds-hp3r-1 started 08:25Z beside openfus
 
 ## Queue (in order)
 0. reds-hp3r-1 (* A0 REDS, hp-test-3's ready = landing): f020d5a3b (built, --no-build); DMGFABRIC,DMGWRECK,DMGSKINGPU,DMGDRIVE,DMGPAGEW,COMMITHYGIENE,BUILT --jobs=2 --verbose, all node (nothing skipped); out claude/ci-results-reds-hp3r-1. Starts beside openfus as soon as a0-boathull-c3b ends (~08:40Z), ~30 min.
@@ -22,7 +22,7 @@
 - a0-boathull-svg (A0-BOATHULL, run by the helper WORKER-6c, checked here): DONE on 2ebd38900 (HEAD checked, no build). G1-G3 exit 0. 20 BOAT_KEEL_SIDE lines: after/ gaps -3.1..0.1 cm, before/ gaps 55.5..59.2 cm (superpetrel 0.1 cm both). 20 SVGs in after/ and before/. _cage_join.js restored clean -> claude/ci-results-a0-boathull-svg
 - a0-rt-fix-3 (A0, run by the helper WORKER-6c, checked here): DONE on c4c17a7b0, side B origin/master 8dec759d6 (HEAD checked). A: PHONETRIP PASS / BOOTLIFT FAIL ("hard = 1 ms from the world on - never lifted while steps land", hard timeout, 2 virtual s) / INSTANT FAIL (4 row(s) differ: paxLen, halfW, roofY, noseDroop deformed 4/4). B (master): the same 3 verdicts, the same BOOTLIFT row -> claude/ci-results-a0-rt-fix-3
 - a0-boathull-diag2: DONE a0-boathull-diag2 on 7454666e2: 1 commands run (exit codes below) -> claude/ci-results-a0-boathull-diag2
-- a0-boathull-c3b: DONE a0-boathull-c3b on fe23faa27: 3 commands run (exit codes below) -> claude/ci-results-a0-boathull-c3b
+- a0-boathull-c3b (A0-BOAT, the boat-hull ready; ran beside openfus): DONE on fe23faa27 (HEAD checked, no build; worktree clean after, _cage_join.js restored). CARDS SKIPPED-BROWSER, WATERDAMP SKIPPED-TIMING. CARD side: PASS 14 / FAIL 0. MASTER-JOIN side (28eb53644's _cage_join.js laid over): PASS 13 / FAIL 1: BOATLAB, 9 B4 rows (the drawn keel +58.9..+64.6 cm from the floated keel, aftBlade, seawind, pylonTractor, be103, tandem, rodBoat, twoStep, fourBare, pushAft). By check name all 9 rows are red on master-join only. -> claude/ci-results-a0-boathull-c3b (f5cc02e)
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
