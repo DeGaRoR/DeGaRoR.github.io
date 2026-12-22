@@ -1,13 +1,12 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T03:45:25Z (UTC)
+- updated: 2026-12-22T04:04:58Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (4 of 5 allowed helper sessions running Livery jobs, per the user's "you may spawn new cloud sessions if required, up to 5 more")
 
 ## Running
-- engtorque-1 (from * Pilot, 0b183eefd, no build): ENGTORQUE,PILOTACT,TAKEOFF,COMMITHYGIENE, here, slotted first (short), alongside deform-cert-b. Started 03:54Z. out: claude/ci-results-engtorque-1
-- deform-cert-b (from * Deform, c5fa383ed claude/deform-cert-wip, built uncommitted): 8 lines through run_gates_long.js, here, one after another. Started 03:22Z. Push after each line. Line 1 done 03:44Z: 5 PASS / 3 FAIL (SLOPE, DMGWRECK, BEAMSIMD); line 2 running. Browser gates DMGCERTCOST, PILOTPAGE, CARDS = SKIPPED-BROWSER.
+- deform-cert-b (from * Deform, c5fa383ed claude/deform-cert-wip, built uncommitted): 8 lines through run_gates_long.js, here, one after another. Started 03:22Z. Push after each line. Line 1 done 03:44Z: 5 PASS / 3 FAIL (SLOPE, DMGWRECK, BEAMSIMD); line 2 done 03:58Z; line 3 running. Browser gates DMGCERTCOST, PILOTPAGE, CARDS = SKIPPED-BROWSER.
 - heads-1 (from * Livery): handed to helper session "[CLOUD] WORKER-9 helper: heads-1" (03:26Z). out: claude/ci-results-heads-1
 - garageids-2 (from * Livery): handed to helper "[CLOUD] WORKER-9 helper: garageids-2" (03:26Z). out: claude/ci-results-garageids-2
 - baron-1 (from * Livery): handed to helper "[CLOUD] WORKER-9 helper: baron-1" (03:26Z). out: claude/ci-results-baron-1
@@ -18,6 +17,7 @@
 (empty)
 
 ## Finished
+- engtorque-1 (from * Pilot, 0b183eefd, no build): ENGTORQUE PASS, PILOTACT PASS, COMMITHYGIENE PASS, TAKEOFF FAIL (turn-around, cub, East Point). 03:54Z-04:08Z. out: claude/ci-results-engtorque-1
 - ws450-3 (from * Planes, ca9fd071e): 8 PASS / 0 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER (_beta_check.js). out: claude/ci-results-ws450-3
 - reds-hp4g-1 (from * A0 REDS): A a295de80 = AUDIO FAIL, OBSTACLE FAIL, MICRO FAIL; master = AUDIO PASS, OBSTACLE FAIL, MICRO FAIL; GARAGETAPS SKIPPED-BROWSER. Only on A: AUDIO NUMBERS. out: claude/ci-results-reds-hp4g-1
 
