@@ -35,11 +35,11 @@ PATCHBOUNDS    sidecap PASS | sidelate branch PASS | master PASS
 WORLDRENDER    sidecap PASS | sidelate branch PASS | master PASS
 COMMITHYGIENE  sidecap PASS | sidelate branch PASS | master PASS
 BUILT          sidecap PASS | sidelate branch PASS | master PASS
-PATCHWORKER    sidecap PENDING | sidelate branch PASS (alone) | master PASS (alone)
+PATCHWORKER    sidecap PASS (alone) | sidelate branch PASS (alone) | master PASS (alone)
 
 CONTACT "Jolene road side": stays CURED on sidecap (not red; red on master 8dec759d6: FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301))
 
 lift.js (road-lift's tools/_wip/roadside/lift.js on this tree) - ci-lift-cap.log:
    pending
 
-totals (sidecap): 3 FAIL, 4 PASS, 1 PENDING; RUNNING
+totals (sidecap): 3 FAIL, 5 PASS; RUNNING
