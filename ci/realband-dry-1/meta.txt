@@ -8,7 +8,11 @@ build exit 0
 line1 start 2026-12-22T16:18:24Z
 line1 exit 0
 line1 end 2026-12-22T16:25:01Z
-commands (from flyDiy/ in a detached worktree; build from repo root):
+line2 start 2026-12-22T16:25:26Z
+line2 exit 0
+line2 end 2026-12-22T16:29:51Z
+job end: 2026-12-22T16:30:07Z
+commands (build from repo root of a detached worktree; lines from flyDiy/):
 node flyDiy/tools/build.js > $O/build.log 2>&1; echo "build exit $?" >> $O/times.txt
 node --max-old-space-size=4096 tools/_realband_check.js --jobs=2 --write --only="pa18f;petrel42" --reason="WS-425 (engrows-1, the user's dry-mass rule of 21 Dec): engine mass = DRY, the starter and alternator are the electrical ledger's, so the engine rows no longer bill them twice. pa18f: Lycoming O-320-E2D 122 -> 108.0 kg (812b478ad), empty 565.4 -> 547.0 kg with its mount; the lighter nose puts the CG aft (min sm 21.3 -> 19.5, TOgrass 112 -> 105). petrel42: Rotax 912 UL 58 -> 52.7 kg (23774e356), empty 377.0 -> 371.0 kg; a pusher, so the CG comes forward (min sm 0.20 -> 0.96). No other plane moved (reds-rb3b-1)." > $O/line1.log 2>&1
 node --max-old-space-size=4096 tools/_realband_check.js --jobs=2 > $O/line2.log 2>&1

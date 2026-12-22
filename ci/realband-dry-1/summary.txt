@@ -1,4 +1,49 @@
-IN PROGRESS
-build: exit 0
-line 1: no GATE line (a --write run); exit 0 (wrote 24 figures, pa18f and petrel42 only; see line1.log)
-line 2: pending
+DONE
+job realband-dry-1 at 86206e6c419b9f6a9993734826ebf700824ba5d8 (HEAD checked); build exit 0 (built files not committed)
+
+line 1 (--write --only="pa18f;petrel42"): no GATE line (a --write run); exit 0. It printed: wrote 24 figures (pa18f 15, petrel42 9).
+line 2 (check after the write): GATE REALBAND: PASS; exit 0
+FAIL rows: none (line 2 printed no FAIL row)
+
+git diff --stat -- flyDiy/tools/realband_baseline.json:
+ flyDiy/tools/realband_baseline.json | 87 ++++++++++++++++++++++++++-----------
+ 1 file changed, 61 insertions(+), 26 deletions(-)
+
+new history row (last history entry):
+{
+ "date": "2026-12-22",
+ "reason": "WS-425 (engrows-1, the user's dry-mass rule of 21 Dec): engine mass = DRY, the starter and alternator are the electrical ledger's, so the engine rows no longer bill them twice. pa18f: Lycoming O-320-E2D 122 -> 108.0 kg (812b478ad), empty 565.4 -> 547.0 kg with its mount; the lighter nose puts the CG aft (min sm 21.3 -> 19.5, TOgrass 112 -> 105). petrel42: Rotax 912 UL 58 -> 52.7 kg (23774e356), empty 377.0 -> 371.0 kg; a pusher, so the CG comes forward (min sm 0.20 -> 0.96). No other plane moved (reds-rb3b-1).",
+ "core": "0db1318ab11277d6",
+ "moved": [
+  "pa18f",
+  "petrel42"
+ ],
+ "figures": [
+  "pa18f empty 565.363 -> 546.971",
+  "pa18f min.mass 659.843 -> 641.451",
+  "pa18f typ.mass 694.323 -> 675.931",
+  "pa18f min.Vs 67.3861 -> 66.3736",
+  "pa18f typ.Vs 69.1243 -> 68.1341",
+  "pa18f min.roc 5.14074 -> 5.37563",
+  "pa18f typ.roc 4.7652 -> 4.981",
+  "pa18f min.TOgrass 112 -> 105",
+  "pa18f typ.TOgrass 119 -> 112",
+  "pa18f min.cgMAC 19.3171 -> 21.112",
+  "pa18f typ.cgMAC 19.8761 -> 21.5947",
+  "pa18f mtow.cgMAC 29.6426 -> 31.4289",
+  "pa18f min.sm 21.2849 -> 19.5149",
+  "pa18f typ.sm 20.6448 -> 18.9481",
+  "pa18f mtow.sm 10.9249 -> 9.0928",
+  "petrel42 empty 376.956 -> 370.998",
+  "petrel42 min.mass 464.056 -> 458.098",
+  "petrel42 typ.mass 491.156 -> 485.198",
+  "petrel42 min.cgMAC 38.1533 -> 37.4586",
+  "petrel42 typ.cgMAC 37.2604 -> 36.5935",
+  "petrel42 mtow.cgMAC 27.8023 -> 27.0884",
+  "petrel42 min.sm 0.204252 -> 0.955932",
+  "petrel42 typ.sm 1.3106 -> 2.03316",
+  "petrel42 mtow.sm 12.2234 -> 13.0578"
+ ]
+}
+
+REALBANDDRY DONE
