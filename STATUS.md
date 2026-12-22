@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T16:04:45Z
+2026-12-22T16:05:04Z
 RUNNING: agleg-1 since 14:16Z (master side: ARCHETYPES,DERIVED,JOINPARITY on 8dec759d6)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): agleg-1 at 15:53Z: [run_gates] 11/23 jobs done · running DERIVED/6 768 s, DERIVED/8 2 s
@@ -78,3 +78,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-w4-wallfold (* Deform ~16:05Z: claude/deform-wallfold-wip 49a57d1de vs master 8dec759d6: metal.txt first, then the full wall check, its selftest and 8 DMG gates on both sides, R.folded) -> helper 8 as its job 6
 - deform-w4-settle3 settle2 DONE (pushed ~16:08Z, settle2.txt): 7c2b86a4d GATE DMGSETTLE: FAIL, 1 row: metal trunk-2.5 not still at 15 s (0.080 m/s). (Disk was full ~15:57Z: five old worktrees removed, 20 GB freed; agleg-1's log unharmed)
 - deform-w4-chatter (* Deform ~16:15Z, low priority: the hold's chatter on e633fb277 for the Jodel fin #97 and the metal core / #12, then #12 on 7c2b86a4d) -> helper 8 as its job 7, after wallfold's metal.txt
+- deform-w4-wall3 DONE on helper 8 (claude/ci-results-deform-w4-wall3): a real relative turn (tumble), not a fit flip (piece 1's det > 0 in all 55 frames, never near-mirrored, PQ0-PQ1 grows smoothly to 179 deg); caveat: the core's own fit thins and its det goes negative at f56-f57
