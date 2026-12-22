@@ -1,0 +1,11 @@
+HEAD e6f265cf7ffd2a32042657bbbf11d3741a1fb9e0
+start 2026-12-22T19:58:22Z
+core fresh
+cmd (from the worktree root, nice 5): env PLANES=ls4 OUT=ci/gliders-ls4 bash flyDiy/tools/glider_repro.sh > summary.txt
+exit 0
+end 2026-12-22T20:31:39Z
+ref e6f265cf7ffd2a32042657bbbf11d3741a1fb9e0 (origin/claude/gliders-wip); HEAD check: match; no build (core fresh)
+summary.txt = the script's stdout, unedited; the logs it wrote under flyDiy/ci/gliders-ls4/ are beside it
+ran on WORKER-5's machine at nice 5 beside other jobs; 'ls4 push rc=124' is the script's own 1500 s timeout
+stderr: 0 bytes
+nproc 4; node v22.23.5
