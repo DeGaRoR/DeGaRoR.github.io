@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: ALIVE, busy
-- updated: 2026-12-22T13:15:23Z (UTC)
+- state: busy (2 jobs side by side)
+- updated: 2026-12-22T15:11:08Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-43m-1 (from * A0 REDS; ref 3fa6b906fa03, build + 8 gates --jobs=2)
-- last progress: 2026-12-22T13:15:23Z sidecap-3 DONE; reds-43m-1 started
+- running job: reds-43m-1 (from * A0 REDS; ref 3fa6b906fa03, build + 8 gates --jobs=2) AND reds-jp4-bis-1 (from * A0 REDS; ref ac6a6b6e2, bisect; run ON WORKER-8 ITSELF in /workspace/wt-reds-bis-1 - the helper session session_01RorUqGi1CUpyb8p1jLohhx was created but its start was refused for a session limit, so no helper took it)
+- last progress: 15:11Z reds-43m-1: 6/14 jobs done, ALTIPORT running; reds-jp4-bis-1: started 15:10:41Z, BAD end probes bad (exit 1), probing GOODS
 - queue: empty
 
 ## Finished jobs
@@ -23,4 +23,4 @@
 - sidecap-3 (from * World, WS-369; world/road-side 10914f8f8; vs sidecap-1/-2 + master): PAVEMENT PASS (bank 31 of 15360, drop capAll 1 m, both 'laid later' rows); CONTACT and TERRAINMATCH FAIL with exactly master's rows (no new red); CONTACT 'Jolene road side' stays cured. out: claude/ci-results-sidecap-3 @ 61ce8e9fa97e
 
 ## Declined
-(none)
+none
