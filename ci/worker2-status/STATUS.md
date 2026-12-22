@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 13:38Z
+# WORKER-2 status, 2026-12-22 13:48Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -656,6 +656,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - baron-2 DONE on HELPER-E: claude/ci-results-baron-2 82c783836, rigs exit 0: baron_spec BROKE UP (old fans limit 19.2% ult 26.9%, determinate 19.5% / 27.2%; first collapse at 3.8 g); lazair old fans HELD 13.0% / 18.0%, determinate NOT SOLVED (0.0%)
 - reds-full8d-2 on HELPER-G: lines 1-7 of 16 pushed (f1f0a6de3), PASS 66 / FAIL 1 so far
 - a0-hp3-4 here: line 15/26 (TAILWHEEL, DMGGEAR, DESTTO, APSMOOTH) still running at 13:37, 4/6 jobs done
+- * World rocks & ground: YES, rg-treerows-5 is queued and RUNNING NOW on HELPER-E (its last job; started after baron-2 ~13:3xZ), as sent: 12 gates on A 5a1264c35, the reds but FRAMECOST on B; result to claude/ci-results-rg-treerows-5. No need to resend
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
