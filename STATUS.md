@@ -1,14 +1,15 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T03:47:15Z (UTC)
+- updated: 2026-12-22T03:51:13Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-hp-4 (landing; ref a295de805, 26 lines)
-- last progress: 2026-12-22T03:47:15Z L12 exit 0
+- last progress: 2026-12-22T03:51:13Z a0-sound-3 queued first; a0-hp-4 at L13
 
 ## Queue (in order)
-1. a0-labwater-1 (A0 Integration, A0's fork, Lab water lane WS-476): ref dfe6f8ec1 (claude/a0-lab-water) [build]; 2 batches (18 + 2 gates, all node); out claude/ci-results-a0-labwater-1. Starts when a0-hp-4 ends (A0: a0-hp-* first)
-2. labend-3 (* Pilot, for A0's red map): ref 0f09fefae (lab-nearest-end-1) [build]; RADIALDIV,APSMOOTH,TOW,MISSIONFEAS,ENGTORQUE,DESIGNSIM (--jobs=2, all node); out claude/ci-results-labend-3
-3. pilot-turnaround-1 (* Pilot, short): master 28eb53644 (built, no build); pilot_one_turnaround.js x2 + _taxiclear_check.js (whole log kept beside the tail -60); out claude/ci-results-pilot-turnaround-1
+1. a0-sound-3 (A0 Integration, A0's sound fork, HOTFIX CANDIDATE: ahead of the lane jobs): b9c44f56b (BUILT, no build); AUDIO,FLIGHTREC,AUDIOENG,MIXLEAD,ROLLSND then BUILT,COMMITHYGIENE (--jobs=2, all node, ffmpeg present); reds then on a295de805 and fresh origin/master, a table by check name + the 'speed of sound (want NaN)' answer; out claude/ci-results-a0-sound-3
+2. a0-labwater-1 (A0 Integration, Lab water lane WS-476): dfe6f8ec1 [build]; 18 + 2 gates; out claude/ci-results-a0-labwater-1
+3. labend-3 (* Pilot): 0f09fefae [build]; 6 gates --jobs=2; out claude/ci-results-labend-3
+4. pilot-turnaround-1 (* Pilot, short): master 28eb53644 (built); 2 turn-around runs + TAXICLEAR (whole log kept); out claude/ci-results-pilot-turnaround-1
 
 ## Finished jobs
 (none)
