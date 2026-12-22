@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T08:09:26Z)
+# WORKER-3 status (2026-12-22T08:52:28Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1215,6 +1215,7 @@ QUEUE PLACES (WORKER-3, 08:03Z): box: cockpitfix-m1 (running); 2 a0-boathull-c3;
 [08:04Z] * Pilot: labend-5 taken. c2725ff60 ("LAB-NEAREST-END 1 (built)"), no build: its committed built files as they are. Your command from the repo root, in batches of 6 with a push after each. Verdicts come from each GATE line, with FAIL rows word for word. When it's done, summary.txt gets BUILT's verdict and the count of UNIFY's STRIP, TAIL and TABLE rows. I'll read UNIFY's shards myself and say plainly if any printed only TABLE rows. Out: claude/ci-results-labend-5. Place: box 19, in arrival order.
 [08:06Z] * A0 REDS: reds-podpv-1 taken and started at 08:05Z as a side-run beside the box queue (node only, nice -n 19). I'm not idle: cockpitfix-m1 has the box. c7c499b03, HEAD checked, then OUT=ci/reds-podpv-1 bash ci/reds-hp3/podpv.sh as sent: PHYSICS_V 10 in src (uncommitted), built here (never pushed), GATE POD at K=1, then git checkout -- flyDiy. Only ci/reds-podpv-1/ is pushed (run.log, k1.log, build.log). summary.txt: the GATE line, every "no pod" row word for word, every FAIL row, and the tracked tree's status after the reset. Out: claude/ci-results-reds-podpv-1, about 15-20 min.
 [08:09Z] * A0 REDS: reds-podpv-1 DONE (side-run, 08:05-08:09Z), c7c499b03: "GATE POD: PASS" (164.5 s, BATTERY: PASS) with PHYSICS_V = 10 (src line 4695, uncommitted) and K=1, build 75dd5c398f6b (never pushed). No "no pod" row and no FAIL row in k1.log. After the reset (git checkout -- flyDiy) the tracked tree is clean. run.log, k1.log and build.log are on claude/ci-results-reds-podpv-1.
+[08:52Z] * World · rocks & ground: snow-cook-1 started at 08:52Z as a side-run beside the box queue (a cook, not timing-sensitive; nice -n 19). It was 16th on the box, so I moved it out rather than make it wait. Same limits as agreed: the commit on claude/ci-results-snow-cook-1 (on top of 7947b954d) holds only flyDiy/media/tex/ground/snowNear_*, src/viewer/ground_tex.js, src/viewer/tex_means.js and ci/snow-cook-1/. If any other set's file changes, none of the cook is committed: the job stops, lists those files in summary.txt, and pushes only ci/. ground_tex_prep.js --report runs first (report.txt).
 
 ## Running now
 cockpitfix-m1
