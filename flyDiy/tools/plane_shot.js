@@ -13,6 +13,7 @@
 //   node flyDiy/tools/plane_shot.js --build <file.json>[,<file2.json>...] --out <dir>
 //                                 (G3800: an entry stock:<name> is the garage's own stock design, e.g. 'stock:piper cub')
 //                                 (PLANE-RENDERS R1: arch:<key> a design card's plane, as the new-aeroplane card bakes it)
+//        [--pitch <deg>]          the interior (i) with the pilot's head turned DOWN <deg> (the dash's lower edge); default 0
 //        [--views q,s,t,f]        the editor's own framing presets: q 3/4 front, s side, t plan, f nose, i interior
 //                                 (with a pilot), part:<key or name> a close-up of one part (the tree's key, e.g. wing,
 //                                 or its name), orbit:<az>/<el>/<dist> (deg, deg, m), close:<az>/<el>/<dist> the same
@@ -80,6 +81,7 @@ const net = require('net');
 
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] != null && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
+const PITCH = +opt('pitch', 0) || 0;   // COCKPIT-TILT: the interior's eye tilted down, degrees (0: the preset as it was)
 const flag = k => argv.includes('--' + k);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const FLY = path.resolve(__dirname, '..');          // flyDiy/
@@ -623,6 +625,15 @@ async function shoot(o) {
               VR.door = 'probe';
             }
             if (v !== 'i') asked = PRESET[v].slice(1);
+            // COCKPIT-TILT (A0 22 Dec: "a lower cockpit view will be used again"): --pitch <deg> turns the pilot's head DOWN
+            // by that much (FLIGHT_PROBE.headLook, the look keys' own pitch), to the dash's lower edge, the knobs, the console.
+            // Absent or 0: the preset exactly as it was
+            if (v === 'i' && PITCH) {
+              const hl = await C.ev('(async () => { if (!FLIGHT_PROBE.headLook) return null; const r = FLIGHT_PROBE.headLook(0, ' + (-PITCH * Math.PI / 180) + ');' +
+                ' await new Promise(q => requestAnimationFrame(q)); await new Promise(q => requestAnimationFrame(q)); return r; })()');
+              if (!hl) throw Object.assign(new Error('--pitch: this page has no FLIGHT_PROBE.headLook (an older build)'), { code: EXIT.eye });
+              VR.pitch = PITCH;
+            }
           } else if (/^(orbit|close):/.test(v)) {
             const [a, e, d] = v.replace(/^\w+:/, '').split('/').map(Number);
             if (![a, e, d].every(isFinite)) throw Object.assign(new Error('orbit:<az>/<el>/<dist> wants three numbers: ' + v), { code: EXIT.run });

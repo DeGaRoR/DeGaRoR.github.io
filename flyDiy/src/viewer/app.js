@@ -11030,7 +11030,10 @@
   // in-page consumes this, and nothing else is exposed
   // G179.2: the live model too, so a session can ask WHICH vertices follow
   // WHAT (rigs, parts, bindings) instead of reasoning about a screenshot
-  window.FLIGHT_PROBE = { ap: () => ap, endFlight, model: () => model, sim: () => sim, def: () => def,
+  window.FLIGHT_PROBE = { ap: () => ap, endFlight,
+                          // COCKPIT-TILT (A0 22 Dec): the rig turns the pilot's head (the interior's look: yaw, then pitch, radians,
+                          // + up), as the player's look keys do; a rig only (plane_shot --pitch), nothing calls it in play
+                          headLook: (y, p) => { headCam.yaw = +y || 0; headCam.pitch = Math.max(-1.45, Math.min(1.45, +p || 0)); return [headCam.yaw, headCam.pitch]; }, model: () => model, sim: () => sim, def: () => def,
                           readings: () => (CK ? CK.readings : null),            // POSE-HOLD: the cockpit's instruments, for GATE SIMDIVERGE
                           pickAt, camera,                                       // S1 (G451.1): the garage picker, for the headless rig
                           garage: () => ({ craft, room: hangar && hangar.group, scene: hangarScene, aa }),   // AB-SWEEP (14 Dec): the shed's parts, for ?absweep=garage (ab_sweep.js)
