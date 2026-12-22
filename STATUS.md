@@ -1,14 +1,13 @@
-2026-12-22T21:54:58Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 454/507 at 21:54Z) | gliders-rest-base since 21:49Z then gliders-rest-wip HERE (USER-ASKED; nice 5) | ws526-sea-2 rerun (3600 s cap) since 21:55Z HERE | ON HELPERS: cards-a4 ; cards-b4 ; cards-ma4 (start asked 21:57Z) | WAITING FOR A HELPER SLOT (session limit): cards-mb4
-QUEUE PLACES: 1 gliders-rest-base / 2 gliders-rest-wip / 3 ws526-sea-2 (here) / 4 cards-a4 / 5 cards-b4 / 6 cards-ma4 (helpers) / 7 cards-mb4 (waiting for a slot)
+2026-12-22T21:58:05Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 454/507 at 21:58Z) | gliders-rest-wip since 21:56Z HERE (USER-ASKED) | ws526-sea-2 rerun (3600 s cap) since 21:54Z HERE | heat-impact-3 since 21:55Z HERE | ON HELPERS: cards-a4 ; cards-b4 ; cards-ma4 (start asked 21:57Z) | WAITING FOR A HELPER SLOT (session limit): cards-mb4
+QUEUE PLACES: 1 gliders-rest-wip / 2 ws526-sea-2 / 3 heat-impact-3 (here) / 4 heat-impact-4 (here next, starts by itself) / 5 cards-a4 / 6 cards-b4 / 7 cards-ma4 (helpers) / 8 cards-mb4 (waiting for a slot)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 131; every result is on its claude/ci-results-<id> branch)
-skis-m2 DONE 06:17:57Z (helper session_01RorUqHt8w3Xf229qBFANCe) push 83600e867: b9fafbf67 16 PASS / 1 FAIL / 0 NO VERDICT; FAIL SKISARDENT (2): POWDER TAKE-OFF downhill, PACKED LANDING overrun (re-read here from its run.log, every shard)
+(last 36 of 132; every result is on its claude/ci-results-<id> branch)
 pl-master-tf DONE 06:3xZ: 28eb53644 5 PASS / 0 FAIL / 0 NV (TESTFIELD PHONETRIP BEAMSIMD COMPSTEPS GFX)
 pilot-unify-1 DONE 06:4xZ (helper session_01RorUqJQUp7hqHrnFbMUrxZ) push 245f86c7f: as sent, core 73ecdd7c5 exit 0; c2725ff60 and 487066681 NO VERDICT (STALE CORE, exit 1, _core_fresh.js); extra run with FLYDIY_STALE_OK=1 (run_staleok.log): both exit 0; all 3 cores' plan lines identical (checked here by hash), wall times differ
 labback-2 DONE 06:00Z (helper session_01RorUqJMeQXiWjFa1Rnr2fN) push 8e55c5e2d: 9f3008bad built, 4 PASS / 9 FAIL / 0 NV (PASS PILOT PILOTCANFLY PILOTACT SKISFLY); re-read here from run.log, every shard
@@ -44,3 +43,4 @@ cockpitfix-c2 DONE 11:03Z (helper session_01RorUqEA13mJcChuNQU9mQ1) push 1d71516
 - gliders-fix2 DONE (here; 53180ab72 built 87b59284fab6 in worktree): ls4 cartow tail break 41.5 s (same as trace2); winch released 363 m, NO break, ends in GLIDE
 - heat-impact-2 DONE (here; 8bfdaf0e7 built): HEATNET PASS; heat_impact exit 0, PASS->FAIL 45, FAIL->PASS 0, of 120 rows
 - derived106-1 DONE (helper 95d945130; verified by WORKER-5): branch 6c4aa071b 8 PASS (DERIVED NO VERDICT on shard 8 in the battery -> rerun alone PASS 18/18); master 8dec759d6 DERIVED FAIL only shard 17 'FAIL list:106 Spitfire (WIP)'; branch list:106 ok; PAINT no gate id
+- gliders-rest-base DONE (here; a0f4dff6c no build): archae rc=0 (pusher eppg 331 N, V 0.02 m/s at full thrust over 12 s), ls4 rc=0 (engine none)
