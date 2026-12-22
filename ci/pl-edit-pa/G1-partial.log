@@ -92,3 +92,19 @@ tools/flight_core.js (5226.1 KB), index.html (21220.7 KB), dev.html (153.2 KB), 
   paxSeatType    select now: whole  objects 700/700  same as before  (163 s)
   ctlRuns        check  now: whole  objects 700/700  same as before  (177 s)
   ctlStick       select now: whole  objects 703/703  same as before  (182 s)
+  ctlThr         select now: whole  objects 690/690  same as before  (173 s)
+  ctlPed         select now: whole  objects 710/710  DIFFER 645  (225 s)
+     @0 now:    Group #  # true # 0 # 0,0,1,0,0.1944,0.98092,0,0,- ..@75:  # 0 # 0,0,1,0,0.1944,0.98092,0,0,-0.98092,0.1944,0,0,0,0.93791,0,1 #  # 
+     before: Group #  # true # 0 # 0,0,1,0,0.1944,0.98092,0,0,- ..@75:  # 0 # 0,0,1,0,0.1944,0.98092,0,0,-0.98092,0.1944,0,0,0,0.93541,0,1 #  # 
+     @1 now:    Mesh #  # true # 0 # 0,0,0.68,0,0.13219,0.66703,0, ..@79: # 0,0,0.68,0,0.13219,0.66703,0,0,-0.66703,0.13219,0,0,0,0.93791,0,1 # 21194:101280:29579.11223:118436.16183:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;275
+     before: Mesh #  # true # 0 # 0,0,0.68,0,0.13219,0.66703,0, ..@79: # 0,0,0.68,0,0.13219,0.66703,0,0,-0.66703,0.13219,0,0,0,0.93541,0,1 # 21194:101280:29579.11223:118436.16183:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;275
+     @2 now:    Mesh #  # true # -1 # 0,0,0.68,0,0.13219,0.66703,0 ..@80: # 0,0,0.68,0,0.13219,0.66703,0,0,-0.66703,0.13219,0,0,0,0.93791,0,1 # 21194:101280:29579.11223:118436.16183:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;275
+     before: Mesh #  # true # -1 # 0,0,0.68,0,0.13219,0.66703,0 ..@80: # 0,0,0.68,0,0.13219,0.66703,0,0,-0.66703,0.13219,0,0,0,0.93541,0,1 # 21194:101280:29579.11223:118436.16183:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;275
+  consoleOn      check  now: whole  objects 700/700  same as before  (181 s)
+  flapCtl        check  now: whole  objects 700/700  same as before  (205 s)
+  floorOn        check  now: whole  objects 696/696  same as before  (188 s)
+  intDash        check  now: whole  objects 694/694  same as before  (295 s)
+  dashHood       check  now: whole  objects 700/700  same as before  (184 s)
+  dashStyle      check  now: whole  objects 700/700  same as before  (266 s)
+  dashLegs       select now: whole  objects 700/700  same as before  (178 s)
+  wall cub: 8255 s
