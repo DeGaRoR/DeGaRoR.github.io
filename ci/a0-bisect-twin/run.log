@@ -1,0 +1,10 @@
+##### LINE 1/14 2026-12-22T23:46:43Z: git fetch -q origin claude/a0-hp-test-3b && git fetch -q origin master
+##### END LINE 1 exit 0 2026-12-22T23:46:44Z
+##### LINE 2/14 2026-12-22T23:46:44Z: git checkout -q -f 8dec759d6 && echo "== 8dec759d6 $(git log -1 --format=%s | cut -c1-80)" && node tools/build.js > /dev/null && node tools/_arch_check.js --only=twinBush
+== 8dec759d6 Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Twin bush hauler: flies the DRAWN tail
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+           role targets (measured/declared): payload 206.4/350 · TORun 81.0/500 · VCruise 42.9/42

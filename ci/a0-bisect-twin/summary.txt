@@ -1,0 +1,8 @@
+RUNNING a0-bisect-twin: ARCHETYPES twinBush card per commit (the first-parent chain of claude/a0-hp-test-3b, oldest first), then FREIGHT on 13096de6a and 612192425; each commit built locally (never committed)
+verdict per commit = FAIL if any card row is FAIL, else PASS; the rows below are the card's own lines word for word
+
+8dec759d6  Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off  RUNNING
+    Twin bush hauler: flies the DRAWN tail
+    ok     Twin bush hauler: clamp did not bite the declared span
+    ok     Twin bush hauler: clamp did not bite the declared chord
+    ok     Twin bush hauler: the shakedown clears it for a circuit
