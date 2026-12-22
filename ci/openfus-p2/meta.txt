@@ -1,0 +1,11 @@
+origin/master b9fafbf67 (fetched at job start)
+job: openfus-p2
+ref: 54f1f2bb835d63e1a1b0ccc708aad0e34d749c93
+sha: 54f1f2bb835d63e1a1b0ccc708aad0e34d749c93
+start: 2026-12-22T05:05:28Z
+nproc: 4
+node: v22.23.5
+cmd: mkdir -p ci/openfus-p2; node --max-old-space-size=4096 flyDiy/tools/_openfus_probe.js; rc=$?; printf "%s\n\n%s\n" "DONE openfus-p2: exit $rc (a probe, not a gate: the full output is run.log)" "ref 54f1f2bb835d63e1a1b0ccc708aad0e34d749c93 (claude/garage-openfus-wip), no build. From the repo root: node --max-old-space-size=4096 flyDiy/tools/_openfus_probe.js (side-run beside the box queue)." > ci/openfus-p2/summary.txt
+exit: 0
+end: 2026-12-22T05:06:28Z
+out: claude/ci-results-openfus-p2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
