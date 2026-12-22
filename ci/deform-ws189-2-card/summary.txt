@@ -1,4 +1,4 @@
-STATE: RUNNING (list 2 running)
+STATE: DONE
 SHA: b77161fadd4c5f8da8386d26c17b89b8f05dc605 (= origin/claude/ws189-wall-2)
 BUILD: tools/flight_core.js (5230.5 KB), index.html (21224.2 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 0561bb5081c5 (496 named inputs), 2838 ms
 WS-189 count (grep -c 'WS-189' tools/flight_core.js): 7
@@ -69,7 +69,7 @@ DMGSETTLE FAIL
 DMGWALL FAIL
       FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
       FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
-HITBOX PENDING
+HITBOX PASS
 PARKED PASS
-list2 totals: PASS 1, FAIL 2, NO VERDICT 0
+list2 totals: PASS 2, FAIL 2, NO VERDICT 0
 
