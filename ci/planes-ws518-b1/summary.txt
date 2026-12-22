@@ -7,7 +7,7 @@ COOL           pending
 CARDS          SKIPPED-BROWSER
 JOIN           pending
 JOINPARITY     pending
-STOL           pending
+STOL           PASS  [PASS]
 GEOPARITY      pending
 BENCH          pending
 DERIVED        pending
@@ -16,7 +16,7 @@ ARCHETYPES     pending
 PARTS          pending
 GEN            pending
 SPECFIX        pending
-counts: pending 14
+counts: pending 13, PASS 1
 
 gate verdicts a1 (each gate's own GATE line, every shard):
 COWL           pending
@@ -24,7 +24,7 @@ COOL           pending
 CARDS          SKIPPED-BROWSER
 JOIN           pending
 JOINPARITY     pending
-STOL           pending
+STOL           PASS  [PASS]
 GEOPARITY      pending
 BENCH          pending
 DERIVED        pending
@@ -33,7 +33,7 @@ ARCHETYPES     pending
 PARTS          pending
 GEN            pending
 SPECFIX        pending
-counts: pending 14
+counts: pending 13, PASS 1
 
 ==== FAIL rows word for word (b1) ====
 
