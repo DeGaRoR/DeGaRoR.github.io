@@ -9,3 +9,5 @@ cmd: bash /tmp/claude-0/s/289104190658/scratchpad/hp35.sh
 out: claude/ci-results-a0-hp3-5 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 HEAD 579fb232f62113cce0a2ee6207a11171e43aea23, checked (10:18:55)
 base HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (16:36:06) in /workspace/wt-hp35-base
+exit: 0
+end: 2026-12-22T18:48:22Z

@@ -50,3 +50,134 @@ awk: cannot open "/workspace/wt-a0-hp3-5/ci/a0-hp3-5/L12.log" (No such file or d
 awk: cannot open "/workspace/wt-a0-hp3-5/ci/a0-hp3-5/L11.log" (No such file or directory)
 awk: cannot open "/workspace/wt-a0-hp3-5/ci/a0-hp3-5/L12.log" (No such file or directory)
 awk: cannot open "/workspace/wt-a0-hp3-5/ci/a0-hp3-5/L12.log" (No such file or directory)
+DONE a0-hp3-5: PASS 7 / FAIL 1 / NO VERDICT 0 (8 gates); red: DERIVED; red rows same on base: 2, NOT on base: 0
+a0-hp3-5 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp3, A0's laptop-test release, third cut, every registered gate once on one commit; this is WORKER-3's list). ref = 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, build ff02daf9c9f2; built as committed, not built here, nothing committed). The list: claude/a0-hp3-jobs 275d03758 a0-hp3-5.txt (README.txt: the rules), each line run with bash from flyDiy/ in order (line 1 fetches origin/master, line 2 checks HEAD: meta.txt; tools/run_gates_long.js = run_gates.js with a 3 h timer, uncommitted, never committed). Verdicts from each gate's own GATE line only; no GATE line = NO VERDICT with its reason (CUT, THROW, OOM, SKIP), never PASS or FAIL. A NO VERDICT gate runs once more alone (--jobs=1), and both are reported. Red rows = rows with FAIL or ✗, and the red-row marks ! (SCENERYED), X cells and REGRESSED (PILOTMATRIX), DIFFER (INSTANT). BASE: each red gate once on 8dec759d6 (master, the live release; built as committed, HEAD checked) in its own worktree, unless a full log on exactly 8dec759d6 is kept: then it is named.
+
+##### L1 (579fb232f): cd flyDiy && git fetch -q origin master:refs/remotes/origin/master   # FIRST: a fresh origin/master for COMMITHYGIENE (09:36:28)
+##### L1 exit 0 (10:18:52)
+##### L2 (HEAD check) (579fb232f): cd flyDiy && test "$(git rev-parse HEAD)" = "579fb232f62113cce0a2ee6207a11171e43aea23" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job (10:18:55)
+##### L2 (HEAD check) exit 0 (10:18:55)
+##### L3 (make run_gates_long.js) (579fb232f): cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)" (10:18:55)
+##### L3 (make run_gates_long.js) exit 0 (10:18:55)
+##### L4 (579fb232f): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROCKDARK (10:18:55)
+##### L4 exit 0 (10:18:59)
+##### L5 (579fb232f): cd flyDiy && node tools/_mist_default_check.js; echo "exit $?"; node tools/_mist_scope_check.js; echo "exit $?"   # no GATE line: the exit codes and the last lines (10:19:02)
+##### L5 exit 0 (10:19:02)
+##### L6 (579fb232f): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR (10:19:04)
+##### L6 exit 0 (10:36:14)
+##### L7 (579fb232f): cd flyDiy && node --max-old-space-size=8192 tools/_linkframe_check.js --part=lift; echo "exit $?"   # new shaders: the clouds' composite under and over, the rock map's mark (10:36:17)
+##### L7 exit 0 (10:36:17)
+##### L8 (579fb232f): cd flyDiy && node --max-old-space-size=8192 tools/_linkframe_check.js --part=main; echo "exit $?" (10:36:20)
+##### L8 exit 0 (10:36:20)
+##### L9 (579fb232f): cd flyDiy && for n in 41 2 11 22 4 85 23 6 13 26; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 10 of 42; a row per aeroplane in summary.txt (10:36:23)
+##### L9 exit 0 (11:41:02)
+##### L10 (579fb232f): cd flyDiy && for n in 12 106 10 9 25 17 102 50 47 110 54; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 11 of 42; a row per aeroplane in summary.txt (11:41:04)
+##### L10 exit 0 (12:44:11)
+##### L11 (579fb232f): cd flyDiy && for n in 111 97 107 58 18 104 27 57 105 21 24; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 11 of 42; a row per aeroplane in summary.txt (12:44:14)
+##### L11 exit 0 (13:37:28)
+##### L12 (579fb232f): cd flyDiy && for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 10 of 42; a row per aeroplane in summary.txt (13:37:31)
+##### L12 exit 0 (14:22:09)
+##### L13 (579fb232f): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SMALLFAR,LIVERY10,COMMITHYGIENE,COOKRETRY,BUILT (14:22:12)
+##### L13 exit 0 (14:25:27)
+##### L14 (579fb232f): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DERIVED (14:25:31)
+##### L14 exit 1 (16:34:29)
+
+== one row per gate (own GATE line):
+  ROCKDARK         | PASS
+  L5 (no GATE line; exit codes and the last lines): exit 1 exit 0
+        operator: '==',
+        diff: 'simple'
+      }
+      
+      Node.js v22.23.5
+      Mist scopes: selected veil/cloud/card/off paths, unchanged atlas layout, uniforms and no duplicate density library passed.
+  CABINFAR         | PASS
+  L7 (no GATE line; exit codes and the last lines): exit 1
+          at node:internal/main/run_main_module:36:49 {
+        code: 'MODULE_NOT_FOUND',
+        requireStack: []
+      }
+      
+      Node.js v22.23.5
+  L8 (no GATE line; exit codes and the last lines): exit 1
+          at node:internal/main/run_main_module:36:49 {
+        code: 'MODULE_NOT_FOUND',
+        requireStack: []
+      }
+      
+      Node.js v22.23.5
+  DERIVED (a part of the 42 aeroplanes, a process each) - a row per aeroplane:
+  list:41 Super Petrel LS: ok
+  list:2 Jodel D112: ok
+  list:11 Camel-alike: ok
+  list:22 twinBoomFail: ok
+  list:4 Cessna 172 floats (career): ok
+  list:85 Archaeopteryx-alike: ok
+  list:23 B-ITES: ok
+  list:6 Twin busher floats 4b: ok
+  list:13 STOL Cub: ok
+  list:26 Client Cub: ok
+  DERIVED (a part of the 42 aeroplanes, a process each) - a row per aeroplane:
+  list:12 DC-3-alike: ok
+  FAIL list:106 Spitfire (WIP)
+           (settled: NOT the same after 6 builds)
+           s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+             @1 on:  Mesh #  # true # 0 # 0,0,0.745,0,0.15234,0.72926,0 ..@81692: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+             off: Mesh #  # true # 0 # 0,0,0.745,0,0.15234,0.72926,0 ..@81692: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":1,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+             @559 on:  Mesh # edWellWing # true # 0 # 0,0,1,0,0.20449,0.9 ..@256: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+             off: Mesh # edWellWing # true # 0 # 0,0,1,0,0.20449,0.9 ..@256: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":1,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+             @637 on:  Mesh #  # true # 0 # 0,0,1,0,0.20449,0.97887,0,0,- ..@240: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+             off: Mesh #  # true # 0 # 0,0,1,0,0.20449,0.97887,0,0,- ..@240: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":1,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+  list:10 Tiger Moth-alike: ok
+  list:9 Stearman-alike: ok
+  list:25 PA-18 on floats: ok
+  list:17 ugly bi: ok
+  list:102 Beaver: ok
+  list:50 Cessna 172: ok
+  list:47 Carbon Cub SS: ok
+  list:110 Pipistrel Starter: ok
+  list:54 Ruckus Back-Country: ok
+  DERIVED (a part of the 42 aeroplanes, a process each) - a row per aeroplane:
+  list:111 Risen: ok
+  list:97 LS4-alike: ok
+  list:107 Chinook STOL: ok
+  list:58 PC-6 on Wiplines: ok
+  list:18 mosquito: ok
+  list:104 Lazair: ok
+  list:27 Ultralight twin on floats: ok
+  list:57 PC-6 Turbo Porter: ok
+  list:105 Mini-Max: ok
+  list:21 pusherLight: ok
+  list:24 Pawnee: ok
+  DERIVED (a part of the 42 aeroplanes, a process each) - a row per aeroplane:
+  list:103 Christen Eagle: ok
+  list:8 Chinook: ok
+  list:1 Piper Cub: ok
+  list:113 Cessna STOL: ok
+  list:53 Ruckus Solo 103: ok
+  list:61 Electric trainer: ok
+  list:109 PA-28 Cherokee: ok
+  list:108 Garage Touring Prototype: ok
+  list:38 sailPlane: ok
+  list:7 Rufus: ok
+  SMALLFAR         | PASS
+  LIVERY10         | PASS
+  COMMITHYGIENE    | PASS
+  COOKRETRY        | PASS
+  BUILT            | PASS
+  DERIVED          | FAIL (shard 17/18 FAIL; 17 shard(s) PASS)
+
+== every FAIL row, word for word:
+--- DERIVED: FAIL (shard 17/18 FAIL; 17 shard(s) PASS)
+       s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+    FAIL list:106 Spitfire (WIP)
+
+OOM kills since the container restart: 3
+  [ 7031.819795] Memory cgroup out of memory: Killed process 23669 (node) total-vm:57949920kB, anon-rss:4661668kB, file-rss:33548kB, shmem-rss:0kB, UID:0 pgtables:34128kB oom_score_adj:0
+  [ 7407.356923] Memory cgroup out of memory: Killed process 25517 (chrome) total-vm:1529881952kB, anon-rss:1409568kB, file-rss:2136kB, shmem-rss:90760kB, UID:0 pgtables:6644kB oom_score_adj:300
+  [ 7483.129124] Memory cgroup out of memory: Killed process 24675 (node) total-vm:58664956kB, anon-rss:5347108kB, file-rss:33040kB, shmem-rss:0kB, UID:0 pgtables:48120kB oom_score_adj:0
+
+== each red row, word for word, marked same on base / NOT on base (leading spaces and a trailing '(N s)' time left out of the comparison; the base log named per gate):
+--- vs DERIVED (L14): here FAIL (shard 17/18 FAIL; 17 shard(s) PASS) | base FAIL (shard 17/18 FAIL; 17 shard(s) PASS), from base_run.log (run here on 8dec759d6, --jobs=2)
+    same on base:      s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+    same on base:   FAIL list:106 Spitfire (WIP)
