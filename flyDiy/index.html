@@ -5218,7 +5218,7 @@ html.phone #phFlyOk:active { filter:brightness(.82); }
     </div>
   </aside>
 </div>
-<script>window.FLYDIY_BUILD='05c42ffc920d';window.FLYDIY_BUILD_DATE='2026-12-22T03:50:35.404Z';</script>
+<script>window.FLYDIY_BUILD='ac7b5e336525';window.FLYDIY_BUILD_DATE='2026-12-22T06:09:25.821Z';</script>
 <script>
 // ===========================================================================
 // THE NAMES (G3240 NAMES, 2026-10-22; GAME-PLAN-2026-10-15 §R and §13). The user, 15 Oct: "Everything should have a
@@ -32039,6 +32039,9 @@ function makeSim(def, world) {
     let wow = false;
     for (let i = 0; i < n; i++) if (GW[i]) { const gh = world ? world.terrainH(p[i*3], p[i*3+2]) : 0; if (p[i*3+1] - rCe(i) - gh < 0.03) { wow = true; break; } }
     GR.wow = wow;
+    // WS-496: THE EMERGENCY EXTENSION'S HANDLE (the cockpit's red knob, the gearEmg key): ctl.gearEmg set by the hand blows
+    // the gear down as gearEmergency() does (the autopilot's door); a reset clears it with the rest
+    if (ctl.gearEmg && !GR.emerg) { GR.emerg = true; ctl.gear = 1; }
     const want = GR.emerg || ctl.gear !== 0 ? 1 : 0;
     const target = want < GR.pos && wow ? GR.pos : want;
     const rate = GR.emerg ? 1 / (GEAR_EMERG_T[RET.emerg] || 10)
@@ -33298,7 +33301,7 @@ function makeSim(def, world) {
     if ('airbrake' in ctl) ctl.airbrake = 0;   // (AIRBRAKES: the handle in)
     ctl.twLock = 1;                                  // G3800: the tailwheel lock in (a lockable wheel: straight)
     ctl.wr = null;                                   // G2480: the water rudders back to the rule
-    if (GR) { ctl.gear = 1; GR.pos = 1; GR.lift = 0; GR.emerg = false; GR.moving = 0; GR.cda = P_.fusCdA.slice(); if (WB) WB.lift = null;
+    if (GR) { ctl.gear = 1; if ('gearEmg' in ctl) ctl.gearEmg = 0; GR.pos = 1; GR.lift = 0; GR.emerg = false; GR.moving = 0; GR.cda = P_.fusCdA.slice(); if (WB) WB.lift = null;
               out.gear = 1; out.gearMov = 0; out.gearWow = 1; out.gearEmerg = 0; }   // RETRACT-1: on the ground, on its wheels
     ctl.eng = null;                                  // G194: every lever back to full
     // G348: ...AND AGAIN AT THE FIRST STEP. placeAtAerodrome rotates the
@@ -49393,7 +49396,10 @@ function makeLinkage(tau) {
   // G442.3: `thr0`..`thr3` ride too - each engine's own lever (the pilot's
   // throttle times ctl.eng[i]'s lever, G194's per-engine record; the pilot's
   // throttle alone when there is no record), for a twin's double throttle
-  const KEYS = ['de', 'da', 'dr', 'flap', 'thr', 'brake', 'trim', 'fuel', 'thr0', 'thr1', 'thr2', 'thr3', 'airbrake'];   // (AIRBRAKES: the plates, the blue handle)
+  // WS-496: the options' handles ride too - the water rudders' (DOWN pulled), the tailwheel lock's (OUT pulled), the dump
+  // valve's (OPEN pulled), the gear's emergency extension (pulled once) - each a 0..1 off its own ctl reading
+  const KEYS = ['de', 'da', 'dr', 'flap', 'thr', 'brake', 'trim', 'fuel', 'thr0', 'thr1', 'thr2', 'thr3', 'airbrake',   // (AIRBRAKES: the plates, the blue handle)
+                'wrDown', 'twFree', 'dump', 'gearEmg'];
   const s1 = {}, s2 = {};
   for (const k of KEYS) { s1[k] = 0; s2[k] = 0; }
   const read = (ctl, k) => {
@@ -49401,7 +49407,9 @@ function makeLinkage(tau) {
       const i = +k[3], e = ctl.eng && ctl.eng[i];
       return (ctl.thr || 0) * (e ? (e.on ? +e.thr : 0) : 1);
     }
-    return ctl[k] || 0;
+    if (k === 'wrDown') return ctl.wr === 1 ? 1 : 0;       // WS-496 (AUTO null, UP 0, DOWN 1)
+    if (k === 'twFree') return ctl.twLock === 0 ? 1 : 0;   // WS-496 (the lock IN 1, OUT 0)
+    return +ctl[k] || 0;
   };
   return {
     step(ctl, dt) {
@@ -77689,7 +77697,7 @@ if (typeof module !== 'undefined' && typeof require === 'function' && typeof __f
 })();
 </script>
 <script type="text/x-flydiy">window.BOOT&&BOOT.phase('core','reading the model')</script>
-<script type="text/x-flydiy">window.FLYDIY_CORE_SHA='ea7daad89960';window.FLYDIY_BUILD='05c42ffc920d';window.FLYDIY_AUDIO_SRC={"engine_worklet":"src/viewer/audio/engine_worklet.js?v=26807db6","prop_worklet":"src/viewer/audio/prop_worklet.js?v=48283511","airframe_worklet":"src/viewer/audio/airframe_worklet.js?v=d627c4b0"};window.FLYDIY_MUSIC=[{"id":"fma238392","file":"media/audio/music/holiznacc0_yet_again.ae80f04f.mp3","title":"Yet Again","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/yet-again-lofi-peaceful/","station":"lofi","contexts":["garage","welcome"],"lufs":-16,"durationS":135.9},{"id":"fma275835","file":"media/audio/music/holiznacc0_break_from_reality.6cd41edd.mp3","title":"Break From Reality","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/break-from-reality-lofi-peaceful-mp3/","station":"lofi","contexts":["garage","welcome","cruise"],"lufs":-16,"durationS":207},{"id":"fma275843","file":"media/audio/music/holiznacc0_the_best_of_times.4c1984ae.mp3","title":"The Best Of Times","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/the-best-of-times-lofi-relaxing-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":168},{"id":"fma267057","file":"media/audio/music/holiznacc0_faded_in_the_sunlight.4ce1349b.mp3","title":"Faded in the Sunlight","artist":"HoliznaCC0","album":"Summer Air ( Lo-fi )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/summer-air-lo-fi/faded-in-the-sunlight/","station":"lofi","contexts":["garage","welcome"],"lufs":-17.2,"durationS":178.2},{"id":"fma265836","file":"media/audio/music/holiznacc0_peaceful_drift.55118944.mp3","title":"Peaceful Drift","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/","station":"lofi","contexts":["garage"],"lufs":-17.4,"durationS":128.3},{"id":"fma265847","file":"media/audio/music/holiznacc0_ease_into_night.32448511.mp3","title":"Ease into Night","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ease-into-night-lofi-relax-chill/","station":"lofi","contexts":["garage"],"lufs":-17.9,"durationS":151.8},{"id":"fma268742","file":"media/audio/music/holiznacc0_washed_up.eca2e877.mp3","title":"Washed Up","artist":"HoliznaCC0","album":"OCEAN MEMORY ( Lo-fi Chill )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/ocean-memory-lo-fi-chill/washed-up/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":234.6},{"id":"fma275832","file":"media/audio/music/holiznacc0_down_time.c1f35243.mp3","title":"Down Time","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/down-time-lofi-peaceful-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":130.3},{"id":"fma275836","file":"media/audio/music/holiznacc0_ocean_breeze.1c28251e.mp3","title":"Ocean Breeze","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ocean-breeze-lofi-ukulele-peaceful-mp3/","station":"lofi","contexts":["garage","cruise"],"lufs":-16,"durationS":197.6},{"id":"fma164357","file":"media/audio/music/loyalty_freak_music_traveling_in_your_mind.993d471f.mp3","title":"Traveling in your mind","artist":"Loyalty Freak Music","album":"TO CHILL AND STAY AWAKE","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/TO_CHILL_AND_STAY_AWAKE/Loyalty_Freak_Music_-_TO_CHILL_AND_STAY_AWAKE_-_05_Traveling_in_your_mind/","station":"lofi","contexts":["cruise","welcome","garage"],"lufs":-18.2,"durationS":236.6},{"id":"fma171982","file":"media/audio/music/loyalty_freak_music_beach.b048753f.mp3","title":"Beach","artist":"Loyalty Freak Music","album":"MELODIES WITH A BEAT","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/MELODIES_WITH_A_BEAT/Loyalty_Freak_Music_-_MELODIES_WITH_A_BEAT_-_08_Beach/","station":"lofi","contexts":["garage"],"lufs":-17.3,"durationS":161},{"id":"fma279362","file":"media/audio/music/holiznacc0_kodama.566d47aa.mp3","title":"Kodama","artist":"HoliznaCC0","album":"Nature Spirit","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/nature-spirit/kodama/","station":"jazz","contexts":["garage"],"lufs":-18.7,"durationS":150.7},{"id":"fma278622","file":"media/audio/music/ketsa_as_above_so_below.89e379ac.mp3","title":"As Above So Below","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/as-above-so-below-1/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":233.4},{"id":"fma279012","file":"media/audio/music/ketsa_time_runs_like_the_thames.6ff984d7.mp3","title":"Time Runs Like The Thames","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/vintage-modernity/time-runs-like-the-thames/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":274},{"id":"fmaia_shreveport_stomp","file":"media/audio/music/jelly_roll_morton_shreveport_stomp.e54398f1.mp3","title":"Shreveport Stomp","artist":"Jelly Roll Morton","album":"1924","licence":"Public domain","source":"https://archive.org/details/shreveport-stomp-jelly-roll-morton-1924","station":"jazz","contexts":["garage"],"lufs":-21,"durationS":171},{"id":"fmaia_wolverine_blues","file":"media/audio/music/benson_orchestra_of_chicago_jelly_roll_morton_wolverine_blues.1d938bf6.mp3","title":"Wolverine Blues","artist":"Benson Orchestra of Chicago (Jelly Roll Morton)","album":"1923, Library of Congress National Jukebox","licence":"Public domain","source":"https://archive.org/details/loc-jukebox-67806-wolverine-blues","station":"jazz","contexts":["garage"],"lufs":-17.5,"durationS":184.8},{"id":"fma278664","file":"media/audio/music/tommaso_croce_generic_sloppy_dub.9cc4f5ec.mp3","title":"Generic Sloppy Dub","artist":"Tommaso Croce","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Dilating_Times/backwards/generic-sloppy-dub/","station":"dubambient","contexts":["garage","cruise"],"lufs":-17.4,"durationS":316.7},{"id":"fma278757","file":"media/audio/music/1000_handz_greenery.6b82d1b4.mp3","title":"Greenery","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/greenery/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":209.4},{"id":"fma278845","file":"media/audio/music/guided_levitation_return_to_our_home.763873e2.mp3","title":"Return To Our Home","artist":"Guided Levitation","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/guided-levitation/eternal/return-to-our-home/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":430.2},{"id":"fma279307","file":"media/audio/music/matthew_c_wright_calming_royalty_free_piano_a_season_of_change.1228ba10.mp3","title":"Calming Royalty Free Piano - \"A Season of Change\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/calming-royalty-free-piano-a-season-of-change/","station":"classical","contexts":["garage","welcome"],"lufs":-17.6,"durationS":151},{"id":"fma279308","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_autumn_sunshine.cfc128af.mp3","title":"Gentle Royalty Free Piano - \"Autumn Sunshine\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-autumn-sunshine/","station":"classical","contexts":["garage","welcome"],"lufs":-18.7,"durationS":186.2},{"id":"fma279304","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_rustling.3ea1a7a8.mp3","title":"Gentle Royalty Free Piano - \"Rustling\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-rustling/","station":"classical","contexts":["garage","welcome"],"lufs":-17,"durationS":161.1},{"id":"fmaia_goldberg_14","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_13.e46289fd.mp3","title":"Goldberg Variations, BWV 988: Variatio 13","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":254.5},{"id":"fmaia_goldberg_20","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_19.024a83f6.mp3","title":"Goldberg Variations, BWV 988: Variatio 19","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.2,"durationS":85},{"id":"fmaia_goldberg_25","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_24_canone_a.38d27e77.mp3","title":"Goldberg Variations, BWV 988: Variatio 24, Canone all'Ottava","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.4,"durationS":165.5},{"id":"fmaia_goldberg_27","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_26.cb2b4f50.mp3","title":"Goldberg Variations, BWV 988: Variatio 26","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16,"durationS":122.8},{"id":"fmaia_goldberg_31","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria_da_capo.b65c85c5.mp3","title":"Goldberg Variations, BWV 988: Aria da capo","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":170.1},{"id":"fmaia_goldberg_01","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria.8a525c07.mp3","title":"Goldberg Variations, BWV 988: Aria","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-19.6,"durationS":299.5},{"id":"fma278391","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_i_m_callin_late.73576f4b.mp3","title":"Peaceful Royalty Free Guitar - \"I'm Callin' Late\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-im-callin-late/","station":"roots","contexts":["garage","cruise"],"lufs":-19.2,"durationS":138.8},{"id":"fma279039","file":"media/audio/music/mr_smith_ranchero.03b7fda8.mp3","title":"Ranchero","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/synchromatic/ranchero/","station":"roots","contexts":["garage","cruise"],"lufs":-16.5,"durationS":114.2},{"id":"fma278388","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_a_cloudy_life.5400048e.mp3","title":"Calming Royalty Free Guitar - \"A Cloudy Life\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-a-cloudy-life/","station":"roots","contexts":["garage"],"lufs":-19,"durationS":170.8},{"id":"fma237449","file":"media/audio/music/mr_smith_ships.d2277b62.mp3","title":"Ships","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/ships/","station":"roots","contexts":["garage","cruise"],"lufs":-16.6,"durationS":82.1},{"id":"fma248055","file":"media/audio/music/mr_smith_quidi_vidi.94325e9a.mp3","title":"Quidi Vidi","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/quidi-vidi/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.9},{"id":"fma248226","file":"media/audio/music/mr_smith_in_the_mist.4ca7d4da.mp3","title":"In the Mist","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/in-the-mist/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":54.7},{"id":"fma256748","file":"media/audio/music/maarten_schellekens_whispers_of_the_glen.a0af8efe.mp3","title":"Whispers of the Glen","artist":"Maarten Schellekens","album":null,"licence":"CC0","source":"https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/whispers-of-the-glen/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":161.6},{"id":"fma273704p1","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_1.cc7cdbdd.mp3","title":"Ghostman Blues, part 1","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":161},{"id":"fma273704p3","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_3.0ee810e4.mp3","title":"Ghostman Blues, part 3","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16.1,"durationS":178.9},{"id":"fma271999p2","file":"media/audio/music/daniel_william_lawrence_a_land_of_corn_and_wine_part_2.1a3e2a6e.mp3","title":"A Land of Corn and Wine, part 2","artist":"Daniel William Lawrence","album":"A Land of Corn and Wine","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/a-land-of-corn-and-wine/a-land-of-corn-and-wine-traditional-instrumental-blues-full-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":355.7},{"id":"fma277192","file":"media/audio/music/ketsa_time_falls_like_autumn_leaves.0b326725.mp3","title":"Time falls like Autumn Leaves","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/time-falls-like-autumn-leaves/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":159.7},{"id":"fma279132","file":"media/audio/music/1000_handz_neighbor.194f378e.mp3","title":"Neighbor","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/neighbor/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":129.9},{"id":"fma279302","file":"media/audio/music/1000_handz_busted_tape.8ac88609.mp3","title":"Busted Tape","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/busted-tape/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":66},{"id":"fma277908","file":"media/audio/music/pamela_yuen_beloved.95635664.mp3","title":"Beloved","artist":"Pamela Yuen","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/pamela-yuen/ambient-music-1/beloved-1/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":211.7},{"id":"fma233918","file":"media/audio/music/mr_smith_the_newfie.010088ef.mp3","title":"The Newfie","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/the-newfie/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":87.3},{"id":"fma237242","file":"media/audio/music/mr_smith_da_rock.f15eeafe.mp3","title":"Da Rock","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/da-rock/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":119},{"id":"fma237915","file":"media/audio/music/mr_smith_nfld.ba344a97.mp3","title":"NFLD","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/nfld/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":105.5},{"id":"fma246044","file":"media/audio/music/mr_smith_the_newfie_pt_2.6d0e2be2.mp3","title":"The Newfie Pt 2","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/the-newfie-pt-2/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":85.4},{"id":"fma250186","file":"media/audio/music/mr_smith_sun_glitter.0a050709.mp3","title":"Sun Glitter","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/sun-glitter/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.5},{"id":"fma252236","file":"media/audio/music/mr_smith_birchy_nap.e91e17e6.mp3","title":"Birchy Nap","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/birchy-nap/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":55.2},{"id":"fma278389","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_brown_hair_and_chacos.53071383.mp3","title":"Quiet Royalty Free Guitar - \"Brown Hair and Chacos\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-brown-hair-and-chacos/","station":"roots","contexts":["garage","cruise"],"lufs":-18.5,"durationS":151},{"id":"fma278390","file":"media/audio/music/matthew_c_wright_slow_royalty_free_guitar_how_about_forever.19ea0bdb.mp3","title":"Slow Royalty Free Guitar - \"How About Forever\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/slow-royalty-free-guitar-how-about-forever/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":189.2},{"id":"fma278392","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_just_a_flight_away.b39b38a7.mp3","title":"Relaxing Royalty Free Guitar - \"Just a Flight Away\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-just-a-flight-away/","station":"roots","contexts":["garage","cruise"],"lufs":-17.9,"durationS":124.3},{"id":"fma278394","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_montana.ac8ceebf.mp3","title":"Peaceful Royalty Free Guitar - \"Montana\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-montana/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":156},{"id":"fma278395","file":"media/audio/music/matthew_c_wright_soothing_royalty_free_guitar_old_steel.a75dce3f.mp3","title":"Soothing Royalty Free Guitar - \"Old Steel\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/soothing-royalty-free-guitar-old-steel/","station":"roots","contexts":["garage","cruise"],"lufs":-20.6,"durationS":131.9},{"id":"fma278396","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_so_proud_of_you.dd50ab59.mp3","title":"Relaxing Royalty Free Guitar - \"So Proud of You\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-so-proud-of-you/","station":"roots","contexts":["garage","cruise"],"lufs":-19.5,"durationS":205.4},{"id":"fma278397","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_this_here_house.560c1a4a.mp3","title":"Quiet Royalty Free Guitar - \"This Here House\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-this-here-house/","station":"roots","contexts":["garage","cruise"],"lufs":-22,"durationS":157},{"id":"fma278398","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_time_to_let_go.c14ebc99.mp3","title":"Calming Royalty Free Guitar - \"Time to Let Go\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-time-to-let-go/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":178.8},{"id":"fma278399","file":"media/audio/music/matthew_c_wright_simple_royalty_free_guitar_village_on_the_lake.b92784aa.mp3","title":"Simple Royalty Free Guitar - \"Village on the Lake\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/simple-royalty-free-guitar-village-on-the-lake/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":130.3}];window.FLYDIY_AUDIO_MEDIA={"amb.forest.day":["media/audio/sfx/amb_forest_day_288899.157bf96e.mp3"],"amb.forest.night":["media/audio/sfx/amb_forest_night_333221.3df54da1.mp3"],"amb.wind.light":["media/audio/sfx/amb_wind_light_160469.4d45c6a1.mp3"],"amb.wind.clear":["media/audio/sfx/amb_wind_clear_156414.f23315bb.mp3"],"amb.wind.mountain":["media/audio/sfx/amb_wind_mountain_165526.140f3920.mp3"],"amb.wind.storm":["media/audio/sfx/amb_wind_storm_157280.9fdd2a2c.mp3"],"amb.shore.surf":["media/audio/sfx/amb_shore_surf_155641.27350310.mp3"],"amb.shore.rocks":["media/audio/sfx/amb_shore_rocks_155895.6ee71344.mp3"],"amb.lake.near":["media/audio/sfx/amb_lake_near_135046.22d12339.mp3"],"amb.lake.lap":["media/audio/sfx/amb_lake_lap_428088.0018a69a.mp3"],"amb.stream":["media/audio/sfx/amb_stream_264180.4ff25da2.mp3"],"amb.harbour":["media/audio/sfx/amb_harbour_339440.fc5b7cd1.mp3"],"amb.village":["media/audio/sfx/amb_village_435819.20299c23.mp3"],"amb.airfield":["media/audio/sfx/amb_airfield_319102.6b4237cf.mp3"],"amb.hangar":["media/audio/sfx/amb_hangar_427861.f9afe454.mp3"],"amb.rain.roof":["media/audio/sfx/amb_rain_roof_329578.c0aba715.mp3"],"amb.frogs.night":["media/audio/sfx/amb_frogs_night_135561.9aa1f6e9.mp3"],"amb.loons":["media/audio/sfx/amb_loons_39339.7d136ae5.mp3"],"amb.meadow":["media/audio/sfx/amb_meadow_639459.3facef88.mp3"],"bird.eagle":["media/audio/sfx/bird_eagle_381200.1d11590c.mp3","media/audio/sfx/bird_eagle_392212.13114290.mp3","media/audio/sfx/bird_eagle_nps-golden-eagle.ca760fa8.mp3"],"bird.gull":["media/audio/sfx/bird_gull_166710.bb2f19eb.mp3","media/audio/sfx/bird_gull_263786.51e3ecb8.mp3","media/audio/sfx/bird_gull_73497.919ce49c.mp3"],"bird.crow":["media/audio/sfx/bird_crow_182090.1a94cd39.mp3","media/audio/sfx/bird_crow_361470.92582da1.mp3","media/audio/sfx/bird_crow_75162.543a2c22.mp3","media/audio/sfx/bird_crow_nps-raven.8c13e1ca.mp3"],"bird.owl":["media/audio/sfx/bird_owl_465697.2ee834d0.mp3","media/audio/sfx/bird_owl_479588.817cca9b.mp3","media/audio/sfx/bird_owl_558396.fc398755.mp3"],"dog":["media/audio/sfx/dog_160366.86fe02dc.mp3"],"gnd.gravel":["media/audio/sfx/gnd_gravel_251661.0e48f11b.mp3"],"mech.creak":["media/audio/sfx/mech_creak_119468.101f6d88.mp3","media/audio/sfx/mech_creak_238289.6d8b72b3.mp3"],"mech.door":["media/audio/sfx/mech_door_345066.66dbaf6d.mp3"],"mech.switch":["media/audio/sfx/mech_switch_361371.9ced067b.mp3","media/audio/sfx/mech_switch_423957.6b08a0c1.mp3"],"water.drip":["media/audio/sfx/water_drip_166986.f81c294b.mp3"],"ui.click":["media/audio/sfx/ui_click_528561.bdd8b52e.mp3"],"vehicle.pickup":["media/audio/sfx/vehicle_pickup_450227.be208f91.mp3"],"amb.rain.outside":["media/audio/sfx/amb_rain_outside_523391.da71d15a.mp3"],"amb.birds.open":["media/audio/sfx/amb_birds_open_456766.c24bacac.mp3"],"amb.lake.shore":["media/audio/sfx/amb_lake_shore_352356.21fc75ef.mp3"],"amb.sea.open":["media/audio/sfx/amb_sea_open_460061.6c0c2f0e.mp3"],"bird.loon":["media/audio/sfx/bird_loon_39339.3c306d67.mp3","media/audio/sfx/bird_loon_nps-loon.ebce31d5.mp3","media/audio/sfx/bird_loon_nps-loon.c47baae3.mp3"],"tram.bell":["media/audio/sfx/tram_bell_497561.9e7279e8.mp3"],"tram.hum":["media/audio/sfx/tram_hum_442493.2b3fe7d3.mp3"],"boat.idle":["media/audio/sfx/boat_idle_637743.0d3d93e0.mp3"],"animal.bear":["media/audio/sfx/animal_bear_nps-grizzly-vocal.def683e6.mp3","media/audio/sfx/animal_bear_nps-grizzly-vocal.98163160.mp3","media/audio/sfx/animal_bear_nps-grizzly-roar.02f72aba.mp3"],"animal.elk":["media/audio/sfx/animal_elk_nps-elk-bugle-1.10ba252d.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.d2390a80.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.c7320d85.mp3"],"animal.deer":["media/audio/sfx/animal_deer_351113.97a7d90b.mp3","media/audio/sfx/animal_deer_351113.5b6da753.mp3"],"animal.whale.blow":["media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.58dfd4e5.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.d2504229.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.7663f71d.mp3"],"animal.orca.blow":["media/audio/sfx/animal_orca_blow_nps-porpoise.b8a0c8fc.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.5d0de2ec.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.45872e4e.mp3"],"bird.thrush":["media/audio/sfx/bird_thrush_nps-varied-thrush.603dc854.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dc4d4664.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dba365b7.mp3"],"mill.stamp":["media/audio/sfx/mill_stamp_322871.33f9ef7a.mp3"]};window.FLYDIY_VOICE={"voice":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"voices":{"norman":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"john":{"name":"john","id":"en_US-john-medium","who":"male, US","role":"Chief Walt Brennan (the interview)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/john/medium","dataset":"LibriVox readings by one reader, ~12.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"fine-tuned (600 epochs) from en_US-kristin-medium, itself trained from scratch on public-domain LibriVox","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"kristin":{"name":"kristin","id":"en_US-kristin-medium","who":"female, US","role":"Officer Dana Hale (recorded messages)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/kristin/medium","dataset":"LibriVox readings by one reader, ~11.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (2000 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"libritts":{"name":"libritts","id":"en_US-libritts-high","who":"US, 904 speakers (LibriTTS)","role":"the residents who phone in","quality":"high","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts/high","dataset":"LibriTTS train-clean-360 (Zen et al. 2019; from LibriSpeech, from LibriVox)","datasetLicence":"CC BY 4.0","datasetUrl":"http://www.openslr.org/60/","lineage":"trained from scratch on train-clean-360","credit":"LibriTTS corpus by Heiga Zen et al. (Google), CC BY 4.0, http://www.openslr.org/60/","render":{"lufs":-20,"kbps":48,"takes":"whole"}}},"script":{"file":"media/audio/voice/radio_script.96bc74e6.json","items":352,"seconds":2085.9,"bytes":12743609}}</script>
+<script type="text/x-flydiy">window.FLYDIY_CORE_SHA='aa40dc386d0e';window.FLYDIY_BUILD='ac7b5e336525';window.FLYDIY_AUDIO_SRC={"engine_worklet":"src/viewer/audio/engine_worklet.js?v=26807db6","prop_worklet":"src/viewer/audio/prop_worklet.js?v=48283511","airframe_worklet":"src/viewer/audio/airframe_worklet.js?v=d627c4b0"};window.FLYDIY_MUSIC=[{"id":"fma238392","file":"media/audio/music/holiznacc0_yet_again.ae80f04f.mp3","title":"Yet Again","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/yet-again-lofi-peaceful/","station":"lofi","contexts":["garage","welcome"],"lufs":-16,"durationS":135.9},{"id":"fma275835","file":"media/audio/music/holiznacc0_break_from_reality.6cd41edd.mp3","title":"Break From Reality","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/break-from-reality-lofi-peaceful-mp3/","station":"lofi","contexts":["garage","welcome","cruise"],"lufs":-16,"durationS":207},{"id":"fma275843","file":"media/audio/music/holiznacc0_the_best_of_times.4c1984ae.mp3","title":"The Best Of Times","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/the-best-of-times-lofi-relaxing-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":168},{"id":"fma267057","file":"media/audio/music/holiznacc0_faded_in_the_sunlight.4ce1349b.mp3","title":"Faded in the Sunlight","artist":"HoliznaCC0","album":"Summer Air ( Lo-fi )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/summer-air-lo-fi/faded-in-the-sunlight/","station":"lofi","contexts":["garage","welcome"],"lufs":-17.2,"durationS":178.2},{"id":"fma265836","file":"media/audio/music/holiznacc0_peaceful_drift.55118944.mp3","title":"Peaceful Drift","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/","station":"lofi","contexts":["garage"],"lufs":-17.4,"durationS":128.3},{"id":"fma265847","file":"media/audio/music/holiznacc0_ease_into_night.32448511.mp3","title":"Ease into Night","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ease-into-night-lofi-relax-chill/","station":"lofi","contexts":["garage"],"lufs":-17.9,"durationS":151.8},{"id":"fma268742","file":"media/audio/music/holiznacc0_washed_up.eca2e877.mp3","title":"Washed Up","artist":"HoliznaCC0","album":"OCEAN MEMORY ( Lo-fi Chill )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/ocean-memory-lo-fi-chill/washed-up/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":234.6},{"id":"fma275832","file":"media/audio/music/holiznacc0_down_time.c1f35243.mp3","title":"Down Time","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/down-time-lofi-peaceful-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":130.3},{"id":"fma275836","file":"media/audio/music/holiznacc0_ocean_breeze.1c28251e.mp3","title":"Ocean Breeze","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ocean-breeze-lofi-ukulele-peaceful-mp3/","station":"lofi","contexts":["garage","cruise"],"lufs":-16,"durationS":197.6},{"id":"fma164357","file":"media/audio/music/loyalty_freak_music_traveling_in_your_mind.993d471f.mp3","title":"Traveling in your mind","artist":"Loyalty Freak Music","album":"TO CHILL AND STAY AWAKE","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/TO_CHILL_AND_STAY_AWAKE/Loyalty_Freak_Music_-_TO_CHILL_AND_STAY_AWAKE_-_05_Traveling_in_your_mind/","station":"lofi","contexts":["cruise","welcome","garage"],"lufs":-18.2,"durationS":236.6},{"id":"fma171982","file":"media/audio/music/loyalty_freak_music_beach.b048753f.mp3","title":"Beach","artist":"Loyalty Freak Music","album":"MELODIES WITH A BEAT","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/MELODIES_WITH_A_BEAT/Loyalty_Freak_Music_-_MELODIES_WITH_A_BEAT_-_08_Beach/","station":"lofi","contexts":["garage"],"lufs":-17.3,"durationS":161},{"id":"fma279362","file":"media/audio/music/holiznacc0_kodama.566d47aa.mp3","title":"Kodama","artist":"HoliznaCC0","album":"Nature Spirit","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/nature-spirit/kodama/","station":"jazz","contexts":["garage"],"lufs":-18.7,"durationS":150.7},{"id":"fma278622","file":"media/audio/music/ketsa_as_above_so_below.89e379ac.mp3","title":"As Above So Below","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/as-above-so-below-1/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":233.4},{"id":"fma279012","file":"media/audio/music/ketsa_time_runs_like_the_thames.6ff984d7.mp3","title":"Time Runs Like The Thames","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/vintage-modernity/time-runs-like-the-thames/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":274},{"id":"fmaia_shreveport_stomp","file":"media/audio/music/jelly_roll_morton_shreveport_stomp.e54398f1.mp3","title":"Shreveport Stomp","artist":"Jelly Roll Morton","album":"1924","licence":"Public domain","source":"https://archive.org/details/shreveport-stomp-jelly-roll-morton-1924","station":"jazz","contexts":["garage"],"lufs":-21,"durationS":171},{"id":"fmaia_wolverine_blues","file":"media/audio/music/benson_orchestra_of_chicago_jelly_roll_morton_wolverine_blues.1d938bf6.mp3","title":"Wolverine Blues","artist":"Benson Orchestra of Chicago (Jelly Roll Morton)","album":"1923, Library of Congress National Jukebox","licence":"Public domain","source":"https://archive.org/details/loc-jukebox-67806-wolverine-blues","station":"jazz","contexts":["garage"],"lufs":-17.5,"durationS":184.8},{"id":"fma278664","file":"media/audio/music/tommaso_croce_generic_sloppy_dub.9cc4f5ec.mp3","title":"Generic Sloppy Dub","artist":"Tommaso Croce","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Dilating_Times/backwards/generic-sloppy-dub/","station":"dubambient","contexts":["garage","cruise"],"lufs":-17.4,"durationS":316.7},{"id":"fma278757","file":"media/audio/music/1000_handz_greenery.6b82d1b4.mp3","title":"Greenery","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/greenery/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":209.4},{"id":"fma278845","file":"media/audio/music/guided_levitation_return_to_our_home.763873e2.mp3","title":"Return To Our Home","artist":"Guided Levitation","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/guided-levitation/eternal/return-to-our-home/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":430.2},{"id":"fma279307","file":"media/audio/music/matthew_c_wright_calming_royalty_free_piano_a_season_of_change.1228ba10.mp3","title":"Calming Royalty Free Piano - \"A Season of Change\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/calming-royalty-free-piano-a-season-of-change/","station":"classical","contexts":["garage","welcome"],"lufs":-17.6,"durationS":151},{"id":"fma279308","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_autumn_sunshine.cfc128af.mp3","title":"Gentle Royalty Free Piano - \"Autumn Sunshine\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-autumn-sunshine/","station":"classical","contexts":["garage","welcome"],"lufs":-18.7,"durationS":186.2},{"id":"fma279304","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_rustling.3ea1a7a8.mp3","title":"Gentle Royalty Free Piano - \"Rustling\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-rustling/","station":"classical","contexts":["garage","welcome"],"lufs":-17,"durationS":161.1},{"id":"fmaia_goldberg_14","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_13.e46289fd.mp3","title":"Goldberg Variations, BWV 988: Variatio 13","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":254.5},{"id":"fmaia_goldberg_20","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_19.024a83f6.mp3","title":"Goldberg Variations, BWV 988: Variatio 19","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.2,"durationS":85},{"id":"fmaia_goldberg_25","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_24_canone_a.38d27e77.mp3","title":"Goldberg Variations, BWV 988: Variatio 24, Canone all'Ottava","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.4,"durationS":165.5},{"id":"fmaia_goldberg_27","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_26.cb2b4f50.mp3","title":"Goldberg Variations, BWV 988: Variatio 26","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16,"durationS":122.8},{"id":"fmaia_goldberg_31","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria_da_capo.b65c85c5.mp3","title":"Goldberg Variations, BWV 988: Aria da capo","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":170.1},{"id":"fmaia_goldberg_01","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria.8a525c07.mp3","title":"Goldberg Variations, BWV 988: Aria","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-19.6,"durationS":299.5},{"id":"fma278391","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_i_m_callin_late.73576f4b.mp3","title":"Peaceful Royalty Free Guitar - \"I'm Callin' Late\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-im-callin-late/","station":"roots","contexts":["garage","cruise"],"lufs":-19.2,"durationS":138.8},{"id":"fma279039","file":"media/audio/music/mr_smith_ranchero.03b7fda8.mp3","title":"Ranchero","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/synchromatic/ranchero/","station":"roots","contexts":["garage","cruise"],"lufs":-16.5,"durationS":114.2},{"id":"fma278388","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_a_cloudy_life.5400048e.mp3","title":"Calming Royalty Free Guitar - \"A Cloudy Life\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-a-cloudy-life/","station":"roots","contexts":["garage"],"lufs":-19,"durationS":170.8},{"id":"fma237449","file":"media/audio/music/mr_smith_ships.d2277b62.mp3","title":"Ships","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/ships/","station":"roots","contexts":["garage","cruise"],"lufs":-16.6,"durationS":82.1},{"id":"fma248055","file":"media/audio/music/mr_smith_quidi_vidi.94325e9a.mp3","title":"Quidi Vidi","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/quidi-vidi/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.9},{"id":"fma248226","file":"media/audio/music/mr_smith_in_the_mist.4ca7d4da.mp3","title":"In the Mist","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/in-the-mist/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":54.7},{"id":"fma256748","file":"media/audio/music/maarten_schellekens_whispers_of_the_glen.a0af8efe.mp3","title":"Whispers of the Glen","artist":"Maarten Schellekens","album":null,"licence":"CC0","source":"https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/whispers-of-the-glen/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":161.6},{"id":"fma273704p1","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_1.cc7cdbdd.mp3","title":"Ghostman Blues, part 1","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":161},{"id":"fma273704p3","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_3.0ee810e4.mp3","title":"Ghostman Blues, part 3","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16.1,"durationS":178.9},{"id":"fma271999p2","file":"media/audio/music/daniel_william_lawrence_a_land_of_corn_and_wine_part_2.1a3e2a6e.mp3","title":"A Land of Corn and Wine, part 2","artist":"Daniel William Lawrence","album":"A Land of Corn and Wine","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/a-land-of-corn-and-wine/a-land-of-corn-and-wine-traditional-instrumental-blues-full-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":355.7},{"id":"fma277192","file":"media/audio/music/ketsa_time_falls_like_autumn_leaves.0b326725.mp3","title":"Time falls like Autumn Leaves","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/time-falls-like-autumn-leaves/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":159.7},{"id":"fma279132","file":"media/audio/music/1000_handz_neighbor.194f378e.mp3","title":"Neighbor","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/neighbor/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":129.9},{"id":"fma279302","file":"media/audio/music/1000_handz_busted_tape.8ac88609.mp3","title":"Busted Tape","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/busted-tape/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":66},{"id":"fma277908","file":"media/audio/music/pamela_yuen_beloved.95635664.mp3","title":"Beloved","artist":"Pamela Yuen","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/pamela-yuen/ambient-music-1/beloved-1/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":211.7},{"id":"fma233918","file":"media/audio/music/mr_smith_the_newfie.010088ef.mp3","title":"The Newfie","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/the-newfie/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":87.3},{"id":"fma237242","file":"media/audio/music/mr_smith_da_rock.f15eeafe.mp3","title":"Da Rock","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/da-rock/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":119},{"id":"fma237915","file":"media/audio/music/mr_smith_nfld.ba344a97.mp3","title":"NFLD","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/nfld/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":105.5},{"id":"fma246044","file":"media/audio/music/mr_smith_the_newfie_pt_2.6d0e2be2.mp3","title":"The Newfie Pt 2","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/the-newfie-pt-2/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":85.4},{"id":"fma250186","file":"media/audio/music/mr_smith_sun_glitter.0a050709.mp3","title":"Sun Glitter","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/sun-glitter/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.5},{"id":"fma252236","file":"media/audio/music/mr_smith_birchy_nap.e91e17e6.mp3","title":"Birchy Nap","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/birchy-nap/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":55.2},{"id":"fma278389","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_brown_hair_and_chacos.53071383.mp3","title":"Quiet Royalty Free Guitar - \"Brown Hair and Chacos\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-brown-hair-and-chacos/","station":"roots","contexts":["garage","cruise"],"lufs":-18.5,"durationS":151},{"id":"fma278390","file":"media/audio/music/matthew_c_wright_slow_royalty_free_guitar_how_about_forever.19ea0bdb.mp3","title":"Slow Royalty Free Guitar - \"How About Forever\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/slow-royalty-free-guitar-how-about-forever/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":189.2},{"id":"fma278392","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_just_a_flight_away.b39b38a7.mp3","title":"Relaxing Royalty Free Guitar - \"Just a Flight Away\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-just-a-flight-away/","station":"roots","contexts":["garage","cruise"],"lufs":-17.9,"durationS":124.3},{"id":"fma278394","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_montana.ac8ceebf.mp3","title":"Peaceful Royalty Free Guitar - \"Montana\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-montana/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":156},{"id":"fma278395","file":"media/audio/music/matthew_c_wright_soothing_royalty_free_guitar_old_steel.a75dce3f.mp3","title":"Soothing Royalty Free Guitar - \"Old Steel\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/soothing-royalty-free-guitar-old-steel/","station":"roots","contexts":["garage","cruise"],"lufs":-20.6,"durationS":131.9},{"id":"fma278396","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_so_proud_of_you.dd50ab59.mp3","title":"Relaxing Royalty Free Guitar - \"So Proud of You\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-so-proud-of-you/","station":"roots","contexts":["garage","cruise"],"lufs":-19.5,"durationS":205.4},{"id":"fma278397","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_this_here_house.560c1a4a.mp3","title":"Quiet Royalty Free Guitar - \"This Here House\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-this-here-house/","station":"roots","contexts":["garage","cruise"],"lufs":-22,"durationS":157},{"id":"fma278398","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_time_to_let_go.c14ebc99.mp3","title":"Calming Royalty Free Guitar - \"Time to Let Go\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-time-to-let-go/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":178.8},{"id":"fma278399","file":"media/audio/music/matthew_c_wright_simple_royalty_free_guitar_village_on_the_lake.b92784aa.mp3","title":"Simple Royalty Free Guitar - \"Village on the Lake\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/simple-royalty-free-guitar-village-on-the-lake/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":130.3}];window.FLYDIY_AUDIO_MEDIA={"amb.forest.day":["media/audio/sfx/amb_forest_day_288899.157bf96e.mp3"],"amb.forest.night":["media/audio/sfx/amb_forest_night_333221.3df54da1.mp3"],"amb.wind.light":["media/audio/sfx/amb_wind_light_160469.4d45c6a1.mp3"],"amb.wind.clear":["media/audio/sfx/amb_wind_clear_156414.f23315bb.mp3"],"amb.wind.mountain":["media/audio/sfx/amb_wind_mountain_165526.140f3920.mp3"],"amb.wind.storm":["media/audio/sfx/amb_wind_storm_157280.9fdd2a2c.mp3"],"amb.shore.surf":["media/audio/sfx/amb_shore_surf_155641.27350310.mp3"],"amb.shore.rocks":["media/audio/sfx/amb_shore_rocks_155895.6ee71344.mp3"],"amb.lake.near":["media/audio/sfx/amb_lake_near_135046.22d12339.mp3"],"amb.lake.lap":["media/audio/sfx/amb_lake_lap_428088.0018a69a.mp3"],"amb.stream":["media/audio/sfx/amb_stream_264180.4ff25da2.mp3"],"amb.harbour":["media/audio/sfx/amb_harbour_339440.fc5b7cd1.mp3"],"amb.village":["media/audio/sfx/amb_village_435819.20299c23.mp3"],"amb.airfield":["media/audio/sfx/amb_airfield_319102.6b4237cf.mp3"],"amb.hangar":["media/audio/sfx/amb_hangar_427861.f9afe454.mp3"],"amb.rain.roof":["media/audio/sfx/amb_rain_roof_329578.c0aba715.mp3"],"amb.frogs.night":["media/audio/sfx/amb_frogs_night_135561.9aa1f6e9.mp3"],"amb.loons":["media/audio/sfx/amb_loons_39339.7d136ae5.mp3"],"amb.meadow":["media/audio/sfx/amb_meadow_639459.3facef88.mp3"],"bird.eagle":["media/audio/sfx/bird_eagle_381200.1d11590c.mp3","media/audio/sfx/bird_eagle_392212.13114290.mp3","media/audio/sfx/bird_eagle_nps-golden-eagle.ca760fa8.mp3"],"bird.gull":["media/audio/sfx/bird_gull_166710.bb2f19eb.mp3","media/audio/sfx/bird_gull_263786.51e3ecb8.mp3","media/audio/sfx/bird_gull_73497.919ce49c.mp3"],"bird.crow":["media/audio/sfx/bird_crow_182090.1a94cd39.mp3","media/audio/sfx/bird_crow_361470.92582da1.mp3","media/audio/sfx/bird_crow_75162.543a2c22.mp3","media/audio/sfx/bird_crow_nps-raven.8c13e1ca.mp3"],"bird.owl":["media/audio/sfx/bird_owl_465697.2ee834d0.mp3","media/audio/sfx/bird_owl_479588.817cca9b.mp3","media/audio/sfx/bird_owl_558396.fc398755.mp3"],"dog":["media/audio/sfx/dog_160366.86fe02dc.mp3"],"gnd.gravel":["media/audio/sfx/gnd_gravel_251661.0e48f11b.mp3"],"mech.creak":["media/audio/sfx/mech_creak_119468.101f6d88.mp3","media/audio/sfx/mech_creak_238289.6d8b72b3.mp3"],"mech.door":["media/audio/sfx/mech_door_345066.66dbaf6d.mp3"],"mech.switch":["media/audio/sfx/mech_switch_361371.9ced067b.mp3","media/audio/sfx/mech_switch_423957.6b08a0c1.mp3"],"water.drip":["media/audio/sfx/water_drip_166986.f81c294b.mp3"],"ui.click":["media/audio/sfx/ui_click_528561.bdd8b52e.mp3"],"vehicle.pickup":["media/audio/sfx/vehicle_pickup_450227.be208f91.mp3"],"amb.rain.outside":["media/audio/sfx/amb_rain_outside_523391.da71d15a.mp3"],"amb.birds.open":["media/audio/sfx/amb_birds_open_456766.c24bacac.mp3"],"amb.lake.shore":["media/audio/sfx/amb_lake_shore_352356.21fc75ef.mp3"],"amb.sea.open":["media/audio/sfx/amb_sea_open_460061.6c0c2f0e.mp3"],"bird.loon":["media/audio/sfx/bird_loon_39339.3c306d67.mp3","media/audio/sfx/bird_loon_nps-loon.ebce31d5.mp3","media/audio/sfx/bird_loon_nps-loon.c47baae3.mp3"],"tram.bell":["media/audio/sfx/tram_bell_497561.9e7279e8.mp3"],"tram.hum":["media/audio/sfx/tram_hum_442493.2b3fe7d3.mp3"],"boat.idle":["media/audio/sfx/boat_idle_637743.0d3d93e0.mp3"],"animal.bear":["media/audio/sfx/animal_bear_nps-grizzly-vocal.def683e6.mp3","media/audio/sfx/animal_bear_nps-grizzly-vocal.98163160.mp3","media/audio/sfx/animal_bear_nps-grizzly-roar.02f72aba.mp3"],"animal.elk":["media/audio/sfx/animal_elk_nps-elk-bugle-1.10ba252d.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.d2390a80.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.c7320d85.mp3"],"animal.deer":["media/audio/sfx/animal_deer_351113.97a7d90b.mp3","media/audio/sfx/animal_deer_351113.5b6da753.mp3"],"animal.whale.blow":["media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.58dfd4e5.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.d2504229.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.7663f71d.mp3"],"animal.orca.blow":["media/audio/sfx/animal_orca_blow_nps-porpoise.b8a0c8fc.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.5d0de2ec.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.45872e4e.mp3"],"bird.thrush":["media/audio/sfx/bird_thrush_nps-varied-thrush.603dc854.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dc4d4664.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dba365b7.mp3"],"mill.stamp":["media/audio/sfx/mill_stamp_322871.33f9ef7a.mp3"]};window.FLYDIY_VOICE={"voice":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"voices":{"norman":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"john":{"name":"john","id":"en_US-john-medium","who":"male, US","role":"Chief Walt Brennan (the interview)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/john/medium","dataset":"LibriVox readings by one reader, ~12.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"fine-tuned (600 epochs) from en_US-kristin-medium, itself trained from scratch on public-domain LibriVox","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"kristin":{"name":"kristin","id":"en_US-kristin-medium","who":"female, US","role":"Officer Dana Hale (recorded messages)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/kristin/medium","dataset":"LibriVox readings by one reader, ~11.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (2000 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"libritts":{"name":"libritts","id":"en_US-libritts-high","who":"US, 904 speakers (LibriTTS)","role":"the residents who phone in","quality":"high","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts/high","dataset":"LibriTTS train-clean-360 (Zen et al. 2019; from LibriSpeech, from LibriVox)","datasetLicence":"CC BY 4.0","datasetUrl":"http://www.openslr.org/60/","lineage":"trained from scratch on train-clean-360","credit":"LibriTTS corpus by Heiga Zen et al. (Google), CC BY 4.0, http://www.openslr.org/60/","render":{"lufs":-20,"kbps":48,"takes":"whole"}}},"script":{"file":"media/audio/voice/radio_script.96bc74e6.json","items":352,"seconds":2085.9,"bytes":12743609}}</script>
 <script type="text/x-flydiy" src="src/models/pa18_model.js?v=d854feec"></script>
 <script type="text/x-flydiy" src="src/models/c172_model.js?v=52c3ced6"></script>
 <script type="text/x-flydiy" src="src/models/d112_model.js?v=3678040d"></script>
@@ -79226,11 +79234,20 @@ const CAGE_PARTS = [
       ['pitch & roll', ['ctlRuns', 'ctlStick', 'stickX', 'stickY', 'stickZ', 'yokeGap', 'yokeH', 'stickLen', 'stickCrank', 'steerD', 'steerRake', 'steerReach']],
       ['throttle', ['ctlThr', 'thrX', 'thrY', 'thrZ', 'thrLen']],
       ['rudder', ['ctlPed', 'pedalZ', 'pedalH', 'pedalSpread', 'pedalAngle']],
-      ['console', ['consoleOn']],
-      ['flaps', ['flapCtl', 'flapX', 'flapZ']],            // G335, T2.3 (18)
-      ['trim wheel', ['trimX', 'trimY', 'trimZ']],         // G331
-      ['parking brake', ['parkX', 'parkY', 'parkZ']],      // G2791
-      ['fuel selector', ['fselX', 'fselY', 'fselZ']],      // G2791
+      ['console', ['consoleOn', 'conFit', 'conW', 'conH', 'conL', 'conZ', 'flapCon', 'hbCon']],   // WS-497: its size
+      ['flaps', ['flapCtl', 'flapX', 'flapZ', 'flapY', 'flapS']],            // G335, T2.3 (18); WS-497
+      ['trim wheel', ['trimX', 'trimY', 'trimZ', 'trimS']],         // G331; WS-497
+      ['parking brake', ['parkX', 'parkY', 'parkZ', 'parkS']],      // G2791; WS-497
+      ['fuel selector', ['fselX', 'fselY', 'fselZ', 'fselS']],      // G2791; WS-497
+      ['airbrake handle', ['abrX', 'abrY', 'abrZ', 'abrS']],        // WS-497
+      ['hand brake', ['hbX', 'hbY', 'hbZ']],                        // WS-497
+      ['gear selector', ['gearLX', 'gearLY']],                      // WS-497
+      ['ski box', ['skiX', 'skiY']],                                // WS-497
+      ['water rudders knob', ['wrudX', 'wrudY', 'wrudZ']],   // WS-496 (only with its option)
+      ['tailwheel lock knob', ['twlockX', 'twlockY', 'twlockZ']],   // WS-496 (only with its option)
+      ['water dump knob', ['dumpX', 'dumpY', 'dumpZ']],   // WS-496 (only with its option)
+      ['gear emergency knob', ['gearEmgX', 'gearEmgY', 'gearEmgZ']],   // WS-496 (only with its option)
+      ['tow release knob', ['towX', 'towY', 'towZ']],   // WS-496 (only with its option)
       ['floor', ['floorOn']],                 // G331 (WS-010: its heights are the Cabin's)
     ] },
 
@@ -87195,7 +87212,54 @@ window.CAGE_PAGE = {
         ['fselX',     'fuel selector left', -0.60, 0.60, 0.005, { when: P => +P.crewOn }],
         ['fselY',     'fuel selector up',   -0.60, 0.80, 0.005, { when: P => +P.crewOn }],
         ['fselZ',     'fuel selector fwd',  -1.20, 1.20, 0.005, { when: P => +P.crewOn }],
+        // WS-496 (the user 22 Dec: "all options requiring inside controls are modeled ... basic options for moving"): the
+        // options' own pull knobs' places, offsets from where the crew draws them (+x the pilot's left, +y up, +z forward),
+        // each shown only with its option (the crew layer's CAGE_CREW_PULLS) and ABSENT at 0 (no saved build gains a key)
+        ['wrudX', 'water rudders knob left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('wrud'), absent: 0, dim: 'len' }],
+        ['wrudY', 'water rudders knob up',   -0.40, 0.80, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('wrud'), absent: 0, dim: 'len' }],
+        ['wrudZ', 'water rudders knob fwd',  -0.40, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('wrud'), absent: 0, dim: 'len' }],
+        ['twlockX', 'tailwheel lock knob left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('twlock'), absent: 0, dim: 'len' }],
+        ['twlockY', 'tailwheel lock knob up',   -0.40, 0.80, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('twlock'), absent: 0, dim: 'len' }],
+        ['twlockZ', 'tailwheel lock knob fwd',  -0.40, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('twlock'), absent: 0, dim: 'len' }],
+        ['dumpX', 'water dump knob left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('dump'), absent: 0, dim: 'len' }],
+        ['dumpY', 'water dump knob up',   -0.40, 0.80, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('dump'), absent: 0, dim: 'len' }],
+        ['dumpZ', 'water dump knob fwd',  -0.40, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('dump'), absent: 0, dim: 'len' }],
+        ['gearEmgX', 'gear emergency knob left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('gearEmg'), absent: 0, dim: 'len' }],
+        ['gearEmgY', 'gear emergency knob up',   -0.40, 0.80, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('gearEmg'), absent: 0, dim: 'len' }],
+        ['gearEmgZ', 'gear emergency knob fwd',  -0.40, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('gearEmg'), absent: 0, dim: 'len' }],
+        ['towX', 'tow release knob left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('tow'), absent: 0, dim: 'len' }],
+        ['towY', 'tow release knob up',   -0.40, 0.80, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('tow'), absent: 0, dim: 'len' }],
+        ['towZ', 'tow release knob fwd',  -0.40, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_PULLS && window.CAGE_CREW_PULLS(P).includes('tow'), absent: 0, dim: 'len' }],
         ['consoleOn', 'centre console', 0, 1, 1],
+        // WS-497 (the user 22 Dec: "the central console is useless as it is, require sizing"): its size - fitted to the
+        // cabin (the gap between the seats, 55 % up to the dash's lip, the seat back to the dash) or each set outright
+        // (0 = the fit's / the old box's), and moved fore and aft; the flap lever and the hand brake onto its top. Every
+        // row ABSENT at 0: the old 21 x 26 cm box
+        ['conFit',    'console size', 0, 1, 1, ['as drawn (21 x 26 cm)', 'fitted to the cabin'], { when: P => +P.crewOn && +P.consoleOn, absent: 0 }],
+        ['conW',      'console width',  0, 0.50, 0.005, { when: P => +P.crewOn && +P.consoleOn, absent: 0, dim: 'len' }],
+        ['conH',      'console height', 0, 0.70, 0.005, { when: P => +P.crewOn && +P.consoleOn, absent: 0, dim: 'len' }],
+        ['conL',      'console length', 0, 1.40, 0.005, { when: P => +P.crewOn && +P.consoleOn, absent: 0, dim: 'len' }],
+        ['conZ',      'console fwd',   -0.40, 0.40, 0.005, { when: P => +P.crewOn && +P.consoleOn, absent: 0, dim: 'len' }],
+        ['flapCon',   'flap lever on the console', 0, 1, 1, ['no', 'yes'], { when: P => (P => +P.crewOn && +P.flapCtl === 0 && (!window.CAGE_FLAPS_FITTED || window.CAGE_FLAPS_FITTED(P)))(P) && +P.consoleOn, absent: 0 }],
+        ['hbCon',     'hand brake on the console', 0, 1, 1, ['no', 'yes'], { when: P => (P => +P.crewOn && !!window.CAGE_CREW_HBRAKE && window.CAGE_CREW_HBRAKE(P))(P) && +P.consoleOn, absent: 0 }],
+        // WS-497: the controls' other moves and sizes (offsets: +x the pilot's left, +y up, +z forward; a size about the
+        // control's foot), each shown only with its control and ABSENT at its default (0, size 1)
+        ['flapY',     'flap lever up', -0.30, 0.60, 0.005, { when: P => +P.crewOn && +P.flapCtl === 0 && (!window.CAGE_FLAPS_FITTED || window.CAGE_FLAPS_FITTED(P)), absent: 0, dim: 'len' }],
+        ['flapS',     'flap lever size', 0.5, 2.0, 0.01, { when: P => +P.crewOn && +P.flapCtl === 0 && (!window.CAGE_FLAPS_FITTED || window.CAGE_FLAPS_FITTED(P)), absent: 1 }],
+        ['trimS',     'trim wheel size', 0.5, 2.0, 0.01, { when: P => +P.crewOn, absent: 1 }],
+        ['parkS',     'parking brake size', 0.5, 2.0, 0.01, { when: P => +P.crewOn && (!window.CAGE_CREW_PARK || window.CAGE_CREW_PARK(P)), absent: 1 }],
+        ['fselS',     'fuel selector size', 0.5, 2.0, 0.01, { when: P => +P.crewOn, absent: 1 }],
+        ['abrX',      'airbrake handle left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && +P.wgBrake > 0, absent: 0, dim: 'len' }],
+        ['abrY',      'airbrake handle up',   -0.40, 0.60, 0.005, { when: P => +P.crewOn && +P.wgBrake > 0, absent: 0, dim: 'len' }],
+        ['abrZ',      'airbrake handle fwd',  -0.60, 0.60, 0.005, { when: P => +P.crewOn && +P.wgBrake > 0, absent: 0, dim: 'len' }],
+        ['abrS',      'airbrake handle size', 0.5, 2.0, 0.01, { when: P => +P.crewOn && +P.wgBrake > 0, absent: 1 }],
+        ['hbX',       'hand brake left', -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_HBRAKE && window.CAGE_CREW_HBRAKE(P), absent: 0, dim: 'len' }],
+        ['hbY',       'hand brake up',   -0.40, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_HBRAKE && window.CAGE_CREW_HBRAKE(P), absent: 0, dim: 'len' }],
+        ['hbZ',       'hand brake fwd',  -0.60, 0.60, 0.005, { when: P => +P.crewOn && !!window.CAGE_CREW_HBRAKE && window.CAGE_CREW_HBRAKE(P), absent: 0, dim: 'len' }],
+        ['gearLX',    'gear selector left', -0.40, 0.40, 0.005, { when: P => +P.crewOn && +P.gearRetract > 0, absent: 0, dim: 'len' }],
+        ['gearLY',    'gear selector up',   -0.30, 0.30, 0.005, { when: P => +P.crewOn && +P.gearRetract > 0, absent: 0, dim: 'len' }],
+        ['skiX',      'ski box left', -0.40, 0.40, 0.005, { when: P => +P.crewOn && Math.round(+P.gearSki || 0) === 3 && !+P.gearRetract && !+P.gearFloats, absent: 0, dim: 'len' }],
+        ['skiY',      'ski box up',   -0.30, 0.30, 0.005, { when: P => +P.crewOn && Math.round(+P.gearSki || 0) === 3 && !+P.gearRetract && !+P.gearFloats, absent: 0, dim: 'len' }],
         // G331: THE FLOOR — cut from the cabin at the sill's height (+ the
         // lift); every seat, pedal and console stands on it
         ['floorOn',   'floor',          0, 1, 1],
@@ -103952,6 +104016,9 @@ const CAGE_HULL_ROWS = ['hullBeta', 'hullBetaBow', 'hullBetaA', 'hullStepZ', 'hu
 // the stop at 75), and a save writes the row only when it differs, so no saved build gains a key the game hashes
 // (HULL-B26: the tip's own shape - length 0 / drop 0 = the kind's own, fullness 1 = the aerofoil)
 const CAGE_DEFAULT_ABSENT = { rodOn: 1, spinOn: 1,   // (CAR-1: the rod's tube and the spinner's cone, drawn - absent at 1, as every build before them)
+  wrudX: 0, wrudY: 0, wrudZ: 0, twlockX: 0, twlockY: 0, twlockZ: 0, dumpX: 0, dumpY: 0, dumpZ: 0, gearEmgX: 0, gearEmgY: 0, gearEmgZ: 0, towX: 0, towY: 0, towZ: 0,   // (WS-496: the options' pull knobs' places, where the crew puts them)
+  conFit: 0, conW: 0, conH: 0, conL: 0, conZ: 0, flapCon: 0, hbCon: 0, flapY: 0, flapS: 1, trimS: 1, parkS: 1, fselS: 1,
+  abrX: 0, abrY: 0, abrZ: 0, abrS: 1, hbX: 0, hbY: 0, hbZ: 0, gearLX: 0, gearLY: 0, skiX: 0, skiY: 0,   // (WS-497: the controls' moves and sizes, the console's size)
   canClear: 0, certCat: 0, dashHood: 0, wgBrake: 0, wgBrakeAt: 0.30, wgBrakeLen: 0.16, wgBrakeH: 0.20, towHook: 0, instPod: 0, s1Ul: 0, finRudBelow: 0, ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, pilSnap: 1, doorStop: 75, wgStrutPil: 0, wgTipBow: 0, wgTipDroop: 0, wgTipFull: 1,
   wgTipSkid: 0, wgTipSkidH: 0.10,   // (TIP-SKID: the wingtip skid, off; its depth)
   wgFillet: 0,   // (WING-FILLET: the wing root's fillet radius, none - every build before it)
@@ -109052,6 +109119,7 @@ const MFALL = {
   hide:    lam(0x3a2a1f),
   ptt:     lam(0xc0302a),
   brk:     lam(0x2f6fd0),      // AIRBRAKES: the sailplane's blue handle
+  tow:     lam(0xe2b41c),      // WS-496: the tow release's yellow knob
   ball:    lam(0x1c1e22),      // a throttle's ball
   tread:   lam(0x202227),      // a pedal's rubber
   plateAl: lam(0xd0d4d8),      // a pedal's plate: the dash's own metal
@@ -109162,6 +109230,11 @@ function crewFlapsFitted(P) {
   return fit(P.wgFlapType) || (+P.w2On > 0 && fit(P.w2FlapType));
 }
 if (typeof window !== 'undefined') window.CAGE_FLAPS_FITTED = crewFlapsFitted;
+// WS-497: the garage rows' 'when' - a hand-lever brake drawn, the parking brake knob drawn
+if (typeof window !== 'undefined') window.CAGE_CREW_HBRAKE = P => { const BK = crewBrake(P || {}); return !!(BK && BK.ctl === 2 && BK.kind !== 'sail'); };
+if (typeof window !== 'undefined') window.CAGE_CREW_PARK = P => crewParkKnob(P || {});
+// WS-496: which of the options' pull knobs this build carries (the controls rows' 'when'; crewPulls is hoisted)
+if (typeof window !== 'undefined') window.CAGE_CREW_PULLS = P => crewPulls(P || {}).map(r => r[0]);
 function buildSeat(parent, A, P, sx, zBack, sbs, SP, pl) {
   const g = seatGeom(A, P, sx, zBack, sbs, SP);
   const gSeat = Object.assign({}, g);                            // CABIN-FAR: the seat's own numbers, before the builder reads them
@@ -109209,6 +109282,33 @@ function ctlShift(g, P, kx, ky, kz) {
   g.add(s);
   return s;
 }
+// WS-497 (the user 22 Dec: "all inside controls have basic options for moving and scaling"): A CONTROL'S OWN MOVE AND
+// SIZE, round whatever its builder draws - the offsets (+x the pilot's left, +y up, +z forward) and a size about the
+// foot of what it drew (its box's bottom centre), each row ABSENT at its default: at 0 / 1 the builder draws straight
+// into the parent, exactly as before (no group, no key). The join takes the moving parts' pivots and vertices off
+// matrixWorld, so a moved or sized lever still turns about its own pin in flight
+function ctlWrap(parent, P, rows, fn) {
+  const v = k => (k && P[k] != null && isFinite(+P[k]) ? +P[k] : null);
+  const ox = v(rows.x) || 0, oy = v(rows.y) || 0, oz = v(rows.z) || 0, k0 = v(rows.s);
+  const k = k0 != null && k0 > 0 ? k0 : 1;
+  if (!ox && !oy && !oz && k === 1) return fn(parent);
+  const s = new THREE.Group();
+  s.name = 'edCtlFit';
+  parent.add(s);
+  const r = fn(s);
+  if (k !== 1) {
+    s.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(s);
+    if (!b.isEmpty()) {
+      b.applyMatrix4(new THREE.Matrix4().copy(s.matrixWorld).invert());
+      const a = [(b.min.x + b.max.x) / 2, b.min.y, (b.min.z + b.max.z) / 2];
+      s.scale.setScalar(k);
+      s.position.set(a[0] * (1 - k), a[1] * (1 - k), a[2] * (1 - k));
+    }
+  }
+  s.position.x += ox; s.position.y += oy; s.position.z += oz;
+  return r;
+}
 // G240: A CONTROL THAT ANSWERS. The stick, the yoke and the pedals were
 // drawn and dead — the one part of the control run at the pilot's end, and
 // the only one a player looks straight at. Each moving piece goes into its
@@ -109223,6 +109323,18 @@ function ctlShift(g, P, kx, ky, kz) {
 // group and re-runs solveGripJob against the grip where it now is. What
 // stays baked (the passengers) keeps G210.2's frozen pose.
 let CTL_MOVING = [], LIVE_CREW = [];
+// WS-493: THE STATIC CONTROLS THE HAND TAKES - a control drawn into the cabin's own bags (no part, no new draw: the hand
+// brake lever, WS-241) gets a SPOT, an empty Object3D at its grip in the frame its meshes are in; the join carries each
+// spot's point and key, and the flight puts an unseen pick pad there (app.js). { key, obj }
+let CTL_SPOTS = [];
+function spotAt(parent, key, p) {
+  const o = new THREE.Object3D();
+  o.position.set(p[0], p[1], p[2]);
+  o.name = 'edSpot_' + key;
+  parent.add(o);
+  CTL_SPOTS.push({ key, obj: o });
+  return o;
+}
 // a throttle lever's full travel (rad, forward from the drawn idle) and a
 // push-pull rod's, as a fraction of its length
 // (the wall and quadrant levers are DRAWN leaning ~45 deg forward already,
@@ -109650,7 +109762,11 @@ function buildPedals(g, A, P, sx, hb) {
     K.bolt(pl0, [xb, yA + rA + 0.0055, zA], [0, -1, 0], 0.003, 0.012);                                 // the pinch bolt
   }
   // WS-241: the pilot's hand-lever brake in these bags (static, the same materials: no new draw)
-  if (hb && !hb.done) hb.done = drawHandBrake(A, P, hb.pilot, hb.sbs, { cast: cast0, frame: steel0, plated: pl0 });
+  if (hb && !hb.done) {
+    const B = { cast: cast0, frame: steel0, plated: pl0 };
+    hb.done = drawHandBrake(A, P, hb.pilot, hb.sbs, B);
+    if (hb.done && B.grip) spotAt(g, 'hbrake', B.grip);     // WS-493: its grip, a pick for the flight
+  }
   steel0.mesh(g, M.frame); cast0.mesh(g, M.cast);            // (the plated bag closes after the cables)
   // ---- EACH PEDAL: G240, a pedal swings on the axle. Both hang off one
   // bar, so pushing one sends the other back — the two take the same drive
@@ -110056,10 +110172,43 @@ function buildThrottleDash(g0, A, P, sx) {
 // seat across the cabin there is nowhere for it to stand — a single or
 // tandem cockpit gets the THROTTLE QUADRANT ALONE, on its own pedestal
 // off the floor. `box` says which case this is.
-function buildConsole(g0, A, P, cx, withQuadrant, box) {
-  const z0 = A.zBack + 0.04, z1 = Math.min(A.zDash - 0.02, z0 + 0.85);
-  const h = 0.26;
+// WS-497 (the user 22 Dec: "the central console is useless as it is, require sizing"): THE BOX'S SIZE. conFit 1 sizes
+// it to the cabin - its width the gap between the two front seats' inner edges less 3 cm a side (12-45 cm), its top
+// 55 % of the way from the squab up to the dash's lip, its length from the seat back to 2 cm short of the dash; conW /
+// conH / conL (metres) set each outright, conZ moves it fore and aft. Every row ABSENT at 0: the 21 x 26 cm box of
+// before, byte for byte. The size is left on the anchor (A.console) for the controls that stand on its top
+function consoleDims(A, P, seats) {
+  const W0 = 0.21, z00 = A.zBack + 0.04, L0 = Math.min(A.zDash - 0.02, z00 + 0.85) - z00, H0 = 0.26;
+  const fit = !!Math.round(+P.conFit || 0);
+  let w = W0, h = H0, z0 = z00, L = L0;
+  if (fit) {
+    const pl = (seats || []).find(s2 => s2.pilot), fr = pl ? (seats || []).filter(s2 => s2 !== pl && Math.abs(s2.zBack - pl.zBack) < 0.15 && Math.sign(s2.x || 0) !== Math.sign(pl.x || 0)) : [];
+    const inner = s2 => Math.abs(+s2.x || 0) - (+s2.hw || 0.23);
+    if (pl && fr.length) w = Math.max(0.12, Math.min(0.45, inner(pl) + inner(fr[0]) - 0.06));
+    const zm = (z00 + z00 + L0) / 2, yF = A.floorAt(zm), squab = pl && isFinite(pl.panY) ? pl.panY : yF + 0.30;
+    if (A.dashLip != null && isFinite(A.dashLip)) h = Math.max(0.10, Math.min(0.60, squab + 0.55 * (A.dashLip - squab) - yF));
+    z0 = pl && isFinite(pl.zBack) ? pl.zBack : A.zBack;
+    L = Math.max(0.20, (A.zDash - 0.02) - z0);
+  }
+  if (+P.conW > 0) w = +P.conW;
+  if (+P.conH > 0) h = +P.conH;
+  if (+P.conL > 0) L = +P.conL;
+  z0 += +P.conZ || 0;
+  const sized = fit || +P.conW > 0 || +P.conH > 0 || +P.conL > 0 || !!(+P.conZ);
+  if (!sized) return { w: W0, h: H0, z0: z00, z1: Math.min(A.zDash - 0.02, z00 + 0.85), sized };   // (the old numbers, exactly)
+  return { w, h, z0, z1: z0 + L, sized };
+}
+function buildConsole(g0, A, P, cx, withQuadrant, box, seats) {
+  const CD = consoleDims(A, P, seats);
+  const z0 = CD.z0, z1 = CD.z1;
+  const h = CD.h;
   const yF = A.floorAt((z0 + z1) / 2);
+  // (the shell's half width and its insets, from the width: at 21 cm exactly the old 0.105 / 0.085 / 0.078 / 0.075 / 0.095)
+  // (unsized: the old constants themselves, not a sum that rounds a bit off them)
+  const chw = CD.sized ? CD.w / 2 : 0.105, i1 = CD.sized ? chw - 0.020 : 0.085, i2 = CD.sized ? chw - 0.027 : 0.078,
+        i3 = CD.sized ? chw - 0.030 : 0.075, i4 = CD.sized ? chw - 0.010 : 0.095, i3b = CD.sized ? i3 - 0.015 : 0.060;
+  const zTop = CD.sized ? Math.min(0.20, 0.25 * (z1 - z0)) : 0.20;
+  if (box) A.console = { cx, y: yF + h + 0.004, z0, z1, hw: chw };
   if (box) {
     const KC = window.GEAR_KIT;
     if (KC) {
@@ -110070,22 +110219,22 @@ function buildConsole(g0, A, P, cx, withQuadrant, box) {
       // along each shoulder
       const shell = KC.Bag(), top = KC.Bag(), pad = KC.Bag(), trim = KC.Bag();
       KC.sweep(shell, [[cx, yF, z0], [cx, yF, z1]],
-        () => [[-0.105, 0], [0.105, 0], [0.105, h - 0.030], [0.085, h], [-0.085, h], [-0.105, h - 0.030]], true, [0, 1, 0]);
-      KC.sweep(top, [[cx, yF + h + 0.002, z0 + 0.20], [cx, yF + h + 0.002, z1 - 0.03]],
-        () => [[-0.078, -0.002], [0.078, -0.002], [0.078, 0.002], [-0.078, 0.002]], true, [0, 1, 0]);
-      KC.sweep(pad, [[cx, yF + h + 0.002, z0 + 0.02], [cx, yF + h + 0.002, z0 + 0.19]],
-        () => [[-0.075, 0], [0.075, 0], [0.075, 0.030], [0.060, 0.038], [-0.060, 0.038], [-0.075, 0.030]], true, [0, 1, 0]);
+        () => [[-chw, 0], [chw, 0], [chw, h - 0.030], [i1, h], [-i1, h], [-chw, h - 0.030]], true, [0, 1, 0]);
+      KC.sweep(top, [[cx, yF + h + 0.002, z0 + zTop], [cx, yF + h + 0.002, z1 - 0.03]],
+        () => [[-i2, -0.002], [i2, -0.002], [i2, 0.002], [-i2, 0.002]], true, [0, 1, 0]);
+      KC.sweep(pad, [[cx, yF + h + 0.002, z0 + 0.02], [cx, yF + h + 0.002, z0 + (CD.sized ? zTop - 0.01 : 0.19)]],
+        () => [[-i3, 0], [i3, 0], [i3, 0.030], [i3b, 0.038], [-i3b, 0.038], [-i3, 0.030]], true, [0, 1, 0]);
       for (const sd of [-1, 1])
-        KC.sweep(trim, [[cx + sd * 0.095, yF + h - 0.015, z0], [cx + sd * 0.095, yF + h - 0.015, z1]], () => KC.secRound(0.004, 8), true);
+        KC.sweep(trim, [[cx + sd * i4, yF + h - 0.015, z0], [cx + sd * i4, yF + h - 0.015, z1]], () => KC.secRound(0.004, 8), true);
       shell.mesh(g0, M.console); top.mesh(g0, M.plateAl); pad.mesh(g0, M.hide); trim.mesh(g0, M.plated);
     } else {
-      boxAt(g0, M.console, [cx, yF + h / 2, (z0 + z1) / 2], [0.19, h, z1 - z0]);
-      boxAt(g0, M.dark, [cx, yF + h + 0.012, (z0 + z1) / 2], [0.16, 0.024, (z1 - z0) * 0.9]);
+      boxAt(g0, M.console, [cx, yF + h / 2, (z0 + z1) / 2], [CD.sized ? 2 * chw - 0.02 : 0.19, h, z1 - z0]);
+      boxAt(g0, M.dark, [cx, yF + h + 0.012, (z0 + z1) / 2], [CD.sized ? 2 * chw - 0.05 : 0.16, 0.024, (z1 - z0) * 0.9]);
     }
   }
   if (!withQuadrant) return null;
   const g = ctlShift(g0, P, 'thrX', 'thrY', 'thrZ');
-  const zQ = z0 + 0.30;
+  const zQ = CD.sized ? Math.min(z0 + 0.30, z1 - 0.09) : z0 + 0.30;
   // NO PEDESTAL (user 2026-08-19): without the console the quadrant and
   // its small box simply float — the mounting is not the point here
   const yQ = box ? yF + h + 0.02 : A.floorAt(zQ) + 0.30;
@@ -110163,9 +110312,18 @@ function buildFlapLever(g0, A, P, sx, seat, sbs) {
   // rows move its default spot; the height follows the floor at the new
   // station (a sloped keel), and the base plate stays inside the wall
   let x = (sbs ? 0 : sx - Math.sign(sx || 1) * 0.30) + (+P.flapX || 0);
-  const z = (seat ? seat.szc : A.zBack + 0.20) + 0.30 + (+P.flapZ || 0);
-  const y0 = A.floorAt(z) + 0.004;
-  if (A.wallAt) {
+  let z = (seat ? seat.szc : A.zBack + 0.20) + 0.30 + (+P.flapZ || 0);
+  let y0 = A.floorAt(z) + 0.004;
+  // WS-497: ON THE CONSOLE (flapCon 1, a side-by-side cabin with its box): its top, on the centre line, the fore / aft
+  // row along it (ABSENT at 0: the floor, as before)
+  const onCon = !!Math.round(+P.flapCon || 0) && A.console;
+  if (onCon) {
+    const C = A.console;
+    x = C.cx + (+P.flapX || 0);
+    z = Math.max(C.z0 + 0.06, Math.min(C.z1 - 0.06, (seat ? seat.szc : C.z0 + 0.20) + 0.30 + (+P.flapZ || 0)));
+    y0 = C.y;
+  }
+  if (A.wallAt && !onCon) {
     const w = Math.abs(A.wallAt(Math.sign(x || 1), y0 + 0.05, z) || 0) - 0.05;
     if (w > 0.05) x = Math.max(-w, Math.min(w, x));
   }
@@ -110394,6 +110552,22 @@ function crewBrake(P) {
   const B = GG.brakeModel(P);
   return B.on && B.kind !== 'car' ? B : null;
 }
+// WS-494: THE PARKING BRAKE KNOB'S COUNTERPART - brakes on the mains (brakeModel on: the mains have wheels and
+// brakes), not the sailplane's drum; without the gear module (the bench) the knob stays, as it always did
+function crewParkKnob(P) {
+  const GG = typeof window !== 'undefined' && window.GEAR_GEN;
+  if (!GG || !GG.brakeModel) return true;
+  const B = GG.brakeModel(P);
+  return !!(B.on && B.kind !== 'sail');
+}
+// WS-494: THE FUEL SELECTOR'S COUNTERPART - fuel: the game's spec (GARAGE_SPEC) says what the energy is; a battery pack
+// has no fuel valve (the pack's POWER key is its switch). No spec (the bench): fuel, as before
+function crewBattery() {
+  try {
+    const S = window.GARAGE_SPEC && window.GARAGE_SPEC.get && window.GARAGE_SPEC.get();
+    return !!(S && S.energy && S.energy.kind === 'battery');
+  } catch (e) { return false; }
+}
 // THE HAND BRAKE LEVER (brkCtl 2 on a powered build: the Jodel's, a Champ's - both mains together, no differential): a
 // cast quadrant on the floor - between the seats on a side-by-side, else at the pilot's left by the wall - its pawl
 // sector, the lever leaning forward at rest with its grip and the release button, a horn under the pivot and its cable
@@ -110406,6 +110580,7 @@ function buildHandBrake(g0, A, P, pilot, sbs) {
   const B = { cast: K.Bag(), frame: K.Bag(), plated: K.Bag() };
   if (!drawHandBrake(A, P, pilot, sbs, B)) return null;
   B.cast.mesh(g0, M.cast); B.frame.mesh(g0, M.frame); B.plated.mesh(g0, M.plated);
+  if (B.grip) spotAt(g0, 'hbrake', B.grip);                 // WS-493: its grip, a pick for the flight
   return { obj: null, label: 'hand brake' };
 }
 function drawHandBrake(A, P, pilot, sbs, B) {
@@ -110420,7 +110595,17 @@ function drawHandBrake(A, P, pilot, sbs, B) {
     const w = Math.min(wOf(A.floorAt(z) + 0.05), wOf(A.floorAt(z) + 0.15)) - 0.035;
     if (w > 0.05 && Math.abs(x) > w) x = sd * w;
   }
-  const yF = liftOut(A, x, A.floorAt(z), z, 0.02);
+  let yF = liftOut(A, x, A.floorAt(z), z, 0.02);
+  // WS-497: the lever's own place - on the console's top (hbCon 1, where there is a box), and the three offsets (hbX /
+  // hbY / hbZ: +x the pilot's left, +y up, +z forward), each ABSENT at 0: where it always stood
+  let zz = z;
+  if (Math.round(+P.hbCon || 0) && A.console) { x = A.console.cx; yF = A.console.y; zz = Math.max(A.console.z0 + 0.06, Math.min(A.console.z1 - 0.06, z)); }
+  x += +P.hbX || 0; yF += +P.hbY || 0; zz += +P.hbZ || 0;
+  return drawHandBrakeAt(A, P, B, x, yF, zz);
+}
+function drawHandBrakeAt(A, P, B, x, yF, z) {
+  const K = window.GEAR_KIT;
+  const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1];
   const { cast, frame, plated } = B;
   K.boxIn(cast, [x, yF + 0.004, z], [0.017, 0.004, 0.048], X, Y, Z);                                  // its foot
   for (const s of [-1, 1]) K.boxIn(cast, [x + s * 0.0095, yF + 0.032, z], [0.0025, 0.028, 0.032], X, Y, Z);   // the cheeks
@@ -110436,6 +110621,7 @@ function drawHandBrake(A, P, pilot, sbs, B) {
   K.revolve(plated, K.add(piv, K.mul(dir, Lh - 0.088)), dir, [[0.0095, 0], [0.0115, 0.010], [0.0115, 0.080],
                                                                [0.0085, 0.088], [0, 0.088]], 14);     // its grip
   K.revolve(plated, K.add(tip, K.mul(dir, -0.002)), dir, [[0.0055, 0], [0.0055, 0.008], [0, 0.009]], 10);   // the release
+  B.grip = K.add(piv, K.mul(dir, Lh - 0.044));                                                         // (WS-493: the grip's middle)
   const horn = [x, piv[1] - 0.022, piv[2] + 0.010];
   K.lug(frame, horn, X, [0, -1, 0.4], 0.0042, 0.004, 0.020);
   const onFire = A.zFire != null && A.zFire > z + 0.10, zE = onFire ? A.zFire - 0.008 : z + 0.45;
@@ -110450,14 +110636,20 @@ function drawHandBrake(A, P, pilot, sbs, B) {
 // THE BRAKE: a pull knob under the dash on the pilot's left — a bracket
 // hanging off the box, a bushing, the rod and a T handle; it slides aft.
 function buildBrakeKnob(gRoot, A, P, sx) {
+  return buildPullKnob(gRoot, A, P, sx, PULL_PARK);
+}
+// WS-496: THE PULL KNOB, the parking brake's own drawing made a kind: its rows (an offset each), its station's distance
+// to the pilot's right, its part's name, drive and the T's material (the parking brake: exactly as it always was)
+const PULL_PARK = { rows: ['parkX', 'parkY', 'parkZ'], dx: 0.09, name: 'edCtl_brake', drive: 'brake', mat: 'knob', label: 'brake' };
+function buildPullKnob(gRoot, A, P, sx, o) {
   const K = window.GEAR_KIT;
   if (!K || A.dashLip == null || A.dashAftZ == null) return null;
   // G2791: its own place, an offset from the dash seat below (the trim
   // wheel's idiom; 0 = where it has always been)
-  const g0 = ctlShift(gRoot, P, 'parkX', 'parkY', 'parkZ');
+  const g0 = ctlShift(gRoot, P, o.rows[0], o.rows[1], o.rows[2]);
   // G373: 9 cm to the pilot's RIGHT (cage −x) of the pedalier lamp's station
   // (the pilot's x), not 19 cm outboard — the dash's centre on a single seat
-  const x = sx - 0.09;
+  const x = sx - o.dx;
   // UNDER THE DASH, ON ITS LOWER EDGE - ALWAYS (CABIN-CRAFT, the user 2 Nov: "I fear we still have the issue of the
   // handbrake placing itself in a ridiculous way. That thing always goes below the dash, attached to its lower edge").
   // The G373 net (the lowest `dash` vertex within 6 cm of x, 0-6 cm forward of the dash's aft-most point) still found
@@ -110480,13 +110672,44 @@ function buildBrakeKnob(gRoot, A, P, sx) {
     () => [[0, -0.024], [0, 0.024], [-0.052, 0.024], [-0.052, -0.024]], true, [0, 1, 0]);          // the hanging plate (u up, v lateral)
   K.revolve(brk, [x, y, zB - 0.023], [0, 0, -1], [[0.009, 0], [0.009, 0.006], [0.006, 0.008], [0, 0.008]], 16, false);   // the bushing
   brk.mesh(g0, M.cast);
-  const gB = movingAt(g0, 'edCtl_brake', [x, y, zB - 0.023], [0, 0, 1], 'brake', 0, 0,
-                      { slide: [0, 0, -0.035], slideDrive: 'brake', slideSgn: 1 });
+  const gB = movingAt(g0, o.name, [x, y, zB - 0.023], [0, 0, 1], o.drive, 0, 0,
+                      { slide: [0, 0, -0.035], slideDrive: o.drive, slideSgn: 1 });
   const rod = K.Bag(), tee = K.Bag();
   K.revolve(rod, [0, 0, 0.010], [0, 0, -1], [[0.004, 0], [0.004, 0.050]], 12, true);
   K.revolve(tee, [-0.020, 0, -0.040], [1, 0, 0], [[0.006, 0], [0.007, 0.003], [0.007, 0.037], [0.006, 0.040], [0, 0.040]], 14, true);
-  rod.mesh(gB, M.plated); tee.mesh(gB, M.knob);
-  return { obj: gB, label: 'brake' };
+  rod.mesh(gB, M.plated); tee.mesh(gB, M[o.mat] || M.knob);
+  return { obj: gB, label: o.label };
+}
+// WS-496 (the user 22 Dec: "all options requiring inside controls are modeled"): THE OPTIONS' OWN HANDLES - each a pull
+// knob under the dash's lower edge, drawn ONLY with its option, a row of them to the parking brake's right (6.5 cm a
+// station), each with its own three offset rows (ABSENT at 0: where the row puts it). The water rudders' (floats; blue,
+// pulled = DOWN), the tailwheel lock's (a lockable tailwheel; black, pulled = OUT), the water dump's (water tanks; blue,
+// pulled = OPEN), the gear's emergency extension (a retracting gear; red, pulled = blown down), the tow release (a tow
+// hook; yellow). The click is the key's step (cockpit.js); the knob slides on its own reading (the linkage)
+const PULLS = [
+  ['wrud',    'wrDown',  'brk',  'water rudders',            (P, S) => +P.gearFloats > 0],
+  ['twlock',  'twFree',  'knob', 'tailwheel lock',           (P, S) => !!(S && S.gear && (S.gear.twMode === 'lock' || (S.gear.twSwivel === true && S.gear.twMode == null)))],
+  ['dump',    'dump',    'brk',  'water dump',               (P, S) => !!(S && S.water && Array.isArray(S.water.vessels) && S.water.vessels.some(v => +v.capacity > 0))],
+  ['gearEmg', 'gearEmg', 'ptt',  'gear emergency extension', P => (window.CAGE_GEAR_RETRACTABLE ? !!window.CAGE_GEAR_RETRACTABLE(P) : !!(+P.gearRetract && !+P.gearFloats))],
+  ['tow',     'tow',     'tow',  'tow release',              (P, S) => !!((S && S.gear && (S.gear.towHook === 'nose' || S.gear.towHook === 'cg')) || Math.round(+P.towHook || 0) > 0)],
+];
+function crewPulls(P) {
+  let S = null;
+  try { S = window.GARAGE_SPEC && window.GARAGE_SPEC.get && window.GARAGE_SPEC.get(); } catch (e) {}
+  return PULLS.filter(r => { try { return !!r[4](P, S); } catch (e) { return false; } });
+}
+// (their stations: 6.5 cm apart, the parking brake's right first, then its left, then further out each side - only where
+//  the plate's outline reaches (A.face.xMax), so a narrow sailplane panel never hangs one off its end; no outline: in order)
+const PULL_DX = [0.155, -0.09, -0.155, 0.22, -0.22, 0.285, -0.285, 0.35, -0.35];
+function buildPulls(gRoot, A, P, sx) {
+  const out = [], rows = crewPulls(P);
+  const onPlate = dx => !A.face || !isFinite(A.face.xMax) || Math.abs(sx - dx) <= A.face.xMax - 0.03;   // (the bracket's half width, 24 mm, and a little)
+  const slots = PULL_DX.filter(onPlate).concat(PULL_DX.filter(dx => !onPlate(dx)));
+  rows.forEach((r, i) => {
+    const k = r[0];
+    out.push(buildPullKnob(gRoot, A, P, sx, { rows: [k + 'X', k + 'Y', k + 'Z'], dx: slots[i], name: 'edCtl_' + k, drive: r[1], mat: r[2], label: r[3] }));
+  });
+  return out;
 }
 // THE SHOULDER'S FACE at a station (G375): the cage pass's stations for
 // the side, the door's chain or the fixed one, interpolated at z — the flat
@@ -112492,6 +112715,7 @@ function holesSet(list) {
 
 PAGE.post = ({ scene, spec, mesh, P, stat }) => {
   CTL_MOVING = [];                     // G240: this build's moving controls
+  CTL_SPOTS = [];                      // WS-493: ...and the static ones the hand takes
   LIVE_CREW = [];                      // live crew: this build's skeletons
   if (window.CAGE_CHAR && window.CAGE_CHAR.clearAnims) window.CAGE_CHAR.clearAnims();
   if (group) {
@@ -112594,6 +112818,7 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
   // through the pilot's lap. A console throttle without the box floats on
   // its own small mount, which buildConsole has handled since 2026-08-19.
   const boxWanted = sbs && !!(+P.consoleOn);
+  A.console = null;                                     // WS-497: the box's top, for the controls that stand on it
   let consoleThr = null;
   if (boxWanted || thrMode === 2) {
     // sbs: between the seats. Otherwise on the throttle-hand side —
@@ -112603,7 +112828,7 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
     const cog = new THREE.Group();
     cog.name = 'edConsole';                              // G113: named
     group.add(cog);
-    consoleThr = buildConsole(cog, A, P, cx, thrMode === 2, boxWanted);
+    consoleThr = buildConsole(cog, A, P, cx, thrMode === 2, boxWanted, seats);
   }
   const tg = new THREE.Group();
   tg.name = 'edCtl';                                     // G113: named
@@ -112660,14 +112885,20 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
   try {
     // WS-030 (the user's register, re-reported 24 Nov: "do not generate or show the flap lever when no flaps are
     // installed"): no lever on a wing with no flaps (either plane's)
-    if (Math.round(+P.flapCtl || 0) !== 1 && crewFlapsFitted(P)) buildFlapLever(tg, A, P, pilot.x, pilot, sbs);   // G335: else the panel's switch
+    // (WS-497: its height and size rows round it - flapY / flapS)
+    if (Math.round(+P.flapCtl || 0) !== 1 && crewFlapsFitted(P)) ctlWrap(tg, P, { y: 'flapY', s: 'flapS' }, g => buildFlapLever(g, A, P, pilot.x, pilot, sbs));   // G335: else the panel's switch
     // AIRBRAKES: the blue handle (a build with brakes only) - with no throttle, on the left wall, in the free hand
-    const abH = buildAirbrakeHandle(tg, A, P, pilot.x, pilot, !thr);
+    const abH = ctlWrap(tg, P, { x: 'abrX', y: 'abrY', z: 'abrZ', s: 'abrS' }, g => buildAirbrakeHandle(g, A, P, pilot.x, pilot, !thr));   // (WS-497: its place and size)
     if (!thr && abH) st1.thr = abH;
-    buildBrakeKnob(tg, A, P, pilot.x);
+    // WS-494 (the user 22 Dec: "all inside controls appear when their counterpart is selected only"): the parking brake
+    // knob only where the mains have brakes to hold - none on a pure hull or plain floats (no wheels: brakeModel off),
+    // none on the sailplane's drum (the blue handle's end of travel is its brake); no gear module (the bench): as before
+    if (crewParkKnob(P)) ctlWrap(tg, P, { s: 'parkS' }, g => buildBrakeKnob(g, A, P, pilot.x));   // (WS-497: parkS, its size)
     if (!hbReq.done) buildHandBrake(tg, A, P, pilot, sbs);   // WS-241: a hand-lever brake's lever (brkCtl 2), when no pedals took it
-    buildFuelSelector(tg, A, P, pilot.x, pilot);
-    buildTrimWheel(tg, A, P, pilot.x, pilot);
+    // WS-494: no fuel selector on a battery build (its OFF stopped the motor: a fuel valve on an electric aeroplane)
+    if (!crewBattery()) ctlWrap(tg, P, { s: 'fselS' }, g => buildFuelSelector(g, A, P, pilot.x, pilot));   // (WS-497: fselS)
+    buildPulls(tg, A, P, pilot.x);                            // WS-496: the options' own handles, each only with its option
+    ctlWrap(tg, P, { s: 'trimS' }, g => buildTrimWheel(g, A, P, pilot.x, pilot));   // (WS-497: trimS)
     buildShoulderFurniture(tg, A, P, mesh, pilot);          // G375: the door levers, the jacks, the intercom
   } catch (e) { console.warn('controls (G318):', e); }
 
@@ -113168,6 +113399,8 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
     // for the join. Filled as they are drawn, so a station without a stick
     // publishes nothing rather than a part with no geometry.
     moving: CTL_MOVING,
+    // WS-493: the static controls' grips (the hand brake lever), for the join: { key, obj }
+    spots: CTL_SPOTS,
     // LIVE CREW: the occupants that fly as skeletons (see markLive), and the
     // solver the flown side runs on them — the editor's own, not a copy
     live: LIVE_CREW,
@@ -113752,6 +113985,51 @@ function placeGear(A, o, L) {
              box: { x0: best.x0 - 0.004, x1: best.x1 + 0.004, y0: best.y0 - 0.004, y1: best.y1 + 0.004 } };
   return L;
 }
+// WS-495 (the study's census, 22 Dec: the Risen and the LS4-alike retract with NO gear lever drawn - their plates are
+// full and placeGear sent the selector to the overflow, the 9 key alone): A FULL PLATE'S SELECTOR HANGS UNDER IT, in an
+// add-on box bolted to the plate's lower edge (the wheel-skis' selector box's idiom, _cage_panel skiAddonAt): its flange
+// on the plate's foot, clear of the switches, dials and screens there, at the x nearest the selector's wanted place
+// (placeGear's xT); the gate, the lever and the lamps on the box's face. Runs only when placeGear found no room (the
+// plate's own search, and GATE PANELGEAR's oracle of it, untouched); L.gear.under carries the box (its half width w,
+// height h, stand-off d, flange fl), L.gear.box the flange's band on the plate for the breakers and screens to clear
+const GEAR_UNDER = { h: 0.106, d: 0.030, fl: 0.020, edge: 0.004 };
+function placeGearUnder(A, o, L) {
+  const G = o && o.gearLever;
+  if (!G || L.gear || !Array.isArray(L.extraOverflow) || !L.extraOverflow.includes('gear')) return L;
+  const F = A && A.face ? A.face : null;
+  const xLim = L.xLim, pX = o.pilotX || 0;
+  const thrX = A && typeof A.thrX === 'number' && isFinite(A.thrX) ? A.thrX : null;
+  const at = ['throttle', 'pilot', 'centre', 'copilot'].includes(G.at) ? G.at : 'throttle';
+  const xT = at === 'centre' ? 0 : at === 'copilot' ? (Math.abs(pX) > 0.05 ? -pX : -0.20)
+           : at === 'pilot' ? pX : thrX != null ? thrX : pX;
+  const edgeAt = x => { const c = F && F.at ? F.at(x) : null; return c && Math.abs(c.x - x) <= 0.03 && isFinite(c.y0) ? c.y0 : L.yBot; };
+  const busy = [];
+  for (const d of L.dials || []) if (!d.coaming) busy.push([d.cx - d.r - 0.006, d.cx + d.r + 0.006, d.cy - d.r - 0.006, d.cy + d.r + 0.006]);
+  for (const q of L.switches || []) busy.push([q.x - 0.026, q.x + 0.026, q.y - 0.020, q.y + 0.020]);
+  for (const q of L.screens || []) if (!q.coaming) busy.push([q.cx - q.w / 2 - 0.006, q.cx + q.w / 2 + 0.006, q.cy - q.h / 2 - 0.006, q.cy + q.h / 2 + 0.006]);
+  for (const k of (A && Array.isArray(A.keepOut) ? A.keepOut : [])) busy.push([k.x0 - 0.004, k.x1 + 0.004, k.y0 - 0.004, k.y1 + 0.004]);
+  const ext = s => ({ x0: Math.min(-GEAR_GATE.w / 2 - 0.001, s * GEAR_LAMP_DX - 0.014), x1: Math.max(GEAR_GATE.w / 2 + 0.001, s * GEAR_LAMP_DX + 0.014) });
+  let best = null;
+  for (const s of [-1, 1]) {
+    const e = ext(s), m = 0.008;
+    for (let cx = -xLim - e.x0 + m; cx <= xLim - e.x1 - m + 1e-9; cx += 0.005) {
+      const x0 = cx + e.x0 - m, x1 = cx + e.x1 + m, yE = Math.max(edgeAt(x0), edgeAt(cx), edgeAt(x1)), y0 = yE - GEAR_UNDER.edge, y1 = y0 + GEAR_UNDER.fl + 0.004;
+      if (busy.some(b => !(b[1] < x0 || b[0] > x1 || b[3] < y0 || b[2] > y1))) continue;
+      const score = Math.abs(cx - xT) + (s === (cx > 1e-9 ? -1 : 1) ? 0 : 0.002);
+      if (!best || score < best.score - 1e-12) best = { cx, s, score, x0, x1, y0, y1 };
+    }
+  }
+  if (!best) {                                                      // nowhere clear: under the wanted place all the same
+    const s = xT > 1e-9 ? -1 : 1, e = ext(s), cx = Math.max(-xLim - e.x0, Math.min(xLim - e.x1, xT)), y0 = edgeAt(cx) - GEAR_UNDER.edge;
+    best = { cx, s, x0: cx + e.x0 - 0.008, x1: cx + e.x1 + 0.008, y0, y1: y0 + GEAR_UNDER.fl + 0.004 };
+  }
+  const n = [1, 2, 4].includes(G.n) ? G.n : 3, amph = !!G.amph;
+  L.gear = { x: best.cx, y: best.y0, s: best.s, at, n, amph, lamps: gearLamps(n, amph, best.s),
+             under: { x0: best.x0 - best.cx, x1: best.x1 - best.cx, h: GEAR_UNDER.h, d: GEAR_UNDER.d, fl: GEAR_UNDER.fl },
+             box: { x0: best.x0, x1: best.x1, y0: best.y0, y1: best.y1 } };
+  L.extraOverflow.splice(L.extraOverflow.indexOf('gear'), 1);
+  return L;
+}
 function placeExtras(A, o, L) {
   o = o || {};
   const screensWant = Array.isArray(o.screens) ? o.screens : [];
@@ -113759,6 +114037,7 @@ function placeExtras(A, o, L) {
   const placed = Array.isArray(L.screens) ? L.screens : [];        // the glass layout's own (G2808)
   L.screens = placed.slice(); L.breakers = { row: [], pitch: CB_PITCH }; L.extraOverflow = [];
   placeGear(A, o, L);                                               // GEAR-LEVER: before the GPS and the breakers
+  placeGearUnder(A, o, L);                                          // WS-495: a full plate's, under its lower edge
   if (!screensWant.length && !cbWant.length) return L;
   const F = A && A.face ? A.face : null;
   const KO = Array.isArray(A && A.keepOut) ? A.keepOut : [];
@@ -114859,7 +115138,7 @@ function paintAtlas(g, faces, units, o) {
   }
 }
 
-const API = { UNITS, FACES, REST, scaleOf, angleOf, angleOfDisp, layout, placeExtras, placeGear, gearLamps, GEAR_GATE, GEAR_LAMP_DX, GEAR_LAMP_R, ATLAS_W, ATLAS_H, SLOT, COLS, slotRect, faceUV,
+const API = { UNITS, FACES, REST, scaleOf, angleOf, angleOfDisp, layout, placeExtras, placeGear, placeGearUnder, GEAR_UNDER, gearLamps, GEAR_GATE, GEAR_LAMP_DX, GEAR_LAMP_R, ATLAS_W, ATLAS_H, SLOT, COLS, slotRect, faceUV,
               PAINT, paintAtlas, postIrrAt, D_BIG, D_SMALL, GAP, niceStep, dispToSI };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.PANEL_GEN = API;
@@ -117356,7 +117635,8 @@ function build(parent, A, P, pilotX) {
     let xA = null;
     for (let i = 0; i <= 80 && xA === null; i++) { const x = -L.xLim + hwA + 0.01 + i * (2 * L.xLim - 2 * hwA - 0.02) / 80; if (clear(x)) xA = x; }
     if (xA === null) xA = -0.55 * L.xLim;
-    const ag = standOn(xA, yA, 0.03);
+    // WS-497: the box's own place, offsets from that spot (skiX / skiY, ABSENT at 0)
+    const ag = standOn(xA + ((P && +P.skiX) || 0), yA + ((P && +P.skiY) || 0), 0.03);
     ag.name = 'edSwitch_ski';                          // the shed's click finds it (G305)
     skiAddonAt(ag);
   }
@@ -117430,8 +117710,30 @@ function build(parent, A, P, pilotX) {
   }
   // ---- GEAR-LEVER: the gear selector and its lamps (L.gear: placed by PANEL_GEN.placeGear, on the plate always)
   if (L.gear) {
-    const gg = standOn(L.gear.x, L.gear.y, 0.03);
-    gg.name = 'edSwitch_gear';                         // the shed's click finds it (G305)
+    // WS-497 (the user 22 Dec: "all inside controls have basic options for moving"): the selector's own place, offsets
+    // from the layout's (gearLX / gearLY, ABSENT at 0; the layout's keep-outs are the default's, a moved one is the user's)
+    const gs = standOn(L.gear.x + ((P && +P.gearLX) || 0), L.gear.y + ((P && +P.gearLY) || 0), 0.03);
+    gs.name = 'edSwitch_gear';                         // the shed's click finds it (G305)
+    let gg = gs;
+    // WS-495: A FULL PLATE'S SELECTOR, in its add-on box under the plate's lower edge (PANEL_GEN.placeGearUnder): the
+    // flange on the plate's foot with three pan heads, the box's top, cheeks and bottom, its face 30 mm out toward the
+    // pilot carrying the gate, the lever and the lamps exactly as the plate would (the same unit, the same law)
+    const U = L.gear.under;
+    if (U) {
+      const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1], T = 0.0015;
+      const xc = (U.x0 + U.x1) / 2, hw = (U.x1 - U.x0) / 2, yc = -0.003 - U.h / 2;
+      const ub = K.Bag(), us = K.Bag();
+      K.boxIn(ub, [xc, 0.5 * U.fl - 0.002, -0.0022], [hw, 0.5 * U.fl, T / 2], X, Y, Z);              // the flange
+      for (const sx of [-0.6 * hw, 0, 0.6 * hw]) K.revolve(us, [xc + sx, U.fl - 0.008, -0.003], [0, 0, -1], [[0.0033, 0], [0.0031, 0.0010], [0.0015, 0.0019], [0, 0.0020]], 12, true);
+      K.boxIn(ub, [xc, -0.0015, -U.d / 2 - 0.001], [hw, T / 2, U.d / 2 + 0.001], X, Y, Z);           // the top
+      K.boxIn(ub, [xc, -0.003 - U.h, -U.d / 2], [hw, T / 2, U.d / 2], X, Y, Z);                      // the bottom
+      for (const sx of [-1, 1]) K.boxIn(ub, [xc + sx * (hw - T / 2), yc, -U.d / 2], [T / 2, U.h / 2 + 0.0015, U.d / 2], X, Y, Z);   // the cheeks
+      K.boxIn(ub, [xc, yc, -U.d], [hw, U.h / 2, T / 2], X, Y, Z);                                    // the face
+      ub.mesh(gs, matFor('barrel')); us.mesh(gs, matFor('screw'));
+      gg = new THREE.Group();
+      gg.position.set(0, yc, -U.d - T / 2);
+      gs.add(gg);
+    }
     {
       const sb = UVBag(aoMaterial());
       aoDiscInto(sb, 0, 0, 0, 0.024);
@@ -118820,7 +119122,13 @@ function brakeModel(P) {
   const ctl = kind === 'sail' ? 2 : (P.brkCtl != null && isFinite(+P.brkCtl)) ? clamp(Math.round(+P.brkCtl), 0, 2)
             : kind === 'drum' ? 1 : 0;
   const line = kind === 'sail' ? 1 : Math.round(+P.brkLine || 0) === 1 ? 1 : 0;
-  const on = P.s1Brake == null || !!+P.s1Brake;          // (as the gear draws it: the cockpit never shows a brake the wheels lack)
+  // WS-494: ...and the mains must HAVE wheels: a pure hull (s1On 0, the hull's keel on the water) and plain floats (no
+  // amphibious wheels) brake nothing - the study's census found the 11 hulls' cockpits with a parking brake knob and toe
+  // brakes' master cylinders, and this reading said disc ON. (The physics has no wheel contact there to brake: nothing
+  // flies differently.) A car, a wheeled hull (s1On 1), amphibious floats (fltAmph) keep theirs
+  const floats = +P.gearFloats > 0, wheels = (P.gearOn == null || !!+P.gearOn) &&
+    (floats ? +P.fltAmph > 0 : (P.s1On == null || !!+P.s1On));
+  const on = (P.s1Brake == null || !!+P.s1Brake) && wheels;   // (as the gear draws it: the cockpit never shows a brake the wheels lack)
   return { kind, held: !!held, ctl, line, on };
 }
 // a CAST BLOCK in a frame: a rounded-rectangle section in X-Y (half sizes hx, hy, corner radius r) swept along Z (half
@@ -160183,6 +160491,9 @@ function renderPanel() {
       // sensible size for the new kind rather than carrying a number across
       for (const vs of EN.vessels) if (!isWater(vs)) vs.capacity = EN.kind === 'battery' ? 8 : 45;
       renderPanel(); relayout(); commit();
+      // WS-494: the cockpit follows the kind - the crew draws a fuel selector only on a fuel build (it reads the spec the
+      // commit just wrote), so the cage builds once more: a pack's cockpit loses the valve, a tank's gets it back
+      try { if (window.CAGE_UI && window.CAGE_UI.build) window.CAGE_UI.build(); } catch (e) {}
     });
   const meds = EN.kind === 'battery'
     ? Object.keys(C.CELLS || {}).map(k => [k, (C.CELLS[k].name || k)])
@@ -166538,6 +166849,20 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
     // RETRACT GM3 (WYSIWYG): THE ONE KINEMATICS' RECORD as the gear layer posed it (its frame: the cage's metres) and
     // the capture's map of that frame (rotP, linear: Mp p = rotP(-p.z, p.y, p.x)) - app.js poses every part with the
     // core's gearMechPose and carries each matrix through Mp (T' = Mp T Mp^-1), the very function the garage ran
+    // WS-493: THE STATIC CONTROLS' GRIPS (the crew layer's spots: the hand brake lever, drawn into the cabin's bags), each
+    // point off its own object's world matrix into the cage frame (the cockpit controls' pivots' road, axleC), then into
+    // the model frame as a pivot is (rotP) - the flight puts an unseen pick pad there. None, no row (old payloads as they were)
+    const ctlSpots = [];
+    try {
+      for (const sp of ((window.CAGE_CREW && window.CAGE_CREW.spots) || [])) {
+        if (!sp || !sp.obj || !sp.obj.matrixWorld) continue;
+        let vis = true; for (let q = sp.obj; q && q !== mount; q = q.parent) if (q.visible === false) vis = false;
+        if (!vis) continue;
+        sp.obj.updateWorldMatrix(true, false);
+        const q = new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().multiplyMatrices(inv, sp.obj.matrixWorld));
+        ctlSpots.push({ key: sp.key, p: rotP(-q.z, q.y, q.x).map(u => +u.toFixed(4)) });
+      }
+    } catch (e) {}
     let gearMech = null;
     try {
       const GM = window.CAGE_GEAR && window.CAGE_GEAR.mech;
@@ -166555,6 +166880,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
              ...(window.CAGE_CREW && window.CAGE_CREW.job ? { crewJob: window.CAGE_CREW.job } : {}),
              ...(gearSwing ? { gearSwing } : {}),
              ...(gearMech ? { gearMech } : {}),          // RETRACT GM3
+             ...(ctlSpots.length ? { ctlSpots } : {}),   // WS-493: the hand brake lever's grip (a pick)
              debris,                     // G1860: the static merge's non-member parts ([tag, bucket, v0, v1])
              ...(seatIds.length ? { seatFar } : {}),   // CABIN-FAR: the low seats, and which objects are seats
              layers,                     // G1859: the static vertices' layers and objects ([layer, bucket, v0, v1, object])
@@ -253234,6 +253560,15 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
     // retract rows; the key itself stays bound, inert on a fixed build)
     { id: 'gear', kind: 'step', ctl: 'gear', label: 'landing gear', group: 'flying', lab: true,
       hint: 'UP · DOWN (retractable gear only)', keys: { key: 'Digit9' } },
+    // WS-496 (the user 22 Dec: "all options requiring inside controls are modeled"): THE GEAR'S EMERGENCY EXTENSION - the
+    // solver had it (gearEmergency, the autopilot's door) and no hand reached it: the red knob in the cockpit or this key
+    // blows the gear DOWN (ctl.gearEmg, held till a reset); inert on a fixed gear
+    { id: 'gearEmg', kind: 'step', ctl: 'gear', label: 'gear emergency extension', group: 'flying', lab: true,
+      hint: 'blows the gear DOWN (retractable gear only)', keys: { key: 'Digit5' } },
+    // WS-496: THE TOW RELEASE (the yellow knob) as a bindable step - the page's R key stays as it was; a click on the knob
+    // or a binding fires this, the page lets go of the line (a tow hook only)
+    { id: 'towRelease', kind: 'step', ctl: null, label: 'tow release', group: 'flying',
+      hint: 'lets go of the tow line (a tow hook only; R in flight)', keys: null },
     // SKIS (13 Nov): THE WHEEL-SKIS' SELECTOR (30_solver ctl.ski: 1 down - the aeroplane on its skis -, 0 up - on its
     // wheels through the skis' cutouts). Unset (null) the skis follow the surface under the mains; the first press takes
     // them from where they are (the solver's out.ski, skiFrom), then UP <-> DOWN. Inert on every other build
@@ -253648,6 +253983,7 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
     let twLock = 1;                         // G3800: the tailwheel lock - 1 in (straight), 0 out (castoring)
     let twLockable = false;                 // DC3-HAND (3 Dec): the aeroplane has a lockable tail wheel (aircraft({ twLockable }))
     let gearH = 1;                          // RETRACT-1: the gear handle - 1 down, 0 up (written only on a retract build)
+    let gearEmgH = 0;                       // WS-496: the emergency extension pulled (1, till a reset)
     let skiH = null, skiPosFn = null;       // SKIS: the wheel-skis' selector (null: the surface's), the skis' place
     let dumpH = 0;                          // WATER TANKS: the dump valve - 1 open (written only on a build with water)
     let abH = 0;                            // AIRBRAKES: the blue handle, 0 in .. 1 out (written only on a build with brakes)
@@ -253921,6 +254257,7 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
       wr = null;
       twLock = c.twLock === 0 ? 0 : 1;        // G3800: the hand takes the lock as the aeroplane has it
       gearH = c.gear === 0 ? 0 : 1;          // RETRACT-1: the handle where the aeroplane has it (the AP's or the reset's)
+      gearEmgH = c.gearEmg ? 1 : 0;          // WS-496: ...and the emergency knob
       for (const id of ['eng1', 'eng2', 'eng3', 'eng4']) if (S[id]) { S[id].owner = null; S[id].kb = 0; }   // HOTAS-FIX-1: the engines back to the main throttle
       skiH = c.ski === 0 || c.ski === 1 ? c.ski : null;   // SKIS: the selector as the aeroplane has it
       dumpH = c.dump ? 1 : 0;                // WATER TANKS: the valve as the aeroplane has it (a reset closes it)
@@ -254077,6 +254414,7 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
         else if (id === 'waterRudder') wr = wr === null ? 0 : wr === 0 ? 1 : null;   // AUTO -> UP -> DOWN -> AUTO
         else if (id === 'twLock') twLock = twLock ? 0 : 1;                              // G3800: IN <-> OUT
         else if (id === 'gear') gearH = gearH === 0 ? 1 : 0;                           // RETRACT-1: UP <-> DOWN
+        else if (id === 'gearEmg') { gearEmgH = 1; gearH = 1; }                       // WS-496: blown down (the handle follows)
         else if (id === 'ski') { let p = null; try { p = skiPosFn ? skiPosFn() : null; } catch (e) {}   // SKIS: UP <-> DOWN
           skiH = skiH === 1 ? 0 : skiH === 0 ? 1 : (typeof p === 'number' && p > 0.5 ? 0 : 1); }
         else if (id === 'dump') dumpH = dumpH ? 0 : 1;                                 // WATER TANKS: OPEN <-> CLOSED
@@ -254129,6 +254467,7 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
       ctl.wr = wr;
       ctl.twLock = twLock;                             // G3800: the tailwheel lock (read by a lockable wheel only)
       if ('gear' in ctl) ctl.gear = gearH;   // RETRACT-1: a fixed build's ctl has no gear key, and gets none
+      if ('gear' in ctl && (gearEmgH || 'gearEmg' in ctl)) ctl.gearEmg = gearEmgH;   // WS-496: the emergency knob (written once pulled)
       if ('ski' in ctl && skiH !== null) ctl.ski = skiH;   // SKIS: a ski build's only; unset leaves the surface's rule
       if ('dump' in ctl) ctl.dump = dumpH;   // WATER TANKS: a build without water has no dump key, and gets none
       if ('airbrake' in ctl) ctl.airbrake = abH;   // AIRBRAKES: a build without brakes has no handle, and gets none
@@ -254181,9 +254520,12 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
       waterRudder: () => wr,
       twLock: () => twLock, setTwLock: v => { twLock = v ? 1 : 0; },   // G3800 (the hand-off seeds it from the aeroplane's)
       gear: () => gearH,                     // RETRACT-1: the gear handle (1 down, 0 up)
+      gearEmg: () => gearEmgH,               // WS-496: the emergency extension (1 pulled)
       ski: () => skiH, skiFrom: f => { skiPosFn = typeof f === 'function' ? f : null; },   // SKIS: the selector, the skis' place
       dump: () => dumpH,                     // WATER TANKS: the dump valve (1 open)
       airbrake: () => abH,                   // AIRBRAKES: the blue handle (0 in .. 1 out)
+      // WS-493: the cockpit's own hand on the blue handle (cockpit.js 'airbrake' pick: a click a fifth further, the drag)
+      setAirbrake: v => { abH = clamp(Math.round(fin(v, abH) * 100) / 100, 0, 1); touchedAt = t; },
       opt: k => profile.opts ? profile.opts[k] : undefined,
       // HOTAS-2: an action's value (a held button's ramp, an axis' out) - no allocation, read every frame by the head;
       // liveAx: an axis's value while a device owns it (it moved, or it holds it), else null (the dimmers' axes)
@@ -262461,6 +262803,8 @@ function make(THREE) {
       sim.ctl.trim = INP2 && typeof INP2.trim === 'function' ? INP2.trim() : 0;
       sim.ctl.fuel = +CK.sw.fuel || 0;
     }
+    // WS-494: a battery build has no fuel valve (no selector drawn, the U key inert): its motor never stops on it
+    if (CK.energy && CK.energy.kind === 'battery') CK.sw.fuel = 3;
     if ((+CK.sw.fuel || 0) === 0 && E.running && sim.setEngine) {
       const n = sim.eng ? sim.eng.length : 1;
       for (let e = 0; e < n; e++) sim.setEngine(e, { running: false });
@@ -262772,6 +263116,8 @@ function make(THREE) {
     }
     return null;
   };
+  // WS-496: the pull knobs' steps (input.js ids)
+  const PULL_STEP = { wrud: 'waterRudder', twlock: 'twLock', dump: 'dump', gearEmg: 'gearEmg', tow: 'towRelease' };
   // returns true when it took the click
   CK.click = (g, button) => {
     if (!g || !g.c) return false;
@@ -262792,9 +263138,22 @@ function make(THREE) {
       }
       else if (g.pick === 'ski' && INP3 && INP3.fire) { INP3.fire('ski'); did = true; }   // SKIS: the selector's click
       else if (g.pick === 'brake') { CK.park = !CK.park; did = true; }
-      else if (g.pick === 'fuel') { const i = clamp(Math.round(+CK.sw.fuel || 0), 0, 3); CK.sw.fuel = (i + 1) % 4; did = true; }
+      else if (g.pick === 'fuel' && !(CK.energy && CK.energy.kind === 'battery')) { const i = clamp(Math.round(+CK.sw.fuel || 0), 0, 3); CK.sw.fuel = (i + 1) % 4; did = true; }
       else if (g.pick === 'trim' && INP3 && INP3.setTrim) { INP3.setTrim((INP3.trim() || 0) + 0.05); did = true; }
       else if (g.pick === 'thr') did = true;               // G364: a click holds it; the drag moves it
+      // WS-493: ENGINES 2..4 (a twin's, a trimotor's, a four's own levers, edCtl_throttle2..4): a click holds it, the drag
+      // writes its engine's lever (input.js eng2..eng4, ctl.eng[i].thr - the solver's per-engine record)
+      else if (/^thr[2-4]$/.test(g.pick)) did = true;
+      // WS-493: THE BLUE HANDLE (airbrakes): a click a fifth further out, from full back in (the flap lever's cycle)
+      else if (g.pick === 'airbrake' && INP3 && INP3.setAirbrake && INP3.airbrake) {
+        const a = +INP3.airbrake() || 0;
+        INP3.setAirbrake(a >= 0.999 ? 0 : Math.min(1, a + 0.2)); did = true;
+      }
+      // WS-493: THE HAND BRAKE LEVER (brkCtl 2): a click pulls it onto its pawl, the parking brake (both mains), again
+      // releases it - the knob's own state (CK.park, written to ctl.brake every frame)
+      else if (g.pick === 'hbrake') { CK.park = !CK.park; did = true; }
+      // WS-496: THE OPTIONS' PULL KNOBS - each the key's own step (input.js), so the knob, the key and a binding are one
+      else if (PULL_STEP[g.pick] && INP3 && INP3.fire) { INP3.fire(PULL_STEP[g.pick]); did = true; }
       else if (g.pick === 'gear') did = CK.gearSet(null);  // GEAR-LEVER: a click throws the selector to its other end
       else if (g.pick === 'gps') {                         // G2813: a tap on the GPS's glass (gps_face.js touch)
         const GP = typeof window !== 'undefined' ? window.FLYDIY_GPS : null;
@@ -262839,10 +263198,15 @@ function make(THREE) {
     // G318: the trim wheel, the fuel selector and the flap lever move under
     // the mouse too (the 4e idiom: up is clockwise / a notch up / lever up)
     if (g.pick === 'gear') { CK.grab = { g, y0: y, v0: 0, moved: false }; return true; }   // GEAR-LEVER: up or down by the hand
-    if (g.pick === 'trim' || g.pick === 'fuel' || g.pick === 'flap' || g.pick === 'thr') {
+    if (g.pick === 'trim' || g.pick === 'fuel' || g.pick === 'flap' || g.pick === 'thr' || /^thr[2-4]$/.test(g.pick) || g.pick === 'airbrake') {
       const W4 = typeof window !== 'undefined' ? window : {};
       const INP4 = W4.FLYDIY_INPUT;
-      const v0 = g.pick === 'trim' ? (INP4 && INP4.trim ? INP4.trim() : 0)
+      // (WS-493: an engine's lever starts where the aeroplane has it - ctl.eng[i].thr, 1 while it still follows the main
+      //  throttle: the input's latch axis reads 0 until it is first touched, and a drag from there jumped the lever to idle)
+      const eI = /^thr[2-4]$/.test(g.pick) ? +g.pick[3] - 1 : -1, eC = eI >= 0 && CK.sim && CK.sim.ctl && CK.sim.ctl.eng ? CK.sim.ctl.eng[eI] : null;
+      const v0 = eI >= 0 ? (eC && isFinite(+eC.thr) ? +eC.thr : (INP4 && INP4.axis ? +INP4.axis('eng' + g.pick[3]) || 0 : 0))   // WS-493
+               : g.pick === 'airbrake' ? (INP4 && INP4.airbrake ? +INP4.airbrake() || 0 : 0)                    // WS-493
+               : g.pick === 'trim' ? (INP4 && INP4.trim ? INP4.trim() : 0)
                : g.pick === 'fuel' ? clamp(Math.round(+CK.sw.fuel || 0), 0, 3)
                : g.pick === 'thr' ? (INP4 && INP4.axis ? +INP4.axis('throttle') || 0 : 0)   // G364
                : (INP4 && INP4.state ? INP4.state().flapI : 0);
@@ -262866,6 +263230,14 @@ function make(THREE) {
     else if (G.g.pick === 'thr') {                      // G364: the lever follows the hand, 150 px the travel
       const W7 = typeof window !== 'undefined' ? window : {};
       if (W7.FLYDIY_INPUT && W7.FLYDIY_INPUT.setAxis) W7.FLYDIY_INPUT.setAxis('throttle', clamp(G.v0 + dy / 150, 0, 1));
+    }
+    else if (/^thr[2-4]$/.test(G.g.pick)) {             // WS-493: an engine's own lever, 150 px its travel (the main one's)
+      const W8 = typeof window !== 'undefined' ? window : {};
+      if (W8.FLYDIY_INPUT && W8.FLYDIY_INPUT.setAxis) W8.FLYDIY_INPUT.setAxis('eng' + G.g.pick[3], clamp(G.v0 + dy / 150, 0, 1));
+    }
+    else if (G.g.pick === 'airbrake') {                 // WS-493: the blue handle pulled up / aft is out, 150 px its travel
+      const W9 = typeof window !== 'undefined' ? window : {};
+      if (W9.FLYDIY_INPUT && W9.FLYDIY_INPUT.setAirbrake) W9.FLYDIY_INPUT.setAirbrake(clamp(G.v0 + dy / 150, 0, 1));
     }
     else if (G.g.pick === 'gear') {                     // GEAR-LEVER: the lever moved up is gear UP, down is DOWN (20 px)
       if (Math.abs(dy) > 20) CK.gearSet(dy > 0 ? 0 : 1);
@@ -262925,7 +263297,7 @@ function make(THREE) {
       CK.setKey(KEY_STEPS[i]); did = true;
     }
     else if (id === 'park') { CK.park = !CK.park; if (!CK.park && CK.sim && CK.sim.ctl) CK.sim.ctl.brake = 0; did = true; }
-    else if (id === 'fuelSel') { const i = clamp(Math.round(+CK.sw.fuel || 0), 0, 3); CK.sw.fuel = (i + 1) % 4; did = true; }
+    else if (id === 'fuelSel' && !(CK.energy && CK.energy.kind === 'battery')) { const i = clamp(Math.round(+CK.sw.fuel || 0), 0, 3); CK.sw.fuel = (i + 1) % 4; did = true; }   // (WS-494: no valve on a pack)
     if (did) CK.glow(0);
     return did;
   };
@@ -282119,10 +282491,16 @@ window.FLYDIY_WORLD_COMPOSE = function () {
           // unseen pad each (the switches' idiom, cockpit.js padSwitches)
           // G364: ...and the throttle (key 'thr'): its lever is big enough
           // to be its own pad, in every ctlThr mode
-          const mp = /^edCtl_(flap|brake|fuel|trim|throttle)(#|$)/.exec(pt.ctl.name || '');
+          // WS-493: ...and a multi-engine build's levers 2..4 (edCtl_throttle2..4, keys thr2..thr4: each its own engine's)
+          // and the sailplane's blue handle (edCtl_airbrake) - drawn and moving since, never a pick (the study's census:
+          // 14 cards with a lever the hand could not take, the LS4-alike's handle). Big enough to be their own pads
+          // WS-496: ...and the options' own pull knobs (the water rudders, the tailwheel lock, the dump, the gear's emergency
+          // extension, the tow release: keys wrud / twlock / dump / gearEmg / tow, the knob's pad as the brake's)
+          const mp = /^edCtl_(flap|brake|fuel|trim|throttle([2-4])?|airbrake|wrud|twlock|dump|gearEmg|tow)(#|$)/.exec(pt.ctl.name || '');
           if (mp) {
-            picks.push({ obj: pg, key: mp[1] === 'throttle' ? 'thr' : mp[1] });
-            if (mp[1] !== 'throttle') {
+            const big = mp[1].lastIndexOf('throttle', 0) === 0 || mp[1] === 'airbrake';
+            picks.push({ obj: pg, key: mp[1] === 'throttle' ? 'thr' : mp[2] ? 'thr' + mp[2] : mp[1] });
+            if (!big) {
               const pad = new THREE.Mesh(new THREE.SphereGeometry(mp[1] === 'flap' ? 0.05 : 0.035, 8, 6),
                 (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'basic', { transparent: true, opacity: 0, depthWrite: false, colorWrite: false }, 'aircraft / cockpit / pick pad'));  // pre-ok: colorWrite false
               pad.userData.pickPad = 1;
@@ -282694,6 +283072,19 @@ window.FLYDIY_WORLD_COMPOSE = function () {
     // G1121: the kept live meshes (the cabin's; the hybrid's exterior) out of the graph until they are drawn
     for (const F of [fold, foldIn, foldEye]) if (F && F.park) F.park();
     wreckBuild.folds = [fold, foldIn, foldEye].filter(F => F && F.live);   // (DMG-D4b: the hybrid's folds - GATE DMGUPLOAD reads their members' visibility)
+    // WS-493: THE STATIC CONTROLS THE HAND TAKES (the join's ctlSpots: the hand brake lever, drawn into the cabin's own
+    // bags) - an unseen pad at each grip, answered by the ray and never drawn (the G318 pads' idiom); key 'hbrake'
+    for (const sp of (Array.isArray(data.ctlSpots) ? data.ctlSpots : [])) {
+      if (!sp || !Array.isArray(sp.p) || !THREE.SphereGeometry) continue;
+      const pad = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6),
+        (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'basic', { transparent: true, opacity: 0, depthWrite: false, colorWrite: false }, 'aircraft / cockpit / pick pad'));  // pre-ok: colorWrite false
+      pad.position.set(sp.p[0], sp.p[1], sp.p[2]);
+      pad.userData.pickPad = 1;
+      pad.visible = false;
+      pad.name = 'edSpot_' + sp.key;
+      grp.add(pad);
+      picks.push({ obj: pad, key: String(sp.key) });
+    }
     const people = buildPeople(data, grp, ctlMoves);   // live crew
     if (CUTFOLD) brkCutFold(grp);   // CUTFOLD (?cutfold=1): the crash's cut folded into every material's own program, before its first compile (the crew too)
     // G357: THE CAPTURE'S MAP, AND ITS INVERSE. The snapshot stores every
@@ -301761,6 +302152,8 @@ window.FLYDIY_WORLD_COMPOSE = function () {
     if (inpEv && !inGarage && FL.ready && inpEv.fired.length) {
       if (inpEv.fired.indexOf('apToggle') >= 0) setManual(!manual, 'key');
       if (inpEv.fired.indexOf('viewNext') >= 0) flCamNext();
+      // WS-496: the tow release as a step (the cockpit's yellow knob, a binding): the page's own R key's act
+      if (inpEv.fired.indexOf('towRelease') >= 0 && typeof towOn === 'function' && towOn()) towOn().towRelease();
       // G442.3: the dash's bindable steps go to the cockpit, as a click would
       if (CK && CK.dashAction) for (const id of inpEv.fired) CK.dashAction(id);
     }

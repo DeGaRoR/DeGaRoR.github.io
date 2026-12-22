@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: ea7daad8996024c8
+// body-sha256: aa40dc386d0e1f0a
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -19380,6 +19380,9 @@ function makeSim(def, world) {
     let wow = false;
     for (let i = 0; i < n; i++) if (GW[i]) { const gh = world ? world.terrainH(p[i*3], p[i*3+2]) : 0; if (p[i*3+1] - rCe(i) - gh < 0.03) { wow = true; break; } }
     GR.wow = wow;
+    // WS-496: THE EMERGENCY EXTENSION'S HANDLE (the cockpit's red knob, the gearEmg key): ctl.gearEmg set by the hand blows
+    // the gear down as gearEmergency() does (the autopilot's door); a reset clears it with the rest
+    if (ctl.gearEmg && !GR.emerg) { GR.emerg = true; ctl.gear = 1; }
     const want = GR.emerg || ctl.gear !== 0 ? 1 : 0;
     const target = want < GR.pos && wow ? GR.pos : want;
     const rate = GR.emerg ? 1 / (GEAR_EMERG_T[RET.emerg] || 10)
@@ -20639,7 +20642,7 @@ function makeSim(def, world) {
     if ('airbrake' in ctl) ctl.airbrake = 0;   // (AIRBRAKES: the handle in)
     ctl.twLock = 1;                                  // G3800: the tailwheel lock in (a lockable wheel: straight)
     ctl.wr = null;                                   // G2480: the water rudders back to the rule
-    if (GR) { ctl.gear = 1; GR.pos = 1; GR.lift = 0; GR.emerg = false; GR.moving = 0; GR.cda = P_.fusCdA.slice(); if (WB) WB.lift = null;
+    if (GR) { ctl.gear = 1; if ('gearEmg' in ctl) ctl.gearEmg = 0; GR.pos = 1; GR.lift = 0; GR.emerg = false; GR.moving = 0; GR.cda = P_.fusCdA.slice(); if (WB) WB.lift = null;
               out.gear = 1; out.gearMov = 0; out.gearWow = 1; out.gearEmerg = 0; }   // RETRACT-1: on the ground, on its wheels
     ctl.eng = null;                                  // G194: every lever back to full
     // G348: ...AND AGAIN AT THE FIRST STEP. placeAtAerodrome rotates the
@@ -36734,7 +36737,10 @@ function makeLinkage(tau) {
   // G442.3: `thr0`..`thr3` ride too - each engine's own lever (the pilot's
   // throttle times ctl.eng[i]'s lever, G194's per-engine record; the pilot's
   // throttle alone when there is no record), for a twin's double throttle
-  const KEYS = ['de', 'da', 'dr', 'flap', 'thr', 'brake', 'trim', 'fuel', 'thr0', 'thr1', 'thr2', 'thr3', 'airbrake'];   // (AIRBRAKES: the plates, the blue handle)
+  // WS-496: the options' handles ride too - the water rudders' (DOWN pulled), the tailwheel lock's (OUT pulled), the dump
+  // valve's (OPEN pulled), the gear's emergency extension (pulled once) - each a 0..1 off its own ctl reading
+  const KEYS = ['de', 'da', 'dr', 'flap', 'thr', 'brake', 'trim', 'fuel', 'thr0', 'thr1', 'thr2', 'thr3', 'airbrake',   // (AIRBRAKES: the plates, the blue handle)
+                'wrDown', 'twFree', 'dump', 'gearEmg'];
   const s1 = {}, s2 = {};
   for (const k of KEYS) { s1[k] = 0; s2[k] = 0; }
   const read = (ctl, k) => {
@@ -36742,7 +36748,9 @@ function makeLinkage(tau) {
       const i = +k[3], e = ctl.eng && ctl.eng[i];
       return (ctl.thr || 0) * (e ? (e.on ? +e.thr : 0) : 1);
     }
-    return ctl[k] || 0;
+    if (k === 'wrDown') return ctl.wr === 1 ? 1 : 0;       // WS-496 (AUTO null, UP 0, DOWN 1)
+    if (k === 'twFree') return ctl.twLock === 0 ? 1 : 0;   // WS-496 (the lock IN 1, OUT 0)
+    return +ctl[k] || 0;
   };
   return {
     step(ctl, dt) {
