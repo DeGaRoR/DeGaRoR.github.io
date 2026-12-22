@@ -9,3 +9,4 @@ trace end UTC: 2026-12-22T13:57:24Z
 commands (from the worktree's repo root, run as one detached bash -c):
   cd flyDiy && mkdir -p ci/ninefl-m1 && node --max-old-space-size=3500 tools/pilot_trace.js tools/fixtures/build_v7_ultralight_2026-09-05.json --stand --max 900 --csv ci/ninefl-m1/ul.csv --json ci/ninefl-m1/ul.json > ci/ninefl-m1/ul.txt 2>&1
   node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=WS109,PILOT
+UTC end: 2026-12-22T14:24:51Z

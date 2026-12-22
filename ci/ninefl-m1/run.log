@@ -209,3 +209,114 @@ GATE PILOT: PASS
 SHARD 2/3: 4 of 13 heavy jobs
 [run_gates] 3/7 jobs done · running WS109/0 142 s, WS109/1 11 s
 [run_gates] 3/7 jobs done · running WS109/0 172 s, WS109/1 41 s
+[run_gates] 3/7 jobs done · running WS109/0 202 s, WS109/1 71 s
+[run_gates] 3/7 jobs done · running WS109/0 232 s, WS109/1 101 s
+[run_gates] 3/7 jobs done · running WS109/0 262 s, WS109/1 131 s
+[run_gates] 3/7 jobs done · running WS109/0 292 s, WS109/1 161 s
+[run_gates] 4/7 jobs done · running WS109/1 191 s, WS109/2 3 s
+[run_gates] 4/7 jobs done · running WS109/1 221 s, WS109/2 33 s
+[run_gates] 4/7 jobs done · running WS109/1 251 s, WS109/2 63 s
+[run_gates] 4/7 jobs done · running WS109/1 281 s, WS109/2 93 s
+[run_gates] 4/7 jobs done · running WS109/1 311 s, WS109/2 123 s
+[run_gates] 4/7 jobs done · running WS109/1 341 s, WS109/2 153 s
+[run_gates] 4/7 jobs done · running WS109/1 371 s, WS109/2 183 s
+[run_gates] 4/7 jobs done · running WS109/1 401 s, WS109/2 213 s
+[run_gates] 4/7 jobs done · running WS109/1 431 s, WS109/2 243 s
+[run_gates] 4/7 jobs done · running WS109/1 461 s, WS109/2 273 s
+[run_gates] 4/7 jobs done · running WS109/1 491 s, WS109/2 303 s
+[run_gates] 4/7 jobs done · running WS109/1 521 s, WS109/2 333 s
+[run_gates] 4/7 jobs done · running WS109/1 551 s, WS109/2 363 s
+[run_gates] 4/7 jobs done · running WS109/1 581 s, WS109/2 393 s
+[run_gates] 4/7 jobs done · running WS109/1 611 s, WS109/2 423 s
+[run_gates] 4/7 jobs done · running WS109/1 641 s, WS109/2 453 s
+[run_gates] 4/7 jobs done · running WS109/1 671 s, WS109/2 483 s
+[run_gates] 4/7 jobs done · running WS109/1 701 s, WS109/2 513 s
+[run_gates] 4/7 jobs done · running WS109/1 731 s, WS109/2 544 s
+[run_gates] 4/7 jobs done · running WS109/1 761 s, WS109/2 574 s
+[run_gates] 4/7 jobs done · running WS109/1 791 s, WS109/2 604 s
+[run_gates] 4/7 jobs done · running WS109/1 821 s, WS109/2 634 s
+[run_gates] 5/7 jobs done · running WS109/1 851 s, WS109/3 19 s
+[run_gates] 6/7 jobs done · running WS109/3 49 s
+[run_gates] 6/7 jobs done · running WS109/3 79 s
+[run_gates] 6/7 jobs done · running WS109/3 109 s
+[run_gates] 6/7 jobs done · running WS109/3 139 s
+[run_gates] 6/7 jobs done · running WS109/3 169 s
+[run_gates] 6/7 jobs done · running WS109/3 199 s
+[run_gates] 6/7 jobs done · running WS109/3 229 s
+[run_gates] 6/7 jobs done · running WS109/3 259 s
+[run_gates] 6/7 jobs done · running WS109/3 289 s
+[run_gates] 6/7 jobs done · running WS109/3 319 s
+[run_gates] 6/7 jobs done · running WS109/3 349 s
+[run_gates] 6/7 jobs done · running WS109/3 379 s
+=== WS109 ===
+--- shard 0/4 (319.0 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. chinook:w2:expert:w2: completed, 0 GA (124 s)
+  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (44 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (151 s)
+  ok   1 chinook:w2:expert:w2 down first time  (completed, 0 GA)
+  ok   1 chinook:w2:expert:w2 touched within -30..80 m of the aim  (49 m)
+  ok   1 chinook:w2:expert:w2 flared: touchdown sink under 1 m/s  (0.75 m/s)
+  note chinook:w2:student:w2: the take-off was rejected (11.5s rejected-takeoff: nose-over: 13 deg nose-down on the wheels at V=18.3 — the thrust line is pushing the nose into the ground (a high pu) - its landing not judged
+  ok   1 at least one Chinook persona flew the approach to 02/20  (1 of 2)
+  ok   2 pa18f:SEA:student:SEA every final rolled out 30 s or more from the aim  (42.3 s)
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: PASS
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+--- shard 1/4 (881.2 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. c172:HOME:student: completed, 0 GA (197 s)
+  .. jodel:w4:expert: completed, 0 GA (352 s)
+  .. jodel:w4:student: completed, 0 GA (332 s)
+  ok   2 c172:HOME:student every final rolled out 30 s or more from the aim  (41.3 s)
+  ok   3 c172:HOME:student landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Mountainside  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Mountainside or parks on the brakes  ({"end":"parked-loop","short":87}, completed)
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+[stderr]
+SHARD 1/4: 2 of 8 heavy jobs
+--- shard 2/4 (644.9 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. jodel:HOME:expert: completed, 0 GA (182 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (233 s)
+  .. jodel:tw_ski:student: completed, 0 GA (230 s)
+  ok   2 jodel:HOME:expert every final rolled out 30 s or more from the aim  (53 s)
+  ok   3 jodel:HOME:expert landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Skyline  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Skyline or parks on the brakes  ({"end":"parked-loop","short":79}, completed)
+  ok   4 jodel:tw_ski:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:expert completed (no capsize)  (completed)
+  ok   4 jodel:tw_ski:student never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+[stderr]
+SHARD 2/4: 2 of 8 heavy jobs
+--- shard 3/4 (404.5 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. cub:HOME:expert: completed, 0 GA (87 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (318 s)
+  ok   2 cub:HOME:expert every final rolled out 30 s or more from the aim  (65.1 s)
+  ok   3 cub:HOME:expert landed first time  (completed, 0 GA)
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+[stderr]
+SHARD 3/4: 2 of 8 heavy jobs
+
+──────── summary ────────
+PILOT     PASS   278.4 s  [3 shards]
+WS109     PASS   881.2 s  [4 shards]
+total           1159.6 s
+wall            1646.9 s  (jobs 2)
+
+BATTERY: PASS
+EXIT CODE 0
+2026-12-22T14:24:51Z
