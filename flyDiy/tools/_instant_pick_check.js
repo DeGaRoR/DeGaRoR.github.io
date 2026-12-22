@@ -14,8 +14,11 @@
 // way its build went now (a release plan, or whole and why).
 // (Not the plain build's comparison GATE INSTANT makes: the first build after a change that moved the sit publishes in
 //  the frame the previous draw measured, by design and on both ways - the Cub's floats ticked, 0.2 mm in uCraftInv.)
+// THE COMMON STAND (23 Dec): before each way the build's own values are built whole, unpinned (the CG as the page holds it),
+// until the scene's root and the spec stand still from one build to the next (--stand-max, 8); the new way runs between the
+// two old ones, so what the order still leaves behind shows as noise. A stand that never stands still is not judged (a FAIL).
 // Usage: node --max-old-space-size=8192 tools/_instant_pick_check.js [--builds cub,dc3,cessna,pc6] [--only k1,k2]
-//        [--all] [--max N] [--bvar pick|buckets]
+//        [--all] [--max N] [--bvar pick|buckets] [--stand-max N]
 //   default rows: the gear's (retract, fold, the third wheel) and the stepper rows the user named (cabin windows),
 //   where the build shows them; --all: every visible pick row of the editor (--max caps it). Exit 1 on any difference.
 'use strict';
@@ -32,6 +35,7 @@ const ONLY = opt('only', null) ? opt('only').split(',') : null;
 // --bvar pick | buckets: a bisecting knob - the 'before' way drops only the pick (a whole build, the buckets on) or only
 // the buckets (the pick, the buckets off); default both (what the gate holds)
 const BVAR = opt('bvar', 'both');
+const STAND_MAX = +opt('stand-max', 8);
 const DEFAULT_ROWS = ['gearRetract', 'gearFold', 'gearTri', 'paxWinN', 'gearType', 'gearFloats', 'lever', 'lightSw', 'dial'];
 const log = s => console.log('  ' + s);
 const SETTLE = +opt('settle', 1500);
@@ -120,8 +124,23 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     // the edit lands on the aeroplane it landed on before.
     // (...and then built as the editor builds - its kept sheet on the stand: a pick after the long way's sheet would find
     //  'the sheet moved' and go whole)
-    const settle = async () => { long(false); await P.until(() => false, SETTLE); await noseSettled(); long(false); await P.until(() => false, SETTLE); await noseSettled();
-      U.build(); await P.until(() => false, SETTLE); await noseSettled(); };
+    // THE COMMON STAND CONVERGES. A build measures the craft frame from where the previous draw put the mount, so the sit is a
+    // fixed point reached over several builds: two whole builds left it where the way before had left it, to a few tenths of
+    // a millimetre (the proof on master, where both ways are the same plain build: crewOn, aeroNose, hullOn ... read
+    // DIFFER, the root's height 0.25 mm apart). The stand is built again until the scene's root and the resolved spec stand
+    // still from one build to the next (STAND_MAX builds at most; a stand that never stops is said, and the row is not judged)
+    const standKey = () => { const F = JSON.parse(run(FP)).out; return hash() + '|' + (F[0] || '') + '|' + (F[1] || '').slice(0, 400); };
+    let standMiss = 0;
+    const settle = async () => {
+      let k0 = null, ok = false;
+      for (let i = 0; i < STAND_MAX && !ok; i++) {
+        long(false); await P.until(() => false, SETTLE); await noseSettled();
+        const k = standKey(); ok = k === k0; k0 = k;
+      }
+      if (!ok) standMiss++;
+      U.build(); await P.until(() => false, SETTLE); await noseSettled();
+      return ok;
+    };
     const way = async (r, old) => {
       await settle();
       U.pickFast = old && BVAR !== 'buckets' ? false : undefined; W.EDITLOCAL_OFF = !!old && BVAR !== 'pick';
@@ -142,11 +161,13 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       return out;
     };
     for (const r of rows) {
-      const tR = Date.now();
-      const A = await way(r, false);
-      if (!A) { log(r.k.padEnd(14) + ' (no longer shown, or does not move)'); continue; }
-      const B = await way(r, true), C = await way(r, true);
-      if (!B || !C) { log(r.k.padEnd(14) + ' (the old way could not pick it)'); bad++; continue; }
+      const tR = Date.now(), miss0 = standMiss;
+      // the new way runs BETWEEN the two old ones: whatever the order still leaves behind shows as B against C (noise)
+      const B = await way(r, true);
+      if (!B) { log(r.k.padEnd(14) + ' (no longer shown, or does not move)'); continue; }
+      const A = await way(r, false), C = await way(r, true);
+      if (!A || !C) { log(r.k.padEnd(14) + ' (a way could not pick it)'); bad++; continue; }
+      if (standMiss > miss0) { log(r.k.padEnd(14) + ' (the stand did not stand still in ' + STAND_MAX + ' builds: not judged)'); bad++; continue; }
       const a = A.F.out, b = B.F.out, c = C.F.out;
       const diffs = []; let noise = 0;
       for (let i = 0; i < Math.max(a.length, b.length); i++) {
