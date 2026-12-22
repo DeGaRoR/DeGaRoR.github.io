@@ -223,3 +223,776 @@ wall              13.8 s  (jobs 2)
 
 BATTERY: PASS
 ## LINE EXIT CODE 0 at 2026-12-22T20:22:56Z
+=================== line-05.log
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SEATS,FADES,ASSETBUDGET,DAY,REALREFS,STORAGE,ELEC,STORY,PLANETHUMB,WEARTAB,SKINMAT,TIPROW,PIERS,STRIPGROUND
+# UTC start 2026-12-22T20:22:58Z
+=== DAY ===
+1. rise / transit / set against USNO, four sites
+  ok   Jolene Jun 21 transit: 20:48 vs 20:48 (0.2 min)
+  ok   Jolene Jun 21 sunrise: 12:07 vs 12:07 (0.3 min)
+  ok   Jolene Jun 21 sunset: 05:30 vs 05:29 (0.7 min)
+  ok   Jolene Jun 21 noon altitude = 90 - |lat - dec|: 58.394 vs 58.39393261749425 (|d| 0.000 deg, tol 0.02)
+  ok   Jolene Jun 21 noon azimuth: 180.000 vs 180 (|d| 0.000 deg, tol 0.5)
+  ok   Jolene Dec 21 transit: 20:45 vs 20:45 (0.5 min)
+  ok   Jolene Dec 21 sunrise: 17:10 vs 17:10 (0.1 min)
+  ok   Jolene Dec 21 sunset: 00:19 vs 00:19 (0.2 min)
+  ok   Jolene Dec 21 noon altitude = 90 - |lat - dec|: 11.519 vs 11.518891859561023 (|d| 0.000 deg, tol 0.02)
+  ok   Jolene Dec 21 noon azimuth: 180.000 vs 180 (|d| 0.000 deg, tol 0.5)
+  ok   equator equinox transit: 12:07 vs 12:07 (0.4 min)
+  ok   equator equinox sunrise: 06:04 vs 06:04 (0.1 min)
+  ok   equator equinox sunset: 18:11 vs 18:11 (0.2 min)
+  ok   equator equinox noon altitude = 90 - |lat - dec|: 89.959 vs 89.95874201221187 (|d| 0.000 deg, tol 0.02)
+  ok   equator equinox noon azimuth: 180.000 vs 180 (|d| 0.000 deg, tol 0.5)
+  ok   35 S 150 E Dec 21 transit: 01:58 vs 01:58 (0.1 min)
+  ok   35 S 150 E Dec 21 sunrise: 18:43 vs 18:43 (0.5 min)
+  ok   35 S 150 E Dec 21 sunset: 09:13 vs 09:13 (0.2 min)
+  ok   35 S 150 E Dec 21 noon altitude = 90 - |lat - dec|: 78.435 vs 78.43541822297105 (|d| 0.000 deg, tol 0.02)
+  ok   35 S 150 E Dec 21 noon azimuth: 360.000 vs 0 (|d| 0.000 deg, tol 0.5)
+  ok   Jolene Jun 21 solar midnight = lat + dec - 90: -11.522 vs -11.516729999999995 (|d| 0.005 deg, tol 0.1)
+  ok   June at 55 N never leaves nautical twilight (-11.5 deg)
+2. the moon
+  ok   moon 2026-6-21 12Z illuminated 46% vs USNO 46%
+  ok   moon 2026-12-21 12Z illuminated 90% vs USNO 90%
+  ok   moon 2026-3-20 12Z illuminated 3% vs USNO 3%
+  ok   new moon at the 2026-2-17 eclipse: 0.0%
+  ok   new moon at the 2026-8-12 eclipse: 0.0%
+  ok   full moon at the 2026-3-3 eclipse: 100.0%
+  ok   full moon at the 2026-8-28 eclipse: 100.0%
+3. the day on the world
+  ok   the world carries day, geo, setDay
+  ok   boots on the FIXED default (2026-06-21 18:00Z), never the wall clock: 2026-06-21 10:00:00 AKDT
+  ok   local time with the US daylight rule: 2026-06-21 10:00:00 AKDT
+  ok   moving date, hour, humidity, turbidity, ozone, cloud leaves atmos THE SAME OBJECT
+  ok   and its numbers bit-identical
+  ok   December is standard time: 2026-12-20 16:00:00 AKST
+  ok   an AIR field rebuilds the air (oatC 20)
+  ok   setWeather(null) restores ISA
+  ok   and the exact zero wind
+  ok   the day holds no air fields afterwards
+  ok   cloud base = 125 m per degree of spread (20/12 -> 1000 m): 1000
+  ok   saturated air: dewpoint = temperature, base on the ground
+  ok   Magnus round-trips rh <-> dewpoint
+  ok   visibility falls with turbidity and humidity: 60 > 10 > 4.3 km
+  ok   the burn is exactly zero until the LAGGED sun clears 5 deg, and the density is finite all day
+  ok   a midsummer day both holds the fog (before dawn) and takes it all (by afternoon)
+  ok   through the morning the layer only ever thins
+  ok   an overcast holds the fog in: 2.18e-3 against 0.00e+0 in the clear
+  ok   the polar day: a finite density with no sunrise to divide by (rho0 8.56e-5, burn 0.96, lagged sun 24.2 deg)
+  ok   the polar night: a finite density with no sunrise to divide by (rho0 2.18e-3, burn 0.00, lagged sun -22.7 deg)
+  ok   no wind declared: the layer is the humidity law exactly (mistCalm 1, 2.178e-3 /m)
+  ok   under 3 kt: untouched
+  ok   the wind thins it and takes it all by 10 kt (calm 1.00 > 0.94 > 0.61 > 0.20 > 0.00; a 35 kt gale: none)
+  ok   the same wind in kt, in m/s and as a legacy base vector is the same calm
+  ok   a front's wind counts (windK 2.20: calm 0.94 -> 0.08)
+  ok   the law is still ONE line in 07_day.js, and the calm is a factor on it
+  ok   makeDay(spec).spec() round-trips
+  ok   and derives the same sun and clock
+  ok   advance() never bumps the version
+  ok   3600 frames at 60x = one hour exactly: 3600.000000
+  ok   the date rolls at midnight: 2026-09-14 16:01:40 AKDT
+  ok   rate 0 is frozen
+  ok   localHours sets the local clock: 2026-09-15 12:00:00 AKDT
+4. the frame
+  ok   analytic world, noon: the sun is SOUTH (+z) and high: 0.000,0.852,0.524
+  ok   the rig azimuth (0 = +z) reads 0 at noon: 0.000
+  ok   six hours before noon the sun is EAST (+x): 0.917,0.327,-0.228
+  ok   unit vector
+  ok   island grid azimuth at noon = 180 - convergence: 160.680 vs 160.68 (|d| 0.000 deg, tol 0.01)
+  ok   island noon: the sun stands 19.32 deg east of +z in grid terms: 0.173,0.852,0.494
+  ok   and the rig azimuth reads +convergence: 19.320 vs 19.32 (|d| 0.000 deg, tol 0.01)
+  ok   the twilight ladder climbs and falls once on Jun 21 at 55 N (day civil nautical)
+  ok   a December night is night
+  ok   utcFor(8 deg, descending) finds the golden hour: 22:37
+5. the sources
+  ok   06_solar.js has no Date, no THREE, no DOM
+  ok   07_day.js has no Date, no THREE, no DOM
+four sites to the minute; the day boots 2026-06-21 10:00:00 AKDT, sun 45.8 deg at 118.3
+GATE DAY: PASS
+=== ASSETBUDGET ===
+camp 10 props + levels, infra 15 props + levels
+  8 report scenery: 17 props, worst L0 heating_plant 59999 tris, 6 without levels, 0 / 35 map slots without a KTX2 twin
+  8 report cars: 8 props, worst L0 car_conquer_body 17013 tris, 5 without levels, 0 / 13 map slots without a KTX2 twin
+  8 report pier: 101 props, worst L0 car_buick 94500 tris, 1 without levels, 0 / 317 map slots without a KTX2 twin
+  8 report props: 48 props, worst L0 cart_tool_cab 80112 tris, 8 without levels, 0 / 204 map slots without a KTX2 twin
+  8 report totems: 6 props, worst L0 totem_claws 12000 tris, 0 without levels, 6 / 6 map slots without a KTX2 twin
+  8 report loads: 14 props, worst L0 load_generator 26419 tris, 0 without levels, 43 / 43 map slots without a KTX2 twin
+GATE ASSETBUDGET: PASS
+=== SEATS ===
+1 one order
+2 honest mass
+3 every preset builds, at every level
+  sling 19012/7 4256/3 908/2
+  carbon 23264/6 5212/2 956/2
+  airliner 28136/6 6544/4 1320/4
+  touring 31308/9 6512/4 1250/3
+  sculpted 31952/7 6732/3 1028/3
+  executive 28120/6 5808/3 936/2
+  ultralight 12816/6 2640/3 766/3
+  aerobatic 21218/6 5164/4 728/4
+  vintageCrew 29952/7 6812/3 1028/2
+  work 41796/7 7820/4 1228/3
+  cane 44330/6 11684/3 1272/2
+  reclined 21672/7 5744/3 988/3
+  folding 8544/6 2692/3 640/3
+  parachute 22680/8 5480/4 792/3
+  utility 21684/7 4704/4 1012/3
+5 the cabin seat
+6 the mass reaches the build
+GATE SEATS: PASS
+=== PLANETHUMB ===
+36 checks
+GATE PLANETHUMB: PASS
+=== REALREFS ===
+selftest red on a take-off roll with no surface: REFS.cub.rows.TO: surface undefined
+  selftest red on a stall with no flaps: REFS.cub.rows.Vs1: flaps undefined (degrees, up or unknown)
+  selftest red on a climb with no weight: REFS.cub.rows.roc: kg undefined (a mass, [lo, hi], gross or unknown)
+  selftest red on a zero tolerance: REFS.cub.rows.roc: tol 0
+  selftest red on a land roll on water: REFS.cub.rows.TO: surface water on a land figure
+  selftest red on a new reference with no trail: REFS.newtype: no trail (variant, sources, each row's from) - a new reference must carry it
+  selftest red on a sourced reference whose rows name no source: REFS.newtype.rows.empty: no from (the source id)
+  selftest red on a source of unknown quality: REFS.newtype.sources.poh: quality forum (one of poh, maker, typeSheet, review, encyclopedia, ruling, thin)
+  selftest red on a plane on a missing reference: PLANES.x: ref nope is no REFS row
+  note: 14 references still without their trail (url, date read, quality per source): cub d112 c172r c172f pa18f petrel chinook dc3 ruckus camel tigermoth stearman skymaster carboncub
+  FAIL PLANES.c172v2f: builds/cessna172r_floats_2026-11-08.json not found on claude/cessna-final
+GATE REALREFS: FAIL
+(exit code 1)
+=== FADES ===
+GATE FADES
+  ok   1 2-blade: analysed
+  ok   1 2-blade: the reach, the root, the plane  (0.952 0.117 0)
+  ok   1 2-blade: the blade count off the silhouette  (2)
+  ok   1 2-blade: the swept coverage at 30 % = N chord / circumference  (0.1367 vs 0.1338)
+  ok   1 2-blade: the swept coverage at 70 % = N chord / circumference  (0.0547 vs 0.0573)
+  ok   1 2-blade: the painted tip is the tip ring's colour  (255,225,0)
+  ok   1 2-blade: the blade's colour inboard  (149,118,80)
+  ok   1 2-blade: the ghost varies round the circle at 30 %  (46..183)
+  ok   1 2-blade: the ghost varies round the circle at 50 %  (28..127)
+  ok   1 2-blade: the ghost varies round the circle at 70 %  (19..87)
+  ok   1 2-blade: the ghost keeps the mean (only the concentric streak moves it)  (0.081)
+  ok   1 3-blade: analysed
+  ok   1 3-blade: the reach, the root, the plane  (0.952 0.117 0)
+  ok   1 3-blade: the blade count off the silhouette  (3)
+  ok   1 3-blade: the swept coverage at 30 % = N chord / circumference  (0.2070 vs 0.2006)
+  ok   1 3-blade: the swept coverage at 70 % = N chord / circumference  (0.0840 vs 0.0860)
+  ok   1 3-blade: the painted tip is the tip ring's colour  (255,225,0)
+  ok   1 3-blade: the blade's colour inboard  (149,118,80)
+  ok   1 3-blade: the ghost varies round the circle at 30 %  (69..208)
+  ok   1 3-blade: the ghost varies round the circle at 50 %  (43..144)
+  ok   1 3-blade: the ghost varies round the circle at 70 %  (29..99)
+  ok   1 3-blade: the ghost keeps the mean (only the concentric streak moves it)  (0.083)
+  ok   2 the blades are the meshes that reach out; the spinner is not one  (2)
+  ok   2 the disc is a child of the spinning part (it rides its pose)
+  ok   2 stopped: no disc, the blades  (false 0 true true)
+  ok   2 under rpmLo (a slow windmill): the blades alone  (false 0 true true)
+  ok   2 half-way: the disc half-grown, the blades still drawn  (true 0.5 true true)
+  ok   2 at 2 400 rpm: the disc whole, the blades hidden, the spinner turning  (true 1 false true)
+  ok   2 the texture counter-turns the part's own angle (the ghosts do not strobe with it)  (0.250000)
+  ok   2 ...and drifts `drift` turns a second the engine's way  (0.1100)
+  ok   2 wound down: the blades come back  (false 0 true true)
+  ok   2 app.js makes a disc for every prop part (the cage build)  (312035 / 310643)
+  ok   2 ...and updates it in the spin loop at the shaft's rpm
+  ok   2 ...and links its program at the build, not on the first frame that shows it
+  ok   2 ...and sorts in the craft's see-through band (renderOrder AERO_CLEAR = 2e6), after every pavement (renderOrder <= 3)
+  ok   2 build.js ships prop_disc.js
+  ok   3 FADE_VS found in trees.js
+  ok   3 no instance switches on its threshold any more
+  ok   3 the band, then the birth, then the shrink of `transformed`  (1295 1424 1512)
+  ok   3 the shrink BEFORE <project_vertex>, the throw-away after it
+  ok   3 aBorn is declared for instanced programs only (a batch has none)
+  ok   3 the band: whole at _fk 1, gone at 0, monotone between
+  ok   4 planted in the open: every block instance carries aBorn = its birth  (16 meshes, 7872 instances)
+  ok   4 the batched rocks are the same instances with and without the grow  (7872 / 7872)
+  ok   4 a near cell's batched rocks start small (grown on the CPU)  (2460 of 7872)
+  ok   4 ...and end exactly where the ring with no grow puts them  (max |d| 0)
+  ok   4 between aglOff and aglPre the ring plants while hidden  (agl 205, live 192)
+  ok   4 ...born hidden: nothing grows when the fade lets it show  (16)
+  ok   4 over aglPre the ring is dropped, as before  (0)
+  ok   4 the lead: what the eye flies toward is planted first  (lead 132 m: mean dx 85 m (no lead 8 m))
+  ok   5 the RISE block found in render_premises.js (RISE .. STREAM)
+  ok   5 a streamed item is hooked, every mesh of it
+  ok   5 the draw is scaled in y about the foot, x and z untouched  (y 11.7344 k 0.5781)
+  ok   5 ...and the matrix is back, bit for bit, after the draw (nothing else sees the rise)
+  ok   5 the rise over: the hooks are gone
+  ok   5 the bench (o.game false) hooks nothing
+  ok   5 the stream raises what it builds (inline and from the house worker)
+  ok   5 the prewarm (under the roll-out screen) does not (either way)
+GATE FADES: PASS
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 113 names over 9 layers
+GATE SKINMAT: PASS
+=== TIPROW ===
+GATE TIPROW
+  PASS the core holds certTipKeys (the keys of the same wing)
+  PASS a tip under its root gains no other key (89 files)
+  PASS the four listed cards with a tip wider than the root are found: 1, 26, 18, 21, 92, 14, 16, 75, 76, 77, 84
+  PASS 1 Piper Cub: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 26 Client Cub: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 18 mosquito: signed at 1.75 held at 1.45 and back; every wider row hashed in full held (152/152); 1.35 lapses; the tip and the span lapse
+  PASS 21 pusherLight: signed at 1.45 held at 1.35 and back; every wider row hashed in full held (155/155); 1.25 lapses; the tip and the span lapse
+  PASS 92 Test copy: Cub with the heads out (GATE COOL): signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 14 Test copy: Cub with the STOL kit: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 16 Test copy: Cub with the drawn rear window: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 75 Test copy: Mosquito repro: signed at 1.75 held at 1.45 and back; every wider row hashed in full held (152/152); 1.35 lapses; the tip and the span lapse
+  PASS 76 Test copy: Mosquito repro 1: signed at 1.75 held at 1.45 and back; every wider row hashed in full held (152/152); 1.35 lapses; the tip and the span lapse
+  PASS 77 Test copy: Mosquito repro 2: signed at 1.75 held at 1.65 and back; every wider row hashed in full held (145/145); 1.55 lapses; the tip and the span lapse
+  PASS 84 Test copy: Cub, garage-lag save: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS the career: a maker's Cub signed at 1.75 and saved at 1.7 keeps its certificate, unbilled, re-signed (re-signed: the tip row as the wing flies it (WS-274))
+  PASS the career: the same Cub saved with its tip really cut to 1.60 is modified
+GATE TIPROW: PASS
+=== PIERS ===
+1 WHAT DOCKS NEVER MOVES
+  ok   preset trestle pier: plan, footprint, deck and its ends as before  (deck 3.3)
+  ok   preset trestle pier: the boards' top is the deck  (3.3 vs 3.3)
+  ok   preset trestle pier, long: plan, footprint, deck and its ends as before  (deck 3.5)
+  ok   preset trestle pier, long: the boards' top is the deck  (3.5 vs 3.5)
+  ok   preset seaplane float: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   preset seaplane float: the boards' top is the deck  (0.92 vs 0.92)
+  ok   preset seaplane float: the gangway's ends as before  ([-27,4.3,-13,1.1])
+  ok   preset landing float: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   preset landing float: the boards' top is the deck  (0.92 vs 0.92)
+  ok   preset landing float: the gangway's ends as before  ([-24,4.3,-10,1.1])
+  ok   preset boat harbour floats: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   preset boat harbour floats: the boards' top is the deck  (0.92 vs 0.92)
+  ok   preset boat harbour floats: the gangway's ends as before  ([-46,4.3,-30,1.1])
+  ok   mk_mp_west trestle pier, long: plan, footprint, deck and its ends as before  (deck 3.9)
+  ok   mk_mp_west trestle pier, long: the boards' top is the deck  (3.9 vs 3.9)
+  ok   mk_mp_air trestle pier: plan, footprint, deck and its ends as before  (deck 3.1)
+  ok   mk_mp_air trestle pier: the boards' top is the deck  (3.1 vs 3.1)
+  ok   mk_mf_air seaplane float: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   mk_mf_air seaplane float: the boards' top is the deck  (0.92 vs 0.92)
+  ok   mk_mf_harb_a boat harbour floats: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   mk_mf_harb_a boat harbour floats: the boards' top is the deck  (0.92 vs 0.92)
+  ok   mk_mf_harb_a boat harbour floats: the gangway's ends as before  ([-73,4.3,-55,1.1])
+  ok   mk_mf_harb_b boat harbour floats: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   mk_mf_harb_b boat harbour floats: the boards' top is the deck  (0.92 vs 0.92)
+  ok   mk_mf_small boat harbour floats: plan, footprint, deck and its ends as before  (deck 0.92)
+  ok   mk_mf_small boat harbour floats: the boards' top is the deck  (0.92 vs 0.92)
+  ok   mk_mf_small boat harbour floats: the gangway's ends as before  ([-40,4.3,-28,1.1])
+  ok   mk_mp_bayside trestle pier: plan, footprint, deck and its ends as before  (deck 3.3)
+  ok   mk_mp_bayside trestle pier: the boards' top is the deck  (3.3 vs 3.3)
+2 THE COST
+  ok   preset trestle pier: the old bags + the buoys, nothing else (draws)  (deck pile beam steel buoy glass)
+  ok   preset trestle pier: lod 0 within its cap  (13756 <= 17000, was 4100)
+  ok   preset trestle pier: lod 1 no heavier than the old pier  (1864 <= 4100)
+  ok   preset trestle pier, long: the old bags + the buoys, nothing else (draws)  (deck pile beam steel buoy glass)
+  ok   preset trestle pier, long: lod 0 within its cap  (21184 <= 27000, was 6264)
+  ok   preset trestle pier, long: lod 1 no heavier than the old pier  (2832 <= 6264)
+  ok   preset seaplane float: the old bags + the buoys, nothing else (draws)  (deck beam steel body buoy glass (dropped: pile))
+  ok   preset seaplane float: lod 0 within its cap  (13162 <= 16500, was 3396)
+  ok   preset seaplane float: lod 1 no heavier than the old pier  (1008 <= 3396)
+  ok   preset landing float: the old bags + the buoys, nothing else (draws)  (deck beam steel body buoy glass (dropped: pile))
+  ok   preset landing float: lod 0 within its cap  (8102 <= 9700, was 1268)
+  ok   preset landing float: lod 1 no heavier than the old pier  (912 <= 1268)
+  ok   preset boat harbour floats: the old bags + the buoys, nothing else (draws)  (deck beam steel body buoy glass (dropped: pile))
+  ok   preset boat harbour floats: lod 0 within its cap  (29904 <= 65000, was 8536)
+  ok   preset boat harbour floats: lod 1 no heavier than the old pier  (1320 <= 8536)
+  ok   mk_mp_west trestle pier, long: the old bags + the buoys, nothing else (draws)  (deck pile beam steel buoy glass)
+  ok   mk_mp_west trestle pier, long: lod 0 within its cap  (16650 <= 27000, was 4728)
+  ok   mk_mp_west trestle pier, long: lod 1 no heavier than the old pier  (2160 <= 4728)
+  ok   mk_mp_air trestle pier: the old bags + the buoys, nothing else (draws)  (deck pile beam steel buoy glass)
+  ok   mk_mp_air trestle pier: lod 0 within its cap  (13308 <= 17000, was 3800)
+  ok   mk_mp_air trestle pier: lod 1 no heavier than the old pier  (1712 <= 3800)
+  ok   mk_mf_air seaplane float: the old bags + the buoys, nothing else (draws)  (deck beam steel body buoy glass (dropped: pile))
+  ok   mk_mf_air seaplane float: lod 0 within its cap  (11132 <= 16500, was 2768)
+  ok   mk_mf_air seaplane float: lod 1 no heavier than the old pier  (520 <= 2768)
+  ok   mk_mf_harb_a boat harbour floats: the old bags + the buoys, nothing else (draws)  (deck beam steel body buoy glass (dropped: pile))
+  ok   mk_mf_harb_a boat harbour floats: lod 0 within its cap  (49044 <= 65000, was 14812)
+  ok   mk_mf_harb_a boat harbour floats: lod 1 no heavier than the old pier  (1576 <= 14812)
+  ok   mk_mf_harb_b boat harbour floats: the old bags + the buoys, nothing else (draws)  (deck beam steel body buoy glass (dropped: pile))
+  ok   mk_mf_harb_b boat harbour floats: lod 0 within its cap  (34196 <= 65000, was 9856)
+  ok   mk_mf_harb_b boat harbour floats: lod 1 no heavier than the old pier  (856 <= 9856)
+  ok   mk_mf_small boat harbour floats: the old bags + the buoys, nothing else (draws)  (deck beam steel body buoy glass (dropped: pile))
+  ok   mk_mf_small boat harbour floats: lod 0 within its cap  (24432 <= 65000, was 6040)
+  ok   mk_mf_small boat harbour floats: lod 1 no heavier than the old pier  (1136 <= 6040)
+  ok   mk_mp_bayside trestle pier: the old bags + the buoys, nothing else (draws)  (deck pile beam steel buoy glass)
+  ok   mk_mp_bayside trestle pier: lod 0 within its cap  (12718 <= 17000, was 3720)
+  ok   mk_mp_bayside trestle pier: lod 1 no heavier than the old pier  (1676 <= 3720)
+  ok   every dock stand: the piers past the near edge at or under master (within 600 m, lod 1 vs the old builds)  (all 22 stands)
+     REPORTED (not capped): the detailed pier(s) inside the near edge, at most 83240 tris (mk_mf_harb_a); the busiest whole stand 85400 vs master 29396 at mk_mf_harb_a (boat harbour floats): mk_mp_west mk_mf_harb_a* mk_mf_harb_b* (* at lod 0)
+  ok   every pro pier and float carries its near edge (lodR: 60 m at the game view)  (all 22)
+  ok   the island's piers and floats  (22 placed: 108372 tris before, 392672 near (lod 0), 30436 far (lod 1))
+  ok   the far island no heavier than before  (30436 <= 108372)
+5 THE PIECES (the user 7 Dec: "realistic collision boxes")
+  ok   preset trestle pier: every piece stands (a hull)  (121 pieces)
+  ok   preset trestle pier: the walk pieces top out at the deck  (3.3 vs 3.3)
+  ok   preset trestle pier: contact buoys hung  (10 fenders, 2 float buoys)
+  ok   preset trestle pier: each fender hits at its axis, misses 5 cm off its skin  (10 / 10)
+  ok   preset trestle pier: every visible part inside a piece (within 3 cm; the lines excepted)  (all in)
+  ok   preset trestle pier: each round buoy's piece a ball - holds its round, no corner past 2 cm  (12 balls of 12, the farthest corner 1.7 cm)
+  ok   preset trestle pier: each prism's given faces are its hull's  (109 of 121 pieces bring their faces, 0 hand-cut ())
+  ok   preset trestle pier: lod 1 and P.pro = 0 keep the raster
+  ok   preset trestle pier, long: every piece stands (a hull)  (169 pieces)
+  ok   preset trestle pier, long: the walk pieces top out at the deck  (3.5 vs 3.5)
+  ok   preset trestle pier, long: contact buoys hung  (13 fenders, 2 float buoys)
+  ok   preset trestle pier, long: each fender hits at its axis, misses 5 cm off its skin  (13 / 13)
+  ok   preset trestle pier, long: every visible part inside a piece (within 3 cm; the lines excepted)  (all in)
+  ok   preset trestle pier, long: each round buoy's piece a ball - holds its round, no corner past 2 cm  (15 balls of 15, the farthest corner 1.7 cm)
+  ok   preset trestle pier, long: each prism's given faces are its hull's  (154 of 169 pieces bring their faces, 0 hand-cut ())
+  ok   preset trestle pier, long: lod 1 and P.pro = 0 keep the raster
+  ok   preset seaplane float: every piece stands (a hull)  (78 pieces)
+  ok   preset seaplane float: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   preset seaplane float: contact buoys hung  (14 fenders, 4 float buoys)
+  ok   preset seaplane float: each fender hits at its axis, misses 5 cm off its skin  (14 / 14)
+  ok   preset seaplane float: every visible part inside a piece (within 3 cm; the lines excepted)  (all in)
+  ok   preset seaplane float: each round buoy's piece a ball - holds its round, no corner past 2 cm  (18 balls of 18, the farthest corner 1.5 cm)
+  ok   preset seaplane float: each prism's given faces are its hull's  (59 of 78 pieces bring their faces, 1 hand-cut (plate))
+  ok   preset seaplane float: lod 1 and P.pro = 0 keep the raster
+  ok   preset landing float: every piece stands (a hull)  (50 pieces)
+  ok   preset landing float: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   preset landing float: contact buoys hung  (7 fenders, 2 float buoys)
+  ok   preset landing float: each fender hits at its axis, misses 5 cm off its skin  (7 / 7)
+  ok   preset landing float: every visible part inside a piece (within 3 cm; the lines excepted)  (all in)
+  ok   preset landing float: each round buoy's piece a ball - holds its round, no corner past 2 cm  (9 balls of 9, the farthest corner 1.5 cm)
+  ok   preset landing float: each prism's given faces are its hull's  (40 of 50 pieces bring their faces, 1 hand-cut (plate))
+  ok   preset landing float: lod 1 and P.pro = 0 keep the raster
+  ok   preset boat harbour floats: every piece stands (a hull)  (172 pieces)
+  ok   preset boat harbour floats: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   preset boat harbour floats: contact buoys hung  (36 fenders, 10 float buoys)
+  ok   preset boat harbour floats: each fender hits at its axis, misses 5 cm off its skin  (36 / 36)
+  ok   preset boat harbour floats: every visible part inside a piece (within 3 cm; the lines excepted)  (all in)
+  ok   preset boat harbour floats: each round buoy's piece a ball - holds its round, no corner past 2 cm  (46 balls of 46, the farthest corner 1.5 cm)
+  ok   preset boat harbour floats: each prism's given faces are its hull's  (125 of 172 pieces bring their faces, 1 hand-cut (plate))
+  ok   preset boat harbour floats: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mp_west trestle pier, long: every piece stands (a hull)  (151 pieces)
+  ok   mk_mp_west trestle pier, long: the walk pieces top out at the deck  (3.9 vs 3.9)
+  ok   mk_mp_west trestle pier, long: contact buoys hung  (19 fenders, 2 float buoys)
+  ok   mk_mp_west trestle pier, long: each fender hits at its axis, misses 5 cm off its skin  (19 / 19)
+  ok   mk_mp_west trestle pier, long: every visible part inside a piece (within 3 cm; the lines excepted)  (all in)
+  ok   mk_mp_west trestle pier, long: each round buoy's piece a ball - holds its round, no corner past 2 cm  (21 balls of 21, the farthest corner 1.7 cm)
+  ok   mk_mp_west trestle pier, long: each prism's given faces are its hull's  (130 of 151 pieces bring their faces, 0 hand-cut ())
+  ok   mk_mp_west trestle pier, long: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mp_air trestle pier: every piece stands (a hull)  (103 pieces)
+  ok   mk_mp_air trestle pier: the walk pieces top out at the deck  (3.1 vs 3.1)
+  ok   mk_mp_air trestle pier: contact buoys hung  (6 fenders, 2 float buoys)
+  ok   mk_mp_air trestle pier: each fender hits at its axis, misses 5 cm off its skin  (6 / 6)
+  ok   mk_mp_air trestle pier: every visible part inside a piece (within 3 cm; the lines excepted)  (all in)
+  ok   mk_mp_air trestle pier: each round buoy's piece a ball - holds its round, no corner past 2 cm  (8 balls of 8, the farthest corner 1.7 cm)
+  ok   mk_mp_air trestle pier: each prism's given faces are its hull's  (95 of 103 pieces bring their faces, 0 hand-cut ())
+  ok   mk_mp_air trestle pier: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mf_air seaplane float: every piece stands (a hull)  (71 pieces)
+  ok   mk_mf_air seaplane float: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   mk_mf_air seaplane float: contact buoys hung  (14 fenders, 4 float buoys)
+  ok   mk_mf_air seaplane float: each fender hits at its axis, misses 5 cm off its skin  (14 / 14)
+  ok   mk_mf_air seaplane float: every visible part inside a piece (within 3 cm; the lines excepted)  (all in)
+  ok   mk_mf_air seaplane float: each round buoy's piece a ball - holds its round, no corner past 2 cm  (18 balls of 18, the farthest corner 1.5 cm)
+  ok   mk_mf_air seaplane float: each prism's given faces are its hull's  (53 of 71 pieces bring their faces, 0 hand-cut ())
+  ok   mk_mf_air seaplane float: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mf_harb_a boat harbour floats: every piece stands (a hull)  (268 pieces)
+  ok   mk_mf_harb_a boat harbour floats: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   mk_mf_harb_a boat harbour floats: contact buoys hung  (62 fenders, 14 float buoys)
+  ok   mk_mf_harb_a boat harbour floats: each fender hits at its axis, misses 5 cm off its skin  (62 / 62)
+  ok   mk_mf_harb_a boat harbour floats: every visible part inside a piece (within 3 cm; the lines excepted)  (all in)
+  ok   mk_mf_harb_a boat harbour floats: each round buoy's piece a ball - holds its round, no corner past 2 cm  (76 balls of 76, the farthest corner 1.5 cm)
+  ok   mk_mf_harb_a boat harbour floats: each prism's given faces are its hull's  (191 of 268 pieces bring their faces, 1 hand-cut (plate))
+  ok   mk_mf_harb_a boat harbour floats: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mf_harb_b boat harbour floats: every piece stands (a hull)  (197 pieces)
+  ok   mk_mf_harb_b boat harbour floats: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   mk_mf_harb_b boat harbour floats: contact buoys hung  (45 fenders, 11 float buoys)
+  ok   mk_mf_harb_b boat harbour floats: each fender hits at its axis, misses 5 cm off its skin  (45 / 45)
+  ok   mk_mf_harb_b boat harbour floats: every visible part inside a piece (within 3 cm; the lines excepted)  (all in)
+  ok   mk_mf_harb_b boat harbour floats: each round buoy's piece a ball - holds its round, no corner past 2 cm  (56 balls of 56, the farthest corner 1.5 cm)
+  ok   mk_mf_harb_b boat harbour floats: each prism's given faces are its hull's  (141 of 197 pieces bring their faces, 0 hand-cut ())
+  ok   mk_mf_harb_b boat harbour floats: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mf_small boat harbour floats: every piece stands (a hull)  (148 pieces)
+  ok   mk_mf_small boat harbour floats: the walk pieces top out at the deck  (0.92 vs 0.92)
+  ok   mk_mf_small boat harbour floats: contact buoys hung  (31 fenders, 8 float buoys)
+  ok   mk_mf_small boat harbour floats: each fender hits at its axis, misses 5 cm off its skin  (31 / 31)
+  ok   mk_mf_small boat harbour floats: every visible part inside a piece (within 3 cm; the lines excepted)  (all in)
+  ok   mk_mf_small boat harbour floats: each round buoy's piece a ball - holds its round, no corner past 2 cm  (39 balls of 39, the farthest corner 1.5 cm)
+  ok   mk_mf_small boat harbour floats: each prism's given faces are its hull's  (108 of 148 pieces bring their faces, 1 hand-cut (plate))
+  ok   mk_mf_small boat harbour floats: lod 1 and P.pro = 0 keep the raster
+  ok   mk_mp_bayside trestle pier: every piece stands (a hull)  (116 pieces)
+  ok   mk_mp_bayside trestle pier: the walk pieces top out at the deck  (3.3 vs 3.3)
+  ok   mk_mp_bayside trestle pier: contact buoys hung  (13 fenders, 2 float buoys)
+  ok   mk_mp_bayside trestle pier: each fender hits at its axis, misses 5 cm off its skin  (13 / 13)
+  ok   mk_mp_bayside trestle pier: every visible part inside a piece (within 3 cm; the lines excepted)  (all in)
+  ok   mk_mp_bayside trestle pier: each round buoy's piece a ball - holds its round, no corner past 2 cm  (15 balls of 15, the farthest corner 1.7 cm)
+  ok   mk_mp_bayside trestle pier: each prism's given faces are its hull's  (101 of 116 pieces bring their faces, 0 hand-cut ())
+  ok   mk_mp_bayside trestle pier: lod 1 and P.pro = 0 keep the raster
+3 THE REST AS IT WAS
+  ok   wharf deck: the wharf's build unchanged  (5692 vs 5692)
+  ok   wharf deck, small: the wharf's build unchanged  (2960 vs 2960)
+  ok   preset trestle pier: P.pro = 0 is the old build  (4100 vs 4100)
+  ok   preset seaplane float: P.pro = 0 is the old build  (3396 vs 3396)
+4 CLEAN
+  ok   preset trestle pier lod 0: no NaN, indices in range
+  ok   preset trestle pier lod 1: no NaN, indices in range
+  ok   preset trestle pier, long lod 0: no NaN, indices in range
+  ok   preset trestle pier, long lod 1: no NaN, indices in range
+  ok   preset seaplane float lod 0: no NaN, indices in range
+  ok   preset seaplane float lod 1: no NaN, indices in range
+  ok   preset landing float lod 0: no NaN, indices in range
+  ok   preset landing float lod 1: no NaN, indices in range
+  ok   preset boat harbour floats lod 0: no NaN, indices in range
+  ok   preset boat harbour floats lod 1: no NaN, indices in range
+  ok   mk_mp_west trestle pier, long lod 0: no NaN, indices in range
+  ok   mk_mp_west trestle pier, long lod 1: no NaN, indices in range
+  ok   mk_mp_air trestle pier lod 0: no NaN, indices in range
+  ok   mk_mp_air trestle pier lod 1: no NaN, indices in range
+  ok   mk_mf_air seaplane float lod 0: no NaN, indices in range
+  ok   mk_mf_air seaplane float lod 1: no NaN, indices in range
+  ok   mk_mf_harb_a boat harbour floats lod 0: no NaN, indices in range
+  ok   mk_mf_harb_a boat harbour floats lod 1: no NaN, indices in range
+  ok   mk_mf_harb_b boat harbour floats lod 0: no NaN, indices in range
+  ok   mk_mf_harb_b boat harbour floats lod 1: no NaN, indices in range
+  ok   mk_mf_small boat harbour floats lod 0: no NaN, indices in range
+  ok   mk_mf_small boat harbour floats lod 1: no NaN, indices in range
+  ok   mk_mp_bayside trestle pier lod 0: no NaN, indices in range
+  ok   mk_mp_bayside trestle pier lod 1: no NaN, indices in range
+  ok   a float wears the library's sets (deck, beam, pile, steel, body)
+  ok   a wharf keeps its flat look
+GATE PIERS: PASS
+=== STORAGE ===
+100 checks
+GATE STORAGE: PASS
+=== STORY ===
+ok   the cabin: the strip the user NAMED "Cabin Strip"
+  ok   a role tag wins over a name
+  ok   no cabin and no remote fallback on the island: null (never HOME)
+  ok   no strip named Cabin yet: the remote fallback, East Point Clearing then Tamgas Hill (the user: "the middle of nowhere")
+  ok   home, the owner's strip and the water by their fallbacks
+  ok   T6's route ends on the OTHER water field (never the one 'water' picked; one water field only: null - never HOME's tarmac)
+  ok   v2: T7's end opens the island on the checkpoint; no route, no occasions
+  ok   v2: T2 the swap, T3 the build, T6 ONE job
+  ok   an unknown role: null
+  ok   a career without a story: no rails, jobs open, no mask
+  ok   storyStep refuses a career without a story
+  ok   storyStart: T0, the starter bound
+  ok   storyStart twice: refused
+  ok   T0: the job list held (Q1), the mask "finish"
+  ok   T0: a delivered job does not move the cabin beat  [this beat waits for the player to read it]
+  ok   T0 -> T1 on the read
+  ok   T1: the move
+  ok   T1: a landing elsewhere is refused  [not at the WWII field]
+  ok   T1: a wreck at HOME is refused  [the flight did not end stopped and whole]
+  ok   T1: another plane is refused  [not with the story’s plane]
+  ok   T1: the ultralight stopped at HOME moves the story
+  ok   T1 done: the hangar effect; T2 entered: the client plane effect  [[{"beat":"T1","k":"hangar","at":"home","shell":"club"},{"beat":"T2","k":"clientPlane","at":"home"}]]
+  ok   T2: the page binds the client's plane (its spec as it arrived)
+  ok   T2: the swap is not the build (a certificate is refused)  [this beat waits for the player to read it]
+  ok   T2: the swap done (the tutor's last OK)
+  ok   T3: the mask "checklist"
+  ok   T3: a build one row short (no vortex generators) is refused  [the checklist: wing > devices: 1]
+  ok   T3: the refusal names the missing row  [the checklist: wing > devices: 1]
+  ok   T3: another plane is refused  [not the client’s plane]
+  ok   the build on the delivered Cub (file 2): every row met  []
+  ok   the build on the Cub as it arrived (file 1): every row open
+  ok   T3: the exact build certified moves on (no budget: the rows are the work)
+  ok   T4: HOME is not the owner's strip  [not at the owner's strip]
+  ok   T4: delivered at the owner's strip
+  ok   T5 entered: the gift effect
+  ok   T5: read
+  ok   the gift: the client's Cub is the story's gift plane
+  ok   T6: the one job offered is Tools from the hill (field.02)  [field.02]
+  ok   T6: the one job is OFFERED first and can be accepted (its chain after set aside while the beat holds)  [field.02,field.01,job:field:0:0]
+  ok   T6: the one job moves the story
+  ok   T7: on wheels at the seaplane base is refused  [not on floats]
+  ok   T7: the job list still held
+  ok   T7: the Cub on floats at the seaplane base
+  ok   T7 done: the island opens on the checkpoint (no route, no occasions)  [[{"beat":"T7","k":"open"},{"beat":"T7","k":"checkpoint"}]]
+  ok   the rails end: open, the job list open, no mask
+  ok   every beat done, in order  [T0,T1,T2,T3,T4,T5,T6,T7]
+  ok   an open story refuses steps
+  ok   the start: the cabin's field shed is ours, free, and we are there
+  ok   STORY-1: HOME is yours from the start too - open, a place to go (HOME first, then the cabin)  [HOME,w1]
+  ok   saved and reloaded: the cabin kept, HOME open
+  ok   STORY-1: a story career saved with HOME locked (G2743) gets it back on load (playerNormalise)
+  ok   bring it home before T1: into HOME, the main hangar (STORY-1: yours from the start)  [{"kind":"in","hangar":"HOME","aero":"HOME"}]
+  ok   send-to HOME before T1: ok (STORY-1)
+  ok   send-to the cabin: ok
+  ok   a cabin with no plot on offer: the start keeps HOME open and says why  [no shed to hold at East Point Clearing]
+  ok   T1 done: HOME is ours too; both hangars open (HOME first)
+  ok   send-to HOME after T1: inside HOME  [{"kind":"in","hangar":"HOME","aero":"HOME"}]
+  ok   send-to a hangar we do not hold: refused
+  ok   send-to from INSIDE HOME back to the cabin: moved (not "already inside")  [{"kind":"in","hangar":"w1","aero":"w1"}]
+  ok   Tim has a line for every beat (T0-T7)
+  ok   T0: Tim says the structure waits, the click-depth to the top of the tree, and no bench in the shed
+  ok   T1: Tim calls you to the WWII airport, and the autopilot line
+  ok   the editor holds the finish view while the story locks it (Shape / Design refused)
+  ok   the story hands its mask to the editor lock (a story stage: lifted with the mask)
+  ok   the bench is hidden in the small story shed, at every beat (a property of the shed)
+  ok   the bench TOOL (#edBench, the left panel) is hidden in the small shed by a body class editor.css reads
+  ok   the paint-only lock is held to the story mask at boot AND on every tick (a late editor.js still gets it)
+  ok   the cabin is the cozy messy workshop: wood + metal machines, the plane in build (its wings out: the user 21 Nov), store, handling, comfort, curio (G3352)
+  ok   the cabin plot leaves out the big machines and the two wings, and the story cabin shed carries that list (G3353; 21 Nov)
+  ok   the cabin stands two machines and the fuselage in build, no wing; the five left out are reported, not silent (thicknesser, drillpress | loadedRack, loadedRack, loadedRack, loadedRack, stoveCorner, tyreStack, tyreStack, tyreStack, tyreStack, wipBody, wsEngine)
+  ok   the page builds the room with the shed's omit list (app.js -> hangar.js -> hangarFit)
+  ok   the cabin plot hangs a work lamp, and the story cabin shed carries it (G3354)
+  ok   the cabin's five fittings: none over the ultralight's wing - the wing-line three hang ahead of the leading edge, and the story cabin shed carries the cross (G3354)
+  ok   the page hands the work lamp to the room, and the room hangs it with no shadow map (the five fittings' budget)
+  ok   at T0 in the cabin the cage's flood goes on once (the switch, not the build file), at boot or when the garage arrives - once a story is there (a New career after boot: the 26 Oct page run) - and again once after each build load at T0 (the starter file writes its li_flood 0 back: the 27 Oct page run)
+  ok   the flood switch is bench STATE (G3449), so the T0 flip leaves the certificates standing
+  ok   the beat card is off the player page (a body class editor.css reads); ?storycard=1 shows it (a dev view)
+  ok   Tim's band carries the beat: his last line's OK moves an ack beat, the checklist rides under it, the story's messages are his, a closed band leaves a chip
+  ok   the CG / neutral-point marks are off while the story holds the paint-only stage (T0)
+  ok   in the garage the cabin flood is ON in the stand's own load (the boot seed, an aeroplane put on the stand): set between the rows and the build, never a flip + build after it; once per aeroplane, only where fitted and the master on; the boot seed ARMS (a build not in the fleet arms as "stand", only null disarms) (G3358)
+  ok   no bench note in the panel: in the small shed Tim says it, his last line (G3361)
+  ok   Tim band at the bottom; it steps aside in flight when the player takes manual control
+  ok   saved and reloaded: the story unchanged (careerNormalise keeps it)
+  ok   a damaged story normalises (unknown beat -> T0, unknown ids dropped, in order)
+  ok   the sandbox: no story, no rails, cannot start one
+  the island today: cabin = w1, home = HOME, client = w6, water = SEA, harbour = mk_sea
+  -- the page half (G2742-G2749 STORY-PAGE)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   no cabin on the island: the story starts at HOME, the reason on the beat card (never a guessed strip)  [No strip on the island is the cabin yet (name one "Cabin…" in the scenery editor): the story starts at Jolene AFB 13/31.]
+  ok   the page: the welcome's career id is its key (flydiy.career.<id>) and carries the story; ?career=1 the dev career, none; no id (or 'dev') = 'main'  [flydiy.career.cmgz0a1, flydiy.career.dev, flydiy.career.main, flydiy.career.main]
+  ok   a second career gets its own story: its own start at the cabin, its own starter slot, at T0 while the first is at T1  [T1 / T0]
+  ok   the welcome's Continue line counts the story's beats (8 of 8)
+  ok   the story career starts without careerNew's grant (G3359: STORY_GRANT 0, its ledger line gone)  [0]
+  ok   New career -> storyStart at the cabin: the smallest shed (a field shell) at "Cabin Strip", the garage there, the WWII hangar ours and open (STORY-1)  [{"HW":9,"HD":10,"EAVE":4}]
+  ok   the starter: the first file found (builds/ first) written as the slot "Rufus", standing in the cabin's shed  [builds/rufus_2026-10-18_certified.json -> {"hangar":"w9","aero":"w9","kind":"floor"}]
+  ok   builds/ is asked before the archived candidate  [builds/rufus_2026-10-18_certified.json > builds/cub_2026-09-20.json]
+  ok   T0: the client's Cub already waits outside at HOME (bound, its arrival spec kept, the client's row written before the lift), and nothing is said of it yet  [Client Cub {"kind":"outside","hangar":"HOME","aero":"HOME","slot":0}]
+  ok   while it waits (T0 / T1) the fleet's drawn set is HOME's apron: the Cub's prop baked in the cabin's garage, stood at HOME by the roll-out
+  ok   a career's fleet is its own planes: a sandbox design on the shelf is not lifted in; buying it in is a purchase (refused short of the cash) that makes the career's OWN copy (its tagged slot, the design it came from) - the sandbox never lists the copy, a second copy is numbered (G3612)  [Rufus | Sandbox Jodel @main | the wallet holds 0, this costs 8000 | 8000]
+  ok   a build saved under a new name in a career garage is the career's own slot (tagged); its own names and the sandbox's saves stay (G3612)
+  ok   an older career is reset to its own planes: a row for a slot it does not own leaves at the lift (G3612)  [["Client Cub","Old Shelf Build"]]
+  ok   every lift is handed the career's own slots (the save just made with them); the purchase writes the copy's own envelope; the rack lists its own, the designs bought in (G3612)
+  ok   window.FLYDIY_STORY: the tech mask's tutorial mode ('finish' at T0), the job list held
+  ok   the beat card: T0's title and brief, no step counter (G3356: dev-facing), the OK (an ack beat), no 'not yours yet' line (STORY-1, the user 29 Oct: both hangars yours from the start)
+  ok   the card writes no italics
+  ok   OK sends { k: 'ack' }: T1 on the card, its goal (the stop at HOME with Rufus), no OK  [T1]
+  ok   Q1: every generated row held on the map ("later in the story" - STORY-HOME-FIX F5: HOME is yours from the start, no move-in to wait for), the story's own goal at the head, no step counter (F4, G3356)  [20 held]
+  ok   the map draws the held rows greyed with their tag, and the story's goal above them, no "1 of 8" on its strip (STORY-HOME-FIX F4)
+  ok   T1 done: the WWII field's hangar ours since the start (STORY-1), nothing handed over - no ledger line (STORY-HOME-FIX F3)
+  ok   T2: the client's Cub is parked outside the WWII hangar (HOME's apron)  [Client Cub {"hangar":null,"aero":"HOME","kind":"outside","slot":0,"left":"HOME","outSince":0}]
+  ok   v2: the swap acknowledged, T3 (the build) on the rails  [T3]
+  ok   the Cub as it arrives: file 1 exactly (TUTORIAL v2), its own battered livery; bound with that spec, the client's  [a65_sensenich74]
+  ok   the handover changes only the name (the Cub's own look kept whole)  []
+  ok   every row of the build is open on it
+  ok   STORY-1: the arrival card does not hand over HOME's hangar - it has been yours since the start
+  ok   the card: T3's build (five rows open, the certificate; no budget)  [6 rows]
+  ok   the card ticks the build rows off the plane on the stand  [5 ticked]
+  ok   the bench's certificate moves T3 (the checklist met, the edit bill on budget): T4 on the card  [T4]
+  ok   (legacy) the occasions effect: three on the market, authored by hand, under the catalogue, flyable where they stand  [occ:fabric4 43100, occ:jodel 18500, occ:cub 14200]
+  ok   bought once, gone for good (one-time)  [occ:jodel]
+  ok   a career without the story: the used market exactly as before
+  ok   T6 (v2): the story's one job offered, every other one held
+  ok   open: nothing held, no card
+  -- the opening (G3380-G3389 STORY-INTRO)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   the opening is armed by a New career alone (careerNew -> storyNewCareer in playerLoad; never a skipped one: TUTORIAL-LOCK); a Continue loads its saved document and never arms it
+  ok   it plays as the boot's screen lifts; the loop draws the world from the shed on the cabin's point (no second world)
+  ok   its views linked UNDER THE LOADING SCREEN (a boot step a New career's curtain alone registers: compiled async, every link waited for, then drawn)
+  ok   G3388: the world wears the aeroplane's light signature (zero-intensity stand-ins) while the opening draws it and while its step compiles - the boot's own programs; off at the swap
+  ok   lazy: in build.js's MANIFEST.lazy (FLYDIY_LAZY('story_intro'))
+  ok   the pages carry no byte of it but its name in the lazy map (the sandbox never loads it)
+  ok   the Skip: the bottom edge (never centred), the garage's look (--ed-* tokens, IBM Plex Sans upright)
+  ok   the music: 'Sunset Plains' by Yoiyami (CC0), Ogg Vorbis under 600 KB, in CREDITS.md  [468 KB]
+  ok   the Cabin Strip in the island fixture (runway w1)
+  ok   three shots (the valley, the strip, the cabin), 25-40 s  [valley 11 s, strip 10.5 s, cabin 12.5 s = 34 s]
+  ok   the eye stays over the ground the whole way (a rough terrain)  [lowest 2.8 m at 33.3 s]
+  ok   it ends zoomed on the shed at EYE LEVEL (35 m off its door, 3 m over the ground, the horizon in; G3387) at black  [35.0 m, 3.0 m up, fov 38]
+  ok   G3386's high ending kept as the fallback (ctx.end 'high', ?introend=high)  [45.0 m, 18.0 m over the shed]
+  ok   the near shots see the shed: the sightline clears the ground (a 6 m rise between the last eye and the shed too)  [2.9 m at 33.3 s; with the rise 0.8 m at 32.7 s]
+  ok   out of black, a dip at each cut  []
+  ok   the world's streams keyed on the cabin, never on the eye
+  ok   a New career: the black curtain up under the loading screen (z 60 < the boot's 70), story_intro.js asked for
+  ok   while it plays: the world's exposure, the room's air off, the radio held, the beat card hidden; the arm spent (once)
+  ok   played to its end: the world drawn from the shed for the whole cinematic, the last frame at the shed  [34.5 s of world, 35.1 m from the shed]
+  ok   the design flow's "New aeroplane" door stays shut on a New career with the story (its starter on the stand; the Game coordinator, 20 Oct)  [Rufus]
+  ok   then the garage: its exposure, its air and its lens back, the radio free, the story at T0 on its card
+  ok   Skip (the button, Esc, a click): straight to the garage (a 0.45 s fade), the story at T0  [13 frames after the press]
+  ok   a Continue: no curtain, no opening
+  ok   on the phone: no opening (no world; no music)
+  ok   the garage-only boot: no opening
+  ok   ?intro=0: no opening
+  -- the tutorial flight (G3370-G3379 TUTO-FLIGHT)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   the ladder: 5-6 cards, each a text key for the narrative pack (title, text, an image slot)  [roll, climb, cruise, build, approach, landing]
+  ok   in the flight's order: take-off, climb (the map), cruise (the game's loop), building, the approach, the landing at HOME
+  ok   the basics of the game (the map, the jobs, the money, the hangar) and of building a plane (wing, power, the bench)
+  ok   keyed to the pilot's own phases (43_pilot PILOT_PHASES)  [24 phases]
+  ok   a flight to HOME: every card in turn, none skipped  [roll > climb > cruise > build > approach > landing]
+  ok   a flight started on the final (the skip): the approach card first, then the landing - not the take-off and the four after it  [approach > landing]
+  ok   the skip's final (storyFinalNow) opens the ladder with its jump
+  ok   the player takes the controls: the ladder stops and stays off for the rest of the flight (the hand-back does not bring it back)  [roll > climb > ]
+  ok   the fixture: T1, Rufus in the cabin's shed
+  ok   in the shed at T1: Tim's own T1 lines (no ladder on the ground)
+  ok   in flight on T1: the band shows the ladder's first card (Tim, 'the flight', no counter - G3356, OK), on the transparent ground (.lad)  [lad]
+  ok   Tim's band draws over every game layer (the HUD bar, the rails, the corner cards) and its button says Next, no line counter (G3356)
+  ok   the band follows the flight: the six cards, in order  [Take-off > The map and the route > The work > Building a plane > The approach > The WWII field]
+  ok   a card's OK hides it; the next card shows again
+  ok   'flydiy:manual' (the player takes control): the ladder stops and the band hides
+  ok   the autopilot given back: still off for the rest of this flight
+  ok   the next roll-out is a new flight: the ladder from its first card
+  ok   the source: a roll-out (playerFlightStart) resets it behind the story's guard; the 'flydiy:manual' event ends it
+  ok   no ladder off T1: a T0 or a T2 flight shows none
+  ok   no Skip off T1 (the pill hidden, the skip refused)
+  ok   T1 in the shed: "Skip the flight" shows at the bottom edge (Tim's band above it)
+  ok   the skip pill in the air: on in the climb, off once on the way in (approach, final, landing); back in the shed  [CLIMB:on INBOUND:off FINAL:off ROLLOUT:off]
+  ok   Skip: T1 complete as a stop at HOME (the hangar ours since the start: no ledger line - STORY-HOME-FIX F3)  [T2]
+  ok   Rufus straight into the HOME hangar, the garage there  [{"kind":"in","hangar":"HOME","aero":"HOME"} here HOME]
+  ok   T2's client Cub effect fired: the Cub parked outside at HOME as it arrives (its own livery, PLANE-LIST), bound  [Client Cub {"kind":"out","hangar":null,"aero":"HOME"}]
+  ok   no money, no logbook row, no contract moved: only what the stop records  [wallet 0, ledger +0]
+  ok   after the skip: the pill gone, the T2 card up (v2: the swap)
+  ok   in flight: the same, then the shed door (the roll-in at HOME); the flight walked away from without an end recorded  [{"ok":true,"why":"","beat":"T2","w":{"kind":"in","hangar":"HOME","aero":"HOME"},"here":"HOME","doors":1,"flEnded":true,"base":"HOME"}]
+  ok   the garage: Tim's band above Roll out, as with the Skip (MENU-NITS)
+  ok   the look: the ladder on a transparent ground; the Skip at the bottom edge (never centred), the garage's look, 48 px on the phone
+  -- Tim, the tutorial (G3580-G3589 STORY-TUTOR)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   the tutor: T0, T1 and T2 as steps, each Tim's words (draft English, a line or two)  [14 steps]
+  ok   every waiting step names a predicate the page defines and the one control it allows  [painted, registered, flying, inHangar, storeOpen, clientOnStand, hiredPilot, starterInside]
+  ok   T0: paint Rufus (checked), then its registration (checked, or kept), then the OK that reads the beat  [hello > paint:painted > reg:registered > cert]
+  ok   T1 in the shed: the news, then Roll out (the step waits for the flight; in flight the ladder, G3370)  [news > ap > roll:flying]
+  ok   T2 (v2: THE SWAP), the WWII arrival: the taxi or The shed (free), the hangar, the contract (the Cub parked outside), Storage, the swap, the ultralight into a visible slot, the OK that ends the swap  [down:inHangar > hangar > contract > store:storeOpen > swap:clientOnStand > park:starterInside > swapped]
+  ok   T3 (v2: THE BUILD): the list (the exact steps join from storyEditDiff when the reference files land)  [list > row1:build:T3:0 > row2:build:T3:1 > row3:build:T3:2 > row4:build:T3:3 > row5:build:T3:4 > certify]
+  ok   v2: no hire step (the route is gone with it)
+  ok   words wait for Next (a tick moves nothing)
+  ok   a waiting step: Next moves nothing, nor a pass it does not offer
+  ok   the action done: the next step
+  ok   the registration's pass ('Keep N47RF'): on to the OK
+  ok   a new beat: its first step
+  ok   an action already done (a reload in flight): the step passes at once; the beat's steps done
+  ok   Skip on the final: 3 km out (before the pilot's IAF: straight in) on the runway's extended centreline, on a 6 % slope over the field, flying the landing heading at the approach speed, sinking  [{"x":2940,"y":184,"z":-3.6004615894932184e-13}]
+  ok   the final never under 60 m over the ground beneath it (a hill before the field)  [210]
+  ok   the other end's final (way -1): 3 km out past the take-off end's mirror, flying against a.hdg  [{"x":-3840,"hdg":6.283185307179586}]
+  ok   the skip's way is the pilot's scored way: calm and a headwind along the take-off heading +1, 12 kt down it -1 (the other end); nothing to score: +1
+  ok   the skip poses the final on the way the pilot will land it (storyFinalWay -> storyFinalPose's way)
+  ok   Rufus's own registration: N47RF (a fictional US mark, not the generator's F-PGAR) - meta, cosmetic to the bench  [N47RF]
+  ok   meta is one of the bench's cosmetic blocks: the certificate's fingerprint does not move
+  ok   T0's first step: Tim's words with Next; the page locked (body.stTut)
+  ok   while a step stands, a press anywhere else is held at the window (the roll-out, the panel, a key); Tim's band and the loading screens are not
+  ok   a card's drag handle takes its press (the card moves) while a step stands; a click on it, or a control inside it, is still held
+  ok   the game menu - its pill and its panel (resume, Skip the tutorial, the main menu) - is never held: the way out stays a click away
+  ok   the paint step: no Next, the band on its accent edge, the finish panel the one control allowed  [#edWrap]
+  ok   the finish panel works (not its locked tabs), the roll-out does not; the panel is lit
+  ok   unpainted: the step stands
+  ok   painted: on to the registration (only its box allowed; "Keep N47RF" passes it)
+  ok   a registration typed: the last words, with OK
+  ok   the story waits at T0 until that OK
+  ok   the OK reads the beat: T1, Tim's news
+  ok   the tutor's place is kept for this career (a reload resumes it)
+  ok   T1: Roll out (or the Skip) the only way on
+  ok   rolled out: the steps done, the flight is the ladder's (no lock in the air)
+  ok   the fixture: T2, Rufus landed at HOME, the client's Cub parked outside
+  ok   landed: Tim says taxi or The shed - nothing locked (the taxi is the player's), The shed lit
+  ok   ...and he stays on screen with the hand on the controls
+  ok   in the WWII hangar: "there it is" (Rufus on its stand)
+  ok   the new contract: the Cub parked outside
+  ok   Storage: the name menu and its Storage button the only controls (#gStore sits in the hidden #edShelf)
+  ok   Storage open: the swap - the Cub's card and the floor allowed (not its fly / route / send)
+  ok   the Cub's card and the floor work (a drop onto the floor too), its Fly and the close do not
+  ok   the swap: the Cub on the floor, Rufus where the Cub stood (the apron)  [{"kind":"outside","hangar":"HOME","aero":"HOME","slot":0}]
+  ok   the Cub on the stand: now the ultralight into an inside slot (its card and the INSIDE column)
+  ok   the HOME hangar has an inside slot for it  [{"kind":"outside","hangar":"HOME","aero":"HOME","slot":0}]
+  ok   Rufus inside: Tim's last T2 words end the swap (v2), with an OK
+  ok   OK: the swap done, T3 (the build): Tim's words carry the client's checklist  []
+  ok   Next: the first row (the engine) - a waiting step, the row lit, the part tree open  [[data-k="engPreset"], #p_engPreset | #edTree, #edRows .rsecHead, #edTabShape, [data-k="engPreset"], #p_engPreset]
+  ok   the five rows on the plane: Tim's certify words, the client's list ticked
+  ok   OK: the steps done, Tim's chip in the corner (his last words behind it), nothing locked
+  ok   the guard: on the window, in the capture phase, every press, drag and key; never under the opening, nor on the phone
+  ok   the waiting band's accent edge; the story's starter rolls out under a plain 'Roll out' (G3583)
+  ok   no card in a career: the flight's ending is a line of text at the bottom left (no plate, no Log / What went wrong; the story's line is Tim's)
+  ok   Storage shows the stand's aeroplane on the floor (G3587: the Cub was shown on the stand while Rufus stood there)
+  ok   the opening renders fresh world clouds; garage passes do not march them and user veil settings are preserved
+  ok   Skip the flight: rolled out, then on the final at the WWII field, a fresh pilot planning its arrival from there (G3584); the garage alone keeps the hangar skip
+  ok   the skip pill is off once the flight is on its way in (approach / landing phases): no second cut to the final (WS-255 walk 4, 9 Dec)
+  ok   the skip's fresh pilot starts with the stick neutral before its first update (its default 'DE' mode has no setting: the sim diverged at 0 s, the 25 Oct page run)
+  ok   the skip's pilot flies a circuit at the WWII field (a cabin -> HOME route flew to the pattern entry first: 5 min round the circuit, the 25 Oct 20:15 page run)
+  ok   the skip flies the pilot's own plan from the pose, no flip onto the other end (the 27 Oct 11:00 run: the flipped pose flew the circuit too; PILOT's final-cap plans the FINAL, A0 27 Oct)
+  ok   the skip is posed on the fresh pilot's OWN final (ap.finalFrom: d before its aim along u, on its slope gs; re-placed with a fresh pilot in the same call, before any frame), the scored pose the fallback (A0 27 Oct: PILOT's node - the spawn pose sat 225 m off the centreline, 1146 m short, on 6 %)
+  ok   Rufus is a used machine: while the story runs, its landings award no flight certificate (the user 27 Oct), a bench-armed test flight still does
+  ok   a landing whose story effects lift the hangar's lock (T1 done) opens the roll-in there: the go-to again after storyOnFlightEnd (B'1, the 26 Oct page run: The shed opened the cabin's garage)
+all story rows hold
+GATE STORY: PASS
+=== WEARTAB ===
+physics: 11 saved builds - def x1 at 0 / 0, write-then-clear byte for byte, an age withdraws nothing
+GATE WEARTAB: PASS
+=== ELEC ===
+GATE ELEC: PASS
+=== STRIPGROUND ===
+ok  seed 0  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 0  A0    main  hdg  113 len   900  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Morford Airfield
+ok  seed 0  A1    main  hdg   23 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Pelham Field
+ok  seed 0  A2    main  hdg  158 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Lunford Field
+ok  seed 0  A3    main  hdg    0 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Berton Field
+ok  seed 0  A4    strip hdg  158 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 0  A5    strip hdg   68 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Ulv Strip
+ok  seed 0  A6    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Stein Strip
+ok  seed 1  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 1  A0    main  hdg   45 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Weswesford Field
+ok  seed 1  A1    main  hdg    0 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Pelholstad Field
+ok  seed 1  A2    main  hdg    0 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Morwick Field
+ok  seed 1  A3    main  hdg  113 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Morholford Field
+ok  seed 1  A4    main  hdg  113 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Lunby Field
+ok  seed 1  A5    strip hdg  135 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Kar Strip
+ok  seed 1  A6    strip hdg  158 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Stein Strip
+ok  seed 1  A7    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 2  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 2  A0    main  hdg  113 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Holvik Field
+ok  seed 2  A1    main  hdg   45 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Wesdorf Field
+ok  seed 2  A2    main  hdg    0 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Lunby Field
+ok  seed 2  A3    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 2  A4    strip hdg   45 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Brekk Strip
+ok  seed 2  A5    strip hdg  113 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Stein Strip
+ok  seed 3  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 3  A0    main  hdg    0 len   900  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Mordalfield Airfield
+ok  seed 3  A1    main  hdg  158 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Dalvik Field
+ok  seed 3  A2    main  hdg  158 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Rosstad Field
+ok  seed 3  A3    strip hdg    0 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Kar Strip
+ok  seed 3  A4    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 3  A5    strip hdg   23 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Vass Strip
+31 strips on seeds 0, 1, 2, 3
+GATE STRIPGROUND: PASS
+
+──────── summary ────────
+DAY       PASS     2.1 s
+ASSETBUDGET PASS     1.7 s
+SEATS     PASS     1.5 s
+PLANETHUMB PASS     0.1 s
+REALREFS  FAIL     0.1 s
+FADES     PASS     1.0 s
+SKINMAT   PASS     5.3 s
+TIPROW    PASS     5.8 s
+PIERS     PASS     9.2 s
+STORAGE   PASS     2.5 s
+STORY     PASS     4.8 s
+WEARTAB   PASS     5.5 s
+ELEC      PASS     2.5 s
+STRIPGROUND PASS     8.8 s
+total             50.9 s
+wall              25.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+## LINE EXIT CODE 1 at 2026-12-22T20:23:23Z
