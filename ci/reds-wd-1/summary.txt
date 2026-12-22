@@ -1,4 +1,4 @@
-PARTIAL reds-wd-1: 8 of 8 rounds ended (PASS 8 / FAIL 0 / NO VERDICT 0)
+DONE reds-wd-1: WATERDAMP PASS on A 4/4, on B 4/4 (PASS 8 / FAIL 0 / NO VERDICT 0 of 8 runs)
 
 reds-wd-1 (A0 Assist, for REDS). A = fcc24a5eba02551db751006e5fe9c8779f066276 (claude/a0-cand3), B = 9e1e85e75e8f72c11dd86366d66e185f70fd410f. Each built in its own checkout with node tools/build.js (uncommitted, never pushed); HEAD checked on each side (meta.txt). origin/master fetched at the start (meta.txt).
 WATERDAMP alone: node tools/run_gates.js --no-build --jobs=1 --verbose --only=WATERDAMP, 4 rounds each side, run A B A B A B A B. Verdicts only from the gate's own GATE line.
