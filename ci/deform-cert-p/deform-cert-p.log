@@ -199,3 +199,6 @@ core tools/flight_core.js PHYSICS_V 11 GEN_CERT_V 8, 135 builds
 77 (Test copy: Mosquito repro 2): unsolved 0, held 0, over 1e6 N 0/485, largest 48 kN, 33.1 s
 78 (Test copy: Mosquito repro 3): unsolved 0, held 0, over 1e6 N 0/521, largest 41 kN, 31.3 s
 79 (Test copy: Rufus as found (Oct 18)): unsolved 4 (elevUpDuL,elevDownDuR,rudRA,rudLA), held 184, over 1e6 N 0/395, largest 30 kN, 15.0 s
+80 (Test copy: Rufus repro (before its certificate)): unsolved 4 (elevUpDuL,elevDownDuR,rudRA,rudLA), held 184, over 1e6 N 0/395, largest 21 kN, 14.5 s
+81 (Test copy: Spitfire WIP card): unsolved 0, held 0, over 1e6 N 0/490, largest 474 kN, 37.5 s
+83 (Test copy: Tiger Moth, earlier card): unsolved 0, held 0, over 1e6 N 0/685, largest 23 kN, 38.1 s
