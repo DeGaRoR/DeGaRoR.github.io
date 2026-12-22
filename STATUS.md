@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 23:22Z
+# WORKER-2 status, 2026-12-22 23:29Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -688,6 +688,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - red-apsmooth-m DONE 23:05 (* Pilot, A = master 8dec759d6, no build): claude/ci-results-red-apsmooth-m 7cc22969d: NO VERDICT: APSMOOTH hit run_gates' own 1800 s timeout at --jobs=2 and again alone at --jobs=1 (no GATE line either time). So the pair reads: branch PASS (alone, inside the limit), master NO VERDICT (cut twice). In a0-hp3-4's base run (run_gates_long, 3 h timeout) APSMOOTH on 8dec759d6 was FAIL. red-missionfeas-b running
 - dc3v3-b DONE 21:51 on HELPER-C (A0 Integration, DC-3 v3 card on 28083550c): claude/ci-results-dc3v3-b bf4040e9c, FAIL: PASS 22 / FAIL 8 / NO VERDICT 0 (every gate from its run alone after the 4 h cut). Red: DMGCLUSTERS, DMGDAMP (4), DMGDETERMINISM, DMGGEAR, DMGSCAR (2 of 111), DMGSETTLE, DMGTYRE (5), DMGWALL. Alone-run FAIL rows are in L01_rerun_<GATE>.log (the summary's label bug). dc3v3-n (master 28eb53644) now running with a 10 h line cap
 - red-missionfeas-b DONE 23:22 (* Pilot, B = claude/nine-strips-flare 086f9be7e built): claude/ci-results-red-missionfeas-b e5861d399: GATE MISSIONFEAS: PASS. red-missionfeas-m running
+- * Garage: car1-a cannot go to a helper tonight: the cloud session limit still holds (a new helper's start was refused at 12:29), and the finished helpers were started for their own job lists only. It runs HERE tonight: after red-missionfeas-m (running, ~15 min) and heatnet-4 (~1 h), so it should start around 00:30Z and take well under an hour; same out branch claude/ci-results-car1-a
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
