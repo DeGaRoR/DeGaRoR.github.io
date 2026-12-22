@@ -24,8 +24,8 @@
 //   developer's until it lands.
 //
 // THE CHOOSER (the user 10 Nov, Q5): the 8 types with a real plane are opened by their chooser shape (a row's alike: the
-//   archetype's key, each on its one real row, a player plane with a file); a shape row (shape, no file: the Spitfire and the
-//   Skymaster, WIP) is a chooser shape that exists, its registration given at its birth; new_plane.js opens both (GATE NEWPLANE
+//   archetype's key, each on its one real row, a player plane with a file); a shape row (shape, no file: the Spitfire, WIP; the
+//   Skymaster was one until the user's card took its row, 22 Dec) is a chooser shape that exists, its registration given at its birth; new_plane.js opens both (GATE NEWPLANE
 //   runs the flow).
 //
 // THE FILES (CANON-CLEAN, the user 12 Nov ~23:59: "get rid of the other copies ... once and for all"): every tracked plane
@@ -63,7 +63,7 @@ const CLASSES = {
   "Super Petrel LS": ["reproduction", "builds/candidates/superpetrel_V4_2.json", "PU-PTL"],
   "Ruckus Solo 103": ["reproduction", "builds/candidates/ruckus_std_2026-11-09.json", "103"],
   "Ruckus Back-Country": ["reproduction", "builds/candidates/ruckus_2026-11-09.json", "N103RB"],
-  "DC-3-alike": ["reproduction", "builds/candidates/dc3_2026-10.json", "B-DAKO"],
+  "DC-3-alike": ["reproduction", "builds/candidates/dc3_2026-10.json", "NC-5604"],   // (DC3-V3, the user 22 Dec: "update the DC3 with the last one I uploaded": the card's own registration, and "Keep the NC number"; B-DAKO was the old card's)
   "Stearman-alike": ["reproduction", "builds/candidates/stearman_2026-10.json", "40-1749"],
   "Tiger Moth-alike": ["reproduction", "builds/candidates/tigermoth_2026-10.json", "T7230"],
   "Camel-alike": ["reproduction", "builds/candidates/camel_2026-10.json", "B6313"],
@@ -87,11 +87,11 @@ const CLASSES = {
   "sailPlane": ["wip", "builds/candidates/sailPlane.json", "F-CSWS"],
   "Cessna 172 on floats (draft)": ["wip", "builds/cessna172r_floats_2026-11-08.json", "F-HCSF"],
   "Spitfire": ["wip", "shape:spitfire", ""],
-  "Skymaster": ["wip", "shape:skymaster", ""],
+  "Skymaster": ["wip", "builds/player/skymaster_2026-12-21.json", "S-MAST"],   // (the user 22 Dec: "replace the skymaster with the latest I provided": their own card on the row, its registration; the row was a shape row until then)
   "PC-6 Turbo Porter": ["wip", "builds/candidates/pc6_drafting_2026-11-11.json", "HB-FDY"],
   "PC-6 on Wiplines": ["wip", "builds/candidates/pc6_floats_2026-11-13.json", "PT-ZPO"],
   // (the Ruckus x2 join as reproductions with REAL-FIGURES' cards - Solo 103 = ruckus_std, Back-Country = ruckus_2026-11-09;
-  //  the Spitfire and the Skymaster: shape rows, the chooser's shapes - no file, a registration at birth)
+  //  the Spitfire: a shape row, the chooser's shape - no file, a registration at birth; the Skymaster has the user's card since 22 Dec)
 };
 // THE CHOOSER'S REAL PLANES (the user 10 Nov, Q5): archetype key -> the row its "-alike" tile opens
 const ALIKES = { cub: 'Piper Cub', jodel: 'Jodel D112', c172: 'Cessna 172', chinook: 'Chinook', tigermoth: 'Tiger Moth-alike',
@@ -310,7 +310,7 @@ function canonFiles(L, files, read) {
     await red('chooser: a real plane without its shape', rows(edit(o => { delete o.planes.find(p => p.n === 9).alike; })), /^chooser: the stearman shape opens 0 rows/);
     await red('chooser: an alike on the wrong plane', rows(edit(o => { o.planes.find(p => p.n === 10).alike = 'camel'; o.planes.find(p => p.n === 11).alike = 'tigermoth'; })), /alike camel is not the chooser/);
     await red('chooser: a shape row of a shape that does not exist', rows(edit(o => { o.planes.find(p => p.n === 55).shape = 'nope'; })), /shape nope is not a WIP row/);
-    await red('chooser: a shape row with a file too', rows(edit(o => { o.planes.find(p => p.n === 56).file = 'builds/cub_2026-09-20.json'; })), /^56 Skymaster: not exactly one door/);
+    await red('chooser: a shape row with a file too', rows(edit(o => { o.planes.find(p => p.n === 55).file = 'builds/cub_2026-09-20.json'; })), /^55 Spitfire: not exactly one door/);   // (row 56, the Skymaster, has the user's file since 22 Dec: the Spitfire is the shape row left)
     await red('chooser: the shape tile builds the shape again', pageRows(Object.assign({}, S, { np: S.np.replace('else realTile(b, a, real, () => generateCard(a));', "else b.addEventListener('click', () => generateCard(a));") })), /authored shape with a real plane/);
     { const L0 = JSON.parse(lists), plain = TRACKED.filter(fl => !/^reports\//.test(fl));
       const tc = L0.planes.find(r => r.file && r.file.startsWith(TEST_COPIES));
