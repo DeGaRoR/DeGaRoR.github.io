@@ -1,0 +1,4 @@
+build exit 0
+1
+V7 K2.0 C1 D1.0 exit 1 |  wall: 1.46 m/s into / off
+END 0

@@ -1,0 +1,2 @@
+V7 K2.0 C- D1.0 pid 24956 {"n":0,"fyMax":0,"at":null}
+V7 K2.0 C- D1.0 pid 24936 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0749,"node":[49,"WF"],"n":406},"float":{"max":9.8684,"node":[106,"WB"],"n":20342}}}
