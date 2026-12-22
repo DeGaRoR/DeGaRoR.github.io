@@ -1,4 +1,4 @@
-a0-hp-2: line 3/26 in 01:25:55
+a0-hp-2: line 4/26 in 01:26:00
 a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs 0978653a1, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -6,20 +6,20 @@ verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason
 line 01 (git fetch -q origin master:refs/remotes/origin/master): Terminated | ===== EXIT 0 2026-12-22T01:25:50Z
 line 02 (test "$(git rev-parse HEAD)" = "a295de805b3d3b7c06ebd1bcdbc61f8c80f63a): HEAD checked | Terminated | ===== EXIT 0 2026-12-22T01:25:52Z
 line 03 (node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates): Terminated | ===== EXIT 0 2026-12-22T01:25:55Z
-L04 PACKINPUTS       not run yet
-L04 COOKWAIT         not run yet
-L04 CUTFOLD          not run yet
-L04 STAND            not run yet
-L04 ENGID            not run yet
-L04 PACE             not run yet
-L04 LIVERYTEXT       not run yet
-L04 FLOWNBAKE        not run yet
-L04 LIFE             not run yet
-L04 CARDDRAG         not run yet
-L04 CARS             not run yet
-L04 NAVAID           not run yet
-L04 COWL             not run yet
-L04 HYPOT            not run yet
+L04 PACKINPUTS       PASS
+L04 COOKWAIT         PASS
+L04 CUTFOLD          PASS
+L04 STAND            PASS
+L04 ENGID            PASS
+L04 PACE             PASS
+L04 LIVERYTEXT       PASS
+L04 FLOWNBAKE        PASS
+L04 LIFE             PASS
+L04 CARDDRAG         PASS
+L04 CARS             PASS
+L04 NAVAID           PASS
+L04 COWL             PASS
+L04 HYPOT            PASS
 L05 WINGSPLIT        not run yet
 L05 STARTER          not run yet
 L05 SAVE             not run yet
@@ -130,6 +130,6 @@ L24 CLOUDSOFT        not run yet
 L25 TREESHEETS       not run yet
 L26 PILOTPAGE        not run yet
 
+== L04.log: ===== LINE 4/26 2026-12-22T01:25:58Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PACKINPUTS,COOKWAIT,CUTFOLD,STAND,ENGID,PACE,LIVERYTEXT,FLOWNBAKE,LIFE,CARDDRAG,CARS,NAVAID,COWL,HYPOT -> ===== EXIT 0 2026-12-22T01:26:00Z
 
-
-counts so far: PASS 0 / FAIL 0 / NO VERDICT 0
+counts so far: PASS 14 / FAIL 0 / NO VERDICT 0
