@@ -1,9 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T19:20:09Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.58 4.20 4.65
+- State: ALIVE. Updated: 2026-12-22T19:30:06Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.51 3.68 4.13
 
 ## Running now (here)
+- reds-ws189-k200 (* A0 REDS) ref=090c14161: ksweep.sh WV=7 K2.0 x drift 1.0..2.0 -> claude/ci-results-reds-ws189-k200
 - deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (run_gates builds). RUN 2 since 18:45:52Z, the sides ONE AFTER THE OTHER (card first, ~1.5 h each): run 1 ran them at once and the box ran out of memory at 18:30Z (DERIVED: 18 shards, a ~3.2 GB child per shard; two card children were killed), so run 1 is void (kept in run1_stopped/) -> claude/ci-results-deform-bt1-five
     SKIPPED-BROWSER both sides: BETA (boots the real garage through plane_shot.js = headless Chromium).
 
