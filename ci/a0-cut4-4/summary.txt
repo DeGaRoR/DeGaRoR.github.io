@@ -136,7 +136,10 @@ DMGCERT PASS  [GATE DMGCERT: PASS]
 TAKEOFF FAIL  [GATE TAKEOFF: FAIL]
       FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 ## line 14: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
-   (not run yet)
+FLIGHTSCRIPT (running / not printed yet)
+PROPCLEAR (running / not printed yet)
+ULTRALIGHT (running / not printed yet)
+WINGFLEX (running / not printed yet)
 ## line 15: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
    (not run yet)
 ## line 16: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES

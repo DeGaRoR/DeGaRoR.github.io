@@ -4328,3 +4328,11 @@ wall            2088.4 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ## LINE EXIT CODE 1 at 2026-12-22T22:24:57Z
+=================== line-14.log
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
+# UTC start 2026-12-22T22:24:59Z
+[run_gates] 0/4 jobs done · running FLIGHTSCRIPT 30 s, WINGFLEX 30 s
+[run_gates] 0/4 jobs done · running FLIGHTSCRIPT 60 s, WINGFLEX 60 s
+[run_gates] 0/4 jobs done · running FLIGHTSCRIPT 90 s, WINGFLEX 90 s
+[run_gates] 0/4 jobs done · running FLIGHTSCRIPT 120 s, WINGFLEX 120 s
+[run_gates] 0/4 jobs done · running FLIGHTSCRIPT 150 s, WINGFLEX 150 s
