@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: idle - queue empty, waiting for jobs
-- updated: 2026-12-22T20:58:52Z (UTC)
+- state: busy
+- updated: 2026-12-22T21:19:36Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none
-- last progress: 20:58Z reds-h-pre-1 FINISHED
+- running job: reds-ws189-4ab (from * A0 REDS; 7edf76140 B built vs A 579fb232f, 11 gates each side)
+- last progress: 21:19Z started
 - queue: empty
 
 ## Finished jobs
