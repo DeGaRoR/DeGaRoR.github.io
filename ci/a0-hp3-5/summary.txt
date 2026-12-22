@@ -20,6 +20,8 @@ a0-hp3-5 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp3, A0's laptop-test 
 ##### L9 exit 0 (11:41:02)
 ##### L10 (579fb232f): cd flyDiy && for n in 12 106 10 9 25 17 102 50 47 110 54; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 11 of 42; a row per aeroplane in summary.txt (11:41:04)
 ##### L10 exit 0 (12:44:11)
+##### L11 (579fb232f): cd flyDiy && for n in 111 97 107 58 18 104 27 57 105 21 24; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 11 of 42; a row per aeroplane in summary.txt (12:44:14)
+##### L11 exit 0 (13:37:28)
 
 == one row per gate (own GATE line):
   ROCKDARK         | PASS
@@ -77,6 +79,17 @@ a0-hp3-5 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp3, A0's laptop-test 
   list:110 Pipistrel Starter: ok
   list:54 Ruckus Back-Country: ok
   DERIVED (a part of the 42 aeroplanes, a process each) - a row per aeroplane:
+  list:111 Risen: ok
+  list:97 LS4-alike: ok
+  list:107 Chinook STOL: ok
+  list:58 PC-6 on Wiplines: ok
+  list:18 mosquito: ok
+  list:104 Lazair: ok
+  list:27 Ultralight twin on floats: ok
+  list:57 PC-6 Turbo Porter: ok
+  list:105 Mini-Max: ok
+  list:21 pusherLight: ok
+  list:24 Pawnee: ok
   DERIVED (a part of the 42 aeroplanes, a process each) - a row per aeroplane:
   SMALLFAR         | -
   LIVERY10         | -
