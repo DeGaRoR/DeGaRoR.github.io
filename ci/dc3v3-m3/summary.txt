@@ -1,4 +1,4 @@
-RUNNING dc3v3-m3
+RUNNING dc3v3-m3: batch 1 of 1 since 2026-12-22T05:36:49Z
 PLANELISTS (not run yet)
 NEWPLANE (not run yet)
 ENGCONFIG (not run yet)
