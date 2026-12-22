@@ -1,0 +1,5 @@
+job pl-edit-pb3 from * Perf Lead (fork FORK-EDIT), harness proof B3, sent to WORKER-6d directly
+ref 020e66c754db6fe5f66d9e4d478bb0eed3abaff5 (claude/perf-editlocal-proof-b3 (= tip 1a3b839cb + the planted red; built locally, never committed; never to land))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-22T22:54:42Z
+NOTE: EXPECTED by the sender: GATE INSTANTPICK: FAIL (exit 1 is this proof's pass condition).
