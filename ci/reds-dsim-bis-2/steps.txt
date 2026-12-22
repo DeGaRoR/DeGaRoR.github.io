@@ -10,3 +10,4 @@ af8116aa9 exit 0 | 2026-11-04 train L31b (built): flight_core.js, index.html, de
 eff1be2b4 exit 1 | 2026-11-04 G3914: heavy aeroplanes land again: the flap stage gives way to the elevator
 8eda39a80 exit 1 | 2026-11-04 train L31c: merge origin/claude/ready/buoy-lamps
 2c1644414 exit 0 | 2026-11-04 train L31c: merge origin/claude/ready/atmo-wrap
+5465135e1 exit 1 | 2026-11-04 train L31c: merge origin/claude/ready/lights-warn

@@ -23,3 +23,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 1 revision left to test after this (roughly 1 step)
 [5465135e158187b75423cc01ae7832067bd6a5b3] train L31c: merge origin/claude/ready/lights-warn
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[a89495fec17981a1275ececaf99f5abcba9de7a9] train L31c: merge origin/claude/ready/pilot1-circuit
+running 'bash' '/tmp/reds-bis/step.sh'
