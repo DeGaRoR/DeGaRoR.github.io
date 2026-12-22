@@ -29,6 +29,7 @@ LINE 12 exit 1, 2135 s | 6 GATE lines, 2 FAIL
 LINE 13/26 start 12:08:30, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,SOAR,SNOWFLY,PREMCOOK
 LINE 13 exit 1, 906 s | 4 GATE lines, 2 FAIL
 LINE 14/26 start 12:23:39, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INSTANTREL,GEN,FLOATSCLASSIC-WATER,DMGDRIVE
+LINE 14 exit 0, 2035 s | 9 GATE lines, 0 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -337,10 +338,10 @@ LINE 14/26 start 12:23:39, from flyDiy/: node tools/run_gates_long.js --no-build
   SNOWFLY          PASS       line 13: GATE SNOWFLY: PASS
   PREMCOOK         FAIL       line 13: GATE PREMCOOK: FAIL
         FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
-  INSTANTREL       RUNNING    (line 14)
-  GEN              RUNNING    (line 14)
-  FLOATSCLASSIC-WATER RUNNING    (line 14)
-  DMGDRIVE         RUNNING    (line 14)
+  INSTANTREL       PASS       line 14: GATE INSTANTREL: PASS (3 GATE lines, one per shard)
+  GEN              PASS       line 14: GATE GEN: PASS (4 GATE lines, one per shard)
+  FLOATSCLASSIC-WATER PASS       line 14: GATE FLOATSCLASSIC-WATER: PASS
+  DMGDRIVE         PASS       line 14: GATE DMGDRIVE: PASS
   SKISARDENT       NOT RUN YET (line 15)
   WS109            NOT RUN YET (line 15)
   TREECRASH        NOT RUN YET (line 15)
@@ -355,4 +356,4 @@ LINE 14/26 start 12:23:39, from flyDiy/: node tools/run_gates_long.js --no-build
   OPENORDER        NOT RUN YET (line 24)
   DMGDETERMINISM   NOT RUN YET (line 25)
 
-SO FAR: PASS 98 / FAIL 8 / NO VERDICT 0
+SO FAR: PASS 102 / FAIL 8 / NO VERDICT 0

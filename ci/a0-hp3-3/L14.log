@@ -1031,3 +1031,93 @@ Super Petrel:
   --    the teardown's internal damage (seeded, 15 %): AOPA, 2007 (the DEFORM doc §10.2's line: only 10-20 % of the engines torn down after a strike show internal damage) 10-20 % - a ratio for the bill, never a gate
   162/162 checks
 GATE DMGDRIVE: PASS
+[run_gates] 6/9 jobs done · running INSTANTREL/0 234 s, INSTANTREL/1 4 s
+[run_gates] 6/9 jobs done · running INSTANTREL/0 264 s, INSTANTREL/1 34 s
+[run_gates] 6/9 jobs done · running INSTANTREL/0 294 s, INSTANTREL/1 64 s
+[run_gates] 6/9 jobs done · running INSTANTREL/0 324 s, INSTANTREL/1 94 s
+[run_gates] 6/9 jobs done · running INSTANTREL/0 354 s, INSTANTREL/1 124 s
+[run_gates] 6/9 jobs done · running INSTANTREL/0 384 s, INSTANTREL/1 154 s
+[run_gates] 6/9 jobs done · running INSTANTREL/0 414 s, INSTANTREL/1 184 s
+[run_gates] 6/9 jobs done · running INSTANTREL/0 444 s, INSTANTREL/1 214 s
+[run_gates] 6/9 jobs done · running INSTANTREL/0 474 s, INSTANTREL/1 244 s
+[run_gates] 7/9 jobs done · running INSTANTREL/1 274 s, INSTANTREL/2 4 s
+[run_gates] 7/9 jobs done · running INSTANTREL/1 304 s, INSTANTREL/2 34 s
+[run_gates] 7/9 jobs done · running INSTANTREL/1 334 s, INSTANTREL/2 64 s
+[run_gates] 7/9 jobs done · running INSTANTREL/1 364 s, INSTANTREL/2 94 s
+[run_gates] 7/9 jobs done · running INSTANTREL/1 394 s, INSTANTREL/2 124 s
+[run_gates] 7/9 jobs done · running INSTANTREL/1 424 s, INSTANTREL/2 154 s
+[run_gates] 7/9 jobs done · running INSTANTREL/1 454 s, INSTANTREL/2 184 s
+[run_gates] 7/9 jobs done · running INSTANTREL/1 484 s, INSTANTREL/2 214 s
+[run_gates] 7/9 jobs done · running INSTANTREL/1 514 s, INSTANTREL/2 244 s
+[run_gates] 7/9 jobs done · running INSTANTREL/1 544 s, INSTANTREL/2 274 s
+[run_gates] 7/9 jobs done · running INSTANTREL/1 574 s, INSTANTREL/2 304 s
+=== INSTANTREL ===
+--- shard 0/3 (500.0 s) ---
+== dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the wing moved under its engines)  (26.4 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1182/1182  same  (noise 3)  release: whole (the wing moved under its engines)  (22.2 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (18.6 s)
+  s1X          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (20.1 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the sit turned under the crew)  (24.0 s)
+  seatH        previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (25.9 s)
+  wall dc3: 500 s (boot 290 s; slowest rows wgSpan 26 s, seatH 26 s, s1Z 24 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 0/3: 1 of 3 heavy jobs
+--- shard 1/3 (586.9 s) ---
+== petrel  boot spec c2b15f798b0186cf  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (49.7 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (21.0 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (21.3 s)
+  s1X          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (23.7 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the sit turned under the crew)  (25.4 s)
+  seatH        previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (23.2 s)
+  wall petrel: 587 s (boot 330 s; slowest rows wgSpan 50 s, s1Z 25 s, s1X 24 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 1/3: 1 of 3 heavy jobs
+--- shard 2/3 (328.0 s) ---
+== cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (9.1 s)
+  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.6 s)
+  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.2 s)
+  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (8.1 s)
+  s1Z          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the sit turned under the crew)  (10.6 s)
+  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (10.5 s)
+  wall cub: 328 s (boot 244 s; slowest rows s1Z 11 s, seatH 11 s, wgSpan 9 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 2/3: 1 of 3 heavy jobs
+=== FLOATSCLASSIC-WATER ===
+WATER - stands, floats at gross, taxies, lifts off
+  ok    the DC-3 candidate carries the EDO 78-28000 through the join (12.8 m x 1.73 m: inside the EDO family's widened bounds)
+  DC-3 on EDO 78-28000: 11988 kg, floats EDO 78-28000 12.80 x 1.73 x 1.26 m (edo), pair 26527 kg
+  ok    DC-3 on EDO 78-28000: floats at gross - reserve 2.21 (1.8 needed), sized
+  ok    DC-3 on EDO 78-28000: stands afloat - trim 3.04 deg, keel draft 0.757 m, |v| 0.023 m/s, props dry
+  ok    DC-3 on EDO 78-28000: taxies - 135 m in 30 s at throttle 0.25, top 5.7 m/s (displacement mode)
+  ok    DC-3 on EDO 78-28000: the hydroplane run lifts off - 38.3 s, 39.3 m/s, 726 m
+  PA-18 on its floats, EDO classic: 737 kg, floats Wipline 2100 5.36 x 0.74 x 0.53 m (edo), pair 1823 kg
+  ok    PA-18 on its floats, EDO classic: floats at gross - reserve 2.47 (1.8 needed), sized
+  ok    PA-18 on its floats, EDO classic: stands afloat - trim -0.35 deg, keel draft 0.296 m, |v| 0.007 m/s, props dry
+  ok    PA-18 on its floats, EDO classic: taxies - 91 m in 30 s at throttle 0.25, top 3.5 m/s (displacement mode)
+  ok    PA-18 on its floats, EDO classic: the hydroplane run lifts off - 21.8 s, 21.9 m/s, 221 m
+  PA-18 on EDO 2000s: 727 kg, floats EDO 2000 4.72 x 0.71 x 0.57 m (edo), pair 1820 kg
+  ok    PA-18 on EDO 2000s: floats at gross - reserve 2.50 (1.8 needed), sized
+  ok    PA-18 on EDO 2000s: stands afloat - trim 0.17 deg, keel draft 0.315 m, |v| 0.008 m/s, props dry
+  ok    PA-18 on EDO 2000s: taxies - 89 m in 30 s at throttle 0.25, top 3.4 m/s (displacement mode)
+  ok    PA-18 on EDO 2000s: the hydroplane run lifts off - 22.2 s, 21.8 m/s, 214 m
+13/13 checks
+GATE FLOATSCLASSIC-WATER: PASS
+
+──────── summary ────────
+GEN       PASS   322.8 s  [4 shards]
+DMGDRIVE  PASS   617.1 s
+INSTANTREL PASS   586.9 s  [3 shards]
+FLOATSCLASSIC-WATER PASS   203.3 s
+total           1730.1 s
+wall            2035.4 s  (jobs 2)
+
+BATTERY: PASS
