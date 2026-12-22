@@ -142,7 +142,10 @@ ULTRALIGHT PASS  [GATE ULTRALIGHT: PASS]
 WINGFLEX FAIL  [GATE WINGFLEX: FAIL (1)]
       FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
 ## line 15: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
-   (not run yet)
+TAILWHEEL (running / not printed yet)
+DMGGEAR (running / not printed yet)
+DESTTO (running / not printed yet)
+APSMOOTH (running / not printed yet)
 ## line 16: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES
    (not run yet)
 ## line 17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087

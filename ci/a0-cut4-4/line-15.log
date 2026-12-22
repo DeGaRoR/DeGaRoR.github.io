@@ -1,0 +1,13 @@
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
+# UTC start 2026-12-22T22:44:48Z
+[run_gates] 0/6 jobs done · running DMGGEAR 30 s
+[run_gates] 0/6 jobs done · running DMGGEAR 60 s
+[run_gates] 0/6 jobs done · running DMGGEAR 90 s
+[run_gates] 0/6 jobs done · running DMGGEAR 120 s
+[run_gates] 0/6 jobs done · running DMGGEAR 150 s
+[run_gates] 0/6 jobs done · running DMGGEAR 180 s
+[run_gates] 0/6 jobs done · running DMGGEAR 210 s
+[run_gates] 0/6 jobs done · running DMGGEAR 240 s
+[run_gates] 0/6 jobs done · running DMGGEAR 270 s
+[run_gates] 0/6 jobs done · running DMGGEAR 300 s
+[run_gates] 0/6 jobs done · running DMGGEAR 330 s
