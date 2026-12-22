@@ -1,10 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T15:48:56Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.17 3.37 4.17
+- State: ALIVE. Updated: 2026-12-22T15:58:41Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.54 6.46 5.53
 
 ## Running now (here)
-- reds-ws189-k-1 (* A0 REDS) ref=2d8c8e22e [build]: _obstacle_check.js with AEROSTEP K=1,2,3 (aerok.js preload, read first: it only sets globalThis.FLYDIY_AEROSTEP) -> claude/ci-results-reds-ws189-k-1
+- deform-noseleg-p2 (Deform) ref=38fdd3d5a (now pushed; the earlier NOT RUN note on its branch is superseded) [build]: scardrop/scardrop2 probes + the scar check whole (scar_full.log) -> claude/ci-results-deform-noseleg-p2
 
 ## Dropped (as the requesters asked)
 - deform-ws189-3 (CARD edcf26ae4 vs master; and its built-files branch, which I would have declined anyway): dropped before it started (Deform: OBSTACLE moved to REDS). Nothing pushed.
@@ -52,7 +52,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
-- deform-noseleg-p2: NOT RUN - 38fdd3d5a never reached origin (polled 13:40-15:40Z; claude/deform-noseleg-wip stayed at 3519924c4). Send it again once pushed -> claude/ci-results-deform-noseleg-p2
+- reds-ws189-k-1 (* A0 REDS) 2d8c8e22e [build]: _obstacle_check with AEROK 1/2/3: GATE OBSTACLE FAIL on all three, the same one row (beam: a hull node 0.06 m over the deck); the three logs are identical but for one timing line -> claude/ci-results-reds-ws189-k-1
 - reds-ws189-3ab (* A0 REDS) 2d8c8e22e: A (cut 579fb232f) vs B (WS-189 on the cut): the SAME verdict on all 10 gates (10 FAIL each, TAXICLEAR shards FAIL/FAIL/FAIL/PASS both); same FAIL rows on 8 gates; OBSTACLE differs (A: the wall rebound row; B: the beam row); DMGLOOK's 2 rows differ but are wall-clock rows (flagged) -> claude/ci-results-reds-ws189-3ab
 - reds-rb3b-1 (* A0 REDS) 86206e6c4 [build]: REALBAND FAIL, 2 rows (pa18f, petrel42 moved: the core changed 3fce4451 -> 0db1318a). NO HELPER: all 5 spawns used; WORKER-10 ran it itself -> claude/ci-results-reds-rb3b-1
 - deform-noseleg-p  3519924c4 [build]: scardrop/scardrop2 probes exit 0; GATE DMGSCAR: FAIL (2 of 111); the scar check re-run whole (scar_full.log): the 2 FAIL rows are '1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar' and '4L the live trail: strokes on the page from 1.267 s, the seal at 1.383 s ...' (word for word in the summary) -> claude/ci-results-deform-noseleg-p
