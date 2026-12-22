@@ -1,4 +1,4 @@
-job a0-hp-5 @ a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
+job a0-hp-5 @ a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -20,6 +20,10 @@ the gates' own lines:
 the gates' own lines:
    GATE ROCKDARK: PASS
 
+== L05: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L05.sh | start 2026-12-22T01:09:31Z | end 2026-12-22T01:09:31Z rc=0
+the gates' own lines:
+      NONE
+
 ==== ROWS (this runner's reading: verdicts only from each gate's own GATE lines; no GATE line = NO VERDICT with the reason) ====
 
 -- L01: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L01.sh | end 2026-12-22T01:09:14Z rc=0
@@ -34,6 +38,9 @@ the gates' own lines:
 -- L04: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L04.sh | end 2026-12-22T01:09:28Z rc=0
    ROCKDARK: PASS
 
+-- L05: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L05.sh | end 2026-12-22T01:09:31Z rc=0
+   (no GATE line) exit codes: exit 1, exit 0; last lines: } | Node.js v22.23.5 | Mist scopes: selected veil/cloud/card/off paths, unchanged atlas layout, uniforms and no duplicate density library passed.
+
 ==== L01 ====
 (no gate sections: probe output, see the log)
 
@@ -47,4 +54,7 @@ the gates' own lines:
 ROCKDARK       PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== L05 ====
+(no gate sections: probe output, see the log)
 
