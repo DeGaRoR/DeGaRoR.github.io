@@ -1,0 +1,10 @@
+DONE reds-podpv-1: GATE POD: PASS
+
+ref c7c499b034db4481ad085e8858eb5ae88ebe5d96 (claude/reds-hp3pod), HEAD checked. OUT=ci/reds-podpv-1 bash ci/reds-hp3/podpv.sh from the repo root (side-run beside the box queue, nice -n 19): PHYSICS_V set to 10 in src (uncommitted), built here (never pushed), GATE POD at K=1 (the aerok.js preload), then git checkout -- flyDiy. Only ci/reds-podpv-1/ is pushed: run.log, k1.log, build.log.
+
+== 4695:const PHYSICS_V = 10;
+== every GATE line (k1.log):
+  GATE POD: PASS
+== every "no pod" row, word for word (k1.log):
+== every FAIL row (k1.log):
+== tree after (git status --short flyDiy, tracked):

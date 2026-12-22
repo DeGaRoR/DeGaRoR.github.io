@@ -1,0 +1,11 @@
+origin/master 8dec759d6 (fetched at job start)
+job: reds-podpv-1
+ref: c7c499b034db4481ad085e8858eb5ae88ebe5d96
+sha: c7c499b034db4481ad085e8858eb5ae88ebe5d96
+start: 2026-12-22T08:06:14Z
+nproc: 4
+node: v22.23.5
+cmd: [ "$(git rev-parse HEAD)" = c7c499b034db4481ad085e8858eb5ae88ebe5d96 ] || exit 9; OUT=ci/reds-podpv-1 nice -n 19 bash ci/reds-hp3/podpv.sh; O=ci/reds-podpv-1; { echo "DONE reds-podpv-1: $(grep -m1 "^GATE POD" $O/k1.log || echo "NO VERDICT (no GATE POD line in k1.log)")"; echo; echo "ref c7c499b034db4481ad085e8858eb5ae88ebe5d96 (claude/reds-hp3pod), HEAD checked. OUT=ci/reds-podpv-1 bash ci/reds-hp3/podpv.sh from the repo root (side-run beside the box queue, nice -n 19): PHYSICS_V set to 10 in src (uncommitted), built here (never pushed), GATE POD at K=1 (the aerok.js preload), then git checkout -- flyDiy. Only ci/reds-podpv-1/ is pushed: run.log, k1.log, build.log."; echo; echo "== $(grep -m1 "PHYSICS_V" $O/run.log)"; echo "== every GATE line (k1.log):"; grep -E "^GATE " $O/k1.log | sed "s/^/  /"; echo "== every \"no pod\" row, word for word (k1.log):"; grep -E "no pod" $O/k1.log | sed "s/^/  /"; echo "== every FAIL row (k1.log):"; grep -E "FAIL" $O/k1.log | grep -v "^GATE " | sed "s/^/  /"; echo "== tree after (git status --short flyDiy, tracked):"; git status --short --untracked-files=no flyDiy | sed "s/^/  /"; } > $O/summary.txt
+exit: 0
+end: 2026-12-22T08:09:14Z
+out: claude/ci-results-reds-podpv-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
