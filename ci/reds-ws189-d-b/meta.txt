@@ -1,0 +1,11 @@
+job: reds-ws189-d-b
+ref: f7709d8b3f1d2a5d9f9bae3fcaf370f35d2dc087
+HEAD (checked out, detached): f7709d8b3f1d2a5d9f9bae3fcaf370f35d2dc087
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T17:11:19Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  echo "### run by WORKER-10 itself (no helper: all 5 spawns used), side by side with d-a, its own worktree"; OUT=ci/reds-ws189-d-b VS="2 4" DS="1.0 1.25 1.5 1.75 2.0" bash ci/reds-ws189/dsweep.sh; cat ci/reds-ws189-d-b/sweep.txt
+runner: WORKER-10 (cloud), node only
