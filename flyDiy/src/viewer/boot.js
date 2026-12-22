@@ -443,6 +443,13 @@
     // fired early (the harness's immediate stub): no verdict and NO re-arm -
     // an immediate timer that re-armed itself would recurse without end
     if (t - B._watchArmed < 1900) return;
+    // WS-525 (22 Dec, the box's 3080 at 4 threads): A LATE TICK IS A BUSY PAGE, NOT A HUNG ONE. A program first used at a draw
+    // links SYNCHRONOUSLY (ANGLE's D3DCompile: the ground's four took 34-52 s each, WS-445): the main thread is held, no step can
+    // land and this 2 s timer wakes ~50 s late - it then read 50 s of 'silence' and lifted the cover onto a half-built, frozen
+    // world. A tick more than 5 s late (the page visible) is progress; a true idle hang never makes a late tick and is caught as
+    // before, and five times the hard timeout stays the last resort whatever happens
+    const late = t - B._watchArmed - 2000;
+    if (late > 5000 && !(typeof document !== 'undefined' && document.hidden)) { rec('held', { ms: Math.round(late) }); progress(); }
     // a 9 s block is a normal step on a slow machine: the button is a safety
     // valve, not a verdict - it shows at 14 s of silence, the overlay gives up
     // at 30 s of silence or 2 min in all
@@ -453,7 +460,11 @@
     const k = (typeof window !== 'undefined' && window.GFX && window.GFX.soft && window.GFX.soft()) ? 20 : 1;
     const idle = (B.opt.idle || 30000) * k, hard = (B.opt.hard || 120000) * k, skipAt = (B.opt.skipAt || 14000) * k;
     if (t - B.lastEvent >= skipAt || t - B.opt.t0 >= 45000) { const b = $('bootSkip'); if (b) b.hidden = false; }
-    const compiling = B._shaderT && t - B._shaderT < idle;   // G567: a moving shader count is not a stuck boot
+    // WS-525: a program still linking anywhere (the app's B.pendingPrograms: KHR_parallel_shader_compile, never blocks) is the
+    // driver at work: alive, the hard timeout waits (the 5x cap ends a link that never finishes)
+    let pend = false; if (typeof B.pendingPrograms === 'function') { try { pend = !!B.pendingPrograms(); } catch (e) {} }
+    if (pend) armWatch();
+    const compiling = pend || (B._shaderT && t - B._shaderT < idle);   // G567: a moving shader count is not a stuck boot
     // G1995 (HW-COVERAGE): THE HARD TIMEOUT WAITS FOR A CHAIN THAT STILL MOVES. The user's GTX 1660 Ti laptop loaded the garage
     // in 120-137 s, every step landing: the 120 s timeout lifted the screen mid-chain (train 35: before first light, the
     // loop never started - 0 frames; train 36: the shed shown half-built at 8 fps while the chain compiled under it). A
