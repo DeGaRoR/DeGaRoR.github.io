@@ -1,5 +1,5 @@
-RUNNING a0-cut3-3: L04 of L25 started 2026-12-22T20:30:16Z
-counts: PASS 14 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 98 of 123
+RUNNING a0-cut3-3: L05 of L25 started 2026-12-22T20:30:19Z
+counts: PASS 27 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 85 of 123
 
 == one row per gate (verdict from its own GATE line):
   NIGHTVISIBILITY  | PASS   [L04.log]
@@ -16,19 +16,19 @@ counts: PASS 14 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   SCENERY          | PASS   [L04.log]
   ENGINE           | PASS   [L04.log]
   PERFBENCH        | PASS   [L04.log]
-  MISSIONLIVE      | (not run yet, line 5)
-  PANEL            | (not run yet, line 5)
-  GENPAIRS         | (not run yet, line 5)
-  WIRES            | (not run yet, line 5)
-  PROPFIT          | (not run yet, line 5)
-  WORKBENCH        | (not run yet, line 5)
-  TECH             | (not run yet, line 5)
-  ANIMALS          | (not run yet, line 5)
-  FLAPS            | (not run yet, line 5)
-  PLOTQUERY        | (not run yet, line 5)
-  FLOATLETTERS     | (not run yet, line 5)
-  GEO              | (not run yet, line 5)
-  BUILD            | (not run yet, line 5)
+  MISSIONLIVE      | PASS   [L05.log]
+  PANEL            | PASS   [L05.log]
+  GENPAIRS         | PASS   [L05.log]
+  WIRES            | PASS   [L05.log]
+  PROPFIT          | PASS   [L05.log]
+  WORKBENCH        | PASS   [L05.log]
+  TECH             | PASS   [L05.log]
+  ANIMALS          | PASS   [L05.log]
+  FLAPS            | PASS   [L05.log]
+  PLOTQUERY        | PASS   [L05.log]
+  FLOATLETTERS     | PASS   [L05.log]
+  GEO              | PASS   [L05.log]
+  BUILD            | PASS   [L05.log]
   DEPOSITCOST      | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _depositcost_check.js:92 verdict(r.tN < 0.5 * r.tO) on timed work
   FARSLOTS         | (not run yet, line 6)
   LIVERYSTICKERS   | (not run yet, line 6)

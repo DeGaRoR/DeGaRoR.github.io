@@ -1,0 +1,405 @@
+=== PLOTQUERY ===
+PLOTQUERY: PASS 17279 exact public cover queries; polygon checks 1000 vs 460500
+GATE PLOTQUERY: PASS
+=== FLAPS ===
+GEN : clean CLmax=1.53 Vs=17.6 | flapped CLmax=2.09 Vs=15.0 | ratio=0.856 | drag x3.45
+AP servo: flap after 1 s = 0.200 (rate 0.2/s) | full at t=5 s
+GATE FLAPS: PASS
+=== ANIMALS ===
+6 animals, 10 levels, 34 clips, 26,268 base triangles
+GATE ANIMALS: PASS
+=== GEO ===
+=== GEO ===
+  selftest caught  a clean synthetic bin passes (no false positive)
+  selftest caught  a raw body under a .gz.bin name
+  selftest caught  a gzip body under a plain .bin name
+  selftest caught  two gzip streams in one file
+  selftest caught  decoded bytes that are not the as-is bytes
+  selftest caught  a part header nv the manifest does not carry
+  selftest caught  a manifest len the layout disagrees with
+  selftest caught  bytes no part claims
+  selftest caught  a slice outside the file
+  media/geo: 673 bins, 673 decoded; 673 manifest records, 673 layout-checked
+  wire 70.52 MiB (one gzip stream each) -> as-is 107.20 MiB decoded (65.8 %)
+GATE GEO: PASS
+=== BUILD ===
+ok     the shelf published window.GARAGE_SPEC
+  ok     the shelf has an update door
+  ok     the stock spec carries derived nulls (78)
+  ok     the envelope is tagged flydiy-build
+  ok     the envelope stamps the spec version
+  ok     the envelope carries the plaque and the logbook beside the spec
+  ok     ...and NOT inside it — a result is not a design decision
+  ok     every derived null comes back a null, same paths
+  ok     P -> cageToSpec -> cageFromSpec is identity
+  ok     ...and the layer keys ride through, not just the cage ones
+  ok     there are stock designs to check (6)
+  ok     every stock design loads exactly as its preset applied
+  ok     negative: the un-baked preset keys alone do NOT reproduce it
+  ok     the shelf lists all 6 of them
+  ok     the page declares at least one full build
+  ok     cessna 172: the build declares sections, never a cage
+  ok     piper cub: the build declares sections, never a cage
+  ok     jodel D112: the build declares sections, never a cage
+  ok     chinook: the build declares sections, never a cage
+  ok     every declared build is a listed stock design
+  ok     cessna 172: its engine rides through (a65_sensenich74)
+  ok     cessna 172: its wing rides through
+  ok     cessna 172: its paint and registration ride through
+  ok     cessna 172: its finish rides through
+  ok     piper cub: its engine rides through (a65_sensenich74)
+  ok     piper cub: its wing rides through
+  ok     piper cub: its paint and registration ride through
+  ok     piper cub: its finish rides through
+  ok     jodel D112: its engine rides through (a65_sensenich74)
+  ok     jodel D112: its wing rides through
+  ok     jodel D112: its paint and registration ride through
+  ok     jodel D112: its finish rides through
+  ok     chinook: its engine rides through (rotax582_ivo)
+  ok     chinook: its wing rides through
+  ok     chinook: its paint and registration ride through
+  ok     chinook: its finish rides through
+  ok     a partial sectioned file keeps the controls IT carried
+  ok     ...and its propeller
+  ok     ...and its systems
+  ok     ...and its bracing
+  ok     ...and its sectioned name and registration
+  ok     ...and the cage it actually carried
+  ok     a pre-G3 flat spec still lifts into sections
+  ok     ...carrying its name
+  ok     a cage-only file loads as a whole spec, not a fragment
+  ok     ...still carrying its cage
+  ok     ...with the derived fields still null, not frozen
+  ok     the name and registration survive a build
+  ok     ...and the paint you chose
+  ok     ...and the prop, the cowl and the fuel
+  ok     ...and the wing placement, which merges INSIDE the wing the join rewrote
+  ok     while the joined rows land: span is the editor's
+  ok     ...and the measured gear
+  ok     ...and the shape rides along
+  ok     explodeD never reaches the spec
+  ok     ...while a real deviation still does
+  ok     ...and an older file carrying one cannot set it either
+  ok     the unnamed working build saves with no slot name
+  ok     ...and takes the name once you give it one
+  ok     the named slot is written
+  ok     and the shelf lists it
+  ok     saving stamps the logbook stub with a build date
+  ok     the factory finish is null — a spec that says nothing gets the aeroplane its construction implies
+  ok     a spec from before the field normalises to the factory finish
+  ok     a finish rides through normalise verbatim — aeroskin.js owns which names and ranges are real, not this level
+  ok     clampSpec nulls a truthy non-object finish, the way it does the cage
+  ok     ...and leaves a real one alone
+  ok     the join writes the finish onto the build
+  ok     ...and writes the NULL, so paint can be stripped off again
+  ok     ...and says nothing at all when nothing measured it
+  ok     a changed tint is the new one
+  ok     ...and a section whose override was cleared is GONE
+  ok     ...and so is a wear that went back to zero
+  ok     and stripping the aeroplane back to the factory finish sticks
+  ok     applySpec applies the finish on every load, guarded only against a null spec
+  ok     ...and NOT only when the file happens to carry one
+  ok     both halves are published on window.CAGE_UI
+  ok     there are vintage fixtures to load (2)
+  ok     vintage build_flat_pre-v3.json loads and lands on v10
+  ok     vintage build_v7_ultralight_2026-09-05.json loads and lands on v10
+  ok     the fat build_v7_ultralight_2026-09-05.json re-saves without the aeroplane changing
+  ok     and the re-save of build_v7_ultralight_2026-09-05.json carries every row (725 of 725)
+  ok     the default aeroplane bakes to EVERY row it knows (689 keys) — a default that moves cannot move a saved design
+  ok     G3511: the opening rows are absent from a closed build (0 present) and ALL written once one section opens (12 of 12)
+  ok     G3515: the rear-pilot row is absent at 0 and written at 1
+  ok     ...cage rows and layer rows at their values, the view keys out
+  ok     deviating one layer key changes that value and adds no key
+  ok     a slim (older) file still loads: what it names it fixes, what it predates takes the default
+  ok     the migrator table carries exactly v5->v6 (the wing stations), v6->v7 (the energy vessels), v7->v8 (the rod taper), v8->v9 (the boom loft) and v9->v10 (the construction tile)
+  ok     v9->v10: an absent tile on an alloy spec becomes the alloy tile
+  ok     v9->v10: a chosen tile is kept over the spec's material
+  ok     v9->v10: no material at all -> the steel tube tile (the default aeroplane)
+  ok     v9->v10: a save with no cage is left alone
+  ok     v7->v8: a rod save carries its taper into boomLen (2.99 -> 4.45)
+  ok     v7->v8: a lofted taper is left alone
+  ok     v7->v8: twin booms are left alone
+  ok     v7->v8: absent keys read as the cage defaults (4.584)
+  ok     v8->v9: a lofted twin boom's diameter and taper become its four sizes (0.2/0.3 -> 0.1/0.15)
+  ok     v8->v9: a rod twin boom stays round
+  ok     v8->v9: a save without the pair is left alone
+  ok     sense: a counter-rotating pair keeps both hands through resolveSpec
+  ok     sense: absent reads as +1
+  ok     sense: anything but -1 is +1
+  ok     a v3 spec walks 3 then 4, in order
+  ok     ...and lands stamped v10
+  ok     ...and a migrator saw the RAW old shape (its rename took)
+  ok     a current spec walks nothing
+  ok     an old vintage is stamped current even with an empty table
+  ok     a FUTURE spec keeps its claim — this build does not lie about understanding it
+  ok     the plaque setter stores the certificate
+  ok     the certificate rides in the envelope, beside the spec, sheets and all
+  ok     loading hands the certificate to the bench, exactly once
+  ok     ...and only AFTER the loaded spec was applied — the storm is over
+  ok     a build saved without a certificate loads with none
+  ok     G116/G213: naming the surface default out loud changes nothing
+  ok     G213: a saved "wood" wing reads as fabric over wood
+  ok     G116: a carbon wing moves the wing ledger
+  ok     G116: the fuselage and the tail (its own construction named) moved by an order less than the wing (the gauge follows the gross)
+  ok     L2a: a silent tail follows the chosen carbon wing; a named one keeps its own
+  ok     G116: a stiffer (carbon) wing relieves the bracing - it does not grow and falls by at most 10 % of its mass (25.341 -> 23.999 kg)
+  ok     G116: the engines did not move
+  ok     G116: the gear re-rig is an order smaller than the wing change
+  ok     G116: a carbon fin moves the tail ledger
+  ok     G116: ...and the wing's and the fuselage's by an order less (the gauge)
+  ok     G116: an unknown material falls back to the aeroplane's own
+  ok     G116: the price moves the way the material table says
+  ok     G117: the same members exist either way
+  ok     G117: fuselage members move only by the aeroplane-level rescale
+  ok     G117: the wing members split into structure (material) and bracing (aeroplane) and nothing else — 56/8/0
+  ok     G117: the wing k moves by exactly the material table's own ratio
+  ok     G117: the damping follows the same material
+  ok     G117: naming the global changes no member at all
+  ok     writing pax:0 explicitly is the same aeroplane as not writing it
+  ok     pax 9 in a two-seater loads exactly one passenger, not nine (80.8 kg)
+  ok     a passenger weighs 80 kg (80.8)
+  ok     a passenger does not move the CG — the seat rows are collapsing onto one frame again, which is what made a full cabin load like a solo one (moved 102 mm)
+  ok     side4: three passengers weigh 240 kg (242.1)
+  ok     side4: filling the cabin does not move the CG AFT — the back row is being billed onto the front frame
+  ok     tandem4: three passengers weigh 240 kg (238.5)
+  ok     tandem4: filling the cabin does not move the CG AFT — the back row is being billed onto the front frame
+  ok     measured seat stations change where people sit, not how much they weigh (-0.9 kg)
+  ok     billing the people at their seats instead of the cabin pillars moves the CG FORWARD by their lever: expected 74 mm, got 78 mm — a pillar is not a chair
+  ok     the seat lever is arithmetic the builder can check: expected +92 mm, got +98 mm
+  ok     a malformed seatsX is ignored — the pillar rule stands
+  ok     single still builds with 1 aboard (437.2 kg, cg 0.7124)
+  ok     tandem2 still builds with 2 aboard (540.7 kg, cg 0.8438)
+  ok     side2 still builds with 2 aboard (549.5 kg, cg 0.7331)
+  ok     cabin.seats 6 on a side2 resolves to six seats (6)
+  ok     two filled seats weigh 160 kg wherever they are (161.2 / 161.4)
+  ok     the same two passengers in different seats are a different balance: expected +95 mm, got +97 mm
+  ok     the loading numbers are read off the occupancy list (occupants 3, crew 1, pax 2)
+  ok     the pilot is aboard whatever the list says — a seat 0 in the first place is ignored
+  ok     a list longer than the seats is cut to the seats (6)
+  ok     a malformed occupancy list reads as "the first N seats", never as a jump
+  ok     pilots + pax without a list is the first N seats, exactly as before
+  ok     the logbook counts its flights (built 2026-12-22 · 2 flights · 0.25 h)
+  ok     and ACCRUES them: 294 + 600 s is 0.25 h (built 2026-12-22 · 2 flights · 0.25 h)
+  ok     the arrival's own clock is on its row
+  ok     the landing run rides the row
+  ok     a refused flight is still a row
+  ok     a row from before the clock is still a flight (built 2026-12-22 · 3 flights · 0.25 h)
+  ok     ...and does not poison the total to NaN (built 2026-12-22 · 3 flights · 0.25 h)
+  ok     the clock, the date and the run all ride the save envelope
+
+GATE BUILD: PASS
+=== WORKBENCH ===
+20 workbench row(s), 6 skill(s)
+GATE WORKBENCH: PASS
+=== WIRES ===
+the stock build: stab skin steel, tail brace wires 6.02 m, billed 0.0241 m2
+  ok     1. the stock (fabric) stab pays its four wires, the old sum: length x wireD x 1.0
+  ok     1. ...and genTailBraced says so
+  ok     2. a alloy stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a alloy stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     2. a carbon stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a carbon stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     2. a glass stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a glass stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     3. the row "none" on a fabric stab takes them off, and nothing else
+a biplane: flying / landing wires 25.12 m; truss 0.1459 m2 round, 0.0806 streamline
+  ok     4. the biplane has its wires (25.1 m)
+  ok     4. streamline wires take (cdRound - cdStream) x length x wireD off the truss, the struts untouched
+  ok     4. a round cable is the Cd 1.0 it always was
+  ok     4. ...the structure the same
+  ok     4. the resolved spec states it only when set
+  ok     5. clampSpec deletes anything but the stated values (absent = the default)
+  ok     5. the stock spec carries no tail.brace
+  ok     5. genStolCageOff drops the two rows at 0
+  ok     5. ...and keeps them when set
+  ok     6. the bench certificate (benchFingerprint): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the certificate rule (certStrip -> certMajorOf): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the procurement (procureFp): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the procurement, first scheme (procureFpP1): wireSection null and tail.brace null hash as the absent keys (ebad83e1)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the Tiger Moth, Stearman and Camel cards state streamline wire (their bpWireSec row: tigermoth stearman camel)
+GATE WIRES: PASS
+=== PROPFIT ===
+the stock: 2-blade wood 1.88 m on 48.5 kW; design top speed 156 km/h, cut for 156, efficiency there 0.744; Tstatic 1202 N, kV2 0.1964 (it was 0.1941), redline speed 156
+  ok     1. the stock keeps its class's static thrust to the bit (1201.9 N)
+  ok     1. ...and its thrust within 5 % of the old curve from standing to its top speed (worst 0.5 %)
+  ok     1. the def flies the fitted numbers (params.prop)
+  ok     2. at the design speed the thrust is the actuator disc's at the blade's efficiency
+  ok     2. ...an efficiency of 0.744 there (wood: 0.70-0.76, under the blade's own 0.79)
+  ok     3. alu blades stand as the wooden ones do
+  ok     3. ...and deliver 6.4 % more thrust power at their design point (the blade efficiencies' ratio: 6.3 %)
+  ok     3. carbon blades stand as the wooden ones do
+  ok     3. ...and deliver 6.4 % more thrust power at their design point (the blade efficiencies' ratio: 6.3 %)
+  ok     4. the stock: the law stays within 3 % of the disc's thrust from standing to 1.5 x its design speed (worst 1.000)
+a slow one: design top speed 105 km/h; Tstatic 1368 N (its class: 1202)
+  ok     4. a slow aeroplane: the law stays within 3 % of the disc's thrust from standing to 1.5 x its design speed (worst 1.031)
+  ok     4. the draggy airframe's design top speed is the lower one (105 against 156 km/h)
+  ok     4. ...and its static thrust is at least its class's
+  ok     4. a faster one (IO-360, metal): the law stays within 3 % of the disc's thrust from standing to 1.5 x its design speed (worst 1.003)
+  ok     5. a standard propeller's redline speed is its aeroplane's design top speed (156 km/h)
+  ok     5. flat out at the redline speed the shaft turns its rated 2300 rpm (2300.0)
+  ok     5. ...and 2116 standing (staticK, as ever)
+  ok     5. past it the tachometer stays on the redline
+  ok     5. below the redline speed the thrust is the law's own, to the bit
+  ok     5. past it the thrust is held (555 N of the law's 625 at 195 km/h)
+  ok     5. a lower rpm limit (0.92 of rated) holds it sooner (757 against 903 N at 140 km/h)
+  ok     5. flown past the redline speed at full throttle the shaft reads 2300 rpm (rated 2300)
+  ok     6. standing: climb 1335 > standard 1202 > cruise 1058 N
+  ok     6. cut for: climb 133 < standard 156 < cruise 172 km/h
+  ok     6. the climb propeller meets its redline before the top speed (125 of 156), the cruise one never in level flight (179)
+a governed one: r1830_hs23e50 (895 kW, 2 wood blades, D 3.40 m); design top speed 375 km/h; static cap 16977 N, efficiency at the top speed 0.770
+  ok     7. a governed propeller (r1830_hs23e50) carries the disc law (params.prop.cs) and no redline speed
+  ok     7. its static cap is fm 0.65 x the blade-count factor of the ideal (16977 N, under the disc's own 22321)
+  ok     7. standing, the sim pulls the cap (16977 N)
+  ok     7. ...and at every speed to 1.3 x its top speed the thrust is min(cap, the disc's) (worst 2.2e-16)
+  ok     7. its efficiency climbs with the speed and stays under the blade's 0.79 (0.780 at 1.3 x the top speed)
+  ok     7. the published quadratic is the estimate through the disc at 0.4 x and 1 x the design top speed
+  ok     7. ...and the def carries it (params.prop.Tstatic, kV2)
+  ok     7. in thin air (3000 m) it pulls less at the same speed (6753 against 8078 N at 300 km/h)
+  flown at 300 km/h, full throttle: thrust 8078 N (the disc in that air: 8078)
+  ok     7. flown at full throttle the thrust is the disc's (within 2 %: the spool and the step's own speed)
+  ok     7. its governor holds the rated 1517 rpm standing and at the top speed
+  ok     7. the R-1830 / Hamilton Standard 23E50 row is governed
+  ok     7. a fixed-pitch build carries no disc law
+  (no unpowered build from the stock spec: row 7b not read)
+  ok     8. the built spec rebuilds the same propeller
+GATE PROPFIT: PASS
+=== FLOATLETTERS ===
+12 checks
+GATE FLOATLETTERS: PASS
+=== MISSIONLIVE ===
+62 checks, 0 failed
+GATE MISSIONLIVE: PASS
+=== TECH ===
+ok   every option of every covered table has a segment (140 options, 24 groups)
+  ok   every row of the table names an option that exists
+  ok   every segment is 1, 2 or 3
+  ok   three segments, by the user's names (§R), each with options
+  ok   the reason's words  [Machine shop: Sheets and bolts]
+  ok   the gear types are clampSpec's (each kept, an unknown rewritten into the list)
+  ok   the canopy styles are clampSpec's
+  ok   a powertrain family opens with its first engine; an unknown key is never greyed
+  ok   intCons: the join's fuselage materials, in its order  [["carbon","tubeFabric","wood","alloy","aluTube","glass","softShell"]]
+  ok   the surfaces' rows (fin / stab): "as the aeroplane", then the join's CONS4  [["carbon","steel","fabric","alloy","aluFabric","glass","fabricAlu"]]
+  ok   wgCons: the surfaces' stops and the foot-launch D-tube (the wing only)
+  ok   glazeMat and fairCons: the join's lists
+  ok   canopy: the fourth tile is the bubble (the join's rule)
+  ok   engMount: the wing nacelles (the fourth) are the twin
+  ok   intCons: the row's 7 options, one key each
+  ok   wgCons: the row's 9 options, one key each
+  ok   w2Cons: the row's 9 options, one key each
+  ok   finCons: the row's 8 options, one key each
+  ok   stCons: the row's 8 options, one key each
+  ok   glazeMat: the row's 4 options, one key each
+  ok   canopy: the row's 4 options, one key each
+  ok   fairCons: the row's 3 options, one key each
+  ok   engMount: the row's 9 options, one key each
+  ok   engPower: the row's 3 options, one key each
+  ok   engPreset: every catalogue engine reads its registry row's segment, the custom engine none (55 options)
+  ok   cw_material: every blade material through CAGE_JOIN_PROP_MATS, in step with the cowl page's list  [["prop:wood","prop:wood","prop:alu","prop:carbon","prop:carbon","prop:carbon","prop:maple","prop:walnut"]]
+  ok   the validated Cub reads segment 1  [1 by mat:tubeFabric, eng:a65_sensenich74, prop:wood, pitch:standard, fit:basic, elec.battery:lead, elec.alternator:gen20, elec.starter:yes, elec.vac:venturi, av.com:compact, av.xpdr:none, av.nav:none, av.gps:none, gear:taildragger, susp:bungee, glaze:acrylic, canopy:screen, fuel:avgas100LL]
+  ok   the validated Jodel reads segment 1  [1 by mat:wood, eng:a65_sensenich74, prop:wood, pitch:cruise, fit:basic, elec.battery:lead, elec.alternator:gen20, elec.starter:yes, elec.vac:venturi, av.com:compact, av.xpdr:none, av.nav:none, av.gps:none, gear:taildragger, susp:oleo, glaze:acrylic, canopy:screen, fuel:avgas100LL]
+  ok   the validated Cessna 172 reads segment 2  [2 by mat:alloy, elec.alternator:alt60, elec.vac:pump, av.xpdr:modeS, av.nav:vor, gear:tricycle]
+  ok   the validated Cessna STOL reads segment 3  [3 by av.gps:flatPair, kit:stol]
+  ok   the validated Cessna floats reads segment 2  [2 by mat:alloy, eng:o540_hartzell, elec.alternator:alt60, elec.vac:pump, av.xpdr:modeS, av.nav:vor]
+  ok   the validated twin floatplane reads segment 2  [2 by cfg:twin]
+  ok   TECH_DESIGNS = every build file re-derived (techKeysOfSpec; --emit prints it)
+  ok   the story's starter (builds/rufus_2026-10-18_certified.json) reads segment 1  [[]]
+  ok   the client's Cub as it arrives (T2) reads segment 1
+  ok   T2's checklist finishes inside segment 1 (a Jabiru, flaps, the basic panel: a battery for lights)
+  ok   the stage is the MAX of the options used: carbon 3, a twin 2, a GPS 3, a tricycle 2, a bubble 2, the STOL kit 3, an empty spec 1
+  ok   computed, never stored: reading a spec's stage leaves it byte for byte
+  ok   a career without a machine shop (the dev career, every career before this): no `tech`, nothing masked
+  ok   a new story career opens its machine shop at segment 1 ({ seg: 1, entries: [] })  [{"seg":1,"entries":[]}]
+  ok   the save round trip keeps it (careerNormalise)
+  ok   careerNormalise: the segment clamped to 1-3, the entries to the table's keys, once each
+  ok   careerTechAllows at segment 1: steel tube yes, aluminium no, a turbine no, an unknown key yes
+  ok   an entry (§4.2, a finer key) opens that option alone
+  ok   careerTechUnlock: on a clone, never down, refused without a machine shop
+  ok   an occasion may stand one segment above (§4.4), no more
+  ok   the sandbox: no machine shop, every option allowed
+  ok   the catalogue of the sandbox and of a career without one: every model, as before
+  ok   the used market of the sandbox and of a career without one: unfiltered, as before
+  ok   app.js: the machine shop reaches the editor only behind CAREER_DEV (techMaskSync; the story card and the editor's open)
+  ok   the story's hand-over: storyMaskNote calls TECH_MASK.tutorial, the editor exposes it
+  ok   design_flow.js: the tiles, the seed pill and the relight signature read the mask
+  ok   no machine shop (the sandbox): the editor touches nothing
+  ok   segment 1: EXACTLY the above-segment options greyed, row by row (12 rows, 68 options greyed)
+  ok   the reason IN the option ("aluminium · Machine shop: Sheets and bolts"), the open ones' words untouched  [aluminium · Machine shop: Sheets and bolts]
+  ok   the reason written UNDER each greyed row (nothing hover-only), no line under a row with nothing greyed  [Machine shop: Sheets and bolts / Composite and electronics]
+  ok   a row the mask does not read is untouched
+  ok   the rows themselves stay open (the player's own options are not above)
+  ok   idempotent: a second pass writes the same (the reason not doubled)
+  ok   segment 3: nothing greyed, every option's own words back
+  ok   the story's lock wins while it holds (T0): the mask yields, the tutorial mode kept
+  ok   the lock lifted: the mask applies again
+  ok   a part already above the segment (an occasion's aluminium): the row held, the reason under it  [Machine shop: Sheets and bolts: yours to fly as it is, not to modify]
+  ok   back to steel tube: the row free again
+  ok   an entry opens its option alone (aluminium yes, aluminium tube no)
+  ok   the design tiles at segment 1: construction (composite, aluminium, aluminium tube, glassfibre), electric and turbine, the twin (and the push-pull, the three, the four), the tricycle (and the monowheel), the boat hull (HULL-B1: segment 2), the bubble, the trailing-link oleo (WILGA-GEAR) - and nothing else
+  ok   a tile's reason is the segment it needs  [Machine shop: Sheets and bolts]
+  ok   segment 3: no tile greyed
+  ok   no machine shop: no tile greyed, no signature, every row as it was
+  ok   the makers at segment 1: the Cub and the Jodel (the metal Cessna and the twin floatplane wait for segment 2)  [["scout","pinson"] / ["scout","pinson","meridian","tern"]]
+  ok   a model's keys are exact against its spec (procureSpec over the build file), every option value (57 combinations)
+  ok   an option above the segment: the Cub's IFR panel waits for segment 2
+  ok   a maker refuses a model above the segment, with the reason  [Machine shop: Sheets and bolts: not in your machine shop yet]
+  ok   a model inside the segment is not refused by the machine shop  [ok]
+  ok   a career seed whose raw used market lists an above-segment aeroplane (to filter)
+  ok   the used market at segment 1: the listings at or below it, the others filtered (2 of 3)
+  ok   at segment 3: the whole market
+  ok   an above-segment listing cannot be bought (not on the career's market)  [used:0:0 is not for sale (sold, or the market has moved on)]
+  ok   the story's three occasions still listed at T7, segment 1 (occ:fabric4, occ:jodel, occ:cub)
+  ok   the fabric 4-seater (the metal Cessna until authored) is an occasion one segment above: listed by its flag
+  ok   the same aeroplane without the occasion flag is not listed at segment 1
+all tech rows hold
+GATE TECH: PASS
+=== PANEL ===
+GATE PANEL: PASS
+=== GENPAIRS ===
+ok  stock              nodes   95 beams  399
+ok  tricycle           nodes   95 beams  399
+ok  pusher             nodes   91 beams  387
+ok  wingTop            nodes   91 beams  387
+ok  twinBoom           nodes  122 beams  524
+ok  vtail              nodes   58 beams  223
+ok  biplane            nodes  169 beams  768
+ok  floats             nodes  122 beams  490
+ok  pusher+tricycle    nodes   91 beams  387
+ok  wingTop+tricycle   nodes   91 beams  387
+ok  twinBoom+tricycle  nodes  121 beams  520
+ok  vtail+tricycle     nodes   58 beams  223
+ok  twinBoom+floats    nodes  148 beams  611
+ok  biplane+tricycle   nodes  169 beams  768
+ok  pusher+twinBoom    nodes  118 beams  512
+ok  vtail+floats       nodes   85 beams  314
+ok  biplane+pusher     nodes  165 beams  762
+GATE GENPAIRS: PASS
+
+──────── summary ────────
+PLOTQUERY PASS     2.6 s
+FLAPS     PASS     2.0 s
+ANIMALS   PASS     1.9 s
+GEO       PASS     0.8 s
+BUILD     PASS     1.3 s
+WORKBENCH PASS     0.0 s
+WIRES     PASS     0.7 s
+PROPFIT   PASS     0.9 s
+FLOATLETTERS PASS     0.0 s
+MISSIONLIVE PASS     0.6 s
+TECH      PASS     1.3 s
+PANEL     PASS     0.9 s
+GENPAIRS  PASS     1.0 s
+total             14.0 s
+wall               7.3 s  (jobs 2)
+
+BATTERY: PASS
