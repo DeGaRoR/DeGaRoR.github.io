@@ -1,0 +1,226 @@
+[run_gates] 0/9 jobs done · running DMGLOOK 30 s
+[run_gates] 0/9 jobs done · running DMGLOOK 60 s
+[run_gates] 1/9 jobs done · running DMGFABRIC 20 s
+[run_gates] 1/9 jobs done · running DMGFABRIC 50 s
+[run_gates] 1/9 jobs done · running DMGFABRIC 80 s
+[run_gates] 1/9 jobs done · running DMGFABRIC 110 s
+[run_gates] 2/9 jobs done · running DMGSETTLE 8 s
+[run_gates] 2/9 jobs done · running DMGSETTLE 38 s
+[run_gates] 2/9 jobs done · running DMGSETTLE 68 s
+[run_gates] 2/9 jobs done · running DMGSETTLE 98 s
+[run_gates] 2/9 jobs done · running DMGSETTLE 128 s
+[run_gates] 3/9 jobs done · running DMGGLASS 23 s
+[run_gates] 3/9 jobs done · running DMGGLASS 53 s
+[run_gates] 3/9 jobs done · running DMGGLASS 83 s
+[run_gates] 3/9 jobs done · running DMGGLASS 113 s
+[run_gates] 3/9 jobs done · running DMGGLASS 143 s
+[run_gates] 4/9 jobs done · running DMGHEAL 23 s
+[run_gates] 4/9 jobs done · running DMGHEAL 53 s
+[run_gates] 4/9 jobs done · running DMGHEAL 83 s
+[run_gates] 4/9 jobs done · running DMGHEAL 113 s
+[run_gates] 4/9 jobs done · running DMGHEAL 143 s
+[run_gates] 4/9 jobs done · running DMGHEAL 173 s
+[run_gates] 4/9 jobs done · running DMGHEAL 203 s
+[run_gates] 4/9 jobs done · running DMGHEAL 233 s
+[run_gates] 4/9 jobs done · running DMGHEAL 263 s
+[run_gates] 4/9 jobs done · running DMGHEAL 293 s
+[run_gates] 4/9 jobs done · running DMGHEAL 323 s
+[run_gates] 4/9 jobs done · running DMGHEAL 353 s
+[run_gates] 5/9 jobs done · running DMGSKIN 8 s
+[run_gates] 5/9 jobs done · running DMGSKIN 38 s
+[run_gates] 5/9 jobs done · running DMGSKIN 68 s
+[run_gates] 5/9 jobs done · running DMGSKIN 98 s
+[run_gates] 5/9 jobs done · running DMGSKIN 128 s
+[run_gates] 6/9 jobs done · running DMGSKINGPU 25 s
+[run_gates] 6/9 jobs done · running DMGSKINGPU 55 s
+[run_gates] 6/9 jobs done · running DMGSKINGPU 85 s
+[run_gates] 7/9 jobs done · running DMGINTEGRITY 9 s
+[run_gates] 7/9 jobs done · running DMGINTEGRITY 39 s
+[run_gates] 7/9 jobs done · running DMGINTEGRITY 69 s
+[run_gates] 7/9 jobs done · running DMGINTEGRITY 99 s
+=== DMGINTEGRITY ===
+Broke up (the flight over at once): metal Cessna, a trunk at 30 m/s, the centreline: at 1.29 s (TPB); metal Cessna, a trunk at 30 m/s, the wing 2.5 m out: at 1.43 s (TPB); metal Cessna, a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): at 0.12 s (TPB); Cessna floats, a severe float nose-in (150 km/h, 10 m/s, 60 deg): at 0.15 s (TPB); twin floatplane, a severe float nose-in (150 km/h, 10 m/s, 60 deg): at 0.13 s (TPB)
+  64/64 checks
+GATE DMGINTEGRITY: PASS
+=== DMGSKIN ===
+  ok    app.js: the skin's break path (38 calls) runs only through brkGen / brkCage, each returning at once unless the damage state holds a broken member
+  160/160 checks
+GATE DMGSKIN: PASS
+=== DMGSETTLE ===
+(136 s; X 1 cm over / 6 under, Y 2 cm over / 25 under, debris 2 cm)
+Cub:
+  a trunk at 30 m/s, the centreline: 80 broken, 2 pieces at 15 s
+    piece CORE (96 nodes, 469.5 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.9 cm (MNTBR) - covering -39.0 cm (firewall), anything drawn -58.4 cm (cdfe3e7:cowl), fastest node 0.275 m/s
+    piece #92 (1 nodes, 7.8 kg; AXLEL): lowest node 0.0 cm (AXLEL) - covering - cm (null), anything drawn - cm (null), fastest node 0 m/s
+  ok    cub trunk-0: the crash flown finite
+  ok    cub trunk-0: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    cub trunk-0: every detached piece's lowest node on the ground ( cm; within +1 / -6)
+  ok    cub trunk-0: every detached piece's covering ON the ground, not over it ( cm; within +2 / -25)
+  ok    cub trunk-0: no island rides a loose piece (0): each went as a body
+  ok    cub trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  a trunk at 30 m/s, the wing 2.5 m out: 12 broken, 2 pieces at 15 s
+    piece CORE (93 nodes, 456.7 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -3.8 cm (WF) - covering -12.9 cm (c7d8792), anything drawn -12.9 cm (c7d8792:wing), fastest node 0.003 m/s
+    piece #48 (4 nodes, 20.6 kg; WF,WR): lowest node -0.1 cm (WF) - covering -26.5 cm (c8b95a2), anything drawn -26.5 cm (c8b95a2:wing), fastest node 0 m/s
+  ok    cub trunk-2.5: the crash flown finite
+  ok    cub trunk-2.5: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    cub trunk-2.5: every detached piece's lowest node on the ground (-0.1 cm; within +1 / -6)
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  ok    cub trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    cub trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  stand-in wheel+leg (31 points): 20/20 at rest, 20 held, its lowest drawn point -1.0..0.0 cm, the last asleep at 4.73 s
+  ok    cub wheel+leg: every drop at rest, held, on the ground
+  stand-in eng+prop (12 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 4.44 s
+  ok    cub eng+prop: every drop at rest, held, on the ground
+  stand-in cowl (26 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.2 s
+  ok    cub cowl: every drop at rest, held, on the ground
+  stand-in spinner (25 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.99 s
+  ok    cub spinner: every drop at rest, held, on the ground
+  stand-in pane (18 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.6 s
+  ok    cub pane: every drop at rest, held, on the ground
+Jodel:
+  a trunk at 30 m/s, the centreline: 32 broken, 2 pieces at 15 s
+    piece CORE (102 nodes, 464.1 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.4 cm (TW) - covering 32.0 cm (body), anything drawn 12.2 cm (woodFrame), fastest node 0.164 m/s
+    piece #97 (13 nodes, 5.6 kg; FIN,VF,VR,VX): lowest node -0.0 cm (VX) - covering -3.7 cm (c9aa4b0), anything drawn -4.1 cm (c9aa2ab:hinge), fastest node 0 m/s
+  ok    jodel trunk-0: the crash flown finite
+  ok    jodel trunk-0: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    jodel trunk-0: every detached piece's lowest node on the ground (-0.0 cm; within +1 / -6)
+  ok    jodel trunk-0: every detached piece's covering ON the ground, not over it (-3.7 cm; within +2 / -25)
+  ok    jodel trunk-0: no island rides a loose piece (0): each went as a body
+  ok    jodel trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  a trunk at 30 m/s, the wing 2.5 m out: 17 broken, 2 pieces at 15 s
+    piece CORE (102 nodes, 464.1 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.3 cm (TW) - covering 32.1 cm (body), anything drawn 30.7 cm (cb9c2cc:access), fastest node 0.445 m/s
+    piece #97 (13 nodes, 5.6 kg; FIN,VF,VR,VX): lowest node -0.0 cm (VX) - covering -3.7 cm (c9aa4b0), anything drawn -4.2 cm (c9aa2ab:hinge), fastest node 0 m/s
+  ok    jodel trunk-2.5: the crash flown finite
+  ok    jodel trunk-2.5: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    jodel trunk-2.5: every detached piece's lowest node on the ground (-0.0 cm; within +1 / -6)
+  ok    jodel trunk-2.5: every detached piece's covering ON the ground, not over it (-3.7 cm; within +2 / -25)
+  ok    jodel trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    jodel trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  stand-in wheel+leg (29 points): 20/20 at rest, 20 held, its lowest drawn point -0.8..0.0 cm, the last asleep at 6.39 s
+  ok    jodel wheel+leg: every drop at rest, held, on the ground
+  stand-in eng+prop (12 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.94 s
+  ok    jodel eng+prop: every drop at rest, held, on the ground
+  stand-in cowl (26 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.2 s
+  ok    jodel cowl: every drop at rest, held, on the ground
+  stand-in spinner (25 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.99 s
+  ok    jodel spinner: every drop at rest, held, on the ground
+  stand-in pane (18 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.6 s
+  ok    jodel pane: every drop at rest, held, on the ground
+metal Cessna:
+  a trunk at 30 m/s, the centreline: 105 broken, 5 pieces at 15 s
+    piece CORE (54 nodes, 979.9 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.8 cm (ENGL) - covering -49.1 cm (pillarCabin), anything drawn -49.1 cm (pillarCabin), fastest node 0.297 m/s
+    piece #12 (44 nodes, 56.4 kg; S3BL,S3BR,S3TL,S3TR,S4BL,S4BR): lowest node -0.2 cm (TPB) - covering -45.0 cm (taper), anything drawn -54.0 cm (cc8ccd2:access), fastest node 0.001 m/s
+    piece #97 (17 nodes, 8.9 kg; FIN,VF,VR,VX): lowest node -0.1 cm (VX) - covering -4.0 cm (c8b95a2), anything drawn -4.0 cm (c8b95a2:fin), fastest node 0 m/s
+    piece #115 (1 nodes, 13.6 kg; AXLER): lowest node 0.0 cm (AXLER) - covering - cm (null), anything drawn - cm (null), fastest node 0 m/s
+    piece #116 (1 nodes, 10.6 kg; TW): lowest node 0.0 cm (TW) - covering - cm (null), anything drawn - cm (null), fastest node 0 m/s
+  ok    metal trunk-0: the crash flown finite
+  ok    metal trunk-0: every detached piece still at 15 s (fastest 0.001 m/s)
+  ok    metal trunk-0: every detached piece's lowest node on the ground (-0.2, -0.1 cm; within +1 / -6)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+  ok    metal trunk-0: no island rides a loose piece (0): each went as a body
+  ok    metal trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  a trunk at 30 m/s, the wing 2.5 m out: 33 broken, 2 pieces at 15 s
+    piece CORE (56 nodes, 1004.1 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -1.8 cm (MNTTL) - covering -12.6 cm (c8b95a2), anything drawn -12.6 cm (c8b95a2:wing), fastest node 0.106 m/s
+    piece #12 (61 nodes, 65.4 kg; S3BL,S3BR,S3TL,S3TR,S4BL,S4BR): lowest node -0.4 cm (TPB) - covering -8.2 cm (c8b95a2), anything drawn -8.2 cm (c8b95a2:stab), fastest node 0.08 m/s
+  ok    metal trunk-2.5: the crash flown finite
+  FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+  ok    metal trunk-2.5: every detached piece's lowest node on the ground (-0.4 cm; within +1 / -6)
+  ok    metal trunk-2.5: every detached piece's covering ON the ground, not over it (-8.2 cm; within +2 / -25)
+  ok    metal trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    metal trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  stand-in wheel+leg (29 points): 20/20 at rest, 20 held, its lowest drawn point -0.9..0.0 cm, the last asleep at 6.68 s
+  ok    metal wheel+leg: every drop at rest, held, on the ground
+  stand-in eng+prop (12 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.94 s
+  ok    metal eng+prop: every drop at rest, held, on the ground
+  stand-in cowl (26 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.2 s
+  ok    metal cowl: every drop at rest, held, on the ground
+  stand-in spinner (25 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.99 s
+  ok    metal spinner: every drop at rest, held, on the ground
+  stand-in pane (18 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.6 s
+  ok    metal pane: every drop at rest, held, on the ground
+51 checks, 3 failed
+GATE DMGSETTLE: FAIL
+(exit code 1)
+=== DMGSKINGPU ===
+  ok    TF-BOUND: three's last ARRAY_BUFFER a drawer's own: no feedback draw writes a buffer bound elsewhere, and three's binding is given back - [{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true}]
+  58/58 checks
+GATE DMGSKINGPU: PASS
+[run_gates] 8/9 jobs done · running DMGWRECK 13 s
+[run_gates] 8/9 jobs done · running DMGWRECK 43 s
+[run_gates] 8/9 jobs done · running DMGWRECK 73 s
+[run_gates] 8/9 jobs done · running DMGWRECK 103 s
+[run_gates] 8/9 jobs done · running DMGWRECK 133 s
+=== DMGWRECK ===
+  ok    app.js: the wreck path (debris, the strike's drawing, the cockpit rule) only through wreckFrame, returning at once unless the damage state holds damage or an engine has seized
+  153/153 checks
+GATE DMGWRECK: PASS
+=== DMGLOOK ===
+PASS cub trunk-0 (12 s, broken 66, 219 event frames, slots 10 max 10) a. off = master: 0 record-events differ
+PASS cub trunk-0 (12 s, broken 66, 219 event frames, slots 10 max 10) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+FAIL cub trunk-0 (12 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 3.99 ms over 26 events (measure 5.3 ms once); stations {"whole":3,"unparted":6,"station":57}
+PASS cub trunk-0 (12 s, broken 66, 219 event frames, slots 10 max 10) d. the pose: 1 slots @82, 10 slots @191, 10 slots @300 - modes {"crack1":4,"stub3":2,"stub1":15}
+PASS cub trunk-2.5 (9 s, broken 10, 219 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS cub trunk-2.5 (9 s, broken 10, 219 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+FAIL cub trunk-2.5 (9 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.46 ms over 7 events (measure 7.6 ms once); stations {"whole":2,"unparted":2,"station":6}
+PASS cub trunk-2.5 (9 s, broken 10, 219 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS cub noseover (12 s, broken 18, 299 event frames, slots 1 max 1) a. off = master: 0 record-events differ
+PASS cub noseover (12 s, broken 18, 299 event frames, slots 1 max 1) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS cub noseover (12 s, broken 18, 299 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.08 ms over 7 events (measure 10.3 ms once); stations {"whole":9,"unparted":0,"station":9}
+PASS cub noseover (12 s, broken 18, 299 event frames, slots 1 max 1) d. the pose: 1 slots @78, 1 slots @219, 1 slots @360 - modes {"stub1":3}
+PASS cub taxi (7 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+PASS jodel trunk-0 (12 s, broken 26, 222 event frames, slots 1 max 1) a. off = master: 0 record-events differ
+PASS jodel trunk-0 (12 s, broken 26, 222 event frames, slots 1 max 1) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS jodel trunk-0 (12 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 1.07 ms over 4 events (measure 1.8 ms once); stations {"whole":16,"unparted":6,"station":4}
+PASS jodel trunk-0 (12 s, broken 26, 222 event frames, slots 1 max 1) d. the pose: 1 slots @81, 1 slots @191, 1 slots @300 - modes {"stub3":3}
+PASS jodel trunk-2.5 (12 s, broken 17, 219 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS jodel trunk-2.5 (12 s, broken 17, 219 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS jodel trunk-2.5 (12 s, broken 17, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.21 ms over 2 events (measure 0.8 ms once); stations {"whole":16,"unparted":0,"station":1}
+PASS jodel trunk-2.5 (12 s, broken 17, 219 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS jodel noseover (15 s, broken 5, 301 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS jodel noseover (15 s, broken 5, 301 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS jodel noseover (15 s, broken 5, 301 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.15 ms over 1 events (measure 0.7 ms once); stations {"whole":4,"unparted":0,"station":1}
+PASS jodel noseover (15 s, broken 5, 301 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS jodel taxi (9 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+PASS metal trunk-0 (18 s, broken 91, 223 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS metal trunk-0 (18 s, broken 91, 223 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS metal trunk-0 (18 s, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.96 ms over 19 events (measure 0.6 ms once); stations {"whole":34,"unparted":18,"station":39}
+PASS metal trunk-0 (18 s, broken 91, 223 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS metal trunk-2.5 (16 s, broken 27, 220 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS metal trunk-2.5 (16 s, broken 27, 220 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS metal trunk-2.5 (16 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.26 ms over 9 events (measure 0.2 ms once); stations {"whole":10,"unparted":4,"station":13}
+PASS metal trunk-2.5 (16 s, broken 27, 220 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS metal noseover (17 s, broken 11, 305 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS metal noseover (17 s, broken 11, 305 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS metal noseover (17 s, broken 11, 305 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.19 ms over 2 events (measure 0.4 ms once); stations {"whole":9,"unparted":0,"station":2}
+PASS metal noseover (17 s, broken 11, 305 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS metal taxi (10 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+(70 s)
+GATE DMGLOOK: FAIL
+(exit code 1)
+=== DMGHEAL ===
+  path B (crash -> the shed -> roll out): {"sameModel":true,"live":true,"oldRecsStale":0,"rollResets":0,"recs":135,"deadRecs":0,"deadTris":0,"cutIdx":0,"held":0,"torn":0,"healLetGo":135}
+  ok    the wing strike tore covering; the skin let go and Fly again: the fresh flight holds none of it
+GATE DMGHEAL: PASS
+=== DMGFABRIC ===
+  ok    a tear is a payload of its own (3)
+  48/48 checks
+GATE DMGFABRIC: PASS
+=== DMGGLASS ===
+         reported: noseover 0 (1 events, 13.5 s); drop6 0 (9 events, 10.9 s); stump 0 (24 events, 14.3 s)
+DMGGLASS wall: 150 s
+GATE DMGGLASS: PASS
+
+──────── summary ────────
+DMGINTEGRITY PASS   115.9 s
+DMGSKIN   PASS   133.0 s
+DMGSETTLE FAIL   135.6 s
+DMGSKINGPU PASS   106.4 s
+DMGWRECK  PASS   148.7 s
+DMGLOOK   FAIL    70.5 s
+DMGHEAL   PASS   375.1 s
+DMGFABRIC PASS   131.5 s
+DMGGLASS  PASS   149.9 s
+total           1366.6 s
+wall            1366.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

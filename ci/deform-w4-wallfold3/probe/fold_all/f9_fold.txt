@@ -1,0 +1,17 @@
+
+cub: 3 group-records with R.folded > 0
+  trunk-0: folded 626 in 3 groups: pilotWindow(spilotWindow, g27) 18; joint(sjoint, g32) 393; cloth(scloth, g35) 215
+
+jodel: 1 group-records with R.folded > 0
+  nosein: folded 69 in 1 groups: plywood(splywood, g35) 69
+
+metal: 4 group-records with R.folded > 0
+  nosein: folded 9384 in 4 groups: drawnPane(sdrawnPane, g19) 235; reveal(sreveal, g20) 456; joint(sjoint, g34) 7628; toele(stoele, g36) 1065
+
+floats: 1 group-records with R.folded > 0
+  nosein-water: folded 340 in 1 groups: toele(stoele, g39) 340
+
+twinFloats: 0 group-records with R.folded > 0
+
+total folded 10419; glazing (sec drawnPane) 235; door pads (sec/key with 'door' and 'pad') 0
+by sec / key over all builds and cases: joint / sjoint 8021; toele / stoele 1405; reveal / sreveal 456; drawnPane / sdrawnPane 235; cloth / scloth 215; plywood / splywood 69; pilotWindow / spilotWindow 18

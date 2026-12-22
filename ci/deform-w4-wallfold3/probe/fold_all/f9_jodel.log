@@ -1,0 +1,22 @@
+build jodel: 43 groups, classes {"rigid":144924,"cover":44574,"wall":41664,"tube":18876,"keep":5016}
+trunk-0 (32789 ms) broken 132 pieces 7 first 79
+  base   leak 27580/263322 (0.10474, >1cm 2830, >5cm 1352, piece 1296, worst 8.0438 m) by {"windshield":257,"paneEdge":466,"joint":25553,"shoulder":1304}
+         tornNoStrain 2628 overStretched 0 rigid bad 746692/2993884 worst 2.6193  bayTorn 81  removed 25284 torn 23120 cut 0 followed 0
+  inh    leak 0/0 (0, >1cm 0, >5cm 0, piece 0, worst 0 m) by {}
+         tornNoStrain 864 overStretched 127 rigid bad 0/3859692 worst 0  bayTorn 0  removed 17218 torn 2162 cut 13581 followed 30  inh {"places":47017,"tube":1779,"tubeFar":1421,"cover":24915,"wall":8714,"wallFar":540,"rigid":9648,"parts":29,"bigParts":12,"keep":5016,"over8":0,"backTw":0,"backFree":0,"done":true,"tubeLoose":35,"tubePieces":2,"ms":459}
+trunk-2.5 (34754 ms) broken 59 pieces 4 first 81
+  base   leak 12/703692 (0.00002, >1cm 0, >5cm 0, piece 0, worst 0.002 m) by {"joint":12}
+         tornNoStrain 333 overStretched 0 rigid bad 327062/3820243 worst 0.7605  bayTorn 0  removed 844 torn 637 cut 0 followed 0
+  inh    leak 0/322921 (0, >1cm 0, >5cm 0, piece 0, worst 0 m) by {}
+         tornNoStrain 134 overStretched 0 rigid bad 0/3824920 worst 0  bayTorn 0  removed 9131 torn 232 cut 8713 followed 0  inh {"places":47017,"tube":1779,"tubeFar":1421,"cover":24915,"wall":8714,"wallFar":540,"rigid":9648,"parts":29,"bigParts":12,"keep":5016,"over8":0,"backTw":0,"backFree":0,"done":true,"tubeLoose":35,"tubePieces":2,"ms":509}
+taxi (8079 ms) broken 0 pieces 1 first -1
+noseover (42063 ms) broken 17 pieces 4 first 60
+  base   leak 4/964404 (0, >1cm 0, >5cm 0, piece 0, worst 0.0012 m) by {"joint":4}
+         tornNoStrain 0 overStretched 0 rigid bad 40026/5233186 worst 0.6544  bayTorn 0  removed 0 torn 0 cut 0 followed 0
+  inh    leak 0/426216 (0, >1cm 0, >5cm 0, piece 0, worst 0 m) by {}
+         tornNoStrain 0 overStretched 0 rigid bad 0/5233186 worst 0  bayTorn 0  removed 9219 torn 56 cut 9163 followed 0  inh {"places":47017,"tube":1779,"tubeFar":1421,"cover":24915,"wall":8714,"wallFar":540,"rigid":9648,"parts":29,"bigParts":12,"keep":5016,"over8":0,"backTw":0,"backFree":0,"done":true,"tubeLoose":35,"tubePieces":2,"ms":383}
+nosein (31343 ms) broken 148 pieces 9 first 2
+  base   leak 3519/482296 (0.0073, >1cm 3062, >5cm 2912, piece 2032, worst 17.9858 m) by {"joint":1480,"fireProof":2,"fireSeal":2,"windshield":2,"shoulder":2033}
+         tornNoStrain 2058 overStretched 0 rigid bad 876133/3742546 worst 1.7321  bayTorn 15  removed 20279 torn 18072 cut 0 followed 0
+  inh    leak 0/6413 (0, >1cm 0, >5cm 0, piece 0, worst 0 m) by {}
+         tornNoStrain 412 overStretched 0 rigid bad 0/4155254 worst 0  bayTorn 0  removed 15047 torn 1311 cut 12334 followed 88  inh {"places":47017,"tube":1779,"tubeFar":1421,"cover":24915,"wall":8714,"wallFar":540,"rigid":9648,"parts":29,"bigParts":12,"keep":5016,"over8":0,"backTw":0,"backFree":0,"done":true,"tubeLoose":35,"tubePieces":2,"ms":322}

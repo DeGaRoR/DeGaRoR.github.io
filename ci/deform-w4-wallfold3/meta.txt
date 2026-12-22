@@ -1,0 +1,16 @@
+job: deform-w4-wallfold3 (WORKER-4 HELPER 8)
+card 89be6fd12abf57ff9b53b10bdb2d7551562f7137: worktree S/j9 (git worktree add --detach), git rev-parse HEAD = 89be6fd12abf57ff9b53b10bdb2d7551562f7137; build cd flyDiy && node tools/build.js exit 0 (started 2026-12-22T17:42:53Z)
+master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302: worktree S/jm, git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; build exit 0 (started 2026-12-22T17:52:04Z)
+(the clone had been deepened earlier with git fetch --deepen=3000 origin master, read-only, so the selftest finds c7f5dea1)
+step 1: see metal_summary.txt.
+step 2 commands (from flyDiy/, card then master, one after another; exits and UTC in step2/steps_card.txt, step2/steps_master.txt):
+  card   | wall | node tools/_dmg_wall_check.js | exit 0 | 2026-12-22T17:52:11Z | 2026-12-22T18:06:31Z
+  card   | selftest | node tools/_dmg_wall_check.js --selftest | exit 0 | 2026-12-22T18:06:31Z | 2026-12-22T18:07:16Z
+  card   | gates | node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGSETTLE,DMGSKIN,DMGLOOK,DMGFABRIC,DMGWRECK,DMGHEAL,DMGINTEGRITY,DMGSKINGPU,DMGGLASS | exit 1 | 2026-12-22T18:07:17Z | 2026-12-22T18:30:03Z
+  master | wall | node tools/_dmg_wall_check.js | exit 1 | 2026-12-22T18:30:03Z | 2026-12-22T18:40:19Z
+  master | selftest | node tools/_dmg_wall_check.js --selftest | exit 0 | 2026-12-22T18:40:19Z | 2026-12-22T18:40:52Z
+  master | gates | node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGSETTLE,DMGSKIN,DMGLOOK,DMGFABRIC,DMGWRECK,DMGHEAL,DMGINTEGRITY,DMGSKINGPU,DMGGLASS | exit 1 | 2026-12-22T18:40:52Z | 2026-12-22T19:01:16Z
+  card   | node tools/_dmg_glass_check.js (alone, after the battery) | exit 0 2026-12-22T19:01:38Z 2026-12-22T19:04:06Z
+R.folded probe (after the battery, on the card): probe/fold_all/run.sh = probe/mk7.js on the card's tools/_dmg_wall_study.js, then FLYDIY_CERT=1 node --max-old-space-size=6144 tools/_probe_wall4.js --build <k> --cases <the check's list for k> --schemes base,inh, 3 at a time; exits cub exit 0 jodel exit 0 metal exit 0 floats exit 0 twinFloats exit 0 ; UTC 2026-12-22T19:04:10Z - 2026-12-22T19:08:29Z; the probe copy deleted from the checkout after.
+load notes: during the card's step 2, other jobs ran on the same 4-CPU machine: deform-w4-stick's settle check (17:53:20-17:57:32Z, beside the card's full wall check) and its two chatter probe runs (right after, still during the wall check), and two node tools/build.js for deform-w4-power at about 18:07-18:09Z, at the start of the card's gate battery. DMGLOOK's differing rows are "worst plan N ms" timings.
+nproc 4; node v22.24.0

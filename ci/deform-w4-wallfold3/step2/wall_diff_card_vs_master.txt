@@ -1,0 +1,60 @@
+3c3
+<   trunk-0 (an ensemble of 8, 8 with something broken): broken 101.5 [84.5-114.6], pieces 5.5 [5-6]; past 1 mm median 0.000 %, p90 0.000 %, worst 0.000 %; member 0: base 42.22 %, worst leak 0 m
+---
+>   trunk-0 (an ensemble of 8, 8 with something broken): broken 101.5 [84.5-114.6], pieces 5.5 [5-6]; past 1 mm median 0.000 %, p90 0.274 %, worst 0.323 %; member 0: base 42.22 %, worst leak 0 m
+5c5
+<   ok    cub trunk-0: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.000 %)
+---
+>   ok    cub trunk-0: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.274 %)
+73c73
+<   nosein: 148 broken, 9 pieces; leak base 0.73 % (worst 17.9858 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 876121 -> 0; torn w/o damage base 15 -> 0, w/o strain 2058 -> 412; bind , over 8 0/47017
+---
+>   nosein: 148 broken, 9 pieces; leak base 0.73 % (worst 17.9858 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 876133 -> 0; torn w/o damage base 15 -> 0, w/o strain 2058 -> 412; bind , over 8 0/47017
+85c85
+<   trunk-0 (an ensemble of 8, 8 with something broken): broken 145.5 [115.2-170.1], pieces 10 [9-13]; past 1 mm median 0.010 %, p90 0.086 %, worst 0.102 %; member 0: base 1.43 %, worst leak 0 m
+---
+>   trunk-0 (an ensemble of 8, 8 with something broken): broken 145.5 [115.2-170.1], pieces 10 [9-13]; past 1 mm median 0.091 %, p90 1.865 %, worst 4.804 %; member 0: base 1.43 %, worst leak 0 m
+87,88c87,88
+<   ok    metal trunk-0: the wall out past 1 mm, the ensemble's median 0.010 % <= 2 % (p90 0.086 %)
+<   ok    metal trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+---
+>   ok    metal trunk-0: the wall out past 1 mm, the ensemble's median 0.091 % <= 2 % (p90 1.865 %)
+>   ok    metal trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.011 %)
+94c94
+<   trunk-2.5 (an ensemble of 8, 8 with something broken): broken 63.5 [35-97.99999999999999], pieces 5.5 [4-7.3]; past 1 mm median 0.064 %, p90 0.199 %, worst 0.201 %; member 0: base 0.29 %, worst leak 0 m
+---
+>   trunk-2.5 (an ensemble of 8, 8 with something broken): broken 63.5 [35-97.99999999999999], pieces 5.5 [4-7.3]; past 1 mm median 0.631 %, p90 4.656 %, worst 4.888 %; member 0: base 0.29 %, worst leak 0 m
+96,97c96,97
+<   ok    metal trunk-2.5: the wall out past 1 mm, the ensemble's median 0.064 % <= 2 % (p90 0.199 %)
+<   ok    metal trunk-2.5: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.012 %)
+---
+>   ok    metal trunk-2.5: the wall out past 1 mm, the ensemble's median 0.631 % <= 2 % (p90 4.656 %)
+>   ok    metal trunk-2.5: past 1 cm, the median 0.006 % <= 0.1 % (p90 0.157 %)
+114,117c114,117
+<   nosein: 129 broken, 7 pieces; leak base 0.66 % (worst 0.7339 m) -> 0.003 % (worst 0.0043 m, past 5 cm 0); rigid past 1 % base 1330770 -> 0; torn w/o damage base 10 -> 0, w/o strain 5925 -> 1862; bind , over 8 853/65902
+<   ok    metal nosein: the wall out past 1 mm 0.003 % <= 2 % (the base 0.66 %)
+<   ok    metal nosein: past 1 cm 0 of 307887 (<= 0.1 %)
+<   ok    metal nosein: past 5 cm 0 of 307887
+---
+>   nosein: 129 broken, 7 pieces; leak base 0.66 % (worst 0.7339 m) -> 15.257 % (worst 0.0443 m, past 5 cm 0); rigid past 1 % base 1330770 -> 0; torn w/o damage base 10 -> 0, w/o strain 5925 -> 1862; bind , over 8 853/65902
+>   FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+>   FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+>   ok    metal nosein: past 5 cm 0 of 839366
+120c120
+<   NOTE  metal nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"14.091 (0.144 m / 0.01 m, group c9aa2ab, never torn)","sheet":"3.162 (0.033 m / 0.01 m, group saluminium struct, never torn)","held":"1.27 (0.022 m / 0.018 m, group c3f8fc0, never torn)","wall":"1.005 (0.019 m / 0.019 m, group stoele liner)","keep":"1.755 (0.021 m / 0.012 m, group sdash pad)"})
+---
+>   NOTE  metal nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"14.091 (0.144 m / 0.01 m, group c9aa2ab, never torn)","sheet":"3.162 (0.033 m / 0.01 m, group saluminium struct, never torn)","held":"1.27 (0.022 m / 0.018 m, group c3f8fc0, never torn)","wall":"1.211 (0.014 m / 0.011 m, group sjoint bead)","keep":"1.755 (0.021 m / 0.012 m, group sdash pad)"})
+132c132
+<   NOTE  floats nosein-water: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"8.578 (0.088 m / 0.01 m, group cb9c2cc, never torn)","sheet":"2.853 (0.03 m / 0.01 m, group saluminium struct, never torn)","held":"1.891 (0.02 m / 0.01 m, group saluminium struct, never torn)","wall":"1.031 (0.011 m / 0.011 m, group stoele liner)","keep":"1.319 (0.054 m / 0.041 m, group sdash pad)"})
+---
+>   NOTE  floats nosein-water: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"8.578 (0.088 m / 0.01 m, group cb9c2cc, never torn)","sheet":"2.853 (0.03 m / 0.01 m, group saluminium struct, never torn)","held":"1.891 (0.02 m / 0.01 m, group saluminium struct, never torn)","wall":"1.456 (0.044 m / 0.03 m, group stoele liner)","keep":"1.319 (0.054 m / 0.041 m, group sdash pad)"})
+138c138
+<   nosein-water: 91 broken, 7 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 4879480 -> 0; torn w/o damage base 0 -> 0, w/o strain 1862 -> 1076; bind , over 8 0/38050
+---
+>   nosein-water: 91 broken, 7 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 4880178 -> 0; torn w/o damage base 0 -> 0, w/o strain 1862 -> 1076; bind , over 8 0/38050
+149,150c149,150
+< 112 checks, 0 failed, 
+< GATE DMGWALL: PASS
+---
+> 112 checks, 2 failed, 
+> GATE DMGWALL: FAIL

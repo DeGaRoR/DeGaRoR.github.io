@@ -1,0 +1,41 @@
+DONE deform-w4-wallfold3 - metal nosein PASS on the card 89be6fd1 (the wall out past 1 mm 0.003 %, past 1 cm 0 of 307887; master 15.257 %, 5662 of 839366): GATE DMGWALL card PASS / master FAIL; every other gate is the same on both (DMGSETTLE FAIL/FAIL with the same 3 rows, DMGLOOK FAIL/FAIL on timing rows only, the rest PASS/PASS, DMGGLASS PASS/PASS with its WebGL2 mirror run); R.folded on the card 10419 over all builds, of them glazing 253 (drawnPane 235 + pilotWindow 18), door pads 0.
+
+gate              card 89be6fd1   master 8dec759d
+DMGWALL           PASS            FAIL
+DMGWALL-SELFTEST  PASS            PASS
+DMGSETTLE         FAIL            FAIL
+DMGSKIN           PASS            PASS
+DMGLOOK           FAIL            FAIL
+DMGFABRIC         PASS            PASS
+DMGWRECK          PASS            PASS
+DMGHEAL           PASS            PASS
+DMGINTEGRITY      PASS            PASS
+DMGSKINGPU        PASS            PASS
+DMGGLASS          PASS            PASS
+(verdicts from each check's own "GATE <ID>: PASS/FAIL" line in step2/*.log; the battery's own last line on both: "BATTERY: FAIL — never deliver red.")
+
+Rows that differ (FAIL / REPORT / GATE rows, word for word; the full line diffs with timings stripped: step2/wall_diff_card_vs_master.txt, step2/gates_diff_card_vs_master.txt):
+ DMGWALL, only on master:
+  FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+  FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+ DMGLOOK, only on the card:
+FAIL cub trunk-0 (12 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 3.99 ms over 26 events (measure 5.3 ms once); stations {"whole":3,"unparted":6,"station":57}
+FAIL cub trunk-2.5 (9 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.46 ms over 7 events (measure 7.6 ms once); stations {"whole":2,"unparted":2,"station":6}
+ DMGLOOK, only on master:
+FAIL metal trunk-2.5 (11 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.08 ms over 9 events (measure 0.6 ms once); stations {"whole":10,"unparted":4,"station":13}
+ (With the ms figures stripped, the DMGLOOK lines are otherwise the same on both: only the PASS/FAIL word and the timings differ.)
+ The same on both (word for word), DMGSETTLE:
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+  FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+ Not FAIL rows, but they differ in the wall check (all "ok" on both): the ensembles' past-1-mm p90 / worst are lower on the card, e.g. metal trunk-0 median 0.010 % p90 0.086 % (master 0.091 %, 1.865 %), metal trunk-2.5 median 0.064 % p90 0.199 % (master 0.631 %, 4.656 %), cub trunk-0 p90 0.000 % (master 0.274 %); the base report of jodel nosein's "rigid past 1 %" reads 876121 (card) vs 876133 (master). All in wall_diff_card_vs_master.txt.
+
+DMGGLASS: the battery log carries only its GATE line and one "reported:" row, so I also ran node tools/_dmg_glass_check.js alone on the card (step2/glass_card_direct.log, exit 0): "ok   G       the mirror: GLSL_CRACK in WebGL2 (the acrylic sheet bound, mipmapped as the page does) vs crackJS on 40000 samples - |d| > 0.05 on 0 (0.00 %, under 0.5 %), worst 0.044; the crack where JS has it 2783 / 2785", GATE DMGGLASS: PASS. The page started in the installed Chromium (playwright, SwiftShader args from the check itself).
+
+R.folded on the card per build / case / group (scheme inh, each case's end; probe/fold_all/f9_fold.txt, printed by foldtab.js from the read-only probe's JSONs, one probe run per build with the check's own case lists, no ensemble members):
+  cub trunk-0: folded 626 - pilotWindow 18; joint 393; cloth 215
+  jodel nosein: folded 69 - plywood 69
+  metal nosein: folded 9384 - drawnPane 235; reveal 456; joint 7628; toele 1065
+  floats nosein-water: folded 340 - toele 340
+  twinFloats: none; every other case: none
+  total 10419; glazing: drawnPane 235 (metal) + pilotWindow 18 (cub) = 253; door pads (a group named doorPad, searched as sec/key holding 'door' and 'pad'): 0

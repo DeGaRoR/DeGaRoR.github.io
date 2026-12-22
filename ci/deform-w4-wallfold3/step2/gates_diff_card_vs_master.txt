@@ -1,0 +1,16 @@
+115c115
+< FAIL cub trunk-0 (, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan  over 26 events (measure  once); stations {"whole":3,"unparted":6,"station":57}
+---
+> PASS cub trunk-0 (, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan  over 26 events (measure  once); stations {"whole":3,"unparted":6,"station":57}
+119c119
+< FAIL cub trunk-2.5 (, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan  over 7 events (measure  once); stations {"whole":2,"unparted":2,"station":6}
+---
+> PASS cub trunk-2.5 (, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan  over 7 events (measure  once); stations {"whole":2,"unparted":2,"station":6}
+145c145
+< PASS metal trunk-2.5 (, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan  over 9 events (measure  once); stations {"whole":10,"unparted":4,"station":13}
+---
+> FAIL metal trunk-2.5 (, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan  over 9 events (measure  once); stations {"whole":10,"unparted":4,"station":13}
+176c176
+< DMGFABRIC PASS   
+---
+> DMGFABRIC PASS    

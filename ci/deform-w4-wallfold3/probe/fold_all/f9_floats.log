@@ -1,0 +1,6 @@
+build floats: 48 groups, classes {"rigid":137160,"cover":109716,"wall":86028,"keep":5016}
+nosein-water (42303 ms) broken 94 pieces 4 first 9
+  base   leak 44455/1610820 (0.0276, >1cm 20586, >5cm 6382, piece 0, worst 0.2393 m) by {"joint":28874,"fireProof":4,"fireSeal":2,"doorPanel":11832,"pasengerWindow":251,"pilotWindow":1454,"paneEdge":115,"shoulder":637,"skyWindows":1274,"windshield":12}
+         tornNoStrain 7442 overStretched 0 rigid bad 754138/2425464 worst 2.618  bayTorn 20  removed 26027 torn 23778 cut 0 followed 0
+  inh    leak 0/946135 (0, >1cm 0, >5cm 0, piece 0, worst 0 m) by {}
+         tornNoStrain 2213 overStretched 77 rigid bad 0/2562672 worst 0  bayTorn 0  removed 32742 torn 3360 cut 27158 followed 473  inh {"places":63854,"tube":0,"tubeFar":0,"cover":39483,"wall":18139,"wallFar":33,"rigid":6199,"parts":24,"bigParts":13,"keep":5016,"over8":952,"backTw":0,"backFree":0,"done":true,"ms":1180}
