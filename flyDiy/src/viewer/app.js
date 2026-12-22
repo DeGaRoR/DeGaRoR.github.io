@@ -16610,6 +16610,33 @@
   // start like the watched rig; `cb(state)` once with the rig's last state (benchLoadVerdict reads it), or { error }.
   // No worker (file://): the same run on the page, in budgeted slices.
   let quickJob = null;
+  // the bench check's wing line (USER 6 Dec, bench-one-1): the aeroplane as the quick rig builds it (buildGen of the spec),
+  // its sandbag case as static equilibria (66_gen_cert genLoadStatic) - on the page (the tools' sync path, the fallback)
+  function loadStaticCfg() {
+    return { material: (genSpec.fuselage && genSpec.fuselage.material) || undefined,
+             wingMaterial: typeof genSurfKey === 'function' ? genSurfKey(genSpec, 'wing', 0) : undefined };
+  }
+  function loadStaticNow() {
+    if (!genSpec) return { error: 'no aeroplane on the stand' };
+    if (typeof genLoadStatic !== 'function') return { error: 'no static solver in this build' };
+    return genLoadStatic(buildGen(JSON.parse(JSON.stringify(genSpec))), loadStaticCfg());
+  }
+  // WS-513: ...and off it. A plastic wing walks its load in 0.1 g steps (WS-505's continuation: the Baron ~1.8 s), which
+  // froze the page at the bench button; the bench worker (bench_worker.js 'static') computes it on the same spec, the
+  // same cfg and the page's damage switch (FLYDIY_DAMAGE / GEN_DAMAGE_DEFAULT, which the thread does not have). No worker,
+  // a thread that dies or answers nothing: the page computes, as before
+  let loadStaticSeq = 0;
+  function loadStaticOff(cb) {
+    if (!genSpec || typeof genLoadStatic !== 'function') { cb(loadStaticNow()); return; }
+    const BW = window.BENCH_WORKER, spec = JSON.parse(JSON.stringify(genSpec)), cfg = loadStaticCfg();
+    const damage = typeof FLYDIY_DAMAGE === 'boolean' ? FLYDIY_DAMAGE : (typeof GEN_DAMAGE_DEFAULT !== 'undefined' && GEN_DAMAGE_DEFAULT === true);
+    let done = false, w = null;
+    const fin = L => { if (done) return; done = true; if (w) { try { w.kill(); } catch (e) {} } cb(L); };
+    const onPage = () => { if (done) return; let L; try { L = loadStaticNow(); } catch (e) { L = { error: e.message }; } fin(L); };
+    try { w = BW && typeof BW.start === 'function' ? BW.start(m => { if (m && m.kind === 'static') { if (m.error || !m.L) onPage(); else fin(m.L); } }, () => onPage(), { versioned: true }) : null; }
+    catch (e) { w = null; }
+    if (!w || !w.post({ kind: 'static', seq: ++loadStaticSeq, spec, cfg, damage })) { if (w) { try { w.kill(); } catch (e) {} } w = null; onPage(); }
+  }
   function startLoadQuick(cb) {
     if (quickJob && quickJob.w) quickJob.w.kill();
     quickJob = null;
@@ -23443,13 +23470,10 @@
     loadQuick: cb => startLoadQuick(cb),
     // USER 6 Dec (bench-one-1): THE WING LOADING, SOLVED - the bench check's line (bench.js benchLines): the aeroplane as the
     // quick rig builds it (buildGen of the spec), its sandbag case as static equilibria (66_gen_cert genLoadStatic), milliseconds
-    loadStatic: () => {
-      if (!genSpec) return { error: 'no aeroplane on the stand' };
-      if (typeof genLoadStatic !== 'function') return { error: 'no static solver in this build' };
-      const d = buildGen(JSON.parse(JSON.stringify(genSpec)));
-      return genLoadStatic(d, { material: (genSpec.fuselage && genSpec.fuselage.material) || undefined,
-                                wingMaterial: typeof genSurfKey === 'function' ? genSurfKey(genSpec, 'wing', 0) : undefined });
-    },
+    loadStatic: () => loadStaticNow(),
+    // WS-513 (A0 22 Dec, the user: big freezes first): THE SAME LINE OFF THE PAGE - asked of the bench worker ('static'),
+    // `cb` once with genLoadStatic's answer; the page computes it as before when there is no worker or it fails
+    loadStaticAsync: cb => loadStaticOff(cb),
     // the export the bench needs before it measures anything — the same one
     // rolling out uses, so a test and a flight can never read different builds
     sync: () => syncBuild(),

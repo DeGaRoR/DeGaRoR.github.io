@@ -368,13 +368,15 @@ function benchDaltVerdict(d) {
 // { id, name, verdict, ok, advisory, note, why, fix, warn }. The wing and the structure GATE the certificate (as the wing
 // loading row did); the hot day and the crosswind are said (advisory, as they were: the crosswind's number is the design
 // check's own rudder row, the one the contracts read - 72_accept xwindKt). `r` is the bench check's result, changed in place.
-function benchLines(api, r) {
+function benchLines(api, r, Lin) {
   const lines = [];
   // THE WING AND THE STRUCTURE, SOLVED (genLoadStatic through app.js api.loadStatic): the rig's verdict rule on its numbers
   // (a caller with no solver - a tool's stub api - gets the report without the wing's line, never a fail it did not measure)
   const hasL = typeof api.loadStatic === 'function';
   let L = null;
-  try { L = hasL ? api.loadStatic() : null; } catch (e) { L = { error: e.message }; }
+  // (WS-513: Lin, the line computed off the page - the quick path's api.loadStaticAsync; otherwise the page computes it)
+  if (Lin !== undefined) L = Lin;
+  else { try { L = hasL ? api.loadStatic() : null; } catch (e) { L = { error: e.message }; } }
   const lv = !L ? { verdict: 'not measured', ok: false, note: 'no wing to load' }
     : L.error ? { verdict: 'not measured', ok: false, note: L.error }
     : L.verdict === 'NOT SOLVED' ? { verdict: 'NOT SOLVED', ok: false, why: L.why, fix: 'a member the wing needs is missing or slack: the wing page\'s fixation and construction' }
@@ -443,12 +445,21 @@ const BENCH_TESTS = [
         let r;
         try { r = self.core(api); } catch (e) { r = { verdict: 'threw: ' + e.message, ok: false }; }
         if (!r || r.design === undefined) { done(r); return; }   // (not measurable: no lines to add)
-        try { benchLines(api, r); } catch (e) { r.lines = (r.lines || []).concat([{ id: 'lines', name: 'Report', verdict: 'threw: ' + e.message, ok: false }]); r.ok = false; }
-        const floats = typeof api.hasFloats === 'function' && !!api.hasFloats();
-        if (floats && typeof api.hydroQuick === 'function') {
-          try { api.hydroQuick(h => { benchHydroLine(r, benchHydroVerdict(h)); done(r); }); }
-          catch (e) { benchHydroLine(r, { verdict: 'not run', ok: false, note: e.message }); done(r); }
-        } else done(r);
+        const rest = L => {
+          try { benchLines(api, r, L); } catch (e) { r.lines = (r.lines || []).concat([{ id: 'lines', name: 'Report', verdict: 'threw: ' + e.message, ok: false }]); r.ok = false; }
+          const floats = typeof api.hasFloats === 'function' && !!api.hasFloats();
+          if (floats && typeof api.hydroQuick === 'function') {
+            try { api.hydroQuick(h => { benchHydroLine(r, benchHydroVerdict(h)); done(r); }); }
+            catch (e) { benchHydroLine(r, { verdict: 'not run', ok: false, note: e.message }); done(r); }
+          } else done(r);
+        };
+        // WS-513: the wing line off the page when the page can (app.js api.loadStaticAsync: the bench worker), the row
+        // "measuring" meanwhile; a tool's api without it computes the line in benchLines, as before
+        if (typeof api.loadStaticAsync === 'function') {
+          let got = false;
+          try { api.loadStaticAsync(L => { if (got) return; got = true; rest(L === undefined ? null : L); }); }
+          catch (e) { if (!got) { got = true; rest({ error: e.message }); } }
+        } else rest(undefined);
       };
       if (typeof api.shakeReady === 'function') api.shakeReady(go); else go();
     },
