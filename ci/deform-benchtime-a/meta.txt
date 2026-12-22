@@ -1,0 +1,11 @@
+job: deform-benchtime-a
+ref: d551ddf013c7611d226c6a31ce9fb091a5c02118
+HEAD (checked out, detached): d551ddf013c7611d226c6a31ce9fb091a5c02118
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T09:55:58Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  echo "### load at start: $(cat /proc/loadavg) (nproc $(nproc)); a timing probe, no limit, on a shared busy machine: fix and base interleaved"; cd flyDiy && git fetch -q origin claude/deform-probes-2212 && git show FETCH_HEAD:flyDiy/tools/_deform_probe/benchtime.js > tools/_deform_probe_bt.js && sed -i "s#path.join(__dirname,'..')#path.join(__dirname)#" tools/_deform_probe_bt.js && node tools/build.js > /dev/null && cp tools/flight_core.js ../core_fix.js && git checkout -q origin/master -- src/core/66_gen_cert.js && node tools/build.js > /dev/null && cp tools/flight_core.js ../core_base.js && git checkout -q HEAD -- src/core/66_gen_cert.js && F="builds/candidates/superpetrel_V4_2.json builds/candidates/dc3_2026-10.json tools/fixtures/test_copies/superpetrel_V4_1.json builds/candidates/stearman_2026-10.json builds/candidates/tigermoth_2026-10.json builds/candidates/electric_trainer.json builds/cessna172r_2026-11-08.json" && for r in 1 2; do echo "### round $r fix"; node tools/_deform_probe_bt.js ../core_fix.js 5 $F; echo "### round $r base"; node tools/_deform_probe_bt.js ../core_base.js 5 $F; done 2>&1 | tee ../bt.log; git checkout -q -- .; echo "### load at end: $(cat /proc/loadavg)"
+runner: WORKER-10 (cloud), node only
