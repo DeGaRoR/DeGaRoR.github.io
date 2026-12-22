@@ -1272,8 +1272,12 @@
  {
   "id": "STRIPWORKER",
   "line": 21,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STRIPWORKER: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SIMWORKER-PAGE",
