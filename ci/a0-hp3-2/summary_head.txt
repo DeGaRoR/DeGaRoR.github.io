@@ -1,0 +1,18 @@
+DONE 104 PASS / 14 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING
+JOB a0-hp3-2 on 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, no build run), HEAD checked; [CLOUD] WORKER-7f, 4 cores, node v22.24.0, 2026-12-22 09:39Z-15:49Z UTC.
+Base: all 14 red gates run once on 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master, built as committed, worktree HEAD checked) -> base.log. EVERY ONE OF THE 14 IS ALSO RED ON THE BASE, same GATE line (same FAIL count, same shards red).
+  Word for word identical rows on both sides: STORYPACK, MICRO, PREMRASTER, FRAMECOST, TERRAINMATCH, LINEUP, DMGSCAR, RADIALDIV, TAXICLEAR.
+  Rows that differ (details at the end):
+    REALBAND  - ours NEW rows: pa18f and petrel42 "moved, the core changed" (not red on the base); dc3r same numbers, other core hash (3fce44.. -> 0db131.. ours, -> 95a7e7.. base); archaeo and c172v2 word for word.
+    DESIGNSIM - mosquito_3 numbers drift (-0.0475/0.0175 ours vs -0.0466/0.0177 base); cub word for word.
+    DMGDAMP   - Cessna floats yaw 1.68e-3 ours vs 1.67e-3 base; the 3 Jodel rows word for word.
+    DMGCLUSTERS - fin twist 2.71 vs 2.70 kN.m; twin worst cut 0.913 vs 0.897; the third row word for word.
+    ALTIPORT  - numbers drift on the Cub HOME > w11 (td sink, run, yield count) and metal Cessna tw_ski rows (mass 877.8 vs 887.7, yields 823 vs 961); the same rows red.
+Withheld (no browser on this lane, node only, WORKER-7's rules):
+  SKIPPED-BROWSER: BETA, LIVERYFRAME (tools/plane_shot.js -> headless Chromium), CLOUDSOFT, TREESHEETS (tools/page_rig.js -> Chrome), PILOTPAGE (its header: the page legs fly tools/tour_real.js, a headed Chrome on the GPU).
+  Lines not run because their list became empty: line20 (BETA), line24 (CLOUDSOFT), line25 (TREESHEETS), line26 (PILOTPAGE); line8 ran without LIVERYFRAME.
+  SKIPPED-TIMING: none. Headers read: FRAMECOST counts GL work on a recording GL with a virtual clock; DMGFPS is bitwise physics at batched rates; PHONEBENCH a vm with known intervals - none is a wall-clock limit, all ran.
+  Noted, run anyway: FLIGHTREC row 6 (recorder cost < 0.02 ms a frame on the real clock) and ROLLSND SPACE (10 000 shot frames < 0.3 ms each) carry a wall-clock bound inside a mostly functional verdict; both PASSED.
+  Watchdog (Chrome under a gate, every 2 s): never fired (watchdog.log absent = no event). No restart. No NO VERDICT, so no alone-reruns (a COWL rerun from a parser bug was dropped, see meta.txt).
+Rows below: one per gate (its own GATE line); for a FAIL every FAIL row word for word (lines in its section containing FAIL, or starting "! " / "✗").
+
