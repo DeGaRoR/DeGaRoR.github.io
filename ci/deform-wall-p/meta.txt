@@ -1,0 +1,11 @@
+job: deform-wall-p
+ref: 2da3f6cfb
+HEAD (checked out, detached): 2da3f6cfb3e55ea6ee18a0379ec5acb22ea124c9
+origin/master at start: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+start UTC: 2026-12-22T03:41:01Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  cd flyDiy && git fetch origin claude/ws189-wall-2 && git show b77161fad:flyDiy/tools/flight_core.js > /tmp/core_ws189.js && (echo "### MASTER core"; timeout 600 node tools/_deform_probe/wall.js; echo "### WS189 core"; CORE=/tmp/core_ws189.js timeout 600 node tools/_deform_probe/wall.js) 2>&1 | tee ../deform-wall-p.log
+runner: WORKER-10 (cloud), node only
