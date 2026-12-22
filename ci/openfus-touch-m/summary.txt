@@ -116,6 +116,6 @@ INSTANT  FAIL  [GATE INSTANT: FAIL (4 row(s) differ) ]  END INSTANT exit 1 2026-
         wall cub: 791 s (boot 365 s; slowest rows dashBack 34 s, noseDroop 30 s, rimW 24 s)
         wall metal: 1371 s (boot 772 s; slowest rows wgSpan 36 s, rimW 32 s, seatH 31 s)
         4 row(s) differ
-INSTANTREL  RUNNING
+INSTANTREL  (first rerun stopped by WORKER-7 for the landing card openfus-touch-c2, no verdict from it; goes again)
 DMGGEAR  (not started)
 CLOUD  (not started)
