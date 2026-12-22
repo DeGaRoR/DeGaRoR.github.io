@@ -1,0 +1,47 @@
+DONE  wingflex-m1: GATE WINGFLEX: FAIL (1) on master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (committed build; HEAD checked); --selftest: GATE WINGFLEX: PASS
+
+== 1. node tools/_wingflex_check.js --verbose (exit 1) ==
+GATE lines, word for word:
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+GATE WINGFLEX: FAIL (1)
+(the first two, 'GATE WINGFLEX - ...' and 'GATE WINGFLEX --selftest: ...', are headers, not verdicts; the verdict is the last: FAIL (1))
+
+FAIL / RED rows, word for word:
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
+the gate's own tally: 39 wings measured, 19 findings: 18 known, 1 red
+KNOWN rows (18, in its baseline; not red):
+  KNOWN Super Petrel: 1 g - park 1.80 % of the semispan within the braced band (<= 1 %)  [baseline 1.790]
+  KNOWN arch tigermoth: linear: (2 g - park) / (1 g - park) 2.32 in [1.6, 2.3]  [baseline 2.321]
+  KNOWN arch pittsAlike: finite and settled (the tip's spread over the last second 3.9 mm)  [baseline 0.004]
+  KNOWN arch motorglider: 1 g - park 2.81 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.813]
+  KNOWN arch archaeopteryx: finite and settled (the tip's spread over the last second 400.8 mm)  [baseline 1.208]
+  KNOWN arch archaeopteryx: 1 g - park 45.01 % of the semispan within the cantilever band (<= 2 %)  [baseline 43.770]
+  KNOWN arch archaeopteryx: parked -31.45 % off the jig within half the band (1.00 %)  [baseline 31.568]
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 63.3 mm)  [baseline 0.063]
+  KNOWN arch ls4: 1 g - park 6.04 % of the semispan within the sailplane band (<= 6 %)  [baseline 6.038]
+  KNOWN arch da62: finite and settled (the tip's spread over the last second 13.7 mm)  [baseline 0.014]
+  KNOWN arch da62: 1 g - park 2.13 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.134]
+  KNOWN arch twinBush: linear: (2 g - park) / (1 g - park) 1.54 in [1.6, 2.3]  [baseline 1.542]
+  KNOWN arch skymaster: linear: (2 g - park) / (1 g - park) 2.83 in [1.6, 2.3]  [baseline 2.827]
+  KNOWN arch trimotor: 1 g - park 1.34 % of the semispan within the braced band (<= 1 %)  [baseline 1.338]
+  KNOWN arch fourEngine: finite and settled (the tip's spread over the last second 6.2 mm)  [baseline 0.006]
+  KNOWN arch fourEngine: 1 g - park 1.36 % of the semispan within the braced band (<= 1 %)  [baseline 1.356]
+  KNOWN arch fourEngine: parked -0.62 % off the jig within half the band (0.50 %)  [baseline 0.622]
+  KNOWN arch fourEngine: linear: (2 g - park) / (1 g - park) 1.54 in [1.6, 2.3]  [baseline 1.542]
+  CLEARED since the baseline (1): arch ls4|lin - run --rebase to drop them
+
+== 2. node tools/_wingflex_check.js --selftest (exit 0) ==
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  3 members switched off
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+  ok   SELFTEST: the planted defect is red on its band, its linearity and the lint
+GATE WINGFLEX: PASS
+
+== 3. gate history (git log -8 -- flyDiy/tools/_wingflex_check.js) ==
+70766db12b 2026-11-30 WS-122: WINGFLEX instrument (free-free static, moment-free lift) + ratchet baseline; LINKFLEX on a parked reference
+c0d6fcd386 2026-11-30 WS-122/WS-124: strut feet braced across the floor; wing control rods ride the flex; GATE WINGFLEX + LINKFLEX
+
+Note: run 1 of line 1 was cut by WORKER-5's own 580 s tool limit after 18 rows (nice 19 on a loaded machine), not by the gate: it is kept as wingflex_verbose_run1_CUT.log and is no result. Run 2 (wingflex_verbose.log) is the result.
