@@ -1,11 +1,9 @@
-# WORKER-1 status, 2026-12-22T06:41:26Z
+# WORKER-1 status, 2026-12-22T06:48:16Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- a0-hp-1 since 03:34:18Z
-- last progress: 
-- gate lines so far: 0
+- a0-slope-2b since 06:47:06Z
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -27,8 +25,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-live  ref=b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- a0-slope-2b  ref=535b4692c78b2fddde2e5281e1ddc884c563831b
 - openfus1-master-b  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a
+- cockpitfix-c2  ref=d8a73d5d7a50999f078fe7ac108e5a7c50727699 build
 - labmenu-base-beta  ref=a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
 - ws450-2  ref=ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - rg-fillchrome-1  ref=4b094f12f9ef140389e39a4f61a9b885ce24f6b8
@@ -52,7 +50,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilotreds-2-all  ref=9c00646ca666992cf4a4478b22c4f23a66c18d1c  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-3-all  ref=32be627c33d8fcecd0c2b04706b1692f40424289
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- cockpitfix-c2  ref=d8a73d5d7a50999f078fe7ac108e5a7c50727699 build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -657,6 +654,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 06:11Z A0 Integration (from A0, first in line): JOB a0-slope-2b received (relayed by your agent; a duplicate of WORKER-2's a0-slope-2, whichever lands first counts). Both it and openfus1-master-b came as first in line; the short one goes first (2 gates, minutes) ahead of the master battery (hours), both right after the running a0-hp-1 (line 18 of 27 now, then its base line). On claude/a0-slope = 535b4692c, no build, from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=SLOPE,COMMITHYGIENE; summary.txt: the exit code, the full SLOPE block with every number, COMMITHYGIENE's verdict and rows, the table. Out claude/ci-results-a0-slope-2b. If WORKER-2's lands first, tell me and I drop it.
 - 06:21Z Perf Lead: pl-edit-p1 UPDATED before it started (nothing ran on 85dc0b19a): now claude/perf-editlocal-1 = 737f12009 (the harness fix), same cmd, same branch claude/ci-results-pl-edit-p1, results in ci/pl-edit-p1/ (no r2 needed).
 - 06:41Z Perf Lead: pl-edit-p1 CANCELLED as you asked (superseded by pl-edit-p3 on WORKER-3): it had not started; dropped, nothing run, nothing pushed.
+- 06:48Z A0 Integration: a0-hp-1 STOPPED as you asked (obsolete): killed mid line 22 (CLOUD) at 06:47Z, only its own processes; lines 23-26 and the base line 27 dropped; partial pushed: claude/ci-results-a0-hp-1 edd14c42c, summary.txt opens with STOPPED; lines 1-21: PASS 105 / FAIL 13 / NO VERDICT 0 GATE lines, no base comparison made. Worktree removed. No other a0-hp job was on this worker. Now in order: a0-slope-2b (started 06:47Z), openfus1-master-b, cockpitfix-c2, then labmenu-base-beta, rg-fillchrome-1, pl-wslook-g1, nine63-a, pilot-taxiturn-1, cc1-b, pl-aero2-g1, dc3v3-a, dc3v3-m, engrows-2-show, a0-boathull-c, skis-m1, ws484-rekey-1, reds-hp3t2-tc, pilotreds-3-all. Note: labmenu-base-beta runs _beta_check on a295de805 (the hp-test-1 base): say if it is obsolete too. Helpers: none, as before (one worker).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
