@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T05:34:34Z (UTC)
+- updated: 2026-12-22T05:36:21Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (all 5 allowed helper sessions in use running Livery jobs, per the user's "you may spawn new cloud sessions if required, up to 5 more")
@@ -11,7 +11,7 @@
 (All gates named in the three Livery jobs checked node-only: GARAGEIDS/ENGHEADS/JOINPARITY boot dev.html inside node via _page_node.js.)
 
 ## Queue (in order)
-- roster-cards (from * Livery, c2fcd2074): P1 handed to the reused Pilot helper (04:33Z); P4 DERIVED to helper "[CLOUD] WORKER-9 helper: roster-cards P4" (04:34Z); P2 running HERE since 04:47Z (alongside deform-cert-b); P3 handed to the reused baron-1 helper (05:16Z). out: claude/ci-results-roster-cards (ci/roster-cards/P<n>/)
+- roster-cards (from * Livery, c2fcd2074): P1 handed to the reused Pilot helper (04:33Z); P4 DERIVED to helper "[CLOUD] WORKER-9 helper: roster-cards P4" (04:34Z); P2 moved (05:45Z) to the reused garageids-2 helper (this box was too loaded; the local P2 run was stopped before any gate printed); P3 handed to the reused baron-1 helper (05:16Z). out: claude/ci-results-roster-cards (ci/roster-cards/P<n>/)
 
 ## Finished
 - deform-wreckfps-t1 (URGENT, from * A0 REDS, 77b533fbb, built): GEARFALL, DMGWRECK, CLIP PASS; DMGSETTLE, DMGLOOK, DMGDAMP (4), MEDIA FAIL. out: claude/ci-results-deform-wreckfps-t1
