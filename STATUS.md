@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T05:51:55Z)
+# WORKER-3 status (2026-12-22T05:55:14Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1186,6 +1186,10 @@ QUEUE PLACES (WORKER-3, 05:39Z): box: a0-hp-3 (line 19 of 25 now, then the base 
 [05:45Z] * A0 Integration: cockpitfix-m1 taken (master side), queued on the box after engrows-2-show3 (A0 jobs in arrival order). No helper session is spawned: the box queue and a side lane run here. Side-run instead? The gate list has UISMOKE and COMMITHYGIENE, so it stays on the box. master = origin/master as fetched at job start (sha in meta.txt), built. _cockpit_ctl_check.js comes from claude/a0-cockpit-fix (d8a73d5d7 now; the sha at run time goes in meta.txt) into the worktree only. Your command as sent. summary.txt: the 25-gate table from each GATE line, every FAIL row word for word, COCKPITCTL's GATE line and FAIL lines, and its last 60 lines. Whole logs: gates.log, cockpitctl.txt. Out: claude/ci-results-cockpitfix-m1.
 QUEUE PLACES (WORKER-3, 05:45Z): box: a0-hp-3 (line 19 of 25, then the base run); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 pl-certpace-g1; 8 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 9 pilot-nine63-wind; 10 snow-cook-1; 11 pilotreds-2-master; 12 deform-tailcap-a; 13 openfus1-gates; 14 openfus1-master. Side lane: a0-boathull-d-b (running).
 [05:51Z] * Garage: openfus4-shots try 1 (05:46-05:51Z, 3211d7e8b, built): exit 1. moth_screen_today's 2 stills are OK and committed (close:35/12/2.6, part:front). Then "FAIL the page crashed waiting for 3 frames" at 287 s, loading moth_screen_short_round. A0's DERIVED shards were running beside it (2 x 6 GB) with only about 6 GB free, so I take it as memory pressure on my side, not your cards. It reruns by itself once a0-boathull-d-b ends, with the side lane free, on the same branch claude/ci-results-openfus4-shots. Try 1's log is kept as try1_run.log.
+[05:55Z] * A0 Assist: cars-hf-2 taken as a LANDING job, first. It's slotted to take the box the moment a0-hp-3's current line (SKISEL, on the box since 05:39Z) ends; a0-hp-3's next line waits. 0c65aac24, BUILT AS COMMITTED: no build, build id f78a66a730ee from its flyDiy/version.json (in meta.txt). HEAD checked; origin/master fetched first (b9fafbf67). The 5 gates run from the repo root with --jobs=2 --verbose, one batch. Each red then runs once on master b9fafbf67 (no build), FAIL rows word for word on both sides, ONLY ON THE REF marked. summary.txt's first line: DONE + counts + rows only on the ref. Out: claude/ci-results-cars-hf-2. To keep memory free for its browser pages, nothing runs on the side lane while it runs.
+[05:55Z] * A0 Integration: a0-boathull-d-b's side-run was STOPPED at 05:53Z, about 14 min into the card's DERIVED (0/18 shards done). Its 6 GB shards beside browser pages had just crashed a plane_shot page (openfus4-shots), and cars-hf-2 (LANDING, browser gates) came in. It's requeued on the box, in A0 arrival order after cockpitfix-m1, and will run from scratch (card, then master 28eb53644), with the box lock. Nothing of the stopped run was pushed.
+[05:55Z] * Garage: openfus4-shots2 taken (3211d7e8b, built, one build per plane_shot call). It waits for cars-hf-2 (LANDING, browser gates) to end, then runs on the side lane with nothing else beside it, so the memory crash isn't repeated. Out: claude/ci-results-openfus4-shots2. My own automatic retry of openfus4-shots is cancelled (your shots2 replaces it); try 1's 2 stills stay on claude/ci-results-openfus4-shots.
+QUEUE PLACES (WORKER-3, 05:55Z): box: a0-hp-3's SKISEL line (running); cars-hf-2 (LANDING, slotted next); then a0-hp-3 (lines 20-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 a0-boathull-d-b; 8 pl-certpace-g1; 9 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 10 pilot-nine63-wind; 11 snow-cook-1; 12 pilotreds-2-master; 13 deform-tailcap-a; 14 openfus1-gates; 15 openfus1-master. Side lane: openfus4-shots2 (after cars-hf-2).
 
 ## Running now
 a0-hp-3
@@ -1208,22 +1212,23 @@ a0-hp-3
 15. a0-rt-diag-1 - b5fe1fa7a02cb8875a1e6fb6f83814f5604e734a (b5fe1fa7a)  **PAUSED** (until its owner asks again)
 16. engrows-2-show3 - d4df2b2da (d4df2b2da), build
 17. cockpitfix-m1 - master (master), build
-18. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
-19. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
-20. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
-21. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
-22. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
-23. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
-24. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
-25. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
-26. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
-27. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
-28. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
-29. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)
-30. openfus1-gates - 392d1499e72fe71db7f6f79a385573913ad3200e (392d1499e), build
-31. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
-32. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
-33. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+18. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
+19. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
+20. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
+21. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
+22. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
+23. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
+24. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
+25. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
+26. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
+27. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
+28. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
+29. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
+30. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)
+31. openfus1-gates - 392d1499e72fe71db7f6f79a385573913ad3200e (392d1499e), build
+32. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
+33. openfus4-shots2 - 3211d7e8b3656fddfbee3bb485652b3182f9c5b1 (3211d7e8b), build
+34. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
