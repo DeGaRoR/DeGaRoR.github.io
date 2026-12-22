@@ -1,5 +1,5 @@
-RUNNING a0-cut3-1: L06 of L26 started 2026-12-22T15:53:24Z
-counts: PASS 37 / FAIL 1 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 67 of 123
+RUNNING a0-cut3-1: L07 of L26 started 2026-12-22T15:54:39Z
+counts: PASS 47 / FAIL 1 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 57 of 123
 
 == one row per gate (verdict from its own GATE line):
   BOOT             | PASS   [L04.log]
@@ -44,20 +44,20 @@ counts: PASS 37 / FAIL 1 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   WETFX            | PASS   [L06.log]
   INTROSCENE       | PASS   [L06.log]
   SCENEDETAIL      | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _scenedetail_check.js: assert(b-a<50) us per frame, measured with performance.now()
-  POSTFX           | (not run yet, line 7)
-  STRESS           | (not run yet, line 7)
-  BACKGUARD        | (not run yet, line 7)
-  BAY              | (not run yet, line 7)
-  BLUEPRINT        | (not run yet, line 7)
+  POSTFX           | PASS   [L07.log]
+  STRESS           | PASS   [L07.log]
+  BACKGUARD        | PASS   [L07.log]
+  BAY              | PASS   [L07.log]
+  BLUEPRINT        | PASS   [L07.log]
   HYDRODYN         | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step
-  ECON             | (not run yet, line 7)
+  ECON             | PASS   [L07.log]
   BIOME            | SKIPPED-TIMING (node-only worker refuses wall-clock limits): test_biome.js:133 checks['surface perf<5us'] = us < 5
   CLIMATE          | SKIPPED-TIMING (node-only worker refuses wall-clock limits): test_climate.js:150 R.ms < 6000 and :287 us < 60 (measured)
   CREWLOAD         | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _crewload_check.js:84 retries must land 1800-3000 / 5600-7500 ms apart on the real clock
-  FIN              | (not run yet, line 7)
-  ENGMESH          | (not run yet, line 7)
-  BATTPLACE        | (not run yet, line 7)
-  CLIP             | (not run yet, line 7)
+  FIN              | PASS   [L07.log]
+  ENGMESH          | PASS   [L07.log]
+  BATTPLACE        | PASS   [L07.log]
+  CLIP             | PASS   [L07.log]
   PANELGEAR        | (not run yet, line 8)
   HEADING          | (not run yet, line 8)
   MATLIB           | (not run yet, line 8)
