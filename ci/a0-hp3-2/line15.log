@@ -86,3 +86,23 @@ GATE RADIALDIV: FAIL (3)
 [run_gates] 5/10 jobs done · running ALTIPORT/2 340 s, TAXICLEAR/0 110 s
 [run_gates] 5/10 jobs done · running ALTIPORT/2 370 s, TAXICLEAR/0 140 s
 [run_gates] 5/10 jobs done · running ALTIPORT/2 400 s, TAXICLEAR/0 170 s
+[run_gates] 5/10 jobs done · running ALTIPORT/2 430 s, TAXICLEAR/0 200 s
+[run_gates] 5/10 jobs done · running ALTIPORT/2 460 s, TAXICLEAR/0 230 s
+[run_gates] 5/10 jobs done · running ALTIPORT/2 490 s, TAXICLEAR/0 260 s
+[run_gates] 5/10 jobs done · running ALTIPORT/2 520 s, TAXICLEAR/0 290 s
+[run_gates] 5/10 jobs done · running ALTIPORT/2 550 s, TAXICLEAR/0 320 s
+[run_gates] 7/10 jobs done · running TAXICLEAR/1 19 s, TAXICLEAR/2 10 s
+[run_gates] 7/10 jobs done · running TAXICLEAR/1 50 s, TAXICLEAR/2 40 s
+[run_gates] 7/10 jobs done · running TAXICLEAR/1 80 s, TAXICLEAR/2 70 s
+[run_gates] 7/10 jobs done · running TAXICLEAR/1 110 s, TAXICLEAR/2 100 s
+[run_gates] 7/10 jobs done · running TAXICLEAR/1 140 s, TAXICLEAR/2 130 s
+[run_gates] 7/10 jobs done · running TAXICLEAR/1 170 s, TAXICLEAR/2 160 s
+[run_gates] 7/10 jobs done · running TAXICLEAR/1 200 s, TAXICLEAR/2 190 s
+[run_gates] 7/10 jobs done · running TAXICLEAR/1 230 s, TAXICLEAR/2 220 s
+[run_gates] 7/10 jobs done · running TAXICLEAR/1 260 s, TAXICLEAR/2 250 s
+[run_gates] 7/10 jobs done · running TAXICLEAR/1 290 s, TAXICLEAR/2 280 s
+[run_gates] 7/10 jobs done · running TAXICLEAR/1 320 s, TAXICLEAR/2 310 s
+[run_gates] 8/10 jobs done · running TAXICLEAR/2 340 s, TAXICLEAR/3 22 s
+[run_gates] 8/10 jobs done · running TAXICLEAR/2 370 s, TAXICLEAR/3 52 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/3 82 s
+[run_gates] 9/10 jobs done · running TAXICLEAR/3 112 s
