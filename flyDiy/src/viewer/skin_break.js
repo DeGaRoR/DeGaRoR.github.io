@@ -1540,7 +1540,7 @@
   // wallFollow's), the covering stays. E: a 'wall' entry of bindInherit; cov its covering entries; NF this frame's frames
   // (nodeFrames' piece turns PQ); rebuild: an event this frame (the held bits and the pieces moved). Returns the triangles
   // removed now
-  const WALL_FOLD = Math.PI / 2, WALL_FOLD_C = Math.cos(WALL_FOLD / 2);
+  const WALL_FOLD = Math.PI / 18, WALL_FOLD_C = Math.cos(WALL_FOLD / 2);
   function wallFold(E, cov, NF, rebuild) {
     const R = E.R, on = E.on; if (!R.active || !R.dead || !on || !NF || !NF.PQ) return 0;
     const i0 = R.idx0, dead = R.dead, tw = E.tw;
