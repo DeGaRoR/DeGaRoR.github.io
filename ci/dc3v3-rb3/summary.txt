@@ -1,0 +1,12 @@
+DONE dc3v3-rb3: exit 0 | out/: dc3r_quick.json dc3r_quick2.json (the two JSONs differ)
+
+dc3v3-rb3 (A0, the DC-3 card; replaces dc3v3-rb2 and dc3v3-m, both dropped unrun; the DC-3 on hp-test-3b's core): on 13aab4ff0 (claude/a0-dc3-v3), HEAD checked (meta.txt), node flyDiy/tools/build.js first (not committed). From the repo root, your cmd as one line (L01.log); both JSONs pushed in ci/dc3v3-rb3/out/.
+HEADCHECK git rev-parse HEAD = 13aab4ff0cac0e1ac5d47a9f99c561217656969b = the job's ref 13aab4ff0cac0e1ac5d47a9f99c561217656969b
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-22T19:38:29Z)
+=== build exit=0
+LINE 01/1 start 19:38:32, from the repo root: mkdir -p ci/dc3v3-rb3/out && node flyDiy/tools/real_check.js dc3r --quick --quiet --json=ci/dc3v3-rb3/out/dc3r_quick.json && node flyDiy/tools/real_check.js dc3r --quick --quiet --json=ci/dc3v3-rb3/out/dc3r_quick2.json
+LINE 01 exit 0, 57 s | dc3r_quick.json 7221 bytes dc3r_quick2.json 7221 bytes 
+
+# L01.log, whole:
+[dc3r] done in 35 s
+[dc3r] done in 21 s
