@@ -6,3 +6,6 @@ origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 side M: HEAD c87407f6ff1969eb37557cca899e7f322028c9f9
   cmd: cd flyDiy && node tools/build.js ; mkdir -p ci/ws515-ab ; node tools/_p_ws515.js --csv ci/ws515-ab/m.csv > ci/ws515-ab/m.txt 2>&1  (start 23:31:43)
 probe exit 0 23:39:04
+side B: HEAD e511b7e563fa866a4fc1a7e853770a6d4d2f605c
+  cmd: cd flyDiy && node tools/build.js ; mkdir -p ci/ws515-ab ; node tools/_p_ws515.js --csv ci/ws515-ab/b.csv > ci/ws515-ab/b.txt 2>&1  (start 23:39:29)
+probe exit 0 23:55:09
