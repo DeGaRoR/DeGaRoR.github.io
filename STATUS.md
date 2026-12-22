@@ -1,14 +1,14 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T09:56:59Z (UTC)
+- updated: 2026-12-22T10:06:55Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
-- reds-hp3r-2b (URGENT, from * A0 REDS, f020d5a3b claude/ready/reds-hp3-1, built): DMGWRECK,DMGDRIVE,DMGPAGEW,COMMITHYGIENE,BUILT: handed to the reused P4 helper (10:4xZ), summary pushed per GATE line. out: claude/ci-results-reds-hp3r-2b
-- roadside-m1 (from * World, 3b613e853 world/road-side vs master 8dec759d6, both built): 12 gates per side: handed to the reused heads-1 helper (10:0xZ). out: claude/ci-results-roadside-m1
-- nine64-a2 (from * Pilot, d39611a20, no build): NINESTRIPS,APSIMTIME,ONEWAYLAND,ENGTORQUE,BUILT,COMMITHYGIENE: handed to the reused garageids-2 helper (09:0xZ). out: claude/ci-results-nine64-a2
+- reds-hp3r-2b (URGENT, from * A0 REDS, f020d5a3b claude/ready/reds-hp3-1, built): DMGWRECK,DMGDRIVE,DMGPAGEW,COMMITHYGIENE,BUILT: handed to the reused P4 helper (09:57Z), summary pushed per GATE line. out: claude/ci-results-reds-hp3r-2b
+- roadside-m1 (from * World, 3b613e853 world/road-side vs master 8dec759d6, both built): 12 gates per side: handed to the reused heads-1 helper (09:3xZ). out: claude/ci-results-roadside-m1
+- nine64-a2 (from * Pilot, d39611a20, no build): NINESTRIPS,APSIMTIME,ONEWAYLAND,ENGTORQUE,BUILT,COMMITHYGIENE: handed to the reused garageids-2 helper (09:0xZ; its ETA 10:00-10:15Z). out: claude/ci-results-nine64-a2
 - skis2-base (from A0 Integration's A0-SKIS fork, d39611a20 = claude/nine-strips, no build): 9 gates, here, started 07:5xZ. out: claude/ci-results-skis2-base
 
 ## Queue (in order)
