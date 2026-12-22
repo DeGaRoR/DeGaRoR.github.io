@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T10:44:43Z (UTC)
+- updated: 2026-12-22T10:52:48Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: nine64-c attempt 4 (* Pilot) + openfus-touch-m attempt 2 (A0 via * Garage), both here, 2 jobs each
-- last progress: 10:44Z nine64-c: 3/36 jobs done · running ARCHETYPES/1 1533 s, ARCHETYPES/2 758 s;  openfus-touch-m: 3/54 jobs done · running PARKED 499 s, ARCHETYPES/0 163 s; 
+- last progress: 10:52Z nine64-c: 3/36 jobs done · running ARCHETYPES/1 2013 s, ARCHETYPES/2 1239 s;  openfus-touch-m: 4/54 jobs done · running ARCHETYPES/0 673 s, ARCHETYPES/1 55 s; 
 - queue: empty
 
 ## With helpers / alongside
