@@ -1,0 +1,11 @@
+job: deform-settle-a
+ref: b718b8661a520817db57542f4987402618bc71ee
+HEAD (checked out, detached): b718b8661a520817db57542f4987402618bc71ee
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T18:18:07Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  echo "### SKIPPED-BROWSER on both sides: DMGGLASS and DMGDETERMINISM (each launches Chromium through playwright when it is installed, and it is installed here). DMGLOOK runs; its wall-clock rows are flagged."; R=$(pwd); M=/workspace/wt/deform-settle-a-master; O=$R/ci/deform-settle-a; mkdir -p $O; git -C /workspace/DeGaRoR.github.io worktree add -q --detach $M 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; for side in card master; do W=$R; [ $side = master ] && W=$M; echo "##### SIDE $side $(git -C $W rev-parse HEAD) $(date -u +%T)"; ( cd $W/flyDiy && node tools/build.js > $O/${side}_build.log 2>&1; echo "### $side build exit $?"; node tools/run_gates.js --no-build --jobs=2 --only=DMGSETTLE,DMGSKIN,DMGSKINGPU,DMGLOOK,DMGWRECK,DMGWALL,DMGSCUFF,DMGCOMPOSITE,DMGFABRIC,CABINFAR,TREECRASH,MEDIA > $O/${side}_gates.log 2>&1; echo "### $side run_gates exit $?"; grep "^GATE " $O/${side}_gates.log; node tools/_dmg_settle_check.js --out $O/settle_${side}.json > $O/${side}_settle.log 2>&1; echo "### $side settle exit $?"; tail -3 $O/${side}_settle.log ); done; git -C /workspace/DeGaRoR.github.io worktree remove --force $M
+runner: WORKER-10 (cloud), node only
