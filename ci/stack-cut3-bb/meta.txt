@@ -11,9 +11,15 @@ The job's command was split into TWO runs, one after the other (Garage: ENGUNITS
 run 1 (from checkout root, teed to run.log): cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --no-build --only=BUGBATCH,EDBUGS,PARTS,COWL,COOL,DESIGN,BUILD
   UTC 2026-12-22T18:49:16Z -> 2026-12-22T18:51:48Z ; RUN_EXIT=0
 run 2 (from checkout root, teed to run.log, nothing beside it): cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --no-build --only=ENGUNITS
-  started UTC 2026-12-22T18:58:23Z, still running at this push
+  UTC 2026-12-22T18:58:23Z -> 2026-12-22T19:11:36Z ; RUN_EXIT=0
 
 git status --porcelain after run 1:
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+git status --porcelain after run 2:
  M flyDiy/dev.html
  M flyDiy/index.html
  M flyDiy/sw.js

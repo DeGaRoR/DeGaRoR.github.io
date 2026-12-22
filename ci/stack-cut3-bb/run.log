@@ -48,3 +48,43 @@ wall             151.2 s  (jobs 2)
 
 BATTERY: PASS
 RUN_EXIT=0
+
+##### RUN 2: cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --no-build --only=ENGUNITS  [start 2026-12-22T18:58:23Z]
+[run_gates] 0/1 jobs done · running ENGUNITS 30 s
+[run_gates] 0/1 jobs done · running ENGUNITS 60 s
+[run_gates] 0/1 jobs done · running ENGUNITS 90 s
+[run_gates] 0/1 jobs done · running ENGUNITS 120 s
+[run_gates] 0/1 jobs done · running ENGUNITS 150 s
+[run_gates] 0/1 jobs done · running ENGUNITS 180 s
+[run_gates] 0/1 jobs done · running ENGUNITS 210 s
+[run_gates] 0/1 jobs done · running ENGUNITS 240 s
+[run_gates] 0/1 jobs done · running ENGUNITS 270 s
+[run_gates] 0/1 jobs done · running ENGUNITS 300 s
+[run_gates] 0/1 jobs done · running ENGUNITS 330 s
+[run_gates] 0/1 jobs done · running ENGUNITS 360 s
+[run_gates] 0/1 jobs done · running ENGUNITS 390 s
+[run_gates] 0/1 jobs done · running ENGUNITS 420 s
+[run_gates] 0/1 jobs done · running ENGUNITS 450 s
+[run_gates] 0/1 jobs done · running ENGUNITS 480 s
+[run_gates] 0/1 jobs done · running ENGUNITS 510 s
+[run_gates] 0/1 jobs done · running ENGUNITS 541 s
+[run_gates] 0/1 jobs done · running ENGUNITS 571 s
+[run_gates] 0/1 jobs done · running ENGUNITS 601 s
+[run_gates] 0/1 jobs done · running ENGUNITS 631 s
+[run_gates] 0/1 jobs done · running ENGUNITS 661 s
+[run_gates] 0/1 jobs done · running ENGUNITS 691 s
+[run_gates] 0/1 jobs done · running ENGUNITS 721 s
+[run_gates] 0/1 jobs done · running ENGUNITS 751 s
+[run_gates] 0/1 jobs done · running ENGUNITS 781 s
+=== ENGUNITS ===
+PASS 5 no card's spec carries a cage engUnits
+
+GATE ENGUNITS: PASS
+
+──────── summary ────────
+ENGUNITS  PASS   792.7 s
+total            792.7 s
+wall             792.7 s  (jobs 2)
+
+BATTERY: PASS
+RUN_EXIT=0
