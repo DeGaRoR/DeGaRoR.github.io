@@ -22,6 +22,8 @@ LINE 09/19 start 20:37:55, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 09 exit 0, 1566 s | 7 GATE lines
 LINE 10/19 start 21:04:05, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,DMGSCAR,RADIALDIV,TOUR
 LINE 10 exit 1, 3931 s | 7 GATE lines
+LINE 11/19 start 22:09:39, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RETRACT
+LINE 11 exit 0, 821 s | 1 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -135,7 +137,7 @@ LINE 10 exit 1, 3931 s | 7 GATE lines
         FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
         FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
         FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
-  RETRACT          NOT RUN YET (line 11)
+  RETRACT          PASS       line 11: GATE RETRACT: PASS
   FLOATDUP         NOT RUN YET (line 12)
   HITBOX           NOT RUN YET (line 13)
   PAVEXACT         NOT RUN YET (line 14)
@@ -145,4 +147,4 @@ LINE 10 exit 1, 3931 s | 7 GATE lines
   DERIVED          NOT RUN YET (line 18)
   IMPSHARE         NOT RUN YET (line 19)
 
-SO FAR: PASS 71 / FAIL 6 / NO VERDICT 0 (DERIVED counted per aeroplane)
+SO FAR: PASS 72 / FAIL 6 / NO VERDICT 0 (DERIVED counted per aeroplane)
