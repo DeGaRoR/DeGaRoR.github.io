@@ -21,6 +21,7 @@ LINE 08 exit 1, 707 s | 4 GATE lines
 LINE 09/19 start 20:37:55, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,CESSNAVREF,INSTANTREL,MONOWHEEL
 LINE 09 exit 0, 1566 s | 7 GATE lines
 LINE 10/19 start 21:04:05, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,DMGSCAR,RADIALDIV,TOUR
+LINE 10 exit 1, 3931 s | 7 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -112,10 +113,28 @@ LINE 10/19 start 21:04:05, from flyDiy/: node tools/run_gates_long.js --no-build
   CESSNAVREF       PASS       line 09: GATE CESSNAVREF: PASS (2 GATE lines, one per shard)
   INSTANTREL       PASS       line 09: GATE INSTANTREL: PASS (3 GATE lines, one per shard)
   MONOWHEEL        PASS       line 09: GATE MONOWHEEL: PASS
-  LINEUP           RUNNING    (line 10)
-  DMGSCAR          RUNNING    (line 10)
-  RADIALDIV        RUNNING    (line 10)
-  TOUR             RUNNING    (line 10)
+  LINEUP           FAIL       line 10: GATE LINEUP: FAIL (6)
+        FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+        FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+        FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+        FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+        FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+        FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+  DMGSCAR          FAIL       line 10: GATE DMGSCAR: FAIL (2 of 111)
+        FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+        FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  RADIALDIV        FAIL       line 10: GATE RADIALDIV: FAIL (3)
+        FAIL mosquito: FLIGHT airborne inside 300 s
+        FAIL mosquito_1: FLIGHT airborne inside 300 s
+        FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+  TOUR             FAIL       line 10: GATE TOUR: FAIL (2) + GATE TOUR: FAIL (4) + GATE TOUR: FAIL (1) (4 GATE lines, one per shard)
+        FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+        FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.7 m (the hold 110 m in))
+        FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+        FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: a fus member broke; yield: 169 member(s) yielded (first: {"beam":122,"cls":"fus","t":915.8198764625024}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 915.8); dent: the airframe dented)
+        FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+        FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+        FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
   RETRACT          NOT RUN YET (line 11)
   FLOATDUP         NOT RUN YET (line 12)
   HITBOX           NOT RUN YET (line 13)
@@ -126,4 +145,4 @@ LINE 10/19 start 21:04:05, from flyDiy/: node tools/run_gates_long.js --no-build
   DERIVED          NOT RUN YET (line 18)
   IMPSHARE         NOT RUN YET (line 19)
 
-SO FAR: PASS 71 / FAIL 2 / NO VERDICT 0 (DERIVED counted per aeroplane)
+SO FAR: PASS 71 / FAIL 6 / NO VERDICT 0 (DERIVED counted per aeroplane)
