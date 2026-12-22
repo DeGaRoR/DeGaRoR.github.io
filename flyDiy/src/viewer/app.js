@@ -8090,13 +8090,12 @@
   // and the settings screen relinked only their ASLEEP programs. The scuff's awake twins and the crash's own programs (scuffPrelink /
   // crashPrelink, linked at the roll-out; the crash's ONCE a model) kept the old settings' keys, so the first scuff after a shadows
   // change linked one in flight: the glass pane (aeroskin:scuff, 'aircraft / glass / pane (physical) + scuff') 0.41 s. Under the
-  // settings screen now: the scuff's again, and the crash's afresh (a run still going is left to finish; FLYDIY_CRASH_PRELINK = false
-  // stays off)
+  // settings screen now: the scuff's again, and the crash's afresh. A crash prelink still running (the seconds after the roll-out) was
+  // started under the OLD settings: it is waited for, then both run again (* Deform, 22 Dec). FLYDIY_CRASH_PRELINK = false stays off
   function damageRekey() {
     if (!model || !craft || model.gen) return null;
-    if (model.crashPre && model.crashPre.job && !model.crashPre.done) return model.crashPre.job;
-    model.crashPre = null;
-    return Promise.resolve(scuffPrelink(craftInWorldNow)).then(() => crashPrelink(craftInWorldNow));
+    const running = model.crashPre && model.crashPre.job && !model.crashPre.done ? model.crashPre.job : null;
+    return Promise.resolve(running).then(() => scuffPrelink(craftInWorldNow)).then(() => { model.crashPre = null; return crashPrelink(craftInWorldNow); });
   }
   // THE RECORDS: the break path's own (brkCageRec - the same record a break would make, off the break list until one
   // comes), only for groups something draws with a pair; ms: the time they may take (Infinity: all of them). The pose
