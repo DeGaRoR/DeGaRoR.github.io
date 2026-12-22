@@ -77,7 +77,12 @@ Verdicts are copied only from each gate's own "GATE <ID>: PASS|FAIL" lines. Page
    LIGHTWING          PASS   [GATE LIGHTWING: PASS]
 
 == L7: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,GARAGEVIEW,APHONEST,CLOCKBAKE,ROOMMERGE,COMPSTEPS
-   (not run yet)
+   COVERIDLE          PASS   [GATE COVERIDLE: PASS]
+   GARAGEVIEW         PASS   [GATE GARAGEVIEW: PASS]
+   APHONEST           PASS   [GATE APHONEST: PASS]
+   CLOCKBAKE          PASS   [GATE CLOCKBAKE: PASS]
+   ROOMMERGE          PASS   [GATE ROOMMERGE: PASS]
+   COMPSTEPS          PASS   [GATE COMPSTEPS: PASS]
 
 == L8: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,TERRAINMATCH,PREMCOOK,DMGNOSE
    (not run yet)
@@ -115,6 +120,6 @@ Verdicts are copied only from each gate's own "GATE <ID>: PASS|FAIL" lines. Page
 == L19: for n in 103 4 61 6 38; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 5 of 42; a row per aeroplane in summary.txt
    (not run yet)
 
-COUNTS (83 gates run whole, per job.txt): PASS 59 / FAIL 1 / NO VERDICT 0
+COUNTS (83 gates run whole, per job.txt): PASS 65 / FAIL 1 / NO VERDICT 0
 DERIVED rows (part of GATE DERIVED): PASS 0 / FAIL 0 / NO VERDICT 0
 (in progress)

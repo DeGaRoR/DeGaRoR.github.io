@@ -25,3 +25,5 @@ L5 start 2026-12-22T12:34:08Z: node tools/run_gates_long.js --no-build --jobs=2 
 L5 end   2026-12-22T12:48:35Z
 L6 start 2026-12-22T12:48:37Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GPSFACE,BEAMSIMD,TRAILER,LIGHTWING
 L6 end   2026-12-22T13:01:37Z
+L7 start 2026-12-22T13:01:39Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,GARAGEVIEW,APHONEST,CLOCKBAKE,ROOMMERGE,COMPSTEPS
+L7 end   2026-12-22T13:24:45Z
