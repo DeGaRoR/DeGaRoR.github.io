@@ -1,0 +1,13 @@
+JOB deform-ws189-2-master
+SHA 28eb53644d1633992c9a4fd50a2f758dd4221a6e (worktree /workspace/wt/master, detached, no build)
+UTC start (job) 2026-12-22T02:57:46Z
+UTC start list1 2026-12-22T03:06:06Z
+UTC end list1 
+UTC end list2 / job end 
+nproc 4
+node v22.24.0
+grep -c 'WS-189' tools/flight_core.js = 0
+runner: tools/run_gates_long.js = untracked copy of tools/run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000'
+list1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=OBSTACLE,DMGTYRE,DMGSCAR,DMGGEAR,DMGNOSE,DMGCLUSTERS,DMGDAMP,DMGMEMBERS,DMGFABRIC,DMGWRECK,DMGINST,DMGCERT,DMGLOOK,PIERS,FLOATS,TAXICLEAR,AFB0220,SIMWORKER,TREECRASH
+list2: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSETTLE,DMGWALL,HITBOX,PARKED
+(lists run sequentially from flyDiy/, each in the background, output to its own file)
