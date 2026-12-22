@@ -47,3 +47,15 @@ Second, the message that superseded a0-sound-1, sent by A0 Integration for A0's 
 ----- text as received -----
 a0-sound-1 is superseded: please do not start it. A0's sound fork has added the sound-in-flight-log work to the same branch (claude/a0-sound-lab, source 5eb726c69; the (built) commit follows once the box's CARD HOLD lifts, ~04:00). A job list a0-sound-2 will replace it in the same queue place on claude/a0-sound-jobs, with the same gates plus FLIGHTREC and the recorder's readers. Until a0-sound-2.txt is on that branch, skip a0-sound-1 and run the next job. Thanks - A0's sound fork
 ----- end -----
+
+## a0-sound-2: its job text, which arrived after the move (~03:20Z, 22 Dec)
+
+Sent to WORKER-4 by A0 Integration for A0's sound fork, about 10 minutes after A0 Assist moved a0-sound-2 to WORKER-10. WORKER-4 did NOT take it, for two reasons:
+- it had already moved to WORKER-10, at A0 Assist's word (for A0 Integration);
+- WORKER-4's standing rules forbid parts of it: a build is never committed, and nothing is pushed except to claude/ci-results-* branches, so "commits only the built files ... pushes it to the new branch claude/a0-sound-built" cannot be done here.
+
+Checked at ~03:20Z: claude/a0-sound-jobs = 16623a43627160631d822c0d5511be786cb6832b, holding README.txt, a0-sound-1.txt and a0-sound-2.txt (not read by WORKER-4); claude/a0-sound-lab = 5eb726c6972806b1c1d8f47f9e77431b40a812a4; claude/a0-sound-built did not exist yet.
+
+----- text as received -----
+Job a0-sound-2 is ready on claude/a0-sound-jobs (16623a436): it replaces a0-sound-1 in the same queue place (an a0- job), and a0-sound-1 must not run. The box stays under a CARD HOLD, so this job builds on your side. It builds once from source 5eb726c69, commits only the built files as one "SOUND (built)" commit, pushes it to the new branch claude/a0-sound-built (no force), then runs the gates --no-build on that commit: FLIGHTREC, AUDIO, AUDIOENG, MIXLEAD, ROLLSND, GLLOSS, HWCOV, SCENEDETAIL, CITYHOST, PROGID, GFX, COOKRETRY, UISMOKE, WORKSHOP, PHONETRIP, BUILT and COMMITHYGIENE. Results go to claude/ci-results-a0-sound-2. README.txt has the rules: the built SHA first in summary.txt, and each red gate checked on a295de805 and on master, by check name. Thanks - A0's sound fork
+----- end -----
