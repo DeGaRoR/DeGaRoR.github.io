@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-22 19:48Z
+# WORKER-2 status, 2026-12-22 20:02Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **rufusw1-2**, started 19:41Z
+- **pl-edit-m1**, started 20:01Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -677,17 +677,18 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws519-shots STARTED here 19:35 (then rufusw1-2, then heatnet-4)
 - ws519-shots DONE 19:40 (* Garage): claude/ci-results-ws519-shots c9a1317f3,  6 PNGs (3 cards x views close:300/-14/3.0, s); exits: build=0 c172_depth_today=0 c172_depth_1p0=0 c172_depth_0p0=0
 - 19:48 the box is free of a0-hp3-4, so the jobs that waited for helper slots run HERE, in arrival order: rufusw1-2 (running), pl-edit-m1 (* Perf Lead; HELPER-H never started and is not used), Pilot's 8 red jobs one at a time (red-route-b/m, red-lineup-b/m, red-apsmooth-b/m, red-missionfeas-b/m), then heatnet-4 (* Engines heat). HELPER-C still runs dc3v3-b then dc3v3-n
+- rufusw1-2 DONE 20:01 (* Pilot): claude/ci-results-rufusw1-2 2b3cbcb43,  w1c exit 0;w1calm exit 0 (the two legs' exit codes; no gate, no verdict)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-edit-m1 |  |
-| 2 | red-route-b |  |
-| 3 | heatnet-4 |  |
+| 1 | red-route-b |  |
+| 2 | heatnet-4 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| rufusw1-2 | 20:01 | end | rufusw1-2: w1c exit 0;w1calm exit 0 (the two legs' exit codes; no gate, no verdict); rufusw1-2 (* Pilot, WS-515): pilot_trace.js of builds/rufus_2026-10-18_certified.json on jolene, w1->w1 --stand --max 1500: w1c with day wind 1 kt from 131, w1calm calm; on 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; files:; {"key":"builds/rufus_2026-10-18_certified.json","name":"build","from":"w1","to":"w1","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"completed","phase":"STOPPED","t":797.1,"phases |
 | ws519-shots | 19:40 | end | ws519-shots: 6 PNGs (3 cards x views close:300/-14/3.0, s); exits: build=0 c172_depth_today=0 c172_depth_1p0=0 c172_depth_0p0=0; ws519-shots (* Garage): from flyDiy/ on 2baf8b2e45fe4fb0afe599c6775659084f9b520e; the whole output: log.txt; files:; lines of log.txt with error / fail / warn:; PLANE_SHOT {"ok":true,"code":0,"builds":[{"file":"_ws519_cards/c172_depth_today.json","views":[{"view":"close:300/-14/3.0","door":"close","close":true,"eye":{"az":5.236,"el":-0.2443,"dist":3,"target":[0,1.435,0]},"asked":[5.236,-0.2443,3],"picture":{"w":960,"h":1080,"topShare":0.5446,"colours":812,"craftShare |
 | a0-hp3-4 | 19:35 | end | DONE a0-hp3-4  PASS 110 / FAIL 16 / NO VERDICT 0; a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758, every line from flyDiy/ in order, alone on the box; tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed; verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, |
 | agleg-2 | 10:02 | end | FAIL  PASS 22 / FAIL 4 / NO VERDICT 0; agleg-2 (A0 Integration): ref 165b22a63963712c479d1e1eaea7cb49d232def0 (claude/a0-angled-leg, built, no build); one line from flyDiy/ (lines.txt); the reds again on origin/master under master/; verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 ANGLEDLEG      PASS; L01 GEAR           PASS; L01 RETRACT        PASS; L01 HINGE          PASS; L01 BENCH          PASS; L01 PLANELISTS     PASS; L01 DMGNOSEOVER    PASS; L01 DMGGEAR        FAIL; L01 GEARFALL       PASS; L01 JOI |
