@@ -323006,3 +323006,13 @@ GATE REALBAND was red on three planes whose figures moved by landed, meant chang
 - FIN AREA, the C172 1.508 -> 1.487 m2 and the DC-3 9.115 -> 9.003 m2: FIN-FOLD (250905612), a folded strip was counted twice. True to the drawing, not the book: the 172R's real fin is 1.6 m2.
 - THE DC-3'S HEIGHT 5.476 -> 5.637 m: WS-237 (09634e44d), its four tail spring leaves counted. The real one stands 5.16 m: the gate now PRINTS that distance on every run (0.48 m), not red. Still to look at: the tail spring or the leg.
 - THE TOOL: `--write --only="dc3r:Sv,height;archaeo"` takes the named figures of the named planes and writes each into the history. A whole --write still works; do not use it to turn a row green without its cause.
+
+## REDS-47: the user's five checks: three rows parked, the time rows printed (20 Dec 2026, REDS, for A0)
+
+- The user, 20 Dec 2026, on the list of checks that waited for an answer: "ok with your suggestions" (relayed by A0 Integration). Gates only, nothing of the game changed. Parked = still measured and printed with its limit, the date and the user's word, and it fails nothing. The gate prints "PARKED ROWS: n", and run_gates' summary says "[n rows PARKED]" beside the gate.
+- PREMRASTER, parked: section 1's one row, the raster against the analytic ground (2 / 10 / 60 mm; red at w6's bumps). Every other row counts, World ground's 4 and 5 too. A counting row stays in its place: both answer with a number at every point.
+- PREMCOOK, parked: the worst point inside a bumpy strip (120 mm; the cooked grid cannot hold a bump's rim, over at w6). p99, p99.9 and the worst off the bumpy strips still count.
+- STORYPACK, parked while the story is paused: row 13, every aerodrome is a place of some mission (the map grew past the pack). It still names the aerodromes without one. When the story resumes it counts again.
+- HITBOX, time printed, no longer judged: the spec shape against the raster it replaces (red), and the 400 ms limit on the slowest shape. THE 400 ms ROW WAS PASSING: it stops counting by the same rule, one row more than the user was told about; A0 tells the user.
+- DMGLOOK, time printed, no longer judged: the plan's 2 ms, the one part of row c that measured time. Its slots and its hide = slots still count.
+- SCENERYED 20b, the town's composition time (2500 ms; read 2504-3342 with the machine): REPORTS ONLY, the user's yes of 20 Dec 2026 about 23:10 (via A0): printed with its old limit, the town put back and composed still counts, the composition alone (600 ms) and every action class's bound unchanged. Planted: its limit at 1 ms stays green; the composition at 1 ms, an action bound at 0 and the town not put back each turn it red.

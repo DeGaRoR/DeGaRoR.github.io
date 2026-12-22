@@ -1871,7 +1871,9 @@ function printGate(g, results) {
     console.log(`(shard partition disagrees: ${parts.map(p => p ? `${p.k}/${p.K}` : 'none').join(' ')} — a heavy job was dropped or flown twice)`);
   }
   const secs = results.reduce((m, r) => Math.max(m, +r.secs), 0).toFixed(1);
-  return { pass, skipped, secs, shards: results.length };
+  // (the user, 20 Dec 2026) a gate with a PARKED row says so in the summary: the row is measured and printed, and fails nothing
+  const parked = results.reduce((s, r) => s + +((/^PARKED ROWS: (\d+)/m.exec(r.stdout || '') || [0, 0])[1]), 0);
+  return { pass, skipped, secs, shards: results.length, parked };
 }
 
 (async () => {
@@ -1912,7 +1914,7 @@ function printGate(g, results) {
   console.log('\n──────── summary ────────');
   for (const g of selected) {
     const d = done.get(g.id);
-    console.log(`${g.id.padEnd(9)} ${d.skipped ? 'SKIP' : d.pass ? 'PASS' : 'FAIL'}  ${d.secs.padStart(6)} s${d.shards > 1 ? `  [${d.shards} shards]` : ''}`);
+    console.log(`${g.id.padEnd(9)} ${d.skipped ? 'SKIP' : d.pass ? 'PASS' : 'FAIL'}  ${d.secs.padStart(6)} s${d.shards > 1 ? `  [${d.shards} shards]` : ''}${d.parked ? `  [${d.parked} row${d.parked > 1 ? 's' : ''} PARKED]` : ''}`);
     if (!d.pass) anyFail = true;
   }
   const total = selected.reduce((s, g) => s + Number(done.get(g.id).secs), 0).toFixed(1);

@@ -855,6 +855,7 @@ if (plots.length) {
 //    20b THE TIMES (headless, node, the stub renderer composing on the synthetic ground - the core and the editor's half
 //        of each action; the page's half is tools/perf/editor_perf.js's): the composition, alone and with the town; then
 //        each action class through the editor's own commands, each under its bound (EP_BUDGET)
+//        (the town's composition time REPORTS ONLY since 20 Dec 2026, the user: printed with its old 2500 ms, never failing)
 //    20c THE PAGE'S HOOKS (source): the open stands the world as it is (R.editStart) when the record is the renderer's;
 //        a select draws the selection's lines only; the outlines kept by entry and ground box; the rebuild timed by
 //        step; the editor's actions in the flight log ('edit'), and tools/analyze_log.js's EDITOR section
@@ -901,7 +902,11 @@ if (plots.length) {
   const flat20 = { id: 'flat', terrainH: () => 0, waterH: () => -100 };   // (the town sows on level ground - the synthetic one floods it)
   const [tC] = Tm(() => PG.compose(U, synth, { raster: false })), [tCT, OT] = Tm(() => PG.compose(withTown, flat20, { raster: false }));
   check(tC < EP_BUDGET.compose, '20b the user\'s scenery composes under ' + EP_BUDGET.compose + ' ms (' + tC.toFixed(0) + ')');
-  check(tCT < EP_BUDGET.composeTown && OT.records.plots.length > 300, '20b ...and with Metlakatla put back under ' + EP_BUDGET.composeTown + ' ms (' + tCT.toFixed(0) + ' ms, ' + OT.records.plots.length + ' plots; 3.95 s before G3081 on the flight world)');
+  // 20b's town time REPORTS ONLY (the user, 20 Dec 2026, about 23:10, via A0: "SCENERYED's timing row reports its time without failing, like HITBOX
+  // and DMGLOOK"): it read 2504-3342 ms against 2500 with the machine. Its figure is printed with the old limit beside it; that the town is put back
+  // and composed still counts. The other 20b rows, the composition alone (600 ms) and every action class under its bound, are unchanged
+  check(OT.records.plots.length > 300 && isFinite(tCT), '20b ...and with Metlakatla put back it composes (' + OT.records.plots.length + ' plots)');
+  console.log('  reports only (the user, 20 Dec 2026): 20b with Metlakatla put back ' + tCT.toFixed(0) + ' ms, the old limit ' + EP_BUDGET.composeTown + ' ms' + (tCT < EP_BUDGET.composeTown ? '' : ' [over, printed only]') + ' (3.95 s before G3081 on the flight world)');
   const R20 = makeR(), ed20 = UI.mount(new El('div'), { THREE: null, world: synth, R: R20, rows, els: { chk: null, plaque: null, strip: new El('div') }, viewEl: new El('div'), storage: null, fresh: true, camera: () => null, redraw: noop });
   const r20 = () => ed20.record(), T20 = {};
   const time = (k, f) => { const [ms, v] = Tm(f); T20[k] = ms; return v; };
