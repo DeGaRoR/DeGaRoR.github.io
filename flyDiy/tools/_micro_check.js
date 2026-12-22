@@ -54,15 +54,31 @@ const world = J => IN.islandWorld('jolene', { premises: JSON.stringify(J) });
   //  tw_ski 0.2 -> 0.55, w2 0.4 -> 0.6, w15 0.25 -> 0.6, and six strips new to the list: w9 0.45, w14 0.25, w20 0.05, w21 0.4, w22 0.4, w23
   //  0.25. HOME stays off it: the save has 0.05 there, the user, 10 Dec via A0: 'Leave the home runway flat' (scenery_ship_afb39.json). w22
   //  Long Lake is WATER (surface 4): its bumps are in the record and none is built - so the published list is the record's less the water strips)
-  const VET = { w1: 0.6, w2: 0.6, w3: 0.2, w4: 0.2, w5: 0.4, w6: 0.8, w7: 0.4, w8: 0.6, mn_strip: 0.4, nv_strip: 0.4, tw_ski: 0.55, mt_strip: 0.2, xw_rough: 0.55,
-                w11: 0.45, w12: 0.49, w13: 0.39, w15: 0.6, w16: 0.67, w17: 0.64, w18: 0.7,
-                w9: 0.45, w14: 0.25, w20: 0.05, w21: 0.4, w22: 0.4, w23: 0.25 }, WET = ['w22'];   // (+ w15 Plateau Wild Strip: the user's AFB (24) export; RE-PINNED 1 Dec - the user's AFB (30) export, merged on (24): 'give them all various bumpiness, the larger and longer ones being the least bumpy, the shorter, narrower ones being less [read: more] bumpy' - the new unpaved strips graded by size, scenery_ship_afb19.json fieldPatchesWhyMerge30)
+  // (w15 Plateau Wild Strip: the user's AFB (24) export; RE-PINNED 1 Dec - the user's AFB (30) export, merged on (24): 'give them all various bumpiness, the larger and longer ones being the least bumpy, the shorter, narrower ones being less [read: more] bumpy' - the new unpaved strips graded by size, scenery_ship_afb19.json fieldPatchesWhyMerge30)
+  // (THE LIST IS READ FROM THE USER'S SAVES since 20 Dec, A0's map-save pins step 1 - it was typed here and went red on every save: rev 40's
+  //  w24 Deer's Bar, 0.75, AFB (41), 79d33e265. From rev 39 on, every ship manifest (fixtures/scenery_ship_afb<N>.json, in order) is laid
+  //  over the one before: the runways of the save it names, under the names it gives them (renames), then its fieldPatches, each of which
+  //  has its reason written beside it (HOME: micro null, 'Leave the home runway flat'). A strip a save does not have keeps its value from
+  //  the save before ('kept'). The record must say exactly that; a bump nobody saved, or one lost on the way, is red)
+  const VET = {}, WET = [];
+  { const D = path.join(T, 'fixtures'), surf = {};
+    const ships = fs.readdirSync(D).map(n => /^scenery_ship_afb(\d+)\.json$/.exec(n)).filter(m => m && +m[1] >= 39).sort((a, b) => a[1] - b[1]);
+    for (const m of ships) {
+      const man = JSON.parse(fs.readFileSync(path.join(D, m[0]), 'utf8')), save = JSON.parse(fs.readFileSync(path.join(D, 'scenery_user_jolene_afb' + m[1] + '.json'), 'utf8'));
+      const put = (id, q) => { if ('micro' in q) { if (q.micro) VET[id] = q.micro.chaos; else delete VET[id]; } if ('surface' in q) surf[id] = +q.surface; };
+      for (const q of save.premises.layers.runways) { const id = (man.renames || {})[q.id] || q.id; put(id, { micro: q.micro || null, surface: q.surface }); }
+      const ids = new Set(FIX.layers.runways.map(q => q.id));
+      for (const id in man.fieldPatches || {}) if (ids.has(id)) put(id, man.fieldPatches[id]);
+    }
+    for (const id in VET) if (surf[id] === 4) WET.push(id);
+    console.log('  the saves read: ' + ships.map(m => 'AFB (' + m[1] + ')').join(', '));
+  }
   const recs = FIX.layers.runways.filter(r => r.micro).map(r => r.id + ':' + r.micro.chaos).sort().join(', ');
   world(FIX); const pub = [...SM.live.values()].flat().map(s => s.id).sort().join(', ');
   // (the pairs sorted as the record's are - 'w11:0.4' sorts before 'w1:0.6' as text, as w11 before w1 never does by id)
   const want = Object.keys(VET).map(k => k + ':' + VET[k]).sort().join(', ');
   const wet = FIX.layers.runways.filter(r => r.micro && +r.surface === 4).map(r => r.id).sort().join(', ');
-  verdict(recs === want && wet === WET.join(', ') && pub === Object.keys(VET).filter(k => !WET.includes(k)).sort().join(', '), `Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: ${recs || 'none'} in the record (want ${want}), ${pub || 'none'} published, none on the water (${wet || 'none'}); the mine strip and the rest flat`);
+  verdict(recs === want && wet === WET.join(', ') && pub === Object.keys(VET).filter(k => !WET.includes(k)).sort().join(', '), `Jolene as shipped is bumpy at the user's marks (the saves) only: ${recs || 'none'} in the record (want ${want}), ${pub || 'none'} published, none on the water (${wet || 'none'}); the mine strip and the rest flat`);
 }
 const FIX0 = JSON.parse(JSON.stringify(FIX)); for (const r of FIX0.layers.runways) delete r.micro;
 const withMicro = (id, micro) => { const J = JSON.parse(JSON.stringify(FIX0)); const r = J.layers.runways.find(q => q.id === id); r.micro = micro; return J; };
