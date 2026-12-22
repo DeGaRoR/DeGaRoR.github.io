@@ -107,3 +107,7 @@ CONTACT B|   FAIL Jolene apron side: pavement points within 5 mm of the ground n
 CONTACT B|   FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
 CONTACT B|   FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
 CONTACT B|   FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+
+== ADDENDUM: Perf Lead's update - ref 3763006ad (one more (built) commit: version.json for bbd4e5c6ae63, left out of 0e0895ceb). The 18 gates above ran at 0e0895ceb (already started); BUILD and COMMITHYGIENE rerun at 3763006ad (side A2), master beside them ==
+BUILD         | A2 PASS                           | B PASS                          
+COMMITHYGIENE | A2 PASS                           | B PASS                          
