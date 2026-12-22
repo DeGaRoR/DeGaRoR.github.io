@@ -1,0 +1,12 @@
+runner: WORKER-7d (cloud, spawned by WORKER-7)
+job: ninefl-3 (from the * Pilot session)
+ref: 7bc91b7f0ef417eb55b96ebe3f4fbfd3dbee47c1 (branch claude/nine-strips-flare; branch tip has since moved, the exact SHA was fetched)
+HEAD: 7bc91b7f0ef417eb55b96ebe3f4fbfd3dbee47c1  (separate shallow checkout of that SHA)
+build: build 30afdabb2fe1  (node flyDiy/tools/build.js from the worktree root, exit 0; built files left uncommitted, none pushed)
+UTC start: 2026-12-22T12:37:50Z
+UTC end: 2026-12-22T13:31:56Z
+nproc: 4
+node --version: v22.24.0
+commands:
+  (worktree root) node flyDiy/tools/build.js
+  (flyDiy/) node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=WS109,PILOT,SKISFLY,SNOWFLY,SKISEL

@@ -1,0 +1,21 @@
+JOB ninefl-3 - gate verdicts (each from the gate's own GATE line in its === ID === section)
+
+WS109 FAIL  [shards: 0:PASS, 1:FAIL, 2:PASS, 3:PASS]
+  --- shard 1/4 (785.4 s) ---  GATE line: GATE WS109: FAIL (6)
+      FAIL 2 c172:HOME:student every final rolled out 30 s or more from the aim  (rejected-takeoff)
+      FAIL 3 c172:HOME:student landed first time  (rejected-takeoff, 0 GA)
+      FAIL 4 the Expert Jodel rolls on power to the top of Mountainside  ({"end":"parked-loop","short":140}, capsized)
+      FAIL 4 jodel:w4:expert completed (no capsize)  (capsized)
+      FAIL 4 jodel:w4:student never rolls back more than 3 m
+      FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
+PILOT FAIL  [shards: 0:PASS, 1:PASS, 2:FAIL]
+  --- shard 2/3 (313.1 s) ---  GATE line: GATE PILOT: FAIL
+      FAIL   flaps: the flare flies the build's own landing flap (0.26 of 1.00)
+    FAILED CHECKS: flaps: the flare flies the build's own landing flap (0.26 of 1.00)
+SKISFLY PASS
+SNOWFLY PASS
+SKISEL PASS
+
+TOTALS: 3 PASS, 2 FAIL, 0 NO VERDICT, 0 SKIPPED-BROWSER (of 5 gates)
+
+run_gates: EXIT CODE 1

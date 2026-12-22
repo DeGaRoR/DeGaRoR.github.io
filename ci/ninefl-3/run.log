@@ -339,3 +339,101 @@ GATE SKISFLY: PASS
 [run_gates] 9/10 jobs done · running SKISEL 804 s
 [run_gates] 9/10 jobs done · running SKISEL 834 s
 [run_gates] 9/10 jobs done · running SKISEL 864 s
+[run_gates] 9/10 jobs done · running SKISEL 894 s
+[run_gates] 9/10 jobs done · running SKISEL 924 s
+[run_gates] 9/10 jobs done · running SKISEL 955 s
+[run_gates] 9/10 jobs done · running SKISEL 985 s
+[run_gates] 9/10 jobs done · running SKISEL 1015 s
+=== SKISEL ===
+GATE SKISEL: PASS
+=== WS109 ===
+--- shard 0/4 (368.9 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. chinook:w2:expert:w2: completed, 0 GA (149 s)
+  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (83 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (137 s)
+  ok   1 chinook:w2:expert:w2 down first time  (completed, 0 GA)
+  ok   1 chinook:w2:expert:w2 touched within -30..80 m of the aim  (55 m)
+  ok   1 chinook:w2:expert:w2 flared: touchdown sink under 1 m/s  (0.69 m/s)
+  note chinook:w2:student:w2: the take-off was rejected (12.8s rejected-takeoff: will not reach Vr: 0.08 m/s^2 needs 1238 m more, 1485 m left) - its landing not judged
+  ok   1 at least one Chinook persona flew the approach to 02/20  (1 of 2)
+  ok   2 pa18f:SEA:student:SEA every final rolled out 30 s or more from the aim  (42.3 s)
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: PASS
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+--- shard 1/4 (785.4 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. c172:HOME:student: rejected-takeoff, 0 GA (77 s)
+  .. jodel:w4:expert: capsized, 0 GA (382 s)
+  .. jodel:w4:student: capsized, 0 GA (326 s)
+  FAIL 2 c172:HOME:student every final rolled out 30 s or more from the aim  (rejected-takeoff)
+  FAIL 3 c172:HOME:student landed first time  (rejected-takeoff, 0 GA)
+  FAIL 4 the Expert Jodel rolls on power to the top of Mountainside  ({"end":"parked-loop","short":140}, capsized)
+  ok   4 the Student Jodel reaches the top of Mountainside or parks on the brakes  ({"end":"parked-loop","short":146}, capsized)
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  FAIL 4 jodel:w4:expert completed (no capsize)  (capsized)
+  FAIL 4 jodel:w4:student never rolls back more than 3 m
+  FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
+  ([shard 1/4])
+GATE WS109: FAIL (6)
+[stderr]
+SHARD 1/4: 2 of 8 heavy jobs
+(exit code 1)
+--- shard 2/4 (850.4 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. jodel:HOME:expert: completed, 0 GA (211 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (266 s)
+  .. jodel:tw_ski:student: completed, 2 GA (374 s)
+  ok   2 jodel:HOME:expert every final rolled out 30 s or more from the aim  (53.5 s)
+  ok   3 jodel:HOME:expert landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Skyline  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Skyline or parks on the brakes  ({"end":"top","short":2}, completed)
+  ok   4 jodel:tw_ski:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:expert completed (no capsize)  (completed)
+  ok   4 jodel:tw_ski:student never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+[stderr]
+SHARD 2/4: 2 of 8 heavy jobs
+--- shard 3/4 (454.7 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. cub:HOME:expert: completed, 0 GA (95 s)
+  .. jodel:w4:expert:HOME:cap0.12: capsized, 0 GA (359 s)
+  ok   2 cub:HOME:expert every final rolled out 30 s or more from the aim  (65.9 s)
+  ok   3 cub:HOME:expert landed first time  (completed, 0 GA)
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-loop","short":140}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+[stderr]
+SHARD 3/4: 2 of 8 heavy jobs
+=== SNOWFLY ===
+ON WHEELS. The pilot's circuit from HOME (take-off roll, outcome) | the no-pilot full-power run (to 0.9 Vs, or the speed it is held at)
+  aeroplane               grass               packed snow (8)         powder (9)                  wet snow (10)
+  Piper Cub (list:1)       120 m flies         117 m flies            REJECTED                    REJECTED
+                          64 m                61 m                    STUCK 0.2/14.7 m/s          STUCK 0.3/14.7 m/s
+  Cessna 172 (list:50)     392 m flies         345 m flies            REJECTED                    REJECTED
+                          188 m               177 m                   STUCK 0.3/23.8 m/s          STUCK 3.1/23.8 m/s
+  PC-6 (drafting, wheels)  119 m flies         118 m flies            REJECTED                    REJECTED
+                          50 m                49 m                    STUCK 17.3/21.4 m/s         STUCK 15.4/21.4 m/s
+  THE LAW at a main's load, 15 m/s: the tyre (compaction + bulldozing) against a ski of its class (sliding + plough), N; the static thrust's share a main
+  Piper Cub (list:1)      powder tyre 2110 (30 cm) / ski 303 (9 cm)   wet tyre 2464 (15 cm) / ski 226 (2 cm)   thrust 607
+  Cessna 172 (list:50)    powder tyre 2129 (30 cm) / ski 657 (10 cm)   wet tyre 2486 (15 cm) / ski 500 (3 cm)   thrust 1099
+  PC-6 (drafting, wheels) powder tyre 3309 (30 cm) / ski 1087 (14 cm)   wet tyre 3864 (15 cm) / ski 812 (4 cm)   thrust 4382
+  FLOWN ON SKIS (the PC-6, SKIS' fixture): PENDING - tools/fixtures/test_copies/pc6_skis.json lands with SKIS
+  (383 s)
+GATE SNOWFLY: PASS
+
+──────── summary ────────
+PILOT     FAIL   330.5 s  [3 shards]
+SKISFLY   PASS   416.8 s
+SKISEL    PASS  1040.7 s
+WS109     FAIL   850.4 s  [4 shards]
+SNOWFLY   PASS   382.6 s
+total           3021.0 s
+wall            3239.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+EXIT CODE 1
