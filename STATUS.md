@@ -1,18 +1,18 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T02:52:22Z (UTC)
+- updated: 2026-12-22T02:58:53Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY
 
 ## Running
-- ws450-3 (from * Planes, ref ca9fd071e claude/planes-firstcub): build + 8 gates, then master comparison of the reds. Started 02:55Z.
+- reds-hp4g-1 (from * A0 REDS): AUDIO,MICRO,OBSTACLE, side A a295de80 (claude/a0-hp-test) then master 28eb5364, committed builds. Started 03:00Z. OBSTACLE can be long.
 
 ## Queue (in order)
-1. reds-hp4g-1 (from * A0 REDS): AUDIO,MICRO,OBSTACLE on a295de80 (claude/a0-hp-test) and on master 28eb5364. GARAGETAPS = SKIPPED-BROWSER (this worker is NODE ONLY).
+(empty)
 
 ## Finished
-(none)
+- ws450-3 (from * Planes, ca9fd071e): 8 PASS / 0 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER (_beta_check.js). 02:52Z-02:59Z. out: claude/ci-results-ws450-3
 
 ## Declined / skipped by rule
 - ws450-3 step 4 `node tools/_beta_check.js`: SKIPPED-BROWSER (it boots Chromium through plane_shot.js; this worker is NODE ONLY).
