@@ -1,0 +1,63 @@
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGLOOK,HITBOX,PREMCOOK,PREMRASTER
+start 2026-12-22T15:58:41Z HEAD 983b725faaef0f35d65b0e34f606bcf24248b146
+[run_gates] 0/4 jobs done · running DMGLOOK 30 s
+=== DMGLOOK ===
+PASS cub trunk-0 (8 s, broken 74, 219 event frames, slots 14 max 14) a. off = master: 0 record-events differ
+PASS cub trunk-0 (8 s, broken 74, 219 event frames, slots 14 max 14) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS cub trunk-0 (8 s, broken 74, 219 event frames, slots 14 max 14) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 3.20 ms [over 2 ms, printed only] over 32 events (measure 2.3 ms once); stations {"whole":3,"unparted":6,"station":65}
+PASS cub trunk-0 (8 s, broken 74, 219 event frames, slots 14 max 14) d. the pose: 1 slots @82, 14 slots @191, 14 slots @300 - modes {"0":8,"crack1":7,"stub3":2,"stub1":12}
+PASS cub trunk-2.5 (5 s, broken 10, 219 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS cub trunk-2.5 (5 s, broken 10, 219 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS cub trunk-2.5 (5 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.65 ms over 7 events (measure 4.9 ms once); stations {"whole":2,"unparted":2,"station":6}
+PASS cub trunk-2.5 (5 s, broken 10, 219 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS cub noseover (6 s, broken 18, 299 event frames, slots 1 max 1) a. off = master: 0 record-events differ
+PASS cub noseover (6 s, broken 18, 299 event frames, slots 1 max 1) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS cub noseover (6 s, broken 18, 299 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.15 ms over 7 events (measure 3.3 ms once); stations {"whole":9,"unparted":0,"station":9}
+PASS cub noseover (6 s, broken 18, 299 event frames, slots 1 max 1) d. the pose: 1 slots @78, 1 slots @219, 1 slots @360 - modes {"stub1":3}
+PASS cub taxi (3 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+PASS jodel trunk-0 (8 s, broken 26, 222 event frames, slots 1 max 1) a. off = master: 0 record-events differ
+PASS jodel trunk-0 (8 s, broken 26, 222 event frames, slots 1 max 1) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS jodel trunk-0 (8 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.49 ms over 4 events (measure 0.9 ms once); stations {"whole":16,"unparted":6,"station":4}
+PASS jodel trunk-0 (8 s, broken 26, 222 event frames, slots 1 max 1) d. the pose: 1 slots @81, 1 slots @191, 1 slots @300 - modes {"stub3":3}
+PASS jodel trunk-2.5 (6 s, broken 17, 219 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS jodel trunk-2.5 (6 s, broken 17, 219 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS jodel trunk-2.5 (6 s, broken 17, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.69 ms over 2 events (measure 0.6 ms once); stations {"whole":16,"unparted":0,"station":1}
+PASS jodel trunk-2.5 (6 s, broken 17, 219 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS jodel noseover (7 s, broken 5, 301 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS jodel noseover (7 s, broken 5, 301 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS jodel noseover (7 s, broken 5, 301 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.09 ms over 1 events (measure 0.4 ms once); stations {"whole":4,"unparted":0,"station":1}
+PASS jodel noseover (7 s, broken 5, 301 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS jodel taxi (5 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+PASS metal trunk-0 (10 s, broken 91, 223 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS metal trunk-0 (10 s, broken 91, 223 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS metal trunk-0 (10 s, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.99 ms over 19 events (measure 0.4 ms once); stations {"whole":34,"unparted":18,"station":39}
+PASS metal trunk-0 (10 s, broken 91, 223 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS metal trunk-2.5 (7 s, broken 29, 220 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS metal trunk-2.5 (7 s, broken 29, 220 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS metal trunk-2.5 (7 s, broken 29, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.16 ms over 9 events (measure 0.1 ms once); stations {"whole":10,"unparted":5,"station":14}
+PASS metal trunk-2.5 (7 s, broken 29, 220 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS metal noseover (8 s, broken 11, 305 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS metal noseover (8 s, broken 11, 305 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS metal noseover (8 s, broken 11, 305 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.11 ms over 2 events (measure 0.3 ms once); stations {"whole":9,"unparted":0,"station":2}
+PASS metal noseover (8 s, broken 11, 305 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS metal taxi (5 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+(46 s)
+GATE DMGLOOK: PASS
+[run_gates] 1/4 jobs done · running PREMCOOK 14 s, HITBOX 14 s
+[run_gates] 1/4 jobs done · running PREMCOOK 44 s, HITBOX 44 s
+[run_gates] 1/4 jobs done · running PREMCOOK 74 s, HITBOX 74 s
+[run_gates] 1/4 jobs done · running PREMCOOK 104 s, HITBOX 104 s
+[run_gates] 1/4 jobs done · running PREMCOOK 134 s, HITBOX 134 s
+[run_gates] 1/4 jobs done · running PREMCOOK 164 s, HITBOX 164 s
+[run_gates] 1/4 jobs done · running PREMCOOK 194 s, HITBOX 194 s
+[run_gates] 1/4 jobs done · running PREMCOOK 224 s, HITBOX 224 s
+[run_gates] 1/4 jobs done · running PREMCOOK 254 s, HITBOX 254 s
+[run_gates] 1/4 jobs done · running PREMCOOK 284 s, HITBOX 284 s
+[run_gates] 1/4 jobs done · running PREMCOOK 314 s, HITBOX 314 s
+[run_gates] 1/4 jobs done · running PREMCOOK 344 s, HITBOX 344 s
+[run_gates] 2/4 jobs done · running PREMCOOK 374 s, PREMRASTER 24 s
+[run_gates] 2/4 jobs done · running PREMCOOK 404 s, PREMRASTER 54 s
+[run_gates] 2/4 jobs done · running PREMCOOK 434 s, PREMRASTER 84 s
+[run_gates] 2/4 jobs done · running PREMCOOK 464 s, PREMRASTER 114 s
+[run_gates] 3/4 jobs done · running PREMRASTER 144 s
+[run_gates] 3/4 jobs done · running PREMRASTER 174 s

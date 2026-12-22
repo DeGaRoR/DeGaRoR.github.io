@@ -6,3 +6,4 @@ Withheld: none. Headers read for all 12 gates: none drives a browser (SPECFIX on
 Exact commands: first line of each lineN.log; the job's list copied in list.txt.
 2026-12-22T15:54:55Z line4 start: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COMMITHYGIENE,BUILT,SKIS,SPECFIX,CREWSEATS,STORYPACK,SCENERYED -> line4.log
 2026-12-22T15:58:38Z line4 end rc=1
+2026-12-22T15:58:41Z line5 start: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGLOOK,HITBOX,PREMCOOK,PREMRASTER -> line5.log

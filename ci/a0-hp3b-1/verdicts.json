@@ -72,22 +72,30 @@
  {
   "id": "DMGLOOK",
   "line": 5,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGLOOK: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HITBOX",
   "line": 5,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "PREMCOOK",
   "line": 5,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "PREMRASTER",
   "line": 5,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "REALBAND",
