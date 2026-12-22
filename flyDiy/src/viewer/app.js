@@ -23168,8 +23168,11 @@
     };
     const photoBegin = () => {
       if (photoOn) return;
-      photoOn = true; photoWas = { mode: cam.mode, fov: cam.fov, held: running, shed: inGarage, shedFov: camera.fov };
-      if (running && !inGarage) gmHold(true);
+      // (WS-532: driving, the photo holds the CAR - the aeroplane's `running` is false the whole drive, so the van drove on
+      //  under the shutter; gmHold holds the drive, photoEnd lets it go as it lets a flight go)
+      const DMp = driveOn(), live = DMp ? !DMp.paused : running;
+      photoOn = true; photoWas = { mode: cam.mode, fov: cam.fov, held: live, shed: inGarage, shedFov: camera.fov };
+      if (live && !inGarage) gmHold(true);
       shotBack.hidden = true; photoIdleArm();
       photoBuild(); pBar.hidden = false;
       if (window.FLYDIY_DRAG) window.FLYDIY_DRAG.register('#photoBar', 'photo', { handle: '.phHead' });

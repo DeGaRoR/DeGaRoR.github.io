@@ -277,6 +277,7 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
   const hooks = { loop: /driveOn\(\); if \(DM\) DM\.frame\(pc\.steps\)/, target: /target\.fromArray\(driveOn\(\)\.target\(\)\)/, camera: /DMc\.tailAxis\(\)/,
     hud: /if \(DM\) \{ DM\.hud\(\); return; \}/, map: /DMm\.drawOnMap\(/, trip: /if \(DM\) return DM\.trip\(\)/, picker: /DM\.setDest\(id\); flRender\(\)/,
     pause: /DM\.paused = !!on/, restart: /DM\.restart\(\); return;/, refill: /FLYDIY_DEST_REFILL = /, entry: /DRIVE_Q\) setTimeout\(\(\) => DRIVE\.enter\(\)/ };
+  const fnSrc = name => { const s = APP.indexOf('  function ' + name + '('), e = APP.indexOf('\n  }', s); return APP.slice(s, e + 4); };
   // Exercise the pause menu against the drive's actual state: the plane solver is held even while the car moves.
   const getFunction = name => {
     const start = APP.indexOf('  function ' + name + '(');
@@ -302,6 +303,30 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
     /rig = carCtx = sheet = def = car = D = null/.test(driveSrc) &&
     /aeroApplySpecDecals\(THREE, genSpec\)/.test(getFunction('setAircraft')),
     'return to the garage drops the drive rig, puts the aircraft and crew back in the shed, and uses the selected aircraft decals');
+  // WS-532 (the user 22 Dec: "the UI options of the normal game are not available, like change view, screenshots"): the corner
+  // buttons (map, view, photo, minimap) are not hidden while driving, and the photo HOLDS the car (the aeroplane's running is
+  // false the whole drive: the van drove on under the shutter) and lets it go after - photoBegin / photoEnd run on stubs
+  {
+    const CSS = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'flight.css'), 'utf8');
+    const cornOff = /body\.driveMode[^{}]*\.flCornB[^{}]*\{[^}]*display\s*:\s*none/.test(CSS.replace(/\/\*[\s\S]*?\*\//g, ''));
+    const i0 = APP.indexOf('    const photoBegin = () => {'), i1 = APP.indexOf('    photoHook = on =>', i0);
+    let held = false, resumed = false, keptPause = false;
+    if (i0 > 0 && i1 > i0) {
+      const mkEnv = paused => {
+        const drive = { paused };
+        const src = 'let photoOn = false, photoWas = null, photoIdleT = 0, running = false, userPaused = false, inGarage = false;' +
+          'const cam = { mode: "chase", fov: 60 }, camera = { fov: 60, updateProjectionMatrix() {} }, garageFov = 50;' +
+          'const shotBack = {}, pBar = { hidden: true, classList: { remove() {} } }, document = { body: { classList: { remove() {} } } }, window = {};' +
+          'const photoIdleArm = () => {}, photoBuild = () => {}, flCamMode = () => {}, flSave = () => {}, flApplyFov = () => {}, clearTimeout = () => {};' +
+          'const driveOn = () => drive;' + fnSrc('gmHold') + APP.slice(i0, i1) + 'photoBegin(); const h = drive.paused; photoEnd(); return [h, drive.paused];';
+        return new Function('drive', '$', src)(drive, () => null);
+      };
+      const A = mkEnv(false), B = mkEnv(true);
+      held = A[0] === true; resumed = A[1] === false; keptPause = B[0] === true && B[1] === true;
+    }
+    row('CAR-UI', !cornOff && held && resumed && keptPause, 'driving, the corner buttons (map, view, photo, minimap) ' + (cornOff ? 'HIDDEN by a driveMode rule' : 'stay') +
+      '; the photo holds the moving car: ' + (held ? 'yes' : 'NO') + ', lets it go after: ' + (resumed ? 'yes' : 'NO') + ', a car the user paused stays paused: ' + (keptPause ? 'yes' : 'NO'));
+  }
   row('CAR-LIVERY', /liveryRoot: ctx\.liverySpec \? ctx\.mesh/.test(driveSrc) &&
     /aeroSetCraft\(THREE, carRoot\.matrixWorld/.test(APP),
     'the normal decal projector uses the moving car mesh in the garage axes');
