@@ -4005,3 +4005,6 @@ total           1024.8 s
 
 BATTERY: FAIL — never deliver red.
 ## LINE EXIT CODE 1 at 2026-12-22T21:42:24Z
+=================== line-12.log
+$ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+# UTC start 2026-12-22T21:42:39Z

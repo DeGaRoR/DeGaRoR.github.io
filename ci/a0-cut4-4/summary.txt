@@ -128,7 +128,7 @@ PHONETAP SKIPPED-BROWSER (withheld by the runner from this line: page_rig.js)
 PRECISE SKIPPED-BROWSER (withheld by the runner from this line: plane_shot.js)
 DMGGLASS SKIPPED-BROWSER (withheld by the runner from this line: require('playwright'))
 ## line 12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
-   (not run yet)
+ROCKMAP (running / not printed yet)
 ## line 13: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,TAKEOFF
    (not run yet)
 ## line 14: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
