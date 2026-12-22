@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T18:53:43Z
+2026-12-22T19:02:18Z
 RUNNING: pl-edit-a-dc3 since 17:17Z (build, then _instant_pick_check --builds dc3 --all, alone; several hours)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3 at 18:53Z: 
@@ -110,3 +110,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - r60-2 DONE (helper 16, World, 46c224888): PASS 7 / FAIL 8 / NO VERDICT 0 of 15; red on the branch only: none (CONTACT, MICRO, OBSTACLE, PREMCOOK, PREMRASTER, SCENERYED, TAXICLEAR, TERRAINMATCH all FAIL on master 8dec759d6 too; PREMCOOK has 12 FAIL rows on the branch only); checked in both logs. Helper 16 now runs Garage's stack-cut3-bb (a77f4aeff); helper 15, never started, archived
 - helper 16 declined stack-cut3-bb (its brief said one job, then stop; it ignores job requests from other sessions) and removed its worktrees; archived. stack-cut3-bb -> new helper 20 (session_01RorUqGBcbKdX6Vu4BpCnJB), started at once ~18:46Z
 - deform-w4-cl3 DONE (WORKER-4 itself, 18:34-18:52Z, 767809814): GATE DMGCLUSTERS: FAIL, 2 FAIL rows - the metal fin (by member, expected) and the twin floatplane's fin (NEW: parts by bend at 9.93 s as on master, where it is ok, but its geometry now predicts twist, twist/bend 1.098); the floats' fin and the twin SEVERE row (0.897 >= 0.865) pass as expected; SELFTEST DMGCLUSTERS: PASS
+- deform-w4-fincut (* Deform ~18:57Z, 6b09a3e9b: the fin root limits from the real fittings): step 1 DONE by WORKER-4 (limits.txt pushed ~19:00Z): Mu up on all five fins (Jodel x16.9), Mv and T down on four; every fin's predicted twist/bend now 0.148-0.213 (bend), the floats' 2.567 -> 0.191. Step 2: clusters + selftest + cert tables (card and 7c2b) run by WORKER-4 itself from 19:03Z; the 12-gate battery on the card -> helper 21 (session_01RorUqFTP7Cid5aWuPSB3b6, REFUSED a start, waiting); the 7c2b side of the gates = settle3's card halves (B done, A running)
