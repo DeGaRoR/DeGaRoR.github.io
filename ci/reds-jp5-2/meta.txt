@@ -1,0 +1,10 @@
+job reds-jp5-2 (from * A0 REDS)
+ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD check: match
+start 2026-12-22T17:54:12Z
+end 2026-12-22T18:08:37Z
+no build (as sent); headless Chromium (SwiftShader, no real GPU) on WORKER-5's machine, nice 10, beside pl-aero-g1
+cmd (from the worktree root, as sent): mkdir -p ci/reds-jp5-2 && cd flyDiy && node tools/join_parity_page.js --only twinFloats --jobs 1 > ../ci/reds-jp5-2/page.log 2>&1; echo "page exit $?" >> ../ci/reds-jp5-2/page.log; cp tools/fixtures/join_parity_page.json ../ci/reds-jp5-2/; git diff --stat > ../ci/reds-jp5-2/diffstat.txt; node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=JOINPARITY > ../ci/reds-jp5-2/gate.log 2>&1; echo "exit $?" >> ../ci/reds-jp5-2/gate.log; git checkout -q -- tools/fixtures; echo "END 0" >> ../ci/reds-jp5-2/gate.log
+after the run: git status shows only ci/ (the fixture was restored)
+nproc 4; node v22.23.5

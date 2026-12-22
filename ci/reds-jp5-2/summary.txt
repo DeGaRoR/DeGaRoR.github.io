@@ -1,0 +1,20 @@
+DONE  JOINPARITY: FAIL (3)   page exit 0   (8dec759d6, no build)
+
+page.log (whole):
+twinFloats  n 123 nb 500 mass 474.573 kg  (391 s)
+wrote tools/fixtures/join_parity_page.json
+page exit 0
+
+diffstat (the page rewrote the fixture; JOINPARITY ran on the rewritten fixture):
+ flyDiy/tools/fixtures/join_parity_page.json | 38 ++++++++++++++++-------------
+ 1 file changed, 21 insertions(+), 17 deletions(-)
+
+GATE line, word for word:
+GATE JOINPARITY: 3 FAIL
+
+FAIL rows, word for word:
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+FAIL twin floatplane  the float station (the page's CG handshake, declared): x 1.21968 / page 1.29226, y -0.45508 / page -0.44231 (within 5 mm)
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+
+gate.log tail: exit 1 / END 0
