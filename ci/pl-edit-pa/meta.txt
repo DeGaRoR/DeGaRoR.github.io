@@ -1,0 +1,5 @@
+job pl-edit-pa from * Perf Lead (fork FORK-EDIT), harness proof A, sent to WORKER-6d directly
+ref 78fd06e62787b0e6d0ff6105bd3c7b1651c44a5d (claude/perf-editlocal-proof-a (= master b9fafbf67 + the fixed _instant_pick_check.js; built locally, never committed; never to land))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-22T17:11:11Z
+NOTE: EXPECTED by the sender: every row 'same as before', GATE INSTANTPICK: PASS.
