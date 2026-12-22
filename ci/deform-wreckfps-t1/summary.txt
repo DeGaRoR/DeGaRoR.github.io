@@ -1,0 +1,34 @@
+DONE — job deform-wreckfps-t1. ref 77b533fbb2103eb0946eefb3e6207b8fa2835e27. Counts: 3 PASS (GEARFALL, DMGWRECK, CLIP), 4 FAIL (DMGSETTLE, DMGLOOK, DMGDAMP, MEDIA), 0 no verdict
+(both t1 and t1b ran at the same time on this 4-core box, --jobs=2 each = 4 gate processes; no OOM kill, every gate printed its GATE line)
+
+GATE lines:
+  GATE GEARFALL: PASS
+  GATE DMGSETTLE: FAIL
+  GATE DMGWRECK: PASS
+  GATE DMGLOOK: FAIL
+  GATE DMGDAMP: FAIL (4)
+  GATE MEDIA: FAIL
+  GATE CLIP: PASS
+
+Every FAIL row, word for word:
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.5, -4.1 cm; within +2 / -25)
+  FAIL cub trunk-0 (26 s, broken 66, 219 event frames, slots 12 max 12) d. the pose: 1 slots @82, 12 slots @191 bad 1, 12 slots @300 bad 1 - modes {"0":4,"crack1":6,"stub1":13,"crack3":2} worst {"step":300,"why":"bent: centreline length off its rest","bi":8,"mode":0,"v":0.097}
+  FAIL jodel trunk-0 (27 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.91 ms over 4 events (measure 10.3 ms once); stations {"whole":16,"unparted":6,"station":4}
+  FAIL jodel trunk-2.5 (24 s, broken 17, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.37 ms over 2 events (measure 1.0 ms once); stations {"whole":16,"unparted":0,"station":1}
+  FAIL metal trunk-0 (43 s, broken 93, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.38 ms over 22 events (measure 0.7 ms once); stations {"whole":34,"unparted":18,"station":41}
+  FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+  FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+  FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+  FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+  FAIL index.html is 7.01 MiB gzipped against a declared 7 MiB budget — the first load is getting heavy for a player
+
+Every DMGWRECK row "the frame rate does not move the debris" (ok and FAIL), [plane case] added from the header above each row:
+  [Cub: a trunk at 30 m/s, the centreline]   ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 0.0 cm of the 60 fps rest
+  [Cub: a trunk at 30 m/s, the wing 2.5 m out]   ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  [Cub: a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg)]   ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  [Jodel: a trunk at 30 m/s, the centreline]   ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 3 releases at rest within 0.0 cm of the 60 fps rest
+  [Jodel: a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg)]   ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  [metal Cessna: a trunk at 30 m/s, the centreline]   ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 0.0 cm of the 60 fps rest
+  [metal Cessna: a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg)]   ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  [Cessna floats: a severe float nose-in (150 km/h, 10 m/s, 60 deg)]   ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  [twin floatplane: a severe float nose-in (150 km/h, 10 m/s, 60 deg)]   ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
