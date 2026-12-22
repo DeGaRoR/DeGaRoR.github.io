@@ -1,14 +1,8 @@
 ci ws109tr-b - final_probe (WS-109), cells c172:HOME:student, jodel:w4:expert
 final_probe: exit 0  (the cmd's own echo, last line of stdout.txt)
 build exit 0
-files: c172_HOME_student.csv jodel_w4_expert.csv probe.json stdout.txt 
+files: 
 
 FAIL / THROW / error lines in stdout.txt (word for word):
 
 the last 40 lines of stdout.txt:
-c172:HOME:student done 153 s: rejected-takeoff, 0 GA
-jodel:w4:expert done 590 s: capsized, 0 GA
-cell                      outcome   GA  | each approach: rollout m / s / agl, turn bank / thr (before) / s, above at rollout / gate / max, sink flown / cmd, how | touch past aim, sink
-c172:HOME:student         rejected-takeoff 0  |  | null m, null m/s
-jodel:w4:expert           capsized   0  | 985m/46.9s/121m 25deg/0.33(0.25)/10.7s -3/-2/0 -2.9/-2.7 FLARE | 14 m, 3.06 m/s | roll 0 m, end 0, back 0 m, thr<=0 {"end":"parked-loop","short":140}
-exit 0
