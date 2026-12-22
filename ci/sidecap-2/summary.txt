@@ -3,7 +3,7 @@ sidecap-2 (WORKER-8): world/road-side 28f412816, built; 7 gates --jobs=2, PATCHW
 PAVEMENT       sidecap2 FAIL | sidecap-1 FAIL | master PASS
    red on SIDECAP-2 ONLY (new since f8e7df6dc):
       FAIL road's border: over the drawn ground beside a bank (719 of 15360 samples under it past 0.4 m from the edge, 527 nearer, to 196 mm; 6662 without the rule)   [not red on master either]
-   red on sidelate branch, NOT on sidecap2 (cured since ac0ea8277):
+   red on sidecap-1, NOT on sidecap-2 (cured since f8e7df6dc):
       FAIL road's border: beside an 8 m drop no vertex climbs more than SIDE.cap 0.5 m (584 raised, the most 1000 mm)
    sidecap-2: GATE PAVEMENT: FAIL
 CONTACT        sidecap2 FAIL | sidecap-1 FAIL | master FAIL
