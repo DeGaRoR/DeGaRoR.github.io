@@ -6,6 +6,6 @@ UTC start runner 2026-12-22T06:36:52Z
 UTC end 
 nproc 4
 node v22.24.0
-memory 15 GB total; peak used during run: 9386 MB (sampled every 15 s); browser processes seen: 0
+memory 15 GB total; peak used during run: 9919 MB (sampled every 15 s); browser processes seen: 0
 runner: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=ACCEPT,AIDS,ALTIPORT,APSMOOTH,AUDIOENG,BENCH,BENCHREPORT,BOATLAB,BRAKEDRAW,BUILT,CANDIDATES,CESSNAVREF,CLIP,COMMITHYGIENE,CONTRACTS,COOL,CREWSEATS,CTXRESTORE,DASH,DESIGNCHECK,DESIGNSIM,DMGCERT,DMGFPS,DMGGEAR,DMGHEAL,DMGINST,DMGINTEGRITY,DMGMEMBERS,DMGOCCUPANT,DMGPAGEW,DMGPOD,DMGSCAR,DMGSCUFF,DMGSKIN,DMGUPLOAD,DMGWRECK,ECON,ENGCONFIG
 (from the worktree root, detached in the background, output to a file)
