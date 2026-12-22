@@ -4,7 +4,7 @@ ref: d61cdc51d10a1ae090ae46b496e320f42136f8ee (claude/reds-hp3t: a0-hp-test-gate
 HEAD: d61cdc51d10a1ae090ae46b496e320f42136f8ee
 build: NONE (built as committed)
 utc start: 2026-12-22T04:32:53Z
-utc end: (running)
+utc end: 2026-12-22T05:18:48Z (run3.sh K=1 exit 1; NOCAP=1 so no references captured)
 nproc: 4
 node: v22.24.0
 command (from the repo root of a worktree at HEAD, verbatim):
