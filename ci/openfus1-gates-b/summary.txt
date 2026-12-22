@@ -1,53 +1,53 @@
 RUNNING openfus1-gates-b: batch 1 of 18 since 2026-12-22T06:48:33Z
-COVERIDLE (not run yet)
-NIGHTVISIBILITY (not run yet)
-NIGHTEXPOSURE (not run yet)
-INTROSCENE (not run yet)
-INTROSTATE (not run yet)
-PACKINPUTS (not run yet)
-HULLWARM (not run yet)
-COOKWAIT (not run yet)
-FLIGHTEVIDENCE (not run yet)
-WINDRASTER (not run yet)
-SCENEDETAIL (not run yet)
-GROUNDQUERY (not run yet)
-PLOTQUERY (not run yet)
-PATCHBOUNDS (not run yet)
-PACECADENCE (not run yet)
-EVENWAIT (not run yet)
-STEADY20 (not run yet)
-SCENERYLIGHTS (not run yet)
-AA (not run yet)
-POSTFX (not run yet)
-INPUT (not run yet)
-ATMOS (not run yet)
-HYPOT (not run yet)
-BEAMSIMD (not run yet)
-SUBSTEP (not run yet)
-PACE (not run yet)
-FLIGHTREC (not run yet)
-AUDIO (not run yet)
-BOOMBOX (not run yet)
-MIXLEAD (not run yet)
-DAY (not run yet)
-CLOCK (not run yet)
-CLOCKBAKE (not run yet)
-CLIMATE (not run yet)
-WEATHERPLAN (not run yet)
-FOG (not run yet)
-ATMO (not run yet)
-FMIST (not run yet)
-CLOUD (not run yet)
-CLOUDGHOST (not run yet)
-FARSLOTS (not run yet)
-RAIN (not run yet)
-SWAY (not run yet)
-GE (not run yet)
-FLAPS (not run yet)
-STOL (not run yet)
-STRESS (not run yet)
-FLIGHTSCRIPT (not run yet)
-GEN (not run yet)
+COVERIDLE PASS
+NIGHTVISIBILITY PASS
+NIGHTEXPOSURE PASS
+INTROSCENE PASS
+INTROSTATE PASS
+PACKINPUTS PASS
+HULLWARM PASS
+COOKWAIT PASS
+FLIGHTEVIDENCE PASS
+WINDRASTER PASS
+SCENEDETAIL PASS
+GROUNDQUERY PASS
+PLOTQUERY PASS
+PATCHBOUNDS PASS
+PACECADENCE PASS
+EVENWAIT PASS
+STEADY20 PASS
+SCENERYLIGHTS PASS
+AA PASS
+POSTFX PASS
+INPUT PASS
+ATMOS PASS
+HYPOT PASS
+BEAMSIMD PASS
+SUBSTEP PASS
+PACE PASS
+FLIGHTREC PASS
+AUDIO PASS
+BOOMBOX PASS
+MIXLEAD PASS
+DAY PASS
+CLOCK PASS
+CLOCKBAKE PASS
+CLIMATE PASS
+WEATHERPLAN PASS
+FOG PASS
+ATMO PASS
+FMIST PASS
+CLOUD PASS
+CLOUDGHOST PASS
+FARSLOTS PASS
+RAIN PASS
+SWAY PASS
+GE PASS
+FLAPS PASS
+STOL PASS
+STRESS PASS
+FLIGHTSCRIPT PASS
+GEN PASS [4 shards: PASS,PASS,PASS,PASS]
 PILOT (not run yet)
 PILOTCANFLY (not run yet)
 NAV (not run yet)
@@ -456,4 +456,4 @@ ROCKMAP SKIPPED SKIPPED-TIMING (a verdict row on a measured time: ms / p99 / CPU
 DUST SKIPPED SKIPPED-TIMING (a verdict row on a measured time: ms / p99 / CPU-seconds ceiling; timing gates are refused here)
 SNOWMUDFX SKIPPED SKIPPED-TIMING (a verdict row on a measured time: ms / p99 / CPU-seconds ceiling; timing gates are refused here)
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 27 / not run yet 429 of 456
+totals: PASS 49 / FAIL 0 / NO VERDICT 0 / SKIPPED 27 / not run yet 380 of 456
