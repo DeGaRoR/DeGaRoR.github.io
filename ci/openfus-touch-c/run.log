@@ -258,3 +258,9 @@ tools/flight_core.js (5228.3 KB), index.html (21232.0 KB), dev.html (153.2 KB), 
 [run_gates] 12/52 jobs done · running BENCH 21 s, SIMWORKER 4 s
 [run_gates] 12/52 jobs done · running BENCH 51 s, SIMWORKER 34 s
 [run_gates] 12/52 jobs done · running BENCH 81 s, SIMWORKER 64 s
+[run_gates] 14/52 jobs done · running SIMWORKER 94 s, BUGBATCH 21 s
+[run_gates] 15/52 jobs done · running BUGBATCH 51 s, JOINPARITY 6 s
+[run_gates] 15/52 jobs done · running BUGBATCH 81 s, JOINPARITY 36 s
+[run_gates] 17/52 jobs done · running JOINPARITY 66 s, ROLLANIM 7 s
+[run_gates] 17/52 jobs done · running JOINPARITY 96 s, ROLLANIM 37 s
+[run_gates] 17/52 jobs done · running JOINPARITY 126 s, ROLLANIM 67 s
