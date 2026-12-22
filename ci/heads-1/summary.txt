@@ -1,1 +1,147 @@
-IN PROGRESS
+DONE — JOB heads-1. A (claude/heads-test a272f686): 22 PASS, 7 FAIL, 1 NO VERDICT, 0 unknown. B (master 28eb5364): 23 PASS, 6 FAIL, 0 NO VERDICT, 1 unknown.
+Verdicts only from each gate's own 'GATE <ID>:' line. ENGHEADS on A was killed by run_gates at its 900 s timeout (ETIMEDOUT, no GATE line) = CUT, NO VERDICT; its partial output had one FAIL row (listed below).
+B note: run_gates refuses an --only list with an unknown id (ENGHEADS) as a whole (exit 2, nothing run), so B was rerun with ENGHEADS dropped from the list; ENGHEADS = unknown on B.
+
+gate          | A | B
+-----------------------------------------------------
+ENGHEADS      | NO VERDICT (CUT: [spawn error] ETIMEDOUT after 900000 ms) | unknown
+ENGMESH       | PASS | PASS
+ENGINE        | PASS | PASS
+ENGID         | PASS | PASS
+ENGINEDIALS   | PASS | PASS
+ENGDRAWN      | PASS | PASS
+ENGUNITS      | PASS | PASS
+ENGTORQUE     | FAIL (2) | FAIL (2)
+ENGCONFIG     | FAIL | FAIL
+ENGINELESS    | PASS | PASS
+AUDIOENG      | PASS | PASS
+COWL          | PASS | PASS
+SKINMAT       | PASS | PASS
+SKIN          | PASS | PASS
+TAILSKIN      | PASS | PASS
+CAGEFIT       | PASS | PASS
+PROCURE       | PASS | PASS
+ARCHETYPES    | FAIL [shards: PASS; PASS; FAIL (3); FAIL (1)] | FAIL [shards: PASS; PASS; FAIL (3); FAIL (1)]
+SAVE          | PASS | PASS
+PARTS         | FAIL | PASS
+DESIGN        | PASS | PASS
+DESIGNCHECK   | FAIL | FAIL
+JOIN          | PASS | PASS
+JOINPARITY    | 3 FAIL | 3 FAIL
+SPECFIX       | PASS | PASS
+FLEET         | PASS | PASS
+REALBAND      | FAIL | FAIL
+BUILT         | PASS | PASS
+COMMITHYGIENE | PASS | PASS
+ASSETS        | PASS | PASS
+
+==== A's FAIL rows (verbatim, by gate section) ====
+-- ENGHEADS --
+  FAIL selftest generic cover: lycoming IO-360: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 912 (flat): 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming O-320: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming O-540: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: continental IO-550: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming IO-720: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 915 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 916 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 912 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
+  FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  FAIL 8 the Finish page's engine block has a "the cylinder heads" row  (Engine▾ | Propeller▾)
+-- ENGTORQUE --
+FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
+FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
+-- ENGCONFIG --
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+-- ARCHETYPES --
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  FAIL   LS4-alike: the circuit completes — capsized
+-- PARTS --
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — eng_coverStyle eng_coverW eng_coverH eng_coverD eng_coverTop eng_coverScrews
+  FAIL selecting the root does not show every row the editor renders — 1695 vs 1701
+-- DESIGNCHECK --
+VALIDATED - no FAIL row
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+DESIGNCHECK: 31/32 ok, 1 FAIL
+-- JOINPARITY --
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+-- REALBAND --
+  FAIL dc3r moved, the core changed (3fce445188586285 -> bcbb8c7a9c82306d): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+
+==== B's FAIL rows (verbatim, by gate section) ====
+-- ENGTORQUE --
+FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
+FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
+-- ENGCONFIG --
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+-- ARCHETYPES --
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  FAIL   LS4-alike: the circuit completes — capsized
+-- DESIGNCHECK --
+VALIDATED - no FAIL row
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+DESIGNCHECK: 31/32 ok, 1 FAIL
+-- JOINPARITY --
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+-- REALBAND --
+  FAIL dc3r moved, the core changed (3fce445188586285 -> ea7daad8996024c8): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+
+==== rows red only on A (exact text not among B's FAIL rows of the same gate) ====
+-- ENGHEADS --
+  FAIL selftest generic cover: lycoming IO-360: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 912 (flat): 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming O-320: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming O-540: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: continental IO-550: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming IO-720: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 915 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 916 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 912 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
+  FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  FAIL 8 the Finish page's engine block has a "the cylinder heads" row  (Engine▾ | Propeller▾)
+-- PARTS --
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — eng_coverStyle eng_coverW eng_coverH eng_coverD eng_coverTop eng_coverScrews
+  FAIL selecting the root does not show every row the editor renders — 1695 vs 1701
+-- REALBAND --
+  FAIL dc3r moved, the core changed (3fce445188586285 -> bcbb8c7a9c82306d): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+
+NOTES (reading, not verdicts):
+ - ENGHEADS: the 12 'selftest ...' FAIL rows look like the gate's planted negatives (its own row 'PASS selftest: a plate off its cylinder's axis is caught by A' follows them); the only non-selftest red row before the cut is row 8, the Finish page's "the cylinder heads" row. The gate never reached a GATE line (cut at 900 s).
+ - REALBAND dc3r: the same row on both sides; only the new core hash differs (A bcbb8c7a9c82306d, B ea7daad8996024c8), same numbers. Real A-only reds: PARTS (2 rows, the eng_cover* rows no part claims) and ENGHEADS (cut).
+ - 'VALIDATED - no FAIL row' and the 'FAILED:' line are context lines caught by the FAIL match, kept verbatim.
+
+==== rows red only on B ====
+-- REALBAND --
+  FAIL dc3r moved, the core changed (3fce445188586285 -> ea7daad8996024c8): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
