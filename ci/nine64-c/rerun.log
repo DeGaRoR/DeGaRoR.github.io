@@ -1,2 +1,4 @@
 ##### RERUN RADIALDIV --jobs=1 (run_gates_long.js = run_gates.js with the default timeout 1800_000 -> 10800_000; a row's own timeout stays), start 2026-12-22T15:30:08Z
 ##### cmd: cd flyDiy && node --max-old-space-size=3500 tools/run_gates_long.js --no-build --verbose --jobs=1 --only=RADIALDIV
+##### STOPPED by WORKER-7 at 2026-12-22T16:01:46Z after 1882 s alone without a GATE line (row wall 700 s): the machine goes to the landing list a0-cut3-4 (one lane). No verdict from this attempt; RADIALDIV and TOUR go again after a0-cut3-4.
+RERUN BATCH DONE (stopped)
