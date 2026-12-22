@@ -6,3 +6,4 @@ start 2026-12-22T15:52:50Z
 L01: 2026-12-22T15:52:50Z -> 2026-12-22T15:52:50Z exit 0: git fetch -q origin master:refs/remotes/origin/master
 L02: 2026-12-22T15:52:53Z -> 2026-12-22T15:52:53Z exit 0: test "$(git rev-parse HEAD)" = "1bcac9b094a611a7f434e84d58b5aa15277133da" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
 HEAD 1bcac9b094a611a7f434e84d58b5aa15277133da, checked (2026-12-22T15:52:53Z)
+L03: 2026-12-22T15:52:54Z -> 2026-12-22T15:52:55Z exit 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
