@@ -1,11 +1,12 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T13:09:15Z (UTC)
+- updated: 2026-12-22T13:51:31Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
+- rg-treerows-6 (from * World · rocks & ground, moved off WORKER-2): A 5a1264c35 claude/tree-rows-1 built, 12 gates --jobs=2 (TREEWALK FRAMECOST WORLDRENDER TREES TREE BIOME STAND COVER COVERGROW GREENGRASS COMMITHYGIENE RWYTREES); B b280efcf1 claude/tree-walk-2 built, only the gates red on A (never FRAMECOST). All node (checked; FRAMECOST runs on a virtual clock). Handed to the reused heads-1 helper at 12:4xZ. out: claude/ci-results-rg-treerows-6
 - snow-cook-1b (from * World · rocks & ground, 7947b954d claude/snow-cook-src; WORKER-3 handed it over): a FRESH cook (npm install, pip, ground_tex_prep, tex_means, _ktx2_check) in a new tree, handed to the reused garageids-2 helper at 12:3xZ. out: one commit on top of 7947b954d with only the 7 snowNear_* files, ground_tex.js, tex_means.js and ci/snow-cook-1b/ (no trond* file). out: claude/ci-results-snow-cook-1b
 - skis2-base (from A0 Integration's A0-SKIS fork, d39611a20): battery done 11:39Z: 3 PASS / 5 FAIL / SKISARDENT CUT at 1800 s (pushed). SKISARDENT now re-run alone here with the 3 h runner copy for its full output (11:45Z). out: claude/ci-results-skis2-base
 
