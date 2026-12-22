@@ -10,29 +10,31 @@ LINE 01 exit 1, 6304 s | A done
 LINE B (02/2) start 00:48:35: master 6167a7873 in its own detached worktree, HEAD checked, its committed build (no build), the same cmd and rule
 BASE HEAD 6167a787396a760ac732577eb109f9374f5ebe45, checked (master, built as committed: "build":"aa9f56c709a0")
 LINE B: from /workspace/wt-w3-master: node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=WEIGHT,MASS,CGBAND,DERIVED,PLANEFICHE,CERTGATES,DMGCERT,FLOWNBAKE,PLANELISTS
+LINE B run exit 1, 6169 s | 26 GATE lines, 1 FAIL | memory kills during it: 0
+LINE 02 exit 1, 6212 s | B done
 
 # per gate: A = 4ecdcd9a1 (claude/width-wip, built) | B = master 6167a7873 (its committed build); every FAIL line word for word
   WEIGHT      A GATE WEIGHT: PASS | B GATE WEIGHT: PASS
   MASS        A GATE MASS: PASS | B GATE MASS: PASS
-  CGBAND      A GATE CGBAND: PASS | B NOT RUN YET
-  DERIVED     A DERIVED shards PASS 17 / FAIL 1 / NO VERDICT 0 of 18 | B NOT RUN YET
-      A:         shard 17: FAIL list:106 Spitfire (WIP)
-  PLANEFICHE  A GATE PLANEFICHE: PASS | B NOT RUN YET
-  CERTGATES   A GATE CERTGATES: PASS | B NOT RUN YET
+  CGBAND      A GATE CGBAND: PASS | B GATE CGBAND: PASS
+  DERIVED     A DERIVED shards PASS 17 / FAIL 1 / NO VERDICT 0 of 18 | B DERIVED shards PASS 17 / FAIL 1 / NO VERDICT 0 of 18
+      on both:   shard 17: FAIL list:106 Spitfire (WIP)
+  PLANEFICHE  A GATE PLANEFICHE: PASS | B GATE PLANEFICHE: PASS
+  CERTGATES   A GATE CERTGATES: PASS | B GATE CERTGATES: PASS
   DMGCERT     A GATE DMGCERT: PASS | B GATE DMGCERT: PASS
-  FLOWNBAKE   A GATE FLOWNBAKE: PASS | B NOT RUN YET
+  FLOWNBAKE   A GATE FLOWNBAKE: PASS | B GATE FLOWNBAKE: PASS
   PLANELISTS  A GATE PLANELISTS: PASS | B GATE PLANELISTS: PASS
 
-A: PASS 8 / FAIL 1 / NO VERDICT 0 | B: PASS 4 / FAIL 0 / NO VERDICT 0 (of 9 gates)
+A: PASS 8 / FAIL 1 / NO VERDICT 0 | B: PASS 8 / FAIL 1 / NO VERDICT 0 (of 9 gates)
 
-# FAIL lines ONLY A (width-wip) (1)
-  DERIVED: shard 17: FAIL list:106 Spitfire (WIP)
+# FAIL lines ONLY A (width-wip) (0)
+  none
 
 # FAIL lines only B (master) (0)
   none
 
-# FAIL lines on both (0)
-  none
+# FAIL lines on both (1)
+  DERIVED: shard 17: FAIL list:106 Spitfire (WIP)
 
 # the run_gates table of A.log, whole (9 rows)
 WEIGHT    PASS    26.1 s
@@ -45,6 +47,14 @@ FLOWNBAKE PASS     0.2 s
 PLANEFICHE PASS     9.2 s
 CERTGATES PASS    17.1 s
 
-# the run_gates table of B.log, whole (0 rows)
-  (no table yet)
+# the run_gates table of B.log, whole (9 rows)
+WEIGHT    PASS    24.5 s
+MASS      PASS     5.0 s
+DMGCERT   PASS   399.8 s
+PLANELISTS PASS     7.6 s
+DERIVED   FAIL  1227.7 s  [18 shards]
+CGBAND    PASS     1.4 s
+FLOWNBAKE PASS     0.1 s
+PLANEFICHE PASS     9.5 s
+CERTGATES PASS    17.5 s
 

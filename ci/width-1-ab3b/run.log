@@ -13,3 +13,5 @@ LINE 01 exit 1, 6304 s | A done
 LINE B (02/2) start 00:48:35: master 6167a7873 in its own detached worktree, HEAD checked, its committed build (no build), the same cmd and rule
 BASE HEAD 6167a787396a760ac732577eb109f9374f5ebe45, checked (master, built as committed: "build":"aa9f56c709a0")
 LINE B: from /workspace/wt-w3-master: node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=WEIGHT,MASS,CGBAND,DERIVED,PLANEFICHE,CERTGATES,DMGCERT,FLOWNBAKE,PLANELISTS
+LINE B run exit 1, 6169 s | 26 GATE lines, 1 FAIL | memory kills during it: 0
+LINE 02 exit 1, 6212 s | B done
