@@ -3257,7 +3257,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // from the ground, 300 m and 1 km up, HOME and a town, clean twice) passes at 450 m x k (A0 13 Dec: run 2 read the right LOD
   // state but 1 of its 24 views ran before an edge artifact stopped it; nothing visible may change under 'auto' unproven).
   // `dist`: the distance the last compose used
-  const ROADLOD = { near: 450, auto: 450, dist: 450, move: 40, every: 15, timing: false, CH: 32, GAP: 1.6, room: 600000, set: new Set(), tris: 0, full: 0, composed: 0, sent: 0, ms: 0 };   // room: indices kept free for the near part; sent: indices sent since the load
+  const ROADLOD = { near: 450, auto: 450, dist: 450, move: 40, every: 15, timing: false, CH: 32, GAP: 1.6, room: 600000, set: new Set(), tris: 0, full: 0, composed: 0, sent: 0, ms: 0,
+    cull: { on: true, margin: 35 * Math.PI / 180, turn: 10 * Math.PI / 180, keepR: 150, yaw: 0, half: 0, dn: 0, cut: 0, kept: 0 } };   // ROAD-CULL (roadLodTick)   // room: indices kept free for the near part; sent: indices sent since the load
   // roadLod: the mesh REGISTERED at the merge (cheap); its far index is built only the first time the LOD turns on (roadLodBuild),
   // so nothing is held while the roads are FULL (Assist 13 Dec: +15.7 MB arrayBuffers under 'auto' = FULL, the 1060's memory)
   function roadLod(THREE, g) {
@@ -3290,7 +3291,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     return L;
   }
   let roadLodT = -1e9, roadLodF = 0;
-  function roadLodTick(eye, on, dist) {
+  function roadLodTick(eye, on, dist, cam) {
     if (!ROADLOD.set.size) return;
     // (THE USER 13 Dec, via A0: "seem to look ok, do it" - run 3c's picture, the far dirt tracks thinner past 450 m, against run 3d's
     // 2.2-2.5 ms of GPU on the 3080 at 5K: ROADLOD.auto = 450, the roads coarse past 450 m x the view's factor under 'auto' on every
@@ -3301,10 +3302,54 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     // warm render from 'frames' into 'worldCompile', settle 22 renders shorter, the stand +23 draws - master's counts with this)
     if (!on) { for (const L of ROADLOD.set) if (L.on) { L.g.setIndex(L.fullAttr); L.g.setDrawRange(0, Infinity); L.on = false; } return; }
     const D = dist > 0 ? dist : ROADLOD.near, moved = Math.abs(D - ROADLOD.dist) > 1;
-    roadLodF++; if (roadLodF - roadLodT < ROADLOD.every) return; roadLodT = roadLodF; const now = ROADLOD.timing ? performance.now() : 0;
+    // ROAD-CULL (Perf Lead 22 Dec, WS-298): the far index held EVERY road of the island - on the 1060 at Plateau w15 (Retro, 1920x1080,
+    // eye ~375 m) 1.85 M of the frame's 7.3 M triangles were roads, and 1.76 M of them (95 %) outside the view, mostly 4-16 km off: one
+    // merged mesh, so three.js can cull none of it. With `cam`, a far chunk stays only inside a WEDGE of bearings round the camera's
+    // heading - half the wider field of view + ROADLOD.cull.margin, by the chunk's own angular radius - or inside the nadir disc (below);
+    // the near chunks (< D) always. A pitch never cuts more: looking down only widens the disc. The other cameras: the lakes' mirror
+    // leaves road:merged out (water.js MIR_FLAT), the roads cast no shadow, the one CubeCamera (app.js) sees 100 m - inside the near ring.
+    // The heading and the pitch are read EVERY frame: a turn (or a pitch) past cull.turn composes at once (a snap to the view behind included), before the frame draws.
+    // The index is then COMPACT (the kept far chunks, then the near ones), sent whole up to its end. cull.on = false: the old layout.
+    const C = ROADLOD.cull, useC = !!(C && C.on && cam && cam.isPerspectiveCamera);
+    // THE NADIR DISC: looking down, ground BEHIND the heading's bearing is in view (from 3 km, straight down, all round): a far chunk is also
+    // kept while its horizontal distance is under keepR + its depth below the eye x tan(the pitch down + half the vertical field + margin),
+    // up to 89 deg (all of it, at the nadir). The wedge's half takes the WIDER of the two fields (a roll, a portrait phone).
+    let yaw = 0, half = Math.PI, dn = 0, turned = false;
+    if (useC) {
+      cam.updateMatrixWorld(); const m = cam.matrixWorld.elements; yaw = Math.atan2(-m[8], -m[10]);
+      const tv = Math.tan(cam.fov * Math.PI / 360) / (cam.zoom || 1); half = Math.atan(tv * Math.max(1, cam.aspect)) + C.margin;
+      dn = Math.asin(Math.max(-1, Math.min(1, m[9]))) + Math.atan(tv) + C.margin;
+      let dy = Math.abs(yaw - C.yaw); if (dy > Math.PI) dy = 2 * Math.PI - dy;
+      turned = !(dy <= C.turn) || !(Math.abs(dn - C.dn) <= C.turn) || Math.abs(half - C.half) > 0.02;
+    }
+    roadLodF++; if (!turned && roadLodF - roadLodT < ROADLOD.every) return; roadLodT = roadLodF; const now = ROADLOD.timing ? performance.now() : 0;
+    if (useC) { C.yaw = yaw; C.half = half; C.dn = dn; }
+    const tdn = Math.tan(Math.max(0, Math.min(89 * Math.PI / 180, dn)));
     for (const L of ROADLOD.set) {
       if (!L.far) roadLodBuild(L);
-      if (L.on && !moved && Math.hypot(eye.x - L.x, eye.y - L.y, eye.z - L.z) < ROADLOD.move) continue;
+      const mode = useC ? 'cull' : 'layout';
+      const swap = L.mode !== mode; if (swap) { L.mode = mode; L.attr = null; for (const c of L.ch) c.n = undefined; }   // a switch of mode composes at once
+      if (L.on && !swap && !moved && !turned && Math.hypot(eye.x - L.x, eye.y - L.y, eye.z - L.z) < ROADLOD.move) continue;
+      if (useC) {
+        L.x = eye.x; L.y = eye.y; L.z = eye.z;
+        let n = 0, k = 0, cut = 0;
+        for (const c of L.ch) {
+          const dx = c.x - eye.x, dz = c.z - eye.z; c.n = Math.hypot(dx, c.y - eye.y, dz) - c.r < D;
+          if (c.n) { n += c.e - c.s; c.o = false; continue; }
+          const h = Math.hypot(dx, dz); let keep = h <= c.r + C.keepR + Math.max(0, eye.y - c.y + c.r) * tdn;
+          if (!keep) { let a = Math.abs(Math.atan2(dx, dz) - yaw); if (a > Math.PI) a = 2 * Math.PI - a; keep = a <= half + Math.asin(Math.min(1, c.r / h)); }
+          c.o = !keep; if (keep) k += c.f1 - c.f0; else cut += c.f1 - c.f0;
+        }
+        if (!L.attr || L.attr.array.length < k + n) { L.attr = new L.THREE.BufferAttribute(new Uint32Array(Math.max(ROADLOD.room, Math.ceil((k + n) * 2))), 1); if (L.THREE.DynamicDrawUsage) L.attr.setUsage(L.THREE.DynamicDrawUsage); }
+        const O = L.attr.array; let w = 0;
+        for (const c of L.ch) if (!c.n && !c.o) { O.set(L.far.subarray(c.f0, c.f1), w); w += c.f1 - c.f0; }
+        for (const c of L.ch) if (c.n) { O.set(L.full.subarray(c.s, c.e), w); w += c.e - c.s; }
+        if (L.attr.clearUpdateRanges) L.attr.clearUpdateRanges(); if (L.attr.addUpdateRange && w) L.attr.addUpdateRange(0, w); ROADLOD.sent += w;
+        L.w = w; L.attr.needsUpdate = true; ROADLOD.composed++; C.cut = cut / 3; C.kept = k / 3;
+        if (L.g.index !== L.attr) L.g.setIndex(L.attr); L.g.setDrawRange(0, L.w); L.on = true;
+        ROADLOD.tris = L.w / 3; ROADLOD.full = L.full.length / 3; if (ROADLOD.timing) ROADLOD.ms = Math.max(ROADLOD.ms, performance.now() - now);
+        continue;
+      }
       // THE LAYOUT: every chunk's far triangles in their own place, the near chunks' full triangles after them. A chunk that comes near
       // has its far place zeroed (no triangle), one that leaves has it back - so a move sends those places and the near part alone
       // (the far roads, ~10 MB, stay on the card), and nothing at all when no chunk changed side
