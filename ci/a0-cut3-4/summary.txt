@@ -1,4 +1,4 @@
-RUNNING a0-cut3-4: 3 of 25 lines done; now: ##### LINE 4/25 2026-12-22T16:04:14Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,WORLDRAIL,REFLOCK,BENC
+RUNNING a0-cut3-4: 7 of 25 lines done; now: ##### LINE 8/25 2026-12-22T16:10:06Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGN,PODEDITOR,PAVEMENT,ROCKS,MOUN
 JOB a0-cut3-4 on 1bcac9b094a611a7f434e84d58b5aa15277133da (claude/a0-cut3, BUILT, no build), HEAD checked; [CLOUD] WORKER-7, 4 cores, v22.24.0; verdicts from each gate's own GATE line
 
 SCENERYLIGHTS PASS
@@ -7,56 +7,56 @@ REFLOCK PASS
 BENCHREPORT PASS
 HWCOV PASS
 HISTORY PASS
-ENERGYBASE PENDING (not printed yet)
+ENERGYBASE PASS
 FLIGHTEVIDENCE PASS
 LOADS PASS
-TUTORLOCK PENDING (not printed yet)
+TUTORLOCK PASS
 STOREDRAW PASS
 PATCHBOUNDS PASS
 PROPS PASS
 SURF PASS
-SEATS PENDING (not printed yet)
-FADES PENDING (not printed yet)
-ASSETBUDGET PENDING (not printed yet)
-DAY PENDING (not printed yet)
-REALREFS PENDING (not printed yet)
-STORAGE PENDING (not printed yet)
-ELEC PENDING (not printed yet)
-STORY PENDING (not printed yet)
-PLANETHUMB PENDING (not printed yet)
-WEARTAB PENDING (not printed yet)
-SKINMAT PENDING (not printed yet)
-TIPROW PENDING (not printed yet)
-PIERS PENDING (not printed yet)
-STRIPGROUND PENDING (not printed yet)
-RWYLIGHTS PENDING (not printed yet)
-FIT PENDING (not printed yet)
-WATER PENDING (not printed yet)
-MASS PENDING (not printed yet)
-DRAFTING PENDING (not printed yet)
-CLOCK PENDING (not printed yet)
-QSCUT PENDING (not printed yet)
-LEAVES PENDING (not printed yet)
-DRAG PENDING (not printed yet)
-SNOWMUDFX PENDING (not printed yet)
-ANIMOTION PENDING (not printed yet)
-PLANELISTS PENDING (not printed yet)
-WORLD PENDING (not printed yet)
-FLOATSCLASSIC PENDING (not printed yet)
-INTROSTATE PENDING (not printed yet)
-GROUNDQUERY PENDING (not printed yet)
-SOILWET PENDING (not printed yet)
-NAV PENDING (not printed yet)
-FITMANUAL PENDING (not printed yet)
-SHOULDER PENDING (not printed yet)
-PARKING PENDING (not printed yet)
-PLAYER PENDING (not printed yet)
-NODUMMY PENDING (not printed yet)
-UISMOKE-PHONE PENDING (not printed yet)
-CERTGATES PENDING (not printed yet)
-MIXLEAD PENDING (not printed yet)
-FLOATKIT PENDING (not printed yet)
-KITHOST PENDING (not printed yet)
+SEATS PASS
+FADES PASS
+ASSETBUDGET PASS
+DAY PASS
+REALREFS PASS
+STORAGE PASS
+ELEC PASS
+STORY PASS
+PLANETHUMB PASS
+WEARTAB PASS
+SKINMAT PASS
+TIPROW PASS
+PIERS PASS
+STRIPGROUND PASS
+RWYLIGHTS PASS
+FIT PASS
+WATER PASS
+MASS PASS
+DRAFTING PASS
+CLOCK PASS
+QSCUT PASS
+LEAVES PASS
+DRAG PASS
+SNOWMUDFX PASS
+ANIMOTION PASS
+PLANELISTS PASS
+WORLD PASS
+FLOATSCLASSIC PASS
+INTROSTATE PASS
+GROUNDQUERY PASS
+SOILWET PASS
+NAV PASS
+FITMANUAL PASS
+SHOULDER PASS
+PARKING PASS
+PLAYER PASS
+NODUMMY PASS
+UISMOKE-PHONE PASS
+CERTGATES PASS
+MIXLEAD PASS
+FLOATKIT PASS
+KITHOST PASS
 DESIGN PENDING (not printed yet)
 PODEDITOR PENDING (not printed yet)
 PAVEMENT PENDING (not printed yet)
@@ -119,7 +119,7 @@ DMGCRASHUI PENDING (not printed yet)
 PHONETRIP PENDING (not printed yet)
 DMGUPLOAD PENDING (not printed yet)
 
-totals: 12 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 105 PENDING (run still going) of 117
+totals: 56 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 61 PENDING (run still going) of 117
 
 PHONETAP SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
 PRECISE SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
