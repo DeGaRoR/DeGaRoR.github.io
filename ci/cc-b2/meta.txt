@@ -1,0 +1,10 @@
+job: cc-b2 (from A0 Integration's card-contract fork; replaces the cc-b b8801631d amendment)
+ref: e91248dec8f198e2ee5e9de1d706843f8c45dcf0 (claude/card-contract-1)
+HEAD checked: e91248dec8f198e2ee5e9de1d706843f8c45dcf0
+origin/master: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+nproc: 4, node v22.24.0
+cmd: cd flyDiy && node tools/build.js && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=CARDCORPUS,CARDFUZZ,JOINPARITY
+note: ran alongside deform-cert-b (--jobs=2) on this 4-core box
+UTC start: 2026-12-22T06:24:45Z
+build: build e8c76ca65173
+UTC end: 2026-12-22T06:36:19Z
