@@ -1,10 +1,11 @@
 DONE — roster-cards P2, ref c2fcd20742ca18be496735bf44a4b111f350b0b6 (built here: build 1fc2ae74cc57). 38 gates (43 jobs with shards).
-Counts by gate: 29 PASS, 9 FAIL (LINEUP, MEDIA, LIVERYSTICKERS, JOINPARITY, OPENORDER, ENGUNITS, MICRO, MISSIONFEAS, FREIGHT), 0 no verdict.
+Counts by gate: 30 PASS, 8 FAIL (LINEUP, MEDIA, LIVERYSTICKERS, JOINPARITY, OPENORDER, MICRO, MISSIONFEAS, FREIGHT), 0 no verdict.
+(The battery alone: 29 PASS, 9 FAIL; its ENGUNITS FAIL was this shallow clone, and the full-clone rerun PASSes.)
 Every gate printed its own GATE line; no timeout, no OOM kill. Wall 6714 s (jobs 2).
 
-NOTE ENGUNITS: its one FAIL row is "git show failed" ("fatal: invalid object name 'c1d0e0def'"). This clone is shallow, so the
-commit isn't here. It's an artifact of this machine, not of the ref. A rerun of --only=ENGUNITS after the run gave the same FAIL
-(ci/roster-cards/P2/run.log end). An unshallow is being tried; if it works, an ENGUNITS rerun will be added here.
+NOTE ENGUNITS: in the battery its one FAIL row was "git show failed" ("fatal: invalid object name 'c1d0e0def'"), because this
+clone was shallow. A rerun on the shallow clone gave the same FAIL. After unshallowing (git fetch --unshallow origin; c1d0e0def now
+present), the same command with --only=ENGUNITS gave GATE ENGUNITS: PASS (rerun 2, end of run.log). ENGUNITS counts as PASS below.
 NOTE MEDIA: the row-126 (Baron) pictures are missing, as expected on this side (baked later on a GPU).
 NOTE FREIGHT: the gate printed "FAIL (1 of 2570)" but no FAIL row of its own (its section is 4 lines; see run.log).
 
@@ -32,7 +33,7 @@ OPENORDER       | FAIL (3)
 OPENORDER       | FAIL (2)
 OPENORDER       | FAIL (1)
 ENGINEDIALS     | PASS
-ENGUNITS        | FAIL (1)
+ENGUNITS        | FAIL (1) in the battery (shallow clone) -> PASS on the full-clone rerun
 NEWPLANE        | PASS
 FLEET           | PASS
 MUDCOAT         | PASS

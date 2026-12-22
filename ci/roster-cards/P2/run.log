@@ -2228,3 +2228,65 @@ wall               0.4 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 GATES_EXIT 1
 END 2026-12-22T07:36:28Z
+
+################ ENGUNITS rerun 2 (after git fetch --unshallow; same flags, --only=ENGUNITS) ################
+START 2026-12-22T07:47:31Z
+[run_gates] 0/1 jobs done · running ENGUNITS 30 s
+[run_gates] 0/1 jobs done · running ENGUNITS 60 s
+[run_gates] 0/1 jobs done · running ENGUNITS 90 s
+[run_gates] 0/1 jobs done · running ENGUNITS 120 s
+[run_gates] 0/1 jobs done · running ENGUNITS 150 s
+[run_gates] 0/1 jobs done · running ENGUNITS 180 s
+[run_gates] 0/1 jobs done · running ENGUNITS 210 s
+[run_gates] 0/1 jobs done · running ENGUNITS 240 s
+[run_gates] 0/1 jobs done · running ENGUNITS 270 s
+[run_gates] 0/1 jobs done · running ENGUNITS 300 s
+[run_gates] 0/1 jobs done · running ENGUNITS 330 s
+[run_gates] 0/1 jobs done · running ENGUNITS 360 s
+[run_gates] 0/1 jobs done · running ENGUNITS 390 s
+[run_gates] 0/1 jobs done · running ENGUNITS 420 s
+[run_gates] 0/1 jobs done · running ENGUNITS 450 s
+[run_gates] 0/1 jobs done · running ENGUNITS 480 s
+[run_gates] 0/1 jobs done · running ENGUNITS 510 s
+[run_gates] 0/1 jobs done · running ENGUNITS 541 s
+[run_gates] 0/1 jobs done · running ENGUNITS 571 s
+[run_gates] 0/1 jobs done · running ENGUNITS 601 s
+[run_gates] 0/1 jobs done · running ENGUNITS 631 s
+[run_gates] 0/1 jobs done · running ENGUNITS 661 s
+=== ENGUNITS ===
+PASS 1 the mapping: 20 engMount layouts and row variants name their units by the user's kinds
+PASS 1 the four is ONE wing unit, 2 per wing at engNacAt and engNacAt2; the pair's station is engNacAt
+PASS 1 the fin engine: in a nacelle when engFinFwd > 0
+PASS 1 a cage that carries its own list (E1 on) is read as it is, not derived
+PASS 2 the engine count from the list: 0:1 1:1 2:1 3:2 4:2 5:3 6:4 7:2 8:1 (the tandem 2, was 1 in the old table)
+PASS 2 the engine layer counts from the list and says the fin's own reason (no more "no wing to hang the nacelles on" for a fin or a tandem)
+PASS 3 the tree: one part per further unit, after unit 1's rows and before the fuel, claiming no row; Engine 1 named by its kind only with more than one engine
+PASS 3 the tree goes back to the declared table exactly (engine off, or one engine): no part left, the name restored
+PASS 3b the editor has the block that redraws a changed engine list
+PASS 3b Engine 2 selected, a plane without one loaded: Engine 1 is selected and drawn
+PASS 3b ...a plane whose second unit is another: drawn again under its new name
+PASS 3b the same engines: nothing is drawn again
+PASS 3b a slider in hand is not pulled away: the redraw waits for the release
+PASS 3b ...and a menu pressed holds nothing back
+PASS 3b a single engine, any mount: the panel it always had
+PASS 3b the editor has the memory of what a selection shows
+PASS 3b another plane's second unit heads its own section
+PASS 3b ...and the whole powerplant shows this plane's engines
+PASS 4 no code writes a cage's engUnits in E0 (static scan of tools, src/viewer, src/core)
+PASS 5 every official row has its card file (39 of 39)
+PASS 5 the base layers (c1d0e0def: _cage_cowl.js, _cage_eng.js, _cage_parts.js) load from git
+PASS 5 every card and layout loads through the game's chain, both sides
+PASS 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 52 of 52 (39 official planes + 13 engine layouts), 670 s
+PASS 5 the join's errors are the base's, but for the lost-engine reasons E0 fixed
+PASS 5 no card's spec carries a cage engUnits
+
+GATE ENGUNITS: PASS
+
+──────── summary ────────
+ENGUNITS  PASS   671.0 s
+total            671.0 s
+wall             671.0 s  (jobs 2)
+
+BATTERY: PASS
+GATES_EXIT 0
+END 2026-12-22T07:58:42Z
