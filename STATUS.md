@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T08:26:30Z (UTC)
+- updated: 2026-12-22T08:35:25Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: openfus1-gates-b (* Garage; ref 392d1499e) + side lane: reds-hp3r-1 (* A0 REDS ready; f020d5a3b)
-- last progress: 2026-12-22T08:26:30Z labback-4 queued in the side lane after dc3v3-pics and skis2-g1 (TESTFIELD SKIPPED-TIMING)
+- last progress: 2026-12-22T08:35:25Z DECLINED a0-boathull-c5 (CARDS = browser, WATERDAMP = timing; reasons in Declined); c3b summary now states its 2 skips
 
 ## Queue (in order)
 0. reds-hp3r-1 (* A0 REDS, hp-test-3's ready = landing): f020d5a3b (built, --no-build); DMGFABRIC,DMGWRECK,DMGSKINGPU,DMGDRIVE,DMGPAGEW,COMMITHYGIENE,BUILT; all node, nothing skipped; out claude/ci-results-reds-hp3r-1. RUNNING in the side lane since 08:25Z, beside openfus (~30 min).
@@ -45,3 +45,4 @@ Then the side lane (beside openfus, in this order):
 - 06:48Z A0: a0-hp-1..5 obsolete -> a0-hp-4 dropped (partial pushed). Queue in A0's order: openfus1-gates-b, cockpitfix-c1, dc3v3-pics. 'a0-slope / labwater leftovers': no such job has reached this worker (a0-labwater-1 and a0-labwater-cmp are DONE). Send the job text and it joins the queue.
 NOTE 07:26Z: PILOT carries a wall-clock check (test_pilot.js:697, dtq < 40 ms). It is SKIPPED-TIMING in skis2-g1. Its verdict in openfus1-gates-b (PILOT is in that core list) will be flagged as wall-clock-dependent in that summary.
 NOTE 07:32Z: dc3v3-pics + skis2-g1 offered to the idle helper 6c (kit jobs-g, f5fb912); 6c DECLINED, correctly (its brief named only its three jobs). Both stay queued here behind openfus1-gates-b. No helper slot left (5/5 used).
+DECLINED a0-boathull-c5 (A0, 08:3xZ: CARDS,WATERDAMP on fe23faa27, card side + master's join): both gates are outside this worker's NODE ONLY rule, the same reasons they were skipped in c3b (written in c3b's meta.txt, and now in its summary.txt too). CARDS = BROWSER: _cards_check.js:20/267 lays its boxes out in headless Chrome, and this container has Chromium, so it would launch. WATERDAMP = TIMING: _waterdamp_check.js:108 verdict(W.msSink <= 2 * fl.msFloat, '... the median frame sinking N ms within 2 x the floating ditch's N ms'), a measured wall-clock comparison. They need a worker allowed browser / timing gates (the box).
