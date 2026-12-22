@@ -161,11 +161,15 @@ function watchLinks(W) {
     const own = Array.isArray(o.material) ? o.material[0] : o.material;
     return ' [drawing ' + (o.name || 'no name') + ' ' + o.type + (o.isSkinnedMesh ? ' skinned' : o.isInstancedMesh ? ' instanced' : o.isBatchedMesh ? ' batched' : ' plain') +
       ', under ' + (n ? n.name + ' (' + (up + 1) + ' up)' : 'no named parent') + ', material ' + mat(own) + (own !== material ? ', drawn with ' + mat(material) : '') + ']'; };
-  const rbd = function (camera, scene, geometry, material, object) { const p = cur; cur = [material, object]; try { return rbd0.apply(this, arguments); } finally { cur = p; } };
+  let curScene = null, lastScene = null, foldSeen = 0;
+  const rnd0 = R.render; R.render = function (sc) { lastScene = sc; return rnd0.apply(this, arguments); };
+  const lightsOf = S => { const L = []; if (S) S.traverse(o => { if (o.isPointLight) { let n = o, pa = [], vis = true; while (n) { if (n.visible === false) vis = false; if (pa.length < 5) pa.push(n.name || n.type); n = n.parent; } L.push((vis ? '' : '(hidden)') + pa.join('<')); } }); return L.join(' | '); };
+  const rbd = function (camera, scene, geometry, material, object) { const p = cur; cur = [material, object]; curScene = scene; if (process.env.ROUNDTRIP_LIGHTS && object && object.name === 'craftShadowFold' && material && material.isMeshDepthMaterial && foldSeen++ % 200 === 0) made.push('FOLD#' + foldSeen + ' depth pass, last scene ' + (lastScene && (lastScene.name || lastScene.type)) + ': ' + lightsOf(lastScene)); try { return rbd0.apply(this, arguments); } finally { cur = p; } };
   R.renderBufferDirect = rbd;
   try { W.Error.stackTraceLimit = 80; Error.stackTraceLimit = 80; } catch (e) {}
-  PA.push = function (p) { made.push((p && p.name ? p.name : 'no name, key ' + String(p && p.cacheKey).slice(0, 160)) + ': ' + (new Error().stack || '').split('\n').slice(2, 30).map(l => l.trim().replace(/^at /, '').replace(/\(.*[\/\\]/, '(')).filter(l => !/three\.min|_fake_gl|_page_node|_framecost|_roundtrip/.test(l) && !/^R\.renderBufferDirect|^rbd /.test(l)).slice(0, 4).join(' < ') + drawn() + (cur && p ? whyLinked(W, p) : '')); return push0.apply(this, arguments); };
-  return { made, stop: () => { PA.push = push0; if (R.renderBufferDirect === rbd) R.renderBufferDirect = rbd0; } };
+  PA.push = function (p) { if (process.env.ROUNDTRIP_LIGHTS && (curScene || lastScene)) { const curScene2 = curScene || lastScene; const L = []; curScene2.traverseVisible(o => { if (o.isPointLight) { let n = o, pa = []; while (n && pa.length < 5) { pa.push(n.name || n.type); n = n.parent; } L.push(pa.join('<')); } }); made.push('LIGHTS in ' + (curScene ? '' : 'last render ') + (curScene2.name || curScene2.type) + ': ' + L.join(' | ')); }
+    made.push((p && p.name ? p.name : 'no name, key ' + String(p && p.cacheKey).slice(0, 160)) + ': ' + (new Error().stack || '').split('\n').slice(2, 30).map(l => l.trim().replace(/^at /, '').replace(/\(.*[\/\\]/, '(')).filter(l => !/three\.min|_fake_gl|_page_node|_framecost|_roundtrip/.test(l) && !/^R\.renderBufferDirect|^rbd /.test(l)).slice(0, 4).join(' < ') + drawn() + (cur && p ? whyLinked(W, p) : '')); return push0.apply(this, arguments); };
+  return { made, stop: () => { PA.push = push0; if (R.render !== rnd0) R.render = rnd0; if (R.renderBufferDirect === rbd) R.renderBufferDirect = rbd0; } };
 }
 // one trip: the press, until the page's log says the trip is done and no screen is up; its steps and its costs
 async function trip(ctx, kind, press) {
