@@ -1,5 +1,7 @@
-SHA target: a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
-UTC start: 2026-12-22T03:05:09Z
+SHA: a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
+UTC start: 2026-12-22T03:16:35Z
+UTC end: (running)
 nproc: 4
 node: v22.24.0
+cwd: /workspace/wt/base/flyDiy (worktree, detached, no build)
 command: node tools/run_gates.js --no-build --verbose --jobs=2 --only=TESTFIELD,LINEUP,TAXICLEAR,TOUR,ONEWAYLAND,ALTIPORT,PILOT,PILOTCANFLY,TAKEOFF,PILOTACT,SLOPE,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,STOL,UNIFY,PILOTMATRIX,SKISFLY
