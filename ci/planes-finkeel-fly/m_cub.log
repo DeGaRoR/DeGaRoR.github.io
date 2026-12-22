@@ -1,0 +1,22 @@
+===== 2026-12-22T00:51:58Z START (flyDiy/ of 28eb53644): node tools/pilot_trace.js builds/cub_2026-09-20_corrected.json --world jolene
+piperCub (file tail) HOME calm · normal
+  ROLL@0 LIFTOFF@20.8 CLIMB@32.2 CROSSWIND@88.3 DOWNWIND@110.4 BASE@274.7 FINAL@298.5 FLARE@372.3 ROLLOUT@378.3 STOPPED@397.3
+  take-off: run 4 m, lift-off 16.2 m/s (2 lift-offs, rotation 5 deg/s) · crosswind turn at 183 m
+  circuit tracking: cross-track rms 0.7 m on the straights · bounces 0
+  CROSSWIND overshoot    2 m  settle 9 s  roll reversals 0.9/min
+  DOWNWIND  overshoot    1 m  settle 8 s  roll reversals 0.1/min
+  BASE      overshoot    4 m  settle 8 s  roll reversals 0.8/min
+  final: captured at 303.5 s · above-slope rms 0.8 m · V-VAppr rms 0.37 (mean -0.06) · thr 0.16..0.37
+  arrival 1: downwind 24.3 m/s (1.3 Vref) · base turn 24.3 m/s, 49.5 m lost on the base · final - m / 73.8 s, rolled out - m above · line |err| p50 0 p95 3 (below 150 m: 0 / 3, signed p50 0) · flap at 8.4 s · -> FLARE
+  flare: from 10.9 m at -1.86 m/s, 6 s
+  departure: normal · Vx 19.6 m/s · run needed 158 m of 2325
+  circuit: left-hand at 305 m, join straight
+  approach: normal · Vref 18.7 m/s · aim 514 m in · flap 0.7 · run needed 111 m of 2325
+  landing: sink 1.02 m/s · 15.5 m/s = 1.08 Vs · 28 m past the aim · 0 m off · run 107 m
+  control reversals /min (da dr de): takeoff 5.6 26.1 20.5 · climb 2.1 3.2 0 · legs 6 10 4 · downwind 0.4 0.4 0.7 · base 2 4 4 · final 2.4 13.8 3.3 · landing 0 8 8
+  rollout: max heading 3.3 deg, 0 reversals, rudder 0.26 · 0 m off at the stop
+  stabilised approach: gate 91 m, 1 final judged, 0 go-arounds · worst / limit vLo 0.09 vHi 0 dev 0.05 sink 0.66 xt 0.05
+  ! 32.2s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  completed at 397.3 s (64 s wall)
+{"key":"builds/cub_2026-09-20_corrected.json","name":"piperCub","from":"HOME","to":"HOME","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"completed","phase":"STOPPED","t":397.3,"phases":["ROLL@0","LIFTOFF@20.8","CLIMB@32.2","CROSSWIND@88.3","DOWNWIND@110.4","BASE@274.7","FINAL@298.5","FLARE@372.3","ROLLOUT@378.3","STOPPED@397.3"],"goArounds":0,"verdicts":["32.2s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear"],"slopeRoll":null,"takeoff":{"run":4,"Vlo":16.2,"lifts":2,"qMax":5},"climb":{"hTurn":183,"vsMean":2.88},"legs":[{"name":"CROSSWIND","overshoot":2,"settleT":9,"rollRev":0.9},{"name":"DOWNWIND","overshoot":1,"settleT":8,"rollRev":0.1},{"name":"BASE","overshoot":4,"settleT":8,"rollRev":0.8}],"final":{"captureT":303.5,"aboveRms":0.8,"vRms":0.37,"vErrMean":-0.06,"thrMin":0.16,"thrMax":0.37},"flare":{"entryAgl":10.9,"entryVs":-1.86,"t0":372.26666666666665,"dur":6},"arrivals":[{"dw":true,"dwV":24.3,"dwVoverVref":1.3,"Vbase":24.3,"baseLost":49.5,"rollOut":null,"finalLen":null,"finalT":73.8,"lineP50":0,"lineP95":3,"lowP50":0,"lowP95":3,"signedP50":0,"flapT":8.4,"end":"FLARE"}],"track":{"xtRms":0.7,"n":10566},"bounces":0,"pitchMax":8.7,"taxiIn":null,"stab":{"gateH":91,"finals":1,"ga":0,"committed":null,"worst":{"vLo":0.09,"vHi":0,"dev":0.05,"sink":0.66,"xt":0.05}},"landing":{"sink":1.02,"V":15.5,"VoverVs":1.08,"pastAim":28,"off":0,"run":107,"three":false,"drift":-0.11},"activity":{"takeoff":{"s":32,"da":5.6,"dr":26.1,"de":20.5},"climb":{"s":56,"da":2.1,"dr":3.2,"de":0},"legs":{"s":22,"da":6,"dr":10,"de":4},"downwind":{"s":164,"da":0.4,"dr":0.4,"de":0.7},"base":{"s":24,"da":2,"dr":4,"de":4},"final":{"s":74,"da":2.4,"dr":13.8,"de":3.3},"landing":{"s":25,"da":0,"dr":8,"de":8}},"rollout":{"maxE":3.3,"zeroX":0,"maxDr":0.26,"xtEnd":0},"Vs":16.3,"VsLanding":14.4,"VAppr":18.7,"appr":{"technique":"normal","Vref":18.7,"Vbase":18.7,"gust":0,"aimIn":514,"flap":0.7,"len":2325,"surface":5,"runNeed":111,"gs":0.099,"reqGs":0.055,"gsWhy":"type","obst":{"d":175,"h":9.6}},"dep":{"technique":"normal","Vx":19.6,"runNeed":158,"len":2325,"surface":5},"circuit":{"hand":"left","hC":305,"join":"straight","declared":null},"mass":476,"sheet":{"Vs":16,"Vs0":14.38,"Vref":18.69,"Vrot":16.2,"Vx":19.58,"Vy":22.5,"Vbg":22.64,"Vms":17.21,"Vcruise":31.3,"climbMax":2.95,"sinkMin":2.12,"LDbest":9.39,"TORun":158,"LDGrun":110.65,"mass":477.3},"tecs":true,"path":true,"wall":64}
+===== 2026-12-22T00:53:03Z EXIT 0
