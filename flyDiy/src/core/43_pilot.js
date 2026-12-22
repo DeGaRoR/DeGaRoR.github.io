@@ -3573,7 +3573,19 @@ function makePilot(sim, def, world, opts) {
         let dJ = Math.max(400, 2.5 * Rj), join45 = wp(FL, sJoin + dJ, side * (P.W + dJ));
         for (let k = 0; k < 3 && Math.hypot(join45[0] - ahead[0], join45[1] - ahead[1]) < 2.5 * Rj; k++) { dJ += 1.5 * Rj; join45 = wp(FL, sJoin + dJ, side * (P.W + dJ)); }
         const legsJ = patternLegs(P, sJoin, side);
-        startLegs(P3_ ? [{ name: 'ENROUTE', A: ahead, B: join45, h: P.hC, V: 'cruise', enroute: true },
+        // PILOT-REDS (22 Dec, GATE DESTTO air:metal): A 45 DEG JOIN THE AEROPLANE IS ALREADY INSIDE IS NOT FLOWN BACK TO. The metal Cessna,
+        // given w2 mid-way down its enroute leg, was already between the join point and the entry (343 m off that line, 21 deg
+        // to it): the legs ran 750 m ahead, back 1.5 km to join45, then back again to the entry - two corners of ~165 deg, their
+        // fillets clamped into a 339 deg loop of 227 m for a turn of 336 m; it circled the enroute leg 265 s, the downwind 300 s
+        // and gave up (from 1.1 km further on, the same: an 80 deg corner out to join45, then 180 back). When the corner AT join45
+        // (ahead > join45 > entry) turns more than 120 deg, the aeroplane is already inside the 45 deg line and the entry is joined
+        // from the point ahead directly - unless that corner onto the downwind is itself nearly head-on (G3914's case, above),
+        // where the 45 deg join stays
+        const turnOf = (a, b, c) => { const ux = b[0] - a[0], uz = b[1] - a[1], vx = c[0] - b[0], vz = c[1] - b[1];
+          return Math.acos(clamp((ux * vx + uz * vz) / ((Math.hypot(ux, uz) * Math.hypot(vx, vz)) || 1e-9), -1, 1)); };
+        const L0J = legsJ[0], joinBehind = P3_ && tl0 > 3 && L0J && L0J.B
+          && turnOf(ahead, join45, entry) > 2.1 && turnOf(ahead, entry, L0J.B) < 2.1;
+        startLegs(P3_ && !joinBehind ? [{ name: 'ENROUTE', A: ahead, B: join45, h: P.hC, V: 'cruise', enroute: true },
                          { name: 'ENROUTE', A: join45, B: entry, h: P.hC, V: 'pattern', prof: true, rest: (sJoin - P.sIaf) + P.W }].concat(legsJ)
                       : [{ name: 'ENROUTE', A: ahead, B: entry, h: P.hC, V: 'cruise', enroute: true }].concat(legsJ));
       }
