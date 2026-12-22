@@ -1,0 +1,127 @@
+===== BUILD: cd flyDiy && node tools/build.js (UTC 2026-12-22T21:06:43Z -> 2026-12-22T21:06:47Z, rc=0) =====
+tools/flight_core.js (5228.3 KB), index.html (21224.4 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f78a66a730ee (496 named inputs), 3084 ms
+
+===== RUN 1: cd flyDiy && node ls4c_probe.js   UTC 2026-12-22T21:07:44Z -> 2026-12-22T21:07:44Z  (probe bug: kT declared twice when the helpers were copied; fixed) =====
+/tmp/claude-0/s/252488231960/scratchpad/ls4c_probe.js:136
+const kT = b => (b.kTrue != null ? b.kTrue : b.k);
+      ^
+
+SyntaxError: Identifier 'kT' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1713:18)
+    at Module._compile (node:internal/modules/cjs/loader:1755:20)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0
+EXIT=1
+
+===== RUN 2: cd flyDiy && node ls4c_probe.js (= the pushed probe)   UTC 2026-12-22T21:09:42Z -> 2026-12-22T21:11:40Z =====
+== (1) S.tail after genMigrateSpec: {"type":"conventional","stabH":0.9822025436922464,"vHeight":1.2355563908145117,"hX":5.8178393290057375,"vX":5.580278443551657,"vAngle":null,"hSpan":2.4954386568069458,"stabY":null}
+   tail keys: type,vAngle,Sh,Sv,Svt,hSpan,hChord,hX,hTaper,tip,tipV,tipH,vSweep,stabH,dorsal,vHeight,vChord,vX,vTaper,place,boomX,boomLen,boomR,boomX0,boomTaper,boomOval,boomIncl,boomDy,stabY,vRootDrop,ctl,stabUp,stabDn,hInc,finMaterial,stabMaterial
+-- BASELINE (drawn undefined): TPT node 29 p [5.8312,0.5661,0], TPB node 28 p [5.8312,0.5261,0]
+   stabY (the HF root nodes' y) 1.5803 / 1.5803; P[TPT][1] 0.5661; stabY - P[TPT][1] = 1.0142 -> stabOnFin = !!drawn (false) && (diff > 0.15: true) = false
+   root HFL node 74 p [5.6893,1.5803,-0.06] ties 4: 308->28(TPB) L 1.065 u [0.133,-0.989,0.056]; 309->29(TPT) L 1.026 u [0.138,-0.989,0.058]; 310->26(S6TL) L 1.016 u [-0.205,-0.979,0.01]; 311->24(S6BL) L 1.124 u [-0.185,-0.983,0.009]
+     singular values 0.0029 0.3347 1.9718; the weakest direction [-0.142,0.038,0.989]
+   root HFR node 83 p [5.6893,1.5803,0.06] ties 4: 354->28(TPB) L 1.065 u [0.133,-0.989,-0.056]; 355->29(TPT) L 1.026 u [0.138,-0.989,-0.058]; 356->27(S6TR) L 1.016 u [-0.205,-0.979,-0.01]; 357->25(S6BR) L 1.124 u [-0.185,-0.983,-0.009]
+     singular values 0.0029 0.3347 1.9718; the weakest direction [0.142,-0.038,0.989]
+   root HRL node 77 p [5.857,1.5803,-0.06] ties 4: 312->28(TPB) L 1.056 u [-0.024,-0.998,0.057]; 313->29(TPT) L 1.016 u [-0.025,-0.998,0.059]; 314->26(S6TL) L 1.063 u [-0.354,-0.935,0.009]; 315->24(S6BL) L 1.166 u [-0.322,-0.947,0.009]
+     singular values 0.0046 0.3227 1.9738; the weakest direction [-0.142,0.061,0.988]
+   root HRR node 86 p [5.857,1.5803,0.06] ties 4: 358->28(TPB) L 1.056 u [-0.024,-0.998,-0.057]; 359->29(TPT) L 1.016 u [-0.025,-0.998,-0.059]; 360->27(S6TR) L 1.063 u [-0.354,-0.935,-0.009]; 361->25(S6BR) L 1.166 u [-0.322,-0.947,-0.009]
+     singular values 0.0046 0.3227 1.9738; the weakest direction [0.142,-0.061,0.988]
+   root HBL node 80 p [5.7732,1.5326,-0.06] ties 4: 316->28(TPB) L 1.010 u [0.057,-0.997,0.059]; 317->29(TPT) L 0.970 u [0.06,-0.996,0.062]; 318->26(S6TL) L 0.991 u [-0.295,-0.956,0.01]; 319->24(S6BL) L 1.096 u [-0.266,-0.964,0.009]
+     singular values 0.0041 0.3456 1.9699; the weakest direction [-0.142,0.052,0.988]
+   root HBR node 89 p [5.7732,1.5326,0.06] ties 4: 362->28(TPB) L 1.010 u [0.057,-0.997,-0.059]; 363->29(TPT) L 0.970 u [0.06,-0.996,-0.062]; 364->27(S6TR) L 0.991 u [-0.295,-0.956,-0.01]; 365->25(S6BR) L 1.096 u [-0.266,-0.964,-0.009]
+     singular values 0.0041 0.3456 1.9699; the weakest direction [0.142,-0.052,0.988]
+   SMALLEST root-tie singular value: 0.0029 at HFL
+   def0 nodes 110 beams 492
+
+== (2) TRIAL: S.tail.drawn = 1 forced on the migrated spec; def1 nodes 110 beams 500 substeps 200 substepsTrue undefined
+-- TRIAL drawn=1: TPT node 29 p [5.7815,0.5661,0], TPB node 28 p [5.7815,0.5261,0]
+   stabY (the HF root nodes' y) 1.5803 / 1.5803; P[TPT][1] 0.5661; stabY - P[TPT][1] = 1.0142 -> stabOnFin = !!drawn (true) && (diff > 0.15: true) = true
+   root HFL node 74 p [5.6893,1.5803,-0.06] ties 5: 442->97(VF) L 0.575 u [-0.516,-0.85,0.104]; 443->98(VR) L 0.559 u [0.473,-0.875,0.107]; 444->100(VX) L 0.489 u [-0.033,-0.999,0.002]; 445->96(VX) L 1.009 u [-0.15,-0.989,-0.006]; 446->104(VX) L 0.121 u [0.985,0.156,0.067]
+     singular values 0.1194 1.1946 1.8864; the weakest direction [-0.057,0.054,0.997]
+   root HFR node 83 p [5.6893,1.5803,0.06] ties 5: 457->97(VF) L 0.575 u [-0.516,-0.85,-0.104]; 458->98(VR) L 0.559 u [0.473,-0.875,-0.107]; 459->99(VX) L 0.489 u [-0.033,-0.999,-0.002]; 460->95(VX) L 1.009 u [-0.15,-0.989,0.006]; 461->103(VX) L 0.121 u [0.985,0.156,-0.067]
+     singular values 0.1194 1.1946 1.8864; the weakest direction [0.057,-0.054,0.997]
+   root HRL node 77 p [5.857,1.5803,-0.06] ties 5: 447->97(VF) L 0.677 u [-0.686,-0.722,0.089]; 448->98(VR) L 0.502 u [0.192,-0.974,0.119]; 449->100(VX) L 0.523 u [-0.352,-0.936,0.002]; 450->96(VX) L 1.047 u [-0.305,-0.952,-0.006]; 451->104(VX) L 0.053 u [-0.921,0.359,0.154]
+     singular values 0.1566 1.1857 1.8893; the weakest direction [0.108,0.016,0.994]
+   root HRR node 86 p [5.857,1.5803,0.06] ties 5: 462->97(VF) L 0.677 u [-0.686,-0.722,-0.089]; 463->98(VR) L 0.502 u [0.192,-0.974,-0.119]; 464->99(VX) L 0.523 u [-0.352,-0.936,-0.002]; 465->95(VX) L 1.047 u [-0.305,-0.952,0.006]; 466->103(VX) L 0.053 u [-0.921,0.359,-0.154]
+     singular values 0.1566 1.1857 1.8893; the weakest direction [-0.108,-0.016,0.994]
+   root HBL node 80 p [5.7732,1.5326,-0.06] ties 5: 452->97(VF) L 0.586 u [-0.65,-0.753,0.102]; 453->98(VR) L 0.481 u [0.375,-0.918,0.125]; 454->100(VX) L 0.453 u [-0.221,-0.975,0.002]; 455->96(VX) L 0.978 u [-0.241,-0.971,-0.007]; 456->104(VX) L 0.076 u [0.465,0.879,0.107]
+     singular values 0.1750 0.7764 2.0896; the weakest direction [-0.089,0.045,0.995]
+   root HBR node 89 p [5.7732,1.5326,0.06] ties 5: 467->97(VF) L 0.586 u [-0.65,-0.753,-0.102]; 468->98(VR) L 0.481 u [0.375,-0.918,-0.125]; 469->99(VX) L 0.453 u [-0.221,-0.975,-0.002]; 470->95(VX) L 0.978 u [-0.241,-0.971,0.007]; 471->103(VX) L 0.076 u [0.465,0.879,-0.107]
+     singular values 0.1750 0.7764 2.0896; the weakest direction [0.089,-0.045,0.995]
+   SMALLEST root-tie singular value: 0.1194 at HFL
+
+-- modes, BASELINE
+BASELINE FREE: N 330 dof, clusters 1, lambda_max 1.235e+8 (1/s2), tol 1e-9 x lambda_max = 0.123; modes under tol: 6 (rigid expected 6) -> NEAR-ZERO BEYOND RIGID: 0; lowest elastic 8.379 (263 ms)
+  lowest 14 eigenvalues: -1.17e-8 -2.01e-9 -1.58e-9 -3.36e-10 1.77e-9 2.07e-9 8.38 46.36 171.76 320.06 791.22 792.47 949.73 1342.33
+  mode 0 lambda -1.174e-8 (x lowest elastic -1.401e-9)
+    top nodes (index tag amplitude/max): 61 WR 1.00, 71 WB 1.00, 41 WR 0.99, 57 WF 0.99, 51 WB 0.99, 70 WB 0.99, 108 SK 0.99, 37 WF 0.97, 50 WB 0.97, 109 SK 0.97, 88 HR 0.96, 73 HTR 0.96
+  mode 1 lambda -2.005e-9 (x lowest elastic -2.393e-10)
+    top nodes (index tag amplitude/max): 102 VR 1.00, 88 HR 0.99, 73 HTR 0.98, 87 HR 0.97, 91 HB 0.97, 86 HR 0.96, 85 HF 0.96, 77 HR 0.95, 92 FIN 0.95, 90 HB 0.95, 103 VX 0.95, 104 VX 0.94
+  mode 2 lambda -1.578e-9 (x lowest elastic -1.884e-10)
+    top nodes (index tag amplitude/max): 50 WB 1.00, 37 WF 1.00, 51 WB 1.00, 41 WR 1.00, 109 SK 0.99, 57 WF 0.89, 70 WB 0.89, 61 WR 0.88, 71 WB 0.88, 108 SK 0.87, 48 WB 0.73, 36 WF 0.73
+  mode 3 lambda -3.359e-10 (x lowest elastic -4.009e-11)
+    top nodes (index tag amplitude/max): 70 WB 1.00, 57 WF 1.00, 108 SK 0.99, 71 WB 0.99, 61 WR 0.99, 68 WB 0.80, 69 WB 0.80, 56 WF 0.80, 60 WR 0.79, 66 WB 0.76, 67 WB 0.76, 55 WF 0.76
+  mode 4 lambda 1.773e-9 (x lowest elastic 2.116e-10)
+    top nodes (index tag amplitude/max): 79 HR 1.00, 72 HTL 0.99, 82 HB 0.98, 102 VR 0.98, 78 HR 0.97, 76 HF 0.97, 81 HB 0.96, 98 VR 0.96, 77 HR 0.95, 107 TW 0.95, 75 HF 0.95, 92 FIN 0.95
+  mode 5 lambda 2.070e-9 (x lowest elastic 2.470e-10)
+    top nodes (index tag amplitude/max): 41 WR 1.00, 51 WB 1.00, 37 WF 1.00, 50 WB 1.00, 109 SK 0.99, 57 WF 0.83, 70 WB 0.83, 61 WR 0.83, 71 WB 0.83, 108 SK 0.82, 49 WB 0.71, 40 WR 0.71
+  mode 6 lambda 8.379 (x lowest elastic 1.000)  [first modes ABOVE tol, for comparison]
+    top nodes (index tag amplitude/max): 79 HR 1.00, 88 HR 1.00, 78 HR 0.99, 87 HR 0.99, 77 HR 0.99, 86 HR 0.99, 82 HB 0.99, 91 HB 0.99, 76 HF 0.98, 85 HF 0.98, 81 HB 0.98, 90 HB 0.98
+    members between the top-6 nodes (5): 330 tail/- k 8.09e+5 77(HR)-78(HR); 339 tail/- k 8.09e+5 78(HR)-79(HR); 376 tail/- k 8.09e+5 86(HR)-87(HR); 385 tail/- k 8.09e+5 87(HR)-88(HR); 401 tail/- k 8.09e+5 77(HR)-86(HR)
+    members from the top-6 nodes to the rest (38): 312 tail/fitting k 8.09e+5 77(HR)-28(TPB); 313 tail/fitting k 8.09e+5 77(HR)-29(TPT); 314 tail/fitting k 8.09e+5 77(HR)-26(S6TL); 315 tail/fitting k 8.09e+5 77(HR)-24(S6BL); 320 tail/bond k 8.09e+5 74(HF)-77(HR); 322 tail/bond k 8.09e+5 77(HR)-80(HB); 323 tail/bond k 8.09e+5 75(HF)-78(HR); 325 tail/bond k 8.09e+5 78(HR)-81(HB); 326 tail/bond k 8.09e+5 76(HF)-79(HR); 328 tail/bond k 8.09e+5 79(HR)-82(HB); 332 tail/- k 8.09e+5 74(HF)-78(HR); 333 tail/- k 8.09e+5 77(HR)-75(HF); 336 tail/- k 8.09e+5 77(HR)-81(HB); 337 tail/- k 8.09e+5 80(HB)-78(HR); 341 tail/- k 8.09e+5 75(HF)-79(HR); 342 tail/- k 8.09e+5 78(HR)-76(HF); 345 tail/- k 8.09e+5 78(HR)-82(HB); 346 tail/- k 8.09e+5 81(HB)-79(HR); 348 tail/bond k 8.09e+5 72(HTL)-79(HR); 358 tail/fitting k 8.09e+5 86(HR)-28(TPB); 359 tail/fitting k 8.09e+5 86(HR)-29(TPT); 360 tail/fitting k 8.09e+5 86(HR)-27(S6TR); 361 tail/fitting k 8.09e+5 86(HR)-25(S6BR); 366 tail/bond k 8.09e+5 83(HF)-86(HR); 368 tail/bond k 8.09e+5 86(HR)-89(HB); 369 tail/bond k 8.09e+5 84(HF)-87(HR); 371 tail/bond k 8.09e+5 87(HR)-90(HB); 372 tail/bond k 8.09e+5 85(HF)-88(HR); 374 tail/bond k 8.09e+5 88(HR)-91(HB); 378 tail/- k 8.09e+5 83(HF)-87(HR) ...
+  mode 7 lambda 46.357 (x lowest elastic 5.532)  [first modes ABOVE tol, for comparison]
+    top nodes (index tag amplitude/max): 73 HTR 1.00, 72 HTL 1.00, 85 HF 0.81, 76 HF 0.81, 82 HB 0.81, 91 HB 0.81, 79 HR 0.79, 88 HR 0.79, 101 VF 0.71, 104 VX 0.70, 103 VX 0.70, 92 FIN 0.70
+    members between the top-6 nodes (6): 327 tail/bond k 8.09e+5 76(HF)-82(HB); 347 tail/bond k 8.09e+5 72(HTL)-76(HF); 349 tail/bond k 8.09e+5 72(HTL)-82(HB); 373 tail/bond k 8.09e+5 85(HF)-91(HB); 393 tail/bond k 8.09e+5 73(HTR)-85(HF); 395 tail/bond k 8.09e+5 73(HTR)-91(HB)
+    members from the top-6 nodes to the rest (28): 326 tail/bond k 8.09e+5 76(HF)-79(HR); 328 tail/bond k 8.09e+5 79(HR)-82(HB); 338 tail/- k 8.09e+5 75(HF)-76(HF); 340 tail/- k 8.09e+5 81(HB)-82(HB); 342 tail/- k 8.09e+5 78(HR)-76(HF); 343 tail/- k 8.09e+5 75(HF)-82(HB); 344 tail/- k 8.09e+5 81(HB)-76(HF); 345 tail/- k 8.09e+5 78(HR)-82(HB); 348 tail/bond k 8.09e+5 72(HTL)-79(HR); 350 wire/fitting k 1.12e+6 WIRE 72(HTL)-29(TPT); 351 wire/fitting k 1.12e+6 WIRE 72(HTL)-28(TPB); 352 tail/fitting k 8.09e+5 72(HTL)-26(S6TL); 353 tail/fitting k 8.09e+5 72(HTL)-24(S6BL); 372 tail/bond k 8.09e+5 85(HF)-88(HR); 374 tail/bond k 8.09e+5 88(HR)-91(HB); 384 tail/- k 8.09e+5 84(HF)-85(HF); 386 tail/- k 8.09e+5 90(HB)-91(HB); 388 tail/- k 8.09e+5 87(HR)-85(HF); 389 tail/- k 8.09e+5 84(HF)-91(HB); 390 tail/- k 8.09e+5 90(HB)-85(HF); 391 tail/- k 8.09e+5 87(HR)-91(HB); 394 tail/bond k 8.09e+5 73(HTR)-88(HR); 396 wire/fitting k 1.12e+6 WIRE 73(HTR)-29(TPT); 397 wire/fitting k 1.12e+6 WIRE 73(HTR)-28(TPB); 398 tail/fitting k 8.09e+5 73(HTR)-27(S6TR); 399 tail/fitting k 8.09e+5 73(HTR)-25(S6BR); 482 gear/fitting k 6.10e+5 107(TW)-72(HTL); 483 gear/fitting k 6.10e+5 107(TW)-73(HTR)
+BASELINE BENCH: N 126 dof, clusters 1, lambda_max 1.235e+8 (1/s2), tol 1e-9 x lambda_max = 0.123; modes under tol: 0 (rigid expected 0) -> NEAR-ZERO BEYOND RIGID: 0; lowest elastic 70.245 (18 ms)
+  lowest 14 eigenvalues: 70.25 144.91 972.59 1198.35 1302.18 1431.30 1988.06 2799.96 6300.36 6340.89 7381.17 7385.87 1.55e+4 1.59e+4
+
+-- modes, TRIAL drawn=1
+TRIAL drawn=1 FREE: N 330 dof, clusters 1, lambda_max 1.234e+8 (1/s2), tol 1e-9 x lambda_max = 0.123; modes under tol: 6 (rigid expected 6) -> NEAR-ZERO BEYOND RIGID: 0; lowest elastic 25.463 (228 ms)
+  lowest 14 eigenvalues: -2.02e-9 -1.24e-9 4.30e-11 6.11e-10 2.98e-9 5.98e-8 25.46 171.80 288.74 773.20 948.25 1118.07 1393.46 1533.26
+  mode 0 lambda -2.018e-9 (x lowest elastic -7.927e-11)
+    top nodes (index tag amplitude/max): 41 WR 1.00, 51 WB 1.00, 37 WF 0.98, 50 WB 0.97, 109 SK 0.97, 40 WR 0.76, 49 WB 0.76, 36 WF 0.74, 48 WB 0.73, 39 WR 0.71, 47 WB 0.71, 35 WF 0.69
+  mode 1 lambda -1.240e-9 (x lowest elastic -4.871e-11)
+    top nodes (index tag amplitude/max): 61 WR 1.00, 71 WB 1.00, 79 HR 1.00, 72 HTL 0.99, 82 HB 0.99, 76 HF 0.98, 78 HR 0.95, 108 SK 0.94, 57 WF 0.94, 70 WB 0.94, 81 HB 0.94, 75 HF 0.93
+  mode 2 lambda 4.296e-11 (x lowest elastic 1.687e-12)
+    top nodes (index tag amplitude/max): 37 WF 1.00, 50 WB 1.00, 109 SK 0.99, 41 WR 0.99, 51 WB 0.99, 36 WF 0.75, 48 WB 0.75, 40 WR 0.74, 49 WB 0.73, 35 WF 0.70, 46 WB 0.70, 39 WR 0.69
+  mode 3 lambda 6.108e-10 (x lowest elastic 2.399e-11)
+    top nodes (index tag amplitude/max): 102 VR 1.00, 88 HR 0.98, 73 HTR 0.97, 87 HR 0.97, 91 HB 0.96, 98 VR 0.96, 86 HR 0.95, 77 HR 0.95, 92 FIN 0.95, 90 HB 0.95, 85 HF 0.95, 107 TW 0.95
+  mode 4 lambda 2.985e-9 (x lowest elastic 1.172e-10)
+    top nodes (index tag amplitude/max): 61 WR 1.00, 57 WF 1.00, 71 WB 1.00, 70 WB 0.99, 108 SK 0.98, 51 WB 0.71, 50 WB 0.71, 60 WR 0.71, 41 WR 0.71, 56 WF 0.71, 37 WF 0.71, 69 WB 0.71
+  mode 5 lambda 5.976e-8 (x lowest elastic 2.347e-9)
+    top nodes (index tag amplitude/max): 41 WR 1.00, 51 WB 1.00, 37 WF 0.99, 50 WB 0.99, 109 SK 0.99, 61 WR 0.98, 57 WF 0.98, 71 WB 0.98, 70 WB 0.98, 108 SK 0.97, 88 HR 0.88, 73 HTR 0.88
+  mode 6 lambda 25.463 (x lowest elastic 1.000)  [first modes ABOVE tol, for comparison]
+    top nodes (index tag amplitude/max): 85 HF 1.00, 76 HF 1.00, 73 HTR 0.99, 72 HTL 0.99, 88 HR 0.99, 79 HR 0.99, 91 HB 0.98, 82 HB 0.98, 84 HF 0.74, 75 HF 0.74, 87 HR 0.73, 78 HR 0.73
+    members between the top-6 nodes (6): 314 tail/bond k 8.08e+5 76(HF)-79(HR); 335 tail/bond k 8.08e+5 72(HTL)-76(HF); 336 tail/bond k 8.08e+5 72(HTL)-79(HR); 346 tail/bond k 8.08e+5 85(HF)-88(HR); 367 tail/bond k 8.08e+5 73(HTR)-85(HF); 368 tail/bond k 8.08e+5 73(HTR)-88(HR)
+    members from the top-6 nodes to the rest (28): 315 tail/bond k 8.08e+5 76(HF)-82(HB); 316 tail/bond k 8.08e+5 79(HR)-82(HB); 326 tail/- k 8.08e+5 75(HF)-76(HF); 327 tail/- k 8.08e+5 78(HR)-79(HR); 329 tail/- k 8.08e+5 75(HF)-79(HR); 330 tail/- k 8.08e+5 78(HR)-76(HF); 332 tail/- k 8.08e+5 81(HB)-76(HF); 334 tail/- k 8.08e+5 81(HB)-79(HR); 337 tail/bond k 8.08e+5 72(HTL)-82(HB); 338 tail/fitting k 8.08e+5 72(HTL)-26(S6TL); 339 tail/fitting k 8.08e+5 72(HTL)-24(S6BL); 347 tail/bond k 8.08e+5 85(HF)-91(HB); 348 tail/bond k 8.08e+5 88(HR)-91(HB); 358 tail/- k 8.08e+5 84(HF)-85(HF); 359 tail/- k 8.08e+5 87(HR)-88(HR); 361 tail/- k 8.08e+5 84(HF)-88(HR); 362 tail/- k 8.08e+5 87(HR)-85(HF); 364 tail/- k 8.08e+5 90(HB)-85(HF); 366 tail/- k 8.08e+5 90(HB)-88(HR); 369 tail/bond k 8.08e+5 73(HTR)-91(HB); 370 tail/fitting k 8.08e+5 73(HTR)-27(S6TR); 371 tail/fitting k 8.08e+5 73(HTR)-25(S6BR); 472 wire/fitting k 1.12e+6 WIRE 72(HTL)-104(VX); 473 wire/fitting k 1.12e+6 WIRE 72(HTL)-96(VX); 474 wire/fitting k 1.12e+6 WIRE 73(HTR)-103(VX); 475 wire/fitting k 1.12e+6 WIRE 73(HTR)-95(VX); 490 gear/fitting k 6.09e+5 107(TW)-72(HTL); 491 gear/fitting k 6.09e+5 107(TW)-73(HTR)
+  mode 7 lambda 171.801 (x lowest elastic 6.747)  [first modes ABOVE tol, for comparison]
+    top nodes (index tag amplitude/max): 37 WF 1.00, 57 WF 1.00, 50 WB 1.00, 70 WB 1.00, 41 WR 0.99, 61 WR 0.99, 51 WB 0.99, 71 WB 0.99, 109 SK 0.98, 108 SK 0.98, 36 WF 0.49, 56 WF 0.49
+    members between the top-6 nodes (6): 143 wing/bond k 8.08e+6 37(WF)-41(WR); 166 wing/bond k 8.08e+6 37(WF)-50(WB); 170 wing/bond k 8.08e+6 41(WR)-50(WB); 234 wing/bond k 8.08e+6 57(WF)-61(WR); 257 wing/bond k 8.08e+6 57(WF)-70(WB); 261 wing/bond k 8.08e+6 61(WR)-70(WB)
+    members from the top-6 nodes to the rest (28): 141 wing/- k 8.08e+6 36(WF)-37(WF); 142 wing/- k 8.08e+6 40(WR)-41(WR); 144 wing/- k 8.08e+6 36(WF)-41(WR); 145 wing/- k 8.08e+6 40(WR)-37(WF); 167 wing/bond k 8.08e+6 41(WR)-51(WB); 168 wing/bond k 8.08e+6 50(WB)-51(WB); 169 wing/bond k 8.08e+6 37(WF)-51(WB); 195 wing/- k 8.08e+6 48(WB)-50(WB); 198 wing/bond k 8.08e+6 49(WB)-50(WB); 199 wing/bond k 8.08e+6 36(WF)-50(WB); 200 wing/bond k 8.08e+6 48(WB)-37(WF); 202 wing/bond k 8.08e+6 49(WB)-41(WR); 232 wing/- k 8.08e+6 56(WF)-57(WF); 233 wing/- k 8.08e+6 60(WR)-61(WR); 235 wing/- k 8.08e+6 56(WF)-61(WR); 236 wing/- k 8.08e+6 60(WR)-57(WF); 258 wing/bond k 8.08e+6 61(WR)-71(WB); 259 wing/bond k 8.08e+6 70(WB)-71(WB); 260 wing/bond k 8.08e+6 57(WF)-71(WB); 286 wing/- k 8.08e+6 68(WB)-70(WB); 289 wing/bond k 8.08e+6 69(WB)-70(WB); 290 wing/bond k 8.08e+6 56(WF)-70(WB); 291 wing/bond k 8.08e+6 68(WB)-57(WF); 293 wing/bond k 8.08e+6 69(WB)-61(WR); 494 gear/fitting k 4.87e+6 108(SK)-57(WF); 495 gear/fitting k 4.87e+6 108(SK)-61(WR); 498 gear/fitting k 4.87e+6 109(SK)-37(WF); 499 gear/fitting k 4.87e+6 109(SK)-41(WR)
+TRIAL drawn=1 BENCH: N 126 dof, clusters 1, lambda_max 1.234e+8 (1/s2), tol 1e-9 x lambda_max = 0.123; modes under tol: 0 (rigid expected 0) -> NEAR-ZERO BEYOND RIGID: 0; lowest elastic 70.207 (13 ms)
+  lowest 14 eigenvalues: 70.21 144.83 972.04 1197.60 1301.36 1430.46 1986.89 2798.38 6296.47 6336.94 7376.63 7381.33 1.55e+4 1.59e+4
+
+-- certificate and bench, BASELINE
+genCertify 34195 ms: limit 5.3 ult 7.95
+largest tension envelope 4621.010 kN on beam 351 (wire/fitting) case elevUpDuL
+genFicheDestroy 4990 ms: {"ok":true,"verdict":"BROKE AT 3.32 g","yieldAt":3.0637499999999966,"breakAt":3.0637499999999966,"brokeAt":3.3249999999999957,"brokeKey":"wing0R:root","brokeSeam":"fitting","firstBreak":{"beam":303,"how":"tension","seam":null,"cls":"wing"},"firstYield":{"beam":306,"cls":"wing"},"groups":[{"key":"wing0R:root","seam":"fitting"},{"key":"wing0L:root","seam":"fitting"}],"nBroken":43}
+  first break beam 303 wing/- mat glass 63(WB)-43(WB)
+genLoadStatic (damage forced on): {"ok":false,"why":"the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)","verdict":"NOT SOLVED","limitPct":null,"ultPct":null,"ultYield":null,"worstCls":null}
+
+-- certificate and bench, TRIAL drawn=1
+genCertify 58271 ms: limit 5.3 ult 7.95
+largest tension envelope 3744.013 kN on beam 473 (wire/fitting) case elevUpDuR
+genFicheDestroy 6676 ms: {"ok":true,"verdict":"BROKE AT 4.01 g","yieldAt":3.586249999999995,"breakAt":3.586249999999995,"brokeAt":4.013749999999993,"brokeKey":"wing0R:root","brokeSeam":"fitting","firstBreak":{"beam":298,"how":"kink","seam":null,"cls":"wing"},"firstYield":{"beam":298,"cls":"wing"},"groups":[{"key":"wing0R:root","seam":"fitting"},{"key":"wing0L:root","seam":"fitting"}],"nBroken":40}
+  first break beam 298 wing/- mat glass 52(WF)-32(WF)
+genLoadStatic (damage forced on): {"ok":false,"why":"the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)","verdict":"NOT SOLVED","limitPct":null,"ultPct":null,"ultYield":null,"worstCls":null}
+
+SUMMARY-DATA {"smin0":0.002931398273422629,"at0":"HFL","smin1":0.11942690900194324,"at1":"HFL","el0":8.379323240096209,"el1":25.463223369858973,"bench0":70.2452547257408,"bench1":70.2066127841299}
+PROBE-END
+EXIT=0

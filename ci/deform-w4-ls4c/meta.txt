@@ -1,0 +1,12 @@
+job: deform-w4-ls4c (node probe, no gates)
+SHA asked: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master); worktree re-made (git worktree add --detach) in a new container
+git rev-parse HEAD (worktree): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+build: cd flyDiy && node tools/build.js   exit code 0   UTC 2026-12-22T21:06:43Z -> 2026-12-22T21:06:47Z   (not committed)
+run 1: cd flyDiy && node <scratch>/ls4c_probe.js   UTC 2026-12-22T21:07:44Z -> 2026-12-22T21:07:44Z   exit 1 (SyntaxError in the probe, fixed)
+run 2: same (the pushed probe)                     UTC 2026-12-22T21:09:42Z -> 2026-12-22T21:11:40Z   exit 0
+detached: setsid nohup ... &
+git status --porcelain after (worktree): (empty)
+nproc: 4
+node -v: v22.24.0
+the trial (S.tail.drawn = 1) is set on an in-memory copy of the migrated spec; no file was written
+line numbers checked on 8dec759d6: 61_gen_frame.js 2905 "const stabOnFin = !!t.drawn && (stabY - P[TPT][1]) > 0.15;", 2913 "if (!stabOnFin) for (const nd of [HF[sd][0], HR[sd][0], HB[sd][0]]) {" (B(nd, TPB), B(nd, TPT), the last ring's TL/BL or TR/BR); stabY at 2331-2332 (tailY + stabH x (finTopY - tailY), finTopY = lastST.yt + 0.82 vHeight)
