@@ -1,9 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T15:38:53Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.83 3.13 4.62
+- State: ALIVE. Updated: 2026-12-22T15:48:56Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.17 3.37 4.17
 
 ## Running now (here)
+- reds-ws189-k-1 (* A0 REDS) ref=2d8c8e22e [build]: _obstacle_check.js with AEROSTEP K=1,2,3 (aerok.js preload, read first: it only sets globalThis.FLYDIY_AEROSTEP) -> claude/ci-results-reds-ws189-k-1
 
 ## Dropped (as the requesters asked)
 - deform-ws189-3 (CARD edcf26ae4 vs master; and its built-files branch, which I would have declined anyway): dropped before it started (Deform: OBSTACLE moved to REDS). Nothing pushed.
@@ -26,8 +27,6 @@
 ## INCIDENT ~07:25Z: disk full (98%, the session's disk allowance spent by finished worktrees)
 - Lost to it: deform-buildtime-a (its worktree was never made, so the probe ran in the wrong folder; output lost), a0-boathull-keel2 and deform-buildtime-b (worktree add failed), skis-tr2 ("cd: flyDiy: No such file").
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
-
-- deform-noseleg-p2 (Deform): WAITING for 38fdd3d5a to reach origin (claude/deform-noseleg-wip is still 3519924c4 at 13:40Z); checks every minute for 2 h, then runs at once. The scar check's whole output goes up as scar_full.log -> claude/ci-results-deform-noseleg-p2
 
 ## Lanes (each job holds while an INSTANT runs)
 - ninefl-2 run 2 RUNNING since 14:27Z (* Pilot) ref=7bc91b7f0 [build] 8 gates --jobs=2 -> claude/ci-results-ninefl-2 (run 1, stopped for openfus's INSTANT, is on the branch as run_stopped1.log)
@@ -53,6 +52,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-noseleg-p2: NOT RUN - 38fdd3d5a never reached origin (polled 13:40-15:40Z; claude/deform-noseleg-wip stayed at 3519924c4). Send it again once pushed -> claude/ci-results-deform-noseleg-p2
 - reds-ws189-3ab (* A0 REDS) 2d8c8e22e: A (cut 579fb232f) vs B (WS-189 on the cut): the SAME verdict on all 10 gates (10 FAIL each, TAXICLEAR shards FAIL/FAIL/FAIL/PASS both); same FAIL rows on 8 gates; OBSTACLE differs (A: the wall rebound row; B: the beam row); DMGLOOK's 2 rows differ but are wall-clock rows (flagged) -> claude/ci-results-reds-ws189-3ab
 - reds-rb3b-1 (* A0 REDS) 86206e6c4 [build]: REALBAND FAIL, 2 rows (pa18f, petrel42 moved: the core changed 3fce4451 -> 0db1318a). NO HELPER: all 5 spawns used; WORKER-10 ran it itself -> claude/ci-results-reds-rb3b-1
 - deform-noseleg-p  3519924c4 [build]: scardrop/scardrop2 probes exit 0; GATE DMGSCAR: FAIL (2 of 111); the scar check re-run whole (scar_full.log): the 2 FAIL rows are '1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar' and '4L the live trail: strokes on the page from 1.267 s, the seal at 1.383 s ...' (word for word in the summary) -> claude/ci-results-deform-noseleg-p
