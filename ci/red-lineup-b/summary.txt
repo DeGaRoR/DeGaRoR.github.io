@@ -1,0 +1,13 @@
+FAIL  PASS 0 / FAIL 1 / NO VERDICT 0
+red-lineup-b (* Pilot, the B side of the LINEUP red): ref 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (the reds helper's tip 4f2e7a268, built here), built here first (not committed); one line from flyDiy/ (lines.txt)
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
+
+L01 LINEUP         FAIL (1)
+
+== L01.log: ===== LINE 1/1 2026-12-22T20:52:09Z: node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=LINEUP -> ===== EXIT 1 2026-12-22T20:58:54Z
+  LINEUP FAIL rows, word for word:
+      FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+
+FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:
+  LINEUP:
+    FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
