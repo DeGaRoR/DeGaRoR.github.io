@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T17:16:30Z (UTC)
+- updated: 2026-12-22T17:24:23Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: a0-cut3-4 (A0 Assist, LANDING) HERE, one lane; helpers: a0-hp3b-1 on 7f, reds-full8d-6 on 7e, a0-cut3-5 on 7c; a0-cut4-4 sent to 7b, a0-cut4-5 to 7d (both slow to wake); paused: nine64-c reruns (RADIALDIV, TOUR)
-- last progress: 17:16Z a0-cut3-4: 9/25 lines; 9/10 jobs done · running JOIN 139 s
-- queue: a0-cut4-4 then a0-cut4-5 HERE if 7b/7d have not started them; then nine64-c reruns RADIALDIV + TOUR
+- running job: a0-cut3-4 (A0 Assist, LANDING) HERE, one lane; helpers: a0-hp3b-1 on 7f, reds-full8d-6 on 7e, a0-cut3-5 on 7c; a0-cut4-4 sent to 7b (slow to wake), a0-cut4-5 on 7d; paused: nine64-c reruns (RADIALDIV, TOUR)
+- last progress: 17:24Z a0-cut3-4: 10/25 lines; 9/10 jobs done · running JOIN 409 s
+- queue: a0-cut4-4 HERE if 7b has not started it; then nine64-c reruns RADIALDIV + TOUR
 
 ## With helpers / alongside
 - a0-hp3b-1 (A0 Assist, LANDING, 983b725fa): on WORKER-7f (cloud session_01RorUqFjAsdcDqrL3Qw17i4), next after a0-hp3-2 (done); out claude/ci-results-a0-hp3b-1
@@ -15,7 +15,7 @@
 - a0-cut3-4 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): HERE, one lane, started 16:04Z (WORKER-7b did not wake for it in 25 min: dropped there). Withheld: PHONETAP, PRECISE, DMGGLASS, SOFTGPU, IMPSHARE (SKIPPED-BROWSER), BENCHTIME (SKIPPED-TIMING); out claude/ci-results-a0-cut3-4
 - a0-cut3-5 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): moved to WORKER-7c (cloud session_01RorUqErCWZBmAT3S986CBz) 16:28Z, after WORKER-7d did not wake in 50 min (dropped there); out claude/ci-results-a0-cut3-5
 - a0-cut4-4 (A0 Assist, LANDING, cut 4, 4320f7a86 built; same list as a0-cut3-4): sent to WORKER-7b 17:08Z; if it has not started when a0-cut3-4 ends here, WORKER-7 drops it there and runs it HERE; out claude/ci-results-a0-cut4-4
-- a0-cut4-5 (A0 Assist, LANDING, cut 4, 4320f7a86 built): sent to WORKER-7d 17:08Z; if it has not started when a0-cut3-4 ends here, WORKER-7 drops it there and runs it HERE (after a0-cut4-4); out claude/ci-results-a0-cut4-5
+- a0-cut4-5 (A0 Assist, LANDING, cut 4, 4320f7a86 built): on WORKER-7d (sent 17:08Z, started); out claude/ci-results-a0-cut4-5
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
