@@ -1,5 +1,5 @@
-RUNNING a0-hp-4: L14 of L26 started 2026-12-22T04:33:05Z
-counts: PASS 97 / FAIL 7 / NO VERDICT 1 / SKIP (gate's own) 0 / SKIPPED by this worker 6 / not run yet 15 of 126
+RUNNING a0-hp-4: L15 of L26 started 2026-12-22T04:51:22Z
+counts: PASS 97 / FAIL 11 / NO VERDICT 1 / SKIP (gate's own) 0 / SKIPPED by this worker 6 / not run yet 11 of 126
 
 == one row per gate (verdict from its own GATE line):
   SCENERYLIGHTS    | PASS   [L04.log]
@@ -111,10 +111,10 @@ counts: PASS 97 / FAIL 7 / NO VERDICT 1 / SKIP (gate's own) 0 / SKIPPED by this 
   PROPCLEAR        | PASS   [L14.log]
   ULTRALIGHT       | PASS   [L14.log]
   WINGFLEX         | FAIL (1 FAIL rows)   [L14.log]
-  TAILWHEEL        | (not run yet, line 15)
-  DMGGEAR          | (not run yet, line 15)
-  DESTTO           | (not run yet, line 15)
-  APSMOOTH         | (not run yet, line 15)
+  TAILWHEEL        | FAIL (1 FAIL rows)   [L15.log]
+  DMGGEAR          | FAIL (6 FAIL rows)   [L15.log]
+  DESTTO           | FAIL [3 shards] (1 FAIL rows)   [L15.log]
+  APSMOOTH         | FAIL (5 FAIL rows)   [L15.log]
   ARCHETYPES       | (not run yet, line 16)
   WS087            | (not run yet, line 17)
   STRIPINC         | (not run yet, line 18)
@@ -185,3 +185,26 @@ counts: PASS 97 / FAIL 7 / NO VERDICT 1 / SKIP (gate's own) 0 / SKIPPED by this 
 --- WINGFLEX: FAIL
    GATE WINGFLEX: FAIL (1)
       FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+--- TAILWHEEL: FAIL
+   GATE TAILWHEEL: FAIL (1)
+      FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+--- DMGGEAR: FAIL
+   GATE DMGGEAR: FAIL
+      FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+      FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+      FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+      FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, gearR:gear, wing0L:root, wing0R:root, wing1L:interplane, wing1L:strut, wing1R:strut, wing1R:interplane; a wing member broke
+--- DESTTO: FAIL
+   shard 0: GATE DESTTO: PASS
+   shard 1: GATE DESTTO: FAIL
+      FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+   shard 2: GATE DESTTO: PASS
+--- APSMOOTH: FAIL
+   GATE APSMOOTH: FAIL
+      FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.78 s (worst 7.98 m; closing judged), past the plan 0.94 m (<= 10)
+      FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.36/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+      FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+      FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
+      FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.5), hands da/dr/de 71.33/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.72 m (<= 10), 12.68 s never captured (judged)
