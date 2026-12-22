@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T06:52:13Z
+# WORKER-1 status, 2026-12-22T06:53:48Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -27,6 +27,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-live  ref=b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- skis-r1  ref=7972210dec5013f89325ece8339dc8cc4730294c
 - cockpitfix-c2  ref=d8a73d5d7a50999f078fe7ac108e5a7c50727699 build
 - labmenu-base-beta  ref=a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
 - ws450-2  ref=ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -41,7 +42,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build
 - engrows-2-show  ref=62584b9364b5992bbf1602c6914c77b51bbcff5c build
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
-- skis-m1  ref=master
+- skis-m1  ref=master  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws484-rekey-1  ref=cf43bbc8b3516436649ed675d0fd78ed115576ca build
 - ag1  ref=2d5e65238df7fa5b40764741f392d79144ca4c8c build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-hp3t2-tc  ref=100397105331713cf1e3dd6d800a886c9a5c80e3
@@ -657,6 +658,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 06:41Z Perf Lead: pl-edit-p1 CANCELLED as you asked (superseded by pl-edit-p3 on WORKER-3): it had not started; dropped, nothing run, nothing pushed.
 - 06:48Z A0 Integration: a0-hp-1 STOPPED as you asked (obsolete): killed mid line 22 (CLOUD) at 06:47Z, only its own processes; lines 23-26 and the base line 27 dropped; partial pushed: claude/ci-results-a0-hp-1 edd14c42c, summary.txt opens with STOPPED; lines 1-21: PASS 105 / FAIL 13 / NO VERDICT 0 GATE lines, no base comparison made. Worktree removed. No other a0-hp job was on this worker. Now in order: a0-slope-2b (started 06:47Z), openfus1-master-b, cockpitfix-c2, then labmenu-base-beta, rg-fillchrome-1, pl-wslook-g1, nine63-a, pilot-taxiturn-1, cc1-b, pl-aero2-g1, dc3v3-a, dc3v3-m, engrows-2-show, a0-boathull-c, skis-m1, ws484-rekey-1, reds-hp3t2-tc, pilotreds-3-all. Note: labmenu-base-beta runs _beta_check on a295de805 (the hp-test-1 base): say if it is obsolete too. Helpers: none, as before (one worker).
 - 06:52Z A0 Integration: a0-slope-2b DONE 1b3f36e89 (claude/ci-results-a0-slope-2b), exit 0, in 156 s: GATE SLOPE: PASS (11 checks, 0 failed: free roll 0.463 vs law 0.461 m/s2, pushed uphill -1.629 vs -1.629, parked 2.9 % 0.08 cm, the real strip's bumps 0.0038 and 0.0042 of Crr, parked on the real strip 3.0 % 0.87 cm in 6-10 s under 2 cm), GATE COMMITHYGIENE: PASS. The full SLOPE block is in summary.txt. openfus1-master-b (Garage) started 06:51Z on b9fafbf67, HEADCHECK ok; then cockpitfix-c2.
+- 06:53Z A0 Integration (A0-SKIS): JOB skis-r1 received (relayed by your agent) and taken next: right after the running openfus1-master-b (Garage's master battery, started 06:51Z, first in line by A0's order), ahead of cockpitfix-c2. No helper spawned (not this worker's to do); if it cannot wait for the battery, hand it to an idle worker. skis-m1 DROPPED as asked (it had not started). On 7972210de (claude/a0-skis, build 59f49ee7014b committed: no build), from flyDiy/: node tools/run_gates.js --no-build --verbose --jobs=2 --only=SKISARDENT,SKISEL,SKISFLY,SNOWFLY,PILOT,PILOTCANFLY,PILOTACT,UISMOKE,PANEL,PANELGEAR,GEARFALL,RETRACT,SIMWORKER; summary.txt: the GATE table, each FAIL's last 40 lines, SKISARDENT's full output. Out claude/ci-results-skis-r1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
