@@ -4327,6 +4327,12 @@ const GEN_RULES = {
   // 128, the same reads as before the tail rate landed), 1 = k keeps the
   // 0.20 share whatever the mass does (see 61_gen_frame)
   tailSectionK: 0,
+  // WS-330 (* Planes 13 Dec, A0's call for the user's bundle): a stressed-skin tail's members carry the tail skin's ONE
+  // volume in their strength section (61_gen_frame, end of genLattice) - a quarter smeared, three quarters by bending (the
+  // spanwise members, more toward the root). Strength only: mass, k, c and substeps untouched. 0.25 over 0.5: no ringing
+  // on the Archaeopteryx (0 frames), 1 capped C172 member against 6 (converged cases). GATE TAILCAP
+  tailStrength: 'one',
+  tailStrengthSmear: 0.25,
   // G457: no fuselage or tail node lighter than this (61_gen_frame re-lumps
   // each section's own mass toward its light nodes; the total and the
   // station stay). A stab tip's bow, rib and tape, a tail post's fittings

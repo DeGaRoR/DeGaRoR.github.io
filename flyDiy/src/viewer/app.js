@@ -16620,7 +16620,7 @@
       if (cb) cb(m.error ? { error: m.error } : Object.assign({}, m, { ms: perfNow() - job.t0 }));
     }, why => { if (destroyJob === job) { destroyJob = null; if (cb) cb({ error: why }); } });
     const msg = { kind: 'destroy', spec: JSON.parse(JSON.stringify(spec)), cfg, seq: job.seq };
-    if (cert) msg.cert = { nb: cert.nb, Ft: cert.Ft, Fc: cert.Fc };
+    if (cert) msg.cert = { nb: cert.nb, Ft: cert.Ft, Fc: cert.Fc, held: cert.held || null };   // (WS-331: the held members)
     if (!w || !w.post(msg)) { if (w) w.kill(); destroyJob = null; if (cb) cb({ error: 'no bench thread' }); return null; }
     job.w = w;
     return job;
@@ -17057,7 +17057,14 @@
         if (curKey !== 'gen' || !def || genCertKey(def) !== key) return;   // the build changed meanwhile: kept for its return
         def.cert = C;
         const ok = !!(sim && typeof sim.certStamp === 'function' && sim.certStamp(C));
-        certLast = { key, how, stamped: ok, ms: ms != null ? ms : C.ms ? C.ms.total : null, limit: C.limit, ult: C.ult };
+        // WS-331: the static cases the certificate could not solve are refused (66_gen_cert cert.unsolved) - said, never hidden
+        const uns = Array.isArray(C.unsolved) ? C.unsolved.slice() : [];
+        // (the bench line, A0 13 Dec: "N cases unsolved; tail (175 members) held at section strength")
+        const hb = C.heldBy || {}, SEC = { tail: 'tail', wings: 'wing', bracing: 'bracing', engines: 'engine mount', fuselage: 'fuselage', gear: 'gear', vessel: 'floats' };
+        const heldLine = uns.length ? uns.length + ' case' + (uns.length > 1 ? 's' : '') + ' unsolved' + (Object.keys(hb).length ? '; ' + Object.keys(hb).map(k => (SEC[k] || k) + ' (' + hb[k] + ' members)').join(', ') + ' held at section strength' : '') : '';
+        if (uns.length) console.warn('certificate: ' + heldLine + ' (' + uns.join(', ') + ')');
+        certLast = { key, how, stamped: ok, ms: ms != null ? ms : C.ms ? C.ms.total : null, limit: C.limit, ult: C.ult, unsolved: uns, heldBy: C.heldBy || null, heldLine,
+                     retried: Array.isArray(C.retried) ? C.retried.slice() : [] };
       };
       const hit = certCache.get(key);
       if (hit) { land(hit, 'cache'); return; }

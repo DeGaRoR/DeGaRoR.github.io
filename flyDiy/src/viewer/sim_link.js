@@ -490,7 +490,7 @@ const SIM_LINK = (() => {
       } });
       def('impulse', { writable: true, value: (i, ix, iy, iz) => { const c = { cmd: 'impulse', i, ix, iy, iz }; stamp(c); V.send(c); } });
       // G1831 (DMG-D2a): the certificate that lands mid-flight is the worker's sim's to stamp (the page's mirror bends nothing)
-      def('certStamp', { writable: true, value: Cc => { if (!Cc || !Cc.Ft) return false; const c = { cmd: 'cert', Ft: Cc.Ft, Fc: Cc.Fc }; stamp(c); V.send(c); return true; } });
+      def('certStamp', { writable: true, value: Cc => { if (!Cc || !Cc.Ft) return false; const c = { cmd: 'cert', Ft: Cc.Ft, Fc: Cc.Fc, held: Cc.held || null }; stamp(c); V.send(c); return true; } });
       // G2400 (FREIGHT-STRAP): a load changed mid-flight (a stop's delivery, the next stage aboard) is the worker's sim's
       // to fly - the same list, at the step it is sent for; the page's own sim takes it too (its masses under the mirror)
       if (typeof orig.setFreight === 'function') def('setFreight', { writable: true, value: list => {

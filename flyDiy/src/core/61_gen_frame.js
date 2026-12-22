@@ -4917,6 +4917,43 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       if (d0 > 1e-6) dmgSupp.push({ a: i, b: c, pre: 1 - d1 / d0, path: 'engine-firewall' });
     }
   }
+  // WS-330 (STUDY, * Planes 13 Dec, A0: probe-first, nothing landed - GEN_RULES.tailStrength absent = every card bit-identical):
+  // A STRESSED-SKIN TAIL'S MEMBERS CARRY ITS SKIN. A glass / carbon / alloy stab bills its members at the row's tail.section
+  // (0.10 of a wing spar, G457: 'its cover already carries the ribs') - right for the MASS, but in the lattice the members ARE
+  // the structure: the skin's part in the stab's bending was nowhere. Measured: the metal Cessna's certificate asks its tail
+  // members up to 6.52x their section (elevUpD, a converged solve), 112 of 199 capped at physics; flown, 24 of 69 stressed-
+  // skin tails pass their members' strength in a limit pull-up or full elevator at V_A (D:/Dev/_tmp/planes/ls4/tail_sweep_table.txt).
+  // 'smsw': each tail member's section (bm.A, the damage model's - its mass, the bill, untouched) gains the tail skin's volume
+  // smeared over the tail members' length, plus the same volume again placed by bending: to the spanwise members, more toward
+  // the root (w = spanwise share x (1 - station / span); the root members, to the body, full) - the skin and the spar caps a real
+  // stab carries. Scored offline (strength only, the certificate's asks fixed): capped tail members metal Cessna 112 -> 0 (worst
+  // 0.68), Archaeopteryx 159 -> 0 (worst 0.75). GEN_RULES.tailStrengthK 1: k (and c by its root) follows the new section (the
+  // soft tail rings - the LS4 on the line at ~7 Hz); 0 or absent: strength only.
+  // 'one' (Deform's review, 13 Dec: strength only from material the bill pays for): the skin's ONE volume, a fraction
+  // GEN_RULES.tailStrengthSmear (alpha, default 0.5) smeared, the rest placed by bending - volume conserved. 'smsw' (two
+  // volumes) is kept for the record of why it was refused. tailStrengthK > 1: k follows A up to that multiplier (min(A/A0, K)),
+  // c by its root - a cap, because the tail's springs already bind the step on the metal Cessna (x1.10 headroom, G610).
+  if (R.tailStrength === 'smsw' || R.tailStrength === 'one') {
+    const rowOf = mk => { for (const n in GEN_SURF_MATERIALS) { const r = GEN_SURF_MATERIALS[n]; if (r && r.tail && r.tail.section != null && r.phys && genPhysKey(r.phys) === mk) return r; } return null; };
+    let Vt = 0;
+    for (const c of coverPan) { if (c.sec !== 'tail' || c.cloth) continue; const r = rowOf(c.mat); if (r) Vt += c.A * r.cover * r.tail.cover / r.phys.rho; }
+    const tl = []; for (let bi = 0; bi < beams.length; bi++) { const b = beams[bi]; if (b.cls === 'tail' && b.A > 0 && rowOf(b.mat)) tl.push(bi); }
+    if (Vt > 0 && tl.length) {
+      const tg = i => (nodes[i].tag || '')[0], ext = { H: 0, V0: Infinity, V1: -Infinity };
+      for (const bi of tl) for (const i of [beams[bi].a, beams[bi].b]) { const p = P[i]; if (tg(i) === 'H') ext.H = Math.max(ext.H, Math.abs(p[2])); if (tg(i) === 'V') { ext.V0 = Math.min(ext.V0, p[1]); ext.V1 = Math.max(ext.V1, p[1]); } }
+      const G = tl.map(bi => { const b = beams[bi], pa = P[b.a], pb = P[b.b], L0 = Math.hypot(pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2]) || 1e-9;
+        const ta = tg(b.a), tb = tg(b.b), fin = ta === 'V' || tb === 'V' || /^FIN/.test(nodes[b.a].tag || '') || /^FIN/.test(nodes[b.b].tag || '');
+        const root = !(ta === 'H' || ta === 'V') || !(tb === 'H' || tb === 'V');
+        const sp = root ? 1 : fin ? Math.abs(pb[1] - pa[1]) / L0 : Math.abs(pb[2] - pa[2]) / L0;
+        const st = root ? 0 : fin ? Math.min(1, Math.max(0, ((pa[1] + pb[1]) / 2 - ext.V0) / Math.max(1e-6, ext.V1 - ext.V0))) : Math.min(1, Math.abs((pa[2] + pb[2]) / 2) / Math.max(1e-6, ext.H));
+        return { L: L0, w: sp * (1 - st) + 1e-3 }; });
+      const sumL = G.reduce((q, g) => q + g.L, 0), sumW = G.reduce((q, g) => q + g.w * g.L, 0), kK = R.tailStrengthK > 1 ? R.tailStrengthK : 0;
+      const two = R.tailStrength === 'smsw', al = two ? 1 : (R.tailStrengthSmear == null ? 0.5 : R.tailStrengthSmear);
+      tl.forEach((bi, j) => { const b = beams[bi], A0 = b.A; b.A = A0 + al * Vt / sumL + (two ? 1 : 1 - al) * Vt * G[j].w / sumW;
+        if (kK) { const f = Math.min(b.A / A0, kK); b.k *= f; b.c *= Math.sqrt(f); } });
+      parts.tailStrength = { rule: R.tailStrength, alpha: al, k: kK, members: tl.length, skinV: Vt };
+    }
+  }
   parts.dmg = { groups: dmgGroups.map(G => ({ id: G.id, key: G.key, part: G.part, joint: G.joint, anchor: G.anchor, t0: G.t0, t1: G.t1 })), issues: dmgIssues,
     // G1821 (DMG-D1b): every node's part (the body's 'body'), for the refs-core's gate (the body frame's refs on the body)
     part: nodes.map((_, i) => dmgPart(i).p), supp: dmgSupp, iso: dmgIso, lump: dmgLump,
