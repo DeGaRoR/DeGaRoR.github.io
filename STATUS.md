@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T07:22:55Z (UTC)
+- updated: 2026-12-22T07:23:36Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none
-- last progress: 2026-12-22T07:22:55Z a0-boathull-diag finished
+- running: openfus1-gates-b (* Garage, a ready; 392d1499e; 18 batches, ~10-15 h), at 1 of 18 batches
+- last progress: 2026-12-22T07:23:36Z a0-boathull-diag DONE beside it (~3 min)
 
 ## Queue (in order)
 1. dc3v3-pics (A0 Integration): a7ba2a271 [build]; PLANELISTS,MEDIA,PLANEFICHE (BETA SKIPPED-BROWSER); out claude/ci-results-dc3v3-pics. Starts after openfus1-gates-b.
