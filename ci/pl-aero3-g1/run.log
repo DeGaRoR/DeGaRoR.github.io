@@ -1,0 +1,21 @@
+[run_gates] 0/7 jobs done · running SKISARDENT 30 s, PILOT/0 30 s
+[run_gates] 0/7 jobs done · running SKISARDENT 60 s, PILOT/0 60 s
+[run_gates] 0/7 jobs done · running SKISARDENT 90 s, PILOT/0 90 s
+[run_gates] 0/7 jobs done · running SKISARDENT 120 s, PILOT/0 120 s
+[run_gates] 0/7 jobs done · running SKISARDENT 150 s, PILOT/0 150 s
+[run_gates] 0/7 jobs done · running SKISARDENT 180 s, PILOT/0 180 s
+[run_gates] 0/7 jobs done · running SKISARDENT 210 s, PILOT/0 210 s
+[run_gates] 0/7 jobs done · running SKISARDENT 240 s, PILOT/0 240 s
+[run_gates] 0/7 jobs done · running SKISARDENT 270 s, PILOT/0 270 s
+[run_gates] 0/7 jobs done · running SKISARDENT 300 s, PILOT/0 300 s
+[run_gates] 0/7 jobs done · running SKISARDENT 330 s, PILOT/0 330 s
+DONE pl-aero3-g1: SKISARDENT (running); TREECRASH (running); PILOT (running); 
+
+pl-aero3-g1 (* Perf Lead; the hp-test release blocker). ref = 50391a233e010674eca5d9031218c1e591edfd92 (claude/perf-aerostep-3, source only; built by the command itself, uncommitted, never pushed; HEAD checked, meta.txt). The sent command verbatim from the worktree root; its whole output: log.txt (exit 143). Verdicts only from each gate's own GATE line.
+
+== each gate (its GATE lines):
+  SKISARDENT: (running)
+  TREECRASH: (running)
+  PILOT: (running)
+
+== every FAIL row, word for word:
