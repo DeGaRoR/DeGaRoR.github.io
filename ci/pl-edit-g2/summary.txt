@@ -1,7 +1,6 @@
 RUNNING pl-edit-g2: batch 1 of 3 since 2026-12-22T07:33:59Z
-G1 (running)
+G1 exit 1: cd flyDiy && node tools/build.js && node tools/run_gates.js --only=BUILD,COMMITHYGIENE,UISMOKE,BOOT,GARAGEFIRST,GARAGERES,GARAGEBUGS,EDBUGS --jobs=2 ; node --max-old-space-size=8192 tools/_instant_pick_check.js --builds dc3,cub --all --max 60
 G2 (not run yet)
 G3 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(A|M) (VERDICT|FAILROW)|^A-OTHER |^master (HEAD|side exit))
 files: master/ (0 files, from /workspace/worker6/pl-edit-g2-master)
-G1 still running at 2026-12-22T15:26:30Z: 8 gates' GATE lines in G1-partial.log; instant-pick rows so far: 87
