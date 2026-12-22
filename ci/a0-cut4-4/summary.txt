@@ -130,7 +130,10 @@ DMGGLASS SKIPPED-BROWSER (withheld by the runner from this line: require('playwr
 ## line 12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
 ROCKMAP PASS  [GATE ROCKMAP: PASS]
 ## line 13: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,TAKEOFF
-   (not run yet)
+COVERBLOCKS (running / not printed yet)
+ACCEPT (running / not printed yet)
+DMGCERT (running / not printed yet)
+TAKEOFF (running / not printed yet)
 ## line 14: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
    (not run yet)
 ## line 15: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH

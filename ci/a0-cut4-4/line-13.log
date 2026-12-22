@@ -1,0 +1,16 @@
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,TAKEOFF
+# UTC start 2026-12-22T21:50:08Z
+[run_gates] 0/4 jobs done · running TAKEOFF 30 s, ACCEPT 30 s
+[run_gates] 0/4 jobs done · running TAKEOFF 60 s, ACCEPT 60 s
+[run_gates] 0/4 jobs done · running TAKEOFF 90 s, ACCEPT 90 s
+[run_gates] 0/4 jobs done · running TAKEOFF 120 s, ACCEPT 120 s
+[run_gates] 0/4 jobs done · running TAKEOFF 150 s, ACCEPT 150 s
+[run_gates] 0/4 jobs done · running TAKEOFF 180 s, ACCEPT 180 s
+[run_gates] 0/4 jobs done · running TAKEOFF 210 s, ACCEPT 210 s
+[run_gates] 0/4 jobs done · running TAKEOFF 240 s, ACCEPT 240 s
+[run_gates] 0/4 jobs done · running TAKEOFF 270 s, ACCEPT 270 s
+[run_gates] 0/4 jobs done · running TAKEOFF 300 s, ACCEPT 300 s
+[run_gates] 0/4 jobs done · running TAKEOFF 330 s, ACCEPT 330 s
+[run_gates] 0/4 jobs done · running TAKEOFF 360 s, ACCEPT 360 s
+[run_gates] 0/4 jobs done · running TAKEOFF 390 s, ACCEPT 390 s
+[run_gates] 0/4 jobs done · running TAKEOFF 420 s, ACCEPT 420 s
