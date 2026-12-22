@@ -1,4 +1,65 @@
-RUNNING deform-w4-fincut - step 1 done (limits.txt); step 2 PART DONE: on 6b09a3e9b GATE DMGCLUSTERS: FAIL (2 fin rows red: the metal Cessna's, by member at 0.72 s, and the JODEL's, NEW, by member at 2.62 s - it parted by bend on 7c2b86a4d); the floats' fin now parts by BEND (as its new prediction says) and passes; SELFTEST DMGCLUSTERS: PASS (3 mutants red); the cert tables (_dmg_cert_check.js) the same on both sides but for timings (GATE DMGCERT: PASS / PASS, no FIN line in either). STILL TO COME: the 12-gate battery on the card (its helper has not started yet) against settle3's 7c2b86a4d halves.
+DONE deform-w4-fincut - card 6b09a3e9b vs 7c2b86a4d on 12 gates: the same verdict on 11; DMGWRECK goes PASS -> FAIL on the card (NEW: 'the frame rate does not move the debris ... within 6.7 cm of the 60 fps rest'). Other card-only rows: DMGCLUSTERS the JODEL fin by member (the metal fin by member on both, with other numbers; 7c2b's floats-fin-by-twist and twin SEVERE 0.897 rows gone); TREECRASH jodel/trunk0 MOVED; DMGLOOK cub trunk-0. No FIN line in any flown case
+
+== STEP 3: the card's gates (helper 12, claude/ci-results-deform-w4-fincut ci/deform-w4-fincut/card/, gates.log) against 7c2b86a4d (settle3's card halves A and B, claude/ci-results-deform-w4-settle3 ci/deform-w4-settle3/card_A + card_B, run.log) ==
+Verdicts only from GATE lines. TREECRASH's FAIL/PASS = its shards (FAIL on 2 of 3 on both sides).
+gate          | card       | 7c2b86a4d
+DMGCLUSTERS   | FAIL       | FAIL
+DMGCERT       | PASS       | PASS
+DMGCOMPOSITE  | PASS       | PASS
+TREECRASH     | FAIL/PASS  | FAIL/PASS
+TREEHIT       | PASS       | PASS
+DMGSETTLE     | FAIL       | FAIL
+DMGLOOK       | FAIL       | FAIL
+DMGWRECK      | FAIL       | PASS
+DMGNOSEOVER   | PASS       | PASS
+DMGGEAR       | FAIL       | FAIL
+DMGSCAR       | FAIL       | FAIL
+OBSTACLE      | FAIL       | FAIL
+
+== FAIL rows by name (whitespace trimmed, run times dropped): on both / card only / 7c2b only, word for word ==
+-- DMGCLUSTERS: on both 0
+   card only:
+     FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 0.72 s (0.71 kN.m bending, -0.34 torque; limits 10.16 / 12.98 / 12.08), 16 members broken (fin:attach, 0 others), the part rigid to 0.1 mm and 2.45 m off; clusters now SHELL:22, FIN:17; the mode its geometry predicts bend (shares per unit side load: bend 8.159e-5, twist 1.209e-5, twist/bend 0.148)
+     FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 2.62 s (2.38 kN.m bending, -0.03 torque; limits 12.83 / 15.03 / 15.59), 16 members broken (fin:attach, 0 others), the part rigid to 1.7 mm and 2.19 m off; clusters now SHELL:22, FIN:13; the mode its geometry predicts bend (shares per unit side load: bend 4.299e-5, twist 9.148e-6, twist/bend 0.213)
+   7c2b only:
+     FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.897 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+     FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+     FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+DMGCERT: the same rows on both (0)
+DMGCOMPOSITE: the same rows on both (0)
+-- TREECRASH: on both 2
+   card only:
+     FAIL  jodel/trunk0 against the reference: broken MOVED p 0.000, pieces MOVED p 0.001, work p 0.720, mountOff p 1.000, cowlOff p 1.000 - broken median 147.5 -> 133.5 (pooled p10-p90 spread 15.5); pieces median 8 -> 7 (pooled p10-p90 spread 2.5)
+     FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48214.1)
+   7c2b only:
+     FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
+TREEHIT: the same rows on both (0)
+DMGSETTLE: the same rows on both (1)
+-- DMGLOOK: on both 0
+   card only:
+     FAIL cub trunk-0 (7 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 5.36 ms over 26 events (measure 2.2 ms once); stations {"whole":3,"unparted":6,"station":57}
+     FAIL metal trunk-2.5 (7 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 6.13 ms over 9 events (measure 0.2 ms once); stations {"whole":10,"unparted":4,"station":13}
+   7c2b only:
+     FAIL metal trunk-2.5 (7 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.51 ms over 9 events (measure 0.4 ms once); stations {"whole":10,"unparted":4,"station":13}
+-- DMGWRECK: on both 0
+   card only:
+     FAIL  the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 6.7 cm of the 60 fps rest
+   7c2b only:
+     (none)
+DMGNOSEOVER: the same rows on both (0)
+-- DMGGEAR: on both 5
+   card only:
+     FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:strut, wing1R:interplane; a wing member broke
+   7c2b only:
+     FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+DMGSCAR: the same rows on both (2)
+OBSTACLE: the same rows on both (2)
+
+Note: in TREECRASH (metal/trunk0), DMGLOOK (metal trunk-2.5) and DMGGEAR (the float dig-in) the 'card only' and '7c2b only' rows name the same case; they differ only in their numbers (read both rows).
+
+== FIN in flown cases: none. helper 12: 'No line in the DMGCERT, DMGCOMPOSITE or DMGWRECK sections names FIN; the two passing gates print only their summaries without --verbose.' The cert tables (step 2, cert_diff.txt) differ only in timing lines and print no FIN line.
+
+== STEPS 1 and 2 (as pushed before) ==
 
 == what ran (meta.txt has the commands, times and exits) ==
 card claude/deform-fincut-wip 6b09a3e9bd3b159197f7f497ae8cf26b5481cc7b, built (exit 0); base 7c2b86a4d3f932389b0f149d9f54dd1378c17116 (built). Run by WORKER-4 itself.
