@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T08:35:25Z (UTC)
+- updated: 2026-12-22T08:44:01Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: openfus1-gates-b (* Garage; ref 392d1499e) + side lane: reds-hp3r-1 (* A0 REDS ready; f020d5a3b)
-- last progress: 2026-12-22T08:35:25Z DECLINED a0-boathull-c5 (CARDS = browser, WATERDAMP = timing; reasons in Declined); c3b summary now states its 2 skips
+- running: openfus1-gates-b (* Garage; ref 392d1499e; batch 2/18; 50 PASS so far, 0 FAIL) + side lane: reds-hp3r-1 (* A0 REDS ready; f020d5a3b; DMGDRIVE running)
+- last progress: 2026-12-22T08:44:01Z openfus batch 1 done (49 PASS) in 64 min; pl-edit-g2 rerun at 440256c18 running on helper 6d since 07:34Z
 
 ## Queue (in order)
 0. reds-hp3r-1 (* A0 REDS, hp-test-3's ready = landing): f020d5a3b (built, --no-build); DMGFABRIC,DMGWRECK,DMGSKINGPU,DMGDRIVE,DMGPAGEW,COMMITHYGIENE,BUILT; all node, nothing skipped; out claude/ci-results-reds-hp3r-1. RUNNING in the side lane since 08:25Z, beside openfus (~30 min).
@@ -11,7 +11,7 @@ Then the side lane (beside openfus, in this order):
 1. dc3v3-pics (A0 Integration): a7ba2a271 [build]; PLANELISTS,MEDIA,PLANEFICHE --jobs=1 (BETA SKIPPED-BROWSER); out claude/ci-results-dc3v3-pics.
 2. skis2-g1 (A0-SKIS): ecd0b6e00 (no build); 12 gates (PILOT SKIPPED-TIMING: test_pilot.js:697 dtq < 40 ms); + SKISARDENT whole output + each red gate's last 40 lines; out claude/ci-results-skis2-g1.
 3. labback-4 (* Pilot): 487066681 (no build); LABEND,LINEUP,TAXICLEAR,TOUR,ONEWAYLAND,ALTIPORT,UNIFY,BUILT,COMMITHYGIENE --jobs=2 --verbose (TESTFIELD SKIPPED-TIMING: _testfield_check.js:93 msF < 100 ms); + UNIFY whole output (flight rows vs TABLE per shard); out claude/ci-results-labback-4. TOUR, ALTIPORT and UNIFY are sharded and long: expect a few hours.
-(The main lane runs openfus1-gates-b, ~10-15 h from 06:47Z. A landing job that arrives goes first in the side lane.)
+(The main lane runs openfus1-gates-b: batch 1 of 18 took 64 min, so ~18 h from 06:47Z, ending ~01:00Z on 23 Dec. A landing job that arrives goes first in the side lane.)
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
