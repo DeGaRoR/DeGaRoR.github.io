@@ -1,6 +1,6 @@
-2026-12-22T15:56:55Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 102/507 at 15:56Z) | HERE, light: boom-bisect-1 since 15:13Z (helper start refused: session limit; stale committed cores are built in the throwaway worktree, never committed; d41d2c206 joins master's first-parent line at 7abc31170) ; wingflex-m1 since 15:46Z (run 1 cut by my own 580 s tool limit, rerun from 16:00Z) | ON HELPERS: reds-full8d-5, pilotreds-2m-b, newcards-5-b, derived106-1 (PAINT is no gate id; runs the other 8)
-QUEUE PLACES: 1 reds-full8d-5 (helper) / 2 pilotreds-2m-b (helper) / 3 newcards-5-b (helper) / 4 derived106-1 (helper) / 5 boom-bisect-1 (here, light) / 6 wingflex-m1 (here, light)
+2026-12-22T15:57:37Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 102/507 at 15:57Z) | HERE, light: boom-bisect-1 since 15:13Z (helper start refused: session limit; stale committed cores built in the throwaway worktree, never committed) ; wingflex-m1 since 15:46Z (run 1 cut by my own 580 s limit, rerun from 16:00Z) | ON HELPERS: reds-full8d-5, newcards-5-b, derived106-1 (PAINT is no gate id; runs the other 8)
+QUEUE PLACES: 1 reds-full8d-5 (helper) / 2 newcards-5-b (helper) / 3 derived106-1 (helper) / 4 boom-bisect-1 (here, light) / 5 wingflex-m1 (here, light)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -8,8 +8,7 @@ Finished jobs:
 - RULE (A0 Assist, 21:39Z): every job starts with git fetch -q origin master:refs/remotes/origin/master (built into the job start).
 - RULE (own, 22 Dec 00:1xZ): a sharded gate is read from EVERY shard's own GATE line (bin/gatever.js); a shard with none = NO VERDICT. Corrections pushed for width-1-ab (ARCHETYPES) and nc3-node-base (OPENORDER).
 
-(last 36 of 104; every result is on its claude/ci-results-<id> branch)
-pilot-nine-master DONE 03:36Z: 9 PASS / 9 FAIL / 0 NV, by-row comparison included -> claude/ci-results-pilot-nine-master b180750c8
+(last 36 of 105; every result is on its claude/ci-results-<id> branch)
 ws365-4 DONE 03:38Z: FLIGHTREC PASS, LAZY FAIL (1), same row on master -> claude/ci-results-ws365-4
 points36-2 DONE 04:23Z: 5 PASS / 4 FAIL (WORLDRENDER, CONTACT, MICRO, FRAMECOST) / 1 NV (PROGRAMS crash), same on master -> claude/ci-results-points36-2 e362c968b
 ws405-2 DONE 04:56Z: 3 PASS (CLOUD, CLOUDSOFT, ASSETS) -> claude/ci-results-ws405-2
@@ -45,3 +44,4 @@ nine63-master DONE 10:02Z (helper session_01RorUqJMeQXiWjFa1Rnr2fN) push be6e4dd
 rb-master DONE 10:33Z (helper session_01RorUqJYRYdWi4CUB6ixEez) push 2102ee049: 8dec759d6 built, REALBAND FAIL (3 rows: dc3r core changed, archaeo build file changed, c172v2 build file changed); re-read here
 skisfl2-tr DONE 10:37Z (helper session_01RorUqJ9vCVU1KBiS1fXZGd) push 896f79326: 8e2608049 built, build exit 0, probe exit 0; skis_packed land BASE (no landing), skis_powder land STOPPED 3-pt roll 120 m 35 m left 0 damage; 2 trace tsv (~310 KB each); re-read here
 cockpitfix-c2 DONE 11:03Z (helper session_01RorUqEA13mJcChuNQU9mQ1) push 1d715160d: 32b72611f 4 PASS / 1 FAIL (DERIVED shard 17/18 list:106 Spitfire WIP; its s1X walk rows the same as on 28eb53644, from a0-hp-5's base log) / 0 NV; re-read here
+- pilotreds-2m-b DONE (helper; push 4f251c4b2; 28eb53644, no build): 1 PASS (ONEWAYLAND) / 16 FAIL / 0 NO VERDICT - verified by WORKER-5 from run.log (every shard; all 61 FAIL rows in summary)
