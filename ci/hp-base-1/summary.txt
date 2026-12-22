@@ -38,3 +38,8 @@ SCENERYED FAIL  ((exit code 1))
 
 totals: 5 PASS, 10 FAIL, 0 NO VERDICT, 0 SKIPPED of 15
 run_gates exit code 1
+
+notes (runner, not verdicts):
+- DMGLOOK: both FAIL rows fail ONLY on the timing part of row c (_dmg_look_check.js:178, c.planMs < PLAN_MS = 2 ms); slots bad 0 and hide bad 0 in both. A wall-clock limit measured on a cloud CPU (4 vCPU, 3 gate jobs).
+- SCENERYED: its one failing row (20b, "under 2500 ms") is a wall-clock limit measured on a cloud CPU.
+- No gate in the list needed a browser; none skipped.

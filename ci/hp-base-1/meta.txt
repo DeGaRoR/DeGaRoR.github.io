@@ -4,7 +4,7 @@ ref: master 28eb53644d1633992c9a4fd50a2f758dd4221a6e
 HEAD: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
 build: NONE (built files as committed)
 utc start: 2026-12-22T02:52:14Z
-utc end: (running)
+utc end: 2026-12-22T03:28:01Z (run_gates exit code 1; wall 2146.9 s)
 nproc: 4
 node: v22.24.0
 commands (from the repo root of a worktree at HEAD):
