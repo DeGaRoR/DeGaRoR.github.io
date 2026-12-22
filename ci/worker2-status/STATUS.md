@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 04:16Z
+# WORKER-2 status, 2026-12-22 04:24Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
-- **a0-hp-2**, started 04:04Z: a0-hp-2: line 19/26 in 04:12:20; a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs
+- **a0-hp-2**, started 04:04Z: a0-hp-2: line 20/26 in 04:19:26; a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -608,18 +608,20 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pl-aero3-m (Perf Lead) queued after pilotreds-1-pilot: 17 gates on master 28eb53644 with run_gates_long.js; whole log as log.txt
 - pl-aero3-m moved to next after a0-hp-2 (Perf Lead's word that A0 gave Perf Lead priority on W1-W5 for the hp-test release blocker; not confirmed by A0 here)
 - a0-boathull-m (A0 Integration) queued after a0-labwater-m1: master 28eb53644 + BOATLAB file from 9d9311c70, 16 gates (builds itself), full BOATLAB output
+- a0-slope-1 (A0 Integration) queued after a0-boathull-m: SLOPE,COMMITHYGIENE on fb5e56555 (no build), full SLOPE block in the summary
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | a0-labwater-m1 |  |
-| 2 | baron-2 |  |
-| 3 | cc2-b |  |
-| 4 | dc3v3-n |  |
-| 5 | nine63-b |  |
-| 6 | pl-lite-g1 |  |
-| 7 | pl-ws458-g1 |  |
-| 8 | rg-treerows-5 |  |
+| 1 | a0-boathull-m |  |
+| 2 | a0-labwater-m1 |  |
+| 3 | baron-2 |  |
+| 4 | cc2-b |  |
+| 5 | dc3v3-n |  |
+| 6 | nine63-b |  |
+| 7 | pl-lite-g1 |  |
+| 8 | pl-ws458-g1 |  |
+| 9 | rg-treerows-5 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
