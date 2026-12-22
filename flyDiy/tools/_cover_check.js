@@ -231,6 +231,7 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
   g.setAttribute('aoV', new THREE.Float32BufferAttribute(new Array(pos.length / 3).fill(0.6), 1));
   const mat = new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.3, side: THREE.DoubleSide });
+  if (opts && opts.leaf) { ctx.TREE_LEAF.hookLeaf(mat, true, { sat: 0.15, light: 2 }, 0.3, 'cover'); mat.userData.texMean = opts.leaf; mat.userData.uFlatMean.value = 0.302; }   // (21: the loader's way)
   const cols = [{ name: 'grass_reed', kind: 'cover', place: { size: 0.01, lift: 0.29 } }];
   ctx.TREE_PACK = { collections: cols };
   const treeList = () => [{ key: 'reed1', col: cols[0], sub: { bb: [-70, 0, -70, 70, 100, 70], h: 100 } }];
@@ -247,22 +248,23 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
     biomeAt: () => 'grassland', codeAt: (opts && opts.codeAt) || (() => 2), okAt: () => true, coverAt, groundMeanAt: () => GM.slice() });
   CR.set({ on: true, budgetMs: 1e9, blockBudget: 1e9, grow: 0, tufts: 12, reach: 60, near: 10, blotch: 0, minAlb: 0 });   // (8c the plain colour law; 8h the darkest tuft's floor)   // (the field ships off: FIELD_ON)
   for (let i = 0; i < 4; i++) CR.update();
-  return { B, THREE, R, CR, scene, camera, ctx, g, GM };
+  return { B, THREE, R, CR, scene, camera, ctx, g, GM, mat };
 }
 // 8m MOWN-K (WS-341, 15 Dec): with no lawn on the mown ground (this harness has none: ctx.lawnOn absent), the field keeps mownK
-// of its tufts there - the default 0.1 keeps 0.05 .. 0.2 of mownK 1's on the mown box (x 20..44, z -20..20, cut 1); the wild ground
-// round it the same at both; back to 0.1 the planting is the default's exactly
+// of its tufts there. The default is 0 since 20 Dec (the user: "the small grass around the strip in the current view looks really useless.
+// Either we get rid of it altogether, or we increase the size at least by 2"): NONE on the mown box (x 20..44, z -20..20, cut 1); 0.1 (the
+// default until then) keeps 0.05 .. 0.2 of mownK 1's; the wild ground round it the same at all three; back to 0 the planting is the default's exactly
 { try {
     const M = fieldRing(), count = () => { let inC = 0, outC = 0; const M4 = new M.THREE.Matrix4(), P = new M.THREE.Vector3();
       M.CR.root.traverse(o => { if (!o.isInstancedMesh) return; const k = o.userData.n === undefined ? o.count : o.userData.n;
         for (let i = 0; i < k; i++) { o.getMatrixAt(i, M4); P.setFromMatrixPosition(M4); if (P.x > 21 && P.x < 43 && P.z > -19 && P.z < 19) inC++; else if (P.x < 18 || P.x > 46 || Math.abs(P.z) > 22) outC++; } });
       return [inC, outC]; };
     const replant = o => { M.CR.set(o); for (let i = 0; i < 6; i++) M.CR.update(); return count(); };
-    const d1 = M.CR.get().mownK, a01 = count(), a1 = replant({ mownK: 1 }), b1 = replant({ mownK: 0.1 });
+    const d1 = M.CR.get().mownK, a0 = count(), a1 = replant({ mownK: 1 }), a01 = replant({ mownK: 0.1 }), b1 = replant({ mownK: 0 });
     const k = a01[0] / Math.max(1, a1[0]);
-    ok(d1 === 0.1 && a1[0] > 50 && k > 0.05 && k < 0.2 && Math.abs(a01[1] - a1[1]) <= a1[1] * 0.02 && b1[0] === a01[0] && b1[1] === a01[1],
-       '8m MOWN-K: with no lawn, the default mownK 0.1 keeps ~a tenth of mownK 1\'s tufts on the mown ground, the wild ground the same; back to 0.1 the same planting',
-       'default ' + d1 + '; mown ' + a1[0] + ' (x1) -> ' + a01[0] + ' (default, x' + k.toFixed(3) + ') -> ' + b1[0] + '; wild ' + a1[1] + ' -> ' + a01[1] + ' -> ' + b1[1]);
+    ok(d1 === 0 && a0[0] === 0 && a1[0] > 50 && k > 0.05 && k < 0.2 && Math.abs(a0[1] - a1[1]) <= a1[1] * 0.02 && Math.abs(a01[1] - a1[1]) <= a1[1] * 0.02 && b1[0] === a0[0] && b1[1] === a0[1],
+       '8m MOWN-K: with no lawn, the default (0) plants no tuft on the mown ground, 0.1 keeps ~a tenth of mownK 1\'s, the wild ground the same; back to 0 the same planting',
+       'default ' + d1 + '; mown ' + a0[0] + ' (default) -> ' + a1[0] + ' (x1) -> ' + a01[0] + ' (0.1, x' + k.toFixed(3) + ') -> ' + b1[0] + '; wild ' + a0[1] + ' -> ' + a1[1] + ' -> ' + a01[1] + ' -> ' + b1[1]);
   } catch (e) { ok(false, '8m MOWN-K runs', (e && e.message || String(e)).slice(0, 200)); } }
 // 8n FIELD-WIDE (WS-341 F1, the user 14 Dec: "fewer, wider ... without looking more bare"): wideK 0.35 over [20, 45] m. (a) the RING's own default
 // is 1 and the shader's uniform says so (until 15 Dec also the menu's; now the menu's 'far grass' ships at 0.35 - the user, 15 Dec: "yes, 35%
@@ -273,7 +275,7 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
 // planting is today's exactly (each arm a whole replant at the game's reach). The game's near 15 / reach 90 (DENSITY.full's field), not the harness's 10 / 60
 { try {
     const M = fieldRing(), cam = M.camera.position, near = 15, reach = 90; const settle = () => { let k = 0; do { M.CR.update(); k++; } while ((M.CR.stat().pending || M.CR.stat().queued || M.CR.stat().building) && k < 5000); for (let i = 0; i < 4; i++) M.CR.update(); };
-    M.CR.set({ near, reach }); M.CR.replant(); settle();   // (near / reach are live fade dials: no replant of their own)
+    M.CR.set({ near, reach, mownK: 0.1 }); M.CR.replant(); settle();   // (mownK 0.1: (c) needs grass on the mown ground - the default plants none since 20 Dec, 8m)   // (near / reach are live fade dials: no replant of their own)
     const keep = d => Math.pow(1 - Math.max(0, Math.min(1, (d - near) / (reach - near))), 3);
     const wAt = (d, k) => 1 - (1 - k) * (t => t * t * (3 - 2 * t))(Math.max(0, Math.min(1, (d - 20) / 25)));
     const recs = () => { const o = []; const M4 = new M.THREE.Matrix4(), P = new M.THREE.Vector3();
@@ -292,9 +294,10 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
       farLaw = A.filter(r => dist(r) > 45).reduce((t, r) => t + wAt(0.6 * Math.max(0, dist(r) - 11), 0.35), 0);
     // the menu's default on each rung that has tufts: the share 0.35, the reach / near / height cut / tufts of the rung's own row, exactly
     const gs = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), gm = /k: 'fieldWide'[^\n]*? def: ([0-9.]+),/.exec(gs), md = gm ? +gm[1] : NaN;
+    // (VEG-FAR: full's reach 90 -> 100, the user's pick of 20 Dec, live)
     const DN = M.ctx.COVER_RING.DENSITY, bad = Object.keys(DN).filter(r => !DN[r].field.off).filter(r => { const F = M.ctx.COVER_RING.KINDS(r, { wide: md }).field, D = DN[r].field;
       return F.wideK !== md || Object.keys(D).some(q => JSON.stringify(F[q]) !== JSON.stringify(D[q])); });
-    ok(md === 0.35 && bad.length === 0 && DN.full.field.reach === 90 && DN.lean.field.reach === 50, '8n FIELD-WIDE: the menu ships far grass at 0.35 on every rung with tufts, the distance and the density near the eye untouched',
+    ok(md === 0.35 && bad.length === 0 && DN.full.field.reach === 100 && DN.lean.field.reach === 50, '8n FIELD-WIDE: the menu ships far grass at 0.35 on every rung with tufts, the distance and the density near the eye untouched',
        'menu default ' + md + '; reach full ' + DN.full.field.reach + ' lean ' + DN.lean.field.reach + '; rungs changed otherwise: ' + (bad.join(', ') || 'none'));
     // the height: the shader's own line, read out of trees.js and run - of the tufts kept at the share w, the mean size is the one at w = 1, at any w
     // (the distance's share _fk 0.8: the field's at 21 m, where the thinning begins - near 15, reach 90; 0.4 at 35 m, 0.1 at 55 m)
@@ -318,7 +321,7 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
 // (f) the wide card: its picture at one scale across and up, the scale of the model's own cards, no more triangles than they have, lit the right way out
 { try {
     const M = fieldRing(), cam = M.camera.position, near = 15, reach = 90, settle = () => { let k = 0; do { M.CR.update(); k++; } while ((M.CR.stat().pending || M.CR.stat().queued || M.CR.stat().tierUp) && k < 5000); for (let i = 0; i < 4; i++) M.CR.update(); };
-    M.CR.set({ near, reach }); M.CR.replant(); settle();
+    M.CR.set({ near, reach, mownK: 0.1 }); M.CR.replant(); settle();   // (mownK 0.1: (c) needs grass on the mown ground - the default plants none since 20 Dec, 8m)
     const keep = d => Math.pow(1 - Math.max(0, Math.min(1, (d - near) / (reach - near))), 3);
     const recs = () => { const o = []; M.CR.root.traverse(m => { if (!m.isInstancedMesh) return; const a = m.instanceMatrix.array, R = m.geometry.attributes.aRand.array, wide = m.geometry.index.count === 108 ? 1 : 0;
       for (let i = 0; i < m.userData.n; i++) { const e = i * 16; o.push({ x: a[e + 12], z: a[e + 14], h: Math.hypot(a[e + 4], a[e + 5], a[e + 6]), w: Math.hypot(a[e], a[e + 1], a[e + 2]) / Math.hypot(a[e + 4], a[e + 5], a[e + 6]), r: R[i], wide }); } }); return o; };
@@ -334,7 +337,8 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
       '8o GRASS-TRIO: the mown ground keeps today\'s count of today\'s tufts, as tall (never a tenth of a tenth)', 'mown ' + Am.length + ' -> ' + Bm.length + ', width x' + mean(Bm, 'w').toFixed(3) + ', height x' + (mean(Bm, 'h') / mean(Am, 'h')).toFixed(3));
     ok(JSON.stringify(C) === JSON.stringify(A), '8o GRASS-TRIO: back at 1, today\'s planting to the tuft', A.length + ' / ' + C.length);
     const gs = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), gm = /k: 'fieldSparse'[^\n]*? def: ([0-9.]+),/.exec(gs), md = gm ? +gm[1] : NaN, mc = +(/k: 'fieldClumps'[^\n]*? def: (\d+),/.exec(gs) || [])[1], DN = M.ctx.COVER_RING.DENSITY, KN = M.ctx.COVER_RING.KINDS;
-    const bad = Object.keys(DN).filter(r => !DN[r].field.off).filter(r => { const F = KN(r, { wide: 0.35, sparse: md }).field, G1 = KN(r, { wide: 0.35, sparse: 1 }).field, D = DN[r].field, G7 = KN(r, { wide: 0.35, sparse: md, clumps: 7 }).field, G3 = KN(r, { wide: 0.35, sparse: md, clumps: mc }).field; return F.sparse !== md || F.clumps !== 3 || G3.clumps !== 3 || G7.clumps !== 7 || F.wideK !== 1 || G1.sparse !== 1 || G1.wideK !== 0.35 || Object.keys(D).some(q => JSON.stringify(F[q]) !== JSON.stringify(D[q])); });
+    // (VEG-FAR: a sparse field was never thinned again far off; on the full rung it is, by half - the user judged the two together, 20 Dec)
+    const bad = Object.keys(DN).filter(r => !DN[r].field.off).filter(r => { const F = KN(r, { wide: 0.35, sparse: md }).field, G1 = KN(r, { wide: 0.35, sparse: 1 }).field, D = DN[r].field, G7 = KN(r, { wide: 0.35, sparse: md, clumps: 7 }).field, G3 = KN(r, { wide: 0.35, sparse: md, clumps: mc }).field; return F.sparse !== md || F.clumps !== 3 || G3.clumps !== 3 || G7.clumps !== 7 || F.wideK !== (r === 'full' ? 0.5 : 1) || G1.sparse !== 1 || G1.wideK !== 0.35 || Object.keys(D).some(q => JSON.stringify(F[q]) !== JSON.stringify(D[q])); });
     const WT = M.ctx.COVER_RING.wideTufts(M.THREE, [104, 103, 100, 110]); let sk = 0, sLo = 1e9, sHi = 0, up = 0, inStrip = 0, nT = 0;
     for (const t of WT) { const g = t.geo, P = g.attributes.position, U = g.attributes.uv, N = g.attributes.normal, ix = g.index.array, v = (A, i, n) => Array.from({ length: n }, (_, q) => A.array[i * n + q]);
       for (let i = 0; i < P.count; i += 12) { const du = Math.abs(U.array[(i + 3) * 2] - U.array[i * 2]) * 2048, dv = (U.array[(i + 8) * 2 + 1] - U.array[i * 2 + 1]) * 1024, p0 = v(P, i, 3), p3 = v(P, i + 3, 3), p4 = v(P, i + 4, 3), p8 = v(P, i + 8, 3), d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -349,7 +353,7 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
       const got = [at('fine', { sparse: 1 }), at('three', { sparse: 0.1 }), at('off', { off: true }), at('on', { off: false }), at('seven', { clumps: 7 }), at('fine', { sparse: 1 })];
       ok(got[0] === 0 && got[1] === 0 && got[2] === 10 && got[3] === 10 && got[4] === 20 && got[5] === 31 && asked.join() === '3,7', '8o GRASS-TRIO: the wide picture is made for the wide tufts alone, kept while they are drawn, and let go with the grass off, the full carpet or the other strip', log.join(', ') + ' (let go: three / seven); made ' + asked.join()); }
     { // GRASS-GAPS: the flight log's count of the grass that is not there yet
-      const F = fieldRing(), ev = [], W = F.ctx.window || F.ctx; W.FLIGHT_REC = { event: (k, t, ms, d) => { if (k === 'grass') ev.push(d); } };
+      const F = fieldRing(), ev = [], W = F.ctx.window || F.ctx; W.FLIGHT_REC = { event: (k, ms, d) => { if (k === 'grass') ev.push(d); } };   // (the recorder's own door, event(kind, ms, detail): until 20 Dec this stand-in had a fourth place, and the log's line went out empty)
       const run = () => { let k = 0; do { F.CR.update(); k++; } while ((F.CR.stat().pending || F.CR.stat().queued || F.CR.stat().tierUp || F.CR.stat().dirty) && k < 5000); F.CR.update(); }; run();
       const full = F.CR.gaps(); F.CR.set({ budgetMs: 0 }); F.camera.position.x += 40; F.CR.update(); const gone = F.CR.gaps();
       F.CR.set({ budgetMs: 1e9, blockBudget: 0 }); F.CR.update(); const wait = F.CR.gaps(); F.CR.set({ blockBudget: 1e9 }); run(); const back = F.CR.gaps();
@@ -358,11 +362,12 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
       { const t1 = Date.now(), n0 = ev.length; while (Date.now() - t1 < 2300) F.CR.update(); ev.held = ev.length - n0; }
       ok(full.c > 20 && full.m === 0 && full.l === 0 && full.d === null && gone.m > 0 && gone.m < gone.c && gone.d > 10 && wait.m === 0 && wait.l > 0 && back.m === 0 && back.l === 0 && far.m === far.c && far.d < 20,
         'GRASS-GAPS: none when the ring is whole, the cells not planted when the eye outruns it, planted but not drawn when their block waits, all of them after a jump', [full, gone, wait, back, far].map(g => g.c + '/' + g.m + '/' + g.l + ' at ' + g.d).join(', '));
-      ok(ev.held >= 1 && ev.held <= 3 && ['c', 'm', 'l', 'd', 'v', 'h', 'k', 'w', 'r'].every(k => k in ev[0]), "GRASS-GAPS: the flight log's 'grass' event, at most one a second", ev.held + ' in 2.3 s, ' + JSON.stringify(ev[ev.length - 1])); }
+      ok(ev.held >= 1 && ev.held <= 3 && ev[0] && ['c', 'm', 'l', 'd', 'v', 'h', 'k', 'w', 'r'].every(k => k in ev[0]), "GRASS-GAPS: the flight log's 'grass' event, at most one a second", ev.held + ' in 2.3 s, ' + JSON.stringify(ev[ev.length - 1])); }
     ok(md === 0.1 && mc === 3 && bad.length === 0 && /sparse: S\.fieldSparse, clumps: S\.fieldClumps/.test(gs), '8o GRASS-TRIO: the menu ships it on every rung with tufts, three clumps a card (seven a pick), the distance untouched, the far row not on top of it; \'fine\' is the carpet as before', 'menu default ' + md + ', ' + mc + ' clumps; rungs wrong: ' + (bad.join(', ') || 'none'));
   } catch (e) { ok(false, '8o GRASS-TRIO runs', (e && e.message || String(e)).slice(0, 200)); } }
 { let Fd;
   try { Fd = fieldRing(); } catch (e) { ok(false, '8 the field plants', (e && e.message || String(e)).slice(0, 200)); }
+  if (Fd) { Fd.CR.set({ mownK: 0.1 }); Fd.CR.replant(); let k = 0; do { Fd.CR.update(); k++; } while ((Fd.CR.stat().pending || Fd.CR.stat().queued || Fd.CR.stat().tierUp) && k < 5000); Fd.CR.update(); }   // (8b reads the cut grass: a tenth of it asked for - the default plants none since 20 Dec, 8m)
   if (Fd) {
     const meshes = []; Fd.CR.root.traverse(o => { if (o.isInstancedMesh) meshes.push(o); });
     const geos = [...new Set(meshes.map(m => m.geometry.index))];
@@ -440,10 +445,11 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
       let others = 0, othersOk = 0; Bt.R.render(Bt.scene, Bt.camera);
       Bt.CR.root.traverse(o => { if (!(o.isInstancedMesh || o.isBatchedMesh) || !o.material || !o.material.userData.fade || o.userData.coverKind === 'cover') return;
         const p = Bt.R.properties.get(o.material); others++; const k = o.userData.coverKind, u = p && p.uniforms && p.uniforms.uRoot;
-        if (u && u !== a0 && ((k === 'rock' || k === 'debris') ? u.value.x === 0 : k === 'shrub' ? Math.abs(u.value.x - 0.6) < 1e-6 : true)) othersOk++; });   // (17 Nov: the bushes MID)
+        if (u && u !== a0 && ((k === 'rock' || k === 'debris') ? u.value.x === 0 : k === 'shrub' ? Math.abs(u.value.x - 0.764) < 1e-6 : true)) othersOk++; });   // (17 Nov: the bushes MID)
       const fsOk = Fd.B.links.some(l => l.fs && l.fs.indexOf('diffuseColor.rgb *= min(vRoot, 1.0);') >= 0 && l.vs && l.vs.indexOf('vRoot = 1.0 - uRoot.x + uRoot.x * position.y') >= 0 && l.vs.indexOf('if (uRoot.w > 0.0) { float _rk = smoothstep(') > l.vs.indexOf('vRoot = 1.0 - uRoot.x + uRoot.x * position.y'));   // (12 Nov: the key AFTER the law, or the law overwrites it)
-      ok(a0 && Math.abs(x0 - 0.6) < 1e-6 && x1 === 0.5 && Math.abs(x2 - 0.6) < 1e-6 && others > 0 && othersOk === others && fsOk && kwOk,
-         '8f the root gradient: the reed reads the field\'s uRoot (0.6 -> 0.5 -> 0.6 live), every other faded material its own (rocks identity; the bushes MID since the 17 Nov review), the vertex law in the program with the field keyed by colour',
+      // (VEG-LOOK: the field ships 1, was 0.6, and the bushes' MID goes 0.41 of the way to 1, 0.764 - the user's picks of 20 Dec, live)
+      ok(a0 && Math.abs(x0 - 1) < 1e-6 && x1 === 0.5 && Math.abs(x2 - 0.6) < 1e-6 && others > 0 && othersOk === others && fsOk && kwOk,
+         '8f the root gradient: the reed reads the field\'s uRoot (1 -> 0.5 -> 0.6 live), every other faded material its own (rocks identity; the bushes MID and 0.41 of the way to 1), the vertex law in the program with the field keyed by colour',
          'x ' + [x0, x1, x2].join(' -> ') + ', ' + othersOk + ' of ' + others + ' others right, key weight ' + (+kw).toFixed(3)); }
   }
 }
@@ -750,7 +756,8 @@ function exclRing() {
   CR.who(true); const A = take();
   st.out = true; CR.replant(); const Bp = take();
   st.h = 1.5; const nBox = CR.replantBox(-40, -40, 120, 40); const C = take();
-  return { A, B: Bp, C, nBox, inPoly };
+  st.h = 0; st.out = false; world.stripPlantBlocked = (x, z, reach) => Math.abs(z) < 8 + (reach || 0); CR.replant(); const D = take();   // a strip 16 m wide across it all
+  return { A, B: Bp, C, D, nBox, inPoly };
 }
 { let r = null;
   try { r = exclRing(); } catch (e) { ok(false, '15 the exclusion ring plants', (e && e.message || String(e)).slice(0, 200)); }
@@ -767,10 +774,15 @@ function exclRing() {
       '15a WS-117 A \'NO TREES\' POLYGON keeps the bushes and the fern out (the edge band\'s and the rows\'), the grass and the flowers stand where they stood, outside it nothing moves',
       'in it before ' + JSON.stringify(inA) + ', with it ' + JSON.stringify(inB) + '; grass and flowers the same ' + kept + ', outside the same ' + outside);
     const inBox = p => p.x >= -40 && p.x <= 120 && p.z >= -40 && p.z <= 40, CB = r.C.filter(inBox);   // (the cells over the box replant; the ring's others stand where they stood)
-    const dy = CB.reduce((m, p) => Math.max(m, Math.abs(p.y - 1.5)), 0);
+    const rootOf = p => p.n === 'reed_marsh' ? 1.45 : 1.5;   // (19 Dec: the fern's foot is 5 cm IN the ground, the user's ask - asked there exactly)
+    const dy = CB.reduce((m, p) => Math.max(m, Math.abs(p.y - rootOf(p))), 0);
     ok(r.nBox > 0 && CB.length > 50 && dy < 0.05 && !OUT.some(n => r.C.some(p => p.n === n && r.inPoly(p.x, p.z))),
       '15b WS-117 THE GROUND MOVED (a terraform, 1.5 m up): the cells over it replant on it - every root within 5 cm of the new ground, the polygon still kept',
       r.nBox + ' cells replanted, ' + CB.length + ' plants over the box, the worst root ' + dy.toFixed(3) + ' m off');
+    const onA = cnt(r.A, p => Math.abs(p.z) < 8), onD = cnt(r.D, p => Math.abs(p.z) < 8), far = L => sig(L, p => Math.abs(p.z) > 12);
+    ok(Object.keys(onA).length === 4 && Object.keys(onD).length === 0 && far(r.A) === far(r.D),
+      '15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves',
+      'before ' + JSON.stringify(onA) + ', with it ' + JSON.stringify(onD));
   } }
 // 16 WS-118 THE CUT TEST (the user 30 Nov, the red bushes at the Fishing Village Strip: "a lot of harsh cuts into the red bushes ... like
 // the original texture has been cut straight to be projected onto its sprite ... Only sprites with the full texture are allowed"):
@@ -954,11 +966,15 @@ function exclRing() {
        'rocks ' + R(a) + ' -> ' + R(b) + ', plan ' + pa + ' -> ' + pb + ', sticks ' + Sx(a) + ' -> ' + Sx(b) + ', bushes ' + B(a) + ' -> ' + B(b));
     ok(B(a) > 0 && B(c) === 0 && R(c) === R(a) && Sx(c) === Sx(a), '18b sliders: bushes x0 plants no shrub, the same rocks and sticks', 'bushes ' + B(a) + ' -> ' + B(c) + ', rocks ' + R(a) + ' -> ' + R(c));
     // ROCKS-NEW (rocks-1): the clusters keep ~0.4 of the rocks (0.2 .. 0.7 here), the same sticks; the map's plan follows; every new rock
-    // half as bright (its colour at most 0.6 a channel - the classic's is 1 or the ground's chroma)
-    const n1 = plant({ rocksK: 1, bushes: 1, rockNew: 1 }), pn = planOf();
-    let darkOk = true; A.mix.forest.rockMap = true; try { for (let cz = -2; cz <= 2; cz++) for (let cx = -2; cx <= 2; cx++) for (const q of (A.CR.rockPlan(cx, cz, true) || [])) if (q.p && q.p.kind === 'rock' && !(q.col && Math.max(q.col[0], q.col[1], q.col[2]) <= 0.6)) darkOk = false; } finally { delete A.mix.forest.rockMap; }
+    // 0.9 as bright as itself undarkened, exactly (the user, 19 Dec: "the rocks themselves are too dark now, and that's my fault for asking for
+    // darker rocks", then, live: "lighter still is the best setting for the new stones"). Was: half as bright, at most 0.6 a channel - at 0.9 such a
+    // ceiling no longer tells a darkened stone from a classic one, so the same stones are planned at rockTone 1 and compared one by one
+    const n1 = plant({ rocksK: 1, bushes: 1, rockNew: 1 }), pn = planOf(), tone0 = A.CR.get().rockTone;
+    const colsOf = () => { const M = new Map(); A.mix.forest.rockMap = true; try { for (let cz = -2; cz <= 2; cz++) for (let cx = -2; cx <= 2; cx++) for (const q of (A.CR.rockPlan(cx, cz, true) || [])) if (q.p && q.p.kind === 'rock') M.set(q.p.key + '|' + q.x + '|' + q.z, q.col); } finally { delete A.mix.forest.rockMap; } return M; };
+    const c9 = colsOf(); plant({ rockTone: 1 }); const c1 = colsOf(); plant({ rockTone: tone0 });
+    const darkOk = tone0 === 0.9 && c9.size > 20 && c9.size === c1.size && [...c9].every(([k, v]) => { const u = c1.get(k); return u && v && v.every((x, i) => Math.abs(x - 0.9 * u[i]) < 1e-6); });
     ok(R(n1) / R(a) > 0.2 && R(n1) / R(a) < 0.7 && Sx(n1) === Sx(a) && Math.abs(pn / pa - R(n1) / R(a)) < 0.15 && darkOk,
-       '18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map\'s plan the same share, every rock half as bright',
+       '18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map\'s plan the same share, every rock 0.9 as bright as undarkened',
        'rocks ' + R(a) + ' -> ' + R(n1) + ' (x' + (R(n1) / R(a)).toFixed(2) + '), plan ' + pa + ' -> ' + pn + ', sticks ' + Sx(a) + ' -> ' + Sx(n1) + ', dark ' + darkOk);
     plant({ rocksK: 1, bushes: 1, rockNew: 0 });
     const gf = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8');
@@ -1033,5 +1049,85 @@ function exclRing() {
       for (const [a, b] of [['lean', 'full'], ['full', 'lean']]) { const X = walk([a, b], { srcEdit: cutOut }), e = draws(X), n = X.CR.stat().noShape || 0;
         ok(!e && n > 0 && sig(X).none === 0 && !!same(X, b), '20g the fault put back, ' + a + ' -> ' + b + ': the guard keeps the picture, and this row sees it', e || n + ' left out; ' + same(X, b)); } }
   } catch (e) { ok(false, '20 cover-black runs', (e && e.stack || String(e)).slice(0, 300)); } }
+// 21 VEG-LOOK (WS-393, the user 20 Dec 2026, judged live on a page of sliders): each plant's light and colour as picked, by value, on the
+// uniforms its own program takes - the numbers are the user's, so each is written here again. A material's hook is run on a stub shader
+{ const near = (a, b, e) => Math.abs(a - b) <= (e || 1e-4), SRC = { vertexShader: ['color_vertex', 'begin_vertex', 'project_vertex', 'beginnormal_vertex', 'defaultnormal_vertex'].map(n => '#include <' + n + '>').join('\n'),
+    fragmentShader: ['common', 'map_fragment', 'color_fragment', 'normal_fragment_maps', 'lights_fragment_end'].map(n => '#include <' + n + '>').join('\n') };
+  const shade = m => { const sh = { uniforms: {}, vertexShader: SRC.vertexShader, fragmentShader: SRC.fragmentShader }; m.onBeforeCompile(sh, null); return { U: sh.uniforms, F: sh.fragmentShader, key: m.customProgramCacheKey() }; };
+  try {   // the field's grass
+    const TM = [0.165, 0.096, 0.03], W = fieldRing({ leaf: TM }), { U, F, key } = shade(W.mat), S = W.CR.get(), L = W.ctx.TREE_LEAF;
+    ok(near(U.uCrownN.value, 1) && near(U.uFlat.value, 1.05) && near(U.uLight.value, 2 * 1.12 * 1.3 * 0.86) && near(U.uSat.value, 0.15 * 1.58) && near(U.uRootFloor.value, 0.003) && near(U.uRoot.value.x, 1) && near(U.uRoot.value.y, 1.4) && S.root === 1 && S.rootH === 1.4,
+      '21a the field grass: smoothness 1, contrast 1.05, brightness x0.86, root 1 over 1.4 of the tuft down to 0.003', [U.uCrownN.value, U.uFlat.value, U.uLight.value.toFixed(4), U.uRoot.value.x, U.uRoot.value.y, U.uRootFloor.value].join(' '));
+    const at = F.indexOf(L.grassHoldFs), col = F.indexOf('#include <color_fragment>'), fl = F.indexOf(L.rootFloorFs);
+    ok(U.uGH && near(U.uGH.value.x, 1) && near(U.uGH.value.y, 0.43) && col >= 0 && at > col && fl > at && F.split(L.grassHoldFs).length === 2 && /-gh$/.test(key), '21b the grass holds its own colour (1.00, 0.43), once, after the ground\'s colour and before the root\'s floor, a program of its own', key);
+    // its law, the shipped line run as JS: a tuft's own lightness kept; brown all the way to the pick's green-yellow; green moved 0.35 of it; 0 = the ground's colour
+    const js = L.grassHoldFs.replace(/float /g, 'let ').replace(/vec3 /g, 'let ').replace(/vec3\(/g, 'V(').replace(/_gt \*= ([^;]+);/, '_gt = _gt.map(v => v * ($1));').replace(/diffuseColor\.(r|g|b)\b/g, (m, k) => 'diffuseColor.rgb[' + 'rgb'.indexOf(k) + ']');
+    const mixJ = (a, b, t) => (Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * t) : a + (b - a) * t), dotJ = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], ssJ = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const run = new Function('diffuseColor', 'uGH', 'V', 'mix', 'dot', 'smoothstep', 'max', js + '; return diffuseColor.rgb;'), hold = (c, x) => run({ rgb: c.slice() }, { x, y: 0.43 }, (...a) => a, mixJ, dotJ, ssJ, Math.max);
+    const lum = c => dotJ(c, [0.2126, 0.7152, 0.0722]), brown = [0.10, 0.07, 0.04], green = [0.05, 0.10, 0.03], b = hold(brown, 1), g = hold(green, 1), b0 = hold(brown, 0), T = mixJ([0.6, 1, 0.24], [1.12, 1, 0.28], 0.43), gT = T.map(v => v * lum(green) / lum(T));
+    ok(near(lum(b), lum(brown), 1e-6) && near(lum(g), lum(green), 1e-6) && near(b[0] / b[1], T[0] / T[1], 1e-6) && near(b[2] / b[1], T[2] / T[1], 1e-6) && [0, 1, 2].every(i => near(g[i], green[i] + (gT[i] - green[i]) * 0.35, 1e-6) && near(b0[i], brown[i], 1e-9)),
+      '21c ...its law: the tuft\'s lightness kept, brown ground all the way to the green-yellow, a green tuft 0.35 of it, 0 = the ground\'s colour', 'brown ' + b.map(v => v.toFixed(4)).join(' ') + ', green ' + g.map(v => v.toFixed(4)).join(' '));
+    // the planted colour's divisor: the picture's mean under the pick itself, as the tufts the user judged were planted (a divisor left at the old look plants them at a third)
+    const drawn = new Set([W.mat]); W.CR.root.traverse(o => { if (o.isInstancedMesh) drawn.add(o.material); });   // (the wide tufts' picture has a material of its own, GRASS-TRIO: the pick must reach both)
+    for (const m of drawn) { m.userData.uHue.value = 0; m.userData.texMean = TM; m.userData.uFlatMean.value = 0.302; } W.CR.replant(); for (let i = 0; i < 4; i++) W.CR.update();   // (the trees' own hue, which every leaf rides, out of the sum; the picture's means as the loader gives them - this harness has no picture to measure)
+    const T0 = [TM[0], TM[1], TM[2] - 0.001 * (TM[0] + TM[1])];   // (the hue matrix at hue 0, as the shader has it: its blue row is -0.001, -0.001, 1)
+    const y = lum(T0), div = T0.map(v => Math.max(0.02, Math.min(1, (0.302 + (y + (v - y) * 0.15 * 1.58 - 0.302) * 1.05) * 2 * 1.12 * 1.3 * 0.86))), cols = []; W.CR.root.traverse(o => { if (o.isInstancedMesh && o.instanceColor) for (let i = 0; i < (o.userData.n === undefined ? o.count : o.userData.n); i++) cols.push(Array.from(o.instanceColor.array.slice(i * 3, i * 3 + 3))); });
+    ok(cols.length > 50 && cols.every(c => c.every((v, k) => Math.abs(v / (W.GM[k] / div[k] * S.match) - 1) <= S.vary + 1e-4)), '21d each tuft is planted over the picked look (its ground / the picture\'s mean at contrast 1.05, brightness x0.86)', cols.length + ' tufts, ' + drawn.size + ' materials, divisor ' + div.map(v => v.toFixed(3)).join(' ') + ', planted / expected ' + [0, 1, 2].map(k => { let a = 9e9, b = 0; for (const c of cols) { const q = c[k] / (W.GM[k] / div[k] * S.match); a = Math.min(a, q); b = Math.max(b, q); } return a.toFixed(3) + '..' + b.toFixed(3); }).join(' '));
+  } catch (e) { ok(false, '21a-d the grass\'s look runs', (e && e.stack || String(e)).slice(0, 300)); }
+  try {   // the others
+    const B = boot(), { THREE, ctx } = B; ctx.document = { createElementNS: () => ({ style: {}, addEventListener() {}, removeEventListener() {}, setAttribute() {} }) };
+    B.load(path.join('src', 'viewer', 'trees.js')); const L = ctx.TREE_LEAF, tex = () => { const t = new THREE.Texture(); t.image = { width: 4, height: 4 }; t.userData.linMean = 0.11; return t; }, M = {};
+    const leaf = (n, kind, tint, on) => M[n] = L.hookLeaf(new THREE.MeshStandardMaterial({ map: tex(), alphaTest: 0.5, side: THREE.DoubleSide }), on !== false, tint, 0.5, kind);
+    leaf('reed_marsh', 'cover', { sat: 0.725, light: 0.113 }); leaf('grass_plates', 'cover', { sat: 0.15, light: 3 }); leaf('holly', 'shrub', { light: 0.55 }); leaf('bark', 'shrub', { bark: 1 }, false);
+    const cols = [{ name: 'reed_marsh', kind: 'cover', place: { density: 0.3, contrast: 0.6, size: 1 } }, { name: 'grass_plates', kind: 'cover', place: { density: 0.3, contrast: 0.35, size: 1 } }, { name: 'holly', kind: 'shrub', place: { hMin: 0.5, hMax: 2 } },
+      { name: 'flower_foam', kind: 'cover', maps: ['foamflower_a.png'], place: { density: 0.3, size: 0.7 }, tint: {} }, { name: 'alp_vaccinium', kind: 'cover', maps: ['alp_vaccinium.png'], place: { density: 0.3, shape: 'carpet', aspect: 1.4, size: 1.4, root: 0.9, rootH: 0.9 }, tint: { alpha: 0.75 } },
+      { name: 'alp_greyred', kind: 'cover', maps: ['alp_greyred_round.png'], place: { density: 0.3, shape: 'crown', aspect: 1.04, size: 1.9, root: 0.9, rootH: 0.9 }, tint: { alpha: 0.75 } },
+      { name: 'water_lily', kind: 'cover', maps: ['water_lily_a.png'], place: { density: 0.3, shape: 'float', aspect: 1, size: 1, root: 0, rootH: 0.5 }, tint: { alpha: 0.4 } }];
+    ctx.TREE_PACK = { collections: cols }; const geo = h => { const g = new THREE.BoxGeometry(1, h, 1); g.translate(0, h / 2, 0); return g; };
+    const mix = { species: {}, forest: { under: 40, cover: 1, reach: 220 } }; for (const c of cols) mix.species[c.name] = { proportion: 1, density: 0.3 };
+    const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.5, 5000); camera.position.set(0, 3, 0); camera.lookAt(100, 0, 40); camera.updateMatrixWorld();
+    B.load(path.join('src', 'viewer', 'cover_ring.js'));
+    const CR = ctx.COVER_RING.make(THREE, { scene: new THREE.Scene(), world: { terrainH: () => 0, waterH: () => -10, island: null }, camera, LEAF: L, GF: null, biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true, BIO: { mixAt: () => 'mix', mixOf: () => mix },
+      treeList: () => cols.filter(c => !c.maps).map(c => ({ key: c.name + '_m', col: c, sub: { bb: [-0.5, 0, -0.5, 0.5, 1, 0.5], h: 1 } })), treeBuild: (T, k) => { const n = k.replace(/_m$/, ''); return { parts: [{ geo: geo(1), mat: M[n] }].concat(n === 'holly' ? [{ geo: geo(0.5), mat: M.bark }] : []) }; } });
+    CR.set({ batch: false, budgetMs: 1e9, blockBudget: 1e9, grow: 0 }); for (let i = 0; i < 4; i++) CR.update();
+    CR.root.traverse(o => { const m = o.isInstancedMesh && o.material; if (!m || !m.map) return; const t = m.userData; if (t.kind === 'flower') { const n = t.flowerU ? (t.uRoot && t.uRoot.value.x > 0 ? 'alp_greyred' : 'water_lily') : t.uRoot && near(t.uRoot.value.x, 0.941) ? 'alp_vaccinium' : 'flower_foam'; M[n] = M[n] || m; } });
+    const all = ['reed_marsh', 'grass_plates', 'holly', 'bark', 'flower_foam', 'alp_vaccinium', 'alp_greyred', 'water_lily'], miss = all.filter(n => !M[n]); if (miss.length) throw new Error('not planted: ' + miss.join(', '));
+    const R = {}; for (const n of all) R[n] = shade(M[n]).U; const v = (n, k) => R[n][k].value, say = (n, ks) => ks.map(k => +(+v(n, k)).toFixed(4)).join(' ');
+    const root = n => [v(n, 'uRoot').x, v(n, 'uRoot').y, v(n, 'uRootFloor')], is = (a, b) => a.every((x, i) => near(x, b[i], 1.1e-3 * (i === 2 ? 0.05 : 1)));
+    ok(near(v('reed_marsh', 'uCrownN'), 0.8) && near(v('reed_marsh', 'uFlat'), 1) && near(v('reed_marsh', 'uLight'), 0.113 * 1.12 * 1.3 * 0.89) && near(v('reed_marsh', 'uSat'), 0.725 * 1.58 * 1.2) && is(root('reed_marsh'), [0.845, 1.183, 0.0072]),
+      '21e the ferns: smoothness 0.80, contrast 1.00, brightness x0.89, colour x1.20, roots 0.845 over 1.183 down to 0.0072', say('reed_marsh', ['uCrownN', 'uFlat', 'uLight', 'uSat']) + '; ' + root('reed_marsh').map(x => x.toFixed(4)).join(' '));
+    ok(near(v('holly', 'uCrownN'), 0.76) && near(v('holly', 'uFlat'), 2.21) && near(v('holly', 'uFlatMean'), 0.11) && near(v('bark', 'uFlat'), 1) && !M.bark.userData.pick && near(v('holly', 'uLight') / (v('bark', 'uLight') * 0.55), 1.32) && is(root('holly'), [0.764, 1.046, 0.0158]),
+      '21f the big bushes, leaves only: smoothness 0.76, contrast 2.21 round the picture\'s own linear mean, brightness x1.32; the bark as it was; roots 0.764 over 1.046 down to 0.0158', say('holly', ['uCrownN', 'uFlat', 'uFlatMean', 'uLight', 'uSat']) + '; bark light ' + say('bark', ['uLight']));
+    const P = CR.vegPick(); ok(near(P.shrub.sat, 0.9) && near(P.rootDeep, 0.41), '21g the big bushes\' colour x0.90', JSON.stringify(P.shrub));
+    { const g = (k, on) => L.hookLeaf(new THREE.MeshStandardMaterial({ map: tex() }), on, {}, 0.5, k).userData.uLight.value, m = L.master().light * L.shadeK(), tr = ['tree', 'dead'].flatMap(k => [g(k, true), g(k, false)]), ot = ['rock', 'debris', 'cliff'].map(k => g(k, false)).concat(v('bark', 'uLight'));
+      ok(near(L.master().light, 0.49266) && tr.every(x => near(x / m, 0.7)) && ot.every(x => near(x / m, 1)), '21l the trees\' brightness x0.70, living and dead, leaves and bark; the stones, logs, cliffs and bushes keep theirs', 'trees ' + tr.map(x => x.toFixed(4)).join(' ') + ', the others ' + ot.map(x => x.toFixed(4)).join(' ')); }
+    ok(is(root('flower_foam'), [0.95 + 0.05 * 0.41, 1.3 + 0.1 * 0.41, 0.0158]) && is(root('alp_vaccinium'), [0.941, 1.105, 0.0158]) && v('water_lily', 'uRoot').x === 0, '21h the flowers\' and small bushes\' roots 0.41 of the way to 1 over 1.4, down to 0.0158; the water lilies none', root('flower_foam').map(x => x.toFixed(4)).join(' ') + '; ' + root('alp_vaccinium').map(x => x.toFixed(4)).join(' '));
+    const lilyU = M.water_lily.userData.flowerU; if (!M.water_lily.map.userData.linMean) M.water_lily.map.userData.linMean = 0.2; lilyU.contrast();
+    const f = k => v('flower_foam', k), w = k => v('water_lily', k);
+    ok(f('uLight') === 1 && f('uSat') === 1 && f('uFlat') === 1 && near(w('uLight'), 0.28) && near(w('uSat'), 0.55) && near(w('uFlat'), 1.6) && near(w('uFlatMean'), 0.2) && near(w('uHue'), f('uHue') - 0.04),
+      '21i the water lilies: contrast 1.60 round their own mean, brightness x0.28, colour x0.55, hue -0.04, on uniforms of their own - the flowers\' stay as they were', ['uLight', 'uSat', 'uFlat', 'uFlatMean', 'uHue'].map(k => k + ' ' + w(k)).join(', '));
+    const rd = k => v('alp_greyred', k); ok(near(rd('uLight'), 1.3) && rd('uSat') === 1 && rd('uFlat') === 1 && rd('uHue') === f('uHue') && is(root('alp_greyred'), [0.92, 1.0, 0.0285]), '21k the red bushes alone: brightness x1.30, roots 0.92 over 1.00 down to 0.0285', rd('uLight') + '; ' + root('alp_greyred').map(x => x.toFixed(4)).join(' '));
+    L.kindTint('flower', { light: 0.5 }); const fl = near(f('uLight'), 0.5) && near(w('uLight'), 0.14);
+    L.crownN(0.9, 0.9); const n1 = ['reed_marsh', 'holly', 'grass_plates'].map(n => v(n, 'uCrownN')); L.crownN(0.2, 0); const n2 = ['reed_marsh', 'holly', 'grass_plates'].map(n => v(n, 'uCrownN'));
+    ok(fl && n1.every(x => near(x, 0.9)) && near(n2[0], 0.8) && near(n2[1], 0.76) && near(n2[2], 0.5), '21j under the moon every plant\'s smoothness rises with the trees\'; by day each keeps its own whatever the trees\' is (the lawn 0.5); the flowers\' dials still move the lilies', 'moon ' + n1.join(' ') + ', day ' + n2.join(' '));
+  } catch (e) { ok(false, '21e-j the plants\' look runs', (e && e.stack || String(e)).slice(0, 400)); } }
+// 22 VEG-FAR (the user 20 Dec 2026, live on Gamer): how far the grass, the bigger rocks and the 3D trees stand - Gamer and Ultra's rung, and no other
+try { const M = fieldRing(), K = M.ctx.COVER_RING.KINDS, at = r => K(r, { sparse: 0.1, wide: 0.35, rockNew: true }), F = at('full'), L = at('lean'), O = at('off'), pick = (o, ks) => ks.map(k => o[k]).join(' ');
+  const fk = ['reach', 'taper', 'wideK', 'aglFull', 'aglOff', 'aglPre'], rk = ['reach', 'near', 'cell', 'maxCells', 'aglFull', 'aglOff', 'aglPre'];
+  ok(pick(F.field, fk) === '100 0 0.5 27 100 160' && pick(F.rocks, rk) === '800 200 64 3000 536 1064 1144', '22a the full rung: grass to 100 m unthinned, half the tufts far off, the bigger rocks to 800 m', pick(F.field, fk) + '; ' + pick(F.rocks, rk));
+  ok(pick(L.field, fk) === '50 1 1 15 50 110' && pick(L.rocks, rk) === '300 100 32 1000 200 450 520' && pick(O.rocks, rk) === pick(L.rocks, rk), '22b the lean rung as it was, and a change of rung puts it back', pick(L.field, fk) + '; ' + pick(L.rocks, rk));
+  const g = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), b = n => (new RegExp('\\n    ' + n + ': +Object\\.assign\\([^\\n]*?cover: \'(\\w+)\'[^\\n]*?bands: \'(\\w+)\'').exec(g) || []).slice(1).join(' ');
+  ok(['retro', 'current', 'gamer', 'ultra'].map(b).join(', ') === 'off mid, lean mid, full mid80, full far' && /mid: \[50, 120, 120\], mid80: \[50, 80, 120\]/.test(g) && /mid80: \[2e6, 3e6, 2e6\]/.test(g), '22c Gamer\'s trees: whole to 50 m, light to 80, half the foliage to 120, the same triangle budget; Retro, Current and Ultra keep theirs', ['retro', 'current', 'gamer', 'ultra'].map(n => n + ' ' + b(n)).join(', '));
+} catch (e) { ok(false, '22 the distances run', (e && e.stack || String(e)).slice(0, 300)); }
+// 23 RING-STILL (20 Dec 2026): the walk of the matrices stops at each ring's root; everything under it stands where three's own walk would put it
+try { const R = [['the instanced ring', A], ['the batched ring', Bt], ['the field', fieldRing()]], say = [], bad = [];
+  for (const [n, W] of R) { const T = W.THREE || boot().THREE, P = T.Object3D.prototype, walk = P.updateMatrixWorld, root = W.CR.root, under = []; root.traverse(o => { if (o !== root) under.push(o); });
+    const own = new Set([root, ...under]); let met = 0; P.updateMatrixWorld = function (f) { if (own.has(this)) met++; return walk.call(this, f); };
+    try { root.parent.updateMatrixWorld(true); } finally { P.updateMatrixWorld = walk; }
+    const held = under.map(o => o.matrixWorld.elements.slice()); delete root.updateMatrixWorld; root.traverse(o => { o.matrixAutoUpdate = true; }); walk.call(root, true);
+    const off = under.filter((o, i) => o.matrixWorld.elements.some((v, k) => v !== held[i][k])).length;
+    say.push(n + ' ' + under.length + ' objects, ' + met + ' walked, ' + off + ' off'); if (!under.length || met !== 0 || off) bad.push(n); }
+  ok(!bad.length, '23 the rings stand still: none of their objects is walked, and each is where the walk would put it', say.join('; '));
+} catch (e) { ok(false, '23 the rings stand still', (e && e.stack || String(e)).slice(0, 300)); }
 console.log('GATE COVER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
