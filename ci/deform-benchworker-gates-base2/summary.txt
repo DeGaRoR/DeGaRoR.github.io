@@ -1,4 +1,2 @@
-DECLINED - nothing run. Both gates named are refused on this node-only worker:
-SHEETWORKER SKIPPED-BROWSER (it drives Chrome: the worker's sheet 'in Chrome', b.ev(...) on a headless page)
-BENCHTIME SKIPPED-TIMING (a timing gate)
-Run them on the box (the workbench-box slots).
+CORRECTED (WORKER-10): SHEETWORKER is NOT a browser gate as run_gates runs it (no --browser: node, worker_threads; only --browser --udd drives Chrome). My first answer was wrong. Deform then asked for deform-sheetworker-pair instead (SHEETWORKER directly, master + benchworker-wip) -> claude/ci-results-deform-sheetworker-pair.
+BENCHTIME SKIPPED-TIMING (a timing gate) - stays on the box.
