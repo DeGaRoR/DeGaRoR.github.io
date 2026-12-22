@@ -2674,9 +2674,18 @@ function makePilot(sim, def, world, opts) {
       // damper rang the rudder stop to stop (6 s, the Jolene playtest). The
       // tangent is interpolated between the 5 m samples (a fillet's heading
       // steps 1-2 deg per sample, and the damper differentiates it)
-      const q0 = P[L.i], qd = (cg[0] - q0.x) * CORE_MATH.cos(q0.hdg) + (cg[2] - q0.z) * CORE_MATH.sin(q0.hdg);
+      // PILOT-REDS (22 Dec, GATE ROUTE 'the hands': the metal Cessna 23.6 rudder reversals a minute, the Jodel 15.2, of 12):
+      // ...BETWEEN THE TWO SAMPLES' OWN NORMALS. The fraction was the distance along the NEAREST sample's heading over the
+      // spacing; off the path (the metal Cessna 24 deg into WP1's intercept) the nearest sample changes where that fraction
+      // is not 0 or 1, so the target ran ahead within a sample and stepped back 0.43 deg at each new one - a sawtooth every
+      // 10 m (0.18 s) that the damper's rate terms turned into a rudder kick of 0.03 each time: 116 reversals in 30 s, the
+      // sideslip 0.04 deg. The fraction is now qa / (qa - qb), qa and qb the CG's distances along each sample's tangent
+      // (from its normal line): 1 on one side of a sample's normal is 0 on the other - continuous across every sample
+      const along = q => (cg[0] - q.x) * CORE_MATH.cos(q.hdg) + (cg[2] - q.z) * CORE_MATH.sin(q.hdg);
+      const q0 = P[L.i], qd = along(q0);
       const qa = qd >= 0 ? q0 : P[Math.max(0, L.i - 1)], qb = qd >= 0 ? P[Math.min(P.length - 1, L.i + 1)] : q0;
-      const qf = qb.s > qa.s ? clamp((qd >= 0 ? qd : qd + (qb.s - qa.s)) / (qb.s - qa.s), 0, 1) : 0;
+      const dA = qa === q0 ? qd : along(qa), dB = qb === q0 ? qd : along(qb);
+      const qf = (qb !== qa && dA - dB > 1e-9) ? clamp(dA / (dA - dB), 0, 1) : 0;
       const hT = qa.hdg + qf * wrapPi(qb.hdg - qa.hdg);
       ap.targetDir = [CORE_MATH.cos(hT), 0, CORE_MATH.sin(hT)];
       let j = L.i;
