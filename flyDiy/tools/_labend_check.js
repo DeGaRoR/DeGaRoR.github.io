@@ -56,7 +56,7 @@ function fly(card, wind) {
   const D = sim.damage ? sim.damage() : null;
   const td = H.ap.takeoffDir || dir;
   return { way: td ? (td[0] < 0 ? -1 : 1) : 0, why: H.ap.dirWhy || why, rollX, fromE: rollX == null ? null : xE - rollX, fromW: rollX == null ? null : rollX - xW,
-           tLift: tLift == null ? null : Math.round(tLift), taxiM: Math.round(taxiM), phase: H.ap.phase, crashed: !!(D && D.crashed), xE, xW };
+           tLift: tLift == null ? null : Math.round(tLift), taxiM: Math.round(taxiM), backCut: H.ap.backCut || 0, phase: H.ap.phase, crashed: !!(D && D.crashed), xE, xW };
 }
 
 let bad = 0;
@@ -67,11 +67,15 @@ for (const [key, card, wind, want] of ROWS) {
   const t0 = Date.now(), r = fly(card, wind);
   const wl = Math.hypot(wind[0], wind[1]).toFixed(1) + ' m/s';
   console.log('  ' + key + ': wind ' + wl + ' -> toward ' + (r.way < 0 ? '-x (near end)' : r.way > 0 ? '+x (far end)' : '?') + ', roll from x ' + (r.rollX == null ? '-' : r.rollX.toFixed(0)) +
-    ', taxi ' + r.taxiM + ' m, lift-off at ' + r.tLift + ' s, ' + r.phase + (r.crashed ? ' CRASHED' : '') + ' [' + (r.why || '') + '] (' + ((Date.now() - t0) / 1000).toFixed(0) + ' s wall)');
+    ', taxi ' + r.taxiM + ' m (turn ' + r.backCut + ' m in), lift-off at ' + r.tLift + ' s, ' + r.phase + (r.crashed ? ' CRASHED' : '') + ' [' + (r.why || '') + '] (' + ((Date.now() - t0) / 1000).toFixed(0) + ' s wall)');
   if (TABLE) continue;
   check(r.way === want, key + ' a: the take-off toward ' + (want < 0 ? '-x, from the end beside the parking' : '+x, into the wind from the far end'));
-  const nearOk = r.rollX != null && (want < 0 ? r.fromE <= 400 : r.fromW <= 400);
-  check(nearOk, key + ' b: the roll starts at that end', r.rollX == null ? 'no roll' : (want < 0 ? r.fromE.toFixed(0) + ' m from the +x end' : r.fromW.toFixed(0) + ' m from the far end'));
+  // (LAB-BACKTRACK, fix 2: into the wind the turn-round comes in - the run ahead of the roll at least 750 m (twice the need
+  // and 800 m at the hold), the lane's turn at least 200 m short of the far end; not the whole 2.3 km)
+  const ahead = r.rollX == null ? null : (want < 0 ? r.rollX - r.xW : r.xE - r.rollX);
+  const startOk = r.rollX != null && (want < 0 ? r.fromE <= 400 : r.backCut >= 200 && ahead >= 750);
+  check(startOk, key + ' b: the roll starts ' + (want < 0 ? 'at the end beside the parking' : 'short of the far end, the run ahead to spare'),
+    r.rollX == null ? 'no roll' : (want < 0 ? r.fromE.toFixed(0) + ' m from the +x end' : r.fromW.toFixed(0) + ' m from the far end, ' + ahead.toFixed(0) + ' m ahead, turn ' + r.backCut + ' m in'));
   check(r.phase === 'CLIMB' && !r.crashed, key + ' c: it climbs away', r.phase + (r.crashed ? ', crashed' : ''));
 }
 if (!TABLE) { console.log('GATE LABEND: ' + (bad === 0 ? 'PASS' : 'FAIL')); process.exitCode = bad === 0 ? 0 : 1; }

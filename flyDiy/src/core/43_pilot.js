@@ -2218,6 +2218,30 @@ function makePilot(sim, def, world, opts) {
     const half = (from.wid || 30) / 2;
     const need = runNeeded();
     const d0 = [snap(CORE_MATH.cos(from.hdg)), snap(CORE_MATH.sin(from.hdg))];
+    // LAB-BACKTRACK (A0 22 Dec, fix 2; the Lab's test field, 2325 m): A LONG STRIP IS NOT BACKTRACKED TO ITS END. The way out to
+    // the far end (routes.out[T] = the way onto the strip, then routes.back[T]: along the lane, the U-turn 27 m from the end,
+    // the hold 110 m in) taxied 2.2 km on the test field before every take-off into an east wind. The lane, the U-turn and the
+    // hold come in TOGETHER (the pattern's own shape, slid along the strip) until the run ahead of the hold is twice the run
+    // this aeroplane needs and at least LB_RUN m - never past the point LB_ROOM m short of the way on, and only when it saves
+    // LB_MIN m or more of the lane (both ways: twice that of taxi). A strip without that room keeps its far end to the bit.
+    // Off the strip only (the way out from the stand); the take-off direction's taxi length (G772) is the way flown
+    const LB_RUN = 800, LB_ROOM = 60, LB_MIN = 200;
+    const shortBack = (T) => {
+      if (!PAT || !PAT.routes || from.altiport) return null;
+      const ids = PAT.routes.out[T], bk = PAT.routes.back[T];
+      if (!ids || !bk || !bk.length) return null;
+      const k0 = ids.indexOf(bk[0]);
+      if (k0 < 1 || ids.slice(k0).join() !== bk.join()) return null;
+      const byId = {}; for (const n of PAT.nodes) byId[n.id] = n;
+      const u = T === 0 ? d0 : [-d0[0], -d0[1]], hN = byId[bk[bk.length - 1]], aN = byId[bk[0]], eN = byId[ids[k0 - 1]];
+      if (!hN || !aN || !eN) return null;
+      const sOf = n => (n.x - from.x) * u[0] + (n.z - from.z) * u[1];   // along the take-off way (its start end at -len / 2)
+      const want = Math.max(2 * need, LB_RUN);
+      const dS = Math.min(from.len / 2 - sOf(hN) - want, sOf(eN) - LB_ROOM - sOf(aN));
+      if (!(dS >= LB_MIN)) return null;
+      const nodes = PAT.nodes.concat(bk.map(id => Object.assign({}, byId[id], { id: '@lb' + id, x: byId[id].x + u[0] * dS, z: byId[id].z + u[1] * dS })));
+      return { nodes, ids: ids.slice(0, k0).concat(bk.map(id => '@lb' + id)), dS };
+    };
     const rx = cg[0] - from.x, rz = cg[2] - from.z;
     const along = rx * d0[0] + rz * d0[1];
     const cross = -rx * d0[1] + rz * d0[0];
@@ -2237,7 +2261,8 @@ function makePilot(sim, def, world, opts) {
       if (!onStrip && PAT && PAT.routes && typeof patternPath === 'function') {
         tl = [0, 1].map(T => { const ids = PAT.routes.out[T] || PAT.routes.back[T];
           if (!ids || !ids.length) return NaN;
-          try { return patternPath(PAT, ids, 2.0, [cg[0], cg[2]]).len; } catch (e) { return NaN; } });
+          const sb = shortBack(T);   // LAB-BACKTRACK: the way it would be flown
+          try { return sb ? patternPath(Object.assign({}, PAT, { nodes: sb.nodes }), sb.ids, 2.0, [cg[0], cg[2]]).len : patternPath(PAT, ids, 2.0, [cg[0], cg[2]]).len; } catch (e) { return NaN; } });
       }
       t = dirAt(from, enough ? nose[0] : -nose[0], enough ? nose[1] : -nose[1], 'takeoff', tl);
     }
@@ -2311,6 +2336,9 @@ function makePilot(sim, def, world, opts) {
     if (PAT && PAT.routes && typeof patternPath === 'function') {
       let ids = null, nodes = PAT.nodes;
       if (!onStrip) ids = PAT.routes.out[T];
+      const sb = !onStrip ? shortBack(T) : null;   // LAB-BACKTRACK: the lane, its U-turn and the hold brought in along a long strip
+      if (!onStrip) ap.backCut = sb ? Math.round(sb.dS) : 0;   // (read by GATE LABEND: the metres the turn-round came in; no verdict - a plan, not an event)
+      if (sb) { ids = sb.ids; nodes = sb.nodes; }
       if (!ids) ids = PAT.routes.back[T];
       if (ids && ids.length) {
         const byId = {}; for (const n of PAT.nodes) byId[n.id] = n;
