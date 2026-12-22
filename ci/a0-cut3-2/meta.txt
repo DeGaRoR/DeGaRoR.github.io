@@ -21,3 +21,4 @@ L14: 2026-12-22T20:46:58Z -> 2026-12-22T21:16:39Z exit 1: node tools/run_gates_l
 L15: 2026-12-22T21:16:44Z -> 2026-12-22T22:31:30Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGSCAR,RADIALDIV,ALTIPORT,TAXICLEAR
 L16: 2026-12-22T22:31:34Z -> 2026-12-22T22:47:19Z exit 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RETRACT
 L17: 2026-12-22T22:47:23Z -> 2026-12-22T22:57:22Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT
+L18: NOT RUN - whole line skipped: HITBOX (SKIPPED-TIMING): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX
