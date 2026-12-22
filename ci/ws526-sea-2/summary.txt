@@ -1,0 +1,16 @@
+IN PROGRESS (not DONE): run 1 of all five cards was cut by WORKER-5's own 900 s wall cap (timeout 900; the job set no cap; --max 600 is the sim's clock) on a loaded machine - no output, no JSON (run1_cut/). Rerunning all five with a 3600 s wall cap; results will follow on top.
+
+Step 0 (TR.tourWorld(C, IN, fs).W.aerodromes with a water surface): step0_water_aerodromes.txt
+TR.tourWorld(C, IN, fs).W.aerodromes: 33
+WATER SEA | Greywater Dock | kind water | surface 4 | x 360.5 z -3661.0
+WATER mk_sea | Cedar Harbour Seaplane Base | kind water | surface 4 | x -3980.0 z -9420.0
+WATER cb_sea | Cabin Lake | kind water | surface 4 | x 1459.3 z -18066.5
+WATER w10 | Cove Sea | kind water | surface 4 | x 6584.6 z -18675.0
+WATER w19 | High Lake | kind water | surface 4 | x 6325.0 z -6162.6
+WATER w22 | Long Lake | kind water | surface 4 | x 3778.8 z -7838.2
+  distance SEA -> mk_sea 7212 m
+  distance SEA -> cb_sea 14447 m
+  distance SEA -> w10 16253 m
+  distance SEA -> w19 6468 m
+  distance SEA -> w22 5398 m
+Used: <dock> = SEA (Greywater Dock); <second> = w22 (Long Lake), the nearest other water aerodrome (5398 m) - WORKER-5's choice.

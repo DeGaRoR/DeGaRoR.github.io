@@ -1,0 +1,2 @@
+== node tools/ap_smooth_probe.js --build builds/candidates/superpetrel_V4_2.json --order SEA,w22 --calm --max 600 --json ci/ws526-sea-2/41.json   (cap 900 s, nice 10; 20:38:58Z)
+## exit 124 after 901 s

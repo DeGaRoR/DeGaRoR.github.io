@@ -1,0 +1,2 @@
+== node tools/ap_smooth_probe.js --build builds/candidates/Twin_busher_floats_4b.json --order SEA,w22 --calm --max 600 --json ci/ws526-sea-2/6.json   (cap 900 s, nice 10; 20:23:58Z)
+## exit 124 after 900 s

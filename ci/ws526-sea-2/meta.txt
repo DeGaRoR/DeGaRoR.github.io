@@ -1,0 +1,5 @@
+HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start 2026-12-22T20:23:25Z
+end 2026-12-22T21:08:59Z
+HEAD check: match; no build (master's committed core, fresh)
+cmd per card (from flyDiy/): timeout 900 nice -n 10 node tools/ap_smooth_probe.js --build <file> --order SEA,w22 --calm --max 600 --json ci/ws526-sea-2/<n>.json > <n>.log
