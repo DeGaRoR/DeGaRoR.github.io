@@ -4354,13 +4354,13 @@ const renderItems = (parent, items, path) => {
       }, names, o2);
       continue;
     }
-    // WS-009: a reference-section row carries the SET frame rows with it (cageRefRide: each keeps its deviation), and
-    // their sliders show where they went; every other row writes its key alone, as before
+    // WS-009: a reference-section row carries the SET frame rows with it (cageRefRide: each keeps its deviation; a floor
+    // under the keel rides the keel), and their sliders show where they went; every other row writes its key alone, as before
     const ride = G.cageRefRide && G.CAGE_REF_ROWS && G.CAGE_REF_ROWS.indexOf(k) >= 0;
     mkRow(parent, k, label, lo, hi, st, P[k], ride ? v => {
-      const was = JSON.stringify(G.CAGE_FRAME_ORDER.map(fk => Object.values(G.CAGE_FRAME_KEYS[fk]).map(pk => P[pk])));
+      const was = JSON.stringify(G.CAGE_FRAME_ORDER.map(fk => Object.values(G.CAGE_FRAME_KEYS[fk]).map(pk => P[pk])).concat(P.floorY));
       G.cageRefRide(P, k, v);
-      if (JSON.stringify(G.CAGE_FRAME_ORDER.map(fk => Object.values(G.CAGE_FRAME_KEYS[fk]).map(pk => P[pk]))) !== was) syncSliders();
+      if (JSON.stringify(G.CAGE_FRAME_ORDER.map(fk => Object.values(G.CAGE_FRAME_KEYS[fk]).map(pk => P[pk])).concat(P.floorY)) !== was) syncSliders();
       build();
     } : v => { P[k] = v; build(); },
           names, o2);
