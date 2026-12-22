@@ -1,0 +1,24 @@
+DONE  branch: COMMITHYGIENE PASS / CREWSKIN FAIL / BUILT PASS (2 PASS, 1 FAIL, 0 NO VERDICT); selftest branch FAIL, master FAIL
+
+NOT AS EXPECTED on the branch: the job expected 'branch row 1 ok + selftest ok'. Row 1 is ok, but the selftest row FAILs (nothing found). Master is as expected (row 1 FAIL, the 10 parts; selftest ok).
+
+== branch 0581d7de0 (built build 0757f4c44ae9), run_gates GATE lines, word for word:
+GATE COMMITHYGIENE: PASS
+GATE CREWSKIN: FAIL
+GATE BUILT: PASS
+CREWSKIN FAIL rows, word for word:
+  FAIL Cub selftest: edCtl<cageLayer:crew moved 8 mm outboard is found out  (nothing found)
+
+== branch _crewskin_check.js --selftest (crewskin_branch.txt), whole:
+  ok   Cub: the crew layer and the outer skin were read  (281 crew meshes, 2970 skin triangles)
+  ok   Cub: no crew part stands out through the outer skin by more than 2 mm
+  FAIL Cub selftest: edCtl<cageLayer:crew moved 8 mm outboard is found out  (nothing found)
+GATE CREWSKIN: FAIL
+## exit 1
+
+== master 8dec759d6 + the branch's two files, _crewskin_check.js --selftest (crewskin_master.txt; its stack trace above these lines is WORKER-5's own freshness print, see meta.txt):
+  ok   Cub: the crew layer and the outer skin were read  (281 crew meshes, 2970 skin triangles)
+  FAIL Cub: no crew part stands out through the outer skin by more than 2 mm  (10 out: edCtl<cageLayer:crew 5.4 mm, 4/8 out, z 1.92..1.93, y -0.07..-0.05, |x| 0.364 | edCtl<cageLayer:crew 5.2 mm, 4/8 out, z 1.92..1.94, y -0.07..-0.06, |x| 0.364 | edCtl<cageLayer:crew 4.9 mm, 4/8 out, z 1.93..1.94, y -0.08..-0.06, |x| 0.364 | edCtl<cageLayer:crew 4.6 mm, 4/8 out, z 1.93..1.95, y -0.08..-0.07, |x| 0.364 | edCtl<cageLayer:crew 4.3 mm, 4/8 out, z 1.94..1.95, y -0.09..-0.08, |x| 0.364 | edCtl<cageLayer:crew 4 mm, 4/8 out, z 1.94..1.96, y -0.1..-0.08, |x| 0.364 | +4 more)
+  ok   Cub selftest: edCtl<cageLayer:crew moved 8 mm outboard is found out  (edCtl<cageLayer:crew 21.9 mm, 4/8 out, z 1.92..1.93, y -0.07..-0.05, |x| 0.372 | edCtl<cageLayer:crew 5.2 mm, 4/8 out, z 1.92..1.94, y -0.07..-0.06, |x| 0.364 | edCtl<cageLayer:crew 4.9 mm, 4/8 out, z 1.93..1.94, y -0.08..-0.06, |x| 0.364 | edCtl<cageLayer:crew 4.6 mm, 4/8 out, z 1.93..1.95, y -0.08..-0.07, |x| 0.364 | edCtl<cageLayer:crew 4.3 mm, 4/8 out, z 1.94..1.95, y -0.09..-0.08, |x| 0.364 | edCtl<cageLayer:crew 4 mm, 4/8 out, z 1.94..1.96, y -0.1..-0.08, |x| 0.364 | +4 more)
+GATE CREWSKIN: FAIL
+## exit 1

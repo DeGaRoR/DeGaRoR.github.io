@@ -1,0 +1,30 @@
+== node tools/run_gates.js --no-build --jobs=2 --verbose --only=CREWSKIN,COMMITHYGIENE,BUILT  (from flyDiy/, 19:03:23Z)
+=== COMMITHYGIENE ===
+note: 3 commit(s) since origin/master (merge-base 8dec759d6)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+[run_gates] 2/3 jobs done · running CREWSKIN 30 s
+=== CREWSKIN ===
+ok   Cub: the crew layer and the outer skin were read  (281 crew meshes, 2970 skin triangles)
+  ok   Cub: no crew part stands out through the outer skin by more than 2 mm
+  FAIL Cub selftest: edCtl<cageLayer:crew moved 8 mm outboard is found out  (nothing found)
+GATE CREWSKIN: FAIL
+(exit code 1)
+=== BUILT ===
+fresh build 0757f4c44ae9 (496 named inputs) in /tmp/flydiy-built-izkgef
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 0581d7de09's committed index.html, dev.html, sw.js, version.json differ from the fresh build
+  the outputs were last committed in 0c65aac240 "HOTFIX 2 (built): index.html, dev.html, sw.js, version.json, flight_core.js - build f78a66a730ee = m"
+  build inputs moved since 0c65aac240: 1 committed (flyDiy/tools/_cage_crew.js)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     1.7 s
+CREWSKIN  FAIL    43.5 s
+BUILT     PASS     6.5 s
+total             51.7 s
+wall              43.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+## run_gates exit 1 (19:04:07Z)

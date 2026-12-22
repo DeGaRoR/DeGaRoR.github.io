@@ -1,0 +1,6 @@
+== node tools/_crewskin_check.js --selftest  (branch 0581d7de0, built)
+  ok   Cub: the crew layer and the outer skin were read  (281 crew meshes, 2970 skin triangles)
+  ok   Cub: no crew part stands out through the outer skin by more than 2 mm
+  FAIL Cub selftest: edCtl<cageLayer:crew moved 8 mm outboard is found out  (nothing found)
+GATE CREWSKIN: FAIL
+## exit 1
