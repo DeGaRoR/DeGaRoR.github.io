@@ -1,1 +1,54 @@
-RUNNING
+DONE: 22 PASS, 2 FAIL, 0 NO VERDICT, 0 SKIPPED (of 24) on the branch f789f2718 + build 0757f4c44ae9
+(a gate with no GATE line was run once more alone: its alone verdict counts, both shown)
+
+CREWSKIN FAIL | first failing line: FAIL Cub selftest: edCtl<cageLayer:crew moved 8 mm outboard is found out  (nothing found)
+CREWSYM PASS
+CREWSEATS PASS
+CREWLOAD FAIL | first failing line: FAIL SELF-TEST the mutant without the guard rebuilds on every build (the old loop) and turns A red  (mutant builds 5 in 9 s)
+SHOULDER PASS
+PILOTS PASS
+SEATS PASS
+CLIP PASS
+FIT PASS
+FITMANUAL PASS
+CAGEFIT PASS
+CABINFAR PASS
+PANEL PASS
+DASH PASS
+PARTS PASS
+NODUMMY PASS
+GEN PASS [4 shards: PASS PASS PASS PASS]
+SKINMAT PASS
+ROLLANIM PASS
+DESIGN PASS
+SAVE PASS
+INPUT PASS
+COMMITHYGIENE PASS
+BUILT PASS
+
+RED ON THE BRANCH (except CREWSKIN) vs plain master 8dec759d6 (committed build), by check name:
+
+CREWLOAD: branch CREWLOAD FAIL | master CREWLOAD FAIL
+  [only master] FAIL A: it is retried on the clock (0, +2, +6 s from the first fetch)  (builds at [17520] ms, fetches at [16633,19646,23647] ms)
+  [only master] FAIL SELF-TEST the mutant without the guard rebuilds on every build (the old loop) and turns A red  (mutant builds 4 in 9 s)
+  [only branch] FAIL SELF-TEST the mutant without the guard rebuilds on every build (the old loop) and turns A red  (mutant builds 5 in 9 s)
+
+CREWSKIN --selftest: branch output in crewskin_branch.txt, master (+ the branch's two new files) in crewskin_master.txt, both whole:
+
+----- crewskin_branch.txt -----
+### [branch f789f2718d1fdc7a8a04ac6a0b0a5ca16f874103 + build] node tools/_crewskin_check.js --selftest
+  ok   Cub: the crew layer and the outer skin were read  (281 crew meshes, 2970 skin triangles)
+  ok   Cub: no crew part stands out through the outer skin by more than 2 mm
+  FAIL Cub selftest: edCtl<cageLayer:crew moved 8 mm outboard is found out  (nothing found)
+GATE CREWSKIN: FAIL
+### exit 1
+
+
+----- crewskin_master.txt -----
+### [master 8dec759d6 + the branch's _crewskin_check.js/_crewskin_probe.js] node tools/_crewskin_check.js --selftest
+  ok   Cub: the crew layer and the outer skin were read  (281 crew meshes, 2970 skin triangles)
+  FAIL Cub: no crew part stands out through the outer skin by more than 2 mm  (10 out: edCtl<cageLayer:crew 5.4 mm, 4/8 out, z 1.92..1.93, y -0.07..-0.05, |x| 0.364 | edCtl<cageLayer:crew 5.2 mm, 4/8 out, z 1.92..1.94, y -0.07..-0.06, |x| 0.364 | edCtl<cageLayer:crew 4.9 mm, 4/8 out, z 1.93..1.94, y -0.08..-0.06, |x| 0.364 | edCtl<cageLayer:crew 4.6 mm, 4/8 out, z 1.93..1.95, y -0.08..-0.07, |x| 0.364 | edCtl<cageLayer:crew 4.3 mm, 4/8 out, z 1.94..1.95, y -0.09..-0.08, |x| 0.364 | edCtl<cageLayer:crew 4 mm, 4/8 out, z 1.94..1.96, y -0.1..-0.08, |x| 0.364 | +4 more)
+  ok   Cub selftest: edCtl<cageLayer:crew moved 8 mm outboard is found out  (edCtl<cageLayer:crew 21.9 mm, 4/8 out, z 1.92..1.93, y -0.07..-0.05, |x| 0.372 | edCtl<cageLayer:crew 5.2 mm, 4/8 out, z 1.92..1.94, y -0.07..-0.06, |x| 0.364 | edCtl<cageLayer:crew 4.9 mm, 4/8 out, z 1.93..1.94, y -0.08..-0.06, |x| 0.364 | edCtl<cageLayer:crew 4.6 mm, 4/8 out, z 1.93..1.95, y -0.08..-0.07, |x| 0.364 | edCtl<cageLayer:crew 4.3 mm, 4/8 out, z 1.94..1.95, y -0.09..-0.08, |x| 0.364 | edCtl<cageLayer:crew 4 mm, 4/8 out, z 1.94..1.96, y -0.1..-0.08, |x| 0.364 | +4 more)
+GATE CREWSKIN: FAIL
+### exit 1
+

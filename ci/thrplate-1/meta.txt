@@ -9,3 +9,5 @@ runner: WORKER-10 (cloud), node only
   (branch) node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=CREWSKIN,CREWSYM,CREWSEATS,CREWLOAD,SHOULDER,PILOTS,SEATS,CLIP,FIT,FITMANUAL,CAGEFIT,CABINFAR,PANEL,DASH,PARTS,NODUMMY,GEN,SKINMAT,ROLLANIM,DESIGN,SAVE,INPUT,COMMITHYGIENE,BUILT
 master HEAD (checked out, detached): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
   (master, committed build) node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=CREWLOAD
+  (CREWSKIN both sides) node tools/_crewskin_check.js --selftest
+end UTC: 2026-12-22T18:29:54Z
