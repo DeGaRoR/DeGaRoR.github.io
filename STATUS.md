@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 04:29Z
+# WORKER-2 status, 2026-12-22 04:31Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -611,6 +611,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-slope-1 (A0 Integration) queued after a0-boathull-m: SLOPE,COMMITHYGIENE on fb5e56555 (no build), full SLOPE block in the summary
 - a0-slope-1 DROPPED before it ran (replaced by a0-slope-2, A0 Integration); a0-slope-2 queued in its place: SLOPE,COMMITHYGIENE on 535b4692c
 - reds-hp3t-k3 (A0 REDS, URGENT, hp-test-3 publish) queued next after a0-hp-2 (now line 21/26 + base step; W2 was not idle), ahead of pl-aero3-m
+- reds-hp3t-k3: core superseded (A0 REDS); runs the gate half only (NOCAP=1, run3.sh's own switch), logs for diagnosis; still next after a0-hp-2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
