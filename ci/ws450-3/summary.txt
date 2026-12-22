@@ -1,0 +1,14 @@
+DONE ws450-3: 8 PASS, 0 FAIL, 0 NO VERDICT, 1 SKIPPED (SKIPPED-BROWSER)
+ref ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b (HEAD checked), origin/master 28eb53644d1633992c9a4fd50a2f758dd4221a6e, build 3f56a5dd0f1f (not committed)
+UISMOKE        PASS   (GATE UISMOKE: PASS)
+BOOT           PASS   (GATE BOOT: PASS)
+COMMITHYGIENE  PASS   (GATE COMMITHYGIENE: PASS)
+NEWPLANE       PASS   (GATE NEWPLANE: PASS)
+STARTCHOOSER   PASS   (GATE STARTCHOOSER: PASS)
+STORAGE        PASS   (GATE STORAGE: PASS)
+STORY          PASS   (GATE STORY: PASS)
+BUILT          PASS   (GATE BUILT: PASS)
+BETA (_beta_check.js, step 4)  SKIPPED-BROWSER: it boots the real garage in Chromium through tools/plane_shot.js; this worker is NODE ONLY. Needs a browser worker.
+Step 5 (master side): nothing to run - no gate red on the branch.
+No gate needed a second run (every gate printed its GATE line; no page killed).
+Totals: PASS 8 / FAIL 0 / NO VERDICT 0 / SKIPPED 1. run_gates exit 0, BATTERY: PASS.

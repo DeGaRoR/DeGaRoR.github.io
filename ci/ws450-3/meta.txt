@@ -1,0 +1,13 @@
+job: ws450-3 (from * Planes · fleet fixes)
+ref: ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b (claude/planes-firstcub)
+HEAD checked: ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b
+origin/master: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+UTC start: 2026-12-22T02:52:49Z
+nproc: 4
+node: v22.24.0
+commands:
+  node flyDiy/tools/build.js
+  node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=NEWPLANE,STARTCHOOSER,STORY,STORAGE,UISMOKE,BOOT,BUILT,COMMITHYGIENE
+  (step 4 node tools/_beta_check.js: SKIPPED-BROWSER, not run)
+UTC gates end: 2026-12-22T02:56:17Z
+UTC end: 2026-12-22T02:58:45Z
