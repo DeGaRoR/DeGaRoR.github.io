@@ -1,0 +1,7 @@
+$ git fetch -q origin master:refs/remotes/origin/master   # FIRST: a fresh origin/master for COMMITHYGIENE
+start 2026-12-22T09:39:29Z
+remote: This clone has only recent commits, so GitHub is still preparing the older history that this fetch needs. That can take many minutes, and another try starts over.        
+remote: Don't fetch with --depth in this clone: a later merge or rebase could silently bring back removed code.        
+remote: A new clone in another folder is usually much faster, and you can also merge and rebase there:        
+remote: git clone --filter=blob:none --single-branch --branch BRANCH "$(git remote get-url origin)" NEW_FOLDER        
+rc=0 end 2026-12-22T09:45:13Z

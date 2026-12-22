@@ -1,0 +1,458 @@
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PACKINPUTS,COOKWAIT,CUTFOLD,STAND,ENGID,PACE,LIVERYTEXT,FLOWNBAKE,LIFE,CARDDRAG,CARS,NAVAID,COWL,HYPOT
+start 2026-12-22T09:50:07Z HEAD 579fb232f62113cce0a2ee6207a11171e43aea23
+=== PACKINPUTS ===
+GATE PACKINPUTS: PASS
+=== COOKWAIT ===
+ok   successful CDP response cancels deadline and keeps value
+  ok   CDP rejection preserves failure without pending deadline
+  ok   page exception preserves failure without pending deadline
+  ok   malformed response preserves failure without pending deadline
+  ok   synchronous transport throw preserves failure without pending deadline
+  ok   pending requests retain default/custom timeouts and fail as before
+GATE COOKWAIT: PASS
+=== HYPOT ===
+PASS hyp2 / hyp3 exported by flight_core
+PASS random: 4000000 triples, 4000000 pairs - 0 / 0 differ
+PASS specials: 2366 combinations - 0 differ
+GATE HYPOT: PASS
+=== PACE ===
+PASS the PACE block found in app.js
+PASS the boot default: none stored 30 (cap 30), pv 6 gamer auto -> 30, pv 6 ultra auto -> auto, a picked auto -> auto, a stored 60 -> 60
+PASS 60 Hz capped at 30: 301 frames in 10 s, every one 2 steps
+PASS   the sim ran 10.017 s in 10 s of wall clock
+PASS 60 Hz capped at 60: 601 frames, one step each
+PASS 144 Hz capped at 60: 600 frames (~600), the sim 10.000 s in 10 s
+PASS 144 Hz uncapped: 1440 frames (~1440), the sim 10.000 s in 10 s
+PASS a 50 ms frame owes 3 steps (3), a 200 ms hitch 4 (4, the rest forgotten - today's, dt 0.200), a 900 ms stall 1 (1, dt 16.7 ms: the lost time not owed), the next 60th 1 (1)
+PASS   capped at 30: a 60 s freeze moves the sim 33.3 ms (the cap's one frame), dt 33.3 ms; the next second flies 1.000 s - real time again, nothing owed (stalls 1)
+PASS   capped at 60: a 60 s freeze moves the sim 16.7 ms (the cap's one frame), dt 16.7 ms; the next second flies 1.000 s - real time again, nothing owed (stalls 1)
+PASS auto: 22 ms frames drop it to 30 (cap 30, the scale told 33.3)
+PASS auto at 30, a 9 ms frame: a trial of 60 (cap 60, 1 up)
+PASS   the trial holds at 16.7 ms: it stays at 60
+PASS   a trial that misses (light JavaScript, a 22 ms frame - the GPU's): back to 30, the next trial held 47 s (2 failed)
+PASS a rig: every refresh a frame of one 1/60 step, whatever the cap (121 frames)
+PASS   ?pace=1 turns the clock on in a rig
+PASS a call with no timestamp (the harness): one step of 1/60
+PASS a 120 ms hitch every second at 60: not a reading, it holds 60 (cap 60, 0 down)
+PASS a 2 s burst of 22 ms frames: it holds 60 (cap 60)
+PASS dropped to 30, then 14 ms of one-step work: a trial of 60 that holds (cap 30 -> 60)
+PASS trials that miss (4): the hold doubles past 30 s (G1295), 36 s at most (<= 300)
+PASS the runaway (15 ms + 16 ms a step, capped at 30): 20.1 fps (the unguarded clock ~12), at most 2 steps a frame, 399 frames capped
+PASS   the dilation reported 67 % (the sim ran 67 % of the wall clock), 6.6 s let go, the step read 16.0 ms
+PASS heavy but holdable (15 ms + 9 ms a step): no frame capped, the sim at 100 % of the wall clock (30.0 fps)
+PASS a light 30 (8 ms + 3 ms a step): the dilation 100 %, nothing capped
+PASS a 900 ms freeze stays in the readout's history (max 900 ms) and is counted (1, worst 900 ms)
+PASS   auto at 60 fps with a 600 ms freeze every second: still 60 (0 drops) - a freeze is not a frame rate
+PASS   a 4 s gap with the page hidden (a tab away): not a freeze (1), counted away (1), not in the history
+PASS the latch: dropped to 30, then a 17 ms one-step loop (even at 60) - back to 60 (cap 30 -> 60, 1 up), the next 30 s all at 60 (58.1 fps delivered, work read 17.0 ms)
+PASS the cockpit (11 ms, a 28 ms spike every 8th frame: 52.7 fps while at 60): settles at 30 (3 down), 5 % of the next 60 s at 60 (the trials), the 30 even (0 % uneven)
+PASS   a rare spike (1 frame in 40): it holds 60 (0 down, 59.0 fps delivered)
+PASS   the Cub's 21 ms loop (60 would judder at ~48 fps): a clean 30 - 5 trials in 120 s (<= 6), 6 % of the frames at 60 (the trials, 5 cut short - G1160; < 10, 16 before)
+PASS   a frame that cannot hold 60 (26 ms): 5 trials in 120 s (<= 6, the hold doubling to 30 s), 10 % of the frames at 60, median 33.3 ms
+PASS   the edge swinging over 12 s: 6 ups in 300 s (<= 12; 24 without G990's 20 s rule), 6 counted as missed trials
+PASS the head's block (headCam .. update) and easeK found in app.js
+PASS   the look's pitch under alternating 16.7 / 50 ms frames: 9.900 .. 9.900 deg (spread < 0.01)
+PASS   a tenth of the way to level: 9.90 deg on an aeroplane at 11 (~9.9)
+PASS the POSE_LERP block found in app.js
+PASS 60 Hz, frames alternating 16.7 / 33.3 ms (1 and 2 steps) [steps 1:198 2:198]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 1 then 3 steps (16.7 / 50 ms) [steps 1:198 3:198]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 1 / 2 / 3 steps in turn [steps 1:132 2:132 3:132]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS an uneven 45 fps (22.2 ms +- 3 ms) [steps 1:264 2:132]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 248 mm), restored bit for bit
+PASS a 60 Hz screen capped at 30 (2 steps each) [steps 2:196]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 2x, 1 and 2 frames of steps (2 and 4 steps) [steps 1:198 2:198]: the drawn x 0.000 mm off a straight line at 60.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS   the drawn pose between the last two steps on every frame (0.75 .. 0.75 of a step behind the newest)
+PASS   the sim stepped with the draws and without them: the same positions to the bit (x 300 m)
+PASS   a rig: nothing drawn between steps (0 swaps), the newest step as before
+PASS   the positions moved outside the steps (a reset): the pair dropped, the aeroplane drawn where it now is (x -500)
+GATE PACE: PASS
+=== CARS ===
+13 props (5 levels), 1 car(s)
+GATE CARS: PASS
+=== NAVAID ===
+DVOR-DME: 4392 tris at lod 0, 2224 at lod 1
+  DVOR-DME compact: 4316 tris at lod 0, 2176 at lod 1
+  hydro powerhouse: 1384 tris at lod 0, 1000 at lod 1
+  5 sites: hy_s_upper 0.0 m off its point
+  5 sites: hy_s_bayside 0.0 m off its point
+GATE NAVAID: PASS
+=== CUTFOLD ===
+GATE CUTFOLD
+  ok   the cut block found in app.js
+  ok   the switch is ON by default, ?cutfold=0 off, through LABQ (read once, node-safe)
+  ok   buildModel folds its group after the scuff's copies and the bake's (before the kept meshes park), and again after the crew, before the model is handed out
+  ok   the prelink's wing structure folded before its first link
+  ok   OFF the old copy's hook and recipe untouched
+  ok   OFF ?cutfold=0 reads off
+  ok   OFF brkCutFold folds nothing, the hook untouched
+  ok   OFF the copy's key is the source's + |cut4102  ( <lights_physical_fragment>'); }|cut4102)
+  ok   OFF the copy's text is the base's with the old cut, byte for byte; no fold anywhere
+  ok   OFF CONTROL: base + cut copy link two programs  (2 links)
+  ok   ON the switch is on by default
+  ok   ON the skin and a hookless material folded (2), their keys end |cutfold4102  (2 / nclude <lights_physical_fragment>'); }|cutfold4102)
+  ok   ON the fold sits LAST in the own chain, where the copy put the cut
+  ok   ON a second fold is no fold
+  ok   ON the copy's hook IS the base's (own hook and ATMO's served wrapper: the same objects)
+  ok   ON the copy's cache key equals the base's  (SkinK;\n#include <lights_physical_fragment>'); }|cutfold4102)
+  ok   ON one copy per material; the copy alone says cutOn4102; the skin's uniforms by reference
+  ok   ON base and copy write byte-identical vertex and fragment text
+  ok   ON uCutOn 0 on the base, 1 on the copy; the skin's own uniforms on both
+  ok   ON base + cut copy link ONE program (the copy finds the base's)  (1 links)
+  ok   GUARD the jag and the discard behind cutOn4102 (uCutOn and vCut.y), first thing in main
+  ok   GUARD outside its two guarded blocks main runs no jag, no noise, no discard, no torn edge  (2 blocks)
+  ok   ON a scuffed material: the copy's key equals the base's asleep and awake, and flips with it
+  ok   ON the scuff's awake twin folded: its key is the awake base's (the lab's background pass)
+  ok   ON a ShaderMaterial and a material with its own key keep the old copy (|cut4102)
+GATE CUTFOLD: PASS
+=== STAND ===
+GATE STAND
+  ok   1 mergeShell found in render_world.js (SHELL .. shedNode)
+  ok   1 the shell merged
+  ok   1 every visible triangle, the same three positions, in the group's frame  (50 of 50)
+  ok   1 every merged triangle wound to its normals (the mirrored piece re-wound)  (50 / 50)
+  ok   1 one mesh per (material, casts): the trim merged apart, casting nothing  (A+ B+ B-)
+  ok   1 the transparent pane carried across, where it stood
+  ok   1 the instanced mesh carried across, where it stood
+  ok   1 the hidden piece dropped
+  ok   1b the coarse rung (G1398): the walls and the door, not the trim, sharing the near rung's geometry  (A+ B+)
+  ok   1b3 ... the openings (the pane) as ONE opaque vertex-coloured mesh where the pane stood, casting nothing: no hole
+  ok   1b2 ... and only the materials named cast (the outer wall and roof in the game)
+  ok   1 castMin 0: every piece casts, as built
+  ok   1 standShed merges before the LOD takes the group
+  ok   1c standShed: the coarse rung from the merged shell (the box only when it did not merge), its switch by projected size (G1398)
+  ok   2 the near registry found in render_world.js
+  ok   2 the first pass: everything on the far layer, the craft left to shadow_near
+  ok   2 the near layer: the big caster within reach only (not the small, the far, the non-caster, the craft)
+  ok   2 a mesh added later is on the far layer at once (no walk)
+  ok   2 ...and on the near layer at the next pass
+  ok   2 a removed mesh leaves the registry
+  ok   2 a craft piece added later takes the craft's layers, never the registry
+  ok   2 a caster that moves (not frozen) is re-posed at each pass
+  ok   2 a frozen caster is read by its cached sphere (render_premises freezes what never moves)
+  ok   2 no scene walk after the first pass  (0 walks)
+  ok   2 a passenger's pieces are near casters by the whole person's sphere (a crate their size is not)
+  ok   2 ...and leave the near layer when the person walks out of reach
+  ok   3 the exterior build swaps M.glass for a non-transmissive pane, before the band uses it
+  ok   3 the room's own glass is untouched (on a card; G1460: plain panes on the software rung; G1520: and when the potato budget turns the shed glass off)
+  ok   4 update() makes no string key and splits none
+  ok   4 every cell lookup is by cellKey
+  ok   4 a block's InstancedMesh is made empty and handed its buffer
+GATE STAND: PASS
+=== CARDDRAG ===
+C census: 219 files, 33 card-like ids - 17 draggable, 16 allow-listed; 21 registered
+G the gesture in a stub DOM: bind, threshold, drag + save, buttons, re-render, re-made, clamps, the header handle, the double-click, resetAll, register, no storage
+GATE CARDDRAG: PASS
+=== LIVERYTEXT ===
+72 checks
+GATE LIVERYTEXT: PASS
+=== COWL ===
+ok   the original tool is available to compare against  /workspace/DeGaRoR.github.io/flyDiy/tools/_cowl_orig.html
+  ok   no sample came back undefined on either side
+  ok   the ported surface is the original surface  504 points, max deviation 0.00e+0
+  ok   the preset table came across whole  11 presets
+  ok   every parameter of the original survived the port  104 original, 218 now
+  ok   the cowl has length  zEnd 0.490
+  ok   every sampled point is finite
+  ok   every section closes on itself  worst gap 2.88e-7
+  ok   the apertures resolve  3 apertures
+
+THE COWL, FITTED TO REAL ENGINES (metres)
+engine                 eng w   eng h  eng len   cowl w   cowl h  cowl len
+-------------------------------------------------------------------------
+Continental A-65       0.750   0.242    0.471    0.810    0.344     0.526
+  ok     Continental A-65: the engine fits INSIDE the drawn section  cowl 0.810 x 0.344 vs engine 0.750 x 0.242
+  ok     Continental A-65: and the cowl is not absurdly oversized  0.810 vs 0.750
+  ok     Continental A-65: the cowl clears the engine in length  0.526 >= 0.471
+  ok     Continental A-65: fitting twice changes nothing
+Lycoming IO-360        0.959   0.305    0.553    1.019    0.420     0.608
+  ok     Lycoming IO-360: the engine fits INSIDE the drawn section  cowl 1.019 x 0.420 vs engine 0.959 x 0.305
+  ok     Lycoming IO-360: and the cowl is not absurdly oversized  1.019 vs 0.959
+  ok     Lycoming IO-360: the cowl clears the engine in length  0.608 >= 0.553
+  ok     Lycoming IO-360: fitting twice changes nothing
+Inline six             0.195   0.534    0.995    0.255    0.880     1.050
+  ok     Inline six: the engine fits INSIDE the drawn section  cowl 0.255 x 0.880 vs engine 0.195 x 0.534
+  ok     Inline six: and the cowl is not absurdly oversized  0.255 vs 0.195
+  ok     Inline six: the cowl clears the engine in length  1.050 >= 0.995
+  ok     Inline six: fitting twice changes nothing
+Radial nine            1.111   1.094    0.397    1.171    1.201     0.452
+  ok     Radial nine: the engine fits INSIDE the drawn section  cowl 1.171 x 1.201 vs engine 1.111 x 1.094
+  ok     Radial nine: and the cowl is not absurdly oversized  1.171 vs 1.111
+  ok     Radial nine: the cowl clears the engine in length  0.452 >= 0.397
+  ok     Radial nine: fitting twice changes nothing
+V8 90 inverted         0.831   0.547    0.839    0.891    0.873     0.894
+  ok     V8 90 inverted: the engine fits INSIDE the drawn section  cowl 0.891 x 0.873 vs engine 0.831 x 0.547
+  ok     V8 90 inverted: and the cowl is not absurdly oversized  0.891 vs 0.831
+  ok     V8 90 inverted: the cowl clears the engine in length  0.894 >= 0.839
+  ok     V8 90 inverted: fitting twice changes nothing
+
+  ok   a flat four gives a WIDE shallow cowl  0.810 x 0.344
+  ok   an inline gives a NARROW deep cowl  0.255 x 0.880
+  ok   a radial gives a ROUND cowl  1.171 x 1.201
+  ok   a radial cowl is shorter than an inline six's  0.452 vs 1.050
+  ok   a loose cowl on a small engine is left alone
+  ok     ...and reports that it already fits
+  ok   the oil door is built at all  120 tris, 73 pts
+  ok   no zero-area face on the door  0 degenerate of 120
+  ok   the roundness row is not inert  box fill 0.944 > 0.868 > 0.656
+  ok     ...and every door is finite
+  ok     ...and every door is finite
+  ok     ...and every door is finite
+  ok     ...and none of them is degenerate
+  ok   outline at roundness 0 is a diamond  0.500 vs 0.500
+  ok   outline at roundness 0.5 is a true ellipse  0.785 vs 0.785
+  ok   outline at roundness 1 is a rectangle to within 2%  0.986 vs 1.000
+  ok   the firewall lip is built at all  1560 tris in 2 mesh(es)
+  ok   the band is painted skin and dark interior, not one material  skin + inner
+  ok   nothing is aft of the firewall plane  z min 0.00e+0
+  ok   ...and the fold reaches it exactly  z min 0.00e+0
+  ok   the lip spans the lap, the fold and the return  z max 0.0290 vs 0.0290
+  ok   ...and you can see a couple of centimetres in past the fold  29 mm
+  ok   the lip starts where the skin now stops  first ring at z 0.0130, offset 0.00000
+  ok   ...with no offset anywhere round it
+  ok   the return is a fold thickness inboard of the lap  0.0080 m of wall
+  ok   ...and it faces INBOARD (the DoubleSide trap)
+  ok   the lap faces OUTBOARD and forward
+  ok   every profile normal is a unit vector
+  ok   no triangle with area is wound against its own shading normals  0 of 1560
+  ok     ...and the slivers are a handful, not a pattern  0 of 1560
+  ok     ...fwLipR moves the lip
+  ok     ...fwLipRise moves the lip
+  ok     ...fwLipIn moves the lip
+  ok   with no lap nothing stands proud of the barrel  max offset 0.0e+0
+  ok   ...and the fold starts on the skin, one radius forward  4.0 mm of barrel given to the fold
+  ok   a lip too big for a short cowl is scaled, not clamped flat  fold 2.8 mm, lap 3.2 mm in 13 mm of barrel
+  ok     ...and it still reaches the firewall plane exactly
+  ok   off means no lip, and the skin starts at the firewall again
+  ok   every skin mesh of every preset is wound outward — the BackSide interior twin has no holes  57 skin meshes over 11 presets
+  ok   the cowl layer publishes its engine rule
+  ok   the cowl layer publishes the nose face
+  ok   a nose face is found on the fixture
+  ok     ...at the cap plane, not the dome  z 1.0000
+  ok     ...sized by the cap
+  ok   THE SEAT IS THE DOME, LESS THE TUCK  4.50 mm forward
+  ok     ...and it clears the fold it exists for  4.5 mm vs a 4.0 mm fold
+  ok   a flat nose gets no seat
+  ok   a boxer keeps the bench default (the user's own ruling, restated 2026-09-04)
+  ok   ...and so do inline and electric
+  ok   a radial gets a cowl
+  ok   it is SEALED, not fitted — a fitted cowl takes the fuselage section and would square the round cowl being asked for
+  ok   its section is round at both ends
+  ok   one annular inlet on the axis, not the boxer's pair
+  ok   a rolled lip, and no chin scoop
+  ok   it does not touch the firewall size — that is fitNose's
+  ok   it leaves the CUT-OUT alone: an engine implies a size, not a style
+  ok   THE BARREL CLEARS THE ENGINE  1.029 m across vs 1.017 needed
+  ok   ...with a real clearance over the heads, not a hug  0.509 vs 0.480
+  ok   no note when it fits
+  ok   a turboprop gets a cowl
+  ok   turboprop: sealed and round, like the radial
+  ok   turboprop: a CLOSED nose — one small annulus, well under a radial's ring  0.219 of the barrel vs the radial's 0.579
+  ok   turboprop: the chin scoop is ON and AT THE FIREWALL (a PT6 breathes at the back)
+  ok   turboprop: no lobes, and the cut-out left alone
+  ok   turboprop: THE BARREL CLEARS THE PLENUM AND THE GEARBOX  0.521 m across vs 0.509 needed
+  ok   turboprop: the nacelle runs the engine's own length  1.604 m for a 1.458 m engine
+  ok   turboprop: no note when it fits
+  ok   a bigger radial takes a wider barrel off the same firewall  taper 0.83 -> 1.15
+  ok   ...and a longer one  0.401 -> 0.522
+  ok   the approved radial preset is still in the table
+  ok   proportion holds: inlet / barrel  0.579 vs the preset's 0.577
+  ok   proportion holds: lid radius / barrel  0.229 vs the preset's 0.231
+  ok   proportion holds: lid length / cowl length  0.299 vs the preset's 0.306
+  ok   a firewall too small for the engine is REPORTED, not drawn silently  radial cowl: the firewall is too small — 0.64 m across where this engine needs 1.75 m
+  ok   ...and the taper still stops at the row's own limit  1.15
+GATE COWL: PASS
+=== ENGID ===
+ok     CAGE_ENG_FACTS exported
+  ok     the LATENT rows are in no default dict
+  ok     every panel row key has a default in engDefaults()
+  ok     a preset applied after a turbo preset carries no turbo (the audit leaves it alone)
+  ok     untouched 912 preset -> null (certified row flies)
+  ok     the custom engine keeps its saved slot (41): the catalogue before it, the presets added since after it
+  ok     the saved indices hold: 17 the O-320, 18 the O-540, 40 the PT6A-60A, 41 custom, 42 the Clerget, 43 the Merlin
+  ok     a bored-out dial under a CATALOGUE 912 does not fly: the row does
+  ok     the same dials under the custom engine ship facts
+  ok     and are named for what they are (custom Flat (boxer) 4-cyl 4952.6 L)
+  ok     912-derived family/cooling ride (four/liquid)
+  ok     a deviating catalogue build is flipped to the custom engine on load
+  ok     an untouched catalogue build is left alone
+  ok     a dress dial does not flip it
+  ok     more barrel fins is still a 912 -> null
+  ok     layout -> radial leads the list to the first radial (Verner Scarlett 7U)
+  ok     and that catalogue radial flies its own row
+  ok     layout -> V leads to the first V
+  ok     the custom engine follows no list
+  ok     and a custom radial is named for what it is (custom Radial 9-cyl 6.3 L)
+  ok     untouched flat twin -> its own facts (custom Flat (boxer) 2-cyl 1.4 L), not the A-65's
+  ok     untouched EMRAX -> null
+  ok     custom, rpm change -> custom Axial pancake electric 56 kW
+  ok     aspiration rides electric
+  ok     pack volts alone leaves the custom motor's power where it was
+  ok     engine layer off -> null
+  ok     the display order is a permutation of every option, the custom engine included
+  ok     the options read by non-decreasing power
+  ok     and the custom engine is the last option
+  ok     a Rotax 277 reads before a Twin Wasp
+  ok     every non-fantasy preset maps to a registry row
+  ok     CAGE_ENG_PRESET_LABELS exported
+  ok     rotax 582 option quotes its registry row: "rotax 582 · 43 kg · 48 kW"
+  ok     flat twin option quotes its own resolve, marked ≈: "flat twin · ≈41 kg · ≈26 kW"
+  ok     one label per option, the saved order, the custom engine at its slot
+  ok     untouched PT6A-34 -> null (certified row flies)
+  ok     the preset set the powertrain row to turbine
+  ok     custom, margin change -> custom PT6 reverse-flow turboprop 520 kW
+  ok     aspiration/family ride turbine, cooling air
+  ok     and the margin (1.43) and length (1.49 m) ride with it
+  ok     a fatter custom core makes more power (695 kW)
+  ok     powertrain flipped to piston leads the list to the first piston (continental A-65), a catalogue row
+  ok     the stacks are dress: a bare PT6A-114A is still a PT6A-114A -> null
+  ok     GEN_ENG_CG matches the bench for 74 rows
+  ok     a longer core moves the facts' CG aft (0.705 m behind the flange)
+  ok     the layer publishes its installation set and its panel items
+  ok     every installation key is a panel row
+  ok     a catalogue engine shows installation rows and nothing else
+  ok     a catalogue 912 keeps 'exStyle'
+  ok     a catalogue 912 keeps 'exDrop'
+  ok     a catalogue 912 keeps 'exOut'
+  ok     a catalogue 912 keeps 'exAim'
+  ok     a catalogue 912 keeps 'exOutX'
+  ok     a catalogue 912 keeps 'exOutY'
+  ok     a catalogue 912 keeps 'exOutZ'
+  ok     a catalogue 912 keeps 'radX'
+  ok     a catalogue 912 keeps 'radY'
+  ok     a catalogue 912 keeps 'radZ'
+  ok     a catalogue 912 keeps 'radW'
+  ok     a catalogue 912 keeps 'radH'
+  ok     a catalogue 912 keeps 'radD'
+  ok     a catalogue 912 keeps 'airbox'
+  ok     a catalogue 912 keeps 'airStyle'
+  ok     a catalogue 912 keeps 'genOn'
+  ok     a catalogue 912 keeps 'mags'
+  ok     a catalogue 912 keeps 'leads'
+  ok     a catalogue 912 keeps 'leadR'
+  ok     a catalogue 912 keeps 'starter'
+  ok     a catalogue 912 keeps 'oilFilter'
+  ok     a catalogue 912 keeps 'battOn'
+  ok     a catalogue 912 keeps 'ecuOn'
+  ok     a catalogue 912 keeps 'mount'
+  ok     a catalogue 912 keeps 'mountGap'
+  ok     a catalogue 912 keeps 'fuelX'
+  ok     a catalogue 912 keeps 'thrY'
+  ok     and hides 'bore' — that would be another engine
+  ok     and hides 'stroke' — that would be another engine
+  ok     and hides 'cyl' — that would be another engine
+  ok     and hides 'rpm' — that would be another engine
+  ok     and hides 'finN' — that would be another engine
+  ok     and hides 'finR' — that would be another engine
+  ok     and hides 'rodPos' — that would be another engine
+  ok     and hides 'twoStroke' — that would be another engine
+  ok     and hides 'liquid' — that would be another engine
+  ok     and hides 'geared' — that would be another engine
+  ok     and hides 'blower' — that would be another engine
+  ok     and hides 'boost' — that would be another engine
+  ok     and hides 'critAlt' — that would be another engine
+  ok     and hides 'injected' — that would be another engine
+  ok     and hides 'stagger' — that would be another engine
+  ok     and hides 'bmepK' — that would be another engine
+  ok     and hides 'massK' — that would be another engine
+  ok     the custom engine shows 'bore'
+  ok     the custom engine shows 'stroke'
+  ok     the custom engine shows 'cyl'
+  ok     the custom engine shows 'finN'
+  ok     the custom engine shows 'blower'
+  ok     the custom engine shows 'exStyle'
+  ok     the custom engine shows 'radY'
+  ok     a catalogue inline can be clocked (cylinders point)
+  ok     and so can a catalogue V
+  ok     a boxer cannot: the row is not offered
+  ok     nor a radial
+  ok     a turboprop keeps its stacks (the exhaust is the airframe's)
+  ok     an electric keeps its cables, not its can
+  ok     rotax 912 (flat): no installation row moves the facts or the name
+  ok     P&W R-985: no installation row moves the facts or the name
+  ok     DH Gipsy Major: no installation row moves the facts or the name
+  ok     P&W PT6A-34: no installation row moves the facts or the name
+  ok     pipistrel E-811: no installation row moves the facts or the name
+GATE ENGID: PASS
+=== FLOWNBAKE ===
+FLOWNBAKE: 84 checks
+GATE FLOWNBAKE: PASS
+=== LIFE ===
+PASS the module loads headless and publishes make, DEF, CATS
+PASS 27 pieces in the kit
+PASS every piece: position + normal + colour, non-indexed (one BatchedMesh takes them all)
+PASS no NaN in any piece
+PASS every piece under its triangle budget
+PASS every standing piece has its foot on y = 0
+PASS the stand is deterministic in the seed (54 items, twice the same)
+PASS another life seed stands another life
+PASS the defaults stand clutter (11)
+PASS the defaults stand rubbish (20)
+PASS the defaults stand antennas (7)
+PASS the defaults stand small (6)
+PASS the defaults stand people (7)
+PASS every item finite
+PASS nothing stands inside a house's walls (0)
+PASS no clutter within 2.4 m of a door (0)
+PASS 2 dishes, none over a window or a door (0)
+PASS an industrial plot and a landmark: no mailbox, no house fuel tank
+PASS an industrial yard gets its works clutter (s:drum_steel s:barrel_plastic)
+PASS nothing stands on the carriageway (0)
+PASS 3 parked cars, every one beside the carriageway, none on it
+PASS 2 masts stood (a settlement and a field)
+PASS every mast 25 m off the apron
+PASS every mast out of the runway's funnel (150 m either side, 150 m past the ends)
+PASS the masts 700 m apart (300 m between a field mast and a settlement mast)
+PASS life off: nothing stands
+PASS people at 0: none of it
+PASS clutter at 0: none of it
+PASS rubbish at 0: none of it
+PASS antennas at 0: none of it
+PASS small at 0: none of it
+PASS more clutter asked, more stood (11 -> 32)
+PASS one stream a law: switching the clutter and the rubbish off moves no antenna
+PASS traffic on a road left without (0.80/km), none on a taxiway, the record's own where it gave one
+PASS life off: no traffic of its own
+PASS a zone with `life: false`: nothing stands in it (0)
+PASS a quiet zone (people only): only people in it (people)
+PASS switching the field's mast off moves no other mast
+PASS the field's mast: stood by default (1), none with the site's `antennas: 0` (0) or the runway's `life: false` (0, 0 in its box)
+PASS a road with `cars: 0, traffic: 0`: no car parked on it, no traffic
+PASS the overrides gone, the life is back
+PASS houses landing one at a time: 4 parts stood, no whole stand (0), the whole stand's items (54 vs 54)
+PASS a house taken down takes its part (54 -> 50), the rest the whole stand's without it
+PASS an eye in the street draws 25 items (2 draws)
+PASS in a handful of draws (2; the scans have no bytes here, the pieces are one or two)
+PASS nothing drawn past its last distance (25 drawn, 20 past their cut)
+PASS an eye 50 km off draws nothing (0)
+PASS a shorter draw distance draws less (25 -> 10)
+PASS dispose takes the life out of the scene
+PASS the premises renderer makes the life
+PASS its tick ticks it
+PASS each house keeps its generator's report (HOUSES[].built)
+PASS the traffic asks it for a road the record left without
+PASS a rebuild hands it the record's life block
+PASS a house landing stands its own life part (TOWN-200: LIFE.built, not a whole re-stand)
+PASS the world editor has the LIFE section: its tab, the palette drawer's dispatch to lifeRows, and its rows (on / off, draw distance, a slider a kind)
+PASS the world pack loads it before the renderer
+PASS the world ticks the premises while the life is on
+GATE LIFE: PASS
+
+──────── summary ────────
+PACKINPUTS PASS     0.0 s
+COOKWAIT  PASS     0.0 s
+HYPOT     PASS     0.8 s
+PACE      PASS     0.2 s
+CARS      PASS     0.2 s
+NAVAID    PASS     0.4 s
+CUTFOLD   PASS     0.1 s
+STAND     PASS     0.1 s
+CARDDRAG  PASS     0.2 s
+LIVERYTEXT PASS     0.2 s
+COWL      PASS     0.3 s
+ENGID     PASS     0.1 s
+FLOWNBAKE PASS     0.2 s
+LIFE      PASS     0.2 s
+total              3.0 s
+wall               1.6 s  (jobs 2)
+
+BATTERY: PASS
+rc=0 end 2026-12-22T09:50:30Z

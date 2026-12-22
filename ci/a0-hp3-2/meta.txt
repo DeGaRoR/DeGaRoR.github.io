@@ -1,0 +1,9 @@
+JOB a0-hp3-2 (A0 hp3, third cut) run by [CLOUD] WORKER-7f for WORKER-7
+2026-12-22T09:42:52Z start; HEAD 579fb232f62113cce0a2ee6207a11171e43aea23, checked (= 579fb232f62113cce0a2ee6207a11171e43aea23)
+nproc 4; node v22.24.0; RAM 15 GB
+runner tools/run_gates_long.js = the list's node -e line (timeout 10800 s); never committed; no build run
+Withheld (see summary.txt): BETA, LIVERYFRAME, CLOUDSOFT, TREESHEETS (WORKER-7's list), PILOTPAGE (header: headed Chrome via tour_real.js).
+Lines skipped because their list became empty: line20 (BETA), line24 (CLOUDSOFT), line25 (TREESHEETS), line26 (PILOTPAGE). line8 ran without LIVERYFRAME.
+Exact commands: see the first line of each lineN.log; the job's own list is copied in list.txt.
+2026-12-22T09:50:07Z line4 start: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PACKINPUTS,COOKWAIT,CUTFOLD,STAND,ENGID,PACE,LIVERYTEXT,FLOWNBAKE,LIFE,CARDDRAG,CARS,NAVAID,COWL,HYPOT -> line4.log
+2026-12-22T09:50:30Z line4 end rc=0

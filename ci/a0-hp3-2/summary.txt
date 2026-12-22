@@ -1,0 +1,139 @@
+COUNTS 13 PASS / 0 FAIL / 1 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 104 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+
+PACKINPUTS       line4  PASS
+    GATE PACKINPUTS: PASS
+COOKWAIT         line4  PASS
+    GATE COOKWAIT: PASS
+CUTFOLD          line4  PASS
+    GATE CUTFOLD: PASS
+STAND            line4  PASS
+    GATE STAND: PASS
+ENGID            line4  PASS
+    GATE ENGID: PASS
+PACE             line4  PASS
+    GATE PACE: PASS
+LIVERYTEXT       line4  PASS
+    GATE LIVERYTEXT: PASS
+FLOWNBAKE        line4  PASS
+    GATE FLOWNBAKE: PASS
+LIFE             line4  PASS
+    GATE LIFE: PASS
+CARDDRAG         line4  PASS
+    GATE CARDDRAG: PASS
+CARS             line4  PASS
+    GATE CARS: PASS
+NAVAID           line4  PASS
+    GATE NAVAID: PASS
+COWL             line4  NO VERDICT (no GATE line)
+    (no GATE line: no GATE line)
+HYPOT            line4  PASS
+    GATE HYPOT: PASS
+WINGSPLIT        line5  PENDING
+STARTER          line5  PENDING
+SAVE             line5  PENDING
+HANGAR           line5  PENDING
+FLIGHTREC        line5  PENDING
+SNAPSHOTS        line5  PENDING
+LIVERYSTROKE     line5  PENDING
+EDBUGS           line5  PENDING
+AERO             line5  PENDING
+SKIN             line5  PENDING
+HYDRO            line5  PENDING
+DERELICT         line5  PENDING
+SETTLE           line5  PENDING
+PROGRAMS         line5  PENDING
+WINGSMITH        line6  PENDING
+WEATHERPLAN      line6  PENDING
+DRYHULL          line6  PENDING
+WINGSTRUCT       line6  PENDING
+TREES            line6  PENDING
+KNIFE            line6  PENDING
+STORYPACK        line6  PENDING
+IDLEPROP         line6  PENDING
+VEHICLE          line6  PENDING
+SITE             line6  PENDING
+CITYCOOK         line6  PENDING
+HONEST           line6  PENDING
+HULLWARM         line6  PENDING
+EVENWAIT         line6  PENDING
+FOG              line7  PENDING
+CHARS            line7  PENDING
+RAYINDEX         line7  PENDING
+VIEW             line7  PENDING
+PATCHFAR         line7  PENDING
+PROJECTS         line7  PENDING
+ENERGY           line7  PENDING
+GRASSSIDES       line7  PENDING
+ASSETS           line7  PENDING
+LIVERY           line7  PENDING
+CREWSYM          line7  PENDING
+WINGROWS         line7  PENDING
+HUB              line7  PENDING
+CREWSEATS        line7  PENDING
+SUBSTEP          line8  PENDING
+TANKBAYS         line8  PENDING
+DMGLOOK          line8  PENDING
+SAILPLANE        line8  PENDING
+CONTRACTS        line8  PENDING
+PHONEBENCH       line8  PENDING
+TOWNKIT          line8  PENDING
+LIVERYFRAME      line8  SKIPPED-BROWSER (withheld by the runner: tools/plane_shot.js -> headless Chromium (WORKER-7's list))
+WATERRAMP        line8  PENDING
+COVER            line8  PENDING
+GREENGRASS       line8  PENDING
+DMGSCUFF         line8  PENDING
+CABINLAMP        line8  PENDING
+LIVERYSET        line8  PENDING
+ONEWAYLAND       line9  PENDING
+DMGFABRIC        line9  PENDING
+SIMWORKER        line9  PENDING
+DMGINTEGRITY     line9  PENDING
+DESIGNSIM        line9  PENDING
+WILGAGEAR        line9  PENDING
+DMGFPS           line9  PENDING
+MICRO            line9  PENDING
+COOL             line9  PENDING
+REALBAND         line9  PENDING
+STICKERFIT       line9  PENDING
+STABILATOR       line9  PENDING
+DMGDAMP          line9  PENDING
+PREMRASTER       line9  PENDING
+DMGFALL          line10  PENDING
+ROLLSND          line10  PENDING
+PROCURE          line10  PENDING
+TANKMOUNT        line10  PENDING
+ENGINELESS       line10  PENDING
+GFX              line11  PENDING
+ATMO             line11  PENDING
+FMIST            line11  PENDING
+LIGHT            line11  PENDING
+ROLLANIM         line11  PENDING
+NACLAG           line11  PENDING
+CLOCKBAKE        line11  PENDING
+DMGHEAL          line11  PENDING
+SIMDIVERGE       line12  PENDING
+PATCHWORKER      line12  PENDING
+FRAMECOST        line12  PENDING
+SKISFLY          line13  PENDING
+GLIDE            line13  PENDING
+TERRAINMATCH     line13  PENDING
+DMGNOSE          line13  PENDING
+DMGCLUSTERS      line14  PENDING
+PLAN             line14  PENDING
+LINEUP           line14  PENDING
+STOL             line14  PENDING
+DMGSCAR          line15  PENDING
+RADIALDIV        line15  PENDING
+ALTIPORT         line15  PENDING
+TAXICLEAR        line15  PENDING
+RETRACT          line16  PENDING
+SIMWORKER-FLOAT  line17  PENDING
+HITBOX           line18  PENDING
+RECDIVERGE       line19  PENDING
+BETA             line20  SKIPPED-BROWSER (withheld by the runner: tools/plane_shot.js -> headless Chromium (WORKER-7's list))
+STRIPWORKER      line21  PENDING
+SIMWORKER-PAGE   line22  PENDING
+SIMWORKER-PLACE  line23  PENDING
+CLOUDSOFT        line24  SKIPPED-BROWSER (withheld by the runner: tools/page_rig.js -> headless Chrome, SwiftShader (WORKER-7's list))
+TREESHEETS       line25  SKIPPED-BROWSER (withheld by the runner: tools/page_rig.js -> Chrome page (WORKER-7's list))
+PILOTPAGE        line26  SKIPPED-BROWSER (withheld by the runner: its header - page legs fly tools/tour_real.js, a headed Chrome on the GPU)

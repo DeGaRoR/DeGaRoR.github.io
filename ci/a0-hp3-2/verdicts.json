@@ -1,0 +1,692 @@
+[
+ {
+  "id": "PACKINPUTS",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PACKINPUTS: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "COOKWAIT",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE COOKWAIT: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "CUTFOLD",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CUTFOLD: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "STAND",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STAND: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "ENGID",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ENGID: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "PACE",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PACE: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "LIVERYTEXT",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE LIVERYTEXT: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "FLOWNBAKE",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FLOWNBAKE: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "LIFE",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE LIFE: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "CARDDRAG",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CARDDRAG: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "CARS",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CARS: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "NAVAID",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE NAVAID: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "COWL",
+  "line": 4,
+  "v": "NO VERDICT",
+  "why": "no GATE line",
+  "gates": [
+   "(no GATE line: no GATE line)"
+  ],
+  "rows": []
+ },
+ {
+  "id": "HYPOT",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HYPOT: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "WINGSPLIT",
+  "line": 5,
+  "v": "PENDING"
+ },
+ {
+  "id": "STARTER",
+  "line": 5,
+  "v": "PENDING"
+ },
+ {
+  "id": "SAVE",
+  "line": 5,
+  "v": "PENDING"
+ },
+ {
+  "id": "HANGAR",
+  "line": 5,
+  "v": "PENDING"
+ },
+ {
+  "id": "FLIGHTREC",
+  "line": 5,
+  "v": "PENDING"
+ },
+ {
+  "id": "SNAPSHOTS",
+  "line": 5,
+  "v": "PENDING"
+ },
+ {
+  "id": "LIVERYSTROKE",
+  "line": 5,
+  "v": "PENDING"
+ },
+ {
+  "id": "EDBUGS",
+  "line": 5,
+  "v": "PENDING"
+ },
+ {
+  "id": "AERO",
+  "line": 5,
+  "v": "PENDING"
+ },
+ {
+  "id": "SKIN",
+  "line": 5,
+  "v": "PENDING"
+ },
+ {
+  "id": "HYDRO",
+  "line": 5,
+  "v": "PENDING"
+ },
+ {
+  "id": "DERELICT",
+  "line": 5,
+  "v": "PENDING"
+ },
+ {
+  "id": "SETTLE",
+  "line": 5,
+  "v": "PENDING"
+ },
+ {
+  "id": "PROGRAMS",
+  "line": 5,
+  "v": "PENDING"
+ },
+ {
+  "id": "WINGSMITH",
+  "line": 6,
+  "v": "PENDING"
+ },
+ {
+  "id": "WEATHERPLAN",
+  "line": 6,
+  "v": "PENDING"
+ },
+ {
+  "id": "DRYHULL",
+  "line": 6,
+  "v": "PENDING"
+ },
+ {
+  "id": "WINGSTRUCT",
+  "line": 6,
+  "v": "PENDING"
+ },
+ {
+  "id": "TREES",
+  "line": 6,
+  "v": "PENDING"
+ },
+ {
+  "id": "KNIFE",
+  "line": 6,
+  "v": "PENDING"
+ },
+ {
+  "id": "STORYPACK",
+  "line": 6,
+  "v": "PENDING"
+ },
+ {
+  "id": "IDLEPROP",
+  "line": 6,
+  "v": "PENDING"
+ },
+ {
+  "id": "VEHICLE",
+  "line": 6,
+  "v": "PENDING"
+ },
+ {
+  "id": "SITE",
+  "line": 6,
+  "v": "PENDING"
+ },
+ {
+  "id": "CITYCOOK",
+  "line": 6,
+  "v": "PENDING"
+ },
+ {
+  "id": "HONEST",
+  "line": 6,
+  "v": "PENDING"
+ },
+ {
+  "id": "HULLWARM",
+  "line": 6,
+  "v": "PENDING"
+ },
+ {
+  "id": "EVENWAIT",
+  "line": 6,
+  "v": "PENDING"
+ },
+ {
+  "id": "FOG",
+  "line": 7,
+  "v": "PENDING"
+ },
+ {
+  "id": "CHARS",
+  "line": 7,
+  "v": "PENDING"
+ },
+ {
+  "id": "RAYINDEX",
+  "line": 7,
+  "v": "PENDING"
+ },
+ {
+  "id": "VIEW",
+  "line": 7,
+  "v": "PENDING"
+ },
+ {
+  "id": "PATCHFAR",
+  "line": 7,
+  "v": "PENDING"
+ },
+ {
+  "id": "PROJECTS",
+  "line": 7,
+  "v": "PENDING"
+ },
+ {
+  "id": "ENERGY",
+  "line": 7,
+  "v": "PENDING"
+ },
+ {
+  "id": "GRASSSIDES",
+  "line": 7,
+  "v": "PENDING"
+ },
+ {
+  "id": "ASSETS",
+  "line": 7,
+  "v": "PENDING"
+ },
+ {
+  "id": "LIVERY",
+  "line": 7,
+  "v": "PENDING"
+ },
+ {
+  "id": "CREWSYM",
+  "line": 7,
+  "v": "PENDING"
+ },
+ {
+  "id": "WINGROWS",
+  "line": 7,
+  "v": "PENDING"
+ },
+ {
+  "id": "HUB",
+  "line": 7,
+  "v": "PENDING"
+ },
+ {
+  "id": "CREWSEATS",
+  "line": 7,
+  "v": "PENDING"
+ },
+ {
+  "id": "SUBSTEP",
+  "line": 8,
+  "v": "PENDING"
+ },
+ {
+  "id": "TANKBAYS",
+  "line": 8,
+  "v": "PENDING"
+ },
+ {
+  "id": "DMGLOOK",
+  "line": 8,
+  "v": "PENDING"
+ },
+ {
+  "id": "SAILPLANE",
+  "line": 8,
+  "v": "PENDING"
+ },
+ {
+  "id": "CONTRACTS",
+  "line": 8,
+  "v": "PENDING"
+ },
+ {
+  "id": "PHONEBENCH",
+  "line": 8,
+  "v": "PENDING"
+ },
+ {
+  "id": "TOWNKIT",
+  "line": 8,
+  "v": "PENDING"
+ },
+ {
+  "id": "LIVERYFRAME",
+  "line": 8,
+  "v": "SKIPPED-BROWSER",
+  "why": "withheld by the runner: tools/plane_shot.js -> headless Chromium (WORKER-7's list)"
+ },
+ {
+  "id": "WATERRAMP",
+  "line": 8,
+  "v": "PENDING"
+ },
+ {
+  "id": "COVER",
+  "line": 8,
+  "v": "PENDING"
+ },
+ {
+  "id": "GREENGRASS",
+  "line": 8,
+  "v": "PENDING"
+ },
+ {
+  "id": "DMGSCUFF",
+  "line": 8,
+  "v": "PENDING"
+ },
+ {
+  "id": "CABINLAMP",
+  "line": 8,
+  "v": "PENDING"
+ },
+ {
+  "id": "LIVERYSET",
+  "line": 8,
+  "v": "PENDING"
+ },
+ {
+  "id": "ONEWAYLAND",
+  "line": 9,
+  "v": "PENDING"
+ },
+ {
+  "id": "DMGFABRIC",
+  "line": 9,
+  "v": "PENDING"
+ },
+ {
+  "id": "SIMWORKER",
+  "line": 9,
+  "v": "PENDING"
+ },
+ {
+  "id": "DMGINTEGRITY",
+  "line": 9,
+  "v": "PENDING"
+ },
+ {
+  "id": "DESIGNSIM",
+  "line": 9,
+  "v": "PENDING"
+ },
+ {
+  "id": "WILGAGEAR",
+  "line": 9,
+  "v": "PENDING"
+ },
+ {
+  "id": "DMGFPS",
+  "line": 9,
+  "v": "PENDING"
+ },
+ {
+  "id": "MICRO",
+  "line": 9,
+  "v": "PENDING"
+ },
+ {
+  "id": "COOL",
+  "line": 9,
+  "v": "PENDING"
+ },
+ {
+  "id": "REALBAND",
+  "line": 9,
+  "v": "PENDING"
+ },
+ {
+  "id": "STICKERFIT",
+  "line": 9,
+  "v": "PENDING"
+ },
+ {
+  "id": "STABILATOR",
+  "line": 9,
+  "v": "PENDING"
+ },
+ {
+  "id": "DMGDAMP",
+  "line": 9,
+  "v": "PENDING"
+ },
+ {
+  "id": "PREMRASTER",
+  "line": 9,
+  "v": "PENDING"
+ },
+ {
+  "id": "DMGFALL",
+  "line": 10,
+  "v": "PENDING"
+ },
+ {
+  "id": "ROLLSND",
+  "line": 10,
+  "v": "PENDING"
+ },
+ {
+  "id": "PROCURE",
+  "line": 10,
+  "v": "PENDING"
+ },
+ {
+  "id": "TANKMOUNT",
+  "line": 10,
+  "v": "PENDING"
+ },
+ {
+  "id": "ENGINELESS",
+  "line": 10,
+  "v": "PENDING"
+ },
+ {
+  "id": "GFX",
+  "line": 11,
+  "v": "PENDING"
+ },
+ {
+  "id": "ATMO",
+  "line": 11,
+  "v": "PENDING"
+ },
+ {
+  "id": "FMIST",
+  "line": 11,
+  "v": "PENDING"
+ },
+ {
+  "id": "LIGHT",
+  "line": 11,
+  "v": "PENDING"
+ },
+ {
+  "id": "ROLLANIM",
+  "line": 11,
+  "v": "PENDING"
+ },
+ {
+  "id": "NACLAG",
+  "line": 11,
+  "v": "PENDING"
+ },
+ {
+  "id": "CLOCKBAKE",
+  "line": 11,
+  "v": "PENDING"
+ },
+ {
+  "id": "DMGHEAL",
+  "line": 11,
+  "v": "PENDING"
+ },
+ {
+  "id": "SIMDIVERGE",
+  "line": 12,
+  "v": "PENDING"
+ },
+ {
+  "id": "PATCHWORKER",
+  "line": 12,
+  "v": "PENDING"
+ },
+ {
+  "id": "FRAMECOST",
+  "line": 12,
+  "v": "PENDING"
+ },
+ {
+  "id": "SKISFLY",
+  "line": 13,
+  "v": "PENDING"
+ },
+ {
+  "id": "GLIDE",
+  "line": 13,
+  "v": "PENDING"
+ },
+ {
+  "id": "TERRAINMATCH",
+  "line": 13,
+  "v": "PENDING"
+ },
+ {
+  "id": "DMGNOSE",
+  "line": 13,
+  "v": "PENDING"
+ },
+ {
+  "id": "DMGCLUSTERS",
+  "line": 14,
+  "v": "PENDING"
+ },
+ {
+  "id": "PLAN",
+  "line": 14,
+  "v": "PENDING"
+ },
+ {
+  "id": "LINEUP",
+  "line": 14,
+  "v": "PENDING"
+ },
+ {
+  "id": "STOL",
+  "line": 14,
+  "v": "PENDING"
+ },
+ {
+  "id": "DMGSCAR",
+  "line": 15,
+  "v": "PENDING"
+ },
+ {
+  "id": "RADIALDIV",
+  "line": 15,
+  "v": "PENDING"
+ },
+ {
+  "id": "ALTIPORT",
+  "line": 15,
+  "v": "PENDING"
+ },
+ {
+  "id": "TAXICLEAR",
+  "line": 15,
+  "v": "PENDING"
+ },
+ {
+  "id": "RETRACT",
+  "line": 16,
+  "v": "PENDING"
+ },
+ {
+  "id": "SIMWORKER-FLOAT",
+  "line": 17,
+  "v": "PENDING"
+ },
+ {
+  "id": "HITBOX",
+  "line": 18,
+  "v": "PENDING"
+ },
+ {
+  "id": "RECDIVERGE",
+  "line": 19,
+  "v": "PENDING"
+ },
+ {
+  "id": "BETA",
+  "line": 20,
+  "v": "SKIPPED-BROWSER",
+  "why": "withheld by the runner: tools/plane_shot.js -> headless Chromium (WORKER-7's list)"
+ },
+ {
+  "id": "STRIPWORKER",
+  "line": 21,
+  "v": "PENDING"
+ },
+ {
+  "id": "SIMWORKER-PAGE",
+  "line": 22,
+  "v": "PENDING"
+ },
+ {
+  "id": "SIMWORKER-PLACE",
+  "line": 23,
+  "v": "PENDING"
+ },
+ {
+  "id": "CLOUDSOFT",
+  "line": 24,
+  "v": "SKIPPED-BROWSER",
+  "why": "withheld by the runner: tools/page_rig.js -> headless Chrome, SwiftShader (WORKER-7's list)"
+ },
+ {
+  "id": "TREESHEETS",
+  "line": 25,
+  "v": "SKIPPED-BROWSER",
+  "why": "withheld by the runner: tools/page_rig.js -> Chrome page (WORKER-7's list)"
+ },
+ {
+  "id": "PILOTPAGE",
+  "line": 26,
+  "v": "SKIPPED-BROWSER",
+  "why": "withheld by the runner: its header - page legs fly tools/tour_real.js, a headed Chrome on the GPU"
+ }
+]
