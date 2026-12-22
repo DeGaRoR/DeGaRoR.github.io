@@ -1,0 +1,13 @@
+===== BASE for L06 2026-12-22T16:46:43Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SNOWMUDFX
+=== SNOWMUDFX ===
+(1 s)
+GATE SNOWMUDFX: PASS
+
+──────── summary ────────
+SNOWMUDFX PASS     0.7 s
+total              0.7 s
+wall               0.7 s  (jobs 2)
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-22T16:46:43Z
