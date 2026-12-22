@@ -322997,3 +322997,12 @@ controller (the ledger has no controller row), turbines the TCDS dry weight.
 - THE RE-TAKE: tools/_stol_samebits.js --root=<this tree, built> --capture, WHOLE (34 cards + 6 builds, as the 7 Dec re-pin), so the record also takes in master's own moves since its last capture that the gate already admitted (tail Sv / rudder chord on several cards, the cage rows at 0 and tail ctl rows written as the capture now writes them). GATE STOL --selftest PASS on this tree with it. The note names this tree (a33c58728, rebuilt).
 - ALSO: width-1-2 (a33c58728) carried a stale build (76_procure's cylK not in flight_core.js); width-1-3 rebuilds it (its own (built) commit).
 - ONE RE-TAKE: Engine Rows merges this record instead of capturing its own (A0); claude/ready/width-c7-3 re-takes it on width-c7's tree (master + width) after the airfields turn.
+
+## REALBAND IN LINE WITH THE PLANES AS THEY ARE (20 Dec 2026, REDS, A0's ruling of 16 Dec)
+
+GATE REALBAND was red on three planes whose figures moved by landed, meant changes. 13 named figures taken, nothing else; no tolerance moved.
+
+- ARCHAEOPTERYX, 10 figures: WS-134, the wing 20 cm aft (956f062df) and the mast re-fitted under it (a67f9a452).
+- FIN AREA, the C172 1.508 -> 1.487 m2 and the DC-3 9.115 -> 9.003 m2: FIN-FOLD (250905612), a folded strip was counted twice. True to the drawing, not the book: the 172R's real fin is 1.6 m2.
+- THE DC-3'S HEIGHT 5.476 -> 5.637 m: WS-237 (09634e44d), its four tail spring leaves counted. The real one stands 5.16 m: the gate now PRINTS that distance on every run (0.48 m), not red. Still to look at: the tail spring or the leg.
+- THE TOOL: `--write --only="dc3r:Sv,height;archaeo"` takes the named figures of the named planes and writes each into the history. A whole --write still works; do not use it to turn a row green without its cause.
