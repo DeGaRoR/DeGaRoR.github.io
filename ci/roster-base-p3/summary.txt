@@ -1,31 +1,39 @@
-RUNNING (partial)
-PILLAR NO VERDICT (no section in the log: not run or cut)
+PILLAR PASS
 PILOT PASS [3 shards: PASS PASS PASS]
 PILOTCANFLY PASS
-PILOTS NO VERDICT (no section in the log: not run or cut)
+PILOTS PASS
 PLAN PASS
-PLANEFICHE NO VERDICT (no section in the log: not run or cut)
+PLANEFICHE PASS
 PLANELISTS PASS
-POD NO VERDICT (no section in the log: not run or cut)
-PRICE NO VERDICT (no section in the log: not run or cut)
-PROCURE NO VERDICT (no section in the log: not run or cut)
+POD FAIL | first failing line: FAIL twinf: pod off, the whole def is the base's bytes (5dbc2296:160698)
+  FAIL rows (3), word for word:
+    FAIL twinf: pod off, the whole def is the base's bytes (5dbc2296:160698)
+    FAIL twinf: pod off, the shakedown sheet is the base's bytes (3359bf8b:9926)
+    FAIL twinf: no pod - the certificate (b793c031:462534) and 300 flown steps (6f5cd418) are the base core's, to the bit
+PRICE PASS
+PROCURE FAIL | first failing line: FAIL  tern|twinf|engine=r503: eff.cost -8803 is the measured -8703
+  FAIL rows (2), word for word:
+    FAIL  tern|twinf|engine=r503: eff.cost -8803 is the measured -8703
+    FAIL  tern|twinf|engine=r503: priced off its ledger delta (-10100)
 PROFILE PASS
-PROPCLEAR NO VERDICT (no section in the log: not run or cut)
-QSCUT NO VERDICT (no section in the log: not run or cut)
+PROPCLEAR FAIL | first failing line: FAIL p38            disc -0.234 / -0.235 m over the ground, pitch 12.8 deg, struck (stoppage / stoppage); needs >= 0.1
+  FAIL rows (1), word for word:
+    FAIL p38            disc -0.234 / -0.235 m over the ground, pitch 12.8 deg, struck (stoppage / stoppage); needs >= 0.1
+QSCUT PASS
 ROLLSND PASS
-ROUGHWHEEL NO VERDICT (no section in the log: not run or cut)
-ROUTES NO VERDICT (no section in the log: not run or cut)
-SIMWORKER NO VERDICT (no section in the log: not run or cut)
-SNAPSHOTS NO VERDICT (no section in the log: not run or cut)
-SNOWFLY NO VERDICT (no section in the log: not run or cut)
-STICKERFIT NO VERDICT (no section in the log: not run or cut)
+ROUGHWHEEL PASS
+ROUTES PASS
+SIMWORKER PASS
+SNAPSHOTS PASS
+SNOWFLY PASS
+STICKERFIT PASS
 STOL FAIL | first failing line: FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: floatplane def fly draw, da62 def fly draw, twinBush def fly draw, p38 def fly draw, trimotor def fly draw, fourEngine def fly draw
   FAIL rows (2), word for word:
     FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: floatplane def fly draw, da62 def fly draw, twinBush def fly draw, p38 def fly draw, trimotor def fly draw, fourEngine def fly draw
     FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def DIFFERS, 4 s DIFFERS, drawing DIFFERS, design check + sheet DIFFERS (warn Vref 65.66 km/h, Vs0 50.51, TO 52 m)
-STORY NO VERDICT (no section in the log: not run or cut)
-STRUTOPT NO VERDICT (no section in the log: not run or cut)
-TAILSKIN NO VERDICT (no section in the log: not run or cut)
+STORY PASS
+STRUTOPT PASS
+TAILSKIN PASS
 TAXICLEAR FAIL [4 shards: FAIL FAIL FAIL PASS] | first failing line: FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
   FAIL rows (11), word for word:
     FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
@@ -39,8 +47,8 @@ TAXICLEAR FAIL [4 shards: FAIL FAIL FAIL PASS] | first failing line: FAIL 1 chin
     FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
     FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
     FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
-TECH NO VERDICT (no section in the log: not run or cut)
-TIPROW NO VERDICT (no section in the log: not run or cut)
+TECH PASS
+TIPROW PASS
 UNIFY FAIL [4 shards: FAIL FAIL FAIL FAIL] | first failing line: FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
   FAIL rows (5), word for word:
     FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
@@ -48,15 +56,21 @@ UNIFY FAIL [4 shards: FAIL FAIL FAIL FAIL] | first failing line: FAIL STRIP   th
     FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
     FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
     FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
-WEARPRICE NO VERDICT (no section in the log: not run or cut)
-WEARTAB NO VERDICT (no section in the log: not run or cut)
-WHEELSIZE NO VERDICT (no section in the log: not run or cut)
-WINGFLEX NO VERDICT (no section in the log: not run or cut)
-WINGSTRUCT NO VERDICT (no section in the log: not run or cut)
+WEARPRICE PASS
+WEARTAB PASS
+WHEELSIZE PASS
+WINGFLEX FAIL | first failing line: FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  FAIL rows (1), word for word:
+    FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+WINGSTRUCT PASS
 NACELLE PASS
-REALBAND NO VERDICT (no section in the log: not run or cut)
+REALBAND FAIL | first failing line: FAIL dc3r moved, the core changed (3fce445188586285 -> 2ea929c3089632ad): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.64256; min mass 8048.33 -> 8026.12; typ mass 8618.13 -> 8595.92
+  FAIL rows (3), word for word:
+    FAIL dc3r moved, the core changed (3fce445188586285 -> 2ea929c3089632ad): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.64256; min mass 8048.33 -> 8026.12; typ mass 8618.13 -> 8595.92
+    FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+    FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
 TAKEOFF FAIL | first failing line: FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
   FAIL rows (1), word for word:
     FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 
-TOTALS: 7 PASS, 4 FAIL, 25 NO VERDICT, 0 SKIPPED (of 36)
+TOTALS: 27 PASS, 9 FAIL, 0 NO VERDICT, 0 SKIPPED (of 36)
