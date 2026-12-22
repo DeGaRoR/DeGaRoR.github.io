@@ -1,4 +1,4 @@
-a0-labwater-m1: batch 2/2 in 12:38:48
+FAIL  PASS 18 / FAIL 1 / NO VERDICT 1
 a0-labwater-m1 (A0 Integration): ref 28eb53644d1633992c9a4fd50a2f758dd4221a6e (origin/master, cand7), built here first (not committed); 2 batches from the repo root (lines.txt)
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
