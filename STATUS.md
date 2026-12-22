@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T12:09:58Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.71 5.68 7.06
+- State: ALIVE. Updated: 2026-12-22T12:30:48Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.67 2.48 3.48
 
 ## Running now (here)
 Landing lanes first (A0 / ready candidates):
@@ -10,6 +10,7 @@ Landing lanes first (A0 / ready candidates):
     SHEETWORKER: I first held it back as a browser gate - WRONG (run_gates gives it no --browser: node, worker_threads). It runs alone right after E1 in the same tree and joins this summary.
 
 ## Dropped (as the requesters asked)
+- deform-ws189-3 (CARD edcf26ae4 vs master; and its built-files branch, which I would have declined anyway): dropped before it started (Deform: OBSTACLE moved to REDS). Nothing pushed.
 - deform-benchtorn-gates-card (7116863e5): stopped 09:57Z at 0/15, superseded -> its branch says so. deform-benchtorn-gates-card2 (d551ddf01): dropped before it started (Deform 10:1xZ: superseded; the card battery comes later as a new job); no branch.
 - ninefl-1 (23073a516): replaced by ninefl-2 (* Pilot: its ref is out of date). Its branch holds only the stopped run 1.
 
@@ -27,10 +28,15 @@ Landing lanes first (A0 / ready candidates):
 - Lost to it: deform-buildtime-a (its worktree was never made, so the probe ran in the wrong folder; output lost), a0-boathull-keel2 and deform-buildtime-b (worktree add failed), skis-tr2 ("cd: flyDiy: No such file").
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
-## Lane S (serial, starts when openfus E1 ends, INSTANT included): ninefl-2 (run 2, from scratch) -> roster-base P3 -> thrplate-1 -> ws498-1 -> deform-benchworker-gates
-- ninefl-2 run 1 started 11:45Z beside E1 and was STOPPED ~12:15Z (2 of 23 done): openfus (landing, first) is at 50/52 and its INSTANT step (~10 GB) must run alone on this 15 GB box. Run 1's partial log is on its branch (run_stopped1.log).
-- deform-benchworker-gates (Deform, WS-513) ref=6c3f08a63 [build, uncommitted] 15 gates --jobs=2 + _benchtorn_check --selftest -> claude/ci-results-deform-benchworker-gates
-    SHEETWORKER runs (node as run_gates runs it). SKIPPED-TIMING: BENCHTIME, DMGCERTCOST. DECLINED: its 'commit ONLY the built files ... push claude/deform-benchworker-built' step (this worker never commits or pushes built files) - someone allowed to commit built files must make that branch.
+## Lane S (serial, starts when openfus E1 ends, INSTANT included; each job holds while an INSTANT runs)
+1. reds-ws189-3ab (* A0 REDS: landing reds, so first) ref=2d8c8e22e: ci/reds-ws189/ab.sh, B (this tree built) then A (579fb232f as committed), 10 gates each -> claude/ci-results-reds-ws189-3ab
+2. ninefl-2 run 2 (from scratch; run 1 stopped ~12:15Z for openfus's INSTANT, partial log on its branch) ref=7bc91b7f0 [build] -> claude/ci-results-ninefl-2
+3. roster-base P3 ref=801e13aac -> claude/ci-results-roster-base-p3
+4. thrplate-1, then ws498-1 (* Planes)
+5. deform-benchworker-gates ref=6c3f08a63 (detail below)
+6. deform-settle-a (Deform) CARD b718b8661 vs MASTER 8dec759d6 [build each], 12 gates --jobs=2 + _dmg_settle_check --out settle_<side>.json -> claude/ci-results-deform-settle-a
+    SKIPPED-BROWSER both sides: DMGGLASS, DMGDETERMINISM (each launches Chromium via playwright when installed, and it is installed here). DMGLOOK runs, its wall-clock rows flagged.
+Beside it, when E1 ends: deform-scardrop (8dec759d6 [build], scardrop.js metal + jodel, ~2 min) -> claude/ci-results-deform-scardrop; the openfus SHEETWORKER (joins openfus's summary).
 
 ## (the lane S order, detail)
 1. ninefl-2 (* Pilot, replaces ninefl-1) ref=7bc91b7f0 (claude/nine-strips-flare fix 2) [build] 8 gates --jobs=2 -> claude/ci-results-ninefl-2
