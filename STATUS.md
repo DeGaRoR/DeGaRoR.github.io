@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-22T15:43:12Z (UTC)
+- updated: 2026-12-22T16:16:21Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-43m-1 (from * A0 REDS; ref 3fa6b906fa03, build + 8 gates --jobs=2)
-- last progress: 15:43Z reds-43m-1: 13/14 jobs done · running BOOTLIFT 293 s
+- last progress: 16:16Z reds-43m-1: exit 1 (its timeout is 3600 s)
 - queue: empty
 
 ## Finished jobs
