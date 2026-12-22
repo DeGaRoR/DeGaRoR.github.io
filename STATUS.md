@@ -1,11 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T12:50:32Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.52 3.45 2.96
+- State: ALIVE. Updated: 2026-12-22T12:55:46Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.10 3.32 3.05
 
 ## Running now (here)
 - reds-ws189-3ab (* A0 REDS, landing reds) ref=2d8c8e22e: ab.sh, B (WS-189 on the cut, built 687f0ffc51e7) running since 12:44Z, then A (579fb232f) -> claude/ci-results-reds-ws189-3ab
-- deform-scardrop2 (8dec759d6 [build], scardrop2.js metal 3.048 / metal 6) -> claude/ci-results-deform-scardrop2
 
 ## Dropped (as the requesters asked)
 - deform-ws189-3 (CARD edcf26ae4 vs master; and its built-files branch, which I would have declined anyway): dropped before it started (Deform: OBSTACLE moved to REDS). Nothing pushed.
@@ -56,6 +55,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-scardrop2  8dec759d6 [build]: scardrop2.js metal 3.048 + metal 6, exit 0, whole output in run.log -> claude/ci-results-deform-scardrop2
 - openfus-touch-c (A0 via * Garage) 94675a5e9 [build] GATES_CORE=1: 42 PASS, 4 FAIL (ARCHETYPES 4 rows, ENGCONFIG 7, JOINPARITY 3, INSTANT 4 cub rows DIFFER), 3 NO VERDICT (ENGUNITS, DMGGEAR, PARKED cut at 1800 s), SKIPPED-BROWSER PRECISE; SHEETWORKER PASS (run after) -> claude/ci-results-openfus-touch-c
 - deform-scardrop  8dec759d6 [build]: scardrop.js metal + jodel, exit 0, whole output in run.log -> claude/ci-results-deform-scardrop
 - deform-benchtorn-gates-base  master 8dec759d6 [build]: 12 PASS, 1 FAIL (ENGCONFIG 7 rows: quad never wings-level on the downwind; pushpull/trimotor/four cards DIFFER from the saved file), 1 NO VERDICT (DMGDRIVE cut at 1800 s, only ok rows before the cut); SKIPPED-TIMING DMGCERTCOST -> claude/ci-results-deform-benchtorn-gates-base
