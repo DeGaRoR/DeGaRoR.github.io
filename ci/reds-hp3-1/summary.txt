@@ -1,0 +1,9 @@
+RUNNING (partial; pushed when a K ends and every ~10 min)
+
+Per-gate verdicts from each gate's own GATE line, per K:
+--- K=default ---
+DMGFABRIC NO VERDICT (no section in the log: not run or cut)
+POD NO VERDICT (no section in the log: not run or cut)
+DMGSKINGPU NO VERDICT (no section in the log: not run or cut)
+
+TOTALS: 0 PASS, 0 FAIL, 3 NO VERDICT, 0 SKIPPED (of 3)
