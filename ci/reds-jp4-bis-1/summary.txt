@@ -1,0 +1,4 @@
+reds-jp4-bis-1 (bisect, not a gate run: no GATE lines)  -- RUNNING / partial
+BAD end 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 probe exit 1
+steps: 1 (bad/good/skip lines in steps.txt); build-fail or skip steps: 0
+no END line yet

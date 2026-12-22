@@ -1,0 +1,3 @@
+start 2026-12-22T15:10:41Z HEAD ac6a6b6e29b25226cb7bd817db208c48b60e04b0
+PROBE: node /tmp/reds-bis/twinprobe.js
+BAD end 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 probe exit 1
