@@ -250,9 +250,11 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   // sea lane (the analytic coordinates mean nothing on it)
   if (ISL) { aerodromes.splice(1); aerodromes[0].elev = PADH; }
   if (FLAT) { aerodromes.splice(1); aerodromes[0].surface = SURFACE.PAVED; }   // (the test field: HOME alone, at 0 - paved, WS-391: the user, 19 Dec)
-  // (the user 22 Dec: "give the test runway the same length as 13/31"): Jolene's 13/31 is 2325 m; the test strip keeps its centre and heading, and its
+  // (the user 22 Dec: "give the test runway the same length as 13/31"): Jolene's 13/31 is 2325 m; the test strip keeps its heading, and its
   // touchdown target stays 20 % in from the threshold it is landed over (G381), the same rule as before
-  if (FLAT) { const h = aerodromes[0]; h.len = 2325; h.tdz = [h.x - h.len / 2 + 0.2 * h.len, h.z]; }
+  // (then: "the apron is not at the start of the runway anymore... Should be at the start"): the end beside the apron and the hangar (x = x + len/2)
+  // stays where it was, the strip grows the other way
+  if (FLAT) { const h = aerodromes[0], e = h.x + h.len / 2; h.len = 2325; h.x = e - h.len / 2; h.tdz = [h.x - h.len / 2 + 0.2 * h.len, h.z]; }
   // an island with premises: the analytic HOME record goes the moment the
   // premises declare one (setPremises below); the shim record stays until then
   // landing meadows: blend terrain toward the height at each meadow centre.
