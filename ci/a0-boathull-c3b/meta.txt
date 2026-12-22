@@ -1,0 +1,5 @@
+job a0-boathull-c3b from A0 Integration (A0-BOAT, the boat-hull ready; first in line; runs beside openfus1-gates-b)
+ref fe23faa276a302cfa5542263ba5a3c28e540f516 (A0-BOATHULL ready (its built commit in the tree; no build))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-22T08:03:22Z
+NOTE: CARDS is SKIPPED-BROWSER (it launches Chrome when it finds one; node-only worker) and WATERDAMP is SKIPPED-TIMING (verdict rows on measured wall time); both taken out of $G on both sides; nothing else in the command changed. G2 adds the gates' own GATE lines per side (verdicts.js) and G3 a table by check name (cmp.js); /tmp/card.txt and /tmp/master.txt are copied whole to logs/. Runs beside openfus1-gates-b (a landing job too) because A0 put it first in line.
