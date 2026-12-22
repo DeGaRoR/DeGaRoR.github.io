@@ -30,6 +30,8 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
 ##### L14 exit 0 (21:42:15)
 ##### L15 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP (21:42:19)
 ##### L15 exit 1 (22:01:31)
+##### L16 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WALKSKIP (22:01:36)
+##### L16 exit 0 (22:07:07)
 
 == one row per gate (own GATE line):
   CUTFOLD          | PASS
@@ -111,7 +113,7 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
   BETA             | FAIL
   DMGCRASHUI       | PASS
   ROUNDTRIP        | FAIL (5)
-  WALKSKIP         | -
+  WALKSKIP         | PASS
   TREESHEETS       | -
   OPENORDER        | -
   DERIVED (a part of the 42 aeroplanes, a process each) - a row per aeroplane:
