@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T19:08:32Z (UTC)
+- updated: 2026-12-22T19:16:49Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: a0-cut3-4 (A0 Assist, LANDING) HERE, one lane; helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, a0-cut4-5 on 7d, ninefl-5 on 7f, ws522-a sent to 7b; paused: nine64-c reruns (RADIALDIV, TOUR)
-- last progress: 19:08Z a0-cut3-4: 14/25 lines; 0/6 jobs done · running DMGGEAR 480 s
+- last progress: 19:16Z a0-cut3-4: 14/25 lines; 0/6 jobs done · running DMGGEAR 961 s
 - queue: ws522-a HERE after a0-cut3-4 if 7b has not started it; nine64-c reruns RADIALDIV + TOUR
 
 ## With helpers / alongside
@@ -16,6 +16,7 @@
 - a0-cut4-5 (A0 Assist, LANDING, cut 4, 4320f7a86 built): on WORKER-7d (sent 17:08Z, started); out claude/ci-results-a0-cut4-5
 - ninefl-5 (* Pilot, e7f7f0e1b built: final_probe c172:HOME:student, jodel:w4:expert + WS109,NINESTRIPS,STOL,ALTIPORT,PILOT,TAKEOFF): on WORKER-7f (cloud session_01RorUqFjAsdcDqrL3Qw17i4, free after a0-hp3b-1), sent 17:33Z; out claude/ci-results-ninefl-5
 - ws522-a (* Garage, f5f5f048b built: _cowl_check + COWL,COOL,PARTS,BUGBATCH): sent to WORKER-7b (cloud session_01RorUqFqkWPCjtbUkguVvL9) 18:13Z; HERE after a0-cut3-4 if 7b has not started it; out claude/ci-results-ws522-a
+- NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f), ws522-a (7b) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
