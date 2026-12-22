@@ -1,0 +1,10 @@
+job: reds-hp3r-2a (from * A0 REDS; A0 Assist waits on it)
+runner: WORKER-7 (cloud)
+ref: f020d5a3bf6eeeeb39282dbfdbfef27f68bb5b12 (claude/ready/reds-hp3-1; built as committed, build 0a89a91a8f1e)
+HEAD: f020d5a3bf6eeeeb39282dbfdbfef27f68bb5b12
+utc start: 2026-12-22T09:47:59Z
+utc end: (running)
+nproc: 4
+node: v22.24.0
+command (repo root, verbatim): mkdir -p ci/reds-hp3r-2a && cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGFABRIC,DMGSKINGPU > ../ci/reds-hp3r-2a/gates.log 2>&1; echo "exit $?" >> ../ci/reds-hp3r-2a/gates.log
+note: runs beside nine64-c and openfus-touch-m on the same 4-CPU container (load ~11): times are slower than a quiet machine
