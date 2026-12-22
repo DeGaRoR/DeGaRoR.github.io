@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T16:12:31Z (UTC)
+- updated: 2026-12-22T16:20:26Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: a0-cut3-4 (A0 Assist, LANDING) HERE, one lane; helpers: a0-hp3b-1 on 7f, reds-full8d-6 on 7e, a0-cut3-5 sent to 7d (not woken); paused: nine64-c reruns (RADIALDIV, TOUR)
-- last progress: 16:12Z a0-cut3-4: 7/25 lines; 3/13 jobs done · running GEARFALL 40 s, DRAGROWS 13 s
+- last progress: 16:20Z a0-cut3-4: 8/25 lines; 0/14 jobs done · running DMGTYRE 90 s
 - queue: nine64-c reruns RADIALDIV + TOUR (after a0-cut3-4); a0-cut3-5 here if 7d never wakes
 
 ## With helpers / alongside
