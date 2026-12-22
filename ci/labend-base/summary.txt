@@ -6,8 +6,9 @@ TOUR PENDING (no section in log)
 ONEWAYLAND PENDING (no section in log)
 ALTIPORT PENDING (no section in log)
 PILOT PASS (3 shards)
-PILOTCANFLY PENDING (no section in log)
-TAKEOFF PENDING (no section in log)
+PILOTCANFLY PASS
+TAKEOFF FAIL | first: FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+      FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 PILOTACT PENDING (no section in log)
 SLOPE PENDING (no section in log)
 TAILWHEEL PENDING (no section in log)
@@ -26,4 +27,4 @@ UNIFY PENDING (no section in log)
 PILOTMATRIX PENDING (no section in log)
 SKISFLY PENDING (no section in log)
 
-TOTALS: PASS 1, FAIL 1, NO VERDICT 0, PENDING 17
+TOTALS: PASS 2, FAIL 2, NO VERDICT 0, PENDING 15
