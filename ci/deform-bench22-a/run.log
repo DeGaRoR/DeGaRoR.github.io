@@ -4,3 +4,10 @@ builds/candidates/build_v7_ultralight_2026-09-05_floats.json   | HELD | ult 26 %
 builds/candidates/camel_2026-10.json                           | HELD | ult 17 % | 223 ms
 builds/candidates/carbon_cub_ss.json                           | HELD | ult 20 % | 84 ms
 builds/candidates/cub_chord160.json                            | HELD | ult 24 % | 60 ms
+builds/candidates/dc3_2026-10.json                             | HELD — over yield | ult 1644 % | 633 ms
+builds/candidates/electric_trainer.json                        | BROKE UP at 3.8 g | ult 124 % | 184 ms | #158 wing  tension Lb 1.62e+0 plain 2.8 kN vs limit 66.6 kN FALSE BREAK?
+builds/candidates/jodel_geo.json                               | HELD | ult 57 % | 107 ms
+builds/candidates/ls4_2026-11.json                             | NOT SOLVED | ult - | 298 ms
+builds/candidates/pa18_floats_chord160.json                    | HELD | ult 38 % | 168 ms
+builds/candidates/pc6_drafting_2026-11-11.json                 | HELD — over yield | ult 206 % | 70 ms
+builds/candidates/pc6_floats_2026-11-13.json                   | HELD — over yield | ult 255 % | 153 ms
