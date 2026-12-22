@@ -1,4 +1,4 @@
-RUNNING (not done)  so far: PASS 77 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 0 / SKIPPED-TIMING 1
+RUNNING (not done)  so far: PASS 80 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 0 / SKIPPED-TIMING 1
 JOB a0-cut4-4 on 4320f7a86ee187261baa56f78bc0d87eb6ba392f (HEAD checked), runner WORKER-7e. Withheld: PHONETAP, PRECISE, DMGGLASS, SOFTGPU, IMPSHARE (SKIPPED-BROWSER), BENCHTIME (SKIPPED-TIMING). Commands as run: each "## line" header below.
 
 ## line 1: git fetch -q --depth 1 origin master:refs/remotes/origin/master   # RUNNER: --depth 1 (this worktree is a depth-1 fetch of the SHA; a plain fetch of master would pull its whole history, 6+ GB)
@@ -89,14 +89,14 @@ FLIGHTQ FAIL  [GATE FLIGHTQ: FAIL (1)]
       FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
 WHEELSIZE PASS  [GATE WHEELSIZE: PASS]
 PILOTCANFLY PASS  [GATE PILOTCANFLY: PASS]
-HOTHIGH (running / not printed yet)
+HOTHIGH PASS  [GATE HOTHIGH: PASS]
 PREMISES PASS  [GATE PREMISES: PASS]
 SKIS PASS  [GATE SKIS: PASS]
 BENCH PASS  [GATE BENCH: PASS]
 SOFTGROUND PASS  [GATE SOFTGROUND: PASS]
 TAILSKIN PASS  [GATE TAILSKIN: PASS]
-WATERDAMP (running / not printed yet)
-STAGES (running / not printed yet)
+WATERDAMP PASS  [GATE WATERDAMP: PASS]
+STAGES PASS  [GATE STAGES: PASS]
 FENCES PASS  [GATE FENCES: PASS]
 DMGTYRE FAIL  [GATE DMGTYRE: FAIL (5)]
     FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
@@ -138,4 +138,4 @@ DMGTYRE FAIL  [GATE DMGTYRE: FAIL (5)]
    (not run yet)
 
 REDS FULL 6 DONE
-COUNTS: 77 PASS / 3 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 1 SKIPPED-TIMING
+COUNTS: 80 PASS / 3 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 1 SKIPPED-TIMING
