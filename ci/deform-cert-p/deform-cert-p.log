@@ -234,3 +234,11 @@ core /tmp/core_base.js PHYSICS_V 11 GEN_CERT_V 7, 135 builds
 17 (ugly bi): unsolved 0, held 0, over 1e6 N 0/730, largest 20 kN, 38.5 s
 18 (mosquito): unsolved 0, held 0, over 1e6 N 0/481, largest 68 kN, 36.8 s
 21 (pusherLight): unsolved 0, held 0, over 1e6 N 0/400, largest 784 kN, 17.4 s
+22 (twinBoomFail): unsolved 0, held 0, over 1e6 N 0/650, largest 31 kN, 29.7 s
+23 (B-ITES): unsolved 0, held 0, over 1e6 N 0/470, largest 35 kN, 32.5 s
+27 (Ultralight twin on floats): unsolved 0, held 0, over 1e6 N 0/500, largest 120 kN, 31.8 s
+24 (Pawnee): unsolved 0, held 0, over 1e6 N 0/404, largest 21 kN, 15.6 s
+38 (sailPlane): unsolved 0, held 0, over 1e6 N 0/380, largest 14 kN, 24.7 s
+52: ERROR ENOENT: no such file or directory, open '/workspace/wt/deform-cert-p/flyDiy/builds/cessna172r_floats_2026-11-08.json'
+48 (Piper Cub, J-3 chord): unsolved 0, held 0, over 1e6 N 0/404, largest 14 kN, 16.8 s
+49 (PA-18 floats, PA-18 chord): unsolved 0, held 0, over 1e6 N 0/486, largest 27 kN, 26.6 s
