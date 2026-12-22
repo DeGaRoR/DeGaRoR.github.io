@@ -1,2 +1,0 @@
-wall | node tools/_dmg_wall_check.js | exit 1 | 2026-12-22T16:11:24Z | 2026-12-22T16:23:00Z
-selftest | node tools/_dmg_wall_check.js --selftest | exit 1 | 2026-12-22T16:23:00Z | 2026-12-22T16:23:00Z
