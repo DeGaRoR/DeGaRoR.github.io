@@ -168,6 +168,11 @@ const PAVEMENT = (() => {
     // before it tears off into the island's ground - DRAWING ONLY: the strip keeps its declared width for the wheels, the
     // autopilot, the trees and the grass; -1 = out to the declared edge (today's). Absent: every strip draws as it did
     rutBand: 0, bareSide: -1,
+    // stoneW, stoneThin (WS-389, the user 20 Dec of 02/20: its border at 25 m "so the rocks disperse more naturally around the runway"): a
+    // STRIP's border stones (render_world standRocks). stoneW how far out they lie (m), apart from the band - the band is also the mown
+    // grass and the shoulder's mesh, and those stay; 0 / absent: the band's width. stoneThin 0 / absent: more of them outward, to the end;
+    // above 0 fewer outward, a stone kept by (1 - d / reach) ^ stoneThin - all at the edge, none at the end. A strip's own rows (`pav`)
+    stoneW: 0, stoneThin: 0,
     roadLane: 3.5, wheelPolish: 0.5,
     // THE BAND MEETS THE ISLAND (2026-09-23, the user on an aerial of Jolene: "there is a huge
     // difference in light and color between the runway sides and the surrounding terrain ... the
@@ -324,7 +329,7 @@ const PAVEMENT = (() => {
   ];
   // THE PER-ENTRY KNOBS: the handful a strip or a road may own (contract v1.16 `pav`); the rest is the
   // material's character, the premises' (rec.pavement) or the module's
-  const ENTRY_KNOBS = ['paintAge', 'crackK', 'rubberK', 'laneW', 'wet', 'mossK', 'patchK', 'rutBand', 'bareSide'];   // (WS-113: the last two a soft strip's)
+  const ENTRY_KNOBS = ['paintAge', 'crackK', 'rubberK', 'laneW', 'wet', 'mossK', 'patchK', 'rutBand', 'bareSide', 'stoneW', 'stoneThin'];   // (WS-113: rutBand, bareSide a soft strip's; WS-389: stoneW, stoneThin a strip's)
   // rutLaw(halfW, rutBand): WS-113's band law, the shader's pvRutLaw and 26b's laneLaw line for line - k the squeeze across (a band
   // narrower than today's), a the dilation (each side: the lanes' peaks spread into a plateau that wide), half the band's half-width
   // drawn (the bare sides start there). rutBand 0 / absent: k 1, a 0, half today's (the fleet's mean half-track + the lanes' spread)
@@ -434,6 +439,15 @@ const PAVEMENT = (() => {
   // (G2115: `tl` > 0 - a translucent pavement's - the patch drops tl from the edge in, by the same law: no pre-sink, no deep one)
   const sinkAt = (dE, d0, dPre, tl) => tl > 0 ? tl * ss01(0, SINK.liftIn, dPre !== undefined ? dPre : dE)
     : Math.max(SINK.pre * ss01(0, SINK.liftIn, dPre !== undefined ? dPre : dE), isFinite(d0) ? SINK.S * ss01(d0, d0 + SINK.ramp, dE) : 0);   // G1001: pre first
+  // (POTHOLE-GROUND, WS-389, 20 Dec 2026) UNDER A BUMPY STRIP (26b) the near level sits lower: its vertices stand 2 m apart, 9 cm under the
+  // ground at their own points, and a pothole or a lump's foot between two of them lies deeper than that - the ground showed through the
+  // strip's own bumps (231 points of Jolene's opaque bumpy strips, to 9.5 cm; 02/20's 68). From PIT.in m inside the edge the patch drops PIT.more
+  // further over 1.5 m, and the deep sink starts PIT.margin m past the opaque line, not a whole cell's diagonal. Measured on every strip
+  // (tools/ground_drawn.js's meshes): 20 points left, none on 02/20, and beside the edge no point lower than the edge's own law allows (GATE TERRAINMATCH 3).
+  // A matched grass or snow strip shows the ground on purpose (opaqueDepth Infinity): not lowered
+  const PIT = { more: 0.06, in: 0.5, margin: 0.6 };
+  const sinkBumpy = (dE, d0, dPre) => !isFinite(d0) ? 0 : Math.max(SINK.pre * ss01(0, SINK.liftIn, dPre !== undefined ? dPre : dE) + PIT.more * ss01(PIT.in, PIT.in + 1.5, dE),
+    SINK.S * ss01(d0 + PIT.margin, d0 + PIT.margin + SINK.ramp, dE));
   const liftK = (dE, d0) => 1 - ss01(0, SINK.liftIn, dE);   // G1001: d0 no longer delays it (kept in the signature)
   // a builder's lift at a vertex: o.sinkD0 (the caller's opaqueDepth) says the ground under it is sunk
   // G2115 (TERRAIN-MATCH): and o.liftAt(x, z) (liftOver below), when given, takes the lift off where the vertex lies on ANOTHER
@@ -3483,7 +3497,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    UNDER, underStrip, underMerged, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
+    UNDER, underStrip, underMerged, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },

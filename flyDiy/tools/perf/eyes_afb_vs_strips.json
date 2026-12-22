@@ -1,0 +1,110 @@
+{
+ "why": "WS-389: Jolene AFB against five strips made in the editor; on the strip at each threshold, looking down it (strip_inventory.js counts the same strips)",
+ "eyes": [
+  {
+   "name": "afb1331_thr0",
+   "x": -1143.2,
+   "z": -511.2,
+   "hdg": 0.7156,
+   "why": "HOME Jolene AFB 13/31"
+  },
+  {
+   "name": "afb1331_thr1",
+   "x": 541.2,
+   "z": 953.2,
+   "hdg": 3.8571926535897934,
+   "why": "HOME Jolene AFB 13/31"
+  },
+  {
+   "name": "afb0220_thr0",
+   "x": 942.7,
+   "z": -900.1,
+   "hdg": 1.9908,
+   "why": "w2 Jolene AFB 02/20"
+  },
+  {
+   "name": "afb0220_mid",
+   "x": 598.7,
+   "z": -129.7,
+   "hdg": 1.9908,
+   "why": "w2 Jolene AFB 02/20"
+  },
+  {
+   "name": "afb0220_thr1",
+   "x": 269,
+   "z": 608.6,
+   "hdg": 5.132392653589793,
+   "why": "w2 Jolene AFB 02/20"
+  },
+  {
+   "name": "w12_thr0",
+   "x": -3868.6,
+   "z": -15668.9,
+   "hdg": -1.5651,
+   "why": "w12 The Ridge"
+  },
+  {
+   "name": "w12_thr1",
+   "x": -3866.9,
+   "z": -15960.3,
+   "hdg": 1.5764926535897932,
+   "why": "w12 The Ridge"
+  },
+  {
+   "name": "w9_thr0",
+   "x": 4685.2,
+   "z": -20261.8,
+   "hdg": -2.715,
+   "why": "w9 Cove Land"
+  },
+  {
+   "name": "w9_thr1",
+   "x": 3402.3,
+   "z": -20844.9,
+   "hdg": 0.42659265358979326,
+   "why": "w9 Cove Land"
+  },
+  {
+   "name": "w3_thr0",
+   "x": -575.3,
+   "z": -2460.2,
+   "hdg": 2.88,
+   "why": "w3 Fishing Village Strip"
+  },
+  {
+   "name": "w3_thr1",
+   "x": -1047.3,
+   "z": -2333.8,
+   "hdg": 6.021592653589793,
+   "why": "w3 Fishing Village Strip"
+  },
+  {
+   "name": "w5_thr0",
+   "x": 3187.8,
+   "z": -2794.3,
+   "hdg": -2.827433388230814,
+   "why": "w5 Cannery Runway"
+  },
+  {
+   "name": "w5_thr1",
+   "x": 2922.5,
+   "z": -2880.5,
+   "hdg": 0.3141592653589793,
+   "why": "w5 Cannery Runway"
+  },
+  {
+   "name": "w20_thr0",
+   "x": -8085.5,
+   "z": -18538.6,
+   "hdg": -2.1027,
+   "why": "w20 Pacific Airfield"
+  },
+  {
+   "name": "w20_thr1",
+   "x": -8694.8,
+   "z": -19573.9,
+   "hdg": 1.038892653589793,
+   "why": "w20 Pacific Airfield"
+  }
+ ]
+}

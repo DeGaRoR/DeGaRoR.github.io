@@ -1141,11 +1141,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // DRAWN water (waterDrawY: a lake's quad), not the physics' waterH, which there is dry: the runway's flatten dug
       // the ground under the DEM lake's plane
       { const wy = waterDrawY(w[0], w[1]); if (wy !== null && Number.isFinite(wy) && wy > world.terrainH(w[0], w[1]) - 0.05) continue; }
-      if (rnd() > 0.35 + 0.65 * Math.min(1, d / band)) continue;
+      // (WS-389: a strip with its own `stoneThin` loses its stones outward instead, none left at the end of their width `stoneW`; the same draws)
+      if (rnd() > (o.thin > 0 ? Math.pow(Math.max(0, 1 - d / (band + 1.5)), o.thin) : 0.35 + 0.65 * Math.min(1, d / band))) continue;
       // (DIRT-STRIP, the Pilot 10 Nov: a bumpy strip's turnaround pads - the C172's U-turn swings 0.3 m past the edge there) no border
       // stone within 1.2 m of the edge along a pad (the stones are drawn only; nothing felt, but no wheel should run through one)
       if (padL > 0 && d < 1.2 && (u < padL || u > o.len - padL)) continue;
       const size = rr(0.07, 0.3) * (rnd() < 0.05 ? 2.5 : 1);
+      if (o.thin > 0 && d < size / 2 + 0.1) continue;   // (WS-389: a big stone's own half stays off the strip too)
       // G1003 (A6-GROUND, the playtest: "rocks and debris lie on the taxiway and runway"): not on ANOTHER pavement, nor
       // within its own size + 0.5 m of one - a crossing strip, a taxiway, an apron butting on this band (Jolene's 24 m
       // taxiways meet the 45 m strips inside their 4 m band). The strip's own box is skipped by its id.
@@ -2423,11 +2425,55 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // texels of the fill's test ('ground: the lakes'), and the closure hands the result on. The closure's text stays as it
     // is but for that one line (GATE LOOKS and GATE LAKEBED lift it and run it). The fields' texture carries the field in
     // its alpha: GATE COMPSTEPS under COMPSTEPS_BUDGET compares that texture's bytes with the default world's.
+    // THE SHORE THE PREMISES MAKE (A0 20 Dec: the pond beside 02/20 ended in a flat green wedge with a saw-tooth edge): 13/31's graded
+    // side stands 4-20 cm OVER the pond there, on a shelf 40 m across. The rule above takes a texel off at +5 cm by its own centre, the
+    // texels are 10 m apart and the field reads between them - so the lake's paint ran over dry ground and the water's plane cut the
+    // triangles. In a lake the premises raised ground in, a texel's field is now no more than its distance to that ground (sampled 2.5 m
+    // apart; "dry" from LAKE_DRY m under the level up, so the water ends where it still covers a flat shelf, a steep bank hardly
+    // moves). It only ever takes water off. `high`:
+    // the inside texels whose ground the caller read within LAKE_DRY of the level (no second read of every lake). Returns how many texels it took off
+    const LAKE_DRY = 0.3;
+    function* lakeShoreSteps(L8, high, due) {
+      const G = ISLA.grid, c = G.cell, B = world.premises && world.premises.base && world.premises.base.terrainH ? world.premises.base : null, LB = ISLA.lakeBed;
+      if (!B || !LB || !LB.levelOf) return 0;
+      const SUB = 4, NEAR = 2, st = c / SUB; let off = 0;
+      for (const L of ISLA.lakes) {
+        if (!(L.level > 0.2 && L.cells >= 3)) continue;
+        const lv = LB.levelOf(L), i0 = Math.max(0, Math.floor((L.x0 - G.x0) / c) - 1), i1 = Math.min(G.w - 1, Math.ceil((L.x1 - G.x0) / c) + 1);
+        const j0 = Math.max(0, Math.floor((L.z0 - G.z0) / c) - 1), j1 = Math.min(G.h - 1, Math.ceil((L.z1 - G.z0) / c) + 1);
+        const dryAt = (x, z) => { const h = world.terrainH(x, z); return h > lv - LAKE_DRY && h > B.terrainH(x, z) + 0.02; };
+        const w = i1 - i0 + 1, raised = [], cells = new Map();
+        let nq = 0;
+        for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+          const v = ISLA.lake[j * G.w + i]; if (v <= 126 || (v > 128 && !high.has(j * G.w + i))) continue;   // (the line's own texels, and the ones inside that the caller read near the level)
+          if (!(++nq & 255) && due && due()) yield 'ground: the lakes';
+          if (dryAt(G.x0 + (i + 0.5) * c, G.z0 + (j + 0.5) * c)) raised.push([i, j]);
+        }
+        if (!raised.length) continue;
+        // a cell's SUB x SUB samples, dry or not, made once
+        const cellOf = (i, j) => { const k = (j - j0 + 4) * (w + 8) + (i - i0 + 4); let m = cells.get(k);
+          if (!m) { m = new Uint8Array(SUB * SUB); for (let b = 0; b < SUB; b++) for (let a = 0; a < SUB; a++) m[b * SUB + a] = dryAt(G.x0 + i * c + (a + 0.5) * st, G.z0 + j * c + (b + 0.5) * st) ? 1 : 0; cells.set(k, m); }
+          return m; };
+        const todo = new Map();
+        for (const [i, j] of raised) for (let b = -NEAR; b <= NEAR; b++) for (let a = -NEAR; a <= NEAR; a++) { const p = i + a, q = j + b; if (p >= i0 && p <= i1 && q >= j0 && q <= j1) todo.set(q * G.w + p, [p, q]); }
+        for (const [k, [i, j]] of todo) {
+          if (L8[k] <= 120) continue;
+          if (due && due()) yield 'ground: the lakes';
+          const me = dryAt(G.x0 + (i + 0.5) * c, G.z0 + (j + 0.5) * c) ? 1 : 0; let best = Infinity;
+          for (let b = -NEAR; b <= NEAR; b++) for (let a = -NEAR; a <= NEAR; a++) { const m = cellOf(i + a, j + b);
+            for (let q = 0; q < SUB; q++) for (let p = 0; p < SUB; p++) if (m[q * SUB + p] !== me) { const d = Math.hypot((a - 0.5) * c + (p + 0.5) * st, (b - 0.5) * c + (q + 0.5) * st); if (d < best) best = d; } }
+          if (best === Infinity) { if (!me) continue; best = NEAR * c; }
+          const v = 128 + Math.max(-8, Math.floor((me ? -best : best) / 4));
+          if (v < L8[k]) { if (L8[k] > 128 && v <= 128) off++; L8[k] = v; }
+        }
+      }
+      return off;
+    }
     let lakeRPre = null;
     if (HOSTB && ISLA && ISLA.lake && ISLA.lakes) lakeRPre = yield* (function* () {
       // (a texel's lake is not recorded: it is judged against the HIGHEST level of every lake whose box covers it - a
       // higher neighbour's water inside a lower lake's box is its own, not a fill)
-      const G = ISLA.grid, L8 = ISLA.lake.slice(), top = new Map(); let n = 0;
+      const G = ISLA.grid, L8 = ISLA.lake.slice(), top = new Map(), high = new Set(); let n = 0;
       const boxOf = L => [Math.max(0, Math.floor((L.x0 - G.x0) / G.cell) - 2), Math.min(G.w - 1, Math.ceil((L.x1 - G.x0) / G.cell) + 2),
                           Math.max(0, Math.floor((L.z0 - G.z0) / G.cell) - 2), Math.min(G.h - 1, Math.ceil((L.z1 - G.z0) / G.cell) + 2)];
       for (const L of ISLA.lakes) { if (hostDue()) yield 'ground: the lakes'; const [i0, i1, j0, j1] = boxOf(L);
@@ -2440,8 +2486,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       if (B) for (const [k, lv] of top) {
         if (!(++nq & 255) && hostDue()) yield 'ground: the lakes';
         const i = k % G.w, j = (k - i) / G.w, x = G.x0 + (i + 0.5) * G.cell, z = G.z0 + (j + 0.5) * G.cell, h = world.terrainH(x, z);
+        if (h > lv - LAKE_DRY) high.add(k);
         if (h >= lv + 0.05 && h > B.terrainH(x, z) + 0.02) { L8[k] = 124; n++; }
       }
+      n += yield* lakeShoreSteps(L8, high, hostDue);
       if (n) console.log('lakes: ' + n + ' field texels the composed ground fills, not drawn as water');
       return L8;
     })();
@@ -2450,7 +2498,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       if (typeof lakeRPre !== 'undefined' && lakeRPre) return lakeRPre;   // (made in steps above, under a host's budget)
       // (a texel's lake is not recorded: it is judged against the HIGHEST level of every lake whose box covers it - a
       // higher neighbour's water inside a lower lake's box is its own, not a fill)
-      const G = ISLA.grid, L8 = ISLA.lake.slice(), top = new Map(); let n = 0;
+      const G = ISLA.grid, L8 = ISLA.lake.slice(), top = new Map(), high = new Set(); let n = 0;
       const boxOf = L => [Math.max(0, Math.floor((L.x0 - G.x0) / G.cell) - 2), Math.min(G.w - 1, Math.ceil((L.x1 - G.x0) / G.cell) + 2),
                           Math.max(0, Math.floor((L.z0 - G.z0) / G.cell) - 2), Math.min(G.h - 1, Math.ceil((L.z1 - G.z0) / G.cell) + 2)];
       for (const L of ISLA.lakes) { const [i0, i1, j0, j1] = boxOf(L);
@@ -2461,8 +2509,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const B = world.premises && world.premises.base && world.premises.base.terrainH ? world.premises.base : null;
       if (B) for (const [k, lv] of top) {
         const i = k % G.w, j = (k - i) / G.w, x = G.x0 + (i + 0.5) * G.cell, z = G.z0 + (j + 0.5) * G.cell, h = world.terrainH(x, z);
+        if (h > lv - LAKE_DRY) high.add(k);
         if (h >= lv + 0.05 && h > B.terrainH(x, z) + 0.02) { L8[k] = 124; n++; }
       }
+      { const it = lakeShoreSteps(L8, high); let q; while (!(q = it.next()).done); n += q.value; }
       if (n) console.log('lakes: ' + n + ' field texels the composed ground fills, not drawn as water');
       return L8;
     })();
@@ -9165,7 +9215,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         const F = PAV.field(sd);
         // (DIRT-STRIP) a bumpy strip's stones on it: the field's [u, v, R] (its v the ribbon's flipped), a stone R wide stands 1.1 R tall
         const extra = typeof STRIP_MICRO !== 'undefined' && STRIP_MICRO.rocksOf ? STRIP_MICRO.rocksOf(a.id).map(r => { const w = F.frame.toWorld(r[0], -r[1]); return [w[0], w[1], 1.1 * r[2], 2 * r[2]]; }) : null;
-        rocksWhenReady(() => stripStood.get(a.id) === stood && standRocks(F, { id: a.id, seed: pavSeed(a.id) * 37, len: a.len, wid: a.wid, band: RS.band, toWorld: F.frame.toWorld, extra }, keep));
+        rocksWhenReady(() => stripStood.get(a.id) === stood && standRocks(F, { id: a.id, seed: pavSeed(a.id) * 37, len: a.len, wid: a.wid, band: RS.recipe.stoneW > 0 ? RS.recipe.stoneW : RS.band, thin: RS.recipe.stoneThin, toWorld: F.frame.toWorld, extra }, keep));
       } else if (LK && (a.look === 'none' || LK.set)) {
         const lookTex = LK.set ? mkLook(LK.set, a.len, a.wid) : null;
         if (lookTex) {

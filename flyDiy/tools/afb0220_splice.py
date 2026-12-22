@@ -22,7 +22,7 @@ FIX = os.path.join(ROOT, 'tools', 'fixtures', 'island_jolene.json')
 MAN = os.path.join(ROOT, 'tools', 'fixtures', 'scenery_ship_afb19.json')
 PART = os.path.join(ROOT, 'tools', 'jolene_parts', 'afb0220.py')
 WHY = ('AFB-0220 (the user 13 Nov via A0: 02/20 "an UNMAINTAINED, DEGRADED strip divided into several runways"): w2 is the '
-       'NARROW CENTRAL BAND where the old concrete still shows - 45 -> 15 m wide, its band 40 -> 1.5 m (the grass to its edge), '
+       'NARROW CENTRAL BAND where the old concrete still shows - 45 -> 15 m wide, its band 40 -> 1.5 m (the grass to its edge), its border stones out to 25 m (the user 20 Dec), '
        'its grade\'s falloff 60 -> 8 m (the old corridor\'s rough ground and its ponds come back beside it), the pavement at its '
        'worst (crackK 1, mossK 1, patchK 0.3, paintAge 1.2, wet 0.6, laneW 5); the rough lane xw_rough, the crash playground and '
        'the forest are ship-only xw_ entries (tools/jolene_parts/afb0220.py, spliced by tools/afb0220_splice.py) - applied after '

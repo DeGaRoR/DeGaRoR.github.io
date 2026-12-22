@@ -867,7 +867,9 @@ function make(THREE, scene, world, rec0, opts) {
   // pavement.js REFINE: within 5 mm of terrainH, so 7 + 2 cm stand the patch clear of it). Under the town's roads (their 3 m
   // rows unrefined on rough ground, a road too narrow to reach the deep sink with the margin) the near level keeps G660's
   // sink from the opaque line: 227 points of Metlakatla's roads came within 5 mm of the patch without it (GATE CONTACT)
-  const sinkNear = (q, pavR) => q && pavR ? PAVEMENT.sinkAt(q.d - (refinedPave(q.id) ? sink0In() : 0), PAVEMENT.opaqueDepth(q.cls, q.halfW, pavR, q.kind), q.dPre, PAVEMENT.translucent && PAVEMENT.translucent(q.cls, q.kind) ? PAVEMENT.SINK.tl : 0) : 0;
+  // (POTHOLE-GROUND: under a bumpy strip the near level sits lower, so no pothole reaches it - pavement.js sinkBumpy)
+  const bumpySink = (q, pavR) => q.kind === 'strip' && typeof STRIP_MICRO !== 'undefined' && STRIP_MICRO.has(q.id) ? PAVEMENT.sinkBumpy(q.d, PAVEMENT.opaqueDepth(q.cls, q.halfW, pavR, q.kind), q.dPre) : 0;
+  const sinkNear = (q, pavR) => q && pavR ? Math.max(bumpySink(q, pavR), PAVEMENT.sinkAt(q.d - (refinedPave(q.id) ? sink0In() : 0), PAVEMENT.opaqueDepth(q.cls, q.halfW, pavR, q.kind), q.dPre, PAVEMENT.translucent && PAVEMENT.translucent(q.cls, q.kind) ? PAVEMENT.SINK.tl : 0)) : 0;
   // the near level's vertex at (x, z) over the ground h there: buildPatchSteps' Y0 less sinkNear (the tier's law with terrainH)
   const nearY = (h, x, z, pavR) => { const r = Math.min(1, patchDepth(x, z) / PATCH_TUCK.tuckW); return h - patchDrop(x, z) * r - PATCH_TUCK.tuck * (1 - r) * (1 - r) - (pavR && O.pavedAt ? sinkNear(O.pavedAt(x, z), pavR) : 0); };
   let patchB = null;

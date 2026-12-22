@@ -39,7 +39,7 @@ function tree(dir) {
     const W = require(path.join(DIR, 'tools', 'island_node.js')).islandWorld('jolene', { premises: fs.readFileSync(path.join(DIR, 'tools', 'fixtures', 'island_jolene.json'), 'utf8') });
     const RW = fs.readFileSync(path.join(DIR, 'src', 'viewer', 'render_world.js'), 'utf8');
     const lift = ${lift.toString()};
-    const blkR = lift(RW, '    const lakeR = (() => {', '    let islandTex = null');
+    const blkR = lift(RW, '    const LAKE_DRY = ', '    let lakeRPre = null;') + lift(RW, '    const lakeR = (() => {', '    let islandTex = null');
     const blkY = lift(RW, '          const cx = (L.x0 + L.x1) / 2, cz = (L.z0 + L.z1) / 2, qx = (L.x1 - L.x0) / 4, qz = (L.z1 - L.z0) / 4;', '          g.translate(cx, lakeY, cz);');
     const blkS = lift(RW, '        const lakeTexels = L => {', '        let filled = 0;');
     const env = new Function('ISLA', 'world', 'console', blkR + '\\n' + blkS + '\\nreturn { lakeR, lakeRsd, lakeTexels, isSea };')(W.island, W, { log() {} });

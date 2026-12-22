@@ -3,7 +3,7 @@
   {
    "id": "jolene",
    "fixture": "tools/fixtures/island_jolene.json",
-   "cooked": "2026-12-16",
+   "cooked": "2026-12-20",
    "variants": [
     {
      "name": "default",
@@ -15,8 +15,8 @@
       "mk_mp_air",
       "mk_mf_air"
      ],
-     "record": "f76d6c91f19f5f77",
-     "mods": 211,
+     "record": "e8820eec7e1a4e06",
+     "mods": 203,
      "places": {
       "things": 568,
       "cells": 78,
@@ -26,16 +26,16 @@
      "raster": {
       "tiles": 50013,
       "cells": 776,
-      "nodes": 81092477,
-      "raw": 649952544,
+      "nodes": 81059453,
+      "raw": 649688352,
       "worstMm": 0.0331
      }
     },
     {
      "name": "town",
      "drop": [],
-     "record": "53a4dad4762c267e",
-     "mods": 280,
+     "record": "01b0ad0f4c80e8a4",
+     "mods": 272,
      "places": {
       "things": 1052,
       "cells": 107,
@@ -45,8 +45,8 @@
      "raster": {
       "tiles": 53721,
       "cells": 800,
-      "nodes": 94440841,
-      "raw": 756828832,
+      "nodes": 94407817,
+      "raw": 756564640,
       "worstMm": 0.0331
      }
     }
@@ -69,19 +69,19 @@
      "town"
     ],
     "bytes": {
-     "raw": 883726672,
-     "ship": 137684476
+     "raw": 883462480,
+     "ship": 137677857
     },
     "fetched": {
      "default": {
       "cells": 776,
-      "raw": 649952544,
-      "ship": 103709310
+      "raw": 649688352,
+      "ship": 103702691
      },
      "town": {
       "cells": 800,
-      "raw": 756828832,
-      "ship": 116655226
+      "raw": 756564640,
+      "ship": 116648607
      }
     },
     "cells": [
@@ -10122,9 +10122,9 @@
        2,
        -3
       ],
-      "sig": "g1-44266ae2b6343d78",
-      "src": "media/world/jolene/premises/r_2_m3.8e501f7a.bin",
-      "raw": 259536,
+      "sig": "g1-148d94876dd8ed0a",
+      "src": "media/world/jolene/premises/r_2_m3.915c0caa.bin",
+      "raw": 108496,
       "tiles": 14,
       "in": [
        "default",
@@ -10430,9 +10430,9 @@
        3,
        -3
       ],
-      "sig": "g1-5be835be93c9c412",
-      "src": "media/world/jolene/premises/r_3_m3.1abd48f1.bin",
-      "raw": 2610864,
+      "sig": "g1-498474d5cbdd1b35",
+      "src": "media/world/jolene/premises/r_3_m3.917b1601.bin",
+      "raw": 2497712,
       "tiles": 109,
       "in": [
        "default",
