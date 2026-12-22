@@ -1,9 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T21:30:43Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 7.61 6.39 5.18
+- State: ALIVE. Updated: 2026-12-22T22:10:06Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.26 6.38 6.61
 
 ## Running now (here)
+- lane PD (* A0 REDS) ref=2c5f3a96a, one after the other: reds-ws189-pd3 (WS189D=0.03) then reds-ws189-pd8 (0.08), each a V9 P3 drift sweep + a V9 wall-throttle sweep -> claude/ci-results-reds-ws189-pd3, -pd8; started 22:12Z. Asked for 'on a helper': all 5 helpers are used, so WORKER-10 runs them itself, beside 4m-1.
 - reds-ws189-4m-1 RUNNING since 21:27Z: (* A0 REDS) ref=24c3b4f7b [build]: 12 gates (OBSTACLE, DMGTYRE, DMGSCAR, DMGGEAR, DMGCLUSTERS, DMGDAMP, DMGSETTLE, DMGWALL, DMGLOOK, TAXICLEAR, HITBOX, COMMITHYGIENE; all node, checked one level down too) + the V0 sweep; DMGLOOK's wall-clock row will be flagged -> claude/ci-results-reds-ws189-4m-1
 - deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (run_gates builds). RUN 2 since 18:45:52Z, the sides ONE AFTER THE OTHER (card first, ~1.5 h each; card side DONE 20:54Z; master side running since 20:54Z): run 1 ran them at once and the box ran out of memory at 18:30Z (DERIVED: 18 shards, a ~3.2 GB child per shard; two card children were killed), so run 1 is void (kept in run1_stopped/) -> claude/ci-results-deform-bt1-five
     SKIPPED-BROWSER both sides: BETA (boots the real garage through plane_shot.js = headless Chromium).
