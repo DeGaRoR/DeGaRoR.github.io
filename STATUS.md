@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 01:45Z
+# WORKER-2 status, 2026-12-22 02:06Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 - **a0-handbook4-1**, started 16:24Z: a0-handbook4-1: lines 1 and 2 in; line 3 stopped by Assist; line 3 (the red gates MEDIA, BOOTLIFT, COMMITHYGIENE on base 088dd1e3b): STOPPED BY ASSIST at 17:21:06Z, not needed any more; partial l3.log kept, no verdict from it; a0-handbook4-1: handbook-4 e62f40879faf62d48d06dff3e513de961740b401 (buil
-- **a0-hp-2**, started 01:25Z: a0-hp-2: line 8/26 in 01:35:11; a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs 
+- **a0-hp-2**, started 01:25Z: a0-hp-2: line 10/26 in 02:01:07; a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -595,12 +595,14 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-hp-2 (A0 Assist, AHEAD OF THE QUEUE): a0-hp-2.txt (0978653a1, 26 lines) on a295de805, then the reds on base 28eb53644; starts when width-c7-3 (running, side B) ends; pl-lite-g1 and pl-ws458-g1 after it
 - width-c7-3 DONE (A0 Assist), pushed 01:25; a0-hp-2 running since 01:25 (ahead of the queue); labend-2 (Pilot) queued after pl-ws458-g1
 - labmenu-beta (A0 Integration) queued right after a0-hp-2 (one lane), ahead of the pl-/labend jobs: _beta_check.js on 0985fcfca
+- cc2-b (A0 Integration) queued after labmenu-beta: build + 12 gates in 5 batches on fbc5082ef
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-lite-g1 |  |
-| 2 | pl-ws458-g1 |  |
+| 1 | labmenu-beta |  |
+| 2 | pl-lite-g1 |  |
+| 3 | pl-ws458-g1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
