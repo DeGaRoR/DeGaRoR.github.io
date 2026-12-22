@@ -22,6 +22,8 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
 ##### L10 exit 0 (01:58:19)
 ##### L11 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,GARAGEVIEW,CARDS,SHEETWORKER,GARAGEBUGS,DMGSETTLE,APHONEST,ROOMMERGE (01:58:24)
 ##### L11 exit 1 (02:07:48)
+##### L12 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WETFX-PAGE,TREEHIT,GARAGETAPS,CTXRESTORE,COMPSTEPS,DMGWALL (02:07:53)
+##### L12 exit 1 (02:34:10)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -120,12 +122,12 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
   DMGSETTLE        | FAIL
   APHONEST         | PASS
   ROOMMERGE        | PASS
-  WETFX-PAGE       | -
-  TREEHIT          | -
-  GARAGETAPS       | -
-  CTXRESTORE       | -
-  COMPSTEPS        | -
-  DMGWALL          | -
+  WETFX-PAGE       | PASS
+  TREEHIT          | PASS
+  GARAGETAPS       | FAIL
+  CTXRESTORE       | PASS
+  COMPSTEPS        | PASS
+  DMGWALL          | FAIL
   FREIGHT          | -
   SOAR             | -
   SNOWFLY          | -
@@ -188,6 +190,11 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
     FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.57 m/s into / off the wall; along its face 0.55 m/s, reported)
 --- DMGSETTLE: FAIL
     FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.5, -4.1 cm; within +2 / -25)
+--- GARAGETAPS: FAIL
+    FAIL GARAGETAPS phone: the three tabs are there to tap  ({"edTabFinish":"ok","edTabWear":"hidden","edTabShape":"ok","slider topRound":"ok","undo":"ok","redo":"ok","select canopy":"ok","check canClear":"ok","bar inside":"ok","bar aids":"ok","bar sound":"ok","sound card opens":"ok","sound card shuts":"ok","rail camera":"ok","rail display":"ok","display: side view pill":"ok","rail night":"ok","rail controls":"ok","rail graphics":"ok","graphics screen shuts":"ok","rail audio":"ok","rail legend":"ok"})
+--- DMGWALL: FAIL
+    FAIL  metal nosein: the wall out past 1 mm 14.304 % <= 2 % (the base 0.55 %)
+    FAIL  metal nosein: past 1 cm 5366 of 871282 (<= 0.1 %)
 
 OOM kills since the container restart: 4
   [11888.996697] Memory cgroup out of memory: Killed process 7242 (node) total-vm:59765204kB, anon-rss:6541800kB, file-rss:33356kB, shmem-rss:0kB, UID:0 pgtables:61168kB oom_score_adj:0
