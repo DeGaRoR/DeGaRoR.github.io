@@ -571,7 +571,7 @@ const ALLOW = [
   // master 8dec759d6, both sides of this gate: every other boot/garage row equal (firstFrame 4180 / 4840 draws, landing 13189 / 15169
   // draws on BOTH - those reds are master's own) and the garage landing's GL calls LOWER (68405 -> 63431 Cub, 77141 -> 71200
   // Cessna); roll-out 1's restore (116 GL calls) and landing (90 draws, 1162 GL calls) fall to 0
-  { key: 'boot/garage:hangars/gl.calls', build: '*', upTo: 260, why: 'the side hangars at their stages, run by the boot - moved from roll-out 1\'s restore step (its landing gl.calls fall by more)', g: 'ROUNDTRIP' }
+  { key: 'boot/garage:hangars/gl.calls', build: '*', upTo: 260, why: 'the side hangars at their stages, run by the boot - moved from roll-out 1\'s restore step (its landing gl.calls fall by more); PERF-LEAD yes 22 Dec', g: 'ROUNDTRIP' }
 ];
 
 // ---- the census: one build, the page in node ---------------------------------------------------------------
