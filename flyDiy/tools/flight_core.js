@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 0eaee1ed98b36a22
+// body-sha256: 7b2c84ca36e4f006
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -31221,13 +31221,21 @@ function makePilot(sim, def, world, opts) {
         for (let q = a0; q <= sThr + to.len; q += 5) { const h = gS(q); if (h > hTop) { hTop = h; sTop = q; } }
         const H = hTop - h0, L = sTop - a0;
         if (H < 2 || H / Math.max(1, L) < 0.03) return null;
-        // ...AND ONLY A HILL FULL POWER CANNOT START THE AEROPLANE UP FROM A STANDSTILL (its steepest 10 m: static T/W over the
+        // ...AND ONLY A HILL FULL POWER CANNOT START THE AEROPLANE UP FROM A STANDSTILL (the grade over its roll, below: static T/W over the
         // grade and 4 % of rolling drag, a 15 % margin - topAhead's own test). Elsewhere the roll up it (topAhead / flatRoll.climb)
         // takes it to the top on power whatever the arrival, and the plan's normal technique only cost the short field: the user's
         // Cub onto Skyline's 8 % (GATE ALTIPORT row 2) flew it high 7-8 m on the slope, went round twice and touched at 18.9 m/s
         // 210 m in, off the end (base: first time, 13 m/s; without the plan 12.9 m/s and rolled to the top). w4's 33 % keeps it
+        // PILOT-REDS (22 Dec, GATE UNIFY - A0's call: "judge upE's stand-start test over the distance the wheels actually cover on
+        // the roll, not the steepest 10 m. NEVER smooth the strip itself: the user wants 02/20 and the bush strips bumpy"): THE GRADE
+        // OVER THE ROLL. Skyline's steepest 10 m read 19.2 % on its 8 % strip (the bumps), so the Cub's arrival (HOME > tw_ski)
+        // was planned 'normal' and fast where the strip asks 'short'. A standstill start climbs what the wheels roll over: the
+        // steepest mean grade over the landing roll's own length (the sheet's LDGrun - the Cub's 114 m -, 100 m without a sheet,
+        // never under 20 m), the rise's whole mean where the rise is shorter than that
+        const Wr = Math.max(20, runNeed != null ? runNeed : 100);
         let gMax = 0;
-        for (let q = a0; q <= sTop; q += 5) gMax = Math.max(gMax, (gS(q + 5) - gS(q - 5)) / 10);
+        if (L <= Wr) gMax = H / Math.max(1, L);
+        else for (let q = a0; q + Wr <= sTop + 1e-6; q += 5) gMax = Math.max(gMax, (gS(q + Wr) - gS(q)) / Wr);
         if (gMax + 0.04 <= 0.85 * T0W * Math.min(1, GP.cap)) return null;
         const aPush = 9.81 * (0.70 * T0W * Math.min(1, GP.cap) - 0.05);
         const vT = Math.sqrt(Math.max(0, 2 * (9.81 * H - aPush * L)) + 9);
@@ -33139,7 +33147,19 @@ function makePilot(sim, def, world, opts) {
         let dJ = Math.max(400, 2.5 * Rj), join45 = wp(FL, sJoin + dJ, side * (P.W + dJ));
         for (let k = 0; k < 3 && Math.hypot(join45[0] - ahead[0], join45[1] - ahead[1]) < 2.5 * Rj; k++) { dJ += 1.5 * Rj; join45 = wp(FL, sJoin + dJ, side * (P.W + dJ)); }
         const legsJ = patternLegs(P, sJoin, side);
-        startLegs(P3_ ? [{ name: 'ENROUTE', A: ahead, B: join45, h: P.hC, V: 'cruise', enroute: true },
+        // PILOT-REDS (22 Dec, GATE DESTTO air:metal): A 45 DEG JOIN THE AEROPLANE IS ALREADY INSIDE IS NOT FLOWN BACK TO. The metal Cessna,
+        // given w2 mid-way down its enroute leg, was already between the join point and the entry (343 m off that line, 21 deg
+        // to it): the legs ran 750 m ahead, back 1.5 km to join45, then back again to the entry - two corners of ~165 deg, their
+        // fillets clamped into a 339 deg loop of 227 m for a turn of 336 m; it circled the enroute leg 265 s, the downwind 300 s
+        // and gave up (from 1.1 km further on, the same: an 80 deg corner out to join45, then 180 back). When the corner AT join45
+        // (ahead > join45 > entry) turns more than 120 deg, the aeroplane is already inside the 45 deg line and the entry is joined
+        // from the point ahead directly - unless that corner onto the downwind is itself nearly head-on (G3914's case, above),
+        // where the 45 deg join stays
+        const turnOf = (a, b, c) => { const ux = b[0] - a[0], uz = b[1] - a[1], vx = c[0] - b[0], vz = c[1] - b[1];
+          return Math.acos(clamp((ux * vx + uz * vz) / ((Math.hypot(ux, uz) * Math.hypot(vx, vz)) || 1e-9), -1, 1)); };
+        const L0J = legsJ[0], joinBehind = P3_ && tl0 > 3 && L0J && L0J.B
+          && turnOf(ahead, join45, entry) > 2.1 && turnOf(ahead, entry, L0J.B) < 2.1;
+        startLegs(P3_ && !joinBehind ? [{ name: 'ENROUTE', A: ahead, B: join45, h: P.hC, V: 'cruise', enroute: true },
                          { name: 'ENROUTE', A: join45, B: entry, h: P.hC, V: 'pattern', prof: true, rest: (sJoin - P.sIaf) + P.W }].concat(legsJ)
                       : [{ name: 'ENROUTE', A: ahead, B: entry, h: P.hC, V: 'cruise', enroute: true }].concat(legsJ));
       }
