@@ -482,3 +482,189 @@
 [run_gates] 74/198 jobs done · running DERIVED/16 515 s, DERIVED/17 428 s, PHYSPAGES 72 s, BENCH 23 s
 [run_gates] 74/198 jobs done · running DERIVED/16 545 s, DERIVED/17 458 s, PHYSPAGES 102 s, BENCH 53 s
 [run_gates] 74/198 jobs done · running DERIVED/16 575 s, DERIVED/17 488 s, PHYSPAGES 132 s, BENCH 83 s
+[run_gates] 75/198 jobs done · running DERIVED/16 605 s, DERIVED/17 518 s, PHYSPAGES 162 s, ENGDRAWN 20 s
+[run_gates] 76/198 jobs done · running DERIVED/16 635 s, DERIVED/17 548 s, ENGDRAWN 50 s, SIMWORKER 4 s
+[run_gates] 77/198 jobs done · running DERIVED/16 665 s, DERIVED/17 578 s, SIMWORKER 34 s, STAGES 6 s
+[run_gates] 77/198 jobs done · running DERIVED/16 695 s, DERIVED/17 608 s, SIMWORKER 64 s, STAGES 36 s
+[run_gates] 77/198 jobs done · running DERIVED/16 725 s, DERIVED/17 638 s, SIMWORKER 94 s, STAGES 66 s
+[run_gates] 77/198 jobs done · running DERIVED/16 755 s, DERIVED/17 668 s, SIMWORKER 124 s, STAGES 96 s
+[run_gates] 79/198 jobs done · running DERIVED/17 698 s, STAGES 126 s, SLOPE 19 s, BOATLAB 8 s
+[run_gates] 79/198 jobs done · running DERIVED/17 728 s, STAGES 156 s, SLOPE 49 s, BOATLAB 38 s
+[run_gates] 79/198 jobs done · running DERIVED/17 758 s, STAGES 186 s, SLOPE 79 s, BOATLAB 68 s
+[run_gates] 79/198 jobs done · running DERIVED/17 788 s, STAGES 216 s, SLOPE 109 s, BOATLAB 98 s
+[run_gates] 79/198 jobs done · running DERIVED/17 818 s, STAGES 246 s, SLOPE 139 s, BOATLAB 128 s
+[run_gates] 81/198 jobs done · running DERIVED/17 848 s, STAGES 276 s, BOATLAB 158 s, GARAGEBUGS 17 s
+[run_gates] 82/198 jobs done · running DERIVED/17 878 s, BOATLAB 188 s, GARAGEBUGS 47 s, WHEELSIZE 20 s
+[run_gates] 83/198 jobs done · running DERIVED/17 908 s, BOATLAB 218 s, GARAGEBUGS 77 s, MICRO 1 s
+[run_gates] 83/198 jobs done · running DERIVED/17 938 s, BOATLAB 248 s, GARAGEBUGS 107 s, MICRO 31 s
+[run_gates] 85/198 jobs done · running DERIVED/17 968 s, MICRO 61 s, FLOATSCLASSIC 23 s, ROLLANIM 13 s
+[run_gates] 85/198 jobs done · running DERIVED/17 999 s, MICRO 91 s, FLOATSCLASSIC 53 s, ROLLANIM 43 s
+[run_gates] 87/198 jobs done · running DERIVED/17 1029 s, MICRO 121 s, MUDDEPOSIT 25 s, ANIMOTION 0 s
+[run_gates] 89/198 jobs done · running DERIVED/17 1059 s, MICRO 151 s, MUDDEPOSIT 55 s, LIVERY10 7 s
+[run_gates] 92/198 jobs done · running DERIVED/17 1089 s, MICRO 181 s, CREWLOAD 27 s, ASSETS 22 s
+[run_gates] 98/198 jobs done · running DERIVED/17 1119 s, GEOPARITY 20 s, VEHICLE 9 s, NAMES 3 s
+[run_gates] 102/198 jobs done · running DERIVED/17 1149 s, GEOPARITY 50 s, NAMES 33 s, WEARPRICE 21 s
+=== INTROSCENE ===
+GATE INTROSCENE: PASS
+=== HULLWARM ===
+GATE HULLWARM: PASS
+=== WINDRASTER ===
+GATE WINDRASTER: PASS
+=== PLOTQUERY ===
+PLOTQUERY: PASS 17279 exact public cover queries; polygon checks 1000 vs 460500
+GATE PLOTQUERY: PASS
+=== EVENWAIT ===
+PASS the graphics menu has the row in both its lists, off by default
+PASS picked on, then off: the clock is told once each; an untouched off never overrides ?evenwait=1 ([true,false])
+GATE EVENWAIT: PASS
+=== AA ===
+34/34 checks
+GATE AA: PASS
+=== HYPOT ===
+PASS random: 4000000 triples, 4000000 pairs - 0 / 0 differ
+PASS specials: 2366 combinations - 0 differ
+GATE HYPOT: PASS
+=== BEAMSIMD ===
+  ok   Cessna 172, crash (495 members): two at a time 50e80fe32d38b9b0, flat 50e80fe32d38b9b0, plain 50e80fe32d38b9b0
+  ok   Cessna 172: the crash broke parts (53)
+GATE BEAMSIMD: PASS
+[run_gates] 110/198 jobs done · running DERIVED/17 1179 s, NAMES 63 s, WEARPRICE 51 s, FLIGHTREC 2 s
+=== FLIGHTREC ===
+PASS CREW-LOG: the main camera looking away while the mirror sees the crew counts nothing - only the main pass draws count (pilot drawn 0 % of flight frames, passengers 0 % (1 bodies))
+PASS CREW-LOG: wired - crew_log.js in the build after the recorder, its tick in the recorder's frame hook, its events as 'crew', both log readers print the crew
+GATE FLIGHTREC: PASS
+=== RECDIVERGE ===
+PASS 2 FLIGHT: the log has the flight - {"key":"gen","name":"Piper Cub","reg":"F-BCUB","v":10,"hash":"09dedb4c","chars":23082,"stock":false}
+PASS 3 DIVERGED: the log says what diverged - {"name":"Piper Cub","fault":{"why":"speed","node":28,"v":538.9796333170551,"t":0.01666666666666668,"tag":"TPB"},"firstNaN":null}
+GATE RECDIVERGE: PASS
+=== AUDIO ===
+  ok   SELF-TEST the restored sources are the ones checked green
+  ok   SELF-TEST 425 / 425 mutations caught
+GATE AUDIO: PASS
+=== CLOCKBAKE ===
+  ok   WAIT noon (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1676 vs fixed 396, one face 104)
+  (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE CLOCKBAKE: PASS
+[run_gates] 115/198 jobs done · running DERIVED/17 1209 s, WEARPRICE 81 s, CLIMATE 29 s, STRESS 10 s
+=== CLIMATE ===
+  ok   the sea can be re-applied without being redrawn, and walks after the wind
+  ok   the felt band is the draw’s, never re-decided
+GATE CLIMATE: PASS
+=== ATMO ===
+  ok   the mist's forward peak is the key light's and goes with its disc (by day: the sun's, x 1)
+121 checks, 0 failed
+GATE ATMO: PASS
+=== CLOUDSOFT ===
+ok   1 clouds.js: an unlinked depth texture (the scene's or the copy's) re-bound before the copy, a throwing copy caught (depthCopyErr), a good one counted (depthCopies), draw() skips the clouds on a null depth
+  ok   2 page_rig.js: start({ args }) reaches Chrome's command line
+  ---- potato: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:36627/flyDiy/index.html?gfx=potato
+  .    boot gone after 193 s
+  .    PAGE_RIG ok
+  ok   [potato] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground: the lakes"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its rail"}
+  .    the cover is up (112 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: pavement:copy"}
+  .    the cover is up (128 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: pavement:under"}
+  .    the cover is up (144 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: pavement:sphere"}
+  .    the cover is up (160 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground under the premises"}
+  .    the cover is up (176 s): {"up":true,"state":"loading","busy":true,"current":"building the field 0 / 58"}
+  .    the cover is up (192 s): {"up":true,"state":"loading","busy":true,"current":"the world settling round the stand"}
+  .    the cover is up (208 s): {"up":true,"state":"loading","busy":true,"current":"first light"}
+  .    the cover is up (224 s): {"up":true,"state":"loading","busy":false,"current":"your aeroplane's shaders"}
+  .    HARD CAP 900 s reached: closing Chrome and the server, exit 3
+(exit code 3)
+=== CLOUDGHOST ===
+  ok   a cloud IN FRONT (mean 1 km, the ridge 3 km): the whole share by the ridge's distance, as on 19 Dec
+37/37 checks
+GATE CLOUDGHOST: PASS
+=== SWAY ===
+  ok    5d still and swaying are ONE program (the same text, the same cache key): no compile more on a first visit
+  ok    5a' (the detector: a loader that does not mark the rigid kinds is caught)  (16 of 16 sway)
+GATE SWAY: PASS
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+=== STRESS ===
+GEN   full-deflection abuse: flap 3.0..3.4 deg  strain 0%  NaN=false  OK
+GATE STRESS: PASS
+=== GLIDE ===
+--- shard 0/4 (184.9 s) ---
+ok   CIRCUIT  motorglider (motor off), 280 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.3: burn 262 m, downwind 199 m, base 124 m, final 91 m; landed on the runway 874 m in (360 past the aim), 1.6 m off the centreline, sink 0.22 m/s, 1039 m left (completed)
+ok   FAIL300  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 300 m: the engine stopped at t=12 s, 327 m up — an emergency: gliding to Cannery Runway, 1399 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 9.2: downwind 261 m, base 139 m, final 88 m; landed on the runway 84 m in (65 past the aim), 8.6 m off the centreline, sink 2.71 m/s, 83 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+--- shard 1/4 (343.5 s) ---
+ok   CIRCUIT  archaeopteryx (motor off), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 15.5: burn 356 m, downwind 122 m, base 73 m, final 55 m; landed on the runway 918 m in (404 past the aim), 0.4 m off the centreline, sink 0.36 m/s, 1298 m left (completed)
+ok   FAIL1000 the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 1000 m: the engine stopped at t=12 s, 932 m up — an emergency: gliding to Cannery Runway, 1385 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 866 m, downwind 314 m, base 195 m, final 148 m; landed on the runway 106 m in (88 past the aim), 9.1 m off the centreline, sink 1.58 m/s, 57 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+--- shard 2/4 (243.4 s) ---
+ok   TOFIRST  off Skyline Altiport (696 m), sent to Jolene 7.6 km away: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.2: direct 656 m, final 77 m; landed on the runway 1363 m in (849 past the aim), 9.3 m off the centreline, sink 0.26 m/s, 593 m left (completed)
+ok   FUELDRY  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the tanks run dry at 600 m: out of fuel at t=10 s, 609 m up — an emergency: gliding to Cannery Runway, 1477 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 540 m, downwind 301 m, base 151 m, final 96 m; landed on the runway 115 m in (97 past the aim), 6.2 m off the centreline, sink 1.54 m/s, 66 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+--- shard 3/4 (438.8 s) ---
+ok   NEAREST  sent to New Community Runway (24.2 km, out of reach) from 280 m over Jolene: left-hand at Jolene AFB 02/20, heading 204 deg, the glide flown 13.3: downwind 199 m, base 113 m, final 81 m; landed on the runway 720 m in (348 past the aim), 1.7 m off the centreline, sink 0.58 m/s, 610 m left (completed)
+ok   ARRIVES  the LS4-alike (no engine), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 23.4: burn 338 m, downwind 154 m, base 92 m, final 75 m; landed on the runway 982 m in (468 past the aim), 8.7 m off the centreline, sink 0.36 m/s, 113 m left (completed); the arrival counts, the timed challenge done, the no-damage mission passes
+GATE GLIDE: PASS
+=== SLOPE ===
+SLOPE: the motorglider (105 nodes) at tw_ski, grass Crr 0.05; steep station s -13.150000000000006 grade 11.39 %, mild station s 68.15 grade 2.98 %
+  ok   0 the stations: a steep one over Crr and a mild one under it - steep 11.39 %, mild 2.98 %
+  FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+  FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+  ok   2 it stops and rolls back down - vAlong at 8 s -3.15 m/s
+  FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+  ok   4 parked on ~9 % with the brakes on: it holds - 0.42 cm in 2-10 s (0.12 cm in 6-10 s)
+  ok   5 parked across ~9 %, no brake: the side grip holds - 1.33 cm across the wheels in 2-10 s (rolled -3.68 cm along them, 3.91 cm in all)
+  ok   5 parked across ~9 %, no brake: it settles - 0.50 cm in 6-10 s
+8 checks, 3 failed
+GATE SLOPE: FAIL (3)
+(exit code 1)
+=== LEAVES ===
+GATE LEAVES: PASS
+=== RODROW ===
+F. THE MINIMUM WALL
+  ok   F at the row's least (0.3 mm) the pusher pod breaks cleanly: fus/root-bend at 0.38 g, BROKE UP; the build's substeps 95 (1.2 mm: 83)
+GATE RODROW: PASS
+[run_gates] 123/198 jobs done · running DERIVED/17 1239 s, HONEST 18 s, WORLDRENDER 8 s, TREES 4 s
+[run_gates] 133/198 jobs done · running DERIVED/17 1269 s, COVER 24 s, GREENGRASS 17 s, BUILD 1 s
+[run_gates] 134/198 jobs done · running DERIVED/17 1299 s, COVER 54 s, GREENGRASS 47 s, LIVERY 28 s
+[run_gates] 139/198 jobs done · running DERIVED/17 1329 s, COVER 84 s, KNIFE 12 s, FIN 4 s
+[run_gates] 145/198 jobs done · running JOIN 20 s, FLOATKIT 14 s, HOUSE 13 s, DESIGN 7 s
+[run_gates] 146/198 jobs done · running JOIN 50 s, FLOATKIT 44 s, HOUSE 43 s, NEWPLANE-BUILDS 15 s
+[run_gates] 152/198 jobs done · running JOIN 80 s, NEWPLANE-BUILDS 45 s, SCENERYED 16 s, PREMRASTER 8 s
+[run_gates] 152/198 jobs done · running JOIN 110 s, NEWPLANE-BUILDS 75 s, SCENERYED 46 s, PREMRASTER 38 s
+[run_gates] 152/198 jobs done · running JOIN 141 s, NEWPLANE-BUILDS 105 s, SCENERYED 76 s, PREMRASTER 68 s
+[run_gates] 153/198 jobs done · running JOIN 171 s, NEWPLANE-BUILDS 135 s, PREMRASTER 98 s, TOWNKIT 26 s
+[run_gates] 155/198 jobs done · running JOIN 201 s, PREMRASTER 128 s, METKIT 28 s, HYDRODYN 9 s
+[run_gates] 155/198 jobs done · running JOIN 231 s, PREMRASTER 158 s, METKIT 58 s, HYDRODYN 39 s
+[run_gates] 159/198 jobs done · running JOIN 261 s, PREMRASTER 188 s, HYDRODYN 69 s, TECH 2 s
+[run_gates] 162/198 jobs done · running JOIN 291 s, PREMRASTER 218 s, HYDRODYN 99 s, TANKMOUNT 22 s
+[run_gates] 162/198 jobs done · running JOIN 321 s, PREMRASTER 248 s, HYDRODYN 129 s, TANKMOUNT 52 s
+[run_gates] 162/198 jobs done · running JOIN 351 s, PREMRASTER 278 s, HYDRODYN 159 s, TANKMOUNT 82 s
+[run_gates] 162/198 jobs done · running JOIN 381 s, PREMRASTER 308 s, HYDRODYN 189 s, TANKMOUNT 112 s
+[run_gates] 164/198 jobs done · running JOIN 411 s, PREMRASTER 338 s, TANKMOUNT 142 s, WORLD 4 s
+[run_gates] 165/198 jobs done · running PREMRASTER 368 s, TANKMOUNT 172 s, WORLD 34 s, SETTLE 8 s
+[run_gates] 171/198 jobs done · running PREMRASTER 398 s, TANKMOUNT 202 s, PLANEFICHE 22 s
+[run_gates] 172/198 jobs done · running PREMRASTER 428 s, TANKMOUNT 232 s, WS087 28 s
+[run_gates] 172/198 jobs done · running PREMRASTER 458 s, TANKMOUNT 262 s, WS087 58 s
+[run_gates] 172/198 jobs done · running PREMRASTER 488 s, TANKMOUNT 292 s, WS087 88 s
+[run_gates] 173/198 jobs done · running TANKMOUNT 322 s, WS087 118 s
+[run_gates] 173/198 jobs done · running TANKMOUNT 352 s, WS087 148 s
+[run_gates] 173/198 jobs done · running TANKMOUNT 382 s, WS087 178 s
+[run_gates] 173/198 jobs done · running TANKMOUNT 412 s, WS087 208 s
+[run_gates] 173/198 jobs done · running TANKMOUNT 442 s, WS087 238 s
+[run_gates] 173/198 jobs done · running TANKMOUNT 472 s, WS087 268 s
+[run_gates] 173/198 jobs done · running TANKMOUNT 502 s, WS087 298 s
+[run_gates] 174/198 jobs done · running WS087 328 s, WETFX-PAGE 16 s
+[run_gates] 174/198 jobs done · running WS087 358 s, WETFX-PAGE 46 s
+[run_gates] 174/198 jobs done · running WS087 388 s, WETFX-PAGE 76 s
+[run_gates] 175/198 jobs done · running WETFX-PAGE 106 s
+[run_gates] 175/198 jobs done · running WETFX-PAGE 136 s
+[run_gates] 175/198 jobs done · running WETFX-PAGE 166 s
