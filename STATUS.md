@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T21:39:15Z
+2026-12-22T21:43:33Z
 RUNNING: pl-edit-a-dc3 r3 since 20:54Z (46dae0de7, _instant_pick_check --builds dc3 --all, ALONE; slower per row)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3-r3 at 21:34Z: 
@@ -146,3 +146,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-w4-ls4e (* Deform ~21:31Z, quick, ahead of/with the census: Game's LS4 fix claude/gliders-wip 5a8c95e71 = tailDrawn 1 + wgSparCap x2.9; destroy, static, own-cap wing table, the x for ~8.2 g, lowest mode, unconverged count) -> helper 23 as job 6
 - r60-cook-2 DONE (helper 25, world/r60-cooked d2b53141a, alone, --jobs=1, NODE_OPTIONS 6 GB): PASS 3 (MAPBAKE, PARKED - with the 6 GB heap, no STALE line - COMMITHYGIENE) / FAIL 1 (PREMCOOK: its one row, worst 47.0 mm, identical on master) / NO VERDICT 0; red on the branch only: none. Last commit subject ends with DONE. Helper 25 archived
 - stick card_B DONE (helper 8, 3275ea774): PASS 14 / FAIL 5 / NO VERDICT 0 of 19 (UNIFY 4 shards tw_ski STRIP/TAIL, DMGCLUSTERS 2 FIN + twin SEVERE 0.897, DMGSETTLE the 3 settle.txt rows, DMGPAGEW 'THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE...', DMGLOOK timing rows); checked in run.log. Helper 8 now on job 13 deform-w4-compk. stick card_A (helper 4) still RUNNING (partial: 10 PASS / 9 FAIL / 1 not yet). The stick table waits for card_A and settle3 master_A (helper 20)
+- settle3 master_A DONE (helper 20, 8dec759d6): PASS 11 / FAIL 9 (incl. TREECRASH 2 shards) of 20; helper 20 now on master_STOL. deform-w4-settle3 DONE (WORKER-4's combined summary): card 7c2b vs master 29 PASS / 11 FAIL each of 40, the same verdict on all 40, red on the card only: none; rows differ in DMGSETTLE (master's 2 extra covering rows gone on the card), DMGWALL metal nosein numbers, DMGLOOK timing
