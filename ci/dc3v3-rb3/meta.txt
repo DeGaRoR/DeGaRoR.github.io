@@ -1,9 +1,11 @@
-job dc3v3-rb3 (from A0 Integration)
-ref claude/a0-dc3-v3 = 13aab4ff0cac0e1ac5d47a9f99c561217656969b
-HEAD 13aab4ff0cac0e1ac5d47a9f99c561217656969b
-HEAD check: match
-start 2026-12-22T17:16:12Z
-end 2026-12-22T17:19:02Z
-build: node flyDiy/tools/build.js -> exit 0, build fe1d18ca0c0d (not committed)
-cmd: mkdir -p ci/dc3v3-rb3/out && node flyDiy/tools/real_check.js dc3r --quick --quiet --json=ci/dc3v3-rb3/out/dc3r_quick.json && node flyDiy/tools/real_check.js dc3r --quick --quiet --json=ci/dc3v3-rb3/out/dc3r_quick2.json  (from the repo root, nice 5, on WORKER-5's machine beside pl-aero-g1)
-nproc 4; node v22.23.5
+job dc3v3-rb3
+ref 13aab4ff0cac0e1ac5d47a9f99c561217656969b -> 13aab4ff0cac0e1ac5d47a9f99c561217656969b
+start 2026-12-22T19:38:29Z
+nproc 4
+build 1
+cwd /workspace/wt-job-dc3v3-rb3
+cmd:
+W=$PWD; O=$W/ci/dc3v3-rb3; mkdir -p $O/out; echo "build $(grep -o '"build":"[0-9a-f]*"' flyDiy/version.json) (made here, not committed)" >> $O/meta.txt; C='mkdir -p ci/dc3v3-rb3/out && node flyDiy/tools/real_check.js dc3r --quick --quiet --json=ci/dc3v3-rb3/out/dc3r_quick.json && node flyDiy/tools/real_check.js dc3r --quick --quiet --json=ci/dc3v3-rb3/out/dc3r_quick2.json'; echo "LINE 01/1 start $(date -u +%T), from the repo root: $C"; st=$(date +%s); bash -c "$C" > $O/L01.log 2>&1; e=$?; echo "LINE 01 exit $e, $(( $(date +%s) - st )) s | $(ls -l $O/out | tail -n +2 | awk '{print $NF" "$5" bytes"}' | tr '\n' ' ')"; exit $e
+HEADCHECK git rev-parse HEAD = 13aab4ff0cac0e1ac5d47a9f99c561217656969b = the job's ref 13aab4ff0cac0e1ac5d47a9f99c561217656969b
+build "build":"fe1d18ca0c0d" (made here, not committed)
+end 2026-12-22T19:39:29Z

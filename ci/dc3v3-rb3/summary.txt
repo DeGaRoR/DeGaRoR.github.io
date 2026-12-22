@@ -1,27 +1,12 @@
-DONE dc3v3-rb3: both real_check dc3r --quick runs exit 0 on 13aab4ff0 (built: fe1d18ca0c0d, not committed)
+DONE dc3v3-rb3: exit 0 | out/: dc3r_quick.json dc3r_quick2.json (the two JSONs differ)
 
-out/dc3r_quick.json   run 1: exit 0, 104 s
-out/dc3r_quick2.json  run 2: exit 0, 61 s
+dc3v3-rb3 (A0, the DC-3 card; replaces dc3v3-rb2 and dc3v3-m, both dropped unrun; the DC-3 on hp-test-3b's core): on 13aab4ff0 (claude/a0-dc3-v3), HEAD checked (meta.txt), node flyDiy/tools/build.js first (not committed). From the repo root, your cmd as one line (L01.log); both JSONs pushed in ci/dc3v3-rb3/out/.
+HEADCHECK git rev-parse HEAD = 13aab4ff0cac0e1ac5d47a9f99c561217656969b = the job's ref 13aab4ff0cac0e1ac5d47a9f99c561217656969b
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-22T19:38:29Z)
+=== build exit=0
+LINE 01/1 start 19:38:32, from the repo root: mkdir -p ci/dc3v3-rb3/out && node flyDiy/tools/real_check.js dc3r --quick --quiet --json=ci/dc3v3-rb3/out/dc3r_quick.json && node flyDiy/tools/real_check.js dc3r --quick --quiet --json=ci/dc3v3-rb3/out/dc3r_quick2.json
+LINE 01 exit 0, 57 s | dc3r_quick.json 7221 bytes dc3r_quick2.json 7221 bytes 
 
-The two JSONs differ only in (python3 -m json.tool, then diff):
-18c18
-<         "at": "2026-12-22T17:17:02.656Z"
----
->         "at": "2026-12-22T17:18:03.120Z"
-37c37
-<             "points": 132457
----
->             "points": 132456
-213,214c213,214
-<         "airframe": 104.281,
-<         "total": 104.284
----
->         "airframe": 60.567,
->         "total": 60.574
-385c385
-<     "wall": 104.285
----
->     "wall": 60.574
-
-So: the stamp time, the wall times, and shape.drawn.points 132457 vs 132456 (one point of the drawn shape's count); every other figure (height 5.4879..., deckDeg, the analytic band, verdicts) is identical.
-(real_check --quick prints no GATE line: there is no verdict to report; the JSONs are the result.)
+# L01.log, whole:
+[dc3r] done in 35 s
+[dc3r] done in 21 s

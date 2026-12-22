@@ -15,7 +15,7 @@
    "key": "dc3r",
    "hash": "e476d35e5cc61731"
   },
-  "at": "2026-12-22T17:18:03.120Z"
+  "at": "2026-12-22T19:39:08.067Z"
  },
  "label": "DC-3-alike: the radial cowl, mains retracting into the nacelles, airliner-furnished, constant-speed (candidate)",
  "file": "builds/candidates/dc3_2026-10.json",
@@ -210,8 +210,8 @@
  "sweep": null,
  "water": {},
  "t": {
-  "airframe": 60.567,
-  "total": 60.574
+  "airframe": 21.372,
+  "total": 21.373
  },
  "verdicts": [
   {
@@ -382,5 +382,5 @@
    ]
   }
  ],
- "wall": 60.574
+ "wall": 21.373
 }
