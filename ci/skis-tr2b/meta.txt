@@ -1,0 +1,11 @@
+job: skis-tr2b
+ref: ecd0b6e00
+HEAD (checked out, detached): ecd0b6e00f6e4c3a884335d1cf7eacdc633ec44a
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T07:32:05Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  cd "$(git rev-parse --show-toplevel)/flyDiy" && mkdir -p ci/skis-tr2b && node tools/_skis_ardent.js --case skis_packed,skis_powder --legs land --trace ci/skis-tr2b/ard > ci/skis-tr2b/stdout.txt 2>&1; echo "exit $?" >> ci/skis-tr2b/stdout.txt
+runner: WORKER-10 (cloud), node only
