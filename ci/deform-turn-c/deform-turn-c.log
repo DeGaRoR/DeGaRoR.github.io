@@ -1,0 +1,3 @@
+== pc6_drafting_2026-11-11.json mass 1692 kg, certified in 17 s, largest certified pull 96 kN
+ side -1: rolling 1.80 m/s, turned -166 deg | worst push/limit #497 AXLEL-S1BL 7.9/19.5 kN=0.40, #499 AXLER-S0BR 3.9/20.6 kN=0.19, #503 AXLER-S0TR 8.5/47.3 kN=0.18 | real: bent 0 broken 0 set 0.00 %
+ side 1: rolling 1.80 m/s, turned 117 deg | worst push/limit #500 AXLER-S1BR 7.9/19.5 kN=0.41, #496 AXLEL-S0BL 3.8/20.6 kN=0.18, #498 AXLEL-S0BR 1.4/8.1 kN=0.17 | real: bent 0 broken 0 set 0.00 %
