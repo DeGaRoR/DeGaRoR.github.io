@@ -758,6 +758,9 @@ function genCoolOpen(S, k) {
   // a scoop's mouth faces the cowl's +z (the propeller) unless it is turned round (on this unit: cw_scoopAft)
   const rev = turned ? !+C.scoopRev : !!+C.scoopRev;
   put(kf * n(turned ? C.scoopAlt : C.scoop), rev === pushes ? 'fwd' : 'aft', 'the scoop');
+  // WS-518: the scoop list's mouths that face the OTHER way from scoop 1 (the cowl layer's scoopOpp, absent on every card
+  // before it): counted on the other side - on a pusher whose scoop 1 is turned into the air, an unturned pair is outlet
+  put(kf * n(turned ? C.scoopOppAlt : C.scoopOpp), !rev === pushes ? 'fwd' : 'aft', 'the scoops facing the other way');
   // a nacelle cone's inlet faces -z: the flight on a pusher, aft on a tractor
   put(kf * n(C.nacInlet), pushes ? 'fwd' : 'aft', 'the nacelle\'s inlet');
   // the lowered bottom's crescent and the gills' hoods open towards the cowl's FIREWALL end: aft on a tractor (the way

@@ -826,7 +826,11 @@ function cageJoinSpec(P, M, T) {
     if (co && typeof co === 'object')
       spec.cooling = Object.assign({ face: +co.face || 0, scoop: +co.scoop || 0, scoopAlt: +co.scoopAlt || 0, scoopRev: co.scoopRev ? 1 : 0,
                        nacInlet: +co.nacInlet || 0, exit: +co.exit || 0, gills: +co.gills || 0,
-                       units: Array.isArray(co.units) ? co.units.map(u => ({ aft: u.aft ? 1 : 0, k: +u.k || 1, turned: u.scoopTurned ? 1 : 0 })) : null }, heads);
+                       units: Array.isArray(co.units) ? co.units.map(u => ({ aft: u.aft ? 1 : 0, k: +u.k || 1, turned: u.scoopTurned ? 1 : 0 })) : null }, heads,
+                       // WS-518: the scoop list's other-way mouths and the mouth count, written only when there are some
+                       // (every card before it keeps its bytes)
+                       co.scoopOpp > 0 || co.scoopOppAlt > 0 ? { scoopOpp: +co.scoopOpp || 0, scoopOppAlt: +co.scoopOppAlt || 0 } : {},
+                       co.scoopN > 1 ? { scoopN: co.scoopN } : {});
     else if (hd && typeof hd === 'object' && (P.cowlOn != null && !+P.cowlOn))
       spec.cooling = Object.assign({ face: 0, scoop: 0, scoopAlt: 0, scoopRev: 0, nacInlet: 0, exit: 0, gills: 0, units: null }, heads);
   }
