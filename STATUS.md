@@ -1,6 +1,6 @@
-2026-12-22T15:34:09Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 98/507 at 15:34Z) | boom-bisect-1 since 15:13Z HERE as a light lane (helper start refused: session limit). Decisions: d41d2c206 is a branch commit, so the search starts where it joins master's first-parent line (7abc31170); a commit whose committed flight_core.js is STALE against its own src/core is built in the throwaway worktree first (never committed) - d41d2c206's committed core predates G2640 itself | ON HELPERS: reds-full8d-5, pilotreds-2m-b, newcards-5-b, derived106-1 (PAINT is no gate id; runs the other 8)
-QUEUE PLACES: 1 reds-full8d-5 (helper) / 2 pilotreds-2m-b (helper) / 3 newcards-5-b (helper) / 4 derived106-1 (helper) / 5 boom-bisect-1 (here, light)
+2026-12-22T15:56:55Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 102/507 at 15:56Z) | HERE, light: boom-bisect-1 since 15:13Z (helper start refused: session limit; stale committed cores are built in the throwaway worktree, never committed; d41d2c206 joins master's first-parent line at 7abc31170) ; wingflex-m1 since 15:46Z (run 1 cut by my own 580 s tool limit, rerun from 16:00Z) | ON HELPERS: reds-full8d-5, pilotreds-2m-b, newcards-5-b, derived106-1 (PAINT is no gate id; runs the other 8)
+QUEUE PLACES: 1 reds-full8d-5 (helper) / 2 pilotreds-2m-b (helper) / 3 newcards-5-b (helper) / 4 derived106-1 (helper) / 5 boom-bisect-1 (here, light) / 6 wingflex-m1 (here, light)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
