@@ -451,6 +451,51 @@ function placeGear(A, o, L) {
              box: { x0: best.x0 - 0.004, x1: best.x1 + 0.004, y0: best.y0 - 0.004, y1: best.y1 + 0.004 } };
   return L;
 }
+// WS-495 (the study's census, 22 Dec: the Risen and the LS4-alike retract with NO gear lever drawn - their plates are
+// full and placeGear sent the selector to the overflow, the 9 key alone): A FULL PLATE'S SELECTOR HANGS UNDER IT, in an
+// add-on box bolted to the plate's lower edge (the wheel-skis' selector box's idiom, _cage_panel skiAddonAt): its flange
+// on the plate's foot, clear of the switches, dials and screens there, at the x nearest the selector's wanted place
+// (placeGear's xT); the gate, the lever and the lamps on the box's face. Runs only when placeGear found no room (the
+// plate's own search, and GATE PANELGEAR's oracle of it, untouched); L.gear.under carries the box (its half width w,
+// height h, stand-off d, flange fl), L.gear.box the flange's band on the plate for the breakers and screens to clear
+const GEAR_UNDER = { h: 0.106, d: 0.030, fl: 0.020, edge: 0.004 };
+function placeGearUnder(A, o, L) {
+  const G = o && o.gearLever;
+  if (!G || L.gear || !Array.isArray(L.extraOverflow) || !L.extraOverflow.includes('gear')) return L;
+  const F = A && A.face ? A.face : null;
+  const xLim = L.xLim, pX = o.pilotX || 0;
+  const thrX = A && typeof A.thrX === 'number' && isFinite(A.thrX) ? A.thrX : null;
+  const at = ['throttle', 'pilot', 'centre', 'copilot'].includes(G.at) ? G.at : 'throttle';
+  const xT = at === 'centre' ? 0 : at === 'copilot' ? (Math.abs(pX) > 0.05 ? -pX : -0.20)
+           : at === 'pilot' ? pX : thrX != null ? thrX : pX;
+  const edgeAt = x => { const c = F && F.at ? F.at(x) : null; return c && Math.abs(c.x - x) <= 0.03 && isFinite(c.y0) ? c.y0 : L.yBot; };
+  const busy = [];
+  for (const d of L.dials || []) if (!d.coaming) busy.push([d.cx - d.r - 0.006, d.cx + d.r + 0.006, d.cy - d.r - 0.006, d.cy + d.r + 0.006]);
+  for (const q of L.switches || []) busy.push([q.x - 0.026, q.x + 0.026, q.y - 0.020, q.y + 0.020]);
+  for (const q of L.screens || []) if (!q.coaming) busy.push([q.cx - q.w / 2 - 0.006, q.cx + q.w / 2 + 0.006, q.cy - q.h / 2 - 0.006, q.cy + q.h / 2 + 0.006]);
+  for (const k of (A && Array.isArray(A.keepOut) ? A.keepOut : [])) busy.push([k.x0 - 0.004, k.x1 + 0.004, k.y0 - 0.004, k.y1 + 0.004]);
+  const ext = s => ({ x0: Math.min(-GEAR_GATE.w / 2 - 0.001, s * GEAR_LAMP_DX - 0.014), x1: Math.max(GEAR_GATE.w / 2 + 0.001, s * GEAR_LAMP_DX + 0.014) });
+  let best = null;
+  for (const s of [-1, 1]) {
+    const e = ext(s), m = 0.008;
+    for (let cx = -xLim - e.x0 + m; cx <= xLim - e.x1 - m + 1e-9; cx += 0.005) {
+      const x0 = cx + e.x0 - m, x1 = cx + e.x1 + m, yE = Math.max(edgeAt(x0), edgeAt(cx), edgeAt(x1)), y0 = yE - GEAR_UNDER.edge, y1 = y0 + GEAR_UNDER.fl + 0.004;
+      if (busy.some(b => !(b[1] < x0 || b[0] > x1 || b[3] < y0 || b[2] > y1))) continue;
+      const score = Math.abs(cx - xT) + (s === (cx > 1e-9 ? -1 : 1) ? 0 : 0.002);
+      if (!best || score < best.score - 1e-12) best = { cx, s, score, x0, x1, y0, y1 };
+    }
+  }
+  if (!best) {                                                      // nowhere clear: under the wanted place all the same
+    const s = xT > 1e-9 ? -1 : 1, e = ext(s), cx = Math.max(-xLim - e.x0, Math.min(xLim - e.x1, xT)), y0 = edgeAt(cx) - GEAR_UNDER.edge;
+    best = { cx, s, x0: cx + e.x0 - 0.008, x1: cx + e.x1 + 0.008, y0, y1: y0 + GEAR_UNDER.fl + 0.004 };
+  }
+  const n = [1, 2, 4].includes(G.n) ? G.n : 3, amph = !!G.amph;
+  L.gear = { x: best.cx, y: best.y0, s: best.s, at, n, amph, lamps: gearLamps(n, amph, best.s),
+             under: { x0: best.x0 - best.cx, x1: best.x1 - best.cx, h: GEAR_UNDER.h, d: GEAR_UNDER.d, fl: GEAR_UNDER.fl },
+             box: { x0: best.x0, x1: best.x1, y0: best.y0, y1: best.y1 } };
+  L.extraOverflow.splice(L.extraOverflow.indexOf('gear'), 1);
+  return L;
+}
 function placeExtras(A, o, L) {
   o = o || {};
   const screensWant = Array.isArray(o.screens) ? o.screens : [];
@@ -458,6 +503,7 @@ function placeExtras(A, o, L) {
   const placed = Array.isArray(L.screens) ? L.screens : [];        // the glass layout's own (G2808)
   L.screens = placed.slice(); L.breakers = { row: [], pitch: CB_PITCH }; L.extraOverflow = [];
   placeGear(A, o, L);                                               // GEAR-LEVER: before the GPS and the breakers
+  placeGearUnder(A, o, L);                                          // WS-495: a full plate's, under its lower edge
   if (!screensWant.length && !cbWant.length) return L;
   const F = A && A.face ? A.face : null;
   const KO = Array.isArray(A && A.keepOut) ? A.keepOut : [];
@@ -1558,7 +1604,7 @@ function paintAtlas(g, faces, units, o) {
   }
 }
 
-const API = { UNITS, FACES, REST, scaleOf, angleOf, angleOfDisp, layout, placeExtras, placeGear, gearLamps, GEAR_GATE, GEAR_LAMP_DX, GEAR_LAMP_R, ATLAS_W, ATLAS_H, SLOT, COLS, slotRect, faceUV,
+const API = { UNITS, FACES, REST, scaleOf, angleOf, angleOfDisp, layout, placeExtras, placeGear, placeGearUnder, GEAR_UNDER, gearLamps, GEAR_GATE, GEAR_LAMP_DX, GEAR_LAMP_R, ATLAS_W, ATLAS_H, SLOT, COLS, slotRect, faceUV,
               PAINT, paintAtlas, postIrrAt, D_BIG, D_SMALL, GAP, niceStep, dispToSI };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.PANEL_GEN = API;

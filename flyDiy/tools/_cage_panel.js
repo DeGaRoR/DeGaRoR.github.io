@@ -2562,8 +2562,28 @@ function build(parent, A, P, pilotX) {
   }
   // ---- GEAR-LEVER: the gear selector and its lamps (L.gear: placed by PANEL_GEN.placeGear, on the plate always)
   if (L.gear) {
-    const gg = standOn(L.gear.x, L.gear.y, 0.03);
-    gg.name = 'edSwitch_gear';                         // the shed's click finds it (G305)
+    const gs = standOn(L.gear.x, L.gear.y, 0.03);
+    gs.name = 'edSwitch_gear';                         // the shed's click finds it (G305)
+    let gg = gs;
+    // WS-495: A FULL PLATE'S SELECTOR, in its add-on box under the plate's lower edge (PANEL_GEN.placeGearUnder): the
+    // flange on the plate's foot with three pan heads, the box's top, cheeks and bottom, its face 30 mm out toward the
+    // pilot carrying the gate, the lever and the lamps exactly as the plate would (the same unit, the same law)
+    const U = L.gear.under;
+    if (U) {
+      const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1], T = 0.0015;
+      const xc = (U.x0 + U.x1) / 2, hw = (U.x1 - U.x0) / 2, yc = -0.003 - U.h / 2;
+      const ub = K.Bag(), us = K.Bag();
+      K.boxIn(ub, [xc, 0.5 * U.fl - 0.002, -0.0022], [hw, 0.5 * U.fl, T / 2], X, Y, Z);              // the flange
+      for (const sx of [-0.6 * hw, 0, 0.6 * hw]) K.revolve(us, [xc + sx, U.fl - 0.008, -0.003], [0, 0, -1], [[0.0033, 0], [0.0031, 0.0010], [0.0015, 0.0019], [0, 0.0020]], 12, true);
+      K.boxIn(ub, [xc, -0.0015, -U.d / 2 - 0.001], [hw, T / 2, U.d / 2 + 0.001], X, Y, Z);           // the top
+      K.boxIn(ub, [xc, -0.003 - U.h, -U.d / 2], [hw, T / 2, U.d / 2], X, Y, Z);                      // the bottom
+      for (const sx of [-1, 1]) K.boxIn(ub, [xc + sx * (hw - T / 2), yc, -U.d / 2], [T / 2, U.h / 2 + 0.0015, U.d / 2], X, Y, Z);   // the cheeks
+      K.boxIn(ub, [xc, yc, -U.d], [hw, U.h / 2, T / 2], X, Y, Z);                                    // the face
+      ub.mesh(gs, matFor('barrel')); us.mesh(gs, matFor('screw'));
+      gg = new THREE.Group();
+      gg.position.set(0, yc, -U.d - T / 2);
+      gs.add(gg);
+    }
     {
       const sb = UVBag(aoMaterial());
       aoDiscInto(sb, 0, 0, 0, 0.024);
