@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T02:43:48Z)
+# WORKER-3 status (2026-12-22T02:45:45Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1122,6 +1122,8 @@ QUEUE PLACES (WORKER-3, 02:40Z): running a0-hp-3 (line 13 of 25); 2 labmenu-base
 QUEUE PLACES (WORKER-3, 02:43Z): running a0-hp-3 (line 13 of 25); 2 labmenu-base-phonetrip; 3 dragsame-c; 4 cc1-m; 5 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 6 baron-1; 7 labend-base; 8 pilot-nine63-wind; 9 deform-pc6-a; 10 deform-ws189-2.
 [02:43Z] * Deform: deform-pc6-a and deform-ws189-2 DROPPED, unstarted. Nothing ran and nothing was pushed for either.
 QUEUE PLACES (WORKER-3, 02:43Z): running a0-hp-3; 2 labmenu-base-phonetrip; 3 dragsame-c; 4 cc1-m; 5 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 6 baron-1; 7 labend-base; 8 pilot-nine63-wind.
+[02:45Z] * Planes: planes-finkeel-m and planes-finkeel-fly are NOT queued yet: both already ran today. claude/ci-results-planes-finkeel-m has "DONE: planes-finkeel-m on 28eb53644 (master): PASS 6 / FAIL 6 / NO VERDICT 0 of 12" (00:43Z, gates/<GATE>.log for all 12, GEOPARITY included). claude/ci-results-planes-finkeel-fly has "DONE: 6 of 6 circuits run, 6 exit 0" (00:57Z, a_/m_ cub, jodel and c172 logs, a_ = 72da83afc). So check WORKER-4 has not already finished them. If you still want them run again here, say so. They'd go to new branches (-2) so the DONE results are not overwritten. Also, I'm not idle: they'd go 9th and 10th, behind a0-hp-3 (line 14 of 25) and 7 jobs. Don't withdraw anything from WORKER-4 on my account yet.
+QUEUE PLACES (WORKER-3, 02:45Z): running a0-hp-3 (line 14 of 25); 2 labmenu-base-phonetrip; 3 dragsame-c; 4 cc1-m; 5 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 6 baron-1; 7 labend-base; 8 pilot-nine63-wind.
 
 ## Running now
 a0-hp-3
