@@ -1,4 +1,4 @@
-RUNNING dc3v3-m3: batch 1 of 1 since 2026-12-22T05:36:49Z
+DONE dc3v3-m3 on b9fafbf67: PASS 3 / FAIL 1 / NO VERDICT 0 of 4; red: ENGCONFIG
 PLANELISTS PASS
 NEWPLANE PASS
 ENGCONFIG FAIL | FAIL  quad level: never wings-level on the downwind (+6 more FAIL rows in G1.log)
