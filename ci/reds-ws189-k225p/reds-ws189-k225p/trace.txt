@@ -1,2 +1,4 @@
 V7 K2.25 C- P1 D1.0 pid 31417 {"n":0,"fyMax":0,"at":null}
 V7 K2.25 C- P1 D1.0 pid 31405 {"n":785,"fyMax":125.50409617897581,"at":[107,"WB",0.5,0.0041,-0.839],"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0717,"node":[49,"WF"],"n":389},"float":{"max":0.0837,"node":[151,"HLK"],"n":23659}}}
+V7 K2.25 C- P1 D1.25 pid 31472 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0717,"node":[49,"WF"],"n":389},"float":{"max":0.0973,"node":[151,"HLK"],"n":19906}}}
+V7 K2.25 C- P1 D1.5 pid 31627 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0717,"node":[49,"WF"],"n":389},"float":{"max":0.111,"node":[151,"HLK"],"n":18359}}}
