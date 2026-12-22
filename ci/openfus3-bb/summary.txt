@@ -1,0 +1,3 @@
+DONE openfus3-bb: the last run (master gen + parts, BUGBATCH --only ws006) exit 1 - every GATE line and row word for word in run.log
+
+ref 507efd00fc2d2b404afe60a451089fc5fbeef6a5 (claude/garage-openfus-3), no build. Your command as sent, side-run beside the box queue. tools/_cage_gen.js and _cage_parts.js replaced in the worktree only (from b9fafbf67), never committed.

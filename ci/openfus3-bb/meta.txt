@@ -1,0 +1,11 @@
+origin/master b9fafbf67 (fetched at job start)
+job: openfus3-bb
+ref: 507efd00fc2d2b404afe60a451089fc5fbeef6a5
+sha: 507efd00fc2d2b404afe60a451089fc5fbeef6a5
+start: 2026-12-22T05:36:59Z
+nproc: 4
+node: v22.23.5
+cmd: mkdir -p ci/openfus3-bb; cd flyDiy && node --max-old-space-size=4096 tools/_bugbatch_check.js ; node --max-old-space-size=4096 tools/_parts_check.js ; node --max-old-space-size=4096 tools/_edbugs_check.js ; node --max-old-space-size=4096 tools/_design_check.js ; echo "=== MASTER GEN + PARTS (ws006 must be red) ===" ; git show b9fafbf67:flyDiy/tools/_cage_gen.js > tools/_cage_gen.js && git show b9fafbf67:flyDiy/tools/_cage_parts.js > tools/_cage_parts.js && node --max-old-space-size=4096 tools/_bugbatch_check.js --only ws006; r2=$?; cd ..; printf "%s\n\n%s\n" "DONE openfus3-bb: the last run (master gen + parts, BUGBATCH --only ws006) exit $r2 - every GATE line and row word for word in run.log" "ref 507efd00fc2d2b404afe60a451089fc5fbeef6a5 (claude/garage-openfus-3), no build. Your command as sent, side-run beside the box queue. tools/_cage_gen.js and _cage_parts.js replaced in the worktree only (from b9fafbf67), never committed." > ci/openfus3-bb/summary.txt
+exit: 0
+end: 2026-12-22T05:39:14Z
+out: claude/ci-results-openfus3-bb (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
