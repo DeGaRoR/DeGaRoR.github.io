@@ -588,3 +588,9 @@ GATE TAKEOFF: FAIL
 [run_gates] 19/22 jobs done · running SLOPE 113 s
 [run_gates] 20/22 jobs done · running PILOTMATRIX 27 s
 [run_gates] 20/22 jobs done · running PILOTMATRIX 57 s
+[run_gates] 20/22 jobs done · running PILOTMATRIX 87 s
+[run_gates] 20/22 jobs done · running PILOTMATRIX 117 s
+[run_gates] 20/22 jobs done · running PILOTMATRIX 147 s
+[run_gates] 20/22 jobs done · running PILOTMATRIX 177 s
+[run_gates] 20/22 jobs done · running PILOTMATRIX 207 s
+[run_gates] 20/22 jobs done · running PILOTMATRIX 237 s
