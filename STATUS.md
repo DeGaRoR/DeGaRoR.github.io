@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-22T08:32:19Z
+2026-12-22T08:52:22Z
 RUNNING: a0-rt-fix-2 since 08:27Z (side A c4c17a7b0, then side B master 8dec759d6; 10 gates each, --jobs=2; then pl-k13-b)
 QUEUE PLACES: 1 a0-boathull-c2 (A0 Integration, for A0-BOAT; 56c3c2720, build + 16 gates twice: the card, then master's _cage_join.js laid over; a0- first) / 2 pl-k13-b (* Perf Lead; 0c5de9a36, 5 gates twice: K3 default and K1 FLYDIY_AEROSTEP=1; a pl- job, first after the running job) / 3 agleg-1 (A0 Integration, the A0 angled-leg fork; 165b22a63, 5 gates with the addendum, reds again on master; where A0's jobs go) / 4 skis-b2 (A0 Integration, A0-SKIS; 1124e1bc0, build + 5 gates; moved up at A0 Integration's order, ahead of cards-b2) / 5 cards-b2 (A0 Integration, for A0: DC-3 v3 + Skymaster; cf787ec64, build + 30 DMG gates; moved up at A0 Integration's word) / 6 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built) / 7 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min) / 8 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 9 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 10 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates) / 11 labback-3 (* Pilot; 487066681, 10 gates, no build; replaces labback-1) / 12 nine63-c (* Pilot; b7f1c9398, build + 18 gates; after labback-3)
-PROGRESS (refreshed every 20 min while a job runs): a0-rt-fix-2 at 08:32Z: [run_gates] 8/10 jobs done · running POSEHIDDEN 300 s
+PROGRESS (refreshed every 20 min while a job runs): a0-rt-fix-2 at 08:52Z: [run_gates] 1/10 jobs done · running POSEHIDDEN 270 s, UISMOKE-PHONEFLY 51 s
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
