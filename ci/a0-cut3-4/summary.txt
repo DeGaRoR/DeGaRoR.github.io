@@ -100,9 +100,13 @@ DMGINST PASS
 RODROW PASS
 JOIN PASS
 COVERIDLE PASS
-GARAGERES PENDING (not printed yet)
+GARAGERES PASS
 LINKFLEX PENDING (not printed yet)
-JOINPARITY PENDING (not printed yet)
+JOINPARITY FAIL  ((exit code 1))
+         (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 COVERBOOT PENDING (not printed yet)
 ROCKMAP PENDING (not printed yet)
 COVERBLOCKS PENDING (not printed yet)
@@ -126,7 +130,7 @@ DMGCRASHUI PENDING (not printed yet)
 PHONETRIP PENDING (not printed yet)
 DMGUPLOAD PENDING (not printed yet)
 
-totals: 89 PASS, 3 FAIL, 0 NO VERDICT, 0 SKIPPED, 25 PENDING (run still going) of 117
+totals: 90 PASS, 4 FAIL, 0 NO VERDICT, 0 SKIPPED, 23 PENDING (run still going) of 117
 
 PHONETAP SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
 PRECISE SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
