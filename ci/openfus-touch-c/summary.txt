@@ -1,57 +1,76 @@
 RUNNING (partial log)
-ARCHETYPES NO VERDICT (no section in the log: not run or cut)
-BENCH NO VERDICT (no section in the log: not run or cut)
-BENCHREPORT NO VERDICT (no section in the log: not run or cut)
-BUGBATCH NO VERDICT (no section in the log: not run or cut)
-CLOUD NO VERDICT (no section in the log: not run or cut)
-DESIGN NO VERDICT (no section in the log: not run or cut)
-EDBUGS NO VERDICT (no section in the log: not run or cut)
-ENERGY NO VERDICT (no section in the log: not run or cut)
-ENGCONFIG NO VERDICT (no section in the log: not run or cut)
-ENGUNITS NO VERDICT (no section in the log: not run or cut)
-FIT NO VERDICT (no section in the log: not run or cut)
-FLOATKIT NO VERDICT (no section in the log: not run or cut)
-FRAMES NO VERDICT (no section in the log: not run or cut)
-GEAR NO VERDICT (no section in the log: not run or cut)
-DMGGEAR NO VERDICT (no section in the log: not run or cut)
-INSTANTREL NO VERDICT (no section in the log: not run or cut)
-JOINPARITY NO VERDICT (no section in the log: not run or cut)
-KNIFE NO VERDICT (no section in the log: not run or cut)
-LIVERY10 NO VERDICT (no section in the log: not run or cut)
-LIVERY NO VERDICT (no section in the log: not run or cut)
-LIVERYREACH NO VERDICT (no section in the log: not run or cut)
-LIVERYSTROKE NO VERDICT (no section in the log: not run or cut)
-LIVERYTEXT NO VERDICT (no section in the log: not run or cut)
-LIVERYSTICKERS NO VERDICT (no section in the log: not run or cut)
-MEDIA NO VERDICT (no section in the log: not run or cut)
-NACLAG NO VERDICT (no section in the log: not run or cut)
-NODUMMY NO VERDICT (no section in the log: not run or cut)
-PANEL NO VERDICT (no section in the log: not run or cut)
-PARKED NO VERDICT (no section in the log: not run or cut)
-PARTS NO VERDICT (no section in the log: not run or cut)
-PODEDITOR NO VERDICT (no section in the log: not run or cut)
-PROCURE NO VERDICT (no section in the log: not run or cut)
-QUADWIN NO VERDICT (no section in the log: not run or cut)
-REFBLOCK NO VERDICT (no section in the log: not run or cut)
-REFLOCK NO VERDICT (no section in the log: not run or cut)
-SAVE NO VERDICT (no section in the log: not run or cut)
-SEATS NO VERDICT (no section in the log: not run or cut)
-SPITFIX NO VERDICT (no section in the log: not run or cut)
-STARTER NO VERDICT (no section in the log: not run or cut)
+ARCHETYPES FAIL [4 shards: PASS PASS FAIL FAIL] | first failing line: FAIL   Caravan-alike: the circuit completes — null
+  FAIL rows (4), word for word:
+    FAIL   Caravan-alike: the circuit completes — null
+    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+    FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+    FAIL   LS4-alike: the circuit completes — capsized
+BENCH PASS
+BENCHREPORT PASS
+BUGBATCH PASS
+CLOUD PASS
+DESIGN PASS
+EDBUGS PASS
+ENERGY PASS
+ENGCONFIG FAIL | first failing line: FAIL  quad level: never wings-level on the downwind
+  FAIL rows (7), word for word:
+    FAIL  quad level: never wings-level on the downwind
+    FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+    FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+    FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+    FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+    FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+    FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+ENGUNITS NO VERDICT (ETIMEDOUT/kill (CUT))
+FIT PASS
+FLOATKIT PASS
+FRAMES PASS
+GEAR PASS
+DMGGEAR NO VERDICT (ETIMEDOUT/kill (CUT))
+INSTANTREL PASS [3 shards: PASS PASS PASS]
+JOINPARITY FAIL | first failing line: FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+  FAIL rows (3), word for word:
+    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+KNIFE PASS
+LIVERY10 PASS
+LIVERY PASS
+LIVERYREACH PASS
+LIVERYSTROKE PASS
+LIVERYTEXT PASS
+LIVERYSTICKERS PASS
+MEDIA PASS
+NACLAG PASS
+NODUMMY PASS
+PANEL PASS
+PARKED NO VERDICT (ETIMEDOUT/kill (CUT))
+PARTS PASS
+PODEDITOR PASS
+PROCURE PASS
+QUADWIN PASS
+REFBLOCK PASS
+REFLOCK PASS
+SAVE PASS
+SEATS PASS
+SPITFIX PASS
+STARTER PASS
 SUBSTEP PASS
-TECH NO VERDICT (no section in the log: not run or cut)
-WEARTAB NO VERDICT (no section in the log: not run or cut)
-WEATHER NO VERDICT (no section in the log: not run or cut)
-BUILD NO VERDICT (no section in the log: not run or cut)
-SKINMAT NO VERDICT (no section in the log: not run or cut)
-ROLLANIM NO VERDICT (no section in the log: not run or cut)
-SIMWORKER NO VERDICT (no section in the log: not run or cut)
+TECH PASS
+WEARTAB PASS
+WEATHER PASS
+BUILD PASS
+SKINMAT PASS
+ROLLANIM PASS
+SIMWORKER PASS
 INSTANT NO VERDICT (no section in the log: not run or cut)
 
-TOTALS: 1 PASS, 0 FAIL, 47 NO VERDICT, 0 SKIPPED (of 48)
+TOTALS: 41 PASS, 3 FAIL, 4 NO VERDICT, 0 SKIPPED (of 48)
 
 Log section lines:
 ### node flyDiy/tools/build.js (uncommitted)
 ### build exit 0
 ### SKIPPED-BROWSER: PRECISE (plane_shot.js -> headless Chromium), SHEETWORKER (drives Chrome: b.ev). ROLLANIM (a row bounded at 200 us of wall clock) and SIMWORKER (real-time frames, a stall window of 1.0-1.6 s of wall clock) RUN (the list is pre-classified), but those rows depend on this shared machine. INSTANT (~10 GB) runs alone after the rest, so it cannot overlap another big gate.
 ### GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --no-build --only=ARCHETYPES,BENCH,BENCHREPORT,BUGBATCH,CLOUD,DESIGN,EDBUGS,ENERGY,ENGCONFIG,ENGUNITS,FIT,FLOATKIT,FRAMES,GEAR,DMGGEAR,INSTANTREL,JOINPARITY,KNIFE,LIVERY10,LIVERY,LIVERYREACH,LIVERYSTROKE,LIVERYTEXT,LIVERYSTICKERS,MEDIA,NACLAG,NODUMMY,PANEL,PARKED,PARTS,PODEDITOR,PROCURE,QUADWIN,REFBLOCK,REFLOCK,SAVE,SEATS,SPITFIX,STARTER,SUBSTEP,TECH,WEARTAB,WEATHER,BUILD,SKINMAT,ROLLANIM,SIMWORKER
+### run_gates exit 1
+### GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=1 --no-build --only=INSTANT
