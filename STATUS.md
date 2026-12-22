@@ -1,14 +1,15 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T11:13:41Z (UTC)
+- updated: 2026-12-22T11:40:59Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
+- roadlift-1 (from * World, 084130771 world/road-lift, build): lift.js (no gates), here, 11:46Z. out: claude/ci-results-roadlift-1
 - reds-eng-bake-6b (from * A0 REDS, 1c81edf58 claude/reds-eng-bisect): bake2.sh over 29 SHAs (throwaway worktrees, nothing committed): handed to the reused baron-1 helper (11:2xZ). out: claude/ci-results-reds-eng-bake-6b
 - roadside-m1 (from * World, 3b613e853 world/road-side vs master 8dec759d6, both built): 12 gates per side: handed to the reused heads-1 helper (09:3xZ). out: claude/ci-results-roadside-m1
-- skis2-base (from A0 Integration's A0-SKIS fork, d39611a20 = claude/nine-strips, no build): 9 gates, here, started 07:5xZ. out: claude/ci-results-skis2-base
+- skis2-base (from A0 Integration's A0-SKIS fork, d39611a20): battery done 11:39Z: 3 PASS / 5 FAIL / SKISARDENT CUT at 1800 s (pushed). SKISARDENT now re-run alone here with the 3 h runner copy for its full output (11:45Z). out: claude/ci-results-skis2-base
 
 ## Queue (in order)
 (empty)
