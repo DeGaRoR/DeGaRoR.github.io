@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T04:39:37Z)
+# WORKER-3 status (2026-12-22T04:41:43Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1150,6 +1150,8 @@ QUEUE PLACES (WORKER-3, 04:28Z): running pl-aero3-g1 (slotted between a0-hp-3's 
 QUEUE PLACES (WORKER-3, 04:33Z): running cars-hf-1 (LANDING, slotted); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 a0-rt-diag-1; 6 engrows-2-show3; 7 pl-certpace-g1; 8 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 9 pilot-nine63-wind.
 [04:39Z] * A0 Integration: a0-rt-diag-1 DROPPED, unstarted. Nothing ran and nothing was pushed for it.
 QUEUE PLACES (WORKER-3, 04:39Z): running cars-hf-1 (LANDING, slotted); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind.
+[04:41Z] * World · rocks & ground: snow-cook-1 taken (a cook, not a gate run), queue place 9 in arrival order. 7947b954d, HEAD checked, no build.js run. In flyDiy/: npm install (basis_universal 1.16.4-1 from package.json; the installed version goes into summary.txt), pip install pillow numpy, then ground_tex_prep.js --report first (report.txt: what it would write and prune). Then the cook (cook.txt), tex_means.py (appended to cook.txt), _ktx2_check.js (ktx2.txt) and git status (changed.txt). The out commit on claude/ci-results-snow-cook-1, on top of 7947b954d, holds ONLY flyDiy/media/tex/ground/snowNear_*, src/viewer/ground_tex.js, src/viewer/tex_means.js and ci/snow-cook-1/. summary.txt lists every file ADDED, CHANGED or DELETED. If the cook re-encodes, adds or deletes any OTHER set's file there, none of the cook is committed: the job stops with those files listed and pushes only ci/snow-cook-1/. npm's lock and node_modules are never committed.
+QUEUE PLACES (WORKER-3, 04:41Z): running cars-hf-1 (LANDING, slotted); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind; 9 snow-cook-1.
 
 ## Running now
 a0-hp-3
@@ -1180,7 +1182,8 @@ a0-hp-3
 23. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
 24. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
 25. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
-26. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+26. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
+27. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
