@@ -1,0 +1,172 @@
+tools/flight_core.js (5226.1 KB), index.html (21227.7 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f813e93aaf13 (496 named inputs), 2581 ms
+tools/flight_core.js (5226.1 KB), index.html (21227.7 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f813e93aaf13 (496 named inputs), 2374 ms
+[run_gates] 0/8 jobs done · running GARAGERES 30 s, UISMOKE 30 s
+[run_gates] 0/8 jobs done · running GARAGERES 60 s, UISMOKE 60 s
+[run_gates] 0/8 jobs done · running GARAGERES 90 s, UISMOKE 90 s
+[run_gates] 0/8 jobs done · running GARAGERES 120 s, UISMOKE 120 s
+[run_gates] 0/8 jobs done · running GARAGERES 150 s, UISMOKE 150 s
+[run_gates] 0/8 jobs done · running GARAGERES 180 s, UISMOKE 180 s
+=== UISMOKE ===
+G1090 the top bar holds one size over 47 texts (29 phase labels): desktop 540 x 143, desktop small 448 x 76, phone screen x 132, phone small screen x 76; the pilot's area 35 px, two lines clamped + the plan line
+ran app block: raf x1997, handlers wired: _ce1002 _ce1008 _ce1015 _ce1019 _ce102 _ce1023 _ce1027 _ce1031 _ce1035 _ce1039 _ce1043 _ce1047 _ce105 _ce1051 _ce1055 _ce1061 _ce1065 _ce1069 _ce1072 _ce1078 _ce108 _ce1081 _ce1082 _ce1083 _ce1086 _ce1096 _ce1097 _ce1101 _ce1104 _ce111 _ce1115 _ce1123 _ce1126 _ce1132 _ce1136 _ce114 _ce1142 _ce1146 _ce1150 _ce1154 _ce1158 _ce1166 _ce1172 _ce1175 _ce1182 _ce1183 _ce1187 _ce1188 _ce1189 _ce1190 _ce1191 _ce1192 _ce1212 _ce1217 _ce1218 _ce1219 _ce1220 _ce1221 _ce1224 _ce1228 _ce1232 _ce1236 _ce124 _ce1240 _ce1244 _ce1248 _ce1252 _ce1256 _ce1260 _ce1265 _ce1266 _ce1267 _ce1270 _ce1274 _ce1278 _ce1282 _ce1289 _ce1292 _ce1297 _ce1298 _ce1300 _ce1301 _ce1302 _ce1305 _ce1309 _ce1313 _ce1317 _ce1323 _ce1330 _ce1334 _ce1338 _ce1342 _ce1346 _ce1350 _ce1354 _ce1358 _ce1362 _ce1366 _ce1370 _ce1376 _ce1380 _ce1384 _ce1387 _ce1393 _ce1396 _ce1397 _ce1398 _ce1401 _ce1411 _ce1412 _ce1416 _ce1419 _ce1427 _ce143 _ce1432 _ce1433 _ce1434 _ce1435 _ce1436 _ce1437 _ce1438 _ce1439 _ce1441 _ce1444 _ce1446 _ce1450 _ce1451 _ce1452 _ce1453 _ce1454 _ce1459 _ce1461 _ce1465 _ce1471 _ce1475 _ce1480 _ce1481 _ce1483 _ce1484 _ce1487 _ce1491 _ce1495 _ce1499 _ce1503 _ce1507 _ce1511 _ce1515 _ce1526 _ce1530 _ce1534 _ce1538 _ce1546 _ce1552 _ce1555 _ce1559 _ce1567 _ce1572 _ce1573 _ce1574 _ce1575 _ce1576 _ce1577 _ce1578 _ce1579 _ce1581 _ce1584 _ce1586 _ce159 _ce1590 _ce1591 _ce1592 _ce1593 _ce1594 _ce1599 _ce1601 _ce1623 _ce1629 _ce1633 _ce164 _ce1641 _ce1644 _ce1655 _ce1659 _ce1663 _ce1671 _ce1674 _ce1685 _ce1689 _ce1693 _ce1701 _ce1704 _ce1708 _ce1719 _ce1723 _ce1727 _ce1735 _ce1738 _ce1742 _ce1753 _ce1761 _ce1762 _ce1765 _ce1774 _ce1782 _ce1785 _ce1789 _ce180 _ce1800 _ce1804 _ce1808 _ce1816 _ce1819 _ce1830 _ce1834 _ce185 _ce201 _ce206 _ce222 _ce227 _ce243 _ce248 _ce264 _ce269 _ce288 _ce307 _ce326 _ce34 _ce345 _ce364 _ce383 _ce39 _ce402 _ce421 _ce444 _ce463 _ce486 _ce497 _ce505 _ce508 _ce514 _ce518 _ce524 _ce528 _ce532 _ce536 _ce540 _ce548 _ce55 _ce554 _ce557 _ce564 _ce565 _ce570 _ce573 _ce578 _ce579 _ce581 _ce582 _ce585 _ce589 _ce593 _ce597 _ce60 _ce603 _ce610 _ce614 _ce618 _ce622 _ce626 _ce630 _ce634 _ce638 _ce642 _ce646 _ce650 _ce656 _ce660 _ce664 _ce667 _ce673 _ce676 _ce677 _ce678 _ce681 _ce691 _ce692 _ce696 _ce699 _ce707 _ce712 _ce713 _ce714 _ce715 _ce716 _ce717 _ce718 _ce719 _ce721 _ce724 _ce726 _ce730 _ce731 _ce732 _ce733 _ce734 _ce739 _ce74 _ce741 _ce75 _ce76 _ce763 _ce769 _ce77 _ce777 _ce778 _ce78 _ce783 _ce786 _ce79 _ce792 _ce797 _ce80 _ce801 _ce805 _ce809 _ce81 _ce813 _ce817 _ce821 _ce825 _ce829 _ce833 _ce837 _ce84 _ce841 _ce845 _ce848 _ce856 _ce859 _ce87 _ce870 _ce878 _ce879 _ce882 _ce891 _ce90 _ce902 _ce910 _ce913 _ce919 _ce923 _ce929 _ce93 _ce933 _ce937 _ce941 _ce945 _ce953 _ce959 _ce96 _ce962 _ce969 _ce970 _ce975 _ce978 _ce983 _ce984 _ce986 _ce987 _ce99 _ce990 _ce994 _ce998 bAP bArrivalHangar bArrivalKeep bBring bEdit bGo bHangar2 bLog bMood bPause bReset bSkin bSkip bWhy edClose flLine mm pfdFold selAc selCond selDest selPersona selPilot tabBench tabDesign
+GATE UISMOKE: PASS
+=== GARAGERES ===
+PASS the way back (#bHangar2) reaches the garage
+PASS the garage keeps its resolution after the way back (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5 on laptop, buffer 300x150)
+GATE GARAGERES: PASS
+=== BOOT ===
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+GATE BOOT: PASS
+=== GARAGEFIRST ===
+  ok   5d no step ran twice and none was skipped by the join
+  ok   5e the picture's hold is released when the join ends
+GATE GARAGEFIRST: PASS
+[run_gates] 4/8 jobs done · running GARAGEBUGS 9 s, BUILD 1 s
+=== BUILD ===
+  ok     the clock, the date and the run all ride the save envelope
+
+GATE BUILD: PASS
+=== EDBUGS ===
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+[run_gates] 7/8 jobs done · running GARAGEBUGS 39 s
+[run_gates] 7/8 jobs done · running GARAGEBUGS 69 s
+=== GARAGEBUGS ===
+  ok   WS-129: a build saved with the old 'strut foot' row draws the same  (4 drawn, the worst foot at 0.580 of a limit)
+  ok   WS-129: without the pick, nothing moves (a mid wing's fuselage struts stay under GEN_RULES.strutMinOffset - WS-128, parked)  (0 drawn, frame cantilever box)
+GATE GARAGEBUGS: PASS
+=== COMMITHYGIENE ===
+note: 6 commit(s) since origin/master (merge-base b9fafbf67)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+UISMOKE   PASS   200.8 s
+GARAGERES PASS   208.8 s
+BOOT      PASS     0.1 s
+GARAGEFIRST PASS     0.2 s
+BUILD     PASS     2.2 s
+EDBUGS    PASS     3.1 s
+GARAGEBUGS PASS    77.6 s
+COMMITHYGIENE PASS     1.2 s
+total            494.0 s
+wall             278.5 s  (jobs 2)
+
+BATTERY: PASS
+  == dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+  pick rows: canopy(select) canClear(check) certCat(select) wingOn(check) gearOn(check) crewOn(check) aeroNose(check) hullOn(check) cowlLoops(step) noseJointOn(check) cpOpen(check) glazeOn(check) glazeMat(select) wsToWaist(check) bubble(check) paxWinShape(select) paxWinProj(check) win2N(step) win3N(step) winPilotPanel(check) skylight(check) doorOn(check) seatType(select) seatLayout(check) paxSeatType(select) ctlRuns(check) ctlStick(select) ctlThr(select) ctlPed(select) consoleOn(check) flapCtl(check) floorOn(check) intDash(check) dashHood(check) dashStyle(check) dashLegs(select) shoulderOn(check) shoulderRun(check) hdlOn(check) wallTrimOn(check) ohConsoleOn(check) pilOn(check) cabOcc(check) cabWho(select) pilHandsApart(check) paxFeetOn(check) lightOn(check) lightSw(check) li_navFit(check) li_beaconFit(check) li_taxiFit(check) li_landFit(check) li_floodFit(check) li_instrFit(check) li_pedalFit(check) li_paxFit(check) li_taxi(check) li_beacon(check) li_land(check) li_nav(check)
+  canopy         select now: whole (the sheet moved)  objects 1137/1137  same as before  (noise 3)  (156 s)
+  canClear       check  now: release plan [panel(always) cowlAft(always) ext(always); floor put back]   objects 1181/1181  same as before  (noise 3)  (138 s)
+  certCat        select now: release plan [panel(always) cowlAft(always) ext(always); floor put back]   objects 1181/1181  same as before  (noise 3)  (147 s)
+  wingOn         check  now: whole (a pick that reaches the gear)  objects 1037/1037  DIFFER 904  (noise 3)  (289 s)
+     @0 now:    Group #  # true # 0 # 0,0,1,0,0.14132,0.98996,0,0, ..@78: 0 # 0,0,1,0,0.14132,0.98996,0,0,-0.98996,0.14132,0,0,0,3.16931,0,1 #  # 
+     before: Group #  # true # 0 # 0,0,1,0,0.14132,0.98996,0,0, ..@78: 0 # 0,0,1,0,0.14132,0.98996,0,0,-0.98996,0.14132,0,0,0,3.16901,0,1 #  # 
+     @1 now:    Mesh #  # true # 0 # 0,0,1.6,0,0.22612,1.58394,0,0 ..@79: # 0,0,1.6,0,0.22612,1.58394,0,0,-1.58394,0.22612,0,0,0,3.16931,0,1 # 81927:190704:-28216.52406:-112690.80196:346876954:aCav,aStruct,normal,position:0/1332/0;1332/1008/1;2340/2880/2
+     before: Mesh #  # true # 0 # 0,0,1.6,0,0.22612,1.58394,0,0 ..@79: # 0,0,1.6,0,0.22612,1.58394,0,0,-1.58394,0.22612,0,0,0,3.16901,0,1 # 81927:190704:-28216.52406:-112690.80196:346876954:aCav,aStruct,normal,position:0/1332/0;1332/1008/1;2340/2880/2
+     @2 now:    Mesh #  # true # -1 # 0,0,1.6,0,0.22612,1.58394,0, ..@80: # 0,0,1.6,0,0.22612,1.58394,0,0,-1.58394,0.22612,0,0,0,3.16931,0,1 # 81927:190704:-28216.52406:-112690.80196:346876954:aCav,aStruct,normal,position:0/1332/0;1332/1008/1;2340/2880/2
+     before: Mesh #  # true # -1 # 0,0,1.6,0,0.22612,1.58394,0, ..@80: # 0,0,1.6,0,0.22612,1.58394,0,0,-1.58394,0.22612,0,0,0,3.16901,0,1 # 81927:190704:-28216.52406:-112690.80196:346876954:aCav,aStruct,normal,position:0/1332/0;1332/1008/1;2340/2880/2
+  gearOn         check  now: whole (a pick that reaches the gear)  objects 1057/1057  same as before  (noise 3)  (282 s)
+  crewOn         check  now: release plan [crew(crewOn) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 318/318  same as before  (noise 3)  (276 s)
+  aeroNose       check  now: whole (the sheet moved)  objects 858/858  DIFFER 725 + spec 11ab55a04b5f44ec vs da724b3ace2b2f45  (noise 3)  (350 s)
+     @0 now:    Group #  # true # 0 # 0,0,1,0,0.14152,0.98994,0,0, ..@78: 0 # 0,0,1,0,0.14152,0.98994,0,0,-0.98994,0.14152,0,0,0,3.16873,0,1 #  # 
+     before: Group #  # true # 0 # 0,0,1,0,0.14152,0.98994,0,0, ..@78: 0 # 0,0,1,0,0.14152,0.98994,0,0,-0.98994,0.14152,0,0,0,3.16892,0,1 #  # 
+     @1 now:    Mesh #  # true # 0 # 0,0,1.6,0,0.22643,1.5839,0,0, ..@77: 0 # 0,0,1.6,0,0.22643,1.5839,0,0,-1.5839,0.22643,0,0,0,3.16873,0,1 # 62320:177468:-46357.88686:-185225.6337:598301384:aCav,aStruct,normal,position:0/1332/0;1332/1008/1;2340/3072/2;
+     before: Mesh #  # true # 0 # 0,0,1.6,0,0.22643,1.5839,0,0, ..@77: 0 # 0,0,1.6,0,0.22643,1.5839,0,0,-1.5839,0.22643,0,0,0,3.16892,0,1 # 62320:177468:-46357.88686:-185225.6337:598301384:aCav,aStruct,normal,position:0/1332/0;1332/1008/1;2340/3072/2;
+     @2 now:    Mesh #  # true # -1 # 0,0,1.6,0,0.22643,1.5839,0,0 ..@78: 1 # 0,0,1.6,0,0.22643,1.5839,0,0,-1.5839,0.22643,0,0,0,3.16873,0,1 # 62320:177468:-46357.88686:-185225.6337:598301384:aCav,aStruct,normal,position:0/1332/0;1332/1008/1;2340/3072/2;
+     before: Mesh #  # true # -1 # 0,0,1.6,0,0.22643,1.5839,0,0 ..@78: 1 # 0,0,1.6,0,0.22643,1.5839,0,0,-1.5839,0.22643,0,0,0,3.16892,0,1 # 62320:177468:-46357.88686:-185225.6337:598301384:aCav,aStruct,normal,position:0/1332/0;1332/1008/1;2340/3072/2;
+  hullOn         check  now: whole (the sheet moved)  objects 1160/1160  DIFFER 1017  (noise 13)  (472 s)
+     @0 now:    Group #  # true # 0 # 0,0,1,0,0.19083,0.98162,0,0, ..@77:  0 # 0,0,1,0,0.19083,0.98162,0,0,-0.98162,0.19083,0,0,0,2.69537,0,1 #  # 
+     before: Group #  # true # 0 # 0,0,1,0,0.19083,0.98162,0,0, ..@77:  0 # 0,0,1,0,0.19083,0.98162,0,0,-0.98162,0.19083,0,0,0,2.69478,0,1 #  # 
+     @1 now:    Mesh #  # true # 0 # 0,0,1.6,0,0.30533,1.5706,0,0, ..@76:  0 # 0,0,1.6,0,0.30533,1.5706,0,0,-1.5706,0.30533,0,0,0,2.69537,0,1 # 36829:149640:-39328.39576:-157482.2562:989078243:aCav,aStruct,normal,position:0/1932/0;1932/1224/1;3156/3264/2
+     before: Mesh #  # true # 0 # 0,0,1.6,0,0.30533,1.5706,0,0, ..@76:  0 # 0,0,1.6,0,0.30533,1.5706,0,0,-1.5706,0.30533,0,0,0,2.69478,0,1 # 36829:149640:-39328.39576:-157482.2562:989078243:aCav,aStruct,normal,position:0/1932/0;1932/1224/1;3156/3264/2
+     @2 now:    Mesh #  # true # -1 # 0,0,1.6,0,0.30533,1.5706,0,0 ..@77: -1 # 0,0,1.6,0,0.30533,1.5706,0,0,-1.5706,0.30533,0,0,0,2.69537,0,1 # 36829:149640:-39328.39576:-157482.2562:989078243:aCav,aStruct,normal,position:0/1932/0;1932/1224/1;3156/3264/2
+     before: Mesh #  # true # -1 # 0,0,1.6,0,0.30533,1.5706,0,0 ..@77: -1 # 0,0,1.6,0,0.30533,1.5706,0,0,-1.5706,0.30533,0,0,0,2.69478,0,1 # 36829:149640:-39328.39576:-157482.2562:989078243:aCav,aStruct,normal,position:0/1932/0;1932/1224/1;3156/3264/2
+  cowlLoops      step   now: release plan [; floor ]   objects 1150/1150  same as before  (noise 3)  (459 s)
+  noseJointOn    check  now: whole (the sheet moved)  objects 1150/1150  same as before  (noise 3)  (496 s)
+  cpOpen         check  now: whole (the sheet moved)  objects 1146/1146  DIFFER 570  (noise 3)  (515 s)
+     @1 now:    Mesh #  # true # 0 # 0,0,1.6,0,0.28838,1.5738,0,0, ..@941: 362,0.18023,0,0,-0.18023,0.98362,0,1,0,0,0,0,0.48555,-2.64986,1]},uDecA:{value:[[1,-0.09,5.825,0.495],[11.3,1.69,2.5,0.855],[2.2,0.1,10.8,0.45],[8.2,-0.09,1.04651,1.04651],[4.95,0.
+     before: Mesh #  # true # 0 # 0,0,1.6,0,0.28838,1.5738,0,0, ..@941: 362,0.18023,0,0,-0.18023,0.98362,0,1,0,0,0,0,0.48555,-2.64987,1]},uDecA:{value:[[1,-0.09,5.825,0.495],[11.3,1.69,2.5,0.855],[2.2,0.1,10.8,0.45],[8.2,-0.09,1.04651,1.04651],[4.95,0.
+     @2 now:    Mesh #  # true # -1 # 0,0,1.6,0,0.28838,1.5738,0,0 ..@725: 362,0.18023,0,0,-0.18023,0.98362,0,1,0,0,0,0,0.48555,-2.64986,1]|uFres=1.18|uGdBox=[0,0,0,1]|uGdDim=[1,1,1,0]|uGdDustC=[0.42,0.33,0.24,0.35]|uGdMudC=[0.16,0.12,0.085,0]|uGdPbr=[0.2
+     before: Mesh #  # true # -1 # 0,0,1.6,0,0.28838,1.5738,0,0 ..@725: 362,0.18023,0,0,-0.18023,0.98362,0,1,0,0,0,0,0.48555,-2.64987,1]|uFres=1.18|uGdBox=[0,0,0,1]|uGdDim=[1,1,1,0]|uGdDustC=[0.42,0.33,0.24,0.35]|uGdMudC=[0.16,0.12,0.085,0]|uGdPbr=[0.2
+     @5 now:    Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.18023,0.9 ..@688: 362,0.18023,0,0,-0.18023,0.98362,0,1,0,0,0,0,0.48555,-2.64986,1]},uDecA:{value:[[1,-0.09,5.825,0.495],[11.3,1.69,2.5,0.855],[2.2,0.1,10.8,0.45],[8.2,-0.09,1.04651,1.04651],[4.95,0.
+     before: Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.18023,0.9 ..@688: 362,0.18023,0,0,-0.18023,0.98362,0,1,0,0,0,0,0.48555,-2.64987,1]},uDecA:{value:[[1,-0.09,5.825,0.495],[11.3,1.69,2.5,0.855],[2.2,0.1,10.8,0.45],[8.2,-0.09,1.04651,1.04651],[4.95,0.
+  glazeOn        check  now: whole (the sheet moved)  objects 1149/1149  DIFFER 1016  (noise 3)  (518 s)
+     @0 now:    Group #  # true # 0 # 0,0,1,0,0.18023,0.98362,0,0, ..@79:  # 0,0,1,0,0.18023,0.98362,0,0,-0.98362,0.18023,0,0,0,2.69398,0,1 #  # 
+     before: Group #  # true # 0 # 0,0,1,0,0.18023,0.98362,0,0, ..@79:  # 0,0,1,0,0.18023,0.98362,0,0,-0.98362,0.18023,0,0,0,2.69397,0,1 #  # 
+     @1 now:    Mesh #  # true # 0 # 0,0,1.6,0,0.28838,1.5738,0,0, ..@78:  # 0,0,1.6,0,0.28838,1.5738,0,0,-1.5738,0.28838,0,0,0,2.69398,0,1 # 56419:150576:-48161.07201:-192418.45374:697385800:aCav,aStruct,normal,position:0/1080/0;1080/2880/1;3960/14334/2
+     before: Mesh #  # true # 0 # 0,0,1.6,0,0.28838,1.5738,0,0, ..@78:  # 0,0,1.6,0,0.28838,1.5738,0,0,-1.5738,0.28838,0,0,0,2.69397,0,1 # 56419:150576:-48161.07201:-192418.45374:697385800:aCav,aStruct,normal,position:0/1080/0;1080/2880/1;3960/14334/2
+     @2 now:    Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1802 ..@93:  # 0,0,1,0,0.18023,0.98362,0,0,-0.98362,0.18023,0,0,0,2.69398,0,1 #  # 
+     before: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1802 ..@93:  # 0,0,1,0,0.18023,0.98362,0,0,-0.98362,0.18023,0,0,0,2.69397,0,1 #  # 
+  glazeMat       select now: whole (the sheet moved)  objects 1150/1150  same as before  (noise 3)  (353 s)
+  wsToWaist      check  now: whole (the sheet moved)  objects 1150/1150  DIFFER 1017  (noise 3)  (549 s)
+     @0 now:    Group #  # true # 0 # 0,0,1,0,0.18023,0.98362,0,0, ..@79:  # 0,0,1,0,0.18023,0.98362,0,0,-0.98362,0.18023,0,0,0,2.69397,0,1 #  # 
+     before: Group #  # true # 0 # 0,0,1,0,0.18023,0.98362,0,0, ..@79:  # 0,0,1,0,0.18023,0.98362,0,0,-0.98362,0.18023,0,0,0,2.69398,0,1 #  # 
+     @1 now:    Mesh #  # true # 0 # 0,0,1.6,0,0.28838,1.5738,0,0, ..@78:  # 0,0,1.6,0,0.28838,1.5738,0,0,-1.5738,0.28838,0,0,0,2.69397,0,1 # 64195:186684:-37356.44591:-149342.71117:269205741:aCav,aStruct,normal,position:0/1476/0;1476/1080/1;2556/2880/2;
+     before: Mesh #  # true # 0 # 0,0,1.6,0,0.28838,1.5738,0,0, ..@78:  # 0,0,1.6,0,0.28838,1.5738,0,0,-1.5738,0.28838,0,0,0,2.69398,0,1 # 64195:186684:-37356.44591:-149342.71117:269205741:aCav,aStruct,normal,position:0/1476/0;1476/1080/1;2556/2880/2;
+     @2 now:    Mesh #  # true # -1 # 0,0,1.6,0,0.28838,1.5738,0,0 ..@79:  # 0,0,1.6,0,0.28838,1.5738,0,0,-1.5738,0.28838,0,0,0,2.69397,0,1 # 64195:186684:-37356.44591:-149342.71117:269205741:aCav,aStruct,normal,position:0/1476/0;1476/1080/1;2556/2880/2;
+     before: Mesh #  # true # -1 # 0,0,1.6,0,0.28838,1.5738,0,0 ..@79:  # 0,0,1.6,0,0.28838,1.5738,0,0,-1.5738,0.28838,0,0,0,2.69398,0,1 # 64195:186684:-37356.44591:-149342.71117:269205741:aCav,aStruct,normal,position:0/1476/0;1476/1080/1;2556/2880/2;
+  bubble         check  now: whole (the sheet moved)  objects 1150/1150  DIFFER 429  (noise 3)  (498 s)
+     @0 now:    Group #  # true # 0 # 0,0,1,0,0.18023,0.98362,0,0, ..@79:  # 0,0,1,0,0.18023,0.98362,0,0,-0.98362,0.18023,0,0,0,2.69398,0,1 #  # 
+     before: Group #  # true # 0 # 0,0,1,0,0.18023,0.98362,0,0, ..@79:  # 0,0,1,0,0.18023,0.98362,0,0,-0.98362,0.18023,0,0,0,2.69399,0,1 #  # 
+     @1 now:    Mesh #  # true # 0 # 0,0,1.6,0,0.28838,1.5738,0,0, ..@78:  # 0,0,1.6,0,0.28838,1.5738,0,0,-1.5738,0.28838,0,0,0,2.69398,0,1 # 65075:190452:-34628.07881:-138474.7951:718893439:aCav,aStruct,normal,position:0/1476/0;1476/1080/1;2556/768/2;33
+     before: Mesh #  # true # 0 # 0,0,1.6,0,0.28838,1.5738,0,0, ..@78:  # 0,0,1.6,0,0.28838,1.5738,0,0,-1.5738,0.28838,0,0,0,2.69399,0,1 # 65075:190452:-34628.07881:-138474.7951:718893439:aCav,aStruct,normal,position:0/1476/0;1476/1080/1;2556/768/2;33
+     @2 now:    Mesh #  # true # -1 # 0,0,1.6,0,0.28838,1.5738,0,0 ..@79:  # 0,0,1.6,0,0.28838,1.5738,0,0,-1.5738,0.28838,0,0,0,2.69398,0,1 # 65075:190452:-34628.07881:-138474.7951:718893439:aCav,aStruct,normal,position:0/1476/0;1476/1080/1;2556/768/2;33
+     before: Mesh #  # true # -1 # 0,0,1.6,0,0.28838,1.5738,0,0 ..@79:  # 0,0,1.6,0,0.28838,1.5738,0,0,-1.5738,0.28838,0,0,0,2.69399,0,1 # 65075:190452:-34628.07881:-138474.7951:718893439:aCav,aStruct,normal,position:0/1476/0;1476/1080/1;2556/768/2;33
+  paxWinShape    select now: whole (the sheet moved)  objects 1150/1150  same as before  (noise 3)  (347 s)
+  paxWinProj     check  now: whole (the sheet moved)  objects 1150/1150  same as before  (noise 3)  (421 s)
+  win2N          step   now: whole (the sheet moved)  objects 1150/1150  same as before  (noise 3)  (353 s)
+  win3N          step   now: whole (the sheet moved)  objects 1150/1150  same as before  (noise 3)  (320 s)
+  winPilotPanel  check  now: whole (the sheet moved)  objects 1137/1137  DIFFER 868  (noise 3)  (500 s)
+     @0 now:    Group #  # true # 0 # 0,0,1,0,0.18023,0.98362,0,0, ..@79:  # 0,0,1,0,0.18023,0.98362,0,0,-0.98362,0.18023,0,0,0,2.69399,0,1 #  # 
+     before: Group #  # true # 0 # 0,0,1,0,0.18023,0.98362,0,0, ..@79:  # 0,0,1,0,0.18023,0.98362,0,0,-0.98362,0.18023,0,0,0,2.69398,0,1 #  # 
+     @1 now:    Mesh #  # true # 0 # 0,0,1.6,0,0.28838,1.5738,0,0, ..@78:  # 0,0,1.6,0,0.28838,1.5738,0,0,-1.5738,0.28838,0,0,0,2.69399,0,1 # 62011:178380:-44172.43589:-176639.43666:610925873:aCav,aStruct,normal,position:0/1476/0;1476/1080/1;2556/2880/2;
+     before: Mesh #  # true # 0 # 0,0,1.6,0,0.28838,1.5738,0,0, ..@78:  # 0,0,1.6,0,0.28838,1.5738,0,0,-1.5738,0.28838,0,0,0,2.69398,0,1 # 62011:178380:-44172.43589:-176639.43666:610925873:aCav,aStruct,normal,position:0/1476/0;1476/1080/1;2556/2880/2;
+     @2 now:    Mesh #  # true # -1 # 0,0,1.6,0,0.28838,1.5738,0,0 ..@79:  # 0,0,1.6,0,0.28838,1.5738,0,0,-1.5738,0.28838,0,0,0,2.69399,0,1 # 62011:178380:-44172.43589:-176639.43666:610925873:aCav,aStruct,normal,position:0/1476/0;1476/1080/1;2556/2880/2;
+     before: Mesh #  # true # -1 # 0,0,1.6,0,0.28838,1.5738,0,0 ..@79:  # 0,0,1.6,0,0.28838,1.5738,0,0,-1.5738,0.28838,0,0,0,2.69398,0,1 # 62011:178380:-44172.43589:-176639.43666:610925873:aCav,aStruct,normal,position:0/1476/0;1476/1080/1;2556/2880/2;
+  skylight       check  now: whole (the sheet moved)  objects 1150/1150  DIFFER 286  (noise 3)  (501 s)
+     @161 now:    Object3D #  # true # 0 # 0,0,1,0,0.18023,0.98362,0 ..@88: ,1,0,0.18023,0.98362,0,0,-0.98362,0.18023,0,0,-4.3119,3.73093,-0.012,1 #  # 
+     before: Object3D #  # true # 0 # 0,0,1,0,0.18023,0.98362,0 ..@88: ,1,0,0.18023,0.98362,0,0,-0.98362,0.18023,0,0,-4.3119,3.73094,-0.012,1 #  # 
+     @168 now:    Group # edCtl_brake # true # 0 # 0,0,1,0,0.18023,0 ..@97: 1,0,0.18023,0.98362,0,0,-0.98362,0.18023,0,0,-4.55344,3.64718,0.41,1 #  # 
+     before: Group # edCtl_brake # true # 0 # 0,0,1,0,0.18023,0 ..@97: 1,0,0.18023,0.98362,0,0,-0.98362,0.18023,0,0,-4.55344,3.64719,0.41,1 #  # 
+     @169 now:    Mesh #  # true # 0 # 0,0,1,0,0.18023,0.98362,0,0,- ..@85: 1,0,0.18023,0.98362,0,0,-0.98362,0.18023,0,0,-4.55344,3.64718,0.41,1 # 26:144:-0.39:-1.55243:13864:aCav,normal,position: # MeshPhysicalMaterial||dfe5ec|000000|1|false|2|true|true|f
+     before: Mesh #  # true # 0 # 0,0,1,0,0.18023,0.98362,0,0,- ..@85: 1,0,0.18023,0.98362,0,0,-0.98362,0.18023,0,0,-4.55344,3.64719,0.41,1 # 26:144:-0.39:-1.55243:13864:aCav,normal,position: # MeshPhysicalMaterial||dfe5ec|000000|1|false|2|true|true|f
+  doorOn         check  now: whole (the sheet moved)  objects 1153/1153  same as before  (noise 3)  (353 s)
+  seatType       select now: release plan [crew(seatType) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1152/1152  same as before  (noise 3)  (338 s)
+  seatLayout     check  now: release plan [crew(seatLayout) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 994/994  same as before  (noise 3)  (342 s)
+  paxSeatType    select now: release plan [crew(paxSeatType) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1138/1138  same as before  (noise 3)  (344 s)
+  ctlRuns        check  now: release plan [panel(always) cowlAft(always) ext(always); floor put back]   objects 1150/1150  same as before  (noise 3)  (307 s)
+  ctlStick       select now: release plan [crew(ctlStick) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1136/1136  same as before  (noise 3)  (323 s)
+  ctlThr         select now: release plan [crew(ctlThr) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1140/1140  same as before  (noise 3)  (352 s)
+  ctlPed         select now: release plan [crew(ctlPed) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1103/1103  same as before  (noise 3)  (324 s)
+  consoleOn      check  now: release plan [crew(consoleOn) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1146/1146  same as before  (noise 3)  (341 s)
+  flapCtl        check  now: release plan [crew(flapCtl) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1150/1150  same as before  (noise 3)  (351 s)
+  floorOn        check  now: release plan [crew(floorOn) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1146/1146  same as before  (noise 3)  (356 s)
+  intDash        check  now: whole (the sheet moved)  objects 1144/1144  DIFFER 489 + spec 6d610ada28c89a47 vs 8a62b9a3c99335fb  (noise 3)  (493 s)
+     @84 now:    Mesh #  # true # 0 # 0,0,1,0,0.98362,-0.18023,0,0, ..@85: 1,0,0.98362,-0.18023,0,0,0.18023,0.98362,0,0,-4.46201,3.87758,0.5,1 # 52:96:0.05:1.36455:14523:aCav,normal,position,uv:0/48/0;48/24/1;72/24/2 # MeshPhysicalMaterial||6f7a86|000000|
+     before: Mesh #  # true # 0 # 0,0,1,0,0.98362,-0.18023,0,0, ..@85: 1,0,0.98362,-0.18023,0,0,0.18023,0.98362,0,0,-4.46201,3.87757,0.5,1 # 52:96:0.05:1.36455:14523:aCav,normal,position,uv:0/48/0;48/24/1;72/24/2 # MeshPhysicalMaterial||6f7a86|000000|
+     @88 now:    Group # edCtl_pedalR # true # 0 # 0,0,1,0,0.18023, ..@98: 1,0,0.18023,0.98362,0,0,-0.98362,0.18023,0,0,-4.83445,3.20436,0.4,1 #  # 
+     before: Group # edCtl_pedalR # true # 0 # 0,0,1,0,0.18023, ..@98: 1,0,0.18023,0.98362,0,0,-0.98362,0.18023,0,0,-4.83445,3.20435,0.4,1 #  # 
+     @89 now:    Object3D #  # true # 0 # 0,0,1,0,0.8153,-0.57905,0 ..@87: 0,1,0,0.8153,-0.57905,0,0,0.57905,0.8153,0,0,-4.83995,3.35119,0.4,1 #  # 
+     before: Object3D #  # true # 0 # 0,0,1,0,0.8153,-0.57905,0 ..@87: 0,1,0,0.8153,-0.57905,0,0,0.57905,0.8153,0,0,-4.83995,3.35118,0.4,1 #  # 
+  dashHood       check  now: release plan [panel(always) cowlAft(always) ext(always); floor put back]   objects 1150/1150  same as before  (noise 3)  (312 s)
+  dashStyle      check  now: whole (the sheet moved)  objects 1150/1150  same as before  (noise 3)  (313 s)
+  dashLegs       select now: whole (the sheet moved)  objects 1150/1150  same as before  (noise 3)  (316 s)
+  shoulderOn     check  now: whole (the sheet moved)  objects 1137/1137  same as before  (noise 3)  (316 s)
+  shoulderRun    check  now: whole (the sheet moved)  objects 1150/1150  same as before  (noise 3)  (339 s)
+  hdlOn          check  now: whole (the sheet moved)  objects 1150/1150  same as before  (noise 3)  (339 s)
+  wallTrimOn     check  now: whole (the sheet moved)  objects 1150/1150  same as before  (noise 3)  (306 s)
+  ohConsoleOn    check  now: release plan [crew(ohConsoleOn) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1153/1153  same as before  (noise 3)  (322 s)
+  pilOn          check  now: release plan [crew(pilOn) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1060/1060  same as before  (noise 3)  (291 s)
+  cabOcc         check  now: release plan [crew(cabOcc) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1045/1045  same as before  (noise 3)  (305 s)
+  cabWho         select now: release plan [crew(cabWho) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1147/1147  same as before  (noise 3)  (328 s)
+  pilHandsApart  check  now: release plan [crew(pilHandsApart) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1150/1150  same as before  (noise 3)  (322 s)
+  paxFeetOn      check  now: release plan [panel(always) cowlAft(always) ext(always); floor put back]   objects 1150/1150  same as before  (noise 3)  (335 s)
+  lightOn        check  now: whole (a pick that reaches the gear)  objects 968/968  same as before  (293 s)
+  lightSw        check  now: release plan [crew(lightSw) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1082/1082  same as before  (noise 3)  (293 s)
+  li_navFit      check  now: release plan [crew(li_navFit) panel(always) cowlAft(always) eng(li_navFit) ext(always); floor kept; sliced access light energy]   objects 1131/1131  same as before  (noise 3)  (299 s)
+  li_beaconFit   check  now: release plan [crew(li_beaconFit) panel(always) cowlAft(always) eng(li_beaconFit) ext(always); floor kept; sliced access light energy]   objects 1133/1133  same as before  (262 s)
+  li_taxiFit     check  now: release plan [crew(li_taxiFit) panel(always) cowlAft(always) eng(li_taxiFit) ext(always); floor kept; sliced access light energy]   objects 1135/1135  same as before  (noise 3)  (248 s)
+  li_landFit     check  now: release plan [crew(li_landFit) panel(always) cowlAft(always) eng(li_landFit) ext(always); floor kept; sliced access light energy]   objects 1133/1133  same as before  (noise 3)  (249 s)
+  li_floodFit    check  now: release plan [crew(li_floodFit) panel(always) cowlAft(always) eng(li_floodFit) ext(always); floor kept; sliced access light energy]   objects 1135/1135  same as before  (noise 3)  (261 s)
+  li_instrFit    check  now: release plan [crew(li_instrFit) panel(always) cowlAft(always) eng(li_instrFit) ext(always); floor kept; sliced access light energy]   objects 1140/1140  same as before  (noise 3)  (285 s)
