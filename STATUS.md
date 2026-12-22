@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T21:03:21Z
+2026-12-22T21:05:28Z
 RUNNING: pl-edit-a-dc3 r3 since 20:54Z (46dae0de7, _instant_pick_check --builds dc3 --all, ALONE; slower per row)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3-r3 at 20:54Z: 
@@ -136,3 +136,5 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-w4-ls4b (* Deform ~20:57Z, ahead of its other jobs: the LS4's zero-stiffness modes, the other gliders' count, elevUpDuL conditioning; probe) -> helper 23 as its job 2
 - r60-cook-2 (* World ~21:00Z: world/r60-cooked d2b53141a = 46c224888 + variant B, tree identical to d1bf8da59; MAPBAKE,PARKED,PREMCOOK,COMMITHYGIENE --jobs=1 ALONE, PARKED with a 6 GB heap; master only for a red row) -> REPLACES helper 24's kept B job (message sent ~21:00Z). Helper 24 is still not started (limit): it starts on the next free slot. run_gates spawns each gate without its own heap flag, so the 6 GB goes in NODE_OPTIONS. Fallback: WORKER-4 itself after pl-edit-a-dc3 r3
 - deform-w4-ls4b DONE (helper 23, master 8dec759d6, probe only): the LS4 has NO zero-stiffness mode beyond the 6 rigid ones (also with wires slack, and on the bench), but its lowest elastic mode, the whole stab swinging on its fittings, is 8.38 1/s2 (~0.46 Hz) vs 290 (Archaeopteryx-alike n=85) and 2907 (sailPlane n=38): 35x and 347x softer. elevUpDuL: round 0's uncapped linear step goes 6.141 m along that mode; the 2 cm cap never brings it back (60 rounds, residual ~2.8e7 N), and the certificate keeps that non-converged state (the ~3.9 MN tail envelopes). The bench's NOT SOLVED = the 3.8 g solve ending in a two-round cycle, not a singular K. Only n=97 has category 'sailplane'. Helper 23 archived
+- helper 24 archived (never started); r60-cook-2 -> NEW helper 25 (session_01RorUqGHXJHNBca5Sfjeenh, 21:03Z): PENDING (no free slot: helpers 4, 8, 9, 12, 19, 20 hold the 6)
+- deform-w4-ls4c (* Deform ~21:04Z, first in its queue: the LS4's stab root ties, stabOnFin, a drawn=1 trial) -> helper 23 UNARCHIVED and sent the job: PENDING (no free slot). When a helper ends: nudge 25 first (World's came first), then 23
