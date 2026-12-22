@@ -8,3 +8,99 @@ GATE FARSLOTS: PASS
 22 checks, 0 failed
 GATE SPAWNSEAT: PASS
 [run_gates] 8/14 jobs done · running NAMES 32 s, DEFAULT 5 s
+=== DEFAULT ===
+GATE DEFAULT: PASS
+=== PWA ===
+32 checks ok
+GATE PWA: PASS
+=== LIVERYSTICKERS ===
+stol-river 0.09%; grizzly-range 0.12%; orca 0.14%; winged-prop 0.06%; midnight-valley 0.16%; northern-shield 0.23%; bear-paw 0.14%; true-north 0.09%; bull-moose 0.10%; lighthouse 0.12%; glassy-panorama 0.15%; alaska 0.08%; 76 builds held
+  153 / 153 checks
+GATE LIVERYSTICKERS: PASS
+=== FRAMES ===
+ok     IDENTITY 59 corpus items compared
+  ok     LOCALITY page: the base cage is a closed 2-manifold
+  ok     LOCALITY page: 90 row settings each move their own frame only, cage closed
+  ok     LOCALITY page: cab frame fore/aft clamped on displacement (0.210 m for a 2 m row), cage closed
+  ok     LOCALITY page: pax frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     LOCALITY page: boom frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     FOLLOW page: every frame row written at its resolved value = identical rings
+  ok     FOLLOW page: every frame row null, then at its default = identical rings
+  ok     FOLLOW page: 35 height/width rows follow (35)
+  ok     MIGRATION page: the lift drops every retired key
+  ok     MIGRATION page: the lift wrote 13 frame rows for 14 retired values (13 expected)
+  ok     MIGRATION page: a lifted file re-lifted is a fixed point
+  ok     MIGRATION page: lifted rings = the pre-chantier resolver's (12 rings; the run may re-lerp)
+  ok     LOCALITY taper3: the base cage is a closed 2-manifold
+  ok     LOCALITY taper3: 90 row settings each move their own frame only, cage closed
+  ok     LOCALITY taper3: cab frame fore/aft clamped on displacement (0.210 m for a 2 m row), cage closed
+  ok     LOCALITY taper3: pax frame fore/aft clamped on displacement (0.350 m for a 2 m row), cage closed
+  ok     LOCALITY taper3: boom frame fore/aft clamped on displacement (0.350 m for a 2 m row), cage closed
+  ok     FOLLOW taper3: every frame row written at its resolved value = identical rings
+  ok     FOLLOW taper3: every frame row null, then at its default = identical rings
+  ok     FOLLOW taper3: 35 height/width rows follow (35)
+  ok     MIGRATION taper3: the lift drops every retired key
+  ok     MIGRATION taper3: the lift wrote 16 frame rows for 14 retired values (16 expected)
+  ok     MIGRATION taper3: a lifted file re-lifted is a fixed point
+  ok     MIGRATION taper3: lifted rings = the pre-chantier resolver's (18 rings; the run may re-lerp)
+  ok     LOCALITY box: the base cage is a closed 2-manifold
+  ok     LOCALITY box: 104 row settings each move their own frame only, cage closed
+  ok     LOCALITY box: cab frame fore/aft clamped on displacement (0.210 m for a 2 m row), cage closed
+  ok     LOCALITY box: pax frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     LOCALITY box: boom frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     FOLLOW box: every frame row written at its resolved value = identical rings
+  ok     FOLLOW box: every frame row null, then at its default = identical rings
+  ok     FOLLOW box: 35 height/width rows follow (35)
+  ok     PROFILE page: straight ignores the curve rows (identity)
+  ok     PROFILE page {"frPaxEase":1}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBias":1}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBias":-1}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBulgeH":0.2}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBulgeW":-0.2}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBulgeH":-0.2,"frPaxLoops":2}: bends 4 run rings only, cage closed
+  ok     PROFILE page: one bay — inert without loops, a former loop with them
+GATE FRAMES: PASS
+=== SPITFIX ===
+FORE
+  ok     the FIREWALL-REACH floor is -2.5 m (xLE, the big box, placeDx)
+  ok     a leading edge 2.4 m ahead of the firewall flies there (-2.4)
+  ok     one 2.6 m ahead is held at the floor (-2.5)
+  ok     the Spitfire's 1.6 m ahead (the old floor's 1.2 held it) flies there
+  ok     the editor's fore / aft row reaches 3.0 m forward
+SHAFT
+  ok     the stock build is a nose engine (the fixture)
+  ok     absent and 0 resolve to no key
+  ok     shaftDy 0 builds the absent build to the bit
+  ok     the flange pair (thrust nodes, blades) rides the shaft 0.15 m up (0.360,0.360 -> 0.510,0.510)
+  ok     the thrust is applied on those nodes (refs.engine)
+  ok     the engine's own mass stays on the crank (CGE 0.360, 90.4 kg)
+  ok     the CG does not move fore / aft (only the bearers' length: 0.16 kg, -0.3 mm)
+  ok     the disc's ground clearance rises with the hub (0.300 -> 0.450 m)
+  ok     the thrust aid's line stands on the shaft (0.360 -> 0.510)
+  ok     a pusher entry drops it (the single nose mount's row)
+  ok     held to 0.4 m
+  ok     the editor's row (-0.4..0.4 m) and its default 0
+  ok     the row has its home in the parts table
+  ok     the join writes engines[0].shaftDy
+  ok     the cone, the blades, the reduction case and the flange are drawn on it
+WHEELS
+  ok     mains drawn 1.017 m ahead of the firewall fly there (was held at -0.50)
+  ok     past the FIREWALL-REACH they are held at it (-2.5)
+  ok     the frame's axles stand where the wheels are drawn (-1.000,-1.000 / -1.430,-1.430)
+  ok     the wheels 0.43 m forward move the CG -20.3 mm (the axles' 14.8 kg x 0.43 m / 463 kg = -13.8 mm; the legs and braces lengthen with them) - centimetres, not a metre
+BALLAST
+  ok     the water is billed as payload, capacity x fill (180.0 kg)
+  ok     the flown mass carries it (460 -> 675 kg: the water and its tanks)
+  ok     the aids' corners and the shakedown's envelope both answer
+  ok     every corner within 3.0 % of the chord of the envelope's (solo · full fuel 0.953/0.953, solo · reserves 0.998/0.998, full cabin · full fuel 1.000/0.953, full cabin · reserves 1.043/0.998)
+  ok     the drawn loading's corner (solo · full fuel) weighs what flies (675 / 675 kg)
+  ok     the range brackets the flown CG 0.953 (0.953 .. 0.998)
+  30 of 30 checks
+GATE SPITFIX: PASS
+=== MUDCOAT ===
+(6 s)
+GATE MUDCOAT: PASS
+=== GFXLOOK ===
+(18 ms)
+GATE GFXLOOK: PASS
+[run_gates] 11/14 jobs done · running NAMES 62 s, PRICE 18 s
