@@ -21,7 +21,7 @@ TERRAINMATCH  | FAIL                               | FAIL                       
 WATERRAMP     | PASS                               | PASS                               | 
 ASSETS        | PASS                               | PASS                               | 
 CONTACT       | FAIL                               | FAIL                               | red on both
-MEDIA         | -                                  | -                                  | 
+MEDIA         | PASS                               | PASS                               | 
 
 FRAMECOST A|   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
 FRAMECOST A|   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
