@@ -7,93 +7,32 @@ BETA           SKIPPED-BROWSER (page_rig.js)
 DMGCERTCOST    SKIPPED-BROWSER (page_rig.js)
 PHONETAP       SKIPPED-BROWSER (page_rig.js)
 
+DERIVED in batch 2: shards 6, 8 and 17 CUT at run_gates' 1800 s timeout (the box was shared with REDS probe sweeps); the other 15 shards PASS. CUT, not FAIL.
 gate verdicts  (each gate's own GATE line, every shard):
-ACCEPT         NO VERDICT (no output)
-AIDS           NO VERDICT (no output)
-ALTIPORT       NO VERDICT (no output)
-ARCHETYPES     FAIL  [PASS / PASS / FAIL (3) / FAIL (1)]
-AUDIOENG       NO VERDICT (no output)
-BENCH          PASS  [PASS]
-BOATLAB        NO VERDICT (no output)
-BRAKEDRAW      NO VERDICT (no output)
-CANDIDATES     NO VERDICT (no output)
-CLIP           NO VERDICT (no output)
-CONTRACTS      NO VERDICT (no output)
-COOL           PASS  [PASS]
 COWL           PASS  [PASS]
-CREWSEATS      NO VERDICT (no output)
-CTXRESTORE     NO VERDICT (no output)
-DERIVED        NO VERDICT - CUT (ETIMEDOUT)  [PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS]
-DESIGNCHECK    NO VERDICT (no output)
-DESIGNSIM      NO VERDICT (no output)
-DMGMEMBERS     NO VERDICT (no output)
-DMGPOD         NO VERDICT (no output)
-ECON           NO VERDICT (no output)
-ENGCONFIG      NO VERDICT (no output)
-ENGINEDIALS    NO VERDICT (no output)
-ENGUNITS       NO VERDICT (no output)
-FIN            NO VERDICT (no output)
-FLEET          NO VERDICT (no output)
-FLEX           NO VERDICT (no output)
-FREIGHT        NO VERDICT (no output)
-GEN            PASS  [PASS / PASS / PASS / PASS]
-GEOPARITY      PASS  [PASS]
-GPSFACE        NO VERDICT (no output)
-HANDLE         NO VERDICT (no output)
-HULL           NO VERDICT (no output)
+COOL           PASS  [PASS]
 JOIN           PASS  [PASS]
 JOINPARITY     NO VERDICT - no GATE line
-LEAVES         NO VERDICT (no output)
-LIVERYFRAME    NO VERDICT (no output)
-LIVERYSET      NO VERDICT (no output)
-LIVERYSTICKERS NO VERDICT (no output)
-LOAD           NO VERDICT (no output)
-MEDIA          NO VERDICT (no output)
-MISSIONFEAS    NO VERDICT (no output)
-MISSIONS       NO VERDICT (no output)
-MUDCOAT        NO VERDICT (no output)
-NACLAG         NO VERDICT (no output)
-NAMES          NO VERDICT (no output)
-NEWPLANE       NO VERDICT (no output)
-OPENORDER      NO VERDICT (no output)
-PARTS          PASS  [PASS]
-PERFBENCH      NO VERDICT (no output)
-PHONEFX        NO VERDICT (no output)
-PHONETRIP      NO VERDICT (no output)
-PILLAR         NO VERDICT (no output)
-PILOT          NO VERDICT (no output)
-PILOTCANFLY    NO VERDICT (no output)
-PLANEFICHE     NO VERDICT (no output)
-PLANELISTS     NO VERDICT (no output)
-POD            NO VERDICT (no output)
-PRICE          NO VERDICT (no output)
-PROCURE        NO VERDICT (no output)
-PROFILE        NO VERDICT (no output)
-PROPCLEAR      NO VERDICT (no output)
-QSCUT          NO VERDICT (no output)
-ROLLSND        NO VERDICT (no output)
-SIMWORKER      NO VERDICT (no output)
-SNAPSHOTS      NO VERDICT (no output)
-SPECFIX        PASS  [PASS]
-STICKERFIT     NO VERDICT (no output)
 STOL           PASS  [PASS]
-STORY          NO VERDICT (no output)
-TAILSKIN       NO VERDICT (no output)
-TAXICLEAR      NO VERDICT (no output)
-TECH           NO VERDICT (no output)
-TIPROW         NO VERDICT (no output)
+GEOPARITY      PASS  [PASS]
+BENCH          PASS  [PASS]
+DERIVED        NO VERDICT - CUT (ETIMEDOUT)  [PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS]
 UISMOKE        PASS  [PASS]
-WINGFLEX       NO VERDICT (no output)
-WINGSTRUCT     NO VERDICT (no output)
-counts: NO 66, FAIL 1, PASS 10
+ARCHETYPES     FAIL  [PASS / PASS / FAIL (3) / FAIL (1)]
+PARTS          PASS  [PASS]
+GEN            PASS  [PASS / PASS / PASS / PASS]
+SPECFIX        PASS  [PASS]
+counts: PASS 10, NO 2, FAIL 1
 
 ==== FAIL rows word for word (A) ====
+-- JOINPARITY: no GATE line
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 -- ARCHETYPES: GATE ARCHETYPES: PASS | GATE ARCHETYPES: PASS | GATE ARCHETYPES: FAIL (3) | GATE ARCHETYPES: FAIL (1)
   FAIL   Caravan-alike: the circuit completes — null
   FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
   FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
   FAIL   LS4-alike: the circuit completes — capsized
--- JOINPARITY: no GATE line
-FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
-FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
-FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+
+Batch 3, queued (not run yet): ACCEPT AIDS ALTIPORT AUDIOENG BOATLAB BRAKEDRAW CANDIDATES CLIP CONTRACTS CREWSEATS CTXRESTORE DESIGNCHECK DESIGNSIM DMGMEMBERS DMGPOD ECON ENGCONFIG ENGINEDIALS ENGUNITS FIN FLEET FLEX FREIGHT GPSFACE HANDLE HULL LEAVES LIVERYFRAME LIVERYSET LIVERYSTICKERS LOAD MEDIA MISSIONFEAS MISSIONS MUDCOAT NACLAG NAMES NEWPLANE OPENORDER PERFBENCH PHONEFX PHONETRIP PILLAR PILOT PILOTCANFLY PLANEFICHE PLANELISTS POD PRICE PROCURE PROFILE PROPCLEAR QSCUT ROLLSND SIMWORKER SNAPSHOTS STICKERFIT STORY TAILSKIN TAXICLEAR TECH TIPROW WINGFLEX WINGSTRUCT
