@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T08:18:45Z (UTC)
+- updated: 2026-12-22T08:25:30Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nine64-c (* Pilot) - d39611a2 (claude/nine-strips), no build, 18 gates (36 jobs), --jobs=2; started 2026-12-22T08:10:05Z; out claude/ci-results-nine64-c; expect several hours
-- last progress: 08:18Z [run_gates] 0/36 jobs done · running SKISFLY 510 s, RADIALDIV 510 s; totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 18 PENDING (run still going) of 18
-- queue: empty
+- running job: cockpitfix-bd (A0 Integration's cockpit fork, landing) - BRAKEDRAW,PARTS on card 32b72611f then base b9fafbf67; out claude/ci-results-cockpitfix-bd
+- last progress: 08:25Z launched. NOTE: the container restarted ~08:24Z and killed nine64-c (1/36 jobs in); it restarts from scratch after this job
+- queue: nine64-c (* Pilot; restart after cockpitfix-bd)
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
