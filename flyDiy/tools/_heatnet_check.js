@@ -19,6 +19,10 @@
 //   NO FREE WAY OUT  a cowl with a face and no outlet passes nothing through the fins (the margin 0, its limit the outlet)
 //   DETERMINISM  (5.2-9) the same card twice gives the same numbers, bit for bit
 //   OFF          GEN_RULES.heatNet false: no network in the answer, the outlet sized as before (GATE COOL holds the rest)
+//   ADVISORY     (the user 23 Dec: "advisory only for now, with the new model") GEN_RULES.heatAdvice on, heatNet off: the
+//                network's verdict rides beside today's (C.advice, the climb row's row.advice) and NO CERTIFICATE MOVES -
+//                every cooling row's level, value and words, the plaque's summary, the margins, the drag and the cockpit's
+//                needle are what they are with the advisory off and the ring and band never measured
 //   REPORT       (never ratcheted until H1c's engine data) the hot climb's margin, its limit and the cooling cdA, off and
 //                on, for the cards GATE COOL calibrates on
 //
@@ -178,6 +182,31 @@ console.log('THE FINS\' DROP PER ENGINE (H1c, 5.2-5/6: genHeatDpNeed, at the hot
   R.heatNet = true;
   const c = coolOf(defs[0][1]);
   ok(c.hot.net && c.hot.net.dpSrc === 'law' && Math.abs(c.hot.net.dpNeed - a65.dp) < 1e-9, 'the Cub\'s network runs on its A-65\'s own drop (' + (c.hot.net && Math.round(c.hot.net.dpNeed)) + ' Pa, ' + (c.hot.net && c.hot.net.dpSrc) + ')');
+}
+
+console.log('ADVISORY (heatAdvice on, heatNet off: shown, never deciding)');
+{
+  const wasA = R.heatAdvice; R.heatNet = false;
+  const strip = o => JSON.parse(JSON.stringify(o, (k, v) => k === 'advice' ? undefined : v));
+  const bare = sp => { const c = JSON.parse(JSON.stringify(sp)); if (c.cooling) { delete c.cooling.ring; delete c.cooling.band;
+    if (Array.isArray(c.cooling.units)) c.cooling.units.forEach(u => { delete u.ring; delete u.band; }); } return c; };
+  const at = { air: C.ATMOS_ISA, h: 300, pFrac: 0.75, Veas: 40, ground: false };
+  const look = (d, sp) => { const D = Object.assign({}, d, { spec: sp });
+    return { rows: C.genCoolRows(D), sum: C.genCoolSummary(D), cool: coolOf(d, sp), oil: C.genCoolOilC(sp, at) }; };
+  for (const [n, d] of defs) {
+    R.heatAdvice = false; const A = look(d, bare(d.spec));       // the advisory off, the ring and band never measured
+    R.heatAdvice = true;  const B = look(d, d.spec);              // the advisory on, the join's ring and band in the spec
+    const same = JSON.stringify(strip(B)) === JSON.stringify(strip(A));
+    const lv = r => r.id + ' ' + r.level + ' ' + r.value;
+    ok(same, n + ': no certificate moves - cooling rows (' + A.rows.map(lv).join(', ') + '), plaque, margins, drag ' + r3(A.cool.cdA) +
+       ' and the needle are the advisory-off answer' + (same ? '' : ' (DIFFERS: rows ' + B.rows.map(lv).join(', ') + ')'));
+    const adv = B.cool.advice, row = B.rows.find(r => r.id === 'cool.climb');
+    R.heatNet = true; const N = coolOf(d); R.heatNet = false;
+    ok(adv && row && row.advice === adv && Math.abs(adv.margin - Math.round(N.hot.margin * 100) / 100) < 1e-9 && adv.limit === N.hot.limit && typeof adv.hint === 'string' && !A.cool.advice,
+       n + ': the advice is the network\'s own verdict, on the climb row - ' + (adv ? adv.margin + ' ' + adv.level + ' (' + adv.limit + ')' + (adv.hint ? ': ' + adv.hint : '') : '(none)'));
+    ok(!B.oil || !('advice' in B.oil), n + ': the cockpit\'s needle solves no advice (bench only)');
+  }
+  R.heatAdvice = wasA;
 }
 
 console.log('REPORT (off -> on; the constants are H1c\'s, nothing ratcheted)');
