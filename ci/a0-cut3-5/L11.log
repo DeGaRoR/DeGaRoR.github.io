@@ -113,3 +113,48 @@ GATE DERIVED: PASS
 ## exit 0
 ## DERIVED list:27
   GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:27 Ultralight twin on floats  derived reads on: engOn engFree engMount engAim engNacAt engNacOver
+     called in one plain build: derived 4, over 0
+     (settled: NOT the same after 6 builds)
+     the stand   objects 695/695  DIFFER 3  (noise 3)  (spec noise)  layers that read every row: on [access], off [access]
+       @581 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1. ..@90: ,1,0,0,-1,0,0,0,0,1.11962,0,1 # 239:1326:589.05834:2355.89306:1034989:aCav,normal,position: # MeshPhysicalMaterial||3a4048|000000|1|false|2|true|true|false|0|true|0|0.94|0|{"AEROSK
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1. ..@90: ,1,0,0,-1,0,0,0,0,1.11962,0,1 # 239:1326:589.05834:2355.89307:1034989:aCav,normal,position: # MeshPhysicalMaterial||3a4048|000000|1|false|2|true|true|false|0|true|0|0.94|0|{"AEROSK
+       @582 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1. ..@87: 0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 # 164:732:26.71965:110.22152:347113:aCav,normal,position: # MeshPhysicalMaterial||2e3135|000000|1|false|2|true|true|false|0|true|0|0.94|0|{"AEROSKI
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1. ..@87: 0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 # 164:732:26.71965:110.22153:347113:aCav,normal,position: # MeshPhysicalMaterial||2e3135|000000|1|false|2|true|true|false|0|true|0|0.94|0|{"AEROSKI
+       @583 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1. ..@90: ,1,0,0,-1,0,0,0,0,1.11962,0,1 # 1789:9228:211.02915:844.03025:58171134:aCav,normal,position: # MeshPhysicalMaterial||c6ccd3|000000|1|false|2|true|true|false|0|true|0.9|0.26|0|{"AER
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1. ..@90: ,1,0,0,-1,0,0,0,0,1.11962,0,1 # 1789:9228:211.02915:844.03028:58171134:aCav,normal,position: # MeshPhysicalMaterial||c6ccd3|000000|1|false|2|true|true|false|0|true|0.9|0.26|0|{"AER
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     engNacAt   -> 0.15     objects 695/695  DIFFER 460  (noise 169)  (spec noise)  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off planned
+       @11 on:  Group # edCtl_stick # true # 0 # 0,0,1,0,0,1,0,0,- ..@72: l_stick # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.52912,0,1 #  # 
+       off: Group # edCtl_stick # true # 0 # 0,0,1,0,0,1,0,0,- ..@72: l_stick # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.52908,0,1 #  # 
+       @12 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.4 ..@60: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.52912,0,1 # 136:708:2.23699:8.97516:316541:aCav,normal,position: # MeshPhysicalMaterial||8e949a|000000|1|false|2|true|true|
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.4 ..@60: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.52908,0,1 # 136:708:2.23699:8.97516:316541:aCav,normal,position: # MeshPhysicalMaterial||8e949a|000000|1|false|2|true|true|
+       @13 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.4 ..@60: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.52912,0,1 # 40:120:6.81723:27.58284:16057:aCav,normal,position: # MeshPhysicalMaterial||6f7a86|000000|1|false|2|true|true|f
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.4 ..@60: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.52908,0,1 # 40:120:6.81723:27.58284:16057:aCav,normal,position: # MeshPhysicalMaterial||6f7a86|000000|1|false|2|true|true|f
+     engNacAt   -> 0.42     objects 695/695  DIFFER 135  (noise 494)  (spec noise)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+       @17 on:  Object3D #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0, ..@64: ct3D #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.34818,0.92725,0,1 #  # 
+       off: Object3D #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0, ..@64: ct3D #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.34818,0.92745,0,1 #  # 
+       @47 on:  Group # edCtl_throttle # true # 0 # 0,0,1,0,0,1,0, ..@75: hrottle # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.30301,0.9127,0.23485,1 #  # 
+       off: Group # edCtl_throttle # true # 0 # 0,0,1,0,0,1,0, ..@75: hrottle # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.30301,0.9129,0.23485,1 #  # 
+       @51 on:  Object3D #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0, ..@63: ect3D #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.41203,1.02691,0.20889,1 #  # 
+       off: Object3D #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0, ..@63: ect3D #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.41203,1.0271,0.20889,1 #  # 
+     engNacAt   -> 0.59     objects 695/695  DIFFER 603  (noise 26)  (spec noise)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+       @0 on:  Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1 ..@54: Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.1196,0,1 #  # 
+       off: Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1 ..@54: Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11957,0,1 #  # 
+       @1 on:  Mesh #  # true # 0 # 0,0,0.745,0,0,0.745,0,0,-0.74 ..@65: #  # true # 0 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,1.1196,0,1 # 8787:22320:21311.38739:85249.26204:804958725:aCav,aStruct,normal,position:0/3264/0;3264/8928/1;12192/2064/2;1425
+       off: Mesh #  # true # 0 # 0,0,0.745,0,0,0.745,0,0,-0.74 ..@65: #  # true # 0 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,1.11957,0,1 # 8787:22320:21311.38739:85249.26204:804958725:aCav,aStruct,normal,position:0/3264/0;3264/8928/1;12192/2064/2;142
+       @2 on:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0,1,0, ..@68: cageLayer:crew # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.1196,0,1 #  # 
+       off: Group # cageLayer:crew # true # 0 # 0,0,1,0,0,1,0, ..@68: cageLayer:crew # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11957,0,1 #  # 
+     engNacOver (no slider)
+     (619 s, peak memory 5.4 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 4 failures; crew runs saved in the ticks: 9
+  FAIL list:27 Ultralight twin on floats
+  1 aeroplanes here: 0 the same in both modes, 1 differ (list:27), 0 without a verdict
+GATE DERIVED: FAIL
+## exit 1
+## DERIVED list:57
+  GATE DERIVED: 1 aeroplanes, a process each
