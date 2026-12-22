@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-22 12:12Z
+# WORKER-2 status, 2026-12-22 12:23Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-hp3-4**, started 10:02Z: a0-hp3-4: line 13/26 in 12:00:10; a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758
+- **a0-hp3-4**, started 10:02Z: a0-hp3-4: line 14/26 in 12:17:10; a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -637,6 +637,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-hp3-4: PHONETAP cannot run here (page_rig refuses SwiftShader: 'not on a real GPU'); its GATE line says FAIL (2), noted as SKIPPED-BROWSER in substance - needs the box
 - 12:06Z HELPERS STARTED (the user allowed it): A skis-b1, nine64-b | B reds-hp3t-k3, cc2-b | C dc3v3-b, dc3v3-n | D a0-labwater-m1, a0-boathull-m, a0-rt-fix-1, cockpitfix-stills2 | E pl-lite-g1, pl-ws458-g1, baron-2, rg-treerows-5. Each runs WORKER-2's own runners (kit: claude/ci-results-worker2-tools) and pushes to the same claude/ci-results-<job> branches. WORKER-2 itself keeps a0-hp3-4 (line 14/26 now).
 - rufusw1-1 (Pilot, WS-515: 3 pilot_trace legs of the Rufus to w1 on master 8dec759d6) on HELPER-F (started 12:13Z)
+- reds-full8d-2 (A0 REDS, the full count of master 8dec759d6, 16 lines ~6.4 h) on HELPER-G (started 12:24Z), in parallel instead of after a0-hp3-4 (separate machine, so no lane is shared); its own rules: README full8d/README.txt
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
