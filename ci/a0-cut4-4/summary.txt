@@ -105,7 +105,14 @@ DMGTYRE FAIL  [GATE DMGTYRE: FAIL (5)]
     FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
 ## line 10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN
-   (not run yet)
+BOATLAB (running / not printed yet)
+GPSFACE (running / not printed yet)
+WATERTANK (running / not printed yet)
+WINCH (running / not printed yet)
+FLEX (running / not printed yet)
+DMGINST (running / not printed yet)
+RODROW (running / not printed yet)
+JOIN (running / not printed yet)
 ## line 11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,GARAGERES,LINKFLEX,JOINPARITY,COVERBOOT
    (not run yet)
 ## line 12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP

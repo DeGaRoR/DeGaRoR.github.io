@@ -1,0 +1,16 @@
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN
+# UTC start 2026-12-22T20:57:03Z
+[run_gates] 0/10 jobs done · running WINCH 30 s, RODROW 30 s
+[run_gates] 0/10 jobs done · running WINCH 60 s, RODROW 60 s
+[run_gates] 0/10 jobs done · running WINCH 90 s, RODROW 90 s
+[run_gates] 0/10 jobs done · running WINCH 120 s, RODROW 120 s
+[run_gates] 0/10 jobs done · running WINCH 150 s, RODROW 150 s
+[run_gates] 0/10 jobs done · running WINCH 180 s, RODROW 180 s
+[run_gates] 0/10 jobs done · running WINCH 210 s, RODROW 210 s
+[run_gates] 0/10 jobs done · running WINCH 240 s, RODROW 240 s
+[run_gates] 0/10 jobs done · running WINCH 270 s, RODROW 270 s
+[run_gates] 0/10 jobs done · running WINCH 300 s, RODROW 300 s
+[run_gates] 0/10 jobs done · running WINCH 330 s, RODROW 330 s
+[run_gates] 1/10 jobs done · running RODROW 360 s, WATERTANK 6 s
+[run_gates] 1/10 jobs done · running RODROW 390 s, WATERTANK 36 s
+[run_gates] 1/10 jobs done · running RODROW 420 s, WATERTANK 66 s
