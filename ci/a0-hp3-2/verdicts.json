@@ -1272,7 +1272,8 @@
  {
   "id": "STRIPWORKER",
   "line": 21,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "SIMWORKER-PAGE",
