@@ -1,0 +1,30 @@
+[run_gates] 0/3 jobs done · running STOL 30 s, SKIS 30 s, BEAMSIMD 30 s
+[run_gates] 0/3 jobs done · running STOL 60 s, SKIS 60 s, BEAMSIMD 60 s
+[run_gates] 0/3 jobs done · running STOL 90 s, SKIS 90 s, BEAMSIMD 90 s
+[run_gates] 0/3 jobs done · running STOL 120 s, SKIS 120 s, BEAMSIMD 120 s
+[run_gates] 1/3 jobs done · running STOL 150 s, BEAMSIMD 150 s
+[run_gates] 1/3 jobs done · running STOL 180 s, BEAMSIMD 180 s
+=== BEAMSIMD ===
+  ok   Cessna 172, crash (495 members): two at a time 50e80fe32d38b9b0, flat 50e80fe32d38b9b0, plain 50e80fe32d38b9b0
+  ok   Cessna 172: the crash broke parts (53)
+GATE BEAMSIMD: PASS
+[run_gates] 2/3 jobs done · running STOL 210 s
+[run_gates] 2/3 jobs done · running STOL 240 s
+[run_gates] 2/3 jobs done · running STOL 270 s
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+=== SKIS ===
+  ok   the plume's data (SNOW-MUD owns the plume): def.refs.skis [[92,0.56,2.06,true,"plain"],[93,0.56,2.06,true,"plain"],[94,0.21,0.62,false,"plain"]] in out.skiSink's order; no key without skis
+  ok   the sole slides on GROUND_SKI_MU (the snow rows are GROUND_SOFT's own); no ski row on the mud (no ski belongs there: its selector stays up)
+GATE SKIS: PASS
+
+──────── summary ────────
+BEAMSIMD  PASS   210.1 s
+STOL      PASS   299.4 s
+SKIS      PASS   144.2 s
+total            653.7 s
+wall             299.4 s  (jobs 3)
+
+BATTERY: PASS

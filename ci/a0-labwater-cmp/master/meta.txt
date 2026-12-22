@@ -6,3 +6,4 @@ S1-fetch: 2026-12-22T05:51:11Z -> 2026-12-22T05:51:23Z exit 0: git fetch -q orig
 S2-head: 2026-12-22T05:51:23Z -> 2026-12-22T05:51:23Z exit 0: test "$(git rev-parse HEAD)" = "b9fafbf677f9fcfe2038fc0f3a1dc6038607798a" && echo "HEAD b9fafbf677f9fcfe2038fc0f3a1dc6038607798a, checked" || { echo WRONG HEAD; exit 9; }
 HEAD b9fafbf677f9fcfe2038fc0f3a1dc6038607798a, checked
 S3-build: 2026-12-22T05:51:23Z -> 2026-12-22T05:51:25Z exit 0: node flyDiy/tools/build.js
+G1: 2026-12-22T05:51:32Z -> 2026-12-22T05:56:32Z exit 0: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=$(( $(nproc) - 1 )) --only=SKIS,STOL,BEAMSIMD
