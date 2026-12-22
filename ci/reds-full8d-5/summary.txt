@@ -146,7 +146,6 @@ FMIST            PASS       line 7
 LIGHT            PASS       line 7
     GATE LIGHT: PASS
 ROLLANIM         PASS       line 7
-    GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
     GATE ROLLANIM: PASS
 DMGSETTLE        FAIL       line 7
     GATE DMGSETTLE: FAIL
@@ -157,7 +156,11 @@ SHEDSHADOW       PASS       line 7
     GATE SHEDSHADOW: PASS
 LINKFLEX         PASS       line 7
     GATE LINKFLEX: PASS
-line 8: running (not counted yet)
+GARAGETAPS       PASS       line 8
+    GATE GARAGETAPS: PASS
+COVERBOOT        PASS       line 8
+    GATE COVERBOOT: PASS
+line 9: running (not counted yet)
 
-gate rows so far: PASS 58 / FAIL 8 / NO VERDICT 0 / SKIP 0
+gate rows so far: PASS 60 / FAIL 8 / NO VERDICT 0 / SKIP 0
 DERIVED planes: PASS 0 / FAIL 0 / NO VERDICT 0

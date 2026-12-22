@@ -2595,3 +2595,87 @@ BATTERY: FAIL — never deliver red.
 ######## line-08.log
 ## line 8: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGETAPS,COVERBOOT
 ## start 2026-12-22T13:08:50Z
+=== GARAGETAPS ===
+GARAGETAPS the phone (915x412)
+  ok   GARAGETAPS phone: the garage booted and the probe ran
+  ok   GARAGETAPS phone: THE SWEEP - every visible control (17) is under its own centre
+  ok   GARAGETAPS phone: edTabFinish acts
+  ok   GARAGETAPS phone: edTabWear acts
+  ok   GARAGETAPS phone: edTabShape acts
+  ok   GARAGETAPS phone: slider topRound acts
+  ok   GARAGETAPS phone: undo acts
+  ok   GARAGETAPS phone: redo acts
+  ok   GARAGETAPS phone: select canopy acts
+  ok   GARAGETAPS phone: check canClear acts
+  ok   GARAGETAPS phone: bar inside acts
+  ok   GARAGETAPS phone: bar aids acts
+  ok   GARAGETAPS phone: bar sound acts
+  ok   GARAGETAPS phone: sound card opens acts
+  ok   GARAGETAPS phone: sound card shuts acts
+  ok   GARAGETAPS phone: bar time acts
+  ok   GARAGETAPS phone: rail camera acts
+  ok   GARAGETAPS phone: rail display acts
+  ok   GARAGETAPS phone: display: side view pill acts
+  ok   GARAGETAPS phone: rail night acts
+  ok   GARAGETAPS phone: rail controls acts
+  ok   GARAGETAPS phone: rail graphics acts
+  ok   GARAGETAPS phone: graphics screen shuts acts
+  ok   GARAGETAPS phone: rail audio acts
+  ok   GARAGETAPS phone: rail legend acts
+  ok   GARAGETAPS phone: the three tabs are there to tap
+  ok   GARAGETAPS phone: the probe found the bar, the rail, the tree and the rows
+  ok   GARAGETAPS phone: no control failed
+  ok   GARAGETAPS phone: no page error while tapping
+GARAGETAPS the desktop (1600x900)
+  ok   GARAGETAPS desktop: the garage booted and the probe ran
+  ok   GARAGETAPS desktop: THE SWEEP - every visible control (62) is under its own centre
+  ok   GARAGETAPS desktop: edTabFinish acts
+  ok   GARAGETAPS desktop: edTabWear acts
+  ok   GARAGETAPS desktop: edTabShape acts
+  ok   GARAGETAPS desktop: tree Design & construction acts
+  ok   GARAGETAPS desktop: tree ▾Fuselage acts
+  ok   GARAGETAPS desktop: tree Nose · deck acts
+  ok   GARAGETAPS desktop: slider topRound acts
+  ok   GARAGETAPS desktop: undo acts
+  ok   GARAGETAPS desktop: redo acts
+  ok   GARAGETAPS desktop: select canopy acts
+  ok   GARAGETAPS desktop: check canClear acts
+  ok   GARAGETAPS desktop: bar inside acts
+  ok   GARAGETAPS desktop: bar aids acts
+  ok   GARAGETAPS desktop: bar sound acts
+  ok   GARAGETAPS desktop: sound card opens acts
+  ok   GARAGETAPS desktop: sound card shuts acts
+  ok   GARAGETAPS desktop: bar time acts
+  ok   GARAGETAPS desktop: rail camera acts
+  ok   GARAGETAPS desktop: rail display acts
+  ok   GARAGETAPS desktop: display: side view pill acts
+  ok   GARAGETAPS desktop: rail night acts
+  ok   GARAGETAPS desktop: rail controls acts
+  ok   GARAGETAPS desktop: rail graphics acts
+  ok   GARAGETAPS desktop: graphics screen shuts acts
+  ok   GARAGETAPS desktop: rail audio acts
+  ok   GARAGETAPS desktop: rail legend acts
+  ok   GARAGETAPS desktop: the three tabs are there to tap
+  ok   GARAGETAPS desktop: the probe found the bar, the rail, the tree and the rows
+  ok   GARAGETAPS desktop: no control failed
+  ok   GARAGETAPS desktop: no page error while tapping
+GATE GARAGETAPS: PASS
+=== COVERBOOT ===
+ok   1 nothing held till after the build threw (WORLD.afterBuildErrs() empty, no 'world: after the build' / 'cover ring:' line)  [0 recorded]
+ok   2 the cover ring's boot block ran to its end (the cliffs' api made) and the stand cards stay off by default (?stands=1 only)  [stand cards off, cliffs made]
+ok   3 the graphics menu reached the ring: GFX.reapply ran once the cover ring was made (G1460)  [1 call(s) after the ring]
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 25096 inst, 203 live cells; rocks' ring 1153 inst, 580 live cells; stand cards none
+GATE COVERBOOT: PASS
+
+──────── summary ────────
+GARAGETAPS PASS   402.8 s
+COVERBOOT PASS   323.3 s
+total            726.1 s
+
+BATTERY: PASS
+## exit 0
+## end 2026-12-22T13:20:56Z
+######## line-09.log
+## line 9: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,FLIGHTSCRIPT
+## start 2026-12-22T13:20:56Z

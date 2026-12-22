@@ -42,3 +42,5 @@ line 06 start 2026-12-22T12:50:58Z end 2026-12-22T12:56:58Z exit 1 :: node tools
 LINEDONE 6
 line 07 start 2026-12-22T12:56:58Z end 2026-12-22T13:08:50Z exit 1 :: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,PHONETAP,FMIST,LIGHT,ROLLANIM,DMGSETTLE,SHEDSHADOW,LINKFLEX
 LINEDONE 7
+line 08 start 2026-12-22T13:08:50Z end 2026-12-22T13:20:56Z exit 0 :: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGETAPS,COVERBOOT
+LINEDONE 8
