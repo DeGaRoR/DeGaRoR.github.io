@@ -1,4 +1,4 @@
-a0-hp-2: line 5/26 in 01:26:22
+a0-hp-2: line 6/26 in 01:28:00
 a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs 0978653a1, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -34,20 +34,20 @@ L05 HYDRO            PASS
 L05 DERELICT         PASS
 L05 SETTLE           PASS
 L05 PROGRAMS         PASS
-L06 WINGSMITH        not run yet
-L06 WEATHERPLAN      not run yet
-L06 DRYHULL          not run yet
-L06 WINGSTRUCT       not run yet
-L06 TREES            not run yet
-L06 KNIFE            not run yet
-L06 STORYPACK        not run yet
-L06 IDLEPROP         not run yet
-L06 VEHICLE          not run yet
-L06 SITE             not run yet
-L06 CITYCOOK         not run yet
-L06 HONEST           not run yet
-L06 HULLWARM         not run yet
-L06 EVENWAIT         not run yet
+L06 WINGSMITH        PASS
+L06 WEATHERPLAN      PASS
+L06 DRYHULL          PASS
+L06 WINGSTRUCT       PASS
+L06 TREES            PASS
+L06 KNIFE            PASS
+L06 STORYPACK        FAIL
+L06 IDLEPROP         PASS
+L06 VEHICLE          PASS
+L06 SITE             PASS
+L06 CITYCOOK         PASS
+L06 HONEST           PASS
+L06 HULLWARM         PASS
+L06 EVENWAIT         PASS
 L07 FOG              not run yet
 L07 CHARS            not run yet
 L07 RAYINDEX         not run yet
@@ -133,5 +133,8 @@ note: EDBUGS print two GATE lines, one of information and one "PASS", none FAIL:
 
 == L04.log: ===== LINE 4/26 2026-12-22T01:25:58Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PACKINPUTS,COOKWAIT,CUTFOLD,STAND,ENGID,PACE,LIVERYTEXT,FLOWNBAKE,LIFE,CARDDRAG,CARS,NAVAID,COWL,HYPOT -> ===== EXIT 0 2026-12-22T01:26:00Z
 == L05.log: ===== LINE 5/26 2026-12-22T01:26:03Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGSPLIT,STARTER,SAVE,HANGAR,FLIGHTREC,SNAPSHOTS,LIVERYSTROKE,EDBUGS,AERO,SKIN,HYDRO,DERELICT,SETTLE,PROGRAMS -> ===== EXIT 0 2026-12-22T01:26:22Z
+== L06.log: ===== LINE 6/26 2026-12-22T01:26:25Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGSMITH,WEATHERPLAN,DRYHULL,WINGSTRUCT,TREES,KNIFE,STORYPACK,IDLEPROP,VEHICLE,SITE,CITYCOOK,HONEST,HULLWARM,EVENWA -> ===== EXIT 1 2026-12-22T01:28:00Z
+  STORYPACK FAIL rows, word for word:
+        FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
 
-counts so far: PASS 28 / FAIL 0 / NO VERDICT 0
+counts so far: PASS 41 / FAIL 1 / NO VERDICT 0
