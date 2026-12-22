@@ -11,3 +11,14 @@ builds/candidates/ls4_2026-11.json                             | NOT SOLVED | ul
 builds/candidates/pa18_floats_chord160.json                    | HELD | ult 38 % | 168 ms
 builds/candidates/pc6_drafting_2026-11-11.json                 | HELD — over yield | ult 206 % | 70 ms
 builds/candidates/pc6_floats_2026-11-13.json                   | HELD — over yield | ult 255 % | 153 ms
+builds/candidates/ruckus_2026-11-09.json                       | HELD | ult 29 % | 39 ms
+builds/candidates/ruckus_std_2026-11-09.json                   | HELD | ult 24 % | 30 ms
+builds/candidates/stearman_2026-10.json                        | BROKE UP at 4.75 g | ult 325 % | 304 ms | #477 wire fitting tension Lb 3.19e+0 plain 25.6 kN vs limit 22.0 kN
+builds/candidates/stol_cub_showcase.json                       | HELD | ult 27 % | 56 ms
+builds/candidates/superpetrel_V4_2.json                        | BROKE UP at 5.7 g | ult 115 % | 1332 ms
+builds/candidates/tigermoth_2026-10.json                       | BROKE UP at 5.7 g | ult 22 % | 429 ms | #475 wire fitting tension Lb 3.11e+0 plain 16.8 kN vs limit 16.1 kN
+builds/cessna172_floats_2026-11.json                           | not in this tree
+builds/cessna172r_2026-11-08.json                              | HELD — over yield | ult 104 % | 40 ms
+builds/cessna172r_floats_2026-11-08.json                       | not in this tree
+builds/chinook_2026-09-21_corrected.json                       | HELD | ult 34 % | 27 ms
+builds/cub_2026-09-20.json                                     | HELD | ult 25 % | 49 ms
