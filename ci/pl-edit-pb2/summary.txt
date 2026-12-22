@@ -1,3 +1,4 @@
 RUNNING pl-edit-pb2: batch 1 of 1 since 2026-12-22T20:52:33Z
-G1 (not run yet)
+G1 exit 1: cd flyDiy && node tools/build.js && node --max-old-space-size=8192 tools/_instant_pick_check.js --builds cub --only lightSw,crewOn
+   GATE INSTANTPICK: FAIL (2 row(s) differ)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE )
