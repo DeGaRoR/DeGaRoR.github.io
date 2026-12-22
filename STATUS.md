@@ -1,12 +1,11 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T11:40:59Z (UTC)
+- updated: 2026-12-22T11:43:31Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
-- roadlift-1 (from * World, 084130771 world/road-lift, build): lift.js (no gates), here, 11:46Z. out: claude/ci-results-roadlift-1
 - reds-eng-bake-6b (from * A0 REDS, 1c81edf58 claude/reds-eng-bisect): bake2.sh over 29 SHAs (throwaway worktrees, nothing committed): handed to the reused baron-1 helper (11:2xZ). out: claude/ci-results-reds-eng-bake-6b
 - roadside-m1 (from * World, 3b613e853 world/road-side vs master 8dec759d6, both built): 12 gates per side: handed to the reused heads-1 helper (09:3xZ). out: claude/ci-results-roadside-m1
 - skis2-base (from A0 Integration's A0-SKIS fork, d39611a20): battery done 11:39Z: 3 PASS / 5 FAIL / SKISARDENT CUT at 1800 s (pushed). SKISARDENT now re-run alone here with the 3 h runner copy for its full output (11:45Z). out: claude/ci-results-skis2-base
@@ -15,6 +14,7 @@
 (empty)
 
 ## Finished
+- roadlift-1 (from * World, 084130771, built): lift.js done: 138 roads, 205877 border vertices raised, max 8.854 m (mk_r_graveyard). The exact command failed (relative 'tools' path read as a package by require); re-run with an absolute tools path, script unchanged. out: claude/ci-results-roadlift-1
 - reds-hp3r-2b (URGENT, from * A0 REDS, f020d5a3b claude/ready/reds-hp3-1, helper): 5 PASS / 0 FAIL (DMGWRECK, DMGDRIVE, DMGPAGEW, COMMITHYGIENE, BUILT); BATTERY: PASS. out: claude/ci-results-reds-hp3r-2b
 - nine64-a2 (from * Pilot, d39611a20, helper): by GATE line 4 PASS / 2 FAIL (NINESTRIPS 1 shard of 10, ENGTORQUE). APSIMTIME prints "GATE APSIMTIME PASS:" (no colon after the id) and run_gates counts it FAIL: its line form needs fixing by its owner. out: claude/ci-results-nine64-a2
 - roster-cards (from * Livery, c2fcd2074, 4 parts on helpers): by gate 88 PASS / 22 FAIL / 2 NO VERDICT (DMGGEAR, APSMOOTH CUT at 1800 s) + DERIVED 15 PASS / 1 FAIL (Spitfire WIP) / 2 CUT shards. out: claude/ci-results-roster-cards (top summary + P1-P4)
