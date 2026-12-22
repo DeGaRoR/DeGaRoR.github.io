@@ -1,0 +1,2 @@
+# helper H: pl-edit-m1 (short)
+bash $W2S/pledm1.sh >> $W2S/driver.out 2>&1
