@@ -619,9 +619,14 @@ const PAVEMENT = (() => {
   const SIDE = { grid: 2, over: 0.01, cap: 0.5, flat: 0.03 };
   function sideOver(pos, U, V, nU, halfW, o) {
     const nV = V.length, R = SIDE.grid, M = new Map(), out = V.map(v => Math.abs(v) > halfW + 1e-6);
-    const h = (i, j) => { const k = i * 1048576 + j; let y = M.get(k); if (y === undefined) { if (o.latticeAt) y = o.latticeAt(i, j); if (y === undefined) y = o.heightAt(i * R, j * R); M.set(k, y); } return y; };   // (latticeAt: the same heights, where the house worker has just read them for the patch)
+    const h = (i, j) => { const k = i > -16384 && i < 16384 && j > -16384 && j < 16384 ? (i + 16384) * 32768 + j + 16384 : -1 - (i * 1048576 + j);   // (a small integer key: 30 bits for 32 km either way at 2 m)
+      let y = M.get(k); if (y === undefined) { if (o.latticeAt) y = o.latticeAt(i, j); if (y === undefined) y = o.heightAt(i * R, j * R); M.set(k, y); } return y; };   // (latticeAt: the same heights, where the house worker has just read them for the patch)
+    // the last cell asked (a triangle's ten samples and its neighbour's fall in one or two cells): its corners kept, the far one only once asked
+    let ci = NaN, cj = NaN, c00 = 0, c10 = 0, c01 = 0, c11 = NaN;
     const at = (x, z) => { const i = Math.floor(x / R), j = Math.floor(z / R), u = x / R - i, w = z / R - j;
-      return u + w <= 1 ? h(i, j) * (1 - u - w) + h(i + 1, j) * u + h(i, j + 1) * w : h(i + 1, j + 1) * (u + w - 1) + h(i + 1, j) * (1 - w) + h(i, j + 1) * (1 - u); };
+      if (i !== ci || j !== cj) { ci = i; cj = j; c10 = h(i + 1, j); c01 = h(i, j + 1); c00 = NaN; c11 = NaN; }
+      if (u + w <= 1) { if (c00 !== c00) c00 = h(i, j); return c00 * (1 - u - w) + c10 * u + c01 * w; }
+      if (c11 !== c11) c11 = h(i + 1, j + 1); return c11 * (u + w - 1) + c10 * (1 - w) + c01 * (1 - u); };
     const Y = (i, j) => pos[(i * nV + j) * 3 + 1], S = i => i * nV * 4, e0 = out.indexOf(false), e1 = nV - 1 - e0;   // the edge rows: 0..e0 and e1..nV-1 are the border's
     const bent = new Uint8Array(nU * 2), bend = new Uint8Array(nU * 2);
     for (let i = 0; i < nU; i++) for (let side = 0; side < 2; side++) {
@@ -642,11 +647,13 @@ const PAVEMENT = (() => {
     // between the vertices: each border triangle at its edges' quarters and its inside
     const up = new Float32Array(nU * nV), tri = (a, b, c) => {
       const ja = out[a % nV], jb = out[b % nV], jc = out[c % nV]; let fa = ja ? 1 : 0, fb = jb ? 1 : 0, fc = jc ? 1 : 0, asked = false;
+      const xa = pos[a * 3], ya = pos[a * 3 + 1], za = pos[a * 3 + 2], xb = pos[b * 3], yb = pos[b * 3 + 1], zb = pos[b * 3 + 2], xc = pos[c * 3], yc = pos[c * 3 + 1], zc = pos[c * 3 + 2];   // (read once: the same values, ten samples)
       for (const W of SIDE_AT) {
-        const x = W[0] * pos[a * 3] + W[1] * pos[b * 3] + W[2] * pos[c * 3], z = W[0] * pos[a * 3 + 2] + W[1] * pos[b * 3 + 2] + W[2] * pos[c * 3 + 2];
-        let f = W[0] * fa + W[1] * fb + W[2] * fc; if (f < 0.2) continue;   // (hard by the edge, which stays)
-        const d = at(x, z) + SIDE.over - (W[0] * pos[a * 3 + 1] + W[1] * pos[b * 3 + 1] + W[2] * pos[c * 3 + 1]); if (d <= 0) continue;
-        if (!asked) { asked = true; fa = fa && free(a); fb = fb && free(b); fc = fc && free(c); f = W[0] * fa + W[1] * fb + W[2] * fc; if (f < 0.2) continue; }
+        const w0 = W[0], w1 = W[1], w2 = W[2];
+        let f = w0 * fa + w1 * fb + w2 * fc; if (f < 0.2) continue;   // (hard by the edge, which stays)
+        const x = w0 * xa + w1 * xb + w2 * xc, z = w0 * za + w1 * zb + w2 * zc;
+        const d = at(x, z) + SIDE.over - (w0 * ya + w1 * yb + w2 * yc); if (d <= 0) continue;
+        if (!asked) { asked = true; fa = fa && free(a); fb = fb && free(b); fc = fc && free(c); f = w0 * fa + w1 * fb + w2 * fc; if (f < 0.2) continue; }
         const r = Math.min(SIDE.cap, d / f);
         if (fa && r > up[a]) up[a] = r; if (fb && r > up[b]) up[b] = r; if (fc && r > up[c]) up[c] = r;
       }
