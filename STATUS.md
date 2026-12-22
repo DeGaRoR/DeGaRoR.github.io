@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T05:36:21Z (UTC)
+- updated: 2026-12-22T05:36:33Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (all 5 allowed helper sessions in use running Livery jobs, per the user's "you may spawn new cloud sessions if required, up to 5 more")
@@ -29,6 +29,7 @@
 - reds-hp4g-1 (from * A0 REDS): A a295de80 = AUDIO FAIL, OBSTACLE FAIL, MICRO FAIL; master = AUDIO PASS, OBSTACLE FAIL, MICRO FAIL; GARAGETAPS SKIPPED-BROWSER. Only on A: AUDIO NUMBERS. out: claude/ci-results-reds-hp4g-1
 
 ## Declined / skipped by rule
+- reds-hp3-build (from * A0 REDS, cb95d0f8a: build, then commit the five built files and push them to a new branch claude/reds-hp3-built): DECLINED, not run. WORKER-9's standing rules: "Never commit or push built files" (a [build] here is only for gates). A (built) commit needs a session allowed to make one (A0, or the box once the card hold lifts). Nothing was built or pushed for it.
 - agleg-shots (from A0 Integration's angled-leg fork, claude/a0-angled-leg 165b22a63): DECLINED, not run. Every step is tools/plane_shot.js, which takes SwiftShader stills in Chromium; this worker is NODE ONLY (no browser jobs). It needs a worker with a browser (or the box).
 - cc-b BETA, GARAGEBUGS: SKIPPED-BROWSER (plane_shot.js Chromium). The 'pre-classified, run every gate' note does not lift the NODE ONLY rule.
 - ws450-3 step 4 `_beta_check.js`, reds-hp4g-1 GARAGETAPS: SKIPPED-BROWSER (Chromium through plane_shot.js; NODE ONLY).
