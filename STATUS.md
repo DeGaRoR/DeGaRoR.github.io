@@ -1,9 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T21:17:38Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.15 4.13 4.02
+- State: ALIVE. Updated: 2026-12-22T21:18:18Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.43 4.45 4.13
 
 ## Running now (here)
+- NEXT after k25p3: reds-ws189-4m-1 (* A0 REDS) ref=24c3b4f7b [build]: 12 gates (OBSTACLE, DMGTYRE, DMGSCAR, DMGGEAR, DMGCLUSTERS, DMGDAMP, DMGSETTLE, DMGWALL, DMGLOOK, TAXICLEAR, HITBOX, COMMITHYGIENE; all node, checked one level down too) + the V0 sweep; DMGLOOK's wall-clock row will be flagged -> claude/ci-results-reds-ws189-4m-1
 - reds-ws189-k25p3 (* A0 REDS) ref=0ee10e915: ksweep.sh WV=7 P3 K2.5 x drift 1.0..2.0 -> claude/ci-results-reds-ws189-k25p3; started 21:21Z
 - deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (run_gates builds). RUN 2 since 18:45:52Z, the sides ONE AFTER THE OTHER (card first, ~1.5 h each; card side DONE 20:54Z; master side running since 20:54Z): run 1 ran them at once and the box ran out of memory at 18:30Z (DERIVED: 18 shards, a ~3.2 GB child per shard; two card children were killed), so run 1 is void (kept in run1_stopped/) -> claude/ci-results-deform-bt1-five
     SKIPPED-BROWSER both sides: BETA (boots the real garage through plane_shot.js = headless Chromium).
