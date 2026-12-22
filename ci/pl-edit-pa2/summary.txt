@@ -1,4 +1,4 @@
-RUNNING pl-edit-pa2: batch 1 of 1 since 2026-12-22T20:52:15Z
+DONE pl-edit-pa2 on b77c90e14: 1 commands run (exit codes below)
 G1 exit 1: cd flyDiy && node tools/build.js && node --max-old-space-size=8192 tools/_instant_pick_check.js --builds cub --all --max 30
    GATE INSTANTPICK: FAIL (7 row(s) differ)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE )
