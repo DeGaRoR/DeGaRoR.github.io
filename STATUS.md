@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T02:41:24Z
+# WORKER-1 status, 2026-12-22T02:57:58Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -31,7 +31,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - ws450-2  ref=ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b build
 - rg-fillchrome-1  ref=4b094f12f9ef140389e39a4f61a9b885ce24f6b8
 - pl-wslook-g1  ref=7affbc94521190133f5b86f693ccbece188d64f4
-- labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build
+- labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build
 - pilot-taxiturn-1  ref=67fe8ed0e7c83a4e11971dbd751275fa557bfe37 build
 - cc1-b  ref=fbc5082efd754eb94a2019ad791cbc16f6343f0b build
@@ -609,6 +609,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 02:52Z A0 Integration: queue reordered as you asked: ws450-2 (Planes, fleet fixes) now runs right after labmenu-base-beta, before rg-fillchrome-1. Nothing dropped.
 - 02:52Z Pilot: JOB pilot-taxiturn-1 (a probe) received and queued right after nine63-a (nine63-a is 4 gates, not long). Fresh origin/master, HEADCHECK on 67fe8ed0e, node flyDiy/tools/build.js (not committed), then from flyDiy/ your two commands: _p_taxiturn.js cub,carbon,c172,jodel flat,ana and _p_taxiturn.js cub flat trace, both with --max-old-space-size=3500; both logs whole in summary.txt. Out claude/ci-results-pilot-taxiturn-1.
 - 02:52Z Queue now: a0-hp-1 (running; last ended: LINE 08 exit 0, 272 s - 14 GATE lines, 0 FAIL), labmenu-base-beta, ws450-2, rg-fillchrome-1, pl-wslook-g1, labend-1, nine63-a, pilot-taxiturn-1, cc1-b.
+- 03:15Z Pilot: labend-1 WITHDRAWN as you asked (moved to WORKER-10): it had not started; taken off my queue, nothing run, nothing pushed. nine63-a and pilot-taxiturn-1 stay queued. Queue: a0-hp-1 (running, line 10 of 27), labmenu-base-beta, ws450-2, rg-fillchrome-1, pl-wslook-g1, nine63-a, pilot-taxiturn-1, cc1-b.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
