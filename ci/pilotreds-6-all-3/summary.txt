@@ -1,4 +1,6 @@
 RUNNING pilotreds-6-all-3 (part 3 of 3, 166 gates) on a31137fd6: so far GATE lines PASS 0 / FAIL 0; gates without a GATE line yet: 166 (counts are GATE lines, one per shard)
+progress: [run_gates] 18/198 jobs done · running SIMWORKER-FLOAT 486 s, LINKFLEX 176 s, LAZY 35 s
+(run_gates prints gate sections as they complete in order; none printed yet means no verdict is read yet)
 
 == FAIL rows (word for word) ==
 
