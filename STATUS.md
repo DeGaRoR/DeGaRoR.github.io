@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T23:49:01Z
+2026-12-22T23:53:27Z
 RUNNING: pl-edit-a-dc3 r4 since 22:55Z (1a3b839cb, _instant_pick_check --builds dc3 --all, ALONE; slower per row)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3-r4 at 23:34Z: 
@@ -178,3 +178,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - car3-a on 8cee8495a DONE (helper 25, ci/car3-a/8cee/): GATE DRIVETRAFFIC FAIL (ONCOMING, YIELD, MEET, GUEST), DRIVE-TRIP FAIL (TRIP), VEHICLE PASS (exits 1 1 0); same verdicts and rows as on 920aec2aa, timings aside; no CORE_MATH throw on either SHA. Helper 25 free
 - deform-w4-nosestol (* Deform ~23:57Z: STOL section 1 per card/build on noseland's card 3d8aa5d11 vs master - gear type, which of def/fly 4 s/drawing/check differs, largest 4-s move) -> helper 25 (free)
 - heatnet-6 (* Engines · heat ~00:00Z, queue after heatnet-5: claude/engines-heat-wip 5a6b423c3, build + the FULL battery --jobs=2, same files as heatnet-5 + master comparison for reds) -> helper 20 after its certfix gates (heatnet-5 on helper 19 at 91/508 jobs)
+- deform-w4-finroot DONE (helper 23, master 8dec759d6, probe only): (1) the drop fin-root load: PC-6/B2-H4 dropLevel mixed, dropOne fuselage bending; PC-6 skis dropLevel the fin's own load, dropOne mixed; PC-6 floats and C172 fuselage bending; Cub negligible; tail wheel the source in none (mass could only go to 0.4x: below, the drop sim goes NaN). (2) PC-6/B2-H4 parked: 25 m/s peak 0.43 (cut 0.26 Mu), 35 m/s 0.80 (axle member yields, blown 27 m), 25+-10 m/s 1.8 Hz 0.86, 4.3 Hz 1.01 and 6.0 Hz 1.01 -> the fin root BREAKS (105(VX)-28(TPB) tension at ~1.3 s, then all 16 ties, fin:attach off), in the first cycle after the ramp; the 'equinox-gale' preset 0.35. ls4h next on helper 23 (finroot finished first)
