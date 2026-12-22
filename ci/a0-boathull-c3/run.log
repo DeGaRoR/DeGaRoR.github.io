@@ -1,1 +1,50 @@
 card exit 1
+master-join exit 1
+Updated 1 path from the index
+CARD
+FAIL the user's Cub: no runaway cost - the median frame sinking 4.42 ms within 2 x the floating ditch's 1.87 ms
+GATE WATERDAMP: FAIL (1)
+CARDS     PASS     3.6 s
+PLANELISTS PASS     8.4 s
+BOATLAB   PASS   251.6 s
+COMMITHYGIENE PASS     1.6 s
+FLOATKIT  PASS    38.7 s
+WATERRAMP PASS    60.6 s
+PIERS     PASS     6.0 s
+HYDRODYN  PASS   131.3 s
+WATER     PASS     8.2 s
+WATERDAMP FAIL   167.1 s
+FLOATS    PASS    32.7 s
+HULL      PASS    51.1 s
+FLOATSCLASSIC PASS    38.1 s
+FLOATLETTERS PASS     0.0 s
+SEAPLANE  PASS   176.1 s
+HYDRO     PASS     4.4 s
+BATTERY: FAIL — never deliver red.
+MASTER-JOIN
+  FAIL aftBlade: B4 the drawn keel +59.2 cm from the keel the water floats (median of 53 stations, p10 +57.3, p90 +116.0; within 3 cm)
+  FAIL seawind: B4 the drawn keel +64.6 cm from the keel the water floats (median of 54 stations, p10 +63.3, p90 +137.1; OPEN WS-502, held within 8 cm: the drawn keel stands ~6 cm over the floated keel (master +64.6 cm): the join calibrates on its own frame, 7.4 kg lighter than the game def, its CG 5 cm aft and 5 cm up - WS-504)
+  FAIL pylonTractor: B4 the drawn keel +59.5 cm from the keel the water floats (median of 60 stations, p10 +59.0, p90 +131.1; within 3 cm)
+  FAIL be103: B4 the drawn keel +59.3 cm from the keel the water floats (median of 53 stations, p10 +58.2, p90 +105.1; within 3 cm)
+  FAIL tandem: B4 the drawn keel +59.3 cm from the keel the water floats (median of 53 stations, p10 +58.6, p90 +105.6; within 3 cm)
+  FAIL rodBoat: B4 the drawn keel +58.9 cm from the keel the water floats (median of 38 stations, p10 +58.0, p90 +65.8; within 3 cm)
+  FAIL twoStep: B4 the drawn keel +59.3 cm from the keel the water floats (median of 55 stations, p10 +56.4, p90 +140.3; within 3 cm)
+  FAIL fourBare: B4 the drawn keel +59.4 cm from the keel the water floats (median of 56 stations, p10 +58.7, p90 +124.2; within 3 cm)
+  FAIL pushAft: B4 the drawn keel +59.2 cm from the keel the water floats (median of 22 stations, p10 +57.5, p90 +59.5; within 3 cm)
+CARDS     PASS     2.3 s
+PLANELISTS PASS     7.8 s
+BOATLAB   FAIL   235.4 s
+COMMITHYGIENE PASS     1.0 s
+FLOATKIT  PASS    44.8 s
+WATERRAMP PASS    59.0 s
+PIERS     PASS     6.6 s
+HYDRODYN  PASS   137.5 s
+WATER     PASS     9.1 s
+WATERDAMP PASS   140.9 s
+FLOATS    PASS    28.2 s
+HULL      PASS    53.9 s
+FLOATSCLASSIC PASS    38.8 s
+FLOATLETTERS PASS     0.0 s
+SEAPLANE  PASS   160.6 s
+HYDRO     PASS     5.3 s
+BATTERY: FAIL — never deliver red.
