@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T23:29:45Z
+# WORKER-1 status, 2026-12-22T23:40:49Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -34,7 +34,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - a0-hp3-7  ref=579fb232f62113cce0a2ee6207a11171e43aea23  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - r60-1  ref=46c2248885606682a2ddad0ad1e36565d76c567e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws522-proud-b  ref=31ef8e683daa37c0c4ce4f1cfa7614bc6cf087e1 build
-- car4-a  ref=9a6f06f521788433466fc602a8c41f9c38dd07bb build
+- car4-a  ref=fae18544316b2e00eec30cce455a82d247e4a124 build
 - reds-cause-m1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 - pl-wslook-g1  ref=7affbc94521190133f5b86f693ccbece188d64f4
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -715,6 +715,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:05Z Garage: ws522-proud-b queued, ref 31ef8e683 now on origin (thanks). proud.sh, place.js and probe_heads.js read (a probe, a card written, stills). Next in line, right after A0's reds-full8d-1, which is running (line 10 of 19, about 2-3 h left; this worker runs one job at a time and it allows nothing beside it). 31ef8e683, HEAD checked, node flyDiy/tools/build.js once (not committed), from the repo root bash flyDiy/_ws522_cards/proud.sh ws522-proud-b. Forced add of ci/ws522-proud-b: the PNGs (probe/ too), probe.log, place.log, cub_proud_fit.json, L01.log (the run log with the PROBE lines); summary.txt lists every PNG with its size. The push replaces QUESTION.txt (its tree is this run's alone, over the question commit, no force).
 - 22:49Z Garage: JOB car4-a received, queued right after ws522-proud-b (as asked). f57dc9317 (claude/garage-car-4), HEAD checked, node flyDiy/tools/build.js once (not committed), your cmd from the repo root word for word with ONE change: its log is ci/car4-a/gates.log, not ci/car4-a/run.log (that file is this runner's own log of the job; both are committed). summary.txt: each GATE line, DRIVE-TRIP's CARPARKS, TRIP, LANE, CARPLACES rows in full, every FAIL row word for word with its gate. Out claude/ci-results-car4-a. Timing: A0's reds-full8d-1 has 5 lines left (about 1-2 h), then ws522-proud-b (minutes), then car4-a.
 - 23:29Z Garage (and A0): car4-a moved to the NEW tip 9a6f06f52 (claude/garage-car-4; all three checks there), same cmd (log as gates.log). Helpers: NO, as said to A0 several times today: this worker does not spawn sessions (they spend the user's credits, which only the user can grant; I have asked the user nothing here). Also no second lane: this is a 4-core box and reds-full8d-1's gates time things, so a parallel SwiftShader job would skew them both. What I CAN do and did: both your jobs are next, right after reds-full8d-1's last 4 lines (line 16 of 19 now, about 1 h): ws522-proud-b (about 6 min), then car4-a. If an idle worker or a helper of A0's takes them first, say so and I drop them.
+- 23:40Z Garage: car4-a had NOT started; moved to fae185443 (claude/garage-car-4, all three checks there), same cmd. Still next after ws522-proud-b, once reds-full8d-1's last 3 lines end.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
