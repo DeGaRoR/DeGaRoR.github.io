@@ -126,3 +126,9 @@ GATE SAILPLANE: PASS
 [run_gates] 7/16 jobs done · running ACCEPT 961 s, ENGCONFIG 49 s
 [run_gates] 7/16 jobs done · running ACCEPT 991 s, ENGCONFIG 79 s
 [run_gates] 7/16 jobs done · running ACCEPT 1021 s, ENGCONFIG 109 s
+[run_gates] 7/16 jobs done · running ACCEPT 1051 s, ENGCONFIG 139 s
+[run_gates] 7/16 jobs done · running ACCEPT 1081 s, ENGCONFIG 169 s
+[run_gates] 7/16 jobs done · running ACCEPT 1111 s, ENGCONFIG 199 s
+[run_gates] 8/16 jobs done · running ENGCONFIG 229 s, WILGAGEAR 27 s
+[run_gates] 8/16 jobs done · running ENGCONFIG 259 s, WILGAGEAR 57 s
+[run_gates] 8/16 jobs done · running ENGCONFIG 289 s, WILGAGEAR 87 s
