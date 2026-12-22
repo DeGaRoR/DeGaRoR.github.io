@@ -3892,185 +3892,192 @@
    "day": "2026-06-21 10:00:00 AKDT",
    "outcome": "completed",
    "phase": "STOPPED",
-   "t": 354.1,
+   "t": 350.7,
    "phases": [
     "ROLL@0",
-    "LIFTOFF@11.3",
-    "CLIMB@21.1",
-    "CROSSWIND@79.4",
-    "DOWNWIND@101.9",
-    "BASE@232.4",
-    "FINAL@255.8",
-    "FLARE@334.1",
-    "ROLLOUT@340.3",
-    "STOPPED@354.1"
+    "LIFTOFF@11.4",
+    "CLIMB@21.2",
+    "CROSSWIND@80.2",
+    "DOWNWIND@102.5",
+    "BASE@232.7",
+    "FINAL@256",
+    "FLARE@332.4",
+    "ROLLOUT@336.5",
+    "STOPPED@350.7"
    ],
    "goArounds": 0,
    "verdicts": [
-    "21.1s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear"
+    "21.3s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear"
    ],
+   "slopeRoll": null,
    "takeoff": {
-    "run": 97,
+    "run": 99,
     "Vlo": 16.7,
     "lifts": 1,
-    "qMax": 5.1
+    "qMax": 4.6
    },
    "climb": {
     "hTurn": 183,
-    "vsMean": 2.9
+    "vsMean": 2.87
    },
    "legs": [
     {
      "name": "CROSSWIND",
-     "overshoot": 4,
-     "settleT": 8.9,
-     "rollRev": 4.9
+     "overshoot": 3,
+     "settleT": 9.2,
+     "rollRev": 5.8
     },
     {
      "name": "DOWNWIND",
      "overshoot": 2,
      "settleT": 8,
-     "rollRev": 7.6
+     "rollRev": 7.7
     },
     {
      "name": "BASE",
-     "overshoot": 8,
+     "overshoot": 5,
      "settleT": 8,
      "rollRev": 6
     }
    ],
    "final": {
-    "captureT": 260.8,
+    "captureT": 261,
     "aboveRms": 1.2,
     "vRms": 0.52,
-    "vErrMean": 0.04,
+    "vErrMean": 0.03,
     "thrMin": 0.17,
-    "thrMax": 0.4
+    "thrMax": 0.41
    },
    "flare": {
-    "entryAgl": 5.8,
-    "entryVs": -1.16,
-    "t0": 334.0833333333333,
-    "dur": 6.2
+    "entryAgl": 6.13,
+    "entryVs": -2.78,
+    "t0": 332.4166666666667,
+    "dur": 4.1
    },
    "arrivals": [
     {
      "dw": true,
      "dwV": 24.7,
      "dwVoverVref": 1.3,
-     "Vbase": 24.6,
-     "baseLost": 49.8,
+     "Vbase": 24.5,
+     "baseLost": 49.4,
      "rollOut": null,
      "finalLen": null,
-     "finalT": 78.3,
+     "finalT": 76.4,
      "lineP50": 1,
      "lineP95": 3,
      "lowP50": 1,
      "lowP95": 3,
      "signedP50": 0,
-     "flapT": 8.3,
+     "flapT": 8.4,
      "end": "FLARE"
     }
    ],
    "track": {
-    "xtRms": 1.8,
-    "n": 8516
+    "xtRms": 1.5,
+    "n": 8472
    },
-   "bounces": 0,
+   "bounces": 1,
    "pitchMax": 13.2,
+   "taxiIn": null,
    "stab": {
     "gateH": 91,
     "finals": 1,
     "ga": 0,
     "committed": null,
     "worst": {
-     "vLo": 0.23,
-     "vHi": 0.12,
-     "dev": 0.44,
-     "sink": 0.95,
+     "vLo": 0.22,
+     "vHi": 0.11,
+     "dev": 0.43,
+     "sink": 0.96,
      "xt": 0.18
     }
    },
    "landing": {
-    "sink": 0.82,
-    "V": 16,
-    "VoverVs": 1.1,
-    "pastAim": 20,
-    "off": 1.8,
-    "run": 106,
+    "sink": 1.97,
+    "V": 16.7,
+    "VoverVs": 1.14,
+    "pastAim": -6,
+    "off": 2.1,
+    "run": 112,
     "three": false,
-    "drift": -0.3
+    "drift": 0.47
    },
    "activity": {
     "takeoff": {
      "s": 21,
-     "da": 82,
-     "dr": 72,
-     "de": 100
+     "da": 78,
+     "dr": 74,
+     "de": 92
     },
     "climb": {
-     "s": 58,
-     "da": 98.8,
-     "dr": 84.4,
-     "de": 115.2
+     "s": 59,
+     "da": 98.7,
+     "dr": 84.5,
+     "de": 115
     },
     "legs": {
-     "s": 23,
-     "da": 62,
-     "dr": 60,
-     "de": 74
+     "s": 22,
+     "da": 60,
+     "dr": 56,
+     "de": 76
     },
     "downwind": {
-     "s": 131,
-     "da": 93.3,
-     "dr": 87.8,
-     "de": 101.1
+     "s": 130,
+     "da": 94.5,
+     "dr": 88.5,
+     "de": 98.2
     },
     "base": {
      "s": 23,
-     "da": 68,
-     "dr": 54,
-     "de": 64
+     "da": 70,
+     "dr": 50,
+     "de": 66
     },
     "final": {
-     "s": 78,
-     "da": 93.5,
-     "dr": 88.9,
-     "de": 75.9
+     "s": 76,
+     "da": 91.9,
+     "dr": 91.9,
+     "de": 73.8
     },
     "landing": {
-     "s": 20,
-     "da": 38,
-     "dr": 34,
+     "s": 18,
+     "da": 36,
+     "dr": 52,
      "de": 16
     }
    },
    "rollout": {
-    "maxE": 2.6,
-    "zeroX": 1,
-    "maxDr": 0.22,
+    "maxE": 8.1,
+    "zeroX": 0,
+    "maxDr": 0.6,
     "xtEnd": 0
    },
    "Vs": 16.3,
    "VsLanding": 14.6,
-   "VAppr": 18.9,
+   "VAppr": 19,
    "appr": {
     "technique": "normal",
-    "Vref": 18.9,
-    "Vbase": 18.9,
+    "Vref": 19,
+    "Vbase": 19,
     "gust": 0,
     "aimIn": 155,
     "flap": 0.6,
     "len": 1100,
     "surface": 0,
-    "runNeed": 113,
-    "gs": 0.086,
-    "reqGs": 0.028
+    "runNeed": 114,
+    "gs": 0.091,
+    "reqGs": 0.028,
+    "gsWhy": "type",
+    "obst": {
+     "d": 550,
+     "h": 15.6
+    }
    },
    "dep": {
     "technique": "normal",
-    "Vx": 19.6,
-    "runNeed": 156,
+    "Vx": 19.7,
+    "runNeed": 158,
     "len": 1100,
     "surface": 0
    },
@@ -4080,28 +4087,29 @@
     "join": "straight",
     "declared": null
    },
-   "mass": 475,
+   "mass": 477,
    "sheet": {
-    "Vs": 15.98,
-    "Vs0": 14.56,
-    "Vref": 18.93,
+    "Vs": 16.01,
+    "Vs0": 14.59,
+    "Vref": 18.97,
     "Vrot": 16.2,
-    "Vx": 19.58,
-    "Vy": 22.5,
-    "Vbg": 22.61,
-    "Vms": 17.19,
-    "Vcruise": 31.4,
-    "climbMax": 2.97,
+    "Vx": 19.66,
+    "Vy": 22.6,
+    "Vbg": 22.65,
+    "Vms": 17.22,
+    "Vcruise": 31.3,
+    "climbMax": 2.95,
     "sinkMin": 2.11,
     "LDbest": 9.4,
-    "TORun": 156,
-    "LDGrun": 113.35,
-    "mass": 476.19
+    "TORun": 158,
+    "LDGrun": 113.72,
+    "mass": 477.8
    },
    "tecs": true,
    "path": true,
-   "wall": 49,
-   "cell": "cub:HOME:calm:hamfist"
+   "wall": 65,
+   "cell": "cub:HOME:calm:hamfist",
+   "repin": "PILOT-REDS 22 Dec, A0 call (b) via the Pilot coordinator: re-pinned to cadfbfd6b measured (sink 0.82 -> 1.97, swing 2.6 -> 8.1, verdict true -> warn). Cause: PHYSICS-AUDIT 1d (cc0bf3f4c, the built plan and the seven cards) - its parent 56047b34e flies this cell at sink 0.99 / swing 3.4, cc0bf3f4c at 2.04 / 8.2; no pilot change since moves it. Tried first, call (a): a sag pull for the cushioned flare - clears the sink (1.30 at gain 10) but not the swing (the touch crab, 7.8) and regresses cub calm / A3 / sand (V/Vs 1.04) and x4; not committed."
   }
  ]
 }
