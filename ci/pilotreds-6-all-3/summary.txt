@@ -1,5 +1,5 @@
 RUNNING pilotreds-6-all-3 (part 3 of 3, 166 gates) on a31137fd6: so far GATE lines PASS 24 / FAIL 1; gates without a GATE line yet: 144 (counts are GATE lines, one per shard)
-progress: [run_gates] 175/198 jobs done · running WETFX-PAGE 166 s
+progress: [run_gates] 178/198 jobs done · running PROFILE 47 s
 (run_gates prints gate sections as they complete in order; none printed yet means no verdict is read yet)
 
 == FAIL rows (word for word) ==
