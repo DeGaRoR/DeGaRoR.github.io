@@ -1,0 +1,24 @@
+IN PROGRESS (a0-cut4-5)
+
+Withheld gates (node-only rule): none - every gate file on this list was read (and its requires): no page_rig/plane_shot/soft_still/tour_real/playwright/puppeteer, no chrome spawn; CABINFAR and DERIVED use tools/_page_node.js (the page in node).
+
+L01 (setup) git fetch -q origin master:refs/remotes/origin/master -> rc=0
+L02 (setup) test "$(git rev-parse HEAD)" = "4320f7a86ee187261baa56f78bc0d87eb6ba392f" && echo "HEAD checked" || { echo WRO -> rc=0  [HEAD checked]
+L03 (setup) node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate -> rc=0
+L04 ROCKDARK PASS
+L05 _mist_default_check.js + _mist_scope_check.js: no GATE line -> NO VERDICT; exit codes: 1, 0
+    node:internal/assert/utils:77
+    AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+    assert(load({gfx:{preset}}).C)
+    last lines:
+        expected: true,
+        operator: '==',
+        diff: 'simple'
+      }
+      Node.js v22.24.0
+      exit 1
+      Mist scopes: selected veil/cloud/card/off paths, unchanged atlas layout, uniforms and no duplicate density library passed.
+      exit 0
+L06 CABINFAR NO VERDICT (running)
+
+TOTALS so far: 1 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED
