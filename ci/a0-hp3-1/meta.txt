@@ -28,3 +28,4 @@ L21: NOT RUN - whole line skipped: DMGCERTCOST (SKIPPED-BROWSER): node tools/run
 L22: 2026-12-22T14:12:23Z -> 2026-12-22T14:33:19Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
 L23: 2026-12-22T14:33:24Z -> 2026-12-22T15:06:55Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
 L24: 2026-12-22T15:06:59Z -> 2026-12-22T15:13:17Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WALKSKIP
+L25: NOT RUN - whole line skipped: TOW (SKIPPED-BROWSER): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
