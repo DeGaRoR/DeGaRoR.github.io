@@ -1,4 +1,4 @@
-COUNTS 41 PASS / 1 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 76 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 55 PASS / 1 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 62 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 PACKINPUTS       line4  PASS
     GATE PACKINPUTS: PASS
@@ -85,20 +85,34 @@ HULLWARM         line6  PASS
     GATE HULLWARM: PASS
 EVENWAIT         line6  PASS
     GATE EVENWAIT: PASS
-FOG              line7  PENDING
-CHARS            line7  PENDING
-RAYINDEX         line7  PENDING
-VIEW             line7  PENDING
-PATCHFAR         line7  PENDING
-PROJECTS         line7  PENDING
-ENERGY           line7  PENDING
-GRASSSIDES       line7  PENDING
-ASSETS           line7  PENDING
-LIVERY           line7  PENDING
-CREWSYM          line7  PENDING
-WINGROWS         line7  PENDING
-HUB              line7  PENDING
-CREWSEATS        line7  PENDING
+FOG              line7  PASS
+    GATE FOG: PASS
+CHARS            line7  PASS
+    GATE CHARS: PASS
+RAYINDEX         line7  PASS
+    GATE RAYINDEX: PASS
+VIEW             line7  PASS
+    GATE VIEW: PASS
+PATCHFAR         line7  PASS
+    GATE PATCHFAR: PASS
+PROJECTS         line7  PASS
+    GATE PROJECTS: PASS
+ENERGY           line7  PASS
+    GATE ENERGY: PASS
+GRASSSIDES       line7  PASS
+    GATE GRASSSIDES: PASS
+ASSETS           line7  PASS
+    GATE ASSETS: PASS
+LIVERY           line7  PASS
+    GATE LIVERY: PASS
+CREWSYM          line7  PASS
+    GATE CREWSYM: PASS
+WINGROWS         line7  PASS
+    GATE WINGROWS: PASS
+HUB              line7  PASS
+    GATE HUB: PASS
+CREWSEATS        line7  PASS
+    GATE CREWSEATS: PASS
 SUBSTEP          line8  PENDING
 TANKBAYS         line8  PENDING
 DMGLOOK          line8  PENDING

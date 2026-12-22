@@ -426,72 +426,142 @@
  {
   "id": "FOG",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FOG: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CHARS",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CHARS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "RAYINDEX",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE RAYINDEX: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "VIEW",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE VIEW: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PATCHFAR",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PATCHFAR: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PROJECTS",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PROJECTS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ENERGY",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ENERGY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "GRASSSIDES",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE GRASSSIDES: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ASSETS",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ASSETS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "LIVERY",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE LIVERY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CREWSYM",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CREWSYM: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WINGROWS",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WINGROWS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HUB",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HUB: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CREWSEATS",
   "line": 7,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CREWSEATS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SUBSTEP",

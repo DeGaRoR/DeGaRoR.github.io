@@ -14,3 +14,5 @@ Exact commands: see the first line of each lineN.log; the job's own list is copi
 2026-12-22T09:51:21Z line5 end rc=0
 2026-12-22T09:51:23Z line6 start: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGSMITH,WEATHERPLAN,DRYHULL,WINGSTRUCT,TREES,KNIFE,STORYPACK,IDLEPROP,VEHICLE,SITE,CITYCOOK,HONEST,HULLWARM,EVENWAIT -> line6.log
 2026-12-22T09:53:26Z line6 end rc=1
+2026-12-22T09:53:29Z line7 start: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FOG,CHARS,RAYINDEX,VIEW,PATCHFAR,PROJECTS,ENERGY,GRASSSIDES,ASSETS,LIVERY,CREWSYM,WINGROWS,HUB,CREWSEATS -> line7.log
+2026-12-22T09:55:52Z line7 end rc=0
