@@ -1,0 +1,9 @@
+== builds/player/baron_2026-12-20.json, 530 members, damage default ?
+BENCH genLoadStatic: BROKE UP at 2.20 g, first #310 fus CGE-WF seam fitting tension, ultYield 503 % (wing #251 wing WB-WB), 314 ms; why: a fus member (its fitting) tears past its own travel by 2.2 g
+BENCH (damage forced on): BROKE UP at 2.20 g, first #310 fus CGE-WF seam fitting tension
+FICHE genFicheLoad: HELD — over yield, limit 19.799034313433534 %, worst #167 wing WF-WB at 100 % of yield, 9682 ms
+FICHE genFicheDestroy (cert attached): BROKE AT 5.96 g, yieldAt 3.3012499999999956, breakAt 5.897916666666662, brokeAt 5.961249999999995, firstBreak #290 wing WB-WB tension, firstYield #167 wing WF-WB, groups [{"key":"wing0R:root","seam":"fitting"},{"key":"wing0L:root","seam":"fitting"},{"key":"engL:mount","seam":"fitting"},{"key":"engR:mount","seam":"fitting"}], 57771 ms
+  member #310 fus CGE-WF seam fitting: own fy0 49.5 kN, fc0 32.6 kN; certificate envelope Ft 22.3 kN, Fc 10.3 kN, held -
+  with the certificate stamped: fy0 35.1 kN, fc0 18.6 kN
+### probe exit 0
+### command exit 0
