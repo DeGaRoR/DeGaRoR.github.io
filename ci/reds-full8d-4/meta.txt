@@ -35,3 +35,5 @@ L9 retry TAILWHEEL start 2026-12-22T14:35:53Z: node tools/run_gates_long.js --no
 L9 retry TAILWHEEL end   2026-12-22T14:45:28Z
 L10 start 2026-12-22T14:45:30Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROUTE
 L10 end   2026-12-22T15:05:32Z
+L11 start 2026-12-22T15:05:35Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
+L11 end   2026-12-22T15:18:04Z

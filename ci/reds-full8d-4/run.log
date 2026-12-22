@@ -127,6 +127,23 @@ wall            1202.0 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ### L10 exit 1
+### L11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
+=== POSEHIDDEN ===
+(reference: the hidden model posed every frame; the game: skipped)
+  PASS 1 the flown model stands hidden behind the cage in the garage  [hidden true / true]
+  PASS 1 the idle garage uploads no more than before (buffer bytes over 120 frames)  [2.35 MB -> 2.35 MB]
+  PASS 2 shown for a call: the reference skin within the pose thresholds (positions 1 mm, normals 0.01)  [max position diff 0.00e+0 m, normal 1.88e-3]
+  PASS 3 rolled out: the same skin on the stand, frame for frame (10 frames)  [5791936015750a3a (574 arrays)]
+  PASS   no new page errors  [0 vs 0]
+  PASS NEGATIVE CONTROL: without the catch-up pose the shown skin diverges and the comparison catches it  [max position diff 8.39e-2 m, normal 1.45e-1]
+GATE POSEHIDDEN: PASS
+
+──────── summary ────────
+POSEHIDDEN PASS   749.7 s
+total            749.7 s
+
+BATTERY: PASS
+### L11 exit 0
 ### L2: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COOKWAIT,WORLDRAIL,CAGEFIT,SWAY,REFBLOCK,CARDDRAG,SCENERY,ROADLOD,WINGSPLIT,SURF,WIRES,UILAYER,FLIGHTREC,ANIMALS
 === COOKWAIT ===
 ok   successful CDP response cancels deadline and keeps value
