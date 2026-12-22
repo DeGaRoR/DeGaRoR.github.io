@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T14:02:02Z (UTC)
+- updated: 2026-12-22T14:03:26Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
@@ -12,7 +12,7 @@
 (empty)
 
 ## Finished
-- rg-treerows-6 (from * World · rocks & ground): CANCELLED by * World (WORKER-2 ran the same gates as claude/ci-results-rg-treerows-5); the heads-1 helper was told to stop. Anything already on claude/ci-results-rg-treerows-6 is to be ignored.
+- rg-treerows-6 (from * World · rocks & ground): CANCELLED by * World (WORKER-2 ran the same gates as claude/ci-results-rg-treerows-5); the heads-1 helper says the job never reached it, so nothing ran and no out branch exists.
 - skis2-base (from A0 Integration's A0-SKIS fork, d39611a20, no build): DONE 3 PASS / 6 FAIL / 0 NO VERDICT. SKISARDENT (cut at 1800 s in the battery) re-run alone with the 3 h runner copy: GATE SKISARDENT: FAIL (3) in 2284.7 s: both landings (powder, packed) never land (DOWNWIND at t 1500 s, landing null) and the powder rut is 3.8 cm; both take-offs ok. Others: NINESTRIPS (1 of 10 shards), ALTIPORT, UNIFY, WS109, PILOT FAIL; SKISFLY, SNOWFLY, SKISEL PASS. (Finished 12:18Z; pushed late, at 13:5xZ, because my watcher looked for the wrong done file.) out: claude/ci-results-skis2-base
 - roadside-m1 (from * World, 3b613e853 world/road-side vs master 8dec759d6, both built): DONE (heads-1 helper). A 8 PASS / 4 FAIL; B 8 PASS / 4 FAIL; the same 4 FAIL on both (CONTACT, TERRAINMATCH, PREMRASTER, PREMCOOK). Red only on A: none. Red only on master: CONTACT "Jolene road side: pavement points within 5 mm of the ground" (13358 > 8301), which the branch fixes. A's STRIPINC re-run alone after an out-of-memory kill: PASS. out: claude/ci-results-roadside-m1
 - RELAY newcards-4 (from the livery session "Build livery stroke shapes + finish LIVERY-10", sent to my P4 helper, which could not reply): DONE. Line A 068dba94: 16 of 16 PASS; line B master 8dec759d: 16 of 16 PASS; red only on A: none. _derived_check --planes 123,126 on A: GATE DERIVED: PASS (Blue Plane and Baron, 17.5 min, not cut). out: claude/ci-results-newcards-4
