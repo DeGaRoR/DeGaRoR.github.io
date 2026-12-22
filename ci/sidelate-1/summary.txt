@@ -2,17 +2,17 @@ sidelate-1 (WORKER-8): branch world/road-side ac0ea8277 vs master 8dec759d6, bot
 
 PAVEMENT         branch PENDING | master PENDING
 PATCHWORKER      branch PENDING | master PENDING
-PATCHBOUNDS      branch PENDING | master PENDING
+PATCHBOUNDS      branch PASS | master PENDING
 CONTACT          branch PENDING | master PENDING
 TERRAINMATCH     branch PENDING | master PENDING
 PREMRASTER       branch PENDING | master PENDING
 PREMCOOK         branch PENDING | master PENDING
 STRIPINC         branch PENDING | master PENDING
-WORLDRENDER      branch PENDING | master PENDING
-PROGRAMS         branch PENDING | master PENDING
+WORLDRENDER      branch PASS | master PENDING
+PROGRAMS         branch PASS | master PENDING
 FRAMECOST        branch PENDING | master PENDING
 COMMITHYGIENE    branch PENDING | master PENDING
 BUILT            branch PENDING | master PENDING
 
 SKIPPED-BROWSER: none   SKIPPED-TIMING: none (FRAMECOST counts work on a virtual clock - not a timing gate). A gate's own SKIP shows as SKIP.
-totals: branch 13 PENDING | master 13 PENDING; RUNNING
+totals: branch 10 PENDING, 3 PASS | master 13 PENDING; RUNNING
