@@ -202,7 +202,7 @@ const FIELD_VIEW = (() => {
     try {
       const c = Math.cos(a.hdg), sn = Math.sin(a.hdg), ap = site && site.apron;
       const apV = ap ? (((ap.x0 + ap.x1) / 2 - a.x) * -sn + ((ap.z0 + ap.z1) / 2 - a.z) * c) : 1, side = apV > 0 ? -1 : 1;
-      const LEN = a.len - 220, DEP = Math.min(110, LEN * 0.05), U0 = -a.len / 2 + 110, V0 = side * (a.wid / 2 + 40 + DEP / 2);   // (the user: "far too small... span almost the full runway")
+      const LEN = Math.min(1000, a.len - 220), DEP = Math.min(110, LEN * 0.05),   /* (then: "Actually, have them over 1 km") */ U0 = -a.len / 2 + 110, V0 = side * (a.wid / 2 + 40 + DEP / 2);   // (the user: "far too small... span almost the full runway")
       const CW = 256, CH = 4096, cv = canvas(CW, CH), g = cv.getContext('2d'), R = rng(53);
       g.clearRect(0, 0, CW, CH); g.save(); g.translate(CW / 2, CH / 2); g.rotate(side > 0 ? Math.PI / 2 : -Math.PI / 2);   /* (the user: "rotate 180 degrees for the letters facing the other way") */ g.scale(side > 0 ? -1 : 1, 1);
       g.font = 'bold 200px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(226,224,214,0.92)';
