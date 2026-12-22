@@ -1,1 +1,10 @@
-DONE 2026-12-22T09:24:59Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+DONE 2026-12-22T09:24:59Z: ### command exit 0.
+deform-baron-after-a 2a38a6641 (claude/deform-benchtorn-nc4: newcards4 + the fix) [build, uncommitted], the probe twocert.js from claude/deform-probes-2212 (sed'ed to resolve flyDiy/tools). A probe: no GATE line, no verdict. Its whole output, word for word:
+
+== builds/player/baron_2026-12-20.json, 530 members, damage default ?
+BENCH genLoadStatic: BROKE UP at 3.30 g, first - collapse, ultYield 503 % (wing #251 wing WB-WB), 663 ms; why: the wing gives way (no equilibrium) by 3.3 g
+BENCH (damage forced on): BROKE UP at 3.30 g, first - collapse
+FICHE genFicheLoad: HELD — over yield, limit 19.799034313433534 %, worst #167 wing WF-WB at 100 % of yield, 15346 ms
+FICHE genFicheDestroy (cert attached): BROKE AT 5.96 g, yieldAt 3.3012499999999956, breakAt 5.897916666666662, brokeAt 5.961249999999995, firstBreak #290 wing WB-WB tension, firstYield #167 wing WF-WB, groups [{"key":"wing0R:root","seam":"fitting"},{"key":"wing0L:root","seam":"fitting"},{"key":"engL:mount","seam":"fitting"},{"key":"engR:mount","seam":"fitting"}], 68353 ms
+### probe exit 0
+### command exit 0
