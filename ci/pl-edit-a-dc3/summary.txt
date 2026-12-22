@@ -1,5 +1,5 @@
 RUNNING pl-edit-a-dc3 on 8ae2cdc9c (claude/perf-editlocal-1): no GATE line yet
-rows printed so far: 9 (same as before: 0, DIFFER: 9)
+rows printed so far: 15 (same as before: 0, DIFFER: 15)
 
 every DIFFER row, word for word:
   canopy         select now: whole (the sheet moved)  objects 1137/1137  DIFFER 3  (199 s)
@@ -11,3 +11,9 @@ every DIFFER row, word for word:
   aeroNose       check  now: whole (the sheet moved)  objects 858/858  DIFFER 728 + spec 11ab55a04b5f44ec vs da724b3ace2b2f45  (396 s)
   hullOn         check  now: whole (the sheet moved)  objects 1160/1160  DIFFER 1020  (noise 10)  (582 s)
   cowlLoops      step   now: release plan [; floor ]   objects 1150/1150  DIFFER 3  (488 s)
+  noseJointOn    check  now: whole (the sheet moved)  objects 1150/1150  DIFFER 3  (635 s)
+  cpOpen         check  now: whole (the sheet moved)  objects 1146/1146  DIFFER 573  (688 s)
+  glazeOn        check  now: whole (the sheet moved)  objects 1149/1149  DIFFER 1019  (691 s)
+  glazeMat       select now: whole (the sheet moved)  objects 1150/1150  DIFFER 3  (463 s)
+  wsToWaist      check  now: whole (the sheet moved)  objects 1150/1150  DIFFER 1020  (557 s)
+  bubble         check  now: whole (the sheet moved)  objects 1150/1150  DIFFER 432  (586 s)
