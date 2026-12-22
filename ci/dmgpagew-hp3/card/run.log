@@ -3,3 +3,15 @@
 tools/flight_core.js (5231.9 KB), index.html (21280.9 KB), dev.html (153.2 KB), career_core.65dfde37.js (686.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 0a89a91a8f1e (496 named inputs), 3940 ms
 ### build exit 0
 ### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1  --only=DMGPAGEW
+=== DMGPAGEW ===
+  the wreck lying, the last 2 s of 7 s more: {"frames":120,"rested":118,"why":{"moved":2,"unposed":0,"event":0,"recs":0,"bind":0,"tear":0,"wall":0,"flip":0},"cageMs":8.5,"cageMax":3.7,"secs":7,"win":2,"asked":127,"open":0,"loose":1,"looseHeld":1,"looseOpen":0}
+  ok    the worker's breaks on the page, the skin break and the debris ran there
+GATE DMGPAGEW: PASS
+
+──────── summary ────────
+DMGPAGEW  PASS   529.7 s
+total            529.7 s
+
+BATTERY: PASS
+### run_gates exit 0
+### end 2026-12-22T06:09:06Z
