@@ -1,0 +1,79 @@
+===== ALONE AGAIN 2026-12-22T19:21:13Z: node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGFALL
+=== DMGFALL ===
+GATE DMGFALL - every separated piece down before the flight ends (WATCH_PIECES 12 s, WATCH_FALL 40 s, WATCH_HOLD 3 s; in the air: lowest point > 0.3 m)
+1. THE FREEZE
+  ---- cub fly0: over 2.32 s "a fus member broke", pieces still 7.35 s, freeze 10.37 s, 3 pieces
+       core  n=79 376.2 kg h -0.00..1.63 m, ties 0 lift 0.00 W
+       piece n=8 42.7 kg h -0.00..0.41 m, ties 2 lift 0.00 W
+       piece n=8 42.7 kg h -0.00..0.22 m, ties 2 lift 0.00 W
+  PASS cub fly0: the watch froze it (at 10.37 s), finite
+  PASS cub fly0: no piece off the core in the air at the freeze (0 of 2)
+  ---- cub fly25: over 4.48 s "a wing member broke", pieces still 9.63 s, freeze 12.65 s, 3 pieces
+       core  n=88 426.8 kg h -0.01..1.80 m, ties 1 lift 0.00 W
+       piece n=4 22.1 kg h -0.00..0.00 m, ties 3 lift 0.00 W
+       piece n=4 20.6 kg h -0.00..0.18 m, ties 2 lift 0.00 W
+  PASS cub fly25: the watch froze it (at 12.65 s), finite
+  PASS cub fly25: no piece off the core in the air at the freeze (0 of 2)
+  ---- cub drop6: over 4.58 s "a gear member broke", pieces still 11.22 s, freeze 14.23 s, 1 pieces
+       core  n=94 457.6 kg h -0.01..2.05 m, ties 0 lift 0.00 W
+  PASS cub drop6: the watch froze it (at 14.23 s), finite
+  PASS cub drop6: no piece off the core in the air at the freeze (0 of 0)
+  ---- cub air (pull nz 6.45): over 9.05 s "a fus member broke", pieces still NOT (the cap), freeze 36.03 s, 1 pieces
+       core  n=97 477.3 kg h 3.38..6.01 m, ties 0 lift 0.00 W
+  PASS cub air (pull nz 6.45): the watch froze it (at 36.03 s), finite
+  PASS cub air (pull nz 6.45): no piece off the core in the air at the freeze (0 of 0)
+  ---- jodel fly0: over 2.37 s "a fus member broke", pieces still 9.45 s, freeze 12.45 s, 4 pieces
+       core  n=59 352.6 kg h -0.00..1.09 m, ties 0 lift 0.00 W
+       piece n=20 46.8 kg h -0.14..1.26 m, ties 2 lift 0.00 W
+       piece n=20 46.8 kg h -0.18..0.47 m, ties 2 lift 0.00 W
+       piece n=13 5.6 kg h -0.06..0.10 m, ties 0 lift 0.00 W
+  PASS jodel fly0: the watch froze it (at 12.45 s), finite
+  PASS jodel fly0: no piece off the core in the air at the freeze (0 of 3)
+  ---- jodel fly25: over 4.77 s "a wing member broke", pieces still 8.50 s, freeze 11.50 s, 2 pieces
+       core  n=104 437.6 kg h -0.18..1.94 m, ties 0 lift 0.00 W
+       piece n=9 17.9 kg h -0.16..0.16 m, ties 0 lift 0.00 W
+  PASS jodel fly25: the watch froze it (at 11.50 s), finite
+  PASS jodel fly25: no piece off the core in the air at the freeze (0 of 1)
+  ---- jodel drop6: no crash (intact) - nothing to watch
+  ---- jodel air (pull nz 5.59): over 9.10 s "the airframe crushed (1.6 kJ of plastic work)", pieces still NOT (the cap), freeze 31.33 s, 1 pieces
+       core  n=115 469.7 kg h 101.24..104.21 m, ties 0 lift 0.00 W
+  PASS jodel air (pull nz 5.59): the watch froze it (at 31.33 s), finite
+  PASS jodel air (pull nz 5.59): no piece off the core in the air at the freeze (0 of 0)
+  ---- metal fly0: over 2.93 s "a gear member broke", pieces still 8.27 s, freeze 11.27 s, 4 pieces
+       core  n=63 658 kg h -0.00..1.03 m, ties 4 lift -0.03 W
+       piece n=17 8.9 kg h -0.05..0.09 m, ties 0 lift 0.00 W
+       piece n=16 161.9 kg h -0.00..0.32 m, ties 0 lift 0.00 W
+       piece n=16 161.9 kg h -0.15..0.16 m, ties 0 lift 0.00 W
+  PASS metal fly0: the watch froze it (at 11.27 s), finite
+  PASS metal fly0: no piece off the core in the air at the freeze (0 of 3)
+  ---- metal fly25: over 4.38 s "a gear member broke", pieces still 9.87 s, freeze 12.87 s, 2 pieces
+       core  n=101 976.5 kg h -0.01..2.66 m, ties 1 lift 0.00 W
+       piece n=13 55.2 kg h -0.15..0.14 m, ties 1 lift 0.00 W
+  PASS metal fly25: the watch froze it (at 12.87 s), finite
+  PASS metal fly25: no piece off the core in the air at the freeze (0 of 1)
+  ---- metal drop6: no crash (intact) - nothing to watch
+  ---- metal air (pull nz 1.26): over 9.03 s "broke up: the fuselage parted (TPB off the core)" (broke up), pieces still 20.50 s, freeze 23.50 s, 6 pieces
+       core  n=40 842.2 kg h -0.01..1.48 m, ties 2 lift 0.00 W
+       piece n=18 38.7 kg h -0.00..0.74 m, ties 2 lift 0.00 W
+       piece n=17 8.9 kg h -0.05..0.11 m, ties 0 lift 0.00 W
+       piece n=16 161.9 kg h -0.00..0.41 m, ties 0 lift 0.00 W
+       piece n=13 8.9 kg h -0.00..0.24 m, ties 0 lift 0.00 W
+       piece n=13 8.9 kg h -0.12..0.12 m, ties 0 lift 0.00 W
+  PASS metal air (pull nz 1.26): the watch froze it (at 23.50 s), finite
+  PASS metal air (pull nz 1.26): no piece off the core in the air at the freeze (0 of 5)
+2. ONE RULE
+  PASS app.js's watch constants are the gate's (WATCH_PIECES 12, WATCH_FALL 40, WATCH_HOLD 3)
+  PASS app.js's watch waits for the solver's pieces (D.rest, D.fall)
+  PASS sim_host.js sends rest and fall to the page (the physics worker)
+  PASS the HUD's word strips a break-up's own 'broke up:'
+3. A WHOLE FLIGHT
+  PASS the Cub's circuit: no crash, DMG.rest null ({"crashed":false,"rest":null,"finite":true})
+GATE DMGFALL: PASS
+
+──────── summary ────────
+DMGFALL   PASS   244.4 s
+total            244.4 s
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-22T19:25:17Z

@@ -1,0 +1,11 @@
+job: dc3v3-b (A0 Integration, the DC-3 v3 card, the DMG fleet rows)
+ref: 28083550c83b2090c63c4bc93b17d7dc7618595b (claude/a0-dc3-v3, the DC-3 v3 card, on cand7) in /workspace/wt
+build first, as asked: node flyDiy/tools/build.js in the worktree; never committed or pushed
+cmd (from the repo root, capped at 4 h outside): node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=DMGCERT,DMGCERTCOST,DMGCLUSTERS,DMGCOMPOSITE,DMGDAMP,DMGDETERMINISM,DMGDRIVE,DMGFABRIC,DMGFALL,DMGFLOATTO,DMGGEAR,DMGGLASS,DMGHEAL,DMGHULL,DMGINST,DMGINTEGRITY,DMGMEMBERS,DMGNOSE,DMGNOSEOVER,DMGOCCUPANT,DMGPLOUGH,DMGSCAR,DMGSCUFF,DMGSETTLE,DMGSKIN,DMGTYRE,DMGUPLOAD,DMGWALL,DMGWIND,DMGWRECK
+a gate whose section shows a killed child or has no GATE line runs once more alone (--jobs=1): L01_rerun_<GATE>.log
+start: 2026-12-22T14:11:20Z
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD 28083550c83b2090c63c4bc93b17d7dc7618595b, checked (/workspace/wt)
+build: ===== EXIT 0 2026-12-22T14:11:23Z
+memory kills during the line: 0
+end: 2026-12-22T21:51:24Z

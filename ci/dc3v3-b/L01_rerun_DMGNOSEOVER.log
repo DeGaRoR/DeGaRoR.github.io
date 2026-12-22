@@ -1,0 +1,80 @@
+===== ALONE AGAIN 2026-12-22T20:18:16Z: node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGNOSEOVER
+=== DMGNOSEOVER ===
+1. THE ALLOWANCE BY SURFACE (the user: 10 cm on grass and trees, 1 cm over hard ground)
+  ok    GRASS (0): 10 cm (want 10)
+  ok    ROCK (1): 1 cm (want 1)
+  ok    SCREE (2): 5 cm (want 5)
+  ok    FOREST_FLOOR (3): 10 cm (want 10)
+  ok    WATER (4): 0 cm (want 0)
+  ok    PAVED (5): 1 cm (want 1)
+  ok    GRAVEL (6): 5 cm (want 5)
+  ok    SAND (7): 10 cm (want 10)
+  ok    no surface known: the soft default 10 cm
+2. PARKED (10 s, brakes on, idle)
+  ok    cub home: no strike, no nose contact, not damaged - the disc 0.24 m clear (surface 0, allowance 10 cm)
+  ok    cub flat: no strike, no nose contact, not damaged - the disc 0.24 m clear (surface 0, allowance 10 cm)
+  ok    stol home: no strike, no nose contact, not damaged - the disc 0.59 m clear (surface 0, allowance 10 cm)
+  ok    stol flat: no strike, no nose contact, not damaged - the disc 0.59 m clear (surface 0, allowance 10 cm)
+  ok    metal home: no strike, no nose contact, not damaged - the disc 0.22 m clear (surface 0, allowance 10 cm)
+  ok    metal flat: no strike, no nose contact, not damaged - the disc 0.22 m clear (surface 0, allowance 10 cm)
+  ok    jodel home: no strike, no nose contact, not damaged - the disc 0.19 m clear (surface 0, allowance 10 cm)
+  ok    jodel flat: no strike, no nose contact, not damaged - the disc 0.19 m clear (surface 0, allowance 10 cm)
+3. THE HELD BRAKE (the user's repro: idle, full brake held to the stop, the stick neutral)
+  cub flat 12 m/s: pitch 7.22 -> min -88.00 deg, past 12 deg below parked at 4.80 s; strike stoppage; noseAt prop @5.05 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    cub flat 12 m/s: it noses over
+  ok    cub flat 12 m/s: the propeller strikes
+  ok    cub flat 12 m/s: DMG.noseAt names the prop before the nose is fully down (0.25 s after the pitch passed 12 deg below parked)
+  ok    cub flat 12 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    cub flat 12 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    cub flat 12 m/s: a nose contact at or before the strike (noseAt prop @5.05, propAt @5.13)
+  cub home 12 m/s: pitch 7.22 -> min -88.00 deg, past 12 deg below parked at 4.80 s; strike stoppage; noseAt prop @5.05 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    cub home 12 m/s: it noses over
+  ok    cub home 12 m/s: the propeller strikes
+  ok    cub home 12 m/s: DMG.noseAt names the prop before the nose is fully down (0.25 s after the pitch passed 12 deg below parked)
+  ok    cub home 12 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    cub home 12 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    cub home 12 m/s: a nose contact at or before the strike (noseAt prop @5.05, propAt @5.13)
+  cub flat 18 m/s: pitch 7.22 -> min -88.65 deg, past 12 deg below parked at 4.68 s; strike stoppage; noseAt prop @4.93 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    cub flat 18 m/s: it noses over
+  ok    cub flat 18 m/s: the propeller strikes
+  ok    cub flat 18 m/s: DMG.noseAt names the prop before the nose is fully down (0.25 s after the pitch passed 12 deg below parked)
+  ok    cub flat 18 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    cub flat 18 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    cub flat 18 m/s: a nose contact at or before the strike (noseAt prop @4.93, propAt @5.03)
+  stol flat 12 m/s: pitch 9.88 -> min -89.50 deg, past 12 deg below parked at 5.03 s; strike stoppage; noseAt prop @5.80 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    stol flat 12 m/s: it noses over
+  ok    stol flat 12 m/s: the propeller strikes
+  ok    stol flat 12 m/s: DMG.noseAt names the prop before the nose is fully down (0.77 s after the pitch passed 12 deg below parked)
+  ok    stol flat 12 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    stol flat 12 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    stol flat 12 m/s: a nose contact at or before the strike (noseAt prop @5.80, propAt @5.87)
+  stol home 18 m/s: pitch 9.88 -> min -89.64 deg, past 12 deg below parked at 4.63 s; strike stoppage; noseAt prop @5.35 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    stol home 18 m/s: it noses over
+  ok    stol home 18 m/s: the propeller strikes
+  ok    stol home 18 m/s: DMG.noseAt names the prop before the nose is fully down (0.72 s after the pitch passed 12 deg below parked)
+  ok    stol home 18 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    stol home 18 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    stol home 18 m/s: a nose contact at or before the strike (noseAt prop @5.35, propAt @5.43)
+4. THE NEGATIVES
+  REPORT cub flat 18 m/s, brake 1 (taildragger, stick back): pitch 7.22 -> min -51.82 deg, past 12 deg below parked at 8.13 s; strike stoppage; noseAt prop @8.40 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"} - margin above the tip point -47.04 deg
+  REPORT cub flat 18 m/s, brake 0.8 (taildragger, stick back): pitch 7.22 -> min 6.59 deg; strike -; noseAt -; structural {"damaged":false,"why":null} - margin above the tip point 11.37 deg
+  REPORT cub flat 15 m/s, brake 1 (taildragger, stick back): pitch 7.22 -> min -60.26 deg, past 12 deg below parked at 6.28 s; strike stoppage; noseAt prop @6.57 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"} - margin above the tip point -55.48 deg
+  cub flat 18 m/s at 0.8 brake (taildragger, stick back): pitch 7.22 -> min 6.59 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    cub flat 18 m/s at 0.8 brake (taildragger, stick back): no strike, no nose contact, not damaged
+  ok    cub flat 18 m/s at 0.8 brake (taildragger, stick back): clear of the tip point by 11.37 deg (at least 6)
+  stol flat 18 m/s (taildragger, stick back): pitch 9.88 -> min 9.14 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    stol flat 18 m/s (taildragger, stick back): no strike, no nose contact, not damaged
+  metal flat 18 m/s (the 172 on its nosewheel): pitch 1.12 -> min -0.38 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    metal flat 18 m/s (the 172 on its nosewheel): no strike, no nose contact, not damaged
+  metal home 12 m/s (the 172 on its nosewheel): pitch 1.12 -> min -0.40 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    metal home 12 m/s (the 172 on its nosewheel): no strike, no nose contact, not damaged
+  52/52 checks
+GATE DMGNOSEOVER: PASS
+
+──────── summary ────────
+DMGNOSEOVER PASS    61.1 s
+total             61.1 s
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-22T20:19:17Z

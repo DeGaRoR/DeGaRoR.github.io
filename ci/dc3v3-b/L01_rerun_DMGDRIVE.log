@@ -1,0 +1,215 @@
+===== ALONE AGAIN 2026-12-22T19:05:08Z: node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGDRIVE
+=== DMGDRIVE ===
+1. THE BANDS AND THE TIERS (the laws, 33_drive.js)
+  ok    the engine 8.0 % over its maximum for 30 s reaches 'logged' (want 'logged'; dose 0.00) - SB 369: up to 10 % - no action, a logbook entry [as recalled - A0 to open]
+  ok    the engine 15.0 % over its maximum for 2 s reaches 'inspect' (want 'inspect'; dose 0.00) - SB 369: 10-20 % - the prop off, the flange's run-out, the valve train [as recalled - A0 to open]
+  ok    the engine 15.0 % over its maximum for 0.5 s reaches 'none' (want 'none'; dose 0.00) - the 1 s filter (a frame's tick is not an overspeed: nothing logged, the peak kept) [GAME - no source]
+  ok    the engine 25.0 % over its maximum for 1.5 s reaches 'overhaul' (want 'overhaul'; dose 0.00) - SB 369: past 20 % - the engine overhauled [as recalled - A0 to open]
+  ok    the engine 35.0 % over its maximum for 2 s reaches 'overhaul' (want 'overhaul'; dose 0.20) - the failure dose 0.20 < 0.25 [GAME - no source]
+  ok    the engine 35.0 % over its maximum for 3 s reaches 'failed' (want 'failed'; dose 0.30) - the failure dose 0.30 >= 0.25: a thrown rod / valve [GAME - no source]
+  ok    the engine 50.0 % over its maximum for 1.05 s reaches 'failed' (want 'failed'; dose 0.26) - 50 % over for 1 s [GAME - no source]
+  (Lycoming Service Bulletin No. 369 family (engine inspection after overspeed; current letter not recalled))
+  ok    23.361(c): 4 cylinders -> limit torque = mean x 2 [as recalled - A0 to open]
+  ok    23.361(c): 3 cylinders -> limit torque = mean x 3 [as recalled - A0 to open]
+  ok    23.361(c): 2 cylinders -> limit torque = mean x 4 [as recalled - A0 to open]
+  ok    23.361(c): 6 cylinders -> limit torque = mean x 1.33 [as recalled - A0 to open]
+  ok    23.361(c): 9 cylinders -> limit torque = mean x 1.33 [as recalled - A0 to open]
+  ok    23.361(c): a turboprop -> limit torque = mean x 1.25 [as recalled - A0 to open]
+  ok    a strike 2 % into the disc (soft, tip 200 m/s, the blade's 120): brush - tips dressed on the ground (no separation on a soft brush) [GAME - no source]
+  ok    a strike 10 % into the disc (soft, tip 80 m/s, the blade's 120): bent - a bite of 10 % into the ground at idle: bent [GAME - no source]
+  ok    a strike 30 % into the disc (soft, tip 80 m/s, the blade's 120): stoppage - 30 %: the prop stopped (SB 533's sudden stoppage) [GAME - no source]
+  ok    a strike 10 % into the disc (rigid, tip 80 m/s, the blade's 120): stoppage - a trunk 10 % into the disc stops it [GAME - no source]
+  ok    a strike 20 % into the disc (water, tip 80 m/s, the blade's 120): bent - the water gives: bent at 20 % [GAME - no source]
+  ok    a strike 3 % into the disc (rigid, tip 211 m/s, the blade's 120): separation - a wood tip grazing a trunk at full power breaks off [GAME - no source]
+  ok    a strike 3 % into the disc (rigid, tip 150 m/s, the blade's 200): brush - an alloy tip at 150 m/s only dents [GAME - no source]
+  ok    a strike 10 % into the disc (soft, tip 211 m/s, the blade's 120): separation - wood into the ground at full power: a blade breaks [GAME - no source]
+  ok    a strike 5 % into the disc (water, tip 150 m/s, the blade's 120): bent - carbon into the water at 150 m/s bends (the water gives: 1.6 x the tip speed) [GAME - no source]
+  ok    a strike 100 % into the disc (rigid, tip 65 m/s, the blade's 120, eR 24.7): separation - a wood prop at idle into a trunk: its blades break (the engine stops; the hub stays on its flange) [as recalled - A0 to open]
+  ok    a strike 100 % into the disc (rigid, tip 13 m/s, the blade's 120, eR 0.5): stoppage - a wood prop barely turning (eR 0.5) into a trunk stops whole [as recalled - A0 to open]
+  ok    a strike 3 % into the disc (rigid, tip 65 m/s, the blade's 120, eR 24.7): brush - a wood tip grazing a trunk at idle: a brush still (the energy grades past the brush only) [as recalled - A0 to open]
+  ok    a strike 6 % into the disc (hard, tip 80 m/s, the blade's 200): stoppage - an alloy prop 6 % into the paving at idle: stopped (soft ground: bent) [GAME - no source]
+  ok    a strike 3 % into the disc (hard, tip 236 m/s, the blade's 200): brush - a tip grazing the paving: a brush [GAME - no source]
+  ok    a strike 6 % into the disc (hard, tip 236 m/s, the blade's 200): separation - the 172 at full power 6 % into the runway: a blade lost - and it stops (the stop at 4 % on hard ground) [GAME - no source]
+(867 s, 6 builds; damage on, on the certificate)
+Cub:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (52.17 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.71 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (63.76 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.72 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (52.17 m/s, throttle 0.68): 2085 rpm against 2300 (-9.4 %), tip Mach 0.65 -> 'none' - no exceedance
+  ok    VNE idle (52.17 m/s, throttle 0.00): 1298 rpm against 2300 (-43.6 %), tip Mach 0.42 -> 'none' - no exceedance
+  ok    VNE off (52.17 m/s, throttle 0.00): 1133 rpm against 2300 (-50.8 %), tip Mach 0.38 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    a nose-over at 2 m/s: the disc meets the ground 0.02 s in, the strike 0.08 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.18 R, tip 111 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 4 m/s: the disc meets the ground 0.02 s in, the strike 0.05 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.20 R, tip 111 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 8 m/s: the disc meets the ground 0.02 s in, the strike 0.03 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.20 R, tip 111 m/s), the engine stopped, a teardown owed
+  ok    a brush (2 cm of soil past the turf's 10 cm, the surface allowance): 'brush', the engine runs on, a teardown still owed (SB 533: any strike that needs the prop repaired)
+  ok    a trunk in the disc at 3 m/s (0.75 m across the nose, clear of the spinner - G2035): 'separation' (tip 128 m/s: the blades broke off), the engine stopped (a sudden stoppage)
+  ok    a trunk grazing the tips (3 cm) at full power (2116 rpm, tip 212 m/s): a blade breaks off and the prop turns on short of it - 30.73 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 2.28 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (644 rpm, tip 64 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 402.73 N m (mean 201.37 x 1 through the reduction x 2, 4 cylinders); the prop's I 1.14 kg m2 at 240.86 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.14 of its yield, MNTTR-S0TR) and lets go at 7.37 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.04 of its yield, MNTBL-S0BL) and lets go at 23.27 x it (MNTBL-S0BL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.04 of its yield, MNTBR-S0BR) and lets go at 23.27 x it (MNTBR-S0BR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TL) and lets go at 11.83 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TR) and lets go at 11.83 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.13 of its yield, MNTTL-S0TL) and lets go at 7.98 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.13 of its yield, MNTTR-S0TR) and lets go at 7.98 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.38, pitch 2.10 rad/s (2.10 x 23.371's) - the mount at 0.14 of its certified yield (MNTTR-S0TR; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2194 rpm, the disc's least clearance 0.24 m
+  ok    a 4.07 g pull at full power: no strike, no exceedance
+  ok    half brakes from 12 m/s (the nose dips): no strike - the disc's least clearance 0.24 m
+  ok    (and the classic: FULL brakes from 12 m/s stand the taildragger on its nose - 'stoppage' (bite 0.16 R), the engine stopped, a teardown owed)
+Jodel:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (60.79 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.69 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (74.30 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.70 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (60.79 m/s, throttle 0.69): 2049 rpm against 2300 (-10.9 %), tip Mach 0.62 -> 'none' - no exceedance
+  ok    VNE idle (60.79 m/s, throttle 0.00): 1227 rpm against 2300 (-46.7 %), tip Mach 0.40 -> 'none' - no exceedance
+  ok    VNE off (60.79 m/s, throttle 0.00): 1051 rpm against 2300 (-54.3 %), tip Mach 0.35 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    a nose-over at 2 m/s: the disc meets the ground 0.03 s in, the strike 0.10 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.16 R, tip 106 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 4 m/s: the disc meets the ground 0.02 s in, the strike 0.05 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.19 R, tip 106 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 8 m/s: the disc meets the ground 0.02 s in, the strike 0.03 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.21 R, tip 107 m/s), the engine stopped, a teardown owed
+  ok    a brush (2 cm of soil past the turf's 10 cm, the surface allowance): 'brush', the engine runs on, a teardown still owed (SB 533: any strike that needs the prop repaired)
+  ok    a trunk in the disc at 3 m/s (0.75 m across the nose, clear of the spinner - G2035): 'separation' (tip 122 m/s: the blades broke off), the engine stopped (a sudden stoppage)
+  ok    a trunk grazing the tips (3 cm) at full power (2116 rpm, tip 203 m/s): a blade breaks off and the prop turns on short of it - 26.46 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 3.43 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (644 rpm, tip 62 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 402.73 N m (mean 201.37 x 1 through the reduction x 2, 4 cylinders); the prop's I 0.94 kg m2 at 240.86 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.12 of its yield, MNTTR-S0TR) and lets go at 8.58 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.04 of its yield, MNTTL-S0TL) and lets go at 24.03 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.04 of its yield, MNTTR-S0TR) and lets go at 24.03 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TL) and lets go at 12.52 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TR) and lets go at 12.52 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.11 of its yield, MNTTL-S0TL) and lets go at 9.29 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.11 of its yield, MNTTR-S0TR) and lets go at 9.29 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.20, pitch 2.61 rad/s (2.61 x 23.371's) - the mount at 0.13 of its certified yield (MNTBL-S0BL; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2175 rpm, the disc's least clearance 0.19 m
+  ok    a 3.92 g pull at full power: no strike, no exceedance
+  ok    half brakes from 12 m/s (the nose dips): no strike - the disc's least clearance 0.19 m
+  ok    (and the classic: FULL brakes from 12 m/s stand the taildragger on its nose - 'stoppage' (bite 0.17 R), the engine stopped, a teardown owed)
+metal Cessna:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (84.33 m/s, throttle 1.00): 2450 rpm against 2450 (0.0 %), tip Mach 0.78 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (103.07 m/s, throttle 1.00): 2450 rpm against 2450 (0.0 %), tip Mach 0.80 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (84.33 m/s, throttle 0.70): 2265 rpm against 2450 (-7.6 %), tip Mach 0.73 -> 'none' - no exceedance
+  ok    VNE idle (84.33 m/s, throttle 0.00): 1421 rpm against 2450 (-42.0 %), tip Mach 0.50 -> 'none' - no exceedance
+  ok    VNE off (84.33 m/s, throttle 0.00): 1249 rpm against 2450 (-49.0 %), tip Mach 0.45 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    a nose-over at 2 m/s: the disc meets the ground 0.02 s in, the strike 0.07 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.17 R, tip 118 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 4 m/s: the disc meets the ground 0.02 s in, the strike 0.03 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.21 R, tip 118 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 8 m/s: the disc meets the ground 0.02 s in, the strike 0.02 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.26 R, tip 118 m/s), the engine stopped, a teardown owed
+  ok    a brush (2 cm of soil past the turf's 10 cm, the surface allowance): 'brush', the engine runs on, a teardown still owed (SB 533: any strike that needs the prop repaired)
+  ok    a trunk in the disc at 3 m/s (0.75 m across the nose, clear of the spinner - G2035): 'stoppage' (tip 136 m/s), the engine stopped (a sudden stoppage)
+  ok    a trunk grazing the tips (3 cm) at full power (2254 rpm, tip 225 m/s): a blade breaks off and the prop turns on short of it - 60.47 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 8.92 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (686 rpm, tip 68 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 922.71 N m (mean 461.35 x 1 through the reduction x 2, 4 cylinders); the prop's I 1.97 kg m2 at 256.56 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.09 of its yield, MNTTR-S0BR) and lets go at 11.56 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.02 of its yield, MNTTL-S0BL) and lets go at 45.38 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.02 of its yield, MNTTR-S0BR) and lets go at 45.38 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TL) and lets go at 12.56 x it (MNTTR-S0TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TR) and lets go at 12.56 x it (MNTTL-S0TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TL) and lets go at 12.27 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TR) and lets go at 12.27 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.05, pitch 3.27 rad/s (3.27 x 23.371's) - the mount at 0.15 of its certified yield (MNTBL-S0BL; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2331 rpm, the disc's least clearance 0.22 m
+  ok    a 4.61 g pull at full power: no strike, no exceedance
+  ok    half brakes from 12 m/s (the nose dips): no strike - the disc's least clearance 0.22 m
+Cessna floats:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (79.55 m/s, throttle 1.00): 2575 rpm against 2575 (0.0 %), tip Mach 0.87 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (97.23 m/s, throttle 1.00): 2575 rpm against 2575 (0.0 %), tip Mach 0.88 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (79.55 m/s, throttle 0.69): 2332 rpm against 2575 (-9.4 %), tip Mach 0.79 -> 'none' - no exceedance
+  ok    VNE idle (79.55 m/s, throttle 0.00): 1433 rpm against 2575 (-44.3 %), tip Mach 0.52 -> 'none' - no exceedance
+  ok    VNE off (79.55 m/s, throttle 0.00): 1246 rpm against 2575 (-51.6 %), tip Mach 0.47 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    the bow digging in at 90 km/h, 5 m/s, 20 deg (the ordinary water case): the disc clears the water by 0.35 m - no strike, the engine running
+  ok    the bow digging in at 150 km/h, 10 m/s, 60 deg (TREECRASH's severe nose-in): the disc strikes the WATER - 'stoppage', the engine stopped
+  OPEN  the Cessna on floats, a trunk grazing the tips at full power (2369 rpm): a blade breaks off, 87.83 kN of imbalance, the mount holds; first to go: nothing [owner Deform G2398; opened 2026-10-25 by HYDRO-TRIM G3448]
+  ok    the same graze at idle (721 rpm, tip 78 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 863.15 N m (mean 648.98 x 1 through the reduction x 1.33, 6 cylinders); the prop's I 2.80 kg m2 at 269.65 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.15 of its yield, MNTTR-S0BR) and lets go at 6.52 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.04 of its yield, MNTTL-S0BL) and lets go at 23.92 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.04 of its yield, MNTTR-S0BR) and lets go at 23.92 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.13 of its yield, MNTTL-S0BL) and lets go at 7.76 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.13 of its yield, MNTTR-S0BR) and lets go at 7.76 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.11 of its yield, MNTTL-S0BL) and lets go at 9.10 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.11 of its yield, MNTTR-S0BR) and lets go at 9.10 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.41, pitch 1.56 rad/s (1.56 x 23.371's) - the mount at 0.11 of its certified yield (MNTTR-S0TR; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2449 rpm, the disc's least clearance 0.50 m
+  ok    a 4.71 g pull at full power: no strike, no exceedance
+twin floatplane:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (52.25 m/s, throttle 1.00): 6495 rpm against 6800 (-4.5 %), tip Mach 0.77 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (63.86 m/s, throttle 1.00): 6500 rpm against 6800 (-4.4 %), tip Mach 0.77 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (52.25 m/s, throttle 0.55): 5307 rpm against 6800 (-22.0 %), tip Mach 0.63 -> 'none' - no exceedance
+  ok    VNE idle (52.25 m/s, throttle 0.00): 3299 rpm against 6800 (-51.5 %), tip Mach 0.41 -> 'none' - no exceedance
+  ok    VNE off (52.25 m/s, throttle 0.00): 2769 rpm against 6800 (-59.3 %), tip Mach 0.35 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    the bow digging in at 90 km/h, 5 m/s, 20 deg (the ordinary water case): the disc strikes the WATER (the base: no strike on water at all) - 'bent', the engine stopped
+  ok    the bow digging in at 150 km/h, 10 m/s, 60 deg (TREECRASH's severe nose-in): the disc strikes the WATER - 'stoppage', the engine stopped
+  OPEN  the twin on floats, a trunk grazing the tips at full power (2282 rpm): a blade breaks off, 23.84 kN of imbalance, the mount holds; first to go: nothing [owner Deform G2398, opened 2026-10-08]
+  ok    the same graze at idle (695 rpm, tip 69 m/s): 'brush', the engine runs, the mount holds
+  ok    4. the gearbox (Rotax 582 (B / C / E gearbox) and 912 Maintenance Manuals [as recalled - A0 to open]): a stoppage at full power shears the drive - the engine runs away unloaded (9860 rpm, 45.0 %) and throws a rod 1.27 s later [GAME - no source]
+  ok    4. a stoppage at idle: the engine stops ('separation'), the gearbox marked for its inspection (Rotax's manual after a strike) [as recalled - A0 to open]
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 739.03 N m (mean 70.52 x 2.62 through the reduction x 4, 2 cylinders); the prop's I 0.76 kg m2 at 259.80 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.25 of its yield, CGE-WF) and lets go at 3.96 x it (CGE-WF: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.06 of its yield, CGE-WF) and lets go at 17.82 x it (CGE-WF: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.06 of its yield, CGE-WF) and lets go at 17.82 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.22 of its yield, CGE-WF) and lets go at 4.49 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.22 of its yield, CGE-WF) and lets go at 4.49 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.20 of its yield, CGE-WF) and lets go at 4.90 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.20 of its yield, CGE-WF) and lets go at 4.90 x it (CGE-WF: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.86, pitch 3.10 rad/s (3.10 x 23.371's) - the mount at 0.40 of its certified yield (MNTR-WF; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 6164 rpm, the disc's least clearance 0.40 m
+  ok    a 5.02 g pull at full power: no strike, no exceedance
+Super Petrel:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (65.10 m/s, throttle 1.00): 5800 rpm against 5800 (0.0 %), tip Mach 0.63 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (79.56 m/s, throttle 1.00): 5800 rpm against 5800 (0.0 %), tip Mach 0.65 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (65.10 m/s, throttle 0.68): 5083 rpm against 5800 (-12.4 %), tip Mach 0.56 -> 'none' - no exceedance
+  ok    VNE idle (65.10 m/s, throttle 0.00): 2963 rpm against 5800 (-48.9 %), tip Mach 0.36 -> 'none' - no exceedance
+  ok    VNE off (65.10 m/s, throttle 0.00): 2493 rpm against 5800 (-57.0 %), tip Mach 0.32 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    the bow digging in at 90 km/h, 5 m/s, 20 deg (the ordinary water case): the disc strikes the WATER (the base: no strike on water at all) - 'stoppage', the engine stopped
+  ok    the bow digging in at 150 km/h, 10 m/s, 60 deg (TREECRASH's severe nose-in): the disc strikes the WATER - 'stoppage', the engine stopped
+  ok    a trunk grazing the tips (3 cm) at full power (2196 rpm, tip 184 m/s): a blade breaks off and the prop turns on short of it - 11.87 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 1.32 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (668 rpm, tip 56 m/s): 'brush', the engine runs, the mount holds
+  ok    4. the gearbox (Rotax 582 (B / C / E gearbox) and 912 Maintenance Manuals [as recalled - A0 to open]): a stoppage at full power shears the drive - the engine runs away unloaded (8410 rpm, 45.0 %) and throws a rod 1.27 s later [GAME - no source]
+  ok    4. a stoppage at idle: the engine stops ('separation'), the gearbox marked for its inspection (Rotax's manual after a strike) [as recalled - A0 to open]
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 588.12 N m (mean 121.01 x 2.43 through the reduction x 2, 4 cylinders); the prop's I 0.51 kg m2 at 249.95 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.15 of its yield, ENGL-WF) and lets go at 6.53 x it (ENGL-WF: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.03 of its yield, CGE-WR) and lets go at 30.70 x it (CGE-WR: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.03 of its yield, CGE-WR) and lets go at 30.70 x it (CGE-WR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.07 of its yield, ENGL-S3TL) and lets go at 14.61 x it (ENGL-S3TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.07 of its yield, ENGR-S3TR) and lets go at 14.61 x it (ENGR-S3TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.16 of its yield, ENGL-WF) and lets go at 6.29 x it (ENGL-WF: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.16 of its yield, ENGR-WF) and lets go at 6.29 x it (ENGR-WF: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.17, pitch 2.79 rad/s (2.79 x 23.371's) - the mount at 0.21 of its certified yield (ENGR-WF; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 5478 rpm, the disc's least clearance 0.16 m
+  ok    a 3.65 g pull at full power: no strike, no exceedance
+  --    the teardown's internal damage (seeded, 15 %): AOPA, 2007 (the DEFORM doc §10.2's line: only 10-20 % of the engines torn down after a strike show internal damage) 10-20 % - a ratio for the bill, never a gate
+  162/162 checks
+GATE DMGDRIVE: PASS
+
+──────── summary ────────
+DMGDRIVE  PASS   867.4 s
+total            867.4 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-22T19:19:36Z

@@ -1,0 +1,156 @@
+===== ALONE AGAIN 2026-12-22T18:11:23Z: node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGCERT
+=== DMGCERT ===
+(664 s, 6 builds)
+the rules: kappa 0.1, m 1.05, a joint at 1.5 F_l m x 1, a member at 1.5 F_l m x 1.15, the first set at 1.01 x F_l, the controls' cases x 2
+Cub:
+1. the certificate (47 cases: pullA, pullD, negC, pullAq, pullDq, rollR, rollL, flapF, elevUpD, elevUpDuL, elevUpDuR, elevDownD, elevDownDuL, elevDownDuR, rudRA, rudLA, crashFwd, crashUp, crashDown, crashSideR, crashSideL, impactNose, impactNoseL, impactNoseR, torque361, side363R, side363L, gyro371a, gyro371b, gyro371c, gyro371d, bench, drop, dropLevel, dropOne, drop473, taxiRough, gSideR, gSideL, gBrake, gTailObs, gTailSideR, gTailSideL, flown, flownElev, flownRud, flownElevF)
+  ok    389 members certified (the gear's 15 apart), every one with an envelope, none past its physics; tension: 46 on the certificate, 343 on the floor; compression: 108 / 277
+  ok    the gear's 15 members: its 15 joints stamped by the gear bracket (DMG-D2b, GATE DMGGEAR), the rest (a float's hull) on D1a's limits
+  ok    with the layer off nothing is stamped (every limit infinite, the stamp refused); a garage build carries no certificate
+  ok    computed once per build (15282 ms in node: flight cases 1388.74, bench 10.56, the dynamic ones 13083.38); a second build of the same spec takes it from the cache in 5 ms
+2. the card on the bench (LIMIT 3.80 g / ULTIMATE 5.70 g)
+  ok    to the limit x 1.0 (3.80 g): HELD, no set
+  ok    to the limit x 1.2 (4.56 g): 0 set, nothing broken
+  REPORT  a brittle wing (spruce, its joints fittings): no member of it can take a set - past its limit it holds until it breaks
+  REPORT  to the ultimate (5.70 g): HELD, 0 set, nothing broken (WS-234: information)
+  REPORT  to the ultimate x 1.1 (6.27 g): 47 members broken, the first group wing0R:strut, the first member a fitting (S1BR-WF, tension)
+3. to destruction
+  REPORT  in the band: BROKE AT 6.01 g (wing0R:strut, fitting) - within [5.70, 5.99] g (+2.5 % for the ramp's lag); first set 6.01 g
+  REPORT  the first member broken: fitting (wing S1BR-WF, tubeFabric, tension) - a joint
+  ok    the breaking load, a rough indicator (the user 6 Dec, WS-234): first break at 6.01 g - not flagged (the flag is under 0.7 x the ultimate, 3.99 g)
+  ok    the page's bench thread (bench_worker.js benchLoadRun, the roll-out's certificate handed in) reads the same: the card reads "LIMIT 3.8 g · ULTIMATE 5.7 g · BROKE AT 6.01 g (the right wing's strut, a fitting, let go first) — the test to destruction, free"
+4. the flight
+  ok    the flown pull to the limit (the wing's load 3.87 W, the CG reading 2.77 g): nothing yields; the worst member 0.82 of its certified limit
+  ok    parked 10 s on its wheels and 10 s in the air (1.6 Vs, 0.75 throttle): nothing yields, no frame armed once settled (6 armed while it settled) - the quiet path stays quiet on the certificate's limits
+5. a bad design
+  ok    the lift struts (12 members) built at half the section their certificate asks (x 0.06 and less), certified as built: the bench BROKE UP (first broken at 2.94 g, under its 5.70 g ultimate)
+  REPORT  the bad design's first break 2.94 g: FLAGGED (a wing a lot too weak)
+  REPORT  the drawn lift struts in compression: member 156 certified 4.5 kN (elevDownDuL) -> crushes at 8.2 kN (physics 36.6); member 157 certified 1.9 kN (flownElev) -> crushes at 3.7 kN (physics 36.6); member 158 certified 2.9 kN (elevDownD) -> crushes at 5.3 kN (physics 36.6); member 159 certified 1.9 kN (flownElevF) -> crushes at 3.7 kN (physics 36.6)
+Jodel:
+1. the certificate (47 cases: pullA, pullD, negC, pullAq, pullDq, rollR, rollL, flapF, elevUpD, elevUpDuL, elevUpDuR, elevDownD, elevDownDuL, elevDownDuR, rudRA, rudLA, crashFwd, crashUp, crashDown, crashSideR, crashSideL, impactNose, impactNoseL, impactNoseR, torque361, side363R, side363L, gyro371a, gyro371b, gyro371c, gyro371d, bench, drop, dropLevel, dropOne, drop473, taxiRough, gSideR, gSideL, gBrake, gTailObs, gTailSideR, gTailSideL, flown, flownElev, flownRud, flownElevF)
+  ok    487 members certified (the gear's 15 apart), every one with an envelope, none past its physics; tension: 70 on the certificate, 417 on the floor; compression: 141 / 342
+  ok    the gear's 15 members: its 15 joints stamped by the gear bracket (DMG-D2b, GATE DMGGEAR), the rest (a float's hull) on D1a's limits
+  ok    with the layer off nothing is stamped (every limit infinite, the stamp refused); a garage build carries no certificate
+  ok    computed once per build (24720 ms in node: flight cases 2460.74, bench 18.84, the dynamic ones 21402.21); a second build of the same spec takes it from the cache in 2 ms
+2. the card on the bench (LIMIT 3.80 g / ULTIMATE 5.70 g)
+  ok    to the limit x 1.0 (3.80 g): HELD, no set
+  ok    to the limit x 1.2 (4.56 g): 0 set, nothing broken
+  REPORT  a brittle wing (spruce, its joints fittings): no member of it can take a set - past its limit it holds until it breaks
+  REPORT  to the ultimate (5.70 g): HELD, 0 set, nothing broken (WS-234: information)
+  REPORT  to the ultimate x 1.1 (6.27 g): 106 members broken, the first group wing0R:root, the first member a bond (WB-WF, tension)
+3. to destruction
+  REPORT  in the band: BROKE AT 6.09 g (wing0R:root, fitting) - within [5.70, 5.99] g (+2.5 % for the ramp's lag); first set 6.01 g
+  REPORT  the first member broken: bond (wing WB-WF, wood, tension) - a joint
+  ok    the breaking load, a rough indicator (the user 6 Dec, WS-234): first break at 6.01 g - not flagged (the flag is under 0.7 x the ultimate, 3.99 g)
+  ok    the page's bench thread (bench_worker.js benchLoadRun, the roll-out's certificate handed in) reads the same: the card reads "LIMIT 3.8 g · ULTIMATE 5.7 g · BROKE AT 6.09 g (the right wing's root, a fitting, let go first) — the test to destruction, free"
+4. the flight
+  ok    the flown pull to the limit (the wing's load 3.96 W, the CG reading 2.25 g): nothing yields; the worst member 0.63 of its certified limit
+  ok    parked 10 s on its wheels and 10 s in the air (1.6 Vs, 0.75 throttle): nothing yields, no frame armed once settled (5 armed while it settled) - the quiet path stays quiet on the certificate's limits
+5. a bad design
+  ok    the wing root (20 members) built at half the section their certificate asks (x 0.05 and less), certified as built: the bench BROKE UP (first broken at 4.01 g, under its 5.70 g ultimate)
+  REPORT  the bad design's first break 4.01 g: not flagged (above 3.99 g)
+  REPORT  the Jodel's first member broken on the bench to destruction: bond WB-WF (wood, tension); its first group wing0R:root
+metal Cessna:
+1. the certificate (48 cases: pullA, pullD, negC, pullAq, pullDq, rollR, rollL, flapF, elevUpD, elevUpDuL, elevUpDuR, elevDownD, elevDownDuL, elevDownDuR, rudRA, rudLA, crashFwd, crashUp, crashDown, crashSideR, crashSideL, impactNose, impactNoseL, impactNoseR, torque361, side363R, side363L, gyro371a, gyro371b, gyro371c, gyro371d, bench, drop, dropNoseUp, dropOne, drop473, taxiRough, gSideR, gSideL, gBrake, gNoseAft, gNoseFwd, gNoseSideR, gNoseSideL, flown, flownElev, flownRud, flownElevF)
+  ok    480 members certified (the gear's 15 apart), every one with an envelope, none past its physics; tension: 185 on the certificate, 295 on the floor; compression: 248 / 228
+  ok    the gear's 15 members: its 15 joints stamped by the gear bracket (DMG-D2b, GATE DMGGEAR), the rest (a float's hull) on D1a's limits
+  ok    with the layer off nothing is stamped (every limit infinite, the stamp refused); a garage build carries no certificate
+  ok    computed once per build (27748 ms in node: flight cases 2013.18, bench 18.79, the dynamic ones 25078.22); a second build of the same spec takes it from the cache in 2 ms
+2. the card on the bench (LIMIT 3.80 g / ULTIMATE 5.70 g)
+  ok    to the limit x 1.0 (3.80 g): HELD, no set
+  ok    to the limit x 1.2 (4.56 g): 22 members set (the largest 0.12 %), nothing broken - the first set is just past the limit
+  REPORT  to the ultimate (5.70 g): HELD — over yield, 32 set, nothing broken (WS-234: information)
+  REPORT  to the ultimate x 1.1 (6.27 g): 0 members broken, the first group none, the first member a -
+3. to destruction
+  REPORT  OFF the band (information, WS-234): BROKE AT 6.50 g (wing0R:strut, fitting) - within [5.70, 5.99] g (+2.5 % for the ramp's lag); first set 3.85 g
+  REPORT  the first member broken: fitting (wing WR-S2TL, alloy, tension) - a joint
+  ok    the breaking load, a rough indicator (the user 6 Dec, WS-234): first break at 6.46 g - not flagged (the flag is under 0.7 x the ultimate, 3.99 g)
+  ok    the page's bench thread (bench_worker.js benchLoadRun, the roll-out's certificate handed in) reads the same: the card reads "LIMIT 3.8 g · ULTIMATE 5.7 g · BROKE AT 6.50 g (the right wing's strut, a fitting, let go first) — the test to destruction, free"
+4. the flight
+  ok    the flown pull to the limit (the wing's load 4.15 W, the CG reading 1.59 g): nothing yields; the worst member 0.94 of its certified limit
+  ok    parked 10 s on its wheels and 10 s in the air (1.6 Vs, 0.75 throttle): nothing yields, no frame armed once settled (8 armed while it settled) - the quiet path stays quiet on the certificate's limits
+5. a bad design
+  ok    the lift struts (12 members) built at half the section their certificate asks (x 0.05 and less), certified as built: the bench BROKE UP (first broken at 2.42 g, under its 5.70 g ultimate)
+  REPORT  the bad design's first break 2.42 g: FLAGGED (a wing a lot too weak)
+  REPORT  the drawn lift struts in compression: member 164 certified 22.8 kN (flownElev) -> crushes at 41.4 kN (physics 71.7); member 165 certified 33.6 kN (flownElev) -> crushes at 60.9 kN (physics 71.7); member 166 certified 4.8 kN (flownElev) -> crushes at 8.6 kN (physics 71.7); member 167 certified 3.4 kN (flownElevF) -> crushes at 7.2 kN (physics 71.7)
+Cessna floats:
+1. the certificate (49 cases: pullA, pullD, negC, pullAq, pullDq, rollR, rollL, flapF, elevUpD, elevUpDuL, elevUpDuR, elevDownD, elevDownDuL, elevDownDuR, rudRA, rudLA, crashFwd, crashUp, crashDown, crashSideR, crashSideL, impactNose, impactNoseL, impactNoseR, torque361, side363R, side363L, gyro371a, gyro371b, gyro371c, gyro371d, bench, drop, bow, dropStep, dropOne, dropDriftR, dropDriftL, drop473, wWeave, wStep, wUnsymR, wUnsymL, wOneL, wOneR, flown, flownElev, flownRud, flownElevF)
+  ok    437 members certified (the gear's 106 apart), every one with an envelope, none past its physics; tension: 170 on the certificate, 267 on the floor; compression: 217 / 216
+  ok    the gear's 106 members: its 20 joints stamped by the gear bracket (DMG-D2b, GATE DMGGEAR), the rest (a float's hull) on D1a's limits
+  ok    with the layer off nothing is stamped (every limit infinite, the stamp refused); a garage build carries no certificate
+  ok    computed once per build (46186 ms in node: flight cases 1785.78, bench 22.41, the dynamic ones 41767.20); a second build of the same spec takes it from the cache in 1 ms
+2. the card on the bench (LIMIT 3.80 g / ULTIMATE 5.70 g)
+  ok    to the limit x 1.0 (3.80 g): HELD, no set
+  ok    to the limit x 1.2 (4.56 g): 8 members set (the largest 0.05 %), nothing broken - the first set is just past the limit
+  REPORT  to the ultimate (5.70 g): HELD, 14 set, nothing broken (WS-234: information)
+  REPORT  to the ultimate x 1.1 (6.27 g): 0 members broken, the first group none, the first member a -
+3. to destruction
+  REPORT  OFF the band (information, WS-234): BROKE AT - g (null, null) - within [5.70, 5.99] g (+2.5 % for the ramp's lag); first set 3.85 g
+  REPORT  the first member broken: fitting (wing S1BR-WF, alloy, tension) - a joint
+  ok    the breaking load, a rough indicator (the user 6 Dec, WS-234): first break at 7.13 g - not flagged (the flag is under 0.7 x the ultimate, 3.99 g)
+  ok    the page's bench thread (bench_worker.js benchLoadRun, the roll-out's certificate handed in) reads the same: the card reads "LIMIT 3.8 g · ULTIMATE 5.7 g · BROKE AT none (BROKE UP) — the test to destruction, free"
+4. the flight
+  ok    the flown pull to the limit (the wing's load 3.89 W, the CG reading 2.71 g): nothing yields; the worst member 0.82 of its certified limit
+  ok    parked 10 s on the water and 10 s in the air (1.6 Vs, 0.75 throttle): nothing yields, no frame armed once settled (33 armed while it settled) - the quiet path stays quiet on the certificate's limits
+5. a bad design
+  ok    the lift struts (28 members) built at half the section their certificate asks (x 0.05 and less), certified as built: the bench BROKE UP (first broken at 2.92 g, under its 5.70 g ultimate)
+  REPORT  the bad design's first break 2.92 g: FLAGGED (a wing a lot too weak)
+  REPORT  the drawn lift struts in compression: member 161 certified 30.7 kN (dropDriftL) -> crushes at 55.5 kN (physics 68.3); member 162 certified 32.2 kN (dropDriftL) -> crushes at 58.4 kN (physics 68.3); member 163 certified 3.8 kN (dropDriftL) -> crushes at 6.8 kN (physics 68.3); member 164 certified 4.1 kN (flownElevF) -> crushes at 7.5 kN (physics 68.3)
+twin floatplane:
+1. the certificate (47 cases: pullA, pullD, negC, pullAq, pullDq, rollR, rollL, flapF, elevUpD, elevUpDuL, elevUpDuR, elevDownD, elevDownDuL, elevDownDuR, rudRA, rudLA, crashFwd, crashUp, crashDown, crashSideR, crashSideL, impactNose, torque361, side363R, side363L, gyro371a, gyro371b, gyro371c, gyro371d, bench, drop, bow, dropStep, dropOne, dropDriftR, dropDriftL, drop473, wWeave, wStep, wUnsymR, wUnsymL, wOneL, wOneR, flown, flownElev, flownRud, flownElevF)
+  ok    394 members certified (the gear's 106 apart), every one with an envelope, none past its physics; tension: 187 on the certificate, 207 on the floor; compression: 162 / 228
+  ok    the gear's 106 members: its 20 joints stamped by the gear bracket (DMG-D2b, GATE DMGGEAR), the rest (a float's hull) on D1a's limits
+  ok    with the layer off nothing is stamped (every limit infinite, the stamp refused); a garage build carries no certificate
+  ok    computed once per build (25602 ms in node: flight cases 2608.30, bench 34.21, the dynamic ones 20985.73); a second build of the same spec takes it from the cache in 1 ms
+2. the card on the bench (LIMIT 3.80 g / ULTIMATE 5.70 g)
+  ok    to the limit x 1.0 (3.80 g): HELD, no set
+  ok    to the limit x 1.2 (4.56 g): 0 set, nothing broken
+  REPORT  a brittle wing (spruce, its joints fittings): no member of it can take a set - past its limit it holds until it breaks
+  REPORT  to the ultimate (5.70 g): HELD, 0 set, nothing broken (WS-234: information)
+  REPORT  to the ultimate x 1.1 (6.27 g): it holds - its first member (S1BR-WF, certified by rudRA) is stamped to 8.91 g and broke to destruction at 8.44 g (0 broken)
+3. to destruction
+  REPORT  in the band: BROKE AT 8.44 g (wing0R:strut, fitting) - within [5.70, 9.54] g (its first member by its own certificate: S1BR-WF, certified by rudRA, stamped to break at 8.91 g on the bench, x 1.07 redistribution, capped by the group whole 25.56 g; the bench case 5.99) (+2.5 % for the ramp's lag); first set 6.90 g
+  REPORT  the first member broken: fitting (wing S1BR-WF, tubeFabric, tension) - a joint
+  ok    the breaking load, a rough indicator (the user 6 Dec, WS-234): first break at 8.39 g - not flagged (the flag is under 0.7 x the ultimate, 3.99 g)
+  ok    the page's bench thread (bench_worker.js benchLoadRun, the roll-out's certificate handed in) reads the same: the card reads "LIMIT 3.8 g · ULTIMATE 5.7 g · BROKE AT 8.44 g (the right wing's strut, a fitting, let go first) — the test to destruction, free"
+4. the flight
+  ok    the flown pull to the limit (the wing's load 3.84 W, the CG reading 2.85 g): nothing yields; the worst member 0.70 of its certified limit
+  ok    parked 10 s on the water and 10 s in the air (1.6 Vs, 0.75 throttle): nothing yields, no frame armed once settled (29 armed while it settled) - the quiet path stays quiet on the certificate's limits
+5. a bad design
+  ok    the lift struts (28 members) built at half the section their certificate asks (x 0.03 and less), certified as built: the bench BROKE UP (first broken at 4.46 g, under its 5.70 g ultimate)
+  REPORT  the bad design's first break 4.46 g: not flagged (above 3.99 g)
+  REPORT  the drawn lift struts in compression: member 133 certified 5.5 kN (flownElev) -> crushes at 9.9 kN (physics 36.3); member 134 certified 3.5 kN (drop) -> crushes at 6.3 kN (physics 36.3); member 135 certified 22.7 kN (bow) -> crushes at 36.3 kN (physics 36.3); member 136 certified 3.8 kN (flownElevF) -> crushes at 6.9 kN (physics 36.3)
+Super Petrel:
+1. the certificate (51 cases: pullA, pullD, negC, pullAq, pullDq, rollR, rollL, flapF, elevUpD, elevUpDuL, elevUpDuR, elevDownD, elevDownDuL, elevDownDuR, rudRA, rudLA, crashFwd, crashUp, crashDown, crashSideR, crashSideL, impactNose, impactNoseL, impactNoseR, torque361, side363R, side363L, gyro371a, gyro371b, gyro371c, gyro371d, bench, drop, bow, dropStep, dropOne, dropDriftR, dropDriftL, drop473, wWeave, gSideR, gSideL, gBrake, gNoseAft, gNoseFwd, gNoseSideR, gNoseSideL, flown, flownElev, flownRud, flownElevF)
+  ok    694 members certified (the gear's 151 apart), every one with an envelope, none past its physics; tension: 577 on the certificate, 117 on the floor; compression: 369 / 321
+  ok    the gear's 151 members: its 35 joints stamped by the gear bracket (DMG-D2b, GATE DMGGEAR), the rest (a float's hull) on D1a's limits
+  ok    with the layer off nothing is stamped (every limit infinite, the stamp refused); a garage build carries no certificate
+  ok    computed once per build (73055 ms in node: flight cases 8610.77, bench 45.63, the dynamic ones 62312.59); a second build of the same spec takes it from the cache in 1 ms
+2. the card on the bench (LIMIT 3.80 g / ULTIMATE 5.70 g)
+  ok    to the limit x 1.0 (3.80 g): HELD, no set
+  ok    to the limit x 1.2 (4.56 g): 0 set, nothing broken
+  REPORT  a brittle wing (spruce, its joints fittings): no member of it can take a set - past its limit it holds until it breaks
+  REPORT  to the ultimate (5.70 g): BROKE UP, 6 set, 6 broken (WS-234: information)
+  REPORT  to the ultimate x 1.1 (6.27 g): 6 members broken, the first group none, the first member a plain wing member (WF-WF, kink)
+3. to destruction
+  REPORT  OFF the band (information, WS-234): BROKE AT 6.48 g (wing1R:root, fitting) - within [5.70, 5.99] g (+2.5 % for the ramp's lag); first set 5.34 g
+  REPORT  the first member broken: a plain member (wing WF-WF, carbon, kink) - a joint
+  ok    the breaking load, a rough indicator (the user 6 Dec, WS-234): first break at 5.34 g - not flagged (the flag is under 0.7 x the ultimate, 3.99 g)
+  ok    the page's bench thread (bench_worker.js benchLoadRun, the roll-out's certificate handed in) reads the same: the card reads "LIMIT 3.8 g · ULTIMATE 5.7 g · BROKE AT 6.48 g (the right wing's root, a fitting, let go first) — the test to destruction, free"
+4. the flight
+  ok    the flown pull to the limit (the wing's load 3.84 W, the CG reading 3.02 g): nothing yields; the worst member 0.86 of its certified limit
+  ok    parked 10 s on the water and 10 s in the air (1.6 Vs, 0.75 throttle): nothing yields, no frame armed once settled (31 armed while it settled) - the quiet path stays quiet on the certificate's limits
+5. a bad design
+  ok    the lift struts (20 members) built at half the section their certificate asks (x 0.04 and less), certified as built: the bench BROKE UP (first broken at 5.34 g, under its 5.70 g ultimate)
+  REPORT  the bad design's first break 5.34 g: not flagged (above 3.99 g)
+  REPORT  the drawn lift struts in compression: member 804 certified 6.5 kN (dropDriftL) -> crushes at 7.7 kN (physics 88.3); member 805 certified 6.6 kN (dropDriftR) -> crushes at 7.9 kN (physics 88.3); member 806 certified 5.4 kN (wWeave) -> crushes at 6.4 kN (physics 88.3); member 807 certified 4.1 kN (bow) -> crushes at 4.8 kN (physics 88.3)
+  ok    WS-234: the flag is alive - 3 of the 3 bad designs that break under 0.7 x the ultimate raise it (at least one)
+  67/67 checks
+GATE DMGCERT: PASS
+
+──────── summary ────────
+DMGCERT   PASS   663.9 s
+total            663.9 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-22T18:22:27Z

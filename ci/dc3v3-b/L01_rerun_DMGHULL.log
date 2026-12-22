@@ -1,0 +1,93 @@
+===== ALONE AGAIN 2026-12-22T20:02:19Z: node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGHULL
+=== DMGHULL ===
+LAW (the rigid bench: each build's own float at the hump and on the step of its calm take-off)
+   twin on floats hump: V 7.0 m/s, step keel 0.244 m deep, trim 6.4 deg; at 3 deg of slip the side force 241.6 N (the base's panels 115.6 N), centre -0.692 m from the step; slender body on the step keel 243.0 N
+   twin on floats step: V 12.0 m/s, step keel 0.127 m deep, trim 2.4 deg; at 3 deg of slip the side force 190.8 N (the base's panels 166.1 N), centre -0.852 m from the step; slender body on the step keel 191.0 N
+PASS twin on floats hump: at rest (U 0, slip 0.5 m/s) the side force is 0 N (0)
+PASS twin on floats hump: a metre over the water the side force is 0 N, the hull's 0 N (0, 0)
+PASS twin on floats hump: F(2v) / 2F(v) = 1.0000 at 3 -> 6 deg of slip (1 +- 1 %)
+PASS twin on floats hump: F(2U) / 2F(U) = 0.9992 at the same slip velocity (1 +- 1 %)
+PASS twin on floats hump: the side term is U w x 92.8 kg/m (the small-slip keel's m(TE)), each angle's own wetted keel's m(TE) (the closed form on its drafts) to 0.63 % over 17 slip angles; by count of wet stations 9 group(s) [10 stations: 2 (5-10 deg, x92.8); 11 stations: 2 (15-20 deg, x93.0); 12 stations: 2 (25-30 deg, x93.4); 13 stations: 1 (35-35 deg, x94.8); 14 stations: 1 (40-40 deg, x96.0); 15 stations: 1 (45-45 deg, x98.0); 16 stations: 1 (50-50 deg, x101.1); 17 stations: 1 (55-55 deg, x105.9); 20 stations: 6 (60-85 deg, x92.7)], m(TE) moving 0.55 % inside them as the wake follows U (Jones' U w = V^2 sin b cos b at a fixed wetted keel, 1 %)
+PASS twin on floats hump: the side term peaks at 50 deg of slip - the afterbody re-wets from 15 deg (10 -> 11 keel stations wet as U falls to 6.8 m/s), m(TE) up to x1.141; no departure from U w without it
+PASS twin on floats hump: at 90 deg the side term is 0 N and the cross-flow carries 14785.73 N
+PASS twin on floats step: at rest (U 0, slip 0.5 m/s) the side force is 0 N (0)
+PASS twin on floats step: a metre over the water the side force is 0 N, the hull's 0 N (0, 0)
+PASS twin on floats step: F(2v) / 2F(v) = 1.0000 at 3 -> 6 deg of slip (1 +- 1 %)
+PASS twin on floats step: F(2U) / 2F(U) = 1.0000 at the same slip velocity (1 +- 1 %)
+PASS twin on floats step: 190.8 N against the slender body's (pi/2) rho T^2 U v = 191.0 N on T = 0.127 m (2 %)
+PASS twin on floats step: the side term is U w x 25.5 kg/m (the small-slip keel's m(TE)), each angle's own wetted keel's m(TE) (the closed form on its drafts) to 0.09 % over 17 slip angles; by count of wet stations 3 group(s) [7 stations: 15 (5-75 deg, x25.5); 10 stations: 1 (80-80 deg, x25.5); 12 stations: 1 (85-85 deg, x25.5)], m(TE) moving 0.00 % inside them as the wake follows U (Jones' U w = V^2 sin b cos b at a fixed wetted keel, 1 %)
+PASS twin on floats step: the side term peaks at 45 deg of slip (45: Jones' U w = V^2 sin b cos b, the wetted keel the same through 40-50 deg)
+PASS twin on floats step: at 90 deg the side term is 0 N and the cross-flow carries 4468.68 N
+PASS twin on floats step: the side force's centre -0.852 m from the step (ahead of it, on the forebody: -2.55..0)
+   Cessna on floats hump: V 10.7 m/s, step keel 0.335 m deep, trim 4.4 deg; at 3 deg of slip the side force 1057.3 N (the base's panels 527.6 N), centre -1.381 m from the step; slender body on the step keel 1060.3 N
+   Cessna on floats step: V 18.2 m/s, step keel 0.187 m deep, trim 4.8 deg; at 3 deg of slip the side force 946.5 N (the base's panels 558.6 N), centre -0.751 m from the step; slender body on the step keel 949.9 N
+PASS Cessna on floats hump: at rest (U 0, slip 0.5 m/s) the side force is 0 N (0)
+PASS Cessna on floats hump: a metre over the water the side force is 0 N, the hull's 0 N (0, 0)
+PASS Cessna on floats hump: F(2v) / 2F(v) = 1.0000 at 3 -> 6 deg of slip (1 +- 1 %)
+PASS Cessna on floats hump: F(2U) / 2F(U) = 1.0000 at the same slip velocity (1 +- 1 %)
+PASS Cessna on floats hump: the side term is U w x 175.3 kg/m (the small-slip keel's m(TE)), each angle's own wetted keel's m(TE) (the closed form on its drafts) to 0.29 % over 17 slip angles; by count of wet stations 4 group(s) [9 stations: 11 (5-55 deg, x175.3); 15 stations: 1 (60-60 deg, x175.3); 16 stations: 1 (65-65 deg, x177.8); 22 stations: 4 (70-85 deg, x175.3)], m(TE) moving 0.00 % inside them as the wake follows U (Jones' U w = V^2 sin b cos b at a fixed wetted keel, 1 %)
+PASS Cessna on floats hump: the side term peaks at 45 deg of slip (45: Jones' U w = V^2 sin b cos b, the wetted keel the same through 40-50 deg)
+PASS Cessna on floats hump: at 90 deg the side term is 0 N and the cross-flow carries 63293.76 N
+PASS Cessna on floats step: at rest (U 0, slip 0.5 m/s) the side force is 0 N (0)
+PASS Cessna on floats step: a metre over the water the side force is 0 N, the hull's 0 N (0, 0)
+PASS Cessna on floats step: F(2v) / 2F(v) = 1.0000 at 3 -> 6 deg of slip (1 +- 1 %)
+PASS Cessna on floats step: F(2U) / 2F(U) = 1.0000 at the same slip velocity (1 +- 1 %)
+PASS Cessna on floats step: 946.5 N against the slender body's (pi/2) rho T^2 U v = 949.9 N on T = 0.187 m (2 %)
+PASS Cessna on floats step: the side term is U w x 54.5 kg/m (the small-slip keel's m(TE)), each angle's own wetted keel's m(TE) (the closed form on its drafts) to 0.35 % over 17 slip angles; by count of wet stations 2 group(s) [6 stations: 16 (5-80 deg, x54.5); 17 stations: 1 (85-85 deg, x72.2)], m(TE) moving 0.00 % inside them as the wake follows U (Jones' U w = V^2 sin b cos b at a fixed wetted keel, 1 %)
+PASS Cessna on floats step: the side term peaks at 45 deg of slip (45: Jones' U w = V^2 sin b cos b, the wetted keel the same through 40-50 deg)
+PASS Cessna on floats step: at 90 deg the side term is 0 N and the cross-flow carries 22046.73 N
+PASS Cessna on floats step: the side force's centre -0.751 m from the step (ahead of it, on the forebody: -3.68..0)
+
+SWEEP (GATE SEAPLANE's crosswind take-off, THE PILOT, the SEA lane; swing from the roll's own heading)
+   twin on floats:  wind | lift-off s | swing deg | |x| m | lowest pitch deg | skips | class
+      0.0 |    8.9 |    0.9 |    0.5 |    0.0 | 0 | ok
+      0.5 |   10.0 |    1.4 |    0.6 |    0.0 | 1 | ok
+      1.0 |    9.2 |    2.7 |    0.9 |    0.0 | 0 | ok
+      1.5 |    9.1 |    5.6 |    1.5 |   -3.7 | 1 | ok
+      2.0 |    9.0 |    5.0 |    2.1 |   -2.5 | 0 | ok
+      2.5 |    9.9 |    5.6 |    2.9 |   -1.8 | 1 | ok
+      3.0 |   10.2 |    8.0 |    0.4 |   -0.6 | 1 | ok
+      3.5 |    9.8 |    2.7 |    0.4 |   -0.2 | 0 | ok
+      4.0 |   10.0 |    9.8 |    0.7 |   -1.2 | 1 | ok
+      4.5 |    9.5 |    8.9 |    0.6 |   -0.8 | 1 | ok
+      5.0 |   10.0 |   13.7 |    0.7 |   -3.1 | 1 | ok
+PASS twin on floats: 0-1.5 m/s across clean (the base's clean band)
+   Cessna on floats:  wind | lift-off s | swing deg | |x| m | lowest pitch deg | skips | class
+      0.0 |   24.2 |    4.9 |    1.3 |   -0.5 | 0 | ok
+      0.5 |   24.0 |    4.5 |    1.2 |   -0.5 | 0 | ok
+      1.0 |   23.5 |    4.1 |    1.1 |   -0.5 | 0 | ok
+      1.5 |   23.2 |    3.3 |    1.1 |   -0.5 | 0 | ok
+      2.0 |   23.6 |    2.8 |    1.1 |   -0.5 | 0 | ok
+      2.5 |   21.3 |    2.5 |    1.1 |   -0.5 | 3 | ok
+      3.0 |   20.9 |    2.5 |    1.2 |   -2.5 | 4 | ok
+      3.5 |   22.9 |    2.4 |    1.0 |   -0.5 | 2 | ok
+      4.0 |   22.0 |    1.9 |    1.1 |   -0.5 | 0 | ok
+      4.5 |   22.6 |    1.8 |    1.0 |   -0.5 | 0 | ok
+      5.0 |   22.8 |    1.1 |    0.8 |   -0.5 | 0 | ok
+PASS Cessna on floats: no yaw water loop at any crosswind 0-5 m/s
+PASS Cessna on floats: every take-off off the water, swing and lane under 30 (worst 4.9 deg, 1.3 m)
+
+KICK (0.3 rad/s of yaw rate on the water, kicked minus unkicked, controls frozen, rudder neutral)
+   twin on floats rest (V 0.0 m/s): after 1 / 2 / 6 s - before 0.141 / 0.076 / 0.009 rad/s (t1/2 0.92 s); after 0.232 / 0.193 / 0.117 rad/s (t1/2 3.77 s); now 0.221 / 0.178 / 0.102 rad/s (t1/2 2.98 s)
+PASS twin on floats at rest: the kick decays no slower than DMG-DAMP's after: 0.1017 against 0.1171 rad/s at 6 s
+   twin on floats hump (V 7.0 m/s): after 1 / 2 s - before 0.174 / 0.182 rad/s (t1/2 >2 s); after 0.237 / 0.289 rad/s (t1/2 >2 s); now 0.271 / 0.408 rad/s (t1/2 >2 s)
+OWED twin on floats hump: 0.271 rad/s left after 1 s against 0.237 without the side force (LESS stable: the centre ahead of the CG)
+   twin on floats step (V 12.0 m/s): after 1 / 2 s - before 0.255 / 0.231 rad/s (t1/2 >2 s); after 0.288 / 0.226 rad/s (t1/2 >2 s); now 0.374 / 0.434 rad/s (t1/2 >2 s)
+OWED twin on floats step: 0.374 rad/s left after 1 s against 0.288 without the side force (LESS stable: the centre ahead of the CG)
+   Cessna on floats rest (V 0.0 m/s): after 1 / 2 / 6 s - before 0.083 / 0.039 / 0.003 rad/s (t1/2 0.43 s); after 0.126 / 0.084 / 0.036 rad/s (t1/2 0.72 s); now 0.120 / 0.078 / 0.033 rad/s (t1/2 0.65 s)
+PASS Cessna on floats at rest: the kick decays no slower than DMG-DAMP's after: 0.0328 against 0.0359 rad/s at 6 s
+   Cessna on floats hump (V 10.7 m/s): after 1 / 2 s - before 0.015 / -0.127 rad/s (t1/2 0.30 s); after 0.054 / -0.189 rad/s (t1/2 0.50 s); now 0.016 / -0.171 rad/s (t1/2 0.37 s)
+NOTE Cessna on floats hump: 0.016 rad/s left after 1 s against 0.054 without the side force (damped)
+   Cessna on floats step (V 18.2 m/s): after 1 / 2 s - before 0.041 / -0.115 rad/s (t1/2 0.53 s); after 0.014 / -0.060 rad/s (t1/2 0.67 s); now 0.045 / -0.058 rad/s (t1/2 0.87 s)
+OWED Cessna on floats step: 0.045 rad/s left after 1 s against 0.014 without the side force (LESS stable: the centre ahead of the CG)
+
+(42 runs in 190 s on 4 processes)
+GATE DMGHULL: PASS
+
+──────── summary ────────
+DMGHULL   PASS   190.6 s
+total            190.6 s
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-22T20:05:30Z

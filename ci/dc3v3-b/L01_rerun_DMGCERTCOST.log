@@ -1,0 +1,54 @@
+===== ALONE AGAIN 2026-12-22T18:22:27Z: node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGCERTCOST
+=== DMGCERTCOST ===
+GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store
+Cub:
+  ok   1. 1807 frames stepped (budget 1809; the uncut certificate 2779)
+  ok   1. 13.3 s in node (ceiling 18 s; the uncut 13.3 s; the target ~5 s: 8.3 s over) - static 1.3, settle 1.2, drop 0.5, dropLevel 0.3, dropOne 0.3, drop473 0.4, taxiRough 6.4, ground 0.4, flown 0.8, flownElev 0.8, flownRud 0.3, flownElevF 0.6
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Jodel:
+  ok   1. 1797 frames stepped (budget 1797; the uncut certificate 2769)
+  ok   1. 21.9 s in node (ceiling 32 s; the uncut 27.7 s; the target ~5 s: 16.9 s over) - static 2.1, settle 3.1, drop 0.9, dropLevel 0.6, dropOne 0.6, drop473 0.6, taxiRough 9.7, ground 0.4, flown 1.2, flownElev 1.1, flownRud 0.6, flownElevF 1.1
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+metal Cessna:
+  ok   1. 1787 frames stepped (budget 1831; the uncut certificate 2759)
+  ok   1. 22.2 s in node (ceiling 30 s; the uncut 29.4 s; the target ~5 s: 17.2 s over) - static 1.7, settle 2.5, drop 0.9, dropNoseUp 0.7, dropOne 0.6, drop473 0.7, taxiRough 10.7, ground 0.3, flown 0.9, flownElev 1.3, flownRud 0.7, flownElevF 1.2
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Cessna floats:
+  ok   1. 1762 frames stepped (budget 1797; the uncut certificate 3022)
+  ok   1. 33.7 s in node (ceiling 42 s; the uncut 63.4 s; the target ~5 s: 28.7 s over) - static 1.2, settle 5.1, drop 2.5, bow 1.6, dropStep 1.9, dropOne 1.9, dropDriftR 2.1, dropDriftL 2.0, drop473 1.9, wWeave 6.2, ground 0.4, flown 1.5, flownElev 2.0, flownRud 1.1, flownElevF 2.1
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+twin floatplane:
+  ok   1. 1782 frames stepped (budget 1791; the uncut certificate 3042)
+  ok   1. 22.3 s in node (ceiling 48 s; the uncut 33.4 s; the target ~5 s: 17.3 s over) - static 2.7, settle 3.3, drop 1.6, bow 1.1, dropStep 1.3, dropOne 1.1, dropDriftR 1.1, dropDriftL 1.3, drop473 1.2, wWeave 3.7, ground 0.3, flown 1.2, flownElev 1.0, flownRud 0.5, flownElevF 0.9
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Super Petrel:
+  ok   1. 1789 frames stepped (budget 1790; the uncut certificate 3049)
+  ok   1. 65.9 s in node (ceiling 70 s; the uncut 97.1 s; the target ~5 s: 60.9 s over) - static 9.7, settle 7.7, drop 3.9, bow 2.1, dropStep 2.9, dropOne 3.0, dropDriftR 3.1, dropDriftL 4.0, drop473 3.2, wWeave 11.6, ground 3.4, flown 2.8, flownElev 3.6, flownRud 1.6, flownElevF 3.1
+  ok   2. the envelope against the uncut (computed): equal to the bit
+3. the store (node, an in-memory IndexedDB):
+  ok   a miss reads null
+  ok   kept
+  ok   the second page load stamps from the store in 3.2 ms (< 50), the envelope to the bit
+  ok   a flipped value refused (checksum)
+  ok   another version refused
+  ok   another physics refused
+  ok   another member count refused
+  ok   a NaN refused
+  ok   another key refused
+  ok   the good record passes
+  ok   a corrupt record reads null and is deleted
+3. the store (headless Chromium, the bench worker):
+  ok   page 1: a miss, the worker computed it in 9.8 s and the page kept it
+  ok   the worker's certificate is node's (the same key; worst relative difference 2.2e-8, < 1e-6: the two V8s' last bits)
+  ok   page 2: read from the store and stamped in 4.2 ms (< 50), the same envelope
+  ok   a corrupted record is refused and deleted
+  ok   a stale record (another GEN_CERT_V) is refused and deleted
+GATE DMGCERTCOST: PASS
+
+──────── summary ────────
+DMGCERTCOST PASS   327.1 s
+total            327.1 s
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-22T18:27:54Z
