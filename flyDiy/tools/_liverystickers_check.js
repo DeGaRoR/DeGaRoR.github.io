@@ -241,7 +241,8 @@ function run(SRC) {
     const USER_STICKERS = { 'builds/player/chinook_stol_2026-12-04.json': 1, 'builds/player/pa28_cherokee_2026-12-04.json': 1,
                             'builds/cessna_stol_2026-12-07.json': 1,     // WS-233: the user's STOL Cessna, official 7 Dec, wears its one sticker
                             'builds/player/blue_plane_2026-12-20.json': 1,   // NEW-CARDS-3 (21 Dec): the user's Dart 20 (was "Blue Plane") wears its one sticker
-                            'builds/player/baron_2026-12-20.json': 2 };   // NEW-CARDS-4 (22 Dec): the user's Baron wears its two stickers (the tail emblem pair, vn1 + vn2)
+                            'builds/player/baron_2026-12-20.json': 2,   // NEW-CARDS-4 (22 Dec): the user's Baron wears its two stickers (the tail emblem pair, vn1 + vn2)
+                            'builds/player/blue_plane_4_2026-12-20.json': 1 };   // NEW-CARDS-5 (22 Dec, WS-517): the user's Dart 40 wears its one sticker (vn1)
     const files = [];
     const walk = d => { for (const f of fs.readdirSync(path.join(ROOT, d))) { const p = path.join(d, f);
       if (fs.statSync(path.join(ROOT, p)).isDirectory()) { if (f !== 'lists') walk(p); } else if (f.endsWith('.json') && f !== 'index.json') files.push(p); } };
