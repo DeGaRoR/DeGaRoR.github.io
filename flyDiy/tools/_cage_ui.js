@@ -2699,6 +2699,8 @@ function* buildSteps() {
     // TURNED (the mount's rotation, to 1e-6) sends the release whole. GATE INSTANTREL's s1Z rows hold it.
     const rotOf = k => { const e = String(k).split(','); return e.length === 16 ? [0, 1, 2, 4, 5, 6, 8, 9, 10].map(i => (+e[i]).toFixed(6)).join(',') : String(k); };
     const sitTurned = !!(rplan && CRAFT_KEY != null && rotOf(craftKey()) !== rotOf(CRAFT_KEY) && !rplan.why.includes('sheet') && !(Array.isArray(RF) && RF.length));
+    // PLANTED RED (THROWAWAY, harness proof b): a pick's plan skips the crew layer it should run - the fixed GATE INSTANTPICK must flag it
+    if (rplan && PICK) CH.layers.forEach((l, i) => { if (l.name === 'crew' && rplan.why[i] !== 'always') { rplan.run[i] = false; rplan.why[i] = ''; } });
     const pickGear = !!(rplan && PICK && CH.layers.some((l, i) => rplan.run[i] && PICK_WHOLE.has(l.name)));
     // ...AND A PICK ON AN AEROPLANE WHOSE STRUTS STAND ON THE AXLES (the PC-6): its whole build stands the gear first and
     // draws (AXLE_PRE, below) - the sit a mass moved by the pick (a dial) is met before the frame is measured, which a plan
