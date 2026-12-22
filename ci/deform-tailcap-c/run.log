@@ -20,3 +20,7 @@ FAIL petrel         189 stressed-skin tail members: capped 4 (tension 0, compres
 GATE TAILCAP: FAIL
 ##### REF b5f499ef8
 ### TAILCAP b5f499ef8
+GATE TAILCAP: 8 cards; GEN_RULES.tailStrength "one", alpha 0.25
+FAIL petrel         189 stressed-skin tail members: capped 4 (tension 0, compression 4), worst ask 1.19x its section (660, elevUpDuL/rudLA); unconverged solves refused: 1 (rudRA)
+GATE TAILCAP: FAIL
+### command exit 0
