@@ -1,0 +1,12 @@
+origin/master b9fafbf67 (fetched at job start)
+job: a0-cockpit-1
+ref: 31c220e10f52cdc383c028128e79555bcdaa6ceb
+sha: 31c220e10f52cdc383c028128e79555bcdaa6ceb
+start: 2026-12-22T05:04:57Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/cockpit_side.sh
+HEAD 31c220e10f52cdc383c028128e79555bcdaa6ceb, checked (05:04:57)
+exit: 0
+end: 2026-12-22T05:09:42Z
+out: claude/ci-results-a0-cockpit-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

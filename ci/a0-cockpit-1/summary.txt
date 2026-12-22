@@ -1,0 +1,6 @@
+DONE a0-cockpit-1: exit 0; 100 CENSUS lines; CENSUS-DONE 100
+
+ref 31c220e10 (claude/a0-cockpit-diag), HEAD checked, no build. cd flyDiy && node tools/_diag_cockpit/census_all.js --jobs 4 (side-run beside the box queue, on A0 Integration's word; not timing-sensitive). The full stdout is run.log; stderr (if any) is stderr.log (0 lines).
+
+CENSUS lines that are not plain JSON results (errors / timeouts), if any:
+CENSUS {"file":"builds/candidates/flydiy-build (4).json","err":null,"opt":{"crewOn":1,"seatLayout":0,"ctlStick":0,"ctlThr":1,"ctlPed":1,"flapsFitted":true,"flapCtl":1,"retract":false,"gearSki":0,"gearFloats":0,"fltAmph":0,"hullOn":0,"wgBrake":0,"engOn":1,"engMount":0,"brake":{"on":true,"kind":"disc"
