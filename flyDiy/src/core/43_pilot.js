@@ -4617,7 +4617,15 @@ function makePilot(sim, def, world, opts) {
             const fr = ap.route.from, tD = ap.takeoffDir, spot = pivRoom();
             const behind = (cg[0] - fr.x) * tD[0] + (cg[2] - fr.z) * tD[1] + fr.len / 2;   // the strip behind the aeroplane
             const fitTO = 0.85 * (A.TORun ?? 500) + reserveOf();
-            if ((fitTO > left || fr.altiport) && behind - spot >= (fr.altiport ? 8 : 20)) {
+            // A0-SKIS (22 Dec, GATE SKISARDENT's powder take-off, red since this rule came after it): ...BUT NOT TO TURN ON THE
+            // SPOT IN DEEP SNOW FOR A RUN THAT FITS AHEAD. On SNOW-MUD's virgin layer (a row with `bull`: powder, wet) a tyre
+            // bulldozes to a stop (the user, 15 Nov: "I would expect this to fail without skis. That's the whole point") - the
+            // PC-6 at Ardent, 167 m ahead for its 115, backtracked 34 m up the powder and pivoted at the top on its wheels: stuck
+            // at 0.5 m/s with its tail off the strip's edge, 34 member yields, never rolled in 150 s. A pilot there takes the run
+            // ahead; the backtrack stays where the run does not fit (fitTO > left) and on every firm or packed top
+            const cS = world && world.surface ? world.surface(cg[0], cg[2]) : -1;
+            const deepS = typeof GROUND_SOFT !== 'undefined' && GROUND_SOFT[cS] && GROUND_SOFT[cS].bull;
+            if ((fitTO > left || (fr.altiport && !deepS)) && behind - spot >= (fr.altiport ? 8 : 20)) {
               ap.holdBack = true; ap.path = null; ap.taxiPath = null; ap.stopAfterLineup = true; holdN = 0;
               const sEnd = fr.len / 2 - spot;
               ap.taxiTgt = [fr.x - tD[0] * sEnd, fr.z - tD[1] * sEnd];

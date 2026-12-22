@@ -322913,3 +322913,112 @@ row is red on the old source. Nothing drawn or planted changes; no setting chang
 - The user, 21 Dec, a laptop's first visit: "In a first visit, I'd want the cub latest version to be loaded, not the new plane menu." The garage already stood the plane list's Cub (row 1) on a fresh profile (BETA-TRIAGE, 3 Dec), but the first-launch chooser (new_plane.js, which holds the render loop) opened over it 400 ms after the boot.
 - Now garage.js sets window.GARAGE_FIRST_CUB_P at once on a fresh profile (true: the Cub is coming; false: no list, no row 1, a build saved meanwhile) and design_flow.js's first-launch door opens the chooser only on false. New Aeroplane stays one click away; the story starter, a career and NEWPLANE-LATE still keep it shut as before. ?newplane=1 asks for the Cub as ?firstcub=1 does. A plane list silent for 8 s (a stalled fetch) counts as no Cub: the chooser opens, and a late list stands no Cub under it (Assist).
 - GATE NEWPLANE 5 (new): both blocks lifted from the source and run on stubs. A first visit and a rig with ?newplane=1: the Cub, the chooser closed; no row 1 in the list, or a list that never answers: the chooser opens. On master 28eb53644 the first two are red (the Cub and the chooser both; the rig neither Cub nor closed chooser).
+
+- Gates: the whole set by name on b6bf9edd5 (435 pass), then each later part's own gates on its sources. DERIVED 41 of 42. Red as on the live version: FRAMECOST's 16 rows word for word, Spitfire (WIP) in DERIVED, and the live version's red list; nothing red on the release alone is left unexplained. tools/_mist_default_check.js (in no battery) is out of date, its fix comes with reds-43.
+
+## ENGINE ROWS 1-2: HONEST ENGINE ROWS AND THE TOP-10 NEW ENGINES (21-22 Dec 2026, * Engine Rows; WS-425, WS-426; WIP)
+
+The engine catalogue (src/core/00_registry.js POWERPLANTS) re-read on primary sources. THE MASS CONVENTION (the
+user, 21 Dec): a piston row is the DRY engine WITHOUT starter and WITHOUT alternator/generator, because the electrical
+ledger (60_gen_spec.js) weighs those as its own rows; a Lycoming manual weight (which includes them) takes off 30 lb
+(d), a TCDS "without" figure is taken as printed; written in the POWERPLANTS header. Electric rows stay motor +
+controller (the ledger has no controller row), turbines the TCDS dry weight.
+- WS-425: Verner 7U 83 kg / 91 kW / 2 300; Rotec R3600 120 kg, gear 1.5; EMRAX 228 17.9 kg / 48 kW and 268 26.4 kg / 64
+  kW (air-cooled continuous, + the Emsiso W90 controller); O-540 168.7, IO-720 259.0, IO-550-N 194.6, O-200-A 86.2,
+  IO-360-L2A 121.6, O-320-E2D 108.0 kg (each had carried its starter and alternator, weighed twice).
+- WS-426: 22 new rows (912 ULS, C85, C90, O-235, O-360, CC363i, AEIO-360, IO-390, IO-540 -AB/-D/-K, AEIO-540, AEIO-580,
+  IO-360-C, AI-14RA, ASz-62IR, Warner Scarab, Super Scarab 165, PT6A-20/-135A/-140/-25C), drive cylinders (33_drive),
+  tech tiers (79b_tech).
+- THE SOUND TABLE BY HAND: * Sound is stopped (since 6 Dec), so * Engine Rows wrote the 18 new piston rows of
+  src/viewer/audio/engine_config.js ENGINE_SOUND_TABLE itself (cyl, arch, dispL from the presets' maker bore x stroke);
+  GATE AUDIOENG's §config re-derives them once the presets land. Synth parameters only, no voice change.
+- The 22 presets (tools/_eng_page.js PRESETS_ENGROWS, after the custom engine: no saved index moves; cylK by * Livery's
+  width rule; the PT6 cans fitted at their flat margins), their join names (tools/_cage_join.js), GEN_ENG_CG (the
+  bench's cgZ, GATE ENGID 10), tools/engine_dial_points.json (--emit). WS-425 also redraws the Verner 7U (92 x 102 mm,
+  2 300) and the Rotec R3600 (80 x 80 mm, 3 600, 3:2) presets. Also on the dry convention: Rotax 912 UL 52.7, 912 iS
+  59.2, 915 iS 77.8, 916 iS 81.4, Jabiru 2200 56.6 kg. Held, no primary source: PZL-3SR, R-680, TSIO-360, TIO-360.
+  Lane file: flydiy-notes/lanes/ENGINE-ROWS.md.
+
+## ENGINES (width-1): THE BIG-BORE FLAT ENGINES DRAWN TO THEIR MAKERS' WIDTHS (* Livery, 21 Dec 2026; USER fast track)
+- THE FAULT: the five big-bore flat presets drew 4.5-5 in too wide (O-320 36.9 in against Lycoming's 32.24; IO-360 / O-540 38.5 against 33.37; IO-550 38.7 against 34.04; IO-720 38.5 against 34.25). The cylinder's reach (cylK) was one constant, and _eng_mesh.js drew the head at a fixed height above the fins, so cylK alone could not narrow it.
+- THE FIX: _eng_mesh.js scales the fin top and the head with the reach (cylK / 1.85); _eng_page.js PRESETS give the five their cylK (1.393 / 1.352 / 1.352 / 1.407 / 1.438), each citing the maker's width. Drawn now: 32.2 / 33.4 / 33.4 / 34.0 / 34.2 in. A-65, O-200 and W-670 unchanged; heights move little.
+- THE RULE for a new flat preset (caseK 1, inches): cylK = ((W - 0.137 b)/2 - 1.55 s - 0.51 b) / b, W the maker's width, b the bore, s the stroke (matches the measured values to 0.002).
+- WHAT CHANGES ON SCREEN: the engine, not the cowl. A card's cowl keeps its fitted size, so the noses do not narrow; where the old engine poked out (PA-18 floats: the heads through the cowl sides; Cessna STOL: in the inlets) it now sits inside. Before/after pictures of 7 cards (card turn 21 Dec 21:30).
+- LEFT FOR LATER: the cowl refit per card (narrower noses) after the release (USER via A0); lengths are short (O-320 26.4 against 29.05 in); the IO-550 draws taller than its 20.41 in.
+
+## WS-455 EXPERIENCE - THE LIGHT EXPERIENCE AND THE FULL GAME ARE A CHOICE, NOT A GRAPHICS RUNG (22 Dec 2026, Perf Lead)
+
+- **The user, 22 Dec** (via A0): "offer the phone version on weak PCs, I agree" - "the phone experience is not a graphic
+  setting, but the whole experience. It needs update of the welcome screen, and an option in the menu for now, so it can be
+  switched back (or changed to other settings). Maybe we need to rename that?" (after flying ?profile=phone on the EliteBook:
+  "much more adapted").
+- **The names**: profile.js `PROFILE.EXP` = { phone: 'Workshop', desktop: 'Full game' } (A0's proposal, waiting for the
+  user) and `EXP_WHY`; nothing else spells them (GATE EXPERIENCE 2c), so a rename is one word.
+- **Remembered**: `flydiy.experience` = 'phone' | 'desktop'. profile.js makes a page with a stored 'phone' the phone profile
+  before anything boots (?profile= still wins for the page).
+- **The welcome** (welcome.js decide -> out.offer): a machine BELOW THE FULL GAME'S MINIMUM (`belowMin`: the GPU table's
+  'laptop' class - integrated and phone parts - or 2 threads or fewer) with no choice yet is offered the light experience
+  first, once, even on a card already seen (the EliteBook's own case). "Start the Workshop" is the phone profile at once (its
+  own preset, no welcome, no menu); "Play the full game anyway" goes on to the welcome and the menu as before. Never on a rig,
+  localhost, ?gfx= or ?profile=. A phone stays the phone profile unless its player chose the full game. A player who took
+  the light one and then switched to the full game is asked the full game's graphics once.
+- **GRAPHICS**: a head button "Switch to the Workshop" / "Switch to the Full game" (profile.js expSwitch: remembered, the page
+  loaded again, ?profile= dropped), kept on the sideways phone's head.
+- **The full game's lists**: the phone rung (laptop, "0 phone") leaves the welcome's pills and the graphics rungs, shown only
+  while it is the current choice (a player already on it sees where they are); the welcome lifts a 'laptop' suggestion to
+  1 Laptop; the runtime step-down stops at 1 Laptop (HW decide's `floor`). GATE GFX's class table and GATE HWCOV's rows are
+  unchanged (the class suggestion stays 'laptop'; the floor only when given).
+- **Gate**: GATE EXPERIENCE (tools/_experience_check.js; run_gates core, wall 20).
+- **Not done**: the light experience on a PC keeps the phone's touch layout as the user flew it; the "below minimum = only the
+  free online version" product line (the user's (1)) is the Steam split, later.
+
+## WS-453 CERTPACE - THE CERTIFICATE WAITS WHILE THE FLIGHT IS BEHIND REAL TIME (22 Dec 2026, Perf Lead)
+
+- **Why** (the user's EliteBook log, i5-7xxxU 2 cores / 4 threads, HD 620, ?profile=phone, the Cub): the certificate asked at
+  the roll-out (G1831) ran 270 s on the bench's thread (8-24 s in node on the box) and fought the physics worker and the page
+  for the two cores. The first flight's physics step was 95 ms (27 % of real time) from 70 s to 280 s, then 25 ms within the
+  same 15 s as the bench's thread ended; the page's own work fell from 30 to 12 ms a frame. The user's note at that moment:
+  "suddenly got smoother physics when going straight".
+- **What**: app.js certPace, called each frame while a certificate is on its way, holds the job BETWEEN TWO OF ITS CASES
+  (bench_worker.js 'pace': the job kept, its loop on a 250 ms timer) while the physics worker reports a dilation under 0.95;
+  it lets it go in the garage, or after 5 s back at real time (a quick machine runs it as before). The flight already starts
+  on D1a's limits until the stamp lands, so a held certificate is what every flight's first seconds were. A case already
+  running finishes first (one case is the granularity: ~1-2 s on the box, ~20 s on that laptop). The holds go to the flight
+  log ('cert' events) and to CERT_STATE (held, holds, heldMs).
+- **Gate**: GATE CERTPACE (tools/_certpace_check.js; run_gates core, wall 20): the real worker body on fake timers (held: no
+  case moves; let go: one answer), the real certPace on stubs (real time never holds; behind, one hold; 4 s back still held,
+  past 5 s let go; the garage lets go at once; a replaced job held afresh), and the wiring.
+- **Not done**: the step itself on that CPU (19-25 ms airborne for the Cub, so 0.7-0.9 of real time at best) - that is the
+  per-substep cost, a separate item.
+
+## ENGINES (width-1-3): GATE STOL'S RECORD RE-TAKEN - cylK RE-CERTIFIES THE LYCOMING PRESET BUILDS (* Livery, 22 Dec 2026; A0: re-take on the ready itself)
+- WHY: width-1-2 writes the preset's cylK (IO-360 1.352, O-320 1.393, O-540 1.352) into the JOINED cage, so every build through those presets (and their procured engines) has a new joined spec. cylK is not a look: _eng_gen.js cylLen = stroke + cylK x bore sets the engine box's cylReach, and 62_gen_aero.js genHeadsFrontal counts the reach beyond the cowl as the heads in the wind. Keeping it out of the joined spec would fly the old 1.85 reach while the page draws the maker's width (the user, 21 Dec). GATE STOL section 1 caught it on the user's float Cessna (bugReports/cessnaFloatsWOrks.json, an O-540 build): its bench / certificate-store / procurement keys moved.
+- WHAT MOVES IN FLIGHT: the heads' cooling area (headsAll smaller on every such build); where the old heads poked out of the cowl they now sit inside: the float Cessna's headsOut 0.011 -> 0 m2, so less heads-out drag. Its sheet on this tree: Vref 113.99 km/h, Vs0 87.69, take-off 211 m; lap completed.
+- THE RE-TAKE: tools/_stol_samebits.js --root=<this tree, built> --capture, WHOLE (34 cards + 6 builds, as the 7 Dec re-pin), so the record also takes in master's own moves since its last capture that the gate already admitted (tail Sv / rudder chord on several cards, the cage rows at 0 and tail ctl rows written as the capture now writes them). GATE STOL --selftest PASS on this tree with it. The note names this tree (a33c58728, rebuilt).
+- ALSO: width-1-2 (a33c58728) carried a stale build (76_procure's cylK not in flight_core.js); width-1-3 rebuilds it (its own (built) commit).
+- ONE RE-TAKE: Engine Rows merges this record instead of capturing its own (A0); claude/ready/width-c7-3 re-takes it on width-c7's tree (master + width) after the airfields turn.
+
+## REALBAND IN LINE WITH THE PLANES AS THEY ARE (20 Dec 2026, REDS, A0's ruling of 16 Dec)
+
+GATE REALBAND was red on three planes whose figures moved by landed, meant changes. 13 named figures taken, nothing else; no tolerance moved.
+
+- ARCHAEOPTERYX, 10 figures: WS-134, the wing 20 cm aft (956f062df) and the mast re-fitted under it (a67f9a452).
+- FIN AREA, the C172 1.508 -> 1.487 m2 and the DC-3 9.115 -> 9.003 m2: FIN-FOLD (250905612), a folded strip was counted twice. True to the drawing, not the book: the 172R's real fin is 1.6 m2.
+- THE DC-3'S HEIGHT 5.476 -> 5.637 m: WS-237 (09634e44d), its four tail spring leaves counted. The real one stands 5.16 m: the gate now PRINTS that distance on every run (0.48 m), not red. Still to look at: the tail spring or the leg.
+- THE TOOL: `--write --only="dc3r:Sv,height;archaeo"` takes the named figures of the named planes and writes each into the history. A whole --write still works; do not use it to turn a row green without its cause.
+
+## REDS-47: the user's five checks: three rows parked, the time rows printed (20 Dec 2026, REDS, for A0)
+
+- The user, 20 Dec 2026, on the list of checks that waited for an answer: "ok with your suggestions" (relayed by A0 Integration). Gates only, nothing of the game changed. Parked = still measured and printed with its limit, the date and the user's word, and it fails nothing. The gate prints "PARKED ROWS: n", and run_gates' summary says "[n rows PARKED]" beside the gate.
+- PREMRASTER, parked: section 1's one row, the raster against the analytic ground (2 / 10 / 60 mm; red at w6's bumps). Every other row counts, World ground's 4 and 5 too. A counting row stays in its place: both answer with a number at every point.
+- PREMCOOK, parked: the worst point inside a bumpy strip (120 mm; the cooked grid cannot hold a bump's rim, over at w6). p99, p99.9 and the worst off the bumpy strips still count.
+- STORYPACK, parked while the story is paused: row 13, every aerodrome is a place of some mission (the map grew past the pack). It still names the aerodromes without one. When the story resumes it counts again.
+- HITBOX, time printed, no longer judged: the spec shape against the raster it replaces (red), and the 400 ms limit on the slowest shape. THE 400 ms ROW WAS PASSING: it stops counting by the same rule, one row more than the user was told about; A0 tells the user.
+- DMGLOOK, time printed, no longer judged: the plan's 2 ms, the one part of row c that measured time. Its slots and its hide = slots still count.
+- SCENERYED 20b, the town's composition time (2500 ms; read 2504-3342 with the machine): REPORTS ONLY, the user's yes of 20 Dec 2026 about 23:10 (via A0): printed with its old limit, the town put back and composed still counts, the composition alone (600 ms) and every action class's bound unchanged. Planted: its limit at 1 ms stays green; the composition at 1 ms, an action bound at 0 and the town not put back each turn it red.
+
+## TAIL-GUARD: the PC-6 tail wheel and back leaves nothing behind (21 Dec 2026, REDS, for A0; the user: "Please check if the PC6 like tailwheel is selected, then put back on a blade, isn't there what causes leftovers?")
+- The check (node, the game's load chain + the garage's row path, master 6167a7873): the Chinook STOL (committed) and two of the user's private cards, tail blade -> PC-6 oleo strut -> blade and strut -> blade -> strut, the mains each leg kind and back: 15/15 clean in the spec, the physics (buildGen nodes and beams), the drawn meshes and a save + load. TAIL-STRUT d613bef0e holds.
+- The guard (A0's ask): GATE SPECFIX's TAIL-GUARD rows on the Chinook STOL (tools/_specfix_tw_probe.js, run by tools/_load_build.js FLYDIY_JOIN_PROBE with FLYDIY_PROBE_SEQ; the load chain gives probes the garage's store, W.__store). Base green; `node tools/_specfix_check.js --tail-mutant` (the merge keeps twOleo) is red on "blade -> strut -> blade: the spec as before" (76 fields). Only the spec row sees it: the physics and a reload stay clean because clampSpec drops a stale twOleo on every build and load (TAIL-STRUT) - the leftover is in the saved file, not in the flight. ~22 s added to SPECFIX.
+- (A harness trap found on the way: the crew layer draws the cabin floor LATE - CAGE_PAGE.late, drained by _cage_ui.js right after the build, or a microtask. A probe that rebuilds synchronously and looks at once sees no floor; the TAIL-GUARD probe drains PAGE.late as the page does. The page itself always had its floor.)
+

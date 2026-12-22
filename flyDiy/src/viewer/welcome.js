@@ -60,6 +60,10 @@
   // THE RIGS (gfx_settings.js G528, the same test): a headless or driven browser measures a fixed frame and sees no screen
   const isRig = nav => !!(nav && (nav.webdriver || /HeadlessChrome/.test(nav.userAgent || '')));
   const force = (k, q) => new RegExp('[?&]' + k + '=1').test(q);
+  // WS-455: THE FULL GAME'S MINIMUM (the user 21 Dec: "min ~1060"; A0 22 Dec: "HD 620-class / 2 cores") - an integrated or a
+  // phone graphics part (the GPU table's 'laptop' class), or two threads or fewer. The answer says why, for the card
+  const EXP_KEY = 'flydiy.experience';   // (profile.js EXP_KEY: the same key, read here before the profile is asked)
+  const belowMin = (env, g) => g && g.cls === 'laptop' ? (g.why || 'integrated graphics') : env && env.threads > 0 && env.threads <= 2 ? env.threads + ' processor threads' : '';
 
   // ---- THE GPU TABLE: the card's name -> its class --------------------------------------------------------------
   // The browser's name for a card is ANGLE's on Windows ("ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002206)
@@ -200,16 +204,23 @@
     if (isLocal(host) && !force('welcome', q) && !force('devgate', q)) { out.why = 'localhost (a rig or a dev server)'; return out; }
     if (/[?&]gfx=[a-z]/.test(q) && !force('welcome', q) && !force('devgate', q)) { out.why = '?gfx= chose the preset'; return out; }
     let rec = null; try { rec = JSON.parse(read(store, KEY) || 'null'); } catch (e) {}
+    // WS-455 (the user 22 Dec): THE EXPERIENCE - the player's own choice (profile.js flydiy.experience) is kept; a machine BELOW
+    // THE FULL GAME'S MINIMUM with no choice yet is offered the light one, once (out.offer, below); a phone or a tablet stays
+    // the phone profile unless the player chose the full game in GRAPHICS
+    const exp = read(store, EXP_KEY), bw = belowMin(env, g);
+    if (bw) out.below = bw;
+    if (bw && exp !== 'phone' && exp !== 'desktop' && !out.mobile && env.webgl2 && !force('devgate', q) && !/[?&]profile=(phone|desktop)(&|$)/.test(q || '')) out.offer = true;
     // PHONE-NO-GATE (the user 3 Nov): a phone or a tablet with WebGL2 is the phone profile at once - no card, whatever an
     // older visit chose there ("try anyway" or "Build on this phone"); ?profile=desktop (profile.js) keeps the trunk
     if (out.mobile && env.webgl2 && !force('devgate', q)) {
-      if (!/[?&]profile=desktop(&|$)/.test(q || '')) out.profile = 'phone';
+      if (!/[?&]profile=desktop(&|$)/.test(q || '') && exp !== 'desktop') out.profile = 'phone';   // (WS-455: the player's full game kept)
       out.why = 'a phone or tablet (' + out.mobile + '): the phone garage'; return out;
     }
     if (force('devgate', q) || (!env.webgl2 && !(rec && rec.tried))) {
       out.screen = 'gate'; out.why = !env.webgl2 ? 'no WebGL2' : '?devgate=1'; return out;
     }
     if (force('welcome', q)) { out.screen = 'welcome'; out.why = '?welcome=1'; return out; }
+    if (rec && rec.exp === 'phone' && exp === 'desktop' && env.webgl2) { out.screen = 'welcome'; out.why = 'the full game, chosen after the light experience: its graphics asked once'; return out; }   // WS-455
     if (rec && rec.gpu === gpuName) { out.why = 'this card was seen (' + rec.preset + ')'; return out; }
     if (!rec && read(store, 'flydiy.gfx')) { out.why = 'a choice saved in the menu'; out.adopt = true; return out; }
     out.screen = 'welcome'; out.why = rec ? 'a new graphics card' : 'the first visit';
@@ -354,6 +365,7 @@
     card.appendChild(el('h1', null, opt && opt.recheck ? 'Your computer, checked again' : opt && opt.back ? 'Settings' : 'Welcome'));
     facts(card, env, d);
     let pick = opt && opt.start && ORDER.indexOf(opt.start) >= 0 ? opt.start : d.suggest;
+    if (pick === 'laptop' && !(opt && opt.start) && !(W.PROFILE && W.PROFILE.name === 'phone')) pick = 'potato';   // WS-455: the full game's lightest rung is 1 Laptop
     const sug = el('div', 'wsug');
     const sugT = el('div'); sug.appendChild(sugT);
     const sugW = el('small'); sug.appendChild(sugW);
@@ -371,6 +383,7 @@
       play.textContent = (opt && (opt.next || opt.back) ? 'Use ' : 'Play on ') + LABEL[pick];
     };
     for (const p of ORDER) {
+      if (p === 'laptop' && pick !== 'laptop' && !(W.PROFILE && W.PROFILE.name === 'phone')) continue;   // WS-455: the phone rung is the experience's, not the full game's list
       const b = el('button', 'pill', LABEL[p]); b.type = 'button'; b.dataset.p = p; b.title = WHY[p];
       b.onclick = () => { pick = p; paint(); };
       pills.appendChild(b);
@@ -389,6 +402,28 @@
     play.onclick = () => { o.remove(); res(pick); };
     paint();
     try { play.focus(); } catch (e) {}
+  });
+  // WS-455: THE EXPERIENCE OFFER - a machine below the full game's minimum, no choice made yet: the light experience
+  // recommended, the full game a click away; resolves 'phone' or 'desktop' (profile.js names them: EXP, one place)
+  const showExperience = (env, d) => new Promise(res => {
+    const P = W.PROFILE || {}, X = P.EXP || { phone: 'the light experience', desktop: 'full game' }   /* (the names live in profile.js only, GATE EXPERIENCE 2c) */, XW = P.EXP_WHY || {};
+    const { o, card } = open();
+    card.appendChild(el('h1', null, 'Welcome'));
+    facts(card, env, d);
+    const sug = el('div', 'wsug');
+    const t = el('div'); t.appendChild(W.document.createTextNode('Recommended here: ')); t.appendChild(el('b', null, X.phone)); sug.appendChild(t);
+    sug.appendChild(el('small', null, (XW.phone ? XW.phone.charAt(0).toUpperCase() + XW.phone.slice(1) : '') + '. The builder\'s minimum of ' + X.desktop + ', made for computers like this one (' + d.below + ') and for phones: it loads in seconds and flies smoothly.'));
+    card.appendChild(sug);
+    const foot = el('div', 'wfoot');
+    const go = el('button', 'wplay', 'Start ' + X.phone); go.type = 'button';
+    const full = el('button', 'wlink', 'Play ' + X.desktop + ' anyway'); full.type = 'button';
+    full.title = (XW.desktop || '') + ' - below its minimum, it loads for many minutes and flies slowly here';
+    foot.appendChild(go); foot.appendChild(full); card.appendChild(foot);
+    card.appendChild(el('div', 'wnote', 'Asked once. Switch between the two at any time in GRAPHICS.'));
+    stampFoot(card);
+    go.onclick = () => { o.remove(); res('phone'); };
+    full.onclick = () => { o.remove(); res('desktop'); };
+    try { go.focus(); } catch (e) {}
   });
   // THE DEVICE GATE: resolves 'potato' when the player tries anyway (it never resolves otherwise: nothing loads). Only a
   // browser without WebGL2 sees it (or ?devgate=1): a phone with WebGL2 boots the phone profile and never gets here
@@ -732,12 +767,19 @@
   // G2100: the phone garage, remembered (no screen: the profile at once, before the island loader reads the world)
   if (d.profile === 'phone' && W.PROFILE && W.PROFILE.name === 'desktop') W.PROFILE.set('phone', d.why);
   if (d.adopt) { let pr = 'menu'; try { pr = JSON.parse(W.localStorage.getItem('flydiy.gfx')).preset || pr; } catch (e) {} remember(W.localStorage, d, pr); }
-  if (d.screen === 'none' && md.mode) return;   // today's skip, byte for byte: nothing shown, nothing held
+  if (d.screen === 'none' && md.mode && !d.offer) return;   // today's skip, byte for byte: nothing shown, nothing held
+  // WS-455: the offer first - the light experience is the phone profile at once (its own preset, no welcome, no menu); the
+  // full game goes on as before (the welcome when the card is new, then the menu)
+  const offer = d.offer ? showExperience(API.env, d).then(x => {
+    try { if (W.PROFILE && W.PROFILE.expSet) W.PROFILE.expSet(x); else W.localStorage.setItem(EXP_KEY, x); } catch (e) {}
+    if (x === 'phone' && W.PROFILE && W.PROFILE.name === 'desktop') W.PROFILE.set('phone', 'the player chose it on the welcome (below the full game\'s minimum: ' + d.below + ')');
+    return x;
+  }) : Promise.resolve(null);
   const t0 = Date.now();
   // the graphics card (or the device gate) first, as today; then the menu unless the mode is known
-  const first = d.screen === 'gate' ? showGate(API.env, d).then(p => { remember(W.localStorage, d, p, { tried: true }); return p; })
+  const first = offer.then(x => x === 'phone' ? (remember(W.localStorage, d, 'laptop', { exp: 'phone' }), null) : d.screen === 'gate' ? showGate(API.env, d).then(p => { remember(W.localStorage, d, p, { tried: true }); return p; })
     : d.screen === 'welcome' ? showWelcome(API.env, d, md.mode ? null : { next: 'menu' }).then(p => { remember(W.localStorage, d, p); return p; })
-    : Promise.resolve(null);
+    : Promise.resolve(null));
   W.FLYDIY_WELCOME = first
     .then(p => {
       if (p) API.pick = p;

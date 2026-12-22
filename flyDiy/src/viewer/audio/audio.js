@@ -114,8 +114,8 @@ var AUDIO = (function () {
     }
     note(api.stateLine());
     for (const [k, , kind, label] of SETTINGS) {
-      if (kind === 'vol') kit.range(body, label, 0, 100 * TOP[k], 1, () => Math.round(api.get(k) * 100), v => api.set(k, v / 100), v => v + ' %');
-      else toggle(label, () => !!api.get(k), on => api.set(k, on ? 1 : 0));
+      if (kind === 'vol') kit.range(body, label, 0, 100 * TOP[k], 1, () => Math.round(api.get(k) * 100), v => api.set(k, v / 100, 'panel'), v => v + ' %');
+      else toggle(label, () => !!api.get(k), on => api.set(k, on ? 1 : 0, 'panel'));
     }
     // G1672: the rows a source adds (music.js: skip track, now playing), each in its own try
     for (const fn of api.rowHooks || []) { try { fn(body, kit, toggle); } catch (e) { console.warn('flyDiy audio: a settings row threw', e); } }
@@ -126,7 +126,7 @@ var AUDIO = (function () {
     const stub = { enabled: false, state: 'off', ctx: null, params: null, stats: null,
       update() {}, bus() { return null; }, addSource() { return null; }, onEvent() {}, emit() {},
       module() { return Promise.resolve(false); }, get: k => readSetting(k), set() {}, lagS: null, space: null,
-      stateLine: () => 'off', unlock() {}, addRows() {}, shutter: () => false, inGarage: false, welcome: false,
+      stateLine: () => 'off', unlock() {}, log() {}, logState: () => ({ state: 'off', why: query === '0' ? '?audio=0' : 'sound switched off' }), logSample: () => null, logStart: null, addRows() {}, shutter: () => false, inGarage: false, welcome: false,
       stallTest: () => Promise.resolve(null), record: { start: () => Promise.resolve(false), stop: () => Promise.resolve(null) },
       enable(on) { if (on && query !== '0') prefSet(PREF, '1'); },
       mount(body, kit) { mountRows(stub, body, kit, true); } };
@@ -226,10 +226,11 @@ var AUDIO = (function () {
     get pumped() { return LAST[1]; }, pump: () => pump(),   // G1723: the stalled-loop pump (the count; one tick, for the gate)
     bus: name => N[name] || null,
     get: k => set[k],
-    set(k, v) {
+    set(k, v, via) {
       if (!(k in set)) return;
-      const kind = SETTINGS.find(r => r[0] === k)[2];
+      const kind = SETTINGS.find(r => r[0] === k)[2], was = set[k];
       set[k] = kind === 'bool' ? (v ? 1 : 0) : Math.max(0, Math.min(TOP[k], +v || 0));
+      if (set[k] !== was) slog('set', { k, from: was, to: set[k], where: whereNow(), via: via || 'code' });   // SND-LOG
       prefSet(PREF + '.' + k, set[k]);
       applyGains(); silence(); emit('settings', { k, v: set[k] });
     },
@@ -251,6 +252,13 @@ var AUDIO = (function () {
       return modules[stem];
     },
     unlock: () => unlock(),
+    // SND-LOG (the user 22 Dec: "the logs should account for the sound as well, what's playing, what's been selected,
+    // what's been clicked"): every sound fact into the flight log as a 'snd' event (flight_recorder.js) - the settings
+    // changed (old -> new, where, by what), the music and the station (music.js: by whom), Radio Jolene's breaks, the
+    // engine voice (src_engine.js: built, started, stopped, silent and why), the silence (hidden / paused / unfocused);
+    // logState() = the whole state (the log's header: at the unlock, and at the save); logSample() = the buses' gains and
+    // output levels, read by the recorder every 5 s (never per frame). Before the recorder exists: kept (40 at most)
+    log: (what, d) => slog(what, d), logState: () => logState(), logSample: () => logSample(), logStart: null,
     shutter: () => shutter(),   // G1730: photo mode's shot (true = played)
     enable(on) {
       prefSet(PREF, on ? '1' : '0');
@@ -263,12 +271,56 @@ var AUDIO = (function () {
       if (api.state === 'failed') return 'The browser refused the sound context.';
       if (api.state === 'off') return 'Sound is off.';
       return (api.state === 'suspended' ? 'Silent (hidden, paused or unfocused)' : 'Playing') +
-        (ctx ? ' · ' + Math.round(ctx.sampleRate / 100) / 10 + ' kHz' : '') + ' · ' + srcs.length + ' source' + (srcs.length === 1 ? '' : 's');
+        (ctx ? ' · ' + Math.round(ctx.sampleRate / 100) / 10 + ' kHz' : '') + ' · ' + srcs.length + ' source' + (srcs.length === 1 ? '' : 's') +
+        // NO WORKLETS (the user 22 Dec, the HP over the home network: "I cannot hear the engine in the lab"): a plain-http address other
+        // than localhost is not a secure page, and the browser gives such a page no AudioWorklet - the engine, the propeller and
+        // the wind are worklets, so only the music and the samples play. Said here, once, rather than a silent engine
+        (ctx && !ctx.audioWorklet ? ' · no engine or wind voices: this address is not a secure page (https or localhost needed)' : '');
     },
     mount(body, kit) { mountRows(api, body, kit, false); },
     update,
   };
 
+  // ---- SND-LOG (above): the sound in the flight log ------------------------------------------------------------
+  const SLOG = [];
+  function slog(what, d) {
+    const R = W.FLIGHT_REC, e = Object.assign({ what }, d);
+    if (!R || !R.event) { if (SLOG.length < 40) { e.atMs = Math.round(now()); SLOG.push(e); } return; }
+    try { while (SLOG.length) R.event('snd', null, SLOG.shift()); R.event('snd', null, e); } catch (x) {}
+  }
+  const whereNow = () => (welcomeNow() ? 'menu' : garage === 1 ? 'garage' : flying ? 'flight' : 'world');
+  const noWorklet = () => (ctx && !ctx.audioWorklet ? (W.isSecureContext === false ? 'not a secure page (https or localhost needed)' : 'this browser has no AudioWorklet') : null);
+  function logState() {
+    const M = W.AUDIO_MUSIC, st = { state: api.state, ctx: ctx ? ctx.state : null, rate: ctx ? ctx.sampleRate : null,
+      worklet: ctx ? !!ctx.audioWorklet : null, noWorklet: noWorklet(), secure: W.isSecureContext === undefined ? null : !!W.isSecureContext,
+      where: whereNow(), silent: !!silent, hidden: !!hidden, focused: !!focused, held: !!held,
+      settings: Object.assign({}, set), sources: srcs.map(r => r.name + (ctx && !r.live ? ' (not connected)' : '')),
+      voices: { engine: api.voices && api.voices.engine ? api.voices.engine.length : 0 } };
+    if (M) { try { const np = M.nowPlaying ? M.nowPlaying() : null;
+      st.music = { station: M.station, context: M.context, playing: np ? np.title + ' - ' + np.artist : null, talk: M.talk, talking: !!M.talking }; } catch (x) {} }
+    return st;
+  }
+  // the buses' gains (the AudioParam's value now) and output levels (an AnalyserNode on each, made at the first sample;
+  // the RMS and the peak of its last 2048 samples, dBFS) - every 5 s from the recorder, nothing between
+  const AN = {}, SBUF = { a: null };
+  const dbOf = x => (x > 1e-6 ? Math.round(200 * Math.log10(x)) / 10 : -120);
+  function logSample() {
+    if (!ctx || !N.master) return null;
+    const run = ctx.state === 'running' && !silent, out = { what: 'level', ctx: ctx.state, where: whereNow(), gain: {}, rms: {}, peak: {} };
+    for (const b of BUSES) {
+      const n = N[b]; if (!n) continue;
+      out.gain[b] = Math.round(n.gain.value * 1000) / 1000;
+      if (!run || !ctx.createAnalyser) continue;
+      let a = AN[b];
+      if (!a) { try { a = AN[b] = ctx.createAnalyser(); a.fftSize = 2048; n.connect(a); } catch (x) { continue; } }
+      if (!SBUF.a) SBUF.a = new Float32Array(2048);
+      a.getFloatTimeDomainData(SBUF.a);
+      let s2 = 0, pk = 0; const B = SBUF.a;
+      for (let i = 0; i < B.length; i++) { const v = B[i]; s2 += v * v; if (v > pk) pk = v; else if (-v > pk) pk = -v; }
+      out.rms[b] = dbOf(Math.sqrt(s2 / B.length)); out.peak[b] = dbOf(pk);
+    }
+    return out;
+  }
   function emit(type, detail) {
     const h = handlers[type]; if (!h) return;
     for (let i = 0; i < h.length; i++) { try { h[i](detail, api); } catch (e) { console.warn('flyDiy audio: a ' + type + ' handler threw', e); } }
@@ -302,10 +354,11 @@ var AUDIO = (function () {
     if (ctx || api.state === 'off') { disarm(); return; }
     disarm();
     const AC = W.AudioContext || W.webkitAudioContext;
-    if (!AC) { api.state = 'unsupported'; return; }
+    if (!AC) { api.state = 'unsupported'; slog('start', { state: logState() }); return; }
     try { ctx = new AC({ latencyHint: LAT_HINT }); }
-    catch (e) { api.state = 'failed'; console.warn('flyDiy audio: no context', e); return; }
+    catch (e) { api.state = 'failed'; console.warn('flyDiy audio: no context', e); slog('start', { state: logState(), error: String(e && e.message || e) }); return; }
     api.ctx = ctx;
+    if (!ctx.audioWorklet) console.warn('flyDiy audio: no AudioWorklet (' + (W.isSecureContext === false ? 'not a secure page: use https or localhost' : 'this browser') + ') - the engine, propeller and wind voices will be silent');
     build();
     if (!P && AP) { P = AP.audioParamsBlock(); api.params = P; }
     api.state = 'running';
@@ -320,6 +373,7 @@ var AUDIO = (function () {
     for (const rec of srcs) connectSrc(rec);
     applyGains(); silence();
     startPump();
+    api.logStart = logState(); slog('start', { state: api.logStart });   // SND-LOG: the state at the start
     emit('ready', ctx);
   }
   // G1723 THE PUMP: the sources run off app.js's loop - and the loop does not run before the first light, nor draw (nor
@@ -417,6 +471,7 @@ var AUDIO = (function () {
     if (ctx) { try { const r = ctx.close(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
     ctx = null; api.ctx = null; silent = false;
     for (const k of Object.keys(N)) delete N[k];
+    for (const k of Object.keys(AN)) delete AN[k];
     for (const k of Object.keys(modules)) delete modules[k];
     api.state = 'off';
   }
@@ -484,6 +539,7 @@ var AUDIO = (function () {
     const want = hidden || held || (!!set.muteUnfocused && !focused);
     if (want === silent) return;
     silent = want;
+    slog('silent', { on: want, why: want ? (hidden ? 'hidden' : held ? 'paused' : 'unfocused') : 'back' });   // SND-LOG
     const p = N.fade.gain, t = ctx.currentTime;
     clearSuspend();
     if (p.cancelScheduledValues) { p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); }

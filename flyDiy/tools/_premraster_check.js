@@ -18,6 +18,10 @@ for (const k of Object.keys(C)) global[k] = C[k];
 const IN = require(path.join(__dirname, 'island_node.js'));
 let fails = 0;
 const verdict = (ok, line) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + line); };
+// PARKED, ONE ROW (the user, 20 Dec 2026, on the list of checks that waited for him: "ok with your suggestions", via A0): the raster against the
+// analytic ground (section 1's tolerances, red at w6's bumps). It still measures and prints, with its limits; it fails nothing. Every other row counts.
+let parked = 0;
+const park = (ok, line) => { if (ok) { console.log('PASS ' + line + ' [parked 20 Dec, within its limits again: take it off the parked list]'); return; } parked++; console.log('PARKED (the user, 20 Dec) ' + line); };
 const boot = IN.islandBoot('jolene');
 if (!boot) { console.log('no Jolene in this checkout - skipped'); console.log('GATE PREMRASTER: PASS'); process.exit(0); }
 const PREM = fs.readFileSync(path.join(__dirname, 'fixtures', 'island_jolene.json'), 'utf8');
@@ -43,8 +47,9 @@ let s = 20260926; const rnd = () => { s = (Math.imul(s, 1103515245) + 12345) >>>
   const st = C.siteOf('HOME').stand;
   for (let x = st.x - 40; x <= st.x + 40; x += 0.25) for (let z = st.z - 40; z <= st.z + 40; z += 0.25) probe(x, z, 'the stand');
   errs.sort((a, b) => a - b); const q = f => errs[Math.floor(f * (errs.length - 1))];
-  verdict(q(0.99) <= 0.002 && q(0.999) <= 0.01 && worst.d <= 0.06 && worstL <= LONE.worst,
-    `the raster against the analytic ground, ${errs.length} points: p50 ${(q(0.5) * 1000).toFixed(3)} mm, p99 ${(q(0.99) * 1000).toFixed(2)} mm, p99.9 ${(q(0.999) * 1000).toFixed(1)} mm, worst ${(worst.d * 1000).toFixed(1)} mm (${worst.tag})`);
+  verdict(errs.length > 1e5 && errs.every(isFinite), `the raster and the analytic ground both answer, a number at every one of ${errs.length} points`);
+  park(q(0.99) <= 0.002 && q(0.999) <= 0.01 && worst.d <= 0.06 && worstL <= LONE.worst,
+    `the raster against the analytic ground (limits 2 / 10 / 60 mm), ${errs.length} points: p50 ${(q(0.5) * 1000).toFixed(3)} mm, p99 ${(q(0.99) * 1000).toFixed(2)} mm, p99.9 ${(q(0.999) * 1000).toFixed(1)} mm, worst ${(worst.d * 1000).toFixed(1)} mm (${worst.tag})`);
   const lvl = W.terrainH(st.x, st.z), lvl0 = exact(st.x, st.z);
   let pad = 0; for (let k = 0; k < 400; k++) pad = Math.max(pad, Math.abs(W.terrainH(st.x + (rnd() - 0.5) * 6, st.z + (rnd() - 0.5) * 6) - lvl0));
   verdict(Math.abs(lvl - lvl0) < 1e-9 && pad < 1e-9, `the stand's pad reads its level (${lvl0.toFixed(3)} m): ${pad.toExponential(1)} m at 400 points round it`);
@@ -109,5 +114,6 @@ let s = 20260926; const rnd = () => { s = (Math.imul(s, 1103515245) + 12345) >>>
   const tm = f => { const t0 = process.hrtime.bigint(); let a = 0; for (let x = home.x - 600; x <= home.x + 600; x += 4) for (let z = home.z - 600; z <= home.z + 600; z += 4) a += f(x, z) ? 1 : 0; return Number(process.hrtime.bigint() - t0) / 1e6; };
   console.log(`  surfaceAt ${tm(O0.surfaceAtScan).toFixed(0)} -> ${tm(O0.surfaceAt).toFixed(0)} ms, excludeAt ${tm((x, z) => O0.excludeAtScan(x, z, 'trees')).toFixed(0)} -> ${tm((x, z) => O0.excludeAt(x, z, 'trees')).toFixed(0)} ms (90 k points, 4 m round the stand)`);
 }
+if (parked) console.log('PARKED ROWS: ' + parked + ' (the user, 20 Dec 2026)');
 console.log('GATE PREMRASTER: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);

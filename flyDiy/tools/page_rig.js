@@ -181,20 +181,24 @@ async function start(o) {
   const log = o.log || (s => console.log('[' + new Date().toTimeString().slice(0, 8) + '] ' + name + ': ' + s));
   const repo = path.resolve(o.repo || path.join(__dirname, '..', '..'));
   const fallback = o.fallback !== undefined ? o.fallback : (fs.existsSync('D:/Dev/DeGaRoR.github.io') && path.resolve('D:/Dev/DeGaRoR.github.io') !== repo ? 'D:/Dev/DeGaRoR.github.io' : null);
-  const chrome = findChrome(); if (!chrome) throw new Error('page_rig: no Chrome found (set CHROME=<path>)');
-  const sport = +(o.port || await freePort());
+  // REMOTE (A0 22 Dec, tools/remote_chrome.js): FLYDIY_REMOTE_CHROME=<host:port> = the browser of another machine of the LAN
+  const RC = require('./remote_chrome.js'), REM = RC.enabled();
+  const chrome = REM ? null : findChrome(); if (!REM && !chrome) throw new Error('page_rig: no Chrome found (set CHROME=<path>)');
+  if (REM) await RC.lock(name, s => console.log('[' + new Date().toTimeString().slice(0, 8) + '] ' + name + ': ' + s));
+  const sport = REM ? RC.PORT : +(o.port || await freePort());
   const udd = fs.mkdtempSync(path.join(os.tmpdir(), 'page_rig_'));
   const rig = { log, errors: [], size, gpu: null, plane: null, flying: false, closed: false, misses: 0, maxMiss: o.maxMiss || 2, lastNear: false };
-  let srv = null, ch = null, ws = null, capT = null, cmd = null;
+  let srv = null, ch = null, ws = null, capT = null, cmd = null, remTgt = null;
 
   // the kill: Chrome by ITS OWN PID tree (never a pattern), the server, the profile folder
   const kill = () => {
     if (ch && ch.pid && !ch.__dead) { ch.__dead = true; try { if (process.platform === 'win32') execSync('taskkill /PID ' + ch.pid + ' /T /F', { stdio: 'ignore' }); else ch.kill('SIGKILL'); } catch (e) {} }
     if (srv && !srv.__dead) { srv.__dead = true; try { srv.kill(); } catch (e) {} }
+    if (REM) RC.unlock();
   };
   const onExit = () => kill(), onInt = () => process.exit(130);
   process.on('exit', onExit); process.on('SIGINT', onInt); process.on('SIGTERM', onInt);
-  capT = setTimeout(() => { log('HARD CAP ' + cap + ' s reached: closing Chrome and the server, exit 3'); kill(); process.exit(3); }, cap * 1000);
+  capT = setTimeout(async () => { log('HARD CAP ' + cap + ' s reached: closing Chrome and the server, exit 3'); if (REM && remTgt) { try { await Promise.race([RC.closeTarget(remTgt.id, cmd), sleep(5000)]); } catch (e) {} } kill(); process.exit(3); }, cap * 1000);
 
   try {
     // the server: the worktree first, the main checkout's gitignored data (bench/, assets/) as the fallback
@@ -213,17 +217,21 @@ async function start(o) {
     const HEADED_ARGS = ['--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--window-position=0,0'];
     // WS-258: o.soft forces the software GPU (a CPU-token draft); it implies needGpu false
     const SOFT_ARGS = o.soft ? ['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader'] : [];
+    let tgt = null;
+    if (!REM) {
     ch = spawn(chrome, [...(o.headed ? HEADED_ARGS : ['--headless=new']), ...SOFT_ARGS, '--remote-debugging-port=' + playerPort, '--window-size=' + size[0] + ',' + size[1], '--user-data-dir=' + udd,
       '--disable-gpu-sandbox', ...(o.live ? [] : ['--disable-frame-rate-limit', '--disable-gpu-vsync']), '--no-first-run', '--hide-scrollbars', '--no-default-browser-check', ...(o.args || []), 'about:blank'], { stdio: 'ignore' });
     let dport = playerPort; for (let i = 0; i < 80 && !dport; i++) { await sleep(250); try { dport = +fs.readFileSync(path.join(udd, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch (e) {} }
     if (!dport) throw new Error('page_rig: Chrome never opened its debugging port');
-    let tgt = null; for (let i = 0; i < 40 && !tgt; i++) { try { tgt = (await getJSON('http://127.0.0.1:' + dport + '/json')).find(t => t.type === 'page'); } catch (e) {} if (!tgt) await sleep(250); }
+    for (let i = 0; i < 40 && !tgt; i++) { try { tgt = (await getJSON('http://127.0.0.1:' + dport + '/json')).find(t => t.type === 'page'); } catch (e) {} if (!tgt) await sleep(250); }
     if (!tgt) throw new Error('page_rig: no page target');
+    } else { tgt = remTgt = await RC.openTarget(); log('REMOTE Chrome ' + RC.REMOTE + ': its own tab ' + tgt.id + ', the page from ' + RC.pageBase() + ' (lock ' + RC.lockFile() + ')'); }
     ws = new WebSocket(tgt.webSocketDebuggerUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = () => j(new Error('page_rig: the CDP socket failed')); });
 
     let id = 0, shown = 0; const waits = new Map();
     const note = t => { rig.errors.push(t); if (rig.errors.length > 200) rig.errors.shift(); if (shown++ < 20) log(t); };
     ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && waits.has(m.id)) { waits.get(m.id)(m); waits.delete(m.id); return; }
+      if (REM && m.method === 'Page.javascriptDialogOpening') { ws.send(JSON.stringify({ id: 900000 + (++id), method: 'Page.handleJavaScriptDialog', params: { accept: true } })); log('REMOTE: a ' + m.params.type + ' dialog accepted'); }
       if (rig.onEvent) { try { rig.onEvent(m); } catch (e2) {} }   // (23 Nov: a caller's own CDP events - flight_script's --screencast)
       if (m.method === 'Runtime.exceptionThrown') { const d = m.params.exceptionDetails; note('EXC ' + String(d.exception && d.exception.description || d.text).slice(0, 300)); }
       if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') note('ERR ' + m.params.args.map(a => a.value != null ? a.value : a.description).join(' ').slice(0, 300)); };
@@ -256,10 +264,12 @@ async function start(o) {
     // (PERF-SLIDERS 23 Nov) o.metrics: the device metrics over the default (a phone: { width, height, deviceScaleFactor, mobile: true });
     // o.touch: touch emulation, before the load - the phone profile's page as phone_edit.js gives it
     if (o.touch) await cmd('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
-    const url ='http://localhost:' + sport + '/flyDiy/' + (o.page || 'index.html') + (o.q ? '?' + o.q : '');
+    const url = (REM ? RC.pageBase() : 'http://localhost:' + sport) + '/flyDiy/' + (o.page || 'index.html') + (o.q ? '?' + o.q : '');
     log('load ' + url); rig.url = url;
     const navigationStarted = Date.now();
+    if (REM) log('REMOTE: a fresh profile for ' + RC.pageBase() + ': ' + (await RC.freshOrigin(cmd) ? 'its storage cleared' : 'CLEAR FAILED') + '; a rig (navigator.webdriver): ' + (await RC.asRig(cmd) ? 'yes' : 'FAILED'));
     await cmd('Page.navigate', { url });
+    if (REM) setTimeout(async () => { try { const r = await cmd('Runtime.evaluate', { expression: 'location.href + " secure=" + window.isSecureContext', returnByValue: true }); log('REMOTE page ' + ((r.result || {}).result || {}).value); } catch (e) {} }, 3000);
     // Optional diagnostic before the normal boot wait. Throwing closes this
     // rig's browser/server, allowing a phase-only probe to stop without a full boot.
     if (o.onNavigate) await o.onNavigate(rig);
@@ -285,7 +295,7 @@ async function start(o) {
     if (g2 && g2 !== rig.gpu) { log('the game renderer reports ' + g2); rig.gpu = g2; }
     if (o.needGpu !== false && !o.soft && g2 && !REAL_GPU(g2)) throw new Error('page_rig: the game renderer is not on a real GPU: ' + g2);
     log(await rig.ev(PAGE_HOOK));
-  } catch (e) { clearTimeout(capT); kill(); process.removeListener('exit', onExit); process.removeListener('SIGINT', onInt); process.removeListener('SIGTERM', onInt); throw e; }
+  } catch (e) { clearTimeout(capT); if (REM && remTgt) { try { log('REMOTE tab ' + remTgt.id + ': ' + await RC.closeTarget(remTgt.id, cmd)); } catch (e2) {} } kill(); process.removeListener('exit', onExit); process.removeListener('SIGINT', onInt); process.removeListener('SIGTERM', onInt); throw e; }
 
   // fly: Go until FLYING - all of RIG-PROCEDURE 2's conditions, the sim's clock rising. The text HOLDING is not flying.
   // (page-rig-4, SEAPLANES 22 Nov) A FLOAT OR HULL BUILD ASKS WHERE TO START: Go from the workshop opens #edLaunch (app.js
@@ -444,7 +454,8 @@ async function start(o) {
     // a loss after the last grab, or in a run that grabs nothing: said, and the process's exit code is never 0 (the caller's own non-zero code stands)
     if (!rig.lost && cmd) { try { const l = await Promise.race([rig.J(LOSS_READ), sleep(3000).then(() => null)]); if (l) rig.lost = l; } catch (e) {} }
     if (rig.lost && !o.allowLoss) { log('FAILED: THE GRAPHICS CONTEXT WAS LOST in this run ' + JSON.stringify(rig.lost)); process.on('exit', c => { if (!c) process.exitCode = 4; }); }
-    try { await Promise.race([cmd('Browser.close'), sleep(3000)]); } catch (e) {}
+    if (!REM) { try { await Promise.race([cmd('Browser.close'), sleep(3000)]); } catch (e) {} }
+    else if (remTgt) log('REMOTE tab ' + remTgt.id + ': ' + await RC.closeTarget(remTgt.id, cmd));
     try { ws.close(); } catch (e) {}
     kill(); process.removeListener('exit', onExit); process.removeListener('SIGINT', onInt); process.removeListener('SIGTERM', onInt);
     for (let i = 0; i < 6; i++) { try { fs.rmSync(udd, { recursive: true, force: true }); break; } catch (e) { await sleep(500); } }

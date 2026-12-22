@@ -122,6 +122,7 @@
         W.addEventListener('pointercancel', up, true);
       }
       if (name === 'phone') P.land();
+      if (name === 'phone' && P.wsStyle) P.wsStyle();   // WS-458: the Workshop's hidden controls
       return true;
     },
     // WS-097 LANDSCAPE IS THE PHONE'S WAY (the user, 29 Nov 20:35, on the loading pictures' phone cut: "orient them landscape
@@ -179,8 +180,66 @@
       return Object.assign({}, P.landS || null);
     },
   };
+  // WS-458 WORKSHOP_HIDE (the user, 22 Dec, on the Workshop - the phone profile, on a phone or a weak PC: "check the UI options in
+  // that mode. Remove from the main interface everything that does not work"; the calls on each doubtful one, the same night: the
+  // hangar switch out - "the phone experience should not care about where planes stand" -, Wear out, Main menu and Skip to line-up
+  // kept, Effects and Colour kept, the minimap, the tower camera and the benchmark out). ONE TABLE, read by the menu (app.js gmRows),
+  // the camera page (app.js FL_CAM pills), the graphics screen (gfx_settings.js pages) and one style for the screen's own buttons
+  // (html.phone, both pages). Nothing of the full game is removed: it is hidden where the Workshop stands. Every key the Workshop
+  // can show is in a 'keep' or a 'hide' list - GATE WORKSHOP is red on a new menu row, camera or graphics page placed in neither
+  P.WORKSHOP = {
+    menu: { hide: ['contracts', 'map', 'controls', 'dest', 'skipTut', 'dev', 'trailer', 'perfbench'],
+            keep: ['resume', 'shed', 'graphics', 'sound', 'cards', 'main', 'testflight', 'restart', 'camera', 'display', 'log', 'updcheck',
+                   'updclean', 'fullscreen', 'gCamera', 'gDisplay', 'gNight', 'gLegend', 'gStudio', 'drive'] },
+    cam: { hide: ['tower', 'free'], keep: ['chase', 'cockpit', 'orbit', 'wing'] },   // (the user 22 Dec: the view icon stays - behind / inside)
+    gfxPage: { hide: ['ground', 'trees', 'grass', 'plants', 'sky', 'water', 'town'], keep: ['display', 'effects', 'colour', 'ui'] },
+    gfxRow: { hide: ['drawDist', 'cabinOut'], keep: [] },
+    // the screen's own controls, by selector (why: what it would do, and why not here)
+    dom: [['#gStore', 'storage: inside / outside / long-term places, and a fly that goes to the world'],
+          ['#edHangar', 'the hangar switch: where the planes stand'],
+          ['#edTabWear', 'Wear: the simple material the Workshop draws has no weathering'],
+          ['[data-q="time"]', 'the time of day: the studio and the test field have none'],
+          ['#flRouteB', 'Route: there is no other strip'], ['#flCondB', 'Conditions: the test field is one fair day'],
+          ['#bAP', 'the autopilot switch: the Workshop flies on the autopilot only'], ['#flMapB', 'the map and the contracts'],
+          ['#flShotB', 'photo mode (the user 22 Dec: "you\'ve left photo mode, and deleted the view icon" - photo mode out, the view back)'], ['#flMmB', 'the minimap'], ['#mmp', 'the minimap'],
+          ['.rd[data-i="de"]', 'the elevator, a hand control'], ['.rd[data-i="da"]', 'the aileron, a hand control'],
+          ['.rd[data-i="dr"]', 'the rudder, a hand control'], ['#bBring', 'bring it home: the premises\' ledger'],
+          ['#flBar', 'the top bar: with Route, Conditions and the autopilot switch gone only The shed was left (the user 22 Dec: "get rid of the top bar of the HUD"); The shed is a corner icon there (#flShedB)']]
+  };
+  P.workshop = () => P.name === 'phone';
+  P.wsHide = (kind, k) => { if (!P.workshop()) return false; const L = P.WORKSHOP[kind]; return !!(L && L.hide.indexOf(k) >= 0); };
+  P.wsStyle = () => {
+    const D = W.document; if (!D || !D.createElement || (D.getElementById && D.getElementById('wsHide'))) return;
+    const st = D.createElement('style'); st.id = 'wsHide';
+    st.textContent = P.WORKSHOP.dom.map(d => 'html.phone ' + d[0]).join(',\n') + ' { display: none !important; }';
+    try { (D.head || D.documentElement).appendChild(st); } catch (e) {}
+  };
+  // WS-455 THE EXPERIENCE (the user, 22 Dec: "offer the phone version on weak PCs, I agree" - "the phone experience is not a
+  // graphic setting, but the whole experience. It needs update of the welcome screen, and an option in the menu for now, so
+  // it can be switched back"): the phone profile on ANY device is the light experience (build planes in the garage, test-fly
+  // them on the test field), the trunk the full game. THE NAMES LIVE HERE ONLY (EXP; "Workshop" is A0's proposal, waiting
+  // for the user: a one-word change). The player's choice is remembered (flydiy.experience: 'phone' | 'desktop'); it is
+  // offered by welcome.js on a machine below the full game's minimum, and switched either way from GRAPHICS (gfx_settings.js).
+  // ?profile= still wins for the page; a stored 'phone' makes this page the phone profile before anything boots
+  const EXP_KEY = 'flydiy.experience';
+  P.EXP = { phone: 'Wingsmith Lab', desktop: 'Wingsmith' };   // (then, the same night: "Or just Wingsmith Lab VS Wingsmith" - proper names, used as they are; 'the builder's minimum' is the Lab's description on the welcome)   // the user 22 Dec: "let's call the minimum interface 'Builder's minimum'... Garage and world remains for the full PC version... reassuring for serious players who care little about graphics"
+  P.EXP_WHY = { phone: 'build your planes and test-fly them on the test field, no world',
+                desktop: 'the island and its airfields, the career, hand flying' };
+  P.EXP_KEY = EXP_KEY;
+  P.expGet = () => { try { const v = W.localStorage && W.localStorage.getItem(EXP_KEY); return v === 'phone' || v === 'desktop' ? v : null; } catch (e) { return null; } };
+  P.expSet = name => { if (!TABLE[name]) return false; try { W.localStorage.setItem(EXP_KEY, name); return true; } catch (e) { return false; } };
+  // the switch from the menu: remembered, and the page loaded again in it (a ?profile= dropped, or it would win)
+  P.expSwitch = name => {
+    if (!P.expSet(name)) return false;
+    try {
+      const L = W.location, q2 = (L.search || '').replace(/([?&])profile=(phone|desktop)(&|$)/, (x, a, b) => (b ? a : '')).replace(/[?&]$/, '');
+      if (q2 !== (L.search || '')) L.replace(L.pathname + q2 + (L.hash || '')); else L.reload();
+    } catch (e) { return false; }
+    return true;
+  };
   let q = '';
   try { q = (W.location && W.location.search) || ''; } catch (e) {}
   const m = /[?&]profile=(phone|desktop)(&|$)/.exec(q);
   if (m) P.set(m[1], '?profile=' + m[1]);
+  else if (P.expGet() === 'phone') P.set('phone', 'the player chose ' + P.EXP.phone + ' (' + EXP_KEY + ')');
 })();

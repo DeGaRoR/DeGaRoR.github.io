@@ -46,7 +46,14 @@ const BUILDS = ['cub', 'jodel', 'metal', 'floats', 'twinFloats'];
 // last bits of a sine, by design (GATE DMGDETERMINISM). The 172 runs it: set 4 m up at 30 m/s it meets the GROUND on its
 // nose leg before the trunk (GATE DMGWRECK's trunk-0, 8 Dec); the Cub meets the trunk in the air and its rows stand.
 // Was: metal-t25 on/off d6723680defb/aea50092b484, metal-t0 390b95d024b3/97c68a72f870.
-const BASE = { 'cub-t25-on': '3980ffef0633', 'cub-t25-off': '5cf495852b9a', 'cub-t0-on': '5c79c5f643b4', 'cub-t0-off': 'aaa8a6439dc3', 'metal-t25-on': 'afc6683be9f2', 'metal-t25-off': '57c94f341794', 'metal-t0-on': '5a88b36e2779', 'metal-t0-off': '16863cc26460' };
+// RE-PINNED 22 Dec 2026 (REDS, hp-test-3; A0: "confirm each pin's reference is the old stepping ... re-pin with that written
+// reason"): all 8 -> AEROSTEP's core (PHYSICS_V 11: perf-aerostep-3 746863de5, the air's forces every 3rd substep in the air,
+// every substep on the ground). Why: these digests hash the whole flown physics and AEROSTEP changes every airborne step by
+// design. PROVEN: the same tree with the old stepping forced (FLYDIY_AEROSTEP = 1, a NODE_OPTIONS preload) flies all 8 to the
+// old pins exactly (W7 reds-hp3t-k1 and W10 reds-hp3-1 K=1: GATE DMGFABRIC PASS), so nothing else moved them; the new values
+// are W6 reds-hp3t2-k3's (built b84c8a8a5702). Section 5's intent is now also held on ONE core (the rows below the table:
+// ties on or disabled fly the same bits) - green on both cores. Was: 'cub-t25-on': '3980ffef0633', 'cub-t25-off': '5cf495852b9a', 'cub-t0-on': '5c79c5f643b4', 'cub-t0-off': 'aaa8a6439dc3', 'metal-t25-on': 'afc6683be9f2', 'metal-t25-off': '57c94f341794', 'metal-t0-on': '5a88b36e2779', 'metal-t0-off': '16863cc26460'
+const BASE = { 'cub-t25-on': '6bac9423cb69', 'cub-t25-off': 'edf1b40a2b4e', 'cub-t0-on': '5e2498b7046e', 'cub-t0-off': '746f4266876a', 'metal-t25-on': '7d416245bada', 'metal-t25-off': '89590b42ae30', 'metal-t0-on': 'b094394c649b', 'metal-t0-off': '601d02d202ed' };
 const CRASH = [['cub', 'trunk25'], ['cub', 'trunk0'], ['jodel', 'trunk25'], ['metal', 'trunk0']];
 const KIND = { cub: 'fabric', jodel: 'fabric', metal: 'sheet', floats: 'sheet', twinFloats: 'fabric' };
 
@@ -130,6 +137,8 @@ if (argv[0] === '--child') {
       o[k + '-' + nm + '-off'] = L.atTrunk(k, Object.assign({ elastic: true }, oo)).hash;
       o[k + '-' + nm + '-offTies'] = L.lastRun.sim.coverTies() ? -1 : 0;   // (damage off: no tie store at all)
       { const C = L.core(), was = C.GEN_COVER.on; C.GEN_COVER.on = false; o[k + '-' + nm + '-noTies'] = L.atTrunk(k, Object.assign({}, oo)).hash; C.GEN_COVER.on = was; }
+      // (hp-test-2, REDS 22 Dec: the same run with damage OFF and the ties disabled - section 5 on ONE core, beside the frozen table)
+      { const C = L.core(), was = C.GEN_COVER.on; C.GEN_COVER.on = false; o[k + '-' + nm + '-offNoTies'] = L.atTrunk(k, Object.assign({ elastic: true }, oo)).hash; C.GEN_COVER.on = was; }
     }
     out.h = o;
   } else if (what === 'hop') {
@@ -209,6 +218,11 @@ const yes = (ok, msg) => { checks++; if (!ok) fails++; console.log('  ' + (ok ? 
       // with damage ON: the base's bits where no covered panel parts (no tie made); else the ties changed the run - say so
       const on = h[k + '-' + nm + '-on'], tied = h[k + '-' + nm + '-onTies'];
       yes(h[k + '-' + nm + '-noTies'] === BASE[k + '-' + nm + '-on'], k + ' ' + nm + ': damage ON with the ties disabled (GEN_COVER.on = false) - the base\'s physics, its bits (' + h[k + '-' + nm + '-noTies'] + ')');
+      // SECTION 5 ON THE SAME CORE (hp-test-2, REDS 22 Dec; A0: "make the gate compare on the same core"): FABRIC's absence
+      // is the ties disabled on THIS tree (the base's own definition, above), so the two rows below hold the section's intent
+      // whatever the flown physics is - the frozen table beside them still says nothing else moved since its pin
+      yes(h[k + '-' + nm + '-off'] === h[k + '-' + nm + '-offNoTies'], k + ' ' + nm + ': damage OFF - the ties on or disabled fly the same bits on this core (' + h[k + '-' + nm + '-off'] + ' / ' + h[k + '-' + nm + '-offNoTies'] + ')');
+      if (!tied) yes(on === h[k + '-' + nm + '-noTies'], k + ' ' + nm + ': damage ON, no covered panel parted - the ties on or disabled fly the same bits on this core (' + on + ' / ' + h[k + '-' + nm + '-noTies'] + ')');
       if (tied) console.log('    ' + k + ' ' + nm + ', damage ON: ' + tied + ' ties made - the run is its own (' + on + ', the base ' + BASE[k + '-' + nm + '-on'] + ')');
       else yes(on === BASE[k + '-' + nm + '-on'], k + ' ' + nm + ': damage ON, no covered panel parted - the base\'s bits (' + on + ')');
     } }

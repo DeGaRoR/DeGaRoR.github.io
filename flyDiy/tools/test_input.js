@@ -318,6 +318,39 @@ ck('head axes exist for the tracker that is not wired yet (six, pass-through)',
   }
   const R = API.make({}); R.importJSON(I.exportJSON());
   ck('HOTAS-2: the switch flag survives the profile round trip', R.bound('lightLand').some(b => b.sw === 1) && R.bound('flapSetDown').some(b => b.sw === 1));
+  // A0-SKIS (22 Dec, WS-247's third report - the user: "the keyboard/HOTAS bindings nor the inside control to work"). In the
+  // page (the 1060) the key, the cockpit's box and a bound button all moved the Carbon Cub's skis; what failed was (a) a press
+  // under the autopilot after the pilot had moved the skis itself (it taxis on its wheels, lowers them at the hold): the
+  // stale hand flipped to what the skis were already doing - nothing happened; (b) a Warthog's two-position toggle bound to
+  // the selector fired only on its ON flip, out of step every other time
+  {
+    const S = mk(); let sel = 0; S.skiFrom(() => sel);
+    S.fire('ski'); runN(S, 2);
+    ck('A0-SKIS: the wheel-skis key, the skis up -> DOWN (1)', S.ski() === 1);
+    sel = 1; S.fire('ski'); runN(S, 2);
+    ck('A0-SKIS: ...pressed again, the skis down -> UP (0)', S.ski() === 0);
+    sel = 0; S.fire('ski'); runN(S, 2); sel = 0;   // the hand now says DOWN (1); the autopilot takes them UP itself
+    S.fire('ski'); runN(S, 2);
+    ck('A0-SKIS: a press flips from where the aeroplane has them, not the stale hand (the AP took them UP: one press = DOWN)', S.ski() === 1);
+    const T = mk(); T.skiFrom(() => 0); runN(T, 2); T.press('Digit0', true); T.press('Digit0', false); runN(T, 2);
+    ck('A0-SKIS: a tap of 0 shorter than a frame (down and up between two updates: 15-20 fps, a hitch) still moves the skis, once', T.ski() === 1);
+    const fT = []; T.press('Digit0', true); for (let i = 0; i < 3; i++) fT.push(...T.update(1 / 60).fired); T.press('Digit0', false); for (let i = 0; i < 3; i++) fT.push(...T.update(1 / 60).fired);
+    ck('A0-SKIS: ...and a key held over frames is still one press (no second fire from the latch)', fT.filter(x => x === 'ski').length === 1);
+    const dn = I.ACTIONS.find(a => a.id === 'skiDown'), upA = I.ACTIONS.find(a => a.id === 'skiUp'), sk = I.ACTIONS.find(a => a.id === 'ski');
+    ck('A0-SKIS: the HOTAS set steps wheel-skis DOWN / UP exist, no default key, in Gear & brakes; the selector\'s switch ends are them',
+       !!dn && !!upA && !dn.keys && !upA.keys && dn.pg === 'gearBrakes' && upA.pg === 'gearBrakes' && !!sk && !!sk.sw && sk.sw.on === 'skiDown' && sk.sw.off === 'skiUp');
+    const Y = mk(), pd = { id: pad.id, axes: [0, 0, 0, 0], buttons: Array.from({ length: 32 }, () => ({ pressed: false })) }, sy = () => [pd], yk = API.deviceKeys([pd])[0];
+    runN(Y, 2, sy()); Y.skiFrom(() => Y.ski());
+    Y.setBinding('ski', { dev: yk, type: 'button', index: 12, sw: 1 });
+    Y.setBinding('skiUp', { dev: yk, type: 'button', index: 13 });
+    runN(Y, 2, sy());   // (the switch seen OFF first: a switch ON at first sight only records)
+    pd.buttons[12].pressed = true; runN(Y, 3, sy());
+    ck('A0-SKIS: a maintained switch on the selector turned ON -> DOWN', Y.ski() === 1);
+    pd.buttons[12].pressed = false; runN(Y, 3, sy());
+    ck('A0-SKIS: ...turned OFF -> UP (in step with the switch, every time)', Y.ski() === 0);
+    pd.buttons[12].pressed = true; runN(Y, 3, sy()); pd.buttons[13].pressed = true; runN(Y, 3, sy());
+    ck('A0-SKIS: a push button on wheel-skis UP sets them up whatever they were', Y.ski() === 0);
+  }
 }
 
 // HOTAS-FIX-1 (A0 3 Dec: "differential power on a twin (the DC-3's hand-taxi) can't be reached from a keyboard"): the

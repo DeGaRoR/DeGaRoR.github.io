@@ -15,6 +15,16 @@
 //   PAGE's figure (GATE JOINPARITY's capture), where it built 470.666 since REAL-CANON - its tank 50 L, its masses
 //   ~0.1 % lighter, Vs 18.97 -> 18.95 m/s. A correction, blessed as it stands. Every other sheet and every other flown
 //   step is L40K's base to the bit.
+//   RE-BLESSED 22 Dec (ENGINE ROWS, the user's ENGINE MASS = DRY ruling, 21 Dec: an engine row is the dry engine without its
+//   starter and alternator, those are the electrical ledger's): THREE BUILDS, ONE CAUSE - cessnaMetal (1) and cessnaFloatsWOrks
+//   fly the O-540-B2C5 (now 402 - 30 lb = 168.7 kg), superpetrel_V4_1 the Rotax 912 iS (63.6 - 4.4 = 59.2 kg). Master 28eb53644
+//   was green on this gate in the same box run; the three records re-taken from engrows-2 0a27304f3, every other record kept.
+//   RE-BLESSED 22 Dec (2) (hp-test-3 cut 579fb232f; ENGINE ROWS for A0): cessnaMetal (1) and cessnaFloatsWOrks only - the two O-540
+//   builds carry TWO changes, measured apart on three trees (/_tmp/engrows/hp3/probe2.js): width-1-2/-3's O-540 preset alone (master
+//   rows, fe7c6c7bc) moves their def / sheet / steps with the mass unchanged (887.66 / 951.33 kg), and the dry O-540 row on top
+//   (176 -> 168.7 kg: 877.84 / 941.44 kg, CG x 0.645 -> 0.657 / 0.653 -> 0.665) gives the cut's bits exactly; engrows-1 9aaa36142
+//   and the cut are identical to the bit (aerostep and the rest of the hp content move neither). The 0a27304f3 bless predated
+//   the width merge. superpetrel_V4_1 and every other record unchanged.
 //
 //  1 ABSENT IS AS TODAY: seven builds without skis (the validated six and the Carbon Cub) build the def, the shakedown
 //    sheet and 300 flown steps of the core before the skis, to the bit (tools/_skis_bytes.js, a process a build;
@@ -316,6 +326,31 @@ async function main() {
     const mu = C.GROUND_SKI_MU;
     ok(mu[8] === C.GROUND_SOFT[8].ski && mu[9] === C.GROUND_SOFT[9].ski && !C.GROUND_SOFT[11].skis && !C.GROUND_SOFT[12].skis && C.GROUND_SOFT[9].skis === 1,
        'the sole slides on GROUND_SKI_MU (the snow rows are GROUND_SOFT\'s own); no ski row on the mud (no ski belongs there: its selector stays up)');
+  }
+  // 10 (A0-SKIS, 22 Dec - WS-247's third report, the user: "not seeing skis move on the wheel/ski combo"): the selector
+  // worked in the page (the key, the cockpit's box, a HOTAS button: flown on the 1060), but a Cub's skis took the PC-6's
+  // 15 s for 9 cm, nothing said they were moving, and the readouts kept the ground's load in the air
+  console.log('10 THE WHEEL-SKIS ANSWER THE PLAYER (the cycle by the kit\'s size, the cell that says it, the air clean)');
+  {
+    const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const dCC = defOf(ccSpec), dPC = defOf(pcSpec), tC = dCC.parts.ski.time, tP = dPC.parts.ski.time;
+    ok(dCC.parts.ski.kind === 'retract' && tC >= 3.5 && tC <= 6 && tP === 15,
+       `the cycle by the kit's size: the Carbon Cub's wheel-skis in ${tC && tC.toFixed(2)} s (3.5-6), the PC-6's ${tP} s (unchanged)`);
+    ok(!/o\.time = 15/.test(read('tools/_cage_join.js')), 'the join writes no fixed 15 s cycle into gear.ski (the kit\'s own, 29c_ski cycle)');
+    // the air: a settled Cub lifted clear of the ground - nothing touches, the ski hangs on its check cable
+    const s = settle(dCC, softWorld(null)), n = s.p.length / 3;
+    for (let i = 0; i < n; i++) s.p[i * 3 + 1] += 3000;
+    for (let k = 0; k < 120; k++) s.step(1 / 60);
+    const inc = dCC.parts.ski.inc * Math.PI / 180, pM = s.out.skiPitch.slice(0, 2);
+    ok(s.out.skiLoad.every(v => v === 0) && s.out.skiSink.every(v => v === 0),
+       `in the air the skis carry nothing: skiLoad ${JSON.stringify(s.out.skiLoad.map(v => +v.toFixed(1)))}, skiSink ${JSON.stringify(s.out.skiSink.map(v => +v.toFixed(3)))}`);
+    ok(pM.every(v => Math.abs(v - inc) < 0.01), `...and the main skis hang at the rigged incidence (${(inc * 180 / Math.PI).toFixed(1)} deg): ${pM.map(v => (v * 180 / Math.PI).toFixed(1)).join(', ')} deg`);
+    const app = read('src/viewer/app.js'), body = read('src/viewer/body.html');
+    ok(/function hudSki\(\)/.test(app) && /'skis coming down '/.test(app) && /'skis going up '/.test(app) && /hudSki\(\);/.test(app) &&
+       /d0 === 'ski' \? !hudSkiOn/.test(app) && /data-i="ski" hidden><b id="r-ski">/.test(body) && /id="r-skiU"/.test(body),
+       'the PFD\'s wheel-skis cell: amber while they move, green down, the line "skis coming down 40 %" (app.js hudSki, body.html r-ski)');
+    ok(/INP\.skiFrom\(\(\) => \{ const c = sim && sim\.ctl, o = sim && sim\.out;\s*return c && \(c\.ski === 0 \|\| c\.ski === 1\) \? c\.ski/.test(app),
+       'a press flips from the aeroplane\'s selector (ctl.ski: the hand\'s or the autopilot\'s), not the hand\'s stale last value');
   }
   console.log(fails ? `GATE ${ID}: FAIL (${fails})` : `GATE ${ID}: PASS`);
   process.exitCode = fails ? 1 : 0;

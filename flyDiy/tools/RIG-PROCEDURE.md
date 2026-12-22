@@ -64,6 +64,42 @@ Read this before you write or arm any rig. It collects every trap that cost a sl
   - Self-test: GATE PAGERIG (node, in the battery). The page half is `node tools/_pagerig_check.js --gpu --out <dir>`, by hand in a GPU slot.
 - The rig it came from: LOOK-1's `rig_wabk.js` (13 Nov), in that session's scratchpad. Use it only for its measurements (flicker, clips), never as a template.
 
+### 5b. A browser gate on another machine's GPU (the 1060 desktop; A0, 22 Dec)
+- One switch: `FLYDIY_REMOTE_CHROME=<name | host:port>`, e.g. `1060`. Unset, nothing changes. Set, `page_rig.js` and `plane_shot.js` (so BETA, GARAGETAPS and every other gate that runs plane_shot) spawn no Chrome. They drive the remote machine's Chrome instead (`tools/remote_chrome.js`).
+- What happens in a remote run:
+  - THE HOSTS FILE `D:/Dev/flydiy-notes/remote_hosts.json` is UNTRACKED: home addresses never go in the repo.
+    - It holds the box's LAN address and each machine's Chrome address and serving port: `{ "box": "<box ip>", "machines": { "1060": { "chrome": "<ip>:9223", "port": 8126 }, "hp": { ... 8127 } } }`.
+    - A name needs it. Without it the run stops with a clear error, never a guess.
+  - The page is served from this box with `_serve.js` on the machine's port (every interface), at `http://<box>:<port>`.
+  - The run opens its OWN tab (`/json/new`), brings it to the front, and accepts any "Leave site?" dialog on it.
+  - At the end it closes ONLY that tab, and never the remote's last one: a Chrome whose last tab closes quits, and the user must relaunch it. It never sends `Browser.close` and never kills anything there.
+- The 1060 desktop: name `1060` in the hosts file. Its Chrome is started by the user with its own profile.
+- Run a gate on it under a plain weight-1 CPU token, never a box `--gpu` token. No browser runs on the box, so `CPU_WEIGHT=1` is true here; without it cpu_token refuses a browser gate as a software browser:
+  `CPU_WEIGHT=1 bash D:/Dev/flydiy-notes/cpu_token.sh run <NAME> -- env FLYDIY_REMOTE_CHROME=1060 node tools/run_gates.js --no-build --jobs=1 --only=BETA`
+- THE LOCK: one remote run at a time per machine, `D:/Dev/flydiy-notes/remote_gpu_1060.lock` (`remote_gpu_hp.lock` for the HP).
+  - Any file there holds it, even one written by hand (an owner line, maybe no pid).
+  - A run waits for it (up to `FLYDIY_REMOTE_WAIT` s, default 3600), takes it with owner/pid/start, and removes only its own.
+  - A lock older than 30 min is stale and is taken over.
+  - Benchmarking or profiling the 1060 by hand: write the lock file first.
+- The origin: a LAN `http://` address is a secure context only if the remote Chrome names it in `--unsafely-treat-insecure-origin-as-secure`. The run logs `isSecureContext`. Without it there is no service worker and no `crypto.subtle`.
+- Numbers from a remote machine compare only with that machine: never with the box, never across builds without a same-day base on the same machine.
+- A remote run's Chrome keeps its profile. Each load first clears the rig's own origin (`Storage.clearDataForOrigin`, only `http://<box>:<port>`), which stands in for a fresh profile.
+- The remote tab is a rig to the game (`Emulation.setAutomationOverride`, so `navigator.webdriver` is true on that tab only). `welcome.js` skips the Welcome card and the mode menu only for a rig or localhost. Without it PAGERIG waited 420 s on the Welcome card.
+- FILES: Chrome there cannot read a box path. `DOM.setFileInputFiles` with `D:/...` reads nothing on the 1060, and the page keeps its Cub (22 Dec, the angled-leg fork).
+  - The one rig path that feeds a file is `plane_shot.js --build` (the fleet's Import, `#gFile`). In remote mode it builds the File in the page from the file's text (DataTransfer + a change event, the same user door).
+  - It then FAILS the run if the rows that differ from the page's previous card did not move.
+  - `page_rig.js` feeds no file: seeds, init scripts and probes travel as text, and the media come over HTTP.
+  - A new rig that feeds a file must do the same.
+- RECIPE: run a gate of YOUR branch on the 1060.
+  - The 8125 server (A0's preview of A0's worktree) is NOT used. A remote run serves the tree it is started from, on 8126.
+  1. In your own worktree, at your built commit, lay the remote tools over it, uncommitted (they are on `origin/claude/a0-remote-gpu` until it lands):
+     `git fetch origin claude/a0-remote-gpu && git checkout FETCH_HEAD -- flyDiy/tools/remote_chrome.js flyDiy/tools/page_rig.js flyDiy/tools/plane_shot.js`
+     First check that your `page_rig.js` / `plane_shot.js` equal master's: `git diff origin/master -- flyDiy/tools/page_rig.js flyDiy/tools/plane_shot.js` is empty.
+  2. Wait for the lock: `cat D:/Dev/flydiy-notes/remote_gpu_1060.lock` is absent. The run would wait for it too, but it would hold a box token while it waits.
+  3. From `flyDiy/`: `CPU_WEIGHT=1 bash D:/Dev/flydiy-notes/cpu_token.sh run <YOUR-LANE>-REMOTE -- env FLYDIY_REMOTE_CHROME=1060 node tools/run_gates.js --no-build --jobs=1 --only=BETA`
+  4. Afterwards: `git checkout HEAD -- flyDiy/tools/page_rig.js flyDiy/tools/plane_shot.js && rm flyDiy/tools/remote_chrome.js` (the overlay never goes into your commits).
+  - Reference: BETA on a0a9a5928 (22 Dec) took 83.7 s on the 1060 and 248 s on the box, with the same single red.
+
 ## 6. Results
 - Pictures for the user go to the flydiy-notes evidence folder, never only to Temp. Sent inline.
 - Put the eye/where in your JSON, and check it before comparing before/after.

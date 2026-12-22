@@ -494,6 +494,14 @@ const GATES = [
   // is still this physics' answer, else computed again) to the bit; the store (IndexedDB) - a record's checks, the round
   // trip (in headless Chromium when Playwright is here: a second page load stamps from it in under 50 ms). Two at once
   { id: 'DMGCERTCOST', file: '_dmg_certcost_check.js', tier: 'core', weight: 2, wall: 300 },
+  // WS-457 (the user 22 Dec: "the camera still 'sees' a hangar hitbox"): the Workshop's test flight holds nothing of the full world
+  { id: 'WORKSHOP', file: '_workshop_check.js', tier: 'core', wall: 20 },
+  // WS-455 (the user 22 Dec: "the phone experience is not a graphic setting, but the whole experience"): the light experience
+  // offered on the welcome below the full game's minimum, switched either way from GRAPHICS, out of the full game's rungs
+  { id: 'EXPERIENCE', file: '_experience_check.js', tier: 'core', wall: 20 },
+  // WS-453 (the user's EliteBook, 22 Dec: the first flight at 27 % of real time while the certificate ran 270 s beside it):
+  // the certificate held between its cases while the flight is behind real time (app.js certPace, bench_worker.js 'pace')
+  { id: 'CERTPACE', file: '_certpace_check.js', tier: 'core', wall: 20 },
   // G1883-G1884 (DMG-WINDBREAK): the 3 m/s taxi into a trunk IN A WIND breaks no engine mount - the page's staging (settled in
   // the wind, 3 m/s, the throttle shut, a trunk 6 m ahead) in steady winds 0-10 m/s from 12 directions on the Cub, the Jodel
   // and the metal Cessna, the page's own wind (steady and the climate's gust field), the floatplanes on the water; the
@@ -1863,7 +1871,9 @@ function printGate(g, results) {
     console.log(`(shard partition disagrees: ${parts.map(p => p ? `${p.k}/${p.K}` : 'none').join(' ')} — a heavy job was dropped or flown twice)`);
   }
   const secs = results.reduce((m, r) => Math.max(m, +r.secs), 0).toFixed(1);
-  return { pass, skipped, secs, shards: results.length };
+  // (the user, 20 Dec 2026) a gate with a PARKED row says so in the summary: the row is measured and printed, and fails nothing
+  const parked = results.reduce((s, r) => s + +((/^PARKED ROWS: (\d+)/m.exec(r.stdout || '') || [0, 0])[1]), 0);
+  return { pass, skipped, secs, shards: results.length, parked };
 }
 
 (async () => {
@@ -1904,7 +1914,7 @@ function printGate(g, results) {
   console.log('\n──────── summary ────────');
   for (const g of selected) {
     const d = done.get(g.id);
-    console.log(`${g.id.padEnd(9)} ${d.skipped ? 'SKIP' : d.pass ? 'PASS' : 'FAIL'}  ${d.secs.padStart(6)} s${d.shards > 1 ? `  [${d.shards} shards]` : ''}`);
+    console.log(`${g.id.padEnd(9)} ${d.skipped ? 'SKIP' : d.pass ? 'PASS' : 'FAIL'}  ${d.secs.padStart(6)} s${d.shards > 1 ? `  [${d.shards} shards]` : ''}${d.parked ? `  [${d.parked} row${d.parked > 1 ? 's' : ''} PARKED]` : ''}`);
     if (!d.pass) anyFail = true;
   }
   const total = selected.reduce((s, g) => s + Number(done.get(g.id).secs), 0).toFixed(1);

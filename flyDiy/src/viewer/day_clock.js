@@ -183,6 +183,9 @@ var DAY_CLOCK = (function () {
         }
       }
       // ?wind= / ?storm= last of all, so a link wins over the pref and over ?day=
+      // WS-456 (the user, 22 Dec: "Ensure this world has 0 kt wind by default for the test flights"): the phone / Workshop test field starts
+      // in still air (whatever the pref or the game's day carried); a ?wind= link, just below, still wins
+      if (W && W.FIELD_VIEW && W.FIELD_VIEW.on(w)) w.setDay({ wind: null });
       const wx = weatherFromUrl();
       if (wx) {
         if (wx.storm && wx.storm.inH != null) wx.storm = { at: day.utc + wx.storm.inH * 3600, intensity: wx.storm.intensity };

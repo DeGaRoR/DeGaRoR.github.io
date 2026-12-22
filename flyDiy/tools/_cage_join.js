@@ -85,6 +85,29 @@ const CAGE_JOIN_ENGINES = {
   'P&W PT6A-114A': 'pt6a114a_hartzell3',
   'P&W PT6A-34': 'pt6a34_hartzell4',
   'P&W PT6A-27': 'pt6a27_hartzell3',   // (12 Nov, FIT-PROCEDURE: the PC-6's)
+  // THE ENGINE ROWS (WS-426, 22 Dec 2026): the top-10 presets, each on its own registry row
+  'rotax 912 ULS': 'rotax912uls_3blade',
+  'continental C85': 'c85_wood',
+  'continental C90': 'c90_wood',
+  'lycoming O-235': 'o235_mccauley',
+  'lycoming O-360': 'o360_sensenich',
+  'CubCrafters CC363i': 'cc363i_catto',
+  'lycoming AEIO-360': 'aeio360_mt3',
+  'lycoming IO-390': 'io390_hartzell',
+  'lycoming IO-540 230 hp': 'io540ab_hartzell3',
+  'lycoming IO-540 260 hp': 'io540d_hartzell3',
+  'lycoming IO-540 300 hp': 'io540k_hartzell3',
+  'lycoming AEIO-540': 'aeio540_mt3',
+  'lycoming AEIO-580': 'aeio580_mt4',
+  'continental IO-360 six': 'io360c_mccauley',
+  'Ivchenko AI-14RA': 'ai14ra_us122',
+  'PZL ASz-62IR': 'asz62ir_aw4',
+  'Warner Scarab': 'scarab_wood',
+  'Warner Super Scarab 165': 'superscarab165_wood',
+  'P&W PT6A-20': 'pt6a20_hartzell3',
+  'P&W PT6A-135A': 'pt6a135a_hartzell3',
+  'P&W PT6A-140': 'pt6a140_hartzell3',
+  'P&W PT6A-25C': 'pt6a25c_hartzell3',
 };
 
 // G132: THE DRAWN BLADE IS THE PHYSICS' AUTHOR. cw_material indexes the cowl
@@ -631,7 +654,7 @@ function cageJoinSpec(P, M, T) {
                     skin: r3(d.skin), skinL: r3(d.skinL), beam: r3(d.beam), notchAt: r3(d.notchAt), mat: d.mat === 'carbon' ? null : d.mat,
                     ped: null, prot: null, drop: null, time: null, third: null };
         if (d.kind === 'plain') o.ped = r3(d.h); else o.prot = r3(d.prot);
-        if (d.kind === 'retract') { o.drop = r3(d.drop); o.time = 15; }
+        if (d.kind === 'retract') o.drop = r3(d.drop);   // (the cycle: 29c_ski's, by the kit's size - A0-SKIS 22 Dec; was a fixed 15 s)
         const t = SKd.find(u => u.kind === 'T');
         if (t) o.third = { L: r3(t.dims.L), W: r3(t.dims.W), tip: r3(t.dims.tip), at: r3(t.dims.at), skin: r3(t.dims.skin), skinL: r3(t.dims.skinL), ...(t.dims.kind !== 'plain' ? { prot: r3(t.dims.prot) } : {}) };
         spec.gear.ski = o;
