@@ -1,0 +1,9 @@
+== node flyDiy/tools/build.js (not committed)
+tools/flight_core.js (5258.6 KB), index.html (21329.9 KB), dev.html (153.6 KB), career_core.17fcaf6d.js (687.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build fe1d18ca0c0d (496 named inputs), 4432 ms
+## build exit 0 (17:16:12Z -> 17:16:17Z)
+== mkdir -p ci/dc3v3-rb3/out && real_check dc3r --quick --quiet --json=ci/dc3v3-rb3/out/dc3r_quick.json
+[dc3r] done in 104 s
+## exit 0 (17:16:17Z -> 17:18:01Z)
+== real_check dc3r --quick --quiet --json=ci/dc3v3-rb3/out/dc3r_quick2.json
+[dc3r] done in 61 s
+## exit 0 (17:18:01Z -> 17:19:02Z)

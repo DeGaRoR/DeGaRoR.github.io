@@ -1,0 +1,9 @@
+job dc3v3-rb3 (from A0 Integration)
+ref claude/a0-dc3-v3 = 13aab4ff0cac0e1ac5d47a9f99c561217656969b
+HEAD 13aab4ff0cac0e1ac5d47a9f99c561217656969b
+HEAD check: match
+start 2026-12-22T17:16:12Z
+end 2026-12-22T17:19:02Z
+build: node flyDiy/tools/build.js -> exit 0, build fe1d18ca0c0d (not committed)
+cmd: mkdir -p ci/dc3v3-rb3/out && node flyDiy/tools/real_check.js dc3r --quick --quiet --json=ci/dc3v3-rb3/out/dc3r_quick.json && node flyDiy/tools/real_check.js dc3r --quick --quiet --json=ci/dc3v3-rb3/out/dc3r_quick2.json  (from the repo root, nice 5, on WORKER-5's machine beside pl-aero-g1)
+nproc 4; node v22.23.5
