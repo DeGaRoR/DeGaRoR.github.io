@@ -19,7 +19,7 @@
 //   WS-489  the opening rows every pit shares (cut, decking, coaming, screens) show for a 4th passenger bay opened
 //           alone - they read the cockpit and bays 1-3 only
 //
-//   node tools/_bugbatch_check.js [--only ws006,ws008,ws009,ws035,ws047,ws489] [--verbose]
+//   node tools/_bugbatch_check.js [--only ws006,ws008,ws009,ws035,ws047,ws489,ws519] [--verbose]
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -305,6 +305,54 @@ if (want('ws035')) {
     const d0 = topRise(p0, true) - topRise(p0, false), dR = topRise(pR, true) - topRise(pR, false);
     verdict('WS-035: ' + key + ': top rounding 0.8 sweeps the screen\'s ends down', isFinite(dR) && dR > d0 + 0.05,
       'middle-over-ends ' + (isFinite(d0) ? d0.toFixed(3) : '-') + ' -> ' + (isFinite(dR) ? dR.toFixed(3) : '-'));
+  }
+}
+
+// ---- WS-519: a following scoop's depth into the fuselage -----------------------------------------------------------
+// the user (22 Dec): "the useful distance from axis is disabled when I choose for the chin to follow the profile ... I
+// can't set how deep it gets into the fuselage". A scoop that rides the bottom line took its height from the line, so
+// the distance from the axis moved nothing. scoopDepth (a share of the scoop's half-height inside the skin) now sets it.
+// The page: following, the depth row shows in the distance row's place; not following, the distance row as it was. The
+// geometry, on two saved cards whose scoop follows: absent draws the bytes it drew (the third, h/3); 1/3 set draws the
+// same within a micron; a deeper value moves the chin scoop up into the body, a shallower one down; not following, the
+// depth moves nothing
+if (want('ws519')) {
+  console.log('WS-519 a following scoop\'s depth into the fuselage');
+  const rowsOf = new Map(); const wk = a => { if (!Array.isArray(a)) return; if (typeof a[0] === 'string' && a.length >= 5 && typeof a[2] === 'number') { rowsOf.set(a[0], a); return; } for (const x of a) wk(x); };
+  wk(W.CAGE_PAGE.groupsOverride);
+  const optOf = k => { const r = rowsOf.get(k); return r ? (r.find((x, i) => i >= 5 && x && typeof x === 'object' && !Array.isArray(x)) || {}) : null; };
+  const shows = (k, P) => { const o = optOf(k); return !!o && (!o.when || !!o.when(P)); };
+  const fol = { cw_cowlOn: 1, cw_scoopOn: 1, cw_scoopFollow: 1 }, str = { cw_cowlOn: 1, cw_scoopOn: 1, cw_scoopFollow: 0 };
+  verdict('WS-519: following, the depth row shows and the distance row (which moves nothing there) does not',
+    shows('cw_scoopDepth', fol) && !shows('cw_scoopDrop', fol), 'depth ' + shows('cw_scoopDepth', fol) + ', distance ' + shows('cw_scoopDrop', fol));
+  verdict('WS-519: not following, the distance row as it was and no depth row',
+    shows('cw_scoopDrop', str) && !shows('cw_scoopDepth', str), 'distance ' + shows('cw_scoopDrop', str) + ', depth ' + shows('cw_scoopDepth', str));
+  const oD = optOf('cw_scoopDepth');
+  verdict('WS-519: the depth row reads the third while the key is absent', !!oD && Math.abs(+oD.absent - 1 / 3) < 1e-12, 'absent ' + (oD && oD.absent));
+  const CW = W.COWL_GEN, T3 = W.THREE;
+  for (const rel of ['builds/cessna172r_2026-11-08.json', 'builds/candidates/carbon_cub_ss.json']) {
+    const key = path.basename(rel, '.json'), cage = C2.cageFromSpec(specOfFile(rel));
+    const keep = Object.assign({}, CW.P);
+    for (const k of Object.keys(cage)) if (k.startsWith('cw_') && CW.P[k.slice(3)] !== undefined) CW.P[k.slice(3)] = cage[k];
+    const shot = (depth, follow) => {
+      if (depth === undefined) delete CW.P.scoopDepth; else CW.P.scoopDepth = depth;
+      CW.P.scoopOn = 1; CW.P.scoopFollow = follow; CW.prepareLid(); CW.prepareMesh();
+      const g = new T3.Group(), m = new T3.MeshBasicMaterial();
+      CW.buildScoop(g, { skin: m, inner: m, dark: m, host: m });
+      const pos = g.children[0].geometry.attributes.position.array;
+      let ys = 0; for (let i = 1; i < pos.length; i += 3) ys += pos[i];
+      return { y: ys / (pos.length / 3), bytes: Array.from(pos).join(',') };
+    };
+    const a = shot(null, 1), u = shot(undefined, 1), t = shot(1 / 3, 1), d = shot(1, 1), z = shot(0, 1);
+    const top = !!+CW.P.scoopTop, up = top ? -1 : 1;
+    verdict('WS-519: ' + key + ': absent draws the scoop it drew, and a third set draws the same', a.bytes === u.bytes && Math.abs(t.y - a.y) < 1e-6,
+      'absent = deleted ' + (a.bytes === u.bytes) + ', third ' + (t.y - a.y).toExponential(1) + ' m');
+    verdict('WS-519: ' + key + ': deeper moves the scoop into the body, shallower out of it', up * (d.y - a.y) > 0.002 && up * (z.y - a.y) < -0.001,
+      'mean y ' + a.y.toFixed(4) + ', depth 1 ' + (d.y - a.y >= 0 ? '+' : '') + (d.y - a.y).toFixed(4) + ', depth 0 ' + (z.y - a.y).toFixed(4) + ' m');
+    const s0 = shot(null, 0), s1 = shot(1, 0);
+    verdict('WS-519: ' + key + ': not following, the depth moves nothing', s0.bytes === s1.bytes, s0.bytes === s1.bytes ? 'same bytes' : 'differs');
+    for (const k of Object.keys(CW.P)) if (!(k in keep)) delete CW.P[k];
+    Object.assign(CW.P, keep);
   }
 }
 

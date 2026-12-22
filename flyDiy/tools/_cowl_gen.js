@@ -73,7 +73,7 @@ const P={
   // "very often there is a cut in the cowl at the bottom aft part, so that the exhaust can go through ... they make
   // the cowl a bit bigger at the bottom, so that there is a gap there"). All off (0) by default: every cowl drawn
   // before them is drawn to the bit.
-  exitGap:0, exitSpan:140, exitLen:0.45, exitHold:0, keelShoulder:null, keelRound:null, keelLevel:0, deckLevel:0, deckFall:0, deckShoulder:null, deckRound:null, scoopFollow:0, scoopHold:0, scoopWFit:0, scoopTaperH:1, scoopTaperW:1, exRampH:0.04, exCut:0, exCutSpan:50, exCutLen:0.12, exCutAz:270,
+  exitGap:0, exitSpan:140, exitLen:0.45, exitHold:0, keelShoulder:null, keelRound:null, keelLevel:0, deckLevel:0, deckFall:0, deckShoulder:null, deckRound:null, scoopFollow:0, scoopDepth:null, scoopHold:0, scoopWFit:0, scoopTaperH:1, scoopTaperW:1, exRampH:0.04, exCut:0, exCutSpan:50, exCutLen:0.12, exCutAz:270,
   // PROPER-COWLS: the side gills (the Carbon Cub's): off by default
   // PROPER-COWLS: a radial's helmets as the engine draws them - how many (0 = lobeN) and every other one's station (a
   // two-row radial's rear row; null = lobeT)
@@ -1112,6 +1112,8 @@ function fan(ring,center,flip,skip){
 }
 
 /* ============================ CHIN SCOOP ============================ */
+// WS-519: how deep a FOLLOWING scoop's top sits inside the skin, for a half-height h: scoopDepth x h, or (absent) h/3
+function scoopIn(h){ const k=P.scoopDepth; return (k==null||k===''||!isFinite(+k))?h/3:clamp(+k,0,2)*h; }
 function buildScoop(group,mats){
   if(!P.scoopOn) return;
   const d=clamp(P.detail,0.35,2), ze=zEnd(), rings=[], inside=[];
@@ -1153,7 +1155,12 @@ function buildScoop(group,mats){
     // V5 scoopFollow: the scoop rides the keel - its top a third of its height inside the skin at every station, so a
     // keel that rounds up into the face carries it (absent / 0: the straight raked line it always was)
     let y=top?baseY+P.scoopH*P.scoopRake*e:baseY-P.scoopH*P.scoopRake*e;
-    if(P.scoopFollow>0){ const sk=sectionAtZ(clamp(z,0,ze)); y=top?(sk.cy+sk.bT)-b/3+b:(sk.cy-sk.bB)+b/3-b; }
+    // WS-519 (the user, 22 Dec: "the useful distance from axis is disabled when I choose for the chin to follow the
+    // profile ... I can't set how deep it gets into the fuselage"): scoopDepth, how far the scoop's top sits INSIDE the
+    // followed skin, as a share of its half-height (0 the scoop hangs from the skin, 2 it is buried whole). Absent: the
+    // third it always had, the same expression, bit for bit. One scoop's own key, so a list of scoops (WS-518) carries it
+    // per scoop
+    if(P.scoopFollow>0){ const sk=sectionAtZ(clamp(z,0,ze)), inB=scoopIn(b); y=top?(sk.cy+sk.bT)-inB+b:(sk.cy-sk.bB)+inB-b; }
     yC.push(y);
     const ring=[],ins=[];
     for(let j=0;j<SS;j++){
@@ -2345,7 +2352,7 @@ function coolOpenings(aps){
       const skM=wFit>0?sectionAtZ(clamp(zm,0,ze)):null, aM=wFit>0?wFit*skM.a*(skM.wB||1):P.scoopW;
       const aI=Math.max(0,aM-th0-inset), A0=area(aI,bI,nn);
       let cy;
-      if(P.scoopFollow>0){ const sk=sectionAtZ(clamp(zm,0,ze)); cy=top?(sk.cy+sk.bT)-H/3+H:(sk.cy-sk.bB)+H/3-H; }
+      if(P.scoopFollow>0){ const sk=sectionAtZ(clamp(zm,0,ze)), inH=scoopIn(H); cy=top?(sk.cy+sk.bT)-inH+H:(sk.cy-sk.bB)+inH-H; }   // (WS-519: buildScoop's depth)
       else cy=top?spineY(ze*0.6)+sm.bT*P.scoopDrop+H*P.scoopRake:spineY(ze*0.6)-sm.bB*P.scoopDrop-H*P.scoopRake;
       const inSkin=zm>=0&&zm<=ze, G=48; let tot=0, open=0;
       for(let i=0;i<G;i++) for(let j=0;j<G;j++){
