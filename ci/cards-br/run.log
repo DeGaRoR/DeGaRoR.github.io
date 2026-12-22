@@ -1,0 +1,13 @@
+### REFUSED HERE (this worker runs node gates only, no Chromium): DMGDETERMINISM and DMGGLASS = SKIPPED-BROWSER (each launches playwright chromium); DMGCERTCOST = SKIPPED-TIMING (a cost gate: a wall-clock ceiling, plus a headless-Chromium part). They need a runner with Playwright Chromium / SOFT-GPU. CARDS (a static CSS read, node) is run.
+### build exit 0
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+
+──────── summary ────────
+CARDS     PASS     3.6 s
+total              3.6 s
+
+BATTERY: PASS
+### run_gates exit 0
+### command exit 0

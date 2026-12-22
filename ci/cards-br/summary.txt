@@ -1,6 +1,10 @@
-RUNNING (partial log)
-CARDS NO VERDICT (no section in the log: not run or cut)
+DONE 2026-12-22T21:13:21Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+CARDS PASS
 
-TOTALS: 0 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED (of 1)
+TOTALS: 1 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED (of 1)
 
 Log section lines:
+### REFUSED HERE (this worker runs node gates only, no Chromium): DMGDETERMINISM and DMGGLASS = SKIPPED-BROWSER (each launches playwright chromium); DMGCERTCOST = SKIPPED-TIMING (a cost gate: a wall-clock ceiling, plus a headless-Chromium part). They need a runner with Playwright Chromium / SOFT-GPU. CARDS (a static CSS read, node) is run.
+### build exit 0
+### run_gates exit 0
+### command exit 0
