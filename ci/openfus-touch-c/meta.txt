@@ -1,0 +1,11 @@
+job: openfus-touch-c
+ref: 94675a5e93d3d668dc2d7c7a331c02d51125a5f7
+HEAD (checked out, detached): 94675a5e93d3d668dc2d7c7a331c02d51125a5f7
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T09:44:49Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  echo "### node flyDiy/tools/build.js (uncommitted)"; node flyDiy/tools/build.js; echo "### build exit $?"; cd flyDiy; echo "### SKIPPED-BROWSER: PRECISE (plane_shot.js -> headless Chromium), SHEETWORKER (drives Chrome: b.ev). SKIPPED-TIMING: ROLLANIM (us < 200 wall-clock bound), SIMWORKER (wall-clock frames, a stall window 1.0-1.6 s). INSTANT (~10 GB) runs alone after the rest, so it cannot overlap another big gate."; echo "### GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --no-build --only=ARCHETYPES,BENCH,BENCHREPORT,BUGBATCH,CLOUD,DESIGN,EDBUGS,ENERGY,ENGCONFIG,ENGUNITS,FIT,FLOATKIT,FRAMES,GEAR,DMGGEAR,INSTANTREL,JOINPARITY,KNIFE,LIVERY10,LIVERY,LIVERYREACH,LIVERYSTROKE,LIVERYTEXT,LIVERYSTICKERS,MEDIA,NACLAG,NODUMMY,PANEL,PARKED,PARTS,PODEDITOR,PROCURE,QUADWIN,REFBLOCK,REFLOCK,SAVE,SEATS,SPITFIX,STARTER,SUBSTEP,TECH,WEARTAB,WEATHER,BUILD,SKINMAT"; GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --no-build --only=ARCHETYPES,BENCH,BENCHREPORT,BUGBATCH,CLOUD,DESIGN,EDBUGS,ENERGY,ENGCONFIG,ENGUNITS,FIT,FLOATKIT,FRAMES,GEAR,DMGGEAR,INSTANTREL,JOINPARITY,KNIFE,LIVERY10,LIVERY,LIVERYREACH,LIVERYSTROKE,LIVERYTEXT,LIVERYSTICKERS,MEDIA,NACLAG,NODUMMY,PANEL,PARKED,PARTS,PODEDITOR,PROCURE,QUADWIN,REFBLOCK,REFLOCK,SAVE,SEATS,SPITFIX,STARTER,SUBSTEP,TECH,WEARTAB,WEATHER,BUILD,SKINMAT; echo "### run_gates exit $?"; echo "### GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=1 --no-build --only=INSTANT"; GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=1 --no-build --only=INSTANT; echo "### run_gates exit $?"
+runner: WORKER-10 (cloud), node only
