@@ -159,6 +159,10 @@ const station = (i, name) => [name, [
   // auto-tow) - GEN_RULES.towHook, the tow line pulls on it
   ...(i === 1 ? [['towHook', 'tow hook', 0, 2, 1, ['none', 'nose (aerotow)', 'CG (winch, auto-tow)'],
                   { when: P => +P.s1On, absent: 0 }]] : []),
+  // GLIDERS (WS-524): THE GLIDER'S OWN LINE FORCE (daN) - the pull the car tow and the winch hold, its weak link
+  // GEN_RULES.towLine.weakK x it; 0 = the launch's own default (absent). The Archaeopteryx's maker: 80 daN
+  ...(i === 1 ? [['towLine', 'tow line force (daN, 0 = the launch\'s own)', 0, 1000, 5,
+                  { when: P => +P.s1On && Math.round(+P.towHook || 0) > 0, absent: 0 }]] : []),
   ...(i === 1 ? [['s1Ul', 'ultralight wheel (built for ~250 kg)', 0, 1, 1, ['off', 'on'],
                   { when: P => +P.s1On && !(+P.s1X > 0.01) && Math.round(+P.s1Leg) !== 3 && !GEAR_RETRACTABLE(P), absent: 0 }]] : []),
   ...(i === 2 ? [['s2Nose', 'spring at', 0, 1, 1, ['the tail', 'the nose (a nose skid)'],

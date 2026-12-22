@@ -48,20 +48,21 @@ if (mode === 'self') {
   let xA = sim.axes()[0]; if (-xA[0] * dx - xA[2] * dz < 0) { hdg += Math.PI; lineUp(aH, P0.x, P0.z, hdg); }
   engOff(); ap.setRoute(aH, aTo);
   if (mode === 'cartow') {
-    const plan = TW.towPlan(def, sheet.Vs);
+    const plan = TW.towPlan(def, sheet.Vs, sim.totalM);   // (drive_mode.js towStart: the glider's own line force when its card gives one)
     const hook = TW.towHookNodes(sim), hp = [0, 0]; for (const i of hook) { hp[0] += sim.p[i * 3] / hook.length; hp[1] += sim.p[i * 3 + 2] / hook.length; }
     const SHEET = require(path.join(ROOT, 'src/cars/car_conquer.json'));
     car = V.makeVehicle(V.vehicleDef(SHEET), W); const rear = car.def.foot.rear, L0 = 400;
     car.place(hp[0] + dx * (L0 - 2 + rear), hp[1] + dz * (L0 - 2 + rear), Math.atan2(dz, dx)); for (let i = 0; i < 30; i++) car.step(1 / 60);
     D = Dr.makeDriver(car, G, { vCruise: plan.v }); D.setDest('rwy:HOME:1');
-    line = TW.makeTowLine(sim, car, { L0, hook, groundAt: (x, z) => W.terrainH(x, z) }); drv = TW.makeTowDriver(D, line, plan, sim);
+    line = TW.makeTowLine(sim, car, { L0, hook, weak: plan.weak, groundAt: (x, z) => W.terrainH(x, z) }); drv = TW.makeTowDriver(D, line, plan, sim);
     hands = TW.makeTowHands(sim, { ground: W.terrainH(hp[0], hp[1]), maxPitch: plan.maxPitch, pull: plan.pull });
-    console.log('TOW plan v ' + f(plan.v) + ' m/s, weak ' + f(line.weak / 1000, 1) + ' kN, hook nodes ' + hook.length);
+    console.log('TOW plan v ' + f(plan.v) + ' m/s, pull ' + f(plan.pull, 2) + ' x W' + (plan.lineN ? ' (the card\'s ' + f(plan.lineN / 10, 0) + ' daN)' : '') + ', weak ' + f(line.weak / 1000, 1) + ' kN, hook nodes ' + hook.length);
   } else if (mode === 'winch') {
     const hook = WI.winchHookNodes(sim); let hx = 0, hz = 0; hook.nodes.forEach((i, k) => { hx += sim.p[i * 3] * hook.w[k]; hz += sim.p[i * 3 + 2] * hook.w[k]; });
     const L = 1000, ax = hx + dx * L, az = hz + dz * L, anchor = [ax, W.terrainH(ax, az) + WI.WINCH_FAIRLEAD.y, az];
-    const vT = Math.max(1.6 * sheet.Vs, def.params.ap.VClimb * 1.15), wn = WI.makeWinch({ anchor });
-    line = WI.makeWinchLine(sim, wn, { hook, vTarget: vT, groundAt: (x, z) => W.terrainH(x, z) });
+    const WL = WI.winchLimits ? WI.winchLimits(def) : {};   // (winch_mode.js winchStart)
+    const vT = Math.max(1.6 * sheet.Vs, def.params.ap.VClimb * 1.15), wn = WI.makeWinch({ anchor, Fmax: WL.Fmax });
+    line = WI.makeWinchLine(sim, wn, { hook, vTarget: vT, weak: WL.weak, groundAt: (x, z) => W.terrainH(x, z) });
     hands = WI.makeWinchHands(sim, { ground: W.terrainH(hx, hz), vMin: 1.25 * sheet.Vs });
     console.log('WINCH vT ' + f(vT) + ' m/s, weak ' + f(line.weak / 1000, 1) + ' kN, hook nodes ' + hook.nodes.length);
   }

@@ -40,7 +40,11 @@ function towHookNodes(sim, refs) {
   if (mains.length) { M = [0, 0, 0]; for (const i of mains) { const q = P(i); M[0] += q[0] / mains.length; M[1] += q[1] / mains.length; M[2] += q[2] / mains.length; } }
   const rel = (q, o) => { const dx = q[0] - o[0], dy = q[1] - o[1], dz = q[2] - o[2]; return { a: dx * fx + dy * fy + dz * fz, s: dx * zR[0] + dy * zR[1] + dz * zR[2] }; };
   let hook = -1;
-  if (M && R.towHook && R.towHook.length) { const h = R.towHook[0], r = rel(P(h), M); if (h >= 0 && h < n && r.a > -0.1 && r.a < TOW_CG.near) hook = h; }
+  // GLIDERS (WS-524, the user 22 Dec: 'the hook point of the archeopteryx does not match its real one at all'): THE BUILD'S OWN
+  // RELEASE, WHICHEVER IT IS. A fitted hook (refs.towHook: the card's nose or CG release, 61_gen_frame) is where the line
+  // pulls - the Archaeopteryx's real one is a NOSE release (its maker), and a nose release was dropped here for the belly
+  // site because it stood 'metres ahead' of the mains. The unfitted site below is unchanged (the user's 15 Nov law)
+  if (R.towHook && R.towHook.length) { const h = R.towHook[0]; if (h >= 0 && h < n && !gear.has(h)) hook = h; }
   if (hook < 0 && M) {
     // (unfitted: the belly at that station - the lowest structure node there, not the gear's, within the body's width; a
     //  frame of corner rings has no keel node, so the hook is that ring's bottom PAIR - the pull on the centreline between
@@ -159,9 +163,17 @@ function makeTowLine(sim, car, o) {
 //     Neither is reached by the motorglider (1.62 x its weight, 1.40 x 28 m/s) or the LS4: their launches are as they were
 const TOW_DRV = { near: 0.9, kVs: 1.6, kClimb: 1.15, std: { v: 28, pull: 1.65, maxPitch: 32 }, light: { pull: 1.0, maxPitch: 20 },
                   vAir: 1.45, kAir: 3, kMin: 0.7, tau: 0.4, off: 6, offMax: 3, on: 0.6, nose: 20, noseMax: 30 };
-function towPlan(def, Vs) {
+// GLIDERS (WS-524, A0 for the user 22 Dec): THE GLIDER'S OWN LINE FORCE - a card's gear.towLineDaN (def.params.towLineN, N) is the
+// pull the driver holds (plan.pull, as a share of the glider's weight, mG kg) and its WEAK LINK (plan.weak: towLineWeakK x
+// it, GEN_RULES.towLine.weakK); without it the plan is as before (the 6 kN link, the class pull). A glider broken by our
+// own over-strong pull is our bug: the Archaeopteryx's maker gives 80 daN
+const towLineWeakK = () => (typeof GEN_RULES !== 'undefined' && GEN_RULES.towLine && GEN_RULES.towLine.weakK) || 2;
+function towPlan(def, Vs, mG) {
   const ap = def && def.params && def.params.ap, v = Math.max(TOW_DRV.kVs * (Vs || 0), TOW_DRV.kClimb * ((ap && ap.VClimb) || 0));
-  return v > 0 && v < TOW_DRV.near * TOW_DRV.std.v ? Object.assign({ v }, TOW_DRV.light) : Object.assign({}, TOW_DRV.std);
+  const plan = v > 0 && v < TOW_DRV.near * TOW_DRV.std.v ? Object.assign({ v }, TOW_DRV.light) : Object.assign({}, TOW_DRV.std);
+  const FL = def && def.params && +def.params.towLineN;
+  if (FL > 0) { plan.lineN = FL; plan.weak = towLineWeakK() * FL; if (mG > 0) plan.pull = FL / (mG * 9.81); }
+  return plan;
 }
 function makeTowDriver(D, line, plan, sim) {
   const v = plan.v, W = (sim.totalM || 300) * 9.81, S = { v, cap: v, T: 0, eased: 0, capMin: v };
@@ -169,7 +181,7 @@ function makeTowDriver(D, line, plan, sim) {
   S.step = (dt) => {
     if (!line.on) return;
     S.T += (Math.hypot(line.Fcar[0], line.Fcar[1], line.Fcar[2]) - S.T) * Math.min(1, dt / TOW_DRV.tau);
-    const c = sim.cgVel(), over = Math.max(S.T / (plan.pull * W) - 1, TOW_DRV.kAir * (Math.hypot(c[0], c[1], c[2]) / (TOW_DRV.vAir * v) - 1));
+    const c = sim.cgVel(), over = Math.max(S.T / (plan.lineN || plan.pull * W) - 1, TOW_DRV.kAir * (Math.hypot(c[0], c[1], c[2]) / (TOW_DRV.vAir * v) - 1));
     if (over > 0) { S.cap = Math.max(TOW_DRV.kMin * v, S.cap - Math.min(TOW_DRV.offMax, TOW_DRV.off * over) * dt); S.eased += dt; }
     else if (S.cap < v) S.cap = Math.min(v, S.cap + TOW_DRV.on * dt);
     S.capMin = Math.min(S.capMin, S.cap); D.vMax = S.cap;
@@ -301,4 +313,4 @@ function towRingRig(T) {
   } };
 }
 
-if (typeof module !== 'undefined') module.exports = { towHookNodes, towNoseNodes, makeTowLine, towPlan, makeTowDriver, TOW_DRV, makeTowHands, makeWingRunner, towRingRig, TOW_CG, WING_RUN, TOW_AOA };
+if (typeof module !== 'undefined') module.exports = { towHookNodes, towNoseNodes, makeTowLine, towPlan, towLineWeakK, makeTowDriver, TOW_DRV, makeTowHands, makeWingRunner, towRingRig, TOW_CG, WING_RUN, TOW_AOA };

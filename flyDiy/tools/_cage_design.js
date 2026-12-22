@@ -3325,7 +3325,14 @@ const ARCHETYPES = [
                     intDash: 0, instPod: 1,
                     // (A0 for the user, 13 Nov: the tow hook, the Archaeopteryx first - a CG release ahead of the wheel: the
                     //  auto-tow behind the car and the winch)
-                    towHook: 2,
+                    // GLIDERS (WS-524, the user 22 Dec: 'the hook point of the archeopteryx does not match its real one at all'):
+                    // the real one is a NOSE release - the maker, ruppert-composite.ch/en/ 'Launching': an aviation-certified
+                    // nose release coupling (the Flughandbuch v2.2's station is not public). The car tow and the winch pull
+                    // there now (tow.js / winch.js: the build's own release first)
+                    towHook: 1,
+                    // (GLIDERS WS-524: its line force, the maker's - 80 daN, the ideal pull of its car tow and winch; the weak link
+                    //  GEN_RULES.towLine.weakK x it)
+                    towLine: 80,
                     // THE DRIVE (the user, 10-11 Nov: the engine "right in the back of the pilot at the bottom", on the aft
                     // bulkhead - "the pillar is where the aft bulkhead is where the engine is"): the pusher on the
                     // bulkhead, no cowl; a shaft aft (cw_noseOff) to the small prop just past the aft pod's tip, its

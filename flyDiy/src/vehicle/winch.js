@@ -31,7 +31,14 @@
 // in front of the CG on the belly line, and the pull is SHARED between the belly's nodes either side of it - the two
 // lowest centre-plane frame stations bracketing the point, weighted linearly, so the pull's moment about the CG is the
 // point's. Returns { nodes, w } (weights summing to 1)
+// (tow.js's hook finder: the page's global, node's require)
+const towHookOf = () => typeof towHookNodes === 'function' ? towHookNodes : require('./tow.js').towHookNodes;
 function winchHookNodes(sim, ahead0) {
+  // GLIDERS (WS-524): THE BUILD'S OWN RELEASE FIRST - a fitted hook (refs.towHook, the card's nose or CG release) is the one
+  // the winch pulls, as the car tow does (tow.js towHookNodes); the same card was towed from two points. Unfitted: the
+  // belly point below, as before
+  { const R = typeof sim.refs === 'function' ? sim.refs() : null;
+    if (R && R.towHook && R.towHook.length && R.towHook[0] >= 0 && R.towHook[0] < sim.n) { const h = towHookOf()(sim, R); return { nodes: h, w: h.map(() => 1 / h.length) }; } }
   const n = sim.n, p = sim.p, A = sim.axes(), cg = sim.cgPos(), a0 = ahead0 ?? 0.25;
   const fx = -A[0][0], fy = -A[0][1], fz = -A[0][2], zR = A[2], yU = A[1];
   // the belly line: per 0.25 m station along the body, the lowest node within 0.3 m of the centre plane
@@ -46,11 +53,19 @@ function winchHookNodes(sim, ahead0) {
   const L = [...st.values()].sort((a, b) => a.ahead - b.ahead);
   let fwd = null, aft = null;
   for (const q of L) { if (q.ahead >= a0 && (!fwd || q.ahead < fwd.ahead)) fwd = q; if (q.ahead < a0 && (!aft || q.ahead > aft.ahead)) aft = q; }
-  if (!fwd || !aft) { const h = towHookNodes(sim); return { nodes: h, w: h.map(() => 1 / h.length) }; }   // (no belly: the nose hook)
+  if (!fwd || !aft) { const h = towHookOf()(sim); return { nodes: h, w: h.map(() => 1 / h.length) }; }   // (no belly: the nose hook)
   const t = (a0 - aft.ahead) / Math.max(1e-6, fwd.ahead - aft.ahead);
   return { nodes: [aft.i, fwd.i], w: [1 - t, t] };
 }
 
+// GLIDERS (WS-524): the glider's own line force (def.params.towLineN, its card's gear.towLineDaN): the drum's pull capped at it
+// (Fmax) and the weak link towLineWeakK x it; {} without (the winch's own: 9 kN, 1.6 x the weight)
+function winchLimits(def) {
+  const FL = def && def.params && +def.params.towLineN;
+  if (!(FL > 0)) return {};
+  const k = (typeof GEN_RULES !== 'undefined' && GEN_RULES.towLine && GEN_RULES.towLine.weakK) || 2;
+  return { Fmax: FL, weak: k * FL };
+}
 // the winch: o = { anchor: [x, y, z] the fairlead (world), power (W), Fmax (N), mEq (kg), vMax (m/s), drag (N per m/s) }
 function makeWinch(o) {
   o = o || {};
@@ -186,4 +201,4 @@ function makeWinchHands(sim, o) {
 // 1.00 + 0.36, fairZ -2.80), so a page that places the drawn winch and a gate that has none agree on the line's far end
 const WINCH_FAIRLEAD = { y: 1.36, back: 2.80 };
 
-if (typeof module !== 'undefined') module.exports = { winchHookNodes, makeWinch, makeWinchLine, makeWinchHands, WINCH_FAIRLEAD };
+if (typeof module !== 'undefined') module.exports = { winchHookNodes, winchLimits, makeWinch, makeWinchLine, makeWinchHands, WINCH_FAIRLEAD };

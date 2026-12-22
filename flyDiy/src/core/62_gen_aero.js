@@ -2215,6 +2215,8 @@ function genParams(S, fr, strips) {
     // is a real aeroplane in this spec and the day `engines` has two entries
     // this must already be right.
     nEngines: S.engines.length,
+    // GLIDERS (WS-524): the glider's own tow line force, N (gear.towLineDaN; the key only when set): tow.js / winch.js
+    ...(S.gear && +S.gear.towLineDaN > 0 ? { towLineN: S.gear.towLineDaN * 10 } : {}),
     engTilt: S.engines.map(e => (+e.tilt || 0) * Math.PI / 180),   // G477: downthrust +, per engine
     // WS-027 / WS-065 (the user's Lazair: "the thrust direction, not updated and pointing downwards"): THE SHAFT'S AXIS
     // ON A ROD. The solver turns each engine's force from the body line (the nose ring to the tail post: xAft), which
