@@ -1,27 +1,24 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T06:17:22Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.18 6.80 6.93
+- State: ALIVE. Updated: 2026-12-22T06:35:50Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.79 2.83 4.52
 
 ## Running now (here)
-- skis-tr1 (A0-SKIS, "at once") ref=1f60f66dd [build] _skis_ardent.js packed+powder x land+to with --trace, started 06:07Z -> claude/ci-results-skis-tr1 (stdout + trace/ard.*.tsv)
-- deform-tailcap-b (* Deform: blocks the certificate ready) ref=c5fa383ed, TAILCAP on b5f499ef8/c5fa383ed/a295de805 (each built), started 06:19Z -> claude/ci-results-deform-tailcap-b
-    its BIPLANE runs: SKIPPED-TIMING (test_biplane.js PERF + "builds in under 3x the stock", a wall-clock check)
-- cc-m (A0 card-contract, master side) ref=28eb53644 [build = master's own 4d970a251712], 31 gates, started 05:03Z -> claude/ci-results-cc-m
-    BETA taken out of the list: SKIPPED-BROWSER (plane_shot.js -> headless Chromium). Everything else word for word.
-    05:19Z an OOM kill (7 GB node) hit one of its first two gates (INSTANT or SKISFLY): that row will be NO VERDICT (killed); it is re-run ALONE after the list, both reported.
-- labend-2 ref=0f09fefae [build] PILOT..SKISFLY, started 04:57Z -> claude/ci-results-labend-2
+- a0-boathull-keel (A0-BOAT, first in line) ref=febc821d4, no build: the FIX / MASTER keel lines + BOATLAB, started 06:34Z -> claude/ci-results-a0-boathull-keel
+- cc-m RE-RUNS ALONE: INSTANT (OOM-killed in the main run), then ROUNDTRIP (cut at 1800 s), one run_gates each, started 06:35Z -> claude/ci-results-cc-m, ci/cc-m/rerun/
+- skis-tr1 (A0-SKIS) ref=1f60f66dd [build] _skis_ardent.js packed+powder x land+to --trace, started 06:07Z (long landing flights) -> claude/ci-results-skis-tr1
+- NEXT here: roster-base P2, then P3 (unless a helper frees first).
 
 ## Running on helper cloud sessions (spawned by WORKER-10: 5 of the 5 allowed; they will be reused for later jobs)
 - deform-ws189-2 CARD   -> claude/ci-results-deform-ws189-2-card   (then WORKER-10 writes the table on claude/ci-results-deform-ws189-2)
-- deform-ws189-2 MASTER -> claude/ci-results-deform-ws189-2-master
+- deform-ws189-2 MASTER: DONE -> claude/ci-results-deform-ws189-2-master; that helper now runs roster-base P1 -> claude/ci-results-roster-base-p1
 - labend-base  ref=a295de805, no build -> claude/ci-results-labend-base
 - roster-base P4 (DERIVED, 18 shards) on the helper freed by a0-sound-2 -> claude/ci-results-roster-base-p4 (merged into claude/ci-results-roster-base at the end)
 - deform-cert-c ref=c5fa383ed [build, uncommitted], 7 long-runner lists -> claude/ci-results-deform-cert-c
   (DMGDETERMINISM run with CHROMIUM=/nonexistent: its node parts only, part 4 the page not run - browser refused)
 
 ## Queue here (in order)
-0. roster-base (* Livery, A0's order) ref=801e13aac [build, uncommitted]: P1, P2, P3 still to place (P4 running on a helper) -> claude/ci-results-roster-base
+0. roster-base (* Livery, A0's order) ref=801e13aac [build, uncommitted]: P2, P3 still to place (P1 and P4 on helpers) -> claude/ci-results-roster-base
    to helpers/slots as they free; vetted: all node (QSCUT's quickshot is node; PERFBENCH is a selftest, no timing limit)
 1. labend-2 (see above)
 2. labmenu2-tip   (text from jobs-moved-to-w10.md on worker5-status: NOT YET WRITTEN there at 03:23Z)
@@ -29,6 +26,9 @@
 - DROPPED: ws450-2 (A0 Assist: its owner ran it elsewhere as ws450-3)
 
 ## Finished jobs
+- cc-m (A0, master side of card-contract) 28eb53644 + build 4d970a251712: 27 PASS, 2 FAIL (DESIGNCHECK, JOINPARITY), 2 NO VERDICT (INSTANT killed by the 05:19Z OOM; ROUNDTRIP cut at 1800 s), BETA SKIPPED-BROWSER -> claude/ci-results-cc-m (re-runs of the two NO VERDICTs running, see above)
+- labend-2  0f09fefae [build]: 5 PASS, 7 FAIL (TAKEOFF, SLOPE, TAILWHEEL, FLIGHTQ, ROUTE [2/3 shards], STOL, PILOTMATRIX), 1 NO VERDICT (DESTTO shard 1/3 cut at 1800 s) -> claude/ci-results-labend-2
+- deform-tailcap-b  TAILCAP: b5f499ef8 FAIL (petrel row), c5fa383ed FAIL (same petrel row), a295de805 NO VERDICT (THROW: _tailcap_check.js not in that tree); BIPLANE SKIPPED-TIMING on all three -> claude/ci-results-deform-tailcap-b
 - dmgpagew-hp3 (A0 URGENT)  BASE 033cb4e55 [build]: GATE DMGPAGEW: PASS; CARD cb95d0f8af67 (claude/deform-wreckfps-hp3) [build]: GATE DMGPAGEW: PASS (card/); card green so no master run -> claude/ci-results-dmgpagew-hp3
 - deform-cert-p  c5fa383ed [build, uncommitted]: TAIL new + TAIL base whole; BOTH FLEET runs CUT by the job's own timeout 3600 before TOTAL, so NO fleet_new.json / fleet_base.json (written only at the end); 78 / 96 build lines printed before the cuts -> claude/ci-results-deform-cert-p
 - labend-1  0f09fefae [build]: 2 PASS, 5 FAIL, 0 NO VERDICT (LABEND PASS, ONEWAYLAND PASS; TESTFIELD, LINEUP, TAXICLEAR [3/4 shards], TOUR [3/4], ALTIPORT [3/4] FAIL) + the BEFORE table (exit 0) -> claude/ci-results-labend-1
@@ -50,6 +50,7 @@
 - labmenu-base-beta  BETA SKIPPED-BROWSER -> claude/ci-results-labmenu-base-beta
 
 ## Declined
+- deform-tailcap-b, its BIPLANE runs: test_biplane.js is timed ("a biplane builds in under 3x the stock", PERF) - a wall-clock check: SKIPPED-TIMING.
 - BETA (both labmenu BETA jobs): GATE BETA spawns tools/plane_shot.js -> headless Chromium + tools/_serve.js: a browser gate, refused on this node-only worker; run it on the box.
 - a0-sound-2, its build-commit step: "commit ONLY the built files as one SOUND (built) commit and push claude/a0-sound-built" - DECLINED: WORKER-10's standing rules forbid committing or pushing built files. The gates run instead on 5eb726c69 + an uncommitted build (BUILT / COMMITHYGIENE then read HEAD's committed copies: noted in its summary). Someone allowed to commit built files must make claude/a0-sound-built.
 - a0-sound-2, line 7 names PROGID, which is not a gate id at 5eb726c69 nor on master: run_gates rejects the whole line. Run word for word anyway (no gates run), plus ONE extra line labelled "EXTRA (WORKER-10)": the same list without PROGID.
