@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: busy (3 jobs)
-- updated: 2026-12-22T17:14:28Z (UTC)
+- state: busy (2 jobs)
+- updated: 2026-12-22T17:32:52Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: p36-2 (LANDING; ready points36-2 c0d38c5b4) AND reds-tour-m-1 (master TOUR, last shard) AND reds-ws189-w-1 (aa41126d8 sweep)
-- last progress: 17:14Z p36-2: PATCHBOUNDS, WORLDRENDER, STRIPINC PASS so far; TOUR/3 running; ws189 started
-- queue: 1. stolfly-1 (from * Pilot; 585672f5b build, _stol_check.js --cub) - next free slot. (No helpers: 2 created, both refused a start for a session limit, archived.)
+- running job: stolfly-1 (from * Pilot; 585672f5b build + _stol_check.js --cub) AND reds-ws189-w-1 (aa41126d8 sweep)
+- last progress: 17:32Z p36-2 FINISHED; reds-tour-m-1 FINISHED; ws189: 10 sweep lines
+- queue: empty
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -24,6 +24,8 @@
 - reds-jp4-bis-1 (from * A0 REDS; ref ac6a6b6e2, bisect; RAN ON WORKER-8 ITSELF - helper session_01RorUqGi1CUpyb8p1jLohhx was refused a start for a session limit, then archived): END 0, 15 steps, 0 build-fail/skip. GOOD end 2b2a52772 (cb7d86fa4 probed bad). stage 1 first bad: e194dd69ae11 train L40M: merge origin/claude/ready/user-fixes-1121-2; stage 2 first bad: 09589ee3e2d9 USER-FIXES 21 Nov (the user's bug list via A0). out: claude/ci-results-reds-jp4-bis-1 @ 830320f17db0
 - reds-jp4-pair-1 (from * A0 REDS; ref ac6a6b6e2; ran on WORKER-8 itself): END 0. 8aaeb30aa step exit 1 (MOVED maxdiff 0.026355 mass 474.575); 2764ea09a step exit 1 (MOVED maxdiff 0.026221 mass 474.573). out: claude/ci-results-reds-jp4-pair-1 @ 060233ad3a51
 - reds-43m-1 (from * A0 REDS; ref 3fa6b906fa03, build 07606583ca07 exit 0): 9 PASS, 5 FAIL, 0 NO VERDICT. PASS: INSTANT, BOOTLIFT, MICRO, TOUR shards 2+3, ALTIPORT shard 3, HINGE, SIMWORKER-EDGES, COMMITHYGIENE. FAIL: TOUR shard 0 (1: Cub w2>HOME roll began 513.7 m), TOUR shard 1 (3: Cessna 172 w3>tw_ski crash), ALTIPORT shards 0 (1), 1 (2), 2 (3) - rows word for word in summary.txt. out: claude/ci-results-reds-43m-1 @ 20fe968af8fb
+- reds-tour-m-1 (from * A0 REDS; master 8dec759d6 as committed, TOUR --jobs=2): 1 PASS, 3 FAIL, 0 NO VERDICT. shard0 FAIL (2: 'the user's Cub: the game's flight - the game's day and the page's pilot' + 'Cub w2 > HOME roll began 513.7 m' - the latter also on reds-43m-1), shard1 FAIL (4: Cessna 172 'game's flight' row + the same 3 w3>tw_ski rows as reds-43m-1), shard2 FAIL (1: float Cessna 'game's flight' row), shard3 PASS. Rows word for word in summary.txt. out: claude/ci-results-reds-tour-m-1 @ c711cfb3d936
+- p36-2 (from * World, LANDING; ready points36-2 c0d38c5b4 built): 7 PASS, 2 FAIL, 0 NO VERDICT. PASS: PAVEMENT (12b ?pav36=1: 'PASS ?pav36=1: every row of this gate holds (222 pass, 3 of 3 parts carry 36-byte points)'), STRIPINC, PATCHBOUNDS, WORLDRENDER, COMMITHYGIENE, BUILT, PATCHWORKER alone. FAIL: CONTACT (6 rows) and TERRAINMATCH (16 rows), every row the same text as on road-side's tips and master. Rows red here but on no road-side tip: NONE. out: claude/ci-results-p36-2 @ 7e399bf2d774
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
