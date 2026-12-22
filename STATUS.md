@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T17:53:33Z
+2026-12-22T17:59:29Z
 RUNNING: pl-edit-a-dc3 since 17:17Z (build, then _instant_pick_check --builds dc3 --all, alone; several hours)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3 at 17:53Z: 
@@ -97,3 +97,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-w4-stick (* Deform ~17:50Z: claude/deform-stick-wip 3275ea774, a stick-slip law): step 1 (settle.txt + the chatter table) -> helper 8 as its job 10, between wallfold3's steps; step 2 (card vs master, 40 node gates + STOL, UNIFY) only if DMGSETTLE has no new red: WORKER-4 arranges it (master side can share settle3's master halves, the same master 8dec759d6 and the same 40 gates)
 - deform-w4-scar4l (* Deform ~17:55Z: A0's yes to rewriting DMGSCAR 4L; e57a20a2b card, master with the new gate file, and the --selftest) -> helper 9 as its job 5, ahead of clusters2 (low priority)
 - deform-w4-wallfold3 step 1 DONE (metal.txt, 89be6fd12 --only metal): GATE DMGWALL: PASS; metal nosein 0.003 % past 1 mm, 0 past 1 cm; R.folded 9384 (joint 7628, toele 1065, reveal 456, drawnPane 235). Step 2 (gates card vs master) running on helper 8; stick step 1 waits behind it unless helper 8 slots it in
+- deform-w4-stick step 1 DONE (helper 8, settle.txt): 3275ea774 GATE DMGSETTLE: FAIL, 3 rows, the SAME three by name as master 8dec759d6's (cub trunk-2.5 -26.5 cm; metal trunk-0 -45.1/-4.0 cm; metal trunk-2.5 not still) - no new red by name, but metal trunk-2.5's fastest is 0.344 m/s against master's 0.080. Step 2 arranged: card halves on helpers 17/18 (created ~17:59Z, REFUSED a start, waiting); the master side shares settle3's master halves (helpers 13/14, waiting) plus STOL and UNIFY on master
