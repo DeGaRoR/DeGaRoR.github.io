@@ -3979,3 +3979,29 @@ ok   3 the graphics menu reached the ring: GFX.reapply ran once the cover ring w
 ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
   at the start: cover ring 25096 inst, 203 live cells; rocks' ring 1153 inst, 580 live cells; stand cards none
 GATE COVERBOOT: PASS
+=== LINKFLEX ===
+GATE LINKFLEX - the wing's control rods ride the wing's flex (the T-RUEX, the page in node, a 2 g wing on the stand)
+  PASS the T-RUEX is rolled out with its drawn links  [8 link rigs]
+  PASS the rule names the wing's rods (ail / flap / brk)  [ailR flapR ailL flapL rud rud elevR elevL]
+  PASS 1 every wing rod has a flex binding  [ailR:792 flapR:792 ailL:792 flapL:792]
+    controls at the reference {"da":0,"flap":0}, now {"da":0.0076,"flap":0}
+    ailR: the aileron by the horn moved 6.7 cm, the rod's end 6.7 cm, apart 0.00 cm
+    flapR: the aileron by the horn moved 0.2 cm, the rod's end 0.2 cm, apart 0.03 cm
+    ailL: the aileron by the horn moved 6.8 cm, the rod's end 6.8 cm, apart 0.00 cm
+    flapL: the aileron by the horn moved 0.2 cm, the rod's end 0.2 cm, apart 0.03 cm
+  PASS 2 the wing bent: each aileron by its rod's horn moved >= 2 cm (the flaps sit inboard, by the strut)  [ailR 6.7 flapR 0.2 ailL 6.8 flapL 0.2]
+  PASS 3 every rod's horn end moved with its surface, within 1 cm  [ailR 0.00 cm flapR 0.03 cm ailL 0.00 cm flapL 0.03 cm]
+  PASS NEGATIVE CONTROL: without the binding the aileron rods part from the bent wing by > 1 cm  [ailR 6.4 cm flapR 0.2 cm ailL 6.3 cm flapL 0.2 cm]
+  PASS no page error
+GATE LINKFLEX: PASS
+
+──────── summary ────────
+COVERIDLE PASS     0.0 s
+GARAGERES PASS   192.3 s
+JOINPARITY FAIL   137.8 s
+COVERBOOT PASS   332.0 s
+LINKFLEX  PASS   362.7 s
+total           1024.8 s
+
+BATTERY: FAIL — never deliver red.
+## LINE EXIT CODE 1 at 2026-12-22T21:42:24Z
