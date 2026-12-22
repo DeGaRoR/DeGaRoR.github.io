@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T08:51:14Z (UTC)
+- updated: 2026-12-22T09:40:31Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: openfus1-gates-b (* Garage; ref 392d1499e; batch 2/18) + side lane: reds-hp3r-1 (* A0 REDS ready; f020d5a3b)
-- last progress: 2026-12-22T08:51:14Z a0-rt-fix-4 queued first in the side lane (after reds-hp3r-1)
+- running: a0-hp3-1 (* A0 Assist hotfix candidate; ref 579fb232f; one lane, nothing beside it)
+- last progress: 2026-12-22T09:40:31Z a0-hp3-1 starts (openfus ended, side lane drained)
 
 ## Queue (in order)
 0. reds-hp3r-1 (* A0 REDS, hp-test-3's ready = landing): f020d5a3b (built, --no-build); DMGFABRIC,DMGWRECK,DMGSKINGPU,DMGDRIVE,DMGPAGEW,COMMITHYGIENE,BUILT; all node, nothing skipped; out claude/ci-results-reds-hp3r-1. RUNNING in the side lane since 08:25Z, beside openfus (~30 min).
