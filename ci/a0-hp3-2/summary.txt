@@ -1,4 +1,4 @@
-COUNTS 82 PASS / 6 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 30 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 85 PASS / 6 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 27 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 PACKINPUTS       line4  PASS
     GATE PACKINPUTS: PASS
@@ -192,14 +192,17 @@ TANKMOUNT        line10  PASS
     GATE TANKMOUNT: PASS
 ENGINELESS       line10  PASS
     GATE ENGINELESS: PASS
-GFX              line11  PENDING
-ATMO             line11  PENDING
-FMIST            line11  PENDING
-LIGHT            line11  PENDING
-ROLLANIM         line11  PENDING
-NACLAG           line11  PENDING
-CLOCKBAKE        line11  PENDING
-DMGHEAL          line11  PENDING
+GFX              line11  PENDING (line running)
+ATMO             line11  PASS
+    GATE ATMO: PASS
+FMIST            line11  PASS
+    GATE FMIST: PASS
+LIGHT            line11  PENDING (line running)
+ROLLANIM         line11  PENDING (line running)
+NACLAG           line11  PENDING (line running)
+CLOCKBAKE        line11  PASS
+    GATE CLOCKBAKE: PASS
+DMGHEAL          line11  PENDING (line running)
 SIMDIVERGE       line12  PENDING
 PATCHWORKER      line12  PENDING
 FRAMECOST        line12  PENDING
