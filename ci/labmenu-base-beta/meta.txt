@@ -1,11 +1,10 @@
-job: labmenu-base-beta
-ref: a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
-HEAD (checked out, detached): a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
-origin/master at start: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
-start UTC: 2026-12-22T02:52:51Z
-end UTC: 2026-12-22T02:54:43Z (stopped: browser gate)
-nproc: 4
-node: v22.24.0
-commands (cwd = repo root of the worktree):
-  node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=BETA
-runner: WORKER-10 (cloud), node only
+job labmenu-base-beta
+ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 -> a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
+start 2026-12-22T09:16:10Z
+nproc 4
+build 0
+cwd /workspace/wt-job-labmenu-base-beta
+cmd:
+W=$PWD; O=$W/ci/labmenu-base-beta; mkdir -p $O; C='node tools/_beta_check.js'; echo "LINE 01/1 start $(date -u +%T), from flyDiy/, built as committed (no build), alone: $C"; st=$(date +%s); (cd flyDiy && bash -c "$C") > $O/L01_beta.log 2>&1; e=$?; echo "LINE 01 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE BETA' $O/L01_beta.log | tail -1) | $(grep -cE '^\s*ok ' $O/L01_beta.log) ok, $(grep -cE '^\s*FAIL ' $O/L01_beta.log) FAIL"; exit $e
+HEADCHECK git rev-parse HEAD = a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 = the job's ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
+end 2026-12-22T09:22:42Z

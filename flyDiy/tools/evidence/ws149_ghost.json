@@ -1,0 +1,58 @@
+{
+ "what": "WS-149 the silhouette ghost on a fast turn (look1_temporal.js --ghost, headed 5120x1440, RTX 3080, dev.html)",
+ "when": "2026-12-01T05:01:13.701Z",
+ "tree": "6a08c6821 (the fix 85dd28a95)",
+ "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002216) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "unit": "px: the over-tol band beside the silhouettes (both sides) per silhouette px, the far sky share taken off; LAG = turn - hold (no turn, the same 36 frames); the strip a turn brings in at the screen edge left out (stripPx)",
+ "cases": {
+  "dusk": {
+   "eye": {
+    "x": -75.438,
+    "y": 31.871,
+    "z": 235.814,
+    "yaw": 3.011,
+    "pitch": 0.105
+   },
+   "sunDeg": -2.5,
+   "rain": 0,
+   "mistLive": 1,
+   "fastDeg": 3,
+   "stripPx": 278,
+   "asis": 1.588,
+   "fix": 0.293,
+   "asisTurn": 1.589,
+   "asisHold": 0.001,
+   "fixTurn": 0.295,
+   "fixHold": 0.002,
+   "slow": {
+    "asis": 1.08,
+    "fix": 0.291
+   }
+  },
+  "drizzle": {
+   "eye": {
+    "x": -149.525,
+    "y": 50.6,
+    "z": 612.936,
+    "yaw": 1.117,
+    "pitch": 0.07
+   },
+   "sunDeg": 44.826,
+   "rain": 0.09,
+   "mistLive": 1,
+   "fastDeg": 3,
+   "stripPx": 278,
+   "asis": 45.6,
+   "fix": 4.894,
+   "asisTurn": 45.6,
+   "asisHold": 0,
+   "fixTurn": 4.894,
+   "fixHold": 0,
+   "slow": {
+    "asis": 31.118,
+    "fix": 5.762
+   },
+   "note": "KNOWN RED (1 Dec, A0: ship the fix, name the row): the fix takes the drizzle lag 45.6 -> 4.9 px; the residual is a speckle over the far trees on the ridge and inside the forest (the diff, 05:57), present in the still frame too - tree fades / far-tree dither on a turn, not yet shown to be the clouds: to measure with the tree fades off"
+  }
+ }
+}
