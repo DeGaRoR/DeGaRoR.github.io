@@ -1,0 +1,31 @@
+note: ANIMAL is not a gate id at this ref (ANIMALS and ANIMOTION exist; not substituted), so it was left out and the rest run. Build was local only, not committed.
+
+ref sha: 3bb54f5e7a97306991303b16ba85d7383e96e3a3
+exit code: 0
+build id: 6dd3f5147211
+
+== GATE lines ==
+GATE UISMOKE: PASS
+GATE PHONETRIP: PASS
+GATE GARAGERES: PASS
+GATE BOOT: PASS
+GATE GARAGEFIRST: PASS
+GATE BUILD: PASS
+GATE COMMITHYGIENE: PASS
+GATE FLOATSCLASSIC: PASS
+
+== FAIL rows (all gates) ==
+
+== gate time table ==
+──────── summary ────────
+UISMOKE   PASS   220.6 s
+PHONETRIP PASS   109.1 s
+GARAGERES PASS   222.6 s
+BOOT      PASS     0.0 s
+GARAGEFIRST PASS     0.2 s
+BUILD     PASS     2.1 s
+COMMITHYGIENE PASS     0.9 s
+FLOATSCLASSIC PASS    47.6 s
+total            603.1 s
+wall             329.7 s  (jobs 2)
+BATTERY: PASS
