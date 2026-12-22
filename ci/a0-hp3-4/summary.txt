@@ -1,4 +1,4 @@
-a0-hp3-4: line 10/26 in 11:00:22
+a0-hp3-4: line 11/26 in 11:20:50
 a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -98,14 +98,14 @@ L10 FLEX             3x PASS / PASS / PASS
 L10 DMGINST          PASS
 L10 RODROW           PASS
 L10 JOIN             PASS
-L11 COVERIDLE        not run yet
-L11 PHONETAP         not run yet
-L11 PRECISE          not run yet
-L11 GARAGERES        not run yet
-L11 DMGGLASS         not run yet
-L11 LINKFLEX         not run yet
-L11 JOINPARITY       not run yet
-L11 COVERBOOT        not run yet
+L11 COVERIDLE        PASS
+L11 PHONETAP         FAIL (2)
+L11 PRECISE          PASS
+L11 GARAGERES        PASS
+L11 DMGGLASS         PASS
+L11 LINKFLEX         PASS
+L11 JOINPARITY       3 FAIL
+L11 COVERBOOT        PASS
 L12 ROCKMAP          not run yet
 L13 COVERBLOCKS      not run yet
 L13 ACCEPT           not run yet
@@ -160,5 +160,10 @@ note: LODS, POSEBACK, FLEX print two GATE lines, one of information and one "PAS
       FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
       FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
 == L10.log: ===== LINE 10/26 2026-12-22T10:33:02Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN -> ===== EXIT 0 2026-12-22T11:00:22Z
+== L11.log: ===== LINE 11/26 2026-12-22T11:00:25Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,PHONETAP,PRECISE,GARAGERES,DMGGLASS,LINKFLEX,JOINPARITY,COVERBOOT -> ===== EXIT 1 2026-12-22T11:20:50Z
+  JOINPARITY FAIL rows, word for word:
+      FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+      FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+      FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 
-counts so far: PASS 86 / FAIL 6 / NO VERDICT 0
+counts so far: PASS 92 / FAIL 8 / NO VERDICT 0
