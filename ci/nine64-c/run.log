@@ -634,3 +634,60 @@ SHARD 3/4: 1 of 4 heavy jobs
 [run_gates] 23/36 jobs done · running ALTIPORT/2 711 s, GLIDE/1 141 s
 [run_gates] 23/36 jobs done · running ALTIPORT/2 741 s, GLIDE/1 171 s
 [run_gates] 23/36 jobs done · running ALTIPORT/2 772 s, GLIDE/1 201 s
+[run_gates] 23/36 jobs done · running ALTIPORT/2 802 s, GLIDE/1 231 s
+[run_gates] 23/36 jobs done · running ALTIPORT/2 832 s, GLIDE/1 261 s
+[run_gates] 23/36 jobs done · running ALTIPORT/2 862 s, GLIDE/1 291 s
+[run_gates] 23/36 jobs done · running ALTIPORT/2 892 s, GLIDE/1 321 s
+[run_gates] 23/36 jobs done · running ALTIPORT/2 922 s, GLIDE/1 351 s
+[run_gates] 23/36 jobs done · running ALTIPORT/2 952 s, GLIDE/1 381 s
+[run_gates] 24/36 jobs done · running ALTIPORT/2 982 s, GLIDE/2 7 s
+[run_gates] 24/36 jobs done · running ALTIPORT/2 1012 s, GLIDE/2 38 s
+[run_gates] 24/36 jobs done · running ALTIPORT/2 1042 s, GLIDE/2 68 s
+[run_gates] 24/36 jobs done · running ALTIPORT/2 1072 s, GLIDE/2 98 s
+[run_gates] 24/36 jobs done · running ALTIPORT/2 1102 s, GLIDE/2 128 s
+[run_gates] 24/36 jobs done · running ALTIPORT/2 1132 s, GLIDE/2 158 s
+[run_gates] 24/36 jobs done · running ALTIPORT/2 1162 s, GLIDE/2 188 s
+=== ALTIPORT ===
+--- shard 0/4 (1376.6 s) ---
+the user's Cub: ok   HOME > tw_ski          738 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 151.8 m | final 1383.1 m / 734.9 m, clear 22.2 m (ground) | td sink 0.59 m/s, 15.4 m/s, run 0 m, off 0.2 m | fuel 26.7 L (561 s)
+  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.4 m MSL, 1383.1 m out (112.5 m over the strip's highest ground; the circuit 305 m))
+  6 the user's Cub HOME > w17: ok   HOME > w17            1115 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 151.8 m | final 320.9 m / 415.4 m, clear 39.7 m (ground) | td sink 0.56 m/s, 14.7 m/s, run 0 m, off 0.3 m | fuel 25.9 L (815 s)
+  ([shard 0/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 0/4: 2 of 6 heavy jobs
+(exit code 1)
+--- shard 1/4 (1453.4 s) ---
+doctored: ok   HOME > tw_ski          728 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 151.8 m | final 1196.7 m / 622.9 m, clear 22 m (ground) | td sink 0.67 m/s, 15.4 m/s, run 0 m, off 0.3 m | fuel 26.7 L (571 s)
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 755.1 m MSL (the strip 687..709 m); no flare-guard said | )
+  6 the user's Cub HOME > w11: ok   HOME > w11            1168 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 151.8 m | final 261.8 m / 375.1 m, clear 8.1 m (ground) | td sink 0.55 m/s, 14.2 m/s, run 46 m, off 0 m | fuel 25.7 L (882 s)
+  ([shard 1/4])
+GATE ALTIPORT: FAIL (1)
+[stderr]
+SHARD 1/4: 2 of 6 heavy jobs
+(exit code 1)
+--- shard 2/4 (1167.8 s) ---
+the metal Cessna: FAIL HOME > tw_ski         1184 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 215.1 m | final 1677.1 m / 824.6 m, clear 27.5 m (ground) | td sink -2.08 m/s, 29.8 m/s, run 3911 m, off 8.7 m | fuel 16.5 L | warnings lineup-timeout at 284.9 s; go-around at 668.9 s; go-around at 856.3 s | FAULTS off-strip (the landing roll left tw_ski's box) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED (1167 s)
+    verdicts lineup-timeout: could not line up in 60 s — stopping to replan | replan: not lined up with a run ahead (1975 m, 6.3 m off) — planning the departure again | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 26.6 m/s at this power — flying the approach faster | slip: high on energy on the short final (+15.2 m at idle) — slipping it down | go-around: unstabilised approach at 77 m: 29 m off the centreline (attempt 1) | go-around: unstabilised approach at 83 m: 35 m off the centreline (attempt 2) | committed-unstable: unstabilised (35 m off the centreline) but committed - landing it | off-the-strip: touched 179 m in, stopped 3756 m past the end of 334 m (0 m off the centreline)
+  FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box)
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":3911,"sink":-2.08,"V":29.8,"offCentre":8.7,"pastAim":169,"k":1,"three":false,"onStrip":false,"tdIn":179,"stopLeft":-3756}, faults off-strip: the landing roll left tw_ski's box)
+  FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.9 m MSL, 1677.1 m out)
+  ([shard 2/4])
+GATE ALTIPORT: FAIL (4)
+[stderr]
+SHARD 2/4: 1 of 6 heavy jobs
+(exit code 1)
+--- shard 3/4 (204.0 s) ---
+5 the Cub + 1 passenger (resort.01) (+80 kg flown, the law at +80): brake release 36 m below the top end, 2.5 m up after 149.7 m; the law 209 m (flat 246 m): measured ratio 0.608 vs altiK 0.85
+  5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200): brake release 36 m below the top end, 2.5 m up after 327.4 m; the law 493 m (flat 580 m): measured ratio 0.564 vs altiK 0.85
+  FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)b: the run fits the 333.7 m strip from its top end with 10 m to spare (the pilot lines up 36 m below the top: Pilot's)  (327.4 m)
+  ([shard 3/4])
+GATE ALTIPORT: FAIL (1)
+[stderr]
+SHARD 3/4: 1 of 6 heavy jobs
+(exit code 1)
+[run_gates] 25/36 jobs done · running GLIDE/2 218 s, GLIDE/3 24 s
+[run_gates] 25/36 jobs done · running GLIDE/2 248 s, GLIDE/3 54 s
+[run_gates] 26/36 jobs done · running GLIDE/3 84 s, TESTFIELD 4 s
