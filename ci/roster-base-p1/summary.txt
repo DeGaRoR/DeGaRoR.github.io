@@ -1,4 +1,4 @@
-STATUS: RUNNING
+STATUS: DONE
 
 ACCEPT | PASS   <GATE ACCEPT: PASS>
 AIDS | PASS   <GATE AIDS: PASS>
@@ -12,7 +12,7 @@ ALTIPORT | FAIL  [4 shards: FAIL FAIL FAIL PASS]   <GATE ALTIPORT: FAIL (2) / GA
       FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
       FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
 APSMOOTH | NO VERDICT  (missing GATE line; ETIMEDOUT, spawn error, exit code null)
-AUDIOENG | PENDING
+AUDIOENG | PASS   <GATE AUDIOENG: PASS>
 BENCH | PASS   <GATE BENCH: PASS>
 BENCHREPORT | PASS   <GATE BENCHREPORT: PASS>
 BOATLAB | PASS   <GATE BOATLAB: PASS>
@@ -200,16 +200,16 @@ BRAKEDRAW | PASS   <GATE BRAKEDRAW: PASS>
       FAIL  single discs, cable on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
       FAIL  double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.50 R off the axle, inboard)
       FAIL  sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.50 R off the axle, inboard)
-BUILT | PENDING
-CANDIDATES | PENDING
+BUILT | FAIL   <GATE BUILT: FAIL (stale (built) commit c2fcd2074: index.html, dev.html, sw.js, version.json)>
+CANDIDATES | PASS   <GATE CANDIDATES: PASS>
 CESSNAVREF | PASS  [2 shards: PASS PASS]   <GATE CESSNAVREF: PASS / GATE CESSNAVREF: PASS>
 CLIP | PASS   <GATE CLIP: PASS>
 COMMITHYGIENE | PASS   <GATE COMMITHYGIENE: PASS>
-CONTRACTS | PENDING
+CONTRACTS | PASS   <GATE CONTRACTS: PASS>
 COOL | PASS   <GATE COOL: PASS>
 CREWSEATS | PASS   <GATE CREWSEATS: PASS>
 CTXRESTORE | PASS   <GATE CTXRESTORE: PASS>
-DASH | PENDING
+DASH | PASS   <GATE DASH: PASS>
 DESIGNCHECK | FAIL   <GATE DESIGNCHECK: FAIL>
       FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
 DESIGNSIM | FAIL   <GATE DESIGNSIM: FAIL>
@@ -224,7 +224,7 @@ DMGINTEGRITY | PASS   <GATE DMGINTEGRITY: PASS>
 DMGMEMBERS | PASS   <GATE DMGMEMBERS: PASS>
 DMGOCCUPANT | PASS   <GATE DMGOCCUPANT: PASS>
 DMGPAGEW | PASS   <GATE DMGPAGEW: PASS>
-DMGPOD | PENDING
+DMGPOD | PASS   <GATE DMGPOD: PASS>
 DMGSCAR | FAIL   <GATE DMGSCAR: FAIL (2 of 111)>
       FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
       FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
@@ -232,7 +232,14 @@ DMGSCUFF | PASS   <GATE DMGSCUFF: PASS>
 DMGSKIN | PASS   <GATE DMGSKIN: PASS>
 DMGUPLOAD | PASS  [3 shards: PASS PASS PASS]   <GATE DMGUPLOAD: PASS / GATE DMGUPLOAD: PASS / GATE DMGUPLOAD: PASS>
 DMGWRECK | PASS   <GATE DMGWRECK: PASS>
-ECON | PENDING
-ENGCONFIG | PENDING
+ECON | PASS   <GATE ECON: PASS>
+ENGCONFIG | FAIL   <GATE ENGCONFIG: FAIL>
+      FAIL  quad level: never wings-level on the downwind
+      FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+      FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+      FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+      FAIL  trimotor  tri, 3 x rotax912_warp, 821 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.243 as drawn, 0.16 at the worst corner)
+      FAIL  four      quad, 4 x rotax912_warp, 929 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.224 as drawn, 0.157 at the worst corner)
+      FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
 
-totals: PASS 24, FAIL 4, NO VERDICT 2, PENDING 8
+totals: PASS 30, FAIL 6, NO VERDICT 2

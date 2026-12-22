@@ -3,7 +3,7 @@ SHA 801e13aac50d2f5ffbc1ef6612dfd476d49aaa29 (worktree /workspace/wt/roster, det
 build: node flyDiy/tools/build.js (from worktree root, uncommitted) -> build cf7cf60ce047, exit 0
 UTC start (job) 2026-12-22T06:36:41Z
 UTC start runner 2026-12-22T06:36:52Z
-UTC end 
+UTC end 2026-12-22T11:01:47Z
 nproc 4
 node v22.24.0
 memory 15 GB total; peak used during run: 9919 MB (sampled every 15 s); browser processes seen: 0
