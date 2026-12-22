@@ -1,0 +1,75 @@
+DONE skis-r1: PASS 12 / FAIL 1 / NO VERDICT 0
+
+skis-r1 (A0-SKIS, the final ready SHA of claude/a0-skis): on 7972210de, built and committed (no build), clean worktree, HEADCHECK in meta.txt, origin/master fetched fresh first (MASTERFETCH). From flyDiy/: node tools/run_gates.js --no-build --verbose --jobs=2 --only=<your 13> (--verbose added; L01.log whole). A gate with no GATE line or a killed page would run once more alone with the uncommitted 3 h copy (L01_<GATE>_alone.log).
+HEADCHECK git rev-parse HEAD = 7972210dec5013f89325ece8339dc8cc4730294c = the job's ref 7972210dec5013f89325ece8339dc8cc4730294c
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-22T08:12:16Z)
+LINE 01/1 start 08:12:16, from flyDiy/ (built and committed, no build): node tools/run_gates.js --no-build --verbose --jobs=2 --only=SKISARDENT,SKISEL,SKISFLY,SNOWFLY,PILOT,PILOTCANFLY,PILOTACT,UISMOKE,PANEL,PANELGEAR,GEARFALL,RETRACT,SIMWORKER
+LINE 01 exit 1, 3807 s | 15 GATE lines, 1 FAIL
+
+# the GATE table (end of L01.log):
+PILOT     PASS   380.0 s  [3 shards]
+PILOTCANFLY PASS    48.1 s
+PILOTACT  PASS   185.2 s
+UISMOKE   PASS   187.6 s
+GEARFALL  PASS    82.1 s
+SKISFLY   PASS   560.8 s
+SKISARDENT FAIL  1437.0 s
+SKISEL    PASS  1069.7 s
+PANELGEAR PASS    65.5 s
+SIMWORKER PASS    91.5 s
+RETRACT   PASS  1170.5 s
+SNOWFLY   PASS   420.4 s
+PANEL     PASS     1.4 s
+total           5699.8 s
+wall            3806.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+# one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
+  SKISARDENT       FAIL       line 01: GATE SKISARDENT: FAIL (1)
+        FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4579 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+  SKISEL           PASS       line 01: GATE SKISEL: PASS
+  SKISFLY          PASS       line 01: GATE SKISFLY: PASS
+  SNOWFLY          PASS       line 01: GATE SNOWFLY: PASS
+  PILOT            PASS       line 01: GATE PILOT: PASS (3 GATE lines, one per shard)
+  PILOTCANFLY      PASS       line 01: GATE PILOTCANFLY: PASS
+  PILOTACT         PASS       line 01: GATE PILOTACT: PASS
+  UISMOKE          PASS       line 01: GATE UISMOKE: PASS
+  PANEL            PASS       line 01: GATE PANEL: PASS
+  PANELGEAR        PASS       line 01: GATE PANELGEAR: PASS
+  GEARFALL         PASS       line 01: GATE GEARFALL: PASS
+  RETRACT          PASS       line 01: GATE RETRACT: PASS
+  SIMWORKER        PASS       line 01: GATE SIMWORKER: PASS
+
+DONE skis-r1: PASS 12 / FAIL 1 / NO VERDICT 0
+
+# SKISARDENT (FAIL or no GATE line): the last 40 lines of its block (L01.log):
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":1036.9,"maxSkiSinkCm":19.3,"maxSoftZcm":19.3,"skiPos":[1,1],"landing":{"run":89,"sink":-1.36,"V":22,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":27,"stopLeft":93},"stopLeft":35,"wallS":1381}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":73.8,"maxSkiSinkCm":18.9,"maxSoftZcm":18.9,"skiPos":[0.98],"roll":63,"vLiftoff":22.2,"tRoll":34.3,"holdSlide":14.5,"to15m":272,"stripLeftAtLiftoff":119,"wallS":348}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":1036.9,"ph":"ROLLOUT","V":6.83,"tail":{"s":195.8,"off":3.1,"clr":0.44,"ground":1053.6},"cg":{"s":202.3,"off":4},"reason":null},"damage":{"yields":4579,"breaks":11,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT","t":1041.1,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":1390}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":135,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"roll":49,"vLiftoff":28,"tRoll":93.2,"holdSlide":29.2,"to15m":215,"stripLeftAtLiftoff":127,"wallS":582}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 22 m/s, run 89 m, stopped with 35 m left, no damage
+  ok   ...the skis in powder: a 19.3 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 63 m (119 m of the strip left), 15 m over the lift-off point at 272 m, no damage
+  ok   PACKED, TAKE-OFF: off in 49 m (127 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4579 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (1)
+(exit code 1)
+
+# SKISARDENT, its full output:
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":1036.9,"maxSkiSinkCm":19.3,"maxSoftZcm":19.3,"skiPos":[1,1],"landing":{"run":89,"sink":-1.36,"V":22,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":27,"stopLeft":93},"stopLeft":35,"wallS":1381}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":73.8,"maxSkiSinkCm":18.9,"maxSoftZcm":18.9,"skiPos":[0.98],"roll":63,"vLiftoff":22.2,"tRoll":34.3,"holdSlide":14.5,"to15m":272,"stripLeftAtLiftoff":119,"wallS":348}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":1036.9,"ph":"ROLLOUT","V":6.83,"tail":{"s":195.8,"off":3.1,"clr":0.44,"ground":1053.6},"cg":{"s":202.3,"off":4},"reason":null},"damage":{"yields":4579,"breaks":11,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT","t":1041.1,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":1390}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":135,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"roll":49,"vLiftoff":28,"tRoll":93.2,"holdSlide":29.2,"to15m":215,"stripLeftAtLiftoff":127,"wallS":582}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 22 m/s, run 89 m, stopped with 35 m left, no damage
+  ok   ...the skis in powder: a 19.3 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 63 m (119 m of the strip left), 15 m over the lift-off point at 272 m, no damage
+  ok   PACKED, TAKE-OFF: off in 49 m (127 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4579 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (1)
+(exit code 1)
