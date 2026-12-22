@@ -1,16 +1,57 @@
 RUNNING (partial log)
-LABEND NO VERDICT (no section in the log: not run or cut)
-TESTFIELD NO VERDICT (no section in the log: not run or cut)
-LINEUP NO VERDICT (no section in the log: not run or cut)
-TAXICLEAR NO VERDICT (no section in the log: not run or cut)
-TOUR NO VERDICT (no section in the log: not run or cut)
-ONEWAYLAND NO VERDICT (no section in the log: not run or cut)
-ALTIPORT NO VERDICT (no section in the log: not run or cut)
+LABEND PASS
+TESTFIELD FAIL | first failing line: FAIL HOME is the analytic record: place, heading, length, width, elevation, touchdown zone
+  FAIL rows (2), word for word:
+    FAIL HOME is the analytic record: place, heading, length, width, elevation, touchdown zone
+    FAIL the Cub flies the same circuit on the analytic world (363 s vs 356 s, the same phases)
+LINEUP FAIL | first failing line: FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL rows (6), word for word:
+    FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+    FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+    FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+    FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+    FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.26 m, 3.53 deg
+TAXICLEAR FAIL [4 shards: FAIL FAIL FAIL PASS] | first failing line: FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL rows (11), word for word:
+    FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+    FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+    FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+    FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+TOUR FAIL [4 shards: FAIL FAIL FAIL PASS] | first failing line: FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+  FAIL rows (7), word for word:
+    FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+    FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.7 m (the hold 110 m in))
+    FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+    FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: a fus member broke; yield: 185 member(s) yielded (first: {"beam":122,"cls":"fus","t":915.2679011539362}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 915.2); dent: the airframe dented)
+    FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+    FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+    FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
+ONEWAYLAND PASS
+ALTIPORT FAIL [4 shards: FAIL FAIL FAIL PASS] | first failing line: FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL rows (8), word for word:
+    FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+    FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+    FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+    FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 193 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.9146396235506}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 2 nodes))
+    FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+    FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":5171,"breaks":121,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 5171 member(s) yielded (first: {"beam":444,"cls":"fus","t":445.40291668616857}); break: 121 member(s) broke; prop-strike: the propeller struck (ground, t 440.2); dent: the airframe dented; obstacle: a node inside an obstacle on 12 steps (max 17 nodes))
+    FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 5171 member(s) yielded (first: {"beam":444,"cls":"fus","t":445.40291668616857}); break: 121 member(s) broke; prop-strike: the propeller struck (ground, t 440.2); dent: the airframe dented; obstacle: a node inside an obstacle on 12 steps (max 17 nodes))
+    FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 850.8 m MSL, 1657.3 m out)
 
-TOTALS: 0 PASS, 0 FAIL, 7 NO VERDICT, 0 SKIPPED (of 7)
+TOTALS: 2 PASS, 5 FAIL, 0 NO VERDICT, 0 SKIPPED (of 7)
 
 Log section lines:
 ### (restarted after a container restart at 03:34Z; the first run, cut, is in run1-cut-by-container-restart.log)
 ### node flyDiy/tools/build.js
 ### build exit 0
 ### cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=LABEND,TESTFIELD,LINEUP,TAXICLEAR,TOUR,ONEWAYLAND,ALTIPORT
+### run_gates exit 1
+### BEFORE table: FLYDIY_CORE=/tmp/before_core.js node tools/_labend_check.js --table (core of a295de805)
