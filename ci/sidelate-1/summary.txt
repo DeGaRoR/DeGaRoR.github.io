@@ -1,7 +1,7 @@
 sidelate-1 (WORKER-8): branch world/road-side ac0ea8277 vs master 8dec759d6, both built, --jobs=2. Verdicts from each gate's own GATE line; red rows (lines with FAIL) compared word for word.
 
 PAVEMENT         branch PASS | master PASS
-PATCHWORKER      branch RE-RUN ALONE RUNNING (the --jobs=2 run had no GATE line: memory, see meta.txt) | master RE-RUN ALONE QUEUED (the --jobs=2 run lost its child to the memory limit: NO VERDICT from it, see meta.txt)
+PATCHWORKER      branch PASS [verdict from the re-run alone: branch.rerun-PATCHWORKER.log] | master RE-RUN ALONE QUEUED (the --jobs=2 run lost its child to the memory limit: NO VERDICT from it, see meta.txt)
 PATCHBOUNDS      branch PASS | master PASS
 CONTACT          branch FAIL | master FAIL
    red on BOTH:
@@ -70,4 +70,4 @@ COMMITHYGIENE    branch PASS | master PASS
 BUILT            branch PASS | master PASS
 
 SKIPPED-BROWSER: none   SKIPPED-TIMING: none (FRAMECOST counts work on a virtual clock - not a timing gate). A gate's own SKIP shows as SKIP.
-totals: branch 7 PASS, 1 RE-RUN, 5 FAIL | master 7 PASS, 1 RE-RUN, 5 FAIL; RUNNING
+totals: branch 8 PASS, 5 FAIL | master 7 PASS, 1 RE-RUN, 5 FAIL; RUNNING
