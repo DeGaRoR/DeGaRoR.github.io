@@ -77,6 +77,7 @@ const GEN_CERT = {
   uMember: 1.15,             // an ordinary member breaks at 1.5 F_l m x uMember
   uFit: 1,                   // a joint at 1.5 F_l m x uFit
   kappa: 0.1,                // the floor: kappa x the member's physics (the census: HANDOVER G1831, kappa.json)
+  hookSpread: 0.3,           // WS-524: the tow line's nodes, within this of the hook (tow.js TOW_CG.spread)
   gustUde: 15.24,            // WS-539: 23.333(c)'s derived gust at V_C, 50 ft/s (the tail gust cases 23.425 / 23.443)
   dynCtl: 2,                 // the controls' hard-over cases, suddenly applied: twice the static load
   dropCap: true,             // the drop at 23.473(d)'s 10 ft/s cap rather than the build's own V (GATE TREECRASH drops there)
@@ -1173,6 +1174,34 @@ function* genCertifySteps(def, opt) {
       const lt = Math.max(0.5, Math.abs(Vg.x - c[0])), aT = slope(1.55 * Vg.h * Vg.h / Vg.S);
       const mu = 2 * M / (rho * Vg.c * aT * Vg.S) * (Iy / M) / (lt * lt), K = 0.88 * mu / (5.3 + mu);
       for (const sg of [1, -1]) gust(sg > 0 ? 'gustFinR' : 'gustFinL', Vg, { side: sg * K * Ude });
+    }
+  }
+  // WS-524 (Deform 23 Dec, * Game + A0): THE LAUNCH HOOK (CS-22.581 aerotow, 22.585 winch - the factors and the
+  // angles AS RECALLED, A0 to open them). No case pulled the tow hook, so nothing sized the truss behind it: the
+  // Archaeopteryx's car tow broke a nose-pod diagonal (beam 46, a 0.35 kN compression cap) at 222 m. The line at the weak
+  // link (params.towLineN x GEN_RULES.towLine.weakK) x the factor (aerotow 1.3, winch 1.2), on the nodes the sim pulls
+  // (src/vehicle/tow.js towHookNodes: refs.towHook[0] and every non-gear node within 0.3 m of it, equal shares), in the
+  // aerotow's directions (ahead, 20 deg up, 40 deg down, 30 deg either side) and the winch's (30, 60 and 75 deg below the
+  // horizon), on the aeroplane in level flight at V_A, the rest the rigid body's acceleration
+  {
+    const rf = def.refs || {}, h0 = Array.isArray(rf.towHook) ? rf.towHook[0] : rf.towHook, LN = def.params && +def.params.towLineN;
+    if (h0 != null && h0 >= 0 && LN > 0) {
+      const gearN = new Set([].concat(rf.mains || [], rf.tw != null ? [rf.tw] : [], rf.tw2 != null ? [rf.tw2] : []));
+      const P0 = def.nodes[h0].p, hk = [];
+      def.nodes.forEach((nd, i) => { if (!gearN.has(i) && Math.hypot(nd.p[0] - P0[0], nd.p[1] - P0[1], nd.p[2] - P0[2]) <= GEN_CERT.hookSpread) hk.push(i); });
+      if (!hk.includes(h0)) hk.push(h0);
+      const weak = LN * ((typeof GEN_RULES !== 'undefined' && GEN_RULES.towLine && GEN_RULES.towLine.weakK) || 2);
+      const tH = genCertAeroLoads(def, PS, { V: VS.VA, nz: 1, trim: true });
+      const D2R = Math.PI / 180;
+      for (const [nm, fac, up, side] of [['hookAhead', 1.3, 0, 0], ['hookUp', 1.3, 20, 0], ['hookDown', 1.3, -40, 0],
+                                          ['hookSideR', 1.3, 0, 30], ['hookSideL', 1.3, 0, -30],
+                                          ['winch30', 1.2, -30, 0], ['winch60', 1.2, -60, 0], ['winch75', 1.2, -75, 0]]) {
+        // the line's direction from the hook (x aft, y up, z left): ahead is -x
+        const cu = Math.cos(up * D2R), u = [-cu * Math.cos(side * D2R), Math.sin(up * D2R), cu * Math.sin(side * D2R)];
+        const F = Float64Array.from(tH.raw), f = fac * weak / hk.length;
+        for (const i of hk) for (let j = 0; j < 3; j++) F[i * 3 + j] += f * u[j];
+        put(nm, genCertForces(flight, genCertRelieve(def, F)));
+      }
     }
   }
   // THE EMERGENCY LANDING (23.561(b)): an item of mass that could injure an occupant is restrained under ultimate
