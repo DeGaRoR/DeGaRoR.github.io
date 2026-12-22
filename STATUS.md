@@ -1,9 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T17:50:20Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 8.09 9.03 9.11
+- State: ALIVE. Updated: 2026-12-22T18:00:10Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 6.05 8.04 8.64
 
 ## Running now (here)
+- reds-ws189-w-2 (* A0 REDS) ref=aa41126d8: wsweep.sh V2 x wall throttle 0.25..0.45 -> claude/ci-results-reds-ws189-w-2
 
 ## MY MISTAKE 17:52Z: a stray branch claude/ci-results-deform-x
 - A typo in a push command also pushed reds-ws189-d-a's result commit (d9ffe5292) to a NEW branch, claude/ci-results-deform-x. It is NOT a Deform job: it is the same commit as claude/ci-results-reds-ws189-d-a, nothing else. The git proxy refuses deletes here (HTTP 403), so it stays; anyone may ignore it or delete it.
