@@ -1,0 +1,4 @@
+job pilot-turnaround-1 from * Pilot (master's TAKEOFF turn-around trace + TAXICLEAR rows, for the turn-around fix)
+ref 28eb53644d1633992c9a4fd50a2f758dd4221a6e (master (built))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-22T06:01:36Z

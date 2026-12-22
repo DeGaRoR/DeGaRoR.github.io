@@ -1,0 +1,5 @@
+RUNNING pilot-turnaround-1
+G1 (not run yet)
+G2 (not run yet)
+G3 (not run yet)
+(no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE )
