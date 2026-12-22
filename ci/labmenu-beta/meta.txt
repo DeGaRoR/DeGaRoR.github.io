@@ -3,7 +3,7 @@ ref: c6f87192a
 HEAD (checked out, detached): c6f87192a76abbd4c50c00d81731d3a59470ca50
 origin/master at start: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
 start UTC: 2026-12-22T02:52:26Z
-end UTC: (running)
+end UTC: 2026-12-22T02:54:41Z (stopped: browser gate)
 nproc: 4
 node: v22.24.0
 commands (cwd = repo root of the worktree):
