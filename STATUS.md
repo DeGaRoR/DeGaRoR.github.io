@@ -1,11 +1,12 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T15:49:53Z (UTC)
+- updated: 2026-12-22T16:14:52Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
+- reds-engw-1 (from * A0 REDS, d2720dfba = master + the three rebaked cards, no build): ENGCONFIG,BUILT,COMMITHYGIENE, running HERE since 16:14Z; then reds-engw-q-1 (6fa96f7fd, built, ENGCONFIG). outs: claude/ci-results-reds-engw-1, claude/ci-results-reds-engw-q-1
 - planes-ws518-a1 (from * Planes, d1048070d claude/planes-ws518-slice, build db9e7e9a5d09): 14 gates (13 run, CARDS SKIPPED-BROWSER), running HERE side by side with b1 since 15:47Z (DERIVED's 18 shards make this long). out: claude/ci-results-planes-ws518-a1
 - planes-ws518-b1 (from * Planes, 212015fd8 claude/newcards5-wip, build 90c2766ac04c): the same, running HERE since 15:47Z. out: claude/ci-results-planes-ws518-b1
 - reds-dsim-bis-1 (from * A0 REDS, ac6a6b6e2): the built first-parent bisect (bis.sh, GOODS f9f813191 2b2a52772, BAD 8dec759d6, PROBE _designcheck_check.js --only=sim). TAKEN BY the baron-1 helper (session_01RorUqH99HhE78KGn7AXtBf) in its own worktree, 15:37Z. out: claude/ci-results-reds-dsim-bis-1
@@ -18,6 +19,7 @@
 (empty)
 
 ## Finished
+- reds-rb-walk-1 (from * A0 REDS): DROPPED by REDS before it started (the REALBAND rows were named elsewhere); nothing run, nothing pushed.
 - reds-eng-write-1 (from * A0 REDS, ac6a6b6e2, no build): engwrite.sh exit 0, END 0. 3 cards written (pushpull, trimotor, four: all differed before and are the bake after); GATE ENGCONFIG on the written tree: FAIL (quad level / cut 0 / cut 2: never wings-level on the downwind); pin exit 0. out: claude/ci-results-reds-eng-write-1
 - rg-treerows-6 (from * World · rocks & ground): CANCELLED by * World (WORKER-2 ran the same gates as claude/ci-results-rg-treerows-5); the heads-1 helper says the job never reached it, so nothing ran and no out branch exists.
 - skis2-base (from A0 Integration's A0-SKIS fork, d39611a20, no build): DONE 3 PASS / 6 FAIL / 0 NO VERDICT. SKISARDENT (cut at 1800 s in the battery) re-run alone with the 3 h runner copy: GATE SKISARDENT: FAIL (3) in 2284.7 s: both landings (powder, packed) never land (DOWNWIND at t 1500 s, landing null) and the powder rut is 3.8 cm; both take-offs ok. Others: NINESTRIPS (1 of 10 shards), ALTIPORT, UNIFY, WS109, PILOT FAIL; SKISFLY, SNOWFLY, SKISEL PASS. (Finished 12:18Z; pushed late, at 13:5xZ, because my watcher looked for the wrong done file.) out: claude/ci-results-skis2-base
