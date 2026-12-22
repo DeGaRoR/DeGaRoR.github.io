@@ -1,14 +1,13 @@
-2026-12-22T22:50:43Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 456/507 at 22:50Z) | gliders-fix3 since 22:50Z HERE (USER-ASKED) | ws526-sea-2 rerun (3600 s cap) since 21:54Z HERE | heat-impact-3 since 21:55Z HERE | ON HELPERS: cards-a4 ; cards-b4 ; cards-ma4 | WAITING FOR A HELPER SLOT (session limit; start refused again 22:49Z), in this order: pilotreds-8-a, pilotreds-8-m, cards-mb4. To * Pilot: I can't message back; every FAIL row will be word for word in each ci/<id>/summary.txt. To * Game: selflw1 NO VERDICT (empty log at 1500 s) and aoa1 done, both pushed
-QUEUE PLACES: 1 gliders-fix3 / 2 ws526-sea-2 / 3 heat-impact-3 / 4 heat-impact-4 (after heat-impact-3) / 5 cards-a4 / 6 cards-b4 / 7 cards-ma4 (helpers) / 8 pilotreds-8-a / 9 pilotreds-8-m / 10 cards-mb4 (waiting for a slot)
+2026-12-22T22:54:59Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 456/507 at 22:54Z) | gliders-fix3 since 22:50Z HERE (USER-ASKED) | ws526-sea-2 rerun (3600 s cap) since 21:54Z HERE | heat-impact-3 since 21:55Z HERE | ON HELPERS: cards-a4 ; cards-b4 ; cards-ma4 | WAITING FOR A HELPER SLOT (session limit): cards-mb4. pilotreds-8-a/-m DROPPED as * Pilot asked (never started). To * Game: selflw1 NO VERDICT (empty log at 1500 s) and aoa1 done, both pushed
+QUEUE PLACES: 1 gliders-fix3 / 2 ws526-sea-2 / 3 heat-impact-3 / 4 heat-impact-4 (after heat-impact-3) / 5 cards-a4 / 6 cards-b4 / 7 cards-ma4 (helpers) / 8 cards-mb4 (waiting for a slot)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 143; every result is on its claude/ci-results-<id> branch)
-- realband-dry-1 DONE (helper; push aa978804d; 86206e6c4 built): line 1 --write wrote 24 figures (pa18f 15, petrel42 9), no GATE line, exit 0; line 2 GATE REALBAND: PASS (18 planes, 0 FAIL rows); baseline diff 61+/26- - verified from the logs
+(last 36 of 144; every result is on its claude/ci-results-<id> branch)
 - boom-bisect-1 DONE (here; push 3fab1f7d0): culprit 4ab3c819d HULL-B50 composite recalibration (carbon k x0.55, lin x0.45; src/core/60_gen_spec.js); parent d8e59d31c GOOD 2.83, culprit BAD 4.20, twice each; stale cores built in the throwaway worktree (noted)
 - reds-full8d-5 DONE (helper; push 2419eb839 + WORKER-5's d8ad00872; 8dec759d6 no build): 70 PASS / 13 FAIL / 0 NO VERDICT; DERIVED 8/8 PASS. FAIL: DMGLOOK, SCENERYED, DMGTYRE, DMGDAMP, PREMRASTER, DESIGNCHECK, PHONETAP*, DMGSETTLE, SKISARDENT, ALTIPORT, DESTTO, ARCHETYPES, PILOTPAGE*. *browser: PHONETAP on SwiftShader (not a real GPU), PILOTPAGE 'no page target' - FAIL by their GATE lines, no game verdict here
 - dc3v3-rb3 DONE (here; push cfa6d5300; 13aab4ff0 built fe1d18ca0c0d): real_check dc3r --quick twice, both exit 0; JSONs differ only in stamp/wall times and shape.drawn.points 132457 vs 132456
@@ -44,3 +43,4 @@ BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a
 - gliders-still-wip DONE (here; 6450ad288 built): x/centre/nolw = base (wingtip, no break); hands: node 133 SK runs away to 35 m/s, tail beam 581 breaks 4.4 s
 - gliders-aoa1 DONE (here; a1e436f97 built): rest w2 banks 10.7 deg no break; ls4 cartow no break, 'LIFT-OFF' at 29.5 s but h 1 to the end; ls4 winch released 374 m, glide, no break; geardip hook rows
 - gliders-selflw1 NO VERDICT (here; 35a33832b built): pilot_trace w23->w23 rc=124 at 1500 s, empty log; not rerun
+- pilotreds-8-a / pilotreds-8-m: DROPPED by * Pilot · reds (running them in its own container); never started; helper sessions archived 22:54Z
