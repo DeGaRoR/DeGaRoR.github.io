@@ -263,7 +263,11 @@ var AUDIO = (function () {
       if (api.state === 'failed') return 'The browser refused the sound context.';
       if (api.state === 'off') return 'Sound is off.';
       return (api.state === 'suspended' ? 'Silent (hidden, paused or unfocused)' : 'Playing') +
-        (ctx ? ' · ' + Math.round(ctx.sampleRate / 100) / 10 + ' kHz' : '') + ' · ' + srcs.length + ' source' + (srcs.length === 1 ? '' : 's');
+        (ctx ? ' · ' + Math.round(ctx.sampleRate / 100) / 10 + ' kHz' : '') + ' · ' + srcs.length + ' source' + (srcs.length === 1 ? '' : 's') +
+        // NO WORKLETS (the user 22 Dec, the HP over the home network: "I cannot hear the engine in the lab"): a plain-http address other
+        // than localhost is not a secure page, and the browser gives such a page no AudioWorklet - the engine, the propeller and
+        // the wind are worklets, so only the music and the samples play. Said here, once, rather than a silent engine
+        (ctx && !ctx.audioWorklet ? ' · no engine or wind voices: this address is not a secure page (https or localhost needed)' : '');
     },
     mount(body, kit) { mountRows(api, body, kit, false); },
     update,
@@ -306,6 +310,7 @@ var AUDIO = (function () {
     try { ctx = new AC({ latencyHint: LAT_HINT }); }
     catch (e) { api.state = 'failed'; console.warn('flyDiy audio: no context', e); return; }
     api.ctx = ctx;
+    if (!ctx.audioWorklet) console.warn('flyDiy audio: no AudioWorklet (' + (W.isSecureContext === false ? 'not a secure page: use https or localhost' : 'this browser') + ') - the engine, propeller and wind voices will be silent');
     build();
     if (!P && AP) { P = AP.audioParamsBlock(); api.params = P; }
     api.state = 'running';
