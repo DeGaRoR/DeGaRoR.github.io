@@ -36,6 +36,12 @@ const ONLY = opt('only', null) ? opt('only').split(',') : null;
 // the buckets (the pick, the buckets off); default both (what the gate holds)
 const BVAR = opt('bvar', 'both');
 const STAND_MAX = +opt('stand-max', 8);
+// THE BEACONS' MIRRORS TURN WITH THE CLOCK (_cage_light.js driveRotor: the angle is the time's, set at each draw), not with
+// the build: before each fingerprint every liRotor_ group is stood at its rest angle, the same for every way (the proof on
+// master: the Cub's beacon mirror the only object off, on 7 rows of 30, at whatever angle the clock had reached)
+const FREEZE = `(() => { const S = window.CAGE_SCENE; if (!S) return 0; let n = 0;
+  S.traverse(o => { if (o.name && o.name.indexOf('liRotor_') === 0) { o.rotation.set(0, 0, 0); n++; } });
+  if (n) S.updateMatrixWorld(true); return n; })()`;
 const DEFAULT_ROWS = ['gearRetract', 'gearFold', 'gearTri', 'paxWinN', 'gearType', 'gearFloats', 'lever', 'lightSw', 'dial'];
 const log = s => console.log('  ' + s);
 const SETTLE = +opt('settle', 1500);
@@ -129,7 +135,8 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     // a millimetre (the proof on master, where both ways are the same plain build: crewOn, aeroNose, hullOn ... read
     // DIFFER, the root's height 0.25 mm apart). The stand is built again until the scene's root and the resolved spec stand
     // still from one build to the next (STAND_MAX builds at most; a stand that never stops is said, and the row is not judged)
-    const standKey = () => { const F = JSON.parse(run(FP)).out; return hash() + '|' + (F[0] || '') + '|' + (F[1] || '').slice(0, 400); };
+    const fpNow = () => { run(FREEZE); return JSON.parse(run(FP)); };
+    const standKey = () => { const F = fpNow().out; return hash() + '|' + (F[0] || '') + '|' + (F[1] || '').slice(0, 400); };
     let standMiss = 0;
     const settle = async () => {
       let k0 = null, ok = false;
@@ -155,7 +162,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       // (the old way's own sliced detail layers and the CG handshake: the timers run the same span both ways)
       U.pickFast = old && BVAR !== 'buckets' ? false : undefined; W.EDITLOCAL_OFF = !!old && BVAR !== 'pick';
       try { await P.until(() => false, SETTLE); await noseSettled(); } finally { U.pickFast = undefined; W.EDITLOCAL_OFF = false; }
-      const out = { h: hash(), F: JSON.parse(run(FP)), relTxt };
+      const out = { h: hash(), F: fpNow(), relTxt };
       backF();
       await P.until(() => false, SETTLE); await noseSettled();
       return out;
