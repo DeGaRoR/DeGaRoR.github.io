@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 7d6e96eb711dd09b
+// body-sha256: 4b11ec6aa61ab575
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -34771,7 +34771,14 @@ function makePilot(sim, def, world, opts) {
 
       case 'ABORT': {
         SV.IthMaxT = 0.15; SV.IthGain = null;
-        engage('RWY', 'DE', 'SET', { thr: 0, de: trike ? 0.15 : (V > (A.VTailDown ?? A.VTailUp) ? -0.05 : 0.35) });
+        // PILOT-REDS (the Pilot coordinator's order, 22 Dec): A REJECTED TAILDRAGGER IS NOT PULLED WHERE ITS WING CAN STILL FLY IT.
+        // The back stick's test was the landing roll's tail pin, VTailDown - 99 on every flapped taildragger (62_gen_aero: the
+        // PA-18's cure, the tail pinned from the touch of a 1.1 Vs arrival) - so a rejected take-off held 0.35 back at ANY speed:
+        // the twin-boom pusher on its inverted-V tip wheels (TAILWHEEL I 'down & out') rejected at 40.9 m/s, the throttle
+        // closed took the thrust line's nose-down couple away, the 0.35 rotated it into a 42 m zoom, the stall and an 18 m/s
+        // impact. The roll-out's own bound (G381: the stick back only under 1.15 VRot - "full back stick at 1.35 Vs lifted the
+        // cub off for six seconds"): over it the stick is slightly forward and the wheels stay down; under it, as before
+        engage('RWY', 'DE', 'SET', { thr: 0, de: trike ? 0.15 : (V > (A.VTailDown ?? A.VTailUp) || V > 1.15 * (A.VRot || 18) ? -0.05 : 0.35) });
         brakeRamp = Math.min(brakeRamp + A.brakeRampRate * dt, A.brakeMax);
         c.brake = brakeRamp * Math.min(1, Math.max(0, (Vg - A.VBrakeRelease) / 2.0));
         const left = runwayLeft();
