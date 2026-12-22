@@ -131,14 +131,16 @@ ARCHETYPES [shard 2/4] FAIL 1033.6 s
 ARCHETYPES [shard 3/4] FAIL 758.9 s
       FAIL   LS4-alike: the circuit completes — capsized
     GATE ARCHETYPES: FAIL (1)
-[line g7] not started
-HITBOX PENDING
-RECDIVERGE PENDING
-SIMWORKER-PAGE PENDING
-SIMWORKER-PLACE PENDING
+[line g7] ended 2026-12-22T08:51:02Z exit 1
+HITBOX FAIL
+      FAIL arch:c172 e: the spec shape costs less than the raster it replaces  (176 ms against 133 ms (walk + 0.5 m raster, 179656 tris); 21.0 KB against 7.2 KB)
+    GATE HITBOX: FAIL
+RECDIVERGE PASS
+SIMWORKER-PAGE PASS
+SIMWORKER-PLACE PASS
 [line g8] not started
 JOINPARITY PENDING
 DMGCRASHUI PENDING
 DMGUPLOAD PENDING
 
-totals: 34 PASS, 13 FAIL, 0 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 7 pending (rows; a sharded gate counts each shard)
+totals: 37 PASS, 14 FAIL, 0 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 3 pending (rows; a sharded gate counts each shard)

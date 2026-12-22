@@ -20,3 +20,4 @@ commands (from flyDiy/):
 [line g4] node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=2 --only=ENGTORQUE,DMGPLOUGH,POD,DMGFLOATTO,CANDIDATES,OBSTACLE,PILOTACT,DMGCOMPOSITE
 [line g5] node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=2 --only=CERTGATES,GEARFALL,HULL,WHEELSIZE,PILOTCANFLY,HOTHIGH,SKIS
 [line g6] node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=2 --only=DMGGEAR,ARCHETYPES
+[line g7] node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=1 --only=HITBOX,RECDIVERGE,SIMWORKER-PAGE,SIMWORKER-PLACE
