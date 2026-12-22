@@ -523,3 +523,9 @@ SHARD 2/3: 4 of 13 heavy jobs
 [run_gates] 11/44 jobs done · running UNIFY/0 1097 s, UNIFY/2 250 s
 [run_gates] 11/44 jobs done · running UNIFY/0 1127 s, UNIFY/2 280 s
 [run_gates] 11/44 jobs done · running UNIFY/0 1157 s, UNIFY/2 310 s
+[run_gates] 12/44 jobs done · running UNIFY/0 1187 s, UNIFY/3 30 s
+[run_gates] 12/44 jobs done · running UNIFY/0 1217 s, UNIFY/3 60 s
+[run_gates] 13/44 jobs done · running UNIFY/3 90 s, PILLAR 9 s
+[run_gates] 13/44 jobs done · running UNIFY/3 120 s, PILLAR 39 s
+[run_gates] 13/44 jobs done · running UNIFY/3 150 s, PILLAR 70 s
+[run_gates] 13/44 jobs done · running UNIFY/3 180 s, PILLAR 100 s
