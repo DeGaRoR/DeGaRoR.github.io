@@ -116,6 +116,7 @@ INSTANT  FAIL  [GATE INSTANT: FAIL (4 row(s) differ) ]  END INSTANT exit 1 2026-
         wall cub: 791 s (boot 365 s; slowest rows dashBack 34 s, noseDroop 30 s, rimW 24 s)
         wall metal: 1371 s (boot 772 s; slowest rows wgSpan 36 s, rimW 32 s, seatH 31 s)
         4 row(s) differ
-INSTANTREL  RUNNING
-DMGGEAR  (not started)
+INSTANTREL  PASS  [GATE INSTANTREL: PASS ]  END INSTANTREL exit 0 2026-12-22T14:26:11Z
+        wall cub: 688 s (boot 526 s; slowest rows wgSpan 20 s, seatH 19 s, s1Z 19 s)
+DMGGEAR  RUNNING
 CLOUD  (not started)
