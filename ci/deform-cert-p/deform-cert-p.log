@@ -228,3 +228,9 @@ core /tmp/core_base.js PHYSICS_V 11 GEN_CERT_V 7, 135 builds
 4 (Cessna 172 floats (career)): unsolved 0, held 0, over 1e6 N 0/543, largest 65 kN, 36.3 s
 7 (Rufus): unsolved 0, held 0, over 1e6 N 0/395, largest 167 kN, 20.9 s
 26 (Client Cub): unsolved 0, held 0, over 1e6 N 0/404, largest 14 kN, 16.1 s
+40 (Test copy: B-CESS, the aluminium C172 (2026-09-26)): unsolved 0, held 0, over 1e6 N 0/452, largest 31 kN, 26.5 s
+6 (Twin busher floats 4b): unsolved 0, held 0, over 1e6 N 0/649, largest 149 kN, 51.8 s
+13 (STOL Cub): unsolved 0, held 0, over 1e6 N 0/404, largest 16 kN, 11.8 s
+17 (ugly bi): unsolved 0, held 0, over 1e6 N 0/730, largest 20 kN, 38.5 s
+18 (mosquito): unsolved 0, held 0, over 1e6 N 0/481, largest 68 kN, 36.8 s
+21 (pusherLight): unsolved 0, held 0, over 1e6 N 0/400, largest 784 kN, 17.4 s
