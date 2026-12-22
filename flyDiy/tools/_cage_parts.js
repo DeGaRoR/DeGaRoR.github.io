@@ -976,7 +976,10 @@ const CAGE_PARTS = [
                           'eng_rockerW', 'eng_rockerH', 'eng_rockerR',
                           'eng_rockerBoss', 'eng_rockerBossW',
                           'eng_rodPos', 'eng_finShape', 'eng_rockerSpan',
-                          'eng_baseFins']],
+                          'eng_baseFins',
+                          // heads-1: the cylinder plates' own shape rows (0 = the shape's own; _eng_mesh.js COVER_REAL)
+                          'eng_coverStyle', 'eng_coverW', 'eng_coverH', 'eng_coverD',
+                          'eng_coverTop', 'eng_coverScrews']],
       ['induction + exhaust', ['eng_injected', 'eng_airStyle',
                                'eng_airbox', 'eng_intake', 'eng_exStyle',
                                'eng_exDrop', 'eng_exOut', 'eng_exAim',

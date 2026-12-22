@@ -199,8 +199,12 @@ if (SELF) {
           W.EDITOR_SET_VIEW('finish'); await P.until(() => false, 400);
           W.EDITOR_SELECT(ek); await P.until(() => false, 600);
           const rows = D.getElementById('edRows');
-          const txts = rows ? Array.from(rows.querySelectorAll('.edH')).map(h => h.textContent) : [];
-          check(txts.some(t => /the cylinder heads/.test(t)), '8 the Finish page\'s engine block has a "the cylinder heads" row', txts.slice(0, 12).join(' | '));
+          // the section's own row (the materials panel's, moved under the part that claims the section): it is labelled
+          // by its key, so it is found by its data-sec, and it must be on screen (no hidden ancestor up to the column)
+          const shown = el => { for (let e = el; e && e !== rows; e = e.parentElement) if (e.style && e.style.display === 'none') return false; return true; };
+          const secs = rows ? Array.from(rows.querySelectorAll('.r[data-sec]')).filter(e => !e.classList.contains('dial')) : [];
+          const hd = secs.find(e => e.dataset.sec === 'engHead');
+          check(!!hd && shown(hd), '8 the Finish page\'s engine block has the heads\' own row (engHead), on screen', 'rows: ' + secs.map(e => e.dataset.sec + (shown(e) ? '' : ' (hidden)')).slice(0, 12).join(' | '));
         }
         W.CAGE_UI.build && W.CAGE_UI.build(); await P.until(() => false, 3000);
         wip = W.localStorage.getItem('flydiy.wip');
