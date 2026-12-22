@@ -4,3 +4,7 @@ MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-22
 HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 LINE 01/19 start 19:54:58, from flyDiy/: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the copy below is made
 LINE 01 exit 0, 3 s | 2 GATE lines
+=== CMD exit=0 2026-12-22T19:55:04Z
+=== CMD 2026-12-22T19:55:04Z: W=$PWD; O=$W/ci/reds-full8d-1; mkdir -p $O; C='node -e "const f=require('"'"'fs'"'"');const a=f.readFileSync('"'"'tools/run_gates.js'"'"','"'"'utf8'"'"');const b=a.replace('"'"'job.gate.timeout || 1800_000'"'"','"'"'10800_000'"'"');if(a===b)process.exit(9);f.writeFileSync('"'"'tools/run_gates_long.js'"'"',b)"'; echo "LINE 02/19 start $(date -u +%T), from flyDiy/: $C"; st=$(date +%s); ( exec bash /tmp/claude-0/s/347597138356/scratchpad/q/rfd_watch.sh "grep -c '^GATE [A-Z0-9_-]*: ' $O/L02.log" ) & PW=$!; (cd flyDiy && bash -c "$C") > $O/L02.log 2>&1; e=$?; kill $PW 2>/dev/null; echo "LINE 02 exit $e, $(( $(date +%s) - st )) s | $(grep -cE '^GATE [A-Z0-9_-]+: (PASS|FAIL)' $O/L02.log) GATE lines"; bash /tmp/claude-0/s/347597138356/scratchpad/q/rfd_push.sh >/dev/null 2>&1; exit $e
+LINE 02/19 start 19:55:04, from flyDiy/: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+LINE 02 exit 0, 0 s | 0 GATE lines
