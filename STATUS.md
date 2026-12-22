@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-22T16:53:26Z
+2026-12-22T17:10:07Z
 RUNNING: agleg-1 since 14:16Z (master side: ARCHETYPES,DERIVED,JOINPARITY on 8dec759d6)
-QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
+QUEUE PLACES: 1 pl-edit-a-dc3 (* Perf Lead, FORK-EDIT; 8ae2cdc9c, build + _instant_pick_check --builds dc3 --all, several hours, alone) / 2 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 3 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 4 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 5 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 6 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): agleg-1 at 16:53Z: [run_gates] 18/23 jobs done · running DERIVED/14 722 s, DERIVED/15 473 s
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
@@ -82,3 +82,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-w4-wallfold step 1 DONE (metal.txt, 49a57d1de --only metal): GATE DMGWALL: FAIL, 1 row: metal nosein past 1 mm 14.528 % (<= 2 %); past 1 cm now ok (86 of 821729). Step 2 running on helper 8
 - deform-w4-wallfold step 2 STOPPED at Deform's ask (~16:20Z; the trial moved on); deform-w4-wallfold2 (claude/deform-wallfold-wip e5499d4ce, WALL_FOLD 10 deg: metal.txt first, then the wall2 probe on the leaks left, binned by the parting angle, R.folded) -> helper 8 as its job 8, before chatter
 - nine63-c DONE on helper 3 (claude/ci-results-nine63-c): b7f1c9398 built: 10 FAIL (RADIALDIV, TOUR, ALTIPORT, UNIFY, DMGTYRE, DESIGNCHECK, JOINPARITY, WS109, ARCHETYPES, PILOTMATRIX) / 8 PASS; TOUR shard 1/4 NO VERDICT (spawn ETIMEDOUT after 3600000 ms). Helper 3 archived; its slot went to helper 12 (settle3 card B on 7c2b86a4d)
+- pl-edit-a-dc3 (* Perf Lead ~16:50Z, FORK-EDIT, 8ae2cdc9c, several hours) -> WORKER-4 place 1 (pl- first), ahead of cards-b3: runs alone (8 GB heap) right after agleg-1; partial pushes hourly
