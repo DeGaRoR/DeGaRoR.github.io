@@ -1,0 +1,11 @@
+IN PROGRESS nine63-master (interim batch, Tue Dec 22 08:02:02 UTC 2026): 26/69 jobs done; 3 of 39 gates have printed their verdicts so far.
+
+ref 28eb53644d1633992c9a4fd50a2f758dd4221a6e run as sent (no build: it holds a committed build). NOTE: origin/master had moved to b9fafbf677f9fcfe2038fc0f3a1dc6038607798a at fetch time; this run is the older SHA as sent.
+
+| gate | shards | GATE line(s) | verdict |
+|---|---|---|---|
+| STOL | 1 | GATE STOL: PASS | PASS |
+| GEN | 4 | PASS / PASS / PASS / PASS | PASS |
+| PILOT | 3 | PASS / PASS / PASS | PASS |
+
+(the other 36 gates: still running)
