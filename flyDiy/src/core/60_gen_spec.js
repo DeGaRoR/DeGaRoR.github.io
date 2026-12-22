@@ -2269,10 +2269,18 @@ const GEN_COOL = {
   //   cpShoulder a flush opening on the cowl's propeller-end shoulder, the forward 30 % (-0.3 to -0.6)
   //   cpBase    an opening facing aft, the base pressure (-0.1 to -0.25)
   //   cpGill    the gills' hoods add their own suction over a flush opening (Cp - kf sin(theta))
-  //   dpNeed    the pressure drop across the fins, Pa, at the air the hot climb needs (the makers' installation figure:
-  //             a light flat engine 3-6 in H2O; ~5 in = 1250 Pa until H1c gives each engine its own)
+  //   dpNeed    (H1a's one figure, kept for an engine the law below cannot read) the fins' pressure drop, Pa
   //   gap       the propeller's disc stands this far ahead of the cowl's propeller end, m
-  net: { Cd: 0.65, etaR: 0.85, cpFlush: -0.10, cpShoulder: -0.40, cpBase: -0.20, cpGill: -0.15, dpNeed: 1250, gap: 0.10 },
+  // H1c, THE FINS' PRESSURE DROP PER ENGINE (genHeatDpNeed), at the MAKERS' condition - a standard-day climb - so a hot day
+  // asks more of the openings by itself:
+  //   an engine's own GEN_COOL.engines row's dpNeed when a maker gives one; else
+  //   AIR-COOLED HEADS: dpRef x (power per cylinder / cylRef) ^ dpExp - anchored on Lycoming's installation figure for
+  //     the O-320, 5.5 in H2O = 1370 Pa at 40 hp a cylinder (the O-360's 6.5 in at 45 hp a cylinder gives the exponent
+  //     between 1.1 and 1.4; 1.1 is what the fins' own scaling gives - heat per cylinder over a fin area growing with
+  //     the cylinder - and reads the O-360 at 6.3 in, the A-65 at ~2 in). FLAGGED ESTIMATE off the anchor ('law').
+  //   LIQUID (the radiator in the cowl, no duct): dpLiquid, a radiator core's drop at its design flow (~2 in), FLAGGED
+  net: { Cd: 0.65, etaR: 0.85, cpFlush: -0.10, cpShoulder: -0.40, cpBase: -0.20, cpGill: -0.15, dpNeed: 1250, gap: 0.10,
+         dpRef: 1370, cylRef: 29830, dpExp: 1.1, dpLiquid: 500 },
 };
 
 const GEN_GAUGE = {

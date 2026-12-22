@@ -904,6 +904,19 @@ function genHeatOpenings(S, op) {
 // looks into the local flow (1 into it, 0 flush, -1 aft): into it, Cp rises to etaR (the ram); aft, it falls to the
 // base pressure; flush, the surface's own (the cowl's shoulder at the propeller end, else the mid-body), the gills' hoods
 // adding their suction
+// H1c: THE FINS' PRESSURE DROP an engine needs at the makers' condition (GEN_COOL.net, its comment): its own row's figure,
+// else the air-cooled law off Lycoming's O-320 anchor by power per cylinder, else the liquid radiator's; { dp Pa, src }
+function genHeatDpNeed(EN, eng, path, EF) {
+  const KN = GEN_COOL.net || {};
+  if (EF && EF.dpNeed > 0) return { dp: EF.dpNeed, src: 'maker' };
+  if (path === 'liquid') return { dp: KN.dpLiquid > 0 ? KN.dpLiquid : KN.dpNeed, src: 'liquid' };
+  const custom = !!(EN && EN.custom);
+  const row = custom || typeof GEN_DRIVE === 'undefined' ? {} : (GEN_DRIVE.eng[genEngineRowKey(GEN_DRIVE.eng, EN && EN.type, eng)] || {});
+  const fam = typeof GEN_DRIVE !== 'undefined' ? GEN_DRIVE.famCyl : { four: 4, two: 2 };
+  const cyl = (custom && eng.cyl > 0 ? eng.cyl : row.cyl) || (eng.layout === 'radial' ? 7 : fam[eng.family] || 4);
+  if (!(eng.powerW > 0) || !(KN.dpRef > 0)) return { dp: KN.dpNeed, src: 'default' };
+  return { dp: KN.dpRef * CORE_MATH.pow(eng.powerW / cyl / KN.cylRef, KN.dpExp), src: 'law', cyl };
+}
 function genHeatOpenP(B, at, uz, K, L) {
   const c = -B.normal[2] * uz;
   const flush = (B.pos[2] > 0.7 * L ? K.cpShoulder : K.cpFlush) + (B.gill ? K.cpGill : 0);
@@ -983,7 +996,9 @@ function genCoolingOne(S, o, k) {
   // climb needs (GEN_COOL.net.dpNeed: one figure until H1c gives each engine its own); no outlet is sized for you
   const KN = K.net || {};
   const NET = GEN_RULES.heatNet && op.kind === 'measured' && !duct && path !== 'turbine' && path !== 'electric' ? genHeatOpenings(S, op) : null;
-  const kCore = NET && h0.need > 0 ? 2 * h0.rho * KN.dpNeed / (h0.need * h0.need) : 0;
+  // (H1c: the engine's own drop, genHeatDpNeed, at the makers' condition - the standard-day climb's need)
+  const DP = NET ? genHeatDpNeed(EN, eng, path, EF) : null, hS = NET ? air(makeAtmos({ dISA: 0 }), 0, climbK, VC, false) : null;
+  const kCore = NET && hS.need > 0 ? 2 * hS.rho * DP.dp / (hS.need * hS.need) : 0;
   const uz = op.pushes ? 1 : -1;                                  // which way the flight comes along the cowl (its mounting)
   const netCase = (A, h, pFrac, Veas, ground, size) => {
     const rho = A.rho(h), sig = A.sigma(h), Tc = A.T(h) - 273.15;
@@ -1001,7 +1016,7 @@ function genCoolingOne(S, o, k) {
       : sol.dOut >= sol.dIn && sol.dOut >= sol.dEng ? 'outlet' : sol.dEng > sol.dIn ? 'engine' : 'inlet';
     const r = { rho, oatC: Tc, Q: Q / 1000, dT: dT(Tc), need, pass, flow, bare, margin: need > 0 ? pass / need : Infinity, Vin, limit,
                 inNeed: null, inPass: null, outNeed: null, outPass: null,
-                net: { pRef: sol.pRef, pIn: sol.pIn, pOut: sol.pOut, m: sol.m, ops: sol.ops, V, rho,
+                net: { pRef: sol.pRef, pIn: sol.pIn, pOut: sol.pOut, m: sol.m, ops: sol.ops, V, rho, dpNeed: DP.dp, dpSrc: DP.src,
                        open: base.map((B, i) => ({ what: NET.list[i].what, A: B.A, n: B.n, p: B.p, m: sol.m_i[i], nz: NET.list[i].normal[2] })) } };
     if (size) {
       // the inlets (or the outlets) as drawn x s that pass m x the need, in closed form: scaling one side keeps its mean

@@ -162,6 +162,24 @@ console.log('RING AND BAND (H1b, WS-520 1/1b: the cowl outside its firewall, the
   ok(p.m > 0 && p.m_i[iR] > 0, 'a pusher\'s turned cowl takes its air in by the ring (' + p.m_i[iR].toFixed(3) + ' kg/s)');
 }
 
+console.log('THE FINS\' DROP PER ENGINE (H1c, 5.2-5/6: genHeatDpNeed, the makers\' condition)');
+{
+  const PP = k => C.POWERPLANTS[k], inH2O = Pa => Pa / 249.09;
+  const dp = (k, EF) => { const E = PP(k).engine; return C.genHeatDpNeed({ type: k }, E, E.cooling === 'liquid' ? 'liquid' : 'air', EF || {}); };
+  const o320 = dp('o320_mccauley'), io360 = dp('io360_mccauley'), a65 = dp('a65_sensenich74'), r912 = dp('rotax912_warp');
+  ok(o320.src === 'law' && inH2O(o320.dp) > 4.8 && inH2O(o320.dp) < 5.5,
+     'the O-320-E2D (150 hp, 4 cylinders) asks ' + inH2O(o320.dp).toFixed(2) + ' in H2O, under Lycoming\'s 5.5 in for the 160 hp O-320 it is anchored on');
+  ok(Math.abs(inH2O(io360.dp) - 6.5) < 0.65, 'the IO-360 (180 hp) asks ' + inH2O(io360.dp).toFixed(2) + ' in H2O, within 10 % of Lycoming\'s 6.5 in for the 180 hp O-360 (the check on the exponent)');
+  ok(inH2O(a65.dp) > 1.5 && inH2O(a65.dp) < 2.5 && a65.dp < o320.dp && o320.dp < io360.dp,
+     'the A-65 (16 hp a cylinder) asks ' + inH2O(a65.dp).toFixed(2) + ' in H2O; more heat per cylinder, more drop (' + [a65, o320, io360].map(x => Math.round(x.dp)).join(' < ') + ' Pa)');
+  ok(r912.src === 'liquid' && r912.dp === K.dpLiquid, 'the Rotax 912 (liquid) is its radiator\'s figure, ' + r912.dp + ' Pa, flagged');
+  const own = dp('o320_mccauley', { dpNeed: 999 });
+  ok(own.src === 'maker' && own.dp === 999, 'an engine row\'s own maker figure wins over the law');
+  R.heatNet = true;
+  const c = coolOf(defs[0][1]);
+  ok(c.hot.net && c.hot.net.dpSrc === 'law' && Math.abs(c.hot.net.dpNeed - a65.dp) < 1e-9, 'the Cub\'s network runs on its A-65\'s own drop (' + (c.hot.net && Math.round(c.hot.net.dpNeed)) + ' Pa, ' + (c.hot.net && c.hot.net.dpSrc) + ')');
+}
+
 console.log('REPORT (off -> on; the constants are H1c\'s, nothing ratcheted)');
 for (const [n, d] of defs) {
   R.heatNet = false; const o = coolOf(d);
