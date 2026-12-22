@@ -1,0 +1,31 @@
+LAUNCH WHEEL fitted; nose-hook node [131]
+PLANE archae mass 166 kg at w2; gear {"fairing":"none","twFairing":"spat","legFair":"none","twLegFair":"none","type":"tricycle","mono":true,"suspension":"spring","fairTail":1,"twFairTail":1,"fairMat":"glass","track":null,"x":1.8373111894549563,"y":0.00224305471055114,"wheelR":0.2,"twX":0.36202021937499973,"twY":-0.11761610587350324,"twR":0.1,"stiffness":1,"legDrop":null,"twLeg":null,"camber":0,"floats":null,"place":{"dx":0,"dtrack":0},"ul":true,"towHook":"nose","towLineDaN":80,"launchWheel":true,"sink":0.45,"twMode":"skid"}; refs noseFrame=[0,1,2,3] tailMid=[28,29] skids=[133,134] towHook=[131]
+REST t 0 s: pitch -7.0 deg, wheels on ground 2, touching:
+   130:AXLEC h 0.210 r 0.200 gap 0.010 x 1.84 y 0.00 z 0.00
+   132:TW h 0.110 r 0.100 gap 0.010 x 0.36 y -0.12 z 0.00
+   bank 0.0 deg; deepest: 130:AXLEC 0.010 (r 0.200), 132:TW 0.010 (r 0.100), 5:S1BR 0.190, 4:S1BL 0.192, 131:TOWH 0.215, 9:S2BR 0.215
+REST t 2 s: pitch -7.5 deg, wheels on ground 2, touching:
+   130:AXLEC h 0.202 r 0.200 gap 0.002 x 1.84 y 0.00 z 0.00
+   132:TW h 0.101 r 0.100 gap 0.001 x 0.36 y -0.12 z 0.00
+   bank 0.9 deg; deepest: 132:TW 0.001 (r 0.100), 130:AXLEC 0.002 (r 0.200), 5:S1BR 0.164, 4:S1BL 0.175, 131:TOWH 0.197, 9:S2BR 0.199
+REST t 10 s: pitch -6.9 deg, wheels on ground 2, touching:
+   48:WB h 0.048 r 0.000 gap 0.048 x 1.52 y 1.08 z 6.50
+   49:WB h 0.041 r 0.000 gap 0.041 x 2.12 y 1.08 z 6.50
+   130:AXLEC h 0.200 r 0.200 gap 0.000 x 1.84 y 0.00 z 0.00
+   132:TW h 0.100 r 0.100 gap 0.000 x 0.36 y -0.12 z 0.00
+   134:SK h 0.012 r 0.013 gap -0.001 x 1.69 y 1.05 z 6.50
+   bank 10.7 deg; deepest: 134:SK -0.001 (r 0.013), 132:TW 0.000 (r 0.100), 130:AXLEC 0.000 (r 0.200), 49:WB 0.041, 48:WB 0.048, 5:S1BR 0.102
+DAMAGE at rest: breaks 0 yields 0
+ENGINES 1: 0 running true key both seized false; spec engines [{"type":"eppg_direct_130","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1379111894549565,"y":0.39822142939184174,"z":0,"sense":1}]
+  THR t 1 s: V 1.54 m/s, moved 0.7 m, pitch -7.0, thrust 331 N, rpm [2303.5516879629563], power 1.00, thrustK 1.00, wheels 2, eng0 running true key both
+  THR t 2 s: V 3.16 m/s, moved 3.1 m, pitch -6.0, thrust 331 N, rpm [2304.9392291709905], power 1.00, thrustK 1.00, wheels 2, eng0 running true key both
+  THR t 3 s: V 4.74 m/s, moved 7.0 m, pitch -7.0, thrust 330 N, rpm [2307.207130641582], power 1.00, thrustK 1.00, wheels 2, eng0 running true key both
+  THR t 4 s: V 6.43 m/s, moved 12.6 m, pitch -6.6, thrust 329 N, rpm [2310.648760353233], power 1.00, thrustK 1.00, wheels 2, eng0 running true key both
+  THR t 5 s: V 8.01 m/s, moved 19.8 m, pitch -4.9, thrust 328 N, rpm [2314.745932993008], power 1.00, thrustK 1.00, wheels 2, eng0 running true key both
+  THR t 6 s: V 9.49 m/s, moved 28.5 m, pitch -6.5, thrust 326 N, rpm [2319.478868795563], power 1.00, thrustK 1.00, wheels 2, eng0 running true key both
+  THR t 7 s: V 11.01 m/s, moved 38.7 m, pitch -7.0, thrust 324 N, rpm [2325.147156270458], power 1.00, thrustK 1.00, wheels 2, eng0 running true key both
+  THR t 8 s: V 12.52 m/s, moved 50.5 m, pitch -6.2, thrust 322 N, rpm [2331.5357624506346], power 1.00, thrustK 1.00, wheels 2, eng0 running true key both
+  THR t 9 s: V 13.65 m/s, moved 63.4 m, pitch -7.1, thrust 321 N, rpm [2336.784364262524], power 1.00, thrustK 1.00, wheels 2, eng0 running true key both
+  THR t 10 s: V 14.72 m/s, moved 77.4 m, pitch -6.5, thrust 319 N, rpm [2342.268336256528], power 1.00, thrustK 1.00, wheels 1, eng0 running true key both
+  THR t 11 s: V 15.69 m/s, moved 92.3 m, pitch -8.4, thrust 317 N, rpm [2347.425245983544], power 1.00, thrustK 1.00, wheels 2, eng0 running true key both
+  THR t 12 s: V 16.30 m/s, moved 107.8 m, pitch -7.5, thrust 316 N, rpm [2350.8346815446853], power 1.00, thrustK 1.00, wheels 2, eng0 running true key both

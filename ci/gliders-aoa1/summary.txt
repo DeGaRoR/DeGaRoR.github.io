@@ -1,0 +1,14 @@
+DONE  gliders-aoa1 (a1e436f9712e497339d36ede7be7ebfc1b491a8c, built e264cb2e5e4c in the worktree)
+rest w2 rc=0
+ls4 cartow rc=0
+ls4 winch rc=0
+geardip archae rc=0
+geardip ls4 rc=0
+
+Read from the logs (WORKER-5):
+  rest archae w2: launch wheel fitted; bank 0.0 -> 0.9 (2 s) -> 10.7 deg (10 s), deepest 134:SK -0.001; breaks 0 yields 0; thrust run 8.01 m/s at 5 s, 16.30 m/s / 107.8 m at 12 s
+  ls4 cartow: line 0.00-0.07 kN for the first ~10 s; 'LIFT-OFF 28.0 m/s, 298 m from the start' at 29.5 s, yet h stays 1 m to the end; line falls to 0.00 kN by 79.5 s, V 18.5 at 89.5 s; END phase ROLL, breaks 0, crashed false
+  ls4 winch: LIFT-OFF 29.5 m/s at 5.3 s (60 m); RELEASED 374 m at 30.8 s, line max 6.18 kN; glides; END phase GLIDE, breaks 0, crashed false
+  both ls4 logs now print 'WING stall AoA 15.1 deg (incidence 1.5 deg), Vs 22.1 m/s' and an aoa column; at rest the aoa reads about +-90 deg (V ~0)
+  geardip archae: TOW HOOK nose node 131 - drawn release 2.147..2.296 m ahead of the main axle, 0.277 m up; flown hook node 1.787 m ahead, 0.178 m up
+  geardip ls4: TOW HOOK cg node 106 - drawn 0.168..0.333 m ahead, 0.103 m up; flown 0.250 m ahead, 0.142 m up

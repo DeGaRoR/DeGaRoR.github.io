@@ -1,0 +1,9 @@
+HEAD a1e436f9712e497339d36ede7be7ebfc1b491a8c
+start 2026-12-22T22:29:18Z
+build: build exit 0, never committed; build e264cb2e5e4c
+end 2026-12-22T22:43:17Z
+HEAD check: match
+ref a1e436f97 (origin/claude/gliders-wip); node tools/build.js in the throwaway worktree, as the job asks (never committed; output in build.log)
+replaces gliders-hook1 (not run), as * Game asked
+cmd (from flyDiy/, nice 5): mkdir -p ci/gliders-aoa1 && timeout 600 node tools/glider_rest.js archae w2 > ci/gliders-aoa1/rest_archae_w2.log 2>&1; echo "rest w2 rc=$?"; for m in cartow winch; do timeout 600 node tools/glider_probe.js ls4 $m w23 --T=90 --trace --dt=0.5 > ci/gliders-aoa1/ls4_$m.log 2>&1; echo "ls4 $m rc=$?"; done; for p in archae ls4; do timeout 600 node tools/glider_geardip.js $p > ci/gliders-aoa1/geardip_$p.log 2>&1; echo "geardip $p rc=$?"; done  (rc lines: rc.txt)
+nproc 4; node v22.23.5

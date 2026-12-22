@@ -1,0 +1,18 @@
+DRAWN archae: 51 meshes, the lowest drawn point y -0.649 (scene units: the up axis is the 2nd)
+  gear/edLegT                                      bottom +0.000  box x -0.06..0.06 y -0.65..-0.40 z 2.76..3.32 (918 verts)
+  gear/edLaunchWheel                               bottom +0.000  box x -0.11..0.11 y -0.65..-0.50 z 2.79..2.94 (6222 verts)
+  gear/cageLayer:gear                              bottom +0.015  box x -0.13..0.13 y -0.63..-0.37 z 2.77..3.42 (541 verts)
+  gear/edWheelR                                    bottom +0.020  box x -0.06..0.06 y -0.63..-0.23 z 1.19..1.59 (2198 verts)
+  eng/?                                            bottom +0.141  box x -0.03..0.03 y -0.51..0.44 z 0.44..0.51 (1444 verts)
+  gear/edLegR                                      bottom +0.200  box x -0.04..0.04 y -0.45..-0.19 z 1.35..1.44 (74 verts)
+  access/edAcc_static_paint                        bottom +0.226  box x 0.21..0.31 y -0.42..-0.32 z 2.50..2.65 (144 verts)
+  access/edAcc_static_metal                        bottom +0.228  box x -4.71..4.71 y -0.42..0.67 z 1.49..2.65 (1298 verts)
+  gear/edTowRelease                                bottom +0.297  box x -0.06..0.06 y -0.35..-0.26 z 3.54..3.69 (828 verts)
+FLOWN gear: type tricycle mono true wheelR 0.200 contactR 0.200 twR 0.100 twMode skid
+  130:AXLEC    x 1.84 y 0.002 z 0.00 r 0.200  bottom -0.198  over the main contact's bottom 0.000
+  132:TW       x 0.36 y -0.118 z 0.00 r 0.100  bottom -0.218  over the main contact's bottom -0.020
+  133:SK       x 1.69 y 1.049 z -6.50 r 0.013  bottom 1.037  over the main contact's bottom 1.234
+  134:SK       x 1.69 y 1.049 z 6.50 r 0.013  bottom 1.037  over the main contact's bottom 1.234
+TOW HOOK nose node 131
+  drawn release: ahead of the main axle 2.147..2.296 m, bottom above the main tyre's bottom 0.277 m
+  flown hook node: ahead of the main axle 1.787 m, above the main contact's bottom 0.178 m (tag TOWH)
