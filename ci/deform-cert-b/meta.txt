@@ -14,3 +14,4 @@ browser gates dropped from their --only lines (NODE ONLY worker): DMGCERTCOST (l
 2026-12-22T07:06:33Z line 8 start (here): --jobs=1 --only=CERTPACE
 2026-12-22T07:06:33Z line 8 end
 2026-12-22T07:21:50Z line 4 end (loop stopped; lines 5-7 split to helpers, line 8 here)
+2026-12-22T07:42:11Z DONE: summary written

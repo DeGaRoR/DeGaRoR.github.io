@@ -1,0 +1,153 @@
+DONE deform-cert-b: 30 PASS / 16 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER (49 gates named)
+ref c5fa383edab815a5281e52799a6761ff5f0c74e8 (claude/deform-cert-wip), HEAD checked on every box; built uncommitted with node tools/build.js (build 8dcbb773b5de here; each helper built the same SHA itself, see line<n>_meta.txt); every line run through tools/run_gates_long.js (the sender's 3 h timeout copy, untracked).
+Lines 1-4 and 8 ran on WORKER-9 (4 cores); lines 5, 6, 7 on WORKER-9 helper sessions (4 cores each).
+
+gate                 verdict    line  (GATE line(s))  first FAIL row
+SLOPE                FAIL       line 1  GATE SLOPE: FAIL (3)  first: FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.9 %), 27.1 m in 10 s
+PETRELTRIM           PASS       line 1  GATE PETRELTRIM: PASS
+SEAPLANE             PASS       line 1  GATE SEAPLANE: PASS
+NEWPLANE-BUILDS      PASS       line 1  GATE NEWPLANE-BUILDS: PASS
+DMGWRECK             FAIL       line 1  GATE DMGWRECK: FAIL  first: FAIL  the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 25.4 cm of the 60 fps rest
+DRIVE-TRIP           PASS       line 1  GATE DRIVE-TRIP: PASS
+BEAMSIMD             FAIL       line 1  GATE BEAMSIMD: FAIL  first: FAIL Cub, take-off (404 members): two at a time e158f2459555aa3c, flat e158f2459555aa3c, plain 398e45df324ff495
+DMGHULL              PASS       line 1  GATE DMGHULL: PASS
+SUBSTEP              PASS       line 2  GATE SUBSTEP: PASS
+DMGLOOK              FAIL       line 2  GATE DMGLOOK: FAIL  first: FAIL cub trunk-0 (14 s, broken 66, 219 event frames, slots 12 max 12) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.47 ms over 25 events (measure 7.2 ms once); sta
+SAILPLANE            PASS       line 2  GATE SAILPLANE: PASS
+DMGSCUFF             PASS       line 2  GATE DMGSCUFF: PASS
+ONEWAYLAND           PASS       line 2  GATE ONEWAYLAND: PASS
+DMGFABRIC            FAIL       line 2  GATE DMGFABRIC: FAIL  first: FAIL  cub t25: damage OFF - the base's bits (c539d4d9a315), no tie store
+SIMWORKER            PASS       line 2  GATE SIMWORKER: PASS
+DMGINTEGRITY         PASS       line 2  GATE DMGINTEGRITY: PASS
+ALTIPORT             FAIL       line 3  GATE ALTIPORT: FAIL (2) | GATE ALTIPORT: FAIL (2) | GATE ALTIPORT: FAIL (4) | GATE ALTIPORT: PASS  first: FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":2
+TAXICLEAR            FAIL       line 3  GATE TAXICLEAR: FAIL (9) | GATE TAXICLEAR: FAIL (1) | GATE TAXICLEAR: FAIL (1) | GATE TAXICLEAR: PASS  first: FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+RETRACT              PASS       line 3  GATE RETRACT: PASS
+FLEET                PASS       line 3  GATE FLEET: PASS
+PLANEFICHE           PASS       line 3  GATE PLANEFICHE: PASS
+FLOATS               PASS       line 3  GATE FLOATS: PASS
+SIMWORKER-START      PASS       line 3  GATE SIMWORKER-START: PASS
+HULLOVER             PASS       line 3  GATE HULLOVER: PASS
+SOAR                 PASS       line 4  GATE SOAR: PASS
+SNOWFLY              PASS       line 4  GATE SNOWFLY: PASS
+GEN                  PASS       line 4  GATE GEN: PASS | GATE GEN: PASS | GATE GEN: PASS | GATE GEN: PASS
+FLOATSCLASSIC-WATER  PASS       line 4  GATE FLOATSCLASSIC-WATER: PASS
+DMGDRIVE             PASS       line 4  GATE DMGDRIVE: PASS
+SKISARDENT           FAIL       line 4  GATE SKISARDENT: FAIL (3)  first: FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+WS109                FAIL       line 4  GATE WS109: PASS | GATE WS109: FAIL (1) | GATE WS109: PASS | GATE WS109: PASS  first: FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
+TREECRASH            FAIL       line 4  GATE TREECRASH: PASS | GATE TREECRASH: FAIL | GATE TREECRASH: FAIL  first: FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54.5 (pooled p10-p90 spread 5.0); piece
+BENCH                FAIL       line 5  GATE BENCH: FAIL  first: FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 10; now 10, 11)
+SOFTGROUND           FAIL       line 5  GATE SOFTGROUND: FAIL (17)  first: FAIL A the legacy roll stock:0 ends where master left it - [-23.14935803480735,1.3829161966981824,4.475500146967503] vs [-23.15037761398586,1.3828806457128475,4.471738711860101]
+WATERDAMP            FAIL       line 5  GATE WATERDAMP: FAIL (1)  first: FAIL the user's Cub: no runaway cost - the median frame sinking 4.38 ms within 2 x the floating ditch's 2.06 ms
+DMGTYRE              FAIL       line 5  GATE DMGTYRE: FAIL (5)  first: FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.778, 0.80-1.10; the kinematic bicycle 41.3 m)
+GPSFACE              PASS       line 5  GATE GPSFACE: PASS
+FLEX                 PASS       line 5  GATE FLEX: PASS | GATE FLEX: PASS | GATE FLEX: PASS
+DMGINST              PASS       line 5  GATE DMGINST: PASS
+RODROW               PASS       line 5  GATE RODROW: PASS
+DMGPAGEW             FAIL       line 6  GATE DMGPAGEW: FAIL  first: FAIL  THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear 53 of 120 frames, 119 of 132 samples still open (a loose part's goes with it: app.js brkCage)
+DMGOCCUPANT          PASS       line 6  GATE DMGOCCUPANT: PASS
+PARKED               PASS       line 6  GATE PARKED: PASS
+DMGSETTLE            FAIL       line 7  GATE DMGSETTLE: FAIL  first: FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-30.6 cm; within +2 / -25)
+TREEHIT              PASS       line 7  GATE TREEHIT: PASS
+CERTPACE             PASS       line 8  GATE CERTPACE: PASS
+DMGCERTCOST          SKIPPED-BROWSER line 6 - launches Chromium through playwright (storeBrowser); NODE ONLY worker
+PILOTPAGE            SKIPPED-BROWSER line 7 - a headed Chrome on the GPU (tour_real.js); NODE ONLY worker
+CARDS                SKIPPED-BROWSER line 7 - headless Chromium; NODE ONLY worker
+
+FAIL ROWS (word for word):
+--- SLOPE (line 1) GATE SLOPE: FAIL (3)
+  FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.9 %), 27.1 m in 10 s
+  FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+  FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+--- DMGWRECK (line 1) GATE DMGWRECK: FAIL
+  FAIL  the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 25.4 cm of the 60 fps rest
+--- BEAMSIMD (line 1) GATE BEAMSIMD: FAIL
+  FAIL Cub, take-off (404 members): two at a time e158f2459555aa3c, flat e158f2459555aa3c, plain 398e45df324ff495
+  FAIL Cub, crash (404 members): two at a time 2e226bd08b1d856e, flat 2e226bd08b1d856e, plain 8a1fbb0bfea1493c
+  FAIL Cessna 172, take-off (495 members): two at a time a3659e4cbc7ba2f7, flat a3659e4cbc7ba2f7, plain 2b6b63472b1fad70
+  FAIL Cessna 172, crash (495 members): two at a time 433e28cb89ecc31b, flat 433e28cb89ecc31b, plain 91357795d16875a6
+--- DMGLOOK (line 2) GATE DMGLOOK: FAIL
+FAIL cub trunk-0 (14 s, broken 66, 219 event frames, slots 12 max 12) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.47 ms over 25 events (measure 7.2 ms once); stations {"whole":3,"unparted":5,"station":58}
+FAIL cub trunk-0 (14 s, broken 66, 219 event frames, slots 12 max 12) d. the pose: 1 slots @82, 12 slots @191 bad 1, 12 slots @300 bad 1 - modes {"0":4,"crack1":6,"stub1":13,"crack3":2} worst {"step":300,"why":"bent: centreline length off its rest","bi":8,"mode":0,"v":0.097}
+FAIL jodel trunk-0 (13 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.90 ms over 4 events (measure 2.3 ms once); stations {"whole":16,"unparted":6,"station":4}
+--- DMGFABRIC (line 2) GATE DMGFABRIC: FAIL
+  FAIL  cub t25: damage OFF - the base's bits (c539d4d9a315), no tie store
+  FAIL  cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (1668a7fcfbf9)
+  FAIL  cub t0: damage OFF - the base's bits (eff3b02f15fd), no tie store
+  FAIL  cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (0ce9e27d7201)
+  FAIL  cub t0: damage ON, no covered panel parted - the base's bits (0ce9e27d7201)
+  FAIL  metal t25: damage OFF - the base's bits (ad7a8d9d14e3), no tie store
+  FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (826b11bf93b5)
+  FAIL  metal t0: damage OFF - the base's bits (616a026440dc), no tie store
+  FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (95f0a98b4a29)
+--- ALTIPORT (line 3) GATE ALTIPORT: FAIL (2) | GATE ALTIPORT: FAIL (2) | GATE ALTIPORT: FAIL (4) | GATE ALTIPORT: PASS
+  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 193 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.9146396235506}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 2 nodes))
+  FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":1501,"breaks":11,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1501 member(s) yielded (first: {"beam":121,"cls":"fus","t":1138.965694254025}); break: 11 member(s) broke; prop-strike: the propeller struck (ground, t 1134); dent: the airframe dented; obstacle: a node inside an obstacle on 18 steps (max 8 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 1501 member(s) yielded (first: {"beam":121,"cls":"fus","t":1138.965694254025}); break: 11 member(s) broke; prop-strike: the propeller struck (ground, t 1134); dent: the airframe dented; obstacle: a node inside an obstacle on 18 steps (max 8 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.5 m out)
+--- TAXICLEAR (line 3) GATE TAXICLEAR: FAIL (9) | GATE TAXICLEAR: FAIL (1) | GATE TAXICLEAR: FAIL (1) | GATE TAXICLEAR: PASS
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+--- SKISARDENT (line 4) GATE SKISARDENT: FAIL (3)
+  FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+  FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 6438 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+--- WS109 (line 4) GATE WS109: PASS | GATE WS109: FAIL (1) | GATE WS109: PASS | GATE WS109: PASS
+  FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
+--- TREECRASH (line 4) GATE TREECRASH: PASS | GATE TREECRASH: FAIL | GATE TREECRASH: FAIL
+  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54.5 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13724.1 (pooled p10-p90 spread 849.7)
+  FAIL  metal/trunk0 against the reference: broken p 0.985, pieces p 0.347, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - work median 36580.55 -> 65460.350000000006 (pooled p10-p90 spread 42593.6)
+        (the ensembles: 202 s)
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 2 members set (its first set is past the limit, by design), 2 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+  FAIL  taxied at 3 m/s into a trunk: a dent (the nose crushed 0 cm, its null; 0 members set, 0 of the nose broken, 0 J), no crash; the spinner took it - the blades never met the trunk, the engine idling; back 0.62 m from where it stopped
+--- BENCH (line 5) GATE BENCH: FAIL
+  FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 10; now 10, 11)
+--- SOFTGROUND (line 5) GATE SOFTGROUND: FAIL (17)
+FAIL A the legacy roll stock:0 ends where master left it - [-23.14935803480735,1.3829161966981824,4.475500146967503] vs [-23.15037761398586,1.3828806457128475,4.471738711860101]
+  FAIL A the legacy roll stock:1 ends where master left it - [-21.728290642817104,1.360486450373176,4.200976471817188] vs [-21.7282671902867,1.3604575999417852,4.201785506094915]
+  FAIL A the legacy roll stock:2 ends where master left it - [-13.606389450536838,1.3307169997618007,5.820410340563764] vs [-13.606440958461443,1.3307080518741041,5.820174195380537]
+  FAIL A the legacy roll stock:3 ends where master left it - [-18.729372163500038,1.3780160127643566,4.491505897811223] vs [-18.72923670033569,1.378012130947012,4.492018321450758]
+  FAIL A the legacy roll stock:4 ends where master left it - [-0.6945219714258732,1.2090871789356916,0.3575702916581332] vs [-0.6944923875486265,1.2090871529092622,0.3573939569792884]
+  FAIL A the legacy roll stock:5 ends where master left it - [-25.588817334031877,1.2306124879279776,4.6752526079790275] vs [-25.589146142309474,1.230550994604815,4.675246113282375]
+  FAIL A the legacy roll stock:6 ends where master left it - [-24.436099518824243,1.4156725266122756,4.90411756102815] vs [-24.43629752818023,1.4156854907069345,4.904050507433613]
+  FAIL A the legacy roll stock:7 ends where master left it - [-18.729372163500038,1.3780160127643566,4.491505897811223] vs [-18.72923670033569,1.378012130947012,4.492018321450758]
+  FAIL A the legacy roll tri:0 ends where master left it - [-20.153748455570252,1.2813475086246033,16.60018654607999] vs [-20.155953725881947,1.281347527043989,16.598132814001907]
+  FAIL A the legacy roll tri:1 ends where master left it - [-19.43436570744995,1.281672420115403,14.866161910109199] vs [-19.436249138098376,1.2816723491092676,14.864224512494346]
+  FAIL A the legacy roll tri:2 ends where master left it - [-12.854579605938325,1.2805646001077844,6.602758688397633] vs [-12.855094994348669,1.2805646035274205,6.601869430556451]
+  FAIL A the legacy roll tri:3 ends where master left it - [-16.739845668898468,1.2811905160603299,10.837045374288332] vs [-16.741020815841487,1.2811907998947656,10.835558977631072]
+  FAIL A the legacy roll tri:4 ends where master left it - [-0.07584836188325418,1.2734406582556126,-0.11258929343182682] vs [-0.07581540431874127,1.2734406552888522,-0.11263526785613587]
+  FAIL A the legacy roll tri:5 ends where master left it - [-21.216612867151575,1.3061484676123263,20.59173826605278] vs [-21.220504040557486,1.3059758405004975,20.58868416978552]
+  FAIL A the legacy roll tri:6 ends where master left it - [-20.48349134884407,1.2809171202681986,17.820980810603466] vs [-20.486195585855725,1.280917090545182,17.81860624150381]
+  FAIL A the legacy roll tri:7 ends where master left it - [-16.739845668898468,1.2811905160603299,10.837045374288332] vs [-16.741020815841487,1.2811907998947656,10.835558977631072]
+  FAIL A all 16 legacy rolls bit-identical to 6ccacc63c - 0 / 16
+--- WATERDAMP (line 5) GATE WATERDAMP: FAIL (1)
+FAIL the user's Cub: no runaway cost - the median frame sinking 4.38 ms within 2 x the floating ditch's 2.06 ms
+--- DMGTYRE (line 5) GATE DMGTYRE: FAIL (5)
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.778, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.779, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.7 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+--- DMGPAGEW (line 6) GATE DMGPAGEW: FAIL
+  FAIL  THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear 53 of 120 frames, 119 of 132 samples still open (a loose part's goes with it: app.js brkCage)
+  FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 24 of 120 frames (wants half or more); why {"moved":43,"unposed":0,"event":0,"recs":0,"bind":0,"tear":53,"wall":0,"flip":0}
+--- DMGSETTLE (line 7) GATE DMGSETTLE: FAIL
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-30.6 cm; within +2 / -25)
+
+Totals: PASS 30 / FAIL 16 / NO VERDICT 0 / SKIPPED-BROWSER 3.
+
+Caution, rows that judge measured milliseconds (wall clock) on a loaded 4-core cloud box (load 6-11 while lines 1-4 ran next to other jobs):
+  WATERDAMP's "no runaway cost - the median frame sinking ... ms" row and DMGLOOK's "c. the plan ... worst plan ... ms" rows. Read their FAILs as load-sensitive.
+Line 4's runner finished after WORKER-9 stopped its line loop (to split lines 5-7), so line4.log ends without an exit code; every line-4 gate printed its own GATE line.
