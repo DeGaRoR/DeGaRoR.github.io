@@ -1,6 +1,6 @@
-2026-12-22T16:16:39Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 105/507 at 16:16Z) | HERE, light: boom-bisect-1 since 15:13Z (helper start refused: session limit; stale committed cores built in the throwaway worktree, never committed) | ON HELPERS: reds-full8d-5 ; derived106-1 (PAINT is no gate id; runs the other 8) ; pilotreds-7-b since 16:12Z ; realband-dry-1 since 16:15Z
-QUEUE PLACES: 1 reds-full8d-5 (helper) / 2 derived106-1 (helper) / 3 pilotreds-7-b (helper) / 4 realband-dry-1 (helper) / 5 boom-bisect-1 (here, light)
+2026-12-22T16:18:06Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 106/507 at 16:18Z) | HERE, light: boom-bisect-1 since 15:13Z (helper start refused: session limit; stale committed cores built in the throwaway worktree, never committed) | ON HELPERS: reds-full8d-5 ; derived106-1 (PAINT is no gate id; runs the other 8) ; pilotreds-7-b since 16:12Z ; realband-dry-1 since 16:15Z ; wingflex-bisect-1 since 16:18Z (c0d6fcd38 joins master's first-parent line at 0b5b23b5a; stale cores built in the throwaway worktree)
+QUEUE PLACES: 1 reds-full8d-5 / 2 derived106-1 / 3 pilotreds-7-b / 4 realband-dry-1 / 5 wingflex-bisect-1 (all on helpers) / 6 boom-bisect-1 (here, light)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
