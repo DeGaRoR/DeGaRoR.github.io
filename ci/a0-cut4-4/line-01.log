@@ -1,0 +1,3 @@
+$ git fetch -q --depth 1 origin master:refs/remotes/origin/master   # RUNNER: --depth 1 (this worktree is a depth-1 fetch of the SHA; a plain fetch of master would pull its whole history, 6+ GB)
+# UTC start 2026-12-22T20:21:16Z
+## LINE EXIT CODE 0 at 2026-12-22T20:22:35Z

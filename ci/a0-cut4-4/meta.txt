@@ -1,0 +1,40 @@
+runner: WORKER-7e (cloud, spawned by WORKER-7), its own lane (nothing beside it)
+job: a0-cut4-4 (A0 Assist landing; list a0-cut4-4.txt + README.txt on claude/a0-cut4-jobs @ fdbcb44fe8ec997dcc510e37aaeb75a510034305)
+ref: 4320f7a86ee187261baa56f78bc0d87eb6ba392f (claude/a0-cut4, built: no build)
+checkout: /workspace/cut4, a fresh repo with a depth-1 fetch of exactly that SHA, checked out detached (the old checkout's fetch by SHA needed GitHub to prepare older history)
+UTC start: 2026-12-22T20:21:16Z
+nproc: 4
+node: v22.24.0
+withheld by the runner (WORKER-7's rule, the list from its a0-cut3-4 run's real browser launches):
+  SKIPPED-BROWSER: PHONETAP (page_rig.js), PRECISE (plane_shot.js), DMGGLASS (require('playwright')), SOFTGPU (soft_still.js + playwright), IMPSHARE (page_rig.js)
+  SKIPPED-TIMING: BENCHTIME
+  lines 24 (SOFTGPU) and 25 (IMPSHARE) emptied -> skipped
+changed line: 1 run as 'git fetch -q --depth 1 origin master:refs/remotes/origin/master' (a plain fetch of master into this depth-1 repo pulls its whole history, 6+ GB; origin/master is read only by COMMITHYGIENE, not on this list)
+watchdog: any chrome process under a run_gates_long.js gate stops that gate -> SKIPPED-BROWSER (watchdog.log)
+tools/run_gates_long.js: made by line 3, never committed
+commands as run, from flyDiy/, in order (a '#WITHHELD-ALL' line was not run):
+     1	git fetch -q --depth 1 origin master:refs/remotes/origin/master   # RUNNER: --depth 1 (this worktree is a depth-1 fetch of the SHA; a plain fetch of master would pull its whole history, 6+ GB)
+     2	test "$(git rev-parse HEAD)" = "4320f7a86ee187261baa56f78bc0d87eb6ba392f" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job
+     3	node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+     4	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,WORLDRAIL,REFLOCK,BENCHREPORT,HWCOV,HISTORY,ENERGYBASE,FLIGHTEVIDENCE,LOADS,TUTORLOCK,STOREDRAW,PATCHBOUNDS,PROPS,SURF
+     5	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SEATS,FADES,ASSETBUDGET,DAY,REALREFS,STORAGE,ELEC,STORY,PLANETHUMB,WEARTAB,SKINMAT,TIPROW,PIERS,STRIPGROUND
+     6	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RWYLIGHTS,FIT,WATER,MASS,DRAFTING,CLOCK,QSCUT,LEAVES,DRAG,SNOWMUDFX,ANIMOTION,PLANELISTS,WORLD,FLOATSCLASSIC
+     7	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSTATE,GROUNDQUERY,SOILWET,NAV,FITMANUAL,SHOULDER,PARKING,PLAYER,NODUMMY,UISMOKE-PHONE,CERTGATES,MIXLEAD,FLOATKIT,KITHOST
+     8	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGN,PODEDITOR,PAVEMENT,ROCKS,MOUNT,DRAGROWS,LODS,PHONELAND,GEARFALL,MUDDEPOSIT,HULL,POSEBACK,DASH
+     9	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AIDS,FLIGHTQ,WHEELSIZE,PILOTCANFLY,HOTHIGH,PREMISES,SKIS,BENCH,SOFTGROUND,TAILSKIN,WATERDAMP,STAGES,FENCES,DMGTYRE
+    10	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN
+    11	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,GARAGERES,LINKFLEX,JOINPARITY,COVERBOOT
+    12	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+    13	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,TAKEOFF
+    14	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
+    15	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
+    16	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES
+    17	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
+    18	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
+    19	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
+    20	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
+    21	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+    22	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
+    23	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
+    24	#WITHHELD-ALL node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
+    25	#WITHHELD-ALL node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
