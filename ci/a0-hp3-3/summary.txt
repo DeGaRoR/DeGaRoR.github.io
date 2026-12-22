@@ -40,6 +40,8 @@ LINE 18/26 start 13:58:13, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 18 exit 0, 845 s | 1 GATE lines, 0 FAIL
 LINE 19/26 start 14:12:21, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
 LINE 19 exit 0, 871 s | 1 GATE lines, 0 FAIL
+LINE 20/26 start 14:26:55, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
+LINE 20 exit 1, 1122 s | 1 GATE lines, 1 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -363,11 +365,16 @@ LINE 19 exit 0, 871 s | 1 GATE lines, 0 FAIL
   PROFILE          PASS       line 17: GATE PROFILE: PASS
   SKIP-AMPHIB      PASS       line 18: GATE SKIP-AMPHIB: PASS
   SKISEL           PASS       line 19: GATE SKISEL: PASS
-  ROUNDTRIP        NOT RUN YET (line 20)
+  ROUNDTRIP        FAIL       line 20: GATE ROUNDTRIP: FAIL (5)
+        FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+        FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+        FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+        FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+        FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
   SIMWORKER-EDGES  NOT RUN YET (line 21)
   PILOTMATRIX      NOT RUN YET (line 22)
   INSTANT          NOT RUN YET (line 23)
   OPENORDER        NOT RUN YET (line 24)
   DMGDETERMINISM   NOT RUN YET (line 25)
 
-SO FAR: PASS 107 / FAIL 10 / NO VERDICT 0
+SO FAR: PASS 107 / FAIL 11 / NO VERDICT 0
