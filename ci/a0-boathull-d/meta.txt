@@ -1,0 +1,11 @@
+JOB a0-boathull-d (A0-BOAT, the boat-hull fix): DERIVED, card vs master, compared by check name.
+CARD   SHA 9d9311c7004c4da7ccbfe8e25af47e8c75da203c  HEAD check: 9d9311c7004c4da7ccbfe8e25af47e8c75da203c  (worktree, detached)
+MASTER SHA 28eb53644d1633992c9a4fd50a2f758dd4221a6e  HEAD check: 28eb53644d1633992c9a4fd50a2f758dd4221a6e  (worktree, detached)
+origin/master fetched first: git fetch -q origin master:refs/remotes/origin/master -> b9fafbf677f9fcfe2038fc0f3a1dc6038607798a
+CPUs: 4
+node: v22.24.0
+Commands (each side, in its own worktree):
+  node flyDiy/tools/build.js        (not committed; card -> build 56037ca6f3b0, master -> build 4d970a251712)
+  cd flyDiy && node tools/run_gates.js --no-build --verbose --only=DERIVED --jobs=2 > <side>.log 2>&1
+CARD   start 2026-12-22T05:11:58Z  end 2026-12-22T06:51:58Z
+MASTER start 2026-12-22T06:51:58Z  end (running)
