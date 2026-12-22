@@ -15,6 +15,7 @@ LINE 05 exit 0, 207 s | 14 GATE lines
 LINE 06/19 start 19:59:46, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=METKIT,HINGE,LIVERYFRAME,HULL,COVER,DASH,FLIGHTQ,BIPLANE,VILLAGE,AUDIOENG,DMGINTEGRITY,DMGWRECK,TAILSKIN,DMGFLOATTO
 LINE 06 exit 1, 746 s | 14 GATE lines
 LINE 07/19 start 20:12:15, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GE,AUDIO,DMGHULL,PILOTACT,WIPLINE,FLEX,DMGINST
+LINE 07 exit 0, 829 s | 9 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -76,13 +77,13 @@ LINE 07/19 start 20:12:15, from flyDiy/: node tools/run_gates_long.js --no-build
   DMGWRECK         PASS       line 06: GATE DMGWRECK: PASS
   TAILSKIN         PASS       line 06: GATE TAILSKIN: PASS
   DMGFLOATTO       PASS       line 06: GATE DMGFLOATTO: PASS
-  GE               RUNNING    (line 07)
-  AUDIO            RUNNING    (line 07)
-  DMGHULL          RUNNING    (line 07)
-  PILOTACT         RUNNING    (line 07)
-  WIPLINE          RUNNING    (line 07)
-  FLEX             RUNNING    (line 07)
-  DMGINST          RUNNING    (line 07)
+  GE               PASS       line 07: GATE GE: PASS
+  AUDIO            PASS       line 07: GATE AUDIO: PASS
+  DMGHULL          PASS       line 07: GATE DMGHULL: PASS
+  PILOTACT         PASS       line 07: GATE PILOTACT: PASS
+  WIPLINE          PASS       line 07: GATE WIPLINE: PASS
+  FLEX             PASS       line 07: GATE FLEX: PASS (3 GATE lines, one per shard)
+  DMGINST          PASS       line 07: GATE DMGINST: PASS
   SPLAT            NOT RUN YET (line 08)
   DMGGLASS         NOT RUN YET (line 08)
   WETFX-PAGE       NOT RUN YET (line 08)
@@ -105,4 +106,4 @@ LINE 07/19 start 20:12:15, from flyDiy/: node tools/run_gates_long.js --no-build
   DERIVED          NOT RUN YET (line 18)
   IMPSHARE         NOT RUN YET (line 19)
 
-SO FAR: PASS 57 / FAIL 1 / NO VERDICT 0 (DERIVED counted per aeroplane)
+SO FAR: PASS 64 / FAIL 1 / NO VERDICT 0 (DERIVED counted per aeroplane)
