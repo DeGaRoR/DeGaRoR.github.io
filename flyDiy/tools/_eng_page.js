@@ -128,10 +128,10 @@ const PRESETS = {
   // SINGLE-ROW RADIALS SAY SO (PROPER-COWLS, 8 Nov 2026): the mesh's radialRows defaults to 2, so a radial preset
   // naming no rows was DRAWN two-row (the M-14P as 5 + 4 at 36 deg). Every radial here but the R-1830 is one row.
   'Verner Scarlett 7U': { arch: 'radial', radialRows: 1, cyl: 7, exStyle: 2,
-    bore: 0.080, stroke: 0.064, rpm: 2350, finR: 1.3,
+    bore: 0.092, stroke: 0.102, rpm: 2300, finR: 1.3,   // (ENGINE ROWS 22 Dec: 92 x 102 mm, vernermotor.com; was 80 x 64)
     fwW: 0.66, fwH: 0.66, carbOn: 0, airbox: 0, plumb: 0 },
   'Rotec R3600': { arch: 'radial', radialRows: 1, cyl: 9, exStyle: 2,
-    bore: 0.088, stroke: 0.066, rpm: 2500, finR: 1.3,
+    bore: 0.080, stroke: 0.080, rpm: 3600, geared: 1, gearRatio: 1.5, finR: 1.3,   // (ENGINE ROWS 22 Dec: 80 x 80 mm, 3 600 rpm, 3:2)
     fwW: 0.72, fwH: 0.72, carbOn: 0, airbox: 0, plumb: 0 },
   // THE AMATEUR IN-LINES (G165). Both INVERTED, which is what an aero
   // in-line almost always is, and both FOUR-STROKE — the coercion that made
@@ -280,6 +280,54 @@ const PRESETS = {
   'P&W PT6A-27': { arch: 'turbine', tStyle: 0, tCanD: 0.3592, tCanL: 1.05,
     gearK: 1.15, flatK: 1.236, tRpm: 2200, fwW: 0.80, fwH: 0.80,
     carbOn: 0, airbox: 0, plumb: 0 },
+  // ---- THE ENGINE ROWS' PRESETS (WS-426, 22 Dec 2026, * Engine Rows): the top-10 engines, AFTER THE CUSTOM ENGINE
+  // (PRESETS_AFTER_CUSTOM below: no saved index moves). Bore, stroke, cylinders and rpm are the makers' (the rows'
+  // comments in 00_registry.js carry the sources). cylK by * Livery's width rule, cylK = ((W - 0.137 b)/2 - 1.55 s -
+  // 0.51 b) / b with W the maker's width: the 5.125-in Lycomings 1.352 (the IO-360's / O-540's), the 5.319-in IO-390 and
+  // AEIO-580 1.366 (870 mm, EASA IM.E.097 / IM.E.027 'Width'), the Continental IO-360 six 1.794 (840 mm, IM.E.005); the
+  // small bores (C85, C90, O-235) keep the A-65's 1.85. The radials' firewalls follow the R-985's rule of thumb. The
+  // PT6 cans are FITTED to each rating at its flat margin as the PT6A-27's (thermo power ~ tCanD^2 through the -27 / -114A
+  // / -34 anchors); the can lengths are the published ones less the gearbox; flatK the row's.
+  'rotax 912 ULS': { bore: 0.084, stroke: 0.061, rpm: 5800, liquid: 1, geared: 1, gearRatio: 2.4286, airStyle: 1 },
+  'continental C85': { bore: 4.062 * IN, stroke: 3.625 * IN, rpm: 2575 },
+  'continental C90': { bore: 4.0625 * IN, stroke: 3.875 * IN, rpm: 2625 },
+  'lycoming O-235': { bore: 4.375 * IN, stroke: 3.875 * IN, rpm: 2800, rodPos: 1 },
+  'lycoming O-360': { bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2700, rodPos: 1, cylK: 1.352 },
+  // the CC363i: 363 cu in by its name; bore and stroke unpublished, the O-360's cylinder (k)
+  'CubCrafters CC363i': { bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2700, rodPos: 1, injected: 1, cylK: 1.352 },
+  'lycoming AEIO-360': { bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2700, rodPos: 1, injected: 1, cylK: 1.352 },
+  'lycoming IO-390': { bore: 5.319 * IN, stroke: 4.375 * IN, rpm: 2700, rodPos: 1, injected: 1, cylK: 1.366 },
+  'lycoming IO-540 230 hp': { cyl: 6, bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2400, rodPos: 1, injected: 1,
+    exStyle: 2, cylK: 1.352 },
+  'lycoming IO-540 260 hp': { cyl: 6, bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2700, rodPos: 1, injected: 1,
+    exStyle: 2, cylK: 1.352 },
+  'lycoming IO-540 300 hp': { cyl: 6, bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2700, rodPos: 1, injected: 1,
+    exStyle: 2, cylK: 1.352 },
+  'lycoming AEIO-540': { cyl: 6, bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2700, rodPos: 1, injected: 1,
+    exStyle: 2, cylK: 1.352 },
+  'lycoming AEIO-580': { cyl: 6, bore: 5.319 * IN, stroke: 4.375 * IN, rpm: 2700, rodPos: 1, injected: 1,
+    exStyle: 2, cylK: 1.366 },
+  'continental IO-360 six': { cyl: 6, bore: 4.438 * IN, stroke: 3.875 * IN, rpm: 2800, injected: 1, exStyle: 2,
+    cylK: 1.794 },
+  // the AI-14RA: the M-14P's cylinders (105 x 130 mm, s), geared 0.787; its blower's altitude unknown, flown 'na' as its row
+  'Ivchenko AI-14RA': { arch: 'radial', radialRows: 1, cyl: 9, exStyle: 2, bore: 0.105, stroke: 0.130, rpm: 2350,
+    geared: 1, gearRatio: 1.2706, finR: 1.4, fwW: 1.00, fwH: 1.00, carbOn: 0, airbox: 0, plumb: 0 },
+  // the ASz-62IR: 140 kPa take-off manifold pressure over 101.3 = 1.38, single-speed to 1 500 m (EASA E.140)
+  'PZL ASz-62IR': { arch: 'radial', radialRows: 1, cyl: 9, exStyle: 2, blower: 2, boost: 1.38, critAlt: 1500,
+    bore: 0.1555, stroke: 0.1745, rpm: 2200, geared: 1, gearRatio: 1.4556, finR: 1.4, fwW: 1.40, fwH: 1.40,
+    carbOn: 0, airbox: 0, plumb: 0 },
+  'Warner Scarab': { arch: 'radial', radialRows: 1, cyl: 7, exStyle: 2, bore: 4.25 * IN, stroke: 4.25 * IN,
+    rpm: 2050, finR: 1.4, fwW: 0.95, fwH: 0.95, carbOn: 0, airbox: 0, plumb: 0 },
+  'Warner Super Scarab 165': { arch: 'radial', radialRows: 1, cyl: 7, exStyle: 2, bore: 4.625 * IN,
+    stroke: 4.25 * IN, rpm: 2250, finR: 1.4, fwW: 1.00, fwH: 1.00, carbOn: 0, airbox: 0, plumb: 0 },
+  'P&W PT6A-20': { arch: 'turbine', tStyle: 0, tCanD: 0.3264, tCanL: 1.05, gearK: 1.15, flatK: 1.021, tRpm: 2200,
+    fwW: 0.80, fwH: 0.80, carbOn: 0, airbox: 0, plumb: 0 },
+  'P&W PT6A-135A': { arch: 'turbine', tStyle: 0, tCanD: 0.3894, tCanL: 1.05, gearK: 1.20, flatK: 1.066, tRpm: 1900,
+    fwW: 0.80, fwH: 0.80, carbOn: 0, airbox: 0, plumb: 0 },
+  'P&W PT6A-140': { arch: 'turbine', tStyle: 0, tCanD: 0.4223, tCanL: 1.11, gearK: 1.20, flatK: 1.083, tRpm: 1900,
+    fwW: 0.85, fwH: 0.85, carbOn: 0, airbox: 0, plumb: 0 },
+  'P&W PT6A-25C': { arch: 'turbine', tStyle: 0, tCanD: 0.3873, tCanL: 1.08, gearK: 1.15, flatK: 1.054, tRpm: 2200,
+    fwW: 0.80, fwH: 0.80, carbOn: 0, airbox: 0, plumb: 0 },
   'bare engine': { mount: 0, fwOn: 0, plumb: 0 },
 };
 
@@ -517,7 +565,12 @@ const CUSTOM_ENGINE = 'custom engine';
 // SMALL-ENGINES (24 Nov): the small end, after the custom engine and every older one - no saved index moves
 const PRESETS_SMALL = ['rotax 185', 'Pioneer chainsaw 5.5 hp', 'Hirth F-33', 'Polini Thor 202', 'Polini Thor 250',
   'Polini Thor 303', 'Simonini Mini 3', 'Joby JM1'];
-const PRESETS_AFTER_CUSTOM = ['Clerget 9B', 'Rolls-Royce Merlin 66', 'rotax 916 iS', 'rotax 912 iS', 'P&W PT6A-27'].concat(PRESETS_SMALL);
+// THE ENGINE ROWS (WS-426, 22 Dec 2026): the top-10 engines, after every older one - no saved index moves
+const PRESETS_ENGROWS = ['rotax 912 ULS', 'continental C85', 'continental C90', 'lycoming O-235', 'lycoming O-360',
+  'CubCrafters CC363i', 'lycoming AEIO-360', 'lycoming IO-390', 'lycoming IO-540 230 hp', 'lycoming IO-540 260 hp', 'lycoming IO-540 300 hp',
+  'lycoming AEIO-540', 'lycoming AEIO-580', 'continental IO-360 six', 'Ivchenko AI-14RA', 'PZL ASz-62IR',
+  'Warner Scarab', 'Warner Super Scarab 165', 'P&W PT6A-20', 'P&W PT6A-135A', 'P&W PT6A-140', 'P&W PT6A-25C'];
+const PRESETS_AFTER_CUSTOM = ['Clerget 9B', 'Rolls-Royce Merlin 66', 'rotax 916 iS', 'rotax 912 iS', 'P&W PT6A-27'].concat(PRESETS_SMALL, PRESETS_ENGROWS);
 function presetNames() {
   const all = Object.keys(PRESETS).filter(n => n !== 'bare engine');
   return all.filter(n => !PRESETS_AFTER_CUSTOM.includes(n)).concat([CUSTOM_ENGINE],

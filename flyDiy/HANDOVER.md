@@ -322914,6 +322914,31 @@ row is red on the old source. Nothing drawn or planted changes; no setting chang
 - Now garage.js sets window.GARAGE_FIRST_CUB_P at once on a fresh profile (true: the Cub is coming; false: no list, no row 1, a build saved meanwhile) and design_flow.js's first-launch door opens the chooser only on false. New Aeroplane stays one click away; the story starter, a career and NEWPLANE-LATE still keep it shut as before. ?newplane=1 asks for the Cub as ?firstcub=1 does. A plane list silent for 8 s (a stalled fetch) counts as no Cub: the chooser opens, and a late list stands no Cub under it (Assist).
 - GATE NEWPLANE 5 (new): both blocks lifted from the source and run on stubs. A first visit and a rig with ?newplane=1: the Cub, the chooser closed; no row 1 in the list, or a list that never answers: the chooser opens. On master 28eb53644 the first two are red (the Cub and the chooser both; the rig neither Cub nor closed chooser).
 
+- Gates: the whole set by name on b6bf9edd5 (435 pass), then each later part's own gates on its sources. DERIVED 41 of 42. Red as on the live version: FRAMECOST's 16 rows word for word, Spitfire (WIP) in DERIVED, and the live version's red list; nothing red on the release alone is left unexplained. tools/_mist_default_check.js (in no battery) is out of date, its fix comes with reds-43.
+
+## ENGINE ROWS 1-2: HONEST ENGINE ROWS AND THE TOP-10 NEW ENGINES (21-22 Dec 2026, * Engine Rows; WS-425, WS-426; WIP)
+
+The engine catalogue (src/core/00_registry.js POWERPLANTS) re-read on primary sources. THE MASS CONVENTION (the
+user, 21 Dec): a piston row is the DRY engine WITHOUT starter and WITHOUT alternator/generator, because the electrical
+ledger (60_gen_spec.js) weighs those as its own rows; a Lycoming manual weight (which includes them) takes off 30 lb
+(d), a TCDS "without" figure is taken as printed; written in the POWERPLANTS header. Electric rows stay motor +
+controller (the ledger has no controller row), turbines the TCDS dry weight.
+- WS-425: Verner 7U 83 kg / 91 kW / 2 300; Rotec R3600 120 kg, gear 1.5; EMRAX 228 17.9 kg / 48 kW and 268 26.4 kg / 64
+  kW (air-cooled continuous, + the Emsiso W90 controller); O-540 168.7, IO-720 259.0, IO-550-N 194.6, O-200-A 86.2,
+  IO-360-L2A 121.6, O-320-E2D 108.0 kg (each had carried its starter and alternator, weighed twice).
+- WS-426: 22 new rows (912 ULS, C85, C90, O-235, O-360, CC363i, AEIO-360, IO-390, IO-540 -AB/-D/-K, AEIO-540, AEIO-580,
+  IO-360-C, AI-14RA, ASz-62IR, Warner Scarab, Super Scarab 165, PT6A-20/-135A/-140/-25C), drive cylinders (33_drive),
+  tech tiers (79b_tech).
+- THE SOUND TABLE BY HAND: * Sound is stopped (since 6 Dec), so * Engine Rows wrote the 18 new piston rows of
+  src/viewer/audio/engine_config.js ENGINE_SOUND_TABLE itself (cyl, arch, dispL from the presets' maker bore x stroke);
+  GATE AUDIOENG's §config re-derives them once the presets land. Synth parameters only, no voice change.
+- The 22 presets (tools/_eng_page.js PRESETS_ENGROWS, after the custom engine: no saved index moves; cylK by * Livery's
+  width rule; the PT6 cans fitted at their flat margins), their join names (tools/_cage_join.js), GEN_ENG_CG (the
+  bench's cgZ, GATE ENGID 10), tools/engine_dial_points.json (--emit). WS-425 also redraws the Verner 7U (92 x 102 mm,
+  2 300) and the Rotec R3600 (80 x 80 mm, 3 600, 3:2) presets. Also on the dry convention: Rotax 912 UL 52.7, 912 iS
+  59.2, 915 iS 77.8, 916 iS 81.4, Jabiru 2200 56.6 kg. Held, no primary source: PZL-3SR, R-680, TSIO-360, TIO-360.
+  Lane file: flydiy-notes/lanes/ENGINE-ROWS.md.
+
 ## ENGINES (width-1): THE BIG-BORE FLAT ENGINES DRAWN TO THEIR MAKERS' WIDTHS (* Livery, 21 Dec 2026; USER fast track)
 - THE FAULT: the five big-bore flat presets drew 4.5-5 in too wide (O-320 36.9 in against Lycoming's 32.24; IO-360 / O-540 38.5 against 33.37; IO-550 38.7 against 34.04; IO-720 38.5 against 34.25). The cylinder's reach (cylK) was one constant, and _eng_mesh.js drew the head at a fixed height above the fins, so cylK alone could not narrow it.
 - THE FIX: _eng_mesh.js scales the fin top and the head with the reach (cylK / 1.85); _eng_page.js PRESETS give the five their cylK (1.393 / 1.352 / 1.352 / 1.407 / 1.438), each citing the maker's width. Drawn now: 32.2 / 33.4 / 33.4 / 34.0 / 34.2 in. A-65, O-200 and W-670 unchanged; heights move little.
