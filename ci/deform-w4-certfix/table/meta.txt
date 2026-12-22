@@ -1,0 +1,17 @@
+job: deform-w4-certfix TABLE (node probe, no gates; probe only)
+card SHA asked: 575b381341bc369fe985e64e0285c280fe904195 (claude/deform-certconv-wip, origin tip at fetch: 575b381341bc369fe985e64e0285c280fe904195)
+card worktree (git worktree add --detach): git rev-parse HEAD = 575b381341bc369fe985e64e0285c280fe904195
+master SHA asked: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; worktree git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (built earlier in this container for certconv: build exit 0)
+card build: cd flyDiy && node tools/build.js   exit code 0   UTC 2026-12-22T22:28:06Z -> 2026-12-22T22:28:08Z   (not committed)
+runs (4 detached shards at once, setsid nohup):
+  card:   cd <card wt>/flyDiy   && node <scratch>/certfix_probe.js card   <scratch>/keys63.txt <s> 2 <scratch>/fx_card_<s>.jsonl <scratch>/fx_env_card      s = 0, 1
+  master: cd <master wt>/flyDiy && node <scratch>/certfix_probe.js master <scratch>/keys63.txt <s> 2 <scratch>/fx_master_<s>.jsonl <scratch>/fx_env_master  s = 0, 1
+  UTC: card_0 2026-12-22T22:29:04Z -> 2026-12-22T23:09:12Z; card_1 2026-12-22T22:29:04Z -> 2026-12-22T23:02:04Z; master_0 2026-12-22T22:29:04Z -> 2026-12-22T23:03:05Z; master_1 2026-12-22T22:29:04Z -> 2026-12-22T22:54:54Z; each EXIT=0 (run.log)
+  table: python3 certfix_table.py results_card.jsonl results_master.jsonl fx_env_card fx_env_master <certconv results.jsonl at c8b19657> keys63.txt > summary.txt
+build set: keys63.txt = the 63 builds certified in certconv's first push (65b0db19, results.jsonl rows without "error"), by certconv list index and key
+in-memory core edit (both sides, the same): genCertifySteps' put(name, Fb) calls globalThis.__PUT(name, Fb) first; nothing else changed; files on disk untouched
+envelope files (per-member Ft/Fc/byT/byC, about 2.1M per side) are kept in scratch only, not pushed
+git status --porcelain after (card worktree):  M flyDiy/dev.html; M flyDiy/index.html; M flyDiy/sw.js; M flyDiy/tools/flight_core.js; M flyDiy/version.json;  (the build's own outputs, never committed)
+git status --porcelain after (master worktree): (empty)
+nproc: 4
+node -v: v22.24.0
