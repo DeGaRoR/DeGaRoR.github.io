@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T17:07:53Z (UTC)
+- updated: 2026-12-22T17:16:30Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: a0-cut3-4 (A0 Assist, LANDING) HERE, one lane; helpers: a0-hp3b-1 on 7f, reds-full8d-6 on 7e, a0-cut3-5 on 7c (sent 16:28Z); paused: nine64-c reruns (RADIALDIV, TOUR)
-- last progress: 17:07Z a0-cut3-4: 9/25 lines; 6/10 jobs done · running DMGINST 178 s, GPSFACE 18 s
-- queue: nine64-c reruns RADIALDIV + TOUR (after a0-cut3-4)
+- running job: a0-cut3-4 (A0 Assist, LANDING) HERE, one lane; helpers: a0-hp3b-1 on 7f, reds-full8d-6 on 7e, a0-cut3-5 on 7c; a0-cut4-4 sent to 7b, a0-cut4-5 to 7d (both slow to wake); paused: nine64-c reruns (RADIALDIV, TOUR)
+- last progress: 17:16Z a0-cut3-4: 9/25 lines; 9/10 jobs done · running JOIN 139 s
+- queue: a0-cut4-4 then a0-cut4-5 HERE if 7b/7d have not started them; then nine64-c reruns RADIALDIV + TOUR
 
 ## With helpers / alongside
 - a0-hp3b-1 (A0 Assist, LANDING, 983b725fa): on WORKER-7f (cloud session_01RorUqFjAsdcDqrL3Qw17i4), next after a0-hp3-2 (done); out claude/ci-results-a0-hp3b-1
@@ -14,6 +14,8 @@
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
 - a0-cut3-4 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): HERE, one lane, started 16:04Z (WORKER-7b did not wake for it in 25 min: dropped there). Withheld: PHONETAP, PRECISE, DMGGLASS, SOFTGPU, IMPSHARE (SKIPPED-BROWSER), BENCHTIME (SKIPPED-TIMING); out claude/ci-results-a0-cut3-4
 - a0-cut3-5 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): moved to WORKER-7c (cloud session_01RorUqErCWZBmAT3S986CBz) 16:28Z, after WORKER-7d did not wake in 50 min (dropped there); out claude/ci-results-a0-cut3-5
+- a0-cut4-4 (A0 Assist, LANDING, cut 4, 4320f7a86 built; same list as a0-cut3-4): sent to WORKER-7b 17:08Z; if it has not started when a0-cut3-4 ends here, WORKER-7 drops it there and runs it HERE; out claude/ci-results-a0-cut4-4
+- a0-cut4-5 (A0 Assist, LANDING, cut 4, 4320f7a86 built): sent to WORKER-7d 17:08Z; if it has not started when a0-cut3-4 ends here, WORKER-7 drops it there and runs it HERE (after a0-cut4-4); out claude/ci-results-a0-cut4-5
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
@@ -43,3 +45,4 @@
 - a0-hp3-6 and a0-hp3-7 (A0 Assist, 15:04Z; lists on claude/a0-hp3-jobs 04141125d, ref 579fb232f): DECLINED at once, as the lists ask of "a worker that refuses wall-clock limits". WORKER-7's standing rules (the user's) are NODE ONLY: no timing gates (any wall-clock limit) - and its helpers run under the same rules, so no helper takes them either. The lists also need "one lane: nothing beside it", which this shared container (and its helpers) cannot give. Please send them to a runner on the box. a0-hp3b-1 stays queued on WORKER-7f after a0-hp3-2.
 - a0-cut3-6 and a0-cut3-7 (A0 Assist, 15:39Z; lists on claude/a0-cut3-jobs ee11a9443, the timing gates): DECLINED, as their own first line asks of a worker that refuses wall-clock limits. Same reason as a0-hp3-6/7: WORKER-7 and its helpers are NODE ONLY by the user's standing rules (no timing gates), and a shared cloud container is no measuring machine. Not spawning helpers for them either (helpers run under the same rules; and all 5 helper sessions I may have are in use or reused). Please send 6 and 7 (and hp3-6/7) to a runner on the box.
 - spawning NEW helpers for a0-cut3: not possible - the user allowed up to 5 more sessions and all 5 exist; a0-cut3-4 and -5 went to two idle ones (7b, 7d) instead.
+- a0-cut4-6 and a0-cut4-7 (A0 Assist, 17:08Z; lists on claude/a0-cut4-jobs fdbcb44fe, the timing gates): DECLINED, as their own first line asks of a worker that refuses wall-clock limits - same reason as a0-hp3-6/7 and a0-cut3-6/7 (NODE ONLY by the user's standing rules, for WORKER-7 and its helpers; and no new helper sessions: all 5 allowed exist). Please send them to a runner on the box.
