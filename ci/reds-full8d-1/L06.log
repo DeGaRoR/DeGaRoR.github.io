@@ -1,0 +1,37 @@
+[run_gates] 0/14 jobs done · running FLIGHTQ 30 s, AUDIOENG 30 s
+=== FLIGHTQ ===
+1. the summary (pilotFqSummary)
+  ok     a steady circuit passes every row: fq.pitch 2, fq.bank 4, fq.vs 0.25, fq.att 24 / 12 / -6, fq.speed 1.2, fq.stops 0 % / 0 s
+  ok     a pitch swing past 8 deg (porpoising): fq.pitch fails, and only it
+  ok     wing rock past 15 deg: fq.bank fails, and only it
+  ok     a vertical speed scatter past 1 m/s: fq.vs fails, and only it
+  ok     a bank of 50 deg: fq.att fails, and only it
+  ok     the nose -25 deg down: fq.att fails, and only it
+  ok     0.95 x the stall speed: fq.speed fails, and only it
+  ok     the elevator on its stop 20 % of the flight: fq.stops fails, and only it
+  ok     between the two bounds: a warning, not a fail (6.5 deg)
+  ok     no settled leg (15 s): said, not judged
+  ok     nothing airborne: no verdict
+2. the judge (bench.js flight)
+  ok     the flight card loaded (bench.js)
+  ok     an arrival that flew well certifies: FLEW THE CIRCUIT
+  ok     an arrival that flew badly does not: ARRIVED, BUT FLEW BADLY - Not certified - it landed, but flew badly: pitch held on the settled leg (15 deg; the nose within 5 deg of its own trend (fails past 8)) - a pitch oscillation: 
+  ok     a warning certifies (FLEW THE CIRCUIT)
+  ok     a hand-flown arrival keeps "a landing is a landing" (ARRIVED, BY HAND)
+  ok     a report from before the measure keeps the arrival's rule
+  ok     no arrival, no certificate (REJECTED TAKEOFF)
+3. the recorder only reads
+  ok     fqStep writes no control, changes no phase, engages no mode (1652 chars scanned)
+  ok     it runs every step and keeps report.quality fresh
+4. flown: the pilot's own circuit on the default field
+  ok     the user's Cub flies a clean circuit - pass: pitch 2.1, bank 4.8, vs 0.25, att 24 / 8 / -12, speed 1.21, stops 0 % / 0 s
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+5. the rudder row (genRudderHold)
+  ok     the Risen's case (Cn_beta -0.001): no steady sideslip to hold: the weathercock stability is -0.0010 per rad (it must be above 0), so the aeroplane does not return to the wind and full rudder starts a yaw that keeps growing
+  ok     Cn_beta exactly 0: no sideslip held, fail
+  ok     a tiny positive Cn_beta: printed capped at the fin's stall - full rudder holds more than 34.38 deg of sideslip at 74.88 km/h (past the fin's stall: counted as 34.38)
+  ok     an ordinary fin: full rudder holds 19.1 deg of sideslip at 74.88 km/h
+  ok     the user's Cub's row is what it was: 13.62 kt, full rudder holds 19.68 deg of sideslip at 74.88 km/h
+GATE FLIGHTQ: FAIL (1)
+(exit code 1)
+[run_gates] 1/14 jobs done · running AUDIOENG 60 s, BIPLANE 1 s

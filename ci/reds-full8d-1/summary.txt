@@ -12,6 +12,7 @@ LINE 04/19 start 19:55:13, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 04 exit 0, 60 s | 14 GATE lines
 LINE 05/19 start 19:56:16, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSCENE,GROUNDQUERY,CLOUDGHOST,SMALLFAR,VIEW,HYDRODYN,NODUMMY,CLIMATE,LIVERY,BATTPLACE,CLIP,WEIGHT,MATLIB,ENGDRAWN
 LINE 05 exit 0, 207 s | 14 GATE lines
+LINE 06/19 start 19:59:46, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=METKIT,HINGE,LIVERYFRAME,HULL,COVER,DASH,FLIGHTQ,BIPLANE,VILLAGE,AUDIOENG,DMGINTEGRITY,DMGWRECK,TAILSKIN,DMGFLOATTO
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -58,20 +59,20 @@ LINE 05 exit 0, 207 s | 14 GATE lines
   WEIGHT           PASS       line 05: GATE WEIGHT: PASS
   MATLIB           PASS       line 05: GATE MATLIB: PASS
   ENGDRAWN         PASS       line 05: GATE ENGDRAWN: PASS
-  METKIT           NOT RUN YET (line 06)
-  HINGE            NOT RUN YET (line 06)
-  LIVERYFRAME      NOT RUN YET (line 06)
-  HULL             NOT RUN YET (line 06)
-  COVER            NOT RUN YET (line 06)
-  DASH             NOT RUN YET (line 06)
-  FLIGHTQ          NOT RUN YET (line 06)
-  BIPLANE          NOT RUN YET (line 06)
-  VILLAGE          NOT RUN YET (line 06)
-  AUDIOENG         NOT RUN YET (line 06)
-  DMGINTEGRITY     NOT RUN YET (line 06)
-  DMGWRECK         NOT RUN YET (line 06)
-  TAILSKIN         NOT RUN YET (line 06)
-  DMGFLOATTO       NOT RUN YET (line 06)
+  METKIT           RUNNING    (line 06)
+  HINGE            RUNNING    (line 06)
+  LIVERYFRAME      RUNNING    (line 06)
+  HULL             RUNNING    (line 06)
+  COVER            RUNNING    (line 06)
+  DASH             RUNNING    (line 06)
+  FLIGHTQ          RUNNING    (line 06)
+  BIPLANE          RUNNING    (line 06)
+  VILLAGE          RUNNING    (line 06)
+  AUDIOENG         RUNNING    (line 06)
+  DMGINTEGRITY     RUNNING    (line 06)
+  DMGWRECK         RUNNING    (line 06)
+  TAILSKIN         RUNNING    (line 06)
+  DMGFLOATTO       RUNNING    (line 06)
   GE               NOT RUN YET (line 07)
   AUDIO            NOT RUN YET (line 07)
   DMGHULL          NOT RUN YET (line 07)
