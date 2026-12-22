@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T05:43:02Z (UTC)
+- updated: 2026-12-22T05:45:08Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-hp-4 (landing; ref a295de805, 26 lines), at L15
-- last progress: 2026-12-22T05:43:02Z dc3v3-m3 DONE (helper 6e), checked
+- last progress: 2026-12-22T05:45:08Z cockpitfix-c1 queued here (no helper slot left)
 
 ## Queue (in order)
-(empty here: after a0-hp-4 this lane is free. The rest of the queue runs in parallel on the helpers, see Notes)
+1. cockpitfix-c1 (A0 Integration, cockpit fork): d8a73d5d7 (claude/a0-cockpit-fix), its own build then 22 gates --jobs=2 (all node); out claude/ci-results-cockpitfix-c1. Starts here when a0-hp-4 ends: all 5 helper sessions the user allowed are used (6b and 6e had one-job briefs), so no new helper can be started.
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
