@@ -1,14 +1,13 @@
-2026-12-22T19:03:50Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 173/507 at 19:03Z) | thrplate-2 since 19:03Z HERE (small) | ON HELPERS: derived106-1 ; pilotreds-7-b since 16:12Z ; cards-a4 since 17:40Z | WAITING FOR A HELPER SLOT (start refused: session limit): cards-b4, cards-ma4, cards-mb4
-QUEUE PLACES: 1 thrplate-2 (here) / 2 derived106-1 / 3 pilotreds-7-b / 4 cards-a4 (helpers) / 5 cards-b4 / 6 cards-ma4 / 7 cards-mb4 (waiting for a slot)
+2026-12-22T19:07:56Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 178/507 at 19:07Z) | ws526-to-1 since 19:07Z HERE (11 pilot_trace flights, 2 at a time, nice 10) | ON HELPERS: derived106-1 ; pilotreds-7-b since 16:12Z ; cards-a4 since 17:40Z | WAITING FOR A HELPER SLOT (start refused: session limit): cards-b4, cards-ma4, cards-mb4
+QUEUE PLACES: 1 ws526-to-1 (here) / 2 derived106-1 / 3 pilotreds-7-b / 4 cards-a4 (helpers) / 5 cards-b4 / 6 cards-ma4 / 7 cards-mb4 (waiting for a slot)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 116; every result is on its claude/ci-results-<id> branch)
-a0-cand7-2 DONE 2026-12-21T15:50Z (28eb53644 CLOUDSOFT PASS 1348 s, pages ran)
+(last 36 of 117; every result is on its claude/ci-results-<id> branch)
 rg-treerows-2 DROPPED by owner before start, 18:42Z (nothing ran)
 rg-treerows-3 DROPPED by owner before start, 18:42Z (nothing ran)
 reds-jp-1 DONE 2026-12-21T19:41Z (3ce52a883: JOINPARITY 3 FAIL; page ran, google-chrome SwiftShader, page_c7.json pushed)
@@ -44,3 +43,4 @@ cockpitfix-c2 DONE 11:03Z (helper session_01RorUqEA13mJcChuNQU9mQ1) push 1d71516
 - wingflex-ck-1: CANCELLED by * Planes before start (A0: WINGFLEX stays red); nothing run
 - reds-jp5-2 DONE (here; push 40b2a8152; 8dec759d6): page twinFloats exit 0 (fixture rewritten, 21+/17-), then GATE JOINPARITY: 3 FAIL (metal Cessna node=page; twin floatplane float station x 1.21968/page 1.29226; metal Cessna engine nodes)
 - heat-impact-1 DONE (here; 48db50ba8 built): HEATNET PASS; heat_impact exit 0, PASS->FAIL 45, FAIL->PASS 0, of 120 rows (dart40_side_scoops row included)
+- thrplate-2 DONE (here; 0581d7de0 built 0757f4c44ae9): COMMITHYGIENE PASS, CREWSKIN FAIL (selftest 'edCtl moved 8 mm outboard is found out (nothing found)'), BUILT PASS; master+files: row 1 FAIL (10 out), selftest ok - branch NOT as expected
