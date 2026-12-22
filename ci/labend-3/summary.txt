@@ -1,4 +1,4 @@
-RUNNING labend-3: batch 1 of 1 since 2026-12-22T05:17:12Z
+DONE labend-3 on 0f09fefae: PASS 0 / FAIL 6 / NO VERDICT 0 of 6; red: RADIALDIV,APSMOOTH,TOW,MISSIONFEAS,ENGTORQUE,DESIGNSIM
 RADIALDIV FAIL | FAIL mosquito: FLIGHT airborne inside 300 s (+2 more FAIL rows in G1.log)
 APSMOOTH FAIL | FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.78 s (worst 7.98 m; closing judged), past the plan 0.94 m (<= 10) (+4 more FAIL rows in G1.log)
 TOW FAIL [3 shards: FAIL,PASS,PASS] | FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 325 m in, 1.7 m off the centreline, -132 m left (completed) (+1 more FAIL rows in G1.log)
