@@ -1,5 +1,10 @@
 job: width-c7-2
 sha: f621667b1b8626ac6c4bda5374baf40f68a6834e (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 0 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
+
+[A_gates]
+start 2026-12-21T23:57:45Z
+cmd: git rev-parse HEAD; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=PROCURE,ARCHETYPES,SAVE,ENGINE,ENGID,ENGINEDIALS,PARTS,DESIGNCHECK,ENGCONFIG,ENGTORQUE,ENGMESH,COWL,BUILT,COMMITHYGIENE,ASSETS; echo "run_gates exit $?"
+end 2026-12-22T00:34:39Z rc=0
 

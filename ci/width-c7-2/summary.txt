@@ -1,24 +1,109 @@
-job width-c7-2 @ f621667b1b8626ac6c4bda5374baf40f68a6834e — PARTIAL: 0 batch(es) ended (auto-pushed as each ends)
+job width-c7-2 @ f621667b1b8626ac6c4bda5374baf40f68a6834e — PARTIAL: 1 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
 width-c7-2 PARTIAL. A = claude/a0-width-c7 f621667b1b8626ac6c4bda5374baf40f68a6834e (committed build bc800060d5a4, not rebuilt), B = master 28eb53644d1633992c9a4fd50a2f758dd4221a6e (committed build), each a clean checkout; nothing built or committed. HEAD = ref: A f621667b1b8626ac6c4bda5374baf40f68a6834e MATCH, B 28eb53644d1633992c9a4fd50a2f758dd4221a6e MATCH. origin/master at the start: 28eb53644d1633992c9a4fd50a2f758dd4221a6e (fetched first, as asked). Ran in engrows-2-ab's batch gap (FAST TRACK). Each side, from the repo root: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=<the 15>. A gate with no GATE line runs once more alone (--jobs=1), then NO VERDICT.
 
+== A_gates: git rev-parse HEAD; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=PROCURE,ARCHETYPES,SAVE,ENGINE,ENGID,ENGINEDIALS,PARTS,DESIGNCHECK,ENGCONFIG,ENGTORQUE,ENGMESH,COWL,BUILT,COMMITHYGIENE,ASSETS; echo "run_gates exit $?" | start 2026-12-21T23:57:45Z | end 2026-12-22T00:34:39Z rc=0
+the gates' own lines:
+   GATE ASSETS: PASS
+   GATE COMMITHYGIENE: PASS
+   GATE COWL: PASS
+   GATE ENGMESH: PASS
+   GATE DESIGNCHECK: FAIL
+   GATE ENGINE: PASS
+   GATE ENGID: PASS
+   GATE ENGINEDIALS: PASS
+   GATE SAVE: PASS
+   GATE PARTS: PASS
+   GATE ARCHETYPES: PASS
+   GATE ARCHETYPES: PASS
+   GATE ARCHETYPES: FAIL (3)
+   GATE ARCHETYPES: FAIL (1)
+   GATE PROCURE: PASS
+   GATE ENGTORQUE: FAIL (2)
+   GATE ENGCONFIG: FAIL
+   GATE BUILT: PASS
+     FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+     FAIL   Caravan-alike: the circuit completes — null
+     FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+     FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+     FAIL   LS4-alike: the circuit completes — capsized
+   FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
+   FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
+     FAIL  quad level: never wings-level on the downwind
+     FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+     FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+     FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+     FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+     FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+     FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+   FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+
 == the two tables side by side: A (claude/a0-width-c7 f621667b1, committed build bc800060d5a4, not rebuilt) | B (master 28eb53644, committed build): each gate's own GATE line
    GATE           | A                      | B
-   PROCURE        | (not run yet)          | (not run yet)
-   ARCHETYPES     | (not run yet)          | (not run yet)
-   SAVE           | (not run yet)          | (not run yet)
-   ENGINE         | (not run yet)          | (not run yet)
-   ENGID          | (not run yet)          | (not run yet)
-   ENGINEDIALS    | (not run yet)          | (not run yet)
-   PARTS          | (not run yet)          | (not run yet)
-   DESIGNCHECK    | (not run yet)          | (not run yet)
-   ENGCONFIG      | (not run yet)          | (not run yet)
-   ENGTORQUE      | (not run yet)          | (not run yet)
-   ENGMESH        | (not run yet)          | (not run yet)
-   COWL           | (not run yet)          | (not run yet)
-   BUILT          | (not run yet)          | (not run yet)
-   COMMITHYGIENE  | (not run yet)          | (not run yet)
-   ASSETS         | (not run yet)          | (not run yet)
+   PROCURE        | PASS                   | (not run yet)
+   ARCHETYPES     | FAIL (3) (shard 2/4); FAIL (1) (shard 3/4) | (not run yet)
+   SAVE           | PASS                   | (not run yet)
+   ENGINE         | PASS                   | (not run yet)
+   ENGID          | PASS                   | (not run yet)
+   ENGINEDIALS    | PASS                   | (not run yet)
+   PARTS          | PASS                   | (not run yet)
+   DESIGNCHECK    | FAIL                   | (not run yet)
+   ENGCONFIG      | FAIL                   | (not run yet)
+   ENGTORQUE      | FAIL (2)               | (not run yet)
+   ENGMESH        | PASS                   | (not run yet)
+   COWL           | PASS                   | (not run yet)
+   BUILT          | PASS                   | (not run yet)
+   COMMITHYGIENE  | PASS                   | (not run yet)
+   ASSETS         | PASS                   | (not run yet)
+
+==== A_gates ====
+ASSETS         PASS
+COMMITHYGIENE  PASS
+COWL           PASS
+ENGMESH        PASS
+DESIGNCHECK    FAIL   ((exit code 1))
+ENGINE         PASS
+ENGID          PASS
+ENGINEDIALS    PASS
+SAVE           PASS
+PARTS          PASS
+ARCHETYPES     FAIL   (shards: PASS / PASS / FAIL / FAIL; (exit code 1); (exit code 1))
+PROCURE        PASS
+ENGTORQUE      FAIL   ((exit code 1))
+ENGCONFIG      FAIL   ((exit code 1))
+BUILT          PASS
+
+counts: PASS 11, FAIL 4, NO VERDICT 0, SKIP 0, total 15
+
+---- DESIGNCHECK (FAIL): every line with FAIL, word for word ----
+VALIDATED - no FAIL row
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+DESIGNCHECK: 31/32 ok, 1 FAIL
+GATE DESIGNCHECK: FAIL
+
+---- ARCHETYPES (FAIL): every line with FAIL, word for word ----
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (3)
+  FAIL   LS4-alike: the circuit completes — capsized
+GATE ARCHETYPES: FAIL (1)
+
+---- ENGTORQUE (FAIL): every line with FAIL, word for word ----
+FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
+FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
+GATE ENGTORQUE: FAIL (2)
+
+---- ENGCONFIG (FAIL): every line with FAIL, word for word ----
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
 
