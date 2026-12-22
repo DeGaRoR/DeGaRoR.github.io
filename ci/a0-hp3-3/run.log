@@ -108,3 +108,4 @@ LINE 26 base: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=
 LINE 26 base exit 1 | 8 GATE lines
 LINE 26 base: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYED,POD,OBSTACLE,FREIGHT,PREMCOOK,SKISARDENT,TREECRASH
 LINE 26 base exit 1 | 9 GATE lines
+LINE 26 exit 0, 10290 s | base done
