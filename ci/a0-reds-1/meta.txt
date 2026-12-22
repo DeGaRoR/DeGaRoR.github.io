@@ -1,0 +1,7 @@
+JOB a0-reds-1 (A0 Assist, landing; via WORKER-7) run by [CLOUD] WORKER-7f
+2026-12-22T23:09:22Z start; worktree /tmp/claude-0/s/124510370285/scratchpad/reds; HEAD 7dae9881ebd10abf1110b6dc0237e037324fde8e, checked (= 7dae9881ebd10abf1110b6dc0237e037324fde8e); origin/master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+nproc 4; node v22.24.0; RAM 15 GB
+runner tools/run_gates_long.js = the list's node -e line (timeout 10800 s); never committed; BUILT as committed, no build run
+Withheld: none (ENGCONFIG and INSTANT run the page in node; no browser, no wall-clock verdict). Chrome watchdog on.
+Exact commands: first line of each lineN.log; the list copied in list.txt.
+2026-12-22T23:09:22Z line4 start: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE,ENGCONFIG,INSTANT -> line4.log

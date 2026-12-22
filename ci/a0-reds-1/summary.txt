@@ -1,0 +1,6 @@
+COUNTS 0 PASS / 0 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 4 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+
+BUILT            line4  PENDING (line running)
+COMMITHYGIENE    line4  PENDING (line running)
+ENGCONFIG        line4  PENDING (line running)
+INSTANT          line4  PENDING (line running)
