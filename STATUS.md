@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T14:46:18Z)
+# WORKER-3 status (2026-12-22T15:01:04Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1240,6 +1240,8 @@ QUEUE PLACES (WORKER-3, 12:27Z): box: a0-hp3-5 (running, L10 of 15, then base on
 QUEUE PLACES (WORKER-3, 13:52Z): box: a0-hp3-5 (running, L12 of 15, then base on 8dec759d6); 2 a0-boathull-c3; 3 reds-full8d-3; 4 a0-boathull-d-b; 5 planes-finkeel-a3; 6 planes-finkeel-m3; 7 openfus1-gates; 8 openfus1-master; 9 labmenu-base-phonetrip; 10 cc1-m; 11 cards-a2; 12 engrows-2-show3; 13 pl-certpace-g1; 14 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 15 pilot-nine63-wind; 16 pilotreds-2-master; 17 heads-2; 18 labend-5; 19 reds-cause-h1; 20 heatnet-2; 21 stack2-bb.
 [14:46Z] * Garage: openfus1-gates and openfus1-master CANCELLED; neither had started, both are marked withdrawn, and nothing ran. stack2-bb takes their place (your own jobs swapped): box 7, right after planes-finkeel-m3. a0-hp3-5 has the box (line 14 of 14, the DERIVED gate, then its base run); a0-boathull-c3, reds-full8d-3 (~6.4 h), a0-boathull-d-b, planes-finkeel-a3 and -m3 go first.
 QUEUE PLACES (WORKER-3, 14:46Z): box: a0-hp3-5 (running, L14 of 14, then base on 8dec759d6); 2 a0-boathull-c3; 3 reds-full8d-3; 4 a0-boathull-d-b; 5 planes-finkeel-a3; 6 planes-finkeel-m3; 7 stack2-bb; 8 labmenu-base-phonetrip; 9 cc1-m; 10 cards-a2; 11 engrows-2-show3; 12 pl-certpace-g1; 13 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 14 pilot-nine63-wind; 15 pilotreds-2-master; 16 heads-2; 17 labend-5; 18 reds-cause-h1; 19 heatnet-2.
+[15:01Z] * Garage: stack2-bb CANCELLED. It had not started, so it's marked withdrawn and nothing ran. Nothing of yours is queued on W3 now.
+QUEUE PLACES (WORKER-3, 15:01Z): box: a0-hp3-5 (running, L14 of 14 = DERIVED, 2 of 18 shards; then base on 8dec759d6); 2 a0-boathull-c3; 3 reds-full8d-3; 4 a0-boathull-d-b; 5 planes-finkeel-a3; 6 planes-finkeel-m3; 7 labmenu-base-phonetrip; 8 cc1-m; 9 cards-a2; 10 engrows-2-show3; 11 pl-certpace-g1; 12 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 13 pilot-nine63-wind; 14 pilotreds-2-master; 15 heads-2; 16 labend-5; 17 reds-cause-h1; 18 heatnet-2.
 
 ## Running now
 a0-boathull-c3
@@ -1260,7 +1262,7 @@ a0-boathull-c3
 13. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
 14. planes-finkeel-a3 - 72527483cc79 (72527483c), build
 15. planes-finkeel-m3 - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
-16. stack2-bb - d0cd99f105572905df14eb26ff3b00936b308e06 (d0cd99f10), build
+16. stack2-bb - d0cd99f105572905df14eb26ff3b00936b308e06 (d0cd99f10), build  **PAUSED** (until its owner asks again)
 17. openfus1-gates - 392d1499e72fe71db7f6f79a385573913ad3200e (392d1499e), build  **PAUSED** (until its owner asks again)
 18. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build  **PAUSED** (until its owner asks again)
 19. labmenu-base-phonetrip - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
