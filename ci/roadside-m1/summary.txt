@@ -1,0 +1,33 @@
+IN PROGRESS — JOB roadside-m1.
+A (world/road-side 3b613e853): 7 PASS, 4 FAIL, 1 NO VERDICT
+B (master 8dec759d6): not started
+Verdict = the gate's own 'GATE <ID>:' line. No GATE line = NO VERDICT.
+
+gate          | A | B
+------------------------------------------------------------
+PAVEMENT      | PASS | -
+PATCHWORKER   | PASS | -
+PATCHBOUNDS   | PASS | -
+CONTACT       | FAIL | -
+TERRAINMATCH  | FAIL | -
+PREMRASTER    | FAIL | -
+PREMCOOK      | FAIL | -
+STRIPINC      | NO VERDICT (no GATE line) | -
+WORLDRENDER   | PASS | -
+PROGRAMS      | PASS | -
+COMMITHYGIENE | PASS | -
+BUILT         | PASS | -
+
+(red rows = lines with FAIL/FAILED, DIFFER, or "GREEN - ... inert", word for word)
+
+==== red on both ====
+(none)
+
+==== red only on the branch (A) ====
+(none)
+
+==== red only on master (B) ====
+(none)
+
+==== same row, numbers differ (A then B) ====
+(none)
