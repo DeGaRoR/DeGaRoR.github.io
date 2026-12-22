@@ -1,0 +1,67 @@
+  builds/cub_2026-09-20_corrected.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/jodel_2026-09-20_corrected.json               HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/cessna172r_2026-11-08.json                    HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  bugReports/cessnaFloatsWOrks.json                    HELD; at 5.7 g 0 members past their limits (elastic)
+  tools/fixtures/build_v7_ultralight_2026-09-05.json   HELD; at 5.7 g 0 members past their limits (elastic)
+  tools/fixtures/test_copies/superpetrel_V4_1.json     BROKE UP at 5.7 g, #280 wing compression; at 5.7 g 1 members past their limits (elastic)
+  builds/candidates/electric_trainer.json              BROKE UP at 4.75 g, #319 wing tension; at 5.7 g 5 members past their limits (elastic)
+  builds/candidates/pc6_drafting_2026-11-11.json       HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/pc6_floats_2026-11-13.json         HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/cub_chord160.json                  HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/jodel_geo.json                     HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/pa18_floats_chord160.json          HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/pa18_floats_2026-10-23.json                   HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/chinook_2026-09-21_corrected.json             HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/ruckus_std_2026-11-09.json         HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/ruckus_2026-11-09.json             HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/dc3_2026-10.json                   HELD — over yield; at 5.7 g 4 members past their limits (elastic)
+  builds/candidates/tigermoth_2026-10.json             BROKE UP at 5.7 g, #475 wire fitting tension; at 5.7 g 2 members past their limits (elastic)
+  builds/candidates/camel_2026-10.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/stearman_2026-10.json              BROKE UP at 4.75 g, #477 wire fitting tension; at 5.7 g 2 members past their limits (elastic)
+  builds/candidates/ls4_2026-11.json: no static answer (the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)), not judged
+  tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/archaeopteryx_2026-11-10.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/superpetrel_V4_2.json              BROKE UP at 5.7 g, #348 wing bond compression; at 5.7 g 1 members past their limits (elastic)
+  tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/carbon_cub_ss.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/stol_cub_showcase.json             HELD; at 5.7 g 0 members past their limits (elastic)
+  tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json HELD; at 5.7 g 0 members past their limits (elastic)
+  SELFTEST builds/cub_2026-09-20_corrected.json                 BROKE UP at 1 g, #0 planted fitting tension; at 5.7 g 0 members past their limits (elastic)
+  SELFTEST builds/cub_2026-09-20_corrected.json                 BROKE UP at 1 g; at 5.7 g 0 members past their limits (elastic)
+  selftest: the planted tear and collapse at 1 g caught
+  29 checks, 28 cards, 402 s
+GATE BENCHTORN: PASS
+bugReports/cessnaFloatsWOrks.json                              | HELD | ult 79 % | 123 ms
+builds/archaeopteryx_2026-11-10.json                           | HELD | ult 18 % | 84 ms
+builds/candidates/build_v7_ultralight_2026-09-05_floats.json   | HELD | ult 26 % | 155 ms
+builds/candidates/camel_2026-10.json                           | HELD | ult 17 % | 78 ms
+builds/candidates/carbon_cub_ss.json                           | HELD | ult 20 % | 31 ms
+builds/candidates/cub_chord160.json                            | HELD | ult 24 % | 23 ms
+builds/candidates/dc3_2026-10.json                             | HELD — over yield | ult 1644 % | 523 ms
+builds/candidates/electric_trainer.json                        | BROKE UP at 4.75 g | ult 124 % | 121 ms | #319 wing  tension Lb 1.04e+0 plain 71.1 kN vs limit 66.5 kN
+builds/candidates/jodel_geo.json                               | HELD | ult 57 % | 38 ms
+builds/candidates/ls4_2026-11.json                             | NOT SOLVED | ult - | 94 ms
+builds/candidates/pa18_floats_chord160.json                    | HELD | ult 38 % | 32 ms
+builds/candidates/pc6_drafting_2026-11-11.json                 | HELD — over yield | ult 206 % | 29 ms
+builds/candidates/pc6_floats_2026-11-13.json                   | HELD — over yield | ult 255 % | 71 ms
+builds/candidates/ruckus_2026-11-09.json                       | HELD | ult 29 % | 39 ms
+builds/candidates/ruckus_std_2026-11-09.json                   | HELD | ult 24 % | 23 ms
+builds/candidates/stearman_2026-10.json                        | BROKE UP at 4.75 g | ult 325 % | 209 ms | #477 wire fitting tension Lb 3.19e+0 plain 25.6 kN vs limit 22.0 kN
+builds/candidates/stol_cub_showcase.json                       | HELD | ult 27 % | 26 ms
+builds/candidates/superpetrel_V4_2.json                        | BROKE UP at 5.7 g | ult 115 % | 596 ms | #348 wing bond compression Lb 1.04e+0 plain 47.1 kN vs limit 46.5 kN
+builds/candidates/tigermoth_2026-10.json                       | BROKE UP at 5.7 g | ult 22 % | 192 ms | #475 wire fitting tension Lb 3.11e+0 plain 16.8 kN vs limit 16.1 kN
+builds/cessna172_floats_2026-11.json                           | not in this tree
+builds/cessna172r_2026-11-08.json                              | HELD — over yield | ult 104 % | 23 ms
+builds/cessna172r_floats_2026-11-08.json                       | not in this tree
+builds/chinook_2026-09-21_corrected.json                       | HELD | ult 34 % | 50 ms
+builds/cub_2026-09-20.json                                     | HELD | ult 25 % | 23 ms
+builds/cub_2026-09-20_corrected.json                           | HELD | ult 25 % | 17 ms
+builds/jodel_2026-09-20_corrected.json                         | HELD | ult 58 % | 27 ms
+builds/pa18_floats_2026-10-23.json                             | HELD | ult 40 % | 34 ms
+tools/fixtures/build_v7_ultralight_2026-09-05.json             | HELD | ult 23 % | 35 ms
+tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json   | HELD | ult 28 % | 14 ms
+tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json | HELD | ult 97 % | 75 ms
+tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json | HELD | ult 84 % | 25 ms
+tools/fixtures/test_copies/superpetrel_V4_1.json               | BROKE UP at 5.7 g | ult 29 % | 339 ms | #280 wing  compression Lb 2.40e-1 plain 45.4 kN vs limit 42.8 kN
+### 32 files, 0 suspected false breaks
+### command exit 0
