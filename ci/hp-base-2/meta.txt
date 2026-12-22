@@ -9,5 +9,6 @@ batch A UTC start: 2026-12-22T04:08:22Z
 batch A UTC end:   2026-12-22T05:14:47Z
 batch A command: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=BEAMSIMD,TREECRASH,LINEUP,TAXICLEAR,TERRAINMATCH,RADIALDIV,SKISARDENT,STOL,SLOPE,CONTACT
 batch B UTC start: 2026-12-22T05:14:51Z
+batch B UTC end:   2026-12-22T06:37:43Z
 batch B command: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=DMGPAGEW,DMGWRECK,DMGCLUSTERS,DMGSCAR,DMGDRIVE,DESIGNCHECK,ENGCONFIG,ALTIPORT,LAZY,PREMCOOK
 (all commands run from the checkout's root)
