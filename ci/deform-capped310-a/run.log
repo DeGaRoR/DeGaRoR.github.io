@@ -1,0 +1,9 @@
+bench: BROKE UP at 2.2 first {"at":2.2,"bi":310,"cls":"fus","how":"tension","seam":"fitting","part":"the left engine mount"} why a fus member (its fitting) tears past its own travel by 2.2 g
+weakest in tension: #343 tail HF-HR fy0 12.2; #344 tail HF-HB fy0 12.2; #345 tail HR-HB fy0 12.2; #346 tail HF-HR fy0 12.2; #347 tail HF-HB fy0 12.2; #348 tail HR-HB fy0 12.2
+#310 S.Lb 0.6356177603932373 pre 0 kTrue 2.421e+6 caps 49.5/32.6
+1 g: conv 7.014371472596808e-7 iters 53; #310 capped F -0.3 kN (free -0.3), L0 0.6356 L 0.6355 e -2.11e-4; at cap 0: 
+1.5 g: conv 7.084203607482717e-7 iters 36; #310 capped F 0.7 kN (free 0.7), L0 0.6356 L 0.6359 e 4.75e-4; at cap 0: 
+2.2 g: conv 0.02 iters 60; #310 capped F 41.8 kN (free 1.7), L0 0.6356 L 0.6529 e 2.71e-2; at cap 38: #158 wing WF-WB -68.3 (free 1.1); #159 wing WR-WB -68.3 (free 0.6); #171 wing WB-WB 127.4 (free 52.0); #174 wing WB-WB 68.3 (free 16.6); #175 wing WF-WB 68.3 (free -32.9); #179 wing WB-WB -127.4 (free 21.2); #180 wing WB-WB -127.4 (free 22.2); #181 wing WB-WB -68.3 (free 6.9)
+3.8 g: conv 0.02 iters 60; #310 capped F 3.4 kN (free 3.5), L0 0.6356 L 0.6370 e 2.24e-3; at cap 4: #164 wing WB-WB 127.4 (free 122.6); #167 wing WF-WB -68.3 (free -77.8); #252 wing WB-WB 127.4 (free 122.6); #255 wing WF-WB -68.3 (free -77.8)
+### probe exit 0
+### command exit 0
