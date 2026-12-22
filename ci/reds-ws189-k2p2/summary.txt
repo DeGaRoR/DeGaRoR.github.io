@@ -1,1 +1,3 @@
+STOPPED 20:22Z at the requester's word (* A0 REDS: 'their ref 4132be18b has a probe bug (mine), and it changes the law even with the switch off'). No verdict; partial files as they stood. Replaced by reds-ws189-ctl2 and reds-ws189-k2p1b on 41edf5728.
+
 RUNNING (partial log)
