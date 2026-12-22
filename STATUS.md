@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-22T16:17:39Z (UTC)
+- updated: 2026-12-22T16:44:20Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-tour-m-1 (from * A0 REDS; master 8dec759d6 as committed, TOUR --jobs=2; on WORKER-8 itself)
-- last progress: 16:17Z reds-43m-1 FINISHED (9 PASS 5 FAIL); reds-tour-m-1 started 16:2xZ
+- last progress: 16:44Z reds-tour-m-1: 0/4 jobs done · running TOUR/0 1622 s, TOUR/1 1622 s
 - queue: empty
 
 ## Finished jobs
