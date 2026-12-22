@@ -626,7 +626,16 @@ function genLoadStatic(def, cfg) {
         // the ramp in steps (the plastic path depends on the order members reach their caps): the bags from the limit up
         const steps = [LIM, (LIM + ULT) / 2, ULT];
         for (const nz of steps) {
-          const bc = genCertBench(def, nz), out = genCertForces(sys, bc.F, cap);
+          const bc = genCertBench(def, nz);
+          // WS-505 (22 Dec, the user's Baron "BROKE UP at 2.2 g, the left engine mount" while the bench to destruction held
+          // 5.96 g): THE ELASTIC ANSWER FIRST. When the plain solve converges with every member inside its own yield and crush
+          // force, it IS the capped problem's answer (nothing yields, nothing goes) - the capped Newton, started from nothing,
+          // can overshoot a cap on its way, take the plastic tangent and wander off unconverged (the Baron at 2.2 g: 38 members
+          // "at their caps" whose true forces were 1-52 kN, the mount fitting at 41.8 kN against its 1.7 kN), and a member was
+          // called torn off that wander. Only a load the elastic frame cannot carry goes to the capped solve
+          const el = genCertForces(sys, bc.F);
+          if (el && el.conv < 1e-3 && !def.beams.some((bm, bi) => el[bi] > cap[bi * 2] || -el[bi] > cap[bi * 2 + 1])) continue;
+          const out = genCertForces(sys, bc.F, cap);
           // (a plastic solve that stops short of its micrometre - members chattering at their caps - is a collapse only when the
           //  wing has really run away: its tip past the bench's cap of the semispan; otherwise it is yielding and held, as the rig)
           if (!out) { first = { at: nz, bi: -1, cls: 'wing', how: 'collapse', seam: null }; break; }
