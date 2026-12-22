@@ -1,1 +1,1 @@
-PARTIAL (run still going at 2026-12-22T17:50:00Z, 12/22 jobs done). Final summary follows when the run ends.
+PARTIAL (second run, started 2026-12-22T17:58:59Z, still going at 2026-12-22T19:57:46Z, 11/22 jobs done). run_cut1.log = first run, killed by the session tool's 2 h background cap at 14/22 jobs before any GATE line: NO VERDICT for all 20 gates, reason: "Background command ... was stopped after reaching its background time limit". Final summary follows when the second run ends.
