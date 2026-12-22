@@ -98,7 +98,7 @@
 
   // ---- THE WATCHER: the parts that leave now (ids), from the damage state D (sim_view.js simViewDmgState: br, broken,
   // pc, v, vB) and the live nodes (world, n x 3). W: { v, vB } the last state read. Asked only when D moved ----
-  function watcher() { return { v: -1, vB: -1, bodies: [], acc: 0, t: 0, prev: null, prevT: null }; }
+  function watcher() { return { v: -1, vB: -1, bodies: [], acc: 0, t: 0, prev: null, prevT: null, solidK: null, solidL: null, cs: null, envL: null }; }
   function watch(W, P, D, live, adj) {
     if (!D || (D.v === W.v && D.vB === W.vB)) return [];
     W.v = D.v; W.vB = D.vB;
@@ -276,16 +276,56 @@
   // ---- THE STEP: every body awake, at DT a substep, for the frame's dt. env: { ground(x, z) -> m, water(x, z) -> m or
   // null (no water there) } ----
   const _R = new Float64Array(9);
+  // WS-491 (REDS' proof, 22 Dec: GATE DMGWRECK's frame-rate row, 25.4 cm at 12 against 60 fps; 0.0 cm with the cabin solid off):
+  // THE CABIN SOLID ON THE BODIES' OWN CLOCK, NOT THE FRAME'S. A frame handed step() one solid (its own bays) for every substep it
+  // carried: at 12 fps a pane born at the cabin was pushed through five frames' substeps by the LAST frame's bays (a cabin
+  // that had not yet come to rest at the batch's start counted as still), at 60 by each frame's, and its throw - then its
+  // rest metres away - differed. env.cabin { p, v, bays } with env.clock (the flight's time at the end of dt: sim.t) now: the
+  // solid is rebuilt at every SOLID_T tick of the bodies' own clock (W.t, the same substeps at any frame rate), from the cabin's
+  // places and speeds INTERPOLATED to that tick between this call's and the last call's (a cabin under SOLID_V moves
+  // smoothly: the 60 and 12 fps solids differ by its curvature over a frame, millimetres), and held until the next tick; the
+  // sleepers' wake check (G4103) runs at each rebuild. Down to 1 / SOLID_T fps (12) a tick falls in every call. Without
+  // env.cabin: env.solid as handed, the frame's own (the tools that build their own solid)
+  const SOLID_T = 1 / 12;
+  const tickOf = t => Math.floor(t / SOLID_T + 1e-6);
+  function wakeCheck(W, env) {
+    for (const B of W.bodies) if (B.asleep && !B.solidChk) { B.solidChk = true; if (!B.sunk && !(B.age > LIFE) && inSolid(B, env)) { B.asleep = false; B.tRest = 0; } }
+  }
+  // the cabin's places and speeds at the flight's time tau, between the last call's (W.cs) and this one's (C at clock)
+  function cabinAt(W, C, clock, tau) {
+    const L = W.cs, n = C.p.length;
+    if (!L || L.p.length !== n || !(clock > L.t)) return solidOf(C.p, C.bays, C.v);
+    const s = Math.max(0, Math.min(1, (tau - L.t) / (clock - L.t)));
+    const P = W.csP && W.csP.length === n ? W.csP : (W.csP = new Float64Array(n)), V = W.csV && W.csV.length === n ? W.csV : (W.csV = new Float64Array(n));
+    for (let i = 0; i < n; i++) { P[i] = L.p[i] + (C.p[i] - L.p[i]) * s; V[i] = C.v ? L.v[i] + (C.v[i] - L.v[i]) * s : 0; }
+    return solidOf(P, C.bays, C.v ? V : null);
+  }
+  // the cabin as this call leaves it, for the next call's interpolation (kept with no body too: the first tick after a release
+  // reads the cabin between the release frame's call and the one before, at any frame rate)
+  function keepCabin(W, C, clock) {
+    const m = C.p.length, L = W.cs && W.cs.p.length === m ? W.cs : (W.cs = { t: 0, p: new Float64Array(m), v: new Float64Array(m) });
+    L.t = clock; L.p.set(C.p); if (C.v) L.v.set(C.v); else L.v.fill(0);
+  }
   function step(W, dt, env) {
-    if (!W.bodies.length) return 0;
+    const C = env.cabin && env.clock != null && Number.isFinite(env.clock) ? env.cabin : null;
+    if (!W.bodies.length) { if (C) keepCabin(W, C, env.clock); return 0; }
+    if (C) { const E = W.envL || (W.envL = {}); for (const k in env) E[k] = env[k]; E.solid = W.solidL; env = E; }
     W.acc = Math.min(W.acc + Math.max(0, dt), 0.25);
     let n = 0;
     // (G4103, JOINT-TETHER: the kinks' tethers hold a wreck that slides on after a part has come to rest - the metal
     // Cessna's pane slept at 1.95 s in front of a cabin still moving, which then stood over it: a cabin bay is solid only
     // once still (G1862.1), and a sleeping part was never pushed. A sleeper with a corner inside a still bay wakes, to be
     // pushed out through its nearest wall as any other)
-    if (env.solid && W.acc >= DT) for (const B of W.bodies) if (B.asleep && !B.solidChk) { B.solidChk = true; if (!B.sunk && !(B.age > LIFE) && inSolid(B, env)) { B.asleep = false; B.tRest = 0; } }
-    while (W.acc >= DT) { W.acc -= DT; W.t += DT; n++; for (const B of W.bodies) if (!B.asleep) sub(B, env); }
+    if (!C && env.solid && W.acc >= DT) wakeCheck(W, env);
+    while (W.acc >= DT) {
+      if (C) { const k = tickOf(W.t);
+        if (k !== W.solidK) { W.solidK = k;
+          // (the tick's flight time: this substep starts W.acc before the clock, the tick W.t - k T before that)
+          W.solidL = env.solid = needSolid(W) ? cabinAt(W, C, env.clock, env.clock - W.acc - (W.t - k * SOLID_T)) : null;
+          if (env.solid) wakeCheck(W, env); } }
+      W.acc -= DT; W.t += DT; n++; for (const B of W.bodies) if (!B.asleep) sub(B, env);
+    }
+    if (C) keepCabin(W, C, env.clock);
     for (const B of W.bodies) if (B.asleep && B.floats && B.wet && env.water) {   // a floating piece rides the surface
       const h = env.water(B.x[0], B.x[2]); if (h != null && Number.isFinite(h)) B.x[1] = h + B.draft;
     }
@@ -428,7 +468,7 @@
     return lo;
   }
   // a heal (a reset): every part back on, no body
-  function heal(W, P) { W.bodies.length = 0; W.v = W.vB = -1; W.acc = 0; W.strikes = null; if (P) for (const c of P.parts) { c.gone = false; c.why = null; c.body = null; c.crush = 0; } }
+  function heal(W, P) { W.bodies.length = 0; W.v = W.vB = -1; W.acc = 0; W.strikes = null; W.solidK = null; W.solidL = null; W.cs = null; if (P) for (const c of P.parts) { c.gone = false; c.why = null; c.body = null; c.crush = 0; } }
 
   // ---- THE PROP STRIKE: what a seized engine's prop does. info { rpm (before the strike), V (the hub's speed, m/s),
   // M (the aeroplane's mass), D (the disc, m), nb (blades), what ('ground' | 'trunk'), eng (its index), t } ----
@@ -696,7 +736,7 @@
 
   const API = { wireEnds, wireTube, G, DT, CRUSH, TORN, KICK, SPIN, MU, BOUNCE, REST_V, REST_W, REST_T, LIFE, E_BEND, E_BREAK, CURL0, CURL1, CURL_S0, DENT0, DENT1, EYE_CLEAR, EYE_VOL,
     WET_K, CUT0, CUT1, TWIST, isMetal, CURL_B, DRV_RANK, fromDrive,
-    rng, hash, carry, plan, watcher, watch, leaves, fit, release, step, rotOf, clearance, heal, solidOf, needSolid, strike, support, held, inHull2, groundPlane, SUP_TOL, SUP_IN, SUP_N, azOf, bladeFrame, bladeOf, curlBlades, dentSpinner,
+    rng, hash, carry, plan, watcher, watch, leaves, fit, release, step, rotOf, clearance, heal, solidOf, needSolid, SOLID_T, strike, support, held, inHull2, groundPlane, SUP_TOL, SUP_IN, SUP_N, azOf, bladeFrame, bladeOf, curlBlades, dentSpinner,
     bays, depth, vol, cabin, crushed };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   if (typeof window !== 'undefined') window.WRECK_DEBRIS = API;
