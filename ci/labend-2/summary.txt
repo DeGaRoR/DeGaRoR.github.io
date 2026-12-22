@@ -1,15 +1,27 @@
-RUNNING (partial log)
+DONE 2026-12-22T06:28:56Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
 PILOT PASS [3 shards: PASS PASS PASS]
 PILOTCANFLY PASS
 TAKEOFF FAIL | first failing line: FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
   FAIL rows (1), word for word:
     FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
-PILOTACT NO VERDICT (no section in the log: not run or cut)
-SLOPE NO VERDICT (no section in the log: not run or cut)
-TAILWHEEL NO VERDICT (no section in the log: not run or cut)
-FLIGHTQ NO VERDICT (no section in the log: not run or cut)
-DESTTO NO VERDICT (no section in the log: not run or cut)
-ROUTE NO VERDICT (no section in the log: not run or cut)
+PILOTACT PASS
+SLOPE FAIL | first failing line: FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+  FAIL rows (3), word for word:
+    FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+    FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+    FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+TAILWHEEL FAIL | first failing line: FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+  FAIL rows (1), word for word:
+    FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+FLIGHTQ FAIL | first failing line: FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+  FAIL rows (1), word for word:
+    FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+DESTTO NO VERDICT [3 shards: PASS NO VERDICT PASS] (ETIMEDOUT/kill (CUT))
+ROUTE FAIL [3 shards: PASS FAIL FAIL] | first failing line: FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+  FAIL rows (3), word for word:
+    FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+    FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+    FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
 STOL FAIL | first failing line: FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: cub fly, pietenpol fly, tigermoth fly, stearman fly, camel fly, pittsAlike fly, sesqui fly, jodel fly, c172 fly, chinook fly, caravan fly, rv fly, spitfire fly, roadster fly, savannah fly, ul1 fly, floatplane fly, pusherPod fly, motorglider fly, radial fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly, beaver fly
   FAIL rows (7), word for word:
     FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: cub fly, pietenpol fly, tigermoth fly, stearman fly, camel fly, pittsAlike fly, sesqui fly, jodel fly, c172 fly, chinook fly, caravan fly, rv fly, spitfire fly, roadster fly, savannah fly, ul1 fly, floatplane fly, pusherPod fly, motorglider fly, radial fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly, beaver fly
@@ -19,14 +31,16 @@ STOL FAIL | first failing line: FAIL every card builds, flies 4 s and draws to t
     FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
     FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
     FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
-UNIFY NO VERDICT (no section in the log: not run or cut)
-PILOTMATRIX NO VERDICT (no section in the log: not run or cut)
-SKISFLY NO VERDICT (no section in the log: not run or cut)
+UNIFY PASS [4 shards: PASS PASS PASS PASS]
+PILOTMATRIX FAIL
+SKISFLY PASS
 
-TOTALS: 2 PASS, 2 FAIL, 9 NO VERDICT, 0 SKIPPED (of 13)
+TOTALS: 5 PASS, 7 FAIL, 1 NO VERDICT, 0 SKIPPED (of 13)
 
 Log section lines:
 ### (restarted after a container restart at 03:34Z; the first run, cut, is in run1-cut-by-container-restart.log)
 ### node flyDiy/tools/build.js
 ### build exit 0
 ### cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=PILOT,PILOTCANFLY,TAKEOFF,PILOTACT,SLOPE,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,STOL,UNIFY,PILOTMATRIX,SKISFLY
+### run_gates exit 1
+### command exit 0
