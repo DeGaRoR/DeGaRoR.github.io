@@ -1,0 +1,24 @@
+gate | card 32b72611f | base b9fafbf67
+BRAKEDRAW | FAIL (GATE BRAKEDRAW: FAIL (7)) | PASS (GATE BRAKEDRAW: PASS)
+PARTS | FAIL (GATE PARTS: FAIL) | PASS (GATE PARTS: PASS)
+
+BRAKEDRAW FAIL rows: card 7, base 0 (real rows). Lines starting FAIL in the section: card 190, base 183; the 183 on each side are section 5, the self-test's mutants, red on purpose (SELFTEST: 7/7 mutants red on both sides), identical on both sides. 190 = 183 + the 7 below.
+PARTS FAIL rows: card 1, base 0.
+
+Rows only on one side, word for word (all on the card; none only on base):
+BRAKEDRAW:
+  only card: FAIL  Cub: the cabin's brake parts in the cabin's own bags (272 static meshes, 269 without brakes: no new draw)
+  only card: FAIL  C172: the cabin's brake parts in the cabin's own bags (278 static meshes, 275 without brakes: no new draw)
+  only card: FAIL  Ruckus (single discs): the cabin's brake parts in the cabin's own bags (191 static meshes, 188 without brakes: no new draw)
+  only card: FAIL  Chinook STOL (double discs): the cabin's brake parts in the cabin's own bags (89 static meshes, 86 without brakes: no new draw)
+  only card: FAIL  MiniMax (heel drums): the cabin's brake parts in the cabin's own bags (201 static meshes, 198 without brakes: no new draw)
+  only card: FAIL  Cub, heel brakes: the cabin's brake parts in the cabin's own bags (272 static meshes, 269 without brakes: no new draw)
+  only card: FAIL  Cub, hand lever: the cabin's brake parts in the cabin's own bags (272 static meshes, 269 without brakes: no new draw)
+PARTS:
+  only card: FAIL a switch out of reach from the default aeroplane that nothing reachable brings back — the feature cannot be turned on at all — brkCtl brkLine
+
+== same FAIL rows on both sides, other figures ==
+(none)
+
+run_gates exit: card 1, base 0 (heads.txt). Logs whole: card.txt, base.txt; run.log = both.
+Note: run on a 4-CPU cloud container while it was otherwise idle (nine64-c had been killed by a container restart at ~08:24Z).

@@ -1,0 +1,5 @@
+== card 32b72611f HEAD 32b72611f5a399978ceb061271ad400b359b3b23 start 2026-12-22T08:25:31Z
+== card exit 1 end 2026-12-22T08:28:23Z
+== base b9fafbf67 HEAD b9fafbf677f9fcfe2038fc0f3a1dc6038607798a start 2026-12-22T08:28:23Z
+== base exit 0 end 2026-12-22T08:31:10Z
+DONE
