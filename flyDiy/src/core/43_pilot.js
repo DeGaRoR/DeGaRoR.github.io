@@ -1067,10 +1067,12 @@ function makePilot(sim, def, world, opts) {
   // the game has none. So, on a brakeless arrival only - every arrival with brakes (wheels, a wheel-ski with its skis up, the
   // penetration ski whose tyre stands below the sole) is untouched, and WS-112's uphill energy plan (upE, "an altiport uphill
   // touch is meant to be fast": a fast touch AND the brakes) stays the arrival WITH brakes:
-  //   the aim at the threshold (5 m in), the short technique (the slowest touch), no upE; the uphill's power roll taken at the
-  //   touch (a ski cannot hold on the grade: its breakout is under it); and THE ENERGY CHECK in the flare (below, FLARE): the
-  //   stop the sole and the rise give from the speed held must fit the strip left with a margin, else round again (twice, then
-  //   committed - the existing count)
+  //   the aim at the threshold (5 m in), the short technique (the slowest touch), no upE; and THE ENERGY CHECK in the flare
+  //   (below, FLARE) on firm and packed ground only, never deep snow: the stop the sole and the rise give from the speed held must
+  //   fit the strip left with a margin, else round again (twice, then committed - the existing count)
+  //   (2b, 22 Dec, skis-tr2b: the power roll armed at the touch is dropped - the powder landing that passed did not need it; the
+  //   PC-6 at Ardent's packed strip still cannot stop without the B2-H4's reversing propeller, which the game lacks: a master red,
+  //   board item for the user)
   const brakelessTo = (to) => {
     const K = def.parts && def.parts.ski;
     if (!K || !to) return false;
@@ -6245,7 +6247,12 @@ function makePilot(sim, def, world, opts) {
         // A0-SKIS-2: A BRAKELESS FLARE IS JUDGED ON ITS ENERGY - in ground effect (0.2-1.5 m), the stop the sole and the rise give
         // from the speed along the strip (1 s more of float first) must fit SKI_STOP_K of the strip then left, else power and round
         // again (twice, then committed: the count above), the next aim earlier by the shortfall (aimBack)
-        if (ap.appr && ap.appr.brakeless && phaseT > 0.5 && aglG > 0.2 && aglG < 1.5 && (ap.gaN || 0) < 2 && !committed) {
+        // (A0-SKIS-2b: NEVER ON DEEP SNOW - a `bull` row, powder or wet: the sole sinks decimetres and ploughs, and the stop is far
+        // shorter than its friction law says (skis-tr2b: the powder landing it sent round twice had stopped in 89 m on -1). The check
+        // reads the firm and packed rows, where the sole's friction and the rise are the whole stop)
+        const cFl = world && typeof world.surface === 'function' ? world.surface(cg[0] + F.ux * 30, cg[2] + F.uz * 30) : -1;
+        const deepFl = typeof GROUND_SOFT !== 'undefined' && GROUND_SOFT[cFl] && GROUND_SOFT[cFl].bull;
+        if (ap.appr && ap.appr.brakeless && !deepFl && phaseT > 0.5 && aglG > 0.2 && aglG < 1.5 && (ap.gaN || 0) < 2 && !committed) {
           const vAl = Math.max(0, vcg[0] * F.ux + vcg[2] * F.uz), fl = vAl * 1.0;
           const dS = skiStopIn(vAl, cg[0] + F.ux * fl, cg[2] + F.uz * fl, F.ux, F.uz, Math.max(0, left - fl) + 50);
           if (dS > SKI_STOP_K * (left - fl)) {
@@ -6763,7 +6770,7 @@ function makePilot(sim, def, world, opts) {
         const upNow = !!(ap.appr && ap.appr.up);
         if (!flatRoll && !bounceOn && !sim.hydro && (upNow ? onG >= 1 : onG >= 2 && phaseT > 0.5) && ap.tdInfo && gGrade > 0.03) {
           const top = topAhead();
-          if (top && (upNow || top.steep || (ap.appr && ap.appr.brakeless) || Vg < (A.slopeRollV ?? 3) + 2)) {   // (A0-SKIS-2: a sole cannot hold on the grade - the push from the touch)
+          if (top && (upNow || top.steep || Vg < (A.slopeRollV ?? 3) + 2)) {
             landRep(); flatRoll = top; flatRoll.thr = c.thr; ap.budget = Math.max(ap.budget || 0, ap.t + 120);
             say('slope', 'rolling up a ' + (gGrade * 100).toFixed(1) + ' % grade - power on to the top, ' + Math.round(top.d) + ' m'); break;
           }
