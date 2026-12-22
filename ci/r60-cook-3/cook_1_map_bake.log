@@ -1,0 +1,2 @@
+map_bake: 2167 x 2834 px at 12 m/px, 135 colours, 701 KB, 33 runways, 9 plots, 22 hotspots, 5 places; the infra 138 roads, 16 zones, 427 houses, 195 site items, 1 link, 5 labels: 99.4 KB (27.1 KB gzipped); the painting 2167 x 2834, 915 KB; 25653 ms
+wrote media/map/jolene_map.fcdb6b74.png, media/map/jolene_art.1b6f317e.jpg, media/map/jolene_proj.6f35b1fc.json, src/viewer/map_pack.js; pruned jolene_proj.4a6d9c86.json

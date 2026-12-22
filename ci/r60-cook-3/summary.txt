@@ -1,0 +1,60 @@
+DONE r60-cook-3 on 8c8c722d7: cooks 4 of 4 exit 0 (+ parked --check exit 0); cooked commit 9b08e90955105ec40e3c8c7fe4a1de14d2ffdff0 (14 files); gates on it: PASS 7 / FAIL 1 / NO VERDICT 0 of 8 (FAIL: PREMCOOK; NO VERDICT: none); red on the cooked commit only: none
+
+cooked commit: 9b08e90955105ec40e3c8c7fe4a1de14d2ffdff0  "r60 (baked): the island cooked on cut 4 + r60 (8c8c722d7)", parent 8c8c722d7
+  (in this folder as r60-cook-3.bundle (git bundle verify: okay) and r60-cook-3.patch; git show --stat in commit_stat.txt;
+   15 paths, which git --stat counts as 14 files since jolene_proj.4a6d9c86.json => jolene_proj.6f35b1fc.json is a rename)
+
+THE COOKS (from flyDiy/, NODE_OPTIONS=--max-old-space-size=6144):
+  cook 1 map_bake | node tools/map_bake.js | exit 0 | UTC 2026-12-22T22:02:28Z -> 2026-12-22T22:02:53Z
+  cook 2 premises_cook | node tools/premises_cook.js --island jolene | exit 0 | UTC 2026-12-22T22:02:53Z -> 2026-12-22T22:09:57Z
+  cook 3 town_kit_table | node tools/town_kit.js --table | exit 0 | UTC 2026-12-22T22:09:57Z -> 2026-12-22T22:10:21Z
+  cook 4 city_cook | node tools/city_cook.js --island jolene | exit 0 | UTC 2026-12-22T22:10:21Z -> 2026-12-22T22:10:39Z
+  cook 5 parked_cook_check | node tools/parked_cook.js --check | exit 0 | UTC 2026-12-22T22:10:39Z -> 2026-12-22T22:10:39Z
+  last lines:
+  map_bake:      wrote media/map/jolene_map.fcdb6b74.png, media/map/jolene_art.1b6f317e.jpg, media/map/jolene_proj.6f35b1fc.json, src/viewer/map_pack.js; pruned jolene_proj.4a6d9c86.json
+  premises_cook:   pruned 5: p_m34_m76.1b27fe96.bin, r_m33_m76.278fc696.bin, r_m34_m76.c3914033.bin, t_default.cc04baf7.bin, t_town.f70872d7.bin
+  town_kit:      WROTE  media/townkit/townkit_jolene_7eb989fc6c07.bin, src/core/townkit_pack.json (the pack unchanged)  (media/townkit unchanged in git: same bytes)
+  city_cook:     manifest: src/core/city_packs.json
+  parked --check: parked_cook --check: manifest build cb6bf0846e16, this tree 3ca9a91bc0b1 (same); keys arch:c172, arch:cub, arch:jodel
+
+EVERY FILE THE COOKS TOUCHED (git status --porcelain --untracked-files=all; all committed; nothing left out):
+  D flyDiy/media/map/jolene_proj.4a6d9c86.json
+  D flyDiy/media/world/jolene/premises/p_m34_m76.1b27fe96.bin
+  D flyDiy/media/world/jolene/premises/r_m33_m76.278fc696.bin
+  D flyDiy/media/world/jolene/premises/r_m34_m76.c3914033.bin
+  D flyDiy/media/world/jolene/premises/t_default.cc04baf7.bin
+  D flyDiy/media/world/jolene/premises/t_town.f70872d7.bin
+  M flyDiy/src/core/city_packs.json
+  M flyDiy/src/core/premises_packs.json
+  M flyDiy/src/viewer/map_pack.js
+ ?? flyDiy/media/map/jolene_proj.6f35b1fc.json
+ ?? flyDiy/media/world/jolene/premises/p_m34_m76.4cb03eb4.bin
+ ?? flyDiy/media/world/jolene/premises/r_m33_m76.c93ea3de.bin
+ ?? flyDiy/media/world/jolene/premises/r_m34_m76.8038cff8.bin
+ ?? flyDiy/media/world/jolene/premises/t_default.0d296fa2.bin
+ ?? flyDiy/media/world/jolene/premises/t_town.a84905f5.bin
+
+GATES on 9b08e90955105ec40e3c8c7fe4a1de14d2ffdff0 (built; from each gate's own GATE line):
+  MAPBAKE        PASS  (38.3 s)
+  COMMITHYGIENE  PASS  (2.0 s)
+  PREMISES       PASS  (77.3 s)
+  PREMCOOK       FAIL  (552.2 s)
+  TOWNKIT        PASS  (31.7 s)
+  CITYCOOK       PASS  (21.2 s)
+  PARKED         PASS  (514.0 s; 6 GB heap via NODE_OPTIONS, no out-of-heap)
+  NAMES          PASS  (47.2 s)
+
+PREMCOOK FAIL rows, word for word:
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.5 mm, worst 47.0 mm at (49.3, -10603.4))
+  (its "2. the cook is fresh" is all ok: records, placements, place cells, tallies and the 973 raster cells as cooked, 0 differ.
+   Its stderr carried 27 lines "premises dress site:s<NN>/i1 Cannot read properties of null (reading '0')" (s36 s41 s54 s56 s57 s58 s67 s68 s83);
+   cut 4 printed the same 27.)
+
+PARKED's own lines: "11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 387824 tris under the Cub, 377258 under the metal Cessna; geometry
+  f1b5afaafda2201f / ac5939b6b0eab073, atlas 3141abafa3193ce5 / 3fcafdae5a6f5f23", "281 checks", "GATE PARKED: PASS"; no "the cook: ... STALE" line.
+
+CUT-4 COMPARISON (PREMCOOK on 65ce3a2321689e8240975a7f9e6c701a297290a3, built, cut4_run.log): GATE PREMCOOK: FAIL (530.2 s)
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.5 mm, worst 47.0 mm at (49.3, -10603.4))
+  on both:                 "...and the analytic ground's within PREMRASTER's tolerances" (same numbers)
+  only the cooked commit:  none
+  only cut 4:              none

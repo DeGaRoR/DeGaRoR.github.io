@@ -1,0 +1,46 @@
+job: r60-cook-3 (for * World)
+ref: world/r60-cut4, SHA asked 8c8c722d7b818349b96dfcd54d17cd77df571541
+  parent checked: 65ce3a2321689e8240975a7f9e6c701a297290a3 (= claude/a0-cut4 65ce3a232)
+worktree: git worktree add --detach /workspace/wt 8c8c722d7b818349b96dfcd54d17cd77df571541 (fresh container, fetched again)
+git rev-parse HEAD before the cooks: 8c8c722d7b818349b96dfcd54d17cd77df571541; git status --porcelain before: empty
+
+1. THE COOKS, from flyDiy/, in order, detached (setsid nohup), env NODE_OPTIONS=--max-old-space-size=6144, each to its own log:
+  cook 1 map_bake | node tools/map_bake.js | exit 0 | UTC 2026-12-22T22:02:28Z -> 2026-12-22T22:02:53Z
+  cook 2 premises_cook | node tools/premises_cook.js --island jolene | exit 0 | UTC 2026-12-22T22:02:53Z -> 2026-12-22T22:09:57Z
+  cook 3 town_kit_table | node tools/town_kit.js --table | exit 0 | UTC 2026-12-22T22:09:57Z -> 2026-12-22T22:10:21Z
+  cook 4 city_cook | node tools/city_cook.js --island jolene | exit 0 | UTC 2026-12-22T22:10:21Z -> 2026-12-22T22:10:39Z
+  cook 5 parked_cook_check | node tools/parked_cook.js --check | exit 0 | UTC 2026-12-22T22:10:39Z -> 2026-12-22T22:10:39Z
+  CHAIN_END
+
+2. git status --porcelain --untracked-files=all after the cooks: touched_all.txt (15 paths, all under flyDiy/media, flyDiy/src/core/*_packs.json,
+   flyDiy/src/viewer/map_pack.js). touched_not_committed.txt: empty (nothing else touched).
+   git add -A -- flyDiy/media 'flyDiy/src/core/*_packs.json' flyDiy/src/viewer/map_pack.js
+   git -c user.name="WORKER-4 helper (Claude)" -c user.email=noreply@anthropic.com commit (the repo hook did not refuse it; no --no-verify)
+   cooked commit: 9b08e90955105ec40e3c8c7fe4a1de14d2ffdff0 (parent 8c8c722d7), NOT pushed as a branch
+   git bundle create r60-cook-3.bundle 8c8c722d7b818349b96dfcd54d17cd77df571541..HEAD ; git bundle verify -> exit 0:
+     /tmp/claude-0/s/516317770612/scratchpad/c3/r60-cook-3.bundle is okay
+     The bundle contains this ref:
+     9b08e90955105ec40e3c8c7fe4a1de14d2ffdff0 HEAD
+     The bundle requires this ref:
+     8c8c722d7b818349b96dfcd54d17cd77df571541 
+     The bundle uses this hash algorithm: sha1
+   git format-patch --binary -1 HEAD --stdout > r60-cook-3.patch ; git show --stat HEAD > commit_stat.txt
+
+3. build on 9b08e90955105ec40e3c8c7fe4a1de14d2ffdff0 (from flyDiy/): node tools/build.js   exit 0   UTC 2026-12-22T22:11:03Z -> 2026-12-22T22:11:06Z   (not committed)
+   gates (from flyDiy/, detached, alone in the container):
+   NODE_OPTIONS=--max-old-space-size=6144 node --max-old-space-size=6144 tools/run_gates.js --no-build --jobs=1 --only=PREMCOOK,MAPBAKE,PARKED,TOWNKIT,CITYCOOK,PREMISES,NAMES,COMMITHYGIENE > run.log 2>&1
+   exit 1   UTC 2026-12-22T22:11:06Z -> 2026-12-22T22:32:30Z
+   (NODE_OPTIONS because run_gates.js spawns each gate with { env: process.env }: its own --max-old-space-size does not reach the gates)
+   git status --porcelain after (HEAD 9b08e90955105ec40e3c8c7fe4a1de14d2ffdff0):
+      M flyDiy/dev.html
+      M flyDiy/index.html
+      M flyDiy/sw.js
+      M flyDiy/version.json
+
+4. PREMCOOK red -> cut 4: git worktree add --detach /workspace/wtc 65ce3a2321689e8240975a7f9e6c701a297290a3; rev-parse HEAD 65ce3a2321689e8240975a7f9e6c701a297290a3
+   build: node tools/build.js exit 0   UTC 2026-12-22T22:32:48Z -> 2026-12-22T22:32:51Z
+   NODE_OPTIONS=--max-old-space-size=6144 node --max-old-space-size=6144 tools/run_gates.js --no-build --jobs=1 --only=PREMCOOK > cut4_run.log 2>&1
+   exit 1   UTC 2026-12-22T22:32:51Z -> 2026-12-22T22:41:41Z
+   git status --porcelain after: empty
+
+nproc: 4   node -v: v22.24.0
