@@ -1,0 +1,11 @@
+job: reds-ws189-k25p3
+ref: 0ee10e915c5e7f60f2ab8ad34c61887159d5f92a
+HEAD (checked out, detached): 0ee10e915c5e7f60f2ab8ad34c61887159d5f92a
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T21:17:38Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  WV=7 WS189P=3 OUT=ci/reds-ws189-k25p3 KS="2.5" DS="1.0 1.25 1.5 1.75 2.0" bash ci/reds-ws189/ksweep.sh; cat ci/reds-ws189-k25p3/sweep.txt
+runner: WORKER-10 (cloud), node only
