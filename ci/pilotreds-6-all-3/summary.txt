@@ -1,14 +1,532 @@
-RUNNING pilotreds-6-all-3 (part 3 of 3, 166 gates) on a31137fd6: so far GATE lines PASS 54 / FAIL 4; gates without a GATE line yet: 117 (counts are GATE lines, one per shard)
-progress: [run_gates] 195/198 jobs done · running DMGPAGEW 130 s
-(run_gates prints gate sections as they complete in order; none printed yet means no verdict is read yet)
+DONE pilotreds-6-all-3 (part 3 of 3, 166 gates) on a31137fd6: PASS 141 / FAIL 18 / NO VERDICT 7
+(per gate: FAIL = at least one GATE <ID>: FAIL line; NO VERDICT = a gate or a shard with no GATE line. Raw GATE lines: 157 PASS, 35 FAIL. run_gates EXIT 1, ended 2026-12-22T20:11:44Z)
+(note, read from the log: DERIVED's 17 FAIL shards are its own FAIL rows "NO VERDICT, its process ended first (signal SIGKILL)"; PATCHWORKER's FAIL is "the inline child: exit null"; GARAGETAPS' is a probe timeout. These are the gates' own FAIL lines but look like load/memory on this 4-core 15 GB box, not code. Pilot may want them re-run.)
 
-== FAIL rows (word for word) ==
+== FAIL: 18 gates ==
+SLOPE TREECRASH DMGSETTLE DMGDAMP PATCHWORKER TERRAINMATCH GARAGETAPS DERIVED DESIGNCHECK PILOTMATRIX SCENERYED PREMRASTER PREMCOOK SNOWMUDFX MICRO SETTLE ENGCONFIG LAZY
+
+== every FAIL row, word for word (GATE lines, then the FAIL check lines in each failing gate's section) ==
 GATE SLOPE: FAIL (3)
 GATE TREECRASH: FAIL
 GATE TREECRASH: FAIL
 GATE DMGSETTLE: FAIL
+GATE DMGDAMP: FAIL (4)
+GATE PATCHWORKER: FAIL
+GATE TERRAINMATCH: FAIL
+GATE GARAGETAPS: FAIL
+GATE DERIVED: FAIL
+GATE DERIVED: FAIL
+GATE DERIVED: FAIL
+GATE DERIVED: FAIL
+GATE DERIVED: FAIL
+GATE DERIVED: FAIL
+GATE DERIVED: FAIL
+GATE DERIVED: FAIL
+GATE DERIVED: FAIL
+GATE DERIVED: FAIL
+GATE DERIVED: FAIL
+GATE DERIVED: FAIL
+GATE DERIVED: FAIL
+GATE DERIVED: FAIL
+GATE DERIVED: FAIL
+GATE DERIVED: FAIL
+GATE DERIVED: FAIL
+GATE DESIGNCHECK: FAIL
+GATE PILOTMATRIX: FAIL (6 regressed)
+GATE SCENERYED: FAIL (1)
+GATE PREMRASTER: FAIL
+GATE PREMCOOK: FAIL
+GATE SNOWMUDFX: FAIL (1)
+GATE MICRO: FAIL
+GATE SETTLE: FAIL
+GATE ENGCONFIG: FAIL
+GATE LAZY: FAIL (1)
 
-== gates without a GATE line ==
-CLOUDSOFT BOOTLIFT DMGGEAR DMGPAGEW DMGWRECK DMGDAMP DMGPLOUGH DMGGLASS DMGDETERMINISM BACKGUARD COVER WORLDRAIL GREENGRASS SMALLFAR PATCHWORKER ROLLANIM ROLLSND WINGSMITH BOATLAB TERRAINMATCH SHADOWSKY RWYLIGHTS ASSETS GEO BUILD LIVERY LIVERYSTICKERS LIVERY10 LIGHT GARAGEBUGS GARAGEBUGS-PAGE GARAGETAPS HANDLE RAYINDEX INSTANT INSTANTREL DERIVED PANELGEAR WALKSKIP WINGSPLIT KNIFE COMMITHYGIENE FIN NACLAG JOIN GEOPARITY DESIGNCHECK CREWLOAD CREWSEATS ENGINE ENGINEDIALS FLOATKIT BENCH CGBAND COOL SIMWORKER SIMWORKER-PAGE WS087 SIMWORKER-FLOAT HOUSE BEACON DESIGN FLEET NEWPLANE-BUILDS PILOTMATRIX STRUTOPT PROPFIT BLUEPRINT BLDLIGHT FENCES SCENERYED PREMRASTER PREMCOOK TOWNKIT METKIT PARKED HITBOX HYDRODYN SNOWMUDFX MIRROWN MUDDEPOSIT GFXLOOK WHEELSIZE MUDLADDER WETFX-PAGE MICRO RWYTREES NOCONES HULL FLOATSCLASSIC PLANEFICHE PHYSPAGES HYDROTRIM GAMEPREM STOREDRAW ACCEPT PROJECTS MISSIONLIVE STAGES STORY NAMES TECH WEARPRICE PILOTS DERELICT TANKMOUNT PANEL WORLD SETTLE HOTHIGH LINKFLEX ENGCONFIG ENGDRAWN AUDIOENG SCENES BUILT LAZY
+--- SLOPE
+  FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+  FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+  FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+GATE SLOPE: FAIL (3)
+
+--- TREECRASH
+--- shard 0/3 (639.8 s) ---
+--- shard 1/3 (374.1 s) ---
+  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
+  FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
+GATE TREECRASH: FAIL
+--- shard 2/3 (792.1 s) ---
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+GATE TREECRASH: FAIL
+
+--- DMGSETTLE
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+  FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+GATE DMGSETTLE: FAIL
+
+--- DMGDAMP
+FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+GATE DMGDAMP: FAIL (4)
+
+--- PATCHWORKER
+  FAIL the inline child: exit null 
+GATE PATCHWORKER: FAIL
+
+--- TERRAINMATCH
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
+GATE TERRAINMATCH: FAIL
+
+--- GARAGETAPS
+  FAIL GARAGETAPS desktop: the garage booted and the probe ran  ([ 371.7 s] PROBE cub_2026-09-20_corrected threw timeout after 200000 ms | [ 491.8 s] FAIL cub_2026-09-20_corrected s: timeout after 120000 ms | PLANE_SHOT {"ok":false,"code":1,"builds":[{"file":"builds/cub_2026-09-20_corrected.json","views":[{"view":"s","t":120.1,"fail":"timeout after 120000 ms"}],"cageRows":884,"cageSame":873,"box":[-6,-0.243,-6,6,2.512,6],"t":26.7}],"errors":[],"fails":[{"code":1,"why":"cub_2026-09-20_corrected s: timeout after 120000 ms"}],"t":{"boot":127.2,"all":613.8},"gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","profile":"desktop","room":"shed","preset":"laptop","soft":true,"bootSteps":12,"hardTimeout":false,"dialogs":[]})
+GATE GARAGETAPS: FAIL
+
+--- DERIVED
+--- shard 0/18 (919.9 s) ---
+  FAIL list:1 Piper Cub: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:13 STOL Cub: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:107 Chinook STOL: NO VERDICT, its process ended first (signal SIGKILL)
+GATE DERIVED: FAIL
+--- shard 1/18 (929.4 s) ---
+  FAIL list:2 Jodel D112: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:17 ugly bi: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:108 Garage Touring Prototype: NO VERDICT, its process ended first (signal SIGKILL)
+GATE DERIVED: FAIL
+--- shard 2/18 (1028.5 s) ---
+  FAIL list:8 Chinook: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:18 mosquito: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:109 PA-28 Cherokee: NO VERDICT, its process ended first (signal SIGKILL)
+GATE DERIVED: FAIL
+--- shard 3/18 (1096.4 s) ---
+  FAIL list:21 pusherLight: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:110 Pipistrel Starter: NO VERDICT, its process ended first (signal SIGKILL)
+GATE DERIVED: FAIL
+--- shard 4/18 (1087.4 s) ---
+  FAIL list:10 Tiger Moth-alike: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:22 twinBoomFail: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:111 Risen: NO VERDICT, its process ended first (signal SIGKILL)
+GATE DERIVED: FAIL
+--- shard 5/18 (1104.5 s) ---
+  FAIL list:11 Camel-alike: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:23 B-ITES: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:113 Cessna STOL: NO VERDICT, its process ended first (signal SIGKILL)
+GATE DERIVED: FAIL
+--- shard 6/18 (724.2 s) ---
+  FAIL list:12 DC-3-alike: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:27 Ultralight twin on floats: NO VERDICT, its process ended first (signal SIGKILL)
+GATE DERIVED: FAIL
+--- shard 7/18 (724.3 s) ---
+  FAIL list:25 PA-18 on floats: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:24 Pawnee: NO VERDICT, its process ended first (signal SIGKILL)
+GATE DERIVED: FAIL
+--- shard 8/18 (700.2 s) ---
+  FAIL list:41 Super Petrel LS: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:38 sailPlane: NO VERDICT, its process ended first (signal SIGKILL)
+GATE DERIVED: FAIL
+--- shard 9/18 (703.6 s) ---
+  FAIL list:53 Ruckus Solo 103: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:85 Archaeopteryx-alike: NO VERDICT, its process ended first (signal SIGKILL)
+GATE DERIVED: FAIL
+--- shard 10/18 (691.7 s) ---
+  FAIL list:54 Ruckus Back-Country: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:57 PC-6 Turbo Porter: NO VERDICT, its process ended first (signal SIGKILL)
+GATE DERIVED: FAIL
+--- shard 11/18 (680.1 s) ---
+  FAIL list:47 Carbon Cub SS: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:58 PC-6 on Wiplines: NO VERDICT, its process ended first (signal SIGKILL)
+GATE DERIVED: FAIL
+--- shard 12/18 (752.9 s) ---
+  FAIL list:50 Cessna 172: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:97 LS4-alike: NO VERDICT, its process ended first (signal SIGKILL)
+GATE DERIVED: FAIL
+--- shard 13/18 (577.4 s) ---
+  FAIL list:61 Electric trainer: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:102 Beaver: NO VERDICT, its process ended first (signal SIGKILL)
+GATE DERIVED: FAIL
+--- shard 14/18 (574.6 s) ---
+  FAIL list:4 Cessna 172 floats (career): NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:103 Christen Eagle: NO VERDICT, its process ended first (signal SIGKILL)
+GATE DERIVED: FAIL
+--- shard 15/18 (645.9 s) ---
+  FAIL list:7 Rufus: NO VERDICT, its process ended first (signal SIGKILL)
+  FAIL list:104 Lazair: NO VERDICT, its process ended first (signal SIGKILL)
+GATE DERIVED: FAIL
+--- shard 16/18 (776.8 s) ---
+--- shard 17/18 (1344.6 s) ---
+  FAIL list:106 Spitfire (WIP)
+GATE DERIVED: FAIL
+
+--- DESIGNCHECK
+VALIDATED - no FAIL row
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+DESIGNCHECK: 31/32 ok, 1 FAIL
+GATE DESIGNCHECK: FAIL
+
+--- PILOTMATRIX
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED cub:HOME:x4: verdict warn -> false
+  REGRESSED cub:HOME:x4: swing 15 -> 23.7
+  REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 1.97
+  REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.1
+GATE PILOTMATRIX: FAIL (6 regressed)
+
+--- SCENERYED
+GATE SCENERYED: FAIL (1)
+
+--- PREMRASTER
+FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+GATE PREMRASTER: FAIL
+
+--- PREMCOOK
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+GATE PREMCOOK: FAIL
+
+--- SNOWMUDFX
+FAIL E the cost on mud: the frame's simulation p99 under 1 ms (node), the batch within the pools - median 59 us, p99 4241 us, 623 instances
+GATE SNOWMUDFX: FAIL (1)
+
+--- MICRO
+FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+GATE MICRO: FAIL
+
+--- SETTLE
+  FAIL: bake budget
+GATE SETTLE: FAIL
+
+--- ENGCONFIG
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
+
+--- LAZY
+  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+GATE LAZY: FAIL (1)
+CLOUDSOFT FAIL   900.1 s
+SLOPE     FAIL   142.4 s
+BOOTLIFT  FAIL   613.0 s
+TREECRASH FAIL   792.1 s  [3 shards]
+DMGGEAR   FAIL  1800.0 s
+DMGSETTLE FAIL   100.8 s
+DMGDAMP   FAIL   156.4 s
+DMGDETERMINISM FAIL  1800.0 s
+PATCHWORKER FAIL   183.6 s
+TERRAINMATCH FAIL   862.4 s
+GARAGETAPS FAIL   731.2 s
+INSTANT   FAIL  1800.5 s
+DERIVED   FAIL  1344.6 s  [18 shards]
+DESIGNCHECK FAIL   223.2 s
+PILOTMATRIX FAIL  1297.6 s
+SCENERYED FAIL    80.1 s
+PREMRASTER FAIL   498.0 s
+PREMCOOK  FAIL   785.7 s
+PARKED    FAIL   595.3 s
+SNOWMUDFX FAIL     1.7 s
+MICRO     FAIL   196.0 s
+RWYTREES  FAIL  1800.0 s  [5 shards]
+SETTLE    FAIL    10.1 s
+ENGCONFIG FAIL   408.2 s
+LAZY      FAIL   135.0 s
+BATTERY: FAIL — never deliver red.
+
+== NO VERDICT: 7 gates ==
+CLOUDSOFT: NO VERDICT, cut (the gate's own HARD CAP 900 s, exit 3), no GATE line
+BOOTLIFT: NO VERDICT, crash (TypeError in _bootlift_check.js:155, exit 1), no GATE line
+DMGGEAR: NO VERDICT, cut (run_gates timeout ETIMEDOUT after 1800000 ms), no GATE line
+DMGDETERMINISM: NO VERDICT, cut (ETIMEDOUT after 1800000 ms), no GATE line
+INSTANT: NO VERDICT, cut (ETIMEDOUT after 1800000 ms), no GATE line
+PARKED: NO VERDICT, killed/cut (exit code null after 595 s; stderr 'URL is not defined'), no GATE line
+RWYTREES: NO VERDICT, shard 1/5 cut (ETIMEDOUT after 1800000 ms) with no GATE line; shards 0,2,3,4 PASS
+
+--- CLOUDSOFT last 20 lines
+  .    PAGE_RIG ok
+  ok   [potato] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground: the lakes"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its rail"}
+  .    the cover is up (112 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: pavement:copy"}
+  .    the cover is up (128 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: pavement:under"}
+  .    the cover is up (144 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: pavement:sphere"}
+  .    the cover is up (160 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground under the premises"}
+  .    the cover is up (176 s): {"up":true,"state":"loading","busy":true,"current":"building the field 0 / 58"}
+  .    the cover is up (192 s): {"up":true,"state":"loading","busy":true,"current":"the world settling round the stand"}
+  .    the cover is up (208 s): {"up":true,"state":"loading","busy":true,"current":"first light"}
+  .    the cover is up (224 s): {"up":true,"state":"loading","busy":false,"current":"your aeroplane's shaders"}
+  .    HARD CAP 900 s reached: closing Chrome and the server, exit 3
+(exit code 3)
+
+--- BOOTLIFT last 20 lines
+fly (302 s)
+  FAIL fly: no page error ([""])
+[stderr]
+/workspace/wt3/flyDiy/tools/_bootlift_check.js:155
+    ok(r.lift.lifted, 'stay: the screen lifted at ' + r.lift.at);
+              ^
+
+TypeError: Cannot read properties of undefined (reading 'lifted')
+    at verdict (/workspace/wt3/flyDiy/tools/_bootlift_check.js:155:15)
+    at /workspace/wt3/flyDiy/tools/_bootlift_check.js:198:140
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.24.0
+(exit code 1)
+
+--- DMGGEAR last 20 lines
+
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+--- DMGDETERMINISM last 20 lines
+1. the core is fresh; a stale core is refused
+  ok    tools/flight_core.js is the core src/core builds (body-sha256 bfdf7f38cce02c94)
+  ok    a core whose header is not its sources' hash is refused (STALE CORE)
+2. the tiers (TurboFan, Maglev, --always-turbofan on every case; the interpreter, Sparkplug, --no-opt on the 30 m/s centrelines and the Jodel's flight)
+  ok    cub: the certificate under turbofan fc0bc350c872998085170970, ignition fc0bc350c872998085170970
+  ok    jodel: the certificate under turbofan 5d631ec069910e23677e5e86, ignition 5d631ec069910e23677e5e86
+  ok    metal: the certificate under turbofan f9f1967de9429adf8ae78551, ignition f9f1967de9429adf8ae78551
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+--- INSTANT last 20 lines
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+     -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19022:30)
+   writes, long:
+     -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  shoulderT    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (14.4 s)
+  wall cub: 766 s (boot 396 s; slowest rows roofY 21 s, halfW 21 s, dashBack 21 s)
+  == metal  boot spec fff949ef96fe7078  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (33.0 s)
+  wgChord      previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (28.2 s)
+  stSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (29.8 s)
+  s1X          previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (30.8 s)
+  seatH        previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (32.3 s)
+  paxLen       previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (31.3 s)
+  halfW        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (23.9 s)
+  roofY        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (19.0 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (18.2 s)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+--- PARKED last 20 lines
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (9d3bf1c967c9): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 323338 tris under the Cub, 323338 under the metal Cessna; geometry f2b028710f5cb143 / f2b028710f5cb143, atlas 496e36fadd6742e9 / 496e36fadd6742e9 (61 s)
+  11 arch:c172: 322314 tris under the Cub, 322314 under the metal Cessna; geometry 7e2bd1fb8234b07d / 7e2bd1fb8234b07d, atlas c876f740794f8594 / c876f740794f8594 (46 s)
+  11b arch:c172: 1 inside-only buckets, 6062 triangles; in the cut 0; silhouette x 10773 / 10773, y 59164 / 59164, z 23233 / 23233; doctored 6062
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 387824 tris under the Cub, 377258 under the metal Cessna; geometry f1b5afaafda2201f / ac5939b6b0eab073, atlas 3141abafa3193ce5 / 3fcafdae5a6f5f23
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+(exit code null)
+
+--- RWYTREES shard 1/5 last 20 lines
+--- shard 1/5 (1800.0 s) ---
+
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
 
 == run_gates summary block ==
+──────── summary ────────
+INTROSCENE PASS     0.1 s
+HULLWARM  PASS     0.1 s
+WINDRASTER PASS     0.0 s
+PLOTQUERY PASS     6.2 s
+EVENWAIT  PASS     0.2 s
+AA        PASS     0.0 s
+HYPOT     PASS     1.4 s
+BEAMSIMD  PASS   321.3 s
+FLIGHTREC PASS     2.9 s
+RECDIVERGE PASS   310.8 s
+AUDIO     PASS   330.4 s
+CLOCKBAKE PASS   355.8 s
+CLIMATE   PASS    40.9 s
+ATMO      PASS     2.3 s
+CLOUDSOFT FAIL   900.1 s
+CLOUDGHOST PASS     0.3 s
+SWAY      PASS     0.3 s
+STOL      PASS   499.9 s
+STRESS    PASS    24.8 s
+GLIDE     PASS   438.8 s  [4 shards]
+SLOPE     FAIL   142.4 s
+LEAVES    PASS    18.4 s
+RODROW    PASS   591.2 s
+PROFILE   PASS   775.0 s
+DESTTO    PASS  1748.3 s  [3 shards]
+VEHICLE   PASS    15.8 s
+HONEST    PASS    32.2 s
+DRAG      PASS    49.4 s
+SKIN      PASS     6.7 s
+GLLOSS    PASS     0.1 s
+PHONEBENCH PASS     2.1 s
+GARAGERES PASS   267.4 s
+BOOTLIFT  FAIL   613.0 s
+WORLDRENDER PASS    14.6 s
+TOTEM     PASS     0.2 s
+NAVAID    PASS     0.9 s
+ANIMOTION PASS    21.1 s
+CHARS     PASS     0.8 s
+TREES     PASS    17.0 s
+TREECRASH FAIL   792.1 s  [3 shards]
+DMGCERT   PASS   636.5 s
+DMGGEAR   FAIL  1800.0 s
+GEARFALL  PASS    95.1 s
+WILGAGEAR PASS   249.9 s
+SKIS      PASS   229.8 s
+SKISFLY   PASS   479.8 s
+DMGWIND   PASS  1038.0 s
+DMGFALL   PASS   297.3 s
+DMGINTEGRITY PASS   107.1 s
+DMGUPLOAD PASS  1128.2 s  [3 shards]
+DMGSETTLE FAIL   100.8 s
+DMGNOSEOVER PASS    77.4 s
+DMGPAGEW  PASS   306.9 s
+DMGWRECK  PASS   144.7 s
+DMGDAMP   FAIL   156.4 s
+DMGPLOUGH PASS   186.7 s
+DMGGLASS  PASS   129.2 s
+DMGDETERMINISM FAIL  1800.0 s
+BACKGUARD PASS     0.1 s
+COVER     PASS    99.9 s
+WORLDRAIL PASS     0.1 s
+GREENGRASS PASS    59.7 s
+SMALLFAR  PASS     0.1 s
+PATCHWORKER FAIL   183.6 s
+ROLLANIM  PASS    72.9 s
+ROLLSND   PASS   149.9 s
+WINGSMITH PASS     0.4 s
+BOATLAB   PASS   264.9 s
+TERRAINMATCH FAIL   862.4 s
+SHADOWSKY PASS     0.2 s
+RWYLIGHTS PASS    13.1 s
+ASSETS    PASS    32.1 s
+GEO       PASS     1.3 s
+BUILD     PASS     3.2 s
+LIVERY    PASS    42.0 s
+LIVERYSTICKERS PASS    10.1 s
+LIVERY10  PASS     7.9 s
+LIGHT     PASS    12.7 s
+GARAGEBUGS PASS   113.8 s
+GARAGEBUGS-PAGE PASS   502.3 s
+GARAGETAPS FAIL   731.2 s
+HANDLE    PASS   167.2 s
+RAYINDEX  PASS     2.0 s
+INSTANT   FAIL  1800.5 s
+INSTANTREL PASS  1170.7 s  [3 shards]
+DERIVED   FAIL  1344.6 s  [18 shards]
+PANELGEAR PASS    55.3 s
+WALKSKIP  PASS   432.1 s
+WINGSPLIT PASS     2.0 s
+KNIFE     PASS    21.4 s
+COMMITHYGIENE PASS     1.9 s
+FIN       PASS    26.8 s
+NACLAG    PASS    88.6 s
+JOIN      PASS   432.5 s
+GEOPARITY PASS    70.4 s
+DESIGNCHECK FAIL   223.2 s
+CREWLOAD  PASS    36.4 s
+CREWSEATS PASS    96.3 s
+ENGINE    PASS     1.2 s
+ENGINEDIALS PASS     0.6 s
+FLOATKIT  PASS    45.7 s
+BENCH     PASS    92.8 s
+CGBAND    PASS     2.7 s
+COOL      PASS   139.9 s
+SIMWORKER PASS   135.5 s
+SIMWORKER-PAGE PASS  1740.0 s
+WS087     PASS   402.1 s
+SIMWORKER-FLOAT PASS   757.3 s
+HOUSE     PASS    52.9 s
+BEACON    PASS     0.1 s
+DESIGN    PASS    22.0 s
+FLEET     PASS     0.4 s
+NEWPLANE-BUILDS PASS   136.9 s
+PILOTMATRIX FAIL  1297.6 s
+STRUTOPT  PASS    12.3 s
+PROPFIT   PASS     1.9 s
+BLUEPRINT PASS     0.1 s
+BLDLIGHT  PASS    10.2 s
+FENCES    PASS    10.8 s
+SCENERYED FAIL    80.1 s
+PREMRASTER FAIL   498.0 s
+PREMCOOK  FAIL   785.7 s
+TOWNKIT   PASS    46.6 s
+METKIT    PASS    62.6 s
+PARKED    FAIL   595.3 s
+HITBOX    PASS   513.7 s
+HYDRODYN  PASS   212.8 s
+SNOWMUDFX FAIL     1.7 s
+MIRROWN   PASS    16.6 s
+MUDDEPOSIT PASS    63.0 s
+GFXLOOK   PASS     0.1 s
+WHEELSIZE PASS    48.9 s
+MUDLADDER PASS    71.7 s
+WETFX-PAGE PASS   437.0 s
+MICRO     FAIL   196.0 s
+RWYTREES  FAIL  1800.0 s  [5 shards]
+NOCONES   PASS  1093.8 s
+HULL      PASS    75.8 s
+FLOATSCLASSIC PASS    57.4 s
+PLANEFICHE PASS    24.5 s
+PHYSPAGES PASS   187.8 s
+HYDROTRIM PASS   126.5 s
+GAMEPREM  PASS    21.6 s
+STOREDRAW PASS     0.6 s
+ACCEPT    PASS   938.1 s
+PROJECTS  PASS     0.9 s
+MISSIONLIVE PASS     1.2 s
+STAGES    PASS   286.2 s
+STORY     PASS     5.9 s
+NAMES     PASS    79.8 s
+TECH      PASS     2.6 s
+WEARPRICE PASS   105.4 s
+PILOTS    PASS     0.8 s
+DERELICT  PASS     7.3 s
+TANKMOUNT PASS   516.0 s
+PANEL     PASS     2.4 s
+WORLD     PASS    40.5 s
+SETTLE    FAIL    10.1 s
+HOTHIGH   PASS   420.9 s
+LINKFLEX  PASS   398.6 s
+ENGCONFIG FAIL   408.2 s
+ENGDRAWN  PASS    74.6 s
+AUDIOENG  PASS   211.1 s
+SCENES    PASS     0.5 s
+BUILT     PASS     5.9 s
+LAZY      FAIL   135.0 s
+total           41977.7 s
+wall            27553.8 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
