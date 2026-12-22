@@ -11,5 +11,5 @@ for K in default 1; do
   grep -E "^GATE [A-Z]+: " "$R/$OUT/k$K.log" | sort -u >> "$R/$OUT/run.log"
 done
 echo "== references $(date -u +%T)" >> "$R/$OUT/run.log"
-OUT=$OUT bash "$R/ci/reds-hp3/capture.sh"; git -C "$R" checkout -q -- flyDiy/tools
+cd "$R" && OUT=$OUT bash ci/reds-hp3/capture.sh; git checkout -q -- flyDiy/tools
 echo "END $(date -u +%T)" >> "$R/$OUT/run.log"
