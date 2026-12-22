@@ -1212,3 +1212,52 @@ GATE NODUMMY: PASS
 GATE PANEL: PASS
 [run_gates] 26/27 jobs done · running DASH 49 s
 [run_gates] 26/27 jobs done · running DASH 79 s
+=== DASH ===
+cub: plate bottom -0.127 m, feet -0.127 m, forward edge 2.298 m; skin: box 0 @ 0 mm, arch 0 @ 0 mm
+  jodel: plate bottom 0.009 m, feet 0.009 m, forward edge 2.607 m; skin: box 58 @ 25.7 mm, arch 0 @ 0 mm
+  cessna172r: plate bottom -0.015 m, feet -0.015 m, forward edge 2.455 m; skin: box 116 @ 19 mm, arch 48 @ 9.3 mm
+  ls4 (birth): plate bottom -0.025 m, feet -0.296 m, forward edge 2.018 m; skin: box 0 @ 0 mm, arch 0 @ 0 mm
+  chinook (birth): plate bottom -0.170 m, feet -0.170 m, forward edge 2.823 m; skin: box 54 @ 8.1 mm, arch 0 @ 0 mm
+  cub tanks: box nose 37 L 1 pts / arch nose 37 L 0 pts
+  jodel tanks: box nose 45 L 1 pts / arch nose 45 L 0 pts
+83 checks
+GATE DASH: PASS
+=== BUILT ===
+fresh build 0757f4c44ae9 (496 named inputs) in /tmp/flydiy-built-WNM3Ml
+  the working tree's outputs = the fresh build (7 files)
+  HEAD f789f2718d's committed index.html, dev.html, sw.js, version.json differ from the fresh build
+  the outputs were last committed in 0c65aac24 "HOTFIX 2 (built): index.html, dev.html, sw.js, version.json, flight_core.js - build f78a66a730ee = m"
+  build inputs moved since 0c65aac24: 1 committed (flyDiy/tools/_cage_crew.js)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+INPUT     PASS   114.8 s
+GEN       PASS   633.7 s  [4 shards]
+SEATS     PASS     2.2 s
+CABINFAR  PASS  1364.2 s
+ROLLANIM  PASS    80.4 s
+SKINMAT   PASS     5.5 s
+FIT       PASS    13.5 s
+FITMANUAL PASS    36.5 s
+CLIP      PASS    64.9 s
+CAGEFIT   PASS     0.2 s
+COMMITHYGIENE PASS     5.9 s
+CREWLOAD  FAIL    53.5 s
+CREWSEATS PASS    59.6 s
+CREWSYM   PASS    41.8 s
+CREWSKIN  FAIL    24.5 s
+SAVE      PASS     1.6 s
+PARTS     PASS    12.5 s
+SHOULDER  PASS    13.2 s
+DESIGN    PASS    25.8 s
+PILOTS    PASS     1.3 s
+NODUMMY   PASS     1.0 s
+PANEL     PASS     1.8 s
+DASH      PASS    94.1 s
+BUILT     PASS    21.8 s
+total           2674.3 s
+wall            2747.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+### run_gates exit 1
