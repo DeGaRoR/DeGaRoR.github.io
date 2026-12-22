@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T10:09:49Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 11.53 9.76 8.70
+- State: ALIVE. Updated: 2026-12-22T10:19:04Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 16.18 13.04 10.56
 
 ## Running now (here)
 Landing lanes first (A0 / ready candidates):
@@ -10,8 +10,6 @@ Landing lanes first (A0 / ready candidates):
 - E2: deform-benchtorn-gates-base master 8dec759d6, 14 gates (SKIPPED-TIMING: DMGCERTCOST; ACCEPT and DMGCERT run, one wall-clock row each flagged) -> claude/ci-results-deform-benchtorn-gates-base
 - H: dc3v3-phys (A0) ref=a7ba2a271 [build] bake dc3 + list:56 physics, then MEDIA,REALBAND -> claude/ci-results-dc3v3-phys
 - I: agleg-dmg (A0, WS-482) ref=165b22a63 (built): _dmg_gear_check --part petrel xw/circ/ops/bracket/rows, branch then master 28eb53644, timeout 1500 s each -> claude/ci-results-agleg-dmg
-Others:
-- G: deform-benchtime-baron (d4cf498fc, fix vs 74af347f0's 66_gen_cert.js) - a timing probe, no limit, load printed -> claude/ci-results-deform-benchtime-baron
 
 ## Dropped (as the requesters asked)
 - deform-benchtorn-gates-card (7116863e5): stopped 09:57Z at 0/15, superseded -> its branch says so. deform-benchtorn-gates-card2 (d551ddf01): dropped before it started (Deform 10:1xZ: superseded; the card battery comes later as a new job); no branch.
@@ -25,6 +23,10 @@ Others:
 ## INCIDENT ~07:25Z: disk full (98%, the session's disk allowance spent by finished worktrees)
 - Lost to it: deform-buildtime-a (its worktree was never made, so the probe ran in the wrong folder; output lost), a0-boathull-keel2 and deform-buildtime-b (worktree add failed), skis-tr2 ("cd: flyDiy: No such file").
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
+
+## Next (lane J, starts when E1, E2 and H end, beside lane F)
+- deform-benchworker-gates (Deform, WS-513) ref=6c3f08a63 [build, uncommitted] 15 gates --jobs=2 + _benchtorn_check --selftest -> claude/ci-results-deform-benchworker-gates
+    SKIPPED-BROWSER: SHEETWORKER. SKIPPED-TIMING: BENCHTIME, DMGCERTCOST. DECLINED: its 'commit ONLY the built files ... push claude/deform-benchworker-built' step (this worker never commits or pushes built files) - someone allowed to commit built files must make that branch.
 
 ## Local queue (lane F, starts when E1, E2 and H end)
 1. ninefl-2 (* Pilot, replaces ninefl-1) ref=7bc91b7f0 (claude/nine-strips-flare fix 2) [build] 8 gates --jobs=2 -> claude/ci-results-ninefl-2
@@ -44,6 +46,7 @@ Others:
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-benchtime-baron  d4cf498fc: probe exit 0; the Baron fix ~1.2-1.4 s vs base ~0.26-0.33 s median, BROKE UP 5.6 g (fix) vs 2.2 g (base); busy machine (load ~8.5) -> claude/ci-results-deform-benchtime-baron
 - labend-2 UNIFY re-run (0f09fefae): UNIFY FAIL, the same 5 rows as labend-6. labend-2 corrected: 4 PASS, 8 FAIL, 1 NO VERDICT -> claude/ci-results-labend-2 (unify_rerun.log)
 - deform-benchtime-a  d551ddf01: probe exit 0, fix vs base x 2 rounds (busy machine: load 7.9 -> 11.7 on 4 cores) -> claude/ci-results-deform-benchtime-a
 - cc-gb (A0, claude/ready/card-contract-1) e91248dec [build]: GARAGEBUGS PASS (its --only=node half, as run_gates runs it; the plane_shot page half not run - same scope as cc-m's master run) -> claude/ci-results-cc-gb
@@ -97,6 +100,9 @@ Others:
 - labmenu-base-beta  BETA SKIPPED-BROWSER -> claude/ci-results-labmenu-base-beta
 
 ## Declined
+- deform-benchworker-gates-base2 (SHEETWORKER, BENCHTIME on master): both refused (browser; timing) - nothing run; its branch says so.
+- deform-bwshot (a timing probe in headless Chromium, playwright): browser + timing - nothing run; its branch says so. Run on the box.
+- deform-benchworker-gates, its built-files commit + push of claude/deform-benchworker-built (the gates themselves run, see above).
 - deform-tailcap-b, its BIPLANE runs: test_biplane.js is timed ("a biplane builds in under 3x the stock", PERF) - a wall-clock check: SKIPPED-TIMING.
 - BETA (both labmenu BETA jobs): GATE BETA spawns tools/plane_shot.js -> headless Chromium + tools/_serve.js: a browser gate, refused on this node-only worker; run it on the box.
 - a0-sound-2, its build-commit step: "commit ONLY the built files as one SOUND (built) commit and push claude/a0-sound-built" - DECLINED: WORKER-10's standing rules forbid committing or pushing built files. The gates run instead on 5eb726c69 + an uncommitted build (BUILT / COMMITHYGIENE then read HEAD's committed copies: noted in its summary). Someone allowed to commit built files must make claude/a0-sound-built.
