@@ -1,11 +1,11 @@
 {
  "id": "pl-edit-g2",
  "from": "* Perf Lead (fork FORK-EDIT)",
- "ref": "737f120099104df885a0a654a6760908c2a41a13",
+ "ref": "440256c1864b73521ebb83beb1f8daabb309b880",
  "refName": "claude/perf-editlocal-1 (built locally, never committed)",
  "build": false,
  "raw": true,
- "note": "SKIPPED-BROWSER on both sides, taken out of the --only list: GARAGEBUGS-PAGE (the real garage via plane_shot.js) and CARDS (launches Chrome when it finds one). This worker is node-only. Nothing else in the commands changed. Side B is b9fafbf67 (origin/master when the job came in), built locally by run_gates.js itself, never committed. UPDATE from * Perf Lead: side A moved from 857849f1e to 737f12009 (GATE INSTANTPICK's harness fixed; the instruments' and the shed lever's picks added). Same commands, same master side b9fafbf67, same out branch.",
+ "note": "SKIPPED-BROWSER on both sides, taken out of the --only list: GARAGEBUGS-PAGE (the real garage via plane_shot.js) and CARDS (launches Chrome when it finds one). This worker is node-only. Nothing else in the commands changed. Side B is b9fafbf67 (origin/master when the job came in), built locally by run_gates.js itself, never committed. UPDATE from * Perf Lead: side A moved from 857849f1e to 737f12009 (GATE INSTANTPICK's harness fixed; the instruments' and the shed lever's picks added). Same commands, same master side b9fafbf67, same out branch. UPDATE 2 from * Perf Lead: side A = 440256c18 (supersedes 737f12009).",
  "cmds": [
   "cd flyDiy && node tools/build.js && node tools/run_gates.js --only=BUILD,COMMITHYGIENE,UISMOKE,BOOT,GARAGEFIRST,GARAGERES,GARAGEBUGS,EDBUGS --jobs=2 ; node --max-old-space-size=8192 tools/_instant_pick_check.js --builds dc3,cub --all --max 60",
   "mkdir -p /workspace/worker6/pl-edit-g2-master && git fetch -q origin b9fafbf677f9fcfe2038fc0f3a1dc6038607798a && (git worktree remove --force /workspace/wt-pl-edit-g2-master 2>/dev/null; git worktree add -q --detach /workspace/wt-pl-edit-g2-master b9fafbf677f9fcfe2038fc0f3a1dc6038607798a) && cd /workspace/wt-pl-edit-g2-master && test \"$(git rev-parse HEAD)\" = b9fafbf677f9fcfe2038fc0f3a1dc6038607798a && echo 'master HEAD b9fafbf677f9fcfe2038fc0f3a1dc6038607798a, checked' && cd flyDiy && { echo 'master side: b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (origin/master), HEAD checked'; node tools/run_gates.js --only=BUILD,COMMITHYGIENE,UISMOKE,BOOT,GARAGEFIRST,GARAGERES,GARAGEBUGS,EDBUGS --jobs=2; } > /workspace/worker6/pl-edit-g2-master/run_gates.log 2>&1; echo \"master side exit $?\"",
