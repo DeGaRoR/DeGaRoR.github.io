@@ -19,6 +19,7 @@ LINE 07 exit 0, 829 s | 9 GATE lines
 LINE 08/19 start 20:26:06, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,DMGGLASS,WETFX-PAGE,FRAMECOST
 LINE 08 exit 1, 707 s | 4 GATE lines
 LINE 09/19 start 20:37:55, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,CESSNAVREF,INSTANTREL,MONOWHEEL
+LINE 09 exit 0, 1566 s | 7 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -106,10 +107,10 @@ LINE 09/19 start 20:37:55, from flyDiy/: node tools/run_gates_long.js --no-build
         FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
         FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
         FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-  FREIGHT          RUNNING    (line 09)
-  CESSNAVREF       RUNNING    (line 09)
-  INSTANTREL       RUNNING    (line 09)
-  MONOWHEEL        RUNNING    (line 09)
+  FREIGHT          PASS       line 09: GATE FREIGHT: PASS
+  CESSNAVREF       PASS       line 09: GATE CESSNAVREF: PASS (2 GATE lines, one per shard)
+  INSTANTREL       PASS       line 09: GATE INSTANTREL: PASS (3 GATE lines, one per shard)
+  MONOWHEEL        PASS       line 09: GATE MONOWHEEL: PASS
   LINEUP           NOT RUN YET (line 10)
   DMGSCAR          NOT RUN YET (line 10)
   RADIALDIV        NOT RUN YET (line 10)
@@ -124,4 +125,4 @@ LINE 09/19 start 20:37:55, from flyDiy/: node tools/run_gates_long.js --no-build
   DERIVED          NOT RUN YET (line 18)
   IMPSHARE         NOT RUN YET (line 19)
 
-SO FAR: PASS 67 / FAIL 2 / NO VERDICT 0 (DERIVED counted per aeroplane)
+SO FAR: PASS 71 / FAIL 2 / NO VERDICT 0 (DERIVED counted per aeroplane)

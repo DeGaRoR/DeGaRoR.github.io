@@ -81,3 +81,79 @@ F. THE EDITOR
   ok   F leaving the single wheel for a pair brings the pair's half track back (0 -> 0.86), a pair keeps its own
 (316 s)
 GATE MONOWHEEL: PASS
+[run_gates] 3/7 jobs done · running INSTANTREL/0 80 s, INSTANTREL/1 9 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 110 s, INSTANTREL/1 39 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 140 s, INSTANTREL/1 69 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 170 s, INSTANTREL/1 99 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 200 s, INSTANTREL/1 129 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 230 s, INSTANTREL/1 159 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 260 s, INSTANTREL/1 189 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 290 s, INSTANTREL/1 219 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 320 s, INSTANTREL/1 249 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 350 s, INSTANTREL/1 279 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 380 s, INSTANTREL/1 309 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 410 s, INSTANTREL/1 339 s
+[run_gates] 3/7 jobs done · running INSTANTREL/0 440 s, INSTANTREL/1 369 s
+[run_gates] 4/7 jobs done · running INSTANTREL/1 399 s, INSTANTREL/2 29 s
+[run_gates] 4/7 jobs done · running INSTANTREL/1 429 s, INSTANTREL/2 59 s
+[run_gates] 4/7 jobs done · running INSTANTREL/1 459 s, INSTANTREL/2 89 s
+[run_gates] 4/7 jobs done · running INSTANTREL/1 489 s, INSTANTREL/2 119 s
+[run_gates] 4/7 jobs done · running INSTANTREL/1 519 s, INSTANTREL/2 149 s
+[run_gates] 5/7 jobs done · running INSTANTREL/2 179 s, FREIGHT 4 s
+[run_gates] 6/7 jobs done · running INSTANTREL/2 209 s
+[run_gates] 6/7 jobs done · running INSTANTREL/2 239 s
+[run_gates] 6/7 jobs done · running INSTANTREL/2 269 s
+[run_gates] 6/7 jobs done · running INSTANTREL/2 299 s
+=== INSTANTREL ===
+--- shard 0/3 (441.3 s) ---
+== dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the wing moved under its engines)  (22.3 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1182/1182  same  (noise 3)  release: whole (the wing moved under its engines)  (22.0 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (17.9 s)
+  s1X          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (21.6 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the sit turned under the crew)  (19.0 s)
+  seatH        previews 4/4 (deformed 0)  objects 1181/1181  same  (noise 3)  release: whole (the crew moved in the drag)  (24.1 s)
+  wall dc3: 441 s (boot 248 s; slowest rows seatH 24 s, wgSpan 22 s, wgChord 22 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 0/3: 1 of 3 heavy jobs
+--- shard 1/3 (545.9 s) ---
+== petrel  boot spec c2b15f798b0186cf  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (46.4 s)
+  wgChord      previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the wing moved under its engines)  (20.9 s)
+  stSpan       previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: partial [panel(always) cowlAft(always) ext(always); floor kept] sliced [access light hinge] in 4 task(s)  (18.5 s)
+  s1X          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (22.1 s)
+  s1Z          previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the sit turned under the crew)  (25.2 s)
+  seatH        previews 4/4 (deformed 0)  objects 1027/1027  same  (noise 5)  release: whole (the crew moved in the drag)  (24.6 s)
+  wall petrel: 546 s (boot 298 s; slowest rows wgSpan 46 s, s1Z 25 s, seatH 25 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 1/3: 1 of 3 heavy jobs
+--- shard 2/3 (303.3 s) ---
+== cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (7.5 s)
+  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (6.6 s)
+  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (6.5 s)
+  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.1 s)
+  s1Z          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the sit turned under the crew)  (9.1 s)
+  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (9.4 s)
+  wall cub: 303 s (boot 230 s; slowest rows seatH 9 s, s1Z 9 s, wgSpan 8 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANTREL: PASS
+[stderr]
+SHARD 2/3: 1 of 3 heavy jobs
+=== FREIGHT ===
+2570 checks (cards from the measurement cache)
+GATE FREIGHT: PASS
+
+──────── summary ────────
+CESSNAVREF PASS   575.3 s  [2 shards]
+MONOWHEEL PASS   316.5 s
+INSTANTREL PASS   545.9 s  [3 shards]
+FREIGHT   PASS    19.7 s
+total           1457.4 s
+wall            1565.4 s  (jobs 2)
+
+BATTERY: PASS
