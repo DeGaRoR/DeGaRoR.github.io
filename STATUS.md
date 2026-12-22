@@ -1,12 +1,13 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T05:56:43Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 7.97 6.87 6.70
+- State: ALIVE. Updated: 2026-12-22T06:07:18Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 8.71 7.96 7.15
 
 ## Running now (here)
+- skis-tr1 (A0-SKIS, "at once") ref=1f60f66dd [build] _skis_ardent.js packed+powder x land+to with --trace, started 06:07Z -> claude/ci-results-skis-tr1 (stdout + trace/ard.*.tsv)
 - dmgpagew-hp3 (A0, URGENT: blocks hp-test-3) DMGPAGEW --jobs=1 -> claude/ci-results-dmgpagew-hp3
-    BASE  = 033cb4e55 [build] (tip of claude/reds-hp3-ready2; per * Deform the parent BEFORE the fix) - running since 05:46Z, files in ci/dmgpagew-hp3/
-    CARD  = cb95d0f8af67 [build] (claude/deform-wreckfps-hp3 = 033cb4e55 + eb185d777) - chained right after, files in ci/dmgpagew-hp3/card/
+    BASE  = 033cb4e55 [build] (tip of claude/reds-hp3-ready2; per * Deform the parent BEFORE the fix): GATE DMGPAGEW: PASS (05:46-06:0xZ), files in ci/dmgpagew-hp3/
+    CARD  = cb95d0f8af67 [build] (claude/deform-wreckfps-hp3 = 033cb4e55 + eb185d777) - running since ~06:00Z, files in ci/dmgpagew-hp3/card/
     then, if the card is red, master b9fafbf67 (no build) in ci/dmgpagew-hp3/master/ (A0's ask)
     DMGPAGEW here is node: it opens the page through tools/_page_node.js (no Chromium); its child takes ~7.6 GB, so the sides run one at a time.
 - cc-m (A0 card-contract, master side) ref=28eb53644 [build = master's own 4d970a251712], 31 gates, started 05:03Z -> claude/ci-results-cc-m
