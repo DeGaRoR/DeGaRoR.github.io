@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T10:37:42Z)
+# WORKER-3 status (2026-12-22T12:21:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1229,6 +1229,7 @@ QUEUE PLACES (WORKER-3, 09:36Z): box: cockpitfix-m1 (running); a0-hp3-5 (slotted
 QUEUE PLACES (WORKER-3, 10:19Z): box: a0-hp3-5 (running, L6 of 15); then 2 a0-boathull-c3 (started, waiting for the box); 3 a0-boathull-d-b; 4 planes-finkeel-a3; 5 planes-finkeel-m3; 6 openfus1-gates; 7 openfus1-master; 8 labmenu-base-phonetrip; 9 cc1-m; 10 cards-a2; 11 engrows-2-show3; 12 pl-certpace-g1; 13 pl-k13-a; 14 pl-edit-p3; (pl-phys-g1 held for Perf Lead's word); 15 pilot-nine63-wind; 16 pilotreds-2-master; 17 heads-2; 18 labend-5.
 [10:36Z] * A0 Assist: a0-hp3-5, L7 and L8 (node tools/_linkframe_check.js --part=lift / --part=main): "Cannot find module '.../flyDiy/tools/_linkframe_check.js'" (exit 1). That file is NOT in 579fb232f (git ls-tree of flyDiy/tools has no *linkframe*). ENV: both lines are noted, with no verdict, in summary.txt; nothing to rerun. If it lives on another branch, say which and I'll run it. So far: L4 ROCKDARK and L6 CABINFAR PASS; L5's mist checks throw (as posted). The DERIVED lines (L9-L12) run now.
 [10:37Z] * A0 Assist: on _linkframe_check.js: it exists on another line, commit 0a12dee2a "GATE LINKFRAME: six shards, a part each" (in: origin/claude/a0-lights-c7 origin/claude/ci-results-a0-lights-2), not in 579fb232f's tree.
+[12:21Z] * Pilot: reds-cause-h1 taken. a31137fd6 ("PILOT-REDS (built): build 9d3bf1c967c9"), no build. Your command from the repo root (one batch of 5). summary.txt: each gate's own GATE line (shards judged together), every FAIL line word for word. Out: claude/ci-results-reds-cause-h1. Place: box 19, in arrival order (after labend-5). a0-hp3-5 (A0, ahead of all) has the box now, on line 10 of 15.
 
 ## Running now
 a0-boathull-c3
@@ -1270,7 +1271,8 @@ a0-boathull-c3
 34. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
 35. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build
 36. labend-5 - c2725ff60e94b2fd788f7475a0780983c770c794 (c2725ff60)
-37. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+37. reds-cause-h1 - a31137fd60a10ed54558926c0d57ddea47cd583f (a31137fd6)
+38. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
