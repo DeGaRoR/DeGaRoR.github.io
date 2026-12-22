@@ -1,0 +1,175 @@
+=== INTROSCENE ===
+GATE INTROSCENE: PASS
+[run_gates] 3/12 jobs done · running CGBAND 5 s, WORLDRENDER 3 s
+=== WORLDRENDER ===
+premises door: make > rebuild > drainNear > patchBounds (0, 0, 3000) | warnings 0
+minimap box: -12000,-12000 size 24000 | world bounds -12000,-12000 size 24000
+the ring planted: 179 frames, 58 fill chunks entered the scene, 0 of them not whole
+tree meshes: 282 chunks | trunks 1600 cones 20993 blobs 64324
+cull check: 172234 instances, worst offset 1433 m, sphere radius 1495 m, escaped 0
+env: pmrem x1 {"objs":2,"sigma":0.035,"near":1,"far":100} disposed=true | bake render() x512, viewports x512
+LOD @origin: 3D 8/188 chunks on (furthest 1448 m) | impostor 90/94 on (furthest 5971 m)
+settled: 58 fill impostor meshes, stand-ins 0, stale 0, rdy@home 1
+S1 the whole ring stale: fewest fill impostor meshes in a frame 58 (was 58), 220 frames to rebuild, swaps 104 of 104 parts
+S3 the eye 6 km from the aircraft: its cell ready after 9 frames
+S3 the aircraft's own cell with the eye 6 km away: 1
+S4 60 m/s for 4 km: nearest unready chunk 3346 m (dense band 2500 m), near parts' worst wait 15 frames / 64 ms, parts 60, urgent false
+S5 24 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+S5 17 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+S5 13 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+
+GATE WORLDRENDER: PASS
+=== UPDATE ===
+67 checks ok
+GATE UPDATE: PASS
+=== RWYKIT ===
+GATE RWYKIT - the runway kit (WS-138)
+  53 ok, 0 failed
+GATE RWYKIT: PASS
+=== LAKEBED ===
+GATE LAKEBED
+  ok   1 the island ground hook found (islandGroundHookFor(side, rock): no `dry` twin)
+  ok   1 no ground program discards for the lake field
+  ok   1 the hook's only discards are the fine disc's (the near ring inside it, a fine tile outside it)  (4 discard(s))
+  ok   1 the far terrain is one material (the lake-free twin and its quadrant split are gone)
+  ok   1 the far terrain's patches take the carved bed (the asset is the raw DEM)
+  ok   1 the near ring and the fine tiles sample world.terrainH (the carved ground)
+  ok   1 the fine tiles are the carved surface at a shore too (no blend back to the ring's 17.6 m chords within 30 m of a lake)
+  ok   2 Jolene composed with its premises (island_node)
+  ok   2 the renderer's lake field, quad rules and quad level found in render_world.js (lakeR, lakeTexels .. isSea, lakeY)
+  ok   2 the island carries the bed and its law  (edge 0.5 m at the line, 3 m by 12 m in, the bank to 30 m out)
+  (drawn lakes 257, filled by the premises 60, left to the sea 0; 178073 field texels a metre or more inside a drawn line)
+  (THE OLD CUT: the raw ground stood over the drawn water at 3886 of them, in 166 lakes, up to 21.93 m - the gap the cut showed)
+  ok   2 every texel a metre inside a drawn lake has its ground under the drawn water  (0 over; 9 a premises modifier holds over it)
+  ok   2 02/20's pond: no more water than the user accepted (rev 28: 28 texels left - the user's ruling, 14 Oct)  (texels 28)
+  ok   2 the bed only ever lowers the ground (every ceiling the codec gives still holds)
+  ok   3 the walk crosses every drawn lake's line  (9859 line points)
+  ok   3 the ground is continuous across every line (no jump over the raw DEM's own + 0.5 m on a 0.1 m walk)  (0 steps; worst +0.42 m at 3097, -17955)
+  ok   3 two metres in, the ground is under the drawn water  (0 dry)
+  ok   3 ...and the physics has water there (the floats ride what is drawn)  (0 without)
+  (the bank: 54049 texels within 30 m out of a lake line; the shelf 2-4 m out under a bank: 1192 of 1192 within 1.5 m of the water)
+  ok   4 the bank never cuts more than `cap` (6 m) under the LAKE-HOLES bank (s + s^2/16)  (0 over)
+  ok   4 the ground is continuous over the bank reach (no jump over the raw DEM own + 0.5 m on a 0.25 m walk)  (0 steps; worst +0.30 m)
+  ok   4 the bank shelves into the water (2-4 m out, under a bank a metre and a half over the water: the ground within 1.5 m of it)  (1192 of 1192)
+GATE LAKEBED: PASS
+=== QSPARITY ===
+GATE QSPARITY - the drafting table and quickshot measure the same PC-6
+  ok   quickshot measured the PC-6 at the table's level (133 / 175)
+  ok   the same frame: spinner tip z 5.7837 / 5.7837, thrust line y -0.3735 / -0.3735
+  ok   175 key measurements read by both agree to half their tolerance (largest: strut.at 0.0120, line.side.top.nose.cowl fore.offset 0.0000, line.side.top.nose.cowl fore.worst 0.0000)
+  ok   the same score: quickshot 133 / 175, the table 133 / 175
+  ok   quickshot --sheet wrote the stacked projection (307 KB)
+  info quickshot at the garage's subdivision (level 2, what the player sees): 119 / 175 (table 133); 50 row(s) move by more than half their tolerance: line.side.top.nose.cowl fore.offset -0.013, line.side.top.nose.cowl aft.offset -0.017, line.side.top.nose.windscreen base.offset -0.036, line.side.top.nose.windscreen base.worst -0.167, line.side.top.nose.windscreen base.straight -0.045, line.side.top.nose.windscreen base.kink -15.698, line.side.top.nose.windscreen base.slope -8.121, line.top.side.fore.cabin.kink -3.479 ...
+  info quickshot through the load door (the join's clamps, level 0): 133 / 175 (table 133); 0 row(s) move by more than half their tolerance
+GATE QSPARITY: PASS
+=== CGBAND ===
+BANDS
+  ok     genMarginBand and its edges are exported (0 / 5 % / 40 %)
+  ok     margin -0.176 -> red (want red)
+  ok     margin -0.0001 -> red (want red)
+  ok     margin 0 -> orange (want orange)
+  ok     margin 0.049 -> orange (want orange)
+  ok     margin 0.05 -> green (want green)
+  ok     margin 0.076 -> green (want green)
+  ok     margin 0.4 -> green (want green)
+  ok     margin 0.4001 -> orange (want orange)
+  ok     margin 0.6 -> orange (want orange)
+  ok     margin -0.1: "!" and its reasons and fix (unstable in pitch)
+  ok     margin 0.02: "!" and its reasons and fix (barely stable)
+  ok     margin 0.5: "!" and its reasons and fix (very nose-heavy)
+  ok     a green margin carries no "!" and no fix (stable)
+  ok     no margin, no band
+  ok     the red reason says how far the CG is behind (the centre of gravity is 18 % of the wing chord BEHIND the neutral poi...)
+BUILDS
+  ok     the corrected Cub: margin 17.0 % -> green
+  (birdman (1).json not in this tree: its row skipped)
+PAGE
+  ok     the indicator reads its band from genMarginBand
+  ok     both posts wear the band colour
+  ok     both labels wear the band colour
+  ok     the old red-below-5 % test is gone
+  ok     G3452: the CG readout opens on a warning sign on red and orange (the band's mark)
+  ok     the tooltip opens on a hover and on a tap
+  ok     the tooltip is styled per band (editor.css)
+24 checks, 0 failed
+GATE CGBAND: PASS
+=== PARTS ===
+selftest caught  taper eye test, the inner skin pushed outside the outer (rod + taper panels)
+  selftest caught  taper eye test, the inner skin pushed outside the outer (the Chinook)
+  WS-103 ok   follow = the corners, bit for bit (the Chinook, derived top 0.905)
+  WS-103 ok   top set to 0.655: 154 -> 155 members, 1 across at that height
+  WS-103 ok   the lowered cover faces out: 196 rays, 0 met a back face
+  9 assemblies, 51 parts, 1695 rows, 87 sections over 17 shapes
+  body by zone: tail 704, boom 520, pax 456, cabin 784, nose 544, aftCabin 32, aftDeck 24
+  joint by zone: pax 28593, cabin 54811, nose 5432, aftCabin 731, aftDeck 411
+  waistband by zone: tail 224, boom 112, pax 160, cabin 272, nose 136, taper 8, aftCabin 16, aftDeck 8
+  ceilingLoop by zone: tail 224, boom 112, pax 16, taper 8
+  floorLoop by zone: tail 240, boom 136, pax 160, cabin 272, nose 272, taper 8, aftCabin 16, aftDeck 8
+GATE PARTS: PASS
+=== STARTCHOOSER ===
+selftest the story gets the pill: red (ok)
+  selftest Surprise me draws an unreachable place: red (ok)
+  selftest a greyed start can be picked: red (ok)
+  selftest nothing remembered goes anyway: red (ok)
+  selftest a bare field id handed to go(): red (ok)
+  selftest a refusal closes the sheet: red (ok)
+  selftest the verb rolls out by itself: red (ok)
+GATE STARTCHOOSER: PASS
+[run_gates] 9/12 jobs done · running BLDLIGHT 6 s, WETFX 3 s
+=== BLDLIGHT ===
+WARN 1 (WS-150, 1 Dec 2026, the user to rule: QUESTIONS-FOR-USER-2026-12-01 q10): 24 bags under 2 % - HOUSE_GEN|shore cabin|deck 0.57 %; HOUSE_GEN|modern dark|metal 0.58 %; HOUSE_GEN|lighthouse|metal 0.58 %; HOUSE_GEN|lighthouse octagon|metal 0.58 %; HOUSE_GEN|school|metal 0.58 %; HOUSE_GEN|police|metal 0.58 %; HOUSE_GEN|bear tours|deck 0.57 %; HOUSE_GEN|vet clinic|metal 0.59 %; HOUSE_GEN|garage|deck 0.57 %; HOUSE_GEN|woodshed|deck 0.57 %; HOUSE_GEN|saltbox farmhouse|deck 0.57 %; HOUSE_GEN|gambrel barn|siding 0.86 %; HOUSE_GEN|gambrel barn|deck 0.57 %; HOUSE_GEN|gambrel barn|siding2 0.86 %; HOUSE_GEN|gambrel barn|siding3 0.86 %; HOUSE_GEN|control tower|metal 0.58 %; HOUSE_GEN|flight service|metal 0.58 %; HOUSE_GEN|tram top station|deck 0.57 %; HOUSE_GEN|tram base station|deck 0.57 %; HOUSE_GEN|log cabin|deck 0.57 %; SHED_GEN|wood shed|siding 0.57 %; SHED_GEN|tool shed|siding 0.57 %; SHED_GEN|trapper cabin|siding 0.57 %; SHED_GEN|lean-to|siding 0.57 %
+  1: 1747 bags estimated; the darkest 0.57 % (HOUSE_GEN shore cabin deck)
+  2: meteo 96 % snow
+  2: HOME 0 % snow
+130 checks
+GATE BLDLIGHT: PASS
+[run_gates] 11/12 jobs done · running WETFX 33 s
+=== WETFX ===
+== 1. reading the contacts changes nothing ==
+  ok   80 km/h ditch: 6 s stepped with wetFx read every frame - node positions FNV-identical to the run without (360 frames)
+  ok   5 m/s pancake: 3 s stepped with wetFx read every frame - node positions FNV-identical to the run without (180 frames)
+
+== 2. dry is nothing ==
+  ok   the stock Cub 2 s on HOME's stand: no wet body built, wetFx hands null
+
+== 3. the 80 km/h ditch: the records ==
+  ok   the ditch reaches the water at frame 11 (0.20 s); up to 18 groups in contact
+  ok   the first slam is a hull slice's (group 0, 247 kPa, its wet faces looking down n.y -0.93); 203 slam reads in all, peak 247 kPa
+  ok   every slam peak handed once (a second read at once hands 0)
+  ok   the tyres plough: the largest tyre drag 5543 N
+  ok   the tyres' contact records sit at the water level (largest offset 0.000 m)
+
+== 4. a fabric Cub left in the water: the fill rises ==
+  ok   the hull slices' mean fill 33.9 % at 10 s -> 60.6 % at 60 s (3 slices in contact): the air goes
+  ok   the record's fill is the slice's own (6 of 6)
+
+== 5. the worker's path: trimmed, carried, handed once ==
+  ok   sim_host.js carries simHostWet
+  ok   a wet sim's snapshot: 17 records, 311 numbers (trimmed)
+  ok   a dry sim's snapshot carries nothing
+  ok   sim_view.js: an unread peak (group 3, 9 kPa) carried onto the newer snapshot's same group over its 2 kPa; the others untouched
+  ok   sim_view.js take() uses it (source)
+  ok   sim_link.js hands the worker's records as sim.wetFx and restores the inline one at detach (source)
+
+GATE WETFX: PASS
+=== GAMEPREM ===
+696 checks
+GATE GAMEPREM: PASS
+
+──────── summary ────────
+INTROSCENE PASS     0.0 s
+WORLDRENDER PASS    10.3 s
+UPDATE    PASS     0.2 s
+RWYKIT    PASS    16.6 s
+LAKEBED   PASS     9.6 s
+QSPARITY  PASS    24.8 s
+CGBAND    PASS    13.0 s
+PARTS     PASS     9.9 s
+STARTCHOOSER PASS     1.8 s
+BLDLIGHT  PASS     9.0 s
+WETFX     PASS    38.1 s
+GAMEPREM  PASS    21.8 s
+total            155.1 s
+wall              95.5 s  (jobs 2)
+
+BATTERY: PASS
