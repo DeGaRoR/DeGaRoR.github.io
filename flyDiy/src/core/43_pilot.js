@@ -2446,10 +2446,15 @@ function makePilot(sim, def, world, opts) {
       const onC = (x, z) => { const s = (x - from.x) * ux + (z - from.z) * uz; return [from.x + ux * s, from.z + uz * s]; };
       // ALTI-LINEUP: where HOLD's backtrack takes a taildragger on an altiport under 300 m - the turn's spot at the upper end (8 m or more
       // of strip behind the pose): applied to EVERY answer below, so the skip is the taxi's end, never a different start (LINEUP w4)
+      // PILOT-REDS (22 Dec, GATE LINEUP w18 "straight onto the hold - HOLD>TAXI"): ...AND WHERE ITS SHORT-STRIP BACKTRACK TAKES ANY
+      // TAILDRAGGER (PILOT-UNIFY: under 300 m, the take-off not fitting ahead - 0.85 of the sheet's run + the reserve - and 20 m or more to
+      // gain). Only the altiport half was mirrored here: Jolene's w18 (151 m, no stand) was skipped onto the spawn 34 m from its end, and
+      // HOLD at once backtracked the 26 m the skip had not. HOLD's own numbers, so the two never disagree
       const topQ = (q, how, tD) => {
-        if (!trike && !sim.hydro && from.altiport && (from.len || 1100) < 300 && tD) {
+        if (!trike && !sim.hydro && (from.len || 1100) < 300 && tD) {
           const spot = pivRoom(), behind = (q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2;
-          if (behind - spot >= 8) return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
+          const short = !from.altiport && isFinite(RgMin) && 0.85 * (A.TORun ?? 500) + reserveOf() > from.len - behind;
+          if ((from.altiport || short) && behind - spot >= (from.altiport ? 8 : 20)) return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
         }
         return [q, how];
       };
