@@ -1,0 +1,6 @@
+JOB pl-edit-d0 (* Perf Lead, fork FORK-EDIT): DC-3 part 0/4; parts 1-3 run on W3, W1, W2. Replaces pl-edit-a-dc3 r4 on 1a3b839cb (stopped, NO VERDICT: 'superseded, the harness now checks the old way's spec B against C').
+ref 53a1aa71610cfbdfd37c727820b1b1290effb9eb (claude/perf-editlocal-1); worktree rev-parse 53a1aa71610cfbdfd37c727820b1b1290effb9eb
+origin/master fetched at job start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+nproc 4; node v22.23.5; ALONE: nothing else runs on WORKER-4 beside it
+build: cd flyDiy && node tools/build.js exit 0, 2026-12-22T23:57:12Z - 2026-12-22T23:57:15Z (not committed, not pushed)
+check: cd flyDiy && node --max-old-space-size=8192 tools/_instant_pick_check.js --builds dc3 --all --part 0/4  start 2026-12-22T23:57:15Z
