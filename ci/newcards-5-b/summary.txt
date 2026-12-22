@@ -1,4 +1,4 @@
-IN PROGRESS (line 1 done, line 2 running)
+DONE
 == line 1 (36 gates) ==
 STOL | PASS | PASS
 PILOT | PASS | shard 0/3: PASS; shard 1/3: PASS; shard 2/3: PASS
@@ -59,3 +59,7 @@ WINGFLEX | FAIL | FAIL (1)
     FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
     RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
 COUNTS PASS 31 / FAIL 5 / NO VERDICT 0
+== line 2 ==
+DERIVED | PASS | GATE DERIVED: PASS (list:123 Dart 20: ok; list:124 Dart 40: ok; 2 the same in both modes, 0 differ, 0 without a verdict)
+
+NEWCARDS5 DONE  PASS 32 / FAIL 5 / NO VERDICT 0  (37 rows: 36 gates + DERIVED; FAIL = TAKEOFF, TAXICLEAR, UNIFY, REALBAND, WINGFLEX)
