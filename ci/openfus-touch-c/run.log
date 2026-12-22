@@ -124,3 +124,9 @@ tools/flight_core.js (5228.3 KB), index.html (21232.0 KB), dev.html (153.2 KB), 
 [run_gates] 1/52 jobs done · running ENGUNITS 1774 s, PARKED 1774 s
 [run_gates] 3/52 jobs done · running ARCHETYPES/0 4 s, ARCHETYPES/1 2 s
 [run_gates] 3/52 jobs done · running ARCHETYPES/0 34 s, ARCHETYPES/1 32 s
+[run_gates] 3/52 jobs done · running ARCHETYPES/0 64 s, ARCHETYPES/1 62 s
+[run_gates] 3/52 jobs done · running ARCHETYPES/0 94 s, ARCHETYPES/1 92 s
+[run_gates] 3/52 jobs done · running ARCHETYPES/0 124 s, ARCHETYPES/1 122 s
+[run_gates] 3/52 jobs done · running ARCHETYPES/0 154 s, ARCHETYPES/1 152 s
+[run_gates] 3/52 jobs done · running ARCHETYPES/0 184 s, ARCHETYPES/1 182 s
+[run_gates] 3/52 jobs done · running ARCHETYPES/0 214 s, ARCHETYPES/1 212 s
