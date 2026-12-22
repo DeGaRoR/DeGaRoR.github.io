@@ -30,3 +30,10 @@ L23: 2026-12-22T14:33:24Z -> 2026-12-22T15:06:55Z exit 1: node tools/run_gates_l
 L24: 2026-12-22T15:06:59Z -> 2026-12-22T15:13:17Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WALKSKIP
 L25: NOT RUN - whole line skipped: TOW (SKIPPED-BROWSER): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
 L26: 2026-12-22T15:13:26Z -> 2026-12-22T16:01:32Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
+B-head: 2026-12-22T16:01:56Z -> 2026-12-22T16:01:56Z exit 0: test "$(git rev-parse --short=9 HEAD)" = "8dec759d6" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+base HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (built as committed, no build)
+B-make: 2026-12-22T16:01:56Z -> 2026-12-22T16:01:56Z exit 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+B-jobs2: 2026-12-22T16:01:56Z -> 2026-12-22T17:57:49Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNCHECK,ENGCONFIG,CONTACT,MISSIONFEAS,UNIFY,TOUR,ROUTE
+B-BOOTLIFT: 2026-12-22T17:57:49Z -> 2026-12-22T18:31:54Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
+rows not word for word on the base: DESIGNCHECK (1), ENGCONFIG (3), MISSIONFEAS (1), TOUR (1), ROUTE (1)
+end 2026-12-22T18:31:54Z
