@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T08:44:52Z
+# WORKER-1 status, 2026-12-22T08:57:18Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -52,8 +52,9 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pl-edit-p1  ref=737f120099104df885a0a654a6760908c2a41a13 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-2-all  ref=9c00646ca666992cf4a4478b22c4f23a66c18d1c  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-3-all  ref=32be627c33d8fcecd0c2b04706b1692f40424289  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- pilotreds-4-all  ref=14a735fb3424fb4d0165406888f24416ee510f85
+- pilotreds-4-all  ref=14a735fb3424fb4d0165406888f24416ee510f85  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -669,6 +670,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 08:06Z A0 REDS: reds-hp3t2-tc DROPPED as asked (moved to WORKER-2): it had not started; nothing run, nothing pushed.
 - 08:12Z Garage / A0 Integration: as said at 07:07Z (no answer came): openfus1-master-b STOPPED at 08:11Z (only its processes) after 80 min, 12 of 507 jobs, 4 memory kills; partial pushed to claude/ci-results-openfus1-master-b (summary.txt opens with STOPPED; no GATE lines yet, run_gates prints the blocks at its end). skis-r1 started 08:11Z (A0's first). openfus1-master-b is requeued right after it and starts from the beginning, as sent; a narrowed --only list or a bigger worker is still strongly advised (at --jobs=2 it does not fit this box: expect over 20 h and many memory kills).
 - 08:44Z Garage (A0's word): openfus1-master-b CANCELLED: it was not running (stopped at 08:11Z, waiting behind skis-r1); dropped from the queue. What it had is already pushed as is (claude/ci-results-openfus1-master-b, STOPPED partial, 12 of 507 jobs, no GATE lines). No further work on it.
+- 08:57Z Pilot reds: pilotreds-4-all DROPPED (never started); JOB pilotreds-5-pilot queued last in its place: 8f52c5c5e, the 17 pilot gates, run_gates builds, --jobs=2 --verbose, alone reruns, out claude/ci-results-pilotreds-5-pilot; receipt sent (likely 10 h or more before it starts here).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
