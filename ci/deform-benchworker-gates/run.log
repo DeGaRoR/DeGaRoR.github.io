@@ -77,3 +77,13 @@ GATE LIGHTWING: PASS
 [run_gates] 3/16 jobs done · running ULTRALIGHT 898 s, RODROW 501 s
 [run_gates] 3/16 jobs done · running ULTRALIGHT 928 s, RODROW 531 s
 [run_gates] 3/16 jobs done · running ULTRALIGHT 958 s, RODROW 561 s
+=== RODROW ===
+F. THE MINIMUM WALL
+  ok   F at the row's least (0.3 mm) the pusher pod breaks cleanly: fus/root-bend at 0.38 g, BROKE UP; the build's substeps 95 (1.2 mm: 83)
+GATE RODROW: PASS
+[run_gates] 4/16 jobs done · running ULTRALIGHT 988 s, SAILPLANE 2 s
+[run_gates] 4/16 jobs done · running ULTRALIGHT 1018 s, SAILPLANE 32 s
+[run_gates] 4/16 jobs done · running ULTRALIGHT 1048 s, SAILPLANE 62 s
+[run_gates] 5/16 jobs done · running ULTRALIGHT 1078 s, ACCEPT 30 s
+[run_gates] 5/16 jobs done · running ULTRALIGHT 1108 s, ACCEPT 60 s
+[run_gates] 5/16 jobs done · running ULTRALIGHT 1138 s, ACCEPT 90 s
