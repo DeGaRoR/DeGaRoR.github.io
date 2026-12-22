@@ -24,3 +24,5 @@ HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (after the restart, 2026-
 L13: 2026-12-22T03:59:14Z -> 2026-12-22T04:33:00Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,TAKEOFF
 L14: 2026-12-22T04:33:05Z -> 2026-12-22T04:51:18Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
 L15: 2026-12-22T04:51:22Z -> 2026-12-22T06:19:09Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
+L15: done 06:19:09Z exit 1 (see run.log)
+DROPPED 2026-12-22T06:47:21Z: A0 called a0-hp-1..5 obsolete. Runner and gate processes stopped (only this job's); L16 cut (L16-cut-obsolete.log); L17-L26 and the base run not done. end 2026-12-22T06:47:21Z
