@@ -26,6 +26,8 @@ a0-hp3-5 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp3, A0's laptop-test 
 ##### L12 exit 0 (14:22:09)
 ##### L13 (579fb232f): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SMALLFAR,LIVERY10,COMMITHYGIENE,COOKRETRY,BUILT (14:22:12)
 ##### L13 exit 0 (14:25:27)
+##### L14 (579fb232f): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DERIVED (14:25:31)
+##### L14 exit 1 (16:34:29)
 
 == one row per gate (own GATE line):
   ROCKDARK         | PASS
@@ -110,9 +112,12 @@ a0-hp3-5 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp3, A0's laptop-test 
   COMMITHYGIENE    | PASS
   COOKRETRY        | PASS
   BUILT            | PASS
-  DERIVED          | -
+  DERIVED          | FAIL (shard 17/18 FAIL; 17 shard(s) PASS)
 
 == every FAIL row, word for word:
+--- DERIVED: FAIL (shard 17/18 FAIL; 17 shard(s) PASS)
+       s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+    FAIL list:106 Spitfire (WIP)
 
 OOM kills since the container restart: 3
   [ 7031.819795] Memory cgroup out of memory: Killed process 23669 (node) total-vm:57949920kB, anon-rss:4661668kB, file-rss:33548kB, shmem-rss:0kB, UID:0 pgtables:34128kB oom_score_adj:0
