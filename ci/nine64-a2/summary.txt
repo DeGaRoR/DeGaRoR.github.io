@@ -1,0 +1,33 @@
+DONE — nine64-a2, ref d39611a2072aa77f9f3200e63b07512f40832be7 (as committed, no build). 6 gates (15 jobs: NINESTRIPS has 10 shards).
+Counts by GATE line: 4 PASS (ONEWAYLAND, COMMITHYGIENE, BUILT, APSIMTIME*), 2 FAIL (NINESTRIPS: 1 shard of 10; ENGTORQUE), 0 no verdict.
+Counted by run_gates' own summary: 3 PASS, 3 FAIL (NINESTRIPS, APSIMTIME, ENGTORQUE).
+
+* APSIMTIME: the RUNNER and the GATE LINE DISAGREE. The gate exits 0 and prints
+  "GATE APSIMTIME PASS: circuit fast vs slow dPos 0.00e+0 m, dCtl 0.00e+0, phases same; stand-taxi-lineup fast vs slow dPos 0.00e+0 m, dCtl 0.00e+0, phases same (TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB); mutant (wall dt) dPos 225.6 m, phases differ; static clean"
+  That line has no colon after the id ("GATE APSIMTIME PASS:" where the usual form is "GATE APSIMTIME: PASS"), yet run_gates' summary has "APSIMTIME FAIL 445.5 s".
+  It looks like the runner doesn't read that line's form, so the gate's line needs its "GATE <ID>: PASS" form fixed. By its own line the gate PASSes; the battery is red on it as it stands.
+
+gate           | verdict (from each GATE line; one row per shard)
+ONEWAYLAND     | PASS
+NINESTRIPS     | PASS
+NINESTRIPS     | PASS
+NINESTRIPS     | PASS
+NINESTRIPS     | PASS
+NINESTRIPS     | FAIL (1)
+NINESTRIPS     | PASS
+NINESTRIPS     | PASS
+NINESTRIPS     | PASS
+NINESTRIPS     | PASS
+NINESTRIPS     | PASS
+COMMITHYGIENE  | PASS
+ENGTORQUE      | FAIL (2)
+BUILT          | PASS
+APSIMTIME      | PASS by its line "GATE APSIMTIME PASS: ..." (non-standard form; run_gates summary: FAIL)
+
+Every FAIL row, word for word (gate: row):
+NINESTRIPS: stol w16: FAIL w16 > w16              261 s | dep: turned 0 deg, roll 66.7 m in, lift-off 115.4 m | final 1392.2 m / 708.6 m, clear 18.3 m (ground) | td sink -1.2 m/s, 18.2 m/s, run 73 m, off -0.4 m | fuel 209.2 L | FAULTS off-strip (the take-off roll left w16's box) |  (409 s)
+NINESTRIPS:   FAIL stol w16 8/70 a: it stands on the strip or at its stand  (183 of 176 m, -0.3 m across)
+ENGTORQUE: FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
+ENGTORQUE: FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
+
+Totals (run_gates): total 2336.4 s, wall 6368.0 s (jobs 2), BATTERY: FAIL, exit 1.
