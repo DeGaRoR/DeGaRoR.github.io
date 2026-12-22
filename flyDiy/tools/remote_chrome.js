@@ -3,8 +3,8 @@
 //
 // Behind ONE switch, FLYDIY_REMOTE_CHROME=<host:port> (e.g. 192.168.68.106:9223, the 1060 desktop's Chrome, started by the user
 // with --remote-debugging-port and its own profile). Unset: nothing here runs and page_rig.js / plane_shot.js are unchanged.
-// Set: the rig does NOT spawn a Chrome. It serves the repo on this box with _serve.js on FLYDIY_REMOTE_PORT (default 8126,
-// every interface), opens ITS OWN tab on the remote (/json/new), drives it, and at the end closes ONLY that tab - and never
+// Set: the rig does NOT spawn a Chrome. It serves the repo on this box with _serve.js on FLYDIY_REMOTE_PORT (default 8126 for the 1060,
+// every interface; 8127 for the HP at .108), opens ITS OWN tab on the remote (/json/new), drives it, and at the end closes ONLY that tab - and never
 // the last one (closing a Chrome's last tab quits it: the user would have to relaunch it, 22 Dec on the HP). Never
 // Browser.close, never a kill. A "Leave site?" dialog on that tab is accepted (the remote tab holds only the rig's own page).
 //
@@ -20,7 +20,8 @@ const fs = require('fs'), path = require('path'), os = require('os');
 
 const REMOTE = (process.env.FLYDIY_REMOTE_CHROME || '').trim();
 const LAN_HOST = (process.env.FLYDIY_REMOTE_HOST || '192.168.68.105').trim();
-const PORT = +(process.env.FLYDIY_REMOTE_PORT || 8126);
+// one serving port per remote machine (two remote machines can run at once, each under its own lock): .106 8126, .108 8127
+const PORT = +(process.env.FLYDIY_REMOTE_PORT || ({ '192.168.68.106': 8126, '192.168.68.108': 8127 })[REMOTE.split(':')[0]] || 8128);
 const STALE_MS = 30 * 60 * 1000;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const enabled = () => !!REMOTE;

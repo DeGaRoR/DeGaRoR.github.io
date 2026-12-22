@@ -80,6 +80,16 @@ Read this before you write or arm any rig. It collects every trap that cost a sl
   - Benchmarking or profiling the 1060 by hand: write the lock file first.
 - The origin: a LAN `http://` address is a secure context only if the remote Chrome names it in `--unsafely-treat-insecure-origin-as-secure`. The run logs `isSecureContext`. Without it there is no service worker and no `crypto.subtle`.
 - Numbers from a remote machine compare only with that machine: never with the box, never across builds without a same-day base on the same machine.
+- A remote run's Chrome keeps its profile. Each load first clears the rig's own origin (`Storage.clearDataForOrigin`, only `http://<box>:<port>`), which stands in for a fresh profile.
+- RECIPE: run a gate of YOUR branch on the 1060.
+  - The 8125 server (A0's preview of A0's worktree) is NOT used. A remote run serves the tree it is started from, on 8126.
+  1. In your own worktree, at your built commit, lay the remote tools over it, uncommitted (they are on `origin/claude/a0-remote-gpu` until it lands):
+     `git fetch origin claude/a0-remote-gpu && git checkout FETCH_HEAD -- flyDiy/tools/remote_chrome.js flyDiy/tools/page_rig.js flyDiy/tools/plane_shot.js`
+     First check that your `page_rig.js` / `plane_shot.js` equal master's: `git diff origin/master -- flyDiy/tools/page_rig.js flyDiy/tools/plane_shot.js` is empty.
+  2. Wait for the lock: `cat D:/Dev/flydiy-notes/remote_gpu_1060.lock` is absent. The run would wait for it too, but it would hold a box token while it waits.
+  3. From `flyDiy/`: `CPU_WEIGHT=1 bash D:/Dev/flydiy-notes/cpu_token.sh run <YOUR-LANE>-REMOTE -- env FLYDIY_REMOTE_CHROME=192.168.68.106:9223 node tools/run_gates.js --no-build --jobs=1 --only=BETA`
+  4. Afterwards: `git checkout HEAD -- flyDiy/tools/page_rig.js flyDiy/tools/plane_shot.js && rm flyDiy/tools/remote_chrome.js` (the overlay never goes into your commits).
+  - Reference: BETA on a0a9a5928 (22 Dec) took 83.7 s on the 1060 and 248 s on the box, with the same single red.
 
 ## 6. Results
 - Pictures for the user go to the flydiy-notes evidence folder, never only to Temp. Sent inline.
