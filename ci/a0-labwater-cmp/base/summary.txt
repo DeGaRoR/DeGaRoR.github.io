@@ -1,4 +1,4 @@
-RUNNING a0-labwater-cmp-base
+RUNNING a0-labwater-cmp-base: batch 1 of 1 since 2026-12-22T05:47:13Z
 SKIS (not run yet)
 STOL (not run yet)
 BEAMSIMD (not run yet)
