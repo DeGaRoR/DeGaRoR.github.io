@@ -1,0 +1,55 @@
+pl-k13-b on 0c5de9a36: K3 (default) PASS 1 / FAIL 4 / NO VERDICT 0; K1 (FLYDIY_AEROSTEP=1) PASS 3 / FAIL 2 / NO VERDICT 0
+FAIL
+verdicts only from a gate's own "GATE <ID>: PASS/FAIL" line; a timeout, crash, kill or missing GATE line is NO VERDICT. log.txt holds the whole output of both halves.
+the K1 preload check printed: K1 preload 1
+
+gate | K3 (default) | K1 (FLYDIY_AEROSTEP=1)
+BEAMSIMD | PASS | PASS
+DMGWRECK | FAIL | PASS
+DMGDRIVE | FAIL | PASS
+DMGPAGEW | FAIL | FAIL
+STOL | FAIL | FAIL
+
+K3: GATE LINES, AND EVERY FAIL ROW WORD FOR WORD
+  BEAMSIMD: PASS  (GATE BEAMSIMD: PASS)
+  DMGWRECK: FAIL  (GATE DMGWRECK: FAIL)
+      FAIL  the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 25.4 cm of the 60 fps rest
+  DMGDRIVE: FAIL  (GATE DMGDRIVE: FAIL)
+      FAIL    ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 15.87 cm, one frame of the shaking hub) stops it 4 frame(s) later (the next frame at the latest)
+  DMGPAGEW: FAIL  (GATE DMGPAGEW: FAIL)
+      FAIL  THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear 76 of 120 frames, 119 of 132 samples still open (a loose part's goes with it: app.js brkCage)
+      FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 29 of 120 frames (wants half or more); why {"moved":15,"unposed":0,"event":0,"recs":0,"bind":0,"tear":76,"wall":0,"flip":0}
+  STOL: FAIL  (GATE STOL: FAIL)
+      FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: cub fly, pietenpol fly, tigermoth fly, stearman fly, camel fly, pittsAlike fly, sesqui fly, jodel fly, c172 fly, chinook fly, caravan fly, rv fly, spitfire fly, roadster fly, savannah fly, ul1 fly, floatplane fly, pusherPod fly, motorglider fly, radial fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly, beaver fly
+      FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+      FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+      FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+      FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+      FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+      FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+
+K1: GATE LINES, AND EVERY FAIL ROW WORD FOR WORD
+  BEAMSIMD: PASS  (GATE BEAMSIMD: PASS)
+  DMGWRECK: PASS  (GATE DMGWRECK: PASS)
+  DMGDRIVE: PASS  (GATE DMGDRIVE: PASS)
+  DMGPAGEW: FAIL  (GATE DMGPAGEW: FAIL)
+      FAIL  THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear 55 of 120 frames, 0 of 127 samples still open (a loose part's goes with it: app.js brkCage)
+      FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 49 of 120 frames (wants half or more); why {"moved":16,"unposed":0,"event":0,"recs":0,"bind":0,"tear":55,"wall":0,"flip":0}
+  STOL: FAIL  (GATE STOL: FAIL)
+      FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+
+BY NAME (numbers as #), the gates red in either half: rows only in K3 / only in K1
+  DMGWRECK: in both 0 / only in K3 1 / only in K1 0
+      only in K3: FAIL  the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 25.4 cm of the 60 fps rest
+  DMGDRIVE: in both 0 / only in K3 1 / only in K1 0
+      only in K3: FAIL    ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 15.87 cm, one frame of the shaking hub) stops it 4 frame(s) later (the next frame at the latest)
+  DMGPAGEW: in both 2 / only in K3 0 / only in K1 0
+  STOL: in both 0 / only in K3 7 / only in K1 1
+      only in K3: FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: cub fly, pietenpol fly, tigermoth fly, stearman fly, camel fly, pittsAlike fly, sesqui fly, jodel fly, c172 fly, chinook fly, caravan fly, rv fly, spitfire fly, roadster fly, savannah fly, ul1 fly, floatplane fly, pusherPod fly, motorglider fly, radial fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly, beaver fly
+      only in K3: FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+      only in K3: FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+      only in K3: FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+      only in K3: FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+      only in K3: FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+      only in K3: FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+      only in K1: FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
