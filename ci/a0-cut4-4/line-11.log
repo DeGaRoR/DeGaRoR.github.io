@@ -59,3 +59,10 @@ PASS Super Petrel, battery placed by hand: node = page: n 184/184 nb 845/845 mas
      (REPORT, not judged - the unplaced build's own gap is check 1's) metal Cessna, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: node vs page n 117/117 nb 495/495 mass 1072.980/1065.303 kg, worst 2.08e-1 - FIRST: node 0 (S0BL).m 4.989240149608551 vs 4.981733003089209, carried {"st":0.45,"y":0.5,"x":0.4}, billed on ring 3 (aft fuselage) / page 3 (aft fuselage)
 GATE JOINPARITY: 3 FAIL
 (exit code 1)
+=== COVERBOOT ===
+ok   1 nothing held till after the build threw (WORLD.afterBuildErrs() empty, no 'world: after the build' / 'cover ring:' line)  [0 recorded]
+ok   2 the cover ring's boot block ran to its end (the cliffs' api made) and the stand cards stay off by default (?stands=1 only)  [stand cards off, cliffs made]
+ok   3 the graphics menu reached the ring: GFX.reapply ran once the cover ring was made (G1460)  [1 call(s) after the ring]
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 25096 inst, 203 live cells; rocks' ring 1153 inst, 580 live cells; stand cards none
+GATE COVERBOOT: PASS

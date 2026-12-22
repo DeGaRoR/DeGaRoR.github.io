@@ -1,4 +1,4 @@
-RUNNING (not done)  so far: PASS 89 / FAIL 5 / NO VERDICT 0 / SKIPPED-BROWSER 3 / SKIPPED-TIMING 1
+RUNNING (not done)  so far: PASS 90 / FAIL 5 / NO VERDICT 0 / SKIPPED-BROWSER 3 / SKIPPED-TIMING 1
 JOB a0-cut4-4 on 4320f7a86ee187261baa56f78bc0d87eb6ba392f (HEAD checked), runner WORKER-7e. Withheld: PHONETAP, PRECISE, DMGGLASS, SOFTGPU, IMPSHARE (SKIPPED-BROWSER), BENCHTIME (SKIPPED-TIMING). Commands as run: each "## line" header below.
 
 ## line 1: git fetch -q --depth 1 origin master:refs/remotes/origin/master   # RUNNER: --depth 1 (this worktree is a depth-1 fetch of the SHA; a plain fetch of master would pull its whole history, 6+ GB)
@@ -123,7 +123,7 @@ JOINPARITY FAIL  [GATE JOINPARITY: 3 FAIL]
     FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
     FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
     FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
-COVERBOOT (running / not printed yet)
+COVERBOOT PASS  [GATE COVERBOOT: PASS]
 PHONETAP SKIPPED-BROWSER (withheld by the runner from this line: page_rig.js)
 PRECISE SKIPPED-BROWSER (withheld by the runner from this line: plane_shot.js)
 DMGGLASS SKIPPED-BROWSER (withheld by the runner from this line: require('playwright'))
@@ -157,4 +157,4 @@ DMGGLASS SKIPPED-BROWSER (withheld by the runner from this line: require('playwr
    (not run yet)
 
 REDS FULL 6 DONE
-COUNTS: 89 PASS / 5 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 1 SKIPPED-TIMING
+COUNTS: 90 PASS / 5 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 1 SKIPPED-TIMING
