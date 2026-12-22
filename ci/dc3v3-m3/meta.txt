@@ -8,3 +8,5 @@ HEAD b9fafbf677f9fcfe2038fc0f3a1dc6038607798a, checked
 S3-build: 2026-12-22T05:36:42Z -> 2026-12-22T05:36:45Z exit 0: node flyDiy/tools/build.js
 G1: 2026-12-22T05:36:52Z -> 2026-12-22T05:42:25Z exit 1: node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=PLANELISTS,NEWPLANE,ENGCONFIG,COOL
 end 2026-12-22T05:42:29Z
+build hash (from build.js output): build 05c42ffc920d (496 named inputs), local only, never committed
+times above are UTC; worker WORKER-6e ran genrunner.js from WORKER-6 kit (claude/ci-results-worker6-kit)
