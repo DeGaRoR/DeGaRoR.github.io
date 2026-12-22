@@ -8,3 +8,48 @@
 HEAD fe23faa276a302cfa5542263ba5a3c28e540f516, checked
 
 ##### S2-head exit 0 (2026-12-22T08:03:42Z)
+
+##### G1 (2026-12-22T08:03:50Z): cd /workspace/wt-a0-boathull-c3b && cd flyDiy && G=BOATLAB,HULL,FLOATS,FLOATSCLASSIC,FLOATKIT,FLOATLETTERS,HYDRODYN,HYDRO,SEAPLANE,WATER,WATERRAMP,PIERS,PLANELISTS,COMMITHYGIENE; node tools/run_gates.js --no-build --only=$G --jobs=2 > /tmp/card.txt 2>&1; git show 28eb53644d1633992c9a4fd50a2f758dd4221a6e:flyDiy/tools/_cage_join.js > tools/_cage_join.js && node tools/run_gates.js --no-build --only=$G --jobs=2 > /tmp/master.txt 2>&1; git checkout tools/_cage_join.js; echo CARD; grep -E "^[A-Z0-9-]+ +(PASS|FAIL)|FAIL " /tmp/card.txt; echo MASTER-JOIN; grep -E "^[A-Z0-9-]+ +(PASS|FAIL)|FAIL " /tmp/master.txt
+Updated 1 path from the index
+CARD
+PLANELISTS PASS     6.2 s
+BOATLAB   PASS   376.4 s
+COMMITHYGIENE PASS     1.0 s
+FLOATKIT  PASS    59.5 s
+WATERRAMP PASS    83.4 s
+PIERS     PASS     9.0 s
+HYDRODYN  PASS   166.6 s
+WATER     PASS    11.6 s
+FLOATS    PASS    43.6 s
+HULL      PASS    73.2 s
+FLOATSCLASSIC PASS    60.5 s
+FLOATLETTERS PASS     0.0 s
+SEAPLANE  PASS   255.9 s
+HYDRO     PASS     6.6 s
+MASTER-JOIN
+  FAIL aftBlade: B4 the drawn keel +59.2 cm from the keel the water floats (median of 53 stations, p10 +57.3, p90 +116.0; within 3 cm)
+  FAIL seawind: B4 the drawn keel +64.6 cm from the keel the water floats (median of 54 stations, p10 +63.3, p90 +137.1; OPEN WS-502, held within 8 cm: the drawn keel stands ~6 cm over the floated keel (master +64.6 cm): the join calibrates on its own frame, 7.4 kg lighter than the game def, its CG 5 cm aft and 5 cm up - WS-504)
+  FAIL pylonTractor: B4 the drawn keel +59.5 cm from the keel the water floats (median of 60 stations, p10 +59.0, p90 +131.1; within 3 cm)
+  FAIL be103: B4 the drawn keel +59.3 cm from the keel the water floats (median of 53 stations, p10 +58.2, p90 +105.1; within 3 cm)
+  FAIL tandem: B4 the drawn keel +59.3 cm from the keel the water floats (median of 53 stations, p10 +58.6, p90 +105.6; within 3 cm)
+  FAIL rodBoat: B4 the drawn keel +58.9 cm from the keel the water floats (median of 38 stations, p10 +58.0, p90 +65.8; within 3 cm)
+  FAIL twoStep: B4 the drawn keel +59.3 cm from the keel the water floats (median of 55 stations, p10 +56.4, p90 +140.3; within 3 cm)
+  FAIL fourBare: B4 the drawn keel +59.4 cm from the keel the water floats (median of 56 stations, p10 +58.7, p90 +124.2; within 3 cm)
+  FAIL pushAft: B4 the drawn keel +59.2 cm from the keel the water floats (median of 22 stations, p10 +57.5, p90 +59.5; within 3 cm)
+PLANELISTS PASS     7.7 s
+BOATLAB   FAIL   384.0 s
+COMMITHYGIENE PASS     1.1 s
+FLOATKIT  PASS    69.9 s
+WATERRAMP PASS    87.7 s
+PIERS     PASS     9.8 s
+HYDRODYN  PASS   197.3 s
+WATER     PASS    14.5 s
+FLOATS    PASS    52.4 s
+HULL      PASS    90.0 s
+FLOATSCLASSIC PASS    72.6 s
+FLOATLETTERS PASS     0.1 s
+SEAPLANE  PASS   266.6 s
+HYDRO     PASS     9.7 s
+BATTERY: FAIL — never deliver red.
+
+##### G1 exit 0 (2026-12-22T08:24:54Z)

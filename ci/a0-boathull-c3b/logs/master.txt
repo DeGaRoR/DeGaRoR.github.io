@@ -1,0 +1,195 @@
+[run_gates] 0/14 jobs done · running BOATLAB 30 s, SEAPLANE 30 s
+[run_gates] 0/14 jobs done · running BOATLAB 60 s, SEAPLANE 60 s
+[run_gates] 0/14 jobs done · running BOATLAB 90 s, SEAPLANE 90 s
+[run_gates] 0/14 jobs done · running BOATLAB 120 s, SEAPLANE 120 s
+[run_gates] 0/14 jobs done · running BOATLAB 150 s, SEAPLANE 150 s
+[run_gates] 0/14 jobs done · running BOATLAB 180 s, SEAPLANE 180 s
+[run_gates] 0/14 jobs done · running BOATLAB 210 s, SEAPLANE 210 s
+[run_gates] 0/14 jobs done · running BOATLAB 240 s, SEAPLANE 240 s
+[run_gates] 1/14 jobs done · running BOATLAB 270 s, HYDRODYN 4 s
+[run_gates] 1/14 jobs done · running BOATLAB 300 s, HYDRODYN 34 s
+[run_gates] 1/14 jobs done · running BOATLAB 330 s, HYDRODYN 64 s
+[run_gates] 1/14 jobs done · running BOATLAB 360 s, HYDRODYN 94 s
+[run_gates] 2/14 jobs done · running HYDRODYN 124 s, WATERRAMP 6 s
+[run_gates] 2/14 jobs done · running HYDRODYN 154 s, WATERRAMP 36 s
+[run_gates] 2/14 jobs done · running HYDRODYN 184 s, WATERRAMP 66 s
+[run_gates] 4/14 jobs done · running HULL 17 s, FLOATSCLASSIC 9 s
+[run_gates] 4/14 jobs done · running HULL 47 s, FLOATSCLASSIC 39 s
+[run_gates] 4/14 jobs done · running HULL 77 s, FLOATSCLASSIC 69 s
+[run_gates] 6/14 jobs done · running FLOATKIT 26 s, FLOATS 17 s
+[run_gates] 6/14 jobs done · running FLOATKIT 56 s, FLOATS 47 s
+[run_gates] 11/14 jobs done · running PLANELISTS 6 s, COMMITHYGIENE 0 s
+=== PLANELISTS ===
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== BOATLAB ===
+L1 the list
+  ok   the boat lab holds 9 rows (9 cards)
+  ok   aftBlade: row 114 "Boat lab: Aft blade pusher", named and noted uncertified
+  ok   seawind: row 115 "Boat lab: Fin tractor on tip floats", named and noted uncertified
+  ok   pylonTractor: row 116 "Boat lab: Pylon tractor", named and noted uncertified
+  ok   be103: row 117 "Boat lab: Twin on the hull", named and noted uncertified
+  ok   tandem: row 118 "Boat lab: Tandem pylon push-pull", named and noted uncertified
+  ok   rodBoat: row 119 "Boat lab: Rod boat", named and noted uncertified
+  ok   twoStep: row 120 "Boat lab: Two-step hull", named and noted uncertified
+  ok   fourBare: row 121 "Boat lab: Four bare engines", named and noted uncertified
+  ok   pushAft: row 122 "Boat lab: Twin-boom pusher", named and noted uncertified
+L2 never on the beta
+  ok   no boatlab row on official_planes.json
+  ok   the normal game's classes hold it: ['reproduction', 'story', 'original', 'wip', 'boatlab']
+  ok   planeLists found in garage.js
+  ok   /flyDiy/dev.html?beta=1 (dev): 0 boat lab rows of 36 (want 0)
+  ok   /flyDiy/index.html?beta=1: 0 boat lab rows of 36 (want 0)
+  ok   /flyDiy/index.html: 9 boat lab rows of 53 (want 9)
+  ok   /flyDiy/dev.html (dev): 9 boat lab rows of 115 (want 9)
+card aftBlade
+  ok   aftBlade: B1 loads, joins, 0 error lines
+  ok   aftBlade: B2 the joined spec is finite
+  ok   aftBlade: B2 built, 137 finite nodes, 783 kg
+  ok   aftBlade: B3 upright (up axis 1.00)
+  ok   aftBlade: B3 the water carries it (lift/weight 1.002)
+  ok   aftBlade: B3 deck 0.40 m over the water, roll 2.3 deg
+  ok   aftBlade: B3 the propellers stay dry
+card seawind
+  ok   seawind: B1 loads, joins, 0 error lines
+  ok   seawind: B2 the joined spec is finite
+  ok   seawind: B2 built, 144 finite nodes, 849 kg
+  ok   seawind: B3 upright (up axis 1.00)
+  ok   seawind: B3 the water carries it (lift/weight 1.004)
+  ok   seawind: B3 deck 0.50 m over the water, roll 2.7 deg
+  ok   seawind: B3 the propellers stay dry
+card pylonTractor
+  ok   pylonTractor: B1 loads, joins, 0 error lines
+  ok   pylonTractor: B2 the joined spec is finite
+  ok   pylonTractor: B2 built, 133 finite nodes, 913 kg
+  ok   pylonTractor: B3 upright (up axis 1.00)
+  ok   pylonTractor: B3 the water carries it (lift/weight 0.998)
+  ok   pylonTractor: B3 deck 0.30 m over the water, roll 2.4 deg
+  ok   pylonTractor: B3 the propellers stay dry
+card be103
+  ok   be103: B1 loads, joins, 0 error lines
+  ok   be103: B2 the joined spec is finite
+  ok   be103: B2 built, 142 finite nodes, 1024 kg
+  ok   be103: B3 upright (up axis 1.00)
+  ok   be103: B3 the water carries it (lift/weight 1.000)
+  ok   be103: B3 deck 0.58 m over the water, roll 0.0 deg
+  ok   be103: B3 the propellers stay dry
+card tandem
+  ok   tandem: B1 loads, joins, 0 error lines
+  ok   tandem: B2 the joined spec is finite
+  ok   tandem: B2 built, 136 finite nodes, 856 kg
+  ok   tandem: B3 upright (up axis 1.00)
+  ok   tandem: B3 the water carries it (lift/weight 0.998)
+  ok   tandem: B3 deck 0.32 m over the water, roll 0.7 deg
+  ok   tandem: B3 the propellers stay dry
+card rodBoat
+  ok   rodBoat: B1 loads, joins, 0 error lines
+  ok   rodBoat: B2 the joined spec is finite
+  ok   rodBoat: B2 built, 133 finite nodes, 754 kg
+  ok   rodBoat: B3 upright (up axis 1.00)
+  ok   rodBoat: B3 the water carries it (lift/weight 1.000)
+  ok   rodBoat: B3 deck 0.40 m over the water, roll 0.4 deg
+  ok   rodBoat: B3 the propellers stay dry
+card twoStep
+  ok   twoStep: B1 loads, joins, 0 error lines
+  ok   twoStep: B2 the joined spec is finite
+  ok   twoStep: B2 built, 133 finite nodes, 912 kg
+  ok   twoStep: B3 upright (up axis 1.00)
+  ok   twoStep: B3 the water carries it (lift/weight 0.998)
+  ok   twoStep: B3 deck 0.36 m over the water, roll 2.3 deg
+  ok   twoStep: B3 the propellers stay dry
+card fourBare
+  ok   fourBare: B1 loads, joins, 0 error lines
+  ok   fourBare: B2 the joined spec is finite
+  ok   fourBare: B2 built, 142 finite nodes, 994 kg
+  ok   fourBare: B3 upright (up axis 1.00)
+  ok   fourBare: B3 the water carries it (lift/weight 1.001)
+  ok   fourBare: B3 deck 0.28 m over the water, roll 1.1 deg
+  ok   fourBare: B3 the propellers stay dry
+card pushAft
+  ok   pushAft: B1 loads, joins, 0 error lines
+  ok   pushAft: B2 the joined spec is finite
+  ok   pushAft: B2 built, 161 finite nodes, 773 kg
+  ok   pushAft: B3 known not to float (up axis -1.00)
+  ok   pushAft: B3 and its card says so: "Prototype, uncertified. One pusher behind the cabin, the tail on twin booms. In the basic test it turns over on the water."
+  FAIL aftBlade: B4 the drawn keel +59.2 cm from the keel the water floats (median of 53 stations, p10 +57.3, p90 +116.0; within 3 cm)
+  FAIL seawind: B4 the drawn keel +64.6 cm from the keel the water floats (median of 54 stations, p10 +63.3, p90 +137.1; OPEN WS-502, held within 8 cm: the drawn keel stands ~6 cm over the floated keel (master +64.6 cm): the join calibrates on its own frame, 7.4 kg lighter than the game def, its CG 5 cm aft and 5 cm up - WS-504)
+  FAIL pylonTractor: B4 the drawn keel +59.5 cm from the keel the water floats (median of 60 stations, p10 +59.0, p90 +131.1; within 3 cm)
+  FAIL be103: B4 the drawn keel +59.3 cm from the keel the water floats (median of 53 stations, p10 +58.2, p90 +105.1; within 3 cm)
+  FAIL tandem: B4 the drawn keel +59.3 cm from the keel the water floats (median of 53 stations, p10 +58.6, p90 +105.6; within 3 cm)
+  FAIL rodBoat: B4 the drawn keel +58.9 cm from the keel the water floats (median of 38 stations, p10 +58.0, p90 +65.8; within 3 cm)
+  FAIL twoStep: B4 the drawn keel +59.3 cm from the keel the water floats (median of 55 stations, p10 +56.4, p90 +140.3; within 3 cm)
+  FAIL fourBare: B4 the drawn keel +59.4 cm from the keel the water floats (median of 56 stations, p10 +58.7, p90 +124.2; within 3 cm)
+  FAIL pushAft: B4 the drawn keel +59.2 cm from the keel the water floats (median of 22 stations, p10 +57.5, p90 +59.5; within 3 cm)
+  ok   superpetrel_V4_2: B4 the drawn keel -0.0 cm from the keel the water floats (median of 36 stations, p10 -1.0, p90 +101.2; within 3 cm)
+BOATLAB: 79 ok, 9 failed
+GATE BOATLAB: FAIL
+(exit code 1)
+=== COMMITHYGIENE ===
+note: 8 commit(s) since origin/master (merge-base 28eb53644)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== FLOATKIT ===
+
+FLOATKIT: 21/21 ok
+GATE FLOATKIT: PASS
+=== WATERRAMP ===
+  ok   the amphibian taxis out of the water, up the slope, and stops braked on the platform, every wheel on the deck  (parked at u -8.9 at 21.4 s)
+  ok   upright all the way, nothing broken  (roll 1.6 deg)
+GATE WATERRAMP: PASS
+=== PIERS ===
+  ok   a float wears the library's sets (deck, beam, pile, steel, body)
+  ok   a wharf keeps its flat look
+GATE PIERS: PASS
+=== HYDRODYN ===
+PASS an aft-cabin tank (hull slice 2) in a 5 m/s pancake: its slice slammed to 551 kPa (the tank's breach 400) - holed 2 of 2, flooding 22 %, 22 %
+
+GATE HYDRODYN: PASS
+=== WATER ===
+PASS the ring over a bay takes the lake's rule by the bay's weight - after the 'off' return (the reflections off still pay nothing)
+
+GATE WATER: PASS
+=== FLOATS ===
+PASS an idle taxi 20 s after the touch: 2.9 m/s (bound 5)
+
+GATE FLOATS: PASS
+=== HULL ===
+PASS the run holds its line: heading swing 0.8 deg (bound 30), roll 11.0 deg (bound 15)
+
+GATE HULL: PASS
+=== FLOATSCLASSIC ===
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,993 cr), the same rows as an EDO 15,600 (17,674 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+=== FLOATLETTERS ===
+12 checks
+GATE FLOATLETTERS: PASS
+=== SEAPLANE ===
+PASS the track within 1.1 m (bound 10)
+
+GATE SEAPLANE: PASS
+=== HYDRO ===
+A0 sweep riverCells: 4824 >= 2924 >= 1953
+hydro: 528 reaches | 175.8 km | 365 lakes (28168 cells) | bake 897 ms | 14 checks, 0 failed
+GATE HYDRO: PASS
+
+──────── summary ────────
+PLANELISTS PASS     7.7 s
+BOATLAB   FAIL   384.0 s
+COMMITHYGIENE PASS     1.1 s
+FLOATKIT  PASS    69.9 s
+WATERRAMP PASS    87.7 s
+PIERS     PASS     9.8 s
+HYDRODYN  PASS   197.3 s
+WATER     PASS    14.5 s
+FLOATS    PASS    52.4 s
+HULL      PASS    90.0 s
+FLOATSCLASSIC PASS    72.6 s
+FLOATLETTERS PASS     0.1 s
+SEAPLANE  PASS   266.6 s
+HYDRO     PASS     9.7 s
+total           1263.4 s
+wall             631.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

@@ -1,0 +1,96 @@
+[run_gates] 0/14 jobs done · running SEAPLANE 30 s, BOATLAB 30 s
+[run_gates] 0/14 jobs done · running SEAPLANE 60 s, BOATLAB 60 s
+[run_gates] 0/14 jobs done · running SEAPLANE 90 s, BOATLAB 90 s
+[run_gates] 0/14 jobs done · running SEAPLANE 120 s, BOATLAB 120 s
+[run_gates] 0/14 jobs done · running SEAPLANE 150 s, BOATLAB 150 s
+[run_gates] 0/14 jobs done · running SEAPLANE 180 s, BOATLAB 180 s
+[run_gates] 0/14 jobs done · running SEAPLANE 210 s, BOATLAB 210 s
+[run_gates] 0/14 jobs done · running SEAPLANE 240 s, BOATLAB 240 s
+[run_gates] 1/14 jobs done · running BOATLAB 270 s, HULL 14 s
+[run_gates] 1/14 jobs done · running BOATLAB 300 s, HULL 44 s
+[run_gates] 2/14 jobs done · running BOATLAB 330 s, FLOATS 1 s
+[run_gates] 2/14 jobs done · running BOATLAB 360 s, FLOATS 31 s
+[run_gates] 4/14 jobs done · running WATERRAMP 18 s, FLOATSCLASSIC 14 s
+[run_gates] 4/14 jobs done · running WATERRAMP 48 s, FLOATSCLASSIC 44 s
+[run_gates] 5/14 jobs done · running WATERRAMP 78 s, FLOATKIT 13 s
+[run_gates] 7/14 jobs done · running FLOATKIT 43 s, HYDRODYN 15 s
+[run_gates] 9/14 jobs done · running HYDRODYN 45 s, HYDRO 2 s
+=== PLANELISTS ===
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== BOATLAB ===
+  ok   superpetrel_V4_2: B4 the drawn keel -0.0 cm from the keel the water floats (median of 36 stations, p10 -1.0, p90 +101.2; within 3 cm)
+BOATLAB: 88 ok, 0 failed
+GATE BOATLAB: PASS
+=== COMMITHYGIENE ===
+note: 8 commit(s) since origin/master (merge-base 28eb53644)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== FLOATKIT ===
+
+FLOATKIT: 21/21 ok
+GATE FLOATKIT: PASS
+=== WATERRAMP ===
+  ok   the amphibian taxis out of the water, up the slope, and stops braked on the platform, every wheel on the deck  (parked at u -8.9 at 21.4 s)
+  ok   upright all the way, nothing broken  (roll 1.6 deg)
+GATE WATERRAMP: PASS
+=== PIERS ===
+  ok   a float wears the library's sets (deck, beam, pile, steel, body)
+  ok   a wharf keeps its flat look
+GATE PIERS: PASS
+[run_gates] 13/14 jobs done · running HYDRODYN 75 s
+[run_gates] 13/14 jobs done · running HYDRODYN 105 s
+[run_gates] 13/14 jobs done · running HYDRODYN 135 s
+[run_gates] 13/14 jobs done · running HYDRODYN 165 s
+=== HYDRODYN ===
+PASS an aft-cabin tank (hull slice 2) in a 5 m/s pancake: its slice slammed to 551 kPa (the tank's breach 400) - holed 2 of 2, flooding 22 %, 22 %
+
+GATE HYDRODYN: PASS
+=== WATER ===
+PASS the ring over a bay takes the lake's rule by the bay's weight - after the 'off' return (the reflections off still pay nothing)
+
+GATE WATER: PASS
+=== FLOATS ===
+PASS an idle taxi 20 s after the touch: 2.9 m/s (bound 5)
+
+GATE FLOATS: PASS
+=== HULL ===
+PASS the run holds its line: heading swing 0.8 deg (bound 30), roll 11.0 deg (bound 15)
+
+GATE HULL: PASS
+=== FLOATSCLASSIC ===
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,993 cr), the same rows as an EDO 15,600 (17,674 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+=== FLOATLETTERS ===
+12 checks
+GATE FLOATLETTERS: PASS
+=== SEAPLANE ===
+PASS the track within 1.1 m (bound 10)
+
+GATE SEAPLANE: PASS
+=== HYDRO ===
+A0 sweep riverCells: 4824 >= 2924 >= 1953
+hydro: 528 reaches | 175.8 km | 365 lakes (28168 cells) | bake 618 ms | 14 checks, 0 failed
+GATE HYDRO: PASS
+
+──────── summary ────────
+PLANELISTS PASS     6.2 s
+BOATLAB   PASS   376.4 s
+COMMITHYGIENE PASS     1.0 s
+FLOATKIT  PASS    59.5 s
+WATERRAMP PASS    83.4 s
+PIERS     PASS     9.0 s
+HYDRODYN  PASS   166.6 s
+WATER     PASS    11.6 s
+FLOATS    PASS    43.6 s
+HULL      PASS    73.2 s
+FLOATSCLASSIC PASS    60.5 s
+FLOATLETTERS PASS     0.0 s
+SEAPLANE  PASS   255.9 s
+HYDRO     PASS     6.6 s
+total           1153.5 s
+wall             631.7 s  (jobs 2)
+
+BATTERY: PASS
