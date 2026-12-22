@@ -1,0 +1,3 @@
+build exit 0
+1
+V7 K2.0 C1 P1 D1.0 exit 1 |   FAIL a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out|  FAIL bow: it stays upright (the worst roll 32.6 deg, < 20)|  FAIL bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float'|  FAIL bow: the lower wing passes over the deck at its own height, it is not lifted onto i|  FAIL bow: it bumps, it does not ride up (the CG rises 0.26 m at the most, < 0.15; back o|  FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float|  FAIL beam: the lower wing passes over the deck at its own height, it is not lifted onto | wall: 1.46 m/s into / off
