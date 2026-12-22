@@ -1,0 +1,1 @@
+### SKIPPED-BROWSER on both sides: BETA (tools/_beta_check.js boots the real garage through tools/plane_shot.js = headless Chromium). The command is run as given otherwise: node tools/run_gates.js --only=PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (no --no-build: run_gates builds, uncommitted).
