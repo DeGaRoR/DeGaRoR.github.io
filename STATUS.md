@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T18:24:58Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 8.98 7.40 6.80
+- State: ALIVE. Updated: 2026-12-22T18:25:10Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 8.36 7.32 6.78
 
 ## Running now (here)
 - deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, side by side, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 each (run_gates builds) -> claude/ci-results-deform-bt1-five
@@ -42,11 +42,8 @@
 ## Not run (already landed elsewhere)
 - dc3v3-pics (A0): WORKER-7 pushed complete results on the SAME SHA a7ba2a271 at 08:48Z (claude/ci-results-dc3v3-pics: PLANELISTS PASS, MEDIA FAIL, PLANEFICHE PASS, BETA SKIPPED-BROWSER). "Whichever lands first": not re-run here, no -pics2. Say so if a second run is wanted (BETA would be SKIPPED-BROWSER here too).
 
-## Running on helper cloud sessions (spawned by WORKER-10: 5 of the 5 allowed; no more will be spawned)
-- roster-base P1 -> claude/ci-results-roster-base-p1
-- roster-base P2 (since 07:36Z) -> claude/ci-results-roster-base-p2
-  (P4 DERIVED is done -> claude/ci-results-roster-base-p4; all four merged into claude/ci-results-roster-base at the end)
-- three helpers (CARD, labend-base, cert-c) are done and declined further jobs (their brief was one job); their jobs came back to the local queue.
+## Helper cloud sessions (spawned by WORKER-10: 5 of the 5 allowed; no more will be spawned)
+- all 5 are done: roster-base P1 and P2 (merged into claude/ci-results-roster-base), CARD, labend-base, cert-c. Every new 'helper' job is run here by WORKER-10 itself.
 
 ## Still waiting for their text
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
