@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 07:25Z
+# WORKER-2 status, 2026-12-22 08:06Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -628,6 +628,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-slope-2 DROPPED before it ran (A0 Integration: a0-slope-2b ran green on WORKER-1); reds-hp3t-k3 now after labend-4
 - pilotreds-3-pilot DROPPED before it ran; pilotreds-4-pilot (RADIALDIV fix) on 14a735fb3 in its place
 - baron-3 updated before it ran: LINE A now ad364268e (Livery); B unchanged
+- labend-4 and nine63-b DROPPED unrun (Pilot: replaced by nine64-b); nine64-b in labend-4's slot after skis-b1: 19 gates on d39611a20, built as committed
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -637,13 +638,12 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 3 | baron-2 |  |
 | 4 | cc2-b |  |
 | 5 | dc3v3-n |  |
-| 6 | labend-4 |  |
-| 7 | nine63-b |  |
-| 8 | pilotreds-4-pilot |  |
-| 9 | pl-lite-g1 |  |
-| 10 | pl-ws458-g1 |  |
-| 11 | rg-treerows-5 |  |
-| 12 | skis-b1 |  |
+| 6 | nine64-b |  |
+| 7 | pilotreds-4-pilot |  |
+| 8 | pl-lite-g1 |  |
+| 9 | pl-ws458-g1 |  |
+| 10 | rg-treerows-5 |  |
+| 11 | skis-b1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
