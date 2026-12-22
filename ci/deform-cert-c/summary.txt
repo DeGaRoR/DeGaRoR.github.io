@@ -35,14 +35,29 @@ CONTACT: FAIL   [GATE CONTACT: FAIL]
 TAILCAP: FAIL   [GATE TAILCAP: FAIL]
     FAIL petrel         189 stressed-skin tail members: capped 4 (tension 0, compression 4), worst ask 1.19x its section (660, elevUpDuL/rudLA); unconverged solves refused: 1 (rudRA)
 
-# CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNSIM,WILGAGEAR,DMGFPS,REALBAND,STABILATOR,DMGDAMP,DMGFALL,ENGINELESS   (exit=running)
-DESIGNSIM: RUNNING
-WILGAGEAR: RUNNING
-DMGFPS: RUNNING
-REALBAND: RUNNING
-STABILATOR: RUNNING
-DMGDAMP: RUNNING
-DMGFALL: RUNNING
-ENGINELESS: RUNNING
+# CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNSIM,WILGAGEAR,DMGFPS,REALBAND,STABILATOR,DMGDAMP,DMGFALL,ENGINELESS   (exit=1)
+DESIGNSIM: FAIL   [GATE DESIGNSIM: FAIL]
+      FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+      FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0170 /s (bank doubling stable vs 40.8 s)
+WILGAGEAR: PASS   [GATE WILGAGEAR: PASS]
+DMGFPS: PASS   [GATE DMGFPS: PASS]
+REALBAND: FAIL   [GATE REALBAND: FAIL]
+      FAIL dc3r moved, the core changed (3fce445188586285 -> 5b5f32792332d113): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63659
+      FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.62604; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+      FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+STABILATOR: PASS   [GATE STABILATOR: PASS]
+DMGDAMP: PASS   [GATE DMGDAMP: PASS]
+DMGFALL: PASS   [GATE DMGFALL: PASS]
+ENGINELESS: PASS   [GATE ENGINELESS: PASS]
 
-TOTALS (rows): PASS 8  FAIL 4  NO VERDICT 0  RUNNING/NOT YET 8
+# CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEIGHT,NEWPLANE,DMGPOD,DMGMEMBERS,DMGSKINGPU,SPECFIX,BIPLANE,DMGSKIN   (exit=running)
+WEIGHT: RUNNING
+NEWPLANE: RUNNING
+DMGPOD: RUNNING
+DMGMEMBERS: RUNNING
+DMGSKINGPU: RUNNING
+SPECFIX: RUNNING
+BIPLANE: RUNNING
+DMGSKIN: RUNNING
+
+TOTALS (rows): PASS 14  FAIL 6  NO VERDICT 0  RUNNING/NOT YET 8
