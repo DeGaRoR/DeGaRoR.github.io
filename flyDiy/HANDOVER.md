@@ -322925,3 +322925,14 @@ The checks:
 - BOOTLIFT 'hard': the timeout is 1.5 virtual s and the row counts the watchdog's looks past it. At 1 ms its last resort (five times it) was past at the first look, so any chain over 2 s was lifted. A watchdog made blind turns it red.
 - TOUR, ALTIPORT: the game's day is read from DAY_CLOCK, not 8 kt / 250 deg (1 kt / 131 deg since the user's 4 Dec default). The flights are unchanged; both gates stay red on the pilot's own rows.
 - tools/_mist_default_check.js (on no list): potato and retro have clouds since 4 Dec and take the cloud pass, laptop alone keeps the veil.
+
+
+## QUAD-L1: THE FOUR-ENGINE PLANE NO LONGER S-TURNS ON THE DOWNWIND (20 Dec 2026, REDS, reviewed by * Pilot)
+
+GATE ENGCONFIG 5 was red: the four-engine plane swung +-40 deg at the bank limit for the whole downwind, engine out or not.
+
+- CAUSE: the path-following law (43_pilot.js pathFollow, L1) looked 4 s ahead for every plane, a period of 17.8 s. Four engines out on the wing make a slow roll: 6.15 s to reverse the bank, too close to that period.
+- FIX: l1T, the look-ahead in seconds of ground speed: max(4.0, 3.5 bank reversals a period). A plane that reverses its bank in 5.06 s or less keeps 4.0 exactly: every file in builds/ and tools/fixtures/. Two flown planes change: the four-engine one, and the sesqui as the game joins it (5.37 s, 4.23).
+- THE SESQUI, w2 > w2, expert, calm and 8 kt / 250, with and without: 4 of 4 completed, the same within noise (bank reversals on final 6 -> 5 and 2 -> 0; the touchdown sink within 0.01 m/s). Flown WITHOUT its taxi.
+- NOT FIXED HERE: the joined sesqui under autopilot is STUCK AT HOME'S STAND, on master too (its log: "pivot: a turn of 36 deg the wheels (11.3 m) cannot steer"; full throttle, V 0 for 560 s). Open, * Pilot's.
+- ENGCONFIG stays red on its 4 saved-plane rows (the cards differ from the saved files): one --write after Planes' fuel fix.
