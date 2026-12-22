@@ -9,6 +9,6 @@ UTC end: (still running)
 nproc: 4
 free -g:
                total        used        free      shared  buff/cache   available
-Mem:              15           7           7           0           1           8
+Mem:              15           5           9           0           1          10
 Swap:              0           0           0
 node -v: v22.24.0
