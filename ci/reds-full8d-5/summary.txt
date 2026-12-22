@@ -89,7 +89,45 @@ LIVERY10         PASS       line 4
     GATE LIVERY10: PASS
 BENCHTIME        PASS       line 4
     GATE BENCHTIME: PASS
-line 5: running (not counted yet)
+MAPBAKE          PASS       line 5
+    GATE MAPBAKE: PASS
+GREENGRASS       PASS       line 5
+    GATE GREENGRASS: PASS
+NACELLE          PASS       line 5
+    GATE NACELLE: PASS
+SCENERYED        FAIL       line 5
+    GATE SCENERYED: FAIL (1)
+ONEWAYLAND       PASS       line 5
+    GATE ONEWAYLAND: PASS
+HOTHIGH          PASS       line 5
+    GATE HOTHIGH: PASS
+NEWPLANE-BUILDS  PASS       line 5
+    GATE NEWPLANE-BUILDS: PASS
+WILGAGEAR        PASS       line 5
+    GATE WILGAGEAR: PASS
+DMGPLOUGH        PASS       line 5
+    GATE DMGPLOUGH: PASS
+CANDIDATES       PASS       line 5
+    GATE CANDIDATES: PASS
+DMGTYRE          FAIL       line 5
+    GATE DMGTYRE: FAIL (5)
+    | FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+    | FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+    | FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+    | FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+    | FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+DMGDAMP          FAIL       line 5
+    GATE DMGDAMP: FAIL (4)
+    | FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+    | FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+    | FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+    | FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+PREMRASTER       FAIL       line 5
+    GATE PREMRASTER: FAIL
+    | FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+ROLLSND          PASS       line 5
+    GATE ROLLSND: PASS
+line 6: running (not counted yet)
 
-gate rows so far: PASS 41 / FAIL 1 / NO VERDICT 0 / SKIP 0
+gate rows so far: PASS 51 / FAIL 5 / NO VERDICT 0 / SKIP 0
 DERIVED planes: PASS 0 / FAIL 0 / NO VERDICT 0

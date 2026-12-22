@@ -1,2 +1,573 @@
 ## line 5: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MAPBAKE,GREENGRASS,NACELLE,SCENERYED,ONEWAYLAND,HOTHIGH,NEWPLANE-BUILDS,WILGAGEAR,DMGPLOUGH,CANDIDATES,DMGTYRE,DMGDAMP,PREMRASTER,ROLLSND
 ## start 2026-12-22T12:31:42Z
+[run_gates] 0/14 jobs done · running DMGPLOUGH 30 s
+[run_gates] 0/14 jobs done · running DMGPLOUGH 60 s
+[run_gates] 0/14 jobs done · running DMGPLOUGH 90 s
+[run_gates] 0/14 jobs done · running DMGPLOUGH 120 s
+[run_gates] 1/14 jobs done · running DMGTYRE 10 s
+[run_gates] 1/14 jobs done · running DMGTYRE 40 s
+[run_gates] 1/14 jobs done · running DMGTYRE 70 s
+[run_gates] 1/14 jobs done · running DMGTYRE 100 s
+[run_gates] 1/14 jobs done · running DMGTYRE 130 s
+[run_gates] 2/14 jobs done · running CANDIDATES 20 s, HOTHIGH 20 s
+[run_gates] 2/14 jobs done · running CANDIDATES 50 s, HOTHIGH 50 s
+[run_gates] 2/14 jobs done · running CANDIDATES 80 s, HOTHIGH 80 s
+[run_gates] 2/14 jobs done · running CANDIDATES 110 s, HOTHIGH 110 s
+[run_gates] 3/14 jobs done · running CANDIDATES 140 s, DMGDAMP 8 s
+[run_gates] 3/14 jobs done · running CANDIDATES 170 s, DMGDAMP 38 s
+[run_gates] 3/14 jobs done · running CANDIDATES 200 s, DMGDAMP 68 s
+[run_gates] 3/14 jobs done · running CANDIDATES 230 s, DMGDAMP 98 s
+[run_gates] 5/14 jobs done · running NACELLE 28 s, ROLLSND 8 s
+[run_gates] 5/14 jobs done · running NACELLE 58 s, ROLLSND 38 s
+[run_gates] 6/14 jobs done · running ROLLSND 68 s, WILGAGEAR 19 s
+[run_gates] 6/14 jobs done · running ROLLSND 98 s, WILGAGEAR 49 s
+[run_gates] 7/14 jobs done · running WILGAGEAR 79 s, ONEWAYLAND 25 s
+[run_gates] 7/14 jobs done · running WILGAGEAR 109 s, ONEWAYLAND 55 s
+[run_gates] 7/14 jobs done · running WILGAGEAR 139 s, ONEWAYLAND 85 s
+=== ONEWAYLAND ===
+4680 of 4680 land the named way
+  no way out on the record (the pilot chooses): xw_rough 0 back the way it came, 10 on ahead; w3 0 back the way it came, 10 on ahead; mn_strip 8 back the way it came, 2 on ahead; w12 10 back the way it came, 0 on ahead; w13 2 back the way it came, 8 on ahead; w14 6 back the way it came, 4 on ahead; w15 8 back the way it came, 2 on ahead; w23 8 back the way it came, 2 on ahead; w24 8 back the way it came, 2 on ahead
+  180 of 180 leave by the strip's own way out
+GATE ONEWAYLAND: PASS
+=== NACELLE ===
+A. THE SPEC
+  ok   A the row writes fuselage.hang (true); none without it
+  ok   A the mast's station and chord ride along (0.7, 0.4) and the drawn mast is measured (hangX 1.4203 - 1.8963)
+  ok   A gone under a low wing and when off; clamped on a parasol (0.95, 0.1), a backwards hangX dropped
+B. THE FRAME
+  ok   B high wing: the mast (16 nodes, 0.925 m, 0.214 m chord) - its head tied to the hub's 8 root nodes and in the rod's cluster, its foot on the keel corners
+  ok   B high wing: no other tie from the wing to the cabin's rings (0), no cabane (0), nothing degenerate
+  ok   B high wing: the mast weighs 2.22 kg (2.4 kg/m); the aeroplane 166.1 kg (171.7 on the cabin)
+  ok   B high wing: the mast where the drawn one stands (1.67 - 1.884 m), the wheel under its chord (1.837), its 8 members all on the mast
+  ok   B parasol: the mast (20 nodes, 1.246 m, 0.214 m chord) - its head tied to the hub's 8 root nodes and in the rod's cluster, its foot on the keel corners
+  ok   B parasol: no other tie from the wing to the cabin's rings (0), no cabane (0), nothing degenerate
+  ok   B parasol: the mast weighs 2.99 kg (2.4 kg/m); the aeroplane 167.3 kg (171.9 on the cabin)
+  ok   B parasol: the mast where the drawn one stands (1.67 - 1.884 m), the wheel under its chord (1.837), its 8 members all on the mast
+B2. THE KEEL BEAM
+  ok   B2 the keel beam from the nose's ring to the mast's front (0 - 1.67 m, 2 stations, 2.00 kg), every station on its ring's bottom corners, its end on the mast's foot
+  ok   B2 none without the hanging nacelle
+  ok   B2 the twin keel: two tubes (2 stations a side, 0 - 1.67 m, 1.67 kg), each station on its ring's corners on its side and laddered across, both ends on the mast
+  ok   B2 the twin keel's tubes straight (stations within 0 m of the line; 0.126 m of rake nose to mast, the rings' own sill)
+  ok   B2 the twin and the single beam are the row's two answers
+C. THE AEROPLANE STANDS
+  ok   C high wing: parked 8 s it settles (fastest node 0.156 m/s); the hub held, 2 g more: the nose's keel moves 20.5 mm
+  ok   C parasol: parked 8 s it settles (fastest node 0.231 m/s); the hub held, 2 g more: the nose's keel moves 19.9 mm
+D. THE DRAWING
+  ok   D the pusher on the mast's back face (8.3 mm), the wheel at its middle and the row's offset, under its chord (-60.0 mm, the chord 214); a cabin 0.2 m shorter leaves the mast where it stands (0.0 mm)
+  ok   D the sunk wheel's square cut leaves the rod over it whole (0 rod faces below the rod)
+  ok   D the keel beam drawn straight and level (2 stations) from the cabin's first floor station (3.23 m; its floor 0.081 m under the beam) to the mast's foot (1.56 m, 0.04 into it)
+  ok   D the twin keel drawn: two tubes 0.49 m apart at the window's sill (-0.149 m), straight from the nose (3.376 m) to the mast's front (1.56 m)
+  ok   D high wing: the mast drawn from the wheel's fork (-0.227 m, 0.2 over the keel) up into the wing (0.532), no roof to cut (0)
+  ok   D parasol: the mast drawn (-0.227 to 0.882 m), no cabane strut (null)
+  ok   D without the row: no mast, no cut, the parasol's cabane drawn (8 members)
+GATE NACELLE: PASS
+[run_gates] 8/14 jobs done · running WILGAGEAR 169 s, MAPBAKE 20 s
+=== MAPBAKE ===
+THE BYTES
+  ok   the picture re-bakes byte for byte (718137 B, media/map/jolene_map.fcdb6b74.png)
+  ok   the projection re-bakes byte for byte (media/map/jolene_proj.4a6d9c86.json)
+  ok   map_pack.js names the picture by its content hash (fcdb6b74)
+  ok   map_pack.js is the projection, field for field
+THE RUNWAYS
+  ok   no runway-coloured pixel outside every footprint (0 stray of 12100)
+  ok   every pixel inside a footprint is drawn as a runway (0 holes)
+  ok   w2 (Jolene AFB 02/20, 1757.8 x 15 m concrete, hdg 114.1 deg): 333 px for 183.1 px of true area
+  ok   xw_rough (Jolene AFB 02R/20L, 1000 x 18 m gravel, hdg 114.1 deg): 214 px for 125.0 px of true area
+  ok   HOME (Jolene AFB 13/31, 2325 x 45 m concrete, hdg 41.0 deg): 926 px for 726.6 px of true area
+  ok   w3 (Fishing Village Strip, 542.9 x 18 m gravel, hdg 165.0 deg): 114 px for 67.9 px of true area
+  ok   SEA (Greywater Dock, 1500 x 200 m water, hdg -136.0 deg): 2224 px for 2083.3 px of true area
+  ok   mk_sea (Cedar Harbour Seaplane Base, 1500 x 200 m water, hdg -47.0 deg): 2228 px for 2083.3 px of true area
+  ok   mn_strip (Copperhead Mine Street, 250 x 18 m gravel, hdg -95.0 deg): 56 px for 31.3 px of true area
+  ok   nv_strip (East Point Clearing, 150 x 6 m grass, hdg 105.0 deg): 21 px for 6.3 px of true area
+  ok   tw_ski (Skyline Altiport, 333.7 x 6 m grass, hdg -59.1 deg): 44 px for 13.9 px of true area
+  ok   w5 (Cannery Runway, 310 x 17 m gravel, hdg -162.0 deg): 67 px for 36.6 px of true area
+  ok   w6 (Old Community Runway, 294.4 x 14 m gravel, hdg -179.0 deg): 60 px for 28.6 px of true area
+  ok   w7 (New Community Runway, 1020 x 5 m dirt, hdg 168.0 deg): 122 px for 35.4 px of true area
+  ok   w4 (Mountainside Strip, 216.4 x 8 m gravel, hdg -131.2 deg): 33 px for 12.0 px of true area
+  ok   w8 (Hiking Strip, 390.3 x 15 m dirt, hdg 45.7 deg): 70 px for 40.7 px of true area
+  ok   w1 (Cabin Strip, 383.3 x 18 m gravel, hdg 66.0 deg): 84 px for 47.9 px of true area
+  ok   cb_sea (Cabin Lake, 1383.5 x 150 m water, hdg 71.3 deg): 1573 px for 1441.1 px of true area
+  ok   mt_strip (Ardent Altiport, 210 x 12 m snow, hdg -180.0 deg): 36 px for 17.5 px of true area
+  ok   w9 (Cove Land, 1565.8 x 25 m gravel, hdg -155.6 deg): 402 px for 271.8 px of true area
+  ok   w10 (Cove Sea, 2150 x 24 m water, hdg -139.1 deg): 540 px for 358.3 px of true area
+  ok   w11 (Cabin Lake Meadow, 235.2 x 7 m grass, hdg 82.4 deg): 33 px for 11.4 px of true area
+  ok   w12 (The Ridge, 323.8 x 15 m grass, hdg -89.7 deg): 66 px for 33.7 px of true area
+  ok   w13 (Bear Hilltop, 344.2 x 24 m grass, hdg -46.4 deg): 89 px for 57.4 px of true area
+  ok   w14 (Forest Air Club, 1628.9 x 24 m asphalt, hdg -14.6 deg): 409 px for 271.5 px of true area
+  ok   w15 (Plateau Wild Strip, 746.1 x 42.5 m grass, hdg -10.6 deg): 288 px for 220.2 px of true area
+  ok   w16 (Top of the World Strip, 176.4 x 5 m grass, hdg 64.5 deg): 24 px for 6.1 px of true area
+  ok   w17 (Barely A Strip, 216.6 x 5 m grass, hdg -145.4 deg): 28 px for 7.5 px of true area
+  ok   w18 (Sand Bar, 150.8 x 5 m sand, hdg -54.0 deg): 19 px for 5.2 px of true area
+  ok   w19 (High Lake, 1036.2 x 24 m water, hdg -57.2 deg): 263 px for 172.7 px of true area
+  ok   w20 (Pacific Airfield, 1334.7 x 30 m asphalt, hdg -120.5 deg): 394 px for 278.1 px of true area
+  ok   w21 (Pacific Airfield Gravel, 1001.7 x 40 m sand, hdg -120.5 deg): 367 px for 278.3 px of true area
+  ok   w22 (Long Lake, 2126.7 x 60 m water, hdg -10.7 deg): 1071 px for 886.1 px of true area
+  ok   w23 (Glider Field, 377.8 x 5 m grass, hdg 96.6 deg): 45 px for 13.1 px of true area
+  ok   w24 (Deer's Bar, 247.5 x 5 m grass, hdg -1.0 deg): 21 px for 8.6 px of true area
+  ok   the 33 runways are in the projection (w2, xw_rough, HOME, w3, SEA, mk_sea, mn_strip, nv_strip, tw_ski, w5, w6, w7, w4, w8, w1, cb_sea, mt_strip, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24)
+THE BUDGET
+  ok   the picture 701 KB <= 2048 KB
+  ok   the projection 129.0 KB <= 130 KB
+  ok   phone-safe: 2167 x 2834 px, 23.4 MB decoded
+  ok   media/map/ holds the three files the pack names (jolene_art.1b6f317e.jpg, jolene_map.fcdb6b74.png, jolene_proj.4a6d9c86.json)
+THE PROJECTION
+  ok   every aerodrome and plot is on the picture
+  ok   the frame is the picture (12 m/px)
+  ok   the frame states its rule: px = (x - x0) / mpp, py = (z - z0) / mpp; north up (-z is north); the grid labels are km from the world origin (north positive)
+THE PAINTING (the screen's picture: the user's AI map)
+  ok   the shipped painting is the committed source's bytes (futureDesigns/game/map-mock/map_ai2.jpg -> media/map/jolene_art.1b6f317e.jpg)
+  ok   named by its content hash (1b6f317e, 936836 B)
+  ok   its frame is the projection's exactly: 2167 x 2834 px = 2167 x 2834 at 12 m/px from (-11000, -27000)
+  ok   its budget: 915 KB <= 2048 KB, 23.4 MB decoded
+  ok   the sea at its edge for the seamless backdrop: #004279
+  ok   the wildlife hotspots are the record's 22 animal objects (positions, counts), labelled by the animal registry, all on the picture
+  ok   the places of interest are the record's sites (+ the summit): Cedar Harbour, the mine, the lodge, the cannery, Mount Ardent
+THE INFRASTRUCTURE (G2435: the roads, zones, houses, site footprints, the tramway the screen draws)
+  ok   every road of the record is drawn (138 of 138, in the record's order)
+  ok   each road's class (paved / gravel / track), width and main flag are the record's
+  ok   every road's 3 zoom bands are integer px polylines
+  ok   every road point (the record's, smoothed as compose smooths it) within 1 px of the formula on its finest band: worst 0.65 px
+  ok   each coarser band within its tolerance (+ the rounding): 3.01 <= 3.71, 0.99 <= 1.71, 0.65 <= 0.96 px
+  ok   every settlement zone of the record is drawn (16: 9 residential, 1 commercial, 2 industrial, 2 harbour, 2 park; forest / clear skipped)
+  ok   every zone vertex within 1 px of the formula: worst 0.71 px
+  ok   a house per plot compose sows (427 of 427: the town kit's and the village's), integers
+  ok   every house within 1 px of its plot's centre: worst 0.69 px
+  ok   every site item's footprint is drawn (195 of 195, 1 mill, 3 cannery, 2 town hall, 1 tram base station, 8 trestle pier)
+  ok   every footprint's centre within 1 px of the formula: worst 0.70 px
+  ok   every link of the record is drawn (tw_l_tram: cable tw_s_valley -> tw_s_summit, 1784 m, 2 lines)
+  ok   the cable's ends and its two stations within 1 px of the formula: worst 0.52 px
+  ok   the labels: the village, Cedar Harbour (for mk_hall), the mill, the cannery (for mk_mw_cannery), Skyline Tramway
+  ok   its budget: 99.4 KB raw <= 100 KB, 27.1 KB gzipped <= 27.5 KB (sha8 e69a8a51)
+  ok   deterministic: the committed infra is the re-bake's, field for field
+SELFTEST (each must go red)
+  ok   red: a runway moved 60 m in the projection
+  ok   red: a runway turned 5 deg
+  ok   red: a byte flipped in the picture
+  ok   red: a picture over the budget
+  ok   red: a painting off the frame (a 2166 px wide JPEG)
+  ok   red: a road nudged 2 px
+  ok   red: a road dropped
+  ok   red: a zone vertex moved 3 px
+  ok   red: a house dropped
+  ok   red: the tram's top station 2 px off
+(41.3 s)
+GATE MAPBAKE: PASS
+=== WILGAGEAR ===
+1. the geometry as researched (GEN_RULES.lever: the Wilga 80 off the Aerofly FS4 model, held to the TCDS)
+  ok    the arm 0.400 m, extended 62 deg below level, full stroke 12 deg (the study §2.2-§3)
+  ok    the wheel travels 270.0 mm on 115.0 mm of strut (the study: 270 / 115 mm)
+  ok    the stroke rises through the whole travel and the linkage toggles 91.5 deg into the swing, 41.5 deg past full stroke (30 at least)
+  ok    the motion ratio falls 0.69 -> 0.29 (the strut sees the wheel's load over it)
+  ok    the host's frame stands the pivot, the horn and the strut's eye on the reference's points (7.9e-17 m)
+  ok    the host stands on the Wilga's 2.83 m track and 500 mm tyres
+2. the static deflection at gross
+  ok    L: at 1009 kg the wheel stands 69.4 mm up from full extension (the study: 70.0 mm +-10), the strut 49.1 mm in
+  ok    R: at 1009 kg the wheel stands 69.9 mm up from full extension (the study: 70.0 mm +-10), the strut 49.3 mm in
+  ok    the charge: 17.3 bar extended, 53.9 bar static on its 45 mm piston (a light oleo's 40-120), stage 2 at 120 bar
+  ok    it stands on its three wheels
+3. a FAR 23.725-style limit drop (the 23.473(d) limit sink 2.53 m/s on this host - the Wilga's own 2.73), no wing lift
+  ok    absorbed without bottoming: the strut 109.2 mm of its 115.0 mm (95 %), its force 38.7 kN at most
+  ok    the reserve drop (1.2 x, 23.727): it bottoms on the steel stop (618 / 635 substeps held) and stands again on its gear, the strut back to 49.1 mm, the arm whole
+4. no pogo after a firm landing (1.5 m/s at 0.8 Vs)
+  ok    the wheels stay on the ground (the longest lift 0 ms, 150 at most)
+  ok    no pogo: after one compression and one rebound the strut turns round 0 times past 1 s (2 at most) and in the last 1.5 s it follows the wing's unloading to 0.3 mm (under 1)
+5. the wheel's path is the trailing arc
+  ok    the axle stays on its circle about the pivot: the arm 0.481 m to 0.0 mm
+  ok    as it rises it moves AFT (trailing: 24 of 24 rising samples)
+  ok    the axle stands where the kinematics put it for the strut's stroke (58 samples, 0.6 mm at worst)
+6. a broken leg drops (damage on, the certificate stamped)
+  ok    each leg is one breakable part (gearL:gear 9, gearR:gear 9, tw:gear 6), no group issue
+  ok    rolling at 15 m/s nothing breaks
+  ok    one joint member let go (AXLEPIL-S0BL): the leg's part comes off, "the landing gear broke"
+  ok    and DROPS: the left tip 2.330 -> -0.002 m (on the ground), the leg 1.689 m away from its fitting
+7. the drawn leg = the physics leg (the game's load chain: the garage draws, the join measures)
+  ok    the Cub with the mains' leg set to the trailing link: the join writes suspension 'lever' and the drawn leg (0 layer errors)
+  ok    the frame stands its pivot, horn and strut eye on the drawn points (6.1e-17 m)
+  ok    the garage turns the drop red when the tyre meets the body at full stroke (a 0.35 m half track: "at full stroke the tyre meets the body (a longer leg, or less swing)") and not on the Cub's own track
+  ok    through a limit drop (72 frames, the strut to 252.8 mm) the drawn arm and horn sit on the physics nodes to 0.4 mm
+7b. the fairing (the user: "an elegant fairing ... that hides a bit of this huge mechanics"; "only a fairing for the leg, not the wheel"; "the little proper cuts so the wheel articulation can move freely")
+  ok    the Cub, tapered: the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 0, 232 cut edges, 65 screws, chord 0.219 -> 0.661 m; plain root)
+  ok    the Cub, tapered: through the whole stroke (13 poses a side, 158704 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 9.0 mm (the arm at 1.00 of the stroke)
+  ok    the Cub, trailing (the default): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 214 cut edges, 80 screws, tube r 0.114 m; plain root)
+  ok    the Cub, trailing (the default): through the whole stroke (13 poses a side, 158704 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.9 mm (the arm at 1.00 of the stroke)
+  ok    the Wilga-class host, tapered: the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 0, 248 cut edges, 67 screws, chord 0.214 -> 0.657 m; plain root)
+  ok    the Wilga-class host, tapered: through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.2 mm (the arm at 1.00 of the stroke)
+  ok    the Wilga-class host, tapered: and the boot still hides the strut's cylinder at rest, above its floor, from either side, ahead and behind (100 % of 122 points; below the floor - its foot and gaiter, bare as on the Wilga - 0 of 338 show)
+  ok    the host, flared: the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 1, 184 cut edges, 91 screws, chord 0.990 -> 0.215 m; plain root)
+  ok    the host, flared: through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 10.4 mm (the arm at 0.25 of the stroke)
+  ok    the host, trailing (the default): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 200 cut edges, 79 screws, tube r 0.101 m; plain root)
+  ok    the host, trailing (the default): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.2 mm (the arm at 1.00 of the stroke)
+  ok    the host, trailing, fitting low (50 deg): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 220 cut edges, 66 screws, tube r 0.103 m; plain root)
+  ok    the host, trailing, fitting low (50 deg): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 7.4 mm (the arm at 1.00 of the stroke)
+  ok    the host, trailing, fitting high (110 deg): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 202 cut edges, 85 screws, tube r 0.101 m; plain root)
+  ok    the host, trailing, fitting high (110 deg): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.5 mm (the arm at 1.00 of the stroke)
+  ok    the host, trailing, the short strut (v1: mount 0.13): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 160 cut edges, 86 screws, tube r 0.109 m; plain root)
+  ok    the host, trailing, the short strut (v1: mount 0.13): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.1 mm (the arm at 0.00 of the stroke)
+  ok    the host, trailing, the mount half-way (0.40): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 200 cut edges, 85 screws, tube r 0.108 m; plain root)
+  ok    the host, trailing, the mount half-way (0.40): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 7.7 mm (the arm at 0.00 of the stroke)
+  ok    the host, trailing, root fitted to the body (lvJoint 1): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 194 cut edges, 86 screws, tube r 0.101 m; root fitted to the skin on 36/36 columns, strip 39 columns, 50 rivets)
+  ok    the host, trailing, root fitted to the body (lvJoint 1): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.2 mm (the arm at 1.00 of the stroke)
+  ok    the Cub, trailing, root fitted to the body (lvJoint 1): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 204 cut edges, 105 screws, tube r 0.114 m; root fitted to the skin on 36/36 columns, strip 39 columns, 76 rivets)
+  ok    the Cub, trailing, root fitted to the body (lvJoint 1): through the whole stroke (13 poses a side, 158704 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.9 mm (the arm at 1.00 of the stroke)
+  ok    the ground: at full stroke on a tyre flat to 0.6 R, level or 10 deg nose-down, every boot stays 78.9 mm or more above it (the least: the host, trailing, fitting low (50 deg))
+  ok    the boot is cached on its inputs and replayed: a second build draws the same 2233 vertices, to the bit
+  ok    clampSpec: a trailing link asking for a spat flies with none, its leg fairing kept (none / fair)
+7c. the strut's mount up the leg (lvTop, a share of the leg - the user: "how far on the leg does the shock mount ... definitely V2"): the default 0.72, the photographs' long strut, and the slider's range
+  ok    the default (0.72): 1.250 m eye to eye, 268.7 mm of stroke, 7.4 / 24.1 bar; stands 67.8 mm deflected (70 +-10); the limit drop (2.53 m/s) on 90 % of its stroke, no bottoming, 3.19 g at the CG
+  ok    mount 0.13: 0.501 m eye to eye, 123.1 mm of stroke, 16.9 / 52.8 bar; stands 68.1 mm deflected (70 +-10); the limit drop (2.53 m/s) on 91 % of its stroke, no bottoming, 4.57 g at the CG
+  ok    mount 0.40: 0.820 m eye to eye, 237.5 mm of stroke, 8.5 / 27.6 bar; stands 67.8 mm deflected (70 +-10); the limit drop (2.53 m/s) on 89 % of its stroke, no bottoming, 3.22 g at the CG
+  ok    mount 0.85: 1.430 m eye to eye, 273.6 mm of stroke, 7.2 / 23.6 bar; stands 67.8 mm deflected (70 +-10); the limit drop (2.53 m/s) on 90 % of its stroke, no bottoming, 3.18 g at the CG
+  ok    the long strut lands softer: 3.19 g against the short strut's 4.57 (its leverage near constant over the stroke; the wheel's 270 mm stays the energy budget)
+  ok    the default: a firm landing (1.5 m/s at 0.8 Vs) does not bounce - 0.00 s off the ground at most
+8. nothing else moved
+  ok    a build without the leg carries no lever key, node or member (its bit-identity: GATE BUILD / JOINPARITY and the study's §8)
+  ok    and its solver runs no oleo pass
+59 ok, 0 failed
+GATE WILGAGEAR: PASS
+=== DMGDAMP ===
+FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+GATE DMGDAMP: FAIL (4)
+(exit code 1)
+=== DMGPLOUGH ===
+LAW (the plough wave G1807 on the rigid bench, FORCED ON: each build's float, the keel 4 deg nose-up at its share of the weight)
+   twin on floats: float L 4.60 m, B 0.64 m; Fn | U m/s | amplitude m | env | tan(alpha_E) | the wave's lift N | its pitching moment N m (+ nose-down)
+      0.00 |  0.00 | 0.000 | 0.00 | 0.00 |      0 |      0
+      0.13 |  0.81 | 0.047 | 1.00 | 0.48 |     36 |    -12
+      0.26 |  1.61 | 0.141 | 1.00 | 0.48 |    169 |    -48
+      0.38 |  2.42 | 0.253 | 1.00 | 0.48 |    253 |   -876
+      0.51 |  3.22 | 0.374 | 1.00 | 0.48 |   2146 |  -4223
+      0.64 |  4.03 | 0.414 | 0.82 | 0.48 |   3495 |  -4459
+      0.77 |  4.84 | 0.287 | 0.45 | 0.48 |   3251 |  -4060
+      0.89 |  5.64 | 0.085 | 0.11 | 0.48 |    933 |  -1112
+      1.02 |  6.45 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.15 |  7.25 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.27 |  8.06 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.40 |  8.87 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.53 |  9.67 | 0.000 | 0.00 | 0.00 |      0 |      0
+PASS twin on floats the shipped default: DEF.kWave 0 (0: OFF)
+PASS twin on floats the generator's float carries kWave 0 (OFF)
+PASS twin on floats at rest (U 0): amplitude 0 m, the forces bit-identical to the wave off: true
+PASS twin on floats a metre over the water at 3 m/s: amplitude 0 m, 0 N
+PASS twin on floats the amplitude peaks at Fn 0.605 (0.4198 m at 3.829 m/s): inside 0.5..0.8
+PASS twin on floats on the step (Fn >= 1: 17 speeds) the wave is 0 m, 0 N, 0 N m
+PASS twin on floats in the displacement regime (0 < Fn < 0.5) the amplitude is positive at every speed (15)
+   Cessna on floats: float L 6.95 m, B 0.68 m; Fn | U m/s | amplitude m | env | tan(alpha_E) | the wave's lift N | its pitching moment N m (+ nose-down)
+      0.00 |  0.00 | 0.000 | 0.00 | 0.00 |      0 |      0
+      0.13 |  0.99 | 0.063 | 1.00 | 0.44 |    -23 |   -105
+      0.25 |  1.98 | 0.187 | 1.00 | 0.44 |   -286 |  -1767
+      0.37 |  2.97 | 0.333 | 1.00 | 0.44 |   -496 |  -4292
+      0.50 |  3.96 | 0.491 | 1.00 | 0.44 |   3201 |  -9784
+      0.62 |  4.95 | 0.561 | 0.86 | 0.44 |   4630 |  -9856
+      0.75 |  5.95 | 0.417 | 0.51 | 0.44 |   4469 | -10430
+      0.87 |  6.94 | 0.151 | 0.15 | 0.44 |   2695 |  -5311
+      1.00 |  7.93 | 0.000 | 0.00 | 0.44 |      2 |     -4
+      1.12 |  8.92 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.25 |  9.91 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.37 | 10.90 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.50 | 11.89 | 0.000 | 0.00 | 0.00 |      0 |      0
+PASS Cessna on floats the shipped default: DEF.kWave 0 (0: OFF)
+PASS Cessna on floats the generator's float carries kWave 0 (OFF)
+PASS Cessna on floats at rest (U 0): amplitude 0 m, the forces bit-identical to the wave off: true
+PASS Cessna on floats a metre over the water at 3 m/s: amplitude 0 m, 0 N
+PASS Cessna on floats the amplitude peaks at Fn 0.592 (0.5635 m at 4.707 m/s): inside 0.5..0.8
+PASS Cessna on floats on the step (Fn >= 1: 16 speeds) the wave is 0 m, 0 N, 0 N m
+PASS Cessna on floats in the displacement regime (0 < Fn < 0.5) the amplitude is positive at every speed (16)
+
+HUMP (the calm take-off, THE PILOT, the SEA lane; the band 8-12 deg nose-up at the hump)
+   twin on floats (as built): hump at 10.0 m/s (C_V 3.98, Fn_L 1.48, R/W 0.079): keel trim 4.1 deg (pitch 4.2); lowest keel trim on the run 0.4 deg at 16.9 m/s; highest before the hump 6.4, over C_V 1.5-4 6.4; lift-off 8.9 s
+   twin on floats (INSTRUMENT: thrust at the nose frame, 0.17 m over the CG): hump at 7.7 m/s (C_V 3.05, Fn_L 1.14, R/W 0.032): keel trim 8.4 deg (pitch 8.6); lowest keel trim on the run 1.6 deg at 16.5 m/s; highest before the hump 8.4, over C_V 1.5-4 8.4; lift-off 7.7 s
+   twin on floats (the plough wave ON, kWave 1): hump at 10.0 m/s (C_V 4.00, Fn_L 1.49, R/W 0.100): keel trim 2.8 deg (pitch 2.8); lowest keel trim on the run 0.5 deg at 16.7 m/s; highest before the hump 13.2, over C_V 1.5-4 9.1; lift-off 9.2 s
+   Cessna on floats (as built): hump at 10.3 m/s (C_V 4.00, Fn_L 1.25, R/W 0.107): keel trim 5.4 deg (pitch 4.3); lowest keel trim on the run 2.2 deg at 1.9 m/s; highest before the hump 7.6, over C_V 1.5-4 7.6; lift-off 24.2 s
+   Cessna on floats (the plough wave ON, kWave 1): hump at 10.3 m/s (C_V 3.99, Fn_L 1.25, R/W 0.108): keel trim 5.4 deg (pitch 4.3); lowest keel trim on the run 2.4 deg at 1.0 m/s; highest before the hump 16.4, over C_V 1.5-4 12.4; lift-off 25.1 s
+PASS Cessna on floats: the bow's highest keel trim over C_V 1.5-4 7.6 deg inside 6-12 (bow-up past a planing hull's least-resistance 4-6 deg, Savitsky 1964; under the porpoising top) - at the resistance maximum 5.4 deg, C_V 4.00
+NOTE Cessna on floats: the recalled tank band 8-12 deg (no load or CG with it): OUTSIDE (5.4 deg at C_V 4.00; the highest over C_V 1.5-4 7.6) - G2032
+PASS Cessna on floats: never nose-down on the run (lowest keel trim 2.2 deg)
+PASS twin on floats with the thrust at the nose frame (INSTRUMENT): lowest keel trim 1.6 deg (> 0), at the hump 8.4 deg: the base's hydro carries the plough's bow-up trim
+OWED twin on floats (as built): keel trim at the hump 4.1 deg, lowest 0.4 deg at 16.9 m/s - its thrust couple (0.57 m over the CG) and the water drag (1.5 m under it) beat the floats' nose-down restoring once the afterbody unwets (HANDOVER G1807-G1809, open question 1)
+NOTE twin on floats with the plough wave ON: lowest keel trim 0.5 deg - the wave's crest on the narrow bow, its trough on the wide forebody ahead of the CG: why it ships OFF
+
+SWEEP (GATE SEAPLANE's crosswind take-off, THE PILOT, the SEA lane; swing from the roll's own heading)
+   twin on floats:  wind | lift-off s | swing deg | |x| m | lowest pitch deg | lowest keel trim deg | skips | class
+      0.0 |    8.9 |    0.9 |    0.5 |    0.0 |    0.4 | 0 | ok
+      0.5 |   10.0 |    1.4 |    0.6 |    0.0 |    0.6 | 1 | ok
+      1.0 |    9.2 |    2.7 |    0.9 |    0.0 |    0.6 | 0 | ok
+      1.5 |    9.1 |    5.6 |    1.5 |   -3.7 |   -0.7 | 1 | ok
+      2.0 |    9.0 |    5.0 |    2.1 |   -2.5 |   -1.0 | 0 | ok
+      2.5 |    9.9 |    5.6 |    2.9 |   -1.8 |   -0.6 | 1 | ok
+      3.0 |   10.2 |    8.0 |    0.4 |   -0.6 |   -0.3 | 1 | ok
+      3.5 |    9.8 |    2.7 |    0.4 |   -0.2 |    0.1 | 0 | ok
+      4.0 |   10.0 |    9.8 |    0.7 |   -1.2 |   -1.0 | 1 | ok
+      4.5 |    9.5 |    8.9 |    0.6 |   -0.8 |   -0.8 | 1 | ok
+      5.0 |   10.0 |   13.7 |    0.7 |   -3.1 |   -1.9 | 1 | ok
+PASS twin on floats: 0-1.5 m/s across clean (DMG-HULL's clean band)
+   twin on floats (INSTRUMENT: thrust at the nose frame):  wind | lift-off s | swing deg | |x| m | lowest pitch deg | lowest keel trim deg | skips | class
+      0.0 |    7.7 |    0.6 |    0.5 |    0.0 |    1.6 | 0 | ok
+      0.5 |    7.6 |    0.4 |    0.1 |    0.0 |    1.6 | 0 | ok
+      1.0 |    7.5 |    1.4 |    0.5 |    0.0 |    1.5 | 0 | ok
+      1.5 |    7.6 |    2.5 |    1.0 |    0.0 |    1.7 | 0 | ok
+      2.0 |    8.4 |    3.6 |    2.0 |    0.0 |    1.8 | 1 | ok
+      2.5 |    7.0 |    4.7 |    1.3 |    0.0 |    1.4 | 0 | ok
+      3.0 |    7.9 |    2.2 |    0.4 |    0.0 |    1.2 | 0 | ok
+      3.5 |    8.2 |    2.8 |    0.5 |    0.0 |    1.6 | 0 | ok
+      4.0 |    8.0 |    3.6 |    0.7 |    0.0 |    0.9 | 0 | ok
+      4.5 |    7.9 |    4.3 |    0.8 |   -0.3 |    0.2 | 0 | ok
+      5.0 |    7.1 |   12.2 |    1.6 |   -9.2 |    1.0 | 1 | ok
+NOTE twin on floats with the thrust at the nose frame: no nose-over at any wind; no yaw loop
+   Cessna on floats:  wind | lift-off s | swing deg | |x| m | lowest pitch deg | lowest keel trim deg | skips | class
+      0.0 |   24.2 |    4.9 |    1.3 |   -0.5 |    2.2 | 0 | ok
+      0.5 |   24.0 |    4.5 |    1.2 |   -0.5 |    2.2 | 0 | ok
+      1.0 |   23.5 |    4.1 |    1.1 |   -0.5 |    2.2 | 0 | ok
+      1.5 |   23.2 |    3.3 |    1.1 |   -0.5 |    2.4 | 0 | ok
+      2.0 |   23.6 |    2.8 |    1.1 |   -0.5 |    2.2 | 0 | ok
+      2.5 |   21.3 |    2.5 |    1.1 |   -0.5 |    2.3 | 3 | ok
+      3.0 |   20.9 |    2.5 |    1.2 |   -2.5 |    2.0 | 4 | ok
+      3.5 |   22.9 |    2.4 |    1.0 |   -0.5 |    2.0 | 2 | ok
+      4.0 |   22.0 |    1.9 |    1.1 |   -0.5 |    2.1 | 0 | ok
+      4.5 |   22.6 |    1.8 |    1.0 |   -0.5 |    2.0 | 0 | ok
+      5.0 |   22.8 |    1.1 |    0.8 |   -0.5 |    1.6 | 0 | ok
+PASS Cessna on floats: every take-off off the water, no nose-over, swing and lane under 30 (worst 4.9 deg, 1.3 m)
+
+(37 runs in 140 s on 4 processes)
+GATE DMGPLOUGH: PASS
+=== DMGTYRE ===
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+GATE DMGTYRE: FAIL (5)
+(exit code 1)
+[run_gates] 10/14 jobs done · running GREENGRASS 23 s, NEWPLANE-BUILDS 9 s
+=== GREENGRASS ===
+GATE GREENGRASS
+  ok   1a greenOf exported, the dial on by default (green 1, greenDens 0.8)
+  ok   1b lush and grass read green  (lush 1, grass 0.876)
+  ok   1c dry, dirt, mud, grass-rock, forest floor, rocks, leaves, beach, snow: not green  (beach 0, rocksA 0, rocksB 0, mud 0, leaves 0, cliff 0, rocksG 0, rockyA 0, rockyB 0, grassRock 0, forestAir 0, snowAir 0, pebble 0, dry 0, dirt 0)
+  ok   2a a bare type on green ground grows tufts  (186501)
+  ok   2b ...and none with green 0 (today's field)  (0)
+  ok   3 a bare type on brown (dry) ground: none  (0)
+  ok   4 a sparse row on green ground: more tufts with the dial  (81596 -> 186501)
+  ok   5a a runway (kill 1): bare, green round it  (179591 tufts, 0 on the runway)
+  ok   5b mud (SURFACE 12): bare whatever the colour  (182650 tufts)
+  ok   5b snow (SURFACE 9): bare whatever the colour  (182650 tufts)
+  ok   5c the sea code (0) on green-drawn ground: none  (158970 tufts)
+  ok   6 a bare type grows the meadow row (h 0.3); 60753 instances, mean scale 0.0032
+  ok   7a feather 0 (today): the grass stops at the class edge  (past the edge 0)
+  ok   7b feather 1: it runs into the next node and no further, the meadow itself unchanged  (524 tufts over 30.5-34 m, 0 past 36 m, meadow 30813 -> 30813)
+  ok   7c ...never onto a runway (kill 1) on the edge
+  ok   8 fieldAt: meadow wild, bare brown nothing, runway killed  ([["wild",12],["no row, not green",0],["kill",0]])
+  ok   9a texGrass 0 (today): a bare type on brown ground grows none, whatever is drawn  (0)
+  ok   9b texGrass 1: grass on rocks+grass, none on dirt, a half blend about half  (8844 / 0 / 4433)
+  ok   10a the weeds band: denser and taller (x weedsD 1.3, weedsH 1.8)  (515 -> 616 tufts (x1.20), mean scale x1.66)
+  ok   10b away from the edge nothing moves  (18767 / 18767)
+  ok   10c no edgeD, or ?forestedge=0: today's field exactly  (76078 / 76078 / 76078)
+  ok   10d fieldAt reports the band (weed 1 at 4.5 m out, 0 at 20 m)  ([[1,15.6,0.54],[0,12,0.3]])
+  ok   11 a TALL cut stands at tallH (0.4 m), a lawn at the shortest grass (minH 0.3 m, the user: "no grass should be smaller than 30 cm")  (lawn h 0.3, tall h 0.4)
+  ok   11b minH 0: the lawn back at cutH (0.08 m)  (h 0.08)
+  ok   12a groundMeanAt is found in render_world.js  (493 characters)
+  ok   12b the two colours tell apart on the tufts  (76078 tufts, green / red 1.82 / 76078 tufts, green / red 0.83)
+  ok   12c on the plain ground the tufts wear the island's imagery  (76078 tufts, green / red 1.85)
+  ok   12d on a textured step, the sets' mean as before  (76078 tufts, green / red 0.83)
+  ok   12e plain with the colour grid dropped (a small budget): the sets' mean  (76078 tufts, green / red 0.83)
+  ok   12f cover full on plain: the sets' number of tufts, in the imagery's colour  (15220 tufts, green / red 1.85; by the sets 15220 tufts, green / red 0.83)
+  ok   12g cover lean on plain: the imagery is green, more tufts  (60753 tufts, green / red 1.85)
+  ok   12h off plain the two rungs read the same ground  (15220 tufts, green / red 0.83; green sets 60753 / 60753)
+GATE GREENGRASS: PASS
+=== ROLLSND ===
+THE SHOT'S PHASES (the club shed, the garage's own framing: the app's front shot), seconds:
+    the user's Cub (A-65)                start 2.10 + check 3.30 + roll 5.59 = 10.99  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Jodel D112 (A-65)                start 2.10 + check 3.30 + roll 5.39 = 10.79  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Cessna 172 (flat four 5.9 L)     start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 229 rpm, idle 686, the roll's 0.14 throttle 1056 rpm)
+    the twin-582 (two Rotax 582)         start 4.30 + check 3.30 + roll 5.55 = 13.15  (2 engines, crank 290 rpm, idle 1820, the roll's 0.14 throttle 2803 rpm)
+    a turboprop (the metal Cessna on a PT6A-114A) start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 250 rpm, idle 1900, the roll's 0.14 throttle 1900 rpm)
+  20 / 20 mutations caught; 103.0 s
+GATE ROLLSND: PASS
+[run_gates] 11/14 jobs done · running NEWPLANE-BUILDS 39 s, SCENERYED 14 s
+[run_gates] 11/14 jobs done · running NEWPLANE-BUILDS 69 s, SCENERYED 44 s
+=== NEWPLANE-BUILDS ===
+3 FIXED BUILDS (the chooser's path, joined) - one per gear kind + the saved failure fixtures
+  ok     fixed taildragger: {"model":"continental O-200","cowl":"flat","fit":{"s1Z":2.089,"s1Drop":0.368,"passes":1},"engines":1,"empty":358.65,"gross":523.45,"Vs":76.14,"TORun":187,"climb":4.92,"sm":0.28,"deck":11.88,"propClear":0.24,"noseOver":16 (11.7 s)
+  ok     fixed tricycle: {"model":"lycoming IO-360","cowl":"flat~tour","fit":{"s1Z":1.516,"s1Drop":0.54,"s2Drop":0.6,"passes":2},"engines":1,"empty":595.84,"gross":780.64,"Vs":79.85,"TORun":172,"climb":6.13,"sm":0.27,"deck":1.22,"propClear":0.22 (23.7 s)
+  ok     fixed floats: {"model":"rotax 582","cowl":"inline","fit":null,"engines":1,"empty":307.86,"gross":402.26,"Vs":63.97,"TORun":146,"climb":3.29,"sm":0.15,"deck":0,"propClear":0.38,"noseOver":null,"dcWarn":[],"band":"green","gear":"floats" (7.8 s)
+  ok     fixed f1_lsa_trike_stance (validation A: the LSA tricycle sat 5.5 deg nose-up with 0.10 m of prop clearance, then -9 deg after a first fit): {"model":"rotax 912 (flat)","cowl":"flat","fit":{"s1Z":1.74,"s1Drop":0.457,"passes":3,"s2Drop":0.517},"engines":1,"empty":261.18,"gross":402.98,"Vs":71.03,"TORun":136,"climb":5.28,"sm":0.3,"deck":1.18,"propClear":0.37,"n (11.7 s)
+  ok     fixed f2_ulm_pusher_balance (validation A: the microlight pusher flew a -13.5 % margin (unstable) and its pilot rejected the take-off): {"model":"rotax 582","cowl":"inline@pusher","fit":{"wgDx":-0.54,"s1Z":1.049,"s1Drop":0.45,"s2Drop":0.131,"passes":1},"engines":1,"empty":302.34,"gross":428.34,"Vs":67.09,"TORun":151,"climb":3.56,"sm":0.15,"deck":1.19,"pr (10.1 s, 1 standing)
+  ok     fixed f4_twinrod_taildragger_deck (validation A pair 3: a twin-tube taildragger sat 17.6 deg three-point, 35-40 deg after the fit nosed it over (the tailwheel leg is s2_twLegDrop)): {"model":"pipistrel E-811","cowl":"electric","fit":{"s1Z":1.563,"s1Drop":0.56,"passes":1},"engines":3,"empty":661.06,"gross":845.86,"Vs":90.87,"TORun":154,"climb":9.54,"sm":0.21,"deck":12.18,"propClear":0.26,"noseOver":1 (12.4 s)
+4 SEEDED RANDOM BUILDS (pre-join) - seed 20809 (NEWPLANE_SEED=20809 replays it)
+  ok     random 20809#0: composed and built (eab pushPull flat mid tail, empty 477 kg)
+  ok     random 20809#1: composed and built (n23 pusher vee biplane tail, empty 516 kg)
+  ok     random 20809#2: composed and built (ul1 twin flat low floats, empty 542 kg)
+  ok     random 20809#3: composed and built (ulm pusher inline mid floats, empty 262 kg)
+  ok     random 20809#4: composed and built (eab pushPull inline parasol floats, empty 353 kg)
+  11 ok, 0 failed, 89.6 s
+GATE NEWPLANE-BUILDS: PASS
+=== SCENERYED ===
+9 two island roads (4779 + 4400 drawn points): compose 86 ms; 25000 cover / surface / tree samples 112 ms (the walk 10542 ms); the drag's edit 49 ms
+     10 placed past the composed extent (they stand on the world ground, as in the editor): objects:a5
+     10 the user scenery: load 96 ms, traffic changed 42 ms, a point dragged 34 ms (headless: the record and its composition)
+     12 the user's rev 23 (sha256 277abdfa66b254bd): r1 244 points + handles bit for bit through load, compose + road graph (1 span), save; town put back (60 streets, 144 junction ids): r1's ground over 1979 samples differs by 0 m from the town without junctions
+     14 PLACER-FAST: an object released 0.3 ms (editor) vs 22 ms (editor + the composition a rebuild runs); road keys 32 ms for 138 roads
+     15 the user's scenery_user_jolene_afb41.json shipped: 137 roads in the save; the removals the save makes and the user has not confirmed (kept): r57, r58, r59, r60, r61, r62, w20, w21, w22, w23, s67, s64, s65, s66, s68, s69, s70, s71, s72, s73, s74, s75, s76, s77, s78, o212, o222, o230, o232, o213, o214, o215, o216, o217, o218, o219, o220, o221, o223, o224, o225, o226, o227, o228, o229, o231, o233, o234, o235, o236, o237, o238, o239, o240, o241, o242, o243, o244, o245, o246, o247, o249, o248, o250, o251, o252, o253, o254, o255, o256, o257, o258, o259, o260, o261, o262, o263, a46, a47, a48, a49, a50, a51, a52, a53, a54, a55, a56, a57, a58, a59, a60, a61, a62, a63, a64, a65, a66, a67, a68, a69, a71, a72, jd50
+     16 the lone road's patch (the town off): 3738 -> 2545 chunks of 64 m (1.30 M fewer 2 m samples); 598 of 1341 segments lone
+     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 139 ms, with the town 3112 ms; load 148, select 10, roadDrag 116, areaDrag 123, siteDrag 111, objectDrag 0, traffic 112, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (5.8 s)
+  ! 20b ...and with Metlakatla put back under 2500 ms (3112 ms, 442 plots; 3.95 s before G3081 on the flight world)
+GATE SCENERYED: FAIL (1)
+(exit code 1)
+[run_gates] 13/14 jobs done · running PREMRASTER 17 s
+[run_gates] 13/14 jobs done · running PREMRASTER 47 s
+[run_gates] 13/14 jobs done · running PREMRASTER 77 s
+[run_gates] 13/14 jobs done · running PREMRASTER 107 s
+[run_gates] 13/14 jobs done · running PREMRASTER 137 s
+[run_gates] 13/14 jobs done · running PREMRASTER 168 s
+[run_gates] 13/14 jobs done · running PREMRASTER 198 s
+[run_gates] 13/14 jobs done · running PREMRASTER 228 s
+[run_gates] 13/14 jobs done · running PREMRASTER 258 s
+[run_gates] 13/14 jobs done · running PREMRASTER 288 s
+=== PREMRASTER ===
+PASS the raster is on when asked for (groundRaster)
+PASS and off by default (the analytic ground, the same bits)
+FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+PASS the stand's pad reads its level (30.600 m): 0.0e+0 m at 400 points round it
+  the raster: 18891 tiles baked (0.25 m 4753, 1 m 9429, 0.5 m 1651, 0.2222222222222222 m 2586, 0.8888888888888888 m 420, 0.4444444444444444 m 52), 80850 tiles the ground itself, 50.3 MB, 16435 evicted, 2.07 ms a tile
+PASS the ceiling bounds the raster's ground: 284 rectangles, 517528 points, 0 above it
+PASS a composition takes its own cap (rasterCap 2097152 B)
+PASS the 2 MB cache answers as the 48 MB one, bit for bit: 66264 reads, 0 differ (24723 evicted, 2.09 MB held)
+PASS the cache is an LRU: the stand's tile, read between every two of a sweep's reads (7047 evictions), is made 0 time(s) - the sweep alone makes 7142 tiles, with the stand's reads 7142
+PASS the surface and exclude indexes answer as the scans on 1336025 points (0 surface, 0 exclude differ)
+  surfaceAt 167 -> 31 ms, excludeAt 528 -> 23 ms (90 k points, 4 m round the stand)
+GATE PREMRASTER: FAIL
+(exit code 1)
+=== CANDIDATES ===
+GATE CANDIDATES - the pool: 25 planes offered, 25 read as builds; review/: 0 planes (not offered)
+  stearman_2026-10.json: loaded (chain, join errors 0), built 157 nodes, 1207 kg, wing 27.9 m2, 1 engine(s) (5.9 s)
+  tigermoth_2026-10.json: loaded (chain, join errors 0), built 151 nodes, 768 kg, wing 23.8 m2, 1 engine(s) (6.8 s)
+  camel_2026-10.json: loaded (chain, join errors 0), built 145 nodes, 729 kg, wing 22.1 m2, 1 engine(s) (8.2 s)
+  dc3_2026-10.json: loaded (chain, join errors 0), built 140 nodes, 9856 kg, wing 97.1 m2, 2 engine(s) (13.5 s)
+  NAMED stol_cub_showcase.json: join findings ["tail: the drawn elevChord 0.664 is outside the flown envelope 0.15–0.65 and flies clamped — the drawn tail is not the flown tail"]
+  stol_cub_showcase.json: loaded (chain, join errors 1), built 97 nodes, 502 kg, wing 17.8 m2, 1 engine(s) (7.7 s)
+  Twin_busher_floats_4b.json: loaded (chain, join errors 0), built 158 nodes, 821 kg, wing 14.0 m2, 1 engine(s) (10.1 s)
+  superpetrel_V4_2.json: loaded (chain, join errors 0), built 184 nodes, 605 kg, wing 14.5 m2, 1 engine(s) (12.1 s)
+  ruckus_std_2026-11-09.json: loaded (chain, join errors 0), built 93 nodes, 250 kg, wing 11.3 m2, 1 engine(s) (4.5 s)
+  ruckus_2026-11-09.json: loaded (chain, join errors 0), built 93 nodes, 309 kg, wing 11.3 m2, 1 engine(s) (4.5 s)
+  ugly_bi.json: loaded (chain, join errors 0), built 161 nodes, 671 kg, wing 20.2 m2, 1 engine(s) (7.5 s)
+  mosquito.json: loaded (chain, join errors 0), built 111 nodes, 680 kg, wing 12.2 m2, 1 engine(s) (7.3 s)
+  build_v8_pusher_2026-09-11.json: loaded (chain, join errors 0), built 93 nodes, 340 kg, wing 11.7 m2, 1 engine(s) (7.3 s)
+  flydiy-build (4).json: loaded (chain, join errors 0), built 141 nodes, 435 kg, wing 10.5 m2, 1 engine(s) (6.2 s)
+  B-ITES.json: loaded (chain, join errors 0), built 107 nodes, 573 kg, wing 12.6 m2, 1 engine(s) (7.2 s)
+  pawnee (1).json: loaded (chain, join errors 0), built 97 nodes, 423 kg, wing 15.2 m2, 1 engine(s) (7.5 s)
+  build_v7_ultralight_2026-09-05_floats.json: loaded (chain, join errors 0), built 123 nodes, 475 kg, wing 17.7 m2, 2 engine(s) (10.4 s)
+  carbon_cub_ss.json: loaded (chain, join errors 0), built 95 nodes, 562 kg, wing 16.2 m2, 1 engine(s) (20.6 s)
+  cub_chord160.json: loaded (chain, join errors 0), built 97 nodes, 476 kg, wing 16.6 m2, 1 engine(s) (9.5 s)
+  pa18_floats_chord160.json: loaded (chain, join errors 0), built 122 nodes, 746 kg, wing 16.6 m2, 1 engine(s) (8.9 s)
+  jodel_geo.json: loaded (chain, join errors 0), built 115 nodes, 463 kg, wing 12.8 m2, 1 engine(s) (8.9 s)
+  sailPlane.json: loaded (chain, join errors 0), built 91 nodes, 391 kg, wing 15.5 m2, 1 engine(s) (8.9 s)
+  pc6_drafting_2026-11-11.json: loaded (chain, join errors 0), built 124 nodes, 1692 kg, wing 30.3 m2, 1 engine(s) (9.9 s)
+  pc6_floats_2026-11-13.json: loaded (chain, join errors 0), built 152 nodes, 2101 kg, wing 30.3 m2, 1 engine(s) (19.2 s)
+  ls4_2026-11.json: loaded (chain, join errors 0), built 110 nodes, 482 kg, wing 10.6 m2, 1 engine(s) (11.3 s)
+  electric_trainer.json: loaded (chain, join errors 0), built 115 nodes, 580 kg, wing 9.6 m2, 1 engine(s) (7.8 s)
+  review/ (reported, never red):
+  selftest a listed file missing: red (ok)
+  selftest an orphan file: red (ok)
+  selftest a car file gone from vehicles.json: red (ok)
+  selftest a car listed in the pool too: red (ok)
+  selftest a vehicles row naming no file: red (ok)
+  selftest a car that is not a build: red (ok)
+  selftest a plaque: red (ok)
+  selftest not a build: red (ok)
+  selftest a path in the index: red (ok)
+  selftest the candidate opened with its plaque: red (ok)
+  selftest the candidate opened without its reference: red (ok)
+  selftest a career's row keeps the note: red (ok)
+  selftest a tooltip reads the file: red (ok)
+  selftest a map row without its picture: red (ok)
+  selftest the Fleet pool group gone: red (ok)
+  selftest the core names the pool: red (ok)
+  selftest a review plane offered: red (ok)
+  selftest a review plane with no REVIEW.md row: red (ok)
+  selftest a pool tile without its picture: red (ok)
+  selftest no export all button: red (ok)
+GATE CANDIDATES: PASS
+=== HOTHIGH ===
+--- 1. the solver reports its own air ---
+  ok   Tyl Strip exists, 103 m up
+  ok   sigma 0.9216 matches the model at 104 m (0.9216)
+  ok   the hot day is thinner than the datum
+  ok   rho is the datum times sigma
+  ok   easK is sqrt(sigma)
+  ok   density altitude 843 m is above the strip's 103 m
+  ok   the piston makes 91.1% of its rated power
+  ok   a 103 m strip on a standard day is sigma 0.9900 — small, and real
+  ok   and the engine notices
+--- 2. the take-off run, flown ---
+  GEN: 296 m standard -> 352 m hot (DA 845 m, sigma 0.921), ratio 1.190
+  ok   GEN take-off run grows: 1.190 in [1.03, 1.6]
+  ok   GEN unstick EAS is unchanged: 0.994 in [0.94, 1.06]
+  ok   GEN unstick TAS is higher: 1.030 in [1.01, 1.12]
+  ok   GEN TAS 95 > EAS 91 km/h in thin air
+--- 3. electric against piston, in the same thin air ---
+  turbine  ISA 159 m / 4.35 m/s  ->  DA 1614 m: 205 m / 4.00 m/s on 100% power  (x1.289)
+  ok   the turbine custom row reached the solver
+  ok   on the piston's own propeller (1.73 m against 1.73 m)
+  ok   flat-rated: still 100% power at DA 1614 m (sigma 0.854)
+  ok   the turbine loses less field length than the piston (x1.289 against x1.481)
+  ok   at sea level the difference is the kerosene, the installation and the gauge's response: +2.62 kg for 50 L (the fuel +4.00, the install -1.74)
+  ok   and the heavier fuel costs a few metres of sea-level run, no more (158 -> 159 m)
+  ok   above the flat band the turbine lapses with its core: 78% at 5 000 m (sigma 0.601)
+  piston   ISA 158 m / 4.36 m/s  ->  DA 1614 m: 234 m / 3.45 m/s on 83% power  (x1.481), service ceiling 6600 m
+  electric ISA 120 m / 4.59 m/s  ->  DA 1614 m: 153 m / 4.30 m/s on 100% power  (x1.275), service ceiling 6790 m
+  ok   both builds really got the engine they asked for (rotax912_warp / emrax228_3blade)
+  ok   and the solver read the declared aspiration off each
+  ok   the piston is down to 83% power up there
+  ok   the motor is not
+  ok   electric loses less field length (x1.275 against x1.481)
+  ok   and the piston really does lose some
+  ok   piston ISA take-off run is a number
+  ok   piston service ceiling is inside the model
+  ok   piston absolute ceiling is at or above the service ceiling
+  ok   electric ISA take-off run is a number
+  ok   electric service ceiling is inside the model
+  ok   electric absolute ceiling is at or above the service ceiling
+--- 4. a whole circuit, off a hot strip, in sheared wind ---
+t=   0.0 -> ROLL V=2.6 alt=104.5 x=-1895 z=0.9
+t=  18.6 -> LIFTOFF V=25.2 alt=104.6 x=-2156 z=-0.3
+t=  29.8 -> CLIMB V=26.5 alt=128.0 x=-2476 z=1.5
+t=  89.0 -> CROSSWIND V=26.9 alt=287.5 x=-4245 z=-0.5
+t= 124.8 -> DOWNWIND V=26.3 alt=370.7 x=-4755 z=-764.4
+t= 124.8 -> BASE V=26.3 alt=370.7 x=-4756 z=-764.9
+t= 179.3 -> FINAL V=24.0 alt=259.7 x=-4654 z=-194.1
+t= 324.9 -> FLARE V=21.0 alt=109.7 x=-2241 z=0.1
+t= 329.9 -> ROLLOUT V=20.4 alt=104.6 x=-2154 z=-0.1
+t= 342.9 -> STOPPED V=2.9 alt=104.5 x=-2056 z=-0.2
+TOUCHDOWN: sink=1.17 m/s x=-493 z=-0.1 V=74 km/h
+STOP: x=-2056 z=8789.6 rolloutPitchMin=7.9 strain ch=0.7% gr=10%
+WING (hot afternoon, ~100 m gravel strip, wind sheared off a 10 m reference): flap 2.9..3.2 deg | chatter 0.6 deg/s
+air: sigma 0.922 · DA 843 m · power 91%
+wind over the strip: 2.78 m/s at 2 m agl, 3.49 at 10, 4.94 at 120
+GATE HH-GEN: PASS
+flown and computed at 35 C / 1008.00 hPa; 0 checks failed, 0 circuit(s) failed
+GATE HOTHIGH: PASS
+
+──────── summary ────────
+ONEWAYLAND PASS    94.5 s
+NACELLE   PASS    68.8 s
+MAPBAKE   PASS    41.4 s
+WILGAGEAR PASS   176.2 s
+DMGDAMP   FAIL   120.2 s
+DMGPLOUGH PASS   140.1 s
+DMGTYRE   FAIL   140.5 s
+GREENGRASS PASS    38.9 s
+ROLLSND   PASS   103.4 s
+NEWPLANE-BUILDS PASS    89.6 s
+SCENERYED FAIL    56.7 s
+PREMRASTER FAIL   301.9 s
+CANDIDATES PASS   232.1 s
+HOTHIGH   PASS   131.5 s
+total           1735.8 s
+wall            1155.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+## exit 1
+## end 2026-12-22T12:50:58Z

@@ -1,0 +1,2 @@
+## line 6: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNCHECK,TANKMOUNT
+## start 2026-12-22T12:50:58Z
