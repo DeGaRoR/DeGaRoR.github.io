@@ -1,0 +1,12 @@
+job: deform-w4-finroot (node probe, no gates; probe only)
+SHA asked: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master); worktree (git worktree add --detach) git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; built earlier in this container (node tools/build.js, exit 0, not committed)
+runs (detached, setsid nohup), from <master wt>/flyDiy/:
+  (1) node <scratch>/finroot_probe.js drops builds/candidates/pc6_drafting_2026-11-11.json tools/fixtures/test_copies/pc6_skis.json builds/candidates/pc6_floats_2026-11-13.json builds/cessna172r_2026-11-08.json builds/cub_2026-09-20_corrected.json   UTC 2026-12-22T23:47:14Z -> 2026-12-22T23:50:28Z   EXIT=0
+  (2) node <scratch>/finroot_probe.js storm builds/candidates/pc6_drafting_2026-11-11.json <run>, run = r25 r35 g18 g43 g60 gale, six processes at once beside (1)'s tail: r25 2026-12-22T23:48:13Z->2026-12-22T23:49:43Z; r35 2026-12-22T23:48:13Z->2026-12-22T23:49:47Z; g18 2026-12-22T23:48:13Z->2026-12-22T23:49:46Z; g43 2026-12-22T23:48:13Z->2026-12-22T23:49:46Z; g60 2026-12-22T23:48:13Z->2026-12-22T23:49:46Z; gale 2026-12-22T23:48:13Z->2026-12-22T23:49:43Z;  each EXIT=0
+trials before the runs (scratch output, not pushed; their findings are in the probe's header):
+  - the Cub's drops at mass factors 0.01 / 0.1 / 0.2 (all faulted: nz 0) and then 1 / 0.9 / 0.7 / 0.5 / 0.3 / 0.2 by hand: NaN at the first substep at 0.3 and under, so (b) runs at 0.7 / 0.5 / 0.4;
+  - one r25 storm run before the CG-drift print was fixed (the same numbers as the pushed r25 otherwise).
+the core: tools/flight_core.js loaded by tools/_treecrash_lib.js (L.core()), unchanged; files on disk untouched
+git status --porcelain after (master worktree): (empty)
+nproc: 4
+node -v: v22.24.0
