@@ -1,0 +1,24 @@
+===== LINE 2/2 2026-12-22T12:35:28Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=SEAPLANE,FLOATSCLASSIC-WATER
+[run_gates] 0/2 jobs done · running SEAPLANE 30 s, FLOATSCLASSIC-WATER 30 s
+[run_gates] 0/2 jobs done · running SEAPLANE 60 s, FLOATSCLASSIC-WATER 60 s
+[run_gates] 0/2 jobs done · running SEAPLANE 90 s, FLOATSCLASSIC-WATER 90 s
+[run_gates] 0/2 jobs done · running SEAPLANE 120 s, FLOATSCLASSIC-WATER 120 s
+[run_gates] 0/2 jobs done · running SEAPLANE 150 s, FLOATSCLASSIC-WATER 150 s
+[run_gates] 1/2 jobs done · running FLOATSCLASSIC-WATER 180 s
+=== FLOATSCLASSIC-WATER ===
+  ok    PA-18 on EDO 2000s: the hydroplane run lifts off - 24.3 s, 22.2 m/s, 239 m
+13/13 checks
+GATE FLOATSCLASSIC-WATER: PASS
+=== SEAPLANE ===
+PASS the track within 1.1 m (bound 10)
+
+GATE SEAPLANE: PASS
+
+──────── summary ────────
+FLOATSCLASSIC-WATER PASS   200.3 s
+SEAPLANE  PASS   173.0 s
+total            373.3 s
+wall             200.3 s  (jobs 3)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-22T12:38:48Z
