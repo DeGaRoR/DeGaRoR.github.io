@@ -1,0 +1,10 @@
+HEAD 17fccfe2ae63c03257926ff6533605a4960e0d51
+start 2026-12-22T20:03:29Z
+build exit 0 (build c16962583c22), not committed
+core after build: fresh
+cmd (from the worktree root, nice 5): env OUT=ci/gliders-fix1 bash flyDiy/tools/glider_repro.sh > summary.txt
+exit 0
+end 2026-12-22T20:40:48Z
+ref 17fccfe2ae63c03257926ff6533605a4960e0d51 (origin/claude/gliders-wip); HEAD check: match
+as sent (no build) every run was STALE CORE: see as_sent/. This run: node tools/build.js in the throwaway worktree first (never committed), then the job's command unchanged. summary.txt = its stdout, unedited; its logs beside it
+nproc 4; node v22.23.5

@@ -1,0 +1,8 @@
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 482 kg, Vs 21.2 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+REST lowest node 107 at 0.069 m above the ground; wheels on ground 2; pitch -0.2 deg
+  25.7 LIFT-OFF 16.4 m/s, 276 m from the start
+  38.6 PHASE GLIDE agl 31 V 30.8
+ 432.1 PHASE FLARE agl 5 V 31.7
+ 438.2 PHASE ROLLOUT agl 1 V 30.6
+ 459.0 PHASE STOPPED agl 1 V 0.4
+END ls4 push: phase STOPPED, outcome completed; at w23 (558 m from its centre), surface 3, wet ?; breaks 0, yields 0, crashed false, gPeak 2.8; glider Glider Field burn>downwind>base>final; landing OFF  sink 0.36; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED

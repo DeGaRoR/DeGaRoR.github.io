@@ -1,0 +1,6 @@
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.4 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+WINCH vT 18.4 m/s, weak 1.6 kN, hook nodes 7
+REST lowest node 132 at 0.100 m above the ground; wheels on ground 2; pitch -8.0 deg
+   3.3 BREAK x1 (total 1) agl 0.5 V 0.1 gPeak 1.5 first {"beam":535,"cls":"tail","t":5.3282500000051956,"seam":"fitting","grp":5,"how":"kink"}
+   3.3 CRASHED: a tail member broke at 5.333333333338535
+END archae winch: phase ROLL, outcome null; at HOME (1124 m from its centre), surface 5, wet ?; breaks 1, yields 1355, crashed true (a tail member broke), gPeak 1.5; glider -; landing -; phases 

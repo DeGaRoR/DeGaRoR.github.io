@@ -1,0 +1,4 @@
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.4 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+REST lowest node 132 at 0.100 m above the ground; wheels on ground 2; pitch -13.2 deg
+  29.0 STOPPED STILL on its wheels, 83 m from the start
+END archae push: phase ROLL, outcome null; at tw_ski (36 m from its centre), surface 0, wet ?; breaks 0, yields 1076, crashed false, gPeak 1.5; glider -; landing -; phases 

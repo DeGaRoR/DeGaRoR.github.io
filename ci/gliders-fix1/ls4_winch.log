@@ -1,0 +1,9 @@
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 482 kg, Vs 21.2 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+WINCH vT 34.0 m/s, weak 7.6 kN, hook nodes 1
+REST lowest node 107 at 0.069 m above the ground; wheels on ground 2; pitch 4.0 deg
+   5.0 LIFT-OFF 28.7 m/s, 52 m from the start
+  31.7 RELEASED 363 m (the top of the launch (the back-release: the line 70° up)), line max 5.55 kN
+  33.8 PHASE GLIDE agl 359 V 31.9
+  41.4 BREAK x1 (total 1) agl 232.8 V 49.0 gPeak 1.3 first {"beam":267,"cls":"wing","t":43.355833333492306,"seam":"bond","grp":-1,"how":"tension"}
+  41.4 CRASHED: a wing member broke at 43.366666666826
+END ls4 winch: phase GLIDE, outcome capsized; at HOME (265 m from its centre), surface 5, wet ?; breaks 1, yields 0, crashed true (a wing member broke), gPeak 1.3; glider Jolene AFB 02/20 ; landing -; phases CLIMB>GLIDE
