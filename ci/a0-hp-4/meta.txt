@@ -16,3 +16,4 @@ L09: 2026-12-22T03:02:14Z -> 2026-12-22T03:13:08Z exit 1: node tools/run_gates_l
 L10: 2026-12-22T03:13:12Z -> 2026-12-22T03:29:01Z exit 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN
 L11: 2026-12-22T03:29:05Z -> 2026-12-22T03:41:41Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,GARAGERES,LINKFLEX,JOINPARITY,COVERBOOT
 R-JOINPARITY: 2026-12-22T03:41:45Z -> 2026-12-22T03:42:18Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=JOINPARITY
+L12: 2026-12-22T03:42:22Z -> 2026-12-22T03:47:13Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
