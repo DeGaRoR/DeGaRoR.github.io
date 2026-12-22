@@ -1,4 +1,4 @@
-RUNNING a0-labwater-cmp-base: batch 1 of 1 since 2026-12-22T05:47:13Z
+DONE a0-labwater-cmp-base on 6be44eee7: PASS 0 / FAIL 3 / NO VERDICT 0 / SKIPPED 1 of 4; red: SKIS,STOL,BEAMSIMD
 SKIS FAIL | FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 43a30230c110, 300 steps 3ddbe2e2f99c (base 67eaf6303c49 / 92c4c3242a44 / 4ca749961afd) (+6 more FAIL rows in G1.log)
 STOL FAIL | FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: cub fly, pietenpol fly, tigermoth fly, stearman fly, camel fly, pittsAlike fly, sesqui fly, jodel fly, c172 fly, chinook fly, caravan fly, rv fly, spitfire fly, roadster fly, savannah fly, ul1 fly, floatplane fly, pusherPod fly, motorglider fly, radial fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly, beaver fly (+6 more FAIL rows in G1.log)
 BEAMSIMD FAIL | FAIL Cub, take-off (404 members): two at a time e158f2459555aa3c, flat e158f2459555aa3c, plain 398e45df324ff495 (+3 more FAIL rows in G1.log)
