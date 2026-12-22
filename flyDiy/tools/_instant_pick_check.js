@@ -12,7 +12,7 @@
 // long way is a FAIL (an object the long way itself does not repeat is noise, counted apart). Each row says which way
 // its build went (a release plan, or whole and why). The row is then picked back the same way.
 // Usage: node --max-old-space-size=8192 tools/_instant_pick_check.js [--builds cub,dc3,cessna,pc6] [--only k1,k2]
-//        [--all] [--max N]
+//        [--all] [--max N] [--old]
 //   default rows: the gear's (retract, fold, the third wheel) and the stepper rows the user named (cabin windows),
 //   where the build shows them; --all: every visible pick row of the editor (--max caps it). Exit 1 on any difference.
 'use strict';
@@ -48,6 +48,8 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     const noseSettled = () => P.until(() => !(W.TANK_NOSE_PENDING && W.TANK_NOSE_PENDING()), 60000);
     const hash = () => { try { return crypto.createHash('sha1').update(JSON.stringify(W.CAGE_JOIN.export())).digest('hex').slice(0, 16); } catch (e) { return 'ERR ' + e.message; } };
     const U = W.CAGE_UI, Ev = W.Event;
+    // --old: the short way is the pick as it was before EDIT-LOCAL (a whole build, the buckets off) - a row red both ways is not this change's
+    const OLD = argv.includes('--old'); if (OLD) { U.pickFast = false; W.EDITLOCAL_OFF = true; log('--old: picks build whole, buckets off'); }
     log('== ' + bk + '  boot spec ' + hash() + '  chain ' + (W.CAGE_CHAIN ? (W.CAGE_CHAIN.ok ? 'ok' : 'NOT OK: ' + W.CAGE_CHAIN.why) + ', ' + W.CAGE_CHAIN.layers.length + ' layers' : 'absent'));
     // the floats' CG handshake (GATE INSTANT): the long builds read the CG the short way's last float build read
     const CGT = { CAGE_DATUM: {}, FLYDIY_CG_MODEL: {} }; let cgUsed = null, cgPin = null;
@@ -56,7 +58,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     { let fv = W.CAGE_FLOAT; Object.defineProperty(W, 'CAGE_FLOAT', { configurable: true, get() { return fv; },
       set(x) { fv = x; if (x) cgUsed = { CAGE_DATUM: CGT.CAGE_DATUM.read, FLYDIY_CG_MODEL: CGT.FLYDIY_CG_MODEL.read }; } }); }
     const long = () => { U.sheetKeep = false; W.RELEASE_FAST_OFF = true; W.EDITLOCAL_OFF = true; cgPin = cgUsed;
-      try { U.build(); } finally { U.sheetKeep = true; W.RELEASE_FAST_OFF = false; W.EDITLOCAL_OFF = false; cgPin = null; } };
+      try { U.build(); } finally { U.sheetKeep = true; W.RELEASE_FAST_OFF = false; W.EDITLOCAL_OFF = OLD; cgPin = null; } };
     // the pick rows the editor shows now: id p_<key>, a select, a checkbox, or a stepper's text field between its - and +
     const vis = e => e && e.offsetParent !== null && !e.disabled;
     const rowsNow = () => {
@@ -82,7 +84,9 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     if (want) rows = rows.filter(r => want.includes(r.k));
     rows = rows.slice(0, MAX);
     log('pick rows: ' + rows.map(r => r.k + '(' + r.kind + ')').join(' '));
-    // one pick, the player's way; returns a function that picks it back
+    // one pick, the player's way; returns a function that picks it back. (A box is ticked as a browser ticks it: the
+    // node page's click() only dispatches 'click' - tools/_page_dom.js - so the box turns and its 'change' is told here)
+    const tick = c => { c.checked = !c.checked; c.dispatchEvent(new Ev('change')); };
     const pickOnce = r => {
       const e = D.getElementById('p_' + r.k);
       if (r.kind !== 'dial' && r.kind !== 'lever' && !vis(e)) return null;
@@ -90,9 +94,9 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
         return () => { const e2 = D.getElementById('p_' + r.k); if (!e2) return; e2.selectedIndex = i0; e2.dispatchEvent(new Ev('change')); }; }
       if (r.kind === 'lever') { const P0 = U.P, g0 = P0.gearPos; const flip = () => { P0.gearPos = +P0.gearPos > 0.5 ? 0 : 1; if (U.syncSliders) U.syncSliders(); U.buildPick(); };
         flip(); return () => { P0.gearPos = g0; if (U.syncSliders) U.syncSliders(); U.buildPick(); }; }
-      if (r.kind === 'dial') { const c = dialBox(); if (!c) return null; const name = c.parentElement.firstChild.textContent; c.click();
-        return () => { const c2 = dialBox(name); if (c2) c2.click(); }; }
-      if (r.kind === 'check') { e.click(); return () => { const e2 = D.getElementById('p_' + r.k); if (e2) e2.click(); }; }
+      if (r.kind === 'dial') { const c = dialBox(); if (!c) return null; const name = c.parentElement.firstChild.textContent; tick(c);
+        return () => { const c2 = dialBox(name); if (c2) tick(c2); }; }
+      if (r.kind === 'check') { tick(e); return () => { const e2 = D.getElementById('p_' + r.k); if (e2) tick(e2); }; }
       const bm = e.previousElementSibling, bp = e.nextElementSibling, v0 = e.value;
       bp.click(); let back = bm;
       if (e.value === v0) { bm.click(); back = bp; }               // at its top: one step down
