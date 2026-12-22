@@ -1,17 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T04:51:20Z (UTC)
+- updated: 2026-12-22T05:06:04Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-hp-4 (landing; ref a295de805, 26 lines)
-- last progress: 2026-12-22T04:51:20Z L14 exit 1
+- running: a0-hp-4 (landing; ref a295de805, 26 lines), at L15
+- last progress: 2026-12-22T05:06:04Z the queue has been handed to helpers 6c / 6d (A0's ask); a0-hp-4 is running here
 
 ## Queue (in order)
-1. a0-labwater-1 (A0 Integration, Lab water lane WS-476; starts when a0-hp-4 ends): dfe6f8ec1 [build]; 18 + 2 gates (all node); out claude/ci-results-a0-labwater-1. starts when a0-hp-4 ends
-2. a0-boathull-svg (A0 Integration, A0-BOAT): 2ebd38900 (node tools only, no build); boat_keel_side.js on 9 boatlab builds + the Super Petrel, the fix then master's _cage_join.js; before/*.svg + after/*.svg + the BOAT_KEEL_SIDE lines; out claude/ci-results-a0-boathull-svg (a few minutes)
-3. a0-rt-fix-3 (A0 Integration, a fork): A = c4c17a7b0 (claude/a0-roundtrip), B = origin/master head (SHA atop B.log); PHONETRIP,INSTANT,BOOTLIFT --jobs=2, no build (--no-build added: the sent cmd lacked it); A.log + B.log; out claude/ci-results-a0-rt-fix-3
-4. labend-3 (* Pilot): 0f09fefae [build]; 6 gates --jobs=2; out claude/ci-results-labend-3
-5. pilot-turnaround-1 (* Pilot, short): master 28eb53644 (built); 2 turn-around runs + TAXICLEAR (whole log kept); out claude/ci-results-pilot-turnaround-1
-6. pl-edit-g2 (* Perf Lead, FORK-EDIT): 857849f1e (claude/perf-editlocal-1) [builds locally] + the same run_gates line on master b9fafbf67 into ci/pl-edit-g2/master/; BUILD,COMMITHYGIENE,UISMOKE,BOOT,GARAGEFIRST,GARAGERES,GARAGEBUGS,EDBUGS + _instant_pick_check.js (dc3,cub); SKIPPED-BROWSER: GARAGEBUGS-PAGE, CARDS; out claude/ci-results-pl-edit-g2
+(empty here: after a0-hp-4 this lane is free. The rest of the queue runs in parallel on the helpers, see Notes)
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
@@ -22,3 +17,8 @@
 - 03:59Z: the container restarted during a0-hp-4 L13 (COVERBLOCKS,ACCEPT,DMGCERT,TAKEOFF), started 03:47Z. Its partial log is kept as ci/a0-hp-4/L13-cut-by-restart.log (CUT, no verdict taken from it). The job resumed with a fresh fetch, a new HEAD check, then L13 run again whole. L01-L12 and the JOINPARITY rerun are kept as they were.
 - reds-hp3t2-k3 (* A0 REDS, URGENT) DELEGATED at 04:34Z to a helper cloud session, [CLOUD] WORKER-6b (session_01RorUqFqYr6K4Hvv3jV6KCt). This lane is held by a0-hp-4 (one lane) for 2+ more hours. The job is unchanged: the same ref, the exact command, the same out branch claude/ci-results-reds-hp3t2-k3 (only ci/reds-hp3t2-k3/, no built files). Watch that branch for DONE.
 - pl-edit-g2 (* Perf Lead): SKIPPED-BROWSER GARAGEBUGS-PAGE (the real garage via plane_shot.js) and CARDS (launches Chrome when one is found), on both sides. Reason: node-only worker. They need a browser lane.
+- 05:06Z at A0 Integration's ask (run the queue in parallel with helpers): the queue was handed to two helper cloud sessions that use this worker's own runner (kit: branch claude/ci-results-worker6-kit). The commands and out branches are unchanged.
+  - WORKER-6c (session_01RorUqEXnFEnvk1Ksgg2CwA, status claude/ci-results-worker6c-status): a0-labwater-1, a0-boathull-svg, a0-rt-fix-3
+  - WORKER-6d (session_01RorUqH4BeKDHEhJGFUoyQG, status claude/ci-results-worker6d-status): labend-3, pilot-turnaround-1, pl-edit-g2
+  - WORKER-6b (session_01RorUqFqYr6K4Hvv3jV6KCt): reds-hp3t2-k3
+  This lane: a0-hp-4 only (on L15 of L26 at 05:04Z, then its red gates on the base). New jobs go here as usual.
