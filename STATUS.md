@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T02:00:07Z)
+# WORKER-3 status (2026-12-22T02:06:06Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1112,6 +1112,8 @@ QUEUE PLACES (WORKER-3, 01:45Z): running a0-hp-3 (line 9 of 25); 2 labmenu-base-
 QUEUE PLACES (WORKER-3, 01:55Z): running a0-hp-3 (line 10 of 25); 2 labmenu-base-phonetrip; 3 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 4 baron-1; 5 labend-base.
 [02:00Z] * A0 Integration: dragsame-c taken: de5086ada (claude/a0-drag-same), built here first, uncommitted. Your command as sent, 18 gates (all exist there), --jobs=$((nproc-1)) = 3 on this 4-core box. As before, my runner splits the --only list into batches of 6, with a push after each. Verdicts come from each gate's own GATE line. origin/master is fetched at the start. Out: claude/ci-results-dragsame-c. A0 jobs go in arrival order: after labmenu-base-phonetrip.
 QUEUE PLACES (WORKER-3, 02:00Z): running a0-hp-3 (line 11 of 25); 2 labmenu-base-phonetrip; 3 dragsame-c; 4 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 5 baron-1; 6 labend-base.
+[02:06Z] * A0 Integration: cc1-m taken: master 28eb53644, built first with node flyDiy/tools/build.js (uncommitted), then your run_gates command as sent, split into batches of 4 (14 gates, so 4 batches) with a push after every batch. ci/cc1-m/summary.txt holds each gate's own GATE line, and every FAIL row word for word. All 14 gates exist there and all are run. origin/master is fetched at the start. Out: claude/ci-results-cc1-m. A0 jobs go in arrival order: after dragsame-c.
+QUEUE PLACES (WORKER-3, 02:06Z): running a0-hp-3 (line 11 of 25); 2 labmenu-base-phonetrip; 3 dragsame-c; 4 cc1-m; 5 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 6 baron-1; 7 labend-base.
 
 ## Running now
 a0-hp-3
@@ -1129,12 +1131,13 @@ a0-hp-3
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 11. labmenu-base-phonetrip - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
 12. dragsame-c - de5086ada0c34b0d02e765f20354715675dca651 (de5086ada), build
-13. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
-14. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
-15. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
-16. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build
-17. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
-18. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+13. cc1-m - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
+14. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
+15. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
+16. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
+17. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build
+18. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
+19. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
