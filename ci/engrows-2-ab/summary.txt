@@ -3,6 +3,8 @@ Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, 
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
 engrows-2-ab PARTIAL (pushed after each batch). A = claude/engrows-2-wip 1fbaa44f45544b5b4e036f9e0649469a5c90652a, B = master 28eb53644d1633992c9a4fd50a2f758dd4221a6e, each built here in its own checkout (node flyDiy/tools/build.js; not committed); origin/master fetched fresh at the start. HEADs: A 1fbaa44f45544b5b4e036f9e0649469a5c90652a, B 28eb53644d1633992c9a4fd50a2f758dd4221a6e. CHANGE by the owner before the start (at A0's word): steps 1 and 2 (PROCURE --emit, the probe) dropped, and 28 engine gates dropped from the list (26 were in it; PARTS and SAVE were not). Of the 109 left, FLOATDUP and PHONETAP are SKIPPED because they launch a browser (FLOATDUP spawns google-chrome itself; PHONETAP through page_rig.js). GARAGEBUGS runs (its row passes --only=node, the page part not run) and SHEETWORKER runs (Chrome only with --browser, which its row does not pass). 107 gates a side, the command as sent (node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=<batch>), in 5 batches of 21, then FRAMECOST alone and CABINFAR alone (this runner's rules: nothing beside either), A and B alternating batch by batch. A gate with no GATE line runs once more alone (--jobs=1); if still none it is NO VERDICT (the owner counts a thrown gate as FAIL).
+Note added 00:12Z: verdicts are read shard by shard (every shard's own GATE line; a shard with none = NO VERDICT). After the 7 batches a side, any gate still NO VERDICT runs once more with an uncommitted 3 h copy (run_gates_long.js) at --jobs=2, so its shards keep their own 3 h; written in long_rerun.txt and beside its line. Batch 1 on A: RWYTREES shard 1/5 cut at 1800.0 s with no GATE line (the other 4 shards PASS).
+REORDER 01:19Z at A0 Integration's word for ENGINE ROWS (no gate dropped): B_b1 as is (it had not started yet: the job was held behind the A0 fast track width-c7-2 and now a0-hp-5, then pl-master-tf and pl-aero-g1, which by the queue rule go before the coordinator's order); then on both sides the gates that touch masses, MASS DMGCERT CARDDRAG CGBAND CERTGATES REALREFS REALBAND FLEET (--jobs=3) and CARDS DMGCERTCOST (--jobs=1: they open a browser). None of the 10 was in the list sent, and the remaining lists hold no other cert or fleet gate, so they are ADDED. Then RWYTREES shard 1/5 alone on A (the shard run_gates spawns: cwd tools/, --shard=1/5, no time cap) and HITBOX alone on A (--jobs=1 --verbose); then parts 2-7 in the old order, A and B alternating. The old scripts were stopped by PID while they waited (no batch running). Remaining batches with SHAs for a second worker: out/batches.txt.
 build A: build c6b764292a6f, build exit 0; build B: build 4d970a251712, build exit 0; not committed.
 
 == A_build: git rev-parse HEAD; node flyDiy/tools/build.js 2>&1 | tail -5; echo "build exit ${PIPESTATUS[0]}"; git status --short | head -30 | start 2026-12-21T22:08:06Z | end 2026-12-21T22:08:09Z rc=0
@@ -57,8 +59,20 @@ the gates' own lines:
      FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def ca02248bb6d2, sheet 92c375c98868, 300 steps c23f52c66f3b (base 0d6b6bcd054c / 6682c697af89 / 513022955c4e)
      FAIL arch:jodel e: the spec shape costs less than the raster it replaces  (351 ms against 156 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
 
-== step 3, the table: A (claude/engrows-2-wip 1fbaa44f4, built) | B (master 28eb53644, built): each gate's own GATE line (an alone rerun's line where the batch gave none)
+== step 3, the table: A (claude/engrows-2-wip 1fbaa44f4, built) | B (master 28eb53644, built): each gate's own GATE line, every shard (an alone rerun's line where the batch gave none)
    GATE            | A                              | B
+   -- first, at A0 Integration's REORDER (01:2xZ): the gates that touch masses; NONE of them was in the list sent, so they are ADDED here (CARDS and DMGCERTCOST open a browser: run one at a time, --jobs=1)
+   MASS            | (not run yet)                  | (not run yet)
+   DMGCERT         | (not run yet)                  | (not run yet)
+   CARDDRAG        | (not run yet)                  | (not run yet)
+   CGBAND          | (not run yet)                  | (not run yet)
+   CERTGATES       | (not run yet)                  | (not run yet)
+   REALREFS        | (not run yet)                  | (not run yet)
+   REALBAND        | (not run yet)                  | (not run yet)
+   FLEET           | (not run yet)                  | (not run yet)
+   CARDS           | (not run yet)                  | (not run yet)
+   DMGCERTCOST     | (not run yet)                  | (not run yet)
+   -- the list sent (107 gates a side)
    ACCEPT          | PASS                           | (not run yet)
    APSMOOTH        | (not run yet)                  | (not run yet)
    ARCHETYPES      | (not run yet)                  | (not run yet)
@@ -70,7 +84,7 @@ the gates' own lines:
    BUGBATCH        | (not run yet)                  | (not run yet)
    CABINFAR        | (not run yet)                  | (not run yet)
    CABINLAMP       | (not run yet)                  | (not run yet)
-   CESSNAVREF      | PASS                           | (not run yet)
+   CESSNAVREF      | PASS (2 shards)                | (not run yet)
    CLIMATE         | (not run yet)                  | (not run yet)
    CLIP            | (not run yet)                  | (not run yet)
    CONTRACTS       | (not run yet)                  | (not run yet)
@@ -80,7 +94,7 @@ the gates' own lines:
    DASH            | (not run yet)                  | (not run yet)
    DESIGNCHECK     | (not run yet)                  | (not run yet)
    DMGSETTLE       | (not run yet)                  | (not run yet)
-   DMGUPLOAD       | PASS                           | (not run yet)
+   DMGUPLOAD       | PASS (3 shards)                | (not run yet)
    ENGINELESS      | (not run yet)                  | (not run yet)
    FIN             | (not run yet)                  | (not run yet)
    FINALCLEAR      | (not run yet)                  | (not run yet)
@@ -136,7 +150,7 @@ the gates' own lines:
    ROLLANIM        | (not run yet)                  | (not run yet)
    ROLLSND         | (not run yet)                  | (not run yet)
    ROUNDTRIP       | (not run yet)                  | (not run yet)
-   RWYTREES        | PASS                           | (not run yet)
+   RWYTREES        | NO VERDICT (shard 1/5: no GATE line, 1800.0 s) | (not run yet)
    SAILPLANE       | (not run yet)                  | (not run yet)
    SHEDSHADOW      | (not run yet)                  | (not run yet)
    SHEETWORKER     | (not run yet)                  | (not run yet)
@@ -169,6 +183,10 @@ the gates' own lines:
    FLOATDUP        | SKIPPED (launches a browser)   | SKIPPED (launches a browser)
    PHONETAP        | SKIPPED (launches a browser)   | SKIPPED (launches a browser)
    (28 engine gates dropped at the owner's CHANGE; PARTS and SAVE among them were not in the list sent)
+
+== the two alone reruns asked by the REORDER (A only; reported beside the batch's own reading, which stands in the table)
+   RWYTREES shard 1/5 alone on A: not run yet
+   HITBOX alone on A: not run yet
 
 ==== A_b1 ====
 STOL           FAIL   ((exit code 1))
