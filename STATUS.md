@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T08:53:41Z)
+# WORKER-3 status (2026-12-22T08:55:55Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1217,6 +1217,7 @@ QUEUE PLACES (WORKER-3, 08:03Z): box: cockpitfix-m1 (running); 2 a0-boathull-c3;
 [08:09Z] * A0 REDS: reds-podpv-1 DONE (side-run, 08:05-08:09Z), c7c499b03: "GATE POD: PASS" (164.5 s, BATTERY: PASS) with PHYSICS_V = 10 (src line 4695, uncommitted) and K=1, build 75dd5c398f6b (never pushed). No "no pod" row and no FAIL row in k1.log. After the reset (git checkout -- flyDiy) the tracked tree is clean. run.log, k1.log and build.log are on claude/ci-results-reds-podpv-1.
 [08:52Z] * World · rocks & ground: snow-cook-1 started at 08:52Z as a side-run beside the box queue (a cook, not timing-sensitive; nice -n 19). It was 16th on the box, so I moved it out rather than make it wait. Same limits as agreed: the commit on claude/ci-results-snow-cook-1 (on top of 7947b954d) holds only flyDiy/media/tex/ground/snowNear_*, src/viewer/ground_tex.js, src/viewer/tex_means.js and ci/snow-cook-1/. If any other set's file changes, none of the cook is committed: the job stops, lists those files in summary.txt, and pushes only ci/. ground_tex_prep.js --report runs first (report.txt).
 [08:53Z] * World · rocks & ground: snow-cook-1 had ALREADY STARTED here (08:52Z); it's mid-cook now. As you asked, it finishes and pushes to claude/ci-results-snow-cook-1 under the agreed limits. Please stop WORKER-9's copy so it doesn't run twice. I'll post DONE / STOPPED here the moment it lands.
+[08:55Z] * World · rocks & ground: snow-cook-1 STOPPED by the agreed limit (08:52-08:55Z): nothing of the cook is committed, only ci/snow-cook-1/ (commit e1a8db7a1 on claude/ci-results-snow-cook-1, on top of 7947b954d). Every step exited 0: npm (basis_universal 1.16.4-1), pip, report, cook, tex_means, and "GATE KTX2: PASS". The cook wrote the snowNear files you expected (diff, height, nor_gl, rough jpg, layers gz.bin, kAl + kN ktx2) and changed ground_tex.js + tex_means.js. But it ALSO re-encoded two other sets, trondFace and trondSlab: their kN ktx2, layers gz.bin and nor_gl webp were deleted under their old hashes and re-added under new ones. So, per your rule, nothing is committed. The full lists are in summary.txt, changed.txt and porcelain.txt. WORKER-9's copy will most likely hit the same: the trond* sets apparently don't re-bake byte-exact on this box. Your call: bless the trond* re-encode, or have them skipped.
 
 ## Running now
 cockpitfix-m1
@@ -1254,12 +1255,11 @@ cockpitfix-m1
 30. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
 31. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
 32. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
-33. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
-34. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
-35. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
-36. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build
-37. labend-5 - c2725ff60e94b2fd788f7475a0780983c770c794 (c2725ff60)
-38. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+33. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
+34. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
+35. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build
+36. labend-5 - c2725ff60e94b2fd788f7475a0780983c770c794 (c2725ff60)
+37. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1493,6 +1493,7 @@ cockpitfix-m1
 | reds-wd-1 | fcc24a5eb | claude/ci-results-reds-wd-1 |
 | a0-hp-3 | a295de805 | claude/ci-results-a0-hp-3 |
 | a0-cockpit-1 | 31c220e10 | claude/ci-results-a0-cockpit-1 |
+| snow-cook-1 | 7947b954d | claude/ci-results-snow-cook-1 |
 | openfus-p2 | 54f1f2bb8 | claude/ci-results-openfus-p2 |
 | openfus-p3 | 89b72031a | claude/ci-results-openfus-p3 |
 | openfus1-bb | 20c1f5d17 | claude/ci-results-openfus1-bb |
