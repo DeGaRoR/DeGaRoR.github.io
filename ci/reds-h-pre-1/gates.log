@@ -474,3 +474,20 @@ GATE ALTIPORT: PASS
 [stderr]
 SHARD 3/4: 1 of 6 heavy jobs
 [run_gates] 12/14 jobs done · running HINGE 40 s
+[run_gates] 13/14 jobs done · running BOOTLIFT 10 s
+[run_gates] 13/14 jobs done · running BOOTLIFT 40 s
+[run_gates] 13/14 jobs done · running BOOTLIFT 70 s
+[run_gates] 13/14 jobs done · running BOOTLIFT 100 s
+[run_gates] 13/14 jobs done · running BOOTLIFT 130 s
+[run_gates] 13/14 jobs done · running BOOTLIFT 160 s
+[run_gates] 13/14 jobs done · running BOOTLIFT 190 s
+[run_gates] 13/14 jobs done · running BOOTLIFT 220 s
+[run_gates] 13/14 jobs done · running BOOTLIFT 250 s
+[run_gates] 13/14 jobs done · running BOOTLIFT 281 s
+[run_gates] 13/14 jobs done · running BOOTLIFT 311 s
+[run_gates] 13/14 jobs done · running BOOTLIFT 341 s
+[run_gates] 13/14 jobs done · running BOOTLIFT 371 s
+[run_gates] 13/14 jobs done · running BOOTLIFT 401 s
+[run_gates] 13/14 jobs done · running BOOTLIFT 431 s
+[run_gates] 13/14 jobs done · running BOOTLIFT 461 s
+[run_gates] 13/14 jobs done · running BOOTLIFT 491 s
