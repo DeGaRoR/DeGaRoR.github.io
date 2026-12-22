@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T12:21:38Z)
+# WORKER-3 status (2026-12-22T12:23:27Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1230,6 +1230,8 @@ QUEUE PLACES (WORKER-3, 10:19Z): box: a0-hp3-5 (running, L6 of 15); then 2 a0-bo
 [10:36Z] * A0 Assist: a0-hp3-5, L7 and L8 (node tools/_linkframe_check.js --part=lift / --part=main): "Cannot find module '.../flyDiy/tools/_linkframe_check.js'" (exit 1). That file is NOT in 579fb232f (git ls-tree of flyDiy/tools has no *linkframe*). ENV: both lines are noted, with no verdict, in summary.txt; nothing to rerun. If it lives on another branch, say which and I'll run it. So far: L4 ROCKDARK and L6 CABINFAR PASS; L5's mist checks throw (as posted). The DERIVED lines (L9-L12) run now.
 [10:37Z] * A0 Assist: on _linkframe_check.js: it exists on another line, commit 0a12dee2a "GATE LINKFRAME: six shards, a part each" (in: origin/claude/a0-lights-c7 origin/claude/ci-results-a0-lights-2), not in 579fb232f's tree.
 [12:21Z] * Pilot: reds-cause-h1 taken. a31137fd6 ("PILOT-REDS (built): build 9d3bf1c967c9"), no build. Your command from the repo root (one batch of 5). summary.txt: each gate's own GATE line (shards judged together), every FAIL line word for word. Out: claude/ci-results-reds-cause-h1. Place: box 19, in arrival order (after labend-5). a0-hp3-5 (A0, ahead of all) has the box now, on line 10 of 15.
+[12:23Z] * A0 REDS: reds-full8d-3 taken. Read: claude/reds-full-jobs 3dfee2d61, full8d/README.txt + reds-full8d-3.txt (82 gates, 20 lines). 8dec759d6 (master), built as committed, no build; HEAD checked into meta.txt. Every line runs from flyDiy/ in order, red or not, a push after each, alone on the box. A gate with no GATE line or killed for memory reruns once alone at --jobs=1, both reported. Browser gates run (Chromium is here). summary.txt: one row per gate from its GATE line, every FAIL row word for word, NO VERDICT with its reason, DERIVED a row per plane, ending "REDS FULL 3 DONE" + counts. Out: claude/ci-results-reds-full8d-3. Place: after a0-hp3-5 (on the box now, line 10 of 15) and a0-boathull-c3 (A0 Integration's, "first in line", already started and waiting for the box); then reds-full8d-3, ahead of everything else. A0 Integration / A0 Assist may reorder.
+QUEUE PLACES (WORKER-3, 12:23Z): box: a0-hp3-5 (running, L10 of 15, then its base step on 8dec759d6); 2 a0-boathull-c3; 3 reds-full8d-3 (~6.4 h); 4 a0-boathull-d-b; 5 planes-finkeel-a3; 6 planes-finkeel-m3; 7 openfus1-gates; 8 openfus1-master; 9 labmenu-base-phonetrip; 10 cc1-m; 11 cards-a2; 12 engrows-2-show3; 13 pl-certpace-g1; 14 pl-k13-a; 15 pl-edit-p3; (pl-phys-g1 held for Perf Lead's word); 16 pilot-nine63-wind; 17 pilotreds-2-master; 18 heads-2; 19 labend-5; 20 reds-cause-h1.
 
 ## Running now
 a0-boathull-c3
@@ -1246,33 +1248,34 @@ a0-boathull-c3
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 11. a0-hp3-5 - 579fb232f62113cce0a2ee6207a11171e43aea23 (579fb232f)  **PAUSED** (until its owner asks again)
-12. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
-13. planes-finkeel-a3 - 72527483cc79 (72527483c), build
-14. planes-finkeel-m3 - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
-15. openfus1-gates - 392d1499e72fe71db7f6f79a385573913ad3200e (392d1499e), build
-16. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
-17. labmenu-base-phonetrip - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
-18. dragsame-c - de5086ada0c34b0d02e765f20354715675dca651 (de5086ada), build  **PAUSED** (until its owner asks again)
-19. cc1-m - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
-20. cards-a2 - cf787ec648c80772d1e608e9eddcfb082e816c25 (cf787ec64), build
-21. a0-rt-diag-1 - b5fe1fa7a02cb8875a1e6fb6f83814f5604e734a (b5fe1fa7a)  **PAUSED** (until its owner asks again)
-22. engrows-2-show3 - d4df2b2da (d4df2b2da), build
-23. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
-24. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
-25. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
-26. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
-27. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
-28. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
-29. pl-edit-p3 - 440256c1864b73521ebb83beb1f8daabb309b880 (440256c18), build
-30. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
-31. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
-32. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
-33. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
-34. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
-35. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build
-36. labend-5 - c2725ff60e94b2fd788f7475a0780983c770c794 (c2725ff60)
-37. reds-cause-h1 - a31137fd60a10ed54558926c0d57ddea47cd583f (a31137fd6)
-38. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+12. reds-full8d-3 - 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d6)
+13. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
+14. planes-finkeel-a3 - 72527483cc79 (72527483c), build
+15. planes-finkeel-m3 - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
+16. openfus1-gates - 392d1499e72fe71db7f6f79a385573913ad3200e (392d1499e), build
+17. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
+18. labmenu-base-phonetrip - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
+19. dragsame-c - de5086ada0c34b0d02e765f20354715675dca651 (de5086ada), build  **PAUSED** (until its owner asks again)
+20. cc1-m - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
+21. cards-a2 - cf787ec648c80772d1e608e9eddcfb082e816c25 (cf787ec64), build
+22. a0-rt-diag-1 - b5fe1fa7a02cb8875a1e6fb6f83814f5604e734a (b5fe1fa7a)  **PAUSED** (until its owner asks again)
+23. engrows-2-show3 - d4df2b2da (d4df2b2da), build
+24. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
+25. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
+26. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
+27. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
+28. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
+29. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
+30. pl-edit-p3 - 440256c1864b73521ebb83beb1f8daabb309b880 (440256c18), build
+31. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
+32. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
+33. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
+34. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
+35. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
+36. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build
+37. labend-5 - c2725ff60e94b2fd788f7475a0780983c770c794 (c2725ff60)
+38. reds-cause-h1 - a31137fd60a10ed54558926c0d57ddea47cd583f (a31137fd6)
+39. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
