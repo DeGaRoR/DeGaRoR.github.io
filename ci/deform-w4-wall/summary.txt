@@ -1,0 +1,13 @@
+DONE - GATE DMGWALL: FAIL (2 FAIL rows)
+
+FAIL rows, word for word from run.log:
+  FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+  FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+112 checks, 2 failed, 663 s
+GATE DMGWALL: FAIL
+
+Key lines from diag.txt (probe reproduces 128063/839366 = 15.257 %, 5662 past 1 cm, worst 4.43 cm, none past 5 cm):
+- leaks in 234 of 237 frames; worst frames by count f13/f14 (t 0.27-0.28 s, ~1270 places); deepest 4.43 cm at f19 (t 0.367 s) and 4.42 cm at f218 (t 3.68 s).
+- by section: joint beads > taper 41908, > ceilingLoop 30590, > body 22416, > pillarPassenger 9763; reveal / toele / drawnPane the rest.
+- the nodes those places ride (summed weight, all frames): S3TL#14 50638, S3TR#15 46459 (piece 1), S2TL#10 14657, S2TR#11 14568 (piece 0), S3BR#13 872, S3BL#12 826; the deepest places ride S2T* and S3T* at ~0.5/0.5, i.e. across members 64 S2TL-S3TL, 65 S2TR-S3TR, 68 S2TL-S3TR, 69 S2TR-S3TL, broken in each of the 10 worst frames and at the last frame (S2T on piece 0, S3T on piece 1 there).
+- all structure nodes: 0 of 128063 leak place-frames ride a wheel node (AXLEL#114, AXLER#115, TW#116); no node of this build is skin-only; the place's piece (vp) equals its covering triangle's (cvp) in every leak.

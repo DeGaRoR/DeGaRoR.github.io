@@ -1,0 +1,23 @@
+job: deform-w4-wall
+ref SHA: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master)
+git rev-parse HEAD (detached worktree): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+build: cd flyDiy && node tools/build.js   -> exit 0 (build f78a66a730ee, 496 named inputs; built files left uncommitted)
+check: cd flyDiy && timeout 3000 node tools/_dmg_wall_check.js > run.log 2>&1   -> exit 1
+check UTC start/end: 2026-12-22T15:17:35Z / 2026-12-22T15:28:39Z   (build started 2026-12-22T15:17:28Z)
+nproc: 4   node -v: v22.24.0
+
+PROBE (diagnostics, read-only; not committed anywhere but here):
+- probe_mk.js generates probe_wall.js from tools/_dmg_wall_study.js at this SHA (the study GATE DMGWALL spawns per build), kept
+  verbatim but for: (1) at each leak (d < -0.001, scheme inh only) a record of the frame, depth, wall place (section:layer, v),
+  its non-zero weights R.w2/R.wi (node, weight), its covering triangle (section:layer, t) and the weights at that triangle's
+  three corner indices, R.vp / C.vp; (2) at each inh measure the frame's sim time, D.pc, D.broken, node heights; (3) a JSON dump.
+- run: cd flyDiy && FLYDIY_CERT=1 node --max-old-space-size=6144 tools/_probe_wall.js --build metal --cases nosein --schemes base,inh
+  --out w_study.json --probe probe_wall.json   (the same arguments and env the check gives its 'metal' job), UTC 2026-12-22T15:31:11Z / 2026-12-22T15:32:29Z.
+- Reproduction verified: the probe's own study line reads 'inh leak 128063/839366 (0.15257, >1cm 5662, >5cm 0, worst 0.0443 m)',
+  the check's row: 15.257 % and 5662 of 839366.
+- probe_tab.js prints diag.txt from that JSON. Columns: frame f = the study's inh measure count (f1 = the first frame after the
+  first break), t = sim.t; depth = -d (cm), the study's own signed depth; 'nodes ridden' = summed R.w2 over leaking places;
+  class: WHEEL if in def.refs.mains / refs.tw (AXLEL#114, AXLER#115, TW#116), structure(engine) if refs.engine, structure if the
+  node is an end of any def.beams member, skin-only otherwise (no node of this build is skin-only); piece = D.pc that frame;
+  broken = that node's members with D.broken set that frame (index:ends). In the all-frames table y / piece / broken are at the
+  last frame (t = 4 s). A covering triangle listed with no nodes: no non-zero weight was read at its corner indices.
