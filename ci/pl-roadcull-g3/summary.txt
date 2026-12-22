@@ -1,0 +1,25 @@
+pl-roadcull-g3: side A = card 0e0895ceb (claude/perf-roadcull-1, built as committed, no build); side B = master 8dec759d6 (built f78a66a730ee)
+each gate run alone on the box: node tools/run_gates.js --no-build --jobs=1 --verbose --only=<GATE> (jobs=1 for every gate, not 2: this 15 GB box runs out of memory with two heavy gates or browser pages at once)
+pl-roadcull-g1 and -g2 were dropped (superseded; neither had started).
+
+GATE          | A card                             | B master                           | card-only red?
+--------------------------------------------------------------------------------------------------------------
+ROADLOD       | PASS                               | PASS                               | 
+PAVEMENT      | -                                  | -                                  | 
+PAVEXACT      | -                                  | -                                  | 
+PREMISES      | -                                  | -                                  | 
+FRAMECOST     | -                                  | -                                  | 
+INSTANT       | -                                  | -                                  | 
+BOOT          | -                                  | -                                  | 
+ROUNDTRIP     | -                                  | -                                  | 
+MIRROWN       | -                                  | -                                  | 
+GFX           | -                                  | -                                  | 
+LOOKS         | -                                  | -                                  | 
+LIGHT         | -                                  | -                                  | 
+SCENERYED     | -                                  | -                                  | 
+TERRAINMATCH  | -                                  | -                                  | 
+WATERRAMP     | -                                  | -                                  | 
+ASSETS        | -                                  | -                                  | 
+CONTACT       | -                                  | -                                  | 
+MEDIA         | -                                  | -                                  | 
+
