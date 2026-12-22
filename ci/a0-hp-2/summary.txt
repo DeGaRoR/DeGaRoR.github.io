@@ -1,4 +1,4 @@
-a0-hp-2: line 12/26 in 02:29:33
+a0-hp-2: line 13/26 in 02:44:58
 a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs 0978653a1, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -106,10 +106,10 @@ L11 DMGHEAL          PASS
 L12 SIMDIVERGE       PASS
 L12 PATCHWORKER      PASS
 L12 FRAMECOST        FAIL (15)
-L13 SKISFLY          not run yet
-L13 GLIDE            not run yet
-L13 TERRAINMATCH     not run yet
-L13 DMGNOSE          not run yet
+L13 SKISFLY          PASS
+L13 GLIDE            4x PASS / PASS / PASS / PASS
+L13 TERRAINMATCH     FAIL
+L13 DMGNOSE          PASS
 L14 DMGCLUSTERS      not run yet
 L14 PLAN             not run yet
 L14 LINEUP           not run yet
@@ -129,7 +129,7 @@ L23 SIMWORKER-PLACE  not run yet
 L24 CLOUDSOFT        not run yet
 L25 TREESHEETS       not run yet
 L26 PILOTPAGE        not run yet
-note: EDBUGS, ROLLANIM print two GATE lines, one of information and one "PASS", none FAIL: counted PASS
+note: EDBUGS, ROLLANIM, GLIDE print two GATE lines, one of information and one "PASS", none FAIL: counted PASS
 
 == L04.log: ===== LINE 4/26 2026-12-22T01:25:58Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PACKINPUTS,COOKWAIT,CUTFOLD,STAND,ENGID,PACE,LIVERYTEXT,FLOWNBAKE,LIFE,CARDDRAG,CARS,NAVAID,COWL,HYPOT -> ===== EXIT 0 2026-12-22T01:26:00Z
 == L05.log: ===== LINE 5/26 2026-12-22T01:26:03Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGSPLIT,STARTER,SAVE,HANGAR,FLIGHTREC,SNAPSHOTS,LIVERYSTROKE,EDBUGS,AERO,SKIN,HYDRO,DERELICT,SETTLE,PROGRAMS -> ===== EXIT 0 2026-12-22T01:26:22Z
@@ -189,5 +189,22 @@ note: EDBUGS, ROLLANIM print two GATE lines, one of information and one "PASS", 
         FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
         FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
         FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+== L13.log: ===== LINE 13/26 2026-12-22T02:29:36Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,GLIDE,TERRAINMATCH,DMGNOSE -> ===== EXIT 1 2026-12-22T02:44:58Z
+  TERRAINMATCH FAIL rows, word for word:
+        FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+        FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+        FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+        FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+        FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+        FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+        FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+        FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+        FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+        FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+        FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+        FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))
+        FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))
+        FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))
+        FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))
 
-counts so far: PASS 90 / FAIL 10 / NO VERDICT 0
+counts so far: PASS 93 / FAIL 11 / NO VERDICT 0
