@@ -1,6 +1,6 @@
-2026-12-22T22:06:16Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 455/507 at 22:06Z) | gliders-checks1 since 22:05Z HERE (USER-ASKED) | ws526-sea-2 rerun (3600 s cap) since 21:54Z HERE | heat-impact-3 since 21:55Z HERE | ON HELPERS: cards-a4 ; cards-b4 ; cards-ma4 | WAITING FOR A HELPER SLOT (session limit), in this order: pilotreds-8-a, pilotreds-8-m, cards-mb4. To * Pilot: I can't message back; every FAIL row will be word for word in each ci/<id>/summary.txt
-QUEUE PLACES: 1 gliders-checks1 / 2 ws526-sea-2 / 3 heat-impact-3 (here) / 4 heat-impact-4 (here, starts by itself) / 5 cards-a4 / 6 cards-b4 / 7 cards-ma4 (helpers) / 8 pilotreds-8-a / 9 pilotreds-8-m / 10 cards-mb4 (waiting for a slot)
+2026-12-22T22:08:28Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 455/507 at 22:08Z) | gliders-checks1 since 22:05Z + gliders-rest-wip2 since 22:08Z HERE (USER-ASKED) | ws526-sea-2 rerun (3600 s cap) since 21:54Z HERE | heat-impact-3 since 21:55Z HERE | ON HELPERS: cards-a4 ; cards-b4 ; cards-ma4 | WAITING FOR A HELPER SLOT (session limit), in this order: pilotreds-8-a, pilotreds-8-m, cards-mb4. To * Pilot: I can't message back; every FAIL row will be word for word in each ci/<id>/summary.txt
+QUEUE PLACES: 1 gliders-checks1 / 2 gliders-rest-wip2 / 3 ws526-sea-2 / 4 heat-impact-3 (here) / 5 heat-impact-4 (here, starts by itself) / 6 cards-a4 / 7 cards-b4 / 8 cards-ma4 (helpers) / 9 pilotreds-8-a / 10 pilotreds-8-m / 11 cards-mb4 (waiting for a slot)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
