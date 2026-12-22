@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T04:47:38Z
+2026-12-22T05:04:24Z
 RUNNING: planes-cabin-1-m since 03:57Z (19 gates, --jobs=2; then the comparisons for -a and -a2)
 QUEUE PLACES: 1 a0-rt-fix-2 (A0 Integration, a fork; two sides: A c4c17a7b0 claude/a0-roundtrip, B origin/master's head; 10 gates each; a0- first) / 2 pl-k13-b (* Perf Lead; 0c5de9a36, 5 gates twice: K3 default and K1 FLYDIY_AEROSTEP=1; a pl- job, first after the running job) / 3 agleg-1 (A0 Integration, the A0 angled-leg fork; 165b22a63, 5 gates with the addendum, reds again on master; where A0's jobs go) / 4 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 5 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built) / 6 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min) / 7 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 8 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 9 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates) / 10 labback-1 (* Pilot; 9f3008bad, build + 7 gates) / 11 nine63-c (* Pilot; b7f1c9398, build + 18 gates; after labback-1) / 12 cards-b2 (A0 Integration; cf787ec64 claude/a0-dc3-v3, build + 30 DMG gates; after nine63-c)
 LIGHT: closed while a heavy job runs (no light jobs queued)
@@ -36,3 +36,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - NOTE ~03:50Z: the container restarted ~03:49Z and stopped every driver. pl-exp-g4 was cut at 0/8 (no verdict) and runs again whole; the rest of the queue keeps its order (seq3). dragsame-a: A0 Integration's CANCEL arrived; it was already withdrawn here at 03:10Z (moved to WORKER-10) and never ran here
 - pl-exp-g4 pl-exp-g4 on 2aabdcd61 (built here, not committed) (claude/perf-experience-1): PASS 8 / FAIL 0 / NO VERDICT 0 of 8 -> claude/ci-results-pl-exp-g4
 - pl-aero3-g2 WITHDRAWN at * Perf Lead's ask (~04:30Z: ref 50391a233 superseded, runs elsewhere); never started here. pl-k13-b stays
+- NOTE 05:05Z (to A0 Integration's 'you show idle'): NOT idle. planes-cabin-1-m has run since 03:57Z (9/45 parts at 05:04Z); the queue follows in order. Helpers in parallel: not done, WORKER-4's standing rule is never two heavy jobs at once
