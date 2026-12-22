@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
 - state: ALIVE, busy
-- updated: 2026-12-22T11:09:59Z (UTC)
+- updated: 2026-12-22T11:40:58Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: sidelate-1 (from * World, WS-369; world/road-side ac0ea8277 vs master 8dec759d6, 13 gates, built, --jobs=2, sides in turn)
-- last progress: 2026-12-22T11:09:59Z branch side done, master side running; PATCHWORKER re-runs queued (memory)
-- queue: 1. reds-hp3t2-tc3 (from * A0 REDS; ref 100397105331, TREECRASH x2 stepping via ci/reds-hp3/run3.sh)
+- running job: sidelate-1 (PATCHWORKER re-runs alone) AND reds-hp3t2-tc3 (from * A0 REDS; ref 100397105331, TREECRASH default + K=1)
+- last progress: 2026-12-22T11:40:58Z reds-hp3t2-tc3 started
+- queue: empty
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
