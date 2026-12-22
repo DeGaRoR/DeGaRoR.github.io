@@ -3258,7 +3258,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // state but 1 of its 24 views ran before an edge artifact stopped it; nothing visible may change under 'auto' unproven).
   // `dist`: the distance the last compose used
   const ROADLOD = { near: 450, auto: 450, dist: 450, move: 40, every: 15, timing: false, CH: 32, GAP: 1.6, room: 600000, set: new Set(), tris: 0, full: 0, composed: 0, sent: 0, ms: 0,
-    cull: { on: true, margin: 35 * Math.PI / 180, turn: 10 * Math.PI / 180, keepR: 150, yaw: 0, half: 0, dn: 0, cut: 0, kept: 0 } };   // ROAD-CULL (roadLodTick)   // room: indices kept free for the near part; sent: indices sent since the load
+    cull: { on: true, margin: 35 * Math.PI / 180, turn: 10 * Math.PI / 180, mode: 'compact', keepR: 150, yaw: 0, half: 0, dn: 0, cut: 0, kept: 0 } };   // ROAD-CULL (roadLodTick)   // room: indices kept free for the near part; sent: indices sent since the load
   // roadLod: the mesh REGISTERED at the merge (cheap); its far index is built only the first time the LOD turns on (roadLodBuild),
   // so nothing is held while the roads are FULL (Assist 13 Dec: +15.7 MB arrayBuffers under 'auto' = FULL, the 1060's memory)
   function roadLod(THREE, g) {
@@ -3327,7 +3327,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     const tdn = Math.tan(Math.max(0, Math.min(89 * Math.PI / 180, dn)));
     for (const L of ROADLOD.set) {
       if (!L.far) roadLodBuild(L);
-      const mode = useC ? 'cull' : 'layout';
+      const mode = useC ? 'cull-' + (C.mode === 'zero' ? 'zero' : 'compact') : 'layout';
       const swap = L.mode !== mode; if (swap) { L.mode = mode; L.attr = null; for (const c of L.ch) c.n = undefined; }   // a switch of mode composes at once
       if (L.on && !swap && !moved && !turned && Math.hypot(eye.x - L.x, eye.y - L.y, eye.z - L.z) < ROADLOD.move) continue;
       if (useC) {
@@ -3340,14 +3340,40 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
           if (!keep) { let a = Math.abs(Math.atan2(dx, dz) - yaw); if (a > Math.PI) a = 2 * Math.PI - a; keep = a <= half + Math.asin(Math.min(1, c.r / h)); }
           c.o = !keep; if (keep) k += c.f1 - c.f0; else cut += c.f1 - c.f0;
         }
+        C.cut = cut / 3; C.kept = k / 3;
+        if (C.mode === 'zero') {
+          // ZERO: the old layout kept (every chunk's far triangles in their own place, on the card), a chunk near OR out of the wedge has its
+          // place zeroed; a turn sends only the chunks that changed state (the wedge's two edges), in merged runs, and the near part only
+          // when a chunk came or left near. Cheap to compose; the zeroed places still cost an index fetch each on the card
+          const F = L.far.length, all = !L.attr || L.attr.array.length < F + n, sent0 = ROADLOD.sent;
+          if (all) { L.attr = new L.THREE.BufferAttribute(new Uint32Array(F + Math.max(ROADLOD.room, Math.ceil(n * 1.5))), 1); if (L.THREE.DynamicDrawUsage) L.attr.setUsage(L.THREE.DynamicDrawUsage); L.attr.array.set(L.far); }
+          const O = L.attr.array; if (L.attr.clearUpdateRanges) L.attr.clearUpdateRanges();
+          let a0 = -1, a1 = -1, nearCh = all;
+          const run = () => { if (a1 > a0 && !all && L.attr.addUpdateRange) L.attr.addUpdateRange(a0, a1 - a0); if (a1 > a0) ROADLOD.sent += a1 - a0; };
+          for (const c of L.ch) {
+            const st = c.n ? 1 : c.o ? 2 : 0; if (!all && st === c.st) continue;
+            if ((c.st === 1) !== (st === 1)) nearCh = true; c.st = st;
+            if (st) O.fill(0, c.f0, c.f1); else if (!all) O.set(L.far.subarray(c.f0, c.f1), c.f0);
+            if (c.f0 === a1) a1 = c.f1; else { run(); a0 = c.f0; a1 = c.f1; }
+          }
+          run();
+          if (nearCh) { let w = F; for (const c of L.ch) if (c.n) { O.set(L.full.subarray(c.s, c.e), w); w += c.e - c.s; } if (!all && L.attr.addUpdateRange && w > F) L.attr.addUpdateRange(F, w - F); ROADLOD.sent += w - F; L.w = w; }
+          if (all) ROADLOD.sent += L.w;
+          if (ROADLOD.sent > sent0 || all) { L.attr.needsUpdate = true; ROADLOD.composed++; }
+          if (L.g.index !== L.attr) L.g.setIndex(L.attr); L.g.setDrawRange(0, L.w); L.on = true;
+          ROADLOD.tris = L.w / 3; ROADLOD.full = L.full.length / 3;
+          if (ROADLOD.timing) { const t = performance.now() - now; ROADLOD.ms = Math.max(ROADLOD.ms, t); (ROADLOD.hist || (ROADLOD.hist = [])).push([+t.toFixed(2), ROADLOD.sent - sent0]); }
+          continue;
+        }
         if (!L.attr || L.attr.array.length < k + n) { L.attr = new L.THREE.BufferAttribute(new Uint32Array(Math.max(ROADLOD.room, Math.ceil((k + n) * 2))), 1); if (L.THREE.DynamicDrawUsage) L.attr.setUsage(L.THREE.DynamicDrawUsage); }
         const O = L.attr.array; let w = 0;
         for (const c of L.ch) if (!c.n && !c.o) { O.set(L.far.subarray(c.f0, c.f1), w); w += c.f1 - c.f0; }
         for (const c of L.ch) if (c.n) { O.set(L.full.subarray(c.s, c.e), w); w += c.e - c.s; }
         if (L.attr.clearUpdateRanges) L.attr.clearUpdateRanges(); if (L.attr.addUpdateRange && w) L.attr.addUpdateRange(0, w); ROADLOD.sent += w;
-        L.w = w; L.attr.needsUpdate = true; ROADLOD.composed++; C.cut = cut / 3; C.kept = k / 3;
+        L.w = w; L.attr.needsUpdate = true; ROADLOD.composed++;
         if (L.g.index !== L.attr) L.g.setIndex(L.attr); L.g.setDrawRange(0, L.w); L.on = true;
-        ROADLOD.tris = L.w / 3; ROADLOD.full = L.full.length / 3; if (ROADLOD.timing) ROADLOD.ms = Math.max(ROADLOD.ms, performance.now() - now);
+        ROADLOD.tris = L.w / 3; ROADLOD.full = L.full.length / 3;
+        if (ROADLOD.timing) { const t = performance.now() - now; ROADLOD.ms = Math.max(ROADLOD.ms, t); (ROADLOD.hist || (ROADLOD.hist = [])).push([+t.toFixed(2), w]); }
         continue;
       }
       // THE LAYOUT: every chunk's far triangles in their own place, the near chunks' full triangles after them. A chunk that comes near
