@@ -3032,6 +3032,11 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
         // would merge them irreversibly (the exact failure the paragraph
         // above records for the cage).
         const kud = m0.userData || {};
+        // WS-537 (Deform 22 Dec): THE PLANE A MESH HANGS ON may be the mesh's own (userData.aeroPlane), not only its
+        // material's: the Super Petrel's tip floats hang under the SECOND plane in the wing's own material, so their
+        // bucket took the first plane's binding box (its yMin 0.30 m under the upper spars) and none of their vertices
+        // bound - rigid in the body frame while the lower wing flexed away from them (the user, 22 Dec)
+        const aPl = kud.aeroPlane || (o.userData && o.userData.aeroPlane) || 0;
         const key = (spinKind ? 'p' + spinKind : '') + (sec ? 's' + sec + (sd ? '|' + sd : '')
           : 'c' + m0.color.getHexString() +
             (m0.transparent ? 'a' + Math.round(m0.opacity * 100) : '') +
@@ -3087,7 +3092,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
             (kud.aeroDetRot ? 'D' : '') +
             // G185: the second plane's materials are their own buckets — the
             // game binds each plane's skin to its own spar stations
-            (kud.aeroPlane ? 'P' + kud.aeroPlane : ''));
+            (aPl ? 'P' + aPl : ''));
         // AEROSKIN (G67) rides across as WHAT IT IS, not as what it looked
         // like: the finish key and the shader branch, so the game rebuilds
         // the same material from the same factory rather than approximating
@@ -3116,7 +3121,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
           ...(ud.aeroGrm ? { grm: ud.aeroGrm } : {}),
           // G185: which plane a wing material dresses (2 = the second) — the
           // game binds that group to the second plane's spar stations
-          ...(ud.aeroPlane ? { plane: ud.aeroPlane } : {}),
+          ...(aPl ? { plane: aPl } : {}),
           // G108: the SURFACE CLASS (1 wing, 2 tail; absent means the body),
           // so the flown aeroplane can be told which markings are its wing's
           // and which are its fuselage's. Without it every flown surface came
