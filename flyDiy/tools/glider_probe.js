@@ -18,6 +18,9 @@ const aero = id => W.aerodromes.find(a => a.id === id);
 const aH = aero('HOME'), aTo = aero(toId);
 if (!aTo) throw new Error('no aerodrome ' + toId + ' in the jolene world');
 const lb = LB.loadBuild(FILES[plane]);
+// (A4 isolation: --hook=N overrides the card's tow hook row, 0 none / 1 nose / 2 CG, the line force row cleared with it; --noline: the lineup and the hands, no line and no car)
+if (arg('hook') != null) { const hk = +arg('hook'); lb.spec.gear = Object.assign({}, lb.spec.gear); delete lb.spec.gear.towLineDaN; if (hk > 0) lb.spec.gear.towHook = ['nose', 'cg'][hk - 1]; else delete lb.spec.gear.towHook; if (lb.spec.cage) { lb.spec.cage = Object.assign({}, lb.spec.cage, { towHook: hk, towLine: 0 }); } console.log('OVERRIDE towHook ' + hk + ' (line force row cleared)'); }
+const NOLINE = process.argv.includes('--noline');
 const def = C.buildGen(C.genMigrateSpec(lb.spec));
 const sim = C.makeSim(def, W); sim.reset(0);
 const sheet = C.machineSheet(def);
@@ -47,7 +50,8 @@ if (mode === 'self') {
   let hdg = Math.atan2(dz, dx); lineUp(aH, P0.x, P0.z, hdg);
   let xA = sim.axes()[0]; if (-xA[0] * dx - xA[2] * dz < 0) { hdg += Math.PI; lineUp(aH, P0.x, P0.z, hdg); }
   engOff(); ap.setRoute(aH, aTo);
-  if (mode === 'cartow') {
+  if (mode === 'cartow' && NOLINE) { hands = TW.makeTowHands(sim, { ground: W.terrainH(x0, z0) }); console.log('NOLINE: the lineup and the hands, no line, no car'); }
+  else if (mode === 'cartow') {
     const plan = TW.towPlan(def, sheet.Vs, sim.totalM);   // (drive_mode.js towStart: the glider's own line force when its card gives one)
     const hook = TW.towHookNodes(sim), hp = [0, 0]; for (const i of hook) { hp[0] += sim.p[i * 3] / hook.length; hp[1] += sim.p[i * 3 + 2] / hook.length; }
     const SHEET = require(path.join(ROOT, 'src/cars/car_conquer.json'));
@@ -102,7 +106,7 @@ for (let fr = 0; fr < TMAX * 60; fr++) {
   if (ap.phase !== lastPh && (R.handed || mode === 'self')) { console.log(f(t).padStart(6) + ' PHASE ' + ap.phase + ' agl ' + f(agl, 0) + ' V ' + f(Vg)); lastPh = ap.phase; }
   const pNow = -Math.asin(sim.axes()[0][1]) * 57.3, qNow = R.p0 == null ? 0 : (pNow - R.p0) / dt; R.p0 = pNow;   // (the pitch rate, deg/s, frame to frame)
   if (TRACE && fr % Math.max(1, Math.round(TRACE_DT * 60)) === 0) console.log(f(t).padStart(6) + '   h ' + f(agl, 0) + ' V ' + f(Vg) + ' vs ' + f(cv[1]) + ' pitch ' + f(-Math.asin(sim.axes()[0][1]) * 57.3, 0) + ' bank ' + f(Math.asin(sim.axes()[2][1]) * 57.3, 0) + (line ? ' line ' + (line.on ? 'on ' + f((line.T || 0) / 1000, 2) + ' kN' : 'off') : '') + ' q ' + f(qNow, 1) + ' nz ' + f(sim.out && sim.out.nz, 2) + ' de ' + f(sim.ctl.de, 2) + ' thr ' + f(sim.ctl.thr || 0, 2) + (R.handed ? ' ' + ap.phase : '') + ' to ' + f(Math.hypot(cg[0] - aTo.x, cg[2] - aTo.z), 0) + ' m');
-  if (TRACE && Dm && Dm.breaks && !R.capShown && sim.damageCaps) { R.capShown = true; const K = sim.damageCaps(), b = Dm.firstBreak.beam; console.log('       first break beam ' + b + ' cap tension ' + f(K.FY[b] / 1000, 2) + ' kN, compression ' + f(K.FC[b] / 1000, 2) + ' kN'); }
+  if (TRACE && Dm && Dm.breaks && !R.capShown && sim.damageCaps) { R.capShown = true; const K = sim.damageCaps(), b = Dm.firstBreak.beam; console.log('       first break beam ' + b + ' cap tension ' + f(K.FY[b] / 1000, 2) + ' kN, compression ' + f(K.FC[b] / 1000, 2) + ' kN'); const bm = def.beams && def.beams[b]; if (bm) { const na = def.nodes[bm.a || bm[0]], nb = def.nodes[bm.b || bm[1]]; console.log('       its ends ' + JSON.stringify([bm.a ?? bm[0], na && na.tag, na && na.p.map(v => +v.toFixed(2)), bm.b ?? bm[1], nb && nb.tag, nb && nb.p.map(v => +v.toFixed(2))]) + ' cls ' + bm.cls + ' L ' + f(bm.L, 3)); } }
   if (Dm && Dm.crashed) { console.log(f(t).padStart(6) + ' CRASHED: ' + Dm.reason + ' at ' + JSON.stringify(Dm.at)); break; }
   if (ap.phase === 'STOPPED' && (R.handed || mode === 'self')) break;
   if (t > 10 && sim.wheelsOnGround() && Vg < 0.3) { if (++R.still > 600) { console.log(f(t).padStart(6) + ' STOPPED STILL on its wheels, ' + f(Math.hypot(cg[0] - x0, cg[2] - z0), 0) + ' m from the start'); break; } } else R.still = 0;
