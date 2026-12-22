@@ -356,3 +356,17 @@ GATE STOL: PASS
 [run_gates] 8/36 jobs done · running GEN/2 292 s, GEN/3 39 s
 [run_gates] 8/36 jobs done · running GEN/2 322 s, GEN/3 69 s
 [run_gates] 8/36 jobs done · running GEN/2 352 s, GEN/3 99 s
+[run_gates] 8/36 jobs done · running GEN/2 382 s, GEN/3 129 s
+[run_gates] 8/36 jobs done · running GEN/2 412 s, GEN/3 159 s
+[run_gates] 8/36 jobs done · running GEN/2 442 s, GEN/3 189 s
+[run_gates] 8/36 jobs done · running GEN/2 472 s, GEN/3 219 s
+[run_gates] 8/36 jobs done · running GEN/2 502 s, GEN/3 250 s
+[run_gates] 8/36 jobs done · running GEN/2 532 s, GEN/3 280 s
+[run_gates] 8/36 jobs done · running GEN/2 562 s, GEN/3 310 s
+[run_gates] 8/36 jobs done · running GEN/2 592 s, GEN/3 340 s
+[run_gates] 8/36 jobs done · running GEN/2 622 s, GEN/3 370 s
+[run_gates] 9/36 jobs done · running GEN/3 400 s, UISMOKE 4 s
+[run_gates] 9/36 jobs done · running GEN/3 430 s, UISMOKE 34 s
+[run_gates] 9/36 jobs done · running GEN/3 460 s, UISMOKE 64 s
+[run_gates] 9/36 jobs done · running GEN/3 490 s, UISMOKE 94 s
+[run_gates] 9/36 jobs done · running GEN/3 520 s, UISMOKE 124 s
