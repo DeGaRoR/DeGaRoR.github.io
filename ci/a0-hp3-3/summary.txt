@@ -13,6 +13,7 @@ LINE 04 exit 0, 3 s | 14 GATE lines, 0 FAIL
 LINE 05/26 start 10:23:37, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONLIVE,PANEL,GENPAIRS,WIRES,PROPFIT,WORKBENCH,TECH,ANIMALS,FLAPS,PLOTQUERY,FLOATLETTERS,GEO,BUILD,DEPOSITCOST
 LINE 05 exit 0, 16 s | 14 GATE lines, 0 FAIL
 LINE 06/26 start 10:23:56, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FARSLOTS,LIVERYSTICKERS,DEFAULT,PWA,MISSIONS,MUDCOAT,FRAMES,SPITFIX,GFXLOOK,PRICE,NAMES,PLANEFICHE,SPAWNSEAT,WINDRASTER
+LINE 06 exit 0, 104 s | 14 GATE lines, 0 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -50,20 +51,20 @@ LINE 06/26 start 10:23:56, from flyDiy/: node tools/run_gates_long.js --no-build
   GEO              PASS       line 05: GATE GEO: PASS
   BUILD            PASS       line 05: GATE BUILD: PASS
   DEPOSITCOST      PASS       line 05: GATE DEPOSITCOST: PASS
-  FARSLOTS         RUNNING    (line 06)
-  LIVERYSTICKERS   RUNNING    (line 06)
-  DEFAULT          RUNNING    (line 06)
-  PWA              RUNNING    (line 06)
-  MISSIONS         RUNNING    (line 06)
-  MUDCOAT          RUNNING    (line 06)
-  FRAMES           RUNNING    (line 06)
-  SPITFIX          RUNNING    (line 06)
-  GFXLOOK          RUNNING    (line 06)
-  PRICE            RUNNING    (line 06)
-  NAMES            RUNNING    (line 06)
-  PLANEFICHE       RUNNING    (line 06)
-  SPAWNSEAT        RUNNING    (line 06)
-  WINDRASTER       RUNNING    (line 06)
+  FARSLOTS         PASS       line 06: GATE FARSLOTS: PASS
+  LIVERYSTICKERS   PASS       line 06: GATE LIVERYSTICKERS: PASS
+  DEFAULT          PASS       line 06: GATE DEFAULT: PASS
+  PWA              PASS       line 06: GATE PWA: PASS
+  MISSIONS         PASS       line 06: GATE MISSIONS: PASS
+  MUDCOAT          PASS       line 06: GATE MUDCOAT: PASS
+  FRAMES           PASS       line 06: GATE FRAMES: PASS
+  SPITFIX          PASS       line 06: GATE SPITFIX: PASS
+  GFXLOOK          PASS       line 06: GATE GFXLOOK: PASS
+  PRICE            PASS       line 06: GATE PRICE: PASS
+  NAMES            PASS       line 06: GATE NAMES: PASS
+  PLANEFICHE       PASS       line 06: GATE PLANEFICHE: PASS
+  SPAWNSEAT        PASS       line 06: GATE SPAWNSEAT: PASS
+  WINDRASTER       PASS       line 06: GATE WINDRASTER: PASS
   AA               NOT RUN YET (line 07)
   CLOUDGHOST       NOT RUN YET (line 07)
   CABIN            NOT RUN YET (line 07)
@@ -146,4 +147,4 @@ LINE 06/26 start 10:23:56, from flyDiy/: node tools/run_gates_long.js --no-build
   OPENORDER        NOT RUN YET (line 24)
   DMGDETERMINISM   NOT RUN YET (line 25)
 
-SO FAR: PASS 28 / FAIL 0 / NO VERDICT 0
+SO FAR: PASS 42 / FAIL 0 / NO VERDICT 0
