@@ -749,6 +749,13 @@ if (!BENCH_ONLY) {
 // section 6's ctl.flare - and a bigger tail is what the real STOL Cubs carry) and a new paint job. Every change is
 // an editor row in spec.cage, JOINED here through the game's load door. Read on the design numbers (the circuits
 // are in reports/evidence/STOL-WING-2/showcase_flown.log: lift-off 46.2 m against the stock 96.1).
+// ITS BATTERY (ENGINE ROWS, 22 Dec 2026): the user's ENGINE MASS = DRY ruling took the starter and alternator out of the
+// 915 iS row (82.2 -> 77.8 kg; the ledger already bills both under the basic fit), so 4.4 kg left the nose and the CG went
+// 1.2 cm aft (x 0.728 -> 0.740): the full-flap approach trim passed its nose-down budget and the build was judged
+// flapless (Vs0 42.5 -> 49.2 km/h). The cure is the builder's, a garage row: the heavy 35 Ah battery (12.5 kg) on the
+// firewall where the 16 Ah sat (systems.elec.battery 'leadHeavy') - x 0.734, 500.6 kg against the old 500.0, flaps back
+// (Vs0 42.5, Vref 55.2 as before). The battery cannot go further forward (battPlace st 0 is the firewall already); moving
+// the engine 5 cm forward on its mount does it too (x 0.729) but redraws the nose.
 if (!BENCH_ONLY) {
   console.log('8. THE SHOWCASE STOL CUB (builds/candidates/stol_cub_showcase.json)');
   const SHOW = JSON.parse(fs.readFileSync(path.join(T, '..', 'builds', 'candidates', 'stol_cub_showcase.json'), 'utf8'));
