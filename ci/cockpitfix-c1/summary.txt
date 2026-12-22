@@ -25,6 +25,6 @@ TAILWHEEL FAIL | first failing line: FAIL I down & out: takes off, flies HOME's 
     FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
 SAILPLANE PASS
 ENGINELESS PASS
-COMMITHYGIENE NO VERDICT (no section in the log: not run or cut)
+COMMITHYGIENE PASS
 
-TOTALS: 9 PASS, 2 FAIL, 11 NO VERDICT, 0 SKIPPED (of 22)
+TOTALS: 10 PASS, 2 FAIL, 10 NO VERDICT, 0 SKIPPED (of 22)
