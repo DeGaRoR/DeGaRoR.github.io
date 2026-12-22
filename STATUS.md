@@ -1,17 +1,18 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T20:10:21Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.24 4.55 4.25
+- State: ALIVE. Updated: 2026-12-22T20:21:11Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.26 4.88 4.58
 
 ## Running now (here)
-- lane RB (* A0 REDS), one after the other: reds-ws189-k2p1n (4132be18b, WV=7 P1 K2.0), reds-ws189-k2p2 (4132be18b, WV=7 P2 K2.0) -> claude/ci-results-<id>; started 19:52Z
-- deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (run_gates builds). RUN 2 since 18:45:52Z, the sides ONE AFTER THE OTHER (card first, ~1.5 h each; card at 9/23 at 20:10Z): run 1 ran them at once and the box ran out of memory at 18:30Z (DERIVED: 18 shards, a ~3.2 GB child per shard; two card children were killed), so run 1 is void (kept in run1_stopped/) -> claude/ci-results-deform-bt1-five
+- lane RC (* A0 REDS) ref=41edf5728, one after the other: reds-ws189-ctl2 (v0 K1 D1.5 + k2 V7 K2.0 D1.0), then reds-ws189-k2p1b (V7 P1 K2.0 x drift 1.0..2.0) -> claude/ci-results-<id>; started 20:24Z
+- deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (run_gates builds). RUN 2 since 18:45:52Z, the sides ONE AFTER THE OTHER (card first, ~1.5 h each; card at 11/23 at 20:20Z): run 1 ran them at once and the box ran out of memory at 18:30Z (DERIVED: 18 shards, a ~3.2 GB child per shard; two card children were killed), so run 1 is void (kept in run1_stopped/) -> claude/ci-results-deform-bt1-five
     SKIPPED-BROWSER both sides: BETA (boots the real garage through plane_shot.js = headless Chromium).
 
 ## MY MISTAKE 17:52Z: a stray branch claude/ci-results-deform-x
 - A typo in a push command also pushed reds-ws189-d-a's result commit (d9ffe5292) to a NEW branch, claude/ci-results-deform-x. It is NOT a Deform job: it is the same commit as claude/ci-results-reds-ws189-d-a, nothing else. The git proxy refuses deletes here (HTTP 403), so it stays; anyone may ignore it or delete it.
 
 ## Dropped (as the requesters asked)
+- reds-ws189-k2p2 STOPPED 20:22Z (running) and reds-ws189-k2p1n VOIDED (it had finished 20:18Z): the requester's ref 4132be18b had a probe bug; both branches say so at the top.
 - deform-ws189-3 (CARD edcf26ae4 vs master; and its built-files branch, which I would have declined anyway): dropped before it started (Deform: OBSTACLE moved to REDS). Nothing pushed.
 - deform-benchtorn-gates-card (7116863e5): stopped 09:57Z at 0/15, superseded -> its branch says so. deform-benchtorn-gates-card2 (d551ddf01): dropped before it started (Deform 10:1xZ: superseded; the card battery comes later as a new job); no branch.
 - ninefl-1 (23073a516): replaced by ninefl-2 (* Pilot: its ref is out of date). Its branch holds only the stopped run 1.
