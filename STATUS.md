@@ -1,12 +1,13 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T07:23:36Z (UTC)
+- updated: 2026-12-22T07:26:07Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: openfus1-gates-b (* Garage, a ready; 392d1499e; 18 batches, ~10-15 h), at 1 of 18 batches
-- last progress: 2026-12-22T07:23:36Z a0-boathull-diag DONE beside it (~3 min)
+- running: openfus1-gates-b (* Garage; ref 392d1499e)
+- last progress: 2026-12-22T07:26:07Z queued skis2-g1 (behind dc3v3-pics); PILOT found to carry a wall-clock check
 
 ## Queue (in order)
 1. dc3v3-pics (A0 Integration): a7ba2a271 [build]; PLANELISTS,MEDIA,PLANEFICHE (BETA SKIPPED-BROWSER); out claude/ci-results-dc3v3-pics. Starts after openfus1-gates-b.
+2. skis2-g1 (A0-SKIS): ecd0b6e00 (built, no build); SKISARDENT,NINESTRIPS,ALTIPORT,UNIFY,WS109,SKISFLY,SNOWFLY,SKISEL,SKIS,INPUT,COMMITHYGIENE,BUILT --jobs=2 (PILOT SKIPPED-TIMING: test_pilot.js:697 dtq < 40 ms wall-clock); pushes GATE table + each FAIL's last 40 lines + SKISARDENT full output; out claude/ci-results-skis2-g1. Starts after dc3v3-pics. No helper slot left (5/5 used); openfus (a landing job) holds the 4 CPUs ~10-15 h from 06:47Z. A0 can ask to move it ahead of openfus.
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
@@ -34,3 +35,4 @@
 - openfus1-gates-b (* Garage): the sent cmd was the whole core battery (no --only). Skipped here, node-only rule: SKIPPED-BROWSER CLOUDSOFT, PHONETAP, DMGCERTCOST, DMGGLASS, DMGDETERMINISM, CARDS, GARAGEBUGS-PAGE, BETA, PRECISE, GARAGETAPS, SHEETWORKER, NOCONES, TREESHEETS, IMPSHARE, PAGERIG, LAZY. SKIPPED-TIMING BENCHTIME, WATERDAMP, SOILWET, TESTFIELD, PREMISES, BIPLANE, TAKEOFF, DMGSCUFF, ROCKMAP, DUST, SNOWMUDFX (each has a verdict row on a measured time). They need the box. The timing list comes from a code scan for clock-measured verdicts; a timing row that is phrased differently could have been missed.
 - TIMING FLAG on a0-hp-4: its list held SOILWET (L7), PREMISES (L9), WATERDAMP (L9), SNOWMUDFX (L6), ROCKMAP (L12) and TAKEOFF (L13), which have verdict rows on measured time. They ran there before this was seen. Their verdicts on this cloud box partly measure the machine. a0-hp-4's summary will say so at the end.
 - 06:48Z A0: a0-hp-1..5 obsolete -> a0-hp-4 dropped (partial pushed). Queue in A0's order: openfus1-gates-b, cockpitfix-c1, dc3v3-pics. 'a0-slope / labwater leftovers': no such job has reached this worker (a0-labwater-1 and a0-labwater-cmp are DONE). Send the job text and it joins the queue.
+NOTE 07:26Z: PILOT carries a wall-clock check (test_pilot.js:697, dtq < 40 ms). It is SKIPPED-TIMING in skis2-g1. Its verdict in openfus1-gates-b (PILOT is in that core list) will be flagged as wall-clock-dependent in that summary.
