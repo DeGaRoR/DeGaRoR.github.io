@@ -1,0 +1,20 @@
+JOB planes-cabin-1-b1 - gate verdicts (each from the gate's own GATE line in its === ID === section)
+
+STOL PASS
+GEN PASS  [shards: 0:PASS, 1:PASS, 2:PASS, 3:PASS]
+JOIN PASS
+SPECFIX PASS
+BOATLAB PASS
+
+TOTALS: 5 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED-BROWSER (of 5 gates)
+
+run_gates: EXIT CODE 0
+
+BUILT FILES: the requested copy of the five built files was DECLINED by the runner (runner rule: no built files are committed or pushed).
+Build id: build 17ad0f7f2b99 from 'node tools/build.js'; run_gates' own build printed: build 17ad0f7f2b99
+sha256sum after the build (flyDiy/; identical after tools/build.js and after run_gates' rebuild: yes):
+  d8f28d315472f9913564072e0ec307d9fff002cb54e43754b5091bed314161db  index.html
+  6f4d374a7a6fe4dcfb01d307462c7bf13b0bc83b13430b3296eec4a9ea2ecb76  dev.html
+  e0df45d3e076e20ac2cc309a0ad52c57281577eb870fe4006859cbc0a895ac4f  sw.js
+  7649bd679c43b4b8752e1321a5c171659a40a8f3a7c162c7f6fd3fcc4d547db8  version.json
+  c8a2d03ad89d205c810537e5591ea770c5ad324b3a4fe70e9e0f01ab9d626b4e  tools/flight_core.js

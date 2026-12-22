@@ -1,0 +1,13 @@
+runner: WORKER-7d (cloud, spawned by WORKER-7)
+job: planes-cabin-1-b1 (from the * Planes session)
+ref: 42b87e25f015d8ea8fe97fd8bb1475e4a1ab912f (branch claude/planes-cabin-1)
+HEAD: 42b87e25f015d8ea8fe97fd8bb1475e4a1ab912f  (separate shallow checkout of that SHA)
+build: build 17ad0f7f2b99
+UTC start: 2026-12-22T13:21:35Z
+UTC end: 2026-12-22T13:53:57Z
+nproc: 4
+node --version: v22.24.0
+commands (from flyDiy/):
+  node tools/build.js
+  node tools/run_gates.js --only=STOL,GEN,JOIN,SPECFIX,BOATLAB --jobs=2 --verbose   (run_gates builds again first)
+built-file copy: declined by the runner; build id + sha256 in summary.txt instead
