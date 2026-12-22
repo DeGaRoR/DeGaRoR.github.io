@@ -1,15 +1,1 @@
-RUNNING (partial log)
-NINESTRIPS NO VERDICT (no section in the log: not run or cut)
-ALTIPORT NO VERDICT (no section in the log: not run or cut)
-ONEWAYLAND NO VERDICT (no section in the log: not run or cut)
-SKISARDENT NO VERDICT (no section in the log: not run or cut)
-SLOPE NO VERDICT (no section in the log: not run or cut)
-APSIMTIME NO VERDICT (no section in the log: not run or cut)
-STOL NO VERDICT (no section in the log: not run or cut)
-UNIFY NO VERDICT (no section in the log: not run or cut)
-
-TOTALS: 0 PASS, 0 FAIL, 8 NO VERDICT, 0 SKIPPED (of 8)
-
-Log section lines:
-### node flyDiy/tools/build.js
-### build exit 0
+NOT DONE. Run 1 (started ~09:31Z) was STOPPED by WORKER-10 at ~09:47Z, 0/23 jobs done, to run landing jobs first (openfus-touch-c from A0, cc-gb and deform-benchtorn-gates for ready candidates). No verdicts from it (its log: run1-stopped.log). ninefl-1 restarts from scratch after them; this branch is overwritten then.
