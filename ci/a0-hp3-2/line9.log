@@ -106,3 +106,191 @@ GATE STABILATOR: PASS
 59 ok, 0 failed
 GATE WILGAGEAR: PASS
 [run_gates] 9/14 jobs done · running MICRO 105 s, PREMRASTER 14 s
+[run_gates] 10/14 jobs done · running PREMRASTER 44 s
+[run_gates] 10/14 jobs done · running PREMRASTER 74 s
+[run_gates] 10/14 jobs done · running PREMRASTER 104 s
+[run_gates] 10/14 jobs done · running PREMRASTER 134 s
+[run_gates] 10/14 jobs done · running PREMRASTER 164 s
+[run_gates] 10/14 jobs done · running PREMRASTER 194 s
+[run_gates] 10/14 jobs done · running PREMRASTER 224 s
+[run_gates] 10/14 jobs done · running PREMRASTER 254 s
+[run_gates] 11/14 jobs done · running DMGFPS 3 s
+[run_gates] 11/14 jobs done · running DMGFPS 33 s
+[run_gates] 11/14 jobs done · running DMGFPS 63 s
+[run_gates] 11/14 jobs done · running DMGFPS 93 s
+[run_gates] 11/14 jobs done · running DMGFPS 123 s
+=== DMGFPS ===
+(123 s, 9 cases, damage on)
+  ok    the PACE block lifted out of app.js: page 30 fps, cap 30 2; page 30 fps, cap 30, 2x 4; page 10 fps, cap 30 4; page 10 fps, cap 30, 2x 8; page 5 fps, cap 30 4; page 5 fps, cap 30, 2x 8; page 2 fps, cap 30 2; page 2 fps, cap 30, 2x 4; page 30 fps, cap 60 2; page 30 fps, cap 60, 2x 4; page 10 fps, cap 60 4; page 10 fps, cap 60, 2x 8; page 5 fps, cap 60 4; page 5 fps, cap 60, 2x 8; page 2 fps, cap 60 1; page 2 fps, cap 60, 2x 2
+the Cub into a trunk at 30 m/s, the centreline:
+  the 60 fps run: 155 of 300 steps (over: the page ends it); CRASHED (a fus member broke at 1.32 s), 109 members set, 88 broken, 61267.5 J; the fastest node 17.97 m/s off the CG (40 s)
+  ok    the setup is TREE-CRASH's case to the bit (the lib's atTrunk 2c05a8036188, here 2c05a8036188)
+  ok    at 60 fps it crashes and the flight is over
+  ok    the velocity guard never trips (the fastest node 17.97 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 180 (its first read at or after 155); bitwise the 60 fps run there, the same verdict (62265.4 J, 88 broken, 17069 yields; past the 60 fps end +997.844 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 156 (its first read at or after 155); bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 156 (its first read at or after 155); bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 156 (its first read at or after 155); bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 156 (its first read at or after 155); bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 160 (its first read at or after 155); bitwise the 60 fps run there, the same verdict (61282.9 J, 88 broken, 17059 yields; past the 60 fps end +15.324 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 180 (its first read at or after 155), the snapshot flagged at 155; bitwise the 60 fps run there, the same verdict (62265.4 J, 88 broken, 17069 yields; past the 60 fps end +997.844 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 156 (its first read at or after 155), the snapshot flagged at 155; bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 156 (its first read at or after 155), the snapshot flagged at 155; bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 156 (its first read at or after 155), the snapshot flagged at 155; bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 180 (its first read at or after 155), the snapshot flagged at 156; bitwise the 60 fps run there, the same verdict (62265.4 J, 88 broken, 17069 yields; past the 60 fps end +997.844 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 156 (its first read at or after 155), the snapshot flagged at 156; bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 156 (its first read at or after 155), the snapshot flagged at 156; bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 156 (its first read at or after 155), the snapshot flagged at 156; bitwise the 60 fps run there, the same verdict (61268.0 J, 88 broken, 17046 yields; past the 60 fps end +0.515 J, +0 broken)
+the metal Cessna into a trunk at 30 m/s, the centreline:
+  the 60 fps run: 78 of 300 steps (over: the page ends it); CRASHED (broke up: the fuselage parted (TPB off the core) at 1.28 s), 35 members set, 49 broken, 22946.6 J; the fastest node 27.44 m/s off the CG (39 s)
+  ok    the setup is TREE-CRASH's case to the bit (the lib's atTrunk d24c6b0f7d2f, here d24c6b0f7d2f)
+  ok    at 60 fps it crashes and the flight is over
+  ok    the velocity guard never trips (the fastest node 27.44 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 90 (its first read at or after 78); bitwise the 60 fps run there, the same verdict (52107.4 J, 81 broken, 8486 yields; past the 60 fps end +29160.894 J, +32 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 84 (its first read at or after 78); bitwise the 60 fps run there, the same verdict (34060.4 J, 57 broken, 2193 yields; past the 60 fps end +11113.885 J, +8 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 78 (its first read at or after 78); bitwise the 60 fps run there, the same verdict (22946.6 J, 49 broken, 758 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 78 (its first read at or after 78); bitwise the 60 fps run there, the same verdict (22946.6 J, 49 broken, 758 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 80 (its first read at or after 78); bitwise the 60 fps run there, the same verdict (33505.2 J, 57 broken, 1868 yields; past the 60 fps end +10558.663 J, +8 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 80 (its first read at or after 78); bitwise the 60 fps run there, the same verdict (33505.2 J, 57 broken, 1868 yields; past the 60 fps end +10558.663 J, +8 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 90 (its first read at or after 78), the snapshot flagged at 78; bitwise the 60 fps run there, the same verdict (52107.4 J, 81 broken, 8486 yields; past the 60 fps end +29160.894 J, +32 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 84 (its first read at or after 78), the snapshot flagged at 78; bitwise the 60 fps run there, the same verdict (34060.4 J, 57 broken, 2193 yields; past the 60 fps end +11113.885 J, +8 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 78 (its first read at or after 78), the snapshot flagged at 78; bitwise the 60 fps run there, the same verdict (22946.6 J, 49 broken, 758 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 78 (its first read at or after 78), the snapshot flagged at 78; bitwise the 60 fps run there, the same verdict (22946.6 J, 49 broken, 758 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 92 (its first read at or after 78), the snapshot flagged at 80; bitwise the 60 fps run there, the same verdict (55774.6 J, 90 broken, 11406 yields; past the 60 fps end +32828.065 J, +41 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 84 (its first read at or after 78), the snapshot flagged at 80; bitwise the 60 fps run there, the same verdict (34060.4 J, 57 broken, 2193 yields; past the 60 fps end +11113.885 J, +8 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 80 (its first read at or after 78), the snapshot flagged at 80; bitwise the 60 fps run there, the same verdict (33505.2 J, 57 broken, 1868 yields; past the 60 fps end +10558.663 J, +8 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 80 (its first read at or after 78), the snapshot flagged at 80; bitwise the 60 fps run there, the same verdict (33505.2 J, 57 broken, 1868 yields; past the 60 fps end +10558.663 J, +8 broken)
+the Cub into a trunk at 30 m/s, the wing 2.5 m out:
+  the 60 fps run: 257 of 360 steps (over: the page ends it); CRASHED (a wing member broke at 1.37 s), 30 members set, 12 broken, 12592.3 J; the fastest node 23.72 m/s off the CG (47 s)
+  ok    the setup is TREE-CRASH's case to the bit (the lib's atTrunk 3f8cc67c6c25, here 3f8cc67c6c25)
+  ok    at 60 fps it crashes and the flight is over
+  ok    the velocity guard never trips (the fastest node 23.72 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 270 (its first read at or after 257); bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 264 (its first read at or after 257); bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 258 (its first read at or after 257); bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 258 (its first read at or after 257); bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 260 (its first read at or after 257); bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 264 (its first read at or after 257); bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 270 (its first read at or after 257), the snapshot flagged at 257; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 264 (its first read at or after 257), the snapshot flagged at 257; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 258 (its first read at or after 257), the snapshot flagged at 257; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 258 (its first read at or after 257), the snapshot flagged at 257; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 272 (its first read at or after 257), the snapshot flagged at 260; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 264 (its first read at or after 257), the snapshot flagged at 260; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 260 (its first read at or after 257), the snapshot flagged at 260; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 260 (its first read at or after 257), the snapshot flagged at 260; bitwise the 60 fps run there, the same verdict (12592.3 J, 12 broken, 4580 yields; past the 60 fps end +0.000 J, +0 broken)
+the Cub dropped at FAR 23.473's limit sink:
+  the 60 fps run: 120 of 120 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 3.30 m/s off the CG (36 s)
+  ok    at 60 fps nothing yields (0 yields, 0 J, nothing broken, no crash)
+  ok    the velocity guard never trips (the fastest node 3.30 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+the metal Cessna dropped at FAR 23.473's limit sink:
+  the 60 fps run: 120 of 120 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 4.97 m/s off the CG (53 s)
+  ok    at 60 fps nothing yields (0 yields, 0 J, nothing broken, no crash)
+  ok    the velocity guard never trips (the fastest node 4.97 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+the Cessna on floats dropped onto the water at FAR 23.473's limit sink:
+  the 60 fps run: 120 of 120 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 1.81 m/s off the CG (81 s)
+  ok    at 60 fps nothing yields (0 yields, 0 J, nothing broken, no crash)
+  ok    the velocity guard never trips (the fastest node 1.81 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 120 (its first read at or after 120); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+the Cub's 5 m/s level pancake on the water:
+  the 60 fps run: 240 of 240 steps; no crash, 7 members set, 0 broken, 225.5 J; the fastest node 8.26 m/s off the CG (38 s)
+  ok    the velocity guard never trips (the fastest node 8.26 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (225.5 J, 0 broken, 452 yields; past the 60 fps end +0.000 J, +0 broken)
+the Cessna on floats' 5 m/s level pancake on the water:
+  the 60 fps run: 240 of 240 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 4.06 m/s off the CG (64 s)
+  ok    the velocity guard never trips (the fastest node 4.06 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+the twin's float nose-in (90 km/h, 5 m/s, 20 deg):
+  the 60 fps run: 240 of 240 steps; no crash, 0 members set, 0 broken, 0.0 J; the fastest node 16.84 m/s off the CG (45 s)
+  ok    the velocity guard never trips (the fastest node 16.84 m/s off the CG, the guard 150)
+  ok    nominal 2 fps (30 steps a read) [30 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 5 fps (12 steps a read) [12 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 10 fps (6 steps a read) [6 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    nominal 30 fps (2 steps a read) = page 30 fps, cap 30 = page 2 fps, cap 30 = page 30 fps, cap 60 = page 2 fps, cap 60, 2x [2 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 30 fps, cap 30, 2x = page 10 fps, cap 30 = page 5 fps, cap 30 = page 2 fps, cap 30, 2x = page 30 fps, cap 60, 2x = page 10 fps, cap 60 = page 5 fps, cap 60 [4 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    page 10 fps, cap 30, 2x = page 5 fps, cap 30, 2x = page 10 fps, cap 60, 2x = page 5 fps, cap 60, 2x [8 steps a frame]: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 30: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 12: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 1, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 30: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 12: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 6: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  ok    worker host, turns of 4, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  145/145 checks
+GATE DMGFPS: PASS
+[run_gates] 12/14 jobs done · running REALBAND 30 s
+[run_gates] 12/14 jobs done · running REALBAND 60 s
+[run_gates] 12/14 jobs done · running REALBAND 90 s
+[run_gates] 12/14 jobs done · running REALBAND 120 s
+[run_gates] 12/14 jobs done · running REALBAND 150 s
+[run_gates] 12/14 jobs done · running REALBAND 180 s
+[run_gates] 12/14 jobs done · running REALBAND 210 s
+[run_gates] 12/14 jobs done · running REALBAND 240 s
