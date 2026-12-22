@@ -24,6 +24,10 @@ const NOLINE = process.argv.includes('--noline');
 const def = C.buildGen(C.genMigrateSpec(lb.spec));
 const sim = C.makeSim(def, W); sim.reset(0);
 const sheet = C.machineSheet(def);
+// (the user 22 Dec on the LS4's tow: 'a far too high AoA'): the WING's angle of attack (the body's + the wing's incidence) against its stall
+const PW = def.params && def.params.polarWing, INC = ((def.spec.wing && def.spec.wing.incidence) || 0) * Math.PI / 180, A_ST = PW ? PW.aStall : null;
+const aW = () => (sim.out.alpha || 0) + INC;
+console.log('WING stall AoA ' + (A_ST != null ? (A_ST * 57.3).toFixed(1) : '-') + ' deg (incidence ' + (INC * 57.3).toFixed(1) + ' deg), Vs ' + (sheet.Vs || 0).toFixed(1) + ' m/s');
 console.log('PLANE ' + plane + ' ' + FILES[plane] + ' mass ' + f(sim.totalM, 0) + ' kg, Vs ' + f(sheet.Vs) + ' m/s, engines ' + (sim.eng ? sim.eng.length : 0) + ', damage ' + (sim.damage ? 'on' : 'n/a') + '; to ' + toId + ' ' + aTo.name + ' (' + aTo.len + ' m ' + (aTo.surf || '') + ', elev ' + f(aTo.elev, 0) + ')');
 
 // the place and the direction (as the page: placeAtLineup on the start field)
@@ -101,11 +105,12 @@ for (let fr = 0; fr < TMAX * 60; fr++) {
   if (line && line.Tmax) R.lineMax = Math.max(R.lineMax, line.Tmax);
   if (!R.lift && t > 1 && !sim.wheelsOnGround()) { R.lift = { t, V: Vg, x: Math.hypot(cg[0] - x0, cg[2] - z0) }; console.log(f(t).padStart(6) + ' LIFT-OFF ' + f(Vg) + ' m/s, ' + f(R.lift.x, 0) + ' m from the start'); }
   if (line && !line.on && !R.rel) { R.rel = { t, agl, why: line.released }; console.log(f(t).padStart(6) + ' RELEASED ' + f(agl, 0) + ' m (' + line.released + '), line max ' + f(R.lineMax / 1000, 2) + ' kN'); }
+  if (A_ST && line && line.on && Vg > 0.8 * (sheet.Vs || 0)) { const q = aW() / A_ST; if (!R.aPk || q > R.aPk.q) R.aPk = { q, t, agl, V: Vg, pitch: -Math.asin(sim.axes()[0][1]) * 57.3, T: line.T }; }   // (the peak wing AoA on the line)
   const Dm = sim.damage ? sim.damage() : null;
   if (Dm && Dm.breaks > brk0) { console.log(f(t).padStart(6) + ' BREAK x' + (Dm.breaks - brk0) + ' (total ' + Dm.breaks + ') agl ' + f(agl, 1) + ' V ' + f(Vg) + ' gPeak ' + f(Dm.gPeak, 1) + ' first ' + JSON.stringify(Dm.firstBreak).slice(0, 200)); brk0 = Dm.breaks; }
   if (ap.phase !== lastPh && (R.handed || mode === 'self')) { console.log(f(t).padStart(6) + ' PHASE ' + ap.phase + ' agl ' + f(agl, 0) + ' V ' + f(Vg)); lastPh = ap.phase; }
   const pNow = -Math.asin(sim.axes()[0][1]) * 57.3, qNow = R.p0 == null ? 0 : (pNow - R.p0) / dt; R.p0 = pNow;   // (the pitch rate, deg/s, frame to frame)
-  if (TRACE && fr % Math.max(1, Math.round(TRACE_DT * 60)) === 0) console.log(f(t).padStart(6) + '   h ' + f(agl, 0) + ' V ' + f(Vg) + ' vs ' + f(cv[1]) + ' pitch ' + f(-Math.asin(sim.axes()[0][1]) * 57.3, 0) + ' bank ' + f(Math.asin(sim.axes()[2][1]) * 57.3, 0) + (line ? ' line ' + (line.on ? 'on ' + f((line.T || 0) / 1000, 2) + ' kN' : 'off') : '') + ' q ' + f(qNow, 1) + ' nz ' + f(sim.out && sim.out.nz, 2) + ' de ' + f(sim.ctl.de, 2) + ' thr ' + f(sim.ctl.thr || 0, 2) + (R.handed ? ' ' + ap.phase : '') + ' to ' + f(Math.hypot(cg[0] - aTo.x, cg[2] - aTo.z), 0) + ' m');
+  if (TRACE && fr % Math.max(1, Math.round(TRACE_DT * 60)) === 0) console.log(f(t).padStart(6) + '   h ' + f(agl, 0) + ' V ' + f(Vg) + ' vs ' + f(cv[1]) + ' pitch ' + f(-Math.asin(sim.axes()[0][1]) * 57.3, 0) + ' bank ' + f(Math.asin(sim.axes()[2][1]) * 57.3, 0) + ' aoa ' + f(aW() * 57.3, 1) + (A_ST ? ' (' + f(100 * aW() / A_ST, 0) + '% of stall)' : '') + ' V/Vs ' + f(Vg / (sheet.Vs || 1), 2) + (line ? ' line ' + (line.on ? 'on ' + f((line.T || 0) / 1000, 2) + ' kN' : 'off') : '') + ' q ' + f(qNow, 1) + ' nz ' + f(sim.out && sim.out.nz, 2) + ' de ' + f(sim.ctl.de, 2) + ' thr ' + f(sim.ctl.thr || 0, 2) + (R.handed ? ' ' + ap.phase : '') + ' to ' + f(Math.hypot(cg[0] - aTo.x, cg[2] - aTo.z), 0) + ' m');
   if (TRACE && Dm && Dm.breaks && !R.capShown && sim.damageCaps) { R.capShown = true; const K = sim.damageCaps(), b = Dm.firstBreak.beam; console.log('       first break beam ' + b + ' cap tension ' + f(K.FY[b] / 1000, 2) + ' kN, compression ' + f(K.FC[b] / 1000, 2) + ' kN'); const bm = def.beams && def.beams[b]; if (bm) { const na = def.nodes[bm.a || bm[0]], nb = def.nodes[bm.b || bm[1]]; console.log('       its ends ' + JSON.stringify([bm.a ?? bm[0], na && na.tag, na && na.p.map(v => +v.toFixed(2)), bm.b ?? bm[1], nb && nb.tag, nb && nb.p.map(v => +v.toFixed(2))]) + ' cls ' + bm.cls + ' L ' + f(bm.L, 3)); } }
   if (Dm && Dm.crashed) { console.log(f(t).padStart(6) + ' CRASHED: ' + Dm.reason + ' at ' + JSON.stringify(Dm.at)); break; }
   if (ap.phase === 'STOPPED' && (R.handed || mode === 'self')) break;
@@ -114,6 +119,7 @@ for (let fr = 0; fr < TMAX * 60; fr++) {
 const cg = sim.cgPos(), near = W.aerodromes.map(a => ({ id: a.id, d: Math.hypot(cg[0] - a.x, cg[2] - a.z) })).sort((a, b) => a.d - b.d)[0];
 const surf = W.surface ? W.surface(cg[0], cg[2]) : null, Dm = sim.damage ? sim.damage() : {};
 const Ld = ap.report.landing, Gd = ap.report.glider;
+if (R.aPk) console.log('AOA PEAK on the line: ' + f(100 * R.aPk.q, 0) + '% of the stall AoA at t ' + f(R.aPk.t) + ' s, agl ' + f(R.aPk.agl, 0) + ' m, V ' + f(R.aPk.V) + ' m/s (' + f(R.aPk.V / (sheet.Vs || 1), 2) + ' Vs), pitch ' + f(R.aPk.pitch, 0) + ' deg, line ' + f(R.aPk.T / 1000, 2) + ' kN');
 console.log('END ' + plane + ' ' + mode + ': phase ' + ap.phase + ', outcome ' + ap.report.outcome + '; at ' + near.id + ' (' + f(near.d, 0) + ' m from its centre), surface ' + surf + ', wet ' + (sim.hydro && sim.hydro.wet ? sim.hydro.wet() : '?') +
   '; breaks ' + (Dm.breaks || 0) + ', yields ' + (Dm.yields || 0) + ', crashed ' + !!Dm.crashed + (Dm.reason ? ' (' + Dm.reason + ')' : '') + ', gPeak ' + f(Dm.gPeak, 1) +
   '; glider ' + (Gd ? Gd.field + ' ' + Gd.stages.map(q => q.stage).join('>') : '-') + '; landing ' + (Ld ? (Ld.onStrip ? 'ON ' : 'OFF ') + (Ld.field || '') + ' sink ' + f(Ld.sink, 2) : '-') +

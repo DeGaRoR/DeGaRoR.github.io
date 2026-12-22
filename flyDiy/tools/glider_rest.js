@@ -29,6 +29,10 @@ for (const tSet of [0, 2, 10]) {
   while (sim.t < tSet - 1e-6) sim.step(1 / 60);
   console.log('REST t ' + tSet + ' s: pitch ' + f(pitchOf(), 1) + ' deg, wheels on ground ' + sim.wheelsOnGround() + ', touching:');
   for (const s of touching()) console.log('   ' + s);
+  // (the user's 02/20 picture: the wing and its winglet into the tarmac) the bank, and the deepest nodes whatever they are
+  const dp = []; for (let i = 0; i < sim.n; i++) { const h = sim.p[i * 3 + 1] - W.terrainH(sim.p[i * 3], sim.p[i * 3 + 2]); dp.push([h - (def.nodes[i].r || 0), i]); }
+  dp.sort((p, q) => p[0] - q[0]);
+  console.log('   bank ' + f(Math.asin(sim.axes()[2][1]) * 57.3, 1) + ' deg; deepest: ' + dp.slice(0, 6).map(([g, i]) => i + ':' + (def.nodes[i].tag || '?') + ' ' + f(g, 3) + (def.nodes[i].r ? ' (r ' + f(def.nodes[i].r, 3) + ')' : '')).join(', '));
 }
 const D = sim.damage ? sim.damage() : null;
 console.log('DAMAGE at rest: breaks ' + (D ? D.breaks : '-') + ' yields ' + (D ? D.yields : '-') + (D && D.firstBreak ? ' first ' + JSON.stringify(D.firstBreak) : ''));
