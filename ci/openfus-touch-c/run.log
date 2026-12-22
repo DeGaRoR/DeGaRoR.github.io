@@ -209,3 +209,9 @@ tools/flight_core.js (5228.3 KB), index.html (21232.0 KB), dev.html (153.2 KB), 
 [run_gates] 6/52 jobs done · running ARCHETYPES/2 1267 s, PROCURE 167 s
 [run_gates] 6/52 jobs done · running ARCHETYPES/2 1297 s, PROCURE 197 s
 [run_gates] 7/52 jobs done · running ARCHETYPES/2 1327 s, INSTANTREL/0 21 s
+[run_gates] 8/52 jobs done · running INSTANTREL/0 51 s, INSTANTREL/1 22 s
+[run_gates] 8/52 jobs done · running INSTANTREL/0 81 s, INSTANTREL/1 52 s
+[run_gates] 8/52 jobs done · running INSTANTREL/0 111 s, INSTANTREL/1 82 s
+[run_gates] 8/52 jobs done · running INSTANTREL/0 141 s, INSTANTREL/1 112 s
+[run_gates] 8/52 jobs done · running INSTANTREL/0 171 s, INSTANTREL/1 142 s
+[run_gates] 8/52 jobs done · running INSTANTREL/0 202 s, INSTANTREL/1 172 s
