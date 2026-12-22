@@ -4,3 +4,4 @@ start UTC: 2026-12-22T13:01:59Z  nproc: 4  node: v22.24.0
 from flyDiy/ (built files never committed): node tools/build.js ; node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=PAVEMENT,CONTACT,TERRAINMATCH
 comparison: sidecap-1 (f8e7df6dc), sidecap-2 (28f412816), master 8dec759d6 (sidelate-1's master log); no new master run
 queue note: run before reds-43m-1 (queued earlier) while reds-hp3t2-tc3 finished its last shard, so reds-43m-1's SIMWORKER-EDGES gets the box's memory
+end UTC: 2026-12-22T13:15:11Z
