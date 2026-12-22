@@ -6,7 +6,7 @@ build: none (--no-build; the ref is built)
 list: full8d/reds-full8d-5.txt @ 3dfee2d6196a2dbecc3419bb99d4c23badd95bb5
 nproc=4
                total        used        free      shared  buff/cache   available
-Mem:              15           2           6           0           7          13
+Mem:              15           2           5           0           7          12
 Swap:              0           0           0
 
 commands (in order):
@@ -46,3 +46,5 @@ line 08 start 2026-12-22T13:08:50Z end 2026-12-22T13:20:56Z exit 0 :: node tools
 LINEDONE 8
 line 09 start 2026-12-22T13:20:56Z end 2026-12-22T13:52:38Z exit 0 :: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,FLIGHTSCRIPT
 LINEDONE 9
+line 10 start 2026-12-22T13:52:38Z end 2026-12-22T14:40:11Z exit 1 :: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ULTRALIGHT,SKISARDENT,FINALCLEAR,ALTIPORT
+LINEDONE 10

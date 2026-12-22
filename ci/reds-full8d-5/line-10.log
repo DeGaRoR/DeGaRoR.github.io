@@ -1,2 +1,192 @@
 ## line 10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ULTRALIGHT,SKISARDENT,FINALCLEAR,ALTIPORT
 ## start 2026-12-22T13:52:38Z
+[run_gates] 0/7 jobs done · running SKISARDENT 30 s, FINALCLEAR 30 s
+[run_gates] 0/7 jobs done · running SKISARDENT 60 s, FINALCLEAR 60 s
+[run_gates] 0/7 jobs done · running SKISARDENT 90 s, FINALCLEAR 90 s
+[run_gates] 1/7 jobs done · running SKISARDENT 120 s, ULTRALIGHT 13 s
+[run_gates] 1/7 jobs done · running SKISARDENT 150 s, ULTRALIGHT 43 s
+[run_gates] 1/7 jobs done · running SKISARDENT 180 s, ULTRALIGHT 73 s
+[run_gates] 1/7 jobs done · running SKISARDENT 210 s, ULTRALIGHT 103 s
+[run_gates] 1/7 jobs done · running SKISARDENT 240 s, ULTRALIGHT 133 s
+[run_gates] 1/7 jobs done · running SKISARDENT 270 s, ULTRALIGHT 163 s
+[run_gates] 1/7 jobs done · running SKISARDENT 300 s, ULTRALIGHT 193 s
+[run_gates] 1/7 jobs done · running SKISARDENT 330 s, ULTRALIGHT 223 s
+[run_gates] 1/7 jobs done · running SKISARDENT 360 s, ULTRALIGHT 253 s
+[run_gates] 1/7 jobs done · running SKISARDENT 390 s, ULTRALIGHT 284 s
+[run_gates] 1/7 jobs done · running SKISARDENT 420 s, ULTRALIGHT 314 s
+[run_gates] 1/7 jobs done · running SKISARDENT 450 s, ULTRALIGHT 344 s
+[run_gates] 1/7 jobs done · running SKISARDENT 480 s, ULTRALIGHT 374 s
+[run_gates] 1/7 jobs done · running SKISARDENT 510 s, ULTRALIGHT 404 s
+[run_gates] 1/7 jobs done · running SKISARDENT 541 s, ULTRALIGHT 434 s
+[run_gates] 1/7 jobs done · running SKISARDENT 571 s, ULTRALIGHT 464 s
+[run_gates] 1/7 jobs done · running SKISARDENT 601 s, ULTRALIGHT 494 s
+[run_gates] 1/7 jobs done · running SKISARDENT 631 s, ULTRALIGHT 524 s
+[run_gates] 1/7 jobs done · running SKISARDENT 661 s, ULTRALIGHT 554 s
+[run_gates] 1/7 jobs done · running SKISARDENT 691 s, ULTRALIGHT 584 s
+[run_gates] 1/7 jobs done · running SKISARDENT 721 s, ULTRALIGHT 614 s
+[run_gates] 1/7 jobs done · running SKISARDENT 751 s, ULTRALIGHT 644 s
+[run_gates] 1/7 jobs done · running SKISARDENT 781 s, ULTRALIGHT 674 s
+[run_gates] 1/7 jobs done · running SKISARDENT 811 s, ULTRALIGHT 704 s
+[run_gates] 1/7 jobs done · running SKISARDENT 841 s, ULTRALIGHT 734 s
+[run_gates] 1/7 jobs done · running SKISARDENT 871 s, ULTRALIGHT 764 s
+[run_gates] 1/7 jobs done · running SKISARDENT 901 s, ULTRALIGHT 794 s
+[run_gates] 1/7 jobs done · running SKISARDENT 931 s, ULTRALIGHT 824 s
+[run_gates] 1/7 jobs done · running SKISARDENT 961 s, ULTRALIGHT 854 s
+[run_gates] 1/7 jobs done · running SKISARDENT 991 s, ULTRALIGHT 884 s
+[run_gates] 1/7 jobs done · running SKISARDENT 1021 s, ULTRALIGHT 914 s
+[run_gates] 1/7 jobs done · running SKISARDENT 1051 s, ULTRALIGHT 944 s
+[run_gates] 1/7 jobs done · running SKISARDENT 1081 s, ULTRALIGHT 974 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1111 s, ALTIPORT/0 29 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1141 s, ALTIPORT/0 59 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1171 s, ALTIPORT/0 89 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1201 s, ALTIPORT/0 119 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1231 s, ALTIPORT/0 149 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1261 s, ALTIPORT/0 179 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1291 s, ALTIPORT/0 209 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1321 s, ALTIPORT/0 239 s
+[run_gates] 2/7 jobs done · running SKISARDENT 1351 s, ALTIPORT/0 269 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 300 s, ALTIPORT/1 28 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 330 s, ALTIPORT/1 58 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 360 s, ALTIPORT/1 88 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 390 s, ALTIPORT/1 118 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 420 s, ALTIPORT/1 148 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 450 s, ALTIPORT/1 178 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 480 s, ALTIPORT/1 208 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 510 s, ALTIPORT/1 238 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 540 s, ALTIPORT/1 268 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 570 s, ALTIPORT/1 298 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 600 s, ALTIPORT/1 328 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 630 s, ALTIPORT/1 358 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 660 s, ALTIPORT/1 388 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 690 s, ALTIPORT/1 418 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 720 s, ALTIPORT/1 448 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 750 s, ALTIPORT/1 478 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 780 s, ALTIPORT/1 508 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 810 s, ALTIPORT/1 538 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 840 s, ALTIPORT/1 568 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 870 s, ALTIPORT/1 599 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 900 s, ALTIPORT/1 629 s
+[run_gates] 3/7 jobs done · running ALTIPORT/0 930 s, ALTIPORT/1 659 s
+[run_gates] 4/7 jobs done · running ALTIPORT/1 689 s, ALTIPORT/2 3 s
+[run_gates] 4/7 jobs done · running ALTIPORT/1 719 s, ALTIPORT/2 33 s
+[run_gates] 4/7 jobs done · running ALTIPORT/1 749 s, ALTIPORT/2 63 s
+[run_gates] 4/7 jobs done · running ALTIPORT/1 779 s, ALTIPORT/2 93 s
+[run_gates] 4/7 jobs done · running ALTIPORT/1 809 s, ALTIPORT/2 123 s
+[run_gates] 4/7 jobs done · running ALTIPORT/1 839 s, ALTIPORT/2 153 s
+[run_gates] 4/7 jobs done · running ALTIPORT/1 869 s, ALTIPORT/2 184 s
+[run_gates] 4/7 jobs done · running ALTIPORT/1 899 s, ALTIPORT/2 214 s
+[run_gates] 4/7 jobs done · running ALTIPORT/1 929 s, ALTIPORT/2 244 s
+[run_gates] 5/7 jobs done · running ALTIPORT/2 274 s, ALTIPORT/3 1 s
+[run_gates] 5/7 jobs done · running ALTIPORT/2 304 s, ALTIPORT/3 31 s
+[run_gates] 5/7 jobs done · running ALTIPORT/2 334 s, ALTIPORT/3 61 s
+[run_gates] 5/7 jobs done · running ALTIPORT/2 364 s, ALTIPORT/3 91 s
+[run_gates] 5/7 jobs done · running ALTIPORT/2 394 s, ALTIPORT/3 121 s
+[run_gates] 6/7 jobs done · running ALTIPORT/2 424 s
+[run_gates] 6/7 jobs done · running ALTIPORT/2 454 s
+[run_gates] 6/7 jobs done · running ALTIPORT/2 484 s
+[run_gates] 6/7 jobs done · running ALTIPORT/2 514 s
+[run_gates] 6/7 jobs done · running ALTIPORT/2 544 s
+[run_gates] 6/7 jobs done · running ALTIPORT/2 574 s
+[run_gates] 6/7 jobs done · running ALTIPORT/2 604 s
+[run_gates] 6/7 jobs done · running ALTIPORT/2 634 s
+[run_gates] 6/7 jobs done · running ALTIPORT/2 664 s
+[run_gates] 6/7 jobs done · running ALTIPORT/2 694 s
+[run_gates] 6/7 jobs done · running ALTIPORT/2 724 s
+[run_gates] 6/7 jobs done · running ALTIPORT/2 754 s
+[run_gates] 6/7 jobs done · running ALTIPORT/2 784 s
+[run_gates] 6/7 jobs done · running ALTIPORT/2 814 s
+=== ALTIPORT ===
+--- shard 0/4 (956.8 s) ---
+the user's Cub: ok   HOME > tw_ski          724 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 1388 m / 736.3 m, clear 21.7 m (ground) | td sink -0.51 m/s, 15.5 m/s, run 0 m, off 0 m | fuel 26.7 L (426 s)
+  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 821.2 m MSL, 1388 m out (112.3 m over the strip's highest ground; the circuit 305 m))
+  6 the user's Cub HOME > w17: ok   HOME > w17            1111 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 341.7 m / 405.4 m, clear 44 m (ground) | td sink -1.16 m/s, 14.7 m/s, run 0 m, off -0.8 m | fuel 25.9 L (531 s)
+  ([shard 0/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 0/4: 2 of 6 heavy jobs
+(exit code 1)
+--- shard 1/4 (957.7 s) ---
+doctored: ok   HOME > tw_ski          717 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 1201.4 m / 625.2 m, clear 21.6 m (ground) | td sink -0.44 m/s, 15.6 m/s, run 0 m, off 0 m | fuel 26.7 L (409 s)
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.1 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.3 m/s for 18.3) but committed - landing it)
+  6 the user's Cub HOME > w11: FAIL HOME > w11            1141 s | dep: turned 254.2 deg (U-turn), roll 200 m in, lift-off 109.1 m | final 335.8 m / 362.6 m, clear 10.3 m (ground) | td sink 0.75 m/s, 13.8 m/s, run 43 m, off -0.4 m | fuel 25.8 L | FAULTS yield (194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821})); dent (the airframe dented); obstacle (a node inside an obstacle on 2 steps (max 1 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (548 s)
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 194 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.909909893821}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 1 nodes))
+  ([shard 1/4])
+GATE ALTIPORT: FAIL (2)
+[stderr]
+SHARD 1/4: 2 of 6 heavy jobs
+(exit code 1)
+--- shard 2/4 (814.8 s) ---
+the metal Cessna: FAIL HOME > tw_ski         1138 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 169.2 m | final 1677.8 m / 824.4 m, clear 18.4 m (ground) | td - | fuel 16.4 L | warnings lineup-timeout at 284.9 s; go-around at 673.5 s; go-around at 889.4 s | FAULTS off-strip (the landing roll left tw_ski's box); crash (the damage ended the flight: broke up: the fuselage parted (TPB off the core)); yield (961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007})); break (18 member(s) broke); prop-strike (the propeller struck (ground, t 1133.5)); dent (the airframe dented); obstacle (a node inside an obstacle on 5 steps (max 7 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>DEPART>TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT (814 s)
+    verdicts lineup-timeout: could not line up in 60 s — stopping to replan | replan: not lined up with a run ahead (1975 m, 6.3 m off) — planning the departure again | rotate-pull: the nose will not come up at 27.5 m/s on the stop - full back stick | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 26.6 m/s at this power — flying the approach faster | slip: high on energy on the short final (+15.4 m at idle) — slipping it down | go-around: unstabilised approach at 58 m: 18 m off the centreline (attempt 1) | go-around: unstabilised approach at 12 m: high 6 m on the slope (attempt 2) | committed-unstable: unstabilised (high 6 m on the slope) but committed - landing it
+  FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":887.7,"fuel":25})
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":961,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
+  ([shard 2/4])
+GATE ALTIPORT: FAIL (4)
+[stderr]
+SHARD 2/4: 1 of 6 heavy jobs
+(exit code 1)
+--- shard 3/4 (147.5 s) ---
+5 the Cub + 1 passenger (resort.01) (+80 kg flown, the law at +80): brake release 19 m below the top end, 2.5 m up after 159.7 m; the law 209 m (flat 246 m): measured ratio 0.648 vs altiK 0.85
+  5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200): brake release 19 m below the top end, 2.5 m up after 309.9 m; the law 493 m (flat 580 m): measured ratio 0.534 vs altiK 0.85
+  ([shard 3/4])
+GATE ALTIPORT: PASS
+[stderr]
+SHARD 3/4: 1 of 6 heavy jobs
+=== ULTRALIGHT ===
+A. THE ROWS
+  ok   A the Construction tile's 7th option (intCons 6) writes 'softShell' (0: 'carbon'); the row built for 250 kg, its own phys, its hard roles 'carbon'
+  ok   A the ultralight monowheel (s1Ul) writes gear.ul on the monowheel (true), nothing with it off (false) nor on a two-wheel gear (false)
+  ok   A latent: none of the 33 other cards flies either (none)
+B. LIGHT
+  ok   B the pod on the soft shell 3.8 kg against its moulded carbon's 18.0
+  ok   B the carry-through on the hub 3.1 kg (the fitting 1.5 + the box at 0.25) against the box billed whole 6.5
+  ok   B the gear on the ultralight monowheel 2.8 kg against the standard monowheel's 6.2
+  ok   B the Archaeopteryx empty 81.1 kg (L7 118.7)
+C. IT STANDS AND HOLDS
+  ok   C parked 10 s: 0 yields, 0 broken, the wing settles 1.4 cm
+  ok   C the wing's destroy bench: BROKE AT 6.21 g at wing0L:strut (the ultimate 5.7 g)
+  ok   C dropped at the limit sink (0.22 m): 0 broken (1987 yields: the poles take a set - a repair, not a wreck)
+D. THE MAST IS WHAT CARRIES IT
+  ok   D without the mast (the wing on the poles) parked 10 s: 80837 yields, 0 broken, the wing sinks 4.0 cm (on the mast 1.4)
+E. HEAVIER AEROPLANES COME DOWN AT REST
+  ok   E cub (W0 433 kg) on the soft shell parked: 15 broken by 0.20 s (27921 yields); on its own construction 0 broken
+  ok   E c172 (W0 673 kg) on the soft shell parked: 12 broken by 1.10 s (45138 yields); on its own construction 0 broken
+F. THE ULTRALIGHT WHEEL ON A HEAVIER AEROPLANE FOLDS
+  ok   F a Cub on one centreline main (W0 518 kg) dropped at the limit sink: the ultralight wheel's gear loses 6 members, the standard's 0
+G. THE ULTRALIGHT MONOWHEEL RETRACTS
+  ok   G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it, none on the standard taildragger monowheel
+  ok   G the kit billed ultralight: +2.04 kg on the gear's row (GEN_RULES.ulGear.retractKg 2)
+  ok   G it flies as a retract: params.retract with the tail wheel fixed (fixedTw true), the sim's gear present
+GATE ULTRALIGHT: PASS
+=== FINALCLEAR ===
+finals into the ground: none | 7040 plans, 99 s
+GATE FINALCLEAR: PASS
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":1036.9,"maxSkiSinkCm":19.3,"maxSoftZcm":19.3,"skiPos":[1,1],"landing":{"run":89,"sink":-1.36,"V":22,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":27,"stopLeft":93},"stopLeft":35,"wallS":1318}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":73.32,"ph":"TAXI","V":0.52,"tail":{"s":69.1,"off":-4,"clr":0.11,"ground":1038.7},"cg":{"s":74.6,"off":-7.3},"reason":null},"damage":{"yields":34,"breaks":0,"over":false,"reason":null},"phase":"TAXI","t":150,"maxSkiSinkCm":21.2,"maxSoftZcm":21.2,"skiPos":[],"roll":null,"vLiftoff":null,"tRoll":null,"holdSlide":null,"to15m":null,"stripLeftAtLiftoff":null,"wallS":586}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":{"t":1036.9,"ph":"ROLLOUT","V":6.83,"tail":{"s":195.8,"off":3.1,"clr":0.44,"ground":1053.6},"cg":{"s":202.3,"off":4},"reason":null},"damage":{"yields":4579,"breaks":11,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT","t":1041.1,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":1264}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1460,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":135,"maxSkiSinkCm":0.9,"maxSoftZcm":0.9,"skiPos":[1],"roll":49,"vLiftoff":28,"tRoll":93.2,"holdSlide":29.2,"to15m":215,"stripLeftAtLiftoff":127,"wallS":542}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 27 m in at 22 m/s, run 89 m, stopped with 35 m left, no damage
+  ok   ...the skis in powder: a 19.3 cm rut (the fresh top's decimetres, not the layer's bottom)
+  FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+  ok   PACKED, TAKE-OFF: off in 49 m (127 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4579 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+ALTIPORT  FAIL   957.7 s  [4 shards]
+ULTRALIGHT PASS   974.9 s
+FINALCLEAR PASS   106.8 s
+SKISARDENT FAIL  1353.3 s
+total           3392.7 s
+wall            2853.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+## exit 1
+## end 2026-12-22T14:40:11Z
