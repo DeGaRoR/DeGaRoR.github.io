@@ -1,0 +1,5 @@
+baron_spec.json
+   old fans     BROKE UP limit 19.2% ult 26.9% | first: collapse at 3.8 g | beams 530
+   determinate  BROKE UP limit 19.5% ult 27.2% | first: collapse at 3.8 g | beams 512
+WING-MOUNT RIG: 1 cards with a wing engine; a mount member first to let go (determinate): 0
+exit 0
