@@ -1,0 +1,11 @@
+job: deform-scardrop
+ref: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD (checked out, detached): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T12:43:12Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  cd flyDiy && node tools/build.js && git show origin/claude/deform-probes-2212:flyDiy/tools/_deform_probe/scardrop.js > tools/_deform_probe_scardrop.js && sed -i "s#'../_treecrash_lib.js'#'./_treecrash_lib.js'#; s#path.join(__dirname,'..','..')#path.join(__dirname,'..')#" tools/_deform_probe_scardrop.js && echo "### metal" && node tools/_deform_probe_scardrop.js metal && echo "### jodel" && node tools/_deform_probe_scardrop.js jodel
+runner: WORKER-10 (cloud), node only
