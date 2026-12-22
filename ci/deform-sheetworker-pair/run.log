@@ -1,0 +1,124 @@
+##### SECTION master: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+tools/flight_core.js (5228.3 KB), index.html (21224.4 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f78a66a730ee (496 named inputs), 4723 ms
+1 THE THREAD (bench_worker.js's Blob source in a real thread, against the main thread)
+  ok   the source asks the core by its sha (as the page does with versioned) and hands genShakedown to the body
+  ok   unversioned (the bench's own tests) it asks exactly as before
+  ok   cub: the thread's sheet is the main thread's to the bit (105 keys)
+  ok   cub: the def signature equal (nodes 97, beams 404, mass 476.138 kg)
+  ok   jodel: the thread's sheet is the main thread's to the bit (105 keys)
+  ok   jodel: the def signature equal (nodes 115, beams 502, mass 463.847 kg)
+  ok   c172: the thread's sheet is the main thread's to the bit (104 keys)
+  ok   c172: the def signature equal (nodes 117, beams 495, mass 1006.056 kg)
+  ok   floats: the thread's sheet is the main thread's to the bit (104 keys)
+  ok   floats: the def signature equal (nodes 130, beams 533, mass 1017.648 kg)
+  ok   twinf: the thread's sheet is the main thread's to the bit (105 keys)
+  ok   twinf: the def signature equal (nodes 127, beams 519, mass 476.532 kg)
+  ok   metal: the thread's sheet is the main thread's to the bit (104 keys)
+  ok   metal: the def signature equal (nodes 117, beams 495, mass 1006.056 kg)
+  ok   synthA: the thread's sheet is the main thread's to the bit (105 keys)
+  ok   synthA: the def signature equal (nodes 97, beams 404, mass 486.230 kg)
+  ok   synthB: the thread's sheet is the main thread's to the bit (104 keys)
+  ok   synthB: the def signature equal (nodes 117, beams 495, mass 1006.983 kg)
+  ok   the strip's ledger sheet (jodel) equal to the bit
+  ok   a sheet that throws answers {error} with its seq (the page then computes it, meeting the same error)
+  ok   the thread imported the two files it names: src/viewer/bench_worker.js?v=B1, tools/flight_core.js?v=c0re
+  (main thread 27219 ms, the thread's own runs 28005 ms, section 59.3 s)
+2 THE LINK (sheet_link.js on a fake clock and a fake thread)
+  ok   a drag of 10 ticks runs ONE sheet, after the hand lifts, for the aeroplane it ends on (posted during the drag 0, after 1, delivered drag9)
+  ok   a newer aeroplane terminates the computing thread at once, runs on a fresh one, and the superseded answer is dropped (kills 1, threads 2, delivered B, aborted 1, dropped 1)
+  ok   the aeroplane already computing is not asked twice; the latest reader gets the answer
+  ok   a cancel of the computing sheet terminates its thread
+  ok   a finished job keeps its thread (threads made: 2)
+  ok   another lane waits for the computing sheet and runs after it (no abort across lanes)
+  ok   no Worker (the node page): the very first request says false - the caller computes at once, as before - and so does every later one (no worker here)
+  ok   a thread that dies fails every job waiting and kills the link
+  ok   one error fails its job over to the page (the link lives, on a fresh thread); two in a row kill the link
+  ok   the same aeroplane asked every 100 ms: posted once, at its first settle (t 300 ms), never starved
+  ok   a held flag that never clears: the sheet is asked after holdMaxMs (0 -> 1)
+3 THE PAGE (source)
+  ok   the posts: with the thread up and no answer known, buildIndicators asks the thread and keeps the standing posts dimmed - before any shakeOf; a link that does not take it (the node page) falls to the page's run
+  ok   G1302's post-idle readouts ask the thread first, the page path only when the link does not take it
+  ok   an answer is believed only on the def's signature (else the link is killed) and kept as the page's own run
+  ok   the stand asks for the def it has (its key) with the spec its def was built from and the page's options
+  ok   a sheet the page computed itself (the bench, the roll-out) stops the thread's
+  ok   ?sheetw=0 keeps the old page path; the thread asks the core by its sha
+  ok   the plaque keeps its numbers dimmed and says UPDATING while the sheet computes, never blank, never unmarked
+  ok   the dimmed posts are rebuilt when the sheet lands (thread or page)
+  ok   the editor says when a hand is on a slider (or its settle build or its release build is owed)
+  ok   the design strip asks its own lane and fills in place
+  ok   the bench worker runs the sheet job
+  ok   the build lists sheet_link.js before app.js
+  ok   dev.html carries the link, the job and the wiring (built)
+  ok   index.html carries the link, the job and the wiring (built)
+  ok   the node page refuses an unasked Blob worker (the gates keep the old path)
+47/47 checks
+GATE SHEETWORKER: PASS
+1 THE THREAD (bench_worker.js's Blob source in a real thread, against the main thread)
+  ok   the source asks the core by its sha (as the page does with versioned) and hands genShakedown to the body
+  ok   unversioned (the bench's own tests) it asks exactly as before
+  (selftest: flipped the last bit of mass)
+  FAIL cub: the thread's sheet is the main thread's to the bit (105 keys; FIRST DIFF $.mass: 476.1383470267841 vs 476.1383470267842)
+  ok   cub: the def signature equal (nodes 97, beams 404, mass 476.138 kg)
+  ok   jodel: the thread's sheet is the main thread's to the bit (105 keys)
+  ok   jodel: the def signature equal (nodes 115, beams 502, mass 463.847 kg)
+  ok   c172: the thread's sheet is the main thread's to the bit (104 keys)
+  ok   c172: the def signature equal (nodes 117, beams 495, mass 1006.056 kg)
+  ok   floats: the thread's sheet is the main thread's to the bit (104 keys)
+  ok   floats: the def signature equal (nodes 130, beams 533, mass 1017.648 kg)
+  ok   twinf: the thread's sheet is the main thread's to the bit (105 keys)
+  ok   twinf: the def signature equal (nodes 127, beams 519, mass 476.532 kg)
+  ok   metal: the thread's sheet is the main thread's to the bit (104 keys)
+  ok   metal: the def signature equal (nodes 117, beams 495, mass 1006.056 kg)
+  ok   synthA: the thread's sheet is the main thread's to the bit (105 keys)
+  ok   synthA: the def signature equal (nodes 97, beams 404, mass 486.230 kg)
+  ok   synthB: the thread's sheet is the main thread's to the bit (104 keys)
+  ok   synthB: the def signature equal (nodes 117, beams 495, mass 1006.983 kg)
+  ok   the strip's ledger sheet (jodel) equal to the bit
+  ok   a sheet that throws answers {error} with its seq (the page then computes it, meeting the same error)
+  ok   the thread imported the two files it names: src/viewer/bench_worker.js?v=B1, tools/flight_core.js?v=c0re
+  (main thread 24015 ms, the thread's own runs 22553 ms, section 51.2 s)
+2 THE LINK (sheet_link.js on a fake clock and a fake thread)
+  FAIL a drag of 10 ticks runs ONE sheet, after the hand lifts, for the aeroplane it ends on (posted during the drag 10, after 10, delivered drag9)
+  FAIL a newer aeroplane terminates the computing thread at once, runs on a fresh one, and the superseded answer is dropped (kills 0, threads 1, delivered A, aborted 0, dropped 1)
+  FAIL the aeroplane already computing is not asked twice; the latest reader gets the answer
+  FAIL a cancel of the computing sheet terminates its thread
+  ok   a finished job keeps its thread (threads made: 1)
+  ok   another lane waits for the computing sheet and runs after it (no abort across lanes)
+  ok   no Worker (the node page): the very first request says false - the caller computes at once, as before - and so does every later one (no worker here)
+  ok   a thread that dies fails every job waiting and kills the link
+  ok   one error fails its job over to the page (the link lives, on a fresh thread); two in a row kill the link
+  ok   the same aeroplane asked every 100 ms: posted once, at its first settle (t 300 ms), never starved
+  ok   a held flag that never clears: the sheet is asked after holdMaxMs (0 -> 1)
+3 THE PAGE (source)
+  FAIL the posts: with the thread up and no answer known, buildIndicators asks the thread and keeps the standing posts dimmed - before any shakeOf; a link that does not take it (the node page) falls to the page's run
+  ok   G1302's post-idle readouts ask the thread first, the page path only when the link does not take it
+  ok   an answer is believed only on the def's signature (else the link is killed) and kept as the page's own run
+  ok   the stand asks for the def it has (its key) with the spec its def was built from and the page's options
+  ok   a sheet the page computed itself (the bench, the roll-out) stops the thread's
+  ok   ?sheetw=0 keeps the old page path; the thread asks the core by its sha
+  ok   the plaque keeps its numbers dimmed and says UPDATING while the sheet computes, never blank, never unmarked
+  ok   the dimmed posts are rebuilt when the sheet lands (thread or page)
+  ok   the editor says when a hand is on a slider (or its settle build or its release build is owed)
+  ok   the design strip asks its own lane and fills in place
+  ok   the bench worker runs the sheet job
+  ok   the build lists sheet_link.js before app.js
+  ok   dev.html carries the link, the job and the wiring (built)
+  ok   index.html carries the link, the job and the wiring (built)
+  ok   the node page refuses an unasked Blob worker (the gates keep the old path)
+GATE SHEETWORKER --selftest: PASS (6 planted faults caught)
+### master exit 0
+##### SECTION card: 6c3f08a63e18c3278cb6902664a846ccd1218674
+tools/flight_core.js (5231.6 KB), index.html (21231.7 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 019f1b36c60c (496 named inputs), 4048 ms
+1 THE THREAD (bench_worker.js's Blob source in a real thread, against the main thread)
+  ok   the source asks the core by its sha (as the page does with versioned) and hands genShakedown to the body
+  ok   unversioned (the bench's own tests) it asks exactly as before
+  ok   cub: the thread's sheet is the main thread's to the bit (105 keys)
+  ok   cub: the def signature equal (nodes 97, beams 404, mass 476.138 kg)
+  ok   jodel: the thread's sheet is the main thread's to the bit (105 keys)
+  ok   jodel: the def signature equal (nodes 115, beams 502, mass 463.847 kg)
+  ok   c172: the thread's sheet is the main thread's to the bit (104 keys)
+  ok   c172: the def signature equal (nodes 117, beams 495, mass 1006.056 kg)
+  ok   floats: the thread's sheet is the main thread's to the bit (104 keys)
+  ok   floats: the def signature equal (nodes 130, beams 533, mass 1017.648 kg)
+  ok   twinf: the thread's sheet is the main thread's to the bit (105 keys)
+  ok   twinf: the def signature equal (nodes 127, beams 519, mass 476.532 kg)
