@@ -11,3 +11,5 @@
 [run_gates] 1/113 jobs done · running ENGUNITS 330 s, BRAKEDRAW 93 s
 [run_gates] 1/113 jobs done · running ENGUNITS 360 s, BRAKEDRAW 123 s
 [run_gates] 1/113 jobs done · running ENGUNITS 390 s, BRAKEDRAW 153 s
+[run_gates] 2/113 jobs done · running ENGUNITS 420 s, MISSIONFEAS 23 s
+[run_gates] 2/113 jobs done · running ENGUNITS 450 s, MISSIONFEAS 53 s
