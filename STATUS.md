@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-22T17:16:30Z
-RUNNING: agleg-1 since 14:16Z (master side: ARCHETYPES,DERIVED,JOINPARITY on 8dec759d6)
-QUEUE PLACES: 1 pl-edit-a-dc3 (* Perf Lead, FORK-EDIT; 8ae2cdc9c, build + _instant_pick_check --builds dc3 --all, several hours, alone) / 2 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 3 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 4 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 5 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 6 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
+2026-12-22T17:17:11Z
+RUNNING: pl-edit-a-dc3 since 17:17Z (build, then _instant_pick_check --builds dc3 --all, alone; several hours)
+QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): agleg-1 at 17:13Z: [run_gates] 22/23 jobs done · running DERIVED/17 893 s
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
@@ -84,3 +84,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - nine63-c DONE on helper 3 (claude/ci-results-nine63-c): b7f1c9398 built: 10 FAIL (RADIALDIV, TOUR, ALTIPORT, UNIFY, DMGTYRE, DESIGNCHECK, JOINPARITY, WS109, ARCHETYPES, PILOTMATRIX) / 8 PASS; TOUR shard 1/4 NO VERDICT (spawn ETIMEDOUT after 3600000 ms). Helper 3 archived; its slot went to helper 12 (settle3 card B on 7c2b86a4d)
 - pl-edit-a-dc3 (* Perf Lead ~16:50Z, FORK-EDIT, 8ae2cdc9c, several hours) -> WORKER-4 place 1 (pl- first), ahead of cards-b3: runs alone (8 GB heap) right after agleg-1; partial pushes hourly
 - r60-2 (* World, WS-286: world/r60-smooth 46c224888, build + 15 gates as an --only list (World's bare names would have started the core battery), master 8dec759d6 for the branch's reds) -> helper 16 (session_01RorUqEipGYRwWvSyLuHrxM), which got a slot at once at ~17:15Z; helper 13 was asked again right after and is still refused
+- agleg-1 agleg-1 on 165b22a63 (claude/a0-angled-leg): PASS 2 / FAIL 3 / NO VERDICT 0 of 5; red: ARCHETYPES,DERIVED,JOINPARITY -> claude/ci-results-agleg-1
