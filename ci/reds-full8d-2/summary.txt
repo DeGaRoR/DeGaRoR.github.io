@@ -1,9 +1,9 @@
-reds-full8d-2: line 8/16 in 13:59:48
+reds-full8d-2: line 1/16 in 14:29:56
 reds-full8d-2 (* A0 REDS, the fresh full count of master): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master after hotfix 2, BUILT: no build); list full8d/reds-full8d-2.txt from claude/reds-full-jobs 3dfee2d61, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 1; never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
 
-line 01 (node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates): Terminated | ===== EXIT 0 2026-12-22T12:29:47Z
+line 01 (node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates): Terminated | ===== EXIT 0 2026-12-22T14:29:56Z
 L02 NIGHTVISIBILITY  PASS
 L02 PACKINPUTS       PASS
 L02 TOTEM            PASS
@@ -77,10 +77,10 @@ L08 GLIDE            4x PASS / PASS / PASS / PASS
 L08 GEN              4x PASS / PASS / PASS / PASS
 L08 MISSIONFEAS      FAIL (2)
 L08 STORESPOT        PASS
-L09 WINGFLEX         not run yet
-L09 UNIFY            not run yet
-L09 WS109            not run yet
-L09 APSMOOTH         not run yet
+L09 WINGFLEX         NO VERDICT (no GATE line)
+L09 UNIFY            NO VERDICT (no GATE line)
+L09 WS109            NO VERDICT (no GATE line)
+L09 APSMOOTH         NO VERDICT (no GATE line)
 L10 NOCONES          not run yet
 L11 DMGCERTCOST      not run yet
 L12 BOOTLIFT         not run yet
@@ -108,5 +108,6 @@ note: POSEBACK, GLIDE, GEN print two GATE lines, one of information and one "PAS
   MISSIONFEAS FAIL rows, word for word:
       FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
         FAIL 3d ...and stops on the stand  (913.6 m)
+== L09.log: ===== LINE 9/16 2026-12-22T13:59:51Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,UNIFY,WS109,APSMOOTH -> [run_gates] 1/10 jobs done · running WINGFLEX 195 s, UNIFY/0 195 s
 
-counts so far: PASS 70 / FAIL 3 / NO VERDICT 0
+counts so far: PASS 70 / FAIL 3 / NO VERDICT 4
