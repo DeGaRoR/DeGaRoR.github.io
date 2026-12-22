@@ -26,7 +26,7 @@ function rows(){const res=new Map();for(const f of fs.readdirSync(LOG).sort())if
   return {c,out,red,fails};}
 function rawSummary(){const L=[];job.cmds.forEach((c,i)=>{const f=`${LOG}/G${i+1}.log`;const st=(meta.find(m=>m.startsWith(`G${i+1}: `))||'').replace(/^G\d+: \S+ -> \S+ /,'');
     L.push(`G${i+1} ${fs.existsSync(f)?st||'(running)':'(not run yet)'}`);const GRE=new RegExp(job.grep||'^GATE \\S+: ');if(fs.existsSync(f))fs.readFileSync(f,'utf8').split('\n').filter(l=>GRE.test(l)).forEach(l=>L.push('   '+l));});
-  return L.join('\n')+'\n(no run_gates verdicts: raw commands; the lines above are the commands\' own output lines matching '+(job.grep||'^GATE ')+')\n';}
+  if(job.skipped)for(const [k,v] of Object.entries(job.skipped))L.push(`${k} SKIPPED ${v}`);if(job.note)L.push('NOTE: '+job.note);return L.join('\n')+'\n(no run_gates verdicts: raw commands; the lines above are the commands\' own output lines matching '+(job.grep||'^GATE ')+')\n';}
 function publish(progress){const {c,out,fails}=rows();
   if(job.collect)for(const c of job.collect){if(!fs.existsSync(c.dir))continue;fs.mkdirSync(OD+'/'+c.to,{recursive:true});for(const f of fs.readdirSync(c.dir))if(new RegExp(c.match||'.').test(f))fs.copyFileSync(c.dir+'/'+f,OD+'/'+c.to+'/'+f);}
   if(!order.length){fs.writeFileSync(OD+'/summary.txt',head+'\n'+rawSummary()+(job.collect?'files: '+job.collect.map(c=>c.to+'/ ('+(fs.existsSync(OD+'/'+c.to)?fs.readdirSync(OD+'/'+c.to).length:0)+' files, from '+c.dir+')').join(', ')+'\n':''));for(const f of fs.readdirSync(LOG))if(f.endsWith('.log'))fs.copyFileSync(LOG+'/'+f,OD+'/'+(f==='run.log'&&job.runLogAs?job.runLogAs:f));fs.writeFileSync(OD+'/meta.txt',meta.join('\n')+'\n');
