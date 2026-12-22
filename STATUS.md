@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-22T21:00:56Z (UTC)
+- updated: 2026-12-22T21:00:57Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: pl-edit-pb2 (* Perf Lead (fork FORK-EDIT), harness proof B2, sent to WORKER-6d directly; ref 8098d3c04)
-- last progress: 2026-12-22T21:00:56Z pl-edit-pb2: DONE
+- running: none
+- last progress: 2026-12-22T21:00:57Z pl-edit-pb2 finished
 
 ## Queue (in order)
 
@@ -12,3 +12,4 @@
 - pilot-turnaround-1: DONE pilot-turnaround-1 on 28eb53644: 3 commands run (exit codes below) -> claude/ci-results-pilot-turnaround-1
 - pl-edit-g2: DONE pl-edit-g2 on 440256c18: 3 commands run (exit codes below) -> claude/ci-results-pl-edit-g2
 - pl-edit-pb: DONE pl-edit-pb on dccb99fc2: 1 commands run (exit codes below) -> claude/ci-results-pl-edit-pb
+- pl-edit-pb2: DONE pl-edit-pb2 on 8098d3c04: 1 commands run (exit codes below) -> claude/ci-results-pl-edit-pb2
