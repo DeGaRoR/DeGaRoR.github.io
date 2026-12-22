@@ -1,1 +1,56 @@
-DONE 2026-12-22T09:33:31Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+DONE 2026-12-22T09:33:31Z. deform-fichebake-a 8eed46b8c (claude/deform-fichebench-wip) [build, uncommitted]. Command exit 0. A bake + a diff, no GATE line, no verdict. Nothing committed to the ref.
+bake: fiche_physics_bake: 44 of 44
+fichediff (HEAD): 44 'same', 1 other lines (all below)
+media_status: 43 files changed under media/fiches (git status --short)
+fiches_out/: index.json + 43 physics.json
+
+== fichediff lines that are not 'same' ==
+### 44 fiches, 0 verdicts changed
+
+== bake.log, whole ==
+design_cub                           18 KB  HELD  BROKE AT 6.01 g  50 s
+design_jodel                         22 KB  HELD  BROKE AT 6.09 g  113 s
+list_7                               17 KB  HELD  BROKE UP  66 s
+cand_Twin_busher_floats_4b.json      28 KB  HELD  BROKE UP  181 s
+stock_chinook                        16 KB  HELD  BROKE UP  105 s
+cand_stol_cub_showcase.json          17 KB  HELD  BROKE AT 6.02 g  76 s
+list_26                              18 KB  HELD  BROKE AT 6.01 g  77 s
+list_25                              20 KB  HELD  BROKE AT 5.99 g  133 s
+cand_stearman_2026-10.json           29 KB  BROKE UP  BROKE AT 4.11 g  117 s
+cand_tigermoth_2026-10.json          27 KB  BROKE UP  BROKE AT 5.46 g  141 s
+cand_camel_2026-10.json              27 KB  HELD  BROKE AT 6.59 g  148 s
+cand_dc3_2026-10.json                27 KB  HELD — over yield  BROKE AT 12.90 g  168 s
+list_47                              17 KB  HELD  BROKE AT 5.99 g  77 s
+list_41                              35 KB  BROKE UP  BROKE AT 6.48 g  309 s
+list_50                              22 KB  HELD — over yield  BROKE AT 6.50 g  191 s
+list_40                              21 KB  HELD  BROKE AT 6.06 g  157 s
+design_c172f                         23 KB  HELD  BROKE UP  387 s
+cand_ugly_bi.json                    31 KB  HELD  BROKE AT 6.17 g  267 s
+cand_build_v8_pusher_2026-09-11.json 17 KB  HELD  BROKE UP  87 s
+cand_mosquito.json                   20 KB  BROKE UP  BROKE AT 5.39 g  181 s
+cand_flydiy-build_4_.json            27 KB  HELD  BROKE AT 5.70 g  110 s
+cand_B-ITES.json                     20 KB  HELD  BROKE AT 13.51 g  233 s
+design_twinf                         21 KB  HELD  BROKE AT 8.44 g  172 s
+cand_pawnee_1_.json                  18 KB  HELD  BROKE AT 6.11 g  101 s
+list_53                              16 KB  HELD  BROKE AT 6.21 g  126 s
+list_54                              16 KB  HELD  BROKE AT 6.20 g  100 s
+list_38                              16 KB  HELD  BROKE AT 6.02 g  104 s
+list_61                              21 KB  BROKE UP  BROKE AT 4.44 g  181 s
+cand_pc6_drafting_2026-11-11.json    23 KB  HELD — over yield  BROKE AT 9.80 g  236 s
+list_85                              25 KB  HELD  BROKE AT 6.21 g  315 s
+cand_ls4_2026-11.json                20 KB  BROKE UP  BROKE AT 3.32 g  202 s
+cand_pc6_floats_2026-11-13.json      26 KB  HELD — over yield  BROKE AT 10.01 g  358 s
+list_8                               16 KB  HELD  BROKE UP  128 s
+list_102                             20 KB  HELD  BROKE UP  93 s
+list_103                             27 KB  HELD — over yield  BROKE AT 6.23 g  83 s
+list_105                             15 KB  HELD  BROKE UP  46 s
+list_104                             18 KB  HELD  BROKE AT 9.79 g  87 s
+list_107                             16 KB  HELD  BROKE UP  50 s
+list_106                             21 KB  HELD — over yield  BROKE AT 13.42 g  113 s
+list_108                             21 KB  BROKE UP  BROKE AT 5.44 g  62 s
+list_109                             22 KB  HELD — over yield  BROKE AT 6.48 g  79 s
+list_110                             20 KB  HELD  BROKE AT 6.06 g  54 s
+list_111                             17 KB  HELD  BROKE AT 5.93 g  61 s
+list_113                             22 KB  HELD — over yield  BROKE AT 6.14 g  91 s
+list:26                                  THE SAME PAGE as design_cub: points at it
+fiche_physics_bake: 44 of 44
