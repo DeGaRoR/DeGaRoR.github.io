@@ -1,17 +1,52 @@
-PARTIAL (run still going; 2026-12-22T06:22:45Z) - verdicts read from each finished shard's own output file, snapshotted from the runner's temp files; final verdicts come from run.log at the end
-progress: [run_gates] 14/18 jobs done · running DERIVED/14 489 s, DERIVED/15 260 s
+DONE - GATE DERIVED @ c2fcd20742ca18be496735bf44a4b111f350b0b6 (claude/baron-roster-wip), 18 shards:
+  15 PASS, 1 FAIL, 2 NO VERDICT (CUT by the runner's 1800 s timeout: ETIMEDOUT, no GATE line)
+Runner's own verdict line: DERIVED FAIL 1800.0 s [18 shards]; BATTERY: FAIL
+Verdicts are read from each shard's own "GATE DERIVED: PASS/FAIL" line in run.log.
 
-shard 2/18 | list:8 Chinook,list:18 mosquito | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
-shard 3/18 | list:9 Stearman-alike,list:21 pusherLight | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
-shard 4/18 | list:10 Tiger Moth-alike,list:22 twinBoomFail | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
-shard 5/18 | list:11 Camel-alike,list:23 B-ITES | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
-shard 6/18 | list:12 DC-3-alike,list:27 Ultralight twin on floats | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
-shard 7/18 | list:25 PA-18 on floats,list:24 Pawnee | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
-shard 8/18 | list:41 Super Petrel LS,list:38 sailPlane | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
-shard 9/18 | list:53 Ruckus Solo 103 | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
-shard 10/18 | list:54 Ruckus Back-Country | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
-shard 11/18 | list:47 Carbon Cub SS | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
-shard 12/18 | list:50 Cessna 172 | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
-shard 13/18 | list:61 Electric trainer | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
-shard 14/18 | list:4 Cessna 172 floats (career) | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
-shard 15/18 | list:7 Rufus | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
+shard | aeroplanes (named in its output) | verdict
+0/18  | list:1 Piper Cub, list:13 STOL Cub, list:107 Chinook STOL                  | PASS
+1/18  | list:2 Jodel D112, list:17 ugly bi, list:108 Garage Touring Prototype     | PASS
+2/18  | list:8 Chinook, list:18 mosquito, list:109 PA-28 Cherokee                 | PASS
+3/18  | list:9 Stearman-alike, list:21 pusherLight, list:110 Pipistrel Starter    | PASS
+4/18  | list:10 Tiger Moth-alike, list:22 twinBoomFail, list:111 Risen            | PASS
+5/18  | list:11 Camel-alike, list:23 B-ITES, list:113 Cessna STOL                 | PASS
+6/18  | list:12 DC-3-alike (ok), list:27 Ultralight twin on floats (ok), 3rd aeroplane not named (still running) | NO VERDICT - CUT: [spawn error] ETIMEDOUT after 1800000 ms, no GATE line
+7/18  | list:25 PA-18 on floats, list:24 Pawnee, list:125 The Bee                  | PASS
+8/18  | list:41 Super Petrel LS (ok), list:38 sailPlane (ok), 3rd aeroplane not named (still running) | NO VERDICT - CUT: [spawn error] ETIMEDOUT after 1800000 ms, no GATE line
+9/18  | list:53 Ruckus Solo 103, list:85 Archaeopteryx-alike                      | PASS
+10/18 | list:54 Ruckus Back-Country, list:57 PC-6 Turbo Porter                    | PASS
+11/18 | list:47 Carbon Cub SS, list:58 PC-6 on Wiplines                           | PASS
+12/18 | list:50 Cessna 172, list:97 LS4-alike                                     | PASS
+13/18 | list:61 Electric trainer, list:102 Beaver                                 | PASS
+14/18 | list:4 Cessna 172 floats (career), list:103 Christen Eagle                | PASS
+15/18 | list:7 Rufus, list:104 Lazair                                             | PASS
+16/18 | list:26 Client Cub, list:105 Mini-Max                                     | PASS
+17/18 | list:6 Twin busher floats 4b (ok), list:106 Spitfire (WIP) (FAIL)         | FAIL
+
+NOTE on the new cards: list:125 The Bee passed (shard 7). list:123 Blue Plane and list:126 Baron appear NOWHERE in run.log;
+by elimination they are probably the unnamed 3rd aeroplanes of the two CUT shards 6 and 8 (an inference, not read from the log),
+so they have NO VERDICT. The runner also flags: (shard partition disagrees: ... none ... none ...) - the two CUT shards printed no
+SHARD partition line. The per-shard timeout is 1800 s (the GATES table's wall: 2400 was not the one applied).
+
+FAIL ROWS, word for word (shard 17/18; the long mesh lines are cut in this copy only, full in run.log):
+  == list:106 Spitfire (WIP)  derived reads on: s1X
+     called in one plain build: derived 2, over 0
+     (settled: NOT the same after 6 builds)
+     the stand   objects 779/779  same  (noise 4)  layers that read every row: on [], off []
+     s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+       @1 on:  Mesh #  # true # 0 # 0,0,0.745,0,0.15234,0.72926,0 ..@81692: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+       off: Mesh #  # true # 0 # 0,0,0.745,0,0.15234,0.72926,0 ..@81692: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":1,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+       @559 on:  Mesh # edWellWing # true # 0 # 0,0,1,0,0.20449,0.9 ..@256: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+       off: Mesh # edWellWing # true # 0 # 0,0,1,0,0.20449,0.9 ..@256: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":1,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+       @637 on:  Mesh #  # true # 0 # 0,0,1,0,0.20449,0.97887,0,0,- ..@240: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+       off: Mesh #  # true # 0 # 0,0,1,0,0.20449,0.97887,0,0,- ..@240: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":1,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+     s1X        -> 2        objects 779/779  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 779/779  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (556 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 1 failures; crew runs saved in the ticks: 8
+  FAIL list:106 Spitfire (WIP)
+  2 aeroplanes here: 1 the same in both modes, 1 differ (list:106), 0 without a verdict
+GATE DERIVED: FAIL
+(exit code 1)
+
+TOTALS: 18 shards | 15 PASS | 1 FAIL (17/18: list:106 Spitfire (WIP)) | 2 NO VERDICT (6/18, 8/18: CUT, ETIMEDOUT 1800 s) | 0 SKIPPED

@@ -8,4 +8,4 @@ nproc:          4
 node:           v22.24.0
 command (from worktree repo root):
   node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=DERIVED
-UTC end:        (running)
+UTC end:        2026-12-22T06:42:41Z  (runner wall 7629.8 s)
