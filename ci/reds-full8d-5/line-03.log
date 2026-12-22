@@ -1,0 +1,232 @@
+## line 3: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,HYDRO,PIERS,LOOKS,PWA,LAKEBED,FRAMES,DRAG,STARTCHOOSER,PLANELISTS,GAMEPREM,HULLWARM,POSTFX,CHARS
+## start 2026-12-22T12:27:58Z
+=== HULLWARM ===
+GATE HULLWARM: PASS
+=== POSTFX ===
+35/35 checks
+GATE POSTFX: PASS
+catcher run: {"reads":1,"eyeReads":0,"eyeAdapts":40,"queries":11,"trips":1,"events":1,"eyeMs":48}
+=== DRAG ===
+| card | CdS ours / real | band | body | cool+heads | screen | junct | exh | gear | brace | swet m2 | f | FF |
+| cub      | 0.84 / 0.75 (12 %) | +-15 % | 0.277 | 0.011 | 0.023 | 0.017 | 0.006 | 0.202 | 0.023 | 14.9 | 5.4 | 1.40 |
+  ok     cub: CdS 0.843 m2 within 15 % of 0.75 (J-3: 65 hp x 0.75 at 120 km/h)
+  ok     cub: the gear only adds
+  ok     cub: the build-up sums to the axial row
+| jodel    | 0.55 / 0.6 (-8 %) | +-25 % | 0.146 | 0.010 | 0.023 | 0.027 | 0.006 | 0.147 | 0.023 | 13.8 | 4.2 | 1.82 |
+  ok     jodel: CdS 0.555 m2 within 25 % of 0.6 (D.112: 65 hp x 0.75 x eta 0.75 at 150 km/h)
+  ok     jodel: the gear only adds
+  ok     jodel: the build-up sums to the axial row
+| c172     | 0.51 / 0.47 (8 %) | +-25 % | 0.159 | 0.017 | 0.022 | 0.017 | 0.006 | 0.093 | 0.000 | 20.5 | 5.1 | 1.46 |
+  ok     c172: CdS 0.510 m2 within 25 % of 0.47 (172R: 160 hp x 0.75 at 218 km/h)
+  ok     c172: the gear only adds
+  ok     c172: the build-up sums to the axial row
+| rv       | 0.34 / 0.2 (68 %) | +-100 % | 0.092 | 0.000 | 0.010 | 0.027 | 0.006 | 0.063 | 0.000 | 13.8 | 6.2 | 1.27 |
+  ok     rv: CdS 0.336 m2 within 100 % of 0.2 (RV-7: 180 hp x 0.75 at 310 km/h; the wing row's residual is declared)
+  ok     rv: the gear only adds
+  ok     rv: the build-up sums to the axial row
+| beaver   | 0.77 / 0.8 (-3 %) | +-35 % | 0.211 | 0.017 | 0.023 | 0.017 | 0.012 | 0.247 | 0.000 | 26.1 | 4.9 | 1.53 |
+         beaver: reported, not held (DHC-2: 450 hp x 0.75 at 222 km/h)
+| caravan  | 0.67 / 0.57 (17 %) | +-35 % | 0.215 | 0.011 | 0.023 | 0.017 | 0.006 | 0.161 | 0.000 | 30.4 | 5.6 | 1.35 |
+         caravan: reported, not held (208: 675 shp x 0.75 at 324 km/h)
+  ok     the stock body in alloy is cleaner than in fabric (0.207 -> 0.083 m2)
+  ok     a round section is cleaner than a box (0.228 -> 0.185 m2)
+  ok     cylinders outside a narrow cowl cost what a cowled engine does not (0.000 -> 0.094 m2)
+  ok     a bubble is cleaner than a flat screen (0.023 -> 0.010 m2)
+         the stock aeroplane's axial row: 0.475 m2 (the fiche read 0.574 with the gear inside it)
+GATE DRAG: PASS
+=== CHARS ===
+PASS 0 the table reads (tools/chars_table.py through python)
+PASS 0 src/chars/crowd_pack.json is baked (python tools/char_prep.py)
+PASS 1 the cast in table order: ch22, elizabeth, james, martha, leonard, david, adam, jody, kate, pete
+PASS 1 ch22: reuses the crew's manifest ch22_char.js
+PASS 1 elizabeth: its manifest media/chars/elizabeth.b98259f7.json is on disk
+PASS 1 james: its manifest media/chars/james.be11fc43.json is on disk
+PASS 1 martha: its manifest media/chars/martha.82baf12d.json is on disk
+PASS 1 leonard: its manifest media/chars/leonard.5ae347bb.json is on disk
+PASS 1 david: its manifest media/chars/david.3628450d.json is on disk
+PASS 1 adam: its manifest media/chars/adam.67a9f56a.json is on disk
+PASS 1 jody: its manifest media/chars/jody.626857c5.json is on disk
+PASS 1 kate: its manifest media/chars/kate.ec3f11ad.json is on disk
+PASS 1 pete: its manifest media/chars/pete.5c18bb9e.json is on disk
+PASS 1 the clips: briefcase, happy, idle, lookabout, pacing, phone, sad, swat, texting, walk
+PASS 1 role walk: walk
+PASS 1 role idle: idle
+PASS 1 role queue: lookabout, texting, phone, briefcase, happy, sad, swat
+PASS 1 role sit: sitidle
+PASS 1 role pace: pacing
+PASS 2 ch22: the geometry's as-is bytes hash to its name (ch22.b61d157a.gz.bin)
+PASS 2 ch22: decodeChar reads every mesh inside its slice
+PASS 2 ch22: 65 joints, 34164 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 ch22: its KTX2 budget row (chars_ktx2.js)
+PASS 2 elizabeth: the manifest's bytes hash to its name (elizabeth.b98259f7.json)
+PASS 2 elizabeth: the geometry's as-is bytes hash to its name (elizabeth.0165a6f9.gz.bin)
+PASS 2 elizabeth: decodeChar reads every mesh inside its slice
+PASS 2 elizabeth: 65 joints, 35999 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 elizabeth: 48229 triangles as its manifest says (48229)
+PASS 2 elizabeth: its KTX2 budget row (crowd_pack.json)
+PASS 2 james: the manifest's bytes hash to its name (james.be11fc43.json)
+PASS 2 james: the geometry's as-is bytes hash to its name (james.f257e26f.gz.bin)
+PASS 2 james: decodeChar reads every mesh inside its slice
+PASS 2 james: 65 joints, 30257 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 james: 53878 triangles as its manifest says (53878)
+PASS 2 james: its KTX2 budget row (crowd_pack.json)
+PASS 2 martha: the manifest's bytes hash to its name (martha.82baf12d.json)
+PASS 2 martha: the geometry's as-is bytes hash to its name (martha.dc30bb8a.gz.bin)
+PASS 2 martha: decodeChar reads every mesh inside its slice
+PASS 2 martha: 65 joints, 30469 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 martha: 49678 triangles as its manifest says (49678)
+PASS 2 martha: its KTX2 budget row (crowd_pack.json)
+PASS 2 leonard: the manifest's bytes hash to its name (leonard.5ae347bb.json)
+PASS 2 leonard: the geometry's as-is bytes hash to its name (leonard.3c1bf16b.gz.bin)
+PASS 2 leonard: decodeChar reads every mesh inside its slice
+PASS 2 leonard: 65 joints, 33097 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 leonard: 50266 triangles as its manifest says (50266)
+PASS 2 leonard: its KTX2 budget row (crowd_pack.json)
+PASS 2 david: the manifest's bytes hash to its name (david.3628450d.json)
+PASS 2 david: the geometry's as-is bytes hash to its name (david.3c5c100a.gz.bin)
+PASS 2 david: decodeChar reads every mesh inside its slice
+PASS 2 david: 65 joints, 36725 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 david: 47869 triangles as its manifest says (47869)
+PASS 2 david: its KTX2 budget row (crowd_pack.json)
+PASS 2 adam: the manifest's bytes hash to its name (adam.67a9f56a.json)
+PASS 2 adam: the geometry's as-is bytes hash to its name (adam.ba4e229b.gz.bin)
+PASS 2 adam: decodeChar reads every mesh inside its slice
+PASS 2 adam: 65 joints, 35787 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 adam: 56258 triangles as its manifest says (56258)
+PASS 2 adam: its KTX2 budget row (crowd_pack.json)
+PASS 2 jody: the manifest's bytes hash to its name (jody.626857c5.json)
+PASS 2 jody: the geometry's as-is bytes hash to its name (jody.7ba57380.gz.bin)
+PASS 2 jody: decodeChar reads every mesh inside its slice
+PASS 2 jody: 65 joints, 30397 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 jody: 52126 triangles as its manifest says (52126)
+PASS 2 jody: its KTX2 budget row (crowd_pack.json)
+PASS 2 kate: the manifest's bytes hash to its name (kate.ec3f11ad.json)
+PASS 2 kate: the geometry's as-is bytes hash to its name (kate.24d9bb72.gz.bin)
+PASS 2 kate: decodeChar reads every mesh inside its slice
+PASS 2 kate: 65 joints, 36391 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 kate: 59192 triangles as its manifest says (59192)
+PASS 2 kate: its KTX2 budget row (crowd_pack.json)
+PASS 2 pete: the manifest's bytes hash to its name (pete.5c18bb9e.json)
+PASS 2 pete: the geometry's as-is bytes hash to its name (pete.df301a4c.gz.bin)
+PASS 2 pete: decodeChar reads every mesh inside its slice
+PASS 2 pete: 65 joints, 32933 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 pete: 53738 triangles as its manifest says (53738)
+PASS 2 pete: its KTX2 budget row (crowd_pack.json)
+PASS 3 clip walk: its bytes hash to its name (anim_walk.806e68c2.gz.bin)
+PASS 3 clip walk: 33 frames x 65 joints @ 30 fps (1.07 s), 0 quaternions off unit
+PASS 3 clip walk: drives the body (15 joints)
+PASS 3 clip walk: root travel 1.6656 m/s, 33 bob samples
+PASS 3 clip walk: a walk's travel is a walking pace (1.6656 m/s; 0 = in place, the default speed)
+PASS 3 clip idle: its bytes hash to its name (anim_idle.a2589f51.gz.bin)
+PASS 3 clip idle: 133 frames x 65 joints @ 15 fps (8.80 s), 0 quaternions off unit
+PASS 3 clip idle: drives the body (15 joints)
+PASS 3 clip idle: root travel 0 m/s, 133 bob samples
+PASS 3 clip lookabout: its bytes hash to its name (anim_lookabout.99151fa0.gz.bin)
+PASS 3 clip lookabout: 97 frames x 65 joints @ 15 fps (6.40 s), 0 quaternions off unit
+PASS 3 clip lookabout: drives the body (15 joints)
+PASS 3 clip lookabout: root travel 0 m/s, 97 bob samples
+PASS 3 clip texting: its bytes hash to its name (anim_texting.19af0612.gz.bin)
+PASS 3 clip texting: 355 frames x 65 joints @ 15 fps (23.60 s), 0 quaternions off unit
+PASS 3 clip texting: drives the body (15 joints)
+PASS 3 clip texting: root travel 0 m/s, 355 bob samples
+PASS 3 clip phone: its bytes hash to its name (anim_phone.e831593b.gz.bin)
+PASS 3 clip phone: 448 frames x 65 joints @ 12 fps (37.25 s), 0 quaternions off unit
+PASS 3 clip phone: drives the body (15 joints)
+PASS 3 clip phone: root travel 0 m/s, 448 bob samples
+PASS 3 clip briefcase: its bytes hash to its name (anim_briefcase.879101a9.gz.bin)
+PASS 3 clip briefcase: 210 frames x 65 joints @ 15 fps (13.93 s), 0 quaternions off unit
+PASS 3 clip briefcase: drives the body (15 joints)
+PASS 3 clip briefcase: root travel 0.0001 m/s, 210 bob samples
+PASS 3 clip happy: its bytes hash to its name (anim_happy.1f3ba78d.gz.bin)
+PASS 3 clip happy: 46 frames x 65 joints @ 15 fps (3.00 s), 0 quaternions off unit
+PASS 3 clip happy: drives the body (15 joints)
+PASS 3 clip happy: root travel 0 m/s, 46 bob samples
+PASS 3 clip sad: its bytes hash to its name (anim_sad.d18f007c.gz.bin)
+PASS 3 clip sad: 43 frames x 65 joints @ 15 fps (2.80 s), 0 quaternions off unit
+PASS 3 clip sad: drives the body (15 joints)
+PASS 3 clip sad: root travel 0 m/s, 43 bob samples
+PASS 3 clip swat: its bytes hash to its name (anim_swat.54f6cba1.gz.bin)
+PASS 3 clip swat: 101 frames x 65 joints @ 15 fps (6.67 s), 0 quaternions off unit
+PASS 3 clip swat: drives the body (15 joints)
+PASS 3 clip swat: root travel 0.4502 m/s, 101 bob samples
+PASS 3 clip pacing: its bytes hash to its name (anim_pacing.fc845f9c.gz.bin)
+PASS 3 clip pacing: 142 frames x 65 joints @ 15 fps (9.40 s), 0 quaternions off unit
+PASS 3 clip pacing: drives the body (15 joints)
+PASS 3 clip pacing: root travel 0.0824 m/s, 142 bob samples
+PASS 3 clip pacing: a pace's drift 142 samples, reach 1.28 m (<= 1.5), the loop closes to 0.00 m (<= 0.3)
+PASS 4 straight 30 m: all 4 board (31.1 s)
+PASS 4 straight 30 m: in seat order (1,2,3,4)
+PASS 4 straight 30 m: nobody closer than 0.9 m to the one ahead (closest 0.900 m), 0 passings
+PASS 4 straight 30 m: the fade starts at the door's foot (0.000 m) facing the door (0.0e+0 rad)
+PASS 4 straight 30 m: walker + seat = 1 through every fade (worst 0.0e+0)
+PASS 4 straight 30 m: it ends at the SEAT's pose - the walker gone, the seat's figure whole, the seat's own pose record
+PASS 4 bent: out of a door, round a wing: all 4 board (32.9 s)
+PASS 4 bent: out of a door, round a wing: in seat order (1,2,3,4)
+PASS 4 bent: out of a door, round a wing: nobody closer than 0.9 m to the one ahead (closest 0.900 m), 0 passings
+PASS 4 bent: out of a door, round a wing: the fade starts at the door's foot (0.000 m) facing the door (0.0e+0 rad)
+PASS 4 bent: out of a door, round a wing: walker + seat = 1 through every fade (worst 0.0e+0)
+PASS 4 bent: out of a door, round a wing: it ends at the SEAT's pose - the walker gone, the seat's figure whole, the seat's own pose record
+PASS 4 route from aft (the hangar behind): 5 points, ends at the door with the queue's line square to it, closest to the fuselage 4.67 m, faces the door
+PASS 4 route from forward (the propeller side): 6 points, ends at the door with the queue's line square to it, closest to the fuselage 2.00 m, faces the door
+PASS 4 route from abeam, far out: 4 points, ends at the door with the queue's line square to it, closest to the fuselage 6.40 m, faces the door
+PASS 4 route from aft, the far side: 5 points, ends at the door with the queue's line square to it, closest to the fuselage 3.53 m, faces the door
+PASS 4 route from abeam, the far side: 6 points, ends at the door with the queue's line square to it, closest to the fuselage 2.00 m, faces the door
+PASS 4 route from forward, the far side: 6 points, ends at the door with the queue's line square to it, closest to the fuselage 2.00 m, faces the door
+PASS 4 route from forward, the door side: 5 points, ends at the door with the queue's line square to it, closest to the fuselage 6.40 m, faces the door
+PASS 4 a path shorter than the queue: everyone boards, none closer than the spacing (closest 0.900 m)
+PASS 4 the line (four standing): drawn at the start in boarding order, 0.9 m apart at least, facing the door within 0.17 rad, neighbours on different idles
+PASS 4 the line (four standing): nobody walks before the 2.5 s hold; all board in order (1,2,3,4, 31.9 s), closest 0.900 m, 0 passings
+PASS 4 the line (a pacer at the back): drawn at the start in boarding order, 0.9 m apart at least, facing the door within 0.17 rad, neighbours on different idles
+PASS 4 the line (a pacer at the back): nobody walks before the 2.5 s hold; all board in order (1,2,3,4, 33.4 s), closest 0.900 m, 0 passings
+PASS 4 the line is seeded: the same job draws the same line, another job another
+PASS 5 w 0: the seated figure hidden, its own material kept
+PASS 5 w 0.4: the twin draws it, uFade 0.4, the cutout kept
+PASS 5 the twin: its own program key, the original's uniforms by reference (not a JSON copy)
+PASS 5 the twin's hook runs the original's first, then the dissolve
+PASS 5 w 1: the seated figure is its OWN material again (the crew layer's occupant untouched)
+PASS 5 a walker's twin: outdoors (uInside 0), the seated material still indoors
+PASS 6 ch22: 4.59 MiB on the wire (<= 6.1)
+PASS 6 ch22: 54961 triangles (<= 60000)
+PASS 6 elizabeth: 3.24 MiB on the wire (<= 6.1)
+PASS 6 elizabeth: 48229 triangles (<= 60000)
+PASS 6 james: 4.44 MiB on the wire (<= 6.1)
+PASS 6 james: 53878 triangles (<= 60000)
+PASS 6 martha: 3.84 MiB on the wire (<= 6.1)
+PASS 6 martha: 49678 triangles (<= 60000)
+PASS 6 leonard: 3.52 MiB on the wire (<= 6.1)
+PASS 6 leonard: 50266 triangles (<= 60000)
+PASS 6 david: 2.68 MiB on the wire (<= 6.1)
+PASS 6 david: 47869 triangles (<= 60000)
+PASS 6 adam: 6.01 MiB on the wire (<= 6.1)
+PASS 6 adam: 56258 triangles (<= 60000)
+PASS 6 jody: 4.19 MiB on the wire (<= 6.1)
+PASS 6 jody: 52126 triangles (<= 60000)
+PASS 6 kate: 4.38 MiB on the wire (<= 6.1)
+PASS 6 kate: 59192 triangles (<= 60000)
+PASS 6 pete: 4.47 MiB on the wire (<= 6.1)
+PASS 6 pete: 53738 triangles (<= 60000)
+PASS 6 the cast: 41.36 MiB on the wire (<= 42)
+PASS 6 clip walk: 27 KiB (<= 400)
+PASS 6 clip idle: 108 KiB (<= 400)
+PASS 6 clip lookabout: 90 KiB (<= 400)
+PASS 6 clip texting: 327 KiB (<= 400)
+PASS 6 clip phone: 334 KiB (<= 400)
+PASS 6 clip briefcase: 152 KiB (<= 400)
+PASS 6 clip happy: 42 KiB (<= 400)
+PASS 6 clip sad: 24 KiB (<= 400)
+PASS 6 clip swat: 86 KiB (<= 400)
+PASS 6 clip pacing: 95 KiB (<= 400)
+PASS 7 crowd.js is a MANIFEST.lazy file (build.js)
+PASS 7 index.html inlines no crowd code and names no cast manifest
+PASS 7 no cast member has a boot manifest (src/chars/<key>_char.js)
+PASS 8 _cage_char.js declares BODY_K
+PASS 8 ch42 stands 1.78 m (1.6-1.9)
+PASS 8 ch02 stands 1.74 m (1.6-1.9)
+PASS 8 remy stands 1.75 m (1.6-1.9)
+PASS 8 ch22 stands 1.73 m (1.6-1.9)
+PASS 8 ch01 stands 1.73 m (1.6-1.9)
+PASS 8 ch20 stands 1.77 m (1.6-1.9)
+GATE CHARS: PASS
+=== PWA ===
+32 checks ok
+GATE PWA: PASS

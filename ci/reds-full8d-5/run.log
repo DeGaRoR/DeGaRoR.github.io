@@ -1,0 +1,836 @@
+######## line-01.log
+## line 1: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+## start 2026-12-22T12:27:53Z
+## exit 0
+## end 2026-12-22T12:27:53Z
+######## line-02.log
+## line 2: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STEADY20,TREEPACKJS,ENGID,HWCOV,FLOWNBAKE,FLEET,CARS,ENGINE,PROPS,SEATS,SAVE,WORKBENCH,STORAGE,FLAPS
+## start 2026-12-22T12:27:53Z
+=== STEADY20 ===
+GATE STEADY20
+  ok   the STEADY-20 block sits in PACE, before frame()
+  ok   1 38 ms frames at the 30 cap (all 50 ms): the even 20 within the 10 s window
+  ok   1 ...at 20 every interval is 50 ms and every frame three solver steps (the game's time unchanged)
+  ok   1 ...and the flight log has a 'pace' event { to: 20, missed }
+  ok   1 ...a trial of 30 after 10 s misses and goes back to 20, the next hold doubled to 20 s
+  ok   2 frames missing half their refreshes (33 / 50 by turns) stay at 30 (the bar is 70 %)
+  ok   2 ...three in four missed goes to the even 20
+  ok   3 once the frame fits (25 ms) the next trial keeps 30 and every interval is 33 ms again
+  ok   3 ...with a 'pace' event { to: 30 }
+  ok   4 a frame that fits 33 ms never goes to 20 (120 s)
+  ok   5 auto / 60 / uncapped never take the even 20
+  ok   5 ...nor ?steady=0
+  ok   5 ...and FLYDIY_PACE.steady(false) (the menu's row) turns it off and drops a 20 at once
+  ok   6 stalls (400 ms frames) are no reading: no even 20 from them
+  ok   6b a frame of 15 ms + 16 ms solver steps (47 ms at 30, 63 at 20) never takes the 20 (it would miss 20 too)
+  ok   6b ...and a 20 the frame outgrows (70 ms) is left within a batch, said by a cantHold event
+  ok   7 the graphics menu's 'steady 20' row (free, on by default) drives FLYDIY_PACE.steady
+  ok   7 the even 20 is the frame clock's alone: the render scale is never told (no picture size change), capOf / budgetMs keep the 30
+GATE STEADY20: PASS
+=== FLAPS ===
+GEN : clean CLmax=1.53 Vs=17.6 | flapped CLmax=2.09 Vs=15.0 | ratio=0.856 | drag x3.45
+AP servo: flap after 1 s = 0.200 (rate 0.2/s) | full at t=5 s
+GATE FLAPS: PASS
+=== HWCOV ===
+1 THE WATCHDOG: A {"liftAt":null,"atEnd":"landing","state":"gone","steps":30,"ready":true,"fail":null} | B {"liftAt":120000,"fail":"hard timeout"} | C {"liftAt":30000,"fail":"nothing landed for 30 s"} | D {"liftAt":600000,"fail":"hard timeout"}
+  ok   1A a chain landing a step every 6 s for 180 s is never lifted (all 30 steps ran; it lifts on its own landing frames)
+  ok   1B a step that stopped moving (keys still landing) is lifted on the hard timeout (120 s)
+  ok   1C nothing at all for 30 s: 'nothing landed for 30 s', as before
+  ok   1D a step whose count rises for ever is progress - lifted only at 5x the hard timeout (600 s)
+2 THE STEP-DOWN: {"table":{"retro4":"potato","potato6":"laptop","laptop3":null,"gamer14":"current","retro16":null,"fewFrames":null,"twice":null,"otherState":"laptop","explicit":null,"custom":null},"off":{"pages":"","localhost":"localhost (a rig or a dev server)","rig":"a rig (a driven or headless browser)","gfxq":"?gfx= chose the preset","off0":"?hwstep=0","forced":""},"explicit":{"welcomeSuggested":"","welcomePicked":"your pick on the welcome screen","own":"your pick in the menu"}}
+  ok   2a one rung down (retro -> potato, potato -> laptop, gamer -> current), never below laptop
+  ok   2b never over 15 fps, never on too few frames
+  ok   2c once per state (the ground again: no; the shed after the ground: yes)
+  ok   2d never an explicit choice, never a custom mix
+  ok   2e on on a player's page; off on localhost, a rig, ?gfx=, ?hwstep=0; ?hwstep=1 forces it
+  ok   2f explicit = the menu's pick (own) or a welcome pick other than its suggestion; the suggestion taken is not
+   loop {"preset":"potato","build":"potato","own":false,"hw":{"from":"retro","to":"potato","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"gpu":"","at":"2026-12-22T12:27:53.680Z","t":31000,"reload":["mipSkip","townBoot","parked","forestK","impTile","aeroAtlas","islandHalf","islandColour","patchTolPx","cabinFar","shedLamps"],"applied":"garage"},"hwclass":"{\"from\":\"retro\",\"to\":\"potato\",\"kind\":\"ground\",\"fps\":4,\"medMs\":250,\"gpuMs\":237.5,\"workMs\":30,\"gpu\":\"\",\"at\":\"2026-12-22T12:27:53.680Z\",\"t\":31000,\"reload\":[\"mipSkip\",\"townBoot\",\"parked\",\"forestK\",\"impTile\",\"aeroAtlas\",\"islandHalf\",\"islandColour\",\"patchTolPx\",\"cabinFar\",\"shedLamps\"],\"applied\":\"garage\"}","saved":"potato","events":1,"settles":["preset"],"state":{"on":true,"why":"","kind":"shed","stepped":["ground"],"last":{"from":"retro","to":"potato","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"gpu":"","at":"2026-12-22T12:27:53.680Z","t":31000,"reload":["mipSkip","townBoot","parked","forestK","impTile","aeroAtlas","islandHalf","islandColour","patchTolPx","cabinFar","shedLamps"],"applied":"garage"},"reading":{"verdict":"already stepped down once in the ground","frames":32,"fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"kind":"ground"},"ticks":33,"explicit":""},"after":"potato","pendingAfter":null}
+   flight {"preset":"retro","pending":{"to":"potato","from":"retro","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"at":"2026-12-22T12:27:53.678Z"},"settles":[],"events":0,"pendingEvents":1,"savedPending":{"to":"potato","from":"retro","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"at":"2026-12-22T12:27:53.678Z"}}
+  ok   2g0 HW-FLIGHT (A0 14 Dec, the user's 1060 log): 4 fps on the ground IN FLIGHT opens no settings screen and keeps retro - the step is recorded (saved, one hwstep-pending event)
+  ok   2g ...and applied at the next garage: retro steps to potato there, saved, not marked as the player's pick, nothing left pending
+  ok   2h ...recorded (S.hw, flydiy.hwclass), logged (one hwstep event), under the settings screen
+  ok   2i ...and not again in the same state (still potato a minute on)
+  ok   2j a 30 fps frame, an explicit pick, the air, the self-test's hold: never a step
+  ok   2l the shed at 4 fps steps when idle, never while the player edits ({"idle":"potato","idleKind":"shed","editing":"retro"})
+  ok   2m one slow reading then a steady 30 fps: no step - the plateau needs two readings running (retro)
+  ok   2k localhost: no timer at all ({"preset":"retro","ticks":0})
+3 THE REVEAL: {"api":true,"events":1,"revealAt":1000,"second":2}
+  ok   3a reveal() marks it with no screen (one event, the header's revealAt); a second within 2 s is the same reveal
+  ok   3b a later roll-out is its own reveal
+  ok   3c app.js flRevealStart calls FLIGHT_REC.reveal (screen or none)
+  ok   3d analyze_log.js infers the reveal of a log that never marked one
+GATE HWCOV: PASS
+=== PROPS ===
+declared: 48 props in 10 groups
+  ok   48 props registered (and 76 levels of detail)
+  ok   order matches the table, grouped
+  ok   every declared key, group and label survived the bake
+  ok   11 packs, 0.15 MB of payload
+  ok   levels: 76 for 40 hangar props (6 under the ladder's floor), each under 0.7 of the one above, the full prop's records, in media/geo/props_lod/
+props 124, parts 241, 822061 verts, 862323 tris, 205 unique textures
+GATE PROPS: PASS
+=== CARS ===
+13 props (5 levels), 1 car(s)
+GATE CARS: PASS
+=== SEATS ===
+1 one order
+2 honest mass
+3 every preset builds, at every level
+  sling 19012/7 4256/3 908/2
+  carbon 23264/6 5212/2 956/2
+  airliner 28136/6 6544/4 1320/4
+  touring 31308/9 6512/4 1250/3
+  sculpted 31952/7 6732/3 1028/3
+  executive 28120/6 5808/3 936/2
+  ultralight 12816/6 2640/3 766/3
+  aerobatic 21218/6 5164/4 728/4
+  vintageCrew 29952/7 6812/3 1028/2
+  work 41796/7 7820/4 1228/3
+  cane 44330/6 11684/3 1272/2
+  reclined 21672/7 5744/3 988/3
+  folding 8544/6 2692/3 640/3
+  parachute 22680/8 5480/4 792/3
+  utility 21684/7 4704/4 1012/3
+5 the cabin seat
+6 the mass reaches the build
+GATE SEATS: PASS
+=== TREEPACKJS ===
+GATE TREEPACKJS - the page's tree pack is the json's
+  ok   src/viewer/trees_pack.js is what tools/tree_pack_js.py writes from src/core/trees_pack.json (fix: python tools/tree_pack_js.py)  (trees_pack.js matches trees_pack.json)
+GATE TREEPACKJS: PASS
+=== WORKBENCH ===
+20 workbench row(s), 6 skill(s)
+GATE WORKBENCH: PASS
+=== ENGINE ===
+THERMO + PRICE over every registry row
+  ok     a65_sensenich74: family 'four' declared
+  ok     a65_sensenich74: cooling 'air' declared
+  ok     a65_sensenich74: coolKW finite (21.8)
+  ok     a65_sensenich74: piston burns (14.5 kg/h), draws nothing
+  ok     a65_sensenich74: price law 13520 inside the band of 11000 (x1.23)
+  ok     r1830_hs23e50: family 'four' declared
+  ok     r1830_hs23e50: cooling 'air' declared
+  ok     r1830_hs23e50: coolKW finite (402.8)
+  ok     r1830_hs23e50: piston burns (268.5 kg/h), draws nothing
+  ok     r1830_hs23e50: price law 95698 inside the band of 78000 (x1.23)
+  ok     io360_mccauley: family 'four' declared
+  ok     io360_mccauley: cooling 'air' declared
+  ok     io360_mccauley: coolKW finite (60.3)
+  ok     io360_mccauley: piston burns (40.2 kg/h), draws nothing
+  ok     io360_mccauley: price law 49233 inside the band of 52000 (x0.95)
+  ok     rotax277_pusher: family 'two' declared
+  ok     rotax277_pusher: cooling 'air' declared
+  ok     rotax277_pusher: coolKW finite (11.6)
+  ok     rotax277_pusher: piston burns (10.5 kg/h), draws nothing
+  ok     rotax277_pusher: price law 4476 inside the band of 5300 (x0.84)
+  ok     rotax185_direct: family 'two' declared
+  ok     rotax185_direct: cooling 'air' declared
+  ok     rotax185_direct: coolKW finite (3.9)
+  ok     rotax185_direct: piston burns (3.5 kg/h), draws nothing
+  ok     rotax185_direct: price law 1265 inside the band of 1200 (x1.05)
+  ok     pioneer55_chainsaw: family 'two' declared
+  ok     pioneer55_chainsaw: cooling 'air' declared
+  ok     pioneer55_chainsaw: coolKW finite (2.3)
+  ok     pioneer55_chainsaw: piston burns (2.0 kg/h), draws nothing
+  ok     pioneer55_chainsaw: price law 684 inside the band of 450 (x1.52)
+  ok     hirthf33_belt: family 'two' declared
+  ok     hirthf33_belt: cooling 'air' declared
+  ok     hirthf33_belt: coolKW finite (11.5)
+  ok     hirthf33_belt: piston burns (10.4 kg/h), draws nothing
+  ok     hirthf33_belt: price law 4451 inside the band of 5900 (x0.75)
+  ok     thor202_belt: family 'two' declared
+  ok     thor202_belt: cooling 'air' declared
+  ok     thor202_belt: coolKW finite (13.5)
+  ok     thor202_belt: piston burns (12.3 kg/h), draws nothing
+  ok     thor202_belt: price law 5369 inside the band of 5700 (x0.94)
+  ok     thor250_belt: family 'two' declared
+  ok     thor250_belt: cooling 'liquid' declared
+  ok     thor250_belt: coolKW finite (13.4)
+  ok     thor250_belt: piston burns (13.4 kg/h), draws nothing
+  ok     thor250_belt: price law 5925 inside the band of 6750 (x0.88)
+  ok     thor303_belt: family 'two' declared
+  ok     thor303_belt: cooling 'liquid' declared
+  ok     thor303_belt: coolKW finite (14.2)
+  ok     thor303_belt: piston burns (14.2 kg/h), draws nothing
+  ok     thor303_belt: price law 6308 inside the band of 7800 (x0.81)
+  ok     simonini_mini3: family 'two' declared
+  ok     simonini_mini3: cooling 'air' declared
+  ok     simonini_mini3: coolKW finite (13.5)
+  ok     simonini_mini3: piston burns (12.3 kg/h), draws nothing
+  ok     simonini_mini3: price law 5369 inside the band of 6750 (x0.80)
+  ok     vw2180_wood: family 'four' declared
+  ok     vw2180_wood: cooling 'air' declared
+  ok     vw2180_wood: coolKW finite (19.8)
+  ok     vw2180_wood: piston burns (13.2 kg/h), draws nothing
+  ok     vw2180_wood: price law 11913 inside the band of 8700 (x1.37)
+  ok     rotax582_ivo: family 'two' declared
+  ok     rotax582_ivo: cooling 'liquid' declared
+  ok     rotax582_ivo: coolKW finite (24.0)
+  ok     rotax582_ivo: piston burns (24.0 kg/h), draws nothing
+  ok     rotax582_ivo: price law 11581 inside the band of 8800 (x1.32)
+  ok     jabiru2200_std: family 'four' declared
+  ok     jabiru2200_std: cooling 'air' declared
+  ok     jabiru2200_std: coolKW finite (28.4)
+  ok     jabiru2200_std: piston burns (18.9 kg/h), draws nothing
+  ok     jabiru2200_std: price law 18996 inside the band of 21800 (x0.87)
+  ok     rotax912_warp: family 'four' declared
+  ok     rotax912_warp: cooling 'liquid' declared
+  ok     rotax912_warp: coolKW finite (25.0)
+  ok     rotax912_warp: piston burns (17.9 kg/h), draws nothing
+  ok     rotax912_warp: price law 17674 inside the band of 22000 (x0.80)
+  ok     rotax912is_warp: family 'four' declared
+  ok     rotax912is_warp: cooling 'liquid' declared
+  ok     rotax912is_warp: coolKW finite (30.9)
+  ok     rotax912is_warp: piston burns (22.1 kg/h), draws nothing
+  ok     rotax912is_warp: price law 23211 inside the band of 22000 (x1.06)
+  ok     o200_eprops: family 'four' declared
+  ok     o200_eprops: cooling 'air' declared
+  ok     o200_eprops: coolKW finite (33.6)
+  ok     o200_eprops: piston burns (22.4 kg/h), draws nothing
+  ok     o200_eprops: price law 23664 inside the band of 43000 (x0.55)
+  ok     r985_hs2b20: family 'four' declared
+  ok     r985_hs2b20: cooling 'air' declared
+  ok     r985_hs2b20: coolKW finite (151.2)
+  ok     r985_hs2b20: piston burns (100.8 kg/h), draws nothing
+  ok     r985_hs2b20: price law 67918 inside the band of 52000 (x1.31)
+  ok     verner7u_wood: family 'four' declared
+  ok     verner7u_wood: cooling 'air' declared
+  ok     verner7u_wood: coolKW finite (35.1)
+  ok     verner7u_wood: piston burns (23.4 kg/h), draws nothing
+  ok     verner7u_wood: price law 25075 inside the band of 31900 (x0.79)
+  ok     clerget9b_wood: family 'four' declared
+  ok     clerget9b_wood: cooling 'air' declared
+  ok     clerget9b_wood: coolKW finite (43.6)
+  ok     clerget9b_wood: piston burns (29.1 kg/h), draws nothing
+  ok     clerget9b_wood: price law 33291 inside the band of 37700 (x0.88)
+  ok     merlin66_rotol4: family 'four' declared
+  ok     merlin66_rotol4: cooling 'liquid' declared
+  ok     merlin66_rotol4: coolKW finite (538.9)
+  ok     merlin66_rotol4: piston burns (384.9 kg/h), draws nothing
+  ok     merlin66_rotol4: price law 108554 inside the band of 261000 (x0.42)
+  ok     rotec3600_std: family 'four' declared
+  ok     rotec3600_std: cooling 'air' declared
+  ok     rotec3600_std: coolKW finite (50.4)
+  ok     rotec3600_std: piston burns (33.6 kg/h), draws nothing
+  ok     rotec3600_std: price law 40133 inside the band of 43500 (x0.92)
+  ok     mikron3_wood: family 'four' declared
+  ok     mikron3_wood: cooling 'air' declared
+  ok     mikron3_wood: coolKW finite (21.6)
+  ok     mikron3_wood: piston burns (14.4 kg/h), draws nothing
+  ok     mikron3_wood: price law 13339 inside the band of 23200 (x0.57)
+  ok     gipsymajor1_wood: family 'four' declared
+  ok     gipsymajor1_wood: cooling 'air' declared
+  ok     gipsymajor1_wood: coolKW finite (43.6)
+  ok     gipsymajor1_wood: piston burns (29.1 kg/h), draws nothing
+  ok     gipsymajor1_wood: price law 33291 inside the band of 55000 (x0.61)
+  ok     hirth508_wood: family 'four' declared
+  ok     hirth508_wood: cooling 'air' declared
+  ok     hirth508_wood: coolKW finite (94.0)
+  ok     hirth508_wood: piston burns (62.7 kg/h), draws nothing
+  ok     hirth508_wood: price law 57520 inside the band of 58000 (x0.99)
+  ok     argus10c_wood: family 'four' declared
+  ok     argus10c_wood: cooling 'air' declared
+  ok     argus10c_wood: coolKW finite (79.2)
+  ok     argus10c_wood: piston burns (52.8 kg/h), draws nothing
+  ok     argus10c_wood: price law 54162 inside the band of 55100 (x0.98)
+  ok     o320_mccauley: family 'four' declared
+  ok     o320_mccauley: cooling 'air' declared
+  ok     o320_mccauley: coolKW finite (50.4)
+  ok     o320_mccauley: piston burns (33.6 kg/h), draws nothing
+  ok     o320_mccauley: price law 40133 inside the band of 52000 (x0.77)
+  ok     o540_hartzell: family 'four' declared
+  ok     o540_hartzell: cooling 'air' declared
+  ok     o540_hartzell: coolKW finite (78.8)
+  ok     o540_hartzell: piston burns (52.5 kg/h), draws nothing
+  ok     o540_hartzell: price law 54054 inside the band of 64000 (x0.84)
+  ok     io550_hartzell3: family 'four' declared
+  ok     io550_hartzell3: cooling 'air' declared
+  ok     io550_hartzell3: coolKW finite (104.0)
+  ok     io550_hartzell3: piston burns (69.3 kg/h), draws nothing
+  ok     io550_hartzell3: price law 59570 inside the band of 60900 (x0.98)
+  ok     io720_hartzell3: family 'four' declared
+  ok     io720_hartzell3: cooling 'air' declared
+  ok     io720_hartzell3: coolKW finite (134.1)
+  ok     io720_hartzell3: piston burns (89.4 kg/h), draws nothing
+  ok     io720_hartzell3: price law 65124 inside the band of 65300 (x1.00)
+  ok     rotax915_carbon: family 'four' declared
+  ok     rotax915_carbon: cooling 'liquid' declared
+  ok     rotax915_carbon: coolKW finite (44.1)
+  ok     rotax915_carbon: piston burns (31.5 kg/h), draws nothing
+  ok     rotax915_carbon: price law 36903 inside the band of 51600 (x0.72)
+  ok     rotax916_carbon: family 'four' declared
+  ok     rotax916_carbon: cooling 'liquid' declared
+  ok     rotax916_carbon: coolKW finite (49.1)
+  ok     rotax916_carbon: piston burns (35.1 kg/h), draws nothing
+  ok     rotax916_carbon: price law 42478 inside the band of 55300 (x0.77)
+  ok     ranger440_wood: family 'four' declared
+  ok     ranger440_wood: cooling 'air' declared
+  ok     ranger440_wood: coolKW finite (67.0)
+  ok     ranger440_wood: piston burns (44.7 kg/h), draws nothing
+  ok     ranger440_wood: price law 51095 inside the band of 50800 (x1.01)
+  ok     w670_hs2b: family 'four' declared
+  ok     w670_hs2b: cooling 'air' declared
+  ok     w670_hs2b: coolKW finite (73.8)
+  ok     w670_hs2b: piston burns (49.2 kg/h), draws nothing
+  ok     w670_hs2b: price law 52840 inside the band of 52200 (x1.01)
+  ok     r755_hs2b: family 'four' declared
+  ok     r755_hs2b: cooling 'air' declared
+  ok     r755_hs2b: coolKW finite (100.8)
+  ok     r755_hs2b: piston burns (67.2 kg/h), draws nothing
+  ok     r755_hs2b: price law 58932 inside the band of 59500 (x0.99)
+  ok     m14p_v530: family 'four' declared
+  ok     m14p_v530: cooling 'air' declared
+  ok     m14p_v530: coolKW finite (120.6)
+  ok     m14p_v530: piston burns (80.4 kg/h), draws nothing
+  ok     m14p_v530: price law 62750 inside the band of 62400 (x1.01)
+  ok     r1340_hs12d40: family 'four' declared
+  ok     r1340_hs12d40: cooling 'air' declared
+  ok     r1340_hs12d40: coolKW finite (201.2)
+  ok     r1340_hs12d40: piston burns (134.1 kg/h), draws nothing
+  ok     r1340_hs12d40: price law 75054 inside the band of 75400 (x1.00)
+  ok     rotax503_wood: family 'two' declared
+  ok     rotax503_wood: cooling 'air' declared
+  ok     rotax503_wood: coolKW finite (20.4)
+  ok     rotax503_wood: piston burns (18.5 kg/h), draws nothing
+  ok     rotax503_wood: price law 8586 inside the band of 4700 (x1.83)
+  ok     emrax268_carbon: family 'electric' declared
+  ok     emrax268_carbon: cooling 'air' declared
+  ok     emrax268_carbon: coolKW finite (11.8)
+  ok     emrax268_carbon: electric draws > shaft, burns nothing
+  ok     emrax268_carbon: price law 32100 inside the band of 32000 (x1.00)
+  ok     outrunner2212_9x47: family 'electric' declared
+  ok     outrunner2212_9x47: cooling 'air' declared
+  ok     outrunner2212_9x47: coolKW finite (0.0)
+  ok     outrunner2212_9x47: electric draws > shaft, burns nothing
+  ok     outrunner2212_9x47: price law 13 inside the band of 25 (x0.52)
+  ok     outrunner3548_12x6: family 'electric' declared
+  ok     outrunner3548_12x6: cooling 'air' declared
+  ok     outrunner3548_12x6: coolKW finite (0.1)
+  ok     outrunner3548_12x6: electric draws > shaft, burns nothing
+  ok     outrunner3548_12x6: price law 49 inside the band of 55 (x0.89)
+  ok     outrunner6374_18x10: family 'electric' declared
+  ok     outrunner6374_18x10: cooling 'air' declared
+  ok     outrunner6374_18x10: coolKW finite (0.2)
+  ok     outrunner6374_18x10: electric draws > shaft, burns nothing
+  ok     outrunner6374_18x10: price law 122 inside the band of 130 (x0.94)
+  ok     eppg_direct_130: family 'electric' declared
+  ok     eppg_direct_130: cooling 'air' declared
+  ok     eppg_direct_130: coolKW finite (1.3)
+  ok     eppg_direct_130: electric draws > shaft, burns nothing
+  ok     eppg_direct_130: price law 3600 inside the band of 3800 (x0.95)
+  ok     jobyjm1_direct: family 'electric' declared
+  ok     jobyjm1_direct: cooling 'air' declared
+  ok     jobyjm1_direct: coolKW finite (1.1)
+  ok     jobyjm1_direct: electric draws > shaft, burns nothing
+  ok     jobyjm1_direct: price law 3000 inside the band of 3000 (x1.00)
+  ok     fes_folding_100: family 'electric' declared
+  ok     fes_folding_100: cooling 'air' declared
+  ok     fes_folding_100: coolKW finite (2.4)
+  ok     fes_folding_100: electric draws > shaft, burns nothing
+  ok     fes_folding_100: price law 6600 inside the band of 9500 (x0.69)
+  ok     emrax228_3blade: family 'electric' declared
+  ok     emrax228_3blade: cooling 'air' declared
+  ok     emrax228_3blade: coolKW finite (6.0)
+  ok     emrax228_3blade: electric draws > shaft, burns nothing
+  ok     emrax228_3blade: price law 16500 inside the band of 11000 (x1.50)
+  ok     e811_velis: family 'electric' declared
+  ok     e811_velis: cooling 'liquid' declared
+  ok     e811_velis: coolKW finite (8.6)
+  ok     e811_velis: electric draws > shaft, burns nothing
+  ok     sp260d_class: family 'electric' declared
+  ok     sp260d_class: cooling 'air' declared
+  ok     sp260d_class: coolKW finite (28.6)
+  ok     sp260d_class: electric draws > shaft, burns nothing
+  ok     sp260d_class: price law 78000 inside the band of 90000 (x0.87)
+  ok     pt6a114a_hartzell3: family 'turbine' declared
+  ok     pt6a114a_hartzell3: cooling 'air' declared
+  ok     pt6a114a_hartzell3: coolKW finite (25.2)
+  ok     pt6a114a_hartzell3: piston burns (176.0 kg/h), draws nothing
+  ok     pt6a114a_hartzell3: price law 365418 inside the band of 390000 (x0.94)
+  ok     pt6a34_hartzell4: family 'turbine' declared
+  ok     pt6a34_hartzell4: cooling 'air' declared
+  ok     pt6a34_hartzell4: coolKW finite (28.0)
+  ok     pt6a34_hartzell4: piston burns (196.0 kg/h), draws nothing
+  ok     pt6a34_hartzell4: price law 411217 inside the band of 420000 (x0.98)
+  ok     pt6a42_hartzell4: family 'turbine' declared
+  ok     pt6a42_hartzell4: cooling 'air' declared
+  ok     pt6a42_hartzell4: coolKW finite (31.7)
+  ok     pt6a42_hartzell4: piston burns (221.9 kg/h), draws nothing
+  ok     pt6a42_hartzell4: price law 471371 inside the band of 455000 (x1.04)
+  ok     pt6a60a_hartzell4: family 'turbine' declared
+  ok     pt6a60a_hartzell4: cooling 'air' declared
+  ok     pt6a60a_hartzell4: coolKW finite (39.2)
+  ok     pt6a60a_hartzell4: piston burns (274.0 kg/h), draws nothing
+  ok     pt6a60a_hartzell4: price law 594569 inside the band of 590000 (x1.01)
+  ok     pt6a27_hartzell3: family 'turbine' declared
+  ok     pt6a27_hartzell3: cooling 'air' declared
+  ok     pt6a27_hartzell3: coolKW finite (20.5)
+  ok     pt6a27_hartzell3: piston burns (143.5 kg/h), draws nothing
+  ok     pt6a27_hartzell3: price law 291934 inside the band of 410000 (x0.71)
+  ok     legacy piston dict infers four/air
+  ok     legacy electric dict infers electric
+clampSpec: the custom row is bounded or dead
+  ok     garbage custom row dies at the door
+  ok     a smuggled giant is clamped to the envelope
+  ok     unknown enums fall back the legacy way
+  ok     an unpriced row takes the market curve
+  ok     the default spec carries no custom row
+  ok     no-custom resolve is deterministic
+  ok     engBox still sizes off the engine mass
+resolveSpec + genFrame: the custom engine flies
+  ok     resolveSpec flies the custom mass (S.pplant)
+  ok     Tstatic follows the custom watts on the P^(2/3) curve
+  ok     the engine's node moves by the installed delta (-20.34 kg = -20.34: dry -18 + install -2.34)
+  ok     frame mass moves by the installed delta and the gauge's follow (-23.8 kg in [-25.4, -20.3])
+  ok     a lighter nose moves the CG aft, never forward
+  ok     the def carries params.engine (solver + plaque read it)
+  ok     and it is the named custom engine
+  ok     an electric custom row keeps its aspiration into the def
+  ok     a turbocharged custom row keeps aspiration + critAlt into the def
+  ok     an NA row cannot smuggle a critAlt
+  ok     at 3 000 m the turbo still makes rated power (1), the NA one 71 %
+  ok     a turbine custom row keeps both keys through the clamp
+  ok     and its flat-rating margin and length ride with it
+  ok     the clamp put Jet-A in a turbine that asked for avgas
+  ok     the engine box has no cylinders and runs the declared length
+  ok     the def carries the turbine aspiration and its margin to the solver
+  ok     a piston cannot smuggle a flat-rating margin
+  ok     and the clamp took the kerosene out of it
+  ok     a registry PT6 flies as a turbine and burns Jet-A
+  ok     the turbine price curve sits on its own rows
+  ok     a custom cgAft survives the clamp and is the spec's reading
+  ok     a custom row without one reads the registry table's (912: 0.23)
+  ok     0.5 m more engine arm moves the CG aft by 7.8 cm (m_inst·0.5/M = 7.8, m_inst 67.8)
+  ok     the engine hangs on a CGE node when the row knows its CG
+  ok     and exactly the installed engine mass is on it (67.800 kg = 60 dry + 7.800 install; the blades stay on the flange, the locating members weigh nothing)
+GATE ENGINE: PASS
+=== ENGID ===
+ok     CAGE_ENG_FACTS exported
+  ok     the LATENT rows are in no default dict
+  ok     every panel row key has a default in engDefaults()
+  ok     a preset applied after a turbo preset carries no turbo (the audit leaves it alone)
+  ok     untouched 912 preset -> null (certified row flies)
+  ok     the custom engine keeps its saved slot (41): the catalogue before it, the presets added since after it
+  ok     the saved indices hold: 17 the O-320, 18 the O-540, 40 the PT6A-60A, 41 custom, 42 the Clerget, 43 the Merlin
+  ok     a bored-out dial under a CATALOGUE 912 does not fly: the row does
+  ok     the same dials under the custom engine ship facts
+  ok     and are named for what they are (custom Flat (boxer) 4-cyl 4952.6 L)
+  ok     912-derived family/cooling ride (four/liquid)
+  ok     a deviating catalogue build is flipped to the custom engine on load
+  ok     an untouched catalogue build is left alone
+  ok     a dress dial does not flip it
+  ok     more barrel fins is still a 912 -> null
+  ok     layout -> radial leads the list to the first radial (Verner Scarlett 7U)
+  ok     and that catalogue radial flies its own row
+  ok     layout -> V leads to the first V
+  ok     the custom engine follows no list
+  ok     and a custom radial is named for what it is (custom Radial 9-cyl 6.3 L)
+  ok     untouched flat twin -> its own facts (custom Flat (boxer) 2-cyl 1.4 L), not the A-65's
+  ok     untouched EMRAX -> null
+  ok     custom, rpm change -> custom Axial pancake electric 56 kW
+  ok     aspiration rides electric
+  ok     pack volts alone leaves the custom motor's power where it was
+  ok     engine layer off -> null
+  ok     the display order is a permutation of every option, the custom engine included
+  ok     the options read by non-decreasing power
+  ok     and the custom engine is the last option
+  ok     a Rotax 277 reads before a Twin Wasp
+  ok     every non-fantasy preset maps to a registry row
+  ok     CAGE_ENG_PRESET_LABELS exported
+  ok     rotax 582 option quotes its registry row: "rotax 582 · 43 kg · 48 kW"
+  ok     flat twin option quotes its own resolve, marked ≈: "flat twin · ≈41 kg · ≈26 kW"
+  ok     one label per option, the saved order, the custom engine at its slot
+  ok     untouched PT6A-34 -> null (certified row flies)
+  ok     the preset set the powertrain row to turbine
+  ok     custom, margin change -> custom PT6 reverse-flow turboprop 520 kW
+  ok     aspiration/family ride turbine, cooling air
+  ok     and the margin (1.43) and length (1.49 m) ride with it
+  ok     a fatter custom core makes more power (695 kW)
+  ok     powertrain flipped to piston leads the list to the first piston (continental A-65), a catalogue row
+  ok     the stacks are dress: a bare PT6A-114A is still a PT6A-114A -> null
+  ok     GEN_ENG_CG matches the bench for 52 rows
+  ok     a longer core moves the facts' CG aft (0.705 m behind the flange)
+  ok     the layer publishes its installation set and its panel items
+  ok     every installation key is a panel row
+  ok     a catalogue engine shows installation rows and nothing else
+  ok     a catalogue 912 keeps 'exStyle'
+  ok     a catalogue 912 keeps 'exDrop'
+  ok     a catalogue 912 keeps 'exOut'
+  ok     a catalogue 912 keeps 'exAim'
+  ok     a catalogue 912 keeps 'exOutX'
+  ok     a catalogue 912 keeps 'exOutY'
+  ok     a catalogue 912 keeps 'exOutZ'
+  ok     a catalogue 912 keeps 'radX'
+  ok     a catalogue 912 keeps 'radY'
+  ok     a catalogue 912 keeps 'radZ'
+  ok     a catalogue 912 keeps 'radW'
+  ok     a catalogue 912 keeps 'radH'
+  ok     a catalogue 912 keeps 'radD'
+  ok     a catalogue 912 keeps 'airbox'
+  ok     a catalogue 912 keeps 'airStyle'
+  ok     a catalogue 912 keeps 'genOn'
+  ok     a catalogue 912 keeps 'mags'
+  ok     a catalogue 912 keeps 'leads'
+  ok     a catalogue 912 keeps 'leadR'
+  ok     a catalogue 912 keeps 'starter'
+  ok     a catalogue 912 keeps 'oilFilter'
+  ok     a catalogue 912 keeps 'battOn'
+  ok     a catalogue 912 keeps 'ecuOn'
+  ok     a catalogue 912 keeps 'mount'
+  ok     a catalogue 912 keeps 'mountGap'
+  ok     a catalogue 912 keeps 'fuelX'
+  ok     a catalogue 912 keeps 'thrY'
+  ok     and hides 'bore' — that would be another engine
+  ok     and hides 'stroke' — that would be another engine
+  ok     and hides 'cyl' — that would be another engine
+  ok     and hides 'rpm' — that would be another engine
+  ok     and hides 'finN' — that would be another engine
+  ok     and hides 'finR' — that would be another engine
+  ok     and hides 'rodPos' — that would be another engine
+  ok     and hides 'twoStroke' — that would be another engine
+  ok     and hides 'liquid' — that would be another engine
+  ok     and hides 'geared' — that would be another engine
+  ok     and hides 'blower' — that would be another engine
+  ok     and hides 'boost' — that would be another engine
+  ok     and hides 'critAlt' — that would be another engine
+  ok     and hides 'injected' — that would be another engine
+  ok     and hides 'stagger' — that would be another engine
+  ok     and hides 'bmepK' — that would be another engine
+  ok     and hides 'massK' — that would be another engine
+  ok     the custom engine shows 'bore'
+  ok     the custom engine shows 'stroke'
+  ok     the custom engine shows 'cyl'
+  ok     the custom engine shows 'finN'
+  ok     the custom engine shows 'blower'
+  ok     the custom engine shows 'exStyle'
+  ok     the custom engine shows 'radY'
+  ok     a catalogue inline can be clocked (cylinders point)
+  ok     and so can a catalogue V
+  ok     a boxer cannot: the row is not offered
+  ok     nor a radial
+  ok     a turboprop keeps its stacks (the exhaust is the airframe's)
+  ok     an electric keeps its cables, not its can
+  ok     rotax 912 (flat): no installation row moves the facts or the name
+  ok     P&W R-985: no installation row moves the facts or the name
+  ok     DH Gipsy Major: no installation row moves the facts or the name
+  ok     P&W PT6A-34: no installation row moves the facts or the name
+  ok     pipistrel E-811: no installation row moves the facts or the name
+GATE ENGID: PASS
+=== SAVE ===
+ok     every edited row really differs from the default aeroplane
+  ok     every edited row is a real parameter
+  ok     enough rows to be a real integrity test (20)
+  ok     the whole panel is under test (1179 rows of 1675)
+  ok     the save wrote a slot
+  ok     the SAVED FILE carries every edited row
+  ok     the WIP AUTOSAVE carries every edited row
+  ok     the EXPORTED FILE carries every edited row
+  ok     edit -> save -> load returns every edited row to the editor
+  ok     GARAGE_SPEC.json() reports the aeroplane on the stand, not the last one
+  ok     the SAVED FILE describes all 1179 moved rows
+  ok     save -> load returns all 1179 rows to the editor
+  ok     a row put BACK to its default is back in the SAVED FILE too
+  ok     save -> load of the aeroplane put home returns the DEFAULT for every row
+  ok     the file of an aeroplane put home IS the default aeroplane
+  ok     a side-by-side aeroplane with a central cowl opening saves as one (file says seatLayout 1, cw_apMode 1)
+  ok     the file describes ONE aeroplane — its derived half agrees with its own cage
+  ok     the file just saved describes ONE aeroplane — its derived half agrees with its own cage
+  ok     the autosave describes ONE aeroplane — its derived half agrees with its own cage
+  ok     save -> load -> save is a FIXED POINT over the whole spec
+  ok     the PLAQUE survives the round trip
+  ok     the LOGBOOK survives the round trip
+  ok     the registration, role and class survive the round trip
+  ok     the PAINT survives the round trip
+  ok     the per-section FINISH survives the round trip
+  ok     the fuel, cargo and systems survive the round trip
+  ok     the VESSELS survive the round trip (bay, capacity, station)
+  ok     the vessel SHAPE and the tank’s finish, hue and tint survive it too
+  ok     it asks the editor before writing the build down: const saveAs = name =>
+  ok     it asks the editor before writing the build down: function exportFile()
+  ok     it asks the editor before writing the build down: json: ()
+  ok     PREM-S2: a save tells the fleet ledger the slots, the slot written, and no repaint (a new slot)
+  ok     PREM-S2: the build envelope carries nothing of the fleet ledger
+  ok     PREM-S2: saved again unchanged - no repaint
+  ok     PREM-S2: saved with a new finish - a repaint (the wear resets)
+  ok     PREM-S2: save as - both slots handed over
+  ok     REF: a build with no reference writes no `ref` key (today's bytes)
+  ok     REF: the shelf has a `ref` door
+  ok     REF: a reference written is in the working build at once
+  ok     REF: the saved slot carries the reference, value for value
+  ok     REF: the exported file carries it
+  ok     REF: loading a build without one clears it (never the previous plane's)
+  ok     REF: loading the build brings its reference back
+  ok     REF: a reload restores the working build's reference
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1179 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== FLEET ===
+selftest the render not held: red (ok)
+  selftest Load away without asking: red (ok)
+  selftest Sell without asking: red (ok)
+  selftest no spinner before the load: red (ok)
+  selftest the candidates first: red (ok)
+  selftest a confirm() back: red (ok)
+  selftest the old popup back: red (ok)
+GATE FLEET: PASS
+=== FLOWNBAKE ===
+FLOWNBAKE: 84 checks
+GATE FLOWNBAKE: PASS
+=== STORAGE ===
+100 checks
+GATE STORAGE: PASS
+
+──────── summary ────────
+STEADY20  PASS     0.1 s
+FLAPS     PASS     2.5 s
+HWCOV     PASS     0.1 s
+PROPS     PASS     0.6 s
+CARS      PASS     0.2 s
+SEATS     PASS     1.2 s
+TREEPACKJS PASS     0.1 s
+WORKBENCH PASS     0.0 s
+ENGINE    PASS     0.6 s
+ENGID     PASS     0.1 s
+SAVE      PASS     1.1 s
+FLEET     PASS     0.3 s
+FLOWNBAKE PASS     0.2 s
+STORAGE   PASS     1.6 s
+total              8.7 s
+wall               4.9 s  (jobs 2)
+
+BATTERY: PASS
+## exit 0
+## end 2026-12-22T12:27:58Z
+######## line-03.log
+## line 3: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,HYDRO,PIERS,LOOKS,PWA,LAKEBED,FRAMES,DRAG,STARTCHOOSER,PLANELISTS,GAMEPREM,HULLWARM,POSTFX,CHARS
+## start 2026-12-22T12:27:58Z
+=== HULLWARM ===
+GATE HULLWARM: PASS
+=== POSTFX ===
+35/35 checks
+GATE POSTFX: PASS
+catcher run: {"reads":1,"eyeReads":0,"eyeAdapts":40,"queries":11,"trips":1,"events":1,"eyeMs":48}
+=== DRAG ===
+| card | CdS ours / real | band | body | cool+heads | screen | junct | exh | gear | brace | swet m2 | f | FF |
+| cub      | 0.84 / 0.75 (12 %) | +-15 % | 0.277 | 0.011 | 0.023 | 0.017 | 0.006 | 0.202 | 0.023 | 14.9 | 5.4 | 1.40 |
+  ok     cub: CdS 0.843 m2 within 15 % of 0.75 (J-3: 65 hp x 0.75 at 120 km/h)
+  ok     cub: the gear only adds
+  ok     cub: the build-up sums to the axial row
+| jodel    | 0.55 / 0.6 (-8 %) | +-25 % | 0.146 | 0.010 | 0.023 | 0.027 | 0.006 | 0.147 | 0.023 | 13.8 | 4.2 | 1.82 |
+  ok     jodel: CdS 0.555 m2 within 25 % of 0.6 (D.112: 65 hp x 0.75 x eta 0.75 at 150 km/h)
+  ok     jodel: the gear only adds
+  ok     jodel: the build-up sums to the axial row
+| c172     | 0.51 / 0.47 (8 %) | +-25 % | 0.159 | 0.017 | 0.022 | 0.017 | 0.006 | 0.093 | 0.000 | 20.5 | 5.1 | 1.46 |
+  ok     c172: CdS 0.510 m2 within 25 % of 0.47 (172R: 160 hp x 0.75 at 218 km/h)
+  ok     c172: the gear only adds
+  ok     c172: the build-up sums to the axial row
+| rv       | 0.34 / 0.2 (68 %) | +-100 % | 0.092 | 0.000 | 0.010 | 0.027 | 0.006 | 0.063 | 0.000 | 13.8 | 6.2 | 1.27 |
+  ok     rv: CdS 0.336 m2 within 100 % of 0.2 (RV-7: 180 hp x 0.75 at 310 km/h; the wing row's residual is declared)
+  ok     rv: the gear only adds
+  ok     rv: the build-up sums to the axial row
+| beaver   | 0.77 / 0.8 (-3 %) | +-35 % | 0.211 | 0.017 | 0.023 | 0.017 | 0.012 | 0.247 | 0.000 | 26.1 | 4.9 | 1.53 |
+         beaver: reported, not held (DHC-2: 450 hp x 0.75 at 222 km/h)
+| caravan  | 0.67 / 0.57 (17 %) | +-35 % | 0.215 | 0.011 | 0.023 | 0.017 | 0.006 | 0.161 | 0.000 | 30.4 | 5.6 | 1.35 |
+         caravan: reported, not held (208: 675 shp x 0.75 at 324 km/h)
+  ok     the stock body in alloy is cleaner than in fabric (0.207 -> 0.083 m2)
+  ok     a round section is cleaner than a box (0.228 -> 0.185 m2)
+  ok     cylinders outside a narrow cowl cost what a cowled engine does not (0.000 -> 0.094 m2)
+  ok     a bubble is cleaner than a flat screen (0.023 -> 0.010 m2)
+         the stock aeroplane's axial row: 0.475 m2 (the fiche read 0.574 with the gear inside it)
+GATE DRAG: PASS
+=== CHARS ===
+PASS 0 the table reads (tools/chars_table.py through python)
+PASS 0 src/chars/crowd_pack.json is baked (python tools/char_prep.py)
+PASS 1 the cast in table order: ch22, elizabeth, james, martha, leonard, david, adam, jody, kate, pete
+PASS 1 ch22: reuses the crew's manifest ch22_char.js
+PASS 1 elizabeth: its manifest media/chars/elizabeth.b98259f7.json is on disk
+PASS 1 james: its manifest media/chars/james.be11fc43.json is on disk
+PASS 1 martha: its manifest media/chars/martha.82baf12d.json is on disk
+PASS 1 leonard: its manifest media/chars/leonard.5ae347bb.json is on disk
+PASS 1 david: its manifest media/chars/david.3628450d.json is on disk
+PASS 1 adam: its manifest media/chars/adam.67a9f56a.json is on disk
+PASS 1 jody: its manifest media/chars/jody.626857c5.json is on disk
+PASS 1 kate: its manifest media/chars/kate.ec3f11ad.json is on disk
+PASS 1 pete: its manifest media/chars/pete.5c18bb9e.json is on disk
+PASS 1 the clips: briefcase, happy, idle, lookabout, pacing, phone, sad, swat, texting, walk
+PASS 1 role walk: walk
+PASS 1 role idle: idle
+PASS 1 role queue: lookabout, texting, phone, briefcase, happy, sad, swat
+PASS 1 role sit: sitidle
+PASS 1 role pace: pacing
+PASS 2 ch22: the geometry's as-is bytes hash to its name (ch22.b61d157a.gz.bin)
+PASS 2 ch22: decodeChar reads every mesh inside its slice
+PASS 2 ch22: 65 joints, 34164 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 ch22: its KTX2 budget row (chars_ktx2.js)
+PASS 2 elizabeth: the manifest's bytes hash to its name (elizabeth.b98259f7.json)
+PASS 2 elizabeth: the geometry's as-is bytes hash to its name (elizabeth.0165a6f9.gz.bin)
+PASS 2 elizabeth: decodeChar reads every mesh inside its slice
+PASS 2 elizabeth: 65 joints, 35999 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 elizabeth: 48229 triangles as its manifest says (48229)
+PASS 2 elizabeth: its KTX2 budget row (crowd_pack.json)
+PASS 2 james: the manifest's bytes hash to its name (james.be11fc43.json)
+PASS 2 james: the geometry's as-is bytes hash to its name (james.f257e26f.gz.bin)
+PASS 2 james: decodeChar reads every mesh inside its slice
+PASS 2 james: 65 joints, 30257 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 james: 53878 triangles as its manifest says (53878)
+PASS 2 james: its KTX2 budget row (crowd_pack.json)
+PASS 2 martha: the manifest's bytes hash to its name (martha.82baf12d.json)
+PASS 2 martha: the geometry's as-is bytes hash to its name (martha.dc30bb8a.gz.bin)
+PASS 2 martha: decodeChar reads every mesh inside its slice
+PASS 2 martha: 65 joints, 30469 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 martha: 49678 triangles as its manifest says (49678)
+PASS 2 martha: its KTX2 budget row (crowd_pack.json)
+PASS 2 leonard: the manifest's bytes hash to its name (leonard.5ae347bb.json)
+PASS 2 leonard: the geometry's as-is bytes hash to its name (leonard.3c1bf16b.gz.bin)
+PASS 2 leonard: decodeChar reads every mesh inside its slice
+PASS 2 leonard: 65 joints, 33097 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 leonard: 50266 triangles as its manifest says (50266)
+PASS 2 leonard: its KTX2 budget row (crowd_pack.json)
+PASS 2 david: the manifest's bytes hash to its name (david.3628450d.json)
+PASS 2 david: the geometry's as-is bytes hash to its name (david.3c5c100a.gz.bin)
+PASS 2 david: decodeChar reads every mesh inside its slice
+PASS 2 david: 65 joints, 36725 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 david: 47869 triangles as its manifest says (47869)
+PASS 2 david: its KTX2 budget row (crowd_pack.json)
+PASS 2 adam: the manifest's bytes hash to its name (adam.67a9f56a.json)
+PASS 2 adam: the geometry's as-is bytes hash to its name (adam.ba4e229b.gz.bin)
+PASS 2 adam: decodeChar reads every mesh inside its slice
+PASS 2 adam: 65 joints, 35787 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 adam: 56258 triangles as its manifest says (56258)
+PASS 2 adam: its KTX2 budget row (crowd_pack.json)
+PASS 2 jody: the manifest's bytes hash to its name (jody.626857c5.json)
+PASS 2 jody: the geometry's as-is bytes hash to its name (jody.7ba57380.gz.bin)
+PASS 2 jody: decodeChar reads every mesh inside its slice
+PASS 2 jody: 65 joints, 30397 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 jody: 52126 triangles as its manifest says (52126)
+PASS 2 jody: its KTX2 budget row (crowd_pack.json)
+PASS 2 kate: the manifest's bytes hash to its name (kate.ec3f11ad.json)
+PASS 2 kate: the geometry's as-is bytes hash to its name (kate.24d9bb72.gz.bin)
+PASS 2 kate: decodeChar reads every mesh inside its slice
+PASS 2 kate: 65 joints, 36391 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 kate: 59192 triangles as its manifest says (59192)
+PASS 2 kate: its KTX2 budget row (crowd_pack.json)
+PASS 2 pete: the manifest's bytes hash to its name (pete.5c18bb9e.json)
+PASS 2 pete: the geometry's as-is bytes hash to its name (pete.df301a4c.gz.bin)
+PASS 2 pete: decodeChar reads every mesh inside its slice
+PASS 2 pete: 65 joints, 32933 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 pete: 53738 triangles as its manifest says (53738)
+PASS 2 pete: its KTX2 budget row (crowd_pack.json)
+PASS 3 clip walk: its bytes hash to its name (anim_walk.806e68c2.gz.bin)
+PASS 3 clip walk: 33 frames x 65 joints @ 30 fps (1.07 s), 0 quaternions off unit
+PASS 3 clip walk: drives the body (15 joints)
+PASS 3 clip walk: root travel 1.6656 m/s, 33 bob samples
+PASS 3 clip walk: a walk's travel is a walking pace (1.6656 m/s; 0 = in place, the default speed)
+PASS 3 clip idle: its bytes hash to its name (anim_idle.a2589f51.gz.bin)
+PASS 3 clip idle: 133 frames x 65 joints @ 15 fps (8.80 s), 0 quaternions off unit
+PASS 3 clip idle: drives the body (15 joints)
+PASS 3 clip idle: root travel 0 m/s, 133 bob samples
+PASS 3 clip lookabout: its bytes hash to its name (anim_lookabout.99151fa0.gz.bin)
+PASS 3 clip lookabout: 97 frames x 65 joints @ 15 fps (6.40 s), 0 quaternions off unit
+PASS 3 clip lookabout: drives the body (15 joints)
+PASS 3 clip lookabout: root travel 0 m/s, 97 bob samples
+PASS 3 clip texting: its bytes hash to its name (anim_texting.19af0612.gz.bin)
+PASS 3 clip texting: 355 frames x 65 joints @ 15 fps (23.60 s), 0 quaternions off unit
+PASS 3 clip texting: drives the body (15 joints)
+PASS 3 clip texting: root travel 0 m/s, 355 bob samples
+PASS 3 clip phone: its bytes hash to its name (anim_phone.e831593b.gz.bin)
+PASS 3 clip phone: 448 frames x 65 joints @ 12 fps (37.25 s), 0 quaternions off unit
+PASS 3 clip phone: drives the body (15 joints)
+PASS 3 clip phone: root travel 0 m/s, 448 bob samples
+PASS 3 clip briefcase: its bytes hash to its name (anim_briefcase.879101a9.gz.bin)
+PASS 3 clip briefcase: 210 frames x 65 joints @ 15 fps (13.93 s), 0 quaternions off unit
+PASS 3 clip briefcase: drives the body (15 joints)
+PASS 3 clip briefcase: root travel 0.0001 m/s, 210 bob samples
+PASS 3 clip happy: its bytes hash to its name (anim_happy.1f3ba78d.gz.bin)
+PASS 3 clip happy: 46 frames x 65 joints @ 15 fps (3.00 s), 0 quaternions off unit
+PASS 3 clip happy: drives the body (15 joints)
+PASS 3 clip happy: root travel 0 m/s, 46 bob samples
+PASS 3 clip sad: its bytes hash to its name (anim_sad.d18f007c.gz.bin)
+PASS 3 clip sad: 43 frames x 65 joints @ 15 fps (2.80 s), 0 quaternions off unit
+PASS 3 clip sad: drives the body (15 joints)
+PASS 3 clip sad: root travel 0 m/s, 43 bob samples
+PASS 3 clip swat: its bytes hash to its name (anim_swat.54f6cba1.gz.bin)
+PASS 3 clip swat: 101 frames x 65 joints @ 15 fps (6.67 s), 0 quaternions off unit
+PASS 3 clip swat: drives the body (15 joints)
+PASS 3 clip swat: root travel 0.4502 m/s, 101 bob samples
+PASS 3 clip pacing: its bytes hash to its name (anim_pacing.fc845f9c.gz.bin)
+PASS 3 clip pacing: 142 frames x 65 joints @ 15 fps (9.40 s), 0 quaternions off unit
+PASS 3 clip pacing: drives the body (15 joints)
+PASS 3 clip pacing: root travel 0.0824 m/s, 142 bob samples
+PASS 3 clip pacing: a pace's drift 142 samples, reach 1.28 m (<= 1.5), the loop closes to 0.00 m (<= 0.3)
+PASS 4 straight 30 m: all 4 board (31.1 s)
+PASS 4 straight 30 m: in seat order (1,2,3,4)
+PASS 4 straight 30 m: nobody closer than 0.9 m to the one ahead (closest 0.900 m), 0 passings
+PASS 4 straight 30 m: the fade starts at the door's foot (0.000 m) facing the door (0.0e+0 rad)
+PASS 4 straight 30 m: walker + seat = 1 through every fade (worst 0.0e+0)
+PASS 4 straight 30 m: it ends at the SEAT's pose - the walker gone, the seat's figure whole, the seat's own pose record
+PASS 4 bent: out of a door, round a wing: all 4 board (32.9 s)
+PASS 4 bent: out of a door, round a wing: in seat order (1,2,3,4)
+PASS 4 bent: out of a door, round a wing: nobody closer than 0.9 m to the one ahead (closest 0.900 m), 0 passings
+PASS 4 bent: out of a door, round a wing: the fade starts at the door's foot (0.000 m) facing the door (0.0e+0 rad)
+PASS 4 bent: out of a door, round a wing: walker + seat = 1 through every fade (worst 0.0e+0)
+PASS 4 bent: out of a door, round a wing: it ends at the SEAT's pose - the walker gone, the seat's figure whole, the seat's own pose record
+PASS 4 route from aft (the hangar behind): 5 points, ends at the door with the queue's line square to it, closest to the fuselage 4.67 m, faces the door
+PASS 4 route from forward (the propeller side): 6 points, ends at the door with the queue's line square to it, closest to the fuselage 2.00 m, faces the door
+PASS 4 route from abeam, far out: 4 points, ends at the door with the queue's line square to it, closest to the fuselage 6.40 m, faces the door
+PASS 4 route from aft, the far side: 5 points, ends at the door with the queue's line square to it, closest to the fuselage 3.53 m, faces the door
+PASS 4 route from abeam, the far side: 6 points, ends at the door with the queue's line square to it, closest to the fuselage 2.00 m, faces the door
+PASS 4 route from forward, the far side: 6 points, ends at the door with the queue's line square to it, closest to the fuselage 2.00 m, faces the door
+PASS 4 route from forward, the door side: 5 points, ends at the door with the queue's line square to it, closest to the fuselage 6.40 m, faces the door
+PASS 4 a path shorter than the queue: everyone boards, none closer than the spacing (closest 0.900 m)
+PASS 4 the line (four standing): drawn at the start in boarding order, 0.9 m apart at least, facing the door within 0.17 rad, neighbours on different idles
+PASS 4 the line (four standing): nobody walks before the 2.5 s hold; all board in order (1,2,3,4, 31.9 s), closest 0.900 m, 0 passings
+PASS 4 the line (a pacer at the back): drawn at the start in boarding order, 0.9 m apart at least, facing the door within 0.17 rad, neighbours on different idles
+PASS 4 the line (a pacer at the back): nobody walks before the 2.5 s hold; all board in order (1,2,3,4, 33.4 s), closest 0.900 m, 0 passings
+PASS 4 the line is seeded: the same job draws the same line, another job another
+PASS 5 w 0: the seated figure hidden, its own material kept
+PASS 5 w 0.4: the twin draws it, uFade 0.4, the cutout kept
+PASS 5 the twin: its own program key, the original's uniforms by reference (not a JSON copy)
+PASS 5 the twin's hook runs the original's first, then the dissolve
+PASS 5 w 1: the seated figure is its OWN material again (the crew layer's occupant untouched)
+PASS 5 a walker's twin: outdoors (uInside 0), the seated material still indoors
+PASS 6 ch22: 4.59 MiB on the wire (<= 6.1)
+PASS 6 ch22: 54961 triangles (<= 60000)
+PASS 6 elizabeth: 3.24 MiB on the wire (<= 6.1)
+PASS 6 elizabeth: 48229 triangles (<= 60000)
+PASS 6 james: 4.44 MiB on the wire (<= 6.1)
+PASS 6 james: 53878 triangles (<= 60000)
+PASS 6 martha: 3.84 MiB on the wire (<= 6.1)
+PASS 6 martha: 49678 triangles (<= 60000)
+PASS 6 leonard: 3.52 MiB on the wire (<= 6.1)
+PASS 6 leonard: 50266 triangles (<= 60000)
+PASS 6 david: 2.68 MiB on the wire (<= 6.1)
+PASS 6 david: 47869 triangles (<= 60000)
+PASS 6 adam: 6.01 MiB on the wire (<= 6.1)
+PASS 6 adam: 56258 triangles (<= 60000)
+PASS 6 jody: 4.19 MiB on the wire (<= 6.1)
+PASS 6 jody: 52126 triangles (<= 60000)
+PASS 6 kate: 4.38 MiB on the wire (<= 6.1)
+PASS 6 kate: 59192 triangles (<= 60000)
+PASS 6 pete: 4.47 MiB on the wire (<= 6.1)
+PASS 6 pete: 53738 triangles (<= 60000)
+PASS 6 the cast: 41.36 MiB on the wire (<= 42)
+PASS 6 clip walk: 27 KiB (<= 400)
+PASS 6 clip idle: 108 KiB (<= 400)
+PASS 6 clip lookabout: 90 KiB (<= 400)
+PASS 6 clip texting: 327 KiB (<= 400)
+PASS 6 clip phone: 334 KiB (<= 400)
+PASS 6 clip briefcase: 152 KiB (<= 400)
+PASS 6 clip happy: 42 KiB (<= 400)
+PASS 6 clip sad: 24 KiB (<= 400)
+PASS 6 clip swat: 86 KiB (<= 400)
+PASS 6 clip pacing: 95 KiB (<= 400)
+PASS 7 crowd.js is a MANIFEST.lazy file (build.js)
+PASS 7 index.html inlines no crowd code and names no cast manifest
+PASS 7 no cast member has a boot manifest (src/chars/<key>_char.js)
+PASS 8 _cage_char.js declares BODY_K
+PASS 8 ch42 stands 1.78 m (1.6-1.9)
+PASS 8 ch02 stands 1.74 m (1.6-1.9)
+PASS 8 remy stands 1.75 m (1.6-1.9)
+PASS 8 ch22 stands 1.73 m (1.6-1.9)
+PASS 8 ch01 stands 1.73 m (1.6-1.9)
+PASS 8 ch20 stands 1.77 m (1.6-1.9)
+GATE CHARS: PASS
+=== PWA ===
+32 checks ok
+GATE PWA: PASS

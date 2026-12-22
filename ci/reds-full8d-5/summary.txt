@@ -1,0 +1,36 @@
+IN PROGRESS
+JOB reds-full8d-5  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (no build)
+
+line 1 (make run_gates_long.js): exit 0
+STEADY20         PASS       line 2
+    GATE STEADY20: PASS
+TREEPACKJS       PASS       line 2
+    GATE TREEPACKJS: PASS
+ENGID            PASS       line 2
+    GATE ENGID: PASS
+HWCOV            PASS       line 2
+    GATE HWCOV: PASS
+FLOWNBAKE        PASS       line 2
+    GATE FLOWNBAKE: PASS
+FLEET            PASS       line 2
+    GATE FLEET: PASS
+CARS             PASS       line 2
+    GATE CARS: PASS
+ENGINE           PASS       line 2
+    GATE ENGINE: PASS
+PROPS            PASS       line 2
+    GATE PROPS: PASS
+SEATS            PASS       line 2
+    GATE SEATS: PASS
+SAVE             PASS       line 2
+    GATE SAVE: PASS
+WORKBENCH        PASS       line 2
+    GATE WORKBENCH: PASS
+STORAGE          PASS       line 2
+    GATE STORAGE: PASS
+FLAPS            PASS       line 2
+    GATE FLAPS: PASS
+line 3: running (not counted yet)
+
+gate rows so far: PASS 14 / FAIL 0 / NO VERDICT 0 / SKIP 0
+DERIVED planes: PASS 0 / FAIL 0 / NO VERDICT 0
