@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
 - state: ALIVE, busy
-- updated: 2026-12-22T05:01:36Z (UTC)
+- updated: 2026-12-22T05:05:43Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: cars-shape-1g (LANDING, from * World; claude/ready/cars-shape-1 1f3d34627 vs master 28eb53644, jobs=1 each side; SIMWORKER-EDGES of both sides on helper sessions session_01RorUqFDAafEwH3UGLk3G5P (branch) / session_01RorUqFUW4n9ty3a1Ruc7Ek (master) after OOM here) AND deform-cert-a (from * Deform; c5fa383ed built; 8 gate lines)
-- last progress: 2026-12-22T05:01:36Z cars-shape-1g: totals: branch 3 FAIL, 2 PENDING, 5 PASS, 1 RE-RUN | master 4 FAIL, 7 PASS; RUNNING; cert: lineg3 - totals: 15 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 32 pending (rows; a sharded gate counts each shard); bake-3 PAUSED at 24/63
-- queue: 1. reds-eng-bake-3 (PAUSED for landing job cars-shape-1g; 22/63 SHAs done)
+- running job: cars-shape-1g (waiting for the 2 SIMWORKER-EDGES helper sessions) AND deform-cert-a (from * Deform; c5fa383ed built; 8 gate lines) AND reds-eng-bake-3 (from * A0 REDS; 63 SHAs, resumed)
+- last progress: 2026-12-22T05:05:43Z cars-shape-1g: totals: branch 3 FAIL, 7 PASS, 1 RE-RUN | master 4 FAIL, 7 PASS; RUNNING; cert: lineg3 - totals: 15 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 32 pending (rows; a sharded gate counts each shard); bake-3: totals: 24/63 SHAs processed: 24 OK, 0 non-zero write exit, 10 built, 14 asis, 0 worktree failures; RUNNING
+- queue: empty
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
