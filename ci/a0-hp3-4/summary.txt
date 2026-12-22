@@ -1,4 +1,4 @@
-a0-hp3-4: line 7/26 in 10:08:18
+a0-hp3-4: line 8/26 in 10:14:52
 a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -62,20 +62,20 @@ L07 CERTGATES        PASS
 L07 MIXLEAD          PASS
 L07 FLOATKIT         PASS
 L07 KITHOST          PASS
-L08 DESIGN           not run yet
-L08 PODEDITOR        not run yet
-L08 PAVEMENT         not run yet
-L08 ROCKS            not run yet
-L08 MOUNT            not run yet
-L08 DRAGROWS         not run yet
-L08 LODS             not run yet
-L08 PHONELAND        not run yet
-L08 GEARFALL         not run yet
-L08 BENCHTIME        not run yet
-L08 MUDDEPOSIT       not run yet
-L08 HULL             not run yet
-L08 POSEBACK         not run yet
-L08 DASH             not run yet
+L08 DESIGN           PASS
+L08 PODEDITOR        PASS
+L08 PAVEMENT         PASS
+L08 ROCKS            PASS
+L08 MOUNT            PASS
+L08 DRAGROWS         PASS
+L08 LODS             2x 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5 / PASS
+L08 PHONELAND        PASS
+L08 GEARFALL         PASS
+L08 BENCHTIME        FAIL
+L08 MUDDEPOSIT       PASS
+L08 HULL             PASS
+L08 POSEBACK         2x the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline / PASS
+L08 DASH             PASS
 L09 AIDS             not run yet
 L09 FLIGHTQ          not run yet
 L09 WHEELSIZE        not run yet
@@ -132,6 +132,7 @@ L25 IMPSHARE         not run yet
 L26 WORKSHOP         not run yet
 L26 EXPERIENCE       not run yet
 L26 CERTPACE         not run yet
+note: LODS, POSEBACK print two GATE lines, one of information and one "PASS", none FAIL: counted PASS
 
 == L04.log: ===== LINE 4/26 2026-12-22T10:03:19Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,WORLDRAIL,REFLOCK,BENCHREPORT,HWCOV,HISTORY,ENERGYBASE,FLIGHTEVIDENCE,LOADS,TUTORLOCK,STOREDRAW,PATCHB -> ===== EXIT 0 2026-12-22T10:03:35Z
 == L05.log: ===== LINE 5/26 2026-12-22T10:03:38Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SEATS,FADES,ASSETBUDGET,DAY,REALREFS,STORAGE,ELEC,STORY,PLANETHUMB,WEARTAB,SKINMAT,TIPROW,PIERS,STRIPGROUND -> ===== EXIT 0 2026-12-22T10:04:08Z
@@ -139,5 +140,10 @@ L26 CERTPACE         not run yet
   SNOWMUDFX FAIL rows, word for word:
       FAIL E the cost on powder: the frame's simulation p99 under 1 ms (node), the batch within the pools - median 60 us, p99 2407 us, 316 instances
 == L07.log: ===== LINE 7/26 2026-12-22T10:06:23Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSTATE,GROUNDQUERY,SOILWET,NAV,FITMANUAL,SHOULDER,PARKING,PLAYER,NODUMMY,UISMOKE-PHONE,CERTGATES,MIXLEAD,FLOATKI -> ===== EXIT 0 2026-12-22T10:08:18Z
+== L08.log: ===== LINE 8/26 2026-12-22T10:08:21Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGN,PODEDITOR,PAVEMENT,ROCKS,MOUNT,DRAGROWS,LODS,PHONELAND,GEARFALL,BENCHTIME,MUDDEPOSIT,HULL,POSEBACK,DASH -> ===== EXIT 1 2026-12-22T10:14:52Z
+  BENCHTIME FAIL rows, word for word:
+        FAIL   jodel_2026-09-20_corrected: the wing loading, computed, in 8842 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+        FAIL   cessna172r_2026-11-08: the bench check in 6599 ms (<= 6000)
+        FAIL   cessna172r_2026-11-08: the wing loading, computed, in 11406 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
 
-counts so far: PASS 55 / FAIL 1 / NO VERDICT 0
+counts so far: PASS 68 / FAIL 2 / NO VERDICT 0
