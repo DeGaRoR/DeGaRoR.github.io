@@ -1,0 +1,11 @@
+$ npm install --no-audit --no-fund
+START 2026-12-22T16:55:48Z
+npm warn deprecated audio-decode@3.12.0: Deprecated: use @audio/decode (npm i @audio/decode). What changed: https://github.com/audiojs/decode/releases
+
+added 41 packages in 5s
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+EXIT 0  END 2026-12-22T16:55:53Z

@@ -1,0 +1,11 @@
+ref: 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (origin/claude/snow-cook-src)   HEAD check: 7947b954d5a8ad9f6c84ad5ee8550979016f7923
+origin/master: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+UTC start: 2026-12-22T16:55:48Z   end: 2026-12-22T16:57:33Z
+nproc: 4   node: v22.24.0   npm: 10.9.9   python: Python 3.13.18
+commands (in flyDiy/, in this order; each logged with its exit code in its .log):
+  npm install --no-audit --no-fund
+  pip install pillow numpy
+  node tools/ground_tex_prep.js
+  python tools/tex_means.py
+  node tools/_ktx2_check.js
+status.txt = git status --short (after the cook); manifests.diff = git diff 7947b954d -- flyDiy/src/viewer/ground_tex.js flyDiy/src/viewer/tex_means.js

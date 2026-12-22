@@ -1,0 +1,35 @@
+DONE — snow-cook-1b, fresh cook at 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (claude/snow-cook-src). Every step exited 0:
+  npm 0
+  pip 0
+  ground_tex_prep 0
+  tex_means 0
+  ktx2_check 0
+_ktx2_check: GATE KTX2: PASS
+
+Committed: 7 snowNear_* files (expected 7), plus flyDiy/src/viewer/ground_tex.js and flyDiy/src/viewer/tex_means.js exactly as the cook wrote them.
+  flyDiy/media/tex/ground/snowNear_diff_512.9a56f0a2.jpg
+  flyDiy/media/tex/ground/snowNear_height_512.c58e7722.jpg
+  flyDiy/media/tex/ground/snowNear_kAl_512.0bd1010c.ktx2
+  flyDiy/media/tex/ground/snowNear_kN_512.914c6f0a.ktx2
+  flyDiy/media/tex/ground/snowNear_layers_512.9b2b8948.gz.bin
+  flyDiy/media/tex/ground/snowNear_nor_gl_512.a235592a.jpg
+  flyDiy/media/tex/ground/snowNear_rough_512.3c22d322.jpg
+
+The cook changed these trond* files (WS-507), NOT committed:
+   D flyDiy/media/tex/ground/trondFace_kN_512.c8364f10.ktx2
+   D flyDiy/media/tex/ground/trondFace_layers_512.d24d68ca.gz.bin
+   D flyDiy/media/tex/ground/trondFace_nor_gl_512.74349ab1.webp
+   D flyDiy/media/tex/ground/trondSlab_kN_512.4d68fd4b.ktx2
+   D flyDiy/media/tex/ground/trondSlab_layers_512.42c592a2.gz.bin
+   D flyDiy/media/tex/ground/trondSlab_nor_gl_512.90d7160d.webp
+  ?? flyDiy/media/tex/ground/trondFace_kN_512.50db09f4.ktx2
+  ?? flyDiy/media/tex/ground/trondFace_layers_512.a50df7cf.gz.bin
+  ?? flyDiy/media/tex/ground/trondFace_nor_gl_512.f30998ac.webp
+  ?? flyDiy/media/tex/ground/trondSlab_kN_512.23a0d1e9.ktx2
+  ?? flyDiy/media/tex/ground/trondSlab_layers_512.d04b3a77.gz.bin
+  ?? flyDiy/media/tex/ground/trondSlab_nor_gl_512.7e69a896.webp
+trond rows the cook changed, and they ARE in the committed manifests (they were not hand-edited, per the brief):
+  ground_tex.js: the trondSlab and trondFace rows now point at the re-encoded nor_gl webps (trondSlab 90d7160d -> 7e69a896, trondFace 74349ab1 -> f30998ac); their kN and layers entries changed too (see manifests.diff).
+  tex_means.js: new mean rows for trondFace_diff_512.aa20604d.jpg and trondSlab_diff_512.7dcabc90.jpg. The diff jpgs themselves are unchanged.
+Other things the cook touched, also in the committed tex_means.js: tex_means.js gained mean rows for 74 media/tex/pier/*.jpg files, plus the snowNear rows.
+Anything else under media/tex/ground/ or src/ changed and not committed: none. git status lists only the trond* files above, the snowNear files and the two manifests (status.txt). node_modules is gitignored.

@@ -1,0 +1,6 @@
+$ python tools/tex_means.py
+START 2026-12-22T16:56:26Z
+/tmp/claude-0/s/880709167829/scratchpad/wt/SC/flyDiy/tools/tex_means.py:23: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = list(im.getdata())
+tex_means: 463 maps -> src/viewer/tex_means.js
+EXIT 0  END 2026-12-22T16:56:27Z
