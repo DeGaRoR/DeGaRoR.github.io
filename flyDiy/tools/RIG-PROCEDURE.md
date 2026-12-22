@@ -71,8 +71,8 @@ Read this before you write or arm any rig. It collects every trap that cost a sl
   - The run opens its OWN tab (`/json/new`), brings it to the front, and accepts any "Leave site?" dialog on it.
   - At the end it closes ONLY that tab, and never the remote's last one: a Chrome whose last tab closes quits, and the user must relaunch it. It never sends `Browser.close` and never kills anything there.
 - The 1060 desktop: `192.168.68.106:9223`. Its Chrome is started by the user with its own profile.
-- Run a gate on it under a plain CPU token, never a box `--gpu` token (no browser runs on the box):
-  `bash D:/Dev/flydiy-notes/cpu_token.sh run <NAME> -- env FLYDIY_REMOTE_CHROME=192.168.68.106:9223 node tools/run_gates.js --no-build --jobs=1 --only=BETA`
+- Run a gate on it under a plain weight-1 CPU token, never a box `--gpu` token. No browser runs on the box, so `CPU_WEIGHT=1` is true here; without it cpu_token refuses a browser gate as a software browser:
+  `CPU_WEIGHT=1 bash D:/Dev/flydiy-notes/cpu_token.sh run <NAME> -- env FLYDIY_REMOTE_CHROME=192.168.68.106:9223 node tools/run_gates.js --no-build --jobs=1 --only=BETA`
 - THE LOCK: one remote run at a time per machine, `D:/Dev/flydiy-notes/remote_gpu_1060.lock` (`remote_gpu_hp.lock` for the HP at .108).
   - Any file there holds it, even one written by hand (an owner line, maybe no pid).
   - A run waits for it (up to `FLYDIY_REMOTE_WAIT` s, default 3600), takes it with owner/pid/start, and removes only its own.
