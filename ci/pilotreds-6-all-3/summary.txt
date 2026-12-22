@@ -1,5 +1,5 @@
 RUNNING pilotreds-6-all-3 (part 3 of 3, 166 gates) on a31137fd6: so far GATE lines PASS 0 / FAIL 0; gates without a GATE line yet: 166 (counts are GATE lines, one per shard)
-progress: [run_gates] 58/198 jobs done · running DERIVED/4 1040 s, DERIVED/5 963 s, DERIVED/8 140 s, DERIVED/9 54 s
+progress: [run_gates] 74/198 jobs done · running DERIVED/16 575 s, DERIVED/17 488 s, PHYSPAGES 132 s, BENCH 83 s
 (run_gates prints gate sections as they complete in order; none printed yet means no verdict is read yet)
 
 == FAIL rows (word for word) ==
