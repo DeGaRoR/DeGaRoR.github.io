@@ -1,0 +1,8 @@
+job: ws519-shots (* Garage, short stills)
+ref: 2baf8b2e45fe4fb0afe599c6775659084f9b520e (claude/garage-ws519-wip) in /workspace/wt; Chromium: Playwright's, pre-installed (software rendering, no GPU)
+cmd: cd flyDiy && node tools/build.js && for c in c172_depth_today c172_depth_1p0 c172_depth_0p0; do node tools/plane_shot.js --build _ws519_cards/$c.json --views close:300/-14/3.0,s --out ../ci/ws519-shots; done (one card per call; each call capped at 30 min)
+the build stays in the worktree: never committed or pushed
+start: 2026-12-22T19:35:45Z
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD 2baf8b2e45fe4fb0afe599c6775659084f9b520e, checked (/workspace/wt)
+end: 2026-12-22T19:40:48Z
