@@ -1,4 +1,4 @@
-a0-hp-2: line 8/26 in 01:35:11
+a0-hp-2: line 9/26 in 01:51:54
 a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs 0978653a1, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -76,20 +76,20 @@ L08 GREENGRASS       PASS
 L08 DMGSCUFF         PASS
 L08 CABINLAMP        PASS
 L08 LIVERYSET        PASS
-L09 ONEWAYLAND       not run yet
-L09 DMGFABRIC        not run yet
-L09 SIMWORKER        not run yet
-L09 DMGINTEGRITY     not run yet
-L09 DESIGNSIM        not run yet
-L09 WILGAGEAR        not run yet
-L09 DMGFPS           not run yet
-L09 MICRO            not run yet
-L09 COOL             not run yet
-L09 REALBAND         not run yet
-L09 STICKERFIT       not run yet
-L09 STABILATOR       not run yet
-L09 DMGDAMP          not run yet
-L09 PREMRASTER       not run yet
+L09 ONEWAYLAND       PASS
+L09 DMGFABRIC        FAIL
+L09 SIMWORKER        PASS
+L09 DMGINTEGRITY     PASS
+L09 DESIGNSIM        FAIL
+L09 WILGAGEAR        PASS
+L09 DMGFPS           PASS
+L09 MICRO            FAIL
+L09 COOL             PASS
+L09 REALBAND         FAIL
+L09 STICKERFIT       PASS
+L09 STABILATOR       PASS
+L09 DMGDAMP          FAIL (4)
+L09 PREMRASTER       FAIL
 L10 DMGFALL          not run yet
 L10 ROLLSND          not run yet
 L10 PROCURE          not run yet
@@ -141,5 +141,32 @@ note: EDBUGS print two GATE lines, one of information and one "PASS", none FAIL:
   DMGLOOK FAIL rows, word for word:
       FAIL cub trunk-0 (7 s, broken 66, 219 event frames, slots 12 max 12) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 8.23 ms over 25 events (measure 2.3 ms once); stations {"whole":3,"unparted":5,"station":58}
       FAIL cub trunk-0 (7 s, broken 66, 219 event frames, slots 12 max 12) d. the pose: 1 slots @82, 12 slots @191 bad 1, 12 slots @300 bad 1 - modes {"0":4,"crack1":6,"stub1":13,"crack3":2} worst {"step":300,"why":"bent: centreline length off its rest","bi":8,"mode":0,"v":0.097}
+== L09.log: ===== LINE 9/26 2026-12-22T01:35:15Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ONEWAYLAND,DMGFABRIC,SIMWORKER,DMGINTEGRITY,DESIGNSIM,WILGAGEAR,DMGFPS,MICRO,COOL,REALBAND,STICKERFIT,STABILATOR,DMG -> ===== EXIT 1 2026-12-22T01:51:54Z
+  DMGFABRIC FAIL rows, word for word:
+        FAIL  cub t25: damage OFF - the base's bits (c539d4d9a315), no tie store
+        FAIL  cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (1668a7fcfbf9)
+        FAIL  cub t0: damage OFF - the base's bits (eff3b02f15fd), no tie store
+        FAIL  cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (0ce9e27d7201)
+        FAIL  cub t0: damage ON, no covered panel parted - the base's bits (0ce9e27d7201)
+        FAIL  metal t25: damage OFF - the base's bits (2f886ac95c0c), no tie store
+        FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (43053cd8e878)
+        FAIL  metal t0: damage OFF - the base's bits (1d40de628027), no tie store
+        FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (b3f0f787956a)
+  DESIGNSIM FAIL rows, word for word:
+        FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+        FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0177 /s (bank doubling stable vs 39.2 s)
+  MICRO FAIL rows, word for word:
+      FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+  REALBAND FAIL rows, word for word:
+        FAIL dc3r moved, the core changed (3fce445188586285 -> a0fb464863e73856): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63659
+        FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+        FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+  DMGDAMP FAIL rows, word for word:
+      FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+      FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+      FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+      FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+  PREMRASTER FAIL rows, word for word:
+      FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
 
-counts so far: PASS 68 / FAIL 2 / NO VERDICT 0
+counts so far: PASS 76 / FAIL 8 / NO VERDICT 0
