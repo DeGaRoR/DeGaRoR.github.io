@@ -1,0 +1,11 @@
+job: reds-rb3b-1
+ref: 86206e6c419b9f6a9993734826ebf700824ba5d8
+HEAD (checked out, detached): 86206e6c419b9f6a9993734826ebf700824ba5d8
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T15:15:25Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  mkdir -p ci/reds-rb3b-1 && cd flyDiy && node tools/build.js > ../ci/reds-rb3b-1/build.log 2>&1; echo "build exit $?" >> ../ci/reds-rb3b-1/build.log; node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=REALBAND > ../ci/reds-rb3b-1/gates.log 2>&1; echo "exit $?" >> ../ci/reds-rb3b-1/gates.log; grep "^GATE " ../ci/reds-rb3b-1/gates.log; grep -E "^\s*FAIL\b" ../ci/reds-rb3b-1/gates.log
+runner: WORKER-10 (cloud), node only
