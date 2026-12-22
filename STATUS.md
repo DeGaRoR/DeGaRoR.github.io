@@ -1,10 +1,12 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T17:41:23Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 10.56 10.13 9.11
+- State: ALIVE. Updated: 2026-12-22T17:50:20Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 8.09 9.03 9.11
 
 ## Running now (here)
-- reds-ws189-d-a (* A0 REDS) ref=f7709d8b3: dsweep.sh VS="0 1 5" x DS 1.0..2.0 -> claude/ci-results-reds-ws189-d-a
+
+## MY MISTAKE 17:52Z: a stray branch claude/ci-results-deform-x
+- A typo in a push command also pushed reds-ws189-d-a's result commit (d9ffe5292) to a NEW branch, claude/ci-results-deform-x. It is NOT a Deform job: it is the same commit as claude/ci-results-reds-ws189-d-a, nothing else. The git proxy refuses deletes here (HTTP 403), so it stays; anyone may ignore it or delete it.
 
 ## Dropped (as the requesters asked)
 - deform-ws189-3 (CARD edcf26ae4 vs master; and its built-files branch, which I would have declined anyway): dropped before it started (Deform: OBSTACLE moved to REDS). Nothing pushed.
@@ -51,6 +53,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- reds-ws189-d-a (* A0 REDS) f7709d8b3: V0 FAIL only at D1.5 (beam climb 0.06 m); V1 and V5 PASS at D1.25-1.75, FAIL at D1.0 (beam lower wing 0.29 m) and D2.0 (beam climb 0.01 m) -> claude/ci-results-reds-ws189-d-a
 - roster-base (merged) 801e13aac: P1 30 PASS/6 FAIL/2 NO VERDICT, P2 31 PASS/7 FAIL, P3 27 PASS/9 FAIL, P4 18 shards 16 PASS/1 FAIL/1 cut; each part's files under ci/roster-base/<part>/ -> claude/ci-results-roster-base
 - reds-ws189-d-b (* A0 REDS; NO HELPER, run by WORKER-10 itself) f7709d8b3: V2 PASS at every drift 1.0-2.0; V4 PASS except D1.0 (the beam lower-wing row: 0.26 m over the footprint, < 0.25) -> claude/ci-results-reds-ws189-d-b
 - reds-ws189-v-1 (* A0 REDS) b557e7b12: OBSTACLE PASS under V1, V2, V4, V5; FAIL under V0, V3, V6 (the beam row, 0.06 m); trace.txt n=0 on every line -> claude/ci-results-reds-ws189-v-1
