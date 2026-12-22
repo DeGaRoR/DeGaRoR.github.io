@@ -1,4 +1,4 @@
-a0-hp-2: line 3/26 in 04:05:54
+a0-hp-2: line 19/26 in 04:12:20
 a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs 0978653a1, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -121,7 +121,7 @@ L15 TAXICLEAR        4x FAIL (9) / FAIL (1) / FAIL (1) / PASS
 L16 RETRACT          PASS
 L17 SIMWORKER-FLOAT  PASS
 L18 HITBOX           PASS
-L19 RECDIVERGE       not run yet
+L19 RECDIVERGE       PASS
 L20 BETA             not run yet
 L21 STRIPWORKER      not run yet
 L22 SIMWORKER-PAGE   not run yet
@@ -257,5 +257,6 @@ note: EDBUGS, ROLLANIM, GLIDE print two GATE lines, one of information and one "
 == L16.log: ===== LINE 16/26 2026-12-22T03:42:05Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RETRACT -> ===== EXIT 0 2026-12-22T03:49:51Z
 == L17.log: ===== LINE 17/26 2026-12-22T03:49:54Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT -> ===== EXIT 0 2026-12-22T03:56:39Z
 == L18.log: ===== LINE 18/26 2026-12-22T03:56:42Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX -> ===== EXIT 0 2026-12-22T04:01:22Z
+== L19.log: ===== LINE 19/26 2026-12-22T04:05:57Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RECDIVERGE -> ===== EXIT 0 2026-12-22T04:12:20Z
 
-counts so far: PASS 97 / FAIL 18 / NO VERDICT 0
+counts so far: PASS 98 / FAIL 18 / NO VERDICT 0
