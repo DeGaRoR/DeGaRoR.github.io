@@ -1282,7 +1282,7 @@ function cagePartMatch(name, ud, twin) {
       name.lastIndexOf('edGauge_', 0) === 0 ||           // the panel arc
       name.lastIndexOf('edMech', 0) === 0 ||             // RETRACT GM3: a retracting gear's brace links and actuator
       name.lastIndexOf('edLv', 0) === 0 ||               // WILGA-GEAR: the trailing-link leg's arm and strut halves
-      name === 'edCastorT' ||
+      name === 'edCastorT' || name === 'edLaunchWheel' ||   // (GLIDERS: the launch wheel's dolly)
       name === 'edCastorTc' || name === 'edCastorTu' || name === 'edCastorTl')   // PC6-OLEO: the tailwheel's mechanism
     return { src: name, ctl: true };
   // G179.2: the struts and the engine units (the prop and spinner under a
@@ -2734,6 +2734,8 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
         for (const l of (su.links || []))
           PARTS.others.push({ src: l.name, kind: 'skiLink', stretch: true, ski: su.kind, pinC: l.pin, tipC: l.tip, axleC: l.tip, groups: {} });
       }
+      // GLIDERS (WS-524): the launch wheel's dolly - rigid with the airframe, hidden once the solver has left it (out.launchWheelOff)
+      if (GB.units && GB.units.launchWheel) PARTS.others.push({ src: 'edLaunchWheel', kind: 'launchWheel', groups: {} });
       if (GB.units && GB.units.castor)
         PARTS.others.push({ src: 'edCastorT', kind: 'castorT',
           topC: GB.units.castor.top, axC: GB.units.castor.ax,

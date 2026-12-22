@@ -3975,6 +3975,7 @@
     const skiRigs = [];                       // SKIS: each ski rigid on its axle node, pitched about it (sim.out.skiPitch)
     const skiLinks = [];                      // SKIS: the rigging runs, each a line from its airframe fitting to its ski's lug
     let castorRig = null;
+    let launchWheelObj = null;   // GLIDERS (WS-524): the launch wheel's dolly
     const pc6Rigs = [];                       // PC6-OLEO: the PC-6 tailwheel's collar, V arms (castorTc / Tu / Tl)
     let gearSwingRig = null;                  // RETRACT-1: the swing groups (null: a fixed build, nothing moves)
     let gearMechRig = null;                   // RETRACT GM3: the one kinematics (null: an older snapshot - the swing alone)
@@ -4656,6 +4657,7 @@
           pc6Rigs.push({ obj: pg, kind: pt.kind, pivot: pt.pivot, top: pt.top, axis: pt.axis, pinAxis: pt.pinAxis, tab: pt.tab,
                          idx: nodeOf.tw, rest0: nodeRest(nodeOf.tw) });
         }
+        else if (pt.kind === 'launchWheel') { grp.add(pg); launchWheelObj = pg; }   // (GLIDERS: rigid, shown till the solver leaves it)
         else if (pt.kind === 'castorT' && nodeOf.tw != null) {
           if (pg.position && pg.position.set)
             pg.position.set(pt.pivot[0], pt.pivot[1], pt.pivot[2]);
@@ -5152,6 +5154,7 @@
                         ctlMoves: ctlMoves.length ? ctlMoves : null,   // G240
                         picks: picks.length ? picks : null,            // G318
                         castorRig,
+                        launchWheelObj,                                // GLIDERS (WS-524)
                         pc6Rigs: pc6Rigs.length ? pc6Rigs : null,     // PC6-OLEO
                         gearSwingRig,                                  // RETRACT-1
                         gearMechRig,                                   // RETRACT GM3
@@ -6149,6 +6152,8 @@
     // YAWS about its own raked axis with the rudder linkage — ground
     // manoeuvring, everything but the spring (user's spec). If it steers
     // the wrong way, the sign on `link.dr` below is the one-char fix.
+    // GLIDERS (WS-524): THE LAUNCH WHEEL left on the strip - the dolly shows until the solver has dropped it
+    if (model.launchWheelObj) model.launchWheelObj.visible = !(sim && sim.out && sim.out.launchWheelOff != null);
     if (model.castorRig) {
       const c = model.castorRig;
       if (c.obj.position && c.obj.position.set && c.obj.quaternion) {

@@ -3448,6 +3448,7 @@ PAGE.post = ctx => {
   // yaws for ground manoeuvring; its leaf SPRING stays in the leg unit.
   const legUnits = [];
   let castorUnitOut = null;
+  let launchWheelBags = null;   // GLIDERS (WS-524): the launch wheel's dolly - its own group, left on the strip at the lift-off
 
   // IDENTICAL to the bench's loop, deliberately: if this had to be written
   // differently to run on a real body, the contract would not be one.
@@ -3962,7 +3963,8 @@ PAGE.post = ctx => {
         const pc6B = yaws && Math.round(+st.P.twStyle || 0) === 1 && +st.steer !== 4
           ? { collar: allBags(), upper: allBags(), lower: allBags(), slider: cb } : null;
         if (pc6B) Object.defineProperty(cb, 'pc6', { value: pc6B, enumerable: false });
-        const proxy = Object.assign({}, lb, wu.wb, yaws ? { castorBags: cb } : {});
+        if (st.id === 2 && +st.steer === 4 && +P.s2LaunchWheel) launchWheelBags = allBags();
+        const proxy = Object.assign({}, lb, wu.wb, yaws ? { castorBags: cb } : {}, st.id === 2 && launchWheelBags ? { launchBags: launchWheelBags } : {});
         // G326: the steering springs run to the RUDDER'S horn, which the
         // hinge layer draws — so it draws the runs too, from the ears the
         // castor publishes below. Without that layer (a bench without it)
@@ -4228,6 +4230,11 @@ PAGE.post = ctx => {
   const leverOut = legUnits.filter(u => u.lever).map(u => ({ kind: u.kind, piv: u.lever.piv, ax: u.lever.ax, w: u.lever.w,
     axle: u.lever.axle, horn: u.lever.horn, top: u.lever.top, root: u.lever.root, rows: u.lever.rows,
     ...(u.lever.boot ? { boot: u.lever.boot, ...(u.lever.boot.rootFit ? { rootFit: u.lever.boot.rootFit } : {}) } : {}) }));   // (the fairing's own figures: GATE WILGAGEAR 7b)
+  if (launchWheelBags) {   // GLIDERS (WS-524): the dolly, rigid with the airframe, hidden once the solver has left it behind
+    const lg = new THREE.Group(); lg.name = 'edLaunchWheel';
+    for (const k in launchWheelBags) launchWheelBags[k].mesh(lg, legM(k, launchWheelBags[k]));
+    group.add(lg);
+  }
   if (castorUnitOut) {
     const cgp = new THREE.Group();
     cgp.name = 'edCastorT';
@@ -4516,6 +4523,7 @@ PAGE.post = ctx => {
     units: { legs: legUnits.map(u => ({ kind: u.kind, axle: u.axle,
                                         root: u.root, moving: u.moving, wing: u.wing, fixed: !!u.fixed,
                                         ...(u.members ? { members: u.members } : {}) })),
+             ...(launchWheelBags ? { launchWheel: true } : {}),
              castor: castorUnitOut
                ? { top: castorUnitOut.top, ax: castorUnitOut.ax,
                    axle: castorUnitOut.axle,

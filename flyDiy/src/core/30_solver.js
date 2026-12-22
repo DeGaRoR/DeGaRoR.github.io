@@ -3126,7 +3126,7 @@ function makeSim(def, world) {
 
   function reset(drop = 0) {
     PFO.netF = 0; PFO.mErr = 0;
-    LW.on = !!(P_.launchWheel && TWM === 4); LW.air = 0;   // (GLIDERS: the launch wheel fitted again)
+    LW.on = !!(P_.launchWheel && TWM === 4); LW.air = 0; out.launchWheelOff = null;   // (GLIDERS: the launch wheel fitted again)
     if (TWL) twReset();                              // G3800: the tail contact steered (or pinned) again, centred
     if (WB) HYDRO.wetReset(WB);                     // G1384.3: a fresh aeroplane is dry and whole
     if (_obLive) { _obWay.fill(0); _obLive = false; }   // WS-193: a fresh aeroplane touches nothing
