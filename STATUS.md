@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T08:25:46Z (UTC)
+- updated: 2026-12-22T08:25:50Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: reds-hp3r-1 (* A0 REDS (hp-test-3's ready); ref f020d5a3b)
-- last progress: 2026-12-22T08:25:46Z reds-hp3r-1: ready, gates next
+- last progress: 2026-12-22T08:25:50Z reds-hp3r-1: batch 1 starts
 
 ## Queue (in order)
 0. reds-hp3r-1 (* A0 REDS, hp-test-3's ready = landing): f020d5a3b (built, --no-build); DMGFABRIC,DMGWRECK,DMGSKINGPU,DMGDRIVE,DMGPAGEW,COMMITHYGIENE,BUILT --jobs=2 --verbose, all node (nothing skipped); out claude/ci-results-reds-hp3r-1. Starts beside openfus as soon as a0-boathull-c3b ends (~08:40Z), ~30 min.
