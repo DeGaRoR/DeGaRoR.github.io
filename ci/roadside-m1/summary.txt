@@ -1,5 +1,5 @@
 IN PROGRESS — JOB roadside-m1.
-A (world/road-side 3b613e853): 7 PASS, 4 FAIL, 1 NO VERDICT
+A (world/road-side 3b613e853): 8 PASS, 4 FAIL
 B (master 8dec759d6): not started
 Verdict = the gate's own 'GATE <ID>:' line. No GATE line = NO VERDICT.
 
@@ -12,7 +12,7 @@ CONTACT       | FAIL | -
 TERRAINMATCH  | FAIL | -
 PREMRASTER    | FAIL | -
 PREMCOOK      | FAIL | -
-STRIPINC      | NO VERDICT (no GATE line) | -
+STRIPINC      | PASS (RE-RUN ALONE: the first run was killed for lack of memory, "(exit code null)", no GATE line) | -
 WORLDRENDER   | PASS | -
 PROGRAMS      | PASS | -
 COMMITHYGIENE | PASS | -

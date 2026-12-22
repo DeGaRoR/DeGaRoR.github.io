@@ -873,6 +873,22 @@ total           3825.0 s
 BATTERY: FAIL — never deliver red.
 GATES_EXIT 1
 END 2026-12-22T10:44:53Z
+######## LINE A re-run RA_rerun_STRIPINC.log ########
+cmd (from flyDiy/): node tools/run_gates.js --no-build --jobs=1 --verbose --only=STRIPINC   START 2026-12-22T10:45:13Z
+=== STRIPINC ===
+GATE STRIPINC - build 0debf01a63cb; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+  a strip's length (w2): incremental yes, 3 of 27 strips stood in 15808 ms; the full repaint 60536 ms; 27 of 27 strips the same
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 20880 ms; the full repaint 61132 ms; 27 of 27 strips the same
+GATE STRIPINC: PASS
+
+──────── summary ────────
+STRIPINC  PASS   590.5 s
+total            590.5 s
+
+BATTERY: PASS
+exit 0  END 2026-12-22T10:55:04Z
 
 ######## LINE B ########
 ---- B first attempt (parallel with A, stopped after its STRIPINC was OOM-killed) ----
