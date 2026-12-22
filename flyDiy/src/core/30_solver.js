@@ -4283,6 +4283,26 @@ function makeSim(def, world) {
     out.twState[q] = st; out.twAng[q] = st === 0 ? S.df[q] : line; out.twF[q] = S.ff[q] / TW_ARC;
     return line;
   }
+  // NOSE-LEG (Deform 22 Dec; GATE DMGSCAR, DMGGEAR): A TRICYCLE'S NOSE LEG IS DAMPED. The ground's damper is rigged on the
+  // node's OWN mass (critical-ish for a few kg on its spring), but a nose wheel carries a share of the whole aeroplane: on
+  // that sprung mass it was ~0.15 of critical, so a firm touchdown rebounded - the metal Cessna's nose wheel left at 2.37 m/s
+  // from a 2.18 m/s sink (the mains 1.07 from 1.93), the aeroplane hopped nose high (+6 deg at the FAR 23.473 10 ft/s, +13 at
+  // 6 m/s) and its tail post struck the ground (W10 deform-scardrop2). A real nose leg is an oleo: its damper takes the
+  // rebound. So the nose wheel's damper is sized on the mass it carries (its static share of the aeroplane, from the build's
+  // masses: (x_mains - x_cg) / (x_mains - x_nose)) at NOSE_ZETA of critical, and held under 0.8 m / dt in the step (an
+  // explicit damper past m / dt overshoots). A tailwheel, a floatplane, a ski: nothing changes, to the bit
+  const NOSE_ZETA = 0.6;
+  const NOSE_OL = (() => {
+    const R = def.refs || {}, tw = R.tw != null && R.tw >= 0 ? R.tw : -1, Mn = R.mains || [];
+    if (tw < 0 || !Mn.length || HY !== null) return null;
+    const xm = Mn.reduce((a, i) => a + def.nodes[i].p[0], 0) / Mn.length, xt = def.nodes[tw].p[0];
+    if (!(xt < xm)) return null;                         // a tailwheel (behind the mains)
+    let M = 0, X = 0; for (const nd of def.nodes) { M += nd.m; X += nd.m * nd.p[0]; }
+    if (!(M > 0)) return null;
+    X /= M;
+    return { i: tw, M: Math.max(0.05, Math.min(0.5, (xm - X) / (xm - xt))) * M };
+  })();
+  const NOSE_I = NOSE_OL !== null ? NOSE_OL.i : -1;
   // ground stiffness scales with node mass so light aircraft stay stable at the same dt
   const KGn = new Float64Array(n), CGn = new Float64Array(n),
         KTn = new Float64Array(n), CTn = new Float64Array(n);
@@ -4295,6 +4315,7 @@ function makeSim(def, world) {
     // light nodes: Cub/drone-calibrated regime (unchanged); heavy nodes keep scaling
     KGn[i] = mi <= 6 ? Math.min(9e4, 2.5e5 * mi) : 1.5e4 * mi;
     CGn[i] = 1.6 * Math.sqrt(KGn[i] * mi);
+    if (i === NOSE_I) CGn[i] = Math.max(CGn[i], 2 * NOSE_ZETA * Math.sqrt(KGn[i] * NOSE_OL.M));   // NOSE-LEG: on the mass it carries
     KTn[i] = Math.min(2.2e4, 2e5 * mi);
     CTn[i] = Math.min(40, 300 * mi);
   }
@@ -4942,8 +4963,9 @@ function makeSim(def, world) {
         } else { snx = snCn[i3]; sny = snCn[i3+1]; snz = snCn[i3+2]; }
       }
       const flat = sny === 1;
-      let Fn = FnT !== null ? FnT : KGn[i] * pen - CGn[i] * v[i3+1];
-      if (!flat) Fn = KGn[i] * pen - CGn[i] * (v[i3] * snx + v[i3+1] * sny + v[i3+2] * snz);   // the damper on the normal velocity
+      const cGi = i !== NOSE_I ? CGn[i] : Math.min(CGn[i], 0.8 * m[i] / dt);   // (NOSE-LEG: the oleo's damper, held stable)
+      let Fn = FnT !== null ? FnT : KGn[i] * pen - cGi * v[i3+1];
+      if (!flat) Fn = KGn[i] * pen - cGi * (v[i3] * snx + v[i3+1] * sny + v[i3+2] * snz);   // the damper on the normal velocity
       if (out.gndDump) out.gndPitch -= (p[i3] - out.gndCgx) * Fn;
 
       if (Fn < 0) Fn = 0;
