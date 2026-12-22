@@ -4786,3 +4786,19 @@ GATE TAILWHEEL: FAIL (1)
 [run_gates] 2/6 jobs done · running APSMOOTH 1470 s
 [run_gates] 2/6 jobs done · running APSMOOTH 1500 s
 [run_gates] 2/6 jobs done · running APSMOOTH 1530 s
+[run_gates] 2/6 jobs done · running APSMOOTH 1560 s
+[run_gates] 2/6 jobs done · running APSMOOTH 1590 s
+[run_gates] 2/6 jobs done · running APSMOOTH 1620 s
+[run_gates] 2/6 jobs done · running APSMOOTH 1650 s
+[run_gates] 2/6 jobs done · running APSMOOTH 1680 s
+[run_gates] 2/6 jobs done · running APSMOOTH 1710 s
+[run_gates] 2/6 jobs done · running APSMOOTH 1740 s
+[run_gates] 3/6 jobs done · running DESTTO/0 1 s, DESTTO/1 1 s
+[run_gates] 3/6 jobs done · running DESTTO/0 31 s, DESTTO/1 31 s
+[run_gates] 3/6 jobs done · running DESTTO/0 61 s, DESTTO/1 61 s
+[run_gates] 3/6 jobs done · running DESTTO/0 91 s, DESTTO/1 91 s
+[run_gates] 3/6 jobs done · running DESTTO/0 121 s, DESTTO/1 121 s
+[run_gates] 3/6 jobs done · running DESTTO/0 151 s, DESTTO/1 151 s
+[run_gates] 3/6 jobs done · running DESTTO/0 182 s, DESTTO/1 182 s
+[run_gates] 3/6 jobs done · running DESTTO/0 212 s, DESTTO/1 212 s
+[run_gates] 3/6 jobs done · running DESTTO/0 242 s, DESTTO/1 242 s
