@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 13:18Z
+# WORKER-2 status, 2026-12-22 13:31Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -649,6 +649,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - HELPER-H (pl-edit-m1) still held back by the session limit at 12:55; finished helpers stay counted until archived (asked the user)
 - cc2-b DONE on HELPER-B: claude/ci-results-cc2-b d82de8d40, FAIL: PASS 11 / FAIL 1 / NO VERDICT 0: ROUNDTRIP FAIL (5) (roll-out 1/3 step+links rows; 23 MB uploaded in the first 40 frames, limit 16 MB); build EXIT 0. HELPER-B finished, no job cut by the 2 h cap (reds-hp3t-k3's commit header reads 0/0/0 only because run3.sh writes no summary.txt: its verdicts are in run.log)
 - ws519-shots (* Garage, 3 stills cards on 2baf8b2e4) queued here FIRST after a0-hp3-4 (one lane; a0-hp3-4 is on line 15/26, several hours left; no helper slot free: the session limit holds HELPER-H back)
+- a0-rt-fix-1 DONE on HELPER-D: claude/ci-results-a0-rt-fix-1 96c36fb46, FAIL: GATE ROUNDTRIP: FAIL (1) (exit 1), the background-loading row: 22 / 40 / 0 MB
+- cockpitfix-stills2 DONE on HELPER-D: claude/ci-results-cockpitfix-stills2 781b495da: 14 of 14 PNGs, plane_shot exit 6 (its own check flags the q views as cut off at the edges). HELPER-D finished all 4 jobs
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
