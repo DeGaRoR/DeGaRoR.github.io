@@ -1,2 +1,7 @@
 ##### REF 1e8fe97cc
 ### TAILCAP 1e8fe97cc
+GATE TAILCAP: 8 cards; GEN_RULES.tailStrength "one", alpha 0.25
+ok   petrel         189 stressed-skin tail members: capped 0 (tension 0, compression 0), worst ask 0.79x its section (509, bow/bow); unconverged solves refused: 8 (pullD, elevUpDuL, elevUpDuR, elevDownDuL, elevDownDuR, rudRA, ...)
+GATE TAILCAP: PASS
+##### REF b4a37fa35
+### TAILCAP b4a37fa35
