@@ -1156,8 +1156,16 @@
  {
   "id": "RADIALDIV",
   "line": 15,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE RADIALDIV: FAIL (3)"
+  ],
+  "rows": [
+   "FAIL mosquito: FLIGHT airborne inside 300 s",
+   "  FAIL mosquito_1: FLIGHT airborne inside 300 s",
+   "  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6"
+  ]
  },
  {
   "id": "ALTIPORT",

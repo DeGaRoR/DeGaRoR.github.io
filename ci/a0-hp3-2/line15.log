@@ -60,3 +60,29 @@ start 2026-12-22T12:01:15Z HEAD 579fb232f62113cce0a2ee6207a11171e43aea23
 [run_gates] 2/10 jobs done · running RADIALDIV 1052 s, ALTIPORT/1 341 s
 [run_gates] 2/10 jobs done · running RADIALDIV 1082 s, ALTIPORT/1 371 s
 [run_gates] 2/10 jobs done · running RADIALDIV 1112 s, ALTIPORT/1 401 s
+[run_gates] 2/10 jobs done · running RADIALDIV 1142 s, ALTIPORT/1 431 s
+[run_gates] 2/10 jobs done · running RADIALDIV 1172 s, ALTIPORT/1 461 s
+[run_gates] 2/10 jobs done · running RADIALDIV 1202 s, ALTIPORT/1 491 s
+[run_gates] 2/10 jobs done · running RADIALDIV 1232 s, ALTIPORT/1 521 s
+[run_gates] 2/10 jobs done · running RADIALDIV 1262 s, ALTIPORT/1 551 s
+[run_gates] 2/10 jobs done · running RADIALDIV 1292 s, ALTIPORT/1 581 s
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
+[run_gates] 3/10 jobs done · running ALTIPORT/1 611 s, ALTIPORT/2 10 s
+[run_gates] 3/10 jobs done · running ALTIPORT/1 641 s, ALTIPORT/2 40 s
+[run_gates] 3/10 jobs done · running ALTIPORT/1 671 s, ALTIPORT/2 70 s
+[run_gates] 4/10 jobs done · running ALTIPORT/2 100 s, ALTIPORT/3 21 s
+[run_gates] 4/10 jobs done · running ALTIPORT/2 130 s, ALTIPORT/3 51 s
+[run_gates] 4/10 jobs done · running ALTIPORT/2 160 s, ALTIPORT/3 81 s
+[run_gates] 4/10 jobs done · running ALTIPORT/2 190 s, ALTIPORT/3 111 s
+[run_gates] 4/10 jobs done · running ALTIPORT/2 220 s, ALTIPORT/3 141 s
+[run_gates] 5/10 jobs done · running ALTIPORT/2 250 s, TAXICLEAR/0 20 s
+[run_gates] 5/10 jobs done · running ALTIPORT/2 280 s, TAXICLEAR/0 50 s
+[run_gates] 5/10 jobs done · running ALTIPORT/2 310 s, TAXICLEAR/0 80 s
+[run_gates] 5/10 jobs done · running ALTIPORT/2 340 s, TAXICLEAR/0 110 s
+[run_gates] 5/10 jobs done · running ALTIPORT/2 370 s, TAXICLEAR/0 140 s
+[run_gates] 5/10 jobs done · running ALTIPORT/2 400 s, TAXICLEAR/0 170 s

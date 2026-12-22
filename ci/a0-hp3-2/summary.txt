@@ -1,4 +1,4 @@
-COUNTS 97 PASS / 10 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 11 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 97 PASS / 11 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 10 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 PACKINPUTS       line4  PASS
     GATE PACKINPUTS: PASS
@@ -273,7 +273,11 @@ LINEUP           line14  FAIL
 STOL             line14  PASS
     GATE STOL: PASS
 DMGSCAR          line15  PENDING (line running)
-RADIALDIV        line15  PENDING (line running)
+RADIALDIV        line15  FAIL
+    GATE RADIALDIV: FAIL (3)
+    row: FAIL mosquito: FLIGHT airborne inside 300 s
+    row:   FAIL mosquito_1: FLIGHT airborne inside 300 s
+    row:   FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
 ALTIPORT         line15  PENDING (line running)
 TAXICLEAR        line15  PENDING (line running)
 RETRACT          line16  PENDING
