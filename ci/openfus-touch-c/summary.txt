@@ -38,7 +38,7 @@ SAVE NO VERDICT (no section in the log: not run or cut)
 SEATS NO VERDICT (no section in the log: not run or cut)
 SPITFIX NO VERDICT (no section in the log: not run or cut)
 STARTER NO VERDICT (no section in the log: not run or cut)
-SUBSTEP NO VERDICT (no section in the log: not run or cut)
+SUBSTEP PASS
 TECH NO VERDICT (no section in the log: not run or cut)
 WEARTAB NO VERDICT (no section in the log: not run or cut)
 WEATHER NO VERDICT (no section in the log: not run or cut)
@@ -48,7 +48,7 @@ ROLLANIM NO VERDICT (no section in the log: not run or cut)
 SIMWORKER NO VERDICT (no section in the log: not run or cut)
 INSTANT NO VERDICT (no section in the log: not run or cut)
 
-TOTALS: 0 PASS, 0 FAIL, 48 NO VERDICT, 0 SKIPPED (of 48)
+TOTALS: 1 PASS, 0 FAIL, 47 NO VERDICT, 0 SKIPPED (of 48)
 
 Log section lines:
 ### node flyDiy/tools/build.js (uncommitted)
