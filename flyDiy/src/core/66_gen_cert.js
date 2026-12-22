@@ -624,7 +624,12 @@ function genLoadStatic(def, cfg) {
       let first = null;
       // one load case, capped: null if every member holds, else the first that goes (or the wing's collapse)
       const brokenAt = nz => {
-        const bc = genCertBench(def, nz), out = genCertForces(sys, bc.F, cap);
+        const bc = genCertBench(def, nz);
+        // WS-505: THE ELASTIC ANSWER FIRST (see master's genLoadStatic: a plain solve that converges with every member inside its
+        // own limits is the capped problem's answer - nothing goes; the capped Newton could wander off and tear a member below it)
+        const el = genCertForces(sys, bc.F);
+        if (el && el.conv < 1e-3 && !def.beams.some((bm, bi) => el[bi] > cap[bi * 2] || -el[bi] > cap[bi * 2 + 1])) return null;
+        const out = genCertForces(sys, bc.F, cap);
         // (a plastic solve that stops short of its micrometre - members chattering at their caps - is a collapse only when the
         //  wing has really run away: its tip past the bench's cap of the semispan; otherwise it is yielding and held, as the rig)
         if (!out) return { at: nz, bi: -1, cls: 'wing', how: 'collapse', seam: null };
