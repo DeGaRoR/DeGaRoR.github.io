@@ -1,0 +1,374 @@
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 482 kg, Vs 21.2 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+WINCH vT 34.0 m/s, weak 7.6 kN, hook nodes 2
+REST lowest node 107 at 0.069 m above the ground; wheels on ground 2; pitch 4.0 deg
+   0.0   h 1 V 0.1 vs -0.1 pitch 4 bank -0 line on 0.00 kN q 0.0 nz 0.97 de 0.00 thr 0.00 to 7516 m
+   0.1   h 1 V 0.0 vs 0.0 pitch 4 bank -0 line on 0.00 kN q 0.1 nz 1.06 de 0.00 thr 0.00 to 7516 m
+   0.2   h 1 V 0.1 vs 0.1 pitch 4 bank -0 line on 0.00 kN q 1.2 nz 1.08 de 0.00 thr 0.00 to 7516 m
+   0.3   h 1 V 0.1 vs 0.1 pitch 4 bank -0 line on 0.00 kN q 0.8 nz 1.02 de 0.00 thr 0.00 to 7516 m
+   0.4   h 1 V 0.0 vs -0.0 pitch 4 bank -0 line on 0.00 kN q 0.0 nz 0.93 de 0.00 thr 0.00 to 7516 m
+   0.5   h 1 V 0.1 vs -0.1 pitch 4 bank -0 line on 0.00 kN q -1.0 nz 0.92 de 0.00 thr 0.00 to 7516 m
+   0.6   h 1 V 0.1 vs -0.1 pitch 4 bank -0 line on 0.00 kN q -0.8 nz 0.97 de 0.00 thr 0.00 to 7516 m
+   0.7   h 1 V 0.0 vs 0.0 pitch 4 bank -0 line on 0.00 kN q -0.0 nz 1.04 de 0.00 thr 0.00 to 7516 m
+   0.8   h 1 V 0.1 vs 0.1 pitch 4 bank -0 line on 0.00 kN q 0.8 nz 1.06 de 0.00 thr 0.00 to 7516 m
+   0.9   h 1 V 0.1 vs 0.1 pitch 4 bank -0 line on 0.00 kN q 0.9 nz 1.01 de 0.00 thr 0.00 to 7516 m
+   1.0   h 1 V 0.0 vs -0.0 pitch 4 bank -0 line on 1.34 kN q 0.0 nz 0.95 de 0.00 thr 0.00 to 7516 m
+   1.1   h 1 V 0.3 vs -0.1 pitch 4 bank -0 line on 1.30 kN q -0.4 nz 0.92 de 0.00 thr 0.00 to 7516 m
+   1.2   h 1 V 0.5 vs -0.1 pitch 4 bank -0 line on 1.32 kN q -0.8 nz 0.95 de 0.00 thr 0.00 to 7516 m
+   1.3   h 1 V 0.8 vs 0.0 pitch 4 bank -0 line on 1.42 kN q 0.6 nz 1.00 de 0.00 thr 0.00 to 7516 m
+   1.4   h 1 V 1.1 vs 0.1 pitch 4 bank -0 line on 1.58 kN q 0.4 nz 1.01 de 0.00 thr 0.00 to 7516 m
+   1.5   h 1 V 1.4 vs 0.1 pitch 4 bank -0 line on 1.80 kN q 0.6 nz 0.97 de 0.00 thr 0.00 to 7516 m
+   1.6   h 1 V 1.8 vs -0.0 pitch 4 bank -0 line on 2.08 kN q 0.6 nz 0.91 de 0.00 thr 0.00 to 7516 m
+   1.7   h 1 V 2.3 vs -0.1 pitch 4 bank -0 line on 2.38 kN q -1.1 nz 0.90 de 0.00 thr 0.00 to 7516 m
+   1.8   h 1 V 2.8 vs -0.1 pitch 4 bank -0 line on 2.71 kN q 0.0 nz 0.92 de 0.00 thr 0.00 to 7517 m
+   1.9   h 1 V 3.4 vs 0.0 pitch 4 bank -0 line on 3.05 kN q 0.2 nz 0.96 de 0.00 thr 0.00 to 7517 m
+   2.0   h 1 V 4.0 vs 0.0 pitch 4 bank -0 line on 3.40 kN q 0.6 nz 0.95 de 0.00 thr 0.00 to 7517 m
+   2.1   h 1 V 4.8 vs 0.0 pitch 4 bank -0 line on 3.77 kN q 0.8 nz 0.91 de 0.00 thr 0.00 to 7517 m
+   2.2   h 1 V 5.6 vs -0.0 pitch 4 bank -0 line on 4.14 kN q -0.2 nz 0.88 de 0.00 thr 0.00 to 7518 m
+   2.3   h 1 V 6.5 vs -0.1 pitch 4 bank -0 line on 4.49 kN q 0.6 nz 0.86 de 0.00 thr 0.00 to 7518 m
+   2.4   h 1 V 7.5 vs -0.0 pitch 4 bank -0 line on 4.86 kN q -0.3 nz 0.87 de 0.00 thr 0.00 to 7519 m
+   2.5   h 1 V 8.5 vs -0.0 pitch 4 bank -0 line on 5.14 kN q 0.2 nz 0.88 de 0.00 thr 0.00 to 7519 m
+   2.6   h 1 V 9.6 vs 0.0 pitch 4 bank -0 line on 5.15 kN q 0.7 nz 0.88 de 0.00 thr 0.00 to 7520 m
+   2.7   h 1 V 10.6 vs 0.0 pitch 4 bank -0 line on 5.02 kN q -0.1 nz 0.86 de 0.00 thr 0.00 to 7520 m
+   2.8   h 1 V 11.6 vs -0.0 pitch 4 bank -0 line on 4.99 kN q 0.4 nz 0.84 de 0.00 thr 0.00 to 7521 m
+   2.9   h 1 V 12.7 vs -0.0 pitch 4 bank -0 line on 5.06 kN q -0.1 nz 0.85 de 0.00 thr 0.00 to 7522 m
+   3.0   h 1 V 13.7 vs -0.0 pitch 4 bank -0 line on 5.13 kN q 0.3 nz 0.85 de 0.00 thr 0.00 to 7523 m
+   3.1   h 1 V 14.8 vs -0.0 pitch 4 bank -0 line on 5.13 kN q 0.5 nz 0.86 de 0.00 thr 0.00 to 7524 m
+   3.2   h 1 V 15.8 vs -0.0 pitch 5 bank -0 line on 5.08 kN q 0.2 nz 0.86 de 0.15 thr 0.00 to 7525 m
+   3.3   h 1 V 16.9 vs -0.0 pitch 5 bank -0 line on 5.04 kN q 0.6 nz 0.85 de 0.16 thr 0.00 to 7526 m
+   3.4   h 1 V 17.9 vs -0.0 pitch 5 bank -0 line on 4.93 kN q 0.1 nz 0.85 de 0.16 thr 0.00 to 7527 m
+   3.5   h 1 V 18.9 vs -0.0 pitch 5 bank -0 line on 4.75 kN q 0.2 nz 0.85 de 0.16 thr 0.00 to 7529 m
+   3.6   h 1 V 19.8 vs -0.0 pitch 5 bank -0 line on 4.56 kN q 0.3 nz 0.86 de 0.16 thr 0.00 to 7530 m
+   3.7   h 1 V 20.7 vs -0.0 pitch 5 bank -0 line on 4.35 kN q -0.0 nz 0.87 de 0.17 thr 0.00 to 7532 m
+   3.8   h 1 V 21.6 vs -0.0 pitch 5 bank -0 line on 4.13 kN q 0.4 nz 0.87 de 0.17 thr 0.00 to 7533 m
+   3.9   h 1 V 22.4 vs -0.0 pitch 5 bank -0 line on 3.92 kN q 0.2 nz 0.88 de 0.17 thr 0.00 to 7535 m
+   4.0   h 1 V 23.2 vs -0.1 pitch 5 bank -0 line on 3.72 kN q 0.2 nz 0.88 de 0.18 thr 0.00 to 7536 m
+   4.1   h 1 V 23.9 vs -0.1 pitch 5 bank -0 line on 3.53 kN q 0.4 nz 0.89 de 0.18 thr 0.00 to 7538 m
+   4.2   h 1 V 24.6 vs -0.1 pitch 5 bank -0 line on 3.35 kN q 0.1 nz 0.89 de 0.18 thr 0.00 to 7540 m
+   4.3   h 1 V 25.3 vs -0.1 pitch 5 bank -0 line on 3.19 kN q 0.4 nz 0.90 de 0.19 thr 0.00 to 7541 m
+   4.4   h 1 V 25.9 vs -0.0 pitch 5 bank -0 line on 3.04 kN q 0.9 nz 0.93 de 0.19 thr 0.00 to 7543 m
+   4.5   h 1 V 26.5 vs 0.1 pitch 5 bank -0 line on 2.90 kN q 2.0 nz 0.96 de 0.18 thr 0.00 to 7545 m
+   4.6   h 1 V 27.0 vs 0.2 pitch 5 bank -0 line on 2.77 kN q 3.7 nz 1.00 de 0.17 thr 0.00 to 7547 m
+   4.7   h 1 V 27.6 vs 0.4 pitch 6 bank -0 line on 2.67 kN q 5.7 nz 1.05 de 0.15 thr 0.00 to 7549 m
+   4.8   h 1 V 28.0 vs 0.6 pitch 7 bank -0 line on 2.57 kN q 8.7 nz 1.09 de 0.11 thr 0.00 to 7551 m
+   4.9   h 1 V 28.5 vs 0.9 pitch 7 bank -0 line on 2.50 kN q 9.7 nz 1.16 de 0.05 thr 0.00 to 7553 m
+   5.0 LIFT-OFF 28.7 m/s, 52 m from the start
+   5.0   h 1 V 28.9 vs 1.3 pitch 8 bank -0 line on 2.48 kN q 6.5 nz 1.23 de -0.00 thr 0.00 to 7555 m
+   5.1   h 1 V 29.4 vs 1.7 pitch 9 bank -0 line on 2.48 kN q 1.5 nz 1.28 de -0.03 thr 0.00 to 7557 m
+   5.2   h 1 V 29.8 vs 2.1 pitch 9 bank 0 line on 2.47 kN q -1.5 nz 1.29 de -0.03 thr 0.00 to 7559 m
+   5.3   h 2 V 30.2 vs 2.4 pitch 8 bank 0 line on 2.44 kN q -1.4 nz 1.25 de -0.03 thr 0.00 to 7561 m
+   5.4   h 2 V 30.6 vs 2.7 pitch 8 bank 0 line on 2.40 kN q 1.1 nz 1.21 de -0.03 thr 0.00 to 7563 m
+   5.5   h 2 V 30.9 vs 2.9 pitch 9 bank -0 line on 2.36 kN q 3.4 nz 1.18 de -0.04 thr 0.00 to 7565 m
+   5.6   h 2 V 31.3 vs 3.2 pitch 9 bank 0 line on 2.35 kN q 3.8 nz 1.17 de -0.07 thr 0.00 to 7567 m
+   5.7   h 3 V 31.6 vs 3.4 pitch 9 bank -0 line on 2.35 kN q 2.3 nz 1.18 de -0.09 thr 0.00 to 7570 m
+   5.8   h 3 V 31.9 vs 3.7 pitch 9 bank -0 line on 2.36 kN q 0.3 nz 1.19 de -0.11 thr 0.00 to 7572 m
+   5.9   h 4 V 32.3 vs 4.0 pitch 9 bank -0 line on 2.35 kN q -0.4 nz 1.17 de -0.11 thr 0.00 to 7574 m
+   6.0   h 4 V 32.6 vs 4.2 pitch 9 bank -0 line on 2.33 kN q 0.0 nz 1.15 de -0.11 thr 0.00 to 7576 m
+   6.1   h 4 V 32.9 vs 4.4 pitch 9 bank -0 line on 2.20 kN q 1.0 nz 1.13 de -0.12 thr 0.00 to 7579 m
+   6.2   h 5 V 33.1 vs 4.5 pitch 10 bank -0 line on 1.98 kN q 0.3 nz 1.12 de -0.13 thr 0.00 to 7581 m
+   6.3   h 5 V 33.3 vs 4.7 pitch 10 bank -0 line on 1.77 kN q -0.7 nz 1.10 de -0.14 thr 0.00 to 7583 m
+   6.4   h 6 V 33.5 vs 4.8 pitch 9 bank -0 line on 1.57 kN q -1.5 nz 1.08 de -0.13 thr 0.00 to 7586 m
+   6.5   h 6 V 33.6 vs 4.9 pitch 9 bank -0 line on 1.37 kN q -1.1 nz 1.05 de -0.13 thr 0.00 to 7588 m
+   6.6   h 7 V 33.7 vs 4.9 pitch 9 bank -0 line on 1.18 kN q -0.7 nz 1.02 de -0.13 thr 0.00 to 7590 m
+   6.7   h 7 V 33.7 vs 4.9 pitch 9 bank -0 line on 1.02 kN q -0.3 nz 1.00 de -0.13 thr 0.00 to 7593 m
+   6.8   h 8 V 33.7 vs 4.9 pitch 9 bank -0 line on 0.88 kN q -0.8 nz 0.99 de -0.13 thr 0.00 to 7595 m
+   6.9   h 8 V 33.7 vs 4.9 pitch 9 bank -0 line on 0.75 kN q -1.1 nz 0.97 de -0.13 thr 0.00 to 7597 m
+   7.0   h 9 V 33.7 vs 4.8 pitch 9 bank -0 line on 0.60 kN q 7.3 nz 0.94 de 0.07 thr 0.00 to 7600 m
+   7.1   h 9 V 33.6 vs 4.8 pitch 10 bank -0 line on 0.47 kN q 14.0 nz 0.97 de 0.04 thr 0.00 to 7602 m
+   7.2   h 10 V 33.5 vs 5.0 pitch 12 bank -0 line on 0.44 kN q 16.4 nz 1.11 de -0.01 thr 0.00 to 7604 m
+   7.3   h 10 V 33.3 vs 5.4 pitch 13 bank -0 line on 0.52 kN q 6.1 nz 1.25 de -0.05 thr 0.00 to 7607 m
+   7.4   h 11 V 33.2 vs 5.8 pitch 13 bank -0 line on 0.62 kN q 2.4 nz 1.31 de -0.03 thr 0.00 to 7609 m
+   7.5   h 12 V 33.1 vs 6.1 pitch 13 bank -0 line on 0.67 kN q 1.3 nz 1.29 de 0.01 thr 0.00 to 7611 m
+   7.6   h 12 V 33.0 vs 6.3 pitch 14 bank -0 line on 0.70 kN q 7.4 nz 1.26 de 0.04 thr 0.00 to 7614 m
+   7.7   h 13 V 33.0 vs 6.5 pitch 15 bank -0 line on 0.75 kN q 9.8 nz 1.25 de 0.03 thr 0.00 to 7616 m
+   7.8   h 14 V 32.9 vs 6.8 pitch 16 bank -0 line on 0.85 kN q 10.9 nz 1.27 de 0.02 thr 0.00 to 7618 m
+   7.9   h 14 V 32.8 vs 7.2 pitch 17 bank -0 line on 1.01 kN q 7.4 nz 1.31 de 0.01 thr 0.00 to 7621 m
+   8.0   h 15 V 32.7 vs 7.6 pitch 17 bank -0 line on 1.17 kN q 6.9 nz 1.33 de 0.02 thr 0.00 to 7623 m
+   8.1   h 16 V 32.7 vs 7.9 pitch 18 bank -0 line on 1.33 kN q 6.8 nz 1.33 de 0.04 thr 0.00 to 7625 m
+   8.2   h 17 V 32.7 vs 8.3 pitch 19 bank -0 line on 1.48 kN q 10.1 nz 1.33 de 0.05 thr 0.00 to 7627 m
+   8.3   h 17 V 32.7 vs 8.7 pitch 20 bank -0 line on 1.64 kN q 10.9 nz 1.34 de 0.05 thr 0.00 to 7630 m
+   8.4   h 18 V 32.7 vs 9.1 pitch 21 bank -0 line on 1.83 kN q 11.7 nz 1.36 de 0.05 thr 0.00 to 7632 m
+   8.5   h 19 V 32.7 vs 9.6 pitch 22 bank -0 line on 2.05 kN q 10.3 nz 1.38 de 0.05 thr 0.00 to 7634 m
+   8.6   h 20 V 32.8 vs 10.1 pitch 23 bank 0 line on 2.27 kN q 10.9 nz 1.40 de 0.07 thr 0.00 to 7636 m
+   8.7   h 21 V 32.8 vs 10.6 pitch 24 bank 0 line on 2.50 kN q 10.8 nz 1.41 de 0.08 thr 0.00 to 7639 m
+   8.8   h 22 V 33.0 vs 11.2 pitch 25 bank 0 line on 2.72 kN q 12.9 nz 1.42 de 0.09 thr 0.00 to 7641 m
+   8.9   h 24 V 33.1 vs 11.8 pitch 26 bank 0 line on 2.98 kN q 12.9 nz 1.44 de 0.09 thr 0.00 to 7643 m
+   9.0   h 25 V 33.3 vs 12.4 pitch 28 bank 0 line on 3.25 kN q 14.3 nz 1.45 de 0.10 thr 0.00 to 7645 m
+   9.1   h 26 V 33.4 vs 13.1 pitch 29 bank 0 line on 3.55 kN q 13.3 nz 1.47 de 0.11 thr 0.00 to 7647 m
+   9.2   h 28 V 33.6 vs 13.8 pitch 31 bank 0 line on 3.81 kN q 15.0 nz 1.49 de 0.13 thr 0.00 to 7650 m
+   9.3   h 29 V 33.9 vs 14.5 pitch 32 bank 0 line on 4.05 kN q 14.2 nz 1.51 de 0.15 thr 0.00 to 7652 m
+   9.4   h 30 V 34.1 vs 15.3 pitch 34 bank 0 line on 4.27 kN q 16.7 nz 1.52 de 0.17 thr 0.00 to 7654 m
+   9.5   h 32 V 34.3 vs 16.1 pitch 35 bank 0 line on 4.49 kN q 16.0 nz 1.55 de 0.19 thr 0.00 to 7656 m
+   9.6   h 34 V 34.6 vs 17.0 pitch 37 bank 0 line on 4.70 kN q 18.2 nz 1.57 de 0.21 thr 0.00 to 7658 m
+   9.7   h 35 V 34.8 vs 17.9 pitch 39 bank 0 line on 4.93 kN q 17.7 nz 1.59 de 0.23 thr 0.00 to 7660 m
+   9.8   h 37 V 35.1 vs 18.8 pitch 41 bank 0 line on 5.16 kN q 15.5 nz 1.61 de 0.16 thr 0.00 to 7662 m
+   9.9   h 39 V 35.3 vs 19.7 pitch 41 bank 0 line on 5.41 kN q 6.8 nz 1.61 de 0.09 thr 0.00 to 7665 m
+  10.0   h 41 V 35.5 vs 20.5 pitch 42 bank 0 line on 5.50 kN q -0.4 nz 1.57 de 0.06 thr 0.00 to 7667 m
+  10.1   h 43 V 35.7 vs 21.2 pitch 42 bank 0 line on 5.51 kN q 0.8 nz 1.45 de 0.08 thr 0.00 to 7669 m
+  10.2   h 46 V 35.9 vs 21.7 pitch 42 bank 0 line on 5.45 kN q 3.0 nz 1.31 de 0.06 thr 0.00 to 7671 m
+  10.3   h 48 V 36.1 vs 22.2 pitch 42 bank 0 line on 5.33 kN q 8.1 nz 1.25 de 0.05 thr 0.00 to 7673 m
+  10.4   h 50 V 36.2 vs 22.6 pitch 43 bank 0 line on 5.23 kN q 5.8 nz 1.21 de -0.00 thr 0.00 to 7675 m
+  10.5   h 52 V 36.3 vs 23.0 pitch 43 bank 0 line on 5.19 kN q 3.2 nz 1.18 de -0.01 thr 0.00 to 7677 m
+  10.6   h 55 V 36.4 vs 23.3 pitch 43 bank 0 line on 5.10 kN q -1.1 nz 1.10 de -0.04 thr 0.00 to 7679 m
+  10.7   h 57 V 36.4 vs 23.6 pitch 43 bank 0 line on 4.98 kN q 1.1 nz 1.07 de -0.02 thr 0.00 to 7681 m
+  10.8   h 59 V 36.4 vs 23.7 pitch 43 bank 0 line on 4.83 kN q 1.8 nz 0.94 de -0.03 thr 0.00 to 7683 m
+  10.9   h 62 V 36.4 vs 23.9 pitch 43 bank -0 line on 4.69 kN q 6.1 nz 0.94 de -0.04 thr 0.00 to 7685 m
+  11.0   h 64 V 36.4 vs 24.0 pitch 44 bank 0 line on 4.60 kN q 4.4 nz 0.90 de -0.08 thr 0.00 to 7687 m
+  11.1   h 67 V 36.3 vs 24.1 pitch 44 bank -0 line on 4.61 kN q -7.0 nz 0.93 de -0.06 thr 0.00 to 7689 m
+  11.2   h 69 V 36.2 vs 24.0 pitch 43 bank 0 line on 4.51 kN q -1.5 nz 0.78 de -0.06 thr 0.00 to 7691 m
+  11.3   h 71 V 36.2 vs 24.1 pitch 43 bank -0 line on 4.37 kN q -2.9 nz 0.79 de -0.04 thr 0.00 to 7693 m
+  11.4   h 74 V 36.1 vs 24.0 pitch 44 bank -0 line on 4.26 kN q 7.8 nz 0.72 de -0.07 thr 0.00 to 7695 m
+  11.5   h 76 V 35.9 vs 24.0 pitch 44 bank -0 line on 4.31 kN q -10.0 nz 0.80 de -0.08 thr 0.00 to 7696 m
+  11.6   h 79 V 35.8 vs 23.9 pitch 43 bank -0 line on 4.29 kN q -0.2 nz 0.71 de -0.07 thr 0.00 to 7698 m
+  11.7   h 81 V 35.7 vs 23.7 pitch 43 bank -0 line on 4.24 kN q -12.0 nz 0.70 de -0.05 thr 0.00 to 7700 m
+  11.8   h 83 V 35.6 vs 23.6 pitch 43 bank -0 line on 4.21 kN q 5.8 nz 0.65 de -0.04 thr 0.00 to 7702 m
+  11.9   h 86 V 35.5 vs 23.5 pitch 43 bank -0 line on 4.21 kN q -10.0 nz 0.65 de -0.07 thr 0.00 to 7704 m
+  12.0   h 88 V 35.3 vs 23.4 pitch 43 bank -0 line on 4.24 kN q 4.0 nz 0.66 de -0.05 thr 0.00 to 7706 m
+  12.1   h 90 V 35.2 vs 23.1 pitch 43 bank -0 line on 4.24 kN q -9.3 nz 0.61 de -0.07 thr 0.00 to 7708 m
+  12.2   h 93 V 35.1 vs 23.1 pitch 43 bank -0 line on 4.32 kN q 4.4 nz 0.66 de -0.03 thr 0.00 to 7710 m
+  12.3   h 95 V 35.0 vs 22.8 pitch 43 bank -0 line on 4.33 kN q -7.0 nz 0.57 de -0.05 thr 0.00 to 7712 m
+  12.4   h 97 V 34.9 vs 22.8 pitch 42 bank -0 line on 4.38 kN q 4.2 nz 0.63 de -0.01 thr 0.00 to 7714 m
+  12.5   h 100 V 34.8 vs 22.5 pitch 43 bank -0 line on 4.36 kN q -1.0 nz 0.56 de -0.05 thr 0.00 to 7716 m
+  12.6   h 102 V 34.7 vs 22.5 pitch 42 bank -0 line on 4.47 kN q 2.2 nz 0.64 de -0.00 thr 0.00 to 7717 m
+  12.7   h 104 V 34.6 vs 22.2 pitch 42 bank -0 line on 4.46 kN q 3.9 nz 0.55 de -0.02 thr 0.00 to 7719 m
+  12.8   h 106 V 34.6 vs 22.2 pitch 42 bank 0 line on 4.56 kN q -0.0 nz 0.62 de 0.02 thr 0.00 to 7721 m
+  12.9   h 109 V 34.5 vs 22.0 pitch 42 bank -0 line on 4.53 kN q 5.7 nz 0.57 de -0.01 thr 0.00 to 7723 m
+  13.0   h 111 V 34.4 vs 21.9 pitch 42 bank -0 line on 4.56 kN q -1.3 nz 0.62 de 0.01 thr 0.00 to 7725 m
+  13.1   h 113 V 34.4 vs 21.8 pitch 42 bank 0 line on 4.59 kN q 6.7 nz 0.60 de -0.01 thr 0.00 to 7727 m
+  13.2   h 115 V 34.3 vs 21.7 pitch 42 bank 0 line on 4.72 kN q -9.3 nz 0.65 de 0.00 thr 0.00 to 7729 m
+  13.3   h 117 V 34.3 vs 21.6 pitch 42 bank 0 line on 4.72 kN q 4.0 nz 0.62 de 0.02 thr 0.00 to 7731 m
+  13.4   h 120 V 34.3 vs 21.5 pitch 42 bank -0 line on 4.76 kN q -9.0 nz 0.62 de 0.02 thr 0.00 to 7733 m
+  13.5   h 122 V 34.2 vs 21.4 pitch 42 bank 0 line on 4.70 kN q 6.2 nz 0.64 de 0.02 thr 0.00 to 7735 m
+  13.6   h 124 V 34.2 vs 21.4 pitch 42 bank -0 line on 4.82 kN q -9.1 nz 0.66 de 0.01 thr 0.00 to 7737 m
+  13.7   h 126 V 34.2 vs 21.3 pitch 42 bank 0 line on 4.82 kN q 4.0 nz 0.65 de 0.03 thr 0.00 to 7739 m
+  13.8   h 128 V 34.2 vs 21.2 pitch 42 bank 0 line on 4.88 kN q -5.1 nz 0.65 de 0.01 thr 0.00 to 7740 m
+  13.9   h 130 V 34.2 vs 21.2 pitch 42 bank 0 line on 4.87 kN q 4.3 nz 0.68 de 0.02 thr 0.00 to 7742 m
+  14.0   h 132 V 34.2 vs 21.2 pitch 42 bank 0 line on 4.97 kN q -5.7 nz 0.70 de -0.01 thr 0.00 to 7744 m
+  14.1   h 135 V 34.1 vs 21.2 pitch 42 bank 0 line on 4.98 kN q 1.0 nz 0.70 de 0.01 thr 0.00 to 7746 m
+  14.2   h 137 V 34.2 vs 21.2 pitch 42 bank 0 line on 5.07 kN q -4.2 nz 0.70 de -0.00 thr 0.00 to 7748 m
+  14.3   h 139 V 34.2 vs 21.1 pitch 42 bank 0 line on 5.06 kN q 1.4 nz 0.68 de 0.01 thr 0.00 to 7750 m
+  14.4   h 141 V 34.2 vs 21.1 pitch 42 bank 0 line on 5.10 kN q -0.8 nz 0.69 de 0.01 thr 0.00 to 7752 m
+  14.5   h 143 V 34.2 vs 21.1 pitch 42 bank 0 line on 5.09 kN q 3.0 nz 0.67 de 0.01 thr 0.00 to 7754 m
+  14.6   h 145 V 34.2 vs 21.1 pitch 42 bank 0 line on 5.16 kN q -0.3 nz 0.70 de 0.00 thr 0.00 to 7756 m
+  14.7   h 147 V 34.2 vs 21.0 pitch 42 bank 0 line on 5.15 kN q 0.5 nz 0.68 de 0.01 thr 0.00 to 7758 m
+  14.8   h 149 V 34.2 vs 21.1 pitch 42 bank 0 line on 5.19 kN q -1.2 nz 0.70 de 0.02 thr 0.00 to 7760 m
+  14.9   h 152 V 34.2 vs 21.0 pitch 42 bank 0 line on 5.17 kN q -0.2 nz 0.67 de 0.02 thr 0.00 to 7762 m
+  15.0   h 154 V 34.2 vs 21.0 pitch 42 bank 0 line on 5.19 kN q -0.8 nz 0.69 de 0.02 thr 0.00 to 7764 m
+  15.1   h 156 V 34.2 vs 20.9 pitch 42 bank 0 line on 5.18 kN q -0.1 nz 0.67 de 0.02 thr 0.00 to 7766 m
+  15.2   h 158 V 34.2 vs 20.9 pitch 42 bank 0 line on 5.21 kN q -1.5 nz 0.69 de 0.03 thr 0.00 to 7768 m
+  15.3   h 160 V 34.2 vs 20.9 pitch 42 bank 0 line on 5.21 kN q -1.0 nz 0.67 de 0.02 thr 0.00 to 7770 m
+  15.4   h 162 V 34.2 vs 20.9 pitch 42 bank 0 line on 5.23 kN q -1.4 nz 0.69 de 0.03 thr 0.00 to 7772 m
+  15.5   h 164 V 34.2 vs 20.8 pitch 42 bank 0 line on 5.23 kN q -0.6 nz 0.67 de 0.03 thr 0.00 to 7773 m
+  15.6   h 166 V 34.2 vs 20.8 pitch 42 bank 0 line on 5.26 kN q -0.6 nz 0.69 de 0.04 thr 0.00 to 7775 m
+  15.7   h 168 V 34.2 vs 20.8 pitch 42 bank -0 line on 5.26 kN q -0.1 nz 0.68 de 0.03 thr 0.00 to 7777 m
+  15.8   h 170 V 34.2 vs 20.8 pitch 42 bank 0 line on 5.29 kN q -0.7 nz 0.69 de 0.04 thr 0.00 to 7779 m
+  15.9   h 173 V 34.2 vs 20.7 pitch 42 bank -0 line on 5.30 kN q -0.4 nz 0.68 de 0.04 thr 0.00 to 7781 m
+  16.0   h 175 V 34.2 vs 20.7 pitch 41 bank -0 line on 5.33 kN q -0.4 nz 0.69 de 0.05 thr 0.00 to 7783 m
+  16.1   h 177 V 34.2 vs 20.7 pitch 41 bank -0 line on 5.34 kN q -0.3 nz 0.68 de 0.04 thr 0.00 to 7785 m
+  16.2   h 179 V 34.2 vs 20.7 pitch 41 bank -0 line on 5.36 kN q 0.4 nz 0.69 de 0.05 thr 0.00 to 7787 m
+  16.3   h 181 V 34.2 vs 20.6 pitch 41 bank -0 line on 5.37 kN q -0.2 nz 0.68 de 0.05 thr 0.00 to 7789 m
+  16.4   h 183 V 34.2 vs 20.6 pitch 41 bank -0 line on 5.40 kN q 0.4 nz 0.69 de 0.06 thr 0.00 to 7791 m
+  16.5   h 185 V 34.3 vs 20.6 pitch 41 bank -0 line on 5.41 kN q -0.2 nz 0.68 de 0.05 thr 0.00 to 7793 m
+  16.6   h 187 V 34.3 vs 20.5 pitch 41 bank -0 line on 5.44 kN q 0.5 nz 0.68 de 0.06 thr 0.00 to 7795 m
+  16.7   h 189 V 34.3 vs 20.5 pitch 41 bank -0 line on 5.45 kN q -0.0 nz 0.68 de 0.06 thr 0.00 to 7797 m
+  16.8   h 191 V 34.3 vs 20.5 pitch 41 bank -0 line on 5.47 kN q 0.6 nz 0.68 de 0.07 thr 0.00 to 7799 m
+  16.9   h 193 V 34.3 vs 20.4 pitch 41 bank -0 line on 5.49 kN q 0.1 nz 0.68 de 0.07 thr 0.00 to 7801 m
+  17.0   h 195 V 34.3 vs 20.4 pitch 41 bank -0 line on 5.51 kN q 0.4 nz 0.68 de 0.07 thr 0.00 to 7803 m
+  17.1   h 197 V 34.3 vs 20.4 pitch 41 bank -0 line on 5.53 kN q -0.0 nz 0.68 de 0.07 thr 0.00 to 7805 m
+  17.2   h 199 V 34.3 vs 20.3 pitch 41 bank -0 line on 5.55 kN q 0.2 nz 0.68 de 0.08 thr 0.00 to 7807 m
+  17.3   h 201 V 34.3 vs 20.3 pitch 41 bank -0 line on 5.57 kN q -0.2 nz 0.68 de 0.08 thr 0.00 to 7809 m
+  17.4   h 203 V 34.3 vs 20.3 pitch 41 bank -0 line on 5.59 kN q -0.0 nz 0.68 de 0.09 thr 0.00 to 7811 m
+  17.5   h 206 V 34.3 vs 20.3 pitch 41 bank -0 line on 5.61 kN q -0.5 nz 0.68 de 0.09 thr 0.00 to 7813 m
+  17.6   h 208 V 34.3 vs 20.2 pitch 41 bank -0 line on 5.63 kN q -0.3 nz 0.68 de 0.09 thr 0.00 to 7815 m
+  17.7   h 210 V 34.3 vs 20.2 pitch 41 bank -0 line on 5.66 kN q -0.7 nz 0.69 de 0.10 thr 0.00 to 7817 m
+  17.8   h 212 V 34.3 vs 20.1 pitch 41 bank -0 line on 5.68 kN q -0.3 nz 0.68 de 0.10 thr 0.00 to 7819 m
+  17.9   h 214 V 34.3 vs 20.1 pitch 41 bank -0 line on 5.70 kN q -0.4 nz 0.69 de 0.10 thr 0.00 to 7821 m
+  18.0   h 216 V 34.3 vs 20.1 pitch 41 bank -0 line on 5.72 kN q -0.3 nz 0.68 de 0.11 thr 0.00 to 7823 m
+  18.1   h 218 V 34.3 vs 20.0 pitch 41 bank -0 line on 5.74 kN q -0.3 nz 0.69 de 0.11 thr 0.00 to 7825 m
+  18.2   h 220 V 34.3 vs 20.0 pitch 41 bank -0 line on 5.77 kN q -0.6 nz 0.68 de 0.12 thr 0.00 to 7827 m
+  18.3   h 222 V 34.3 vs 20.0 pitch 41 bank -0 line on 5.79 kN q -0.6 nz 0.69 de 0.12 thr 0.00 to 7829 m
+  18.4   h 224 V 34.3 vs 19.9 pitch 41 bank -0 line on 5.81 kN q -0.6 nz 0.67 de 0.13 thr 0.00 to 7831 m
+  18.5   h 226 V 34.3 vs 19.9 pitch 41 bank -0 line on 5.83 kN q -0.5 nz 0.68 de 0.13 thr 0.00 to 7833 m
+  18.6   h 228 V 34.3 vs 19.8 pitch 41 bank -0 line on 5.84 kN q -0.6 nz 0.67 de 0.14 thr 0.00 to 7836 m
+  18.7   h 230 V 34.3 vs 19.8 pitch 41 bank -0 line on 5.87 kN q -0.5 nz 0.68 de 0.15 thr 0.00 to 7838 m
+  18.8   h 232 V 34.3 vs 19.7 pitch 41 bank -0 line on 5.88 kN q -0.5 nz 0.67 de 0.15 thr 0.00 to 7840 m
+  18.9   h 234 V 34.3 vs 19.7 pitch 40 bank -0 line on 5.91 kN q -0.6 nz 0.68 de 0.16 thr 0.00 to 7842 m
+  19.0   h 236 V 34.3 vs 19.6 pitch 40 bank -0 line on 5.93 kN q -0.8 nz 0.67 de 0.16 thr 0.00 to 7844 m
+  19.1   h 238 V 34.3 vs 19.6 pitch 40 bank -0 line on 5.95 kN q -0.9 nz 0.68 de 0.17 thr 0.00 to 7846 m
+  19.2   h 240 V 34.3 vs 19.5 pitch 40 bank -0 line on 5.96 kN q -1.1 nz 0.67 de 0.18 thr 0.00 to 7848 m
+  19.3   h 242 V 34.3 vs 19.5 pitch 40 bank -0 line on 5.98 kN q -1.0 nz 0.67 de 0.19 thr 0.00 to 7850 m
+  19.4   h 244 V 34.3 vs 19.4 pitch 40 bank -0 line on 5.99 kN q -1.1 nz 0.66 de 0.20 thr 0.00 to 7852 m
+  19.5   h 245 V 34.3 vs 19.4 pitch 40 bank -0 line on 6.01 kN q -0.9 nz 0.67 de 0.21 thr 0.00 to 7854 m
+  19.6   h 247 V 34.3 vs 19.3 pitch 40 bank -0 line on 6.02 kN q -1.0 nz 0.66 de 0.22 thr 0.00 to 7856 m
+  19.7   h 249 V 34.3 vs 19.2 pitch 40 bank -0 line on 6.03 kN q -0.8 nz 0.66 de 0.23 thr 0.00 to 7858 m
+  19.8   h 251 V 34.4 vs 19.2 pitch 40 bank -0 line on 6.05 kN q -1.0 nz 0.66 de 0.24 thr 0.00 to 7860 m
+  19.9   h 253 V 34.4 vs 19.1 pitch 40 bank -0 line on 6.07 kN q -1.0 nz 0.66 de 0.25 thr 0.00 to 7862 m
+  20.0   h 255 V 34.4 vs 19.0 pitch 39 bank -0 line on 6.08 kN q -1.3 nz 0.66 de 0.26 thr 0.00 to 7864 m
+  20.1   h 257 V 34.4 vs 18.9 pitch 39 bank -0 line on 6.10 kN q -1.5 nz 0.66 de 0.28 thr 0.00 to 7867 m
+  20.2   h 259 V 34.4 vs 18.9 pitch 39 bank -0 line on 6.11 kN q -2.0 nz 0.66 de 0.29 thr 0.00 to 7869 m
+  20.3   h 261 V 34.4 vs 18.8 pitch 39 bank -0 line on 6.12 kN q -2.2 nz 0.65 de 0.31 thr 0.00 to 7871 m
+  20.4   h 263 V 34.4 vs 18.7 pitch 39 bank -0 line on 6.11 kN q -2.5 nz 0.65 de 0.33 thr 0.00 to 7873 m
+  20.5   h 265 V 34.4 vs 18.6 pitch 38 bank -0 line on 6.11 kN q -2.4 nz 0.64 de 0.35 thr 0.00 to 7875 m
+  20.6   h 266 V 34.4 vs 18.5 pitch 38 bank -0 line on 6.09 kN q -2.3 nz 0.63 de 0.38 thr 0.00 to 7877 m
+  20.7   h 268 V 34.4 vs 18.4 pitch 38 bank -0 line on 6.08 kN q -2.2 nz 0.63 de 0.40 thr 0.00 to 7879 m
+  20.8   h 270 V 34.4 vs 18.2 pitch 38 bank -0 line on 6.06 kN q -2.1 nz 0.63 de 0.42 thr 0.00 to 7881 m
+  20.9   h 272 V 34.4 vs 18.1 pitch 38 bank -0 line on 6.05 kN q -2.1 nz 0.63 de 0.44 thr 0.00 to 7883 m
+  21.0   h 274 V 34.4 vs 18.0 pitch 37 bank -0 line on 6.03 kN q -2.1 nz 0.63 de 0.46 thr 0.00 to 7886 m
+  21.1   h 276 V 34.4 vs 17.9 pitch 37 bank -0 line on 6.02 kN q -2.2 nz 0.64 de 0.48 thr 0.00 to 7888 m
+  21.2   h 277 V 34.4 vs 17.8 pitch 37 bank -0 line on 6.01 kN q -2.1 nz 0.64 de 0.51 thr 0.00 to 7890 m
+  21.3   h 279 V 34.3 vs 17.7 pitch 37 bank -0 line on 6.00 kN q -1.9 nz 0.64 de 0.53 thr 0.00 to 7892 m
+  21.4   h 281 V 34.3 vs 17.5 pitch 37 bank -0 line on 5.98 kN q -1.6 nz 0.64 de 0.55 thr 0.00 to 7894 m
+  21.5   h 283 V 34.3 vs 17.4 pitch 36 bank -0 line on 5.98 kN q -1.3 nz 0.65 de 0.57 thr 0.00 to 7896 m
+  21.6   h 285 V 34.3 vs 17.3 pitch 36 bank -0 line on 5.98 kN q -1.2 nz 0.66 de 0.59 thr 0.00 to 7899 m
+  21.7   h 286 V 34.3 vs 17.2 pitch 36 bank -0 line on 6.00 kN q -1.1 nz 0.66 de 0.61 thr 0.00 to 7901 m
+  21.8   h 288 V 34.3 vs 17.1 pitch 36 bank -0 line on 6.01 kN q -1.0 nz 0.67 de 0.63 thr 0.00 to 7903 m
+  21.9   h 290 V 34.3 vs 17.0 pitch 36 bank -0 line on 6.03 kN q -0.9 nz 0.67 de 0.64 thr 0.00 to 7905 m
+  22.0   h 291 V 34.3 vs 16.9 pitch 36 bank -0 line on 6.05 kN q -0.8 nz 0.68 de 0.66 thr 0.00 to 7907 m
+  22.1   h 293 V 34.3 vs 16.8 pitch 36 bank -0 line on 6.07 kN q -0.7 nz 0.68 de 0.68 thr 0.00 to 7909 m
+  22.2   h 295 V 34.3 vs 16.7 pitch 36 bank -0 line on 6.09 kN q -0.7 nz 0.69 de 0.69 thr 0.00 to 7912 m
+  22.3   h 296 V 34.2 vs 16.6 pitch 36 bank -0 line on 6.11 kN q -0.7 nz 0.69 de 0.71 thr 0.00 to 7914 m
+  22.4   h 298 V 34.2 vs 16.5 pitch 36 bank -0 line on 6.13 kN q -0.8 nz 0.70 de 0.73 thr 0.00 to 7916 m
+  22.5   h 300 V 34.2 vs 16.5 pitch 36 bank -0 line on 6.15 kN q -0.8 nz 0.70 de 0.75 thr 0.00 to 7918 m
+  22.6   h 301 V 34.2 vs 16.4 pitch 35 bank -0 line on 6.17 kN q -0.8 nz 0.70 de 0.76 thr 0.00 to 7920 m
+  22.7   h 303 V 34.2 vs 16.3 pitch 35 bank -0 line on 6.18 kN q -0.8 nz 0.70 de 0.78 thr 0.00 to 7923 m
+  22.8   h 305 V 34.2 vs 16.2 pitch 35 bank -0 line on 6.18 kN q -0.7 nz 0.71 de 0.80 thr 0.00 to 7925 m
+  22.9   h 306 V 34.2 vs 16.1 pitch 35 bank -0 line on 6.17 kN q -0.9 nz 0.71 de 0.80 thr 0.00 to 7927 m
+  23.0   h 308 V 34.1 vs 16.0 pitch 35 bank -0 line on 6.16 kN q -1.2 nz 0.72 de 0.80 thr 0.00 to 7929 m
+  23.1   h 310 V 34.1 vs 16.0 pitch 35 bank -0 line on 6.15 kN q -1.7 nz 0.72 de 0.80 thr 0.00 to 7932 m
+  23.2   h 311 V 34.1 vs 15.9 pitch 35 bank -0 line on 6.18 kN q -2.2 nz 0.71 de 0.80 thr 0.00 to 7934 m
+  23.3   h 313 V 34.0 vs 15.7 pitch 34 bank -0 line on 6.19 kN q -2.6 nz 0.70 de 0.80 thr 0.00 to 7936 m
+  23.4   h 314 V 34.0 vs 15.6 pitch 34 bank -0 line on 6.16 kN q -2.9 nz 0.69 de 0.80 thr 0.00 to 7938 m
+  23.5   h 316 V 34.0 vs 15.5 pitch 34 bank -0 line on 6.15 kN q -2.9 nz 0.68 de 0.80 thr 0.00 to 7940 m
+  23.6   h 318 V 34.0 vs 15.3 pitch 34 bank -0 line on 6.15 kN q -2.9 nz 0.67 de 0.80 thr 0.00 to 7943 m
+  23.7   h 319 V 34.0 vs 15.2 pitch 33 bank -0 line on 6.15 kN q -2.7 nz 0.66 de 0.80 thr 0.00 to 7945 m
+  23.8   h 321 V 33.9 vs 15.0 pitch 33 bank -0 line on 6.14 kN q -2.7 nz 0.66 de 0.80 thr 0.00 to 7947 m
+  23.9   h 322 V 33.9 vs 14.9 pitch 33 bank -0 line on 6.15 kN q -2.7 nz 0.65 de 0.80 thr 0.00 to 7949 m
+  24.0   h 324 V 33.9 vs 14.7 pitch 33 bank -0 line on 6.15 kN q -2.8 nz 0.65 de 0.80 thr 0.00 to 7952 m
+  24.1   h 325 V 33.9 vs 14.5 pitch 32 bank -0 line on 6.15 kN q -3.0 nz 0.65 de 0.80 thr 0.00 to 7954 m
+  24.2   h 327 V 33.9 vs 14.4 pitch 32 bank -0 line on 6.15 kN q -3.2 nz 0.65 de 0.80 thr 0.00 to 7956 m
+  24.3   h 328 V 33.9 vs 14.2 pitch 32 bank -0 line on 6.14 kN q -3.4 nz 0.65 de 0.80 thr 0.00 to 7958 m
+  24.4   h 329 V 33.9 vs 14.0 pitch 31 bank -0 line on 6.14 kN q -3.5 nz 0.65 de 0.80 thr 0.00 to 7961 m
+  24.5   h 331 V 33.9 vs 13.9 pitch 31 bank -0 line on 6.12 kN q -3.5 nz 0.64 de 0.80 thr 0.00 to 7963 m
+  24.6   h 332 V 33.9 vs 13.7 pitch 31 bank -0 line on 6.11 kN q -3.4 nz 0.64 de 0.80 thr 0.00 to 7965 m
+  24.7   h 334 V 33.9 vs 13.5 pitch 30 bank -0 line on 6.09 kN q -3.3 nz 0.64 de 0.80 thr 0.00 to 7968 m
+  24.8   h 335 V 34.0 vs 13.4 pitch 30 bank -0 line on 6.08 kN q -3.2 nz 0.65 de 0.80 thr 0.00 to 7970 m
+  24.9   h 336 V 34.0 vs 13.2 pitch 30 bank -0 line on 6.06 kN q -3.1 nz 0.65 de 0.80 thr 0.00 to 7972 m
+  25.0   h 338 V 34.0 vs 13.0 pitch 29 bank -0 line on 6.05 kN q -3.1 nz 0.66 de 0.80 thr 0.00 to 7975 m
+  25.1   h 339 V 34.0 vs 12.9 pitch 29 bank -0 line on 6.04 kN q -3.0 nz 0.66 de 0.80 thr 0.00 to 7977 m
+  25.2   h 340 V 34.1 vs 12.7 pitch 29 bank -0 line on 6.02 kN q -3.0 nz 0.67 de 0.80 thr 0.00 to 7979 m
+  25.3   h 341 V 34.1 vs 12.6 pitch 28 bank -0 line on 6.01 kN q -3.0 nz 0.67 de 0.80 thr 0.00 to 7982 m
+  25.4   h 343 V 34.1 vs 12.4 pitch 28 bank -0 line on 5.99 kN q -3.0 nz 0.68 de 0.80 thr 0.00 to 7984 m
+  25.5   h 344 V 34.2 vs 12.3 pitch 28 bank -0 line on 5.97 kN q -3.0 nz 0.68 de 0.80 thr 0.00 to 7986 m
+  25.6   h 345 V 34.2 vs 12.1 pitch 27 bank -0 line on 5.95 kN q -3.0 nz 0.69 de 0.80 thr 0.00 to 7989 m
+  25.7   h 346 V 34.2 vs 12.0 pitch 27 bank -0 line on 5.93 kN q -2.9 nz 0.70 de 0.80 thr 0.00 to 7991 m
+  25.8   h 348 V 34.3 vs 11.8 pitch 27 bank -0 line on 5.90 kN q -2.8 nz 0.70 de 0.80 thr 0.00 to 7993 m
+  25.9   h 349 V 34.3 vs 11.7 pitch 27 bank -0 line on 5.88 kN q -2.7 nz 0.71 de 0.80 thr 0.00 to 7996 m
+  26.0   h 350 V 34.3 vs 11.6 pitch 26 bank -0 line on 5.86 kN q -2.6 nz 0.71 de 0.80 thr 0.00 to 7998 m
+  26.1   h 351 V 34.4 vs 11.4 pitch 26 bank -0 line on 5.83 kN q -2.5 nz 0.72 de 0.80 thr 0.00 to 8001 m
+  26.2   h 352 V 34.4 vs 11.3 pitch 26 bank -0 line on 5.81 kN q -2.5 nz 0.73 de 0.80 thr 0.00 to 8003 m
+  26.3   h 353 V 34.4 vs 11.2 pitch 26 bank -0 line on 5.79 kN q -2.4 nz 0.73 de 0.80 thr 0.00 to 8005 m
+  26.4   h 355 V 34.5 vs 11.1 pitch 25 bank -0 line on 5.76 kN q -2.4 nz 0.74 de 0.80 thr 0.00 to 8008 m
+  26.5   h 356 V 34.5 vs 11.0 pitch 25 bank -0 line on 5.74 kN q -2.4 nz 0.75 de 0.80 thr 0.00 to 8010 m
+  26.6   h 357 V 34.5 vs 10.8 pitch 25 bank -0 line on 5.71 kN q -2.4 nz 0.75 de 0.80 thr 0.00 to 8013 m
+  26.7   h 358 V 34.6 vs 10.7 pitch 25 bank -0 line on 5.68 kN q -2.3 nz 0.76 de 0.80 thr 0.00 to 8015 m
+  26.8   h 359 V 34.6 vs 10.6 pitch 24 bank -0 line on 5.66 kN q -2.3 nz 0.76 de 0.80 thr 0.00 to 8018 m
+  26.9   h 360 V 34.6 vs 10.5 pitch 24 bank -0 line on 5.63 kN q -2.2 nz 0.76 de 0.80 thr 0.00 to 8020 m
+  27.0   h 361 V 34.6 vs 10.4 pitch 24 bank -0 line on 5.60 kN q -2.2 nz 0.77 de 0.80 thr 0.00 to 8022 m
+  27.1   h 362 V 34.7 vs 10.3 pitch 24 bank -0 line on 5.54 kN q -2.1 nz 0.77 de 0.80 thr 0.00 to 8025 m
+  27.2   h 363 V 34.7 vs 10.2 pitch 24 bank -0 line on 5.47 kN q -2.1 nz 0.78 de 0.80 thr 0.00 to 8027 m
+  27.3   h 364 V 34.7 vs 10.1 pitch 23 bank -0 line on 5.40 kN q -1.9 nz 0.79 de 0.80 thr 0.00 to 8030 m
+  27.4   h 365 V 34.7 vs 10.0 pitch 23 bank -0 line on 5.31 kN q -1.7 nz 0.80 de 0.80 thr 0.00 to 8032 m
+  27.5   h 366 V 34.7 vs 9.9 pitch 23 bank -0 line on 5.23 kN q -1.5 nz 0.81 de 0.80 thr 0.00 to 8035 m
+  27.6   h 367 V 34.6 vs 9.8 pitch 23 bank -0 line on 5.15 kN q -1.2 nz 0.82 de 0.80 thr 0.00 to 8037 m
+  27.7   h 368 V 34.6 vs 9.8 pitch 23 bank -0 line on 5.08 kN q -1.0 nz 0.83 de 0.80 thr 0.00 to 8040 m
+  27.8   h 369 V 34.6 vs 9.7 pitch 23 bank -0 line on 5.01 kN q -0.9 nz 0.84 de 0.80 thr 0.00 to 8042 m
+  27.9   h 370 V 34.5 vs 9.6 pitch 23 bank -0 line on 4.95 kN q -0.8 nz 0.85 de 0.80 thr 0.00 to 8045 m
+  28.0   h 371 V 34.5 vs 9.6 pitch 23 bank -0 line on 4.90 kN q -0.8 nz 0.86 de 0.80 thr 0.00 to 8047 m
+  28.1   h 372 V 34.4 vs 9.5 pitch 22 bank -0 line on 4.84 kN q -0.9 nz 0.86 de 0.80 thr 0.00 to 8050 m
+  28.2   h 373 V 34.4 vs 9.4 pitch 22 bank -0 line on 4.79 kN q -1.0 nz 0.86 de 0.80 thr 0.00 to 8052 m
+  28.3   h 374 V 34.3 vs 9.4 pitch 22 bank -0 line on 4.74 kN q -1.0 nz 0.86 de 0.80 thr 0.00 to 8055 m
+  28.4   h 375 V 34.2 vs 9.3 pitch 22 bank -1 line on 4.68 kN q -1.0 nz 0.86 de 0.80 thr 0.00 to 8057 m
+  28.5   h 376 V 34.1 vs 9.2 pitch 22 bank -1 line on 4.63 kN q -1.0 nz 0.86 de 0.80 thr 0.00 to 8059 m
+  28.6   h 377 V 34.0 vs 9.1 pitch 22 bank -1 line on 4.58 kN q -0.9 nz 0.86 de 0.80 thr 0.00 to 8062 m
+  28.7   h 378 V 34.0 vs 9.0 pitch 22 bank -1 line on 4.52 kN q -0.8 nz 0.85 de 0.80 thr 0.00 to 8064 m
+  28.8   h 379 V 33.9 vs 8.9 pitch 22 bank -1 line on 4.47 kN q -0.7 nz 0.85 de 0.80 thr 0.00 to 8067 m
+  28.9   h 380 V 33.8 vs 8.8 pitch 22 bank -1 line on 4.42 kN q -0.7 nz 0.85 de 0.80 thr 0.00 to 8069 m
+  29.0   h 381 V 33.7 vs 8.7 pitch 22 bank -1 line on 4.37 kN q -0.7 nz 0.84 de 0.80 thr 0.00 to 8072 m
+  29.1   h 381 V 33.5 vs 8.5 pitch 22 bank -1 line on 4.32 kN q -0.4 nz 0.83 de 0.80 thr 0.00 to 8074 m
+  29.2   h 382 V 33.4 vs 8.3 pitch 22 bank -2 line on 4.24 kN q 0.2 nz 0.79 de 0.80 thr 0.00 to 8076 m
+  29.3   h 383 V 33.3 vs 8.1 pitch 22 bank -3 line on 4.13 kN q 1.0 nz 0.74 de 0.80 thr 0.00 to 8079 m
+  29.4   h 384 V 33.2 vs 7.7 pitch 22 bank -5 line on 3.93 kN q 4.5 nz 0.69 de 0.80 thr 0.00 to 8081 m
+  29.5   h 385 V 33.0 vs 7.4 pitch 23 bank -7 line on 3.71 kN q 7.9 nz 0.68 de 0.75 thr 0.00 to 8084 m
+  29.6   h 385 V 32.8 vs 7.0 pitch 23 bank -9 line on 3.41 kN q 2.7 nz 0.62 de 0.70 thr 0.00 to 8086 m
+  29.7   h 386 V 32.5 vs 6.4 pitch 23 bank -11 line on 3.07 kN q -7.7 nz 0.52 de 0.70 thr 0.00 to 8088 m
+  29.8   h 387 V 32.2 vs 5.8 pitch 21 bank -13 line on 2.79 kN q -19.4 nz 0.45 de 0.76 thr 0.00 to 8091 m
+  29.9   h 387 V 31.9 vs 5.1 pitch 19 bank -16 line on 2.58 kN q -30.7 nz 0.42 de 0.80 thr 0.00 to 8093 m
+  30.0   h 388 V 31.6 vs 4.4 pitch 15 bank -20 line on 2.41 kN q -38.3 nz 0.40 de 0.80 thr 0.00 to 8096 m
+  30.1   h 388 V 31.3 vs 3.7 pitch 11 bank -23 line on 2.24 kN q -47.1 nz 0.38 de 0.80 thr 0.00 to 8098 m
+  30.2   h 389 V 31.1 vs 3.0 pitch 6 bank -27 line on 2.09 kN q -52.7 nz 0.37 de 0.80 thr 0.00 to 8100 m
+  30.3   h 389 V 30.8 vs 2.2 pitch 0 bank -30 line on 1.97 kN q -55.8 nz 0.35 de 0.80 thr 0.00 to 8103 m
+  30.4   h 389 V 30.6 vs 1.3 pitch -5 bank -33 line on 1.87 kN q -53.8 nz 0.35 de 0.80 thr 0.00 to 8105 m
+  30.5   h 389 V 30.4 vs 0.5 pitch -11 bank -36 line on 1.76 kN q -53.5 nz 0.35 de 0.80 thr 0.00 to 8108 m
+  30.6   h 389 V 30.3 vs -0.4 pitch -16 bank -39 line on 1.64 kN q -53.1 nz 0.37 de 0.80 thr 0.00 to 8110 m
+  30.7   h 389 V 30.1 vs -1.3 pitch -21 bank -41 line on 1.50 kN q -48.7 nz 0.39 de 0.80 thr 0.00 to 8113 m
+  30.8   h 389 V 30.0 vs -2.3 pitch -25 bank -42 line on 1.37 kN q -42.6 nz 0.42 de 0.80 thr 0.00 to 8115 m
+  30.9   h 389 V 29.9 vs -3.2 pitch -30 bank -43 line on 1.23 kN q -40.9 nz 0.46 de 0.80 thr 0.00 to 8117 m
+  31.0   h 388 V 29.9 vs -4.2 pitch -34 bank -43 line on 1.08 kN q -39.2 nz 0.51 de 0.80 thr 0.00 to 8120 m
+  31.1   h 388 V 29.8 vs -5.1 pitch -37 bank -43 line on 0.95 kN q -36.0 nz 0.55 de 0.80 thr 0.00 to 8123 m
+  31.2   h 387 V 29.8 vs -6.1 pitch -41 bank -42 line on 0.81 kN q -33.6 nz 0.59 de 0.80 thr 0.00 to 8125 m
+  31.3   h 387 V 29.8 vs -7.1 pitch -44 bank -41 line on 0.66 kN q -34.5 nz 0.62 de 0.80 thr 0.00 to 8128 m
+  31.4   h 386 V 29.8 vs -8.1 pitch -48 bank -39 line on 0.50 kN q -33.7 nz 0.64 de 0.80 thr 0.00 to 8130 m
+  31.5   h 385 V 29.9 vs -9.1 pitch -51 bank -37 line on 0.31 kN q -31.0 nz 0.66 de 0.80 thr 0.00 to 8133 m
+  31.6   h 384 V 29.9 vs -10.1 pitch -54 bank -35 line on 0.11 kN q -29.9 nz 0.67 de 0.80 thr 0.00 to 8135 m
+  31.7   h 383 V 30.0 vs -11.1 pitch -57 bank -33 line on 0.00 kN q -29.6 nz 0.67 de 0.80 thr 0.00 to 8138 m
+  31.8   h 382 V 30.2 vs -12.1 pitch -60 bank -30 line on 0.00 kN q -27.6 nz 0.67 de 0.80 thr 0.00 to 8140 m
+  31.9   h 381 V 30.3 vs -13.1 pitch -62 bank -28 line on 0.00 kN q -25.2 nz 0.69 de 0.80 thr 0.00 to 8143 m
+  32.0   h 379 V 30.6 vs -14.2 pitch -65 bank -25 line on 0.00 kN q -24.9 nz 0.73 de 0.80 thr 0.00 to 8146 m
+  32.1   h 378 V 30.8 vs -15.3 pitch -67 bank -23 line on 0.00 kN q -24.0 nz 0.77 de 0.80 thr 0.00 to 8148 m
+  32.2   h 376 V 31.1 vs -16.4 pitch -70 bank -20 line on 0.00 kN q -22.8 nz 0.80 de 0.80 thr 0.00 to 8151 m
+  32.3   h 375 V 31.5 vs -17.5 pitch -72 bank -18 line on 0.00 kN q -22.0 nz 0.83 de 0.80 thr 0.00 to 8153 m
+  32.4 RELEASED 374 m (the top of the launch (the back-release: the line 70° up)), line max 6.19 kN
+  32.4   h 373 V 31.9 vs -18.6 pitch -74 bank -16 line off q -21.8 nz 0.87 de 0.80 thr 0.00 to 8156 m
+  32.5   h 371 V 32.3 vs -19.8 pitch -76 bank -14 line off q -20.7 nz 0.92 de 0.80 thr 0.00 to 8158 m
+  32.6   h 369 V 32.7 vs -20.9 pitch -78 bank -12 line off q -21.3 nz 0.97 de 0.80 thr 0.00 to 8161 m
+  32.7   h 367 V 33.2 vs -22.0 pitch -80 bank -10 line off q -19.5 nz 1.01 de 0.80 thr 0.00 to 8163 m
+  32.8   h 364 V 33.7 vs -23.1 pitch -82 bank -8 line off q -20.0 nz 1.06 de 0.80 thr 0.00 to 8166 m
+  32.9   h 362 V 34.1 vs -24.2 pitch -84 bank -6 line off q -18.7 nz 1.09 de 0.80 thr 0.00 to 8168 m
+  33.0   h 360 V 34.6 vs -25.4 pitch -86 bank -4 line off q -16.2 nz 1.11 de 0.80 thr 0.00 to 8171 m
+  33.1   h 357 V 35.1 vs -26.5 pitch -87 bank -3 line off q -14.4 nz 1.12 de 0.80 thr 0.00 to 8173 m
+  33.2   h 354 V 35.5 vs -27.5 pitch -89 bank -1 line off q -11.0 nz 1.14 de 0.80 thr 0.00 to 8175 m
+  33.3   h 351 V 35.9 vs -28.5 pitch -89 bank 1 line off q 7.9 nz 1.17 de 0.80 thr 0.00 to 8177 m
+  33.4   h 349 V 36.2 vs -29.5 pitch -87 bank 2 line off q 12.7 nz 1.23 de 0.80 thr 0.00 to 8179 m
+  33.5   h 345 V 36.5 vs -30.5 pitch -86 bank 3 line off q 10.7 nz 1.29 de 0.80 thr 0.00 to 8181 m
+  33.6   h 342 V 36.8 vs -31.5 pitch -86 bank 4 line off q 5.6 nz 1.34 de 0.80 thr 0.00 to 8183 m
+  33.7   h 339 V 37.1 vs -32.4 pitch -85 bank 5 line off q 1.8 nz 1.38 de 0.80 thr 0.00 to 8185 m
+  33.8   h 336 V 37.4 vs -33.4 pitch -85 bank 4 line off q -5.3 nz 1.41 de 0.80 thr 0.00 to 8187 m
+  33.9   h 332 V 37.7 vs -34.3 pitch -86 bank 4 line off q -9.1 nz 1.43 de 0.80 thr 0.00 to 8188 m
+  34.0   h 329 V 38.0 vs -35.1 pitch -87 bank 3 line off q -6.4 nz 1.46 de 0.80 thr 0.00 to 8189 m
+  34.1   h 325 V 38.3 vs -36.0 pitch -87 bank 1 line off q 14.2 nz 1.51 de 0.80 thr 0.00 to 8191 m
+  34.2   h 321 V 38.6 vs -36.7 pitch -84 bank 0 line off q 29.9 nz 1.58 de 0.80 thr 0.00 to 8192 m
+  34.3   h 318 V 38.8 vs -37.3 pitch -81 bank -1 line off q 34.4 nz 1.68 de 0.80 thr 0.00 to 8193 m
+  34.4 PHASE GLIDE agl 315 V 38.9
+  34.4   h 314 V 39.0 vs -37.8 pitch -77 bank -3 line off q 34.2 nz 1.79 de 0.73 thr 0.00 GLIDE to 8193 m
+  34.5   h 310 V 39.1 vs -38.2 pitch -74 bank -4 line off q 24.6 nz 1.90 de 0.60 thr 0.00 GLIDE to 8194 m
+  34.6   h 306 V 39.2 vs -38.5 pitch -73 bank -5 line off q 5.4 nz 1.96 de 0.47 thr 0.00 GLIDE to 8194 m
+  34.7   h 302 V 39.5 vs -38.9 pitch -73 bank -5 line off q -10.7 nz 1.95 de 0.34 thr 0.00 GLIDE to 8194 m
+  34.8   h 298 V 40.0 vs -39.4 pitch -76 bank -3 line off q -26.6 nz 2.14 de 0.29 thr 0.00 GLIDE to 8194 m
+  34.9   h 294 V 40.7 vs -40.0 pitch -78 bank -2 line off q -16.8 nz 2.33 de 0.35 thr 0.00 GLIDE to 8194 m
+  35.0   h 290 V 41.6 vs -40.6 pitch -79 bank -1 line off q -4.8 nz 2.26 de 0.35 thr 0.00 GLIDE to 8193 m
+  35.1   h 286 V 42.4 vs -41.2 pitch -78 bank 1 line off q 8.9 nz 2.11 de 0.35 thr 0.00 GLIDE to 8193 m
+  35.2   h 282 V 43.3 vs -41.8 pitch -77 bank 1 line off q 19.5 nz 1.95 de 0.33 thr 0.00 GLIDE to 8192 m
+  35.3   h 278 V 44.1 vs -42.1 pitch -74 bank 2 line off q 28.2 nz 2.07 de 0.20 thr 0.00 GLIDE to 8191 m
+  35.4   h 274 V 44.9 vs -42.5 pitch -72 bank -0 line off q 10.7 nz 2.14 de 0.13 thr 0.00 GLIDE to 8189 m
+  35.5   h 269 V 45.7 vs -42.7 pitch -71 bank -0 line off q 8.7 nz 2.17 de 0.26 thr 0.00 GLIDE to 8188 m
+  35.6   h 265 V 46.5 vs -43.0 pitch -70 bank 0 line off q 17.2 nz 2.01 de 0.33 thr 0.00 GLIDE to 8186 m
+  35.7   h 261 V 47.3 vs -43.1 pitch -68 bank 1 line off q 16.3 nz 2.10 de 0.32 thr 0.00 GLIDE to 8184 m
+  35.8   h 257 V 48.0 vs -43.4 pitch -65 bank -2 line off q 21.9 nz 1.95 de 0.22 thr 0.00 GLIDE to 8183 m
+  35.9   h 252 V 48.7 vs -43.1 pitch -63 bank -1 line off q 8.4 nz 2.34 de 0.24 thr 0.00 GLIDE to 8180 m
+  36.0   h 248 V 49.4 vs -43.2 pitch -61 bank -0 line off q 7.5 nz 2.02 de 0.26 thr 0.00 GLIDE to 8178 m
+  36.1   h 244 V 50.0 vs -43.2 pitch -61 bank 1 line off q 13.5 nz 1.95 de 0.35 thr 0.00 GLIDE to 8176 m
+  36.2   h 240 V 50.7 vs -43.1 pitch -57 bank -2 line off q 45.2 nz 1.87 de 0.31 thr 0.00 GLIDE to 8173 m
+  36.3 BREAK x1 (total 1) agl 235.4 V 51.2 gPeak 1.3 first {"beam":176,"cls":"wing","t":38.30491666665797,"seam":"bond","grp":-1,"how":"tension"}
+  36.3   h 235 V 51.2 vs -42.7 pitch -54 bank -1 line off q 23.0 nz 2.20 de 0.17 thr 0.00 GLIDE to 8170 m
+       first break beam 176 cap tension 44.57 kN, compression 67.89 kN
+  36.3 CRASHED: a wing member broke at 38.31666666665836
+END ls4 winch: phase GLIDE, outcome null; at HOME (258 m from its centre), surface 5, wet ?; breaks 1, yields 0, crashed true (a wing member broke), gPeak 1.3; glider Jolene AFB 02/20 ; landing -; phases CLIMB>GLIDE
