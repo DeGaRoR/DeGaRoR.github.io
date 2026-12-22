@@ -1,1 +1,21 @@
-DONE 2026-12-22T16:27:58Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+DONE 2026-12-22T16:32:48Z. reds-ws189-walk-b (* A0 REDS) ref 903e53373: ci/reds-bis/walk189.sh as given, its own worktree; WS-189's diff (8dec759d6..edcf26ae4, 252 lines) applied with git apply -3 on each commit, built uncommitted, _obstacle_check.js run. Files: reds-ws189-walk-b/{walk.txt, obst_<sha>.log, apply_<sha>.log}. Every patch applied CLEANLY (all apply logs: 'Applied patch ... cleanly'). walk.txt ends 'END 0'.
+Run by WORKER-10 itself (no helper: all 5 spawns used), side by side with walk-a; started once walk-a was inside its first obstacle check (the script writes the fixed /tmp/ws189.patch at its start).
+
+commit | GATE OBSTACLE | the beam row | the wall row | subject
+13096de6a | PASS | ok | ok | hp-test-3: merge a0-remote-gpu-2 (7da6c778c)
+612192425 | PASS | ok | ok | hp-test-3: merge width-1-3 (fe7c6c7bc, STOL record re-taken)
+7a4bed598 | PASS | ok | ok | hp-test-3: merge a0-sound-lab-1 (b9c44f56b)
+90a50484c | FAIL | FAIL | ok | hp-test-3: merge engrows-1 (9aaa36142, WS-425/426; its STOL floats record supers
+45573ee66 | FAIL | FAIL | ok | hp-test-3: merge reds-hp3-1 (f020d5a3b: DMGFABRIC re-pinned to AEROSTEP with its
+
+THE STEP: the beam row is ok through 7a4bed598 (merge a0-sound-lab-1) and FAILs from 90a50484c (hp-test-3: merge engrows-1 (9aaa36142, WS-425/426)) on, and again at 45573ee66. The FAIL row, word for word: FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0)
+
+== walk.txt, whole ==
+patch 252 lines, start 16:09:45
+13096de6a exit 0 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.49 m/s into / off the wall; along its face 0.  ok beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)  | hp-test-3: merge a0-remote-gpu-2 (7da6c778c)
+612192425 exit 0 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.49 m/s into / off the wall; along its face 0.  ok beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)  | hp-test-3: merge width-1-3 (fe7c6c7bc, STOL record re-taken)
+7a4bed598 exit 0 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.49 m/s into / off the wall; along its face 0.  ok beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)  | hp-test-3: merge a0-sound-lab-1 (b9c44f56b)
+90a50484c exit 1 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.49 m/s into / off the wall; along its face 0.  FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0)  | hp-test-3: merge engrows-1 (9aaa36142, WS-425/426; its STOL floats record supers
+45573ee66 exit 1 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.49 m/s into / off the wall; along its face 0.  FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0)  | hp-test-3: merge reds-hp3-1 (f020d5a3b: DMGFABRIC re-pinned to AEROSTEP with its
+done 16:27:24
+END 0
