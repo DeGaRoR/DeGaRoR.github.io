@@ -1,4 +1,4 @@
-PARTIAL (0/52 gates finished) - cards-m3a, master 8dec759d. Rows (gate or shard): 1 SKIPPED-BROWSER, 52 NO
+PARTIAL (1/52 gates finished) - cards-m3a, master 8dec759d. Rows (gate or shard): 1 SKIPPED-BROWSER, 51 NO VERDICT, 1 PASS
 
 CARDS           | SKIPPED-BROWSER (taken out of the run: launches Chromium)
 PLANELISTS      | NO VERDICT (not finished yet)
@@ -39,7 +39,7 @@ LIVERYSET       | NO VERDICT (not finished yet)
 CLIP            | NO VERDICT (not finished yet)
 FIN             | NO VERDICT (not finished yet)
 GEOPARITY       | NO VERDICT (not finished yet)
-STOL            | NO VERDICT (not finished yet)
+STOL            | PASS
 DESIGNCHECK     | NO VERDICT (not finished yet)
 LOAD            | NO VERDICT (not finished yet)
 FLEX            | NO VERDICT (not finished yet)
@@ -55,11 +55,12 @@ WS156           | NO VERDICT (not finished yet)
 COOL            | NO VERDICT (not finished yet)
 
 == every GATE line, word for word
-
+GATE STOL: PASS
 
 == every FAIL row, word for word, by gate
 
 == totals
   SKIPPED-BROWSER: 1
-  NO: 52
-  by gate (53 incl. CARDS): 1 SKIPPED-BROWSER, 52 NO VERDICT
+  NO VERDICT: 51
+  PASS: 1
+  by gate (53 incl. CARDS): 1 SKIPPED-BROWSER, 51 NO VERDICT, 1 PASS
