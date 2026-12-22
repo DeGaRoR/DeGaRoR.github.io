@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T20:58:08Z (UTC)
+- updated: 2026-12-22T21:07:07Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
@@ -63,6 +63,7 @@
 - reds-hp4g-1 (from * A0 REDS): A a295de80 = AUDIO FAIL, OBSTACLE FAIL, MICRO FAIL; master = AUDIO PASS, OBSTACLE FAIL, MICRO FAIL; GARAGETAPS SKIPPED-BROWSER. Only on A: AUDIO NUMBERS. out: claude/ci-results-reds-hp4g-1
 
 ## Declined / skipped by rule
+- cards-br (claude/a0-dc3-v3 123b8cd79) and cards-brm (master 8dec759d6), from A0 Integration (also sent to WORKER-10), --only=CARDS,DMGCERTCOST,DMGDETERMINISM,DMGGLASS: DECLINED here. All four launch Chromium (CARDS's D part, DMGCERTCOST through page_rig.js, DMGDETERMINISM / DMGGLASS through playwright), and this worker is node only by the user's rule. I pushed no results branch, so claude/ci-results-cards-br / -brm stay free for WORKER-10. (CARDS's node part alone, --no-browser, can run here if asked; it is in the planes-ws518 rounds.)
 - rufuspage-1 (from * Pilot, master 8dec759d6: `node tools/_pilotpage_check.js --only=cabin_expert --keep`): DECLINED. GATE PILOTPAGE flies the game in a real browser page (Chrome); this worker is node only by the user's rule (no browser gates). It needs the PC's box or a session that may run Chrome.
 - cockpitfix-stills (from A0 Integration's cockpit fork, claude/a0-cockpit-fix): DECLINED, not run: plane_shot.js Chromium stills; NODE ONLY. (A note is on claude/ci-results-cockpitfix-stills; one is also on claude/ci-results-agleg-shots and claude/ci-results-reds-hp3-build.)
 - reds-hp3-build (REDS later agreed: built on the box, nothing more needed) (from * A0 REDS, cb95d0f8a: build, then commit the five built files and push them to a new branch claude/reds-hp3-built): DECLINED, not run. WORKER-9's standing rules: "Never commit or push built files" (a [build] here is only for gates). A (built) commit needs a session allowed to make one (A0, or the box once the card hold lifts). Nothing was built or pushed for it. REDS' later note (the ref is now on origin) does not change this: the reason is the built-files commit, not the missing ref.
