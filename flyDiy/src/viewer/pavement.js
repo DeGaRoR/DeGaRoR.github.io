@@ -3258,7 +3258,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // state but 1 of its 24 views ran before an edge artifact stopped it; nothing visible may change under 'auto' unproven).
   // `dist`: the distance the last compose used
   const ROADLOD = { near: 450, auto: 450, dist: 450, move: 40, every: 15, timing: false, CH: 32, GAP: 1.6, room: 600000, set: new Set(), tris: 0, full: 0, composed: 0, sent: 0, ms: 0,
-    cull: { on: true, margin: 35 * Math.PI / 180, turn: 10 * Math.PI / 180, mode: 'compact', keepR: 150, yaw: 0, half: 0, dn: 0, cut: 0, kept: 0 } };   // ROAD-CULL (roadLodTick)   // room: indices kept free for the near part; sent: indices sent since the load
+    cull: { on: true, margin: 35 * Math.PI / 180, turn: 10 * Math.PI / 180, mode: 'compact', pitchPad: 10 * Math.PI / 180, keepR: 150, yaw: 0, half: 0, dn: 0, cut: 0, kept: 0 } };   // ROAD-CULL (roadLodTick)   // room: indices kept free for the near part; sent: indices sent since the load
   // roadLod: the mesh REGISTERED at the merge (cheap); its far index is built only the first time the LOD turns on (roadLodBuild),
   // so nothing is held while the roads are FULL (Assist 13 Dec: +15.7 MB arrayBuffers under 'auto' = FULL, the 1060's memory)
   function roadLod(THREE, g) {
@@ -3305,26 +3305,30 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     // ROAD-CULL (Perf Lead 22 Dec, WS-298): the far index held EVERY road of the island - on the 1060 at Plateau w15 (Retro, 1920x1080,
     // eye ~375 m) 1.85 M of the frame's 7.3 M triangles were roads, and 1.76 M of them (95 %) outside the view, mostly 4-16 km off: one
     // merged mesh, so three.js can cull none of it. With `cam`, a far chunk stays only inside a WEDGE of bearings round the camera's
-    // heading - half the wider field of view + ROADLOD.cull.margin, by the chunk's own angular radius - or inside the nadir disc (below);
-    // the near chunks (< D) always. A pitch never cuts more: looking down only widens the disc. The other cameras: the lakes' mirror
+    // heading - the bearings the view's corners span + ROADLOD.cull.margin, by the chunk's own angular radius (below) - or within keepR;
+    // the near chunks (< D) always. A pitch never cuts more: looking down only widens the wedge, to all of it at the nadir. The other cameras: the lakes' mirror
     // leaves road:merged out (water.js MIR_FLAT), the roads cast no shadow, the one CubeCamera (app.js) sees 100 m - inside the near ring.
     // The heading and the pitch are read EVERY frame: a turn (or a pitch) past cull.turn composes at once (a snap to the view behind included), before the frame draws.
     // The index is then COMPACT (the kept far chunks, then the near ones), sent whole up to its end. cull.on = false: the old layout.
     const C = ROADLOD.cull, useC = !!(C && C.on && cam && cam.isPerspectiveCamera);
-    // THE NADIR DISC: looking down, ground BEHIND the heading's bearing is in view (from 3 km, straight down, all round): a far chunk is also
-    // kept while its horizontal distance is under keepR + its depth below the eye x tan(the pitch down + half the vertical field + margin),
-    // up to 89 deg (all of it, at the nadir). The wedge's half takes the WIDER of the two fields (a roll, a portrait phone).
+    // THE WEDGE BY THE FRUSTUM'S OWN CORNERS (k14, the 1060's ground views: the first cut kept a 'nadir disc' of depth x tan(pitch + field +
+    // margin) - from a strip on high ground over valley roads that kept half the island). The bearings the view spans are those of its
+    // corners: a corner (t, -t, -1) of a square frustum of the WIDER half-field t (a roll, a portrait phone), pitched down by p (+ pitchPad,
+    // a quick nod's margin), points at a horizontal bearing of atan(t / (cos p - t sin p)) off the heading - wider as the bottom edge nears
+    // the nadir, and when cos p - t sin p reaches ~0 the ground behind is in view: then nothing is cut (3 km up looking down keeps it all).
+    // The wedge = that + margin; a pitch never cuts more (the bound only widens as the view tips down).
     let yaw = 0, half = Math.PI, dn = 0, turned = false;
     if (useC) {
       cam.updateMatrixWorld(); const m = cam.matrixWorld.elements; yaw = Math.atan2(-m[8], -m[10]);
-      const tv = Math.tan(cam.fov * Math.PI / 360) / (cam.zoom || 1); half = Math.atan(tv * Math.max(1, cam.aspect)) + C.margin;
-      dn = Math.asin(Math.max(-1, Math.min(1, m[9]))) + Math.atan(tv) + C.margin;
+      const t = Math.tan(cam.fov * Math.PI / 360) / (cam.zoom || 1) * Math.max(1, cam.aspect);
+      dn = Math.asin(Math.max(-1, Math.min(1, m[9])));
+      const p = Math.max(0, dn + C.pitchPad), den = Math.cos(p) - t * Math.sin(p);
+      half = den > 0.02 ? Math.atan(t / den) + C.margin : Math.PI;
       let dy = Math.abs(yaw - C.yaw); if (dy > Math.PI) dy = 2 * Math.PI - dy;
       turned = !(dy <= C.turn) || !(Math.abs(dn - C.dn) <= C.turn) || Math.abs(half - C.half) > 0.02;
     }
     roadLodF++; if (!turned && roadLodF - roadLodT < ROADLOD.every) return; roadLodT = roadLodF; const now = ROADLOD.timing ? performance.now() : 0;
     if (useC) { C.yaw = yaw; C.half = half; C.dn = dn; }
-    const tdn = Math.tan(Math.max(0, Math.min(89 * Math.PI / 180, dn)));
     for (const L of ROADLOD.set) {
       if (!L.far) roadLodBuild(L);
       const mode = useC ? 'cull-' + (C.mode === 'zero' ? 'zero' : 'compact') : 'layout';
@@ -3336,7 +3340,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
         for (const c of L.ch) {
           const dx = c.x - eye.x, dz = c.z - eye.z; c.n = Math.hypot(dx, c.y - eye.y, dz) - c.r < D;
           if (c.n) { n += c.e - c.s; c.o = false; continue; }
-          const h = Math.hypot(dx, dz); let keep = h <= c.r + C.keepR + Math.max(0, eye.y - c.y + c.r) * tdn;
+          const h = Math.hypot(dx, dz); let keep = half >= Math.PI || h <= c.r + C.keepR;
           if (!keep) { let a = Math.abs(Math.atan2(dx, dz) - yaw); if (a > Math.PI) a = 2 * Math.PI - a; keep = a <= half + Math.asin(Math.min(1, c.r / h)); }
           c.o = !keep; if (keep) k += c.f1 - c.f0; else cut += c.f1 - c.f0;
         }

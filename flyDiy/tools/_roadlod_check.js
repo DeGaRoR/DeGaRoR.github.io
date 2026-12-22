@@ -112,14 +112,15 @@ verdict(R.near === 450 && R.auto === 450 && /\{ v: 'full',\s+label: 'full'/.test
 
 // ---- 7. ROAD-CULL (Perf Lead 22 Dec, WS-298: on the 1060 at Plateau w15, 1.76 M of the roads' 1.85 M triangles were out of view): with the
 // view camera, a far chunk stays only inside the wedge of bearings round the camera's heading (half the horizontal field + cull.margin, by
-// the chunk's angular radius, the wider of the two fields) or inside the nadir disc (keepR + depth below the eye x tan(pitch down + half the
-// vertical field + margin)); the near chunks always, whole; a pitch down only keeps more; a turn or a pitch past cull.turn composes at once,
+// the chunk's angular radius) where the half is the bearing of the view's corners (a square frustum of the wider half-field, pitched down +
+// pitchPad) + margin, all of it once the bottom edge reaches the nadir; or within keepR; the near chunks always, whole; a pitch down only keeps more; a turn or a pitch past cull.turn composes at once,
 // whatever the throttle; cull.on = false gives the old layout back
 const MODE0 = R.cull && R.cull.mode;
 for (const MODE of ['compact', 'zero']) { R.cull.mode = MODE; const C = R.cull, cam = new THREE.PerspectiveCamera(60, 16 / 9, 1, 50000), at = (x, y, z, tx, ty, tz) => { cam.position.set(x, y, z); cam.lookAt(tx, ty, tz); cam.updateMatrixWorld(); };
-  const wedge = (eyeP, yaw, pitchDown) => { const tv = Math.tan(cam.fov * Math.PI / 360), half = Math.atan(tv * Math.max(1, cam.aspect)) + C.margin, t = Math.tan(Math.max(0, Math.min(89 * Math.PI / 180, (pitchDown || 0) + Math.atan(tv) + C.margin)));
+  const wedge = (eyeP, yaw, pitchDown) => { const t = Math.tan(cam.fov * Math.PI / 360) * Math.max(1, cam.aspect), p = Math.max(0, (pitchDown || 0) + C.pitchPad), den = Math.cos(p) - t * Math.sin(p), half = den > 0.02 ? Math.atan(t / den) + C.margin : Math.PI;
     return L.ch.filter(c => { const dx = c.x - eyeP.x, dz = c.z - eyeP.z, h = Math.hypot(dx, dz);
-    if (Math.hypot(dx, c.y - eyeP.y, dz) - c.r < R.near) return false; if (h <= c.r + C.keepR + Math.max(0, eyeP.y - c.y + c.r) * t) return true; let a = Math.abs(Math.atan2(dx, dz) - yaw); if (a > Math.PI) a = 2 * Math.PI - a; return a <= half + Math.asin(Math.min(1, c.r / h)); }); };
+    if (Math.hypot(dx, c.y - eyeP.y, dz) - c.r < R.near) return false; if (half >= Math.PI || h <= c.r + C.keepR) return true;
+    let a = Math.abs(Math.atan2(dx, dz) - yaw); if (a > Math.PI) a = 2 * Math.PI - a; return a <= half + Math.asin(Math.min(1, c.r / h)); }); };
   const farSet = cs => { const s = new Set(); for (const c of cs) for (let k = c.f0; k < c.f1; k += 3) s.add(tri(L.far, k)); return s; };
   if (MODE === 'compact') verdict(!!C && C.on === true && MODE0 === 'compact' && C.margin > 0 && C.turn > 0 && C.turn < C.margin, '7. ROADLOD.cull on by default, compact (margin ' + (C ? Math.round(C.margin * 180 / Math.PI) : '?') + ' deg, a turn past ' + (C ? Math.round(C.turn * 180 / Math.PI) : '?') + ' deg composes at once: inside the margin)');
   R.every = 0; at(0, 30, 0, 1000, 30, 0);   // looking east (+x): the heading atan2(x, z) = +90 deg
@@ -142,7 +143,8 @@ for (const MODE of ['compact', 'zero']) { R.cull.mode = MODE; const C = R.cull, 
   C.on = true; P.roadLodTick(eye, true, R.near, null);
   verdict(same(drawn(), at450), '7e [' + MODE + ']. no camera (a node rig, the old callers): the layout as before');
   if (MODE === 'zero') { at(0, 30, 0, 1000, 30, 0); R.every = 0; P.roadLodTick(eye, true, R.near, cam); const s0 = R.sent; at(0, 30, 0, 1000, 30, Math.tan(12 * Math.PI / 180) * 1000); P.roadLodTick(eye, true, R.near, cam); const dz = R.sent - s0;
-    verdict(dz > 0 && dz < L.far.length / 4, '7g [zero]. a 12 deg turn sends only the chunks that changed state: ' + dz + ' indices (the far index ' + L.far.length + ')'); }
+    const whole = drawn().size * 3;   // what 'compact' sends for the same turn: the whole kept index
+    verdict(dz > 0 && dz < whole / 2, '7g [zero]. a 12 deg turn sends only the chunks that changed state: ' + dz + ' indices, under half of what compact sends for it (' + whole + ')'); }
   R.every = ev; }
 R.cull.mode = MODE0;
 
