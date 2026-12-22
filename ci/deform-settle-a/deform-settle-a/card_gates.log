@@ -33,3 +33,9 @@
 [run_gates] 0/14 jobs done · running DMGWALL 991 s
 [run_gates] 0/14 jobs done · running DMGWALL 1021 s
 [run_gates] 1/14 jobs done · running DMGLOOK 14 s
+[run_gates] 1/14 jobs done · running DMGLOOK 44 s
+[run_gates] 2/14 jobs done · running DMGFABRIC 24 s
+[run_gates] 2/14 jobs done · running DMGFABRIC 54 s
+[run_gates] 3/14 jobs done · running DMGCOMPOSITE 1 s
+[run_gates] 3/14 jobs done · running DMGCOMPOSITE 31 s
+[run_gates] 3/14 jobs done · running DMGCOMPOSITE 61 s
