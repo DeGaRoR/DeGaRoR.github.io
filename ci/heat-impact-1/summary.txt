@@ -1,0 +1,26 @@
+DONE  HEATNET: PASS   heat_impact exit 0   (48db50ba8, built)
+
+GATE line, word for word:
+GATE HEATNET: PASS
+(no FAIL rows in HEATNET)
+
+heat_impact.js, its last 15 lines (word for word):
+| 115 | Boat lab: Fin tractor on tip floats | measured | 0.000 inlet / 0.000 / 0.018 | 0.000 outlet / 0.000 / 0.016 | 0.000 outlet / 0.000 / 0.016 | 0.000 | 0.000 | 0.000/0.000 |  |  |
+| 116 | Boat lab: Pylon tractor | measured | 0.000 inlet / 0.000 / 0.030 | 0.000 outlet / 0.000 / 0.026 | 0.000 outlet / 0.000 / 0.026 | 0.000 | 0.000 | 0.000/0.000 |  |  |
+| 117 | Boat lab: Twin on the hull | measured | 0.000 inlet / 0.000 / 0.016 | 0.000 outlet / 0.000 / 0.015 | 0.000 outlet / 0.000 / 0.015 | 0.000 | 0.000 | 0.000/0.000 0.000/0.000 |  |  |
+| 118 | Boat lab: Tandem pylon push-pull | measured | 0.000 inlet / 0.000 / 0.010 | 0.000 outlet / 0.000 / 0.009 | 0.000 outlet / 0.000 / 0.009 | 0.000 | 0.000 | 0.000/0.000 0.000/0.000 |  |  |
+| 119 | Boat lab: Rod boat | measured pusher | 0.990 inlet / 1.202 / 0.018 | 0.000 outlet / 0.000 / 0.017 | 0.000 outlet / 0.000 / 0.017 | 0.000 | 0.000 | 0.000/0.000 |  | nacInlet0 |
+| 120 | Boat lab: Two-step hull | measured pusher | 0.000 inlet / 0.000 / 0.029 | 0.000 outlet / 0.000 / 0.028 | 0.000 outlet / 0.000 / 0.028 | 0.000 | 0.000 | 0.000/0.000 |  |  |
+| 121 | Boat lab: Four bare engines | bare | 1.396 inlet / 2.471 / 0.000 | 1.396 inlet / 2.471 / 0.000 | 1.396 inlet / 2.471 / 0.000 | - | - |  |  |  |
+| 122 | Boat lab: Twin-boom pusher | bare pusher | 2.780 inlet / 3.571 / 0.000 | 2.780 inlet / 3.571 / 0.000 | 2.779 inlet / 3.571 / 0.000 | - | - |  |  |  |
+| 123 | Dart 20 | measured pusher | 1.043 outlet / 1.161 / 0.018 | 0.730 engine / 1.464 / 0.019 | 0.760 engine / 1.522 / 0.019 | 0.019 | 0.000 | 0.019/0.000 | PASS->FAIL | face- scoop+ ring+ gills+ |
+| 124 | Dart 40 | measured pusher | 0.660 outlet / 0.694 / 0.031 | 0.626 outlet / 1.253 / 0.029 | 0.638 outlet / 1.276 / 0.029 | 0.013 | 0.000 | 0.013/0.000 |  | face- scoop+ ring+ gills+ |
+| 125 | The Bee | measured | 1.104 outlet / 1.953 / 0.016 | 1.073 engine / 2.932 / 0.015 | 1.145 engine / 3.129 / 0.022 | 0.044 | 0.000 | 0.044/0.000 |  | face+ scoop+ ring- gills- |
+| 126 | Baron | measured | 2.237 engine / 3.513 / 0.013 | 0.000 outlet / 0.000 / 0.012 | 0.000 outlet / 0.000 / 0.012 | 0.000 | 0.000 | 0.000/0.000 0.000/0.000 | PASS->FAIL | face0 |
+| file | dart40_side_scoops | measured pusher | 0.698 outlet / 0.741 / 0.031 | 0.675 outlet / 1.350 / 0.043 | 0.677 outlet / 1.353 / 0.043 | 0.013 | 0.000 | 0.013/0.000 |  | face- scoop+ ring+ gills+ |
+
+PASS->FAIL: 45, FAIL->PASS: 0, of 120 rows.
+
+## heat_impact exit 0 (19:02:23Z)
+
+table.md: 128 lines (written by --out). run.log: the whole stdout/stderr of both commands.
