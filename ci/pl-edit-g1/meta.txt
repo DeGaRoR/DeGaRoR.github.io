@@ -1,0 +1,9 @@
+ref: 440256c1864b73521ebb83beb1f8daabb309b880
+sha: 440256c1864b73521ebb83beb1f8daabb309b880
+cmd: cd flyDiy && node tools/build.js && node --max-old-space-size=8192 tools/run_gates.js --only=INSTANTPICK,INSTANT,INSTANTREL,DERIVED --jobs=2 --verbose
+start: 2026-12-22T09:10:24Z
+end: 2026-12-22T12:15:14Z
+node: v22.24.0
+nproc: 4
+exit: 1
+note: ref updated by Perf Lead to claude/perf-editlocal-1 440256c18 (was 857849f1e97aca34b590ec54735ad17bd3d66562). --verbose was added to the given cmd (output only) so the log holds every gate's full output, as asked. Builds were local only, not committed.
