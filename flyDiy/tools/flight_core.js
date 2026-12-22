@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 7b2c84ca36e4f006
+// body-sha256: bfdf7f38cce02c94
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -32267,10 +32267,17 @@ function makePilot(sim, def, world, opts) {
       const qf = (qb !== qa && dA - dB > 1e-9) ? clamp(dA / (dA - dB), 0, 1) : 0;
       const hT = qa.hdg + qf * wrapPi(qb.hdg - qa.hdg);
       ap.targetDir = [CORE_MATH.cos(hT), 0, CORE_MATH.sin(hT)];
+      // PILOT-REDS (22 Dec, GATE APSMOOTH 'hands', Rufus HOME > w3: 27.5 aileron reversals a minute on the level legs, of 15):
+      // ...AND THE REFERENCE L1 AHEAD IS INTERPOLATED TOO. It was the first SAMPLE L1 past the nearest sample's own s: on an
+      // arc it jumped ahead a whole sample (5-7 m) each time the nearest sample changed - at Rufus's 23 m/s every 0.3 s - and
+      // eta with it (spacing x curvature / 2: 1.5 deg of bank on L1's 92 m), a 3-sample sawtooth of +-0.04 aileron through the
+      // roll loop. The CG's own place along the path (the fraction above) + L1, read between the two samples about it
       let j = L.i;
-      const s0 = P[L.i].s;
-      while (j < P.length - 1 && P[j].s - s0 < L1) j++;
-      const rx = P[j].x - cg[0], rz = P[j].z - cg[2], rl = Math.hypot(rx, rz) || 1e-9;
+      const sR = qa.s + qf * (qb.s - qa.s) + L1;
+      while (j < P.length - 1 && P[j].s < sR) j++;
+      const pj = P[j], pk = P[Math.max(0, j - 1)];
+      const fj = (j > 0 && pj.s > pk.s && pj.s >= sR) ? clamp((sR - pk.s) / (pj.s - pk.s), 0, 1) : 1;
+      const rx = pk.x + fj * (pj.x - pk.x) - cg[0], rz = pk.z + fj * (pj.z - pk.z) - cg[2], rl = Math.hypot(rx, rz) || 1e-9;
       const tx = vcg[0] / Math.max(tl2, 1e-6), tz = vcg[2] / Math.max(tl2, 1e-6);
       const eta = tl2 > 3 ? clamp(Math.atan2(rz * tx - rx * tz, rx * tx + rz * tz), -1.5708, 1.5708) : 0;
       // on a circle of radius R the reference L1 ahead sits at sin(eta) =
