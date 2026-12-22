@@ -1,3 +1,89 @@
-PARTIAL (past one hour) — roster-cards P2 at ref c2fcd20742ca18be496735bf44a4b111f350b0b6 is still running.
-Progress: [run_gates] 7/43 jobs done · running OPENORDER/2 530 s, OPENORDER/3 468 s
-No GATE lines yet (run_gates prints each gate's log when the gate ends).
+DONE — roster-cards P2, ref c2fcd20742ca18be496735bf44a4b111f350b0b6 (built here: build 1fc2ae74cc57). 38 gates (43 jobs with shards).
+Counts by gate: 29 PASS, 9 FAIL (LINEUP, MEDIA, LIVERYSTICKERS, JOINPARITY, OPENORDER, ENGUNITS, MICRO, MISSIONFEAS, FREIGHT), 0 no verdict.
+Every gate printed its own GATE line; no timeout, no OOM kill. Wall 6714 s (jobs 2).
+
+NOTE ENGUNITS: its one FAIL row is "git show failed" ("fatal: invalid object name 'c1d0e0def'"). This clone is shallow, so the
+commit isn't here. It's an artifact of this machine, not of the ref. A rerun of --only=ENGUNITS after the run gave the same FAIL
+(ci/roster-cards/P2/run.log end). An unshallow is being tried; if it works, an ENGUNITS rerun will be added here.
+NOTE MEDIA: the row-126 (Baron) pictures are missing, as expected on this side (baked later on a GPU).
+NOTE FREIGHT: the gate printed "FAIL (1 of 2570)" but no FAIL row of its own (its section is 4 lines; see run.log).
+
+gate            | verdict (from each GATE line; one row per shard)
+LINEUP          | FAIL (6)
+LEAVES          | PASS
+PHONEFX         | PASS
+PHONETRIP       | PASS
+LAWN            | PASS
+MEDIA           | FAIL
+LIVERY          | PASS
+LIVERYSET       | PASS
+LIVERYTEXT      | PASS
+LIVERYSTICKERS  | FAIL (1 of 153)
+HANDLE          | PASS
+KNIFE           | PASS
+INTERIORCUT     | PASS
+FIN             | PASS
+NACLAG          | PASS
+JOIN            | PASS
+GEOPARITY       | PASS
+JOINPARITY      | 3 FAIL
+OPENORDER       | FAIL (2)
+OPENORDER       | FAIL (3)
+OPENORDER       | FAIL (2)
+OPENORDER       | FAIL (1)
+ENGINEDIALS     | PASS
+ENGUNITS        | FAIL (1)
+NEWPLANE        | PASS
+FLEET           | PASS
+MUDCOAT         | PASS
+MUDDEPOSIT      | PASS
+MUDFLY          | PASS
+MICRO           | FAIL
+HULL            | PASS
+PETRELTRIM      | PASS
+PHYSPAGES       | PASS
+MISSIONS        | PASS
+PERFBENCH       | PASS
+MISSIONFEAS     | FAIL (2)
+NAMES           | PASS
+FREIGHT         | FAIL (1 of 2570)
+GPSFACE         | PASS
+FLEX            | PASS
+FLEX            | PASS
+FLEX            | PASS
+LOAD            | PASS
+
+Every FAIL row, word for word (gate: row):
+LINEUP: FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+LINEUP: FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+LINEUP: FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+LINEUP: FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+LINEUP: FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+LINEUP: FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+LINEUP: GATE LINEUP: FAIL (6)
+MEDIA: FAIL list:126 (Baron, original): no thumbs / heroes / fiches - bake it (tools/thumb_bake.js --keys list:126 [--hero]; tools/fiche_bake.js --only list:126)
+LIVERYSTICKERS: FAIL builds/player/baron_2026-12-20.json: {"vn":["vn1On","vn1Mk","vn1Col","vn1L","vn1C","vn1H","vn1Tgt","vn1Mode","vn2On","vn2Mk","vn2Col","vn2L","vn2C","vn2H","vn2Tgt","vn2Mode"],"stickers":2,"slots":10,"dropped":0,"p15":2}
+LIVERYSTICKERS: GATE LIVERYSTICKERS: FAIL (1 of 153)
+JOINPARITY: (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+JOINPARITY: FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+JOINPARITY: FAIL twin floatplane  node = page: n 123/123 nb 490/490 mass 469.747/469.679 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.63986547932232 vs 24.639820293554727  [chain computed]
+JOINPARITY: FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+OPENORDER: FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+OPENORDER: FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+OPENORDER: GATE OPENORDER: FAIL (2)
+OPENORDER: FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+OPENORDER: FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+OPENORDER: FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+OPENORDER: GATE OPENORDER: FAIL (3)
+OPENORDER: FAIL 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle - spec 1, errors 0, notes 0, drawn 2 differ
+OPENORDER: FAIL 21 pusherLight: the same after the page's own and after twinBoomFail - spec 1, errors 0, notes 0, drawn 2 differ
+OPENORDER: GATE OPENORDER: FAIL (2)
+OPENORDER: FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+OPENORDER: GATE OPENORDER: FAIL (1)
+ENGUNITS: FAIL 5 the base layers (c1d0e0def: _cage_cowl.js, _cage_eng.js, _cage_parts.js) load from git  <- git show failed
+ENGUNITS: GATE ENGUNITS: FAIL (1)
+MICRO: FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+MISSIONFEAS: FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+MISSIONFEAS: FAIL 3d ...and stops on the stand  (913.6 m)
+MISSIONFEAS: GATE MISSIONFEAS: FAIL (2)
+FREIGHT: GATE FREIGHT: FAIL (1 of 2570)
