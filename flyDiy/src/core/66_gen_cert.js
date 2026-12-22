@@ -127,7 +127,7 @@ const GEN_CERT_RING = /^flown(Elev|Rud)/;
 // tube's fitting break (~25 kN) is one AN5 bolt in single shear (25.6 kN, the AN bolt table as recalled). Kept apart
 // from GEN_CERT: the envelope (and its cache key, DMGCERTCOST's reference) does not depend on it.
 const GEN_CERT_FLOOR = { body: 0.5 };
-const GEN_CERT_V = 7;        // the certificate's own version (a cached answer is only valid for the rules that made it);
+const GEN_CERT_V = 8;        // the certificate's own version (a cached answer is only valid for the rules that made it);
                              // 2: G1835-G1836 (DMG-D2b) - the gear's cases, the ground and water loads, the flaps;
                              // 3: G1891 (DMG-CERTCOST) - the settle shared, a wheel landing's window 1.2 s (the same envelope);
                              // 4: G1826 (DMG-DRIVE) - the engine's torque, side and gyroscopic loads on its mount (23.361 / .363 / .371)
@@ -135,6 +135,8 @@ const GEN_CERT_V = 7;        // the certificate's own version (a cached answer i
                              // 5: G2014 (DMG-NOSE) - the nose's 9 g reacted at either corner (impactNoseL / R), the mount's mirror pairs alike
                              // 6: G2361-G2363 (DMG-MOUNTRIG) - the nose engine on a mount ring (new members), its tubes and its isolators each one kind
                              // 7: G2366 (DMG-BUNDLE-GREEN) - the whole airframe built symmetric (every member and its mirror one envelope)
+                             // 8: WS-524 (Deform 22 Dec) - the static solve converges (round 0 capped, a line search, rounds on while
+                             //    the residual falls); a case that still does not is named (unconv), never stamped
 
 // is the damage layer on for this def? (30_solver's own DMG_ON: params.damage, else the page's ?damage, else the
 // default) - the page asks before it spends a thread on a certificate
@@ -395,20 +397,40 @@ function genCertForces(sysOf, F, cap) {
     return null;
   };
   // Newton: the first step on the system's own factorisation (the linear answer), then the tangent's, to a micrometre
-  let it = 0, du = Infinity, T = S;
-  for (; it < 60 && du > 1e-6; it++) {
-    resid();
+  // WS-524 (Deform 22 Dec, A0's go): THE SOLVE THAT RAN AWAY. Round 0's linear step was taken whole; on a frame with a soft
+  // mode it ran metres down it (the LS4's stab swaying on its root ties: 6.1 m, then 59 rounds of 2 cm steps never walked
+  // back, residual 2.8e7 N - its 3.9 MN envelope stamped on a 4 kN fitting), and 49 of the fleet's 63 builds had such a
+  // case governing members (W4 deform-w4-certconv; the validated set among them). Now: (1) round 0 is capped too, at
+  // GEN_CERT_STEP0 (a frame's own deflection is centimetres; past it the linear step is the soft mode's guess); (2) a step
+  // that makes the residual clearly worse (x GEN_CERT_LS) is halved, up to 6 times; (3) past the 60 rounds the solve runs
+  // on, up to GEN_CERT_ROUNDS, while its residual still falls (-1 % over each 6 rounds); (4) out.res is the residual over
+  // the largest applied load, so a case at rest to that share is an answer even with a step still moving (put())
+  const rmax = () => { let m = 0; for (let i = 0; i < N; i++) { const a = Math.abs(r[i]); if (a > m) m = a; } return m; };
+  let Fm = 0; for (let i = 0; i < n * 3; i++) if (dof[i] >= 0 && Math.abs(F[i]) > Fm) Fm = Math.abs(F[i]);
+  let it = 0, du = Infinity, T = S, rn, rn6 = Infinity;
+  const u1 = new Float64Array(n * 3);
+  resid(); rn = rmax();
+  for (; du > 1e-6 && it < GEN_CERT_ROUNDS; it++) {
+    if (it % 6 === 0) { if (it >= 60 && !(rn < 0.99 * rn6)) break; rn6 = rn; }
     if (it === 1 || (it > 1 && it % 6 === 0)) T = tangent() || T;   // the tangent once, refreshed every 6 rounds
     const y = genCertBack(T, r);
     // a step capped at 2 cm a node (the frame's own deflections are centimetres; a larger step is the slack modes'
-    // linear guess, never the answer)
+    // linear guess, never the answer) - round 0 at GEN_CERT_STEP0
     let ym = 0; for (let i = 0; i < N; i++) if (Math.abs(y[i]) > ym) ym = Math.abs(y[i]);
-    if (it > 0 && ym > 0.02) { const q = 0.02 / ym; for (let i = 0; i < N; i++) y[i] *= q; }
-    du = 0;
-    for (let i = 0; i < n * 3; i++) if (dof[i] >= 0) { const d = y[dof[i]]; u[i] += d; if (Math.abs(d) > du) du = Math.abs(d); }
+    const cS = it > 0 ? 0.02 : GEN_CERT_STEP0;
+    if (ym > cS) { const q = cS / ym; for (let i = 0; i < N; i++) y[i] *= q; }
+    u1.set(u);
+    let a = 1, rn1;
+    for (let ls = 0; ; ls++) {
+      du = 0;
+      for (let i = 0; i < n * 3; i++) if (dof[i] >= 0) { const d = a * y[dof[i]]; u[i] = u1[i] + d; if (Math.abs(d) > du) du = Math.abs(d); }
+      resid(); rn1 = rmax();
+      if (!(rn1 > GEN_CERT_LS * rn) || ls >= 6) break;
+      a *= 0.5;
+    }
+    rn = rn1;
   }
-  resid();
-  out.U = i => u[i]; out.iters = it; out.conv = du;
+  out.U = i => u[i]; out.iters = it; out.conv = du; out.res = rn / Math.max(1, Fm);
   return out;
 }
 
@@ -982,7 +1004,11 @@ function genCertSink(def) {
 // G1891 (DMG-CERTCOST): genCertifySteps is the same computation as a generator - it yields the name of each case (or
 // group of cases) as it completes, and returns the certificate - so the bench worker can give its event loop a turn
 // between the cases; genCertify runs it to the end in one go
-const GEN_CERT_CONV = 1e-3;   // WS-524: a static case's last Newton step (m) under which it is an answer
+const GEN_CERT_CONV = 1e-3;   // WS-524: a static case's last Newton step (m) under which it is an answer...
+const GEN_CERT_RES = 1e-4;    // ...or its residual, over the largest applied load, under which it is one
+const GEN_CERT_STEP0 = 0.1;   // WS-524: round 0's step cap (m)
+const GEN_CERT_LS = 1.2;      // WS-524: a step that leaves the residual past this x the last is halved
+const GEN_CERT_ROUNDS = 240;  // WS-524: the rounds a solve may run on while its residual falls
 function genCertify(def, opt) {
   const g = genCertifySteps(def, opt);
   let r = g.next();
@@ -1006,7 +1032,7 @@ function* genCertifySteps(def, opt) {
   // envelope; it is listed on the certificate (unconv: name -> { conv, iters }) for the sheet and the gates to read
   const unconv = {};
   const put = (name, Fb) => { if (!Fb) return;
-    if (Fb.conv != null && !(Fb.conv < GEN_CERT_CONV)) { unconv[name] = { conv: Fb.conv, iters: Fb.iters }; return; }
+    if (Fb.conv != null && !(Fb.conv < GEN_CERT_CONV) && !(Fb.res < GEN_CERT_RES)) { unconv[name] = { conv: Fb.conv, res: Fb.res, iters: Fb.iters }; return; }
     const t = new Float64Array(nb), c = new Float64Array(nb);
     for (let bi = 0; bi < nb; bi++) { if (Fb[bi] > 0) t[bi] = Fb[bi]; else c[bi] = -Fb[bi]; } cases[name] = { t, c }; };
   const L = genCertLim(def);
