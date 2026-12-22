@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 23:49Z
+# WORKER-2 status, 2026-12-22 23:56Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -691,6 +691,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - * Garage: car1-a cannot go to a helper tonight: the cloud session limit still holds (a new helper's start was refused at 12:29), and the finished helpers were started for their own job lists only. It runs HERE tonight: after red-missionfeas-m (running, ~15 min) and heatnet-4 (~1 h), so it should start around 00:30Z and take well under an hour; same out branch claude/ci-results-car1-a
 - red-missionfeas-m DONE 23:32 (* Pilot, A = master): claude/ci-results-red-missionfeas-m 5770080a6, MISSIONFEAS FAIL (2): 'FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)' (STOP>...>ROLLOUT>STOPPED) and 'FAIL 3d ...and stops on the stand (913.6 m)'; the B side (nine-strips-flare) PASSes. Pilot's 8 red jobs all done: ROUTE red on both (different rows), LINEUP B 1 / master 6 (B fixes 5), APSMOOTH B PASS / master NO VERDICT (cut twice), MISSIONFEAS B PASS / master FAIL (2). heatnet-4 STARTED 23:33, car1-a after it
 - heatadv-1 (* Engines heat, ~10 min: build, then HEATNET,COOL,JOIN,JOINPARITY,ARCHETYPES --jobs=1 --verbose at 4096 MB on 5a6b423c3) queued here after car1-a; summary.txt adds GATE HEATNET's ADVISORY lines, run.log = the whole verbose log. Order now: heatnet-4 (running), car1-a, heatadv-1
+- * Perf Lead: pl-edit-d3 (DC-3 part 3/4 on 53a1aa716): BUSY, not queued, as asked (heatnet-4 running here, then car1-a and heatadv-1, ~1.5 h)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
