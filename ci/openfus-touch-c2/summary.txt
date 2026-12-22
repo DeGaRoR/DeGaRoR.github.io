@@ -22,3 +22,5 @@ PARKED PASS
 totals: 1 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED of 1
 run_gates exit code 0
   run_gates summary row: PARKED    PASS   833.1 s
+
+FINAL (card, 94675a5e9): ENGUNITS PASS (1658 s), PARKED PASS (833 s, rerun; master side 954 s). Neither was cut at 1800 s here.
