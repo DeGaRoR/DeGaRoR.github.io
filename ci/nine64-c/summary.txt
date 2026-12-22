@@ -107,9 +107,15 @@ RADIALDIV NO VERDICT  (no GATE line, (exit code null))
     [run_gates] 9/36 jobs done · running TOUR/3 1064 s, UNIFY/0 556 s
     [run_gates] 9/36 jobs done · running TOUR/3 1094 s, UNIFY/0 586 s
 GLIDE PASS  [0/4 PASS, 1/4 PASS, 2/4 PASS, 3/4 PASS]
-PILOTMATRIX PENDING (not printed yet)
-WS087 PENDING (not printed yet)
-WS109 PENDING (not printed yet)
+PILOTMATRIX FAIL  ((exit code 1))
+WS087 PASS
+WS109 FAIL  [0/4 PASS, 1/4 FAIL, 2/4 PASS, 3/4 PASS]  ((exit code 1))
+      FAIL 2 c172:HOME:student every final rolled out 30 s or more from the aim  (rejected-takeoff)
+      FAIL 3 c172:HOME:student landed first time  (rejected-takeoff, 0 GA)
+      FAIL 4 the Expert Jodel rolls on power to the top of Mountainside  ({"end":"parked-loop","short":140}, capsized)
+      FAIL 4 jodel:w4:expert completed (no capsize)  (capsized)
+      FAIL 4 jodel:w4:student never rolls back more than 3 m
+      FAIL 4 jodel:w4:student completed (no capsize)  (capsized)
 SKIS PASS
 SKISFLY PASS
 JOIN PASS
@@ -123,12 +129,19 @@ DESIGNCHECK FAIL  ((exit code 1))
       FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
     DESIGNCHECK: 31/32 ok, 1 FAIL
 SPECFIX PASS
-ARCHETYPES PENDING (not printed yet)
-MISSIONS PENDING (not printed yet)
+ARCHETYPES FAIL  [0/4 PASS, 1/4 FAIL, 2/4 FAIL, 3/4 FAIL]  ((exit code 1); (exit code 1); (exit code 1))
+      FAIL   Twin bush hauler: the circuit completes — capsized
+      FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s
+      FAIL   Caravan-alike: the circuit completes — null
+      FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+      FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+      FAIL   LS4-alike: the circuit completes — capsized
+MISSIONS PASS
 DMGTYRE FAIL  ((exit code 1))
     FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
     FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
     FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
 TESTFIELD PASS
 
-totals: 6 PASS, 6 FAIL, 1 NO VERDICT, 0 SKIPPED, 5 PENDING (run still going) of 18
+totals: 8 PASS, 9 FAIL, 1 NO VERDICT, 0 SKIPPED of 18
+run_gates exit code 1
