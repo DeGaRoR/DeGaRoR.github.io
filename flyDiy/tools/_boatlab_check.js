@@ -39,7 +39,7 @@ const OVER = { pushAft: 'turns over on the water' };
 // B4's OPEN RESIDUALS, each with its board item and its measured bound (A0, 22 Dec: the ready lands the 59-65 cm fix for all
 // nine and leaves this one open): the row holds it within its bound, says it is open, and turns red the day it reads
 // within 3 cm (stale: take it out) or past its bound (worse)
-const KEEL_OPEN = { seawind: { ws: 'WS-502', bound: 0.08, why: 'the drawn keel stands ~6 cm over the floated keel after the gunwale calibration (master +64.6 cm), cause open' } };
+const KEEL_OPEN = { seawind: { ws: 'WS-502', bound: 0.08, why: 'the drawn keel stands ~6 cm over the floated keel (master +64.6 cm): the join calibrates on its own frame, 7.4 kg lighter than the game def, its CG 5 cm aft and 5 cm up - WS-504' } };
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log('  ok   ' + m); } else { fail++; console.log('  FAIL ' + m); } };
 
