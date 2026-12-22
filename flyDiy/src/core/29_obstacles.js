@@ -226,7 +226,7 @@ const OBSTACLES = (() => {
       } else C = G.cells[gj * G.nx + gi];
       if (!C) return null;
     }
-    let best = Infinity, bx = 0, by = 0, bz = 0, any = false;
+    let best = Infinity, bx = 0, by = 0, bz = 0, any = false, bTd = 0;
     const nC = C ? C.length : L.length;
     for (let c = 0; c < nC; c++) {
       const i = C ? C[c] : c, pc = L[i];
@@ -234,6 +234,12 @@ const OBSTACLES = (() => {
       any = true;
       const P = pc.planes, grounded = pc.bb[1] < 0.25;
       const noUp = y0 !== undefined && y0 < pc.bb[4], noDown = y0 !== undefined && y0 > pc.bb[1];
+      // (REDS 22 Dec, Deform's rule: the skips below choose the push's DIRECTION, never its DEPTH. The depth handed to the
+      // solver's side law, q[4], is the node's true depth in the piece - its nearest face over all of them, skipped or not.
+      // With the skipped face's own depth the lower wing's tip, 6 mm into the float's pontoon with only the far end left as a
+      // way out, was read 9.87 m deep and the side spring threw it at 550 m/s in four substeps - GATE OBSTACLE's drift at
+      // 1.0 m/s, probe claude/reds-ws189-probe, JOB reds-ws189-ctl2)
+      let td = -1;
       for (let m = 0; m < P.length; m += 4) {
         const depth = P[m + 3] - (P[m] * lx + P[m + 1] * y + P[m + 2] * lz);
         if (depth >= best) continue;
@@ -244,11 +250,13 @@ const OBSTACLES = (() => {
         for (let j = 0; j < L.length && !inner; j++) if (j !== i && inBox(L[j].bb, qx, qy, qz) && sdist(L[j], qx, qy, qz) < 0) inner = true;
         if (inner) continue;                                      // a face shared with the next piece is no way out
         best = depth; bx = P[m]; by = P[m + 1]; bz = P[m + 2];
+        if (td < 0) { td = Infinity; for (let t = 0; t < P.length; t += 4) td = Math.min(td, P[t + 3] - (P[t] * lx + P[t + 1] * y + P[t + 2] * lz)); }
+        bTd = td;
       }
     }
     if (!any) return null;
-    if (best === Infinity) { best = S.top - y; bx = 0; by = 1; bz = 0; }   // deep in a knot of pieces: over the top
-    return [bx, by, bz, best];
+    if (best === Infinity) { best = S.top - y; bx = 0; by = 1; bz = 0; bTd = best; }   // deep in a knot of pieces: over the top
+    return [bx, by, bz, best, bTd];
   }
 
   // ---- A PARKED AEROPLANE FROM ITS OWN SPEC (G1060) -------------------------------------------------------------
@@ -513,7 +521,7 @@ const OBSTACLES = (() => {
       const q = penPieces(S, lx, py - rec.y0, lz, ly0); if (!q) return null;
       const o = out || [0, 0, 0], e = q[3] + MARGIN;
       o[0] = (q[0] * rec.c + q[2] * rec.s) * e; o[1] = q[1] * e; o[2] = (-q[0] * rec.s + q[2] * rec.c) * e;
-      if (o.length > 3) o[3] = q[3];
+      if (o.length > 3) o[3] = q[4];
       return o;
     }
     const i = Math.floor((lx - S.ox) / S.cell), j = Math.floor((lz - S.oz) / S.cell);

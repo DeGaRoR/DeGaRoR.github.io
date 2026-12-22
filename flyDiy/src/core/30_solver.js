@@ -5238,7 +5238,16 @@ function makeSim(def, world) {
           if (side && NOSE && NZ.node[i] && NZ.ob[NZ.node[i] - 1] && noseArm) { if (!way) way = 3; out.obst++; continue; }
           // (No crush give-back per node here, the trunk's TK_RU: tried 10 Dec - the wall row as it was, 2.93 against 2.91 m/s, and the
           // Petrel drifting beam-on into the float put a hull node 4 cm over its deck, GATE OBSTACLE 6)
-          const fk = side && DMG_ON ? Math.max(0, KGn[i] * _pen[3] - CGn[i] * vn) : KTn[i] * L - (vn < 0 ? CTn[i] * vn : 0);
+          // (REDS 22 Dec, on the hp-test-3 cut, Deform's yes: the side spring is min(KGn, 2.5 KTn) on the true depth (29_obstacles
+          // penPieces, rule 1). With KGn the Super Petrel drifting beam-on into the float (GATE OBSTACLE 6) sat on a knife-edge: it
+          // rolls ~5 deg away from the float and its near chine passes over the deck's edge - 0.06 m over at 1.5 m/s once engrows-1
+          // (WS-425) lightened its Rotax 58 -> 52.7 kg, ok at 1.25 and 1.75; no side push ever had an upward part (a traced probe).
+          // Swept on the cut, drift 1.0-2.0 m/s, with the deepest side contact (claude/reds-ws189-probe, JOBs reds-ws189-v-1 .. -k25w):
+          // the damper inward only, half CGn, a damper x1.5-2 and KTn x1.5 each failed a row at some drift; KTn alone held them all
+          // but let the nose 3.6 cm deeper into the wall and the keel 6.6 cm into the float; 2.5 KTn holds every row at every drift
+          // with the wall 6.88 cm deep (5.6 with KGn) and the keel within 3 cm of KGn's at each drift (8.0-13.8 cm), the wall row
+          // 1.47 m/s. Under ~0.36 kg (2.5e5 m < 2.5 x 2e5 m) the cap leaves a node KGn itself)
+          const fk = side && DMG_ON ? Math.max(0, Math.min(KGn[i], 2.5 * KTn[i]) * _pen[3] - CGn[i] * vn) : KTn[i] * L - (vn < 0 ? CTn[i] * vn : 0);
           f[i3] += fk*nx; f[i3+1] += fk*ny; f[i3+2] += fk*nz;
           cIx += fk * nx * dt; cIy += fk * ny * dt; cIz += fk * nz * dt;
           if (ny > 0.5) way = 1; else if (ny < -0.5) { if (way !== 1) way = 2; } else if (!way) way = 3;
