@@ -1,5 +1,6 @@
-a0-hp3-3 (A0 Assist + A0 Integration, HOTFIX CANDIDATE a0-hp3, list a0-hp3-3.txt of claude/a0-hp3-jobs 275d03758, README read): on 579fb232f (claude/a0-hp-test-3, build ff02daf9c9f2, committed: no build), every line from flyDiy/ in order; in progress. L<nn>.log = list line nn (comment lines not counted); B26_*.log = the red gates once on the base 8dec759d6 (master, the live release).
+DONE a0-hp3-3: PASS 108 / FAIL 15 / NO VERDICT 0
 
+a0-hp3-3 (A0 Assist + A0 Integration, HOTFIX CANDIDATE a0-hp3, the third cut; list a0-hp3-3.txt of claude/a0-hp3-jobs 275d03758, README read): on 579fb232f (claude/a0-hp-test-3, build ff02daf9c9f2, committed: no build), clean worktree; HEADCHECK and HEAD <sha>, checked in meta.txt. Every non-comment line of the list run with bash from flyDiy/ in order, red or not, pushed after every line: L<nn>.log = list line nn (1 the master fetch, 2 the HEAD check, 3 the uncommitted 3 h copy run_gates_long.js, never committed, 4-25 the gate lines). A gate with no GATE line or a killed page ran once more alone, --jobs=1 (L<nn>_<GATE>_alone.log; both reported). Line 26: no full log on exactly 8dec759d6 was found among the pushed ci-results branches, so every red gate ran once on the base 8dec759d6 (master, the live release), built as it is, HEAD checked, its own worktree, at its line's --jobs (B26_*.log; no GATE line there: once more alone). Below: one row per gate (its own GATE line; NO VERDICT with the reason), every FAIL row word for word; then per red gate our rows, the base's rows and the rows NOT word for word on the base.
 HEADCHECK git rev-parse HEAD = 579fb232f62113cce0a2ee6207a11171e43aea23 = the job's ref 579fb232f62113cce0a2ee6207a11171e43aea23
 MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-22T10:23:23Z)
 LINE 01/26 start 10:23:23, from flyDiy/: git fetch -q origin master:refs/remotes/origin/master   # FIRST: a fresh origin/master for COMMITHYGIENE
@@ -476,4 +477,290 @@ LINE 26 exit 0, 10290 s | base done
         FAIL  metal/flight/off: Chromium 158.0.8127.88 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
         FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
 
-SO FAR: PASS 108 / FAIL 15 / NO VERDICT 0
+DONE a0-hp3-3: PASS 108 / FAIL 15 / NO VERDICT 0
+
+# every red gate of a0-hp3-3 (579fb232f) against the base 8dec759d6 (master, the live release): our rows, the base rows, the rows NOT word for word on the base
+  SCENERYED: ours FAIL, 1 FAIL rows
+    base: this job B26_j2_SCENERYED_POD_OBSTACLE_FREIGHT_PREMCOOK_SKISARDENT_TREECRASH.log (once on 8dec759d6, HEAD checked): GATE SCENERYED: FAIL (1)
+      ours, NOT on base:  ! 20b ...and with Metlakatla put back under 2500 ms (4155 ms, 442 plots; 3.95 s before G3081 on the flight world)
+      base only:          ! 20b ...and with Metlakatla put back under 2500 ms (3736 ms, 442 plots; 3.95 s before G3081 on the flight world)
+  POD: ours FAIL, 2 FAIL rows
+    base: this job B26_j2_SCENERYED_POD_OBSTACLE_FREIGHT_PREMCOOK_SKISARDENT_TREECRASH.log (once on 8dec759d6, HEAD checked): GATE POD: PASS
+      ours, NOT on base:  FAIL floats: pod off, the whole def is the base's bytes (c3cf46f1:181090)
+      ours, NOT on base:  FAIL floats: pod off, the shakedown sheet is the base's bytes (eacab22e:9943)
+  OBSTACLE: ours FAIL, 1 FAIL rows
+    base: this job B26_j2_SCENERYED_POD_OBSTACLE_FREIGHT_PREMCOOK_SKISARDENT_TREECRASH.log (once on 8dec759d6, HEAD checked): GATE OBSTACLE: FAIL
+      ours, same on base: FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+  DMGSETTLE: ours FAIL, 2 FAIL rows
+    base: this job B26_j1_DMGSETTLE_GARAGETAPS_DMGWALL_ROUNDTRIP_PILOTMATRIX_INSTANT_O.log (once on 8dec759d6, HEAD checked): GATE DMGSETTLE: FAIL
+      ours, same on base: FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+      ours, NOT on base:  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
+      base only:          FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+      base only:          FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+  GARAGETAPS: ours FAIL, 1 FAIL rows
+    base: this job B26_j1_DMGSETTLE_GARAGETAPS_DMGWALL_ROUNDTRIP_PILOTMATRIX_INSTANT_O.log (once on 8dec759d6, HEAD checked): GATE GARAGETAPS: PASS
+      ours, NOT on base:  FAIL GARAGETAPS phone: the three tabs are there to tap  ({"edTabFinish":"ok","edTabWear":"hidden","edTabShape":"ok","slider topRound":"ok","undo":"ok","redo":"ok","select canopy":"ok","check canClear":"ok","bar inside":"ok","bar aids":"ok","bar sound":"ok","sound card opens":"ok","sound card shuts":"ok","rail camera":"ok","rail display":"ok","display: side view pill":"ok","rail night":"ok","rail controls":"ok","rail graphics":"ok","graphics screen shuts":"ok","rail audio":"ok","rail legend":"ok"})
+  DMGWALL: ours FAIL, 2 FAIL rows
+    base: this job B26_j1_DMGSETTLE_GARAGETAPS_DMGWALL_ROUNDTRIP_PILOTMATRIX_INSTANT_O.log (once on 8dec759d6, HEAD checked): GATE DMGWALL: FAIL
+      ours, NOT on base:  FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
+      ours, NOT on base:  FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
+      base only:          FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+      base only:          FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+  FREIGHT: ours FAIL, 4 FAIL rows
+    base: this job B26_j2_SCENERYED_POD_OBSTACLE_FREIGHT_PREMCOOK_SKISARDENT_TREECRASH.log (once on 8dec759d6, HEAD checked): GATE FREIGHT: PASS
+      ours, NOT on base:  - c172stol: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)
+      ours, NOT on base:  - c172f: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)
+      ours, NOT on base:  2570 checks (cards measured)
+      ours, NOT on base:  (exit code 1)
+  PREMCOOK: ours FAIL, 1 FAIL rows
+    base: this job B26_j2_SCENERYED_POD_OBSTACLE_FREIGHT_PREMCOOK_SKISARDENT_TREECRASH.log (once on 8dec759d6, HEAD checked): GATE PREMCOOK: FAIL
+      ours, same on base: FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+  SKISARDENT: ours FAIL, 1 FAIL rows
+    base: this job B26_j2_SCENERYED_POD_OBSTACLE_FREIGHT_PREMCOOK_SKISARDENT_TREECRASH.log (once on 8dec759d6, HEAD checked): GATE SKISARDENT: FAIL (2)
+      ours, NOT on base:  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+      base only:          FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4579 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+      base only:          FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+  TREECRASH: ours FAIL, 3 FAIL rows
+    base: this job B26_j2_SCENERYED_POD_OBSTACLE_FREIGHT_PREMCOOK_SKISARDENT_TREECRASH.log (once on 8dec759d6, HEAD checked): GATE TREECRASH: PASS + GATE TREECRASH: FAIL + GATE TREECRASH: FAIL
+      ours, NOT on base:  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+      ours, NOT on base:  FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+      ours, NOT on base:  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+      base only:          FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
+      base only:          FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
+      base only:          FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+  ROUNDTRIP: ours FAIL, 3 FAIL rows
+    base: this job B26_j1_DMGSETTLE_GARAGETAPS_DMGWALL_ROUNDTRIP_PILOTMATRIX_INSTANT_O.log (once on 8dec759d6, HEAD checked): GATE ROUNDTRIP: FAIL (5)
+      ours, same on base: FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      ours, same on base: FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      ours, same on base: FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  PILOTMATRIX: ours FAIL, 6 FAIL rows
+    base: this job B26_j1_DMGSETTLE_GARAGETAPS_DMGWALL_ROUNDTRIP_PILOTMATRIX_INSTANT_O.log (once on 8dec759d6, HEAD checked): GATE PILOTMATRIX: FAIL (6 regressed)
+      ours, same on base: REGRESSED cub:HOME:x2: verdict true -> warn
+      ours, same on base: REGRESSED cub:HOME:x4: verdict warn -> false
+      ours, NOT on base:  REGRESSED cub:HOME:x4: swing 15 -> 27.4
+      ours, same on base: REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+      ours, same on base: REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+      ours, same on base: REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+      base only:          REGRESSED cub:HOME:x4: swing 15 -> 25.1
+  INSTANT: ours FAIL, 75 FAIL rows
+    base: this job B26_j1_DMGSETTLE_GARAGETAPS_DMGWALL_ROUNDTRIP_PILOTMATRIX_INSTANT_O.log (once on 8dec759d6, HEAD checked): GATE INSTANT: FAIL (4 row(s) differ)
+      ours, same on base: == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+      ours, NOT on base:  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.4 s)
+      ours, NOT on base:  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (7.5 s)
+      ours, NOT on base:  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (6.9 s)
+      ours, NOT on base:  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.7 s)
+      ours, NOT on base:  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (10.2 s)
+      ours, NOT on base:  paxLen       previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (8.3 s)
+      ours, NOT on base:  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (10.2 s)
+      ours, same on base: @0 short: Group #  # true # 0 # 0,0,1,0,0.19456,0.98089,0,0, ..@78: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  #
+      ours, same on base: long:  Group #  # true # 0 # 0,0,1,0,0.19456,0.98089,0,0, ..@78: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  #
+      ours, same on base: @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1945 ..@92: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  #
+      ours, same on base: long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1945 ..@92: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  #
+      ours, same on base: @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19456,0.980 ..@85: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  #
+      ours, same on base: long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19456,0.980 ..@85: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  #
+      ours, same on base: footwell, crew: short {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+      ours, same on base: writes, short:
+      ours, same on base: -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+      ours, NOT on base:  -2.161/0.002/-0.412  flownBlock (app.js:3964:16) < buildModel (app.js:3976:5) < setAircraft (app.js:9922:13)
+      ours, NOT on base:  -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19068:30)
+      ours, same on base: writes, long:
+      ours, NOT on base:  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (9.8 s)
+      ours, same on base: @0 short: Group #  # true # 0 # 0,0,1,0,0.19429,0.98094,0,0, ..@79:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  #
+      ours, same on base: long:  Group #  # true # 0 # 0,0,1,0,0.19429,0.98094,0,0, ..@79:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  #
+      ours, same on base: @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1942 ..@93:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  #
+      ours, same on base: long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1942 ..@93:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  #
+      ours, same on base: @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19429,0.980 ..@86:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  #
+      ours, same on base: long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19429,0.980 ..@86:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  #
+      ours, same on base: footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}
+      ours, same on base: -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+      ours, NOT on base:  -2.157/-0.125/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19068:30)
+      ours, NOT on base:  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.4 s)
+      ours, same on base: @0 short: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  #
+      ours, same on base: long:  Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  #
+      ours, same on base: @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  #
+      ours, same on base: long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  #
+      ours, same on base: @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  #
+      ours, same on base: long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  #
+      ours, same on base: footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+      ours, NOT on base:  rimW         previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (9.3 s)
+      ours, NOT on base:  dashDepth    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (8.5 s)
+      ours, same on base: frCabTopW    (no visible slider)
+      ours, NOT on base:  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (10.9 s)
+      ours, same on base: @0 short: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  #
+      ours, same on base: long:  Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  #
+      ours, same on base: @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  #
+      ours, same on base: long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  #
+      ours, same on base: @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  #
+      ours, same on base: long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  #
+      ours, same on base: footwell, crew: short {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}  long {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}
+      ours, same on base: -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+      ours, same on base: -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+      ours, NOT on base:  -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19068:30)
+      ours, NOT on base:  shoulderT    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (8.2 s)
+      ours, NOT on base:  wall cub: 417 s (boot 226 s; slowest rows dashBack 11 s, noseDroop 10 s, seatH 10 s)
+      ours, same on base: == metal  boot spec fff949ef96fe7078  chain ok, 17 layers
+      ours, NOT on base:  wgSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (15.6 s)
+      ours, NOT on base:  wgChord      previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (14.5 s)
+      ours, NOT on base:  stSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (12.7 s)
+      ours, NOT on base:  s1X          previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (14.6 s)
+      ours, NOT on base:  seatH        previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (15.3 s)
+      ours, NOT on base:  paxLen       previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.1 s)
+      ours, NOT on base:  halfW        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.4 s)
+      ours, NOT on base:  roofY        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.9 s)
+      ours, NOT on base:  noseDroop    previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.8 s)
+      ours, NOT on base:  rimW         previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (15.3 s)
+      ours, NOT on base:  dashDepth    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (14.0 s)
+      ours, NOT on base:  dashBack     previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (15.3 s)
+      ours, NOT on base:  shoulderT    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (14.4 s)
+      ours, NOT on base:  wall metal: 613 s (boot 308 s; slowest rows wgSpan 16 s, rimW 15 s, dashBack 15 s)
+      ours, same on base: 4 row(s) differ
+      ours, same on base: (exit code 1)
+      ours, NOT on base:  ──────── summary ────────
+      ours, NOT on base:  INSTANT   FAIL  1030.8 s
+      ours, NOT on base:  total           1030.8 s
+      ours, NOT on base:  BATTERY: FAIL — never deliver red.
+      base only:          -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19022:30)
+      base only:          -2.157/-0.125/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19022:30)
+      base only:          -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19022:30)
+      base only:          -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+      base only:          dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (13.8 s)
+      base only:          dashBack     previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (16.1 s)
+      base only:          dashDepth    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (10.9 s)
+      base only:          dashDepth    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (14.8 s)
+      base only:          halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (11.1 s)
+      base only:          halfW        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.9 s)
+      base only:          noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (11.7 s)
+      base only:          noseDroop    previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (15.0 s)
+      base only:          paxLen       previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (10.4 s)
+      base only:          paxLen       previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (15.8 s)
+      base only:          rimW         previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (10.8 s)
+      base only:          rimW         previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (15.6 s)
+      base only:          roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (11.5 s)
+      base only:          roofY        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.7 s)
+      base only:          s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (10.1 s)
+      base only:          s1X          previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (14.3 s)
+      base only:          seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (11.3 s)
+      base only:          seatH        previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (15.0 s)
+      base only:          shoulderT    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (9.7 s)
+      base only:          shoulderT    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (13.4 s)
+      base only:          stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (8.4 s)
+      base only:          stSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (13.4 s)
+      base only:          wall cub: 472 s (boot 247 s; slowest rows dashBack 14 s, noseDroop 12 s, roofY 12 s)
+      base only:          wall metal: 685 s (boot 369 s; slowest rows wgSpan 16 s, dashBack 16 s, paxLen 16 s)
+      base only:          wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (9.9 s)
+      base only:          wgChord      previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (15.6 s)
+      base only:          wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (10.0 s)
+      base only:          wgSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (16.1 s)
+  OPENORDER: ours FAIL, 9 FAIL rows
+    base: this job B26_j1_DMGSETTLE_GARAGETAPS_DMGWALL_ROUNDTRIP_PILOTMATRIX_INSTANT_O.log (once on 8dec759d6, HEAD checked): GATE OPENORDER: FAIL (9)
+      ours, same on base: FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+      ours, same on base: FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+      ours, same on base: FAIL 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle - spec 1, errors 0, notes 0, drawn 2 differ
+      ours, same on base: FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+      ours, same on base: FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+      ours, same on base: FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+      ours, same on base: FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+      ours, same on base: FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+      ours, same on base: FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+  DMGDETERMINISM: ours FAIL, 20 FAIL rows
+    base: this job B26_j1_DMGSETTLE_GARAGETAPS_DMGWALL_ROUNDTRIP_PILOTMATRIX_INSTANT_O.log (once on 8dec759d6, HEAD checked): GATE DMGDETERMINISM: FAIL
+      ours, same on base: FAIL  the census: 621 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos (node tools/_core_math_sites.js --apply)
+      ours, same on base: FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+      ours, NOT on base:  FAIL  cub/noseover/on: Chromium 158.0.8127.88 1ff1343600d445e7 (24 broken, 10813.0 J) - node bcea26cb3899473d (24)
+      ours, NOT on base:  FAIL  cub/trunk0/on: Chromium 158.0.8127.88 c495d975aa91bf67 (104 broken, 26586.2 J) - node e98a055d9b5078ac (103)
+      ours, NOT on base:  FAIL  cub/trunk25/on: Chromium 158.0.8127.88 cea36f7795141833 (54 broken, 13699.4 J) - node d465c0968e95d505 (54)
+      ours, NOT on base:  FAIL  cub/trunk0/off: Chromium 158.0.8127.88 f734fe71d2a1bde8 (0 broken, 0.0 J) - node ab0a43ffebdf2175 (0)
+      ours, NOT on base:  FAIL  cub/flight/off: Chromium 158.0.8127.88 55d468227ba5dbd2 (0 broken, 0.0 J) - node 5f553beb754fecab (0)
+      ours, same on base: FAIL  jodel/taxi/on: Chromium 158.0.8127.88 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+      ours, same on base: FAIL  jodel/noseover/on: Chromium 158.0.8127.88 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+      ours, NOT on base:  FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 96ce733b5ccc3de2 (131 broken, 12262.4 J) - node 698de62e2f5cdd9f (131)
+      ours, NOT on base:  FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 0c46178ba6d4d6c9 (59 broken, 4533.2 J) - node 1b4accb78be3acdf (59)
+      ours, NOT on base:  FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 75d57c0119f4d226 (0 broken, 0.0 J) - node 8886fabe0c7c5d04 (0)
+      ours, NOT on base:  FAIL  jodel/flight/off: Chromium 158.0.8127.88 52626914665975ff (0 broken, 0.0 J) - node b159f7f3474e6ea2 (0)
+      ours, same on base: FAIL  metal/taxi/on: Chromium 158.0.8127.88 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+      ours, same on base: FAIL  metal/noseover/on: Chromium 158.0.8127.88 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+      ours, NOT on base:  FAIL  metal/trunk0/on: Chromium 158.0.8127.88 42ed3467f5aacf0c (116 broken, 39283.9 J) - node 2789b85a9583bb38 (116)
+      ours, NOT on base:  FAIL  metal/trunk25/on: Chromium 158.0.8127.88 cccc1c2897a0360f (36 broken, 19037.2 J) - node 8d43ef740da205ed (36)
+      ours, NOT on base:  FAIL  metal/trunk0/off: Chromium 158.0.8127.88 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
+      ours, NOT on base:  FAIL  metal/flight/off: Chromium 158.0.8127.88 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
+      ours, same on base: FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+      base only:          FAIL  cub/flight/off: Chromium 158.0.8127.88 e61cf1c42e6c975c (0 broken, 0.0 J) - node f223d3aeaf5aa2de (0)
+      base only:          FAIL  cub/noseover/on: Chromium 158.0.8127.88 3c047991db91fe28 (24 broken, 10812.8 J) - node 89d80d17594e1788 (24)
+      base only:          FAIL  cub/trunk0/off: Chromium 158.0.8127.88 2ac9efa5937c59ff (0 broken, 0.0 J) - node e00dd797df7e752e (0)
+      base only:          FAIL  cub/trunk0/on: Chromium 158.0.8127.88 b258e35b4c1e6110 (105 broken, 26867.6 J) - node 5efbd7e4dbf72ad9 (104)
+      base only:          FAIL  cub/trunk25/on: Chromium 158.0.8127.88 d2754e4c10722e16 (54 broken, 13775.6 J) - node 75e60fbc611b188b (54)
+      base only:          FAIL  jodel/flight/off: Chromium 158.0.8127.88 b892269e4d2e53e7 (0 broken, 0.0 J) - node f1c77bb852ce4072 (0)
+      base only:          FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 497b3ae25db834b9 (0 broken, 0.0 J) - node 27e2b5ae60d69d62 (0)
+      base only:          FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 1c77f7f078233732 (137 broken, 12196.7 J) - node 65b75bda27ee2c21 (137)
+      base only:          FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 1e10a058a2dfc380 (59 broken, 4518.4 J) - node e6ffc7773017feac (59)
+      base only:          FAIL  metal/flight/off: Chromium 158.0.8127.88 c9e894d89500a7af (0 broken, 0.0 J) - node d99126a6fc13fd01 (0)
+      base only:          FAIL  metal/trunk0/off: Chromium 158.0.8127.88 3ca814e627121175 (0 broken, 0.0 J) - node 4835ec96dc73f596 (0)
+      base only:          FAIL  metal/trunk0/on: Chromium 158.0.8127.88 4efc4e4c61ecbbf8 (117 broken, 39093.1 J) - node fdd9da0101ecbda6 (117)
+      base only:          FAIL  metal/trunk25/on: Chromium 158.0.8127.88 4fb0af25cf692d8e (35 broken, 19407.9 J) - node b78581d9f0477133 (35)
+
+# our red rows NOT word for word on the base (65)
+  SCENERYED: ! 20b ...and with Metlakatla put back under 2500 ms (4155 ms, 442 plots; 3.95 s before G3081 on the flight world)
+  POD: FAIL floats: pod off, the whole def is the base's bytes (c3cf46f1:181090)
+  POD: FAIL floats: pod off, the shakedown sheet is the base's bytes (eacab22e:9943)
+  DMGSETTLE: FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
+  GARAGETAPS: FAIL GARAGETAPS phone: the three tabs are there to tap  ({"edTabFinish":"ok","edTabWear":"hidden","edTabShape":"ok","slider topRound":"ok","undo":"ok","redo":"ok","select canopy":"ok","check canClear":"ok","bar inside":"ok","bar aids":"ok","bar sound":"ok","sound card opens":"ok","sound card shuts":"ok","rail camera":"ok","rail display":"ok","display: side view pill":"ok","rail night":"ok","rail controls":"ok","rail graphics":"ok","graphics screen shuts":"ok","rail audio":"ok","rail legend":"ok"})
+  DMGWALL: FAIL  metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %)
+  DMGWALL: FAIL  metal nosein: past 1 cm 1341 of 869786 (<= 0.1 %)
+  FREIGHT: - c172stol: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)
+  FREIGHT: - c172f: FREIGHT_CARDS = its build measured off its mesh (tools/_freight_site.js)
+  FREIGHT: 2570 checks (cards measured)
+  FREIGHT: (exit code 1)
+  SKISARDENT: FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+  TREECRASH: FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+  TREECRASH: FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+  TREECRASH: FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+  PILOTMATRIX: REGRESSED cub:HOME:x4: swing 15 -> 27.4
+  INSTANT: wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.4 s)
+  INSTANT: wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (7.5 s)
+  INSTANT: stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (6.9 s)
+  INSTANT: s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.7 s)
+  INSTANT: seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (10.2 s)
+  INSTANT: paxLen       previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (8.3 s)
+  INSTANT: halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (10.2 s)
+  INSTANT: -2.161/0.002/-0.412  flownBlock (app.js:3964:16) < buildModel (app.js:3976:5) < setAircraft (app.js:9922:13)
+  INSTANT: -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19068:30)
+  INSTANT: roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (9.8 s)
+  INSTANT: -2.157/-0.125/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19068:30)
+  INSTANT: noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (10.4 s)
+  INSTANT: rimW         previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (9.3 s)
+  INSTANT: dashDepth    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (8.5 s)
+  INSTANT: dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (10.9 s)
+  INSTANT: -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19068:30)
+  INSTANT: shoulderT    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (8.2 s)
+  INSTANT: wall cub: 417 s (boot 226 s; slowest rows dashBack 11 s, noseDroop 10 s, seatH 10 s)
+  INSTANT: wgSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (15.6 s)
+  INSTANT: wgChord      previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (14.5 s)
+  INSTANT: stSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (12.7 s)
+  INSTANT: s1X          previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (14.6 s)
+  INSTANT: seatH        previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (15.3 s)
+  INSTANT: paxLen       previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.1 s)
+  INSTANT: halfW        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.4 s)
+  INSTANT: roofY        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.9 s)
+  INSTANT: noseDroop    previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (14.8 s)
+  INSTANT: rimW         previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (15.3 s)
+  INSTANT: dashDepth    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (14.0 s)
+  INSTANT: dashBack     previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (15.3 s)
+  INSTANT: shoulderT    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (14.4 s)
+  INSTANT: wall metal: 613 s (boot 308 s; slowest rows wgSpan 16 s, rimW 15 s, dashBack 15 s)
+  INSTANT: ──────── summary ────────
+  INSTANT: INSTANT   FAIL  1030.8 s
+  INSTANT: total           1030.8 s
+  INSTANT: BATTERY: FAIL — never deliver red.
+  DMGDETERMINISM: FAIL  cub/noseover/on: Chromium 158.0.8127.88 1ff1343600d445e7 (24 broken, 10813.0 J) - node bcea26cb3899473d (24)
+  DMGDETERMINISM: FAIL  cub/trunk0/on: Chromium 158.0.8127.88 c495d975aa91bf67 (104 broken, 26586.2 J) - node e98a055d9b5078ac (103)
+  DMGDETERMINISM: FAIL  cub/trunk25/on: Chromium 158.0.8127.88 cea36f7795141833 (54 broken, 13699.4 J) - node d465c0968e95d505 (54)
+  DMGDETERMINISM: FAIL  cub/trunk0/off: Chromium 158.0.8127.88 f734fe71d2a1bde8 (0 broken, 0.0 J) - node ab0a43ffebdf2175 (0)
+  DMGDETERMINISM: FAIL  cub/flight/off: Chromium 158.0.8127.88 55d468227ba5dbd2 (0 broken, 0.0 J) - node 5f553beb754fecab (0)
+  DMGDETERMINISM: FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 96ce733b5ccc3de2 (131 broken, 12262.4 J) - node 698de62e2f5cdd9f (131)
+  DMGDETERMINISM: FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 0c46178ba6d4d6c9 (59 broken, 4533.2 J) - node 1b4accb78be3acdf (59)
+  DMGDETERMINISM: FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 75d57c0119f4d226 (0 broken, 0.0 J) - node 8886fabe0c7c5d04 (0)
+  DMGDETERMINISM: FAIL  jodel/flight/off: Chromium 158.0.8127.88 52626914665975ff (0 broken, 0.0 J) - node b159f7f3474e6ea2 (0)
+  DMGDETERMINISM: FAIL  metal/trunk0/on: Chromium 158.0.8127.88 42ed3467f5aacf0c (116 broken, 39283.9 J) - node 2789b85a9583bb38 (116)
+  DMGDETERMINISM: FAIL  metal/trunk25/on: Chromium 158.0.8127.88 cccc1c2897a0360f (36 broken, 19037.2 J) - node 8d43ef740da205ed (36)
+  DMGDETERMINISM: FAIL  metal/trunk0/off: Chromium 158.0.8127.88 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
+  DMGDETERMINISM: FAIL  metal/flight/off: Chromium 158.0.8127.88 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
