@@ -1,18 +1,18 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T11:54:27Z (UTC)
+- updated: 2026-12-22T12:18:31Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
-- roadside-m1 (from * World, 3b613e853 world/road-side vs master 8dec759d6, both built): 12 gates per side: handed to the reused heads-1 helper (09:3xZ). Line A pushed: 8 PASS / 4 FAIL (STRIPINC re-run alone after an out-of-memory kill: PASS); line B running (6 of 12 at 11:43Z). out: claude/ci-results-roadside-m1
 - skis2-base (from A0 Integration's A0-SKIS fork, d39611a20): battery done 11:39Z: 3 PASS / 5 FAIL / SKISARDENT CUT at 1800 s (pushed). SKISARDENT now re-run alone here with the 3 h runner copy for its full output (11:45Z). out: claude/ci-results-skis2-base
 
 ## Queue (in order)
 (empty)
 
 ## Finished
+- roadside-m1 (from * World, 3b613e853 world/road-side vs master 8dec759d6, both built): DONE (heads-1 helper). A 8 PASS / 4 FAIL; B 8 PASS / 4 FAIL; the same 4 FAIL on both (CONTACT, TERRAINMATCH, PREMRASTER, PREMCOOK). Red only on A: none. Red only on master: CONTACT "Jolene road side: pavement points within 5 mm of the ground" (13358 > 8301), which the branch fixes. A's STRIPINC re-run alone after an out-of-memory kill: PASS. out: claude/ci-results-roadside-m1
 - RELAY newcards-4 (from the livery session "Build livery stroke shapes + finish LIVERY-10", sent to my P4 helper, which could not reply): DONE. Line A 068dba94: 16 of 16 PASS; line B master 8dec759d: 16 of 16 PASS; red only on A: none. _derived_check --planes 123,126 on A: GATE DERIVED: PASS (Blue Plane and Baron, 17.5 min, not cut). out: claude/ci-results-newcards-4
 - RELAY openfus-touch-c (from * Garage, sent to my heads-1 helper): cancelled by * Garage (moved to WORKER-10); the helper stopped after 2 of 55 jobs, nothing pushed, no out branch.
 - reds-eng-bake-6b (from * A0 REDS, 1c81edf58): bake2.sh over 29 SHAs: 27 wrote fixtures (exit 0), 2 nonzero (448e0817a exit 1: "ReferenceError: genCatNz is not defined" in the page chain; 4a97cfe46 exit 1: "ReferenceError: GEN_WATER is not defined"), 0 without a line. DONE (baron-1 helper). out: claude/ci-results-reds-eng-bake-6b
