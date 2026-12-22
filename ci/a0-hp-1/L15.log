@@ -305,3 +305,117 @@ SHARD 3/4: 2 of 10 heavy jobs
 finals into the ground: none | 7040 plans, 65 s
 GATE FINALCLEAR: PASS
 [run_gates] 9/12 jobs done · running ROUTE/0 20 s, ROUTE/1 7 s
+[run_gates] 9/12 jobs done · running ROUTE/0 50 s, ROUTE/1 37 s
+[run_gates] 9/12 jobs done · running ROUTE/0 80 s, ROUTE/1 67 s
+[run_gates] 9/12 jobs done · running ROUTE/0 110 s, ROUTE/1 97 s
+[run_gates] 9/12 jobs done · running ROUTE/0 140 s, ROUTE/1 127 s
+[run_gates] 9/12 jobs done · running ROUTE/0 170 s, ROUTE/1 157 s
+[run_gates] 9/12 jobs done · running ROUTE/0 200 s, ROUTE/1 187 s
+[run_gates] 9/12 jobs done · running ROUTE/0 230 s, ROUTE/1 217 s
+[run_gates] 9/12 jobs done · running ROUTE/0 260 s, ROUTE/1 247 s
+[run_gates] 9/12 jobs done · running ROUTE/0 290 s, ROUTE/1 277 s
+[run_gates] 9/12 jobs done · running ROUTE/0 320 s, ROUTE/1 307 s
+[run_gates] 9/12 jobs done · running ROUTE/0 350 s, ROUTE/1 337 s
+[run_gates] 9/12 jobs done · running ROUTE/0 380 s, ROUTE/1 367 s
+[run_gates] 9/12 jobs done · running ROUTE/0 410 s, ROUTE/1 397 s
+[run_gates] 9/12 jobs done · running ROUTE/0 440 s, ROUTE/1 427 s
+[run_gates] 10/12 jobs done · running ROUTE/1 457 s, ROUTE/2 18 s
+[run_gates] 10/12 jobs done · running ROUTE/1 487 s, ROUTE/2 48 s
+[run_gates] 11/12 jobs done · running ROUTE/2 78 s
+[run_gates] 11/12 jobs done · running ROUTE/2 108 s
+[run_gates] 11/12 jobs done · running ROUTE/2 139 s
+[run_gates] 11/12 jobs done · running ROUTE/2 169 s
+[run_gates] 11/12 jobs done · running ROUTE/2 199 s
+[run_gates] 11/12 jobs done · running ROUTE/2 229 s
+[run_gates] 11/12 jobs done · running ROUTE/2 259 s
+[run_gates] 11/12 jobs done · running ROUTE/2 289 s
+[run_gates] 11/12 jobs done · running ROUTE/2 319 s
+[run_gates] 11/12 jobs done · running ROUTE/2 349 s
+=== ROUTE ===
+--- shard 0/3 (452.0 s) ---
+model: ok
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 944 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:cub: ok (134 s) [shard 0/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:dest: ok (157 s) [shard 0/3]
+  fly:cub/student: WP1 89 m of 174, +3.9 m
+  fly:cub/student: WP2 165 m of 258, -5.9 m
+  fly:cub/student: WP3 33 m of 150, -0.1 m
+  fly:cub/student: WP4 21 m of 150, -0.8 m
+  fly:cub/student: WP5 0 m of 150, +1.7 m
+  fly:cub/student: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 952 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.17 m/s past); route 80-632 s, min 151 m agl, reversals 52.5/45.6
+  persona:student: ok (145 s) [shard 0/3]
+ROUTE: 0 failure(s), 452 s [shard 0/3]
+GATE ROUTE: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (489.9 s) ---
+fly:jodel: WP1 63 m of 150, +3.5 m
+  fly:jodel: WP2 142 m of 232, -6.0 m
+  fly:jodel: WP3 30 m of 150, -0.3 m
+  fly:jodel: WP4 20 m of 150, -0.5 m
+  fly:jodel: WP5 0 m of 150, +1.3 m
+  fly:jodel: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>LOITER in 759 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.56 m/s past); route 102-609 s, min 151 m agl, reversals 2.0/15.2
+  fly:jodel: 1 failed (186 s) [shard 1/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:dest-air: ok (162 s) [shard 1/3]
+  fly:cub/hamfist: WP1 76 m of 150, +4.5 m
+  fly:cub/hamfist: WP2 114 m of 201, -5.6 m
+  fly:cub/hamfist: WP3 26 m of 150, +0.5 m
+  fly:cub/hamfist: WP4 17 m of 150, -1.5 m
+  fly:cub/hamfist: WP5 0 m of 150, +2.6 m
+  fly:cub/hamfist: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.1 s (worst 0.51, the hand-over's first 10 s -0.36 m/s past); route 82-632 s, min 149 m agl, reversals 103.0/87.7
+  persona:hamfist: ok (141 s) [shard 1/3]
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+ROUTE: 1 failure(s), 490 s [shard 1/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (349.5 s) ---
+fly:metal: WP1 113 m of 183, +5.2 m
+  fly:metal: WP2 324 m of 433, -9.5 m
+  fly:metal: WP3 63 m of 150, -1.2 m
+  fly:metal: WP4 38 m of 150, -1.4 m
+  fly:metal: WP5 0 m of 150, +1.9 m
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 710 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.50 m/s past); route 84-428 s, min 151 m agl, reversals 2.3/23.9
+  fly:metal: 2 failed (204 s) [shard 2/3]
+  fly:cub/club: WP1 76 m of 156, +4.0 m
+  fly:cub/club: WP2 128 m of 216, -5.7 m
+  fly:cub/club: WP3 27 m of 150, -0.5 m
+  fly:cub/club: WP4 17 m of 150, -1.0 m
+  fly:cub/club: WP5 0 m of 150, +1.3 m
+  fly:cub/club: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.10 m/s past); route 80-630 s, min 151 m agl, reversals 5.6/4.8
+  persona:club: ok (145 s) [shard 2/3]
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+ROUTE: 2 failure(s), 349 s [shard 2/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+(exit code 1)
+
+──────── summary ────────
+TOUR      FAIL  1665.5 s  [4 shards]
+UNIFY     FAIL   906.8 s  [4 shards]
+FINALCLEAR PASS    73.1 s
+ROUTE     FAIL   489.9 s  [3 shards]
+total           3135.3 s
+wall            3754.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

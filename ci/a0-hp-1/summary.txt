@@ -36,6 +36,7 @@ LINE 13 exit 1, 1008 s | 5 GATE lines, 1 FAIL
 LINE 14/27 start 03:51:18, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MONOWHEEL,MISSIONFEAS,DMGWIND,STORESPOT
 LINE 14 exit 1, 1916 s | 4 GATE lines, 1 FAIL
 LINE 15/27 start 04:23:17, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FINALCLEAR,UNIFY,TOUR,ROUTE
+LINE 15 exit 1, 3754 s | 12 GATE lines, 9 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 04: GATE BOOT: PASS
@@ -176,10 +177,25 @@ LINE 15/27 start 04:23:17, from flyDiy/: node tools/run_gates_long.js --no-build
         FAIL 3d ...and stops on the stand  (912.9 m)
   DMGWIND          PASS       line 14: GATE DMGWIND: PASS
   STORESPOT        PASS       line 14: GATE STORESPOT: PASS
-  FINALCLEAR       RUNNING    (line 15)
-  UNIFY            RUNNING    (line 15)
-  TOUR             RUNNING    (line 15)
-  ROUTE            RUNNING    (line 15)
+  FINALCLEAR       PASS       line 15: GATE FINALCLEAR: PASS
+  UNIFY            FAIL       line 15: GATE UNIFY: FAIL + GATE UNIFY: FAIL + GATE UNIFY: FAIL + GATE UNIFY: FAIL (4 GATE lines, one per shard)
+        FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+        FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+        FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+        FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+        FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+  TOUR             FAIL       line 15: GATE TOUR: FAIL (2) + GATE TOUR: FAIL (4) + GATE TOUR: FAIL (1) (4 GATE lines, one per shard)
+        FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+        FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.7 m (the hold 110 m in))
+        FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+        FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: a fus member broke; yield: 185 member(s) yielded (first: {"beam":122,"cls":"fus","t":915.2679011539362}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 915.2); dent: the airframe dented)
+        FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+        FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+        FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
+  ROUTE            FAIL       line 15: GATE ROUTE: FAIL + GATE ROUTE: FAIL (3 GATE lines, one per shard)
+        FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+        FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+        FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
   TUTORFLY         NOT RUN YET (line 16)
   FLOATDUP         NOT RUN YET (line 17)
   POSEHIDDEN       NOT RUN YET (line 18)
@@ -192,4 +208,4 @@ LINE 15/27 start 04:23:17, from flyDiy/: node tools/run_gates_long.js --no-build
   TOW              NOT RUN YET (line 25)
   RWYTREES         NOT RUN YET (line 26)
 
-SO FAR: PASS 98 / FAIL 10 / NO VERDICT 0
+SO FAR: PASS 99 / FAIL 13 / NO VERDICT 0
