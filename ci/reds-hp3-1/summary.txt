@@ -13,9 +13,28 @@ DMGFABRIC FAIL | first failing line: FAIL  cub t25: damage OFF - the base's bits
     FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (43053cd8e878)
     FAIL  metal t0: damage OFF - the base's bits (1d40de628027), no tie store
     FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (b3f0f787956a)
-POD NO VERDICT (no section in the log: not run or cut)
+POD FAIL | first failing line: FAIL cub: pod off, the shakedown sheet is the base's bytes (c8320aa1:10201)
+  FAIL rows (12), word for word:
+    FAIL cub: pod off, the shakedown sheet is the base's bytes (c8320aa1:10201)
+    FAIL jodel: pod off, the shakedown sheet is the base's bytes (7fc5c51e:10185)
+    FAIL c172: pod off, the shakedown sheet is the base's bytes (2afa096:10242)
+    FAIL floats: pod off, the shakedown sheet is the base's bytes (eacab22e:9943)
+    FAIL twinf: pod off, the shakedown sheet is the base's bytes (3359bf8b:9926)
+    FAIL metal: pod off, the shakedown sheet is the base's bytes (2afa096:10242)
+    FAIL cub: no pod - the certificate (31f8fa88:379127) and 300 flown steps (2d1688e6) are the base core's, to the bit
+    FAIL jodel: no pod - the certificate (e755dbbf:472465) and 300 flown steps (e2d90b7a) are the base core's, to the bit
+    FAIL c172: no pod - the certificate (60a0ca7e:477459) and 300 flown steps (1c18e26b) are the base core's, to the bit
+    FAIL floats: no pod - the certificate (d4e9586f:502359) and 300 flown steps (81c3b8a5) are the base core's, to the bit
+    FAIL twinf: no pod - the certificate (a9c7018a:473228) and 300 flown steps (6e631097) are the base core's, to the bit
+    FAIL metal: no pod - the certificate (60a0ca7e:477459) and 300 flown steps (1c18e26b) are the base core's, to the bit
 DMGSKINGPU FAIL | first failing line: FAIL  the shader's mirror = the CPU's exact riding: positions within 0.0167 mm in the world over 3089088 vertex poses on 432 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":3.933,"mesh":"members","v":12421,"ulpWorld":0.00000381,"drawn":60.7}); the CPU path's own float32 storage up to 0.0021 mm; every one finite; 18972 ambiguous (two turns 180 deg apart: either blend is one)
   FAIL rows (1), word for word:
     FAIL  the shader's mirror = the CPU's exact riding: positions within 0.0167 mm in the world over 3089088 vertex poses on 432 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":3.933,"mesh":"members","v":12421,"ulpWorld":0.00000381,"drawn":60.7}); the CPU path's own float32 storage up to 0.0021 mm; every one finite; 18972 ambiguous (two turns 180 deg apart: either blend is one)
 
-TOTALS: 0 PASS, 2 FAIL, 1 NO VERDICT, 0 SKIPPED (of 3)
+TOTALS: 0 PASS, 3 FAIL, 0 NO VERDICT, 0 SKIPPED (of 3)
+--- K=1 ---
+DMGFABRIC NO VERDICT (no section in the log: not run or cut)
+POD NO VERDICT (no section in the log: not run or cut)
+DMGSKINGPU NO VERDICT (no section in the log: not run or cut)
+
+TOTALS: 0 PASS, 0 FAIL, 3 NO VERDICT, 0 SKIPPED (of 3)
