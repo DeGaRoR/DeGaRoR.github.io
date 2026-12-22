@@ -564,3 +564,434 @@ GATE DMGSKINGPU: PASS
 [run_gates] 5/7 jobs done · running DMGPAGEW 234 s
 [run_gates] 5/7 jobs done · running DMGPAGEW 264 s
 [run_gates] 5/7 jobs done · running DMGPAGEW 294 s
+[run_gates] 5/7 jobs done · running DMGPAGEW 324 s
+[run_gates] 5/7 jobs done · running DMGPAGEW 354 s
+[run_gates] 5/7 jobs done · running DMGPAGEW 384 s
+[run_gates] 5/7 jobs done · running DMGPAGEW 414 s
+=== DMGPAGEW ===
+GATE DMGPAGEW - under the physics worker a crash's breaks reach the page (dev.html?simw=1&damage=1, the user's Cub, a trunk at 30 m/s)
+  the flight: {"phase":"live","reason":null,"placeOk":true,"live":true}; placed true; 302 frames, 12.033 s of sim time; the worker's verdict {"reason":"a fus member broke"}; wall 434 s, 7558 MB
+  the page: {"br":105,"firstT":1.367,"recs":127,"riding":751176,"wreck":true,"gone":8,"bodies":8}; the mirror's dmgState on the page's sim
+  the longest drawn live edges at the end: {"t":12.05,"past":0,"worst":[{"rec":4,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-44.4,"len":0.024,"rest":0.012,"tri":1650},{"rec":7,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-44.4,"len":0.024,"rest":0.012,"tri":15979},{"rec":10,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-44.4,"len":0.024,"rest":0.012,"tri":987},{"rec":2,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-46.1,"len":0.035,"rest":0.021,"tri":1594},{"rec":6,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-46.8,"len":0.018,"rest":0.01,"tri":922},{"rec":3,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-47.9,"len":0.025,"rest":0.015,"tri":2407}]}
+  the cut-through at the end: {"recs":50,"copies":10970,"clipped":9402,"meshes":51,"bad":0,"built":59,"refills":552}
+  the wreck lying, the last 2 s of 7 s more: {"frames":120,"rested":10,"why":{"moved":33,"unposed":0,"event":0,"recs":0,"bind":0,"tear":77,"wall":0,"flip":0},"cageMs":493.9,"cageMax":4.8,"secs":7,"win":2,"asked":127,"open":114,"loose":1,"looseHeld":1,"looseOpen":0}
+  FAIL  THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear 77 of 120 frames, 114 of 127 samples still open (a loose part's goes with it: app.js brkCage)
+  FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 10 of 120 frames (wants half or more); why {"moved":33,"unposed":0,"event":0,"recs":0,"bind":0,"tear":77,"wall":0,"flip":0}
+GATE DMGPAGEW: FAIL
+(exit code 1)
+[run_gates] 6/7 jobs done · running DMGWRECK 10 s
+[run_gates] 6/7 jobs done · running DMGWRECK 40 s
+[run_gates] 6/7 jobs done · running DMGWRECK 70 s
+[run_gates] 6/7 jobs done · running DMGWRECK 101 s
+[run_gates] 6/7 jobs done · running DMGWRECK 131 s
+[run_gates] 6/7 jobs done · running DMGWRECK 161 s
+[run_gates] 6/7 jobs done · running DMGWRECK 191 s
+=== DMGWRECK ===
+(212 s, 5 builds; CRUSH 6 cm, E_BEND 40 kJ, E_BREAK 150 kJ, the eye clear 10 cm)
+Cub:
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 80 broken, 69 damage payloads
+    released: blade (strike, t 1.32 s), wheel (off, t 1.42 s), pane (crushed 16 cm, t 1.42 s), cowl (crushed 34 cm, t 1.43 s); 4 parts stay on
+    prop strike (engine 0, trunk, a wood prop, t 1.32 s): 892 rpm, the hub at 10.00 m/s - E 32.2 kJ (spin 8.3, impact 23.9): EVERY BLADE SNAPS (at 100 % / 65 % of the radius; the stubs stay), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (463a1222)
+    body blade (strike): at rest after 2.84 s, 4.24 m from the wreck, its lowest corner 0.0 cm over the ground, the deepest corner -105.2 cm in cabin bay 3
+    body wheel (off): at rest after 3.92 s, 21.33 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body pane (crushed): at rest after 3.06 s, 6.51 m from the wreck, its lowest corner 0.0 cm over the ground, the deepest corner -64.4 cm in cabin bay 3
+    body cowl (crushed): at rest after 3.2 s, 11.15 m from the wreck, its lowest corner -0.0 cm over the ground, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0, 0.0, 0.0, -0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -64.4 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "separation" (engine 0): curl 0.00 / 0.00, cut 1.00 / 0.65
+    DMG-DRIVE nose: crush 43.7 cm on trunk (core), strike separation
+  ok    a trunk at 30 m/s strikes the prop on the trunk, drawn
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-0)
+    the cockpit (eye in bay 1, 29 cm clear at rest): CRUSHED - the eye -22 cm from the crushed cabin's wall: the chase view
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a wing member broke), 12 broken, 74 damage payloads
+    released: pane (crushed 6 cm, t 2.62 s); 6 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 2.48 s): 857 rpm, the hub at 26.13 m/s - E 170.6 kJ (spin 7.6, impact 162.9): the prop stops whole (a wooden one in the water, slow), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a wood prop, t 2.50 s): 857 rpm, the hub at 26.14 m/s - E 170.7 kJ (spin 7.7, impact 163.1): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (de37a6b8)
+    body pane (crushed): at rest after 3.01 s, 1.10 m from the wreck, its lowest corner 0.0 cm over the ground, the deepest corner -12.7 cm in cabin bay 0
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -12.7 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.65 / 0.45, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 35.0 cm on ground (prop), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-2.5)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (28 cm, the bay at 99 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a taxi into a trunk at 3 m/s, the throttle shut: no crash, 0 broken, 6 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (fcab59a2)
+    DMG-DRIVE nose: crush 13.3 cm on trunk (spinner), strike none
+  ok    the 3 m/s taxi into a trunk crushes the nose / spinner on it (the DMG-DRIVE nose element)
+  ok    the taxi draws a strike only as DMG-DRIVE grades one (none graded: the prop drawn whole)
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (taxi)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (a fus member broke), 16 broken, 54 damage payloads
+    released: cowl (crushed 30 cm, t 0.15 s); 6 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 0.02 s): 0 rpm, the hub at 50.06 m/s - E 598.0 kJ (spin 0.0, impact 598.0): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (2c1f918)
+    body cowl (crushed): at rest after 3.4 s, 4.94 m from the wreck, its lowest corner -0.0 cm over the ground, the deepest corner -66.0 cm in cabin bay 5
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: -0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -66.0 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.7 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-ground)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 97 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+Jodel:
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 32 broken, 53 damage payloads
+    released: blade (strike, t 1.3 s), cowl (crushed 50 cm, t 1.32 s), pane (crushed 9 cm, t 1.35 s); 5 parts stay on
+    prop strike (engine 0, trunk, a wood prop, t 1.30 s): 819 rpm, the hub at 8.40 m/s - E 22.3 kJ (spin 5.8, impact 16.6): EVERY BLADE SNAPS (at 65 % / 100 % of the radius; the stubs stay), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (aace311c)
+    body blade (strike): at rest after 2.6 s, 30.01 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body cowl (crushed): at rest after 3.21 s, 37.54 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body pane (crushed): at rest after 3.18 s, 17.85 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0, 0.0, 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -1650.2 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 3 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "separation" (engine 0): curl 0.00 / 0.00, cut 0.65 / 1.00
+    DMG-DRIVE nose: crush 42.2 cm on trunk (core), strike separation
+  ok    a trunk at 30 m/s strikes the prop on the trunk, drawn
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-0)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a tail member broke), 17 broken, 34 damage payloads
+    released: nothing; 7 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 1.53 s): 763 rpm, the hub at 23.95 m/s - E 139.7 kJ (spin 5.0, impact 134.7): the prop stops whole (a wooden one in the water, slow), the spinner dented 0.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (96af31d8)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "brush" (engine 0): curl 0.06 / 0.07, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 0.0 cm on null, strike brush
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-2.5)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a taxi into a trunk at 3 m/s, the throttle shut: no crash, 0 broken, 6 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (62080e19)
+    DMG-DRIVE nose: crush 12.6 cm on trunk (spinner), strike none
+  ok    the 3 m/s taxi into a trunk crushes the nose / spinner on it (the DMG-DRIVE nose element)
+  ok    the taxi draws a strike only as DMG-DRIVE grades one (none graded: the prop drawn whole)
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (taxi)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (an impact of 9 g), 30 broken, 41 damage payloads
+    released: cowl (crushed 28 cm, t 0.07 s); 6 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 0.02 s): 0 rpm, the hub at 49.90 m/s - E 584.9 kJ (spin 0.0, impact 584.9): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (7fb883f8)
+    body cowl (crushed): at rest after 4.1 s, 3.41 m from the wreck, its lowest corner -0.0 cm over the ground, the deepest corner -57.1 cm in cabin bay 5
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: -0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -57.1 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 42.2 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-ground)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+metal Cessna:
+  a trunk at 30 m/s, the centreline: CRASHED (broke up: the fuselage parted (TPB off the core)), 105 broken, 79 damage payloads
+    released: pane (crushed 6 cm, t 1.28 s), wheel (off, t 1.32 s), wheel (off, t 1.52 s), cowl (crushed 25 cm, t 2.73 s); 3 parts stay on
+    prop strike (engine 0, ground, a alu prop, t 1.23 s): 818 rpm, the hub at 30.16 m/s - E 493.1 kJ (spin 6.9, impact 486.3): the blades bend aft and against the rotation (0.05 / 0.05 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 1.27 s): 814 rpm, the hub at 29.53 m/s - E 473.2 kJ (spin 6.8, impact 466.4): the blades bend aft and against the rotation (0.80 / 0.82 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (ca736158)
+    body pane (crushed): at rest after 3.45 s, 20.98 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body wheel (off): at rest after 6.32 s, 54.84 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body wheel (off): at rest after 4.18 s, 6.52 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body cowl (crushed): at rest after 2.29 s, 0.90 m from the wreck, its lowest corner 0.0 cm over the ground, the deepest corner 4.6 cm in cabin bay 1
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0, 0.0, 0.0, 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst 4.6 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "brush" (engine 0): curl 0.05 / 0.05, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.80 / 0.82, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.6 cm on trunk (core), strike stoppage
+  ok    a trunk at 30 m/s: the prop struck the GROUND first (t 1.23 s, drawn), the nose then crushed on the trunk - no second strike on a stopped prop
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-0)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (21 cm, the bay at 118 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (broke up: the fuselage parted (TPB off the core)), 33 broken, 76 damage payloads
+    released: nothing; 7 parts stay on
+    prop strike (engine 0, ground, a alu prop, t 1.23 s): 818 rpm, the hub at 30.16 m/s - E 493.1 kJ (spin 6.9, impact 486.3): the blades bend aft and against the rotation (0.05 / 0.05 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 2.23 s): 718 rpm, the hub at 25.06 m/s - E 341.1 kJ (spin 5.3, impact 335.8): the blades bend aft and against the rotation (0.41 / 0.50 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 2.25 s): 719 rpm, the hub at 25.27 m/s - E 346.9 kJ (spin 5.3, impact 341.5): the blades bend aft and against the rotation (0.77 / 0.80 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (4e200b0d)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "brush" (engine 0): curl 0.05 / 0.05, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.41 / 0.50, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.77 / 0.80, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.6 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-2.5)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a taxi into a trunk at 3 m/s, the throttle shut: no crash, 0 broken, 8 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (9c4fdc9a)
+    DMG-DRIVE nose: crush 23.4 cm on trunk (spinner), strike none
+  ok    the 3 m/s taxi into a trunk crushes the nose / spinner on it (the DMG-DRIVE nose element)
+  ok    the taxi draws a strike only as DMG-DRIVE grades one (none graded: the prop drawn whole)
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (taxi)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 46 broken, 65 damage payloads
+    released: nothing; 7 parts stay on
+    prop strike (engine 0, ground, a alu prop, t 0.03 s): 825 rpm, the hub at 50.40 m/s - E 1365.5 kJ (spin 7.0, impact 1358.5): the blades bend aft and against the rotation (0.86 / 0.81 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 0.05 s): 827 rpm, the hub at 49.38 m/s - E 1311.1 kJ (spin 7.0, impact 1304.1): the blades bend aft and against the rotation (0.86 / 0.73 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (9722801)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.86 / 0.81, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.86 / 0.73, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.6 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-ground)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+Cessna floats:
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 93 broken, 25 damage payloads
+    released: cowl (off, t 0.18 s); 3 parts stay on
+    prop strike (engine 0, water, a alu prop, t 0.13 s): 874 rpm, the hub at 41.52 m/s - E 831.1 kJ (spin 11.2, impact 819.9): the blades bend aft and against the rotation (0.54 / 0.43 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, water, a alu prop, t 0.15 s): 878 rpm, the hub at 42.15 m/s - E 856.3 kJ (spin 11.3, impact 845.0): the blades bend aft and against the rotation (0.96 / 0.75 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (2bdbd01e)
+    body cowl (off): SUNK (out of sight) after 4 s, 23.53 m from the wreck, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: sunk cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -1732.8 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.54 / 0.43, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.96 / 0.75, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 44.2 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-water)
+    the cockpit (eye in bay 1, 45 cm clear at rest): clear (45 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  the float nose-in (90 km/h, 5 m/s, 20 deg): no crash, 0 broken, 0 damage payloads
+    released: nothing; 4 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (d5f7c917)
+    DMG-DRIVE nose: crush 0.0 cm on null, strike none
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (float-nosein)
+    the cockpit (eye in bay 1, 45 cm clear at rest): clear (45 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+twin floatplane:
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 44 damage payloads
+    released: pane (crushed 7 cm, t 0.27 s); 6 parts stay on
+    prop strike (engine 0, water, a carbon prop, t 0.17 s): 790 rpm, the hub at 31.55 m/s - E 242.7 kJ (spin 6.5, impact 236.3): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+    prop strike (engine 1, water, a carbon prop, t 0.17 s): 790 rpm, the hub at 31.21 m/s - E 237.6 kJ (spin 6.5, impact 231.1): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (4519702c)
+    body pane (crushed): SUNK (out of sight) after 0 s, 21.57 m from the wreck, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: sunk cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -1985.9 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 1)
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 1): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 0.0 cm on null, strike stoppage
+    DMG-DRIVE nose: crush 0.0 cm on null, strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-water)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 97 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  the float nose-in (90 km/h, 5 m/s, 20 deg): no crash, 0 broken, 0 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (32672068)
+    DMG-DRIVE nose: crush 0.0 cm on null, strike none
+    DMG-DRIVE nose: crush 0.0 cm on null, strike none
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (float-nosein)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+the drawn prop (synthetic, 2 blades of 0.95 m read off its vertices):
+  ok    the blade count read off the vertices: 2
+  ok    the curl keeps each blade's length (0.850 / 0.850 / 0.850 / 0.850 m)
+  ok    the tips curl aft (10.3 / 14.9 cm), the blades' inner 35 % untouched
+  ok    the spinner dented on the strike's side only (3.0 cm in; 0.00 cm behind)
+  ok    a wooden prop snaps on every blade at 25-45 % of its radius (44 / 32 %)
+  ok    an aluminium prop bends, none breaks (0.32 / 0.46 rad)
+  ok    in the water a slow wooden prop stops whole, an aluminium one bends less (0.14 / 0.17 rad)
+DMG-DRIVE's grade drawn (G1861.5):
+  ok    no strike graded: nothing drawn from DRIVE
+  ok    brush: the tips scuffed (0.06 / 0.06 rad), nothing lost, the spinner whole
+  ok    bent: curled back by the bite (biteR 0.06 -> k 0.18, 0.14 -> k 0.91)
+  ok    stoppage: a wooden prop stops whole below the separation tip speed, its tips splinter above it (91 / 89 %); an aluminium one fully curled; the spinner dented
+  ok    separation: ONE blade short by bladeLost (cut at 65 % of R), its piece a body
+  ok    seeded by the strike: the same grade at the same moment, the same picture
+  ok    under the physics worker the page's sim mirrors the breaks (dmgState) and DMG-DRIVE's grade (drv), saved and restored at detach; the prop reads the mirror first
+  ok    under the physics worker the wreck reads the worker's node velocities (vView) and engines (engView): released parts fly off, a seized prop stops
+  ok    a trunk at 30 m/s strikes a prop ON THE TRUNK and it is drawn on at least one build (cub, jodel)
+  ok    app.js: the wreck path (debris, the strike's drawing, the cockpit rule) only through wreckFrame, returning at once unless the damage state holds damage or an engine has seized
+  153/153 checks
+GATE DMGWRECK: PASS
+=== DMGFABRIC ===
+(145 s)
+1. the panels
+  ok    cub: 41 covered panels, 50.42 m2, all fabric ({"fabric":41})
+  ok    jodel: 41 covered panels, 45.32 m2, all fabric ({"fabric":41})
+  ok    metal: 44 covered panels, 58 m2, all sheet ({"sheet":44})
+  ok    floats: 40 covered panels, 60.53 m2, all sheet ({"sheet":40})
+  ok    twinFloats: 16 covered panels, 43.2 m2, all fabric ({"fabric":16})
+2. none when intact
+  ok    cub: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    jodel: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    metal: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    floats: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    twinFloats: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+3. the ties in a crash (the certificate stamped)
+  cub trunk25: 4 ties made (fabric), 1 torn (1 at birth), first 0.0598 s after contact, the tears at [2.2616]; held / pieces at 0.5 / 1 / 2 / 4 s: 1/2 1/2 3/4 2/4; the covering took 1.14 kJ
+  ok    cub trunk25: the covering is tied across the parting (4 ties)
+  ok    cub trunk25: no tie before the first break
+  ok    cub trunk25: tension only - never a push, nothing while slack (20656 substeps with ties)
+  ok    cub trunk25: a live tie never past its strain at break (the worst live 11.21 %)
+  ok    cub trunk25: every torn tie tore by strain, past eu over its slack length (the least 379.78 %)
+  ok    cub trunk25: a pair is tied once, ever
+  ok    cub trunk25: the covering HOLDS the struck wing - fewer held pieces than pieces on every frame a tie is live (276 / 276 frames)
+  ok    cub trunk25: read every 1 / 2 / 6 / 30 fixed steps (60 / 30 / 10 / 2 fps) - the same ties, torn at the same instants, the same bits (b82710b73639 b82710b73639 b82710b73639 b82710b73639)
+  cub trunk0: 2 ties made (fabric), 0 torn (0 at birth), first 0.0584 s after contact, the tears at []; held / pieces at 0.5 / 1 / 2 / 4 s: 11/12 13/14 13/14 13/14; the covering took 0.52 kJ
+  ok    cub trunk0: the covering is tied across the parting (2 ties)
+  ok    cub trunk0: no tie before the first break
+  ok    cub trunk0: tension only - never a push, nothing while slack (20962 substeps with ties)
+  ok    cub trunk0: a live tie never past its strain at break (the worst live 7.62 %)
+  ok    cub trunk0: every torn tie tore by strain, past eu over its slack length (the least - (none torn))
+  ok    cub trunk0: a pair is tied once, ever
+  jodel trunk25: 5 ties made (fabric), 5 torn (5 at birth), first 0.0893 s after contact, the tears at [0.0893,0.0893,0.0893,0.0893,0.0893]; held / pieces at 0.5 / 1 / 2 / 4 s: 4/4 4/4 4/4 4/4; the covering took 0.00 kJ
+  ok    jodel trunk25: the covering is tied across the parting (5 ties)
+  ok    jodel trunk25: no tie before the first break
+  ok    jodel trunk25: tension only - never a push, nothing while slack (33077 substeps with ties)
+  ok    jodel trunk25: a live tie never past its strain at break (the worst live 0.00 %)
+  ok    jodel trunk25: every torn tie tore by strain, past eu over its slack length (the least 28.45 %)
+  ok    jodel trunk25: a pair is tied once, ever
+  metal trunk0: 15 ties made (sheet 15), 11 torn (10 at birth), first 0.0816 s after contact, the tears at [0.0816,0.0816,0.1267,0.1267,0.1267,0.1267,0.1267,0.1267,0.1362,0.1362,0.1393]; held / pieces at 0.5 / 1 / 2 / 4 s: 8/10 8/10 8/10 8/10; the covering took 4.27 kJ
+  ok    metal trunk0: the covering is tied across the parting (15 ties)
+  ok    metal trunk0: no tie before the first break
+  ok    metal trunk0: tension only - never a push, nothing while slack (37814 substeps with ties)
+  ok    metal trunk0: a live tie never past its strain at break (the worst live 14.96 %)
+  ok    metal trunk0: every torn tie tore by strain, past eu over its slack length (the least 15.06 %)
+  ok    metal trunk0: a pair is tied once, ever
+4-5. the base's bytes
+  ok    cub t25: damage OFF - the base's bits (5cf495852b9a), no tie store
+  ok    cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (3980ffef0633)
+  ok    cub t25: damage OFF - the ties on or disabled fly the same bits on this core (5cf495852b9a / 5cf495852b9a)
+    cub t25, damage ON: 2 ties made - the run is its own (d42ecf15adca, the base 3980ffef0633)
+  ok    cub t0: damage OFF - the base's bits (aaa8a6439dc3), no tie store
+  ok    cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5c79c5f643b4)
+  ok    cub t0: damage OFF - the ties on or disabled fly the same bits on this core (aaa8a6439dc3 / aaa8a6439dc3)
+  ok    cub t0: damage ON, no covered panel parted - the ties on or disabled fly the same bits on this core (5c79c5f643b4 / 5c79c5f643b4)
+  ok    cub t0: damage ON, no covered panel parted - the base's bits (5c79c5f643b4)
+  ok    metal t25: damage OFF - the base's bits (57c94f341794), no tie store
+  ok    metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (afc6683be9f2)
+  ok    metal t25: damage OFF - the ties on or disabled fly the same bits on this core (57c94f341794 / 57c94f341794)
+    metal t25, damage ON: 4 ties made - the run is its own (38a2bf082f2a, the base afc6683be9f2)
+  ok    metal t0: damage OFF - the base's bits (16863cc26460), no tie store
+  ok    metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5a88b36e2779)
+  ok    metal t0: damage OFF - the ties on or disabled fly the same bits on this core (16863cc26460 / 16863cc26460)
+    metal t0, damage ON: 4 ties made - the run is its own (44ae99a3d188, the base 5a88b36e2779)
+6. the drawing agrees (the hop)
+  ok    no tie key in a payload before a tie is made (77 payloads)
+  ok    the live and the torn ties reach the page's state on every payload once made (73 payloads, 0 off)
+  ok    a tear is a payload of its own (3)
+  53/53 checks
+GATE DMGFABRIC: PASS
+=== POD ===
+-- the clearance, per build and attitude (the default pod: 2.0 x 0.56 x 0.28 m) --
+  cub    level, tail up 0.0 deg: 0.459 m | three-point, at rest 11.2 deg: 0.190 m | mains 0.000 -> fits
+  jodel  level, tail up 0.0 deg: 0.504 m | three-point, at rest 13.1 deg: 0.222 m | mains 0.211 -> fits
+  c172   level, at rest 0.0 deg: 0.197 m | rotated to the tail strike 15.8 deg: 0.268 m | mains 0.257 -> fits
+  floats at rest on the water 0.0 deg: 0.455 m -> fits
+  twinf  at rest on the water 0.0 deg: 0.297 m -> fits
+  metal  level, at rest 0.0 deg: 0.197 m | rotated to the tail strike 15.8 deg: 0.268 m | mains 0.257 -> fits
+  -- the drag and its cost (measured on each aeroplane's own probe) --
+  cub    CdA 0.0239 m2 (4.1 % of the body) · cruise 112.9 -> 111.9 km/h (-0.90 %) · climb -0.036 m/s · VCruise (clamped) 112.7 -> 112.0 · range 375 -> 372 km
+  jodel  CdA 0.0241 m2 (5.9 % of the body) · cruise 125.8 -> 122.5 km/h (-2.55 %) · climb -0.058 m/s · VCruise (clamped) 127.4 -> 122.4 · range 424 -> 407 km
+  c172   CdA 0.0237 m2 (6.8 % of the body) · cruise 193.5 -> 189.5 km/h (-2.04 %) · climb -0.066 m/s · VCruise (clamped) 194.8 -> 190.4 · range 1250 -> 1222 km
+  floats CdA 0.0238 m2 (5.4 % of the body) · cruise 214.5 -> 211.3 km/h (-1.52 %) · climb -0.066 m/s · VCruise (clamped) 204.1 -> 205.2 · range 104 -> 105 km
+  twinf  CdA 0.0238 m2 (2.4 % of the body) · cruise 141.3 -> 140.2 km/h (-0.78 %) · climb -0.037 m/s · VCruise (clamped) 130.0 -> 131.4 · range 111 -> 112 km
+  metal  CdA 0.0237 m2 (6.8 % of the body) · cruise 193.5 -> 189.5 km/h (-2.04 %) · climb -0.066 m/s · VCruise (clamped) 194.8 -> 190.4 · range 1250 -> 1222 km
+  cub    full 73 kg: CG 24.1 -> 34.0 % MAC, margin 0.163 -> 0.064, the corners' range 24.1-38.5 % (inside), -7 kg against the design gross · bench: POD FITS
+  jodel  full 73 kg: CG 27.4 -> 32.4 % MAC, margin 0.035 -> -0.015, -7 kg against the design gross · bench: POD REFUSED — full, its static margin is -0.01
+  c172   full 73 kg: CG 23.2 -> 23.7 % MAC, margin 0.304 -> 0.298, -87 kg against the design gross · bench: POD FITS
+  floats full 73 kg: CG 30.0 -> 30.9 % MAC, margin 0.209 -> 0.200, -86 kg against the design gross · bench: POD FITS
+  twinf  full 72 kg: CG 31.0 -> 32.1 % MAC, margin 0.145 -> 0.134, 76 kg against the design gross · bench: POD FITS
+  metal  full 73 kg: CG 23.2 -> 23.7 % MAC, margin 0.304 -> 0.298, -87 kg against the design gross · bench: POD FITS
+  the Cub, pod full (73 kg), certified in 53.4 s: the fittings carry 9.7 kg / 9.7 kg / 31.7 kg / 31.7 kg; pod limit share of the node's certified envelope 2 % / 2 % / 14 % / 14 %
+  -- the acceptance leg (5 min, 75 % throttle, HOME + 300 m, calm) --
+  cub    TAS 127.1 / 124.7 / 121.8 km/h · flow 10.89 / 10.89 / 10.89 · range 347 / 340 / 332 km (off / on / full)
+  jodel  TAS 137.7 / 133.6 / 125.2 km/h · flow 10.89 / 10.89 / 10.89 · range 376 / 364 / 342 km (off / on / full)
+  c172   TAS 195.9 / 192 / 189.2 km/h · flow 26.57 / 26.57 / 26.57 · range 1076 / 1055 / 1040 km (off / on / full)
+  -- BELLY-POD-2: the volume the editor sets, mapped by the core (genPodFromVolume) --
+  cub    60 L @0 2.322x0.387x0.194 | 250 L @0 3.666x0.611x0.306 | 60 L @0.5 1.754x0.439x0.219 | 250 L @0.5 2.714x0.678x0.339 | 60 L @1 1.082x0.541x0.271 | 250 L @1 1.843x0.921x0.461
+  jodel  60 L @0 2.43x0.405x0.203 | 250 L @0 3.774x0.629x0.315 | 60 L @0.5 1.772x0.443x0.222 | 250 L @0.5 2.79x0.698x0.349 | 60 L @1 1.085x0.543x0.271 | 250 L @1 1.7x0.85x0.425
+  c172   60 L @0 2.477x0.413x0.206 | 250 L @0 3.587x0.598x0.299 | 60 L @0.5 1.836x0.459x0.23 | 250 L @0.5 2.781x0.695x0.348 | 60 L @1 1.102x0.551x0.275 | 250 L @1 1.723x0.862x0.431
+  floats 60 L @0 2.346x0.391x0.196 | 250 L @0 3.663x0.61x0.305 | 60 L @0.5 1.764x0.441x0.221 | 250 L @0.5 2.746x0.687x0.343 | 60 L @1 1.085x0.542x0.271 | 250 L @1 1.696x0.848x0.424
+  twinf  60 L @0 2.373x0.396x0.198 | 250 L @0 4.146x0.691x0.346 | 60 L @0.5 1.76x0.44x0.22 | 250 L @0.5 3.124x0.781x0.391 | 60 L @1 1.084x0.542x0.271 | 250 L @1 2.101x1.05x0.525
+  metal  60 L @0 2.477x0.413x0.206 | 250 L @0 3.587x0.598x0.299 | 60 L @0.5 1.836x0.459x0.23 | 250 L @0.5 2.781x0.695x0.348 | 60 L @1 1.102x0.551x0.275 | 250 L @1 1.723x0.862x0.431
+  -- the flown pod (61_gen_frame G2678): its nodes, its mass, its members, the step --
+  FAIL cub: no pod - the certificate (7d868309:379128) and 300 flown steps (5949104c) are the base core's, to the bit
+  FAIL jodel: no pod - the certificate (c3468044:472538) and 300 flown steps (183a4463) are the base core's, to the bit
+  FAIL c172: no pod - the certificate (41e2c3ec:477546) and 300 flown steps (75044baa) are the base core's, to the bit
+  FAIL floats: no pod - the certificate (5ea0640e:501839) and 300 flown steps (42e43c3) are the base core's, to the bit
+  FAIL twinf: no pod - the certificate (f6b6a41f:473239) and 300 flown steps (75894bbb) are the base core's, to the bit
+  FAIL metal: no pod - the certificate (41e2c3ec:477546) and 300 flown steps (75044baa) are the base core's, to the bit
+  the drawn pod: cub 0 draws · cub 6 draws, 16890 tris · c172 6 draws, 16970 tris · floats 6 draws, 17010 tris (28997 ms headless)
+  (the flights: 788 s wall on 4 processes; reports/evidence/POD/flights.json)
+  414 checks, 6 failed (244 s)
+GATE POD: FAIL
+(exit code 1)
+
+──────── summary ────────
+STOL      FAIL   599.6 s
+DMGDRIVE  PASS  1218.2 s
+DMGSKINGPU PASS   145.7 s
+DMGPAGEW  FAIL   433.6 s
+DMGWRECK  PASS   212.4 s
+DMGFABRIC PASS   144.8 s
+POD       FAIL   244.4 s
+total           2998.7 s
+wall            2754.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

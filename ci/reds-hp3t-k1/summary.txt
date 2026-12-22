@@ -1,10 +1,19 @@
-DMGFABRIC PENDING (not printed yet)
-POD PENDING (not printed yet)
+DMGFABRIC PASS
+POD FAIL  ((exit code 1))
+      FAIL cub: no pod - the certificate (7d868309:379128) and 300 flown steps (5949104c) are the base core's, to the bit
+      FAIL jodel: no pod - the certificate (c3468044:472538) and 300 flown steps (183a4463) are the base core's, to the bit
+      FAIL c172: no pod - the certificate (41e2c3ec:477546) and 300 flown steps (75044baa) are the base core's, to the bit
+      FAIL floats: no pod - the certificate (5ea0640e:501839) and 300 flown steps (42e43c3) are the base core's, to the bit
+      FAIL twinf: no pod - the certificate (f6b6a41f:473239) and 300 flown steps (75894bbb) are the base core's, to the bit
+      FAIL metal: no pod - the certificate (41e2c3ec:477546) and 300 flown steps (75044baa) are the base core's, to the bit
 DMGSKINGPU PASS
 STOL FAIL  ((exit code 1))
       FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
-DMGWRECK PENDING (not printed yet)
+DMGWRECK PASS
 DMGDRIVE PASS
-DMGPAGEW PENDING (not printed yet)
+DMGPAGEW FAIL  ((exit code 1))
+      FAIL  THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear 77 of 120 frames, 114 of 127 samples still open (a loose part's goes with it: app.js brkCage)
+      FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 10 of 120 frames (wants half or more); why {"moved":33,"unposed":0,"event":0,"recs":0,"bind":0,"tear":77,"wall":0,"flip":0}
 
-totals: 2 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIPPED, 4 PENDING (run still going) of 7
+totals: 4 PASS, 3 FAIL, 0 NO VERDICT, 0 SKIPPED of 7
+run_gates exit code 1
