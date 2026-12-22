@@ -128,3 +128,19 @@ metal Cessna:
 GATE DMGSETTLE: FAIL
 (exit code 1)
 [run_gates] 4/15 jobs done · running REALBAND 21 s, DMGDAMP 21 s
+[run_gates] 4/15 jobs done · running REALBAND 51 s, DMGDAMP 51 s
+[run_gates] 4/15 jobs done · running REALBAND 81 s, DMGDAMP 81 s
+[run_gates] 4/15 jobs done · running REALBAND 111 s, DMGDAMP 111 s
+[run_gates] 4/15 jobs done · running REALBAND 141 s, DMGDAMP 141 s
+[run_gates] 4/15 jobs done · running REALBAND 171 s, DMGDAMP 171 s
+[run_gates] 5/15 jobs done · running REALBAND 201 s, DESIGNSIM 30 s
+[run_gates] 5/15 jobs done · running REALBAND 231 s, DESIGNSIM 60 s
+[run_gates] 5/15 jobs done · running REALBAND 261 s, DESIGNSIM 90 s
+[run_gates] 5/15 jobs done · running REALBAND 291 s, DESIGNSIM 120 s
+[run_gates] 5/15 jobs done · running REALBAND 321 s, DESIGNSIM 150 s
+[run_gates] 5/15 jobs done · running REALBAND 352 s, DESIGNSIM 180 s
+[run_gates] 5/15 jobs done · running REALBAND 382 s, DESIGNSIM 210 s
+[run_gates] 6/15 jobs done · running DESIGNSIM 240 s, POD 16 s, ENGTORQUE 16 s
+[run_gates] 7/15 jobs done · running POD 46 s, ENGTORQUE 46 s, STORYPACK 9 s
+[run_gates] 7/15 jobs done · running POD 76 s, ENGTORQUE 76 s, STORYPACK 39 s
+[run_gates] 10/15 jobs done · running POD 106 s, ENGTORQUE 106 s, SCENERYED 6 s
