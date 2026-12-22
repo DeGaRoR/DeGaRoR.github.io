@@ -1,0 +1,26 @@
+{
+ "id": "a0-boathull-svg",
+ "from": "A0 Integration (A0-BOAT: side-view SVGs, the fix, then master's join)",
+ "ref": "2ebd38900c7af3485ed7db60b713828e3f3088d0",
+ "refName": "A0-BOATHULL, node tools only: no build",
+ "build": false,
+ "cmds": [
+  "rm -rf /tmp/bk/after /tmp/bk/before && echo '/tmp/bk cleared (no stale SVGs collected)'",
+  "cd flyDiy && mkdir -p /tmp/bk/after /tmp/bk/before && for c in aftBlade seawind pylonTractor be103 tandem rodBoat twoStep fourBare pushAft; do node tools/boat_keel_side.js builds/boatlab/$c.json /tmp/bk/after/$c.svg --title \"$c (fix)\"; done; node tools/boat_keel_side.js builds/candidates/superpetrel_V4_2.json /tmp/bk/after/superpetrel.svg --title \"Super Petrel (fix)\"; git show 28eb53644d1633992c9a4fd50a2f758dd4221a6e:flyDiy/tools/_cage_join.js > tools/_cage_join.js && for c in aftBlade seawind pylonTractor be103 tandem rodBoat twoStep fourBare pushAft; do node tools/boat_keel_side.js builds/boatlab/$c.json /tmp/bk/before/$c.svg --title \"$c (master)\"; done; node tools/boat_keel_side.js builds/candidates/superpetrel_V4_2.json /tmp/bk/before/superpetrel.svg --title \"Super Petrel (master)\"; git checkout tools/_cage_join.js",
+  "cd flyDiy && git status --short tools/_cage_join.js && echo '_cage_join.js restored (empty status above = clean)'"
+ ],
+ "grep": "^BOAT_KEEL_SIDE |restored|cleared",
+ "collect": [
+  {
+   "dir": "/tmp/bk/after",
+   "to": "after",
+   "match": "\\.svg$"
+  },
+  {
+   "dir": "/tmp/bk/before",
+   "to": "before",
+   "match": "\\.svg$"
+  }
+ ],
+ "out": "claude/ci-results-a0-boathull-svg"
+}

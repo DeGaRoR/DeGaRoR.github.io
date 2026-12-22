@@ -1,0 +1,13 @@
+{
+ "id": "pilot-turnaround-1",
+ "from": "* Pilot (master's TAKEOFF turn-around trace + TAXICLEAR rows, for the turn-around fix)",
+ "ref": "28eb53644d1633992c9a4fd50a2f758dd4221a6e",
+ "refName": "master (built)",
+ "build": false,
+ "cmds": [
+  "cd flyDiy && DBG=1 node tools/pilot_one_turnaround.js cub nv_strip",
+  "cd flyDiy && node tools/pilot_one_turnaround.js cub,jodel,cessna172 nv_strip",
+  "cd flyDiy && node --max-old-space-size=3500 tools/_taxiclear_check.js 2>&1 | tee /workspace/worker6/logs-pilot-turnaround-1/G3-TAXICLEAR-full.log | tail -60"
+ ],
+ "out": "claude/ci-results-pilot-turnaround-1"
+}

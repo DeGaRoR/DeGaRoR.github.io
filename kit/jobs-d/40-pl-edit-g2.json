@@ -1,0 +1,24 @@
+{
+ "id": "pl-edit-g2",
+ "from": "* Perf Lead (fork FORK-EDIT)",
+ "ref": "857849f1e97aca34b590ec54735ad17bd3d66562",
+ "refName": "claude/perf-editlocal-1 (built locally, never committed)",
+ "build": false,
+ "raw": true,
+ "note": "SKIPPED-BROWSER on both sides, taken out of the --only list: GARAGEBUGS-PAGE (the real garage via plane_shot.js) and CARDS (launches Chrome when it finds one). This worker is node-only. Nothing else in the commands changed. Side B is b9fafbf67 (origin/master when the job came in), built locally by run_gates.js itself, never committed.",
+ "cmds": [
+  "cd flyDiy && node tools/build.js && node tools/run_gates.js --only=BUILD,COMMITHYGIENE,UISMOKE,BOOT,GARAGEFIRST,GARAGERES,GARAGEBUGS,EDBUGS --jobs=2 ; node --max-old-space-size=8192 tools/_instant_pick_check.js --builds dc3,cub --all --max 60",
+  "mkdir -p /workspace/worker6/pl-edit-g2-master && git fetch -q origin b9fafbf677f9fcfe2038fc0f3a1dc6038607798a && (git worktree remove --force /workspace/wt-pl-edit-g2-master 2>/dev/null; git worktree add -q --detach /workspace/wt-pl-edit-g2-master b9fafbf677f9fcfe2038fc0f3a1dc6038607798a) && cd /workspace/wt-pl-edit-g2-master && test \"$(git rev-parse HEAD)\" = b9fafbf677f9fcfe2038fc0f3a1dc6038607798a && echo 'master HEAD b9fafbf677f9fcfe2038fc0f3a1dc6038607798a, checked' && cd flyDiy && { echo 'master side: b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (origin/master), HEAD checked'; node tools/run_gates.js --only=BUILD,COMMITHYGIENE,UISMOKE,BOOT,GARAGEFIRST,GARAGERES,GARAGEBUGS,EDBUGS --jobs=2; } > /workspace/worker6/pl-edit-g2-master/run_gates.log 2>&1; echo \"master side exit $?\"",
+  "node /workspace/worker6/verdicts.js /workspace/worker6/logs-pl-edit-g2/G1.log | sed 's/^/A /'; grep -E '^GATE ' /workspace/worker6/logs-pl-edit-g2/G1.log | grep -v -E '^GATE (BUILD|COMMITHYGIENE|UISMOKE|BOOT|GARAGEFIRST|GARAGERES|GARAGEBUGS|EDBUGS): ' | sed 's/^/A-OTHER /'; node /workspace/worker6/verdicts.js /workspace/worker6/pl-edit-g2-master/run_gates.log | sed 's/^/M /'"
+ ],
+ "grep": "^(A|M) (VERDICT|FAILROW)|^A-OTHER |^master (HEAD|side exit)",
+ "collect": [
+  {
+   "dir": "/workspace/worker6/pl-edit-g2-master",
+   "to": "master",
+   "match": "\\.log$"
+  }
+ ],
+ "skippedNote": "GARAGEBUGS-PAGE, CARDS: SKIPPED-BROWSER",
+ "out": "claude/ci-results-pl-edit-g2"
+}

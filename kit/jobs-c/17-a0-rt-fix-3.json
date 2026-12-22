@@ -1,0 +1,28 @@
+{
+ "id": "a0-rt-fix-3",
+ "from": "A0 Integration (a fork): two sides, no build",
+ "ref": "c4c17a7b0b917ad5704bf13aefeab89924cbe735",
+ "refName": "claude/a0-roundtrip",
+ "build": false,
+ "raw": true,
+ "note": "the sent cmd had no --no-build (run_gates.js then rebuilds); the job says 'no build', so --no-build is added on both sides, nothing else changed",
+ "cmds": [
+  "mkdir -p flyDiy/ci/a0-rt-fix-3 && cd flyDiy && node tools/run_gates.js --no-build --only=PHONETRIP,INSTANT,BOOTLIFT --jobs=2 > ci/a0-rt-fix-3/A.log 2>&1 ; echo \"A exit $?\"",
+  "git fetch -q origin master:refs/remotes/origin/master && S=$(git rev-parse origin/master) && (git worktree remove --force /workspace/wt-a0-rt-fix-3-B 2>/dev/null; git worktree add -q --detach /workspace/wt-a0-rt-fix-3-B $S) && cd /workspace/wt-a0-rt-fix-3-B && test \"$(git rev-parse HEAD)\" = \"$S\" && echo \"B HEAD $S (origin/master), checked\" && mkdir -p flyDiy/ci/a0-rt-fix-3 && cd flyDiy && { echo \"B: origin/master head $S\"; node tools/run_gates.js --no-build --only=PHONETRIP,INSTANT,BOOTLIFT --jobs=2; } > ci/a0-rt-fix-3/B.log 2>&1 ; echo \"B exit $?\"",
+  "node /workspace/worker6/verdicts.js flyDiy/ci/a0-rt-fix-3/A.log | sed 's/^/A /'; node /workspace/worker6/verdicts.js /workspace/wt-a0-rt-fix-3-B/flyDiy/ci/a0-rt-fix-3/B.log | sed 's/^/B /'; head -1 /workspace/wt-a0-rt-fix-3-B/flyDiy/ci/a0-rt-fix-3/B.log"
+ ],
+ "grep": "^(A|B) (VERDICT|FAILROW|exit|HEAD)|^B: origin/master",
+ "collect": [
+  {
+   "dir": "/workspace/wt-a0-rt-fix-3/flyDiy/ci/a0-rt-fix-3",
+   "to": "",
+   "match": "^A\\.log$"
+  },
+  {
+   "dir": "/workspace/wt-a0-rt-fix-3-B/flyDiy/ci/a0-rt-fix-3",
+   "to": "",
+   "match": "^B\\.log$"
+  }
+ ],
+ "out": "claude/ci-results-a0-rt-fix-3"
+}
