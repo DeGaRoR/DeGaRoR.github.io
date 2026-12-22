@@ -1,6 +1,6 @@
-2026-12-22T03:50:16Z
-RUNNING: a0-hp-5 since 01:09Z (line 11 of 13 again since 03:21Z after the container restart; lines 1-10 stand; DERIVED 20 of 21 PASS before it, list:106 Spitfire (WIP) FAIL)
-QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644) / 2 pl-master-tf / 3 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 4 labback-2 / 5 nine63-master. MOVED: garageids-2 to WORKER-9 (never started here); engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10 (full texts on branch claude/ci-results-w5-moved-to-w10, file ci/w5-moved-to-w10/jobs-moved-to-w10.md). dragsame-b CANCELLED (A0 Integration 03:5xZ: run on the box, green; marked so in that file).
+2026-12-22T04:06:49Z
+RUNNING: a0-hp-5 since 01:09Z (line 12 of 13 again since 04:06Z: a 2nd container restart at ~04:04Z cut it seconds in; lines 1-11 stand; DERIVED 31 of 32 PASS, list:106 Spitfire (WIP) FAIL)
+QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644) / 2 pl-master-tf / 3 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 4 labback-2 / 5 nine63-master. MOVED: garageids-2 to WORKER-9 (never started here); engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10 (full texts on branch claude/ci-results-w5-moved-to-w10, file ci/w5-moved-to-w10/jobs-moved-to-w10.md). dragsame-b CANCELLED (A0 Integration 03:5xZ; marked so in that file).
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
