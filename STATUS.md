@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: ALIVE, busy
-- updated: 2026-12-22T06:35:01Z (UTC)
+- updated: 2026-12-22T06:39:03Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: deform-cert-a (from * Deform; c5fa383ed built; line g3 of 8) AND reds-eng-bake-4 (from * A0 REDS; ref 811f9720bd2f, bake2.sh over 37 SHAs; concurrent: no verdicts to perturb)
-- last progress: 2026-12-22T06:35:01Z ; cert: lineg5 - totals: 26 PASS, 9 FAIL, 0 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 16 pending (rows; a sharded gate counts each shard); 
+- last progress: 2026-12-22T06:39:03Z ; cert: lineg6 - totals: 32 PASS, 10 FAIL, 0 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 9 pending (rows; a sharded gate counts each shard); 
 - queue: empty
 
 ## Finished jobs
