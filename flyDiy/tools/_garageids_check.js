@@ -18,11 +18,13 @@
 //   4 each engine key drawn twice gives its id to the copy of the family flown, exactly one copy of the family flown;
 //   --selftest: a planted duplicate id is caught by 1, a planted duplicate section by 2 (the checks can fail).
 //
-//   node tools/_garageids_check.js [--selftest]   -> "GATE GARAGEIDS: PASS|FAIL"
+//   node tools/_garageids_check.js [--selftest] [--shard=i/2]   -> "GATE GARAGEIDS: PASS|FAIL" (a shard walks its aeroplane)
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const T = __dirname, ROOT = path.join(T, '..');
 const SELF = process.argv.includes('--selftest');
+// one aeroplane a shard (run_gates shards: 2; tools/_shard.js): each walk is ~200 pages + ~280 fold presses in node, 20+ min on the box
+const SHD = require(path.join(T, '_shard.js'));
 let bad = 0;
 const check = (ok, label, why) => { console.log((ok ? '  PASS ' : '  FAIL ') + label + (ok || !why ? '' : '  (' + why + ')')); if (!ok) bad++; return ok; };
 
@@ -41,6 +43,7 @@ const dupHeads = D => { const n = {}; for (const h of heads(D)) { const t = shar
 (async () => {
   const { openPage } = require('./_page_node.js');
   for (const [tag, file, fam] of PLANES) {
+    if (!SHD.take()) continue;
     let P = null;
     try {
       P = await openPage({ quiet: true, storage: { 'flydiy.wip': fs.readFileSync(path.join(ROOT, file), 'utf8') }, query: 'fleet=0' });
