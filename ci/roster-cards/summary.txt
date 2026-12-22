@@ -1,0 +1,7 @@
+IN PROGRESS roster-cards (from * Livery). ref c2fcd20742ca18be496735bf44a4b111f350b0b6, built here with node flyDiy/tools/build.js (uncommitted).
+Parts, each in ci/roster-cards/P<n>/ (run.log, summary.txt, meta.txt):
+  P1 - helper session "[CLOUD] WORKER-9 helper: nine63-d + master-pilotreds" (reused)
+  P2 - queued (next free Livery helper, or WORKER-9 itself)
+  P3 - queued (next free Livery helper, or WORKER-9 itself)
+  P4 DERIVED (18 shards) - helper session "[CLOUD] WORKER-9 helper: roster-cards P4"
+All 113 named gates + DERIVED checked node-only on this ref (no browser, no wall-clock verdict).
