@@ -1,15 +1,16 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T04:23:15Z (UTC)
+- updated: 2026-12-22T04:27:45Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-hp-4 (landing; ref a295de805, 26 lines), at L13
-- last progress: 2026-12-22T04:23:15Z pl-aero3-ski queued FIRST (priority); it waits for a0-hp-4 (one lane)
+- last progress: 2026-12-22T04:27:45Z a0-boathull-svg queued (3rd)
 
 ## Queue (in order)
 1. pl-aero3-ski (* Perf Lead, PRIORITY: decides tonight's hp-test-3 publish): 50391a233 (source; build locally, never committed) + run_gates_long.js, SKISARDENT --jobs=1 (~25 min); out claude/ci-results-pl-aero3-ski. NOT STARTED YET: this worker is NOT idle - landing job a0-hp-4 is at L13 of L26 and its list says 'One lane: nothing beside it'. pl-aero3-ski starts the moment a0-hp-4 ends. If tonight cannot wait for that, send it to an idle worker and tell me to withdraw it.
 2. a0-labwater-1 (A0 Integration, Lab water lane WS-476): dfe6f8ec1 [build]; 18 + 2 gates (all node); out claude/ci-results-a0-labwater-1. after pl-aero3-ski
-3. labend-3 (* Pilot): 0f09fefae [build]; 6 gates --jobs=2; out claude/ci-results-labend-3
-4. pilot-turnaround-1 (* Pilot, short): master 28eb53644 (built); 2 turn-around runs + TAXICLEAR (whole log kept); out claude/ci-results-pilot-turnaround-1
+3. a0-boathull-svg (A0 Integration, A0-BOAT): 2ebd38900 (node tools only, no build); boat_keel_side.js on 9 boatlab builds + the Super Petrel, the fix then master's _cage_join.js; before/*.svg + after/*.svg + the BOAT_KEEL_SIDE lines; out claude/ci-results-a0-boathull-svg (a few minutes)
+4. labend-3 (* Pilot): 0f09fefae [build]; 6 gates --jobs=2; out claude/ci-results-labend-3
+5. pilot-turnaround-1 (* Pilot, short): master 28eb53644 (built); 2 turn-around runs + TAXICLEAR (whole log kept); out claude/ci-results-pilot-turnaround-1
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
