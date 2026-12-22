@@ -1,1 +1,145 @@
-PARTIAL - A done (19 PASS, 3 FAIL: DMGSCAR, FRAMECOST, GROUNDLIB); B running on those three.
+DONE - rg-snow-1. A (1e5ac706 claude/snow-detail-1): 19 PASS, 3 FAIL. B (master b9fafbf67), only the gates red on A: 19 not run, 1 PASS, 2 FAIL.
+
+== 1. GATE lines, word for word
+-- A
+GATE WORLDRENDER: PASS
+GATE DMGSCAR: FAIL (2 of 111)
+GATE COVER: PASS
+GATE COVERGROW: PASS
+GATE COVERBLOCKS: PASS
+GATE GREENGRASS: PASS
+GATE LAWN: PASS
+GATE FRAMECOST: FAIL (15)
+GATE STAND: PASS
+GATE LOOKS: PASS
+GATE MEDIA: PASS
+GATE SPLAT: PASS
+GATE GROUNDLIB: FAIL (3)
+GATE KTX2: PASS
+GATE LIGHT: PASS
+GATE COMMITHYGIENE: PASS
+GATE PREMISES: PASS
+GATE BLDLIGHT: PASS
+GATE SNOWMUDFX: PASS
+GATE SNOWFLY: PASS
+GATE PAVEMENT: PASS
+GATE ROCKMAP: PASS
+-- B
+GATE DMGSCAR: FAIL (2 of 111)
+GATE FRAMECOST: FAIL (15)
+GATE GROUNDLIB: PASS
+
+gate          | A                     | B
+------------------------------------------------------------
+SPLAT         | PASS                  | not run
+GROUNDLIB     | FAIL (3)              | PASS
+KTX2          | PASS                  | not run
+GREENGRASS    | PASS                  | not run
+COVER         | PASS                  | not run
+COVERGROW     | PASS                  | not run
+COVERBLOCKS   | PASS                  | not run
+FRAMECOST     | FAIL (15)             | FAIL (15)
+WORLDRENDER   | PASS                  | not run
+PREMISES      | PASS                  | not run
+BLDLIGHT      | PASS                  | not run
+LIGHT         | PASS                  | not run
+LOOKS         | PASS                  | not run
+MEDIA         | PASS                  | not run
+PAVEMENT      | PASS                  | not run
+LAWN          | PASS                  | not run
+ROCKMAP       | PASS                  | not run
+STAND         | PASS                  | not run
+SNOWFLY       | PASS                  | not run
+SNOWMUDFX     | PASS                  | not run
+DMGSCAR       | FAIL (2 of 111)       | FAIL (2 of 111)
+COMMITHYGIENE | PASS                  | not run
+
+== 2. red rows (FAIL lines), A against B, word for word
+[DMGSCAR]
+  red on both:
+      FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+      FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  same row, different numbers (A | B):
+    (none)
+  red only on A:
+    (none)
+  red only on B:
+    (none)
+[FRAMECOST]
+  red on both:
+      FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+      FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  same row, different numbers (A | B):
+    (none)
+  red only on A:
+    (none)
+  red only on B:
+    (none)
+[GROUNDLIB]
+  red on both:
+    (none)
+  same row, different numbers (A | B):
+    (none)
+  red only on A:
+    FAIL 2 splat: every key's two cooked planes are the texels the old code packed in Chrome (22 keys x 2 planes, accepted by node tools/_groundlib_check.js --update (2026-11-17); the Chrome proof of the migration: git log tools/perf/ground_layers_before.json)  (snowNear (no fingerprint))
+    FAIL 2 splat: every map file is byte for byte the old manifest's (88 maps; the previews)  (snowNear (no fingerprint))
+    FAIL 3 splat: the same 22 keys, in the same order
+  red only on B:
+    (none)
+
+== 3. FRAMECOST RED rows on A (base -> now), and whether red on B too
+  RED on B too: boot/garage:firstFrame/draws.total                 4098       4180  RED
+  RED on B too: boot/garage:firstFrame/three.frustumTests          4557       4654  RED
+  RED on B too: boot/garage:landing/bytes.bufferData              83912     196608  RED
+  RED on B too: boot/garage:landing/bytes.uniforms              1949792    2040196  RED
+  RED on B too: boot/garage:landing/draws.total                   12304      13189  RED
+  RED on B too: boot/garage:landing/gl.calls                      61478      68405  RED
+  RED on B too: boot/garage:landing/three.frustumTests            13681      14602  RED
+  RED on B too: boot/garage:firstFrame/draws.total                 4726       4840  RED
+  RED on B too: boot/garage:firstFrame/three.frustumTests          5363       5489  RED
+  RED on B too: boot/garage:landing/bytes.bufferData                  0     196608  RED
+  RED on B too: boot/garage:landing/bytes.uniforms              2093728    2180444  RED
+  RED on B too: boot/garage:landing/draws.total                   14178      15169  RED
+  RED on B too: boot/garage:landing/gl.calls                      69641      77141  RED
+  RED on B too: boot/garage:landing/three.frustumTests            16089      17107  RED
+  RED on B too: boot/garage:restore/three.updateMatrixWorld         944        962  RED
+  (A 15 RED rows, B 15 RED rows; the FAIL lines in section 2 name the plane of each)
+  B RED rows:
+    boot/garage:firstFrame/draws.total                 4098       4180  RED
+    boot/garage:firstFrame/three.frustumTests          4557       4654  RED
+    boot/garage:landing/bytes.bufferData              83912     196608  RED
+    boot/garage:landing/bytes.uniforms              1949792    2040196  RED
+    boot/garage:landing/draws.total                   12304      13189  RED
+    boot/garage:landing/gl.calls                      61478      68405  RED
+    boot/garage:landing/three.frustumTests            13681      14602  RED
+    boot/garage:firstFrame/draws.total                 4726       4840  RED
+    boot/garage:firstFrame/three.frustumTests          5363       5489  RED
+    boot/garage:landing/bytes.bufferData                  0     196608  RED
+    boot/garage:landing/bytes.uniforms              2093728    2180444  RED
+    boot/garage:landing/draws.total                   14178      15169  RED
+    boot/garage:landing/gl.calls                      69641      77141  RED
+    boot/garage:landing/three.frustumTests            16089      17107  RED
+    boot/garage:restore/three.updateMatrixWorld         944        962  RED
+
+== 4. splat/ground rows of FRAMECOST and WORLDRENDER with GPU/texture counts, word for word
+-- A FRAMECOST:
+   KTX2 (reported): ground packs 3 KTX2 (94 planes transcoded, 0 lent, 22.5 MiB) / 0 raw; fallbacks 0; target format 36492, 896 worker messages
+   KTX2 (reported): ground packs 3 KTX2 (94 planes transcoded, 0 lent, 22.5 MiB) / 0 raw; fallbacks 0; target format 36492, 904 worker messages
+-- A WORLDRENDER: (none)
+-- B FRAMECOST:
+   KTX2 (reported): ground packs 3 KTX2 (92 planes transcoded, 0 lent, 21.9 MiB) / 0 raw; fallbacks 0; target format 36492, 892 worker messages
+   KTX2 (reported): ground packs 3 KTX2 (92 planes transcoded, 0 lent, 21.9 MiB) / 0 raw; fallbacks 0; target format 36492, 900 worker messages
+-- B WORLDRENDER: (none, not run on B)
