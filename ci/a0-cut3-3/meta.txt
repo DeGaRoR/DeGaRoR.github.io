@@ -17,3 +17,4 @@ L10: 2026-12-22T20:58:14Z -> 2026-12-22T21:04:28Z exit 0: node tools/run_gates_l
 L11: 2026-12-22T21:04:30Z -> 2026-12-22T21:12:40Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEVIEW,GARAGEBUGS,DMGSETTLE,APHONEST,ROOMMERGE
 L12: 2026-12-22T21:12:43Z -> 2026-12-22T21:36:42Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WETFX-PAGE,TREEHIT,CTXRESTORE,COMPSTEPS,DMGWALL
 L13: 2026-12-22T21:36:45Z -> 2026-12-22T21:48:16Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,SOAR,SNOWFLY,PREMCOOK
+L14: 2026-12-22T21:48:18Z -> 2026-12-22T22:18:11Z exit 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INSTANTREL,GEN,FLOATSCLASSIC-WATER,DMGDRIVE
