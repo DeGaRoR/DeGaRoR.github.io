@@ -571,6 +571,12 @@
         if (chg && !chg[v]) continue;
         if (rp && rp[v] !== v) { sag[v] = sag[rp[v]]; continue; }
         if (chg) sag[v] = 0;
+        // DMGSETTLE (Deform 22 Dec): a vertex the covering HOLDS ACROSS a parting (it reaches the other piece's nodes - its
+        // triangles held, G2040) is stretched by the tie: taut, no drape - as a member the covering is tied across, below. Its
+        // drape hung it from a member the tie spans: on the Cub's 30 m/s trunk 2.5 m out a wing bay lies upside down and its
+        // covering, 16.5-18.7 cm over the bay's nodes at rest, hangs under them on the ground - the drape took it 0.5-7.6 cm
+        // further in (W4 deform-w4-settle2: -19.1..-26.5 cm drawn, -14.2..-18.8 without)
+        if (cov && vx(v)) continue;
         const o = v * K;
         for (let k = 0; k < K; k++) {
           const A = wi[o + k], wa = ww[o + k];
