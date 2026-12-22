@@ -736,6 +736,9 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
     for (const a of aerodromes) {
       if (a.surface == null) continue;
       if (a.kind === 'meadow') { const dx = x - a.x, dz = z - a.z; if (dx * dx + dz * dz <= a.r * a.r) return false; continue; }
+      // (PHYS-WAY, 22 Dec: G614's corner bound - past the margin box's corner radius no rotation brings the point inside the box
+      // or its margin: no trig, the same answer. The profile of a stand on Jolene had giveWay at 16 % of the sim with its loads)
+      { const ex = x - a.x, ez = z - a.z, hl = a.len / 2 + 20, hw = a.wid / 2 + 6; if (ex * ex + ez * ez > (hl * hl + hw * hw) * (1 + 1e-9)) continue; }
       const c = CORE_MATH.cos(a.hdg), s = CORE_MATH.sin(a.hdg), u = (x - a.x) * c + (z - a.z) * s, v = -(x - a.x) * s + (z - a.z) * c;
       if (Math.abs(u) <= a.len / 2 && Math.abs(v) <= a.wid / 2) return false;
       if (Math.abs(u) <= a.len / 2 + 20 && Math.abs(v) <= a.wid / 2 + 6) inMargin = true;
@@ -743,6 +746,7 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
     return inMargin;
   };
   const inRunBox = (x, z) => { for (const a of aerodromes) { if (a.surface == null || a.kind === 'meadow') continue;
+    { const ex = x - a.x, ez = z - a.z, hl = a.len / 2, hw = a.wid / 2; if (ex * ex + ez * ez > (hl * hl + hw * hw) * (1 + 1e-9)) continue; }   // (PHYS-WAY: G614's corner bound)
     const c = CORE_MATH.cos(a.hdg), s = CORE_MATH.sin(a.hdg), u = (x - a.x) * c + (z - a.z) * s, v = -(x - a.x) * s + (z - a.z) * c;
     if (Math.abs(u) <= a.len / 2 && Math.abs(v) <= a.wid / 2) return true; } return false; };
   // -> the island's own class where the margin / a shoulder gives way, else -1. Only a NATURAL class takes over (grass, the forest
