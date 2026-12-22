@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 16:06Z
+# WORKER-2 status, 2026-12-22 16:10Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -665,6 +665,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 15:15 check: HELPER-C still in dc3v3-b's one long line (20 DMG gates); HELPER-A nine64-b still running; HELPER-G reds-full8d-2: its task was cut at 2 h during line 9 (partial L09 pushed with NO VERDICT, no GATE line), restarted at 14:29 and is redoing line 9 (lines 1-8: PASS 67 / FAIL 2 + L07 JOINPARITY 3 FAIL, L08 MISSIONFEAS FAIL (2)). a0-hp3-4 here: line 20/26 done 15:06, line 21 running
 - nine64-b DONE on HELPER-A: claude/ci-results-nine64-b 3c4eb61fe, FAIL: PASS 6 / FAIL 12 / NO VERDICT 1. Red: PILOT, GEN, TAKEOFF, TAXICLEAR (9/67/5/3), LINEUP (3), SLOPE (3), TAILWHEEL (1), FLIGHTQ (1), PROFILE (3), DESTTO, ROUTE, STOL; APSMOOTH NO VERDICT (CUT, also alone). HELPER-A finished both jobs
 - 16:06 check: HELPER-C still in dc3v3-b; HELPER-G reds-full8d-2 line 11/16 (PASS 69 / FAIL 4). a0-hp3-4 here: line 22/26 done 15:40
+- HELPER-A reported a bug in my runners (b1/boatm/n64b/agleg2/lab2/prd*, not hp34/rf8d2): the line that labels the FAIL rows of a gate rerun alone had a nested sed that fails, so a summary.txt may lack the 'FAIL rows of the run alone' block. Verdicts and the rerun logs (L01_rerun_<GATE>.log, pushed) are unaffected. nine64-b: APSMOOTH's alone run was CUT, so no rows are missing. Fixed in the kit (ada034196) for r1.sh (Pilot's red pairs) and the rest; HELPER-C's dc3v3 runs use the old copy, so read their L01_rerun_*.log for any alone-run FAIL rows
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
