@@ -2,7 +2,7 @@ cars-shape-1g (WORKER-8): branch claude/ready/cars-shape-1 1f3d34627 vs master 2
 
 OBSTACLE         branch PENDING | master PENDING
 HITBOX           branch PENDING | master PENDING
-PREMISES         branch PENDING | master PASS
+PREMISES         branch PASS | master PASS
 PREMRASTER       branch PENDING | master FAIL
    red ONLY ON MASTER:
       FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
@@ -16,4 +16,4 @@ COMMITHYGIENE    branch PASS | master PASS
 BUILT            branch PENDING | master PENDING
 
 SKIPPED-BROWSER: none (no gate in the list drives a browser)   SKIPPED-TIMING: none (none in the list, as the job says)
-totals: branch 7 PENDING, 3 PASS, 1 RE-RUN | master 5 PENDING, 4 PASS, 1 FAIL, 1 RE-RUN; RUNNING
+totals: branch 6 PENDING, 4 PASS, 1 RE-RUN | master 5 PENDING, 4 PASS, 1 FAIL, 1 RE-RUN; RUNNING
