@@ -1,0 +1,2 @@
+== RERUN (the first run was cut at 900 s with no output): node tools/pilot_trace.js "builds/candidates/electric_trainer.json" --from HOME --to HOME --world jolene --csv /tmp/claude-0/s/667929134728/scratchpad/ws526_out/rerun/old/61.csv   (cap 1800 s, nice 10; 19:53:19Z)
+## exit 124 after 1800 s

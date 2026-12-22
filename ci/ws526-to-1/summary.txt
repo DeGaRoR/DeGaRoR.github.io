@@ -1,4 +1,4 @@
-DONE  8 cards on master 8dec759d6 + rows 61/110/22 on 66f09c7e2 (before L40H). Two flights cut at the 900 s cap with no output (NO VERDICT): master 97 LS4-alike, 66f09c7e2 61 Electric trainer - being rerun once with an 1800 s cap, results to follow on top of this commit.
+DONE  8 cards on master 8dec759d6 + rows 61/110/22 on 66f09c7e2 (before L40H). Two flights cut at the 900 s cap with no output (NO VERDICT): master 97 LS4-alike, 66f09c7e2 61 Electric trainer; rerun once each with an 1800 s cap: cut again with no output (NO VERDICT, see RERUNS at the end).
 
 Each row: n | name | take-off verdict | run | Vlo | full power -> lift-off | max nose-up pitch on the ground roll | exit; then the phase line, the take-off line, and every '!' / abort / refusal line word for word.
 
@@ -74,3 +74,8 @@ Notes (WORKER-5, from the rows above):
 - Rows 6 and 122 (water planes): pilot_trace says HOME is concrete and diverts to Greywater Dock, then 'rejected-takeoff: stuck on the hump' at 40 s (lines above).
 - The tool's 'run' is much shorter than the csv path on every card (e.g. 61: 84 m vs 243 m); both are given, not reconciled.
 - Row 29: 'max nose-up pitch on the ground roll 0.1 deg' is up to its first wheel-off (it had 3 lift-offs).
+
+== RERUNS (WORKER-5, once each, cap 1800 s, the same command; logs in rerun/)
+97 | LS4-alike (RERUN, 1800 s cap) | NO take-off line | run - m (tool) / - | Vlo - m/s | full power -> lift-off - | max nose-up pitch on the ground roll - | exit 124 after 1800 s (master 8dec759d6)
+61 | Electric trainer (RERUN, 1800 s cap) | NO take-off line | run - m (tool) / - | Vlo - m/s | full power -> lift-off - | max nose-up pitch on the ground roll - | exit 124 after 1800 s (66f09c7e2)
+Both reruns: NO VERDICT again - cut at 1800 s with no output at all (no take-off line, no JSON line, no trace written). Every other flight of this job finished in 233-428 s, so these two run past 30 min without ending; not run a third time.
