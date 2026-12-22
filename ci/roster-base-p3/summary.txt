@@ -19,7 +19,10 @@ SIMWORKER NO VERDICT (no section in the log: not run or cut)
 SNAPSHOTS NO VERDICT (no section in the log: not run or cut)
 SNOWFLY NO VERDICT (no section in the log: not run or cut)
 STICKERFIT NO VERDICT (no section in the log: not run or cut)
-STOL NO VERDICT (no section in the log: not run or cut)
+STOL FAIL | first failing line: FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: floatplane def fly draw, da62 def fly draw, twinBush def fly draw, p38 def fly draw, trimotor def fly draw, fourEngine def fly draw
+  FAIL rows (2), word for word:
+    FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: floatplane def fly draw, da62 def fly draw, twinBush def fly draw, p38 def fly draw, trimotor def fly draw, fourEngine def fly draw
+    FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def DIFFERS, 4 s DIFFERS, drawing DIFFERS, design check + sheet DIFFERS (warn Vref 65.66 km/h, Vs0 50.51, TO 52 m)
 STORY NO VERDICT (no section in the log: not run or cut)
 STRUTOPT NO VERDICT (no section in the log: not run or cut)
 TAILSKIN NO VERDICT (no section in the log: not run or cut)
@@ -36,4 +39,4 @@ NACELLE NO VERDICT (no section in the log: not run or cut)
 REALBAND NO VERDICT (no section in the log: not run or cut)
 TAKEOFF NO VERDICT (no section in the log: not run or cut)
 
-TOTALS: 0 PASS, 0 FAIL, 36 NO VERDICT, 0 SKIPPED (of 36)
+TOTALS: 0 PASS, 1 FAIL, 35 NO VERDICT, 0 SKIPPED (of 36)
