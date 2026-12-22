@@ -1,0 +1,7 @@
+RUNNING a0-labwater-cmp-master
+SKIS (not run yet)
+STOL (not run yet)
+BEAMSIMD (not run yet)
+WATERDAMP SKIPPED SKIPPED-TIMING (its red row in a0-labwater-1 is a wall-clock row: 'the median frame sinking 4.04 ms within 2 x the floating ditch's 1.32 ms'; WORKER-6's rule refuses gates with a wall-clock limit)
+
+totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 1 / not run yet 3 of 4

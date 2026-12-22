@@ -1,0 +1,4 @@
+job a0-labwater-cmp-master from A0 Integration (A0's fork): compare for a0-labwater-1's reds, side (b) = origin/master
+ref b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (origin/master (built locally, never committed)) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-22T05:51:07Z
