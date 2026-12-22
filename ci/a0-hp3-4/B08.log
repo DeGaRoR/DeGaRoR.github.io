@@ -1,0 +1,45 @@
+===== BASE for L08 2026-12-22T16:46:47Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BENCHTIME
+[run_gates] 0/1 jobs done · running BENCHTIME 30 s
+[run_gates] 0/1 jobs done · running BENCHTIME 60 s
+[run_gates] 0/1 jobs done · running BENCHTIME 90 s
+=== BENCHTIME ===
+EVERY TEST IS COMPUTED
+  ok     no watched (live) test on the bench
+  ok     the crosswind ladder is gone (its number is the design check's rudder row)
+  ok     USER 6 Dec: one bench check, two stickers - the bench check is the one quick row (the wing solved, the hydroplane run on floats); the four retired rows are its lines
+  ok     the only flown row is the test flight (awarded by the first arrival)
+NOTHING FREEZES THE PAGE
+  ok     a computed row waits for the sheet off the page (api.shakeReady) and shows no freeze card
+  ok     app.js shakeReady asks the sheet thread (the stand's lane, joined) unless the sheet is known
+  ok     the bench api carries shakeReady
+  ok     the wing loading is computed on the worker (loadq)
+  ok     the hydroplane runs in 60 ms slices, the page answering between
+  ok     the cursor spins (body.benchWorking) and so does the computing row
+AS FAST AS THE BENCH CHECK
+  ok     cub_2026-09-20_corrected: the bench check in 3309 ms (<= 6000)
+  ok     cub_2026-09-20_corrected: the density altitude in 132 ms (<= 1000)
+  ok     cub_2026-09-20_corrected: the wing loading, computed, in 2500 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  ok     jodel_2026-09-20_corrected: the bench check in 4211 ms (<= 6000)
+  ok     jodel_2026-09-20_corrected: the density altitude in 94 ms (<= 1000)
+  ok     jodel_2026-09-20_corrected: the wing loading, computed, in 7140 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  FAIL   cessna172r_2026-11-08: the bench check in 6541 ms (<= 6000)
+  ok     cessna172r_2026-11-08: the density altitude in 37 ms (<= 1000)
+  ok     cessna172r_2026-11-08: the wing loading, computed, in 7125 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+  ok     rufus_2026-10-18_certified: the bench check in 3140 ms (<= 6000)
+  ok     rufus_2026-10-18_certified: the density altitude in 95 ms (<= 1000)
+  ok     rufus_2026-10-18_certified: the wing loading, computed, in 3106 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  ok     pa18_floats_2026-10-23: the bench check in 5427 ms (<= 6000)
+  ok     pa18_floats_2026-10-23: the density altitude in 29 ms (<= 1000)
+  ok     pa18_floats_2026-10-23: the wing loading, computed, in 4419 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+25 checks, 1 failed
+GATE BENCHTIME: FAIL
+(exit code 1)
+
+──────── summary ────────
+BENCHTIME FAIL    93.0 s
+total             93.0 s
+wall              93.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+Terminated
+===== EXIT 1 2026-12-22T16:48:20Z
