@@ -1,4 +1,19 @@
-IN PROGRESS (outer first-parent search done; in-merge bisection running)
-Outer search: last good FP#215 25abe88c8 (0.62 %), first bad FP#216 6f308818a "world-bench-2: merge master 2d9accb9d" (1.12 %).
-Lead 00251b5d2 (HOTFIX 54) and its ^1 dffa6a78b both read 0.62 %: the lead does not cross.
-Gate birth c0d6fcd38: NO VERDICT (arch chinook: loads (CAGE2 not loaded)); join commit 0b5b23b5a reads 0.62 %.
+DONE culprit=bb769870b97f0e649b3c9c39c19d395a537eab20 ARCHETYPES: the stock Chinook re-imported verbatim from its corrected file (305 rows stale: no struts, the 0.12 m rod) - the Chinook-alike broke its rod's root bay at rest; the gate holds the two equal
+
+What moved: GATE WINGFLEX's "arch chinook" row bakes the stock ARCHETYPE (tools/_wingflex_check.js:185, D.ARCHETYPES -> D.designBake), not builds/chinook_2026-09-21_corrected.json directly. The culprit (tools/_cage_page5.js + _arch_check.js; nothing under src/core/) replaced the stale 21 Sep archetype copy with the corrected file verbatim. So 1.12 % is the corrected card's own figure; 0.62 % was the old stale archetype. No core change moved it.
+
+Figures (chinook: 1 g-park % / cm | park-jig | linearity):
+  good 0.62 % (3.0 cm) | -0.08 % | 1.88      bad 1.12 % (5.9 cm) | -0.16 % | 1.86
+  One step only: every probe reads exactly one of these two rows; no other value seen, monotone (no good after bad).
+
+Ends: 8dec759d6 = 1.12 % bad. c0d6fcd38 (gate birth) = NO VERDICT: core STALE -> built in worktree, then "FAIL arch chinook: loads (CAGE2 not loaded)" (all arch rows fail to load there). Join commit 0b5b23b5a (FP#28) = 0.62 % good.
+Lead (asked first): 00251b5d2^1 dffa6a78b = 0.62 %, 00251b5d2 = 0.62 %: the lead does NOT cross.
+Outer first-parent search (lines of git rev-list --first-parent --reverse c0d6fcd38..8dec759d6, 135..499):
+  last good FP#215 25abe88c8 (ground_cost.js ..., 0.62 %), first bad FP#216 6f308818a "world-bench-2: merge master 2d9accb9d" (1.12 %). The bad side came from ^2 = master 2d9accb9d.
+In-merge bisection, 6f308818a^2 first-parent chain since ^1 (base f3b86e723 = 0.62 %, tip 2d9accb9d = 1.12 %):
+  last good M2#36 106f7b8fb (hotfix 134, 0.62 %), first bad M2#37 6457e14c9 "hotfix 138 - chinook-preset-1" (1.12 %), a merge: ^1 106f7b8fb, ^2 81e7b61fb.
+  Into 6457e14c9^2 (3 commits on merge-base bab27dd1d): bab27dd1d 0.62 % | bb769870b 1.12 % | d627cfa41 1.12 % | 81e7b61fb 1.12 %.
+Moves > 0.02 % between neighbours in the search: only the 0.62 -> 1.12 % step (+0.50 %), at each pair straddling the culprit: FP#215->216, M2#36->37, bab27dd1d->bb769870b. No other move.
+Determinism: bb769870b 1.12 %, 1.12 % (exit 1 both); bab27dd1d 0.62 %, 0.62 % (exit 0 both). Plus the bisection probes of each: identical.
+
+WORKER-5's reading (applied): the job said build nothing, but a STALE committed core does not measure the commit's own source; at every probe the committed core's freshness was checked with tools/_core_fresh.js, and where core-STALE, node tools/build.js was run in the throwaway worktree (never committed) before probing. steps.txt records which ("committed core, fresh" or "core was STALE -> built"). The culprit and its parent both had fresh committed cores.

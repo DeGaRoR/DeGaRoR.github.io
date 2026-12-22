@@ -66,3 +66,85 @@ HEAD=6f308818a916780d9a95699e56b7741c97c39f50 freshness=core-fresh ; committed c
   FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
   RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
 
+===== f3b86e72307360c176f3e8174a7a0302bce8ae8e M2#1-base  2026-12-08 14:59:24 +0100 hotfix 97-98 (built)
+HEAD=f3b86e72307360c176f3e8174a7a0302bce8ae8e freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=0
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+
+===== 2d9accb9d71b6877e132ac98b7af64c7ed79b0a4 M2#54-tip  2026-12-09 17:26:09 +0100 GARAGE-PHONE-3 (built): index.html, dev.html, sw.js, version.json, flight_core.js
+HEAD=2d9accb9d71b6877e132ac98b7af64c7ed79b0a4 freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=1
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
+===== c953103e10a835da8a581f8a9204fff654fdcf57 M2#27  2026-12-09 04:03:42 +0100 hotfix 123 - tutorial-reg-2-1
+HEAD=c953103e10a835da8a581f8a9204fff654fdcf57 freshness=core-STALE ; core was STALE -> built in the worktree (build exit 0) ; args=--verbose --only=chinook ; exit=0
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+
+===== 24e349b0f147a5bd999bc60eaeb22af905e7e6e6 M2#40  2026-12-09 16:17:22 +0100 merge hotfix 121, 127, 141, 131 + ladder-2 (built) under the stack
+HEAD=24e349b0f147a5bd999bc60eaeb22af905e7e6e6 freshness=core-STALE ; core was STALE -> built in the worktree (build exit 0) ; args=--verbose --only=chinook ; exit=1
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
+===== 2c58653d4edf61a8f20716caf2f2d37c36259305 M2#33  2026-12-09 14:12:41 +0100 merge master 5802d55cc (bench-log-1) into 122-125 (the stack without the ladder)
+HEAD=2c58653d4edf61a8f20716caf2f2d37c36259305 freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=0
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+
+===== 106f7b8fbd2c7a183883622010c871d6ac08f760 M2#36  2026-12-09 14:12:52 +0100 hotfix 134 - pilot-taxi-1 (WS-175 steerlock, ROLL-TOE, FLARE-ALIGN; clears DESTTO-HOME)
+HEAD=106f7b8fbd2c7a183883622010c871d6ac08f760 freshness=core-STALE ; core was STALE -> built in the worktree (build exit 0) ; args=--verbose --only=chinook ; exit=0
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+
+===== de94d3deed15bcd555ffb032fabcd20d883b4455 M2#38  2026-12-09 14:12:57 +0100 hotfix 139 - dmgdamp-2 (DMGDAMP: the twist close keeps the tube's own torque, L conserved; replaces dmgdamp-1)
+HEAD=de94d3deed15bcd555ffb032fabcd20d883b4455 freshness=core-STALE ; core was STALE -> built in the worktree (build exit 0) ; args=--verbose --only=chinook ; exit=1
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
+===== 6457e14c941366eda90da98db91c2f004a219142 M2#37  2026-12-09 14:12:56 +0100 hotfix 138 - chinook-preset-1 (the stock Chinook re-imported + the dash plate fold fix; GATE DASH rows)
+HEAD=6457e14c941366eda90da98db91c2f004a219142 freshness=core-STALE ; core was STALE -> built in the worktree (build exit 0) ; args=--verbose --only=chinook ; exit=1
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
+===== bab27dd1d8d56f10aa4ae5a2cdb02b99c43a57d5 INNER-base  2026-12-08 20:07:38 +0100 hotfix 109: pages-guard-1 (the size guard measures the uncompressed tar, 3.5 GiB; deploy-pages' default timeout)
+HEAD=bab27dd1d8d56f10aa4ae5a2cdb02b99c43a57d5 freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=0
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+
+===== bb769870b97f0e649b3c9c39c19d395a537eab20 INNER-1  2026-12-08 20:46:25 +0100 ARCHETYPES: the stock Chinook re-imported verbatim from its corrected file (305 rows stale: no struts, the 0.12 m rod) - the Chinook-alike broke its rod's root bay at rest; the gate holds the two equal
+HEAD=bb769870b97f0e649b3c9c39c19d395a537eab20 freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=1
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
+===== d627cfa414506e14226ef3c456da103782ea6ef7 INNER-2  2026-12-09 03:59:23 +0100 ARCHETYPES: the stock Chinook - rebuild (built)
+HEAD=d627cfa414506e14226ef3c456da103782ea6ef7 freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=1
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
+===== 81e7b61fb582a8101e156f68201a5d23f351fab4 INNER-3-tip  2026-12-09 07:27:25 +0100 DASH: the stock Chinook's shallow panel folded its face plate (arch AND the box it draws) - the lip's inset held under half the sides' height, each half of the inset contour descends, the arch's glareshield inset no lower than the leg's top; DASH's legs row on the LS4, a box-unfolded row added
+HEAD=81e7b61fb582a8101e156f68201a5d23f351fab4 freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=1
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
+===== bb769870b97f0e649b3c9c39c19d395a537eab20 DET-culprit-1  2026-12-08 20:46:25 +0100 ARCHETYPES: the stock Chinook re-imported verbatim from its corrected file (305 rows stale: no struts, the 0.12 m rod) - the Chinook-alike broke its rod's root bay at rest; the gate holds the two equal
+HEAD=bb769870b97f0e649b3c9c39c19d395a537eab20 freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=1
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
+===== bab27dd1d8d56f10aa4ae5a2cdb02b99c43a57d5 DET-parent-1  2026-12-08 20:07:38 +0100 hotfix 109: pages-guard-1 (the size guard measures the uncompressed tar, 3.5 GiB; deploy-pages' default timeout)
+HEAD=bab27dd1d8d56f10aa4ae5a2cdb02b99c43a57d5 freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=0
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+
+===== bb769870b97f0e649b3c9c39c19d395a537eab20 DET-culprit-2  2026-12-08 20:46:25 +0100 ARCHETYPES: the stock Chinook re-imported verbatim from its corrected file (305 rows stale: no struts, the 0.12 m rod) - the Chinook-alike broke its rod's root bay at rest; the gate holds the two equal
+HEAD=bb769870b97f0e649b3c9c39c19d395a537eab20 freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=1
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+
+===== bab27dd1d8d56f10aa4ae5a2cdb02b99c43a57d5 DET-parent-2  2026-12-08 20:07:38 +0100 hotfix 109: pages-guard-1 (the size guard measures the uncompressed tar, 3.5 GiB; deploy-pages' default timeout)
+HEAD=bab27dd1d8d56f10aa4ae5a2cdb02b99c43a57d5 freshness=core-fresh ; committed core, fresh ; args=--verbose --only=chinook ; exit=0
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+
