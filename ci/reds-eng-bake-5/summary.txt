@@ -109,4 +109,5 @@ e11e5554b8f948fe34b01b7b8c64888112030bc7 OK, built, 99 s, files 3
 e25753f62c52cc5d9095ee29d463f55c220a0fd9 OK, built, 79 s, files 3
 6a79ec50860eb91f638496dd6544138a888d5c76 OK, built, 157 s, files 3
 d1f80677555b5b83d99aa790406e4d0dcfc713ca OK, asis, 159 s, files 3
-totals: 110/111 SHAs processed: 110 OK, 0 non-zero write exit, 67 built, 43 asis, 0 worktree failures; RUNNING
+5ca4ef820df141a08c7c5bb3ffad31c3e8b818b2 OK, built, 111 s, files 3
+totals: 111/111 SHAs processed: 111 OK, 0 non-zero write exit, 68 built, 43 asis, 0 worktree failures; DONE
