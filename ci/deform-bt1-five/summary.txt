@@ -1,1 +1,22 @@
-DONE 2026-12-22T23:28:22Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+DONE (one addition still running, see the end). deform-bt1-five (Deform, for A0 Assist's CUT 5; landing). CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6. Run 2, the two sides one after the other: card 18:45Z-20:54Z, master 20:54Z-23:24Z. WORKER-10, node only.
+Command on each side: node tools/run_gates.js --only=PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (the full text is in meta.txt). Logs: deform-bt1-five/card_gates.log, deform-bt1-five/master_gates.log.
+BETA: SKIPPED-BROWSER on both sides (tools/_beta_check.js boots the real garage through tools/plane_shot.js, headless Chromium). Not run.
+RUN 1 IS VOID (run1_stopped/): both sides ran at once, the box ran out of memory at 18:30Z and the kernel killed two of the card side's DERIVED children. Nothing in it counts.
+
+gate        | CARD 011e7bda9                         | MASTER 8dec759d6
+PLANEFICHE  | PASS                                   | PASS
+FLOWNBAKE   | PASS                                   | PASS
+CERTGATES   | PASS                                   | PASS
+MEDIA       | PASS                                   | PASS
+PHYSPAGES   | PASS                                   | PASS
+DERIVED     | FAIL: 17 of 18 shards PASS, shard 17 FAIL | FAIL: 15 shards PASS; shard 17 FAIL; shard 12 FAIL (a kill, see below); shard 8 NO VERDICT (cut at 1800 s: [spawn error] ETIMEDOUT after 1800000 ms)
+BETA        | SKIPPED-BROWSER                        | SKIPPED-BROWSER
+
+EVERY FAIL ROW, word for word:
+  BOTH SIDES (shard 17/18): "FAIL list:106 Spitfire (WIP)". The same detail on both sides: "s1X -> 0  objects 750/750  DIFFER 3  (noise 4)" (meshes @1, @559 edWellWing and @637 differ only in AEROSKIN_SURF 0 on / 1 off), while the stand and s1X -> 2 / 3.2 are "same". Card 499 s, peak 5.3 GB; master 683 s, peak 5.2 GB. It is NOT the card's: master fails it identically.
+  MASTER ONLY (shard 12/18): "FAIL list:97 LS4-alike: NO VERDICT, its process ended first (signal SIGKILL)". This is NOT a finding about the code: the kernel's OOM killer took that child at 22:44:48Z, while another job and my own deform-monomain probe were using memory (MY FAULT). The card side's shard 12 has "list:97 LS4-alike: ok" and PASS.
+  CARD ONLY: none.
+MASTER SHARD 8/18 is CUT, NO VERDICT: "list:41 Super Petrel LS: ok" (1722 s, peak 5.9 GB), then the shard reached run_gates' 1800 s limit before its second plane, list:38 sailPlane, finished. On the card, shard 8 PASS (1736.8 s, "list:38 sailPlane: ok").
+
+READING FOR THE LANDING: on the card the only red is the Spitfire (WIP) row that master shows word for word. Every other gate is PASS on both sides. Master has no verdict on two planes (list:38 sailPlane, cut; list:97 LS4-alike, killed); the card passes both.
+STILL RUNNING: the master DERIVED for just those two planes, alone on the box after the HITBOX re-run (node --max-old-space-size=6144 tools/_derived_check.js --planes list:38,list:97, in a clean master 8dec759d6 worktree) -> rerun_master_derived/derived_38_97.log. This summary will get its line.
