@@ -554,3 +554,9 @@ SHARD 2/3: 4 of 13 heavy jobs
 [run_gates] 19/44 jobs done · running PROPCLEAR 465 s, TAXICLEAR/0 110 s
 [run_gates] 19/44 jobs done · running PROPCLEAR 495 s, TAXICLEAR/0 140 s
 [run_gates] 19/44 jobs done · running PROPCLEAR 525 s, TAXICLEAR/0 170 s
+[run_gates] 19/44 jobs done · running PROPCLEAR 555 s, TAXICLEAR/0 200 s
+[run_gates] 19/44 jobs done · running PROPCLEAR 585 s, TAXICLEAR/0 230 s
+[run_gates] 19/44 jobs done · running PROPCLEAR 615 s, TAXICLEAR/0 260 s
+[run_gates] 19/44 jobs done · running PROPCLEAR 645 s, TAXICLEAR/0 290 s
+[run_gates] 20/44 jobs done · running TAXICLEAR/0 320 s, TAXICLEAR/1 28 s
+[run_gates] 20/44 jobs done · running TAXICLEAR/0 350 s, TAXICLEAR/1 58 s
