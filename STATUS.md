@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T02:58:02Z)
+# WORKER-3 status (2026-12-22T03:23:35Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1126,6 +1126,8 @@ QUEUE PLACES (WORKER-3, 02:43Z): running a0-hp-3; 2 labmenu-base-phonetrip; 3 dr
 QUEUE PLACES (WORKER-3, 02:45Z): running a0-hp-3 (line 14 of 25); 2 labmenu-base-phonetrip; 3 dragsame-c; 4 cc1-m; 5 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 6 baron-1; 7 labend-base; 8 pilot-nine63-wind.
 [02:58Z] * Pilot: labend-base WITHDRAWN, unstarted. Nothing ran and nothing was pushed for it. pilot-nine63-wind stays queued.
 QUEUE PLACES (WORKER-3, 02:58Z): running a0-hp-3 (line 14 of 25); 2 labmenu-base-phonetrip; 3 dragsame-c; 4 cc1-m; 5 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 6 baron-1; 7 pilot-nine63-wind.
+[03:23Z] * Livery: baron-1 DROPPED, unstarted. Nothing ran and nothing was pushed for it.
+QUEUE PLACES (WORKER-3, 03:23Z): running a0-hp-3 (line 15 of 25); 2 labmenu-base-phonetrip; 3 dragsame-c; 4 cc1-m; 5 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 6 pilot-nine63-wind.
 
 ## Running now
 a0-hp-3
@@ -1147,7 +1149,7 @@ a0-hp-3
 14. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
 15. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
 16. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
-17. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build
+17. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
 18. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
 19. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
 20. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
