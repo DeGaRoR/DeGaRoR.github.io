@@ -1,1 +1,4 @@
 tools/flight_core.js (3923.1 KB), index.html (15142.1 KB), dev.html (120.3 KB), career_core.11bcc5c4.js (566.6 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 4648b2df3e0b (406 named inputs), 1981 ms
+pushpull: wrote tools/fixtures/build_v10_engcfg_pushpull_2026-10-22.json
+trimotor: wrote tools/fixtures/build_v10_engcfg_trimotor_2026-10-22.json
+four: wrote tools/fixtures/build_v10_engcfg_four_2026-10-22.json
