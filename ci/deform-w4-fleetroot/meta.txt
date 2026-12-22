@@ -1,0 +1,10 @@
+job: deform-w4-fleetroot (node probe, no gates; probe only)
+SHA asked: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master); worktree (git worktree add --detach) git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; built in this container earlier (node tools/build.js, exit 0, not committed)
+runs: cd <master wt>/flyDiy && node <scratch>/fleetroot_probe.js <scratch>/keys63.txt <s> 4 <scratch>/fr_<s>.jsonl for s = 0..3, four detached shards (setsid nohup), UTC 2026-12-22T23:26:25Z -> 2026-12-22T23:37:11Z / 2026-12-22T23:35:27Z / 2026-12-22T23:35:39Z / 2026-12-22T23:35:32Z, each EXIT=0 (run.log)
+table: python3 fleetroot_table.py results.jsonl keys63.txt > summary.txt
+before the fleet run: two trial runs of the probe on the Cub and the PC-6/B2-H4 (scratch output, not used): the first had the fin's loads on the wing bench's system, which pins the whole fuselage and tail (every root tie read 0), so the probe got its own tail bench; the second checked it
+the core: tools/flight_core.js compiled in memory unchanged (no edits); files on disk untouched
+the Bee: searched by name in builds/lists/plane_lists.json (planes[].name / file), and git grep over flyDiy JSON and text (bee / Bee / bumble): no build named Bee on master; not added
+git status --porcelain after (master worktree): (empty)
+nproc: 4
+node -v: v22.24.0
