@@ -1,0 +1,11 @@
+job: deform-buildtime-b
+ref: c5fa383edab815a5281e52799a6761ff5f0c74e8
+HEAD (checked out, detached): c5fa383edab815a5281e52799a6761ff5f0c74e8
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T08:21:04Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  echo "### load at start: $(cat /proc/loadavg) (nproc $(nproc)); a probe, no limit: two cores interleaved on the same machine"; ( cd flyDiy && git fetch -q origin claude/deform-probes-2212 && git show FETCH_HEAD:flyDiy/tools/_deform_probe/buildtime.js > /tmp/buildtime.js && node tools/build.js > /dev/null && cp tools/flight_core.js /tmp/core_new.js && git checkout -q a295de805 -- src tools/build.js && node tools/build.js > /dev/null && cp tools/flight_core.js /tmp/core_base.js && git checkout -q -- . && cd tools && for k in 1 2; do echo "### round $k, load $(cat /proc/loadavg)"; node /tmp/buildtime.js /tmp/core_new.js 15; node /tmp/buildtime.js /tmp/core_base.js 15; done ) 2>&1 | tee deform-buildtime-b.log; echo "### load at end: $(cat /proc/loadavg)"
+runner: WORKER-10 (cloud), node only
