@@ -1,0 +1,12 @@
+IN PROGRESS (partial, Tue Dec 22 09:07:05 UTC 2026) - DERIVED half way: shards 0-7 finished, shard 8/18 running
+job cockpitfix-c2  sha 32b72611f5a399978ceb061271ad400b359b3b23
+
+gate        verdict
+UISMOKE     PASS
+CABINFAR    PASS
+PLANELISTS  PASS
+BUILD       PASS
+DERIVED     (running; run_gates prints the shards' GATE lines only when the whole gate finishes, so no shard verdict can be read yet)
+
+Departures from the command as sent: ran in a separate git worktree at the same SHA instead of
+'git checkout 32b72611f' / 'git checkout origin/master -- .'; added --verbose. Everything else as sent.
