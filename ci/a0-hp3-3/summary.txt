@@ -22,6 +22,7 @@ LINE 09/26 start 10:40:22, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 09 exit 1, 1912 s | 14 GATE lines, 2 FAIL
 LINE 10/26 start 11:12:16, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TRAILER,WIPLINE,DMGCOMPOSITE,MUDFLY
 LINE 10 exit 0, 435 s | 4 GATE lines, 0 FAIL
+LINE 11/26 start 11:19:34, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT,GARAGEVIEW,CARDS,SHEETWORKER,GARAGEBUGS,DMGSETTLE,APHONEST,ROOMMERGE
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -306,14 +307,14 @@ LINE 10 exit 0, 435 s | 4 GATE lines, 0 FAIL
   WIPLINE          PASS       line 10: GATE WIPLINE: PASS
   DMGCOMPOSITE     PASS       line 10: GATE DMGCOMPOSITE: PASS
   MUDFLY           PASS       line 10: GATE MUDFLY: PASS
-  SPLAT            NOT RUN YET (line 11)
-  GARAGEVIEW       NOT RUN YET (line 11)
-  CARDS            NOT RUN YET (line 11)
-  SHEETWORKER      NOT RUN YET (line 11)
-  GARAGEBUGS       NOT RUN YET (line 11)
-  DMGSETTLE        NOT RUN YET (line 11)
-  APHONEST         NOT RUN YET (line 11)
-  ROOMMERGE        NOT RUN YET (line 11)
+  SPLAT            RUNNING    (line 11)
+  GARAGEVIEW       RUNNING    (line 11)
+  CARDS            RUNNING    (line 11)
+  SHEETWORKER      RUNNING    (line 11)
+  GARAGEBUGS       RUNNING    (line 11)
+  DMGSETTLE        RUNNING    (line 11)
+  APHONEST         RUNNING    (line 11)
+  ROOMMERGE        RUNNING    (line 11)
   WETFX-PAGE       NOT RUN YET (line 12)
   TREEHIT          NOT RUN YET (line 12)
   GARAGETAPS       NOT RUN YET (line 12)
