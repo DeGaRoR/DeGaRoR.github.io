@@ -1,0 +1,11 @@
+JOB roster-base-p1
+SHA 801e13aac50d2f5ffbc1ef6612dfd476d49aaa29 (worktree /workspace/wt/roster, detached; HEAD checked equal)
+build: node flyDiy/tools/build.js (from worktree root, uncommitted) -> build cf7cf60ce047, exit 0
+UTC start (job) 2026-12-22T06:36:41Z
+UTC start runner 2026-12-22T06:36:52Z
+UTC end 
+nproc 4
+node v22.24.0
+memory 15 GB total; peak used during run: 1973 MB (sampled every 15 s)
+runner: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=ACCEPT,AIDS,ALTIPORT,APSMOOTH,AUDIOENG,BENCH,BENCHREPORT,BOATLAB,BRAKEDRAW,BUILT,CANDIDATES,CESSNAVREF,CLIP,COMMITHYGIENE,CONTRACTS,COOL,CREWSEATS,CTXRESTORE,DASH,DESIGNCHECK,DESIGNSIM,DMGCERT,DMGFPS,DMGGEAR,DMGHEAL,DMGINST,DMGINTEGRITY,DMGMEMBERS,DMGOCCUPANT,DMGPAGEW,DMGPOD,DMGSCAR,DMGSCUFF,DMGSKIN,DMGUPLOAD,DMGWRECK,ECON,ENGCONFIG
+(from the worktree root, detached in the background, output to a file)
