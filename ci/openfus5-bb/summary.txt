@@ -1,0 +1,3 @@
+DONE openfus5-bb: the last run (-4 page, BUGBATCH --only ws006) exit 1 - every GATE line in run.log (each check's last 6 lines, as asked)
+
+ref 677a626fdfb33ca9b27268c28d916f6c82fc404d (claude/garage-openfus-5), no build (test_build.js builds in the worktree itself; nothing built is committed). Your command as sent, side-run beside the box queue. tools/_cage_page5.js replaced in the worktree only (from 392d1499e), never committed.
