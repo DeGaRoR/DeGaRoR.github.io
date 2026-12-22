@@ -10,7 +10,10 @@
 //            least one member past its own yield or crush force (else the capped problem's answer is the elastic one, and
 //            nothing goes)
 //   HELD     a plane whose plain solve at the ultimate keeps every member inside its limits is never BROKE UP by a member
-// --selftest: the rows proven able to go red (a planted "BROKE UP at 1 g" on the first card that held)
+//   COLLAPSE "the wing gives way" at g is a load with NO equilibrium: this gate's own continuation (the capped member law,
+//            increments of 0.05 g down to 0.005 g, warm-started) cannot reach it either (the Baron past the false tear read
+//            "gives way by 3.3 g" off an unconverged capped solve where the rig to destruction held 5.96 g)
+// --selftest: the rows proven able to go red (a planted tear and a planted collapse at 1 g on the first card that held)
 // Run: node tools/_benchtorn_check.js [--selftest] [--quick]   (--quick: the gates' five only; one final `GATE BENCHTORN: PASS|FAIL`)
 'use strict';
 const path = require('path'), fs = require('fs');
@@ -48,7 +51,18 @@ function rigOf(def) {
   const over = nz => { const bc = C.genCertBench(def, nz), o = bc && C.genCertForces(sys, bc.F);
     if (!o || !(o.conv < 1e-3)) return null;
     const L = []; def.beams.forEach((bm, bi) => { if (o[bi] > cap[bi][0] || -o[bi] > cap[bi][1]) L.push(bi); }); return { list: L, F: o }; };
-  return { over, cap };
+  // this gate's own continuation to nz on the capped law: true when an equilibrium is found there
+  const capA = new Float64Array(cap.length * 2); cap.forEach((c, i) => { capA[i * 2] = c[0]; capA[i * 2 + 1] = c[1]; });
+  const reaches = nz => {
+    let g = 0, u = null, h = 0.05;
+    while (g < nz - 1e-9) {
+      const gn = Math.min(nz, g + h), bc = C.genCertBench(def, gn), o = bc && C.genCertForces(sys, bc.F, capA, u);
+      if (o && o.conv < 1e-3) { g = gn; u = o.u ? o.u.slice() : null; h = Math.min(0.05, h * 2); if (!u) return null; }
+      else { h *= 0.5; if (h < 0.005) return false; }
+    }
+    return true;
+  };
+  return { over, cap, reaches };
 }
 function judge(k, st, R, tag) {
   if (!st || !st.ok || !R) { notes.push(tag + k + ': no static answer (' + (st && st.why) + '), not judged'); return; }
@@ -58,6 +72,11 @@ function judge(k, st, R, tag) {
     // (an elastic solve that does not converge at that g is not judged here: a mechanism is the capped solve's to say)
     if (o) ok(o.list.length > 0, tag + k + ' TORN #' + f.bi + ' (' + f.cls + (f.seam ? ', ' + f.seam : '') + ') called torn at ' + st.breakAt + ' g where every member is inside its own limit (it carries '
       + kN(Math.abs(o.F[f.bi])) + ' kN of ' + kN(f.how === 'tension' ? R.cap[f.bi][0] : R.cap[f.bi][1]) + ' kN)');
+  }
+  if (st.verdict === 'BROKE UP' && f && f.bi < 0 && f.how === 'collapse') {
+    const r = R.reaches(st.breakAt);
+    // (null: this core's genCertForces gives no warm start - not judged)
+    if (r !== null) ok(r === false, tag + k + ' COLLAPSE "the wing gives way by ' + st.breakAt + ' g", yet a finer continuation finds the wing in equilibrium there');
   }
   const oU = R.over(ult);
   if (oU && oU.list.length === 0) ok(!(st.verdict === 'BROKE UP' && f && f.bi >= 0), tag + k + ' HELD every member inside its limit at ' + ult + ' g, yet BROKE UP by #' + (f && f.bi));
@@ -84,8 +103,12 @@ if (self) {
     judge(r.k, Object.assign({}, r.st, { verdict: 'BROKE UP', breakAt: 1, breakFirst: { at: 1, bi: 0, cls: 'planted', how: 'tension', seam: 'fitting' } }), r.rig, 'SELFTEST ');
     const caught = fails.length > n0;
     fails.length = n0; checks = c0;
+    judge(r.k, Object.assign({}, r.st, { verdict: 'BROKE UP', breakAt: 1, breakFirst: { at: 1, bi: -1, cls: 'wing', how: 'collapse', seam: null } }), r.rig, 'SELFTEST ');
+    const caught2 = fails.length > n0;
+    fails.length = n0; checks = c0;
     ok(caught, 'SELFTEST the TORN row did not catch a member torn at 1 g on ' + r.k);
-    notes.push('selftest: ' + (caught ? 'the planted tear at 1 g caught' : 'the planted tear went unseen'));
+    ok(caught2, 'SELFTEST the COLLAPSE row did not catch a planted "gives way at 1 g" on ' + r.k);
+    notes.push('selftest: ' + (caught && caught2 ? 'the planted tear and collapse at 1 g caught' : 'a planted fault went unseen'));
   }
 }
 
