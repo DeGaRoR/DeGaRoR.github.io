@@ -1387,7 +1387,7 @@ function make(THREE, scene, world, rec0, opts) {
   // frame (pavement.js sideApply: the same bytes as a side-on build, GATE PAVEMENT 1c). ?roadsidelate=0: the rule inside the build as before.
   // A road built here (no worker, an edit, a miss) carries the rule at once, as before
   const SIDEL = { on: ROAD_SIDE && wbSwitch('roadsidelate', true), ids: new Set(), state: 'idle', epoch: -1, ready: 0, jobs: new Map(), q: [], where: null,
-    asked: 0, got: 0, missed: 0, bad: 0, applied: 0, verts: 0, frames: 0, ms: 0, maxMs: 0, workerMs: 0, tAsk: 0, tDone: 0 };
+    asked: 0, got: 0, missed: 0, bad: 0, applied: 0, verts: 0, frames: 0, ms: 0, maxMs: 0, workerMs: 0, tAsk: 0, tDone: 0, lift: { max: 0, n1: 0, n5: 0 } };
   if (typeof window !== 'undefined' && o.game) window.FLYDIY_SIDEL = SIDEL;
   const roadSpec = (rd, RS, late) => ({ w: rd.w, shoulderW: PAV.shoulderFor(RS.band, RS.recipe), cls: RS.cls, seed: pavSeed(rd.id), lift: 0.07, step: 3, resV: Math.max(0.5, rd.w / 6),
     sinkD0: o.game ? PAV.opaqueDepth(RS.cls, rd.w / 2, RS.recipe, 'road') : null,   // the patch is sunk under it (G660)
@@ -1401,7 +1401,7 @@ function make(THREE, scene, world, rec0, opts) {
   function paveAsk() {
     if (ROADW.epoch === GEO.epoch) return;
     ROADW.epoch = GEO.epoch; ROADW.jobs.clear(); ROADW.late = false;
-    SIDEL.epoch = GEO.epoch; SIDEL.ids.clear(); SIDEL.jobs.clear(); SIDEL.q.length = 0; SIDEL.where = null; SIDEL.state = 'idle'; SIDEL.ready = 0;
+    SIDEL.epoch = GEO.epoch; SIDEL.ids.clear(); SIDEL.jobs.clear(); SIDEL.q.length = 0; SIDEL.where = null; SIDEL.state = 'idle'; SIDEL.ready = 0; SIDEL.lift = { max: 0, n1: 0, n5: 0 };
     if (!ROADW.on) { ROADW.why = 'off'; return; }
     if (!(typeof window !== 'undefined' && window.FLYDIY_WORLD_ASYNC === true)) { ROADW.why = 'no host to wait'; return; }
     if (!PAV || !PAV.pavUnpack || !hwOn() || !world.wearScales || (o.editing && o.editing())) { ROADW.why = 'no worker'; return; }
@@ -1462,7 +1462,7 @@ function make(THREE, scene, world, rec0, opts) {
         if (!A || A.n !== J.r.n || !PAV.sideCheck(A.g.attributes.position.array, A.vo, A.nV, A.n, J.r.xz, A.mapped)) { S.bad++; S.q.shift(); continue; }
         J.at = A; if (!A.g.userData.sideGrown && A.g.boundingSphere) { A.g.boundingSphere.radius += PAV.SIDE.cap; A.g.userData.sideGrown = true; } }   // (the border rises by at most SIDE.cap)
       const A = J.at, q1 = Math.min(J.r.n, J.q + left), pa = A.g.attributes.position, na = A.g.attributes.normal;
-      PAV.sideApply(pa.array, na.array, A.vo, A.nV, J.r.y, J.r.nrm, J.q, q1, A.mapped);
+      PAV.sideApply(pa.array, na.array, A.vo, A.nV, J.r.y, J.r.nrm, J.q, q1, A.mapped, S.lift);
       pa.addUpdateRange((A.vo + J.q) * 3, (q1 - J.q) * 3); na.addUpdateRange((A.vo + J.q) * 3, (q1 - J.q) * 3); pa.needsUpdate = true; na.needsUpdate = true;
       left -= q1 - J.q; S.verts += q1 - J.q; J.q = q1;
       if (J.q >= J.r.n) { S.q.shift(); S.applied++; S.ids.delete(J.id); }
