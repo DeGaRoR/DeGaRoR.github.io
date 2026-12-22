@@ -1,0 +1,8 @@
+job: ws498-1
+ref: 34c7780b5c2f0862c00bc09307d1a5f92f851f7f (claude/planes-ws498)
+HEAD (checked out, detached): 34c7780b5c2f0862c00bc09307d1a5f92f851f7f
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T18:32:05Z
+nproc: 4
+node: v22.24.0
+runner: WORKER-10 (cloud), node only
