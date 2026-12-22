@@ -1,0 +1,50 @@
+== HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+tools/flight_core.js (5228.3 KB), index.html (21224.4 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f78a66a730ee (496 named inputs), 1826 ms
+build rc=0
+== cmd: node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=PLANELISTS,NEWPLANE,ALTIPORT,BOATLAB,CANDIDATES,CONTRACTS,CREWSEATS,DERELICT,DERIVED,DMGPOD,ECON,ENGINEDIALS,ENGUNITS,ENGCONFIG,FINALCLEAR,FLOATSCLASSIC,FREIGHT,INSTANT,INSTANTREL,JOIN,LEAVES,LIVERYFRAME,MEDIA,MISSIONFEAS,OPENORDER,PLANEFICHE,PRICE,PROCURE,STICKERFIT,STORY,TAILSKIN,TECH,TIPROW,LIVERYSTICKERS,LIVERYSET,CLIP,FIN,GEOPARITY,STOL,DESIGNCHECK,LOAD,FLEX,BENCH,NAMES,MUDCOAT,MISSIONS,PILOTCANFLY,TAXICLEAR,ARCHETYPES,TAILWHEEL,WS156,COOL
+[run_gates] 0/85 jobs done · running INSTANT 30 s, FINALCLEAR 30 s
+[run_gates] 0/85 jobs done · running INSTANT 60 s, FINALCLEAR 60 s
+[run_gates] 0/85 jobs done · running INSTANT 90 s, FINALCLEAR 90 s
+[run_gates] 1/85 jobs done · running INSTANT 120 s, ENGUNITS 4 s
+[run_gates] 1/85 jobs done · running INSTANT 150 s, ENGUNITS 34 s
+[run_gates] 1/85 jobs done · running INSTANT 180 s, ENGUNITS 64 s
+[run_gates] 1/85 jobs done · running INSTANT 210 s, ENGUNITS 94 s
+[run_gates] 1/85 jobs done · running INSTANT 240 s, ENGUNITS 124 s
+[run_gates] 1/85 jobs done · running INSTANT 270 s, ENGUNITS 154 s
+[run_gates] 1/85 jobs done · running INSTANT 300 s, ENGUNITS 184 s
+[run_gates] 1/85 jobs done · running INSTANT 330 s, ENGUNITS 214 s
+[run_gates] 1/85 jobs done · running INSTANT 360 s, ENGUNITS 244 s
+[run_gates] 1/85 jobs done · running INSTANT 390 s, ENGUNITS 274 s
+[run_gates] 1/85 jobs done · running INSTANT 420 s, ENGUNITS 304 s
+[run_gates] 1/85 jobs done · running INSTANT 450 s, ENGUNITS 334 s
+[run_gates] 1/85 jobs done · running INSTANT 480 s, ENGUNITS 364 s
+[run_gates] 1/85 jobs done · running INSTANT 510 s, ENGUNITS 394 s
+[run_gates] 1/85 jobs done · running INSTANT 540 s, ENGUNITS 424 s
+[run_gates] 1/85 jobs done · running INSTANT 571 s, ENGUNITS 454 s
+[run_gates] 1/85 jobs done · running INSTANT 601 s, ENGUNITS 484 s
+[run_gates] 1/85 jobs done · running INSTANT 631 s, ENGUNITS 514 s
+[run_gates] 1/85 jobs done · running INSTANT 661 s, ENGUNITS 544 s
+[run_gates] 2/85 jobs done · running INSTANT 691 s, MISSIONFEAS 15 s
+[run_gates] 2/85 jobs done · running INSTANT 721 s, MISSIONFEAS 45 s
+[run_gates] 2/85 jobs done · running INSTANT 751 s, MISSIONFEAS 75 s
+[run_gates] 2/85 jobs done · running INSTANT 781 s, MISSIONFEAS 105 s
+[run_gates] 2/85 jobs done · running INSTANT 811 s, MISSIONFEAS 135 s
+[run_gates] 2/85 jobs done · running INSTANT 841 s, MISSIONFEAS 165 s
+[run_gates] 2/85 jobs done · running INSTANT 871 s, MISSIONFEAS 196 s
+[run_gates] 2/85 jobs done · running INSTANT 901 s, MISSIONFEAS 226 s
+[run_gates] 2/85 jobs done · running INSTANT 931 s, MISSIONFEAS 256 s
+[run_gates] 2/85 jobs done · running INSTANT 961 s, MISSIONFEAS 286 s
+[run_gates] 2/85 jobs done · running INSTANT 991 s, MISSIONFEAS 316 s
+[run_gates] 2/85 jobs done · running INSTANT 1021 s, MISSIONFEAS 346 s
+[run_gates] 2/85 jobs done · running INSTANT 1051 s, MISSIONFEAS 376 s
+[run_gates] 2/85 jobs done · running INSTANT 1081 s, MISSIONFEAS 406 s
+[run_gates] 3/85 jobs done · running INSTANT 1111 s, STOL 11 s
+[run_gates] 4/85 jobs done · running STOL 41 s, ARCHETYPES/0 19 s
+[run_gates] 4/85 jobs done · running STOL 71 s, ARCHETYPES/0 49 s
+[run_gates] 4/85 jobs done · running STOL 101 s, ARCHETYPES/0 79 s
+[run_gates] 4/85 jobs done · running STOL 132 s, ARCHETYPES/0 109 s
+[run_gates] 4/85 jobs done · running STOL 162 s, ARCHETYPES/0 139 s
+[run_gates] 4/85 jobs done · running STOL 192 s, ARCHETYPES/0 169 s
+[run_gates] 4/85 jobs done · running STOL 222 s, ARCHETYPES/0 199 s
+[run_gates] 4/85 jobs done · running STOL 252 s, ARCHETYPES/0 229 s
+[run_gates] 4/85 jobs done · running STOL 282 s, ARCHETYPES/0 259 s

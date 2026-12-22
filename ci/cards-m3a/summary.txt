@@ -1,0 +1,65 @@
+PARTIAL (0/52 gates finished) - cards-m3a, master 8dec759d. Rows (gate or shard): 1 SKIPPED-BROWSER, 52 NO
+
+CARDS           | SKIPPED-BROWSER (taken out of the run: launches Chromium)
+PLANELISTS      | NO VERDICT (not finished yet)
+NEWPLANE        | NO VERDICT (not finished yet)
+ALTIPORT        | NO VERDICT (not finished yet)
+BOATLAB         | NO VERDICT (not finished yet)
+CANDIDATES      | NO VERDICT (not finished yet)
+CONTRACTS       | NO VERDICT (not finished yet)
+CREWSEATS       | NO VERDICT (not finished yet)
+DERELICT        | NO VERDICT (not finished yet)
+DERIVED         | NO VERDICT (not finished yet)
+DMGPOD          | NO VERDICT (not finished yet)
+ECON            | NO VERDICT (not finished yet)
+ENGINEDIALS     | NO VERDICT (not finished yet)
+ENGUNITS        | NO VERDICT (not finished yet)
+ENGCONFIG       | NO VERDICT (not finished yet)
+FINALCLEAR      | NO VERDICT (not finished yet)
+FLOATSCLASSIC   | NO VERDICT (not finished yet)
+FREIGHT         | NO VERDICT (not finished yet)
+INSTANT         | NO VERDICT (not finished yet)
+INSTANTREL      | NO VERDICT (not finished yet)
+JOIN            | NO VERDICT (not finished yet)
+LEAVES          | NO VERDICT (not finished yet)
+LIVERYFRAME     | NO VERDICT (not finished yet)
+MEDIA           | NO VERDICT (not finished yet)
+MISSIONFEAS     | NO VERDICT (not finished yet)
+OPENORDER       | NO VERDICT (not finished yet)
+PLANEFICHE      | NO VERDICT (not finished yet)
+PRICE           | NO VERDICT (not finished yet)
+PROCURE         | NO VERDICT (not finished yet)
+STICKERFIT      | NO VERDICT (not finished yet)
+STORY           | NO VERDICT (not finished yet)
+TAILSKIN        | NO VERDICT (not finished yet)
+TECH            | NO VERDICT (not finished yet)
+TIPROW          | NO VERDICT (not finished yet)
+LIVERYSTICKERS  | NO VERDICT (not finished yet)
+LIVERYSET       | NO VERDICT (not finished yet)
+CLIP            | NO VERDICT (not finished yet)
+FIN             | NO VERDICT (not finished yet)
+GEOPARITY       | NO VERDICT (not finished yet)
+STOL            | NO VERDICT (not finished yet)
+DESIGNCHECK     | NO VERDICT (not finished yet)
+LOAD            | NO VERDICT (not finished yet)
+FLEX            | NO VERDICT (not finished yet)
+BENCH           | NO VERDICT (not finished yet)
+NAMES           | NO VERDICT (not finished yet)
+MUDCOAT         | NO VERDICT (not finished yet)
+MISSIONS        | NO VERDICT (not finished yet)
+PILOTCANFLY     | NO VERDICT (not finished yet)
+TAXICLEAR       | NO VERDICT (not finished yet)
+ARCHETYPES      | NO VERDICT (not finished yet)
+TAILWHEEL       | NO VERDICT (not finished yet)
+WS156           | NO VERDICT (not finished yet)
+COOL            | NO VERDICT (not finished yet)
+
+== every GATE line, word for word
+
+
+== every FAIL row, word for word, by gate
+
+== totals
+  SKIPPED-BROWSER: 1
+  NO: 52
+  by gate (53 incl. CARDS): 1 SKIPPED-BROWSER, 52 NO VERDICT
