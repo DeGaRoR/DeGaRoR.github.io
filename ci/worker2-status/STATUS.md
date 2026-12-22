@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-22 11:08Z
+# WORKER-2 status, 2026-12-22 11:21Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-hp3-4**, started 10:02Z: a0-hp3-4: line 10/26 in 11:00:22; a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758
+- **a0-hp3-4**, started 10:02Z: a0-hp3-4: line 11/26 in 11:20:50; a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -634,6 +634,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-hp3-4 (A0 Assist, the hp3 release battery: 26 lines on 579fb232f, red gates then on master 8dec759d6) AHEAD of the queue: starts the moment agleg-2 ends (agleg-2 on its last master gate, INSTANT). Page gates run on Playwright's Chromium with software rendering (no GPU): no SKIPPED-BROWSER, but a page gate may hit its own time cap -> NO VERDICT (CUT)
 - reds-hp3t2-tc2 DROPPED before it ran (A0 REDS: moved to WORKER-8); reds-hp3t-k3 now after nine64-b
 - baron-3 DROPPED before it ran (Livery: A0 put the work on hold)
+- a0-hp3-4: PHONETAP cannot run here (page_rig refuses SwiftShader: 'not on a real GPU'); its GATE line says FAIL (2), noted as SKIPPED-BROWSER in substance - needs the box
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
