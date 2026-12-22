@@ -1,0 +1,6 @@
+THE MODEL AGAINST THE SIM (the spiral, hands off, banked 2 deg each way)
+  FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0963 /s (bank doubling 15.2 s vs 7.2 s)
+  FAIL   mosquito_3: predicted spiral root -0.0456 /s, flown 0.0189 /s (bank doubling stable vs 36.7 s)
+
+DESIGNCHECK: 0/2 ok, 2 FAIL
+GATE DESIGNSIM: FAIL

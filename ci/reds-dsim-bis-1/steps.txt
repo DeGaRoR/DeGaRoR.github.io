@@ -1,0 +1,3 @@
+8dec759d6 exit 1 | 2026-12-22 Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off swing, * Pilot; tools only)
+f9f813191 exit 1 | 2026-11-22 train L40J: merge origin/claude/ready/one-cessna-4
+2b2a52772 exit 1 | 2026-11-23 train L40K: merge origin/claude/ready/ls4-arch-2
