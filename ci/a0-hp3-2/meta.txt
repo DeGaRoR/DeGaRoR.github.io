@@ -38,3 +38,5 @@ Exact commands: see the first line of each lineN.log; the job's own list is copi
 2026-12-22T13:19:23Z line17 end rc=0
 2026-12-22T13:19:25Z line18 start: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX -> line18.log
 2026-12-22T13:25:28Z line18 end rc=0
+2026-12-22T13:25:31Z line19 start: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RECDIVERGE -> line19.log
+2026-12-22T13:29:54Z line19 end rc=0
