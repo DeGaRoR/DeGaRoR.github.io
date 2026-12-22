@@ -1,0 +1,8 @@
+reds-ws189-w-1 (a probe sweep, not a gate run: no GATE lines); sweep.txt word for word:
+build exit 0
+1
+V0 T0.25 exit 1 |  FAIL 1.67 m/s into / off worst speed back 1.94 
+V0 T0.3 exit 1 |  ok 1.27 m/s into / off worst speed back 2.22 
+V0 T0.35 exit 1 |  ok 1.49 m/s into / off worst speed back 2.91 
+V0 T0.4 exit 1 |  ok 1.30 m/s into / off worst speed back 3.19 
+(no END line yet: RUNNING)

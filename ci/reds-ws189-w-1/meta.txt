@@ -1,0 +1,6 @@
+job reds-ws189-w-1 (from * A0 REDS)
+ref aa41126d8ec3829b0e8cc2e3d4e18c4c5a5afae3 (claude/reds-ws189-probe; a probe, never to land)
+start 2026-12-22T17:14:28Z; nproc 4; node v22.24.0
+ran on WORKER-8 itself (helper start refused for a session limit), beside p36-2 and reds-tour-m-1's last shard
+worktree /workspace/wt-reds-ws189-w-1; built there only, never committed
+cmd (repo root): OUT=ci/reds-ws189-w-1 VS="0 1 4 5" TS="0.25 0.3 0.35 0.4 0.45" bash ci/reds-ws189/wsweep.sh
