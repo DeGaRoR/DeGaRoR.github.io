@@ -1,0 +1,1412 @@
+[run_gates] 0/28 jobs done · running GEN/0 30 s, GEN/1 30 s
+[run_gates] 0/28 jobs done · running GEN/0 60 s, GEN/1 60 s
+[run_gates] 0/28 jobs done · running GEN/0 90 s, GEN/1 90 s
+[run_gates] 0/28 jobs done · running GEN/0 120 s, GEN/1 120 s
+[run_gates] 0/28 jobs done · running GEN/0 150 s, GEN/1 150 s
+[run_gates] 0/28 jobs done · running GEN/0 180 s, GEN/1 180 s
+[run_gates] 0/28 jobs done · running GEN/0 210 s, GEN/1 210 s
+[run_gates] 0/28 jobs done · running GEN/0 240 s, GEN/1 240 s
+[run_gates] 0/28 jobs done · running GEN/0 270 s, GEN/1 270 s
+[run_gates] 0/28 jobs done · running GEN/0 300 s, GEN/1 300 s
+[run_gates] 0/28 jobs done · running GEN/0 330 s, GEN/1 330 s
+[run_gates] 0/28 jobs done · running GEN/0 360 s, GEN/1 360 s
+[run_gates] 1/28 jobs done · running GEN/1 390 s, GEN/2 2 s
+[run_gates] 1/28 jobs done · running GEN/1 420 s, GEN/2 32 s
+[run_gates] 2/28 jobs done · running GEN/2 62 s, GEN/3 11 s
+[run_gates] 2/28 jobs done · running GEN/2 92 s, GEN/3 41 s
+[run_gates] 2/28 jobs done · running GEN/2 122 s, GEN/3 71 s
+[run_gates] 2/28 jobs done · running GEN/2 152 s, GEN/3 101 s
+[run_gates] 2/28 jobs done · running GEN/2 182 s, GEN/3 131 s
+[run_gates] 2/28 jobs done · running GEN/2 212 s, GEN/3 161 s
+[run_gates] 2/28 jobs done · running GEN/2 242 s, GEN/3 191 s
+[run_gates] 2/28 jobs done · running GEN/2 272 s, GEN/3 221 s
+[run_gates] 2/28 jobs done · running GEN/2 302 s, GEN/3 251 s
+[run_gates] 2/28 jobs done · running GEN/2 332 s, GEN/3 281 s
+[run_gates] 2/28 jobs done · running GEN/2 362 s, GEN/3 311 s
+[run_gates] 2/28 jobs done · running GEN/2 392 s, GEN/3 341 s
+[run_gates] 3/28 jobs done · running GEN/3 371 s, DERIVED/0 4 s
+[run_gates] 3/28 jobs done · running GEN/3 401 s, DERIVED/0 34 s
+[run_gates] 3/28 jobs done · running GEN/3 431 s, DERIVED/0 64 s
+=== GEN ===
+--- shard 0/4 (388.8 s) ---
+LATTICE: 95 nodes, 399 beams, 28 strips
+RIGIDITY: rank 279 / 279 required  (399 beams, 279 dof)
+SHAKEDOWN: 460 kg · S=15.5 m2 · w/l 29.8 kg/m2
+  Vs=17.5 VCruise=35.6 L/D=7.22 aCruise=2.87 deg
+  cg=0.742 np=1.145 staticMargin=25.2%
+  deck=8.9 deg · propClear=0.30 m · TORun=216 m · thrCruise=0.69
+  legs: mains 0.66 m (legDrop) · third 0.23 m · camber 0 deg
+  camber 20: contact 0.1879 m (R 0.2) legs 0.660 -> 0.660 m · deck twLeg .10/.23/.45 = 10.4/8.9/6.5 deg · trike auto 1.20 leg .95 9.26
+  cowl: 318 seating x engine cases, case covered in all, cylinders out in 114 · default 0.311 x 0.320/0.338 m, enclosed
+  prop: default 2-blade wood 1.88 m · T0 1202 N (registry 1202) · kV2 0.196 (registry 0.1941) · V0 282 km/h · 4.8 kg
+  prop knobs: D 3.0 -> T0 1641, fine pitch -> 1335, 4 blades -> 1334 N
+  gear members: inner 3 · leg 3 · tube 3 · wire 6
+LEDGER: 16 sections · 459.9 kg · 43096 cr
+SKIN: 2924 verts, 5686 tris in 6 groups (skin, pitot, liftstrut, wire, ailR, ailL)
+WING CAMBER: right 0.0159 · left 0.0159 (both must be > 0)
+ENGINES:
+  a65_sensenich74         65 hp     80 kg -> all-up   460 kg, nose-over  20.4°, gear   4%, stands
+  r1830_hs23e50         1200 hp    750 kg -> all-up  1406 kg, nose-over  33.7°, gear   4%, stands
+  io360_mccauley         180 hp    138 kg -> all-up   542 kg, nose-over  21.4°, gear   3%, stands
+  rotax277_pusher         28 hp     30 kg -> all-up   390 kg, nose-over  21.5°, gear   2%, stands
+  rotax185_direct          9 hp     12 kg -> all-up   365 kg, nose-over  21.7°, gear   2%, stands
+  pioneer55_chainsaw       5 hp      6 kg -> all-up   357 kg, nose-over  21.7°, gear   3%, stands
+  hirthf33_belt           28 hp     19 kg -> all-up   376 kg, nose-over  21.6°, gear   2%, stands
+  thor202_belt            33 hp   16.8 kg -> all-up   374 kg, nose-over  21.6°, gear   2%, stands
+  thor250_belt            36 hp   19.5 kg -> all-up   378 kg, nose-over  21.6°, gear   2%, stands
+  thor303_belt            38 hp   21.5 kg -> all-up   381 kg, nose-over  21.5°, gear   2%, stands
+  simonini_mini3          33 hp     20 kg -> all-up   378 kg, nose-over  21.6°, gear   2%, stands
+  vw2180_wood             59 hp     66 kg -> all-up   439 kg, nose-over  20.0°, gear   5%, stands
+  rotax582_ivo            64 hp     43 kg -> all-up   409 kg, nose-over  21.4°, gear   2%, stands
+  jabiru2200_std          84 hp     60 kg -> all-up   432 kg, nose-over  19.9°, gear   5%, stands
+  rotax912_warp           80 hp     58 kg -> all-up   431 kg, nose-over  19.9°, gear   5%, stands
+  rotax912is_warp         99 hp   63.6 kg -> all-up   439 kg, nose-over  20.0°, gear   5%, stands
+  o200_eprops            100 hp     85 kg -> all-up   467 kg, nose-over  20.5°, gear   4%, stands
+  r985_hs2b20            451 hp    290 kg -> all-up   762 kg, nose-over  29.4°, gear   4%, stands
+  verner7u_wood          105 hp     78 kg -> all-up   459 kg, nose-over  20.5°, gear   4%, stands
+  clerget9b_wood         130 hp    173 kg -> all-up   594 kg, nose-over  27.7°, gear   3%, stands
+  merlin66_rotol4       1721 hp    744 kg -> all-up  1421 kg, nose-over  31.4°, gear   4%, stands
+  rotec3600_std          150 hp    102 kg -> all-up   494 kg, nose-over  21.1°, gear   3%, stands
+  mikron3_wood            64 hp     74 kg -> all-up   450 kg, nose-over  20.0°, gear   5%, stands
+  gipsymajor1_wood       130 hp    139 kg -> all-up   541 kg, nose-over  21.1°, gear   3%, stands
+  hirth508_wood          280 hp    186 kg -> all-up   614 kg, nose-over  24.5°, gear   3%, stands
+  argus10c_wood          236 hp    213 kg -> all-up   648 kg, nose-over  25.7°, gear   3%, stands
+  o320_mccauley          150 hp    122 kg -> all-up   519 kg, nose-over  21.1°, gear   3%, stands
+  o540_hartzell          235 hp    176 kg -> all-up   596 kg, nose-over  22.7°, gear   3%, stands
+  io550_hartzell3        310 hp    195 kg -> all-up   622 kg, nose-over  21.9°, gear   3%, stands
+  io720_hartzell3        400 hp    257 kg -> all-up   707 kg, nose-over  22.4°, gear   3%, stands
+  rotax915_carbon        141 hp     84 kg -> all-up   469 kg, nose-over  20.5°, gear   4%, stands
+  rotax916_carbon        157 hp   85.8 kg -> all-up   472 kg, nose-over  20.5°, gear   4%, stands
+  ranger440_wood         200 hp    170 kg -> all-up   587 kg, nose-over  22.9°, gear   3%, stands
+  w670_hs2b              220 hp    211 kg -> all-up   648 kg, nose-over  28.3°, gear   3%, stands
+  r755_hs2b              300 hp    230 kg -> all-up   677 kg, nose-over  28.6°, gear   3%, stands
+  m14p_v530              359 hp    214 kg -> all-up   656 kg, nose-over  26.5°, gear   3%, stands
+  r1340_hs12d40          599 hp    400 kg -> all-up   915 kg, nose-over  27.6°, gear   3%, stands
+  rotax503_wood           50 hp     38 kg -> all-up   402 kg, nose-over  21.5°, gear   2%, stands
+  emrax268_carbon        143 hp   20.3 kg -> all-up   373 kg, nose-over  21.5°, gear   2%, stands
+  outrunner2212_9x47       0 hp    0.1 kg -> all-up   343 kg, nose-over  21.8°, gear   3%, stands
+  outrunner3548_12x6       1 hp   0.35 kg -> all-up   343 kg, nose-over  21.8°, gear   3%, stands
+  outrunner6374_18x10      3 hp   0.75 kg -> all-up   344 kg, nose-over  21.8°, gear   3%, stands
+  eppg_direct_130         16 hp      7 kg -> all-up   354 kg, nose-over  21.7°, gear   3%, stands
+  jobyjm1_direct          13 hp    3.5 kg -> all-up   348 kg, nose-over  21.7°, gear   3%, stands
+  fes_folding_100         30 hp      9 kg -> all-up   355 kg, nose-over  21.7°, gear   3%, stands
+  emrax228_3blade         74 hp   19.5 kg -> all-up   371 kg, nose-over  21.6°, gear   2%, stands
+  e811_velis              77 hp     53 kg -> all-up   410 kg, nose-over  21.4°, gear   2%, stands
+  sp260d_class           349 hp     68 kg -> all-up   433 kg, nose-over  21.5°, gear   3%, stands
+  pt6a114a_hartzell3     675 hp    160 kg -> all-up   615 kg, nose-over  23.1°, gear   2%, stands
+  pt6a34_hartzell4       751 hp    150 kg -> all-up   602 kg, nose-over  21.6°, gear   2%, stands
+  pt6a42_hartzell4       850 hp    183 kg -> all-up   649 kg, nose-over  21.2°, gear   2%, stands
+  pt6a60a_hartzell4     1050 hp    218 kg -> all-up   709 kg, nose-over  22.9°, gear   2%, stands
+  pt6a27_hartzell3       550 hp    149 kg -> all-up   592 kg, nose-over  22.2°, gear   2%, stands
+MATERIALS:
+  tubeFabric   substeps  76 | omega*dt 0.448 c*dt 0.356 | flies to CLIMB
+  wood         substeps  76 | omega*dt 0.448 c*dt 0.640 | (flown in another shard)
+  alloy        substeps 103 | omega*dt 0.446 c*dt 0.572 | (flown in another shard)
+  carbon       substeps  99 | omega*dt 0.447 c*dt 0.490 | (flown in another shard)
+  aluTube      substeps  69 | omega*dt 0.445 c*dt 0.305 | flies to CLIMB
+  glass        substeps  95 | omega*dt 0.434 c*dt 0.650 | (flown in another shard)
+  softShell    substeps  68 | omega*dt 0.447 c*dt 0.553 | (flown in another shard)
+SURFACE MESHES:
+  wing surfaces  meshes 4 da[-0.018 0.018] flap[-0.080 -0.080]  ok
+AILERON EXTENT: reaches 4.20 m, bow joint at 4.20  ok
+LOFT CUTS: rows at 1.23/1.41 m with cuts 106/106 vertices, without 0/0  ok
+V-TAIL: (conventional reference dYaw/dr 6449 dPitch/de 12523)
+  25 deg  S 5.99 m2 (eff Sh 4.92 Sv 1.07) | dYaw/dr  15934 dPitch/de  31281 x-talk 0.5% | SM 46.1%
+  33 deg  S 3.61 m2 (eff Sh 2.54 Sv 1.07) | dYaw/dr  12877 dPitch/de  18227 x-talk 0.5% | SM 32.5%
+  40 deg  S 4.10 m2 (eff Sh 2.40 Sv 1.69) | dYaw/dr  17139 dPitch/de  18779 x-talk 0.6% | SM 30.3%
+  45 deg  S 4.81 m2 (eff Sh 2.40 Sv 2.40) | dYaw/dr  21836 dPitch/de  20088 x-talk 0.8% | SM 28.6% (flown in another shard)
+  55 deg  S 7.30 m2 (eff Sh 2.40 Sv 4.90) | dYaw/dr  36843 dPitch/de  23841 x-talk 1.3% | SM 21.8%
+TIPS: eAR 14.77 15.64 15.78 16.29 (ordered)
+PLANFORM:
+  crank z=2.68 | node at kink yes | dihedral breaks yes | WF y 1.10 1.18 1.22 1.41 1.80
+  drone deck=1.00 crew=0 mass=387 kg | no windscreen step
+  winglet      stands, SM 24.3% (the frame is stock; the circuit is the crank's)
+  jodel crank  flies a circuit
+  drone        (flown in another shard)
+SWEEP:
+  np aft: 0.57 0.84 1.14 1.46 1.79 2.17 2.49  (monotonic)
+  a3d:    4.125 4.201 4.231 4.201 4.110 3.958 3.802  (sweep costs slope, symmetric)
+  -15 deg  SM  -0.9% | (flown in another shard)
+   12 deg  SM  46.7% | (flown in another shard)
+   30 deg  SM  85.3% | test pilot: completed (vref-raised), 2 verdict(s)
+FLAPS:
+  none     no device — clean Vs 62.8 km/h
+  plain    dCl0 0.95 dCm0 -0.237 | CLmax 1.53 -> 1.83 | Vs 62.8 -> 58.0 km/h (0.916)
+  slotted  dCl0 1.60 dCm0 -0.400 | CLmax 1.53 -> 2.09 | Vs 62.8 -> 54.2 km/h (0.856)
+  fowler   dCl0 2.05 dCm0 -0.512 | CLmax 1.53 -> 2.28 | Vs 62.8 -> 51.9 km/h (0.821) | (flown in another shard)
+  split    dCl0 0.90 dCm0 -0.225 | CLmax 1.53 -> 1.81 | Vs 62.8 -> 58.3 km/h (0.922)
+  stol     dCl0 1.60 dCm0 -0.400 | CLmax 1.53 -> 2.09 | Vs 62.8 -> 54.2 km/h (0.856)
+SURFACES: elevTau 0.500 rudTau 0.550 ailTau 0.350 | anchored on the fleet | chord moves it
+SHAPES:
+  straight  half-widths 0.33 0.36 0.36 0.29 0.23 0.17 0.10 | tapers | distinct | (flown in another shard)
+  waisted   half-widths 0.33 0.36 0.36 0.34 0.29 0.21 0.10 | tapers | distinct | (flown in another shard)
+  boom      half-widths 0.33 0.36 0.36 0.22 0.17 0.13 0.10 | tapers | distinct | flies
+SUSPENSION: travel 25mm · 21mm · 16mm · 8mm | spring 2.70% · 2.24% · 1.76% · 0.85% | worst member 3.3% · 3.6% · 3.8% · 4.2% | all stand
+PLACEMENT:
+  wing back 0.4         rigid  | cg 0.86 margin   43% nose-over   21° stands
+  wing fwd 0.3          rigid  | cg 0.66 margin   11% nose-over   22° stands
+  wing up 0.25          rigid  | cg 0.74 margin   27% nose-over   21° stands
+  engine fwd 0.3        rigid  | cg 0.67 margin   30% nose-over   21° stands
+  engine back 0.3       rigid  | cg 0.82 margin   20% nose-over   20° stands
+  thrustline +0.3       rigid  | cg 0.74 margin   25% nose-over   21° stands
+  tail back 0.8         rigid  | cg 0.79 margin   23% nose-over   20° stands
+  tail fwd 0.8          rigid  | cg 0.76 margin   23% nose-over   20° stands
+  gear back 0.4         rigid  | cg 0.76 margin   24% nose-over  -44° RESTS ON AXLEL
+  gear fwd 0.4          rigid  | cg 0.73 margin   26% nose-over   38° stands
+  track +0.8            rigid  | cg 0.74 margin   25% nose-over   18° stands
+  everything at once    rigid  | cg 0.98 margin   77% nose-over   26° stands
+DECOUPLING: 8 front-spar nodes, worst deviation from a clean 0.400 m shift = 0.0000 m
+RIDE-ALONG stock          derived xLE 0.380 -> nudged 0.780
+RIDE-ALONG chord 2.0      derived xLE 0.320 -> nudged 0.720
+RIDE-ALONG noseGap 0.95   derived xLE 0.710 -> nudged 1.110
+FEEDBACK: gear aft -> rests on ENGL (nose-over -45°) · wing fwd -> margin 5%
+CONFIGURATIONS (every build stands and is rigid; eleven fly the circuit):
+  stock              strut           n 95 sub 76 rigid stands | (flown in another shard)
+  cargo bay + 60 kg  strut           n 99 sub 82 rigid stands | (stands + rigid is the check)
+  tricycle           strut           n 95 sub 76 rigid stands | (flown in another shard)
+  open frame         strut           n 95 sub 83 rigid stands | (stands + rigid is the check)
+  pusher             strut           n 91 sub 73 rigid stands | (flown in another shard)
+  over the wing      strut           n 91 sub 73 rigid stands | land sink 0.47 z 0.0
+  wing twin          strut           n 94 sub 79 rigid stands | (flown in another shard)
+  twin boom          strut           n122 sub103 rigid stands | (flown in another shard)
+  tricycle + oleo    strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  spring steel       strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  oleo               strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  high cantilever    cantilever box  n111 sub 77 rigid stands | (flown in another shard)
+  mid wing           cantilever box  n111 sub 77 rigid stands | land sink 1.09 z 0.3
+  low wing           strut           n 95 sub 74 rigid stands | (flown in another shard)
+  low cantilever     cantilever box  n111 sub 78 rigid stands | (flown in another shard)
+  low+trike+cargo    cantilever box  n115 sub 85 rigid stands | (flown in another shard)
+PAIRS (built, rigid, stands, the gear on the airframe) [shard 0/4]:
+  pusher+tricycle    n 91 sub 74 rigid stands gear on the airframe
+  vtail+tricycle     n 58 sub 76 rigid stands gear on the airframe
+  vtail+floats       n 85 sub114 rigid stands gear on the airframe
+  wingTwin+gearFwd   n 94 sub 79 rigid stands gear on the airframe
+AP GAINS (fleet band: roll w*tau .49-.82 zeta 1.3-2.4 | pitch 1.11-1.88 zeta .95-2.9)
+  stock          rollP 1.90 rollD 0.42 pitchP 1.59 pitchD 0.99 | roll 0.62/1.70 pitch 1.30/1.90
+  span 13        rollP 4.04 rollD 0.76 pitchP 1.68 pitchD 0.99 | roll 0.62/1.70 pitch 1.30/1.90
+  span 7.5       rollP 1.09 rollD 0.32 pitchP 1.45 pitchD 1.01 | roll 0.62/1.70 pitch 1.30/1.90
+  chord 2.0      rollP 1.97 rollD 0.44 pitchP 2.37 pitchD 1.24 | roll 0.62/1.70 pitch 1.30/1.90
+  180 hp         rollP 1.82 rollD 0.35 pitchP 1.55 pitchD 0.84 | roll 0.62/1.70 pitch 1.30/1.90
+  750 kg radial  rollP 1.26 rollD 0.22 pitchP 1.16 pitchD 0.60 | roll 0.62/1.70 pitch 1.30/1.90
+  wing back 0.6  rollP 1.89 rollD 0.42 pitchP 1.67 pitchD 1.09 | roll 0.62/1.70 pitch 1.30/1.90
+  tail fwd 1.0   rollP 1.87 rollD 0.43 pitchP 0.92 pitchD 0.77 | roll 0.62/1.70 pitch 1.30/1.90
+CRUISE QUIET (3 m/s + gusts): bank p2p 1.04 deg · aileron 0.33 deg/s · elevator 0.57 deg/s
+PARKED (12 s, breeze): tail-rig dev 1.8% | minTpbAgl 0.31 m
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 77/77 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+[stderr]
+SHARD 0/4: 8 of 30 heavy jobs
+--- shard 1/4 (439.6 s) ---
+LATTICE: 95 nodes, 399 beams, 28 strips
+RIGIDITY: rank 279 / 279 required  (399 beams, 279 dof)
+SHAKEDOWN: 460 kg · S=15.5 m2 · w/l 29.8 kg/m2
+  Vs=17.5 VCruise=35.6 L/D=7.22 aCruise=2.87 deg
+  cg=0.742 np=1.145 staticMargin=25.2%
+  deck=8.9 deg · propClear=0.30 m · TORun=216 m · thrCruise=0.69
+  legs: mains 0.66 m (legDrop) · third 0.23 m · camber 0 deg
+  camber 20: contact 0.1879 m (R 0.2) legs 0.660 -> 0.660 m · deck twLeg .10/.23/.45 = 10.4/8.9/6.5 deg · trike auto 1.20 leg .95 9.26
+  cowl: 318 seating x engine cases, case covered in all, cylinders out in 114 · default 0.311 x 0.320/0.338 m, enclosed
+  prop: default 2-blade wood 1.88 m · T0 1202 N (registry 1202) · kV2 0.196 (registry 0.1941) · V0 282 km/h · 4.8 kg
+  prop knobs: D 3.0 -> T0 1641, fine pitch -> 1335, 4 blades -> 1334 N
+  gear members: inner 3 · leg 3 · tube 3 · wire 6
+LEDGER: 16 sections · 459.9 kg · 43096 cr
+SKIN: 2924 verts, 5686 tris in 6 groups (skin, pitot, liftstrut, wire, ailR, ailL)
+WING CAMBER: right 0.0159 · left 0.0159 (both must be > 0)
+ENGINES:
+  a65_sensenich74         65 hp     80 kg -> all-up   460 kg, nose-over  20.4°, gear   4%, stands
+  r1830_hs23e50         1200 hp    750 kg -> all-up  1406 kg, nose-over  33.7°, gear   4%, stands
+  io360_mccauley         180 hp    138 kg -> all-up   542 kg, nose-over  21.4°, gear   3%, stands
+  rotax277_pusher         28 hp     30 kg -> all-up   390 kg, nose-over  21.5°, gear   2%, stands
+  rotax185_direct          9 hp     12 kg -> all-up   365 kg, nose-over  21.7°, gear   2%, stands
+  pioneer55_chainsaw       5 hp      6 kg -> all-up   357 kg, nose-over  21.7°, gear   3%, stands
+  hirthf33_belt           28 hp     19 kg -> all-up   376 kg, nose-over  21.6°, gear   2%, stands
+  thor202_belt            33 hp   16.8 kg -> all-up   374 kg, nose-over  21.6°, gear   2%, stands
+  thor250_belt            36 hp   19.5 kg -> all-up   378 kg, nose-over  21.6°, gear   2%, stands
+  thor303_belt            38 hp   21.5 kg -> all-up   381 kg, nose-over  21.5°, gear   2%, stands
+  simonini_mini3          33 hp     20 kg -> all-up   378 kg, nose-over  21.6°, gear   2%, stands
+  vw2180_wood             59 hp     66 kg -> all-up   439 kg, nose-over  20.0°, gear   5%, stands
+  rotax582_ivo            64 hp     43 kg -> all-up   409 kg, nose-over  21.4°, gear   2%, stands
+  jabiru2200_std          84 hp     60 kg -> all-up   432 kg, nose-over  19.9°, gear   5%, stands
+  rotax912_warp           80 hp     58 kg -> all-up   431 kg, nose-over  19.9°, gear   5%, stands
+  rotax912is_warp         99 hp   63.6 kg -> all-up   439 kg, nose-over  20.0°, gear   5%, stands
+  o200_eprops            100 hp     85 kg -> all-up   467 kg, nose-over  20.5°, gear   4%, stands
+  r985_hs2b20            451 hp    290 kg -> all-up   762 kg, nose-over  29.4°, gear   4%, stands
+  verner7u_wood          105 hp     78 kg -> all-up   459 kg, nose-over  20.5°, gear   4%, stands
+  clerget9b_wood         130 hp    173 kg -> all-up   594 kg, nose-over  27.7°, gear   3%, stands
+  merlin66_rotol4       1721 hp    744 kg -> all-up  1421 kg, nose-over  31.4°, gear   4%, stands
+  rotec3600_std          150 hp    102 kg -> all-up   494 kg, nose-over  21.1°, gear   3%, stands
+  mikron3_wood            64 hp     74 kg -> all-up   450 kg, nose-over  20.0°, gear   5%, stands
+  gipsymajor1_wood       130 hp    139 kg -> all-up   541 kg, nose-over  21.1°, gear   3%, stands
+  hirth508_wood          280 hp    186 kg -> all-up   614 kg, nose-over  24.5°, gear   3%, stands
+  argus10c_wood          236 hp    213 kg -> all-up   648 kg, nose-over  25.7°, gear   3%, stands
+  o320_mccauley          150 hp    122 kg -> all-up   519 kg, nose-over  21.1°, gear   3%, stands
+  o540_hartzell          235 hp    176 kg -> all-up   596 kg, nose-over  22.7°, gear   3%, stands
+  io550_hartzell3        310 hp    195 kg -> all-up   622 kg, nose-over  21.9°, gear   3%, stands
+  io720_hartzell3        400 hp    257 kg -> all-up   707 kg, nose-over  22.4°, gear   3%, stands
+  rotax915_carbon        141 hp     84 kg -> all-up   469 kg, nose-over  20.5°, gear   4%, stands
+  rotax916_carbon        157 hp   85.8 kg -> all-up   472 kg, nose-over  20.5°, gear   4%, stands
+  ranger440_wood         200 hp    170 kg -> all-up   587 kg, nose-over  22.9°, gear   3%, stands
+  w670_hs2b              220 hp    211 kg -> all-up   648 kg, nose-over  28.3°, gear   3%, stands
+  r755_hs2b              300 hp    230 kg -> all-up   677 kg, nose-over  28.6°, gear   3%, stands
+  m14p_v530              359 hp    214 kg -> all-up   656 kg, nose-over  26.5°, gear   3%, stands
+  r1340_hs12d40          599 hp    400 kg -> all-up   915 kg, nose-over  27.6°, gear   3%, stands
+  rotax503_wood           50 hp     38 kg -> all-up   402 kg, nose-over  21.5°, gear   2%, stands
+  emrax268_carbon        143 hp   20.3 kg -> all-up   373 kg, nose-over  21.5°, gear   2%, stands
+  outrunner2212_9x47       0 hp    0.1 kg -> all-up   343 kg, nose-over  21.8°, gear   3%, stands
+  outrunner3548_12x6       1 hp   0.35 kg -> all-up   343 kg, nose-over  21.8°, gear   3%, stands
+  outrunner6374_18x10      3 hp   0.75 kg -> all-up   344 kg, nose-over  21.8°, gear   3%, stands
+  eppg_direct_130         16 hp      7 kg -> all-up   354 kg, nose-over  21.7°, gear   3%, stands
+  jobyjm1_direct          13 hp    3.5 kg -> all-up   348 kg, nose-over  21.7°, gear   3%, stands
+  fes_folding_100         30 hp      9 kg -> all-up   355 kg, nose-over  21.7°, gear   3%, stands
+  emrax228_3blade         74 hp   19.5 kg -> all-up   371 kg, nose-over  21.6°, gear   2%, stands
+  e811_velis              77 hp     53 kg -> all-up   410 kg, nose-over  21.4°, gear   2%, stands
+  sp260d_class           349 hp     68 kg -> all-up   433 kg, nose-over  21.5°, gear   3%, stands
+  pt6a114a_hartzell3     675 hp    160 kg -> all-up   615 kg, nose-over  23.1°, gear   2%, stands
+  pt6a34_hartzell4       751 hp    150 kg -> all-up   602 kg, nose-over  21.6°, gear   2%, stands
+  pt6a42_hartzell4       850 hp    183 kg -> all-up   649 kg, nose-over  21.2°, gear   2%, stands
+  pt6a60a_hartzell4     1050 hp    218 kg -> all-up   709 kg, nose-over  22.9°, gear   2%, stands
+  pt6a27_hartzell3       550 hp    149 kg -> all-up   592 kg, nose-over  22.2°, gear   2%, stands
+MATERIALS:
+  tubeFabric   substeps  76 | omega*dt 0.448 c*dt 0.356 | (flown in another shard)
+  wood         substeps  76 | omega*dt 0.448 c*dt 0.640 | flies to CLIMB
+  alloy        substeps 103 | omega*dt 0.446 c*dt 0.572 | (flown in another shard)
+  carbon       substeps  99 | omega*dt 0.447 c*dt 0.490 | (flown in another shard)
+  aluTube      substeps  69 | omega*dt 0.445 c*dt 0.305 | (flown in another shard)
+  glass        substeps  95 | omega*dt 0.434 c*dt 0.650 | flies to CLIMB
+  softShell    substeps  68 | omega*dt 0.447 c*dt 0.553 | (flown in another shard)
+SURFACE MESHES:
+  wing surfaces  meshes 4 da[-0.018 0.018] flap[-0.080 -0.080]  ok
+AILERON EXTENT: reaches 4.20 m, bow joint at 4.20  ok
+LOFT CUTS: rows at 1.23/1.41 m with cuts 106/106 vertices, without 0/0  ok
+V-TAIL: (conventional reference dYaw/dr 6449 dPitch/de 12523)
+  25 deg  S 5.99 m2 (eff Sh 4.92 Sv 1.07) | dYaw/dr  15934 dPitch/de  31281 x-talk 0.5% | SM 46.1%
+  33 deg  S 3.61 m2 (eff Sh 2.54 Sv 1.07) | dYaw/dr  12877 dPitch/de  18227 x-talk 0.5% | SM 32.5%
+  40 deg  S 4.10 m2 (eff Sh 2.40 Sv 1.69) | dYaw/dr  17139 dPitch/de  18779 x-talk 0.6% | SM 30.3%
+  45 deg  S 4.81 m2 (eff Sh 2.40 Sv 2.40) | dYaw/dr  21836 dPitch/de  20088 x-talk 0.8% | SM 28.6% (flown in another shard)
+  55 deg  S 7.30 m2 (eff Sh 2.40 Sv 4.90) | dYaw/dr  36843 dPitch/de  23841 x-talk 1.3% | SM 21.8%
+TIPS: eAR 14.77 15.64 15.78 16.29 (ordered)
+PLANFORM:
+  crank z=2.68 | node at kink yes | dihedral breaks yes | WF y 1.10 1.18 1.22 1.41 1.80
+  drone deck=1.00 crew=0 mass=387 kg | no windscreen step
+  winglet      stands, SM 24.3% (the frame is stock; the circuit is the crank's)
+  jodel crank  (flown in another shard)
+  drone        flies a circuit
+SWEEP:
+  np aft: 0.57 0.84 1.14 1.46 1.79 2.17 2.49  (monotonic)
+  a3d:    4.125 4.201 4.231 4.201 4.110 3.958 3.802  (sweep costs slope, symmetric)
+  -15 deg  SM  -0.9% | (flown in another shard)
+   12 deg  SM  46.7% | (flown in another shard)
+   30 deg  (flown in another shard)
+FLAPS:
+  none     no device — clean Vs 62.8 km/h
+  plain    dCl0 0.95 dCm0 -0.237 | CLmax 1.53 -> 1.83 | Vs 62.8 -> 58.0 km/h (0.916)
+  slotted  dCl0 1.60 dCm0 -0.400 | CLmax 1.53 -> 2.09 | Vs 62.8 -> 54.2 km/h (0.856)
+  fowler   dCl0 2.05 dCm0 -0.512 | CLmax 1.53 -> 2.28 | Vs 62.8 -> 51.9 km/h (0.821) | flies a circuit
+  split    dCl0 0.90 dCm0 -0.225 | CLmax 1.53 -> 1.81 | Vs 62.8 -> 58.3 km/h (0.922)
+  stol     dCl0 1.60 dCm0 -0.400 | CLmax 1.53 -> 2.09 | Vs 62.8 -> 54.2 km/h (0.856)
+SURFACES: elevTau 0.500 rudTau 0.550 ailTau 0.350 | anchored on the fleet | chord moves it
+SHAPES:
+  straight  half-widths 0.33 0.36 0.36 0.29 0.23 0.17 0.10 | tapers | distinct | (flown in another shard)
+  waisted   half-widths 0.33 0.36 0.36 0.34 0.29 0.21 0.10 | tapers | distinct | (flown in another shard)
+  boom      half-widths 0.33 0.36 0.36 0.22 0.17 0.13 0.10 | tapers | distinct | (flown in another shard)
+SUSPENSION: travel 25mm · 21mm · 16mm · 8mm | spring 2.70% · 2.24% · 1.76% · 0.85% | worst member 3.3% · 3.6% · 3.8% · 4.2% | all stand
+PLACEMENT:
+  wing back 0.4         rigid  | cg 0.86 margin   43% nose-over   21° stands
+  wing fwd 0.3          rigid  | cg 0.66 margin   11% nose-over   22° stands
+  wing up 0.25          rigid  | cg 0.74 margin   27% nose-over   21° stands
+  engine fwd 0.3        rigid  | cg 0.67 margin   30% nose-over   21° stands
+  engine back 0.3       rigid  | cg 0.82 margin   20% nose-over   20° stands
+  thrustline +0.3       rigid  | cg 0.74 margin   25% nose-over   21° stands
+  tail back 0.8         rigid  | cg 0.79 margin   23% nose-over   20° stands
+  tail fwd 0.8          rigid  | cg 0.76 margin   23% nose-over   20° stands
+  gear back 0.4         rigid  | cg 0.76 margin   24% nose-over  -44° RESTS ON AXLEL
+  gear fwd 0.4          rigid  | cg 0.73 margin   26% nose-over   38° stands
+  track +0.8            rigid  | cg 0.74 margin   25% nose-over   18° stands
+  everything at once    rigid  | cg 0.98 margin   77% nose-over   26° stands
+DECOUPLING: 8 front-spar nodes, worst deviation from a clean 0.400 m shift = 0.0000 m
+RIDE-ALONG stock          derived xLE 0.380 -> nudged 0.780
+RIDE-ALONG chord 2.0      derived xLE 0.320 -> nudged 0.720
+RIDE-ALONG noseGap 0.95   derived xLE 0.710 -> nudged 1.110
+FEEDBACK: gear aft -> rests on ENGL (nose-over -45°) · wing fwd -> margin 5%
+CONFIGURATIONS (every build stands and is rigid; eleven fly the circuit):
+  stock              strut           n 95 sub 76 rigid stands | land sink 0.62 z -0.1
+  cargo bay + 60 kg  strut           n 99 sub 82 rigid stands | (stands + rigid is the check)
+  tricycle           strut           n 95 sub 76 rigid stands | (flown in another shard)
+  open frame         strut           n 95 sub 83 rigid stands | (stands + rigid is the check)
+  pusher             strut           n 91 sub 73 rigid stands | (flown in another shard)
+  over the wing      strut           n 91 sub 73 rigid stands | (flown in another shard)
+  wing twin          strut           n 94 sub 79 rigid stands | land sink 0.60 z -0.3
+  twin boom          strut           n122 sub103 rigid stands | (flown in another shard)
+  tricycle + oleo    strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  spring steel       strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  oleo               strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  high cantilever    cantilever box  n111 sub 77 rigid stands | (flown in another shard)
+  mid wing           cantilever box  n111 sub 77 rigid stands | (flown in another shard)
+  low wing           strut           n 95 sub 74 rigid stands | land sink 1.13 z 0.2
+  low cantilever     cantilever box  n111 sub 78 rigid stands | (flown in another shard)
+  low+trike+cargo    cantilever box  n115 sub 85 rigid stands | (flown in another shard)
+PAIRS (built, rigid, stands, the gear on the airframe) [shard 1/4]:
+  wingTop+tricycle   n 91 sub 73 rigid stands gear on the airframe
+  twinBoom+floats    n148 sub116 rigid stands gear on the airframe
+  biplane+pusher     n165 sub 80 rigid stands gear on the airframe
+AP GAINS (fleet band: roll w*tau .49-.82 zeta 1.3-2.4 | pitch 1.11-1.88 zeta .95-2.9)
+  stock          rollP 1.90 rollD 0.42 pitchP 1.59 pitchD 0.99 | roll 0.62/1.70 pitch 1.30/1.90
+  span 13        rollP 4.04 rollD 0.76 pitchP 1.68 pitchD 0.99 | roll 0.62/1.70 pitch 1.30/1.90
+  span 7.5       rollP 1.09 rollD 0.32 pitchP 1.45 pitchD 1.01 | roll 0.62/1.70 pitch 1.30/1.90
+  chord 2.0      rollP 1.97 rollD 0.44 pitchP 2.37 pitchD 1.24 | roll 0.62/1.70 pitch 1.30/1.90
+  180 hp         rollP 1.82 rollD 0.35 pitchP 1.55 pitchD 0.84 | roll 0.62/1.70 pitch 1.30/1.90
+  750 kg radial  rollP 1.26 rollD 0.22 pitchP 1.16 pitchD 0.60 | roll 0.62/1.70 pitch 1.30/1.90
+  wing back 0.6  rollP 1.89 rollD 0.42 pitchP 1.67 pitchD 1.09 | roll 0.62/1.70 pitch 1.30/1.90
+  tail fwd 1.0   rollP 1.87 rollD 0.43 pitchP 0.92 pitchD 0.77 | roll 0.62/1.70 pitch 1.30/1.90
+CRUISE QUIET: (flown in another shard)
+PARKED (12 s, breeze): tail-rig dev 1.8% | minTpbAgl 0.31 m
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+t=   0.0 -> ROLL V=0.0 alt=1.2 x=1 z=1.0
+t=  15.1 -> LIFTOFF V=25.5 alt=1.3 x=-201 z=0.4
+t=  23.0 -> CLIMB V=28.9 alt=17.3 x=-421 z=0.6
+t=  73.4 -> CROSSWIND V=27.3 alt=184.2 x=-1782 z=0.0
+t=  96.8 -> DOWNWIND V=26.8 alt=248.1 x=-2015 z=-500.7
+t= 230.2 -> BASE V=29.4 alt=178.5 x=1752 z=-718.1
+t= 255.6 -> FINAL V=26.1 alt=126.0 x=1978 z=-179.6
+t= 348.9 -> FLARE V=22.7 alt=5.9 x=-46 z=0.0
+t= 355.8 -> ROLLOUT V=21.3 alt=1.3 x=-198 z=-0.1
+t= 376.1 -> STOPPED V=0.4 alt=1.2 x=-425 z=-0.0
+TOUCHDOWN: sink=0.62 m/s x=-448 z=-0.1 V=77 km/h
+STOP: x=-425 z=0.0 rolloutPitchMin=8.8 strain ch=1.1% gr=7%
+WING (strut-braced, dihedral 3): flap 3.0..3.2 deg | chatter 0.1 deg/s
+QC: 76/76 checks
+GATE GEN: PASS
+[stderr]
+SHARD 1/4: 8 of 30 heavy jobs
+--- shard 2/4 (417.4 s) ---
+LATTICE: 95 nodes, 399 beams, 28 strips
+RIGIDITY: rank 279 / 279 required  (399 beams, 279 dof)
+SHAKEDOWN: 460 kg · S=15.5 m2 · w/l 29.8 kg/m2
+  Vs=17.5 VCruise=35.6 L/D=7.22 aCruise=2.87 deg
+  cg=0.742 np=1.145 staticMargin=25.2%
+  deck=8.9 deg · propClear=0.30 m · TORun=216 m · thrCruise=0.69
+  legs: mains 0.66 m (legDrop) · third 0.23 m · camber 0 deg
+  camber 20: contact 0.1879 m (R 0.2) legs 0.660 -> 0.660 m · deck twLeg .10/.23/.45 = 10.4/8.9/6.5 deg · trike auto 1.20 leg .95 9.26
+  cowl: 318 seating x engine cases, case covered in all, cylinders out in 114 · default 0.311 x 0.320/0.338 m, enclosed
+  prop: default 2-blade wood 1.88 m · T0 1202 N (registry 1202) · kV2 0.196 (registry 0.1941) · V0 282 km/h · 4.8 kg
+  prop knobs: D 3.0 -> T0 1641, fine pitch -> 1335, 4 blades -> 1334 N
+  gear members: inner 3 · leg 3 · tube 3 · wire 6
+LEDGER: 16 sections · 459.9 kg · 43096 cr
+SKIN: 2924 verts, 5686 tris in 6 groups (skin, pitot, liftstrut, wire, ailR, ailL)
+WING CAMBER: right 0.0159 · left 0.0159 (both must be > 0)
+ENGINES:
+  a65_sensenich74         65 hp     80 kg -> all-up   460 kg, nose-over  20.4°, gear   4%, stands
+  r1830_hs23e50         1200 hp    750 kg -> all-up  1406 kg, nose-over  33.7°, gear   4%, stands
+  io360_mccauley         180 hp    138 kg -> all-up   542 kg, nose-over  21.4°, gear   3%, stands
+  rotax277_pusher         28 hp     30 kg -> all-up   390 kg, nose-over  21.5°, gear   2%, stands
+  rotax185_direct          9 hp     12 kg -> all-up   365 kg, nose-over  21.7°, gear   2%, stands
+  pioneer55_chainsaw       5 hp      6 kg -> all-up   357 kg, nose-over  21.7°, gear   3%, stands
+  hirthf33_belt           28 hp     19 kg -> all-up   376 kg, nose-over  21.6°, gear   2%, stands
+  thor202_belt            33 hp   16.8 kg -> all-up   374 kg, nose-over  21.6°, gear   2%, stands
+  thor250_belt            36 hp   19.5 kg -> all-up   378 kg, nose-over  21.6°, gear   2%, stands
+  thor303_belt            38 hp   21.5 kg -> all-up   381 kg, nose-over  21.5°, gear   2%, stands
+  simonini_mini3          33 hp     20 kg -> all-up   378 kg, nose-over  21.6°, gear   2%, stands
+  vw2180_wood             59 hp     66 kg -> all-up   439 kg, nose-over  20.0°, gear   5%, stands
+  rotax582_ivo            64 hp     43 kg -> all-up   409 kg, nose-over  21.4°, gear   2%, stands
+  jabiru2200_std          84 hp     60 kg -> all-up   432 kg, nose-over  19.9°, gear   5%, stands
+  rotax912_warp           80 hp     58 kg -> all-up   431 kg, nose-over  19.9°, gear   5%, stands
+  rotax912is_warp         99 hp   63.6 kg -> all-up   439 kg, nose-over  20.0°, gear   5%, stands
+  o200_eprops            100 hp     85 kg -> all-up   467 kg, nose-over  20.5°, gear   4%, stands
+  r985_hs2b20            451 hp    290 kg -> all-up   762 kg, nose-over  29.4°, gear   4%, stands
+  verner7u_wood          105 hp     78 kg -> all-up   459 kg, nose-over  20.5°, gear   4%, stands
+  clerget9b_wood         130 hp    173 kg -> all-up   594 kg, nose-over  27.7°, gear   3%, stands
+  merlin66_rotol4       1721 hp    744 kg -> all-up  1421 kg, nose-over  31.4°, gear   4%, stands
+  rotec3600_std          150 hp    102 kg -> all-up   494 kg, nose-over  21.1°, gear   3%, stands
+  mikron3_wood            64 hp     74 kg -> all-up   450 kg, nose-over  20.0°, gear   5%, stands
+  gipsymajor1_wood       130 hp    139 kg -> all-up   541 kg, nose-over  21.1°, gear   3%, stands
+  hirth508_wood          280 hp    186 kg -> all-up   614 kg, nose-over  24.5°, gear   3%, stands
+  argus10c_wood          236 hp    213 kg -> all-up   648 kg, nose-over  25.7°, gear   3%, stands
+  o320_mccauley          150 hp    122 kg -> all-up   519 kg, nose-over  21.1°, gear   3%, stands
+  o540_hartzell          235 hp    176 kg -> all-up   596 kg, nose-over  22.7°, gear   3%, stands
+  io550_hartzell3        310 hp    195 kg -> all-up   622 kg, nose-over  21.9°, gear   3%, stands
+  io720_hartzell3        400 hp    257 kg -> all-up   707 kg, nose-over  22.4°, gear   3%, stands
+  rotax915_carbon        141 hp     84 kg -> all-up   469 kg, nose-over  20.5°, gear   4%, stands
+  rotax916_carbon        157 hp   85.8 kg -> all-up   472 kg, nose-over  20.5°, gear   4%, stands
+  ranger440_wood         200 hp    170 kg -> all-up   587 kg, nose-over  22.9°, gear   3%, stands
+  w670_hs2b              220 hp    211 kg -> all-up   648 kg, nose-over  28.3°, gear   3%, stands
+  r755_hs2b              300 hp    230 kg -> all-up   677 kg, nose-over  28.6°, gear   3%, stands
+  m14p_v530              359 hp    214 kg -> all-up   656 kg, nose-over  26.5°, gear   3%, stands
+  r1340_hs12d40          599 hp    400 kg -> all-up   915 kg, nose-over  27.6°, gear   3%, stands
+  rotax503_wood           50 hp     38 kg -> all-up   402 kg, nose-over  21.5°, gear   2%, stands
+  emrax268_carbon        143 hp   20.3 kg -> all-up   373 kg, nose-over  21.5°, gear   2%, stands
+  outrunner2212_9x47       0 hp    0.1 kg -> all-up   343 kg, nose-over  21.8°, gear   3%, stands
+  outrunner3548_12x6       1 hp   0.35 kg -> all-up   343 kg, nose-over  21.8°, gear   3%, stands
+  outrunner6374_18x10      3 hp   0.75 kg -> all-up   344 kg, nose-over  21.8°, gear   3%, stands
+  eppg_direct_130         16 hp      7 kg -> all-up   354 kg, nose-over  21.7°, gear   3%, stands
+  jobyjm1_direct          13 hp    3.5 kg -> all-up   348 kg, nose-over  21.7°, gear   3%, stands
+  fes_folding_100         30 hp      9 kg -> all-up   355 kg, nose-over  21.7°, gear   3%, stands
+  emrax228_3blade         74 hp   19.5 kg -> all-up   371 kg, nose-over  21.6°, gear   2%, stands
+  e811_velis              77 hp     53 kg -> all-up   410 kg, nose-over  21.4°, gear   2%, stands
+  sp260d_class           349 hp     68 kg -> all-up   433 kg, nose-over  21.5°, gear   3%, stands
+  pt6a114a_hartzell3     675 hp    160 kg -> all-up   615 kg, nose-over  23.1°, gear   2%, stands
+  pt6a34_hartzell4       751 hp    150 kg -> all-up   602 kg, nose-over  21.6°, gear   2%, stands
+  pt6a42_hartzell4       850 hp    183 kg -> all-up   649 kg, nose-over  21.2°, gear   2%, stands
+  pt6a60a_hartzell4     1050 hp    218 kg -> all-up   709 kg, nose-over  22.9°, gear   2%, stands
+  pt6a27_hartzell3       550 hp    149 kg -> all-up   592 kg, nose-over  22.2°, gear   2%, stands
+MATERIALS:
+  tubeFabric   substeps  76 | omega*dt 0.448 c*dt 0.356 | (flown in another shard)
+  wood         substeps  76 | omega*dt 0.448 c*dt 0.640 | (flown in another shard)
+  alloy        substeps 103 | omega*dt 0.446 c*dt 0.572 | flies to CLIMB
+  carbon       substeps  99 | omega*dt 0.447 c*dt 0.490 | (flown in another shard)
+  aluTube      substeps  69 | omega*dt 0.445 c*dt 0.305 | (flown in another shard)
+  glass        substeps  95 | omega*dt 0.434 c*dt 0.650 | (flown in another shard)
+  softShell    substeps  68 | omega*dt 0.447 c*dt 0.553 | flies to ROLL
+SURFACE MESHES:
+  wing surfaces  meshes 4 da[-0.018 0.018] flap[-0.080 -0.080]  ok
+AILERON EXTENT: reaches 4.20 m, bow joint at 4.20  ok
+LOFT CUTS: rows at 1.23/1.41 m with cuts 106/106 vertices, without 0/0  ok
+V-TAIL: (conventional reference dYaw/dr 6449 dPitch/de 12523)
+  25 deg  S 5.99 m2 (eff Sh 4.92 Sv 1.07) | dYaw/dr  15934 dPitch/de  31281 x-talk 0.5% | SM 46.1%
+  33 deg  S 3.61 m2 (eff Sh 2.54 Sv 1.07) | dYaw/dr  12877 dPitch/de  18227 x-talk 0.5% | SM 32.5%
+  40 deg  S 4.10 m2 (eff Sh 2.40 Sv 1.69) | dYaw/dr  17139 dPitch/de  18779 x-talk 0.6% | SM 30.3%
+  45 deg  S 4.81 m2 (eff Sh 2.40 Sv 2.40) | dYaw/dr  21836 dPitch/de  20088 x-talk 0.8% | SM 28.6% (flown in another shard)
+  55 deg  S 7.30 m2 (eff Sh 2.40 Sv 4.90) | dYaw/dr  36843 dPitch/de  23841 x-talk 1.3% | SM 21.8%
+TIPS: eAR 14.77 15.64 15.78 16.29 (ordered)
+PLANFORM:
+  crank z=2.68 | node at kink yes | dihedral breaks yes | WF y 1.10 1.18 1.22 1.41 1.80
+  drone deck=1.00 crew=0 mass=387 kg | no windscreen step
+  winglet      stands, SM 24.3% (the frame is stock; the circuit is the crank's)
+  jodel crank  (flown in another shard)
+  drone        (flown in another shard)
+SWEEP:
+  np aft: 0.57 0.84 1.14 1.46 1.79 2.17 2.49  (monotonic)
+  a3d:    4.125 4.201 4.231 4.201 4.110 3.958 3.802  (sweep costs slope, symmetric)
+  -15 deg  SM  -0.9% | flies a circuit
+   12 deg  SM  46.7% | (flown in another shard)
+   30 deg  (flown in another shard)
+FLAPS:
+  none     no device — clean Vs 62.8 km/h
+  plain    dCl0 0.95 dCm0 -0.237 | CLmax 1.53 -> 1.83 | Vs 62.8 -> 58.0 km/h (0.916)
+  slotted  dCl0 1.60 dCm0 -0.400 | CLmax 1.53 -> 2.09 | Vs 62.8 -> 54.2 km/h (0.856)
+  fowler   dCl0 2.05 dCm0 -0.512 | CLmax 1.53 -> 2.28 | Vs 62.8 -> 51.9 km/h (0.821) | (flown in another shard)
+  split    dCl0 0.90 dCm0 -0.225 | CLmax 1.53 -> 1.81 | Vs 62.8 -> 58.3 km/h (0.922)
+  stol     dCl0 1.60 dCm0 -0.400 | CLmax 1.53 -> 2.09 | Vs 62.8 -> 54.2 km/h (0.856)
+SURFACES: elevTau 0.500 rudTau 0.550 ailTau 0.350 | anchored on the fleet | chord moves it
+SHAPES:
+  straight  half-widths 0.33 0.36 0.36 0.29 0.23 0.17 0.10 | tapers | distinct | flies
+  waisted   half-widths 0.33 0.36 0.36 0.34 0.29 0.21 0.10 | tapers | distinct | (flown in another shard)
+  boom      half-widths 0.33 0.36 0.36 0.22 0.17 0.13 0.10 | tapers | distinct | (flown in another shard)
+SUSPENSION: travel 25mm · 21mm · 16mm · 8mm | spring 2.70% · 2.24% · 1.76% · 0.85% | worst member 3.3% · 3.6% · 3.8% · 4.2% | all stand
+PLACEMENT:
+  wing back 0.4         rigid  | cg 0.86 margin   43% nose-over   21° stands
+  wing fwd 0.3          rigid  | cg 0.66 margin   11% nose-over   22° stands
+  wing up 0.25          rigid  | cg 0.74 margin   27% nose-over   21° stands
+  engine fwd 0.3        rigid  | cg 0.67 margin   30% nose-over   21° stands
+  engine back 0.3       rigid  | cg 0.82 margin   20% nose-over   20° stands
+  thrustline +0.3       rigid  | cg 0.74 margin   25% nose-over   21° stands
+  tail back 0.8         rigid  | cg 0.79 margin   23% nose-over   20° stands
+  tail fwd 0.8          rigid  | cg 0.76 margin   23% nose-over   20° stands
+  gear back 0.4         rigid  | cg 0.76 margin   24% nose-over  -44° RESTS ON AXLEL
+  gear fwd 0.4          rigid  | cg 0.73 margin   26% nose-over   38° stands
+  track +0.8            rigid  | cg 0.74 margin   25% nose-over   18° stands
+  everything at once    rigid  | cg 0.98 margin   77% nose-over   26° stands
+DECOUPLING: 8 front-spar nodes, worst deviation from a clean 0.400 m shift = 0.0000 m
+RIDE-ALONG stock          derived xLE 0.380 -> nudged 0.780
+RIDE-ALONG chord 2.0      derived xLE 0.320 -> nudged 0.720
+RIDE-ALONG noseGap 0.95   derived xLE 0.710 -> nudged 1.110
+FEEDBACK: gear aft -> rests on ENGL (nose-over -45°) · wing fwd -> margin 5%
+CONFIGURATIONS (every build stands and is rigid; eleven fly the circuit):
+  stock              strut           n 95 sub 76 rigid stands | (flown in another shard)
+  cargo bay + 60 kg  strut           n 99 sub 82 rigid stands | (stands + rigid is the check)
+  tricycle           strut           n 95 sub 76 rigid stands | land sink 0.59 z -0.1
+  open frame         strut           n 95 sub 83 rigid stands | (stands + rigid is the check)
+  pusher             strut           n 91 sub 73 rigid stands | (flown in another shard)
+  over the wing      strut           n 91 sub 73 rigid stands | (flown in another shard)
+  wing twin          strut           n 94 sub 79 rigid stands | (flown in another shard)
+  twin boom          strut           n122 sub103 rigid stands | land sink 1.26 z 0.1
+  tricycle + oleo    strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  spring steel       strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  oleo               strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  high cantilever    cantilever box  n111 sub 77 rigid stands | (flown in another shard)
+  mid wing           cantilever box  n111 sub 77 rigid stands | (flown in another shard)
+  low wing           strut           n 95 sub 74 rigid stands | (flown in another shard)
+  low cantilever     cantilever box  n111 sub 78 rigid stands | land sink 1.04 z 0.2
+  low+trike+cargo    cantilever box  n115 sub 85 rigid stands | (flown in another shard)
+PAIRS (built, rigid, stands, the gear on the airframe) [shard 2/4]:
+  wingTwin+tricycle  n 94 sub 79 rigid stands gear on the airframe
+  biplane+tricycle   n169 sub 92 rigid stands gear on the airframe
+  pusher+gearFwd     n 91 sub 73 rigid stands gear on the airframe
+AP GAINS (fleet band: roll w*tau .49-.82 zeta 1.3-2.4 | pitch 1.11-1.88 zeta .95-2.9)
+  stock          rollP 1.90 rollD 0.42 pitchP 1.59 pitchD 0.99 | roll 0.62/1.70 pitch 1.30/1.90
+  span 13        rollP 4.04 rollD 0.76 pitchP 1.68 pitchD 0.99 | roll 0.62/1.70 pitch 1.30/1.90
+  span 7.5       rollP 1.09 rollD 0.32 pitchP 1.45 pitchD 1.01 | roll 0.62/1.70 pitch 1.30/1.90
+  chord 2.0      rollP 1.97 rollD 0.44 pitchP 2.37 pitchD 1.24 | roll 0.62/1.70 pitch 1.30/1.90
+  180 hp         rollP 1.82 rollD 0.35 pitchP 1.55 pitchD 0.84 | roll 0.62/1.70 pitch 1.30/1.90
+  750 kg radial  rollP 1.26 rollD 0.22 pitchP 1.16 pitchD 0.60 | roll 0.62/1.70 pitch 1.30/1.90
+  wing back 0.6  rollP 1.89 rollD 0.42 pitchP 1.67 pitchD 1.09 | roll 0.62/1.70 pitch 1.30/1.90
+  tail fwd 1.0   rollP 1.87 rollD 0.43 pitchP 0.92 pitchD 0.77 | roll 0.62/1.70 pitch 1.30/1.90
+CRUISE QUIET: (flown in another shard)
+PARKED (12 s, breeze): tail-rig dev 1.8% | minTpbAgl 0.31 m
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+[stderr]
+SHARD 2/4: 7 of 30 heavy jobs
+--- shard 3/4 (433.8 s) ---
+LATTICE: 95 nodes, 399 beams, 28 strips
+RIGIDITY: rank 279 / 279 required  (399 beams, 279 dof)
+SHAKEDOWN: 460 kg · S=15.5 m2 · w/l 29.8 kg/m2
+  Vs=17.5 VCruise=35.6 L/D=7.22 aCruise=2.87 deg
+  cg=0.742 np=1.145 staticMargin=25.2%
+  deck=8.9 deg · propClear=0.30 m · TORun=216 m · thrCruise=0.69
+  legs: mains 0.66 m (legDrop) · third 0.23 m · camber 0 deg
+  camber 20: contact 0.1879 m (R 0.2) legs 0.660 -> 0.660 m · deck twLeg .10/.23/.45 = 10.4/8.9/6.5 deg · trike auto 1.20 leg .95 9.26
+  cowl: 318 seating x engine cases, case covered in all, cylinders out in 114 · default 0.311 x 0.320/0.338 m, enclosed
+  prop: default 2-blade wood 1.88 m · T0 1202 N (registry 1202) · kV2 0.196 (registry 0.1941) · V0 282 km/h · 4.8 kg
+  prop knobs: D 3.0 -> T0 1641, fine pitch -> 1335, 4 blades -> 1334 N
+  gear members: inner 3 · leg 3 · tube 3 · wire 6
+LEDGER: 16 sections · 459.9 kg · 43096 cr
+SKIN: 2924 verts, 5686 tris in 6 groups (skin, pitot, liftstrut, wire, ailR, ailL)
+WING CAMBER: right 0.0159 · left 0.0159 (both must be > 0)
+ENGINES:
+  a65_sensenich74         65 hp     80 kg -> all-up   460 kg, nose-over  20.4°, gear   4%, stands
+  r1830_hs23e50         1200 hp    750 kg -> all-up  1406 kg, nose-over  33.7°, gear   4%, stands
+  io360_mccauley         180 hp    138 kg -> all-up   542 kg, nose-over  21.4°, gear   3%, stands
+  rotax277_pusher         28 hp     30 kg -> all-up   390 kg, nose-over  21.5°, gear   2%, stands
+  rotax185_direct          9 hp     12 kg -> all-up   365 kg, nose-over  21.7°, gear   2%, stands
+  pioneer55_chainsaw       5 hp      6 kg -> all-up   357 kg, nose-over  21.7°, gear   3%, stands
+  hirthf33_belt           28 hp     19 kg -> all-up   376 kg, nose-over  21.6°, gear   2%, stands
+  thor202_belt            33 hp   16.8 kg -> all-up   374 kg, nose-over  21.6°, gear   2%, stands
+  thor250_belt            36 hp   19.5 kg -> all-up   378 kg, nose-over  21.6°, gear   2%, stands
+  thor303_belt            38 hp   21.5 kg -> all-up   381 kg, nose-over  21.5°, gear   2%, stands
+  simonini_mini3          33 hp     20 kg -> all-up   378 kg, nose-over  21.6°, gear   2%, stands
+  vw2180_wood             59 hp     66 kg -> all-up   439 kg, nose-over  20.0°, gear   5%, stands
+  rotax582_ivo            64 hp     43 kg -> all-up   409 kg, nose-over  21.4°, gear   2%, stands
+  jabiru2200_std          84 hp     60 kg -> all-up   432 kg, nose-over  19.9°, gear   5%, stands
+  rotax912_warp           80 hp     58 kg -> all-up   431 kg, nose-over  19.9°, gear   5%, stands
+  rotax912is_warp         99 hp   63.6 kg -> all-up   439 kg, nose-over  20.0°, gear   5%, stands
+  o200_eprops            100 hp     85 kg -> all-up   467 kg, nose-over  20.5°, gear   4%, stands
+  r985_hs2b20            451 hp    290 kg -> all-up   762 kg, nose-over  29.4°, gear   4%, stands
+  verner7u_wood          105 hp     78 kg -> all-up   459 kg, nose-over  20.5°, gear   4%, stands
+  clerget9b_wood         130 hp    173 kg -> all-up   594 kg, nose-over  27.7°, gear   3%, stands
+  merlin66_rotol4       1721 hp    744 kg -> all-up  1421 kg, nose-over  31.4°, gear   4%, stands
+  rotec3600_std          150 hp    102 kg -> all-up   494 kg, nose-over  21.1°, gear   3%, stands
+  mikron3_wood            64 hp     74 kg -> all-up   450 kg, nose-over  20.0°, gear   5%, stands
+  gipsymajor1_wood       130 hp    139 kg -> all-up   541 kg, nose-over  21.1°, gear   3%, stands
+  hirth508_wood          280 hp    186 kg -> all-up   614 kg, nose-over  24.5°, gear   3%, stands
+  argus10c_wood          236 hp    213 kg -> all-up   648 kg, nose-over  25.7°, gear   3%, stands
+  o320_mccauley          150 hp    122 kg -> all-up   519 kg, nose-over  21.1°, gear   3%, stands
+  o540_hartzell          235 hp    176 kg -> all-up   596 kg, nose-over  22.7°, gear   3%, stands
+  io550_hartzell3        310 hp    195 kg -> all-up   622 kg, nose-over  21.9°, gear   3%, stands
+  io720_hartzell3        400 hp    257 kg -> all-up   707 kg, nose-over  22.4°, gear   3%, stands
+  rotax915_carbon        141 hp     84 kg -> all-up   469 kg, nose-over  20.5°, gear   4%, stands
+  rotax916_carbon        157 hp   85.8 kg -> all-up   472 kg, nose-over  20.5°, gear   4%, stands
+  ranger440_wood         200 hp    170 kg -> all-up   587 kg, nose-over  22.9°, gear   3%, stands
+  w670_hs2b              220 hp    211 kg -> all-up   648 kg, nose-over  28.3°, gear   3%, stands
+  r755_hs2b              300 hp    230 kg -> all-up   677 kg, nose-over  28.6°, gear   3%, stands
+  m14p_v530              359 hp    214 kg -> all-up   656 kg, nose-over  26.5°, gear   3%, stands
+  r1340_hs12d40          599 hp    400 kg -> all-up   915 kg, nose-over  27.6°, gear   3%, stands
+  rotax503_wood           50 hp     38 kg -> all-up   402 kg, nose-over  21.5°, gear   2%, stands
+  emrax268_carbon        143 hp   20.3 kg -> all-up   373 kg, nose-over  21.5°, gear   2%, stands
+  outrunner2212_9x47       0 hp    0.1 kg -> all-up   343 kg, nose-over  21.8°, gear   3%, stands
+  outrunner3548_12x6       1 hp   0.35 kg -> all-up   343 kg, nose-over  21.8°, gear   3%, stands
+  outrunner6374_18x10      3 hp   0.75 kg -> all-up   344 kg, nose-over  21.8°, gear   3%, stands
+  eppg_direct_130         16 hp      7 kg -> all-up   354 kg, nose-over  21.7°, gear   3%, stands
+  jobyjm1_direct          13 hp    3.5 kg -> all-up   348 kg, nose-over  21.7°, gear   3%, stands
+  fes_folding_100         30 hp      9 kg -> all-up   355 kg, nose-over  21.7°, gear   3%, stands
+  emrax228_3blade         74 hp   19.5 kg -> all-up   371 kg, nose-over  21.6°, gear   2%, stands
+  e811_velis              77 hp     53 kg -> all-up   410 kg, nose-over  21.4°, gear   2%, stands
+  sp260d_class           349 hp     68 kg -> all-up   433 kg, nose-over  21.5°, gear   3%, stands
+  pt6a114a_hartzell3     675 hp    160 kg -> all-up   615 kg, nose-over  23.1°, gear   2%, stands
+  pt6a34_hartzell4       751 hp    150 kg -> all-up   602 kg, nose-over  21.6°, gear   2%, stands
+  pt6a42_hartzell4       850 hp    183 kg -> all-up   649 kg, nose-over  21.2°, gear   2%, stands
+  pt6a60a_hartzell4     1050 hp    218 kg -> all-up   709 kg, nose-over  22.9°, gear   2%, stands
+  pt6a27_hartzell3       550 hp    149 kg -> all-up   592 kg, nose-over  22.2°, gear   2%, stands
+MATERIALS:
+  tubeFabric   substeps  76 | omega*dt 0.448 c*dt 0.356 | (flown in another shard)
+  wood         substeps  76 | omega*dt 0.448 c*dt 0.640 | (flown in another shard)
+  alloy        substeps 103 | omega*dt 0.446 c*dt 0.572 | (flown in another shard)
+  carbon       substeps  99 | omega*dt 0.447 c*dt 0.490 | flies to CROSSWIND
+  aluTube      substeps  69 | omega*dt 0.445 c*dt 0.305 | (flown in another shard)
+  glass        substeps  95 | omega*dt 0.434 c*dt 0.650 | (flown in another shard)
+  softShell    substeps  68 | omega*dt 0.447 c*dt 0.553 | (flown in another shard)
+SURFACE MESHES:
+  wing surfaces  meshes 4 da[-0.018 0.018] flap[-0.080 -0.080]  ok
+AILERON EXTENT: reaches 4.20 m, bow joint at 4.20  ok
+LOFT CUTS: rows at 1.23/1.41 m with cuts 106/106 vertices, without 0/0  ok
+V-TAIL: (conventional reference dYaw/dr 6449 dPitch/de 12523)
+  25 deg  S 5.99 m2 (eff Sh 4.92 Sv 1.07) | dYaw/dr  15934 dPitch/de  31281 x-talk 0.5% | SM 46.1%
+  33 deg  S 3.61 m2 (eff Sh 2.54 Sv 1.07) | dYaw/dr  12877 dPitch/de  18227 x-talk 0.5% | SM 32.5%
+  40 deg  S 4.10 m2 (eff Sh 2.40 Sv 1.69) | dYaw/dr  17139 dPitch/de  18779 x-talk 0.6% | SM 30.3%
+  45 deg  S 4.81 m2 (eff Sh 2.40 Sv 2.40) | dYaw/dr  21836 dPitch/de  20088 x-talk 0.8% | SM 28.6% flies
+  55 deg  S 7.30 m2 (eff Sh 2.40 Sv 4.90) | dYaw/dr  36843 dPitch/de  23841 x-talk 1.3% | SM 21.8%
+TIPS: eAR 14.77 15.64 15.78 16.29 (ordered)
+PLANFORM:
+  crank z=2.68 | node at kink yes | dihedral breaks yes | WF y 1.10 1.18 1.22 1.41 1.80
+  drone deck=1.00 crew=0 mass=387 kg | no windscreen step
+  winglet      stands, SM 24.3% (the frame is stock; the circuit is the crank's)
+  jodel crank  (flown in another shard)
+  drone        (flown in another shard)
+SWEEP:
+  np aft: 0.57 0.84 1.14 1.46 1.79 2.17 2.49  (monotonic)
+  a3d:    4.125 4.201 4.231 4.201 4.110 3.958 3.802  (sweep costs slope, symmetric)
+  -15 deg  SM  -0.9% | (flown in another shard)
+   12 deg  SM  46.7% | flies a circuit
+   30 deg  (flown in another shard)
+FLAPS:
+  none     no device — clean Vs 62.8 km/h
+  plain    dCl0 0.95 dCm0 -0.237 | CLmax 1.53 -> 1.83 | Vs 62.8 -> 58.0 km/h (0.916)
+  slotted  dCl0 1.60 dCm0 -0.400 | CLmax 1.53 -> 2.09 | Vs 62.8 -> 54.2 km/h (0.856)
+  fowler   dCl0 2.05 dCm0 -0.512 | CLmax 1.53 -> 2.28 | Vs 62.8 -> 51.9 km/h (0.821) | (flown in another shard)
+  split    dCl0 0.90 dCm0 -0.225 | CLmax 1.53 -> 1.81 | Vs 62.8 -> 58.3 km/h (0.922)
+  stol     dCl0 1.60 dCm0 -0.400 | CLmax 1.53 -> 2.09 | Vs 62.8 -> 54.2 km/h (0.856)
+SURFACES: elevTau 0.500 rudTau 0.550 ailTau 0.350 | anchored on the fleet | chord moves it
+SHAPES:
+  straight  half-widths 0.33 0.36 0.36 0.29 0.23 0.17 0.10 | tapers | distinct | (flown in another shard)
+  waisted   half-widths 0.33 0.36 0.36 0.34 0.29 0.21 0.10 | tapers | distinct | flies
+  boom      half-widths 0.33 0.36 0.36 0.22 0.17 0.13 0.10 | tapers | distinct | (flown in another shard)
+SUSPENSION: travel 25mm · 21mm · 16mm · 8mm | spring 2.70% · 2.24% · 1.76% · 0.85% | worst member 3.3% · 3.6% · 3.8% · 4.2% | all stand
+PLACEMENT:
+  wing back 0.4         rigid  | cg 0.86 margin   43% nose-over   21° stands
+  wing fwd 0.3          rigid  | cg 0.66 margin   11% nose-over   22° stands
+  wing up 0.25          rigid  | cg 0.74 margin   27% nose-over   21° stands
+  engine fwd 0.3        rigid  | cg 0.67 margin   30% nose-over   21° stands
+  engine back 0.3       rigid  | cg 0.82 margin   20% nose-over   20° stands
+  thrustline +0.3       rigid  | cg 0.74 margin   25% nose-over   21° stands
+  tail back 0.8         rigid  | cg 0.79 margin   23% nose-over   20° stands
+  tail fwd 0.8          rigid  | cg 0.76 margin   23% nose-over   20° stands
+  gear back 0.4         rigid  | cg 0.76 margin   24% nose-over  -44° RESTS ON AXLEL
+  gear fwd 0.4          rigid  | cg 0.73 margin   26% nose-over   38° stands
+  track +0.8            rigid  | cg 0.74 margin   25% nose-over   18° stands
+  everything at once    rigid  | cg 0.98 margin   77% nose-over   26° stands
+DECOUPLING: 8 front-spar nodes, worst deviation from a clean 0.400 m shift = 0.0000 m
+RIDE-ALONG stock          derived xLE 0.380 -> nudged 0.780
+RIDE-ALONG chord 2.0      derived xLE 0.320 -> nudged 0.720
+RIDE-ALONG noseGap 0.95   derived xLE 0.710 -> nudged 1.110
+FEEDBACK: gear aft -> rests on ENGL (nose-over -45°) · wing fwd -> margin 5%
+CONFIGURATIONS (every build stands and is rigid; eleven fly the circuit):
+  stock              strut           n 95 sub 76 rigid stands | (flown in another shard)
+  cargo bay + 60 kg  strut           n 99 sub 82 rigid stands | (stands + rigid is the check)
+  tricycle           strut           n 95 sub 76 rigid stands | (flown in another shard)
+  open frame         strut           n 95 sub 83 rigid stands | (stands + rigid is the check)
+  pusher             strut           n 91 sub 73 rigid stands | land sink 1.22 z 0.2
+  over the wing      strut           n 91 sub 73 rigid stands | (flown in another shard)
+  wing twin          strut           n 94 sub 79 rigid stands | (flown in another shard)
+  twin boom          strut           n122 sub103 rigid stands | (flown in another shard)
+  tricycle + oleo    strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  spring steel       strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  oleo               strut           n 95 sub 76 rigid stands | (stands + rigid is the check)
+  high cantilever    cantilever box  n111 sub 77 rigid stands | land sink 0.66 z 0.1
+  mid wing           cantilever box  n111 sub 77 rigid stands | (flown in another shard)
+  low wing           strut           n 95 sub 74 rigid stands | (flown in another shard)
+  low cantilever     cantilever box  n111 sub 78 rigid stands | (flown in another shard)
+  low+trike+cargo    cantilever box  n115 sub 85 rigid stands | land sink 1.05 z 0.7
+PAIRS (built, rigid, stands, the gear on the airframe) [shard 3/4]:
+  twinBoom+tricycle  n121 sub102 rigid stands gear on the airframe
+  pusher+twinBoom    n118 sub103 rigid stands gear on the airframe
+  wingTop+gearFwd    n 91 sub 73 rigid stands gear on the airframe
+AP GAINS (fleet band: roll w*tau .49-.82 zeta 1.3-2.4 | pitch 1.11-1.88 zeta .95-2.9)
+  stock          rollP 1.90 rollD 0.42 pitchP 1.59 pitchD 0.99 | roll 0.62/1.70 pitch 1.30/1.90
+  span 13        rollP 4.04 rollD 0.76 pitchP 1.68 pitchD 0.99 | roll 0.62/1.70 pitch 1.30/1.90
+  span 7.5       rollP 1.09 rollD 0.32 pitchP 1.45 pitchD 1.01 | roll 0.62/1.70 pitch 1.30/1.90
+  chord 2.0      rollP 1.97 rollD 0.44 pitchP 2.37 pitchD 1.24 | roll 0.62/1.70 pitch 1.30/1.90
+  180 hp         rollP 1.82 rollD 0.35 pitchP 1.55 pitchD 0.84 | roll 0.62/1.70 pitch 1.30/1.90
+  750 kg radial  rollP 1.26 rollD 0.22 pitchP 1.16 pitchD 0.60 | roll 0.62/1.70 pitch 1.30/1.90
+  wing back 0.6  rollP 1.89 rollD 0.42 pitchP 1.67 pitchD 1.09 | roll 0.62/1.70 pitch 1.30/1.90
+  tail fwd 1.0   rollP 1.87 rollD 0.43 pitchP 0.92 pitchD 0.77 | roll 0.62/1.70 pitch 1.30/1.90
+CRUISE QUIET: (flown in another shard)
+PARKED (12 s, breeze): tail-rig dev 1.8% | minTpbAgl 0.31 m
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+[stderr]
+SHARD 3/4: 7 of 30 heavy jobs
+[run_gates] 4/28 jobs done · running DERIVED/0 95 s, DERIVED/1 27 s
+[run_gates] 4/28 jobs done · running DERIVED/0 125 s, DERIVED/1 57 s
+[run_gates] 4/28 jobs done · running DERIVED/0 155 s, DERIVED/1 87 s
+[run_gates] 4/28 jobs done · running DERIVED/0 185 s, DERIVED/1 117 s
+[run_gates] 4/28 jobs done · running DERIVED/0 215 s, DERIVED/1 148 s
+[run_gates] 4/28 jobs done · running DERIVED/0 245 s, DERIVED/1 178 s
+[run_gates] 4/28 jobs done · running DERIVED/0 275 s, DERIVED/1 208 s
+[run_gates] 4/28 jobs done · running DERIVED/0 305 s, DERIVED/1 238 s
+[run_gates] 4/28 jobs done · running DERIVED/0 335 s, DERIVED/1 268 s
+[run_gates] 4/28 jobs done · running DERIVED/0 365 s, DERIVED/1 298 s
+[run_gates] 4/28 jobs done · running DERIVED/0 395 s, DERIVED/1 328 s
+[run_gates] 4/28 jobs done · running DERIVED/0 425 s, DERIVED/1 358 s
+[run_gates] 4/28 jobs done · running DERIVED/0 455 s, DERIVED/1 388 s
+[run_gates] 4/28 jobs done · running DERIVED/0 485 s, DERIVED/1 418 s
+[run_gates] 4/28 jobs done · running DERIVED/0 515 s, DERIVED/1 448 s
+[run_gates] 4/28 jobs done · running DERIVED/0 545 s, DERIVED/1 478 s
+[run_gates] 4/28 jobs done · running DERIVED/0 575 s, DERIVED/1 508 s
+[run_gates] 4/28 jobs done · running DERIVED/0 605 s, DERIVED/1 538 s
+[run_gates] 4/28 jobs done · running DERIVED/0 635 s, DERIVED/1 568 s
+[run_gates] 4/28 jobs done · running DERIVED/0 665 s, DERIVED/1 598 s
+[run_gates] 4/28 jobs done · running DERIVED/0 695 s, DERIVED/1 628 s
+[run_gates] 4/28 jobs done · running DERIVED/0 725 s, DERIVED/1 658 s
+[run_gates] 4/28 jobs done · running DERIVED/0 755 s, DERIVED/1 688 s
+[run_gates] 4/28 jobs done · running DERIVED/0 785 s, DERIVED/1 718 s
+[run_gates] 4/28 jobs done · running DERIVED/0 815 s, DERIVED/1 748 s
+[run_gates] 4/28 jobs done · running DERIVED/0 845 s, DERIVED/1 778 s
+[run_gates] 4/28 jobs done · running DERIVED/0 875 s, DERIVED/1 808 s
+[run_gates] 4/28 jobs done · running DERIVED/0 905 s, DERIVED/1 838 s
+[run_gates] 5/28 jobs done · running DERIVED/0 935 s, DERIVED/2 10 s
+[run_gates] 5/28 jobs done · running DERIVED/0 965 s, DERIVED/2 40 s
+[run_gates] 6/28 jobs done · running DERIVED/2 70 s, DERIVED/3 26 s
+[run_gates] 6/28 jobs done · running DERIVED/2 100 s, DERIVED/3 56 s
+[run_gates] 6/28 jobs done · running DERIVED/2 130 s, DERIVED/3 86 s
+[run_gates] 6/28 jobs done · running DERIVED/2 160 s, DERIVED/3 116 s
+[run_gates] 6/28 jobs done · running DERIVED/2 190 s, DERIVED/3 146 s
+[run_gates] 6/28 jobs done · running DERIVED/2 220 s, DERIVED/3 176 s
+[run_gates] 6/28 jobs done · running DERIVED/2 250 s, DERIVED/3 206 s
+[run_gates] 6/28 jobs done · running DERIVED/2 280 s, DERIVED/3 236 s
+[run_gates] 6/28 jobs done · running DERIVED/2 310 s, DERIVED/3 266 s
+[run_gates] 6/28 jobs done · running DERIVED/2 340 s, DERIVED/3 296 s
+[run_gates] 6/28 jobs done · running DERIVED/2 370 s, DERIVED/3 326 s
+[run_gates] 6/28 jobs done · running DERIVED/2 400 s, DERIVED/3 356 s
+[run_gates] 6/28 jobs done · running DERIVED/2 430 s, DERIVED/3 386 s
+[run_gates] 6/28 jobs done · running DERIVED/2 460 s, DERIVED/3 416 s
+[run_gates] 6/28 jobs done · running DERIVED/2 490 s, DERIVED/3 446 s
+[run_gates] 6/28 jobs done · running DERIVED/2 520 s, DERIVED/3 476 s
+[run_gates] 6/28 jobs done · running DERIVED/2 551 s, DERIVED/3 506 s
+[run_gates] 6/28 jobs done · running DERIVED/2 581 s, DERIVED/3 536 s
+[run_gates] 6/28 jobs done · running DERIVED/2 611 s, DERIVED/3 566 s
+[run_gates] 6/28 jobs done · running DERIVED/2 641 s, DERIVED/3 596 s
+[run_gates] 6/28 jobs done · running DERIVED/2 671 s, DERIVED/3 626 s
+[run_gates] 6/28 jobs done · running DERIVED/2 701 s, DERIVED/3 656 s
+[run_gates] 6/28 jobs done · running DERIVED/2 731 s, DERIVED/3 686 s
+[run_gates] 6/28 jobs done · running DERIVED/2 761 s, DERIVED/3 716 s
+[run_gates] 6/28 jobs done · running DERIVED/2 791 s, DERIVED/3 746 s
+[run_gates] 6/28 jobs done · running DERIVED/2 821 s, DERIVED/3 776 s
+[run_gates] 6/28 jobs done · running DERIVED/2 851 s, DERIVED/3 807 s
+[run_gates] 6/28 jobs done · running DERIVED/2 881 s, DERIVED/3 837 s
+[run_gates] 6/28 jobs done · running DERIVED/2 911 s, DERIVED/3 867 s
+[run_gates] 7/28 jobs done · running DERIVED/2 941 s, DERIVED/4 14 s
+[run_gates] 7/28 jobs done · running DERIVED/2 971 s, DERIVED/4 44 s
+[run_gates] 7/28 jobs done · running DERIVED/2 1001 s, DERIVED/4 74 s
+[run_gates] 7/28 jobs done · running DERIVED/2 1031 s, DERIVED/4 104 s
+[run_gates] 7/28 jobs done · running DERIVED/2 1061 s, DERIVED/4 134 s
+[run_gates] 7/28 jobs done · running DERIVED/2 1091 s, DERIVED/4 164 s
+[run_gates] 8/28 jobs done · running DERIVED/4 194 s, DERIVED/5 23 s
+[run_gates] 8/28 jobs done · running DERIVED/4 224 s, DERIVED/5 53 s
+[run_gates] 8/28 jobs done · running DERIVED/4 254 s, DERIVED/5 83 s
+[run_gates] 8/28 jobs done · running DERIVED/4 284 s, DERIVED/5 114 s
+[run_gates] 8/28 jobs done · running DERIVED/4 314 s, DERIVED/5 144 s
+[run_gates] 8/28 jobs done · running DERIVED/4 345 s, DERIVED/5 174 s
+[run_gates] 8/28 jobs done · running DERIVED/4 375 s, DERIVED/5 204 s
+[run_gates] 8/28 jobs done · running DERIVED/4 405 s, DERIVED/5 234 s
+[run_gates] 8/28 jobs done · running DERIVED/4 435 s, DERIVED/5 264 s
+[run_gates] 8/28 jobs done · running DERIVED/4 465 s, DERIVED/5 294 s
+[run_gates] 8/28 jobs done · running DERIVED/4 495 s, DERIVED/5 324 s
+[run_gates] 8/28 jobs done · running DERIVED/4 525 s, DERIVED/5 354 s
+[run_gates] 8/28 jobs done · running DERIVED/4 555 s, DERIVED/5 384 s
+[run_gates] 8/28 jobs done · running DERIVED/4 585 s, DERIVED/5 414 s
+[run_gates] 8/28 jobs done · running DERIVED/4 615 s, DERIVED/5 444 s
+[run_gates] 8/28 jobs done · running DERIVED/4 645 s, DERIVED/5 474 s
+[run_gates] 8/28 jobs done · running DERIVED/4 675 s, DERIVED/5 504 s
+[run_gates] 8/28 jobs done · running DERIVED/4 705 s, DERIVED/5 534 s
+[run_gates] 8/28 jobs done · running DERIVED/4 735 s, DERIVED/5 564 s
+[run_gates] 8/28 jobs done · running DERIVED/4 765 s, DERIVED/5 594 s
+[run_gates] 8/28 jobs done · running DERIVED/4 795 s, DERIVED/5 624 s
+[run_gates] 8/28 jobs done · running DERIVED/4 825 s, DERIVED/5 654 s
+[run_gates] 8/28 jobs done · running DERIVED/4 855 s, DERIVED/5 684 s
+[run_gates] 8/28 jobs done · running DERIVED/4 885 s, DERIVED/5 714 s
+[run_gates] 8/28 jobs done · running DERIVED/4 915 s, DERIVED/5 744 s
+[run_gates] 8/28 jobs done · running DERIVED/4 945 s, DERIVED/5 774 s
+[run_gates] 8/28 jobs done · running DERIVED/4 975 s, DERIVED/5 804 s
+[run_gates] 8/28 jobs done · running DERIVED/4 1005 s, DERIVED/5 834 s
+[run_gates] 8/28 jobs done · running DERIVED/4 1035 s, DERIVED/5 864 s
+[run_gates] 9/28 jobs done · running DERIVED/4 1065 s, DERIVED/6 3 s
+[run_gates] 9/28 jobs done · running DERIVED/4 1095 s, DERIVED/6 33 s
+[run_gates] 10/28 jobs done · running DERIVED/6 63 s, DERIVED/7 18 s
+[run_gates] 10/28 jobs done · running DERIVED/6 93 s, DERIVED/7 49 s
+[run_gates] 10/28 jobs done · running DERIVED/6 123 s, DERIVED/7 79 s
+[run_gates] 10/28 jobs done · running DERIVED/6 153 s, DERIVED/7 109 s
+[run_gates] 10/28 jobs done · running DERIVED/6 183 s, DERIVED/7 139 s
+[run_gates] 10/28 jobs done · running DERIVED/6 213 s, DERIVED/7 169 s
+[run_gates] 10/28 jobs done · running DERIVED/6 243 s, DERIVED/7 199 s
+[run_gates] 10/28 jobs done · running DERIVED/6 273 s, DERIVED/7 229 s
+[run_gates] 10/28 jobs done · running DERIVED/6 303 s, DERIVED/7 259 s
+[run_gates] 10/28 jobs done · running DERIVED/6 333 s, DERIVED/7 289 s
+[run_gates] 10/28 jobs done · running DERIVED/6 363 s, DERIVED/7 319 s
+[run_gates] 10/28 jobs done · running DERIVED/6 393 s, DERIVED/7 349 s
+[run_gates] 10/28 jobs done · running DERIVED/6 423 s, DERIVED/7 379 s
+[run_gates] 10/28 jobs done · running DERIVED/6 453 s, DERIVED/7 409 s
+[run_gates] 10/28 jobs done · running DERIVED/6 483 s, DERIVED/7 439 s
+[run_gates] 10/28 jobs done · running DERIVED/6 513 s, DERIVED/7 469 s
+[run_gates] 10/28 jobs done · running DERIVED/6 543 s, DERIVED/7 499 s
+[run_gates] 10/28 jobs done · running DERIVED/6 573 s, DERIVED/7 529 s
+[run_gates] 10/28 jobs done · running DERIVED/6 603 s, DERIVED/7 559 s
+[run_gates] 10/28 jobs done · running DERIVED/6 633 s, DERIVED/7 589 s
+[run_gates] 11/28 jobs done · running DERIVED/6 664 s, DERIVED/8 28 s
+[run_gates] 11/28 jobs done · running DERIVED/6 694 s, DERIVED/8 58 s
+[run_gates] 11/28 jobs done · running DERIVED/6 724 s, DERIVED/8 88 s
+[run_gates] 11/28 jobs done · running DERIVED/6 754 s, DERIVED/8 118 s
+[run_gates] 11/28 jobs done · running DERIVED/6 784 s, DERIVED/8 148 s
+[run_gates] 11/28 jobs done · running DERIVED/6 814 s, DERIVED/8 178 s
+[run_gates] 11/28 jobs done · running DERIVED/6 844 s, DERIVED/8 208 s
+[run_gates] 11/28 jobs done · running DERIVED/6 874 s, DERIVED/8 238 s
+[run_gates] 11/28 jobs done · running DERIVED/6 904 s, DERIVED/8 268 s
+[run_gates] 11/28 jobs done · running DERIVED/6 934 s, DERIVED/8 298 s
+[run_gates] 11/28 jobs done · running DERIVED/6 964 s, DERIVED/8 328 s
+[run_gates] 11/28 jobs done · running DERIVED/6 994 s, DERIVED/8 358 s
+[run_gates] 11/28 jobs done · running DERIVED/6 1024 s, DERIVED/8 388 s
+[run_gates] 11/28 jobs done · running DERIVED/6 1054 s, DERIVED/8 418 s
+[run_gates] 11/28 jobs done · running DERIVED/6 1084 s, DERIVED/8 448 s
+[run_gates] 11/28 jobs done · running DERIVED/6 1114 s, DERIVED/8 478 s
+[run_gates] 11/28 jobs done · running DERIVED/6 1144 s, DERIVED/8 508 s
+[run_gates] 11/28 jobs done · running DERIVED/6 1174 s, DERIVED/8 538 s
+[run_gates] 11/28 jobs done · running DERIVED/6 1204 s, DERIVED/8 568 s
+[run_gates] 11/28 jobs done · running DERIVED/6 1234 s, DERIVED/8 598 s
+[run_gates] 11/28 jobs done · running DERIVED/6 1264 s, DERIVED/8 628 s
+[run_gates] 12/28 jobs done · running DERIVED/8 658 s, DERIVED/9 16 s
+[run_gates] 12/28 jobs done · running DERIVED/8 688 s, DERIVED/9 47 s
+[run_gates] 12/28 jobs done · running DERIVED/8 718 s, DERIVED/9 77 s
+[run_gates] 12/28 jobs done · running DERIVED/8 748 s, DERIVED/9 107 s
+[run_gates] 12/28 jobs done · running DERIVED/8 779 s, DERIVED/9 137 s
+[run_gates] 12/28 jobs done · running DERIVED/8 809 s, DERIVED/9 167 s
+[run_gates] 12/28 jobs done · running DERIVED/8 839 s, DERIVED/9 197 s
+[run_gates] 12/28 jobs done · running DERIVED/8 869 s, DERIVED/9 227 s
+[run_gates] 12/28 jobs done · running DERIVED/8 899 s, DERIVED/9 257 s
+[run_gates] 12/28 jobs done · running DERIVED/8 929 s, DERIVED/9 287 s
+[run_gates] 12/28 jobs done · running DERIVED/8 959 s, DERIVED/9 317 s
+[run_gates] 12/28 jobs done · running DERIVED/8 989 s, DERIVED/9 347 s
+[run_gates] 12/28 jobs done · running DERIVED/8 1019 s, DERIVED/9 377 s
+[run_gates] 12/28 jobs done · running DERIVED/8 1049 s, DERIVED/9 407 s
+[run_gates] 12/28 jobs done · running DERIVED/8 1079 s, DERIVED/9 437 s
+[run_gates] 12/28 jobs done · running DERIVED/8 1109 s, DERIVED/9 467 s
+[run_gates] 12/28 jobs done · running DERIVED/8 1139 s, DERIVED/9 497 s
+[run_gates] 12/28 jobs done · running DERIVED/8 1169 s, DERIVED/9 527 s
+[run_gates] 12/28 jobs done · running DERIVED/8 1199 s, DERIVED/9 557 s
+[run_gates] 12/28 jobs done · running DERIVED/8 1229 s, DERIVED/9 587 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1259 s, DERIVED/10 9 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1289 s, DERIVED/10 39 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1319 s, DERIVED/10 69 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1349 s, DERIVED/10 99 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1379 s, DERIVED/10 129 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1409 s, DERIVED/10 159 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1439 s, DERIVED/10 189 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1469 s, DERIVED/10 219 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1499 s, DERIVED/10 249 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1529 s, DERIVED/10 279 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1559 s, DERIVED/10 309 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1589 s, DERIVED/10 339 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1619 s, DERIVED/10 369 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1649 s, DERIVED/10 399 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1679 s, DERIVED/10 429 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1709 s, DERIVED/10 459 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1739 s, DERIVED/10 490 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1769 s, DERIVED/10 520 s
+[run_gates] 13/28 jobs done · running DERIVED/8 1799 s, DERIVED/10 550 s
+[run_gates] 14/28 jobs done · running DERIVED/10 580 s, DERIVED/11 29 s
+[run_gates] 14/28 jobs done · running DERIVED/10 610 s, DERIVED/11 59 s
+[run_gates] 14/28 jobs done · running DERIVED/10 640 s, DERIVED/11 90 s
+[run_gates] 15/28 jobs done · running DERIVED/11 120 s, DERIVED/12 16 s
+[run_gates] 15/28 jobs done · running DERIVED/11 150 s, DERIVED/12 46 s
+[run_gates] 15/28 jobs done · running DERIVED/11 180 s, DERIVED/12 76 s
+[run_gates] 15/28 jobs done · running DERIVED/11 210 s, DERIVED/12 106 s
+[run_gates] 15/28 jobs done · running DERIVED/11 240 s, DERIVED/12 136 s
+[run_gates] 15/28 jobs done · running DERIVED/11 270 s, DERIVED/12 166 s
+[run_gates] 15/28 jobs done · running DERIVED/11 300 s, DERIVED/12 196 s
+[run_gates] 15/28 jobs done · running DERIVED/11 330 s, DERIVED/12 226 s
+[run_gates] 15/28 jobs done · running DERIVED/11 360 s, DERIVED/12 256 s
+[run_gates] 15/28 jobs done · running DERIVED/11 390 s, DERIVED/12 286 s
+[run_gates] 15/28 jobs done · running DERIVED/11 420 s, DERIVED/12 316 s
+[run_gates] 15/28 jobs done · running DERIVED/11 450 s, DERIVED/12 346 s
+[run_gates] 15/28 jobs done · running DERIVED/11 480 s, DERIVED/12 376 s
+[run_gates] 15/28 jobs done · running DERIVED/11 510 s, DERIVED/12 406 s
+[run_gates] 15/28 jobs done · running DERIVED/11 540 s, DERIVED/12 436 s
+[run_gates] 15/28 jobs done · running DERIVED/11 570 s, DERIVED/12 466 s
+[run_gates] 15/28 jobs done · running DERIVED/11 600 s, DERIVED/12 496 s
+[run_gates] 15/28 jobs done · running DERIVED/11 630 s, DERIVED/12 526 s
+[run_gates] 15/28 jobs done · running DERIVED/11 660 s, DERIVED/12 556 s
+[run_gates] 15/28 jobs done · running DERIVED/11 690 s, DERIVED/12 586 s
+[run_gates] 15/28 jobs done · running DERIVED/11 720 s, DERIVED/12 616 s
+[run_gates] 16/28 jobs done · running DERIVED/12 646 s, DERIVED/13 14 s
+[run_gates] 16/28 jobs done · running DERIVED/12 676 s, DERIVED/13 44 s
+[run_gates] 16/28 jobs done · running DERIVED/12 706 s, DERIVED/13 74 s
+[run_gates] 16/28 jobs done · running DERIVED/12 736 s, DERIVED/13 105 s
+[run_gates] 16/28 jobs done · running DERIVED/12 766 s, DERIVED/13 135 s
+[run_gates] 16/28 jobs done · running DERIVED/12 796 s, DERIVED/13 165 s
+[run_gates] 17/28 jobs done · running DERIVED/13 195 s, DERIVED/14 5 s
+[run_gates] 17/28 jobs done · running DERIVED/13 225 s, DERIVED/14 35 s
+[run_gates] 17/28 jobs done · running DERIVED/13 255 s, DERIVED/14 65 s
+[run_gates] 17/28 jobs done · running DERIVED/13 285 s, DERIVED/14 95 s
+[run_gates] 17/28 jobs done · running DERIVED/13 315 s, DERIVED/14 125 s
+[run_gates] 17/28 jobs done · running DERIVED/13 345 s, DERIVED/14 155 s
+[run_gates] 17/28 jobs done · running DERIVED/13 375 s, DERIVED/14 185 s
+[run_gates] 17/28 jobs done · running DERIVED/13 405 s, DERIVED/14 215 s
+[run_gates] 17/28 jobs done · running DERIVED/13 435 s, DERIVED/14 245 s
+[run_gates] 17/28 jobs done · running DERIVED/13 465 s, DERIVED/14 275 s
+[run_gates] 17/28 jobs done · running DERIVED/13 495 s, DERIVED/14 305 s
+[run_gates] 17/28 jobs done · running DERIVED/13 525 s, DERIVED/14 335 s
+[run_gates] 17/28 jobs done · running DERIVED/13 555 s, DERIVED/14 365 s
+[run_gates] 18/28 jobs done · running DERIVED/14 395 s, DERIVED/15 4 s
+[run_gates] 18/28 jobs done · running DERIVED/14 425 s, DERIVED/15 34 s
+[run_gates] 18/28 jobs done · running DERIVED/14 455 s, DERIVED/15 64 s
+[run_gates] 18/28 jobs done · running DERIVED/14 485 s, DERIVED/15 94 s
+[run_gates] 18/28 jobs done · running DERIVED/14 515 s, DERIVED/15 124 s
+[run_gates] 18/28 jobs done · running DERIVED/14 545 s, DERIVED/15 154 s
+[run_gates] 18/28 jobs done · running DERIVED/14 575 s, DERIVED/15 184 s
+[run_gates] 18/28 jobs done · running DERIVED/14 605 s, DERIVED/15 214 s
+[run_gates] 18/28 jobs done · running DERIVED/14 635 s, DERIVED/15 244 s
+[run_gates] 18/28 jobs done · running DERIVED/14 665 s, DERIVED/15 274 s
+[run_gates] 18/28 jobs done · running DERIVED/14 695 s, DERIVED/15 304 s
+[run_gates] 18/28 jobs done · running DERIVED/14 725 s, DERIVED/15 334 s
+[run_gates] 18/28 jobs done · running DERIVED/14 755 s, DERIVED/15 364 s
+[run_gates] 18/28 jobs done · running DERIVED/14 785 s, DERIVED/15 394 s
+[run_gates] 18/28 jobs done · running DERIVED/14 815 s, DERIVED/15 424 s
+[run_gates] 18/28 jobs done · running DERIVED/14 845 s, DERIVED/15 454 s
+[run_gates] 18/28 jobs done · running DERIVED/14 875 s, DERIVED/15 484 s
+[run_gates] 19/28 jobs done · running DERIVED/15 515 s, DERIVED/16 17 s
+[run_gates] 19/28 jobs done · running DERIVED/15 545 s, DERIVED/16 47 s
+[run_gates] 20/28 jobs done · running DERIVED/16 77 s, DERIVED/17 22 s
+[run_gates] 20/28 jobs done · running DERIVED/16 107 s, DERIVED/17 52 s
+[run_gates] 20/28 jobs done · running DERIVED/16 137 s, DERIVED/17 82 s
+[run_gates] 20/28 jobs done · running DERIVED/16 167 s, DERIVED/17 112 s
+[run_gates] 20/28 jobs done · running DERIVED/16 197 s, DERIVED/17 142 s
+[run_gates] 20/28 jobs done · running DERIVED/16 227 s, DERIVED/17 173 s
+[run_gates] 20/28 jobs done · running DERIVED/16 257 s, DERIVED/17 203 s
+[run_gates] 20/28 jobs done · running DERIVED/16 287 s, DERIVED/17 233 s
+[run_gates] 20/28 jobs done · running DERIVED/16 317 s, DERIVED/17 263 s
+[run_gates] 20/28 jobs done · running DERIVED/16 347 s, DERIVED/17 293 s
+[run_gates] 20/28 jobs done · running DERIVED/16 377 s, DERIVED/17 323 s
+[run_gates] 20/28 jobs done · running DERIVED/16 407 s, DERIVED/17 353 s
+[run_gates] 20/28 jobs done · running DERIVED/16 437 s, DERIVED/17 383 s
+[run_gates] 20/28 jobs done · running DERIVED/16 467 s, DERIVED/17 413 s
+[run_gates] 21/28 jobs done · running DERIVED/17 443 s, SKINMAT 3 s
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 113 names over 9 layers
+GATE SKINMAT: PASS
+[run_gates] 27/28 jobs done · running DERIVED/17 473 s
+[run_gates] 27/28 jobs done · running DERIVED/17 503 s
+[run_gates] 27/28 jobs done · running DERIVED/17 533 s
+[run_gates] 27/28 jobs done · running DERIVED/17 563 s
+[run_gates] 27/28 jobs done · running DERIVED/17 593 s
+[run_gates] 27/28 jobs done · running DERIVED/17 623 s
+[run_gates] 27/28 jobs done · running DERIVED/17 653 s
+[run_gates] 27/28 jobs done · running DERIVED/17 683 s
+[run_gates] 27/28 jobs done · running DERIVED/17 713 s
+[run_gates] 27/28 jobs done · running DERIVED/17 743 s
+[run_gates] 27/28 jobs done · running DERIVED/17 773 s
+[run_gates] 27/28 jobs done · running DERIVED/17 803 s
+[run_gates] 27/28 jobs done · running DERIVED/17 833 s
+=== DERIVED ===
+--- shard 0/18 (969.6 s) ---
+GATE DERIVED [shard 0/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:1 Piper Cub  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (279 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:1 Piper Cub: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:13 STOL Cub  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (260 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:13 STOL Cub: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:107 Chinook STOL  derived reads on: none
+     called in one plain build: derived 0, over 1
+     the stand   objects 337/337  same  layers that read every row: on [access], off [crew access]
+     wgSpan     -> 23       objects 337/337  same  crew runs in the ticks: on 0/3, off 2/3  release: on planned, off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 337/337  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 337/337  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 337/337  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (430 s, peak memory 4.9 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 4 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:107 Chinook STOL: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 0/18: 3 of 42 heavy jobs
+--- shard 1/18 (858.2 s) ---
+GATE DERIVED [shard 1/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:2 Jodel D112  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (284 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:2 Jodel D112: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:17 ugly bi  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (298 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:17 ugly bi: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:108 Garage Touring Prototype  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (275 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:108 Garage Touring Prototype: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 1/18: 3 of 42 heavy jobs
+--- shard 2/18 (1097.6 s) ---
+GATE DERIVED [shard 2/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:8 Chinook  derived reads on: none
+     called in one plain build: derived 0, over 1
+     the stand   objects 444/444  same  layers that read every row: on [access], off [crew access]
+     wgSpan     -> 24.2     objects 444/444  same  crew runs in the ticks: on 0/3, off 2/3  release: on planned, off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 444/444  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 444/444  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 444/444  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (426 s, peak memory 4.9 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 4 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:8 Chinook: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:18 mosquito  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (335 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:18 mosquito: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:109 PA-28 Cherokee  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (335 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:109 PA-28 Cherokee: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 2/18: 3 of 42 heavy jobs
+--- shard 3/18 (882.4 s) ---
+GATE DERIVED [shard 3/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:9 Stearman-alike  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (288 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:9 Stearman-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:21 pusherLight  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (295 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:21 pusherLight: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:110 Pipistrel Starter  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (298 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:110 Pipistrel Starter: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 3/18: 3 of 42 heavy jobs
+--- shard 4/18 (1106.7 s) ---
+GATE DERIVED [shard 4/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:10 Tiger Moth-alike  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (324 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:10 Tiger Moth-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:22 twinBoomFail  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (281 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:22 twinBoomFail: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:111 Risen  derived reads on: s1X
+     called in one plain build: derived 2, over 0
+     the stand   objects 753/753  same  layers that read every row: on [], off []
+     s1X        -> 0        objects 725/725  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 747/747  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 747/747  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (502 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:111 Risen: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 4/18: 3 of 42 heavy jobs
+--- shard 5/18 (891.3 s) ---
+GATE DERIVED [shard 5/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:11 Camel-alike  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (306 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:11 Camel-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:23 B-ITES  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (280 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:23 B-ITES: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:113 Cessna STOL  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (305 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:113 Cessna STOL: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 5/18: 3 of 42 heavy jobs
+--- shard 6/18 (1277.6 s) ---
+GATE DERIVED [shard 6/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:12 DC-3-alike  derived reads on: s1X
+     called in one plain build: derived 2, over 12
+     the stand   objects 1181/1181  same  layers that read every row: on [], off [crew]
+     s1X        -> 0        objects 1146/1146  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 1181/1181  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 1181/1181  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     wgSpan     -> 33.3     objects 1181/1181  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the wing moved under its engines), off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 1181/1181  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 1181/1181  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (949 s, peak memory 5.6 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 6 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:12 DC-3-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:27 Ultralight twin on floats  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (328 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:27 Ultralight twin on floats: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 6/18: 2 of 42 heavy jobs
+--- shard 7/18 (591.2 s) ---
+GATE DERIVED [shard 7/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:25 PA-18 on floats  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (318 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:25 PA-18 on floats: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:24 Pawnee  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (272 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:24 Pawnee: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 7/18: 2 of 42 heavy jobs
+--- shard 8/18 (1800.0 s) ---
+GATE DERIVED [shard 8/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:41 Super Petrel LS  derived reads on: s1X
+     called in one plain build: derived 2, over 1
+     (settled: NOT the same after 6 builds)
+     the stand   objects 1027/1027  same  (noise 2)  layers that read every row: on [access], off [wing access]
+     s1X        -> 0        objects 1006/1006  same  (noise 2)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     wgSpan     -> 20       objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 0/3, off 0/3  release: on whole (the wing moved under its engines), off whole (the wing moved under its engines)
+     stSpan     -> 2.1      objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off whole (the wing moved under its engines)
+     seatH      -> 1.2      objects 1027/1027  same  (noise 2)  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (1598 s, peak memory 5.9 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 6 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:41 Super Petrel LS: ok
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 9/18 (608.0 s) ---
+GATE DERIVED [shard 9/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:53 Ruckus Solo 103  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (289 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:53 Ruckus Solo 103: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:85 Archaeopteryx-alike  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (318 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:85 Archaeopteryx-alike: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 9/18: 2 of 42 heavy jobs
+--- shard 10/18 (653.9 s) ---
+GATE DERIVED [shard 10/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:54 Ruckus Back-Country  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (318 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:54 Ruckus Back-Country: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:57 PC-6 Turbo Porter  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (335 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:57 PC-6 Turbo Porter: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 10/18: 2 of 42 heavy jobs
+--- shard 11/18 (735.7 s) ---
+GATE DERIVED [shard 11/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:47 Carbon Cub SS  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (318 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:47 Carbon Cub SS: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:58 PC-6 on Wiplines  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (416 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:58 PC-6 on Wiplines: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 11/18: 2 of 42 heavy jobs
+--- shard 12/18 (821.9 s) ---
+GATE DERIVED [shard 12/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:50 Cessna 172  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (340 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:50 Cessna 172: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:97 LS4-alike  derived reads on: s1X
+     called in one plain build: derived 2, over 0
+     the stand   objects 553/553  same  layers that read every row: on [gear], off [gear]
+     s1X        -> 2        objects 578/578  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 578/578  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (481 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 2 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 4
+  list:97 LS4-alike: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 12/18: 2 of 42 heavy jobs
+--- shard 13/18 (580.9 s) ---
+GATE DERIVED [shard 13/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:61 Electric trainer  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (289 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:61 Electric trainer: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:102 Beaver  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (292 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:102 Beaver: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 13/18: 2 of 42 heavy jobs
+--- shard 14/18 (888.5 s) ---
+GATE DERIVED [shard 14/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:4 Cessna 172 floats (career)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (375 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:4 Cessna 172 floats (career): ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:103 Christen Eagle  derived reads on: none
+     called in one plain build: derived 0, over 1
+     the stand   objects 651/651  same  layers that read every row: on [], off [wing]
+     wgSpan     -> 19.2     objects 651/651  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     stSpan     -> 2.1      objects 651/651  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     s1X        -> 3.2      objects 651/651  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     seatH      -> 1.2      objects 651/651  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (512 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 4 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:103 Christen Eagle: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 14/18: 2 of 42 heavy jobs
+--- shard 15/18 (552.2 s) ---
+GATE DERIVED [shard 15/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:7 Rufus  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (270 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:7 Rufus: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:104 Lazair  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (281 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:104 Lazair: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 15/18: 2 of 42 heavy jobs
+--- shard 16/18 (494.4 s) ---
+GATE DERIVED [shard 16/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:26 Client Cub  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (263 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:26 Client Cub: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:105 Mini-Max  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (231 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:105 Mini-Max: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 16/18: 2 of 42 heavy jobs
+--- shard 17/18 (837.1 s) ---
+GATE DERIVED [shard 17/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:6 Twin busher floats 4b  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (329 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:6 Twin busher floats 4b: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:106 Spitfire (WIP)  derived reads on: s1X
+     called in one plain build: derived 2, over 0
+     (settled: NOT the same after 6 builds)
+     the stand   objects 779/779  same  (noise 4)  layers that read every row: on [], off []
+     s1X        -> 0        objects 750/750  same  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 779/779  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 779/779  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (508 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:106 Spitfire (WIP): ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 17/18: 2 of 42 heavy jobs
+(shard partition disagrees: 3/42 3/42 3/42 3/42 3/42 3/42 2/42 2/42 none 2/42 2/42 2/42 2/42 2/42 2/42 2/42 2/42 2/42 — a heavy job was dropped or flown twice)
+=== CAGEFIT ===
+=== STEP 0 vs templatePlaneProcedural_0 ===
+  verts: gen 56 / ref 56  unmatched gen 0, unhit ref 0  maxDev 0.000001 at (0.053,0.091,-4.162)
+  faces: gen 54 / ref 54  matched 54, geomBad 0, matDiff 0  refLeftover 0
+
+=== STEP 1 vs templatePlaneProcedural_1 ===
+  verts: gen 164 / ref 164  unmatched gen 0, unhit ref 0  maxDev 0.000036 at (0.543,-0.418,3.380)
+  faces: gen 162 / ref 162  matched 159, geomBad 0, matDiff 3  refLeftover 0
+  mat: 2 x body -> pasengerWindow
+  mat: 1 x body -> ceilingLoop
+
+=== STEP 2 vs templatePlaneProcedural_2 ===
+  verts: gen 320 / ref 320  unmatched gen 0, unhit ref 0  maxDev 0.000036 at (0.543,-0.418,3.380)
+  faces: gen 318 / ref 318  matched 318, geomBad 0, matDiff 0  refLeftover 0
+
+cageSpec(CAGE_PARAMS) identity: maxDev 0.000000 (step 0 v49)
+GATE CAGEFIT: PASS
+=== COMMITHYGIENE ===
+note: 3 commit(s) since origin/master (merge-base 8dec759d6)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== PARTS ===
+selftest caught  taper eye test, the inner skin pushed outside the outer (rod + taper panels)
+  selftest caught  taper eye test, the inner skin pushed outside the outer (the Chinook)
+  WS-103 ok   follow = the corners, bit for bit (the Chinook, derived top 0.905)
+  WS-103 ok   top set to 0.655: 154 -> 155 members, 1 across at that height
+  WS-103 ok   the lowered cover faces out: 196 rays, 0 met a back face
+  9 assemblies, 51 parts, 1695 rows, 87 sections over 17 shapes
+  body by zone: tail 704, boom 520, pax 456, cabin 784, nose 544, aftCabin 32, aftDeck 24
+  joint by zone: pax 28593, cabin 54811, nose 5432, aftCabin 731, aftDeck 411
+  waistband by zone: tail 224, boom 112, pax 160, cabin 272, nose 136, taper 8, aftCabin 16, aftDeck 8
+  ceilingLoop by zone: tail 224, boom 112, pax 16, taper 8
+  floorLoop by zone: tail 240, boom 136, pax 160, cabin 272, nose 272, taper 8, aftCabin 16, aftDeck 8
+GATE PARTS: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 291 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== BUILT ===
+fresh build f1d03d488a27 (496 named inputs) in /tmp/flydiy-built-h67CEr
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 6c4aa071b4's committed index.html, dev.html, sw.js, version.json differ from the fresh build
+  the outputs were last committed in 0c65aac2 "HOTFIX 2 (built): index.html, dev.html, sw.js, version.json, flight_core.js - build f78a66a730ee = m"
+  build inputs moved since 0c65aac2: 2 committed (flyDiy/tools/_cage_gear.js, flyDiy/tools/_cage_ui.js)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+GEN       PASS   439.6 s  [4 shards]
+SKINMAT   PASS     3.6 s
+DERIVED   FAIL  1800.0 s  [18 shards]
+CAGEFIT   PASS     0.1 s
+COMMITHYGIENE PASS     0.8 s
+PARTS     PASS     7.8 s
+DESIGN    PASS    12.2 s
+BUILT     PASS     3.0 s
+total           2267.1 s
+wall            8862.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

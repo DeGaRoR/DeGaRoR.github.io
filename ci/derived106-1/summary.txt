@@ -1,0 +1,4 @@
+IN PROGRESS (branch side done; master side and the DERIVED rerun pending)
+Branch 6c4aa071b: GEN PASS (4/4 shards), SKINMAT PASS, CAGEFIT PASS, COMMITHYGIENE PASS, PARTS PASS, DESIGN PASS, BUILT PASS.
+DERIVED: 17 shards PASS; shard 8/18 NO VERDICT ("[spawn error] ETIMEDOUT after 1800000 ms", no GATE line; list:41 Super Petrel LS: ok was printed before the cut). Shard 17/18 (list:106) PASS.
+PAINT: not run - no such gate id in run_gates.js at 6c4aa071b or 8dec759d6 (WORKER-5's decision; with it the runner exits 2 and runs nothing)

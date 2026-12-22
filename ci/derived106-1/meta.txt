@@ -1,0 +1,12 @@
+JOB derived106-1 (helper of WORKER-5)
+branch ref: 6c4aa071b4a935d5c32409218f5d137c3a59316e (claude/planes-derived106)
+master:     8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master after fetch = same SHA; ancestor of branch ref: yes)
+nproc: 4   mem: 15 GB
+
+BRANCH SIDE
+worktree detached at 6c4aa071b; git rev-parse HEAD = 6c4aa071b4a935d5c32409218f5d137c3a59316e  -> OK
+build: node flyDiy/tools/build.js  (started Tue Dec 22 15:07:55 UTC 2026); exit 0; build id f1d03d488a27; NOT committed
+gates: cd flyDiy && node --max-old-space-size=6144 tools/run_gates.js --no-build --jobs=2 --verbose --only=DERIVED,SKINMAT,PARTS,GEN,CAGEFIT,DESIGN,BUILT,COMMITHYGIENE
+  start Tue Dec 22 15:08:01 UTC 2026
+  end   Tue Dec 22 17:35:52 UTC 2026
+  (PAINT dropped: no such gate id in run_gates.js - WORKER-5's decision)
