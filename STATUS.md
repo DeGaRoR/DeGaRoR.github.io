@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T06:13:47Z)
+# WORKER-3 status (2026-12-22T06:18:16Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1205,6 +1205,7 @@ QUEUE PLACES (WORKER-3, 06:10Z): box: a0-hp-3 (lines 20-25 + base); 2 labmenu-ba
   "FAIL tigermoth_2026-10 q: the aeroplane is cut off at the bottom edge": plane_shot kept the picture as tigermoth_2026-10_q_FAIL.png.
   "tigermoth_2026-10 close:300/15/3.2 ok 29.3 s, aeroplane 26.1 % of 1600x900".
   Both PNGs and the log are under ci/openfus-sel/ on claude/ci-results-openfus-sel.
+[06:18Z] * Garage: openfus5-bb DONE (side-run, 06:15-06:18Z), 677a626fd, no build. On the branch: BUGBATCH PASS, PARTS PASS, DESIGN PASS, EDBUGS PASS (40 rows, 0 red), GEAR PASS, BUILD PASS. "GATE PHONETAP: FAIL (2)" is NO VERDICT in fact (ENV): both its runs threw "page_rig: not on a real GPU: ANGLE (... SwiftShader driver)". PHONETAP needs a real GPU, and this cloud box has only SwiftShader; it needs the GPU box. With the -4 page (392d1499e's _cage_page5.js), --only ws006: "GATE BUGBATCH: FAIL", red as you expected. Each check's last 6 lines are in run.log on claude/ci-results-openfus5-bb.
 
 ## Running now
 a0-hp-3
@@ -1490,6 +1491,7 @@ a0-hp-3
 | openfus4-shots | 3211d7e8b | claude/ci-results-openfus4-shots |
 | openfus4-shots2 | 3211d7e8b | claude/ci-results-openfus4-shots2 |
 | openfus-sel | c288c1aa6 | claude/ci-results-openfus-sel |
+| openfus5-bb | 677a626fd | claude/ci-results-openfus5-bb |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
