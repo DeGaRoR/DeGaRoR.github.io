@@ -1,0 +1,13 @@
+RUNNING (partial log)
+TESTFIELD NO VERDICT (no section in the log: not run or cut)
+LABEND NO VERDICT (no section in the log: not run or cut)
+LINEUP NO VERDICT (no section in the log: not run or cut)
+ONEWAYLAND NO VERDICT (no section in the log: not run or cut)
+TAKEOFF NO VERDICT (no section in the log: not run or cut)
+UNIFY NO VERDICT (no section in the log: not run or cut)
+BUILT NO VERDICT (no section in the log: not run or cut)
+COMMITHYGIENE NO VERDICT (no section in the log: not run or cut)
+
+TOTALS: 0 PASS, 0 FAIL, 8 NO VERDICT, 0 SKIPPED (of 8)
+
+Log section lines:

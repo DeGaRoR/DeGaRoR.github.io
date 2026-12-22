@@ -1,0 +1,11 @@
+job: labend-6
+ref: c2725ff60e94b2fd788f7475a0780983c770c794
+HEAD (checked out, detached): c2725ff60e94b2fd788f7475a0780983c770c794
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T08:33:04Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  cd flyDiy && node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=TESTFIELD,LABEND,LINEUP,ONEWAYLAND,TAKEOFF,UNIFY,BUILT,COMMITHYGIENE
+runner: WORKER-10 (cloud), node only
