@@ -1,15 +1,10 @@
-DONE 2026-12-22T05:39:22Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is deform-cert-p.log, the runner's own output run.log.
+DONE 2026-12-22T05:39:22Z: command exit 0 (the tee's). NOTE (WORKER-10): BOTH FLEET runs were CUT by the job's own 'timeout 3600' (this VM, loaded: FLEET new ~03:45-04:45Z, FLEET base ~04:40-05:39Z) before their 'TOTAL ...' line, so fleetcert.js never wrote ../fleet_new.json nor ../fleet_base.json (it writes only at the end). The per-build lines printed up to the cut are in deform-cert-p.log. TAIL new and TAIL base ran whole.
+
+Sections:
 ### TAIL new
 ### TAIL base a295de805
 ### FLEET new
-92 (Test copy: Cub with the heads out (GATE COOL)): unsolved 0, held 0, over 1e6 N 0/380, largest 13 kN, 15.3 s
-93 (Test copy: Carbon Cub SS with the pod (GATE SKIS)): unsolved 0, held 0, over 1e6 N 0/417, largest 18 kN, 22.5 s
-94 (Test copy: Carbon Cub SS on skis (GATE SKIS)): unsolved 0, held 0, over 1e6 N 0/395, largest 18 kN, 23.0 s
-96 (Test copy: flying boat on the launch trailer (GATE TRAILER)): unsolved 0, held 0, over 1e6 N 0/565, largest 73 kN, 47.3 s
-3 (Test copy: Wilga-class host (the Sep corrected C172; GATE WILGAGEAR only - its other readers move to list:50 in ONE-CESSNA)): unsolved 0, held 0, over 1e6 N 0/467, largest 74 kN, 29.6 s
 ### FLEET base
-92 (Test copy: Cub with the heads out (GATE COOL)): unsolved 0, held 0, over 1e6 N 0/380, largest 13 kN, 13.8 s
-93 (Test copy: Carbon Cub SS with the pod (GATE SKIS)): unsolved 0, held 0, over 1e6 N 0/417, largest 18 kN, 19.8 s
-94 (Test copy: Carbon Cub SS on skis (GATE SKIS)): unsolved 0, held 0, over 1e6 N 0/395, largest 18 kN, 22.3 s
-96 (Test copy: flying boat on the launch trailer (GATE TRAILER)): unsolved 0, held 0, over 1e6 N 0/565, largest 73 kN, 34.5 s
-3 (Test copy: Wilga-class host (the Sep corrected C172; GATE WILGAGEAR only - its other readers move to list:50 in ONE-CESSNA)): unsolved 0, held 0, over 1e6 N 0/467, largest 43 kN, 25.0 s
+
+FLEET new: 78 build lines printed before the cut; FLEET base: 96 build lines printed before the cut.
+First run (restarted at 03:36Z after a container restart) kept as run1-cut-by-container-restart.log if present.
