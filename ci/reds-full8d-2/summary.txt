@@ -1,4 +1,4 @@
-reds-full8d-2: line 1/16 in 12:29:47
+reds-full8d-2: line 4/16 in 12:32:10
 reds-full8d-2 (* A0 REDS, the fresh full count of master): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master after hotfix 2, BUILT: no build); list full8d/reds-full8d-2.txt from claude/reds-full-jobs 3dfee2d61, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 1; never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -32,20 +32,20 @@ L03 CGBAND           PASS
 L03 LEAVES           PASS
 L03 SNOWMUDFX        PASS
 L03 ANIMOTION        PASS
-L04 SPAWNSEAT        NO VERDICT (CUT)
-L04 HONEST           NO VERDICT (CUT)
-L04 SCENEDETAIL      NO VERDICT (CUT)
-L04 FOG              NO VERDICT (CUT)
-L04 BACKGUARD        NO VERDICT (CUT)
-L04 SHOULDER         NO VERDICT (CUT)
-L04 BC7              NO VERDICT (CUT)
-L04 ECON             NO VERDICT (CUT)
-L04 CREWLOAD         NO VERDICT (CUT)
-L04 SIMWORKER-START  NO VERDICT (CUT)
-L04 STRIPSURF        NO VERDICT (CUT)
-L04 DESIGN           NO VERDICT (CUT)
-L04 PODEDITOR        NO VERDICT (CUT)
-L04 HEADING          NO VERDICT (CUT)
+L04 SPAWNSEAT        PASS
+L04 HONEST           PASS
+L04 SCENEDETAIL      PASS
+L04 FOG              PASS
+L04 BACKGUARD        PASS
+L04 SHOULDER         PASS
+L04 BC7              PASS
+L04 ECON             PASS
+L04 CREWLOAD         PASS
+L04 SIMWORKER-START  PASS
+L04 STRIPSURF        PASS
+L04 DESIGN           PASS
+L04 PODEDITOR        PASS
+L04 HEADING          PASS
 L05 MUDLADDER        not run yet
 L05 CONTRACTS        not run yet
 L05 PHONEBENCH       not run yet
@@ -91,6 +91,6 @@ line 16 (for n in 12 2 11 22 53 23 108 54; do echo "): not run yet
 
 == L02.log: ===== LINE 2/16 2026-12-22T12:28:04Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,PACKINPUTS,TOTEM,HANGARVIEW,PACE,LIVERYTEXT,PACECADENCE,ROUTES,PATCHBOUNDS,HYPOT,BOOMBOX,FADES,DAY,L -> ===== EXIT 0 2026-12-22T12:28:09Z
 == L03.log: ===== LINE 3/16 2026-12-22T12:28:12Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,DEPOSITCOST,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,SNOWMUDFX,ANIMOTION -> ===== EXIT 0 2026-12-22T12:29:03Z
-== L04.log: ===== LINE 4/16 2026-12-22T12:29:05Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,CREWLOAD,SIMWORKER-START,STRIPSURF,DESIGN,PODEDITOR,HEA -> Terminated
+== L04.log: ===== LINE 4/16 2026-12-22T12:29:50Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,CREWLOAD,SIMWORKER-START,STRIPSURF,DESIGN,PODEDITOR,HEA -> ===== EXIT 0 2026-12-22T12:32:10Z
 
-counts so far: PASS 28 / FAIL 0 / NO VERDICT 14
+counts so far: PASS 42 / FAIL 0 / NO VERDICT 0
