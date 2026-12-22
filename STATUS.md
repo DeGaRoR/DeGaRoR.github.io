@@ -1,10 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T18:25:10Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 8.36 7.32 6.78
+- State: ALIVE. Updated: 2026-12-22T18:35:31Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 8.59 11.31 9.46
 
 ## Running now (here)
-- deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, side by side, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 each (run_gates builds) -> claude/ci-results-deform-bt1-five
+- deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (run_gates builds). RUN 2 since 18:38Z, the sides ONE AFTER THE OTHER (card first, ~1.5 h each): run 1 ran them at once and the box ran out of memory at 18:30Z (DERIVED: 18 shards, a ~3.2 GB child per shard; two card children were killed), so run 1 is void (kept in run1_stopped/) -> claude/ci-results-deform-bt1-five
     SKIPPED-BROWSER both sides: BETA (boots the real garage through plane_shot.js = headless Chromium).
 - reds-ws189-k125 (* A0 REDS) ref=e766b0703: ksweep.sh K=1.25 x drift 1.0..2.0 under V7 -> claude/ci-results-reds-ws189-k125
 
@@ -15,6 +15,9 @@
 - deform-ws189-3 (CARD edcf26ae4 vs master; and its built-files branch, which I would have declined anyway): dropped before it started (Deform: OBSTACLE moved to REDS). Nothing pushed.
 - deform-benchtorn-gates-card (7116863e5): stopped 09:57Z at 0/15, superseded -> its branch says so. deform-benchtorn-gates-card2 (d551ddf01): dropped before it started (Deform 10:1xZ: superseded; the card battery comes later as a new job); no branch.
 - ninefl-1 (23073a516): replaced by ninefl-2 (* Pilot: its ref is out of date). Its branch holds only the stopped run 1.
+
+## OOM 18:30Z
+- deform-bt1-five run 1 (both sides at once: four DERIVED children of ~3.2 GB) ran the box out of memory; the kernel killed 2 of the card side's DERIVED children. Only that job was hit; it re-runs with its sides in sequence.
 
 ## Runner note 10:35Z: ORPHANS of cut gates
 - When run_gates cuts a gate at 1800 s it kills the gate but not that gate's --part children; they keep running with parent pid 1 and eat CPU (load ~15 on 4 cores).
