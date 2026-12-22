@@ -1,0 +1,37 @@
+=== SIMWORKER-FLOAT ===
+== THE START AS THE USER FLIES IT
+builds/pa18_floats_2026-10-23.json at SEA (go ok); the worker: {"phase":"live","reason":null,"live":true,"inline":null,"flights":1,"strays":0,"staleReady":0,"dead":null}
+  start: t 0.00 ROLL, cgPos 875.39,1.50,-3163.81, the drawn nodes' CG 875.39,1.50,-3163.81, gap 0.00 m
+  f100: t 1.67 ROLL, cgPos 875.17,1.15,-3164.07, the drawn nodes' CG 875.17,1.15,-3164.07, gap 0.00 m
+  f200: t 3.33 ROLL, cgPos 872.71,1.16,-3166.05, the drawn nodes' CG 872.71,1.16,-3166.05, gap 0.00 m
+  f300: t 5.00 ROLL, cgPos 867.34,1.15,-3170.98, the drawn nodes' CG 867.34,1.15,-3170.98, gap 0.00 m
+  f400: t 6.67 ROLL, cgPos 860.08,1.18,-3178.59, the drawn nodes' CG 860.08,1.18,-3178.59, gap 0.00 m
+  f500: t 8.33 ROLL, cgPos 851.02,1.23,-3187.62, the drawn nodes' CG 851.02,1.23,-3187.62, gap 0.00 m
+  f600: t 10.00 ROLL, cgPos 839.91,1.26,-3197.27, the drawn nodes' CG 839.91,1.26,-3197.27, gap 0.00 m
+PASS 1 WORKER: the flight is the worker's - live true, inline null, strays 0
+PASS 2 TIME: the page's sim.t ran 10.00 s over 600 frames (>= 9.00)
+PASS 3 MIRROR: the page's cgPos is the drawn pose's CG - the worst gap 0.00 m over 7 reads (<= 0.5)
+PASS 4 RUN: the aeroplane moved 48.77 m (> 5: the reads are of a flight, not of the start twice)
+  (superseded readies refused: 0; flights begun: 1)
+== THE RACE FORCED: the first init's ready held until a second flight began (Restart), then both released in order
+builds/pa18_floats_2026-10-23.json at SEA (go ok); the worker: {"phase":"live","reason":null,"live":true,"inline":null,"flights":2,"strays":0,"staleReady":1,"dead":null}; held 3 -> 5 messages, flights 1 -> 2
+  start: t 0.00 ROLL, cgPos 875.39,1.50,-3163.81, the drawn nodes' CG 875.39,1.50,-3163.81, gap 0.00 m
+  f100: t 1.67 ROLL, cgPos 875.17,1.15,-3164.07, the drawn nodes' CG 875.17,1.15,-3164.07, gap 0.00 m
+  f200: t 3.33 ROLL, cgPos 872.71,1.16,-3166.05, the drawn nodes' CG 872.71,1.16,-3166.05, gap 0.00 m
+  f300: t 5.00 ROLL, cgPos 867.34,1.15,-3170.98, the drawn nodes' CG 867.34,1.15,-3170.98, gap 0.00 m
+  f400: t 6.67 ROLL, cgPos 860.08,1.18,-3178.59, the drawn nodes' CG 860.08,1.18,-3178.59, gap 0.00 m
+  f500: t 8.33 ROLL, cgPos 851.02,1.23,-3187.62, the drawn nodes' CG 851.02,1.23,-3187.62, gap 0.00 m
+  f600: t 10.00 ROLL, cgPos 839.91,1.26,-3197.27, the drawn nodes' CG 839.91,1.26,-3197.27, gap 0.00 m
+PASS 1 WORKER: the flight is the worker's - live true, inline null, strays 0
+PASS 2 TIME: the page's sim.t ran 10.00 s over 600 frames (>= 9.00)
+PASS 3 MIRROR: the page's cgPos is the drawn pose's CG - the worst gap 0.00 m over 7 reads (<= 0.5)
+PASS 4 RUN: the aeroplane moved 48.77 m (> 5: the reads are of a flight, not of the start twice)
+  (superseded readies refused: 1; flights begun: 2)
+PASS 5 RACE: the crossing happened and the stale ready was refused - 5 messages held over 1 -> 2 flights, 1 refused (>= 1)
+GATE SIMWORKER-FLOAT: PASS
+
+──────── summary ────────
+SIMWORKER-FLOAT PASS   598.5 s
+total            598.5 s
+
+BATTERY: PASS
