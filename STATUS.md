@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T15:00:21Z (UTC)
+- updated: 2026-12-22T15:04:13Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: nine64-c attempt 4 (* Pilot), 2 jobs; openfus-touch-m reruns (INSTANTREL, DMGGEAR, CLOUD)
-- last progress: 15:00Z nine64-c: 33/36 jobs done · running PILOTMATRIX 1153 s;  ws109tr-m:  ws109tr-b: ; openfus-touch-m reruns: ##### RERUN DMGGEAR alone, --jobs=1, tim
+- last progress: 15:04Z nine64-c: 33/36 jobs done · running PILOTMATRIX 1364 s;  ws109tr-m:  ws109tr-b: EXIT CODE exit 0; openfus-touch-m reruns: ##### RERUN DMGGEAR alone, --jobs=1, tim
 - queue: 
 
 ## With helpers / alongside
