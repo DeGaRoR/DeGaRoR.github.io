@@ -594,6 +594,11 @@
       <button id="fbName" type="button" aria-haspopup="true" aria-expanded="false"
               title="This aeroplane — save, load, import, export">unsaved</button>
       <div id="edShelf" role="menu" hidden>
+        <!-- LAB-MENU (the user 22 Dec: "In the lab, the test flight option should also be the first option under the plane icon"):
+             the Lab's Test flight, hidden by its markup (the full game never shows it); app.js shows it and wires it to the
+             menu's line's own ask (phoneFlyAsk) where the profile flies to the test field -->
+        <button id="gTestFly" type="button" hidden
+                title="Take this aeroplane to the test field">test flight</button>
         <button id="gSave"  title="Save over this aeroplane">save</button>
         <button id="gSaveAs" title="Save as a new aeroplane">save as</button>
         <button id="gNew"

@@ -20558,7 +20558,7 @@
     // editor does not belong there"), with the WORLD rail's own switch (F9)
     // G2890 (the user's names, 2026-10-11): the SCENERY editor = this premises editor (roads, strips, polygons, zones, sites);
     // the WORLD editor = the right-hand rail of the ground's art (textures, terrain types, vegetation - F9)
-    { k: 'world', label: 'editors', title: 'The scenery editor and the world editor', head: 'scenery & world editors', sub: 'the scenery editor; the world editor (F9)' },
+    { k: 'world', label: 'editors', title: 'The mission editor, the scenery editor and the world editor', head: 'mission, scenery & world editors', sub: 'the mission editor; the scenery editor; the world editor (F9)' },
     // G620: THE FLIGHT LOG - the recording's state, save log, the previous session
     { k: 'log', label: 'flight log', title: 'The flight recorder', head: 'flight log', sub: 'save this session, or the one before' },
     { k: 'sound', label: 'sound', title: 'The volumes, the headset, the music', sub: 'the volumes, the headset, the music in flight' },   // G1600
@@ -21350,6 +21350,14 @@
     },
     // G387: WORLD - the premises editor over the flight scene
     world(body) {
+      // LAB-MENU (the user 22 Dec: "Put the mission editor under the dev tab in the menu options for now"): THE MISSION EDITOR,
+      // the main menu's old row - a light page of its own (tools/mission_editor.html: the game is left, not loaded; its
+      // "<- The game" comes back). The work is saved first, as the menu's Main menu does
+      flRow(body, 'the mission editor');
+      flNote(body, 'Write the game: contracts, projects, club events - then try them on the test career. The game is left for its own page.');
+      { const b = document.createElement('button'); b.className = 'pill'; b.dataset.dev = 'missions'; b.textContent = 'open the mission editor';
+        b.onclick = () => { try { if (window.UPDATE_NOW && window.UPDATE_NOW.saveAll) window.UPDATE_NOW.saveAll(); } catch (e) {} try { location.href = 'tools/mission_editor.html'; } catch (e) {} };
+        body.appendChild(b); }
       // THE MAP (G434.3) is SKY & WORLD > ground & map's since G760 (GFX.mountWorld), where the player looks for it
       // THE WORLD RAIL (G582, F9): the world's art - layers, ground sets, recolours, filtering, biomes, cliffs
       const WR = window.WORLD_RAIL, wrEl = document.getElementById('wrRail');
@@ -22840,7 +22848,7 @@
     ['sound', () => 'Sound', () => true],
     // G3527: the cards the player has dragged (card_drag.js), all back where the game puts them - shown once one has moved
     ['cards', () => 'Cards back in place', () => !!(window.FLYDIY_DRAG && window.FLYDIY_DRAG.keys().length)],
-    ['main', () => 'Main menu', () => true, ''],
+    ['main', () => 'Main menu', () => !window.FLYDIY_LAB_SITE, ''],   // (LAB-MENU: the Lab's own address is the Lab alone - no menu to go back to)
   ];
   // the rows: the table above, and the added ones each before its `before` (default: Main menu)
   function gmRows() {
@@ -23080,6 +23088,11 @@
     const row = $('pqFlyRow'), b = $('pqFly'), ok = $('phFlyOk');
     if (row && b) { b.onclick = () => phoneFlyAsk(); row.hidden = false; }
     if (ok) ok.onclick = () => phoneFlyNote(null);
+    // LAB-MENU (the user 22 Dec: "In the lab, the test flight option should also be the first option under the plane
+    // icon"): the plane's shelf (garage.js, the name's menu) opens on Test flight - the same ask (the shelf closes itself
+    // on any of its buttons; floats on: the reason said)
+    const tf = $('gTestFly');
+    if (tf) { tf.onclick = () => phoneFlyAsk(); tf.hidden = false; }
   } catch (e) { console.warn('flyDiy: the plaque test flight -', e && e.message); }
 
   // ---- G3643-G3649 THE FLIGHT LAYOUT (the user's 25 Oct mockup and answers) ---------------------------------------------

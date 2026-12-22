@@ -423,7 +423,13 @@ C.missionPackUse(mk({ jobs: 'none' }));
 // ---- 18 THE MISSION EDITOR HAS A WAY IN, A WAY BACK AND A WAY TO TRY (the user 22 Nov: "there should be an in-game path") ----
 function editorRows() {
   const WEL = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'welcome.js'), 'utf8'), ED = fs.readFileSync(path.join(T, 'mission_editor.html'), 'utf8'), APP = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
-  ok(/row\('missions', '[^']+', 'Mission editor', '[^']+', '',\s+\(\) => \{ try \{ location\.href = 'tools\/mission_editor\.html'; \}/.test(WEL), '18 the start menu has a "Mission editor" row that opens the editor (a light page: the game is left, not loaded)');
+  // RE-PINNED 22 Dec (LAB-MENU; the user: "Put the mission editor under the dev tab in the menu options for now pls"): the start
+  // menu's row left by ruling (the menu is Lab / Sandbox / Story / Settings); the way in is kept, twice - the menu's Settings
+  // carries a developer line, and the options' DEV tab (the editors' section) a button - both opening the same light page
+  ok(!/row\('missions'/.test(WEL) && /me\.onclick = \(\) => \{ try \{ location\.href = 'tools\/mission_editor\.html'; \} catch \(e\) \{\} \};/.test(WEL) && /dataset\.act = 'missions'/.test(WEL),
+    '18 the menu\'s Settings has a "Mission editor" developer line that opens the editor (a light page: the game is left, not loaded); no start-menu row any more');
+  ok(/b\.dataset\.dev = 'missions'; b\.textContent = 'open the mission editor';/.test(APP) && /try \{ location\.href = 'tools\/mission_editor\.html'; \} catch \(e\) \{\} \};\n        body\.appendChild\(b\); \}/.test(APP),
+    '18 ...and the options\' DEV tab (the editors\' section) has an "open the mission editor" button, the work saved first');
   ok(/<a class="btn ghost" id="bGame" href="\.\.\/index\.html"/.test(ED), '18 the editor has a way back to the game');
   ok(/\$\('bStory'\)\.onclick = \(\) => fetch\('\.\.\/src\/missions\/story\.json'\)/.test(ED), '18 ...opens the story pack with one button');
   ok(/window\.open\('\.\.\/index\.html\?career=1&pack=draft', '_blank'\)/.test(ED), '18 ...and tries the pack being written in the game, on the TEST career (never a player\'s own)');
