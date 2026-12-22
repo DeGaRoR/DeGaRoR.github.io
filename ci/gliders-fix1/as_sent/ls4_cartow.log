@@ -1,0 +1,17 @@
+/tmp/claude-0/s/667929134728/scratchpad/gl_gliders-fix1/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/gl_gliders-fix1/flyDiy/tools/flight_core.js was built from other sources (body-sha256 95a7e78978130e6d, its src/core now 919d0542b267a211) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/667929134728/scratchpad/gl_gliders-fix1/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/claude-0/s/667929134728/scratchpad/gl_gliders-fix1/flyDiy/tools/flight_core.js:74509:47
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/gl_gliders-fix1/flyDiy/tools/flight_core.js:74510:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.23.5

@@ -1,0 +1,1 @@
+{"key":"builds/archaeopteryx_2026-11-10.json","error":"STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/gl_gliders-fix1/flyDiy/tools/flight_core.js was built from other sources (body-sha256 95a7e78978130e6d, its src/core now 919d0542b267a211) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)"}

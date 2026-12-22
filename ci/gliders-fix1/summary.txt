@@ -1,0 +1,2 @@
+NO VERDICT (as sent, no build): every run refused with STALE CORE - 17fccfe2a's committed tools/flight_core.js (body-sha256 95a7e78978130e6d) was built from other sources than its src/core (919d0542b267a211). The as-sent stdout and logs are in as_sent/.
+WORKER-5 is running it again with node tools/build.js in the throwaway worktree first (never committed); that run's stdout will be summary.txt here, its logs beside it.

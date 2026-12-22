@@ -1,0 +1,22 @@
+START 19:58:30 17fccfe2ae
+archae self rc=1
+{"key":"builds/archaeopteryx_2026-11-10.json","error":"STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/gl_gliders-fix1/flyDiy/tools/flight_core.js was built from other sources (body-sha256 95a7e78978130e6d, its src/core now 919d0542b267a211) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)"}
+== ls4 cartow rc=1
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/gl_gliders-fix1/flyDiy/tools/flight_core.js was built from other sources (body-sha256 95a7e78978130e6d, its src/core now 919d0542b267a211) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+== ls4 winch rc=1
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/gl_gliders-fix1/flyDiy/tools/flight_core.js was built from other sources (body-sha256 95a7e78978130e6d, its src/core now 919d0542b267a211) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+== ls4 push rc=1
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/gl_gliders-fix1/flyDiy/tools/flight_core.js was built from other sources (body-sha256 95a7e78978130e6d, its src/core now 919d0542b267a211) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+== archae cartow rc=1
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/gl_gliders-fix1/flyDiy/tools/flight_core.js was built from other sources (body-sha256 95a7e78978130e6d, its src/core now 919d0542b267a211) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+== archae winch rc=1
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/gl_gliders-fix1/flyDiy/tools/flight_core.js was built from other sources (body-sha256 95a7e78978130e6d, its src/core now 919d0542b267a211) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+== archae push rc=1
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/gl_gliders-fix1/flyDiy/tools/flight_core.js was built from other sources (body-sha256 95a7e78978130e6d, its src/core now 919d0542b267a211) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+REPRO-END 19:58:39
