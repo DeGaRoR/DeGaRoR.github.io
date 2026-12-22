@@ -5,7 +5,7 @@ PAVEMENT      p36-2 PENDING | road-side(sidelate-1 br) PASS | sidecap-1 FAIL | s
 STRIPINC      p36-2 PENDING | road-side(sidelate-1 br) PASS | sidecap-1 not run | sidecap-3 not run | master(sidelate-1 br) PASS
 CONTACT       p36-2 PENDING | road-side(sidelate-1 br) FAIL | sidecap-1 FAIL | sidecap-3 FAIL | master(sidelate-1 br) FAIL
 TERRAINMATCH  p36-2 PENDING | road-side(sidelate-1 br) FAIL | sidecap-1 FAIL | sidecap-3 FAIL | master(sidelate-1 br) FAIL
-PATCHBOUNDS   p36-2 PENDING | road-side(sidelate-1 br) PASS | sidecap-1 PASS | sidecap-3 not run | master(sidelate-1 br) PASS
+PATCHBOUNDS   p36-2 PASS | road-side(sidelate-1 br) PASS | sidecap-1 PASS | sidecap-3 not run | master(sidelate-1 br) PASS
 WORLDRENDER   p36-2 PENDING | road-side(sidelate-1 br) PASS | sidecap-1 PASS | sidecap-3 not run | master(sidelate-1 br) PASS
 COMMITHYGIENE p36-2 PENDING | road-side(sidelate-1 br) PASS | sidecap-1 PASS | sidecap-3 not run | master(sidelate-1 br) PASS
 BUILT         p36-2 PENDING | road-side(sidelate-1 br) PASS | sidecap-1 PASS | sidecap-3 not run | master(sidelate-1 br) PASS
@@ -13,4 +13,4 @@ PATCHWORKER   p36-2 PENDING | road-side(sidelate-1 br) PASS | sidecap-1 not run 
 
 rows red on p36-2 but on no road-side tip: none so far
 
-totals (p36-2): 9 PENDING; RUNNING
+totals (p36-2): 8 PENDING, 1 PASS; RUNNING

@@ -3,3 +3,27 @@ tools/flight_core.js (5228.3 KB), index.html (21241.5 KB), dev.html (153.2 KB), 
 ===== build exit 0
 ===== gates START 2026-12-22T17:03:30Z
 [run_gates] 0/8 jobs done · running STRIPINC 30 s, TERRAINMATCH 30 s
+[run_gates] 0/8 jobs done · running STRIPINC 60 s, TERRAINMATCH 60 s
+[run_gates] 0/8 jobs done · running STRIPINC 90 s, TERRAINMATCH 90 s
+[run_gates] 0/8 jobs done · running STRIPINC 120 s, TERRAINMATCH 120 s
+[run_gates] 0/8 jobs done · running STRIPINC 150 s, TERRAINMATCH 150 s
+[run_gates] 0/8 jobs done · running STRIPINC 180 s, TERRAINMATCH 180 s
+[run_gates] 0/8 jobs done · running STRIPINC 210 s, TERRAINMATCH 210 s
+[run_gates] 0/8 jobs done · running STRIPINC 240 s, TERRAINMATCH 240 s
+[run_gates] 0/8 jobs done · running STRIPINC 270 s, TERRAINMATCH 270 s
+[run_gates] 0/8 jobs done · running STRIPINC 300 s, TERRAINMATCH 300 s
+[run_gates] 0/8 jobs done · running STRIPINC 330 s, TERRAINMATCH 330 s
+[run_gates] 0/8 jobs done · running STRIPINC 360 s, TERRAINMATCH 360 s
+[run_gates] 0/8 jobs done · running STRIPINC 390 s, TERRAINMATCH 390 s
+[run_gates] 0/8 jobs done · running STRIPINC 420 s, TERRAINMATCH 420 s
+[run_gates] 0/8 jobs done · running STRIPINC 450 s, TERRAINMATCH 450 s
+[run_gates] 0/8 jobs done · running STRIPINC 480 s, TERRAINMATCH 480 s
+[run_gates] 0/8 jobs done · running STRIPINC 510 s, TERRAINMATCH 510 s
+[run_gates] 0/8 jobs done · running STRIPINC 541 s, TERRAINMATCH 541 s
+[run_gates] 0/8 jobs done · running STRIPINC 571 s, TERRAINMATCH 571 s
+[run_gates] 0/8 jobs done · running STRIPINC 601 s, TERRAINMATCH 601 s
+=== PATCHBOUNDS ===
+PASS 889 exact Float64 bounds comparisons against bundled three; cache reuse, patch replacement, order, geometry unchanged
+PASS warm grid vertex reads 27 vs 67500 full walk
+PASS background cap; unchanged forced, explicit-nMax and cheap-quadrant limits
+GATE PATCHBOUNDS: PASS
