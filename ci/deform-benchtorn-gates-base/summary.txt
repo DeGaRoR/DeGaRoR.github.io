@@ -1,4 +1,8 @@
 DONE 2026-12-22T11:37:22Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+deform-benchtorn-gates-base: master 8dec759d6 (the base side for claude/ready/deform-benchtorn-1), [build] uncommitted, run_gates --jobs=2, 14 gates; gates.log is the battery's own output (the whole of it), run.log the runner's.
+SKIPPED-TIMING: DMGCERTCOST (a cost gate: a wall-clock ceiling + a headless-Chromium part), not run.
+Wall-clock rows: ACCEPT and DMGCERT each carry one (ms < 50); both PASS here.
+DMGDRIVE: NO VERDICT. run_gates cut it at 1800.1 s (its summary line says 'FAIL 1800.1 s', and that is a timeout, not the gate's verdict: no GATE DMGDRIVE line). Its section shows only 'ok' rows up to the cut. Two of its --part children (petrel strike, floats mount) were still running after the cut, orphaned; WORKER-10 stopped them at ~10:34Z. The machine was loaded (~15 on 4 cores).
 ACCEPT PASS
 DMGCERT PASS
 DMGCOMPOSITE PASS
@@ -27,3 +31,19 @@ TOTALS: 12 PASS, 1 FAIL, 1 NO VERDICT, 0 SKIPPED (of 14)
 Log section lines:
 ### SKIPPED-TIMING: DMGCERTCOST (as on the card side)
 ### command exit 0
+
+
+== the GATE lines in gates.log ==
+GATE LIGHTWING: PASS
+GATE RODROW: PASS
+GATE ULTRALIGHT: PASS
+GATE SAILPLANE: PASS
+GATE DMGCERT: PASS
+GATE WILGAGEAR: PASS
+GATE DMGCOMPOSITE: PASS
+GATE COMMITHYGIENE: PASS
+GATE BENCH: PASS
+GATE PHYSPAGES: PASS
+GATE ACCEPT: PASS
+GATE POD: PASS
+GATE ENGCONFIG: FAIL
