@@ -1,0 +1,4 @@
+IN PROGRESS (partial, pushed at the one-hour mark, 2026-12-22T05:32:43Z) roster-cards P1 @ c2fcd207 (built 1fc2ae74cc57)
+progress: [run_gates] 4/44 jobs done · running COOL 99 s, CESSNAVREF/0 3 s
+Finished so far (in run order): DMGGEAR (~30 min alone), DMGSCAR (~19 min), DMGOCCUPANT (~6.5 min), BRAKEDRAW.
+run_gates prints each gate's output (and its GATE line) only at the end of the run, so no verdicts yet.

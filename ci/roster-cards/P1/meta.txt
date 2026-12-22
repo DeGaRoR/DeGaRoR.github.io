@@ -1,0 +1,13 @@
+job: roster-cards P1
+ref SHA: c2fcd20742ca18be496735bf44a4b111f350b0b6 (claude/baron-roster-wip)
+worktree HEAD: c2fcd20742ca18be496735bf44a4b111f350b0b6 (HEAD check: OK, equal)
+origin/master SHA: b9fafbf677f9fcfe2038fc0f3a1dc6038607798a
+build: node flyDiy/tools/build.js (uncommitted) -> build 1fc2ae74cc57 (496 named inputs), syntax OK
+UTC start: 2026-12-22T04:35:08Z (build), gates started 2026-12-22T04:35:21Z
+UTC end: RUNNING
+nproc: 4
+node: v22.24.0
+browser check: every gate file grepped for chromium/playwright/puppeteer/remote-debugging/page_rig/soft_still; the only hit (CREWSEATS) is a comment, so all 38 are node gates
+command (from the worktree's repo root):
+  node flyDiy/tools/build.js
+  node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=ACCEPT,AIDS,ALTIPORT,APSMOOTH,AUDIOENG,BENCH,BENCHREPORT,BOATLAB,BRAKEDRAW,BUILT,CANDIDATES,CESSNAVREF,CLIP,COMMITHYGIENE,CONTRACTS,COOL,CREWSEATS,CTXRESTORE,DASH,DESIGNCHECK,DESIGNSIM,DMGCERT,DMGFPS,DMGGEAR,DMGHEAL,DMGINST,DMGINTEGRITY,DMGMEMBERS,DMGOCCUPANT,DMGPAGEW,DMGPOD,DMGSCAR,DMGSCUFF,DMGSKIN,DMGUPLOAD,DMGWRECK,ECON,ENGCONFIG
