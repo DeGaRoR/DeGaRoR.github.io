@@ -19,6 +19,7 @@ LINE 07 exit 0, 155 s | 14 GATE lines, 0 FAIL
 LINE 08/26 start 10:30:03, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLOVER,WEIGHT,CITYHOST,ENGDRAWN,METKIT,NEWPLANE,HINGE,DMGPOD,BRAKEDRAW,MAPBAKE,DMGMEMBERS,DMGSKINGPU,SCENERYED,SPECFIX
 LINE 08 exit 1, 616 s | 14 GATE lines, 1 FAIL
 LINE 09/26 start 10:40:22, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BIPLANE,COVERGROW,DMGSKIN,AUDIOENG,TESTFIELD,ENGTORQUE,DMGPLOUGH,POD,DMGFLOATTO,CANDIDATES,KTX2,AUDIO,OBSTACLE,PILOTACT
+LINE 09 exit 1, 1912 s | 14 GATE lines, 2 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -282,20 +283,23 @@ LINE 09/26 start 10:40:22, from flyDiy/: node tools/run_gates_long.js --no-build
   SCENERYED        FAIL       line 08: GATE SCENERYED: FAIL (1)
         ! 20b ...and with Metlakatla put back under 2500 ms (4155 ms, 442 plots; 3.95 s before G3081 on the flight world)
   SPECFIX          PASS       line 08: GATE SPECFIX: PASS
-  BIPLANE          RUNNING    (line 09)
-  COVERGROW        RUNNING    (line 09)
-  DMGSKIN          RUNNING    (line 09)
-  AUDIOENG         RUNNING    (line 09)
-  TESTFIELD        RUNNING    (line 09)
-  ENGTORQUE        RUNNING    (line 09)
-  DMGPLOUGH        RUNNING    (line 09)
-  POD              RUNNING    (line 09)
-  DMGFLOATTO       RUNNING    (line 09)
-  CANDIDATES       RUNNING    (line 09)
-  KTX2             RUNNING    (line 09)
-  AUDIO            RUNNING    (line 09)
-  OBSTACLE         RUNNING    (line 09)
-  PILOTACT         RUNNING    (line 09)
+  BIPLANE          PASS       line 09: GATE BIPLANE: PASS
+  COVERGROW        PASS       line 09: GATE COVERGROW: PASS
+  DMGSKIN          PASS       line 09: GATE DMGSKIN: PASS
+  AUDIOENG         PASS       line 09: GATE AUDIOENG: PASS
+  TESTFIELD        PASS       line 09: GATE TESTFIELD: PASS
+  ENGTORQUE        PASS       line 09: GATE ENGTORQUE: PASS
+  DMGPLOUGH        PASS       line 09: GATE DMGPLOUGH: PASS
+  POD              FAIL       line 09: GATE POD: FAIL
+        FAIL floats: pod off, the whole def is the base's bytes (c3cf46f1:181090)
+        FAIL floats: pod off, the shakedown sheet is the base's bytes (eacab22e:9943)
+  DMGFLOATTO       PASS       line 09: GATE DMGFLOATTO: PASS
+  CANDIDATES       PASS       line 09: GATE CANDIDATES: PASS
+  KTX2             PASS       line 09: GATE KTX2: PASS
+  AUDIO            PASS       line 09: GATE AUDIO: PASS
+  OBSTACLE         FAIL       line 09: GATE OBSTACLE: FAIL
+        FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+  PILOTACT         PASS       line 09: GATE PILOTACT: PASS
   TRAILER          NOT RUN YET (line 10)
   WIPLINE          NOT RUN YET (line 10)
   DMGCOMPOSITE     NOT RUN YET (line 10)
@@ -336,4 +340,4 @@ LINE 09/26 start 10:40:22, from flyDiy/: node tools/run_gates_long.js --no-build
   OPENORDER        NOT RUN YET (line 24)
   DMGDETERMINISM   NOT RUN YET (line 25)
 
-SO FAR: PASS 69 / FAIL 1 / NO VERDICT 0
+SO FAR: PASS 81 / FAIL 3 / NO VERDICT 0
