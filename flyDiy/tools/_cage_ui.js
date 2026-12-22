@@ -1857,6 +1857,18 @@ let RELEASE = false;
 // (_cage_energy's handshake calls it, after the hand is off the sliders)
 let CG_ONLY = false;
 function buildCg() { CG_ONLY = true; try { build(); } finally { CG_ONLY = false; } }
+// EDIT-LOCAL (22 Dec 2026): A PICK MADE OUTSIDE THE ROWS - the instruments' list (a dial ticked, a tier, the units): a
+// release, as a row's pick is (mkRow pick), with the layers named run as well - they read state no P key holds (the
+// panel's list), so no record can say they moved; name every layer that reads that state AND what it feeds (a forced
+// layer adds no edges). `CAGE_UI.pickFast = false`: the whole build.
+function buildPick(force) {
+  const U = window.CAGE_UI;
+  if (!U || U.pickFast === false) { build(); return; }
+  const rf0 = U.releaseForce;
+  if (force && force.length) U.releaseForce = (Array.isArray(rf0) ? rf0 : []).concat(force);
+  geBegin(); RELEASE = true;
+  try { build(); } finally { RELEASE = false; U.releaseForce = rf0; geEnd('pick', 'instruments'); }
+}
 function dragSettleSoon() {
   if (DRAG_T) clearTimeout(DRAG_T);
   DRAG_T = setTimeout(() => { DRAG_T = null; geBegin(); try { dragSettle(); } finally { geEnd('pause'); } }, (window.CAGE_UI && window.CAGE_UI.dragSettleMs) || 350);
@@ -6897,7 +6909,7 @@ if (typeof ResizeObserver !== 'undefined')
 if (PAGE.defaultStep && $('step')) $('step').value = PAGE.defaultStep;
 anchorSize();                              // the page opens at its ×1
 syncSliders();
-window.CAGE_UI = { P, build, buildCg, releaseFlush: releaseFlushAll, sliceFlush, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, reg: () => decReg(),   // G318: the tape reads it
+window.CAGE_UI = { P, build, buildCg, buildPick, releaseFlush: releaseFlushAll, sliceFlush, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, reg: () => decReg(),   // G318: the tape reads it
   preview: PREVIEW,                      // G1442: the drag previews (n, the last plan)
   budget: BUDGET,                        // PERF-SLIDERS: the drag budget (held / rests / live ticks, each row's timed preview)
   release: RELEASE_INFO,                 // G1451: the releases (n run partially, whole, the last one's plan)

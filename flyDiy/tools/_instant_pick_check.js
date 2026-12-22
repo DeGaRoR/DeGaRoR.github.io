@@ -26,7 +26,7 @@ const WANT = opt('builds', 'cub,dc3,cessna,pc6').split(',');
 const SHD = require('./_shard.js');
 const ALL = argv.includes('--all'), MAX = +opt('max', 400);
 const ONLY = opt('only', null) ? opt('only').split(',') : null;
-const DEFAULT_ROWS = ['gearRetract', 'gearFold', 'gearTri', 'paxWinN', 'gearType', 'gearFloats'];
+const DEFAULT_ROWS = ['gearRetract', 'gearFold', 'gearTri', 'paxWinN', 'gearType', 'gearFloats', 'dial'];
 const log = s => console.log('  ' + s);
 const SETTLE = +opt('settle', 1500);
 const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), 'utf8').match(/const FP = `([\s\S]*?)`;\n/)[1];
@@ -68,8 +68,13 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
         else if (e.type === 'text' && e.className === 'v' && e.previousElementSibling && e.nextElementSibling &&
                  e.previousElementSibling.tagName === 'BUTTON' && e.nextElementSibling.tagName === 'BUTTON') { if (vis(e)) out.push({ k, kind: 'step' }); }
       }
+      // the instruments' list (_cage_panel.js: a dial's box commits through CAGE_UI.buildPick): one pseudo-row
+      if (W.CAGE_PANEL && W.CAGE_PANEL.panel) { try { W.CAGE_PANEL.panel(); } catch (e) {} if (dialBox()) out.push({ k: 'dial', kind: 'dial' }); }
       return out;
     };
+    const dialFold = () => [...D.querySelectorAll('details[data-g="instruments"] details')].find(d => /^dials/.test(((d.querySelector('summary') || {}).textContent) || ''));
+    const dialBox = name => { const f = dialFold(); if (!f) return null; const cbs = [...f.querySelectorAll('input[type=checkbox]')];
+      return name ? cbs.find(c => c.parentElement && c.parentElement.firstChild && c.parentElement.firstChild.textContent === name) : cbs.find(c => !c.checked); };
     let rows = rowsNow();
     const want = ONLY || (ALL ? null : DEFAULT_ROWS);
     if (want) rows = rows.filter(r => want.includes(r.k));
@@ -78,9 +83,11 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     // one pick, the player's way; returns a function that picks it back
     const pickOnce = r => {
       const e = D.getElementById('p_' + r.k);
-      if (!vis(e)) return null;
+      if (r.kind !== 'dial' && !vis(e)) return null;
       if (r.kind === 'select') { const i0 = e.selectedIndex, n = e.options.length; e.selectedIndex = (i0 + 1) % n; e.dispatchEvent(new Ev('change'));
         return () => { const e2 = D.getElementById('p_' + r.k); if (!e2) return; e2.selectedIndex = i0; e2.dispatchEvent(new Ev('change')); }; }
+      if (r.kind === 'dial') { const c = dialBox(); if (!c) return null; const name = c.parentElement.firstChild.textContent; c.click();
+        return () => { const c2 = dialBox(name); if (c2) c2.click(); }; }
       if (r.kind === 'check') { e.click(); return () => { const e2 = D.getElementById('p_' + r.k); if (e2) e2.click(); }; }
       const bm = e.previousElementSibling, bp = e.nextElementSibling, v0 = e.value;
       bp.click(); let back = bm;

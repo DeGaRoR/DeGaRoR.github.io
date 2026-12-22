@@ -331,6 +331,7 @@ function seed() {
 // ---------------------------------------------------------------------------
 // COMMIT — the spec is the owner
 // ---------------------------------------------------------------------------
+const PICK_LAYERS = ['crew', 'eng', 'access', 'light', 'energy'];   // EDIT-LOCAL: who reads the list, and what they feed
 function commit() {
   savePrefs();
   if (!inGame()) {                       // the bench: redraw the dash's dials
@@ -345,7 +346,13 @@ function commit() {
   // THE DASH REDRAWS ITS DIALS (the crew layer draws the resolved list
   // during the editor's build, not on a spec update — the tanks relayout
   // themselves, a dial is part of the cage's own post chain)
-  if (window.CAGE_UI && window.CAGE_UI.build) try { window.CAGE_UI.build(); } catch (e) {}
+  // EDIT-LOCAL (22 Dec 2026, the user: "the time to add/remove instruments is also painful"): as a release - the layers
+  // that read the list (the crew's dash, the panel, the engine bay's battery, the access plates' systems, the light
+  // switches) and what they feed (the crew > the light, the energy; the engine > the access, the energy); the sheet,
+  // the wing, the gear, the tail kept. GATE INSTANTPICK's dial row. (CAGE_UI.buildPick absent: the whole build)
+  const U = window.CAGE_UI;
+  if (U && U.buildPick) try { U.buildPick(PICK_LAYERS); } catch (e) {}
+  else if (U && U.build) try { U.build(); } catch (e) {}
 }
 // an edit to the list, the electrics or the radios makes the fit CUSTOM with
 // every field explicit — the tier is a preset, not a live rule; a tier pick
