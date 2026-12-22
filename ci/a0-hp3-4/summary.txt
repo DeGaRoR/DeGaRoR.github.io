@@ -1,4 +1,4 @@
-a0-hp3-4: line 8/26 in 10:14:52
+a0-hp3-4: line 9/26 in 10:32:58
 a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -76,20 +76,20 @@ L08 MUDDEPOSIT       PASS
 L08 HULL             PASS
 L08 POSEBACK         2x the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline / PASS
 L08 DASH             PASS
-L09 AIDS             not run yet
-L09 FLIGHTQ          not run yet
-L09 WHEELSIZE        not run yet
-L09 PILOTCANFLY      not run yet
-L09 HOTHIGH          not run yet
-L09 PREMISES         not run yet
-L09 SKIS             not run yet
-L09 BENCH            not run yet
-L09 SOFTGROUND       not run yet
-L09 TAILSKIN         not run yet
-L09 WATERDAMP        not run yet
-L09 STAGES           not run yet
-L09 FENCES           not run yet
-L09 DMGTYRE          not run yet
+L09 AIDS             PASS
+L09 FLIGHTQ          FAIL (1)
+L09 WHEELSIZE        PASS
+L09 PILOTCANFLY      PASS
+L09 HOTHIGH          PASS
+L09 PREMISES         PASS
+L09 SKIS             FAIL (2)
+L09 BENCH            FAIL
+L09 SOFTGROUND       PASS
+L09 TAILSKIN         PASS
+L09 WATERDAMP        PASS
+L09 STAGES           PASS
+L09 FENCES           PASS
+L09 DMGTYRE          FAIL (5)
 L10 BOATLAB          not run yet
 L10 GPSFACE          not run yet
 L10 WATERTANK        not run yet
@@ -145,5 +145,19 @@ note: LODS, POSEBACK print two GATE lines, one of information and one "PASS", no
         FAIL   jodel_2026-09-20_corrected: the wing loading, computed, in 8842 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
         FAIL   cessna172r_2026-11-08: the bench check in 6599 ms (<= 6000)
         FAIL   cessna172r_2026-11-08: the wing loading, computed, in 11406 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+== L09.log: ===== LINE 9/26 2026-12-22T10:14:56Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AIDS,FLIGHTQ,WHEELSIZE,PILOTCANFLY,HOTHIGH,PREMISES,SKIS,BENCH,SOFTGROUND,TAILSKIN,WATERDAMP,STAGES,FENCES,DMGTYRE -> ===== EXIT 1 2026-12-22T10:32:58Z
+  FLIGHTQ FAIL rows, word for word:
+        FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+  SKIS FAIL rows, word for word:
+        FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def 2338b1dd0e7f, sheet 9e05ebe66589, 300 steps 9d2f1c78cee2 (base 1b8b082ca142 / bfa893daf0b2 / c1aa54fbe235)
+        FAIL bugReports/cessnaFloatsWOrks.json: def d007f378c201, sheet cf274d3c334c, 300 steps 84d8e4a015f8 (base 004b4254bf71 / fd0001818b08 / 07309e738d67)
+  BENCH FAIL rows, word for word:
+        FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 10; now 10, 11)
+  DMGTYRE FAIL rows, word for word:
+      FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+      FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+      FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+      FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+      FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
 
-counts so far: PASS 68 / FAIL 2 / NO VERDICT 0
+counts so far: PASS 78 / FAIL 6 / NO VERDICT 0
