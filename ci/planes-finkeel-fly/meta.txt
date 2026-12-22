@@ -5,3 +5,4 @@ cmds (from flyDiy/, exactly as sent; no build): node tools/pilot_trace.js builds
 logs: <side>_<cub|jodel|c172>.log (stdout+stderr); the exit code and the last line (the JSON summary) are in runs.txt
 node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (SwiftShader)
 start: 2026-12-22T00:46:27Z; alone, light lane closed
+end: 2026-12-22T00:57:20Z
