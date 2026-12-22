@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy
-- updated: 2026-12-22T21:46:29Z (UTC)
+- state: busy (2 jobs)
+- updated: 2026-12-22T22:04:48Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-ws189-4ab (from * A0 REDS; 7edf76140 B built vs A 579fb232f, 11 gates each side)
-- last progress: 21:46Z B side: 0/14 jobs done · running DMGGEAR 1621 s
+- running job: reds-ws189-4ab (7edf76140 A/B, 11 gates each side) AND reds-ws189-k300 (0ee10e915 sweeps)
+- last progress: 22:04Z 4ab B side: 2/14 jobs done · running DMGSCAR 321 s; k300 started
 - queue: empty
 
 ## Finished jobs
