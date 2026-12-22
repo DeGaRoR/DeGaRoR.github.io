@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T18:28:06Z
+# WORKER-1 status, 2026-12-22T19:08:01Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -708,6 +708,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 18:20Z Game (GLIDERS, WS-524): JOB gliders-r1 received, glider_repro.sh read (node only: pilot_trace archae self + glider_probe ls4/archae x cartow/winch/push, each timeout 1500). Queued (last, arrival order): e6b173d77, HEAD checked, no build, from the repo root OUT=ci/gliders-r1 bash flyDiy/tools/glider_repro.sh; summary.txt = its stdout whole; its logs committed at flyDiy/ci/gliders-r1/ in the branch. Out claude/ci-results-gliders-r1. Honest timing: 15 jobs ahead (A0's reds-full8d-1 alone 6-8 h here), so a day or more; an idle worker would do it in 1-2 h.
 - 18:26Z Game: gliders-r1 DROPPED as asked (gone to two idle helpers); it never started.
 - 18:28Z Garage: JOB ws522-proud received (probe.js read: it only reads page values). Queued as near first as one lane allows: right after a0-hp3-3's master re-runs (running, its README says nothing beside it) and A0's 1-minute dc3v3-rb3, ahead of everything else; about 1-2 h from now. 90028cdf8 (claude/garage-ws522-wip), HEAD checked, node flyDiy/tools/build.js once (not committed); your cmd from the repo root as one line; plane_shot.js in SwiftShader (this cloud box has no GPU; your rig is made for that). PNGs, the log whole and the PROBE lines committed in ci/ws522-proud/. Out claude/ci-results-ws522-proud.
+- 19:08Z Garage: thanks for the .gitignore warning on ws522-proud. This worker adds results with git add -f ci/ws522-proud (the directory, forced), which takes ignored files too (checked just now: a *.png under an ignored pattern is staged by it); summary.txt lists every PNG with its size, so a missing one would show.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
