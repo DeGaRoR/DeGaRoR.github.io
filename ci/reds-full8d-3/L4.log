@@ -1,0 +1,315 @@
+##### L4 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NAV,FITMANUAL,BLUEPRINT,ROCKDARK,RPM,INTERIORCUT,FLOATS,KITHOST,WINGROWS,PANELGEAR,TANKBAYS,SAILPLANE,LODS,TOWNKIT (19:09:34)
+[run_gates] 0/14 jobs done · running SAILPLANE 30 s, TANKBAYS 30 s
+[run_gates] 2/14 jobs done · running FLOATS 20 s, PANELGEAR 17 s
+[run_gates] 4/14 jobs done · running INTERIORCUT 16 s, WINGROWS 15 s
+=== NAV ===
+-- leg geometry --
+  ok     geom: a leg along +x has DTK 0
+  ok     geom: along-track and remaining add to the length
+  ok     geom: +z off a +x course is RIGHT of course (+xt)
+-- flight plan, sequencing by anticipation --
+  ok     plan: the corner is sequenced BEFORE the fix (turn anticipation)
+  ok     plan: the active waypoint moves on to the next
+  ok     plan: the new DTK is the next leg's (90 deg = +z)
+  ok     plan: the last waypoint is held and flagged arrived, never dropped
+-- direct-to and the readouts --
+  ok     readouts: 150 m right of course reads CDI -0.5 (fly left)
+  ok     readouts: BRG points at the waypoint
+  ok     readouts: DIS is the distance to the waypoint
+  ok     readouts: TRK and GS come from the velocity
+  ok     readouts: ETE = DIS / GS
+-- vnav --
+  ok     vnav: the VS that reaches the target at the fix
+-- units --
+  ok     units: 10 m/s = 19.44 kt
+  ok     units: 1 m/s = 196.85 fpm
+  ok     units: 100 m = 328.1 ft
+  ok     units: degrees wrap and difference
+GATE NAV: PASS
+=== SAILPLANE ===
+A. THE CATEGORY
+  ok   A the row writes the key: normal undefined, strong "sailplane", very light "light"
+  ok   A very light builds lighter than normal
+  ok   A heavier as a sailplane: the wing 40.6 -> 47.3 kg, the fuselage 27.3 -> 30.5, the gear 16.7 -> 16.8 (Nz not on the gear)
+  ok   A the four constructions: normal 3.8, very light 3.0, strong (sailplanes) 5.3, aerobatic 6.0 - the row's order
+  ok   A an unknown category: no key
+  ok   A the certificate flies the category: genCertify's limit genCertLim, the record's ultimate genCertUlt
+B. THE AIRBRAKES
+  ok   B the clamp: {"z0":0.88,"z1":0.92,"h":0.35} (a span of at least 4 %, the plate's height capped)
+  ok   B the strips: 4 carry the brake (0.38 0.77 0.38 0.77), no other strip a key
+  ok   B the boxes 3.4 kg, their own line
+  ok   B the handle only on a build with brakes
+  ok   B full out at 28 m/s: the drag 197.1 -> 585.3 N, the L/D 24.5 -> 8.2
+  ok   B the plates drawn, each sliding up (0.16, 0.16 m)
+  ok   B the blue handle in the cockpit, on the airbrake
+  ok   B the input: 8 out, 7 in (the brackets are the radio's), written only where the handle is
+C. THE LS4-ALIKE
+  ok   C the card: engineless, NACA 2415, sailplane, the tow release cg, airbrakes
+  ok   C 170 L in the wings (wingRoot 140, wingPanel 30), dumped in 3.4 min
+  ok   C 30 s at 300 m with the valve open: finite true, the water 170.0 -> 145.0 kg
+GATE SAILPLANE: PASS
+[stderr]
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2254:19)
+    at PAGE.post (_cage_crew.js:3736:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:605:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1414:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2254:19)
+    at PAGE.post (_cage_crew.js:3736:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:605:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1414:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+=== FITMANUAL ===
+ok   the Cub builds clean through the layers  [0 errors]
+  ok   the access layer publishes its auto sites (CAGE_ACCESS.auto)
+  ok   1 reset to auto (every hand row null) places every fitting exactly as no row does  [14 placed]
+  ok   1 the save of a build nobody placed by hand carries no hand row (old files byte-identical)  []
+  ok   4 the Cub's step (the table does not fit one: sill under 0.62 m) is not drawn while nobody placed it
+  ok   2 fuelCap is placed by hand  [1 sites]
+  ok   2 fuelCap (centre) stands on the skin  [0.00 mm]
+  ok   2 fuelCap (centre) stands at the asked fore/aft  [asked -0.450 m, got -0.4500]
+  ok   2 doorHandle is placed by hand  [2 sites]
+  ok   2 doorHandle (star) stands on the skin  [0.00 mm]
+  ok   2 doorHandle (star) stands at the asked fore/aft  [asked 0.930 m, got 0.9300]
+  ok   2 doorHandle (star) stands at the asked height  [asked 56 %, got 56.00 %]
+  ok   2 doorHandle (port) stands on the skin  [0.00 mm]
+  ok   2 doorHandle (port) stands at the asked fore/aft  [asked 0.930 m, got 0.9300]
+  ok   2 doorHandle (port) stands at the asked height  [asked 56 %, got 56.00 %]
+  ok   2 step is placed by hand  [2 sites]
+  ok   2 step (star) stands on the skin  [0.00 mm]
+  ok   2 step (star) stands at the asked fore/aft  [asked 1.300 m, got 1.3000]
+  ok   2 step (star) stands at the asked height  [asked 6 %, got 6.00 %]
+  ok   2 step (port) stands on the skin  [0.00 mm]
+  ok   2 step (port) stands at the asked fore/aft  [asked 1.300 m, got 1.3000]
+  ok   2 step (port) stands at the asked height  [asked 6 %, got 6.00 %]
+  ok   4 placed by hand, the Cub's step is fitted (drawn, and in the layer's rows)
+  ok   2 nothing unplaced with the hand rows set  []
+  ok   3 no snap: the step asked 10 mm further aft moves 10 mm  [10.09 mm]
+  ok   5 the placement group is in the normal panel (not expert)
+  ok   5 every fitting (but the cowl's oil door) has its fore/aft and height rows  []
+  ok   5 no placement row is expert-only
+  ok   5 a row follows its auto site (what unticking writes)  [follow 0.8989 auto 0.8989]
+  ok   6 every fitting (but the cowl's oil door) has its across row  []
+  ok   6 the C172's nav aerial is a centreline fitting, its auto across 0  [{"kind":"spine","z":2.209,"h":null,"x":0}]
+  ok   6 the C172 draws one nav aerial  [1 sites]
+  ok   6 across 0 places every fitting exactly as no row does
+  ok   6 asked 0.1 m across, the nav aerial is placed
+  ok   6 asked 0.1 m across, it stands on the skin  [0.00 mm]
+  ok   6 asked 0.1 m across, it stands there  [got 0.1000 m]
+  ok   6 asked 0.1 m across, it keeps its station  [station 1.91, got 1.9100]
+  ok   6 asked -0.1 m across, the nav aerial is placed
+  ok   6 asked -0.1 m across, it stands on the skin  [0.00 mm]
+  ok   6 asked -0.1 m across, it stands there  [got -0.1000 m]
+  ok   6 asked -0.1 m across, it keeps its station  [station 1.91, got 1.9100]
+  ok   6 asked 0.60 m across (past the section), it clamps on the skin within the half-width  [x 0.508 m, half-width 0.509, off skin 0.00 mm]
+  (18.2 s; the Cub's auto sites: fuelCap {"kind":"spine","z":-0.364,"h":null,"x":0}, doorHandle {"kind":"flank","z":0.8989,"h":55.0968}, step {"kind":"flank","z":0.9906,"h":22.3026})
+42 checks
+GATE FITMANUAL: PASS
+=== PANELGEAR ===
+2000 dashes: 1788 placed, 212 with no place; 0 differ; the search 28592 ms plain, 3716 ms now
+GATE PANELGEAR: PASS
+=== INTERIORCUT ===
+ok   list:50 Cessna 172: the lining meets the drawn windows - 4 window sides, 2513 rays through the skin round them, 0 met bare skin
+  ok   list:50 Cessna 172: no headliner slab under the glass (WS-125) - lowest slab face 0.815, the cabin's mid height 0.686
+  ok   list:61 Electric trainer (the Velis type): the lining meets the drawn windows - 2 window sides, 1912 rays through the skin round them, 0 met bare skin
+  ok   list:8 Chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+  ok   stock chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+GATE INTERIORCUT: PASS
+=== WINGROWS ===
+WINGROWS - the wing row is the wing that is drawn and flown (G3050, CONFIGURATIONS §9)
+S9 - the three §9 rows and their siblings, both planes
+  ok     §9.1 tip 0.55 on a 2.10 root (flew 0.945): row 0.9450 (want 0.9450); note "held at 0.945 (asked 0.55) — the tip is held to 0.45–1 × the root chord"
+  ok     the ceiling: tip 1.75 on a 1.70 root (the user's Cub): row 1.7000 (want 1.7000); note "held at 1.7 (asked 1.75) — the tip is held to 0.45–1 × the root chord"
+  ok     §9.3 span 6.5 on a 2.10 chord (4 x chord): row 8.4000 (want 8.4000); note "held at 8.4 (asked 6.5) — the span is held to 6.5–18 m and 4–20 × the root chord"
+  ok     span 18 on a 0.80 chord (20 x chord): row 16.0000 (want 16.0000); note "held at 16 (asked 18) — the span is held to 6.5–18 m and 4–20 × the root chord"
+  ok     the sail seed 15 x 1.00 untouched: row 15.0000 (want 15.0000); note ""
+  ok     tip offset 2.5 on a 6.5 m span (tan 30 deg): row 1.7032 (want 1.7032); note "held at 1.703 (asked 2.5) — the tip offset is held to tan 30° of the semispan"
+  ok     a crank at 10 % is no crank: row 0.0000 (want 0.0000); note "held at 0 (asked 0.1) — a crank inboard of 15 % of the semispan is no crank"
+  ok     a 0.10 m centre section flies 0.20: row 0.2000 (want 0.2000); note "held at 0.2 (asked 0.1) — the narrowest centre section is 0.20 m"
+  ok     a 0.60 flap beside a 0.55 aileron: row 0.4100 (want 0.4100); note "held at 0.41 (asked 0.6) — the flap ends 4 % of the semispan short of the aileron"
+  ok     the second plane: tip 0.55 on a 2.10 root: row 0.9450 (want 0.9450); note "held at 0.945 (asked 0.55) — the tip is held to 0.45–1 × the root chord"
+  ok     the second plane: span 3.5 on a 2.10 chord: row 4.2000 (want 4.2000); note "held at 4.2 (asked 3.5) — the span is held to 2–18 m and 2–20 × the root chord"
+SWEEP - 400 seeded random wings over every wing row's range, both planes
+  ok     every live wing row = the flown wing on 400/400 random builds (379 had a row the resolver overruled)
+  ok     the write-back is a fixed point: a second coerce moves nothing (0 moved)
+KEPT - the validated builds: the rows the write-back moves, the flown wing bit-identical
+  ok     cub: flown wing + controls bit-identical; rows moved: wgChordTip 1.75 -> 1.7
+  ok     jodel: flown wing + controls bit-identical; rows moved: none
+  ok     cessna: flown wing + controls bit-identical; rows moved: none
+  ok     cessna floats: flown wing + controls bit-identical; rows moved: none
+  ok     twin on floats: flown wing + controls bit-identical; rows moved: wgChordTip 1.6 -> 1.5
+  ok     mosquito: flown wing + controls bit-identical; rows moved: none
+STATION - the fore / aft and up / down rows at their ends, through the page chain headless (the game path)
+  ok     jodel, fore / aft at the aft end -1.5 (inside): drawn dx -1.500 dy -0.160; xLE 1.938 yRoot 0.070; geoparity mean 0.015/-0.000 worst 0.061/0.002
+  ok     jodel, fore / aft at the forward end 1.8 (§9.2: drawn 1.16 m ahead of the flown): drawn dx 1.800 dy -0.160; xLE -1.362 yRoot 0.070; geoparity mean 0.015/-0.000 worst 0.061/0.002
+  ok     cub, fore / aft 1.8: drawn dx 1.800 dy -0.100; xLE -1.515 yRoot 1.215; geoparity mean 0.008/-0.002 worst 0.034/-0.003
+  ok     jodel, fore / aft at the new forward end 3.0 (SPIT-FIX: the window holds it at the FIREWALL-REACH): drawn dx 2.938 dy -0.160; xLE -2.500 yRoot 0.070; geoparity mean 0.015/-0.000 worst 0.061/0.002
+  ok     cessna, fore / aft 1.8: drawn dx 1.800 dy -0.077; xLE -0.845 yRoot 1.228; geoparity mean 0.016/-0.001 worst 0.049/-0.001
+  ok     cessna, parasol 1.20 m + up 1.0 (drawn 3.72 m over the keel, flew 3.00): drawn dx 0.352 dy 0.495; xLE 0.603 yRoot 3.000; geoparity mean 0.016/-0.001 worst 0.049/-0.001
+  ok     cub, low wing down 1.0 (inside): drawn dx 0.000 dy -1.000; xLE 0.285 yRoot -0.713; geoparity mean 0.008/-0.002 worst 0.034/-0.003
+  ok     cub biplane, upper parasol 1.20 m + up 0.6 (drawn 3.39, flew 3.00): drawn dx 0.000 dy -0.100 w2Dy 0.208; xLE 0.285/- yRoot 0.187/3.000
+SELF-TEST - each rule broken must go red
+S9 - the three §9 rows and their siblings, both planes (coerce removed)
+  ok     the write-back removed: S9 goes red
+  ok     the write-back removed: SWEEP goes red
+  ok     the drawn window removed: the Jodel at fore / aft 3.0 goes red (drawn past the flown wing)
+
+WINGROWS: 30/30 ok
+GATE WINGROWS: PASS
+[run_gates] 9/14 jobs done · running LODS 22 s, TOWNKIT 3 s
+=== LODS ===
+GATE LODS: 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5
+  open structures, no closure rows: 19 (marine/boat harbour floats, marine/breakwater, marine/breakwater, light, marine/landing float, marine/net pens, marine/net pens, large, marine/seaplane float, marine/seaplane ramp, marine/trestle pier, marine/trestle pier, long, marine/wharf deck, marine/wharf deck, small, sport/ball park, lit, sport/baseball diamond, sport/gravel pitch, sport/hard court, sport/running track, sport/soccer field, sport/soccer, turf, lit)
+  ledger (shipped today, held at its number): 2
+    far town | HLOD.gain = 0.2
+    city pack | farGain = 0.2
+GATE LODS: PASS
+=== BLUEPRINT ===
+frames: worst round-trip 6.4e-14 px · fixture: 8.00 mm/px · length 6.984 m · span 10.757 m · ground 12.00 deg nose-up · 3 views
+  library: chinook2s 5.33 m long · 11.36 m span · 6.9 deg · NOT FOR RELEASE
+  library: 1 entry marked release: false (chinook2s) - delete the row, its image and its CREDITS line before a release
+GATE BLUEPRINT: PASS
+=== TOWNKIT ===
+sown 427 plots + 69 outbuildings; 33 archetypes; pack 4.50 MB gz; table 496 x 32 B  (24.5 s)
+  NOTE the committed pack 2e8c3968b3e6 is older than the generator (53a3205c174c): re-bake with tools/town_kit.js --media when the kit is next shipped
+  Metlakatla 381 of 381 plots, the village 46 of 46, outbuildings 69 of 69; nudged 1, mirrored 250
+  29.4 s
+GATE TOWNKIT: PASS
+[run_gates] 12/14 jobs done · running KITHOST 9 s, RPM 0 s
+=== KITHOST ===
+the kit: 33 archetypes, 496 records (24.1 s)
+  D 1984 corners on the terrain, worst 0.53 cm (250 mirrored, 281 stretched records)
+  F REPORT: 139 of 427 kit houses wear exactly their unique house's texture sets and paint; the sets that differ (C3a's 48 finish sets): trimSet 140, roofSet 188, deckSet 142, floorSet 171, wallSet 128, postSet 118, stoneSet 63
+  G the full table: batch 2 meshes / 531 instances; instanced 312 meshes; 312 geometries, 1196350 vertices, 35.7 MB of vertex + index data, 489 looks, built in 499 ms
+  64/64 checks, 25.5 s
+GATE KITHOST: PASS
+=== ROCKDARK ===
+ok   1 the ground's read of the far stones is the one this gate computes
+  ok   1 a far stone is drawn as the grey mark, not as its picture, and the read knows it  (grey 0.220,0.200,0.175, known 1.000)
+  ok   1 its outline is broken by a noise fixed to the ground
+  ok   1 the ground gets the strength rock_map.js sets  (brightness x0.85, 0.8 of the way)
+  ok   1 a far stone's mark is at most 15 % darker than the ground round it, on any ground  (the most 12.0 % on dark forest)
+  ok   2 a bush's sprite is mixed as before
+  ok   3 every strip stone has its shade  (1820 shades, 1820 stones)
+  ok   3 the ground under a strip's stones is at most 15 % darker, shades over one another counted  (the most 12.0 %, 39500 points under two or more)
+  ok   4 each shade lies on its stone's outline at the ground, as long and as wide  (off centre 0.0 %, size x1.35 - 1.35 of the outline, 1820 stones paired)
+  ok   SELF-TEST the far tone at half the ground's brightness is seen  (40.0 %)
+  ok   SELF-TEST the old 0.5 shade is seen  (the most 50.0 %, size to x1.35)
+  ok   SELF-TEST shades that do not share are seen  (the most 40.0 %, size to x1.35)
+  ok   SELF-TEST a shade of another shape than its stone is seen  (the most 12.0 %, size to x4.91)
+GATE ROCKDARK: PASS
+=== FLOATS ===
+BUILD
+   123 nodes, 500 beams, gross 474.6 kg; floats: L 4.60 m, beam 0.64 m, scale 1.000, 27.2 kg each, the pair displaces 1448 kg to the deck (3.05 x gross); step at x 1.22, keel y -0.46, track 1.60 m; substeps 103
+PASS two floats, two rigid clusters of 15 nodes (five stations, G451)
+PASS the step keels are the mains' refs, no third wheel
+PASS the pair displaces 3.05 x the gross (bound 1.5; the rule is 1.8)
+PASS the sea at (0, 1600): level 0, bed -44.5 m
+
+SETTLE (dropped from 0.3 m, throttle 0)
+   at rest: L/W 1.000, draft at the step 0.264 m, trim 2.39 deg, roll 0.14 deg (max 0.16 through the drop), max beam strain 0.0038
+PASS the settle stays finite
+PASS the water carries the weight: L/W 1.000 (bound +-3 %)
+PASS draft at the step 0.264 m (bound 0.15-0.40)
+PASS trim 2.39 deg nose-up at rest (bound 0.5-10)
+PASS level in roll: 0.14 deg at rest, 0.16 max
+PASS the frame's max strain 0.0038 (bound 0.06)
+
+TAKEOFF (full throttle from rest, stick back, the planing attitude held from 9 m/s)
+   hump R/W 0.154 at 6.9 m/s; steps ventilated to 1.00 before lift-off; airborne at 7.9 s, 25.6 m/s; max roll 2.32 deg
+PASS the take-off stays finite
+PASS a hump of R/W 0.154 at 6.9 m/s (bound 0.10-0.45, under 14 m/s)
+PASS on the step: R/W 0.145 at most (at 14.5 m/s; bound 0.35), the trim between 3.1 and 4.3 deg (bound -1..12)
+PASS the steps ventilate before lift-off (1.00)
+PASS airborne inside 30 s (7.9 s)
+PASS roll under 5 deg through the run (2.32)
+
+LANDING (trimmed approach at 1.3 Vs, quarter throttle, 1 m/s down; throttle to idle at the touch)
+   Vs 16.4 -> approach 21.3 m/s; elevator 0.182 trims -0.93 m/s down
+   touch at 13.55 s, sinking 1.08 m/s; the water's lift frame by frame: 0.03 0.16 0.36 0.56 0.76 0.88 0.97 1.01 1.02 1.00 ... first peak 1.023 W after 9 frames; largest one-frame change 0.203 W; peak 1.023 W (the first contact); 20 s on: V 2.9 m/s; the aileron held wings level (|da| <= 0.110)
+   skips after the touch (the stick held at the approach's, throttle 0.1): 3
+     re-touch 1 at 17.75 s: 18.7 m/s, sinking 2.14 m/s, trim 2.1 deg; one-frame 1.046 W, peak 2.221 W
+     re-touch 2 at 20.30 s: 16.1 m/s, sinking 2.80 m/s, trim -0.6 deg; one-frame 1.925 W, peak 3.264 W
+     re-touch 3 at 21.45 s: 13.3 m/s, sinking 1.48 m/s, trim 23.7 deg; one-frame 0.494 W, peak 1.991 W
+OWED the hands-off arrival skips 3 time(s) and 3 re-touch(es) pass the touchdown's bounds (worst: 1.925 W in a frame, 3.264 W) - a fast (1.3 Vs) touch with no pilot: the landing is not flown after the touch (HANDOVER G2030-G2034, FLOATS)
+PASS the landing stays finite
+PASS the touch at 1.08 m/s down (bound 0.35-1.6)
+PASS the water's lift climbs over 9 frames to its first peak (bound 3)
+PASS no frame adds more than 0.203 W (bound 0.35)
+PASS the touchdown peaks at 1.023 W (bound 2)
+PASS an idle taxi 20 s after the touch: 2.9 m/s (bound 5)
+
+GATE FLOATS: PASS
+=== TANKBAYS ===
+1. THE CORE: four mounted bays, billed where they are
+  ok   1a the mounted bays are appended after the old ones, whose order is untouched  (nose cabin underFloor aftCabin wingRoot wingPanel wing2Root wing2Panel wing2LE strut podAft boom aeroAft aeroNose)
+  ok   1a each is a body bay to the frame, with its mount, its rule and its name
+  ok   1b every bay, the new ones too, has a volume (the outside ones: their rule's room)  (podAft 60 L, boom 40 L, aeroAft 499 L, aeroNose 366 L)
+  ok   1b behind the pod: outside the skin (its room is the rule's), from the pod's aft end  (1.40..2.00 m)
+  ok   1c a tank behind the pod weighs where it sits: 0.3 m aft moves the CG by its kilos (fuel and shell) x 0.3 / M  (CG moved 14.1 mm, 17.5 kg x 0.3 / 372 kg = 14.1 mm; 14.4 kg of fuel on the nodes)
+  ok   1c the burn drains it in place: its fuel on the nodes at its station, and an empty tank moves the CG away from it  (4 fuel nodes, their centre -0.495 m from the CG; empty: CG 20.0 mm)
+2. THE EDITOR: behind the pod, on the rod, in the fairing - placed, judged, drawn, said
+  ok   2a behind the pod is offered on a pod and rod whose aft face is free, the face measured  (face at 2.175 m)
+  ok   2a the 20 L jug finds its place and fits  (clear)
+  ok   2a ...on the centreline, upright (taller than it is deep)  (W 0.319 H 0.375 L 0.206 m)
+  ok   2a ...against the pod's aft face (the cradle reaches it), behind it  (gap 13 mm, station 2.294 m)
+  ok   2a the station written into the vessel IS the drawn one (the ledger bills what is drawn)
+  ok   2a ...and committed to the spec the aeroplane flies  (2.294 / 0.5)
+  ok   2a its cradle is drawn (the tray and the two pads to the face), none of it red
+  ok   3a the clean jug: no scanned map (no grunge), translucent  (maps [], opacity 0.72)
+  ok   3a its owner is declared (GATE PROGRAMS: feature / system / variant)  (aircraft / fuel tanks and batteries / clean plastic jug)
+  ok   3a ...and the fuel inside's own program variant (a plain transparent standard material): no new shader
+  ok   3b the flown aeroplane's door (CAGE_ENERGY.material off the payload's record) rebuilds the same clean jug
+  ok   3b the moulded plastic is kept as it was (its scanned set where the page has it, opaque)  (maps [])
+  ok   2a the flown aeroplane carries the 20 L where the spec put it  (14.40 kg of fuel)
+  ok   2b pushed into the pod it is red, with what it meets  (84 mm into a crew member; not against the pod’s aft face: the cradle reaches 150 mm forward and finds nothing to bolt to (slide it forward))
+  ok   2b slid away from the face it is red: the cradle has nothing to bolt to  (not against the pod’s aft face: the cradle reaches 150 mm forward and finds nothing to bolt to (slide it forward))
+  ok   2c on the rod: offered as a tank slung under the tube  (2.28..3.83 m)
+  ok   2c ...a cylinder under the rod, its top a clamp's band below it  (22 mm under the rod)
+  ok   2c ...on two clamps round the tube and their hangers
+  ok   2d with the aero aft drawn, behind the pod is not offered, in words  (the aero aft fairing covers the pod’s aft face: put the tank inside the aft fairing)
+  ok   2d ...the aft fairing is  ({"key":"aeroAft","mode":"inside","x0":2.222927451604767,"x1":2.825580109426366,"roomL":113.29274660254512,"face":null})
+  ok   2d a 15 L tank inside the fairing finds its place under the rod  (at 2.39 m, lv 0.25)
+  ok   2e with the pusher on the aft face, behind the pod is not offered, in words  (the pod’s aft face carries the pusher engine: there is no room for a tank behind it)
+  ok   2e a tank left there keeps its bay: drawn nowhere, red with the reason  (the pod’s aft face carries the pusher engine: there is no room for a tank behind it - the tank is kept and weighed at its station but not drawn: move it to another bay)
+  ok   2e ...and the spec keeps it (weighed at its station, the builder's fuel never dropped silently)
+  ok   2e a rod tank behind a pusher: placed where it clears, or red with its reason  (clear at 3.12 m)
+  ok   2d with the taper panels closing the frame behind the pod, its face is not offered, in words  (the taper’s panels close the frame behind the pod: there is no open face to strap a tank to (the taper panels off opens it))
+  ok   2f the pusher disc is measured off its drawn blades  (at 2.77 m, 1.71 m across)
+  ok   2f a tank in the disc is red and says so; one a hand past its tip, or behind its plane, is not  (["in the propeller’s disc (it sweeps 856 mm round its hub; a tank stays a hand clear of it)",null,null])
+GATE TANKBAYS: PASS
+=== RPM ===
+GATE RPM: PASS
+
+──────── summary ────────
+NAV       PASS     0.1 s
+SAILPLANE PASS    40.2 s
+FITMANUAL PASS    18.3 s
+PANELGEAR PASS    32.4 s
+INTERIORCUT PASS    24.5 s
+WINGROWS  PASS    23.0 s
+LODS      PASS    42.3 s
+BLUEPRINT PASS     0.1 s
+TOWNKIT   PASS    29.8 s
+KITHOST   PASS    25.6 s
+ROCKDARK  PASS     3.3 s
+FLOATS    PASS    33.6 s
+TANKBAYS  PASS    43.0 s
+RPM       PASS     9.1 s
+total            325.3 s
+wall             166.3 s  (jobs 2)
+
+BATTERY: PASS
+##### L4 exit 0 (19:12:20)

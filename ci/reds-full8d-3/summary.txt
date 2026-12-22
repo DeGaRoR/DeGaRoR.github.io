@@ -6,6 +6,8 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
 ##### L2 exit 0 (19:08:22)
 ##### L3 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=EDBUGS,BUGPILL,SKINMAT,TIPROW,FARSLOTS,FIT,DRYHULL,DRAFTING,SPITFIX,IDLEPROP,NAMES,WORLD,INTROSTATE,EVENWAIT (19:08:25)
 ##### L3 exit 0 (19:09:30)
+##### L4 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NAV,FITMANUAL,BLUEPRINT,ROCKDARK,RPM,INTERIORCUT,FLOATS,KITHOST,WINGROWS,PANELGEAR,TANKBAYS,SAILPLANE,LODS,TOWNKIT (19:09:34)
+##### L4 exit 0 (19:12:20)
 
 == one row per gate (own GATE line):
   CUTFOLD          | PASS
@@ -36,20 +38,20 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
   WORLD            | PASS
   INTROSTATE       | PASS
   EVENWAIT         | PASS
-  NAV              | -
-  FITMANUAL        | -
-  BLUEPRINT        | -
-  ROCKDARK         | -
-  RPM              | -
-  INTERIORCUT      | -
-  FLOATS           | -
-  KITHOST          | -
-  WINGROWS         | -
-  PANELGEAR        | -
-  TANKBAYS         | -
-  SAILPLANE        | -
-  LODS             | -
-  TOWNKIT          | -
+  NAV              | PASS
+  FITMANUAL        | PASS
+  BLUEPRINT        | PASS
+  ROCKDARK         | PASS
+  RPM              | PASS
+  INTERIORCUT      | PASS
+  FLOATS           | PASS
+  KITHOST          | PASS
+  WINGROWS         | PASS
+  PANELGEAR        | PASS
+  TANKBAYS         | PASS
+  SAILPLANE        | PASS
+  LODS             | PASS
+  TOWNKIT          | PASS
   WEARPRICE        | -
   ROUGHWHEEL       | -
   HYDROTRIM        | -
