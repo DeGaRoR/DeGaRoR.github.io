@@ -58,3 +58,5 @@ FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.
 
 ==== same row, numbers differ (A then B) ====
 (none)
+
+NOTES: STRIPINC on A was OOM-killed when lines A and B first ran together; it was re-run alone (PASS). B was then run alone after A; that run was killed mid-PREMCOOK when its parent watcher hit the 2 h background limit, so PREMCOOK, PAVEMENT and BUILT were resumed with the same command form (see run.log and meta.txt). The aborted parallel B attempt is kept in run.log.
