@@ -1655,13 +1655,21 @@ function makePilot(sim, def, world, opts) {
         for (let q = a0; q <= sThr + to.len; q += 5) { const h = gS(q); if (h > hTop) { hTop = h; sTop = q; } }
         const H = hTop - h0, L = sTop - a0;
         if (H < 2 || H / Math.max(1, L) < 0.03) return null;
-        // ...AND ONLY A HILL FULL POWER CANNOT START THE AEROPLANE UP FROM A STANDSTILL (its steepest 10 m: static T/W over the
+        // ...AND ONLY A HILL FULL POWER CANNOT START THE AEROPLANE UP FROM A STANDSTILL (the grade over its roll, below: static T/W over the
         // grade and 4 % of rolling drag, a 15 % margin - topAhead's own test). Elsewhere the roll up it (topAhead / flatRoll.climb)
         // takes it to the top on power whatever the arrival, and the plan's normal technique only cost the short field: the user's
         // Cub onto Skyline's 8 % (GATE ALTIPORT row 2) flew it high 7-8 m on the slope, went round twice and touched at 18.9 m/s
         // 210 m in, off the end (base: first time, 13 m/s; without the plan 12.9 m/s and rolled to the top). w4's 33 % keeps it
+        // PILOT-REDS (22 Dec, GATE UNIFY - A0's call: "judge upE's stand-start test over the distance the wheels actually cover on
+        // the roll, not the steepest 10 m. NEVER smooth the strip itself: the user wants 02/20 and the bush strips bumpy"): THE GRADE
+        // OVER THE ROLL. Skyline's steepest 10 m read 19.2 % on its 8 % strip (the bumps), so the Cub's arrival (HOME > tw_ski)
+        // was planned 'normal' and fast where the strip asks 'short'. A standstill start climbs what the wheels roll over: the
+        // steepest mean grade over the landing roll's own length (the sheet's LDGrun - the Cub's 114 m -, 100 m without a sheet,
+        // never under 20 m), the rise's whole mean where the rise is shorter than that
+        const Wr = Math.max(20, runNeed != null ? runNeed : 100);
         let gMax = 0;
-        for (let q = a0; q <= sTop; q += 5) gMax = Math.max(gMax, (gS(q + 5) - gS(q - 5)) / 10);
+        if (L <= Wr) gMax = H / Math.max(1, L);
+        else for (let q = a0; q + Wr <= sTop + 1e-6; q += 5) gMax = Math.max(gMax, (gS(q + Wr) - gS(q)) / Wr);
         if (gMax + 0.04 <= 0.85 * T0W * Math.min(1, GP.cap)) return null;
         const aPush = 9.81 * (0.70 * T0W * Math.min(1, GP.cap) - 0.05);
         const vT = Math.sqrt(Math.max(0, 2 * (9.81 * H - aPush * L)) + 9);
