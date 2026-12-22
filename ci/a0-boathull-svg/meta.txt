@@ -5,3 +5,4 @@ start 2026-12-22T05:32:21Z
 S1-fetch: 2026-12-22T05:32:25Z -> 2026-12-22T05:32:39Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 2ebd38900c7af3485ed7db60b713828e3f3088d0 && (git worktree remove --force /workspace/wt-a0-boathull-svg 2>/dev/null; git worktree add -q --detach /workspace/wt-a0-boathull-svg 2ebd38900c7af3485ed7db60b713828e3f3088d0)
 S2-head: 2026-12-22T05:32:39Z -> 2026-12-22T05:32:39Z exit 0: test "$(git rev-parse HEAD)" = "2ebd38900c7af3485ed7db60b713828e3f3088d0" && echo "HEAD 2ebd38900c7af3485ed7db60b713828e3f3088d0, checked" || { echo WRONG HEAD; exit 9; }
 HEAD 2ebd38900c7af3485ed7db60b713828e3f3088d0, checked
+G1: 2026-12-22T05:32:46Z -> 2026-12-22T05:32:46Z exit 0: rm -rf /tmp/bk/after /tmp/bk/before && echo '/tmp/bk cleared (no stale SVGs collected)'

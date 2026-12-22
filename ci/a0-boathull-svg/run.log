@@ -8,3 +8,8 @@ b9fafbf677f9fcfe2038fc0f3a1dc6038607798a
 HEAD 2ebd38900c7af3485ed7db60b713828e3f3088d0, checked
 
 ##### S2-head exit 0 (2026-12-22T05:32:39Z)
+
+##### G1 (2026-12-22T05:32:46Z): cd /workspace/wt-a0-boathull-svg && rm -rf /tmp/bk/after /tmp/bk/before && echo '/tmp/bk cleared (no stale SVGs collected)'
+/tmp/bk cleared (no stale SVGs collected)
+
+##### G1 exit 0 (2026-12-22T05:32:46Z)
