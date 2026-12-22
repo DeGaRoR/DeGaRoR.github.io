@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T20:41:42Z
+2026-12-22T20:45:49Z
 RUNNING: pl-edit-a-dc3 since 17:17Z (build, then _instant_pick_check --builds dc3 --all, alone; several hours)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3 at 20:33Z: 
@@ -128,3 +128,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - settle3 card_A DONE (helper 11, 7c2b86a4d, its detached rerun): PASS 12 / FAIL 8 / NO VERDICT 0 of 20 (FAIL: SLOPE, TREECRASH, DMGGEAR, DMGWALL, DMGDAMP, DMGTYRE, DMGSCAR, OBSTACLE); checked in run.log (the cut first run kept as run_cut1.log). Helper 11 archived. settle3 now waits only for master_A (helper 20, running since ~19:55Z, slow on DMGGEAR). fincut's 7c2b side is now complete (card_A + card_B)
 - deform-w4-compk (* Deform ~20:30Z, LOWEST priority, lands after the release: claude/deform-compk-wip df0fed834 = master + carbon's k/c back to the drawing; census, the moves, ~15 gates card vs master) -> helper 8 as its job 13, after stick card_B. BENCHTORN is not on this ref; no LOADTEST gate
 - pl-edit-a-dc3 run 1 NO VERDICT: the check was OOM-killed at ~20:38Z after 3 h 20 min (25 rows, all DIFFER) - WORKER-4's fault: it ran World's r60 cooks beside it. The note is on the branch. cards-b3.sh (PID 27153) PAUSED with SIGSTOP; pl-edit-a-dc3 run 2 starts ALONE as soon as r60-cook's gates end, then cards-b3 resumes
+- deform-w4-ls4 (* Deform ~20:42Z, ahead of Deform's other jobs: the LS4 (card 97, builds/candidates/ls4_2026-11.json) cert, bench, 1 g member shares, substeps; a probe) -> NEW helper 23 (session_01RorUqHM4esWvkAXVV8jeya, created 20:44Z). On master 8dec759d6: Deform's e6f265cf7 is claude/gliders-wip (master + 2 tool files), not master
