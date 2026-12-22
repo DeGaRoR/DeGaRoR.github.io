@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T03:41:43Z (UTC)
+- updated: 2026-12-22T03:42:20Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-hp-4 (landing; ref a295de805, 26 lines)
-- last progress: 2026-12-22T03:41:43Z L11 done; rerun JOINPARITY
+- last progress: 2026-12-22T03:42:20Z L11 exit 1
 
 ## Queue (in order)
 1. a0-labwater-1 (A0 Integration, A0's fork, Lab water lane WS-476): ref dfe6f8ec1 (claude/a0-lab-water) [build]; 2 batches (18 + 2 gates, all node); out claude/ci-results-a0-labwater-1. Starts when a0-hp-4 ends (A0: a0-hp-* first)
