@@ -31,6 +31,10 @@
 //   savannah radial ttail vtail da62 twinBush skymaster p38 pushPull trimotor fourEngine: IO-360-L2A, O-200-A, Rotax 912 UL,
 //   Rotec R3600) and the builds floats (O-540-B2C5) and rufus (912 UL), re-taken whole from a capture on engrows-2 0a27304f3
 //   (/_tmp/engrows/scripts/stol_merge.js: every other record kept as it was). Master 28eb53644 was green here in the same run.
+// RE-TAKEN 22 Dec (2) (ENGINE ROWS on the merge of * Livery's width-1-3): the build floats (cessnaFloatsWOrks, O-540) once
+//   more, on the merged tree 461b19197 - the dry O-540-B2C5 row AND width-1-2's cylK 1.352 (the heads' reach in the wind,
+//   riding in the joined cage) together; it supersedes width-1-3's own floats record (taken there on the old 182 kg row).
+//   Every other record kept (/_tmp/engrows/scripts/stol_merge_floats.js).
 // The spec rows the capture writes differently (cage frLeanCap, boomRound(At), finVentralLand, cw_keel/deck rows at 0
 // dropped; tail.ctl / stabUp / stabDn null) are the absent keys GEN_CAGE_ROW_NEUTRAL already strips: neutral.
 //
