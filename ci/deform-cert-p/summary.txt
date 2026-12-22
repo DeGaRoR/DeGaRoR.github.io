@@ -2,3 +2,6 @@ RUNNING (partial log)
 ### TAIL new
 ### TAIL base a295de805
 ### FLEET new
+92 (Test copy: Cub with the heads out (GATE COOL)): unsolved 0, held 0, over 1e6 N 0/380, largest 13 kN, 15.3 s
+93 (Test copy: Carbon Cub SS with the pod (GATE SKIS)): unsolved 0, held 0, over 1e6 N 0/417, largest 18 kN, 22.5 s
+94 (Test copy: Carbon Cub SS on skis (GATE SKIS)): unsolved 0, held 0, over 1e6 N 0/395, largest 18 kN, 23.0 s
