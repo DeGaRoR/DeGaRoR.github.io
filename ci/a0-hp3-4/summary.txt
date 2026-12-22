@@ -1,4 +1,4 @@
-a0-hp3-4: line 16/26 in 14:22:39
+a0-hp3-4: line 17/26 in 14:28:16
 a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -120,7 +120,7 @@ L15 DMGGEAR          FAIL
 L15 DESTTO           3x PASS / FAIL / PASS
 L15 APSMOOTH         FAIL
 L16 ARCHETYPES       4x PASS / FAIL (2) / FAIL (3) / FAIL (1)
-L17 WS087            not run yet
+L17 WS087            PASS
 L18 STRIPINC         not run yet
 L19 PAVEXACT         not run yet
 L20 HOUSEWORKER      not run yet
@@ -202,5 +202,6 @@ note: LODS, POSEBACK, FLEX, PROPCLEAR print two GATE lines, one of information a
         FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
         FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
         FAIL   LS4-alike: the circuit completes — capsized
+== L17.log: ===== LINE 17/26 2026-12-22T14:22:43Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087 -> ===== EXIT 0 2026-12-22T14:28:16Z
 
-counts so far: PASS 98 / FAIL 16 / NO VERDICT 0
+counts so far: PASS 99 / FAIL 16 / NO VERDICT 0
