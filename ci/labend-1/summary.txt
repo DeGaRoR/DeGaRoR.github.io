@@ -1,0 +1,12 @@
+RUNNING (partial log)
+LABEND NO VERDICT (no section in the log: not run or cut)
+TESTFIELD NO VERDICT (no section in the log: not run or cut)
+LINEUP NO VERDICT (no section in the log: not run or cut)
+TAXICLEAR NO VERDICT (no section in the log: not run or cut)
+TOUR NO VERDICT (no section in the log: not run or cut)
+ONEWAYLAND NO VERDICT (no section in the log: not run or cut)
+ALTIPORT NO VERDICT (no section in the log: not run or cut)
+
+TOTALS: 0 PASS, 0 FAIL, 7 NO VERDICT, 0 SKIPPED (of 7)
+
+Log section lines:
