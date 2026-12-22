@@ -830,9 +830,9 @@ function cageJoinSpec(P, M, T) {
     else if (hd && typeof hd === 'object' && (P.cowlOn != null && !+P.cowlOn))
       spec.cooling = Object.assign({ face: 0, scoop: 0, scoopAlt: 0, scoopRev: 0, nacInlet: 0, exit: 0, gills: 0, units: null }, heads);
     // HEAT-NET H1b (WS-520 1/1b): the ring (the cowl outside its firewall) and the band (aft perimeter x the gap), for the
-    // whole cowl and per unit - written only while GEN_RULES.heatNet is on, so a card's spec is byte for byte today's
-    // with it off (JOINPARITY re-captures when the flag lands)
-    if (co && typeof co === 'object' && spec.cooling && typeof GEN_RULES !== 'undefined' && GEN_RULES.heatNet) {
+    // whole cowl and per unit - written while the network decides (GEN_RULES.heatNet) or advises (heatAdvice, 23 Dec);
+    // today's law never reads them (with both off a card's spec is byte for byte what it was)
+    if (co && typeof co === 'object' && spec.cooling && typeof GEN_RULES !== 'undefined' && (GEN_RULES.heatNet || GEN_RULES.heatAdvice)) {
       spec.cooling.ring = +co.ring || 0; spec.cooling.band = +co.band || 0;
       if (Array.isArray(spec.cooling.units) && Array.isArray(co.units))
         spec.cooling.units.forEach((u, i) => { const c = co.units[i] || {}; u.ring = +c.ring || 0; u.band = +c.band || 0; });

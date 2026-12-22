@@ -926,6 +926,7 @@ function genHeatOpenP(B, at, uz, K, L) {
 function genCooling(S, o) {
   const ks = genCoolBodyEngines(S);
   const per = ks.map(k => genCoolingOne(S, o, k));
+  const oo = o || {};
   // the worst engine answers; the drag is every body engine's (wing nacelles: engine 0's alone, as the body row always
   // paid one)
   let w = per[0];
@@ -935,7 +936,28 @@ function genCooling(S, o) {
     out.cdA = per.reduce((s, p) => s + (p.cdA || 0), 0);
     out.engines = per.map(p => ({ k: p.k, pushes: p.pushes, margin: p.hot ? p.hot.margin : null, limit: p.hot ? p.hot.limit : null }));
   }
+  // HEAT-NET ADVISORY (GEN_RULES.heatAdvice, the user 23 Dec): the network's verdict BESIDE today's, never instead of it -
+  // at the bench only (no cockpit case), on its own copy; nothing above reads it
+  if (GEN_RULES.heatAdvice && !GEN_RULES.heatNet && oo.net == null && !oo.at && out.hot && out.kind === 'measured') {
+    const A = genCooling(S, Object.assign({}, oo, { net: true })), H = A.hot;
+    if (H && H.net) out.advice = genHeatAdvice(A);
+  }
   return out;
+}
+// the advisory's few words: the hot climb's margin and what binds, the taxi's, the fins' drop and where it came from, and
+// the hint (what a drawing would change - an outlet at the right end, the inlets, or nothing a hole can do)
+function genHeatAdvice(A) {
+  const K = GEN_COOL, H = A.hot, r2 = v => Math.round(v * 100) / 100, r3 = v => Math.round(v * 1000) / 1000;
+  const m = H.margin, ok = m >= K.pass, fin = v => v != null && isFinite(v);
+  let hint = '';
+  if (!ok) {
+    if (H.limit === 'engine') hint = 'the fins bind (' + Math.round(H.net.dpNeed) + ' Pa across them, ' + H.net.dpSrc + '): more openings will not do it - a faster cooling climb or a gentler engine';
+    else if (H.limit === 'outlet') hint = !(H.flow > 0) ? 'no way out for the air: draw an outlet ' + (A.pushes ? 'round the spinner (a pusher\'s face)' : 'at the firewall end (a lowered bottom, gills)')
+      : 'the way out is too small: ' + (fin(H.outPass) ? 'about ' + r3(H.outPass) + ' m2 of outlet ' : 'a bigger outlet ') + (A.pushes ? 'round the spinner' : 'at the firewall end');
+    else hint = 'the inlets are too small' + (fin(H.inPass) ? ': about ' + r3(H.inPass) + ' m2 facing the air' : '');
+  }
+  return { margin: r2(m), limit: H.limit, level: m < K.pass ? 'fail' : m < K.warn ? 'warn' : 'pass', taxi: A.taxi ? r2(A.taxi.margin) : null,
+           dpNeed: Math.round(H.net.dpNeed), dpSrc: H.net.dpSrc, hint };
 }
 function genCoolingOne(S, o, k) {
   const K = GEN_COOL, oo = o || {};
@@ -954,7 +976,8 @@ function genCoolingOne(S, o, k) {
   const bareA = op.kind === 'bare' ? (path === 'turbine' || path === 'electric' ? 0 : op.bareA) : (path === 'air' ? op.bareA : 0);
   const out = { kind: op.kind, k: op.k, path, coolKW: th.coolKW, pushes: op.pushes, nEng: op.nEng,
                 inA: op.inA + op.radA, outA: op.outA, bareA, radA: op.radA, exitSized: op.exitSized, parts: op.parts };
-  if (GEN_RULES.heatNet && op.kind === 'measured') out.exitSized = false;   // (HEAT-NET: no outlet is sized for you)
+  const NETON = oo.net != null ? !!oo.net : GEN_RULES.heatNet;    // (o.net: the advisory's own solve, GEN_RULES.heatAdvice)
+  if (NETON && op.kind === 'measured') out.exitSized = false;   // (HEAT-NET: no outlet is sized for you)
   if (op.kind === 'legacy' && !(op.radA > 0)) return out;
   if (op.kind === 'legacy') out.kind = 'measured';                // the radiators are measured whatever the cowl
   const duct = op.radA > 0 && op.radA >= op.inA;                  // the air goes through a radiator duct
@@ -995,7 +1018,7 @@ function genCoolingOne(S, o, k) {
   // solved as the bay's air network. The fins' resistance from the pressure drop the makers give at the air the hot
   // climb needs (GEN_COOL.net.dpNeed: one figure until H1c gives each engine its own); no outlet is sized for you
   const KN = K.net || {};
-  const NET = GEN_RULES.heatNet && op.kind === 'measured' && !duct && path !== 'turbine' && path !== 'electric' ? genHeatOpenings(S, op) : null;
+  const NET = NETON && op.kind === 'measured' && !duct && path !== 'turbine' && path !== 'electric' ? genHeatOpenings(S, op) : null;
   // (H1c: the engine's own drop, genHeatDpNeed, at the air the HOT climb needs - the makers' installation figure is what
   // the airframe must give in its certification cooling test, judged corrected to the hot day; table 2 showed that setting it
   // at the standard day's smaller need counts the hot day twice)

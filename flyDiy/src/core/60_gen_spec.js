@@ -4592,8 +4592,14 @@ const GEN_RULES = {
   trussBoxK:   1,
   // HEAT-NET (H1, * Engines · heat, 22 Dec 2026; plans/HEAT-SYSTEM-REVAMP-2026-12-22.md): the cowl as an AIR NETWORK
   // (62_gen_aero genHeatSolve / genHeatField / genHeatOpenings, GEN_COOL.net). OFF: the series law as it was, bit for
-  // bit; on only after the impact table has gone to the user
+  // bit; on only after the impact table has gone to the user. DECISIVE: the network decides the certificate - OFF until
+  // the plane roster is validated (the user, 23 Dec: "advisory only for now, with the new model. I don't want to roughly
+  // add many intakes. We'll do that proper once we validate the plane roster")
   heatNet:     false,
+  // ADVISORY (23 Dec): with heatNet off, genCooling also solves the network and hangs its verdict on the answer
+  // (C.advice: margin, what limits, the hint; genCoolRows' cool.climb row carries it as row.advice) - it never moves a
+  // level, a value, a margin, a drag or a certificate (GATE HEATNET ADVISORY); the join measures the ring and band for it
+  heatAdvice:  true,
 };
 
 // SECTIONS (G3). The spec is organised the way the aeroplane is, and the way
