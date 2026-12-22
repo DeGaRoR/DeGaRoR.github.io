@@ -227,7 +227,8 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
     // its layer is that colour - the texel the material samples; its uv transform is moot (a constant)
     const flatOf = t => (t && t.userData && t.userData.flat) || null;
     const ready = img => !!img && (Array.isArray(img) || (img.complete && img.naturalWidth > 0) || (!('complete' in img) && img.width > 0));
-    const imgOf = t => flatOf(t) || (t && t.image) || null;
+    const rawOf = t => (t && t.userData && t.userData.rawImage) || null;   // (PERF-MEM, ktx2.js: a swapped texture's own picture)
+    const imgOf = t => flatOf(t) || rawOf(t) || (t && t.image) || null;
     const nrKey = (n, r) => n + '|' + r;
     const ids = new WeakMap(); let nid = 0;
     const idOf = x => { if (!x) return 0; let i = ids.get(x); if (!i) ids.set(x, i = ++nid); return i; };
@@ -257,7 +258,7 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
       if (ud.houseU.uSnowK && ud.houseU.uSnowK.value > 0) return null;
       if (hook !== (ud.clouded ? ud.hookCloud : ud.hookHouse)) return null;
       const ts = [m.map, m.normalMap, m.roughnessMap].filter(Boolean);
-      for (const t of ts) if (t.channel || (!flatOf(t) && (!ready(imgOf(t)) || t.isDataTexture || t.isCompressedTexture))) return null;
+      for (const t of ts) if (t.channel || (!flatOf(t) && (!ready(imgOf(t)) || t.isDataTexture || (t.isCompressedTexture && !rawOf(t))))) return null;
       const tx = ts.filter(t => !flatOf(t));
       if (tx.length > 1) { const x0 = xform(tx[0]); if (tx.some(t => xform(t).some((v, i) => Math.abs(v - x0[i]) > 1e-7))) return null; }
       return { kind: 'plain', side, dith, key: 'plain:' + side + ':' + dith };

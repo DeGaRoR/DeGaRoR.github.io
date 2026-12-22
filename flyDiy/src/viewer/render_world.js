@@ -121,6 +121,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
                                       // at a hard-coded +-12000 either way, so on Jolene the
                                       // underlay and the markers were in two different frames
                                       // (G498.2). Set where the canvas is, from the same numbers.
+  let islandTexFull = null;           // PERF-MEM (?mem=albedo): the island's baked albedo, made when a material without the ground's hook asks
   let outerTexShared = null;          // W13.2: outer-ring texture, reused by strip patches
   let innerPatchShared = null;        // G386: the inner ring's material and uv law, for the premises' patch
   let outerMatShared = null;          // G398.3: the outer ring's material (its canopy tint), for a premises' patch beyond the inner ring
@@ -2474,7 +2475,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       return (((lakeR[q] * (1 - fu) + lakeR[q + 1] * fu) * (1 - fv) + (lakeR[q + G.w] * (1 - fu) + lakeR[q + G.w + 1] * fu) * fv) - 128) * 4;
     };
     drawnLakeSD = lakeRsd;
-    let islandTex = null, islandUV = null;
+    let islandTex = null, islandUV = null, islandTexReal = null;
     // THE ISLAND'S TEXTURES ARE THE GPU'S ONCE UPLOADED (AS1, G906). Each is a 3095 x 3920 RGBA DataTexture (46 MiB)
     // derived from the grids, and three keeps image.data for the life of the page only so that a lost context can
     // upload it again: ~277 MiB of CPU copies nobody reads. gpuOnly() drops the bytes in onUpdate (house_tarr.js's
@@ -2514,9 +2515,16 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // (G1230: read at the call, not captured - a budget that drops the colour grids once drawn (app.js) leaves this a
       // flat mid grey on a lost context instead of holding 35 MB for it)
       const albedoRGBA = () => rgbTexels(ISLA.albedo);
-      islandTex = gpuOnly(new THREE.DataTexture(albedoRGBA(), W2, H2, THREE.RGBAFormat, THREE.UnsignedByteType), albedoRGBA);
-      islandTex.colorSpace = THREE.SRGBColorSpace; islandTex.magFilter = islandTex.minFilter = THREE.LinearFilter;
-      islandTex.generateMipmaps = false; islandTex.anisotropy = MAX_ANISO; islandTex.flipY = false; islandTex.needsUpdate = true;
+      const albedoTex = (w, h, derive) => { const t = gpuOnly(new THREE.DataTexture(derive(), w, h, THREE.RGBAFormat, THREE.UnsignedByteType), derive);
+        t.colorSpace = THREE.SRGBColorSpace; t.magFilter = t.minFilter = THREE.LinearFilter;
+        t.generateMipmaps = false; t.anisotropy = MAX_ANISO; t.flipY = false; t.needsUpdate = true; return t; };
+      // PERF-MEM (19 Dec 2026; MEM_TRIAL, by the preset): THE BAKED ALBEDO IS NOT SENT WHERE THE GROUND'S HOOK PAINTS OVER IT.
+      // Every ground program under islandGroundHookFor reads this map and then writes diffuseColor.rgb = t (the live stack):
+      // 49 MB on the card that no pixel shows. One grey texel stands in (the same map slot, the same program); the picture
+      // itself is made only for a material WITHOUT the hook (islandTexFull: no hook at all, or a strip off every patch)
+      const full = () => islandTexReal || (islandTexReal = albedoTex(W2, H2, albedoRGBA));
+      if (typeof MEM_TRIAL === 'function' && MEM_TRIAL('albedo')) { islandTex = albedoTex(1, 1, () => new Uint8Array([128, 128, 128, 255])); islandTexFull = full; }
+      else islandTex = full();
       // row 0 of the grid is its north edge (z0): v runs with z, no flip
       islandUV = (x, z) => [(x - G.x0) / (G.w * G.cell), (z - G.z0) / (G.h * G.cell)];
     }
@@ -3030,6 +3038,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       warm: () => groundWarmList(),   // PERF-WORLDBUILD: the family's stand-ins (groundWarm above), whole from the 'ground programs' step
     };
     yield 'ground bake';
+    if (islandTexFull && !islandGroundHook) islandTex = islandTexFull();   // PERF-MEM: no hook - the picture is what is drawn
     const tex = islandTex || (yield* bakeGroundSteps(-INNER, -INNER, INNER, INNER, 512, { grain: true }));
     yield 'outer bake';
     const outerBake = yield* bakeGroundSteps(BX0, BZ0, BX1, BZ1, 512, { mini: true, mask: true });
@@ -3739,6 +3748,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         return gl && gl.copyBufferSubData && gl.COPY_WRITE_BUFFER ? gl : null; })();
       FARLOD.slots = FSLOT ? { on: true, sentKB: 0, grows: 0, moved: 0, writes: 0 } : { on: false };
       if (typeof window !== 'undefined') window.FLYDIY_FARSLOTS = FARLOD.slots;   // (the rig's read: tools/perf/load_matrix_eval.js)
+      let FSHARE = null;   // PERF-MEM: the one index buffer of every row (?mem=index)
+      const sharedIndex = () => new THREE.GLBufferAttribute(FSHARE.buf, FSLOT.UNSIGNED_INT, 1, 4, FSHARE.cap * TPL.length);
       const slotAlloc = (cap, from) => {
         const gl = FSLOT, T = gl.COPY_WRITE_BUFFER, R = gl.COPY_READ_BUFFER, live = from ? from.n : 0;
         // THE INDEX BUFFER'S TYPE (29 Nov, the transparent mountains' second cause): WebGL2 gives a buffer its type at its FIRST bind -
@@ -3748,23 +3759,34 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         // array bound (so no VAO's element binding moves), then filled through COPY_WRITE like the others (an element buffer may be)
         const born = b => { const vao = gl.getParameter(gl.VERTEX_ARRAY_BINDING); gl.bindVertexArray(null);
           gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null); gl.bindVertexArray(vao); };
+        // PERF-MEM (19 Dec 2026; MEM_TRIAL, by the preset): ONE INDEX FOR EVERY QUADRANT. Slot i's indices are the template + i x NV in
+        // every row, so the rows' index buffers are the same bytes, sixteen times over. FSHARE holds one, as long as the longest row
+        const share = typeof MEM_TRIAL === 'function' && MEM_TRIAL('index');
         const mk = (per, old, elem) => { const b = gl.createBuffer(); if (elem) born(b); gl.bindBuffer(T, b); gl.bufferData(T, cap * per, gl.DYNAMIC_DRAW);
           if (old && live) { gl.bindBuffer(R, old); gl.copyBufferSubData(R, T, 0, 0, live * per); gl.bindBuffer(R, null); }
           return b; };
         const S = { cap, n: live, fids: from ? from.fids.slice(0, live) : [], at: from ? new Map(from.at) : new Map(),
-                    pos: mk(NV * 12, from && from.pos), nor: mk(NV * 12, from && from.nor), uv: mk(NV * 8, from && from.uv), idx: mk(TPL.length * 4, from && from.idx, true) };
+                    pos: mk(NV * 12, from && from.pos), nor: mk(NV * 12, from && from.nor), uv: mk(NV * 8, from && from.uv), idx: share ? null : mk(TPL.length * 4, from && from.idx, true) };
         // the indices of every slot past the LIVE ones (29 Nov, the transparent mountains: from.cap here left the slots between the old
         // row's live count and its capacity with zero indices - the copy above takes only the live part - so a patch written there later
         // was never drawn)
-        const c0 = live, idx = new Uint32Array((cap - c0) * TPL.length);
-        for (let i = c0, o = 0; i < cap; i++) { const b = i * NV; for (let k = 0; k < TPL.length; k++) idx[o++] = TPL[k] + b; }
-        gl.bindBuffer(T, S.idx); gl.bufferSubData(T, c0 * TPL.length * 4, idx); gl.bindBuffer(T, null);
+        const c0 = live, fill = (buf, a, z) => { const idx = new Uint32Array((z - a) * TPL.length);
+          for (let i = a, o = 0; i < z; i++) { const b = i * NV; for (let k = 0; k < TPL.length; k++) idx[o++] = TPL[k] + b; }
+          gl.bindBuffer(T, buf); gl.bufferSubData(T, a * TPL.length * 4, idx); gl.bindBuffer(T, null); FARLOD.slots.sentKB += idx.byteLength / 1024; };
+        if (!share) fill(S.idx, c0, cap);
+        else if (!FSHARE || FSHARE.cap < cap) {
+          // a longer row than any before: a longer list, and every quadrant standing is pointed at it (a new attribute object:
+          // three rebinds the vertex array on identity) before the old one goes
+          const was = FSHARE, b = gl.createBuffer(); born(b); gl.bindBuffer(T, b); gl.bufferData(T, cap * TPL.length * 4, gl.STATIC_DRAW); gl.bindBuffer(T, null);
+          FSHARE = { buf: b, cap }; fill(b, 0, cap);
+          for (const Q of FARLOD.quads.values()) if (Q.slots && Q.slots.geo) Q.slots.geo.setIndex(sharedIndex());
+          if (was) gl.deleteBuffer(was.buf);
+        }
         const geo = S.geo = new THREE.BufferGeometry();
         geo.setAttribute('position', new THREE.GLBufferAttribute(S.pos, gl.FLOAT, 3, 4, cap * NV));
         geo.setAttribute('normal', new THREE.GLBufferAttribute(S.nor, gl.FLOAT, 3, 4, cap * NV));
         geo.setAttribute('uv', new THREE.GLBufferAttribute(S.uv, gl.FLOAT, 2, 4, cap * NV));
-        geo.setIndex(new THREE.GLBufferAttribute(S.idx, gl.UNSIGNED_INT, 1, 4, cap * TPL.length));
-        FARLOD.slots.sentKB += (cap - c0) * TPL.length * 4 / 1024;
+        geo.setIndex(share ? sharedIndex() : new THREE.GLBufferAttribute(S.idx, gl.UNSIGNED_INT, 1, 4, cap * TPL.length));
         return S;
       };
       const slotWrite = (S, slot, P) => { const gl = FSLOT, T = gl.COPY_WRITE_BUFFER;
@@ -3798,10 +3820,11 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         else if (old && old.boundingSphere) { geo.boundingSphere = old.boundingSphere; geo.boundingBox = old.boundingBox; }
         else { geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1); geo.boundingBox = new THREE.Box3(new THREE.Vector3(), new THREE.Vector3()); }
         geo.setDrawRange(0, S.n * TPL.length);
-        if (old !== geo) { Q.m.geometry = geo; if (old && old.dispose) old.dispose(); }
+        if (old !== geo) { Q.m.geometry = geo; if (FSHARE && old) old.setIndex(null);   // (three deletes a disposed geometry's index buffer: the shared one is not this row's)
+          if (old && old.dispose) old.dispose(); }
         // (the old row's buffers: three deletes them with a geometry it has drawn; one it never drew is ours to delete - twice is
         // nothing to GL, and the copy into the new row is already queued before either)
-        if (prev) for (const b of [prev.pos, prev.nor, prev.uv, prev.idx]) FSLOT.deleteBuffer(b);
+        if (prev) for (const b of [prev.pos, prev.nor, prev.uv, prev.idx]) if (b) FSLOT.deleteBuffer(b);
         Q.sig = Q.wantSig; Q.tris = nodes.length * TPL.length / 3; FARLOD.stats.rebuilds++;
         // (PERF-TRACE's 'deliver', as buildQuad says it below: the nodes before and after, the KB this re-cut SENT - its changed slots)
         { const FRq = (typeof window !== 'undefined' && window.FLIGHT_REC) || null;
@@ -9090,6 +9113,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           uv.setXY(i, (x - world.bounds.x0) / (world.bounds.x1 - world.bounds.x0), 1 - (z - world.bounds.z0) / (world.bounds.x1 - world.bounds.x0));
         }
         g2.computeVertexNormals();
+        if (islandTexFull && patchMat.map === outerTexShared) { patchMat.map = islandTexFull(); patchMat.needsUpdate = true; }   // PERF-MEM: this one has no ground hook
         const pm = new THREE.Mesh(g2, patchMat);
         pm.receiveShadow = true;
         scene.add(keep(pm));

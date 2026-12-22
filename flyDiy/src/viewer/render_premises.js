@@ -1026,6 +1026,61 @@ function make(THREE, scene, world, rec0, opts) {
     const M = patchWarmMesh.material;
     return [{ name: 'premises-patch', key: M.customProgramCacheKey(), material: M, mesh: patchWarmMesh }];
   }
+  // PERF-MEM (19 Dec 2026; MEM_TRIAL, by the preset): THE 2 M LEVEL ONLY WHERE THE EYE IS. Every block of every aerodrome and
+  // town put all four of its levels on the card as it was built, and the nearest (2 m) is three quarters of those bytes (64 a
+  // vertex with its index) - of fields 20 km away too, where the block is drawn at 16 m or as its super-cell's merge. Under the
+  // trial a block keeps its 2 m level as its SAMPLES (the height, the normal, the sink: 9 bytes a vertex) and the mesh is made of
+  // them when the eye comes within NEAR.lead of the distance it is drawn from, and given back past NEAR.drop: the same vertices
+  // in the same order, the same triangles. Until it is made the mesh wears the block's 4 m level: never a hole.
+  const NEAR = { on: typeof MEM_TRIAL === 'function' && MEM_TRIAL('levels'), lead: 250, drop: 600, cooks: 0, drops: 0 };
+  const NEAR_EDGE = n => [k => [k, 0], k => [n, k], k => [n - k, n], k => [0, n - k]];
+  function nearGeometry(R) {
+    const n = R.n, per = (n + 1) * (n + 1), RES = PL.res[0], C = R.chunks.length;
+    let nV = C * per, nT = C * n * n * 2; for (let c = 0; c < C; c++) for (let e = 0; e < 4; e++) if (R.skirts[c] >> e & 1) { nV += n + 1; nT += n * 2; }
+    const pos = new Float32Array(nV * 3), nrm = new Float32Array(nV * 3), uv = new Float32Array(nV * 2), pav = R.pav ? new Float32Array(nV) : null, idx = nV > 65535 ? new Uint32Array(nT * 3) : new Uint16Array(nT * 3);
+    let v = 0, q = 0;
+    const E = NEAR_EDGE(n);
+    for (let c = 0; c < C; c++) {
+      const ci = R.chunks[c][0], cj = R.chunks[c][1], base = v, f0 = c * per;
+      const put = (i, j, dy) => {
+        const f = f0 + j * (n + 1) + i, x = ci * PCH + i * RES, z = cj * PCH + j * RES, nx = R.nrm[f * 2] / 32767, nz = R.nrm[f * 2 + 1] / 32767, w = R.uvOf ? R.uvOf(x, z) : null;
+        pos[v * 3] = x - R.cx; pos[v * 3 + 1] = R.y[f] - dy - R.ly; pos[v * 3 + 2] = z - R.cz;
+        nrm[v * 3] = nx; nrm[v * 3 + 1] = Math.sqrt(Math.max(0, 1 - nx * nx - nz * nz)); nrm[v * 3 + 2] = nz;
+        if (w) { uv[v * 2] = w[0]; uv[v * 2 + 1] = w[1]; }
+        if (pav) pav[v] = R.pav[f] / 255;
+        return v++;
+      };
+      for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) put(i, j, 0);
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = base + j * (n + 1) + i, b2 = a + 1, cc = a + n + 1, dd = cc + 1; idx[q++] = a; idx[q++] = cc; idx[q++] = b2; idx[q++] = b2; idx[q++] = cc; idx[q++] = dd; }
+      for (let e = 0; e < 4; e++) if (R.skirts[c] >> e & 1) {
+        const top = [], bot = [];
+        for (let k = 0; k <= n; k++) { const [i, j] = E[e](k); top.push(base + j * (n + 1) + i); bot.push(put(i, j, R.drop)); }
+        for (let k = 0; k < n; k++) { idx[q++] = top[k]; idx[q++] = top[k + 1]; idx[q++] = bot[k]; idx[q++] = top[k + 1]; idx[q++] = bot[k + 1]; idx[q++] = bot[k]; }
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    if (pav) g.setAttribute('aPav', new THREE.BufferAttribute(pav, 1));
+    g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeBoundingSphere();
+    return g;
+  }
+  function nearTick(eye, all) {
+    if (!NEAR.on || !patch || !eye) return;
+    const due = []; let held = 0, n = 0;
+    for (const lod of patch.children) {
+      const N = lod.userData.near; if (!N) continue; n++;
+      const w = lod.matrixWorld.elements, D = Math.hypot(w[12] - eye.x, w[13] - eye.y, w[14] - eye.z);
+      if (!N.g && D < N.d + NEAR.lead) due.push([D - N.d, N]);
+      else if (N.g && D > N.d + NEAR.drop) { N.mesh.geometry = N.far; N.g.dispose(); N.g = null; NEAR.drops++; }
+      if (N.g) held++;
+    }
+    due.sort((a, b) => a[0] - b[0]);
+    // one a pass on the way in (they come a block at a time); what is drawn already, four
+    for (let i = 0; i < due.length && (all || i < (due[i][0] < 0 ? 4 : 1)); i++) {
+      const N = due[i][1]; N.g = nearGeometry(N.rec); if (typeof GPU_ONLY_GEO === 'function') GPU_ONLY_GEO(N.g); N.mesh.geometry = N.g; NEAR.cooks++; held++;
+    }
+    stats.patchNear = { blocks: n, held, waiting: due.length, cooks: NEAR.cooks, drops: NEAR.drops };
+  }
   function* buildPatchSteps(part) {
     const patchDue = () => { const Bd = part || typeof window === 'undefined' ? null : window.FLYDIY_WORLD_BUDGET; return !!(Bd && typeof Bd.left === 'function' && Bd.left() <= 0); };   // (PERF-WORLDBUILD: the roll-out's build under a host's budget)
     const b = extentWorld();
@@ -1158,6 +1213,23 @@ function make(THREE, scene, world, rec0, opts) {
         }
         const d = L === 0 ? 0 : Math.max(dPrev, half + Math.max(err * PL.focal / PL.tolPx, pierce * PL.focal, PL.res[L] * PL.minQuads));
         dPrev = d;
+        if (NEAR.on && L === 0) {   // PERF-MEM: the 2 m level as its samples (nearGeometry above makes the mesh of them)
+          const C = B.cs.length, R = { n, cx, cz, ly: lod.position.y, drop: PL.skirt[0], uvOf: (B.k && o.patchUV2) || o.patchUV || null, chunks: B.cs.map(c => list[c].split(',').map(Number)),
+            skirts: new Uint8Array(C), y: new Float32Array(C * per), nrm: new Int16Array(C * per * 2), pav: sinkOf && PAVs && PAVs.SINK && sunk ? new Uint8Array(C * per) : null };
+          const pS = R.pav ? PAVs.SINK.S * 0.98 : 0; let nE = 0;
+          B.cs.forEach((c, a) => {
+            const [ci, cj] = R.chunks[a];
+            [ck(ci, cj - 1), ck(ci + 1, cj), ck(ci, cj + 1), ck(ci - 1, cj)].forEach((nk, e) => { const nc = chunkIdx.get(nk); if (R.drop > 0 && !(nc !== undefined && KIND[nc] === KIND[c] && blockOf(nc) === blockOf(c))) { R.skirts[a] |= 1 << e; nE++; } });   // (G2115's rule, below)
+            for (let k = 0; k < per; k++) { const f = c * per + k, t = a * per + k;
+              R.y[t] = Y1[f]; R.nrm[t * 2] = Math.round(NRM[f * 3] * 32767); R.nrm[t * 2 + 1] = Math.round(NRM[f * 3 + 2] * 32767);
+              if (R.pav) R.pav[t] = Math.min(255, Math.max(0, Math.floor((Y0[f] - Y[f]) / pS * 255))); }
+          });
+          const mesh = new THREE.Mesh(new THREE.BufferGeometry(), matOwn(B.k)), t = C * n * n * 2 + nE * n * 2;
+          mesh.receiveShadow = true; mesh.name = 'premises:patch'; mesh.renderOrder = PATCH_ORDER; mesh.matrixAutoUpdate = false;   // PATCH-FIRST, as the levels below
+          lod.addLevel(mesh, d); lod.userData.near = { rec: R, mesh, g: null, far: null, d: 0, tris: t };
+          tris0 += t; trisAll += t;
+          continue;
+        }
         // the geometry: the chunk grids at stride s, plus a skirt round each chunk
         const drop = PL.skirt[L], vPer = (m + 1) * (m + 1) + 4 * (m + 1);
         const nV = B.cs.length * vPer, pos = new Float32Array(nV * 3), nrm = new Float32Array(nV * 3), uv = new Float32Array(nV * 2), idx = [];
@@ -1212,6 +1284,7 @@ function make(THREE, scene, world, rec0, opts) {
         mesh.receiveShadow = true; mesh.name = 'premises:patch'; mesh.renderOrder = PATCH_ORDER;   // the ground, after the occluders (render_world.js ORDER_NOTE)
         mesh.matrixAutoUpdate = false;
         lod.addLevel(mesh, d);
+        if (L === 1 && lod.userData.near) { const N = lod.userData.near; N.far = N.mesh.geometry = g; N.d = d; }   // PERF-MEM: the 4 m level stands in for the 2 m one until it is made
         if (L === 0) tris0 += idx.length / 3;
         trisAll += idx.length / 3;
       }
@@ -1231,7 +1304,7 @@ function make(THREE, scene, world, rec0, opts) {
         THREE.Object3D.prototype.updateMatrixWorld.call(lod, true);
         lod.traverse(m => { m.matrixAutoUpdate = false; m.matrixWorldAutoUpdate = false; });
       }
-      let t0 = 0, ta = 0; for (const lod of patch.children) (lod.levels || []).forEach((lv, i) => { const g = lv.object.geometry, t = g && g.index ? g.index.count / 3 : 0; if (!i) t0 += t; ta += t; });
+      let t0 = 0, ta = 0; for (const lod of patch.children) (lod.levels || []).forEach((lv, i) => { const g = lv.object.geometry, t = !i && lod.userData.near ? lod.userData.near.tris : g && g.index ? g.index.count / 3 : 0; if (!i) t0 += t; ta += t; });
       Object.assign(patch.userData, { chunks: [...A.act].sort(), neighbours: A, tris: t0, trisAll: ta, blocks: patch.children.filter(c => c.isLOD).length, sunk: (patch.userData.sunk || 0) + sunk, sinkDeep: Math.max(patch.userData.sinkDeep || 0, sinkDeep) });
       patchKey = key;
     } else {
@@ -1239,6 +1312,7 @@ function make(THREE, scene, world, rec0, opts) {
     patch = group; patchKey = key;
     G.ground.add(patch);
     }
+    if (NEAR.on && o.eye) { patch.updateMatrixWorld(true); nearTick(o.eye(), true); }   // PERF-MEM: what the eye is near is made with the build
     farRebuild(part ? part.blocks : null);   // (G3088) the super-cells these blocks are in: merged again
     // G1200 (MEM-DIET): the sampling's grids go with the build. The patch materials' hooks (matOwn, cached across
     // rebuilds) are closures of this generator: its context - these four grids with it - lived as long as they did
@@ -2632,7 +2706,7 @@ function make(THREE, scene, world, rec0, opts) {
     }, () => {});
   }
   function meanOf(tex) {
-    const img = tex && tex.image; if (!img) return null;
+    const img = tex && ((tex.userData && tex.userData.rawImage) || tex.image); if (!img) return null;
     if (texMean.has(img)) return texMean.get(img);
     const M = typeof TEX_MEANS !== 'undefined' ? TEX_MEANS : null, k = meanKey(img), m = M && k ? M[k] : null;
     if (m) { const c = new THREE.Color().setRGB(m[0] / 255, m[1] / 255, m[2] / 255, THREE.SRGBColorSpace); texMean.set(img, c); return c; }   // (the table answers an image still decoding too)
@@ -3656,6 +3730,7 @@ function make(THREE, scene, world, rec0, opts) {
     t1 = tmNow(); TM.ms[TMI.rise] += t1 - t; t = t1;
     if (++freezeTick % 60 === 0) freezeStatic(true);
     if (typeof WALK_SKIP !== 'undefined' && WALK_SKIP.on) WALK_SKIP.tick(THREE, G, FROZEN_GROUPS, root);   // (?mwfix=1: what stands frozen leaves three's matrix walk)
+    if (NEAR.on && freezeTick % 5 === 2 && o.eye) nearTick(o.eye());   // PERF-MEM
     if (freezeTick % 10 === 5 && FAR.cells.size && o.eye) farTick(o.eye());   /* (G3088) */
     t1 = tmNow(); TM.ms[TMI.freeze] += t1 - t; t = t1;
     if ((SMALLF.on || SMALLF.hidden) && freezeTick % 7 === 3 && o.eye && o.focalPx) { const e = o.eye(); if (e) smallFarTick(e, o.focalPx()); }   // SMALL-FAR

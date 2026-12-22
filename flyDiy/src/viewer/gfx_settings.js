@@ -335,6 +335,13 @@
         { v: '1536', label: '1536', why: 'between the two: ~0.5 GB more graphics memory than 1024 - RELOADS the page' },
         { v: '2048', label: '2048', why: 'the sharpest far trees: ~1.1 GB more graphics memory than 1024, the same speed - RELOADS the page' },
         { v: '512', label: '512', why: 'the far trees from 512 px cards: the least graphics memory, the far forest a little browner and speckled - RELOADS the page' } ] },
+    // MEM-PRESETS (the user via A0, 20 Dec: "get Retro and Laptop well under 3 GB of graphics memory", their yes the same evening, and
+    // "options go in the menu"): the graphics-memory savings (assets.js MEM_TRIAL) - Retro on the 3080, after the tour, 3.5 -> 2.6 GB.
+    // auto: on for laptop (potato) and retro (MEM_OF); the player's pick wins; ?mem= rigs over the row
+    { k: 'litePics', label: 'lighter pictures', free: true, reload: true, def: 'auto', steps: [
+        { v: 'auto', label: 'auto', why: 'on with the laptop and retro presets, off with the others - RELOADS the page' },
+        { v: 'on',   label: 'on', why: 'the pictures on buildings, trunks, rocks and sheds kept compressed, and the fine ground of an airfield only near you: close to 1 GB less graphics memory, made to look the same - RELOADS the page' },
+        { v: 'off',  label: 'off', why: 'every picture as it was made: the most graphics memory - RELOADS the page' } ] },
     // DEBRIS-NEW (debris-1; the same call: old / new so the user can swap)
     { k: 'debrisLook', label: 'fallen wood', free: true, def: 'classic', steps: [
         { v: 'classic', label: 'classic', why: 'the sticks and logs as they were: thrown evenly at each ground’s rate (the muskeg’s the highest)' },
@@ -720,6 +727,13 @@
   const pavRung = () => { const q = /[?&]pavdetail=(full|low|min)(?:&|$)/.exec((W.location && W.location.search) || ''); if (q) return q[1];
     return S.pavdetail === 'auto' || !S.pavdetail ? (PAVD_OF[S.preset] || PAVD_OF[S.build] || 'min') : S.pavdetail; };
   let BOOT_PAVD = 'min';
+  // MEM-PRESETS (the user via A0, 20 Dec: "get Retro and Laptop well under 3 GB of graphics memory"): the presets whose load takes the
+  // graphics-memory savings (assets.js MEM_TRIAL: the unused albedo, shared indices, compressed pictures, the 2 m ground level only near
+  // the eye). A preset's change waits for the next load, like the bumps and the roads; the row's
+  // own change reloads. A custom mix follows its build
+  const MEM_OF = { potato: true, retro: true };
+  const memRung = () => S.litePics === 'on' || S.litePics !== 'off' && !!(MEM_OF[S.preset] || !PRESETS[S.preset] && MEM_OF[S.build]);
+  let BOOT_MEM = false;   // set right after load(), like BOOT_PAVD
   // VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log of 14 Dec): THE CARD'S OWN MEMORY caps the build levers whatever the
   // preset. Retro held 4.3 GB in the shed and 4.7 GB on the ground (the recorder's live count) on a 3 GB card - the driver paged
   // and the ground frames went to 77 ms of GPU and 70 ms of work. The two impostor arrays alone were 2 x 651 MB at a 1024 sheet.
@@ -960,6 +974,8 @@
         BOOT_MAT.rockTex !== S.rockTex && !/[?&]rockcliff=/.test(W.location.search || ''))) { W.location.reload(); return; }
     // BUMP-DETAIL: the strips were built with BOOT_BUMPS - the row's own change reloads when the rung differs (never under a ?bumps= rig)
     if (ks.includes('bumps') && bumpsRung() !== BOOT_BUMPS && W.location && !/[?&]bumps=/.test(W.location.search || '')) { W.location.reload(); return; }
+    // MEM-PRESETS: the pictures were loaded with BOOT_MEM (never under a ?mem= rig)
+    if (ks.includes('litePics') && memRung() !== BOOT_MEM && W.location && !/[?&]mem=/.test(W.location.search || '')) { W.location.reload(); return; }
     // PAVE-MIN: the pavement's program was compiled with BOOT_PAVD (never under a ?pavdetail= rig)
     if (ks.includes('pavdetail') && pavRung() !== BOOT_PAVD && W.location) { W.location.reload(); return; }
     // colour management is decided at construction: store the choice for the
@@ -1019,7 +1035,7 @@
   // menu mounts before and after the grouping). The groups are the host's collapsible sections when it gives
   // H.section, and are ordered by what a player reaches for: the cost first, the picture's parts after it.
   const GROUPS = [
-    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'evenwait', 'drawDist', 'planeMat', 'cabinOut', 'farTrees'] },
+    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'evenwait', 'drawDist', 'planeMat', 'cabinOut', 'farTrees', 'litePics'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
     { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'treecap', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'fieldSparse', 'fieldClumps', 'fieldWide', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'pavdetail', 'bumps'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror', 'lakeReach'] },
@@ -1288,7 +1304,7 @@
   const SCREEN = [
     // MENU-SPLIT (the user, 19 Dec: "possibly split menus having too many options in the graphics menu"): 'Ground & forest' had grown to 24
     // rows, so it is four pages of nine rows at most; GATE GFX holds the count
-    { k: 'display', label: 'Display', rows: ['fps', 'steady', 'evenwait', 'aa', 'scale', 'drawDist', 'planeMat', 'cabinOut'] },
+    { k: 'display', label: 'Display', rows: ['fps', 'steady', 'evenwait', 'aa', 'scale', 'drawDist', 'planeMat', 'cabinOut', 'litePics'] },
     { k: 'ground',  label: 'Ground & runways', rows: ['ground', 'terrain', 'pavdetail', 'pavlod', 'bumps'] },
     { k: 'trees',   label: 'Trees', rows: ['density', 'bands', 'treecap', 'farTrees', 'canopy', 'sway'] },
     { k: 'grass',   label: 'Grass', rows: ['covTufts', 'fieldSparse', 'fieldClumps', 'fieldWide', 'lawn'] },
@@ -1533,6 +1549,7 @@ html.phone #gfxScreen :is(.gsRungs,.gsNav){scrollbar-width:none}html.phone #gfxS
   load();
   BOOT_BUMPS = bumpsRung();   // BUMP-DETAIL: the rung this load's strips are built with, from the loaded choice
   BOOT_PAVD = pavRung();      // PAVE-MIN: the pavement program's rung, the same way
+  BOOT_MEM = memRung();   // MEM-PRESETS: fixed for this load
   // the colour row must SAY what runs: the page's loader decided it before
   // this script, from the same stored key, so read the truth back
   if (W.THREE && W.THREE.ColorManagement) S.colour = W.THREE.ColorManagement.enabled ? 'managed' : 'linear';
@@ -1543,6 +1560,7 @@ html.phone #gfxScreen :is(.gsRungs,.gsNav){scrollbar-width:none}html.phone #gfxS
     aaTier: () => aaTier(),   // AA-AUTO: the tier the aa row draws with ('auto' resolved by the screen)
     bumps: () => ({ rung: BOOT_BUMPS, k: BUMPS_K[BOOT_BUMPS] || 1, of: Object.assign({}, BUMPS_OF) }),   // BUMP-DETAIL: this load's rung (render_world stripSpec)
     pavdetail: () => ({ rung: BOOT_PAVD, of: Object.assign({}, PAVD_OF) }),   // PAVE-MIN: this load's rung (pavement.js detail())
+    mem: () => BOOT_MEM, memOf: () => Object.assign({}, MEM_OF),   // MEM-PRESETS: this load's graphics-memory savings (assets.js MEM_TRIAL), and the presets auto turns them on for
     BUDGETS, budget, townAll,   // G1230; G1526 townAll: Metlakatla built (the row under the budget's cap and the software rung): the build budget the world builds to (GFX.budget().mipSkip, .townBoot, ...)
     set, apply, mount, mountWorld, presetOf, frameText,
     setMany, screen: SCR,   // THE GRAPHICS SCREEN (the user 9 Dec): GFX.screen.open({ noReload, after }) - the rungs, the categories, Apply

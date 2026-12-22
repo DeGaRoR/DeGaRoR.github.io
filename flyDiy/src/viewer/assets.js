@@ -107,6 +107,15 @@
   }
   if (typeof window !== 'undefined') { window.ASSET_FETCH = assetFetch; window.ASSET_FETCH_FRESH = load; }
 })();
+// MEM_TRIAL(name) - PERF-MEM (19 Dec 2026): THE GRAPHICS-MEMORY SAVINGS. ON for the presets GFX.mem() names (gfx_settings.js MEM_OF:
+// '1 laptop' and '2 retro'), off on the others. ?mem=0 turns them all off (the A/B).
+// ?mem=1 turns them all on, ?mem=albedo,index,tex the named ones (render_world.js: albedo, index; ktx2.js: tex).
+const MEM_TRIAL = (() => {
+  // (asked at the call, never at eval: this file runs before gfx_settings.js, and the preset's choice is that file's, fixed for the load)
+  const m = typeof location !== 'undefined' && /[?&]mem=([a-z0-9,]+)(?:&|$)/.exec(location.search || ''), on = m ? m[1].split(',') : null;
+  return name => { if (on) return on.includes('1') || on.includes(name); const G = typeof window !== 'undefined' && window.GFX; return !!(G && G.mem && G.mem()); };
+})();
+if (typeof window !== 'undefined') window.MEM_TRIAL = MEM_TRIAL;
 // GPU_ONLY_GEO(geometry) - G1200 (MEM-DIET): A GEOMETRY THAT IS ONLY DRAWN GIVES ITS CPU COPY BACK ONCE UPLOADED. Each
 // attribute's (and the index's) array is swapped for an empty one of its type in three's onUploadCallback: the bytes
 // live on the GPU, `count` (a stored property) still draws them, the bounds are computed first (frustum culling and

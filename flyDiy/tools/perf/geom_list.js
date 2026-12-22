@@ -1,0 +1,33 @@
+#!/usr/bin/env node
+// geom_list.js - THE VERTEX AND INDEX BUFFERS BY OWNER AND BY ATTRIBUTE (Perf Lead, 20 Dec 2026: Retro's 826 MB of vertex buffers). gpu_names.js names a
+// buffer by its call chain, and every mesh's chain is the same; this walks what the renderer holds instead: every draw of the page, and every object of the
+// scenes, gives its geometry; each attribute's array counts once, with its name, its type, whether it is the same number at every vertex, and whether the
+// mesh was drawn in the last frames. Counts only: the same on a software card (cloud).
+//   node tools/perf/geom_list.js --out <dir> [--q 'gfx=retro&vram=3&mem=1'] [--size 640x360] [--cap 7200] [--boot 2400] [--soft]
+'use strict';
+const fs = require('fs'), path = require('path'), { HOOK } = require('./gpu_names.js');
+const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; }, OUT = path.resolve(opt('out', 'geom_list')), SOFT = argv.includes('--soft');
+const WALK = `(async () => { const R = FLIGHT_PROBE.renderer(), f0 = R.renderBufferDirect, roots = new Set(), drawn = new Set(); let on = true;
+  const r0 = R.render; R.render = function (s) { if (s && s.isScene) roots.add(s); return r0.apply(this, arguments); };
+  R.renderBufferDirect = function (c, s, g, m, o) { drawn.add(g); return f0.apply(this, arguments); };
+  for (let i = 0; i < 40; i++) await new Promise(r => requestAnimationFrame(r)); R.render = r0; R.renderBufferDirect = f0;
+  let S = FLIGHT_PROBE.model().grp; while (S.parent) S = S.parent; roots.add(S); try { const g = FLIGHT_PROBE.garage(); if (g && g.scene) roots.add(g.scene); } catch (e) {}
+  const own = o => { const u = o.userData || {}, m = [].concat(o.material)[0]; if (u.censusOwner) return String(u.censusOwner); try { const a = window.PROGRAMS && PROGRAMS.ownersOf && m && PROGRAMS.ownersOf(m); if (a && a[0]) return String(a[0]); } catch (e) {} let s = '', p = o, d = 0; while (p && d++ < 4) { if (p.name) s = s ? p.name + '/' + s : p.name; p = p.parent; } return 'named ' + (s || o.type).replace(/[#_ :.-]?\\d+(?=\\/|$)/g, ''); };
+  const seen = new Map(), P = R.properties, onCard = a => { try { const x = a.isInterleavedBufferAttribute ? a.data : a; return !!(R.__attrs ? R.__attrs.get(x) : true); } catch (e) { return true; } };
+  const flat = a => { if (a.isInterleavedBufferAttribute || !a.array || a.count < 2) return false; const n = a.itemSize, v = a.array; if (!v.length) return false; for (let i = n; i < v.length; i++) if (v[i] !== v[i - n]) return false; return true; };
+  const add = (a, name, o, g) => { const x = a.isInterleavedBufferAttribute ? a.data : a, arr = x.array; const key = arr && arr.buffer ? x : x; if (seen.has(key)) { seen.get(key).users++; return; }
+    const bytes = arr ? arr.byteLength : x.count * x.itemSize * 4; let f = false; try { f = flat(a); } catch (e) {} seen.set(key, { bytes, name: name + ':' + (arr ? arr.constructor.name.replace('Array', '') : 'gone') + a.itemSize, flat: f, owner: own(o), drawn: drawn.has(g), hidden: !o.visible, users: 1, gone: !arr || !arr.length }); };
+  let meshes = 0; for (const s of roots) s.traverse(o => { const g = o.geometry; if (!g || !g.attributes) return; meshes++; for (const k in g.attributes) add(g.attributes[k], k, o, g); if (g.index) add(g.index, 'index', o, g); if (o.instanceMatrix) add(o.instanceMatrix, 'instanceMatrix', o, g); if (o.instanceColor) add(o.instanceColor, 'instanceColor', o, g); });
+  const T = {}; let all = 0, dr = 0; for (const e of seen.values()) { all += e.bytes; if (e.drawn) dr += e.bytes; const k = e.owner; const t = T[k] = T[k] || { bytes: 0, drawn: 0, n: 0, at: {} }; t.bytes += e.bytes; t.n++; if (e.drawn) t.drawn += e.bytes; const q = e.name + (e.flat ? ' ONE VALUE' : ''); t.at[q] = (t.at[q] || 0) + e.bytes; }
+  return { roots: roots.size, meshes, buffers: seen.size, bytes: all, drawnBytes: dr, geometries: R.info.memory.geometries, owners: T, gl: window.__GN().tot }; })()`;
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true }); let code = 0, rig = null;
+  try {
+    rig = await require('../page_rig.js').start({ cap: +opt('cap', 3000), boot: +opt('boot', 900), q: opt('q', 'gfx=retro&vram=3&mem=1'), size: opt('size', '1920x1080'), page: 'index.html', soft: SOFT, headed: !SOFT, needGpu: !SOFT, init: HOOK, name: 'geom_list' });
+    await rig.fly(); await rig.frames(SOFT ? 40 : 240); const d = await rig.J(WALK); fs.writeFileSync(path.join(OUT, 'geom_stand.json'), JSON.stringify(d));
+    const M = b => (b / 1e6).toFixed(1); console.log('GL says', JSON.stringify(d.gl), '| walked', d.buffers, 'buffers', M(d.bytes), 'MB, of geometries drawn just now', M(d.drawnBytes), 'MB;', d.meshes, 'meshes,', d.geometries, 'geometries on the card');
+    for (const [k, t] of Object.entries(d.owners).sort((a, b) => b[1].bytes - a[1].bytes).slice(0, 45)) console.log(M(t.bytes).padStart(7), 'MB, drawn', M(t.drawn).padStart(6), 'x' + t.n, k, '|', Object.entries(t.at).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([q, b]) => q + ' ' + M(b)).join(', '));
+    console.log('errors', JSON.stringify(rig.errors || []).slice(0, 500));
+  } catch (e) { code = 1; console.log('FAILED', e && e.stack); }
+  if (rig) await rig.close(); process.exit(code);
+})();
