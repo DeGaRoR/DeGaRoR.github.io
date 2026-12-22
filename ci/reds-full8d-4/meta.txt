@@ -45,3 +45,6 @@ L14 start 2026-12-22T15:44:42Z: node tools/run_gates_long.js --no-build --jobs=1
 L14 end   2026-12-22T16:03:02Z
 L15 start 2026-12-22T16:03:06Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
 L15 end   2026-12-22T16:16:02Z
+L16 start 2026-12-22T16:16:05Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
+(note, 2026-12-22T16:31:17Z: the L9 retry of TAILWHEEL was not needed: the gate's first run did print its own line 'GATE TAILWHEEL: FAIL (1)', which this runner's retry check missed (it wanted nothing after FAIL). Both runs are reported; both FAIL.)
+L16 end   2026-12-22T16:36:03Z
