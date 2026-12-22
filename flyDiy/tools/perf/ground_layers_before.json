@@ -1,5 +1,5 @@
 {
- "base": "accepted by node tools/_groundlib_check.js --update (2026-11-17); the Chrome proof of the migration: git log tools/perf/ground_layers_before.json",
+ "base": "accepted by node tools/_groundlib_check.js --update (2026-12-22); the Chrome proof of the migration: git log tools/perf/ground_layers_before.json",
  "chrome": "",
  "made": "tools/_groundlib_check.js --update",
  "layer": "SHA-256 of the 512x512 RGBA8 layer as the old code packed it in the page",
@@ -91,6 +91,10 @@
   "trondFace": {
    "A": "f4528be9cc627532d1ec24168b652f53d9073bd628133c8a2e558ba14bd571cd",
    "N": "f240e5acf323f81a99f9b0b2bd20541e487eecdb9e2342651a5499c7257d9876"
+  },
+  "snowNear": {
+   "A": "ab95b57fc92653c2ddacaa9e0d03c88b95cf89f37c6f6fcffaad5b411cb72827",
+   "N": "2e29cbc744214480ae481fccd6f0b62cc363b5ddf89c57998c38b096821b8d39"
   }
  },
  "pavement": {
@@ -447,6 +451,12 @@
     "nor": "74349ab1f6754a52d08f3968ae554a225ac077f9b2fd46448d86653ae9af27d5",
     "rough": "3fb6a6cda41da5c525310966f88354c05ae9dd1e820b7650bb849ffa4d6fed81",
     "height": "0bd8052c1d88437e0a9ebfbe130936de43ad5815807a168b64695d6290520581"
+   },
+   "snowNear": {
+    "diff": "9a56f0a275778c3760b51890b91c3aadc53c4ad75d62fb19de31bd83bb37a79b",
+    "nor": "a235592a00b0bac818dcab31dc97f1a665c937e8d10be6bba171bcc361c8360f",
+    "rough": "3c22d322ca38c53e1e93f5d3596b858f141d348346cdbfbbba0d9090cf91e503",
+    "height": "c58e772206388727905404f238163b231f7d5e92d1807d0b3adcdc14bf6e87e1"
    }
   },
   "pavement": {
