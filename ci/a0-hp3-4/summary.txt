@@ -1,4 +1,4 @@
-a0-hp3-4: line 12/26 in 11:28:02
+a0-hp3-4: line 13/26 in 12:00:10
 a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -107,10 +107,10 @@ L11 LINKFLEX         PASS
 L11 JOINPARITY       3 FAIL
 L11 COVERBOOT        PASS
 L12 ROCKMAP          PASS
-L13 COVERBLOCKS      not run yet
-L13 ACCEPT           not run yet
-L13 DMGCERT          not run yet
-L13 TAKEOFF          not run yet
+L13 COVERBLOCKS      PASS
+L13 ACCEPT           FAIL
+L13 DMGCERT          PASS
+L13 TAKEOFF          FAIL
 L14 FLIGHTSCRIPT     not run yet
 L14 PROPCLEAR        not run yet
 L14 ULTRALIGHT       not run yet
@@ -166,5 +166,10 @@ note: LODS, POSEBACK, FLEX print two GATE lines, one of information and one "PAS
       FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
       FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 == L12.log: ===== LINE 12/26 2026-12-22T11:20:54Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP -> ===== EXIT 0 2026-12-22T11:28:02Z
+== L13.log: ===== LINE 13/26 2026-12-22T11:28:05Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,TAKEOFF -> ===== EXIT 1 2026-12-22T12:00:10Z
+  ACCEPT FAIL rows, word for word:
+        FAIL app.js: the leg ticked and signed beside the HUD (ACCEPT_REC.frame; GAME-MENUS' hudWind, RETRACT's hudGear and CONTROLS-STRIP's ctlStrip may sit between)
+  TAKEOFF FAIL rows, word for word:
+        FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 
-counts so far: PASS 93 / FAIL 8 / NO VERDICT 0
+counts so far: PASS 95 / FAIL 10 / NO VERDICT 0
