@@ -320,10 +320,11 @@ function genCertForces(sysOf, F, cap) {
   const def = S.def, n = F.length / 3, dof = S.dof, B = def.beams, P = S.X, N = S.N;
   const u = new Float64Array(n * 3), x = new Float64Array(n * 3), r = new Float64Array(N);
   const out = new Float64Array(B.length), E = new Float64Array(B.length * 4);
+  let lam = 1;   // the share of the load applied (WS-524 round 3: the load steps below)
   const resid = () => {
     for (let i = 0; i < n * 3; i++) x[i] = P[i] + u[i];
     r.fill(0);
-    for (let i = 0; i < n * 3; i++) if (dof[i] >= 0) r[dof[i]] = F[i];
+    for (let i = 0; i < n * 3; i++) if (dof[i] >= 0) r[dof[i]] = lam * F[i];
     for (let bi = 0; bi < B.length; bi++) {
       const b = B[bi], k = S.kOf(b);
       if (!(k > 0)) { out[bi] = 0; continue; }
@@ -407,12 +408,14 @@ function genCertForces(sysOf, F, cap) {
   // the largest applied load, so a case at rest to that share is an answer even with a step still moving (put())
   const rmax = () => { let m = 0; for (let i = 0; i < N; i++) { const a = Math.abs(r[i]); if (a > m) m = a; } return m; };
   let Fm = 0; for (let i = 0; i < n * 3; i++) if (dof[i] >= 0 && Math.abs(F[i]) > Fm) Fm = Math.abs(F[i]);
-  let it = 0, du = Infinity, T = S, rn, rn6 = Infinity;
+  let it = 0, du = Infinity, T = S, rn, rn6 = Infinity, every = 6, it0 = 0;
   const u1 = new Float64Array(n * 3);
-  resid(); rn = rmax();
-  for (; du > 1e-6 && it < GEN_CERT_ROUNDS; it++) {
-    if (it % 6 === 0) { if (it >= 60 && !(rn < 0.99 * rn6)) break; rn6 = rn; }
-    if (it === 1 || (it > 1 && it % 6 === 0)) T = tangent() || T;   // the tangent once, refreshed every 6 rounds
+  const newton = () => {
+  resid(); rn = rmax(); du = Infinity; rn6 = Infinity;
+  for (it0 = it; du > 1e-6 && it - it0 < GEN_CERT_ROUNDS; it++) {
+    const j = it - it0;
+    if (j % 6 === 0) { if (j >= 60 && !(rn < 0.99 * rn6)) break; rn6 = rn; }
+    if ((j === 0 && it0 > 0) || j === 1 || (j > 1 && j % every === 0)) T = tangent() || T;   // the tangent once, refreshed every 6 rounds (every round on the load steps)
     const y = genCertBack(T, r);
     // a step capped at 2 cm a node (the frame's own deflections are centimetres; a larger step is the slack modes'
     // linear guess, never the answer) - round 0 at GEN_CERT_STEP0
@@ -432,6 +435,20 @@ function genCertForces(sysOf, F, cap) {
       a *= 0.5;
     }
     rn = rn1;
+  }
+  };
+  newton();
+  // WS-524 round 3 (Deform 23 Dec): A SOLVE THAT STILL FAILS IS RETRIED IN LOAD STEPS. A 15 m glass wing at its limit
+  // bends through a geometry its unloaded tangent does not know (the LS4's own bench case: 60 rounds, residual 3.4 x the
+  // load, its root fittings then sized to 9.9 kN - W4 deform-w4-ls4g); the classic cure is continuation: from rest, a
+  // fifth of the load at a time, each step's answer the next one's start, the tangent refreshed every round. Only a case
+  // the plain solve left unanswered pays for it, so every converged certificate keeps its numbers to the bit.
+  if (!(du < GEN_CERT_CONV) && !(rn / Math.max(1, Fm) < GEN_CERT_RES)) {
+    const u0 = u.slice(), du0 = du, rn0 = rn, out0 = out.slice(), E0 = E.slice();
+    u.fill(0); every = 1;
+    for (const l of [0.2, 0.4, 0.6, 0.8, 1]) { lam = l; newton(); }
+    if (!(rn < rn0)) { u.set(u0); du = du0; rn = rn0; out.set(out0); E.set(E0); }   // (the steps did no better: the first answer stands)
+    out.steps = 5;
   }
   out.U = i => u[i]; out.iters = it; out.conv = du; out.res = rn / Math.max(1, Fm);
   return out;
