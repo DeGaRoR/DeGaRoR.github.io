@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T20:01:21Z
+2026-12-22T20:02:17Z
 RUNNING: pl-edit-a-dc3 since 17:17Z (build, then _instant_pick_check --builds dc3 --all, alone; several hours)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3 at 19:53Z: 
@@ -122,3 +122,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - ws522-ab DONE (helper 12, * Garage, f5f5f048b): PASS 9 / FAIL 1 / NO VERDICT 0 of 10; _cowl_check.js exit 1 (GATE COWL: FAIL); the one FAIL row, the same in run.log and cowl.txt: '...its entry: what cutout, end side, item 0, pos on the skin, the normal facing its view' (the side cut-out, mirrored pair); checked. Helper 12 now offered fincut's 12 card gates; helper 21, never started, archived
 - deform-w4-pair DONE (WORKER-4 19:37-19:58Z, 5bec0331f CUT 5 pair proof): as expected - DMGWALL PASS, DMGSETTLE FAIL on the single row 'metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)' (master's own), DMGSKIN PASS, BENCHTORN PASS, DMGWALL-SELFTEST PASS
 - deform-w4-scar4l DONE (helper 9, e57a20a2b): card GATE DMGSCAR: FAIL (7 of 111), master + the new gate file FAIL (8 of 111), SELFTEST DMGSCAR: PASS - BUT e57a20a2b's _dmg_scar_check.js line 167 has the hop's bookkeeping after a // comment on the same line (allBytes, scarSends, bytes, SV.simViewDmgApply(stW, P) never run; WORKER-4 read the line), so rows 4 and 4L fail on every build and the selftest's 'red on 4L' proves nothing. With only that line split (diagnostic copy): card FAIL 1 of 111, master FAIL 2 of 111, 4L ok on all 3 builds on both sides (master's 4L passes under the new rule), and the selftest passes with both live mutants red on 4L. Left: the drop rows (card: 6 m/s; master: 10 ft/s and 6 m/s). Helper 9 idle, kept for the next job
+- deform-w4-noseland (* Deform ~20:05Z: claude/deform-noseleg-wip 3d8aa5d11 = 38fdd3d5a + the 4L rule with line 167 fixed; 15 landing gates card vs master + the scar selftest) -> helper 9 as its job 6
