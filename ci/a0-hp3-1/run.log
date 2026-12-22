@@ -3060,3 +3060,234 @@ wall             810.0 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 
 ##### L10 exit 1 (2026-12-22T10:27:26Z)
+
+##### L11 (2026-12-22T10:27:30Z): cd /workspace/wt-a0-hp3-1/flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,GLLOSS,PHONEFX,SHEDSHADOW,DMGPAGEW,DMGOCCUPANT
+=== NIGHTEXPOSURE ===
+GATE NIGHTEXPOSURE: PASS
+=== GLLOSS ===
+GATE GLLOSS
+  ok   1a no loss: the header says nothing of one
+  ok   1b the loss is an event with its time, the canvas, where, the preset and the browser's reason ([61234,"contextlost",null,"c, flight, retro, GPU reset"])
+  ok   1c the event and the header are in the store at once, not at its next 5 s
+  ok   1d the restore too; the header holds both, with the clock time
+  ok   1e after the reload the new session's header names the loss of the session before
+  ok   1f and the session after that one no longer does
+  ok   1g a loss in the garage says so; no reason given: none written
+  ok   1h the recorder off (?rec=0): no listener
+  ok   1i analyze_log.js on the saved log: the loss and the restore with their times, the session before, and 0 on a clean log
+  ok   2a no loss: no message
+  ok   2b a loss in flight: the message, the flight paused, the draw held (pause, draw held, focus Reload the game)
+  ok   2c the context given back: the message STAYS, still paused, still not drawn
+  ok   2d one button, "Reload the game": the work saved, then the reload (saved, reload)
+  ok   2e the lighter preset is one step down (retro -> 1 laptop), the address kept (saved, to http://localhost/flyDiy/index.html?world=jolene&gfx=potato)
+  ok   2f the player had paused: the pause is not pressed off
+  ok   2g a custom mix steps down from the preset it was built on
+  ok   2h the lightest preset: the one button alone
+  ok   2i the hangar: the aeroplane is kept, no flight spoken of; it stays too
+  ok   2j the phone's garage, made whole by studio.js: the message goes with the restore, as before
+  ok   2k the phone with a world built: it stays
+  ok   2l a rig: no message, nothing held (page_rig.js fails the run itself)
+  ok   2m the negative control: with the old restore line the message goes away over the broken world
+  ok   2n never given back: the button works from the loss alone
+  ok   2s the message stands over every layer of the game (Tim's band is 2147482500)
+  ok   2o lost while the world loads: the message, no flight spoken of, and the flight that begins under it is paused once
+  ok   2p lost again soon after the reload: the lighter preset is the button, "reload as it is" the link; twice on ONE page is not that
+  ok   2q again on the lightest: no lighter one promised
+  ok   2r a loss 16 minutes ago is not "again"
+  ok   2t "save the log" saves this session's log and reloads nothing; a refused save is said
+  ok   3a the tutorial's guard lets a click on the message through
+  ok   3b it still holds a click outside the step, and lets the step's own through
+  ok   3c the negative control: without the line the click is held
+GATE GLLOSS: PASS
+=== PHONEFX ===
+PASS the phone profile (the studio room)
+PASS the studio baked the panes their own reflections (STUDIO.glassDome 0.5, GLASS_DOME 0.5; a texture apart from the room's)
+PASS the Cub stands with its panes (8 glass materials)
+PASS every pane mirrors the glass bake (material.envMap)
+PASS the metals and the skin keep the room's (183 materials; the PHONE-1b look)
+PASS a restored context re-bakes the glass's reflections too, and the panes take the new one (canvas true, restores 0 -> 1, new texture true)
+PASS PROFILE fx is few on the phone
+PASS the dust is made on its few tier (few, 24 puffs)
+PASS the render scale is the laptop preset's (laptop 0.5; the user's 10 Dec) while profile.js scale is null
+PASS ?studioglass=0: no glass bake, the panes on the room's reflections (the look before)
+PASS ?fx=full: the dust on the preset's tier (phone)
+PASS ?pscale=0.67: the render scale 0.67
+PASS the desktop: fx full, no glass bake, no studio
+GATE PHONEFX: PASS
+=== DMGPAGEW ===
+GATE DMGPAGEW - under the physics worker a crash's breaks reach the page (dev.html?simw=1&damage=1, the user's Cub, a trunk at 30 m/s)
+  the flight: {"phase":"live","reason":null,"placeOk":true,"live":true}; placed true; 302 frames, 12.033 s of sim time; the worker's verdict {"reason":"a fus member broke"}; wall 343 s, 7561 MB
+  the page: {"br":107,"firstT":1.367,"recs":127,"riding":751176,"wreck":true,"gone":8,"bodies":8}; the mirror's dmgState on the page's sim
+  the longest drawn live edges at the end: {"t":12.05,"past":0,"worst":[{"rec":2,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-44.4,"len":0.037,"rest":0.021,"tri":1594},{"rec":7,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-44.4,"len":0.037,"rest":0.021,"tri":16870},{"rec":10,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-47,"len":0.018,"rest":0.01,"tri":942},{"rec":3,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-47.9,"len":0.052,"rest":0.033,"tri":3528},{"rec":6,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-49.1,"len":0.039,"rest":0.025,"tri":446},{"rec":4,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-49.3,"len":0.034,"rest":0.022,"tri":1638}]}
+  the cut-through at the end: {"recs":50,"copies":11556,"clipped":9954,"meshes":51,"bad":0,"built":59,"refills":613}
+  the wreck lying, the last 2 s of 7 s more: {"frames":120,"rested":118,"why":{"moved":2,"unposed":0,"event":0,"recs":0,"bind":0,"tear":0,"wall":0,"flip":0},"cageMs":8.5,"cageMax":3.7,"secs":7,"win":2,"asked":127,"open":0,"loose":1,"looseHeld":1,"looseOpen":0}
+  ok    the worker's breaks on the page, the skin break and the debris ran there
+GATE DMGPAGEW: PASS
+=== DMGOCCUPANT ===
+GATE DMGOCCUPANT (G2373-G2377) - each occupant's band after a crash: one of ["Unharmed","Light injuries","Heavy injuries","Life threatening","Fatal injuries"], the criteria behind it here only
+== the source
+  the card's code (showArrival, occLines, drawArrNotes): 131 string literals, no injury word
+== the criteria's numerics
+  the DRI of a 10 g step: 14.856 (closed form 14.857)
+  a 30 g, 0.1 s uniform pulse: Eiband voluntary 1.200 at 0.1 s, moderate 0.667 at 0.1 s (want 1.200 / 0.667 at 0.1 s)
+  FAR 23.562's pulse just under the test (25.2 g, 12.4 m/s): past false, Heavy injuries (by restraint); 15 % over the peak and 10 % over the dV: past true, Heavy injuries
+== Cub (cub)
+  taxi          no record - every seat Unharmed   [no crash; contact 2.9 g; 0 broken; 39.9 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 1.5 | Eiband x 0.09/0.06, y 0.00/0.00 (voluntary/moderate) | peak x 3.8 y 0.0 z 1.4 g, dV x 3.1 z 0.3 m/s | restraint 3.1/18.0 g | space 1.00, cell x1.00 | by -
+  noseover      Pilot: Unharmed   [crashed: a gear member broke; contact 2.9 g; 24 broken; 21.0 s]
+      Pilot        DRI 3.2 | Eiband x 0.14/0.09, y 0.11/0.07 (voluntary/moderate) | peak x 8.8 y 3.7 z 5.5 g, dV x 4.4 z 1.9 m/s | restraint 3.5/18.0 g | space 0.99, cell x1.01 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 3.2 | Eiband x 0.14/0.09, y 0.11/0.07 (voluntary/moderate) | peak x 8.8 y 3.7 z 5.5 g, dV x 4.4 z 1.9 m/s | restraint 3.5/18.0 g | space 0.99, cell x1.01 | by -
+  far473        no record - every seat Unharmed   [no crash; contact 2.1 g; 0 broken; 14.3 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 3.5 | Eiband x 0.01/0.01, y 0.00/0.00 (voluntary/moderate) | peak x 0.5 y 0.1 z 3.3 g, dV x 0.3 z 1.6 m/s | restraint 0.4/18.0 g | space 1.00, cell x1.00 | by -
+  hard          no record - every seat Unharmed   [no crash; contact 2.9 g; 0 broken; 12.3 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 5.8 | Eiband x 0.03/0.02, y 0.00/0.00 (voluntary/moderate) | peak x 1.4 y 0.1 z 4.7 g, dV x 0.6 z 4.4 m/s | restraint 0.7/18.0 g | space 1.00, cell x1.00 | by -
+  trunk0        Pilot: Fatal injuries   [crashed: a fus member broke; contact 22.6 g; 103 broken; 10.4 s]
+      Pilot        DRI 28.3 | Eiband x 0.54/0.36, y 0.22/0.13 (voluntary/moderate) | peak x 169.8 y 9.8 z 115.5 g, dV x 21.1 z 10.2 m/s PAST 23.562 | restraint 9.2/18.0 g | space 0.00, cell x3.84 | by space
+  trunk25       Pilot: Heavy injuries   [crashed: a wing member broke; contact 16.1 g; 54 broken; 8.0 s]
+      Pilot        DRI 8.1 | Eiband x 0.56/0.36, y 0.66/0.41 (voluntary/moderate) | peak x 24.0 y 16.3 z 14.3 g, dV x 12.3 z 5.6 m/s | restraint 19.6/18.0 g FAILED | space 0.79, cell x1.07 | by restraint
+  damage OFF: occupants none, damage().occ absent, payloads 0; the recorder on / off / again: 4f9f4a25 / 4f9f4a25 / 4f9f4a25, the same bands and criteria
+  an intact flight (30 s level, damage ON): buffers none, events 0, payloads 0, armed frames 0, 368.9 m up
+== Jodel (jodel)
+  taxi          no record - every seat Unharmed   [no crash; contact 2.8 g; 0 broken; 81.0 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 2.3 | Eiband x 0.09/0.06, y 0.00/0.00 (voluntary/moderate) | peak x 3.2 y 0.1 z 1.8 g, dV x 3.1 z 0.4 m/s | restraint 3.0/18.0 g | space 1.00, cell x1.01 | by -
+  noseover      Pilot: Unharmed   [crashed: a gear member broke; contact 7.4 g; 17 broken; 28.6 s]
+      Pilot        DRI 10.8 | Eiband x 0.29/0.19, y 0.12/0.07 (voluntary/moderate) | peak x 18.8 y 5.0 z 21.5 g, dV x 5.5 z 3.7 m/s | restraint 7.2/18.0 g | space 0.99, cell x1.01 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 10.8 | Eiband x 0.29/0.19, y 0.12/0.07 (voluntary/moderate) | peak x 18.8 y 5.0 z 21.5 g, dV x 5.5 z 3.7 m/s | restraint 7.2/18.0 g | space 0.99, cell x1.01 | by -
+  far473        no record - every seat Unharmed   [no crash; contact 3.3 g; 0 broken; 16.6 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 7.3 | Eiband x 0.01/0.01, y 0.00/0.00 (voluntary/moderate) | peak x 0.5 y 0.3 z 5.5 g, dV x 0.4 z 2.6 m/s | restraint 0.4/18.0 g | space 1.00, cell x1.00 | by -
+  hard          Pilot: Unharmed   [no crash; contact 4.7 g; 0 broken; 19.1 s]
+      Pilot        DRI 10.4 | Eiband x 0.02/0.01, y 0.00/0.00 (voluntary/moderate) | peak x 0.7 y 0.4 z 7.6 g, dV x 0.5 z 4.7 m/s | restraint 0.6/18.0 g | space 1.00, cell x1.00 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 10.4 | Eiband x 0.02/0.01, y 0.00/0.00 (voluntary/moderate) | peak x 0.7 y 0.4 z 7.6 g, dV x 0.5 z 4.7 m/s | restraint 0.6/18.0 g | space 1.00, cell x1.00 | by -
+  trunk0        Pilot: Fatal injuries   [crashed: a fus member broke; contact 33.0 g; 131 broken; 9.6 s]
+      Pilot        DRI 21.5 | Eiband x 2.80/1.86, y 0.53/0.33 (voluntary/moderate) | peak x 170.7 y 43.7 z 93.5 g, dV x 34.8 z 9.1 m/s PAST 23.562 | restraint 34.4/18.0 g FAILED | space 0.97, cell x1.04 | by eibandX
+  trunk25       Pilot: Unharmed   [crashed: a wing member broke; contact 4.7 g; 59 broken; 19.8 s]
+      Pilot        DRI 8.8 | Eiband x 0.18/0.12, y 0.23/0.14 (voluntary/moderate) | peak x 12.1 y 7.0 z 8.0 g, dV x 4.4 z 4.5 m/s | restraint 2.8/18.0 g | space 0.98, cell x1.01 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 8.8 | Eiband x 0.18/0.12, y 0.23/0.14 (voluntary/moderate) | peak x 12.1 y 7.0 z 8.0 g, dV x 4.4 z 4.5 m/s | restraint 2.8/18.0 g | space 0.98, cell x1.01 | by -
+  damage OFF: occupants none, damage().occ absent, payloads 0; the recorder on / off / again: dbbedb41 / dbbedb41 / dbbedb41, the same bands and criteria
+  an intact flight (30 s level, damage ON): buffers none, events 0, payloads 0, armed frames 0, 236.6 m up
+== metal Cessna (metal)
+  taxi          no record - every seat Unharmed   [no crash; contact 1.9 g; 0 broken; 88.6 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 1.5 | Eiband x 0.05/0.03, y 0.00/0.00 (voluntary/moderate) | peak x 1.8 y 0.0 z 1.3 g, dV x 2.8 z 0.2 m/s | restraint 1.8/18.0 g | space 1.00, cell x1.00 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 1.5 | Eiband x 0.05/0.03, y 0.00/0.00 (voluntary/moderate) | peak x 1.8 y 0.0 z 1.3 g, dV x 2.8 z 0.2 m/s | restraint 1.8/18.0 g | space 1.00, cell x1.00 | by -
+  noseover      Pilot: Unharmed, Co-pilot: Unharmed   [crashed: a gear member broke; contact 4.1 g; 15 broken; 30.6 s]
+      Pilot        DRI 3.7 | Eiband x 0.12/0.08, y 0.05/0.03 (voluntary/moderate) | peak x 9.1 y 2.3 z 3.1 g, dV x 4.5 z 2.1 m/s | restraint 3.9/18.0 g | space 1.00, cell x1.01 | by -
+      Co-pilot     DRI 3.6 | Eiband x 0.12/0.08, y 0.05/0.03 (voluntary/moderate) | peak x 9.0 y 2.4 z 3.1 g, dV x 4.3 z 2.2 m/s | restraint 3.8/18.0 g | space 1.00, cell x1.01 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 3.7 | Eiband x 0.12/0.08, y 0.05/0.03 (voluntary/moderate) | peak x 9.1 y 2.3 z 3.1 g, dV x 4.5 z 2.1 m/s | restraint 3.9/18.0 g | space 1.00, cell x1.01 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 3.6 | Eiband x 0.12/0.08, y 0.05/0.03 (voluntary/moderate) | peak x 9.0 y 2.4 z 3.1 g, dV x 4.3 z 2.2 m/s | restraint 3.8/18.0 g | space 1.00, cell x1.01 | by -
+  far473        no record - every seat Unharmed   [no crash; contact 4.0 g; 0 broken; 20.6 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 7.3 | Eiband x 0.01/0.01, y 0.01/0.00 (voluntary/moderate) | peak x 0.5 y 0.3 z 5.6 g, dV x 0.5 z 2.8 m/s | restraint 0.3/18.0 g | space 1.00, cell x1.00 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 7.3 | Eiband x 0.01/0.01, y 0.00/0.00 (voluntary/moderate) | peak x 0.5 y 0.1 z 5.6 g, dV x 0.5 z 2.8 m/s | restraint 0.3/18.0 g | space 1.00, cell x1.00 | by -
+  hard          Pilot: Unharmed, Co-pilot: Unharmed   [no crash; contact 5.6 g; 0 broken; 17.7 s]
+      Pilot        DRI 10.6 | Eiband x 0.02/0.01, y 0.01/0.01 (voluntary/moderate) | peak x 1.0 y 0.4 z 7.8 g, dV x 0.6 z 5.0 m/s | restraint 0.5/18.0 g | space 1.00, cell x1.00 | by -
+      Co-pilot     DRI 10.6 | Eiband x 0.02/0.01, y 0.01/0.00 (voluntary/moderate) | peak x 1.0 y 0.2 z 7.8 g, dV x 0.6 z 5.0 m/s | restraint 0.5/18.0 g | space 1.00, cell x1.00 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 10.6 | Eiband x 0.02/0.01, y 0.01/0.01 (voluntary/moderate) | peak x 1.0 y 0.4 z 7.8 g, dV x 0.6 z 5.0 m/s | restraint 0.5/18.0 g | space 1.00, cell x1.00 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 10.6 | Eiband x 0.02/0.01, y 0.01/0.00 (voluntary/moderate) | peak x 1.0 y 0.2 z 7.8 g, dV x 0.6 z 5.0 m/s | restraint 0.5/18.0 g | space 1.00, cell x1.00 | by -
+  trunk0        Pilot: Fatal injuries, Co-pilot: Fatal injuries   [crashed: a gear member broke; contact 29.1 g; 116 broken; 11.3 s]
+      Pilot        DRI 41.1 | Eiband x 1.51/1.00, y 0.68/0.42 (voluntary/moderate) | peak x 360.9 y 74.3 z 194.7 g, dV x 30.4 z 14.4 m/s PAST 23.562 | restraint 5.9/18.0 g | space 0.00, cell x3.66, PARTED | by dri
+      Co-pilot     DRI 40.9 | Eiband x 1.29/0.86, y 0.36/0.22 (voluntary/moderate) | peak x 360.5 y 74.9 z 193.9 g, dV x 28.7 z 13.9 m/s PAST 23.562 | restraint 4.6/18.0 g | space 0.00, cell x3.66, PARTED | by dri
+  trunk25       Pilot: Unharmed, Co-pilot: Unharmed   [crashed: a gear member broke; contact 7.2 g; 36 broken; 17.4 s]
+      Pilot        DRI 8.0 | Eiband x 0.27/0.18, y 0.18/0.11 (voluntary/moderate) | peak x 15.1 y 4.0 z 17.3 g, dV x 7.3 z 6.8 m/s | restraint 5.1/18.0 g | space 1.00, cell x1.02 | by -
+      Co-pilot     DRI 7.8 | Eiband x 0.23/0.16, y 0.19/0.12 (voluntary/moderate) | peak x 21.7 y 5.9 z 14.3 g, dV x 6.5 z 6.8 m/s | restraint 4.2/18.0 g | space 0.99, cell x1.02 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 8.0 | Eiband x 0.27/0.18, y 0.18/0.11 (voluntary/moderate) | peak x 15.1 y 4.0 z 17.3 g, dV x 7.3 z 6.8 m/s | restraint 5.1/18.0 g | space 1.00, cell x1.02 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 7.8 | Eiband x 0.23/0.16, y 0.19/0.12 (voluntary/moderate) | peak x 21.7 y 5.9 z 14.3 g, dV x 6.5 z 6.8 m/s | restraint 4.2/18.0 g | space 0.99, cell x1.02 | by -
+  damage OFF: occupants none, damage().occ absent, payloads 0; the recorder on / off / again: 58bbb80c / 58bbb80c / 58bbb80c, the same bands and criteria
+  an intact flight (30 s level, damage ON): buffers none, events 0, payloads 0, armed frames 0, 311.0 m up
+== Cessna floats (floats)
+  far473w       no record - every seat Unharmed   [no crash; contact 3.3 g; 0 broken; 113.0 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 5.1 | Eiband x 0.11/0.07, y 0.02/0.02 (voluntary/moderate) | peak x 5.0 y 0.7 z 5.8 g, dV x 2.9 z 4.6 m/s | restraint 3.1/18.0 g | space 0.97, cell x1.01 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 5.0 | Eiband x 0.11/0.07, y 0.02/0.01 (voluntary/moderate) | peak x 4.9 y 0.6 z 5.8 g, dV x 2.9 z 4.6 m/s | restraint 3.2/18.0 g | space 0.97, cell x1.01 | by -
+  float-nosein  no record - every seat Unharmed   [no crash; contact 3.4 g; 0 broken; 19.9 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 4.4 | Eiband x 0.11/0.07, y 0.02/0.01 (voluntary/moderate) | peak x 5.3 y 0.8 z 6.1 g, dV x 6.7 z 3.4 m/s | restraint 3.3/18.0 g | space 0.98, cell x1.01 | by -
+      (trigger 1.5 g) Co-pilot     Unharmed - DRI 4.4 | Eiband x 0.11/0.07, y 0.02/0.01 (voluntary/moderate) | peak x 5.4 y 0.8 z 6.1 g, dV x 6.7 z 3.4 m/s | restraint 3.3/18.0 g | space 0.98, cell x1.01 | by -
+  nosein-water  Pilot: Fatal injuries, Co-pilot: Fatal injuries   [crashed: broke up: the fuselage parted (TPB off the core); contact 29.5 g; 80 broken; 16.9 s]
+      Pilot        DRI 34.6 | Eiband x 1.67/1.07, y 0.40/0.25 (voluntary/moderate) | peak x 121.0 y 13.6 z 50.1 g, dV x 27.1 z 14.1 m/s PAST 23.562 | restraint 58.5/18.0 g FAILED | space 0.56, cell x1.18 | by dri
+      Co-pilot     DRI 33.9 | Eiband x 1.69/1.13, y 0.81/0.51 (voluntary/moderate) | peak x 126.7 y 20.9 z 53.9 g, dV x 27.5 z 13.1 m/s PAST 23.562 | restraint 48.6/18.0 g FAILED | space 0.64, cell x1.18 | by dri
+  damage OFF: occupants none, damage().occ absent, payloads 0; the recorder on / off / again: d4b7b0f2 / d4b7b0f2 / d4b7b0f2, the same bands and criteria
+== twin floatplane (twinFloats)
+  far473w       no record - every seat Unharmed   [no crash; contact 2.5 g; 0 broken; 75.8 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 6.1 | Eiband x 0.05/0.03, y 0.01/0.00 (voluntary/moderate) | peak x 2.2 y 0.1 z 4.8 g, dV x 2.4 z 4.2 m/s | restraint 1.6/18.0 g | space 1.00, cell x1.00 | by -
+  float-nosein  Pilot: Unharmed   [crashed: a gear member broke; contact 5.0 g; 1 broken; 24.3 s; ran on 1.60 s to the close]
+      Pilot        DRI 7.1 | Eiband x 0.11/0.08, y 0.02/0.01 (voluntary/moderate) | peak x 4.8 y 0.6 z 6.9 g, dV x 4.9 z 5.0 m/s | restraint 3.8/18.0 g | space 1.00, cell x1.01 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 7.1 | Eiband x 0.11/0.08, y 0.02/0.01 (voluntary/moderate) | peak x 4.8 y 0.6 z 6.9 g, dV x 4.9 z 5.0 m/s | restraint 3.8/18.0 g | space 1.00, cell x1.01 | by -
+  nosein-water  Pilot: Unharmed   [crashed: broke up: the fuselage parted (TPB off the core); contact 24.3 g; 94 broken; 27.7 s]
+      Pilot        DRI 1.7 | Eiband x 0.22/0.15, y 0.14/0.09 (voluntary/moderate) | peak x 15.2 y 3.7 z 15.2 g, dV x 4.6 z 15.5 m/s | restraint 3.2/18.0 g | space 0.99, cell x1.02 | by -
+      (trigger 1.5 g) Pilot        Unharmed - DRI 1.7 | Eiband x 0.22/0.15, y 0.14/0.09 (voluntary/moderate) | peak x 15.2 y 3.7 z 15.2 g, dV x 4.6 z 15.5 m/s | restraint 3.2/18.0 g | space 0.99, cell x1.02 | by -
+  damage OFF: occupants none, damage().occ absent, payloads 0; the recorder on / off / again: 98d5ccca / 98d5ccca / 98d5ccca, the same bands and criteria
+== Cub, the rear seat filled (cubFull)
+  taxi          no record - every seat Unharmed   [no crash; contact 2.9 g; 0 broken; 65.1 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 1.5 | Eiband x 0.09/0.06, y 0.00/0.00 (voluntary/moderate) | peak x 3.8 y 0.0 z 1.4 g, dV x 3.1 z 0.3 m/s | restraint 3.1/18.0 g | space 1.00, cell x1.00 | by -
+  far473        no record - every seat Unharmed   [no crash; contact 2.1 g; 0 broken; 11.6 s]
+      (trigger 1.5 g) Pilot        Unharmed - DRI 3.5 | Eiband x 0.01/0.01, y 0.00/0.00 (voluntary/moderate) | peak x 0.5 y 0.1 z 3.3 g, dV x 0.3 z 1.6 m/s | restraint 0.4/18.0 g | space 1.00, cell x1.00 | by -
+  trunk0        Pilot: Fatal injuries   [crashed: a fus member broke; contact 22.6 g; 103 broken; 9.9 s]
+      Pilot        DRI 28.3 | Eiband x 0.54/0.36, y 0.22/0.13 (voluntary/moderate) | peak x 169.8 y 9.8 z 115.5 g, dV x 21.1 z 10.2 m/s PAST 23.562 | restraint 9.2/18.0 g | space 0.00, cell x3.84 | by space
+  trunk25       Pilot: Heavy injuries   [crashed: a wing member broke; contact 16.1 g; 54 broken; 9.5 s]
+      Pilot        DRI 8.1 | Eiband x 0.56/0.36, y 0.66/0.41 (voluntary/moderate) | peak x 24.0 y 16.3 z 14.3 g, dV x 12.3 z 5.6 m/s | restraint 19.6/18.0 g FAILED | space 0.79, cell x1.07 | by restraint
+  damage OFF: occupants none, damage().occ absent, payloads 0; the recorder on / off / again: 4f9f4a25 / 4f9f4a25 / 4f9f4a25, the same bands and criteria
+  an intact flight (30 s level, damage ON): buffers none, events 0, payloads 0, armed frames 0, 368.9 m up
+== the page (dev.html?simw=1&damage=1, the user's Cub under the physics worker, a trunk at 30 m/s)
+  live true, the mirror's occView true; the bands reached the page at 3.32 s; the card at 12.27 s (over true); verdict "a fus member broke"; 7580 MB
+  the card's rows: [["outcome","crashed"],["certificate","Not certified - the aeroplane was damaged: the fuselage broke"],["Pilot","Fatal injuries"],["flight time","12 s"],["distance","0.0 km"],["peak strain","2028.54 %"]]
+  the scan: the card clean; the page's text clean (117756 chars)
+== the table (bands only)
+  Cub                       taxi: Unharmed | noseover: Pilot Unharmed | far473: Unharmed | hard: Unharmed | trunk0: Pilot Fatal injuries | trunk25: Pilot Heavy injuries
+  Jodel                     taxi: Unharmed | noseover: Pilot Unharmed | far473: Unharmed | hard: Pilot Unharmed | trunk0: Pilot Fatal injuries | trunk25: Pilot Unharmed
+  metal Cessna              taxi: Unharmed | noseover: Pilot Unharmed / Co-pilot Unharmed | far473: Unharmed | hard: Pilot Unharmed / Co-pilot Unharmed | trunk0: Pilot Fatal injuries / Co-pilot Fatal injuries | trunk25: Pilot Unharmed / Co-pilot Unharmed
+  Cessna floats             far473w: Unharmed | float-nosein: Unharmed | nosein-water: Pilot Fatal injuries / Co-pilot Fatal injuries
+  twin floatplane           far473w: Unharmed | float-nosein: Pilot Unharmed | nosein-water: Pilot Unharmed
+  Cub, the rear seat filled taxi: Unharmed | far473: Unharmed | trunk0: Pilot Fatal injuries | trunk25: Pilot Heavy injuries
+  (wall 461 s)
+GATE DMGOCCUPANT: PASS
+=== SHEDSHADOW ===
+PASS the page has SHED_SHADOW
+  PASS 1 at rest: 30 frames, no bake  [bakes 2 -> 2, light bakes 0 -> 0, why joined]
+  PASS 1 at rest: the shed's casters baked, the movers live  [baked 644, live 5 (room:polish-out, room:polish-out, char:ch20:Ch20, liRotor_beacon, liRotor_beacon)]
+  PASS 1 at rest: a map takes the movers only  [most live draws into one map 5]
+  PASS 1 at rest: each map takes its static depth's copy  [180 copies over 30 frames, 0 lights]
+  PASS 2 release frees depth references while keeping copy shader materials
+  PASS 2 the full pass: retro's shed casts six maps (five lamps and the key)  [6 maps; casters 470/532/267/529/520/646]
+  PASS 2 the cache on again bakes within 60 frames
+  PASS 2 EXACT: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 2 returning to the cache reuses every copy material instead of relinking
+  PASS 3 a shed prop to move  [prop:jerrycan]
+  PASS 3 before: the prop is in the static depth
+  PASS 3 the prop moved: re-baked at once (moved)  [{"joined":3,"moved":1}]
+  PASS 3 the moved prop draws live  [prop:jerrycan, char:ch20:Ch20, liRotor_beacon, liRotor_beacon]
+  PASS 3 EXACT on the frame the prop moved: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 3 still again, the prop is in the static depth (joined)
+  PASS 3 moved twice, it joins after the doubled stillness  [16 frames]
+  PASS 4 a prop hidden: re-baked at once ('gone')  [{"joined":5,"moved":2,"gone":1}]
+  PASS 4 the hidden prop is drawn into no map  [0 draws]
+  PASS 4 shown again: it draws live at once  [6 live draws]
+  PASS 4 ...and joins the static depth
+  PASS 10 a full-screen scene rendered before the shed in every frame: the cache still bakes  [12 such renders]
+  PASS 10 EXACT with another scene drawn first: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 5 the shed's lamps cast  [5 spot lights]
+  PASS 5 a lamp moved: that light re-baked alone ('light')  [light bakes 0 -> 1, bakes 10 -> 10]
+  PASS 5 the lamp's map bound twice (bake, frame), every other map once  [lamp 2, others 1,1,1,1,1]
+  PASS 5 EXACT for the moved lamp: every light's bake + live pass == the full pass, each caster once (1 lights)
+  PASS 6 the day moved 2 s: the key's pose and static depth kept  [light bakes 1 -> 1]
+  PASS 6 the day moved 30 min: the key moved and its depth re-baked  [light bakes 1 -> 1, bakes 11 -> 12 {"joined":8,"moved":2,"gone":2,"light":1}]
+  PASS 7 off: the full pass every frame, the static depths released  [4256 shadow draws, 0 copies, held false]
+  PASS 9 the shed hands its room (its group)
+  PASS 9 the shed hands its window glass
+  PASS 9 retro's plain shed glass: nothing drawn into the transmission target  [transmission 0, 0 draws]
+  PASS 9 the glass pass: what no pane shows left out of the transmission target  [649 -> 33 draws (skipped 616, 19 panes, why "")]
+  PASS 9 no object left out lies behind a pane (rays from the eye through every pane triangle)  [0 behind: ]
+  PASS 9 the outdoors still drawn into the target (the sky, the field through the door)  [33 draws]
+  PASS 9 a pane in the room: what lies behind it drawn again, nothing behind any pane left out  [649 draws (was 33), 0 behind, why ""]
+  PASS 9 the eye on a pane: the full transmission pass  [why "eye in a pane's box: Mesh"]
+  PASS 8 retro's shed frame: the cache draws under 40 % of the full pass  [803 vs 4131 draws (19 %)]
+GATE SHEDSHADOW: PASS
+
+──────── summary ────────
+NIGHTEXPOSURE PASS     0.1 s
+GLLOSS    PASS     0.1 s
+PHONEFX   PASS   141.6 s
+DMGPAGEW  PASS   342.7 s
+DMGOCCUPANT PASS   460.8 s
+SHEDSHADOW PASS   236.5 s
+total           1181.8 s
+
+BATTERY: PASS
+
+##### L11 exit 0 (2026-12-22T10:47:12Z)
