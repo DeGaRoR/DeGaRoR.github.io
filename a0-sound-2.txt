@@ -1,0 +1,10 @@
+# JOB a0-sound-2: ref=5eb726c6972806b1c1d8f47f9e77431b40a812a4 (claude/a0-sound-lab, SOURCE ONLY: this job BUILDS and COMMITS the built files, see README.txt); each line is one command, run from flyDiy/, in this order
+git fetch -q origin master:refs/remotes/origin/master   # FIRST: a fresh origin/master for COMMITHYGIENE
+git checkout -q 5eb726c6972806b1c1d8f47f9e77431b40a812a4 && test "$(git rev-parse HEAD)" = "5eb726c6972806b1c1d8f47f9e77431b40a812a4" && echo "SOURCE HEAD checked" || { echo WRONG HEAD; exit 9; }
+node tools/build.js
+git add index.html dev.html sw.js version.json tools/flight_core.js && git status --short | grep -v '^??' ; git diff --cached --name-only | grep -vE '^flyDiy/(index\.html|dev\.html|sw\.js|version\.json|tools/flight_core\.js)$' && { echo "OTHER FILES CHANGED: stop"; exit 8; } || true
+git -c user.name=DeGaRoR commit -q -m "SOUND (built): the sound in the flight log - build $(node -e "process.stdout.write(require('./version.json').build||'')")" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q origin HEAD:refs/heads/claude/a0-sound-built && git log --oneline -1
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=FLIGHTREC,AUDIO,AUDIOENG,MIXLEAD,ROLLSND
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=GLLOSS,HWCOV,SCENEDETAIL,CITYHOST,PROGID,GFX,COOKRETRY
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE,WORKSHOP,PHONETRIP
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE
