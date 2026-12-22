@@ -322913,3 +322913,60 @@ row is red on the old source. Nothing drawn or planted changes; no setting chang
 - The user, 21 Dec, a laptop's first visit: "In a first visit, I'd want the cub latest version to be loaded, not the new plane menu." The garage already stood the plane list's Cub (row 1) on a fresh profile (BETA-TRIAGE, 3 Dec), but the first-launch chooser (new_plane.js, which holds the render loop) opened over it 400 ms after the boot.
 - Now garage.js sets window.GARAGE_FIRST_CUB_P at once on a fresh profile (true: the Cub is coming; false: no list, no row 1, a build saved meanwhile) and design_flow.js's first-launch door opens the chooser only on false. New Aeroplane stays one click away; the story starter, a career and NEWPLANE-LATE still keep it shut as before. ?newplane=1 asks for the Cub as ?firstcub=1 does. A plane list silent for 8 s (a stalled fetch) counts as no Cub: the chooser opens, and a late list stands no Cub under it (Assist).
 - GATE NEWPLANE 5 (new): both blocks lifted from the source and run on stubs. A first visit and a rig with ?newplane=1: the Cub, the chooser closed; no row 1 in the list, or a list that never answers: the chooser opens. On master 28eb53644 the first two are red (the Cub and the chooser both; the rig neither Cub nor closed chooser).
+
+## ENGUNITS E1 + E1m: EACH ENGINE ITS OWN COWL, AND THE ENGINES BOLTED WHERE THEY ARE DRAWN (* Livery, 20 Dec 2026)
+
+The user, 15 Dec: "I greenlight E0,1,2,3, but hold 2b and 4" and "the cub, Jodel, Cessna, etc. and all the other official planes should keep working."
+
+- E1: an engine after the first can wear its own cowl or nacelle (Engine 2's panel, "what it wears"): none, a cowl, a closed nacelle, an open one. Flat rows eu<n>_<row>; none of them = Engine 1's cowl, as before. Cooling reads each engine's own openings (62_gen_aero genCoolOpen). Two engines in line on a pylon share one joined nacelle.
+- E1m: the frame hangs an engine where its mount is DRAWN. engines[].mountX (a pylon on the fuselage, the rear stubs): the braces go to the rings round the drawn feet. A wing engine's bolts sit on the spar; a wing engine more than 15 mm ahead of its spar is joined to it by short tubes.
+- New GATE MOUNTMATCH (tools/_mountmatch_check.js): the drawn mount against the frame's nodes. ENGUNITS 4b and 4c: own cowls saved, loaded and built.
+- AGAINST MASTER 87f68efbb (WORKER-5, claude/ci-results-engunits-ab-3-a): the spec, the frame, the cooling and the drawn meshes of all 36 official planes are identical. Of the 13 engine layouts, 11 are; the pylon on the fuselage and the rear stubs change, which is E1m (no official plane has either).
+- THE LAZAIR (the user, 20 Dec: yes to the tubes): its engines stand 36 mm ahead of the wing spar, and its card now draws the short tubes between them (cage.engSparMount 1, off by default). Only the picture changes: mass 275.83 kg, the engines' places and a 60 s flight are the same numbers with and without.
+- GATES: WORKER-4 (claude/ci-results-engunits-ab-3-b, before the Lazair's row) ran 28 card gates: 21 PASS, 7 red with the same 23 FAIL rows as master 87f68efbb, none of them ours (PARTS ENGCONFIG FRAMES JOINPARITY ARCHETYPES GARAGETAPS; PHONETAP needs a real graphics card). On the final sources: see the ready's message.
+- NEXT: E2, "Add engine" (claude/engunits-e2), then the rear engine's own cowl for an in-line pair, then E3, the levers.
+
+## ENGUNITS E2: "ADD ENGINE" (* Livery, 20 Dec 2026)
+
+The user, 15 Dec: "I greenlight E0,1,2,3". Before this an aeroplane had one layout out of a list of nine; now it has a list of engine units.
+
+- THE GARAGE: "Add engine" at the foot of the engines, and each unit has Duplicate and Remove. A unit is one engine or a pair, on the nose, the wing (its spar, a pylon, under or over it), the fuselage (a pylon, the rear stubs) or the fin, pulling, pushing or both (two in line). Adding one to a listed layout turns it into the same aeroplane written as a list (engFree 1, rows eu<n>_*): nothing moves.
+- A unit that cannot stand (propellers that meet, a place taken) says why in its panel and the aeroplane keeps its last good set.
+- THE SPEC: engUnitsOf(P) is the one reader. layout 'free', engines[].unit; the frame, the balance, the cooling and the cost read the engines, not the layout's name.
+- IN FLIGHT: the flight menu has an Engines page with a lever an engine, live in the air. An engine's lever is a share of the main throttle. An engine key moves it without the menu being opened first.
+- PORT AND STARBOARD: model +z is port (the red light's wing). The engines menu, the disc's label and a check's words had the two sides the other way round.
+- GATE ENGUNITS 5 and 6: units added, duplicated, removed, saved, loaded and built; listed layouts and their written-out twins are the same aeroplane.
+- GATE PARTS: the engine list is opened by a button, not a slider; the gate presses it (unitAdd, unitsClear) and holds it to the panel's own button (a planted fault in --selftest).
+- AGAINST E1 (claude/ready/engunits-2) on WORKER-5, claude/ci-results-engunits-e2-4: 49 of 49 identical, the 36 official planes and 13 engine layouts. Against master 87f68efbb: ENGCONFIG's three saved planes identical.
+- GATES: WORKER-5 ran 26 (claude/ci-results-engunits-e2-3): 22 PASS; PARTS ENGCONFIG FRAMES JOINPARITY are red with master's own rows.
+- NEXT: the rear engine's own cowl and E3, the levers (claude/engunits-e3).
+
+## ENGUNITS E2b-rear + E3: THE REAR ENGINE'S OWN COWL, AND THE LEVERS (* Livery with * Garage, 20 Dec 2026)
+
+The user, 15 Dec: "I greenlight E0,1,2,3", and 20 Dec: "ensure that all the steps are completed, and all UI available."
+
+- THE REAR COWL: the rear engine of a push-pull pair (one pod, two engines) has an entry of its own in the parts list ("the rear one"): the front one's cowl, its own, a closed or open nacelle, or none. Rows eu<n>r_<row>, look index 20 + n (_cage_parts.js REAR); absent = the front one's, as before.
+- ANY NUMBER OF ENGINES (Garage's 9453dc5bd): above four engines the cockpit has one lever a side (thrL, thrR), the keys move a side, the dials have an engine selector, and the sound plays the four nearest engines. Up to four engines nothing is drawn or heard differently. GATE ENGN.
+- ENGINES ARE COUNTED FROM THE LEFT (50_model_codec.js engNumbers). The frame holds a pair right engine first; keys, menu, levers and dials now show the left one with the lower number. Before this, keys 1 and 2 moved a twin's RIGHT engine, and its two levers on the dash and the wall were crossed.
+- LEVERS ON THE SCREEN: with two engines or more the controls strip has a lever an engine (app.js csEngines), dragged by mouse or finger, a double click = full. The menu's sliders and the keys are the same lever (engLeverSet).
+- THE HEADER'S WEIGHTS follow every edit in the garage (balanceApply): they stood still when an engine was added.
+- GATE ENGUNITS 5 reads six old layers under today's join: the join asks for unitsFree before it calls it (in the game both files come from one build: nothing changes there). The gate names the side that broke, and allows E1m's two layouts engines[].mountX and nothing else.
+- AGAINST MASTER 87f68efbb: 20 saved planes of the user's (local copies only) and the repo's 11 player planes are built the same, spec, flown definition, cooling and drawn meshes. GATE ENGUNITS 5: the 36 official planes byte-identical to its base.
+- FLOWN, the user's twin with two pairs added (six engines): on screen each lever slows its own engine and no other, and keys 1 2 / 3 4 move their own side. In node, the same straight flight three ways: the left side at 0.4 swings the nose left 11 to 13 deg in the first second, the right side the same to the right.
+- NOT DONE: E2b (engines of different types) and E4 wait on the user. The rear cowl's row and the levers have not been tried with a finger on a phone.
+
+## ENGINES, THE USER'S FORM (20 Dec): one entry per engine, each with its own cowl and propeller
+
+The user, 20 Dec: "Engines should just be called 1 and 2 and 3, etc, and their mounting point chosen there ... a button to add an engine under the powerplant section ... The duplicates would have sliders saying "identical to engine 1" ... The global presets for engine mounts go at the powerplant level".
+
+- THE LIST (`engFree` 2, tools/_cage_parts.js): one entry per engine, flat keys on P: `eu<n>_kind`, `eu<n>_pair` (absent / 1 the other side of the one before / 2 behind it), `eu<n>_push`, `eu<n>_<UNIT_PLACE row>` on the lead alone, `eu<n>_own` 1 and its cowl rows. No list = derived from `engMount`: every saved aeroplane and every preset, to the bit.
+- ONE NUMBER: Engine n of the tree is lever n, key set n, dial n, sound n. The core still holds the nose engine first; one added after others carries `no` on its entry (50_model_codec.js engNumbers / engOrder), and only then.
+- HEIGHT: `engY` is each engine's own in a list (UNIT_PLACE).
+- A NOSE ENGINE ADDED TO WING ENGINES: the nose gets a flat front (noseFinish 0), and the copy of Engine 1's cowl is FITTED to the body (_cage_cowl.js bodyFit), where the nacelle scaled to the firewall was a tunnel as wide as the fuselage. "Identical" switched off starts from the fitted one.
+- THE NOSE MOUNT BESIDE OTHER ENGINES (61_gen_frame.js, GEN_RULES.mountTubeG): the mount had two tubes, 59.6 and 94.5 mm2, the second for every engine above 120 kg whatever its weight and the mount's length. A 750 kg radial on an airliner's nose put 22 kN on a tube that kinks at 4.1 as it settled on its wheels: "a fus member broke" before the take-off, on the old preset "Three" as well. There is NO weight threshold now: each bearer holds 10 times the engine's weight at its own length (Euler's load and the material's), never less than the tube it had, so a light engine on a short mount keeps its section to the bit.
+  WHY 10: the worst bearer carries 2.7 engine weights as the DC-3 settles on its wheels (measured on the old tubes, node, an elastic probe), so 10 leaves room for a firm landing; at 12 the old push-pull and trimotor fixtures and one saved push-pull got 1 to 3 % more tube, at 10 they keep theirs. Worst bearer at rest, load over limit, on the wide DC-3 nose: 212 kg 2.2 -> under 0.59, 400 kg 3.5 -> 0.75, 848 kg 5.4 -> 0.53 (over 1 = kinked).
+  KNOWN: the DC-3 type with a third engine stands, taxis, takes off and flies; the autopilot had not landed it in 15 minutes (two go-arounds, "the elevator cannot hold the nose"): the third engine moves the balance 0.6 m forward. The aeroplane, not the mount.
+  KNOWN, NOT MINE (A0 opens a WS): on the take-off roll from the line-up, at 33-34 m/s, full power, tail up, its FIN'S ROOT FITTING twists off (root-twist, tail group 6, then 19 members); no propeller touches the ground, the swirl switched off changes nothing, the two-engine plane takes off clean. Before the mount fix the same plane broke its mount standing (0.2 s). Repeat: D:/Dev/_tmp/livery/eng2/n3/skip.js (the game's Skip to line-up, in node).
+  A LONE NOSE ENGINE KEEPS THE OLD MOUNT, heavy or not (those aeroplanes must not move by a bit: A0). If one of them breaks a mount in a hard landing, look here first.
+- NOT IN: an engine type or a propeller per engine (the menu says "same as Engine 1" and why). Wing engines come in pairs.
+- Gates: ENGUNITS (the list, the copies against master, the mount), ENGN, PARTS.

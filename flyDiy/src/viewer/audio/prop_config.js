@@ -59,7 +59,9 @@ function propSoundConfig(spec, engineIndex, registry, prop) {
   const fam = r.family || 'four';
   const pr = prop || PR || {};
   const sd = E && E.sound;
+  // (PROPELLER n: the engine's own propeller - spec.engines[i].prop - before the aeroplane's)
   const blades = (sd && sd.blades > 0) ? Math.round(sd.blades)
+               : (E && E.prop && E.prop.blades > 0) ? Math.round(E.prop.blades)
                : (spec && spec.prop && spec.prop.blades > 0) ? Math.round(spec.prop.blades)
                : (pr.blades > 0 ? Math.round(pr.blades) : 2);
   const D = pr.D > 0 ? +pr.D : 1.8;

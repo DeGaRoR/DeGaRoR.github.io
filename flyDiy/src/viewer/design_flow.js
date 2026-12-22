@@ -118,9 +118,9 @@ const DESIGN_PART = {
   // G2820: the STOL wing (G2821: 'wingPanel' merged into 'wings' by G2760)
   wgSlat: ['wings'], wgVG: ['wings'], wgFence: ['wings'],
   wgCuff: ['wings'], wgDroop: ['wingCtl', 'wings'], wgFowlerGrow: ['wingCtl', 'wings'],
-  engFamily: ['power', 'engine'],
-  engMount: ['engine', 'power', 'cowl'], engCount: ['power', 'engine'],
-  prop: ['prop', 'power'],
+  engFamily: ['engine'],
+  engMount: ['power'], engCount: ['power'],   // (the presets are the Powerplant's: the user, 20 Dec)
+  prop: ['prop'],
   empennage: ['tail', 'fin', 'stab'],
   finArch: ['tail', 'fin', 'stab'],
   gearLayout: ['gear', 'mains', 'third'], retract: ['gear'],
@@ -182,10 +182,13 @@ function prevOfPatch(patch, node) {
 // know the keys in advance and takes the WHOLE panel instead
 function doApply(label, writes, rowKey, after) {
   const cu = CU();
-  const prevCage = after ? Object.assign({}, cu.P) : {};
+  // (ENGUNITS E2: an engine tile over engines placed one by one replaces them; the undo brings the whole list back)
+  const list = !!(writes.cage && 'engMount' in writes.cage && +cu.P.engFree && window.CAGE_PARTS);
+  const prevCage = after || list ? Object.assign({}, cu.P) : {};
   for (const k in writes.cage) prevCage[k] = cu.P[k];
   const prevSpec = Object.keys(writes.spec || {}).length
     ? prevOfPatch(writes.spec, curSpec()) : null;
+  if (list) window.CAGE_PARTS.unitsClear(cu.P);
   Object.assign(cu.P, writes.cage);
   if (after) { try { after(); } catch (e) { console.error('tile after:', e); } }
   cu.syncSliders(); cu.build();

@@ -2529,6 +2529,8 @@ function* releaseSteps(built, rplan, isSlice, sliced) {
     floor, ms: +(performance.now() - t0).toFixed(1) };
 }
 function* buildSteps() {
+  // (ENGUNITS E2: an engine tile was picked over a free list: the list gives way to it)
+  if (+P.engFree && window.CAGE_PARTS) window.CAGE_PARTS.unitsReconcile(P);
   // T2.1: a retired row (a preset written against the ring editor, a class
   // seed's taperW) is lifted into the frames' rows the moment it lands in P
   if (G.cageHasLegacy && G.cageHasLegacy(P)) {
@@ -2666,7 +2668,7 @@ function* buildSteps() {
     // to the wing's early readers); a nose or pusher engine keeps the plan (GATE INSTANT's rows on the Cub and the metal
     // Cessna). GATE INSTANTREL holds it (the DC-3-alike, the Super Petrel).
     const wingL = CH.layers.find(l => l.name === 'wing'), eM = Math.round(+P.engMount || 0);
-    const wingMoved = !!(rplan && wingL && wingL.seq > WHOLE_SEQ && ([2, 3, 5, 6, 7].includes(eM) || (eM === 1 && +P.hangOn)) &&
+    const wingMoved = !!(rplan && wingL && wingL.seq > WHOLE_SEQ && (window.CAGE_PARTS.unitsOnWing(P) || (eM === 1 && +P.hangOn)) &&
       !rplan.why.includes('sheet') && !(Array.isArray(RF) && RF.length));
     // PERF-SLIDERS (23 Nov 2026): ...OR THE SIT TURNED UNDER A CREW THAT IS KEPT. The crew is posed under the mount as the last
     // draw stood it (the sit follows the gear), and its limbs are aimed along the WORLD's axes (_cage_crew.js solveGripJob:
@@ -3258,6 +3260,20 @@ function markRange(meta, v) {
   if (meta.vf) meta.vf.title = t;
   meta.row.dataset.out = t;
 }
+// ENGUNITS E1: THE ROWS' SCOPE. With an engine unit selected that has its own look (_cage_parts.js unitOwns), the look's
+// rows - the cowl part's, the very same widgets - read and write THAT unit's values ('eu2_<row>'), and the rules that
+// ask P (when, note, follow) are answered for it. UNIT 0 is Engine 1: every read and write is P's own, as before.
+let UNIT = 0, UNIT_LOOK = null;
+const unitScope = () => UNIT > 0 && !!window.CAGE_PARTS && window.CAGE_PARTS.unitOwns(P, UNIT);
+// (ENGUNITS E2: in a free list the placement rows are the selected engine's own, Engine 1's included)
+const unitFree = () => !!window.CAGE_PARTS && window.CAGE_PARTS.unitsFree(P);
+const unitPlaced = k => (UNIT > 0 || unitFree()) && !!window.CAGE_PARTS && window.CAGE_PARTS.UNIT_PLACE_SET.has(k);
+// (PROPELLER n: with its own propeller, the propeller's rows are that engine's too - _cage_parts.js propOwns)
+let PROP_LOOK = null;
+const propScope = k => UNIT > 0 && !!window.CAGE_PARTS && window.CAGE_PARTS.propOwns(P, UNIT) && (PROP_LOOK = PROP_LOOK || new Set(window.CAGE_PARTS.propLook())).has(k);
+const rowKey = k => (unitPlaced(k) ? window.CAGE_PARTS.unitKey(window.CAGE_PARTS.leadOf(P, UNIT), k) : unitScope() && (UNIT_LOOK = UNIT_LOOK || new Set(window.CAGE_PARTS.unitLook())).has(k) ? window.CAGE_PARTS.unitKey(UNIT, k) : propScope(k) ? window.CAGE_PARTS.unitKey(UNIT, k) : k);
+const rowVal = k => { const r = rowKey(k); return P[r !== k && P[r] === undefined ? k : r]; };
+const rowP = () => (UNIT > 0 || unitFree() ? window.CAGE_PARTS.unitRowsP(P, UNIT) : P);
 const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
   opts = opts || {};
   const d = document.createElement('div'); d.className = 'r';
@@ -3355,7 +3371,7 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
     inp.onchange = () => {
       const v = parseFloat(inp.value);
       if (Number.isFinite(v)) put(lo + Math.round((v - lo) / st) * st);
-      else inp.value = String(P[k] != null ? P[k] : val);
+      else inp.value = String(rowVal(k) != null ? rowVal(k) : val);
     };
     widget = meta.el = inp;
   } else {                               // ---- slider + typed value ----
@@ -3456,7 +3472,7 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
     kSpan.ondblclick = () => {
       if (opts.follow) { oninput(null); syncSliders(); return; }   // back to follow
       if (widget.disabled) return;
-      const bv = BASELINE[k] != null ? BASELINE[k] : DEFAULTS[k];
+      const rk = rowKey(k), bv = BASELINE[rk] != null ? BASELINE[rk] : BASELINE[k] != null ? BASELINE[k] : DEFAULTS[k];   // (E1: the unit's own loaded value, else Engine 1's)
       if (bv == null) return;
       oninput(rel ? bv : bv);
       syncSliders();
@@ -3488,7 +3504,7 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
     meta.linkEl = lc;
     lc.onchange = () => {
       if (lc.checked) oninput(opts.link.sentinel);
-      else oninput(P[opts.link.from] != null ? P[opts.link.from]
+      else oninput(rowVal(opts.link.from) != null ? rowVal(opts.link.from)
                                              : Math.max(lo, 0));
       syncSliders();
     };
@@ -3501,8 +3517,8 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
     b.style.flex = 'none';
     d.appendChild(b);
     b.onclick = () => {
-      if (P[opts.copyFrom] == null) return;
-      oninput(P[opts.copyFrom]);
+      if (rowVal(opts.copyFrom) == null) return;
+      oninput(rowVal(opts.copyFrom));
       syncSliders();
     };
   }
@@ -4362,7 +4378,7 @@ const renderItems = (parent, items, path) => {
       G.cageRefRide(P, k, v);
       if (JSON.stringify(G.CAGE_FRAME_ORDER.map(fk => Object.values(G.CAGE_FRAME_KEYS[fk]).map(pk => P[pk])).concat(P.floorY)) !== was) syncSliders();
       build();
-    } : v => { P[k] = v; build(); },
+    } : v => { if (unitPlaced(k) && !unitFree()) window.CAGE_PARTS.unitsMake(P); P[rowKey(k)] = v; build(); },
           names, o2);
   }
 };
@@ -4398,6 +4414,7 @@ function applyRowVis() {
   const LABR = window.CAGE_LAB_ROWS || null;
   let labOn = true;
   if (LABR && typeof window.CAGE_RETRACT_LAB === 'function') { try { labOn = !!window.CAGE_RETRACT_LAB(); } catch (e) {} }
+  const PR = rowP();                     // (ENGUNITS E1: the selected unit's rows, P itself for Engine 1)
   for (const meta of ROWMETA) {
     const o = meta.opts;
     { const why = BAD && BAD[meta.k];
@@ -4411,11 +4428,11 @@ function applyRowVis() {
     if (labRow && (P[meta.k] == null || +P[meta.k] === LABR[meta.k])) meta.row.style.display = 'none';
     else if (o && (o.when || o.level)) {
       let vis = !(o.level === 'expert' && !EXPERT.on);
-      if (vis && o.when) { try { vis = !!o.when(P); } catch (e) {} }
+      if (vis && o.when) { try { vis = !!o.when(PR); } catch (e) {} }
       meta.row.style.display = vis ? '' : 'none';
     } else if (labRow) meta.row.style.display = '';
     if (meta.noteEl && o && o.note) {
-      let t = ''; try { t = o.note(P) || ''; } catch (e) {}
+      let t = ''; try { t = o.note(PR) || ''; } catch (e) {}
       meta.noteEl.textContent = t;
       meta.noteEl.style.display = t ? '' : 'none';
       meta.row.classList.toggle('noted', !!t);
@@ -4426,7 +4443,7 @@ function applyRowVis() {
     // the other layouts' catalogue away.
     if (meta.kind === 'select' && o && o.optHide && meta.el) {
       let hide = null;
-      try { hide = o.optHide(P); } catch (e) {}
+      try { hide = o.optHide(PR); } catch (e) {}
       if (hide)
         Array.from(meta.el.options).forEach(op => {
           // by VALUE, not position: optOrder may have reordered the options
@@ -4436,7 +4453,7 @@ function applyRowVis() {
     }
     if (meta.mu) {
       // a follow row reads the value the generator derived (T2.1)
-      const pv = P[meta.k] == null && meta.opts.follow ? frameVal(meta.opts.follow) : P[meta.k];
+      const pv = rowVal(meta.k) == null && meta.opts.follow ? frameVal(meta.opts.follow) : rowVal(meta.k);
       // WS-047: CAGE2.cageLenReadout - a half-width row reads out the whole width, both sides ("≈ 0.52 m wide")
       meta.mu.textContent = G.cageLenReadout ? G.cageLenReadout(pv, meta.opts.dim, meta.label, FS)
         : pv == null ? '' : '≈ ' + (pv * (meta.opts.dim === 'm' ? 1 : FS)).toFixed(2) + ' m';
@@ -6727,7 +6744,7 @@ function rowLock(meta, locked) {
 function syncFollow() {
   for (const meta of ROWMETA) {
     if (!meta.followEl || !meta.el) continue;
-    const on = P[meta.k] == null;
+    const on = rowVal(meta.k) == null;
     meta.followEl.checked = on;
     rowLock(meta, on);                   // REF-LOCK
     if (!on) continue;
@@ -6742,7 +6759,7 @@ function syncSliders() {
     const { k, kind, names, opts } = meta;
     const el = meta.el;
     if (!el) continue;
-    let v = k === 'planeScale' ? relSize() : P[k];
+    let v = k === 'planeScale' ? relSize() : rowVal(k);
     if (v == null && opts && opts.absent != null) v = opts.absent;   // G3570: an absent key shows its row's own value
     if (meta.followEl) {
       const on = v == null;
@@ -6766,7 +6783,7 @@ function syncSliders() {
       const t = (opts.link && opts.link.test) ||
         (x => x === opts.link.sentinel);
       let on = false;
-      try { on = !!t(P[k]); } catch (e) {}
+      try { on = !!t(rowVal(k)); } catch (e) {}
       meta.linkEl.checked = on;
       // while linked the number is the layer's to resolve — hidden (REF-LOCK: the one rule)
       rowLock(meta, on);
@@ -6929,6 +6946,11 @@ window.CAGE_UI = { P, build, buildCg, releaseFlush: releaseFlushAll, sliceFlush,
   // readout, the `when` hiding) is the same code in both places and cannot
   // drift. Everything below is a handle on state this file already keeps.
   ROWMETA, GROUPMETA, SEC, DEFAULTS, EXPERT, applyRowVis,
+  // ENGUNITS E1: which engine unit the look's rows speak for (0 = Engine 1), and P as that unit reads it
+  get unit() { return unitScope() ? UNIT : 0; },
+  setUnit: i => { i = Math.max(0, Math.round(+i || 0)); if (i === UNIT) return; UNIT = i; syncSliders();
+                  if (window.CAGE_COWL_ROWSTATE) window.CAGE_COWL_ROWSTATE(); },
+  rowKey, rowP,
   // EDITOR-WINS 1b: the rows standing outside their tested range (a typed value accepted), for the bench check's list
   outOfRange: () => ROWMETA.filter(m => m.out && m.k in P).map(m => ({ k: m.k, label: m.label, v: P[m.k], lo: m.lo, hi: m.hi })),
   // the materials panel's own two bodies, for the same reason: the FINISH view

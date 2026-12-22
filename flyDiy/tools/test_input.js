@@ -120,10 +120,10 @@ ck('head axes exist for the tracker that is not wired yet (six, pass-through)',
 // Execute the viewer's actual linkage selection with the real visual filter.
 {
   const codec = R('src/core/50_model_codec.js');
-  const start = codec.indexOf('function makeLinkage('), brace = codec.indexOf('{', start);
+  const start = codec.indexOf('function makeLinkage('), brace = codec.indexOf('{', start), sideAt = codec.indexOf('function engSideLevers(');
   let end = brace + 1, depth = 1;
   for (; depth && end < codec.length; end++) { if (codec[end] === '{') depth++; if (codec[end] === '}') depth--; }
-  const makeLink = new Function(codec.slice(start,end)+'; return makeLinkage;')();
+  const makeLink = new Function(codec.slice(sideAt,start)+codec.slice(start,end)+'; return makeLinkage;')();
   const line = app.match(/const link = (catchUp[^;]+);/)[1];
   const draw = new Function('manual','catchUp','model','sim','frameDt','return '+line);
   const model = {link:makeLink(0.15)}, sim = {ctl:{de:0.4,da:-0.3,dr:0.2,thr:0.7}};
@@ -336,6 +336,16 @@ ck('head axes exist for the tracker that is not wired yet (six, pass-through)',
   ck('HOTAS-FIX-1: ...key 1 takes engine 1 down FROM the main throttle (full, not idle), engine 2 untouched', c1.eng[0].thr > 0.6 && c1.eng[0].thr < 1 && c1.eng[1].thr === -1, c1.eng[0].thr);
   T.seed({ thr: 1 }, { air: false });
   ck('HOTAS-FIX-1: ...a seed (a reset, a takeover) gives the engines back to the main throttle', cw().eng[0].thr === -1);
+  // ENGUNITS E2: the lever is a SHARE of the main throttle - its first step leaves from its own share, whatever the throttle
+  T.seed({ thr: 0.6 }, { air: true }); ck('E2: no hand on a lever: engTouched() is false', T.engTouched() === false);
+  T.press('Digit3', true); for (let i = 0; i < 12; i++) T.update(1 / 60); T.press('Digit3', false); T.update(1 / 60);
+  const c2 = cw(); ck('E2: at 60 % throttle key 3 takes engine 2 down from ALL of it, not from 0.6 of it', c2.eng[1].thr > 0.6 && c2.eng[1].thr < 1 && c2.eng[0].thr === -1, c2.eng[1].thr);
+  ck('E2: ...and engTouched() says a hand is on a lever', T.engTouched() === true);
+  T.seed({ thr: 0.6, eng: [{ on: 1, thr: 0.5 }, { on: 1, thr: 1 }] }, { air: true });
+  T.press('Digit2', true); for (let i = 0; i < 6; i++) T.update(1 / 60); T.press('Digit2', false); T.update(1 / 60);
+  const c3 = cw(); ck('E2: a lever the menu left at half steps up from half', c3.eng[0].thr > 0.5 && c3.eng[0].thr < 0.9, c3.eng[0].thr);
+  ck('E2: the default keys are no controller (the menu\'s sliders stay live)', ['eng1', 'eng2', 'eng3', 'eng4'].every(id => T.isBound(id) && !T.onDevice(id)));
+  T.setAxis('eng1', 0.3); T.update(1 / 60); ck('E2: the menu\'s slider and the key are one lever', near(cw().eng[0].thr, 0.3, 1e-9));
 }
 
 // ---- a hostile instance ----------------------------------------------------

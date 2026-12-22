@@ -522,7 +522,7 @@ function genDesignAids(def, bal, opts) {
     });
     // EVERY DISC IS JUDGED (LAZAIR-TWIN: the row read disc 0 alone); the row says the worst one's case, naming its side
     const R2c = v => Math.ceil(v * 100 - 1e-9) / 100;
-    const sideName = p => p.side < 0 ? 'the port disc' : p.side > 0 ? 'the starboard disc' : 'the disc';
+    const sideName = p => p.side < 0 ? 'the starboard disc' : p.side > 0 ? 'the port disc' : 'the disc';   // (+z is port: G209)
     const cm = v => Math.round(v * 100) + ' cm';
     const judge = p => {
       const gV = p.ground != null ? p.ground : p.water, gLim = p.ground != null ? GEN_AIDS.propGround : GEN_AIDS.propWater;

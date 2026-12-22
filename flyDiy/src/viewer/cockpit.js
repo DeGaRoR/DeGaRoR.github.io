@@ -83,6 +83,7 @@ function make(THREE) {
   CK.bind = (model, data, sim, spec, opts) => {
     CK.model = model; CK.sim = sim; CK.t = 0;
     opts = opts || {};
+    CK.engOrder = opts.engOrder || null;           // ENGUNITS E3: the engine each of the selector's positions is (50_model_codec.js engOrder)
     const L = (data && data.lights) || {};
     CK.lightOn = L.on !== false;
     // G2808 (W7): the beacon flashes at the rate the design turns its mirror (the shed's li_beaconRpm), 45 rpm unset
@@ -93,6 +94,7 @@ function make(THREE) {
     CK.sw.sw_master = 1; CK.sw.sw_alt = 1; CK.key = 'both'; CK.sw.key = 3;
     // G318: the avionics master on, the fuel selector on BOTH, the brake off
     CK.sw.sw_avionics = 1; CK.sw.fuel = 3; CK.park = false;
+    CK.sw.engSel = 0;                              // ENGUNITS E3: the engine dials on engine 1
     // G2814: each GPS display's power button ON in flight (in the shed the panel stands OFF: the button out)
     CK.sw.sw_gps = 1; CK.sw.sw_gps2 = 1;
     // the registration on the dash's blank tape, from the spec
@@ -163,7 +165,7 @@ function make(THREE) {
     if (!model || !model.gauges || !THREE.SphereGeometry) return;
     const padMat = (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'basic', { transparent: true, opacity: 0, depthWrite: false, colorWrite: false }, 'aircraft / cockpit / pick pad');  // pre-ok: colorWrite false
     for (const g of model.gauges) {
-      if (!/^(switch|knob|key|flap|ski|gpskey|gear)$/.test(g.c.law) || !g.obj.add) continue;
+      if (!/^(switch|knob|key|engSel|flap|ski|gpskey|gear)$/.test(g.c.law) || !g.obj.add) continue;
       const pad = new THREE.Mesh(new THREE.SphereGeometry(g.c.padR || (g.c.law === 'key' ? 0.022 : g.c.law === 'flap' || g.c.law === 'ski' ? 0.024 : 0.016), 8, 6), padMat);
       if (g.c.law === 'flap' || g.c.law === 'ski') pad.position.set(0, -0.012, -0.030);   // G335: on the knob, not the buried pivot (SKIS: the selector's too)
       // GEAR-LEVER: on the wheel-shaped knob as drawn (the selector down: 70 mm out from a pivot 30 mm in the dash, turned
@@ -363,21 +365,23 @@ function make(THREE) {
     // the compass's heading, north -z (AVIONICS-PFD-LAND 7 Nov: the nav angle, 0 = +x, plus 90 - the strips' numbers, the
     // PFD's heading arc, the HUD and the flight recorder; the DG and compass cards read the nav angle raw, 90 deg off them)
     raw.hdg = (navDeg(o.hdg || 0) + 90) % 360;
-    raw.rpmEng = (o.rpmEng && o.rpmEng[0]) || 0;
+    // ENGUNITS E3: the engine dials read the selector's engine (the switch row's engSel, above four engines only; else engine 1, the one the list and the levers call so)
+    const kE = sim.eng && sim.eng.length > 4 ? clamp(Math.round(+CK.sw.engSel || 0), 0, sim.eng.length - 1) : 0, iE = sim.eng && sim.eng.length > 1 && CK.engOrder && CK.engOrder[kE] != null ? CK.engOrder[kE] : kE, EG = iE ? sim.eng[iE] : E;
+    raw.rpmEng = (o.rpmEng && o.rpmEng[iE]) || 0;
     raw.nz = o.nz != null ? o.nz : 1; raw.nzMax = o.nzMax != null ? o.nzMax : 1; raw.nzMin = o.nzMin != null ? o.nzMin : 1;
-    raw.oilP = E.running ? 62 * PSI * Math.min(1, 0.5 + 0.5 * raw.rpmEng / 2000) : 0;
+    raw.oilP = EG.running ? 62 * PSI * Math.min(1, 0.5 + 0.5 * raw.rpmEng / 2000) : 0;
     // ENGINE-COOLING: the oil temperature from the cooling air (display only: nothing flies differently for it yet - the
     // power pull-back over the red line waits for the user's ruling on the proposed cooling rows). The needle's own lag
     // (LAG.oilT) is the oil's warming; an unmeasured cowl reads the 82 C it always did
     let oilNow = 82;
-    if (E.running && CK.coolS && sim.probeAir) {
+    if (EG.running && CK.coolS && sim.probeAir) {
       try {
         const A = sim.probeAir();
         const G = genCoolOilC(CK.coolS, { air: A.air, h: A.h, pFrac: Math.max(0.1, +(sim.ctl && sim.ctl.thr) || 0), Veas: ias, ground: ias < 15 });
         if (G && isFinite(G.oilC)) oilNow = G.oilC;
       } catch (e) {}
     }
-    raw.oilT = E.running ? oilNow : Math.max(15, (CK.readings.oilT || 15));
+    raw.oilT = EG.running ? oilNow : Math.max(15, (CK.readings.oilT || 15));
     // THE FUEL / CHARGE GAUGE (A3): the fraction of the DESIGN capacity
     // aboard - a pack's state of charge (`soc`; `frac` stays 1 on a battery
     // build, which is why a charge gauge reading it sat on F for ever), a
@@ -543,6 +547,7 @@ function make(THREE) {
         case 'switch': { const v = +CK.sw[drv] || 0; a1 = (c.k != null ? c.k : 0.42) * (v > 0.5 ? 1 : -1); break; }   // G371: k 0 = a push-pull
         case 'knob': { const v = clamp(+CK.sw[drv] || 0, 0, 1); a1 = (-135 + 270 * v) * D2R; break; }
         case 'key': { a1 = (c.k || Math.PI / 6) * clamp(+CK.sw.key || 0, 0, 4); break; }
+        case 'engSel': { a1 = -135 * D2R + (c.k || 0) * Math.max(0, Math.round(+CK.sw.engSel || 0)); break; }   // E3: engine 1 at the left end
         // G335: the dash flap switch follows the flap COMMAND (the linkage's
         // own number on ctl — the AP's or the hand's)
         case 'flap': { const sm = CK.sim; a1 = (c.k || 0.75) * clamp(sm && sm.ctl ? +sm.ctl.flap || 0 : 0, 0, 1); break; }
@@ -649,6 +654,7 @@ function make(THREE) {
     }
     return null;
   };
+  const engSelN = c => Math.max(1, Math.round(270 * D2R / (c.k || 1)) + 1);   // E3: the selector's positions, off its step
   // returns true when it took the click
   CK.click = (g, button) => {
     if (!g || !g.c) return false;
@@ -691,6 +697,7 @@ function make(THREE) {
       did = true;
     }
     else if (c.law === 'knob') { const v = +CK.sw[drv] || 0; CK.sw[drv] = button === 2 ? (v <= 0 ? 1 : Math.max(0, v - 0.25)) : (v >= 1 ? 0 : Math.min(1, v + 0.25)); CK.handSw[drv] = true; did = true; }
+    else if (c.law === 'engSel') { const n = engSelN(c); CK.sw.engSel = (Math.round(+CK.sw.engSel || 0) + (button === 2 ? n - 1 : 1)) % n; did = true; }   // E3
     else if (c.law === 'key') {
       let i = clamp(Math.round(+CK.sw.key || 0), 0, 4);
       // G442.1: a pack's POWER key has two positions - OFF, and ON over the
@@ -726,6 +733,7 @@ function make(THREE) {
       CK.grab = { g, y0: y, v0, moved: false };
       return true;
     }
+    if (g.c.law === 'engSel') { CK.grab = { g, y0: y, v0: Math.round(+CK.sw.engSel || 0), moved: false }; return true; }   // E3
     if (!/^(knob|key)$/.test(g.c.law)) return false;
     CK.grab = { g, y0: y, v0: g.c.law === 'key' ? clamp(Math.round(+CK.sw.key || 0), 0, 4) : (+CK.sw[g.c.drive] || 0), moved: false };
     return true;
@@ -756,6 +764,7 @@ function make(THREE) {
         for (let k = st.flapI; k > want; k--) I6.fire('flapUp');
       }
     }
+    else if (G.g.c.law === 'engSel') CK.sw.engSel = clamp(Math.round(G.v0 + dy / 28), 0, engSelN(G.g.c) - 1);   // E3
     else if (G.g.c.law === 'knob') { CK.sw[G.g.c.drive] = clamp(G.v0 + dy * 0.005, 0, 1); CK.glow(0); }
     else {
       let st = clamp(Math.round(G.v0 + dy / 28), 0, 4);
