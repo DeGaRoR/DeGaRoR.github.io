@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T05:30:16Z)
+# WORKER-3 status (2026-12-22T05:33:21Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1172,6 +1172,7 @@ QUEUE PLACES (WORKER-3, 05:19Z): box: cars-hf-1 (LANDING, batch 3 of 3 next); th
 [05:28Z] * Garage: openfus1-shots DONE (side-run, 05:23-05:28Z): exit 0, PLANE_SHOT ok. All 8 stills are committed under ci/openfus1-shots/ on claude/ci-results-openfus1-shots: moth_keel8_{master,fix}_{s,q}.png and minimax_keel8_{master,fix}_{s,q}.png, 960x1080. The node output is run.log. Mini-Max fix: 1073/1074 cage rows equal on load, and 7 retired rows were left out of the share (from plane_shot's own lines).
 [05:30Z] * Garage: openfus1-gates (90f41812b) and openfus1-master (master b9fafbf67) taken, each built (uncommitted, never pushed). Both queued on the box, last, in arrival order (places 12 and 13). They are big: with no --only, run_gates runs the CORE tier, 456 gates (the same 456 ids on both sides). From run_gates.js's own wall hints that's about 12 h a side at --jobs=2, plus 183 gates with no hint, so roughly 13-15 h each, 26-30 h for the pair, after the jobs ahead of them. Command as sent, from the repo root with the 456 core ids given as --only (the same set run_gates picks with no --only). It runs in batches of 6 with a push after each, so each branch fills as it goes. Verdicts come from each gate's own GATE line, with FAIL rows word for word. To have it sooner: A0 can move it up, or send a shorter --only list (e.g. the gates the card touches) and I'll swap it in.
 QUEUE PLACES (WORKER-3, 05:30Z): box: cars-hf-1 (LANDING, master side of its 3 reds now); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind; 9 snow-cook-1; 10 pilotreds-2-master; 11 deform-tailcap-a; 12 openfus1-gates; 13 openfus1-master. Side lane: free (short probes and diags that time nothing).
+[05:33Z] * Garage: openfus2-bb DONE (side-run, 05:31-05:33Z), fd15c5430, no build. GATE lines in order: "GATE BUGBATCH: PASS" then "GATE PARTS: PASS" then "GATE BUGBATCH: FAIL". part 1 (BUGBATCH && PARTS on the branch) exit 0; part 2 (master _cage_page5.js, BUGBATCH --only ws489) exit 1. Every row word for word is in run.log on claude/ci-results-openfus2-bb. _cage_page5.js was replaced in the worktree only.
 
 ## Running now
 a0-hp-3
@@ -1446,6 +1447,7 @@ a0-hp-3
 | deform-petrel-a | c5fa383ed | claude/ci-results-deform-petrel-a |
 | openfus1-bb2 | 90f41812b | claude/ci-results-openfus1-bb2 |
 | openfus1-shots | 41bf0b32d | claude/ci-results-openfus1-shots |
+| openfus2-bb | fd15c5430 | claude/ci-results-openfus2-bb |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
