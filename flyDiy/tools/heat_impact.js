@@ -10,7 +10,8 @@
 // Each: the hot-climb margin and its limit, taxi, cdA (m2); T2 adds the ring and the band (m2). A card going PASS ->
 // FAIL (margin under 1) is flagged. Nothing is written into a card; nothing ratchets.
 //
-//   node tools/heat_impact.js [--rows=1,2,50] [--no-bake] [--out=path.md]
+//   node tools/heat_impact.js [--rows=1,2,50] [--files=builds/demo/x.json,...] [--no-bake] [--out=path.md]
+// (--files: cards off the list too, a row each named by its file; with --rows=0 alone, only those)
 // ~3 s a card for the bake (T2); --no-bake gives OFF and T1 only. Heavy: through the CPU token on the box, or a cloud worker.
 'use strict';
 const fs = require('fs');
@@ -20,7 +21,8 @@ const arg = k => { const a = process.argv.find(x => x.startsWith('--' + k)); ret
 const C = require('./flight_core.js');
 const LB = require('./_load_build.js');
 const R = C.GEN_RULES, was = R.heatNet;
-const LIST = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/plane_lists.json'), 'utf8')).planes;
+const LIST = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/plane_lists.json'), 'utf8')).planes.slice();
+if (arg('files') && arg('files') !== true) for (const f of String(arg('files')).split(',')) LIST.push({ n: 'file', name: path.basename(f, '.json'), file: f });
 const want = arg('rows') && arg('rows') !== true ? new Set(String(arg('rows')).split(',').map(Number)) : null;
 const BAKE = !arg('no-bake');
 const BJ = BAKE ? require('./_bake_joined.js') : null;
@@ -38,7 +40,7 @@ const one = (def, on) => {
 };
 const rows = [];
 for (const pl of LIST) {
-  if (want && !want.has(pl.n)) continue;
+  if (want && pl.n !== 'file' && !want.has(pl.n)) continue;
   if (!pl.file || !/\.json$/.test(pl.file)) { rows.push({ n: pl.n, name: pl.name, skip: 'no card file' }); continue; }
   const row = { n: pl.n, name: pl.name, file: pl.file };
   try {
