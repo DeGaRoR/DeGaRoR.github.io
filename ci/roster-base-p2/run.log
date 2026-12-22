@@ -14,3 +14,24 @@ tools/flight_core.js (5234.4 KB), index.html (21230.8 KB), dev.html (153.2 KB), 
  M flyDiy/version.json
 cf7cf60ce047
 # exit 0 (end 2026-12-22T07:35:54Z)
+### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=ENGINEDIALS,ENGUNITS,FIN,FLEET,FLEX,FREIGHT,GEOPARITY,GPSFACE,HANDLE,HULL,INTERIORCUT,JOIN,JOINPARITY,KNIFE,LAWN,LEAVES,LINEUP,LIVERY,LIVERYSET,LIVERYSTICKERS,LIVERYTEXT,LOAD,MEDIA,MICRO,MISSIONFEAS,MISSIONS,MUDCOAT,MUDDEPOSIT,MUDFLY,NACLAG,NAMES,NEWPLANE,OPENORDER,PERFBENCH,PETRELTRIM,PHONEFX,PHONETRIP,PHYSPAGES
+# (dir: /workspace/wt/roster, start 2026-12-22T07:36:04Z)
+[run_gates] 0/43 jobs done · running PHONETRIP 30 s, ENGUNITS 30 s
+[run_gates] 0/43 jobs done · running PHONETRIP 60 s, ENGUNITS 60 s
+[run_gates] 0/43 jobs done · running PHONETRIP 90 s, ENGUNITS 90 s
+[run_gates] 0/43 jobs done · running PHONETRIP 120 s, ENGUNITS 120 s
+[run_gates] 1/43 jobs done · running ENGUNITS 150 s, MUDFLY 15 s
+[run_gates] 1/43 jobs done · running ENGUNITS 180 s, MUDFLY 45 s
+[run_gates] 1/43 jobs done · running ENGUNITS 210 s, MUDFLY 75 s
+[run_gates] 1/43 jobs done · running ENGUNITS 240 s, MUDFLY 105 s
+[run_gates] 1/43 jobs done · running ENGUNITS 270 s, MUDFLY 135 s
+[run_gates] 1/43 jobs done · running ENGUNITS 300 s, MUDFLY 165 s
+[run_gates] 1/43 jobs done · running ENGUNITS 330 s, MUDFLY 195 s
+[run_gates] 1/43 jobs done · running ENGUNITS 360 s, MUDFLY 225 s
+[run_gates] 1/43 jobs done · running ENGUNITS 390 s, MUDFLY 255 s
+[run_gates] 1/43 jobs done · running ENGUNITS 420 s, MUDFLY 285 s
+[run_gates] 1/43 jobs done · running ENGUNITS 450 s, MUDFLY 316 s
+[run_gates] 1/43 jobs done · running ENGUNITS 480 s, MUDFLY 346 s
+[run_gates] 1/43 jobs done · running ENGUNITS 510 s, MUDFLY 376 s
+[run_gates] 1/43 jobs done · running ENGUNITS 541 s, MUDFLY 406 s
+[run_gates] 1/43 jobs done · running ENGUNITS 571 s, MUDFLY 436 s
