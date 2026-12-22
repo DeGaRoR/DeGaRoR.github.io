@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T13:54:53Z (UTC)
+- updated: 2026-12-22T14:02:44Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: nine64-c attempt 4 (* Pilot), 2 jobs; openfus-touch-m reruns (INSTANTREL, DMGGEAR, CLOUD)
-- last progress: 13:54Z nine64-c: 19/36 jobs done · running ALTIPORT/0 1217 s, ALTIPORT/1 1159 s;  openfus-touch-m reruns: ##### RERUN INSTANTREL alone, --jobs=1, 
+- last progress: 14:02Z nine64-c: 21/36 jobs done · running ALTIPORT/2 291 s, ALTIPORT/3 156 s;  openfus-touch-m reruns: ##### RERUN INSTANTREL alone, --jobs=1, 
 - queue: 
 
 ## With helpers / alongside
