@@ -1,0 +1,15 @@
+JOB heads-1 (the flat engines' cylinder plates) — helper of WORKER-9
+origin/master at start: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+nproc: 4   node: v22.24.0
+LINE A: ref a272f6863be045ca54c09483f8e55d3f9c45889e (claude/heads-test)  worktree HEAD: a272f6863be045ca54c09483f8e55d3f9c45889e  -> MATCH
+LINE B: ref 28eb53644d1633992c9a4fd50a2f758dd4221a6e (master)            worktree HEAD: 28eb53644d1633992c9a4fd50a2f758dd4221a6e  -> MATCH
+Lines A and B run at the same time (4 cores), each --jobs=2.
+
+COMMANDS (from each worktree root):
+  node flyDiy/tools/build.js
+  A: node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=ENGHEADS,ENGMESH,ENGINE,ENGID,ENGINEDIALS,ENGDRAWN,ENGUNITS,ENGTORQUE,ENGCONFIG,ENGINELESS,AUDIOENG,COWL,SKINMAT,SKIN,TAILSKIN,CAGEFIT,PROCURE,ARCHETYPES,SAVE,PARTS,DESIGN,DESIGNCHECK,JOIN,JOINPARITY,SPECFIX,FLEET,REALBAND,BUILT,COMMITHYGIENE,ASSETS
+  B try 1: same list -> run_gates refused the whole run: "run_gates: unknown gate id(s) in --only: ENGHEADS" (exit 2, no gate ran)
+  B try 2 (DEVIATION: ENGHEADS dropped from the list, as it is unknown on B; build from try 1 reused):
+     node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=ENGMESH,ENGINE,ENGID,ENGINEDIALS,ENGDRAWN,ENGUNITS,ENGTORQUE,ENGCONFIG,ENGINELESS,AUDIOENG,COWL,SKINMAT,SKIN,TAILSKIN,CAGEFIT,PROCURE,ARCHETYPES,SAVE,PARTS,DESIGN,DESIGNCHECK,JOIN,JOINPARITY,SPECFIX,FLEET,REALBAND,BUILT,COMMITHYGIENE,ASSETS
+
+UTC TIMES:
