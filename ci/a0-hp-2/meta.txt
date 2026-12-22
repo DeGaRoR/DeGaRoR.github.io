@@ -7,3 +7,13 @@ each line run with bash from /workspace/wt/flyDiy, in order, capped at 4 h a lin
 one lane: both worktree locks held for the whole job, nothing else runs; line 1 refreshes origin/master, line 2 checks HEAD, line 3 makes tools/run_gates_long.js (never committed); lines 1-3 are redone on any restart
 origin/master fetched fresh: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
 HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (/workspace/wt)
+note: the container restarted at about 04:03 UTC during line 19 (RECDIVERGE); the job restarts: lines 1-3 again (fetch, HEAD check, run_gates_long.js), then from line 19 (L19.log rewritten)
+job: a0-hp-2
+ref: a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build step) in /workspace/wt
+list: a0-hp-2.txt from claude/a0-hp-jobs 0978653a1 (26 lines); README.txt beside it
+start: 2026-12-22T04:05:42Z
+node: v22.23.5; nproc 4
+each line run with bash from /workspace/wt/flyDiy, in order, capped at 4 h a line; logs L<NN>.log; a gate with no GATE line or killed for memory: once more alone --jobs=1, L<NN>_rerun_<GATE>.log
+one lane: both worktree locks held for the whole job, nothing else runs; line 1 refreshes origin/master, line 2 checks HEAD, line 3 makes tools/run_gates_long.js (never committed); lines 1-3 are redone on any restart
+origin/master fetched fresh: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (/workspace/wt)
