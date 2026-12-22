@@ -1417,3 +1417,148 @@ GATE UISMOKE: PASS
 [run_gates] 36/44 jobs done · running DERIVED/17 524 s, BOATLAB 42 s
 [run_gates] 36/44 jobs done · running DERIVED/17 554 s, BOATLAB 72 s
 [run_gates] 36/44 jobs done · running DERIVED/17 584 s, BOATLAB 102 s
+[run_gates] 36/44 jobs done · running DERIVED/17 614 s, BOATLAB 132 s
+[run_gates] 37/44 jobs done · running DERIVED/17 644 s, JOINPARITY 20 s
+[run_gates] 37/44 jobs done · running DERIVED/17 674 s, JOINPARITY 50 s
+[run_gates] 37/44 jobs done · running DERIVED/17 704 s, JOINPARITY 80 s
+[run_gates] 37/44 jobs done · running DERIVED/17 734 s, JOINPARITY 110 s
+[run_gates] 39/44 jobs done · running DERIVED/17 764 s, JOIN 6 s
+[run_gates] 39/44 jobs done · running DERIVED/17 794 s, JOIN 36 s
+=== PLANELISTS ===
+GATE PLANELISTS - 115 rows: reproduction 15, story 4, original 17, wip 9, next 3, legacy 53, boatlab 9, archive 5
+  NAMED 52 Cessna 172 on floats (draft): builds/cessna172r_floats_2026-11-08.json rides claude/cessna-final
+  selftest a sheet number deleted: red (ok)
+  selftest a file not there: red (ok)
+  selftest a reproduction names another file: red (ok)
+  selftest a test plane back on a player class: red (ok)
+  selftest a reproduction off to legacy: red (ok)
+  selftest one plane on two rows: red (ok)
+  selftest a hidden next version back on the rack: red (ok)
+  selftest the Client Cub row off the story (bare again): red (ok)
+  selftest a player plane reading review/: red (ok)
+  selftest a Market file gone: red (ok)
+  selftest the filter shows internal to a player: red (ok)
+  selftest the stock shelf back: red (ok)
+  selftest the Fleet without its All planes tab: red (ok)
+  selftest the chooser without its official group: red (ok)
+  selftest R1 undone: red (ok)
+  selftest R2 undone: red (ok)
+  selftest canon (a): a reproduction REAL-FIGURES does not test: red (ok)
+  selftest canon (a): a pending Ruckus is named, not red: ok
+  selftest canon (a): a plane REAL-FIGURES tests on no row: red (ok)
+  selftest canon (b): two player planes, one registration: red (ok)
+  selftest canon (b): a player plane without its registration: red (ok)
+  selftest canon (c): "Metal" back on a player plane: red (ok)
+  selftest canon (c): a test plane not called a test copy: red (ok)
+  selftest chooser: a shape opening two rows: red (ok)
+  selftest chooser: a real plane without its shape: red (ok)
+  selftest chooser: an alike on the wrong plane: red (ok)
+  selftest chooser: a shape row of a shape that does not exist: red (ok)
+  selftest chooser: a shape row with a file too: red (ok)
+  selftest chooser: the shape tile builds the shape again: red (ok)
+  selftest files: a plane file on no row: red (ok)
+  selftest files: two files, one aeroplane: red (ok)
+  selftest files: a test plane outside test_copies: red (ok)
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== BOATLAB ===
+L1 the list
+  ok   the boat lab holds 9 rows (9 cards)
+  ok   aftBlade: row 114 "Boat lab: Aft blade pusher", named and noted uncertified
+  ok   seawind: row 115 "Boat lab: Fin tractor on tip floats", named and noted uncertified
+  ok   pylonTractor: row 116 "Boat lab: Pylon tractor", named and noted uncertified
+  ok   be103: row 117 "Boat lab: Twin on the hull", named and noted uncertified
+  ok   tandem: row 118 "Boat lab: Tandem pylon push-pull", named and noted uncertified
+  ok   rodBoat: row 119 "Boat lab: Rod boat", named and noted uncertified
+  ok   twoStep: row 120 "Boat lab: Two-step hull", named and noted uncertified
+  ok   fourBare: row 121 "Boat lab: Four bare engines", named and noted uncertified
+  ok   pushAft: row 122 "Boat lab: Twin-boom pusher", named and noted uncertified
+L2 never on the beta
+  ok   no boatlab row on official_planes.json
+  ok   the normal game's classes hold it: ['reproduction', 'story', 'original', 'wip', 'boatlab']
+  ok   planeLists found in garage.js
+  ok   /flyDiy/dev.html?beta=1 (dev): 0 boat lab rows of 36 (want 0)
+  ok   /flyDiy/index.html?beta=1: 0 boat lab rows of 36 (want 0)
+  ok   /flyDiy/index.html: 9 boat lab rows of 53 (want 9)
+  ok   /flyDiy/dev.html (dev): 9 boat lab rows of 115 (want 9)
+card aftBlade
+  ok   aftBlade: B1 loads, joins, 0 error lines
+  ok   aftBlade: B2 the joined spec is finite
+  ok   aftBlade: B2 built, 137 finite nodes, 783 kg
+  ok   aftBlade: B3 upright (up axis 1.00)
+  ok   aftBlade: B3 the water carries it (lift/weight 1.002)
+  ok   aftBlade: B3 deck 0.40 m over the water, roll 2.3 deg
+  ok   aftBlade: B3 the propellers stay dry
+card seawind
+  ok   seawind: B1 loads, joins, 0 error lines
+  ok   seawind: B2 the joined spec is finite
+  ok   seawind: B2 built, 144 finite nodes, 849 kg
+  ok   seawind: B3 upright (up axis 1.00)
+  ok   seawind: B3 the water carries it (lift/weight 1.004)
+  ok   seawind: B3 deck 0.50 m over the water, roll 2.7 deg
+  ok   seawind: B3 the propellers stay dry
+card pylonTractor
+  ok   pylonTractor: B1 loads, joins, 0 error lines
+  ok   pylonTractor: B2 the joined spec is finite
+  ok   pylonTractor: B2 built, 133 finite nodes, 913 kg
+  ok   pylonTractor: B3 upright (up axis 1.00)
+  ok   pylonTractor: B3 the water carries it (lift/weight 0.998)
+  ok   pylonTractor: B3 deck 0.30 m over the water, roll 2.4 deg
+  ok   pylonTractor: B3 the propellers stay dry
+card be103
+  ok   be103: B1 loads, joins, 0 error lines
+  ok   be103: B2 the joined spec is finite
+  ok   be103: B2 built, 142 finite nodes, 1024 kg
+  ok   be103: B3 upright (up axis 1.00)
+  ok   be103: B3 the water carries it (lift/weight 1.000)
+  ok   be103: B3 deck 0.58 m over the water, roll 0.0 deg
+  ok   be103: B3 the propellers stay dry
+card tandem
+  ok   tandem: B1 loads, joins, 0 error lines
+  ok   tandem: B2 the joined spec is finite
+  ok   tandem: B2 built, 136 finite nodes, 856 kg
+  ok   tandem: B3 upright (up axis 1.00)
+  ok   tandem: B3 the water carries it (lift/weight 0.998)
+  ok   tandem: B3 deck 0.32 m over the water, roll 0.7 deg
+  ok   tandem: B3 the propellers stay dry
+card rodBoat
+  ok   rodBoat: B1 loads, joins, 0 error lines
+  ok   rodBoat: B2 the joined spec is finite
+  ok   rodBoat: B2 built, 133 finite nodes, 754 kg
+  ok   rodBoat: B3 upright (up axis 1.00)
+  ok   rodBoat: B3 the water carries it (lift/weight 1.000)
+  ok   rodBoat: B3 deck 0.40 m over the water, roll 0.4 deg
+  ok   rodBoat: B3 the propellers stay dry
+card twoStep
+  ok   twoStep: B1 loads, joins, 0 error lines
+  ok   twoStep: B2 the joined spec is finite
+  ok   twoStep: B2 built, 133 finite nodes, 912 kg
+  ok   twoStep: B3 upright (up axis 1.00)
+  ok   twoStep: B3 the water carries it (lift/weight 0.998)
+  ok   twoStep: B3 deck 0.36 m over the water, roll 2.3 deg
+  ok   twoStep: B3 the propellers stay dry
+card fourBare
+  ok   fourBare: B1 loads, joins, 0 error lines
+  ok   fourBare: B2 the joined spec is finite
+  ok   fourBare: B2 built, 142 finite nodes, 994 kg
+  ok   fourBare: B3 upright (up axis 1.00)
+  ok   fourBare: B3 the water carries it (lift/weight 1.001)
+  ok   fourBare: B3 deck 0.28 m over the water, roll 1.1 deg
+  ok   fourBare: B3 the propellers stay dry
+card pushAft
+  ok   pushAft: B1 loads, joins, 0 error lines
+  ok   pushAft: B2 the joined spec is finite
+  ok   pushAft: B2 built, 161 finite nodes, 773 kg
+  ok   pushAft: B3 known not to float (up axis -1.00)
+  ok   pushAft: B3 and its card says so: "Prototype, uncertified. One pusher behind the cabin, the tail on twin booms. In the basic test it turns over on the water."
+BOATLAB: 78 ok, 0 failed
+GATE BOATLAB: PASS
+[run_gates] 42/44 jobs done · running JOIN 66 s
+[run_gates] 42/44 jobs done · running JOIN 96 s
+[run_gates] 42/44 jobs done · running JOIN 126 s
+[run_gates] 42/44 jobs done · running JOIN 156 s
+[run_gates] 42/44 jobs done · running JOIN 186 s
+[run_gates] 42/44 jobs done · running JOIN 216 s
+[run_gates] 42/44 jobs done · running JOIN 246 s
+[run_gates] 43/44 jobs done · running REALBAND 14 s
