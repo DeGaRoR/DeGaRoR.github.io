@@ -2,7 +2,7 @@
 # r1.sh <id> <sha> <build 1|0> <branch text> <from text> <gates>: optional build (node tools/build.js, never committed), then one line from flyDiy/:
 #   node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=<gates>; killed / GATE-less gates once more alone (--jobs=1); push the log, the GATE table and every FAIL row
 S=${W2S:?}; ID=$1; REF=$2; BLD=$3; BR=$4; FROM=$5; GL=$6; O=$S/out-$ID; W=/workspace/wt; OUT=claude/ci-results-$ID
-P="node --max-old-space-size=${R1MEM:-3500} tools/run_gates.js --no-build"; L="$P --verbose --jobs=2 --only=$GL"
+P="node --max-old-space-size=${R1MEM:-3500} tools/run_gates.js --no-build"; L="$P --verbose --jobs=${R1JOBS:-2} --only=$GL"
 G=/sys/fs/cgroup/memory/$(grep memory /proc/self/cgroup | cut -d: -f3); oc() { awk '/oom_kill /{print $2}' $G/memory.oom_control 2>/dev/null; }
 exec 9>$S/wt.lock; flock 9; mkdir -p $O; echo "START $ID $(date -u +%T)"
 cd /workspace/DeGaRoR.github.io && git fetch -q origin $REF || { echo "REF MISSING $ID"; exit 2; }
@@ -20,4 +20,5 @@ for g in $(echo $GL | tr , ' '); do s=$(awk -v h="=== $g ===" '$0==h{f=1;next} /
   ( cd $W/flyDiy && echo "===== ALONE AGAIN $(date -u +%FT%TZ): $P --jobs=1 --verbose --only=$g" && $S/cap.sh 14400 "$P --jobs=1 --verbose --only=$g"; echo "===== EXIT $? $(date -u +%FT%TZ)" ) > $O/L01_rerun_$g.log 2>&1; fi; done
 echo "end: $(date -u +%FT%TZ)" >> $O/meta.txt; V=$(python3 $S/gsum.py $O $O/lines.txt "$TT" final)
 python3 $S/frows_all.py $F >> $O/summary.txt; for r in $O/L01_rerun_*.log; do [ -f $r ] && { g=${r##*_rerun_}; g=${g%.log}; python3 $S/frows_all.py $r | sed "1s/.*/\nFAIL rows of the run alone ($g):/"; } >> $O/summary.txt; done
+[ -n "$R1GREP" ] && { echo; echo "lines of L01.log matching /$R1GREP/, word for word:"; grep -E "$R1GREP" $F || echo "  none"; } >> $O/summary.txt; [ -n "$R1RUNLOG" ] && cp $F $O/run.log
 $S/push3.sh $ID $OUT $REF $O " $V" >/dev/null 2>&1; touch $S/done/$ID; echo "$ID pushed ($V) $(date -u +%T)"; echo "DONE $ID"; echo "END $ID $(date -u +%T)"
