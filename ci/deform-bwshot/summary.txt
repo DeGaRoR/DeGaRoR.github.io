@@ -1,0 +1,1 @@
+DECLINED - nothing run. A timing probe in headless Chromium (playwright) is both a browser run and a timing run; this worker is node only and refuses both. Run it on the box (a GPU/CPU slot via boxlock.sh).
