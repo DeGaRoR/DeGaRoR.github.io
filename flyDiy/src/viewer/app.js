@@ -24454,9 +24454,15 @@
     if (hudAcc >= 5.999) {
       hudAcc -= 6; if (hudAcc > 6) hudAcc = 0;
       hud();
-      flLayout();
-      if (panels.map) drawMap();
-      if (panels.trace) drawTel();
+      // GARAGE-LAYOUT (WS-469, the HP 22 Dec): flLayout places the flight's panels (the map, the trace, the rail) from
+      // getBoundingClientRect, and every one of them is display:none in the garage - but the read still forced a layout of the
+      // whole page (16 000 elements with the editor's sheet) ten times a second: ~36 ms each on the HP laptop (HD 620), the
+      // garage's 10 Hz hitch. The flight's panels are placed in flight only; the first tick out of the garage places them.
+      if (!inGarage) {
+        flLayout();
+        if (panels.map) drawMap();
+        if (panels.trace) drawTel();
+      }
     }
     if (FR) FR.lap(FR.S.hud);
     // THE ONLY RENDER TO THE DEFAULT FRAMEBUFFER in the whole viewer, which is
