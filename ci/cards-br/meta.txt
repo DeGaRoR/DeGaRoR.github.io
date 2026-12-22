@@ -1,0 +1,11 @@
+job: cards-br
+ref: 123b8cd796f722dbbf372bf45436965f4771871d
+HEAD (checked out, detached): 123b8cd796f722dbbf372bf45436965f4771871d
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T21:10:02Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  echo "### REFUSED HERE (this worker runs node gates only, no Chromium): DMGDETERMINISM and DMGGLASS = SKIPPED-BROWSER (each launches playwright chromium); DMGCERTCOST = SKIPPED-TIMING (a cost gate: a wall-clock ceiling, plus a headless-Chromium part). They need a runner with Playwright Chromium / SOFT-GPU. CARDS (a static CSS read, node) is run."; (cd flyDiy && node tools/build.js > /dev/null 2>&1; echo "### build exit $?"); node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=CARDS --verbose; echo "### run_gates exit $?"
+runner: WORKER-10 (cloud), node only
