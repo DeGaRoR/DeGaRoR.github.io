@@ -1,5 +1,5 @@
-RUNNING a0-hp3-1: L08 of L26 started 2026-12-22T09:44:51Z
-counts: PASS 62 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 43 of 123
+RUNNING a0-hp3-1: L09 of L26 started 2026-12-22T09:53:43Z
+counts: PASS 75 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 30 of 123
 
 == one row per gate (verdict from its own GATE line):
   BOOT             | PASS   [L04.log]
@@ -72,20 +72,20 @@ counts: PASS 62 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   HYDROTRIM        | PASS   [L08.log]
   DMGNOSEOVER      | PASS   [L08.log]
   NACELLE          | PASS   [L08.log]
-  PHYSPAGES        | (not run yet, line 9)
-  SLOPE            | (not run yet, line 9)
-  PETRELTRIM       | (not run yet, line 9)
-  VILLAGE          | (not run yet, line 9)
-  INPUT            | (not run yet, line 9)
-  SEAPLANE         | (not run yet, line 9)
-  NEWPLANE-BUILDS  | (not run yet, line 9)
-  PILLAR           | (not run yet, line 9)
-  DMGWRECK         | (not run yet, line 9)
-  HANDLE           | (not run yet, line 9)
+  PHYSPAGES        | PASS   [L09.log]
+  SLOPE            | PASS   [L09.log]
+  PETRELTRIM       | PASS   [L09.log]
+  VILLAGE          | PASS   [L09.log]
+  INPUT            | PASS   [L09.log]
+  SEAPLANE         | PASS   [L09.log]
+  NEWPLANE-BUILDS  | PASS   [L09.log]
+  PILLAR           | PASS   [L09.log]
+  DMGWRECK         | PASS   [L09.log]
+  HANDLE           | PASS   [L09.log]
   DRIVE-TRIP       | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _drive_trip_check.js:198 row('PERF', car_ms < 2.5 && drv_ms < 1 ...)
-  GE               | (not run yet, line 9)
-  UISMOKE-PHONEFLY | (not run yet, line 9)
-  UISMOKE          | (not run yet, line 9)
+  GE               | PASS   [L09.log]
+  UISMOKE-PHONEFLY | PASS   [L09.log]
+  UISMOKE          | PASS   [L09.log]
   BEAMSIMD         | (not run yet, line 10)
   DMGHULL          | (not run yet, line 10)
   LIGHTWING        | (not run yet, line 10)
