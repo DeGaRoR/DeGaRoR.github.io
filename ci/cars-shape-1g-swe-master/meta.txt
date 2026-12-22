@@ -1,0 +1,8 @@
+HEAD: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+start_utc: 2026-12-22T04:28:11Z
+nproc: 4
+node: v22.24.0
+mem_total_gb: 15
+commands:
+  cd flyDiy && node tools/build.js
+  cd flyDiy && nohup bash -c 'node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES; echo "===== END $(date -u +%FT%TZ) exit $?"' > ../ci/cars-shape-1g-swe-master/master.rerun-SIMWORKER-EDGES.log 2>&1 &
