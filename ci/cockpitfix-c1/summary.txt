@@ -1,25 +1,30 @@
 RUNNING (partial)
-COCKPITCTL NO VERDICT (no section in the log: not run or cut)
-PANELGEAR NO VERDICT (no section in the log: not run or cut)
-INPUT NO VERDICT (no section in the log: not run or cut)
+COCKPITCTL PASS
+PANELGEAR PASS
+INPUT PASS
 GEAR NO VERDICT (no section in the log: not run or cut)
 BRAKEDRAW NO VERDICT (no section in the log: not run or cut)
 RETRACT NO VERDICT (no section in the log: not run or cut)
 CREWSEATS NO VERDICT (no section in the log: not run or cut)
 CREWLOAD NO VERDICT (no section in the log: not run or cut)
 CREWSYM NO VERDICT (no section in the log: not run or cut)
-SEATS NO VERDICT (no section in the log: not run or cut)
-CABIN NO VERDICT (no section in the log: not run or cut)
+SEATS PASS
+CABIN PASS
 JOIN NO VERDICT (no section in the log: not run or cut)
 SAVE NO VERDICT (no section in the log: not run or cut)
 PARTS NO VERDICT (no section in the log: not run or cut)
-SKISEL NO VERDICT (no section in the log: not run or cut)
-WATERTANK NO VERDICT (no section in the log: not run or cut)
-TOW NO VERDICT (no section in the log: not run or cut)
+SKISEL PASS
+WATERTANK PASS
+TOW FAIL [3 shards: FAIL PASS PASS] | first failing line: FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+  FAIL rows (2), word for word:
+    FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+    FAIL PERF     the glider's frame 4.047 ms without the line, 7.295 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
 FLOATKIT NO VERDICT (no section in the log: not run or cut)
-TAILWHEEL NO VERDICT (no section in the log: not run or cut)
-SAILPLANE NO VERDICT (no section in the log: not run or cut)
-ENGINELESS NO VERDICT (no section in the log: not run or cut)
+TAILWHEEL FAIL | first failing line: FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+  FAIL rows (1), word for word:
+    FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+SAILPLANE PASS
+ENGINELESS PASS
 COMMITHYGIENE NO VERDICT (no section in the log: not run or cut)
 
-TOTALS: 0 PASS, 0 FAIL, 22 NO VERDICT, 0 SKIPPED (of 22)
+TOTALS: 9 PASS, 2 FAIL, 11 NO VERDICT, 0 SKIPPED (of 22)
