@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T06:42:49Z)
+# WORKER-3 status (2026-12-22T06:47:56Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1208,9 +1208,11 @@ QUEUE PLACES (WORKER-3, 06:10Z): box: a0-hp-3 (lines 20-25 + base); 2 labmenu-ba
 [06:18Z] * Garage: openfus5-bb DONE (side-run, 06:15-06:18Z), 677a626fd, no build. On the branch: BUGBATCH PASS, PARTS PASS, DESIGN PASS, EDBUGS PASS (40 rows, 0 red), GEAR PASS, BUILD PASS. "GATE PHONETAP: FAIL (2)" is NO VERDICT in fact (ENV): both its runs threw "page_rig: not on a real GPU: ANGLE (... SwiftShader driver)". PHONETAP needs a real GPU, and this cloud box has only SwiftShader; it needs the GPU box. With the -4 page (392d1499e's _cage_page5.js), --only ws006: "GATE BUGBATCH: FAIL", red as you expected. Each check's last 6 lines are in run.log on claude/ci-results-openfus5-bb.
 [06:42Z] * Perf Lead: pl-edit-p3 taken at 440256c18 (now on origin as claude/perf-editlocal-1's tip; I'd seen only 737f12009 first, and nothing was pushed about it). Built (uncommitted, never pushed), your command as sent, alone on the box (box lock). Logs apart in ci/pl-edit-p3/: instantpick.log (run_gates INSTANTPICK, its 4 shards) and instant_check.log (_instant_check.js --builds dc3). summary.txt: both GATE lines first, then every GATE line, INSTANTPICK's shard lines, the red rows of each word for word, and instant_check's last 30 lines. Out: claude/ci-results-pl-edit-p3 only. Place: Perf Lead's jobs go after the A0 jobs, in arrival order, so after pl-k13-a.
 QUEUE PLACES (WORKER-3, 06:42Z): box: a0-hp-3 (line 21 of 25, then 22-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 a0-boathull-d-b; 8 pl-certpace-g1; 9 pl-k13-a; 10 pl-edit-p3; (pl-phys-g1 held for Perf Lead's word); 11 pilot-nine63-wind; 12 snow-cook-1; 13 pilotreds-2-master; 14 openfus1-gates; 15 openfus1-master; 16 planes-finkeel-a3; 17 planes-finkeel-m3; 18 heads-2. Side lane: free.
+[06:47Z] * A0 Integration: a0-hp-3 STOPPED and WITHDRAWN at 06:47Z. Partial pushed on claude/ci-results-a0-hp-3 (the last commit ends WITHDRAWN). Lines 1-20 ran: PASS 102 / FAIL 16 (red: ). Line 21 (SIMWORKER-EDGES) was stopped mid-run, NO VERDICT; lines 22-25 and the base step were dropped. No other a0-hp job is queued here. Queue reordered as you asked: cockpitfix-m1 STARTED at 06:47:33; then a0-boathull-d-b, planes-finkeel-a3, planes-finkeel-m3, openfus1-gates, openfus1-master, then the rest. Helpers: these run one at a time on the box. They have browser gates (cockpitfix: UISMOKE), 6 GB DERIVED shards (boathull) and ARCHETYPES (planes), and side by side they crashed a page here at 05:51Z. The side lane stays open for short probes.
+QUEUE PLACES (WORKER-3, 06:47Z): box: cockpitfix-m1 (running); 2 a0-boathull-d-b; 3 planes-finkeel-a3; 4 planes-finkeel-m3; 5 openfus1-gates; 6 openfus1-master; 7 labmenu-base-phonetrip; 8 cc1-m; 9 cards-a2; 10 engrows-2-show3; 11 pl-certpace-g1; 12 pl-k13-a; 13 pl-edit-p3; (pl-phys-g1 held for Perf Lead's word); 14 pilot-nine63-wind; 15 snow-cook-1; 16 pilotreds-2-master; 17 heads-2. Side lane: free.
 
 ## Running now
-a0-hp-3
+cockpitfix-m1
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -1223,33 +1225,32 @@ a0-hp-3
 8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
 9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
 10. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-11. labmenu-base-phonetrip - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
-12. dragsame-c - de5086ada0c34b0d02e765f20354715675dca651 (de5086ada), build  **PAUSED** (until its owner asks again)
-13. cc1-m - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
-14. cards-a2 - cf787ec648c80772d1e608e9eddcfb082e816c25 (cf787ec64), build
-15. a0-rt-diag-1 - b5fe1fa7a02cb8875a1e6fb6f83814f5604e734a (b5fe1fa7a)  **PAUSED** (until its owner asks again)
-16. engrows-2-show3 - d4df2b2da (d4df2b2da), build
-17. cockpitfix-m1 - master (master), build
-18. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
-19. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
-20. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
-21. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
-22. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
-23. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
-24. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
-25. pl-edit-p3 - 440256c1864b73521ebb83beb1f8daabb309b880 (440256c18), build
-26. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
-27. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
-28. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
-29. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
-30. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
-31. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
-32. openfus1-gates - 392d1499e72fe71db7f6f79a385573913ad3200e (392d1499e), build
-33. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
-34. planes-finkeel-a3 - 72527483cc79 (72527483c), build
-35. planes-finkeel-m3 - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
-36. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build
-37. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+11. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
+12. planes-finkeel-a3 - 72527483cc79 (72527483c), build
+13. planes-finkeel-m3 - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
+14. openfus1-gates - 392d1499e72fe71db7f6f79a385573913ad3200e (392d1499e), build
+15. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
+16. labmenu-base-phonetrip - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)
+17. dragsame-c - de5086ada0c34b0d02e765f20354715675dca651 (de5086ada), build  **PAUSED** (until its owner asks again)
+18. cc1-m - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
+19. cards-a2 - cf787ec648c80772d1e608e9eddcfb082e816c25 (cf787ec64), build
+20. a0-rt-diag-1 - b5fe1fa7a02cb8875a1e6fb6f83814f5604e734a (b5fe1fa7a)  **PAUSED** (until its owner asks again)
+21. engrows-2-show3 - d4df2b2da (d4df2b2da), build
+22. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
+23. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
+24. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
+25. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
+26. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
+27. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
+28. pl-edit-p3 - 440256c1864b73521ebb83beb1f8daabb309b880 (440256c18), build
+29. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
+30. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
+31. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
+32. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
+33. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
+34. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
+35. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build
+36. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1481,6 +1482,7 @@ a0-hp-3
 | a0-lights-1 | 115870502 | claude/ci-results-a0-lights-1 |
 | width-1-ab3 | 4ecdcd9a1 | claude/ci-results-width-1-ab3 |
 | reds-wd-1 | fcc24a5eb | claude/ci-results-reds-wd-1 |
+| a0-hp-3 | a295de805 | claude/ci-results-a0-hp-3 |
 | a0-cockpit-1 | 31c220e10 | claude/ci-results-a0-cockpit-1 |
 | openfus-p2 | 54f1f2bb8 | claude/ci-results-openfus-p2 |
 | openfus-p3 | 89b72031a | claude/ci-results-openfus-p3 |
