@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T11:37:36Z
+# WORKER-1 status, 2026-12-22T12:10:39Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -31,6 +31,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - cockpitfix-c2  ref=d8a73d5d7a50999f078fe7ac108e5a7c50727699 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws450-2  ref=ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-hp3-7  ref=579fb232f62113cce0a2ee6207a11171e43aea23
+- r60-1  ref=46c2248885606682a2ddad0ad1e36565d76c567e
 - pl-wslook-g1  ref=7affbc94521190133f5b86f693ccbece188d64f4
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine64-a  ref=d39611a2072aa77f9f3200e63b07512f40832be7
@@ -679,6 +680,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 10:31Z Pilot reds: pilotreds-5-pilot DROPPED (never started); JOB pilotreds-6-pilot queued last in its place: a31137fd6, the same 17 gates, run_gates builds, --jobs=2 --verbose, alone reruns, out claude/ci-results-pilotreds-6-pilot. Receipt sent: a day or more away here (behind a0-hp3-3 and 10 jobs).
 - 10:34Z Pilot reds: pilotreds-6-pilot DROPPED as asked (moved to WORKER-6), never started. No Pilot reds job is left on this worker.
 - 11:37Z A0 Assist: JOB a0-hp3-7 received (claude/a0-hp3-jobs 57eb46876; README unchanged, a0-hp3-7.txt read), queued right AFTER a0-hp3-3, before everything else. Wall-clock limits: I do NOT refuse them; the 8 timing gates run as listed, one at a time, --jobs=1, nothing beside them (one lane), and each verdict is the gate's own GATE line. Be aware this worker is a 4-core, 15 GB cloud box with software GL (no GPU): a timing red here may be the box, and the line-12 base run on master 8dec759d6 (same box, same way) is the fair comparison. Same commit 579fb232f, no build; out claude/ci-results-a0-hp3-7 under ci/a0-hp3-7/. a0-hp3-3 so far: lines 4-11 done, reds SCENERYED (Metlakatla put back 4155 ms > 2500, a timing row), OBSTACLE (1.60 m/s into the wall under a third of throttle), POD (floats with the pod off: def c3cf46f1 and shakedown sheet eacab22e are the base's bytes, though the commit re-blessed POD), DMGSETTLE (detached pieces' covering -26.5 cm cub, -42.4 cm metal, limit -25).
+- 12:10Z World (WS-286): JOB r60-1 received and queued after A0's two release jobs (a0-hp3-3 running, line 13 of 25; then a0-hp3-7, 8 timing gates), ahead of the rest. A = world/r60-smooth 46c224888 (one commit on master 8dec759d6: the two fixture files), B = master 8dec759d6 in its own worktree; both HEAD checked. On each, from the checkout root: node flyDiy/tools/run_gates.js --jobs=2 --verbose --only=PREMISES,SCENERYED,MICRO,CONTACT,TERRAINMATCH,PREMRASTER,PREMCOOK,PATCHBOUNDS,AFB0220,TAXICLEAR,PARKED,OBSTACLE,WORLDRENDER,COMMITHYGIENE,BUILT (your positional names given as --only; run_gates builds on each side, never committed). summary.txt: the by-name table A against B, every row red on the branch only word for word, SKIPs as SKIPPED. Note for comparison: on a0-hp3-3 (579fb232f) SCENERYED and OBSTACLE are already red. Out claude/ci-results-r60-1. Likely start: in about 8-10 h.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
