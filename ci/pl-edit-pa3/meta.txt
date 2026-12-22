@@ -1,0 +1,5 @@
+job pl-edit-pa3 from * Perf Lead (fork FORK-EDIT), harness proof A3, sent to WORKER-6d directly
+ref 5f3ae2b3fdae2966f9a335c33d2a1c1577b454a5 (claude/perf-editlocal-proof-a3 (= master b9fafbf67 + the harness at 1a3b839cb; built locally, never committed; never to land))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-22T22:54:22Z
+NOTE: EXPECTED by the sender: every row 'same as before', GATE INSTANTPICK: PASS.
