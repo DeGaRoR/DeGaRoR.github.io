@@ -1,0 +1,15 @@
+job: openfus-touch-m (from A0 via * Garage: the master side of its card-vs-master table)
+runner: WORKER-7 (cloud)
+ref: master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+build: node flyDiy/tools/build.js (built files not committed)
+utc start: 2026-12-22T08:49:56Z
+utc end: (running)
+nproc: 4
+node: v22.24.0
+command (repo root of a worktree at HEAD): node flyDiy/tools/build.js, then
+  cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --no-build --only=ARCHETYPES,BENCH,BENCHREPORT,BUGBATCH,CLOUD,DESIGN,EDBUGS,ENERGY,ENGCONFIG,ENGUNITS,FIT,FLOATKIT,FRAMES,GEAR,DMGGEAR,INSTANT,INSTANTREL,JOINPARITY,KNIFE,LIVERY10,LIVERY,LIVERYREACH,LIVERYSTROKE,LIVERYTEXT,LIVERYSTICKERS,MEDIA,NACLAG,NODUMMY,PANEL,PARKED,PARTS,PODEDITOR,PROCURE,QUADWIN,REFBLOCK,REFLOCK,ROLLANIM,SAVE,SEATS,SHEETWORKER,SIMWORKER,SPITFIX,STARTER,SUBSTEP,TECH,WEARTAB,WEATHER,BUILD,SKINMAT
+withheld before the run: PRECISE - SKIPPED-BROWSER (it boots the real garage through tools/plane_shot.js, headless Chromium)
+browser watchdog: any gate process under this run that starts Chrome is stopped and marked SKIPPED-BROWSER (log: watchdog lines in summary)
+timing: no gate in the list is a timing gate; a FAIL row that is only a wall-clock limit is noted in summary.txt (verdict kept)
+note: runs alongside nine64-c (2 jobs) on the same 4-CPU container
