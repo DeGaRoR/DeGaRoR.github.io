@@ -1,4 +1,4 @@
-RUNNING a0-cut3-4: 11 of 25 lines done; now: ##### LINE 12/25 2026-12-22T17:40:55Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+RUNNING a0-cut3-4: 12 of 25 lines done; now: ##### LINE 13/25 2026-12-22T17:49:22Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,TAKEOFF
 JOB a0-cut3-4 on 1bcac9b094a611a7f434e84d58b5aa15277133da (claude/a0-cut3, BUILT, no build), HEAD checked; [CLOUD] WORKER-7, 4 cores, v22.24.0; verdicts from each gate's own GATE line
 
 SCENERYLIGHTS PASS
@@ -108,7 +108,7 @@ JOINPARITY FAIL  ((exit code 1))
     FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
     FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 COVERBOOT PASS
-ROCKMAP PENDING (not printed yet)
+ROCKMAP PASS
 COVERBLOCKS PENDING (not printed yet)
 ACCEPT PENDING (not printed yet)
 DMGCERT PENDING (not printed yet)
@@ -130,7 +130,7 @@ DMGCRASHUI PENDING (not printed yet)
 PHONETRIP PENDING (not printed yet)
 DMGUPLOAD PENDING (not printed yet)
 
-totals: 92 PASS, 4 FAIL, 0 NO VERDICT, 0 SKIPPED, 21 PENDING (run still going) of 117
+totals: 93 PASS, 4 FAIL, 0 NO VERDICT, 0 SKIPPED, 20 PENDING (run still going) of 117
 
 PHONETAP SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
 PRECISE SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
