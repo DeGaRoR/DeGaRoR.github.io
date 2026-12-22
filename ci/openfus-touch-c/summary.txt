@@ -1,4 +1,10 @@
 DONE 2026-12-22T12:42:48Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+openfus-touch-c (A0 via * Garage) ref=94675a5e9 [build, uncommitted], GATES_CORE=1: 47 gates in one run_gates --jobs=2, then INSTANT alone --jobs=1, then SHEETWORKER alone.
+SKIPPED-BROWSER: PRECISE (plane_shot.js -> headless Chromium) - declined, though the job asked to run browser gates 'on your Chromium': this worker is node only.
+SHEETWORKER: first held back by me as a browser gate (wrong: run_gates gives it no --browser) - then run: PASS.
+NO VERDICT, cut by run_gates at 1800 s (no GATE line): ENGUNITS (1800.1 s), DMGGEAR (1800.1 s), PARKED (1802.1 s). The machine was loaded (8-15 on 4 cores, other jobs beside). DMGGEAR's two --part children (floats xw, circ) kept running after the cut, orphaned; WORKER-10 stopped them at ~10:34Z.
+Wall-clock rows: ROLLANIM (us < 200) and SIMWORKER (the stall window) each carry one; both PASS.
+
 ARCHETYPES FAIL [4 shards: PASS PASS FAIL FAIL] | first failing line: FAIL   Caravan-alike: the circuit completes — null
   FAIL rows (4), word for word:
     FAIL   Caravan-alike: the circuit completes — null
@@ -63,9 +69,16 @@ BUILD PASS
 SKINMAT PASS
 ROLLANIM PASS
 SIMWORKER PASS
-INSTANT NO VERDICT (missing GATE line)
+INSTANT FAIL (4 row(s) differ) - the GATE line is 'GATE INSTANT: FAIL (4 row(s) differ)' (run.log line 946; my summarizer missed it at first, after the battery's summary block)
+  FAIL rows (4), word for word (all on the cub; every metal row is 'same'):
+    halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)
+    roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)
+    noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)
+    dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [...]
+SHEETWORKER PASS - run alone after the battery, same tree (sheetworker.log; GATE SHEETWORKER: PASS, 33 s)
 
-TOTALS: 41 PASS, 3 FAIL, 4 NO VERDICT, 0 SKIPPED (of 48)
+TOTALS: 42 PASS, 4 FAIL, 3 NO VERDICT, 1 SKIPPED (of 50 asked)
+  FAIL: ARCHETYPES, ENGCONFIG, JOINPARITY, INSTANT. NO VERDICT: ENGUNITS, DMGGEAR, PARKED. SKIPPED-BROWSER: PRECISE.
 
 Log section lines:
 ### node flyDiy/tools/build.js (uncommitted)

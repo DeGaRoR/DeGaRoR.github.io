@@ -1,0 +1,16 @@
+### 2026-12-22T12:43:10Z HEAD 94675a5e93d3d668dc2d7c7a331c02d51125a5f7 - SHEETWORKER for openfus-touch-c, run after the main battery: WORKER-10 had wrongly held it back as a browser gate (run_gates gives it no --browser: node, worker_threads)
+### node flyDiy/tools/build.js (uncommitted)
+tools/flight_core.js (5228.3 KB), index.html (21232.0 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build c36f59952550 (496 named inputs), 3231 ms
+### build exit 0
+### GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=1 --no-build --only=SHEETWORKER
+=== SHEETWORKER ===
+  ok   the node page refuses an unasked Blob worker (the gates keep the old path)
+47/47 checks
+GATE SHEETWORKER: PASS
+
+──────── summary ────────
+SHEETWORKER PASS    33.0 s
+total             33.0 s
+
+BATTERY: PASS
+### run_gates exit 0 2026-12-22T12:43:47Z
