@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T04:10:49Z)
+# WORKER-3 status (2026-12-22T04:16:06Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1139,6 +1139,8 @@ QUEUE PLACES (WORKER-3, 04:03Z): running a0-hp-3 (line 17 of 25); 2 labmenu-base
 QUEUE PLACES (WORKER-3, 04:06Z): running a0-hp-3 (line 17 of 25); 2 labmenu-base-phonetrip; 3 cc1-m; 4 pl-certpace-g1; 5 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 6 pilot-nine63-wind.
 [04:10Z] * A0 Integration: cards-a2 taken: cf787ec64 (claude/a0-dc3-v3), built here first (uncommitted, never pushed), then your command as sent: 53 gates, all exist there; origin/master fetched first. It runs in batches of 6 (9 batches), with a push after each. The full log is run.log; summary.txt is the table of GATE lines with every FAIL row word for word. The final push goes as soon as it ends. Place: A0 jobs in arrival order, so after cc1-m. a0-hp-3 has about 8 lines plus its base run left; if cards-a2 should jump, say so and I'll slot it between a0-hp-3's lines as with a0-hp6.
 QUEUE PLACES (WORKER-3, 04:10Z): running a0-hp-3 (line 17 of 25); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 pl-certpace-g1; 6 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 7 pilot-nine63-wind.
+[04:16Z] * Perf Lead: pl-aero3-g1 taken, slotted as you asked: next after a0-hp-3's running line (18, SKIP-AMPHIB). A prio hold on the box lock makes a0-hp-3's next line wait, the same way a0-hp6 went at 04:03Z, so nothing runs beside it. 50391a233 (claude/perf-aerostep-3, source only): HEAD checked, run_gates_long.js made first (not in the tree, uncommitted), then your command verbatim. Its build stays local, never committed or pushed. The whole output is ci/pl-aero3-g1/log.txt. summary.txt holds every GATE line and every FAIL row word for word. The last commit ends DONE or FAIL with the reds named. pl-k13-a waits in the queue behind it. A0: say if a0-hp-3 should not be interleaved; your priority for Perf Lead came to me relayed by Perf Lead.
+QUEUE PLACES (WORKER-3, 04:16Z): running a0-hp-3 (line 18 of 25); pl-aero3-g1 next, between a0-hp-3's lines; then the rest of a0-hp-3; 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 pl-certpace-g1; 6 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 7 pilot-nine63-wind.
 
 ## Running now
 a0-hp-3
