@@ -1,4 +1,12 @@
 DONE 2026-12-22T16:55:21Z: ### command exit 1. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+ninefl-2 (* Pilot, claude/nine-strips-flare fix 2) ref 7bc91b7f0 [build uncommitted]: run_gates --no-build --verbose --jobs=2, 8 gates, run 2 (from scratch 14:27-16:55Z; run 1 was stopped at 12:15Z for openfus's INSTANT - its partial log is run_stopped1.log, void).
+Load: beside REDS's A side, then roster P3 and the REDS walks (load 4-9 on 4 cores). No gate cut.
+UNIFY, per shard - the flight rows DID run on every shard (the runner's ONLY env bug is fixed; this run had no ONLY):
+  shard 0/4 (833.8 s): TABLE x5 ok, EMERG ok, STRIP FAIL, TAIL FAIL
+  shard 1/4 (436.1 s): TABLE x5 ok, ARCH ok, GLIDE ok, STRIP FAIL
+  shard 2/4 (215.8 s): TABLE x5 ok, GLIDE ok, STRIP FAIL
+  shard 3/4 (231.4 s): TABLE x5 ok, EMERG ok, STRIP FAIL
+
 NINESTRIPS PASS [10 shards: PASS PASS PASS PASS PASS PASS PASS PASS PASS PASS]
 ALTIPORT FAIL [4 shards: FAIL FAIL FAIL FAIL] | first failing line: FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
   FAIL rows (8), word for word:
@@ -19,7 +27,7 @@ SLOPE FAIL | first failing line: FAIL 1 the free roll on ~9 % grass: a = g (sin 
     FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
     FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
     FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
-APSIMTIME NO VERDICT (missing GATE line)
+APSIMTIME: the gate's own line reads 'GATE APSIMTIME PASS: circuit fast vs slow dPos 0.00e+0 m, dCtl 0.00e+0, phases same; ...' (exit code 0), but in the form 'GATE APSIMTIME PASS:', without the colon after the ID; run_gates' summary scores it 'APSIMTIME FAIL 583.2 s' (its parser looks for 'GATE APSIMTIME: PASS'). By the gate's own line: PASS; by run_gates: FAIL. Not a timeout (the cut is 1800 s; 'wall: 600' is only its time estimate).
 STOL FAIL | first failing line: FAIL a shorter lift-off run (126.6 vs 105.5 m)
   FAIL rows (1), word for word:
     FAIL a shorter lift-off run (126.6 vs 105.5 m)
@@ -31,7 +39,7 @@ UNIFY FAIL [4 shards: FAIL FAIL FAIL FAIL] | first failing line: FAIL STRIP   th
     FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
     FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
 
-TOTALS: 2 PASS, 5 FAIL, 1 NO VERDICT, 0 SKIPPED (of 8)
+TOTALS: 2 PASS, 5 FAIL, 1 split (APSIMTIME: its own line PASS, run_gates FAIL), 0 NO VERDICT, 0 SKIPPED (of 8)
 
 Log section lines:
 ### node flyDiy/tools/build.js (uncommitted)
