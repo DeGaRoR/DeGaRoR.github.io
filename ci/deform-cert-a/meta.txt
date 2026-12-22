@@ -8,3 +8,4 @@ worktree: /workspace/wt-deform-cert-a (detached); build uncommitted; tools/run_g
 W8 deviations from the job's lines (standing worker rules): node --max-old-space-size=4096 on the runner; BENCHTIME removed from line 5 (SKIPPED-TIMING), DMGGLASS removed from line 8 (SKIPPED-BROWSER: its part G launches playwright Chromium, present on this box)
 commands (from flyDiy/):
 [line 0] bash -c test "$(git rev-parse HEAD)" = "c5fa383edab815a5281e52799a6761ff5f0c74e8" && echo "HEAD checked"
+[line 1] node tools/build.js
