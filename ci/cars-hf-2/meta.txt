@@ -10,3 +10,5 @@ HEAD 0c65aac2401c493af7dae53a68e8917458daf94b, checked (05:54:41)
 build id (flyDiy/version.json, as committed): {"build":"f78a66a730ee","date":"2026-12-22T05:51:06.424Z"}
 out: claude/ci-results-cars-hf-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 no gate red on the ref: no master run
+exit: 0
+end: 2026-12-22T06:00:56Z
