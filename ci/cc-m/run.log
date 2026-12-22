@@ -128,3 +128,9 @@ GATE STOL: PASS
 [run_gates] 8/34 jobs done · running GEN/3 410 s, CANDIDATES 230 s
 [run_gates] 8/34 jobs done · running GEN/3 440 s, CANDIDATES 260 s
 [run_gates] 8/34 jobs done · running GEN/3 470 s, CANDIDATES 290 s
+[run_gates] 8/34 jobs done · running GEN/3 500 s, CANDIDATES 320 s
+[run_gates] 8/34 jobs done · running GEN/3 530 s, CANDIDATES 350 s
+[run_gates] 8/34 jobs done · running GEN/3 560 s, CANDIDATES 381 s
+[run_gates] 9/34 jobs done · running GEN/3 590 s, SKIS 11 s
+[run_gates] 9/34 jobs done · running GEN/3 620 s, SKIS 41 s
+[run_gates] 9/34 jobs done · running GEN/3 650 s, SKIS 71 s
