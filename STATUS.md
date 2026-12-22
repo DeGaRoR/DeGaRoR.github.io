@@ -1,19 +1,19 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T16:28:16Z (UTC)
+- updated: 2026-12-22T16:36:33Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: a0-cut3-4 (A0 Assist, LANDING) HERE, one lane; helpers: a0-hp3b-1 on 7f, reds-full8d-6 on 7e, a0-cut3-5 sent to 7d (not woken); paused: nine64-c reruns (RADIALDIV, TOUR)
-- last progress: 16:28Z a0-cut3-4: 8/25 lines; 3/14 jobs done · running SKIS 180 s, SOFTGROUND 10 s
-- queue: nine64-c reruns RADIALDIV + TOUR (after a0-cut3-4); a0-cut3-5 here if 7d never wakes
+- running job: a0-cut3-4 (A0 Assist, LANDING) HERE, one lane; helpers: a0-hp3b-1 on 7f, reds-full8d-6 on 7e, a0-cut3-5 on 7c (sent 16:28Z); paused: nine64-c reruns (RADIALDIV, TOUR)
+- last progress: 16:36Z a0-cut3-4: 8/25 lines; 9/14 jobs done · running STAGES 236 s, AIDS 24 s
+- queue: nine64-c reruns RADIALDIV + TOUR (after a0-cut3-4)
 
 ## With helpers / alongside
 - a0-hp3b-1 (A0 Assist, LANDING, 983b725fa): on WORKER-7f (cloud session_01RorUqFjAsdcDqrL3Qw17i4), next after a0-hp3-2 (done); out claude/ci-results-a0-hp3b-1
 - reds-full8d-6 (A0 REDS, master full count, 8dec759d6): on WORKER-7e (cloud session_01RorUqGsUUAt4ahv7C4wt9Y, reused after m3), started ~12:29Z; out claude/ci-results-reds-full8d-6; browser gates SKIPPED-BROWSER as they are found (named in its summary)
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
 - a0-cut3-4 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): HERE, one lane, started 16:04Z (WORKER-7b did not wake for it in 25 min: dropped there). Withheld: PHONETAP, PRECISE, DMGGLASS, SOFTGPU, IMPSHARE (SKIPPED-BROWSER), BENCHTIME (SKIPPED-TIMING); out claude/ci-results-a0-cut3-4
-- a0-cut3-5 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): sent to WORKER-7d (cloud session_01RorUqHLWf39RC2dSee3KJL, reused) 15:39Z, nudged 15:57Z - NOT YET WOKEN; I run it here after a0-cut3-4 if it never starts; out claude/ci-results-a0-cut3-5
+- a0-cut3-5 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): moved to WORKER-7c (cloud session_01RorUqErCWZBmAT3S986CBz) 16:28Z, after WORKER-7d did not wake in 50 min (dropped there); out claude/ci-results-a0-cut3-5
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
