@@ -162,7 +162,12 @@ function makeTowLine(sim, car, o) {
 //     faster than TOW_DRV.vAir x plan.v, the driver lifts off, never under TOW_DRV.kMin plan.v, and comes back gently.
 //     Neither is reached by the motorglider (1.62 x its weight, 1.40 x 28 m/s) or the LS4: their launches are as they were
 const TOW_DRV = { near: 0.9, kVs: 1.6, kClimb: 1.15, std: { v: 28, pull: 1.65, maxPitch: 32 }, light: { pull: 1.0, maxPitch: 20 },
-                  vAir: 1.45, kAir: 3, kMin: 0.7, tau: 0.4, off: 6, offMax: 3, on: 0.6, nose: 20, noseMax: 30 };
+                  vAir: 1.45, kAir: 3, kMin: 0.7, tau: 0.4, off: 6, offMax: 3, on: 0.6, nose: 20, noseMax: 30,
+                  // GLIDERS (WS-524, A0 22 Dec: 'a slow take-up phase, then full pull, not a snatch'): TAKE UP SLACK - the car
+                  // creeps at take.v (m/s) until the line holds take.T of the planned pull for take.hold s (or take.maxT s at
+                  // most), then ALL OUT. The car drove off at its full pace into 2 m of slack: the line came taut at ~3.5 m/s,
+                  // its damper alone 2.3 kN - the Archaeopteryx's 80 daN line (weak link 1.6 kN) broke before it rolled
+                  take: { v: 1.0, T: 0.15, hold: 0.5, maxT: 12 } };
 // GLIDERS (WS-524, A0 for the user 22 Dec): THE GLIDER'S OWN LINE FORCE - a card's gear.towLineDaN (def.params.towLineN, N) is the
 // pull the driver holds (plan.pull, as a share of the glider's weight, mG kg) and its WEAK LINK (plan.weak: towLineWeakK x
 // it, GEN_RULES.towLine.weakK); without it the plan is as before (the 6 kN link, the class pull). A glider broken by our
@@ -176,12 +181,17 @@ function towPlan(def, Vs, mG) {
   return plan;
 }
 function makeTowDriver(D, line, plan, sim) {
-  const v = plan.v, W = (sim.totalM || 300) * 9.81, S = { v, cap: v, T: 0, eased: 0, capMin: v };
-  D.vMax = v;
+  const v = plan.v, W = (sim.totalM || 300) * 9.81, S = { v, cap: v, T: 0, eased: 0, capMin: v, take: true, takeT: 0, tautT: 0 };
+  const TK = TOW_DRV.take, pullN = () => plan.lineN || plan.pull * W;
+  D.vMax = TK.v;   // (taking up the slack first)
   S.step = (dt) => {
     if (!line.on) return;
+    if (S.take) {   // (TAKE UP SLACK: creep until the line holds, then all out)
+      S.takeT += dt; S.tautT = line.T > TK.T * pullN() ? S.tautT + dt : 0;
+      if (S.tautT >= TK.hold || S.takeT >= TK.maxT) S.take = false; else { D.vMax = TK.v; return; }
+    }
     S.T += (Math.hypot(line.Fcar[0], line.Fcar[1], line.Fcar[2]) - S.T) * Math.min(1, dt / TOW_DRV.tau);
-    const c = sim.cgVel(), over = Math.max(S.T / (plan.lineN || plan.pull * W) - 1, TOW_DRV.kAir * (Math.hypot(c[0], c[1], c[2]) / (TOW_DRV.vAir * v) - 1));
+    const c = sim.cgVel(), over = Math.max(S.T / pullN() - 1, TOW_DRV.kAir * (Math.hypot(c[0], c[1], c[2]) / (TOW_DRV.vAir * v) - 1));
     if (over > 0) { S.cap = Math.max(TOW_DRV.kMin * v, S.cap - Math.min(TOW_DRV.offMax, TOW_DRV.off * over) * dt); S.eased += dt; }
     else if (S.cap < v) S.cap = Math.min(v, S.cap + TOW_DRV.on * dt);
     S.capMin = Math.min(S.capMin, S.cap); D.vMax = S.cap;
