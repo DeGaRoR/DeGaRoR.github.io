@@ -1,0 +1,12 @@
+runner: WORKER-7e (cloud, spawned by WORKER-7)
+job: planes-cabin-1-m3
+ref: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+UTC start: 2026-12-22T08:38:15Z
+UTC end: 2026-12-22T11:34Z (EXIT CODE seen by the poll ending 11:34:20Z; run_gates wall 10551.0 s)
+nproc: 4
+node: v22.24.0
+command (from flyDiy/): node tools/run_gates.js --only=GEN,SPECFIX,JOIN,JOINPARITY,DESIGN,DESIGNCHECK,WEIGHT,REALBAND,STOL,TAKEOFF,HITBOX,ARCHETYPES,UNIFY,PLANELISTS,DERIVED,WINGROWS,UISMOKE,BOATLAB --jobs=2 --verbose
+build: run_gates built first (no --no-build); built files left uncommitted in the checkout
+CARDS: SKIPPED-BROWSER (withheld by the runner: part D starts headless Chrome)
+exit code: 1 (BATTERY: FAIL)
