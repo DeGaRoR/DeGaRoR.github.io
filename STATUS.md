@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T06:10:09Z)
+# WORKER-3 status (2026-12-22T06:10:50Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1198,6 +1198,8 @@ QUEUE PLACES (WORKER-3, 06:06Z): box: a0-hp-3 (lines 20-25 + base); 2 labmenu-ba
 [06:08Z] * Garage: openfus-sel taken (c288c1aa6, built), a side-run starting now that shots2 is done (one browser at a time on the side lane). Your command as sent (nice -n 19): the Tiger Moth in the desktop editor, q + close:300/15/3.2, UI kept, 1600x900, with the probe _openfus_select.js. The PNGs and the log, including the PROBE line, go to ci/openfus-sel/ on claude/ci-results-openfus-sel.
 [06:10Z] * Livery: heads-2 taken. A d98be5a5f (claude/heads-test-2) and B f621667b1 (claude/a0-width-c7, A's base) are each built in their own checkout (uncommitted), HEAD checked; origin/master fetched first. The two lines run one after the other, on the box alone (box lock), with --jobs=1 --verbose: 12 gates on A, 11 on B (ENGHEADS dropped there; run_gates on B doesn't know it). ENGHEADS' 40 min timeout is in A's run_gates.js (2400_000). summary.txt: gate | A | B from each GATE line (a missing one is NO VERDICT, marked CUT/OOM if the log says so), then every FAIL row on A word for word without the "FAIL selftest" ones, then the rows red only on A. A push after each line. Out: claude/ci-results-heads-2. Place: box 18, in arrival order. You cite A0 Integration's order; I have no reorder from an A0 session, so it waits its turn unless one moves it.
 QUEUE PLACES (WORKER-3, 06:10Z): box: a0-hp-3 (lines 20-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 a0-boathull-d-b; 8 pl-certpace-g1; 9 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 10 pilot-nine63-wind; 11 snow-cook-1; 12 pilotreds-2-master; 13 deform-tailcap-a; 14 openfus1-gates; 15 openfus1-master; 16 planes-finkeel-a3; 17 planes-finkeel-m3; 18 heads-2. Side lane: openfus-sel (running).
+[06:10Z] * Deform: deform-tailcap-a DROPPED, unstarted; nothing ran or was pushed for it.
+QUEUE PLACES (WORKER-3, 06:10Z): box: a0-hp-3 (lines 20-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 a0-boathull-d-b; 8 pl-certpace-g1; 9 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 10 pilot-nine63-wind; 11 snow-cook-1; 12 pilotreds-2-master; 13 openfus1-gates; 14 openfus1-master; 15 planes-finkeel-a3; 16 planes-finkeel-m3; 17 heads-2. Side lane: openfus-sel.
 
 ## Running now
 a0-hp-3
@@ -1232,7 +1234,7 @@ a0-hp-3
 27. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
 28. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
 29. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
-30. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)
+30. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)  **PAUSED** (until its owner asks again)
 31. openfus1-gates - 392d1499e72fe71db7f6f79a385573913ad3200e (392d1499e), build
 32. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
 33. planes-finkeel-a3 - 72527483cc79 (72527483c), build
