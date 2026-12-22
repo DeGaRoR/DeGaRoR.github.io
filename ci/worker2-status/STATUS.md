@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 02:39Z
+# WORKER-2 status, 2026-12-22 02:44Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -597,14 +597,14 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - labmenu-beta (A0 Integration) queued right after a0-hp-2 (one lane), ahead of the pl-/labend jobs: _beta_check.js on 0985fcfca
 - cc2-b (A0 Integration) queued after labmenu-beta: build + 12 gates in 5 batches on fbc5082ef
 - nine63-b (Pilot) queued after labend-2: build + 19 gates on b7f1c9398
+- labmenu-beta WITHDRAWN before it ran (A0 Assist: labmenu-* jobs move to WORKER-10); no other labmenu job was queued here. cc2-b now right after a0-hp-2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | labend-2 |  |
-| 2 | labmenu-beta |  |
-| 3 | pl-lite-g1 |  |
-| 4 | pl-ws458-g1 |  |
+| 2 | pl-lite-g1 |  |
+| 3 | pl-ws458-g1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
