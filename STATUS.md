@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-22T22:38:06Z (UTC)
+- updated: 2026-12-22T22:38:08Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: pl-edit-pa2 (* Perf Lead (fork FORK-EDIT), harness proof A2, sent to WORKER-6d directly; ref b77c90e14)
-- last progress: 2026-12-22T22:38:06Z pl-edit-pa2: DONE
+- running: none
+- last progress: 2026-12-22T22:38:08Z pl-edit-pa2 finished
 
 ## Queue (in order)
 
@@ -13,3 +13,4 @@
 - pl-edit-g2: DONE pl-edit-g2 on 440256c18: 3 commands run (exit codes below) -> claude/ci-results-pl-edit-g2
 - pl-edit-pb: DONE pl-edit-pb on dccb99fc2: 1 commands run (exit codes below) -> claude/ci-results-pl-edit-pb
 - pl-edit-pb2: DONE pl-edit-pb2 on 8098d3c04: 1 commands run (exit codes below) -> claude/ci-results-pl-edit-pb2
+- pl-edit-pa2: DONE pl-edit-pa2 on b77c90e14: 1 commands run (exit codes below) -> claude/ci-results-pl-edit-pa2
