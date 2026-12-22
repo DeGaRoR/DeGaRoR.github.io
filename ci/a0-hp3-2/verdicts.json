@@ -702,72 +702,98 @@
  {
   "id": "ONEWAYLAND",
   "line": 9,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ONEWAYLAND: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGFABRIC",
   "line": 9,
-  "v": "PENDING"
+  "v": "NO VERDICT",
+  "why": "CUT (line not finished)"
  },
  {
   "id": "SIMWORKER",
   "line": 9,
-  "v": "PENDING"
+  "v": "NO VERDICT",
+  "why": "CUT (line not finished)"
  },
  {
   "id": "DMGINTEGRITY",
   "line": 9,
-  "v": "PENDING"
+  "v": "NO VERDICT",
+  "why": "CUT (line not finished)"
  },
  {
   "id": "DESIGNSIM",
   "line": 9,
-  "v": "PENDING"
+  "v": "NO VERDICT",
+  "why": "CUT (line not finished)"
  },
  {
   "id": "WILGAGEAR",
   "line": 9,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WILGAGEAR: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGFPS",
   "line": 9,
-  "v": "PENDING"
+  "v": "NO VERDICT",
+  "why": "CUT (line not finished)"
  },
  {
   "id": "MICRO",
   "line": 9,
-  "v": "PENDING"
+  "v": "NO VERDICT",
+  "why": "CUT (line not finished)"
  },
  {
   "id": "COOL",
   "line": 9,
-  "v": "PENDING"
+  "v": "NO VERDICT",
+  "why": "CUT (line not finished)"
  },
  {
   "id": "REALBAND",
   "line": 9,
-  "v": "PENDING"
+  "v": "NO VERDICT",
+  "why": "CUT (line not finished)"
  },
  {
   "id": "STICKERFIT",
   "line": 9,
-  "v": "PENDING"
+  "v": "NO VERDICT",
+  "why": "CUT (line not finished)"
  },
  {
   "id": "STABILATOR",
   "line": 9,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STABILATOR: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGDAMP",
   "line": 9,
-  "v": "PENDING"
+  "v": "NO VERDICT",
+  "why": "CUT (line not finished)"
  },
  {
   "id": "PREMRASTER",
   "line": 9,
-  "v": "PENDING"
+  "v": "NO VERDICT",
+  "why": "CUT (line not finished)"
  },
  {
   "id": "DMGFALL",

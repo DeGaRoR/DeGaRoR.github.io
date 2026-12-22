@@ -1,4 +1,4 @@
-COUNTS 68 PASS / 1 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 49 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 71 PASS / 1 FAIL / 11 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 35 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 PACKINPUTS       line4  PASS
     GATE PACKINPUTS: PASS
@@ -140,20 +140,23 @@ CABINLAMP        line8  PASS
     GATE CABINLAMP: PASS
 LIVERYSET        line8  PASS
     GATE LIVERYSET: PASS
-ONEWAYLAND       line9  PENDING
-DMGFABRIC        line9  PENDING
-SIMWORKER        line9  PENDING
-DMGINTEGRITY     line9  PENDING
-DESIGNSIM        line9  PENDING
-WILGAGEAR        line9  PENDING
-DMGFPS           line9  PENDING
-MICRO            line9  PENDING
-COOL             line9  PENDING
-REALBAND         line9  PENDING
-STICKERFIT       line9  PENDING
-STABILATOR       line9  PENDING
-DMGDAMP          line9  PENDING
-PREMRASTER       line9  PENDING
+ONEWAYLAND       line9  PASS
+    GATE ONEWAYLAND: PASS
+DMGFABRIC        line9  NO VERDICT (CUT (line not finished))
+SIMWORKER        line9  NO VERDICT (CUT (line not finished))
+DMGINTEGRITY     line9  NO VERDICT (CUT (line not finished))
+DESIGNSIM        line9  NO VERDICT (CUT (line not finished))
+WILGAGEAR        line9  PASS
+    GATE WILGAGEAR: PASS
+DMGFPS           line9  NO VERDICT (CUT (line not finished))
+MICRO            line9  NO VERDICT (CUT (line not finished))
+COOL             line9  NO VERDICT (CUT (line not finished))
+REALBAND         line9  NO VERDICT (CUT (line not finished))
+STICKERFIT       line9  NO VERDICT (CUT (line not finished))
+STABILATOR       line9  PASS
+    GATE STABILATOR: PASS
+DMGDAMP          line9  NO VERDICT (CUT (line not finished))
+PREMRASTER       line9  NO VERDICT (CUT (line not finished))
 DMGFALL          line10  PENDING
 ROLLSND          line10  PENDING
 PROCURE          line10  PENDING
