@@ -257,7 +257,7 @@ const FIELD_VIEW = (() => {
         const q = [[u - du, v - dv], [u + du, v - dv], [u + du, v + dv], [u - du, v + dv]].map(([uu, vv]) => W(uu, vv));
         const quad = (p0, p1, p2, p3, sh, uv, kk) => { const kc = kk || k, t = uv || WT, pts = [p0, p1, p2, p3]; for (const j of [0, 2, 1, 0, 3, 2]) { const p = pts[j]; P.push(p[0], p[1], p[2]); N.push(0, 1, 0); C.push(kc.r * sh, kc.g * sh, kc.b * sh); U.push(t[j][0], t[j][1]); } };
         const lo = q.map(([x, z]) => [x, y0, z]), hi = q.map(([x, z]) => [x, y1, z]), WHITE = { r: 1, g: 1, b: 1 };
-        quad(hi[0], hi[3], hi[2], hi[1], SH.top);
+        quad(hi[0], hi[1], hi[2], hi[3], SH.top);   // (WS-476, seen from the Lab's top view: the top was wound downward - every box open from above, the circuit's view)
         quad(lo[0], lo[1], hi[1], hi[0], SH.nz); quad(lo[2], lo[3], hi[3], hi[2], SH.pz);
         quad(lo[1], lo[2], hi[2], hi[1], fp != null ? 1 : SH.px, fp != null ? cell(fp) : null, fp != null ? WHITE : null);    // the face toward +u (read rolling -u)
         quad(lo[3], lo[0], hi[0], hi[3], fm != null ? 1 : SH.nx, fm != null ? cell(fm) : null, fm != null ? WHITE : null);    // the face toward -u (read rolling +u)
