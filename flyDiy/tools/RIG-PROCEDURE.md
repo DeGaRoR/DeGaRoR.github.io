@@ -64,6 +64,23 @@ Read this before you write or arm any rig. It collects every trap that cost a sl
   - Self-test: GATE PAGERIG (node, in the battery). The page half is `node tools/_pagerig_check.js --gpu --out <dir>`, by hand in a GPU slot.
 - The rig it came from: LOOK-1's `rig_wabk.js` (13 Nov), in that session's scratchpad. Use it only for its measurements (flicker, clips), never as a template.
 
+### 5b. A browser gate on another machine's GPU (the 1060 desktop; A0, 22 Dec)
+- One switch: `FLYDIY_REMOTE_CHROME=<host:port>`. Unset, nothing changes. Set, `page_rig.js` and `plane_shot.js` (so BETA, GARAGETAPS and every other gate that runs plane_shot) spawn no Chrome. They drive the remote machine's Chrome instead (`tools/remote_chrome.js`).
+- What happens in a remote run:
+  - The page is served from this box with `_serve.js` on `FLYDIY_REMOTE_PORT` (default 8126, every interface), at `http://<FLYDIY_REMOTE_HOST, default 192.168.68.105>:8126`.
+  - The run opens its OWN tab (`/json/new`), brings it to the front, and accepts any "Leave site?" dialog on it.
+  - At the end it closes ONLY that tab, and never the remote's last one: a Chrome whose last tab closes quits, and the user must relaunch it. It never sends `Browser.close` and never kills anything there.
+- The 1060 desktop: `192.168.68.106:9223`. Its Chrome is started by the user with its own profile.
+- Run a gate on it under a plain CPU token, never a box `--gpu` token (no browser runs on the box):
+  `bash D:/Dev/flydiy-notes/cpu_token.sh run <NAME> -- env FLYDIY_REMOTE_CHROME=192.168.68.106:9223 node tools/run_gates.js --no-build --jobs=1 --only=BETA`
+- THE LOCK: one remote run at a time per machine, `D:/Dev/flydiy-notes/remote_gpu_1060.lock` (`remote_gpu_hp.lock` for the HP at .108).
+  - Any file there holds it, even one written by hand (an owner line, maybe no pid).
+  - A run waits for it (up to `FLYDIY_REMOTE_WAIT` s, default 3600), takes it with owner/pid/start, and removes only its own.
+  - A lock older than 30 min is stale and is taken over.
+  - Benchmarking or profiling the 1060 by hand: write the lock file first.
+- The origin: a LAN `http://` address is a secure context only if the remote Chrome names it in `--unsafely-treat-insecure-origin-as-secure`. The run logs `isSecureContext`. Without it there is no service worker and no `crypto.subtle`.
+- Numbers from a remote machine compare only with that machine: never with the box, never across builds without a same-day base on the same machine.
+
 ## 6. Results
 - Pictures for the user go to the flydiy-notes evidence folder, never only to Temp. Sent inline.
 - Put the eye/where in your JSON, and check it before comparing before/after.

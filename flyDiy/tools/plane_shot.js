@@ -109,7 +109,15 @@ function findChrome() {
 }
 const freePort = () => new Promise((res, rej) => { const s = net.createServer(); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => res(p)); }); s.on('error', rej); });
 
+// REMOTE (A0 22 Dec, tools/remote_chrome.js): FLYDIY_REMOTE_CHROME=<host:port> - no browser spawned here: the remote machine's
+// Chrome (its own graphics card), its own tab, closed after (never its last one), the lock held for the run
+const RC = require('./remote_chrome.js');
 async function launch(chrome, gpu, size) {
+  if (RC.enabled()) {
+    await RC.lock('plane_shot', s => log(s));
+    try { const v = await (await fetch('http://' + RC.REMOTE + '/json/version')).json(); return { remote: true, ver: v }; }
+    catch (e) { RC.unlock(); throw Object.assign(new Error('the remote browser ' + RC.REMOTE + ' does not answer (' + e.message + ')'), { code: EXIT.browser }); }
+  }
   const port = await freePort();
   const udd = fs.mkdtempSync(path.join(os.tmpdir(), 'planeshot_'));
   const args = ['--remote-debugging-port=' + port, '--user-data-dir=' + udd, '--no-first-run', '--no-default-browser-check',
@@ -129,8 +137,8 @@ async function launch(chrome, gpu, size) {
 }
 
 async function connect(port) {
-  const base = 'http://127.0.0.1:' + port;
-  const tab = await (await fetch(base + '/json/new?about:blank', { method: 'PUT' })).json();
+  const base = port === 'remote' ? 'http://' + RC.REMOTE : 'http://127.0.0.1:' + port;
+  const tab = port === 'remote' ? await RC.openTarget() : await (await fetch(base + '/json/new?about:blank', { method: 'PUT' })).json();
   const ws = new WebSocket(tab.webSocketDebuggerUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
   let id = 0; const waits = new Map(); const S = { closed: false, crashed: false, exc: [], dialogs: [] };
   const cmd = (method, params) => S.closed ? Promise.resolve({ error: { message: 'closed' } })
@@ -151,7 +159,9 @@ async function connect(port) {
     return d.result.value;
   };
   for (const d of ['Page.enable', 'Runtime.enable', 'Inspector.enable', 'DOM.enable']) await cmd(d);
-  return { cmd, ev, S, close: async () => { try { await fetch(base + '/json/close/' + tab.id); } catch (e) {} } };
+  return { cmd, ev, S, close: async () => {
+    if (port === 'remote') { log('remote tab ' + tab.id + ': ' + await RC.closeTarget(tab.id, cmd)); return; }
+    try { await fetch(base + '/json/close/' + tab.id); } catch (e) {} } };
 }
 
 // ---- the picture's numbers, computed in the page on a 2D canvas (no image library in node) ---------------------------
@@ -432,8 +442,8 @@ async function shoot(o) {
   let B = null, C = null;
   try {
     B = await launch(o.chrome, o.gpu, o.size);
-    log('browser', B.ver.Browser, o.gpu ? '(the graphics card)' : '(SwiftShader)');
-    C = await connect(B.port);
+    log('browser', B.ver.Browser, B.remote ? '(REMOTE ' + RC.REMOTE + ', its graphics card; the page from ' + RC.pageBase() + ')' : o.gpu ? '(the graphics card)' : '(SwiftShader)');
+    C = await connect(B.remote ? 'remote' : B.port);
     // a frame counter of the page's own (every rAF is one turn of the game's loop - seconds apart on SwiftShader), and
     // no backdrop blur (the compositor's, never the picture's, and the most of a software frame's cost - soft_still's)
     await C.cmd('Page.addScriptToEvaluateOnNewDocument', { source:
@@ -458,12 +468,13 @@ async function shoot(o) {
     // PHONE-EDIT-PERF (2 Nov): the phone profile draws the phone's material tier (aeroskin.js aeroLite: no weathering, no
     // large-scale field, no structure grammar) - a still of a BUILD is its full look: ?phmat=full (--phmat lite: the tier)
     // (G3800: --query k=v&k=v rides the page's own query - a brief's switches)
-    const url = 'http://localhost:' + o.servePort + '/flyDiy/' + o.page + '?profile=' + (/(^|&)profile=desktop(&|$)/.test(opt('query') || '') ? 'desktop' : 'phone') + '&gfx=' + (/^[a-z]+$/.test(o.gfx || '') ? o.gfx : 'laptop') + '&intro=0&idle=0&phmat=' + (o.phmat === 'lite' ? 'lite' : 'full')
+    const url = (RC.enabled() ? RC.pageBase() : 'http://localhost:' + o.servePort) + '/flyDiy/' + o.page + '?profile=' + (/(^|&)profile=desktop(&|$)/.test(opt('query') || '') ? 'desktop' : 'phone') + '&gfx=' + (/^[a-z]+$/.test(o.gfx || '') ? o.gfx : 'laptop') + '&intro=0&idle=0&phmat=' + (o.phmat === 'lite' ? 'lite' : 'full')
               + (opt('query') ? '&' + opt('query') : '');   // idle=0 (NEW-PLANE): PHONE-1a's idle hold froze the frame and the in-frame check read 0 %
     log('page', url);
     await C.cmd('Page.navigate', { url });
     await until('the garage', '!!(window.BOOT && BOOT.state === "gone" && BOOT.set === "garage" && BOOT.stepI >= (BOOT.steps || []).length && !BOOT.current && window.FLIGHT_PROBE && window.CAGE_UI && window.GARAGE_SPEC)', 2000);
     R.t.boot = +((Date.now() - T0) / 1000).toFixed(1);
+    if (B.remote) { R.remote = { chrome: RC.REMOTE, page: RC.pageBase(), secure: await J('window.isSecureContext') }; log('remote page: isSecureContext ' + R.remote.secure); }
     Object.assign(R, await J('(() => { const g = window.FLYDIY_RENDERER && FLYDIY_RENDERER.getContext(); let gpu = null; try { const d = g.getExtension("WEBGL_debug_renderer_info"); gpu = d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER); } catch (e) {}' +
       ' let gfx = null; try { gfx = JSON.parse(localStorage.getItem("flydiy.gfx") || "null"); } catch (e) {}' +
       ' return { gpu, profile: window.PROFILE && PROFILE.name, room: window.PROFILE && PROFILE.get && PROFILE.get("room"), preset: (window.GFX && GFX.get && GFX.get().preset) || (gfx && gfx.preset) || null, soft: !!(window.GFX && GFX.soft && GFX.soft()),' +
@@ -749,7 +760,8 @@ async function shoot(o) {
     fail(e.code || EXIT.run, e.message);
   } finally {
     if (C) { R.errors = C.S.exc.slice(); R.dialogs = C.S.dialogs.slice(); try { await C.close(); } catch (e) {} }
-    if (B) { try { B.proc.kill(); } catch (e) {} if (process.platform === 'win32') try { execSync('taskkill /PID ' + B.proc.pid + ' /T /F', { stdio: 'ignore' }); } catch (e) {}
+    if (B && B.remote) RC.unlock();
+    else if (B) { try { B.proc.kill(); } catch (e) {} if (process.platform === 'win32') try { execSync('taskkill /PID ' + B.proc.pid + ' /T /F', { stdio: 'ignore' }); } catch (e) {}
              await sleep(1500); try { fs.rmSync(B.udd, { recursive: true, force: true }); } catch (e) {} }
     try { serve.kill(); } catch (e) {}
   }
@@ -824,11 +836,11 @@ async function pair(dirA, dirB, out, labels, chrome) {
   for (const v of o.views) if (!PRESET[v] && !/^part:./.test(v) && !/^fit:\w+\/[-\d.]+\/[-\d.]+\/[\d.]+$/.test(v) && !/^at:([-\d.]+\/){5}[\d.]+$/.test(v) && !/^hero:[-\d.]+\/[-\d.]+\/[\d.]+(\/0?\.\d+c?(\/\d{2,4}x\d{2,4})?)?$/.test(v) && !/^profile(\/0?\.\d+(\/\d{2,4}x\d{2,4})?)?$/.test(v) && !/^(board|cuts):[\d.]+\/\d{3,4}(\/-?[\d.]+(\/[\d.]+)?)?$/.test(v) &&!/^(orbit|close|tw):[-\d.]+\/[-\d.]+\/[\d.]+$/.test(v)) bail(EXIT.run, 'unknown view ' + v + ' (q, s, t, f, i, part:<key>, orbit:<az>/<el>/<dist>, close:<az>/<el>/<dist>)');
   if (!(size.length === 2 && size.every(n => n >= 200 && n <= 4096))) bail(EXIT.run, '--size WxH (200-4096)');
   if (!fs.existsSync(path.join(o.root, 'flyDiy', o.page))) bail(EXIT.run, 'no page ' + o.page + ' in ' + path.join(o.root, 'flyDiy') + (o.page === 'index.html' ? ' (not built? --page dev.html)' : ''));
-  if (!chrome) bail(EXIT.browser, 'no Chromium here (--chrome <path>, or the cloud image\'s /opt/node-tools playwright)');
+  if (!chrome && !RC.enabled()) bail(EXIT.browser, 'no Chromium here (--chrome <path>, or the cloud image\'s /opt/node-tools playwright)');
   log('plane_shot:', builds.length, 'build(s) x', o.views.join(','), 'at', size.join('x'), o.gpu ? 'on the graphics card' : 'on SwiftShader', 'with', chrome);
   if (flag('dry')) { console.log('PLANE_SHOT ' + JSON.stringify({ ok: true, dry: true, chrome, builds, views: o.views, size, page: o.page })); process.exit(0); }
   fs.mkdirSync(out, { recursive: true });
-  o.servePort = +opt('port', 0) || await freePort();
+  o.servePort = RC.enabled() ? RC.PORT : +opt('port', 0) || await freePort();
   const R = await shoot(o);
   const code = R.fails.length ? Math.min(...R.fails.map(f => f.code)) : 0;
   console.log('PLANE_SHOT ' + JSON.stringify(Object.assign({ ok: !code, code }, R)));

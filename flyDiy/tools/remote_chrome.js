@@ -1,0 +1,72 @@
+// remote_chrome.js - A BROWSER GATE'S CHROME ON ANOTHER MACHINE OF THE LAN (A0, 22 Dec 2026; the user: "you now have a second GPU
+// available with the 1060. Not great, but better than the cloud boxes or waiting for hours for the big box").
+//
+// Behind ONE switch, FLYDIY_REMOTE_CHROME=<host:port> (e.g. 192.168.68.106:9223, the 1060 desktop's Chrome, started by the user
+// with --remote-debugging-port and its own profile). Unset: nothing here runs and page_rig.js / plane_shot.js are unchanged.
+// Set: the rig does NOT spawn a Chrome. It serves the repo on this box with _serve.js on FLYDIY_REMOTE_PORT (default 8126,
+// every interface), opens ITS OWN tab on the remote (/json/new), drives it, and at the end closes ONLY that tab - and never
+// the last one (closing a Chrome's last tab quits it: the user would have to relaunch it, 22 Dec on the HP). Never
+// Browser.close, never a kill. A "Leave site?" dialog on that tab is accepted (the remote tab holds only the rig's own page).
+//
+// THE LOCK: one remote run at a time per remote machine: <lockdir>/remote_gpu_<name>.lock (name: 1060 for .106, hp for .108,
+// else the host). Any existing file holds it - a hand-written one too (owner text, maybe no pid) - until it is removed or is
+// older than 30 min (its mtime). The rig waits (FLYDIY_REMOTE_WAIT seconds, default 3600) and writes its own on take.
+//
+// THE ORIGIN: the page loads from http://<FLYDIY_REMOTE_HOST, default 192.168.68.105>:<port>. A LAN http origin is not a
+// secure context unless the remote Chrome was started with --unsafely-treat-insecure-origin-as-secure naming it; the rig says
+// which it got (isSecureContext) in its log. Numbers from a remote machine compare only with that machine.
+'use strict';
+const fs = require('fs'), path = require('path'), os = require('os');
+
+const REMOTE = (process.env.FLYDIY_REMOTE_CHROME || '').trim();
+const LAN_HOST = (process.env.FLYDIY_REMOTE_HOST || '192.168.68.105').trim();
+const PORT = +(process.env.FLYDIY_REMOTE_PORT || 8126);
+const STALE_MS = 30 * 60 * 1000;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const enabled = () => !!REMOTE;
+const base = () => 'http://' + REMOTE;
+const host = () => REMOTE.split(':')[0];
+const NAMES = { '192.168.68.106': '1060', '192.168.68.108': 'hp' };
+const lockDir = () => process.env.FLYDIY_REMOTE_LOCKDIR || (fs.existsSync('D:/Dev/flydiy-notes') ? 'D:/Dev/flydiy-notes' : os.tmpdir());
+const lockFile = () => path.join(lockDir(), 'remote_gpu_' + (NAMES[host()] || host().replace(/[^\w.-]/g, '_')) + '.lock');
+
+let held = null;
+async function lock(owner, log) {
+  const f = lockFile(), waitS = +(process.env.FLYDIY_REMOTE_WAIT || 3600), t0 = Date.now();
+  let said = false;
+  for (;;) {
+    let st = null; try { st = fs.statSync(f); } catch (e) {}
+    if (st && Date.now() - st.mtimeMs > STALE_MS) { (log || console.log)('remote: the lock ' + f + ' is older than 30 min: taken over (' + String(fs.readFileSync(f, 'utf8')).replace(/\s+/g, ' ').slice(0, 120) + ')'); try { fs.unlinkSync(f); } catch (e) {} st = null; }
+    if (!st) {
+      const body = 'owner=' + (owner || 'remote_chrome') + '\npid=' + process.pid + '\nstart=' + new Date().toISOString() + '\n';
+      try { fs.writeFileSync(f, body, { flag: 'wx' }); held = { f, body }; process.on('exit', unlock); return f; } catch (e) { /* lost the race: wait again */ }
+    } else if (!said) { said = true; (log || console.log)('remote: waiting for the lock ' + f + ' (' + String(fs.readFileSync(f, 'utf8')).replace(/\s+/g, ' ').slice(0, 120) + ')'); }
+    if (Date.now() - t0 > waitS * 1000) throw new Error('remote: the lock ' + f + ' stayed held for ' + waitS + ' s');
+    await sleep(10000);
+  }
+}
+function unlock() {   // only our own file
+  if (!held) return; try { if (fs.readFileSync(held.f, 'utf8') === held.body) fs.unlinkSync(held.f); } catch (e) {} held = null;
+}
+
+async function pages() { return (await (await fetch(base() + '/json/list')).json()).filter(t => t.type === 'page'); }
+// a NEW tab of our own; its socket's address names the remote host (Chrome writes localhost/127.0.0.1 behind a portproxy)
+async function openTarget() {
+  const t = await (await fetch(base() + '/json/new?about:blank', { method: 'PUT' })).json();
+  t.webSocketDebuggerUrl = t.webSocketDebuggerUrl.replace(/ws:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//, 'ws://' + REMOTE + '/');
+  try { await fetch(base() + '/json/activate/' + t.id); } catch (e) {}   // in front: a background tab gets no rAF
+  return t;
+}
+// close OUR tab - unless it is the remote's last page: then leave it on about:blank (a closed last tab quits that Chrome)
+async function closeTarget(id, cmd) {
+  try {
+    const others = (await pages()).filter(t => t.id !== id);
+    if (others.length) { await fetch(base() + '/json/close/' + id); return 'closed'; }
+    if (cmd) { try { await Promise.race([cmd('Page.navigate', { url: 'about:blank' }), sleep(3000)]); } catch (e) {} }
+    return 'left on about:blank (the last tab)';
+  } catch (e) { return 'close failed: ' + e.message; }
+}
+// the page's address as the remote sees it
+const pageBase = () => 'http://' + LAN_HOST + ':' + PORT;
+
+module.exports = { enabled, REMOTE, LAN_HOST, PORT, lock, unlock, lockFile, openTarget, closeTarget, pages, pageBase };
