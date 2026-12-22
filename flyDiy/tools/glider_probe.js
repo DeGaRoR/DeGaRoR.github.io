@@ -9,7 +9,7 @@ const V = require(path.join(ROOT, 'src/vehicle/vehicle.js')), Dr = require(path.
 const VI = require(path.join(ROOT, 'src/vehicle/vehicle_island.js')), TW = require(path.join(ROOT, 'src/vehicle/tow.js')), WI = require(path.join(ROOT, 'src/vehicle/winch.js'));
 const [plane, mode, toId0] = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const arg = k => { const a = process.argv.find(x => x.startsWith('--' + k + '=')); return a ? a.split('=')[1] : null; };
-const TRACE = process.argv.includes('--trace'), TMAX = +(arg('T') || 900), toId = toId0 || 'w23';
+const TRACE = process.argv.includes('--trace'), TRACE_DT = Math.max(1 / 60, +(arg('dt') || 5)), TMAX = +(arg('T') || 900), toId = toId0 || 'w23';
 const FILES = { ls4: 'builds/candidates/ls4_2026-11.json', archae: 'builds/archaeopteryx_2026-11-10.json' };
 const f = (x, n = 1) => (x == null || !isFinite(x)) ? '-' : (+x).toFixed(n);
 
@@ -100,7 +100,9 @@ for (let fr = 0; fr < TMAX * 60; fr++) {
   const Dm = sim.damage ? sim.damage() : null;
   if (Dm && Dm.breaks > brk0) { console.log(f(t).padStart(6) + ' BREAK x' + (Dm.breaks - brk0) + ' (total ' + Dm.breaks + ') agl ' + f(agl, 1) + ' V ' + f(Vg) + ' gPeak ' + f(Dm.gPeak, 1) + ' first ' + JSON.stringify(Dm.firstBreak).slice(0, 200)); brk0 = Dm.breaks; }
   if (ap.phase !== lastPh && (R.handed || mode === 'self')) { console.log(f(t).padStart(6) + ' PHASE ' + ap.phase + ' agl ' + f(agl, 0) + ' V ' + f(Vg)); lastPh = ap.phase; }
-  if (TRACE && fr % 300 === 0) console.log(f(t).padStart(6) + '   h ' + f(agl, 0) + ' V ' + f(Vg) + ' vs ' + f(cv[1]) + ' pitch ' + f(-Math.asin(sim.axes()[0][1]) * 57.3, 0) + ' bank ' + f(Math.asin(sim.axes()[2][1]) * 57.3, 0) + (line ? ' line ' + (line.on ? 'on' : 'off') : '') + ' to ' + f(Math.hypot(cg[0] - aTo.x, cg[2] - aTo.z), 0) + ' m');
+  const pNow = -Math.asin(sim.axes()[0][1]) * 57.3, qNow = R.p0 == null ? 0 : (pNow - R.p0) / dt; R.p0 = pNow;   // (the pitch rate, deg/s, frame to frame)
+  if (TRACE && fr % Math.max(1, Math.round(TRACE_DT * 60)) === 0) console.log(f(t).padStart(6) + '   h ' + f(agl, 0) + ' V ' + f(Vg) + ' vs ' + f(cv[1]) + ' pitch ' + f(-Math.asin(sim.axes()[0][1]) * 57.3, 0) + ' bank ' + f(Math.asin(sim.axes()[2][1]) * 57.3, 0) + (line ? ' line ' + (line.on ? 'on ' + f((line.T || 0) / 1000, 2) + ' kN' : 'off') : '') + ' q ' + f(qNow, 1) + ' nz ' + f(sim.out && sim.out.nz, 2) + ' de ' + f(sim.ctl.de, 2) + ' thr ' + f(sim.ctl.thr || 0, 2) + (R.handed ? ' ' + ap.phase : '') + ' to ' + f(Math.hypot(cg[0] - aTo.x, cg[2] - aTo.z), 0) + ' m');
+  if (TRACE && Dm && Dm.breaks && !R.capShown && sim.damageCaps) { R.capShown = true; const K = sim.damageCaps(), b = Dm.firstBreak.beam; console.log('       first break beam ' + b + ' cap tension ' + f(K.FY[b] / 1000, 2) + ' kN, compression ' + f(K.FC[b] / 1000, 2) + ' kN'); }
   if (Dm && Dm.crashed) { console.log(f(t).padStart(6) + ' CRASHED: ' + Dm.reason + ' at ' + JSON.stringify(Dm.at)); break; }
   if (ap.phase === 'STOPPED' && (R.handed || mode === 'self')) break;
   if (t > 10 && sim.wheelsOnGround() && Vg < 0.3) { if (++R.still > 600) { console.log(f(t).padStart(6) + ' STOPPED STILL on its wheels, ' + f(Math.hypot(cg[0] - x0, cg[2] - z0), 0) + ' m from the start'); break; } } else R.still = 0;

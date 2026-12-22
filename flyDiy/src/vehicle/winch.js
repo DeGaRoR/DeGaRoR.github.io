@@ -161,6 +161,8 @@ function makeWinchHands(sim, o) {
   o = o || {};
   const g0 = o.ground || 0, maxP = o.maxPitch ?? 42, vMin = o.vMin || 20;
   const cl = (x, m) => Math.max(-m, Math.min(m, x));
+  let pitch0 = null; const rel = {};   // (GLIDERS WS-524: the release eased - tow.js TOW_REL / relWant)
+  const RW = typeof relWant === 'function' ? { relWant, TOW_REL } : require('./tow.js');
   let trim = 0;   // (the pitch hold's integral: the elevator held, per deg x s of error; zeroed on the ground run)
   // THE WING RUNNER (WS-090, 28 Nov): tow.js's - a person at the tip holding the wings level to 6 m/s, as on the car tow
   const runner = o.wingRunner === false ? null : typeof makeWingRunner === 'function' ? makeWingRunner(sim)
@@ -178,7 +180,8 @@ function makeWinchHands(sim, o) {
     if (onG && V < 15) { sim.ctl.de = 0; trim = 0; }
     else {
       let want;
-      if (!line || !line.on) want = o.glidePitch ?? 0;
+      const off = !line || !line.on;
+      if (off) { want = line ? RW.relWant(rel, pitch, o.glidePitch ?? 0, dt) : (o.glidePitch ?? 0); trim *= Math.exp(-(dt || 0) / RW.TOW_REL.trimTau); }
       else if (onG || agl < 8) want = 7;
       else {
         want = Math.min(maxP, 10 + (agl - 8) * 1.2);
@@ -186,10 +189,12 @@ function makeWinchHands(sim, o) {
         if (line.angle > 45) want = Math.min(want, maxP - (line.angle - 45) * 0.9);   // the top: flatten as the line steepens
         want = Math.max(2, want);
       }
-      const pe = 0.06 * (want - pitch), u = pe + trim;
-      if (Math.abs(u) < 0.8 || (u > 0) !== (want > pitch)) trim = cl(trim + 0.02 * (want - pitch) * dt, 0.5);   // (no wind-up while the elevator is at its stop)
+      const pRate = pitch0 == null || !(dt > 0) ? 0 : (pitch - pitch0) / dt;
+      const pe = 0.06 * (want - pitch) - (off ? RW.TOW_REL.damp * pRate : 0), u = pe + trim;
+      if (!off && (Math.abs(u) < 0.8 || (u > 0) !== (want > pitch))) trim = cl(trim + 0.02 * (want - pitch) * dt, 0.5);   // (no wind-up while the elevator is at its stop)
       sim.ctl.de = cl(pe + trim, 0.8);
     }
+    pitch0 = pitch;
     sim.ctl.da = cl(-0.03 * bankR + 0.02 * headL, 0.7);
     sim.ctl.dr = cl(-0.04 * headL, 0.7);
     sim.ctl.thr = 0;

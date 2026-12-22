@@ -189,6 +189,12 @@ function makeTowDriver(D, line, plan, sim) {
   return S;
 }
 
+// GLIDERS (WS-524, 22 Dec): THE RELEASE EASED - off the line the hands lowered the nose to the glide's attitude at once (the
+// gain 0.06 at the elevator's stop, the winch's climb trim still held): the LS4 off the winch's top (374 m) lost 59 m in the
+// 2 s before the pilot took it and dived on to 51 m/s. A pilot eases forward: the wanted attitude walks down from the one
+// held at the release at TOW_REL.rate deg/s to the glide's, the climb's trim bleeds off in TOW_REL.trimTau s, the pitch rate damped
+const TOW_REL = { rate: 8, trimTau: 1, damp: 0.015 };
+const relWant = (st, pitch, glide, dt) => { if (st.p0 == null) { st.p0 = pitch; st.t = 0; } st.t += dt || 0; return Math.max(glide, Math.min(st.p0, glide + 30) - TOW_REL.rate * st.t); };
 // THE TOWED GLIDER'S HANDS (the gate's; the page's player flies): wings level on the ailerons, the nose on the line with
 // the rudder, the pitch by height - never past `maxPitch`
 function makeTowHands(sim, o) {
@@ -202,7 +208,7 @@ function makeTowHands(sim, o) {
   // with it to WING_RUN.V (a sprint), then lets go; the ailerons have the air by then. Its tip: the node farthest to the
   // right at the start
   // right at the start (makeWingRunner below - WS-090 shares it with the winch launch and a launch flown by hand)
-  let bank0 = null, pitch0 = null, head0 = null, pull = 0;
+  let bank0 = null, pitch0 = null, head0 = null, pull = 0; const rel = {};   // (rel: the release eased, TOW_REL)
   const runner = o.wingRunner !== false ? makeWingRunner(sim) : null;
   const hands = (tow, dt) => {
     const A = sim.axes(), xA = A[0], zR = A[2], cg = sim.cgPos(), agl = cg[1] - g0, v = sim.cgVel(), V = Math.hypot(v[0], v[1], v[2]);
@@ -220,7 +226,8 @@ function makeTowHands(sim, o) {
     // in the air up by the height made - the auto-tow's steep climb under the line's pull
     if (onG && V < 15) sim.ctl.de = 0;
     else {
-      let want = onG ? 6 : (!tow || !tow.on) ? (o.glidePitch ?? 0) : Math.min(maxP, 6 + Math.max(0, agl) * 0.45);   // (released - or no line at all, a push start down a slope: the glide's attitude)
+      const off = !tow || !tow.on;
+      let want = onG ? 6 : off ? (tow ? relWant(rel, pitch, o.glidePitch ?? 0, dt) : (o.glidePitch ?? 0)) : Math.min(maxP, 6 + Math.max(0, agl) * 0.45);   // (released - or no line at all, a push start down a slope: the glide's attitude)
       // THE ANGLE OF ATTACK HELD (15 Nov): a CG release rotates the glider nose-up by itself - the winch launch's whole
       // point - so on the line the attitude never leads the flight path by more than TOW_AOA (lower near the ground,
       // where a wing that drops has no room): the Archaeopteryx, lifted off at 18.6 m/s, pitched to 13 deg in a
@@ -313,4 +320,4 @@ function towRingRig(T) {
   } };
 }
 
-if (typeof module !== 'undefined') module.exports = { towHookNodes, towNoseNodes, makeTowLine, towPlan, towLineWeakK, makeTowDriver, TOW_DRV, makeTowHands, makeWingRunner, towRingRig, TOW_CG, WING_RUN, TOW_AOA };
+if (typeof module !== 'undefined') module.exports = { towHookNodes, towNoseNodes, makeTowLine, towPlan, towLineWeakK, TOW_REL, relWant, makeTowDriver, TOW_DRV, makeTowHands, makeWingRunner, towRingRig, TOW_CG, WING_RUN, TOW_AOA };
