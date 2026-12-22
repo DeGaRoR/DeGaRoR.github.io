@@ -1,0 +1,334 @@
+DONE deform-w4-noseland - card 3d8aa5d11: PASS 9 / FAIL 6 / NO VERDICT 0; master: PASS 10 / FAIL 5 / NO VERDICT 0 (of 15); red on the card only: STOL; SELFTEST DMGSCAR: PASS
+Each verdict is the gate's own last "GATE <ID>: PASS/FAIL" line in card_run.log / master_run.log, checked against run_gates' summary block (they agree). For sharded gates the summary verdict is shown with every shard's GATE line below. All 15 gates printed a GATE line on both sides; no timeout, crash or kill. SKIPPED: none (no browser or timing gate is in the 15, and neither log has a SKIP line).
+Master's STOL PASSed, so run_gates printed only STOL's last line for master. To read master's STOL lines I ran master's STOL alone, with the command run_gates uses for it, after the battery: master_stol_full.log, GATE STOL: PASS, exit 0.
+
+== TABLE BY GATE (run_gates summary verdict; card | master) ==
+  STOL         FAIL  | PASS
+  PILOT        PASS  | PASS
+  PILOTCANFLY  PASS  | PASS
+  PILOTACT     PASS  | PASS
+  TAXICLEAR    FAIL  | FAIL
+  ONEWAYLAND   PASS  | PASS
+  DMGGEAR      FAIL  | FAIL
+  GEARFALL     PASS  | PASS
+  WILGAGEAR    PASS  | PASS
+  DMGNOSE      PASS  | PASS
+  DMGNOSEOVER  PASS  | PASS
+  DMGTYRE      FAIL  | FAIL
+  DMGSCAR      FAIL  | FAIL
+  GEAR         PASS  | PASS
+  PILOTMATRIX  FAIL  | FAIL
+  totals       PASS 9 FAIL 6 NO VERDICT 0 | PASS 10 FAIL 5 NO VERDICT 0
+
+== GATE LINES, BOTH SIDES (word for word) ==
+[STOL]
+  card: GATE STOL: FAIL
+  master: GATE STOL: PASS
+[PILOT]
+  card: GATE PILOT: PASS
+  card: GATE PILOT: PASS
+  card: GATE PILOT: PASS
+  master: GATE PILOT: PASS
+  master: GATE PILOT: PASS
+  master: GATE PILOT: PASS
+[PILOTCANFLY]
+  card: GATE PILOTCANFLY: PASS
+  master: GATE PILOTCANFLY: PASS
+[PILOTACT]
+  card: GATE PILOTACT: PASS
+  master: GATE PILOTACT: PASS
+[TAXICLEAR]
+  card: GATE TAXICLEAR: FAIL (9)
+  card: GATE TAXICLEAR: FAIL (1)
+  card: GATE TAXICLEAR: FAIL (1)
+  card: GATE TAXICLEAR: PASS
+  master: GATE TAXICLEAR: FAIL (9)
+  master: GATE TAXICLEAR: FAIL (1)
+  master: GATE TAXICLEAR: FAIL (1)
+  master: GATE TAXICLEAR: PASS
+[ONEWAYLAND]
+  card: GATE ONEWAYLAND: PASS
+  master: GATE ONEWAYLAND: PASS
+[DMGGEAR]
+  card: GATE DMGGEAR: FAIL
+  master: GATE DMGGEAR: FAIL
+[GEARFALL]
+  card: GATE GEARFALL: PASS
+  master: GATE GEARFALL: PASS
+[WILGAGEAR]
+  card: GATE WILGAGEAR: PASS
+  master: GATE WILGAGEAR: PASS
+[DMGNOSE]
+  card: GATE DMGNOSE: PASS
+  master: GATE DMGNOSE: PASS
+[DMGNOSEOVER]
+  card: GATE DMGNOSEOVER: PASS
+  master: GATE DMGNOSEOVER: PASS
+[DMGTYRE]
+  card: GATE DMGTYRE: FAIL (5)
+  master: GATE DMGTYRE: FAIL (5)
+[DMGSCAR]
+  card: GATE DMGSCAR (414 s, 3 builds, the certificate stamped)
+  card: GATE DMGSCAR: FAIL (1 of 111)
+  master: GATE DMGSCAR (367 s, 3 builds, the certificate stamped)
+  master: GATE DMGSCAR: FAIL (2 of 111)
+[GEAR]
+  card: GATE GEAR: PASS
+  master: GATE GEAR: PASS
+[PILOTMATRIX]
+  card: GATE PILOTMATRIX: FAIL (6 regressed)
+  master: GATE PILOTMATRIX: FAIL (6 regressed)
+
+== RED ROWS THAT DIFFER, BY GATE (word for word; 'red row' = a row with FAIL / REGRESSED / DIFFERS, or a PILOTMATRIX X cell; compared as exact text, then by name with the digits masked) ==
+[STOL] 0 red rows identical on both sides
+  card only:   FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 fly, caravan fly, rv fly, roadster fly, pusherPod fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly
+  card only:   FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  card only:   FAILED CHECKS: every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 fly, caravan fly, rv fly, roadster fly, pusherPod fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly | metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+[PILOT] none (0 red rows identical on both sides)
+[PILOTCANFLY] none (0 red rows identical on both sides)
+[PILOTACT] none (0 red rows identical on both sides)
+[TAXICLEAR] none (11 red rows identical on both sides)
+[ONEWAYLAND] none (0 red rows identical on both sides)
+[DMGGEAR] none (6 red rows identical on both sides)
+[GEARFALL] none (0 red rows identical on both sides)
+[WILGAGEAR] none (0 red rows identical on both sides)
+[DMGNOSE] none (0 red rows identical on both sides)
+[DMGNOSEOVER] none (0 red rows identical on both sides)
+[DMGTYRE] 4 red rows identical on both sides
+  red on both, numbers differ - card:   FAIL metal Cessna taxi turn, rudder 0.2: R 14.7 m at 3.23 m/s against the old law's 21.4 m (x0.688, 0.80-1.10; the kinematic bicycle 23.3 m)
+  red on both, numbers differ - master: FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+[DMGSCAR] 1 red rows identical on both sides
+  master only: FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+[GEAR] none (0 red rows identical on both sides)
+[PILOTMATRIX] none (10 red rows identical on both sides)
+  Under the gate's own wording:
+  card only:   STOL - the 2 FAIL rows above (and its FAILED CHECKS line). On master both rows are 'ok' (see the STOL section below).
+  card only:   none in any other gate.
+  master only: DMGSCAR - 'FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar'.
+  red on both, numbers differ: DMGTYRE metal Cessna rudder 0.2 row (R 14.7 m x0.688 card / R 14.8 m x0.689 master).
+  identical on both: every other FAIL row (TAXICLEAR 11, DMGGEAR 6, DMGTYRE 4, DMGSCAR 1 (the 6 m/s severe drop), PILOTMATRIX 10 incl. its 6 REGRESSED lines); full text in cmp6.txt and the logs.
+
+== EVERY FAIL ROW ON THE CARD (word for word, from card_run.log) ==
+  [STOL] FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 fly, caravan fly, rv fly, roadster fly, pusherPod fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly
+  [STOL] FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  [TAXICLEAR] FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  [TAXICLEAR] FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  [TAXICLEAR] FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [TAXICLEAR] FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [TAXICLEAR] FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [TAXICLEAR] FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [TAXICLEAR] FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [TAXICLEAR] FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [TAXICLEAR] FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  [TAXICLEAR] FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  [TAXICLEAR] FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  [DMGGEAR] FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  [DMGGEAR] FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  [DMGGEAR] FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+  [DMGGEAR] FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+  [DMGGEAR] FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  [DMGGEAR] FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+  [DMGTYRE] FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+  [DMGTYRE] FAIL metal Cessna taxi turn, rudder 0.2: R 14.7 m at 3.23 m/s against the old law's 21.4 m (x0.688, 0.80-1.10; the kinematic bicycle 23.3 m)
+  [DMGTYRE] FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+  [DMGTYRE] FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+  [DMGTYRE] FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+  [DMGSCAR] FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  [PILOTMATRIX] REGRESSED cub:HOME:x2: verdict true -> warn
+  [PILOTMATRIX] REGRESSED cub:HOME:x4: verdict warn -> false
+  [PILOTMATRIX] REGRESSED cub:HOME:x4: swing 15 -> 25.1
+  [PILOTMATRIX] REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  [PILOTMATRIX] REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+  [PILOTMATRIX] REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+
+== REPORT ROWS THAT DIFFER (word for word; compared with every '<number> ms' masked. The 'step with the record / without' rows still appear because their first number has no 'ms' after it, so they differ only in timing) ==
+[DMGGEAR] card 2 REPORT rows, master 2; equal up to timings 2
+[DMGNOSE] card 1 REPORT rows, master 1; equal up to timings 0
+  card:   --    REPORT metal Cessna: a nose-over at 4 m/s (DMG-DRIVE's): strike stoppage, the nose on the ground 26 cm (spinner, 3063 J, 18.0 kN), 0 broken
+  master: --    REPORT metal Cessna: a nose-over at 4 m/s (DMG-DRIVE's): strike stoppage, the nose on the ground 26 cm (spinner, 3065 J, 18.0 kN), 0 broken
+[DMGSCAR] card 53 REPORT rows, master 53; equal up to timings 38
+  card:   REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 7.726 / 6.826 ms a frame
+  card:   REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 13.81 / 12.552 ms a frame
+  card:   REPORT  a nose-over at 4 m/s: v1, 5 primitives (3 craters, 1 gouges incl. 1 prop slot, 0 sweep), 13.27 m2 (13.27 with the sweep), 422 B; 100 % of 1350 contact samples in it; record 182154 contacts, 716 frames, 1 seal(s), 1.777 ms sealing; prop stoppage
+  card:   REPORT  30 m/s into a trunk, the centreline: v3, 31 primitives (3 craters, 14 gouges incl. 1 prop slot, 1 sweep), 61.18 m2 (221.43 with the sweep), 2654 B; 100 % of 27352 contact samples in it; record 2722764 contacts, 645 frames, 3 seal(s), 3.108 ms sealing; crashed (broke up: the fuselage parted (TPB off the core)); prop stoppage
+  card:   REPORT  30 m/s into a trunk, 2.5 m out: v2, 15 primitives (1 craters, 7 gouges incl. 1 prop slot, 2 sweep), 178.05 m2 (897.28 with the sweep), 2051 B; 100 % of 10177 contact samples in it; record 953903 contacts, 645 frames, 2 seal(s), 2.715 ms sealing; crashed (broke up: the fuselage parted (TPB off the core)); prop stoppage
+  card:   REPORT  a severe drop onto the wheels at 6 m/s: v1, 1 primitives (0 craters, 0 gouges, 0 sweep), 29.47 m2 (29.47 with the sweep), 153 B; 100 % of 12 contact samples in it; record 977 contacts, 69 frames, 1 seal(s), 0.342 ms sealing
+  card:   REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v2, 5 primitives (0 craters, 1 gouges, 1 sweep), 49.93 m2 (177.39 with the sweep), 463 B; 100 % of 2533 contact samples in it; record 247614 contacts, 661 frames, 2 seal(s), 0.86 ms sealing; crashed (a gear member broke); prop stoppage
+  card:   REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 14.533 / 15.958 ms a frame
+  card:   REPORT  30 m/s into a trunk, the centreline: the join - 108 slides in 79 chains (52 joined), 5 blows over eBlow (4 stopped: craters; 1 on the way: the furrow's), 13 gouges, 13 hulls (the last seal); the wreck 13 piece(s), 14.6 m2 of hull
+  card:   REPORT  30 m/s into a trunk, 2.5 m out: the join - 89 slides in 47 chains (64 joined), 2 blows over eBlow (1 stopped: craters; 1 on the way: the furrow's), 6 gouges, 5 hulls (the last seal); the wreck 5 piece(s), 16.0 m2 of hull
+  card:   REPORT  a severe drop onto the wheels at 6 m/s: the join - 1 slides in 1 chains (0 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 15.1 m2 of hull
+  card:   REPORT  the metal Cessna, 30 m/s into a trunk, the centreline: culls 66 tufts, 48 shrubs, 11 debris (3 cells, 7.48 ms); the decal 3108 triangles, 105.6 KB, 4.8 ms
+  card:   REPORT  the metal Cessna, 30 m/s into a trunk, 2.5 m out: culls 165 tufts, 218 shrubs, 36 debris (3 cells, 4.89 ms); the decal 7180 triangles, 240 KB, 7.86 ms
+  card:   REPORT  the metal Cessna, a severe drop onto the wheels at 6 m/s: culls 26 tufts, 0 shrubs, 1 debris (1 cells, 0.49 ms); the decal 0 triangles, 0 KB, 0.01 ms
+  card:   REPORT  the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 53 tufts, 32 shrubs, 7 debris (2 cells, 0.69 ms); the decal 1050 triangles, 40.2 KB, 7.94 ms
+  master: REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 6.659 / 6.478 ms a frame
+  master: REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 11.584 / 11.78 ms a frame
+  master: REPORT  a nose-over at 4 m/s: v1, 5 primitives (3 craters, 1 gouges incl. 1 prop slot, 0 sweep), 13.27 m2 (13.27 with the sweep), 421 B; 100 % of 1350 contact samples in it; record 182151 contacts, 716 frames, 1 seal(s), 0.706 ms sealing; prop stoppage
+  master: REPORT  30 m/s into a trunk, the centreline: v3, 30 primitives (3 craters, 14 gouges incl. 1 prop slot, 1 sweep), 71.06 m2 (318.43 with the sweep), 2546 B; 100 % of 21429 contact samples in it; record 2305408 contacts, 645 frames, 3 seal(s), 2.687 ms sealing; crashed (a gear member broke); prop stoppage
+  master: REPORT  30 m/s into a trunk, 2.5 m out: v3, 14 primitives (0 craters, 8 gouges incl. 1 prop slot, 1 sweep), 177.69 m2 (472.67 with the sweep), 1670 B; 100 % of 7219 contact samples in it; record 595054 contacts, 645 frames, 3 seal(s), 1.676 ms sealing; crashed (a gear member broke); prop stoppage
+  master: REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; 0 % of 4 contact samples in it; record 501 contacts, 65 frames, 0 seal(s), 0 ms sealing
+  master: REPORT  a severe drop onto the wheels at 6 m/s: v1, 1 primitives (0 craters, 0 gouges, 0 sweep), 29.38 m2 (29.38 with the sweep), 152 B; 100 % of 27 contact samples in it; record 3080 contacts, 166 frames, 1 seal(s), 0.268 ms sealing
+  master: REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v2, 5 primitives (0 craters, 1 gouges, 1 sweep), 49.73 m2 (373.67 with the sweep), 440 B; 100 % of 2553 contact samples in it; record 251953 contacts, 661 frames, 2 seal(s), 0.681 ms sealing; crashed (a gear member broke); prop stoppage
+  master: REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 12.88 / 12.886 ms a frame
+  master: REPORT  30 m/s into a trunk, the centreline: the join - 80 slides in 59 chains (31 joined), 2 blows over eBlow (1 stopped: craters; 1 on the way: the furrow's), 8 gouges, 12 hulls (the last seal); the wreck 12 piece(s), 19.4 m2 of hull
+  master: REPORT  30 m/s into a trunk, 2.5 m out: the join - 30 slides in 16 chains (20 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 4 gouges, 5 hulls (the last seal); the wreck 5 piece(s), 30.3 m2 of hull
+  master: REPORT  a severe drop onto the wheels at 6 m/s: the join - 3 slides in 2 chains (2 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 15.1 m2 of hull
+  master: REPORT  the metal Cessna, 30 m/s into a trunk, the centreline: culls 68 tufts, 56 shrubs, 12 debris (3 cells, 1.45 ms); the decal 2832 triangles, 96.5 KB, 4.03 ms
+  master: REPORT  the metal Cessna, 30 m/s into a trunk, 2.5 m out: culls 171 tufts, 142 shrubs, 19 debris (3 cells, 2.49 ms); the decal 4152 triangles, 140.5 KB, 11.7 ms
+  master: REPORT  the metal Cessna, a severe drop onto the wheels at 6 m/s: culls 25 tufts, 0 shrubs, 1 debris (1 cells, 0.41 ms); the decal 0 triangles, 0 KB, 0.02 ms
+  master: REPORT  the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 43 tufts, 94 shrubs, 14 debris (2 cells, 0.85 ms); the decal 1050 triangles, 40.2 KB, 2.62 ms
+
+== STOL DISTANCES PER PLANE (word for word from STOL's own lines; card = card_run.log, master = master_stol_full.log) ==
+-- card:
+   5. THE BENCH (the makers' figures; Vs km/h, rolls m; measured / published (gap))
+      ICP Savannah S (Rotax 912, 100 hp) at 600 kg, devices {"slat":"slot"} (lands flapless - the trim solver's verdict)
+        Vs1 clean  without   77.3 ( +49 %)   with   67.7 ( +30 %)   sheet 52
+        Vs0 flaps  without   65.6 ( +46 %)   with   59.3 ( +32 %)   sheet 45
+        TO roll    without  162.0 (+170 %)   with  163.0 (+172 %)   sheet 60
+        LDG roll~  without   94.9 ( +36 %)   with   72.6 (  +4 %)   sheet 70
+        src: ICP data (perf_study REAL.savannah): Vs 52 km/h clean / 45 flaps, TO run 60 m, landing 70 m at 600 kg; the family flies a slatted wing (the classic) or a VG wing (the VG / S) - measured here with the fixed slot
+     ok   savannah Vs1: the devices move it toward the sheet (gap 49 -> 30 %) and not 15 % past it
+     ok   savannah Vs0: the devices move it toward the sheet (gap 46 -> 32 %) and not 15 % past it
+     ok   savannah LDG: the devices move it toward the sheet (gap 36 -> 4 %) and not 15 % past it
+     ok   savannah: the take-off roll is not lengthened past the devices' drag (162 -> 163 m)
+      Piper PA-18-150 Super Cub at 794 kg, devices {"vg":1} (lands flapless - the trim solver's verdict)
+        Vs1 clean  without   75.2 (  -1 %)   with   71.1 (  -6 %)   sheet 76
+        Vs0 flaps  without   66.5 (  -4 %)   with   63.4 (  -8 %)   sheet 69
+        TO roll    without  110.0 ( +80 %)   with  108.0 ( +77 %)   sheet 61
+        LDG roll~  without   89.8 ( -16 %)   with   80.3 ( -25 %)   sheet 107
+        src: POH PA-18-150: stall 47 mph flaps up / 43 mph flaps 50 deg at 1750 lb, ground roll 200 ft, landing roll 350 ft; the usual Micro VG kit
+     ok   supercub: the kit buys 4.1 km/h of clean stall (its claim: 3-8)
+     ok   supercub: the stock aeroplane is the POH's (Vs1 -1 %)
+     ok   supercub: the take-off roll is not lengthened past the devices' drag (110 -> 108 m)
+      Just Aircraft Highlander (Rotax 912 ULS) at 599 kg, devices {"vg":1,"droop":0.35}
+        Vs1 clean  without   64.9 (     -)   with   61.4 (     -)   sheet -
+        Vs0 flaps  without   56.7 ( +26 %)   with   53.2 ( +18 %)   sheet 45
+        TO roll    without  102.0 (+240 %)   with   97.0 (+223 %)   sheet 30
+        LDG roll~  without   51.0 ( +11 %)   with   44.9 (  -2 %)   sheet 46
+        src: Just Aircraft: stall 28 mph (flaps; no clean figure published), take-off 100 ft, landing 150 ft at 1320 lb; VGs and drooping ailerons stand in for its STOL kit
+     ok   highlander Vs0: the devices move it toward the sheet (gap 26 -> 18 %) and not 15 % past it
+     ok   highlander LDG: the devices move it toward the sheet (gap 11 -> 2 %) and not 15 % past it
+     ok   highlander: the take-off roll is not lengthened past the devices' drag (102 -> 97 m)
+-- master:
+   5. THE BENCH (the makers' figures; Vs km/h, rolls m; measured / published (gap))
+      ICP Savannah S (Rotax 912, 100 hp) at 600 kg, devices {"slat":"slot"} (lands flapless - the trim solver's verdict)
+        Vs1 clean  without   77.3 ( +49 %)   with   67.7 ( +30 %)   sheet 52
+        Vs0 flaps  without   65.6 ( +46 %)   with   59.3 ( +32 %)   sheet 45
+        TO roll    without  162.0 (+170 %)   with  163.0 (+172 %)   sheet 60
+        LDG roll~  without   94.9 ( +36 %)   with   72.6 (  +4 %)   sheet 70
+        src: ICP data (perf_study REAL.savannah): Vs 52 km/h clean / 45 flaps, TO run 60 m, landing 70 m at 600 kg; the family flies a slatted wing (the classic) or a VG wing (the VG / S) - measured here with the fixed slot
+     ok   savannah Vs1: the devices move it toward the sheet (gap 49 -> 30 %) and not 15 % past it
+     ok   savannah Vs0: the devices move it toward the sheet (gap 46 -> 32 %) and not 15 % past it
+     ok   savannah LDG: the devices move it toward the sheet (gap 36 -> 4 %) and not 15 % past it
+     ok   savannah: the take-off roll is not lengthened past the devices' drag (162 -> 163 m)
+      Piper PA-18-150 Super Cub at 794 kg, devices {"vg":1} (lands flapless - the trim solver's verdict)
+        Vs1 clean  without   75.2 (  -1 %)   with   71.1 (  -6 %)   sheet 76
+        Vs0 flaps  without   66.5 (  -4 %)   with   63.4 (  -8 %)   sheet 69
+        TO roll    without  110.0 ( +80 %)   with  108.0 ( +77 %)   sheet 61
+        LDG roll~  without   89.8 ( -16 %)   with   80.3 ( -25 %)   sheet 107
+        src: POH PA-18-150: stall 47 mph flaps up / 43 mph flaps 50 deg at 1750 lb, ground roll 200 ft, landing roll 350 ft; the usual Micro VG kit
+     ok   supercub: the kit buys 4.1 km/h of clean stall (its claim: 3-8)
+     ok   supercub: the stock aeroplane is the POH's (Vs1 -1 %)
+     ok   supercub: the take-off roll is not lengthened past the devices' drag (110 -> 108 m)
+      Just Aircraft Highlander (Rotax 912 ULS) at 599 kg, devices {"vg":1,"droop":0.35}
+        Vs1 clean  without   64.9 (     -)   with   61.4 (     -)   sheet -
+        Vs0 flaps  without   56.7 ( +26 %)   with   53.2 ( +18 %)   sheet 45
+        TO roll    without  102.0 (+240 %)   with   97.0 (+223 %)   sheet 30
+        LDG roll~  without   51.0 ( +11 %)   with   44.9 (  -2 %)   sheet 46
+        src: Just Aircraft: stall 28 mph (flaps; no clean figure published), take-off 100 ft, landing 150 ft at 1320 lb; VGs and drooping ailerons stand in for its STOL kit
+     ok   highlander Vs0: the devices move it toward the sheet (gap 26 -> 18 %) and not 15 % past it
+     ok   highlander LDG: the devices move it toward the sheet (gap 11 -> 2 %) and not 15 % past it
+     ok   highlander: the take-off roll is not lengthened past the devices' drag (102 -> 97 m)
+-- card:
+   6. THE USER'S CUB WITH A STOL KIT (tools/fixtures/test_copies/stol_cub_kit.json, flown)
+     ok   the editor's rows (wgSlat 1, wgVG 1, wgTip 7, wgDroop 1) join to the kit: {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+     ok   the game's snapshot: both ailerons ride the flap lever, 10.0 deg, each with its own side's flap sense
+        stock / kit             Vs1 km/h      Vs0 km/h      Vref km/h     TO (plaque) m   lift-off run m   landing roll m   lands
+        stock (master's lap)     57.6          51.8          67.3          158            105.5             93.0           flaps
+        STOL kit (flown here)    48.2  -16 %   42.4  -18 %   65.7   -2 %   116  -27 %     100.1   -5 %      77.0  -17 %    flaps   [completed, 387 s, 86 s wall]
+        the kit's design check: pitch.sm 0.024 (warn), ctl.elevator 0.077, ctl.flare 1.18 (warn), ctl.aileron 0.417, ctl.droop 0.99, ctl.rudder 11.6
+     ok   the kit's clean stall 16 % lower (the slot's -12..-17 % and the VGs' -6..-8 %, not simply added: 12..25 %)
+     ok   the elevator holds 55.6 km/h at the touchdown (the slatted stall 42.4; ctl.flare 1.18 warn): the ladder's Vs0 is the held 50.6, flaps down
+     ok   an approach no faster than the stock one: Vref 65.7 km/h (stock 67.3; R/STOL claims 15-25 mph slower - on this Cub the elevator decides)
+     ok   the kit's drooped ailerons keep their roll on the approach: 0.99 x, pass
+     ok   the pilot flies the kit's whole circuit: completed
+     ok   a shorter lift-off run (100.1 vs 105.5 m)
+     ok   the landing roll held to the stock one's neighbourhood (77 vs 93 m, <= +25 %: the touchdown is the elevator's, not the wing's)
+-- master:
+   6. THE USER'S CUB WITH A STOL KIT (tools/fixtures/test_copies/stol_cub_kit.json, flown)
+     ok   the editor's rows (wgSlat 1, wgVG 1, wgTip 7, wgDroop 1) join to the kit: {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+     ok   the game's snapshot: both ailerons ride the flap lever, 10.0 deg, each with its own side's flap sense
+        stock / kit             Vs1 km/h      Vs0 km/h      Vref km/h     TO (plaque) m   lift-off run m   landing roll m   lands
+        stock (master's lap)     57.6          51.8          67.3          158            105.5             93.0           flaps
+        STOL kit (flown here)    48.2  -16 %   42.4  -18 %   65.7   -2 %   116  -27 %     100.1   -5 %      77.0  -17 %    flaps   [completed, 387 s, 67 s wall]
+        the kit's design check: pitch.sm 0.024 (warn), ctl.elevator 0.077, ctl.flare 1.18 (warn), ctl.aileron 0.417, ctl.droop 0.99, ctl.rudder 11.6
+     ok   the kit's clean stall 16 % lower (the slot's -12..-17 % and the VGs' -6..-8 %, not simply added: 12..25 %)
+     ok   the elevator holds 55.6 km/h at the touchdown (the slatted stall 42.4; ctl.flare 1.18 warn): the ladder's Vs0 is the held 50.6, flaps down
+     ok   an approach no faster than the stock one: Vref 65.7 km/h (stock 67.3; R/STOL claims 15-25 mph slower - on this Cub the elevator decides)
+     ok   the kit's drooped ailerons keep their roll on the approach: 0.99 x, pass
+     ok   the pilot flies the kit's whole circuit: completed
+     ok   a shorter lift-off run (100.1 vs 105.5 m)
+     ok   the landing roll held to the stock one's neighbourhood (77 vs 93 m, <= +25 %: the touchdown is the elevator's, not the wing's)
+-- card:
+   8. THE SHOWCASE STOL CUB (builds/candidates/stol_cub_showcase.json)
+     ok   the editor's rows join to the showcase: rotax915_carbon, wheel radius 0.390 m, {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+     ok   the bigger tail: elevator chord 0.66 (stock 0.41), stab span 3.54 m (stock 2.84)
+     ok   the take-off run halved and more: plaque 56 m (stock 158)
+     ok   the clean stall 49.2 km/h (stock 57.6)
+     ok   the elevator holds the slatted stall in the flare on its own tank: the ladder's Vs0 42.6 km/h, the wing's 42.6, flaps down
+          on the stock's tank ({"litres":45,"tank":"nose"}) the elevator holds 43.5 km/h, the wing's 43.4
+     ok   a slower approach: Vref 56.6 km/h (stock 67.3)
+     ok   the kit is billed: 13.6 kg, 5596
+     ok   the design check: warn (ctl.flare 1.1, roll.spiral 15.61)
+-- master:
+   8. THE SHOWCASE STOL CUB (builds/candidates/stol_cub_showcase.json)
+     ok   the editor's rows join to the showcase: rotax915_carbon, wheel radius 0.390 m, {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+     ok   the bigger tail: elevator chord 0.66 (stock 0.41), stab span 3.54 m (stock 2.84)
+     ok   the take-off run halved and more: plaque 56 m (stock 158)
+     ok   the clean stall 49.2 km/h (stock 57.6)
+     ok   the elevator holds the slatted stall in the flare on its own tank: the ladder's Vs0 42.6 km/h, the wing's 42.6, flaps down
+          on the stock's tank ({"litres":45,"tank":"nose"}) the elevator holds 43.5 km/h, the wing's 43.4
+     ok   a slower approach: Vref 56.6 km/h (stock 67.3)
+     ok   the kit is billed: 13.6 kg, 5596
+     ok   the design check: warn (ctl.flare 1.1, roll.spiral 15.61)
+-- card:
+   9. THE STOL LAW AT THE TOUCH (the showcase: bush calm, expert in gusts, expert across 2 m/s)
+        bush   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":29,"sink":1.32,"V":11.2,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":25,"stopLeft":1047},"touches":1,"td":{"bank":-0.8,"sink":1.32,"V":11.3}}
+        gust   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":1.2,"Vref":14.8,"stol":true},"landing":{"run":28,"sink":1.41,"V":11.8,"offCentre":1,"pastAim":20,"k":1,"three":false,"onStrip":true,"tdIn":30,"stopLeft":1042},"touches":1,"td":{"bank":-1.6,"sink":1.41,"V":11.8}}
+        xwind  {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":28,"sink":1.32,"V":11.3,"offCentre":0.2,"pastAim":16,"k":1,"three":true,"onStrip":true,"tdIn":26,"stopLeft":1047},"touches":1,"td":{"bank":-1,"sink":1.32,"V":11.3}}
+     ok   bush: the STOL law flew it and landed first time (completed)
+     ok   bush (calm): three-point, one touch, 1.32 m/s at 11.3 m/s (three true, 1 touch(es)); roll 29 m
+     ok   gust: the STOL law flew it and landed first time (completed)
+     ok   gust: the day reads 1.2 m/s of gust - over stolGustMax 0.75, the gusty branch armed
+     ok   gust: one touch (1), bank -1.6 deg at the touch (< 5), 1.41 m/s (<= 1.6) at 11.8 m/s; roll 28 m
+     ok   xwind: the STOL law flew it and landed first time (completed)
+     ok   xwind 2 m/s: one touch (1), bank -1 deg at the touch (< 5), 1.32 m/s (<= 1.6) at 11.3 m/s; roll 28 m
+        [section 9: 134 s wall]
+-- master:
+   9. THE STOL LAW AT THE TOUCH (the showcase: bush calm, expert in gusts, expert across 2 m/s)
+        bush   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":29,"sink":1.32,"V":11.2,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":25,"stopLeft":1047},"touches":1,"td":{"bank":-0.8,"sink":1.32,"V":11.3}}
+        gust   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":1.2,"Vref":14.8,"stol":true},"landing":{"run":28,"sink":1.41,"V":11.8,"offCentre":1,"pastAim":20,"k":1,"three":false,"onStrip":true,"tdIn":30,"stopLeft":1042},"touches":1,"td":{"bank":-1.6,"sink":1.41,"V":11.8}}
+        xwind  {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":28,"sink":1.32,"V":11.3,"offCentre":0.2,"pastAim":16,"k":1,"three":true,"onStrip":true,"tdIn":26,"stopLeft":1047},"touches":1,"td":{"bank":-1,"sink":1.32,"V":11.3}}
+     ok   bush: the STOL law flew it and landed first time (completed)
+     ok   bush (calm): three-point, one touch, 1.32 m/s at 11.3 m/s (three true, 1 touch(es)); roll 29 m
+     ok   gust: the STOL law flew it and landed first time (completed)
+     ok   gust: the day reads 1.2 m/s of gust - over stolGustMax 0.75, the gusty branch armed
+     ok   gust: one touch (1), bank -1.6 deg at the touch (< 5), 1.41 m/s (<= 1.6) at 11.8 m/s; roll 28 m
+     ok   xwind: the STOL law flew it and landed first time (completed)
+     ok   xwind 2 m/s: one touch (1), bank -1 deg at the touch (< 5), 1.32 m/s (<= 1.6) at 11.3 m/s; roll 28 m
+        [section 9: 105 s wall]
+Read side by side with diff (wall-clock '[... s wall]' masked), sections 5, 6, 8 and 9 are identical on card and master except the wall time (section 6 '[completed, 387 s, 86 s wall]' card vs '67 s wall' master; section 9 wall). The whole STOL output differs only in the two '4 s' bit rows, the FAILED CHECKS line and the GATE line.
+
+== SELFTEST DMGSCAR ON THE CARD (node tools/_dmg_scar_check.js --selftest, exit 0; verdict lines word for word) ==
+  -- the record disabled:
+  GATE DMGSCAR (919 s, 3 builds, the certificate stamped; THE RECORD DISABLED (selftest))
+  -- the join disabled:
+  GATE DMGSCAR (931 s, 3 builds, the certificate stamped; THE JOIN DISABLED (selftest))
+  GATE DMGSCAR: FAIL (9 of 111)
+  -- the live trail cut at the first seal: red on 4L; a stroke not queued: red on 4L
+  SELFTEST DMGSCAR: PASS (the gate goes red with the scar disabled, and red on the join's checks with the join disabled, and red on 4L with each live-trail mutant)
+  (The 'record disabled' block prints its FAIL rows but no closing 'GATE DMGSCAR: FAIL (n of 111)' line in this log. The 4L mutants print only the '--' line above. Full log: card_scar_selftest.log.)
+
+== FILES ==
+  card_run.log, master_run.log (run_gates, full output), card_scar_selftest.log, master_stol_full.log, card_build.log, master_build.log, cmp6.txt (output of cmp6.py), cmp6.py (read-only comparison probe), job6.sh (the driver), meta.txt

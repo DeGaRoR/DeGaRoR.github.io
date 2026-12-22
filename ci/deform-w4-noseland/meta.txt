@@ -1,0 +1,17 @@
+job: deform-w4-noseland   out branch: claude/ci-results-deform-w4-noseland (from origin/master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, only ci/deform-w4-noseland/ added)
+card   SHA asked: 3d8aa5d11c7a9be5cc2d837dafd090ed7e1622cc   worktree /tmp/claude-0/s/508612108181/scratchpad/n_card   git rev-parse HEAD: 3d8aa5d11c7a9be5cc2d837dafd090ed7e1622cc
+master SHA asked: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302   worktree /tmp/claude-0/s/508612108181/scratchpad/n_master git rev-parse HEAD: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+(both made with: git worktree add --detach <dir> <sha>; nothing committed in either)
+builds (from flyDiy/: node tools/build.js): card build 0 | master build 0   (exit codes; logs card_build.log, master_build.log)
+gates command (from flyDiy/, each side, card first, run detached by job6.sh with setsid nohup):
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGSCAR,DMGGEAR,DMGNOSE,DMGNOSEOVER,DMGTYRE,GEAR,GEARFALL,WILGAGEAR,STOL,PILOT,PILOTACT,PILOTCANFLY,TAXICLEAR,ONEWAYLAND,PILOTMATRIX
+  card:   UTC start 2026-12-22T20:03:47Z end 2026-12-22T21:39:29Z exit 1 (wall 5742.4 s per run_gates)
+  master: UTC start 2026-12-22T21:39:29Z end 2026-12-22T23:09:45Z exit 1 (wall 5415.6 s per run_gates)
+selftest (card, from flyDiy/): node tools/_dmg_scar_check.js --selftest
+  UTC start 2026-12-22T23:09:45Z end 2026-12-22T23:32:20Z exit 0
+master STOL alone, so its lines can be read (from flyDiy/ of the master worktree; this is run_gates' own entry for STOL: file _stol_check.js, argv --selftest):
+  node --max-old-space-size=4096 tools/_stol_check.js --selftest
+  UTC start 2026-12-22T23:33:42Z end 2026-12-22T23:38:54Z exit 0
+comparison: python3 -I cmp6.py card_run.log master_run.log > cmp6.txt ; python3 -I mk_summary6.py <scratch> <out dir> (writes summary.txt)
+nproc: 4   node -v: v22.24.0
+uncommitted files left in the checkouts (never committed): card - built files (dev.html, index.html, sw.js, version.json, tools/flight_core.js) and reports/evidence/DMG-SCAR2/gate_dmgscar.json (written by the scar gate); master - reports/evidence/DMG-SCAR2/gate_dmgscar.json

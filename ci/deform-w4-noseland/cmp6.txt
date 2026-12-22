@@ -1,0 +1,151 @@
+== run_gates summary lines ==
+card:   STOL      FAIL   376.9 s
+master: STOL      PASS   311.9 s
+card:   PILOT     PASS   292.0 s  [3 shards]
+master: PILOT     PASS   248.2 s  [3 shards]
+card:   PILOTCANFLY PASS    40.7 s
+master: PILOTCANFLY PASS    34.2 s
+card:   PILOTACT  PASS   144.3 s
+master: PILOTACT  PASS   124.3 s
+card:   TAXICLEAR FAIL   654.8 s  [4 shards]
+master: TAXICLEAR FAIL   573.9 s  [4 shards]
+card:   ONEWAYLAND PASS   111.9 s
+master: ONEWAYLAND PASS   101.3 s
+card:   DMGGEAR   FAIL  1617.6 s
+master: DMGGEAR   FAIL  1619.1 s
+card:   GEARFALL  PASS    63.8 s
+master: GEARFALL  PASS    61.8 s
+card:   WILGAGEAR PASS   195.9 s
+master: WILGAGEAR PASS   167.0 s
+card:   DMGNOSE   PASS   493.5 s
+master: DMGNOSE   PASS   447.2 s
+card:   DMGNOSEOVER PASS    60.4 s
+master: DMGNOSEOVER PASS    54.5 s
+card:   DMGTYRE   FAIL   187.8 s
+master: DMGTYRE   FAIL   148.0 s
+card:   DMGSCAR   FAIL   710.8 s
+master: DMGSCAR   FAIL   695.8 s
+card:   GEAR      PASS     0.9 s
+master: GEAR      PASS     0.7 s
+card:   PILOTMATRIX FAIL   794.2 s
+master: PILOTMATRIX FAIL   872.8 s
+
+== each gate's own GATE lines ==
+[STOL]
+  card: GATE STOL: FAIL
+  master: GATE STOL: PASS
+[PILOT]
+  card: GATE PILOT: PASS
+  card: GATE PILOT: PASS
+  card: GATE PILOT: PASS
+  master: GATE PILOT: PASS
+  master: GATE PILOT: PASS
+  master: GATE PILOT: PASS
+[PILOTCANFLY]
+  card: GATE PILOTCANFLY: PASS
+  master: GATE PILOTCANFLY: PASS
+[PILOTACT]
+  card: GATE PILOTACT: PASS
+  master: GATE PILOTACT: PASS
+[TAXICLEAR]
+  card: GATE TAXICLEAR: FAIL (9)
+  card: GATE TAXICLEAR: FAIL (1)
+  card: GATE TAXICLEAR: FAIL (1)
+  card: GATE TAXICLEAR: PASS
+  master: GATE TAXICLEAR: FAIL (9)
+  master: GATE TAXICLEAR: FAIL (1)
+  master: GATE TAXICLEAR: FAIL (1)
+  master: GATE TAXICLEAR: PASS
+[ONEWAYLAND]
+  card: GATE ONEWAYLAND: PASS
+  master: GATE ONEWAYLAND: PASS
+[DMGGEAR]
+  card: GATE DMGGEAR: FAIL
+  master: GATE DMGGEAR: FAIL
+[GEARFALL]
+  card: GATE GEARFALL: PASS
+  master: GATE GEARFALL: PASS
+[WILGAGEAR]
+  card: GATE WILGAGEAR: PASS
+  master: GATE WILGAGEAR: PASS
+[DMGNOSE]
+  card: GATE DMGNOSE: PASS
+  master: GATE DMGNOSE: PASS
+[DMGNOSEOVER]
+  card: GATE DMGNOSEOVER: PASS
+  master: GATE DMGNOSEOVER: PASS
+[DMGTYRE]
+  card: GATE DMGTYRE: FAIL (5)
+  master: GATE DMGTYRE: FAIL (5)
+[DMGSCAR]
+  card: GATE DMGSCAR (414 s, 3 builds, the certificate stamped)
+  card: GATE DMGSCAR: FAIL (1 of 111)
+  master: GATE DMGSCAR (367 s, 3 builds, the certificate stamped)
+  master: GATE DMGSCAR: FAIL (2 of 111)
+[GEAR]
+  card: GATE GEAR: PASS
+  master: GATE GEAR: PASS
+[PILOTMATRIX]
+  card: GATE PILOTMATRIX: FAIL (6 regressed)
+  master: GATE PILOTMATRIX: FAIL (6 regressed)
+
+== red rows that differ ==
+[STOL] 0 red rows identical on both sides
+  card only:   FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 fly, caravan fly, rv fly, roadster fly, pusherPod fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly
+  card only:   FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  card only:   FAILED CHECKS: every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 fly, caravan fly, rv fly, roadster fly, pusherPod fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly | metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+[PILOT] none (0 red rows identical on both sides)
+[PILOTCANFLY] none (0 red rows identical on both sides)
+[PILOTACT] none (0 red rows identical on both sides)
+[TAXICLEAR] none (11 red rows identical on both sides)
+[ONEWAYLAND] none (0 red rows identical on both sides)
+[DMGGEAR] none (6 red rows identical on both sides)
+[GEARFALL] none (0 red rows identical on both sides)
+[WILGAGEAR] none (0 red rows identical on both sides)
+[DMGNOSE] none (0 red rows identical on both sides)
+[DMGNOSEOVER] none (0 red rows identical on both sides)
+[DMGTYRE] 4 red rows identical on both sides
+  red on both, numbers differ - card:   FAIL metal Cessna taxi turn, rudder 0.2: R 14.7 m at 3.23 m/s against the old law's 21.4 m (x0.688, 0.80-1.10; the kinematic bicycle 23.3 m)
+  red on both, numbers differ - master: FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+[DMGSCAR] 1 red rows identical on both sides
+  master only: FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+[GEAR] none (0 red rows identical on both sides)
+[PILOTMATRIX] none (10 red rows identical on both sides)
+
+== REPORT rows that differ once every "<number> ms" is masked (a timing alone is not listed); full text of both ==
+[DMGGEAR] card 2 REPORT rows, master 2; equal up to timings 2
+[DMGNOSE] card 1 REPORT rows, master 1; equal up to timings 0
+  card:   --    REPORT metal Cessna: a nose-over at 4 m/s (DMG-DRIVE's): strike stoppage, the nose on the ground 26 cm (spinner, 3063 J, 18.0 kN), 0 broken
+  master: --    REPORT metal Cessna: a nose-over at 4 m/s (DMG-DRIVE's): strike stoppage, the nose on the ground 26 cm (spinner, 3065 J, 18.0 kN), 0 broken
+[DMGSCAR] card 53 REPORT rows, master 53; equal up to timings 38
+  card:   REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 7.726 / 6.826 ms a frame
+  card:   REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 13.81 / 12.552 ms a frame
+  card:   REPORT  a nose-over at 4 m/s: v1, 5 primitives (3 craters, 1 gouges incl. 1 prop slot, 0 sweep), 13.27 m2 (13.27 with the sweep), 422 B; 100 % of 1350 contact samples in it; record 182154 contacts, 716 frames, 1 seal(s), 1.777 ms sealing; prop stoppage
+  card:   REPORT  30 m/s into a trunk, the centreline: v3, 31 primitives (3 craters, 14 gouges incl. 1 prop slot, 1 sweep), 61.18 m2 (221.43 with the sweep), 2654 B; 100 % of 27352 contact samples in it; record 2722764 contacts, 645 frames, 3 seal(s), 3.108 ms sealing; crashed (broke up: the fuselage parted (TPB off the core)); prop stoppage
+  card:   REPORT  30 m/s into a trunk, 2.5 m out: v2, 15 primitives (1 craters, 7 gouges incl. 1 prop slot, 2 sweep), 178.05 m2 (897.28 with the sweep), 2051 B; 100 % of 10177 contact samples in it; record 953903 contacts, 645 frames, 2 seal(s), 2.715 ms sealing; crashed (broke up: the fuselage parted (TPB off the core)); prop stoppage
+  card:   REPORT  a severe drop onto the wheels at 6 m/s: v1, 1 primitives (0 craters, 0 gouges, 0 sweep), 29.47 m2 (29.47 with the sweep), 153 B; 100 % of 12 contact samples in it; record 977 contacts, 69 frames, 1 seal(s), 0.342 ms sealing
+  card:   REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v2, 5 primitives (0 craters, 1 gouges, 1 sweep), 49.93 m2 (177.39 with the sweep), 463 B; 100 % of 2533 contact samples in it; record 247614 contacts, 661 frames, 2 seal(s), 0.86 ms sealing; crashed (a gear member broke); prop stoppage
+  card:   REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 14.533 / 15.958 ms a frame
+  card:   REPORT  30 m/s into a trunk, the centreline: the join - 108 slides in 79 chains (52 joined), 5 blows over eBlow (4 stopped: craters; 1 on the way: the furrow's), 13 gouges, 13 hulls (the last seal); the wreck 13 piece(s), 14.6 m2 of hull
+  card:   REPORT  30 m/s into a trunk, 2.5 m out: the join - 89 slides in 47 chains (64 joined), 2 blows over eBlow (1 stopped: craters; 1 on the way: the furrow's), 6 gouges, 5 hulls (the last seal); the wreck 5 piece(s), 16.0 m2 of hull
+  card:   REPORT  a severe drop onto the wheels at 6 m/s: the join - 1 slides in 1 chains (0 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 15.1 m2 of hull
+  card:   REPORT  the metal Cessna, 30 m/s into a trunk, the centreline: culls 66 tufts, 48 shrubs, 11 debris (3 cells, 7.48 ms); the decal 3108 triangles, 105.6 KB, 4.8 ms
+  card:   REPORT  the metal Cessna, 30 m/s into a trunk, 2.5 m out: culls 165 tufts, 218 shrubs, 36 debris (3 cells, 4.89 ms); the decal 7180 triangles, 240 KB, 7.86 ms
+  card:   REPORT  the metal Cessna, a severe drop onto the wheels at 6 m/s: culls 26 tufts, 0 shrubs, 1 debris (1 cells, 0.49 ms); the decal 0 triangles, 0 KB, 0.01 ms
+  card:   REPORT  the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 53 tufts, 32 shrubs, 7 debris (2 cells, 0.69 ms); the decal 1050 triangles, 40.2 KB, 7.94 ms
+  master: REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 6.659 / 6.478 ms a frame
+  master: REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 11.584 / 11.78 ms a frame
+  master: REPORT  a nose-over at 4 m/s: v1, 5 primitives (3 craters, 1 gouges incl. 1 prop slot, 0 sweep), 13.27 m2 (13.27 with the sweep), 421 B; 100 % of 1350 contact samples in it; record 182151 contacts, 716 frames, 1 seal(s), 0.706 ms sealing; prop stoppage
+  master: REPORT  30 m/s into a trunk, the centreline: v3, 30 primitives (3 craters, 14 gouges incl. 1 prop slot, 1 sweep), 71.06 m2 (318.43 with the sweep), 2546 B; 100 % of 21429 contact samples in it; record 2305408 contacts, 645 frames, 3 seal(s), 2.687 ms sealing; crashed (a gear member broke); prop stoppage
+  master: REPORT  30 m/s into a trunk, 2.5 m out: v3, 14 primitives (0 craters, 8 gouges incl. 1 prop slot, 1 sweep), 177.69 m2 (472.67 with the sweep), 1670 B; 100 % of 7219 contact samples in it; record 595054 contacts, 645 frames, 3 seal(s), 1.676 ms sealing; crashed (a gear member broke); prop stoppage
+  master: REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; 0 % of 4 contact samples in it; record 501 contacts, 65 frames, 0 seal(s), 0 ms sealing
+  master: REPORT  a severe drop onto the wheels at 6 m/s: v1, 1 primitives (0 craters, 0 gouges, 0 sweep), 29.38 m2 (29.38 with the sweep), 152 B; 100 % of 27 contact samples in it; record 3080 contacts, 166 frames, 1 seal(s), 0.268 ms sealing
+  master: REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v2, 5 primitives (0 craters, 1 gouges, 1 sweep), 49.73 m2 (373.67 with the sweep), 440 B; 100 % of 2553 contact samples in it; record 251953 contacts, 661 frames, 2 seal(s), 0.681 ms sealing; crashed (a gear member broke); prop stoppage
+  master: REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 12.88 / 12.886 ms a frame
+  master: REPORT  30 m/s into a trunk, the centreline: the join - 80 slides in 59 chains (31 joined), 2 blows over eBlow (1 stopped: craters; 1 on the way: the furrow's), 8 gouges, 12 hulls (the last seal); the wreck 12 piece(s), 19.4 m2 of hull
+  master: REPORT  30 m/s into a trunk, 2.5 m out: the join - 30 slides in 16 chains (20 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 4 gouges, 5 hulls (the last seal); the wreck 5 piece(s), 30.3 m2 of hull
+  master: REPORT  a severe drop onto the wheels at 6 m/s: the join - 3 slides in 2 chains (2 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 15.1 m2 of hull
+  master: REPORT  the metal Cessna, 30 m/s into a trunk, the centreline: culls 68 tufts, 56 shrubs, 12 debris (3 cells, 1.45 ms); the decal 2832 triangles, 96.5 KB, 4.03 ms
+  master: REPORT  the metal Cessna, 30 m/s into a trunk, 2.5 m out: culls 171 tufts, 142 shrubs, 19 debris (3 cells, 2.49 ms); the decal 4152 triangles, 140.5 KB, 11.7 ms
+  master: REPORT  the metal Cessna, a severe drop onto the wheels at 6 m/s: culls 25 tufts, 0 shrubs, 1 debris (1 cells, 0.41 ms); the decal 0 triangles, 0 KB, 0.02 ms
+  master: REPORT  the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 43 tufts, 94 shrubs, 14 debris (2 cells, 0.85 ms); the decal 1050 triangles, 40.2 KB, 2.62 ms
