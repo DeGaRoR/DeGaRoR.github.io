@@ -1,0 +1,21 @@
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGFALL,ROLLSND,PROCURE,TANKMOUNT,ENGINELESS
+start 2026-12-22T10:24:49Z HEAD 579fb232f62113cce0a2ee6207a11171e43aea23
+[run_gates] 0/5 jobs done · running DMGFALL 30 s
+[run_gates] 0/5 jobs done · running DMGFALL 60 s
+[run_gates] 0/5 jobs done · running DMGFALL 90 s
+[run_gates] 0/5 jobs done · running DMGFALL 120 s
+[run_gates] 0/5 jobs done · running DMGFALL 150 s
+[run_gates] 0/5 jobs done · running DMGFALL 180 s
+[run_gates] 1/5 jobs done · running PROCURE 0 s, ROLLSND 0 s
+[run_gates] 1/5 jobs done · running PROCURE 30 s, ROLLSND 30 s
+[run_gates] 1/5 jobs done · running PROCURE 60 s, ROLLSND 60 s
+[run_gates] 1/5 jobs done · running PROCURE 90 s, ROLLSND 90 s
+[run_gates] 2/5 jobs done · running PROCURE 120 s, ENGINELESS 26 s
+[run_gates] 2/5 jobs done · running PROCURE 150 s, ENGINELESS 56 s
+[run_gates] 3/5 jobs done · running ENGINELESS 86 s, TANKMOUNT 26 s
+[run_gates] 3/5 jobs done · running ENGINELESS 116 s, TANKMOUNT 56 s
+[run_gates] 3/5 jobs done · running ENGINELESS 146 s, TANKMOUNT 86 s
+[run_gates] 3/5 jobs done · running ENGINELESS 176 s, TANKMOUNT 116 s
+[run_gates] 3/5 jobs done · running ENGINELESS 206 s, TANKMOUNT 146 s
+[run_gates] 3/5 jobs done · running ENGINELESS 236 s, TANKMOUNT 176 s
+[run_gates] 3/5 jobs done · running ENGINELESS 266 s, TANKMOUNT 206 s
