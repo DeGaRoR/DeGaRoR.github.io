@@ -1,4 +1,4 @@
-a0-hp-2: line 10/26 in 02:01:07
+a0-hp-2: line 11/26 in 02:10:17
 a0-hp-2 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp (the laptop-test release for the public web), ref a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, BUILT, build 5e2c1bb13192: no build); list a0-hp-2.txt from claude/a0-hp-jobs 0978653a1, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -95,14 +95,14 @@ L10 ROLLSND          PASS
 L10 PROCURE          PASS
 L10 TANKMOUNT        PASS
 L10 ENGINELESS       PASS
-L11 GFX              not run yet
-L11 ATMO             not run yet
-L11 FMIST            not run yet
-L11 LIGHT            not run yet
-L11 ROLLANIM         not run yet
-L11 NACLAG           not run yet
-L11 CLOCKBAKE        not run yet
-L11 DMGHEAL          not run yet
+L11 GFX              PASS
+L11 ATMO             PASS
+L11 FMIST            PASS
+L11 LIGHT            FAIL
+L11 ROLLANIM         2x 32 archetypes, the club shed; the eye planned in the works and field sheds too / PASS
+L11 NACLAG           PASS
+L11 CLOCKBAKE        PASS
+L11 DMGHEAL          PASS
 L12 SIMDIVERGE       not run yet
 L12 PATCHWORKER      not run yet
 L12 FRAMECOST        not run yet
@@ -129,7 +129,7 @@ L23 SIMWORKER-PLACE  not run yet
 L24 CLOUDSOFT        not run yet
 L25 TREESHEETS       not run yet
 L26 PILOTPAGE        not run yet
-note: EDBUGS print two GATE lines, one of information and one "PASS", none FAIL: counted PASS
+note: EDBUGS, ROLLANIM print two GATE lines, one of information and one "PASS", none FAIL: counted PASS
 
 == L04.log: ===== LINE 4/26 2026-12-22T01:25:58Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PACKINPUTS,COOKWAIT,CUTFOLD,STAND,ENGID,PACE,LIVERYTEXT,FLOWNBAKE,LIFE,CARDDRAG,CARS,NAVAID,COWL,HYPOT -> ===== EXIT 0 2026-12-22T01:26:00Z
 == L05.log: ===== LINE 5/26 2026-12-22T01:26:03Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGSPLIT,STARTER,SAVE,HANGAR,FLIGHTREC,SNAPSHOTS,LIVERYSTROKE,EDBUGS,AERO,SKIN,HYDRO,DERELICT,SETTLE,PROGRAMS -> ===== EXIT 0 2026-12-22T01:26:22Z
@@ -169,5 +169,8 @@ note: EDBUGS print two GATE lines, one of information and one "PASS", none FAIL:
   PREMRASTER FAIL rows, word for word:
       FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
 == L10.log: ===== LINE 10/26 2026-12-22T01:51:57Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGFALL,ROLLSND,PROCURE,TANKMOUNT,ENGINELESS -> ===== EXIT 0 2026-12-22T02:01:07Z
+== L11.log: ===== LINE 11/26 2026-12-22T02:01:10Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,FMIST,LIGHT,ROLLANIM,NACLAG,CLOCKBAKE,DMGHEAL -> ===== EXIT 1 2026-12-22T02:10:17Z
+  LIGHT FAIL rows, word for word:
+        FAIL the studio is back — a second light rig with no switches, entered by accident when the hangar fails to build (its switch is no longer the phone profile or the MENU option alone: 2 writes)
 
-counts so far: PASS 81 / FAIL 8 / NO VERDICT 0
+counts so far: PASS 88 / FAIL 9 / NO VERDICT 0
