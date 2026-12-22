@@ -143,7 +143,7 @@ function sourceRows() {
 // default); its held / landed / again stamps go through app.js's OWN snapKey (the roll-out's snapshot step's key, read from the
 // file): the landed key must differ from the held one (the roll-out with no edit snapshots again - and that snapshot has the
 // pilot, 8b) and the again key must equal the landed one (no snapshot every roll-out). The page proof (21 Dec, the user's
-// Skymaster restored, page_rig): base fcc24a5eb flew NO people 3 runs of 3, the fix the pilot 2 of 2.
+// Skymaster restored, the page rig): base fcc24a5eb flew NO people 3 runs of 3, the fix the pilot 2 of 2.
 function keyRows(appSrc, held) {
   const rows = [];
   const row = (id, ok, what, detail) => rows.push({ id, ok: !!ok, what, detail: detail || '' });

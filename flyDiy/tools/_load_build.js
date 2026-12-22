@@ -99,7 +99,7 @@ function gameSpecFull(rawIn) {
   // (the probe by its CONTENT as well as its path: an edited probe served its old answer from the cache - LINER-BACK,
   // 10 Nov, CABINLAMP's tie fix read the stale 'aluminium')
   const probeSig = process.env.FLYDIY_JOIN_PROBE ? (() => { try { return fs.readFileSync(process.env.FLYDIY_JOIN_PROBE); } catch (e) { return ''; } })() : '';
-  const key = crypto.createHash('sha1').update(chainSig()).update(JSON.stringify(raw)).update(process.env.FLYDIY_JOIN_PROBE || '').update(probeSig).update(process.env.FLYDIY_HEADLESS_MS || '').update(process.env.QV_HIDE || '').update(process.env.FLYDIY_CREW_JOB_SET || '').digest('hex');
+  const key = crypto.createHash('sha1').update(chainSig()).update(JSON.stringify(raw)).update(process.env.FLYDIY_JOIN_PROBE || '').update(probeSig).update(process.env.FLYDIY_HEADLESS_MS || '').update(process.env.QV_HIDE || '').update(process.env.FLYDIY_PROBE_SEQ || '').update(process.env.FLYDIY_PROBE_MUT || '').update(process.env.FLYDIY_CREW_JOB_SET || '').digest('hex');
   const cf = path.join(CACHE_DIR, key + '.json');
   if (process.env.FLYDIY_JOIN_NOCACHE !== '1') {
     try { const c = JSON.parse(fs.readFileSync(cf, 'utf8')); return Object.assign(c, { key, cached: true }); } catch (e) {}
@@ -285,7 +285,9 @@ if (require.main === module && process.argv.includes('--child')) (async () => {
   // (a diagnostic: FLYDIY_JOIN_PROBE=<file> runs that function body in the page context after the last build)
   // (PILOT-SNAP, GATE CREWSEATS 8: the probe builds again as the page's charRebuild does - the build and its sync, the scene handed back)
   if (process.env.FLYDIY_JOIN_PROBE) W.__rebuild = () => { buildAndJoin(); W.__scene = r.scene; return r.scene; };
-  if (process.env.FLYDIY_JOIN_PROBE) { W.__scene = r.scene; W.__probeEnv = { QV_HIDE: process.env.QV_HIDE || '' }; try { out.probe = vm.runInContext('(function(){' + fs.readFileSync(process.env.FLYDIY_JOIN_PROBE, 'utf8') + '})()', W); } catch (e) { out.probe = 'ERR ' + e.message; } }
+  // (TAIL-GUARD, 21 Dec: a probe that changes garage rows writes them through the garage's own store - GARAGE_SPEC.update, genSpecMerge)
+  if (process.env.FLYDIY_JOIN_PROBE) W.__store = STORE;
+  if (process.env.FLYDIY_JOIN_PROBE) { W.__scene = r.scene; W.__probeEnv = { QV_HIDE: process.env.QV_HIDE || '', SEQ: process.env.FLYDIY_PROBE_SEQ || '', MUT: process.env.FLYDIY_PROBE_MUT || '' }; try { out.probe = vm.runInContext('(function(){' + fs.readFileSync(process.env.FLYDIY_JOIN_PROBE, 'utf8') + '})()', W); } catch (e) { out.probe = 'ERR ' + e.message; } }
   // (exit once the pipe has taken it all: a large probe answer was cut at the pipe's 64 KB by an immediate exit)
   process.stdout.write('\u0001' + JSON.stringify(out), () => process.exit(0));
 })().catch(e => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });
