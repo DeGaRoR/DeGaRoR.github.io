@@ -236,3 +236,9 @@ GATE STOL: FAIL
 (exit code 1)
 [run_gates] 2/23 jobs done · running SKISARDENT 1411 s, UNIFY/0 15 s
 [run_gates] 2/23 jobs done · running SKISARDENT 1441 s, UNIFY/0 45 s
+[run_gates] 2/23 jobs done · running SKISARDENT 1471 s, UNIFY/0 75 s
+[run_gates] 2/23 jobs done · running SKISARDENT 1501 s, UNIFY/0 105 s
+[run_gates] 2/23 jobs done · running SKISARDENT 1531 s, UNIFY/0 135 s
+[run_gates] 2/23 jobs done · running SKISARDENT 1562 s, UNIFY/0 165 s
+[run_gates] 2/23 jobs done · running SKISARDENT 1592 s, UNIFY/0 195 s
+[run_gates] 2/23 jobs done · running SKISARDENT 1622 s, UNIFY/0 225 s
