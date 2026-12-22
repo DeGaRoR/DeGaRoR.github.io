@@ -90,13 +90,13 @@ DMGTYRE FAIL  ((exit code 1))
     FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
     FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
-BOATLAB PENDING (not printed yet)
+BOATLAB PASS
 GPSFACE PENDING (not printed yet)
 WATERTANK PASS
 WINCH FAIL  ((exit code 1))
     FAIL PERF      the glider's frame 5.820 ms without the line, 9.291 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
 FLEX PENDING (not printed yet)
-DMGINST PENDING (not printed yet)
+DMGINST PASS
 RODROW PASS
 JOIN PENDING (not printed yet)
 COVERIDLE PENDING (not printed yet)
@@ -126,7 +126,7 @@ DMGCRASHUI PENDING (not printed yet)
 PHONETRIP PENDING (not printed yet)
 DMGUPLOAD PENDING (not printed yet)
 
-totals: 83 PASS, 3 FAIL, 0 NO VERDICT, 0 SKIPPED, 31 PENDING (run still going) of 117
+totals: 85 PASS, 3 FAIL, 0 NO VERDICT, 0 SKIPPED, 29 PENDING (run still going) of 117
 
 PHONETAP SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
 PRECISE SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
