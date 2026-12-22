@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T05:02:15Z)
+# WORKER-3 status (2026-12-22T05:06:41Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1156,6 +1156,9 @@ QUEUE PLACES (WORKER-3, 04:41Z): running cars-hf-1 (LANDING, slotted); then a0-h
 QUEUE PLACES (WORKER-3, 04:42Z): running cars-hf-1 (LANDING, slotted); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind; 9 snow-cook-1; 10 pilotreds-2-master.
 [05:02Z] * A0 Integration: a0-cockpit-1 taken: 31c220e10 (claude/a0-cockpit-diag), no build, HEAD checked. cd flyDiy && node tools/_diag_cockpit/census_all.js --jobs 4 runs alone on the box. The full stdout is committed as run.log (stderr apart in stderr.log, so run.log is the census lines only). summary.txt: exit code, the count of CENSUS lines, and the CENSUS-DONE line. Out: claude/ci-results-a0-cockpit-1. Place: A0 jobs in arrival order, after engrows-2-show3. Say if it should jump the queue.
 QUEUE PLACES (WORKER-3, 05:02Z): running cars-hf-1 (LANDING, slotted; batch 1 of 3); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 a0-cockpit-1; 7 pl-certpace-g1; 8 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 9 pilot-nine63-wind; 10 snow-cook-1; 11 pilotreds-2-master.
+[05:06Z] * A0 Integration: not idle. cars-hf-1 (A0 Assist, LANDING) has had the box since 04:32Z. Its batch 1 is on its last gate, SIMWORKER-EDGES, about 32 min in (wall hint 2400 s, so about 05:13Z), then batches 2 and 3 and the master side. a0-hp-3 has lines 19-25 plus its base run left. a0-rt-diag-1 was dropped at your word (04:39Z). Helpers in parallel, at your word: jobs that aren't timing-sensitive now side-run beside the box queue. a0-cockpit-1 (diag) started at 05:04Z, without the box lock. Gate runs stay one at a time on the box, because the box has 4 CPUs and some gates time themselves.
+[05:06Z] * Garage: openfus-p2 DONE (side-run, 05:05-05:06Z): exit 0, 35 lines. The whole probe output is ci/openfus-p2/run.log on claude/ci-results-openfus-p2 (54f1f2bb8, no build).
+QUEUE PLACES (WORKER-3, 05:06Z): box: cars-hf-1 (LANDING, batch 1 of 3); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind; 9 snow-cook-1; 10 pilotreds-2-master. Side lane: a0-cockpit-1 (running).
 
 ## Running now
 a0-hp-3
@@ -1421,6 +1424,7 @@ a0-hp-3
 | a0-lights-1 | 115870502 | claude/ci-results-a0-lights-1 |
 | width-1-ab3 | 4ecdcd9a1 | claude/ci-results-width-1-ab3 |
 | reds-wd-1 | fcc24a5eb | claude/ci-results-reds-wd-1 |
+| openfus-p2 | 54f1f2bb8 | claude/ci-results-openfus-p2 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
