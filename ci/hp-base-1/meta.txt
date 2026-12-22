@@ -1,0 +1,12 @@
+job: hp-base-1 (from A0 Assist; landing job)
+runner: WORKER-7 (cloud)
+ref: master 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+HEAD: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+build: NONE (built files as committed)
+utc start: 2026-12-22T02:52:14Z
+utc end: (running)
+nproc: 4
+node: v22.24.0
+commands (from the repo root of a worktree at HEAD):
+  git fetch -q origin master:refs/remotes/origin/master
+  node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=MEDIA,DESIGNSIM,DMGDAMP,DMGFABRIC,DMGLOOK,LIGHT,PREMRASTER,REALBAND,STORYPACK,DMGSETTLE,DMGSKINGPU,DMGWALL,ENGTORQUE,POD,SCENERYED
