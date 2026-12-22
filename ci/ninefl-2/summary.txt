@@ -1,4 +1,17 @@
-STOPPED 12:1xZ by WORKER-10 (run 1, 2 of 23 jobs done): openfus-touch-c (a landing job, first in line) reached its INSTANT step (~10 GB, must run alone on this 15 GB machine); ninefl-2 was holding ~3-7 GB. Run 1's partial log: run_stopped1.log. Its GATE lines are listed below, as data only.
-RE-QUEUED: ninefl-2 runs again from scratch right after openfus's INSTANT (~20 min). This branch will then carry the full result.
+RUNNING (partial log)
+NINESTRIPS NO VERDICT (no section in the log: not run or cut)
+ALTIPORT NO VERDICT (no section in the log: not run or cut)
+ONEWAYLAND NO VERDICT (no section in the log: not run or cut)
+SKISARDENT NO VERDICT (no section in the log: not run or cut)
+SLOPE NO VERDICT (no section in the log: not run or cut)
+APSIMTIME NO VERDICT (no section in the log: not run or cut)
+STOL FAIL | first failing line: FAIL a shorter lift-off run (126.6 vs 105.5 m)
+  FAIL rows (1), word for word:
+    FAIL a shorter lift-off run (126.6 vs 105.5 m)
+UNIFY NO VERDICT (no section in the log: not run or cut)
 
-GATE STOL: FAIL
+TOTALS: 0 PASS, 1 FAIL, 7 NO VERDICT, 0 SKIPPED (of 8)
+
+Log section lines:
+### node flyDiy/tools/build.js (uncommitted)
+### build exit 0

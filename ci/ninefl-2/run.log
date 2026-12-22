@@ -242,3 +242,6 @@ GATE STOL: FAIL
 [run_gates] 2/23 jobs done · running SKISARDENT 1562 s, UNIFY/0 165 s
 [run_gates] 2/23 jobs done · running SKISARDENT 1592 s, UNIFY/0 195 s
 [run_gates] 2/23 jobs done · running SKISARDENT 1622 s, UNIFY/0 225 s
+[run_gates] 2/23 jobs done · running SKISARDENT 1652 s, UNIFY/0 255 s
+[run_gates] 2/23 jobs done · running SKISARDENT 1682 s, UNIFY/0 285 s
+[run_gates] 2/23 jobs done · running SKISARDENT 1712 s, UNIFY/0 315 s
