@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T06:48:01Z (UTC)
+- updated: 2026-12-22T06:48:31Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: openfus1-gates-b (* Garage, a ready; 392d1499e; 18 batches, ~10-15 h)
-- last progress: 2026-12-22T06:48:01Z a0-hp-4 dropped as obsolete (partial pushed); openfus1-gates-b started
+- running: openfus1-gates-b (* Garage (from A0, first in line): the full core node battery for one ready covering WS-009/489/006/035; ref 392d1499e)
+- last progress: 2026-12-22T06:48:31Z openfus1-gates-b: ready, gates next
 
 ## Queue (in order)
 1. cockpitfix-c1 (A0 Integration (via its cockpit fork)): ref d8a73d5d7, 1 batch(es) -> claude/ci-results-cockpitfix-c1
