@@ -1,0 +1,14 @@
+origin/master 8dec759d6 (fetched at job start)
+job: cockpitfix-m1
+ref: master
+sha: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start: 2026-12-22T06:47:47Z
+nproc: 4
+node: v22.23.5
+NOTE: ref master is at 8dec759d6, not the expected master; ran the live ref.
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/cockpitfix.sh
+HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master at job start), checked (06:47:51)
+a0-cockpit-fix at 32b72611f
+out: claude/ci-results-cockpitfix-m1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
