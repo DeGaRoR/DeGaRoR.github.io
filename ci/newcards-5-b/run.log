@@ -1,0 +1,2066 @@
+######## build.js
+tools/flight_core.js (5230.6 KB), index.html (21229.4 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 9346d7095dfa (496 named inputs), 2349 ms
+######## line 1
+[run_gates] 0/44 jobs done · running PROFILE 30 s
+[run_gates] 0/44 jobs done · running PROFILE 60 s
+[run_gates] 0/44 jobs done · running PROFILE 90 s
+[run_gates] 0/44 jobs done · running PROFILE 120 s
+[run_gates] 0/44 jobs done · running PROFILE 150 s
+[run_gates] 0/44 jobs done · running PROFILE 180 s
+[run_gates] 0/44 jobs done · running PROFILE 210 s
+[run_gates] 0/44 jobs done · running PROFILE 240 s
+[run_gates] 0/44 jobs done · running PROFILE 270 s
+[run_gates] 0/44 jobs done · running PROFILE 300 s
+[run_gates] 0/44 jobs done · running PROFILE 330 s
+[run_gates] 0/44 jobs done · running PROFILE 360 s
+[run_gates] 0/44 jobs done · running PROFILE 390 s
+[run_gates] 0/44 jobs done · running PROFILE 420 s
+[run_gates] 0/44 jobs done · running PROFILE 450 s
+[run_gates] 0/44 jobs done · running PROFILE 480 s
+[run_gates] 0/44 jobs done · running PROFILE 511 s
+[run_gates] 0/44 jobs done · running PROFILE 541 s
+[run_gates] 0/44 jobs done · running PROFILE 571 s
+[run_gates] 0/44 jobs done · running PROFILE 601 s
+[run_gates] 1/44 jobs done · running SNOWFLY 2 s, WINGFLEX 2 s
+[run_gates] 1/44 jobs done · running SNOWFLY 32 s, WINGFLEX 32 s
+[run_gates] 1/44 jobs done · running SNOWFLY 62 s, WINGFLEX 62 s
+[run_gates] 1/44 jobs done · running SNOWFLY 92 s, WINGFLEX 92 s
+[run_gates] 1/44 jobs done · running SNOWFLY 122 s, WINGFLEX 122 s
+[run_gates] 1/44 jobs done · running SNOWFLY 152 s, WINGFLEX 152 s
+[run_gates] 1/44 jobs done · running SNOWFLY 182 s, WINGFLEX 182 s
+[run_gates] 1/44 jobs done · running SNOWFLY 212 s, WINGFLEX 212 s
+[run_gates] 1/44 jobs done · running SNOWFLY 242 s, WINGFLEX 242 s
+[run_gates] 1/44 jobs done · running SNOWFLY 272 s, WINGFLEX 272 s
+[run_gates] 1/44 jobs done · running SNOWFLY 302 s, WINGFLEX 302 s
+[run_gates] 1/44 jobs done · running SNOWFLY 332 s, WINGFLEX 332 s
+[run_gates] 2/44 jobs done · running WINGFLEX 362 s, STOL 6 s
+[run_gates] 2/44 jobs done · running WINGFLEX 392 s, STOL 36 s
+[run_gates] 2/44 jobs done · running WINGFLEX 422 s, STOL 66 s
+[run_gates] 3/44 jobs done · running STOL 96 s, PLAN 0 s
+[run_gates] 3/44 jobs done · running STOL 126 s, PLAN 30 s
+[run_gates] 3/44 jobs done · running STOL 156 s, PLAN 60 s
+[run_gates] 3/44 jobs done · running STOL 186 s, PLAN 90 s
+[run_gates] 3/44 jobs done · running STOL 216 s, PLAN 120 s
+[run_gates] 3/44 jobs done · running STOL 246 s, PLAN 150 s
+[run_gates] 3/44 jobs done · running STOL 276 s, PLAN 180 s
+[run_gates] 3/44 jobs done · running STOL 306 s, PLAN 210 s
+[run_gates] 3/44 jobs done · running STOL 336 s, PLAN 240 s
+[run_gates] 3/44 jobs done · running STOL 366 s, PLAN 270 s
+[run_gates] 3/44 jobs done · running STOL 396 s, PLAN 300 s
+[run_gates] 3/44 jobs done · running STOL 426 s, PLAN 330 s
+[run_gates] 3/44 jobs done · running STOL 456 s, PLAN 360 s
+=== STOL ===
+1. OFF IS THE BITS (34 cards against fixtures/stol_baseline.json.gz)
+  ok   every card builds, flies 4 s and draws to the bit master 1a223f427 did
+  ok   the fixture holds the six validated builds as the game ships them (cub jodel metal floats twinFloats rufus)
+  ok   the wing layer's PAGE.defaults are the STOL rows' "off" (wgSlat 0, wgSlatSpan 1, wgVG 0, wgFence 0, wgCuff 0, wgCuffSpan 0.4, wgDroop 0, wgFowlerGrow 0)
+  ok   the hull-types rows' "off" here is the core's (genStolCageOff drops all 12)
+  ok   the neutral engine dials here are the core's (genStolCageOff drops all 40)
+  ok   cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+  ok   jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  ok   metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  ok   floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+  ok   twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+  ok   rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+  ok   a stol record of null is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   a stol record of {} is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   a stol record of every device 0 is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   the certificate fingerprint: stol null === absent (no certificate withdrawn)
+  ok   ...and a slat IS a different aeroplane
+  ok   the procurement fingerprint: the same rule
+  ok   the merge takes a device back off (the join states null, A3) and the aeroplane is the old one
+2. THE SPEC
+  ok   the tips are APPENDED (every saved wgTip index keeps its meaning): square clipped rounded elliptic hoerner winglet endplate drooped upturned
+  ok   GEN_SLATS: none, slot, auto (the cage index)
+  ok   genStolOf clamps every field and drops what it does not know: {"slat":"slot","slatSpan":1,"vg":1,"fences":2,"cuff":1,"cuffSpan":0.2,"droop":0.5,"grow":1}
+  ok   an unknown slat or a non-object is "off"
+  ok   genStolCage: a P without the rows says nothing (undefined)
+  ok   ...the default rows say null (STATED, A3)
+  ok   ...and a set of rows the record: {"slat":"auto","slatSpan":0.6,"vg":1,"fences":1,"droop":0.25,"grow":1}
+  ok   the droop row: index 0 / 1 / 2 -> droop 0 / 0.25 / 0.50 of a plain flap's travel (10.0 / 20.0 deg)
+  ok   the join: no rows -> no key; default rows -> null; a slat -> the record
+  ok   genStolLocked: nothing locked without a shop; the pack named when it is missing; ungated options never lock
+  ok   the Leading-edge tiles: greyed without the pack, live with it, live with no shop at all
+  ok   design row wgSlat: every tile has its drawing
+  ok   design row wgVG: every tile has its drawing
+  ok   design row wgFence: every tile has its drawing
+  ok   design row wgCuff: every tile has its drawing
+  ok   design row wgDroop: every tile has its drawing
+  ok   design row wgFowlerGrow: every tile has its drawing
+  ok   the wgSlat tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgVG tiles are the row's twin and write it alone, every value (0 1)
+  ok   the wgFence tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgCuff tiles are the row's twin and write it alone, every value (0 1)
+  ok   the wgDroop tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgFowlerGrow tiles are the row's twin and write it alone, every value (0 1)
+  ok   the Wing tips row offers Endplate and Drooped, in table order (and the lab upturned tip hidden with the switch off)
+3. THE PHYSICS (the Savannah-alike, as baked)
+       clean      CLmax 1.56 at 18.00 deg, Vs 70.1 km/h, D(2 deg) 398.7 N, D(12 deg) 978.8 N
+       slot       CLmax 2.04 at 25.75 deg, Vs 61.9 km/h, D(2 deg) 436.9 N, D(12 deg) 1014.4 N
+       auto slat  CLmax 2.15 at 27.50 deg, Vs 60.5 km/h, D(2 deg) 402.8 N, D(12 deg) 979.4 N
+       VGs        CLmax 1.72 at 20.50 deg, Vs 66.8 km/h, D(2 deg) 403.8 N, D(12 deg) 983.6 N
+       cuff       CLmax 1.58 at 18.00 deg, Vs 69.9 km/h, D(2 deg) 405.9 N, D(12 deg) 998.1 N
+       fences x2  CLmax 1.59 at 19.25 deg, Vs 69.5 km/h, D(2 deg) 407.7 N, D(12 deg) 987.3 N
+       endplate   CLmax 1.56 at 17.50 deg, Vs 70.5 km/h, D(2 deg) 413.1 N, D(12 deg) 975.1 N
+       (square)   CLmax 1.56 at 18.00 deg, Vs 70.1 km/h, D(2 deg) 398.7 N, D(12 deg) 978.8 N
+  ok   the fixed slot: Vs x0.883 (in 0.80..0.92 - the 701 / Storch class)
+  ok   ...its stall attitude moves by its dAs (7.75 deg, 8.0 declared)
+  ok   the automatic slat out-lifts the fixed slot once it is out (Vs 0.863)
+  ok   the fixed slot pays its gap drag at cruise (D x1.096 at 2 deg)
+  ok   the automatic slat pays only its seam at cruise (D x1.0102)
+  ok   ...a seam that is a tenth of the fixed slot's gap drag (4.1 N of 38.2 N)
+  ok   VGs: Vs x0.953 (the kit sheets' 3-5 mph on a Cub: 0.92..0.98)
+  ok   ...for under 2 % of cruise drag (x1.0128)
+  ok   the cuff: no worse a stall (x0.997) and its nose camber lifts below it
+  ok   fences price their area (CdA 0.0161 m2)
+  ok   the endplate: span efficiency up (eAR 16.17 vs square 14.94), its plates priced (CdA 0.0305 m2)
+  ok   ...and at climb alpha the endplate wing is the cheaper one (D(12) 975.1 vs 978.8 N)
+  ok   slot: the analytic stall moves with the measured one (analytic/measured 1.006 vs 1.022 clean)
+  ok   auto: the analytic stall moves with the measured one (analytic/measured 1.006 vs 1.022 clean)
+  ok   VGs: the analytic stall moves with the measured one (analytic/measured 1.014 vs 1.022 clean)
+  ok   the automatic slat's strips carry its gain as `sa` (deploys), not as a fixed dAs
+  ok   droop and growth do nothing flaps-up (clean CLmax and drag the same bits)
+  ok   drooped ailerons: + 0.095 CLmax flaps-down, and their drag
+  ok   Fowler growth: the same CLmax to within 8 % (2.14 vs 2.17 - the stand-in dCl was fitted to it) on a steeper lift curve, the grown chord's (0.0807 vs 0.0772 /deg)
+  ok   growth swaps the Fowler's stand-in camber for the slotted row's and grows the flapped strips only
+  ok   everything at once is capped (the stall moves 12.25 deg, cap 12.6)
+3b. TODAY'S PHYSICS (G2822): the stall angle as flown, the design check, the ladder, the damage layer
+  ok   no STOL strip: the wing's stall angle is the section's own, the same bits
+  ok   the fixed slot's wing stalls 6.92 deg later, area-weighted (8.02 on the slatted strips)
+  ok   fixed slot: CLmax +31 % (published 25..45), the stall 7.8 deg later (6..11), Vs x0.883
+  ok   automatic slat: CLmax +38 % (published 25..50), the stall 9.5 deg later (6..12), Vs x0.863
+  ok   VGs: CLmax +10 % (published 6..18), the stall 2.5 deg later (1..4), Vs x0.953
+  ok   ctl.flare: the slatted wing's stall is further from the stop (1.05 x Vs pass, clean 1 pass)
+  ok   no drooped aileron, no ctl.droop row
+       drooped 10 deg: 0.83 x the undrooped roll, warn - full aileron at 93.02 km/h, full flap: 83 % of the undrooped roll moment, pb/2V 0.226 (the cruise roll damping)
+       drooped 20 deg: 0.71 x the undrooped roll, warn - full aileron at 93.02 km/h, full flap: 71 % of the undrooped roll moment, pb/2V 0.194 (the cruise roll damping)
+  ok   drooping ailerons keep 83 % / 71 % of their roll at 10 / 20 deg (>= 60 %, less the further they droop)
+  ok   Vref 80.5 km/h on the slot (clean 90.7), 1.30 x the measured Vs0
+  ok   the touchdown attitude 15.03 deg is solved under the slatted wing's own cap (21.71)
+  ok   damage ON; the body's axial CdA is the clean one net of its cooling term (0.4694 m2) and the fences + endplates' 0.0467 m2 ride the strips (0.0467)
+  ok   an endplate alone: its plate's drag on each tip strip, no stall-angle term
+  ok   the right wing let go (18 members, 2 break groups): every right STOL strip parts with it, every left one stays on the core
+  ok   the devices' drawing (4280 vertices) hangs on wing nodes, one side each (0 astray): it comes off with its wing
+  ok   Fowler growth: the flapped lift slope x1.049 on the reference area, the grown area's c'/c x1.053 (within 10 %)
+4. THE DRAWING
+  ok   the fixed slot stands proud of the leading edge (588 vertices)
+  ok   ...over its own span: inboard edge at 2.30 m, half the 4.60 m semispan
+  ok   the VG row: 70 vanes, each a two-faced blade
+  ok   ...standing on the upper skin
+  ok   two fences a side, drawn at the strips' stations (1.74, 2.85 m)
+  ok   the endplate stands at the tip, outboard of the skin
+  ok   ...a plate 0.88 m tall, above and below the chord
+  ok   the drooped tip bends down (0.183 m below the Hoerner tip at the very end)
+  ok   drooping ailerons ride the flap lever (drive2 flap, 14.0 deg at full flap, the flap's own sense each side)
+5. THE BENCH (the makers' figures; Vs km/h, rolls m; measured / published (gap))
+   ICP Savannah S (Rotax 912, 100 hp) at 600 kg, devices {"slat":"slot"} (lands flapless - the trim solver's verdict)
+     Vs1 clean  without   77.3 ( +49 %)   with   67.7 ( +30 %)   sheet 52
+     Vs0 flaps  without   65.6 ( +46 %)   with   59.3 ( +32 %)   sheet 45
+     TO roll    without  162.0 (+170 %)   with  163.0 (+172 %)   sheet 60
+     LDG roll~  without   94.9 ( +36 %)   with   72.6 (  +4 %)   sheet 70
+     src: ICP data (perf_study REAL.savannah): Vs 52 km/h clean / 45 flaps, TO run 60 m, landing 70 m at 600 kg; the family flies a slatted wing (the classic) or a VG wing (the VG / S) - measured here with the fixed slot
+  ok   savannah Vs1: the devices move it toward the sheet (gap 49 -> 30 %) and not 15 % past it
+  ok   savannah Vs0: the devices move it toward the sheet (gap 46 -> 32 %) and not 15 % past it
+  ok   savannah LDG: the devices move it toward the sheet (gap 36 -> 4 %) and not 15 % past it
+  ok   savannah: the take-off roll is not lengthened past the devices' drag (162 -> 163 m)
+   Piper PA-18-150 Super Cub at 794 kg, devices {"vg":1} (lands flapless - the trim solver's verdict)
+     Vs1 clean  without   75.2 (  -1 %)   with   71.1 (  -6 %)   sheet 76
+     Vs0 flaps  without   66.5 (  -4 %)   with   63.4 (  -8 %)   sheet 69
+     TO roll    without  110.0 ( +80 %)   with  108.0 ( +77 %)   sheet 61
+     LDG roll~  without   89.8 ( -16 %)   with   80.3 ( -25 %)   sheet 107
+     src: POH PA-18-150: stall 47 mph flaps up / 43 mph flaps 50 deg at 1750 lb, ground roll 200 ft, landing roll 350 ft; the usual Micro VG kit
+  ok   supercub: the kit buys 4.1 km/h of clean stall (its claim: 3-8)
+  ok   supercub: the stock aeroplane is the POH's (Vs1 -1 %)
+  ok   supercub: the take-off roll is not lengthened past the devices' drag (110 -> 108 m)
+   Just Aircraft Highlander (Rotax 912 ULS) at 599 kg, devices {"vg":1,"droop":0.35}
+     Vs1 clean  without   64.9 (     -)   with   61.4 (     -)   sheet -
+     Vs0 flaps  without   56.7 ( +26 %)   with   53.2 ( +18 %)   sheet 45
+     TO roll    without  102.0 (+240 %)   with   97.0 (+223 %)   sheet 30
+     LDG roll~  without   51.0 ( +11 %)   with   44.9 (  -2 %)   sheet 46
+     src: Just Aircraft: stall 28 mph (flaps; no clean figure published), take-off 100 ft, landing 150 ft at 1320 lb; VGs and drooping ailerons stand in for its STOL kit
+  ok   highlander Vs0: the devices move it toward the sheet (gap 26 -> 18 %) and not 15 % past it
+  ok   highlander LDG: the devices move it toward the sheet (gap 11 -> 2 %) and not 15 % past it
+  ok   highlander: the take-off roll is not lengthened past the devices' drag (102 -> 97 m)
+6. THE USER'S CUB WITH A STOL KIT (tools/fixtures/test_copies/stol_cub_kit.json, flown)
+  ok   the editor's rows (wgSlat 1, wgVG 1, wgTip 7, wgDroop 1) join to the kit: {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+  ok   the game's snapshot: both ailerons ride the flap lever, 10.0 deg, each with its own side's flap sense
+     stock / kit             Vs1 km/h      Vs0 km/h      Vref km/h     TO (plaque) m   lift-off run m   landing roll m   lands
+     stock (master's lap)     57.6          51.8          67.3          158            105.5             93.0           flaps
+     STOL kit (flown here)    48.2  -16 %   42.4  -18 %   65.7   -2 %   116  -27 %     100.1   -5 %      77.0  -17 %    flaps   [completed, 387 s, 99 s wall]
+     the kit's design check: pitch.sm 0.024 (warn), ctl.elevator 0.077, ctl.flare 1.18 (warn), ctl.aileron 0.417, ctl.droop 0.99, ctl.rudder 11.6
+  ok   the kit's clean stall 16 % lower (the slot's -12..-17 % and the VGs' -6..-8 %, not simply added: 12..25 %)
+  ok   the elevator holds 55.6 km/h at the touchdown (the slatted stall 42.4; ctl.flare 1.18 warn): the ladder's Vs0 is the held 50.6, flaps down
+  ok   an approach no faster than the stock one: Vref 65.7 km/h (stock 67.3; R/STOL claims 15-25 mph slower - on this Cub the elevator decides)
+  ok   the kit's drooped ailerons keep their roll on the approach: 0.99 x, pass
+  ok   the pilot flies the kit's whole circuit: completed
+  ok   a shorter lift-off run (100.1 vs 105.5 m)
+  ok   the landing roll held to the stock one's neighbourhood (77 vs 93 m, <= +25 %: the touchdown is the elevator's, not the wing's)
+7. THE WEIGHTS AND PRICES (GEN_STOL.cost, the ledger's 'stol' row)
+  ok   no device, no row: the plain Savannah-alike's ledger has no 'stol'
+  ok   a fixed slot bills 3.68 kg and 1288 at its catalogue line (0.8 kg / 280 per metre)
+  ok   the automatic slat over the same span weighs and costs its tracks: 5.52 kg, 1932
+  ok   a VG row is grams and a kit price: 0.63 kg, 1100
+  ok   two fences a side: 1 kg, 360
+  ok   the droop's mixer and rods: 3 kg, 900
+  ok   the two tips bill their own: endplates 3 kg, drooped tips 1.2 kg
+  ok   the slat's mass on the front spar (x 0.71 m), the droop's on the rear (x 1.43 m)
+  ok   a full kit (full-span slot, VGs, droop, drooped tips): 12.2 kg, 5176 on a 61004 airframe
+8. THE SHOWCASE STOL CUB (builds/candidates/stol_cub_showcase.json)
+  ok   the editor's rows join to the showcase: rotax915_carbon, wheel radius 0.390 m, {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+  ok   the bigger tail: elevator chord 0.66 (stock 0.41), stab span 3.54 m (stock 2.84)
+  ok   the take-off run halved and more: plaque 56 m (stock 158)
+  ok   the clean stall 49.2 km/h (stock 57.6)
+  ok   the elevator holds the slatted stall in the flare on its own tank: the ladder's Vs0 42.6 km/h, the wing's 42.6, flaps down
+       on the stock's tank ({"litres":45,"tank":"nose"}) the elevator holds 43.5 km/h, the wing's 43.4
+  ok   a slower approach: Vref 56.6 km/h (stock 67.3)
+  ok   the kit is billed: 13.6 kg, 5596
+  ok   the design check: warn (ctl.flare 1.1, roll.spiral 15.61)
+9. THE STOL LAW AT THE TOUCH (the showcase: bush calm, expert in gusts, expert across 2 m/s)
+     bush   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":29,"sink":1.32,"V":11.2,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":25,"stopLeft":1047},"touches":1,"td":{"bank":-0.8,"sink":1.32,"V":11.3}}
+     gust   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":1.2,"Vref":14.8,"stol":true},"landing":{"run":28,"sink":1.41,"V":11.8,"offCentre":1,"pastAim":20,"k":1,"three":false,"onStrip":true,"tdIn":30,"stopLeft":1042},"touches":1,"td":{"bank":-1.6,"sink":1.41,"V":11.8}}
+     xwind  {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":28,"sink":1.32,"V":11.3,"offCentre":0.2,"pastAim":16,"k":1,"three":true,"onStrip":true,"tdIn":26,"stopLeft":1047},"touches":1,"td":{"bank":-1,"sink":1.32,"V":11.3}}
+  ok   bush: the STOL law flew it and landed first time (completed)
+  ok   bush (calm): three-point, one touch, 1.32 m/s at 11.3 m/s (three true, 1 touch(es)); roll 29 m
+  ok   gust: the STOL law flew it and landed first time (completed)
+  ok   gust: the day reads 1.2 m/s of gust - over stolGustMax 0.75, the gusty branch armed
+  ok   gust: one touch (1), bank -1.6 deg at the touch (< 5), 1.41 m/s (<= 1.6) at 11.8 m/s; roll 28 m
+  ok   xwind: the STOL law flew it and landed first time (completed)
+  ok   xwind 2 m/s: one touch (1), bank -1 deg at the touch (< 5), 1.32 m/s (<= 1.6) at 11.3 m/s; roll 28 m
+     [section 9: 189 s wall]
+SELFTEST (each break must be caught)
+  ok   selftest: an empty stol key on one strip moves the def hash
+  ok   selftest: an inserted tip is caught by the append rule
+  ok   selftest: a slot with no dAs fails the Vs band
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+[run_gates] 4/44 jobs done · running PLAN 390 s, PILOT/0 7 s
+[run_gates] 4/44 jobs done · running PLAN 420 s, PILOT/0 37 s
+[run_gates] 4/44 jobs done · running PLAN 451 s, PILOT/0 67 s
+[run_gates] 4/44 jobs done · running PLAN 481 s, PILOT/0 97 s
+[run_gates] 4/44 jobs done · running PLAN 511 s, PILOT/0 127 s
+[run_gates] 4/44 jobs done · running PLAN 541 s, PILOT/0 157 s
+[run_gates] 4/44 jobs done · running PLAN 571 s, PILOT/0 187 s
+[run_gates] 4/44 jobs done · running PLAN 601 s, PILOT/0 217 s
+[run_gates] 5/44 jobs done · running PILOT/0 247 s, PILOT/1 21 s
+[run_gates] 5/44 jobs done · running PILOT/0 277 s, PILOT/1 51 s
+[run_gates] 5/44 jobs done · running PILOT/0 307 s, PILOT/1 81 s
+[run_gates] 5/44 jobs done · running PILOT/0 337 s, PILOT/1 111 s
+[run_gates] 5/44 jobs done · running PILOT/0 367 s, PILOT/1 141 s
+[run_gates] 6/44 jobs done · running PILOT/1 171 s, PILOT/2 14 s
+[run_gates] 6/44 jobs done · running PILOT/1 201 s, PILOT/2 44 s
+[run_gates] 6/44 jobs done · running PILOT/1 231 s, PILOT/2 74 s
+[run_gates] 6/44 jobs done · running PILOT/1 261 s, PILOT/2 104 s
+[run_gates] 6/44 jobs done · running PILOT/1 291 s, PILOT/2 134 s
+[run_gates] 6/44 jobs done · running PILOT/1 321 s, PILOT/2 164 s
+[run_gates] 7/44 jobs done · running PILOT/2 194 s, PROCURE 12 s
+[run_gates] 7/44 jobs done · running PILOT/2 224 s, PROCURE 42 s
+[run_gates] 7/44 jobs done · running PILOT/2 254 s, PROCURE 72 s
+[run_gates] 7/44 jobs done · running PILOT/2 284 s, PROCURE 102 s
+[run_gates] 7/44 jobs done · running PILOT/2 314 s, PROCURE 132 s
+[run_gates] 7/44 jobs done · running PILOT/2 344 s, PROCURE 162 s
+[run_gates] 7/44 jobs done · running PILOT/2 374 s, PROCURE 192 s
+[run_gates] 8/44 jobs done · running PILOT/2 404 s, TAKEOFF 20 s
+[run_gates] 8/44 jobs done · running PILOT/2 434 s, TAKEOFF 50 s
+=== PILOT ===
+--- shard 0/3 (383.9 s) ---
+-- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
+   8s rejected-takeoff — not accelerating (0.00 m/s^2 at V=0.2) — thrust is going nowhere
+  ok     heavy: no NaN
+  ok     heavy: the takeoff is REJECTED
+  ok     heavy: rejected and stopped inside 60 s
+  ok     heavy: never airborne (agl max 0.0 m)
+  ok     heavy: the verdict says why, on the record
+-- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
+   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
+  ok     stance: the airframe was pitched onto its third wheel
+  ok     stance: the short leg keeps its direction
+  ok     stance: the short leg stays under a fifth of strain
+  ok     stance: the level drop is worse than the stance on the same build
+-- HOVER: rotax582 + 360 kg cargo --
+   (flown in another shard)
+-- CARD: the stock build, asked for 70 m and 25 m/s --
+   (flown in another shard)
+-- FAST: the stock build, asked for 50 m/s it does not have --
+   148.6s cant-hold-speed — full throttle holds 147 of the 180 km/h asked
+  ok     fast: the pilot still completes, flying what it CAN
+  ok     fast: an impossible speed ask is SAID, not silently missed
+  ok     fast: the flown speed is the aeroplane's truth (41.2 m/s of 50 asked)
+-- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
+   (flown in another shard)
+-- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
+   (flown in another shard)
+-- TRIKE: the stock build on a nosewheel --
+   lift-off run 143 m of a 151 m sheet
+  ok     trike: the tricycle completes its circuit
+  ok     trike: lifts off inside 1.5x the sheet run (143 of 151 m)
+  ok     trike: a landing, not an arrival (0.59 m/s)
+-- TRIKE-XWIND: the user's pusher across 2 m/s --
+   (flown in another shard)
+-- FLAPS + STATUS: the ultralight fixture from the stand --
+   (flown in another shard)
+-- BOX: the modes as a device, over the pilot and over a hand --
+   alt 0.7 m, hdg 0.0 deg, ias 0.1 m/s, vs 0.03 m/s | hand da 0.05, alt 4.8 m | nav xtk 2 m, 2017 m nearer | completed at 559 s
+  ok     box: no NaN
+  ok     box: the phase and the status say the box is flying
+  ok     box: ALT holds the selected altitude (0.7 m off)
+  ok     box: HDG holds the selected heading (0.0 deg off)
+  ok     box: SPD holds the selected airspeed (0.1 m/s off)
+  ok     box: VS holds the selected vertical speed (0.03 m/s off)
+  ok     box: an axis released to the hand is left untouched (da 0.05)
+  ok     box: ALT still holds while the hand rolls (4.8 m)
+  ok     box: NAV direct-to converges on the course (xtk 2 m)
+  ok     box: NAV closes on the waypoint (2017 m nearer)
+  ok     box: the pilot resumes on disengage and lands
+-- LAND-WAY: the landing way the pilot would plan from here --
+   (flown in another shard)
+-- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
+   (flown in another shard)
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   showcase {"on":true,"ratio":0.848,"Vs0":11.82,"VsPlain0":13.95} | kit {"on":false,"ratio":1.018,"Vs0":14.05,"VsPlain0":13.8}
+  ok     STOL: the showcase STOL Cub qualifies (its Vs0 0.848 x its wing without the devices)
+  ok     STOL: the kit Cub does not (the elevator-held Vs0, 1.018 x - its tail cannot use the slot)
+   validated: cub null, jodel null, metal null, floats null, twinFloats null, petrel null, rufus null, c172 null
+  ok     STOL: no validated build (cub, jodel, metal, floats, twinFloats, petrel, rufus, c172) carries a STOL device - the law is never even probed
+   qualified: expert true, bush true, club false, student false, hamfist false | custom true, custom with the knob off false
+  ok     STOL: the qualification - the expert and the bush pilot fly the law; the club pilot, the student, the ham-fist do not; the knob decides a custom person
+   the shakedown's stolGain {"gain":0.847702457922663,"VsPlain0":13.948696302015467}, the first ap.stol read with it 0 ms
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 31 s wall]
+GATE PILOT: PASS
+[stderr]
+SHARD 0/3: 5 of 13 heavy jobs
+--- shard 1/3 (339.3 s) ---
+-- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
+   (flown in another shard)
+-- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
+   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
+  ok     stance: the airframe was pitched onto its third wheel
+  ok     stance: the short leg keeps its direction
+  ok     stance: the short leg stays under a fifth of strain
+  ok     stance: the level drop is worse than the stance on the same build
+-- HOVER: rotax582 + 360 kg cargo --
+   39.6s rejected-takeoff — nose-over: 12 deg nose-down on the wheels at V=21.3 — the thrust line is pushing the nose into the ground (a high pusher, the mains under the CG)
+  ok     hover: no NaN
+  ok     hover: put back down = a rejected takeoff
+  ok     hover: the wont-climb (or rejected-takeoff) verdict is on the record
+  ok     hover: down and stopped inside 150 s — the donor hangs here forever
+-- CARD: the stock build, asked for 70 m and 25 m/s --
+   (flown in another shard)
+-- FAST: the stock build, asked for 50 m/s it does not have --
+   (flown in another shard)
+-- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
+  ok     good: no NaN
+  ok     good: full stop inside 440 s
+  ok     good: outcome is completed
+  ok     good: no rejection and no giving up on a sound aeroplane
+  ok     good: the landing run came back (227 m)
+  ok     good: touched within 200 m of the aim (72 m)
+  ok     good: a landing, not an arrival (0.62 m/s)
+   77.5s vx-climb — ground ahead above the aeroplane — climbing at Vx 24.3 m/s until clear
+   second leg: TAXI STOP HOLD ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED | completed at 433 s
+  ok     again: a second leg was flown from the stopped pose
+  ok     again: it taxied (the turn-around) to a hold before rolling
+  ok     again: the second circuit completes inside 560 s
+  ok     again: no rejection and no lost taxi on the turn-around
+-- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
+   (flown in another shard)
+-- TRIKE: the stock build on a nosewheel --
+   (flown in another shard)
+-- TRIKE-XWIND: the user's pusher across 2 m/s --
+   roll: pursuit 3.1 deg, 0 rudder reversals, bank 1.3 deg on the ground, lift-off -0.5 m off the centreline after 113 m of a 115 m sheet
+  ok     trike-xwind: the pusher completes its circuit across the wind
+  ok     trike-xwind: the roll holds its pursuit line (3.1 deg, bound 12)
+  ok     trike-xwind: no rudder limit cycle on the roll (0 reversals past 0.2, bound 4)
+  ok     trike-xwind: wings level on three wheels (1.3 deg of bank on the ground, bound 5)
+  ok     trike-xwind: lifts off near the centreline (-0.5 m, bound 5)
+  ok     trike-xwind: rotates, not floats (113 of 115 m sheet, bound 1.6x)
+-- FLAPS + STATUS: the ultralight fixture from the stand --
+   (flown in another shard)
+-- BOX: the modes as a device, over the pilot and over a hand --
+   (flown in another shard)
+-- LAND-WAY: the landing way the pilot would plan from here --
+   calm: from the +hdg end 1 (wind 0.0), from the -hdg end -1 (wind 0.0)
+   wind along hdg: from the +hdg end -1 (wind 8.0), from the -hdg end -1 (wind 8.0)
+   wind against hdg: from the +hdg end 1 (wind 8.0), from the -hdg end 1 (wind 8.0)
+  ok     LAND-WAY: landWayFrom answers { u (unit), way +-1 along the runway heading, why } from both ends
+  ok     LAND-WAY: asking changes nothing (dirWhy, phase, verdicts as they were)
+  ok     LAND-WAY: 8 m/s down the runway - both ends answer into the wind
+  ok     LAND-WAY: no aerodrome or no point - null
+   finalFrom calm: way 1 aim -125,0 (-395 m along from the centre) aimY 1 gs 5.8 % | way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 %
+   finalFrom wind along hdg: way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 % | way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 %
+  ok     FINAL-FROM: { u, way, why, aim, aimY, gs, dIaf } - the way landWayFrom gives, a finite aim, a slope in 2-30 %, the IAF out
+  ok     FINAL-FROM: the aim is on the centreline through the field, inside the strip
+  ok     FINAL-FROM: asking plans nothing (frame, aim, slope, plan, approach as they were; nothing said)
+-- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
+   (flown in another shard)
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+[stderr]
+SHARD 1/3: 4 of 13 heavy jobs
+--- shard 2/3 (453.3 s) ---
+-- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
+   (flown in another shard)
+-- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
+   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
+  ok     stance: the airframe was pitched onto its third wheel
+  ok     stance: the short leg keeps its direction
+  ok     stance: the short leg stays under a fifth of strain
+  ok     stance: the level drop is worse than the stance on the same build
+-- HOVER: rotax582 + 360 kg cargo --
+   (flown in another shard)
+-- CARD: the stock build, asked for 70 m and 25 m/s --
+   0s card-clamped — speed 25.0 m/s asked, 25.5 m/s flown (92 km/h) — not slower than the approach, not absurd
+  ok     card: the carded circuit completes
+  ok     card: the ask is on the report, unclamped
+  ok     card: held the asked altitude (78 m of 70)
+  ok     card: held the asked speed (25.5 m/s of 25)
+-- FAST: the stock build, asked for 50 m/s it does not have --
+   (flown in another shard)
+-- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
+   (flown in another shard)
+-- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
+   190.4s vx-climb — ground ahead above the aeroplane — climbing at Vx 24.3 m/s until clear
+   landed along [1,0] in 544 s
+  ok     wind: the windy circuit completes
+  ok     wind: the landing is INTO the wind
+  ok     wind: touched within 200 m of the aim (51 m)
+-- TRIKE: the stock build on a nosewheel --
+   (flown in another shard)
+-- TRIKE-XWIND: the user's pusher across 2 m/s --
+   (flown in another shard)
+-- FLAPS + STATUS: the ultralight fixture from the stand --
+   51.6s vx-climb — ground ahead above the aeroplane — climbing at Vx 18.5 m/s until clear
+   flap at the flare 1.00 | roll status: accelerating to rotation speed [RWY PITCH SET]
+  ok     flaps: the flapped build completes from the stand
+  ok     flaps: the flare flies the build's own landing flap (1.00 of 1.00)
+  ok     status: the roll says its goal and its conditions (airspeed, runway left)
+  ok     status: the AFCS modes are annunciated
+-- BOX: the modes as a device, over the pilot and over a hand --
+   (flown in another shard)
+-- LAND-WAY: the landing way the pilot would plan from here --
+   (flown in another shard)
+-- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
+   stock Cub (GATE STOL's baseline lap): lift-off run 105.5 m, landing 93 m
+   STOL Cub:   completed, lift-off run 37.5 m, landing {"run":28,"sink":1.32,"V":11.2,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":25,"stopLeft":1047}, appr {"tq":"short","Vref":14.2,"aimIn":10,"gs":0.12,"stol":true}, dep {"technique":"short","Vx":16.5,"runNeed":52,"len":1100,"surface":0,"stol":true}
+  ok     STOL: the showcase flies the STOL law - the plan says so, landed first time
+  ok     STOL: the approach slope 6.8 deg (gsStol 0.12 = 6.8 deg)
+  ok     STOL: a three-point touch at the stall (11.2 m/s for a Vs0 of 11.82, three true) and not hard (1.32 m/s, 1.6 at most)
+  ok     STOL: the landing roll 28 m, at most 0.60 x the stock Cub's 93 m
+  ok     STOL: on the aim (15 m past it, 30 m at most)
+  ok     STOL: the lift-off run 37.5 m under 0.6 x the stock Cub's 105.5
+   [STOL part: 91 s wall]
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+[stderr]
+SHARD 2/3: 4 of 13 heavy jobs
+[run_gates] 9/44 jobs done · running TAKEOFF 80 s, UNIFY/0 11 s
+[run_gates] 9/44 jobs done · running TAKEOFF 110 s, UNIFY/0 41 s
+[run_gates] 9/44 jobs done · running TAKEOFF 140 s, UNIFY/0 71 s
+[run_gates] 9/44 jobs done · running TAKEOFF 170 s, UNIFY/0 101 s
+[run_gates] 9/44 jobs done · running TAKEOFF 200 s, UNIFY/0 131 s
+[run_gates] 9/44 jobs done · running TAKEOFF 230 s, UNIFY/0 161 s
+[run_gates] 9/44 jobs done · running TAKEOFF 260 s, UNIFY/0 191 s
+[run_gates] 9/44 jobs done · running TAKEOFF 290 s, UNIFY/0 221 s
+[run_gates] 9/44 jobs done · running TAKEOFF 320 s, UNIFY/0 251 s
+[run_gates] 9/44 jobs done · running TAKEOFF 350 s, UNIFY/0 281 s
+[run_gates] 9/44 jobs done · running TAKEOFF 381 s, UNIFY/0 311 s
+[run_gates] 9/44 jobs done · running TAKEOFF 411 s, UNIFY/0 341 s
+[run_gates] 9/44 jobs done · running TAKEOFF 441 s, UNIFY/0 371 s
+[run_gates] 9/44 jobs done · running TAKEOFF 471 s, UNIFY/0 401 s
+[run_gates] 9/44 jobs done · running TAKEOFF 501 s, UNIFY/0 431 s
+[run_gates] 10/44 jobs done · running UNIFY/0 461 s, UNIFY/1 2 s
+[run_gates] 10/44 jobs done · running UNIFY/0 491 s, UNIFY/1 32 s
+[run_gates] 10/44 jobs done · running UNIFY/0 521 s, UNIFY/1 62 s
+[run_gates] 10/44 jobs done · running UNIFY/0 551 s, UNIFY/1 92 s
+[run_gates] 10/44 jobs done · running UNIFY/0 581 s, UNIFY/1 122 s
+[run_gates] 10/44 jobs done · running UNIFY/0 611 s, UNIFY/1 152 s
+[run_gates] 10/44 jobs done · running UNIFY/0 641 s, UNIFY/1 182 s
+[run_gates] 10/44 jobs done · running UNIFY/0 671 s, UNIFY/1 212 s
+[run_gates] 10/44 jobs done · running UNIFY/0 701 s, UNIFY/1 242 s
+[run_gates] 10/44 jobs done · running UNIFY/0 731 s, UNIFY/1 272 s
+[run_gates] 10/44 jobs done · running UNIFY/0 761 s, UNIFY/1 302 s
+[run_gates] 10/44 jobs done · running UNIFY/0 791 s, UNIFY/1 332 s
+[run_gates] 10/44 jobs done · running UNIFY/0 821 s, UNIFY/1 362 s
+[run_gates] 10/44 jobs done · running UNIFY/0 851 s, UNIFY/1 392 s
+[run_gates] 10/44 jobs done · running UNIFY/0 881 s, UNIFY/1 422 s
+[run_gates] 10/44 jobs done · running UNIFY/0 911 s, UNIFY/1 452 s
+[run_gates] 10/44 jobs done · running UNIFY/0 941 s, UNIFY/1 482 s
+[run_gates] 10/44 jobs done · running UNIFY/0 971 s, UNIFY/1 512 s
+[run_gates] 10/44 jobs done · running UNIFY/0 1001 s, UNIFY/1 542 s
+[run_gates] 10/44 jobs done · running UNIFY/0 1032 s, UNIFY/1 572 s
+[run_gates] 11/44 jobs done · running UNIFY/0 1062 s, UNIFY/2 22 s
+[run_gates] 11/44 jobs done · running UNIFY/0 1092 s, UNIFY/2 52 s
+[run_gates] 11/44 jobs done · running UNIFY/0 1122 s, UNIFY/2 82 s
+[run_gates] 11/44 jobs done · running UNIFY/0 1152 s, UNIFY/2 112 s
+[run_gates] 11/44 jobs done · running UNIFY/0 1182 s, UNIFY/2 142 s
+[run_gates] 11/44 jobs done · running UNIFY/0 1212 s, UNIFY/2 172 s
+[run_gates] 11/44 jobs done · running UNIFY/0 1242 s, UNIFY/2 202 s
+[run_gates] 11/44 jobs done · running UNIFY/0 1272 s, UNIFY/2 232 s
+[run_gates] 11/44 jobs done · running UNIFY/0 1302 s, UNIFY/2 262 s
+[run_gates] 11/44 jobs done · running UNIFY/0 1332 s, UNIFY/2 292 s
+[run_gates] 12/44 jobs done · running UNIFY/0 1362 s, UNIFY/3 4 s
+[run_gates] 12/44 jobs done · running UNIFY/0 1392 s, UNIFY/3 34 s
+[run_gates] 13/44 jobs done · running UNIFY/3 64 s, PILLAR 5 s
+[run_gates] 13/44 jobs done · running UNIFY/3 94 s, PILLAR 35 s
+[run_gates] 13/44 jobs done · running UNIFY/3 124 s, PILLAR 65 s
+[run_gates] 13/44 jobs done · running UNIFY/3 154 s, PILLAR 95 s
+[run_gates] 13/44 jobs done · running UNIFY/3 184 s, PILLAR 125 s
+[run_gates] 14/44 jobs done · running UNIFY/3 214 s, NACELLE 1 s
+[run_gates] 14/44 jobs done · running UNIFY/3 244 s, NACELLE 31 s
+[run_gates] 14/44 jobs done · running UNIFY/3 274 s, NACELLE 61 s
+[run_gates] 15/44 jobs done · running NACELLE 91 s, ROLLSND 11 s
+[run_gates] 16/44 jobs done · running ROLLSND 41 s, PROPCLEAR 29 s
+[run_gates] 16/44 jobs done · running ROLLSND 71 s, PROPCLEAR 59 s
+[run_gates] 16/44 jobs done · running ROLLSND 101 s, PROPCLEAR 89 s
+[run_gates] 17/44 jobs done · running PROPCLEAR 119 s, ROUGHWHEEL 16 s
+[run_gates] 17/44 jobs done · running PROPCLEAR 149 s, ROUGHWHEEL 46 s
+[run_gates] 17/44 jobs done · running PROPCLEAR 179 s, ROUGHWHEEL 76 s
+[run_gates] 18/44 jobs done · running PROPCLEAR 209 s, POD 4 s
+[run_gates] 18/44 jobs done · running PROPCLEAR 239 s, POD 34 s
+[run_gates] 18/44 jobs done · running PROPCLEAR 269 s, POD 64 s
+[run_gates] 18/44 jobs done · running PROPCLEAR 299 s, POD 94 s
+[run_gates] 18/44 jobs done · running PROPCLEAR 329 s, POD 124 s
+[run_gates] 18/44 jobs done · running PROPCLEAR 360 s, POD 154 s
+[run_gates] 19/44 jobs done · running PROPCLEAR 390 s, TAXICLEAR/0 14 s
+[run_gates] 19/44 jobs done · running PROPCLEAR 420 s, TAXICLEAR/0 44 s
+[run_gates] 19/44 jobs done · running PROPCLEAR 450 s, TAXICLEAR/0 74 s
+[run_gates] 19/44 jobs done · running PROPCLEAR 480 s, TAXICLEAR/0 104 s
+[run_gates] 20/44 jobs done · running TAXICLEAR/0 134 s, TAXICLEAR/1 2 s
+[run_gates] 20/44 jobs done · running TAXICLEAR/0 164 s, TAXICLEAR/1 32 s
+[run_gates] 20/44 jobs done · running TAXICLEAR/0 194 s, TAXICLEAR/1 62 s
+[run_gates] 20/44 jobs done · running TAXICLEAR/0 224 s, TAXICLEAR/1 92 s
+[run_gates] 20/44 jobs done · running TAXICLEAR/0 254 s, TAXICLEAR/1 122 s
+[run_gates] 20/44 jobs done · running TAXICLEAR/0 284 s, TAXICLEAR/1 152 s
+[run_gates] 20/44 jobs done · running TAXICLEAR/0 314 s, TAXICLEAR/1 182 s
+[run_gates] 20/44 jobs done · running TAXICLEAR/0 344 s, TAXICLEAR/1 212 s
+[run_gates] 20/44 jobs done · running TAXICLEAR/0 374 s, TAXICLEAR/1 242 s
+[run_gates] 20/44 jobs done · running TAXICLEAR/0 404 s, TAXICLEAR/1 272 s
+[run_gates] 20/44 jobs done · running TAXICLEAR/0 434 s, TAXICLEAR/1 302 s
+[run_gates] 21/44 jobs done · running TAXICLEAR/1 332 s, TAXICLEAR/2 6 s
+[run_gates] 21/44 jobs done · running TAXICLEAR/1 362 s, TAXICLEAR/2 36 s
+[run_gates] 21/44 jobs done · running TAXICLEAR/1 392 s, TAXICLEAR/2 66 s
+[run_gates] 22/44 jobs done · running TAXICLEAR/2 96 s, TAXICLEAR/3 26 s
+[run_gates] 22/44 jobs done · running TAXICLEAR/2 126 s, TAXICLEAR/3 56 s
+[run_gates] 22/44 jobs done · running TAXICLEAR/2 156 s, TAXICLEAR/3 86 s
+[run_gates] 22/44 jobs done · running TAXICLEAR/2 186 s, TAXICLEAR/3 116 s
+[run_gates] 22/44 jobs done · running TAXICLEAR/2 216 s, TAXICLEAR/3 146 s
+[run_gates] 22/44 jobs done · running TAXICLEAR/2 246 s, TAXICLEAR/3 176 s
+[run_gates] 22/44 jobs done · running TAXICLEAR/2 276 s, TAXICLEAR/3 206 s
+[run_gates] 22/44 jobs done · running TAXICLEAR/2 306 s, TAXICLEAR/3 236 s
+[run_gates] 22/44 jobs done · running TAXICLEAR/2 336 s, TAXICLEAR/3 266 s
+[run_gates] 22/44 jobs done · running TAXICLEAR/2 366 s, TAXICLEAR/3 296 s
+[run_gates] 22/44 jobs done · running TAXICLEAR/2 396 s, TAXICLEAR/3 326 s
+[run_gates] 22/44 jobs done · running TAXICLEAR/2 426 s, TAXICLEAR/3 356 s
+[run_gates] 22/44 jobs done · running TAXICLEAR/2 456 s, TAXICLEAR/3 386 s
+[run_gates] 23/44 jobs done · running TAXICLEAR/3 416 s, TAILSKIN 26 s
+[run_gates] 23/44 jobs done · running TAXICLEAR/3 446 s, TAILSKIN 56 s
+[run_gates] 23/44 jobs done · running TAXICLEAR/3 477 s, TAILSKIN 86 s
+[run_gates] 23/44 jobs done · running TAXICLEAR/3 507 s, TAILSKIN 116 s
+[run_gates] 23/44 jobs done · running TAXICLEAR/3 537 s, TAILSKIN 146 s
+[run_gates] 23/44 jobs done · running TAXICLEAR/3 567 s, TAILSKIN 176 s
+[run_gates] 24/44 jobs done · running TAXICLEAR/3 597 s, STICKERFIT 13 s
+[run_gates] 24/44 jobs done · running TAXICLEAR/3 627 s, STICKERFIT 43 s
+[run_gates] 24/44 jobs done · running TAXICLEAR/3 657 s, STICKERFIT 73 s
+[run_gates] 24/44 jobs done · running TAXICLEAR/3 687 s, STICKERFIT 103 s
+[run_gates] 24/44 jobs done · running TAXICLEAR/3 717 s, STICKERFIT 133 s
+[run_gates] 25/44 jobs done · running STICKERFIT 163 s, SIMWORKER 15 s
+[run_gates] 25/44 jobs done · running STICKERFIT 193 s, SIMWORKER 45 s
+[run_gates] 25/44 jobs done · running STICKERFIT 223 s, SIMWORKER 75 s
+[run_gates] 28/44 jobs done · running WHEELSIZE 8 s, WINGSTRUCT 3 s
+[run_gates] 32/44 jobs done · running WEARPRICE 6 s, PILOTCANFLY 2 s
+[run_gates] 32/44 jobs done · running WEARPRICE 36 s, PILOTCANFLY 32 s
+=== PILOTCANFLY ===
+THE SAME JUDGE (the expert vs makePilot departFrom, 4 builds x 18 strips)
+  72 pairs
+THE GEAR
+THE ROW (CONTRACT_FIELDS vs the aerodrome record)
+  396 answers
+THE TECHNIQUE (every PILOT_PROFILES person + the roster as signed on)
+THE WIND
+THE BOUNDARY
+THE WORDS + PURE
+THE TABLE (what each would refuse, strips under 700 m; - = flies it)
+  pilot / build                   w3  mn_strip  nv_strip    tw_ski        w5        w6        w4        w8        w1  mt_strip       w11       w12       w13       w16       w17       w18       w23       w24
+  expert / cub                     -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  expert / jodel                   -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  expert / c172                    -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  expert / c172w                   -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  student / cub                    -         -technique 220         -         -         -technique 220         -         -technique 220         -         -         -technique 220technique 220technique 220         -         -
+  student / jodel                  -technique 273  land 154         -         -         -technique 273         -         -technique 273technique 273         -         -technique 273technique 273  land 154         -technique 273
+  student / c172                   -technique 378  land 242technique 378technique 378technique 378  land 242         -         -  land 242  land 242technique 378technique 378  land 242  land 242  land 242         -technique 378
+  student / c172w                  -technique 347  land 216technique 347technique 347technique 347technique 347         -         -  land 216technique 347technique 347technique 347  land 216technique 347  land 216         -technique 347
+  roster:brian / cub               -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  roster:brian / jodel             -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  roster:brian / c172              -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  roster:brian / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  roster:bryce / cub               -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  roster:bryce / jodel             -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  roster:bryce / c172              -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  roster:bryce / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  roster:remy / cub                -         -technique 220         -         -         -technique 220         -         -technique 220         -         -         -technique 220technique 220technique 220         -         -
+  roster:remy / jodel              -technique 273  land 154         -         -         -technique 273         -         -technique 273technique 273         -         -technique 273technique 273  land 154         -technique 273
+  roster:remy / c172               -technique 378  land 242technique 378technique 378technique 378  land 242         -         -  land 242  land 242technique 378technique 378  land 242  land 242  land 242         -technique 378
+  roster:remy / c172w              -technique 347  land 216technique 347technique 347technique 347technique 347         -         -  land 216technique 347technique 347technique 347  land 216technique 347  land 216         -technique 347
+  roster:megan / cub               -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  roster:megan / jodel             -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  roster:megan / c172              -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  (32.6 s)
+GATE PILOTCANFLY: PASS
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 31.0 s CPU, 30.8 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.4 Vr 24.7 Vlof 28.3 (1.16 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax 9.1 deg/s  run 355 m  to 15 m 520 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+=== TAXICLEAR ===
+--- shard 0/4 (458.7 s) ---
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  11a the Cessna 172 (F-HCSN) 360 turn-around plans, the tightest -1.25 m over its need (w11 end1 -150 m the Cessna 172 (F-HCSN))
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 74 s
+GATE TAXICLEAR: FAIL (9)
+[stderr]
+SHARD 0/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 1/4 (395.8 s) ---
+Jolene: 525 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 0 (), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 11 (aaaaaaaaaaa), w8 12 (aaaaaaarrrrr), w1 4 (saar), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaarrrrrr), w12 0 (), w13 12 (aaaaarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 3 (rrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (), w20 12 (aaaarrrrrrrr), w21 12 (aaaaaarrrrrr), w22 0 (), w23 12 (rrrrrrrrrrrr), w24 1 (r); 51211 rows in 3.8 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 1/4] in 375 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 2/4 (460.4 s) ---
+KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 61 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   360 turn-around plans, the tightest 2.14 m over its need (tw_ski end1 -25 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 99 s, the wing 5.56 m off (prop ob:tw_o19 at (314.7, -7809.3) in TAXI, t 70 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 2/4] in 215 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 2/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 3/4 (732.0 s) ---
+the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        360 turn-around plans, the tightest 3.34 m over its need (tw_ski end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: airborne at 71 s, the wing 5.10 m off (prop ob:tw_o19 at (314.0, -7808.6) in TAXI, t 40 s), 0 contacts | 
+  11 the turn-around [shard 3/4] in 647 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: PASS
+[stderr]
+SHARD 3/4: 4 of 16 heavy jobs
+=== UNIFY ===
+--- shard 0/4 (1416.9 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.0 m off, sink 1.79, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (580.1 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.0 m off, sink 0.40, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.3 m off, sink 0.37, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: FAIL
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (318.3 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.27, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (293.6 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 3.6 m off, sink 1.69, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+(exit code 1)
+=== PLAN ===
+stock, HOME (analytic)       legs CROSSWIND 305 m / DOWNWIND 163 m / BASE 113 m / FINAL 0 m · downwind 1.7 m off the plan · terrain lift 142 m
+  Cessna 172 (F-HCSN), Jolene HOME legs CROSSWIND 337 m / DOWNWIND 253 m / BASE 139 m / FINAL 35 m · downwind 0.6 m off the plan · terrain lift 101 m
+GATE PLAN: PASS
+=== NACELLE ===
+A. THE SPEC
+  ok   A the row writes fuselage.hang (true); none without it
+  ok   A the mast's station and chord ride along (0.7, 0.4) and the drawn mast is measured (hangX 1.4203 - 1.8963)
+  ok   A gone under a low wing and when off; clamped on a parasol (0.95, 0.1), a backwards hangX dropped
+B. THE FRAME
+  ok   B high wing: the mast (16 nodes, 0.925 m, 0.214 m chord) - its head tied to the hub's 8 root nodes and in the rod's cluster, its foot on the keel corners
+  ok   B high wing: no other tie from the wing to the cabin's rings (0), no cabane (0), nothing degenerate
+  ok   B high wing: the mast weighs 2.22 kg (2.4 kg/m); the aeroplane 166.1 kg (171.7 on the cabin)
+  ok   B high wing: the mast where the drawn one stands (1.67 - 1.884 m), the wheel under its chord (1.837), its 8 members all on the mast
+  ok   B parasol: the mast (20 nodes, 1.246 m, 0.214 m chord) - its head tied to the hub's 8 root nodes and in the rod's cluster, its foot on the keel corners
+  ok   B parasol: no other tie from the wing to the cabin's rings (0), no cabane (0), nothing degenerate
+  ok   B parasol: the mast weighs 2.99 kg (2.4 kg/m); the aeroplane 167.3 kg (171.9 on the cabin)
+  ok   B parasol: the mast where the drawn one stands (1.67 - 1.884 m), the wheel under its chord (1.837), its 8 members all on the mast
+B2. THE KEEL BEAM
+  ok   B2 the keel beam from the nose's ring to the mast's front (0 - 1.67 m, 2 stations, 2.00 kg), every station on its ring's bottom corners, its end on the mast's foot
+  ok   B2 none without the hanging nacelle
+  ok   B2 the twin keel: two tubes (2 stations a side, 0 - 1.67 m, 1.67 kg), each station on its ring's corners on its side and laddered across, both ends on the mast
+  ok   B2 the twin keel's tubes straight (stations within 0 m of the line; 0.126 m of rake nose to mast, the rings' own sill)
+  ok   B2 the twin and the single beam are the row's two answers
+C. THE AEROPLANE STANDS
+  ok   C high wing: parked 8 s it settles (fastest node 0.156 m/s); the hub held, 2 g more: the nose's keel moves 20.5 mm
+  ok   C parasol: parked 8 s it settles (fastest node 0.231 m/s); the hub held, 2 g more: the nose's keel moves 19.9 mm
+D. THE DRAWING
+  ok   D the pusher on the mast's back face (8.3 mm), the wheel at its middle and the row's offset, under its chord (-60.0 mm, the chord 214); a cabin 0.2 m shorter leaves the mast where it stands (0.0 mm)
+  ok   D the sunk wheel's square cut leaves the rod over it whole (0 rod faces below the rod)
+  ok   D the keel beam drawn straight and level (2 stations) from the cabin's first floor station (3.23 m; its floor 0.081 m under the beam) to the mast's foot (1.56 m, 0.04 into it)
+  ok   D the twin keel drawn: two tubes 0.49 m apart at the window's sill (-0.149 m), straight from the nose (3.376 m) to the mast's front (1.56 m)
+  ok   D high wing: the mast drawn from the wheel's fork (-0.227 m, 0.2 over the keel) up into the wing (0.532), no roof to cut (0)
+  ok   D parasol: the mast drawn (-0.227 to 0.882 m), no cabane strut (null)
+  ok   D without the row: no mast, no cut, the parasol's cabane drawn (8 members)
+GATE NACELLE: PASS
+=== PROFILE ===
+GATE PROFILE - the climb on speed, the planned vertical profile, the rough perception of obstacles
+1 THE CLIMB (HOME, calm; off the wheels to 15 m, then from 15 m to the end of CLIMB)
+  PASS  1 jodel: off the wheels to the screen height (15 m) never under 1.1 Vs - min 1.23 Vs (22.4 m/s)
+  PASS  1 jodel: the climb (from 15 m) never under 1.3 Vs in the flap flown - min 1.42 Vs (25.9 m/s, LIFTOFF 29.8 s), Vs 19, Vy 26.3
+  PASS  1 jodel: the attitude never over the type's cap - max 10.4 deg, cap 18.8
+  PASS  1 jodel: the settled climb attitude inside 2..16 deg - 9.7 deg at 28.9 m/s
+  PASS  1 cub: off the wheels to the screen height (15 m) never under 1.1 Vs - min 1.2 Vs (18.6 m/s)
+  PASS  1 cub: the climb (from 15 m) never under 1.3 Vs in the flap flown - min 1.42 Vs (21.9 m/s, CLIMB 24.2 s), Vs 16, Vy 22.5
+  PASS  1 cub: the attitude never over the type's cap - max 6.3 deg, cap 14.7
+  PASS  1 cub: the settled climb attitude inside 2..16 deg - 5.3 deg at 24.7 m/s
+  PASS  1 cessnaMetal: off the wheels to the screen height (15 m) never under 1.1 Vs - min 1.16 Vs (28.8 m/s)
+  PASS  1 cessnaMetal: the climb (from 15 m) never under 1.3 Vs in the flap flown - min 1.36 Vs (35.1 m/s, CLIMB 43.9 s), Vs 25.8, Vy 36.4
+  PASS  1 cessnaMetal: the attitude never over the type's cap - max 8.1 deg, cap 15.8
+  PASS  1 cessnaMetal: the settled climb attitude inside 2..16 deg - 7 deg at 40 m/s
+2 THE MOUNTAIN TRIP (Jolene, HOME -> Jumbo Mine, 17 km over the 631 m ridge)
+  PASS  2 cessnaMetal: a planned profile on the enroute leg - cruise 791 m, top of climb 8265 m, top of descent 14737 m of 18322 m, plan clears -21 m, climb-limited at 6074 m
+  PASS  2 cessnaMetal: altitude reversals in the cruise near zero - 1 in 403 s (0.15 / min); the reactive guard fired 1x
+  PASS  2 cessnaMetal: the terrain under the aeroplane >= the plan's clearance from the top of climb to the top of descent - 364 m (hClear 130)
+  PASS  2 cessnaMetal: ... and >= the arrival's 2 hSafe after it - 616 m (46)
+  PASS  2 cessnaMetal: landed at Jumbo Mine - completed
+  PASS  2 jodel: a planned profile on the enroute leg - cruise 682 m, top of climb 7077 m, top of descent 15949 m of 17344 m, plan clears 116 m
+  PASS  2 jodel: altitude reversals in the cruise near zero - 1 in 530 s (0.11 / min); the reactive guard fired 0x
+  PASS  2 jodel: the terrain under the aeroplane >= the plan's clearance from the top of climb to the top of descent - 161 m (hClear 130)
+  PASS  2 jodel: ... and >= the arrival's 2 hSafe after it - 196 m (40)
+3 AN APPROACH OVER TREES (Jolene 'today', East Point Clearing, the Cub's circuit to a stop)
+  PASS  3 the Cub flies East Point's circuit (airborne >= 30 m) to a stop and touches no tree - STOPPED at 256 s, highest 282.4 m over the ground, completed, 0 contacts, nearest node to a cylinder 68.3 m; 0 go-arounds; vx-climb@32.9
+  PASS  3 on final the lowest node >= 10 m over every tree top within 15 m of the track - 63.4 m (610 m before the threshold); the approach {"technique":"short","gs":0.099,"reqGs":0.046,"aimIn":10,"displaced":null}
+(629 s)
+GATE PROFILE: PASS
+=== ROLLSND ===
+THE SHOT'S PHASES (the club shed, the garage's own framing: the app's front shot), seconds:
+    the user's Cub (A-65)                start 2.10 + check 3.30 + roll 5.59 = 10.99  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Jodel D112 (A-65)                start 2.10 + check 3.30 + roll 5.39 = 10.79  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Cessna 172 (flat four 5.9 L)     start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 229 rpm, idle 686, the roll's 0.14 throttle 1056 rpm)
+    the twin-582 (two Rotax 582)         start 4.30 + check 3.30 + roll 5.55 = 13.15  (2 engines, crank 290 rpm, idle 1820, the roll's 0.14 throttle 2803 rpm)
+    a turboprop (the metal Cessna on a PT6A-114A) start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 250 rpm, idle 1900, the roll's 0.14 throttle 1900 rpm)
+  20 / 20 mutations caught; 114.0 s
+GATE ROLLSND: PASS
+[run_gates] 37/44 jobs done · running PRICE 9 s, WEARTAB 2 s
+=== PLANELISTS ===
+GATE PLANELISTS - 119 rows: reproduction 15, story 4, original 21, wip 9, next 3, legacy 53, boatlab 9, archive 5
+  NAMED 52 Cessna 172 on floats (draft): builds/cessna172r_floats_2026-11-08.json rides claude/cessna-final
+  selftest a sheet number deleted: red (ok)
+  selftest a file not there: red (ok)
+  selftest a reproduction names another file: red (ok)
+  selftest a test plane back on a player class: red (ok)
+  selftest a reproduction off to legacy: red (ok)
+  selftest one plane on two rows: red (ok)
+  selftest a hidden next version back on the rack: red (ok)
+  selftest the Client Cub row off the story (bare again): red (ok)
+  selftest a player plane reading review/: red (ok)
+  selftest a Market file gone: red (ok)
+  selftest the filter shows internal to a player: red (ok)
+  selftest the stock shelf back: red (ok)
+  selftest the Fleet without its All planes tab: red (ok)
+  selftest the chooser without its official group: red (ok)
+  selftest R1 undone: red (ok)
+  selftest R2 undone: red (ok)
+  selftest canon (a): a reproduction REAL-FIGURES does not test: red (ok)
+  selftest canon (a): a pending Ruckus is named, not red: ok
+  selftest canon (a): a plane REAL-FIGURES tests on no row: red (ok)
+  selftest canon (b): two player planes, one registration: red (ok)
+  selftest canon (b): a player plane without its registration: red (ok)
+  selftest canon (c): "Metal" back on a player plane: red (ok)
+  selftest canon (c): a test plane not called a test copy: red (ok)
+  selftest chooser: a shape opening two rows: red (ok)
+  selftest chooser: a real plane without its shape: red (ok)
+  selftest chooser: an alike on the wrong plane: red (ok)
+  selftest chooser: a shape row of a shape that does not exist: red (ok)
+  selftest chooser: a shape row with a file too: red (ok)
+  selftest chooser: the shape tile builds the shape again: red (ok)
+  selftest files: a plane file on no row: red (ok)
+  selftest files: two files, one aeroplane: red (ok)
+  selftest files: a test plane outside test_copies: red (ok)
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+[run_gates] 43/44 jobs done · running REALBAND 10 s
+[run_gates] 43/44 jobs done · running REALBAND 40 s
+[run_gates] 43/44 jobs done · running REALBAND 70 s
+[run_gates] 43/44 jobs done · running REALBAND 100 s
+[run_gates] 43/44 jobs done · running REALBAND 130 s
+[run_gates] 43/44 jobs done · running REALBAND 160 s
+[run_gates] 43/44 jobs done · running REALBAND 190 s
+[run_gates] 43/44 jobs done · running REALBAND 220 s
+=== REALBAND ===
+selftest red on a stall speed 2 % up: archaeo moved, build and core unchanged: min Vs 40.3172 -> 41.123544
+  selftest red on the empty mass 5 kg up: archaeo moved, build and core unchanged: empty 81.1432 -> 86.1432
+  selftest red on the margin a point up: archaeo moved, build and core unchanged: min sm 19.9934 -> 20.9934
+  selftest red on the span 2 % up: archaeo moved, build and core unchanged: span 13.5 -> 13.77
+  selftest red on a plane taken out of the live set: archaeo: in the baseline but no longer live (--write to drop it)
+  selftest red on a live plane with no baseline: archaeo: no baseline row (a new live plane: --write to take it in)
+  note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
+  FAIL dc3r moved, the core changed (3fce445188586285 -> 15ab2aca317380f0): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+  18 planes in 242 s
+GATE REALBAND: FAIL
+(exit code 1)
+=== TAILSKIN ===
+ok   Piper Cub (cub_2026-09-20_corrected.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Jodel D112 (jodel_2026-09-20_corrected.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Chinook (chinook_modified_2026-12-04.json): 4 tail skin(s) finSkin:aluFabric finRud:aluFabric stabSkin:aluFabric stabElev:aluFabric
+  ok   Stearman-alike (stearman_2026-10.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Tiger Moth-alike (tigermoth_2026-10.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Camel-alike (camel_2026-10.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   DC-3-alike (dc3_2026-10.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   PA-18 on floats (pa18_floats_2026-10-23.json): 5 tail skin(s) finSkin:steel finRud:steel finVentral:steel stabSkin:steel stabElev:steel
+  ok   Super Petrel LS (superpetrel_V4_2.json): 4 tail skin(s) finSkin:aluFabric finRud:aluFabric stabSkin:aluFabric stabElev:aluFabric
+  ok   Ruckus Solo 103 (ruckus_std_2026-11-09.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   Ruckus Back-Country (ruckus_2026-11-09.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   Carbon Cub SS (carbon_cub_ss.json): 4 tail skin(s) finSkin:fabricAlu finRud:fabricAlu stabSkin:fabricAlu stabElev:fabricAlu
+  ok   Cessna 172 (cessna172r_2026-11-08.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Electric trainer (electric_trainer.json): 5 tail skin(s) finSkin:glass finRud:glass finVentral:glass stabSkin:glass stabElev:glass
+  ok   Cessna 172 floats (career) (cessnaFloatsWOrks.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   Rufus (rufus_2026-10-18_certified.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Client Cub (cub_2026-09-20.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Twin busher floats 4b (Twin_busher_floats_4b.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   STOL Cub (stol_cub_showcase.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   ugly bi (ugly_bi.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   mosquito (mosquito.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   pusherLight (build_v8_pusher_2026-09-11.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   twinBoomFail (flydiy-build (4).json): 5 tail skin(s) finSkin:steel finRud:steel finVentral:steel stabSkin:steel stabElev:steel
+  ok   B-ITES (B-ITES.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Ultralight twin on floats (build_v7_ultralight_2026-09-05_floats.json): 5 tail skin(s) finSkin:steel finRud:steel finVentral:steel stabSkin:steel stabElev:steel
+  ok   Pawnee (pawnee (1).json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   sailPlane (sailPlane.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   Archaeopteryx-alike (archaeopteryx_2026-11-10.json): 4 tail skin(s) finSkin:dtube finRud:dtube stabSkin:dtube stabElev:dtube
+  ok   PC-6 Turbo Porter (pc6_drafting_2026-11-11.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   PC-6 on Wiplines (pc6_floats_2026-11-13.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   LS4-alike (ls4_2026-11.json): 4 tail skin(s) finSkin:glass finRud:glass stabSkin:glass stabElev:glass
+  ok   Beaver (beaver_2026-12-04.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Christen Eagle (christen_eagle_2026-12-04.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Lazair (lazair_2026-12-04.json): 2 tail skin(s) stabSkin:aluFabric stabElev:aluFabric
+  ok   Mini-Max (minimax_2026-12-04.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Spitfire (WIP) (spitfire_wip_2026-12-04.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Chinook STOL (chinook_stol_2026-12-04.json): 4 tail skin(s) finSkin:aluFabric finRud:aluFabric stabSkin:aluFabric stabElev:aluFabric
+  ok   Garage Touring Prototype (garage_touring_prototype_2026-12-04.json): 4 tail skin(s) finSkin:glass finRud:glass stabSkin:glass stabElev:glass
+  ok   PA-28 Cherokee (pa28_cherokee_2026-12-04.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Pipistrel Starter (pipistrel_starter_2026-12-04.json): 4 tail skin(s) finSkin:glass finRud:glass stabSkin:glass stabElev:glass
+  ok   Risen (risen_2026-12-04.json): 2 tail skin(s) stabSkin:carbon stabElev:carbon
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Dart 20 (blue_plane_2026-12-20.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   Dart 40 (blue_plane_4_2026-12-20.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   The Bee (the_bee_2026-12-21.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Baron (baron_2026-12-20.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  MEMBER: 46 cards, 189 tail skins; the alloy stab's member print 0.0011,0.03,0.12,0.3 (the wing's 0.0011,0.03,0.12,0.3)
+GATE TAILSKIN: PASS
+=== STICKERFIT ===
+ok   Piper Cub (cub_2026-09-20_corrected.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Jodel D112 (jodel_2026-09-20_corrected.json): 1360 fin faces (fin -0.05-1.39 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Chinook (chinook_modified_2026-12-04.json): 1248 fin faces (fin -0.05-1.42 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Stearman-alike (stearman_2026-10.json): 1344 fin faces (fin -0.11-1.38 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Tiger Moth-alike (tigermoth_2026-10.json): 1376 fin faces (fin 0.02-1.34 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Camel-alike (camel_2026-10.json): 1376 fin faces (fin -0.05-0.92 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   DC-3-alike (dc3_2026-10.json): 1760 fin faces (fin 0.35-3.60 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PA-18 on floats (pa18_floats_2026-10-23.json): 1744 fin faces (fin -0.36-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Super Petrel LS (superpetrel_V4_2.json): 1328 fin faces (fin 0.27-1.85 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ruckus Solo 103 (ruckus_std_2026-11-09.json): 1232 fin faces (fin -0.20-0.78 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ruckus Back-Country (ruckus_2026-11-09.json): 1232 fin faces (fin -0.20-0.78 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Carbon Cub SS (carbon_cub_ss.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Cessna 172 (cessna172r_2026-11-08.json): 1968 fin faces (fin 0.21-1.95 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Electric trainer (electric_trainer.json): 1536 fin faces (fin -0.23-1.11 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Cessna 172 floats (career) (cessnaFloatsWOrks.json): 2272 fin faces (fin -0.71-1.23 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Rufus (rufus_2026-10-18_certified.json): 1232 fin faces (fin -0.30-1.08 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Client Cub (cub_2026-09-20.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Twin busher floats 4b (Twin_busher_floats_4b.json): 2976 fin faces (fin 0.19-1.77 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   STOL Cub (stol_cub_showcase.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   ugly bi (ugly_bi.json): 1360 fin faces (fin -0.06-1.54 m up), 0 fin marking(s), nose; cells:rows x cols 1:nose 2:nose
+  ok   mosquito (mosquito.json): 1488 fin faces (fin -0.06-1.18 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   pusherLight (build_v8_pusher_2026-09-11.json): 1232 fin faces (fin -0.45-0.79 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   twinBoomFail (flydiy-build (4).json): 4256 fin faces (fin -0.12-1.17 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   B-ITES (B-ITES.json): 1872 fin faces (fin -0.06-1.36 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ultralight twin on floats (build_v7_ultralight_2026-09-05_floats.json): 1488 fin faces (fin -0.72-1.08 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Pawnee (pawnee (1).json): 1872 fin faces (fin -0.38-1.27 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   sailPlane (sailPlane.json): 1872 fin faces (fin -0.05-1.17 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Archaeopteryx-alike (archaeopteryx_2026-11-10.json): 1376 fin faces (fin 0.50-2.37 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PC-6 Turbo Porter (pc6_drafting_2026-11-11.json): 1888 fin faces (fin -0.36-2.35 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PC-6 on Wiplines (pc6_floats_2026-11-13.json): 2400 fin faces (fin -0.84-2.35 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   LS4-alike (ls4_2026-11.json): 1328 fin faces (fin 0.06-1.14 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Beaver (beaver_2026-12-04.json): 2016 fin faces (fin -0.12-2.42 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Christen Eagle (christen_eagle_2026-12-04.json): 1328 fin faces (fin -0.31-0.67 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Lazair (lazair_2026-12-04.json): 0 fin faces (no fin span), 1 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Mini-Max (minimax_2026-12-04.json): 1248 fin faces (fin 0.20-1.42 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Spitfire (WIP) (spitfire_wip_2026-12-04.json): 1328 fin faces (fin -0.29-1.47 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Chinook STOL (chinook_stol_2026-12-04.json): 1376 fin faces (fin -0.07-1.55 m up), 2 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Garage Touring Prototype (garage_touring_prototype_2026-12-04.json): 1360 fin faces (fin -0.06-1.52 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PA-28 Cherokee (pa28_cherokee_2026-12-04.json): 1248 fin faces (fin 0.34-1.67 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Pipistrel Starter (pipistrel_starter_2026-12-04.json): 1872 fin faces (fin -0.06-1.25 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Risen (risen_2026-12-04.json): 0 fin faces (no fin span), 0 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 2000 fin faces (fin 0.20-1.99 m up), 1 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Dart 20 (blue_plane_2026-12-20.json): 3168 fin faces (fin -0.35-1.16 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Dart 40 (blue_plane_4_2026-12-20.json): 3168 fin faces (fin -0.32-1.18 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   The Bee (the_bee_2026-12-21.json): 1328 fin faces (fin -0.06-1.75 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Baron (baron_2026-12-20.json): 1248 fin faces (fin 0.34-1.67 m up), 2 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  FIT: 46 cards, 46 with every cell on the fin; FULL: 46 at 120 mm for every count
+GATE STICKERFIT: PASS
+=== PILLAR ===
+ok     RULER: a post 26 mm past the door's arc reads 26 mm  [26 mm @45 deg]
+  ok     RULER: ...at the angle it stands at (45 deg)  [45]
+  ok     RULER: a post standing on the panel reads 0  [0 mm @0]
+  ok     RULER: ...and is named as ON the closed door  [{"float strut":"post"}]
+  ok     RULER: the door's own fitting is not in its way  [60]
+  ok     KEEP-OUT: a point on the swing's arc is in the door's way
+  ok     KEEP-OUT: a point ahead of the hinge is not
+  ok     IDENTITY Cub: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Cub: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Cub: loads with the snap on  [1]
+  draw   Cub: the snap moves 5 of 90 meshes - wing , access edAcc_static_paint, access edAcc_static_metal
+  ok     IDENTITY Cub: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Jodel: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Jodel: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Jodel: loads with the snap on  [1]
+  draw   Jodel: the snap moves 1 of 88 meshes - access edAcc_static_metal
+  ok     IDENTITY Jodel: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY metal Cessna: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY metal Cessna: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY metal Cessna: loads with the snap on  [1]
+  draw   metal Cessna: the snap moves 4 of 95 meshes - wing , access edAcc_static_metal
+  ok     IDENTITY metal Cessna: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Cessna floats: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Cessna floats: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Cessna floats: loads with the snap on  [1]
+  draw   Cessna floats: the snap moves 7 of 89 meshes - wing , float , access edAcc_static_metal
+  ok     IDENTITY Cessna floats: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY twin floatplane: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY twin floatplane: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY twin floatplane: loads with the snap on  [1]
+  draw   twin floatplane: the snap moves 6 of 81 meshes - wing , float 
+  ok     IDENTITY twin floatplane: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Super Petrel: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Super Petrel: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Super Petrel: loads with the snap on  [1]
+  draw   Super Petrel: the snap moves 0 of 101 meshes
+  ok     IDENTITY Super Petrel: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     BIRTH C172-alike: the card carries no pilSnap (the default, on)
+  ok     PILLARS C172-alike: the B and C pillars are published  [C 0.608..0.682, B 1.427..1.502, A 2.421..2.455]
+  ok     PILLARS C172-alike: no pillar inside a door
+  ok     PILLARS C172-alike: the firewall's station (the join's rule)  [2.455364295]
+  ok     SNAP C172-alike: the lift struts are drawn  [2]
+  ok     SNAP C172-alike: every lift strut's foot on a pillar with a frame ring  [2.435 2.435 | strut: snap 239 mm · 2.81 m · 2/2 on wing · off 157 mm · on the windscreen (A) post · fwd 0.15!]
+  ok     SNAP C172-alike: no lift strut foot on a door
+  ok     SNAP C172-alike: the status line says which pillar
+  ok     SNAP C172-alike: no step or grab handle on a door's panel  []
+  ok     SNAP C172-alike: a handle on every door side  [2 / 2]
+  ok     SNAP C172-alike: the U handle drawn (smoothed, < 700 triangles)  [644 644]
+  ok     SNAP C172-alike: each handle's centre within 0.20 m of its latch edge  [0.092 0.092]
+  ok     STOP C172-alike: swept to the 75 deg door stop  [75]
+  table  C172-alike  pilot:P 0 mm at 13 deg (wing)  RED  wing 0, anchor 72, wing strut 30
+  table  C172-alike  pilot:M 0 mm at 13 deg (wing)  RED  wing 0, anchor 5, wing strut 30
+  ok     P4 auto: the spec states no strutAt
+  ok     P4 picked B: the join writes its station, the frame roots the strut on its ring (S1)  [0.9536 S1BR]
+  ok     P4 picked B: the foot drawn on the B pillar  [1.466]
+  ok     SNAP Cessna floats: the lift struts are drawn  [4]
+  ok     SNAP Cessna floats: every lift strut's foot on a pillar with a frame ring  [1.466 1.466 | strut: snap 198 mm · 2.63 m · 4/4 on wing · off 186 mm · on the centre (B) pillar · fwd 0.18!]
+  ok     SNAP Cessna floats: no lift strut foot on a door
+  ok     SNAP Cessna floats: the status line says which pillar
+  ok     SNAP Cessna floats: the float struts are drawn  [14]
+  ok     SNAP Cessna floats: the float struts root on pillars  [{"fwd":"B","aft":null}]
+  ok     SNAP Cessna floats: no float strut root on a door's panel  []
+  ok     SNAP Cessna floats: no step or grab handle on a door's panel  [step,step]
+  ok     SNAP Cessna floats: a handle on every door side  [2 / 2]
+  ok     SNAP Cessna floats: the U handle drawn (smoothed, < 700 triangles)  [644 644]
+  ok     SNAP Cessna floats: each handle's centre within 0.20 m of its latch edge  [0.092 0.092]
+  ok     STOP Cessna floats: swept to the 75 deg door stop  [75]
+  table  Cessna floats  pilot:P 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 20, wing strut 0, float strut 52
+  table  Cessna floats  pilot:M 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 8, wing strut 0, float strut 52
+GATE PILLAR: PASS
+=== QSCUT ===
+GATE QSCUT - quickshot --cut side draws the Cub's pilot, seats, controls and dash whole
+  ok   quickshot exits 0 (0)
+  ok   the cut is reported: cut side: 117375 whole tris (the cabin: crew, seats, controls, panel, the sheet's dash), 107536 kept of 206702 clipped, 4550 section edges
+  ok   the pilot (edCrew) drawn whole: 1 meshes
+  ok   the seats (edSeat) drawn whole: 6 meshes
+  ok   the controls (edCtl) drawn whole: 61 meshes
+  ok   the panel (edPanel) drawn whole: 209 meshes
+  ok   the sheet's dash drawn whole: 1672 tris
+  ok   the rest clipped on the plane: 107536 kept of 206702
+  ok   the section line: 4550 edges
+  ok   the side picture written (7967 bytes)
+GATE QSCUT: PASS
+=== TIPROW ===
+GATE TIPROW
+  PASS the core holds certTipKeys (the keys of the same wing)
+  PASS a tip under its root gains no other key (93 files)
+  PASS the four listed cards with a tip wider than the root are found: 1, 26, 18, 21, 92, 14, 16, 75, 76, 77, 84
+  PASS 1 Piper Cub: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 26 Client Cub: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 18 mosquito: signed at 1.75 held at 1.45 and back; every wider row hashed in full held (152/152); 1.35 lapses; the tip and the span lapse
+  PASS 21 pusherLight: signed at 1.45 held at 1.35 and back; every wider row hashed in full held (155/155); 1.25 lapses; the tip and the span lapse
+  PASS 92 Test copy: Cub with the heads out (GATE COOL): signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 14 Test copy: Cub with the STOL kit: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 16 Test copy: Cub with the drawn rear window: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 75 Test copy: Mosquito repro: signed at 1.75 held at 1.45 and back; every wider row hashed in full held (152/152); 1.35 lapses; the tip and the span lapse
+  PASS 76 Test copy: Mosquito repro 1: signed at 1.75 held at 1.45 and back; every wider row hashed in full held (152/152); 1.35 lapses; the tip and the span lapse
+  PASS 77 Test copy: Mosquito repro 2: signed at 1.75 held at 1.65 and back; every wider row hashed in full held (145/145); 1.55 lapses; the tip and the span lapse
+  PASS 84 Test copy: Cub, garage-lag save: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS the career: a maker's Cub signed at 1.75 and saved at 1.7 keeps its certificate, unbilled, re-signed (re-signed: the tip row as the wing flies it (WS-274))
+  PASS the career: the same Cub saved with its tip really cut to 1.60 is modified
+GATE TIPROW: PASS
+=== PROPCLEAR ===
+GATE PROPCLEAR: 38 cards, each disc >= 0.1 m over the ground braked at rest
+ok   cub            disc 0.478 m over the ground, pitch 7.2 deg; needs >= 0.1
+ok   pietenpol      disc 0.277 m over the ground, pitch 5.3 deg; needs >= 0.1
+ok   tigermoth      disc 0.737 m over the ground, pitch 8.8 deg; needs >= 0.1
+ok   stearman       disc 0.469 m over the ground, pitch 8.3 deg; needs >= 0.1
+ok   camel          disc 0.333 m over the ground, pitch 13.0 deg; needs >= 0.1
+ok   pittsAlike     disc -0.652 m over the ground, pitch -33.0 deg, struck (stoppage); PINNED at -0.67 (noses over under the brakes in this rig - WS-335)
+ok   sesqui         disc 0.211 m over the ground, pitch 4.7 deg; needs >= 0.1
+ok   jodel          disc 0.462 m over the ground, pitch 9.6 deg; needs >= 0.1
+ok   c172           disc 0.336 m over the ground, pitch -1.0 deg; needs >= 0.1
+ok   chinook        disc 0.388 m over the ground, pitch 2.0 deg; needs >= 0.1
+ok   caravan        disc -0.312 m over the ground, pitch -2.1 deg, struck (separation); PINNED at -0.32 (struck in the settle (separation) - WS-335)
+ok   rv             disc 0.154 m over the ground, pitch -1.9 deg; needs >= 0.1
+ok   spitfire       disc -0.865 m over the ground, pitch -25.6 deg, struck (stoppage); PINNED at -0.89 (WIP card: its gear lands with the Spitfire match (REF_MATCH s10) - WS-335)
+  --   roadster       a car (CAR-1, no propeller): not this row
+ok   savannah       disc 0.427 m over the ground, pitch 7.4 deg; needs >= 0.1
+ok   ul1            disc 0.337 m over the ground, pitch 8.7 deg; needs >= 0.1
+  --   floatplane     on floats (the water): not this row
+ok   pusherPod      disc 0.517 m over the ground, pitch 0.7 deg; needs >= 0.1
+ok   motorglider    disc 0.306 m over the ground, pitch 5.5 deg; needs >= 0.1
+ok   radial         disc 0.241 m over the ground, pitch 5.6 deg; needs >= 0.1
+ok   etrainer       disc 0.127 m over the ground, pitch -3.6 deg; needs >= 0.1
+ok   ttail          disc 0.122 m over the ground, pitch -3.6 deg; needs >= 0.1
+ok   vtail          disc 0.112 m over the ground, pitch -2.3 deg; needs >= 0.1
+ok   mw5            disc 0.567 m over the ground, pitch 18.4 deg; needs >= 0.1
+ok   archaeopteryx  disc 0.100 m over the ground, pitch -7.1 deg; needs >= 0.1
+ok   ls4            disc -0.289 m over the ground, pitch 4.2 deg; PINNED at -0.3 (folding prop not modelled, garage gap (A0) - WS-335)
+ok   da62           disc -0.121 / -0.120 m over the ground, pitch -2.6 deg, struck (bent / bent); PINNED at -0.13 (the wing engines' discs (WS-335))
+ok   twinBush       disc 0.937 / 0.934 m over the ground, pitch -1.9 deg; needs >= 0.1
+ok   skymaster      disc 0.439 / -0.028 m over the ground, pitch 8.3 deg; PINNED at -0.03 (the rear (pusher) disc, three-point - WS-335)
+ok   p38            disc 0.298 / 0.298 m over the ground, pitch 12.8 deg; needs >= 0.1
+ok   pushPull       disc 0.133 / 0.280 m over the ground, pitch -1.4 deg; needs >= 0.1
+ok   trimotor       disc 0.144 / 0.436 / 0.434 m over the ground, pitch -3.1 deg; needs >= 0.1
+ok   fourEngine     disc 0.324 / 0.323 / 0.412 / 0.408 m over the ground, pitch -3.0 deg; needs >= 0.1
+ok   beaver         disc 0.245 m over the ground, pitch 6.9 deg; needs >= 0.22 (its type's three-point clearance)
+ok   metal          disc 0.300 m over the ground, pitch 1.1 deg; needs >= 0.1
+  --   floats         on floats (the water): not this row
+  --   twinFloats     on floats (the water): not this row
+  --   petrel         on floats (the water): not this row
+GATE PROPCLEAR: PASS
+=== SIMWORKER ===
+0 THE ROUTE (the worker's divert on the page)
+  ok   the worker's divert is the page's route (the world's own aerodromes: Jumbo Mine Street -> Strip 13); the same ids twice leave a page setTo alone; an unknown id changes nothing
+  ok   the mirror copies it every snapshot (route still out of the field merge), the host sends the two ids every snapshot
+1 THE BLOB (simHostSource in a worker-like global)
+  ok   the Blob imports sim_host.js and the built core by URL next to the page, versioned (src/viewer/sim_host.js?v=B1, tools/flight_core.js?v=c0re)
+  ok   the Blob's host flies 120 steps of the analytic world to the page's bits
+1b THE STALL (the Blob's host on a fake clock: a 60 Hz page, a 60 s freeze, the page back)
+  at the freeze: step 359, 2.064 m/s (60 s of that is 124 m); held after 15 steps, 0.525 m on; the page back: 58 steps in its first second (at most 1 a turn), stalls 1, 59.767 s let go
+  ok   a 60 s page freeze: the host HOLDS 250 ms past the last beat (15 steps), the aeroplane 0.525 m from where the page last drew it (< 3; 124 m unheld)
+  ok   the page back: the flight goes on from where it held at real time (58 steps in the first second, at most 1 a turn) - the 59.767 s lost not owed, no teleport
+the page's world (the whole boot): 8408 ms
+2 LOCKSTEP (600 steps a build, Jolene + premises, HOME's stand)
+  the host: init 8578 ms, the trimmed boot 79.0 MiB
+  ok   stock: the host's aeroplane is the page's (97:cc32d81a, 97 nodes, 70 substeps)
+  ok   stock: every step's FNV(p, v) equal, 0..600 (final 5eae9614, page 4781 ms)
+  ok   stock: the view's p at the newest snapshot is the page's, bit for bit
+  ok   stock: cgPos / cgVel / totalM are the solver's (-147.297, 31.592, 586.648; 497.25 kg)
+  ok   stock: axes and bodyOrigin are the solver's
+  ok   stock: wheels (3) and the strain are the solver's
+  ok   stock: out is the solver's (V 4.273 m/s, thrust -1.576 N)
+  ok   stock: fuel, eng and the levers are the solver's (fuel 32.384 kg, engine running)
+  ok   stock: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   stock: the world-version counter moved with the day (0 -> 1), no command late, step index 600
+  ok   the view interpolates at T less its delay (1.50 steps) in its ring of 5: alpha 0.500 halfway between the two newest, 0.750 between the 4th and 3rd newest 2.25 steps back, clamped to the ring's oldest and the newest snapshot
+  ok   cessnaMetal: the host's aeroplane is the page's (117:5fa5f20c, 117 nodes, 135 substeps)
+  ok   cessnaMetal: every step's FNV(p, v) equal, 0..600 (final d46691bb, page 10953 ms)
+  ok   cessnaMetal: the view's p at the newest snapshot is the page's, bit for bit
+  ok   cessnaMetal: cgPos / cgVel / totalM are the solver's (-147.787, 31.738, 589.334; 1069.44 kg)
+  ok   cessnaMetal: axes and bodyOrigin are the solver's
+  ok   cessnaMetal: wheels (3) and the strain are the solver's
+  ok   cessnaMetal: out is the solver's (V 3.717 m/s, thrust 1845.073 N)
+  ok   cessnaMetal: fuel, eng and the levers are the solver's (fuel 152.601 kg, engine running)
+  ok   cessnaMetal: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   cessnaMetal: the world-version counter moved with the day (1 -> 2), no command late, step index 600
+  ok   cubPod: the host's aeroplane is the page's (101:d259ec85, 101 nodes, 76 substeps)
+  ok   cubPod: every step's FNV(p, v) equal, 0..600 (final 9664dba0, page 6124 ms)
+  ok   cubPod: the view's p at the newest snapshot is the page's, bit for bit
+  ok   cubPod: cgPos / cgVel / totalM are the solver's (-152.094, 31.750, 617.510; 492.00 kg)
+  ok   cubPod: axes and bodyOrigin are the solver's
+  ok   cubPod: wheels (2) and the strain are the solver's
+  ok   cubPod: the pod's 4 nodes are flown (r 0: not wheels) and its lowest is on the ground the mains stand on (-0.017 m)
+  ok   cubPod: out is the solver's (V 0.024 m/s, thrust 597.749 N)
+  ok   cubPod: fuel, eng and the levers are the solver's (fuel 32.383 kg, engine running)
+  ok   cubPod: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   cubPod: the world-version counter moved with the day (2 -> 3), no command late, step index 600
+2c THE LOAD (cessnaMetal, 60 kg of mail + a passenger: 16 nodes, +20.0 kg)
+  ok   cessnaMetal loaded, aboard: every step's FNV(p, v) equal, 0..600 (final 9487c06a)
+  ok   cessnaMetal loaded, aboard: the view's cgPos and totalM are the solver's (1089.44 kg, the load aboard)
+  ok   cessnaMetal loaded, delivered at step 300: every step's FNV(p, v) equal, 0..600 (final 37c077d1)
+  ok   cessnaMetal loaded, delivered at step 300: the view's cgPos and totalM are the solver's (1069.44 kg, nothing aboard)
+3 REAL TIME (3.5 s on the host's own clock, a 60 Hz render loop busy 8 ms a frame)
+  the page frozen 1.5 s: 14 steps while it was (held), 30 in the half second after; 1 stall, 1.272 s let go
+  ok   the worker thread holds through a 1.5 s page freeze (14 steps, <= 21) and goes on after it (30 steps in 0.5 s, 1.272 s let go)
+  transport: a 4.8 KB snapshot buffer there and back (transferred) p50 0.024 / p99 1.838 ms
+  a snapshot's one-way latency (published -> taken; the render loop is busy 8 ms of each frame) p50 3.417 / p90 9.221 / max 16.106 ms
+  the pose age at the render (now less when the host held the drawn state; interpolated at T - 1 step) p50 40.285 / p90 57.867 ms
+  the render thread's physics: take 0.043 / max 2.115 ms a snapshot, frame 0.053 / max 0.185 ms a frame
+  the host: 254 steps in 3.5 s + the freeze, step 7.254 ms (eased), dilation 0.997, dropped 0.000 s (0 turns), 247 snapshots, buffers allocated 0 (0 after the first second), 235 frames drawn
+  ok   the host's clock ran (254 steps, 247 snapshots)
+  ok   every action applied once and logged with its step (start@17, impulse@60, manual@88, hand@88, manual@138, setDay@168)
+  ok   the view: no stray step, the same aeroplane, not diverged
+  ok   the host's log replayed inline reproduces all 247 published snapshots to the bit
+4 THE BOOT
+  ok   the page's fetch path (the manifest, gzip through DecompressionStream) gives island_node's bytes, key for key (635 ms)
+  NB the page's own boot after its makeWorld: grid.ttype stamped in place (27_premises stampTtype) - never hand the host a boot a world was made on
+  ok   the trimmed boot: the height tree + cover / canopy / coast / lake / ttype, no albedo, tint, ori1, ndvi or far tree
+  decoded: trimmed 79.0 MiB of the whole boot's 180.9 MiB (ARCH §1.6 estimated 70-80 MB)
+5 THE BUILD
+  ok   tools/build.js MANIFEST.viewer.scripts carries sim_host.js and sim_view.js
+  ok   index.html publishes SIM_HOST (the starter, the Blob's source) and SIM_VIEW
+  ok   the host's thread raised nothing
+
+52 checks, 0 failed, 90.9 s
+GATE SIMWORKER: PASS
+=== STRUTOPT ===
+1. absent rows are the old bytes
+  ok   cub: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+  ok   cub: no member, ref or param carries the new fields
+  ok   cessna: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+  ok   cessna: no member, ref or param carries the new fields
+  ok   ruckus: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+  ok   ruckus: no member, ref or param carries the new fields
+2-4. every option on the Cub and the Ruckus
+  ok   cub struts 1 profiled jury wing: rigid (rank 297 / 297)
+  ok   cub struts 1 profiled jury wing: left / right mass symmetric
+  ok   cub struts 1 profiled jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 profiled jury wing: mass +0.92 kg (1.31 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 profiled jury wing: strut drag area +0.0033 m2 (the bill: 0.0033)
+  ok   cub struts 1 profiled jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 1 profiled jury cabin: left / right mass symmetric
+  ok   cub struts 1 profiled jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 profiled jury cabin: mass +3.23 kg (4.61 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 profiled jury cabin: strut drag area +0.0115 m2 (the bill: 0.0115)
+  ok   cub struts 1 tube jury none: rigid (rank 285 / 285)
+  ok   cub struts 1 tube jury none: left / right mass symmetric
+  ok   cub struts 1 tube jury none: same nodes and mass (a section is no member)
+  ok   cub struts 1 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 tube jury none: strut drag area +0.3159 m2 (the bill: 0.3159)
+  ok   cub struts 1 tube jury wing: rigid (rank 297 / 297)
+  ok   cub struts 1 tube jury wing: left / right mass symmetric
+  ok   cub struts 1 tube jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 tube jury wing: mass +0.92 kg (1.31 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 tube jury wing: strut drag area +0.3520 m2 (the bill: 0.3520)
+  ok   cub struts 1 tube jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 1 tube jury cabin: left / right mass symmetric
+  ok   cub struts 1 tube jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   cub struts 1 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 1 tube jury cabin: mass +3.23 kg (4.61 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 1 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 1 tube jury cabin: strut drag area +0.4427 m2 (the bill: 0.4427)
+  ok   cub struts 2 profiled jury wing: rigid (rank 297 / 297)
+  ok   cub struts 2 profiled jury wing: left / right mass symmetric
+  ok   cub struts 2 profiled jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 profiled jury wing: mass +1.81 kg (2.58 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 profiled jury wing: strut drag area +0.0064 m2 (the bill: 0.0064)
+  ok   cub struts 2 profiled jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 2 profiled jury cabin: left / right mass symmetric
+  ok   cub struts 2 profiled jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 profiled jury cabin: mass +6.12 kg (8.72 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 profiled jury cabin: strut drag area +0.0218 m2 (the bill: 0.0218)
+  ok   cub struts 2 tube jury none: rigid (rank 285 / 285)
+  ok   cub struts 2 tube jury none: left / right mass symmetric
+  ok   cub struts 2 tube jury none: same nodes and mass (a section is no member)
+  ok   cub struts 2 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 tube jury none: strut drag area +0.6694 m2 (the bill: 0.6694)
+  ok   cub struts 2 tube jury wing: rigid (rank 297 / 297)
+  ok   cub struts 2 tube jury wing: left / right mass symmetric
+  ok   cub struts 2 tube jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 tube jury wing: mass +1.81 kg (2.58 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 tube jury wing: strut drag area +0.7403 m2 (the bill: 0.7403)
+  ok   cub struts 2 tube jury cabin: rigid (rank 297 / 297)
+  ok   cub struts 2 tube jury cabin: left / right mass symmetric
+  ok   cub struts 2 tube jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   cub struts 2 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   cub struts 2 tube jury cabin: mass +6.12 kg (8.72 m of drawn jury, 0.70 kg/m)
+  ok   cub struts 2 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   cub struts 2 tube jury cabin: strut drag area +0.9091 m2 (the bill: 0.9091)
+  ok   ruckus struts 1 profiled jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 1 profiled jury wing: left / right mass symmetric
+  ok   ruckus struts 1 profiled jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 profiled jury wing: mass +0.63 kg (1.28 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 profiled jury wing: strut drag area +0.0032 m2 (the bill: 0.0032)
+  ok   ruckus struts 1 profiled jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 1 profiled jury cabin: left / right mass symmetric
+  ok   ruckus struts 1 profiled jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 profiled jury cabin: mass +1.63 kg (3.31 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 profiled jury cabin: strut drag area +0.0083 m2 (the bill: 0.0083)
+  ok   ruckus struts 1 tube jury none: rigid (rank 279 / 279)
+  ok   ruckus struts 1 tube jury none: left / right mass symmetric
+  ok   ruckus struts 1 tube jury none: same nodes and mass (a section is no member)
+  ok   ruckus struts 1 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 tube jury none: strut drag area +0.2729 m2 (the bill: 0.2729)
+  ok   ruckus struts 1 tube jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 1 tube jury wing: left / right mass symmetric
+  ok   ruckus struts 1 tube jury wing: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 tube jury wing: mass +0.63 kg (1.28 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 tube jury wing: strut drag area +0.3082 m2 (the bill: 0.3082)
+  ok   ruckus struts 1 tube jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 1 tube jury cabin: left / right mass symmetric
+  ok   ruckus struts 1 tube jury cabin: 4 clamps, 4 juries, 2 drawn = the 2 drawn lift struts
+  ok   ruckus struts 1 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 1 tube jury cabin: mass +1.63 kg (3.31 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 1 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 1 tube jury cabin: strut drag area +0.3641 m2 (the bill: 0.3641)
+  ok   ruckus struts 2 profiled jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 2 profiled jury wing: left / right mass symmetric
+  ok   ruckus struts 2 profiled jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 profiled jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 profiled jury wing: mass +1.24 kg (2.52 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 profiled jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 profiled jury wing: strut drag area +0.0063 m2 (the bill: 0.0063)
+  ok   ruckus struts 2 profiled jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 2 profiled jury cabin: left / right mass symmetric
+  ok   ruckus struts 2 profiled jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 profiled jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 profiled jury cabin: mass +3.14 kg (6.37 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 profiled jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 profiled jury cabin: strut drag area +0.0159 m2 (the bill: 0.0159)
+  ok   ruckus struts 2 tube jury none: rigid (rank 279 / 279)
+  ok   ruckus struts 2 tube jury none: left / right mass symmetric
+  ok   ruckus struts 2 tube jury none: same nodes and mass (a section is no member)
+  ok   ruckus struts 2 tube jury none: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 tube jury none: strut drag area +0.5763 m2 (the bill: 0.5763)
+  ok   ruckus struts 2 tube jury wing: rigid (rank 291 / 291)
+  ok   ruckus struts 2 tube jury wing: left / right mass symmetric
+  ok   ruckus struts 2 tube jury wing: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 tube jury wing: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 tube jury wing: mass +1.24 kg (2.52 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 tube jury wing: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 tube jury wing: strut drag area +0.6456 m2 (the bill: 0.6456)
+  ok   ruckus struts 2 tube jury cabin: rigid (rank 291 / 291)
+  ok   ruckus struts 2 tube jury cabin: left / right mass symmetric
+  ok   ruckus struts 2 tube jury cabin: 4 clamps, 4 juries, 4 drawn = the 4 drawn lift struts
+  ok   ruckus struts 2 tube jury cabin: 8 halves, each at 2 x the class k (series = the strut; class k within 3 % of the base's: KS follows the mass)
+  ok   ruckus struts 2 tube jury cabin: mass +3.14 kg (6.37 m of drawn jury, 0.49 kg/m)
+  ok   ruckus struts 2 tube jury cabin: the drag on two strut blobs (one a side), not on the body's axial row
+  ok   ruckus struts 2 tube jury cabin: strut drag area +0.7515 m2 (the bill: 0.7515)
+5. keys
+  ok   genStolCageOff drops the strut rows at 0
+  ok   ...and keeps them when set
+GATE STRUTOPT: PASS
+=== SNOWFLY ===
+ON WHEELS. The pilot's circuit from HOME (take-off roll, outcome) | the no-pilot full-power run (to 0.9 Vs, or the speed it is held at)
+  aeroplane               grass               packed snow (8)         powder (9)                  wet snow (10)
+  Piper Cub (list:1)       105 m flies         102 m flies            REJECTED                    REJECTED
+                          64 m                61 m                    STUCK 0.2/14.7 m/s          STUCK 0.3/14.7 m/s
+  Cessna 172 (list:50)     296 m flies         282 m flies            REJECTED                    REJECTED
+                          188 m               177 m                   STUCK 0.3/23.8 m/s          STUCK 3.1/23.8 m/s
+  PC-6 (drafting, wheels)   96 m flies          95 m flies            REJECTED                    REJECTED
+                          50 m                49 m                    STUCK 17.3/21.4 m/s         STUCK 15.4/21.4 m/s
+  THE LAW at a main's load, 15 m/s: the tyre (compaction + bulldozing) against a ski of its class (sliding + plough), N; the static thrust's share a main
+  Piper Cub (list:1)      powder tyre 2110 (30 cm) / ski 303 (9 cm)   wet tyre 2464 (15 cm) / ski 226 (2 cm)   thrust 607
+  Cessna 172 (list:50)    powder tyre 2129 (30 cm) / ski 657 (10 cm)   wet tyre 2486 (15 cm) / ski 500 (3 cm)   thrust 1099
+  PC-6 (drafting, wheels) powder tyre 3309 (30 cm) / ski 1087 (14 cm)   wet tyre 3864 (15 cm) / ski 812 (4 cm)   thrust 4382
+  FLOWN ON SKIS (the PC-6, SKIS' fixture): PENDING - tools/fixtures/test_copies/pc6_skis.json lands with SKIS
+  (356 s)
+GATE SNOWFLY: PASS
+=== WHEELSIZE ===
+the Cub (list:1), its main wheels changed; full power from rest to 0.9 Vs (m, s); the mud's penalty = time on mud / time on grass
+  main wheels                 grass             firm mud          soft mud            penalty firm / soft   sinkage on soft mud
+  0.15 m standard             61 m 8.0 s        63 m 8.5 s        STUCK at 0.3 m/s    x1.06 / STUCK         8.5 cm
+  0.22 m standard (as built)  64 m 8.3 s        65 m 8.5 s        80 m 11.8 s         x1.02 / x1.42         3.3 cm
+  0.30 m standard             69 m 8.9 s        69 m 9.0 s        77 m 10.5 s         x1.01 / x1.19         1.6 cm
+  0.36 m tundra               70 m 9.0 s        70 m 9.1 s        74 m 10.0 s         x1.01 / x1.12         0.6 cm
+  (36 s)
+GATE WHEELSIZE: PASS
+=== ROUGHWHEEL ===
+the Cub (list:1), its main wheels changed; one of the strip's stones under each main 6 m ahead, from rest at a fixed
+  throttle: the share of its speed a wheel keeps over the stone, and the CG's peak vertical acceleration there (m/s^2)
+  stone, throttle         0.15 m standard           0.22 m standard (built)   0.30 m standard           0.36 m tundra             
+  15 cm, 0.3              STOPPED                   keeps 39 %, jolt 7.3      keeps 52 %, jolt 5.3      keeps 69 %, jolt 3.5      
+  20 cm, 0.4              keeps 39 %, jolt 11.7     keeps 57 %, jolt 13.3     keeps 67 %, jolt 9.2      keeps 78 %, jolt 8.2      
+  15 cm, 0.3 OLD LAW      keeps 82 %, jolt 9.1      keeps 78 %, jolt 10.0     keeps 73 %, jolt 11.7     keeps 72 %, jolt 11.3     
+  a 10 m/s taxi over a row of 15 cm stones: the CG's peak vertical acceleration and the gear's peak strain
+    0.15 m standard           16.6 m/s^2, 9.86 %
+    0.22 m standard (built)   17.1 m/s^2, 9.36 %
+    0.30 m standard           18.2 m/s^2, 8.30 %
+    0.36 m tundra             13.6 m/s^2, 8.50 %
+  the strip's own field (STRIP_MICRO chaos 0.8, seed 9), a 10 m/s taxi of 380 m:
+    0.15 m standard           41 s, jolt 8.6 m/s^2, gear 6.98 %; the cams read the ground 49.0 times a frame, the solver 12081 us a frame
+    0.36 m tundra             41 s, jolt 8.6 m/s^2, gear 6.88 %; the cams read the ground 77.0 times a frame, the solver 13119 us a frame
+  (102 s)
+GATE ROUGHWHEEL: PASS
+=== PLANEFICHE ===
+selftest: 59 of 59 caught
+GATE PLANEFICHE: PASS
+=== WINGSTRUCT ===
+cub plane 0R cub 8532t
+  cub plane 0L cub 8532t
+  jodel plane 0R dbox 5798t
+  jodel plane 0L dbox 5798t
+  metal plane 0R alloy 10488t
+  metal plane 0L alloy 10488t
+  floats plane 0R alloy 11064t
+  floats plane 0L alloy 11064t
+  twinFloats plane 0R cub 10146t
+  twinFloats plane 0L cub 10146t
+  petrel plane 0R carbon 1224t
+  petrel plane 0L carbon 1224t
+  petrel plane 1R carbon 1176t
+  petrel plane 1L carbon 1176t
+  selftest: 19 of 19 caught
+  229 checks
+GATE WINGSTRUCT: PASS
+=== POD ===
+-- the clearance, per build and attitude (the default pod: 2.0 x 0.56 x 0.28 m) --
+  cub    level, tail up 0.0 deg: 0.459 m | three-point, at rest 11.2 deg: 0.190 m | mains 0.000 -> fits
+  jodel  level, tail up 0.0 deg: 0.504 m | three-point, at rest 13.1 deg: 0.222 m | mains 0.211 -> fits
+  c172   level, at rest 0.0 deg: 0.197 m | rotated to the tail strike 15.8 deg: 0.268 m | mains 0.257 -> fits
+  floats at rest on the water 0.0 deg: 0.455 m -> fits
+  twinf  at rest on the water 0.0 deg: 0.297 m -> fits
+  metal  level, at rest 0.0 deg: 0.197 m | rotated to the tail strike 15.8 deg: 0.268 m | mains 0.257 -> fits
+  -- the drag and its cost (measured on each aeroplane's own probe) --
+  cub    CdA 0.0239 m2 (4.1 % of the body) · cruise 112.9 -> 111.9 km/h (-0.90 %) · climb -0.036 m/s · VCruise (clamped) 112.7 -> 112.0 · range 375 -> 372 km
+  jodel  CdA 0.0241 m2 (5.9 % of the body) · cruise 125.8 -> 122.5 km/h (-2.55 %) · climb -0.058 m/s · VCruise (clamped) 127.4 -> 122.4 · range 424 -> 407 km
+  c172   CdA 0.0237 m2 (6.8 % of the body) · cruise 193.5 -> 189.5 km/h (-2.04 %) · climb -0.066 m/s · VCruise (clamped) 194.8 -> 190.4 · range 1250 -> 1222 km
+  floats CdA 0.0238 m2 (5.4 % of the body) · cruise 214.5 -> 211.3 km/h (-1.52 %) · climb -0.066 m/s · VCruise (clamped) 204.1 -> 205.2 · range 104 -> 105 km
+  twinf  CdA 0.0238 m2 (2.4 % of the body) · cruise 141.3 -> 140.2 km/h (-0.78 %) · climb -0.037 m/s · VCruise (clamped) 130.0 -> 131.4 · range 111 -> 112 km
+  metal  CdA 0.0237 m2 (6.8 % of the body) · cruise 193.5 -> 189.5 km/h (-2.04 %) · climb -0.066 m/s · VCruise (clamped) 194.8 -> 190.4 · range 1250 -> 1222 km
+  cub    full 73 kg: CG 24.1 -> 34.0 % MAC, margin 0.163 -> 0.064, the corners' range 24.1-38.5 % (inside), -7 kg against the design gross · bench: POD FITS
+  jodel  full 73 kg: CG 27.4 -> 32.4 % MAC, margin 0.035 -> -0.015, -7 kg against the design gross · bench: POD REFUSED — full, its static margin is -0.01
+  c172   full 73 kg: CG 23.2 -> 23.7 % MAC, margin 0.304 -> 0.298, -87 kg against the design gross · bench: POD FITS
+  floats full 73 kg: CG 30.0 -> 30.9 % MAC, margin 0.209 -> 0.200, -86 kg against the design gross · bench: POD FITS
+  twinf  full 72 kg: CG 31.0 -> 32.1 % MAC, margin 0.145 -> 0.134, 76 kg against the design gross · bench: POD FITS
+  metal  full 73 kg: CG 23.2 -> 23.7 % MAC, margin 0.304 -> 0.298, -87 kg against the design gross · bench: POD FITS
+  the Cub, pod full (73 kg), certified in 34.5 s: the fittings carry 9.7 kg / 9.7 kg / 31.7 kg / 31.7 kg; pod limit share of the node's certified envelope 2 % / 2 % / 14 % / 14 %
+  -- the acceptance leg (5 min, 75 % throttle, HOME + 300 m, calm) --
+  cub    TAS 127.1 / 124.7 / 121.8 km/h · flow 10.89 / 10.89 / 10.89 · range 347 / 340 / 332 km (off / on / full)
+  jodel  TAS 137.7 / 133.6 / 125.2 km/h · flow 10.89 / 10.89 / 10.89 · range 376 / 364 / 342 km (off / on / full)
+  c172   TAS 195.9 / 192 / 189.2 km/h · flow 26.57 / 26.57 / 26.57 · range 1076 / 1055 / 1040 km (off / on / full)
+  -- BELLY-POD-2: the volume the editor sets, mapped by the core (genPodFromVolume) --
+  cub    60 L @0 2.322x0.387x0.194 | 250 L @0 3.666x0.611x0.306 | 60 L @0.5 1.754x0.439x0.219 | 250 L @0.5 2.714x0.678x0.339 | 60 L @1 1.082x0.541x0.271 | 250 L @1 1.843x0.921x0.461
+  jodel  60 L @0 2.43x0.405x0.203 | 250 L @0 3.774x0.629x0.315 | 60 L @0.5 1.772x0.443x0.222 | 250 L @0.5 2.79x0.698x0.349 | 60 L @1 1.085x0.543x0.271 | 250 L @1 1.7x0.85x0.425
+  c172   60 L @0 2.477x0.413x0.206 | 250 L @0 3.587x0.598x0.299 | 60 L @0.5 1.836x0.459x0.23 | 250 L @0.5 2.781x0.695x0.348 | 60 L @1 1.102x0.551x0.275 | 250 L @1 1.723x0.862x0.431
+  floats 60 L @0 2.346x0.391x0.196 | 250 L @0 3.663x0.61x0.305 | 60 L @0.5 1.764x0.441x0.221 | 250 L @0.5 2.746x0.687x0.343 | 60 L @1 1.085x0.542x0.271 | 250 L @1 1.696x0.848x0.424
+  twinf  60 L @0 2.373x0.396x0.198 | 250 L @0 4.146x0.691x0.346 | 60 L @0.5 1.76x0.44x0.22 | 250 L @0.5 3.124x0.781x0.391 | 60 L @1 1.084x0.542x0.271 | 250 L @1 2.101x1.05x0.525
+  metal  60 L @0 2.477x0.413x0.206 | 250 L @0 3.587x0.598x0.299 | 60 L @0.5 1.836x0.459x0.23 | 250 L @0.5 2.781x0.695x0.348 | 60 L @1 1.102x0.551x0.275 | 250 L @1 1.723x0.862x0.431
+  -- the flown pod (61_gen_frame G2678): its nodes, its mass, its members, the step --
+  the drawn pod: cub 0 draws · cub 6 draws, 16890 tris · c172 6 draws, 16970 tris · floats 6 draws, 17010 tris (19142 ms headless)
+  (the flights: 788 s wall on 4 processes; reports/evidence/POD/flights.json)
+  414 checks, 0 failed (170 s)
+GATE POD: PASS
+=== STORY ===
+ok   the cabin: the strip the user NAMED "Cabin Strip"
+  ok   a role tag wins over a name
+  ok   no cabin and no remote fallback on the island: null (never HOME)
+  ok   no strip named Cabin yet: the remote fallback, East Point Clearing then Tamgas Hill (the user: "the middle of nowhere")
+  ok   home, the owner's strip and the water by their fallbacks
+  ok   T6's route ends on the OTHER water field (never the one 'water' picked; one water field only: null - never HOME's tarmac)
+  ok   v2: T7's end opens the island on the checkpoint; no route, no occasions
+  ok   v2: T2 the swap, T3 the build, T6 ONE job
+  ok   an unknown role: null
+  ok   a career without a story: no rails, jobs open, no mask
+  ok   storyStep refuses a career without a story
+  ok   storyStart: T0, the starter bound
+  ok   storyStart twice: refused
+  ok   T0: the job list held (Q1), the mask "finish"
+  ok   T0: a delivered job does not move the cabin beat  [this beat waits for the player to read it]
+  ok   T0 -> T1 on the read
+  ok   T1: the move
+  ok   T1: a landing elsewhere is refused  [not at the WWII field]
+  ok   T1: a wreck at HOME is refused  [the flight did not end stopped and whole]
+  ok   T1: another plane is refused  [not with the story’s plane]
+  ok   T1: the ultralight stopped at HOME moves the story
+  ok   T1 done: the hangar effect; T2 entered: the client plane effect  [[{"beat":"T1","k":"hangar","at":"home","shell":"club"},{"beat":"T2","k":"clientPlane","at":"home"}]]
+  ok   T2: the page binds the client's plane (its spec as it arrived)
+  ok   T2: the swap is not the build (a certificate is refused)  [this beat waits for the player to read it]
+  ok   T2: the swap done (the tutor's last OK)
+  ok   T3: the mask "checklist"
+  ok   T3: a build one row short (no vortex generators) is refused  [the checklist: wing > devices: 1]
+  ok   T3: the refusal names the missing row  [the checklist: wing > devices: 1]
+  ok   T3: another plane is refused  [not the client’s plane]
+  ok   the build on the delivered Cub (file 2): every row met  []
+  ok   the build on the Cub as it arrived (file 1): every row open
+  ok   T3: the exact build certified moves on (no budget: the rows are the work)
+  ok   T4: HOME is not the owner's strip  [not at the owner's strip]
+  ok   T4: delivered at the owner's strip
+  ok   T5 entered: the gift effect
+  ok   T5: read
+  ok   the gift: the client's Cub is the story's gift plane
+  ok   T6: the one job offered is Tools from the hill (field.02)  [field.02]
+  ok   T6: the one job is OFFERED first and can be accepted (its chain after set aside while the beat holds)  [field.02,field.01,job:field:0:0]
+  ok   T6: the one job moves the story
+  ok   T7: on wheels at the seaplane base is refused  [not on floats]
+  ok   T7: the job list still held
+  ok   T7: the Cub on floats at the seaplane base
+  ok   T7 done: the island opens on the checkpoint (no route, no occasions)  [[{"beat":"T7","k":"open"},{"beat":"T7","k":"checkpoint"}]]
+  ok   the rails end: open, the job list open, no mask
+  ok   every beat done, in order  [T0,T1,T2,T3,T4,T5,T6,T7]
+  ok   an open story refuses steps
+  ok   the start: the cabin's field shed is ours, free, and we are there
+  ok   STORY-1: HOME is yours from the start too - open, a place to go (HOME first, then the cabin)  [HOME,w1]
+  ok   saved and reloaded: the cabin kept, HOME open
+  ok   STORY-1: a story career saved with HOME locked (G2743) gets it back on load (playerNormalise)
+  ok   bring it home before T1: into HOME, the main hangar (STORY-1: yours from the start)  [{"kind":"in","hangar":"HOME","aero":"HOME"}]
+  ok   send-to HOME before T1: ok (STORY-1)
+  ok   send-to the cabin: ok
+  ok   a cabin with no plot on offer: the start keeps HOME open and says why  [no shed to hold at East Point Clearing]
+  ok   T1 done: HOME is ours too; both hangars open (HOME first)
+  ok   send-to HOME after T1: inside HOME  [{"kind":"in","hangar":"HOME","aero":"HOME"}]
+  ok   send-to a hangar we do not hold: refused
+  ok   send-to from INSIDE HOME back to the cabin: moved (not "already inside")  [{"kind":"in","hangar":"w1","aero":"w1"}]
+  ok   Tim has a line for every beat (T0-T7)
+  ok   T0: Tim says the structure waits, the click-depth to the top of the tree, and no bench in the shed
+  ok   T1: Tim calls you to the WWII airport, and the autopilot line
+  ok   the editor holds the finish view while the story locks it (Shape / Design refused)
+  ok   the story hands its mask to the editor lock (a story stage: lifted with the mask)
+  ok   the bench is hidden in the small story shed, at every beat (a property of the shed)
+  ok   the bench TOOL (#edBench, the left panel) is hidden in the small shed by a body class editor.css reads
+  ok   the paint-only lock is held to the story mask at boot AND on every tick (a late editor.js still gets it)
+  ok   the cabin is the cozy messy workshop: wood + metal machines, the plane in build (its wings out: the user 21 Nov), store, handling, comfort, curio (G3352)
+  ok   the cabin plot leaves out the big machines and the two wings, and the story cabin shed carries that list (G3353; 21 Nov)
+  ok   the cabin stands two machines and the fuselage in build, no wing; the five left out are reported, not silent (thicknesser, drillpress | loadedRack, loadedRack, loadedRack, loadedRack, stoveCorner, tyreStack, tyreStack, tyreStack, tyreStack, wipBody, wsEngine)
+  ok   the page builds the room with the shed's omit list (app.js -> hangar.js -> hangarFit)
+  ok   the cabin plot hangs a work lamp, and the story cabin shed carries it (G3354)
+  ok   the cabin's five fittings: none over the ultralight's wing - the wing-line three hang ahead of the leading edge, and the story cabin shed carries the cross (G3354)
+  ok   the page hands the work lamp to the room, and the room hangs it with no shadow map (the five fittings' budget)
+  ok   at T0 in the cabin the cage's flood goes on once (the switch, not the build file), at boot or when the garage arrives - once a story is there (a New career after boot: the 26 Oct page run) - and again once after each build load at T0 (the starter file writes its li_flood 0 back: the 27 Oct page run)
+  ok   the flood switch is bench STATE (G3449), so the T0 flip leaves the certificates standing
+  ok   the beat card is off the player page (a body class editor.css reads); ?storycard=1 shows it (a dev view)
+  ok   Tim's band carries the beat: his last line's OK moves an ack beat, the checklist rides under it, the story's messages are his, a closed band leaves a chip
+  ok   the CG / neutral-point marks are off while the story holds the paint-only stage (T0)
+  ok   in the garage the cabin flood is ON in the stand's own load (the boot seed, an aeroplane put on the stand): set between the rows and the build, never a flip + build after it; once per aeroplane, only where fitted and the master on; the boot seed ARMS (a build not in the fleet arms as "stand", only null disarms) (G3358)
+  ok   no bench note in the panel: in the small shed Tim says it, his last line (G3361)
+  ok   Tim band at the bottom; it steps aside in flight when the player takes manual control
+  ok   saved and reloaded: the story unchanged (careerNormalise keeps it)
+  ok   a damaged story normalises (unknown beat -> T0, unknown ids dropped, in order)
+  ok   the sandbox: no story, no rails, cannot start one
+  the island today: cabin = w1, home = HOME, client = w6, water = SEA, harbour = mk_sea
+  -- the page half (G2742-G2749 STORY-PAGE)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   no cabin on the island: the story starts at HOME, the reason on the beat card (never a guessed strip)  [No strip on the island is the cabin yet (name one "Cabin…" in the scenery editor): the story starts at Jolene AFB 13/31.]
+  ok   the page: the welcome's career id is its key (flydiy.career.<id>) and carries the story; ?career=1 the dev career, none; no id (or 'dev') = 'main'  [flydiy.career.cmgz0a1, flydiy.career.dev, flydiy.career.main, flydiy.career.main]
+  ok   a second career gets its own story: its own start at the cabin, its own starter slot, at T0 while the first is at T1  [T1 / T0]
+  ok   the welcome's Continue line counts the story's beats (8 of 8)
+  ok   the story career starts without careerNew's grant (G3359: STORY_GRANT 0, its ledger line gone)  [0]
+  ok   New career -> storyStart at the cabin: the smallest shed (a field shell) at "Cabin Strip", the garage there, the WWII hangar ours and open (STORY-1)  [{"HW":9,"HD":10,"EAVE":4}]
+  ok   the starter: the first file found (builds/ first) written as the slot "Rufus", standing in the cabin's shed  [builds/rufus_2026-10-18_certified.json -> {"hangar":"w9","aero":"w9","kind":"floor"}]
+  ok   builds/ is asked before the archived candidate  [builds/rufus_2026-10-18_certified.json > builds/cub_2026-09-20.json]
+  ok   T0: the client's Cub already waits outside at HOME (bound, its arrival spec kept, the client's row written before the lift), and nothing is said of it yet  [Client Cub {"kind":"outside","hangar":"HOME","aero":"HOME","slot":0}]
+  ok   while it waits (T0 / T1) the fleet's drawn set is HOME's apron: the Cub's prop baked in the cabin's garage, stood at HOME by the roll-out
+  ok   a career's fleet is its own planes: a sandbox design on the shelf is not lifted in; buying it in is a purchase (refused short of the cash) that makes the career's OWN copy (its tagged slot, the design it came from) - the sandbox never lists the copy, a second copy is numbered (G3612)  [Rufus | Sandbox Jodel @main | the wallet holds 0, this costs 8000 | 8000]
+  ok   a build saved under a new name in a career garage is the career's own slot (tagged); its own names and the sandbox's saves stay (G3612)
+  ok   an older career is reset to its own planes: a row for a slot it does not own leaves at the lift (G3612)  [["Client Cub","Old Shelf Build"]]
+  ok   every lift is handed the career's own slots (the save just made with them); the purchase writes the copy's own envelope; the rack lists its own, the designs bought in (G3612)
+  ok   window.FLYDIY_STORY: the tech mask's tutorial mode ('finish' at T0), the job list held
+  ok   the beat card: T0's title and brief, no step counter (G3356: dev-facing), the OK (an ack beat), no 'not yours yet' line (STORY-1, the user 29 Oct: both hangars yours from the start)
+  ok   the card writes no italics
+  ok   OK sends { k: 'ack' }: T1 on the card, its goal (the stop at HOME with Rufus), no OK  [T1]
+  ok   Q1: every generated row held on the map ("later in the story" - STORY-HOME-FIX F5: HOME is yours from the start, no move-in to wait for), the story's own goal at the head, no step counter (F4, G3356)  [20 held]
+  ok   the map draws the held rows greyed with their tag, and the story's goal above them, no "1 of 8" on its strip (STORY-HOME-FIX F4)
+  ok   T1 done: the WWII field's hangar ours since the start (STORY-1), nothing handed over - no ledger line (STORY-HOME-FIX F3)
+  ok   T2: the client's Cub is parked outside the WWII hangar (HOME's apron)  [Client Cub {"hangar":null,"aero":"HOME","kind":"outside","slot":0,"left":"HOME","outSince":0}]
+  ok   v2: the swap acknowledged, T3 (the build) on the rails  [T3]
+  ok   the Cub as it arrives: file 1 exactly (TUTORIAL v2), its own battered livery; bound with that spec, the client's  [a65_sensenich74]
+  ok   the handover changes only the name (the Cub's own look kept whole)  []
+  ok   every row of the build is open on it
+  ok   STORY-1: the arrival card does not hand over HOME's hangar - it has been yours since the start
+  ok   the card: T3's build (five rows open, the certificate; no budget)  [6 rows]
+  ok   the card ticks the build rows off the plane on the stand  [5 ticked]
+  ok   the bench's certificate moves T3 (the checklist met, the edit bill on budget): T4 on the card  [T4]
+  ok   (legacy) the occasions effect: three on the market, authored by hand, under the catalogue, flyable where they stand  [occ:fabric4 43100, occ:jodel 18500, occ:cub 14200]
+  ok   bought once, gone for good (one-time)  [occ:jodel]
+  ok   a career without the story: the used market exactly as before
+  ok   T6 (v2): the story's one job offered, every other one held
+  ok   open: nothing held, no card
+  -- the opening (G3380-G3389 STORY-INTRO)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   the opening is armed by a New career alone (careerNew -> storyNewCareer in playerLoad; never a skipped one: TUTORIAL-LOCK); a Continue loads its saved document and never arms it
+  ok   it plays as the boot's screen lifts; the loop draws the world from the shed on the cabin's point (no second world)
+  ok   its views linked UNDER THE LOADING SCREEN (a boot step a New career's curtain alone registers: compiled async, every link waited for, then drawn)
+  ok   G3388: the world wears the aeroplane's light signature (zero-intensity stand-ins) while the opening draws it and while its step compiles - the boot's own programs; off at the swap
+  ok   lazy: in build.js's MANIFEST.lazy (FLYDIY_LAZY('story_intro'))
+  ok   the pages carry no byte of it but its name in the lazy map (the sandbox never loads it)
+  ok   the Skip: the bottom edge (never centred), the garage's look (--ed-* tokens, IBM Plex Sans upright)
+  ok   the music: 'Sunset Plains' by Yoiyami (CC0), Ogg Vorbis under 600 KB, in CREDITS.md  [468 KB]
+  ok   the Cabin Strip in the island fixture (runway w1)
+  ok   three shots (the valley, the strip, the cabin), 25-40 s  [valley 11 s, strip 10.5 s, cabin 12.5 s = 34 s]
+  ok   the eye stays over the ground the whole way (a rough terrain)  [lowest 2.8 m at 33.3 s]
+  ok   it ends zoomed on the shed at EYE LEVEL (35 m off its door, 3 m over the ground, the horizon in; G3387) at black  [35.0 m, 3.0 m up, fov 38]
+  ok   G3386's high ending kept as the fallback (ctx.end 'high', ?introend=high)  [45.0 m, 18.0 m over the shed]
+  ok   the near shots see the shed: the sightline clears the ground (a 6 m rise between the last eye and the shed too)  [2.9 m at 33.3 s; with the rise 0.8 m at 32.7 s]
+  ok   out of black, a dip at each cut  []
+  ok   the world's streams keyed on the cabin, never on the eye
+  ok   a New career: the black curtain up under the loading screen (z 60 < the boot's 70), story_intro.js asked for
+  ok   while it plays: the world's exposure, the room's air off, the radio held, the beat card hidden; the arm spent (once)
+  ok   played to its end: the world drawn from the shed for the whole cinematic, the last frame at the shed  [34.5 s of world, 35.1 m from the shed]
+  ok   the design flow's "New aeroplane" door stays shut on a New career with the story (its starter on the stand; the Game coordinator, 20 Oct)  [Rufus]
+  ok   then the garage: its exposure, its air and its lens back, the radio free, the story at T0 on its card
+  ok   Skip (the button, Esc, a click): straight to the garage (a 0.45 s fade), the story at T0  [13 frames after the press]
+  ok   a Continue: no curtain, no opening
+  ok   on the phone: no opening (no world; no music)
+  ok   the garage-only boot: no opening
+  ok   ?intro=0: no opening
+  -- the tutorial flight (G3370-G3379 TUTO-FLIGHT)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   the ladder: 5-6 cards, each a text key for the narrative pack (title, text, an image slot)  [roll, climb, cruise, build, approach, landing]
+  ok   in the flight's order: take-off, climb (the map), cruise (the game's loop), building, the approach, the landing at HOME
+  ok   the basics of the game (the map, the jobs, the money, the hangar) and of building a plane (wing, power, the bench)
+  ok   keyed to the pilot's own phases (43_pilot PILOT_PHASES)  [24 phases]
+  ok   a flight to HOME: every card in turn, none skipped  [roll > climb > cruise > build > approach > landing]
+  ok   a flight started on the final (the skip): the approach card first, then the landing - not the take-off and the four after it  [approach > landing]
+  ok   the skip's final (storyFinalNow) opens the ladder with its jump
+  ok   the player takes the controls: the ladder stops and stays off for the rest of the flight (the hand-back does not bring it back)  [roll > climb > ]
+  ok   the fixture: T1, Rufus in the cabin's shed
+  ok   in the shed at T1: Tim's own T1 lines (no ladder on the ground)
+  ok   in flight on T1: the band shows the ladder's first card (Tim, 'the flight', no counter - G3356, OK), on the transparent ground (.lad)  [lad]
+  ok   Tim's band draws over every game layer (the HUD bar, the rails, the corner cards) and its button says Next, no line counter (G3356)
+  ok   the band follows the flight: the six cards, in order  [Take-off > The map and the route > The work > Building a plane > The approach > The WWII field]
+  ok   a card's OK hides it; the next card shows again
+  ok   'flydiy:manual' (the player takes control): the ladder stops and the band hides
+  ok   the autopilot given back: still off for the rest of this flight
+  ok   the next roll-out is a new flight: the ladder from its first card
+  ok   the source: a roll-out (playerFlightStart) resets it behind the story's guard; the 'flydiy:manual' event ends it
+  ok   no ladder off T1: a T0 or a T2 flight shows none
+  ok   no Skip off T1 (the pill hidden, the skip refused)
+  ok   T1 in the shed: "Skip the flight" shows at the bottom edge (Tim's band above it)
+  ok   the skip pill in the air: on in the climb, off once on the way in (approach, final, landing); back in the shed  [CLIMB:on INBOUND:off FINAL:off ROLLOUT:off]
+  ok   Skip: T1 complete as a stop at HOME (the hangar ours since the start: no ledger line - STORY-HOME-FIX F3)  [T2]
+  ok   Rufus straight into the HOME hangar, the garage there  [{"kind":"in","hangar":"HOME","aero":"HOME"} here HOME]
+  ok   T2's client Cub effect fired: the Cub parked outside at HOME as it arrives (its own livery, PLANE-LIST), bound  [Client Cub {"kind":"out","hangar":null,"aero":"HOME"}]
+  ok   no money, no logbook row, no contract moved: only what the stop records  [wallet 0, ledger +0]
+  ok   after the skip: the pill gone, the T2 card up (v2: the swap)
+  ok   in flight: the same, then the shed door (the roll-in at HOME); the flight walked away from without an end recorded  [{"ok":true,"why":"","beat":"T2","w":{"kind":"in","hangar":"HOME","aero":"HOME"},"here":"HOME","doors":1,"flEnded":true,"base":"HOME"}]
+  ok   the garage: Tim's band above Roll out, as with the Skip (MENU-NITS)
+  ok   the look: the ladder on a transparent ground; the Skip at the bottom edge (never centred), the garage's look, 48 px on the phone
+  -- Tim, the tutorial (G3580-G3589 STORY-TUTOR)
+  ok   app.js: the story's page half is where this gate reads it
+  ok   the story rides the player's careers, every one (G3360), and the dev career ?career=1 keeps none
+  ok   every call into the story outside its half is behind CAREER_DEV  [15 calls]
+  ok   a New career (careerNew in playerLoad) calls storyNewCareer (or storySkip: TUTORIAL-LOCK), before the lift
+  ok   the stop meets the story where careerOnStop runs (right after careerStopApply)
+  ok   the bench's airworthiness certificate reaches the story (its hook set only under STORY_PAGE)
+  ok   STORY-1: Tim's band, the story's cards, the pills, the corner, photo mode and the hire screen are hidden while the loading screen is up (the welcome is not)  []
+  ok   STORY-1: boot.js raises html.fdBoot with the screen (the first one and every show) and drops it as the screen lifts (hide)
+  ok   STORY-1: the minimap's button goes as the minimap shows (flPanel), never left over the map it opened
+  ok   the beat card stands in the top-left corner (never centred)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no serif, no italics
+  ok   the tutor: T0, T1 and T2 as steps, each Tim's words (draft English, a line or two)  [14 steps]
+  ok   every waiting step names a predicate the page defines and the one control it allows  [painted, registered, flying, inHangar, storeOpen, clientOnStand, hiredPilot, starterInside]
+  ok   T0: paint Rufus (checked), then its registration (checked, or kept), then the OK that reads the beat  [hello > paint:painted > reg:registered > cert]
+  ok   T1 in the shed: the news, then Roll out (the step waits for the flight; in flight the ladder, G3370)  [news > ap > roll:flying]
+  ok   T2 (v2: THE SWAP), the WWII arrival: the taxi or The shed (free), the hangar, the contract (the Cub parked outside), Storage, the swap, the ultralight into a visible slot, the OK that ends the swap  [down:inHangar > hangar > contract > store:storeOpen > swap:clientOnStand > park:starterInside > swapped]
+  ok   T3 (v2: THE BUILD): the list (the exact steps join from storyEditDiff when the reference files land)  [list > row1:build:T3:0 > row2:build:T3:1 > row3:build:T3:2 > row4:build:T3:3 > row5:build:T3:4 > certify]
+  ok   v2: no hire step (the route is gone with it)
+  ok   words wait for Next (a tick moves nothing)
+  ok   a waiting step: Next moves nothing, nor a pass it does not offer
+  ok   the action done: the next step
+  ok   the registration's pass ('Keep N47RF'): on to the OK
+  ok   a new beat: its first step
+  ok   an action already done (a reload in flight): the step passes at once; the beat's steps done
+  ok   Skip on the final: 3 km out (before the pilot's IAF: straight in) on the runway's extended centreline, on a 6 % slope over the field, flying the landing heading at the approach speed, sinking  [{"x":2940,"y":184,"z":-3.6004615894932184e-13}]
+  ok   the final never under 60 m over the ground beneath it (a hill before the field)  [210]
+  ok   the other end's final (way -1): 3 km out past the take-off end's mirror, flying against a.hdg  [{"x":-3840,"hdg":6.283185307179586}]
+  ok   the skip's way is the pilot's scored way: calm and a headwind along the take-off heading +1, 12 kt down it -1 (the other end); nothing to score: +1
+  ok   the skip poses the final on the way the pilot will land it (storyFinalWay -> storyFinalPose's way)
+  ok   Rufus's own registration: N47RF (a fictional US mark, not the generator's F-PGAR) - meta, cosmetic to the bench  [N47RF]
+  ok   meta is one of the bench's cosmetic blocks: the certificate's fingerprint does not move
+  ok   T0's first step: Tim's words with Next; the page locked (body.stTut)
+  ok   while a step stands, a press anywhere else is held at the window (the roll-out, the panel, a key); Tim's band and the loading screens are not
+  ok   a card's drag handle takes its press (the card moves) while a step stands; a click on it, or a control inside it, is still held
+  ok   the game menu - its pill and its panel (resume, Skip the tutorial, the main menu) - is never held: the way out stays a click away
+  ok   the paint step: no Next, the band on its accent edge, the finish panel the one control allowed  [#edWrap]
+  ok   the finish panel works (not its locked tabs), the roll-out does not; the panel is lit
+  ok   unpainted: the step stands
+  ok   painted: on to the registration (only its box allowed; "Keep N47RF" passes it)
+  ok   a registration typed: the last words, with OK
+  ok   the story waits at T0 until that OK
+  ok   the OK reads the beat: T1, Tim's news
+  ok   the tutor's place is kept for this career (a reload resumes it)
+  ok   T1: Roll out (or the Skip) the only way on
+  ok   rolled out: the steps done, the flight is the ladder's (no lock in the air)
+  ok   the fixture: T2, Rufus landed at HOME, the client's Cub parked outside
+  ok   landed: Tim says taxi or The shed - nothing locked (the taxi is the player's), The shed lit
+  ok   ...and he stays on screen with the hand on the controls
+  ok   in the WWII hangar: "there it is" (Rufus on its stand)
+  ok   the new contract: the Cub parked outside
+  ok   Storage: the name menu and its Storage button the only controls (#gStore sits in the hidden #edShelf)
+  ok   Storage open: the swap - the Cub's card and the floor allowed (not its fly / route / send)
+  ok   the Cub's card and the floor work (a drop onto the floor too), its Fly and the close do not
+  ok   the swap: the Cub on the floor, Rufus where the Cub stood (the apron)  [{"kind":"outside","hangar":"HOME","aero":"HOME","slot":0}]
+  ok   the Cub on the stand: now the ultralight into an inside slot (its card and the INSIDE column)
+  ok   the HOME hangar has an inside slot for it  [{"kind":"outside","hangar":"HOME","aero":"HOME","slot":0}]
+  ok   Rufus inside: Tim's last T2 words end the swap (v2), with an OK
+  ok   OK: the swap done, T3 (the build): Tim's words carry the client's checklist  []
+  ok   Next: the first row (the engine) - a waiting step, the row lit, the part tree open  [[data-k="engPreset"], #p_engPreset | #edTree, #edRows .rsecHead, #edTabShape, [data-k="engPreset"], #p_engPreset]
+  ok   the five rows on the plane: Tim's certify words, the client's list ticked
+  ok   OK: the steps done, Tim's chip in the corner (his last words behind it), nothing locked
+  ok   the guard: on the window, in the capture phase, every press, drag and key; never under the opening, nor on the phone
+  ok   the waiting band's accent edge; the story's starter rolls out under a plain 'Roll out' (G3583)
+  ok   no card in a career: the flight's ending is a line of text at the bottom left (no plate, no Log / What went wrong; the story's line is Tim's)
+  ok   Storage shows the stand's aeroplane on the floor (G3587: the Cub was shown on the stand while Rufus stood there)
+  ok   the opening renders fresh world clouds; garage passes do not march them and user veil settings are preserved
+  ok   Skip the flight: rolled out, then on the final at the WWII field, a fresh pilot planning its arrival from there (G3584); the garage alone keeps the hangar skip
+  ok   the skip pill is off once the flight is on its way in (approach / landing phases): no second cut to the final (WS-255 walk 4, 9 Dec)
+  ok   the skip's fresh pilot starts with the stick neutral before its first update (its default 'DE' mode has no setting: the sim diverged at 0 s, the 25 Oct page run)
+  ok   the skip's pilot flies a circuit at the WWII field (a cabin -> HOME route flew to the pattern entry first: 5 min round the circuit, the 25 Oct 20:15 page run)
+  ok   the skip flies the pilot's own plan from the pose, no flip onto the other end (the 27 Oct 11:00 run: the flipped pose flew the circuit too; PILOT's final-cap plans the FINAL, A0 27 Oct)
+  ok   the skip is posed on the fresh pilot's OWN final (ap.finalFrom: d before its aim along u, on its slope gs; re-placed with a fresh pilot in the same call, before any frame), the scored pose the fallback (A0 27 Oct: PILOT's node - the spawn pose sat 225 m off the centreline, 1146 m short, on 6 %)
+  ok   Rufus is a used machine: while the story runs, its landings award no flight certificate (the user 27 Oct), a bench-armed test flight still does
+  ok   a landing whose story effects lift the hangar's lock (T1 done) opens the roll-in there: the go-to again after storyOnFlightEnd (B'1, the 26 Oct page run: The shed opened the cabin's garage)
+all story rows hold
+GATE STORY: PASS
+=== ROUTES ===
+-- the core (78b_routes.js)
+  ok   a career that never signed a route has no `routes` (nothing added)
+  ok   routeOffer: the terms, the document untouched  []
+  ok   the hand-computed case (G3359 table): 5 km, 90 kg payload -> 480 x the pay scale (680) a round trip, a down payment of 6 trips, 2 160 s flown, 14 400 s timetabled  [{"km":5,"kg":90,"pay":680,"down":4080,"fly":2160,"s":14400}]
+  ok   a bigger plane earns more a trip, a faster one flies its trip quicker: the route rewards the design  [1220 / 14400 s]
+  ok   refused: the same field twice, an unknown field, a plane not in the fleet
+  ok   the gear: wheels refused a water end, floats a land end, an amphibian both
+  ok   a plane whose numbers are not known: refused, never guessed
+  ok   routeSign refuses a pilot not hired, another plane than the offer's, no offer
+  ok   routeSign refuses a plane that stands at neither end
+  ok   routeSign: on a clone (the document handed in unchanged)  []
+  ok   the down payment: +4 080 in the wallet, its ledger line (income)  [4080]
+  ok   the route: the plane, the pilot, A <-> B, signed at the career's instant  [{"id":"rt1","plane":"Cub","pilot":"brian","a":"A","b":"B","home":"B","signedAt":212650963200,"trips":0,"settled":212650963200,"km":5,"cruiseKmh":100,"tripS":14400,"flyS":2160,"pay":680,"down":4080,"earned":4080}]
+  ok   locked: the plane's place is "route" (A, B), the pilot marked with it  [{"kind":"route","hangar":null,"aero":"A","slot":null,"route":"rt1","a":"A","b":"B"}]
+  ok   a plane on a route: no second route
+  ok   playerMove refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   playerMove long-term refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   playerSendTo refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   bring it home refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   an arrival (it cannot have flown) refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   a store refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   a flight from where it stands refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   the stand does not take it (playerFloorSync leaves it on its route)
+  ok   the storage settle keeps a plane on its route (a fixpoint)
+  ok   its pilot: not fired, not picked, not flying the player's flights
+  ok   a flight's end never unbinds the route's pilot
+  ok   the storage view at HOME: the Cub is in no column (its ends are A and B)
+  ok   no sim time since the signing: nothing paid  [0]
+  ok   a round trip not yet complete (2 159 s): nothing paid  [0]
+  ok   three round trips: 3 x 680, on a clone  [2040]
+  ok   one ledger line for the settle
+  ok   the arrival card's line  [Route Field A – Field B (Cub): 3 round trips, +2 040]
+  ok   settled twice at that instant, or at an earlier one: nothing more
+  ok   half a trip later nothing; the fourth trip complete: one trip
+  ok   the instant as a day ({ date, utc }): the same count
+  ok   the plane along its route: out, the turn at B, back, the turn at A  [out 0.00, out 0.50, back 0.50, atA 0.00]
+  ok   saved and reloaded: the document unchanged (the route, the lock, the pilot)
+  ok   a route whose plane left the fleet: ended, its pilot freed
+  ok   a fleet row on a route nobody runs: unlocked, placed again  [away]
+  ok   routeEnd on a clone: the trip flown since the last settle paid first  [680]
+  ok   the plane back at the route's home field (B: the end it was not signed at, with no hangar of yours at either)  [{"kind":"away","hangar":null,"aero":"B","slot":null}]
+  ok   the pilot freed
+  ok   no penalty: the ledger line at 0, the wallet only gains the trip flown
+  ok   an ended route pays nothing more
+  ok   after the end: the storage moves it again (no route refusal)
+  ok   ending an ended route: refused
+  ok   a route to HOME ends inside the HOME hangar (as any arrival)  [{"kind":"inside","hangar":"HOME","aero":"HOME","slot":0}]
+  ok   the sandbox: no route offered, signed or paid; its document untouched
+  ok   the sandbox's document normalises byte for byte; its storage view lists no route
+  -- the story's T6
+  ok   v2: T7 met on floats at the seaplane base ends on the checkpoint, no route
+  ok   storyApply's routeOffer signs a REAL route: the gift Cub, the companion, water to water - Cedar Harbour <-> the seaplane base, the Cub's home where it landed (no stub)  [{"plane":"Client Cub","pilot":"brian","a":"mk_sea","b":"SEA"}]
+  ok   the story records the route and its down payment; the wallet holds it and T6's commitment fee (G3359)  [5940]
+  ok   "the Cub disappears": locked on its route, never flown by the player
+  ok   the line (arrival card, beat card) names the down payment  [Route signed: Client Cub flies Cedar Harbour Seaplane Base – Annette Dock with Brian. The down payment, 5 940, is in the wallet; then 990 a round trip, paid at your landings and waits.]
+  ok   Tim's band at T7 names the route and the down payment first  [Brian flies the Cub on Cedar Harbour Seaplane Base – Greywater Dock now. The client paid 5 940 down, and every round trip pays 990 when you land or wait.]
+  ok   no free pilot: nothing signed, the offer kept with its reason (never a guess)  [no free hired pilot to fly it]
+  ok   T6b: the pilot you hired flies the route (storyRoutePilot: the latest own hire before the companion)  [{"pick":"bryce","why":"","pilot":"bryce"}]
+  -- the page
+  ok   the module is career-lazy (MANIFEST.core and MANIFEST.career, before the story)
+  ok   app.js: the routes' half sits in the career's, before the story's
+  ok   every call into the routes outside the career's half is behind CAREER_DEV  [2 calls]
+  ok   the storage's route doors are published under CAREER_DEV only
+  ok   the landing settles the routes (before the stop's wallet line), its line on the arrival card
+  ok   a wait settles them (the clock's jump of a wait only: never the 30 s save)
+  ok   a plane on a route never rolls out
+  ok   the storage card: "route…" only with the career's doors, the planes "on route A – B" with End route
+  ok   the map: the route's line and its plane from the record's routes (nothing hover-only)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no italics
+  ok   the map: one route line, the Cub on it, the fleet row "flying the route"  [flying the route Greywater Dock – Jolene AFB 13/31 (end it in Storage)]
+  ok   v2: the page's T7 (storyOnFlightEnd) ends on the checkpoint: no route, the wallet fixed, the client's Cub gone back  [{"beat":"open","wallet":12000}]
+  ok   the arrival card carries the end's line (a well-deserved rest), no route  [The island is open: every contractor’s work is on the map. A well-deserved rest. The Cub went back to its owner’s family; new planes come from the market, or from your own bench.]
+all route rows hold
+GATE ROUTES: PASS
+=== TECH ===
+ok   every option of every covered table has a segment (140 options, 24 groups)
+  ok   every row of the table names an option that exists
+  ok   every segment is 1, 2 or 3
+  ok   three segments, by the user's names (§R), each with options
+  ok   the reason's words  [Machine shop: Sheets and bolts]
+  ok   the gear types are clampSpec's (each kept, an unknown rewritten into the list)
+  ok   the canopy styles are clampSpec's
+  ok   a powertrain family opens with its first engine; an unknown key is never greyed
+  ok   intCons: the join's fuselage materials, in its order  [["carbon","tubeFabric","wood","alloy","aluTube","glass","softShell"]]
+  ok   the surfaces' rows (fin / stab): "as the aeroplane", then the join's CONS4  [["carbon","steel","fabric","alloy","aluFabric","glass","fabricAlu"]]
+  ok   wgCons: the surfaces' stops and the foot-launch D-tube (the wing only)
+  ok   glazeMat and fairCons: the join's lists
+  ok   canopy: the fourth tile is the bubble (the join's rule)
+  ok   engMount: the wing nacelles (the fourth) are the twin
+  ok   intCons: the row's 7 options, one key each
+  ok   wgCons: the row's 9 options, one key each
+  ok   w2Cons: the row's 9 options, one key each
+  ok   finCons: the row's 8 options, one key each
+  ok   stCons: the row's 8 options, one key each
+  ok   glazeMat: the row's 4 options, one key each
+  ok   canopy: the row's 4 options, one key each
+  ok   fairCons: the row's 3 options, one key each
+  ok   engMount: the row's 9 options, one key each
+  ok   engPower: the row's 3 options, one key each
+  ok   engPreset: every catalogue engine reads its registry row's segment, the custom engine none (55 options)
+  ok   cw_material: every blade material through CAGE_JOIN_PROP_MATS, in step with the cowl page's list  [["prop:wood","prop:wood","prop:alu","prop:carbon","prop:carbon","prop:carbon","prop:maple","prop:walnut"]]
+  ok   the validated Cub reads segment 1  [1 by mat:tubeFabric, eng:a65_sensenich74, prop:wood, pitch:standard, fit:basic, elec.battery:lead, elec.alternator:gen20, elec.starter:yes, elec.vac:venturi, av.com:compact, av.xpdr:none, av.nav:none, av.gps:none, gear:taildragger, susp:bungee, glaze:acrylic, canopy:screen, fuel:avgas100LL]
+  ok   the validated Jodel reads segment 1  [1 by mat:wood, eng:a65_sensenich74, prop:wood, pitch:cruise, fit:basic, elec.battery:lead, elec.alternator:gen20, elec.starter:yes, elec.vac:venturi, av.com:compact, av.xpdr:none, av.nav:none, av.gps:none, gear:taildragger, susp:oleo, glaze:acrylic, canopy:screen, fuel:avgas100LL]
+  ok   the validated Cessna 172 reads segment 2  [2 by mat:alloy, elec.alternator:alt60, elec.vac:pump, av.xpdr:modeS, av.nav:vor, gear:tricycle]
+  ok   the validated Cessna STOL reads segment 3  [3 by av.gps:flatPair, kit:stol]
+  ok   the validated Cessna floats reads segment 2  [2 by mat:alloy, eng:o540_hartzell, elec.alternator:alt60, elec.vac:pump, av.xpdr:modeS, av.nav:vor]
+  ok   the validated twin floatplane reads segment 2  [2 by cfg:twin]
+  ok   TECH_DESIGNS = every build file re-derived (techKeysOfSpec; --emit prints it)
+  ok   the story's starter (builds/rufus_2026-10-18_certified.json) reads segment 1  [[]]
+  ok   the client's Cub as it arrives (T2) reads segment 1
+  ok   T2's checklist finishes inside segment 1 (a Jabiru, flaps, the basic panel: a battery for lights)
+  ok   the stage is the MAX of the options used: carbon 3, a twin 2, a GPS 3, a tricycle 2, a bubble 2, the STOL kit 3, an empty spec 1
+  ok   computed, never stored: reading a spec's stage leaves it byte for byte
+  ok   a career without a machine shop (the dev career, every career before this): no `tech`, nothing masked
+  ok   a new story career opens its machine shop at segment 1 ({ seg: 1, entries: [] })  [{"seg":1,"entries":[]}]
+  ok   the save round trip keeps it (careerNormalise)
+  ok   careerNormalise: the segment clamped to 1-3, the entries to the table's keys, once each
+  ok   careerTechAllows at segment 1: steel tube yes, aluminium no, a turbine no, an unknown key yes
+  ok   an entry (§4.2, a finer key) opens that option alone
+  ok   careerTechUnlock: on a clone, never down, refused without a machine shop
+  ok   an occasion may stand one segment above (§4.4), no more
+  ok   the sandbox: no machine shop, every option allowed
+  ok   the catalogue of the sandbox and of a career without one: every model, as before
+  ok   the used market of the sandbox and of a career without one: unfiltered, as before
+  ok   app.js: the machine shop reaches the editor only behind CAREER_DEV (techMaskSync; the story card and the editor's open)
+  ok   the story's hand-over: storyMaskNote calls TECH_MASK.tutorial, the editor exposes it
+  ok   design_flow.js: the tiles, the seed pill and the relight signature read the mask
+  ok   no machine shop (the sandbox): the editor touches nothing
+  ok   segment 1: EXACTLY the above-segment options greyed, row by row (12 rows, 68 options greyed)
+  ok   the reason IN the option ("aluminium · Machine shop: Sheets and bolts"), the open ones' words untouched  [aluminium · Machine shop: Sheets and bolts]
+  ok   the reason written UNDER each greyed row (nothing hover-only), no line under a row with nothing greyed  [Machine shop: Sheets and bolts / Composite and electronics]
+  ok   a row the mask does not read is untouched
+  ok   the rows themselves stay open (the player's own options are not above)
+  ok   idempotent: a second pass writes the same (the reason not doubled)
+  ok   segment 3: nothing greyed, every option's own words back
+  ok   the story's lock wins while it holds (T0): the mask yields, the tutorial mode kept
+  ok   the lock lifted: the mask applies again
+  ok   a part already above the segment (an occasion's aluminium): the row held, the reason under it  [Machine shop: Sheets and bolts: yours to fly as it is, not to modify]
+  ok   back to steel tube: the row free again
+  ok   an entry opens its option alone (aluminium yes, aluminium tube no)
+  ok   the design tiles at segment 1: construction (composite, aluminium, aluminium tube, glassfibre), electric and turbine, the twin (and the push-pull, the three, the four), the tricycle (and the monowheel), the boat hull (HULL-B1: segment 2), the bubble, the trailing-link oleo (WILGA-GEAR) - and nothing else
+  ok   a tile's reason is the segment it needs  [Machine shop: Sheets and bolts]
+  ok   segment 3: no tile greyed
+  ok   no machine shop: no tile greyed, no signature, every row as it was
+  ok   the makers at segment 1: the Cub and the Jodel (the metal Cessna and the twin floatplane wait for segment 2)  [["scout","pinson"] / ["scout","pinson","meridian","tern"]]
+  ok   a model's keys are exact against its spec (procureSpec over the build file), every option value (57 combinations)
+  ok   an option above the segment: the Cub's IFR panel waits for segment 2
+  ok   a maker refuses a model above the segment, with the reason  [Machine shop: Sheets and bolts: not in your machine shop yet]
+  ok   a model inside the segment is not refused by the machine shop  [ok]
+  ok   a career seed whose raw used market lists an above-segment aeroplane (to filter)
+  ok   the used market at segment 1: the listings at or below it, the others filtered (2 of 3)
+  ok   at segment 3: the whole market
+  ok   an above-segment listing cannot be bought (not on the career's market)  [used:0:0 is not for sale (sold, or the market has moved on)]
+  ok   the story's three occasions still listed at T7, segment 1 (occ:fabric4, occ:jodel, occ:cub)
+  ok   the fabric 4-seater (the metal Cessna until authored) is an occasion one segment above: listed by its flag
+  ok   the same aeroplane without the occasion flag is not listed at segment 1
+all tech rows hold
+GATE TECH: PASS
+=== PRICE ===
+Continental A-65                         11000  real 9500-13000     x1.01  shop overhaul (Aviation Consumer)
+  Rotax 503                                 4700  real 4500-5000      x1.01  zero-time rebuild
+  Rotax 582 + gearbox                       8800  real 8200-9500      x1.00  new (afors.uk, Controller)
+  Rotax 912 UL/ULS                         22000  real 20600-23700    x1.00  new (Motive, Six Chuter)
+  Rotax 915 iS                             51600  real 48500-55000    x1.00  new (Motive)
+  Rotax 916 iS                             55300  real 51000-60000    x1.00  new (flying411)
+  Continental O-200                        43000  real 40000-47500    x1.01  rebuilt / new (Air Power)
+  Lycoming O-320                           52000  real 48000-56000    x1.00  overhaul exchange 2024
+  Lycoming IO-360                          52000  real 48000-56000    x1.00  overhaul / rebuilt exchange
+  Lycoming O-540                           64000  real 61000-67000    x1.00  overhaul exchange 2024
+  DH Gipsy Major                           55000  real 43000-70000    x1.00  GBP 34-55k asking (afors.uk)
+  P&W R-985                                52000  real 45000-60000    x1.00  ESTIMATE
+  P&W R-1830                               78000  real 60000-100000   x0.99  ESTIMATE
+  P&W PT6A-114A                           390000  real 350000-433000  x1.00  P&WC flat-rate overhaul 2025
+  P&W PT6A-34                             420000  real 387000-455000  x1.00  P&WC flat rate 2026
+  P&W PT6A-27                             410000  real 372000-450000  x1.00  P&WC flat rate 2026 (PT6A-27)
+  P&W PT6A-42                             455000  real 420000-489000  x1.00  P&WC flat rate 2026
+  prop: fixed wood, Cub 1.88 m              3900  real 3500-4400      x1.01  Sensenich W72 (Univair)
+  prop: fixed metal, C172 1.91 m            9290  real 8200-10800     x1.01  Sensenich 74DM6 / McCauley 1C160
+  prop: composite 3-blade 1.73 m            3302  real 1300-4400      x0.72  Warp Drive / E-Props / IVO
+  prop: constant speed 2-blade 1.93 m      11085  real 10500-11800    x1.00  Hartzell via Van's + governor
+  prop: PT6A 3-blade 2.69 m (CS)           29239  real 18500-45000    x0.99  Hartzell (ESTIMATE today)
+  airspeed                                   350  real 254-374        x0.88  Swift (experimental)
+  altimeter                                  600  real 429-1200       x1.20  Winter
+  attitude, vacuum                          1900  real 1487-2495      x1.01  Falcon / Sigma-Tek
+  attitude, electric                        2800  real 893-4195       x0.69  non-TSO / TSO
+  turn coordinator                          1260  real 1195-1325      x1.00  RC Allen 82A
+  compass                                    630  real 455-883        x1.01  Airpath C2400
+  vacuum pump                                600  real 553-809        x1.11  Rapco
+  battery, lead                              180  real 183-281        x1.26  Odyssey PC680
+  battery, lithium                           520  real 379-450        x0.79  EarthX
+  alternator 60 A                           1150  real 1057-1287      x1.01  Plane-Power
+  starter                                   1100  real 1086-1120      x1.00  Sky-Tec
+  harness                                   1200  real 500-3000       x1.02  ESTIMATE
+  VHF COM                                   1600  real 1364-2110      x1.06  GTR 200 / Trig TY91
+  Mode-S transponder                        3400  real 3053-3893      x1.01  TT21 / GTX 335
+  VOR nav (used)                            2200  real 1995-3000      x1.11  KX 155 listings
+  portable GPS                               900  real 849-1549       x1.27  aera 660 / 760
+  panel GPS                                 6300  real 4995-7995      x1.00  GPS 175 / GNX 375
+  glass EFIS 7 in                           6500  real 3360-6500      x0.72  G3X Touch / SkyView HDX
+  main wheel + tyre + brake                  790  real 680-900        x0.99  Matco + a tyre
+  tailwheel assembly                        1200  real 1000-1410      x0.99  ABI / Scott 3200
+  bungee set                                 250  real 200-260        x0.91  Univair (ESTIMATE for the set)
+  spring-steel legs                         2200  real 2000-2500      x1.02  Grove class
+  lights (nav/strobe + landing)             1500  real 1190-1900      x1.00  AeroLEDs
+  fuel tank, Cub 44 L (alu)                  806  real 400-2274       x1.18  used J-3 tank / new PA-18 wing tank
+  plans: cub                               35517  real 35000-60000    x1.29  materials + engine + panel (ESTIMATE)
+  plans: jodel                             36716  real 25000-45000    x0.91  materials + engine + panel (ESTIMATE)
+  used market: 288 listings, mean condition 0.393
+GATE PRICE: PASS
+=== WEARTAB ===
+physics: 11 saved builds - def x1 at 0 / 0, write-then-clear byte for byte, an age withdraws nothing
+GATE WEARTAB: PASS
+=== WEARPRICE ===
+GATE WEARPRICE: PASS
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+=== SNAPSHOTS ===
+ok     the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped e48e81015a72c8e4, the files e48e81015a72c8e4
+GATE SNAPSHOTS: PASS
+=== PILOTS ===
+the pack: 4 pilots, bodies, the companion, 16 knobs, 12 trait phrases - the roster exactly
+  the bodies: brian=ch01 bryce=ch42 remy=remy megan=ch22 (chars_table keys, shipped manifests); ch20 / ch02 not recruits; no download
+  the clamp (the core (PILOT-PERSONA landed)): 4 pilots x 12 growth points, every knob in range, a fixpoint, the same values today and after train 40; a wild person clamped
+  night-shy on the day's almanac (G2665): June's 21:00 / 04:00 flown, 22:30 to 02:54 refused, past midnight wrapped; a night job's leg refused before the wait
+  refusals: the 4 recruits x 12 legs (brian: wind > 18 kt, a leg ending at 19.5 h); 6 hooks each on its leg alone, at its boundary; refuses-nothing, fearless, the order
+  the career: the companion with careerNew, every unhired pilot on offer (G3618), the wage at the end of each day, hire / fire / the boat, the place follows the aeroplane, growth capped and monotone
+  the text: every key resolves (72 draft keys); the Block 5 import
+  the sandbox: the career doors inert without ?career=1 (careerCrewProfile undefined; the row, the logbook, the flight's end, the crew body under CAREER_DEV); the persona select PILOT-PERSONA's own
+5471 checks
+GATE PILOTS: PASS
+=== WINGFLEX ===
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  Cub                            braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  Jodel                          cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.38 % (band <= 2) | linearity 1.81
+  metal Cessna                   braced     semi 5.50 m | park-jig -0.12 % | 1 g-park 5.1 cm = 0.93 % (band <= 1) | linearity 1.86
+  Cessna floats                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 3.1 cm = 0.57 % (band <= 1) | linearity 1.84
+  twin floatplane                braced     semi 5.90 m | park-jig -0.08 % | 1 g-park 1.6 cm = 0.27 % (band <= 1) | linearity 1.68
+  Super Petrel                   braced     semi 4.58 m | park-jig -0.30 % | 1 g-park 8.2 cm = 1.80 % (band <= 1) | linearity 1.83
+  arch cub                       braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  arch pietenpol                 braced     semi 4.40 m | park-jig -0.08 % | 1 g-park 1.3 cm = 0.30 % (band <= 1) | linearity 1.70
+  arch tigermoth                 braced     semi 4.47 m | park-jig -0.01 % | 1 g-park 1.1 cm = 0.25 % (band <= 1) | linearity 2.32
+  arch stearman                  braced     semi 4.90 m | park-jig -0.03 % | 1 g-park 0.9 cm = 0.19 % (band <= 1) | linearity 1.83
+  arch camel                     braced     semi 4.26 m | park-jig 0.00 % | 1 g-park 1.1 cm = 0.26 % (band <= 1) | linearity 2.24
+  arch pittsAlike                braced     semi 3.25 m | park-jig -0.03 % | 1 g-park 1.1 cm = 0.35 % (band <= 1) | linearity 2.04
+  arch sesqui                    braced     semi 5.00 m | park-jig -0.06 % | 1 g-park 2.5 cm = 0.49 % (band <= 1) | linearity 1.87
+  arch jodel                     cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.37 % (band <= 2) | linearity 1.80
+  arch c172                      braced     semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  arch caravan                   braced     semi 7.00 m | park-jig -0.04 % | 1 g-park 4.0 cm = 0.57 % (band <= 1) | linearity 1.87
+  arch rv                        cantilever semi 4.90 m | park-jig -0.15 % | 1 g-park 6.0 cm = 1.23 % (band <= 2) | linearity 1.87
+  arch savannah                  braced     semi 4.60 m | park-jig -0.10 % | 1 g-park 1.6 cm = 0.36 % (band <= 1) | linearity 1.70
+  arch ul1                       braced     semi 4.70 m | park-jig -0.08 % | 1 g-park 1.4 cm = 0.30 % (band <= 1) | linearity 1.72
+  arch floatplane                braced     semi 5.90 m | park-jig -0.19 % | 1 g-park 2.8 cm = 0.47 % (band <= 1) | linearity 1.60
+  arch pusherPod                 braced     semi 4.60 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.34 % (band <= 1) | linearity 1.80
+  arch motorglider               cantilever semi 6.50 m | park-jig -0.45 % | 1 g-park 18.3 cm = 2.81 % (band <= 2) | linearity 1.82
+  arch radial                    cantilever semi 5.50 m | park-jig -0.20 % | 1 g-park 7.2 cm = 1.31 % (band <= 2) | linearity 1.83
+  arch etrainer                  cantilever semi 4.50 m | park-jig -0.16 % | 1 g-park 6.0 cm = 1.33 % (band <= 2) | linearity 1.86
+  arch ttail                     cantilever semi 5.50 m | park-jig -0.18 % | 1 g-park 7.2 cm = 1.31 % (band <= 2) | linearity 1.85
+  arch vtail                     cantilever semi 5.50 m | park-jig -0.18 % | 1 g-park 7.1 cm = 1.29 % (band <= 2) | linearity 1.84
+  arch mw5                       braced     semi 4.70 m | park-jig -0.13 % | 1 g-park 2.1 cm = 0.46 % (band <= 1) | linearity 1.73
+  arch archaeopteryx             cantilever semi 6.50 m | park-jig -31.45 % | 1 g-park 292.6 cm = 45.01 % (band <= 2) | linearity 2.18
+  arch ls4                       sailplane  semi 7.50 m | park-jig -0.88 % | 1 g-park 45.3 cm = 6.04 % (band <= 6) | linearity 1.84
+  arch da62                      cantilever semi 7.00 m | park-jig -0.65 % | 1 g-park 14.9 cm = 2.13 % (band <= 2) | linearity 1.84
+  arch twinBush                  braced     semi 8.00 m | park-jig -0.32 % | 1 g-park 5.6 cm = 0.70 % (band <= 1) | linearity 1.54
+  arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.8 cm = 0.50 % (band <= 1) | linearity 2.83
+  arch p38                       cantilever semi 5.50 m | park-jig -0.44 % | 1 g-park 7.5 cm = 1.36 % (band <= 2) | linearity 1.68
+  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 2.30
+  arch trimotor                  braced     semi 5.50 m | park-jig -0.36 % | 1 g-park 7.4 cm = 1.34 % (band <= 1) | linearity 1.72
+  arch fourEngine                braced     semi 5.50 m | park-jig -0.62 % | 1 g-park 7.5 cm = 1.36 % (band <= 1) | linearity 1.54
+  arch beaver                    braced     semi 7.30 m | park-jig -0.07 % | 1 g-park 4.5 cm = 0.61 % (band <= 1) | linearity 1.85
+  stock                          braced     semi 5.00 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.33 % (band <= 1) | linearity 1.78
+  KNOWN Super Petrel: 1 g - park 1.80 % of the semispan within the braced band (<= 1 %)  [baseline 1.790]
+  KNOWN arch tigermoth: linear: (2 g - park) / (1 g - park) 2.32 in [1.6, 2.3]  [baseline 2.321]
+  KNOWN arch pittsAlike: finite and settled (the tip's spread over the last second 3.9 mm)  [baseline 0.004]
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  KNOWN arch motorglider: 1 g - park 2.81 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.813]
+  KNOWN arch archaeopteryx: finite and settled (the tip's spread over the last second 400.8 mm)  [baseline 1.208]
+  KNOWN arch archaeopteryx: 1 g - park 45.01 % of the semispan within the cantilever band (<= 2 %)  [baseline 43.770]
+  KNOWN arch archaeopteryx: parked -31.45 % off the jig within half the band (1.00 %)  [baseline 31.568]
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 63.3 mm)  [baseline 0.063]
+  KNOWN arch ls4: 1 g - park 6.04 % of the semispan within the sailplane band (<= 6 %)  [baseline 6.038]
+  KNOWN arch da62: finite and settled (the tip's spread over the last second 13.7 mm)  [baseline 0.014]
+  KNOWN arch da62: 1 g - park 2.13 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.134]
+  KNOWN arch twinBush: linear: (2 g - park) / (1 g - park) 1.54 in [1.6, 2.3]  [baseline 1.542]
+  KNOWN arch skymaster: linear: (2 g - park) / (1 g - park) 2.83 in [1.6, 2.3]  [baseline 2.827]
+  KNOWN arch trimotor: 1 g - park 1.34 % of the semispan within the braced band (<= 1 %)  [baseline 1.338]
+  KNOWN arch fourEngine: finite and settled (the tip's spread over the last second 6.2 mm)  [baseline 0.006]
+  KNOWN arch fourEngine: 1 g - park 1.36 % of the semispan within the braced band (<= 1 %)  [baseline 1.356]
+  KNOWN arch fourEngine: parked -0.62 % off the jig within half the band (0.50 %)  [baseline 0.622]
+  KNOWN arch fourEngine: linear: (2 g - park) / (1 g - park) 1.54 in [1.6, 2.3]  [baseline 1.542]
+  CLEARED since the baseline (1): arch ls4|lin - run --rebase to drop them
+  39 wings measured, 19 findings: 18 known, 1 red
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  3 members switched off
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+  ok   SELFTEST: the planted defect is red on its band, its linearity and the lint
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+STOL      PASS   479.1 s
+PILOT     PASS   453.3 s  [3 shards]
+PILOTCANFLY PASS    40.7 s
+TAKEOFF   FAIL   529.0 s
+TAXICLEAR FAIL   732.0 s  [4 shards]
+UNIFY     FAIL  1416.9 s  [4 shards]
+PLAN      PASS   609.5 s
+NACELLE   PASS    91.9 s
+PROFILE   PASS   629.1 s
+ROLLSND   PASS   114.4 s
+PLANELISTS PASS     5.6 s
+REALBAND  FAIL   242.2 s
+TAILSKIN  PASS   192.7 s
+STICKERFIT PASS   250.6 s
+PILLAR    PASS   154.0 s
+QSCUT     PASS    13.6 s
+TIPROW    PASS     5.7 s
+PROPCLEAR PASS   508.0 s
+SIMWORKER PASS    91.3 s
+STRUTOPT  PASS     8.9 s
+SNOWFLY   PASS   356.0 s
+WHEELSIZE PASS    36.1 s
+ROUGHWHEEL PASS   102.1 s
+PLANEFICHE PASS    12.2 s
+WINGSTRUCT PASS     9.3 s
+POD       PASS   170.3 s
+STORY     PASS     4.3 s
+ROUTES    PASS     0.7 s
+TECH      PASS     1.9 s
+PRICE     PASS    20.9 s
+WEARTAB   PASS     4.5 s
+WEARPRICE PASS    63.1 s
+PROCURE   PASS   202.1 s
+SNAPSHOTS PASS     0.0 s
+PILOTS    PASS     0.5 s
+WINGFLEX  FAIL   451.8 s
+total           8004.3 s
+wall            6057.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

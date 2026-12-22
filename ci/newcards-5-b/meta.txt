@@ -1,0 +1,12 @@
+job: newcards-5-b
+ref: a1d3db5e0fd4491002b72180d56f2e19d9076650 (claude/newcards5-onmaster, test merge of 212015fd8 into master 8dec759d6)
+git rev-parse HEAD (worktree): a1d3db5e0fd4491002b72180d56f2e19d9076650
+HEAD check: MATCH
+build: node flyDiy/tools/build.js -> build exit 0 (built files not committed)
+nproc: 4
+start (UTC): Tue Dec 22 14:06:52 UTC 2026
+line 1 start: Tue Dec 22 14:07:17 UTC 2026
+line 1 end:   Tue Dec 22 15:48:29 UTC 2026
+line 1: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=PILLAR,PILOT,PILOTCANFLY,PILOTS,PLAN,PLANEFICHE,PLANELISTS,POD,PRICE,PROCURE,PROFILE,PROPCLEAR,QSCUT,ROLLSND,ROUGHWHEEL,ROUTES,SIMWORKER,SNAPSHOTS,SNOWFLY,STICKERFIT,STOL,STORY,STRUTOPT,TAILSKIN,TAXICLEAR,TECH,TIPROW,UNIFY,WEARPRICE,WEARTAB,WHEELSIZE,WINGFLEX,WINGSTRUCT,NACELLE,REALBAND,TAKEOFF
+line 2: node --max-old-space-size=4096 flyDiy/tools/_derived_check.js --planes 123,124
+line 2 start: Tue Dec 22 15:48:32 UTC 2026
