@@ -1,2 +1,5 @@
 build exit 0
 K1 exit 1
+K2 exit 1
+K3 exit 1
+END 0
