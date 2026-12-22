@@ -5218,7 +5218,7 @@ html.phone #phFlyOk:active { filter:brightness(.82); }
     </div>
   </aside>
 </div>
-<script>window.FLYDIY_BUILD='05c42ffc920d';window.FLYDIY_BUILD_DATE='2026-12-22T03:50:35.404Z';</script>
+<script>window.FLYDIY_BUILD='534d22f596e8';window.FLYDIY_BUILD_DATE='2026-12-22T05:49:49.102Z';</script>
 <script>
 // ===========================================================================
 // THE NAMES (G3240 NAMES, 2026-10-22; GAME-PLAN-2026-10-15 §R and §13). The user, 15 Oct: "Everything should have a
@@ -12621,7 +12621,7 @@ function simHostFetchAgain(F, S) {
 <script>
 (function () {
   window.FLYDIY_CAREER_WANT = function () { return /[?&](career|map|freight)=1(&|$)/.test(location.search || '') || window.FLYDIY_MODE === 'career'; };
-  var SRC = window.FLYDIY_CAREER_SRC = "career_core.965f04ea.js";
+  var SRC = window.FLYDIY_CAREER_SRC = "career_core.17fcaf6d.js";
   var mode = window.FLYDIY_WELCOME ? Promise.resolve(window.FLYDIY_WELCOME).then(null, function () {}) : Promise.resolve();
   var load = window.FLYDIY_CAREER_LOAD = mode.then(function () {
     if (!window.FLYDIY_CAREER_WANT()) return false;
@@ -13066,6 +13066,12 @@ function hyp2(x, y) {
 // reference. But the resolved spec carries the row (spec.pplant), and genCertKey, the bench's and the parked fleet's
 // fingerprints hash it: deleting them moved every certificate key (measured: the STOL Cub f801025a -> 217bc677). They
 // are dropped at the next GEN_CERT_V bump (a board item of its own), when every key moves anyway.
+// THE MASS CONVENTION (ENGINE ROWS, 22 Dec 2026, the user's ruling): a piston row's `mass` is the DRY ENGINE WITHOUT
+// its starter and WITHOUT its alternator / generator - those are the electrical ledger's own rows (60_gen_spec.js:
+// starter 3.5 / 4 / 15 kg, alternator or generator 0.9-15 kg, and their cables), so a row that carried them would weigh
+// them twice. Where a source weighs the engine WITH them (Lycoming's operator manuals: 'includes ... starter and
+// generator or alternator with mounting bracket'), the row takes them off and says how. Electric rows are MOTOR +
+// CONTROLLER (the ledger has no controller row); turbines the TCDS dry weight (the starter-generator is the airframe's).
 const POWERPLANTS = {
   a65_sensenich74: {
     price: 11000,   // PRICE-CAL: 9000 -> 11000 (shop overhaul $9.5-13k)
@@ -13089,9 +13095,13 @@ const POWERPLANTS = {
     engine: { name: 'P&W R-1830 Twin Wasp', mass: 750, powerW: 895000, aspiration: 'super', critAlt: 1500, family: 'four', cooling: 'air', layout: 'radial', rpm: 2700, gear: 1.78, cs: true },
     prop:   { name: 'Hamilton Standard 23E50', D: 3.4, Tstatic: 11000, kV2: 0.543 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 268 lb = 121.6 kg, EASA TCDS IM.E.032 (v), read as WITHOUT
+  // starter and alternator (d: Lycoming's sister sheets IM.E.097 / IM.E.027 say so in words, and this one prints the
+  // AEIO-360-A1E and IO-360-C1A 30-31 lb under Lycoming's manual 60297-12, whose weights include them; the L2A sits
+  // 10 lb under the manual's 278 lb). Was 138 kg.
   io360_mccauley: {
     price: 52000,   // PRICE-CAL: 38000 -> 52000 (overhaul / rebuilt exchange $48-56k)
-    engine: { name: 'Lycoming IO-360-L2A', mass: 138, powerW: 134000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    engine: { name: 'Lycoming IO-360-L2A', mass: 121.6, powerW: 134000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: 'McCauley 1C235 fixed-pitch', D: 1.93, Tstatic: 2290, kV2: 0.136 },
   },
   rotax277_pusher: {
@@ -13200,28 +13210,41 @@ const POWERPLANTS = {
     engine: { name: 'Rotax 582 + 2.62 red.', mass: 43, powerW: 48000, aspiration: 'na', family: 'two', cooling: 'liquid', rpm: 6500, gear: 2.62 },
     prop:   { name: 'IVO 3-pale 1.68 m', D: 1.68, Tstatic: 1168, kV2: 0.182 },
   },
+  // ENGINE ROWS (22 Dec 2026, the dry convention): 61 kg 'ramp weight' with exhaust, carburettor, starter motor, alternator
+  // and ignition (vc, Jabiru's installation and maintenance manuals, on manual mirrors) less the ledger's ultralight
+  // starter 3.5 kg and integrated generator 0.9 kg (60_gen_spec.js; no breakdown published, d) = 56.6 kg. Was 60 kg.
   jabiru2200_std: {
     price: 21800,   // PRICE-CAL: 15000 -> 21800 (the four-stroke median x1.45)
-    engine: { name: 'Jabiru 2200A', mass: 60, powerW: 63000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 3300 },
+    engine: { name: 'Jabiru 2200A', mass: 56.6, powerW: 63000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 3300 },
     prop:   { name: '2-pale bois 1.52 m', D: 1.52, Tstatic: 1242, kV2: 0.1269 },
   },
+  // ENGINE ROWS (22 Dec 2026, the dry convention): 55.4 kg with the 2.27 gearbox (v, flyrotax.com/products/912-ul-a-f),
+  // 57.1 kg with the overload clutch (vc, the 912 UL operator's manual: electric starter, carburettors, internal
+  // generator, ignition and oil tank in), less the ledger's Rotax-class starter 3.5 kg and integrated generator 0.9 kg (60_gen_spec.js; no breakdown
+  // published, d) = 52.7 kg. Was 58 kg.
   rotax912_warp: {
     price: 22000,   // PRICE-CAL: 18000 -> 22000 (new $20.6-23.7k)
-    engine: { name: 'Rotax 912 UL', mass: 58, powerW: 59600, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.27 },
+    engine: { name: 'Rotax 912 UL', mass: 52.7, powerW: 59600, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.27 },
     prop:   { name: 'Warp Drive 3-pale 1.73 m', D: 1.73, Tstatic: 1376, kV2: 0.193 },
   },
   // HULL-B49 (the user: "you may add the 912iS"): THE 100 hp 912 - the Super Petrel LS's engine. Rotax 912 iS Sport:
-  // 73.5 kW (100 hp) at 5 800 rpm, 1 352 cm3 (84 x 61 mm), fuel-injected, gearbox i = 2.43, 63.6 kg with its ECU and
-  // generator (flyrotax.com, as recalled - INFERRED to the 912 UL's scope). The prop is the 912 UL's Warp Drive at the
+  // 73.5 kW (100 hp) at 5 800 rpm, 1 352 cm3 (84 x 61 mm), fuel-injected, gearbox i = 2.43, 63.6 kg 'engine with
+  // propeller speed reduction gearbox i = 2,43 with overload clutch' (v, flyrotax.com/products/912-is-sport-isc-sport;
+  // the fuel pumps 1.6 kg and an external alternator listed apart), less the ledger's Rotax-class starter 3.5 kg and integrated generator 0.9 kg (60_gen_spec.js; no breakdown
+  // published, d) = 59.2 kg (ENGINE ROWS, 22 Dec
+  // 2026, the dry convention; was 63.6). The prop is the 912 UL's Warp Drive at the
   // new power through genPropSynth (the same call gives the UL row's 1376 / 0.193 exactly). Price: the ladder, +22 %
   rotax912is_warp: {
     price: 22000,
-    engine: { name: 'Rotax 912 iS', mass: 63.6, powerW: 73500, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.43 },
+    engine: { name: 'Rotax 912 iS', mass: 59.2, powerW: 73500, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.43 },
     prop:   { name: 'Warp Drive 3-pale 1.73 m', D: 1.73, Tstatic: 1583, kV2: 0.193 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 190 lb = 86.2 kg dry (v, FAA TCDS E-252 rev 34 and EASA
+  // IM.E.101), the C90's basis on the same sheets - without starter and generator (the C90-8F, built with neither, is
+  // only 4 lb lighter). Was 85 kg.
   o200_eprops: {
     price: 43000,   // PRICE-CAL: 24000 -> 43000 (rebuilt / new $40-47.5k)
-    engine: { name: 'Continental O-200-A', mass: 85, powerW: 74600, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2750 },
+    engine: { name: 'Continental O-200-A', mass: 86.2, powerW: 74600, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2750 },
     prop:   { name: 'E-Props Durandal carbone', D: 1.73, Tstatic: 1700, kV2: 0.177 },
   },
   // THE AMATEUR RADIALS (G157, the user: "More radial engines and inline for
@@ -13246,10 +13269,16 @@ const POWERPLANTS = {
     engine: { name: 'P&W R-985 Wasp Junior', mass: 290, powerW: 336000, aspiration: 'super', critAlt: 1500, family: 'four', cooling: 'air', layout: 'radial', rpm: 2300 },
     prop:   { name: 'Hamilton Standard 2B20', D: 2.59, Tstatic: 5408, kV2: 0.368 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026, re-read on the maker's page): the Scarlett 7U makes 124 bhp (91 kW) at 2 300 rpm,
+  // 103 bhp (75 kW) continuous at 2 000, direct drive, 92 x 102 mm, 4 740 cc, "complete dry weight 88 kg" (v,
+  // vernermotor.com/page1.html); the home page's 83 kg is taken as the dry engine without its starter and alternator (d:
+  // the 5 kg between them is the ledger's 4 kg starter and a small alternator; the dry convention). Was 78 kW / 78 kg /
+  // 2 400 rpm. The prop keeps the G157 rule (~18 N per kW:
+  // Tstatic and kV2 x 91/78, V0 unchanged).
   verner7u_wood: {
     price: 31900,   // PRICE-CAL: 22000 -> 31900 (the four-stroke median x1.45)
-    engine: { name: 'Verner Scarlett 7U', mass: 78, powerW: 78000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2400 },
-    prop:   { name: '2-pale bois 1.80 m', D: 1.80, Tstatic: 1400, kV2: 0.250 },
+    engine: { name: 'Verner Scarlett 7U', mass: 83, powerW: 91000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2300 },
+    prop:   { name: '2-pale bois 1.80 m', D: 1.80, Tstatic: 1633, kV2: 0.292 },
   },
   // NEW-SHAPES-1 (the user, 27 Oct: "you may build a new engine ... DO a new model yourself"): THE CLERGET 9B, the
   // Sopwith Camel's rotary - 130 hp (97 kW) at 1 250 rpm, direct drive, 173 kg, nine cylinders of 120 x 160 mm
@@ -13271,10 +13300,164 @@ const POWERPLANTS = {
     engine: { name: 'Rolls-Royce Merlin 66', mass: 744, powerW: 1283000, aspiration: 'super', critAlt: 1765, family: 'four', cooling: 'liquid', rpm: 3000, gear: 2.096 },
     prop:   { name: 'Rotol 4-blade 3.27 m', D: 3.27, Tstatic: 17131, kV2: 0.8032 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026): 150 hp (112 kW) at 3 600 rpm through a 3:2 planetary PSRU, prop 2 300-2 400
+  // take-off; 120 kg dry bare (v, rotecaerosport.com/r3600), the dry convention (the store page's "125 kg (275 lbs)
+  // includes bolt-on acc's" carries the starter and alternator the ledger weighs). Was 102 kg and gear 2 (the prop turned
+  // 1 800).
   rotec3600_std: {
     price: 43500,   // PRICE-CAL: 30000 -> 43500 (the four-stroke median x1.45)
-    engine: { name: 'Rotec R3600', mass: 102, powerW: 112000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 3600, gear: 2 },
+    engine: { name: 'Rotec R3600', mass: 120, powerW: 112000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 3600, gear: 1.5 },
     prop:   { name: '2-pale 1.95 m', D: 1.95, Tstatic: 1950, kV2: 0.240 },
+  },
+  // THE ENGINE ROWS (WS-426, 22 Dec 2026; the user's top-10 of the target study, "1 yes", 21 Dec): the engines the target
+  // planes fly that the catalogue lacked. Sources per row, marked (v) seen on a TCDS or the maker's page/manual, (vc) on a
+  // copy of a primary (a mirror of the TCDS or manual), (s) secondary only - FLAGGED, (d) derived as written, (k) memory.
+  // `mass` is DRY, WITHOUT starter and alternator/generator (the convention at the top of POWERPLANTS: those are the
+  // electrical ledger's). A TCDS 'without starter and alternator' figure is taken as it is; a Lycoming manual weight
+  // (which includes them, 60297-12 p.2-7) takes off 30 lb (d: the AEIO-360-A1E and IO-360-C1A's TCDS-to-manual gap); a
+  // source that weighs them in without a breakdown takes off the ledger's own rows (d). The props are genPropSynth's output (fm 0.477, +5.5 %/blade, propV0K 1.95) at a typical installation's
+  // diameter (k); they fly nothing (the build cuts its own), kept for the certificate keys. Prices: a public price where
+  // one exists, else the family's law (genEnginePrice: the four-stroke x1.45 / turbine x1.56 calibration), rounded.
+  // Research notes and every URL: D:/Dev/_tmp/engrows/research/ (the lane's), summarised in the lane file ENGINE-ROWS.md.
+  //
+  // the Rotax 912 ULS / S: 73.5 kW (100 PS) at 5 800 for 5 min, 69 kW continuous at 5 500; 84 x 61 mm, 1 352 cc; gear
+  // 2.4286; 58.3 kg with starter, internal generator, carburettors, oil tank and overload clutch, without muffler,
+  // airbox and radiator (v, EASA TCDS E.121 issue 17, the 912 S - the ULS is its uncertified twin, the same figures on
+  // flyrotax.com's datasheet, 56.6 kg + the 1.7 kg clutch), less the ledger's Rotax-class starter 3.5 kg and integrated
+  // generator 0.9 kg (d, no breakdown published) = 53.9 kg. $24 469 new (v, motive.aero)
+  rotax912uls_3blade: {
+    price: 24500,
+    engine: { name: 'Rotax 912 ULS', mass: 53.9, powerW: 73500, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.4286 },
+    prop:   { name: 'ground-adjustable 3-blade 1.73 m', D: 1.73, Tstatic: 1583, kV2: 0.193 },
+  },
+  // the Continental C85-12F: 85 hp (63.4 kW) at 2 575, take-off = continuous; 4.062 x 3.625 in; 181 lb = 82.1 kg without starter
+  // and generator (vc, FAA TCDS E-233 rev 18, a copy).
+  // Out of production: the law's price
+  c85_wood: {
+    price: 19200,
+    engine: { name: 'Continental C85-12F', mass: 82.1, powerW: 63400, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2575 },
+    prop:   { name: '2-blade wood 1.83 m', D: 1.83, Tstatic: 1411, kV2: 0.1839 },
+  },
+  // the Continental C90-12F: 95 hp (70.8 kW) at 2 625 take-off, 90 hp at 2 475 continuous; 4.0625 x 3.875 in, 201 cu in;
+  // 188 lb = 85.3 kg without starter and generator (v, FAA E-252 rev 34 and EASA IM.E.101 agree); 795 x 800 x 730 mm (v, IM.E.101)
+  c90_wood: {
+    price: 22100,
+    engine: { name: 'Continental C90-12F', mass: 85.3, powerW: 70800, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2625 },
+    prop:   { name: '2-blade wood 1.83 m', D: 1.83, Tstatic: 1519, kV2: 0.1839 },
+  },
+  // the Lycoming O-235-L2C (the Cessna 152's): 118 hp (88.0 kW) at 2 800 take-off, 115 hp at 2 700 continuous; 4.375 x
+  // 3.875 in; 248 lb WITH starter and generator (v, Lycoming manual 60297-9; FAA TCDS
+  // E-223 rev 19, a copy, 249 lb) - 30 lb (d) = 218 lb = 98.9 kg
+  o235_mccauley: {
+    price: 29300,
+    engine: { name: 'Lycoming O-235-L2C', mass: 98.9, powerW: 88000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2800 },
+    prop:   { name: '2-blade alloy 1.75 m', D: 1.75, Tstatic: 1705, kV2: 0.1682 },
+  },
+  // the Lycoming O-360-A4M: 180 hp (134.2 kW) at 2 700 (v, Lycoming SSP-110-3); 5.125 x 4.375 in; 295 lb with starter and
+  // alternator (v, Lycoming operator manual 60297-12 p.2-8, lycoming.com) - 30 lb (d) = 265 lb = 120.2 kg
+  o360_sensenich: {
+    price: 49300,
+    engine: { name: 'Lycoming O-360-A4M', mass: 120.2, powerW: 134200, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    prop:   { name: '2-blade alloy 1.88 m', D: 1.88, Tstatic: 2369, kV2: 0.1941 },
+  },
+  // the CubCrafters CC363i (the Carbon Cub EX-3 / FX-3's): 186 hp (138.7 kW), fuel injected, experimental; 272.1 lb =
+  // 123.4 kg, fixed-pitch build, no contents line (v, cubcrafters.com and its service instruction CK-SI003), taken as
+  // WITH starter and alternator (d: CubCrafters calls its CC340, 268.9 lb on the same sheet, 45 lb lighter than an O-320,
+  // which only fits the O-320's figure with starter and alternator) - 30 lb (d, the Lycoming family's; FLAGGED, its
+  // lighter starter unpublished) = 242.1 lb = 109.8 kg. Its rpm is
+  // not published: 2 700 (k, the O-360 family's rating), FLAGGED
+  cc363i_catto: {
+    price: 49800,
+    engine: { name: 'CubCrafters CC363i', mass: 109.8, powerW: 138700, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    prop:   { name: '2-blade composite 2.03 m', D: 2.03, Tstatic: 2549, kV2: 0.2263 },
+  },
+  // the Lycoming AEIO-360-A1E (the Extra 200's): 200 hp (149 kW) at 2 700 (v, EASA TCDS IM.E.032); 301 lb = 136.5 kg
+  // without starter and alternator (v, IM.E.032; Lycoming's manual 60297-21 prints 331 lb with them)
+  aeio360_mt3: {
+    price: 51100,
+    engine: { name: 'Lycoming AEIO-360-A1E', mass: 136.5, powerW: 149000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    prop:   { name: 'MT 3-blade 1.80 m', D: 1.80, Tstatic: 2603, kV2: 0.209 },
+  },
+  // the Lycoming IO-390-A3A6 (the RV-14's): 210 hp (157 kW) at 2 700; 5.319 x 4.375 in; 307 lb = 139.3 kg without
+  // starter and alternator (v, EASA TCDS IM.E.097); 780 x 492 x 870 mm (v)
+  io390_hartzell: {
+    price: 52000,
+    engine: { name: 'Lycoming IO-390-A3A6', mass: 139.3, powerW: 157000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    prop:   { name: '2-blade alloy 1.88 m', D: 1.88, Tstatic: 2630, kV2: 0.1941 },
+  },
+  // the Lycoming IO-540s, 5.125 x 4.375 in, 541.5 cu in (v, SSP-110-3 for the ratings; the weights from Lycoming's manual
+  // 60297-10, read on a ManualsLib copy (vc), WITH starter and alternator, - 30 lb (d), as the O-540-B2C5 row):
+  //   -AB1A5 (the Cessna 182S/T's): 230 hp (171.5 kW) at 2 400, 382 - 30 = 352 lb = 159.7 kg
+  //   -D4A5 (the RV-10's; the Panthera's -V4A5 the same 260 hp, 414 lb): 260 hp (193.9 kW) at 2 700, 412 - 30 = 382 lb =
+  //       173.3 kg
+  //   -K1B5 (the Wilga 2000's): 300 hp (223.7 kW) at 2 700, 469 - 30 = 439 lb = 199.1 kg
+  io540ab_hartzell3: {
+    price: 53700,
+    engine: { name: 'Lycoming IO-540-AB1A5', mass: 159.7, powerW: 171500, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2400 },
+    prop:   { name: '3-blade alloy 2.01 m', D: 2.01, Tstatic: 3077, kV2: 0.2606 },
+  },
+  io540d_hartzell3: {
+    price: 56000,
+    engine: { name: 'Lycoming IO-540-D4A5', mass: 173.3, powerW: 193900, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    prop:   { name: '3-blade alloy 2.03 m', D: 2.03, Tstatic: 3362, kV2: 0.2658 },
+  },
+  io540k_hartzell3: {
+    price: 58900,
+    engine: { name: 'Lycoming IO-540-K1B5', mass: 199.1, powerW: 223700, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    prop:   { name: '3-blade alloy 2.03 m', D: 2.03, Tstatic: 3698, kV2: 0.2658 },
+  },
+  // the aerobatic Lycomings (the Extras'): AEIO-540-L1B5, 300 hp (224 kW) at 2 700, 476 lb with starter and alternator
+  // (v, Lycoming's manual 60297-21; the rating also EASA TCDS A.362) - 30 lb (d) = 446 lb = 202.3 kg; AEIO-580-B1A, 315 hp
+  // (235 kW) at 2 700, 5.319 x 4.375 in, 446 lb = 202.3 kg without starter and alternator (v, EASA TCDS IM.E.027), 948 x 625 x 870 mm (v)
+  aeio540_mt3: {
+    price: 58900,
+    engine: { name: 'Lycoming AEIO-540-L1B5', mass: 202.3, powerW: 224000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    prop:   { name: 'MT 3-blade 2.00 m', D: 2.00, Tstatic: 3665, kV2: 0.258 },
+  },
+  aeio580_mt4: {
+    price: 59900,
+    engine: { name: 'Lycoming AEIO-580-B1A', mass: 202.3, powerW: 235000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    prop:   { name: 'MT 4-blade 1.90 m', D: 1.90, Tstatic: 3847, kV2: 0.2712 },
+  },
+  // the Continental IO-360 SIX (the Skymaster's -C, the Be-103's -ES): 210 hp (157 kW) at 2 800, take-off = continuous;
+  // 4.438 x 3.875 in, 360 cu in; 298 lb = 135.2 kg without starter and alternator (v, FAA TCDS E1CE rev 17 (vc) and EASA
+  // IM.E.005); 930 x 840 x 670 mm (v)
+  io360c_mccauley: {
+    price: 52000,
+    engine: { name: 'Continental IO-360-C', mass: 135.2, powerW: 157000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2800 },
+    prop:   { name: '2-blade alloy 1.93 m', D: 1.93, Tstatic: 2677, kV2: 0.2046 },
+  },
+  // THE RADIALS the targets fly:
+  // the Ivchenko AI-14RA (the Wilga 35/80's and the Gawron's): 260 bhp (193.9 kW) at 2 350 take-off, 220 bhp at 2 050
+  // continuous (v, EASA TCDS A.061, the Wilga). MASS AND GEAR (s), FLAGGED: 197 kg dry and a 0.787 reduction (Jane's
+  // 1982-83 via Wikipedia; no primary found). Its blower's rated altitude is not found: flown as sea-level rated ('na')
+  ai14ra_us122: {
+    price: 56000,
+    engine: { name: 'Ivchenko AI-14RA', mass: 197, powerW: 193900, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2350, gear: 1.2706 },
+    prop:   { name: '2-blade wood 2.65 m', D: 2.65, Tstatic: 3806, kV2: 0.3857 },
+  },
+  // the PZL ASz-62IR-16 (the Dromader's): 721 kW at 2 200 take-off, 605 kW at 2 100 continuous at 1 500 m, single-speed
+  // supercharger; 155.5 x 174.5 mm x 9, 29.87 L; reduction 0.687; 1 302 lb = 590.6 kg max dry; 1 328 mm long, 1 380 mm
+  // across (v, EASA TCDS E.140 and FAA TCDS E10NE). On the dry convention as printed: E10NE says 'Starter, aircraft
+  // accessories, propeller, and engine oil not included in engine weight'. The cap: below the R-1830 (DC-3 class)
+  asz62ir_aw4: {
+    price: 88700,
+    engine: { name: 'PZL ASz-62IR-16', mass: 590.6, powerW: 721000, aspiration: 'super', critAlt: 1500, family: 'four', cooling: 'air', layout: 'radial', rpm: 2200, gear: 1.4556 },
+    prop:   { name: '4-blade alloy 3.30 m', D: 3.30, Tstatic: 11737, kV2: 0.818 },
+  },
+  // the Warner radials (the Gee Bee Sportsters', the Fairchild 24's), seven cylinders, direct drive, dry WITHOUT starter
+  // and generator (the TCDSs list them as additions, NOTE 5), the dry convention as printed. Scarab (FAA TCDS E-2, a copy):
+  // 125 hp (93.2 kW) at 2 050, 4.25 x 4.25 in, 292 lb = 132.4 kg with magnetos; Super Scarab 165 (FAA TCDS E-214, a copy):
+  // 175 hp (130.5 kW) at 2 250 take-off, 165 hp at 2 100 continuous, 4.625 x 4.25 in, 500 cu in, 341 lb = 154.7 kg
+  scarab_wood: {
+    price: 31600,
+    engine: { name: 'Warner Scarab', mass: 132.4, powerW: 93200, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2050 },
+    prop:   { name: '2-blade wood 2.13 m', D: 2.13, Tstatic: 2019, kV2: 0.2492 },
+  },
+  superscarab165_wood: {
+    price: 48800,
+    engine: { name: 'Warner Super Scarab 165', mass: 154.7, powerW: 130500, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2250 },
+    prop:   { name: '2-blade wood 2.29 m', D: 2.29, Tstatic: 2652, kV2: 0.288 },
   },
   // THE AMATEUR IN-LINES (G165, the other half of the user's "more radial
   // engines and inline for small planes"). G157 added the radials and held
@@ -13334,30 +13517,45 @@ const POWERPLANTS = {
   // The blown ones say so and carry their critical altitude.
   //
   // THE FLATS: 100 -> 150 -> 180 -> 235 -> 310 -> 400 hp
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 268 lb with starter and alternator (v, Lycoming O-320
+  // operator manual 'Detail weights', which says it includes them) - 30 lb (d: the AEIO-360 and IO-360-C1A's TCDS-to-manual
+  // gap) = 238 lb = 108.0 kg. Was 122 kg (the manual's figure).
   o320_mccauley: {
     price: 52000,   // PRICE-CAL: 28000 -> 52000 (overhaul exchange $48-56k)
-    engine: { name: 'Lycoming O-320-E2D', mass: 122, powerW: 112000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    engine: { name: 'Lycoming O-320-E2D', mass: 108.0, powerW: 112000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: '2-blade alloy 1.93 m', D: 1.93, Tstatic: 2137, kV2: 0.2046 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 402 lb for the O-540-B2C5 / -E4A5, Lycoming's operator manual
+  // 60297-10 weight table (vc, a ManualsLib copy, p.22), WITH starter and alternator (Lycoming's manuals say so: 60297-12
+  // p.2-7), - 30 lb (d: the AEIO-360 and IO-360-C1A's TCDS-to-manual gap) = 372 lb = 168.7 kg. Was 176 kg.
   o540_hartzell: {
     price: 64000,   // PRICE-CAL: 38000 -> 64000 (overhaul exchange $61-67k)
-    engine: { name: 'Lycoming O-540-B2C5', mass: 176, powerW: 175000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2575 },
+    engine: { name: 'Lycoming O-540-B2C5', mass: 168.7, powerW: 175000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2575 },
     prop:   { name: '2-blade alloy 2.13 m', D: 2.13, Tstatic: 3073, kV2: 0.2492 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 428.97 lb = 194.6 kg, 'weight without starter and alternator'
+  // (v, EASA TCDS IM.E.100). Was 195 kg.
   io550_hartzell3: {
     price: 60900,   // PRICE-CAL: 42000 -> 60900 (the four-stroke median x1.45)
-    engine: { name: 'Continental IO-550-N', mass: 195, powerW: 231000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    engine: { name: 'Continental IO-550-N', mass: 194.6, powerW: 231000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: '3-blade alloy 1.98 m', D: 1.98, Tstatic: 3716, kV2: 0.2528 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 601 lb, A1A / A1B, including the starter, the alternator, the
+  // injection, magnetos, harness, plugs and baffles (v, Lycoming IO-720 operator manual 60297-19, 'Detail weights',
+  // lycoming.com), - 30 lb (d: the AEIO-360 and IO-360-C1A's TCDS-to-manual gap) = 571 lb = 259.0 kg. Was 257 kg.
   io720_hartzell3: {
     price: 65300,   // PRICE-CAL: 45000 -> 65300 (the four-stroke median x1.45)
-    engine: { name: 'Lycoming IO-720-A1A', mass: 257, powerW: 298000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2650 },
+    engine: { name: 'Lycoming IO-720-A1A', mass: 259.0, powerW: 298000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2650 },
     prop:   { name: '3-blade alloy 2.03 m', D: 2.03, Tstatic: 4477, kV2: 0.2658 },
   },
-  // the amateur turbo (the 912's blown sibling): 'turbo', held to 4 600 m
+  // the amateur turbo (the 912's blown sibling): 'turbo', held to 4 600 m. ENGINE ROWS (22 Dec 2026, the dry convention):
+  // 82.2 kg 'engine with propeller speed reduction gearbox i = 2,54 with overload clutch, turbocharger, intercooler,
+  // exhaust system' (v, flyrotax.com/products/915-is-a-isc-a; an older brochure's 84 kg added the ECU and injection) less
+  // the ledger's Rotax-class starter 3.5 kg and integrated generator 0.9 kg (60_gen_spec.js; no breakdown
+  // published, d) = 77.8 kg. Was 84 kg.
   rotax915_carbon: {
     price: 51600,   // PRICE-CAL: 34000 -> 51600 (new $48.5-55k)
-    engine: { name: 'Rotax 915 iS', mass: 84, powerW: 105000, aspiration: 'turbo', critAlt: 4600, family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.54 },
+    engine: { name: 'Rotax 915 iS', mass: 77.8, powerW: 105000, aspiration: 'turbo', critAlt: 4600, family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.54 },
     prop:   { name: '3-blade carbon 1.80 m', D: 1.80, Tstatic: 2061, kV2: 0.2090 },
   },
   // THE 915's BIG BROTHER (FLAGSHIP, the user 2 Nov: "add the 916 iS engine row" - four aboard on floats wanted more
@@ -13369,9 +13567,12 @@ const POWERPLANTS = {
   // (10-20 % under the 915's at the same continuous power, the same page) is not a row: the family's SFC law reads
   // 'four' for both. The prop is genPropSynth's at 1.80 m, 3 carbon blades, standard pitch, 117 kW (the 915's row
   // through the same call gives its 2061 / 0.2090 exactly). Price: the game's ladder, the 915's +12 % with the power.
+  // ENGINE ROWS (22 Dec 2026, the dry convention): 85.8 kg, the same scope as the 915's 82.2 (v, flyrotax.com/products/
+  // 916-is-c), less the ledger's Rotax-class starter 3.5 kg and integrated generator 0.9 kg (60_gen_spec.js; no breakdown
+  // published, d) = 81.4 kg. Was 85.8 kg.
   rotax916_carbon: {
     price: 55300,   // PRICE-CAL: 38000 -> 55300 (new $51-60k)
-    engine: { name: 'Rotax 916 iS', mass: 85.8, powerW: 117000, aspiration: 'turbo', critAlt: 4600, family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.54 },
+    engine: { name: 'Rotax 916 iS', mass: 81.4, powerW: 117000, aspiration: 'turbo', critAlt: 4600, family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.54 },
     prop:   { name: '3-blade carbon 1.80 m', D: 1.80, Tstatic: 2216, kV2: 0.2090 },
   },
   // THE IN-LINE'S CEILING: the inverted six of the PT-19 trainer
@@ -13413,10 +13614,16 @@ const POWERPLANTS = {
   },
   // the electric ladder's missing rung: the 268 was one of the five motors
   // the electric mass law was fitted on and had no row of its own
+  // ENGINE ROWS (WS-425, 22 Dec 2026, datasheet v1.7 C, emrax.com): continuous S1 by cooling AC 64 / LC 91 / CC 101 kW
+  // (medium voltage; HV 58 / 82 / 90), 210 kW peak, 21.4 kg air-cooled (21.9 CC, 22.3 LC) (v). The row and its preset
+  // are AIR-cooled (no coolant loop in the mass, the preset draws no liquid), so AC: 64 kW. Mass = motor 21.4 + an
+  // Emsiso W90 controller 5.0 kg (LC/AC, 470 V class: EMRAX's recommended-controller list v1.4, 10 Apr 2026) = 26.4 kg,
+  // the electric convention below (motor + controller). Was 107 kW / 20.3 kg (an old datasheet, the motor alone).
+  // The prop stays on its curve (Tstatic x (64/107)^(2/3); kV2 unchanged through propV0K).
   emrax268_carbon: {
     price: 32000,
-    engine: { name: 'EMRAX 268 / 107 kW', mass: 20.3, powerW: 107000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2400 },
-    prop:   { name: '3-blade carbon 1.90 m', D: 1.90, Tstatic: 2164, kV2: 0.2328 },
+    engine: { name: 'EMRAX 268 / 64 kW', mass: 26.4, powerW: 64000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2400 },
+    prop:   { name: '3-blade carbon 1.90 m', D: 1.90, Tstatic: 1536, kV2: 0.2328 },
   },
   outrunner2212_9x47: {
     price: 25,
@@ -13478,10 +13685,14 @@ const POWERPLANTS = {
     engine: { name: 'FES sustainer 22 kW', mass: 9.0, powerW: 22000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 4500 },
     prop:   { name: 'lames repliables 1.00 m', D: 1.00, Tstatic: 466, kV2: 0.0549 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026, datasheet v1.7, emrax.com): continuous S1 AC 48 / LC 68 / CC 75 kW, 124 kW peak at
+  // 5 500 rpm, 12.9 kg air-cooled (13.2 CC, 13.5 LC) (v). Air-cooled as the row and its preset are: 48 kW; mass = motor
+  // 12.9 + the Emsiso W90 controller 5.0 kg (EMRAX's list v1.4) = 17.9 kg. Was 55 kW / 19.5 kg (the 2015 figures).
+  // The prop stays on its curve (Tstatic x (48/55)^(2/3); kV2 unchanged).
   emrax228_3blade: {
     price: 11000,
-    engine: { name: 'EMRAX 228 / 55 kW', mass: 19.5, powerW: 55000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2400 },
-    prop:   { name: '3-pale composite 1.65 m', D: 1.65, Tstatic: 1264, kV2: 0.1756 },
+    engine: { name: 'EMRAX 228 / 48 kW', mass: 17.9, powerW: 48000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2400 },
+    prop:   { name: '3-pale composite 1.65 m', D: 1.65, Tstatic: 1154, kV2: 0.1756 },
   },
   // ELECTRIC-TRAINER (18 Nov; the user: "the radiators, the pumps, the coolant, everything, the cabling ... should just be
   // part of the engine"; "we have to modify the existing E811"): the E-811 AS INSTALLED - motor 23 kg + H300C controller
@@ -13493,6 +13704,11 @@ const POWERPLANTS = {
     engine: { name: 'Pipistrel E-811 (certified)', mass: 53.0, powerW: 57600, aspiration: 'electric', family: 'electric', cooling: 'liquid', rpm: 2500 },
     prop:   { name: 'composite fixe 1.64 m', D: 1.64, Tstatic: 1231, kV2: 0.1477 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026): CHECKED, UNCHANGED. Siemens: "a weight of just 50 kilograms, delivers a continuous
+  // output of about 260 kilowatts" at 2 500 rpm, direct drive (v, Siemens press releases 24 Mar 2015 and 4 Jul 2016) - the
+  // MOTOR. The row is motor + controller (the convention below); Siemens never published its inverter, so the 18 kg is
+  // (d): the 500 A / 540-580 V controller class (Cascadia CM350DZ, 17.4 kg, EMRAX's list v1.4). No maker today: Rolls-
+  // Royce closed the ex-Siemens eAircraft unit in 2024.
   sp260d_class: {
     price: 90000,
     engine: { name: 'SP260D-class 260 kW', mass: 68.0, powerW: 260000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2500 },
@@ -13540,6 +13756,39 @@ const POWERPLANTS = {
     price: 410000,   // P&WC flat rate $372-450k (2026), the middle as the -114A / -34 rows take theirs
     engine: { name: 'P&W PT6A-27', mass: 149, powerW: 410135, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.236, length: 1.57, rpm: 2200, cs: true },
     prop:   { name: 'Hartzell 3-blade 2.54 m', D: 2.54, Tstatic: 6432, kV2: 0.4161 },
+  },
+  // THE SMALL PT6As the targets fly (WS-426, 22 Dec 2026; the conventions in the engine-rows block above): each row is
+  // the ENGINE's certified take-off rating; `flatK` (d) from the TCDS's flat-rating corner, the inlet temperature the
+  // rating holds to at sea level: 05_atmos flies min(1, flatK x sigma), so flatK = (273.15 + T) / 288.15 (no TCDS states a
+  // thermodynamic shp). Dry weights as the TCDS defines them (basic engine with fuel and ignition systems).
+  // (The turbines' basis is the TCDS dry weight, as the PT6A-27/-34/-114A rows': the starter-generator is the airframe's.)
+  //   -20 (Twin Otter 100/200, Turbo Beaver): 550 shp (410.1 kW) / 579 eshp at 2 200 prop rpm, flat to 21.1 C; 286 lb =
+  //       129.7 kg without the governor; 1 572 mm long (vc, FAA TCDS E4EA rev 26, a copy). Price on request: the law
+  //   -135A (Dornier Seastar / ORCA, which derate it to 650 shp): 750 shp (559 kW) at 1 900, flat to 33.9 C; 157 kg;
+  //       1 572 mm (v, EASA TCDS IM.E.094). P&WC flat-rate overhaul $386 000 (v, 2027 pricing)
+  //   -140 (Grand Caravan EX): 867 shp (647 kW) at 1 900, flat to 39 C for take-off; 189 kg; 1 629 mm (v, IM.E.094; the
+  //       Caravan's IM.A.226). P&WC overhaul programme $646 000 (v)
+  //   -25C (PZL-130 Orlik TC-II): 750 shp (559.3 kW) at 2 200, flat to 30.6 C; 355 lb = 161.0 kg with the governor;
+  //       1 598 mm (vc, E4EA). Price on request: the law
+  pt6a20_hartzell3: {
+    price: 291900,
+    engine: { name: 'P&W PT6A-20', mass: 129.7, powerW: 410100, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.021, length: 1.572, rpm: 2200, cs: true },
+    prop:   { name: 'Hartzell 3-blade 2.59 m', D: 2.59, Tstatic: 6516, kV2: 0.4326 },
+  },
+  pt6a135a_hartzell3: {
+    price: 386000,
+    engine: { name: 'P&W PT6A-135A', mass: 157, powerW: 559000, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.066, length: 1.572, rpm: 1900, cs: true },
+    prop:   { name: 'Hartzell 3-blade 2.36 m', D: 2.36, Tstatic: 7529, kV2: 0.3592 },
+  },
+  pt6a140_hartzell3: {
+    price: 646000,
+    engine: { name: 'P&W PT6A-140', mass: 189, powerW: 647000, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.083, length: 1.629, rpm: 1900, cs: true },
+    prop:   { name: 'Hartzell 3-blade 2.69 m', D: 2.69, Tstatic: 9057, kV2: 0.4667 },
+  },
+  pt6a25c_hartzell3: {
+    price: 410700,
+    engine: { name: 'P&W PT6A-25C', mass: 161.0, powerW: 559300, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.054, length: 1.598, rpm: 2200, cs: true },
+    prop:   { name: 'Hartzell 3-blade 2.44 m', D: 2.44, Tstatic: 7701, kV2: 0.384 },
   },
 };
 // ============================================================
@@ -13742,6 +13991,11 @@ const GEN_ENG_CG = {
   sp260d_class: 0.31, emrax268_carbon: 0.14,
   pt6a114a_hartzell3: 0.63, pt6a34_hartzell4: 0.65, pt6a42_hartzell4: 0.71, pt6a27_hartzell3: 0.61,   // (the -27: measured on its preset, 0.606 - GATE ENGID's bench)
   pt6a60a_hartzell4: 0.78,
+  // ENGINE ROWS (WS-426, 22 Dec 2026): the new presets' bench cgZ (GATE ENGID 10, measured on the box 21 Dec 22:01)
+  rotax912uls_3blade: 0.24, c85_wood: 0.21, c90_wood: 0.21, o235_mccauley: 0.22, o360_sensenich: 0.24, cc363i_catto: 0.24,
+  aeio360_mt3: 0.24, io390_hartzell: 0.25, io540ab_hartzell3: 0.33, io540d_hartzell3: 0.33, io540k_hartzell3: 0.33,
+  aeio540_mt3: 0.33, aeio580_mt4: 0.34, io360c_mccauley: 0.30, ai14ra_us122: 0.14, asz62ir_aw4: 0.17, scarab_wood: 0.14,
+  superscarab165_wood: 0.14, pt6a20_hartzell3: 0.59, pt6a135a_hartzell3: 0.62, pt6a140_hartzell3: 0.67, pt6a25c_hartzell3: 0.63,
   outrunner3548_12x6: null,
 };
 // THE SAME ENGINE UNDER ANOTHER KEY (2026-11-12). The per-key tables (GEN_ENG_CG
@@ -38943,6 +39197,11 @@ const GEN_DRIVE = {
     r1830_hs23e50: { cyl: 14 }, r985_hs2b20: { cyl: 9 }, r1340_hs12d40: { cyl: 9 }, r755_hs2b: { cyl: 7 }, w670_hs2b: { cyl: 7 },
     m14p_v530: { cyl: 9 }, verner7u_wood: { cyl: 7 }, rotec3600_std: { cyl: 9 }, clerget9b_wood: { cyl: 9 },
     merlin66_rotol4: { cyl: 12 },
+    // ENGINE ROWS (WS-426, 22 Dec 2026): the top-10 rows (00_registry.js)
+    rotax912uls_3blade: { cyl: 4 }, c85_wood: { cyl: 4 }, c90_wood: { cyl: 4 }, o235_mccauley: { cyl: 4 }, o360_sensenich: { cyl: 4 },
+    cc363i_catto: { cyl: 4 }, aeio360_mt3: { cyl: 4 }, io390_hartzell: { cyl: 4 }, io540ab_hartzell3: { cyl: 6 }, io540d_hartzell3: { cyl: 6 },
+    io540k_hartzell3: { cyl: 6 }, aeio540_mt3: { cyl: 6 }, aeio580_mt4: { cyl: 6 }, io360c_mccauley: { cyl: 6 },
+    ai14ra_us122: { cyl: 9 }, asz62ir_aw4: { cyl: 9 }, scarab_wood: { cyl: 7 }, superscarab165_wood: { cyl: 7 },
   },
   famCyl: { four: 4, two: 2 },        // a custom engine's count when the row says nothing (a radial: 7)
   // OVERSPEED: the bands on the ratio engine rpm / max (SB 369 as recalled), the filter (s), the failure dose (a GAME
@@ -77689,7 +77948,7 @@ if (typeof module !== 'undefined' && typeof require === 'function' && typeof __f
 })();
 </script>
 <script type="text/x-flydiy">window.BOOT&&BOOT.phase('core','reading the model')</script>
-<script type="text/x-flydiy">window.FLYDIY_CORE_SHA='ea7daad89960';window.FLYDIY_BUILD='05c42ffc920d';window.FLYDIY_AUDIO_SRC={"engine_worklet":"src/viewer/audio/engine_worklet.js?v=26807db6","prop_worklet":"src/viewer/audio/prop_worklet.js?v=48283511","airframe_worklet":"src/viewer/audio/airframe_worklet.js?v=d627c4b0"};window.FLYDIY_MUSIC=[{"id":"fma238392","file":"media/audio/music/holiznacc0_yet_again.ae80f04f.mp3","title":"Yet Again","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/yet-again-lofi-peaceful/","station":"lofi","contexts":["garage","welcome"],"lufs":-16,"durationS":135.9},{"id":"fma275835","file":"media/audio/music/holiznacc0_break_from_reality.6cd41edd.mp3","title":"Break From Reality","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/break-from-reality-lofi-peaceful-mp3/","station":"lofi","contexts":["garage","welcome","cruise"],"lufs":-16,"durationS":207},{"id":"fma275843","file":"media/audio/music/holiznacc0_the_best_of_times.4c1984ae.mp3","title":"The Best Of Times","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/the-best-of-times-lofi-relaxing-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":168},{"id":"fma267057","file":"media/audio/music/holiznacc0_faded_in_the_sunlight.4ce1349b.mp3","title":"Faded in the Sunlight","artist":"HoliznaCC0","album":"Summer Air ( Lo-fi )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/summer-air-lo-fi/faded-in-the-sunlight/","station":"lofi","contexts":["garage","welcome"],"lufs":-17.2,"durationS":178.2},{"id":"fma265836","file":"media/audio/music/holiznacc0_peaceful_drift.55118944.mp3","title":"Peaceful Drift","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/","station":"lofi","contexts":["garage"],"lufs":-17.4,"durationS":128.3},{"id":"fma265847","file":"media/audio/music/holiznacc0_ease_into_night.32448511.mp3","title":"Ease into Night","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ease-into-night-lofi-relax-chill/","station":"lofi","contexts":["garage"],"lufs":-17.9,"durationS":151.8},{"id":"fma268742","file":"media/audio/music/holiznacc0_washed_up.eca2e877.mp3","title":"Washed Up","artist":"HoliznaCC0","album":"OCEAN MEMORY ( Lo-fi Chill )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/ocean-memory-lo-fi-chill/washed-up/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":234.6},{"id":"fma275832","file":"media/audio/music/holiznacc0_down_time.c1f35243.mp3","title":"Down Time","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/down-time-lofi-peaceful-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":130.3},{"id":"fma275836","file":"media/audio/music/holiznacc0_ocean_breeze.1c28251e.mp3","title":"Ocean Breeze","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ocean-breeze-lofi-ukulele-peaceful-mp3/","station":"lofi","contexts":["garage","cruise"],"lufs":-16,"durationS":197.6},{"id":"fma164357","file":"media/audio/music/loyalty_freak_music_traveling_in_your_mind.993d471f.mp3","title":"Traveling in your mind","artist":"Loyalty Freak Music","album":"TO CHILL AND STAY AWAKE","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/TO_CHILL_AND_STAY_AWAKE/Loyalty_Freak_Music_-_TO_CHILL_AND_STAY_AWAKE_-_05_Traveling_in_your_mind/","station":"lofi","contexts":["cruise","welcome","garage"],"lufs":-18.2,"durationS":236.6},{"id":"fma171982","file":"media/audio/music/loyalty_freak_music_beach.b048753f.mp3","title":"Beach","artist":"Loyalty Freak Music","album":"MELODIES WITH A BEAT","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/MELODIES_WITH_A_BEAT/Loyalty_Freak_Music_-_MELODIES_WITH_A_BEAT_-_08_Beach/","station":"lofi","contexts":["garage"],"lufs":-17.3,"durationS":161},{"id":"fma279362","file":"media/audio/music/holiznacc0_kodama.566d47aa.mp3","title":"Kodama","artist":"HoliznaCC0","album":"Nature Spirit","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/nature-spirit/kodama/","station":"jazz","contexts":["garage"],"lufs":-18.7,"durationS":150.7},{"id":"fma278622","file":"media/audio/music/ketsa_as_above_so_below.89e379ac.mp3","title":"As Above So Below","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/as-above-so-below-1/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":233.4},{"id":"fma279012","file":"media/audio/music/ketsa_time_runs_like_the_thames.6ff984d7.mp3","title":"Time Runs Like The Thames","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/vintage-modernity/time-runs-like-the-thames/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":274},{"id":"fmaia_shreveport_stomp","file":"media/audio/music/jelly_roll_morton_shreveport_stomp.e54398f1.mp3","title":"Shreveport Stomp","artist":"Jelly Roll Morton","album":"1924","licence":"Public domain","source":"https://archive.org/details/shreveport-stomp-jelly-roll-morton-1924","station":"jazz","contexts":["garage"],"lufs":-21,"durationS":171},{"id":"fmaia_wolverine_blues","file":"media/audio/music/benson_orchestra_of_chicago_jelly_roll_morton_wolverine_blues.1d938bf6.mp3","title":"Wolverine Blues","artist":"Benson Orchestra of Chicago (Jelly Roll Morton)","album":"1923, Library of Congress National Jukebox","licence":"Public domain","source":"https://archive.org/details/loc-jukebox-67806-wolverine-blues","station":"jazz","contexts":["garage"],"lufs":-17.5,"durationS":184.8},{"id":"fma278664","file":"media/audio/music/tommaso_croce_generic_sloppy_dub.9cc4f5ec.mp3","title":"Generic Sloppy Dub","artist":"Tommaso Croce","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Dilating_Times/backwards/generic-sloppy-dub/","station":"dubambient","contexts":["garage","cruise"],"lufs":-17.4,"durationS":316.7},{"id":"fma278757","file":"media/audio/music/1000_handz_greenery.6b82d1b4.mp3","title":"Greenery","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/greenery/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":209.4},{"id":"fma278845","file":"media/audio/music/guided_levitation_return_to_our_home.763873e2.mp3","title":"Return To Our Home","artist":"Guided Levitation","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/guided-levitation/eternal/return-to-our-home/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":430.2},{"id":"fma279307","file":"media/audio/music/matthew_c_wright_calming_royalty_free_piano_a_season_of_change.1228ba10.mp3","title":"Calming Royalty Free Piano - \"A Season of Change\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/calming-royalty-free-piano-a-season-of-change/","station":"classical","contexts":["garage","welcome"],"lufs":-17.6,"durationS":151},{"id":"fma279308","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_autumn_sunshine.cfc128af.mp3","title":"Gentle Royalty Free Piano - \"Autumn Sunshine\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-autumn-sunshine/","station":"classical","contexts":["garage","welcome"],"lufs":-18.7,"durationS":186.2},{"id":"fma279304","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_rustling.3ea1a7a8.mp3","title":"Gentle Royalty Free Piano - \"Rustling\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-rustling/","station":"classical","contexts":["garage","welcome"],"lufs":-17,"durationS":161.1},{"id":"fmaia_goldberg_14","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_13.e46289fd.mp3","title":"Goldberg Variations, BWV 988: Variatio 13","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":254.5},{"id":"fmaia_goldberg_20","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_19.024a83f6.mp3","title":"Goldberg Variations, BWV 988: Variatio 19","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.2,"durationS":85},{"id":"fmaia_goldberg_25","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_24_canone_a.38d27e77.mp3","title":"Goldberg Variations, BWV 988: Variatio 24, Canone all'Ottava","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.4,"durationS":165.5},{"id":"fmaia_goldberg_27","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_26.cb2b4f50.mp3","title":"Goldberg Variations, BWV 988: Variatio 26","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16,"durationS":122.8},{"id":"fmaia_goldberg_31","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria_da_capo.b65c85c5.mp3","title":"Goldberg Variations, BWV 988: Aria da capo","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":170.1},{"id":"fmaia_goldberg_01","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria.8a525c07.mp3","title":"Goldberg Variations, BWV 988: Aria","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-19.6,"durationS":299.5},{"id":"fma278391","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_i_m_callin_late.73576f4b.mp3","title":"Peaceful Royalty Free Guitar - \"I'm Callin' Late\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-im-callin-late/","station":"roots","contexts":["garage","cruise"],"lufs":-19.2,"durationS":138.8},{"id":"fma279039","file":"media/audio/music/mr_smith_ranchero.03b7fda8.mp3","title":"Ranchero","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/synchromatic/ranchero/","station":"roots","contexts":["garage","cruise"],"lufs":-16.5,"durationS":114.2},{"id":"fma278388","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_a_cloudy_life.5400048e.mp3","title":"Calming Royalty Free Guitar - \"A Cloudy Life\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-a-cloudy-life/","station":"roots","contexts":["garage"],"lufs":-19,"durationS":170.8},{"id":"fma237449","file":"media/audio/music/mr_smith_ships.d2277b62.mp3","title":"Ships","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/ships/","station":"roots","contexts":["garage","cruise"],"lufs":-16.6,"durationS":82.1},{"id":"fma248055","file":"media/audio/music/mr_smith_quidi_vidi.94325e9a.mp3","title":"Quidi Vidi","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/quidi-vidi/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.9},{"id":"fma248226","file":"media/audio/music/mr_smith_in_the_mist.4ca7d4da.mp3","title":"In the Mist","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/in-the-mist/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":54.7},{"id":"fma256748","file":"media/audio/music/maarten_schellekens_whispers_of_the_glen.a0af8efe.mp3","title":"Whispers of the Glen","artist":"Maarten Schellekens","album":null,"licence":"CC0","source":"https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/whispers-of-the-glen/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":161.6},{"id":"fma273704p1","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_1.cc7cdbdd.mp3","title":"Ghostman Blues, part 1","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":161},{"id":"fma273704p3","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_3.0ee810e4.mp3","title":"Ghostman Blues, part 3","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16.1,"durationS":178.9},{"id":"fma271999p2","file":"media/audio/music/daniel_william_lawrence_a_land_of_corn_and_wine_part_2.1a3e2a6e.mp3","title":"A Land of Corn and Wine, part 2","artist":"Daniel William Lawrence","album":"A Land of Corn and Wine","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/a-land-of-corn-and-wine/a-land-of-corn-and-wine-traditional-instrumental-blues-full-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":355.7},{"id":"fma277192","file":"media/audio/music/ketsa_time_falls_like_autumn_leaves.0b326725.mp3","title":"Time falls like Autumn Leaves","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/time-falls-like-autumn-leaves/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":159.7},{"id":"fma279132","file":"media/audio/music/1000_handz_neighbor.194f378e.mp3","title":"Neighbor","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/neighbor/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":129.9},{"id":"fma279302","file":"media/audio/music/1000_handz_busted_tape.8ac88609.mp3","title":"Busted Tape","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/busted-tape/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":66},{"id":"fma277908","file":"media/audio/music/pamela_yuen_beloved.95635664.mp3","title":"Beloved","artist":"Pamela Yuen","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/pamela-yuen/ambient-music-1/beloved-1/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":211.7},{"id":"fma233918","file":"media/audio/music/mr_smith_the_newfie.010088ef.mp3","title":"The Newfie","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/the-newfie/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":87.3},{"id":"fma237242","file":"media/audio/music/mr_smith_da_rock.f15eeafe.mp3","title":"Da Rock","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/da-rock/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":119},{"id":"fma237915","file":"media/audio/music/mr_smith_nfld.ba344a97.mp3","title":"NFLD","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/nfld/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":105.5},{"id":"fma246044","file":"media/audio/music/mr_smith_the_newfie_pt_2.6d0e2be2.mp3","title":"The Newfie Pt 2","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/the-newfie-pt-2/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":85.4},{"id":"fma250186","file":"media/audio/music/mr_smith_sun_glitter.0a050709.mp3","title":"Sun Glitter","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/sun-glitter/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.5},{"id":"fma252236","file":"media/audio/music/mr_smith_birchy_nap.e91e17e6.mp3","title":"Birchy Nap","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/birchy-nap/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":55.2},{"id":"fma278389","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_brown_hair_and_chacos.53071383.mp3","title":"Quiet Royalty Free Guitar - \"Brown Hair and Chacos\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-brown-hair-and-chacos/","station":"roots","contexts":["garage","cruise"],"lufs":-18.5,"durationS":151},{"id":"fma278390","file":"media/audio/music/matthew_c_wright_slow_royalty_free_guitar_how_about_forever.19ea0bdb.mp3","title":"Slow Royalty Free Guitar - \"How About Forever\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/slow-royalty-free-guitar-how-about-forever/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":189.2},{"id":"fma278392","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_just_a_flight_away.b39b38a7.mp3","title":"Relaxing Royalty Free Guitar - \"Just a Flight Away\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-just-a-flight-away/","station":"roots","contexts":["garage","cruise"],"lufs":-17.9,"durationS":124.3},{"id":"fma278394","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_montana.ac8ceebf.mp3","title":"Peaceful Royalty Free Guitar - \"Montana\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-montana/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":156},{"id":"fma278395","file":"media/audio/music/matthew_c_wright_soothing_royalty_free_guitar_old_steel.a75dce3f.mp3","title":"Soothing Royalty Free Guitar - \"Old Steel\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/soothing-royalty-free-guitar-old-steel/","station":"roots","contexts":["garage","cruise"],"lufs":-20.6,"durationS":131.9},{"id":"fma278396","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_so_proud_of_you.dd50ab59.mp3","title":"Relaxing Royalty Free Guitar - \"So Proud of You\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-so-proud-of-you/","station":"roots","contexts":["garage","cruise"],"lufs":-19.5,"durationS":205.4},{"id":"fma278397","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_this_here_house.560c1a4a.mp3","title":"Quiet Royalty Free Guitar - \"This Here House\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-this-here-house/","station":"roots","contexts":["garage","cruise"],"lufs":-22,"durationS":157},{"id":"fma278398","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_time_to_let_go.c14ebc99.mp3","title":"Calming Royalty Free Guitar - \"Time to Let Go\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-time-to-let-go/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":178.8},{"id":"fma278399","file":"media/audio/music/matthew_c_wright_simple_royalty_free_guitar_village_on_the_lake.b92784aa.mp3","title":"Simple Royalty Free Guitar - \"Village on the Lake\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/simple-royalty-free-guitar-village-on-the-lake/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":130.3}];window.FLYDIY_AUDIO_MEDIA={"amb.forest.day":["media/audio/sfx/amb_forest_day_288899.157bf96e.mp3"],"amb.forest.night":["media/audio/sfx/amb_forest_night_333221.3df54da1.mp3"],"amb.wind.light":["media/audio/sfx/amb_wind_light_160469.4d45c6a1.mp3"],"amb.wind.clear":["media/audio/sfx/amb_wind_clear_156414.f23315bb.mp3"],"amb.wind.mountain":["media/audio/sfx/amb_wind_mountain_165526.140f3920.mp3"],"amb.wind.storm":["media/audio/sfx/amb_wind_storm_157280.9fdd2a2c.mp3"],"amb.shore.surf":["media/audio/sfx/amb_shore_surf_155641.27350310.mp3"],"amb.shore.rocks":["media/audio/sfx/amb_shore_rocks_155895.6ee71344.mp3"],"amb.lake.near":["media/audio/sfx/amb_lake_near_135046.22d12339.mp3"],"amb.lake.lap":["media/audio/sfx/amb_lake_lap_428088.0018a69a.mp3"],"amb.stream":["media/audio/sfx/amb_stream_264180.4ff25da2.mp3"],"amb.harbour":["media/audio/sfx/amb_harbour_339440.fc5b7cd1.mp3"],"amb.village":["media/audio/sfx/amb_village_435819.20299c23.mp3"],"amb.airfield":["media/audio/sfx/amb_airfield_319102.6b4237cf.mp3"],"amb.hangar":["media/audio/sfx/amb_hangar_427861.f9afe454.mp3"],"amb.rain.roof":["media/audio/sfx/amb_rain_roof_329578.c0aba715.mp3"],"amb.frogs.night":["media/audio/sfx/amb_frogs_night_135561.9aa1f6e9.mp3"],"amb.loons":["media/audio/sfx/amb_loons_39339.7d136ae5.mp3"],"amb.meadow":["media/audio/sfx/amb_meadow_639459.3facef88.mp3"],"bird.eagle":["media/audio/sfx/bird_eagle_381200.1d11590c.mp3","media/audio/sfx/bird_eagle_392212.13114290.mp3","media/audio/sfx/bird_eagle_nps-golden-eagle.ca760fa8.mp3"],"bird.gull":["media/audio/sfx/bird_gull_166710.bb2f19eb.mp3","media/audio/sfx/bird_gull_263786.51e3ecb8.mp3","media/audio/sfx/bird_gull_73497.919ce49c.mp3"],"bird.crow":["media/audio/sfx/bird_crow_182090.1a94cd39.mp3","media/audio/sfx/bird_crow_361470.92582da1.mp3","media/audio/sfx/bird_crow_75162.543a2c22.mp3","media/audio/sfx/bird_crow_nps-raven.8c13e1ca.mp3"],"bird.owl":["media/audio/sfx/bird_owl_465697.2ee834d0.mp3","media/audio/sfx/bird_owl_479588.817cca9b.mp3","media/audio/sfx/bird_owl_558396.fc398755.mp3"],"dog":["media/audio/sfx/dog_160366.86fe02dc.mp3"],"gnd.gravel":["media/audio/sfx/gnd_gravel_251661.0e48f11b.mp3"],"mech.creak":["media/audio/sfx/mech_creak_119468.101f6d88.mp3","media/audio/sfx/mech_creak_238289.6d8b72b3.mp3"],"mech.door":["media/audio/sfx/mech_door_345066.66dbaf6d.mp3"],"mech.switch":["media/audio/sfx/mech_switch_361371.9ced067b.mp3","media/audio/sfx/mech_switch_423957.6b08a0c1.mp3"],"water.drip":["media/audio/sfx/water_drip_166986.f81c294b.mp3"],"ui.click":["media/audio/sfx/ui_click_528561.bdd8b52e.mp3"],"vehicle.pickup":["media/audio/sfx/vehicle_pickup_450227.be208f91.mp3"],"amb.rain.outside":["media/audio/sfx/amb_rain_outside_523391.da71d15a.mp3"],"amb.birds.open":["media/audio/sfx/amb_birds_open_456766.c24bacac.mp3"],"amb.lake.shore":["media/audio/sfx/amb_lake_shore_352356.21fc75ef.mp3"],"amb.sea.open":["media/audio/sfx/amb_sea_open_460061.6c0c2f0e.mp3"],"bird.loon":["media/audio/sfx/bird_loon_39339.3c306d67.mp3","media/audio/sfx/bird_loon_nps-loon.ebce31d5.mp3","media/audio/sfx/bird_loon_nps-loon.c47baae3.mp3"],"tram.bell":["media/audio/sfx/tram_bell_497561.9e7279e8.mp3"],"tram.hum":["media/audio/sfx/tram_hum_442493.2b3fe7d3.mp3"],"boat.idle":["media/audio/sfx/boat_idle_637743.0d3d93e0.mp3"],"animal.bear":["media/audio/sfx/animal_bear_nps-grizzly-vocal.def683e6.mp3","media/audio/sfx/animal_bear_nps-grizzly-vocal.98163160.mp3","media/audio/sfx/animal_bear_nps-grizzly-roar.02f72aba.mp3"],"animal.elk":["media/audio/sfx/animal_elk_nps-elk-bugle-1.10ba252d.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.d2390a80.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.c7320d85.mp3"],"animal.deer":["media/audio/sfx/animal_deer_351113.97a7d90b.mp3","media/audio/sfx/animal_deer_351113.5b6da753.mp3"],"animal.whale.blow":["media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.58dfd4e5.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.d2504229.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.7663f71d.mp3"],"animal.orca.blow":["media/audio/sfx/animal_orca_blow_nps-porpoise.b8a0c8fc.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.5d0de2ec.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.45872e4e.mp3"],"bird.thrush":["media/audio/sfx/bird_thrush_nps-varied-thrush.603dc854.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dc4d4664.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dba365b7.mp3"],"mill.stamp":["media/audio/sfx/mill_stamp_322871.33f9ef7a.mp3"]};window.FLYDIY_VOICE={"voice":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"voices":{"norman":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"john":{"name":"john","id":"en_US-john-medium","who":"male, US","role":"Chief Walt Brennan (the interview)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/john/medium","dataset":"LibriVox readings by one reader, ~12.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"fine-tuned (600 epochs) from en_US-kristin-medium, itself trained from scratch on public-domain LibriVox","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"kristin":{"name":"kristin","id":"en_US-kristin-medium","who":"female, US","role":"Officer Dana Hale (recorded messages)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/kristin/medium","dataset":"LibriVox readings by one reader, ~11.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (2000 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"libritts":{"name":"libritts","id":"en_US-libritts-high","who":"US, 904 speakers (LibriTTS)","role":"the residents who phone in","quality":"high","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts/high","dataset":"LibriTTS train-clean-360 (Zen et al. 2019; from LibriSpeech, from LibriVox)","datasetLicence":"CC BY 4.0","datasetUrl":"http://www.openslr.org/60/","lineage":"trained from scratch on train-clean-360","credit":"LibriTTS corpus by Heiga Zen et al. (Google), CC BY 4.0, http://www.openslr.org/60/","render":{"lufs":-20,"kbps":48,"takes":"whole"}}},"script":{"file":"media/audio/voice/radio_script.96bc74e6.json","items":352,"seconds":2085.9,"bytes":12743609}}</script>
+<script type="text/x-flydiy">window.FLYDIY_CORE_SHA='4558529d1a74';window.FLYDIY_BUILD='534d22f596e8';window.FLYDIY_AUDIO_SRC={"engine_worklet":"src/viewer/audio/engine_worklet.js?v=26807db6","prop_worklet":"src/viewer/audio/prop_worklet.js?v=48283511","airframe_worklet":"src/viewer/audio/airframe_worklet.js?v=d627c4b0"};window.FLYDIY_MUSIC=[{"id":"fma238392","file":"media/audio/music/holiznacc0_yet_again.ae80f04f.mp3","title":"Yet Again","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/yet-again-lofi-peaceful/","station":"lofi","contexts":["garage","welcome"],"lufs":-16,"durationS":135.9},{"id":"fma275835","file":"media/audio/music/holiznacc0_break_from_reality.6cd41edd.mp3","title":"Break From Reality","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/break-from-reality-lofi-peaceful-mp3/","station":"lofi","contexts":["garage","welcome","cruise"],"lufs":-16,"durationS":207},{"id":"fma275843","file":"media/audio/music/holiznacc0_the_best_of_times.4c1984ae.mp3","title":"The Best Of Times","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/the-best-of-times-lofi-relaxing-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":168},{"id":"fma267057","file":"media/audio/music/holiznacc0_faded_in_the_sunlight.4ce1349b.mp3","title":"Faded in the Sunlight","artist":"HoliznaCC0","album":"Summer Air ( Lo-fi )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/summer-air-lo-fi/faded-in-the-sunlight/","station":"lofi","contexts":["garage","welcome"],"lufs":-17.2,"durationS":178.2},{"id":"fma265836","file":"media/audio/music/holiznacc0_peaceful_drift.55118944.mp3","title":"Peaceful Drift","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/","station":"lofi","contexts":["garage"],"lufs":-17.4,"durationS":128.3},{"id":"fma265847","file":"media/audio/music/holiznacc0_ease_into_night.32448511.mp3","title":"Ease into Night","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ease-into-night-lofi-relax-chill/","station":"lofi","contexts":["garage"],"lufs":-17.9,"durationS":151.8},{"id":"fma268742","file":"media/audio/music/holiznacc0_washed_up.eca2e877.mp3","title":"Washed Up","artist":"HoliznaCC0","album":"OCEAN MEMORY ( Lo-fi Chill )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/ocean-memory-lo-fi-chill/washed-up/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":234.6},{"id":"fma275832","file":"media/audio/music/holiznacc0_down_time.c1f35243.mp3","title":"Down Time","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/down-time-lofi-peaceful-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":130.3},{"id":"fma275836","file":"media/audio/music/holiznacc0_ocean_breeze.1c28251e.mp3","title":"Ocean Breeze","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ocean-breeze-lofi-ukulele-peaceful-mp3/","station":"lofi","contexts":["garage","cruise"],"lufs":-16,"durationS":197.6},{"id":"fma164357","file":"media/audio/music/loyalty_freak_music_traveling_in_your_mind.993d471f.mp3","title":"Traveling in your mind","artist":"Loyalty Freak Music","album":"TO CHILL AND STAY AWAKE","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/TO_CHILL_AND_STAY_AWAKE/Loyalty_Freak_Music_-_TO_CHILL_AND_STAY_AWAKE_-_05_Traveling_in_your_mind/","station":"lofi","contexts":["cruise","welcome","garage"],"lufs":-18.2,"durationS":236.6},{"id":"fma171982","file":"media/audio/music/loyalty_freak_music_beach.b048753f.mp3","title":"Beach","artist":"Loyalty Freak Music","album":"MELODIES WITH A BEAT","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/MELODIES_WITH_A_BEAT/Loyalty_Freak_Music_-_MELODIES_WITH_A_BEAT_-_08_Beach/","station":"lofi","contexts":["garage"],"lufs":-17.3,"durationS":161},{"id":"fma279362","file":"media/audio/music/holiznacc0_kodama.566d47aa.mp3","title":"Kodama","artist":"HoliznaCC0","album":"Nature Spirit","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/nature-spirit/kodama/","station":"jazz","contexts":["garage"],"lufs":-18.7,"durationS":150.7},{"id":"fma278622","file":"media/audio/music/ketsa_as_above_so_below.89e379ac.mp3","title":"As Above So Below","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/as-above-so-below-1/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":233.4},{"id":"fma279012","file":"media/audio/music/ketsa_time_runs_like_the_thames.6ff984d7.mp3","title":"Time Runs Like The Thames","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/vintage-modernity/time-runs-like-the-thames/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":274},{"id":"fmaia_shreveport_stomp","file":"media/audio/music/jelly_roll_morton_shreveport_stomp.e54398f1.mp3","title":"Shreveport Stomp","artist":"Jelly Roll Morton","album":"1924","licence":"Public domain","source":"https://archive.org/details/shreveport-stomp-jelly-roll-morton-1924","station":"jazz","contexts":["garage"],"lufs":-21,"durationS":171},{"id":"fmaia_wolverine_blues","file":"media/audio/music/benson_orchestra_of_chicago_jelly_roll_morton_wolverine_blues.1d938bf6.mp3","title":"Wolverine Blues","artist":"Benson Orchestra of Chicago (Jelly Roll Morton)","album":"1923, Library of Congress National Jukebox","licence":"Public domain","source":"https://archive.org/details/loc-jukebox-67806-wolverine-blues","station":"jazz","contexts":["garage"],"lufs":-17.5,"durationS":184.8},{"id":"fma278664","file":"media/audio/music/tommaso_croce_generic_sloppy_dub.9cc4f5ec.mp3","title":"Generic Sloppy Dub","artist":"Tommaso Croce","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Dilating_Times/backwards/generic-sloppy-dub/","station":"dubambient","contexts":["garage","cruise"],"lufs":-17.4,"durationS":316.7},{"id":"fma278757","file":"media/audio/music/1000_handz_greenery.6b82d1b4.mp3","title":"Greenery","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/greenery/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":209.4},{"id":"fma278845","file":"media/audio/music/guided_levitation_return_to_our_home.763873e2.mp3","title":"Return To Our Home","artist":"Guided Levitation","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/guided-levitation/eternal/return-to-our-home/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":430.2},{"id":"fma279307","file":"media/audio/music/matthew_c_wright_calming_royalty_free_piano_a_season_of_change.1228ba10.mp3","title":"Calming Royalty Free Piano - \"A Season of Change\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/calming-royalty-free-piano-a-season-of-change/","station":"classical","contexts":["garage","welcome"],"lufs":-17.6,"durationS":151},{"id":"fma279308","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_autumn_sunshine.cfc128af.mp3","title":"Gentle Royalty Free Piano - \"Autumn Sunshine\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-autumn-sunshine/","station":"classical","contexts":["garage","welcome"],"lufs":-18.7,"durationS":186.2},{"id":"fma279304","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_rustling.3ea1a7a8.mp3","title":"Gentle Royalty Free Piano - \"Rustling\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-rustling/","station":"classical","contexts":["garage","welcome"],"lufs":-17,"durationS":161.1},{"id":"fmaia_goldberg_14","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_13.e46289fd.mp3","title":"Goldberg Variations, BWV 988: Variatio 13","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":254.5},{"id":"fmaia_goldberg_20","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_19.024a83f6.mp3","title":"Goldberg Variations, BWV 988: Variatio 19","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.2,"durationS":85},{"id":"fmaia_goldberg_25","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_24_canone_a.38d27e77.mp3","title":"Goldberg Variations, BWV 988: Variatio 24, Canone all'Ottava","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.4,"durationS":165.5},{"id":"fmaia_goldberg_27","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_26.cb2b4f50.mp3","title":"Goldberg Variations, BWV 988: Variatio 26","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16,"durationS":122.8},{"id":"fmaia_goldberg_31","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria_da_capo.b65c85c5.mp3","title":"Goldberg Variations, BWV 988: Aria da capo","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":170.1},{"id":"fmaia_goldberg_01","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria.8a525c07.mp3","title":"Goldberg Variations, BWV 988: Aria","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-19.6,"durationS":299.5},{"id":"fma278391","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_i_m_callin_late.73576f4b.mp3","title":"Peaceful Royalty Free Guitar - \"I'm Callin' Late\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-im-callin-late/","station":"roots","contexts":["garage","cruise"],"lufs":-19.2,"durationS":138.8},{"id":"fma279039","file":"media/audio/music/mr_smith_ranchero.03b7fda8.mp3","title":"Ranchero","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/synchromatic/ranchero/","station":"roots","contexts":["garage","cruise"],"lufs":-16.5,"durationS":114.2},{"id":"fma278388","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_a_cloudy_life.5400048e.mp3","title":"Calming Royalty Free Guitar - \"A Cloudy Life\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-a-cloudy-life/","station":"roots","contexts":["garage"],"lufs":-19,"durationS":170.8},{"id":"fma237449","file":"media/audio/music/mr_smith_ships.d2277b62.mp3","title":"Ships","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/ships/","station":"roots","contexts":["garage","cruise"],"lufs":-16.6,"durationS":82.1},{"id":"fma248055","file":"media/audio/music/mr_smith_quidi_vidi.94325e9a.mp3","title":"Quidi Vidi","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/quidi-vidi/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.9},{"id":"fma248226","file":"media/audio/music/mr_smith_in_the_mist.4ca7d4da.mp3","title":"In the Mist","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/in-the-mist/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":54.7},{"id":"fma256748","file":"media/audio/music/maarten_schellekens_whispers_of_the_glen.a0af8efe.mp3","title":"Whispers of the Glen","artist":"Maarten Schellekens","album":null,"licence":"CC0","source":"https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/whispers-of-the-glen/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":161.6},{"id":"fma273704p1","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_1.cc7cdbdd.mp3","title":"Ghostman Blues, part 1","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":161},{"id":"fma273704p3","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_3.0ee810e4.mp3","title":"Ghostman Blues, part 3","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16.1,"durationS":178.9},{"id":"fma271999p2","file":"media/audio/music/daniel_william_lawrence_a_land_of_corn_and_wine_part_2.1a3e2a6e.mp3","title":"A Land of Corn and Wine, part 2","artist":"Daniel William Lawrence","album":"A Land of Corn and Wine","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/a-land-of-corn-and-wine/a-land-of-corn-and-wine-traditional-instrumental-blues-full-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":355.7},{"id":"fma277192","file":"media/audio/music/ketsa_time_falls_like_autumn_leaves.0b326725.mp3","title":"Time falls like Autumn Leaves","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/time-falls-like-autumn-leaves/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":159.7},{"id":"fma279132","file":"media/audio/music/1000_handz_neighbor.194f378e.mp3","title":"Neighbor","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/neighbor/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":129.9},{"id":"fma279302","file":"media/audio/music/1000_handz_busted_tape.8ac88609.mp3","title":"Busted Tape","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/busted-tape/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":66},{"id":"fma277908","file":"media/audio/music/pamela_yuen_beloved.95635664.mp3","title":"Beloved","artist":"Pamela Yuen","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/pamela-yuen/ambient-music-1/beloved-1/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":211.7},{"id":"fma233918","file":"media/audio/music/mr_smith_the_newfie.010088ef.mp3","title":"The Newfie","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/the-newfie/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":87.3},{"id":"fma237242","file":"media/audio/music/mr_smith_da_rock.f15eeafe.mp3","title":"Da Rock","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/da-rock/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":119},{"id":"fma237915","file":"media/audio/music/mr_smith_nfld.ba344a97.mp3","title":"NFLD","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/nfld/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":105.5},{"id":"fma246044","file":"media/audio/music/mr_smith_the_newfie_pt_2.6d0e2be2.mp3","title":"The Newfie Pt 2","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/the-newfie-pt-2/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":85.4},{"id":"fma250186","file":"media/audio/music/mr_smith_sun_glitter.0a050709.mp3","title":"Sun Glitter","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/sun-glitter/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.5},{"id":"fma252236","file":"media/audio/music/mr_smith_birchy_nap.e91e17e6.mp3","title":"Birchy Nap","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/birchy-nap/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":55.2},{"id":"fma278389","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_brown_hair_and_chacos.53071383.mp3","title":"Quiet Royalty Free Guitar - \"Brown Hair and Chacos\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-brown-hair-and-chacos/","station":"roots","contexts":["garage","cruise"],"lufs":-18.5,"durationS":151},{"id":"fma278390","file":"media/audio/music/matthew_c_wright_slow_royalty_free_guitar_how_about_forever.19ea0bdb.mp3","title":"Slow Royalty Free Guitar - \"How About Forever\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/slow-royalty-free-guitar-how-about-forever/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":189.2},{"id":"fma278392","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_just_a_flight_away.b39b38a7.mp3","title":"Relaxing Royalty Free Guitar - \"Just a Flight Away\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-just-a-flight-away/","station":"roots","contexts":["garage","cruise"],"lufs":-17.9,"durationS":124.3},{"id":"fma278394","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_montana.ac8ceebf.mp3","title":"Peaceful Royalty Free Guitar - \"Montana\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-montana/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":156},{"id":"fma278395","file":"media/audio/music/matthew_c_wright_soothing_royalty_free_guitar_old_steel.a75dce3f.mp3","title":"Soothing Royalty Free Guitar - \"Old Steel\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/soothing-royalty-free-guitar-old-steel/","station":"roots","contexts":["garage","cruise"],"lufs":-20.6,"durationS":131.9},{"id":"fma278396","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_so_proud_of_you.dd50ab59.mp3","title":"Relaxing Royalty Free Guitar - \"So Proud of You\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-so-proud-of-you/","station":"roots","contexts":["garage","cruise"],"lufs":-19.5,"durationS":205.4},{"id":"fma278397","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_this_here_house.560c1a4a.mp3","title":"Quiet Royalty Free Guitar - \"This Here House\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-this-here-house/","station":"roots","contexts":["garage","cruise"],"lufs":-22,"durationS":157},{"id":"fma278398","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_time_to_let_go.c14ebc99.mp3","title":"Calming Royalty Free Guitar - \"Time to Let Go\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-time-to-let-go/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":178.8},{"id":"fma278399","file":"media/audio/music/matthew_c_wright_simple_royalty_free_guitar_village_on_the_lake.b92784aa.mp3","title":"Simple Royalty Free Guitar - \"Village on the Lake\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/simple-royalty-free-guitar-village-on-the-lake/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":130.3}];window.FLYDIY_AUDIO_MEDIA={"amb.forest.day":["media/audio/sfx/amb_forest_day_288899.157bf96e.mp3"],"amb.forest.night":["media/audio/sfx/amb_forest_night_333221.3df54da1.mp3"],"amb.wind.light":["media/audio/sfx/amb_wind_light_160469.4d45c6a1.mp3"],"amb.wind.clear":["media/audio/sfx/amb_wind_clear_156414.f23315bb.mp3"],"amb.wind.mountain":["media/audio/sfx/amb_wind_mountain_165526.140f3920.mp3"],"amb.wind.storm":["media/audio/sfx/amb_wind_storm_157280.9fdd2a2c.mp3"],"amb.shore.surf":["media/audio/sfx/amb_shore_surf_155641.27350310.mp3"],"amb.shore.rocks":["media/audio/sfx/amb_shore_rocks_155895.6ee71344.mp3"],"amb.lake.near":["media/audio/sfx/amb_lake_near_135046.22d12339.mp3"],"amb.lake.lap":["media/audio/sfx/amb_lake_lap_428088.0018a69a.mp3"],"amb.stream":["media/audio/sfx/amb_stream_264180.4ff25da2.mp3"],"amb.harbour":["media/audio/sfx/amb_harbour_339440.fc5b7cd1.mp3"],"amb.village":["media/audio/sfx/amb_village_435819.20299c23.mp3"],"amb.airfield":["media/audio/sfx/amb_airfield_319102.6b4237cf.mp3"],"amb.hangar":["media/audio/sfx/amb_hangar_427861.f9afe454.mp3"],"amb.rain.roof":["media/audio/sfx/amb_rain_roof_329578.c0aba715.mp3"],"amb.frogs.night":["media/audio/sfx/amb_frogs_night_135561.9aa1f6e9.mp3"],"amb.loons":["media/audio/sfx/amb_loons_39339.7d136ae5.mp3"],"amb.meadow":["media/audio/sfx/amb_meadow_639459.3facef88.mp3"],"bird.eagle":["media/audio/sfx/bird_eagle_381200.1d11590c.mp3","media/audio/sfx/bird_eagle_392212.13114290.mp3","media/audio/sfx/bird_eagle_nps-golden-eagle.ca760fa8.mp3"],"bird.gull":["media/audio/sfx/bird_gull_166710.bb2f19eb.mp3","media/audio/sfx/bird_gull_263786.51e3ecb8.mp3","media/audio/sfx/bird_gull_73497.919ce49c.mp3"],"bird.crow":["media/audio/sfx/bird_crow_182090.1a94cd39.mp3","media/audio/sfx/bird_crow_361470.92582da1.mp3","media/audio/sfx/bird_crow_75162.543a2c22.mp3","media/audio/sfx/bird_crow_nps-raven.8c13e1ca.mp3"],"bird.owl":["media/audio/sfx/bird_owl_465697.2ee834d0.mp3","media/audio/sfx/bird_owl_479588.817cca9b.mp3","media/audio/sfx/bird_owl_558396.fc398755.mp3"],"dog":["media/audio/sfx/dog_160366.86fe02dc.mp3"],"gnd.gravel":["media/audio/sfx/gnd_gravel_251661.0e48f11b.mp3"],"mech.creak":["media/audio/sfx/mech_creak_119468.101f6d88.mp3","media/audio/sfx/mech_creak_238289.6d8b72b3.mp3"],"mech.door":["media/audio/sfx/mech_door_345066.66dbaf6d.mp3"],"mech.switch":["media/audio/sfx/mech_switch_361371.9ced067b.mp3","media/audio/sfx/mech_switch_423957.6b08a0c1.mp3"],"water.drip":["media/audio/sfx/water_drip_166986.f81c294b.mp3"],"ui.click":["media/audio/sfx/ui_click_528561.bdd8b52e.mp3"],"vehicle.pickup":["media/audio/sfx/vehicle_pickup_450227.be208f91.mp3"],"amb.rain.outside":["media/audio/sfx/amb_rain_outside_523391.da71d15a.mp3"],"amb.birds.open":["media/audio/sfx/amb_birds_open_456766.c24bacac.mp3"],"amb.lake.shore":["media/audio/sfx/amb_lake_shore_352356.21fc75ef.mp3"],"amb.sea.open":["media/audio/sfx/amb_sea_open_460061.6c0c2f0e.mp3"],"bird.loon":["media/audio/sfx/bird_loon_39339.3c306d67.mp3","media/audio/sfx/bird_loon_nps-loon.ebce31d5.mp3","media/audio/sfx/bird_loon_nps-loon.c47baae3.mp3"],"tram.bell":["media/audio/sfx/tram_bell_497561.9e7279e8.mp3"],"tram.hum":["media/audio/sfx/tram_hum_442493.2b3fe7d3.mp3"],"boat.idle":["media/audio/sfx/boat_idle_637743.0d3d93e0.mp3"],"animal.bear":["media/audio/sfx/animal_bear_nps-grizzly-vocal.def683e6.mp3","media/audio/sfx/animal_bear_nps-grizzly-vocal.98163160.mp3","media/audio/sfx/animal_bear_nps-grizzly-roar.02f72aba.mp3"],"animal.elk":["media/audio/sfx/animal_elk_nps-elk-bugle-1.10ba252d.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.d2390a80.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.c7320d85.mp3"],"animal.deer":["media/audio/sfx/animal_deer_351113.97a7d90b.mp3","media/audio/sfx/animal_deer_351113.5b6da753.mp3"],"animal.whale.blow":["media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.58dfd4e5.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.d2504229.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.7663f71d.mp3"],"animal.orca.blow":["media/audio/sfx/animal_orca_blow_nps-porpoise.b8a0c8fc.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.5d0de2ec.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.45872e4e.mp3"],"bird.thrush":["media/audio/sfx/bird_thrush_nps-varied-thrush.603dc854.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dc4d4664.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dba365b7.mp3"],"mill.stamp":["media/audio/sfx/mill_stamp_322871.33f9ef7a.mp3"]};window.FLYDIY_VOICE={"voice":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"voices":{"norman":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"john":{"name":"john","id":"en_US-john-medium","who":"male, US","role":"Chief Walt Brennan (the interview)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/john/medium","dataset":"LibriVox readings by one reader, ~12.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"fine-tuned (600 epochs) from en_US-kristin-medium, itself trained from scratch on public-domain LibriVox","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"kristin":{"name":"kristin","id":"en_US-kristin-medium","who":"female, US","role":"Officer Dana Hale (recorded messages)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/kristin/medium","dataset":"LibriVox readings by one reader, ~11.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (2000 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"libritts":{"name":"libritts","id":"en_US-libritts-high","who":"US, 904 speakers (LibriTTS)","role":"the residents who phone in","quality":"high","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts/high","dataset":"LibriTTS train-clean-360 (Zen et al. 2019; from LibriSpeech, from LibriVox)","datasetLicence":"CC BY 4.0","datasetUrl":"http://www.openslr.org/60/","lineage":"trained from scratch on train-clean-360","credit":"LibriTTS corpus by Heiga Zen et al. (Google), CC BY 4.0, http://www.openslr.org/60/","render":{"lufs":-20,"kbps":48,"takes":"whole"}}},"script":{"file":"media/audio/voice/radio_script.96bc74e6.json","items":352,"seconds":2085.9,"bytes":12743609}}</script>
 <script type="text/x-flydiy" src="src/models/pa18_model.js?v=d854feec"></script>
 <script type="text/x-flydiy" src="src/models/c172_model.js?v=52c3ced6"></script>
 <script type="text/x-flydiy" src="src/models/d112_model.js?v=3678040d"></script>
@@ -128103,8 +128362,13 @@ const EM = (() => {
       // facet to 0.1 mm. V only, so nothing drawn before this moves.
       const caseD = vee ? caseDistAlong(Math.sin(a), Math.cos(a)) : cR;
       const rr0 = caseD * 0.96;                 // barrel root, buried in the case
-      const finTop = L.r0 + R.P.stroke + 0.55 * b;   // fin zone ends, head begins
-      const headTop = finTop + 0.85 * b;
+      // THE HEAD FOLLOWS THE REACH (ENGINE WIDTH, 21 Dec: the user could not fit the Cherokee's IO-360 in its cowl): the
+      // fin zone and the head are shares of the cylinder's reach beyond its stroke (cylK, 1.85 bores on the A-65 they were
+      // measured on), so a catalogue engine drawn to its maker's width keeps its head under its rocker cover. At 1.85
+      // every number is the one drawn before.
+      const reach = (+R.P.cylK || 1.85) / 1.85;
+      const finTop = L.r0 + R.P.stroke + 0.55 * b * reach;   // fin zone ends, head begins
+      const headTop = finTop + 0.85 * b * reach;
       const rockerOut = L.rTip;                 // the DRESSED width IS the envelope's
       // the frame is engResolve's own placement rule: an angle about the
       // crank — flat gives lateral cylinders, inline vertical ones
@@ -129932,8 +130196,12 @@ const IN = 0.0254;
 const PRESETS = {
   'continental A-65': {},
   'continental O-200': { bore: 4.0625 * IN, stroke: 3.875 * IN, rpm: 2750 },
+  // ENGINE WIDTH (21 Dec, the user: "they feel a little large ... I couldn't fit the Cherokee's engine in its cowl"):
+  // the big-bore Lycomings and Continentals drew 4-5 in wider than their makers' figures (cylK 1.85 was set on the
+  // A-65's small bore). Each takes the reach that draws its MAKER'S WIDTH (Lycoming installation manuals / TCDS):
+  // IO-360-L2A 33.37 in, O-320-E2D 32.24, O-540-A4E5 33.37 (the B2C5's sibling), IO-550-N 34.04, IO-720-A1A 34.25
   'lycoming IO-360': { bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2700,
-    injected: 1, rodPos: 1 },
+    injected: 1, rodPos: 1, cylK: 1.352 },
   'jabiru 2200': { bore: 0.0975, stroke: 0.074, rpm: 3300 },
   'VW 2180': { bore: 0.0922, stroke: 0.0818, rpm: 3200, genOn: 0,
     rockerSpan: 1 },
@@ -129969,10 +130237,10 @@ const PRESETS = {
   // SINGLE-ROW RADIALS SAY SO (PROPER-COWLS, 8 Nov 2026): the mesh's radialRows defaults to 2, so a radial preset
   // naming no rows was DRAWN two-row (the M-14P as 5 + 4 at 36 deg). Every radial here but the R-1830 is one row.
   'Verner Scarlett 7U': { arch: 'radial', radialRows: 1, cyl: 7, exStyle: 2,
-    bore: 0.080, stroke: 0.064, rpm: 2350, finR: 1.3,
+    bore: 0.092, stroke: 0.102, rpm: 2300, finR: 1.3,   // (ENGINE ROWS 22 Dec: 92 x 102 mm, vernermotor.com; was 80 x 64)
     fwW: 0.66, fwH: 0.66, carbOn: 0, airbox: 0, plumb: 0 },
   'Rotec R3600': { arch: 'radial', radialRows: 1, cyl: 9, exStyle: 2,
-    bore: 0.088, stroke: 0.066, rpm: 2500, finR: 1.3,
+    bore: 0.080, stroke: 0.080, rpm: 3600, geared: 1, gearRatio: 1.5, finR: 1.3,   // (ENGINE ROWS 22 Dec: 80 x 80 mm, 3 600 rpm, 3:2)
     fwW: 0.72, fwH: 0.72, carbOn: 0, airbox: 0, plumb: 0 },
   // THE AMATEUR IN-LINES (G165). Both INVERTED, which is what an aero
   // in-line almost always is, and both FOUR-STROKE — the coercion that made
@@ -130001,13 +130269,13 @@ const PRESETS = {
   // and their ceiling. The firewalls of the radials follow the R-985's rule
   // of thumb (sized from the heads the resolve builds).
   'lycoming O-320': { bore: 5.125 * IN, stroke: 3.875 * IN, rpm: 2700,
-    rodPos: 1 },
+    rodPos: 1, cylK: 1.393 },
   'lycoming O-540': { cyl: 6, bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2575,
-    rodPos: 1, exStyle: 2 },
+    rodPos: 1, exStyle: 2, cylK: 1.352 },
   'continental IO-550': { cyl: 6, bore: 5.25 * IN, stroke: 4.25 * IN,
-    rpm: 2700, injected: 1, exStyle: 2 },
+    rpm: 2700, injected: 1, exStyle: 2, cylK: 1.407 },
   'lycoming IO-720': { cyl: 8, bore: 5.125 * IN, stroke: 4.375 * IN,
-    rpm: 2650, injected: 1, rodPos: 1, exStyle: 2 },
+    rpm: 2650, injected: 1, rodPos: 1, exStyle: 2, cylK: 1.438 },
   'rotax 915 iS': { bore: 0.084, stroke: 0.061, rpm: 5800, liquid: 1,
     geared: 1, injected: 1, airStyle: 1, blower: 1, boost: 1.35,
     critAlt: 4600 },
@@ -130121,6 +130389,54 @@ const PRESETS = {
   'P&W PT6A-27': { arch: 'turbine', tStyle: 0, tCanD: 0.3592, tCanL: 1.05,
     gearK: 1.15, flatK: 1.236, tRpm: 2200, fwW: 0.80, fwH: 0.80,
     carbOn: 0, airbox: 0, plumb: 0 },
+  // ---- THE ENGINE ROWS' PRESETS (WS-426, 22 Dec 2026, * Engine Rows): the top-10 engines, AFTER THE CUSTOM ENGINE
+  // (PRESETS_AFTER_CUSTOM below: no saved index moves). Bore, stroke, cylinders and rpm are the makers' (the rows'
+  // comments in 00_registry.js carry the sources). cylK by * Livery's width rule, cylK = ((W - 0.137 b)/2 - 1.55 s -
+  // 0.51 b) / b with W the maker's width: the 5.125-in Lycomings 1.352 (the IO-360's / O-540's), the 5.319-in IO-390 and
+  // AEIO-580 1.366 (870 mm, EASA IM.E.097 / IM.E.027 'Width'), the Continental IO-360 six 1.794 (840 mm, IM.E.005); the
+  // small bores (C85, C90, O-235) keep the A-65's 1.85. The radials' firewalls follow the R-985's rule of thumb. The
+  // PT6 cans are FITTED to each rating at its flat margin as the PT6A-27's (thermo power ~ tCanD^2 through the -27 / -114A
+  // / -34 anchors); the can lengths are the published ones less the gearbox; flatK the row's.
+  'rotax 912 ULS': { bore: 0.084, stroke: 0.061, rpm: 5800, liquid: 1, geared: 1, gearRatio: 2.4286, airStyle: 1 },
+  'continental C85': { bore: 4.062 * IN, stroke: 3.625 * IN, rpm: 2575 },
+  'continental C90': { bore: 4.0625 * IN, stroke: 3.875 * IN, rpm: 2625 },
+  'lycoming O-235': { bore: 4.375 * IN, stroke: 3.875 * IN, rpm: 2800, rodPos: 1 },
+  'lycoming O-360': { bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2700, rodPos: 1, cylK: 1.352 },
+  // the CC363i: 363 cu in by its name; bore and stroke unpublished, the O-360's cylinder (k)
+  'CubCrafters CC363i': { bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2700, rodPos: 1, injected: 1, cylK: 1.352 },
+  'lycoming AEIO-360': { bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2700, rodPos: 1, injected: 1, cylK: 1.352 },
+  'lycoming IO-390': { bore: 5.319 * IN, stroke: 4.375 * IN, rpm: 2700, rodPos: 1, injected: 1, cylK: 1.366 },
+  'lycoming IO-540 230 hp': { cyl: 6, bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2400, rodPos: 1, injected: 1,
+    exStyle: 2, cylK: 1.352 },
+  'lycoming IO-540 260 hp': { cyl: 6, bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2700, rodPos: 1, injected: 1,
+    exStyle: 2, cylK: 1.352 },
+  'lycoming IO-540 300 hp': { cyl: 6, bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2700, rodPos: 1, injected: 1,
+    exStyle: 2, cylK: 1.352 },
+  'lycoming AEIO-540': { cyl: 6, bore: 5.125 * IN, stroke: 4.375 * IN, rpm: 2700, rodPos: 1, injected: 1,
+    exStyle: 2, cylK: 1.352 },
+  'lycoming AEIO-580': { cyl: 6, bore: 5.319 * IN, stroke: 4.375 * IN, rpm: 2700, rodPos: 1, injected: 1,
+    exStyle: 2, cylK: 1.366 },
+  'continental IO-360 six': { cyl: 6, bore: 4.438 * IN, stroke: 3.875 * IN, rpm: 2800, injected: 1, exStyle: 2,
+    cylK: 1.794 },
+  // the AI-14RA: the M-14P's cylinders (105 x 130 mm, s), geared 0.787; its blower's altitude unknown, flown 'na' as its row
+  'Ivchenko AI-14RA': { arch: 'radial', radialRows: 1, cyl: 9, exStyle: 2, bore: 0.105, stroke: 0.130, rpm: 2350,
+    geared: 1, gearRatio: 1.2706, finR: 1.4, fwW: 1.00, fwH: 1.00, carbOn: 0, airbox: 0, plumb: 0 },
+  // the ASz-62IR: 140 kPa take-off manifold pressure over 101.3 = 1.38, single-speed to 1 500 m (EASA E.140)
+  'PZL ASz-62IR': { arch: 'radial', radialRows: 1, cyl: 9, exStyle: 2, blower: 2, boost: 1.38, critAlt: 1500,
+    bore: 0.1555, stroke: 0.1745, rpm: 2200, geared: 1, gearRatio: 1.4556, finR: 1.4, fwW: 1.40, fwH: 1.40,
+    carbOn: 0, airbox: 0, plumb: 0 },
+  'Warner Scarab': { arch: 'radial', radialRows: 1, cyl: 7, exStyle: 2, bore: 4.25 * IN, stroke: 4.25 * IN,
+    rpm: 2050, finR: 1.4, fwW: 0.95, fwH: 0.95, carbOn: 0, airbox: 0, plumb: 0 },
+  'Warner Super Scarab 165': { arch: 'radial', radialRows: 1, cyl: 7, exStyle: 2, bore: 4.625 * IN,
+    stroke: 4.25 * IN, rpm: 2250, finR: 1.4, fwW: 1.00, fwH: 1.00, carbOn: 0, airbox: 0, plumb: 0 },
+  'P&W PT6A-20': { arch: 'turbine', tStyle: 0, tCanD: 0.3264, tCanL: 1.05, gearK: 1.15, flatK: 1.021, tRpm: 2200,
+    fwW: 0.80, fwH: 0.80, carbOn: 0, airbox: 0, plumb: 0 },
+  'P&W PT6A-135A': { arch: 'turbine', tStyle: 0, tCanD: 0.3894, tCanL: 1.05, gearK: 1.20, flatK: 1.066, tRpm: 1900,
+    fwW: 0.80, fwH: 0.80, carbOn: 0, airbox: 0, plumb: 0 },
+  'P&W PT6A-140': { arch: 'turbine', tStyle: 0, tCanD: 0.4223, tCanL: 1.11, gearK: 1.20, flatK: 1.083, tRpm: 1900,
+    fwW: 0.85, fwH: 0.85, carbOn: 0, airbox: 0, plumb: 0 },
+  'P&W PT6A-25C': { arch: 'turbine', tStyle: 0, tCanD: 0.3873, tCanL: 1.08, gearK: 1.15, flatK: 1.054, tRpm: 2200,
+    fwW: 0.80, fwH: 0.80, carbOn: 0, airbox: 0, plumb: 0 },
   'bare engine': { mount: 0, fwOn: 0, plumb: 0 },
 };
 
@@ -130358,7 +130674,12 @@ const CUSTOM_ENGINE = 'custom engine';
 // SMALL-ENGINES (24 Nov): the small end, after the custom engine and every older one - no saved index moves
 const PRESETS_SMALL = ['rotax 185', 'Pioneer chainsaw 5.5 hp', 'Hirth F-33', 'Polini Thor 202', 'Polini Thor 250',
   'Polini Thor 303', 'Simonini Mini 3', 'Joby JM1'];
-const PRESETS_AFTER_CUSTOM = ['Clerget 9B', 'Rolls-Royce Merlin 66', 'rotax 916 iS', 'rotax 912 iS', 'P&W PT6A-27'].concat(PRESETS_SMALL);
+// THE ENGINE ROWS (WS-426, 22 Dec 2026): the top-10 engines, after every older one - no saved index moves
+const PRESETS_ENGROWS = ['rotax 912 ULS', 'continental C85', 'continental C90', 'lycoming O-235', 'lycoming O-360',
+  'CubCrafters CC363i', 'lycoming AEIO-360', 'lycoming IO-390', 'lycoming IO-540 230 hp', 'lycoming IO-540 260 hp', 'lycoming IO-540 300 hp',
+  'lycoming AEIO-540', 'lycoming AEIO-580', 'continental IO-360 six', 'Ivchenko AI-14RA', 'PZL ASz-62IR',
+  'Warner Scarab', 'Warner Super Scarab 165', 'P&W PT6A-20', 'P&W PT6A-135A', 'P&W PT6A-140', 'P&W PT6A-25C'];
+const PRESETS_AFTER_CUSTOM = ['Clerget 9B', 'Rolls-Royce Merlin 66', 'rotax 916 iS', 'rotax 912 iS', 'P&W PT6A-27'].concat(PRESETS_SMALL, PRESETS_ENGROWS);
 function presetNames() {
   const all = Object.keys(PRESETS).filter(n => n !== 'bare engine');
   return all.filter(n => !PRESETS_AFTER_CUSTOM.includes(n)).concat([CUSTOM_ENGINE],
@@ -136490,10 +136811,15 @@ function applyEngPreset(P, name) {
   if (!pre) return;
   const base = Object.assign(EP.engDefaults(), pre);
   P.engPower = base.arch === 'electric' ? 1 : base.arch === 'turbine' ? 2 : 0;
+  // (WIDTH-1, 21 Dec: a LATENT row - cylK - is written by a preset that names it, AFTER the regular rows: a preset's
+  // dict is the A-65's rows in their order plus its own latent keys at the end, which is how GATE PROCURE's procure
+  // dicts (76_procure.js, base + differences) lay them; a preset that does not name one writes nothing, as before)
+  const late = [];
   for (const [, rows] of EP.GROUPS)
     for (const r of rows) {
       const k = r[0];
       if (SKIP.has(k) || base[k] === undefined) continue;
+      if (k in LATENT) { late.push(k); continue; }
       if (r[2] === 'drop') {
         const i = VALS[k].indexOf(base[k]);
         if (i >= 0) P['eng_' + k] = i;
@@ -136501,6 +136827,7 @@ function applyEngPreset(P, name) {
       else P['eng_' + k] = base[k];
     }
   P.eng_screws = base.screws ? 1 : 0;
+  for (const k of late) P['eng_' + k] = base[k];
 }
 // THE ONE EXPORT of that mapping (2026-08-31): the birth flow bakes a
 // preset's values into a FRESH cage before cageToSpec (design_flow.js), and
@@ -162851,6 +163178,29 @@ const CAGE_JOIN_ENGINES = {
   'P&W PT6A-114A': 'pt6a114a_hartzell3',
   'P&W PT6A-34': 'pt6a34_hartzell4',
   'P&W PT6A-27': 'pt6a27_hartzell3',   // (12 Nov, FIT-PROCEDURE: the PC-6's)
+  // THE ENGINE ROWS (WS-426, 22 Dec 2026): the top-10 presets, each on its own registry row
+  'rotax 912 ULS': 'rotax912uls_3blade',
+  'continental C85': 'c85_wood',
+  'continental C90': 'c90_wood',
+  'lycoming O-235': 'o235_mccauley',
+  'lycoming O-360': 'o360_sensenich',
+  'CubCrafters CC363i': 'cc363i_catto',
+  'lycoming AEIO-360': 'aeio360_mt3',
+  'lycoming IO-390': 'io390_hartzell',
+  'lycoming IO-540 230 hp': 'io540ab_hartzell3',
+  'lycoming IO-540 260 hp': 'io540d_hartzell3',
+  'lycoming IO-540 300 hp': 'io540k_hartzell3',
+  'lycoming AEIO-540': 'aeio540_mt3',
+  'lycoming AEIO-580': 'aeio580_mt4',
+  'continental IO-360 six': 'io360c_mccauley',
+  'Ivchenko AI-14RA': 'ai14ra_us122',
+  'PZL ASz-62IR': 'asz62ir_aw4',
+  'Warner Scarab': 'scarab_wood',
+  'Warner Super Scarab 165': 'superscarab165_wood',
+  'P&W PT6A-20': 'pt6a20_hartzell3',
+  'P&W PT6A-135A': 'pt6a135a_hartzell3',
+  'P&W PT6A-140': 'pt6a140_hartzell3',
+  'P&W PT6A-25C': 'pt6a25c_hartzell3',
 };
 
 // G132: THE DRAWN BLADE IS THE PHYSICS' AUTHOR. cw_material indexes the cowl
@@ -266283,8 +266633,8 @@ const ENGINE_SOUND_TABLE = {
   thor250_belt:      { cyl: 1,  arch: 'inline', twoStroke: 1, dispL: 0.24 },
   thor303_belt:      { cyl: 1,  arch: 'inline', twoStroke: 1, dispL: 0.28 },
   simonini_mini3:    { cyl: 1,  arch: 'inline', twoStroke: 1, dispL: 0.27 },
-  verner7u_wood:     { cyl: 7,  arch: 'radial', twoStroke: 0, dispL: 2.25 },
-  rotec3600_std:     { cyl: 9,  arch: 'radial', twoStroke: 0, dispL: 3.61 },
+  verner7u_wood:     { cyl: 7,  arch: 'radial', twoStroke: 0, dispL: 4.75 },   // (ENGINE ROWS 22 Dec: 92 x 102 mm, was 80 x 64)
+  rotec3600_std:     { cyl: 9,  arch: 'radial', twoStroke: 0, dispL: 3.62 },   // (ENGINE ROWS 22 Dec: 80 x 80 mm, was 88 x 66)
   r985_hs2b20:       { cyl: 9,  arch: 'radial', twoStroke: 0, dispL: 16.17 },
   r1830_hs23e50:     { cyl: 14, arch: 'radial', twoStroke: 0, dispL: 29.98 },
   mikron3_wood:      { cyl: 4,  arch: 'inline', twoStroke: 0, dispL: 2.44 },
@@ -266307,6 +266657,26 @@ const ENGINE_SOUND_TABLE = {
   // NEW-SHAPES-1: the Camel's rotary and the Spitfire's V-12 (their presets in tools/_eng_page.js)
   clerget9b_wood:    { cyl: 9,  arch: 'radial', twoStroke: 0, dispL: 16.29 },
   merlin66_rotol4:   { cyl: 12, arch: 'vee',    twoStroke: 0, dispL: 27.04 },
+  // ENGINE ROWS (WS-426, 22 Dec 2026; * Sound stopped, entered by * Engine Rows): the top-10 rows, cylinders and
+  // displacement from their presets' maker bore x stroke (tools/_eng_page.js, landing with the width fix)
+  rotax912uls_3blade: { cyl: 4, arch: 'flat',   twoStroke: 0, dispL: 1.35 },
+  c85_wood:          { cyl: 4,  arch: 'flat',   twoStroke: 0, dispL: 3.08 },
+  c90_wood:          { cyl: 4,  arch: 'flat',   twoStroke: 0, dispL: 3.29 },
+  o235_mccauley:     { cyl: 4,  arch: 'flat',   twoStroke: 0, dispL: 3.82 },
+  o360_sensenich:    { cyl: 4,  arch: 'flat',   twoStroke: 0, dispL: 5.92 },
+  cc363i_catto:      { cyl: 4,  arch: 'flat',   twoStroke: 0, dispL: 5.92 },
+  aeio360_mt3:       { cyl: 4,  arch: 'flat',   twoStroke: 0, dispL: 5.92 },
+  io390_hartzell:    { cyl: 4,  arch: 'flat',   twoStroke: 0, dispL: 6.37 },
+  io540ab_hartzell3: { cyl: 6,  arch: 'flat',   twoStroke: 0, dispL: 8.87 },
+  io540d_hartzell3:  { cyl: 6,  arch: 'flat',   twoStroke: 0, dispL: 8.87 },
+  io540k_hartzell3:  { cyl: 6,  arch: 'flat',   twoStroke: 0, dispL: 8.87 },
+  aeio540_mt3:       { cyl: 6,  arch: 'flat',   twoStroke: 0, dispL: 8.87 },
+  aeio580_mt4:       { cyl: 6,  arch: 'flat',   twoStroke: 0, dispL: 9.56 },
+  io360c_mccauley:   { cyl: 6,  arch: 'flat',   twoStroke: 0, dispL: 5.89 },
+  ai14ra_us122:      { cyl: 9,  arch: 'radial', twoStroke: 0, dispL: 10.13 },
+  asz62ir_aw4:       { cyl: 9,  arch: 'radial', twoStroke: 0, dispL: 29.83 },
+  scarab_wood:       { cyl: 7,  arch: 'radial', twoStroke: 0, dispL: 6.92 },
+  superscarab165_wood: { cyl: 7, arch: 'radial', twoStroke: 0, dispL: 8.19 },
 };
 const ENGINE_SOUND_DEFAULT = { cyl: 4, arch: 'flat', twoStroke: 0, dispL: 2.8 };
 const ENGINE_SOUND_ARCHS = ['flat', 'inline', 'vee', 'radial'];
