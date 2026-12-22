@@ -1,0 +1,11 @@
+petrel bind card 23:03:13
+keys petrel card 23:03:41
+keys stearman card 23:03:48
+keys c172floats card 23:04:00
+keys c172 card 23:04:25
+petrel bind master 23:04:46
+keys petrel master 23:04:55
+keys stearman master 23:05:01
+keys c172floats master 23:05:13
+keys c172 master 23:05:34
+ALL DONE 23:05:40

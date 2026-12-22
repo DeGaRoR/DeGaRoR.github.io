@@ -1,0 +1,20 @@
+deform-tipfloat (Deform). CARD claude/deform-tipfloat-wip c6e91e1d6 (master 8dec759d6 + one commit: _cage_float.js, _cage_join.js) vs MASTER 8dec759d6. Node only. WORKER-10, 22 Dec, probes 23:03-23:07Z.
+PART 1 of 2 (the probes). The node join gates are queued (the master side shared with deform-monomain's, the same SHA) and will be added here.
+
+THE SUPER PETREL V4.2 (probe/petrel_bind2.js / petrel_bind3.js: snapshotOf with the energy layer, QS_VESSELS + sceneBuild whole; app.js cageCfg transcribed; outputs probe/petrel_bind_<side>.txt)
+  snap.off [1.390296453628947, -0.27572793212019114] on both sides; cageCfg(0) and cageCfg(1) identical on both sides.
+  THE FLOATS (27768 vertices at |z| 2.55..2.76, y -0.005..0.200):
+    master: in bucket cf2ead3 (no plane) -> app.js gives cageCfg(0): 0 bound
+    card:   in bucket cf2ead3P2 (mats plane 2) -> app.js gives cageCfg(1): 21240 bound of 27768 (as expected)
+  In the plain snapshot (probe/keys_petrel_*.txt, no energy layer, the gates' path) the floats' own bucket is renamed cd8d2c2 -> cd8d2c2P2, plane - -> 2, 35460 vertices on both sides: THE ONLY KEY THAT DIFFERS.
+  THE UPPER WING bucket cf2ead3: bound 10832 on both sides (its vertex count drops 76866 -> 41406 because the floats left it).
+  THE LOWER WING SKIN: master cf2ead3P2 14262 vertices, 11844 bound; card cf2ead3P2 49722 vertices (the skin + the floats' 35460), 40776 bound = 11844 + 28932, the 28932 being what master's cf2ead3 lower part would bind under cageCfg(1). The skin's own count is unchanged.
+  The tanks (mats ves alu/steel/plastic x2): the same keys, unbound on both sides.
+
+EVERY SNAPSHOT MATS KEY CARD vs MASTER (probe/keys_<build>_<side>.txt: sorted keys with plane and vertex count, off, parts):
+  Stearman-alike (a two-plane build without tip floats, builds/candidates/stearman_2026-10.json): IDENTICAL
+  Cessna 172 floats (career, n=4, bugReports/cessnaFloatsWOrks.json): IDENTICAL
+  Cessna 172 (builds/cessna172r_2026-11-08.json): IDENTICAL
+  Super Petrel: identical but the one float key above.
+
+THE GATES: queued: CLIP, DMGWALL, DMGSKIN, CAGEFIT, JOIN, JOINPARITY, SNAPSHOTS --check (every node gate reading the cage join; none launches a browser).
