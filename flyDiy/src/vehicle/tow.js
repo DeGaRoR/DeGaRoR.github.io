@@ -263,7 +263,7 @@ function makeTowHands(sim, o) {
   return hands;
 }
 // (the runner: a hand of at most 200 N on the tip, ~700 N a radian of bank and its rate damped, to 6 m/s - a sprint)
-const WING_RUN = { V: 6, F: 200, k: 700, c: 250, reach: 0.6 };
+const WING_RUN = { V: 6, F: 200, k: 700, c: 250, reach: 0.6, tauB: 0.15, tauR: 0.3, slew: 600 };
 // THE WING RUNNER ON ITS OWN (WS-090, 28 Nov - the register: "for sailplanes with a single/central wheel, keep the wings
 // level during initial launch until sufficient lift is generated, analogous to a person running alongside and holding the
 // wingtip"): makeWingRunner(sim) -> run(dt), called once a 1/60 s step while the launch rolls; it returns the hand's force
@@ -271,7 +271,7 @@ const WING_RUN = { V: 6, F: 200, k: 700, c: 250, reach: 0.6 };
 // flown BY HAND gets one from its mode (drive_mode.js / winch_mode.js towPre) - the person at the tip is there whoever flies
 function makeWingRunner(sim) {
   const cl = (x, m) => Math.max(-m, Math.min(m, x));
-  let tip = -1, bank0 = null, on = true;
+  let tip = -1, bank0 = null, on = true, bF = null, rF = 0, F0 = 0;
   { const c0 = sim.cgPos(), z0 = sim.axes()[2]; let best = -1e9;
     for (let i = 0; i < sim.n; i++) { const s = (sim.p[i * 3] - c0[0]) * z0[0] + (sim.p[i * 3 + 1] - c0[1]) * z0[1] + (sim.p[i * 3 + 2] - c0[2]) * z0[2]; if (s > best) { best = s; tip = i; } } }
   // GLIDERS (WS-524): THE HAND ON THE TIP, NOT ON ONE NODE. It pushed its 200 N on the single outermost node - on the
@@ -284,9 +284,16 @@ function makeWingRunner(sim) {
   return dt => {
     if (!on || tip < 0) return 0;
     const v = sim.cgVel(), V = Math.hypot(v[0], v[1], v[2]), bankR = -Math.asin(cl(sim.axes()[2][1], 1)) * 57.3;
-    const rate = bank0 == null || !(dt > 0) ? 0 : (bankR - bank0) / dt; bank0 = bankR;
-    if (V >= WING_RUN.V || sim.wheelsOnGround() === 0) { if (V >= WING_RUN.V) on = false; return 0; }   // (let go - the run is over for good)
-    const F = cl(WING_RUN.k * bankR / 57.3 + WING_RUN.c * rate / 57.3, WING_RUN.F);   // (bank + = the right wing down: lift it)
+    // GLIDERS (WS-524): A PERSON'S HAND, NOT A SERVO AT THE FRAME RATE. The bank read off the lattice carries the wing's own
+    // flex (the tips move ~1 m/s for seconds after the placement, master too), and its frame-to-frame rate flipped the hand
+    // between +-200 N every step: it pumped the wing's flex until a tail brace broke at rest (gliders-fix3). The bank and its
+    // rate are smoothed (tauB, tauR) and the hand's force changes at most WING_RUN.slew N/s
+    const k1 = dt > 0 ? Math.min(1, dt / WING_RUN.tauB) : 1, k2 = dt > 0 ? Math.min(1, dt / WING_RUN.tauR) : 1;
+    const bPrev = bF; bF = bF == null ? bankR : bF + (bankR - bF) * k1;
+    rF += ((bPrev == null || !(dt > 0) ? 0 : (bF - bPrev) / dt) - rF) * k2; bank0 = bankR;
+    if (V >= WING_RUN.V || sim.wheelsOnGround() === 0) { if (V >= WING_RUN.V) on = false; F0 = 0; return 0; }   // (let go - the run is over for good)
+    const Fw = cl(WING_RUN.k * bF / 57.3 + WING_RUN.c * rF / 57.3, WING_RUN.F);   // (bank + = the right wing down: lift it)
+    const F = F0 = dt > 0 ? F0 + cl(Fw - F0, WING_RUN.slew * dt) : Fw;
     for (let k = 0; k < grip.length; k++) sim.impulse(grip[k], 0, F * dt * gripM[k], 0);
     return F;
   };

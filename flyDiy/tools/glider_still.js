@@ -35,15 +35,16 @@ const hands = HANDS ? TW.makeTowHands(sim, { ground: W.terrainH(x0, z0) }) : nul
 const gearN = [...(R.mains || []), R.tw, R.tw2, ...(R.skids || [])].filter(i => i != null && i >= 0);
 const sk = []; for (let i = 0; i < sim.n; i++) if (/^SK/.test(TAGS(i))) sk.push(i);
 const gh = i => sim.p[i * 3 + 1] - W.terrainH(sim.p[i * 3], sim.p[i * 3 + 2]) - (def.nodes[i].r || 0);
-let first = null, y0 = 0;
+let first = null, y0 = 0, hr = null, fMin = 0, fMax = 0;
 for (let fr = 0; fr <= TMAX * 60; fr++) {
-  if (hands) hands(null, 1 / 60);
+  if (hands) { hr = hands(null, 1 / 60); fMin = Math.min(fMin, hr.runF || 0); fMax = Math.max(fMax, hr.runF || 0); }
   if (fr % 6 === 0) {
     let vm = 0, im = -1; for (let i = 0; i < sim.n; i++) { const v = Math.hypot(sim.v[i * 3], sim.v[i * 3 + 1], sim.v[i * 3 + 2]); if (v > vm) { vm = v; im = i; } }
     const D = sim.damage ? sim.damage() : {}, Ax = sim.axes();
     if (!first && vm > 0.5) first = { t: sim.t, i: im, v: vm };
     console.log(f(sim.t, 1).padStart(5) + ' bank ' + f(Math.asin(Ax[2][1]) * 57.3, 1) + ' pitch ' + f(-Math.asin(Ax[0][1]) * 57.3, 1) + ' | fastest ' + im + ':' + TAGS(im) + ' ' + f(vm, 2) + ' m/s | gear gaps ' +
-      gearN.concat(sk).map(i => TAGS(i) + ' ' + f(gh(i), 3)).join(' ') + ' | wheels ' + sim.wheelsOnGround() + ' yields ' + (D.yields || 0) + ' breaks ' + (D.breaks || 0) + (D.firstBreak ? ' first ' + JSON.stringify(D.firstBreak).slice(0, 90) : ''));
+      gearN.concat(sk).map(i => TAGS(i) + ' ' + f(gh(i), 3)).join(' ') + (hr ? ' | hand ' + f(hr.runF, 0) + ' N (' + f(fMin, 0) + '..' + f(fMax, 0) + ')' : '') + ' | wheels ' + sim.wheelsOnGround() + ' yields ' + (D.yields || 0) + ' breaks ' + (D.breaks || 0) + (D.firstBreak ? ' first ' + JSON.stringify(D.firstBreak).slice(0, 90) : ''));
+    fMin = fMax = 0;
     if (D.crashed) break;
   }
   sim.step(1 / 60);
