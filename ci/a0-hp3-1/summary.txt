@@ -1,4 +1,4 @@
-RUNNING a0-hp3-1: L26 of L26 started 2026-12-22T15:13:26Z
+RUNNING a0-hp3-1: the 8 red gates on the base 8dec759d6 2026-12-22T16:01:36Z
 counts: PASS 97 / FAIL 8 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 0 of 123
 
 == one row per gate (verdict from its own GATE line):
