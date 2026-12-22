@@ -16,3 +16,10 @@ worktree detached at 8dec759d6; git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd1
 gates: cd flyDiy && node --max-old-space-size=6144 tools/run_gates.js --no-build --jobs=2 --verbose --only=DERIVED
   start Tue Dec 22 17:36:39 UTC 2026
   end   Tue Dec 22 19:32:11 UTC 2026
+
+BRANCH SIDE - DERIVED once more alone (first run: shard 8/18 NO VERDICT, ETIMEDOUT)
+worktree /tmp/claude-0/s/809328898872/scratchpad/br, git rev-parse HEAD = 6c4aa071b4a935d5c32409218f5d137c3a59316e -> OK; same uncommitted build f1d03d488a27 (never committed)
+gates: cd flyDiy && node --max-old-space-size=6144 tools/run_gates.js --no-build --jobs=2 --verbose --only=DERIVED
+  start Tue Dec 22 19:32:27 UTC 2026
+  end   Tue Dec 22 21:40:36 UTC 2026
+  log: run_rerun.log
