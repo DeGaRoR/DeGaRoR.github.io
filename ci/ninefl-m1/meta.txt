@@ -1,0 +1,11 @@
+job id: ninefl-m1
+runner: WORKER-7b (cloud, spawned by WORKER-7)
+SHA: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master as committed; worktree HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302)
+build: NONE
+nproc: 4
+node: v22.24.0
+UTC start: 2026-12-22T13:56:17Z
+trace end UTC: 2026-12-22T13:57:24Z
+commands (from the worktree's repo root, run as one detached bash -c):
+  cd flyDiy && mkdir -p ci/ninefl-m1 && node --max-old-space-size=3500 tools/pilot_trace.js tools/fixtures/build_v7_ultralight_2026-09-05.json --stand --max 900 --csv ci/ninefl-m1/ul.csv --json ci/ninefl-m1/ul.json > ci/ninefl-m1/ul.txt 2>&1
+  node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=WS109,PILOT
