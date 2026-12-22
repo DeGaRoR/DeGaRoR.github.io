@@ -1,0 +1,9 @@
+JOB deform-cert-b LINE 5 — helper of WORKER-9
+ref: c5fa383edab815a5281e52799a6761ff5f0c74e8 (claude/deform-cert-wip)
+HEAD checked   (worktree HEAD c5fa383edab815a5281e52799a6761ff5f0c74e8)
+build id: build 8dcbb773b5de  (node tools/build.js from flyDiy/, not committed)
+runner: tools/run_gates_long.js = untracked copy of tools/run_gates.js with 'job.gate.timeout || 1800_000' -> '10800_000' (patch exit 0); never committed
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+UTC start: 2026-12-22T07:07:19Z   gates start: 2026-12-22T07:07:22Z   end: 2026-12-22T07:34:24Z
+nproc: 4   node: v22.24.0
+state: done
