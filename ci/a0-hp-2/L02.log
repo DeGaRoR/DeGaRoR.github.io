@@ -1,4 +1,3 @@
-===== LINE 2/26 2026-12-22T01:25:52Z: test "$(git rev-parse HEAD)" = "a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job
+===== LINE 2/26 2026-12-22T04:05:51Z: test "$(git rev-parse HEAD)" = "a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job
 HEAD checked
-Terminated
-===== EXIT 0 2026-12-22T01:25:52Z
+===== EXIT 0 2026-12-22T04:05:51Z
