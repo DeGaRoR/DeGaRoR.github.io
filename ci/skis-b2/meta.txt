@@ -1,0 +1,9 @@
+job: skis-b2 (A0 Integration, for A0's fork A0-SKIS; the branch side, master on WORKER-5)
+ref: 9cf992c462be057cda5f42ee45891b205cdca3b5 (claude/a0-skis 9cf992c46 'A0-SKIS: build 262fa4f8b40c (built)', the SHA A0 Integration named at ~06:05Z; the job first came on 1124e1bc0; the branch tip then was 1f60f66dd, two source commits later, not asked)
+git rev-parse HEAD = 9cf992c462be057cda5f42ee45891b205cdca3b5 (equals the ref)
+origin/master fetched at job start (2026-12-22T10:35:54Z): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+[build]: node flyDiy/tools/build.js in the checkout, NOT committed (WORKER-4's rule); then from flyDiy/, as sent: node tools/run_gates.js --only=SKISFLY,SKISARDENT,SNOWFLY,PILOT,PILOTCANFLY --jobs=2 (it has no --no-build, so run_gates.js builds once more itself; nothing committed)
+order: A0 Integration (the coordinator, ~05:25Z) asked for it right away, ahead of cards-b2: after the a0- and pl- jobs (WORKER-4's rule), ahead of the rest
+node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (SwiftShader)
+start: 2026-12-22T10:35:54Z; alone, light lane closed
+git status --porcelain after the build (never committed):
