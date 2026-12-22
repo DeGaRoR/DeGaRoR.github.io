@@ -1,4 +1,4 @@
-a0-hp3-4: line 9/26 in 10:32:58
+a0-hp3-4: line 10/26 in 11:00:22
 a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -90,14 +90,14 @@ L09 WATERDAMP        PASS
 L09 STAGES           PASS
 L09 FENCES           PASS
 L09 DMGTYRE          FAIL (5)
-L10 BOATLAB          not run yet
-L10 GPSFACE          not run yet
-L10 WATERTANK        not run yet
-L10 WINCH            not run yet
-L10 FLEX             not run yet
-L10 DMGINST          not run yet
-L10 RODROW           not run yet
-L10 JOIN             not run yet
+L10 BOATLAB          PASS
+L10 GPSFACE          PASS
+L10 WATERTANK        PASS
+L10 WINCH            PASS
+L10 FLEX             3x PASS / PASS / PASS
+L10 DMGINST          PASS
+L10 RODROW           PASS
+L10 JOIN             PASS
 L11 COVERIDLE        not run yet
 L11 PHONETAP         not run yet
 L11 PRECISE          not run yet
@@ -132,7 +132,7 @@ L25 IMPSHARE         not run yet
 L26 WORKSHOP         not run yet
 L26 EXPERIENCE       not run yet
 L26 CERTPACE         not run yet
-note: LODS, POSEBACK print two GATE lines, one of information and one "PASS", none FAIL: counted PASS
+note: LODS, POSEBACK, FLEX print two GATE lines, one of information and one "PASS", none FAIL: counted PASS
 
 == L04.log: ===== LINE 4/26 2026-12-22T10:03:19Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,WORLDRAIL,REFLOCK,BENCHREPORT,HWCOV,HISTORY,ENERGYBASE,FLIGHTEVIDENCE,LOADS,TUTORLOCK,STOREDRAW,PATCHB -> ===== EXIT 0 2026-12-22T10:03:35Z
 == L05.log: ===== LINE 5/26 2026-12-22T10:03:38Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SEATS,FADES,ASSETBUDGET,DAY,REALREFS,STORAGE,ELEC,STORY,PLANETHUMB,WEARTAB,SKINMAT,TIPROW,PIERS,STRIPGROUND -> ===== EXIT 0 2026-12-22T10:04:08Z
@@ -159,5 +159,6 @@ note: LODS, POSEBACK print two GATE lines, one of information and one "PASS", no
       FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
       FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
       FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+== L10.log: ===== LINE 10/26 2026-12-22T10:33:02Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN -> ===== EXIT 0 2026-12-22T11:00:22Z
 
-counts so far: PASS 78 / FAIL 6 / NO VERDICT 0
+counts so far: PASS 86 / FAIL 6 / NO VERDICT 0
