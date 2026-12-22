@@ -1,0 +1,92 @@
+### L6: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GPSFACE,BEAMSIMD,TRAILER,LIGHTWING
+[run_gates] 0/4 jobs done · running LIGHTWING 30 s, GPSFACE 30 s
+[run_gates] 0/4 jobs done · running LIGHTWING 60 s, GPSFACE 60 s
+[run_gates] 0/4 jobs done · running LIGHTWING 90 s, GPSFACE 90 s
+[run_gates] 0/4 jobs done · running LIGHTWING 120 s, GPSFACE 120 s
+[run_gates] 0/4 jobs done · running LIGHTWING 150 s, GPSFACE 150 s
+[run_gates] 0/4 jobs done · running LIGHTWING 180 s, GPSFACE 180 s
+[run_gates] 0/4 jobs done · running LIGHTWING 210 s, GPSFACE 210 s
+[run_gates] 0/4 jobs done · running LIGHTWING 240 s, GPSFACE 240 s
+[run_gates] 0/4 jobs done · running LIGHTWING 270 s, GPSFACE 270 s
+[run_gates] 0/4 jobs done · running LIGHTWING 300 s, GPSFACE 300 s
+[run_gates] 0/4 jobs done · running LIGHTWING 330 s, GPSFACE 330 s
+[run_gates] 0/4 jobs done · running LIGHTWING 360 s, GPSFACE 360 s
+[run_gates] 0/4 jobs done · running LIGHTWING 390 s, GPSFACE 390 s
+[run_gates] 1/4 jobs done · running GPSFACE 420 s, BEAMSIMD 27 s
+[run_gates] 1/4 jobs done · running GPSFACE 450 s, BEAMSIMD 57 s
+[run_gates] 2/4 jobs done · running BEAMSIMD 87 s, TRAILER 16 s
+[run_gates] 2/4 jobs done · running BEAMSIMD 117 s, TRAILER 46 s
+[run_gates] 2/4 jobs done · running BEAMSIMD 147 s, TRAILER 76 s
+[run_gates] 2/4 jobs done · running BEAMSIMD 177 s, TRAILER 106 s
+[run_gates] 2/4 jobs done · running BEAMSIMD 207 s, TRAILER 136 s
+[run_gates] 2/4 jobs done · running BEAMSIMD 237 s, TRAILER 166 s
+[run_gates] 2/4 jobs done · running BEAMSIMD 267 s, TRAILER 196 s
+[run_gates] 2/4 jobs done · running BEAMSIMD 297 s, TRAILER 226 s
+=== BEAMSIMD ===
+ok   the WebAssembly module builds here (a null would compare the flat loop with itself)
+  ok   Cub, take-off (404 members): two at a time 450adae9b080e1af, flat 450adae9b080e1af, plain 450adae9b080e1af
+  ok   Cub, crash (404 members): two at a time 2fa3a97062f7970d, flat 2fa3a97062f7970d, plain 2fa3a97062f7970d
+  ok   Cub: the crash broke parts (30)
+  ok   Cessna 172, take-off (495 members): two at a time 2154a147a3d77cd7, flat 2154a147a3d77cd7, plain 2154a147a3d77cd7
+  ok   Cessna 172, crash (495 members): two at a time 50e80fe32d38b9b0, flat 50e80fe32d38b9b0, plain 50e80fe32d38b9b0
+  ok   Cessna 172: the crash broke parts (53)
+GATE BEAMSIMD: PASS
+=== LIGHTWING ===
+A. THE ROW AND THE TILE
+  ok   A the Wing structure tile's 9th option (wgCons 8) writes 'dtube'; the row is built for 250 kg, carbon's phys, no floor
+B. LIGHT
+  ok   B the Archaeopteryx's wing 44.99 kg moulded -> 31.17 kg D-tube, its empty 97.13 -> 81.14 kg; its gauge 0.94 under its cap 1.14
+C. CERTIFIED WHERE IT BELONGS
+  ok   C the Archaeopteryx (W0 166 kg) on its D-tube wing holds the ultimate: BROKE AT 6.21 g (moulded: BROKE AT 6.12 g)
+D. IT BREAKS ON HEAVIER AEROPLANES
+  ok   D cub (W0 494 kg) on the D-tube wing (30.25 kg): BROKE AT 4.92 g, at wing0R:root - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D c172 (W0 779 kg) on the D-tube wing (30.92 kg): BROKE AT 2.68 g, at wing0R:root - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D caravan (W0 1595 kg) on the D-tube wing (44.82 kg): BROKE AT 1.14 g, at wing0R:strut - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D the heavier the sooner: archaeopteryx 6.21 g, cub 4.92 g, c172 2.68 g, caravan 1.14 g
+E. SOFTER
+  ok   E on the C172 its wing springs average 3500 kN/m against the moulded carbon's 6448 (x0.54)
+F. THE EXPLOIT (negative control)
+  ok   F without its build weight the D-tube wing on the C172 (48.98 kg) holds 11.27 g unbroken, past the 3.8 g limit (it ended SIM DIVERGED): the build weight is what shuts the exploit
+GATE LIGHTWING: PASS
+[run_gates] 3/4 jobs done · running TRAILER 256 s
+[run_gates] 3/4 jobs done · running TRAILER 286 s
+=== TRAILER ===
+ok   FIT      the floatplane (510 kg) at rest on its trailer: 4 pads on 2 float keels (fore and aft of the step, 0.87 m out), the cradle 6 deg nose-up; the bunks carry 100 % of the weight, give 2.6 cm; the ball 894 N down (9.8 % of the train behind it); the nose 2.02 m behind the ball; the latch shut
+ok   FLOATS   the floatplane down 13/31 behind the Conquer (to 101 km/h, 1.6 VRot): the latch open 10.5 s on at 23.3 m/s (1.33 VRot), 138 m down the runway - the wing carries it (the cradle 9 % of the weight); off the bunks 13.4 s; 223 m up at 48 s; the car stopped 393 m down the runway (of 2245), on it (0 samples off), the ball 1.46 kN at most
+ok   HULL     the classic-V flying boat (913 kg, a pylon O-540): 2 keel pads (rollers), 4 chine pads (bunks); the latch open 12.3 s on at 26.9 m/s (1.11 VRot), 185 m down; off the bunks 16.1 s, 227 m up; the car stopped 503 m down the runway (0 samples off)
+ok   HOLD     the floatplane at idle, the car at 54 km/h (under its 1.05 VRot): the run abandoned 28 s on - no lift-off 20 s at 54 km/h: stopping with the plane on its bunks; the latch shut; the keel -0.1 cm over its bunks at most; at the end the car at -0.00 m/s, the bunks carrying 100 %
+ok   JOINED   the floatplane as the game loads it (the garage's chain), 3 s on its bunks: 0 members broken, the bunks carry 100 %, give 3.1 cm
+ok   AUTOPILOT the floatplane launched by the autopilot: the launch's hands to 17.9 s, 20 m up, then the pilot: CLIMB -> ENROUTE, 353 m up 90 s on; it plans its landing on water (Jolene AFB 13/31 is concrete (floats land on water only) - landing at Greywater Dock instead)
+ok   PERF     the floatplane's frame 14.155 ms on the runway, 10.407 ms on its trailer (the cradle: 4 pads a substep, their impulses); the trailer's pose and loads 8.5 us a frame; the car 0.1 ms (GATE DRIVE-TRIP); the run's 0.281 ms car + trailer
+ok   MODEL    the trailer's model (three.js r186 in node) - floats: 37112 triangles, 15 draw calls (10 materials + the wheels instanced x5), 5.30 x 2.58 m, built in 280 ms, no point inside a tyre; hull: 37632 triangles, 16 draw calls (11 materials + the wheels instanced x5), 5.30 x 2.20 m, built in 211 ms, no point inside a tyre; the car's ball mount 4 parts; THE SURFACES: UV0 + UV1 on every mesh yes, the AO atlas 512 x 512 (1562 charts, 30449 texels x 24 rays, baked in 2968 ms in node), mean 0.69, the faces looking up 0.71 vs down 0.64; the 4 bunks' tops on 4 different boards of the deckwood set; THE CAR DECK (the roadster's): ramps up: 44008 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 69 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); ramps down: 44072 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 125 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); THE WEATHERING: 16 / 16 materials patched (the planes' grunge sheet, the program 'trl-wx'), the macros age 0.45 mud 0.35 rain 0.40 (one shared write), the wood at 0.7 x its saturation
+ok   PAGE     drive_mode.js in node on the island: drive, tow, trailer, drawn, chooser; app.js 13 of 13 (the menu row, ?trailer=1, inline, the lazy fetch, the plate, the roll-out's choice, the autopilot's launch and handover; the start chooser: FLYDIY_START, the car tow, the push stepped, inline, the story apart); the chooser's car: 29 places, its four own, no runway end, the village reaches the town, a given car driven: yes, a loop the harbour front > the town hall > the harbour front: back in 2.3 min; trailer.js, trailer_model.js lazy
+GATE TRAILER: PASS
+=== GPSFACE ===
+E G2813 bytes a call: the PFD 1.45 (plain 1.45), a PFD key 0.50, a tap 0.54; G2815 the pair 1.13
+  E bytes a call: bus.step 0.12, bus.powered 0.08, GPS tick 0.08, GPS repaint 0.31 (track-up 0.31, nav 0.31), a key 0.08
+  F cub + glass: GPS plate at 0.002, 0.136 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  F cub + portable: GPS plate at -0.002, 0.160 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  F cessna + glass: GPS plate at 0.179, 0.282 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F metal + glass: GPS plate at 0.179, 0.282 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F metal + portable: GPS plate at 0.180, 0.311 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F jodel + portable: GPS plate at 0.214, 0.111 (pilot 0.215); 11 dials; 10 breakers in 1 row(s)
+  F jodel + glass: GPS plate at 0.108, 0.127 (pilot 0.215); 10 dials, no room: com; 9 breakers in 2 row(s)
+  F rufus + glass: GPS plate at 0.002, -0.044 (pilot 0.000); 6 dials; 7 breakers in 1 row(s)
+  F metal + flatPair: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 2 row(s)
+  F cessna + flat: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F cessna + flat:copilot: GPS plate at -0.037, 0.280 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F cessna + flatPair: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 2 row(s)
+  F cub + flat: GPS plate at 0.001, 0.079 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  443 checks, 0 failed
+GATE GPSFACE: PASS
+
+──────── summary ────────
+BEAMSIMD  PASS   323.4 s
+LIGHTWING PASS   393.9 s
+TRAILER   PASS   315.0 s
+GPSFACE   PASS   464.6 s
+total           1496.9 s
+wall             779.6 s  (jobs 2)
+
+BATTERY: PASS
+### L6 exit 0
