@@ -1,5 +1,5 @@
 RUNNING (partial log)
-PILOT NO VERDICT (no section in the log: not run or cut)
+PILOT PASS [3 shards: PASS PASS PASS]
 PILOTCANFLY NO VERDICT (no section in the log: not run or cut)
 TAKEOFF NO VERDICT (no section in the log: not run or cut)
 PILOTACT NO VERDICT (no section in the log: not run or cut)
@@ -21,7 +21,7 @@ UNIFY NO VERDICT (no section in the log: not run or cut)
 PILOTMATRIX NO VERDICT (no section in the log: not run or cut)
 SKISFLY NO VERDICT (no section in the log: not run or cut)
 
-TOTALS: 0 PASS, 1 FAIL, 12 NO VERDICT, 0 SKIPPED (of 13)
+TOTALS: 1 PASS, 1 FAIL, 11 NO VERDICT, 0 SKIPPED (of 13)
 
 Log section lines:
 ### (restarted after a container restart at 03:34Z; the first run, cut, is in run1-cut-by-container-restart.log)
