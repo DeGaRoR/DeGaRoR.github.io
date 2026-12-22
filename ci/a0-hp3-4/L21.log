@@ -1,0 +1,51 @@
+===== LINE 21/26 2026-12-22T15:06:25Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+=== DMGCRASHUI ===
+GATE DMGCRASHUI - a crash shows the wreck, not the crew, and awards nothing (dev.html, the user's Cub; worker and inline)
+  worker: the clean landing {"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"arrival":{"arrived":true,"damaged":null,"structural":{"damaged":false,"broken":0,"separated":[],"why":null}}}
+  worker: the hard landing {"sink":6,"structural":{"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"},"structuralAfter":{"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"},"arrival":{"arrived":false,"damaged":"the landing gear broke","structural":{"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"}},"over":true,"card":{"hidden":false,"cls":"cdCard cdHandle bad wreck","rows":"<div><span>outcome</span><b>crashed</b></div><div><span>certificate</span><b class=\"warn\">Not certified - the aeroplane was damaged: the landing gear broke</b></div><div><span>Pilot</span><b>Heavy injuries</b></div><div><span>flight time</span><b>11 s</b></div><div><span>distance</span><b>0.0 km</b></div><div><span>peak strain</span><b class=\"warn\">4929.02 %</b></div>"},"award":null,"brokeUp":false}
+  worker: the crash {"structural":{"damaged":true,"broken":113,"separated":[],"why":"the fuselage broke"},"arrival":{"arrived":false,"damaged":"the fuselage broke","structural":{"damaged":true,"broken":113,"separated":[],"why":"the fuselage broke"}},"brokeUp":true,"eyeCut":null,"crewOff":true,"crew":[false],"wreck":true,"over":true,"card":{"hidden":false,"cls":"cdCard cdHandle bad wreck"},"award":null,"crewEnd":[false]}
+  worker: Fly again {"crew":[true],"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"wreck":false}
+  ok    worker: the clean landing: { damaged: false }
+  ok    worker: the clean landing arrives (certified as before)
+  ok    worker: the hard landing (6 m/s: the landing gear broke, 13 broken) is no arrival
+  ok    worker: the card names it: "Not certified - the aeroplane was damaged: the landing gear broke"
+  ok    worker: the crash: {"damaged":true,"broken":113,"separated":[],"why":"the fuselage broke"}
+  ok    worker: the crash is no arrival
+  ok    worker: no award card over the crash
+  ok    worker: after Fly again: { damaged: false }
+  ok    worker: after the break-up no crew mesh is drawn (1 hidden)
+  ok    worker: after Fly again the crew is drawn as before (1 meshes)
+  inline: the clean landing {"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"arrival":{"arrived":true,"damaged":null,"structural":{"damaged":false,"broken":0,"separated":[],"why":null}}}
+  inline: the hard landing {"sink":6,"structural":{"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"},"structuralAfter":{"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"},"arrival":{"arrived":false,"damaged":"the landing gear broke","structural":{"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"}},"over":true,"card":{"hidden":false,"cls":"cdCard cdHandle bad wreck","rows":"<div><span>outcome</span><b>crashed</b></div><div><span>certificate</span><b class=\"warn\">Not certified - the aeroplane was damaged: the landing gear broke</b></div><div><span>Pilot</span><b>Heavy injuries</b></div><div><span>flight time</span><b>11 s</b></div><div><span>distance</span><b>0.0 km</b></div><div><span>peak strain</span><b class=\"warn\">4925.91 %</b></div>"},"award":null,"brokeUp":false}
+  inline: the crash {"structural":{"damaged":true,"broken":104,"separated":[],"why":"the fuselage broke"},"arrival":{"arrived":false,"damaged":"the fuselage broke","structural":{"damaged":true,"broken":104,"separated":[],"why":"the fuselage broke"}},"brokeUp":true,"eyeCut":null,"crewOff":true,"crew":[false],"wreck":true,"over":true,"card":{"hidden":false,"cls":"cdCard cdHandle bad wreck"},"award":null,"crewEnd":[false]}
+  inline: Fly again {"crew":[true],"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"wreck":false}
+  ok    inline: the clean landing: { damaged: false }
+  ok    inline: the clean landing arrives (certified as before)
+  ok    inline: the hard landing (6 m/s: the landing gear broke, 13 broken) is no arrival
+  ok    inline: the card names it: "Not certified - the aeroplane was damaged: the landing gear broke"
+  ok    inline: the crash: {"damaged":true,"broken":104,"separated":[],"why":"the fuselage broke"}
+  ok    inline: the crash is no arrival
+  ok    inline: no award card over the crash
+  ok    inline: after Fly again: { damaged: false }
+  ok    inline: after the break-up no crew mesh is drawn (1 hidden)
+  ok    inline: after Fly again the crew is drawn as before (1 meshes)
+  the crash, worker {"damaged":true,"broken":113,"separated":[],"why":"the fuselage broke"} / inline {"damaged":true,"broken":104,"separated":[],"why":"the fuselage broke"} (the broken count is reported: two runs of one crash are not one run)
+  ok    .structural.damaged equal inline and under the worker for the same crash (true; why "the fuselage broke" / "the fuselage broke")
+  the hard landing, worker {"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"} at 6 m/s / inline {"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"} at 6 m/s
+  worker (damage OFF): the clean landing {"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"arrival":{"arrived":true,"damaged":null,"structural":{"damaged":false,"broken":0,"separated":[],"why":null}}}
+  worker (damage OFF): the hard landing null
+  worker (damage OFF): the crash {"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"arrival":{"arrived":true,"damaged":null,"structural":{"damaged":false,"broken":0,"separated":[],"why":null}},"brokeUp":false,"eyeCut":null,"crewOff":false,"crew":[true],"wreck":false,"over":false,"card":{"hidden":true,"cls":"cdCard cdHandle bad"},"award":null,"crewEnd":[true]}
+  worker (damage OFF): Fly again {"crew":[true],"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"wreck":false}
+  ok    worker (damage OFF): the clean landing: { damaged: false }
+  ok    worker (damage OFF): the clean landing arrives (certified as before)
+  ok    worker (damage OFF): damage OFF: the crash reads { damaged: false }
+  ok    worker (damage OFF): damage OFF: the crew untouched
+GATE DMGCRASHUI: PASS
+
+──────── summary ────────
+DMGCRASHUI PASS  1659.8 s
+total           1659.8 s
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-22T15:34:05Z
