@@ -1,0 +1,353 @@
+===== line g2 START 2026-12-22T03:49:08Z: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=2 --only=MONOWHEEL,MISSIONFEAS,DMGWIND,TUTORFLY,SETTLE,DRYHULL,WINGSTRUCT,IDLEPROP
+[run_gates] 0/8 jobs done · running TUTORFLY 30 s, MISSIONFEAS 30 s
+[run_gates] 0/8 jobs done · running TUTORFLY 60 s, MISSIONFEAS 60 s
+[run_gates] 0/8 jobs done · running TUTORFLY 90 s, MISSIONFEAS 90 s
+[run_gates] 0/8 jobs done · running TUTORFLY 120 s, MISSIONFEAS 120 s
+[run_gates] 0/8 jobs done · running TUTORFLY 150 s, MISSIONFEAS 150 s
+[run_gates] 0/8 jobs done · running TUTORFLY 180 s, MISSIONFEAS 180 s
+[run_gates] 0/8 jobs done · running TUTORFLY 210 s, MISSIONFEAS 210 s
+[run_gates] 0/8 jobs done · running TUTORFLY 240 s, MISSIONFEAS 240 s
+[run_gates] 0/8 jobs done · running TUTORFLY 270 s, MISSIONFEAS 270 s
+[run_gates] 0/8 jobs done · running TUTORFLY 300 s, MISSIONFEAS 300 s
+[run_gates] 0/8 jobs done · running TUTORFLY 330 s, MISSIONFEAS 330 s
+[run_gates] 0/8 jobs done · running TUTORFLY 360 s, MISSIONFEAS 360 s
+[run_gates] 0/8 jobs done · running TUTORFLY 390 s, MISSIONFEAS 390 s
+[run_gates] 0/8 jobs done · running TUTORFLY 420 s, MISSIONFEAS 420 s
+[run_gates] 2/8 jobs done · running TUTORFLY 450 s, DRYHULL 8 s
+[run_gates] 5/8 jobs done · running TUTORFLY 480 s
+[run_gates] 5/8 jobs done · running TUTORFLY 510 s
+[run_gates] 5/8 jobs done · running TUTORFLY 540 s
+[run_gates] 5/8 jobs done · running TUTORFLY 571 s
+[run_gates] 5/8 jobs done · running TUTORFLY 601 s
+[run_gates] 5/8 jobs done · running TUTORFLY 631 s
+[run_gates] 5/8 jobs done · running TUTORFLY 661 s
+[run_gates] 5/8 jobs done · running TUTORFLY 691 s
+[run_gates] 5/8 jobs done · running TUTORFLY 721 s
+[run_gates] 5/8 jobs done · running TUTORFLY 751 s
+[run_gates] 5/8 jobs done · running TUTORFLY 781 s
+[run_gates] 5/8 jobs done · running TUTORFLY 811 s
+[run_gates] 5/8 jobs done · running TUTORFLY 841 s
+[run_gates] 5/8 jobs done · running TUTORFLY 871 s
+[run_gates] 5/8 jobs done · running TUTORFLY 901 s
+[run_gates] 5/8 jobs done · running TUTORFLY 931 s
+[run_gates] 5/8 jobs done · running TUTORFLY 961 s
+[run_gates] 5/8 jobs done · running TUTORFLY 991 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1021 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1051 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1081 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1111 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1141 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1171 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1201 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1231 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1261 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1291 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1321 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1351 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1381 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1411 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1441 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1471 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1501 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1531 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1561 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1591 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1622 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1652 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1682 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1712 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1742 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1772 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1802 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1832 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1862 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1892 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1922 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1952 s
+[run_gates] 5/8 jobs done · running TUTORFLY 1982 s
+[run_gates] 5/8 jobs done · running TUTORFLY 2012 s
+[run_gates] 5/8 jobs done · running TUTORFLY 2042 s
+[run_gates] 5/8 jobs done · running TUTORFLY 2072 s
+[run_gates] 5/8 jobs done · running TUTORFLY 2102 s
+[run_gates] 5/8 jobs done · running TUTORFLY 2132 s
+[run_gates] 5/8 jobs done · running TUTORFLY 2162 s
+[run_gates] 5/8 jobs done · running TUTORFLY 2192 s
+[run_gates] 5/8 jobs done · running TUTORFLY 2222 s
+[run_gates] 5/8 jobs done · running TUTORFLY 2252 s
+[run_gates] 5/8 jobs done · running TUTORFLY 2282 s
+[run_gates] 6/8 jobs done · running DMGWIND 8 s
+[run_gates] 6/8 jobs done · running DMGWIND 38 s
+[run_gates] 6/8 jobs done · running DMGWIND 68 s
+[run_gates] 6/8 jobs done · running DMGWIND 98 s
+[run_gates] 6/8 jobs done · running DMGWIND 128 s
+[run_gates] 6/8 jobs done · running DMGWIND 158 s
+[run_gates] 6/8 jobs done · running DMGWIND 188 s
+[run_gates] 6/8 jobs done · running DMGWIND 218 s
+[run_gates] 6/8 jobs done · running DMGWIND 248 s
+[run_gates] 6/8 jobs done · running DMGWIND 278 s
+[run_gates] 6/8 jobs done · running DMGWIND 308 s
+[run_gates] 6/8 jobs done · running DMGWIND 338 s
+[run_gates] 6/8 jobs done · running DMGWIND 368 s
+[run_gates] 6/8 jobs done · running DMGWIND 399 s
+[run_gates] 6/8 jobs done · running DMGWIND 429 s
+[run_gates] 6/8 jobs done · running DMGWIND 459 s
+[run_gates] 6/8 jobs done · running DMGWIND 489 s
+[run_gates] 6/8 jobs done · running DMGWIND 519 s
+[run_gates] 6/8 jobs done · running DMGWIND 549 s
+[run_gates] 6/8 jobs done · running DMGWIND 579 s
+[run_gates] 6/8 jobs done · running DMGWIND 609 s
+[run_gates] 6/8 jobs done · running DMGWIND 639 s
+[run_gates] 6/8 jobs done · running DMGWIND 669 s
+[run_gates] 6/8 jobs done · running DMGWIND 699 s
+[run_gates] 6/8 jobs done · running DMGWIND 729 s
+[run_gates] 6/8 jobs done · running DMGWIND 759 s
+[run_gates] 6/8 jobs done · running DMGWIND 789 s
+[run_gates] 6/8 jobs done · running DMGWIND 819 s
+[run_gates] 6/8 jobs done · running DMGWIND 849 s
+[run_gates] 6/8 jobs done · running DMGWIND 879 s
+[run_gates] 6/8 jobs done · running DMGWIND 909 s
+[run_gates] 6/8 jobs done · running DMGWIND 939 s
+[run_gates] 6/8 jobs done · running DMGWIND 969 s
+[run_gates] 6/8 jobs done · running DMGWIND 999 s
+[run_gates] 6/8 jobs done · running DMGWIND 1029 s
+[run_gates] 6/8 jobs done · running DMGWIND 1059 s
+[run_gates] 6/8 jobs done · running DMGWIND 1089 s
+[run_gates] 6/8 jobs done · running DMGWIND 1119 s
+[run_gates] 6/8 jobs done · running DMGWIND 1149 s
+[run_gates] 6/8 jobs done · running DMGWIND 1179 s
+[run_gates] 6/8 jobs done · running DMGWIND 1209 s
+[run_gates] 6/8 jobs done · running DMGWIND 1239 s
+[run_gates] 6/8 jobs done · running DMGWIND 1269 s
+[run_gates] 7/8 jobs done · running MONOWHEEL 29 s
+[run_gates] 7/8 jobs done · running MONOWHEEL 59 s
+[run_gates] 7/8 jobs done · running MONOWHEEL 89 s
+[run_gates] 7/8 jobs done · running MONOWHEEL 119 s
+[run_gates] 7/8 jobs done · running MONOWHEEL 149 s
+[run_gates] 7/8 jobs done · running MONOWHEEL 179 s
+[run_gates] 7/8 jobs done · running MONOWHEEL 209 s
+[run_gates] 7/8 jobs done · running MONOWHEEL 240 s
+[run_gates] 7/8 jobs done · running MONOWHEEL 270 s
+[run_gates] 7/8 jobs done · running MONOWHEEL 300 s
+=== MONOWHEEL ===
+A. THE SPEC
+  ok   A mono kept on a taildragger and a tricycle (true, true), gone on floats and when false
+  ok   A a monowheel drops the retraction and the trailing link (retract false, oleo)
+  ok   A the tip skid clamps (0.5 -> 0.3, 0.001 -> 0.02) and goes when 0 or not a number
+  ok   A the default (two wheels, no skid) carries neither key: two mains, no skids
+B. THE FRAME
+  ok   B one axle node on the centreline (AXLEC z 0), refs.mains [106], no degenerate member
+  ok   B one wheel billed: the gear 9.6 kg / 5594 (the pair's 16.7 kg / 6759)
+  ok   B two skid shoes, mirrored (1.17,0.822,-6.365)
+  ok   B the shoe at genTipSkidZ's station (6.365 m, 6.365)
+  ok   B the drawn hoop's underside on the shoe's contact (worst 0.4 mm < 5)
+C. THE CERT AND THE DRAG
+  ok   C the ground loads on one main: gSideR gSideL gBrake gTailObs gTailSideR gTailSideL
+  ok   C a monowheel's gear drag counts one wheel (0.0580 m2, the pair's 0.1044)
+D. THE MOTOR GLIDER ON ONE WHEEL AND A TAIL SKID
+  ok   D parked: the wheel, the tail skid and one wingtip skid on the ground (AXLEC TW SK)
+  ok   D the take-off roll: 25.05 m/s in 6.55 s, the heading 8.62 deg (< 15), no crash
+  ok   D HOME's circuit on the autopilot: HOLD@0 ROLL@2 LIFTOFF@8 CLIMB@12 CROSSWIND@28 DOWNWIND@56 BASE@194 FINAL@223 FLARE@336 ROLLOUT@340 STOPPED@378, the touchdown 0.53 m/s
+E. THE NOSE SKID
+  ok   E the tile's Monowheel: a tricycle on one wheel, the nose unit ahead flying the skid's law (twMode 4)
+  ok   E parked on the wheel, the nose skid and one wingtip skid (AXLEC TW SK)
+G. THE FAIRED SKID IS THE BODY GROWN DOWN
+  ok   G one fairing, from the skin (-0.372 m, the keel -0.417) down to just above the shoe's sole (-0.634, the sole -0.649) - no spat
+H. THE BICYCLE WHEEL
+  ok   H the main weighs the bicycle wheel's law: 3.74 kg (the aircraft wheel's 6.31; 16" 1.30 kg)
+  ok   H narrower and cheaper: gear drag 0.0482 m2 (0.0580), gear 4964 (5594)
+  ok   H drawn narrow: the wheel 120 mm across (a 0.20 m wheel)
+I. THE SUNK WHEEL
+  ok   I the mains sunk half (gear.sink 0.5), a square cut through the skin (4 corners), no well (0 well faces)
+  ok   I the drag counts what stands out (0.0177 m2, unsunk 0.0551)
+  ok   I parked on the sunk wheel, the nose skid and one wingtip skid (AXLEC TW SK)
+F. THE EDITOR
+  ok   F the Undercarriage tile reads 'mono' on a centreline main (mono)
+  ok   F leaving the single wheel for a pair brings the pair's half track back (0 -> 0.86), a pair keeps its own
+(327 s)
+GATE MONOWHEEL: PASS
+=== DMGWIND ===
+(1270 s; on the certificate, damage on)
+1. THE PAGE'S STAGING: settled 2 s in the wind, 3 m/s, the throttle shut, a trunk 6 m ahead (49 winds a build)
+  the user's Cub:
+        U \ from       0     30     60     90    120    150    180    210    240    270    300    330   (deg off the nose; cell: mount members broken / plastic kJ)
+           0 m/s   0/0.0   (calm: one run)
+         2.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+           5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+         7.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+          10 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+  ok    the user's Cub: no mount member breaks in any wind to 5 m/s (25 of 49 runs gated, 49 met the trunk at 1.70-2.52 m/s; the mount's worst 0.19 of its limit)
+  --    REPORT the user's Cub at 7.5 and 10 m/s: 0 of 24 winds break the mount
+  --    REPORT the user's Cub: mirror symmetry (a wind from th vs 360 - th, the plastic work within 5 %): every pair
+  Jodel:
+        U \ from       0     30     60     90    120    150    180    210    240    270    300    330   (deg off the nose; cell: mount members broken / plastic kJ)
+           0 m/s   0/0.0   (calm: one run)
+         2.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+           5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+         7.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+          10 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+  ok    Jodel: no mount member breaks in any wind to 10 m/s (49 of 49 runs gated, 49 met the trunk at 1.94-2.42 m/s; the mount's worst 0.18 of its limit)
+  --    REPORT Jodel: mirror symmetry (a wind from th vs 360 - th, the plastic work within 5 %): every pair
+  metal Cessna:
+        U \ from       0     30     60     90    120    150    180    210    240    270    300    330   (deg off the nose; cell: mount members broken / plastic kJ)
+           0 m/s   0/0.0   (calm: one run)
+         2.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+           5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+         7.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+          10 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+  ok    metal Cessna: no mount member breaks in any wind to 10 m/s (49 of 49 runs gated, 49 met the trunk at 2.26-2.36 m/s; the mount's worst 0.15 of its limit)
+  --    REPORT metal Cessna: mirror symmetry (a wind from th vs 360 - th, the plastic work within 5 %): every pair
+2. THE PAGE'S OWN WIND on the Cub (5.48 m/s from 112 deg off the nose; the gust field 1 m over the CG at t = 2 s: -1.91, -0.11, 5.06)
+  ok    steady, started at 3 m/s (met the trunk at 2.29): mount 0, broken 0, 0 J, the mount's worst 0.19
+  ok    gust 0.5, started at 3 m/s (met the trunk at 2.29): mount 0, broken 0, 0 J, the mount's worst 0.19
+  ok    gust 1, started at 3 m/s (met the trunk at 2.29): mount 0, broken 0, 0 J, the mount's worst 0.19
+  ok    steady, started at 3.6 m/s (met the trunk at 3.04): mount 0, broken 0, 0 J, the mount's worst 0.26
+  ok    gust 0.5, started at 3.6 m/s (met the trunk at 3.04): mount 0, broken 0, 0 J, the mount's worst 0.26
+  ok    gust 1, started at 3.6 m/s (met the trunk at 3.04): mount 0, broken 0, 0 J, the mount's worst 0.26
+3. THE FLOATPLANES on the water, 10 s at 3 m/s in the wind
+  ok    Cessna floats: nothing breaks (9 winds to 10 m/s; yields 0 at most)
+  ok    twin floatplane: nothing breaks (9 winds to 10 m/s; yields 0 at most)
+  ok    the per-substep reader (sim.onSubstep, damagePush) changes nothing: 5ead851412b3 / 5ead851412b3 (13500 substeps read)
+REPORT: THE PAGE'S IMPACT SPEED (started at 3.6 m/s: the trunk met at ~3 m/s, as on the page)
+  --    REPORT the user's Cub: 0 of 49 winds break the mount (met at 2.58-3.18 m/s)
+  --    REPORT Jodel: 0 of 49 winds break the mount (met at 2.75-3.11 m/s)
+  --    REPORT metal Cessna: 0 of 49 winds break the mount (met at 3.01-3.09 m/s)
+  --    REPORT the Cub, no wind, started at 3 m/s, the trunk across the nose (-0.45..0.45 m): none of 19 break the mount
+  --    REPORT the Cub, no wind, started at 3.6 m/s, the trunk across the nose (-0.45..0.45 m): none of 19 break the mount
+  12/12 checks
+GATE DMGWIND: PASS
+=== IDLEPROP ===
+ok     1. flown at full throttle the thrust is the law's own (1025.1 N at 30 m/s; no idle term: x (1 - 1))
+  ok     1. standing with the throttle closed the thrust is zero (0.0e+0)
+  ok     2. the throttle closed at 30 m/s: -76.5 N = -0.05 x q A (-76.5)
+  ok     2. half throttle: half the law's less half the idle drag (474.3 N)
+  ok     2. sim.idleDragAt is that drag (76.5 N)
+  (no engine switch on the sim API from here: the dead-engine row read through genPropIdleK)
+  ok     3. a piston's fixed pitch: run 0.05, dead 0.1, stopped 0.04
+  ok     3. an electric motor's, driven or not: 0.03
+  ok     3. a governed propeller: 0.05 turning, 0.02 on a dead engine
+  ok     3. no propeller, no drag
+  ok     3. flown, an electric build with the throttle closed: -46.9 N = -0.03 x q A
+  ok     4. at the cruise throttle (0.690) the thrust is the cruise drag (625 against 625 N)
+  ok     4. the approach's available thrust carries the idle drag (1129 = 1074 + 55 N)
+  ok     4. ...and so does its drag (526 N)
+the stock's best glide: clean 9.65, throttle closed 8.76, engine dead 8.08
+  ok     5. dead < closed < clean, and the dead-engine glide within a quarter of the clean one
+  ok     6. thirty seconds flown with the throttle closed stay finite (the thrust down to -121 N, the wash finite)
+GATE IDLEPROP: PASS
+=== DRYHULL ===
+PASS the Super Petrel V4.2 has its hull record (table 13 + 7 rows, tetra 157,151,158,159)
+   the hull: 4.02 m, stations -2.59 .. 1.43 m (aft of the step), beam 1.25 m, gunwale 0.51 m over the step keel; inset 0.02 m, 16 stations
+
+1-3. THE BOAT AT REST (the frame builder's nodes)
+PASS rest: setHullMask took the hull
+PASS rest INSIDE: 45 of 45 cabin points dropped
+PASS rest OUTSIDE: 250 of 250 sea points kept
+PASS rest COVER: 92.5 % of the hull's waterline footprint at 0.25 m dropped (3731 of 4032; >= 85 %)
+
+4. MOVED (heeled 20 deg, pitched 10, turned 37, 12 km off)
+PASS moved: setHullMask took the hull
+PASS moved INSIDE: 45 of 45 cabin points dropped
+PASS moved OUTSIDE: 250 of 250 sea points kept
+PASS moved COVER: 92.5 % of the hull's waterline footprint at 0.25 m dropped (3731 of 4032; >= 85 %)
+
+5. OFF
+PASS a null table from another owner leaves it (true), the owner's own clears it (true -> false)
+PASS an owner silent for 2 s is dropped by frame()
+PASS a degenerate tetra (all nodes on one point) is refused
+
+6. THE DRAWN SKIN
+PASS the drawn sheet registers on the table's keel (37172 triangles, z0 0.825, y0 -0.456, rms 3.2 mm < 6)
+PASS no sea outside the drawn skin is dropped (207504 points, over 5 mm outside: 0)
+PASS and the hull is still dry: 99.9 % of the points 4 cm and more inside the drawn skin dropped (>= 95 %)
+PASS CONTROL: the straight V of hotfix 56 put back drops 5334 points of sea outside the skin, the worst by 258 mm - this row sees it
+PASS the table keeps its bow rows without a ridge (the mask fills them in its own copy, the hydro's table is untouched)
+
+7. THE CABIN ON REAL WATERPLANES
+PASS heeled 6 deg to one side: the cabin's bottom is dry to the pilot's eye, the worst film 8 cm2 at heel 6 trim -6 depth 0.12 (<= 40; 135436 points)
+PASS heeled 6 deg to one side: no hole in the sea from outside, the worst 0 cm2 (<= 40)
+PASS heeled 6 deg to the other: the cabin's bottom is dry to the pilot's eye, the worst film 4 cm2 at heel -6 trim -6 depth 0.12 (<= 40; 135440 points)
+PASS heeled 6 deg to the other: no hole in the sea from outside, the worst 0 cm2 (<= 40)
+PASS level: the cabin's bottom is dry to the pilot's eye, the worst film 8 cm2 at heel 0 trim 6 depth 0.16 (<= 40; 138038 points)
+PASS level: no hole in the sea from outside, the worst 0 cm2 (<= 40)
+PASS CONTROL: with the outside eye's margin the cabin shows a film of 2692 cm2 at heel 6 trim -3 depth 0.16 - this row sees it
+
+8. A PLAIN V (the ridges taken out of the table)
+PASS the bottom is the straight V: 0 of 20284 points under it dropped, 10711 of 10711 over it by 20 mm dropped
+
+9. RULES
+PASS the fragment declares the dry hull's uniforms at DRY_N 16
+PASS the shader's station range is DRY_N's
+PASS the shader and its CPU twin hold the same bottom margins: an inset down for an eye aboard, three quarters of one up from outside
+PASS and round the ridge alike
+PASS and call the same eye aboard
+PASS the water pass discards on wDryIn(vWP) (the drawn, displaced point)
+PASS the uniforms are made at DRY_N
+PASS app.js feeds the flown hull every frame and clears it when there is none
+
+GATE DRYHULL: PASS
+=== WINGSTRUCT ===
+cub plane 0R cub 8532t
+  cub plane 0L cub 8532t
+  jodel plane 0R dbox 5798t
+  jodel plane 0L dbox 5798t
+  metal plane 0R alloy 10488t
+  metal plane 0L alloy 10488t
+  floats plane 0R alloy 11064t
+  floats plane 0L alloy 11064t
+  twinFloats plane 0R cub 10146t
+  twinFloats plane 0L cub 10146t
+  petrel plane 0R carbon 1224t
+  petrel plane 0L carbon 1224t
+  petrel plane 1R carbon 1176t
+  petrel plane 1L carbon 1176t
+  selftest: 19 of 19 caught
+  229 checks
+GATE WINGSTRUCT: PASS
+=== TUTORFLY ===
+ok   0 the run ended well  (8 beats)
+  ok   1 the eight beats, in order  (T0,T1,T2,T3,T4,T5,T6,T7)
+  ok   1 the effects: T1 the hangar and the client's Cub, T4 the gift, T7 the island open on the checkpoint  (hangar,clientPlane | giftPlane | open,checkpoint)
+  ok   1 the end is the checkpoint: 17 July, 12 000, the one seed  ({"day":{"date":"2026-07-17","utc":57600},"wallet":12000,"seed":"jolene"})
+  ok   1 ...the same state as "New career, no tutorial"
+  ok   1 ...one aeroplane (the starter), the one job done, the machine shop at segment 1  ([["Rufus"],["field.02"],1])
+  ok   2 the builds' rows: 5 and 4, all open on the start file, all met on the target
+  ok   2 neither target fails the airworthiness tier of its design check  ([{"safe":"warn","comm":"warn","commFail":[]},{"safe":"warn","comm":"warn","commFail":[]}])
+  ok   2 the upgraded Cub is signed before the job: both certificates  ({"safe":true,"comm":true,"why":""})
+  ok   3 four flights, every one ended well  (T1_move:ok | T4_delivery:ok | T6_job:ok | T7_floats:ok)
+  ok   3 from and to are the story's places: the cabin strip, the field, the owner's strip, the seaplane base  ({"cabin":"w1","home":"HOME","client":"w6","water":"SEA"})
+  ok   3 T1_move: boarded, started, TAXIED, took off, flew, landed and stopped (1136 s flown)  (board > start-up > taxi to the hold > take-off > on the way to the final > land and stop on HOME)
+  ok   3 T4_delivery: boarded, started, TAXIED, took off, flew, landed and stopped (1187 s flown)  (board > start-up > taxi to the hold > take-off > on the way to the final > land and stop on w6)
+  ok   3 T7_floats: boarded, started, TAXIED, took off, flew, landed and stopped (350 s flown)  (board > start-up > taxi to the hold > take-off > on the way to the final > land and stop on SEA)
+  ok   3 the one job flown with its load: feasible, 2 flights, 1151 s  (HOME > w3              580 s  stop w3 [picked:0@0] | aboard 40 kg + 0 pax || w3 > HOME              571 s  stop HOME [sub:0@0 stage@0 say done] | aboard 40 kg + 0 pax | 1.1 m from the stand)
+  ok   3 the tutorial's time in the air and on the taxiways  (3824 s)
+  ok   4 the tutorial is played with the story pack in use and adopted at the career's birth (the page since the switch-over)  ([{"id":"story","n":91,"held":0},["HOME: starts without metal, wood","w1: starts without metal, wood"]])
+  ok   4 after the tutorial: the board is the pack's, nothing drawn, projects open  ({"n":34,"drawn":0,"projectsOpen":7})
+  ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
+19 checks, 0 failed
+GATE TUTORFLY: PASS
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (912.9 m)
+  (427 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+=== SETTLE ===
+bridges: 1
+max road cross-height @4m: 3.13 m
+settle: 9 settlements | 10 road pieces (47.7 km) | 132 buildings | bake 380 ms | 14 checks, 0 failed
+GATE SETTLE: PASS
+
+──────── summary ────────
+MONOWHEEL PASS   328.3 s
+DMGWIND   PASS  1270.1 s
+IDLEPROP  PASS     3.4 s
+DRYHULL   PASS    16.2 s
+WINGSTRUCT PASS    12.2 s
+TUTORFLY  PASS  2304.0 s
+MISSIONFEAS FAIL   429.8 s
+SETTLE    PASS     5.3 s
+total           4369.3 s
+wall            3902.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== line g2 END 2026-12-22T04:54:11Z exit 1
