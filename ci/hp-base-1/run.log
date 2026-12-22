@@ -144,3 +144,19 @@ GATE DMGSETTLE: FAIL
 [run_gates] 7/15 jobs done · running POD 46 s, ENGTORQUE 46 s, STORYPACK 9 s
 [run_gates] 7/15 jobs done · running POD 76 s, ENGTORQUE 76 s, STORYPACK 39 s
 [run_gates] 10/15 jobs done · running POD 106 s, ENGTORQUE 106 s, SCENERYED 6 s
+[run_gates] 10/15 jobs done · running POD 136 s, ENGTORQUE 136 s, SCENERYED 36 s
+[run_gates] 11/15 jobs done · running POD 166 s, SCENERYED 66 s, PREMRASTER 25 s
+[run_gates] 12/15 jobs done · running POD 196 s, PREMRASTER 55 s
+[run_gates] 12/15 jobs done · running POD 226 s, PREMRASTER 85 s
+[run_gates] 13/15 jobs done · running PREMRASTER 115 s
+[run_gates] 13/15 jobs done · running PREMRASTER 145 s
+[run_gates] 13/15 jobs done · running PREMRASTER 175 s
+[run_gates] 13/15 jobs done · running PREMRASTER 205 s
+[run_gates] 13/15 jobs done · running PREMRASTER 235 s
+[run_gates] 13/15 jobs done · running PREMRASTER 265 s
+[run_gates] 13/15 jobs done · running PREMRASTER 295 s
+[run_gates] 13/15 jobs done · running PREMRASTER 325 s
+[run_gates] 13/15 jobs done · running PREMRASTER 355 s
+[run_gates] 13/15 jobs done · running PREMRASTER 386 s
+[run_gates] 13/15 jobs done · running PREMRASTER 416 s
+[run_gates] 14/15 jobs done · running DMGSKINGPU 7 s
