@@ -1,0 +1,1 @@
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILD,COMMITHYGIENE,GARAGEFIRST,PHONETRIP,ROUNDTRIP,UISMOKE,INSTANT,BOOT,GFX,FRAMECOST
