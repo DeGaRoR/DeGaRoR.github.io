@@ -3,3 +3,4 @@ ref 585672f5b5f8a7289c9f73c67fd4174eace03431, worktree /workspace/wt-stolfly-1
 start 2026-12-22T17:32:34Z; nproc 4; node v22.24.0
 cmd (repo root, built files never committed): cd flyDiy && node tools/build.js > ../ci/stolfly-1/build.log 2>&1 ; node --max-old-space-size=3500 tools/_stol_check.js --cub > ../ci/stolfly-1/run.log 2>&1 (whole stdout+stderr)
 box: reds-ws189-w-1 (one node probe at a time) ran beside it
+end 2026-12-22T17:43:15Z

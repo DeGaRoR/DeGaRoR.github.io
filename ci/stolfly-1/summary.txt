@@ -1,7 +1,6 @@
 stolfly-1 (WORKER-8): 585672f5b built (build 5a3710535efb, build exit 0); node tools/_stol_check.js --cub, whole stdout in run.log. A probe: verdict only from its own GATE line.
 
-GATE line: 
-(no GATE line yet: RUNNING)
+GATE line: GATE STOL: PASS
 
 stock Cub / master's pinned lap lines:
      stock Cub, master's pinned lap: lift-off run 105.5 m, landing roll 93.0 m; flown here: 149.9 m, 93.0 m
@@ -10,3 +9,4 @@ stock Cub / master's pinned lap lines:
 
 FAIL rows:
 
+exit 0
