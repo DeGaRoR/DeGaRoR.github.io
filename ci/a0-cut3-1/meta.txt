@@ -31,3 +31,9 @@ L24: 2026-12-22T19:42:16Z -> 2026-12-22T19:46:29Z exit 0: node tools/run_gates_l
 L25: NOT RUN - whole line skipped: TOW (SKIPPED-TIMING): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
 L26: 2026-12-22T19:46:33Z -> 2026-12-22T20:20:33Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
 base verdicts REUSED (same gate, same base 8dec759d6, HEAD checked there): BOOTLIFT from claude/ci-results-a0-hp3-1:ci/a0-hp3-1/B-BOOTLIFT.log | TOUR from claude/ci-results-a0-hp3-1:ci/a0-hp3-1/B-jobs2.log | UNIFY from claude/ci-results-a0-hp3-1:ci/a0-hp3-1/B-jobs2.log | ROUTE from claude/ci-results-a0-hp3-1:ci/a0-hp3-1/B-jobs2.log | CONTACT from claude/ci-results-a0-hp3-1:ci/a0-hp3-1/B-jobs2.log | DESIGNCHECK from claude/ci-results-a0-hp3-1:ci/a0-hp3-1/B-jobs2.log | MISSIONFEAS from claude/ci-results-a0-hp3-1:ci/a0-hp3-1/B-jobs2.log | ENGCONFIG from claude/ci-results-a0-hp3-1:ci/a0-hp3-1/B-jobs2.log
+B-head: 2026-12-22T20:21:04Z -> 2026-12-22T20:21:04Z exit 0: test "$(git rev-parse --short=9 HEAD)" = "8dec759d6" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+base HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (built as committed, no build)
+B-make: 2026-12-22T20:21:04Z -> 2026-12-22T20:21:04Z exit 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+B-jobs2: 2026-12-22T20:21:04Z -> 2026-12-22T20:22:09Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MEDIA,SLOPE
+rows not word for word on the base: MEDIA (1)
+end 2026-12-22T20:22:09Z
