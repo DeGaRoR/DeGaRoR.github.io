@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T18:01:57Z
+2026-12-22T18:02:57Z
 RUNNING: pl-edit-a-dc3 since 17:17Z (build, then _instant_pick_check --builds dc3 --all, alone; several hours)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3 at 17:53Z: 
@@ -101,3 +101,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - reds-full8d-4 DONE on helper 6 (claude/ci-results-reds-full8d-4): master 8dec759d6 PASS 76 / FAIL 7 / NO VERDICT 0 of 83 (FAIL: MICRO, TERRAINMATCH, PREMCOOK, DMGCLUSTERS, TAILWHEEL, ROUTE, TOW) + DERIVED rows 5 PASS. Helper 6 archived; its slot went to helper 13 (settle3 master A, + STOL for stick)
 - settle3 card_A (helper 11): its first run was killed by its tool's 2 h background cap at 14/22 jobs (NO VERDICT for all 20, kept as run_cut1.log); relaunched detached at 17:59Z, ~2.5 h. Helpers 12 and 16 warned to run detached
 - heatnet-5 (* Engines · heat ~18:00Z: claude/engines-heat-wip ef4dc56ab, build + the full core battery --verbose, master for any red) -> helper 19 (session_01RorUqFccUYvP7K5n3qLvty), started at once ~18:02Z (it took the slot helper 6 freed before helper 13 connected); told to run detached and push hourly
+- deform-w4-stick chatter.txt DONE (helper 8): on 3275ea774 the jodel fin settles (fastest node 0.029 / 0.005 m/s, e633 0.243 / 0.276); the metal core is slower (0.346 / 0.136, e633 0.670 / 0.459); metal #12 does NOT slow (0.275 / 0.285; e633 0.214 / 0.150, 7c2b 0.089 / 0.064), its fastest nodes the tail's H* nodes, none a contact; TPB#28 sticks 74.7 % of substeps; core contacts WB#67/68/69, WF#41 flip stick<->slide 149-200 times a second of substeps
