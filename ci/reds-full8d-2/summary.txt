@@ -1,4 +1,4 @@
-reds-full8d-2: line 12/16 in 16:13:41
+reds-full8d-2: line 13/16 in 16:15:04
 reds-full8d-2 (* A0 REDS, the fresh full count of master): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master after hotfix 2, BUILT: no build); list full8d/reds-full8d-2.txt from claude/reds-full-jobs 3dfee2d61, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 1; never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -84,7 +84,7 @@ L09 APSMOOTH         FAIL
 L10 NOCONES          PASS
 L11 DMGCERTCOST      PASS
 L12 BOOTLIFT         FAIL (1)
-L13 PHONETRIP        not run yet
+L13 PHONETRIP        PASS
 L14 INSTANT          not run yet
 L15 DMGUPLOAD        not run yet
 line 16 (for n in 12 2 11 22 53 23 108 54; do echo "): not run yet
@@ -128,5 +128,6 @@ note: POSEBACK, GLIDE, GEN, WS109 print two GATE lines, one of information and o
 == L12.log: ===== LINE 12/16 2026-12-22T15:45:16Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT -> ===== EXIT 1 2026-12-22T16:13:41Z
   BOOTLIFT FAIL rows, word for word:
         FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
+== L13.log: ===== LINE 13/16 2026-12-22T16:13:44Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP -> ===== EXIT 0 2026-12-22T16:15:04Z
 
-counts so far: PASS 73 / FAIL 7 / NO VERDICT 0
+counts so far: PASS 74 / FAIL 7 / NO VERDICT 0
