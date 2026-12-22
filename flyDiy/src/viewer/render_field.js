@@ -202,14 +202,14 @@ const FIELD_VIEW = (() => {
     try {
       const c = Math.cos(a.hdg), sn = Math.sin(a.hdg), ap = site && site.apron;
       const apV = ap ? (((ap.x0 + ap.x1) / 2 - a.x) * -sn + ((ap.z0 + ap.z1) / 2 - a.z) * c) : 1, side = apV > 0 ? -1 : 1;
-      const LEN = 150, DEP = 22, U0 = -a.len / 2 + 110, V0 = side * (a.wid / 2 + 24 + DEP / 2);
-      const CW = 256, CH = 2048, cv = canvas(CW, CH), g = cv.getContext('2d'), R = rng(53);
-      g.clearRect(0, 0, CW, CH); g.save(); g.translate(CW / 2, CH / 2); g.rotate(side > 0 ? -Math.PI / 2 : Math.PI / 2); g.scale(side > 0 ? -1 : 1, 1);
+      const LEN = a.len - 220, DEP = Math.min(110, LEN * 0.05), U0 = -a.len / 2 + 110, V0 = side * (a.wid / 2 + 40 + DEP / 2);   // (the user: "far too small... span almost the full runway")
+      const CW = 256, CH = 4096, cv = canvas(CW, CH), g = cv.getContext('2d'), R = rng(53);
+      g.clearRect(0, 0, CW, CH); g.save(); g.translate(CW / 2, CH / 2); g.rotate(side > 0 ? Math.PI / 2 : -Math.PI / 2);   /* (the user: "rotate 180 degrees for the letters facing the other way") */ g.scale(side > 0 ? -1 : 1, 1);
       g.font = 'bold 200px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(226,224,214,0.92)';
       const txt = 'WINGSMITH LAB', tw = g.measureText(txt).width; g.scale((CH * 0.94) / tw, (CW * 0.86) / 200); g.fillText(txt, 0, 8); g.restore();
       g.globalCompositeOperation = 'destination-out';                                  // the years: worn patches and chips, grass showing through
-      for (let i = 0; i < 90; i++) { const r = 6 + R() * 26; g.fillStyle = 'rgba(0,0,0,' + (0.15 + R() * 0.35).toFixed(2) + ')'; g.beginPath(); g.ellipse(R() * CW, R() * CH, r * 0.6, r, 0, 0, Math.PI * 2); g.fill(); }
-      for (let i = 0; i < 2600; i++) { g.fillStyle = 'rgba(0,0,0,0.8)'; g.fillRect(R() * CW, R() * CH, 1 + R() * 2.5, 1 + R() * 2.5); }
+      for (let i = 0; i < 160; i++) { const r = 6 + R() * 30; g.fillStyle = 'rgba(0,0,0,' + (0.15 + R() * 0.35).toFixed(2) + ')'; g.beginPath(); g.ellipse(R() * CW, R() * CH, r * 0.6, r, 0, 0, Math.PI * 2); g.fill(); }
+      for (let i = 0; i < 5200; i++) { g.fillStyle = 'rgba(0,0,0,0.8)'; g.fillRect(R() * CW, R() * CH, 1 + R() * 2.5, 1 + R() * 2.5); }
       g.globalCompositeOperation = 'source-over';
       const nm = mat(texOf(THREE, cv, 1, 1, aniso), 2); nm.transparent = true; const t = nm.map; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
       const m = sheet(THREE, a.x + (U0 + LEN / 2) * c - V0 * sn, a.z + (U0 + LEN / 2) * sn + V0 * c, LEN / 2, DEP / 2, a.hdg, 0.02, nm);
