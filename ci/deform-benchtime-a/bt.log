@@ -5,3 +5,28 @@ TIME superpetrel_V4_1.json                        median 374 ms (min 312, max 57
 TIME stearman_2026-10.json                        median 209 ms (min 189, max 252) | BROKE UP at 4.75 g
 TIME tigermoth_2026-10.json                       median 204 ms (min 168, max 223) | BROKE UP at 5.7 g
 TIME electric_trainer.json                        median 79 ms (min 66, max 109) | BROKE UP at 4.75 g
+TIME cessna172r_2026-11-08.json                   median 55 ms (min 31, max 59) | HELD — over yield
+### round 1 base
+TIME superpetrel_V4_2.json                        median 917 ms (min 742, max 972) | BROKE UP at 5.7 g
+TIME dc3_2026-10.json                             median 336 ms (min 215, max 421) | HELD — over yield
+TIME superpetrel_V4_1.json                        median 369 ms (min 333, max 457) | BROKE UP at 5.7 g
+TIME stearman_2026-10.json                        median 215 ms (min 126, max 244) | BROKE UP at 4.75 g
+TIME tigermoth_2026-10.json                       median 173 ms (min 151, max 260) | BROKE UP at 5.7 g
+TIME electric_trainer.json                        median 91 ms (min 71, max 116) | BROKE UP at 3.8 g
+TIME cessna172r_2026-11-08.json                   median 38 ms (min 28, max 48) | HELD — over yield
+### round 2 fix
+TIME superpetrel_V4_2.json                        median 548 ms (min 372, max 660) | BROKE UP at 5.7 g
+TIME dc3_2026-10.json                             median 318 ms (min 230, max 398) | HELD — over yield
+TIME superpetrel_V4_1.json                        median 447 ms (min 309, max 526) | BROKE UP at 5.7 g
+TIME stearman_2026-10.json                        median 211 ms (min 200, max 278) | BROKE UP at 4.75 g
+TIME tigermoth_2026-10.json                       median 295 ms (min 189, max 375) | BROKE UP at 5.7 g
+TIME electric_trainer.json                        median 98 ms (min 85, max 121) | BROKE UP at 4.75 g
+TIME cessna172r_2026-11-08.json                   median 27 ms (min 23, max 33) | HELD — over yield
+### round 2 base
+TIME superpetrel_V4_2.json                        median 1142 ms (min 975, max 1174) | BROKE UP at 5.7 g
+TIME dc3_2026-10.json                             median 326 ms (min 284, max 425) | HELD — over yield
+TIME superpetrel_V4_1.json                        median 355 ms (min 333, max 548) | BROKE UP at 5.7 g
+TIME stearman_2026-10.json                        median 138 ms (min 134, max 181) | BROKE UP at 4.75 g
+TIME tigermoth_2026-10.json                       median 146 ms (min 111, max 217) | BROKE UP at 5.7 g
+TIME electric_trainer.json                        median 67 ms (min 63, max 114) | BROKE UP at 3.8 g
+TIME cessna172r_2026-11-08.json                   median 25 ms (min 22, max 29) | HELD — over yield
