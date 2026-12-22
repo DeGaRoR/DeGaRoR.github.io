@@ -112,7 +112,8 @@ ROCKMAP PASS
 COVERBLOCKS PENDING (not printed yet)
 ACCEPT PENDING (not printed yet)
 DMGCERT PENDING (not printed yet)
-TAKEOFF PENDING (not printed yet)
+TAKEOFF FAIL  ((exit code 1))
+      FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 FLIGHTSCRIPT PENDING (not printed yet)
 PROPCLEAR PENDING (not printed yet)
 ULTRALIGHT PENDING (not printed yet)
@@ -130,7 +131,7 @@ DMGCRASHUI PENDING (not printed yet)
 PHONETRIP PENDING (not printed yet)
 DMGUPLOAD PENDING (not printed yet)
 
-totals: 93 PASS, 4 FAIL, 0 NO VERDICT, 0 SKIPPED, 20 PENDING (run still going) of 117
+totals: 93 PASS, 5 FAIL, 0 NO VERDICT, 0 SKIPPED, 19 PENDING (run still going) of 117
 
 PHONETAP SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
 PRECISE SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
