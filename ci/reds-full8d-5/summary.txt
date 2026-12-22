@@ -128,7 +128,14 @@ PREMRASTER       FAIL       line 5
     | FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
 ROLLSND          PASS       line 5
     GATE ROLLSND: PASS
-line 6: running (not counted yet)
+DESIGNCHECK      FAIL       line 6
+    GATE DESIGNCHECK: FAIL
+    | VALIDATED - no FAIL row
+    |   FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+    | DESIGNCHECK: 31/32 ok, 1 FAIL
+TANKMOUNT        PASS       line 6
+    GATE TANKMOUNT: PASS
+line 7: running (not counted yet)
 
-gate rows so far: PASS 51 / FAIL 5 / NO VERDICT 0 / SKIP 0
+gate rows so far: PASS 52 / FAIL 6 / NO VERDICT 0 / SKIP 0
 DERIVED planes: PASS 0 / FAIL 0 / NO VERDICT 0

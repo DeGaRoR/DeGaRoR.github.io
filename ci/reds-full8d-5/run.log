@@ -2179,3 +2179,242 @@ BATTERY: FAIL — never deliver red.
 ## line 6: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNCHECK,TANKMOUNT
 ## start 2026-12-22T12:50:58Z
 [run_gates] 0/2 jobs done · running DESIGNCHECK 30 s, TANKMOUNT 30 s
+[run_gates] 0/2 jobs done · running DESIGNCHECK 60 s, TANKMOUNT 60 s
+[run_gates] 0/2 jobs done · running DESIGNCHECK 90 s, TANKMOUNT 90 s
+[run_gates] 0/2 jobs done · running DESIGNCHECK 120 s, TANKMOUNT 120 s
+[run_gates] 0/2 jobs done · running DESIGNCHECK 150 s, TANKMOUNT 150 s
+[run_gates] 0/2 jobs done · running DESIGNCHECK 180 s, TANKMOUNT 180 s
+=== DESIGNCHECK ===
+VALIDATED - no FAIL row
+  ok     cub: WARN pitch.sm=0.033(warn) pitch.Vh=0.362 pitch.short=0.66 ctl.elevator=0.166 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.09 roll.clb=-0.038 roll.spiral=15.16(warn) yaw.dutch=0.214 roll.mode=0.08 ctl.aileron=0.265 ctl.rudder=13.6
+           warn pitch.sm: as drawn 0.177, at the worst loading corner (full cabin · reserves) 0.033 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.03 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 15.16 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+  ok     jodel: WARN pitch.sm=0.021(warn) pitch.Vh=0.338 pitch.short=0.7 ctl.elevator=0.269 ctl.flare=1 yaw.Vv=0.032 yaw.cnb=0.115 roll.clb=-0.189 roll.spiral=- yaw.dutch=0.067(warn) roll.mode=0.11 ctl.aileron=0.28 ctl.rudder=16.48
+           warn pitch.sm: as drawn 0.045, at the worst loading corner (solo · reserves) 0.021 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.05 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.dutch: frequency 2.53 rad/s (period 2.48 s), damping 0.067 -> more fin area further aft (yaw damping grows with fin area x arm squared); less dihedral also calms it, at the spiral's expense
+  ok     cessna: PASS pitch.sm=0.281 pitch.Vh=0.593 pitch.short=0.5 ctl.elevator=0.388 ctl.flare=1 yaw.Vv=0.038 yaw.cnb=0.155 roll.clb=-0.075 roll.spiral=- yaw.dutch=0.195 roll.mode=0.1 ctl.aileron=0.196 ctl.rudder=19.22
+  ok     floats: PASS pitch.sm=0.202 pitch.Vh=0.455 pitch.short=0.43 ctl.elevator=0.157 ctl.flare=1 yaw.Vv=0.039 yaw.cnb=0.143 roll.clb=-0.061 roll.spiral=36.09 yaw.dutch=0.182 roll.mode=0.1 ctl.aileron=0.241 ctl.rudder=22.42
+  ok     twinFloats: WARN pitch.sm=0.023(warn) pitch.Vh=0.324 pitch.short=0.78 ctl.elevator=0.148 ctl.flare=1 yaw.Vv=0.019(warn) yaw.cnb=0.054 roll.clb=-0.028 roll.spiral=14.75(warn) yaw.dutch=0.177 roll.mode=0.09 ctl.aileron=0.179 ctl.rudder=13.34
+           warn pitch.sm: as drawn 0.039, at the worst loading corner (solo · reserves) 0.023 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.04 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.Vv: fin area 1.71 m2 on a 2.36 m arm against the wing's 17.7 m2 x 11.8 m span -> the fin is too small or too close: grow it by 0.06 m2, or move it aft by 0.09 m
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 14.75 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+THE USER'S MOSQUITO (the repro builds, joined) - printed
+           mosquito_2: WARN pitch.sm=0.138 pitch.Vh=0.405 pitch.short=0.57 ctl.elevator=0.175 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.071 roll.clb=-0.036 roll.spiral=18.68(warn) yaw.dutch=0.197 roll.mode=0.06 ctl.aileron=0.25 ctl.rudder=15.99
+           mosquito_3: PASS pitch.sm=0.274 pitch.Vh=0.593 pitch.short=0.56 ctl.elevator=0.284 ctl.flare=1 yaw.Vv=0.04 yaw.cnb=0.131 roll.clb=-0.167 roll.spiral=- yaw.dutch=0.174 roll.mode=0.06 ctl.aileron=0.153 ctl.rudder=15.44
+THE USER'S RUFUS (nose-heavy: the elevator runs out before the stall) - ctl.flare catches it
+  ok     rufus: ctl.flare warn (1.1 x Vs; flown 1.16) -> it is nose-heavy for its elevator: the CG 0.15 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+DOCTORED - each defect fails on its own row, with a fix
+  ok     the fin shrunk to 30 %: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 0.58 m2 (moving it aft would take 8 m: the area is what is missing)
+  ok     the fin a sliver (12 %): yaw.Vv fail (0.003) -> the fin is too small or too close: grow it by 0.76 m2 (moving it aft would take 28 m: the area is what is missing)
+  ok     the fin dragged forward to 1.2 m behind the wing: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 1.93 m2 (moving it aft would take 3 m: the area is what is missing)
+  ok     the stab shrunk to 40 %: pitch.Vh fail (0.145) -> grow the stabiliser by 1.07 m2 (moving it aft would take 5 m: the area is what is missing)
+  ok     the tail pulled 1.2 m forward: pitch.sm fail (-0.021) -> move the CG forward by 0.12 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+  ok     no aileron: ctl.aileron fail (0) -> longer or wider ailerons (their span outboard counts most)
+  ok     the wing 0.4 m aft of the CG: ctl.flare fail (1.35) -> it is nose-heavy for its elevator: the CG 0.34 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+  ok     the engine 0.8 m forward: ctl.elevator pass (0.086), ctl.flare warn (1.18 x Vs) -> it is nose-heavy for its elevator: the CG 0.2 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+SWEEPS - the physics points the right way
+  ok     fin area x0.6..1.5 -> yaw stiffness rises: 0.0755 0.0839 0.0902 0.0960 0.1001
+  ok     fin area x0.6..1.5 -> dutch-roll damping (zeta x wn) rises: 0.3935 0.4274 0.4509 0.4702 0.4802
+  ok     fin area x0.6..1.5 -> the spiral root rises (less stable): 0.0438 0.0449 0.0457 0.0465 0.0473
+  ok     dihedral 0..6 deg -> dihedral effect grows (Clb falls): -0.0205 -0.0473 -0.0743 -0.1018 -0.1295
+  ok     dihedral 0..6 deg -> the spiral root falls (more stable): 0.0536 0.0418 0.0299 0.0180 0.0058
+  ok     tail moved -0.6..+0.6 m -> static margin rises: 0.149 0.164 0.177 0.186 0.189
+DATA AND DETERMINISM
+  ok     13 rows, every one with id/group/label/level/limit/why and a fix when not a pass
+  ok     the same build twice: the same check to the bit
+  ok     the bench renders every row (benchDesignHtml)
+THE BOOM - a stressed skin is a shell, a truss a truss
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+  ok     the Cub's tube-and-fabric fuselage stays a truss (no shell)
+THE MARGINS ARE THE GARAGE CG COLOURS
+  ok     cub: pitch.sm warn = the garage CG colour orange (worst corner 0.031, drawn 0.175 green)
+  ok     jodel: pitch.sm warn = the garage CG colour orange (worst corner 0.021, drawn 0.045 orange)
+  ok     cessna: pitch.sm pass = the garage CG colour green (worst corner 0.281, drawn 0.317 green)
+  ok     the Cub row follows GEN_MARGIN_BANDS: the orange edge raised over its margin -> pass becomes warn
+  ok     the pitch.sm row carries no margin number of its own (only GEN_MARGIN_BANDS)
+
+DESIGNCHECK: 31/32 ok, 1 FAIL
+GATE DESIGNCHECK: FAIL
+(exit code 1)
+[run_gates] 1/2 jobs done · running TANKMOUNT 210 s
+[run_gates] 1/2 jobs done · running TANKMOUNT 240 s
+[run_gates] 1/2 jobs done · running TANKMOUNT 270 s
+[run_gates] 1/2 jobs done · running TANKMOUNT 300 s
+[run_gates] 1/2 jobs done · running TANKMOUNT 330 s
+[run_gates] 1/2 jobs done · running TANKMOUNT 360 s
+=== TANKMOUNT ===
+cub x1             vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  cub x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  cub x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pietenpol x1       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  pietenpol x0.66    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  pietenpol x0.45    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  tigermoth x1       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  tigermoth x0.66    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  tigermoth x0.45    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  stearman x1        vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  stearman x0.66     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  stearman x0.45     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  camel x1           vessels 1  mount meshes 0  shell 185/396  hardware 324/1075 past a skin [straps 324/776 63.9mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 141.4 mm through fuselage sheet
+  camel x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1075 past a skin  omitted: filler,vent  fit ok  flown ves 3
+  camel x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1075 past a skin  omitted: filler,vent  fit ok  flown ves 3
+  pittsAlike x1      vessels 1  mount meshes 0  shell 98/396  hardware 148/1075 past a skin [straps 148/776 22.2mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 56.4 mm through fuselage sheet
+  pittsAlike x0.66   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pittsAlike x0.45   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  sesqui x1          vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  sesqui x0.66       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  sesqui x0.45       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  jodel x1           vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  jodel x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  jodel x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  c172 x1            vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  c172 x0.66         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  c172 x0.45         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  chinook x1         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 2
+  chinook x0.66      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 2
+  chinook x0.45      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 2
+  caravan x1         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  caravan x0.66      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  caravan x0.45      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  rv x1              vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  rv x0.66           vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  rv x0.45           vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  spitfire x1        vessels 1  mount meshes 0  shell 70/396  hardware 34/1075 past a skin [straps 34/776 8.4mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 25.5 mm through fuselage sheet
+  spitfire x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  spitfire x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  roadster x1        vessels 1  mount meshes 0  shell 0/396  hardware 0/1276 past a skin  fit ok  flown ves 4
+  roadster x0.66     vessels 1  mount meshes 0  shell 0/396  hardware 0/1276 past a skin  fit ok  flown ves 4
+  roadster x0.45     vessels 1  mount meshes 0  shell 0/396  hardware 0/1276 past a skin  fit ok  flown ves 4
+  savannah x1        vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  savannah x0.66     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  savannah x0.45     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  ul1 x1             vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ul1 x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  ul1 x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  floatplane x1      vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  floatplane x0.66   vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  floatplane x0.45   vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  pusherPod x1       vessels 1  mount meshes 0  shell 0/396  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pusherPod x0.66    vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pusherPod x0.45    vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  motorglider x1     vessels 1  mount meshes 0  shell 295/396  hardware 729/926 past a skin [straps 579/776 230.7mm, sender 150/150 88.4mm]  omitted: filler,sump,outlet,vent  fit NOT  flown ves 3  worst shell 317.1 mm through 
+  motorglider x0.66  vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  motorglider x0.45  vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  radial x1          vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  radial x0.66       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  radial x0.45       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  etrainer x1        vessels 1  mount meshes 0  shell 289/396  hardware 683/926 past a skin [straps 533/776 181.9mm, sender 150/150 77mm]  omitted: filler,sump,outlet,vent  fit NOT  flown ves 3  worst shell 283.3 mm through 
+  etrainer x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  etrainer x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ttail x1           vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ttail x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ttail x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  vtail x1           vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  vtail x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  vtail x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  mw5 x1             vessels 1  mount meshes 0  shell 203/396  hardware 538/1046 past a skin [straps 388/776 189.3mm, sender 150/150 64.9mm]  omitted: sump,outlet,vent  fit NOT  flown ves 4  worst shell 241.7 mm through 
+  mw5 x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  mw5 x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  archaeopteryx x1   vessels 3  mount meshes 0  shell 180/1221  hardware 174/4331 past a skin [ribs 174/1940 11.6mm]  omitted: terminals,feet,terminals,feet,vent  fit NOT/NOT/NOT  flown ves 5  worst shell 25.2 mm through edSpinner
+  KNOWN archaeopteryx x0.66: the hanging nacelle's pod: an auto-placed pack is judged by the bay's section (owed: TANK-FIT on this pod)
+  archaeopteryx x0.66 vessels 3  mount meshes 0  shell 0/1221  hardware 0/5153 past a skin  omitted: vent  fit ok/ok/NOT  flown ves 5
+  KNOWN archaeopteryx x0.45: the hanging nacelle's pod: an auto-placed pack is judged by the bay's section (owed: TANK-FIT on this pod)
+  archaeopteryx x0.45 vessels 3  mount meshes 0  shell 0/1221  hardware 0/5153 past a skin  omitted: vent  fit ok/ok/NOT  flown ves 5
+  ENGINELESS ls4: no tank or pack (card nose 5 L, the join none)
+  ls4 x1             vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  da62 x1            vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  da62 x0.66         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  da62 x0.45         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  twinBush x1        vessels 1  mount meshes 0  shell 106/396  hardware 12/1195 past a skin [straps 12/776 42.1mm]  omitted: vent  fit NOT  flown ves 4  worst shell 116.3 mm through fuselage sheet
+  twinBush x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  twinBush x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  skymaster x1       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  skymaster x0.66    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  skymaster x0.45    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  p38 x1             vessels 1  mount meshes 0  shell 187/396  hardware 324/1118 past a skin [straps 260/776 201.3mm, sump 64/72 130.1mm]  omitted: outlet,vent  fit NOT  flown ves 4  worst shell 292.1 mm through 
+  p38 x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  p38 x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pushPull x1        vessels 1  mount meshes 0  shell 96/396  hardware 88/1075 past a skin [straps 88/776 21.3mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 93.5 mm through fuselage sheet
+  pushPull x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  pushPull x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  trimotor x1        vessels 1  mount meshes 0  shell 97/396  hardware 64/1075 past a skin [straps 62/776 15.9mm, sump 2/72 1.4mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 70.2 mm through fuselage sheet
+  trimotor x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  trimotor x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  fourEngine x1      vessels 1  mount meshes 0  shell 88/396  hardware 62/1195 past a skin [straps 62/776 17.7mm]  omitted: vent  fit NOT  flown ves 4  worst shell 92.4 mm through fuselage sheet
+  fourEngine x0.66   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  fourEngine x0.45   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  beaver x1          vessels 1  mount meshes 0  shell 96/396  hardware 113/1075 past a skin [straps 88/776 21mm, sump 25/72 50.5mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 92 mm through fuselage sheet
+  beaver x0.66       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  beaver x0.45       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+GATE TANKMOUNT: PASS
+
+──────── summary ────────
+DESIGNCHECK FAIL   206.2 s
+TANKMOUNT PASS   360.7 s
+total            566.9 s
+wall             360.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+## exit 1
+## end 2026-12-22T12:56:58Z
+######## line-07.log
+## line 7: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,PHONETAP,FMIST,LIGHT,ROLLANIM,DMGSETTLE,SHEDSHADOW,LINKFLEX
+## start 2026-12-22T12:56:58Z
+=== NIGHTEXPOSURE ===
+GATE NIGHTEXPOSURE: PASS
+=== FMIST ===
+1. off is identical
+  ok   the mist GLSL off carries no pocket code
+  ok   the mist GLSL off declares the 7 lanes it always did
+  ok   the lanes array off is 28 floats (28)
+  ok   atmo.js: every pocket switch is a ternary whose off arm is what was there (4 sites)
+  ok   clouds.js: every pocket switch is a ternary whose off arm is what was there (13 sites)
+2. on
+  ok   ?fmist=ac turns both techniques on
+  ok   the density and the veil live inside MIST_GLSL, 13 lanes
+  ok   the lanes array on is 52 floats
+  ok   an unknown ?fmist value is off
+3. the map (Jolene)
+  ok   two bakes are bit-identical
+  ok   the map in steps is the one-task map bit for bit, map and contours (4593 yields: every row of every pass)
+  ok   every texel finite, the weights in [0, 1]
+  ok   the open sea holds no pool (mean 0.000 - the sea fog is the F2 layer's)
+  ok   the hollows hold the pool, the ridges do not (floor 0.390, ridge 0.000)
+  info the 512^2 bake took 813 ms in node (pool mean 0.054, wisp mean 0.047)
+4. the law
+  ok   dry air (rh 0.5): no pocket of any kind
+  ok   the pool burns off with the lagged sun (1.00 > 0.70 > 0.40 > 0.00)
+  ok   a wind that takes the F2 layer takes the pool
+  ok   the wisps fade with the hours since rain (1.000 > 0.687 > 0.368 > 0.050 > 0.000)
+  ok   the first sun on a wet forest still steams (the burn takes the wisps by half)
+  ok   the cloud on the slopes needs a low base and a covered sky
+  ok   an overcast night keeps the ground warm: little radiation fog under it
+  ok   a dry, breezy day long after rain: no pool, no wisps
+5. the GRAPHICS row
+  ok   the row exists: a free reload row, ON by default (the user 10 Nov; the veil is compiled in at the start)
+  ok   no preset names it: the desktop presets stay frozen (GATE GFX), the player turns it on (0 preset keys)
+  ok   it sits in the sky group
+  ok   the stored choice on a cloud preset compiles the cloud-pass march alone (the user 21 Nov; the cards stay behind ?fmist=)
+  ok   nothing stored, no flag: ON - the cloud-pass march (the user 10 Nov: on by default; 21 Nov: the cloud pass)
+  ok   a cloudless preset (laptop): ON - the veil alone (no cloud pass to ride)
+  ok   the clouds stored off: the veil alone
+  ok   the six presets and their clouds rows read (laptop off, potato half, retro half, current half, gamer half, ultra full)
+  ok   a first visit on laptop (clouds off) takes method c (?gfx= c, the welcome c)
+  ok   a first visit on potato (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on retro (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on current (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on gamer (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on ultra (clouds full) takes method a (?gfx= a, the welcome a)
+  ok   the row stored off: off
+37 of 37 checks
+GATE FMIST: PASS
+=== PHONETAP ===
+[1.2s] gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[1.2s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[1.8s] gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[1.8s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+PHONETAP {"size":[375,812],"dpr":2,"builds":[{"build":"builds/cessna172r_2026-11-08.json","error":"page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"},{"build":"default","error":"page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"}],"fails":["builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"],"secs":1.8}
+GATE PHONETAP: FAIL (2)
+(exit code 1)
