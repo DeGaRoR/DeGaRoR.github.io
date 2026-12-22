@@ -1300,7 +1300,7 @@
     "reg": "F-STOL",
     "dims": {
      "span": 10.6,
-     "length": 6.92,
+     "length": 6.9,
      "height": 2.88
     },
     "wings": 1,
@@ -1310,19 +1310,19 @@
     "nEngines": 1,
     "seats": 2,
     "specs": {
-     "empty": 417.0825745370015,
-     "allUp": 525.0825745370016,
-     "Vs": 13.719814384976605,
-     "VCruise": 31,
-     "climb": 5.0403256024964564,
-     "TORun": 58,
+     "empty": 392.56149191482007,
+     "allUp": 500.56149191481984,
+     "Vs": 13.39537369674315,
+     "VCruise": 30.2,
+     "climb": 5.361199241273908,
+     "TORun": 52,
      "engine": "Rotax 915 iS",
      "propD": 1.8,
      "propBlades": 3
     },
     "sea": false,
     "heroProp": "disc",
-    "pxPerM": 84.914,
+    "pxPerM": 84.942,
     "heroWingY": 0.306,
     "mass": {
      "rows": [
@@ -1330,24 +1330,24 @@
        "key": "fuselage",
        "name": "Fuselage",
        "cat": "structure",
-       "kg": 41.71,
-       "x": 1.807,
+       "kg": 41.27,
+       "x": 1.808,
        "payload": false
       },
       {
        "key": "engine",
        "name": "Engine",
        "cat": "engine",
-       "kg": 84,
-       "x": -0.646,
+       "kg": 77.8,
+       "x": -0.647,
        "payload": false
       },
       {
        "key": "install",
        "name": "Installation",
        "cat": "engine",
-       "kg": 10.92,
-       "x": -0.646,
+       "kg": 10.11,
+       "x": -0.647,
        "payload": false
       },
       {
@@ -1355,7 +1355,7 @@
        "name": "Propeller",
        "cat": "engine",
        "kg": 4.31,
-       "x": -0.646,
+       "x": -0.647,
        "payload": false
       },
       {
@@ -1363,14 +1363,14 @@
        "name": "Engine mount",
        "cat": "engine",
        "kg": 3.98,
-       "x": -0.646,
+       "x": -0.647,
        "payload": false
       },
       {
        "key": "wings",
        "name": "Wings",
        "cat": "structure",
-       "kg": 73.85,
+       "kg": 73.04,
        "x": 0.972,
        "payload": false
       },
@@ -1378,7 +1378,7 @@
        "key": "bracing",
        "name": "Struts & bracing",
        "cat": "structure",
-       "kg": 28.23,
+       "kg": 27.66,
        "x": 0.977,
        "payload": false
       },
@@ -1386,15 +1386,15 @@
        "key": "stol",
        "name": "STOL kit",
        "cat": "structure",
-       "kg": 17.84,
-       "x": 0.711,
+       "kg": 13.56,
+       "x": 0.765,
        "payload": false
       },
       {
        "key": "tail",
        "name": "Tail",
        "cat": "structure",
-       "kg": 18.17,
+       "kg": 17.96,
        "x": 4.89,
        "payload": false
       },
@@ -1402,16 +1402,16 @@
        "key": "gearMain",
        "name": "Main gear",
        "cat": "gear",
-       "kg": 49.98,
-       "x": 0.313,
+       "kg": 32.8,
+       "x": 0.306,
        "payload": false
       },
       {
        "key": "gearAux",
        "name": "Tail wheel",
        "cat": "gear",
-       "kg": 8.52,
-       "x": 5.339,
+       "kg": 8.33,
+       "x": 5.34,
        "payload": false
       },
       {
@@ -1450,8 +1450,8 @@
        "key": "elec",
        "name": "Electrics",
        "cat": "systems",
-       "kg": 17.05,
-       "x": -0.435,
+       "kg": 23.92,
+       "x": -0.31,
        "payload": false
       },
       {
@@ -1474,8 +1474,8 @@
        "key": "furnish",
        "name": "Seats & trim",
        "cat": "interior",
-       "kg": 8.86,
-       "x": 1.42,
+       "kg": 8.14,
+       "x": 1.411,
        "payload": false
       },
       {
@@ -1491,52 +1491,52 @@
        "name": "Cargo",
        "cat": "load",
        "kg": 10,
-       "x": 2.153,
+       "x": 2.168,
        "payload": true
       }
      ],
-     "M": 525.1,
-     "cg": 0.7157,
+     "M": 500.56,
+     "cg": 0.7337,
      "steps": [
       [
        "empty",
        {
-        "m": 417.1,
-        "x": 0.7356
+        "m": 392.56,
+        "x": 0.7594
        }
       ],
       [
        "+ crew",
        {
-        "m": 497.1,
-        "x": 0.717
+        "m": 472.56,
+        "x": 0.7358
        }
       ],
       [
        "+ fuel",
        {
-        "m": 515.1,
-        "x": 0.6878
+        "m": 490.56,
+        "x": 0.7045
        }
       ],
       [
        "+ cargo",
        {
-        "m": 525.1,
-        "x": 0.7157
+        "m": 500.56,
+        "x": 0.7337
        }
       ]
      ],
      "noFuel": {
-      "m": 507.1,
-      "x": 0.7453
+      "m": 482.56,
+      "x": 0.7654
      },
-     "mtow": 605.1,
+     "mtow": 580.6,
      "bal": {
-      "npX": 1.0381,
+      "npX": 1.0367,
       "cBar": 1.7,
-      "sm": 0.1897,
-      "cgX": 0.7156
+      "sm": 0.1782,
+      "cgX": 0.7338
      },
      "bands": {
       "comfy": 0.05,
