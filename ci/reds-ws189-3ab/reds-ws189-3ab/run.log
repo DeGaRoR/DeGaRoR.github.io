@@ -1,2 +1,21 @@
 == B (WS-189 on the cut) 2d8c8e22e3547e282cc723a4b782fca39732d316 12:43:58
 build exit 0 build 687f0ffc51e7
+B exit 1
+B GATE TAXICLEAR: FAIL (9)
+B GATE TAXICLEAR: FAIL (1)
+B GATE TAXICLEAR: FAIL (1)
+B GATE TAXICLEAR: PASS
+B GATE DMGGEAR: FAIL
+B GATE DMGCLUSTERS: FAIL
+B GATE DMGSETTLE: FAIL
+B GATE DMGWALL: FAIL
+B GATE DMGLOOK: FAIL
+B GATE DMGDAMP: FAIL (4)
+B GATE DMGTYRE: FAIL (5)
+B GATE DMGSCAR (398 s, 3 builds, the certificate stamped)
+B GATE DMGSCAR: FAIL (2 of 111)
+B GATE OBSTACLE: FAIL
+M  flyDiy/src/core/29_obstacles.js
+M  flyDiy/src/core/30_solver.js
+M  flyDiy/tools/_obstacle_check.js
+== A (the cut 579fb232f, built as committed) 14:03:59
