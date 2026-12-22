@@ -12,7 +12,7 @@ FRAMECOST     | FAIL (15)                          | FAIL (15)                  
 INSTANT       | FAIL (4 row(s) differ)             | FAIL (4 row(s) differ)             | red on both
 BOOT          | PASS                               | PASS                               | 
 ROUNDTRIP     | FAIL (5)                           | FAIL (5)                           | red on both
-MIRROWN       | -                                  | -                                  | 
+MIRROWN       | PASS                               | PASS                               | 
 GFX           | -                                  | -                                  | 
 LOOKS         | -                                  | -                                  | 
 LIGHT         | -                                  | -                                  | 
