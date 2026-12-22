@@ -1,3 +1,15 @@
 start 2026-12-22T15:10:41Z HEAD ac6a6b6e29b25226cb7bd817db208c48b60e04b0
 PROBE: node /tmp/reds-bis/twinprobe.js
 BAD end 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 probe exit 1
+GOOD candidate cb7d86fa4 probe exit 1
+GOOD candidate 2b2a52772 probe exit 0
+== stage 1: first-parent 2b2a52772..8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+Bisecting: 294 revisions left to test after this (roughly 8 steps)
+[a811d0be4841ac572ee4b09f929d0be2a1971261] ground_cost: rows carry the cover ring's per-species tally and the rock map's sprites (the rocks study, 8 Dec)
+stage 1 first bad: e194dd69ae1140d7b593f1144d546e53268d7b33 2026-11-24 train L40M: merge origin/claude/ready/user-fixes-1121-2
+== stage 2: inside the merge, 9d2b47fb5e32d552235b2c5ce04fe4e924a11ab6..e194dd69ae1140d7b593f1144d546e53268d7b33
+Bisecting: 5 revisions left to test after this (roughly 3 steps)
+[7da939119c6933e464558ee40b21cafb7aeeaf68] KNEE-SYM (the user 23 Nov: "the pilot position is not symmetric, its right knee is more inside than its left"): the knees' and elbows' IK pole offsets are the body's (the fig's quaternion, out = the side the chain's root is on) - they were added along the WORLD's axes, so with the aeroplane lying along world x (the shed) "out" ran fore/aft and "forward" ran sideways for both knees. GATE CREWSYM (new): the pilot seated through the page's load chain on the metal Cessna, the Cub and the Chinook, the legs re-solved by the crew layer's own solver with the aeroplane turned a quarter: knees mirror (old 5.1-7.5 cm lopsided, new 0.3 cm), hips mirror, the pose the same turned or not (old 10-12 cm, new 0.1-0.3 mm), the source row; selftest both ways
+stage 2 first bad: 09589ee3e2d982aff6e73c52d3da5202bfd14e59 2026-11-22 USER-FIXES 21 Nov (the user's bug list via A0): the Electric trainer's dashboard (the dash walks every base chain, joins the stubs), seatW (seat width x), pilSitZ/Y + p
+done 2026-12-22T15:15:29Z
+END 0

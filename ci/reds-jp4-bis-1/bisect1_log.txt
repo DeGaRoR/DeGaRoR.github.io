@@ -1,0 +1,22 @@
+# bad: [8dec759d69ab53a0ca2d5745bd10ef3e4429c302] Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off swing, * Pilot; tools only)
+# good: [2b2a5277207decd3a30f0ccdb6c65f0900aa69bb] train L40K: merge origin/claude/ready/ls4-arch-2
+git bisect start '--first-parent' '8dec759d69ab53a0ca2d5745bd10ef3e4429c302' '2b2a52772'
+# bad: [a811d0be4841ac572ee4b09f929d0be2a1971261] ground_cost: rows carry the cover ring's per-species tally and the rock map's sprites (the rocks study, 8 Dec)
+git bisect bad a811d0be4841ac572ee4b09f929d0be2a1971261
+# bad: [ef374950747e6495951e684bef49e47a1284a61f] train L40U (built): after master 23936eedb (hotfixes 13-15: scenery clean-up 1+2, editor-wins-13 DC-3, spit-fix-1)
+git bisect bad ef374950747e6495951e684bef49e47a1284a61f
+# bad: [11b5ddd975368654b4c1c69233bfdaca4d9019a8] train L40R (built): index.html, dev.html, sw.js, version.json, flight_core.js built from 07e2147f7
+git bisect bad 11b5ddd975368654b4c1c69233bfdaca4d9019a8
+# bad: [237aa5754230a22064dfbc87e4910f03cec6d721] train L40L+M (built): flight_core.js, index.html, dev.html, sw.js, version.json built from f2978ac87
+git bisect bad 237aa5754230a22064dfbc87e4910f03cec6d721
+# bad: [277cf38f54e7442054d1868d521ff94377682ce2] train L40M: merge origin/claude/ready/rain-3
+git bisect bad 277cf38f54e7442054d1868d521ff94377682ce2
+# good: [decd4e545888be2cd0e5e0252dbbfccd8ee269af] PHYSICS-AUDIT 1d: the REALBAND baseline, the STOL fixture and 14 fiches' physics pages re-taken on the merged tree
+git bisect good decd4e545888be2cd0e5e0252dbbfccd8ee269af
+# good: [9d2b47fb5e32d552235b2c5ce04fe4e924a11ab6] train L40M: merge origin/claude/ready/perf-lead-2b
+git bisect good 9d2b47fb5e32d552235b2c5ce04fe4e924a11ab6
+# bad: [d9792091ca73ffd1097a9eea402097a54241c79f] train L40M: merge origin/claude/ready/night-sun-2
+git bisect bad d9792091ca73ffd1097a9eea402097a54241c79f
+# bad: [e194dd69ae1140d7b593f1144d546e53268d7b33] train L40M: merge origin/claude/ready/user-fixes-1121-2
+git bisect bad e194dd69ae1140d7b593f1144d546e53268d7b33
+# first bad commit: [e194dd69ae1140d7b593f1144d546e53268d7b33] train L40M: merge origin/claude/ready/user-fixes-1121-2

@@ -1,1 +1,15 @@
 8dec759d6 exit 1 | 2026-12-22 Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off swing, * Pilot; tools only)
+cb7d86fa4 exit 1 | 2026-12-08 hotfix 80: merge claude/ready/fin-fold-1
+2b2a52772 exit 0 | 2026-11-23 train L40K: merge origin/claude/ready/ls4-arch-2
+a811d0be4 exit 1 | 2026-12-08 ground_cost: rows carry the cover ring's per-species tally and the rock map's sprites (the rocks study, 8 Dec
+ef3749507 exit 1 | 2026-12-01 train L40U (built): after master 23936eedb (hotfixes 13-15: scenery clean-up 1+2, editor-wins-13 DC-3, spit-f
+11b5ddd97 exit 1 | 2026-11-29 train L40R (built): index.html, dev.html, sw.js, version.json, flight_core.js built from 07e2147f7
+237aa5754 exit 1 | 2026-11-24 train L40L+M (built): flight_core.js, index.html, dev.html, sw.js, version.json built from f2978ac87
+277cf38f5 exit 1 | 2026-11-24 train L40M: merge origin/claude/ready/rain-3
+decd4e545 exit 0 | 2026-11-23 PHYSICS-AUDIT 1d: the REALBAND baseline, the STOL fixture and 14 fiches' physics pages re-taken on the merged
+9d2b47fb5 exit 0 | 2026-11-24 train L40M: merge origin/claude/ready/perf-lead-2b
+d9792091c exit 1 | 2026-11-24 train L40M: merge origin/claude/ready/night-sun-2
+e194dd69a exit 1 | 2026-11-24 train L40M: merge origin/claude/ready/user-fixes-1121-2
+7da939119 exit 1 | 2026-11-23 KNEE-SYM (the user 23 Nov: "the pilot position is not symmetric, its right knee is more inside than its left"
+27b8f8dc6 exit 1 | 2026-11-22 REF-LOCK (the user 21 Nov: "sliders hidden when the value is editable only after unlocking from the reference
+09589ee3e exit 1 | 2026-11-22 USER-FIXES 21 Nov (the user's bug list via A0): the Electric trainer's dashboard (the dash walks every base c

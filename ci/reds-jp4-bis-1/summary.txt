@@ -1,4 +1,10 @@
-reds-jp4-bis-1 (bisect, not a gate run: no GATE lines)  -- RUNNING / partial
+reds-jp4-bis-1 (bisect, not a gate run: no GATE lines)
 BAD end 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 probe exit 1
-steps: 1 (bad/good/skip lines in steps.txt); build-fail or skip steps: 0
-no END line yet
+GOOD candidate cb7d86fa4 probe exit 1
+GOOD candidate 2b2a52772 probe exit 0
+== stage 1: first-parent 2b2a52772..8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+stage 1 first bad: e194dd69ae1140d7b593f1144d546e53268d7b33 2026-11-24 train L40M: merge origin/claude/ready/user-fixes-1121-2
+== stage 2: inside the merge, 9d2b47fb5e32d552235b2c5ce04fe4e924a11ab6..e194dd69ae1140d7b593f1144d546e53268d7b33
+stage 2 first bad: 09589ee3e2d982aff6e73c52d3da5202bfd14e59 2026-11-22 USER-FIXES 21 Nov (the user's bug list via A0): the Electric trainer's dashboard (the dash walks every base chain, joins the stubs), seatW (seat width x), pilSitZ/Y + p
+steps: 15 (bad/good/skip lines in steps.txt); build-fail or skip steps: 0
+END 0

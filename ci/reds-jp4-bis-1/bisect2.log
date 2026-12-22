@@ -1,0 +1,27 @@
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 2 revisions left to test after this (roughly 1 step)
+[27b8f8dc6e8598bd897186ff0b4fe2b9da52da7c] REF-LOCK (the user 21 Nov: "sliders hidden when the value is editable only after unlocking from the reference section ... Can we have this for all?"): one rule, rowLock - a locked row (follows the reference section, or linked) hides its slider, number box and readout, the tick stays to unlock; GATE REFLOCK (+ its selftest: the old grey-only rule fails). GATE PARTS: canClear claimed by the design part's configuration group (A0 via SEAPLANES)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[09589ee3e2d982aff6e73c52d3da5202bfd14e59] USER-FIXES 21 Nov (the user's bug list via A0): the Electric trainer's dashboard (the dash walks every base chain, joins the stubs), seatW (seat width x), pilSitZ/Y + paxSitZ/Y (the bottom on the seat), the user's Chinook in list:8's file, the taper panels (winding with the normal, the top in two halves at the crown, a 1.2 cm inset), the prop check placed as the aeroplane and square to the shaft
+running 'bash' '/tmp/reds-bis/step.sh'
+09589ee3e2d982aff6e73c52d3da5202bfd14e59 is the first bad commit
+commit 09589ee3e2d982aff6e73c52d3da5202bfd14e59
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Sun Nov 22 00:24:21 2026 +0100
+
+    USER-FIXES 21 Nov (the user's bug list via A0): the Electric trainer's dashboard (the dash walks every base chain, joins the stubs), seatW (seat width x), pilSitZ/Y + paxSitZ/Y (the bottom on the seat), the user's Chinook in list:8's file, the taper panels (winding with the normal, the top in two halves at the crown, a 1.2 cm inset), the prop check placed as the aeroplane and square to the shaft
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ flyDiy/HANDOVER.md              | 32 ++++++++++++++++++++++++++++++++
+ flyDiy/src/core/64c_gen_aids.js | 12 +++++++++---
+ flyDiy/src/viewer/app.js        | 31 +++++++++++++++++++++++++------
+ flyDiy/tools/_cage_crew.js      |  9 +++++++--
+ flyDiy/tools/_cage_eng.js       |  6 +++++-
+ flyDiy/tools/_cage_gen.js       | 29 ++++++++++++++++++++++++-----
+ flyDiy/tools/_cage_page5.js     | 12 ++++++++++++
+ flyDiy/tools/_cage_parts.js     |  6 +++---
+ flyDiy/tools/_seat_gen.js       |  7 +++++--
+ 9 files changed, 122 insertions(+), 22 deletions(-)
+bisect found first bad commit

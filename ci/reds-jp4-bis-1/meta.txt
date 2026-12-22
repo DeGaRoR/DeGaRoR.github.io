@@ -5,3 +5,4 @@ nproc 4; node v22.24.0; git version 2.43.0; full history (not shallow)
 ran on WORKER-8 itself, side by side with reds-43m-1: the helper session session_01RorUqGi1CUpyb8p1jLohhx was created but its start was refused for a session limit
 worktree /workspace/wt-reds-bis-1 (nothing else commits in it)
 cmd: OUT=ci/reds-jp4-bis-1 GOODS="cb7d86fa4 2b2a52772" BAD=8dec759d69ab53a0ca2d5745bd10ef3e4429c302 PROBE="node /tmp/reds-bis/twinprobe.js" bash ci/reds-bis/bis.sh
+end 2026-12-22T15:21:09Z (run.log: done 2026-12-22T15:15:29Z, END 0); worktree HEAD back at ac6a6b6e2, tree clean but for ci/reds-jp4-bis-1/

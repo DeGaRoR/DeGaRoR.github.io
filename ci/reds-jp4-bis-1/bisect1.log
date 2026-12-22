@@ -1,0 +1,65 @@
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 147 revisions left to test after this (roughly 7 steps)
+[ef374950747e6495951e684bef49e47a1284a61f] train L40U (built): after master 23936eedb (hotfixes 13-15: scenery clean-up 1+2, editor-wins-13 DC-3, spit-fix-1)
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 73 revisions left to test after this (roughly 6 steps)
+[11b5ddd975368654b4c1c69233bfdaca4d9019a8] train L40R (built): index.html, dev.html, sw.js, version.json, flight_core.js built from 07e2147f7
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 36 revisions left to test after this (roughly 5 steps)
+[237aa5754230a22064dfbc87e4910f03cec6d721] train L40L+M (built): flight_core.js, index.html, dev.html, sw.js, version.json built from f2978ac87
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 17 revisions left to test after this (roughly 4 steps)
+[277cf38f54e7442054d1868d521ff94377682ce2] train L40M: merge origin/claude/ready/rain-3
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 8 revisions left to test after this (roughly 3 steps)
+[decd4e545888be2cd0e5e0252dbbfccd8ee269af] PHYSICS-AUDIT 1d: the REALBAND baseline, the STOL fixture and 14 fiches' physics pages re-taken on the merged tree
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 4 revisions left to test after this (roughly 2 steps)
+[9d2b47fb5e32d552235b2c5ce04fe4e924a11ab6] train L40M: merge origin/claude/ready/perf-lead-2b
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 2 revisions left to test after this (roughly 1 step)
+[d9792091ca73ffd1097a9eea402097a54241c79f] train L40M: merge origin/claude/ready/night-sun-2
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[e194dd69ae1140d7b593f1144d546e53268d7b33] train L40M: merge origin/claude/ready/user-fixes-1121-2
+running 'bash' '/tmp/reds-bis/step.sh'
+e194dd69ae1140d7b593f1144d546e53268d7b33 is the first bad commit
+commit e194dd69ae1140d7b593f1144d546e53268d7b33
+Merge: 9d2b47fb5 c704d283a
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Tue Nov 24 06:12:09 2026 +0100
+
+    train L40M: merge origin/claude/ready/user-fixes-1121-2
+    
+    # Conflicts:
+    #       flyDiy/HANDOVER.md
+
+ flyDiy/HANDOVER.md                   |  64 +++++++++++++++++++
+ flyDiy/src/core/30_solver.js         |  16 ++++-
+ flyDiy/src/core/64c_gen_aids.js      |  12 +++-
+ flyDiy/src/viewer/app.js             |  31 ++++++++--
+ flyDiy/tools/_cage_crew.js           |  29 ++++++---
+ flyDiy/tools/_cage_eng.js            |   6 +-
+ flyDiy/tools/_cage_gen.js            | 116 +++++++++++++++++++++--------------
+ flyDiy/tools/_cage_page5.js          |  12 ++++
+ flyDiy/tools/_cage_parts.js          |   6 +-
+ flyDiy/tools/_cage_ui.js             |  28 +++++----
+ flyDiy/tools/_contact_check.js       |  28 +++++++++
+ flyDiy/tools/_crewsym_check.js       |  87 ++++++++++++++++++++++++++
+ flyDiy/tools/_crewsym_probe.js       |  42 +++++++++++++
+ flyDiy/tools/_dmg_drive_lib.js       |   5 +-
+ flyDiy/tools/_dmg_gear_lib.js        |   5 +-
+ flyDiy/tools/_dmg_scuff_lib.js       |   1 +
+ flyDiy/tools/_dmg_skin_check.js      |   3 +-
+ flyDiy/tools/_dmg_wreck_check.js     |   1 +
+ flyDiy/tools/_parts_check.js         |  44 +++++++++++++
+ flyDiy/tools/_reflock_check.js       | 100 ++++++++++++++++++++++++++++++
+ flyDiy/tools/_seat_gen.js            |   7 ++-
+ flyDiy/tools/_treecrash_lib.js       |   7 ++-
+ flyDiy/tools/fixtures/skis/base.json |  12 ++--
+ flyDiy/tools/run_gates.js            |   2 +
+ 24 files changed, 571 insertions(+), 93 deletions(-)
+ create mode 100644 flyDiy/tools/_crewsym_check.js
+ create mode 100644 flyDiy/tools/_crewsym_probe.js
+ create mode 100644 flyDiy/tools/_reflock_check.js
+bisect found first bad commit
