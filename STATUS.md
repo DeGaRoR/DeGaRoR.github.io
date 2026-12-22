@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: ALIVE, busy
-- updated: 2026-12-22T12:34:26Z (UTC)
+- updated: 2026-12-22T12:37:40Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-hp3t2-tc3 (from * A0 REDS; TREECRASH K=1 running)
-- last progress: 2026-12-22T12:34:26Z sidecap-1 DONE
+- running job: reds-hp3t2-tc3 (from * A0 REDS; TREECRASH K=1 running) AND sidecap-2 (from * World; world/road-side 28f412816)
+- last progress: 2026-12-22T12:37:40Z sidecap-2 started (after a disk-full cleanup)
 - queue: 1. reds-43m-1 (from * A0 REDS; ref 3fa6b906fa03 = master 8dec759d6 + reds-43, build + 8 gates --jobs=2; after reds-hp3t2-tc3)
 
 ## Finished jobs
