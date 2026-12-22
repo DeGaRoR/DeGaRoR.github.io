@@ -3665,7 +3665,7 @@ function makeSim(def, world) {
       // Tper * nE spread evenly, to the bit.
       const lev = LEV;
       const EO = ENG_OF, cnt = ENG_CNT;   // (constant per def: hoisted, PHYSICS PERF 2026-09-24)
-      const Ti = out.thrustPer; Ti.length = nE;
+      const Ti = out.thrustPer; if (Ti.length !== nE) Ti.length = nE;   // (PHYS-FAST: a length write every substep is not free)
       T = 0;
       for (let i = 0; i < nE; i++) {
         // the panel arc: a stopped engine pulls nothing (every engine runs
@@ -4815,18 +4815,18 @@ function makeSim(def, world) {
     // between two spare nodes
     bmW = BEAM_SIMD_ON && n + 2 <= BEAM_SIMD_N && nb <= BEAM_SIMD_B ? beamSimd() : null;
     if (bmW === null) return;
-    const W = bmW;
+    const W = bmW; bmWF = W.F.subarray(0, N3B);   // (PHYS-FAST: the module's forces as one view, made once a frame, for the block copy back)
     for (let i = 0; i < nb; i++) { const j = i * 3; W.A[i] = bmA[i] * 8; W.B[i] = bmB[i] * 8; W.L0[i] = bmN[j]; W.K[i] = bmN[j+1]; W.C[i] = bmN[j+2]; W.T[i] = bmT[i] === 1 ? -1n : 0n; }
     if (nb & 1) { W.A[nb] = N3B * 8; W.B[nb] = (N3B + 3) * 8; W.L0[nb] = 1; W.K[nb] = 0; W.C[nb] = 0; W.T[nb] = 0n;
       for (let k = 0; k < 6; k++) W.P[N3B + k] = W.V[N3B + k] = W.F[N3B + k] = 0; W.P[N3B + 3] = 1; }
   }
   const N3B = n * 3, BEAM_SIMD_ON = !(P_.beamSimd === false);   // (params.beamSimd false: the plain loop, a gate's control)
-  let bmW = null;
+  let bmW = null, bmWF = null;
   function beamPassFlat() {
     if (bmW !== null) {
       bmW.P.set(p); bmW.V.set(v); bmW.F.set(f);
       if (bmW.run(nb) === 1) {
-        const F = bmW.F; for (let i = 0; i < N3B; i++) f[i] = F[i];
+        f.set(bmWF);   // (PHYS-FAST: the forces back in one block copy - the same numbers - not a loop of N3B)
         if (subOut) { const S = bmW.S; for (let i = 0; i < nb; i++) bmS[i] = S[i]; }
         return;
       }
