@@ -7,3 +7,4 @@ K=1 run: AEROK=1 NODE_OPTIONS=--require=ci/reds-hp3/aerok.js (sets globalThis.FL
 concurrency: started while sidelate-1's two PATCHWORKER re-runs ran (one gate at a time) on this 4-core box
 - 2026-12-22T12:37:23Z DISK: the box's disk filled for ~1-2 min (~12:38Z, W8 adding a worktree; W8 then removed 11 finished worktrees, 42 GB free). TREECRASH K=1 shard 2 was running then; run_gates passes a gate's output through temp files, so W8 checks that shard's output is whole when it ends.
 end UTC: 2026-12-22T12:59:28Z
+- K=1 shard 2's output checked whole after the disk-full minute: its own GATE line and its 'SHARD 2/3: 8 of 24 heavy jobs' partition line are there; no 'partition disagrees'.
