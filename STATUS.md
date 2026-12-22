@@ -1,6 +1,6 @@
-2026-12-22T10:07:40Z
+2026-12-22T10:26:03Z
 RUNNING: pl-aero-g1 since 2026-12-22T06:31Z (bb1d86b64, the whole core battery at --jobs=2 --verbose; ~12-18 h; then a 3 h rerun of any NO VERDICT gate)
-QUEUE PLACES: 1 pl-aero-g1 (running). HELPERS (cloud sub-sessions of WORKER-5, each pushes to its job's own claude/ci-results-<id>): cockpitfix-c2 (from A0 Integration 06:55Z, running) / skisfl2-tr (from * Pilot 10:07Z; the probe's flyDiy/ci/skisfl2-tr/ folder lands as ci/skisfl2-tr/ on the results branch). DONE on helpers: skis-m2, pilot-unify-1, labback-2, a0-boathull-d, nine63-master (+ compare_labback-2.txt on its branch: of labback-2's reds only STOL is green on master). NOTE: origin/master moved 28eb53644 -> b9fafbf67; jobs sent with a SHA run that SHA. DROPPED/CANCELLED (never started here): a0-sound-3; ws484-rekey-1 (to WORKER-1); dragsame-b. MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10.
+QUEUE PLACES: 1 pl-aero-g1 (running). HELPERS (cloud sub-sessions of WORKER-5, each pushes to its job's own claude/ci-results-<id>): cockpitfix-c2 (A0 Integration 06:55Z) / skisfl2-tr (* Pilot 10:07Z; its flyDiy/ci/skisfl2-tr/ folder lands as ci/skisfl2-tr/) / rb-master (A0 Integration 10:26Z, master 8dec759d6, REALBAND). DONE on helpers: skis-m2, pilot-unify-1, labback-2, a0-boathull-d, nine63-master (+ compare_labback-2.txt on its branch: of labback-2's reds only STOL is green on master). NOTE: origin/master is now 8dec759d6; jobs sent with a SHA run that SHA. DROPPED/CANCELLED (never started here): a0-sound-3; ws484-rekey-1 (to WORKER-1); dragsame-b. MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
