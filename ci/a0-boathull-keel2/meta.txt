@@ -1,0 +1,11 @@
+job: a0-boathull-keel2
+ref: e178fef6fa2220370d61be80458e175fe2e99c50
+HEAD (checked out, detached): e178fef6fa2220370d61be80458e175fe2e99c50
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T07:29:22Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  cd flyDiy && for c in seawind pylonTractor; do echo "FIX $c $(node --max-old-space-size=4096 tools/_boatlab_check.js --keel builds/boatlab/$c.json joined | grep "^KEEL")"; done; node tools/run_gates.js --no-build --only=BOATLAB,HULL --jobs=2; echo "### run_gates exit $?"
+runner: WORKER-10 (cloud), node only

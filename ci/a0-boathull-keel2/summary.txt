@@ -1,0 +1,7 @@
+RUNNING (partial log)
+BOATLAB NO VERDICT (no section in the log: not run or cut)
+HULL NO VERDICT (no section in the log: not run or cut)
+
+TOTALS: 0 PASS, 0 FAIL, 2 NO VERDICT, 0 SKIPPED (of 2)
+
+Log section lines:
