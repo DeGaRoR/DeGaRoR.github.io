@@ -1,0 +1,21 @@
+COUNTS 6 PASS / 1 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 5 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+
+COMMITHYGIENE    line4  PASS
+    GATE COMMITHYGIENE: PASS
+BUILT            line4  FAIL
+    GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, version.json; stale (built) commit 338ab9309: index.html, dev.html, sw.js, version.json)
+SKIS             line4  PASS
+    GATE SKIS: PASS
+SPECFIX          line4  PASS
+    GATE SPECFIX: PASS
+CREWSEATS        line4  PASS
+    GATE CREWSEATS: PASS
+STORYPACK        line4  PASS
+    GATE STORYPACK: PASS
+SCENERYED        line4  PASS
+    GATE SCENERYED: PASS
+DMGLOOK          line5  PENDING
+HITBOX           line5  PENDING
+PREMCOOK         line5  PENDING
+PREMRASTER       line5  PENDING
+REALBAND         line6  PENDING

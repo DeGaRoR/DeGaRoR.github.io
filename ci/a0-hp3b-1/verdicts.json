@@ -1,0 +1,97 @@
+[
+ {
+  "id": "COMMITHYGIENE",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE COMMITHYGIENE: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "BUILT",
+  "line": 4,
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, version.json; stale (built) commit 338ab9309: index.html, dev.html, sw.js, version.json)"
+  ],
+  "rows": []
+ },
+ {
+  "id": "SKIS",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SKIS: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "SPECFIX",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SPECFIX: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "CREWSEATS",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CREWSEATS: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "STORYPACK",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE STORYPACK: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "SCENERYED",
+  "line": 4,
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SCENERYED: PASS"
+  ],
+  "rows": []
+ },
+ {
+  "id": "DMGLOOK",
+  "line": 5,
+  "v": "PENDING"
+ },
+ {
+  "id": "HITBOX",
+  "line": 5,
+  "v": "PENDING"
+ },
+ {
+  "id": "PREMCOOK",
+  "line": 5,
+  "v": "PENDING"
+ },
+ {
+  "id": "PREMRASTER",
+  "line": 5,
+  "v": "PENDING"
+ },
+ {
+  "id": "REALBAND",
+  "line": 6,
+  "v": "PENDING"
+ }
+]
