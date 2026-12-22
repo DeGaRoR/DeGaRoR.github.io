@@ -610,5 +610,34 @@ function session(script) {
     'CREW-LOG: wired - crew_log.js in the build after the recorder, its tick in the recorder\'s frame hook, its events as \'crew\', both log readers print the crew');
 }
 
+// WSLICE + WGUARD (PERF-LEAD 21 Dec, WS-380; A0: the guard is accepted for the second cut, NOT THE FIX). The user's log of 200: the
+// 'town' step's tick (premisesPrewarm, a 40 ms budget) ran 0.25 then 1.5-3.5 s a call behind the garage, the heap 2.9 -> 11.9 GB, the tab
+// lost, no step named. WSLICE: a background task over 250 ms writes 'wslice' with the step and the heap, from the world's, the town's
+// and the forest's ticks. WGUARD: wguardStep, run here on four sequences - it trips on the user's runaway, never on a healthy cold
+// load (its long tasks one at a time, the heap +2.5 GB), never on a slow machine whose heap holds, and on a page with no heap figure
+// only after five; the town's and the forest's ticks park their next task on a trip, and Go (gfJoin) sends it on
+{ const app = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8').replace(/\r\n/g, '\n');
+  const wl = /\n  function wsliceLog\(step, ms, d\) \{\n    if \(!\(ms > 250\)\) return;[\s\S]*?FLIGHT_REC\.event\('wslice', Math\.round\(ms\), Object\.assign\(\{ step, gf: LAB\.gfS\.step, heapMB: pm \? Math\.round\(pm\.usedJSHeapSize/.test(app);
+  const calls = ["wsliceLog('world', performance.now() - t0, { lab:", "wsliceLog('town', tms, {", "wsliceLog('ring', tms, { ticks })"].filter(k => app.indexOf(k) < 0);
+  verdict(wl && !calls.length, "WSLICE: a background build's task over 250 ms is logged with its step and the heap, from the world's, the town's and the forest's ticks (WS-380)" + (calls.length ? ' - missing: ' + calls.join(' | ') : ''));
+  const m = /\n  function wguardStep\(S, ms, heapMB\) \{\n([\s\S]*?)\n  \}\n/.exec(app);
+  let step = null; try { step = m ? new Function('S', 'ms', 'heapMB', m[1]) : null; } catch (e) { step = null; }
+  const run = (seq) => { const S = {}; for (let i = 0; i < seq.length; i++) if (step(S, seq[i][0], seq[i][1])) return i; return -1; };
+  // the user's 200 (l5w0): 0.25-0.4 s tasks, then 1.6, 2.35, 2.57, 2.38, 2.52 s ... while the heap 2918 -> 4044 -> 5789 MB
+  const runaway = [[300, 2918], [270, 3622], [400, 4044], [350, 4044], [1600, 5789], [2351, 5789], [2568, 5789], [2384, 5789], [2518, 5789]];
+  // a healthy cold load (the 1660 at 1080p, 21 Dec): one task over 1 s, the rest short, the heap 1450 -> 4022 MB over the run
+  const healthy = [[120, 1450], [1045, 1800], [521, 2300], [416, 2900], [396, 3300], [1031, 3700], [266, 3900], [248, 4022], [1125, 4022], [300, 4022]];
+  // a slow machine: long tasks in a row, the heap holding (+0.5 GB)
+  const slow = [[1200, 1500], [1300, 1700], [1400, 1800], [1500, 1900], [1250, 2000], [1100, 2000]];
+  // a page with no heap figure (Firefox) on the same runaway
+  const noheap = runaway.map(x => [x[0], null]);
+  const r = step ? [run(runaway), run(healthy), run(slow), run(noheap)] : null;
+  verdict(!!step && r[0] === 6 && r[1] === -1 && r[2] === -1 && r[3] === 8,
+    'WGUARD: trips on the runaway (task 7: three over 1 s, heap +2.9 GB), never on a healthy cold load nor on a slow machine whose heap holds, and with no heap figure after five (' + JSON.stringify(r) + ', want [6,-1,-1,8])');
+  const town = /if \(r\.done\) res\(\); else if \(wguardHold\('town', tms, tick\)\) return; else if \(r\.wait\)/.test(app), ring = /else if \(wguardHold\('ring', tms, tick\)\) return; else setTimeout\(tick, 0\);/.test(app);
+  const hold = /function wguardHold\(step, ms, go\) \{\n    const G = LAB\.gfS; if \(!gfLive\(\) \|\| G\.wgOff\) return false;/.test(app) && /G\.wgPaused = step; G\.wgResume = go;/.test(app) && /FLIGHT_REC\.event\('wguard'/.test(app);
+  const go = /G\.joinStep = G\.step;\n    wguardGo\(\);/.test(app) && /function wguardGo\(\) \{ const G = LAB\.gfS, go = G\.wgResume; G\.wgResume = null; G\.wgPaused = null; if \(typeof go === 'function'\) setTimeout\(go, 0\); \}/.test(app);
+  verdict(town && ring && hold && go, 'WGUARD: only behind the live garage; the town and forest ticks park their next task on a trip (logged as wguard), and Go sends it on under the screen (' + JSON.stringify({ town, ring, hold, go }) + ')'); }
+
 console.log('GATE FLIGHTREC: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);
