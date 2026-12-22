@@ -1,13 +1,11 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T22:37:19Z (UTC)
+- updated: 2026-12-22T22:45:05Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
-- reds-ws189-k275 (from * A0 REDS, 0ee10e915, built): ksweep V7 K2.75 P3 + wsweep, running HERE since 22:10Z. out: claude/ci-results-reds-ws189-k275
-- reds-ws189-pd5 (from * A0 REDS, 2c5f3a96a, built): ksweep V9 d0 0.05 P3 + wsweep, side by side, running HERE since 22:10Z. out: claude/ci-results-reds-ws189-pd5
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 - planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): batch 1 (stopped by an out-of-memory kill at 17:33Z) gave STOL, GEN (4 shards), UISMOKE PASS; batch 2, the other 10 gates, running HERE since 18:07Z. out: claude/ci-results-planes-ws518-b1 Then planes-cabin-1-a4 (landing first), then batch 3 (the card round's 64 other gates), HERE.
 - cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. RUNNING on the baron-1 helper since ~19:3xZ (5 of 85 jobs at 19:35Z). out: claude/ci-results-cards-m3a
@@ -20,6 +18,8 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- reds-ws189-k275 (from * A0 REDS, 0ee10e915, built): END 0. V7 K2.75 P3 from the probe copy: drift sweep PASS on all five (D1.0 to 2.0); wall-throttle sweep PASS on all four (0.3 to 0.45). out: claude/ci-results-reds-ws189-k275
+- reds-ws189-pd5 (from * A0 REDS, 2c5f3a96a, built): END 0. V9 d0 0.05 P3 from the probe copy: drift sweep D1.5 FAIL, the others PASS; wall-throttle sweep FAIL at all four throttles. All 5 FAILs are the one beam row "no hull node climbs onto the deck (... 0.05 m about its top, < 0)"; the wall row itself ok. out: claude/ci-results-reds-ws189-pd5
 - reds-ws189-v0w (from * A0 REDS, 0ee10e915, built): END 0. V0 wall-throttle sweep from the probe copy: FAIL at every throttle (0.3 / 0.35 / 0.4 / 0.45), each on the one beam row "no hull node climbs onto the deck (... 0.06 m about its top, < 0)"; the wall row itself ok on all four (into / off 1.27 / 1.49 / ... m/s, see sweep.txt). out: claude/ci-results-reds-ws189-v0w
 - reds-ws189-k25w (from * A0 REDS, 0ee10e915, built): END 0. V7 K2.5 P3 wall-throttle sweep from the probe copy: T0.25 FAIL (2 rows: with no wall the aeroplane rolls through the place (70.9 m);against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.67 m/s into / off t;); T0.3 / 0.35 / 0.4 / 0.45 PASS. Wall into / off: 1.67 / 1.26 / 1.47 / 1.25 / 1.01 m/s; worst speed back 1.94 / 2.22 / 2.91 / 3.19 / 3.53. out: claude/ci-results-reds-ws189-k25w
 - reds-ws189-k250p (from * A0 REDS, 41edf5728, built): END 0. V7 K2.5 P1 from the probe copy: PASS on all five drifts (D1.0 to 2.0); wall 1.47 m/s into / off. out: claude/ci-results-reds-ws189-k250p
