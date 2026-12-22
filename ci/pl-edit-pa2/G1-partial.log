@@ -1,0 +1,32 @@
+tools/flight_core.js (5226.1 KB), index.html (21220.7 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 05c42ffc920d (496 named inputs), 2676 ms
+  == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  pick rows: canopy(select) canClear(check) certCat(select) wingOn(check) gearOn(check) crewOn(check) aeroNose(check) hangOn(check) hullOn(check) cowlLoops(step) noseJointOn(check) cpOpen(check) glazeOn(check) glazeMat(select) wsToWaist(check) bubble(check) paxWinShape(select) paxWinQ5On(check) win2N(step) win3N(step) winPilotPanel(check) skylight(check) doorOn(check) doorGone(check) rimDoor(check) seatType(select) seatLayout(check) pilotRear(check) paxSeatType(select) ctlRuns(check)
+  canopy         select now: whole  objects 700/700  same as before  (91 s)
+  canClear       check  now: whole  objects 700/700  same as before  (94 s)
+  certCat        select now: whole  objects 700/700  same as before  (96 s)
+  wingOn         check  now: whole  objects 651/651  same as before  (82 s)
+  gearOn         check  now: whole  objects 663/663  same as before  (78 s)
+  crewOn         check  now: whole  objects 203/203  same as before  (noise 203)  (101 s)
+  aeroNose       check  now: whole  objects 497/497  same as before  (noise 432)  (110 s)
+  hangOn         check  now: whole  objects 704/704  same as before  (174 s)
+  hullOn         check  now: whole  objects 709/709  same as before  (noise 644)  (396 s)
+  cowlLoops      step   now: whole  objects 700/700  DIFFER 3  (319 s)
+     @650 now:    Group # liRotor_beacon # true # 0 # 0.41806,-0.062 ..@39: Group # liRotor_beacon # true # 0 # 0.41806,-0.06219,0.90629,0,0.18996,0.98158,-0.02027,0,-0.88833,0.18063,0.42218,0,2.95775,1.72746,0,1 #  # 
+     before: Group # liRotor_beacon # true # 0 # 0.42047,-0.062 ..@39: Group # liRotor_beacon # true # 0 # 0.42047,-0.06255,0.90515,0,0.1899,0.98159,-0.02038,0,-0.88721,0.18046,0.42461,0,2.95775,1.72746,0,1 #  # 
+     @651 now:    Mesh #  # true # 0 # 0.41806,-0.06219,0.90629,0,0. ..@24: Mesh #  # true # 0 # 0.41806,-0.06219,0.90629,0,0.18996,0.98158,-0.02027,0,-0.88833,0.18063,0.42218,0,2.95775,1.72746,0,1 # 128:714:0.62817:2.52
+     before: Mesh #  # true # 0 # 0.42047,-0.06255,0.90515,0,0. ..@24: Mesh #  # true # 0 # 0.42047,-0.06255,0.90515,0,0.1899,0.98159,-0.02038,0,-0.88721,0.18046,0.42461,0,2.95775,1.72746,0,1 # 128:714:0.62817:2.522
+     @652 now:    Mesh #  # true # 0 # 0.41806,-0.06219,0.90629,0,0. ..@24: Mesh #  # true # 0 # 0.41806,-0.06219,0.90629,0,0.18996,0.98158,-0.02027,0,-0.88833,0.18063,0.42218,0,2.95775,1.72746,0,1 # 82:450:-0.21261:-0.8
+     before: Mesh #  # true # 0 # 0.42047,-0.06255,0.90515,0,0. ..@24: Mesh #  # true # 0 # 0.42047,-0.06255,0.90515,0,0.1899,0.98159,-0.02038,0,-0.88721,0.18046,0.42461,0,2.95775,1.72746,0,1 # 82:450:-0.21261:-0.83
+  noseJointOn    check  now: whole  objects 699/699  same as before  (247 s)
+  cpOpen         check  now: whole  objects 696/696  same as before  (noise 3)  (278 s)
+  glazeOn        check  now: whole  objects 699/699  same as before  (noise 634)  (304 s)
+  glazeMat       select now: whole  objects 700/700  DIFFER 3  (195 s)
+     @650 now:    Group # liRotor_beacon # true # 0 # -0.86512,0.128 ..@41: Group # liRotor_beacon # true # 0 # -0.86512,0.1287,-0.48477,0,0.12398,0.9914,0.04194,0,0.48599,-0.02382,-0.87364,0,2.95775,1.72728,0,1 #  # 
+     before: Group # liRotor_beacon # true # 0 # -0.86641,0.128 ..@41: Group # liRotor_beacon # true # 0 # -0.86641,0.12889,-0.48241,0,0.12409,0.99138,0.042,0,0.48367,-0.02347,-0.87494,0,2.95775,1.72728,0,1 #  # 
+     @651 now:    Mesh #  # true # 0 # -0.86512,0.1287,-0.48477,0,0. ..@26: Mesh #  # true # 0 # -0.86512,0.1287,-0.48477,0,0.12398,0.9914,0.04194,0,0.48599,-0.02382,-0.87364,0,2.95775,1.72728,0,1 # 128:714:0.62817:2.52229
+     before: Mesh #  # true # 0 # -0.86641,0.12889,-0.48241,0,0 ..@26: Mesh #  # true # 0 # -0.86641,0.12889,-0.48241,0,0.12409,0.99138,0.042,0,0.48367,-0.02347,-0.87494,0,2.95775,1.72728,0,1 # 128:714:0.62817:2.52229
+     @652 now:    Mesh #  # true # 0 # -0.86512,0.1287,-0.48477,0,0. ..@26: Mesh #  # true # 0 # -0.86512,0.1287,-0.48477,0,0.12398,0.9914,0.04194,0,0.48599,-0.02382,-0.87364,0,2.95775,1.72728,0,1 # 82:450:-0.21261:-0.8388
+     before: Mesh #  # true # 0 # -0.86641,0.12889,-0.48241,0,0 ..@26: Mesh #  # true # 0 # -0.86641,0.12889,-0.48241,0,0.12409,0.99138,0.042,0,0.48367,-0.02347,-0.87494,0,2.95775,1.72728,0,1 # 82:450:-0.21261:-0.8388
+  wsToWaist      check  now: whole  objects 700/700  same as before  (noise 635)  (258 s)
+  bubble         check  now: whole  objects 700/700  same as before  (noise 635)  (204 s)
+  paxWinShape    select now: whole  objects 700/700  same as before  (205 s)
