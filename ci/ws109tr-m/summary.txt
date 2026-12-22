@@ -1,0 +1,7 @@
+ci ws109tr-m - final_probe (WS-109), cells c172:HOME:student, jodel:w4:expert
+final_probe: RUNNING
+files: stdout.txt 
+
+FAIL / THROW / error lines in stdout.txt (word for word):
+
+the last 40 lines of stdout.txt:

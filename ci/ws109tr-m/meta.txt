@@ -1,0 +1,10 @@
+job: ws109tr-m (from * Pilot: WS-109 final_probe on cells c172:HOME:student and jodel:w4:expert)
+runner: WORKER-7 (cloud)
+ref: master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (as committed, no build)
+utc start: 2026-12-22T14:50:40Z
+utc end: (running)
+nproc: 4
+node: v22.24.0
+command (repo root of a worktree at the ref):
+  cd flyDiy && mkdir -p ci/ws109tr-m && node --max-old-space-size=3500 tools/final_probe.js --cells c172:HOME:student,jodel:w4:expert --out ci/ws109tr-m --json ci/ws109tr-m/probe.json > ci/ws109tr-m/stdout.txt 2>&1; echo "exit $?" >> ci/ws109tr-m/stdout.txt
+beside it on the 4-CPU container: ws109tr-b (the other side, same time), the tail of nine64-c and one openfus-touch-m rerun
