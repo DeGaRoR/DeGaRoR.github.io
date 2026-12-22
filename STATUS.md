@@ -1,19 +1,17 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T08:53:55Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 9.02 7.46 6.10
+- State: ALIVE. Updated: 2026-12-22T09:31:35Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.16 4.48 6.17
 
 ## Running now (here)
-- skis-tr3 (A0-SKIS) ref=58211289f [build, uncommitted] land legs, powder first, started 08:32Z -> claude/ci-results-skis-tr3
-- skis-tr4 (A0-SKIS, with A0's word; beside tr3 as asked) ref=f4acb3d52 [build, uncommitted] land legs, started 08:58Z -> claude/ci-results-skis-tr4
-- labend-6 UNIFY re-run alone (see the runner bug below), same worktree, ONLY unset -> claude/ci-results-labend-6 (unify.log)
-- then labend-2 UNIFY re-run alone on 0f09fefae [build], ONLY unset -> claude/ci-results-labend-2 (unify_rerun.log)
-- deform-fichebake-a (Deform, WS-505) ref=8eed46b8c [build] fiche_physics_bake --jobs 2 -> claude/ci-results-deform-fichebake-a
-- deform-bench22-a (Deform, WS-505, the 'before' table) origin/master 8dec759d6 [build] -> claude/ci-results-deform-bench22-a
+- skis-tr4 (A0-SKIS) ref=f4acb3d52 [build, uncommitted] land legs, started 08:58Z -> claude/ci-results-skis-tr4
+- labend-2 UNIFY re-run alone on 0f09fefae [build], ONLY unset (see the runner bug) -> claude/ci-results-labend-2 (unify_rerun.log)
+- deform-fichebake-a (Deform, WS-505) ref=8eed46b8c [build] fiche_physics_bake --jobs 2 (every fiche, ~1-6 min each) -> claude/ci-results-deform-fichebake-a
+- deform-benchtorn-b then deform-baron-after-b (Deform, WS-505, ahead of the rest of Deform's as asked) -> claude/ci-results-deform-benchtorn-b, claude/ci-results-deform-baron-after-b
 
 ## RUNNER BUG found 08:58Z (WORKER-10's own): the gate list leaked into the gates' environment as ONLY=<list>
 - My custom-command template passed ONLY=<gate list> as an environment variable (for my summarizer). _unify_check.js and _glide_check.js read process.env.ONLY as a ROW filter, so UNIFY ran only its TABLE rows.
-- Hit: labend-6 (UNIFY: 4 shards TABLE only) and labend-2 (UNIFY: 4 shards TABLE only). Their UNIFY PASS is NOT a verdict on the flight rows; both summaries say so; both re-run alone with ONLY unset (above). No other job of mine ran UNIFY or GLIDE with that variable (all my out branches checked). No other gate reads ONLY.
+- Hit: labend-6 and labend-2 (UNIFY: 4 shards TABLE only each). labend-6's re-run is DONE: with the flight rows UNIFY FAILS (4/4 shards, 5 rows: STRIP x4, TAIL x1, all HOME>tw_ski). labend-2's re-run is running. No other job of mine ran UNIFY or GLIDE with that variable (all my out branches checked). No other gate reads ONLY.
 - Fixed: the variable is now SUMONLY in the template and in every job still queued.
 
 ## INCIDENT ~07:25Z: disk full (98%, the session's disk allowance spent by finished worktrees)
@@ -38,7 +36,11 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
-- labend-6 (* Pilot, LANDING) c2725ff60, no build: 6 PASS (TESTFIELD, LABEND, ONEWAYLAND, UNIFY*, BUILT, COMMITHYGIENE), 2 FAIL (LINEUP 6 rows - jolene w17/w18/HOME cub; TAKEOFF 1 row - turn-around cub East Point), 0 NO VERDICT. *UNIFY ran TABLE only on all 4 shards (runner bug above): re-run running -> claude/ci-results-labend-6
+- labend-6 FINAL (UNIFY re-run 09:23Z with its flight rows): 5 PASS (TESTFIELD, LABEND, ONEWAYLAND, BUILT, COMMITHYGIENE), 3 FAIL (LINEUP 6 rows, TAKEOFF 1 row, UNIFY 5 rows: STRIP x4 + TAIL x1, HOME>tw_ski 'asked short' flown normal / judged NO), 0 NO VERDICT -> claude/ci-results-labend-6 (unify.log)
+- skis-tr3 (A0-SKIS) 58211289f [build]: exit 0; skis_powder and skis_packed land legs both end at t 1500 on DOWNWIND after 2 go-arounds (powder: 'floating on the short field', 137/120 m left; packed: 'no brakes on skis'), no damage; flyDiy/ci/skis-tr3/ pushed whole -> claude/ci-results-skis-tr3
+- deform-bench22-a  master 8dec759d6: probe exit 0, the 'before' table in its summary -> claude/ci-results-deform-bench22-a
+- deform-benchtorn-a  fa393af8a: GATE BENCHTORN: PASS; bt.log + b22.log -> claude/ci-results-deform-benchtorn-a
+- deform-baron-after-a  2a38a6641: probe exit 0, whole output in its summary -> claude/ci-results-deform-baron-after-a
 - deform-fichebench-a  8eed46b8c: FICHEBENCH FAIL (4 rows: cub/jodel/floats/twinFloats PAGE (phone) does not lead with "Held 5.7 g with nothing bent"), PHYSPAGES PASS, MEDIA PASS -> claude/ci-results-deform-fichebench-a
 - deform-fichebench-b  2e60f9617: GATE FICHEBENCH: PASS -> claude/ci-results-deform-fichebench-b
 - deform-mount310-a, deform-capped310-a  74af347f0: probes, exit 0, whole output in each summary -> claude/ci-results-deform-mount310-a, claude/ci-results-deform-capped310-a
