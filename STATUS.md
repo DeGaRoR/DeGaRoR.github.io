@@ -1,6 +1,6 @@
-2026-12-22T10:37:50Z
-RUNNING: pl-aero-g1 since 2026-12-22T06:31Z (bb1d86b64, the whole core battery at --jobs=2 --verbose; 28 of 507 jobs at 10:33Z, the longest first; then a 3 h rerun of any NO VERDICT gate)
-QUEUE PLACES: 1 pl-aero-g1 (running). HELPERS (cloud sub-sessions of WORKER-5, each pushes to its job's own claude/ci-results-<id>): cockpitfix-c2 (A0 Integration 06:55Z; DERIVED half way pushed). DONE on helpers: skis-m2, pilot-unify-1, labback-2, a0-boathull-d, nine63-master (+ compare_labback-2.txt on its branch: of labback-2's reds only STOL is green on master), rb-master (REALBAND FAIL, 3 rows), skisfl2-tr (probe exit 0; packed: no landing, BASE; powder: stopped). NOTE: origin/master is now 8dec759d6; jobs sent with a SHA run that SHA. DROPPED/CANCELLED (never started here): a0-sound-3; ws484-rekey-1 (to WORKER-1); dragsame-b. MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10.
+2026-12-22T11:04:03Z
+RUNNING: pl-aero-g1 since 2026-12-22T06:31Z (bb1d86b64, the whole core battery at --jobs=2 --verbose; the longest gates first; then a 3 h rerun of any NO VERDICT gate)
+QUEUE PLACES: 1 pl-aero-g1 (running). HELPERS: none running (cloud sub-sessions of WORKER-5; new jobs that would wait behind pl-aero-g1 go to a new helper, which pushes to the job's own claude/ci-results-<id>). DONE on helpers: skis-m2, pilot-unify-1, labback-2, a0-boathull-d, nine63-master (+ compare_labback-2.txt on its branch: of labback-2's reds only STOL is green on master), rb-master (REALBAND FAIL, 3 rows), skisfl2-tr, cockpitfix-c2 (4 PASS / DERIVED FAIL only on list:106 Spitfire (WIP), its walk rows the same as on 28eb53644). NOTE: origin/master is now 8dec759d6; jobs sent with a SHA run that SHA. DROPPED/CANCELLED (never started here): a0-sound-3; ws484-rekey-1 (to WORKER-1); dragsame-b. MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -8,8 +8,7 @@ Finished jobs:
 - RULE (A0 Assist, 21:39Z): every job starts with git fetch -q origin master:refs/remotes/origin/master (built into the job start).
 - RULE (own, 22 Dec 00:1xZ): a sharded gate is read from EVERY shard's own GATE line (bin/gatever.js); a shard with none = NO VERDICT. Corrections pushed for width-1-ab (ARCHETYPES) and nc3-node-base (OPENORDER).
 
-(last 36 of 103; every result is on its claude/ci-results-<id> branch)
-pilot-nine-gates DONE 03:36Z: 4 PASS / 14 FAIL / 0 NV (red only here: ONEWAYLAND, SPAWNSEAT, CITYCOOK, MAPBAKE, WS109) -> claude/ci-results-pilot-nine-gates 827346939
+(last 36 of 104; every result is on its claude/ci-results-<id> branch)
 pilot-nine-master DONE 03:36Z: 9 PASS / 9 FAIL / 0 NV, by-row comparison included -> claude/ci-results-pilot-nine-master b180750c8
 ws365-4 DONE 03:38Z: FLIGHTREC PASS, LAZY FAIL (1), same row on master -> claude/ci-results-ws365-4
 points36-2 DONE 04:23Z: 5 PASS / 4 FAIL (WORLDRENDER, CONTACT, MICRO, FRAMECOST) / 1 NV (PROGRAMS crash), same on master -> claude/ci-results-points36-2 e362c968b
@@ -45,3 +44,4 @@ a0-boathull-d DONE 08:4xZ (helper session_01RorUqFcHNzQWEmHrZPUcAJ) push dbb5d46
 nine63-master DONE 10:02Z (helper session_01RorUqJMeQXiWjFa1Rnr2fN) push be6e4dd43: 28eb53644 20 PASS / 19 FAIL / 0 NV (re-read here). + compare_labback-2.txt by WORKER-5: only STOL red on labback-2 and green on master
 rb-master DONE 10:33Z (helper session_01RorUqJYRYdWi4CUB6ixEez) push 2102ee049: 8dec759d6 built, REALBAND FAIL (3 rows: dc3r core changed, archaeo build file changed, c172v2 build file changed); re-read here
 skisfl2-tr DONE 10:37Z (helper session_01RorUqJ9vCVU1KBiS1fXZGd) push 896f79326: 8e2608049 built, build exit 0, probe exit 0; skis_packed land BASE (no landing), skis_powder land STOPPED 3-pt roll 120 m 35 m left 0 damage; 2 trace tsv (~310 KB each); re-read here
+cockpitfix-c2 DONE 11:03Z (helper session_01RorUqEA13mJcChuNQU9mQ1) push 1d715160d: 32b72611f 4 PASS / 1 FAIL (DERIVED shard 17/18 list:106 Spitfire WIP; its s1X walk rows the same as on 28eb53644, from a0-hp-5's base log) / 0 NV; re-read here
