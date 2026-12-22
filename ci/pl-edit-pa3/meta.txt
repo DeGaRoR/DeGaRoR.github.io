@@ -3,3 +3,6 @@ ref 5f3ae2b3fdae2966f9a335c33d2a1c1577b454a5 (claude/perf-editlocal-proof-a3 (= 
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-22T22:54:22Z
 NOTE: EXPECTED by the sender: every row 'same as before', GATE INSTANTPICK: PASS.
+S1-fetch: 2026-12-22T22:54:28Z -> 2026-12-22T22:55:03Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 5f3ae2b3fdae2966f9a335c33d2a1c1577b454a5 && (git worktree remove --force /workspace/wt-pl-edit-pa3 2>/dev/null; git worktree add -q --detach /workspace/wt-pl-edit-pa3 5f3ae2b3fdae2966f9a335c33d2a1c1577b454a5)
+S2-head: 2026-12-22T22:55:03Z -> 2026-12-22T22:55:03Z exit 0: test "$(git rev-parse HEAD)" = "5f3ae2b3fdae2966f9a335c33d2a1c1577b454a5" && echo "HEAD 5f3ae2b3fdae2966f9a335c33d2a1c1577b454a5, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 5f3ae2b3fdae2966f9a335c33d2a1c1577b454a5, checked
