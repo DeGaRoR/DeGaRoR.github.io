@@ -189,3 +189,9 @@ GATE ROUNDTRIP
 [run_gates] 14/34 jobs done · running SPECFIX 139 s, GARAGEBUGS 27 s
 [run_gates] 14/34 jobs done · running SPECFIX 169 s, GARAGEBUGS 57 s
 [run_gates] 15/34 jobs done · running GARAGEBUGS 87 s, JOINPARITY 21 s
+[run_gates] 15/34 jobs done · running GARAGEBUGS 117 s, JOINPARITY 51 s
+[run_gates] 16/34 jobs done · running JOINPARITY 81 s, FLOATSCLASSIC 15 s
+[run_gates] 16/34 jobs done · running JOINPARITY 111 s, FLOATSCLASSIC 45 s
+[run_gates] 17/34 jobs done · running JOINPARITY 141 s, HONESTY 4 s
+[run_gates] 17/34 jobs done · running JOINPARITY 171 s, HONESTY 34 s
+[run_gates] 17/34 jobs done · running JOINPARITY 201 s, HONESTY 64 s
