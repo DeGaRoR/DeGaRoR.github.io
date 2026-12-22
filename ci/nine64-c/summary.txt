@@ -1,1 +1,1 @@
-(attempt 2 killed by a second container restart at 08:45:35Z, again 1/36 jobs in with ARCHETYPES/0 just started; attempt 3 waits while the cause is checked)
+(attempt 3 running, started 2026-12-22T09:16:49Z)
