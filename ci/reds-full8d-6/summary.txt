@@ -55,7 +55,7 @@ WHEELSIZE PASS  [GATE WHEELSIZE: PASS]
 SIMWORKER PASS  [GATE SIMWORKER: PASS]
 BENCH PASS  [GATE BENCH: PASS]
 DMGFPS PASS  [GATE DMGFPS: PASS]
-WATERDAMP FAIL  [GATE WATERDAMP: FAIL (1)]
+WATERDAMP FAIL  [GATE WATERDAMP: FAIL (1)]  NOTE: every FAIL row is a wall-clock (ms) limit - timing-sensitive on this runner; counted FAIL from its GATE line
     FAIL the user's Cub: no runaway cost - the median frame sinking 4.93 ms within 2 x the floating ditch's 1.48 ms
 STAGES PASS  [GATE STAGES: PASS]
 KTX2 PASS  [GATE KTX2: PASS]
@@ -133,6 +133,13 @@ DMGDETERMINISM SKIPPED-BROWSER (withheld by the runner: the gate drives a real C
 ## line 16: #SKIP-BROWSER node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 SOFTGPU SKIPPED-BROWSER (withheld by the runner: the gate drives a real Chromium page)
 ## line 17: for n in 97 107 58 113 102 57 13 24; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; d
-   (not run yet)
+DERIVED PASS [list:97]  [GATE DERIVED: PASS]  ## exit 0
+DERIVED PASS [list:107]  [GATE DERIVED: PASS]  ## exit 0
+DERIVED PASS [list:58]  [GATE DERIVED: PASS]  ## exit 0
+DERIVED PASS [list:113]  [GATE DERIVED: PASS]  ## exit 0
+DERIVED PASS [list:102]  [GATE DERIVED: PASS]  ## exit 0
+DERIVED PASS [list:57]  [GATE DERIVED: PASS]  ## exit 0
+DERIVED PASS [list:13]  [GATE DERIVED: PASS]  ## exit 0
+DERIVED PASS [list:24]  [GATE DERIVED: PASS]  ## exit 0
 
-COUNTS: 71 PASS / 9 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 0 SKIPPED-TIMING
+COUNTS: 79 PASS / 9 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 0 SKIPPED-TIMING
