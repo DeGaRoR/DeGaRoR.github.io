@@ -179,3 +179,9 @@ GATE SAILPLANE: PASS
 [run_gates] 8/14 jobs done · running WILGAGEAR 198 s, POD 62 s
 [run_gates] 8/14 jobs done · running WILGAGEAR 228 s, POD 92 s
 [run_gates] 8/14 jobs done · running WILGAGEAR 258 s, POD 122 s
+[run_gates] 9/14 jobs done · running POD 152 s, PHYSPAGES 18 s
+[run_gates] 9/14 jobs done · running POD 182 s, PHYSPAGES 48 s
+[run_gates] 9/14 jobs done · running POD 212 s, PHYSPAGES 78 s
+[run_gates] 9/14 jobs done · running POD 242 s, PHYSPAGES 108 s
+[run_gates] 9/14 jobs done · running POD 272 s, PHYSPAGES 138 s
+[run_gates] 10/14 jobs done · running PHYSPAGES 168 s, BENCH 29 s
