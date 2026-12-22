@@ -1,0 +1,117 @@
+[
+ {
+  "cell": "c172:HOME:student",
+  "outcome": "completed",
+  "t": 479,
+  "goArounds": 0,
+  "apps": [
+   {
+    "t0": 358.7,
+    "how": "FLARE",
+    "turn": {
+     "s": 1.1,
+     "bank": 7,
+     "thr": 0.42,
+     "thrMax": 0.43,
+     "thrBefore": 0.33,
+     "dh": -1.1,
+     "aboveIn": 4,
+     "aboveOut": 5
+    },
+    "rollout": {
+     "m": 1091,
+     "s": 41.3,
+     "agl": 98,
+     "above": 5
+    },
+    "final": {
+     "vsMin": -3.6,
+     "cmdMin": -3.7,
+     "aboveMax": 5,
+     "aboveGate": 4
+    }
+   }
+  ],
+  "landing": {
+   "pastAim": 51,
+   "sink": 1.15,
+   "V": 23.9
+  },
+  "flare": {
+   "entryAgl": 11.06,
+   "entryVs": -2.45,
+   "t0": 416.3666666666667,
+   "dur": 5.7
+  },
+  "roll": {
+   "far": 245,
+   "end": 245,
+   "back": 0,
+   "thrMax": 0
+  },
+  "slopeRoll": null,
+  "damage": null,
+  "says": []
+ },
+ {
+  "cell": "jodel:w4:expert",
+  "outcome": "completed",
+  "t": 864,
+  "goArounds": 0,
+  "apps": [
+   {
+    "t0": 761.2,
+    "how": "FLARE",
+    "turn": {
+     "s": 12,
+     "bank": 24,
+     "thr": 0.31,
+     "thrMax": 1,
+     "thrBefore": 0.26,
+     "dh": -17.4,
+     "aboveIn": -7,
+     "aboveOut": -2
+    },
+    "rollout": {
+     "m": 960,
+     "s": 42.2,
+     "agl": 118,
+     "above": -2
+    },
+    "final": {
+     "vsMin": -3.6,
+     "cmdMin": -3,
+     "aboveMax": 0,
+     "aboveGate": -2
+    }
+   }
+  ],
+  "landing": {
+   "pastAim": 43,
+   "sink": -0.17,
+   "V": 15.5
+  },
+  "flare": {
+   "entryAgl": 5.97,
+   "entryVs": -2.92,
+   "t0": 812.5,
+   "dur": 6
+  },
+  "roll": {
+   "far": 106,
+   "end": 106,
+   "back": 0,
+   "thrMax": 1
+  },
+  "slopeRoll": {
+   "end": "top",
+   "short": 2
+  },
+  "damage": null,
+  "says": [
+   "34s vx-climb: ground ahead above the aeroplane — climbing at Vx 25.3 m/s until clear",
+   "818.6s slope: rolling up a 30.7 % grade - power on to the top, 108 m",
+   "834.4s slope-top: at the top of the strip"
+  ]
+ }
+]

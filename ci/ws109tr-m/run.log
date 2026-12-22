@@ -1,2 +1,4 @@
 ##### cmd: cd flyDiy && mkdir -p ci/ws109tr-m && node --max-old-space-size=3500 tools/final_probe.js --cells c172:HOME:student,jodel:w4:expert --out ci/ws109tr-m --json ci/ws109tr-m/probe.json > ci/ws109tr-m/stdout.txt 2>&1; echo exit 0 >> ci/ws109tr-m/stdout.txt
 ##### start 2026-12-22T14:51:40Z
+##### end 2026-12-22T15:07:08Z
+EXIT CODE exit 0
