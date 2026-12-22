@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 06:23Z
+# WORKER-2 status, 2026-12-22 06:41Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -623,6 +623,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - baron-3 (Livery) queued last, after pl-edit-p2: A 3a870c08f vs B efa816b9f, build each, wingmount + rigs + 15 gates
 - pl-edit-p2 updated before it ran: now at 737f12009 (Perf Lead: the check's harness fixed)
 - cockpitfix-stills2 (A0 cockpit fork) queued after a0-rt-fix-1 (last A0 job): build + plane_shot i,q of 7 cards on f1ce0c76f; Chromium present
+- pl-edit-p2 CANCELLED by Perf Lead before it ran (superseded by pl-edit-p3 on WORKER-3); baron-3 now follows pilotreds-3-pilot
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -637,12 +638,10 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 8 | dc3v3-n |  |
 | 9 | labend-4 |  |
 | 10 | nine63-b |  |
-| 11 | pilotreds-3-pilot |  |
-| 12 | pl-edit-p2 |  |
-| 13 | pl-lite-g1 |  |
-| 14 | pl-ws458-g1 |  |
-| 15 | rg-treerows-5 |  |
-| 16 | skis-b1 |  |
+| 11 | pl-lite-g1 |  |
+| 12 | pl-ws458-g1 |  |
+| 13 | rg-treerows-5 |  |
+| 14 | skis-b1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
