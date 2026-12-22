@@ -1,0 +1,84 @@
+card_B on 3275ea774: PASS 14 / FAIL 5 / NO VERDICT 0 of 19 gates
+
+Each gate's verdict line (from run.log; a sharded gate prints one GATE line per shard):
+GATE DMGWIND: PASS   (x1)
+GATE DMGCLUSTERS: FAIL   (x1)
+GATE DMGSKIN: PASS   (x1)
+GATE DMGUPLOAD: PASS   (x3)
+GATE DMGSETTLE: FAIL   (x1)
+GATE DMGDRIVE: PASS   (x1)
+GATE DMGNOSEOVER: PASS   (x1)
+GATE DMGPAGEW: FAIL   (x1)
+GATE DMGWRECK: PASS   (x1)
+GATE DMGLOOK: FAIL   (x1)
+GATE DMGHULL: PASS   (x1)
+GATE DMGPLOUGH: PASS   (x1)
+GATE DMGFLOATTO: PASS   (x1)
+GATE DMGCOMPOSITE: PASS   (x1)
+GATE DMGSCUFF: PASS   (x1)
+GATE DMGPOD: PASS   (x1)
+GATE TREEHIT: PASS   (x1)
+GATE PILOT: PASS   (x3)
+GATE UNIFY: FAIL   (x4)
+
+run_gates' own table (run.log's end):
+  ──────── summary ────────
+  PILOT     PASS   314.8 s  [3 shards]
+  UNIFY     FAIL  1143.5 s  [4 shards]
+  TREEHIT   PASS   339.5 s
+  DMGWIND   PASS   912.8 s
+  DMGCLUSTERS FAIL   841.9 s
+  DMGSKIN   PASS   105.2 s
+  DMGUPLOAD PASS  1033.9 s  [3 shards]
+  DMGSETTLE FAIL   112.9 s
+  DMGDRIVE  PASS   953.9 s
+  DMGNOSEOVER PASS    65.0 s
+  DMGPAGEW  FAIL   298.8 s
+  DMGWRECK  PASS   141.5 s
+  DMGLOOK   FAIL    55.2 s
+  DMGHULL   PASS   267.1 s
+  DMGPLOUGH PASS   156.6 s
+  DMGFLOATTO PASS   116.2 s
+  DMGCOMPOSITE PASS   163.4 s
+  DMGSCUFF  PASS    92.4 s
+  DMGPOD    PASS    57.0 s
+  total           7171.6 s
+  wall            8469.5 s  (jobs 2)
+  
+  BATTERY: FAIL — never deliver red.
+
+Every FAIL row, word for word, under its gate (REPORT rows of the failing gates as well, marked so; run.log line numbers):
+UNIFY:
+  [line 184] FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+  [line 185] FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+  [line 197] FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+  [line 210] FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+  [line 222] FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+DMGCLUSTERS:
+  [line 304]   FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+  [line 328]   FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  [line 335]   REPORT  the float nose-in at its own V_S0 (90 km/h, 5.0 m/s, 20 deg): the float fittings held (§7.4)
+  [line 337]   REPORT  SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the float fittings held (§7.4)
+  [line 370]   REPORT  SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the float fittings held (§7.4)
+  [line 371]   FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.897 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+  [line 378]   REPORT  (clean) the FINR pulled sideways (n g on the fin, ramped): FINR root by bend at 1.98 s (5.62 kN.m bending, 2.31 torque; limits 5.61 / 41.50 / 23.96), 16 members broken (finR:attach, 0 others), the part rigid to 0.0 mm and 0.90 m off; clusters now BML:17, BMR:17, FINR:13, FINL:17
+  [line 379]   REPORT  (clean) the FINL pulled sideways (n g on the fin, ramped): FINL root by bend at 1.98 s (5.62 kN.m bending, 2.31 torque; limits 5.61 / 41.50 / 23.96), 16 members broken (finL:attach, 0 others), the part rigid to 0.0 mm and 0.90 m off; clusters now BML:17, BMR:17, FINR:17, FINL:13
+  [line 380]   REPORT  (clean) the BML loaded down at its tail (n g on the tube and the tail, ramped): BML root by bend at 3.58 s (25.07 kN.m bending, -0.11 torque; limits 25.10 / 20.45 / 20.23), 24 members broken (boomL:attach, 0 others), the part rigid to 0.5 mm and 0.60 m off; clusters now BML:9, BMR:17, FINR:17, FINL:17
+  [line 381]   REPORT  (clean) the BMR loaded down at its tail (n g on the tube and the tail, ramped): BMR root by bend at 3.58 s (25.07 kN.m bending, 0.11 torque; limits 25.10 / 20.45 / 20.23), 24 members broken (boomR:attach, 0 others), the part rigid to 0.5 mm and 0.60 m off; clusters now BML:17, BMR:9, FINR:17, FINL:17
+  [line 382]   REPORT  (clean) the BML levered over an obstacle at its mid-span station (bay 1; the station pushed up, the tail down): BML station by bend at 3.27 s (17.57 kN.m bending, -0.02 torque; limits 17.57 / 14.31 / 14.16), 6 members broken (its bay, 0 others), the part rigid to 0.1 mm and 0.76 m off; clusters now BML:14, BMR:17, FINR:17, FINL:16, BML/aft:3
+  [line 383]   REPORT  (ok) BML split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+  [line 384]   REPORT  (clean) the BMR levered over an obstacle at its mid-span station (bay 1; the station pushed up, the tail down): BMR station by bend at 3.27 s (17.57 kN.m bending, 0.02 torque; limits 17.57 / 14.31 / 14.16), 6 members broken (its bay, 0 others), the part rigid to 0.1 mm and 0.76 m off; clusters now BML:17, BMR:14, FINR:16, FINL:17, BMR/aft:3
+  [line 385]   REPORT  (ok) BMR split at its station, then reset (Fly again): every cluster back to its as-built omega (G2640)
+DMGSETTLE:
+  [line 513]   FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  [line 565]   FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.1, -4.0 cm; within +2 / -25)
+  [line 572]   FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.344 m/s)
+DMGPAGEW:
+  [line 615]   FAIL  THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear 37 of 1319 frames, 0 of 127 samples still open (a loose part's goes with it: app.js brkCage)
+DMGLOOK:
+  [line 643] FAIL jodel trunk-0 (12 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 5.08 ms over 4 events (measure 1.8 ms once); stations {"whole":16,"unparted":6,"station":4}
+  [line 656] FAIL metal trunk-0 (17 s, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 5.03 ms over 19 events (measure 0.5 ms once); stations {"whole":34,"unparted":18,"station":39}
+  [line 660] FAIL metal trunk-2.5 (11 s, broken 28, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 3.83 ms over 10 events (measure 0.5 ms once); stations {"whole":10,"unparted":4,"station":14}
+  (DMGCOMPOSITE, a PASS, also printed one REPORT row: REPORT  trunk25: 149 broken, 0.7 kJ of member work, steel set 4, CRASHED (a wing member broke), back 0.00 m)
+
+No shard hit run_gates' cut (every shard printed its GATE line), so no gate was rerun alone.
