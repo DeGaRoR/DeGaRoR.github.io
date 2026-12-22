@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-22T15:34:09Z (UTC)
+- updated: 2026-12-22T15:43:12Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-43m-1 (from * A0 REDS; ref 3fa6b906fa03, build + 8 gates --jobs=2)
-- last progress: 15:34Z reds-43m-1: 8/14 jobs done · running ALTIPORT/2 1133 s, ALTIPORT/3 200 s; reds-jp4-pair-1 FINISHED (END 0)
+- last progress: 15:43Z reds-43m-1: 13/14 jobs done · running BOOTLIFT 293 s
 - queue: empty
 
 ## Finished jobs
@@ -25,4 +25,4 @@
 - reds-jp4-pair-1 (from * A0 REDS; ref ac6a6b6e2; ran on WORKER-8 itself): END 0. 8aaeb30aa step exit 1 (MOVED maxdiff 0.026355 mass 474.575); 2764ea09a step exit 1 (MOVED maxdiff 0.026221 mass 474.573). out: claude/ci-results-reds-jp4-pair-1 @ 060233ad3a51
 
 ## Declined
-none
+- reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
