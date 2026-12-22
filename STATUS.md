@@ -1,12 +1,11 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T18:49:46Z (UTC)
+- updated: 2026-12-22T19:06:53Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
-- reds-ws189-k125c15 (from * A0 REDS, 090c14161, built): ksweep.sh V8 K1.25 C1.5 x D 1.0..2.0, running HERE since 18:49Z. out: claude/ci-results-reds-ws189-k125c15
 - reds-dsim-bis-2 (from * A0 REDS, 903e53373 claude/reds-bis): bisect round 2 (GOODS c2d1b7081 46388ff18 d7e181f4e, BAD 37dd63efe = hotfix 166): c2d1b7081 and 46388ff18 probe red, d7e181f4e good, so stage 1 is bisecting d7e181f4e..37dd63efe (~9 steps); running HERE since 18:07Z in its own worktree (no helper was awake). out: claude/ci-results-reds-dsim-bis-2
 - rg-snow-1 (from * World · rocks & ground, A 1e5ac706a claude/snow-detail-1 built; B master b9fafbf67 only for A's reds): 22 gates, all in run_gates and all node (SPLAT goes to Chrome only with --gpu, which run_gates doesn't pass). Handed to the baron-1 helper at 17:08Z. out: claude/ci-results-rg-snow-1
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
@@ -19,6 +18,7 @@
 - planes-ws518-a2 (from * Planes): ON HOLD on * Planes' word (the slice moved again; the final ref follows). b1 finishes first.
 
 ## Finished
+- reds-ws189-k125c15 (from * A0 REDS, 090c14161, built): END 0. V8 K1.25 C1.5 from the probe copy: D1.5 FAIL ("beam: no hull node climbs onto the deck ... 0.04 m about its top, < 0"), D1.0 / 1.25 / 1.75 / 2.0 PASS; wall 1.45 m/s into / off on every row. out: claude/ci-results-reds-ws189-k125c15
 - reds-ws189-k150 (from * A0 REDS, e766b0703, built): END 0. V7 K1.5 from the probe copy: D1.0 FAIL ("beam: the lower wing passes over the deck at its own height, it is not lifted onto"), D1.25 / 1.5 / 1.75 / 2.0 PASS; wall 1.45 m/s into / off on every row; trace in trace.txt. out: claude/ci-results-reds-ws189-k150
 - planes-ws518-a1 (from * Planes, d1048070d): STOPPED at 18:07Z on * Planes' word (superseded by a2). Kept as it stood: STOL, GEN, UISMOKE PASS; the rest no verdict. out: claude/ci-results-planes-ws518-a1
 - reds-ws189-depth-1 (from * A0 REDS, e95712a9a, built 38e453f52895): END 0. V0 exit 1, GATE OBSTACLE: FAIL ("beam: no hull node climbs onto the deck ... 0.06 m about its top, < 0"); V2 exit 0, GATE OBSTACLE: PASS. trace: V0 wall max 0.056 (node 49 WF), float 0.0871 (151 HLK); V2 wall 0.0922, float 0.1527. out: claude/ci-results-reds-ws189-depth-1
