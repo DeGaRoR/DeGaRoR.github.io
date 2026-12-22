@@ -1,12 +1,13 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T06:14:35Z (UTC)
+- updated: 2026-12-22T06:24:45Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (all 5 allowed helper sessions in use running Livery jobs, per the user's "you may spawn new cloud sessions if required, up to 5 more")
 
 ## Running
-- cc-b (from A0 Integration, fbc5082ef, build): handed to the reused heads-1 helper (05:37Z), in 3 batches (ROUNDTRIP and CANDIDATES alone). BETA and GARAGEBUGS SKIPPED-BROWSER. Amendment (06:2xZ): after it, CARDCORPUS,CARDFUZZ re-run on b8801631d (the branch's new head) into ci/cc-b/b8801631d/. out: claude/ci-results-cc-b
+- cc-b2 (from A0 Integration, e91248dec, build): CARDCORPUS,CARDFUZZ,JOINPARITY, here, started 06:4xZ. out: claude/ci-results-cc-b2
+- cc-b (from A0 Integration, fbc5082ef, build): handed to the reused heads-1 helper (05:37Z), in 3 batches (ROUNDTRIP and CANDIDATES alone). BETA and GARAGEBUGS SKIPPED-BROWSER. (The b8801631d re-run amendment was replaced by cc-b2 and cancelled.) out: claude/ci-results-cc-b
 - deform-cert-b (from * Deform, c5fa383ed claude/deform-cert-wip, built uncommitted): 8 lines through run_gates_long.js, here, one after another. Started 03:22Z. Push after each line. Line 1 done 03:44Z: 5 PASS / 3 FAIL (SLOPE, DMGWRECK, BEAMSIMD); line 2 done 03:58Z; line 3 running. Browser gates DMGCERTCOST, PILOTPAGE, CARDS = SKIPPED-BROWSER.
 (All gates named in the three Livery jobs checked node-only: GARAGEIDS/ENGHEADS/JOINPARITY boot dev.html inside node via _page_node.js.)
 
