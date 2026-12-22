@@ -1,0 +1,4 @@
+RUNNING (partial)
+PHONETRIP NO VERDICT (no section in the log: not run or cut)
+
+TOTALS: 0 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED (of 1)
