@@ -1,0 +1,11 @@
+job: reds-ws189-ctl2
+ref: 41edf5728eb8a9ffecf3b84ca9fb17f577b9b8f8
+HEAD (checked out, detached): 41edf5728eb8a9ffecf3b84ca9fb17f577b9b8f8
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T20:21:11Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  mkdir -p ci/reds-ws189-ctl2 && WV=0 OUT=ci/reds-ws189-ctl2/v0 KS="1" DS="1.5" bash ci/reds-ws189/ksweep.sh && WV=7 OUT=ci/reds-ws189-ctl2/k2 KS="2.0" DS="1.0" bash ci/reds-ws189/ksweep.sh; echo "END 0" >> ci/reds-ws189-ctl2/done.txt; cat ci/reds-ws189-ctl2/*/sweep.txt ci/reds-ws189-ctl2/done.txt
+runner: WORKER-10 (cloud), node only
