@@ -30,6 +30,8 @@ LINE 13/19 start 22:26:53, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 13 exit 0, 391 s | 1 GATE lines
 LINE 14/19 start 22:33:27, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
 LINE 14 exit 0, 504 s | 1 GATE lines
+LINE 15/19 start 22:41:54, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+LINE 15 exit 0, 1360 s | 1 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -147,10 +149,10 @@ LINE 14 exit 0, 504 s | 1 GATE lines
   FLOATDUP         PASS       line 12: GATE FLOATDUP: PASS
   HITBOX           PASS       line 13: GATE HITBOX: PASS
   PAVEXACT         PASS       line 14: GATE PAVEXACT: PASS
-  SIMWORKER-PAGE   NOT RUN YET (line 15)
+  SIMWORKER-PAGE   PASS       line 15: GATE SIMWORKER-PAGE: PASS
   SIMWORKER-EDGES  NOT RUN YET (line 16)
   RWYTREES         NOT RUN YET (line 17)
   DERIVED          NOT RUN YET (line 18)
   IMPSHARE         NOT RUN YET (line 19)
 
-SO FAR: PASS 75 / FAIL 6 / NO VERDICT 0 (DERIVED counted per aeroplane)
+SO FAR: PASS 76 / FAIL 6 / NO VERDICT 0 (DERIVED counted per aeroplane)
