@@ -1,0 +1,18 @@
+RUNNING (partial log)
+PILOT NO VERDICT (no section in the log: not run or cut)
+PILOTCANFLY NO VERDICT (no section in the log: not run or cut)
+TAKEOFF NO VERDICT (no section in the log: not run or cut)
+PILOTACT NO VERDICT (no section in the log: not run or cut)
+SLOPE NO VERDICT (no section in the log: not run or cut)
+TAILWHEEL NO VERDICT (no section in the log: not run or cut)
+FLIGHTQ NO VERDICT (no section in the log: not run or cut)
+DESTTO NO VERDICT (no section in the log: not run or cut)
+ROUTE NO VERDICT (no section in the log: not run or cut)
+STOL NO VERDICT (no section in the log: not run or cut)
+UNIFY NO VERDICT (no section in the log: not run or cut)
+PILOTMATRIX NO VERDICT (no section in the log: not run or cut)
+SKISFLY NO VERDICT (no section in the log: not run or cut)
+
+TOTALS: 0 PASS, 0 FAIL, 13 NO VERDICT, 0 SKIPPED (of 13)
+
+Log section lines:
