@@ -1,0 +1,7 @@
+settle2 on 7c2b86a4d: GATE DMGSETTLE: FAIL
+FAIL rows, word for word:
+  FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+
+the card changed from e633fb277 to 7c2b86a4d (Deform reverted the scrape hold); settle.txt is the e633fb277 run. Run on WORKER-4 itself (light lane, beside agleg-1's master side)
+ref 7c2b86a4d3f932389b0f149d9f54dd1378c17116 (claude/deform-settle-wip), HEAD 7c2b86a4d3f932389b0f149d9f54dd1378c17116, checked; build exit 0 (2026-12-22T16:00:12Z); check: cd flyDiy && node tools/_dmg_settle_check.js 2>&1 (timeout 1800), exit 1, 2026-12-22T16:00:15Z to 2026-12-22T16:03:40Z; nproc 4; node v22.23.5
+git status --porcelain of the checkout after (never committed): 4 entries
