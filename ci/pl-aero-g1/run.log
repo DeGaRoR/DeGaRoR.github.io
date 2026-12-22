@@ -1564,4 +1564,1282 @@ bb1d86b64f6341f22e14b76aed957cee148b364b
 [run_gates] 206/507 jobs done · running INTERIORCUT 23 s, DRIVE-TRIP 7 s
 [run_gates] 206/507 jobs done · running INTERIORCUT 53 s, DRIVE-TRIP 37 s
 [run_gates] 206/507 jobs done · running INTERIORCUT 83 s, DRIVE-TRIP 67 s
+[run_gates] 207/507 jobs done · running DRIVE-TRIP 97 s, CREWLOAD 29 s
+[run_gates] 208/507 jobs done · running DRIVE-TRIP 127 s, CITYCOOK 10 s
+[run_gates] 208/507 jobs done · running DRIVE-TRIP 157 s, CITYCOOK 40 s
+[run_gates] 210/507 jobs done · running DRIVE-TRIP 187 s, ASSETS 15 s
+[run_gates] 210/507 jobs done · running DRIVE-TRIP 217 s, ASSETS 46 s
+[run_gates] 212/507 jobs done · running DRIVE-TRIP 247 s, QSCUT 0 s
+[run_gates] 212/507 jobs done · running DRIVE-TRIP 277 s, QSCUT 30 s
+[run_gates] 214/507 jobs done · running GEOPARITY 26 s, DRYHULL 16 s
+[run_gates] 216/507 jobs done · running GEOPARITY 56 s, MIRROWN 1 s
+[run_gates] 216/507 jobs done · running GEOPARITY 86 s, MIRROWN 31 s
+[run_gates] 218/507 jobs done · running GEOPARITY 116 s, PODEDITOR 26 s
+[run_gates] 221/507 jobs done · running WEATHERPLAN 17 s, STRIPSURF 15 s
+[run_gates] 223/507 jobs done · running VEHICLE 21 s, GARAGEVIEW 4 s
+[run_gates] 226/507 jobs done · running WINGROWS 22 s, STORYPACK 12 s
+[run_gates] 226/507 jobs done · running WINGROWS 52 s, STORYPACK 42 s
+[run_gates] 229/507 jobs done · running NAMES 18 s, UILAYER 1 s
+[run_gates] 235/507 jobs done · running NAMES 48 s, DEPOSITCOST 10 s
+[run_gates] 240/507 jobs done · running NAMES 78 s, STRIPGROUND 12 s
+[run_gates] 241/507 jobs done · running NAMES 108 s, DRAFTING 24 s
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== NIGHTVISIBILITY ===
+GATE NIGHTVISIBILITY: PASS
+=== NIGHTEXPOSURE ===
+GATE NIGHTEXPOSURE: PASS
+=== INTROSCENE ===
+GATE INTROSCENE: PASS
+=== INTROSTATE ===
+GATE INTROSTATE: PASS
+=== PACKINPUTS ===
+GATE PACKINPUTS: PASS
+=== HULLWARM ===
+GATE HULLWARM: PASS
+=== COOKWAIT ===
+ok   successful CDP response cancels deadline and keeps value
+  ok   CDP rejection preserves failure without pending deadline
+  ok   page exception preserves failure without pending deadline
+  ok   malformed response preserves failure without pending deadline
+  ok   synchronous transport throw preserves failure without pending deadline
+  ok   pending requests retain default/custom timeouts and fail as before
+GATE COOKWAIT: PASS
+=== FLIGHTEVIDENCE ===
+GATE FLIGHTEVIDENCE: PASS
+=== WINDRASTER ===
+GATE WINDRASTER: PASS
+=== SCENEDETAIL ===
+{"sampled":4,"offUs":2.253948966666667,"onUs":2.0935155333333304,"deltaUs":-0.1604334333333366,"off":[1.8660230333333325,1.9414391666666686,2.253948966666667,2.4271719000000007,3.0936709999999987],"on":[1.4488559333333344,1.6456770000000007,2.0935155333333304,2.1644407333333335,2.9368543000000007]}
+GATE SCENEDETAIL: PASS
+=== GROUNDQUERY ===
+ok   Math.hypot: exact end-distance parity on 6984 endpoint/interior/tie/degenerate/closed/fallback samples
+  ok   Math.hypot: nearby long-road query avoids the full scan (8 vs 2500 distance operations)
+  ok   Math.hypot: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  ok   core hyp2: exact end-distance parity on 6984 endpoint/interior/tie/degenerate/closed/fallback samples
+  ok   core hyp2: nearby long-road query avoids the full scan (8 vs 2500 distance operations)
+  ok   core hyp2: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  6 checks
+GATE GROUNDQUERY: PASS
+=== PLOTQUERY ===
+PLOTQUERY: PASS 17279 exact public cover queries; polygon checks 1000 vs 460500
+GATE PLOTQUERY: PASS
+=== PATCHBOUNDS ===
+PASS 889 exact Float64 bounds comparisons against bundled three; cache reuse, patch replacement, order, geometry unchanged
+PASS warm grid vertex reads 27 vs 67500 full walk
+PASS background cap; unchanged forced, explicit-nMax and cheap-quadrant limits
+GATE PATCHBOUNDS: PASS
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
+=== EVENWAIT ===
+PASS the PACE block and the loop's head are in app.js
+PASS the fault is there with the switch off: 13.3 % late, 5.2 % short
+PASS switched on, the same work: 0.0 % late, 0.0 % short (1311 timers)
+PASS the mean stays 30 (30.05) and the game keeps the wall's time (0.010 s)
+PASS light work at 60 Hz: no timer, the same frames
+PASS light work at 120 Hz: no timer, the same frames
+PASS light work at 144 Hz: no timer, the same frames
+PASS fps 60: no timer
+PASS fps off: no timer
+PASS work past 33 ms is not made worse (24.7 to 24.7 fps)
+PASS a rig's clock is never touched
+PASS the graphics menu has the row in both its lists, off by default
+PASS picked on, then off: the clock is told once each; an untouched off never overrides ?evenwait=1 ([true,false])
+GATE EVENWAIT: PASS
+=== STEADY20 ===
+GATE STEADY20
+  ok   the STEADY-20 block sits in PACE, before frame()
+  ok   1 38 ms frames at the 30 cap (all 50 ms): the even 20 within the 10 s window
+  ok   1 ...at 20 every interval is 50 ms and every frame three solver steps (the game's time unchanged)
+  ok   1 ...and the flight log has a 'pace' event { to: 20, missed }
+  ok   1 ...a trial of 30 after 10 s misses and goes back to 20, the next hold doubled to 20 s
+  ok   2 frames missing half their refreshes (33 / 50 by turns) stay at 30 (the bar is 70 %)
+  ok   2 ...three in four missed goes to the even 20
+  ok   3 once the frame fits (25 ms) the next trial keeps 30 and every interval is 33 ms again
+  ok   3 ...with a 'pace' event { to: 30 }
+  ok   4 a frame that fits 33 ms never goes to 20 (120 s)
+  ok   5 auto / 60 / uncapped never take the even 20
+  ok   5 ...nor ?steady=0
+  ok   5 ...and FLYDIY_PACE.steady(false) (the menu's row) turns it off and drops a 20 at once
+  ok   6 stalls (400 ms frames) are no reading: no even 20 from them
+  ok   6b a frame of 15 ms + 16 ms solver steps (47 ms at 30, 63 at 20) never takes the 20 (it would miss 20 too)
+  ok   6b ...and a 20 the frame outgrows (70 ms) is left within a batch, said by a cantHold event
+  ok   7 the graphics menu's 'steady 20' row (free, on by default) drives FLYDIY_PACE.steady
+  ok   7 the even 20 is the frame clock's alone: the render scale is never told (no picture size change), capOf / budgetMs keep the 30
+GATE STEADY20: PASS
+=== SCENERYLIGHTS ===
+GATE SCENERYLIGHTS: PASS
+=== AA ===
+34/34 checks
+GATE AA: PASS
+=== POSTFX ===
+35/35 checks
+GATE POSTFX: PASS
+catcher run: {"reads":1,"eyeReads":0,"eyeAdapts":40,"queries":11,"trips":1,"events":1,"eyeMs":49}
+=== INPUT ===
+G2480 side: the +z main sits 0.82 m to the LEFT; 5 s at thr 0.70 (propeller moments off), the nose toward the left: no brake -0.000, [ (brakeD 0.50) 0.584, ] (brakeD -0.50) -0.584
+  pilot/ctl: bank held 33°, pitch +6.8° → re-engaged: peak |pitch| 11°, peak bank 31°, bank at 20-25 s 0.0°, alt loss 0 m, ENROUTE OK
+  pilot/keys: bank held 38° (ArrowRight → right), pitch +7.3° → re-engaged: peak |pitch| 11°, peak bank 31°, bank at 20-25 s 4.2°, alt loss 12 m, ENROUTE OK
+  club/ctl: bank held 33°, pitch +7.9° → re-engaged: peak |pitch| 11°, peak bank 32°, bank at 20-25 s 0.1°, alt loss 0 m, ENROUTE OK
+  club/keys: bank held 39° (ArrowRight → right), pitch +8.5° → re-engaged: peak |pitch| 11°, peak bank 32°, bank at 20-25 s 0.0°, alt loss 8 m, ENROUTE OK
+215/215 checks
+GATE INPUT: PASS
+=== ATMOS ===
+--- 1. ISA table (published vs computed, tol 0.2%) ---
+  ok   T   @0 m: 288.1500 vs 288.15 (0.0000%)
+  ok   p   @0 m: 101325.0 vs 101325 (0.0000%)
+  ok   rho @0 m: 1.225000 vs 1.225 (0.0000%)
+  ok   a   @0 m: 340.2939 vs 340.294 (0.0000%)
+  ok   T   @1000 m: 281.6500 vs 281.65 (0.0000%)
+  ok   p   @1000 m: 89874.56 vs 89876.3 (0.0019%)
+  ok   rho @1000 m: 1.111642 vs 1.11164 (0.0002%)
+  ok   a   @1000 m: 336.4339 vs 336.435 (0.0003%)
+  ok   T   @2000 m: 275.1500 vs 275.15 (0.0000%)
+  ok   p   @2000 m: 79495.20 vs 79501.4 (0.0078%)
+  ok   rho @2000 m: 1.006490 vs 1.00655 (0.0060%)
+  ok   a   @2000 m: 332.5291 vs 332.529 (0.0000%)
+  ok   T   @5000 m: 255.6500 vs 255.65 (0.0000%)
+  ok   p   @5000 m: 54019.88 vs 54048.3 (0.0526%)
+  ok   rho @5000 m: 0.7361154 vs 0.736429 (0.0426%)
+  ok   a   @5000 m: 320.5294 vs 320.545 (0.0049%)
+  ok   T   @8000 m: 236.1500 vs 236.15 (0.0000%)
+  ok   p   @8000 m: 35599.78 vs 35651.6 (0.1454%)
+  ok   rho @8000 m: 0.5251670 vs 0.525786 (0.1177%)
+  ok   a   @8000 m: 308.0625 vs 308.063 (0.0002%)
+  ok   T   @11000 m: 216.6500 vs 216.65 (0.0000%)
+  ok   p   @11000 m: 22632.03 vs 22632.1 (0.0003%)
+  ok   rho @11000 m: 0.3639175 vs 0.363918 (0.0001%)
+  ok   a   @11000 m: 295.0695 vs 295.07 (0.0002%)
+--- 2. the sea-level identity (exact, not approximate) ---
+  ok   rho(0): 1.225 === 1.225
+  ok   RHO0 is the declared datum: 1.225 === 1.225
+  ok   sigma(0): 1 === 1
+  ok   densityAlt(0): 0 === 0
+  ok   pressureAlt(0): 0 === 0
+  ok   ISA offset: 0 === 0
+  ok   sqrt(sigma(0)) — the EAS factor: 1 === 1
+  ok   propScale.kT at sigma=1 (na): 1 === 1
+  ok   propScale.kV at sigma=1 (na): 1 === 1
+  ok   powerRatio at sigma=1 (na): 1 === 1
+  ok   propScale.kT at sigma=1 (electric): 1 === 1
+  ok   propScale.kV at sigma=1 (electric): 1 === 1
+  ok   powerRatio at sigma=1 (electric): 1 === 1
+  ok   propScale.kT at sigma=1 (turbine): 1 === 1
+  ok   propScale.kV at sigma=1 (turbine): 1 === 1
+  ok   powerRatio at sigma=1 (turbine): 1 === 1
+  ok   propScale.kT at sigma=1 (turbo): 1 === 1
+  ok   propScale.kV at sigma=1 (turbo): 1 === 1
+  ok   powerRatio at sigma=1 (turbo): 1 === 1
+  ok   propScale.kT at sigma=1 (super): 1 === 1
+  ok   propScale.kV at sigma=1 (super): 1 === 1
+  ok   powerRatio at sigma=1 (super): 1 === 1
+  ok   powerRatio at sigma=1 (turbine, margin 1.6): 1 === 1
+  ok   makeAtmos() with no argument is ISA: 1.225 === 1.225
+--- 3. shape ---
+  ok   T strictly falls to the tropopause
+  ok   p strictly falls to the tropopause
+  ok   rho strictly falls to the tropopause
+  ok   isothermal above 11 km: 216.6500 vs 216.64999999999998 (0.0000%)
+  ok   p keeps falling above the tropopause
+  ok   measured lapse rate: 0.006500000 vs 0.0065 (0.0000%)
+--- 4. density altitude round-trip ---
+  ok   DA(ISA 0 m): 0.000000 vs 0 (0.0000%)
+  ok   DA(ISA 500 m): 500.0000 vs 500 (0.0000%)
+  ok   DA(ISA 1000 m): 1000.000 vs 1000 (0.0000%)
+  ok   DA(ISA 2500 m): 2500.000 vs 2500 (0.0000%)
+  ok   DA(ISA 5000 m): 5000.000 vs 5000 (0.0000%)
+  ok   PA(ISA 0 m): 0.000000 vs 0 (0.0000%)
+  ok   PA(ISA 500 m): 500.0000 vs 500 (0.0000%)
+  ok   PA(ISA 1000 m): 1000.000 vs 1000 (0.0000%)
+  ok   PA(ISA 2500 m): 2500.000 vs 2500 (0.0000%)
+  ok   PA(ISA 5000 m): 5000.000 vs 5000 (0.0000%)
+--- 5. the offset day ---
+  ok   oatC 35 is ISA+20: 20.00000 vs 20 (0.0000%)
+  ok   hot day is thinner (sigma 0.9351)
+  ok   cold day is denser (sigma 1.0549)
+  ok   hot sea level has a positive DA (694 m)
+  ok   cold sea level has a negative DA (-560 m)
+  ok   temperature alone leaves PA at 0: 0.000000 vs 0 (0.0000%)
+  ok   10 hPa low reads 83.6 m of pressure altitude (~8.4 m/hPa)
+  ok   low QNH is thinner air
+  ok   420 m strip at 35 C flies like 1133 m
+--- 6. the power lapse ---
+  ok   piston power rises monotonically with density ratio
+  ok   an electric motor does not care about the air
+  ok   piston at sigma 0.8 makes 77.4% power
+  ok   Gagg-Ferrar is WORSE than linear in sigma (that is why it is carried)
+  ok   the lapse clamps at zero, never negative
+  ok   a turbine at sigma 1 is exactly rated
+  ok   flat-rated: sigma 0.85 still makes rated power on a 1.26 margin
+  ok   above the flat band the core lapses with sigma (0.6 x 1.26 = 0.756)
+  ok   and a turbine beats a piston in the same thin air
+  ok   with no margin declared a turbine lapses like its core from sea level
+  ok   a margin below 1 reads as 1 — a rating above the core is not a thing
+  ok   the prop scaling is the same three lines with the turbine's own power ratio
+  ok   a blown engine at sigma 1 is exactly rated
+  ok   and still rated AT its critical altitude (sigma 0.864 for 1 500 m)
+  ok   above it the lapse is the piston's own from the critical air — and beats an NA engine
+  ok   the law above the critical altitude is Gagg-Ferrar in sigma / sigmaCrit
+  ok   a ground-boosted blower (critSig 1) is the NA law exactly
+  ok   and so is a blown row that declares no ceiling
+  ok   continuous through the critical altitude
+  ok   the prop scaling passes the blower's ceiling through
+--- 7. the prop scaling is the synthesis, re-derived ---
+  ok   Tstatic  sigma 1 na: 1258.070 vs 1258.069775703301 (0.0000%)
+  ok   kV2      sigma 1 na: 0.1474187 vs 0.14741865492810258 (0.0000%)
+  ok   Tstatic  sigma 1 electric: 1258.070 vs 1258.069775703301 (0.0000%)
+  ok   kV2      sigma 1 electric: 0.1474187 vs 0.14741865492810258 (0.0000%)
+  ok   Tstatic  sigma 0.93 na: 1162.242 vs 1162.2422917353704 (0.0000%)
+  ok   kV2      sigma 0.93 na: 0.1370993 vs 0.13709934908313537 (0.0000%)
+  ok   Tstatic  sigma 0.93 electric: 1228.002 vs 1228.0019177115098 (0.0000%)
+  ok   kV2      sigma 0.93 electric: 0.1370993 vs 0.13709934908313537 (0.0000%)
+  ok   Tstatic  sigma 0.8 na: 984.1902 vs 984.1901900745825 (0.0000%)
+  ok   kV2      sigma 0.8 na: 0.1179349 vs 0.11793492394248208 (0.0000%)
+  ok   Tstatic  sigma 0.8 electric: 1167.889 vs 1167.888524562035 (0.0000%)
+  ok   kV2      sigma 0.8 electric: 0.1179349 vs 0.11793492394248202 (0.0000%)
+  ok   Tstatic  sigma 0.65 na: 778.5227 vs 778.5226522355825 (0.0000%)
+  ok   kV2      sigma 0.65 na: 0.09582213 vs 0.09582212570326674 (0.0000%)
+  ok   Tstatic  sigma 0.65 electric: 1089.789 vs 1089.7892369616577 (0.0000%)
+  ok   kV2      sigma 0.65 electric: 0.09582213 vs 0.09582212570326666 (0.0000%)
+  ok   kV2 scales as sigma for BOTH families (sigma 0.93)
+  ok   electric keeps more static thrust (0.976 vs 0.924) at sigma 0.93
+  ok   kV2 scales as sigma for BOTH families (sigma 0.8)
+  ok   electric keeps more static thrust (0.928 vs 0.782) at sigma 0.8
+  ok   kV2 scales as sigma for BOTH families (sigma 0.65)
+  ok   electric keeps more static thrust (0.866 vs 0.619) at sigma 0.65
+--- 8. every powerplant declares what it breathes ---
+  ok   all 53 rows declare an aspiration
+  ok   every value is 'na', 'turbo', 'super', 'electric' or 'turbine'; only a turbine carries flatK, only a blown row a critAlt
+  ok   the table has both kinds (10 electric, 43 breathing)
+  ok   and 5 turbine row(s) since 2026-09-05
+  ok   and 7 blown row(s) since the blower model (2026-09-05)
+  ok   RHO and ATM.RHO0 are the same datum: 1.225 === 1.225
+--- 9. the surface layer ---
+  ok   no wind set is exactly zero at every height
+  ok   a wind with no reference height is the same at every height
+  ok   the reported wind IS the wind at 10 m: 3.000000 vs 3 (0.0000%)
+  ok   it shears: 2.17 / 3.00 / 3.76 / 4.56 m/s at 1 / 10 / 50 / 200 m
+  ok   and it stops shearing above the surface layer
+  ok   the power law is floored rather than allowed to reach zero
+  ok   rougher ground shears more (5.46 vs 4.05 m/s at 200 m)
+  ok   gusts are milder near the ground (1.73 vs 3.29 m/s of spread)
+  ok   and clearing the weather restores the exact zero
+ISA to 0.2% over 11 km; sea level exact; hot-and-high 420 m / 35 C = DA 1133 m, sigma 0.896, piston thrust 89%, electric 96%
+GATE ATMOS: PASS
+=== HYPOT ===
+PASS hyp2 / hyp3 exported by flight_core
+PASS random: 4000000 triples, 4000000 pairs - 0 / 0 differ
+PASS specials: 2366 combinations - 0 differ
+GATE HYPOT: PASS
+=== BEAMSIMD ===
+ok   the WebAssembly module builds here (a null would compare the flat loop with itself)
+  FAIL Cub, take-off (404 members): two at a time e158f2459555aa3c, flat e158f2459555aa3c, plain 398e45df324ff495
+  FAIL Cub, crash (404 members): two at a time 63568d1b3be19b06, flat 63568d1b3be19b06, plain 42e04bb8c1dad8cf
+  ok   Cub: the crash broke parts (30)
+  FAIL Cessna 172, take-off (495 members): two at a time 293a791bc0f6c101, flat 293a791bc0f6c101, plain b1c9a7bfb7fb9570
+  FAIL Cessna 172, crash (495 members): two at a time 94d51514cea471c4, flat 94d51514cea471c4, plain 3e796304dba3d5c1
+  ok   Cessna 172: the crash broke parts (52)
+GATE BEAMSIMD: FAIL
+(exit code 1)
+[run_gates] 266/507 jobs done · running SUBSTEP 5 s, FLIGHTREC 4 s
+[run_gates] 269/507 jobs done · running SUBSTEP 35 s, CLIMATE 23 s
+[run_gates] 269/507 jobs done · running SUBSTEP 65 s, CLIMATE 53 s
+=== SUBSTEP ===
+pietenpol                          79 -> 75 substeps, 1 dampers cut (zeta >= 3.59), network 2.76
+  tigermoth                          the flight box: 200 -> 120 substeps, 166 wing springs softened (x0.36 at most), network 2.50
+  stearman                           132 -> 92 substeps, 4 dampers cut (zeta >= 3.88), network 2.40
+  camel                              the flight box: 200 -> 120 substeps, 178 wing springs softened (x0.34 at most), network 2.54
+  sesqui                             the flight box: 148 -> 120 substeps, 2 wing springs softened (x0.66 at most), network 1.92
+  jodel                              200 -> 183 substeps, 2 dampers cut (zeta >= 4.63), network 2.42
+  jodel                              the flight box: 183 -> 120 substeps, 88 wing springs softened (x0.43 at most), network 2.84
+  c172                               the flight box: 200 -> 121 substeps, 66 wing springs softened (x0.26 at most), network 2.69
+  caravan                            174 -> 162 substeps, 2 dampers cut (zeta >= 3.62), network 2.84
+  rv                                 the flight box: 200 -> 142 substeps, 46 wing springs softened (x0.39 at most), network 2.85
+  floatplane                         the flight box: 142 -> 120 substeps, 0 wing springs softened (xInfinity at most), network 1.33
+  motorglider                        the flight box: 200 -> 120 substeps, 98 wing springs softened (x0.25 at most), network 2.29
+  radial                             200 -> 200 substeps, 4 dampers cut (zeta >= 4.31), network 2.33
+  radial                             the flight box: 200 -> 145 substeps, 34 wing springs softened (x0.48 at most), network 2.86
+  etrainer                           the flight box: 200 -> 142 substeps, 88 wing springs softened (x0.25 at most), network 2.30
+  ttail                              the flight box: 200 -> 132 substeps, 51 wing springs softened (x0.39 at most), network 2.85
+  vtail                              the flight box: 200 -> 131 substeps, 52 wing springs softened (x0.39 at most), network 2.85
+  archaeopteryx                      the flight box: 128 -> 120 substeps, 4 wing springs softened (x0.88 at most), network 1.51
+  ls4                                199 -> 158 substeps, 4 dampers cut (zeta >= 3.03), network 2.38
+  ls4                                the flight box: 158 -> 124 substeps, 19 wing springs softened (x0.62 at most), network 2.85
+  da62                               the flight box: 200 -> 141 substeps, 78 wing springs softened (x0.25 at most), network 2.70
+  skymaster                          200 -> 141 substeps, 2 dampers cut (zeta >= 3.14), network 2.84
+  p38                                the flight box: 200 -> 145 substeps, 22 wing springs softened (x0.43 at most), network 2.85
+  trimotor                           the flight box: 200 -> 157 substeps, 38 wing springs softened (x0.47 at most), network 2.84
+  fourEngine                         the flight box: 200 -> 162 substeps, 24 wing springs softened (x0.47 at most), network 2.86
+  beaver                             200 -> 131 substeps, 4 dampers cut (zeta >= 2.67), network 2.84
+  test_copies/build_v10_birdman_2026-09-18.json 121 -> 78 substeps, 2 dampers cut (zeta >= 3.42), network 2.46
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.71
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+=== PACE ===
+PASS the PACE block found in app.js
+PASS the boot default: none stored 30 (cap 30), pv 6 gamer auto -> 30, pv 6 ultra auto -> auto, a picked auto -> auto, a stored 60 -> 60
+PASS 60 Hz capped at 30: 301 frames in 10 s, every one 2 steps
+PASS   the sim ran 10.017 s in 10 s of wall clock
+PASS 60 Hz capped at 60: 601 frames, one step each
+PASS 144 Hz capped at 60: 600 frames (~600), the sim 10.000 s in 10 s
+PASS 144 Hz uncapped: 1440 frames (~1440), the sim 10.000 s in 10 s
+PASS a 50 ms frame owes 3 steps (3), a 200 ms hitch 4 (4, the rest forgotten - today's, dt 0.200), a 900 ms stall 1 (1, dt 16.7 ms: the lost time not owed), the next 60th 1 (1)
+PASS   capped at 30: a 60 s freeze moves the sim 33.3 ms (the cap's one frame), dt 33.3 ms; the next second flies 1.000 s - real time again, nothing owed (stalls 1)
+PASS   capped at 60: a 60 s freeze moves the sim 16.7 ms (the cap's one frame), dt 16.7 ms; the next second flies 1.000 s - real time again, nothing owed (stalls 1)
+PASS auto: 22 ms frames drop it to 30 (cap 30, the scale told 33.3)
+PASS auto at 30, a 9 ms frame: a trial of 60 (cap 60, 1 up)
+PASS   the trial holds at 16.7 ms: it stays at 60
+PASS   a trial that misses (light JavaScript, a 22 ms frame - the GPU's): back to 30, the next trial held 47 s (2 failed)
+PASS a rig: every refresh a frame of one 1/60 step, whatever the cap (121 frames)
+PASS   ?pace=1 turns the clock on in a rig
+PASS a call with no timestamp (the harness): one step of 1/60
+PASS a 120 ms hitch every second at 60: not a reading, it holds 60 (cap 60, 0 down)
+PASS a 2 s burst of 22 ms frames: it holds 60 (cap 60)
+PASS dropped to 30, then 14 ms of one-step work: a trial of 60 that holds (cap 30 -> 60)
+PASS trials that miss (4): the hold doubles past 30 s (G1295), 36 s at most (<= 300)
+PASS the runaway (15 ms + 16 ms a step, capped at 30): 20.1 fps (the unguarded clock ~12), at most 2 steps a frame, 399 frames capped
+PASS   the dilation reported 67 % (the sim ran 67 % of the wall clock), 6.6 s let go, the step read 16.0 ms
+PASS heavy but holdable (15 ms + 9 ms a step): no frame capped, the sim at 100 % of the wall clock (30.0 fps)
+PASS a light 30 (8 ms + 3 ms a step): the dilation 100 %, nothing capped
+PASS a 900 ms freeze stays in the readout's history (max 900 ms) and is counted (1, worst 900 ms)
+PASS   auto at 60 fps with a 600 ms freeze every second: still 60 (0 drops) - a freeze is not a frame rate
+PASS   a 4 s gap with the page hidden (a tab away): not a freeze (1), counted away (1), not in the history
+PASS the latch: dropped to 30, then a 17 ms one-step loop (even at 60) - back to 60 (cap 30 -> 60, 1 up), the next 30 s all at 60 (58.1 fps delivered, work read 17.0 ms)
+PASS the cockpit (11 ms, a 28 ms spike every 8th frame: 52.7 fps while at 60): settles at 30 (3 down), 5 % of the next 60 s at 60 (the trials), the 30 even (0 % uneven)
+PASS   a rare spike (1 frame in 40): it holds 60 (0 down, 59.0 fps delivered)
+PASS   the Cub's 21 ms loop (60 would judder at ~48 fps): a clean 30 - 5 trials in 120 s (<= 6), 6 % of the frames at 60 (the trials, 5 cut short - G1160; < 10, 16 before)
+PASS   a frame that cannot hold 60 (26 ms): 5 trials in 120 s (<= 6, the hold doubling to 30 s), 10 % of the frames at 60, median 33.3 ms
+PASS   the edge swinging over 12 s: 6 ups in 300 s (<= 12; 24 without G990's 20 s rule), 6 counted as missed trials
+PASS the head's block (headCam .. update) and easeK found in app.js
+PASS   the look's pitch under alternating 16.7 / 50 ms frames: 9.900 .. 9.900 deg (spread < 0.01)
+PASS   a tenth of the way to level: 9.90 deg on an aeroplane at 11 (~9.9)
+PASS the POSE_LERP block found in app.js
+PASS 60 Hz, frames alternating 16.7 / 33.3 ms (1 and 2 steps) [steps 1:198 2:198]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 1 then 3 steps (16.7 / 50 ms) [steps 1:198 3:198]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 1 / 2 / 3 steps in turn [steps 1:132 2:132 3:132]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS an uneven 45 fps (22.2 ms +- 3 ms) [steps 1:264 2:132]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 248 mm), restored bit for bit
+PASS a 60 Hz screen capped at 30 (2 steps each) [steps 2:196]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 2x, 1 and 2 frames of steps (2 and 4 steps) [steps 1:198 2:198]: the drawn x 0.000 mm off a straight line at 60.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS   the drawn pose between the last two steps on every frame (0.75 .. 0.75 of a step behind the newest)
+PASS   the sim stepped with the draws and without them: the same positions to the bit (x 300 m)
+PASS   a rig: nothing drawn between steps (0 swaps), the newest step as before
+PASS   the positions moved outside the steps (a reset): the pair dropped, the aeroplane drawn where it now is (x -500)
+GATE PACE: PASS
+=== FLIGHTREC ===
+PASS gpu memory: texture upload allocates
+PASS gpu memory: re-upload replaces a level
+PASS gpu memory: mipmaps count each level once
+PASS gpu memory: framebuffer texture moves to the target column
+PASS gpu memory: texture deletion frees target storage
+PASS gpu memory: compressed upload uses its specified byte count
+PASS gpu memory: buffer upload counts the element range
+PASS gpu memory: buffer deletion frees storage
+PASS gpu memory: MSAA allocates per sample and updates the peak and unowned bytes
+PASS gpu memory: renderbuffer deletion preserves the peak
+PASS the module publishes window.FLIGHT_REC
+PASS 1 each slot has its section's time (script 0.40, solver 2.00, world 1.50 with prem 0.50 / cover 0.25 out, render 3.00 with shadow 1.50 out)
+PASS   the split sums to the work (10.150 = 10.150 ms)
+PASS   the wall interval 33.3 ms, steps owed 2 / taken 2
+PASS   draws 9 and triangles 2500 (renderer.info after each render, summed)
+PASS   the probe: agl 100, speed 41, phase CLIMB, camera chase, flags 66
+PASS   G3322 the flight's columns: hdg 271.5, pitch 11.25, bank -3.5, beta 1.5, ias 22.5, ail 0.25 elev -0.125 rud -0.375 thr 1 brake 0 brd 0.5 flap 0.25, pilot club, wind 4.5 m/s from 250; 52 columns
+PASS   a link in the frame: shader 5.00 ms (link 2 + the status wait 3), render still 3.00, events link 2, linkwait 3
+PASS 3 the GL wrappers return what the GL returns (link-ret, log-of-7, true, other-35), the link made once
+PASS   render() and the shadow map's render() pass their arguments and return their values (5 renders, 5 shadow passes)
+PASS   the GPU time of the frame: 8 of 12 frames timed so far (3 in 4 are the recorder's; read in batches every 4th frame), 5 ms each, never nested
+PASS   another module's timer mid-frame, unasked: theirs ok, ours yielded (frame flagged, no GPU time, rogue 1) and stays off (0 of ours in the next 30 frames)
+PASS   a timer that asks: it timed 8 of 32 frames (refused 24), the recorder 30 of 30 it asked for, nested 0, rogue still 1
+PASS 2 a 400 ms interval is KEPT: dt 400, flagged freeze, an event (1), counted (1)
+PASS   the meter counts it: max 400 ms, 6.9 fps over the window
+PASS   a 3 s gap with the page hidden: flagged away (80), not a freeze (still 1)
+PASS   ...and the meter leaves it out (max 16.7 ms)
+PASS   a frame abandoned mid-loop is closed by the next begin (its world 4 ms kept)
+PASS   a held frame (the loading screen's) is a row flagged noRender
+PASS 4 3000 frames through a 1024 ring: chunks 0,1,2,3,4,5,6,7,8,9,10 handed on as they fill, chunk 5 holds frames 1280-1535 (x 1280..1535)
+PASS   the log's JSON parses: the ring's last 1024 frames (x 1976..2999), the header's 52 columns
+PASS   G3322 the header: format v2, the flight's 15 columns with their units, the pilot's codes, 0 flights
+PASS 5 a clean session: the phases boot 60, stand 60, taxi 56, take-off 60, climb 40, cruise 33 fps; the reveal found
+PASS   every ROLLOUT target PASS on it: frame100 PASS, slow3s PASS, stand50 PASS, taxi50 PASS, task1s PASS
+PASS   a session with a 150 ms freeze, 4 s at 20 fps climbing, a 40 fps taxi, a 1.2 s task: frame100 FAIL, slow3s FAIL, stand50 PASS, taxi50 FAIL, task1s FAIL
+PASS   the worst frame: 150 ms at the stand, with the long task and the link in its interval and the frame before's split
+PASS   the longest stretch below 30 fps: 4.00 s in the climb
+PASS   the frame-length distribution: <20 67 % · 20-40 28 % · 40-60 5.6 % · 60-100 0 % · 100-250 1 fr · 250-1000 0 % · >1000 0 % | p50 16.7 p90 25 p99 50 p99.9 50 ms | >1.5x cap 5.6 %, >3x 0.070 % | >100 ms 1, >1 s 0 (1439 fr)
+PASS   under the hand (the autopilot's phase ignored): boot 239, stand 120, taxi 120, take-off 120, climb 120, cruise 120, descent 120
+PASS   two reveals (a screen lifted by its timeout, then for good): scored from the first (2 reveals, 299 frames scored)
+PASS   the report prints (96 lines)
+PASS 5b G3322 one 'flight' event at the flight's start (asked 1x): HOME > w3, club, damage true; the header's flight is it
+PASS   the take-off: from HOLD, the reference heading 90.24 (the nose), the roll's rudder -0.30..0.30 with 2 reversals, its heading most off 5.7 deg
+PASS   the tail up at 3.00 s, the LIFTOFF at 6.00 s, the veer after it 35.6 deg, then CLIMB
+PASS   the wind at the start: 4 m/s from 0, cross -4.00 (from the left), head -0.02
+PASS   the report prints the flight and the take-off (132 lines)
+PASS   the same log as v1: the take-off found off the track (reference 90.0, the track over the first 30 m (no heading column: a v1 log)), no tail, no controls, the report prints
+PASS 6 the recorder's own time: 8.46 us a frame over 100000 frames of the loop's hook sequence (2 steps, 3 renders, 6 laps; budget 200 us, asserted < 20 us in node); its end() self-timed 3.41 us
+PASS   its allocation: 0.87 bytes a frame over 20 000 frames (the whole hook sequence with its sampled self-timing, a clock that cannot box): the frame's path allocates nothing
+PASS 7 the build's MANIFEST loads flight_recorder.js (at 2) before render_world, gfx_settings and app
+PASS   app.js: begin after the frame clock says the frame is ours, end before PACE.end, end(false) on the boot's hold
+PASS   app.js: a held frame (holdRender) reports itself to PACE.end flagged held, and the pace counts nothing of it (REVEAL)
+PASS   flight_recorder: header() makes no GL call (the GPU named once in wrapGL, rec.gpuInfo) - GARAGE-LINK
+PASS   the ratchet: a task under a screen span leaves taskWorst for screenTaskWorst (60), but a 1 s task under a screen still counts in tasks1s (batch A: no task over 1 s in any load); the screen's rows gated on their own; a run without spans reads as before (GATE-SCREEN)
+PASS   rollout_perf: BOOT.state from the first frame; a frame overlapping a screen leaves over100, a task the worst task (the 1 s count keeps every task), for gates.screen; the JSON carries the spans (GATE-SCREEN)
+PASS   app.js: a world setting changed in the shed starts the world's link from the shed (worldPrelinkGfx: re-keyed only, per-task dress, no hold) - the roll-out's worldCompile finds it linked (REVEAL)
+PASS   app.js: in the shed the settings screen waits for the shed's own programs (programsReadyIn over the shed scene's materials, every key) - not the world's links REVEAL started behind it (the 24 s screen, 14 Dec)
+PASS   app.js: the pilot's script and each solver step pushed (slots 0 and 1 are script and solver)
+PASS   app.js: the six laps in the loop
+PASS   render_world.js: the premises step, the cover ring and the fill pushed; a build is an event
+PASS   gfx_settings.js: the meter and the log's rows mounted, a setting an event, the freezes in the readout
+PASS   the F8 panel and the flyout's `frame rate` read rendered frames (no count of hud() calls or rAF callbacks)
+PASS CENSUS one event per 10 s, not per frame (2 for 4 frames over 35 s, two within 2 s)
+PASS CENSUS the owner's draws, triangles, geometry and texture KB, each buffer counted once (runway ["screen","runway",2,2000,35,256]; want 2 draws, 2000 tris, 35 KB, 256 KB)
+PASS CENSUS instances multiply the triangles; the shadow pass apart, each render target its own pass (passes {"screen":[2,2000,0,0,0],"water mirror":[1,1000,512,256,0]}, town ["water mirror","town/house",1,1000,4,0], shadow ["town/house",1,1000], tot {"draws":3,"tris":3000,"shDraws":1,"shTris":1000,"geoMB":0,"texMB":0.3})
+PASS FR-POSE: the recorder's heading, pitch, bank ... are NaN from a sim's reset (wrapped once by the probe) until this flight's first solver step - never the last flight's pose through a load
+PASS CENSUS-FIELD: the census names a mesh by its own censusOwner first; the grass field's and the lawn's tufts are 'cover / grass field / tufts' and 'cover / lawn / tufts', never the forest's row
+PASS SIMW-LOG: a flight the worker does not take writes one simw event with the reason, not one a frame ([["simw",{"flown":"page","reason":"not the garage aeroplane (jodel)","wasLive":false,"n":1}]])
+PASS SIMW-LOG: a dropped flight says whether it was live, and the worker taking one is written too
+PASS CREW-LOG: a clean flight reads the pilot and the baked passenger drawn 100 %, the events at the start, every 10 s, the camera change and the end, and no crew mesh wears a callback of the log's (pilot drawn 100 % of flight frames, passengers 100 % (1 bodies) / start,every 10 s,camera,end)
+PASS CREW-LOG (the planted fault): the pilot's seat hidden reads 0 % and says it is hidden by flCrew1 (pilot drawn 0 % of flight frames, passengers 100 % (1 bodies) | flight at 0 s - 13 s (page time): 399 frames (0 in the cockpit view), camera chase; expected 1 pilot(s), 1 passenger(s), card pilOn 1, seats 11 |   pilot seat 1 (live ch01): drawn 0 % of its 399 frames, 0 % of the 399 with its seat on screen - NOW hidden (flCrew1), 12 m from the camera |   passenger (baked ch20): drawn 100 % of its 399 frames, 100 % of the 399 with its seat on screen, 13.2 m from the camera)
+PASS CREW-LOG: the main camera looking away while the mirror sees the crew counts nothing - only the main pass draws count (pilot drawn 0 % of flight frames, passengers 0 % (1 bodies))
+PASS CREW-LOG: wired - crew_log.js in the build after the recorder, its tick in the recorder's frame hook, its events as 'crew', both log readers print the crew
+GATE FLIGHTREC: PASS
+=== AUDIO ===
+ok   STALL
+  ok   CEILING
+  ok   MENUMUSIC
+  ok   MIX
+  FAIL NUMBERS: 17 failure(s)
+         cub (the user's): speed of sound 340.2940673828125 (want NaN)
+         cub (the user's): engine 0 tip Mach 0.6219000220298767 (want NaN)
+         cub (the user's): engine 0 helical tip Mach 0.6219082474708557 (want NaN)
+         jodel: speed of sound 340.2940673828125 (want NaN)
+         jodel: engine 0 tip Mach 0.5958311557769775 (want NaN)
+         jodel: engine 0 helical tip Mach 0.5958375334739685 (want NaN)
+         cessna (custom flat-4): speed of sound 340.2940673828125 (want NaN)
+         cessna (custom flat-4): engine 0 tip Mach 0.6606941223144531 (want NaN)
+         cessna (custom flat-4): engine 0 helical tip Mach 0.6606993675231934 (want NaN)
+         cessna metal (O-540): speed of sound 340.2940673828125 (want NaN)
+         cessna metal (O-540): engine 0 tip Mach 0.6606941223144531 (want NaN)
+         cessna metal (O-540): engine 0 helical tip Mach 0.6606993675231934 (want NaN)
+         twin 582: speed of sound 340.2940673828125 (want NaN)
+         twin 582: engine 0 tip Mach 0.6709417700767517 (want NaN)
+         twin 582: engine 0 helical tip Mach 0.6709864735603333 (want NaN)
+         twin 582: engine 1 tip Mach 0.6709417700767517 (want NaN)
+         twin 582: engine 1 helical tip Mach 0.6709864735603333 (want NaN)
+  ok   CONTACTS
+  ok   BUDGET
+  ok   GESTURE
+  ok   SILENCE
+  ok   SETTINGS
+  ok   SOURCES
+  ok   WIRING
+  ok   MUSIC_CAT
+  ok   MUSIC_CTX
+  ok   MUSIC_SHUFFLE
+  ok   MUSIC_GAPS
+  ok   MUSIC_XFADE
+  ok   MUSIC_DUCK
+  ok   MUSIC_BUDGET
+  ok   MUSIC_CREDITS
+  ok   MUSIC_WIRING
+  ok   RADIO_STATIONS
+  ok   RADIO_PICKER
+  ok   RADIO_TALK
+  ok   RADIO_BUDGET
+  ok   RADIO_WIRING
+  ok   RADIO_CLIPS
+  ok   RADIO_LIVE
+  ok   RADIO_LINT
+  ok   RADIO_HORIZON
+  ok   RADIO_WX
+  ok   RADIO_XFADE
+  ok   VOICE_LICENCE
+  ok   AFMODEL
+  ok   AFVOICE
+  ok   AFALLOC
+  ok   AFFLOWN
+  ok   AFSOURCE
+  ok   CRASH
+  ok   SAMPLES
+  ok   INERT
+  ok   SP_CABIN
+  ok   SP_DOPPLER
+  ok   SP_ABSORB
+  ok   SP_XFADE
+  ok   SP_IR
+  ok   SP_GRAPH
+  ok   SP_BUDGET
+  ok   SP_CRAFT
+  ok   AMBPLACES
+  ok   AMBJOLENE
+  ok   AMBSMOOTH
+  ok   AMBAGL
+  ok   AMBLUFS
+  ok   AMBGESTURE
+  ok   AMBBUDGET
+  ok   AMBALLOC
+  ok   AMBMUFFLE
+  ok   AMBSAMPLES
+  ok   AMBWIRING
+  ok   AMBDRAWN
+  ok   AMBRECORD
+  ok   AMBINERT
+  ok   AMBEDITOR
+  ok   EMITHABITAT
+  ok   EMITRATE
+  ok   EMITAGL
+  ok   EMITOBJECTS
+  ok   EMITGESTURE
+  ok   EMITPLAY
+  ok   EMITBUDGET
+  ok   EMITALLOC
+  ok   EMITWIRING
+  ok   EMITSAMPLES
+  ok   ANIMAP
+  ok   ANIBLOW
+  ok   ANIELK
+  ok   ANILAND
+  ok   ANIGULL
+  ok   ANIMILL
+  ok   ANIPLAY
+  ok   ANIALLOC
+  ok   VOICE_CAT
+  ok   VOICE_PLAY
+  ok   VOICE_WIRING
+  ok   SHUTTER
+  info update(): heap +4920 B over 10 000 frames (0.49 B a frame), 0 GC in the window
+  info update(): 9.60 us mean, 8268 us worst over 10 000 frames (node, two sources; budget 300 us)
+  info the INLINE solver (the Cub): 1085.5 B a frame - its wheelContacts() object at 30 Hz, not AUDIO's (the worker, on by default: 0)
+  info RADIO_HORIZON: repeat-free for 2.20 h (the worst of 12 runs: four weathers x three seeds, 22 Radio Jolene tracks, a break every 2), repeat rate over six hours 55 %
+  info wind (ext): 15 m/s -64.6 dB 1857 Hz | 30 m/s -47.8 dB 2539 Hz | 50 m/s -35.0 dB 3308 Hz | 70 m/s -26.6 dB 3987 Hz | 90 m/s -20.4 dB 4591 Hz
+  info the cabin at 50 m/s: open cockpit +15.0 dB over a closed cabin (interior wind)
+  info ground at 15 m/s (row dB): 0 -38.4, 1 -33.5, 2 -33.4, 3 -36.4, 5 -42.5, 6 -34.8, 7 -38.2; the closest pair 0/2 at 2.2 dB
+  info touchdown energy at severity 0.2 / 0.5 / 0.9: -49.7 / -43.7 / -38.1 dB
+  info airframe process(): every layer on 67.8 us per 128-frame block (2.54 % of real time), heap 0.02 B a block, 0 GC
+  info the Cub's firm landing (the real solver): mains touch at 0.58 s, severity 0.65 (sink -1.88 m/s)
+  info cub_firm_landing ext: peak 0.154, -36.8 dB rms, DC 3.5e-5
+  info cub_firm_landing int: peak 0.063, -46.1 dB rms, DC 7.2e-6
+  info cessna_paved_landing ext: peak 0.317, -35.0 dB rms, DC 2.8e-5
+  info cessna_paved_landing int: peak 0.131, -41.9 dB rms, DC 6.1e-6
+  info floats_water_landing ext: peak 0.454, -23.4 dB rms, DC 1.0e-5
+  info floats_water_landing int: peak 0.241, -29.3 dB rms, DC 8.3e-6
+  info the Cessna's stall (the real solver): the reed on at 11.06 s, alpha 0.229 rad, stall 0.304 (band from 0.229)
+  info cessna_stall ext: peak 0.047, -42.9 dB rms, DC -8.9e-8
+  info cessna_stall int: peak 0.034, -44.2 dB rms, DC -1.2e-7
+  info the airframe source in AUDIO.update: 0.03 B a steady frame, 0 GC, 0 params scheduled
+  info update() with the three sources + space.js, the aeroplane passing the eye at 60 m/s (a fresh process): heap +5208 B over 10 000 frames (0.52 B a frame), 0 GC, 38.4 us a frame (with the test's own node shift), 7.9 params scheduled a frame
+  info update() with the three sources + space.js, the aeroplane passing the eye at 60 m/s (a fresh process (TurboFan alone, --no-maglev)): heap +6856 B over 10 000 frames (0.69 B a frame), 0 GC, 32.5 us a frame (with the test's own node shift), 7.9 params scheduled a frame
+  info update() with the three sources + space.js, the roll-out shot's aeroplane rolling to and fro by the door at walking pace (a fresh process (THE ROLL-OUT SHOT: in the shed, rolling out of the door)): heap +176616 B over 10 000 frames (17.66 B a frame; the shed's own room mode, the same process: 7.22 B a frame), 0 GC, 30.2 us a frame (with the test's own node shift), 6.3 params scheduled a frame
+  info the ambience on gamer: peak 21.3 / 24 MB decoded, 6 / 6 beds at once, 62 fetches, 54 loops, 51 releases over 3 min
+  info the ambience on potato: peak 5.5 / 8 MB decoded, 3 / 3 beds at once, 49 fetches, 43 loops, 40 releases over 3 min
+  info the ambience in AUDIO.update: 5.22 B a moving frame (~1522 gains scheduled in the window), 0 GC; 0 params scheduled standing still
+  info the emitters over 2 h of walk (gamer): crow 114, eagle 16, gull 48, owl 8, loon 2, dog 4, door 4, pickup 0, creak 0, bell 0, whaleblow 0, orcablow 0, elk 0, bear 0, doe 0, thrush 5; at most 3 at once; the dog 4 in 1440 s of village by day
+  info the emitters on gamer: peak 7.46 / 8 MB decoded (one-shots), 5 releases in 7.5 min, procedural 0 KB
+  info the emitters on potato: peak 2.79 / 3 MB decoded (one-shots), 2 releases in 7.5 min, procedural 0 KB
+  info the emitters in AUDIO.update: 1.98 B a frame over the page without them (47 params, 9 calls in the window; their own after those: -1.94 B a frame), 0 GC
+  info the animals: the reader 6.9 us for 47 rows, 0.00 B a read over a loop doing nothing; the model with them 30.2 us a frame vs 13.9 us without (+16.3 us), 0.37 B a frame over the twin, 2 calls
+  info VOICE_CAT: 352 takes, 34.8 min, 12.15 MB of voice (aim 12 MB)
+  info the music's update(): heap +5064 B over 100 000 frames in the shed with a track playing (0.051 B a frame), 0 GC, 0.330 us a frame
+  info the radio's update() under a talk: heap +7128 B over 100 000 frames, 0 GC
+  info the radio's update() under a talk of TAKES: heap +5288 B over 100 000 frames, 0 GC
+  info engine at pitch 1.212: 70.00 -> 84.84 Hz (x1.2120)
+  info engine at pitch 0.85: 70.00 -> 59.50 Hz (x0.8500)
+  info prop at pitch 1.212: 70.00 -> 84.84 Hz (x1.2120)
+  info prop at pitch 0.85: 70.00 -> 59.50 Hz (x0.8500)
+  info the 60 m/s pass: the ring's doppler within 0.001 % of c/(c - v_r(te)), the delay within 0.07 ms
+  info club 30 x 25 x 7 m: RT60 500 Hz measured 3.12 s, Sabine 3.13 s
+  info club 30 x 25 x 7 m: RT60 1000 Hz measured 3.12 s, Sabine 3.22 s
+  info field 14 x 18 x 3.6 m: RT60 500 Hz measured 2.24 s, Sabine 2.15 s
+  info field 14 x 18 x 3.6 m: RT60 1000 Hz measured 2.28 s, Sabine 2.31 s
+  info a baked craft (the Cub's A-65): 5 loops of 0.85 s at 644 / 1472 / 1815 / 2078 / 2300 rpm; tiers 3 km engine-only, 200 m full, 8 km silent
+  info doppler across a 1 s block (50 m/s toward a still listener, 40 m off): x1.1692; vs the same flight with no block, before swung 11.29 %, now within 0.007 %
+  info the chase camera (riding along 40 m aside): before swung 2.18 %, now within 0.000 %; the travel time held within 2.82 ms
+  info cub (the user's)         prop 2116 / engine 2116 rpm, firing 70.5 Hz (4 cyl), BPF 70.5 Hz (2 blades), tip M 0.622
+  info jodel                    prop 2116 / engine 2116 rpm, firing 70.5 Hz (4 cyl), BPF 70.5 Hz (2 blades), tip M 0.596
+  info cessna (custom flat-4)   prop 2254 / engine 2254 rpm, firing 75.1 Hz (4 cyl), BPF 75.1 Hz (2 blades), tip M 0.661
+  info cessna metal (O-540)     prop 2254 / engine 2254 rpm, firing 75.1 Hz (4 cyl), BPF 75.1 Hz (2 blades), tip M 0.661
+  info cessna on floats         prop 2369 / engine 2369 rpm, firing 79.0 Hz (4 cyl), BPF 79.0 Hz (2 blades), tip M 0.751
+  info twin 582                 prop 2283 / engine 5981 rpm, firing 199.4 Hz (2 cyl, 2-stroke), BPF 76.1 Hz (2 blades), tip M 0.671 | prop 2283 / engine 5981 rpm, firing 199.4 Hz (2 cyl, 2-stroke), BPF 76.1 Hz (2 blades), tip M 0.671
+  FAIL SELF-TEST "four-stroke firing at rpm/60 x cyl": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "BPF off a blade too many": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the speed of sound mis-constant": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "engine rpm = prop rpm": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "a switched-off engine pulls": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the two-stroke fallback lost": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the custom count unread": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the stall alpha deaf to the flaps": NUMBERS is already red on the pristine sources - nothing to prove
+  ok   SELF-TEST the sources are byte-identical after 425 mutations (9703a49f7003)
+  FAIL SELF-TEST the restored sources are the ones checked green - red: NUMBERS
+  FAIL SELF-TEST 417 / 425 mutations caught
+GATE AUDIO: FAIL (11)
+(exit code 1)
+=== BOOMBOX ===
+ok   BB_QUICK
+  ok   BB_HIT
+  ok   BB_PANEL
+  ok   BB_MINE
+  ok   BB_PAN
+  ok   SELF-TEST the sources are byte-identical after 44 mutations
+  ok   SELF-TEST 44 / 44 mutations caught
+GATE BOOMBOX: PASS
+=== MIXLEAD ===
+ok   cruiseCockpit
+  info cruiseCockpit   e+p -20.3 LUFS (3 s), airframe -37.2 (3 s) / -35.2 (0.4 s), music -30.8, ambience null | master peak -9.4 dBFS, GR max 0 dB
+  ok   idleChase
+  info idleChase       e+p -38.6 LUFS (3 s), airframe null (3 s) / null (0.4 s), ambience -47.5 | master peak -23.6 dBFS, GR max 0 dB
+  ok   brakeCockpit
+  info brakeCockpit    e+p -26.8 LUFS (3 s), airframe -42.8 (3 s) / -41.3 (0.4 s), ambience null, brakes -42.7 | master peak -19.3 dBFS, GR max 0 dB
+  ok   brakeChase
+  info brakeChase      e+p -23.9 LUFS (3 s), airframe -37 (3 s) / -35.5 (0.4 s), ambience null, brakes -37 | master peak -15.4 dBFS, GR max 0 dB
+  ok   touchdownChase
+  info touchdownChase  e+p -36.8 LUFS (3 s), airframe -40.9 (3 s) / -34.2 (0.4 s), ambience null | master peak -17.9 dBFS, GR max 0 dB
+  ok   climbTop
+  info climbTop        | master peak -7.5 dBFS, GR max 0 dB
+  ok   SELF-TEST "the brakes' old held squeal" turns brakeCockpit / brakeChase red: cockpit taxi on the brakes: the brakes alone sit 9.8 LU under the engine (want >= 11)
+  ok   SELF-TEST "the chirp's old level" turns touchdownChase red: chase touchdown: the airframe's momentary max is 8.5 LU over the idling engine (want <= +3)
+  ok   SELF-TEST "the touchdown's old level" turns touchdownChase red: chase touchdown: the airframe's momentary max is 5.8 LU over the idling engine (want <= +3)
+  ok   SELF-TEST "the engine's trim lost" turns cruiseCockpit / idleChase red: cockpit cruise: the music sits 2.5 LU under the engine (want >= 10)
+  ok   SELF-TEST "the music's old trim" turns cruiseCockpit red: cockpit cruise: the music sits 6.5 LU under the engine (want >= 10)
+  ok   SELF-TEST "a cabin wind 13 dB hotter" turns cruiseCockpit red: cockpit cruise: the engine leads the airframe by 5.2 LU (want >= 8)
+  ok   SELF-TEST "the cockpit pushed into the limiter" turns climbTop red: the engine at 200 %, cockpit climb: the master peaks at 0.5 dBFS (want <= -1)
+  ok   SELF-TEST the sources are byte-identical after 7 mutations (1c546573968f)
+  ok   SELF-TEST 7 / 7 mutations caught
+GATE MIXLEAD: PASS
+=== DAY ===
+1. rise / transit / set against USNO, four sites
+  ok   Jolene Jun 21 transit: 20:48 vs 20:48 (0.2 min)
+  ok   Jolene Jun 21 sunrise: 12:07 vs 12:07 (0.3 min)
+  ok   Jolene Jun 21 sunset: 05:30 vs 05:29 (0.7 min)
+  ok   Jolene Jun 21 noon altitude = 90 - |lat - dec|: 58.394 vs 58.39393261749425 (|d| 0.000 deg, tol 0.02)
+  ok   Jolene Jun 21 noon azimuth: 180.000 vs 180 (|d| 0.000 deg, tol 0.5)
+  ok   Jolene Dec 21 transit: 20:45 vs 20:45 (0.5 min)
+  ok   Jolene Dec 21 sunrise: 17:10 vs 17:10 (0.1 min)
+  ok   Jolene Dec 21 sunset: 00:19 vs 00:19 (0.2 min)
+  ok   Jolene Dec 21 noon altitude = 90 - |lat - dec|: 11.519 vs 11.518891859561023 (|d| 0.000 deg, tol 0.02)
+  ok   Jolene Dec 21 noon azimuth: 180.000 vs 180 (|d| 0.000 deg, tol 0.5)
+  ok   equator equinox transit: 12:07 vs 12:07 (0.4 min)
+  ok   equator equinox sunrise: 06:04 vs 06:04 (0.1 min)
+  ok   equator equinox sunset: 18:11 vs 18:11 (0.2 min)
+  ok   equator equinox noon altitude = 90 - |lat - dec|: 89.959 vs 89.95874201221187 (|d| 0.000 deg, tol 0.02)
+  ok   equator equinox noon azimuth: 180.000 vs 180 (|d| 0.000 deg, tol 0.5)
+  ok   35 S 150 E Dec 21 transit: 01:58 vs 01:58 (0.1 min)
+  ok   35 S 150 E Dec 21 sunrise: 18:43 vs 18:43 (0.5 min)
+  ok   35 S 150 E Dec 21 sunset: 09:13 vs 09:13 (0.2 min)
+  ok   35 S 150 E Dec 21 noon altitude = 90 - |lat - dec|: 78.435 vs 78.43541822297105 (|d| 0.000 deg, tol 0.02)
+  ok   35 S 150 E Dec 21 noon azimuth: 360.000 vs 0 (|d| 0.000 deg, tol 0.5)
+  ok   Jolene Jun 21 solar midnight = lat + dec - 90: -11.522 vs -11.516729999999995 (|d| 0.005 deg, tol 0.1)
+  ok   June at 55 N never leaves nautical twilight (-11.5 deg)
+2. the moon
+  ok   moon 2026-6-21 12Z illuminated 46% vs USNO 46%
+  ok   moon 2026-12-21 12Z illuminated 90% vs USNO 90%
+  ok   moon 2026-3-20 12Z illuminated 3% vs USNO 3%
+  ok   new moon at the 2026-2-17 eclipse: 0.0%
+  ok   new moon at the 2026-8-12 eclipse: 0.0%
+  ok   full moon at the 2026-3-3 eclipse: 100.0%
+  ok   full moon at the 2026-8-28 eclipse: 100.0%
+3. the day on the world
+  ok   the world carries day, geo, setDay
+  ok   boots on the FIXED default (2026-06-21 18:00Z), never the wall clock: 2026-06-21 10:00:00 AKDT
+  ok   local time with the US daylight rule: 2026-06-21 10:00:00 AKDT
+  ok   moving date, hour, humidity, turbidity, ozone, cloud leaves atmos THE SAME OBJECT
+  ok   and its numbers bit-identical
+  ok   December is standard time: 2026-12-20 16:00:00 AKST
+  ok   an AIR field rebuilds the air (oatC 20)
+  ok   setWeather(null) restores ISA
+  ok   and the exact zero wind
+  ok   the day holds no air fields afterwards
+  ok   cloud base = 125 m per degree of spread (20/12 -> 1000 m): 1000
+  ok   saturated air: dewpoint = temperature, base on the ground
+  ok   Magnus round-trips rh <-> dewpoint
+  ok   visibility falls with turbidity and humidity: 60 > 10 > 4.3 km
+  ok   the burn is exactly zero until the LAGGED sun clears 5 deg, and the density is finite all day
+  ok   a midsummer day both holds the fog (before dawn) and takes it all (by afternoon)
+  ok   through the morning the layer only ever thins
+  ok   an overcast holds the fog in: 2.18e-3 against 0.00e+0 in the clear
+  ok   the polar day: a finite density with no sunrise to divide by (rho0 8.56e-5, burn 0.96, lagged sun 24.2 deg)
+  ok   the polar night: a finite density with no sunrise to divide by (rho0 2.18e-3, burn 0.00, lagged sun -22.7 deg)
+  ok   no wind declared: the layer is the humidity law exactly (mistCalm 1, 2.178e-3 /m)
+  ok   under 3 kt: untouched
+  ok   the wind thins it and takes it all by 10 kt (calm 1.00 > 0.94 > 0.61 > 0.20 > 0.00; a 35 kt gale: none)
+  ok   the same wind in kt, in m/s and as a legacy base vector is the same calm
+  ok   a front's wind counts (windK 2.20: calm 0.94 -> 0.08)
+  ok   the law is still ONE line in 07_day.js, and the calm is a factor on it
+  ok   makeDay(spec).spec() round-trips
+  ok   and derives the same sun and clock
+  ok   advance() never bumps the version
+  ok   3600 frames at 60x = one hour exactly: 3600.000000
+  ok   the date rolls at midnight: 2026-09-14 16:01:40 AKDT
+  ok   rate 0 is frozen
+  ok   localHours sets the local clock: 2026-09-15 12:00:00 AKDT
+4. the frame
+  ok   analytic world, noon: the sun is SOUTH (+z) and high: 0.000,0.852,0.524
+  ok   the rig azimuth (0 = +z) reads 0 at noon: 0.000
+  ok   six hours before noon the sun is EAST (+x): 0.917,0.327,-0.228
+  ok   unit vector
+  ok   island grid azimuth at noon = 180 - convergence: 160.680 vs 160.68 (|d| 0.000 deg, tol 0.01)
+  ok   island noon: the sun stands 19.32 deg east of +z in grid terms: 0.173,0.852,0.494
+  ok   and the rig azimuth reads +convergence: 19.320 vs 19.32 (|d| 0.000 deg, tol 0.01)
+  ok   the twilight ladder climbs and falls once on Jun 21 at 55 N (day civil nautical)
+  ok   a December night is night
+  ok   utcFor(8 deg, descending) finds the golden hour: 22:37
+5. the sources
+  ok   06_solar.js has no Date, no THREE, no DOM
+  ok   07_day.js has no Date, no THREE, no DOM
+four sites to the minute; the day boots 2026-06-21 10:00:00 AKDT, sun 45.8 deg at 118.3
+GATE DAY: PASS
+=== CLOCK ===
+780 checks
+GATE CLOCK: PASS
+=== CLOCKBAKE ===
+ok   the Cub boots into the garage
+  ok   the garage at rest draws  (836 draws a frame)
+  WAIT dusk (sliced): {"out":"wait:dusk","jobs":1,"slices":8,"oneShot":0,"requests":2,"swaps":[7],"worst":5499,"worstBy":{"main":800,"shadow":4303,"other":396},"other":"14 396 104 74 56 181 168 35 49 14 14 14 14 14 14 14","shadow":"22 4303 1136 1136 1136 1136 1136 233 233 3216 206 206 206 206 206 206"}
+  WAIT night (sliced): {"out":"wait:night","jobs":1,"slices":8,"oneShot":0,"requests":2,"swaps":[7],"worst":5499,"worstBy":{"main":800,"shadow":4303,"other":396},"other":"14 396 104 74 56 181 168 35 49 14 14 14 14 14 14 14","shadow":"22 4303 1136 1136 1136 1136 1136 233 233 3216 206 206 206 206 206 206"}
+  WAIT noon (sliced): {"out":"wait:noon","jobs":1,"slices":8,"oneShot":0,"requests":2,"swaps":[7],"worst":5499,"worstBy":{"main":800,"shadow":4303,"other":396},"other":"14 396 104 74 56 181 168 35 49 14 14 14 14 14 14 14","shadow":"22 4303 1136 1136 1136 1136 1136 233 233 3216 206 206 206 206 206 206"}
+  WAIT dusk (the old one-shot path): {"out":"wait:dusk","jobs":0,"slices":0,"oneShot":2,"requests":2,"swaps":[1],"worst":16712,"worstBy":{"main":800,"shadow":14236,"other":1676},"other":"14 1676 14 14 14 14 14 14 14 14 14 14 273 14 14 145","shadow":"22 14236 233 233 233 233 233 233 233 3216 206 206 206 206 206 206"}
+  WAIT night (the old one-shot path): {"out":"wait:night","jobs":0,"slices":0,"oneShot":2,"requests":2,"swaps":[1],"worst":16712,"worstBy":{"main":800,"shadow":14236,"other":1676},"other":"273 1676 145 273 145 273 145 273 145 273 145 273 145 273 145 273","shadow":"22 14236 233 233 233 233 233 233 233 3216 206 206 206 206 206 206"}
+  WAIT noon (the old one-shot path): {"out":"wait:noon","jobs":0,"slices":0,"oneShot":2,"requests":2,"swaps":[1],"worst":16712,"worstBy":{"main":800,"shadow":14236,"other":1676},"other":"273 1676 14 14 14 14 14 14 14 14 14 14 14 14 14 14","shadow":"22 14236 233 233 233 233 233 233 233 3216 206 206 206 206 206 206"}
+  ok   CONTROL: the old path counts two one-shots per mood-crossing wait (the rebake and the mood) and no job  (2/0 2/0 2/0)
+  ok   WAIT dusk (sliced): the wait is a jump on the ground  (wait:dusk)
+  ok   WAIT dusk (sliced): ONE sliced job, no one-shot bake from the clock  (jobs 1, one-shots 0, requests 2)
+  ok   WAIT dusk (sliced): eight slices (six faces, the room, the outdoors)  (8)
+  ok   WAIT dusk (sliced): the room's environment replaced ONCE, after its six faces (the old probe on screen until then)  (swapped at frame 7)
+  ok   WAIT dusk (sliced): the job ran over its eight frames and was done within eleven  (done at frame 8)
+  ok   WAIT dusk (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1676 vs fixed 396, one face 104)
+  ok   WAIT night (sliced): the wait is a jump on the ground  (wait:night)
+  ok   WAIT night (sliced): ONE sliced job, no one-shot bake from the clock  (jobs 1, one-shots 0, requests 2)
+  ok   WAIT night (sliced): eight slices (six faces, the room, the outdoors)  (8)
+  ok   WAIT night (sliced): the room's environment replaced ONCE, after its six faces (the old probe on screen until then)  (swapped at frame 7)
+  ok   WAIT night (sliced): the job ran over its eight frames and was done within eleven  (done at frame 8)
+  ok   WAIT night (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1676 vs fixed 396, one face 104)
+  ok   WAIT noon (sliced): the wait is a jump on the ground  (wait:noon)
+  ok   WAIT noon (sliced): ONE sliced job, no one-shot bake from the clock  (jobs 1, one-shots 0, requests 2)
+  ok   WAIT noon (sliced): eight slices (six faces, the room, the outdoors)  (8)
+  ok   WAIT noon (sliced): the room's environment replaced ONCE, after its six faces (the old probe on screen until then)  (swapped at frame 7)
+  ok   WAIT noon (sliced): the job ran over its eight frames and was done within eleven  (done at frame 8)
+  ok   WAIT noon (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1676 vs fixed 396, one face 104)
+  (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE CLOCKBAKE: PASS
+=== CLIMATE ===
+1. the zero path
+  ok   no spec: the two calls return the SAME array of exact zeros
+  ok   mode is zero
+  ok   sample() is zero too, and its own array
+  ok   clearing the spec restores the shared zero
+2. the legacy field against the G72 copy
+  ok   a uniform column: 2000 samples bit-identical to the G72 field (0 differ)
+  ok   a gusty column: 2000 samples bit-identical to the G72 field (0 differ)
+  ok   a sheared column: 2000 samples bit-identical to the G72 field (0 differ)
+  ok   a rough sheared column: 2000 samples bit-identical to the G72 field (0 differ)
+  ok   10 kt from 270 blows +x at 5.144 m/s (-9.5e-16 across)
+  ok   from north (000) blows toward +z (south), the x component an exact 0
+  ok   setWind alone leaves the day untouched
+  ok   setDay({ wind }) round-trips the declared form through day.spec()
+  ok   and the climate resolved it
+  ok   setDay({ wind: null }) clears both
+  ok   the sea follows the wind: 32 trains, A 0.090 L 10.0
+  ok   the trains' golden 63eccad3
+3. determinism
+  ok   a spec with aloftK/veerDeg/terrain is rich
+  ok   4096 rich samples identical across two worlds (hash 5a105d9d)
+  ok   the relief rasters agree (07dcd716)
+4. the relief raster
+  ok   121 x 121 cells of 200 m over the bounds, built in 278 ms
+  ok   the raster built in 278 ms (52 quiet; the bound is the pool's, not the code's)
+  ok   the height channel is terrainH at every sampled centre (151 of 151)
+  ok   the smoothed slope peaks at 0.287 (a real relief, no spike)
+  ok   prominence in [-1, 1], heat in [0, 1] everywhere
+  ok   at sea (-9300,-11900) the coast distance is -400 m
+  ok   inland (2100,-11500) it is +5000 m
+  ok   water does not heat; land does
+  ok   the coast gradient points inland
+5. the ridge
+  ok   the steepest windward face (slope 0.247) lifts 5.96 m/s at 50 m agl in a 12.0 m/s wind
+  ok   the steepest lee face (slope -0.237) sinks -3.61 m/s
+  ok   the lift decays with height: 0.52 at 400 m
+  ok   and never more than the wind times the slope (5.96 <= 11.66; the true slope here 0.78)
+  ok   gust 0: the lee spreads 0.60 m/s over 30 s (the rotor), the windward face 0.00
+  ok   terrain 0: no vertical component
+6. the crest and the valley
+  ok   the crest (prominence 1.00, 42 m above its surroundings) speeds the wind up x1.17
+  ok   the valley floor (prominence -1.00, 40 m below) shelters it to x0.93
+7. the linearised sampler
+  ok   above 20 m agl the linearised HORIZONTAL wind is within 0.1163 m/s (0.87 %) of the full field over 803 pairs of the solver's footprint
+  ok   the VERTICAL within 0.725 m/s (the local band's slope, one per aeroplane, against the point's own)
+       (0.638 m/s at the 30 m radius; within 7 m of the ground the ground's own curvature costs up to 0.762 m/s)
+  ok   200 instants x 25 calls: 200 re-centres, 800 full, 4800 linear (ratio 6.0)
+  ok   a far call at the same instant is a full sample, not a re-centre
+       full sample 4.75 us
+  ok   a full sample is 4.75 us here (2.3 quiet; this bound only catches an order-of-magnitude regression)
+8. the thermals
+  ok   a summer afternoon convects: z_i 1800 m, the lid under a 1928 m base
+  ok   the beam is 525 W/m2 after the albedo and the cloud
+  ok   w* is 2.09 m/s over grass, 2.50 over rock, and exactly 0 over water
+  ok   6 live columns within 8 km, spaced 2700 m (1.5 z_i, Lenschow)
+  ok   the best of them peaks at 3.05 m/s in a 128 m core
+  ok   up the core: 2.5 / 3.8 / 3.7 / 3.0 / 2.0 / 0.6 / -0.0 m/s at 50 / 300 / 600 / 900 / 1200 / 1500 / 1790 m
+  ok   above the lid and under the ground there is nothing at all
+  ok   across it: 3.71 in the core, -0.79 in the sink ring, 0.00 outside (a 30 s mean: the layer is rough there, but the column is done)
+  ok   what the core lifts, the ring brings back: the net flux is 0.66 % of the gross
+  ok   at two in the morning there is no convection at all, and the field is an exact zero
+  ok   and the same hour is the same air again
+  ok   and the whole field walks downwind at 10.4 m/s of the boundary layer's wind
+  ok   all 14 columns stand on ground that heats (1 of them within a raster cell of open water, which is the 200 m raster's own edge)
+9. the breeze
+  ok   1.7 km inland at three in the afternoon the breeze blows ONSHORE at 2.68 m/s
+  ok   and the air it pushes inland has to rise: 0.037 m/s (broad, as a smeared front is - see the note in 09_climate.js)
+  ok   at two in the morning it has reversed and runs seaward (-0.79 m/s)
+  ok   an overcast afternoon kills it: 0.64 against 2.68 m/s in the clear
+  ok   it is 700 m deep: 0.00 m/s at 900 m against 1.79 at 100
+12. the sea
+  ok   the legacy sea is the sea it always was (63eccad3)
+  ok   thirty-two trains, eight of them felt - the swell band the hull rides
+  ok   setSea({A,L,n:2}) still gives the old pair, felt whole
+  ok   the felt band is the same eight trains at every wind from 2 to 25 m/s (111111110000...)
+  ok   with seaTau 0 a wind change steps the surface 0.277 m at once - which is what it has always done
+  ok   with seaTau 900 it steps 0.0e+0 m - the wind moved, the sea has not yet
+  ok   and builds to A 0.261 / L 23.3 over 1800 s of the day's clock
+  ok   within 120 m of the hull it never moves more than 0.0151 m in a second of it (the phase is anchored there); out at the probes 4-8 km away, 0.53 m - the slide, where the LOD has already eaten the ridges
+  ok   and the felt band came through the whole build unchanged
+16. two media, not one
+  ok   haze() hands over a COLUMN and a LAYER, and no bare rho0 to mistake for either
+  ok   the column is Koschmieder on the day's own visibility (35.6 km -> 1.10e-4 /m)
+  ok   the layer is the DAY's own density, read and not recomputed
+  ok   and it is a different medium: the layer is 10.9x denser than the column at rh 91 % (burn 80 % taken out first)
+  ok   at the surface the extinctions ADD: 11.2 km on the deck against 36 in the column
+  ok   so the deck is never rosier than the column - the fog morning cannot report 37 km any more
+  ok   a dry day has no layer at all (rho0 exactly 0)
+  ok   and then the deck IS the column, to the metre
+  ok   and a front still thickens the column
+13. one field, not two
+  ok   the climate reads the weather map the SKY is drawn from, by the day’s own seed
+  ok   38 % of 34 columns stand under cloud, where cloud covers 19 % of the ground that could hold one - twice over, because they are the same field
+  ok   and a covered sky weakens them (w* 2.09 -> 1.67 m/s)
+10. the column
+  ok   a cfg naming no shape runs the G72 closed form: sigma(0) is exactly 1 and the tables are the same numbers
+  ok   and says so: layered false
+  ok   the hot-and-high day is unlayered and reads DA 1133 m at the 420 m bench
+  ok   a mixed day is layered
+  ok   it starts at the declared temperature and QNH
+  ok   T and p are continuous across every layer edge (1.0e-8 K, 2.4e-10 rel)
+  ok   and hydrostatic to 2.6e-7 relative inside every layer
+  ok   the mixed layer lapses at the dry adiabatic (9.80 K/km)
+  ok   the inversion is an inversion: 8.28 C at 1400 m, 10.78 at 1550
+  ok   and the free atmosphere above it is the standard lapse again
+  ok   the derived condensation level IS the day's 125 m per degree rule under a mixed layer (worst 2.3e-11 m over five pairs)
+  ok   rh reaches exactly 1 at the base (2735 m) and is 41 % at the surface
+  ok   above it the air is saturated through the deck and dries out over 500 m
+  ok   a capped dry day has no base a thermal can reach (none)
+  ok   and with no dew point declared there is no water at all
+  ok   world.climate.profile(500) reads T 17.1 C, rho 1.147, rh 52 %
+  ok   the thermals' ceiling is the LOWER of the lid and the base (1600 m: the lid, under a 1855 m base)
+  ok   and the base when the lid is above it
+  ok   moving the humidity leaves world.atmos the SAME OBJECT
+  ok   while the water follows it live
+11. the front
+  ok   before it, nothing: I 0
+  ok   the wind rises ahead of it (7.1 -> 13.5 m/s at I 0.74)
+  ok   it veers through the passage (-0 -> 20 deg)
+  ok   the temperature drops 6.0 C and the pressure 9.0 hPa
+  ok   the sky closes to 0.95 cb and the visibility falls 60 -> 26 km
+  ok   and it clears: the day it leaves behind is the day it found
+  ok   and it arrives smoothly: never more than 0.14 m/s of change in a minute of the clock
+  ok   the wind's direction never moves more than 1.2 deg in a minute (the worst at 72 min) - no snap as it clears
+  ok   the temperature never moves more than 0.89 K in a minute (at 60 min) - a ramp at the passage, not a step
+  ok   and the front is half through its drop at its declared instant (3.00 K of 6)
+  ok   the clouds the renderer draws at the passage are the front's (0.95 cb)
+  ok   and the declared sky once it has cleared
+  ok   the diurnal swing: 9.3 C at 05:00, 20.9 at 15:00, 9.7 at 02:00
+  ok   and diurnalC 0 - the default - is exactly the declared temperature
+  ok   the air is its key's, a daily swing: 40 of 40 starts the same to the bit over 10 keys
+  ok   the air is its key's, a swing on a humidity: 40 of 40 starts the same to the bit over 15 keys
+  ok   the air is its key's, a front: 40 of 40 starts the same to the bit over 40 keys
+15. the two clocks
+  ok   the sim clock moves the gusts
+  ok   and moves neither the front nor the day (rate 0, and the solver never advances it)
+  ok   world.dayTick(600) walks the day and the front with it (I 0.74 -> 0.87)
+  ok   and the wind it has made is the wind the solver reads
+  ok   a day ticked to an instant and a day set to it are the same air, bit for bit
+14. the sources
+  ok   09_climate.js has no Date, no THREE, no DOM
+  ok   build.js MANIFEST.core carries 09_climate.js
+  ok   90_node_exports.js exports CLIMATE
+  ok   20_world.js has no wind() of its own: the climate makes it
+  ok   the G72 field lives in 09_climate.js verbatim
+  ok   the water is atmosWater(), outside makeAtmos: humidity cannot rebuild the density
+  ok   and the day's AIR_KEYS carry the column's shape but not the humidity
+  ok   07_day.js still has no Date, no THREE, no DOM
+  ok   the mist's density law is derived in 07_day.js, beside the visibility it is not
+  ok   and atmo.js carries no copy of it - it reads day.mistRho0
+  ok   the renderer reads the day for the density and owns only the SHAPE
+  ok   the link publishes what the RENDERER measured, so the panel can prefer it over the weather's own
+  ok   app.js has no windBase: every reader is on the climate now
+  ok   the #selCond handler is still the one keeper, and what it applies is a WEATHER panel preset
+  ok   and the panel's live rows tick on its own section (G760: the section built, not the flyout's name)
+  ok   build.js MANIFEST carries weather_ui.js
+  ok   the panel writes through the day, never through setWeather
+  ok   the WEATHER panel can set terrain - a declared term with no control is unreachable
+  ok   the WEATHER panel can set thermals - a declared term with no control is unreachable
+  ok   the WEATHER panel can set breeze - a declared term with no control is unreachable
+  ok   the WEATHER panel can set gust - a declared term with no control is unreachable
+  ok   day_clock.js parses ?wind= and ?storm=
+  ok   and saves the weather with the day
+  ok   and its tick is the world's, so a front reaches the wind
+  ok   the shed mounts the same panel (one panel, two rails)
+  ok   and the F8 panel has a climate fold
+  ok   the machine sheet carries the whole polar (sinkAt), not just two points of it
+  ok   and the pilot publishes it, as its own header has said since P0.4
+  ok   the HUD has a netto variometer, off until the instruments row asks for it
+  ok   the DAY owns the sky’s seed, so the clouds and the thermals are one field
+  ok   and the climate reads that same map to place its columns
+  ok   climate_link.js is the one place the picture asks the climate
+  ok   and the build carries it
+  ok   render_world runs it once a frame, and aims every sock in its OWN wind
+  ok   one sag law, two callers (the boot vector and the field)
+  ok   the impostor cards lean
+  ok   the leaves and the cover lean on one shared uniform
+  ok   and each is spliced ONCE however many hooks reach the material (G508: two uWind declarations stopped the bark compiling)
+  ok   and the sway bends the POSITION only - a cover tuft still shades with the ground's normal (G484)
+  ok   the clouds' drift is the link's integral, not wind x seconds
+  ok   and the graphics tier can switch the sway off without a recompile
+  ok   the sea can be re-applied without being redrawn, and walks after the wind
+  ok   the felt band is the draw’s, never re-decided
+GATE CLIMATE: PASS
+=== WEATHERPLAN ===
+1. the pack
+  ok   src/core/07c_weather_days.js is the 42 JSONs of src/weather/days (weather_days_pack: the pack is the JSONs)
+  ok   three blocks of 14 days (early 14, high 14, late 14)
+2. the blocks
+  ok   2026-05-20 is early day 1 (got early 1: cool-northwesterly)
+  ok   2026-07-02 is early day 2 (got early 2: calm-and-bright)
+  ok   2026-07-03 is high day 3 (got high 3: morning-fog)
+  ok   2026-07-15 is high day 1 (got high 1: fair-cumulus)
+  ok   2026-08-15 is high day 4 (got high 4: warm-hazy)
+  ok   2026-08-16 is late day 1 (got late 1: late-summer-high)
+  ok   2026-09-30 is late day 4 (got late 4: southerly-freshening)
+  ok   2026-03-01 is early (got early 5: valley-fog)
+  ok   2026-11-10 is late (got late 3: golden-september)
+  ok   the career's first day (15 Jul 16:00) is the high block's day 1, the game's own fair-weather cumulus
+  ok   the season is 20 May - 30 Sep
+3. the days (the authoring rules)
+  ok   early: 87 % of daylight easy (the bar: 60 %)
+  ok   high: 79 % of daylight easy (the bar: 60 %)
+  ok   late: 72 % of daylight easy (the bar: 60 %)
+  ok   all 42 days keep the rules (unique ids, the fields, clear dawns, forecast storms, honest windows, no type change under cover, easy days easy)
+4. one source (the page and the worker)
+  ok   the same instant is the same day, to the bit (a storm day at 12:00 local)
+  ok   a day ADVANCED to an instant is the day SET at it (the tick and the jump, the page and the worker)
+  ok   the plan moves the weather without a version bump (the LUTs and probes re-bake on version only)
+5. smooth (the season, every 2 min)
+  ok   T: the largest step 0.0755 a minute (bar 0.15) at 2026-09-25 12.5h late/equinox-gale
+  ok   Td: the largest step 0.1400 a minute (bar 0.25) at 2026-07-13 3.5h high/sea-fog
+  ok   qnh: the largest step 0.1500 a minute (bar 0.25) at 2026-08-24 3.5h late/still-and-fair
+  ok   kts: the largest step 0.1500 a minute (bar 0.25) at 2026-07-11 3.4h high/ridge-day
+  ok   cover: the largest step 0.0300 a minute (bar 0.04) at 2026-08-25 3.3h late/grey-drizzle
+  ok   base: the largest step 20.0000 a minute (bar 25) at 2026-06-03 3.5h early/midsummer-blue
+  ok   mist: the largest step 0.1215 a minute (bar 0.2) at 2026-07-27 3.3h high/sea-fog
+  ok   rain: the largest step 0.0087 a minute (bar 0.02) at 2026-05-27 13.9h early/spring-gale
+  ok   kp: the largest step 0.0999 a minute (bar 0.15) at 2026-05-30 3.5h early/crisp-dawn
+  ok   the low deck's cover changes at most 97 times a day (quantum 0.02; the clouds re-fit per change)
+  ok   the turbidity changes at most once a night, at 02:00 (the sky's tables re-bake on it): 1, 0 at another hour
+  ok   96120 steps walked, 20 May - 30 Sep
+6. the world
+  ok   the solver's air is the plan's (15.44 C, ridge-day)
+  ok   the wind follows the plan through the day (9:00 8.5 m/s -> 15:00 10.6)
+  ok   a world ticked there and a world set there blow the same wind (the page and the worker)
+  ok   the sea walks after the plan's wind (seaTau 900, target A 0.153)
+  ok   a plan lifted gives the declared wind back, to the bit
+7. the forecast
+  ok   today: the crafted day, its words and the reading now (High cloud coming, easy)
+  ok   the outlook names the storm two days ahead (Overcast calm / The storm STORM / Showers and sunshine)
+  ok   the TIME menu's lines: today and three days (07-21 The storm (STORM): STORM WARNING, NO VFR 07:00-18:00....)
+  ok   across a block edge the outlook reads the next block (2 Jul -> 3 Jul Morning fog on the sound)
+  ok   the hours ahead, every 3 h (10h 17.8C, 13h 19.6C, 16h 19.9C)
+8. the layup
+  ok   inside the season: untouched
+  ok   past the close: the next opening at civil dawn (2027-05-20 03:39:51 AKDT, sun -6.0 deg)
+  ok   30 Sep 22:00 local (1 Oct UT) is still the season: the LOCAL date decides
+  ok   a wait past the close lands the document on the next opening, forward (dt 308 days)
+  ok   an old save after the season is lifted to the next opening by the normaliser
+  ok   a new career starts inside the season
+9. no plan
+  ok   a day with no plan is the day it always was (no plan meta, no rain, no aurora)
+  ok   a world with no plan flies the standard day (the bench's and the certificate's world)
+10. the sources
+  ok   src/core/07d_weather_plan.js is pure (no Date, random, THREE, DOM)
+  ok   src/core/07c_weather_days.js is pure (no Date, random, THREE, DOM)
+  ok   both are in the core, after the day
+  ok   the career sets the plan, leaving the career lifts it (day_clock.js)
+  ok   the pref keeps the sandbox's DECLARED decks, never the plan's
+  ok   the TIME menu's forecast door is the plan's lines
+  ok   a career wait past the close is the layup jump (and its event, for the story)
+  ok   the clouds panel in the career tells the decks and offers neither their rows nor another sky (clouds_ui.js, the guard TIME-CONTROLS left open)
+58 checks, 25.1 s
+GATE WEATHERPLAN: PASS
+=== SOILWET ===
+1. the build
+  ok   SOIL_WET is in the core and exported
+  ok   after the plan it integrates (tools/build.js MANIFEST)
+  ok   pure: no clock, no random, no THREE, no DOM
+2. one source
+  ok   the same instant twice
+  ok   the same after the caches are cleared
+  ok   one result object, reused (no allocation a frame)
+  ok   walked 60 h an hour at a time = each instant set directly (0 differ)
+  ok   the fields DIRT-STRIP and the dust read: wet, cls{dirt,sand,gravel,grass} in 0..1, rainNow, hoursDry, mud
+3. the season
+  ok   every storm day (rain >= 0.9) is mud by 17:00 (4 of 4)
+  ok   three dry days make dust: dirt under 0.06 at 15:00 (22 of 22 such days)
+  ok   the day after a storm, sand is the driest and turf the wettest at noon (4 of 4)
+  ok   the first dry day after a storm: the next dawn is damper than its evening (the subsoil re-wets the top overnight) (3 of 3)
+4. smooth
+  ok   the high block every 5 min: the largest step 0.0238 (at 2026-07-21 12:35:00 AKDT) < 0.04
+5. no plan
+  ok   the sandbox's dry day: dry (0.050)
+  ok   force holds the instant at its value
+  ok   force null hands it back
+  ok   no day: dry
+6. the cost
+       a new hour's two windows 3.08 ms (cold), a frame's call 0.75 us
+  ok   a frame's call under 10 us (0.75 us)
+  ok   a cold hour under 60 ms (3.1 ms; an hour boundary warm is one window: the cache)
+19 checks, 0.6 s
+GATE SOILWET: PASS
+=== FOG ===
+GATE FOG
+  ok   both the GLSL closed form and its CPU mirror are present
+  ok   the mirror keeps the both-below branch
+  ok   the mirror keeps the both-above branch
+  ok   the mirror keeps the top-plane crossing
+  ok   the mirror counts the in-cloud slab too - the case where the contract pays most
+  ok   transmittance never RISES with distance
+  ok   transmittance never RISES with density
+  ok   no mist is no extinction, at any distance
+  ok   at rh 0.98 the level ground is gone inside 3 km (2.11 km)
+  ok   a summit stands far longer than the ground does (26.9 km vs 2.11) - so a cut sized off the GROUND would shear the skyline
+  ok   from above the lid the mist limits nothing, and the contract must not cut
+  ok   the contract is apply/release, not a standing state
+  ok   app.js applies it for the MAIN camera
+  ok   app.js releases it in the same frame
+  ok   it brackets the water's mirror capture from OUTSIDE (the water session's ruling): apply, then the capture, then the main render, then release
+  ok   the state is readable (WF.vis.applied) so another pass can assert it
+  ok   the per-mesh test asks ATMO, not an authored number
+  ok   the test aims at the highest GROUND a mesh holds, never at its bounding sphere (which is a point in the sky)
+  ok   the contract never reads the authored visibility
+  ok   GRAPHICS carries the draw-distance row
+  ok   every preset names it
+  ok   it is live - no restart
+22 checks, 0 failed
+GATE FOG: PASS
+=== ATMO ===
+1. transmittance against numpy
+  ok   cell (0,0) r 6360.006 mu 0.9798: 0.9364 0.8628 0.7567 vs 0.9364 0.8628 0.7567 (0.000 %)
+  ok   cell (64,0) r 6360.006 mu 0.2497: 0.7761 0.5675 0.3407 vs 0.7761 0.5675 0.3407 (0.000 %)
+  ok   cell (128,0) r 6360.006 mu 0.1129: 0.5905 0.3128 0.1058 vs 0.5905 0.3128 0.1058 (0.000 %)
+  ok   cell (200,0) r 6360.006 mu 0.0381: 0.3137 0.0857 7.08e-3 vs 0.3137 0.0857 7.08e-3 (0.000 %)
+  ok   cell (255,0) r 6360.006 mu -0.0011: 0.0628 5.37e-3 2.56e-5 vs 0.0628 5.37e-3 2.56e-5 (0.000 %)
+  ok   cell (0,32) r 6385.937 mu 0.9582: 0.9937 0.9828 0.9887 vs 0.9937 0.9828 0.9887 (0.000 %)
+  ok   cell (128,32) r 6385.937 mu 0.0134: 0.8369 0.6138 0.7447 vs 0.8369 0.6138 0.7447 (0.000 %)
+  ok   cell (255,32) r 6385.937 mu -0.0897: 7.16e-3 7.14e-5 2.59e-9 vs 7.16e-3 7.14e-5 2.59e-9 (0.000 %)
+  ok   cell (0,63) r 6458.455 mu 0.2593: 1.0000 1.0000 1.0000 vs 1.0000 1.0000 1.0000 (0.000 %)
+  ok   cell (128,63) r 6458.455 mu -0.0864: 0.9997 0.9993 0.9983 vs 0.9997 0.9993 0.9983 (0.000 %)
+  ok   cell (255,63) r 6458.455 mu -0.1736: 9.28e-3 9.27e-5 4.63e-9 vs 9.28e-3 9.27e-5 4.63e-9 (0.000 %)
+  ok   cell (192,8) r 6361.778 mu 0.0224: 0.3533 0.0919 7.26e-3 vs 0.3533 0.0919 7.26e-3 (0.000 %)
+  ok   cell (40,16) r 6366.695 mu 0.2855: 0.9026 0.7728 0.6707 vs 0.9026 0.7728 0.6707 (0.000 %)
+  ok   sun at 90 deg: 0.9365 0.8629 0.7569 vs numpy 0.9377 0.8655 0.7610 (0.55 %, through the LUT)
+  ok   sun at 58.4 deg: 0.9273 0.8441 0.7259 vs numpy 0.9273 0.8440 0.7258 (0.01 %, through the LUT)
+  ok   sun at 33.4 deg: 0.8901 0.7699 0.6098 vs numpy 0.8900 0.7698 0.6097 (0.02 %, through the LUT)
+  ok   sun at 10.6 deg: 0.7129 0.4706 0.2369 vs numpy 0.7128 0.4704 0.2368 (0.06 %, through the LUT)
+  ok   sun at 5 deg: 0.5207 0.2393 0.0614 vs numpy 0.5205 0.2392 0.0613 (0.13 %, through the LUT)
+  ok   sun at 2 deg: 0.2961 0.0765 5.57e-3 vs numpy 0.2958 0.0764 5.55e-3 (0.39 %, through the LUT)
+  ok   sun at 0.5 deg: 0.1281 0.0168 2.37e-4 vs numpy 0.1278 0.0168 2.33e-4 (1.39 %, through the LUT, 5 % on the horizon row)
+  ok   sun at 0 deg: 0.0699 6.34e-3 3.53e-5 vs numpy 0.0697 6.29e-3 3.44e-5 (2.60 %, through the LUT, 5 % on the horizon row)
+2. single scatter along rays (multi-scatter off)
+  ok   16 rays within 3 % of numpy (worst 0.176 %)
+3. physical sanity
+  ok   zenith transmittance is red > green > blue and high: 0.9365 0.8629 0.7569
+  ok   a 2 deg sun path is red (R/B 53.1)
+  ok   the noon zenith is blue: 6.27e-3 0.0132 0.0307
+  ok   the noon horizon is brighter and whiter than the zenith: 0.0422 0.0640 0.0818
+  ok   the sky irradiance at noon is a tenth-ish of the sun on the ground: 7.9 %
+  ok   civil dusk is 9.8 stops under noon (7..12)
+  ok   astronomical night is dark: 2.75e-9
+  ok   multi-scatter is blue and bounded: 0.0178 0.0230 0.0337
+  ok   every LUT texel is finite
+  ok   turbidity 10 dims a low sun against 2.5: 0.264 vs 0.505
+4. the calibration
+  ok   sky_light calibrates
+  ok   alps 33.4 deg: sun x exposure = 2.576 vs the row's 2.8 x 0.92 = 2.576
+  ok   sunset 10.6 deg: sun x exposure = 3.127 vs the row's 2.75 x 1.12 = 3.080 (12 %)
+  ok   the 10.6 deg key is the sunset row's orange: 1.0000 0.6600 0.3323 (ffa652 = 1 0.65 0.32)
+  ok   the alps hemisphere 0.274 is reproduced
+  ok   the exposure schedule is monotone in elevation and 0 stops at 33 deg and above
+  ok   astronomical night opens 12..18 stops (NIGHT-BRIGHT, the user 4 Nov; was 12..16): 17.75
+5. the sources
+  ok   the dome is tone-mapped and encoded by three's own chunks
+  ok   the ground under the sky takes the multiple scattering at the sun's true cosine (a night ground is dark)
+  ok   the atmosphere overrides exactly the five fog/tonemapping chunks, in install(): SC.fog_pars_vertex SC.fog_vertex SC.fog_pars_fragment SC.fog_fragment SC.tonemapping_fragment
+  ok   the aerial perspective is spliced at the HEAD of tonemapping_fragment (before the tone map, in linear radiance)
+  ok   the aerial perspective is gated on the flag (it needs a sky to be under)
+  ok   the legacy display-space fog is GONE - no second path through the fog chunks
+  ok   fog_fragment is emptied rather than replaced
+  ok   mistApply runs OUTSIDE the flag (a room is a medium with no sky): the AP block closes before it
+  ok   the prototype hook is an accessor: every material's own hook comes back wrapped in inject (G432.2)
+  ok   a material's own hook runs after inject and the shader carries the atlas sampler
+  ok   a material with no hook of its own still takes the sampler
+  ok   the program cache key still tells one hook from another
+  ok   a hook copied from another material runs once and injects once
+  ok   the bare inject-only hook copied to another material stays one key (no atmo.inject+atmo.inject, one source linked twice)
+  ok   install() took the stand-in THREE
+  ok   the atmosphere's own programs are standalone (no hook of their own)
+  ok   the mist GLSL exists ONCE (the dome interpolates it, it does not carry a copy): 1
+  ok   the dome shader interpolates MIST_GLSL
+  ok   the field has a declared side: 256
+  ok   the field starts at x = AP_TILE: the columns BESIDE the clouds' tile, never over it
+  ok   the field sits in the tile's rows (y = AP_TILE_Y)
+  ok   the field fits the atlas's width
+  ok   the field fits the atlas's height
+  ok   the march is a function, not a sixth chunk
+  ok   mistODField lives INSIDE MIST_GLSL, so the dome and the cloud march inherit it
+  ok   mistApply takes the CLOSED FORM unless the march is asked for
+  ok   the step count is ZERO unless a field is baked AND relief is on - a missing field never takes the march
+  ok   uMist carries F2's three extra lanes
+  ok   every uApAtlas declaration is guarded, so a shader carrying both blocks declares it once (2 declarations, 2 guards)
+  ok   the dome binds the atlas it now samples
+  ok   the field dies with height (the boundary layer): the mist POOLS instead of draping over every shoulder
+  ok   render_world.js injects the aerial-perspective sampler in its own hooks (8 of 8)
+  ok   render_premises.js injects the aerial-perspective sampler in its own hooks (2 of 2)
+  ok   props.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   lot_tex.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   site_ground.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   trees.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   cabin.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   aeroskin.js injects the aerial-perspective sampler in its own hooks (2 of 2)
+  ok   the glass pane (an additive pass) takes no aerial perspective
+  ok   the world's fog is a sentinel under the atmosphere (USE_FOG on, the walls gone)
+  ok   the world sets the flag, the shed clears it
+  ok   render_world takes the atmosphere and applies the day through sky_light
+  ok   the exposure goes through light_rig's schedule and GFX.setExposure (a base, never read back)
+  ok   sky_light never compounds an exposure
+  ok   the T2.8 day draws its own 48 km: k 3.33 (3.33 = the pick of the user)
+  ok   a hazier day draws hazier: T4 4.47, T10 7.62
+  ok   humid air draws hazier (the column visibility of the day falls with rh): rh 0.95 8.12
+  ok   the dial: gain 1.5 is the ~5x summer (4.99)
+  ok   apK(1) on a rig forces the old picture
+  ok   apK('auto') gives it back to the weather
+  ok   seeT (the far plane, the quadrant cull, the visibility on the panel) sees the air the shader draws
+  ok   the splice takes the scaled haze
+  ok   the clouds take the same scale
+  ok   all three cloud passes wire uApK (an unwired uniform reads 0: no haze at all)
+  ok   the runway lights dim through the same air
+  ok   no reader left on the unscaled atlas
+9. NIGHT-SUN: the light seen
+  ok   the sun's light is whole down to -12 deg and none from -18 (the astronomical twilight), monotone: -15 deg 0.500
+  ok   the model's tail at -19.7 deg IS a red residual on the horizon (exposed 0.0038, red / blue 64): what the weight is for
+  ok   x the twilight's weight the sun adds nothing to the night sky at -19.7 deg
+  ok   the weight halves it at -15 deg and leaves the dusk alone (-9 deg: 0.501 as it was)
+  ok   skyIrradiance(.., E): 1 is the old number to the bit, the night's weight gives 0
+  ok   the hemisphere takes the sun's sky light through the twilight
+  ok   with no sun and no moon in the sky the floor keeps the night's own colour (a black hemisphere lit nothing)
+  ok   the mist's colour and the probe's cap take it
+  ok   the clouds' ambient and the veil take it
+  ok   the sky-view and the aerial-perspective tables take the sun's illuminance from the same weight (uESun, both passes wired)
+  ok   a disc is whole a radius over the horizon, half on it, gone a radius under; from 2 km the horizon dips 1.44 deg and the disc with it
+  ok   the dome draws each disc and its corona x the light seen (no ramp of its own through the horizon)
+  ok   the probe's dome holds the discs the EYE sees (its scene has no terrain) and re-bakes when the answer moves
+  ok   the screen's dome leaves its discs to the terrain drawn over them; the probe's takes the terrain's share
+  ok   the moon's key goes through the horizon on the sun's ramp (no moonlight from under it, no cut)
+  ok   the moon's key falls through the horizon and is 0 under -1.5 deg: 2.58e-7 > 5.47e-8 > 1.67e-8 > 0.00e+0
+  ok   the eye's terrain share and the glitter path's are walked for the moon too, the path x the disc over the water's horizon
+  ok   a key light under the water's horizon draws no glitter path (it answered 1: "nothing to hide")
+  ok   the water's direct highlight takes the key's visibility at every hour (the directional loop only: a lamp keeps 1)
+  ok   the flare takes the disc's share over the eye's horizon
+  ok   at night the sea reflects the moon's disc once, by its direct highlight: the probe's lookup round the moon is held to the sky's, never raised (0 by day: the branch is not taken)
+  ok   the night sea's sheen is at the user's pick (k 0.02 since 6 Dec, WS-191, far water at half), fading over 150 m to 1.5 km from the eye
+  ok   the probe's moon is at the moonlight's own level and colour (the user's pick); ?nightsun=0 keeps the dome's own disc
+  ok   the aurora is in the water's planar mirror: a second sphere of the SAME program (no added shader), in the mirror's sky pass for the one draw
+  ok   the mist's forward peak is the key light's and goes with its disc (by day: the sun's, x 1)
+121 checks, 0 failed
+GATE ATMO: PASS
+[run_gates] 274/507 jobs done · running FMIST 8 s, CLOUD 8 s
+=== FMIST ===
+1. off is identical
+  ok   the mist GLSL off carries no pocket code
+  ok   the mist GLSL off declares the 7 lanes it always did
+  ok   the lanes array off is 28 floats (28)
+  ok   atmo.js: every pocket switch is a ternary whose off arm is what was there (4 sites)
+  ok   clouds.js: every pocket switch is a ternary whose off arm is what was there (13 sites)
+2. on
+  ok   ?fmist=ac turns both techniques on
+  ok   the density and the veil live inside MIST_GLSL, 13 lanes
+  ok   the lanes array on is 52 floats
+  ok   an unknown ?fmist value is off
+3. the map (Jolene)
+  ok   two bakes are bit-identical
+  ok   the map in steps is the one-task map bit for bit, map and contours (4593 yields: every row of every pass)
+  ok   every texel finite, the weights in [0, 1]
+  ok   the open sea holds no pool (mean 0.000 - the sea fog is the F2 layer's)
+  ok   the hollows hold the pool, the ridges do not (floor 0.390, ridge 0.000)
+  info the 512^2 bake took 2991 ms in node (pool mean 0.054, wisp mean 0.047)
+4. the law
+  ok   dry air (rh 0.5): no pocket of any kind
+  ok   the pool burns off with the lagged sun (1.00 > 0.70 > 0.40 > 0.00)
+  ok   a wind that takes the F2 layer takes the pool
+  ok   the wisps fade with the hours since rain (1.000 > 0.687 > 0.368 > 0.050 > 0.000)
+  ok   the first sun on a wet forest still steams (the burn takes the wisps by half)
+  ok   the cloud on the slopes needs a low base and a covered sky
+  ok   an overcast night keeps the ground warm: little radiation fog under it
+  ok   a dry, breezy day long after rain: no pool, no wisps
+5. the GRAPHICS row
+  ok   the row exists: a free reload row, ON by default (the user 10 Nov; the veil is compiled in at the start)
+  ok   no preset names it: the desktop presets stay frozen (GATE GFX), the player turns it on (0 preset keys)
+  ok   it sits in the sky group
+  ok   the stored choice on a cloud preset compiles the cloud-pass march alone (the user 21 Nov; the cards stay behind ?fmist=)
+  ok   nothing stored, no flag: ON - the cloud-pass march (the user 10 Nov: on by default; 21 Nov: the cloud pass)
+  ok   a cloudless preset (laptop): ON - the veil alone (no cloud pass to ride)
+  ok   the clouds stored off: the veil alone
+  ok   the six presets and their clouds rows read (laptop off, potato half, retro half, current half, gamer half, ultra full)
+  ok   a first visit on laptop (clouds off) takes method c (?gfx= c, the welcome c)
+  ok   a first visit on potato (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on retro (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on current (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on gamer (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on ultra (clouds full) takes method a (?gfx= a, the welcome a)
+  ok   the row stored off: off
+37 of 37 checks
+GATE FMIST: PASS
+[run_gates] 279/507 jobs done · running CLOUD 38 s, GE 13 s
+[run_gates] 279/507 jobs done · running CLOUD 68 s, GE 43 s
+[run_gates] 279/507 jobs done · running CLOUD 98 s, GE 73 s
+[run_gates] 279/507 jobs done · running CLOUD 128 s, GE 103 s
+[run_gates] 279/507 jobs done · running CLOUD 158 s, GE 133 s
+[run_gates] 279/507 jobs done · running CLOUD 188 s, GE 163 s
+[run_gates] 279/507 jobs done · running CLOUD 218 s, GE 193 s
+[run_gates] 279/507 jobs done · running CLOUD 248 s, GE 223 s
+[run_gates] 279/507 jobs done · running CLOUD 278 s, GE 253 s
+[run_gates] 279/507 jobs done · running CLOUD 308 s, GE 283 s
+[run_gates] 279/507 jobs done · running CLOUD 338 s, GE 313 s
+[run_gates] 279/507 jobs done · running CLOUD 368 s, GE 343 s
+[run_gates] 279/507 jobs done · running CLOUD 398 s, GE 373 s
+[run_gates] 279/507 jobs done · running CLOUD 428 s, GE 403 s
+[run_gates] 279/507 jobs done · running CLOUD 458 s, GE 433 s
+[run_gates] 279/507 jobs done · running CLOUD 488 s, GE 463 s
+[run_gates] 279/507 jobs done · running CLOUD 518 s, GE 493 s
+[run_gates] 281/507 jobs done · running CLOUD 548 s, STRESS 7 s
+[run_gates] 281/507 jobs done · running CLOUD 578 s, STRESS 37 s
+[run_gates] 282/507 jobs done · running CLOUD 608 s, PILOTCANFLY 15 s
+[run_gates] 282/507 jobs done · running CLOUD 638 s, PILOTCANFLY 45 s
+[run_gates] 282/507 jobs done · running CLOUD 668 s, PILOTCANFLY 75 s
+[run_gates] 282/507 jobs done · running CLOUD 698 s, PILOTCANFLY 105 s
+[run_gates] 284/507 jobs done · running CLOUD 728 s, DEFAULT 9 s
+[run_gates] 285/507 jobs done · running CLOUD 758 s, HONEST 11 s
+[run_gates] 285/507 jobs done · running CLOUD 788 s, HONEST 41 s
+[run_gates] 285/507 jobs done · running CLOUD 818 s, HONEST 71 s
+[run_gates] 286/507 jobs done · running CLOUD 848 s, MASS 6 s
+[run_gates] 287/507 jobs done · running CLOUD 878 s, TREE 9 s
+[run_gates] 288/507 jobs done · running CLOUD 908 s, SKIN 8 s
+[run_gates] 292/507 jobs done · running CLOUD 938 s, WORLDRENDER 19 s
+[run_gates] 296/507 jobs done · running CLOUD 968 s, SCENERY 0 s
+[run_gates] 303/507 jobs done · running CLOUD 998 s, SEATS 2 s
+[run_gates] 304/507 jobs done · running CLOUD 1028 s, TREES 27 s
+[run_gates] 304/507 jobs done · running CLOUD 1058 s, TREES 57 s
+[run_gates] 305/507 jobs done · running CLOUD 1088 s, TREEHIT 21 s
+[run_gates] 305/507 jobs done · running CLOUD 1118 s, TREEHIT 51 s
 
