@@ -1,0 +1,11 @@
+job: deform-noseleg-p
+ref: 3519924c4e8d35a99f51bdc24d2e9100081d49d2
+HEAD (checked out, detached): 3519924c4e8d35a99f51bdc24d2e9100081d49d2
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T13:05:33Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  cd flyDiy && node tools/build.js && for f in scardrop scardrop2; do git show origin/claude/deform-probes-2212:flyDiy/tools/_deform_probe/$f.js > tools/_deform_probe_$f.js; done && sed -i "s#'../_treecrash_lib.js'#'./_treecrash_lib.js'#; s#path.join(__dirname,'..','..')#path.join(__dirname,'..')#" tools/_deform_probe_scardrop.js && echo "### scardrop metal" && node tools/_deform_probe_scardrop.js metal && echo "### scardrop2 metal 3.048" && node tools/_deform_probe_scardrop2.js metal 3.048 && echo "### scardrop2 metal 6" && node tools/_deform_probe_scardrop2.js metal 6 && echo "### _dmg_scar_check.js (last 40 lines, as asked)" && node tools/_dmg_scar_check.js 2>&1 | tail -40
+runner: WORKER-10 (cloud), node only
