@@ -31,9 +31,11 @@
 //      box under the plate - and name no 'gear' in the overflow.
 //    - WS-496: the options' pull knobs, each only with its option - the water rudders' on floats, the tailwheel lock's on the
 //      DC-3-alike, the water dump's on the LS4-alike (its ballast), the emergency extension's on the Risen; none on the Cub;
-//    - WS-497: the console sized (conFit 1) to the C172's cabin - wider than the old 21 cm box, between 12 and 45 cm - and the
-//      old box at its 21 cm when the rows are absent; the flap lever on its top (flapCon 1); a size row (trimS 1.5) grows
-//      the trim wheel by half.
+//    - WS-497: the console sized (conFit 1) to the C172's cabin - its own width, 12-45 cm, or NONE where the seats leave
+//      under 15 cm (A0 22 Dec: no useless strip) - a width set outright (conW) drawn at it, the old box at its 21 cm when the
+//      rows are absent; the flap lever on its top (flapCon 1); a size row (trimS 1.5) grows the trim wheel by half;
+//    - WS-494: the energy kind switched on one card (the Cub as a battery build: no fuel selector; back to fuel: the
+//      selector again), and the garage's energy row builds the cage again after its commit.
 // E. WS-496 - THE OPTIONS' KNOBS FIRE THE KEYS' STEPS (B's rig): the water rudders' knob steps AUTO -> UP, the tailwheel
 //    lock's unlocks, the dump's opens, the emergency extension's blows the gear down (ctl.gearEmg 1, the handle DOWN), the
 //    tow release's fires the step the page lets go of the line on; the linkage carries each knob's reading (wrDown, twFree,
@@ -203,9 +205,10 @@ if (!FAST) {
   const W2 = layers();
   const LB = require('./_load_build.js');
   const ce = console.error, cw = console.warn, clg = console.log;
-  const build = (file, over) => {
+  const build = (file, over, edit) => {
     const doc = JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
     const spec = LB.gameSpec(doc);
+    if (edit) edit(spec);
     if (spec.ref) delete spec.ref;
     console.error = () => {}; console.warn = () => {}; console.log = () => {};
     let r = null, err = null;
@@ -278,14 +281,31 @@ if (!FAST) {
   if (CARDS.floats) {
     const c0 = build(CARDS.floats, { consoleOn: 1 }), A0 = W2.CAGE_CREW && W2.CAGE_CREW.A, k0 = A0 && A0.console ? 2 * A0.console.hw : null;
     check(k0 != null && near(k0, 0.21, 1e-9), 'the C172 with its console, rows absent: the old 21 cm box', k0);
-    const c1 = build(CARDS.floats, { consoleOn: 1, conFit: 1, flapCtl: 0, flapCon: 1 }), A1 = W2.CAGE_CREW && W2.CAGE_CREW.A, C1 = A1 && A1.console;
-    check(!!C1 && 2 * C1.hw >= 0.12 && 2 * C1.hw <= 0.45 && Math.abs(2 * C1.hw - 0.21) > 0.005, 'the console fitted to the cabin (conFit 1): its own width, 12-45 cm', C1 ? (2 * C1.hw).toFixed(3) : 'none');
-    let fy = null;
-    if (c1 && C1) c1.r.scene.traverse(o => { if (fy == null && o.name === 'edCtl_flap') { o.updateWorldMatrix(true, false); fy = new W2.THREE.Vector3().setFromMatrixPosition(o.matrixWorld).y; } });
-    const crew = c1 && c1.r.scene.getObjectByName('cageLayer:crew');
-    let cy = null;
-    if (crew && C1) { crew.updateWorldMatrix(true, false); cy = new W2.THREE.Vector3(0, C1.y, 0).applyMatrix4(crew.matrixWorld).y; }
+    const c1 = build(CARDS.floats, { consoleOn: 1, conFit: 1, flapCtl: 0, flapCon: 1 }), A1 = W2.CAGE_CREW && W2.CAGE_CREW.A, C1 = A1 && A1.console, gap = A1 ? A1.conGap : null;
+    // (fitted: a box of its own width between seats with room; none at all between seats under 15 cm apart - A0 22 Dec)
+    check(gap != null && (gap < 0.15 ? !C1 : (!!C1 && 2 * C1.hw >= 0.12 && 2 * C1.hw <= 0.45 && Math.abs(2 * C1.hw - 0.21) > 0.005)),
+      'the console fitted to the cabin (conFit 1): its own width (12-45 cm), or none where the seats leave under 15 cm', 'gap ' + (gap == null ? '?' : gap.toFixed(3)) + ', box ' + (C1 ? (2 * C1.hw).toFixed(3) : 'none'));
+    const c1w = build(CARDS.floats, { consoleOn: 1, conFit: 1, conW: 0.30 }), A1w = W2.CAGE_CREW && W2.CAGE_CREW.A;
+    check(!!(A1w && A1w.console) && near(2 * A1w.console.hw, 0.30, 1e-9), 'a width set outright (conW 0.30) draws the box at that width, fitted or not', A1w && A1w.console ? (2 * A1w.console.hw).toFixed(3) : 'none');
+    let fy = null, cy = null;
+    if (!C1) console.log('  (no fitted box between these seats: the flap lever on the console is checked on conW 0.30)');
+    const c1f = C1 ? c1 : build(CARDS.floats, { consoleOn: 1, conFit: 1, conW: 0.30, flapCtl: 0, flapCon: 1 });
+    const Cf = C1 || (W2.CAGE_CREW && W2.CAGE_CREW.A && W2.CAGE_CREW.A.console);
+    fy = null;
+    if (c1f && Cf) c1f.r.scene.traverse(o => { if (fy == null && o.name === 'edCtl_flap') { o.updateWorldMatrix(true, false); fy = new W2.THREE.Vector3().setFromMatrixPosition(o.matrixWorld).y; } });
+    const crewF = c1f && c1f.r.scene.getObjectByName('cageLayer:crew');
+    if (crewF && Cf) { crewF.updateWorldMatrix(true, false); cy = new W2.THREE.Vector3(0, Cf.y, 0).applyMatrix4(crewF.matrixWorld).y; }
     check(fy != null && cy != null && Math.abs(fy - (cy + 0.040)) < 0.05, 'the flap lever on the console (flapCon 1): its pin on the box\'s top', fy != null && cy != null ? 'pin ' + fy.toFixed(3) + ', top ' + cy.toFixed(3) : 'flap ' + fy + ', top ' + cy);
+  }
+  // WS-494: THE ENERGY KIND SWITCHED ON ONE CARD (the garage's energy row: the commit writes spec.energy, then the cage
+  // builds again - _cage_energy.js): the Cub as a battery build loses its fuel selector, switched back it has it again
+  {
+    const asPack = build(CARDS.cub, {}, s => { s.energy = Object.assign({}, s.energy || {}, { kind: 'battery' }); });
+    const back = build(CARDS.cub, {}, s => { s.energy = Object.assign({}, s.energy || {}, { kind: 'fuel' }); });
+    check(!!asPack && !!back && asPack.has('edCtl_fuel') === 0 && back.has('edCtl_fuel') === 1, 'the Cub switched to a battery: no fuel selector; switched back to fuel: the selector again',
+      'battery ' + (asPack ? asPack.has('edCtl_fuel') : '?') + ', fuel ' + (back ? back.has('edCtl_fuel') : '?'));
+    const en = R('tools/_cage_energy.js'), iK = en.indexOf("select(B, 'energy',"), hk = iK > 0 ? en.slice(iK, iK + 1400) : '';
+    check(/renderPanel\(\); relayout\(\); commit\(\);[\s\S]{0,400}window\.CAGE_UI\.build\(\)/.test(hk), 'the garage\'s energy row builds the cage again after its commit (the cockpit follows the kind)');
   }
   {
     const size = b => { let o = null; b.r.scene.traverse(q => { if (!o && q.name === 'edCtl_trim') o = q; }); if (!o) return null; const bx = new W2.THREE.Box3().setFromObject(o); return bx.isEmpty() ? null : bx.max.y - bx.min.y; };

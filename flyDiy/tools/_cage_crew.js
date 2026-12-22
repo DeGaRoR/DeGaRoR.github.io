@@ -1133,11 +1133,11 @@ function buildThrottleDash(g0, A, P, sx) {
 function consoleDims(A, P, seats) {
   const W0 = 0.21, z00 = A.zBack + 0.04, L0 = Math.min(A.zDash - 0.02, z00 + 0.85) - z00, H0 = 0.26;
   const fit = !!Math.round(+P.conFit || 0);
-  let w = W0, h = H0, z0 = z00, L = L0;
+  let w = W0, h = H0, z0 = z00, L = L0, gap = null;
   if (fit) {
     const pl = (seats || []).find(s2 => s2.pilot), fr = pl ? (seats || []).filter(s2 => s2 !== pl && Math.abs(s2.zBack - pl.zBack) < 0.15 && Math.sign(s2.x || 0) !== Math.sign(pl.x || 0)) : [];
     const inner = s2 => Math.abs(+s2.x || 0) - (+s2.hw || 0.23);
-    if (pl && fr.length) w = Math.max(0.12, Math.min(0.45, inner(pl) + inner(fr[0]) - 0.06));
+    if (pl && fr.length) { gap = inner(pl) + inner(fr[0]); w = Math.max(0.12, Math.min(0.45, gap - 0.06)); }
     const zm = (z00 + z00 + L0) / 2, yF = A.floorAt(zm), squab = pl && isFinite(pl.panY) ? pl.panY : yF + 0.30;
     if (A.dashLip != null && isFinite(A.dashLip)) h = Math.max(0.10, Math.min(0.60, squab + 0.55 * (A.dashLip - squab) - yF));
     z0 = pl && isFinite(pl.zBack) ? pl.zBack : A.zBack;
@@ -1149,7 +1149,10 @@ function consoleDims(A, P, seats) {
   z0 += +P.conZ || 0;
   const sized = fit || +P.conW > 0 || +P.conH > 0 || +P.conL > 0 || !!(+P.conZ);
   if (!sized) return { w: W0, h: H0, z0: z00, z1: Math.min(A.zDash - 0.02, z00 + 0.85), sized };   // (the old numbers, exactly)
-  return { w, h, z0, z1: z0 + L, sized };
+  // (A0 22 Dec: fitted between seats that nearly touch - a gap under 15 cm - the box would be a useless strip in the
+  //  cushions: the fit leaves it OFF; a width set outright still draws it)
+  const off = fit && gap != null && gap < 0.15 && !(+P.conW > 0);
+  return { w, h, z0, z1: z0 + L, sized, gap, off };
 }
 function buildConsole(g0, A, P, cx, withQuadrant, box, seats) {
   const CD = consoleDims(A, P, seats);
@@ -1161,6 +1164,8 @@ function buildConsole(g0, A, P, cx, withQuadrant, box, seats) {
   const chw = CD.sized ? CD.w / 2 : 0.105, i1 = CD.sized ? chw - 0.020 : 0.085, i2 = CD.sized ? chw - 0.027 : 0.078,
         i3 = CD.sized ? chw - 0.030 : 0.075, i4 = CD.sized ? chw - 0.010 : 0.095, i3b = CD.sized ? i3 - 0.015 : 0.060;
   const zTop = CD.sized ? Math.min(0.20, 0.25 * (z1 - z0)) : 0.20;
+  A.conGap = CD.gap != null ? CD.gap : null;              // (the seats' gap the fit read, for the gate)
+  if (CD.off) box = false;                                // (fitted between seats with no room: no box, the quadrant floats as without one)
   if (box) A.console = { cx, y: yF + h + 0.004, z0, z1, hw: chw };
   if (box) {
     const KC = window.GEAR_KIT;
@@ -3771,7 +3776,7 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
   // through the pilot's lap. A console throttle without the box floats on
   // its own small mount, which buildConsole has handled since 2026-08-19.
   const boxWanted = sbs && !!(+P.consoleOn);
-  A.console = null;                                     // WS-497: the box's top, for the controls that stand on it
+  A.console = null; A.conGap = null;                    // WS-497: the box's top, for the controls that stand on it
   let consoleThr = null;
   if (boxWanted || thrMode === 2) {
     // sbs: between the seats. Otherwise on the throttle-hand side —
