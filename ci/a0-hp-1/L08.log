@@ -1,0 +1,105 @@
+[run_gates] 0/14 jobs done · running DMGNOSEOVER 30 s, NACELLE 30 s
+=== NACELLE ===
+A. THE SPEC
+  ok   A the row writes fuselage.hang (true); none without it
+  ok   A the mast's station and chord ride along (0.7, 0.4) and the drawn mast is measured (hangX 1.4203 - 1.8963)
+  ok   A gone under a low wing and when off; clamped on a parasol (0.95, 0.1), a backwards hangX dropped
+B. THE FRAME
+  ok   B high wing: the mast (16 nodes, 0.925 m, 0.214 m chord) - its head tied to the hub's 8 root nodes and in the rod's cluster, its foot on the keel corners
+  ok   B high wing: no other tie from the wing to the cabin's rings (0), no cabane (0), nothing degenerate
+  ok   B high wing: the mast weighs 2.22 kg (2.4 kg/m); the aeroplane 166.1 kg (171.7 on the cabin)
+  ok   B high wing: the mast where the drawn one stands (1.67 - 1.884 m), the wheel under its chord (1.837), its 8 members all on the mast
+  ok   B parasol: the mast (20 nodes, 1.246 m, 0.214 m chord) - its head tied to the hub's 8 root nodes and in the rod's cluster, its foot on the keel corners
+  ok   B parasol: no other tie from the wing to the cabin's rings (0), no cabane (0), nothing degenerate
+  ok   B parasol: the mast weighs 2.99 kg (2.4 kg/m); the aeroplane 167.3 kg (171.9 on the cabin)
+  ok   B parasol: the mast where the drawn one stands (1.67 - 1.884 m), the wheel under its chord (1.837), its 8 members all on the mast
+B2. THE KEEL BEAM
+  ok   B2 the keel beam from the nose's ring to the mast's front (0 - 1.67 m, 2 stations, 2.00 kg), every station on its ring's bottom corners, its end on the mast's foot
+  ok   B2 none without the hanging nacelle
+  ok   B2 the twin keel: two tubes (2 stations a side, 0 - 1.67 m, 1.67 kg), each station on its ring's corners on its side and laddered across, both ends on the mast
+  ok   B2 the twin keel's tubes straight (stations within 0 m of the line; 0.126 m of rake nose to mast, the rings' own sill)
+  ok   B2 the twin and the single beam are the row's two answers
+C. THE AEROPLANE STANDS
+  ok   C high wing: parked 8 s it settles (fastest node 0.156 m/s); the hub held, 2 g more: the nose's keel moves 20.5 mm
+  ok   C parasol: parked 8 s it settles (fastest node 0.231 m/s); the hub held, 2 g more: the nose's keel moves 19.9 mm
+D. THE DRAWING
+  ok   D the pusher on the mast's back face (8.3 mm), the wheel at its middle and the row's offset, under its chord (-60.0 mm, the chord 214); a cabin 0.2 m shorter leaves the mast where it stands (0.0 mm)
+  ok   D the sunk wheel's square cut leaves the rod over it whole (0 rod faces below the rod)
+  ok   D the keel beam drawn straight and level (2 stations) from the cabin's first floor station (3.23 m; its floor 0.081 m under the beam) to the mast's foot (1.56 m, 0.04 into it)
+  ok   D the twin keel drawn: two tubes 0.49 m apart at the window's sill (-0.149 m), straight from the nose (3.376 m) to the mast's front (1.56 m)
+  ok   D high wing: the mast drawn from the wheel's fork (-0.227 m, 0.2 over the keel) up into the wing (0.532), no roof to cut (0)
+  ok   D parasol: the mast drawn (-0.227 to 0.882 m), no cabane strut (null)
+  ok   D without the row: no mast, no cut, the parasol's cabane drawn (8 members)
+GATE NACELLE: PASS
+=== DMGNOSEOVER ===
+1. THE ALLOWANCE BY SURFACE (the user: 10 cm on grass and trees, 1 cm over hard ground)
+  ok    GRASS (0): 10 cm (want 10)
+  ok    ROCK (1): 1 cm (want 1)
+  ok    SCREE (2): 5 cm (want 5)
+  ok    FOREST_FLOOR (3): 10 cm (want 10)
+  ok    WATER (4): 0 cm (want 0)
+  ok    PAVED (5): 1 cm (want 1)
+  ok    GRAVEL (6): 5 cm (want 5)
+  ok    SAND (7): 10 cm (want 10)
+  ok    no surface known: the soft default 10 cm
+2. PARKED (10 s, brakes on, idle)
+  ok    cub home: no strike, no nose contact, not damaged - the disc 0.24 m clear (surface 0, allowance 10 cm)
+  ok    cub flat: no strike, no nose contact, not damaged - the disc 0.24 m clear (surface 0, allowance 10 cm)
+  ok    stol home: no strike, no nose contact, not damaged - the disc 0.59 m clear (surface 0, allowance 10 cm)
+  ok    stol flat: no strike, no nose contact, not damaged - the disc 0.59 m clear (surface 0, allowance 10 cm)
+  ok    metal home: no strike, no nose contact, not damaged - the disc 0.22 m clear (surface 0, allowance 10 cm)
+  ok    metal flat: no strike, no nose contact, not damaged - the disc 0.22 m clear (surface 0, allowance 10 cm)
+  ok    jodel home: no strike, no nose contact, not damaged - the disc 0.19 m clear (surface 0, allowance 10 cm)
+  ok    jodel flat: no strike, no nose contact, not damaged - the disc 0.19 m clear (surface 0, allowance 10 cm)
+3. THE HELD BRAKE (the user's repro: idle, full brake held to the stop, the stick neutral)
+  cub flat 12 m/s: pitch 7.22 -> min -87.99 deg, past 12 deg below parked at 4.80 s; strike stoppage; noseAt prop @5.05 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    cub flat 12 m/s: it noses over
+  ok    cub flat 12 m/s: the propeller strikes
+  ok    cub flat 12 m/s: DMG.noseAt names the prop before the nose is fully down (0.25 s after the pitch passed 12 deg below parked)
+  ok    cub flat 12 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    cub flat 12 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    cub flat 12 m/s: a nose contact at or before the strike (noseAt prop @5.05, propAt @5.13)
+  cub home 12 m/s: pitch 7.22 -> min -87.99 deg, past 12 deg below parked at 4.80 s; strike stoppage; noseAt prop @5.05 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    cub home 12 m/s: it noses over
+  ok    cub home 12 m/s: the propeller strikes
+  ok    cub home 12 m/s: DMG.noseAt names the prop before the nose is fully down (0.25 s after the pitch passed 12 deg below parked)
+  ok    cub home 12 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    cub home 12 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    cub home 12 m/s: a nose contact at or before the strike (noseAt prop @5.05, propAt @5.13)
+  cub flat 18 m/s: pitch 7.22 -> min -88.65 deg, past 12 deg below parked at 4.68 s; strike stoppage; noseAt prop @4.93 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    cub flat 18 m/s: it noses over
+  ok    cub flat 18 m/s: the propeller strikes
+  ok    cub flat 18 m/s: DMG.noseAt names the prop before the nose is fully down (0.25 s after the pitch passed 12 deg below parked)
+  ok    cub flat 18 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    cub flat 18 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    cub flat 18 m/s: a nose contact at or before the strike (noseAt prop @4.93, propAt @5.03)
+  stol flat 12 m/s: pitch 9.88 -> min -89.51 deg, past 12 deg below parked at 5.03 s; strike stoppage; noseAt prop @5.80 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    stol flat 12 m/s: it noses over
+  ok    stol flat 12 m/s: the propeller strikes
+  ok    stol flat 12 m/s: DMG.noseAt names the prop before the nose is fully down (0.77 s after the pitch passed 12 deg below parked)
+  ok    stol flat 12 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    stol flat 12 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    stol flat 12 m/s: a nose contact at or before the strike (noseAt prop @5.80, propAt @5.87)
+  stol home 18 m/s: pitch 9.88 -> min -89.63 deg, past 12 deg below parked at 4.63 s; strike stoppage; noseAt prop @5.35 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    stol home 18 m/s: it noses over
+  ok    stol home 18 m/s: the propeller strikes
+  ok    stol home 18 m/s: DMG.noseAt names the prop before the nose is fully down (0.72 s after the pitch passed 12 deg below parked)
+  ok    stol home 18 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    stol home 18 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    stol home 18 m/s: a nose contact at or before the strike (noseAt prop @5.35, propAt @5.43)
+4. THE NEGATIVES
+  REPORT cub flat 18 m/s, brake 1 (taildragger, stick back): pitch 7.22 -> min -51.82 deg, past 12 deg below parked at 8.13 s; strike stoppage; noseAt prop @8.40 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"} - margin above the tip point -47.04 deg
+  REPORT cub flat 18 m/s, brake 0.8 (taildragger, stick back): pitch 7.22 -> min 6.59 deg; strike -; noseAt -; structural {"damaged":false,"why":null} - margin above the tip point 11.37 deg
+  REPORT cub flat 15 m/s, brake 1 (taildragger, stick back): pitch 7.22 -> min -60.25 deg, past 12 deg below parked at 6.28 s; strike stoppage; noseAt prop @6.57 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"} - margin above the tip point -55.47 deg
+  cub flat 18 m/s at 0.8 brake (taildragger, stick back): pitch 7.22 -> min 6.59 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    cub flat 18 m/s at 0.8 brake (taildragger, stick back): no strike, no nose contact, not damaged
+  ok    cub flat 18 m/s at 0.8 brake (taildragger, stick back): clear of the tip point by 11.37 deg (at least 6)
+  stol flat 18 m/s (taildragger, stick back): pitch 9.88 -> min 9.14 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    stol flat 18 m/s (taildragger, stick back): no strike, no nose contact, not damaged
+  metal flat 18 m/s (the 172 on its nosewheel): pitch 1.12 -> min -0.38 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    metal flat 18 m/s (the 172 on its nosewheel): no strike, no nose contact, not damaged
+  metal home 12 m/s (the 172 on its nosewheel): pitch 1.12 -> min -0.40 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    metal home 12 m/s (the 172 on its nosewheel): no strike, no nose contact, not damaged
+  52/52 checks
+GATE DMGNOSEOVER: PASS
+[run_gates] 2/14 jobs done · running HYDROTRIM 10 s, ROUGHWHEEL 1 s

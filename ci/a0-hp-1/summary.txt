@@ -17,6 +17,7 @@ LINE 06 exit 0, 63 s | 14 GATE lines, 0 FAIL
 LINE 07/27 start 02:34:13, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSTFX,STRESS,BACKGUARD,BAY,BLUEPRINT,HYDRODYN,ECON,BIOME,CLIMATE,CREWLOAD,FIN,ENGMESH,BATTPLACE,CLIP
 LINE 02 rerun 02:34:13 exit 0 | HEAD checked (the first try said WRONG HEAD because this runner's own per-line result commits had moved HEAD on top of the ref, only ci/ differing; HEAD put back on a295de805, result pushes no longer move it; first try kept in L02_first_wrong.log)
 LINE 07 exit 0, 151 s | 14 GATE lines, 0 FAIL
+LINE 08/27 start 02:36:47, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PANELGEAR,HEADING,MATLIB,TUTORWALK,MUDLADDER,GEOPARITY,IMPHOLD,WEARPRICE,BUGBATCH,ROUGHWHEEL,HONESTY,HYDROTRIM,DMGNOSEOVER,NACELLE
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 04: GATE BOOT: PASS
@@ -76,20 +77,20 @@ LINE 07 exit 0, 151 s | 14 GATE lines, 0 FAIL
   ENGMESH          PASS       line 07: GATE ENGMESH: PASS
   BATTPLACE        PASS       line 07: GATE BATTPLACE: PASS
   CLIP             PASS       line 07: GATE CLIP: PASS
-  PANELGEAR        NOT RUN YET (line 08)
-  HEADING          NOT RUN YET (line 08)
-  MATLIB           NOT RUN YET (line 08)
-  TUTORWALK        NOT RUN YET (line 08)
-  MUDLADDER        NOT RUN YET (line 08)
-  GEOPARITY        NOT RUN YET (line 08)
-  IMPHOLD          NOT RUN YET (line 08)
-  WEARPRICE        NOT RUN YET (line 08)
-  BUGBATCH         NOT RUN YET (line 08)
-  ROUGHWHEEL       NOT RUN YET (line 08)
-  HONESTY          NOT RUN YET (line 08)
-  HYDROTRIM        NOT RUN YET (line 08)
-  DMGNOSEOVER      NOT RUN YET (line 08)
-  NACELLE          NOT RUN YET (line 08)
+  PANELGEAR        RUNNING    (line 08)
+  HEADING          RUNNING    (line 08)
+  MATLIB           RUNNING    (line 08)
+  TUTORWALK        RUNNING    (line 08)
+  MUDLADDER        RUNNING    (line 08)
+  GEOPARITY        RUNNING    (line 08)
+  IMPHOLD          RUNNING    (line 08)
+  WEARPRICE        RUNNING    (line 08)
+  BUGBATCH         RUNNING    (line 08)
+  ROUGHWHEEL       RUNNING    (line 08)
+  HONESTY          RUNNING    (line 08)
+  HYDROTRIM        RUNNING    (line 08)
+  DMGNOSEOVER      RUNNING    (line 08)
+  NACELLE          RUNNING    (line 08)
   PHYSPAGES        NOT RUN YET (line 09)
   SLOPE            NOT RUN YET (line 09)
   PETRELTRIM       NOT RUN YET (line 09)
