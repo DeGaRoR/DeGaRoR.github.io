@@ -19,5 +19,6 @@ JOINPARITY: FAIL  (GATE JOINPARITY: 4 FAIL)
 BY NAME (numbers as #), each gate red on the branch against origin/master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302: rows on both / only on the branch / only on master
   ARCHETYPES: master FAIL; rows on both 4 / only on the branch 0 / only on master 0
   DERIVED: master FAIL; rows on both 1 / only on the branch 0 / only on master 0
+  NOTE (master side): DERIVED shard 8/18 is NO VERDICT: "[spawn error] ETIMEDOUT after 1800000 ms" then "(exit code null)", no GATE line (master/run.log lines 545-548). Master's DERIVED verdict FAIL comes from shard 17/18's own GATE line; the DERIVED by-name counts compare the branch with master's 17 shards that printed (shard 8's 42 aeroplanes are unknown on master).
   JOINPARITY: master FAIL; rows on both 3 / only on the branch 1 / only on master 0
       only on the branch: FAIL no tool flies a validated build raw: _angledleg_check.js
