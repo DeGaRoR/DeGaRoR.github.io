@@ -1,12 +1,11 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T20:07:57Z (UTC)
+- updated: 2026-12-22T20:08:41Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
-- reds-dsim-bis-2 (from * A0 REDS, 903e53373 claude/reds-bis): bisect round 2 (GOODS c2d1b7081 46388ff18 d7e181f4e, BAD 37dd63efe = hotfix 166): c2d1b7081 and 46388ff18 probe red, d7e181f4e good, so stage 1 first bad a89495fec (train L31c: merge origin/claude/ready/pilot1-circuit); stage 2 bisecting inside that merge (~3 steps); running HERE since 18:07Z in its own worktree (no helper was awake). out: claude/ci-results-reds-dsim-bis-2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 - planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): batch 1 (stopped by an out-of-memory kill at 17:33Z) gave STOL, GEN (4 shards), UISMOKE PASS; batch 2, the other 10 gates, running HERE since 18:07Z. out: claude/ci-results-planes-ws518-b1 Then batch 3 (the card round's 64 other gates) runs HERE after a3.
 - cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. RUNNING on the baron-1 helper since ~19:3xZ (5 of 85 jobs at 19:35Z). out: claude/ci-results-cards-m3a
@@ -18,6 +17,7 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- reds-dsim-bis-2 (from * A0 REDS, 903e53373): END 0. Good end d7e181f4e (c2d1b7081 and 46388ff18 probe red). Stage 1 first bad a89495fec (train L31c: merge pilot1-circuit). Stage 2 FIRST BAD 192baadaf (G3914 PILOT-1 P2-P4 WIP: the circuit of the rules, one knob (A.p3); parent fcb917531 good). At 192baadaf only mosquito_3's spiral row is red; at BAD 37dd63efe cub's spiral row is red too (it came later). out: claude/ci-results-reds-dsim-bis-2
 - reds-ws189-k2p (from * A0 REDS, a8090904a, built): END 0. V7 K2.0 P1 from the probe copy: FAIL on all five drifts (7-9 FAIL rows each: a node through the float's flank goes out; bow / beam roll up to 90 deg, no hull node climbs onto the deck, the lower wing not lifted, it bumps); wall 1.46 m/s into / off. out: claude/ci-results-reds-ws189-k2p
 - rg-snow-1 (from * World · rocks & ground; baron-1 helper): DONE. A 1e5ac706a: 19 PASS / 3 FAIL (DMGSCAR 2 of 111, FRAMECOST 15, GROUNDLIB 3). B master b9fafbf67, A's reds only: DMGSCAR FAIL (2 of 111), FRAMECOST FAIL (15), GROUNDLIB PASS. So only GROUNDLIB is red on A alone. out: claude/ci-results-rg-snow-1
 - ninefl-4 (from * Pilot, 086f9be7e, built; heads-1 helper): DONE, 18 PASS / 4 FAIL / 1 CUT by rows (gates and shards). FAIL: WS109 shard 1 (6: c172 HOME student rejected take-off; jodel w4 capsized), STOL ("a shorter lift-off run (126.6 vs 105.5 m)"), TOUR shards 0 (2) and 2 (1); CUT: TOUR shard 1 at its 3600 s timeout. PILOT, NINESTRIPS (10 shards), APSIMTIME PASS. pilot_trace output in flyDiy/ci/ninefl-4/. out: claude/ci-results-ninefl-4
