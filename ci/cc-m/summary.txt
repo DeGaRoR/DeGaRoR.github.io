@@ -1,10 +1,14 @@
-DONE 2026-12-22T06:23:32Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+cc-m: master 28eb53644 + build 4d970a251712 (= master's committed build). DONE 06:23Z, run_gates exit 1.
+BETA SKIPPED-BROWSER (taken out of the list: GATE BETA spawns tools/plane_shot.js -> headless Chromium; this worker is node only)
+NOTE: an OOM kill at 05:19Z (a 7 GB node) killed INSTANT; ROUNDTRIP was cut at the runner's 1800 s. Both re-run ALONE: see rerun/summary.txt.
+NOTE: JOINPARITY's own verdict line reads 'GATE JOINPARITY: 3 FAIL'.
+
 BUILD PASS
 SAVE PASS
 COMMITHYGIENE PASS
 PLANELISTS PASS
 SPECFIX PASS
-JOINPARITY NO VERDICT (missing GATE line) | first failing line: FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+JOINPARITY FAIL | first failing line: FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
   FAIL rows (3), word for word:
     FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
     FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
@@ -30,19 +34,11 @@ WIPLINE PASS
 DESIGNCHECK FAIL | first failing line: FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
   FAIL rows (1), word for word:
     FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
-INSTANT NO VERDICT (missing GATE line)
+INSTANT NO VERDICT (killed (exit code null, no GATE line))
 FLEET PASS
 PRICE PASS
 HONESTY PASS
 FLOATSCLASSIC PASS
 GEN PASS [4 shards: PASS PASS PASS PASS]
 
-TOTALS: 27 PASS, 1 FAIL, 3 NO VERDICT, 0 SKIPPED (of 31)
-
-Log section lines:
-### WORKER-10: BETA removed from the list: GATE BETA spawns tools/plane_shot.js (headless Chromium) - a browser gate, SKIPPED-BROWSER on this node-only worker. Everything else word for word.
-### cd flyDiy && node tools/build.js
-### build exit 0
-### node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=BUILD,SAVE,COMMITHYGIENE,PLANELISTS,SPECFIX,JOINPARITY,GARAGEFIRST,UISMOKE,PLAYER,ROUNDTRIP,CANDIDATES,SAILPLANE,SKIS,SKISFLY,STOL,DRAFTING,LIVERYFRAME,LIVERYSET,ENERGYBASE,PARTS,REFBLOCK,GARAGEBUGS,EDBUGS,WIPLINE,DESIGNCHECK,INSTANT,FLEET,PRICE,HONESTY,FLOATSCLASSIC,GEN
-### run_gates exit 1
-### command exit 0
+TOTALS: 27 PASS, 2 FAIL, 2 NO VERDICT, 0 SKIPPED (of 31)
