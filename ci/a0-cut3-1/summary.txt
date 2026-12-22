@@ -1,21 +1,21 @@
-RUNNING a0-cut3-1: L03 of L26 started 2026-12-22T15:52:54Z
-counts: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 105 of 123
+RUNNING a0-cut3-1: L04 of L26 started 2026-12-22T15:52:56Z
+counts: PASS 14 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 91 of 123
 
 == one row per gate (verdict from its own GATE line):
-  BOOT             | (not run yet, line 4)
-  TREEPACKJS       | (not run yet, line 4)
-  HANGARVIEW       | (not run yet, line 4)
-  BEACON           | (not run yet, line 4)
-  GARAGEFIRST      | (not run yet, line 4)
-  REFBLOCK         | (not run yet, line 4)
-  SCENES           | (not run yet, line 4)
-  RAIN             | (not run yet, line 4)
-  ENGINEDIALS      | (not run yet, line 4)
-  ROUTES           | (not run yet, line 4)
-  PILOTS           | (not run yet, line 4)
-  ROADLOD          | (not run yet, line 4)
-  REF              | (not run yet, line 4)
-  GEAR             | (not run yet, line 4)
+  BOOT             | PASS   [L04.log]
+  TREEPACKJS       | PASS   [L04.log]
+  HANGARVIEW       | PASS   [L04.log]
+  BEACON           | PASS   [L04.log]
+  GARAGEFIRST      | PASS   [L04.log]
+  REFBLOCK         | PASS   [L04.log]
+  SCENES           | PASS   [L04.log]
+  RAIN             | PASS   [L04.log]
+  ENGINEDIALS      | PASS   [L04.log]
+  ROUTES           | PASS   [L04.log]
+  PILOTS           | PASS   [L04.log]
+  ROADLOD          | PASS   [L04.log]
+  REF              | PASS   [L04.log]
+  GEAR             | PASS   [L04.log]
   TARR             | (not run yet, line 5)
   BOOMBOX          | (not run yet, line 5)
   UILAYER          | (not run yet, line 5)
