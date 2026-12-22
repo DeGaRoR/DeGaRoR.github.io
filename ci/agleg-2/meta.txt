@@ -1,0 +1,8 @@
+job: agleg-2 (A0 Integration, the A0 angled-leg fork, WS-482: the user's Petrel angled leg; moved off the box for a card hold)
+ref: 165b22a63963712c479d1e1eaea7cb49d232def0 (claude/a0-angled-leg, built: no build) in /workspace/wt; master: 28eb53644d1633992c9a4fd50a2f758dd4221a6e (origin/master, built) in /workspace/wtfix, for the reds only, logs under master/
+cmd (from flyDiy, capped at 4 h outside): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=<list>
+a gate whose section shows a killed child or has no GATE line runs once more alone (--jobs=1): L01_rerun_<GATE>.log (and master/ the same)
+start: 2026-12-22T06:48:02Z
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD 165b22a63963712c479d1e1eaea7cb49d232def0, checked (/workspace/wt)
+out-agleg-2: memory kills during the line: 0

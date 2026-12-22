@@ -1,0 +1,56 @@
+agleg-2: the branch in (08:31:56); the reds on master next
+agleg-2 (A0 Integration): ref 165b22a63963712c479d1e1eaea7cb49d232def0 (claude/a0-angled-leg, built, no build); one line from flyDiy/ (lines.txt); the reds again on origin/master under master/
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
+
+L01 ANGLEDLEG      PASS
+L01 GEAR           PASS
+L01 RETRACT        PASS
+L01 HINGE          PASS
+L01 BENCH          PASS
+L01 PLANELISTS     PASS
+L01 DMGNOSEOVER    PASS
+L01 DMGGEAR        FAIL
+L01 GEARFALL       PASS
+L01 JOIN           PASS
+L01 DESIGN         PASS
+L01 DESIGNCHECK    FAIL
+L01 SPECFIX        PASS
+L01 WILGAGEAR      PASS
+L01 PANELGEAR      PASS
+L01 PETRELTRIM     PASS
+L01 SEAPLANE       PASS
+L01 DRYHULL        PASS
+L01 TAILWHEEL      FAIL (1)
+L01 HULL           PASS
+L01 STOL           PASS
+L01 ACCEPT         PASS
+L01 CERTGATES      PASS
+L01 DMGCERT        PASS
+L01 INSTANT        FAIL (4 row(s) differ)
+L01 INSTANTREL     PASS / PASS / PASS
+
+== L01.log: ===== LINE 1/1 2026-12-22T06:48:13Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ANGLEDLEG,GEAR,RETRACT,HINGE,BENCH,PLANELISTS,DMGNOSEOVER,DMGGEAR,GEARFAL -> ===== EXIT 1 2026-12-22T08:31:56Z
+  DMGGEAR FAIL rows, word for word:
+        FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+        FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+        FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+        FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+        FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+        FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+  DESIGNCHECK FAIL rows, word for word:
+        FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  TAILWHEEL FAIL rows, word for word:
+        FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+
+FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:
+  TAILWHEEL:
+      FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+  DMGGEAR:
+      FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+      FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+      FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+      FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+  DESIGNCHECK:
+      FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
