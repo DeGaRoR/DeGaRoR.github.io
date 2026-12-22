@@ -26,7 +26,7 @@ const WANT = opt('builds', 'cub,dc3,cessna,pc6').split(',');
 const SHD = require('./_shard.js');
 const ALL = argv.includes('--all'), MAX = +opt('max', 400);
 const ONLY = opt('only', null) ? opt('only').split(',') : null;
-const DEFAULT_ROWS = ['gearRetract', 'gearFold', 'gearTri', 'paxWinN', 'gearType', 'gearFloats', 'dial'];
+const DEFAULT_ROWS = ['gearRetract', 'gearFold', 'gearTri', 'paxWinN', 'gearType', 'gearFloats', 'lever', 'lightSw', 'dial'];
 const log = s => console.log('  ' + s);
 const SETTLE = +opt('settle', 1500);
 const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), 'utf8').match(/const FP = `([\s\S]*?)`;\n/)[1];
@@ -69,6 +69,8 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
                  e.previousElementSibling.tagName === 'BUTTON' && e.nextElementSibling.tagName === 'BUTTON') { if (vis(e)) out.push({ k, kind: 'step' }); }
       }
       // the instruments' list (_cage_panel.js: a dial's box commits through CAGE_UI.buildPick): one pseudo-row
+      // the gear lever clicked in the shed (app.js edSwitchClick: gearPos 0 / 1, CAGE_UI.buildPick): one pseudo-row
+      if (U.P && +U.P.gearRetract && U.buildPick) out.push({ k: 'lever', kind: 'lever' });
       if (W.CAGE_PANEL && W.CAGE_PANEL.panel) { try { W.CAGE_PANEL.panel(); } catch (e) {} if (dialBox()) out.push({ k: 'dial', kind: 'dial' }); }
       return out;
     };
@@ -83,9 +85,11 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     // one pick, the player's way; returns a function that picks it back
     const pickOnce = r => {
       const e = D.getElementById('p_' + r.k);
-      if (r.kind !== 'dial' && !vis(e)) return null;
+      if (r.kind !== 'dial' && r.kind !== 'lever' && !vis(e)) return null;
       if (r.kind === 'select') { const i0 = e.selectedIndex, n = e.options.length; e.selectedIndex = (i0 + 1) % n; e.dispatchEvent(new Ev('change'));
         return () => { const e2 = D.getElementById('p_' + r.k); if (!e2) return; e2.selectedIndex = i0; e2.dispatchEvent(new Ev('change')); }; }
+      if (r.kind === 'lever') { const P0 = U.P, g0 = P0.gearPos; const flip = () => { P0.gearPos = +P0.gearPos > 0.5 ? 0 : 1; if (U.syncSliders) U.syncSliders(); U.buildPick(); };
+        flip(); return () => { P0.gearPos = g0; if (U.syncSliders) U.syncSliders(); U.buildPick(); }; }
       if (r.kind === 'dial') { const c = dialBox(); if (!c) return null; const name = c.parentElement.firstChild.textContent; c.click();
         return () => { const c2 = dialBox(name); if (c2) c2.click(); }; }
       if (r.kind === 'check') { e.click(); return () => { const e2 = D.getElementById('p_' + r.k); if (e2) e2.click(); }; }

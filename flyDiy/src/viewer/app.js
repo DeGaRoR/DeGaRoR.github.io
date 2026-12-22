@@ -10253,6 +10253,9 @@
   // answer from the one state, exactly as the flight's click does through
   // cockpit.js. The master, the alternator and the key have no state in the
   // shed (no bus, no engine) and stay parts.
+  // EDIT-LOCAL (22 Dec 2026): a switch or the gear lever clicked in the shed is one row set once - a pick, built as a
+  // release (CAGE_UI.buildPick: the layers that read the row and what they feed; whole when it cannot say the same)
+  const edPickBuild = () => { const U = window.CAGE_UI; if (U.buildPick) U.buildPick(); else U.build(); };
   const edSwitchClick = hit => {
     if (!edEye || !hit || !hit.name || !window.CAGE_UI || !window.CAGE_UI.P) return false;
     // GEAR-LEVER: the gear selector in the shed throws the gear's preview (the retraction's `gearPos` row: the units, the
@@ -10260,7 +10263,7 @@
     if ((hit.name === 'edGauge_gear' || hit.name === 'edSwitch_gear') && 'gearPos' in window.CAGE_UI.P) {
       const PG2 = window.CAGE_UI.P; PG2.gearPos = +PG2.gearPos > 0.5 ? 0 : 1;
       if (typeof window.CAGE_UI.syncSliders === 'function') try { window.CAGE_UI.syncSliders(); } catch (e2) {}
-      window.CAGE_UI.build();
+      edPickBuild();
       return true;
     }
     const m = /^(?:edGauge_sw_|edSwitch_)([A-Za-z0-9]+)$/.exec(hit.name);
@@ -10276,7 +10279,7 @@
     const knob = /^(flood|instr|pedal|pax)$/.test(k);
     P[row] = knob ? ((Math.round(v * 4) + 1) % 5) / 4 : (v > 0.5 ? 0 : 1);
     if (typeof window.CAGE_UI.syncSliders === 'function') try { window.CAGE_UI.syncSliders(); } catch (e2) {}
-    window.CAGE_UI.build();
+    edPickBuild();
     return true;
   };
   // THE BOOMBOX (G1711, SND-BOOMBOX): the shed's radio answers a click like a light switch does - boombox.js casts the
