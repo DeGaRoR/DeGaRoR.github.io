@@ -123,7 +123,7 @@ TAXICLEAR FAIL  shards: 0/4 FAIL, 1/4 FAIL, 2/4 FAIL, 3/4 PASS
 ## line 11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL
 GAUGECULL PASS  [GATE GAUGECULL: PASS]
 ## line 12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
-   (not run yet)
+CABINFAR PASS  [GATE CABINFAR: PASS]
 ## line 13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
    (not run yet)
 ## line 14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
@@ -135,4 +135,4 @@ GAUGECULL PASS  [GATE GAUGECULL: PASS]
 ## line 17: for n in 97 107 58 113 102 57 13 24; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; d
    (not run yet)
 
-COUNTS: 69 PASS / 8 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER / 0 SKIPPED-TIMING
+COUNTS: 70 PASS / 8 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER / 0 SKIPPED-TIMING
