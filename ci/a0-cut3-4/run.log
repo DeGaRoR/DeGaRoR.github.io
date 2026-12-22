@@ -5540,3 +5540,18 @@ total            454.7 s
 BATTERY: PASS
 ##### END LINE 17 exit 0 2026-12-22T22:08:00Z
 ##### LINE 18/25 2026-12-22T22:08:00Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
+=== STRIPINC ===
+GATE STRIPINC - build 96f62a2b669a; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+  a strip's length (w2): incremental yes, 3 of 27 strips stood in 14360 ms; the full repaint 55716 ms; 27 of 27 strips the same
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 17697 ms; the full repaint 51161 ms; 27 of 27 strips the same
+GATE STRIPINC: PASS
+
+──────── summary ────────
+STRIPINC  PASS   581.8 s
+total            581.8 s
+
+BATTERY: PASS
+##### END LINE 18 exit 0 2026-12-22T22:17:42Z
+##### LINE 19/25 2026-12-22T22:17:42Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT

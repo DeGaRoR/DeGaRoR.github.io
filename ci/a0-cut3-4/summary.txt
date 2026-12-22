@@ -1,4 +1,4 @@
-RUNNING a0-cut3-4: 17 of 25 lines done; now: ##### LINE 18/25 2026-12-22T22:08:00Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
+RUNNING a0-cut3-4: 18 of 25 lines done; now: ##### LINE 19/25 2026-12-22T22:17:42Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
 JOB a0-cut3-4 on 1bcac9b094a611a7f434e84d58b5aa15277133da (claude/a0-cut3, BUILT, no build), HEAD checked; [CLOUD] WORKER-7, 4 cores, v22.24.0; verdicts from each gate's own GATE line
 
 SCENERYLIGHTS PASS
@@ -142,14 +142,14 @@ ARCHETYPES FAIL  [0/4 PASS, 1/4 PASS, 2/4 FAIL, 3/4 FAIL]  ((exit code 1); (exit
       FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
       FAIL   LS4-alike: the circuit completes — capsized
 WS087 PASS
-STRIPINC PENDING (not printed yet)
+STRIPINC PASS
 PAVEXACT PENDING (not printed yet)
 HOUSEWORKER PENDING (not printed yet)
 DMGCRASHUI PENDING (not printed yet)
 PHONETRIP PENDING (not printed yet)
 DMGUPLOAD PENDING (not printed yet)
 
-totals: 100 PASS, 11 FAIL, 0 NO VERDICT, 0 SKIPPED, 6 PENDING (run still going) of 117
+totals: 101 PASS, 11 FAIL, 0 NO VERDICT, 0 SKIPPED, 5 PENDING (run still going) of 117
 
 PHONETAP SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
 PRECISE SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
