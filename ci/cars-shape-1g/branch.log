@@ -154,3 +154,8 @@ GATE PROGRAMS: PASS
 note: 5 commit(s) since origin/master (merge-base 28eb53644)
   0 finding(s)
 GATE COMMITHYGIENE: PASS
+=== SIMWORKER-EDGES ===
+== cub: the edges, inline vs ?simw=1 (lockstep, 2x)
+  FAIL child simw cub exit null SIGKILL
+== cessna: the edges, inline vs ?simw=1 (lockstep, 2x)
+(exit code null)
