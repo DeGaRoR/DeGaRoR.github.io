@@ -108,7 +108,7 @@ FAILs are the gates' own: ARCHETYPES (shards 2/4 and 3/4: Caravan-alike, Archaeo
 reruns: INSTANT, INSTANTREL, DMGGEAR and CLOUD go again ALONE (--jobs=1, with a 10800 s timeout), in that order, after the main run; their log is ci/openfus-touch-m/rerun.log and their verdicts are appended below as each ends.
 
 rerun verdicts (alone, --jobs=1, 10800 s timeout), from each gate's own GATE line:
-INSTANT  RUNNING
-INSTANTREL  (not started)
+INSTANT  FAIL  [GATE INSTANT: FAIL (4 row(s) differ) ]  END INSTANT exit 1 2026-12-22T13:20:43Z
+INSTANTREL  RUNNING
 DMGGEAR  (not started)
 CLOUD  (not started)
