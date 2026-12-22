@@ -329,7 +329,11 @@ if (want('ws519')) {
     shows('cw_scoopDrop', str) && !shows('cw_scoopDepth', str), 'distance ' + shows('cw_scoopDrop', str) + ', depth ' + shows('cw_scoopDepth', str));
   const oD = optOf('cw_scoopDepth');
   verdict('WS-519: the depth row reads the third while the key is absent', !!oD && Math.abs(+oD.absent - 1 / 3) < 1e-12, 'absent ' + (oD && oD.absent));
-  const CW = W.COWL_GEN, T3 = W.THREE;
+  // the geometry on the REAL three (the page context's THREE here is the joined bake's stub, no buffers): a fresh copy of
+  // the cowl generator, as GATE COOL builds its scoop; the globals and the page's own COWL_GEN put back after
+  const T0 = global.THREE, cwPage = global.window && global.window.COWL_GEN, gen = require.resolve('./_cowl_gen.js'), cached = require.cache[gen];
+  delete require.cache[gen]; global.THREE = require('../vendor/three.min.js');
+  const CW = require('./_cowl_gen.js'), T3 = global.THREE;
   for (const rel of ['builds/cessna172r_2026-11-08.json', 'builds/candidates/carbon_cub_ss.json']) {
     const key = path.basename(rel, '.json'), cage = C2.cageFromSpec(specOfFile(rel));
     const keep = Object.assign({}, CW.P);
@@ -354,6 +358,8 @@ if (want('ws519')) {
     for (const k of Object.keys(CW.P)) if (!(k in keep)) delete CW.P[k];
     Object.assign(CW.P, keep);
   }
+  global.THREE = T0; if (global.window) global.window.COWL_GEN = cwPage;
+  if (cached) require.cache[gen] = cached; else delete require.cache[gen];
 }
 
 console.log('GATE BUGBATCH: ' + (fail ? 'FAIL' : 'PASS'));
