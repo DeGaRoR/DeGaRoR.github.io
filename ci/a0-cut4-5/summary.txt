@@ -44,5 +44,6 @@ L08 _linkframe_check.js --part=main: no GATE line -> NO VERDICT; exit codes: 1
       }
       Node.js v22.24.0
       exit 1
+L09 DERIVED list:41 running
 
 TOTALS so far: 2 PASS, 0 FAIL, 3 NO VERDICT, 0 SKIPPED

@@ -152,3 +152,4 @@ Error: Cannot find module '/tmp/claude-0/s/139492515331/scratchpad/wt-cut4/flyDi
 Node.js v22.24.0
 exit 1
 ### L8 2026-12-22T17:29:51Z END rc=0
+### L9 2026-12-22T17:29:53Z START: for n in 41 2 11 22 4 85 23 6 13 26; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 10 of 42; a row per aeroplane in summary.txt
