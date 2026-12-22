@@ -41,6 +41,8 @@ LINE 16/27 start 05:25:54, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 16 exit 0, 1955 s | 1 GATE lines, 0 FAIL
 LINE 17/27 start 05:58:32, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATDUP
 LINE 17 exit 0, 241 s | 1 GATE lines, 0 FAIL
+LINE 18/27 start 06:02:36, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
+LINE 18 exit 0, 743 s | 1 GATE lines, 0 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 04: GATE BOOT: PASS
@@ -202,7 +204,7 @@ LINE 17 exit 0, 241 s | 1 GATE lines, 0 FAIL
         FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
   TUTORFLY         PASS       line 16: GATE TUTORFLY: PASS
   FLOATDUP         PASS       line 17: GATE FLOATDUP: PASS
-  POSEHIDDEN       NOT RUN YET (line 18)
+  POSEHIDDEN       PASS       line 18: GATE POSEHIDDEN: PASS
   PARKED           NOT RUN YET (line 19)
   NOCONES          NOT RUN YET (line 20)
   DMGCERTCOST      NOT RUN YET (line 21)
@@ -212,4 +214,4 @@ LINE 17 exit 0, 241 s | 1 GATE lines, 0 FAIL
   TOW              NOT RUN YET (line 25)
   RWYTREES         NOT RUN YET (line 26)
 
-SO FAR: PASS 101 / FAIL 13 / NO VERDICT 0
+SO FAR: PASS 102 / FAIL 13 / NO VERDICT 0
