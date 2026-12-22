@@ -1,5 +1,5 @@
-RUNNING a0-hp3-1: L18 of L26 started 2026-12-22T13:53:15Z
-counts: PASS 93 / FAIL 7 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 5 of 123
+RUNNING a0-hp3-1: L19 of L26 started 2026-12-22T14:03:47Z
+counts: PASS 94 / FAIL 7 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 4 of 123
 
 == one row per gate (verdict from its own GATE line):
   BOOT             | PASS   [L04.log]
@@ -117,7 +117,7 @@ counts: PASS 93 / FAIL 7 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   TUTORFLY         | PASS   [L16.log]
   FLOATDUP         | SKIPPED-BROWSER (node-only worker): _floatdup_check.js:57 spawns headless Chrome
   POSEHIDDEN       | PASS   [L18.log]
-  PARKED           | (not run yet, line 19)
+  PARKED           | PASS   [L19.log]
   NOCONES          | SKIPPED-BROWSER (node-only worker): _nocones_check.js drives tools/page_rig.js (Chrome)
   DMGCERTCOST      | SKIPPED-BROWSER (node-only worker): _dmg_certcost_check.js launches Chrome (and its verdict 1 is a node wall-clock ceiling)
   CLOUD            | (not run yet, line 22)
