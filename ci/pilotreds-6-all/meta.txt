@@ -1,0 +1,17 @@
+job: pilotreds-6-all
+SHA (requested): a31137fd60a10ed54558926c0d57ddea47cd583f
+git rev-parse HEAD: a31137fd60a10ed54558926c0d57ddea47cd583f
+build: node flyDiy/tools/build.js -> exit 0 (build 9d3bf1c967c9), not committed
+git status --porcelain after the build: 0 lines (empty = clean)
+command (from checkout root /workspace/run6): node flyDiy/tools/run_gates.js --all   (default jobs, i.e. 4)
+UTC build start: 2026-12-22T12:10:12Z
+UTC run start: 2026-12-22T12:10:18Z
+UTC end: still running
+run_gates exit: still running
+nproc: 4
+free -g:
+               total        used        free      shared  buff/cache   available
+Mem:              15           8           1           0           6           7
+Swap:              0           0           0
+node -v: v22.24.0
+OOM check (dmesg): 

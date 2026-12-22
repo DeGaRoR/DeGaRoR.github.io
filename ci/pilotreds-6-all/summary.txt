@@ -1,0 +1,4 @@
+RUNNING pilotreds-6-all on a31137fd6: 0/565 jobs done; gates printed so far 0: PASS 0 / FAIL 0 / NO VERDICT(so far) 0
+now running: TREESHEETS 60 s, PILOTPAGE 60 s, TUTORFLY 60 s
+
+verdicts (from each gate's own GATE line; list of gates from run_gates' summary block — not yet printed, so from the === sections so far):
