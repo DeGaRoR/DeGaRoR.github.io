@@ -1,11 +1,11 @@
 job: labend-2
 ref: 0f09fefae09ff688a6a354d7c209c841f08538a6
 HEAD (checked out, detached): 0f09fefae09ff688a6a354d7c209c841f08538a6
-origin/master at start: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
-start UTC: 2026-12-22T03:03:56Z
+origin/master at start: b9fafbf677f9fcfe2038fc0f3a1dc6038607798a
+start UTC: 2026-12-22T04:57:14Z
 end UTC: (running)
 nproc: 4
 node: v22.24.0
 command (bash -c, cwd = worktree root):
-  echo "### node flyDiy/tools/build.js"; node flyDiy/tools/build.js; echo "### build exit $?"; echo "### cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=PILOT,PILOTCANFLY,TAKEOFF,PILOTACT,SLOPE,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,STOL,UNIFY,PILOTMATRIX,SKISFLY"; cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=PILOT,PILOTCANFLY,TAKEOFF,PILOTACT,SLOPE,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,STOL,UNIFY,PILOTMATRIX,SKISFLY; echo "### run_gates exit $?"
+  echo "### (restarted after a container restart at 03:34Z; the first run, cut, is in run1-cut-by-container-restart.log)"; echo "### node flyDiy/tools/build.js"; node flyDiy/tools/build.js; echo "### build exit $?"; echo "### cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=PILOT,PILOTCANFLY,TAKEOFF,PILOTACT,SLOPE,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,STOL,UNIFY,PILOTMATRIX,SKISFLY"; cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=PILOT,PILOTCANFLY,TAKEOFF,PILOTACT,SLOPE,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,STOL,UNIFY,PILOTMATRIX,SKISFLY; echo "### run_gates exit $?"
 runner: WORKER-10 (cloud), node only

@@ -1,0 +1,64 @@
+### node flyDiy/tools/build.js
+tools/flight_core.js (5231.1 KB), index.html (21276.8 KB), dev.html (153.2 KB), career_core.65dfde37.js (686.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 0e25c284ea08 (496 named inputs), 3932 ms
+### build exit 0
+### cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=PILOT,PILOTCANFLY,TAKEOFF,PILOTACT,SLOPE,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,STOL,UNIFY,PILOTMATRIX,SKISFLY
+[run_gates] 0/22 jobs done · running TAILWHEEL 30 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 60 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 90 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 120 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 150 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 180 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 210 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 240 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 270 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 300 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 330 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 360 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 390 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 420 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 450 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 481 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 511 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 541 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 571 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 601 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 631 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 661 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 691 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 721 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 751 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 781 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 811 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 841 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 871 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 901 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 931 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 961 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 991 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 1021 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 1051 s
+[run_gates] 0/22 jobs done · running TAILWHEEL 1081 s
+[run_gates] 1/22 jobs done · running SKISFLY 4 s, DESTTO/0 4 s
+[run_gates] 1/22 jobs done · running SKISFLY 34 s, DESTTO/0 34 s
+[run_gates] 1/22 jobs done · running SKISFLY 64 s, DESTTO/0 64 s
+[run_gates] 1/22 jobs done · running SKISFLY 94 s, DESTTO/0 94 s
+[run_gates] 1/22 jobs done · running SKISFLY 124 s, DESTTO/0 124 s
+[run_gates] 1/22 jobs done · running SKISFLY 154 s, DESTTO/0 154 s
+[run_gates] 1/22 jobs done · running SKISFLY 184 s, DESTTO/0 184 s
+[run_gates] 1/22 jobs done · running SKISFLY 214 s, DESTTO/0 214 s
+[run_gates] 1/22 jobs done · running SKISFLY 244 s, DESTTO/0 244 s
+[run_gates] 2/22 jobs done · running DESTTO/0 274 s, DESTTO/1 17 s
+[run_gates] 2/22 jobs done · running DESTTO/0 304 s, DESTTO/1 47 s
+[run_gates] 2/22 jobs done · running DESTTO/0 334 s, DESTTO/1 77 s
+[run_gates] 2/22 jobs done · running DESTTO/0 364 s, DESTTO/1 107 s
+[run_gates] 2/22 jobs done · running DESTTO/0 394 s, DESTTO/1 137 s
+[run_gates] 2/22 jobs done · running DESTTO/0 424 s, DESTTO/1 167 s
+[run_gates] 2/22 jobs done · running DESTTO/0 454 s, DESTTO/1 197 s
+[run_gates] 3/22 jobs done · running DESTTO/1 227 s, DESTTO/2 1 s
+[run_gates] 3/22 jobs done · running DESTTO/1 257 s, DESTTO/2 31 s
+[run_gates] 3/22 jobs done · running DESTTO/1 287 s, DESTTO/2 61 s
+[run_gates] 3/22 jobs done · running DESTTO/1 317 s, DESTTO/2 91 s
+[run_gates] 3/22 jobs done · running DESTTO/1 347 s, DESTTO/2 121 s
+[run_gates] 3/22 jobs done · running DESTTO/1 377 s, DESTTO/2 151 s
+[run_gates] 3/22 jobs done · running DESTTO/1 407 s, DESTTO/2 181 s
+[run_gates] 3/22 jobs done · running DESTTO/1 437 s, DESTTO/2 212 s
