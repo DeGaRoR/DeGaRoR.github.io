@@ -96,3 +96,22 @@ total           1429.6 s
 
 BATTERY: FAIL — never deliver red.
 ### run_gates exit 1 2026-12-22T06:58:53Z
+### 2026-12-22T06:58:55Z node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=ROUNDTRIP
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module '/workspace/out/cc-m/tools/run_gates.js'
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.24.0
+### run_gates exit 1 2026-12-22T06:58:55Z
