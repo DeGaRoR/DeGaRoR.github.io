@@ -3,7 +3,7 @@ runner: WORKER-7 (cloud)
 ref: master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 HEAD: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 build: node flyDiy/tools/build.js (built files not committed)
-utc start: 2026-12-22T08:49:56Z
+utc start: 2026-12-22T09:49:05Z (attempt 2; attempt 1 (08:49Z) was killed ~09:33Z when the idle cloud container was reclaimed, 1/54 jobs in (DMGGEAR done): attempt1-cut.log)
 utc end: (running)
 nproc: 4
 node: v22.24.0
