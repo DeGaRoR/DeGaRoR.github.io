@@ -1781,7 +1781,10 @@ function makePilot(sim, def, world, opts) {
       // the obstacle by 15 m with the aim as far down the strip as leaves 1.5 x the landing run (more than the 1.3 floor below), never under
       // the type's own slope nor over the steepest: the longer, flatter final a pilot flies over a tree at the hedge
       // (the gentler slope is taken only with the displaced aim it needs - never a path under the cone)
-      let gsD = ap.gs;
+      // (...and never over the slope this airframe flies as planned: a flapless plan's is G3490's gsFly, under the 1.4 / LDbest that
+      //  counts a landing flap. The page's Rufus planned flapless at 17.5 m/s and was displaced at gsMax, 9.1 deg - G3490 then never ran,
+      //  as the aim was already displaced, and the elevator could not hold the nose on that slope)
+      let gsD = Math.min(ap.gs, gsFly());
       if (runNeed > 0 && to.len - 1.5 * runNeed > 0) {
         const gG = (D.obst.h - D.thrH + 15) / (to.len - 1.5 * runNeed + D.obst.d);
         if (gG < gsD) gsD = Math.max(A.gs, gG);
