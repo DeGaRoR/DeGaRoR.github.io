@@ -108,3 +108,21 @@ $ node --max-old-space-size=4096 flyDiy/tools/run_gates.js ... (see meta.txt)
 [run_gates] 1/44 jobs done · running DMGSCAR 1323 s
 [run_gates] 2/44 jobs done · running DMGOCCUPANT 10 s
 [run_gates] 2/44 jobs done · running DMGOCCUPANT 40 s
+[run_gates] 2/44 jobs done · running DMGOCCUPANT 70 s
+[run_gates] 2/44 jobs done · running DMGOCCUPANT 100 s
+[run_gates] 2/44 jobs done · running DMGOCCUPANT 130 s
+[run_gates] 2/44 jobs done · running DMGOCCUPANT 160 s
+[run_gates] 2/44 jobs done · running DMGOCCUPANT 190 s
+[run_gates] 2/44 jobs done · running DMGOCCUPANT 220 s
+[run_gates] 2/44 jobs done · running DMGOCCUPANT 250 s
+[run_gates] 2/44 jobs done · running DMGOCCUPANT 280 s
+[run_gates] 2/44 jobs done · running DMGOCCUPANT 311 s
+[run_gates] 2/44 jobs done · running DMGOCCUPANT 341 s
+[run_gates] 2/44 jobs done · running DMGOCCUPANT 371 s
+[run_gates] 2/44 jobs done · running DMGOCCUPANT 401 s
+[run_gates] 2/44 jobs done · running DMGOCCUPANT 431 s
+[run_gates] 2/44 jobs done · running DMGOCCUPANT 461 s
+[run_gates] 2/44 jobs done · running DMGOCCUPANT 491 s
+[run_gates] 2/44 jobs done · running DMGOCCUPANT 521 s
+[run_gates] 2/44 jobs done · running DMGOCCUPANT 551 s
+[run_gates] 3/44 jobs done · running BRAKEDRAW 29 s, COOL 29 s
