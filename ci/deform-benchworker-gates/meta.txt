@@ -1,0 +1,11 @@
+job: deform-benchworker-gates
+ref: 6c3f08a63e18c3278cb6902664a846ccd1218674
+HEAD (checked out, detached): 6c3f08a63e18c3278cb6902664a846ccd1218674
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T16:55:37Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  echo "### SHEETWORKER RUNS (run_gates gives it no --browser: node, worker_threads). SKIPPED-TIMING: BENCHTIME (a timing gate), DMGCERTCOST (a cost gate: a wall-clock ceiling + a headless-Chromium part). ACCEPT and DMGCERT run; one wall-clock row each (ms < 50), flagged. DECLINED: the commit of the built files and the push of claude/deform-benchworker-built (this worker never commits or pushes built files)."; cd flyDiy && node tools/build.js; echo "### build exit $?"; node tools/run_gates.js --no-build --jobs=2 --only=ACCEPT,DMGCERT,DMGCOMPOSITE,DMGDRIVE,ENGCONFIG,LIGHTWING,POD,RODROW,SAILPLANE,ULTRALIGHT,WILGAGEAR,BENCH,PHYSPAGES,SHEETWORKER,BENCHTORN,COMMITHYGIENE; echo "### run_gates exit $?"; echo "### node tools/_benchtorn_check.js --selftest"; node tools/_benchtorn_check.js --selftest; echo "### benchtorn selftest exit $?"
+runner: WORKER-10 (cloud), node only
