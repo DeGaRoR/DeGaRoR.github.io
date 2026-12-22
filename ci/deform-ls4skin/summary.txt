@@ -1,4 +1,4 @@
-DONE. deform-ls4skin (Deform), master 8dec759d6, node only (no browser). Made 22 Dec ~22:40-23:10Z by WORKER-10.
+DONE. deform-ls4skin (Deform), master 8dec759d6, node only (no browser). Made 22 Dec 22:12-22:35Z by WORKER-10.
 
 METHOD: the flown cage visual built in node as the page builds it - tools/_dmg_wall_lib.js snapshotOf (sceneBuild + the join's export + CAGE_JOIN.snapshot, the def through _load_build.js gameSpec) - then app.js's cageCfg(0) transcribed line for line (ls4b.js) and the core's own makeSkinBinding run on every data.groups mesh (the static merge, as app.js rigs) and every part mesh at design positions (group + pt.pivot, as app.js surfParts). Stations: the widest-chord vertex ring within 0.6 m of |z| = 1, 3, 5, 7 (the skin has rings only at its sections: the LS4's are at 1.51, 2.7, 4.6, 7.31). Chord fraction from that ring's LE/TE (the static merge + the wing's control surfaces). Whole outputs: probe_master.txt (the three planes on master), probe_singlemain_patch.txt (the check in (4)); the scripts ls4b.js, rings.js.
 
