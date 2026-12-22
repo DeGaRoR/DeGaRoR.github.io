@@ -10,3 +10,17 @@
 [14:03:32] ws395: the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground under the premises"}
 [14:05:06] ws395: the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"building the field 39 / 118"}
 [14:05:25] ws395: the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"the world settling round the stand · 6 to build"}
+[14:07:41] ws395: the cover is up (112 s): {"up":true,"state":"loading","busy":false,"current":"your aeroplane's shaders"}
+[14:08:24] ws395: fly check after press 1: sim t -1 -> 0, body fl2 mode-fly
+[14:08:28] ws395: Go pressed (2 of 8), the cover up 116 s so far
+[14:08:40] ws395: fly check after press 2: sim t 0.11666666666666609 -> 0.15000000000000077, body fl2 mode-fly
+[14:09:44] ws395: flying; the aircraft (cgPos) at [-152.14,31.73,618.2]; in the chase frame true {"x":0,"y":0,"z":0.0261,"front":true,"dist":19.15}
+14:09:50 page {"mode":"off","ring":4,"res":0.8}
+[14:12:42] ws395: settleLoad {"settled":false,"ms":90148,"rafPerS":[2,2,2,2,2,2]}
+[14:12:44] ws395: placed the aircraft: asked [-131,150,-5523], CG [-131,150,-5523]
+[14:14:15] ws395: settleLoad {"settled":false,"ms":91606,"rafPerS":[2,2,2,2,2,2]}
+14:15:45 session-first {"arm":"session-first","got":0,"worst":18645.2,"lead":[[87.2,1,21.6],[18645.2,1,21.6],[1318.9,1,21.6],[1369.9,1,21.6],[1342.2,2,17.4],[2793.4,2,17.4]],"captures":11,"rt":[640,360,4],"mode":"auto"}
+[14:18:36] ws395: settleLoad {"settled":false,"ms":90359,"rafPerS":[2,2,2,2,2,2]}
+[14:18:38] ws395: placed the aircraft: asked [-131,1200,-5523], CG [-131,1200,-5523]
+14:20:53 above the ceiling (1200 m): captures 11 -> 11, mode auto
+[14:22:14] ws395: HARD CAP 1500 s reached: closing Chrome and the server, exit 3

@@ -1,0 +1,9 @@
+job: ws395-smoke
+SHA: c672d210a1aaeb1a309cb2464031ae69339c51df (verified with git rev-parse HEAD, detached worktree); NO build
+UTC start: 2026-12-22T13:57:14Z   UTC end: 2026-12-22T14:22:14Z   exit code: 3
+CPUs (nproc): 4
+command (from the checkout's root, exactly as sent):
+timeout -s TERM -k 30 3600 bash -c "mkdir -p ci/ws395-smoke && node flyDiy/tools/_ws395_rig.js --tree . --out ci/ws395-smoke/out --soft --size 640x360 --gfx retro --timeline 1 --arms - --gapS 150 --q mirwarm=0 --route \"-5200,-13341;-4400,-14200;-3868,-15773;-3700,-17000;-3528,-18945\" > ci/ws395-smoke/run.log 2>&1"
+nvidia-smi: the rig calls nvidia-smi (execFile/spawn, _ws395_rig.js lines 13-14; reports "none (no nvidia-smi)" when absent). This machine has NO nvidia-smi and no NVIDIA GPU (`which nvidia-smi` found nothing). The run never reached the CARD MEMORY log line.
+Pages ran on SwiftShader (--soft): run.log line 1 "gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) ...), SwiftShader driver)".
+pushed: run.log and out/ws395.json only.
