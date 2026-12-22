@@ -1,13 +1,13 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T04:44:24Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.08 3.53 4.69
+- State: ALIVE. Updated: 2026-12-22T05:02:17Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 7.70 4.96 4.12
 
 ## Running now (here)
-- CONTAINER RESTART at 03:34Z killed labend-1, labend-2 and deform-cert-p mid-run (no verdicts lost: none had been taken). Restarted:
-- labend-1      ref=0f09fefae [build]  restarted 03:36Z -> claude/ci-results-labend-1 (the cut first run kept as run1-cut-by-container-restart.log)
-- deform-cert-p ref=c5fa383ed [build, uncommitted] probes, restarted 03:36Z -> claude/ci-results-deform-cert-p (+ fleet_new.json, fleet_base.json)
-- NEXT here: labend-2 (ref=0f09fefae [build]) when labend-1 ends; run one at a time now to keep the load near 4 cores and away from the runner's 1800 s cut.
+- cc-m (A0 card-contract, master side) ref=28eb53644 [build = master's own 4d970a251712], 31 gates, started 05:03Z -> claude/ci-results-cc-m
+    BETA taken out of the list: SKIPPED-BROWSER (plane_shot.js -> headless Chromium). Everything else word for word.
+- labend-2 ref=0f09fefae [build] PILOT..SKISFLY, started 04:57Z -> claude/ci-results-labend-2
+- deform-cert-p ref=c5fa383ed [build, uncommitted] probes, at FLEET base (last part), restarted 03:36Z -> claude/ci-results-deform-cert-p
 
 ## Running on helper cloud sessions (spawned by WORKER-10: 5 of the 5 allowed; they will be reused for later jobs)
 - deform-ws189-2 CARD   -> claude/ci-results-deform-ws189-2-card   (then WORKER-10 writes the table on claude/ci-results-deform-ws189-2)
@@ -26,6 +26,7 @@
 - DROPPED: ws450-2 (A0 Assist: its owner ran it elsewhere as ws450-3)
 
 ## Finished jobs
+- labend-1  0f09fefae [build]: 2 PASS, 5 FAIL, 0 NO VERDICT (LABEND PASS, ONEWAYLAND PASS; TESTFIELD, LINEUP, TAXICLEAR [3/4 shards], TOUR [3/4], ALTIPORT [3/4] FAIL) + the BEFORE table (exit 0) -> claude/ci-results-labend-1
 - a0-sound-2 (helper)  5eb726c69 + UNCOMMITTED build e28cbb998c3d: 16 PASS, 1 FAIL (AUDIO), 1 NO VERDICT (PROGID: not a gate id) -> claude/ci-results-a0-sound-2
     AUDIO: NUMBERS + 10 SELF-TEST rows inherited from a295de805 (green on master); NEW here: SELF-TEST "the engine emits no start": the anchor is found 0 times in src/viewer/audio/src_engine.js (want 1) - green on a295de805 and master. Table by check name in its summary.txt.
     No claude/a0-sound-built was made (declined, see below).
