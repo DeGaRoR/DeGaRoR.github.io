@@ -4354,7 +4354,7 @@ const renderItems = (parent, items, path) => {
       }, names, o2);
       continue;
     }
-    // WS-009: a reference-section row carries the SET frame rows with it (cageRefRide: each keeps its deviation; a floor
+    // WS-009: a reference-section row carries the SET frame rows with it (cageRefRide: each keeps its deviation; a chine
     // under the keel rides the keel), and their sliders show where they went; every other row writes its key alone, as before
     const ride = G.cageRefRide && G.CAGE_REF_ROWS && G.CAGE_REF_ROWS.indexOf(k) >= 0;
     mkRow(parent, k, label, lo, hi, st, P[k], ride ? v => {

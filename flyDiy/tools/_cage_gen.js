@@ -9744,10 +9744,10 @@ function cageRefRide(P, k, v) {
   if (CAGE_REF_ROWS.indexOf(k) < 0 || P[k] == null || v == null || !isFinite(+v) || !isFinite(+P[k])) { P[k] = v; return P; }
   let F0 = null, F1 = null;
   try { F0 = cageSpec(Object.assign({}, P)).frames; } catch (e) { F0 = null; }
-  // THE FLOOR UNDER THE KEEL (the Mini-Max, the user's card): a set cabin floor at or below the keel IS the body's
-  // bottom (its floorY -0.498, the template's own, under a keel of -0.415), so the keel row moved nothing until it
-  // passed the floor; such a floor now rides the keel's move. A floor inside the body stands, as before (the seats sit
-  // on it)
+  // THE CHINE UNDER THE KEEL (the Mini-Max, the user's card): floorY is the section's bottom CORNER (the chine, WS-010;
+  // the cabin floor the seats stand on is floorUp). A chine at or below the keel IS the body's bottom (the Mini-Max's
+  // -0.498, the template's own, under a keel of -0.415), so the keel row moved nothing until it passed it; such a
+  // chine now rides the keel's move. A chine above the keel is the section's own shape and stands, as before
   if (k === 'keelY' && P.floorY != null && isFinite(+P.floorY) && +P.floorY <= +P.keelY + 1e-9) P.floorY = +P.floorY + (+v - +P.keelY);
   P[k] = v;
   if (!F0) return P;
