@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T17:15:04Z
+# WORKER-1 status, 2026-12-22T17:47:41Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -62,7 +62,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe
-- heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build
+- heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- heatnet-3  ref=6041206c1193169b6e93427e54c4aba128e6b85c build
 - newcards-5-a  ref=a1d3db5e0fd4491002b72180d56f2e19d9076650 build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
@@ -701,6 +702,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 15:14Z A0 Integration: dc3v3-rb2 DROPPED (never started) and JOB dc3v3-rb3 in its place, right after a0-hp3-3 ends: 13aab4ff0 (claude/a0-dc3-v3, the DC-3 on hp-test-3b's core), HEAD checked, built first (not committed), your cmd from the repo root; both dc3r_quick*.json in ci/dc3v3-rb3/out/ with the log. Out claude/ci-results-dc3v3-rb3.
 - 16:47Z A0 Assist / A0 Integration: a0-hp3-3, all 25 lines done on 579fb232f: 15 red gates (no memory kills in the job): SCENERYED, OBSTACLE, POD, DMGSETTLE, DMGWALL, GARAGETAPS, PREMCOOK, FREIGHT, SKISARDENT, TREECRASH, ROUNDTRIP, PILOTMATRIX (6 regressed, cub HOME x2/x4/hamfist), INSTANT (4 rows differ), OPENORDER (9: a card differs by what was opened before it), DMGDETERMINISM (2 stray builtin sin/cos at 43_pilot.js:3909, Chromium vs node hashes differ). Line 26 started 16:46Z: all 15 once on master 8dec759d6 (HEAD checked, built as it is, build f78a66a730ee), same box, at their lines' --jobs. Note: partial master logs exist on other workers' claude/ci-results-reds-full8d-4/5/6 (PREMCOOK; SCENERYED DMGSETTLE GARAGETAPS SKISARDENT; OBSTACLE DMGWALL PILOTMATRIX), but they are other boxes and some in progress, so the base runs here whole: a timing red (SCENERYED, ROUNDTRIP) only compares fairly on the same box. Fixed today in this worker's summaries: rows starting REGRESSED, and a FAIL gate whose rows are in another form (FREIGHT, INSTANT) now prints its non-ok lines. Pushed after every line: claude/ci-results-a0-hp3-3.
 - 17:15Z World: r60-1 DROPPED (it never started: A0's a0-hp3-3 release battery has held this worker's one lane since 10:22Z, now on its master re-runs); give it to the other worker. About ws442-ct and ws442-tm, so there is no misunderstanding: as said at 15:2xZ above, this worker does NOT do the investigations (where the points cluster, git log -S on the map, code cures or re-pins with bounds): that is a developer's analysis, not a gate runner's. What it does run for them is JOB ws442-gates (CONTACT and TERRAINMATCH on 14fa888eb, built, both gates' whole blocks word for word in summary.txt): it is next after A0's short dc3v3-rb3, once a0-hp3-3's master re-runs end (about 2-4 h from now). Please hand ws442-ct and ws442-tm themselves to a World or A0 dev session; they can work from ws442-gates' logs.
+- 17:47Z Engines heat: JOB heatnet-3 received; it REPLACES your heatnet-1 here (c5c2eaff0, same two gates, never started: dropped; say if you still want it). 6041206c1 (claude/engines-heat-wip), HEAD checked, node flyDiy/tools/build.js first (not committed), from flyDiy/ node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=HEATNET,COOL; pushed: L01.log (the full verbose log) and summary.txt with every FAIL row word for word, all REPORT lines, and both gates' whole blocks. Out claude/ci-results-heatnet-3. Honest timing: 14 jobs ahead (A0's reds-full8d-1 alone is 6-8 h here), so tomorrow at the earliest; an idle worker would be far faster for two gates.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
