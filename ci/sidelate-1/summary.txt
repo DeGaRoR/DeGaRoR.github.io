@@ -2,7 +2,7 @@ sidelate-1 (WORKER-8): branch world/road-side ac0ea8277 vs master 8dec759d6, bot
 
 PAVEMENT         branch PASS | master PENDING
 PATCHWORKER      branch RE-RUN ALONE QUEUED (the --jobs=2 run lost its child to the memory limit: NO VERDICT from it, see meta.txt) | master RE-RUN ALONE QUEUED (the --jobs=2 run lost its child to the memory limit: NO VERDICT from it, see meta.txt)
-PATCHBOUNDS      branch PASS | master PENDING
+PATCHBOUNDS      branch PASS | master PASS
 CONTACT          branch FAIL | master PENDING
    red ONLY ON THE BRANCH:
       FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
@@ -39,8 +39,8 @@ PREMCOOK         branch FAIL | master PENDING
       FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
    branch: GATE PREMCOOK: FAIL
 STRIPINC         branch PASS | master PENDING
-WORLDRENDER      branch PASS | master PENDING
-PROGRAMS         branch PASS | master PENDING
+WORLDRENDER      branch PASS | master PASS
+PROGRAMS         branch PASS | master PASS
 FRAMECOST        branch FAIL | master PENDING
    red ONLY ON THE BRANCH:
       FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
@@ -63,4 +63,4 @@ COMMITHYGIENE    branch PASS | master PENDING
 BUILT            branch PASS | master PENDING
 
 SKIPPED-BROWSER: none   SKIPPED-TIMING: none (FRAMECOST counts work on a virtual clock - not a timing gate). A gate's own SKIP shows as SKIP.
-totals: branch 7 PASS, 1 RE-RUN, 5 FAIL | master 12 PENDING, 1 RE-RUN; RUNNING
+totals: branch 7 PASS, 1 RE-RUN, 5 FAIL | master 9 PENDING, 1 RE-RUN, 3 PASS; RUNNING
