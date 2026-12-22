@@ -1,0 +1,5 @@
+SHA e766b0703b26f85000310f0cc194b09a9e9827e9, HEAD checked; built here (build cbb4b4d25ec1), never committed; the script removed its probe copy and restored flyDiy/
+cmd (worktree root): OUT=ci/reds-ws189-k150 KS="1.5" DS="1.0 1.25 1.5 1.75 2.0" bash ci/reds-ws189/ksweep.sh
+start 2026-12-22T18:24:31Z
+exit 0 end 2026-12-22T18:39:49Z
+nproc 4, node v22.24.0; the box also ran the reds-dsim-bis-2 bisect and planes-ws518-b1 batch 2
