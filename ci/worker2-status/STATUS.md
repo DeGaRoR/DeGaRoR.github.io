@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 04:39Z
+# WORKER-2 status, 2026-12-22 04:41Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -614,6 +614,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-hp3t-k3: core superseded (A0 REDS); runs the gate half only (NOCAP=1, run3.sh's own switch), logs for diagnosis; still next after a0-hp-2
 - pl-aero3-m WITHDRAWN before it ran (Perf Lead: runs on its own worker); cc2-b now after reds-hp3t-k3
 - a0-rt-fix-1 (A0 Integration) queued after a0-slope-2: ROUNDTRIP alone on c4c17a7b0 (run_gates builds), whole log + exit code
+- pilotreds-1-pilot DROPPED before it ran (superseded); pilotreds-2-pilot (Pilot - reds) in its place after rg-treerows-5: 16 gates on 9c00646ca, as given (builds itself)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
