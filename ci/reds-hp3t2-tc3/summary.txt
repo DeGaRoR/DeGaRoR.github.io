@@ -7,6 +7,11 @@ K=default TREECRASH [shard 1/3] FAIL 432.6 s   [GATE TREECRASH: FAIL]
       FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
 K=default TREECRASH [shard 2/3] FAIL 1072.9 s   [GATE TREECRASH: FAIL]
       FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
-K=1: RUNNING
+K=1 TREECRASH [shard 0/3] PASS 817.0 s   [GATE TREECRASH: PASS]
+K=1 TREECRASH [shard 1/3] FAIL 520.0 s   [GATE TREECRASH: FAIL]
+      FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
+      FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
+K=1 TREECRASH [shard 2/3] FAIL 1186.1 s   [GATE TREECRASH: FAIL]
+      FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
 
-totals: 1 PASS, 2 FAIL, 0 NO VERDICT, 1 pending (rows: one per shard per K); RUNNING
+totals: 2 PASS, 4 FAIL, 0 NO VERDICT, 0 pending (rows: one per shard per K); DONE
