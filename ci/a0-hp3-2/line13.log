@@ -19,3 +19,24 @@ start 2026-12-22T11:18:35Z HEAD 579fb232f62113cce0a2ee6207a11171e43aea23
 [run_gates] 1/7 jobs done · running SKISFLY 52 s, TERRAINMATCH 52 s
 [run_gates] 1/7 jobs done · running SKISFLY 82 s, TERRAINMATCH 82 s
 [run_gates] 1/7 jobs done · running SKISFLY 112 s, TERRAINMATCH 112 s
+[run_gates] 1/7 jobs done · running SKISFLY 142 s, TERRAINMATCH 142 s
+[run_gates] 1/7 jobs done · running SKISFLY 172 s, TERRAINMATCH 172 s
+[run_gates] 1/7 jobs done · running SKISFLY 202 s, TERRAINMATCH 202 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 232 s, GLIDE/0 8 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 262 s, GLIDE/0 38 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 292 s, GLIDE/0 68 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 322 s, GLIDE/0 98 s
+[run_gates] 3/7 jobs done · running TERRAINMATCH 352 s, GLIDE/1 9 s
+[run_gates] 3/7 jobs done · running TERRAINMATCH 382 s, GLIDE/1 39 s
+[run_gates] 3/7 jobs done · running TERRAINMATCH 412 s, GLIDE/1 69 s
+[run_gates] 3/7 jobs done · running TERRAINMATCH 442 s, GLIDE/1 99 s
+[run_gates] 3/7 jobs done · running TERRAINMATCH 472 s, GLIDE/1 129 s
+[run_gates] 3/7 jobs done · running TERRAINMATCH 503 s, GLIDE/1 159 s
+[run_gates] 3/7 jobs done · running TERRAINMATCH 533 s, GLIDE/1 189 s
+[run_gates] 4/7 jobs done · running TERRAINMATCH 563 s, GLIDE/2 6 s
+[run_gates] 4/7 jobs done · running TERRAINMATCH 593 s, GLIDE/2 36 s
+[run_gates] 5/7 jobs done · running GLIDE/2 66 s, GLIDE/3 22 s
+[run_gates] 5/7 jobs done · running GLIDE/2 96 s, GLIDE/3 52 s
+[run_gates] 5/7 jobs done · running GLIDE/2 126 s, GLIDE/3 82 s
+[run_gates] 6/7 jobs done · running GLIDE/3 112 s
+[run_gates] 6/7 jobs done · running GLIDE/3 142 s
