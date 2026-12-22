@@ -1,6 +1,6 @@
-2026-12-22T08:48:08Z
+2026-12-22T10:03:37Z
 RUNNING: pl-aero-g1 since 2026-12-22T06:31Z (bb1d86b64, the whole core battery at --jobs=2 --verbose; ~12-18 h; then a 3 h rerun of any NO VERDICT gate)
-QUEUE PLACES: 1 pl-aero-g1 (running). HELPERS (cloud sub-sessions of WORKER-5, each pushes to its job's own claude/ci-results-<id>): nine63-master (running) / cockpitfix-c2 (from A0 Integration 06:55Z, running). DONE on helpers: skis-m2, pilot-unify-1, labback-2, a0-boathull-d. NOTE: origin/master moved 28eb53644 -> b9fafbf67; jobs sent with a SHA run that SHA. DROPPED/CANCELLED (never started here): a0-sound-3; ws484-rekey-1 (to WORKER-1); dragsame-b. MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10.
+QUEUE PLACES: 1 pl-aero-g1 (running). HELPERS (cloud sub-sessions of WORKER-5, each pushes to its job's own claude/ci-results-<id>): cockpitfix-c2 (from A0 Integration 06:55Z, running). DONE on helpers: skis-m2, pilot-unify-1, labback-2, a0-boathull-d, nine63-master (+ compare_labback-2.txt on its branch: of labback-2's reds only STOL is green on master). NOTE: origin/master moved 28eb53644 -> b9fafbf67; jobs sent with a SHA run that SHA. DROPPED/CANCELLED (never started here): a0-sound-3; ws484-rekey-1 (to WORKER-1); dragsame-b. MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -8,8 +8,7 @@ Finished jobs:
 - RULE (A0 Assist, 21:39Z): every job starts with git fetch -q origin master:refs/remotes/origin/master (built into the job start).
 - RULE (own, 22 Dec 00:1xZ): a sharded gate is read from EVERY shard's own GATE line (bin/gatever.js); a shard with none = NO VERDICT. Corrections pushed for width-1-ab (ARCHETYPES) and nc3-node-base (OPENORDER).
 
-(last 36 of 100; every result is on its claude/ci-results-<id> branch)
-a0-cand2-5 DONE 21:41Z (9e1e85e75): 7 PASS/1 FAIL (DERIVED list:106 Spitfire WIP, red on base 6167a7873 too)/3 NO VERDICT (mist, LINKFRAME x2 module missing)
+(last 36 of 101; every result is on its claude/ci-results-<id> branch)
 a0-cand3-5 DONE 21:44Z (fcc24a5eb): 3 PASS/0 FAIL/0 NO VERDICT (ROCKDARK, COMMITHYGIENE, BUILT)
 cut2-r43-1 DONE 01:05Z: 9 PASS / 4 FAIL (TOUR, ALTIPORT, FRAMECOST, ROUNDTRIP) / 0 NV; mist exit 0 -> claude/ci-results-cut2-r43-1 5e9871cf4
 pilot-nine-gates DONE 03:36Z: 4 PASS / 14 FAIL / 0 NV (red only here: ONEWAYLAND, SPAWNSEAT, CITYCOOK, MAPBAKE, WS109) -> claude/ci-results-pilot-nine-gates 827346939
@@ -45,3 +44,4 @@ pl-master-tf DONE 06:3xZ: 28eb53644 5 PASS / 0 FAIL / 0 NV (TESTFIELD PHONETRIP 
 pilot-unify-1 DONE 06:4xZ (helper session_01RorUqJQUp7hqHrnFbMUrxZ) push 245f86c7f: as sent, core 73ecdd7c5 exit 0; c2725ff60 and 487066681 NO VERDICT (STALE CORE, exit 1, _core_fresh.js); extra run with FLYDIY_STALE_OK=1 (run_staleok.log): both exit 0; all 3 cores' plan lines identical (checked here by hash), wall times differ
 labback-2 DONE 06:00Z (helper session_01RorUqJMeQXiWjFa1Rnr2fN) push 8e55c5e2d: 9f3008bad built, 4 PASS / 9 FAIL / 0 NV (PASS PILOT PILOTCANFLY PILOTACT SKISFLY); re-read here from run.log, every shard
 a0-boathull-d DONE 08:4xZ (helper session_01RorUqFcHNzQWEmHrZPUcAJ) push dbb5d4661: DERIVED FAIL on card 9d9311c70 and on master 28eb53644, both only shard 17/18 list:106 Spitfire (WIP); FAIL rows the same on both sides, 0 changed (re-read here: gatever every shard, failcmp, rowcmp2)
+nine63-master DONE 10:02Z (helper session_01RorUqJMeQXiWjFa1Rnr2fN) push be6e4dd43: 28eb53644 20 PASS / 19 FAIL / 0 NV (re-read here). + compare_labback-2.txt by WORKER-5: only STOL red on labback-2 and green on master
