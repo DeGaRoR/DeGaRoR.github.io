@@ -114,9 +114,9 @@ ACCEPT PASS
 DMGCERT PASS
 TAKEOFF FAIL  ((exit code 1))
       FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
-FLIGHTSCRIPT PENDING (not printed yet)
+FLIGHTSCRIPT PASS
 PROPCLEAR PENDING (not printed yet)
-ULTRALIGHT PENDING (not printed yet)
+ULTRALIGHT PASS
 WINGFLEX PENDING (not printed yet)
 TAILWHEEL PENDING (not printed yet)
 DMGGEAR PENDING (not printed yet)
@@ -131,7 +131,7 @@ DMGCRASHUI PENDING (not printed yet)
 PHONETRIP PENDING (not printed yet)
 DMGUPLOAD PENDING (not printed yet)
 
-totals: 96 PASS, 5 FAIL, 0 NO VERDICT, 0 SKIPPED, 16 PENDING (run still going) of 117
+totals: 98 PASS, 5 FAIL, 0 NO VERDICT, 0 SKIPPED, 14 PENDING (run still going) of 117
 
 PHONETAP SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
 PRECISE SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
