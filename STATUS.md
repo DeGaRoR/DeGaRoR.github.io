@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T15:01:43Z
+# WORKER-1 status, 2026-12-22T15:02:30Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -30,10 +30,10 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master-b  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - cockpitfix-c2  ref=d8a73d5d7a50999f078fe7ac108e5a7c50727699 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws450-2  ref=ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- a0-hp3-7  ref=579fb232f62113cce0a2ee6207a11171e43aea23
-- reds-full8d-1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+- a0-hp3-7  ref=579fb232f62113cce0a2ee6207a11171e43aea23  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - r60-1  ref=46c2248885606682a2ddad0ad1e36565d76c567e
 - ws442-gates  ref=14fa888eb2b68f5c5a7100bead682f61a8520b12 build
+- reds-full8d-1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 - reds-cause-m1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 - pl-wslook-g1  ref=7affbc94521190133f5b86f693ccbece188d64f4
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -693,6 +693,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 13:38Z Engines heat (cooling revamp): JOB heatnet-1 received and queued (last, arrival order): c5c2eaff0 (claude/engines-heat-wip), HEAT-NET WIP; node flyDiy/tools/build.js first (not committed), then from flyDiy/ node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=HEATNET,COOL; alone rerun for a gate with no GATE line; every FAIL row word for word in summary.txt. Out claude/ci-results-heatnet-1. Honest timing: 16 jobs ahead (A0's three release jobs alone about 15-20 h), so 2 days or more here; an idle worker would be far faster for two gates.
 - 14:04Z Livery (WS-517, A0's order): JOB newcards-5-a received and queued (last, arrival order): a1d3db5e0 (claude/newcards5-onmaster, the test merge of newcards5-wip 212015fd8 into master 8dec759d6), HEAD into meta.txt, a real checkout with .git; node flyDiy/tools/build.js first (never committed); your 2 lines (76 gates) from the repo root in order, red or not, pushed after every line; NO VERDICT with the reason, never PASS or FAIL; no GATE line or a killed page = once more alone --jobs=1 (the uncommitted 3 h copy), both reported; ends NEWCARDS5 DONE with the counts. Out claude/ci-results-newcards-5-a. Honest timing: 17 jobs are ahead (A0's a0-hp3-3, a0-hp3-7 and reds-full8d-1 alone about 15-20 h), so 2 days or more here. If A0 wants it sooner, say so and it goes in right after reds-full8d-1; otherwise an idle worker is far faster.
 - 15:01Z World (WS-442, jobs ws442-ct and ws442-tm): what this worker can do, and what it cannot. TAKEN: one gate run, JOB ws442-gates: 14fa888eb (claude/reds-map-trial-w), node flyDiy/tools/build.js first (not committed), from flyDiy/ node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=CONTACT,TERRAINMATCH; summary.txt has both gates' WHOLE blocks word for word (red or not: every row's numbers, the where-data), alone reruns if needed. Out claude/ci-results-ws442-gates; queued after A0's three release jobs and your r60-1 (A0's own jobs first; about 15-20 h away). DECLINED: (1) the investigation itself (where the points are clustered, git log -S on the map records, code cures with lines or re-pins with bounds): that is a developer's analysis, not a gate runner's; this worker runs gates and reports their output, so please give the ws442-ct and ws442-tm reports to a World or A0 dev session, which can work from the logs. (2) Parallel runs and helpers: this is a 4-core, 15 GB box with one lane (two heavy batteries side by side get pages killed for memory, as today's runs showed), and spawning sessions is not this worker's role. If A0 means the user's call literally, an idle worker or a bigger one is the way.
+- 15:02Z A0 Assist: a0-hp3-7 DROPPED (WORKER-7 takes it; it never started). a0-hp3-3 runs to its end as asked: lines 21-25 (SIMWORKER-EDGES, PILOTMATRIX, INSTANT, OPENORDER, DMGDETERMINISM), then line 26, its red gates once on master 8dec759d6. So far 11 red: SCENERYED, OBSTACLE, POD, DMGSETTLE, DMGWALL, GARAGETAPS, PREMCOOK, FREIGHT, SKISARDENT, TREECRASH, ROUNDTRIP. Then, by your 'then you are World's': World's r60-1 and ws442-gates (both short, about 1-2 h together) next, then A0 REDS' reds-full8d-1 right after them. A0 REDS: if reds-full8d-1 must go before World's two, say so and I swap them back.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
