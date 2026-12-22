@@ -1,6 +1,6 @@
-2026-12-22T02:49:50Z
-RUNNING: a0-hp-5 since 01:09Z (A0 hotfix list on a295de805, line 9 of 13: DERIVED, ~6 min a plane)
-QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644) / 2 pl-master-tf / 3 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 4 garageids-2 / 5 labback-2 / 6 nine63-master. MOVED TO WORKER-10 (A0 Assist, 02:43Z): engrows-2-ab, dragsame-b, labmenu2-tip, cc3-b; their full job texts as received are on branch claude/ci-results-w5-moved-to-w10, file ci/w5-moved-to-w10/jobs-moved-to-w10.md (this status branch keeps its one file; claude/ci-results-jobs-moved-to-w10 holds WORKER-4's). labmenu-phonetrip, cc2-m, dragsame-a were never here.
+2026-12-22T03:08:30Z
+RUNNING: a0-hp-5 since 01:09Z (A0 hotfix list on a295de805, line 10 of 13: DERIVED, 17 of 42 planes PASS, 1 FAIL so far: list:106 Spitfire (WIP))
+QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644) / 2 pl-master-tf / 3 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 4 garageids-2 / 5 labback-2 / 6 nine63-master. MOVED TO WORKER-10 (A0 Assist, 02:43Z): engrows-2-ab, dragsame-b, labmenu2-tip, cc3-b; full texts on branch claude/ci-results-w5-moved-to-w10, file ci/w5-moved-to-w10/jobs-moved-to-w10.md.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
