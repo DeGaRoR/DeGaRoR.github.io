@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T15:38:13Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.33 3.13 4.69
+- State: ALIVE. Updated: 2026-12-22T15:38:53Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.83 3.13 4.62
 
 ## Running now (here)
 
@@ -29,13 +29,11 @@
 
 - deform-noseleg-p2 (Deform): WAITING for 38fdd3d5a to reach origin (claude/deform-noseleg-wip is still 3519924c4 at 13:40Z); checks every minute for 2 h, then runs at once. The scar check's whole output goes up as scar_full.log -> claude/ci-results-deform-noseleg-p2
 
-## Lane S (serial; each job holds while an INSTANT runs)
-2. ninefl-2 run 2 - RUNNING since 14:27Z beside REDS's A side (started once A's DMGGEAR, 1447 s on B, was done, to keep it clear of the 1800 s cut) (from scratch; run 1 stopped ~12:15Z for openfus's INSTANT, partial log on its branch) ref=7bc91b7f0 [build] -> claude/ci-results-ninefl-2
-3. roster-base P3 ref=801e13aac -> claude/ci-results-roster-base-p3
-4. thrplate-1, then ws498-1 (* Planes)
-5. deform-benchworker-gates ref=6c3f08a63 (detail below)
-6. deform-settle-a (Deform) CARD b718b8661 vs MASTER 8dec759d6 [build each], 12 gates --jobs=2 + _dmg_settle_check --out settle_<side>.json -> claude/ci-results-deform-settle-a
-    SKIPPED-BROWSER both sides: DMGGLASS, DMGDETERMINISM (each launches Chromium via playwright when installed, and it is installed here). DMGLOOK runs, its wall-clock rows flagged.
+## Lanes (each job holds while an INSTANT runs)
+- ninefl-2 run 2 RUNNING since 14:27Z (* Pilot) ref=7bc91b7f0 [build] 8 gates --jobs=2 -> claude/ci-results-ninefl-2 (run 1, stopped for openfus's INSTANT, is on the branch as run_stopped1.log)
+- T1 (RUNNING since 15:45Z): roster-base P3 ref=801e13aac -> claude/ci-results-roster-base-p3; then thrplate-1, then ws498-1 (* Planes)
+- T2 (after ninefl-2): deform-benchworker-gates ref=6c3f08a63 (detail below); then deform-settle-a (Deform) CARD b718b8661 vs MASTER 8dec759d6 [build each], 12 gates --jobs=2 + _dmg_settle_check --out settle_<side>.json -> claude/ci-results-deform-settle-a
+    settle-a SKIPPED-BROWSER both sides: DMGGLASS, DMGDETERMINISM (each launches Chromium via playwright when installed, and it is installed here). DMGLOOK runs, its wall-clock rows flagged.
 
 ## (the lane S order, detail)
 1. ninefl-2 (* Pilot, replaces ninefl-1) ref=7bc91b7f0 (claude/nine-strips-flare fix 2) [build] 8 gates --jobs=2 -> claude/ci-results-ninefl-2
