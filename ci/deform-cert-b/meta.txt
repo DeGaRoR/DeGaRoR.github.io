@@ -4,3 +4,5 @@ origin/master at start: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
 nproc: 4, node v22.24.0
 browser gates dropped from their --only lines (NODE ONLY worker): DMGCERTCOST (line 6), PILOTPAGE and CARDS (line 7)
 2026-12-22T03:24:58Z UTC start
+2026-12-22T03:25:03Z line 1 start: --jobs=2 --only=SLOPE,PETRELTRIM,SEAPLANE,NEWPLANE-BUILDS,DMGWRECK,DRIVE-TRIP,BEAMSIMD,DMGHULL
+2026-12-22T03:43:58Z line 1 end
