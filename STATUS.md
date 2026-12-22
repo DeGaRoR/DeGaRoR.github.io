@@ -1,12 +1,14 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T05:41:20Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.58 6.59 6.85
+- State: ALIVE. Updated: 2026-12-22T05:56:43Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 7.97 6.87 6.70
 
 ## Running now (here)
-- dmgpagew-hp3 (A0, URGENT: blocks hp-test-3) DMGPAGEW --jobs=1 [build]. The SHA named, cb95d0f8a, is NOT on origin (no ref holds it at 05:45Z);
-    running on the tip of claude/reds-hp3-ready2 = 033cb4e55 instead, flagged in meta/summary; re-run on cb95d0f8a if it gets pushed.
-    Armed to start as soon as 8 GB are free (cc-m's ROUNDTRIP child holds 7.8 GB; DMGPAGEW's child takes up to 6 GB; an OOM kill already hit at 05:19Z). If red: once on master b9fafbf67 (base.log).
+- dmgpagew-hp3 (A0, URGENT: blocks hp-test-3) DMGPAGEW --jobs=1 -> claude/ci-results-dmgpagew-hp3
+    BASE  = 033cb4e55 [build] (tip of claude/reds-hp3-ready2; per * Deform the parent BEFORE the fix) - running since 05:46Z, files in ci/dmgpagew-hp3/
+    CARD  = cb95d0f8af67 [build] (claude/deform-wreckfps-hp3 = 033cb4e55 + eb185d777) - chained right after, files in ci/dmgpagew-hp3/card/
+    then, if the card is red, master b9fafbf67 (no build) in ci/dmgpagew-hp3/master/ (A0's ask)
+    DMGPAGEW here is node: it opens the page through tools/_page_node.js (no Chromium); its child takes ~7.6 GB, so the sides run one at a time.
 - cc-m (A0 card-contract, master side) ref=28eb53644 [build = master's own 4d970a251712], 31 gates, started 05:03Z -> claude/ci-results-cc-m
     BETA taken out of the list: SKIPPED-BROWSER (plane_shot.js -> headless Chromium). Everything else word for word.
     05:19Z an OOM kill (7 GB node) hit one of its first two gates (INSTANT or SKISFLY): that row will be NO VERDICT (killed); it is re-run ALONE after the list, both reported.
