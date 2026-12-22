@@ -1,0 +1,11 @@
+job: cc-m
+ref: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+HEAD (checked out, detached): 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+origin/master at start: b9fafbf677f9fcfe2038fc0f3a1dc6038607798a
+start UTC: 2026-12-22T05:01:09Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  echo '### WORKER-10: BETA removed from the list: GATE BETA spawns tools/plane_shot.js (headless Chromium) - a browser gate, SKIPPED-BROWSER on this node-only worker. Everything else word for word.'; echo '### cd flyDiy && node tools/build.js'; cd flyDiy && node tools/build.js && echo '### build exit 0' && echo '### node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=BUILD,SAVE,COMMITHYGIENE,PLANELISTS,SPECFIX,JOINPARITY,GARAGEFIRST,UISMOKE,PLAYER,ROUNDTRIP,CANDIDATES,SAILPLANE,SKIS,SKISFLY,STOL,DRAFTING,LIVERYFRAME,LIVERYSET,ENERGYBASE,PARTS,REFBLOCK,GARAGEBUGS,EDBUGS,WIPLINE,DESIGNCHECK,INSTANT,FLEET,PRICE,HONESTY,FLOATSCLASSIC,GEN' && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=BUILD,SAVE,COMMITHYGIENE,PLANELISTS,SPECFIX,JOINPARITY,GARAGEFIRST,UISMOKE,PLAYER,ROUNDTRIP,CANDIDATES,SAILPLANE,SKIS,SKISFLY,STOL,DRAFTING,LIVERYFRAME,LIVERYSET,ENERGYBASE,PARTS,REFBLOCK,GARAGEBUGS,EDBUGS,WIPLINE,DESIGNCHECK,INSTANT,FLEET,PRICE,HONESTY,FLOATSCLASSIC,GEN; echo "### run_gates exit $?"
+runner: WORKER-10 (cloud), node only
