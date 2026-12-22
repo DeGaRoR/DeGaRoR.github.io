@@ -1,14 +1,12 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T03:36:38Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.77 0.50 0.17
+- State: ALIVE. Updated: 2026-12-22T03:52:50Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.13 3.67 2.54
 
 ## Running now (here)
 - CONTAINER RESTART at 03:34Z killed labend-1, labend-2 and deform-cert-p mid-run (no verdicts lost: none had been taken). Restarted:
 - labend-1      ref=0f09fefae [build]  restarted 03:36Z -> claude/ci-results-labend-1 (the cut first run kept as run1-cut-by-container-restart.log)
 - deform-cert-p ref=c5fa383ed [build, uncommitted] probes, restarted 03:36Z -> claude/ci-results-deform-cert-p (+ fleet_new.json, fleet_base.json)
-- short Deform chain on the spare core, one after another: deform-turn-c (3aec9af11) -> deform-wall-p (2da3f6cfb) -> deform-broke-a (91f2da96b)
-  (deform-turn-c was asked "after deform-cert-p, before deform-cert-c": cert-c already runs on a helper, so it runs now on the free core)
 - NEXT here: labend-2 (ref=0f09fefae [build]) when labend-1 ends; run one at a time now to keep the load near 4 cores and away from the runner's 1800 s cut.
 
 ## Running on helper cloud sessions (spawned by WORKER-10: 5 of the 5 allowed; they will be reused for later jobs)
@@ -26,6 +24,9 @@
 - DROPPED: ws450-2 (A0 Assist: its owner ran it elsewhere as ws450-3)
 
 ## Finished jobs
+- deform-turn-c   turn.js PC-6, exit 0 (HEAD 3aec9af11, no build) -> claude/ci-results-deform-turn-c  (ran on the spare core beside deform-cert-p: cert-c already on a helper)
+- deform-wall-p   wall.js MASTER core + WS189 core, exit 0 -> claude/ci-results-deform-wall-p
+- deform-broke-a  broke.js beaver + pc6, exit 0 -> claude/ci-results-deform-broke-a
 - deform-pc6-a  probes, exit 0, all six sections (CERT tree/aero/bundle/h177, TURN tree/aero) -> claude/ci-results-deform-pc6-a
 - reds-jp3-1   jp3.js exit 0 (no gates) -> claude/ci-results-reds-jp3-1
 - labmenu-phonetrip       PHONETRIP PASS (1 PASS 0 FAIL 0 NV)  -> claude/ci-results-labmenu-phonetrip
