@@ -1,15 +1,13 @@
-2026-12-22T17:07:04Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 119/507 at 17:07Z) | ON HELPERS: reds-full8d-5 ; derived106-1 (PAINT is no gate id; runs the other 8) ; pilotreds-7-b since 16:12Z ; wingflex-bisect-1 since 16:18Z (c0d6fcd38 joins master's first-parent line at 0b5b23b5a; stale cores built in the throwaway worktree; * Planes' lead 00251b5d2 probed first)
-QUEUE PLACES: 1 reds-full8d-5 / 2 derived106-1 / 3 pilotreds-7-b / 4 wingflex-bisect-1 (all on helpers; a new job goes to a new helper)
+2026-12-22T17:12:23Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 119/507 at 17:12Z) | ON HELPERS: derived106-1 (PAINT is no gate id; runs the other 8) ; pilotreds-7-b since 16:12Z ; wingflex-bisect-1 since 16:18Z (c0d6fcd38 joins master's first-parent line at 0b5b23b5a; stale cores built in the throwaway worktree; * Planes' lead 00251b5d2 probed first)
+QUEUE PLACES: 1 derived106-1 / 2 pilotreds-7-b / 3 wingflex-bisect-1 (all on helpers; a new job goes to a new helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
-- RULE (A0 Assist, 21:39Z): every job starts with git fetch -q origin master:refs/remotes/origin/master (built into the job start).
-- RULE (own, 22 Dec 00:1xZ): a sharded gate is read from EVERY shard's own GATE line (bin/gatever.js); a shard with none = NO VERDICT. Corrections pushed for width-1-ab (ARCHETYPES) and nc3-node-base (OPENORDER).
+BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 109; every result is on its claude/ci-results-<id> branch)
-rg-grass130-1 DONE 2026-12-21T06:18Z 0e39bbf0f (7c115e1e2: 5 PASS / 4 FAIL COVER 1, COVERGROW 2, COVERBLOCKS 1, FRAMECOST 16; base 088dd1e3b: COVER PASS, others same reds)
+(last 36 of 110; every result is on its claude/ci-results-<id> branch)
 rg-treewalk-2 DONE 2026-12-21T07:21Z c8efa81c1 (b280efcf1: 11 PASS / 2 FAIL SCENERYED 1, FRAMECOST 15; base fcc24a5eb: same reds)
 rg-treerows-1 DONE 2026-12-21T08:26Z 09bab1ea0 (ea1845e3d: 9 PASS / 1 FAIL FRAMECOST 19; base b280efcf1 FRAMECOST 15; 4 rows branch only: stand/world grHeight+terrainH)
 rg-treerows-probe DONE 2026-12-21T11:28Z c42c9cb97 (stand: A fill BUSY, B QUIET; grHeight A 1435.5 / B none; no SETTLE, not set)
@@ -45,3 +43,4 @@ cockpitfix-c2 DONE 11:03Z (helper session_01RorUqEA13mJcChuNQU9mQ1) push 1d71516
 - wingflex-m1 DONE (here; push 5344070b3; master 8dec759d6, committed build): GATE WINGFLEX: FAIL (1) - FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]; 18 KNOWN; --selftest GATE WINGFLEX: PASS
 - realband-dry-1 DONE (helper; push aa978804d; 86206e6c4 built): line 1 --write wrote 24 figures (pa18f 15, petrel42 9), no GATE line, exit 0; line 2 GATE REALBAND: PASS (18 planes, 0 FAIL rows); baseline diff 61+/26- - verified from the logs
 - boom-bisect-1 DONE (here; push 3fab1f7d0): culprit 4ab3c819d HULL-B50 composite recalibration (carbon k x0.55, lin x0.45; src/core/60_gen_spec.js); parent d8e59d31c GOOD 2.83, culprit BAD 4.20, twice each; stale cores built in the throwaway worktree (noted)
+- reds-full8d-5 DONE (helper; push 2419eb839 + WORKER-5's d8ad00872; 8dec759d6 no build): 70 PASS / 13 FAIL / 0 NO VERDICT; DERIVED 8/8 PASS. FAIL: DMGLOOK, SCENERYED, DMGTYRE, DMGDAMP, PREMRASTER, DESIGNCHECK, PHONETAP*, DMGSETTLE, SKISARDENT, ALTIPORT, DESTTO, ARCHETYPES, PILOTPAGE*. *browser: PHONETAP on SwiftShader (not a real GPU), PILOTPAGE 'no page target' - FAIL by their GATE lines, no game verdict here
