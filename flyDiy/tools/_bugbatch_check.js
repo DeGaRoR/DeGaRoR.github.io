@@ -6,11 +6,14 @@
 //           Stearman, the Camel, the roadster: an open pilot pit has no windshield/waistband edge and no dashRim, and
 //           the panel was silently skipped); and the panel stands in the pit the PILOT sits in (a rear-seat pilot's
 //           bay 1 opening, the Tiger Moth's), ahead of the pilot
+//   WS-009  the open pit's front section answers the reference section (the user, the Mini-Max and the Tiger Moth): a
+//           reference row moved in the editor carries every SET frame row by its derived move (cageRefRide), so the
+//           round body's windscreen pair and a fitted cockpit move with the cockpit ring - five open-pit cards
 //   WS-047  a half-width row reads out the WHOLE width in metres: the Mini-Max's "half width" 0.35 (cage units, one
 //           side) is a 0.52 m cabin, and it read "0.350 ≈ 0.26 m" (the user: "the Mini-Max says 35 cm"); the readout
 //           is checked against the cabin the sheet really draws
 //
-//   node tools/_bugbatch_check.js [--only ws008,ws047] [--verbose]
+//   node tools/_bugbatch_check.js [--only ws008,ws009,ws047] [--verbose]
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -60,6 +63,52 @@ if (want('ws008')) {
     const atPil = Math.abs(dMid - pilArc) === Math.min(...near) && Math.max(...dz) <= pilArc + 0.05;
     verdict('WS-008: ' + key + ': the panel stands at the ' + (arcs.length > 1 ? seat + ' (the pilot\'s) pit\'s' : 'pit\'s') + ' fore coaming, behind it',
       atPil, 'dash z ' + Math.min(...dz).toFixed(2) + '..' + Math.max(...dz).toFixed(2) + ', fore arcs at ' + arcs.map(a => mean(a).toFixed(2)).join(' / '));
+  }
+}
+
+// ---- WS-009: the open pit's front section answers the reference section --------------------------------------------
+// the five open-pit cards (round body G3510 + an open pilot pit G3511; the Mini-Max is the user's): each reference row
+// is moved as the editor moves it (CAGE2.cageRefRide where it exists; the bare key where it does not - the master's
+// editor) and (a) every SET frame row keeps its deviation from what the frame derives (master: the absolute row stood,
+// so the deviation swallowed the move - every card born from the defaults has a set windscreen bottom, the ringScrBot
+// seed), (b) the round body's front rings (the windscreen pair, the nose's mid ring) and the cockpit's rings move with
+// the cockpit ring 'ring' within 30 % of the step (master, the Tiger Moth's keel -8 cm: the ring -8.0, the windscreen
+// pair -0.7 - a step in the forward decking)
+if (want('ws009')) {
+  console.log('WS-009 the open pit\'s front section answers the reference section');
+  const CARDS = ['builds/candidates/tigermoth_2026-10.json', 'builds/candidates/stearman_2026-10.json', 'builds/candidates/camel_2026-10.json',
+    'builds/candidates/roadster_2026-11.json', 'builds/player/minimax_2026-12-04.json'];
+  const STEPS = [['halfW', 0.08, 'w'], ['roofHalfW', 0.06, null], ['roofY', 0.08, 't'], ['keelY', -0.08, 'b'], ['waistY', 0.05, null]];
+  const FOLLOW = ['aeroWsA', 'aeroWsB', 'noseMid', 'pilCabB', 'pilCabA'];
+  const ringsOf = P => { const r = C2.cageResolve(C2.cageSpec(Object.assign({}, P))), out = {};
+    for (const g of (r.rings || [])) { let w = 0, t = -9, b = 9;
+      for (const q in (g.lv || {})) { const v = g.lv[q]; if (!v) continue; w = Math.max(w, Math.abs(v.x)); t = Math.max(t, v.y); b = Math.min(b, v.y); }
+      out[g.name] = { w, t, b }; }
+    return out; };
+  const setDev = P => { const S = C2.cageSpec(Object.assign({}, P)), o = {};
+    for (const fk of C2.CAGE_FRAME_ORDER) { const keys = C2.CAGE_FRAME_KEYS[fk];
+      for (const q in keys) if (/^fr/.test(keys[q]) && !/Z$/.test(keys[q]) && P[keys[q]] != null) o[keys[q]] = S.frames[fk].d[q]; }
+    return o; };
+  const edit = (P, k, v) => { if (C2.cageRefRide) C2.cageRefRide(P, k, v); else P[k] = v; return P; };
+  for (const rel of CARDS) {
+    const key = path.basename(rel, '.json'), cage = C2.cageFromSpec(specOfFile(rel));
+    const open = C2.cageAnyOpen ? C2.cageAnyOpen(cage) : !!cage.cpOpen;
+    if (!(+cage.aeroNose > 0) || !open) { verdict('WS-009: ' + key + ' is an open pit on the round body', false, 'aeroNose ' + cage.aeroNose + ', open ' + open); continue; }
+    const r0 = ringsOf(cage), d0 = setDev(cage);
+    const devBad = [], geoBad = [];
+    for (const [k, st, ax] of STEPS) {
+      const P = edit(Object.assign({}, cage), k, +cage[k] + st);
+      const d1 = setDev(P);
+      for (const pk in d0) if (Math.abs(d1[pk] - d0[pk]) > 1e-9) devBad.push(k + ': ' + pk + ' ' + (d1[pk] - d0[pk] >= 0 ? '+' : '') + (d1[pk] - d0[pk]).toFixed(3));
+      if (!ax) continue;
+      const r1 = ringsOf(P), ref = r1.ring[ax] - r0.ring[ax];
+      for (const n of FOLLOW) if (r0[n] && r1[n]) { const m = r1[n][ax] - r0[n][ax];
+        if (Math.abs(m - ref) > 0.3 * Math.abs(st)) geoBad.push(k + ': ' + n + ' ' + (m >= 0 ? '+' : '') + m.toFixed(3) + ' vs ring ' + (ref >= 0 ? '+' : '') + ref.toFixed(3)); }
+    }
+    verdict('WS-009: ' + key + ': every set frame row keeps its deviation as the reference section moves (' + Object.keys(d0).length + ' set)',
+      !devBad.length, devBad.length ? devBad.slice(0, 6).join('; ') + (devBad.length > 6 ? ' (+' + (devBad.length - 6) + ')' : '') : '');
+    verdict('WS-009: ' + key + ': the front section and the cockpit move with the cockpit ring (width, roof, keel)',
+      !geoBad.length, geoBad.length ? geoBad.slice(0, 6).join('; ') + (geoBad.length > 6 ? ' (+' + (geoBad.length - 6) + ')' : '') : '');
   }
 }
 

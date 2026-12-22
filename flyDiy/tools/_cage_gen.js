@@ -9729,6 +9729,37 @@ function cageFrameTable(P, S, F, A) {
   A.keel.z += dw.botZ;
 }
 
+// WS-009 (the user, 30 Nov + 1 Dec, the Minimax and the Tiger Moth: "the cut-fuselage front section does not respond to
+// the overall reference section, although it should"): A SET FRAME ROW RIDES THE REFERENCE SECTION. A frame row is an
+// absolute height / half-width, null = follow; every aeroplane born from the page's defaults carries a SET windscreen
+// bottom (the ringScrBot -0.015 seed, lifted by cageLiftLegacy), and a fitted card carries set cabin / passenger /
+// boom rows - so moving a reference row left those rings where they stood: the round body's windscreen pair kept its
+// belly while the cockpit ring and the nose dropped with the keel (a step in the forward decking), a fitted cockpit
+// kept its whole section. Now an edit of a reference row moves every SET frame row by what its derived value moved, so
+// the frame keeps its DEVIATION (what it hashes as, bench.js BENCH_FRAME_LEGACY) and the whole section answers. It
+// rewrites rows in the editor's P only: the build reads P as before, so a saved card builds bit-identical. Fore/aft
+// rows (offsets already) and a frame's own keys (aftRoofY, tailHalfW ...: values, not deviations) stand.
+const CAGE_REF_ROWS = ['roofY', 'keelY', 'waistY', 'halfW', 'roofHalfW'];
+function cageRefRide(P, k, v) {
+  if (CAGE_REF_ROWS.indexOf(k) < 0 || P[k] == null || v == null || !isFinite(+v) || !isFinite(+P[k])) { P[k] = v; return P; }
+  let F0 = null, F1 = null;
+  try { F0 = cageSpec(Object.assign({}, P)).frames; } catch (e) { F0 = null; }
+  P[k] = v;
+  if (!F0) return P;
+  try { F1 = cageSpec(Object.assign({}, P)).frames; } catch (e) { return P; }
+  for (const fk of CAGE_FRAME_ORDER) {
+    const keys = CAGE_FRAME_KEYS[fk];
+    if (!F0[fk] || !F1[fk]) continue;
+    for (const q in keys) {
+      const pk = keys[q];
+      if (!/^fr/.test(pk) || /Z$/.test(pk) || P[pk] == null || !isFinite(+P[pk])) continue;
+      const dd = +F1[fk].def[q] - +F0[fk].def[q];
+      if (isFinite(dd) && dd !== 0) P[pk] = +P[pk] + dd;
+    }
+  }
+  return P;
+}
+
 // THE LIFT: a P that carries retired rows (a save from before T2.1, a preset
 // written against the ring editor, the pod's aft twins substituted onto the
 // aft half) is converted to the frame rows — the offset lands as an ABSOLUTE
@@ -12227,7 +12258,7 @@ if (typeof module !== 'undefined')
                      CAGE_OPEN_ROWS, CAGE_ZERO_ABSENT, CAGE_DEFAULT_ABSENT, cageAnyOpen, cageOpenings,
                      CAGE_FRAME_KEYS, CAGE_FRAME_ORDER, CAGE_FRAME_NAMES, CAGE_LEGACY_FRAME,
                      CAGE_PILOT_ROWS, CAGE_PILOT_OLD, CAGE_PILOT_GONE,
-                     cageLiftLegacy, cageHasLegacy, CAGE_LEGACY_KEYS,
+                     cageLiftLegacy, cageHasLegacy, CAGE_LEGACY_KEYS, CAGE_REF_ROWS, cageRefRide,
                      CAGE_UNIT,
                      buildCage2, cageHullLines, cageHullTable, cageHullFit, cageHullFitAll, cageHullSpec, CAGE_HULL_ROWS, cageResolve, cageNamedZ, cageFirewallZ, cageSpec, cageSubdivide, cageRefitArc, cageSubdivideRegion, cageEyeLevel, cageEyeFacia,
                      cageRims, cageInterior, cageCut, cageGlassSill,
@@ -12240,7 +12271,7 @@ if (typeof window !== 'undefined')
                      CAGE_OPEN_ROWS, CAGE_ZERO_ABSENT, CAGE_DEFAULT_ABSENT, cageAnyOpen, cageOpenings,
                    CAGE_FRAME_KEYS, CAGE_FRAME_ORDER, CAGE_FRAME_NAMES, CAGE_LEGACY_FRAME,
                    CAGE_PILOT_ROWS, CAGE_PILOT_OLD, CAGE_PILOT_GONE,
-                   cageLiftLegacy, cageHasLegacy, CAGE_LEGACY_KEYS,
+                   cageLiftLegacy, cageHasLegacy, CAGE_LEGACY_KEYS, CAGE_REF_ROWS, cageRefRide,
                    CAGE_UNIT,
                    buildCage2, cageHullLines, cageHullTable, cageHullFit, cageHullFitAll, cageHullSpec, CAGE_HULL_ROWS, cageResolve, cageNamedZ, cageFirewallZ, cageSpec, cageSubdivide, cageRefitArc, cageSubdivideRegion, cageEyeLevel, cageEyeFacia,
                    cageRims, cageInterior, cageCut, cageGlassSill,
