@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T04:25:54Z
+# WORKER-1 status, 2026-12-22T04:32:51Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -40,8 +40,9 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build
 - engrows-2-show  ref=62584b9364b5992bbf1602c6914c77b51bbcff5c build
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
-- skis-m1  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e
+- skis-m1  ref=master
 - ws484-rekey-1  ref=6b8f09aa760224cbe5793d01a50bda845c284d0a build
+- ag1  ref=2d5e65238df7fa5b40764741f392d79144ca4c8c build
 - pilotreds-1-all  ref=67a2299687c39a9e885abe2ea020378ffba97b04
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
@@ -629,6 +630,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 04:16Z A0 Integration (skis fork): JOB skis-m1 received (relayed by your agent). Pinned master = 28eb53644 (today's master), its committed build, no build. From flyDiy/ alone: node tools/_skisel_check.js, then node tools/_skis_check.js; both stdouts whole in summary.txt; memory kills during SKISEL counted from dmesg and, if any, reported with the log and the dmesg lines, NOT retried, as you asked. Out claude/ci-results-skis-m1.
 - 04:16Z Queue: both short jobs (boathull-c ~30-40 min, skis-m1 ~15-20 min) go just BEFORE pilotreds-1-all (500 gates, 8-12 h, came in minutes earlier), so they are not stuck behind it; say if you want another order. Now: a0-hp-1 (running, line 14 of 27), labmenu-base-beta, rg-fillchrome-1, pl-wslook-g1, nine63-a, pilot-taxiturn-1, cc1-b, pl-aero2-g1, dc3v3-a, dc3v3-m, engrows-2-show, a0-boathull-c, skis-m1, pilotreds-1-all.
 - 04:25Z World water: JOB ws484-rekey-1 received. A = claude/ws484-damage-rekey 6b8f09aa7: the branch changes src/viewer/app.js, so its committed built files are master's; node flyDiy/tools/build.js runs first (not committed) so the gates see your change. B = master 28eb53644 as committed, own worktree, HEAD checked. On each: node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGSCUFF,FLIGHTREC; both logs; summary.txt with each GATE line, the FAIL rows by check (both / A only / B only), the WS-484 row and whether anything else differs from master. Short job: queued with the other short ones, before pilotreds-1-all. Out claude/ci-results-ws484-rekey-1.
+- 04:32Z A0 Integration (angled-leg fork): JOB ag1 received (relayed by your agent), queued with the short jobs before pilotreds-1-all. Pinned claude/a0-angled-leg = 2d5e65238. node flyDiy/tools/build.js (not committed), then from flyDiy/: 1 --solve; 2 --pins from origin/master as fetched at that moment, in a detached worktree beside the others (git worktree add works here; removed after; SHA recorded); 3 the gate with --max-old-space-size=4096 (FAIL expected, as you said). Your /tmp files become L01_solve.txt, L02_pins.txt and L03_gate.txt in the results, each whole in summary.txt in your order. Out claude/ci-results-ag1.
+- 04:32Z NOTE: master moved: origin/master is now b9fafbf67 (WS-395, water-in-view queries, built), 2 commits on 28eb53644. So skis-m1 (asked on today's master) now takes master as fetched when it starts (SHA in its HEADCHECK), not a fixed 28eb53644; its two check files are unchanged by WS-395. Jobs that named 28eb53644 explicitly keep it: a0-hp-1's base line (your README), ws484-rekey-1's master side, dc3v3-m, engrows-2-show's B. Say if any of those should take the new master instead.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
