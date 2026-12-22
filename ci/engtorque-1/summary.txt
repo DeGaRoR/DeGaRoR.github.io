@@ -1,0 +1,12 @@
+DONE engtorque-1: 3 PASS / 1 FAIL / 0 NO VERDICT / 0 SKIPPED
+ref 0b183eefdbb8acfc657df6fd8364e2da32ef5b7d (HEAD checked), no build (committed built files of master 28eb53644)
+ENGTORQUE      PASS   (GATE ENGTORQUE: PASS)
+PILOTACT       PASS   (GATE PILOTACT: PASS)
+TAKEOFF        FAIL   (GATE TAKEOFF: FAIL)  first: FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+COMMITHYGIENE  PASS   (GATE COMMITHYGIENE: PASS)
+
+FAIL rows, word for word:
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+
+Totals: PASS 3 / FAIL 1 / NO VERDICT 0. run_gates exit 1.
+Note: run on a 4-core cloud box alongside another --jobs=2 battery (deform-cert-b). No timing gate in this list.

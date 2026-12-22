@@ -1,0 +1,105 @@
+[run_gates] 0/4 jobs done · running TAKEOFF 30 s, ENGTORQUE 30 s
+[run_gates] 0/4 jobs done · running TAKEOFF 60 s, ENGTORQUE 60 s
+[run_gates] 0/4 jobs done · running TAKEOFF 90 s, ENGTORQUE 90 s
+[run_gates] 0/4 jobs done · running TAKEOFF 120 s, ENGTORQUE 120 s
+[run_gates] 2/4 jobs done · running TAKEOFF 150 s
+[run_gates] 2/4 jobs done · running TAKEOFF 180 s
+[run_gates] 2/4 jobs done · running TAKEOFF 210 s
+[run_gates] 2/4 jobs done · running TAKEOFF 240 s
+[run_gates] 2/4 jobs done · running TAKEOFF 270 s
+[run_gates] 2/4 jobs done · running TAKEOFF 300 s
+[run_gates] 2/4 jobs done · running TAKEOFF 330 s
+[run_gates] 2/4 jobs done · running TAKEOFF 360 s
+[run_gates] 2/4 jobs done · running TAKEOFF 390 s
+[run_gates] 2/4 jobs done · running TAKEOFF 420 s
+[run_gates] 2/4 jobs done · running TAKEOFF 450 s
+[run_gates] 2/4 jobs done · running TAKEOFF 480 s
+[run_gates] 2/4 jobs done · running TAKEOFF 510 s
+[run_gates] 2/4 jobs done · running TAKEOFF 540 s
+[run_gates] 2/4 jobs done · running TAKEOFF 571 s
+[run_gates] 2/4 jobs done · running TAKEOFF 601 s
+[run_gates] 2/4 jobs done · running TAKEOFF 631 s
+[run_gates] 2/4 jobs done · running TAKEOFF 661 s
+[run_gates] 2/4 jobs done · running TAKEOFF 691 s
+[run_gates] 2/4 jobs done · running TAKEOFF 721 s
+[run_gates] 2/4 jobs done · running TAKEOFF 751 s
+[run_gates] 2/4 jobs done · running TAKEOFF 781 s
+[run_gates] 2/4 jobs done · running TAKEOFF 811 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 32.5 s CPU, 32.4 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.4 Vr 24.7 Vlof 28.3 (1.16 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax 9.1 deg/s  run 355 m  to 15 m 520 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+[run_gates] 3/4 jobs done · running PILOTACT 21 s
+[run_gates] 3/4 jobs done · running PILOTACT 51 s
+[run_gates] 3/4 jobs done · running PILOTACT 81 s
+[run_gates] 3/4 jobs done · running PILOTACT 112 s
+[run_gates] 3/4 jobs done · running PILOTACT 142 s
+[run_gates] 3/4 jobs done · running PILOTACT 172 s
+[run_gates] 3/4 jobs done · running PILOTACT 202 s
+[run_gates] 3/4 jobs done · running PILOTACT 232 s
+[run_gates] 3/4 jobs done · running PILOTACT 262 s
+[run_gates] 3/4 jobs done · running PILOTACT 292 s
+[run_gates] 3/4 jobs done · running PILOTACT 322 s
+=== PILOTACT ===
+PILOT MATRIX: 3 cells, 3 at a time (activity) on core_1797911938752.js
+  ok stock:HOME:calm:stand       completed 440.7 s · sink 0.62 · 1.19 Vs · aim 73 · swing 0.5
+  ok c172:HOME:calm:stand        completed 405.7 s · sink 1.14 · 1.09 Vs · aim 36 · swing 2
+  ok ../builds/cessna172r_2026-11-08.json:HOME:calm:standcompleted 416.4 s · sink 1.13 · 1.09 Vs · aim 45 · swing 2.3
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+  stock:HOME:calm:stand         completed          0        7 m    0.9/min  taxi 17.2        1 m   0.25 m/s   0.62 m/s       1.19       73 m      0.1 m    0.5 deg          0 440.7
+  c172:HOME:calm:stand          completed          0       13 m    0.6/min  taxi 16.8      2.1 m   0.66 m/s   1.14 m/s       1.09       36 m      0.6 m      2 deg          0 405.7
+  ../builds/cessna172r_2026-11-08.json:HOME:calm:stand  completed          0        9 m    0.5/min  taxi 19.4      2.2 m   0.66 m/s   1.13 m/s       1.09       45 m      0.4 m    2.3 deg          0 416.4
+
+3 cells: 3 good, 0 warn, 0 bad
+wall 336 s
+  stock:HOME:calm:stand                                taxi 4.8/17.2  takeoff 4/10  climb 0/0  legs 10/10  downwind 0.4/0.4  base 2/6  final 4.5/1.9  landing 0/0
+  c172:HOME:calm:stand                                 taxi 0/16.8  takeoff 0/7.9  climb 0/0  legs 2.7/6.8  downwind 0.5/0.5  base 3.6/3.6  final 1.1/3.3  landing 2/2
+  ../builds/cessna172r_2026-11-08.json:HOME:calm:stand taxi 0/19.4  takeoff 1.4/2.8  climb 0/0  legs 4.3/7.1  downwind 0.5/0.5  base 1.3/3.8  final 1.1/5.5  landing 0/0
+GATE PILOTACT: PASS
+=== COMMITHYGIENE ===
+note: 1 commit(s) since origin/master (merge-base 28eb53644)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== ENGTORQUE ===
+PASS INERT: propFx off publishes nothing and the hands-off roll runs straight - published 0.000 swing -0.000 deg
+PASS SHAFT: the static rpm within 3 % of the J-3 tied down (2150) - 2116 rpm
+PASS SHAFT: the static torque is P/omega_rated at the prop shaft - 201.3 vs 201.3 N.m
+PASS SHAFT: H = I . Omega, I from the blades (0.2-2 kg.m2) - I 0.683 H 151.4 vs 151.4
+PASS SIGN torque: the Lycoming hand - (bank on the gear, + = right wing down) - -0.4390
+PASS SIGN torque: the other hand mirrors it (25 %) - 0.4390 vs 0.4390
+PASS SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - 323.2410
+PASS SIGN swirl: the other hand mirrors it (25 %) - -323.2410 vs -323.2410
+PASS SIGN gyro: the Lycoming hand + (yaw after a nose-down pitch rate, + = left) - 0.0236
+PASS SIGN gyro: the other hand mirrors it (25 %) - -0.0236 vs -0.0236
+PASS SIGN pfactor: the Lycoming hand + (yaw at alpha 5.9 deg, + = left) - 0.0743
+PASS SIGN pfactor: the other hand mirrors it (25 %) - -0.0743 vs -0.0743
+PASS SIGN pfactor: flown at a positive angle of attack (> 3 deg) - 5.9
+PASS COUPLES: every pass, the forces on a node set sum to nothing and make exactly the moment (1e-9 per N.m) - net 8.82e-13 /m, miss 8.37e-16
+PASS TWIN: same-hand torques add (> 300 N.m), counter-rotating cancel (< 1 N.m) - 369.5 / 0.000 N.m
+PASS TWIN: same-hand leans left on the gear, counter-rotating under a fifth of it - -0.826 / 0.000 deg
+PASS TWIN: the counter-rotating swing under a fifth of the same-hand swing - same -24.25 counter -0.00 deg
+17/17 checks
+GATE ENGTORQUE: PASS
+
+──────── summary ────────
+TAKEOFF   FAIL   819.3 s
+PILOTACT  PASS   336.5 s
+COMMITHYGIENE PASS     1.2 s
+ENGTORQUE PASS   133.1 s
+total           1290.1 s
+wall            1155.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+exit 1

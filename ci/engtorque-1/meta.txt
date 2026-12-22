@@ -1,0 +1,10 @@
+job: engtorque-1 (from * Pilot)
+ref: 0b183eefdbb8acfc657df6fd8364e2da32ef5b7d
+HEAD checked: 0b183eefdbb8acfc657df6fd8364e2da32ef5b7d
+origin/master: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+no build (tools-only change on built master, committed built files used)
+nproc: 4, node v22.24.0
+note: ran alongside deform-cert-b (also --jobs=2) on this 4-core box
+cmd: cd flyDiy && node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=ENGTORQUE,PILOTACT,TAKEOFF,COMMITHYGIENE
+UTC start: 2026-12-22T03:45:19Z
+UTC end: 2026-12-22T04:04:35Z
