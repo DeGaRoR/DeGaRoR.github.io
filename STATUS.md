@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T05:45:08Z (UTC)
+- updated: 2026-12-22T05:57:14Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-hp-4 (landing; ref a295de805, 26 lines), at L15
-- last progress: 2026-12-22T05:45:08Z cockpitfix-c1 queued here (no helper slot left)
+- last progress: 2026-12-22T05:57:14Z a0-labwater-cmp DONE (helper 6f), checked
 
 ## Queue (in order)
 1. cockpitfix-c1 (A0 Integration, cockpit fork): d8a73d5d7 (claude/a0-cockpit-fix), its own build then 22 gates --jobs=2 (all node); out claude/ci-results-cockpitfix-c1. Starts here when a0-hp-4 ends: all 5 helper sessions the user allowed are used (6b and 6e had one-job briefs), so no new helper can be started.
@@ -13,6 +13,7 @@
 - pl-aero3-ski WITHDRAWN at 04:31Z, not started here: * Perf Lead says ref 50391a233 is superseded and it runs elsewhere
 - reds-hp3t2-k3 (* A0 REDS, run by the helper WORKER-6b, checked here): DONE on 100397105, build b84c8a8a5702 as expected: PASS 4 / FAIL 3 / NO VERDICT 0 of 7; red: DMGFABRIC (9 rows), POD (6 'no pod' rows), STOL (1 row: floats); captures exit 0/0/0, _pod_base.json + stol_baseline.json.gz in the folder -> claude/ci-results-reds-hp3t2-k3 (49bf3636d)
 - dc3v3-m3 (A0 Integration, run by the helper WORKER-6e, checked here): DONE on b9fafbf67 (HEAD checked, built locally): PASS 3 / FAIL 1 / NO VERDICT 0 of 4; red: ENGCONFIG (7 rows: quad never wings-level on the downwind; pushpull / trimotor / four load != the saved aeroplane) -> claude/ci-results-dc3v3-m3 (c299ac442)
+- a0-labwater-cmp (A0 Integration, run by the helper WORKER-6f, checked here): DONE. Base 6be44eee7: SKIS / STOL / BEAMSIMD FAIL. Master b9fafbf67: all 3 PASS. WATERDAMP SKIPPED-TIMING. By check name, every labwater-1 FAIL row of SKIS, STOL and BEAMSIMD is red word for word on base and on no row on master: those reds come from claude/a0-labmenu, not from the lab-water change. The one row red only on labwater-1 is WATERDAMP's wall-clock row -> claude/ci-results-a0-labwater-cmp (14907513b)
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
