@@ -1,0 +1,5 @@
+job: reds-43m-1 (from * A0 REDS)
+ref: 3fa6b906fa039de977e5940489beea0f44de9489 (claude/reds-43-m = master 8dec759d6 + reds-43)  HEAD: 3fa6b906fa039de977e5940489beea0f44de9489  HEAD==ref: YES
+start UTC: 2026-12-22T13:15:12Z  nproc: 4  node: v22.24.0  RAM: 15 GB
+cmd (repo root): mkdir -p ci/reds-43m-1 && cd flyDiy && node tools/build.js > ../ci/reds-43m-1/build.log 2>&1; echo "build exit $?" >> ../ci/reds-43m-1/build.log; node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=INSTANT,BOOTLIFT,MICRO,TOUR,ALTIPORT,HINGE,SIMWORKER-EDGES,COMMITHYGIENE > ../ci/reds-43m-1/gates.log 2>&1; echo "exit $?" >> ../ci/reds-43m-1/gates.log; git checkout -q -- .
+W8: --max-old-space-size=4096 on the runner (standing worker rule); started after sidecap-2 so SIMWORKER-EDGES (~8.5 GB) has the memory

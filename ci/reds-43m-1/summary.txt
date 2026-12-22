@@ -1,0 +1,14 @@
+reds-43m-1 (WORKER-8): ref 3fa6b906fa03 built; verdicts from each gate's own GATE line (one per shard for sharded gates), every FAIL row word for word; no GATE line = NO VERDICT.
+
+build: build 07606583ca07, exit 0
+
+INSTANT PENDING
+BOOTLIFT PENDING
+MICRO PENDING
+TOUR PENDING
+ALTIPORT PENDING
+HINGE PENDING
+SIMWORKER-EDGES PENDING
+COMMITHYGIENE PENDING
+
+totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP, 8 pending (rows; a sharded gate one per shard); RUNNING
