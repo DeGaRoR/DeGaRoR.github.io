@@ -1,1 +1,9 @@
-DONE 2026-12-22T06:32:45Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+deform-tailcap-b: TAILCAP on three refs (each checked out and built, uncommitted), from each run's own GATE line. BIPLANE runs: SKIPPED-TIMING on every ref (test_biplane.js is timed: PERF and 'a biplane builds in under 3x the stock').
+
+REF b5f499ef8  [PHYSICS_V = 10, GEN_CERT_V = 8]  TAILCAP FAIL  | BIPLANE SKIPPED-TIMING
+  FAIL rows (1), word for word:
+    FAIL petrel         189 stressed-skin tail members: capped 4 (tension 0, compression 4), worst ask 1.19x its section (660, elevUpDuL/rudLA); unconverged solves refused: 1 (rudRA)
+REF c5fa383ed  [PHYSICS_V = 11, GEN_CERT_V = 8]  TAILCAP FAIL  | BIPLANE SKIPPED-TIMING
+  FAIL rows (1), word for word:
+    FAIL petrel         189 stressed-skin tail members: capped 4 (tension 0, compression 4), worst ask 1.19x its section (660, elevUpDuL/rudLA); unconverged solves refused: 1 (rudRA)
+REF a295de805  [PHYSICS_V = 11, GEN_CERT_V = 7]  TAILCAP NO VERDICT (THROW: Cannot find module tools/_tailcap_check.js - the check is not in this tree)  | BIPLANE SKIPPED-TIMING
