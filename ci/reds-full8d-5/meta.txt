@@ -6,7 +6,7 @@ build: none (--no-build; the ref is built)
 list: full8d/reds-full8d-5.txt @ 3dfee2d6196a2dbecc3419bb99d4c23badd95bb5
 nproc=4
                total        used        free      shared  buff/cache   available
-Mem:              15           2           6           0           7          13
+Mem:              15           2           7           0           6          13
 Swap:              0           0           0
 
 commands (in order):
@@ -54,3 +54,5 @@ line 12 start 2026-12-22T15:50:13Z end 2026-12-22T15:55:26Z exit 0 :: node tools
 LINEDONE 12
 line 13 start 2026-12-22T15:55:26Z end 2026-12-22T16:00:05Z exit 0 :: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RECDIVERGE
 LINEDONE 13
+line 14 start 2026-12-22T16:00:05Z end 2026-12-22T16:17:02Z exit 0 :: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
+LINEDONE 14
