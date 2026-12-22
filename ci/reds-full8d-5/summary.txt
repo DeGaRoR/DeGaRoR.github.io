@@ -194,7 +194,26 @@ ALTIPORT         FAIL       line 10
     |   FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 961 member(s) yielded (first: {"beam":443,"cls":"fus","t":1138.4195831431007}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1133.5); dent: the airframe dented; obstacle: a node inside an obstacle on 5 steps (max 7 nodes))
     |   FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 852.8 m MSL, 1677.8 m out)
     | GATE ALTIPORT: FAIL (4)
-line 11: running (not counted yet)
+DESTTO           FAIL       line 11
+    shard 0/3: GATE DESTTO: PASS
+    shard 1/3: GATE DESTTO: FAIL
+    shard 2/3: GATE DESTTO: PASS
+    |   FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+    | GATE DESTTO: FAIL
+ARCHETYPES       FAIL       line 11
+    shard 0/4: GATE ARCHETYPES: PASS
+    shard 1/4: GATE ARCHETYPES: PASS
+    shard 2/4: GATE ARCHETYPES: FAIL (3)
+    shard 3/4: GATE ARCHETYPES: FAIL (1)
+    |   FAIL   Caravan-alike: the circuit completes — null
+    |   FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+    |   FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+    | GATE ARCHETYPES: FAIL (3)
+    |   FAIL   LS4-alike: the circuit completes — capsized
+    | GATE ARCHETYPES: FAIL (1)
+TUTORFLY         PASS       line 11
+    GATE TUTORFLY: PASS
+line 12: running (not counted yet)
 
-gate rows so far: PASS 66 / FAIL 10 / NO VERDICT 0 / SKIP 0
+gate rows so far: PASS 67 / FAIL 12 / NO VERDICT 0 / SKIP 0
 DERIVED planes: PASS 0 / FAIL 0 / NO VERDICT 0
