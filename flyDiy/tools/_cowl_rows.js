@@ -299,7 +299,7 @@ const COWL_ROWS = [
   { id: 'g_scoop2', name: 'Side scoops', rows: [
     { k: 'scoop2On', label: 'side scoops (a mirrored pair)', lo: 0, hi: 1, step: 1 },
     { k: 'scoop2Rev', label: 'mouths face', lo: 0, hi: 2, step: 1, names: ['as the chin scoop', 'the propeller', 'the firewall (a pusher: into the air)'], when: 'P.scoop2On>0' },
-    { k: 'scoop2Z', label: 'fore / aft: the mouth (lid end \u2192 firewall)', lo: 0, hi: 1, step: 0.01, when: 'P.scoop2On>0' },
+    { k: 'scoop2Z', label: 'fore / aft: the mouth (lid end 0 \u2192 firewall 1; past 1 behind it)', lo: 0, hi: 1.2, step: 0.001, when: 'P.scoop2On>0' },
     { k: 'scoop2Y', label: 'up / down on the side (bottom line -1 \u2192 top line +1)', lo: -0.95, hi: 0.95, step: 0.01, when: 'P.scoop2On>0' },
     { k: 'scoop2Depth', label: 'in / out (+ sunk into the skin, \u2212 standing proud; share of the height)', lo: -0.8, hi: 0.6, step: 0.01, when: 'P.scoop2On>0' },
     { k: 'scoop2Len', label: 'length', lo: 0.05, hi: 2.2, step: 0.01, when: 'P.scoop2On>0' },

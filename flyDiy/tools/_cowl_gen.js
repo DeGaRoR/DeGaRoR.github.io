@@ -1222,7 +1222,7 @@ function buildScoop1(group,mats){
 function s2(k){ const v=P['scoop2'+k]; return v==null?P['scoop'+k]:+v; }
 function scoop2Q(){
   const K=P.scoop2K==null?1:Math.max(0.05,+P.scoop2K), az=P.scoop2Az==null?90:+P.scoop2Az;
-  const r=Math.round(+P.scoop2Rev||0), zs=P.scoop2Z==null?null:clamp(+P.scoop2Z,0,1);
+  const r=Math.round(+P.scoop2Rev||0), zs=P.scoop2Z==null?null:clamp(+P.scoop2Z,0,1.2);
   const dep=P.scoop2Depth==null?1/6:clamp(+P.scoop2Depth,-1,0.9), Lk=P.scoop2L==null?1:clamp(+P.scoop2L,0.1,2);
   const Q={ K, th:(clamp(az,5,175)-90)*Math.PI/180, rev:r===1?false:r===2?true:!!P.scoopRev, zs, dep, Lk };
   // UP / DOWN on its own (the user 22 Dec: "control up, down and lateral individually"): scoop2Y the mouth's height on
@@ -1244,7 +1244,7 @@ function scoop2ThAtY(Y,z){
 // the height share the up / down slider reads while scoop2Y is absent (the panel's follow box)
 function scoop2Height(){
   const Q=scoop2Q(), z=scoop2MouthZ(Q), F=secYSpan(z);
-  return +clamp((secBase(Q.th,z)[1]-F.mid)/F.half,-1,1).toFixed(3);
+  return +clamp((secBase(Q.th,z)[1]-F.mid)/F.half,-1,1).toFixed(4);
 }
 // THE PAIR'S STRETCH [z0, z1] along the cowl, its mouth at z1 (facing the propeller) or at z0 (turned: facing the
 // firewall end). Station absent: scoop 1's own stretch (the mouth at the end its facing picks), the length x scoop2L
@@ -1263,7 +1263,8 @@ function scoop2Span(Q,rev){
 // the pair's mouth station as the fore / aft slider reads it (the panel's follow box while scoop2Z is absent)
 function scoop2Station(){
   const Q=scoop2Q(), S=scoop2Span(Object.assign({},Q,{zs:null}),Q.rev), zM0=P.cowlLen+P.lidLen*0.35;
-  return +clamp(1-(Q.rev?S.z0:S.z1)/Math.max(1e-6,zM0),0,1).toFixed(3);
+  // (past 1: the mouth behind the firewall plane, off the cowl's skin - where a scoop as long as the cowl puts it)
+  return +clamp(1-(Q.rev?S.z0:S.z1)/Math.max(1e-6,zM0),0,1.2).toFixed(4);
 }
 // the section's own point at th (no lobes, ramps or exit: the clean line the scoop rides) and its outward normal there
 function secBase(th,z){ const s=sectionAtZ(z), p=sectPt(th,s); return [p[0], s.cy+p[1]]; }
