@@ -1,0 +1,65 @@
+################ main ################
+start 2026-12-22T06:31:54Z
+cmd: git rev-parse HEAD; cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose; echo "run_gates exit $?"
+
+bb1d86b64f6341f22e14b76aed957cee148b364b
+[run_gates] 0/507 jobs done · running TREESHEETS 30 s, CLOUDSOFT 30 s
+[run_gates] 0/507 jobs done · running TREESHEETS 60 s, CLOUDSOFT 60 s
+[run_gates] 0/507 jobs done · running TREESHEETS 90 s, CLOUDSOFT 90 s
+[run_gates] 0/507 jobs done · running TREESHEETS 120 s, CLOUDSOFT 120 s
+[run_gates] 0/507 jobs done · running TREESHEETS 150 s, CLOUDSOFT 150 s
+[run_gates] 0/507 jobs done · running TREESHEETS 180 s, CLOUDSOFT 180 s
+[run_gates] 0/507 jobs done · running TREESHEETS 210 s, CLOUDSOFT 210 s
+[run_gates] 0/507 jobs done · running TREESHEETS 240 s, CLOUDSOFT 240 s
+[run_gates] 0/507 jobs done · running TREESHEETS 270 s, CLOUDSOFT 270 s
+[run_gates] 0/507 jobs done · running TREESHEETS 300 s, CLOUDSOFT 300 s
+[run_gates] 0/507 jobs done · running TREESHEETS 330 s, CLOUDSOFT 330 s
+[run_gates] 0/507 jobs done · running TREESHEETS 360 s, CLOUDSOFT 360 s
+[run_gates] 0/507 jobs done · running TREESHEETS 390 s, CLOUDSOFT 390 s
+[run_gates] 0/507 jobs done · running TREESHEETS 420 s, CLOUDSOFT 420 s
+[run_gates] 0/507 jobs done · running TREESHEETS 450 s, CLOUDSOFT 450 s
+[run_gates] 0/507 jobs done · running TREESHEETS 480 s, CLOUDSOFT 480 s
+[run_gates] 0/507 jobs done · running TREESHEETS 511 s, CLOUDSOFT 511 s
+[run_gates] 0/507 jobs done · running TREESHEETS 541 s, CLOUDSOFT 541 s
+[run_gates] 0/507 jobs done · running TREESHEETS 571 s, CLOUDSOFT 571 s
+[run_gates] 0/507 jobs done · running TREESHEETS 601 s, CLOUDSOFT 601 s
+[run_gates] 0/507 jobs done · running TREESHEETS 631 s, CLOUDSOFT 631 s
+[run_gates] 0/507 jobs done · running TREESHEETS 661 s, CLOUDSOFT 661 s
+[run_gates] 0/507 jobs done · running TREESHEETS 691 s, CLOUDSOFT 691 s
+[run_gates] 0/507 jobs done · running TREESHEETS 721 s, CLOUDSOFT 721 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 751 s, INSTANT 26 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 781 s, INSTANT 56 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 811 s, INSTANT 86 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 841 s, INSTANT 116 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 871 s, INSTANT 146 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 901 s, INSTANT 176 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 931 s, INSTANT 206 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 961 s, INSTANT 236 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 991 s, INSTANT 266 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 1021 s, INSTANT 296 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 1051 s, INSTANT 326 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 1081 s, INSTANT 356 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 1111 s, INSTANT 386 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 1141 s, INSTANT 416 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 1171 s, INSTANT 446 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 1201 s, INSTANT 476 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 1231 s, INSTANT 506 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 1261 s, INSTANT 536 s
+[run_gates] 1/507 jobs done · running CLOUDSOFT 1291 s, INSTANT 566 s
+[run_gates] 2/507 jobs done · running INSTANT 596 s, NOCONES 10 s
+[run_gates] 2/507 jobs done · running INSTANT 626 s, NOCONES 40 s
+[run_gates] 2/507 jobs done · running INSTANT 656 s, NOCONES 70 s
+[run_gates] 2/507 jobs done · running INSTANT 686 s, NOCONES 100 s
+[run_gates] 2/507 jobs done · running INSTANT 716 s, NOCONES 130 s
+[run_gates] 2/507 jobs done · running INSTANT 746 s, NOCONES 160 s
+[run_gates] 2/507 jobs done · running INSTANT 776 s, NOCONES 190 s
+[run_gates] 2/507 jobs done · running INSTANT 806 s, NOCONES 220 s
+[run_gates] 2/507 jobs done · running INSTANT 836 s, NOCONES 250 s
+[run_gates] 2/507 jobs done · running INSTANT 866 s, NOCONES 280 s
+[run_gates] 2/507 jobs done · running INSTANT 896 s, NOCONES 310 s
+[run_gates] 2/507 jobs done · running INSTANT 927 s, NOCONES 340 s
+[run_gates] 2/507 jobs done · running INSTANT 957 s, NOCONES 370 s
+[run_gates] 2/507 jobs done · running INSTANT 987 s, NOCONES 400 s
+[run_gates] 2/507 jobs done · running INSTANT 1017 s, NOCONES 430 s
+[run_gates] 2/507 jobs done · running INSTANT 1047 s, NOCONES 460 s
+

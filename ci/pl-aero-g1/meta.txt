@@ -3,3 +3,7 @@ sha: bb1d86b64f6341f22e14b76aed957cee148b364b (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
 state: PARTIAL: 0 batch(es) ended (auto-pushed as each ends)
 
+[main]
+start 2026-12-22T06:31:54Z
+cmd: git rev-parse HEAD; cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose; echo "run_gates exit $?"
+
