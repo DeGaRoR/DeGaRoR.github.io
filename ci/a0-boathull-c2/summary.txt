@@ -1,28 +1,37 @@
-RUNNING a0-boathull-c2 on 56c3c2720 (claude/a0-boathull): CARD side PASS 16 / FAIL 0 / NO VERDICT 0 of 16; MASTER-JOIN side (the same tree, master 28eb53644's tools/_cage_join.js laid over) PASS 0 / FAIL 0 / NO VERDICT 0 of 16
+DONE a0-boathull-c2 on 56c3c2720 (claude/a0-boathull): CARD side PASS 16 / FAIL 0 / NO VERDICT 0 of 16; MASTER-JOIN side (the same tree, master 28eb53644's tools/_cage_join.js laid over) PASS 15 / FAIL 1 / NO VERDICT 0 of 16
 verdicts only from a gate's own "GATE <ID>: PASS/FAIL" line; a timeout, crash, kill or missing GATE line is NO VERDICT. Built once (node flyDiy/tools/build.js, never committed), both sides --no-build. Logs: card.log, master.log (/tmp/card.txt and /tmp/master.txt from the command, word for word); cmd_out.txt = the CARD / MASTER-JOIN grep lines the command printed.
 
 gate | CARD | MASTER-JOIN
-BOATLAB | PASS | not run yet
-HULL | PASS | not run yet
-FLOATS | PASS | not run yet
-FLOATSCLASSIC | PASS | not run yet
-FLOATKIT | PASS | not run yet
-FLOATLETTERS | PASS | not run yet
-HYDRODYN | PASS | not run yet
-HYDRO | PASS | not run yet
-SEAPLANE | PASS | not run yet
-WATER | PASS | not run yet
-WATERDAMP | PASS | not run yet
-WATERRAMP | PASS | not run yet
-PIERS | PASS | not run yet
-PLANELISTS | PASS | not run yet
-CARDS | PASS | not run yet
-COMMITHYGIENE | PASS | not run yet
+BOATLAB | PASS | FAIL
+HULL | PASS | PASS
+FLOATS | PASS | PASS
+FLOATSCLASSIC | PASS | PASS
+FLOATKIT | PASS | PASS
+FLOATLETTERS | PASS | PASS
+HYDRODYN | PASS | PASS
+HYDRO | PASS | PASS
+SEAPLANE | PASS | PASS
+WATER | PASS | PASS
+WATERDAMP | PASS | PASS
+WATERRAMP | PASS | PASS
+PIERS | PASS | PASS
+PLANELISTS | PASS | PASS
+CARDS | PASS | PASS
+COMMITHYGIENE | PASS | PASS
 
 LINE CARD: FAIL ROWS, VERBATIM (and the first 20 lines of any gate with no GATE line)
   none
 
 LINE MASTER-JOIN: FAIL ROWS, VERBATIM (and the first 20 lines of any gate with no GATE line)
-  not run yet
+  BOATLAB: GATE BOATLAB: FAIL
+      FAIL aftBlade: B4 the drawn keel +59.2 cm from the keel the water floats (median of 53 stations, p10 +57.3, p90 +116.0; within 3 cm)
+      FAIL seawind: B4 the drawn keel +64.6 cm from the keel the water floats (median of 54 stations, p10 +63.3, p90 +137.1; OPEN WS-502, held within 8 cm: the drawn keel stands ~6 cm over the floated keel after the gunwale calibration (master +64.6 cm), cause open)
+      FAIL pylonTractor: B4 the drawn keel +59.5 cm from the keel the water floats (median of 60 stations, p10 +59.0, p90 +131.1; within 3 cm)
+      FAIL be103: B4 the drawn keel +59.3 cm from the keel the water floats (median of 53 stations, p10 +58.2, p90 +105.1; within 3 cm)
+      FAIL tandem: B4 the drawn keel +59.3 cm from the keel the water floats (median of 53 stations, p10 +58.6, p90 +105.6; within 3 cm)
+      FAIL rodBoat: B4 the drawn keel +58.9 cm from the keel the water floats (median of 38 stations, p10 +58.0, p90 +65.8; within 3 cm)
+      FAIL twoStep: B4 the drawn keel +59.3 cm from the keel the water floats (median of 55 stations, p10 +56.4, p90 +140.3; within 3 cm)
+      FAIL fourBare: B4 the drawn keel +59.4 cm from the keel the water floats (median of 56 stations, p10 +58.7, p90 +124.2; within 3 cm)
+      FAIL pushAft: B4 the drawn keel +59.2 cm from the keel the water floats (median of 22 stations, p10 +57.5, p90 +59.5; within 3 cm)
 
 BY NAME (numbers as #), the gates red on the CARD side: rows on both / only on CARD / only on MASTER-JOIN

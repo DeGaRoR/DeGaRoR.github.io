@@ -12,3 +12,9 @@ git status --porcelain after the build (never committed):
    M flyDiy/index.html
    M flyDiy/sw.js
    M flyDiy/version.json
+git status --porcelain after the command (tools/_cage_join.js should be back as on the ref):
+   M flyDiy/dev.html
+   M flyDiy/index.html
+   M flyDiy/sw.js
+   M flyDiy/version.json
+end: 2026-12-22T09:33:18Z
