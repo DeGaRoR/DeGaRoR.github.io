@@ -1,6 +1,6 @@
-2026-12-22T18:10:38Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 156/507 at 18:10Z) | heat-impact-1 since 18:10Z HERE (HEATNET + impact table, nice 10) | ON HELPERS: derived106-1 ; pilotreds-7-b since 16:12Z ; cards-a4 since 17:40Z | WAITING FOR A HELPER SLOT (start refused: session limit): cards-b4, cards-ma4, cards-mb4
-QUEUE PLACES: 1 heat-impact-1 (here) / 2 derived106-1 / 3 pilotreds-7-b / 4 cards-a4 (helpers) / 5 cards-b4 / 6 cards-ma4 / 7 cards-mb4 (waiting for a slot)
+2026-12-22T18:51:51Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 168/507 at 18:51Z) | heat-impact-1 since 18:09Z HERE (HEATNET PASS; impact table baking) | ON HELPERS: derived106-1 ; pilotreds-7-b since 16:12Z ; cards-a4 since 17:40Z | WAITING FOR A HELPER SLOT (start refused: session limit): cards-b4, cards-ma4, cards-mb4
+QUEUE PLACES: 1 heat-impact-1 (here) / 2 thrplate-2 (here next, starts by itself) / 3 derived106-1 / 4 pilotreds-7-b / 5 cards-a4 (helpers) / 6 cards-b4 / 7 cards-ma4 / 8 cards-mb4 (waiting for a slot)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
