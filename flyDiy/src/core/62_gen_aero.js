@@ -871,27 +871,32 @@ function genHeatOpenings(S, op) {
     list.push({ what, A, n: n > 0 ? n : 1, pos, normal, r, gill: what === 'gills',
                 dir: (o && o.dir) || base.dir || null, item: o && o.item != null ? o.item : null });
   };
-  const OP = Array.isArray(U.openings) ? U.openings : Array.isArray(C.openings) ? C.openings : null;
-  if (OP) for (const o of OP) {
+  // THE LIST AND THE FIXED KEYS, KIND BY KIND (WS-520 6b + WS-522): an entry of spec.cooling.openings (unit 0's sizes, scaled
+  // by the unit's area factor) or of units[k].openings (that unit's own sizes) stands for its KIND - a kind the list
+  // names is never read from the fixed keys too (never both); a kind it does not name still is. So Garage's cut-outs
+  // (kinds of their own) add to today's face / scoop / ring, and Planes' full scoop list replaces the scoop keys.
+  const OPu = Array.isArray(U.openings) ? U.openings : null, OP = OPu || (Array.isArray(C.openings) ? C.openings : []);
+  const named = new Set(OP.map(o => o && o.what));
+  for (const o of OP) {
+    if (!o || typeof o !== 'object') continue;
     const base = AT[o.what] || (o.what === 'scoop' ? (o.end === 'firewall' ? AT.scoopAft : AT.scoopFwd) : o.end === 'prop' ? AT.face : AT.exit);
-    add(o.what, kf * n0(o.A), +o.n || 1, base, o);
-  } else {
-    add('face', kf * n0(C.face), 1, AT.face);
-    const rev = turned ? !+C.scoopRev : !!+C.scoopRev;
+    add(o.what, (OPu ? 1 : kf) * n0(o.A), +o.n || 1, base, o);
+  }
+  if (!named.has('face')) add('face', kf * n0(C.face), 1, AT.face);
+  const rev = turned ? !+C.scoopRev : !!+C.scoopRev;
+  if (!named.has('scoop')) {
     add('scoop', kf * n0(turned ? C.scoopAlt : C.scoop), 1, rev ? AT.scoopAft : AT.scoopFwd);
     // (WS-518: the scoop list's mouths facing the other way from scoop 1 - the cowl layer's scoopOpp, absent before it)
     add('scoop', kf * n0(turned ? C.scoopOppAlt : C.scoopOpp), 1, rev ? AT.scoopFwd : AT.scoopAft, { item: 1 });
-    add('nacInlet', kf * n0(C.nacInlet), 1, AT.nacInlet);
-    // (H1b: a measured ring holds the lowered bottom - the exit strip is inside it, never counted twice; a unit's own
-    // ring and band are already its own size, the cowl's are scaled by its area factor)
-    const hasRing = C.ring != null || U.ring != null;
-    if (!hasRing) add('exit', kf * n0(C.exit), 1, AT.exit);
-    else {
-      add('ring', U.ring != null ? n0(U.ring) : kf * n0(C.ring), 1, AT.ring);
-      add('band', U.band != null ? n0(U.band) : kf * n0(C.band), 1, AT.band);
-    }
-    add('gills', kf * n0(C.gills), 1, AT.gills);
   }
+  if (!named.has('nacInlet')) add('nacInlet', kf * n0(C.nacInlet), 1, AT.nacInlet);
+  // (H1b: a measured ring holds the lowered bottom - the exit strip is inside it, never counted twice; a unit's own
+  // ring and band are already its own size, the cowl's are scaled by its area factor)
+  const hasRing = C.ring != null || U.ring != null || named.has('ring');
+  if (!hasRing && !named.has('exit')) add('exit', kf * n0(C.exit), 1, AT.exit);
+  if (hasRing && !named.has('ring')) add('ring', U.ring != null ? n0(U.ring) : kf * n0(C.ring), 1, AT.ring);
+  if (hasRing && !named.has('band')) add('band', U.band != null ? n0(U.band) : kf * n0(C.band), 1, AT.band);
+  if (!named.has('gills')) add('gills', kf * n0(C.gills), 1, AT.gills);
   return { list, L, Rc };
 }
 

@@ -143,6 +143,16 @@ console.log('RING AND BAND (H1b, WS-520 1/1b: the cowl outside its firewall, the
   const uR = U.find(B => B.what === 'ring'), uF = U.find(B => B.what === 'face');
   ok(uR && Math.abs(uR.A - 0.011) < 1e-12 && Math.abs(uF.A - 0.025) < 1e-12 && !U.some(B => B.what === 'band'),
      'a unit\'s own ring is its own size (' + (uR && uR.A) + '), the rest scaled by its area factor (face ' + (uF && uF.A) + ')');
+  // the list stands for its kinds only (WS-522: a cut-out adds to today's keys; a listed scoop replaces the scoop keys)
+  const cut = { what: 'cutout', A: 0.006, n: 2, pos: [0.3, 0.1, 0.4], normal: [1, 0, 0], end: 'side', item: 0 };
+  const LC = C.genHeatOpenings(Object.assign({}, base, { cooling: Object.assign({}, base.cooling, { scoop: 0.02, openings: [cut] }) }), { k: 0 }).list;
+  const cB = LC.find(B => B.what === 'cutout');
+  ok(cB && cB.n === 2 && cB.A === 0.006 && cB.pos[0] === 0.3 && ['face', 'scoop', 'ring', 'band'].every(w => LC.some(B => B.what === w)),
+     'a cut-out pair adds to the face, the scoop, the ring and the band (' + LC.map(B => B.what + (B.n > 1 ? ' x' + B.n : '')).join(', ') + ')');
+  const LS = C.genHeatOpenings(Object.assign({}, base, { cooling: Object.assign({}, base.cooling, { scoop: 0.02, openings: [{ what: 'scoop', A: 0.01, n: 2, end: 'prop', item: 0 }] }) }), { k: 0 }).list;
+  ok(LS.filter(B => B.what === 'scoop').length === 1 && LS.find(B => B.what === 'scoop').A === 0.01, 'a listed scoop replaces the scoop keys, never both');
+  const LU = C.genHeatOpenings(Object.assign({}, base, { cooling: Object.assign({}, base.cooling, { units: [{ k: 0.5, openings: [cut] }] }) }), { k: 0 }).list;
+  ok(LU.find(B => B.what === 'cutout').A === 0.006 && LU.find(B => B.what === 'face').A === 0.025, 'a unit\'s own list is its own size, the fixed keys scaled by its area factor');
   const N = C.genHeatOpenings(base, { k: 0 }), rho = 1.13, kCore = 2 * rho * K.dpNeed / 0.36;
   const run = uz => { const F = C.genHeatField({ V: 30, rho, T: 900, R: 0.9, zd: N.L + K.gap, uz });
     return C.genHeatSolve({ open: N.list.map(B => ({ A: B.A, n: B.n, Cd: K.Cd, rho, p: C.genHeatOpenP(B, F(B.pos[2], B.r), uz, K, N.L) })), kCore, rhoCore: rho }); };
