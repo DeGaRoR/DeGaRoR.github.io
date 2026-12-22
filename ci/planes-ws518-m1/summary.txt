@@ -1,0 +1,95 @@
+IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 77 PENDING, 1 PASS, 3 SKIPPED-BROWSER (rows = gates and shards).
+Verdict = each gate's / shard's own GATE line. No GATE line = NO VERDICT; a timeout cut = CUT; an OOM kill gets one re-run alone.
+
+gate/shard     | verdict
+----------------------------------------------------------------------
+ACCEPT         | PENDING
+AIDS           | PENDING
+ALTIPORT       | PENDING
+ARCHETYPES     | PENDING
+AUDIOENG       | PENDING
+BENCH          | PENDING
+BOATLAB        | PENDING
+BRAKEDRAW      | PENDING
+CANDIDATES     | PENDING
+CLIP           | PENDING
+CONTRACTS      | PENDING
+COOL           | PENDING
+COWL           | PENDING
+CREWSEATS      | PENDING
+CTXRESTORE     | PENDING
+DERIVED        | PENDING
+DESIGNCHECK    | PENDING
+DESIGNSIM      | PENDING
+DMGMEMBERS     | PENDING
+DMGPOD         | PENDING
+ECON           | PENDING
+ENGCONFIG      | PENDING
+ENGINEDIALS    | PENDING
+ENGUNITS       | PENDING
+FIN            | PENDING
+FLEET          | PENDING
+FLEX           | PENDING
+FREIGHT        | PENDING
+GEN            | PENDING
+GEOPARITY      | PENDING
+GPSFACE        | PENDING
+HANDLE         | PENDING
+HULL           | PENDING
+JOIN           | PENDING
+JOINPARITY     | PENDING
+LEAVES         | PENDING
+LIVERYFRAME    | PENDING
+LIVERYSET      | PENDING
+LIVERYSTICKERS | PENDING
+LOAD           | PENDING
+MEDIA          | PENDING
+MISSIONFEAS    | PENDING
+MISSIONS       | PENDING
+MUDCOAT        | PENDING
+NACLAG         | PENDING
+NAMES          | PENDING
+NEWPLANE       | PENDING
+OPENORDER      | PENDING
+PARTS          | PENDING
+PERFBENCH      | PENDING
+PHONEFX        | PENDING
+PHONETRIP      | PENDING
+PILLAR         | PENDING
+PILOT          | PENDING
+PILOTCANFLY    | PENDING
+PLANEFICHE     | PENDING
+PLANELISTS     | PENDING
+POD            | PENDING
+PRICE          | PENDING
+PROCURE        | PENDING
+PROFILE        | PENDING
+PROPCLEAR      | PENDING
+QSCUT          | PENDING
+ROLLSND        | PENDING
+SIMWORKER      | PENDING
+SNAPSHOTS      | PENDING
+SPECFIX        | PENDING
+STICKERFIT     | PENDING
+STOL           | PASS
+STORY          | PENDING
+TAILSKIN       | PENDING
+TAXICLEAR      | PENDING
+TECH           | PENDING
+TIPROW         | PENDING
+UISMOKE        | PENDING
+WINGFLEX       | PENDING
+WINGSTRUCT     | PENDING
+CARDS          | PENDING (node part runs after the battery)
+BETA           | SKIPPED-BROWSER (a browser gate; not run)
+DMGCERTCOST    | SKIPPED-BROWSER (a browser gate; not run)
+PHONETAP       | SKIPPED-BROWSER (page_rig.js, a browser gate; not run)
+
+==== every GATE line, word for word ====
+[STOL] GATE STOL: PASS
+
+==== every FAIL row, word for word (by gate / shard) ====
+(none)
+
+==== totals ====
+PENDING: 77, PASS: 1, SKIPPED-BROWSER: 3  (81 rows)
