@@ -103,7 +103,7 @@ const boot = query => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'beta_'));
   const pf = path.join(tmp, 'probe.js'); fs.writeFileSync(pf, PROBE);
   const args = [path.join(T, 'plane_shot.js'), '--build', 'builds/cub_2026-09-20_corrected.json', '--out', tmp, '--views', 's',
-    '--probe', pf, '--probe-secs', '300'];
+    '--probe', pf, '--probe-secs', '300', '--secs', '1140'];   // (WS-523: plane_shot's own stop, under the 1200 s kill below - it closes its remote tab itself)
   if (query) args.push('--query', query);
   const r = spawnSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8', timeout: 1200000, maxBuffer: 64 << 20 });
   const lines = String(r.stdout || '') + String(r.stderr || '');

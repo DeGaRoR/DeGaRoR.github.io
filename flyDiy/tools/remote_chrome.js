@@ -69,11 +69,35 @@ function unlock() {   // only our own file
   if (!held) return; try { if (fs.readFileSync(held.f, 'utf8') === held.body) fs.unlinkSync(held.f); } catch (e) {} held = null;
 }
 
+// THE TAB RECORD (WS-523, 22 Dec: a BETA leg killed by its runner left its beta page drawing on the 1060, and the next run's
+// numbers shared that GPU): every tab the rig opens is written, by id, to <lockdir>/remote_gpu_<name>.tabs, and taken off
+// when the rig closes it. A run killed outright (taskkill /F: no handler runs) leaves its id there; the NEXT rig run on that
+// machine, once it holds the lock (so no other rig run is live there), closes those recorded ids - its own rig's tabs, by id,
+// never a tab it did not open, never the last one (closeTarget's rule).
+const tabsFile = () => path.join(lockDir(), 'remote_gpu_' + CFG.name + '.tabs');
+function tabsRead() { try { const a = JSON.parse(fs.readFileSync(tabsFile(), 'utf8')); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function tabsWrite(a) { try { if (a.length) fs.writeFileSync(tabsFile(), JSON.stringify(a)); else fs.unlinkSync(tabsFile()); } catch (e) {} }
+function tabAdd(id) { const a = tabsRead().filter(t => t && t.id !== id); a.push({ id, pid: process.pid, at: new Date().toISOString() }); tabsWrite(a); }
+function tabDrop(id) { tabsWrite(tabsRead().filter(t => t && t.id !== id)); }
+// after lock(): the recorded tabs of a dead run, closed by id (a live run cannot hold them: the lock is ours)
+async function sweepOwn(log) {
+  const rec = tabsRead(); if (!rec.length) return 0;
+  let live = []; try { live = (await pages()).map(t => t.id); } catch (e) { return 0; }
+  let n = 0;
+  for (const t of rec) {
+    if (!t || !t.id || t.pid === process.pid) continue;
+    if (live.includes(t.id)) { const r = await closeTarget(t.id); n++; (log || console.log)('remote: a dead run\'s tab ' + t.id + ' (pid ' + t.pid + ', ' + t.at + '): ' + r); }
+    else tabDrop(t.id);
+  }
+  return n;
+}
+
 async function pages() { return (await (await fetch(base() + '/json/list')).json()).filter(t => t.type === 'page'); }
 // a NEW tab of our own; its socket's address names the remote host (Chrome writes localhost/127.0.0.1 behind a portproxy)
 async function openTarget() {
   const t = await (await fetch(base() + '/json/new?about:blank', { method: 'PUT' })).json();
   t.webSocketDebuggerUrl = t.webSocketDebuggerUrl.replace(/ws:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//, 'ws://' + REMOTE + '/');
+  tabAdd(t.id);
   try { await fetch(base() + '/json/activate/' + t.id); } catch (e) {}   // in front: a background tab gets no rAF
   return t;
 }
@@ -81,8 +105,10 @@ async function openTarget() {
 async function closeTarget(id, cmd) {
   try {
     const others = (await pages()).filter(t => t.id !== id);
-    if (others.length) { await fetch(base() + '/json/close/' + id); return 'closed'; }
+    if (others.length) { await fetch(base() + '/json/close/' + id); tabDrop(id); return 'closed'; }
     if (cmd) { try { await Promise.race([cmd('Page.navigate', { url: 'about:blank' }), sleep(3000)]); } catch (e) {} }
+    else { try { await fetch(base() + '/json/new?about:blank', { method: 'PUT' }); await fetch(base() + '/json/close/' + id); tabDrop(id); return 'closed (an about:blank tab left in its place: the last tab)'; } catch (e) {} }
+    tabDrop(id);
     return 'left on about:blank (the last tab)';
   } catch (e) { return 'close failed: ' + e.message; }
 }
@@ -97,4 +123,28 @@ async function freshOrigin(cmd) { const r = await cmd('Storage.clearDataForOrigi
 // webdriver off), so PAGERIG waited 420 s on the Welcome card at 22 % (22 Dec). navigator.webdriver = true on OUR tab only.
 async function asRig(cmd) { const r = await cmd('Emulation.setAutomationOverride', { enabled: true }); return !(r && r.error); }
 
-module.exports = { enabled, REMOTE, LAN_HOST, PORT, lock, unlock, lockFile, openTarget, closeTarget, pages, pageBase, freshOrigin, asRig };
+// THE REMOTE IMPORT'S VERDICT (WS-523; pure, tools/remote_chrome_unit.js runs it). The remote import goes through the page's
+// own file door (a File on #gFile), so plane_shot checks the load really ran. 22 Dec, BETA on the 1060: "0 of the 1 rows that
+// differ moved" and "17 of the 19" on REAL imports - the row test compared the file's rows with the page's after the load, and
+// the rows the game REWRITES on every load (clampSpec, migrations: the 2 of 892 that are never equal, cageSame 890) were
+// exactly the rows left "differing" when the page already held the same or a near card. The box never ran that test.
+//   mark:  a token put on the page's build log before the import (non-enumerable, never saved); still: the token read after
+//          the wait ('' = the log was replaced = the load ran; null = no such door). With a mark, the mark decides alone.
+//   else:  the rows: a row that differed from the page's previous card counts as MOVED when it now equals the file's OR it
+//          changed from the previous card's (a rewritten row moves to its clamped value); the rows left unmoved may be the
+//          game's rewrites, so up to max(2, (1 - share) x the differing rows) of them are allowed (BETA's 0 of 1 and 17 of 19
+//          pass; a page that kept its card while 3 or more rows differ fails).
+function importVerdict({ mark, still, before, got, want, keys, share }) {
+  if (mark) return still === mark ? { ok: false, how: 'mark', why: 'the page\'s build was never reloaded: its log is the one from before the import' }
+                                  : { ok: true, how: 'mark', detail: { mark: 'replaced' } };
+  if (!before || !keys || !keys.length) return { ok: true, how: 'none' };
+  const eq = (x, y) => typeof x === 'number' && typeof y === 'number' && Math.abs(x - y) <= 1e-6 * Math.max(1, Math.abs(y));
+  const diff = keys.filter(k => !eq(before[k], want[k]));
+  const moved = diff.filter(k => eq(got[k], want[k]) || (typeof got[k] === 'number' && !eq(got[k], before[k]))).length;
+  const detail = { differing: diff.length, taken: moved };
+  if (diff.length - moved > Math.max(2, (1 - (share || 0.9)) * diff.length)) return { ok: false, how: 'rows', detail, why: moved + ' of the ' + diff.length + ' rows that differ from the page\'s previous card moved' };
+  return { ok: true, how: 'rows', detail };
+}
+
+module.exports = { enabled, importVerdict, REMOTE, LAN_HOST, PORT, lock, unlock, lockFile, openTarget, closeTarget, pages, pageBase, freshOrigin, asRig,
+                   sweepOwn, tabsFile, _tabs: { read: tabsRead, add: tabAdd, drop: tabDrop } };
