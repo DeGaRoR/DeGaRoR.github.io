@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T18:31:56Z (UTC)
+- updated: 2026-12-22T18:32:00Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-hp3-1 (* A0 Assist, hotfix candidate; ref 579fb232f, 26 lines, one lane)
-- last progress: 2026-12-22T18:31:56Z DONE
+- running: none
+- last progress: 2026-12-22T18:32:00Z a0-hp3-1 finished
 
 ## Queue (in order)
 RUNNING ALONE (one lane, the README's rule): a0-hp3-1 (* A0 Assist, HOTFIX CANDIDATE, list claude/a0-hp3-jobs 275d03758) on 579fb232f, since 09:40Z; 26 lines; SKIPPED-BROWSER 6 (PAGERIG, LAZY, GARAGEBUGS-PAGE, NOCONES, DMGCERTCOST, FLOATDUP), SKIPPED-TIMING 12 (DUST, PILOT, CLIMATE, LOOKS, TOW, SINKVIS, BIOME, CREWLOAD, DRIVE-TRIP, AFB0220, SCENEDETAIL, HYDRODYN); then the red gates once on master 8dec759d6. Out claude/ci-results-a0-hp3-1.
@@ -36,6 +36,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - reds-hp3r-1 DROPPED ~09:50Z at * A0 REDS' word (a0-hp3-1 covers it). PARTIAL: DMGDRIVE PASS; DMGFABRIC, DMGSKINGPU, DMGWRECK, DMGPAGEW, COMMITHYGIENE, BUILT NO VERDICT (CUT: the container was reclaimed at 08:48:23Z) -> claude/ci-results-reds-hp3r-1
 - pl-edit-g2 (* Perf Lead; helper 6d; 440256c18): DONE 15:45Z. Branch side: the 8 gates PASS (UISMOKE, GARAGERES, BOOT, GARAGEFIRST, BUILD, EDBUGS, GARAGEBUGS, COMMITHYGIENE); _instant_pick_check.js: GATE INSTANTPICK FAIL (23 rows differ). Master b9fafbf67 (HEAD checked): the 8 gates PASS; INSTANTPICK not run there (the job's master command named only the 8) -> claude/ci-results-pl-edit-g2 (883b4521e)
 - a0-cut3-8 (* A0 Assist, cut 3 list 8; helper 6d; bc6551fe3, HEAD checked): DONE 17:07Z. PASS 11 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 (BC7, TARR, PACKINPUTS, ASSETS, BLDLIGHT, CITYHOST, GLLOSS, KITHOST, METKIT, BUILT, COMMITHYGIENE: each its own GATE line PASS, checked by WORKER-6) -> claude/ci-results-a0-cut3-8
+- a0-hp3-1: DONE a0-hp3-1 on 579fb232f: PASS 97 / FAIL 8 / NO VERDICT 0 / SKIPPED 18 (browser 6, timing 12) of 123; red: DESIGNCHECK,ENGCONFIG,CONTACT,MISSIONFEAS,UNIFY,TOUR,ROUTE,BOOTLIFT; rows NOT word for word on the base 8dec759d6: DESIGNCHECK (1), ENGCONFIG (3), MISSIONFEAS (1), TOUR (1), ROUTE (1) -> claude/ci-results-a0-hp3-1
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
