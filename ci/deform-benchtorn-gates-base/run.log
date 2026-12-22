@@ -1,0 +1,7 @@
+### SKIPPED-TIMING: DMGCERTCOST (as on the card side)
+tools/flight_core.js (5228.3 KB), index.html (21224.4 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f78a66a730ee (496 named inputs), 5558 ms
+[run_gates] 0/14 jobs done · running DMGDRIVE 30 s
+[run_gates] 0/14 jobs done · running DMGDRIVE 60 s
+[run_gates] 0/14 jobs done · running DMGDRIVE 90 s
+[run_gates] 0/14 jobs done · running DMGDRIVE 120 s
+[run_gates] 0/14 jobs done · running DMGDRIVE 150 s
