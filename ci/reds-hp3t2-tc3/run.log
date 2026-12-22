@@ -1,2 +1,6 @@
 build exit 0 build b84c8a8a5702
 == K=default 11:41:01 TREECRASH
+K=default exit 1
+GATE TREECRASH: FAIL
+GATE TREECRASH: PASS
+== K=1 12:17:24 TREECRASH
