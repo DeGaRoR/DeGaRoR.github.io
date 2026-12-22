@@ -511,3 +511,9 @@ SHARD 2/3: 4 of 13 heavy jobs
 [run_gates] 14/22 jobs done · running TAKEOFF 441 s, ROUTE/0 368 s
 [run_gates] 14/22 jobs done · running TAKEOFF 471 s, ROUTE/0 398 s
 [run_gates] 14/22 jobs done · running TAKEOFF 502 s, ROUTE/0 428 s
+[run_gates] 15/22 jobs done · running ROUTE/0 458 s, ROUTE/1 28 s
+[run_gates] 15/22 jobs done · running ROUTE/0 488 s, ROUTE/1 58 s
+[run_gates] 15/22 jobs done · running ROUTE/0 518 s, ROUTE/1 88 s
+[run_gates] 16/22 jobs done · running ROUTE/1 118 s, ROUTE/2 8 s
+[run_gates] 16/22 jobs done · running ROUTE/1 149 s, ROUTE/2 38 s
+[run_gates] 16/22 jobs done · running ROUTE/1 179 s, ROUTE/2 68 s
