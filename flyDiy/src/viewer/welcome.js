@@ -406,18 +406,17 @@
   // WS-455: THE EXPERIENCE OFFER - a machine below the full game's minimum, no choice made yet: the light experience
   // recommended, the full game a click away; resolves 'phone' or 'desktop' (profile.js names them: EXP, one place)
   const showExperience = (env, d) => new Promise(res => {
-    const P = W.PROFILE || {}, X = P.EXP || { phone: 'phone', desktop: 'desktop' }, XW = P.EXP_WHY || {};
+    const P = W.PROFILE || {}, X = P.EXP || { phone: 'the light experience', desktop: 'full game' }   /* (the names live in profile.js only, GATE EXPERIENCE 2c) */, XW = P.EXP_WHY || {};
     const { o, card } = open();
     card.appendChild(el('h1', null, 'Welcome'));
     facts(card, env, d);
     const sug = el('div', 'wsug');
     const t = el('div'); t.appendChild(W.document.createTextNode('Recommended here: ')); t.appendChild(el('b', null, X.phone)); sug.appendChild(t);
-    sug.appendChild(el('small', null, (XW.phone ? XW.phone.charAt(0).toUpperCase() + XW.phone.slice(1) : '') + '. A different experience from the ' + X.desktop.toLowerCase() +
-      ', made for computers like this one (' + d.below + ') and for phones: it loads in seconds and flies smoothly.'));
+    sug.appendChild(el('small', null, (XW.phone ? XW.phone.charAt(0).toUpperCase() + XW.phone.slice(1) : '') + '. The builder\'s minimum of ' + X.desktop + ', made for computers like this one (' + d.below + ') and for phones: it loads in seconds and flies smoothly.'));
     card.appendChild(sug);
     const foot = el('div', 'wfoot');
-    const go = el('button', 'wplay', 'Start the ' + X.phone); go.type = 'button';
-    const full = el('button', 'wlink', 'Play the ' + X.desktop.toLowerCase() + ' anyway'); full.type = 'button';
+    const go = el('button', 'wplay', 'Start ' + X.phone); go.type = 'button';
+    const full = el('button', 'wlink', 'Play ' + X.desktop + ' anyway'); full.type = 'button';
     full.title = (XW.desktop || '') + ' - below its minimum, it loads for many minutes and flies slowly here';
     foot.appendChild(go); foot.appendChild(full); card.appendChild(foot);
     card.appendChild(el('div', 'wnote', 'Asked once. Switch between the two at any time in GRAPHICS.'));

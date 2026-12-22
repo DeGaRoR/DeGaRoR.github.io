@@ -187,8 +187,8 @@
   // offered by welcome.js on a machine below the full game's minimum, and switched either way from GRAPHICS (gfx_settings.js).
   // ?profile= still wins for the page; a stored 'phone' makes this page the phone profile before anything boots
   const EXP_KEY = 'flydiy.experience';
-  P.EXP = { phone: 'Workshop', desktop: 'Full game' };
-  P.EXP_WHY = { phone: 'build planes in the garage and test-fly them on the test field',
+  P.EXP = { phone: 'Wingsmith Lab', desktop: 'Wingsmith' };   // (then, the same night: "Or just Wingsmith Lab VS Wingsmith" - proper names, used as they are; 'the builder's minimum' is the Lab's description on the welcome)   // the user 22 Dec: "let's call the minimum interface 'Builder's minimum'... Garage and world remains for the full PC version... reassuring for serious players who care little about graphics"
+  P.EXP_WHY = { phone: 'build your planes and test-fly them on the test field, no world',
                 desktop: 'the island and its airfields, the career, hand flying' };
   P.EXP_KEY = EXP_KEY;
   P.expGet = () => { try { const v = W.localStorage && W.localStorage.getItem(EXP_KEY); return v === 'phone' || v === 'desktop' ? v : null; } catch (e) { return null; } };
@@ -206,5 +206,5 @@
   try { q = (W.location && W.location.search) || ''; } catch (e) {}
   const m = /[?&]profile=(phone|desktop)(&|$)/.exec(q);
   if (m) P.set(m[1], '?profile=' + m[1]);
-  else if (P.expGet() === 'phone') P.set('phone', 'the player chose the ' + P.EXP.phone + ' (' + EXP_KEY + ')');
+  else if (P.expGet() === 'phone') P.set('phone', 'the player chose ' + P.EXP.phone + ' (' + EXP_KEY + ')');
 })();
