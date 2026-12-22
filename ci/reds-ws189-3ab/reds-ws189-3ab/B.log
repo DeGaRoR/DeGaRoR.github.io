@@ -125,3 +125,9 @@
 [run_gates] 5/13 jobs done · running DMGTYRE 159 s
 [run_gates] 6/13 jobs done · running DMGSETTLE 21 s
 [run_gates] 6/13 jobs done · running DMGSETTLE 51 s
+[run_gates] 6/13 jobs done · running DMGSETTLE 81 s
+[run_gates] 7/13 jobs done · running DMGDAMP 18 s, TAXICLEAR/0 18 s
+[run_gates] 7/13 jobs done · running DMGDAMP 48 s, TAXICLEAR/0 48 s
+[run_gates] 7/13 jobs done · running DMGDAMP 78 s, TAXICLEAR/0 78 s
+[run_gates] 8/13 jobs done · running TAXICLEAR/0 108 s, TAXICLEAR/1 29 s
+[run_gates] 8/13 jobs done · running TAXICLEAR/0 138 s, TAXICLEAR/1 59 s
