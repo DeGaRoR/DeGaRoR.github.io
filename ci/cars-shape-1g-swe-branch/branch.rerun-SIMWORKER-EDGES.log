@@ -1,0 +1,42 @@
+=== SIMWORKER-EDGES ===
+== cub: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1800 / 1900 / 300 / 601 steps; simw 1800 / 1900 / 300 / 601
+    flight 0 (roll-out / worker init): 900 steps, 899 frames compared
+    flight 1 (reset / worker init): 950 steps, 949 frames compared
+    flight 2 (reset / worker init): 300 steps, 299 frames compared
+    flight 3 (reset / worker init): 600 steps (NaN from step 601: the divergence), 600 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART skip@1800->DEPART manualAir@2800 manualAirOff@3100->CLIMB scenery@3400 sceneryLeft@3400 restart@3700 restarted@3704 shed@4000 rolledOut@4000 diverge@4600 diverged@4601(sim-diverged)
+  the shed: 60 / 60 frames of the control sweep, equal, the levers moving; simw in the shed: 0 commands posted, live false, 0 step batches
+  main-thread solver steps in the flights: inline 4601, simw 0 (other sims on the page: 1807 / 1807)
+  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 2824 seen 2823, wvBad 0, strays 0, the world made in the shed in 12622 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 491, the points), edits 1
+  inline at the edit, before: {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  inline at the edit, after:  {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  simw at the edit, before: {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  simw at the edit, after:  {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  wall: inline 564 s, simw 556 s; rss 6224 / 8269 MB
+  ok   cub: 2750 steps and 2747 frames bit-identical across every edge
+== cessna: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1800 / 1896 steps; simw 1800 / 1897
+    flight 0 (roll-out / worker init): 900 steps, 899 frames compared
+    flight 1 (reset / worker init): 1160 steps, 1160 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART skip@1800->DEPART manualAir@2800 manualAirOff@3100->ROLL scenery@3400 sceneryLeft@3400
+  main-thread solver steps in the flights: inline 3696, simw 0 (other sims on the page: 1787 / 1787)
+  simw: 2 flights asked (0 inline), legs 1, premises edits 1, world version sent 2131 seen 2131, wvBad 0, strays 0, the world made in the shed in 9571 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 491, the points), edits 1
+  inline at the edit, before: {"step":1500,"cg":[-75.74,599.94],"v":0.33,"axis":[-0.93,-0.14,0.35],"hit":[],"near":[[2.93,"prop -87.55,602.92","AXLER","cell 0.07 top 1.65"],[3.4,"prop -82.22,607.64","HR","cell 0.07 top 1.49"],[4.19,"prop -78.94,609.69","WR","cell 0.07 top 1.27"]]}
+  inline at the edit, after:  {"step":1500,"cg":[-75.74,599.94],"v":0.33,"axis":[-0.93,-0.14,0.35],"hit":[],"near":[[2.16,"prop -78.22,607.64","WR","cell 0.07 top 1.49"],[2.93,"prop -87.55,602.92","AXLER","cell 0.07 top 1.65"],[4.19,"prop -78.94,609.69","WR","cell 0.07 top 1.27"]]}
+  simw at the edit, before: {"step":1500,"cg":[-75.74,599.94],"v":0.33,"axis":[-0.93,-0.14,0.35],"hit":[],"near":[[2.93,"prop -87.55,602.92","AXLER","cell 0.07 top 1.65"],[3.4,"prop -82.22,607.64","HR","cell 0.07 top 1.49"],[4.19,"prop -78.94,609.69","WR","cell 0.07 top 1.27"]]}
+  simw at the edit, after:  {"step":1500,"cg":[-75.74,599.94],"v":0.33,"axis":[-0.93,-0.14,0.35],"hit":[],"near":[[2.16,"prop -78.22,607.64","WR","cell 0.07 top 1.49"],[2.93,"prop -87.55,602.92","AXLER","cell 0.07 top 1.65"],[4.19,"prop -78.94,609.69","WR","cell 0.07 top 1.27"]]}
+  wall: inline 726 s, simw 576 s; rss 6215 / 8419 MB
+  FAIL inline errors: event restart: the flight ended before it (capsized) at step 3696, phase STOPPED, CG 208.4,29.1,754.3, damage {"reason":"broke up: the fuselage parted (S0BR off the core)","at":22.133333333421508,"crashed":true,"propStrike":true,"breaks":206,"nzPeak":7.67426242503499}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":10.065173361823879}
+  FAIL simw errors: event restart: the flight ended before it (capsized) at step 3697, phase STOPPED, CG 208.4,29.1,754.3, damage {"reason":"broke up: the fuselage parted (S0BR off the core)","at":22.133333333421508,"crashed":true,"propStrike":true,"breaks":206}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":10.065173361823879}
+GATE SIMWORKER-EDGES: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+SIMWORKER-EDGES FAIL  2422.8 s
+total           2422.8 s
+
+BATTERY: FAIL — never deliver red.
+===== END 2026-12-22T05:10:02Z exit 0
