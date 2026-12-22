@@ -1,4 +1,4 @@
-RUNNING a0-labwater-cmp-master: batch 2 of 2 since 2026-12-22T05:56:35Z
+DONE a0-labwater-cmp-master on b9fafbf67: PASS 3 / FAIL 0 / NO VERDICT 0 / SKIPPED 1 of 4
 SKIS PASS
 STOL PASS
 BEAMSIMD PASS
