@@ -1,15 +1,14 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T07:35:49Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.57 4.87 4.10
+- State: ALIVE. Updated: 2026-12-22T07:49:56Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.57 3.57 3.73
 
 ## Running now (here)
-- skis-tr2b (A0-SKIS, landing) ref=ecd0b6e00, no build, _skis_ardent.js land legs into flyDiy/ci/skis-tr2b/, started 07:47Z -> claude/ci-results-skis-tr2b
-- a0-boathull-keel2 (A0-BOAT, landing) ref=e178fef6f, FIX lines + BOATLAB,HULL --jobs=2, restarted 07:44Z -> claude/ci-results-a0-boathull-keel2
+- skis-tr2b (A0-SKIS, landing) ref=ecd0b6e00, no build, _skis_ardent.js land legs into flyDiy/ci/skis-tr2b/, started 07:32Z (landing flights ~1040 s of sim each) -> claude/ci-results-skis-tr2b
 - cockpitfix-c1 (A0, landing) ref=32b72611f, no build, 22 gates --jobs=2, started 06:59Z -> claude/ci-results-cockpitfix-c1
 - next: deform-buildtime-b ref=c5fa383ed (re-run of buildtime-a: see the incident; waits for the two A0 jobs to end so the probe sees a quieter machine; load printed beside it) -> claude/ci-results-deform-buildtime-b
 
-## INCIDENT 07:30Z: disk full (98%, the session's disk allowance spent by finished worktrees)
+## INCIDENT ~07:25Z: disk full (98%, the session's disk allowance spent by finished worktrees)
 - Lost to it: deform-buildtime-a (its worktree was never made, so the probe ran in the wrong folder; output lost), a0-boathull-keel2 and deform-buildtime-b (worktree add failed), skis-tr2 ("cd: flyDiy: No such file").
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
@@ -18,8 +17,8 @@
 
 ## Running on helper cloud sessions (spawned by WORKER-10: 5 of the 5 allowed, reused job after job)
 - roster-base P1 -> claude/ci-results-roster-base-p1
-- roster-base P2 (handed over 07:55Z) -> claude/ci-results-roster-base-p2
-- roster-base P3 (handed over 07:55Z) -> claude/ci-results-roster-base-p3
+- roster-base P2 (handed over 07:38Z) -> claude/ci-results-roster-base-p2
+- roster-base P3 (handed over 07:38Z) -> claude/ci-results-roster-base-p3
   (P4 DERIVED is done -> claude/ci-results-roster-base-p4; all four merged into claude/ci-results-roster-base at the end)
 - thrplate-1 + ws498-1 (* Planes), side by side, by WORKER-10's scripts (claude/ci-results-worker10-tools) -> claude/ci-results-thrplate-1, claude/ci-results-ws498-1
 - deform-cert-c ref=c5fa383ed [build, uncommitted], 7 long-runner lists (on line 7/7) -> claude/ci-results-deform-cert-c
@@ -29,6 +28,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- a0-boathull-keel2 (A0-BOAT) e178fef6f: 1 PASS (HULL), 1 FAIL (BOATLAB: the same single row, seawind B4 +6.0 cm, within 3 cm); FIX seawind KEEL med 0.0599 / pylonTractor med 0.0028; all B4 rows in its summary -> claude/ci-results-a0-boathull-keel2
 - skis-tr1 (A0-SKIS) 1f60f66dd [build]: _skis_ardent exit 0, stdout + 4 trace/*.tsv -> claude/ci-results-skis-tr1
 - skis-tr2: NO VERDICT, superseded by skis-tr2b (disk full, then stopped when skis-tr2b came) -> claude/ci-results-skis-tr2
 - deform-tailcap-d  f574db370 [build]: GATE TAILCAP: PASS (petrel ok, pinned 4 at <= 1.2) -> claude/ci-results-deform-tailcap-d
