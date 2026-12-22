@@ -1,0 +1,2 @@
+V7 K3.0 C- P3 D- pid 2919 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.025,"node":[49,"WF"],"n":172},"float":{"max":0.0989,"node":[151,"HLK"],"n":16558}}}
+V7 K3.0 C- P3 D- pid 3001 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0639,"node":[49,"WF"],"n":364},"float":{"max":0.0989,"node":[151,"HLK"],"n":16558}}}

@@ -1,0 +1,4 @@
+build exit 0
+1
+V7 T0.3 exit 0 |  ok 1.27 m/s into / off worst speed back 2.22 
+V7 T0.35 exit 0 |  ok 1.47 m/s into / off worst speed back 2.91 
