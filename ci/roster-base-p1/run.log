@@ -2,3 +2,21 @@ $ node flyDiy/tools/build.js
 tools/flight_core.js (5234.4 KB), index.html (21230.8 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build cf7cf60ce047 (496 named inputs), 3797 ms
 BUILD EXIT 0
 $ node --max-old-space-size=4096 flyDiy/tools/run_gates.js ... (see meta.txt)
+[run_gates] 0/44 jobs done · running DMGGEAR 30 s
+[run_gates] 0/44 jobs done · running DMGGEAR 60 s
+[run_gates] 0/44 jobs done · running DMGGEAR 90 s
+[run_gates] 0/44 jobs done · running DMGGEAR 120 s
+[run_gates] 0/44 jobs done · running DMGGEAR 150 s
+[run_gates] 0/44 jobs done · running DMGGEAR 180 s
+[run_gates] 0/44 jobs done · running DMGGEAR 210 s
+[run_gates] 0/44 jobs done · running DMGGEAR 240 s
+[run_gates] 0/44 jobs done · running DMGGEAR 270 s
+[run_gates] 0/44 jobs done · running DMGGEAR 300 s
+[run_gates] 0/44 jobs done · running DMGGEAR 330 s
+[run_gates] 0/44 jobs done · running DMGGEAR 360 s
+[run_gates] 0/44 jobs done · running DMGGEAR 390 s
+[run_gates] 0/44 jobs done · running DMGGEAR 420 s
+[run_gates] 0/44 jobs done · running DMGGEAR 450 s
+[run_gates] 0/44 jobs done · running DMGGEAR 480 s
+[run_gates] 0/44 jobs done · running DMGGEAR 510 s
+[run_gates] 0/44 jobs done · running DMGGEAR 541 s
