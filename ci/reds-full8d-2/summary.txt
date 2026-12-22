@@ -1,4 +1,4 @@
-reds-full8d-2: line 11/16 in 15:45:13
+reds-full8d-2: line 12/16 in 16:13:41
 reds-full8d-2 (* A0 REDS, the fresh full count of master): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master after hotfix 2, BUILT: no build); list full8d/reds-full8d-2.txt from claude/reds-full-jobs 3dfee2d61, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 1; never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -83,7 +83,7 @@ L09 WS109            4x PASS / PASS / PASS / PASS
 L09 APSMOOTH         FAIL
 L10 NOCONES          PASS
 L11 DMGCERTCOST      PASS
-L12 BOOTLIFT         not run yet
+L12 BOOTLIFT         FAIL (1)
 L13 PHONETRIP        not run yet
 L14 INSTANT          not run yet
 L15 DMGUPLOAD        not run yet
@@ -125,5 +125,8 @@ note: POSEBACK, GLIDE, GEN, WS109 print two GATE lines, one of information and o
         FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.51), hands da/dr/de 73.03/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.73 m (<= 10), 12.68 s never captured (judged)
 == L10.log: ===== LINE 10/16 2026-12-22T15:30:47Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCONES -> ===== EXIT 0 2026-12-22T15:40:46Z
 == L11.log: ===== LINE 11/16 2026-12-22T15:40:49Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCERTCOST -> ===== EXIT 0 2026-12-22T15:45:13Z
+== L12.log: ===== LINE 12/16 2026-12-22T15:45:16Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT -> ===== EXIT 1 2026-12-22T16:13:41Z
+  BOOTLIFT FAIL rows, word for word:
+        FAIL hard: hard = 1 ms from the world on - never lifted while steps land (ready; fails ["hard timeout"], 2 virtual s)
 
-counts so far: PASS 73 / FAIL 6 / NO VERDICT 0
+counts so far: PASS 73 / FAIL 7 / NO VERDICT 0
