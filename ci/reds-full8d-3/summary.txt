@@ -10,6 +10,8 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
 ##### L4 exit 0 (19:12:20)
 ##### L5 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSEOVER,PHYSPAGES,DMGFABRIC,COVERGROW,PREMISES,DESIGNSIM,PILLAR,POD,DRIVE-TRIP,REALBAND,STICKERFIT (19:12:24)
 ##### L5 exit 1 (19:35:16)
+##### L6 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STABILATOR,PROCURE,RODROW,JOIN,ENGINELESS (19:35:21)
+##### L6 exit 0 (19:44:56)
 
 == one row per gate (own GATE line):
   CUTFOLD          | PASS
@@ -68,11 +70,11 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
   DRIVE-TRIP       | PASS
   REALBAND         | FAIL
   STICKERFIT       | PASS
-  STABILATOR       | -
-  PROCURE          | -
-  RODROW           | -
-  JOIN             | -
-  ENGINELESS       | -
+  STABILATOR       | PASS
+  PROCURE          | PASS
+  RODROW           | PASS
+  JOIN             | PASS
+  ENGINELESS       | PASS
   PAGERIG          | -
   CARDS            | -
   GARAGERES        | -
