@@ -1,0 +1,11 @@
+job: deform-tailcap-c
+ref: b5f499ef8
+HEAD (checked out, detached): b5f499ef89dea9eb63582e15784bd7cc3328d211
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T06:45:34Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  cd flyDiy && for R in 1e8fe97cc b4a37fa35 055c11621 6f02cc384 b5f499ef8; do echo "##### REF $R"; git checkout -q $R && node tools/build.js > /dev/null; echo "### TAILCAP $R"; node tools/_tailcap_check.js | grep -E "petrel|^GATE"; git checkout -q -- . ; done
+runner: WORKER-10 (cloud), node only
