@@ -1,14 +1,15 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T09:32:22Z (UTC)
+- updated: 2026-12-22T09:37:22Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nine64-c (* Pilot) - d39611a2, no build, 18 gates (36 jobs), --jobs=2; attempt 3 started 2026-12-22T09:16:49Z (1 and 2 killed by container restarts); out claude/ci-results-nine64-c
-- last progress: 09:32Z [run_gates] 1/36 jobs done · running RADIALDIV 901 s, ARCHETYPES/0 206 s; totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 18 PENDING (run still going) of 18
+- running job: nine64-c attempt 3 + openfus-touch-m (both here, 2 jobs each); a0-hp3-2 on its own lane (helper WORKER-7f)
+- last progress: 09:37Z a0-hp3-2 handed to helper WORKER-7f (one lane, nothing beside it); SKIPPED-BROWSER so far: BETA, LIVERYFRAME, CLOUDSOFT, TREESHEETS
 - queue: empty
 
 ## With helpers / alongside
+- a0-hp3-2 (A0 Assist, LANDING, third cut; 579fb232f, built): its own lane on helper WORKER-7f, cloud session_01RorUqFjAsdcDqrL3Qw17i4, started 09:37Z; out claude/ci-results-a0-hp3-2. SKIPPED-BROWSER (node-only runner, withheld): BETA, LIVERYFRAME (plane_shot.js -> headless Chromium), CLOUDSOFT, TREESHEETS (page_rig.js); more may follow after the helper reads each gate header (page gates -> SKIPPED-BROWSER, fps / wall-clock gates -> SKIPPED-TIMING), named in its summary.txt. All 5 helper sessions are now in use.
 - openfus-touch-m (A0 via * Garage, first in line): running HERE alongside nine64-c - master 8dec759d6 built, 49 gates (PRECISE SKIPPED-BROWSER), --jobs=2, started 08:49Z; out claude/ci-results-openfus-touch-m
 - planes-cabin-1-a3 (* Planes, job 2 of 3): helper WORKER-7d, cloud session_01RorUqHLWf39RC2dSee3KJL, started 08:36Z; out claude/ci-results-planes-cabin-1-a3; CARDS SKIPPED-BROWSER (part D starts headless Chrome)
 - planes-cabin-1-m3 (* Planes, job 3 of 3): helper WORKER-7e, cloud session_01RorUqGsUUAt4ahv7C4wt9Y, started 08:36Z; out claude/ci-results-planes-cabin-1-m3; same CARDS note. The by-name table (both / only branch / only master) goes into a3's summary when both are in (WORKER-7 does it).
