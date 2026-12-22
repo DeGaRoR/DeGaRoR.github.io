@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T04:34:24Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.44 5.66 6.02
+- State: ALIVE. Updated: 2026-12-22T04:44:24Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.08 3.53 4.69
 
 ## Running now (here)
 - CONTAINER RESTART at 03:34Z killed labend-1, labend-2 and deform-cert-p mid-run (no verdicts lost: none had been taken). Restarted:
@@ -13,19 +13,22 @@
 - deform-ws189-2 CARD   -> claude/ci-results-deform-ws189-2-card   (then WORKER-10 writes the table on claude/ci-results-deform-ws189-2)
 - deform-ws189-2 MASTER -> claude/ci-results-deform-ws189-2-master
 - labend-base  ref=a295de805, no build -> claude/ci-results-labend-base
-- a0-sound-2   ref=5eb726c69 [build, UNCOMMITTED] -> claude/ci-results-a0-sound-2   (see DECLINED: no built commit, no claude/a0-sound-built)
+- roster-base P4 (DERIVED, 18 shards) on the helper freed by a0-sound-2 -> claude/ci-results-roster-base-p4 (merged into claude/ci-results-roster-base at the end)
 - deform-cert-c ref=c5fa383ed [build, uncommitted], 7 long-runner lists -> claude/ci-results-deform-cert-c
   (DMGDETERMINISM run with CHROMIUM=/nonexistent: its node parts only, part 4 the page not run - browser refused)
 
 ## Queue here (in order)
-0. roster-base (* Livery, A0's order) ref=801e13aac [build, uncommitted]: P1, P2, P3, P4 (DERIVED, 18 shards) -> claude/ci-results-roster-base
-   to helpers as they free (after Deform's cert jobs, per A0), P4 first; vetted: all node (QSCUT's quickshot is node; PERFBENCH is a selftest, no timing limit)
+0. roster-base (* Livery, A0's order) ref=801e13aac [build, uncommitted]: P1, P2, P3 still to place (P4 running on a helper) -> claude/ci-results-roster-base
+   to helpers/slots as they free; vetted: all node (QSCUT's quickshot is node; PERFBENCH is a selftest, no timing limit)
 1. labend-2 (see above)
 2. labmenu2-tip   (text from jobs-moved-to-w10.md on worker5-status: NOT YET WRITTEN there at 03:23Z)
 3. dragsame-a/b, cc2-m/cc3-b, engrows-2-ab (texts on worker4/5-status: NOT YET WRITTEN)
 - DROPPED: ws450-2 (A0 Assist: its owner ran it elsewhere as ws450-3)
 
 ## Finished jobs
+- a0-sound-2 (helper)  5eb726c69 + UNCOMMITTED build e28cbb998c3d: 16 PASS, 1 FAIL (AUDIO), 1 NO VERDICT (PROGID: not a gate id) -> claude/ci-results-a0-sound-2
+    AUDIO: NUMBERS + 10 SELF-TEST rows inherited from a295de805 (green on master); NEW here: SELF-TEST "the engine emits no start": the anchor is found 0 times in src/viewer/audio/src_engine.js (want 1) - green on a295de805 and master. Table by check name in its summary.txt.
+    No claude/a0-sound-built was made (declined, see below).
 - reds-hp3-1 (URGENT, run first)  run.sh exit 0, 04:03-04:30Z -> claude/ci-results-reds-hp3-1
     K=default: DMGFABRIC FAIL, POD FAIL, DMGSKINGPU FAIL (0 PASS 3 FAIL)
     K=1:       DMGFABRIC PASS, POD FAIL, DMGSKINGPU PASS (2 PASS 1 FAIL)
