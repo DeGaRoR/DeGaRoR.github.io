@@ -1562,3 +1562,421 @@ wall            4468.0 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ===== line g3 END 2026-12-22T06:08:42Z exit 1
+===== line g4 START 2026-12-22T06:08:44Z: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=2 --only=ENGTORQUE,DMGPLOUGH,POD,DMGFLOATTO,CANDIDATES,OBSTACLE,PILOTACT,DMGCOMPOSITE
+[run_gates] 0/8 jobs done · running DMGPLOUGH 30 s
+[run_gates] 0/8 jobs done · running DMGPLOUGH 60 s
+[run_gates] 0/8 jobs done · running DMGPLOUGH 90 s
+[run_gates] 0/8 jobs done · running DMGPLOUGH 120 s
+[run_gates] 0/8 jobs done · running DMGPLOUGH 150 s
+[run_gates] 0/8 jobs done · running DMGPLOUGH 180 s
+[run_gates] 0/8 jobs done · running DMGPLOUGH 210 s
+[run_gates] 0/8 jobs done · running DMGPLOUGH 240 s
+[run_gates] 0/8 jobs done · running DMGPLOUGH 270 s
+[run_gates] 0/8 jobs done · running DMGPLOUGH 300 s
+[run_gates] 1/8 jobs done · running DMGCOMPOSITE 25 s
+[run_gates] 1/8 jobs done · running DMGCOMPOSITE 55 s
+[run_gates] 1/8 jobs done · running DMGCOMPOSITE 85 s
+[run_gates] 1/8 jobs done · running DMGCOMPOSITE 115 s
+[run_gates] 1/8 jobs done · running DMGCOMPOSITE 145 s
+[run_gates] 1/8 jobs done · running DMGCOMPOSITE 175 s
+[run_gates] 1/8 jobs done · running DMGCOMPOSITE 205 s
+[run_gates] 2/8 jobs done · running PILOTACT 29 s
+[run_gates] 2/8 jobs done · running PILOTACT 59 s
+[run_gates] 2/8 jobs done · running PILOTACT 90 s
+[run_gates] 2/8 jobs done · running PILOTACT 120 s
+=== PILOTACT ===
+PILOT MATRIX: 3 cells, 3 at a time (activity) on core_1797920236352.js
+  ok stock:HOME:calm:stand       completed 440.7 s · sink 0.62 · 1.19 Vs · aim 73 · swing 0.5
+  ok c172:HOME:calm:stand        completed 405.7 s · sink 1.14 · 1.09 Vs · aim 36 · swing 2.1
+  ok ../builds/cessna172r_2026-11-08.json:HOME:calm:standcompleted 416.4 s · sink 1.13 · 1.09 Vs · aim 45 · swing 2.4
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+  stock:HOME:calm:stand         completed          0        7 m    0.9/min  taxi 17.2        1 m   0.25 m/s   0.62 m/s       1.19       73 m      0.1 m    0.5 deg          0 440.7
+  c172:HOME:calm:stand          completed          0       13 m    0.6/min  taxi 16.8      2.1 m   0.66 m/s   1.14 m/s       1.09       36 m      0.6 m    2.1 deg          0 405.7
+  ../builds/cessna172r_2026-11-08.json:HOME:calm:stand  completed          0        9 m    0.5/min  taxi 19.4      2.2 m   0.66 m/s   1.13 m/s       1.09       45 m      0.4 m    2.4 deg          0 416.4
+
+3 cells: 3 good, 0 warn, 0 bad
+wall 144 s
+  stock:HOME:calm:stand                                taxi 4.8/17.2  takeoff 4/10  climb 0/0  legs 10/10  downwind 0.4/0.4  base 2/6  final 4.5/1.9  landing 0/0
+  c172:HOME:calm:stand                                 taxi 0/16.8  takeoff 0/7.9  climb 0/0  legs 2.7/6.8  downwind 0.5/0.5  base 3.6/3.6  final 1.1/3.3  landing 2/2
+  ../builds/cessna172r_2026-11-08.json:HOME:calm:stand taxi 0/19.4  takeoff 1.4/2.8  climb 0/0  legs 4.3/7.1  downwind 0.5/0.5  base 1.3/3.8  final 1.1/5.5  landing 0/0
+GATE PILOTACT: PASS
+=== DMGPLOUGH ===
+LAW (the plough wave G1807 on the rigid bench, FORCED ON: each build's float, the keel 4 deg nose-up at its share of the weight)
+   twin on floats: float L 4.60 m, B 0.64 m; Fn | U m/s | amplitude m | env | tan(alpha_E) | the wave's lift N | its pitching moment N m (+ nose-down)
+      0.00 |  0.00 | 0.000 | 0.00 | 0.00 |      0 |      0
+      0.13 |  0.81 | 0.047 | 1.00 | 0.48 |     36 |    -12
+      0.26 |  1.61 | 0.141 | 1.00 | 0.48 |    169 |    -48
+      0.38 |  2.42 | 0.253 | 1.00 | 0.48 |    253 |   -876
+      0.51 |  3.22 | 0.374 | 1.00 | 0.48 |   2146 |  -4223
+      0.64 |  4.03 | 0.414 | 0.82 | 0.48 |   3495 |  -4459
+      0.77 |  4.84 | 0.287 | 0.45 | 0.48 |   3251 |  -4060
+      0.89 |  5.64 | 0.085 | 0.11 | 0.48 |    933 |  -1112
+      1.02 |  6.45 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.15 |  7.25 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.27 |  8.06 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.40 |  8.87 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.53 |  9.67 | 0.000 | 0.00 | 0.00 |      0 |      0
+PASS twin on floats the shipped default: DEF.kWave 0 (0: OFF)
+PASS twin on floats the generator's float carries kWave 0 (OFF)
+PASS twin on floats at rest (U 0): amplitude 0 m, the forces bit-identical to the wave off: true
+PASS twin on floats a metre over the water at 3 m/s: amplitude 0 m, 0 N
+PASS twin on floats the amplitude peaks at Fn 0.605 (0.4198 m at 3.829 m/s): inside 0.5..0.8
+PASS twin on floats on the step (Fn >= 1: 17 speeds) the wave is 0 m, 0 N, 0 N m
+PASS twin on floats in the displacement regime (0 < Fn < 0.5) the amplitude is positive at every speed (15)
+   Cessna on floats: float L 6.95 m, B 0.68 m; Fn | U m/s | amplitude m | env | tan(alpha_E) | the wave's lift N | its pitching moment N m (+ nose-down)
+      0.00 |  0.00 | 0.000 | 0.00 | 0.00 |      0 |      0
+      0.13 |  0.99 | 0.063 | 1.00 | 0.44 |    -23 |   -105
+      0.25 |  1.98 | 0.187 | 1.00 | 0.44 |   -286 |  -1767
+      0.37 |  2.97 | 0.333 | 1.00 | 0.44 |   -496 |  -4292
+      0.50 |  3.96 | 0.491 | 1.00 | 0.44 |   3201 |  -9784
+      0.62 |  4.95 | 0.561 | 0.86 | 0.44 |   4630 |  -9856
+      0.75 |  5.95 | 0.417 | 0.51 | 0.44 |   4469 | -10430
+      0.87 |  6.94 | 0.151 | 0.15 | 0.44 |   2695 |  -5311
+      1.00 |  7.93 | 0.000 | 0.00 | 0.44 |      2 |     -4
+      1.12 |  8.92 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.25 |  9.91 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.37 | 10.90 | 0.000 | 0.00 | 0.00 |      0 |      0
+      1.50 | 11.89 | 0.000 | 0.00 | 0.00 |      0 |      0
+PASS Cessna on floats the shipped default: DEF.kWave 0 (0: OFF)
+PASS Cessna on floats the generator's float carries kWave 0 (OFF)
+PASS Cessna on floats at rest (U 0): amplitude 0 m, the forces bit-identical to the wave off: true
+PASS Cessna on floats a metre over the water at 3 m/s: amplitude 0 m, 0 N
+PASS Cessna on floats the amplitude peaks at Fn 0.592 (0.5635 m at 4.707 m/s): inside 0.5..0.8
+PASS Cessna on floats on the step (Fn >= 1: 16 speeds) the wave is 0 m, 0 N, 0 N m
+PASS Cessna on floats in the displacement regime (0 < Fn < 0.5) the amplitude is positive at every speed (16)
+
+HUMP (the calm take-off, THE PILOT, the SEA lane; the band 8-12 deg nose-up at the hump)
+   twin on floats (as built): hump at 10.0 m/s (C_V 3.98, Fn_L 1.48, R/W 0.079): keel trim 4.1 deg (pitch 4.2); lowest keel trim on the run 0.4 deg at 16.9 m/s; highest before the hump 6.4, over C_V 1.5-4 6.4; lift-off 8.9 s
+   twin on floats (INSTRUMENT: thrust at the nose frame, 0.17 m over the CG): hump at 7.7 m/s (C_V 3.05, Fn_L 1.14, R/W 0.032): keel trim 8.4 deg (pitch 8.6); lowest keel trim on the run 1.6 deg at 16.5 m/s; highest before the hump 8.4, over C_V 1.5-4 8.4; lift-off 7.7 s
+   twin on floats (the plough wave ON, kWave 1): hump at 10.0 m/s (C_V 4.00, Fn_L 1.49, R/W 0.100): keel trim 2.8 deg (pitch 2.8); lowest keel trim on the run 0.5 deg at 16.7 m/s; highest before the hump 13.2, over C_V 1.5-4 9.1; lift-off 9.2 s
+   Cessna on floats (as built): hump at 10.3 m/s (C_V 4.00, Fn_L 1.25, R/W 0.107): keel trim 5.4 deg (pitch 4.3); lowest keel trim on the run 2.2 deg at 1.9 m/s; highest before the hump 7.6, over C_V 1.5-4 7.6; lift-off 24.2 s
+   Cessna on floats (the plough wave ON, kWave 1): hump at 10.3 m/s (C_V 4.00, Fn_L 1.25, R/W 0.108): keel trim 5.4 deg (pitch 4.3); lowest keel trim on the run 2.4 deg at 1.0 m/s; highest before the hump 16.4, over C_V 1.5-4 12.4; lift-off 25.1 s
+PASS Cessna on floats: the bow's highest keel trim over C_V 1.5-4 7.6 deg inside 6-12 (bow-up past a planing hull's least-resistance 4-6 deg, Savitsky 1964; under the porpoising top) - at the resistance maximum 5.4 deg, C_V 4.00
+NOTE Cessna on floats: the recalled tank band 8-12 deg (no load or CG with it): OUTSIDE (5.4 deg at C_V 4.00; the highest over C_V 1.5-4 7.6) - G2032
+PASS Cessna on floats: never nose-down on the run (lowest keel trim 2.2 deg)
+PASS twin on floats with the thrust at the nose frame (INSTRUMENT): lowest keel trim 1.6 deg (> 0), at the hump 8.4 deg: the base's hydro carries the plough's bow-up trim
+OWED twin on floats (as built): keel trim at the hump 4.1 deg, lowest 0.4 deg at 16.9 m/s - its thrust couple (0.57 m over the CG) and the water drag (1.5 m under it) beat the floats' nose-down restoring once the afterbody unwets (HANDOVER G1807-G1809, open question 1)
+NOTE twin on floats with the plough wave ON: lowest keel trim 0.5 deg - the wave's crest on the narrow bow, its trough on the wide forebody ahead of the CG: why it ships OFF
+
+SWEEP (GATE SEAPLANE's crosswind take-off, THE PILOT, the SEA lane; swing from the roll's own heading)
+   twin on floats:  wind | lift-off s | swing deg | |x| m | lowest pitch deg | lowest keel trim deg | skips | class
+      0.0 |    8.9 |    0.9 |    0.5 |    0.0 |    0.4 | 0 | ok
+      0.5 |   10.0 |    1.4 |    0.6 |    0.0 |    0.6 | 1 | ok
+      1.0 |    9.2 |    2.7 |    0.9 |    0.0 |    0.6 | 0 | ok
+      1.5 |    9.1 |    5.6 |    1.5 |   -3.6 |   -0.7 | 1 | ok
+      2.0 |    9.0 |    4.9 |    2.1 |   -2.5 |   -1.0 | 0 | ok
+      2.5 |    9.9 |    5.6 |    2.8 |   -1.8 |   -0.6 | 1 | ok
+      3.0 |   10.2 |    8.0 |    0.4 |   -0.6 |   -0.3 | 1 | ok
+      3.5 |    9.8 |    2.7 |    0.4 |   -0.2 |    0.1 | 0 | ok
+      4.0 |   10.0 |    9.8 |    0.7 |   -1.2 |   -1.0 | 1 | ok
+      4.5 |    9.5 |    8.9 |    0.6 |   -0.8 |   -0.8 | 1 | ok
+      5.0 |   10.0 |   13.7 |    0.7 |   -3.1 |   -1.9 | 1 | ok
+PASS twin on floats: 0-1.5 m/s across clean (DMG-HULL's clean band)
+   twin on floats (INSTRUMENT: thrust at the nose frame):  wind | lift-off s | swing deg | |x| m | lowest pitch deg | lowest keel trim deg | skips | class
+      0.0 |    7.7 |    0.6 |    0.5 |    0.0 |    1.6 | 0 | ok
+      0.5 |    7.6 |    0.5 |    0.1 |    0.0 |    1.6 | 0 | ok
+      1.0 |    7.5 |    1.4 |    0.5 |    0.0 |    1.5 | 0 | ok
+      1.5 |    7.6 |    2.5 |    1.0 |    0.0 |    1.7 | 0 | ok
+      2.0 |    8.4 |    3.6 |    2.0 |    0.0 |    1.8 | 1 | ok
+      2.5 |    7.0 |    4.7 |    1.3 |    0.0 |    1.4 | 0 | ok
+      3.0 |    7.9 |    2.3 |    0.4 |    0.0 |    1.2 | 0 | ok
+      3.5 |    8.2 |    2.8 |    0.6 |    0.0 |    1.6 | 0 | ok
+      4.0 |    8.0 |    3.7 |    0.7 |    0.0 |    0.9 | 0 | ok
+      4.5 |    7.9 |    4.3 |    0.8 |   -0.3 |    0.2 | 0 | ok
+      5.0 |    7.1 |   12.4 |    1.6 |   -9.2 |    1.0 | 1 | ok
+NOTE twin on floats with the thrust at the nose frame: no nose-over at any wind; no yaw loop
+   Cessna on floats:  wind | lift-off s | swing deg | |x| m | lowest pitch deg | lowest keel trim deg | skips | class
+      0.0 |   24.2 |    4.9 |    1.3 |   -0.5 |    2.2 | 0 | ok
+      0.5 |   24.0 |    4.5 |    1.2 |   -0.5 |    2.2 | 0 | ok
+      1.0 |   23.5 |    4.1 |    1.1 |   -0.5 |    2.2 | 0 | ok
+      1.5 |   23.2 |    3.3 |    1.1 |   -0.5 |    2.4 | 0 | ok
+      2.0 |   23.6 |    2.8 |    1.1 |   -0.5 |    2.2 | 0 | ok
+      2.5 |   21.3 |    2.5 |    1.1 |   -0.5 |    2.3 | 3 | ok
+      3.0 |   20.8 |    2.6 |    1.2 |   -2.6 |    2.0 | 4 | ok
+      3.5 |   22.9 |    2.4 |    1.0 |   -0.5 |    2.0 | 2 | ok
+      4.0 |   22.0 |    1.9 |    1.1 |   -0.5 |    2.1 | 0 | ok
+      4.5 |   22.6 |    1.8 |    1.0 |   -0.5 |    2.0 | 0 | ok
+      5.0 |   22.8 |    1.1 |    0.7 |   -0.5 |    1.6 | 0 | ok
+PASS Cessna on floats: every take-off off the water, no nose-over, swing and lane under 30 (worst 4.9 deg, 1.3 m)
+
+(37 runs in 305 s on 4 processes)
+GATE DMGPLOUGH: PASS
+[run_gates] 3/8 jobs done · running DMGFLOATTO 5 s
+[run_gates] 3/8 jobs done · running DMGFLOATTO 35 s
+[run_gates] 3/8 jobs done · running DMGFLOATTO 65 s
+[run_gates] 3/8 jobs done · running DMGFLOATTO 95 s
+[run_gates] 3/8 jobs done · running DMGFLOATTO 125 s
+[run_gates] 3/8 jobs done · running DMGFLOATTO 155 s
+=== DMGFLOATTO ===
+SWEEP (THE PILOT, the SEA lane, straight across; the whole run judged until CLIMB; no nose-over = pitch on the water >= -20 deg)
+   twin on floats:  wind | water run s | swing deg (any touch) | |x| m (any touch) | pitch on the water min..max deg | skips | balks | power held back s (lowest) | class
+      0.0 |      8.8 |   0.9 (  0.9) |   0.5 (  0.5) |    0.0 ..   6.5 | 1 | 0 |   3.4 (0.95) | ok
+      0.5 |     10.0 |   1.4 (  1.4) |   0.6 (  0.6) |    0.0 ..   6.5 | 2 | 0 |   3.3 (0.95) | ok
+      1.0 |      9.2 |   2.7 (  2.7) |   0.9 (  0.9) |    0.0 ..   6.4 | 1 | 0 |   2.4 (0.94) | ok
+      1.5 |      9.0 |   5.6 (  5.6) |   1.5 (  1.5) |   -3.6 ..  10.4 | 2 | 0 |   4.9 (0.67) | ok
+      2.0 |      9.0 |   4.9 (  4.9) |   2.1 (  2.1) |   -2.5 ..   7.0 | 1 | 0 |   4.3 (0.74) | ok
+      2.5 |      9.9 |   5.6 (  5.6) |   2.8 (  2.8) |   -1.8 ..   9.4 | 2 | 0 |   3.8 (0.81) | ok
+      3.0 |     10.2 |   8.0 (  8.0) |   0.4 (  0.4) |   -0.6 ..   8.9 | 1 | 0 |   3.6 (0.90) | ok
+      3.5 |      9.7 |   2.7 (  2.7) |   0.4 (  0.4) |   -0.2 ..   7.0 | 1 | 0 |   3.0 (0.88) | ok
+      4.0 |     10.0 |   9.8 (  9.8) |   0.7 (  0.7) |   -1.2 ..   7.9 | 1 | 0 |   4.0 (0.85) | ok
+      4.5 |      9.5 |   8.9 (  8.9) |   0.6 (  0.6) |   -0.8 ..   9.2 | 1 | 0 |   2.8 (0.79) | ok
+      5.0 |      9.9 |  13.8 ( 13.8) |   0.7 (  0.7) |   -3.1 ..  10.0 | 2 | 0 |   4.2 (0.63) | ok
+PASS twin on floats: no nose-over at any wind (lowest pitch on the water -3.6 deg, bar -20)
+PASS twin on floats: every take-off completes (the pilot reaches CLIMB)
+PASS twin on floats: the run's swing and lane under 30, GATE SEAPLANE's (worst 13.8 deg, 2.8 m)
+   Cessna on floats:  wind | water run s | swing deg (any touch) | |x| m (any touch) | pitch on the water min..max deg | skips | balks | power held back s (lowest) | class
+      0.0 |     24.1 |   4.9 (  4.9) |   1.3 (  1.3) |   -0.5 ..   9.0 | 1 | 0 |   0.0 (  - ) | ok
+      0.5 |     23.9 |   4.5 (  4.5) |   1.2 (  1.2) |   -0.5 ..   8.9 | 1 | 0 |   0.0 (  - ) | ok
+      1.0 |     23.5 |   4.1 (  4.1) |   1.1 (  1.1) |   -0.5 ..   9.1 | 1 | 0 |   0.0 (  - ) | ok
+      1.5 |     23.2 |   3.3 (  3.3) |   1.1 (  1.1) |   -0.5 ..   8.9 | 1 | 0 |   0.0 (  - ) | ok
+      2.0 |     23.6 |   2.8 (  2.8) |   1.1 (  1.1) |   -0.5 ..   8.4 | 1 | 0 |   0.0 (  - ) | ok
+      2.5 |     21.3 |   2.5 (  2.5) |   1.1 (  1.1) |   -0.5 ..  10.4 | 4 | 0 |   0.0 (  - ) | ok
+      3.0 |     20.8 |   2.6 (  2.6) |   1.2 (  1.2) |   -2.6 ..  11.7 | 5 | 0 |   0.0 (  - ) | ok
+      3.5 |     22.9 |   2.4 (  2.4) |   1.0 (  1.0) |   -0.5 ..   7.7 | 3 | 0 |   0.0 (  - ) | ok
+      4.0 |     22.0 |   1.9 (  1.9) |   1.1 (  1.1) |   -0.5 ..   9.4 | 0 | 0 |   0.0 (  - ) | ok
+      4.5 |     22.5 |   1.8 (  1.8) |   1.0 (  1.0) |   -0.5 ..   9.4 | 0 | 0 |   0.0 (  - ) | ok
+      5.0 |     22.8 |   1.1 (  1.1) |   0.7 (  0.7) |   -0.5 ..   9.4 | 1 | 0 |   0.0 (  - ) | ok
+PASS Cessna on floats: no nose-over at any wind (lowest pitch on the water -2.6 deg, bar -20)
+PASS Cessna on floats: every take-off completes (the pilot reaches CLIMB)
+PASS Cessna on floats: the run's swing and lane under 30, GATE SEAPLANE's (worst 4.9 deg, 1.3 m)
+
+LAND (a wheeled take-off: the technique never arms)
+PASS the user's Cub: off the ground (LIFTOFF at 11.9 s), the power held back on 0 frames
+PASS the metal Cessna: off the ground (LIFTOFF at 20.3 s), the power held back on 0 frames
+
+(24 runs in 163 s on 4 processes)
+GATE DMGFLOATTO: PASS
+=== DMGCOMPOSITE ===
+DMGCOMPOSITE - composite (composite_jodel_2026-10-07.json), damage on, the certificate stamped (64 s, GEN_CERT_V 8)
+  ok    the build: fuselage glass, wing glass, fin glass, stab glass; members {"glass":466,"tubeFabric":36}; laminate seams {"bond":189,"opening":10,"fitting":78} - 490.1 kg, CG 25.3 % MAC, V_S 18.98 m/s
+  ok    every laminate member brittle on the stamp: 451 / 451 break at their yield, 451 crushed at once (ecu 0)
+  ok    with the layer off every limit is infinite and the certificate is not stamped
+  ok    the bench to the limit (3.80 g) and to 1.2 x: no set (0, 0), nothing broken (0, 0) - a laminate has no set past its limit
+  ok    to the ultimate (5.70 g): HELD, 0 set, 0 broken
+  ok    BROKE AT 6.10 g (wing0L:root, fitting) within [5.70, 6.13] g; 0 laminate members set on the way
+  ok    the first member broken: bond (wing WB-WB, glass, tension)
+  ok    the circuit: ROLL > LIFTOFF > CLIMB > CROSSWIND > DOWNWIND > BASE > FINAL > FLARE > ROLLOUT > STOPPED in 395.6 s, n_z max 1.83, 0 yields, 0 broken
+  ok    no laminate member set and whole in any crash: taxi 0, noseover 0, hard 0, trunk0 0, trunk25 0 (a crushed one is broken at once)
+  ok    the 3 m/s taxi and the drop at 1.5 x FAR 23.473 break no laminate member: 0, 0
+  ok    the 30 m/s trunks break it into pieces - centreline: 185 broken (wings 31, bracing 47, engines 16, gear 15, fuselage 58, vessel 5, tail 13), how {"tension/fitting":6,"kink/fitting":4,"group/fitting":25,"group":11,"tension/bond":65,"tension":26,"kink":6,"tension/opening":8,"kink/bond":10}, 0 laminate set, pieces off: eng 113.9 kg; body+fin+stab 63.8 kg; body 60.3 kg; wing0R 53.5 kg; wing0L 53.5 kg; body 29.9 kg; body 29.9 kg; body 9.5 kg; gearL 6.2 kg; gearR 6.2 kg; tw 3.1 kg || 2.5 m out: 102 broken (wings 39, bracing 50, vessel 2, gear 11), how {"kink/bond":15,"kink":3,"tension/bond":29,"tension":12,"tension/fitting":9,"kink/fitting":2,"group/fitting":19,"group":11}, 0 laminate set, pieces off: wing0R 53.5 kg; wing0L 32.6 kg; wing0L 12.8 kg; gearR 6.2 kg; wing0L 3.8 kg; wing0L 3.7 kg; tw 3.1 kg; wing0L 0.6 kg
+  ok    the shell over the centreline crash (283 frames broken, 6302 triangles): worst live edge 0.0 mm past 5 % + 1 cm (worst stretch x1.5034), 4455 removed of which 3849 cracked, on 7 pieces
+  ok    damage OFF: the Cub, the Jodel, the metal Cessna and the composite into the 30 m/s trunk on the bytes of the laminate rows neutral ({"cub":"9b2d6524c766b1c2","jodel":"67223a361ab7bf59","metal":"70e33fd4fe2aa559","composite":"9a70624d7ea05b05"} vs {"cub":"9b2d6524c766b1c2","jodel":"67223a361ab7bf59","metal":"70e33fd4fe2aa559","composite":"9a70624d7ea05b05"})
+  REPORT  taxi: 0 broken, 0.0 kJ of member work, steel set 0, back 0.12 m
+  REPORT  noseover: 52 broken, 0.0 kJ of member work, steel set 0, CRASHED (a gear member broke), back 0.00 m
+  REPORT  hard: 0 broken, 0.0 kJ of member work, steel set 0
+  REPORT  trunk0: 185 broken, 5.7 kJ of member work, steel set 8, CRASHED (broke up: the fuselage parted (TPB off the core)), back 0.00 m
+  REPORT  trunk25: 102 broken, 0.7 kJ of member work, steel set 4, CRASHED (a wing member broke), back 0.00 m
+13/13 checks, 206 s
+GATE DMGCOMPOSITE: PASS
+[run_gates] 4/8 jobs done · running CANDIDATES 22 s, POD 22 s
+[run_gates] 4/8 jobs done · running CANDIDATES 52 s, POD 52 s
+[run_gates] 4/8 jobs done · running CANDIDATES 82 s, POD 82 s
+[run_gates] 4/8 jobs done · running CANDIDATES 112 s, POD 112 s
+[run_gates] 4/8 jobs done · running CANDIDATES 142 s, POD 142 s
+[run_gates] 4/8 jobs done · running CANDIDATES 172 s, POD 172 s
+[run_gates] 4/8 jobs done · running CANDIDATES 202 s, POD 202 s
+[run_gates] 4/8 jobs done · running CANDIDATES 232 s, POD 232 s
+[run_gates] 5/8 jobs done · running CANDIDATES 262 s, ENGTORQUE 14 s
+[run_gates] 5/8 jobs done · running CANDIDATES 292 s, ENGTORQUE 44 s
+[run_gates] 5/8 jobs done · running CANDIDATES 322 s, ENGTORQUE 74 s
+[run_gates] 5/8 jobs done · running CANDIDATES 352 s, ENGTORQUE 104 s
+[run_gates] 6/8 jobs done · running CANDIDATES 382 s, OBSTACLE 28 s
+[run_gates] 6/8 jobs done · running CANDIDATES 412 s, OBSTACLE 58 s
+[run_gates] 7/8 jobs done · running OBSTACLE 88 s
+[run_gates] 7/8 jobs done · running OBSTACLE 118 s
+=== OBSTACLE ===
+1. the shape
+  ok   a 4.5 x 1.8 x 1.5 box at 0.5 m is 4 x 10 occupied cells, top 1.5 (40, 1.5)
+  ok   a point near the roof goes UP 0.25
+  ok   a point deep in a grounded box goes UP, never into the ground (1.05)
+  ok   a point by the side wall goes SIDEWAYS, outward, in the world frame (0.76,0.00,-0.24)
+  ok   a point by the nose goes out through the nose
+  ok   outside, above and below are free
+  ok   under a deck on posts the air is free
+  ok   just under its underside a point goes DOWN (-0.10)
+  ok   WS-193: a point near the roof that came from above goes UP 0.25
+  ok   WS-193: ...and so does one riding the roof (the solver's +Infinity) 0.25
+  ok   WS-193: the same height come in through the side wall goes SIDEWAYS, outward, never up (0.76,0.00,-0.24)
+  ok   WS-193: deep in a grounded box, come from above, goes UP, never into the ground (1.05)
+  ok   WS-193: deep in a grounded box, come in through the side, goes SIDEWAYS, never into the ground (1.24,0.00,-0.38)
+  ok   WS-193: just under a deck's underside, come from below, goes DOWN (-0.10)
+  ok   WS-193: ...come in through its edge, goes SIDEWAYS, out over the edge (1.30,0.00,0.00)
+2. the registry
+  ok   two added, maxTop the taller
+  ok   near() answers by bin
+  ok   move re-bins and turns
+  ok   remove drops the bins and re-reads maxTop
+  ok   a thing astride a bin edge is in both bins
+3. the discrepancy against the baked meshes
+  ok   101 baked props rasterised from their own geometry
+  ok   every vertex of every mesh lies inside its shape (worst miss 0.0000 m)
+  ok   no shape reaches more than a cell (0.5 m) outside its mesh's box (worst 0.000 m) - the 1 m rule holds by construction
+  ok   no prop off the rule
+4. the solver stops at a wall
+  ok   both runs finite and rolling (8.8 m/s at the most)
+  ok   with no wall the aeroplane rolls through the place (86.2 m)
+  ok   against the wall the solver reports nodes in contact (2 at the most)
+  ok   the nose never passes the far face of the wall (70.2 m of 78)
+  ok   the CG stays this side of the wall (62.5 m of 70)
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.57 m/s into / off the wall; along its face 0.55 m/s, reported)
+5. the world
+  ok   the analytic world registers its 132 settlement buildings (132)
+  ok   a settlement building answers near() at its own place
+6. WS-193: a seaplane at a float pier
+  ok   a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out SIDEWAYS through the flank, never up (worst vertical 0.00 m, worst cosine to the flank's normal 1.00)
+  ok   a node riding the float's deck stays on it (UP 0.17 m)
+  ok   the trestle walk's pile (its column 0.1 m from the fixture's point, battered 4.0 deg: out along its own face) pushes a node 5 cm inside it SIDEWAYS, never up, with and without the way in (-0.083,-0.007,-0.055)
+  ok   bow: 1.5 m/s into the float - the hull meets it (3 nodes in contact at the most), the simulation finite
+  ok   bow: it stays upright (the worst roll 1.2 deg, < 20)
+  ok   bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.08 m about its top, < 0)
+  ok   bow: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint never over it, < 0.25; master 0.79 beam on)
+  ok   bow: it bumps, it does not ride up (the CG rises 0.02 m at the most, < 0.15; back off the float 1.74 m/s, reported)
+  ok   beam: 1.5 m/s into the float - the hull meets it (4 nodes in contact at the most), the simulation finite
+  ok   beam: it stays upright (the worst roll 5.5 deg, < 20)
+  ok   beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)
+  ok   beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint -0.10 m, < 0.25; master 0.79 beam on)
+  ok   beam: it bumps, it does not ride up (the CG rises 0.01 m at the most, < 0.15; back off the float 0.42 m/s, reported)
+45 checks, 1 failed
+GATE OBSTACLE: FAIL
+(exit code 1)
+=== POD ===
+FAIL cub: pod off, the shakedown sheet is the base's bytes (c8320aa1:10201)
+  FAIL jodel: pod off, the shakedown sheet is the base's bytes (eb366102:10186)
+  FAIL c172: pod off, the whole def is the base's bytes (754c169f:176538)
+  FAIL c172: pod off, the shakedown sheet is the base's bytes (9b1a1350:10239)
+  FAIL floats: pod off, the whole def is the base's bytes (c3cf46f1:181090)
+  FAIL floats: pod off, the shakedown sheet is the base's bytes (3dcc068c:9944)
+  FAIL twinf: pod off, the shakedown sheet is the base's bytes (3c976f50:9925)
+  FAIL metal: pod off, the whole def is the base's bytes (754c169f:176538)
+  FAIL metal: pod off, the shakedown sheet is the base's bytes (9b1a1350:10239)
+  -- the clearance, per build and attitude (the default pod: 2.0 x 0.56 x 0.28 m) --
+  cub    level, tail up 0.0 deg: 0.459 m | three-point, at rest 11.2 deg: 0.190 m | mains 0.000 -> fits
+  jodel  level, tail up 0.0 deg: 0.504 m | three-point, at rest 13.1 deg: 0.222 m | mains 0.211 -> fits
+  c172   level, at rest 0.0 deg: 0.197 m | rotated to the tail strike 15.8 deg: 0.268 m | mains 0.257 -> fits
+  floats at rest on the water 0.0 deg: 0.455 m -> fits
+  twinf  at rest on the water 0.0 deg: 0.297 m -> fits
+  metal  level, at rest 0.0 deg: 0.197 m | rotated to the tail strike 15.8 deg: 0.268 m | mains 0.257 -> fits
+  -- the drag and its cost (measured on each aeroplane's own probe) --
+  cub    CdA 0.0239 m2 (4.1 % of the body) · cruise 112.9 -> 111.9 km/h (-0.90 %) · climb -0.036 m/s · VCruise (clamped) 112.7 -> 112.0 · range 375 -> 372 km
+  jodel  CdA 0.0241 m2 (5.9 % of the body) · cruise 125.8 -> 122.5 km/h (-2.55 %) · climb -0.058 m/s · VCruise (clamped) 127.4 -> 122.4 · range 424 -> 407 km
+  c172   CdA 0.0237 m2 (6.8 % of the body) · cruise 193.5 -> 189.5 km/h (-2.04 %) · climb -0.066 m/s · VCruise (clamped) 194.8 -> 190.4 · range 1250 -> 1222 km
+  floats CdA 0.0238 m2 (5.4 % of the body) · cruise 214.5 -> 211.3 km/h (-1.52 %) · climb -0.066 m/s · VCruise (clamped) 204.1 -> 205.2 · range 104 -> 105 km
+  twinf  CdA 0.0238 m2 (2.4 % of the body) · cruise 141.3 -> 140.2 km/h (-0.78 %) · climb -0.037 m/s · VCruise (clamped) 130.0 -> 131.4 · range 111 -> 112 km
+  metal  CdA 0.0237 m2 (6.8 % of the body) · cruise 193.5 -> 189.5 km/h (-2.04 %) · climb -0.066 m/s · VCruise (clamped) 194.8 -> 190.4 · range 1250 -> 1222 km
+  cub    full 73 kg: CG 24.1 -> 34.0 % MAC, margin 0.163 -> 0.064, the corners' range 24.1-38.5 % (inside), -7 kg against the design gross · bench: POD FITS
+  jodel  full 73 kg: CG 27.4 -> 32.4 % MAC, margin 0.035 -> -0.015, -7 kg against the design gross · bench: POD REFUSED — full, its static margin is -0.01
+  c172   full 73 kg: CG 23.2 -> 23.7 % MAC, margin 0.304 -> 0.298, -87 kg against the design gross · bench: POD FITS
+  floats full 73 kg: CG 30.0 -> 30.9 % MAC, margin 0.209 -> 0.200, -86 kg against the design gross · bench: POD FITS
+  twinf  full 72 kg: CG 31.0 -> 32.1 % MAC, margin 0.145 -> 0.134, 76 kg against the design gross · bench: POD FITS
+  metal  full 73 kg: CG 23.2 -> 23.7 % MAC, margin 0.304 -> 0.298, -87 kg against the design gross · bench: POD FITS
+  the Cub, pod full (73 kg), certified in 44.0 s: the fittings carry 9.7 kg / 9.7 kg / 31.7 kg / 31.7 kg; pod limit share of the node's certified envelope 2 % / 2 % / 14 % / 14 %
+  -- the acceptance leg (5 min, 75 % throttle, HOME + 300 m, calm) --
+  cub    TAS 127.1 / 124.7 / 121.8 km/h · flow 10.89 / 10.89 / 10.89 · range 347 / 340 / 332 km (off / on / full)
+  jodel  TAS 137.7 / 133.6 / 125.2 km/h · flow 10.89 / 10.89 / 10.89 · range 376 / 364 / 342 km (off / on / full)
+  c172   TAS 195.9 / 192 / 189.2 km/h · flow 26.57 / 26.57 / 26.57 · range 1076 / 1055 / 1040 km (off / on / full)
+  -- BELLY-POD-2: the volume the editor sets, mapped by the core (genPodFromVolume) --
+  cub    60 L @0 2.322x0.387x0.194 | 250 L @0 3.666x0.611x0.306 | 60 L @0.5 1.754x0.439x0.219 | 250 L @0.5 2.714x0.678x0.339 | 60 L @1 1.082x0.541x0.271 | 250 L @1 1.843x0.921x0.461
+  jodel  60 L @0 2.43x0.405x0.203 | 250 L @0 3.774x0.629x0.315 | 60 L @0.5 1.772x0.443x0.222 | 250 L @0.5 2.79x0.698x0.349 | 60 L @1 1.085x0.543x0.271 | 250 L @1 1.7x0.85x0.425
+  c172   60 L @0 2.477x0.413x0.206 | 250 L @0 3.587x0.598x0.299 | 60 L @0.5 1.836x0.459x0.23 | 250 L @0.5 2.781x0.695x0.348 | 60 L @1 1.102x0.551x0.275 | 250 L @1 1.723x0.862x0.431
+  floats 60 L @0 2.346x0.391x0.196 | 250 L @0 3.663x0.61x0.305 | 60 L @0.5 1.764x0.441x0.221 | 250 L @0.5 2.746x0.687x0.343 | 60 L @1 1.085x0.542x0.271 | 250 L @1 1.696x0.848x0.424
+  twinf  60 L @0 2.373x0.396x0.198 | 250 L @0 4.146x0.691x0.346 | 60 L @0.5 1.76x0.44x0.22 | 250 L @0.5 3.124x0.781x0.391 | 60 L @1 1.084x0.542x0.271 | 250 L @1 2.101x1.05x0.525
+  metal  60 L @0 2.477x0.413x0.206 | 250 L @0 3.587x0.598x0.299 | 60 L @0.5 1.836x0.459x0.23 | 250 L @0.5 2.781x0.695x0.348 | 60 L @1 1.102x0.551x0.275 | 250 L @1 1.723x0.862x0.431
+  -- the flown pod (61_gen_frame G2678): its nodes, its mass, its members, the step --
+  FAIL cub: no pod - the certificate (a1e00d1b:379180) and 300 flown steps (2d1688e6) are the base core's, to the bit
+  FAIL jodel: no pod - the certificate (2ea83bdc:472405) and 300 flown steps (b3571592) are the base core's, to the bit
+  FAIL c172: no pod - the certificate (82c43317:477559) and 300 flown steps (5a744b29) are the base core's, to the bit
+  FAIL floats: no pod - the certificate (9d602af6:501790) and 300 flown steps (65d08267) are the base core's, to the bit
+  FAIL twinf: no pod - the certificate (4d6c6614:473450) and 300 flown steps (bd328cf6) are the base core's, to the bit
+  FAIL metal: no pod - the certificate (82c43317:477559) and 300 flown steps (5a744b29) are the base core's, to the bit
+  the drawn pod: cub 0 draws · cub 6 draws, 16890 tris · c172 6 draws, 16970 tris · floats 6 draws, 17010 tris (32318 ms headless)
+  (the flights: 788 s wall on 4 processes; reports/evidence/POD/flights.json)
+  414 checks, 15 failed (248 s)
+GATE POD: FAIL
+(exit code 1)
+=== CANDIDATES ===
+GATE CANDIDATES - the pool: 25 planes offered, 25 read as builds; review/: 0 planes (not offered)
+  stearman_2026-10.json: loaded (chain, join errors 0), built 157 nodes, 1207 kg, wing 27.9 m2, 1 engine(s) (28.4 s)
+  tigermoth_2026-10.json: loaded (chain, join errors 0), built 151 nodes, 768 kg, wing 23.8 m2, 1 engine(s) (24.3 s)
+  camel_2026-10.json: loaded (chain, join errors 0), built 145 nodes, 729 kg, wing 22.1 m2, 1 engine(s) (26.3 s)
+  dc3_2026-10.json: loaded (chain, join errors 0), built 140 nodes, 9856 kg, wing 97.1 m2, 2 engine(s) (27.2 s)
+  NAMED stol_cub_showcase.json: join findings ["tail: the drawn elevChord 0.664 is outside the flown envelope 0.15–0.65 and flies clamped — the drawn tail is not the flown tail"]
+  stol_cub_showcase.json: loaded (cached, join errors 1), built 97 nodes, 502 kg, wing 17.8 m2, 1 engine(s) (0.4 s)
+  Twin_busher_floats_4b.json: loaded (cached, join errors 0), built 158 nodes, 821 kg, wing 14.0 m2, 1 engine(s) (0.4 s)
+  superpetrel_V4_2.json: loaded (chain, join errors 0), built 184 nodes, 605 kg, wing 14.5 m2, 1 engine(s) (23.6 s)
+  ruckus_std_2026-11-09.json: loaded (chain, join errors 0), built 93 nodes, 250 kg, wing 11.3 m2, 1 engine(s) (9.2 s)
+  ruckus_2026-11-09.json: loaded (chain, join errors 0), built 93 nodes, 309 kg, wing 11.3 m2, 1 engine(s) (8.3 s)
+  ugly_bi.json: loaded (chain, join errors 0), built 161 nodes, 671 kg, wing 20.2 m2, 1 engine(s) (15.6 s)
+  mosquito.json: loaded (chain, join errors 0), built 111 nodes, 680 kg, wing 12.2 m2, 1 engine(s) (13.5 s)
+  build_v8_pusher_2026-09-11.json: loaded (chain, join errors 0), built 93 nodes, 340 kg, wing 11.7 m2, 1 engine(s) (14.4 s)
+  flydiy-build (4).json: loaded (chain, join errors 0), built 141 nodes, 435 kg, wing 10.5 m2, 1 engine(s) (15.4 s)
+  B-ITES.json: loaded (chain, join errors 0), built 107 nodes, 573 kg, wing 12.6 m2, 1 engine(s) (17.0 s)
+  pawnee (1).json: loaded (chain, join errors 0), built 97 nodes, 423 kg, wing 15.2 m2, 1 engine(s) (16.7 s)
+  build_v7_ultralight_2026-09-05_floats.json: loaded (chain, join errors 0), built 123 nodes, 475 kg, wing 17.7 m2, 2 engine(s) (20.8 s)
+  carbon_cub_ss.json: loaded (cached, join errors 0), built 95 nodes, 562 kg, wing 16.2 m2, 1 engine(s) (0.1 s)
+  cub_chord160.json: loaded (chain, join errors 0), built 97 nodes, 476 kg, wing 16.6 m2, 1 engine(s) (18.2 s)
+  pa18_floats_chord160.json: loaded (chain, join errors 0), built 122 nodes, 746 kg, wing 16.6 m2, 1 engine(s) (16.3 s)
+  jodel_geo.json: loaded (chain, join errors 0), built 115 nodes, 463 kg, wing 12.8 m2, 1 engine(s) (16.6 s)
+  sailPlane.json: loaded (chain, join errors 0), built 91 nodes, 391 kg, wing 15.5 m2, 1 engine(s) (16.7 s)
+  pc6_drafting_2026-11-11.json: loaded (chain, join errors 0), built 124 nodes, 1692 kg, wing 30.3 m2, 1 engine(s) (19.5 s)
+  pc6_floats_2026-11-13.json: loaded (chain, join errors 0), built 152 nodes, 2101 kg, wing 30.3 m2, 1 engine(s) (37.4 s)
+  ls4_2026-11.json: loaded (chain, join errors 0), built 110 nodes, 482 kg, wing 10.6 m2, 1 engine(s) (21.2 s)
+  electric_trainer.json: loaded (chain, join errors 0), built 115 nodes, 580 kg, wing 9.6 m2, 1 engine(s) (13.9 s)
+  review/ (reported, never red):
+  selftest a listed file missing: red (ok)
+  selftest an orphan file: red (ok)
+  selftest a car file gone from vehicles.json: red (ok)
+  selftest a car listed in the pool too: red (ok)
+  selftest a vehicles row naming no file: red (ok)
+  selftest a car that is not a build: red (ok)
+  selftest a plaque: red (ok)
+  selftest not a build: red (ok)
+  selftest a path in the index: red (ok)
+  selftest the candidate opened with its plaque: red (ok)
+  selftest the candidate opened without its reference: red (ok)
+  selftest a career's row keeps the note: red (ok)
+  selftest a tooltip reads the file: red (ok)
+  selftest a map row without its picture: red (ok)
+  selftest the Fleet pool group gone: red (ok)
+  selftest the core names the pool: red (ok)
+  selftest a review plane offered: red (ok)
+  selftest a review plane with no REVIEW.md row: red (ok)
+  selftest a pool tile without its picture: red (ok)
+  selftest no export all button: red (ok)
+GATE CANDIDATES: PASS
+=== ENGTORQUE ===
+PASS INERT: propFx off publishes nothing and the hands-off roll runs straight - published 0.000 swing -0.000 deg
+PASS SHAFT: the static rpm within 3 % of the J-3 tied down (2150) - 2116 rpm
+PASS SHAFT: the static torque is P/omega_rated at the prop shaft - 201.3 vs 201.3 N.m
+PASS SHAFT: H = I . Omega, I from the blades (0.2-2 kg.m2) - I 0.683 H 151.4 vs 151.4
+PASS SIGN torque: the Lycoming hand - (bank on the gear, + = right wing down) - -0.4390
+PASS SIGN torque: the other hand mirrors it (25 %) - 0.4390 vs 0.4390
+FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.8640
+FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.8640 vs 36.8640
+PASS SIGN gyro: the Lycoming hand + (yaw after a nose-down pitch rate, + = left) - 0.0237
+PASS SIGN gyro: the other hand mirrors it (25 %) - -0.0237 vs -0.0237
+PASS SIGN pfactor: the Lycoming hand + (yaw at alpha 5.9 deg, + = left) - 0.0743
+PASS SIGN pfactor: the other hand mirrors it (25 %) - -0.0743 vs -0.0743
+PASS SIGN pfactor: flown at a positive angle of attack (> 3 deg) - 5.9
+PASS COUPLES: every pass, the forces on a node set sum to nothing and make exactly the moment (1e-9 per N.m) - net 8.12e-13 /m, miss 8.31e-16
+PASS TWIN: same-hand torques add (> 300 N.m), counter-rotating cancel (< 1 N.m) - 369.5 / 0.000 N.m
+PASS TWIN: same-hand leans left on the gear, counter-rotating under a fifth of it - -0.825 / 0.000 deg
+PASS TWIN: the counter-rotating swing under a fifth of the same-hand swing - same -24.14 counter 0.00 deg
+15/17 checks
+GATE ENGTORQUE: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+PILOTACT  PASS   144.7 s
+DMGPLOUGH PASS   305.2 s
+DMGFLOATTO PASS   163.1 s
+DMGCOMPOSITE PASS   205.9 s
+OBSTACLE  FAIL   130.2 s
+POD       FAIL   248.5 s
+CANDIDATES PASS   422.5 s
+ENGTORQUE FAIL   105.6 s
+total           1725.7 s
+wall            1303.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== line g4 END 2026-12-22T06:30:28Z exit 1

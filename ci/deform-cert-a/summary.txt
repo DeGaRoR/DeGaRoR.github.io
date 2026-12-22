@@ -69,15 +69,36 @@ RADIALDIV FAIL
       FAIL mosquito_1: FLIGHT airborne inside 300 s
       FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
     GATE RADIALDIV: FAIL (3)
-[line g4] not started
-ENGTORQUE PENDING
-DMGPLOUGH PENDING
-POD PENDING
-DMGFLOATTO PENDING
-CANDIDATES PENDING
-OBSTACLE PENDING
-PILOTACT PENDING
-DMGCOMPOSITE PENDING
+[line g4] ended 2026-12-22T06:30:28Z exit 1
+ENGTORQUE FAIL
+    FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.8640
+    FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.8640 vs 36.8640
+    GATE ENGTORQUE: FAIL (2)
+DMGPLOUGH PASS
+POD FAIL
+    FAIL cub: pod off, the shakedown sheet is the base's bytes (c8320aa1:10201)
+      FAIL jodel: pod off, the shakedown sheet is the base's bytes (eb366102:10186)
+      FAIL c172: pod off, the whole def is the base's bytes (754c169f:176538)
+      FAIL c172: pod off, the shakedown sheet is the base's bytes (9b1a1350:10239)
+      FAIL floats: pod off, the whole def is the base's bytes (c3cf46f1:181090)
+      FAIL floats: pod off, the shakedown sheet is the base's bytes (3dcc068c:9944)
+      FAIL twinf: pod off, the shakedown sheet is the base's bytes (3c976f50:9925)
+      FAIL metal: pod off, the whole def is the base's bytes (754c169f:176538)
+      FAIL metal: pod off, the shakedown sheet is the base's bytes (9b1a1350:10239)
+      FAIL cub: no pod - the certificate (a1e00d1b:379180) and 300 flown steps (2d1688e6) are the base core's, to the bit
+      FAIL jodel: no pod - the certificate (2ea83bdc:472405) and 300 flown steps (b3571592) are the base core's, to the bit
+      FAIL c172: no pod - the certificate (82c43317:477559) and 300 flown steps (5a744b29) are the base core's, to the bit
+      FAIL floats: no pod - the certificate (9d602af6:501790) and 300 flown steps (65d08267) are the base core's, to the bit
+      FAIL twinf: no pod - the certificate (4d6c6614:473450) and 300 flown steps (bd328cf6) are the base core's, to the bit
+      FAIL metal: no pod - the certificate (82c43317:477559) and 300 flown steps (5a744b29) are the base core's, to the bit
+    GATE POD: FAIL
+DMGFLOATTO PASS
+CANDIDATES PASS
+OBSTACLE FAIL
+      FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.57 m/s into / off the wall; along its face 0.55 m/s, reported)
+    GATE OBSTACLE: FAIL
+PILOTACT PASS
+DMGCOMPOSITE PASS
 [line g5] not started
 CERTGATES PENDING
 GEARFALL PENDING
@@ -99,4 +120,4 @@ JOINPARITY PENDING
 DMGCRASHUI PENDING
 DMGUPLOAD PENDING
 
-totals: 21 PASS, 6 FAIL, 0 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 24 pending (rows; a sharded gate counts each shard)
+totals: 26 PASS, 9 FAIL, 0 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 16 pending (rows; a sharded gate counts each shard)
