@@ -111,3 +111,4 @@ CONTACT B|   FAIL 02/20's band holds points on or by another pavement (the cross
 == ADDENDUM: Perf Lead's update - ref 3763006ad (one more (built) commit: version.json for bbd4e5c6ae63, left out of 0e0895ceb). The 18 gates above ran at 0e0895ceb (already started); BUILD and COMMITHYGIENE rerun at 3763006ad (side A2), master beside them ==
 BUILD         | A2 PASS                           | B PASS                          
 COMMITHYGIENE | A2 PASS                           | B PASS                          
+(the commit before this one lost its DONE/FAIL word to a worker script bug; this commit restates the verdict: no card-only red in the 18 gates at 0e0895ceb, and BUILD + COMMITHYGIENE pass at 3763006ad)
