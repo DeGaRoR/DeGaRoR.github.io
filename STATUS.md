@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T23:57:09Z
+2026-12-22T23:57:48Z
 RUNNING: pl-edit-d0 since 23:57Z (53a1aa716, _instant_pick_check --builds dc3 --all --part 0/4, ALONE)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3-r4 at 23:54Z: 
@@ -180,3 +180,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - heatnet-6 (* Engines · heat ~00:00Z, queue after heatnet-5: claude/engines-heat-wip 5a6b423c3, build + the FULL battery --jobs=2, same files as heatnet-5 + master comparison for reds) -> helper 20 after its certfix gates (heatnet-5 on helper 19 at 91/508 jobs)
 - deform-w4-finroot DONE (helper 23, master 8dec759d6, probe only): (1) the drop fin-root load: PC-6/B2-H4 dropLevel mixed, dropOne fuselage bending; PC-6 skis dropLevel the fin's own load, dropOne mixed; PC-6 floats and C172 fuselage bending; Cub negligible; tail wheel the source in none (mass could only go to 0.4x: below, the drop sim goes NaN). (2) PC-6/B2-H4 parked: 25 m/s peak 0.43 (cut 0.26 Mu), 35 m/s 0.80 (axle member yields, blown 27 m), 25+-10 m/s 1.8 Hz 0.86, 4.3 Hz 1.01 and 6.0 Hz 1.01 -> the fin root BREAKS (105(VX)-28(TPB) tension at ~1.3 s, then all 16 ties, fin:attach off), in the first cycle after the ramp; the 'equinox-gale' preset 0.35. ls4h next on helper 23 (finroot finished first)
 - deform-w4-stormlog (* Deform ~00:05Z, for A0: PC-6/B2-H4 parked at HOME (jolene world if loadable), 5 min under the equinox-gale preset, then calm->storm switch + a 0.25 s hitch every 10 s; 20 Hz wind/fin-root log, spikes and their sources) -> helper 23 after ls4h
+- pl-edit-a-dc3 r4 STOPPED 23:57Z at * Perf Lead's request (superseded: the harness checks spec B against C): NO VERDICT after 8 rows (7 same, 1 DIFFER), pushed. JOB pl-edit-d0 (DC-3 part 0/4, claude/perf-editlocal-1 53a1aa716, parts 1-3 on W3/W1/W2) started ALONE 23:57Z -> claude/ci-results-pl-edit-d0, summary every 30 min; cards-b3 resumes after it
