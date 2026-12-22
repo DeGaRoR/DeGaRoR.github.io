@@ -6,3 +6,4 @@ NOTE: Run beside openfus1-gates-b's batches (that job is ~10-15 h; this one ~3 m
 S1-fetch: 2026-12-22T07:40:19Z -> 2026-12-22T07:40:35Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 7454666e2d0dc8c5a55b2371adf8121645f681e2 && (git worktree remove --force /workspace/wt-a0-boathull-diag2 2>/dev/null; git worktree add -q --detach /workspace/wt-a0-boathull-diag2 7454666e2d0dc8c5a55b2371adf8121645f681e2)
 S2-head: 2026-12-22T07:40:35Z -> 2026-12-22T07:40:35Z exit 0: test "$(git rev-parse HEAD)" = "7454666e2d0dc8c5a55b2371adf8121645f681e2" && echo "HEAD 7454666e2d0dc8c5a55b2371adf8121645f681e2, checked" || { echo WRONG HEAD; exit 9; }
 HEAD 7454666e2d0dc8c5a55b2371adf8121645f681e2, checked
+G1: 2026-12-22T07:40:43Z -> 2026-12-22T07:41:37Z exit 0: cd flyDiy && node --max-old-space-size=4096 tools/_diag/boathull_diag2.js
