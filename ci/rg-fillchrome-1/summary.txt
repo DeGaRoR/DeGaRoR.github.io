@@ -16,11 +16,14 @@ LINE 03: from /workspace/wt-fc-B, timeout 3600: node /tmp/claude-0/s/34759713835
 LINE 04/6 start 10:13:37: run 2 of build A, alone on the box
 LINE 04: from /workspace/wt-fc-A, timeout 3600: node /tmp/claude-0/s/347597138356/scratchpad/fc/bench_eval_soft_A.js --url "http://localhost:8734/flyDiy/index.html?welcome=0&gfx=gamer" --file /tmp/claude-0/s/347597138356/scratchpad/fc/probe_fillchrome.js --ready "1"
 LINE 04 exit 143, 277 s | 0 bytes of JSON | 
+LINE 05/6 start 10:18:18: run 2 of build B, alone on the box
+LINE 05: from /workspace/wt-fc-B, timeout 3600: node /tmp/claude-0/s/347597138356/scratchpad/fc/bench_eval_soft_B.js --url "http://localhost:8735/flyDiy/index.html?welcome=0&gfx=gamer" --file /tmp/claude-0/s/347597138356/scratchpad/fc/probe_fillchrome.js --ready "1"
+LINE 05 exit 143, 256 s | 0 bytes of JSON | 
 
 # per run (the JSON whole in <run>.json; stderr in <run>.err)
   run1_A (build A): NO RESULT: empty output | stderr tail: 
   run1_B (build B): NO RESULT: empty output | stderr tail: 
   run2_A (build A): NO RESULT: empty output | stderr tail: 
-  run2_B (build B): NOT RUN YET
+  run2_B (build B): NO RESULT: empty output | stderr tail: 
 
 # whole.walkMsPerGen: A mean - (of 0), B mean - (of 0); A minus B: not yet
