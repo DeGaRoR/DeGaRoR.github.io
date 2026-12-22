@@ -16,3 +16,4 @@ commands (from flyDiy/):
 --- RESUMED 2026-12-22T03:49:08Z after a worker restart: lines with an END are kept, a cut line is kept as lines/line<n>.cut-<time>.log (its gates = CUT) and re-run whole ---
 [line g2] CUT by the worker restart, re-run
 [line g2] node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=2 --only=MONOWHEEL,MISSIONFEAS,DMGWIND,TUTORFLY,SETTLE,DRYHULL,WINGSTRUCT,IDLEPROP
+[line g3] node --max-old-space-size=4096 tools/run_gates_long.js --no-build --verbose --jobs=2 --only=SKISFLY,GLIDE,DMGNOSE,DMGCLUSTERS,LINEUP,STOL,DMGSCAR,RADIALDIV

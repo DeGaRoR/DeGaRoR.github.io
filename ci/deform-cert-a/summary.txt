@@ -27,15 +27,48 @@ SETTLE PASS
 DRYHULL PASS
 WINGSTRUCT PASS
 IDLEPROP PASS
-[line g3] not started
-SKISFLY PENDING
-GLIDE PENDING
-DMGNOSE PENDING
-DMGCLUSTERS PENDING
-LINEUP PENDING
-STOL PENDING
-DMGSCAR PENDING
-RADIALDIV PENDING
+[line g3] ended 2026-12-22T06:08:42Z exit 1
+SKISFLY PASS
+GLIDE [shard 0/4] PASS 156.8 s
+GLIDE [shard 1/4] PASS 258.9 s
+GLIDE [shard 2/4] PASS 195.9 s
+GLIDE [shard 3/4] PASS 343.0 s
+DMGNOSE PASS
+DMGCLUSTERS FAIL
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+    GATE DMGCLUSTERS: FAIL
+LINEUP FAIL
+    FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+      FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+      FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+      FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+      FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+      FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.26 m, 3.53 deg
+    GATE LINEUP: FAIL (6)
+STOL FAIL
+      FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: cub fly, pietenpol fly, tigermoth fly, stearman fly, camel fly, pittsAlike fly, sesqui fly, jodel fly, c172 def fly, chinook fly, caravan def fly, rv def fly, spitfire def fly, roadster fly, savannah def fly, ul1 fly, floatplane fly, pusherPod fly, motorglider def fly, radial def fly, etrainer def fly, ttail def fly, vtail fly, mw5 fly, archaeopteryx def fly, ls4 def fly, da62 def fly, twinBush def fly, skymaster def fly, p38 def fly, pushPull def fly, trimotor def fly, fourEngine def fly, beaver def fly
+      FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+      FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+      FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+      FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+      FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+      FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+      FAIL a stol record of null is the absent key (strips, params, drawing; gone from the resolved spec)
+      FAIL a stol record of {} is the absent key (strips, params, drawing; gone from the resolved spec)
+      FAIL a stol record of every device 0 is the absent key (strips, params, drawing; gone from the resolved spec)
+      FAIL the merge takes a device back off (the join states null, A3) and the aeroplane is the old one
+    FAILED CHECKS: every card builds, flies 4 s and draws to the bit master 1a223f427 did: cub fly, pietenpol fly, tigermoth fly, stearman fly, camel fly, pittsAlike fly, sesqui fly, jodel fly, c172 def fly, chinook fly, caravan def fly, rv def fly, spitfire def fly, roadster fly, savannah def fly, ul1 fly, floatplane fly, pusherPod fly, motorglider def fly, radial def fly, etrainer def fly, ttail def fly, vtail fly, mw5 fly, archaeopteryx def fly, ls4 def fly, da62 def fly, twinBush def fly, skymaster def fly, p38 def fly, pushPull def fly, trimotor def fly, fourEngine def fly, beaver def fly | cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m) | jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m) | metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m) | floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m) | twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m) | rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m) | a stol record of null is the absent key (strips, params, drawing; gone from the resolved spec) | a stol record of {} is the absent key (strips, params, drawing; gone from the resolved spec) | a stol record of every device 0 is the absent key (strips, params, drawing; gone from the resolved spec) | the merge takes a device back off (the join states null, A3) and the aeroplane is the old one
+    GATE STOL: FAIL
+DMGSCAR FAIL
+      FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+      FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+      FAIL  2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (6 piece(s), 30.4 m2 of hull) inside the grass's cull (152.3 m2, its 6 hull(s) with it) - 3133 points, 75 out: -81.99,1.86; -81.89,1.73; -81.89,1.83
+    GATE DMGSCAR: FAIL (3 of 108)
+RADIALDIV FAIL
+    FAIL mosquito: FLIGHT airborne inside 300 s
+      FAIL mosquito_1: FLIGHT airborne inside 300 s
+      FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+    GATE RADIALDIV: FAIL (3)
 [line g4] not started
 ENGTORQUE PENDING
 DMGPLOUGH PENDING
@@ -66,4 +99,4 @@ JOINPARITY PENDING
 DMGCRASHUI PENDING
 DMGUPLOAD PENDING
 
-totals: 15 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 32 pending (rows; a sharded gate counts each shard)
+totals: 21 PASS, 6 FAIL, 0 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 24 pending (rows; a sharded gate counts each shard)
