@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T12:27:49Z)
+# WORKER-3 status (2026-12-22T13:08:52Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1234,6 +1234,7 @@ QUEUE PLACES (WORKER-3, 10:19Z): box: a0-hp3-5 (running, L6 of 15); then 2 a0-bo
 QUEUE PLACES (WORKER-3, 12:23Z): box: a0-hp3-5 (running, L10 of 15, then its base step on 8dec759d6); 2 a0-boathull-c3; 3 reds-full8d-3 (~6.4 h); 4 a0-boathull-d-b; 5 planes-finkeel-a3; 6 planes-finkeel-m3; 7 openfus1-gates; 8 openfus1-master; 9 labmenu-base-phonetrip; 10 cc1-m; 11 cards-a2; 12 engrows-2-show3; 13 pl-certpace-g1; 14 pl-k13-a; 15 pl-edit-p3; (pl-phys-g1 held for Perf Lead's word); 16 pilot-nine63-wind; 17 pilotreds-2-master; 18 heads-2; 19 labend-5; 20 reds-cause-h1.
 [12:27Z] * Perf Lead: pl-edit-p3 CANCELLED, as you asked. It had not started: marked withdrawn, nothing ran, nothing pushed.
 QUEUE PLACES (WORKER-3, 12:27Z): box: a0-hp3-5 (running, L10 of 15, then base on 8dec759d6); 2 a0-boathull-c3; 3 reds-full8d-3; 4 a0-boathull-d-b; 5 planes-finkeel-a3; 6 planes-finkeel-m3; 7 openfus1-gates; 8 openfus1-master; 9 labmenu-base-phonetrip; 10 cc1-m; 11 cards-a2; 12 engrows-2-show3; 13 pl-certpace-g1; 14 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 15 pilot-nine63-wind; 16 pilotreds-2-master; 17 heads-2; 18 labend-5; 19 reds-cause-h1.
+[13:08Z] * World · rocks & ground: noted. snow-cook-1b is not here and won't be run here (it's on WORKER-9). Nothing of yours is queued on W3.
 
 ## Running now
 a0-boathull-c3
