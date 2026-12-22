@@ -44,13 +44,17 @@
 //
 //   node tools/_dmg_scar_check.js            -> "GATE DMGSCAR: PASS|FAIL", exit 1 on FAIL
 //   node tools/_dmg_scar_check.js --selftest -> the gate run with the record off (params.scar false): it must go red;
-//                                               and with the join off (SCAR.join false): red on the join's checks (2J)
+//                                               and with the join off (SCAR.join false): red on the join's checks (2J);
+//                                               and two live-trail mutants (the trail cut at the first seal, a stroke not
+//                                               queued): red on 4L
 'use strict';
 const path = require('path'), fs = require('fs'), v8 = require('v8');
 const ROOT = path.join(__dirname, '..');
 const argv = process.argv.slice(2);
 const OFF_SELF = argv.includes('--scar-off');            // (the selftest's children: the record disabled)
 const JOIN_OFF = argv.includes('--join-off');            // (G2382: the second selftest - the join disabled)
+const LIVE_CUT = argv.includes('--live-cut');            // (4L's selftest: the trail killed at the first seal - the hop's strokes dropped after it)
+const LIVE_UNQ = argv.includes('--live-unq');            // (4L's selftest: one stroke the page never queued)
 
 // ---------------------------------------------------------------------------------------------------------------------
 // THE CHILD: one build's physics (1-5)
@@ -154,15 +158,17 @@ if (argv[0] === '--build') {
     const hopW = SH.simDmgHop0(), hopI = SH.simDmgHop0();
     let sends = 0, scarSends = 0, bytes = 0, allBytes = 0, mism = 0, checks = 0, simW = null;
     // SCAR-LIVE: the live strokes the hop carries - the first one's time, the first seal's, the most a frame, the page's queue
-    const LV = { first: null, seal: null, strokes: 0, maxFrame: 0, firstHit: null, pageQ: 0, cleared: 0 };
+    const LV = { first: null, seal: null, last: null, seals: 0, strokes: 0, maxFrame: 0, firstHit: null, pageQ: 0, cleared: 0 };
     S.runCase(k, c, Object.assign({}, scarOpt, { onFrame: sim => {
       simW = sim;
       const PW = SH.simDmgHop(sim, hopW, core);
       { const R0 = sim.damageScar ? sim.damageScar() : null; if (LV.firstHit === null && R0 && R0.hits > 0) LV.firstHit = sim.t; }
-      if (PW) { const P = v8.deserialize(v8.serialize(PW)); sends++; allBytes += JSON.stringify(PW).length; if (P.sc) { scarSends++; bytes += JSON.stringify(P.sc).length; } SV.simViewDmgApply(stW, P);
-        if (P.ls && P.ls.length) { const k = P.ls.length / 8; LV.strokes += k; if (k > LV.maxFrame) LV.maxFrame = k; if (LV.first === null) LV.first = sim.t; }
-        if (P.sc && P.sc.length && LV.seal === null) LV.seal = sim.t;
-        if (stW.liveClr) { LV.cleared++; stW.liveClr = false; } LV.pageQ += stW.liveQ.length; stW.liveQ.length = 0; }   // (the page drains it each frame)
+      if (PW) { const P = v8.deserialize(v8.serialize(PW)); sends++;
+        if (LIVE_CUT && LV.seal !== null && P.ls) delete P.ls;   // (the mutant: no stroke after the first seal) allBytes += JSON.stringify(PW).length; if (P.sc) { scarSends++; bytes += JSON.stringify(P.sc).length; } SV.simViewDmgApply(stW, P);
+        if (P.ls && P.ls.length) { const k = P.ls.length / 8; LV.strokes += k; if (k > LV.maxFrame) LV.maxFrame = k; if (LV.first === null) LV.first = sim.t; LV.last = sim.t; }
+        if (P.sc && P.sc.length) { if (LV.seal === null) LV.seal = sim.t; LV.seals++; }
+        if (stW.liveClr) { LV.cleared++; stW.liveClr = false; } LV.pageQ += stW.liveQ.length; stW.liveQ.length = 0;   // (the page drains it each frame)
+        if (LIVE_UNQ && LV.strokes > 0 && !LV.unq) { LV.unq = true; LV.pageQ -= 8; } }   // (the mutant: one stroke never queued)
       const PI = SH.simDmgHop(sim, hopI, core, 0); if (PI) SV.simViewDmgApply(stI, PI);
       const S0 = sim.damage().scar; if (S0) { checks++; if (JSON.stringify(stW.scar) !== JSON.stringify(S0.prims) || JSON.stringify(stI.scar) !== JSON.stringify(S0.prims)) mism++; }
     } }));
@@ -393,14 +399,18 @@ if (argv.includes('--selftest')) {
   const cp = require('child_process');
   const go = flag => new Promise(res => { const c = cp.spawn(process.execPath, [__filename, flag], { stdio: ['ignore', 'pipe', 'pipe'] }); let so = ''; c.stdout.on('data', d => { so += d; }); c.on('close', st => res({ status: st, stdout: so })); });
   (async () => {
-    const [r, j] = await Promise.all([go('--scar-off'), go('--join-off')]);
+    const [r, j, lc, lu] = await Promise.all([go('--scar-off'), go('--join-off'), go('--live-cut'), go('--live-unq')]);
     // red, and for the scar's own checks (every build ran; the crashes' scars missing) - not a crash of the gate
     const red = r.status !== 0 && /GATE DMGSCAR: FAIL/.test(r.stdout) && !/the build ran/.test(r.stdout) && /FAIL +2 30 m\/s into a trunk/.test(r.stdout);
     const redJ = j.status !== 0 && /GATE DMGSCAR: FAIL/.test(j.stdout) && !/the build ran/.test(j.stdout) && /FAIL +2J/.test(j.stdout);
     console.log('-- the record disabled:\n' + (r.stdout || '').split('\n').filter(l => /FAIL|GATE/.test(l)).slice(0, 12).join('\n'));
     console.log('-- the join disabled:\n' + (j.stdout || '').split('\n').filter(l => /FAIL|GATE/.test(l)).slice(0, 16).join('\n'));
-    console.log('SELFTEST DMGSCAR: ' + (red && redJ ? 'PASS (the gate goes red with the scar disabled, and red on the join\'s checks with the join disabled)' : 'FAIL (' + (red ? '' : 'green with the scar disabled; ') + (redJ ? '' : 'no join check red with the join disabled') + ')'));
-    process.exit(red && redJ ? 0 : 1);
+    // (4L: the trail cut at the first seal, and a stroke the page never queued - each red on 4L, the builds all run)
+    const red4 = x => x.status !== 0 && /GATE DMGSCAR: FAIL/.test(x.stdout) && !/the build ran/.test(x.stdout) && /FAIL +4L the live trail/.test(x.stdout);
+    const redL = red4(lc) && red4(lu);
+    console.log('-- the live trail cut at the first seal: ' + (red4(lc) ? 'red on 4L' : 'NOT red on 4L') + '; a stroke not queued: ' + (red4(lu) ? 'red on 4L' : 'NOT red on 4L'));
+    console.log('SELFTEST DMGSCAR: ' + (red && redJ && redL ? 'PASS (the gate goes red with the scar disabled, and red on the join\'s checks with the join disabled, and red on 4L with each live-trail mutant)' : 'FAIL (' + (red ? '' : 'green with the scar disabled; ') + (redJ ? '' : 'no join check red with the join disabled; ') + (redL ? '' : 'a live-trail mutant not red on 4L') + ')'));
+    process.exit(red && redJ && redL ? 0 : 1);
   })();
 } else {
 let checks = 0, fails = 0;
@@ -410,7 +420,7 @@ const rep = msg => console.log('  REPORT  ' + msg);
   const { spawn } = require('child_process'), S = require('./_dmg_scar_lib.js'), t0 = Date.now();
   const C = require('./_treecrash_lib.js').core();
   const run = k => new Promise(res => {
-    const c = spawn(process.execPath, [__filename, '--build', k].concat(OFF_SELF ? ['--scar-off'] : [], JOIN_OFF ? ['--join-off'] : []), { stdio: ['ignore', 'pipe', 'pipe'] });
+    const c = spawn(process.execPath, [__filename, '--build', k].concat(OFF_SELF ? ['--scar-off'] : [], JOIN_OFF ? ['--join-off'] : [], LIVE_CUT ? ['--live-cut'] : [], LIVE_UNQ ? ['--live-unq'] : []), { stdio: ['ignore', 'pipe', 'pipe'] });
     let so = '', se = ''; c.stdout.on('data', d => { so += d; }); c.stderr.on('data', d => { se += d; });
     c.on('close', () => { const l = so.split('\n').reverse().find(x => x.indexOf('RESULT ') === 0); res(l ? JSON.parse(l.slice(7)) : { key: k, err: se.slice(-1200) }); });
   });
@@ -448,8 +458,16 @@ const rep = msg => console.log('  REPORT  ' + msg);
     yes(r.hop.checks > 0 && r.hop.mism === 0 && r.hop.scarSends === r.hop.v && r.hop.prims > 0,
       '4 the hop: the page\'s scar is the sim\'s at every frame, the worker\'s hop (its window, v8) and the inline one - ' + r.hop.scarSends + ' scar payload(s) (one a sealed event), ' + r.hop.bytes + ' B of scar in ' + r.hop.sends + ' damage payloads (' + r.hop.allBytes + ' B in all)');
     { const L = r.hop.live;   // SCAR-LIVE (9 Nov, the user: "they should really happen in real time, as the plane scratches the surface")
-      yes(L && L.strokes > 0 && L.first !== null && L.seal !== null && L.first < L.seal - 0.5 && L.maxFrame <= 64 && L.pageQ === L.strokes * 8,
-        '4L the live trail: strokes on the page from ' + (L ? L.first : '?') + ' s, the seal at ' + (L ? L.seal : '?') + ' s (the first contact ' + (L ? L.firstHit : '?') + ' s); ' + (L ? L.strokes : 0) + ' strokes, at most ' + (L ? L.maxFrame : 0) + ' a frame (cap 64), every one queued for the page'); }
+      // (DMGSCAR 4L, Deform 22 Dec, A0's yes: THE TRAIL OVER THE CRASH, not up to the first seal. The row read "strokes on the
+      // page from <first> s, the seal at <seal> s" and asked first < seal - 0.5: the trail lived half a second before the FIRST
+      // seal. That assumed a crash that does not break up: a break-up seals the open event at once (compEvent: DMG.over), and
+      // the chains still sliding are carried into the next event, their strokes laid on (G2378). The metal Cessna's 30 m/s
+      // hop with the nose leg's damper (WS-516) breaks up at 1.374 s (the tail post off the core, the S2-S3 bay) and sealed
+      // 0.05 s after its first contact - a live trail all the same (a 30 m/s crash is a chaotic draw: G2354). So: strokes from
+      // the first to the last at least 0.5 s apart, at least one seal, at most 64 a frame, every one queued. The selftest's
+      // mutants - the trail cut at the first seal, one stroke not queued - must go red here)
+      yes(L && L.strokes > 0 && L.first !== null && L.seal !== null && L.last !== null && L.last - L.first >= 0.5 && L.maxFrame <= 64 && L.pageQ === L.strokes * 8,
+        '4L the live trail: strokes on the page from ' + (L ? L.first : '?') + ' s to ' + (L ? L.last : '?') + ' s, the first seal at ' + (L ? L.seal : '?') + ' s of ' + (L ? L.seals : 0) + ' (the first contact ' + (L ? L.firstHit : '?') + ' s); ' + (L ? L.strokes : 0) + ' strokes, at most ' + (L ? L.maxFrame : 0) + ' a frame (cap 64), every one queued for the page'); }
     yes(r.reset.prims === 0 && r.reset.sent && r.reset.page === 0 && !r.reset.again, '5 reset: the scar empty under a new version (v' + r.reset.v + '), sent once, the page\'s scar empty');
     for (const c of r.cases) rep(c.label + ': v' + c.v + ', ' + c.n + ' primitives (' + c.craters + ' craters, ' + c.gouges + ' gouges' + (c.slots ? ' incl. ' + c.slots + ' prop slot' : '') + ', ' + c.sweeps + ' sweep), ' + c.area.toFixed(2) + ' m2 (' + c.areaSweep.toFixed(2) + ' with the sweep), ' + c.bytes + ' B; '
       + (c.contacts ? Math.round(100 * c.inFoot / c.contacts) + ' % of ' + c.contacts + ' contact samples in it; ' : '') + 'record ' + (c.rec ? c.rec.hits + ' contacts, ' + c.rec.frames + ' frames, ' + c.rec.seals + ' seal(s), ' + c.rec.ms + ' ms sealing' : '-') + (c.crashed ? '; crashed (' + c.reason + ')' : '') + (c.strike ? '; prop ' + c.strike : ''));
