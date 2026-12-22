@@ -1,0 +1,11 @@
+job: reds-ws189-pd8
+ref: 2c5f3a96a75497b6b6b63ede7dac7a96099fab43
+HEAD (checked out, detached): 2c5f3a96a75497b6b6b63ede7dac7a96099fab43
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T22:29:49Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  mkdir -p ci/reds-ws189-pd8 && WV=9 WS189D=0.08 WS189P=3 OUT=ci/reds-ws189-pd8/d KS="1" DS="1.0 1.25 1.5 1.75 2.0" bash ci/reds-ws189/ksweep.sh && WS189D=0.08 WS189P=3 OUT=ci/reds-ws189-pd8/w VS="9" TS="0.3 0.35 0.4 0.45" bash ci/reds-ws189/wsweep.sh; echo "END 0" >> ci/reds-ws189-pd8/done.txt; cat ci/reds-ws189-pd8/d/sweep.txt ci/reds-ws189-pd8/w/sweep.txt ci/reds-ws189-pd8/done.txt
+runner: WORKER-10 (cloud), node only
