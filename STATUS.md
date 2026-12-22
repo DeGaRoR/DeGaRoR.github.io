@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-22 21:06Z
+# WORKER-2 status, 2026-12-22 22:05Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **red-apsmooth-b**, started 21:06Z
+- **red-apsmooth-m**, started 22:04Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -683,6 +683,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - red-route-m DONE 20:52 (* Pilot, A = master 8dec759d6): claude/ci-results-red-route-m 35ed57b26, ROUTE FAIL too but with other rows: master has fly:jodel and fly:metal 'the hands: reversals on the route under PILOTACT's 12/min' (dr 15.2 and 23.6 /min); shared with B only the fly:metal 'drawn profile is clean' row. B's own rows (not on master): fly:cub WP1 +18.3 m, fly:cub captures vs trace, fly:metal WP1 +33.4 m, fly:metal vertical speed 0.7 s outside. red-lineup-b running
 - red-lineup-b DONE 20:58 (* Pilot, B = 4f2e7a268 built): claude/ci-results-red-lineup-b a9fbe49d2, LINEUP FAIL (1): FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s. red-lineup-m running
 - red-lineup-m DONE 21:06 (* Pilot, A = master): claude/ci-results-red-lineup-m 9c5dc5734, LINEUP FAIL (6): the w17 row (same as B: no drop and no bounce, 0.39 m/s) + 5 that B fixes: w18 straight onto the hold (HOLD>TAXI), w18 roll inside 8 s of the skip (HOLD>TAXI), HOME cub calm air leaves by the V's right arm for 31 (G772; taxi 1529 m), HOME cub stand to roll inside 190 s (281 s), HOME cub skip's roll where the taxi's did (94.42 m, 3.53 deg). So B: FAIL (1), only the shared w17 row. red-apsmooth-b running
+- red-apsmooth-b DONE 22:04 (* Pilot, B = 4f2e7a268 built): claude/ci-results-red-apsmooth-b 4da15bad2: APSMOOTH at --jobs=2 hit run_gates' own 1800 s timeout (no GATE line, NO VERDICT (CUT)); alone again --jobs=1 it ended inside the limit: GATE APSMOOTH: PASS. red-apsmooth-m (master) running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -692,6 +693,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| red-apsmooth-b | 22:04 | end | DONE  PASS 1 / FAIL 0 / NO VERDICT 0; red-apsmooth-b (* Pilot, the B side of the APSMOOTH red): ref 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (the reds helper's tip 4f2e7a268, built here), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 APSMOOTH       NO VERDICT (CUT)  / alone again --jobs=1: PASS; FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:; FAIL rows of the run alone (APSMOOTH):; FAIL rows w |
 | red-lineup-m | 21:06 | end | FAIL  PASS 0 / FAIL 1 / NO VERDICT 0; red-lineup-m (* Pilot, the A side (master) of the LINEUP red): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master 8dec759d6, no build), no build; one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 LINEUP         FAIL (6); FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate: |
 | red-lineup-b | 20:58 | end | FAIL  PASS 0 / FAIL 1 / NO VERDICT 0; red-lineup-b (* Pilot, the B side of the LINEUP red): ref 4f2e7a268ee70ac2c3bdb11cd2eda45d5c073b35 (the reds helper's tip 4f2e7a268, built here), built here first (not committed); one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 LINEUP         FAIL (1); FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate: |
 | red-route-m | 20:52 | end | FAIL  PASS 0 / FAIL 1 / NO VERDICT 0; red-route-m (* Pilot, the A side (master) of the ROUTE red): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master 8dec759d6, no build), no build; one line from flyDiy/ (lines.txt); verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner; L01 ROUTE          PASS / FAIL / FAIL; FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate: |
