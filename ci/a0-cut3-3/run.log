@@ -1534,3 +1534,1157 @@ wall              94.2 s  (jobs 2)
 BATTERY: PASS
 
 ##### L07 exit 0 (2026-12-22T20:33:11Z)
+
+##### L08 (2026-12-22T20:33:13Z): cd /workspace/wt-a0-cut3-3/flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLOVER,WEIGHT,CITYHOST,ENGDRAWN,METKIT,NEWPLANE,HINGE,DMGPOD,BRAKEDRAW,MAPBAKE,DMGMEMBERS,DMGSKINGPU,SPECFIX
+=== WEIGHT ===
+| card | empty ours / real | band | seats / fuel L | design gross | gauge fus/wing/tail/gear | gear % W0 | structure % empty |
+| cub        | 356 / 345 (3 %) | +-15 % | 2 / 45 | 558 | 1.00/1.01/1.01/1.01 | 4.9 | 52 |
+  ok     cub: empty 356 kg within 15 % of 345 (J-3C-65: 308-345 published; 345 with the 65 hp)
+  ok     cub: the gear is 2-9 % of the design gross
+  ok     cub: the structure is 40-72 % of the empty weight
+  ok     cub: every gauge inside GEN_GAUGE's clamp
+  ok     cub: the design gross carries a load over the empty weight
+| pietenpol  | 343 / 280 (22 %) | +-25 % | 2 / 60 | 566 | 0.96/1.01/1.01/0.90 | 4.2 | 50 |
+  ok     pietenpol: empty 343 kg within 25 % of 280 (Air Camper (A-65): 250-300 by builder)
+  ok     pietenpol: the gear is 2-9 % of the design gross
+  ok     pietenpol: the structure is 40-72 % of the empty weight
+  ok     pietenpol: every gauge inside GEN_GAUGE's clamp
+  ok     pietenpol: the design gross carries a load over the empty weight
+| jodel      | 337 / 360 (-6 %) | +-15 % | 2 / 22 | 523 | 0.94/0.98/0.98/0.85 | 4.8 | 53 |
+  ok     jodel: empty 337 kg within 15 % of 360 (D.119: 360)
+  ok     jodel: the gear is 2-9 % of the design gross
+  ok     jodel: the structure is 40-72 % of the empty weight
+  ok     jodel: every gauge inside GEN_GAUGE's clamp
+  ok     jodel: the design gross carries a load over the empty weight
+| c172       | 655 / 736 (-11 %) | +-15 % | 4 / 212 | 1168 | 1.02/1.02/1.02/1.04 | 3.7 | 53 |
+  ok     c172: empty 655 kg within 15 % of 736 (172R: 736 (1620 lb) standard empty)
+  ok     c172: the gear is 2-9 % of the design gross
+  ok     c172: the structure is 40-72 % of the empty weight
+  ok     c172: every gauge inside GEN_GAUGE's clamp
+  ok     c172: the design gross carries a load over the empty weight
+| rv         | 477 / 500 (-5 %) | +-15 % | 2 / 159 | 772 | 0.90/0.84/0.86/0.76 | 4.4 | 47 |
+  ok     rv: empty 477 kg within 15 % of 500 (RV-7 (IO-360, fixed pitch): 490-510)
+  ok     rv: the gear is 2-9 % of the design gross
+  ok     rv: the structure is 40-72 % of the empty weight
+  ok     rv: every gauge inside GEN_GAUGE's clamp
+  ok     rv: the design gross carries a load over the empty weight
+| savannah   | 354 / 300 (18 %) | +-35 % | 2 / 68 | 573 | 0.82/0.72/0.76/0.61 | 4.2 | 58 |
+  ok     savannah: empty 354 kg within 35 % of 300 (Savannah S (912): 295-305)
+  ok     savannah: the gear is 2-9 % of the design gross
+  ok     savannah: the structure is 40-72 % of the empty weight
+  ok     savannah: every gauge inside GEN_GAUGE's clamp
+  ok     savannah: the design gross carries a load over the empty weight
+| tigermoth  | 555 / 506 (10 %) | +-20 % | 2 / 87 | 797 | 1.06/1.20/1.16/1.17 | 4.1 | 55 |
+  ok     tigermoth: empty 555 kg within 20 % of 506 (DH.82A: 506)
+  ok     tigermoth: the gear is 2-9 % of the design gross
+  ok     tigermoth: the structure is 40-72 % of the empty weight
+  ok     tigermoth: every gauge inside GEN_GAUGE's clamp
+  ok     tigermoth: the design gross carries a load over the empty weight
+| stearman   | 881 / 878 (0 %) | +-15 % | 2 / 174 | 1206 | 1.27/1.47/1.38/1.80 | 4.4 | 58 |
+  ok     stearman: empty 881 kg within 15 % of 878 (PT-17 (W-670): 878)
+  ok     stearman: the gear is 2-9 % of the design gross
+  ok     stearman: the structure is 40-72 % of the empty weight
+  ok     stearman: every gauge inside GEN_GAUGE's clamp
+  ok     stearman: the design gross carries a load over the empty weight
+| beaver     | 1118 / 1361 (-18 %) | +-30 % | 8 / 360 | 2057 | 1.20/1.35/1.29/1.59 | 2.2 | 48 |
+  ok     beaver: empty 1118 kg within 30 % of 1361 (DHC-2 (R-985): 1361; wheels, no floats)
+  ok     beaver: the gear is 2-9 % of the design gross
+  ok     beaver: the structure is 40-72 % of the empty weight
+  ok     beaver: every gauge inside GEN_GAUGE's clamp
+  ok     beaver: the design gross carries a load over the empty weight
+| caravan    | 1140 / 2145 (-47 %) | +-50 % | 10 / 1257 | 2780 | 1.32/1.57/1.46/1.99 | 2.3 | 54 |
+  ok     caravan: empty 1140 kg within 50 % of 2145 (208 (PT6A-114A): 2145 typical equipped)
+  ok     caravan: the gear is 2-9 % of the design gross
+  ok     caravan: the structure is 40-72 % of the empty weight
+  ok     caravan: every gauge inside GEN_GAUGE's clamp
+  ok     caravan: the design gross carries a load over the empty weight
+| mw5        | 205 / 160 (28 %) | +-45 % | 1 / 20 | 300 | 0.83/0.74/0.78/0.63 | 6.8 | 62 |
+  ok     mw5: empty 205 kg within 45 % of 160 (MW5 Sorcerer (503): 160)
+  ok     mw5: the gear is 2-9 % of the design gross
+  ok     mw5: the structure is 40-72 % of the empty weight
+         JOIN mw5: prop: through the wing (24 of 288 points), through the body (15 points), through the rod boom (227 mm of blade past it)
+  ok     mw5: every gauge inside GEN_GAUGE's clamp
+  ok     mw5: the design gross carries a load over the empty weight
+GATE WEIGHT: PASS
+[run_gates] 1/13 jobs done · running BRAKEDRAW 30 s, ENGDRAWN 4 s
+[run_gates] 1/13 jobs done · running BRAKEDRAW 60 s, ENGDRAWN 34 s
+[run_gates] 3/13 jobs done · running SPECFIX 29 s, MAPBAKE 28 s
+=== MAPBAKE ===
+THE BYTES
+  ok   the picture re-bakes byte for byte (718137 B, media/map/jolene_map.fcdb6b74.png)
+  ok   the projection re-bakes byte for byte (media/map/jolene_proj.4a6d9c86.json)
+  ok   map_pack.js names the picture by its content hash (fcdb6b74)
+  ok   map_pack.js is the projection, field for field
+THE RUNWAYS
+  ok   no runway-coloured pixel outside every footprint (0 stray of 12100)
+  ok   every pixel inside a footprint is drawn as a runway (0 holes)
+  ok   w2 (Jolene AFB 02/20, 1757.8 x 15 m concrete, hdg 114.1 deg): 333 px for 183.1 px of true area
+  ok   xw_rough (Jolene AFB 02R/20L, 1000 x 18 m gravel, hdg 114.1 deg): 214 px for 125.0 px of true area
+  ok   HOME (Jolene AFB 13/31, 2325 x 45 m concrete, hdg 41.0 deg): 926 px for 726.6 px of true area
+  ok   w3 (Fishing Village Strip, 542.9 x 18 m gravel, hdg 165.0 deg): 114 px for 67.9 px of true area
+  ok   SEA (Greywater Dock, 1500 x 200 m water, hdg -136.0 deg): 2224 px for 2083.3 px of true area
+  ok   mk_sea (Cedar Harbour Seaplane Base, 1500 x 200 m water, hdg -47.0 deg): 2228 px for 2083.3 px of true area
+  ok   mn_strip (Copperhead Mine Street, 250 x 18 m gravel, hdg -95.0 deg): 56 px for 31.3 px of true area
+  ok   nv_strip (East Point Clearing, 150 x 6 m grass, hdg 105.0 deg): 21 px for 6.3 px of true area
+  ok   tw_ski (Skyline Altiport, 333.7 x 6 m grass, hdg -59.1 deg): 44 px for 13.9 px of true area
+  ok   w5 (Cannery Runway, 310 x 17 m gravel, hdg -162.0 deg): 67 px for 36.6 px of true area
+  ok   w6 (Old Community Runway, 294.4 x 14 m gravel, hdg -179.0 deg): 60 px for 28.6 px of true area
+  ok   w7 (New Community Runway, 1020 x 5 m dirt, hdg 168.0 deg): 122 px for 35.4 px of true area
+  ok   w4 (Mountainside Strip, 216.4 x 8 m gravel, hdg -131.2 deg): 33 px for 12.0 px of true area
+  ok   w8 (Hiking Strip, 390.3 x 15 m dirt, hdg 45.7 deg): 70 px for 40.7 px of true area
+  ok   w1 (Cabin Strip, 383.3 x 18 m gravel, hdg 66.0 deg): 84 px for 47.9 px of true area
+  ok   cb_sea (Cabin Lake, 1383.5 x 150 m water, hdg 71.3 deg): 1573 px for 1441.1 px of true area
+  ok   mt_strip (Ardent Altiport, 210 x 12 m snow, hdg -180.0 deg): 36 px for 17.5 px of true area
+  ok   w9 (Cove Land, 1565.8 x 25 m gravel, hdg -155.6 deg): 402 px for 271.8 px of true area
+  ok   w10 (Cove Sea, 2150 x 24 m water, hdg -139.1 deg): 540 px for 358.3 px of true area
+  ok   w11 (Cabin Lake Meadow, 235.2 x 7 m grass, hdg 82.4 deg): 33 px for 11.4 px of true area
+  ok   w12 (The Ridge, 323.8 x 15 m grass, hdg -89.7 deg): 66 px for 33.7 px of true area
+  ok   w13 (Bear Hilltop, 344.2 x 24 m grass, hdg -46.4 deg): 89 px for 57.4 px of true area
+  ok   w14 (Forest Air Club, 1628.9 x 24 m asphalt, hdg -14.6 deg): 409 px for 271.5 px of true area
+  ok   w15 (Plateau Wild Strip, 746.1 x 42.5 m grass, hdg -10.6 deg): 288 px for 220.2 px of true area
+  ok   w16 (Top of the World Strip, 176.4 x 5 m grass, hdg 64.5 deg): 24 px for 6.1 px of true area
+  ok   w17 (Barely A Strip, 216.6 x 5 m grass, hdg -145.4 deg): 28 px for 7.5 px of true area
+  ok   w18 (Sand Bar, 150.8 x 5 m sand, hdg -54.0 deg): 19 px for 5.2 px of true area
+  ok   w19 (High Lake, 1036.2 x 24 m water, hdg -57.2 deg): 263 px for 172.7 px of true area
+  ok   w20 (Pacific Airfield, 1334.7 x 30 m asphalt, hdg -120.5 deg): 394 px for 278.1 px of true area
+  ok   w21 (Pacific Airfield Gravel, 1001.7 x 40 m sand, hdg -120.5 deg): 367 px for 278.3 px of true area
+  ok   w22 (Long Lake, 2126.7 x 60 m water, hdg -10.7 deg): 1071 px for 886.1 px of true area
+  ok   w23 (Glider Field, 377.8 x 5 m grass, hdg 96.6 deg): 45 px for 13.1 px of true area
+  ok   w24 (Deer's Bar, 247.5 x 5 m grass, hdg -1.0 deg): 21 px for 8.6 px of true area
+  ok   the 33 runways are in the projection (w2, xw_rough, HOME, w3, SEA, mk_sea, mn_strip, nv_strip, tw_ski, w5, w6, w7, w4, w8, w1, cb_sea, mt_strip, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24)
+THE BUDGET
+  ok   the picture 701 KB <= 2048 KB
+  ok   the projection 129.0 KB <= 130 KB
+  ok   phone-safe: 2167 x 2834 px, 23.4 MB decoded
+  ok   media/map/ holds the three files the pack names (jolene_art.1b6f317e.jpg, jolene_map.fcdb6b74.png, jolene_proj.4a6d9c86.json)
+THE PROJECTION
+  ok   every aerodrome and plot is on the picture
+  ok   the frame is the picture (12 m/px)
+  ok   the frame states its rule: px = (x - x0) / mpp, py = (z - z0) / mpp; north up (-z is north); the grid labels are km from the world origin (north positive)
+THE PAINTING (the screen's picture: the user's AI map)
+  ok   the shipped painting is the committed source's bytes (futureDesigns/game/map-mock/map_ai2.jpg -> media/map/jolene_art.1b6f317e.jpg)
+  ok   named by its content hash (1b6f317e, 936836 B)
+  ok   its frame is the projection's exactly: 2167 x 2834 px = 2167 x 2834 at 12 m/px from (-11000, -27000)
+  ok   its budget: 915 KB <= 2048 KB, 23.4 MB decoded
+  ok   the sea at its edge for the seamless backdrop: #004279
+  ok   the wildlife hotspots are the record's 22 animal objects (positions, counts), labelled by the animal registry, all on the picture
+  ok   the places of interest are the record's sites (+ the summit): Cedar Harbour, the mine, the lodge, the cannery, Mount Ardent
+THE INFRASTRUCTURE (G2435: the roads, zones, houses, site footprints, the tramway the screen draws)
+  ok   every road of the record is drawn (138 of 138, in the record's order)
+  ok   each road's class (paved / gravel / track), width and main flag are the record's
+  ok   every road's 3 zoom bands are integer px polylines
+  ok   every road point (the record's, smoothed as compose smooths it) within 1 px of the formula on its finest band: worst 0.65 px
+  ok   each coarser band within its tolerance (+ the rounding): 3.01 <= 3.71, 0.99 <= 1.71, 0.65 <= 0.96 px
+  ok   every settlement zone of the record is drawn (16: 9 residential, 1 commercial, 2 industrial, 2 harbour, 2 park; forest / clear skipped)
+  ok   every zone vertex within 1 px of the formula: worst 0.71 px
+  ok   a house per plot compose sows (427 of 427: the town kit's and the village's), integers
+  ok   every house within 1 px of its plot's centre: worst 0.69 px
+  ok   every site item's footprint is drawn (195 of 195, 1 mill, 3 cannery, 2 town hall, 1 tram base station, 8 trestle pier)
+  ok   every footprint's centre within 1 px of the formula: worst 0.70 px
+  ok   every link of the record is drawn (tw_l_tram: cable tw_s_valley -> tw_s_summit, 1784 m, 2 lines)
+  ok   the cable's ends and its two stations within 1 px of the formula: worst 0.52 px
+  ok   the labels: the village, Cedar Harbour (for mk_hall), the mill, the cannery (for mk_mw_cannery), Skyline Tramway
+  ok   its budget: 99.4 KB raw <= 100 KB, 27.1 KB gzipped <= 27.5 KB (sha8 e69a8a51)
+  ok   deterministic: the committed infra is the re-bake's, field for field
+SELFTEST (each must go red)
+  ok   red: a runway moved 60 m in the projection
+  ok   red: a runway turned 5 deg
+  ok   red: a byte flipped in the picture
+  ok   red: a picture over the budget
+  ok   red: a painting off the frame (a 2166 px wide JPEG)
+  ok   red: a road nudged 2 px
+  ok   red: a road dropped
+  ok   red: a zone vertex moved 3 px
+  ok   red: a house dropped
+  ok   red: the tram's top station 2 px off
+(34.5 s)
+GATE MAPBAKE: PASS
+[run_gates] 5/13 jobs done · running SPECFIX 59 s, HINGE 22 s
+[run_gates] 7/13 jobs done · running NEWPLANE 12 s, CITYHOST 11 s
+[run_gates] 8/13 jobs done · running NEWPLANE 42 s, METKIT 19 s
+[run_gates] 10/13 jobs done · running DMGSKINGPU 8 s
+[run_gates] 10/13 jobs done · running DMGSKINGPU 38 s
+[run_gates] 10/13 jobs done · running DMGSKINGPU 68 s
+[run_gates] 11/13 jobs done · running DMGMEMBERS 23 s
+=== DMGMEMBERS ===
+(not in this gate yet: Super Petrel - carbon: Euler and the fitting rules wait for the carbon class Deform rules on (A0 8 Nov))
+(34 s, 5 builds)
+the reference: 0.7 m of 1" x 0.035" 4130 buckles at 0.73 of its crush force
+  ok    Euler on the reference tube: 0.73 (DEFORM-AND-BREAK §4.0: ~0.7)
+Cub:
+1. the seams (G1810)
+  ok    404 members, each with its seam and group: 10 opening:fus, 12 fitting:fus, 8 bond:wing, 28 fitting:wing, 44 fitting:tail, 4 fitting:wire, 14 fitting:gear
+2. the break groups are closed sets (G1815)
+  ok    10 groups (eng:mount 12, wing0R:root 8+4, wing0R:strut 6, wing0L:root 8+4, wing0L:strut 6, stab:attach 32, fin:attach 16, gearL:gear 4+1, gearR:gear 4+1, tw:gear 6); the generator's assertion: clean
+  ok    one member of each group broken in the solver breaks exactly its group
+  ok    a pair's own link broken alone breaks nothing else (4 links)
+  ok    G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past 0.33 of its capacity - eng:mount 4/12, wing0R:root 3/8, wing0R:strut 2/6, wing0L:root 3/8, wing0L:strut 2/6, stab:attach 12/32, fin:attach 6/16, gearL:gear 1/4, gearR:gear 1/4, tw:gear 1/6
+3. Euler (G1812): Fc / (cy A) by class (L range; the smallest, the median; members capped)
+        fus tubeFabric (tube)        141  L 0.10-1.72 m  0.13 / 0.69  capped 103
+        wing wood                     52  L 0.42-1.87 m  1.00 / 1.00  capped 0
+        wing tubeFabric               12  L 2.10-5.17 m  1.00 / 1.00  capped 0
+        tail tubeFabric              180  L 0.05-1.39 m  1.00 / 1.00  capped 0
+        gear tubeFabric               15  L 0.24-1.78 m  1.00 / 1.00  capped 0
+  ok    Euler caps the tube members only (the truss, the bearer, the cabane and interplane struts)
+4. the seam rules (G1811): Fu over the member's physics Fu
+  ok    fittings 1.15-1.15, brittle (no set)
+  ok    rivet lines -, travel 0.0 %
+  ok    glue lines 0.62-0.78 (seeded), brittle
+  ok    openings 0.50-0.66 (Kt 1.5-2)
+  ok    the scatter is the build's own: a second sim of it stamps the same limits
+5. spruce (G1814)
+  ok    28 spruce members: tension strength x 0.87-1.15, 13 break in 2 stages, 15 in 3
+  ok    on the bench to destruction 6 spruce members let go in 2/3/3/3/2/3 stages, crack to gone in 0.89-2.00 ms (median 1.78)
+7. parked 10 s (damage on)
+  ok    nothing yields, nothing breaks; once settled (2 s) no frame armed in 10 s
+8. the break order (G1816)
+  ok    the bench to destruction: first yield at 23.13 g; the first member broken at 28.17 g: wing tubeFabric fitting (tension) S1BR-WF; the first GROUP at 28.22 g: wing0R:strut; 33 broken, groups wing0R:strut, wing0L:strut, wing0L:root
+  ok    the centreline at 30 m/s: the first member fus tubeFabric fitting (kink); the first group eng:mount; 80 broken, groups eng:mount, gearL:gear
+  ok      6. the kink floor: 15 kinked members, their ends at least 1.00 of their crushed length apart at the end
+  ok    the wing 2.5 m out at 30 m/s: the first member wing wood (no seam) (fold); the first group wing0L:strut; 12 broken, groups wing0L:strut
+  ok      6. the kink floor: 2 kinked members, their ends at least 1.06 of their crushed length apart at the end
+Jodel:
+1. the seams (G1810)
+  ok    502 members, each with its seam and group: 10 opening:fus, 14 bond:fus, 12 fitting:fus, 108 bond:wing, 20 fitting:wing, 44 fitting:tail, 43 bond:tail, 4 fitting:wire, 14 fitting:gear
+2. the break groups are closed sets (G1815)
+  ok    8 groups (eng:mount 12, wing0R:root 10+10, wing0L:root 10+10, stab:attach 32, fin:attach 16, gearL:gear 4+1, gearR:gear 4+1, tw:gear 6); the generator's assertion: clean
+  ok    one member of each group broken in the solver breaks exactly its group
+  ok    a pair's own link broken alone breaks nothing else (10 links)
+  ok    G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past 0.33 of its capacity - eng:mount 4/12, wing0R:root 4/10, wing0L:root 4/10, stab:attach 12/32, fin:attach 6/16, gearL:gear 1/4, gearR:gear 1/4, tw:gear 1/6
+3. Euler (G1812): Fc / (cy A) by class (L range; the smallest, the median; members capped)
+        fus wood                     109  L 0.15-1.51 m  1.00 / 1.00  capped 0
+        fus tubeFabric (tube)         32  L 0.26-1.27 m  0.24 / 1.00  capped 15
+        wing wood                    186  L 0.14-1.58 m  1.00 / 1.00  capped 0
+        tail wood                    156  L 0.03-1.36 m  1.00 / 1.00  capped 0
+        gear wood                     15  L 0.24-1.96 m  1.00 / 1.00  capped 0
+  ok    Euler caps the tube members only (the truss, the bearer, the cabane and interplane struts)
+4. the seam rules (G1811): Fu over the member's physics Fu
+  ok    fittings 1.15-1.15, brittle (no set)
+  ok    rivet lines -, travel 0.0 %
+  ok    glue lines 0.60-0.80 (seeded), brittle
+  ok    openings 0.51-0.73 (Kt 1.5-2; spruce, its +-15 % on top)
+  ok    the scatter is the build's own: a second sim of it stamps the same limits
+5. spruce (G1814)
+  ok    213 spruce members: tension strength x 0.85-1.15, 98 break in 2 stages, 115 in 3
+  ok    on the bench to destruction 6 spruce members let go in 3/3/3/2/3/3 stages, crack to gone in 0.99-16.40 ms (median 1.34)
+7. parked 10 s (damage on)
+  ok    nothing yields, nothing breaks; once settled (2 s) no frame armed in 10 s
+8. the break order (G1816)
+  ok    (no group let go: the wing parted at its root's own link, brittle) the bench to destruction: first yield at 11.64 g; the first member broken at 17.38 g: wing wood (no seam) (ragged) WB-WB; the first GROUP at - g: none; 16 broken, groups 
+  REPORT  the bench's first member is not a fitting or a seam: wing wood (no seam) (ragged) WB-WB at z -0.53 / 0.53 (a pair's own link: the carry-through) - brittle; the lattice's spar has one section root to tip (DMG-D2's per-member envelope)
+  ok    the centreline at 30 m/s: the first member fus tubeFabric fitting (kink); the first group eng:mount; 32 broken, groups eng:mount, fin:attach
+  ok      6. the kink floor: 8 kinked members, their ends at least 1.13 of their crushed length apart at the end
+  ok    the wing 2.5 m out at 30 m/s: the first member tail wood fitting (root-bend); the first group fin:attach; 17 broken, groups fin:attach
+metal Cessna:
+1. the seams (G1810)
+  ok    495 members, each with its seam and group: 10 opening:fus, 32 rivet:fus, 12 fitting:fus, 28 fitting:wing, 44 fitting:tail, 4 fitting:wire, 14 fitting:gear
+2. the break groups are closed sets (G1815)
+  ok    10 groups (eng:mount 12, wing0R:root 8+4, wing0R:strut 6, wing0L:root 8+4, wing0L:strut 6, stab:attach 32, fin:attach 16, gearL:gear 4+1, gearR:gear 4+1, tw:gear 6); the generator's assertion: clean
+  ok    one member of each group broken in the solver breaks exactly its group
+  ok    a pair's own link broken alone breaks nothing else (4 links)
+  ok    G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past 0.33 of its capacity - eng:mount 4/12, wing0R:root 3/8, wing0R:strut 2/6, wing0L:root 3/8, wing0L:strut 2/6, stab:attach 12/32, fin:attach 6/16, gearL:gear 1/4, gearR:gear 1/4, tw:gear 1/6
+3. Euler (G1812): Fc / (cy A) by class (L range; the smallest, the median; members capped)
+        fus alloy                    118  L 0.19-1.71 m  1.00 / 1.00  capped 0
+        fus tubeFabric (tube)         23  L 0.33-0.91 m  0.60 / 1.00  capped 6
+        wing alloy                   136  L 0.15-2.58 m  1.00 / 1.00  capped 0
+        tail alloy                   199  L 0.02-1.63 m  1.00 / 1.00  capped 0
+        gear alloy                    15  L 0.69-2.18 m  1.00 / 1.00  capped 0
+  ok    Euler caps the tube members only (the truss, the bearer, the cabane and interplane struts)
+4. the seam rules (G1811): Fu over the member's physics Fu
+  ok    fittings 1.15-1.15, brittle (no set)
+  ok    rivet lines 0.70-0.70, travel 2.0 %
+  ok    glue lines - (seeded), brittle
+  ok    openings 0.53-0.66 (Kt 1.5-2)
+  ok    the scatter is the build's own: a second sim of it stamps the same limits
+5. spruce (G1814)
+  ok    0 spruce members: tension strength x -, 0 break in 2 stages, 0 in 3
+7. parked 10 s (damage on)
+  ok    nothing yields, nothing breaks; once settled (2 s) no frame armed in 10 s (8 armed while it settled)
+8. the break order (G1816)
+  ok    the bench to destruction: first yield at 7.79 g; the first member broken at 9.40 g: wing alloy fitting (tension) SFTR-WB; the first GROUP at 9.59 g: wing0R:strut; 12 broken, groups wing0R:strut, wing0L:strut
+  ok    the centreline at 30 m/s: the first member fus tubeFabric fitting (kink); the first group wing0R:root; 105 broken, groups wing0R:root, wing0L:root, eng:mount, tw:gear, fin:attach, gearR:gear
+  ok      6. the kink floor: 14 kinked members, their ends at least 1.00 of their crushed length apart at the end
+  ok    the wing 2.5 m out at 30 m/s: the first member wing alloy fitting (fold); the first group wing0L:strut; 33 broken, groups wing0L:strut
+  ok      6. the kink floor: 6 kinked members, their ends at least 0.99 of their crushed length apart at the end
+Cessna floats:
+1. the seams (G1810)
+  ok    543 members, each with its seam and group: 10 opening:fus, 32 rivet:fus, 12 fitting:fus, 28 fitting:wing, 44 fitting:tail, 4 fitting:wire, 16 fitting:gear
+2. the break groups are closed sets (G1815)
+  ok    9 groups (eng:mount 12, wing0R:root 8+4, wing0R:strut 6, wing0L:root 8+4, wing0L:strut 6, stab:attach 32, fin:attach 16, floatL:strut 8+4, floatR:strut 8+4); the generator's assertion: clean
+  ok    one member of each group broken in the solver breaks exactly its group
+  ok    a pair's own link broken alone breaks nothing else (4 links)
+  ok    G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past 0.33 of its capacity - eng:mount 4/12, wing0R:root 3/8, wing0R:strut 2/6, wing0L:root 3/8, wing0L:strut 2/6, stab:attach 12/32, fin:attach 6/16, floatL:strut 3/8, floatR:strut 3/8
+3. Euler (G1812): Fc / (cy A) by class (L range; the smallest, the median; members capped)
+        fus alloy                    109  L 0.18-1.92 m  1.00 / 1.00  capped 0
+        fus tubeFabric (tube)         32  L 0.12-1.56 m  0.16 / 1.00  capped 15
+        wing alloy                   136  L 0.15-2.61 m  1.00 / 1.00  capped 0
+        tail alloy                   156  L 0.06-1.38 m  1.00 / 1.00  capped 0
+        gear alloy                   106  L 0.26-3.49 m  1.00 / 1.00  capped 0
+  ok    Euler caps the tube members only (the truss, the bearer, the cabane and interplane struts)
+4. the seam rules (G1811): Fu over the member's physics Fu
+  ok    fittings 1.15-1.15, brittle (no set)
+  ok    rivet lines 0.70-0.70, travel 2.0 %
+  ok    glue lines - (seeded), brittle
+  ok    openings 0.51-0.67 (Kt 1.5-2)
+  ok    the scatter is the build's own: a second sim of it stamps the same limits
+5. spruce (G1814)
+  ok    0 spruce members: tension strength x -, 0 break in 2 stages, 0 in 3
+7. parked 10 s (damage on)
+  ok    nothing yields, nothing breaks; once settled (2 s) no frame armed in 10 s (33 armed while it settled onto the water: the water's own arm, G1479)
+8. the break order (G1816)
+  ok    the bench to destruction: first yield at 11.78 g; the first member broken at 11.78 g: wing alloy fitting (tension) S1BR-WB; the first GROUP at 11.92 g: wing0R:strut; 12 broken, groups wing0R:strut, wing0L:strut
+twin floatplane:
+1. the seams (G1810)
+  ok    500 members, each with its seam and group: 8 bond:wing, 28 fitting:wing, 24 fitting:fus, 44 fitting:tail, 4 fitting:wire, 16 fitting:gear
+2. the break groups are closed sets (G1815)
+  ok    10 groups (wing0R:root 8+4, wing0R:strut 6, wing0L:root 8+4, wing0L:strut 6, engL:mount 12, engR:mount 12, stab:attach 32, fin:attach 16, floatL:strut 8+4, floatR:strut 8+4); the generator's assertion: clean
+  ok    one member of each group broken in the solver breaks exactly its group
+  ok    a pair's own link broken alone breaks nothing else (4 links)
+  ok    G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past 0.33 of its capacity - wing0R:root 3/8, wing0R:strut 2/6, wing0L:root 3/8, wing0L:strut 2/6, engL:mount 4/12, engR:mount 4/12, stab:attach 12/32, fin:attach 6/16, floatL:strut 3/8, floatR:strut 3/8
+3. Euler (G1812): Fc / (cy A) by class (L range; the smallest, the median; members capped)
+        fus tubeFabric (tube)        146  L 0.04-1.71 m  0.15 / 0.69  capped 84
+        wing wood                     52  L 0.13-2.01 m  1.00 / 1.00  capped 0
+        wing tubeFabric               12  L 2.26-5.78 m  1.00 / 1.00  capped 0
+        tail tubeFabric              180  L 0.02-1.50 m  1.00 / 1.00  capped 0
+        gear tubeFabric              106  L 0.22-1.83 m  1.00 / 1.00  capped 0
+  ok    Euler caps the tube members only (the truss, the bearer, the cabane and interplane struts)
+4. the seam rules (G1811): Fu over the member's physics Fu
+  ok    fittings 1.15-1.15, brittle (no set)
+  ok    rivet lines -, travel 0.0 %
+  ok    glue lines 0.60-0.76 (seeded), brittle
+  ok    openings - (Kt 1.5-2)
+  ok    the scatter is the build's own: a second sim of it stamps the same limits
+5. spruce (G1814)
+  ok    28 spruce members: tension strength x 0.88-1.14, 16 break in 2 stages, 12 in 3
+  ok    on the bench to destruction 4 spruce members let go in 2/2/3/2 stages, crack to gone in 1.62-5.50 ms (median 2.27)
+7. parked 10 s (damage on)
+  ok    nothing yields, nothing breaks; once settled (2 s) no frame armed in 10 s (29 armed while it settled onto the water: the water's own arm, G1479)
+8. the break order (G1816)
+  ok    the bench to destruction: first yield at 21.56 g; the first member broken at 23.75 g: wing tubeFabric fitting (tension) S1BR-WF; the first GROUP at 23.84 g: wing0L:strut; 31 broken, groups wing0L:strut, wing0R:strut, engR:mount
+  85/85 checks
+GATE DMGMEMBERS: PASS
+=== DMGSKINGPU ===
+(75 s, 5 builds, damage on; the bound: 0.1 mm, 1 deg)
+Cub:
+  the skin as the snapshot stores it: 9 groups, 64356 vertices (unwelded), 21452 triangles
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 104 broken, 18 frames with a new break, 220 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0278 mm in the world over 3217800 vertex poses on 450 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":1.683,"mesh":"flapR","v":695,"ulpWorld":2.38e-7,"drawn":2.5}); the CPU path's own float32 storage up to 0.0028 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0001 deg (bound 1 deg) (worst {"t":2.35,"mesh":"members","v":9014,"lg":0.7189833007707827,"lt":0.7189833663788722}); 258300 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 162 record-events (58 skipped whole; the weights compared on places bound in both - up to 5833 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 3355 torn (the CPU's full tear 3355): 0 it tore that this still draws (0 more gone here by an event instead), 3352 later (up to 4 frames), 3 earlier; the worst live edge past the bound on any frame 759.1 mm (the CPU's 119.4 mm) [the GPU path's worst: {"frameFromFirstBreak":4,"simT":1.4,"mesh":"flapL","tri":18,"excessMm":759.1,"worldCentroid":[-38.52,305.65,-0.62],"cpuSameFrame":"torn (dead 2)","runFramesGpu":0}]; the longest live edge at the end (the CPU path, any kind): {"over":0.102,"len":0.748,"rest":0.646,"mesh":"skin","tri":1877,"noTear":false,"fabric":true,"held":false,"cov":true} (before the reach fix: {"over":1.897,"len":1.898,"rest":0.001,"mesh":"flapR","tri":277,"noTear":false,"fabric":true,"held":false,"cov":true}); FABRIC held covering (the CPU path): up to 158 triangles held at once (29 before the reach fix, which drew 1898 gone against 1850 now at the end), 30 torn past HELD; the longest a live edge stood past the bound: GPU path 4 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0556 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.49 ms (666), on the read-back places 0.15 ms (657); packing the stale places 48.2 ms in all; the CPU riding (what the GPU now does) 7.36 ms a frame; the nodes' frames 0.22 ms a frame; the events 938.4 ms in all
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a wing member broke), 54 broken, 12 frames with a new break, 219 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0746 mm in the world over 3024732 vertex poses on 423 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":4.767,"mesh":"skin","v":212,"ulpWorld":2.38e-7,"drawn":2.5}); the CPU path's own float32 storage up to 0.0010 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":4.567,"mesh":"members","v":14930,"lg":0.9561179278526887,"lt":0.9561178185950907}); 242802 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 108 record-events (96 skipped whole; the weights compared on places bound in both - up to 5833 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 3000 torn (the CPU's full tear 3001): 1 it tore that this still draws (0 more gone here by an event instead), 3000 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 476.4 mm (the CPU's 438.9 mm) [the GPU path's worst: {"frameFromFirstBreak":76,"simT":2.617,"mesh":"flapR","tri":53,"excessMm":476.4,"worldCentroid":[-69.39,300.77,-2.7],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.074,"len":0.479,"rest":0.405,"mesh":"skin","tri":5266,"noTear":false,"fabric":true,"held":true,"cov":true} (before the reach fix: {"over":5.012,"len":5.384,"rest":0.371,"mesh":"flapR","tri":55,"noTear":false,"fabric":true,"held":false,"cov":true}); FABRIC held covering (the CPU path): up to 1402 triangles held at once (380 before the reach fix, which drew 1368 gone against 1013 now at the end), 739 torn past HELD; the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.1493 mm; at most max(3, 1 %)): 12 exempted; 12 torn later past one period that the CPU tore within 0.2 mm of the bound (float32's reach: up to 7 frames) [{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2742,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0091,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2744,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2745,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2746,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2747,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2748,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2749,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2750,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2751,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2752,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2753,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2755,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0}]; misses (transients between the read-backs, past the bound at most 1 frames on the GPU path) [{"mesh":"ailR","t":79,"frame":253,"overFramesGpu":1}]
+    the cost (node): a check - the full tear 0.55 ms (657), on the read-back places 0.17 ms (657); packing the stale places 12.8 ms in all; the CPU riding (what the GPU now does) 6.97 ms a frame; the nodes' frames 0.16 ms a frame; the events 458.8 ms in all
+  a nose-over on a 0.35 m stump at 12 m/s: CRASHED (a gear member broke), 24 broken, 11 frames with a new break, 299 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0204 mm in the world over 3732648 vertex poses on 522 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":4.433,"mesh":"skin","v":1748,"ulpWorld":2.38e-7,"drawn":2}); the CPU path's own float32 storage up to 0.0005 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":7.133,"mesh":"skin","v":8205,"lg":1.002968086864606,"lt":1.0029681364919685}); 299628 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 99 record-events (47 skipped whole; the weights compared on places bound in both - up to 5833 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 141 torn (the CPU's full tear 141): 0 it tore that this still draws (0 more gone here by an event instead), 141 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 16.7 mm (the CPU's 10.5 mm) [the GPU path's worst: {"frameFromFirstBreak":175,"simT":5.933,"mesh":"ailR","tri":130,"excessMm":16.7,"worldCentroid":[-20.4,301.13,3.69],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.08,"len":0.726,"rest":0.646,"mesh":"skin","tri":1877,"noTear":false,"fabric":true,"held":false,"cov":false} (before the reach fix: {"over":0.153,"len":0.559,"rest":0.406,"mesh":"ailR","tri":93,"noTear":false,"fabric":true,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0407 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.52 ms (900), on the read-back places 0.11 ms (900); packing the stale places 9.4 ms in all; the CPU riding (what the GPU now does) 6.51 ms a frame; the nodes' frames 0.12 ms a frame; the events 153.8 ms in all
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): over on its back: CRASHED (a wing member broke), 69 broken, 10 frames with a new break, 239 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0147 mm in the world over 3089088 vertex poses on 432 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":2.533,"mesh":"members","v":3571,"ulpWorld":0.00000381,"drawn":37.4}); the CPU path's own float32 storage up to 0.0021 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":0.433,"mesh":"ailL","v":481,"lg":0.9990420548134891,"lt":0.9990421077681579}); 247968 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 90 record-events (11 skipped whole; the weights compared on places bound in both - up to 5833 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 4375 torn (the CPU's full tear 4375): 0 it tore that this still draws (0 more gone here by an event instead), 4375 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 1667.3 mm (the CPU's 548.0 mm) [the GPU path's worst: {"frameFromFirstBreak":10,"simT":0.183,"mesh":"skin","tri":1578,"excessMm":1667.3,"worldCentroid":[-6.08,-1.65,1.59],"cpuSameFrame":"torn (dead 2)","runFramesGpu":0}]; the longest live edge at the end (the CPU path, any kind): {"over":0.106,"len":0.751,"rest":0.646,"mesh":"skin","tri":5096,"noTear":false,"fabric":true,"held":false,"cov":true} (before the reach fix: {"over":0.783,"len":0.966,"rest":0.183,"mesh":"skin","tri":5783,"noTear":false,"fabric":true,"held":false,"cov":true}); FABRIC held covering (the CPU path): up to 423 triangles held at once (160 before the reach fix, which drew 1847 gone against 1701 now at the end), 171 torn past HELD; the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0294 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.39 ms (720), on the read-back places 0.10 ms (720); packing the stale places 8.5 ms in all; the CPU riding (what the GPU now does) 5.86 ms a frame; the nodes' frames 0.12 ms a frame; the events 239.7 ms in all
+Jodel:
+  the skin as the snapshot stores it: 8 groups, 67482 vertices (unwelded), 22494 triangles
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 32 broken, 4 frames with a new break, 222 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0272 mm in the world over 2631798 vertex poses on 312 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":1.35,"mesh":"skin","v":7460,"ulpWorld":5.96e-8,"drawn":0.9}); the CPU path's own float32 storage up to 0.0010 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":1.817,"mesh":"members","v":42101,"lg":0.9988333211671309,"lt":0.9988333984605046}); 134316 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 32 record-events (12 skipped whole; the weights compared on places bound in both - up to 6933 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (8 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 205 torn (the CPU's full tear 205): 0 it tore that this still draws (0 more gone here by an event instead), 205 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 103.7 mm (the CPU's 35.0 mm) [the GPU path's worst: {"frameFromFirstBreak":1,"simT":1.317,"mesh":"skin","tri":2472,"excessMm":103.7,"worldCentroid":[-39.03,301.54,-0.77],"cpuSameFrame":"torn (dead 2)","runFramesGpu":null}]; the longest live edge at the end (the CPU path, any kind): {"over":0.026,"len":0.907,"rest":0.881,"mesh":"members","tri":4167,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":0.026,"len":0.907,"rest":0.881,"mesh":"members","tri":4167,"noTear":false,"fabric":false,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0544 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.64 ms (592), on the read-back places 0.18 ms (592); packing the stale places 25.7 ms in all; the CPU riding (what the GPU now does) 7.09 ms a frame; the nodes' frames 0.22 ms a frame; the events 420.0 ms in all
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): over on its back: CRASHED (an impact of 9 g), 30 broken, 2 frames with a new break, 235 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0068 mm in the world over 2766762 vertex poses on 328 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":3.3,"mesh":"members","v":42157,"ulpWorld":0.00000191,"drawn":20.7}); the CPU path's own float32 storage up to 0.0011 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":1,"mesh":"members","v":15009,"lg":0.9766206968065664,"lt":0.9766207683168208}); 141204 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 16 record-events (0 skipped whole; the weights compared on places bound in both - up to 6933 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (8 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 439 torn (the CPU's full tear 439): 0 it tore that this still draws (0 more gone here by an event instead), 439 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 128.4 mm (the CPU's 22.4 mm) [the GPU path's worst: {"frameFromFirstBreak":1,"simT":0.1,"mesh":"skin","tri":2476,"excessMm":128.4,"worldCentroid":[-4.09,0.31,-0.77],"cpuSameFrame":"torn (dead 2)","runFramesGpu":null}]; the longest live edge at the end (the CPU path, any kind): {"over":0.069,"len":0.636,"rest":0.566,"mesh":"members","tri":3593,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":0.077,"len":0.118,"rest":0.041,"mesh":"skin","tri":39,"noTear":false,"fabric":true,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0137 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.64 ms (632), on the read-back places 0.13 ms (624); packing the stale places 14.3 ms in all; the CPU riding (what the GPU now does) 6.99 ms a frame; the nodes' frames 0.17 ms a frame; the events 86.9 ms in all
+metal Cessna:
+  the skin as the snapshot stores it: 8 groups, 65676 vertices (unwelded), 21892 triangles
+  a trunk at 30 m/s, the centreline: CRASHED (broke up: the fuselage parted (TPB off the core)), 105 broken, 18 frames with a new break, 223 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0240 mm in the world over 3480828 vertex poses on 424 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":1.667,"mesh":"skin","v":7106,"ulpWorld":4.77e-7,"drawn":7.1}); the CPU path's own float32 storage up to 0.0067 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0001 deg (bound 1 deg) (worst {"t":1.8,"mesh":"members","v":33905,"lg":0.724307662040984,"lt":0.7243075322160012}); 175218 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 144 record-events (59 skipped whole; the weights compared on places bound in both - up to 7037 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (8 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 1560 torn (the CPU's full tear 1560): 0 it tore that this still draws (0 more gone here by an event instead), 1560 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 1802.2 mm (the CPU's 1241.5 mm) [the GPU path's worst: {"frameFromFirstBreak":4,"simT":1.35,"mesh":"flapR","tri":1,"excessMm":1802.2,"worldCentroid":[-37.38,301.8,1.17],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.143,"len":1.718,"rest":1.575,"mesh":"members","tri":1581,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":2.882,"len":3.883,"rest":1.001,"mesh":"skin","tri":4356,"noTear":false,"fabric":false,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0481 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.60 ms (600), on the read-back places 0.16 ms (592); packing the stale places 33.5 ms in all; the CPU riding (what the GPU now does) 7.39 ms a frame; the nodes' frames 0.24 ms a frame; the events 601.2 ms in all
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): over on its back: CRASHED (broke up: the fuselage parted (TPB off the core)), 46 broken, 7 frames with a new break, 235 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0126 mm in the world over 2955420 vertex poses on 360 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":2.1,"mesh":"members","v":41174,"ulpWorld":0.00000763,"drawn":68.5}); the CPU path's own float32 storage up to 0.0057 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0001 deg (bound 1 deg) (worst {"t":2.1,"mesh":"skin","v":1507,"lg":0.7092016126462837,"lt":0.7092016165318321}); 148770 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 56 record-events (107 skipped whole; the weights compared on places bound in both - up to 7037 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (8 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 61 torn (the CPU's full tear 61): 0 it tore that this still draws (0 more gone here by an event instead), 61 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 31.0 mm (the CPU's 30.1 mm) [the GPU path's worst: {"frameFromFirstBreak":91,"simT":1.6,"mesh":"members","tri":9176,"excessMm":31,"worldCentroid":[-44.04,3.29,-1.18],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.037,"len":0.867,"rest":0.83,"mesh":"flapR","tri":1,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":0.037,"len":0.867,"rest":0.83,"mesh":"flapR","tri":1,"noTear":false,"fabric":false,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0252 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.64 ms (632), on the read-back places 0.14 ms (624); packing the stale places 6.8 ms in all; the CPU riding (what the GPU now does) 7.08 ms a frame; the nodes' frames 0.17 ms a frame; the events 135.4 ms in all
+Cessna floats:
+  the skin as the snapshot stores it: 9 groups, 72684 vertices (unwelded), 24228 triangles
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 94 broken, 10 frames with a new break, 232 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.1045 mm in the world over 3416148 vertex poses on 423 record-frames (684 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); the worst past 0.1 mm 0.1045 mm {"t":3.85,"mesh":"skin","v":1436,"L":1.00028,"e":0.151,"bound":0.000212,"sumW1":-7.963e-8,"cg":1311.7,"sumWxCg":0.0001044}; worst {"t":3.85,"mesh":"skin","v":1436,"ulpWorld":2.38e-7,"drawn":3.8}); the CPU path's own float32 storage up to 0.0074 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0001 deg (bound 1 deg) (worst {"t":0.95,"mesh":"ailR","v":167,"lg":0.7335093283862393,"lt":0.7335093216289023}); 157920 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 90 record-events (68 skipped whole; the weights compared on places bound in both - up to 7982 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 2136 torn (the CPU's full tear 2136): 0 it tore that this still draws (0 more gone here by an event instead), 2136 later (up to 4 frames), 0 earlier; the worst live edge past the bound on any frame 195.7 mm (the CPU's 155.0 mm) [the GPU path's worst: {"frameFromFirstBreak":19,"simT":0.45,"mesh":"flapL","tri":198,"excessMm":195.7,"worldCentroid":[-1.77,-2.05,1296.72],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.08,"len":0.683,"rest":0.603,"mesh":"members","tri":1071,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":0.913,"len":1.083,"rest":0.17,"mesh":"skin","tri":2667,"noTear":false,"fabric":false,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 4 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.2090 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.55 ms (702), on the read-back places 0.14 ms (693); packing the stale places 30.4 ms in all; the CPU riding (what the GPU now does) 7.60 ms a frame; the nodes' frames 0.24 ms a frame; the events 468.2 ms in all
+twin floatplane:
+  the skin as the snapshot stores it: 9 groups, 67212 vertices (unwelded), 22404 triangles
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 3 frames with a new break, 235 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.1370 mm in the world over 2822904 vertex poses on 378 record-frames (3984 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); the worst past 0.1 mm 0.1370 mm {"t":4,"mesh":"skin","v":7280,"L":0.99869,"e":0.063,"bound":0.000277,"sumW1":1.043e-7,"cg":1312.8,"sumWxCg":0.0001369}; worst {"t":4,"mesh":"skin","v":7280,"ulpWorld":5.96e-8,"drawn":0.7}); the CPU path's own float32 storage up to 0.0011 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":0.9,"mesh":"skin","v":8702,"lg":0.9878913782052416,"lt":0.9878914235232017}); 138600 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 27 record-events (20 skipped whole; the weights compared on places bound in both - up to 7197 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 816 torn (the CPU's full tear 816): 0 it tore that this still draws (0 more gone here by an event instead), 816 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 144.7 mm (the CPU's 136.2 mm) [the GPU path's worst: {"frameFromFirstBreak":13,"simT":0.3,"mesh":"skin","tri":2620,"excessMm":144.7,"worldCentroid":[-0.89,-1.77,1293.15],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.034,"len":0.369,"rest":0.334,"mesh":"flapR","tri":377,"noTear":false,"fabric":true,"held":false,"cov":false} (before the reach fix: {"over":0.141,"len":0.201,"rest":0.059,"mesh":"flapR","tri":264,"noTear":false,"fabric":true,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.2740 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.49 ms (711), on the read-back places 0.14 ms (702); packing the stale places 39.9 ms in all; the CPU riding (what the GPU now does) 7.28 ms a frame; the nodes' frames 0.27 ms a frame; the events 382.7 ms in all
+  ok    app.js: the GPU riding (brkGpu) is reached once, inside brkCage past the damage state's guard (nothing broken: it returns first); its program is linked there (at the first break) and by the roll-out's crash prelink (row 14: once a model, the switch respected) - nowhere else
+  ok    no material, program key, define or onBeforeCompile is touched by the GPU riding (app.js G1818 block, skin_gpu.js): the drawn buffers change, never a program
+  ok    skin_gpu.js makes nothing at load (no program, no GL object; node loads it bare)
+  ok    without WebGL2 the program is never made and the CPU rides (no WebGL2)
+  ok    app.js poseModel: a group the wreck rides whole skips its rig row (6 rows: rigs, struts, legs, surfaces, anchored, links) only while the page holds a break, only for an active whole-riding record with its rest normals; nothing broken: every row as the base
+  ok    sim_link.js attach mirrors the view's damage state on the page's sim (saved and given back at detach) and app.js dmgNow reads it first: under the worker the breaks reach the page (GATE DMGPAGEW flies it)
+  ok    RIDE_VS carries the mirror's steps (the 8 slots on the dominant's hemisphere, the normalised turn, the offset turned, the drape, the frame, B^T n)
+  ok    TF-BOUND: three's last ARRAY_BUFFER a drawer's own: no feedback draw writes a buffer bound elsewhere, and three's binding is given back - [{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true}]
+  58/58 checks
+GATE DMGSKINGPU: PASS
+=== HINGE ===
+DOOR AXIS: 5 aeroplanes, every door on one hinge line a run (co-axial < 1 mm, on the skin, on its edge)
+  6 wings, every control surface hung and clear
+GATE HINGE: PASS
+=== SPECFIX ===
+-- REGISTRY: GEN_FIELDS against GEN_DEFAULT and clampSpec --
+-- the five validated builds --
+-- the corpus (offsets, the envelope, the nulls) --
+-- every offset lands exactly once --
+-- B8 / B9 / B13 --
+-- JOIN: the page's join, headless; on -> off -> commit through the garage's merge --
+  (joins: 69.1 s)
+
+GATE SPECFIX: PASS
+=== BRAKEDRAW ===
+1-3. the brakes on the wheel alone: the parts per option, the routing, the triangle budget
+  ok    disc (as drawn) on 8" (R 0.10): nothing of the brake inside the tyre
+  ok    disc (as drawn) on 8" (R 0.10): writes only the eight routed bags
+  ok    disc (as drawn) on 8" (R 0.10): the brake's record (disc, its port 0.78 R off the axle, inboard)
+  ok    disc (as drawn) on 8" (R 0.10): 1812 triangles (budget 2600)
+  ok    disc (as drawn) on 8" (R 0.10): nothing of the brake in the tyre or the spinning rubber
+  ok    disc (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    disc (as drawn) on 8" (R 0.10): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    disc (as drawn) on 8" (R 0.10): the rotor's bolts turn true
+  ok    disc (as drawn) on 8" (R 0.10): the rotor - a turned annulus 6.0 mm thick, 44-64 mm (the rim's seat 51)
+  ok    disc (as drawn) on 8" (R 0.10): 1 caliper astride the rotor's rim (1 wanted)
+  ok    disc (as drawn) on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    disc (as drawn) on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    drum (as drawn) on 8" (R 0.10): nothing of the brake inside the tyre
+  ok    drum (as drawn) on 8" (R 0.10): writes only the eight routed bags
+  ok    drum (as drawn) on 8" (R 0.10): the brake's record (drum, its port 0.78 R off the axle, inboard)
+  ok    drum (as drawn) on 8" (R 0.10): 1628 triangles (budget 2600)
+  ok    drum (as drawn) on 8" (R 0.10): nothing of the brake in the tyre or the spinning rubber
+  ok    drum (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    drum (as drawn) on 8" (R 0.10): the drum turns true (0.00 mm)
+  ok    drum (as drawn) on 8" (R 0.10): no rotor
+  ok    drum (as drawn) on 8" (R 0.10): the drum is cast in the wheel's hub (560 triangles)
+  ok    drum (as drawn) on 8" (R 0.10): the drum fills the rim (46 mm, the rim's seat 51)
+  ok    drum (as drawn) on 8" (R 0.10): the backing plate over the drum's mouth, the wheel cylinder on it (48 mm)
+  ok    heel drums on 8" (R 0.10): nothing of the brake inside the tyre
+  ok    heel drums on 8" (R 0.10): writes only the eight routed bags
+  ok    heel drums on 8" (R 0.10): the brake's record (drum, its port 0.78 R off the axle, inboard)
+  ok    heel drums on 8" (R 0.10): 1628 triangles (budget 2600)
+  ok    heel drums on 8" (R 0.10): nothing of the brake in the tyre or the spinning rubber
+  ok    heel drums on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    heel drums on 8" (R 0.10): the drum turns true (0.00 mm)
+  ok    heel drums on 8" (R 0.10): no rotor
+  ok    heel drums on 8" (R 0.10): the drum is cast in the wheel's hub (560 triangles)
+  ok    heel drums on 8" (R 0.10): the drum fills the rim (46 mm, the rim's seat 51)
+  ok    heel drums on 8" (R 0.10): the backing plate over the drum's mouth, the wheel cylinder on it (48 mm)
+  ok    heel drums, cable on 8" (R 0.10): nothing of the brake inside the tyre
+  ok    heel drums, cable on 8" (R 0.10): writes only the eight routed bags
+  ok    heel drums, cable on 8" (R 0.10): the brake's record (drum, its port 0.89 R off the axle, inboard)
+  ok    heel drums, cable on 8" (R 0.10): 1608 triangles (budget 2600)
+  ok    heel drums, cable on 8" (R 0.10): nothing of the brake in the tyre or the spinning rubber
+  ok    heel drums, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    heel drums, cable on 8" (R 0.10): the drum turns true (0.00 mm)
+  ok    heel drums, cable on 8" (R 0.10): no rotor
+  ok    heel drums, cable on 8" (R 0.10): the drum is cast in the wheel's hub (560 triangles)
+  ok    heel drums, cable on 8" (R 0.10): the drum fills the rim (46 mm, the rim's seat 51)
+  ok    heel drums, cable on 8" (R 0.10): the cam lever on the backing plate (72 mm vs the plate's 48)
+  ok    single discs on 8" (R 0.10): nothing of the brake inside the tyre
+  ok    single discs on 8" (R 0.10): writes only the eight routed bags
+  ok    single discs on 8" (R 0.10): the brake's record (disc, its port 0.78 R off the axle, inboard)
+  ok    single discs on 8" (R 0.10): 1812 triangles (budget 2600)
+  ok    single discs on 8" (R 0.10): nothing of the brake in the tyre or the spinning rubber
+  ok    single discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    single discs on 8" (R 0.10): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    single discs on 8" (R 0.10): the rotor's bolts turn true
+  ok    single discs on 8" (R 0.10): the rotor - a turned annulus 6.0 mm thick, 44-64 mm (the rim's seat 51)
+  ok    single discs on 8" (R 0.10): 1 caliper astride the rotor's rim (1 wanted)
+  ok    single discs on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    single discs on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    single discs, cable on 8" (R 0.10): nothing of the brake inside the tyre
+  ok    single discs, cable on 8" (R 0.10): writes only the eight routed bags
+  ok    single discs, cable on 8" (R 0.10): the brake's record (disc, its port 0.78 R off the axle, inboard)
+  ok    single discs, cable on 8" (R 0.10): 1812 triangles (budget 2600)
+  ok    single discs, cable on 8" (R 0.10): nothing of the brake in the tyre or the spinning rubber
+  ok    single discs, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    single discs, cable on 8" (R 0.10): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    single discs, cable on 8" (R 0.10): the rotor's bolts turn true
+  ok    single discs, cable on 8" (R 0.10): the rotor - a turned annulus 6.0 mm thick, 44-64 mm (the rim's seat 51)
+  ok    single discs, cable on 8" (R 0.10): 1 caliper astride the rotor's rim (1 wanted)
+  ok    single discs, cable on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    single discs, cable on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    double discs on 8" (R 0.10): nothing of the brake inside the tyre
+  ok    double discs on 8" (R 0.10): writes only the eight routed bags
+  ok    double discs on 8" (R 0.10): the brake's record (double, its port 0.84 R off the axle, inboard)
+  ok    double discs on 8" (R 0.10): 2724 triangles (budget 4200)
+  ok    double discs on 8" (R 0.10): nothing of the brake in the tyre or the spinning rubber
+  ok    double discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    double discs on 8" (R 0.10): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    double discs on 8" (R 0.10): the rotor's bolts turn true
+  ok    double discs on 8" (R 0.10): the rotor - a turned annulus 7.5 mm thick, 44-58 mm (the rim's seat 51)
+  ok    double discs on 8" (R 0.10): 2 calipers astride the rotor's rim (2 wanted)
+  ok    double discs on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    double discs on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    sailplane drum on 8" (R 0.10): nothing of the brake inside the tyre
+  ok    sailplane drum on 8" (R 0.10): writes only the eight routed bags
+  ok    sailplane drum on 8" (R 0.10): the brake's record (sail, its port 0.78 R off the axle, inboard)
+  ok    sailplane drum on 8" (R 0.10): 736 triangles (budget 1400)
+  ok    sailplane drum on 8" (R 0.10): nothing of the brake in the tyre or the spinning rubber
+  ok    sailplane drum on 8" (R 0.10): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  ok    sailplane drum on 8" (R 0.10): the drum turns true (0.00 mm)
+  ok    sailplane drum on 8" (R 0.10): no rotor
+  ok    sailplane drum on 8" (R 0.10): the drum is cast in the wheel's hub (192 triangles)
+  ok    sailplane drum on 8" (R 0.10): hidden in the hub (0.26 R)
+  ok    sailplane drum on 8" (R 0.10): its cam lever for the handle's cable
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): nothing of the brake inside the tyre
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): writes only the eight routed bags
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): the brake's record (sail, its port 0.78 R off the axle, inboard)
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): 736 triangles (budget 1400)
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): nothing of the brake in the tyre or the spinning rubber
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): the drum turns true (0.00 mm)
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): no rotor
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): the drum is cast in the wheel's hub (192 triangles)
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): hidden in the hub (0.26 R)
+  ok    sailplane drum, bicycle wheel on 8" (R 0.10): its cam lever for the handle's cable
+  ok    disc (as drawn) on 6.00-6 (R 0.21): nothing of the brake inside the tyre
+  ok    disc (as drawn) on 6.00-6 (R 0.21): writes only the eight routed bags
+  ok    disc (as drawn) on 6.00-6 (R 0.21): the brake's record (disc, its port 0.78 R off the axle, inboard)
+  ok    disc (as drawn) on 6.00-6 (R 0.21): 1812 triangles (budget 2600)
+  ok    disc (as drawn) on 6.00-6 (R 0.21): nothing of the brake in the tyre or the spinning rubber
+  ok    disc (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    disc (as drawn) on 6.00-6 (R 0.21): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    disc (as drawn) on 6.00-6 (R 0.21): the rotor's bolts turn true
+  ok    disc (as drawn) on 6.00-6 (R 0.21): the rotor - a turned annulus 6.0 mm thick, 52-93 mm (the rim's seat 75)
+  ok    disc (as drawn) on 6.00-6 (R 0.21): 1 caliper astride the rotor's rim (1 wanted)
+  ok    disc (as drawn) on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    disc (as drawn) on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    drum (as drawn) on 6.00-6 (R 0.21): nothing of the brake inside the tyre
+  ok    drum (as drawn) on 6.00-6 (R 0.21): writes only the eight routed bags
+  ok    drum (as drawn) on 6.00-6 (R 0.21): the brake's record (drum, its port 0.78 R off the axle, inboard)
+  ok    drum (as drawn) on 6.00-6 (R 0.21): 1964 triangles (budget 2600)
+  ok    drum (as drawn) on 6.00-6 (R 0.21): nothing of the brake in the tyre or the spinning rubber
+  ok    drum (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    drum (as drawn) on 6.00-6 (R 0.21): the drum turns true (0.00 mm)
+  ok    drum (as drawn) on 6.00-6 (R 0.21): no rotor
+  ok    drum (as drawn) on 6.00-6 (R 0.21): the drum is cast in the wheel's hub (896 triangles)
+  ok    drum (as drawn) on 6.00-6 (R 0.21): the drum fills the rim (66 mm, the rim's seat 75)
+  ok    drum (as drawn) on 6.00-6 (R 0.21): the backing plate over the drum's mouth, the wheel cylinder on it (68 mm)
+  ok    heel drums on 6.00-6 (R 0.21): nothing of the brake inside the tyre
+  ok    heel drums on 6.00-6 (R 0.21): writes only the eight routed bags
+  ok    heel drums on 6.00-6 (R 0.21): the brake's record (drum, its port 0.78 R off the axle, inboard)
+  ok    heel drums on 6.00-6 (R 0.21): 1964 triangles (budget 2600)
+  ok    heel drums on 6.00-6 (R 0.21): nothing of the brake in the tyre or the spinning rubber
+  ok    heel drums on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    heel drums on 6.00-6 (R 0.21): the drum turns true (0.00 mm)
+  ok    heel drums on 6.00-6 (R 0.21): no rotor
+  ok    heel drums on 6.00-6 (R 0.21): the drum is cast in the wheel's hub (896 triangles)
+  ok    heel drums on 6.00-6 (R 0.21): the drum fills the rim (66 mm, the rim's seat 75)
+  ok    heel drums on 6.00-6 (R 0.21): the backing plate over the drum's mouth, the wheel cylinder on it (68 mm)
+  ok    heel drums, cable on 6.00-6 (R 0.21): nothing of the brake inside the tyre
+  ok    heel drums, cable on 6.00-6 (R 0.21): writes only the eight routed bags
+  ok    heel drums, cable on 6.00-6 (R 0.21): the brake's record (drum, its port 0.78 R off the axle, inboard)
+  ok    heel drums, cable on 6.00-6 (R 0.21): 1944 triangles (budget 2600)
+  ok    heel drums, cable on 6.00-6 (R 0.21): nothing of the brake in the tyre or the spinning rubber
+  ok    heel drums, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    heel drums, cable on 6.00-6 (R 0.21): the drum turns true (0.00 mm)
+  ok    heel drums, cable on 6.00-6 (R 0.21): no rotor
+  ok    heel drums, cable on 6.00-6 (R 0.21): the drum is cast in the wheel's hub (896 triangles)
+  ok    heel drums, cable on 6.00-6 (R 0.21): the drum fills the rim (66 mm, the rim's seat 75)
+  ok    heel drums, cable on 6.00-6 (R 0.21): the cam lever on the backing plate (86 mm vs the plate's 68)
+  ok    single discs on 6.00-6 (R 0.21): nothing of the brake inside the tyre
+  ok    single discs on 6.00-6 (R 0.21): writes only the eight routed bags
+  ok    single discs on 6.00-6 (R 0.21): the brake's record (disc, its port 0.78 R off the axle, inboard)
+  ok    single discs on 6.00-6 (R 0.21): 1812 triangles (budget 2600)
+  ok    single discs on 6.00-6 (R 0.21): nothing of the brake in the tyre or the spinning rubber
+  ok    single discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    single discs on 6.00-6 (R 0.21): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    single discs on 6.00-6 (R 0.21): the rotor's bolts turn true
+  ok    single discs on 6.00-6 (R 0.21): the rotor - a turned annulus 6.0 mm thick, 52-93 mm (the rim's seat 75)
+  ok    single discs on 6.00-6 (R 0.21): 1 caliper astride the rotor's rim (1 wanted)
+  ok    single discs on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    single discs on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    single discs, cable on 6.00-6 (R 0.21): nothing of the brake inside the tyre
+  ok    single discs, cable on 6.00-6 (R 0.21): writes only the eight routed bags
+  ok    single discs, cable on 6.00-6 (R 0.21): the brake's record (disc, its port 0.78 R off the axle, inboard)
+  ok    single discs, cable on 6.00-6 (R 0.21): 1812 triangles (budget 2600)
+  ok    single discs, cable on 6.00-6 (R 0.21): nothing of the brake in the tyre or the spinning rubber
+  ok    single discs, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    single discs, cable on 6.00-6 (R 0.21): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    single discs, cable on 6.00-6 (R 0.21): the rotor's bolts turn true
+  ok    single discs, cable on 6.00-6 (R 0.21): the rotor - a turned annulus 6.0 mm thick, 52-93 mm (the rim's seat 75)
+  ok    single discs, cable on 6.00-6 (R 0.21): 1 caliper astride the rotor's rim (1 wanted)
+  ok    single discs, cable on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    single discs, cable on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    double discs on 6.00-6 (R 0.21): nothing of the brake inside the tyre
+  ok    double discs on 6.00-6 (R 0.21): writes only the eight routed bags
+  ok    double discs on 6.00-6 (R 0.21): the brake's record (double, its port 0.78 R off the axle, inboard)
+  ok    double discs on 6.00-6 (R 0.21): 2724 triangles (budget 4200)
+  ok    double discs on 6.00-6 (R 0.21): nothing of the brake in the tyre or the spinning rubber
+  ok    double discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    double discs on 6.00-6 (R 0.21): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    double discs on 6.00-6 (R 0.21): the rotor's bolts turn true
+  ok    double discs on 6.00-6 (R 0.21): the rotor - a turned annulus 7.5 mm thick, 52-93 mm (the rim's seat 75)
+  ok    double discs on 6.00-6 (R 0.21): 2 calipers astride the rotor's rim (2 wanted)
+  ok    double discs on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    double discs on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    sailplane drum on 6.00-6 (R 0.21): nothing of the brake inside the tyre
+  ok    sailplane drum on 6.00-6 (R 0.21): writes only the eight routed bags
+  ok    sailplane drum on 6.00-6 (R 0.21): the brake's record (sail, its port 0.78 R off the axle, inboard)
+  ok    sailplane drum on 6.00-6 (R 0.21): 736 triangles (budget 1400)
+  ok    sailplane drum on 6.00-6 (R 0.21): nothing of the brake in the tyre or the spinning rubber
+  ok    sailplane drum on 6.00-6 (R 0.21): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  ok    sailplane drum on 6.00-6 (R 0.21): the drum turns true (0.00 mm)
+  ok    sailplane drum on 6.00-6 (R 0.21): no rotor
+  ok    sailplane drum on 6.00-6 (R 0.21): the drum is cast in the wheel's hub (192 triangles)
+  ok    sailplane drum on 6.00-6 (R 0.21): hidden in the hub (0.18 R)
+  ok    sailplane drum on 6.00-6 (R 0.21): its cam lever for the handle's cable
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): nothing of the brake inside the tyre
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): writes only the eight routed bags
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): the brake's record (sail, its port 0.78 R off the axle, inboard)
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): 736 triangles (budget 1400)
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): nothing of the brake in the tyre or the spinning rubber
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): the drum turns true (0.00 mm)
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): no rotor
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): the drum is cast in the wheel's hub (192 triangles)
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): hidden in the hub (0.13 R)
+  ok    sailplane drum, bicycle wheel on 6.00-6 (R 0.21): its cam lever for the handle's cable
+  ok    disc (as drawn) on 26" tundra (R 0.33): nothing of the brake inside the tyre
+  ok    disc (as drawn) on 26" tundra (R 0.33): writes only the eight routed bags
+  ok    disc (as drawn) on 26" tundra (R 0.33): the brake's record (disc, its port 0.78 R off the axle, inboard)
+  ok    disc (as drawn) on 26" tundra (R 0.33): 1812 triangles (budget 2600)
+  ok    disc (as drawn) on 26" tundra (R 0.33): nothing of the brake in the tyre or the spinning rubber
+  ok    disc (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    disc (as drawn) on 26" tundra (R 0.33): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    disc (as drawn) on 26" tundra (R 0.33): the rotor's bolts turn true
+  ok    disc (as drawn) on 26" tundra (R 0.33): the rotor - a turned annulus 6.3 mm thick, 61-106 mm (the rim's seat 85)
+  ok    disc (as drawn) on 26" tundra (R 0.33): 1 caliper astride the rotor's rim (1 wanted)
+  ok    disc (as drawn) on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    disc (as drawn) on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    drum (as drawn) on 26" tundra (R 0.33): nothing of the brake inside the tyre
+  ok    drum (as drawn) on 26" tundra (R 0.33): writes only the eight routed bags
+  ok    drum (as drawn) on 26" tundra (R 0.33): the brake's record (drum, its port 0.78 R off the axle, inboard)
+  ok    drum (as drawn) on 26" tundra (R 0.33): 1964 triangles (budget 2600)
+  ok    drum (as drawn) on 26" tundra (R 0.33): nothing of the brake in the tyre or the spinning rubber
+  ok    drum (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    drum (as drawn) on 26" tundra (R 0.33): the drum turns true (0.00 mm)
+  ok    drum (as drawn) on 26" tundra (R 0.33): no rotor
+  ok    drum (as drawn) on 26" tundra (R 0.33): the drum is cast in the wheel's hub (896 triangles)
+  ok    drum (as drawn) on 26" tundra (R 0.33): the drum fills the rim (74 mm, the rim's seat 85)
+  ok    drum (as drawn) on 26" tundra (R 0.33): the backing plate over the drum's mouth, the wheel cylinder on it (77 mm)
+  ok    heel drums on 26" tundra (R 0.33): nothing of the brake inside the tyre
+  ok    heel drums on 26" tundra (R 0.33): writes only the eight routed bags
+  ok    heel drums on 26" tundra (R 0.33): the brake's record (drum, its port 0.78 R off the axle, inboard)
+  ok    heel drums on 26" tundra (R 0.33): 1964 triangles (budget 2600)
+  ok    heel drums on 26" tundra (R 0.33): nothing of the brake in the tyre or the spinning rubber
+  ok    heel drums on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    heel drums on 26" tundra (R 0.33): the drum turns true (0.00 mm)
+  ok    heel drums on 26" tundra (R 0.33): no rotor
+  ok    heel drums on 26" tundra (R 0.33): the drum is cast in the wheel's hub (896 triangles)
+  ok    heel drums on 26" tundra (R 0.33): the drum fills the rim (74 mm, the rim's seat 85)
+  ok    heel drums on 26" tundra (R 0.33): the backing plate over the drum's mouth, the wheel cylinder on it (77 mm)
+  ok    heel drums, cable on 26" tundra (R 0.33): nothing of the brake inside the tyre
+  ok    heel drums, cable on 26" tundra (R 0.33): writes only the eight routed bags
+  ok    heel drums, cable on 26" tundra (R 0.33): the brake's record (drum, its port 0.78 R off the axle, inboard)
+  ok    heel drums, cable on 26" tundra (R 0.33): 1944 triangles (budget 2600)
+  ok    heel drums, cable on 26" tundra (R 0.33): nothing of the brake in the tyre or the spinning rubber
+  ok    heel drums, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    heel drums, cable on 26" tundra (R 0.33): the drum turns true (0.00 mm)
+  ok    heel drums, cable on 26" tundra (R 0.33): no rotor
+  ok    heel drums, cable on 26" tundra (R 0.33): the drum is cast in the wheel's hub (896 triangles)
+  ok    heel drums, cable on 26" tundra (R 0.33): the drum fills the rim (74 mm, the rim's seat 85)
+  ok    heel drums, cable on 26" tundra (R 0.33): the cam lever on the backing plate (95 mm vs the plate's 77)
+  ok    single discs on 26" tundra (R 0.33): nothing of the brake inside the tyre
+  ok    single discs on 26" tundra (R 0.33): writes only the eight routed bags
+  ok    single discs on 26" tundra (R 0.33): the brake's record (disc, its port 0.78 R off the axle, inboard)
+  ok    single discs on 26" tundra (R 0.33): 1812 triangles (budget 2600)
+  ok    single discs on 26" tundra (R 0.33): nothing of the brake in the tyre or the spinning rubber
+  ok    single discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    single discs on 26" tundra (R 0.33): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    single discs on 26" tundra (R 0.33): the rotor's bolts turn true
+  ok    single discs on 26" tundra (R 0.33): the rotor - a turned annulus 6.3 mm thick, 61-106 mm (the rim's seat 85)
+  ok    single discs on 26" tundra (R 0.33): 1 caliper astride the rotor's rim (1 wanted)
+  ok    single discs on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    single discs on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    single discs, cable on 26" tundra (R 0.33): nothing of the brake inside the tyre
+  ok    single discs, cable on 26" tundra (R 0.33): writes only the eight routed bags
+  ok    single discs, cable on 26" tundra (R 0.33): the brake's record (disc, its port 0.78 R off the axle, inboard)
+  ok    single discs, cable on 26" tundra (R 0.33): 1812 triangles (budget 2600)
+  ok    single discs, cable on 26" tundra (R 0.33): nothing of the brake in the tyre or the spinning rubber
+  ok    single discs, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    single discs, cable on 26" tundra (R 0.33): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    single discs, cable on 26" tundra (R 0.33): the rotor's bolts turn true
+  ok    single discs, cable on 26" tundra (R 0.33): the rotor - a turned annulus 6.3 mm thick, 61-106 mm (the rim's seat 85)
+  ok    single discs, cable on 26" tundra (R 0.33): 1 caliper astride the rotor's rim (1 wanted)
+  ok    single discs, cable on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    single discs, cable on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    double discs on 26" tundra (R 0.33): nothing of the brake inside the tyre
+  ok    double discs on 26" tundra (R 0.33): writes only the eight routed bags
+  ok    double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.78 R off the axle, inboard)
+  ok    double discs on 26" tundra (R 0.33): 2724 triangles (budget 4200)
+  ok    double discs on 26" tundra (R 0.33): nothing of the brake in the tyre or the spinning rubber
+  ok    double discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  ok    double discs on 26" tundra (R 0.33): the rotor turns true (its centroid 0.00 mm off the axle)
+  ok    double discs on 26" tundra (R 0.33): the rotor's bolts turn true
+  ok    double discs on 26" tundra (R 0.33): the rotor - a turned annulus 7.9 mm thick, 61-104 mm (the rim's seat 85)
+  ok    double discs on 26" tundra (R 0.33): 2 calipers astride the rotor's rim (2 wanted)
+  ok    double discs on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  ok    double discs on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    sailplane drum on 26" tundra (R 0.33): nothing of the brake inside the tyre
+  ok    sailplane drum on 26" tundra (R 0.33): writes only the eight routed bags
+  ok    sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.78 R off the axle, inboard)
+  ok    sailplane drum on 26" tundra (R 0.33): 736 triangles (budget 1400)
+  ok    sailplane drum on 26" tundra (R 0.33): nothing of the brake in the tyre or the spinning rubber
+  ok    sailplane drum on 26" tundra (R 0.33): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  ok    sailplane drum on 26" tundra (R 0.33): the drum turns true (0.00 mm)
+  ok    sailplane drum on 26" tundra (R 0.33): no rotor
+  ok    sailplane drum on 26" tundra (R 0.33): the drum is cast in the wheel's hub (192 triangles)
+  ok    sailplane drum on 26" tundra (R 0.33): hidden in the hub (0.13 R)
+  ok    sailplane drum on 26" tundra (R 0.33): its cam lever for the handle's cable
+  ok    no brake asked: nothing drawn, no record
+4. the brakes in the cage: no new draw, the line up the leg, the cockpit's control
+  ok    the headless layers load (the crew included)
+  ok    Cub: the layers build clean
+  ok    Cub: the brake as built is disc (disc wanted)
+  ok    Cub: no new draw call (each unit's materials as without brakes, + the rotor's and the cast parts')
+  ok    Cub: 2 braked wheels, at most 2168 triangles each with the line (budget 3300)
+  ok    Cub: the brake's line climbs the leg (past half way from the axle to the leg's top)
+  ok    Cub: the cabin's brake parts in the cabin's own bags (272 static meshes, 272 without brakes: no new draw)
+  ok    Cub: toe brakes - a master cylinder on each of 2 pedals, the pedals' meshes unchanged in number (pedalR 2/1004 vs 2/588, pedalL 2/1004 vs 2/588)
+  ok    C172: the layers build clean
+  ok    C172: the brake as built is disc (disc wanted)
+  ok    C172: no new draw call (each unit's materials as without brakes, + the rotor's and the cast parts')
+  ok    C172: 2 braked wheels, at most 2168 triangles each with the line (budget 3300)
+  ok    C172: the brake's line climbs the leg (past half way from the axle to the leg's top)
+  ok    C172: the cabin's brake parts in the cabin's own bags (278 static meshes, 278 without brakes: no new draw)
+  ok    C172: toe brakes - a master cylinder on each of 4 pedals, the pedals' meshes unchanged in number (pedalR 2/1004 vs 2/588, pedalL 2/1004 vs 2/588, pedalR#2 2/1004 vs 2/588, pedalL#2 2/1004 vs 2/588)
+  ok    Ruckus (single discs): the layers build clean
+  ok    Ruckus (single discs): the brake as built is disc (disc wanted)
+  ok    Ruckus (single discs): no new draw call (each unit's materials as without brakes, + the rotor's and the cast parts')
+  ok    Ruckus (single discs): 2 braked wheels, at most 2204 triangles each with the line (budget 3300)
+  ok    Ruckus (single discs): the brake's line climbs the leg (past half way from the axle to the leg's top)
+  ok    Ruckus (single discs): the cabin's brake parts in the cabin's own bags (188 static meshes, 188 without brakes: no new draw)
+  ok    Ruckus (single discs): toe brakes - a master cylinder on each of 2 pedals, the pedals' meshes unchanged in number (pedalR 6/4372 vs 6/3956, pedalL 6/4372 vs 6/3956)
+  ok    Chinook STOL (double discs): the layers build clean
+  ok    Chinook STOL (double discs): the brake as built is double (double wanted)
+  ok    Chinook STOL (double discs): no new draw call (each unit's materials as without brakes, + the rotor's and the cast parts')
+  ok    Chinook STOL (double discs): 2 braked wheels, at most 3156 triangles each with the line (budget 4900)
+  ok    Chinook STOL (double discs): the brake's line climbs the leg (past half way from the axle to the leg's top)
+  ok    Chinook STOL (double discs): the cabin's brake parts in the cabin's own bags (89 static meshes, 89 without brakes: no new draw)
+  ok    Chinook STOL (double discs): toe brakes - a master cylinder on each of 2 pedals, the pedals' meshes unchanged in number (pedalR 2/1004 vs 2/588, pedalL 2/1004 vs 2/588)
+  ok    MiniMax (heel drums): the layers build clean
+  ok    MiniMax (heel drums): the brake as built is drum (drum wanted)
+  ok    MiniMax (heel drums): no new draw call (each unit's materials as without brakes, + the rotor's and the cast parts')
+  ok    MiniMax (heel drums): 2 braked wheels, at most 2052 triangles each with the line (budget 3300)
+  ok    MiniMax (heel drums): the brake's line climbs the leg (past half way from the axle to the leg's top)
+  ok    MiniMax (heel drums): the cabin's brake parts in the cabin's own bags (201 static meshes, 201 without brakes: no new draw)
+  ok    MiniMax (heel drums): heel brakes in the cabin (832 triangles), the pedals untouched
+  ok    LS4 (sailplane drum): the layers build clean
+  ok    LS4 (sailplane drum): the brake as built is sail (sail wanted)
+  ok    LS4 (sailplane drum): no new draw call (each unit's materials as without brakes, + the rotor's and the cast parts')
+  ok    LS4 (sailplane drum): 1 braked wheel, at most 736 triangles each with the line (budget 2000)
+  ok    LS4 (sailplane drum): the cabin's brake parts in the cabin's own bags (183 static meshes, 183 without brakes: no new draw)
+  ok    LS4 (sailplane drum): the airbrake handle's link to the wheel's drum (96 triangles), the pedals untouched
+  ok    Cub, heel brakes: the layers build clean
+  ok    Cub, heel brakes: the brake as built is disc (disc wanted)
+  ok    Cub, heel brakes: no new draw call (each unit's materials as without brakes, + the rotor's and the cast parts')
+  ok    Cub, heel brakes: 2 braked wheels, at most 2168 triangles each with the line (budget 3300)
+  ok    Cub, heel brakes: the brake's line climbs the leg (past half way from the axle to the leg's top)
+  ok    Cub, heel brakes: the cabin's brake parts in the cabin's own bags (272 static meshes, 272 without brakes: no new draw)
+  ok    Cub, heel brakes: heel brakes in the cabin (832 triangles), the pedals untouched
+  ok    Cub, hand lever: the layers build clean
+  ok    Cub, hand lever: the brake as built is disc (disc wanted)
+  ok    Cub, hand lever: no new draw call (each unit's materials as without brakes, + the rotor's and the cast parts')
+  ok    Cub, hand lever: 2 braked wheels, at most 2168 triangles each with the line (budget 3300)
+  ok    Cub, hand lever: the brake's line climbs the leg (past half way from the axle to the leg's top)
+  ok    Cub, hand lever: the cabin's brake parts in the cabin's own bags (272 static meshes, 272 without brakes: no new draw)
+  ok    Cub, hand lever: hand brake lever in the cabin (612 triangles), the pedals untouched
+5. the self-test: each broken copy of _gear_gen.js red
+  ok    the unbroken copy is green (0 failures)
+  ok    mutant "the double draws one caliper": 1 failures
+  FAIL  disc (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  disc (as drawn) on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
+  FAIL  disc (as drawn) on 8" (R 0.10): the rotor - a turned annulus 40.1 mm thick, 27-73 mm (the rim's seat 51)
+  FAIL  disc (as drawn) on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  disc (as drawn) on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  drum (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  drum (as drawn) on 8" (R 0.10): the rotor turns true (its centroid 2.45 mm off the axle)
+  FAIL  drum (as drawn) on 8" (R 0.10): no rotor
+  FAIL  heel drums on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums on 8" (R 0.10): the rotor turns true (its centroid 2.45 mm off the axle)
+  FAIL  heel drums on 8" (R 0.10): no rotor
+  FAIL  heel drums, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums, cable on 8" (R 0.10): the rotor turns true (its centroid 3.45 mm off the axle)
+  FAIL  heel drums, cable on 8" (R 0.10): no rotor
+  FAIL  single discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
+  FAIL  single discs on 8" (R 0.10): the rotor - a turned annulus 40.1 mm thick, 27-73 mm (the rim's seat 51)
+  FAIL  single discs on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  single discs on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  single discs, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs, cable on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
+  FAIL  single discs, cable on 8" (R 0.10): the rotor - a turned annulus 40.1 mm thick, 27-73 mm (the rim's seat 51)
+  FAIL  single discs, cable on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  single discs, cable on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  double discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  double discs on 8" (R 0.10): the rotor turns true (its centroid 23.05 mm off the axle)
+  FAIL  double discs on 8" (R 0.10): the rotor - a turned annulus 41.6 mm thick, 27-72 mm (the rim's seat 51)
+  FAIL  double discs on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  double discs on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): the rotor turns true (its centroid 32.36 mm off the axle)
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): the rotor - a turned annulus 48.5 mm thick, 32-106 mm (the rim's seat 75)
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  drum (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  drum (as drawn) on 6.00-6 (R 0.21): the rotor turns true (its centroid 3.48 mm off the axle)
+  FAIL  drum (as drawn) on 6.00-6 (R 0.21): no rotor
+  FAIL  heel drums on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums on 6.00-6 (R 0.21): the rotor turns true (its centroid 3.48 mm off the axle)
+  FAIL  heel drums on 6.00-6 (R 0.21): no rotor
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): the rotor turns true (its centroid 4.78 mm off the axle)
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): no rotor
+  FAIL  single discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs on 6.00-6 (R 0.21): the rotor turns true (its centroid 32.36 mm off the axle)
+  FAIL  single discs on 6.00-6 (R 0.21): the rotor - a turned annulus 48.5 mm thick, 32-106 mm (the rim's seat 75)
+  FAIL  single discs on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  single discs on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  single discs, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs, cable on 6.00-6 (R 0.21): the rotor turns true (its centroid 32.36 mm off the axle)
+  FAIL  single discs, cable on 6.00-6 (R 0.21): the rotor - a turned annulus 48.5 mm thick, 32-106 mm (the rim's seat 75)
+  FAIL  single discs, cable on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  single discs, cable on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  double discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  double discs on 6.00-6 (R 0.21): the rotor turns true (its centroid 37.59 mm off the axle)
+  FAIL  double discs on 6.00-6 (R 0.21): the rotor - a turned annulus 50.0 mm thick, 32-106 mm (the rim's seat 75)
+  FAIL  double discs on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  double discs on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): the rotor turns true (its centroid 36.68 mm off the axle)
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): the rotor - a turned annulus 53.2 mm thick, 34-120 mm (the rim's seat 85)
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): the rotor turns true (its centroid 3.90 mm off the axle)
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): no rotor
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): the backing plate over the drum's mouth, the wheel cylinder on it (73 mm)
+  FAIL  heel drums on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums on 26" tundra (R 0.33): the rotor turns true (its centroid 3.90 mm off the axle)
+  FAIL  heel drums on 26" tundra (R 0.33): no rotor
+  FAIL  heel drums on 26" tundra (R 0.33): the backing plate over the drum's mouth, the wheel cylinder on it (73 mm)
+  FAIL  heel drums, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums, cable on 26" tundra (R 0.33): the rotor turns true (its centroid 5.34 mm off the axle)
+  FAIL  heel drums, cable on 26" tundra (R 0.33): no rotor
+  FAIL  single discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs on 26" tundra (R 0.33): the rotor turns true (its centroid 36.68 mm off the axle)
+  FAIL  single discs on 26" tundra (R 0.33): the rotor - a turned annulus 53.2 mm thick, 34-120 mm (the rim's seat 85)
+  FAIL  single discs on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  single discs on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  single discs, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs, cable on 26" tundra (R 0.33): the rotor turns true (its centroid 36.68 mm off the axle)
+  FAIL  single discs, cable on 26" tundra (R 0.33): the rotor - a turned annulus 53.2 mm thick, 34-120 mm (the rim's seat 85)
+  FAIL  single discs, cable on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  single discs, cable on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  double discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  double discs on 26" tundra (R 0.33): the rotor turns true (its centroid 41.97 mm off the axle)
+  FAIL  double discs on 26" tundra (R 0.33): the rotor - a turned annulus 54.8 mm thick, 34-118 mm (the rim's seat 85)
+  FAIL  double discs on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  double discs on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  ok    mutant "the caliper rides the spinning bag": 89 failures
+  FAIL  disc (as drawn) on 8" (R 0.10): 6132 triangles (budget 2600)
+  FAIL  single discs on 8" (R 0.10): 6132 triangles (budget 2600)
+  FAIL  single discs, cable on 8" (R 0.10): 6132 triangles (budget 2600)
+  FAIL  double discs on 8" (R 0.10): 7044 triangles (budget 4200)
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): 6132 triangles (budget 2600)
+  FAIL  single discs on 6.00-6 (R 0.21): 6132 triangles (budget 2600)
+  FAIL  single discs, cable on 6.00-6 (R 0.21): 6132 triangles (budget 2600)
+  FAIL  double discs on 6.00-6 (R 0.21): 7044 triangles (budget 4200)
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): 6132 triangles (budget 2600)
+  FAIL  single discs on 26" tundra (R 0.33): 6132 triangles (budget 2600)
+  FAIL  single discs, cable on 26" tundra (R 0.33): 6132 triangles (budget 2600)
+  FAIL  double discs on 26" tundra (R 0.33): 7044 triangles (budget 4200)
+  ok    mutant "the rotor blows the budget": 12 failures
+  FAIL  disc (as drawn) on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  disc (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  drum (as drawn) on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  drum (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  heel drums on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums, cable on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  heel drums, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  single discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs, cable on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  single discs, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  double discs on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  double discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  sailplane drum on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  sailplane drum on 8" (R 0.10): 288 triangles (budget 1400)
+  FAIL  sailplane drum on 8" (R 0.10): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  FAIL  sailplane drum on 8" (R 0.10): its cam lever for the handle's cable
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  drum (as drawn) on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  drum (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  heel drums on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  single discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs, cable on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  single discs, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  double discs on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  double discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  sailplane drum on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  sailplane drum on 6.00-6 (R 0.21): 288 triangles (budget 1400)
+  FAIL  sailplane drum on 6.00-6 (R 0.21): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  FAIL  sailplane drum on 6.00-6 (R 0.21): its cam lever for the handle's cable
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  heel drums on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums, cable on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  heel drums, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  single discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs, cable on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  single discs, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  double discs on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  double discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  sailplane drum on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  sailplane drum on 26" tundra (R 0.33): 288 triangles (budget 1400)
+  FAIL  sailplane drum on 26" tundra (R 0.33): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  FAIL  sailplane drum on 26" tundra (R 0.33): its cam lever for the handle's cable
+  ok    mutant "the hardware in a new bag (a new draw)": 54 failures
+  FAIL  heel drums, cable on 8" (R 0.10): the cam lever on the backing plate (48 mm vs the plate's 48)
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): the cam lever on the backing plate (68 mm vs the plate's 68)
+  FAIL  heel drums, cable on 26" tundra (R 0.33): the cam lever on the backing plate (77 mm vs the plate's 77)
+  ok    mutant "the cable drum has no cam lever": 3 failures
+  FAIL  sailplane drum on 8" (R 0.10): nothing of the brake inside the tyre (brakehw 0.3 mm into it, -36 mm across)
+  FAIL  sailplane drum on 8" (R 0.10): the brake's record (sail, its port 1.14 R off the axle, inboard)
+  FAIL  sailplane drum on 8" (R 0.10): hidden in the hub (0.74 R)
+  FAIL  sailplane drum on 6.00-6 (R 0.21): hidden in the hub (0.51 R)
+  FAIL  sailplane drum on 26" tundra (R 0.33): hidden in the hub (0.37 R)
+  FAIL  sailplane drum on 26" tundra (R 0.33): its cam lever for the handle's cable
+  ok    mutant "the sailplane drum is not in the hub": 6 failures
+  FAIL  drum (as drawn) on 8" (R 0.10): the brake's record (drum, its port 0.56 R off the axle, inboard)
+  FAIL  heel drums on 8" (R 0.10): the brake's record (drum, its port 0.56 R off the axle, inboard)
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): the brake's record (disc, its port 0.50 R off the axle, inboard)
+  FAIL  drum (as drawn) on 6.00-6 (R 0.21): the brake's record (drum, its port 0.50 R off the axle, inboard)
+  FAIL  heel drums on 6.00-6 (R 0.21): the brake's record (drum, its port 0.50 R off the axle, inboard)
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): the brake's record (drum, its port 0.50 R off the axle, inboard)
+  FAIL  single discs on 6.00-6 (R 0.21): the brake's record (disc, its port 0.50 R off the axle, inboard)
+  FAIL  single discs, cable on 6.00-6 (R 0.21): the brake's record (disc, its port 0.50 R off the axle, inboard)
+  FAIL  double discs on 6.00-6 (R 0.21): the brake's record (double, its port 0.56 R off the axle, inboard)
+  FAIL  sailplane drum on 6.00-6 (R 0.21): the brake's record (sail, its port 0.50 R off the axle, inboard)
+  FAIL  sailplane drum, bicycle wheel on 6.00-6 (R 0.21): the brake's record (sail, its port 0.50 R off the axle, inboard)
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): the brake's record (drum, its port 0.50 R off the axle, inboard)
+  FAIL  heel drums on 26" tundra (R 0.33): the brake's record (drum, its port 0.50 R off the axle, inboard)
+  FAIL  heel drums, cable on 26" tundra (R 0.33): the brake's record (drum, its port 0.50 R off the axle, inboard)
+  FAIL  single discs on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
+  FAIL  single discs, cable on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
+  FAIL  double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.50 R off the axle, inboard)
+  FAIL  sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.50 R off the axle, inboard)
+  ok    mutant "the line's port low on the wheel": 19 failures
+SELFTEST: 7/7 mutants red
+GATE BRAKEDRAW: PASS
+=== NEWPLANE ===
+1 RULE UNITS
+           N4 - cards whose disc strikes the wing, greyed by the user's call: pusherPod:wing=high; mw5:engArch=wingTop
+           authored cards outside the chooser (kept as cards): chinook:wing=high/gear=tail; spitfire:engType=vee; roadster:engType=vee; archaeopteryx:wing=high/gear=mono
+  ok     the main choices are 10-15 steps (14)
+  ok     every option carries its SVG symbol and a label
+  ok     the propeller's blades are not a choice (the user: "not key")
+  ok     the first-launch chooser never opens by itself on a rig (webdriver / HeadlessChrome; ?newplane=1 forces it)
+  ok     the chooser never opens after a roll-out's run or once a build was made (NEWPLANE-LATE)
+  ok     every non-authored archetype's choice set is offered (21 cards)
+  ok     the non-authored cards are the generator's outputs (21 cards; authored cub, tigermoth, stearman, camel, jodel, c172, chinook, spitfire, roadster, archaeopteryx, ls4, skymaster, pushPull)
+  ok     CM: lofted single boom greyed for a pusher
+  ok     CM: a single rod greyed for a push-pull
+  ok     CM: T- and V-tails greyed on twin booms
+  ok     N4: the over-the-wing engine and a pusher under a high wing / parasol greyed (the disc strikes the wing), a low-wing pusher offered
+  ok     a nose engine keeps the lofted body
+  ok     greys read only earlier steps (the order contract)
+  ok     one cowl preset per engine type (electric->electric inline->inline flat->flat vee->vee radial->radial turbine->turbine)
+  ok     the pusher's preset is its type's, marked @pusher
+  ok     the aero nose when nothing is on it (pusher): collapse 0.98, 3 rings, ease 0.3
+  ok     the aero nose when nothing is on it (twin): collapse 0.98, 3 rings, ease 0.3
+  ok     the aero nose when nothing is on it (four): collapse 0.98, 3 rings, ease 0.3
+  ok     a nose engine keeps its firewall face
+  ok     the pusher wears a back cowl, the block rows at 0 (FINISH-4)
+  ok     the fin choices are the FIN_ARCH presets, all of them
+  ok     wing preset rect: {"wgPlan":0,"wgCrankAt":0,"wgTipX":0,"wgTip":2,"wgChordTip":1.6}
+  ok     wing preset taper: {"wgPlan":0,"wgCrankAt":0,"wgTipX":0.15,"wgTip":2,"wgChordTip":0.99}
+  ok     wing preset hershey: {"wgPlan":0,"wgCrankAt":0.42,"wgCrankChord":1.6,"wgCrankX":0,"wgDihedralOut":3,"wgTipX":0.3,"wgTip":1,"wgChord
+  ok     wing preset elliptic: {"wgPlan":1,"wgPlanAxis":0.3,"wgCrankAt":0,"wgTipX":0}
+  ok     wing preset swept: {"wgPlan":0,"wgCrankAt":0,"wgTip":1,"wgTipX":1.1,"wgChordTip":0.88}
+  ok     wing preset cranked: {"wgPlan":0,"wgCrankAt":0.6,"wgCrankChord":1.6,"wgCrankX":0,"wgDihedral":0,"wgDihedralOut":14,"wgTipX":0.16,"w
+  ok     a bubble over a turtledeck: the G267 bubble (bubH 0.79)
+  ok     an open cockpit has no hood (the bubble falls back to its screens)
+  ok     WS-011: a new plane's boom heights follow and its boom-root ring meets the cabin (top and bottom within 20 mm)
+  ok     colour into paint + the body sections, material into intCons
+  ok     every offered engine type has a catalogue model for the class
+  ok     a new single-seater carries a lead battery and a generator; the trainer and the sailplane write nothing
+  ok     40 random choice sets hold no greyed option
+2 THE FLOW (src/viewer/new_plane.js over a DOM stub)
+  ok     a candidate tile wears PLANE_THUMB's one picture when it answers, today's tile without it (with 1, without 0)
+  ok     the chooser: the official group first, then the candidates, each its word
+  ok     an official card opens through the candidate door, once
+  ok     the chooser opens full-screen and holds the render loop
+  ok     cancel leaves the stand untouched, the hold released
+  ok     the NEW button's chooser carries no offer
+  ok     the offer: one of yours and the Market, on the first screen
+  ok     the offer keeps the new-aeroplane door beside it
+  ok     a press on a plane of yours: the panel closed, the hold released, the host told; nothing built here
+  ok     Buy one: the panel closed, the host told
+  ok     All planes: the old door forwards to the Fleet screen (tab all), the chooser stays shut, nothing held or built
+  ok     All planes: no Fleet screen, no door (nothing half-opened)
+  ok     the NEW button still opens the chooser
+  ok     the chooser: the Cub-alike tile is the real Cub, its name and its picture (Q5)
+  ok     the chooser: a shape whose plane is not on the lists stays a shape
+  ok     the chooser: the Cub-alike opens the real Cub through the list door, nothing built (Q5)
+  ok     the shape query: the reason or null, nothing built (the FLEET greys with it)
+  ok     the shape door: a blocked shape answers its reason, nothing built
+  ok     the shape door: the Skymaster built once with the panel closed (the FLEET screen's door)
+  ok     every step answered by a tile, the summary reached (14 screens)
+  ok     nothing composed, built or loaded while choosing (bake 0, load 0)
+  ok     back / next move between the screens
+  ok     generate hands over: the chooser closed, the hold released, the editor on STRUCTURE
+  ok     ONE generate: one bake, one load, + one load for the fit pass that moved a leg (and none for the pass that did not) - bake 1, loads 2 fit {"s1Z":1.5,"passes":1}
+  ok     the spec on the stand says what was chosen (meta.newPlane)
+  ok     WS-001: New plane again after a generate - start / next and cancel are live
+  ok     WS-001: the second chooser moves forward (start -> the first step)
+5 THE FIRST VISIT (WS-450: the Cub, not the chooser)
+  ok     a first visit (no build saved) stands the plane list's Cub, the chooser closed (WS-450)
+  ok     a rig's first visit with ?newplane=1: the Cub, the chooser closed (WS-450)
+  ok     no Cub in the list: the chooser opens as before
+  ok     a plane list that never answers: after 8 s the chooser opens, no Cub stood under it
+3 ONE JOINED BUILD (a tricycle: the user's "tricycles that make sense"; the rest: --builds, full tier)
+  ok     fixed tricycle, LSA: {"model":"rotax 912 (flat)","cowl":"flat","fit":{"s1Z":1.74,"s1Drop":0.457,"passes":3,"s2Drop":0.517},"engines":1,"empty":261.18,"gross":402.98,"Vs":71.03,"TORun":136,"climb":5.28,"sm":0.3,"deck":1.18,"propClear":0.37,"n (11.4 s)
+4 SEEDED RANDOM BUILDS (pre-join) - seed 20809 (NEWPLANE_SEED=20809 replays it)
+  ok     random 20809#0: composed and built (eab pushPull flat mid tail, empty 477 kg)
+  ok     random 20809#1: composed and built (n23 pusher vee biplane tail, empty 516 kg)
+  ok     random 20809#2: composed and built (ul1 twin flat low floats, empty 542 kg)
+  ok     random 20809#3: composed and built (ulm pusher inline mid floats, empty 262 kg)
+  ok     random 20809#4: composed and built (eab pushPull inline parasol floats, empty 353 kg)
+  71 ok, 0 failed, 42.8 s
+GATE NEWPLANE: PASS
+=== CITYHOST ===
+A the ring: 3000 items, 4000 frames, 1520 rebuilds, 99 items looked at a rebuild
+  the world: 33 archetypes, 496 kit table records; the cities: the fixture (13 cells, 496 kit rows, 992 props, 1101 KB raw, 5.88 x 20.66 km); the pack metlakatla v2 (13 cells, 439 kit rows, 3760 props, 1455 KB raw, 3.05 x 1.32 km) (0.8 s)
+  B the kit ring: 7380 frames; the full walk visits 496 houses a frame, the ring 0 from 4 km
+  C the census [the fixture]: 27 Object3Ds for 496 kit rows and 992 props in 13 cells (bound 86); far draws 13, far triangles 4960; built in 408 ms
+  D the visits [the fixture]: 682 far frames, 0 rows / props and 0 cells visited
+  F the switch [the fixture]: 7380 frames, 84 cell switches, up to 10 near cells and 17685 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the fixture]: toward 291 of 514 props, 11202 of 14422 lots, away 102 of 514 props, 4214 of 14422 lots, away, low 13 of 514 props, 4214 of 14422 lots, toward, low 16 of 514 props, 11594 of 14422 lots, toward again 291 of 514 props, 11594 of 14422 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the fixture]: 27650 rows (26705 fence pieces, 91 old stretches, 854 worn grounds), 8 instanced meshes, up to 17246 rows drawn near (lotFar 400 m), 0 far
+  C the census [the pack metlakatla v2]: 149 Object3Ds for 439 kit rows and 3760 props in 13 cells (bound 378); far draws 13, far triangles 6424; built in 471 ms
+  D the visits [the pack metlakatla v2]: 1489 far frames, 0 rows / props and 0 cells visited
+  F the switch [the pack metlakatla v2]: 5098 frames, 96 cell switches, up to 13 near cells and 33210 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the pack metlakatla v2]: toward 1635 of 2756 props, 22456 of 28061 lots, away 476 of 2756 props, 11042 of 28061 lots, away, low 69 of 2756 props, 11042 of 28061 lots, toward, low 66 of 2756 props, 23297 of 28061 lots, toward again 1635 of 2756 props, 23297 of 28061 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the pack metlakatla v2]: 36032 rows (29498 fence pieces, 2031 old stretches, 4503 worn grounds), 27 instanced meshes, up to 32771 rows drawn near (lotFar 400 m), 0 far
+  E allocation, bytes a tick over 20 000 ticks: the fixture far 0.11 / near 0.08, the pack metlakatla v2 far 0.08 / near 0.08; kit ring far 0.08, ring idle 0.08
+  101 checks (12.3 s)
+GATE CITYHOST: PASS
+=== METKIT ===
+composed with the town (14.6 s)
+  A 381 kit plots of 381 sown; the village 46 plots, 195 site items unique (14.7 s)
+  B/C 381 lots generated in 15.2 s (40.0 ms a lot, the dressing included); kept 3236 of the plans' 414757 triangles
+  B REPORT: the sample's unique houses carry 19 wall lamps / porch lights (0.4 a house); a kit lot none (the kit house's windows glow by its lights byte)
+  D the harbour's water 0; 12 water plots: 10 jetties (the other stairs land on the beach), 10 piers | REPORT the unique path's tide (world.waterH(0, 0)): -Infinity - kept for every place but Metlakatla
+  F 58 outbuildings in the table for Metlakatla: {"outhouse":12,"storage shed":42,"garage":4} (39.0 s)
+  G the host: 439 instances, 307 geometries, 36.8 MB, 433 looks, built in 558 ms; the obstacles: 429972 lod-1 triangles rasterised in 328 ms, 47029 cells of 1 m (40.1 s)
+  45 checks, 40.1 s
+GATE METKIT: PASS
+=== HULLOVER ===
+PASS the new rule is the page's own
+PASS dry land in a lake's box, the pilot's seat, level and nose up: the old rule draws the aeroplane again every frame, the new one does not
+PASS and from the chase view, the weight at 0
+PASS wherever the water shows the aeroplane it is drawn: 3157 of 40000 random scenes, 0 lost
+PASS drawn, it is the old rule's picture: the same camera, rectangle and weight (11902 scenes)
+PASS no drawn water: never (0 of 6630); in all 28815 draws under the old rule, 11902 now
+PASS the eye 30 m over a lake looking down, the aeroplane behind and above: in the picture in 1 of 3 pitches, drawn there with the old rule's camera
+PASS the aeroplane and its mirror image wholly behind the eye: the whole frame under the old rule, nothing now
+PASS a floatplane at the shore, the CG over land and the nose over water: drawn
+PASS the page hands the drawn water over (?hullover=0: as before)
+GATE HULLOVER: PASS
+[run_gates] 12/13 jobs done · running DMGPOD 19 s
+=== DMGPOD ===
+-- belly landings, damage on (touchdown 25.9 m/s on turf) --
+  metal Cessna on its wheels, 1.5 m/s: clean, freight safe - slid 0.0 m, worn 0.00 mm, members set 0 / broken 0 of 22, groups [], peak loads 0.0 / 0.0 / 0.0 / 0.0 kN; structural: whole
+  metal Cessna gear up, 1.5 m/s: scuffed, freight safe - slid 13.5 m, worn 0.41 mm, members set 0 / broken 0 of 22, groups [], peak loads 9.6 / 7.1 / 7.2 / 7.1 kN; structural: DAMAGED - the propeller struck: a teardown before the next flight
+  metal Cessna gear up, 3.05 m/s (the limit sink): scuffed, freight safe - slid 7.1 m, worn 0.24 mm, members set 0 / broken 0 of 22, groups [], peak loads 10.6 / 7.2 / 8.3 / 7.1 kN; structural: DAMAGED - the propeller struck: a teardown before the next flight
+  metal Cessna gear up, 4.57 m/s (the ultimate): scuffed, freight safe - slid 3.7 m, worn 0.17 mm, members set 0 / broken 0 of 22, groups [], peak loads 11.9 / 13.4 / 9.4 / 7.1 kN; structural: DAMAGED - the fuselage broke
+  the Jodel gear up, 3.05 m/s: scuffed, freight safe - slid 6.5 m, worn 0.14 mm, members set 0 / broken 0 of 22, groups [], peak loads 7.2 / 7.1 / 4.9 / 4.8 kN; structural: DAMAGED - the propeller struck: a teardown before the next flight
+  metal Cessna, a CARGO-ONLY pod (fittings for 9 g forward alone), gear up, 1.5 m/s: torn off, freight lost - slid 35.4 m, worn 0.01 mm, members set 16 / broken 16 of 22, groups [pod:mount], peak loads 1.9 / 2.1 / 2.7 / 2.5 kN; structural: DAMAGED - belly pod torn off at its fittings - slid 35 m, worn 0.0 mm; its freight LOST with it
+  58 checks, 0 failed (37 s)
+GATE DMGPOD: PASS
+=== ENGDRAWN ===
+wing centre solid (0): engines 1, mount wingTop, x 1.747 y 2.519; engine errors: none
+PASS solid: the over-the-wing engine is drawn
+PASS solid: it flies where it is drawn (the join measured x 1.747, y 2.519)
+   wing centre glass (2): engines 1, mount wingTop, x 1.747 y 2.519; engine errors: none
+PASS glass: the over-the-wing engine is drawn
+PASS glass: it flies where it is drawn (the join measured x 1.747, y 2.519)
+   wing centre cutout (3): engines 1, mount wingTop, x 1.747 y 2.519; engine errors: none
+PASS cutout: the over-the-wing engine is drawn
+PASS cutout: it flies where it is drawn (the join measured x 1.747, y 2.519)
+   wing centre removed (7): engines 1, mount wingTop, x 1.784 y 2.567; engine errors: none
+PASS removed: the over-the-wing engine is drawn
+PASS removed: it flies where it is drawn (the join measured x 1.784, y 2.567)
+
+GATE ENGDRAWN: PASS
+
+──────── summary ────────
+WEIGHT    PASS    25.9 s
+MAPBAKE   PASS    34.6 s
+DMGMEMBERS PASS    34.5 s
+DMGSKINGPU PASS    75.1 s
+HINGE     PASS    40.1 s
+SPECFIX   PASS    78.5 s
+BRAKEDRAW PASS    60.6 s
+NEWPLANE  PASS    42.8 s
+CITYHOST  PASS    22.4 s
+METKIT    PASS    40.2 s
+HULLOVER  PASS     0.9 s
+DMGPOD    PASS    37.7 s
+ENGDRAWN  PASS    36.4 s
+total            529.7 s
+wall             349.0 s  (jobs 2)
+
+BATTERY: PASS
+
+##### L08 exit 0 (2026-12-22T20:39:02Z)

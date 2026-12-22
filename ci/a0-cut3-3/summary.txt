@@ -1,5 +1,5 @@
-RUNNING a0-cut3-3: L07 of L25 started 2026-12-22T20:31:36Z
-counts: PASS 54 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 58 of 123
+RUNNING a0-cut3-3: L08 of L25 started 2026-12-22T20:33:13Z
+counts: PASS 67 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 45 of 123
 
 == one row per gate (verdict from its own GATE line):
   NIGHTVISIBILITY  | PASS   [L04.log]
@@ -58,20 +58,20 @@ counts: PASS 54 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   SIMWORKER-START  | PASS   [L07.log]
   STRIPSURF        | PASS   [L07.log]
   HOUSE            | PASS   [L07.log]
-  HULLOVER         | (not run yet, line 8)
-  WEIGHT           | (not run yet, line 8)
-  CITYHOST         | (not run yet, line 8)
-  ENGDRAWN         | (not run yet, line 8)
-  METKIT           | (not run yet, line 8)
-  NEWPLANE         | (not run yet, line 8)
-  HINGE            | (not run yet, line 8)
-  DMGPOD           | (not run yet, line 8)
-  BRAKEDRAW        | (not run yet, line 8)
-  MAPBAKE          | (not run yet, line 8)
-  DMGMEMBERS       | (not run yet, line 8)
-  DMGSKINGPU       | (not run yet, line 8)
+  HULLOVER         | PASS   [L08.log]
+  WEIGHT           | PASS   [L08.log]
+  CITYHOST         | PASS   [L08.log]
+  ENGDRAWN         | PASS   [L08.log]
+  METKIT           | PASS   [L08.log]
+  NEWPLANE         | PASS   [L08.log]
+  HINGE            | PASS   [L08.log]
+  DMGPOD           | PASS   [L08.log]
+  BRAKEDRAW        | PASS   [L08.log]
+  MAPBAKE          | PASS   [L08.log]
+  DMGMEMBERS       | PASS   [L08.log]
+  DMGSKINGPU       | PASS   [L08.log]
   SCENERYED        | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _scenery_ed_check.js:336-337/621 timed budgets (tW > tG*4, LONG_BUDGET, tFast < 50 ms)
-  SPECFIX          | (not run yet, line 8)
+  SPECFIX          | PASS   [L08.log]
   BIPLANE          | SKIPPED-TIMING (node-only worker refuses wall-clock limits): a verdict row on measured time (classified with openfus1-gates-b)
   COVERGROW        | (not run yet, line 9)
   DMGSKIN          | (not run yet, line 9)
