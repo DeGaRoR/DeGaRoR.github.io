@@ -2,3 +2,5 @@ V7 K2.0 C- P1 D1.0 pid 28978 {"n":0,"fyMax":0,"at":null}
 V7 K2.0 C- P1 D1.0 pid 28964 {"n":1940,"fyMax":290.88654276257813,"at":[106,"WB",0.5,0.0164,0.221],"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0749,"node":[49,"WF"],"n":406},"float":{"max":0.0877,"node":[151,"HLK"],"n":25054}}}
 V7 K2.0 C- P1 D1.25 pid 29081 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0749,"node":[49,"WF"],"n":406},"float":{"max":0.1019,"node":[151,"HLK"],"n":21196}}}
 V7 K2.0 C- P1 D1.5 pid 29435 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0749,"node":[49,"WF"],"n":406},"float":{"max":0.1164,"node":[151,"HLK"],"n":19136}}}
+V7 K2.0 C- P1 D1.75 pid 29538 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0749,"node":[49,"WF"],"n":406},"float":{"max":0.1332,"node":[151,"HLK"],"n":24300}}}
+V7 K2.0 C- P1 D2.0 pid 29639 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0749,"node":[49,"WF"],"n":406},"float":{"max":0.1535,"node":[151,"HLK"],"n":23260}}}
