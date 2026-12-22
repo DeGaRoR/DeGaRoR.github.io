@@ -3,7 +3,7 @@ ref: claude/a0-cockpit-fix
 sha: 32b72611f5a399978ceb061271ad400b359b3b23
 HEAD check: git rev-parse HEAD in worktree = 32b72611f5a399978ceb061271ad400b359b3b23 (match)
 start (UTC): Tue Dec 22 06:57:56 UTC 2026
-end (UTC): (still running)
+end (UTC): run.log last written 2026-12-22 10:50:24 UTC (battery finished, exit printed 'BATTERY: FAIL'); results collected Tue Dec 22 11:03:25 UTC 2026
 CPUs (nproc): 4
 commands:
   git fetch -q origin master:refs/remotes/origin/master
