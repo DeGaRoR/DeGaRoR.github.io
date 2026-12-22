@@ -1,1 +1,27 @@
-DONE 2026-12-22T20:27:35Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+DONE. reds-ws189-ctl2 (* A0 REDS) ref 41edf5728: the command as given (two ksweep.sh runs, each its own build, uncommitted; the DRIFT knob took: grep count 1 in each). done.txt ends 'END 0' (each sweep.txt ends 'END 0' too). Files: reds-ws189-ctl2/{done.txt, v0/, k2/} each with sweep.txt, the run log, trace.txt, build.log.
+
+run | GATE OBSTACLE | FAIL rows (word for word) | the wall row
+v0/V0_K1_C1_P0_D1.5 | FAIL | FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0)  | 1.49 m/s into / off
+k2/V7_K2.0_C1_P0_D1.0 | PASS |  | 1.46 m/s into / off
+
+The controls match the earlier refs: v0 (V0 K1 D1.5) FAILs the same beam climb row, 0.06 m, as reds-ws189-base and -big-v0; k2 (V7 K2.0 D1.0) PASSes as reds-ws189-k200's D1.0 row did, and does not throw (big-k2 threw on 47c052ec5). The k2 trace now holds the 'big' list (float max 9.8684 at node 106 WB, as in big-k2).
+
+== v0/sweep.txt, whole ==
+build exit 0
+1
+V0 K1 C1 P0 D1.5 exit 1 |   FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float| wall: 1.49 m/s into / off
+END 0
+== v0/trace.txt, whole ==
+V0 K1 C- P0 D1.5 pid 28419 {"n":0,"fyMax":0,"at":null}
+V0 K1 C- P0 D1.5 pid 28399 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.056,"node":[49,"WF"],"n":347},"float":{"max":0.0871,"node":[151,"HLK"],"n":15534}}}
+
+== k2/sweep.txt, whole ==
+build exit 0
+1
+V7 K2.0 C1 P0 D1.0 exit 0 |  wall: 1.46 m/s into / off
+END 0
+== k2/trace.txt, whole ==
+V7 K2.0 C- P0 D1.0 pid 28571 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0749,"node":[49,"WF"],"n":406},"float":{"max":9.8684,"node":[106,"WB"],"n":20986}},"big":[[106,"WB","float",9.868,-0.06,0,1,0.2,0.24,365747,0.006,13],[106,"WB","float",9.851,-0.06,0,1,205.77,0.24,340729,0.006,13],[106,"WB","float",9.819,-0.06,0,1,390.06,0.241,317667,0.004,13],[106,"WB","float",9.773,-0.06,0,1,552.49,0.242,296694,0.007,13],[106,"WB","float",0.507,0.06,0,-1,-198.72,0.291,42345,0.129,0.9],[106,"WB","float",0.521,0.06,0,-1,-174.91,0.291,40062,0.129,0.9],[106,"WB","float",0.534,0.06,0,-1,-152.38,0.292,37861,0.128,0.9],[106,"WB","float",0.545,0.06,0,-1,-131.1,0.292,35741,0.128,0.9]],"nb":30}
+
+== done.txt ==
+END 0
