@@ -1,4 +1,5 @@
 DONE 2026-12-22T10:22:56Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+The out/ files (dc3_physics.json, list56_physics.json, index.json; baked by fiche_physics_bake --only cand:dc3_2026-10.json,list:56, then MEDIA and REALBAND on that tree): ci/dc3v3-phys/dc3v3-phys/out/. Bake: list_56 HELD, BROKE AT 6.02 g; cand_dc3_2026-10.json HELD — over yield, BROKE AT 13.58 g.
 MEDIA PASS
 REALBAND FAIL | first failing line: FAIL dc3r moved, its build file changed (4d2aa9820 -> 9cf5c5071): empty 7418.53 -> 7799.46; fuelKg 2239.2 -> 2900.16; Sv 9.11519 -> 8.99984; length 19.96 -> 19.5; min mass 8048.33 -> 8594.5; min Vs 104.888 -> 108.488; min roc 11.9019 -> 11.0456; min TOgrass 173 -> 208; min cgMAC 52.5202 -> 55.629; min sm 15.0439 -> 12.4919; typ mass 8618.13 -> 9329.54; typ Vs 108.537 -> 113.032; typ roc 10.9453 -> 9.96016; typ TOgrass 187 -> 229; typ cgMAC 51.856 -> 54.6256; typ sm 14.7649 -> 13.5933; mtow V75 309.477 -> 312.755; mtow Vmax 346.435 -> 349.993; mtow cgMAC 51.519 -> 58.8867; mtow sm 14.5441 -> 7.39453
   FAIL rows (3), word for word:
