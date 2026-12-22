@@ -1,0 +1,24 @@
+# bad: [37dd63efe96692bd189d68e2703d9680c03cead2] HANDOVER: hotfix 166 - the aircraft detail row (C18) and the cliff rocks (WS-218)
+# good: [d7e181f4e52b9951bf467cd71984ccca15b53a02] train L25c (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 6ff6c5c68
+git bisect start '--first-parent' '37dd63efe96692bd189d68e2703d9680c03cead2' 'd7e181f4e'
+# bad: [4596a3d7529856067d3da95c086bd581687358c4] train L40d: merge origin/claude/ready/petrel-skin-livery
+git bisect bad 4596a3d7529856067d3da95c086bd581687358c4
+# bad: [3a2f5d91d3c9f22886bc59a3e00da8b54d7dd587] L32g: re-trigger Pages (deploy of c09b63f54 hit GitHub's 10 min timeout; no change)
+git bisect bad 3a2f5d91d3c9f22886bc59a3e00da8b54d7dd587
+# good: [eae624e1410af45c30e46c6dd63b69f9dee58b86] PHONE-1b (built): index.html, dev.html, sw.js, version.json built from the knee-fix merge
+git bisect good eae624e1410af45c30e46c6dd63b69f9dee58b86
+# good: [af8116aa9b1c2151f42e7b3d443410fc53933574] train L31b (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 2f0d5dd28
+git bisect good af8116aa9b1c2151f42e7b3d443410fc53933574
+# bad: [244c4a7c30ee6b83974aa75467dec300fa154508] train L32c: merge origin/a0/wear-tab-eol
+git bisect bad 244c4a7c30ee6b83974aa75467dec300fa154508
+# bad: [eff1be2b4a65941806e742286e27720af8e94847] G3914: heavy aeroplanes land again: the flap stage gives way to the elevator
+git bisect bad eff1be2b4a65941806e742286e27720af8e94847
+# bad: [8eda39a80f1aeaf1363a1049920341ab50f54bfc] train L31c: merge origin/claude/ready/buoy-lamps
+git bisect bad 8eda39a80f1aeaf1363a1049920341ab50f54bfc
+# good: [2c16444142d718b9a40c0616b8c6adc78eecc46c] train L31c: merge origin/claude/ready/atmo-wrap
+git bisect good 2c16444142d718b9a40c0616b8c6adc78eecc46c
+# bad: [5465135e158187b75423cc01ae7832067bd6a5b3] train L31c: merge origin/claude/ready/lights-warn
+git bisect bad 5465135e158187b75423cc01ae7832067bd6a5b3
+# bad: [a89495fec17981a1275ececaf99f5abcba9de7a9] train L31c: merge origin/claude/ready/pilot1-circuit
+git bisect bad a89495fec17981a1275ececaf99f5abcba9de7a9
+# first bad commit: [a89495fec17981a1275ececaf99f5abcba9de7a9] train L31c: merge origin/claude/ready/pilot1-circuit

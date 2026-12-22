@@ -26,3 +26,21 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 0 revisions left to test after this (roughly 0 steps)
 [a89495fec17981a1275ececaf99f5abcba9de7a9] train L31c: merge origin/claude/ready/pilot1-circuit
 running 'bash' '/tmp/reds-bis/step.sh'
+a89495fec17981a1275ececaf99f5abcba9de7a9 is the first bad commit
+commit a89495fec17981a1275ececaf99f5abcba9de7a9
+Merge: 2c1644414 dae12f30a
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Wed Nov 4 18:58:21 2026 +0100
+
+    train L31c: merge origin/claude/ready/pilot1-circuit
+
+ flyDiy/src/core/25_airfield.js   |  19 ++++-
+ flyDiy/src/core/43_pilot.js      | 171 +++++++++++++++++++++++++++++++--------
+ flyDiy/src/viewer/pattern_vis.js |  37 +++++++++
+ flyDiy/tools/_plan_check.js      |  14 +++-
+ flyDiy/tools/_profile_check.js   |   5 +-
+ flyDiy/tools/pilot_trace.js      |  36 ++++++++-
+ flyDiy/tools/test_pilot.js       |  16 ++--
+ flyDiy/tools/tour_real.js        |   3 +
+ 8 files changed, 249 insertions(+), 52 deletions(-)
+bisect found first bad commit

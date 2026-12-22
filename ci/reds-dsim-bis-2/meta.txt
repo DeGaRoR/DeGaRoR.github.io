@@ -2,4 +2,4 @@ SHA 903e53373fef34e6ca14daa43c9c2249c7644593 (claude/reds-bis), HEAD checked at 
 cmd (worktree root): OUT=ci/reds-dsim-bis-2 GOODS="c2d1b7081 46388ff18 d7e181f4e" BAD=37dd63efe96692bd189d68e2703d9680c03cead2 PROBE="node --max-old-space-size=4096 tools/_designcheck_check.js --only=sim" bash ci/reds-bis/bis.sh
 start 2026-12-22T18:07:41Z
 nproc 4, node v22.24.0; the box also ran planes-ws518-b1 batch 2 (--jobs=2)
-status: IN PROGRESS; run.log last line: [4596a3d7529856067d3da95c086bd581687358c4] train L40d: merge origin/claude/ready/petrel-skin-livery
+status: IN PROGRESS; run.log last line: [fd22388ca484d6bccd3b2bb0493808977e52dd1e] Merge branch 'claude/pilot-yawrate' into claude/pilot1-p2p4

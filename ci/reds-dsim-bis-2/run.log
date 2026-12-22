@@ -7,3 +7,7 @@ GOOD candidate d7e181f4e probe exit 0
 == stage 1: first-parent d7e181f4e..37dd63efe96692bd189d68e2703d9680c03cead2
 Bisecting: 520 revisions left to test after this (roughly 9 steps)
 [4596a3d7529856067d3da95c086bd581687358c4] train L40d: merge origin/claude/ready/petrel-skin-livery
+stage 1 first bad: a89495fec17981a1275ececaf99f5abcba9de7a9 2026-11-04 train L31c: merge origin/claude/ready/pilot1-circuit
+== stage 2: inside the merge, 2c16444142d718b9a40c0616b8c6adc78eecc46c..a89495fec17981a1275ececaf99f5abcba9de7a9
+Bisecting: 9 revisions left to test after this (roughly 3 steps)
+[fd22388ca484d6bccd3b2bb0493808977e52dd1e] Merge branch 'claude/pilot-yawrate' into claude/pilot1-p2p4
