@@ -3,7 +3,7 @@ Side B (master 28eb5364) was 7/27 jobs in; side C (253f1002) never started here 
 run_gates prints a gate only once every earlier gate in its table is done, so only AUDIO and SOFTGROUND printed; the other finished jobs died unprinted with run_gates = NO VERDICT.
 
 == GATE lines per gate per side (B / C) ==
-B: build exit 1
+B: build exit 1  (side B is never built: this is the command's `[ $S = $C ]` test failing, as intended)
 SKIS: B NO VERDICT (stopped) | C NO VERDICT (stopped)
 SOFTGROUND: B PASS | C NO VERDICT (stopped)
     B: GATE SOFTGROUND: PASS
