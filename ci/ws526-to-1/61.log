@@ -1,0 +1,23 @@
+== node tools/pilot_trace.js "builds/candidates/electric_trainer.json" --from HOME --to HOME --world jolene --csv /tmp/claude-0/s/667929134728/scratchpad/ws526_out/61.csv   (cap 900 s, nice 10; 19:08:34Z)
+Electric trainer (file tail) HOME calm · normal
+  ROLL@0 LIFTOFF@16.7 CLIMB@28.5 CROSSWIND@67.8 DOWNWIND@100.2 BASE@111.5 FINAL@148.3 FLARE@235.2 ROLLOUT@241.7 STOPPED@275.3
+  take-off: run 84 m, lift-off 27.7 m/s (1 lift-off, rotation 19.9 deg/s) · crosswind turn at 183 m
+  circuit tracking: cross-track rms 31.7 m on the straights · bounces 0
+  CROSSWIND overshoot    3 m  settle 15.8 s  roll reversals 0.3/min
+  DOWNWIND  overshoot    0 m  settle 9.8 s  roll reversals 0/min
+  BASE      overshoot   98 m  settle 11.2 s  roll reversals 0.3/min
+  final: captured at 158.5 s · above-slope rms 1.9 m · V-VAppr rms 0.79 (mean 0.32) · thr 0.06..0.24
+  arrival 1: downwind 38.9 m/s (1.21 Vref) · base turn 41 m/s, 111.4 m lost on the base · final - m / 86.9 s, rolled out - m above · line |err| p50 1 p95 18 (below 150 m: 1 / 18, signed p50 1) · flap at 0.2 s · -> FLARE
+  flare: from 2.97 m at -1.49 m/s, 6.5 s
+  departure: normal · Vx 30 m/s · run needed 273 m of 2325
+  circuit: left-hand at 305 m, join straight
+  approach: normal · Vref 32.1 m/s · aim 514 m in · flap 0 · run needed 307 m of 2325
+  landing: sink 0.37 m/s · 32 m/s = 1.28 Vs · 112 m past the aim · -0.6 m off · run 553 m
+  control reversals /min (da dr de): takeoff 20 24 20 · climb 3 0 1.5 · legs 9.3 3.7 3.7 · downwind 2 4 2 · base 4.9 4.9 4.9 · final 3.5 4.1 3.5 · landing 0 0 16.5
+  rollout: max heading 0.9 deg, 1 reversals, rudder 0.04 · 0 m off at the stop
+  stabilised approach: gate 91 m, 1 final judged, 0 go-arounds · worst / limit vLo 0.01 vHi 0.03 dev 0.14 sink 0.61 xt 0.11
+  ! 148.4s slip: high on the final (21 m over the slope at idle) — slipping it down
+  ! 148.4s flap-drag: high on the final (21 m over the slope) - the take-off flap out as drag
+  completed at 275.3 s (413 s wall)
+{"key":"builds/candidates/electric_trainer.json","name":"Electric trainer","from":"HOME","to":"HOME","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"completed","phase":"STOPPED","t":275.3,"phases":["ROLL@0","LIFTOFF@16.7","CLIMB@28.5","CROSSWIND@67.8","DOWNWIND@100.2","BASE@111.5","FINAL@148.3","FLARE@235.2","ROLLOUT@241.7","STOPPED@275.3"],"goArounds":0,"verdicts":["148.4s slip: high on the final (21 m over the slope at idle) — slipping it down","148.4s flap-drag: high on the final (21 m over the slope) - the take-off flap out as drag"],"slopeRoll":null,"takeoff":{"run":84,"Vlo":27.7,"lifts":1,"qMax":19.9},"climb":{"hTurn":183,"vsMean":4.11},"legs":[{"name":"CROSSWIND","overshoot":3,"settleT":15.8,"rollRev":0.3},{"name":"DOWNWIND","overshoot":0,"settleT":9.8,"rollRev":0},{"name":"BASE","overshoot":98,"settleT":11.2,"rollRev":0.3}],"final":{"captureT":158.5,"aboveRms":1.9,"vRms":0.79,"vErrMean":0.32,"thrMin":0.06,"thrMax":0.24},"flare":{"entryAgl":2.97,"entryVs":-1.49,"t0":235.23333333333332,"dur":6.5},"arrivals":[{"dw":true,"dwV":38.9,"dwVoverVref":1.21,"Vbase":41,"baseLost":111.4,"rollOut":null,"finalLen":null,"finalT":86.9,"lineP50":1,"lineP95":18,"lowP50":1,"lowP95":18,"signedP50":1,"flapT":0.2,"end":"FLARE"}],"track":{"xtRms":31.7,"n":1786},"bounces":0,"pitchMax":12.5,"taxiIn":null,"stab":{"gateH":91,"finals":1,"ga":0,"committed":null,"worst":{"vLo":0.01,"vHi":0.03,"dev":0.14,"sink":0.61,"xt":0.11}},"landing":{"sink":0.37,"V":32,"VoverVs":1.28,"pastAim":112,"off":-0.6,"run":553,"three":false,"drift":0.14},"activity":{"takeoff":{"s":28,"da":20,"dr":24,"de":20},"climb":{"s":39,"da":3,"dr":0,"de":1.5},"legs":{"s":32,"da":9.3,"dr":3.7,"de":3.7},"downwind":{"s":11,"da":2,"dr":4,"de":2},"base":{"s":37,"da":4.9,"dr":4.9,"de":4.9},"final":{"s":87,"da":3.5,"dr":4.1,"de":3.5},"landing":{"s":40,"da":0,"dr":0,"de":16.5}},"rollout":{"maxE":0.9,"zeroX":1,"maxDr":0.04,"xtEnd":0},"Vs":25,"VsLanding":25,"VAppr":32.1,"appr":{"technique":"normal","Vref":32.1,"Vbase":32.1,"gust":0,"aimIn":514,"flap":0,"len":2325,"surface":5,"runNeed":307,"gs":0.045,"reqGs":0.027,"gsWhy":"type","obst":{"d":150,"h":4}},"dep":{"technique":"normal","Vx":30,"runNeed":273,"len":2325,"surface":5},"circuit":{"hand":"left","hC":305,"join":"straight","declared":null},"mass":580,"sheet":{"Vs":24.72,"Vs0":24.72,"Vref":32.14,"Vrot":24.7,"Vx":30.02,"Vy":34.5,"Vbg":30.68,"Vms":23.32,"Vcruise":47.5,"climbMax":4.55,"sinkMin":1.94,"LDbest":13.87,"TORun":273,"LDGrun":306.83,"mass":579.63},"tecs":true,"path":true,"wall":413,"csv":"/tmp/claude-0/s/667929134728/scratchpad/ws526_out/61.csv"}
+## exit 0 after 413 s

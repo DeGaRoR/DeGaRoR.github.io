@@ -1,0 +1,2 @@
+== node tools/pilot_trace.js "builds/candidates/electric_trainer.json" --from HOME --to HOME --world jolene --csv /tmp/claude-0/s/667929134728/scratchpad/ws526_out/old/61.csv   (cap 900 s, nice 10; 19:30:17Z)
+## exit 124 after 900 s

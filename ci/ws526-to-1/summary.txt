@@ -1,0 +1,76 @@
+DONE  8 cards on master 8dec759d6 + rows 61/110/22 on 66f09c7e2 (before L40H). Two flights cut at the 900 s cap with no output (NO VERDICT): master 97 LS4-alike, 66f09c7e2 61 Electric trainer - being rerun once with an 1800 s cap, results to follow on top of this commit.
+
+Each row: n | name | take-off verdict | run | Vlo | full power -> lift-off | max nose-up pitch on the ground roll | exit; then the phase line, the take-off line, and every '!' / abort / refusal line word for word.
+
+== master 8dec759d6 (committed core, fresh)
+61 | Electric trainer | TAKES OFF | run 84 m (tool) / 243 m (csv path, full power -> lift-off) | Vlo 27.7 m/s | full power -> lift-off 16.3 s (0.5 -> 16.8) [full power thr 1.00] | max nose-up pitch on the ground roll 8.9 deg | exit 0 after 413 s
+    phases: ROLL@0 LIFTOFF@16.7 CLIMB@28.5 CROSSWIND@67.8 DOWNWIND@100.2 BASE@111.5 FINAL@148.3 FLARE@235.2 ROLLOUT@241.7 STOPPED@275.3
+    take-off: run 84 m, lift-off 27.7 m/s (1 lift-off, rotation 19.9 deg/s) · crosswind turn at 183 m
+    line: ! 148.4s slip: high on the final (21 m over the slope at idle) — slipping it down
+    line: ! 148.4s flap-drag: high on the final (21 m over the slope) - the take-off flap out as drag
+110 | Pipistrel Starter | TAKES OFF | run 17 m (tool) / 100 m (csv path, full power -> lift-off) | Vlo 20.9 m/s | full power -> lift-off 8.5 s (0.5 -> 9.0) [full power thr 1.00] | max nose-up pitch on the ground roll 7.3 deg | exit 0 after 377 s
+    phases: ROLL@0 LIFTOFF@9 CLIMB@13.5 CROSSWIND@41.8 DOWNWIND@74.4 BASE@211.5 GLIDE@245.7 FLARE@304.6 ROLLOUT@305.4 STOPPED@322.6
+    take-off: run 17 m, lift-off 20.9 m/s (1 lift-off, rotation 11.1 deg/s) · crosswind turn at 183 m
+    line: ! 245.7s out-of-energy: out of charge at t=246 s, 131 m up — an emergency: gliding straight ahead for a forced landing
+    line: ! 307.5s capsized: on its back in ROLLOUT at 9.1 m/s (bank 90 deg) - after "forced-landing"
+    line: ! 311.6s off-the-strip: touched -1510 m in, stopped -3852 m past the end of 2325 m (1344 m off the centreline)
+    line: ! 311.6s slope: stopped on a 6.6 % grade — rolling 50 m on to the level part
+    line: ! 322.6s slope-parked: the grade is too steep to taxi up - parked on the brakes 50 m short of the level part
+22 | twinBoomFail (flydiy-build (4)) | TAKES OFF | run 35 m (tool) / 100 m (csv path, full power -> lift-off) | Vlo 23.5 m/s | full power -> lift-off 9.1 s (0.5 -> 9.6) [full power thr 1.00] | max nose-up pitch on the ground roll 8.6 deg | exit 0 after 304 s
+    phases: ROLL@0 LIFTOFF@12.3 CLIMB@20.3 CROSSWIND@64.5 DOWNWIND@88.9 GLIDE@125 FLARE@217.3 ROLLOUT@222.5 STOPPED@245.1
+    take-off: run 35 m, lift-off 23.5 m/s (1 lift-off, rotation 10.7 deg/s) · crosswind turn at 183.1 m
+    line: ! 20.3s vx-climb: ground ahead above the aeroplane — climbing at Vx 28.1 m/s until clear
+    line: ! 125s glider-divert: landing at Jolene AFB 02/20 instead of Jolene AFB 13/31
+    line: ! 125s out-of-energy: out of charge at t=125 s, 312 m up — an emergency: gliding to Jolene AFB 02/20, 729 m away - a glider's circuit, left-hand, landing heading 204 deg
+    line: ! 133.2s glider-circuit: burn at 287 m over the aim
+    line: ! 135.9s glider-circuit: downwind at 278 m over the aim
+    line: ! 173.6s glider-circuit: base at 157 m over the aim
+    line: ! 188.3s glider-circuit: final at 104 m over the aim
+97 | LS4-alike | NO VERDICT (cut at the 900 s cap: no output at all, no trace written) | exit 124 after 900 s
+29 | test copy build_v8_twin-boom_2026-09-11 | TAKES OFF | run 40 m (tool) / 165 m (csv path, full power -> lift-off) | Vlo 24.1 m/s | full power -> lift-off 11.7 s (0.5 -> 12.2) [full power thr 1.00] | max nose-up pitch on the ground roll 0.1 deg | exit 0 after 353 s
+    phases: ROLL@0 LIFTOFF@12.2 CLIMB@22.2 CROSSWIND@71.1 DOWNWIND@93.7 BASE@222.9 FINAL@246.1 FLARE@305.3 ROLLOUT@313.7 STOPPED@341.7
+    take-off: run 40 m, lift-off 24.1 m/s (3 lift-offs, rotation 16.8 deg/s) · crosswind turn at 183.1 m
+31 | test copy flydiy-build (3) | TAKES OFF | run 36 m (tool) / 111 m (csv path, full power -> lift-off) | Vlo 23.6 m/s | full power -> lift-off 9.6 s (0.5 -> 10.1) [full power thr 1.00] | max nose-up pitch on the ground roll 8.5 deg | exit 0 after 315 s
+    phases: ROLL@0 LIFTOFF@12.2 CLIMB@21.8 CROSSWIND@67.1 DOWNWIND@90.9 GLIDE@121.4 FLARE@212.8 ROLLOUT@217.6 STOPPED@241.9
+    take-off: run 36 m, lift-off 23.6 m/s (3 lift-offs, rotation 10.3 deg/s) · crosswind turn at 183 m
+    line: ! 21.8s vx-climb: ground ahead above the aeroplane — climbing at Vx 29.0 m/s until clear
+    line: ! 121.4s glider-divert: landing at Jolene AFB 02/20 instead of Jolene AFB 13/31
+    line: ! 121.4s out-of-energy: out of charge at t=121 s, 314 m up — an emergency: gliding to Jolene AFB 02/20, 1043 m away - a glider's circuit, left-hand, landing heading 204 deg
+    line: ! 137.5s glider-circuit: downwind at 262 m over the aim
+    line: ! 170.8s glider-circuit: base at 147 m over the aim
+    line: ! 185.1s glider-circuit: final at 93 m over the aim
+6 | Twin_busher_floats_4b (water) | NO take-off line | run - m (tool) / 0 m (csv path, full power -> lift-off) | Vlo 0.1 (csv) m/s | full power -> lift-off 0.0 s (4.0 -> 4.0) [full power thr 1.00] | max nose-up pitch on the ground roll - | exit 0 after 233 s
+    phases: ROLL@0 ABORT@40 STOPPED@40
+    line: ROLL@0 ABORT@40 STOPPED@40
+    line: ! 0s wrong-surface: Jolene AFB 13/31 is concrete (floats land on water only) - landing at Greywater Dock instead
+    line: ! 40s rejected-takeoff: stuck on the hump at V=0.1 (0.00 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)
+122 | Boat lab pushAft (water) | NO take-off line | run - m (tool) / 0 m (csv path, full power -> lift-off) | Vlo 0.1 (csv) m/s | full power -> lift-off 0.0 s (4.0 -> 4.0) [full power thr 1.00] | max nose-up pitch on the ground roll - | exit 0 after 124 s
+    phases: ROLL@0 ABORT@40 STOPPED@40
+    line: ROLL@0 ABORT@40 STOPPED@40
+    line: ! 0s wrong-surface: Jolene AFB 13/31 is concrete (floats land on water only) - landing at Greywater Dock instead
+    line: ! 40s rejected-takeoff: stuck on the hump at V=0.0 (-0.00 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)
+
+== 66f09c7e2 (the commit before L40H; committed core, fresh; rows 61 and 110 laid in from master's files, row 22's file identical)
+61 | Electric trainer | NO VERDICT (cut at the 900 s cap: no output at all, no trace written) | exit 124 after 900 s
+110 | Pipistrel Starter | TAKES OFF | run 7 m (tool) / 94 m (csv path, full power -> lift-off) | Vlo 21.1 m/s | full power -> lift-off 8.0 s (0.5 -> 8.5) [full power thr 1.00] | max nose-up pitch on the ground roll 8.5 deg | exit 0 after 428 s
+    phases: ROLL@0 LIFTOFF@8.5 CLIMB@14.9 CROSSWIND@39.6 DOWNWIND@71.4 BASE@208.6 FINAL@243.5 GLIDE@273.4 FLARE@307.9 ROLLOUT@311.5 STOPPED@352.5
+    take-off: run 7 m, lift-off 21.1 m/s (1 lift-off, rotation 11.4 deg/s) · crosswind turn at 183.1 m
+    line: ! 273.4s out-of-energy: out of charge at t=273 s, 93 m up — an emergency: gliding straight ahead for a forced landing
+    line: ! 323.5s off-the-strip: touched -158 m in, stopped -2361 m past the end of 2325 m (0 m off the centreline)
+    line: ! 323.5s slope: stopped on a 3.8 % grade — rolling 30 m on to the level part
+    line: ! 352.5s slope-parked: the grade is too steep to taxi up - parked on the brakes 51 m short of the level part
+22 | twinBoomFail (flydiy-build (4)) | TAKES OFF | run 21 m (tool) / 99 m (csv path, full power -> lift-off) | Vlo 20.5 m/s | full power -> lift-off 8.7 s (0.5 -> 9.2) [full power thr 1.00] | max nose-up pitch on the ground roll 8.6 deg | exit 0 after 395 s
+    phases: ROLL@0 LIFTOFF@9.8 CLIMB@18.4 CROSSWIND@57.7 DOWNWIND@82.2 GLIDE@136 FLARE@237 ROLLOUT@242.3 STOPPED@278.4
+    take-off: run 21 m, lift-off 20.5 m/s (4 lift-offs, rotation 11.1 deg/s) · crosswind turn at 183 m
+    line: ! 18.4s vx-climb: ground ahead above the aeroplane — climbing at Vx 27.0 m/s until clear
+    line: ! 136.1s glider-divert: landing at Jolene AFB 02/20 instead of Jolene AFB 13/31
+    line: ! 136.1s out-of-energy: out of charge at t=136 s, 308 m up — an emergency: gliding to Jolene AFB 02/20, 62 m away - a glider's circuit, left-hand, landing heading 204 deg
+    line: ! 164.9s glider-circuit: downwind at 228 m over the aim
+    line: ! 196.1s glider-circuit: base at 131 m over the aim
+    line: ! 211.8s glider-circuit: final at 80 m over the aim
+
+Notes (WORKER-5, from the rows above):
+- Every land card that finished took off from HOME on master: 61, 110, 22, 29, 31. Row 22 (twinBoomFail, E-811 twin boom) lifts off at 23.5 m/s after 9.1 s on master vs 20.5 m/s after 8.7 s on 66f09c7e2; row 110 21.1 -> 20.9 m/s, 8.0 -> 8.5 s.
+- Rows 6 and 122 (water planes): pilot_trace says HOME is concrete and diverts to Greywater Dock, then 'rejected-takeoff: stuck on the hump' at 40 s (lines above).
+- The tool's 'run' is much shorter than the csv path on every card (e.g. 61: 84 m vs 243 m); both are given, not reconciled.
+- Row 29: 'max nose-up pitch on the ground roll 0.1 deg' is up to its first wheel-off (it had 3 lift-offs).

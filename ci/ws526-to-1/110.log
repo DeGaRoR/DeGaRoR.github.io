@@ -1,0 +1,23 @@
+== node tools/pilot_trace.js "builds/player/pipistrel_starter_2026-12-04.json" --from HOME --to HOME --world jolene --csv /tmp/claude-0/s/667929134728/scratchpad/ws526_out/110.csv   (cap 900 s, nice 10; 19:08:34Z)
+pipistrel_starter_2026-12-04.json (file tail) HOME calm · normal
+  ROLL@0 LIFTOFF@9 CLIMB@13.5 CROSSWIND@41.8 DOWNWIND@74.4 BASE@211.5 GLIDE@245.7 FLARE@304.6 ROLLOUT@305.4 STOPPED@322.6
+  take-off: run 17 m, lift-off 20.9 m/s (1 lift-off, rotation 11.1 deg/s) · crosswind turn at 183 m
+  circuit tracking: cross-track rms 1.4 m on the straights · bounces 2
+  CROSSWIND overshoot    2 m  settle 10.6 s  roll reversals 0.6/min
+  DOWNWIND  overshoot    3 m  settle 8.9 s  roll reversals 0.1/min
+  BASE      overshoot   10 m  settle 8 s  roll reversals 0.6/min
+  flare: from -15.6 m at -2.87 m/s, 0.9 s
+  departure: normal · Vx 22.7 m/s · run needed 114 m of 2325
+  circuit: left-hand at 305 m, join straight
+  approach: normal · Vref 22.1 m/s · aim 514 m in · flap 1 · run needed 151 m of 2325
+  landing: sink 1.66 m/s · 22.7 m/s = 1.34 Vs · -2024 m past the aim · 1309.1 m off · run 16 m
+  control reversals /min (da dr de): takeoff 4 12 8 · climb 4 2 2 · legs 3.3 5.2 3.9 · downwind 0.4 0.4 0 · base 1.8 5.3 1.8 · landing 38 28 38
+  rollout: max heading 179.4 deg, 1 reversals, rudder 0.45 · 1344.1 m off at the stop
+  ! 245.7s out-of-energy: out of charge at t=246 s, 131 m up — an emergency: gliding straight ahead for a forced landing
+  ! 307.5s capsized: on its back in ROLLOUT at 9.1 m/s (bank 90 deg) - after "forced-landing"
+  ! 311.6s off-the-strip: touched -1510 m in, stopped -3852 m past the end of 2325 m (1344 m off the centreline)
+  ! 311.6s slope: stopped on a 6.6 % grade — rolling 50 m on to the level part
+  ! 322.6s slope-parked: the grade is too steep to taxi up - parked on the brakes 50 m short of the level part
+  capsized at 322.6 s (376 s wall)
+{"key":"builds/player/pipistrel_starter_2026-12-04.json","name":"pipistrel_starter_2026-12-04.json","from":"HOME","to":"HOME","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"capsized","phase":"STOPPED","t":322.6,"phases":["ROLL@0","LIFTOFF@9","CLIMB@13.5","CROSSWIND@41.8","DOWNWIND@74.4","BASE@211.5","GLIDE@245.7","FLARE@304.6","ROLLOUT@305.4","STOPPED@322.6"],"goArounds":0,"verdicts":["245.7s out-of-energy: out of charge at t=246 s, 131 m up — an emergency: gliding straight ahead for a forced landing","307.5s capsized: on its back in ROLLOUT at 9.1 m/s (bank 90 deg) - after \"forced-landing\"","311.6s off-the-strip: touched -1510 m in, stopped -3852 m past the end of 2325 m (1344 m off the centreline)","311.6s slope: stopped on a 6.6 % grade — rolling 50 m on to the level part","322.6s slope-parked: the grade is too steep to taxi up - parked on the brakes 50 m short of the level part"],"slopeRoll":{"end":"parked-taxi","short":50},"takeoff":{"run":17,"Vlo":20.9,"lifts":1,"qMax":11.1},"climb":{"hTurn":183,"vsMean":5.88},"legs":[{"name":"CROSSWIND","overshoot":2,"settleT":10.6,"rollRev":0.6},{"name":"DOWNWIND","overshoot":3,"settleT":8.9,"rollRev":0.1},{"name":"BASE","overshoot":10,"settleT":8,"rollRev":0.6}],"final":null,"flare":{"entryAgl":-15.6,"entryVs":-2.87,"t0":304.55,"dur":0.9},"arrivals":[],"track":{"xtRms":1.4,"n":9854},"bounces":2,"pitchMax":25.8,"taxiIn":null,"stab":null,"landing":{"sink":1.66,"V":22.7,"VoverVs":1.34,"pastAim":-2024,"off":1309.1,"run":16,"three":false,"drift":22.7},"activity":{"takeoff":{"s":14,"da":4,"dr":12,"de":8},"climb":{"s":28,"da":4,"dr":2,"de":2},"legs":{"s":92,"da":3.3,"dr":5.2,"de":3.9},"downwind":{"s":137,"da":0.4,"dr":0.4,"de":0},"base":{"s":34,"da":1.8,"dr":5.3,"de":1.8},"landing":{"s":18,"da":38,"dr":28,"de":38}},"rollout":{"maxE":179.4,"zeroX":1,"maxDr":0.45,"xtEnd":1344.1},"Vs":18.9,"VsLanding":17,"VAppr":22.1,"appr":{"technique":"normal","Vref":22.1,"Vbase":22.1,"gust":0,"aimIn":514,"flap":1,"len":2325,"surface":5,"runNeed":151,"gs":0.06,"reqGs":0.055,"gsWhy":"type","obst":{"d":175,"h":9.6}},"dep":{"technique":"normal","Vx":22.7,"runNeed":114,"len":2325,"surface":5},"circuit":{"hand":"left","hC":305,"join":"straight","declared":null},"mass":379,"sheet":{"Vs":18.55,"Vs0":16.97,"Vref":22.06,"Vrot":18.7,"Vx":22.71,"Vy":26.1,"Vbg":27.65,"Vms":21.02,"Vcruise":41.5,"climbMax":5.81,"sinkMin":2,"LDbest":12.13,"TORun":114,"LDGrun":150.71,"mass":379.33},"tecs":true,"path":true,"wall":376,"csv":"/tmp/claude-0/s/667929134728/scratchpad/ws526_out/110.csv"}
+## exit 0 after 377 s

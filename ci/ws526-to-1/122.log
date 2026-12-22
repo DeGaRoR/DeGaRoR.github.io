@@ -1,0 +1,10 @@
+== node tools/pilot_trace.js "builds/boatlab/pushAft.json" --from HOME --to HOME --world jolene --csv /tmp/claude-0/s/667929134728/scratchpad/ws526_out/122.csv   (cap 900 s, nice 10; 19:35:06Z)
+Boat lab: Twin-boom pusher (file tail) HOME calm · normal
+  ROLL@0 ABORT@40 STOPPED@40
+  departure: normal · Vx 27 m/s · run needed 471 m of 2325
+  control reversals /min (da dr de): takeoff 0 4.5 0 · landing 0 0 0
+  ! 0s wrong-surface: Jolene AFB 13/31 is concrete (floats land on water only) - landing at Greywater Dock instead
+  ! 40s rejected-takeoff: stuck on the hump at V=0.0 (-0.00 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)
+  rejected-takeoff at 40 s (123 s wall)
+{"key":"builds/boatlab/pushAft.json","name":"Boat lab: Twin-boom pusher","from":"HOME","to":"HOME","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"rejected-takeoff","phase":"STOPPED","t":40,"phases":["ROLL@0","ABORT@40","STOPPED@40"],"goArounds":0,"verdicts":["0s wrong-surface: Jolene AFB 13/31 is concrete (floats land on water only) - landing at Greywater Dock instead","40s rejected-takeoff: stuck on the hump at V=0.0 (-0.00 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)"],"slopeRoll":null,"takeoff":null,"climb":{"hTurn":null,"vsMean":null},"legs":[],"final":null,"flare":null,"arrivals":[],"track":{"xtRms":null,"n":0},"bounces":0,"pitchMax":0,"taxiIn":null,"stab":null,"landing":null,"activity":{"takeoff":{"s":40,"da":0,"dr":4.5,"de":0},"landing":{"s":0,"da":0,"dr":0,"de":0}},"rollout":null,"Vs":22.5,"VsLanding":20.3,"VAppr":26.4,"appr":null,"dep":{"technique":"normal","Vx":27,"runNeed":471,"len":2325,"surface":5},"circuit":null,"mass":773,"sheet":{"Vs":21.98,"Vs0":20.34,"Vref":26.44,"Vrot":22.2,"Vx":26.97,"Vy":31,"Vbg":29.36,"Vms":22.31,"Vcruise":34.8,"climbMax":1.37,"sinkMin":3.16,"LDbest":8.15,"TORun":471,"LDGrun":211.76,"mass":773},"tecs":true,"path":true,"wall":123,"csv":"/tmp/claude-0/s/667929134728/scratchpad/ws526_out/122.csv"}
+## exit 0 after 124 s

@@ -1,0 +1,14 @@
+job ws526-to-1 (from * Planes · fleet fixes; A0 board row WS-526)
+start 2026-12-22T19:08:33Z
+new HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 core-fresh
+old HEAD 66f09c7e2e1da9b2bcac99f16c4be5f17c0f80ad core-fresh
+old core used as committed
+old side: rows 61 and 110 are not in 66f09c7e2's tree; master 8dec759d6's copies laid in untracked. Row 22's file is identical on both commits.
+end 2026-12-22T19:51:52Z
+HEAD checks: match on both (above)
+no build on either side (both committed cores fresh by tools/_core_fresh.js)
+cmd per card (from flyDiy/): timeout 900 nice -n 10 node tools/pilot_trace.js "<file>" --from HOME --to HOME --world jolene --csv <ci>/csv/<n>.csv  > <n>.log 2>&1
+  --csv added by WORKER-5 (a pilot_trace option) to read the time from full power to lift-off and the max pitch on the ground roll from the 0.1 s trace
+two cards flown at a time, nice 10, on WORKER-5's machine beside pl-aero-g1 (so wall times are long)
+rows = ws526_row.js (in this folder) over each log + csv: 'run (tool)' is pilot_trace's own take-off line; 'csv path' is the distance along x,z in the trace from the first full-throttle sample to the first sample with no wheel on the ground (onG 0); max pitch is over the samples with onG > 0 before that
+nproc 4; node v22.23.5

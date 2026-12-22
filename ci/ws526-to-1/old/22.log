@@ -1,0 +1,23 @@
+== node tools/pilot_trace.js "builds/candidates/flydiy-build (4).json" --from HOME --to HOME --world jolene --csv /tmp/claude-0/s/667929134728/scratchpad/ws526_out/old/22.csv   (cap 900 s, nice 10; 19:45:17Z)
+flydiy-build (file tail) HOME calm · normal
+  ROLL@0 LIFTOFF@9.8 CLIMB@18.4 CROSSWIND@57.7 DOWNWIND@82.2 GLIDE@136 FLARE@237 ROLLOUT@242.3 STOPPED@278.4
+  take-off: run 21 m, lift-off 20.5 m/s (4 lift-offs, rotation 11.1 deg/s) · crosswind turn at 183 m
+  circuit tracking: cross-track rms 1.5 m on the straights · bounces 0
+  CROSSWIND overshoot    8 m  settle 11 s  roll reversals 0.8/min
+  DOWNWIND  overshoot    2 m  settle 10.5 s  roll reversals 0.2/min
+  flare: from 5.44 m at -3.29 m/s, 5.4 s
+  departure: normal · Vx 24.4 m/s · run needed 148 m of 2325
+  circuit: left-hand at 305 m, join straight
+  approach: normal · Vref 23.5 m/s · aim 372 m in · flap 1 · run needed 169 m of 1757.8
+  landing: sink 1.76 m/s · 19.2 m/s = 1.06 Vs · 167 m past the aim · -3.8 m off · run 195 m
+  control reversals /min (da dr de): takeoff 30 8 10 · climb 3.1 1.5 13.7 · legs 6.2 8.1 10 · downwind 1.1 1.1 2.2 · landing 5.8 20.2 4.3
+  rollout: max heading 5.9 deg, 1 reversals, rudder 0.12 · -0.3 m off at the stop
+  ! 18.4s vx-climb: ground ahead above the aeroplane — climbing at Vx 27.0 m/s until clear
+  ! 136.1s glider-divert: landing at Jolene AFB 02/20 instead of Jolene AFB 13/31
+  ! 136.1s out-of-energy: out of charge at t=136 s, 308 m up — an emergency: gliding to Jolene AFB 02/20, 62 m away - a glider's circuit, left-hand, landing heading 204 deg
+  ! 164.9s glider-circuit: downwind at 228 m over the aim
+  ! 196.1s glider-circuit: base at 131 m over the aim
+  ! 211.8s glider-circuit: final at 80 m over the aim
+  forced-landing at 278.4 s (394 s wall)
+{"key":"builds/candidates/flydiy-build (4).json","name":"flydiy-build","from":"HOME","to":"HOME","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"forced-landing","phase":"STOPPED","t":278.4,"phases":["ROLL@0","LIFTOFF@9.8","CLIMB@18.4","CROSSWIND@57.7","DOWNWIND@82.2","GLIDE@136","FLARE@237","ROLLOUT@242.3","STOPPED@278.4"],"goArounds":0,"verdicts":["18.4s vx-climb: ground ahead above the aeroplane — climbing at Vx 27.0 m/s until clear","136.1s glider-divert: landing at Jolene AFB 02/20 instead of Jolene AFB 13/31","136.1s out-of-energy: out of charge at t=136 s, 308 m up — an emergency: gliding to Jolene AFB 02/20, 62 m away - a glider's circuit, left-hand, landing heading 204 deg","164.9s glider-circuit: downwind at 228 m over the aim","196.1s glider-circuit: base at 131 m over the aim","211.8s glider-circuit: final at 80 m over the aim"],"takeoff":{"run":21,"Vlo":20.5,"lifts":4,"qMax":11.1},"climb":{"hTurn":183,"vsMean":4.25},"legs":[{"name":"CROSSWIND","overshoot":8,"settleT":11,"rollRev":0.8},{"name":"DOWNWIND","overshoot":2,"settleT":10.5,"rollRev":0.2}],"final":null,"flare":{"entryAgl":5.44,"entryVs":-3.29,"t0":236.95,"dur":5.4},"arrivals":[],"track":{"xtRms":1.5,"n":2867},"bounces":0,"pitchMax":11.5,"stab":null,"landing":{"sink":1.76,"V":19.2,"VoverVs":1.06,"pastAim":167,"off":-3.8,"run":195,"three":false,"drift":1.03},"activity":{"takeoff":{"s":18,"da":30,"dr":8,"de":10},"climb":{"s":39,"da":3.1,"dr":1.5,"de":13.7},"legs":{"s":125,"da":6.2,"dr":8.1,"de":10},"downwind":{"s":54,"da":1.1,"dr":1.1,"de":2.2},"landing":{"s":41,"da":5.8,"dr":20.2,"de":4.3}},"rollout":{"maxE":5.9,"zeroX":1,"maxDr":0.12,"xtEnd":-0.3},"Vs":20.3,"VsLanding":18.1,"VAppr":23.5,"appr":{"technique":"normal","Vref":23.5,"Vbase":23.5,"gust":0,"aimIn":372,"flap":1,"len":1757.8,"surface":5,"runNeed":169,"gs":0.074,"reqGs":0.04,"gsWhy":"type","obst":{"d":50,"h":2}},"dep":{"technique":"normal","Vx":24.4,"runNeed":148,"len":2325,"surface":5},"circuit":{"hand":"left","hC":305,"join":"straight","declared":null},"mass":402,"sheet":{"Vs":19.87,"Vs0":18.05,"Vref":23.47,"Vrot":20.1,"Vx":24.36,"Vy":28,"Vbg":23.35,"Vms":17.75,"Vcruise":37.8,"climbMax":4.49,"sinkMin":2.35,"LDbest":8.73,"TORun":148,"LDGrun":169.16,"mass":402},"tecs":true,"path":true,"wall":394,"csv":"/tmp/claude-0/s/667929134728/scratchpad/ws526_out/old/22.csv"}
+## exit 0 after 395 s
