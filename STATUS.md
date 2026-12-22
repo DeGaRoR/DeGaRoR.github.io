@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-22T20:07:11Z (UTC)
+- updated: 2026-12-22T20:42:57Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-h-pre-1 (from * A0 REDS; LANDING pre-check, 669c6b917, build + 8 gates)
-- last progress: 20:07Z reds-ws189-ctl FINISHED; reds-h-pre-1: 7/14 jobs done · running ALTIPORT/0 1075 s, ALTIPORT/1 537 s
+- last progress: 20:42Z reds-h-pre-1: 13/14 jobs done · running BOOTLIFT 1031 s (BOOTLIFT took ~33 min on reds-43m-1)
 - queue: empty
 
 ## Finished jobs
