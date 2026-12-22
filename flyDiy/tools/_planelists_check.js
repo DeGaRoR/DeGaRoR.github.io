@@ -75,7 +75,6 @@ const CLASSES = {
   // ("Cessna 172 (career)", list:40 B-CESS: retired by the user 13 Nov, "one official Cessna" - list:50; now a test copy)
   "Cessna 172 floats (career)": ["story", "bugReports/cessnaFloatsWOrks.json", "B-CESF"],
   "Blue Plane": ["original", "builds/player/blue_plane_2026-12-20.json", "DART20"],     // (the user 20 Dec: their own design, not a recreation)
-  "DC3 v3": ["original", "builds/player/dc3_v3_2026-12-21.json", "NC-5604"],          // (the user 21 Dec: their updated DC-3)
   "The Bee": ["original", "builds/player/the_bee_2026-12-21.json", "D-BEPE"],         // (the user 21 Dec: their own, after the bumblebee)
   "Baron": ["original", "builds/player/baron_2026-12-20.json", "N915BR"],           // (the user 22 Dec: "push it in the roster"; name + reg = defaults until the user names them)
   "Cessna STOL": ["story", "builds/cessna_stol_2026-12-07.json", "C-STOL"],   // (the user 7 Dec, WS-233: "Yes, add it" - the short-strip Cessna, CONTRACT_DESIGNS c172stol)
