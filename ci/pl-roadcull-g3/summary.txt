@@ -16,7 +16,7 @@ MIRROWN       | PASS                               | PASS                       
 GFX           | PASS                               | PASS                               | 
 LOOKS         | PASS                               | PASS                               | 
 LIGHT         | PASS                               | PASS                               | 
-SCENERYED     | -                                  | -                                  | 
+SCENERYED     | FAIL (1)                           | FAIL (1)                           | red on both
 TERRAINMATCH  | -                                  | -                                  | 
 WATERRAMP     | -                                  | -                                  | 
 ASSETS        | -                                  | -                                  | 
