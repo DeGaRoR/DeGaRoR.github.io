@@ -65,8 +65,10 @@ DMGSETTLE FAIL
       FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
       FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
       FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
-DMGWALL PENDING
+DMGWALL FAIL
+      FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+      FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
 HITBOX PENDING
 PARKED PENDING
-list2 totals: PASS 0, FAIL 1, NO VERDICT 0, PENDING 3
+list2 totals: PASS 0, FAIL 2, NO VERDICT 0, PENDING 2
 
