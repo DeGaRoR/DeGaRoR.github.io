@@ -1,0 +1,49 @@
+planes-cabin-1-a2 on 0c01992e5 (claude/planes-cabin-1, the newer tip): PASS 12 / FAIL 9 / NO VERDICT 0 of 21; red: JOINPARITY,DESIGNCHECK,REALBAND,STOL,TAKEOFF,HITBOX,ARCHETYPES,UNIFY,DERIVED
+verdicts only from a gate's own "GATE <ID>: PASS/FAIL" line; a timeout, crash, kill or missing GATE line is NO VERDICT; each gate's full section is in gates/<GATE>.log (run.log holds all)
+
+GEN: PASS
+SPECFIX: PASS
+JOIN: PASS
+JOINPARITY: FAIL  (GATE JOINPARITY: 3 FAIL)
+    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+DESIGN: PASS
+DESIGNCHECK: FAIL  (GATE DESIGNCHECK: FAIL)
+    FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+WEIGHT: PASS
+REALBAND: FAIL  (GATE REALBAND: FAIL)
+    FAIL dc3r moved, the core changed (0bca9472bddfc877 -> 4169969a7a83806d): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63676
+    FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+    FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+STOL: FAIL  (GATE STOL: FAIL)
+    FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 def fly draw, caravan def fly draw, spitfire def fly draw, vtail def fly draw, da62 def fly draw, twinBush def fly draw, beaver def fly draw
+    FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing DIFFERS, design check + sheet DIFFERS (pass Vref 114.04 km/h, Vs0 87.72, TO 210 m)
+TAKEOFF: FAIL  (GATE TAKEOFF: FAIL)
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+HITBOX: FAIL  (GATE HITBOX: FAIL)
+    FAIL arch:cub e: the spec shape costs less than the raster it replaces  (102 ms against 89 ms (walk + 0.5 m raster, 181416 tris); 25.4 KB against 5.4 KB)
+    FAIL arch:jodel e: the spec shape costs less than the raster it replaces  (243 ms against 88 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
+ARCHETYPES: FAIL  ([0/4] GATE ARCHETYPES: PASS | [1/4] GATE ARCHETYPES: PASS | [2/4] GATE ARCHETYPES: FAIL (3) | [3/4] GATE ARCHETYPES: FAIL (1))
+    FAIL   Caravan-alike: the circuit completes — null
+    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+    FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+    FAIL   LS4-alike: the circuit completes — capsized
+UNIFY: FAIL  ([0/4] GATE UNIFY: FAIL | [1/4] GATE UNIFY: FAIL | [2/4] GATE UNIFY: FAIL | [3/4] GATE UNIFY: FAIL)
+    FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+    FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+    FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+    FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+CARDS: PASS
+PLANELISTS: PASS
+DERIVED: FAIL  ([0/18] GATE DERIVED: PASS | [1/18] GATE DERIVED: PASS | [2/18] GATE DERIVED: PASS | [3/18] GATE DERIVED: PASS | [4/18] GATE DERIVED: PASS | [5/18] GATE DERIVED: PASS | [6/18] GATE DERIVED: PASS | [7/18] GATE DERIVED: PASS | [8/18] GATE DERIVED: PASS | [9/18] GATE DERIVED: PASS | [10/18] GATE DERIVED: PASS | [11/18] GATE DERIVED: PASS | [12/18] GATE DERIVED: PASS | [13/18] GATE DERIVED: PASS | [14/18] GATE DERIVED: PASS | [15/18] GATE DERIVED: PASS | [16/18] GATE DERIVED: PASS | [17/18] GATE DERIVED: FAIL)
+    FAIL list:106 Spitfire (WIP)
+WINGROWS: PASS
+UISMOKE: PASS
+BOATLAB: PASS
+BUILT: PASS
+COMMITHYGIENE: PASS
+
+THE RED GATES HERE AGAINST MASTER 6167a7873 (planes-cabin-1-m), BY NAME (numbers as #): rows on both / only on the branch / only on master
+  master side not run yet

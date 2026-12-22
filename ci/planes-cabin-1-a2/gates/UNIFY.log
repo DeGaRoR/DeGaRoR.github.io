@@ -1,0 +1,268 @@
+=== UNIFY ===
+--- shard 0/4 (774.3 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.0 m off, sink 1.79, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (316.4 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.0 m off, sink 0.40, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.3 m off, sink 0.37, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: FAIL
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (185.8 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.27, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (197.6 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 3.6 m off, sink 1.69, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+(exit code 1)
+[run_gates] 15/47 jobs done · running HITBOX 26 s, DESIGNCHECK 2 s
+[run_gates] 15/47 jobs done · running HITBOX 56 s, DESIGNCHECK 32 s
+[run_gates] 15/47 jobs done · running HITBOX 86 s, DESIGNCHECK 62 s
+[run_gates] 15/47 jobs done · running HITBOX 116 s, DESIGNCHECK 92 s
+[run_gates] 15/47 jobs done · running HITBOX 146 s, DESIGNCHECK 122 s
+[run_gates] 16/47 jobs done · running HITBOX 176 s, DERIVED/0 29 s
+[run_gates] 16/47 jobs done · running HITBOX 206 s, DERIVED/0 59 s
+[run_gates] 16/47 jobs done · running HITBOX 236 s, DERIVED/0 89 s
+[run_gates] 16/47 jobs done · running HITBOX 266 s, DERIVED/0 119 s
+[run_gates] 16/47 jobs done · running HITBOX 296 s, DERIVED/0 149 s
+[run_gates] 17/47 jobs done · running DERIVED/0 179 s, DERIVED/1 2 s
+[run_gates] 17/47 jobs done · running DERIVED/0 209 s, DERIVED/1 32 s
+[run_gates] 17/47 jobs done · running DERIVED/0 239 s, DERIVED/1 62 s
+[run_gates] 17/47 jobs done · running DERIVED/0 269 s, DERIVED/1 92 s
+[run_gates] 17/47 jobs done · running DERIVED/0 299 s, DERIVED/1 122 s
+[run_gates] 17/47 jobs done · running DERIVED/0 329 s, DERIVED/1 152 s
+[run_gates] 17/47 jobs done · running DERIVED/0 359 s, DERIVED/1 182 s
+[run_gates] 17/47 jobs done · running DERIVED/0 390 s, DERIVED/1 212 s
+[run_gates] 17/47 jobs done · running DERIVED/0 420 s, DERIVED/1 242 s
+[run_gates] 17/47 jobs done · running DERIVED/0 450 s, DERIVED/1 272 s
+[run_gates] 17/47 jobs done · running DERIVED/0 480 s, DERIVED/1 302 s
+[run_gates] 17/47 jobs done · running DERIVED/0 510 s, DERIVED/1 332 s
+[run_gates] 17/47 jobs done · running DERIVED/0 540 s, DERIVED/1 362 s
+[run_gates] 17/47 jobs done · running DERIVED/0 570 s, DERIVED/1 392 s
+[run_gates] 17/47 jobs done · running DERIVED/0 600 s, DERIVED/1 422 s
+[run_gates] 17/47 jobs done · running DERIVED/0 630 s, DERIVED/1 452 s
+[run_gates] 17/47 jobs done · running DERIVED/0 660 s, DERIVED/1 482 s
+[run_gates] 17/47 jobs done · running DERIVED/0 690 s, DERIVED/1 513 s
+[run_gates] 17/47 jobs done · running DERIVED/0 720 s, DERIVED/1 543 s
+[run_gates] 18/47 jobs done · running DERIVED/1 573 s, DERIVED/2 17 s
+[run_gates] 18/47 jobs done · running DERIVED/1 603 s, DERIVED/2 47 s
+[run_gates] 18/47 jobs done · running DERIVED/1 633 s, DERIVED/2 77 s
+[run_gates] 19/47 jobs done · running DERIVED/2 107 s, DERIVED/3 18 s
+[run_gates] 19/47 jobs done · running DERIVED/2 137 s, DERIVED/3 48 s
+[run_gates] 19/47 jobs done · running DERIVED/2 167 s, DERIVED/3 78 s
+[run_gates] 19/47 jobs done · running DERIVED/2 197 s, DERIVED/3 108 s
+[run_gates] 19/47 jobs done · running DERIVED/2 227 s, DERIVED/3 138 s
+[run_gates] 19/47 jobs done · running DERIVED/2 257 s, DERIVED/3 168 s
+[run_gates] 19/47 jobs done · running DERIVED/2 287 s, DERIVED/3 198 s
+[run_gates] 19/47 jobs done · running DERIVED/2 317 s, DERIVED/3 228 s
+[run_gates] 19/47 jobs done · running DERIVED/2 347 s, DERIVED/3 258 s
+[run_gates] 19/47 jobs done · running DERIVED/2 377 s, DERIVED/3 288 s
+[run_gates] 19/47 jobs done · running DERIVED/2 407 s, DERIVED/3 318 s
+[run_gates] 19/47 jobs done · running DERIVED/2 437 s, DERIVED/3 348 s
+[run_gates] 19/47 jobs done · running DERIVED/2 467 s, DERIVED/3 378 s
+[run_gates] 19/47 jobs done · running DERIVED/2 497 s, DERIVED/3 408 s
+[run_gates] 19/47 jobs done · running DERIVED/2 527 s, DERIVED/3 438 s
+[run_gates] 19/47 jobs done · running DERIVED/2 557 s, DERIVED/3 469 s
+[run_gates] 19/47 jobs done · running DERIVED/2 587 s, DERIVED/3 499 s
+[run_gates] 19/47 jobs done · running DERIVED/2 617 s, DERIVED/3 529 s
+[run_gates] 19/47 jobs done · running DERIVED/2 647 s, DERIVED/3 559 s
+[run_gates] 19/47 jobs done · running DERIVED/2 677 s, DERIVED/3 589 s
+[run_gates] 20/47 jobs done · running DERIVED/2 707 s, DERIVED/4 21 s
+[run_gates] 20/47 jobs done · running DERIVED/2 737 s, DERIVED/4 51 s
+[run_gates] 21/47 jobs done · running DERIVED/4 81 s, DERIVED/5 26 s
+[run_gates] 21/47 jobs done · running DERIVED/4 111 s, DERIVED/5 56 s
+[run_gates] 21/47 jobs done · running DERIVED/4 141 s, DERIVED/5 86 s
+[run_gates] 21/47 jobs done · running DERIVED/4 171 s, DERIVED/5 116 s
+[run_gates] 21/47 jobs done · running DERIVED/4 201 s, DERIVED/5 146 s
+[run_gates] 21/47 jobs done · running DERIVED/4 231 s, DERIVED/5 176 s
+[run_gates] 21/47 jobs done · running DERIVED/4 261 s, DERIVED/5 206 s
+[run_gates] 21/47 jobs done · running DERIVED/4 291 s, DERIVED/5 236 s
+[run_gates] 21/47 jobs done · running DERIVED/4 321 s, DERIVED/5 266 s
+[run_gates] 21/47 jobs done · running DERIVED/4 351 s, DERIVED/5 296 s
+[run_gates] 21/47 jobs done · running DERIVED/4 381 s, DERIVED/5 326 s
+[run_gates] 21/47 jobs done · running DERIVED/4 411 s, DERIVED/5 356 s
+[run_gates] 21/47 jobs done · running DERIVED/4 441 s, DERIVED/5 387 s
+[run_gates] 21/47 jobs done · running DERIVED/4 471 s, DERIVED/5 417 s
+[run_gates] 21/47 jobs done · running DERIVED/4 502 s, DERIVED/5 447 s
+[run_gates] 21/47 jobs done · running DERIVED/4 532 s, DERIVED/5 477 s
+[run_gates] 21/47 jobs done · running DERIVED/4 562 s, DERIVED/5 507 s
+[run_gates] 21/47 jobs done · running DERIVED/4 592 s, DERIVED/5 537 s
+[run_gates] 21/47 jobs done · running DERIVED/4 622 s, DERIVED/5 567 s
+[run_gates] 21/47 jobs done · running DERIVED/4 652 s, DERIVED/5 597 s
+[run_gates] 21/47 jobs done · running DERIVED/4 682 s, DERIVED/5 627 s
+[run_gates] 22/47 jobs done · running DERIVED/4 712 s, DERIVED/6 23 s
+[run_gates] 22/47 jobs done · running DERIVED/4 742 s, DERIVED/6 53 s
+[run_gates] 22/47 jobs done · running DERIVED/4 772 s, DERIVED/6 83 s
+[run_gates] 23/47 jobs done · running DERIVED/6 113 s, DERIVED/7 18 s
+[run_gates] 23/47 jobs done · running DERIVED/6 143 s, DERIVED/7 48 s
+[run_gates] 23/47 jobs done · running DERIVED/6 173 s, DERIVED/7 78 s
+[run_gates] 23/47 jobs done · running DERIVED/6 203 s, DERIVED/7 108 s
+[run_gates] 23/47 jobs done · running DERIVED/6 233 s, DERIVED/7 138 s
+[run_gates] 23/47 jobs done · running DERIVED/6 263 s, DERIVED/7 168 s
+[run_gates] 23/47 jobs done · running DERIVED/6 293 s, DERIVED/7 198 s
+[run_gates] 23/47 jobs done · running DERIVED/6 323 s, DERIVED/7 228 s
+[run_gates] 23/47 jobs done · running DERIVED/6 353 s, DERIVED/7 258 s
+[run_gates] 23/47 jobs done · running DERIVED/6 383 s, DERIVED/7 288 s
+[run_gates] 23/47 jobs done · running DERIVED/6 413 s, DERIVED/7 318 s
+[run_gates] 23/47 jobs done · running DERIVED/6 443 s, DERIVED/7 348 s
+[run_gates] 23/47 jobs done · running DERIVED/6 473 s, DERIVED/7 378 s
+[run_gates] 23/47 jobs done · running DERIVED/6 503 s, DERIVED/7 408 s
+[run_gates] 23/47 jobs done · running DERIVED/6 533 s, DERIVED/7 438 s
+[run_gates] 23/47 jobs done · running DERIVED/6 563 s, DERIVED/7 468 s
+[run_gates] 23/47 jobs done · running DERIVED/6 593 s, DERIVED/7 498 s
+[run_gates] 24/47 jobs done · running DERIVED/6 623 s, DERIVED/8 15 s
+[run_gates] 24/47 jobs done · running DERIVED/6 653 s, DERIVED/8 45 s
+[run_gates] 24/47 jobs done · running DERIVED/6 683 s, DERIVED/8 75 s
+[run_gates] 24/47 jobs done · running DERIVED/6 713 s, DERIVED/8 105 s
+[run_gates] 24/47 jobs done · running DERIVED/6 743 s, DERIVED/8 135 s
+[run_gates] 24/47 jobs done · running DERIVED/6 773 s, DERIVED/8 165 s
+[run_gates] 24/47 jobs done · running DERIVED/6 803 s, DERIVED/8 195 s
+[run_gates] 24/47 jobs done · running DERIVED/6 833 s, DERIVED/8 225 s
+[run_gates] 24/47 jobs done · running DERIVED/6 863 s, DERIVED/8 255 s
+[run_gates] 24/47 jobs done · running DERIVED/6 893 s, DERIVED/8 285 s
+[run_gates] 24/47 jobs done · running DERIVED/6 923 s, DERIVED/8 315 s
+[run_gates] 24/47 jobs done · running DERIVED/6 953 s, DERIVED/8 345 s
+[run_gates] 24/47 jobs done · running DERIVED/6 983 s, DERIVED/8 375 s
+[run_gates] 24/47 jobs done · running DERIVED/6 1013 s, DERIVED/8 405 s
+[run_gates] 24/47 jobs done · running DERIVED/6 1043 s, DERIVED/8 435 s
+[run_gates] 24/47 jobs done · running DERIVED/6 1074 s, DERIVED/8 465 s
+[run_gates] 24/47 jobs done · running DERIVED/6 1104 s, DERIVED/8 495 s
+[run_gates] 25/47 jobs done · running DERIVED/8 525 s, DERIVED/9 12 s
+[run_gates] 25/47 jobs done · running DERIVED/8 555 s, DERIVED/9 42 s
+[run_gates] 25/47 jobs done · running DERIVED/8 585 s, DERIVED/9 72 s
+[run_gates] 25/47 jobs done · running DERIVED/8 615 s, DERIVED/9 102 s
+[run_gates] 25/47 jobs done · running DERIVED/8 645 s, DERIVED/9 132 s
+[run_gates] 25/47 jobs done · running DERIVED/8 675 s, DERIVED/9 162 s
+[run_gates] 25/47 jobs done · running DERIVED/8 705 s, DERIVED/9 192 s
+[run_gates] 25/47 jobs done · running DERIVED/8 735 s, DERIVED/9 223 s
+[run_gates] 25/47 jobs done · running DERIVED/8 765 s, DERIVED/9 253 s
+[run_gates] 25/47 jobs done · running DERIVED/8 795 s, DERIVED/9 283 s
+[run_gates] 25/47 jobs done · running DERIVED/8 825 s, DERIVED/9 313 s
+[run_gates] 25/47 jobs done · running DERIVED/8 855 s, DERIVED/9 343 s
+[run_gates] 25/47 jobs done · running DERIVED/8 885 s, DERIVED/9 373 s
+[run_gates] 25/47 jobs done · running DERIVED/8 915 s, DERIVED/9 403 s
+[run_gates] 25/47 jobs done · running DERIVED/8 945 s, DERIVED/9 433 s
+[run_gates] 25/47 jobs done · running DERIVED/8 975 s, DERIVED/9 463 s
+[run_gates] 25/47 jobs done · running DERIVED/8 1005 s, DERIVED/9 493 s
+[run_gates] 26/47 jobs done · running DERIVED/8 1035 s, DERIVED/10 5 s
+[run_gates] 26/47 jobs done · running DERIVED/8 1066 s, DERIVED/10 35 s
+[run_gates] 26/47 jobs done · running DERIVED/8 1096 s, DERIVED/10 65 s
+[run_gates] 26/47 jobs done · running DERIVED/8 1126 s, DERIVED/10 95 s
+[run_gates] 26/47 jobs done · running DERIVED/8 1156 s, DERIVED/10 125 s
+[run_gates] 26/47 jobs done · running DERIVED/8 1186 s, DERIVED/10 155 s
+[run_gates] 26/47 jobs done · running DERIVED/8 1216 s, DERIVED/10 185 s
+[run_gates] 26/47 jobs done · running DERIVED/8 1246 s, DERIVED/10 215 s
+[run_gates] 26/47 jobs done · running DERIVED/8 1276 s, DERIVED/10 245 s
+[run_gates] 26/47 jobs done · running DERIVED/8 1306 s, DERIVED/10 275 s
+[run_gates] 26/47 jobs done · running DERIVED/8 1336 s, DERIVED/10 305 s
+[run_gates] 26/47 jobs done · running DERIVED/8 1366 s, DERIVED/10 335 s
+[run_gates] 26/47 jobs done · running DERIVED/8 1396 s, DERIVED/10 365 s
+[run_gates] 26/47 jobs done · running DERIVED/8 1426 s, DERIVED/10 395 s
+[run_gates] 26/47 jobs done · running DERIVED/8 1456 s, DERIVED/10 425 s
+[run_gates] 26/47 jobs done · running DERIVED/8 1486 s, DERIVED/10 456 s
+[run_gates] 26/47 jobs done · running DERIVED/8 1516 s, DERIVED/10 486 s
+[run_gates] 26/47 jobs done · running DERIVED/8 1546 s, DERIVED/10 516 s
+[run_gates] 27/47 jobs done · running DERIVED/8 1576 s, DERIVED/11 17 s
+[run_gates] 28/47 jobs done · running DERIVED/11 47 s, DERIVED/12 23 s
+[run_gates] 28/47 jobs done · running DERIVED/11 77 s, DERIVED/12 53 s
+[run_gates] 28/47 jobs done · running DERIVED/11 107 s, DERIVED/12 83 s
+[run_gates] 28/47 jobs done · running DERIVED/11 137 s, DERIVED/12 113 s
+[run_gates] 28/47 jobs done · running DERIVED/11 167 s, DERIVED/12 143 s
+[run_gates] 28/47 jobs done · running DERIVED/11 197 s, DERIVED/12 173 s
+[run_gates] 28/47 jobs done · running DERIVED/11 227 s, DERIVED/12 203 s
+[run_gates] 28/47 jobs done · running DERIVED/11 257 s, DERIVED/12 233 s
+[run_gates] 28/47 jobs done · running DERIVED/11 287 s, DERIVED/12 263 s
+[run_gates] 28/47 jobs done · running DERIVED/11 317 s, DERIVED/12 293 s
+[run_gates] 28/47 jobs done · running DERIVED/11 347 s, DERIVED/12 323 s
+[run_gates] 28/47 jobs done · running DERIVED/11 377 s, DERIVED/12 353 s
+[run_gates] 28/47 jobs done · running DERIVED/11 407 s, DERIVED/12 383 s
+[run_gates] 28/47 jobs done · running DERIVED/11 437 s, DERIVED/12 413 s
+[run_gates] 28/47 jobs done · running DERIVED/11 467 s, DERIVED/12 443 s
+[run_gates] 28/47 jobs done · running DERIVED/11 497 s, DERIVED/12 473 s
+[run_gates] 28/47 jobs done · running DERIVED/11 527 s, DERIVED/12 503 s
+[run_gates] 28/47 jobs done · running DERIVED/11 557 s, DERIVED/12 533 s
+[run_gates] 28/47 jobs done · running DERIVED/11 587 s, DERIVED/12 563 s
+[run_gates] 29/47 jobs done · running DERIVED/12 593 s, DERIVED/13 19 s
+[run_gates] 29/47 jobs done · running DERIVED/12 623 s, DERIVED/13 49 s
+[run_gates] 29/47 jobs done · running DERIVED/12 653 s, DERIVED/13 79 s
+[run_gates] 29/47 jobs done · running DERIVED/12 683 s, DERIVED/13 109 s
+[run_gates] 29/47 jobs done · running DERIVED/12 713 s, DERIVED/13 139 s
+[run_gates] 30/47 jobs done · running DERIVED/13 169 s, DERIVED/14 23 s
+[run_gates] 30/47 jobs done · running DERIVED/13 199 s, DERIVED/14 53 s
+[run_gates] 30/47 jobs done · running DERIVED/13 229 s, DERIVED/14 83 s
+[run_gates] 30/47 jobs done · running DERIVED/13 259 s, DERIVED/14 113 s
+[run_gates] 30/47 jobs done · running DERIVED/13 289 s, DERIVED/14 143 s
+[run_gates] 30/47 jobs done · running DERIVED/13 319 s, DERIVED/14 173 s
+[run_gates] 30/47 jobs done · running DERIVED/13 349 s, DERIVED/14 203 s
+[run_gates] 30/47 jobs done · running DERIVED/13 379 s, DERIVED/14 233 s
+[run_gates] 30/47 jobs done · running DERIVED/13 409 s, DERIVED/14 263 s
+[run_gates] 30/47 jobs done · running DERIVED/13 439 s, DERIVED/14 293 s
+[run_gates] 30/47 jobs done · running DERIVED/13 469 s, DERIVED/14 323 s
+[run_gates] 30/47 jobs done · running DERIVED/13 499 s, DERIVED/14 353 s
+[run_gates] 30/47 jobs done · running DERIVED/13 529 s, DERIVED/14 383 s
+[run_gates] 30/47 jobs done · running DERIVED/13 559 s, DERIVED/14 413 s
+[run_gates] 31/47 jobs done · running DERIVED/14 443 s, DERIVED/15 22 s
+[run_gates] 31/47 jobs done · running DERIVED/14 473 s, DERIVED/15 52 s
+[run_gates] 31/47 jobs done · running DERIVED/14 503 s, DERIVED/15 82 s
+[run_gates] 31/47 jobs done · running DERIVED/14 533 s, DERIVED/15 113 s
+[run_gates] 31/47 jobs done · running DERIVED/14 563 s, DERIVED/15 143 s
+[run_gates] 31/47 jobs done · running DERIVED/14 593 s, DERIVED/15 173 s
+[run_gates] 31/47 jobs done · running DERIVED/14 623 s, DERIVED/15 203 s
+[run_gates] 31/47 jobs done · running DERIVED/14 653 s, DERIVED/15 233 s
+[run_gates] 31/47 jobs done · running DERIVED/14 683 s, DERIVED/15 263 s
+[run_gates] 31/47 jobs done · running DERIVED/14 713 s, DERIVED/15 293 s
+[run_gates] 31/47 jobs done · running DERIVED/14 743 s, DERIVED/15 323 s
+[run_gates] 31/47 jobs done · running DERIVED/14 773 s, DERIVED/15 353 s
+[run_gates] 31/47 jobs done · running DERIVED/14 803 s, DERIVED/15 383 s
+[run_gates] 31/47 jobs done · running DERIVED/14 833 s, DERIVED/15 413 s
+[run_gates] 31/47 jobs done · running DERIVED/14 863 s, DERIVED/15 443 s
+[run_gates] 32/47 jobs done · running DERIVED/15 473 s, DERIVED/16 28 s
+[run_gates] 32/47 jobs done · running DERIVED/15 503 s, DERIVED/16 58 s
+[run_gates] 33/47 jobs done · running DERIVED/16 88 s, DERIVED/17 1 s
+[run_gates] 33/47 jobs done · running DERIVED/16 118 s, DERIVED/17 31 s
+[run_gates] 33/47 jobs done · running DERIVED/16 148 s, DERIVED/17 61 s
+[run_gates] 33/47 jobs done · running DERIVED/16 178 s, DERIVED/17 91 s
+[run_gates] 33/47 jobs done · running DERIVED/16 208 s, DERIVED/17 121 s
+[run_gates] 33/47 jobs done · running DERIVED/16 238 s, DERIVED/17 152 s
+[run_gates] 33/47 jobs done · running DERIVED/16 268 s, DERIVED/17 182 s
+[run_gates] 33/47 jobs done · running DERIVED/16 298 s, DERIVED/17 212 s
+[run_gates] 33/47 jobs done · running DERIVED/16 328 s, DERIVED/17 242 s
+[run_gates] 33/47 jobs done · running DERIVED/16 358 s, DERIVED/17 272 s
+[run_gates] 33/47 jobs done · running DERIVED/16 389 s, DERIVED/17 302 s
+[run_gates] 33/47 jobs done · running DERIVED/16 419 s, DERIVED/17 332 s
+[run_gates] 33/47 jobs done · running DERIVED/16 449 s, DERIVED/17 362 s
+[run_gates] 34/47 jobs done · running DERIVED/17 392 s, WEIGHT 24 s
