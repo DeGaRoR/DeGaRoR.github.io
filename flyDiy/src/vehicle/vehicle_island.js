@@ -262,7 +262,7 @@ const VI_CAR_PLACES = [
   { id: 'car:cannery', site: 's7', name: 'the cannery at Cannery Runway' },
 ];
 // (WS-534, the user 22 Dec: "we'll place areas of type car park that will act as the point to reach for the car. Maybe you can
-// already use this principle") THE CAR PARKS: every area of the record whose marks say 'parking' is a destination - 'P <where>'
+// already use this principle") THE CAR PARKS: every car-park zone of the record (props.zone.type 'car_park', * World's WS-541; or an area marked 'parking' with no zone) is a destination - 'P <where>'
 // - the parking/taxiway update's own principle: a car park drawn on the map is a place a car can go. Areas within 150 m of
 // each other are one car park (the largest the lot driven into). Its name: the area's own (name / props.name), else what is
 // beside it - a ferry within 250 m ('the ferry dock'), else the nearest named site within 250 m - else 'car park'. A lot: its
@@ -273,14 +273,18 @@ function viCarParks(rec) {
   const L = (rec && rec.layers) || {}, out = [];
   const lots = [];
   for (const a of L.areas || []) {
-    const pr = a.props || {}; if (!pr.marks || pr.marks.kind !== 'parking') continue;
+    // (WS-541, * World's ZONES, agreed 23 Dec: props.zone.type 'car_park'; an area marked 'parking' with no zone reads as one -
+    //  the zones loader's own fallback until zonesOf lands in core)
+    const pr = a.props || {}, zt = pr.zone && pr.zone.type;
+    if (!(zt === 'car_park' || (!pr.zone && pr.marks && pr.marks.kind === 'parking'))) continue;
     let c, hw, hd, yaw = 0;
-    if (a.rect && a.rect.c) { c = [a.rect.c[0] ?? a.rect.c.x, a.rect.c[1] ?? a.rect.c.z]; hw = a.rect.hw; hd = a.rect.hd; yaw = a.rect.yaw || 0; }
+    if (a.round && a.round.c && a.round.r > 0) { c = [a.round.c[0] ?? a.round.c.x, a.round.c[1] ?? a.round.c.z]; hw = hd = a.round.r / Math.SQRT2; }
+    else if (a.rect && a.rect.c) { c = [a.rect.c[0] ?? a.rect.c.x, a.rect.c[1] ?? a.rect.c.z]; hw = a.rect.hw; hd = a.rect.hd; yaw = a.rect.yaw || 0; }
     else if (Array.isArray(a.poly) && a.poly.length >= 3) {
       const P = a.poly.map(q => [q[0] ?? q.x, q[1] ?? q.z]); c = [P.reduce((s, q) => s + q[0], 0) / P.length, P.reduce((s, q) => s + q[1], 0) / P.length];
       hw = (Math.max(...P.map(q => q[0])) - Math.min(...P.map(q => q[0]))) / 2; hd = (Math.max(...P.map(q => q[1])) - Math.min(...P.map(q => q[1]))) / 2;
     } else continue;
-    lots.push({ id: a.id, name: (typeof a.name === 'string' && a.name.trim()) || (typeof pr.name === 'string' && pr.name.trim()) || null, c, hw, hd, yaw, area: hw * hd });
+    lots.push({ id: a.id, name: (typeof a.name === 'string' && a.name.trim()) || (typeof pr.name === 'string' && pr.name.trim()) || null, c, hw, hd, yaw, area: hw * hd, spots: Array.isArray(pr.zone && pr.zone.spots) ? pr.zone.spots : null });
   }
   const used = new Set();
   for (const A of lots.slice().sort((p, q) => q.area - p.area)) {
