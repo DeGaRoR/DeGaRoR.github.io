@@ -1,0 +1,13 @@
+job: deform-w4-fincut step (2), card side gate battery (WORKER-4 helper 12, job 4)
+card: claude/deform-fincut-wip 6b09a3e9bd3b159197f7f497ae8cf26b5481cc7b (parent 5a5265bc)
+git rev-parse HEAD (fresh detached worktree): 6b09a3e9bd3b159197f7f497ae8cf26b5481cc7b
+build: cd flyDiy && node tools/build.js -> exit 0 (build 18bef80700c7); nothing committed in the checkout
+command (from flyDiy/), run DETACHED via setsid nohup <script> < /dev/null:
+  node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGCLUSTERS,DMGCERT,DMGCOMPOSITE,TREECRASH,TREEHIT,DMGSETTLE,DMGLOOK,DMGWRECK,DMGNOSEOVER,DMGGEAR,DMGSCAR,OBSTACLE > gates.log 2>&1
+  (the job sent "2>&1 > gates.log", which leaves stderr out of the file; I wrote "> gates.log 2>&1" so that gates.log also holds stderr)
+run_gates exit code: 1 (last line: "BATTERY: FAIL — never deliver red."; run_gates' wall time 4340.1 s)
+UTC start (build): 2026-12-22T19:58:11Z
+UTC start (gates): 2026-12-22T19:58:14Z
+UTC end: 2026-12-22T21:10:34Z
+nproc: 4
+node -v: v22.24.0

@@ -1,0 +1,89 @@
+card on 6b09a3e9b: PASS 4 / FAIL 8 / NO VERDICT 0 of 12 gates
+
+Card claude/deform-fincut-wip 6b09a3e9bd3b159197f7f497ae8cf26b5481cc7b, node only.
+PASS: TREEHIT, DMGCERT, DMGNOSEOVER, DMGCOMPOSITE. FAIL: TREECRASH (shards 1 and 2), DMGGEAR, DMGCLUSTERS, DMGSETTLE, DMGWRECK, DMGLOOK, DMGSCAR, OBSTACLE.
+
+Verdict lines (each gate's own GATE line in gates.log; TREECRASH has 3 shards, each with its own line):
+GATE TREEHIT: PASS
+--- shard 0/3 (381.2 s) ---
+GATE TREECRASH: PASS
+--- shard 1/3 (248.5 s) ---
+GATE TREECRASH: FAIL
+--- shard 2/3 (520.0 s) ---
+GATE TREECRASH: FAIL
+GATE DMGCERT: PASS
+GATE DMGGEAR: FAIL
+GATE DMGCLUSTERS: FAIL
+GATE DMGSETTLE: FAIL
+GATE DMGNOSEOVER: PASS
+GATE DMGWRECK: FAIL
+GATE DMGLOOK: FAIL
+GATE DMGCOMPOSITE: PASS
+GATE DMGSCAR (310 s, 3 builds, the certificate stamped)
+GATE DMGSCAR: FAIL (2 of 111)
+GATE OBSTACLE: FAIL
+
+FAIL rows, word for word, under their gate. A [bracket] holds the heading(s) above the row in gates.log (plane / section); the TREECRASH ensemble rows name their own plane:
+
+TREECRASH: --- shard 1/3 (248.5 s) ---
+[7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)]
+  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
+  FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48214.1)
+  21/23 checks
+
+TREECRASH: --- shard 2/3 (520.0 s) ---
+[Super Petrel (a 96 s, c 395 s, b 115 s): / 2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)]
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+[7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)]
+  FAIL  jodel/trunk0 against the reference: broken MOVED p 0.000, pieces MOVED p 0.001, work p 0.720, mountOff p 1.000, cowlOff p 1.000 - broken median 147.5 -> 133.5 (pooled p10-p90 spread 15.5); pieces median 8 -> 7 (pooled p10-p90 spread 2.5)
+  24/26 checks
+
+DMGGEAR:
+[twin floatplane: / 2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)]
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+[Super Petrel: / 2. the headroom (the worst member over its certified yield; ordinary operations at most 2/3)]
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+[Super Petrel: / 3. §7.4's gear rows]
+  FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:strut, wing1R:interplane; a wing member broke
+  80/86 checks
+
+DMGCLUSTERS:
+[Jodel: / 4. the parts come off cleanly]
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 2.62 s (2.38 kN.m bending, -0.03 torque; limits 12.83 / 15.03 / 15.59), 16 members broken (fin:attach, 0 others), the part rigid to 1.7 mm and 2.19 m off; clusters now SHELL:22, FIN:13; the mode its geometry predicts bend (shares per unit side load: bend 4.299e-5, twist 9.148e-6, twist/bend 0.213)
+[metal Cessna: / 4. the parts come off cleanly]
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 0.72 s (0.71 kN.m bending, -0.34 torque; limits 10.16 / 12.98 / 12.08), 16 members broken (fin:attach, 0 others), the part rigid to 0.1 mm and 2.45 m off; clusters now SHELL:22, FIN:17; the mode its geometry predicts bend (shares per unit side load: bend 8.159e-5, twist 1.209e-5, twist/bend 0.148)
+  94/96 checks
+
+DMGSETTLE:
+[metal Cessna:]
+  FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+51 checks, 1 failed
+
+DMGWRECK:
+[Jodel:]
+  FAIL  the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 6.7 cm of the 60 fps rest
+  152/153 checks
+
+DMGLOOK:
+FAIL cub trunk-0 (7 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 5.36 ms over 26 events (measure 2.2 ms once); stations {"whole":3,"unparted":6,"station":57}
+FAIL metal trunk-2.5 (7 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 6.13 ms over 9 events (measure 0.2 ms once); stations {"whole":10,"unparted":4,"station":13}
+
+DMGSCAR:
+[the metal Cessna:]
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  109/111 checks
+
+OBSTACLE:
+[4. the solver stops at a wall]
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+51 checks, 1 failed
+
+FIN in flown cases: every line of the DMGCERT, DMGCOMPOSITE and DMGWRECK sections of gates.log that names FIN (grep -n FIN)
+  DMGCERT (gates.log lines 241-244): none
+  DMGCOMPOSITE (lines 941-944): none
+  DMGWRECK (lines 615-896): none
+  Note: run without --verbose, a PASSING gate prints only its summary, so DMGCERT shows 3 lines and DMGCOMPOSITE 2 lines plus its GATE line. DMGWRECK failed and prints in full, and it has no line naming FIN (or the word fin in any case).
