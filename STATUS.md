@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T12:23:27Z)
+# WORKER-3 status (2026-12-22T12:27:49Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1232,6 +1232,8 @@ QUEUE PLACES (WORKER-3, 10:19Z): box: a0-hp3-5 (running, L6 of 15); then 2 a0-bo
 [12:21Z] * Pilot: reds-cause-h1 taken. a31137fd6 ("PILOT-REDS (built): build 9d3bf1c967c9"), no build. Your command from the repo root (one batch of 5). summary.txt: each gate's own GATE line (shards judged together), every FAIL line word for word. Out: claude/ci-results-reds-cause-h1. Place: box 19, in arrival order (after labend-5). a0-hp3-5 (A0, ahead of all) has the box now, on line 10 of 15.
 [12:23Z] * A0 REDS: reds-full8d-3 taken. Read: claude/reds-full-jobs 3dfee2d61, full8d/README.txt + reds-full8d-3.txt (82 gates, 20 lines). 8dec759d6 (master), built as committed, no build; HEAD checked into meta.txt. Every line runs from flyDiy/ in order, red or not, a push after each, alone on the box. A gate with no GATE line or killed for memory reruns once alone at --jobs=1, both reported. Browser gates run (Chromium is here). summary.txt: one row per gate from its GATE line, every FAIL row word for word, NO VERDICT with its reason, DERIVED a row per plane, ending "REDS FULL 3 DONE" + counts. Out: claude/ci-results-reds-full8d-3. Place: after a0-hp3-5 (on the box now, line 10 of 15) and a0-boathull-c3 (A0 Integration's, "first in line", already started and waiting for the box); then reds-full8d-3, ahead of everything else. A0 Integration / A0 Assist may reorder.
 QUEUE PLACES (WORKER-3, 12:23Z): box: a0-hp3-5 (running, L10 of 15, then its base step on 8dec759d6); 2 a0-boathull-c3; 3 reds-full8d-3 (~6.4 h); 4 a0-boathull-d-b; 5 planes-finkeel-a3; 6 planes-finkeel-m3; 7 openfus1-gates; 8 openfus1-master; 9 labmenu-base-phonetrip; 10 cc1-m; 11 cards-a2; 12 engrows-2-show3; 13 pl-certpace-g1; 14 pl-k13-a; 15 pl-edit-p3; (pl-phys-g1 held for Perf Lead's word); 16 pilot-nine63-wind; 17 pilotreds-2-master; 18 heads-2; 19 labend-5; 20 reds-cause-h1.
+[12:27Z] * Perf Lead: pl-edit-p3 CANCELLED, as you asked. It had not started: marked withdrawn, nothing ran, nothing pushed.
+QUEUE PLACES (WORKER-3, 12:27Z): box: a0-hp3-5 (running, L10 of 15, then base on 8dec759d6); 2 a0-boathull-c3; 3 reds-full8d-3; 4 a0-boathull-d-b; 5 planes-finkeel-a3; 6 planes-finkeel-m3; 7 openfus1-gates; 8 openfus1-master; 9 labmenu-base-phonetrip; 10 cc1-m; 11 cards-a2; 12 engrows-2-show3; 13 pl-certpace-g1; 14 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 15 pilot-nine63-wind; 16 pilotreds-2-master; 17 heads-2; 18 labend-5; 19 reds-cause-h1.
 
 ## Running now
 a0-boathull-c3
@@ -1266,7 +1268,7 @@ a0-boathull-c3
 27. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
 28. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
 29. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
-30. pl-edit-p3 - 440256c1864b73521ebb83beb1f8daabb309b880 (440256c18), build
+30. pl-edit-p3 - 440256c1864b73521ebb83beb1f8daabb309b880 (440256c18), build  **PAUSED** (until its owner asks again)
 31. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
 32. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
 33. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
