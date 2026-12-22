@@ -1,19 +1,19 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T06:47:29Z (UTC)
+- updated: 2026-12-22T07:06:33Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY (all 5 allowed helper sessions in use running Livery jobs, per the user's "you may spawn new cloud sessions if required, up to 5 more")
 
 ## Running
-- cc-b (from A0 Integration, fbc5082ef, build): handed to the reused heads-1 helper (05:37Z), in 3 batches (ROUNDTRIP and CANDIDATES alone). BETA and GARAGEBUGS SKIPPED-BROWSER. (The b8801631d re-run amendment was replaced by cc-b2 and cancelled.) out: claude/ci-results-cc-b
-- deform-cert-b (from * Deform, c5fa383ed claude/deform-cert-wip, built uncommitted): 8 lines through run_gates_long.js, here, one after another. Started 03:22Z. Push after each line. Line 1 done 03:44Z: 5 PASS / 3 FAIL (SLOPE, DMGWRECK, BEAMSIMD); line 2 done 03:58Z; line 3 running. Browser gates DMGCERTCOST, PILOTPAGE, CARDS = SKIPPED-BROWSER.
+- deform-cert-b (from * Deform, c5fa383ed, built uncommitted, run_gates_long.js): lines 1-3 done here; line 4 finishing here; lines split at 07:2xZ: line 5 -> the reused heads-1 helper, line 6 -> the reused baron-1 helper, line 7 -> the reused P4 helper, line 8 (CERTPACE) here. Browser gates DMGCERTCOST, PILOTPAGE, CARDS = SKIPPED-BROWSER. out: claude/ci-results-deform-cert-b
 (All gates named in the three Livery jobs checked node-only: GARAGEIDS/ENGHEADS/JOINPARITY boot dev.html inside node via _page_node.js.)
 
 ## Queue (in order)
 - roster-cards (from * Livery, c2fcd2074): P1 on the reused Pilot helper (running, partials pushed); P4 DERIVED DONE (helper); P3 DONE 27 PASS / 9 FAIL (helper); P2 moved (05:45Z) to the reused garageids-2 helper (this box was too loaded; the local P2 run was stopped before any gate printed);  out: claude/ci-results-roster-cards (ci/roster-cards/P<n>/)
 
 ## Finished
+- cc-b (from A0 Integration, fbc5082ef, helper): 28 PASS / 6 FAIL / 2 SKIPPED-BROWSER (BETA, GARAGEBUGS). out: claude/ci-results-cc-b
 - cc-b2 (from A0 Integration, e91248dec, built): CARDCORPUS PASS, CARDFUZZ PASS, JOINPARITY FAIL (3: metal Cessna, twin floatplane mass rows, metal Cessna engine x). out: claude/ci-results-cc-b2
 - deform-wreckfps-t1 (URGENT, from * A0 REDS, 77b533fbb, built): GEARFALL, DMGWRECK, CLIP PASS; DMGSETTLE, DMGLOOK, DMGDAMP (4), MEDIA FAIL. out: claude/ci-results-deform-wreckfps-t1
 - deform-wreckfps-t1b (base 0c5de9a36): GEARFALL, CLIP PASS; DMGSETTLE, DMGWRECK, DMGLOOK, DMGDAMP (4), MEDIA FAIL. => DMGWRECK goes green with the fix (its 12-vs-60 fps row); the other reds are on both sides. Caution: DMGLOOK's 'c. the plan' rows carry ms timings (4 gate processes ran at once), so their difference by side is load-sensitive. out: claude/ci-results-deform-wreckfps-t1b
