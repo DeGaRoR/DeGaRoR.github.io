@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy (2 jobs)
-- updated: 2026-12-22T17:32:52Z (UTC)
+- state: busy
+- updated: 2026-12-22T17:50:46Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: stolfly-1 (from * Pilot; 585672f5b build + _stol_check.js --cub) AND reds-ws189-w-1 (aa41126d8 sweep)
-- last progress: 17:32Z p36-2 FINISHED; reds-tour-m-1 FINISHED; ws189: 10 sweep lines
+- running job: reds-ws189-w-1 (aa41126d8 sweep)
+- last progress: 17:50Z stolfly-1 FINISHED (STOL PASS); ws189: 19 of 22 sweep lines
 - queue: empty
 
 ## Finished jobs
@@ -26,6 +26,7 @@
 - reds-43m-1 (from * A0 REDS; ref 3fa6b906fa03, build 07606583ca07 exit 0): 9 PASS, 5 FAIL, 0 NO VERDICT. PASS: INSTANT, BOOTLIFT, MICRO, TOUR shards 2+3, ALTIPORT shard 3, HINGE, SIMWORKER-EDGES, COMMITHYGIENE. FAIL: TOUR shard 0 (1: Cub w2>HOME roll began 513.7 m), TOUR shard 1 (3: Cessna 172 w3>tw_ski crash), ALTIPORT shards 0 (1), 1 (2), 2 (3) - rows word for word in summary.txt. out: claude/ci-results-reds-43m-1 @ 20fe968af8fb
 - reds-tour-m-1 (from * A0 REDS; master 8dec759d6 as committed, TOUR --jobs=2): 1 PASS, 3 FAIL, 0 NO VERDICT. shard0 FAIL (2: 'the user's Cub: the game's flight - the game's day and the page's pilot' + 'Cub w2 > HOME roll began 513.7 m' - the latter also on reds-43m-1), shard1 FAIL (4: Cessna 172 'game's flight' row + the same 3 w3>tw_ski rows as reds-43m-1), shard2 FAIL (1: float Cessna 'game's flight' row), shard3 PASS. Rows word for word in summary.txt. out: claude/ci-results-reds-tour-m-1 @ c711cfb3d936
 - p36-2 (from * World, LANDING; ready points36-2 c0d38c5b4 built): 7 PASS, 2 FAIL, 0 NO VERDICT. PASS: PAVEMENT (12b ?pav36=1: 'PASS ?pav36=1: every row of this gate holds (222 pass, 3 of 3 parts carry 36-byte points)'), STRIPINC, PATCHBOUNDS, WORLDRENDER, COMMITHYGIENE, BUILT, PATCHWORKER alone. FAIL: CONTACT (6 rows) and TERRAINMATCH (16 rows), every row the same text as on road-side's tips and master. Rows red here but on no road-side tip: NONE. out: claude/ci-results-p36-2 @ 7e399bf2d774
+- stolfly-1 (from * Pilot; 585672f5b built 5a3710535efb; _stol_check.js --cub): GATE STOL: PASS (exit 0). 'stock Cub, master's pinned lap: lift-off run 105.5 m, landing roll 93.0 m; flown here: 149.9 m, 93.0 m'; table rows in summary.txt, whole stdout in run.log. out: claude/ci-results-stolfly-1 @ d26450aa975b
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
