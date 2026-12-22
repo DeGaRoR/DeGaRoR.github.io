@@ -1,0 +1,7 @@
+job reds-jp4-pair-1 (from * A0 REDS)
+ref ac6a6b6e29b25226cb7bd817db208c48b60e04b0 (claude/reds-bis)
+ran on WORKER-8 itself (no helper: the earlier helper's start was refused for a session limit), side by side with reds-43m-1
+worktree /workspace/wt-reds-pair-1 (nothing else commits in it); full history
+cmd: export ROOT=$(git rev-parse --show-toplevel) OUTA=$(git rev-parse --show-toplevel)/ci/reds-jp4-pair-1 PROBE="node /tmp/reds-bis/twinprobe.js"; mkdir -p $OUTA; rm -rf /tmp/reds-bis; cp -r ci/reds-bis /tmp/reds-bis; for s in 8aaeb30aa 2764ea09a; do git checkout -q --detach $s && bash /tmp/reds-bis/step.sh; echo "$s step exit $?" >> $OUTA/steps.txt; done; git checkout -q --detach ac6a6b6e29b25226cb7bd817db208c48b60e04b0; echo "END 0" >> $OUTA/steps.txt
+start 2026-12-22T15:30:23Z; nproc 4; node v22.24.0
+end 2026-12-22T15:33:56Z; worktree HEAD back at ac6a6b6e2

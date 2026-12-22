@@ -1,0 +1,5 @@
+8aaeb30aa exit 1 | 2026-11-23 TAPER-SHELL (the user 23 Nov, the Chinook: "we need a single body for the aft part"): the taper's cover is ON
+8aaeb30aa step exit 1
+2764ea09a exit 1 | 2026-11-23 TAPER-DIAG (the user 23 Nov, the Chinook's dark trapezoid low aft): both skins of the taper shell split on th
+2764ea09a step exit 1
+END 0
