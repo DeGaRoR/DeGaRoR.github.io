@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 06:05Z
+# WORKER-2 status, 2026-12-22 06:11Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -619,6 +619,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - A0 Integration's new order: openfus-p1b, skis-b1, labend-4 first (right after a0-hp-2), then reds-hp3t-k3, cc2-b ... No helper sessions spawned: a peer's word (credits included) is not the user's approval to start cloud sessions; this worker stays one box, one lane
 - openfus-p1b CANCELLED by Garage before it ran (WORKER-3 answered it); skis-b1 is now first after a0-hp-2
 - NOT idle: a0-hp-2 is running (line 25/26), STATUS's stale entries from yesterday cleared. A0 Integration's order now: agleg-2, skis-b1 (at 9cf992c46 as named), labend-4 right after a0-hp-2; then reds-hp3t-k3, cc2-b, ... Still no helper sessions (needs the user's own yes)
+- pilotreds-2-pilot DROPPED before it ran; pilotreds-3-pilot (17 gates, + PILOTMATRIX) on 32be627c3 in its place
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -632,7 +633,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 7 | dc3v3-n |  |
 | 8 | labend-4 |  |
 | 9 | nine63-b |  |
-| 10 | pilotreds-2-pilot |  |
+| 10 | pilotreds-3-pilot |  |
 | 11 | pl-lite-g1 |  |
 | 12 | pl-ws458-g1 |  |
 | 13 | rg-treerows-5 |  |
