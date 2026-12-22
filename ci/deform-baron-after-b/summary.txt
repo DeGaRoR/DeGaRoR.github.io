@@ -1,1 +1,1 @@
-RUNNING (partial log)
+DONE 2026-12-22T09:44:55Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
