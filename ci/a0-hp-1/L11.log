@@ -50,3 +50,14 @@ PASS ?fx=full: the dust on the preset's tier (phone)
 PASS ?pscale=0.67: the render scale 0.67
 PASS the desktop: fx full, no glass bake, no studio
 GATE PHONEFX: PASS
+=== DMGPAGEW ===
+GATE DMGPAGEW - under the physics worker a crash's breaks reach the page (dev.html?simw=1&damage=1, the user's Cub, a trunk at 30 m/s)
+  the flight: {"phase":"live","reason":null,"placeOk":true,"live":true}; placed true; 302 frames, 12.033 s of sim time; the worker's verdict {"reason":"a fus member broke"}; wall 223 s, 7519 MB
+  the page: {"br":102,"firstT":1.367,"recs":132,"riding":775572,"wreck":true,"gone":7,"bodies":7}; the mirror's dmgState on the page's sim
+  the longest drawn live edges at the end: {"t":12.05,"past":0,"worst":[{"rec":17,"name":null,"kind":"nearest","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-46.2,"len":0.023,"rest":0.013,"tri":16152},{"rec":94,"name":null,"kind":"nearest","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-47.5,"len":0.026,"rest":0.016,"tri":370},{"rec":6,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-47.6,"len":0.017,"rest":0.01,"tri":922},{"rec":7,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-47.6,"len":0.017,"rest":0.01,"tri":11050},{"rec":3,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-48.8,"len":0.03,"rest":0.019,"tri":1620},{"rec":5,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-49.8,"len":0.031,"rest":0.021,"tri":572}]}
+  the cut-through at the end: {"recs":52,"copies":11017,"clipped":9414,"meshes":53,"bad":0,"built":62,"refills":705}
+  the wreck lying, the last 2 s of 7 s more: {"frames":120,"rested":29,"why":{"moved":15,"unposed":0,"event":0,"recs":0,"bind":0,"tear":76,"wall":0,"flip":0},"cageMs":440.4,"cageMax":5,"secs":7,"win":2,"asked":132,"open":119,"loose":1,"looseHeld":1,"looseOpen":0}
+  FAIL  THE WRECK AT REST RE-POSED FOR AN OPEN TEAR SAMPLE: why.tear 76 of 120 frames, 119 of 132 samples still open (a loose part's goes with it: app.js brkCage)
+  FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 29 of 120 frames (wants half or more); why {"moved":15,"unposed":0,"event":0,"recs":0,"bind":0,"tear":76,"wall":0,"flip":0}
+GATE DMGPAGEW: FAIL
+(exit code 1)
