@@ -7,6 +7,8 @@ V0_K1_C1_D1.5 | FAIL | FAIL beam: no hull node climbs onto the deck (the highest
 V0_K1_C1_D1.75 | PASS |  | 1.49 m/s into / off
 V0_K1_C1_D2.0 | PASS |  | 1.49 m/s into / off
 
+V0 K1 at 47c052ec5: the five rows are word for word those of reds-ws189-base (090c14161): FAIL only at D1.5 (the beam climb row, 0.06 m); wall 1.49 m/s. Under V0 the probe ran to its end (no throw, unlike big-k2 under V7); trace.txt holds no 'big' entry.
+
 == sweep.txt, whole ==
 build exit 0
 1
