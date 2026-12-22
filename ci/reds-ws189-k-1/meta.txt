@@ -1,0 +1,11 @@
+job: reds-ws189-k-1
+ref: 2d8c8e22e3547e282cc723a4b782fca39732d316
+HEAD (checked out, detached): 2d8c8e22e3547e282cc723a4b782fca39732d316
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T15:48:47Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  mkdir -p ci/reds-ws189-k-1 && git fetch -q origin claude/reds-hp3pod && git show FETCH_HEAD:ci/reds-hp3/aerok.js > /tmp/aerok.js && cd flyDiy && node tools/build.js > ../ci/reds-ws189-k-1/build.log 2>&1; echo "build exit $?" >> ../ci/reds-ws189-k-1/run.log; for K in 1 2 3; do AEROK=$K NODE_OPTIONS=--require=/tmp/aerok.js node tools/_obstacle_check.js > ../ci/reds-ws189-k-1/K$K.log 2>&1; echo "K$K exit $?" >> ../ci/reds-ws189-k-1/run.log; done; echo "END 0" >> ../ci/reds-ws189-k-1/run.log; cat ../ci/reds-ws189-k-1/run.log; for K in 1 2 3; do echo "== K$K"; grep -E "^GATE|^\s*FAIL\b|beam|wall" ../ci/reds-ws189-k-1/K$K.log; done
+runner: WORKER-10 (cloud), node only
