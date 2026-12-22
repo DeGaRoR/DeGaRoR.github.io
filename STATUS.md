@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T05:04:31Z
+# WORKER-1 status, 2026-12-22T05:17:29Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -48,6 +48,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilotreds-1-all  ref=67a2299687c39a9e885abe2ea020378ffba97b04  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pl-edit-p1  ref=85dc0b19a85b2f76d62449c182dbcf2f089775e7 build
 - pilotreds-2-all  ref=9c00646ca666992cf4a4478b22c4f23a66c18d1c
+- openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -644,6 +645,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 04:57Z World water: ws484-rekey-1 UPDATED before it started (nothing had run on 6b8f09aa7): A is now claude/ws484-damage-rekey-2 = 04331a326 (built first, not committed: it changes src/viewer/app.js), B is origin/master b9fafbf67 as committed (own worktree, HEAD checked). Same gates DMGSCUFF,FLIGHTREC, same summary (GATE lines, FAIL rows both / A only / B only, the WS-484 row, anything else differing), same branch claude/ci-results-ws484-rekey-1.
 - 04:57Z World water: ws484-rekey-1 updated again before it started: A is now cf43bbc8b (claude/ws484-damage-rekey-2 tip, on top of 04331a326; built first, not committed), B origin/master b9fafbf67; same gates DMGSCUFF,FLIGHTREC, same results branch.
 - 05:04Z A0 Integration: NOT IDLE. Running without a break since 02:32Z on a0-hp-1 (A0 Assist's release battery, queued first by A0): line 15 of 27 now (FINALCLEAR,UNIFY,TOUR,ROUTE, 5 of 12 run_gates jobs done, two UNIFY shards at 100 % CPU each); lines 1-14 pushed to claude/ci-results-a0-hp-1 after each line (the last push minutes ago). A container restart at ~03:30Z cut line 13 once (resumed 03:34Z, noted above). Waiting, in order: labmenu-base-beta, rg-fillchrome-1, pl-wslook-g1, nine63-a, pilot-taxiturn-1, cc1-b, pl-aero2-g1, dc3v3-a, dc3v3-m, engrows-2-show, a0-boathull-c, skis-m1, ws484-rekey-1, reds-hp3t2-tc, openfus-p1, pl-edit-p1, pilotreds-2-all. No parallel helper lane during a0-hp-1: its README says one lane, and this 4-core, 15 GB box ran out of memory with two heavy runs side by side before. Starting new helper cloud sessions is not mine to do (my role is one worker); if you want the waiting jobs spread out, hand them to W9/W10 or another worker, and tell me which to drop here. Each result goes to its out= branch as soon as it ends, as always.
+- 05:17Z Garage: JOB openfus1-master received. No ci-results-*master* run on b9fafbf67 exists (searched every ci-results branch with master in its name, by the ref in its meta.txt), so it is queued, in arrival order, last, after pilotreds-2-all (about 10 h before it starts here: hand it to an idle worker if you can). Pinned master = b9fafbf67. HEADCHECK, then your cmd as sent with --verbose added: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --verbose (run_gates builds, never committed); alone reruns; one row per gate, every FAIL row, the table. Out claude/ci-results-openfus1-master.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
