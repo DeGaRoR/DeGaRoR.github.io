@@ -1,0 +1,16 @@
+(2b) every leak past 1 mm (8 place-frames), by its covering triangle: corners on 1 piece or held across a parting (corners on >= 2 pieces, the corners' R.vp after C.rep), and the angle between those pieces' NF.PQ turns that frame
+  covering on one piece: 8 (held flag set on 8); across a parting: 0 (held flag set on 0; no angle computable on 0)
+  angle 0-1 deg: 0 place-frames
+  angle 1-5 deg: 0 place-frames
+  angle 5-10 deg: 0 place-frames
+  angle >10 deg: 0 place-frames
+  (one piece: depth max 0.43 cm, mean 0.28 cm)
+  across-a-parting leaks by covering section and pieces: 
+  one-piece leaks by covering section and piece: taper:- > piece 1 (8)
+
+(2c) R.folded per group at the case end (scheme inh; groups with any):
+  group 19 drawnPane (key sdrawnPane): folded 235, removed 658, followed 379
+  group 20 reveal (key sreveal): folded 456, removed 791, followed 486
+  group 34 joint (key sjoint): folded 7628, removed 19113, followed 8126
+  group 36 toele (key stoele): folded 1065, removed 4159, followed 1176
+  total folded 9384 in 4 groups

@@ -1,0 +1,22 @@
+STEP 1 deform-w4-wallfold3 - card 89be6fd1: GATE DMGWALL: PASS (--only metal); metal nosein the wall out past 1 mm 0.003 % <= 2 % (the base 0.66 %), past 1 cm 0 of 307887, past 5 cm 0; R.folded (metal nosein, scheme inh, at the case end) total 9384: joint 7628, toele 1065, reveal 456, drawnPane 235.
+
+Verdict from metal.txt's own line "GATE DMGWALL: PASS". Rows from metal.txt (word for word):
+  nosein: 129 broken, 7 pieces; leak base 0.66 % (worst 0.7339 m) -> 0.003 % (worst 0.0043 m, past 5 cm 0); rigid past 1 % base 1330770 -> 0; torn w/o damage base 10 -> 0, w/o strain 5925 -> 1862; bind 659 ms, over 8 853/65902
+  ok    metal nosein: the wall out past 1 mm 0.003 % <= 2 % (the base 0.66 %)
+  ok    metal nosein: past 1 cm 0 of 307887 (<= 0.1 %)
+  ok    metal nosein: past 5 cm 0 of 307887
+No FAIL or REPORT row in metal.txt.
+
+R.folded per group: from probe/w9_bins.txt, printed by probe/bintab.js from probe/w9.json, written by the read-only probe probe/_probe_wall4.card.js (made by probe/mk7.js from the card's tools/_dmg_wall_study.js, the same generator as deform-w4-wallfold2). It records R.folded / R.removed / R.followed of every group with R.folded > 0 at the case end, scheme inh:
+  group 19 drawnPane (key sdrawnPane): folded 235, removed 658, followed 379
+  group 20 reveal (key sreveal): folded 456, removed 791, followed 486
+  group 34 joint (key sjoint): folded 7628, removed 19113, followed 8126
+  group 36 toele (key stoele): folded 1065, removed 4159, followed 1176
+The same probe's leaks past 1 mm: 8 place-frames, all under one-piece held covering triangles (taper, piece 1), depth max 0.43 cm.
+
+meta:
+  card 89be6fd12abf57ff9b53b10bdb2d7551562f7137, worktree git worktree add --detach, git rev-parse HEAD = 89be6fd12abf57ff9b53b10bdb2d7551562f7137
+  build: cd flyDiy && node tools/build.js -> exit 0 (started 2026-12-22T17:42:53Z)
+  check: node tools/_dmg_wall_check.js --only metal > metal.txt 2>&1 -> exit 0; UTC 2026-12-22T17:43:10Z 2026-12-22T17:50:33Z 
+  probe: FLYDIY_CERT=1 node --max-old-space-size=6144 tools/_probe_wall4.js --build metal --cases nosein --schemes base,inh --out w9_study.json --probe w9.json > w9.log 2>&1 -> exit 0; UTC 2026-12-22T17:43:10Z - 2026-12-22T17:44:50Z (run alongside the check); the probe copy was deleted from the checkout after.
+  nproc 4; node v22.24.0
