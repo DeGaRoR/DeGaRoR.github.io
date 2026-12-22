@@ -1292,8 +1292,12 @@
  {
   "id": "SIMWORKER-PLACE",
   "line": 23,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SIMWORKER-PLACE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CLOUDSOFT",

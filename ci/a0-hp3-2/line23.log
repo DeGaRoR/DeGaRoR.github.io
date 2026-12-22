@@ -1,2 +1,21 @@
 $ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
 start 2026-12-22T14:03:34Z HEAD 579fb232f62113cce0a2ee6207a11171e43aea23
+=== SIMWORKER-PLACE ===
+== cub: the pause, a placement and a kick - ?simw=0 against ?simw=1 (lockstep)
+  inline paused at t 2.000 (TAXI), placed 1.4e-11 m off, end t 4.500 TAXI · wall 274 s, rss 5326 MB
+  simw   paused at t 2.000 (TAXI), placed 1.4e-11 m off, end t 4.500 TAXI · wall 265 s, rss 7381 MB
+  simw: phase live, placement true, rig placements answered 2, strays 0, inline flights 0
+  ok   cub: the pause held, the placement took on the sim that flies, 6 reads bit-identical across the two paths
+== cessna: the pause, a placement and a kick - ?simw=0 against ?simw=1 (lockstep)
+  inline paused at t 2.000 (TAXI), placed 1.0e-10 m off, end t 4.500 TAXI · wall 296 s, rss 5323 MB
+  simw   paused at t 2.000 (TAXI), placed 1.0e-10 m off, end t 4.500 TAXI · wall 292 s, rss 7368 MB
+  simw: phase live, placement true, rig placements answered 2, strays 0, inline flights 0
+  ok   cessna: the pause held, the placement took on the sim that flies, 6 reads bit-identical across the two paths
+GATE SIMWORKER-PLACE: PASS
+
+──────── summary ────────
+SIMWORKER-PLACE PASS  1126.1 s
+total           1126.1 s
+
+BATTERY: PASS
+rc=0 end 2026-12-22T14:22:39Z
