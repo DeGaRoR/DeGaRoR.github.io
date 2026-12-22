@@ -1,6 +1,6 @@
-2026-12-22T11:04:03Z
-RUNNING: pl-aero-g1 since 2026-12-22T06:31Z (bb1d86b64, the whole core battery at --jobs=2 --verbose; the longest gates first; then a 3 h rerun of any NO VERDICT gate)
-QUEUE PLACES: 1 pl-aero-g1 (running). HELPERS: none running (cloud sub-sessions of WORKER-5; new jobs that would wait behind pl-aero-g1 go to a new helper, which pushes to the job's own claude/ci-results-<id>). DONE on helpers: skis-m2, pilot-unify-1, labback-2, a0-boathull-d, nine63-master (+ compare_labback-2.txt on its branch: of labback-2's reds only STOL is green on master), rb-master (REALBAND FAIL, 3 rows), skisfl2-tr, cockpitfix-c2 (4 PASS / DERIVED FAIL only on list:106 Spitfire (WIP), its walk rows the same as on 28eb53644). NOTE: origin/master is now 8dec759d6; jobs sent with a SHA run that SHA. DROPPED/CANCELLED (never started here): a0-sound-3; ws484-rekey-1 (to WORKER-1); dragsame-b. MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10.
+2026-12-22T12:23:32Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 55/507 at 12:20Z) | ON HELPER: reds-full8d-5 since 12:23Z (session_01RorUqFdQc8TYHmDTqjXm6W; its own lane, results to claude/ci-results-reds-full8d-5)
+QUEUE PLACES: 1 reds-full8d-5 (helper) / (no other job waiting; a new job goes to a new helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
