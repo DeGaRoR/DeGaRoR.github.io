@@ -1,13 +1,13 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T16:01:38Z (UTC)
+- updated: 2026-12-22T16:08:21Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-hp3-1 (* A0 Assist, hotfix candidate; ref 579fb232f, 26 lines, one lane)
-- last progress: 2026-12-22T16:01:38Z base run starts
+- running: a0-hp3-1 (* A0 Assist hotfix candidate; ref 579fb232f; ALONE, one lane) - the 8 red gates on the base 8dec759d6
+- last progress: 2026-12-22T16:08:21Z hp3-1: all 123 done (PASS 97 / FAIL 8 / SKIPPED 18); base run started 16:01Z
 
 ## Queue (in order)
 RUNNING ALONE (one lane, the README's rule): a0-hp3-1 (* A0 Assist, HOTFIX CANDIDATE, list claude/a0-hp3-jobs 275d03758) on 579fb232f, since 09:40Z; 26 lines; SKIPPED-BROWSER 6 (PAGERIG, LAZY, GARAGEBUGS-PAGE, NOCONES, DMGCERTCOST, FLOATDUP), SKIPPED-TIMING 12 (DUST, PILOT, CLIMATE, LOOKS, TOW, SINKVIS, BIOME, CREWLOAD, DRIVE-TRIP, AFB0220, SCENEDETAIL, HYDRODYN); then the red gates once on master 8dec759d6. Out claude/ci-results-a0-hp3-1.
-NEXT AFTER a0-hp3b-2 (landing, one lane each): a0-cut3-1, a0-cut3-2, a0-cut3-3 (* A0 Assist, cut 3, 1bcac9b09; helpers 6e/6f/6b blocked by the org container limit, so they run here unless a helper starts one first). WORKER-7: cut3-4..7. Then openfus + the side lane below.
+NEXT AFTER a0-hp3b-2 (landing, one lane each): a0-cut3-2, a0-cut3-3 (a0-cut3-1 RUNS ON HELPER 6e since ~15:50Z) (* A0 Assist, cut 3, 1bcac9b09; helpers 6e/6f/6b blocked by the org container limit, so they run here unless a helper starts one first). WORKER-7: cut3-4..7. Then openfus + the side lane below.
 ORDER DECIDED (11:5xZ, WORKER-6, on the user's word to decide): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
  NEXT, also alone (one lane): a0-hp3b-2 (* A0 Assist, list 04141125d) on 983b725fa (claude/a0-hp-test-3b, built): CABINLAMP,GARAGEBUGS,BUGBATCH,CREWSYM,HULL,TANKBAYS, all node (GARAGEBUGS runs --only=node), nothing skipped; red ones once on master 8dec759d6; out claude/ci-results-a0-hp3b-2.
@@ -64,3 +64,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
   - TIMING: the 12 of hp3 + TESTFIELD, BIPLANE, DMGSCUFF, DEPOSITCOST (:92 tN<0.5*tO), HITBOX (:170 tMax<400 ms), MUDCOAT (:107 us<1), SCENERYED (:336/337/621), TRAILER (:174 PERF row), CREWSEATS (:176/178 Date.now windows), DMGLOOK (:178 planMs<2 ms), FLIGHTREC (:450 own<20 us), ROLLANIM (:654 us<200).
   - Lists 6 and 7 are timing lists: WORKER-7's.
 - 15:51Z a0-cut3 helpers BLOCKED: the sessions of 6e, 6f and 6b could not get a container ("Too many tasks at once", provision rate_limited / org_container_limit, 15:42Z and 15:44Z), and a new session would hit the same limit. FALLBACK, decided by WORKER-6: a0-cut3-1, 2 and 3 run HERE, one by one and alone (one lane), right after a0-hp3b-2. Each is skipped here if a helper got a container and started it first (its out branch already exists). The helpers were told to check for the branch first and to decline after 22:00Z. openfus and the side lane wait behind cut3: release landing first.
+- 16:08Z a0-cut3-1 is RUNNING on helper 6e (it got a container at ~15:50Z): L08 of 26 at 16:01Z, PASS 61 / FAIL 1 so far -> claude/ci-results-a0-cut3-1. 6f (cut3-2) and 6b (cut3-3) are still blocked by the container limit; those two run here after a0-hp3b-2 unless a helper starts them first.
