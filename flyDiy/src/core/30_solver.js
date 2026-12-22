@@ -5247,6 +5247,7 @@ function makeSim(def, world) {
           if (_sd && _V === 4) fk = Math.max(0, 0.5 * KGn[i] * _pen[3] - CGn[i] * vn);
           if (_sd && _V === 5) fk = Math.max(0, KGn[i] * _pen[3] - 0.5 * CGn[i] * vn);
           if (_sd && _V === 7) fk = Math.max(0, Math.min(KGn[i], (globalThis.FLYDIY_WS189K || 1) * KTn[i]) * _pen[3] - CGn[i] * vn);
+          if (_sd && _V === 9) fk = Math.max(0, Math.min(KGn[i], 2.5 * KTn[i] * (1 + _pen[3] / (globalThis.FLYDIY_WS189D || 0.05))) * _pen[3] - CGn[i] * vn);
           if (_sd && _V === 8) fk = Math.max(0, Math.min(KGn[i], (globalThis.FLYDIY_WS189K || 1) * KTn[i]) * _pen[3] - (globalThis.FLYDIY_WS189C || 1) * CGn[i] * vn);
           if (_sd && _V === 6 && Math.abs(ny) >= 0.2) fk = KTn[i] * L - (vn < 0 ? CTn[i] * vn : 0);
           let fx_ = fk*nx, fy_ = fk*ny, fz_ = fk*nz;
