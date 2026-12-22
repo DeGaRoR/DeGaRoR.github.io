@@ -1,17 +1,17 @@
-RUNNING a0-rt-fix-2: A c4c17a7b0 (claude/a0-roundtrip) PASS 6 / FAIL 3 / NO VERDICT 1 of 10; B origin/master 8dec759d6 PASS 0 / FAIL 0 / NO VERDICT 0 of 10
+DONE a0-rt-fix-2: A c4c17a7b0 (claude/a0-roundtrip) PASS 6 / FAIL 3 / NO VERDICT 1 of 10; B origin/master 8dec759d6 PASS 9 / FAIL 1 / NO VERDICT 0 of 10
 verdicts only from a gate's own "GATE <ID>: PASS/FAIL" line; a timeout, crash, kill or missing GATE line is NO VERDICT. The command has no --no-build, so run_gates rebuilt each checkout first (never committed; see meta.txt). Logs: A.log, B.log (run.log = both).
 
 gate | A verdict | B verdict
-LIGHT | PASS | not run yet
-UISMOKE | FAIL | not run yet
-UISMOKE-PHONE | PASS | not run yet
-UISMOKE-PHONEFLY | NO VERDICT | not run yet
-BOOT | PASS | not run yet
-GAMEPREM | PASS | not run yet
-GARAGEFIRST | FAIL | not run yet
-FRAMECOST | FAIL | not run yet
-POSEHIDDEN | PASS | not run yet
-COMMITHYGIENE | PASS | not run yet
+LIGHT | PASS | PASS
+UISMOKE | FAIL | PASS
+UISMOKE-PHONE | PASS | PASS
+UISMOKE-PHONEFLY | NO VERDICT | PASS
+BOOT | PASS | PASS
+GAMEPREM | PASS | PASS
+GARAGEFIRST | FAIL | PASS
+FRAMECOST | FAIL | FAIL
+POSEHIDDEN | PASS | PASS
+COMMITHYGIENE | PASS | PASS
 
 LINE A (c4c17a7b0): FAIL ROWS, VERBATIM (and the first 20 lines of any gate with no GATE line)
   UISMOKE: GATE UISMOKE: FAIL
@@ -58,9 +58,27 @@ LINE A (c4c17a7b0): FAIL ROWS, VERBATIM (and the first 20 lines of any gate with
       FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
 LINE B (origin/master 8dec759d6): FAIL ROWS, VERBATIM (and the first 20 lines of any gate with no GATE line)
-  not run yet
+  FRAMECOST: GATE FRAMECOST: FAIL (15)
+      FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+      FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+      FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
 BY NAME (numbers as #), the gates red on A: rows on both / only on A / only on B
-  UISMOKE: B not run yet
-  GARAGEFIRST: B not run yet
-  FRAMECOST: B not run yet
+  UISMOKE: on both 0 / only on A 0 / only on B 0
+  GARAGEFIRST: on both 0 / only on A 1 / only on B 0
+      only on A: FAIL 1c six boot sites leave the world out under it (the world's steps, the parked captures, the settled prelink, images / upload / worldCompile, first light, the craft's programs) and no other  (7 sites)
+  FRAMECOST: on both 15 / only on A 2 / only on B 0
+      only on A: FAIL cub boot/garage:hangars/gl.calls rose 0 -> 244
+      only on A: FAIL cessna boot/garage:hangars/gl.calls rose 0 -> 244

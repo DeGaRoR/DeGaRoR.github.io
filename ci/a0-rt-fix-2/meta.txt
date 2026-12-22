@@ -16,3 +16,7 @@ git status --porcelain on A after its run (never committed):
    M flyDiy/sw.js
    M flyDiy/version.json
   ?? flyDiy/ci/
+B start: 2026-12-22T08:47:24Z
+git status --porcelain on B after its run (never committed):
+  ?? flyDiy/ci/
+end: 2026-12-22T09:07:32Z
