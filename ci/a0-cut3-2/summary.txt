@@ -1,5 +1,5 @@
-RUNNING a0-cut3-2: L09 of L26 started 2026-12-22T18:48:10Z
-counts: PASS 74 / FAIL 6 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 33 of 123
+RUNNING a0-cut3-2: L10 of L26 started 2026-12-22T19:15:57Z
+counts: PASS 79 / FAIL 6 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 28 of 123
 
 == one row per gate (verdict from its own GATE line):
   PACKINPUTS       | PASS   [L04.log]
@@ -86,11 +86,11 @@ counts: PASS 74 / FAIL 6 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   STABILATOR       | PASS   [L09.log]
   DMGDAMP          | FAIL (4 FAIL rows)   [L09.log]
   PREMRASTER       | FAIL (1 FAIL rows)   [L09.log]
-  DMGFALL          | (not run yet, line 10)
-  ROLLSND          | (not run yet, line 10)
-  PROCURE          | (not run yet, line 10)
-  TANKMOUNT        | (not run yet, line 10)
-  ENGINELESS       | (not run yet, line 10)
+  DMGFALL          | PASS   [L10.log]
+  ROLLSND          | PASS   [L10.log]
+  PROCURE          | PASS   [L10.log]
+  TANKMOUNT        | PASS   [L10.log]
+  ENGINELESS       | PASS   [L10.log]
   GFX              | (not run yet, line 11)
   ATMO             | (not run yet, line 11)
   FMIST            | (not run yet, line 11)

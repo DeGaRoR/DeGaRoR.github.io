@@ -2864,3 +2864,262 @@ wall            1662.3 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 
 ##### L09 exit 1 (2026-12-22T19:15:52Z)
+
+##### L10 (2026-12-22T19:15:57Z): cd /workspace/wt-a0-cut3-2/flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGFALL,ROLLSND,PROCURE,TANKMOUNT,ENGINELESS
+[run_gates] 0/5 jobs done · running DMGFALL 30 s
+[run_gates] 0/5 jobs done · running DMGFALL 60 s
+[run_gates] 0/5 jobs done · running DMGFALL 90 s
+[run_gates] 0/5 jobs done · running DMGFALL 120 s
+[run_gates] 0/5 jobs done · running DMGFALL 150 s
+[run_gates] 0/5 jobs done · running DMGFALL 180 s
+[run_gates] 0/5 jobs done · running DMGFALL 210 s
+[run_gates] 0/5 jobs done · running DMGFALL 240 s
+[run_gates] 0/5 jobs done · running DMGFALL 270 s
+[run_gates] 0/5 jobs done · running DMGFALL 300 s
+[run_gates] 1/5 jobs done · running PROCURE 16 s, ROLLSND 16 s
+[run_gates] 1/5 jobs done · running PROCURE 46 s, ROLLSND 46 s
+[run_gates] 1/5 jobs done · running PROCURE 76 s, ROLLSND 76 s
+[run_gates] 1/5 jobs done · running PROCURE 106 s, ROLLSND 106 s
+[run_gates] 2/5 jobs done · running PROCURE 136 s, ENGINELESS 16 s
+[run_gates] 2/5 jobs done · running PROCURE 166 s, ENGINELESS 46 s
+[run_gates] 2/5 jobs done · running PROCURE 196 s, ENGINELESS 76 s
+[run_gates] 3/5 jobs done · running ENGINELESS 106 s, TANKMOUNT 20 s
+[run_gates] 3/5 jobs done · running ENGINELESS 136 s, TANKMOUNT 50 s
+[run_gates] 3/5 jobs done · running ENGINELESS 166 s, TANKMOUNT 80 s
+[run_gates] 3/5 jobs done · running ENGINELESS 196 s, TANKMOUNT 110 s
+[run_gates] 3/5 jobs done · running ENGINELESS 226 s, TANKMOUNT 140 s
+[run_gates] 3/5 jobs done · running ENGINELESS 256 s, TANKMOUNT 170 s
+[run_gates] 3/5 jobs done · running ENGINELESS 287 s, TANKMOUNT 200 s
+[run_gates] 3/5 jobs done · running ENGINELESS 317 s, TANKMOUNT 230 s
+[run_gates] 3/5 jobs done · running ENGINELESS 347 s, TANKMOUNT 260 s
+[run_gates] 3/5 jobs done · running ENGINELESS 377 s, TANKMOUNT 290 s
+[run_gates] 3/5 jobs done · running ENGINELESS 407 s, TANKMOUNT 320 s
+[run_gates] 3/5 jobs done · running ENGINELESS 437 s, TANKMOUNT 350 s
+[run_gates] 3/5 jobs done · running ENGINELESS 467 s, TANKMOUNT 380 s
+[run_gates] 3/5 jobs done · running ENGINELESS 497 s, TANKMOUNT 410 s
+[run_gates] 3/5 jobs done · running ENGINELESS 527 s, TANKMOUNT 440 s
+[run_gates] 3/5 jobs done · running ENGINELESS 557 s, TANKMOUNT 470 s
+[run_gates] 4/5 jobs done · running ENGINELESS 587 s
+=== ENGINELESS ===
+A. THE ROW
+  ok   A engOn 0 writes one entry flagged none ({"type":"e811_velis","none":true}) and no vessel (0)
+  ok   A with the engine on: no flag, its vessel kept (1)
+  ok   A latent: of the 34 cards only the LS4-alike flies it (none other)
+B. THE BILL
+  ok   B the engine's row 2.6 kg (with the Pipistrel E-811 (certified): 64.6)
+  ok   B no vessel (0.0 kg), no fuel (0.0), a propeller of nothing (0 kg, 0 cr)
+  ok   B the empty mass 127.0 kg against 204.2 with the engine (the motor alone 53)
+  ok   B the bill 22082 cr against 60063 (the motor 31500)
+C. THE AIR
+  ok   C the propeller's thrust at 0 / 15 / 30 / 50 m/s: 0.00 / 0.00 / 0.00 / 0.00 N
+  ok   C the body's drag rows: cooling 0, heads 0, stacks 0 (with the engine: stacks 0.00)
+  ok   C2 standing on the ground for 2 s: no propeller strike (false), no engine seized (false), not damaged (false)
+  ok   C2 an engine that is not there is off and cannot be started (false); with the engine it runs (true)
+D. IT FLIES
+  ok   D dropped at 300 m at 1.5 Vs (19.7 m/s), hands off, 10 s: finite true, the CG at 286.0 m
+E. THE PAGE TAKES IT FOR A GLIDER (WS-057)
+  ok   E the core's genUnpowered read from 60_gen_spec.js: the sailplane true, the motorglider false
+  ok   E the trap: the sailplane's build (engOn 0, the LS4's row) counts 1 engine (the entry kept, flagged none)
+  ok   E app.js genEngineless(): the sailplane true (with no spec at hand, by its build: true), the motorglider false
+  ok   E the roll-out's tow and the chooser's launches read it: {"towWanted":true,"startPowered":true}
+GATE ENGINELESS: PASS
+=== DMGFALL ===
+GATE DMGFALL - every separated piece down before the flight ends (WATCH_PIECES 12 s, WATCH_FALL 40 s, WATCH_HOLD 3 s; in the air: lowest point > 0.3 m)
+1. THE FREEZE
+  ---- cub fly0: over 2.32 s "a fus member broke", pieces still 7.35 s, freeze 10.37 s, 3 pieces
+       core  n=79 376.2 kg h -0.00..1.63 m, ties 0 lift 0.00 W
+       piece n=8 42.7 kg h -0.00..0.41 m, ties 2 lift 0.00 W
+       piece n=8 42.7 kg h -0.00..0.22 m, ties 2 lift 0.00 W
+  PASS cub fly0: the watch froze it (at 10.37 s), finite
+  PASS cub fly0: no piece off the core in the air at the freeze (0 of 2)
+  ---- cub fly25: over 4.48 s "a wing member broke", pieces still 9.63 s, freeze 12.65 s, 3 pieces
+       core  n=88 426.8 kg h -0.01..1.80 m, ties 1 lift 0.00 W
+       piece n=4 22.1 kg h -0.00..0.00 m, ties 3 lift 0.00 W
+       piece n=4 20.6 kg h -0.00..0.18 m, ties 2 lift 0.00 W
+  PASS cub fly25: the watch froze it (at 12.65 s), finite
+  PASS cub fly25: no piece off the core in the air at the freeze (0 of 2)
+  ---- cub drop6: over 4.58 s "a gear member broke", pieces still 11.22 s, freeze 14.23 s, 1 pieces
+       core  n=94 457.6 kg h -0.01..2.05 m, ties 0 lift 0.00 W
+  PASS cub drop6: the watch froze it (at 14.23 s), finite
+  PASS cub drop6: no piece off the core in the air at the freeze (0 of 0)
+  ---- cub air (pull nz 6.45): over 9.05 s "a fus member broke", pieces still NOT (the cap), freeze 36.03 s, 1 pieces
+       core  n=97 477.3 kg h 3.38..6.01 m, ties 0 lift 0.00 W
+  PASS cub air (pull nz 6.45): the watch froze it (at 36.03 s), finite
+  PASS cub air (pull nz 6.45): no piece off the core in the air at the freeze (0 of 0)
+  ---- jodel fly0: over 2.37 s "a fus member broke", pieces still 9.45 s, freeze 12.45 s, 4 pieces
+       core  n=59 352.6 kg h -0.00..1.09 m, ties 0 lift 0.00 W
+       piece n=20 46.8 kg h -0.14..1.26 m, ties 2 lift 0.00 W
+       piece n=20 46.8 kg h -0.18..0.47 m, ties 2 lift 0.00 W
+       piece n=13 5.6 kg h -0.06..0.10 m, ties 0 lift 0.00 W
+  PASS jodel fly0: the watch froze it (at 12.45 s), finite
+  PASS jodel fly0: no piece off the core in the air at the freeze (0 of 3)
+  ---- jodel fly25: over 4.77 s "a wing member broke", pieces still 8.50 s, freeze 11.50 s, 2 pieces
+       core  n=104 437.6 kg h -0.18..1.94 m, ties 0 lift 0.00 W
+       piece n=9 17.9 kg h -0.16..0.16 m, ties 0 lift 0.00 W
+  PASS jodel fly25: the watch froze it (at 11.50 s), finite
+  PASS jodel fly25: no piece off the core in the air at the freeze (0 of 1)
+  ---- jodel drop6: no crash (intact) - nothing to watch
+  ---- jodel air (pull nz 5.59): over 9.10 s "the airframe crushed (1.6 kJ of plastic work)", pieces still NOT (the cap), freeze 31.33 s, 1 pieces
+       core  n=115 469.7 kg h 101.24..104.21 m, ties 0 lift 0.00 W
+  PASS jodel air (pull nz 5.59): the watch froze it (at 31.33 s), finite
+  PASS jodel air (pull nz 5.59): no piece off the core in the air at the freeze (0 of 0)
+  ---- metal fly0: over 2.93 s "a gear member broke", pieces still 8.27 s, freeze 11.27 s, 4 pieces
+       core  n=63 658 kg h -0.00..1.03 m, ties 4 lift -0.03 W
+       piece n=17 8.9 kg h -0.05..0.09 m, ties 0 lift 0.00 W
+       piece n=16 161.9 kg h -0.00..0.32 m, ties 0 lift 0.00 W
+       piece n=16 161.9 kg h -0.15..0.16 m, ties 0 lift 0.00 W
+  PASS metal fly0: the watch froze it (at 11.27 s), finite
+  PASS metal fly0: no piece off the core in the air at the freeze (0 of 3)
+  ---- metal fly25: over 4.38 s "a gear member broke", pieces still 9.87 s, freeze 12.87 s, 2 pieces
+       core  n=101 976.5 kg h -0.01..2.66 m, ties 1 lift 0.00 W
+       piece n=13 55.2 kg h -0.15..0.14 m, ties 1 lift 0.00 W
+  PASS metal fly25: the watch froze it (at 12.87 s), finite
+  PASS metal fly25: no piece off the core in the air at the freeze (0 of 1)
+  ---- metal drop6: no crash (intact) - nothing to watch
+  ---- metal air (pull nz 1.26): over 9.03 s "broke up: the fuselage parted (TPB off the core)" (broke up), pieces still 20.50 s, freeze 23.50 s, 6 pieces
+       core  n=40 842.2 kg h -0.01..1.48 m, ties 2 lift 0.00 W
+       piece n=18 38.7 kg h -0.00..0.74 m, ties 2 lift 0.00 W
+       piece n=17 8.9 kg h -0.05..0.11 m, ties 0 lift 0.00 W
+       piece n=16 161.9 kg h -0.00..0.41 m, ties 0 lift 0.00 W
+       piece n=13 8.9 kg h -0.00..0.24 m, ties 0 lift 0.00 W
+       piece n=13 8.9 kg h -0.12..0.12 m, ties 0 lift 0.00 W
+  PASS metal air (pull nz 1.26): the watch froze it (at 23.50 s), finite
+  PASS metal air (pull nz 1.26): no piece off the core in the air at the freeze (0 of 5)
+2. ONE RULE
+  PASS app.js's watch constants are the gate's (WATCH_PIECES 12, WATCH_FALL 40, WATCH_HOLD 3)
+  PASS app.js's watch waits for the solver's pieces (D.rest, D.fall)
+  PASS sim_host.js sends rest and fall to the page (the physics worker)
+  PASS the HUD's word strips a break-up's own 'broke up:'
+3. A WHOLE FLIGHT
+  PASS the Cub's circuit: no crash, DMG.rest null ({"crashed":false,"rest":null,"finite":true})
+GATE DMGFALL: PASS
+=== ROLLSND ===
+THE SHOT'S PHASES (the club shed, the garage's own framing: the app's front shot), seconds:
+    the user's Cub (A-65)                start 2.10 + check 3.30 + roll 5.59 = 10.99  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Jodel D112 (A-65)                start 2.10 + check 3.30 + roll 5.39 = 10.79  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Cessna 172 (flat four 5.9 L)     start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 229 rpm, idle 686, the roll's 0.14 throttle 1056 rpm)
+    the twin-582 (two Rotax 582)         start 4.30 + check 3.30 + roll 5.55 = 13.15  (2 engines, crank 290 rpm, idle 1820, the roll's 0.14 throttle 2803 rpm)
+    a turboprop (the metal Cessna on a PT6A-114A) start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 250 rpm, idle 1900, the roll's 0.14 throttle 1900 rpm)
+  20 / 20 mutations caught; 118.9 s
+GATE ROLLSND: PASS
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+=== TANKMOUNT ===
+cub x1             vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  cub x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  cub x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pietenpol x1       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  pietenpol x0.66    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  pietenpol x0.45    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  tigermoth x1       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  tigermoth x0.66    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  tigermoth x0.45    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  stearman x1        vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  stearman x0.66     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  stearman x0.45     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  camel x1           vessels 1  mount meshes 0  shell 185/396  hardware 324/1075 past a skin [straps 324/776 63.9mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 141.4 mm through fuselage sheet
+  camel x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1075 past a skin  omitted: filler,vent  fit ok  flown ves 3
+  camel x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1075 past a skin  omitted: filler,vent  fit ok  flown ves 3
+  pittsAlike x1      vessels 1  mount meshes 0  shell 98/396  hardware 148/1075 past a skin [straps 148/776 22.2mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 56.4 mm through fuselage sheet
+  pittsAlike x0.66   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pittsAlike x0.45   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  sesqui x1          vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  sesqui x0.66       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  sesqui x0.45       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  jodel x1           vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  jodel x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  jodel x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  c172 x1            vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  c172 x0.66         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  c172 x0.45         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  chinook x1         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 2
+  chinook x0.66      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 2
+  chinook x0.45      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 2
+  caravan x1         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  caravan x0.66      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  caravan x0.45      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  rv x1              vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  rv x0.66           vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  rv x0.45           vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  spitfire x1        vessels 1  mount meshes 0  shell 70/396  hardware 34/1075 past a skin [straps 34/776 8.4mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 25.5 mm through fuselage sheet
+  spitfire x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  spitfire x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  roadster x1        vessels 1  mount meshes 0  shell 0/396  hardware 0/1276 past a skin  fit ok  flown ves 4
+  roadster x0.66     vessels 1  mount meshes 0  shell 0/396  hardware 0/1276 past a skin  fit ok  flown ves 4
+  roadster x0.45     vessels 1  mount meshes 0  shell 0/396  hardware 0/1276 past a skin  fit ok  flown ves 4
+  savannah x1        vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  savannah x0.66     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  savannah x0.45     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  ul1 x1             vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ul1 x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  ul1 x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  floatplane x1      vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  floatplane x0.66   vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  floatplane x0.45   vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  pusherPod x1       vessels 1  mount meshes 0  shell 0/396  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pusherPod x0.66    vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pusherPod x0.45    vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  motorglider x1     vessels 1  mount meshes 0  shell 295/396  hardware 729/926 past a skin [straps 579/776 230.7mm, sender 150/150 88.4mm]  omitted: filler,sump,outlet,vent  fit NOT  flown ves 3  worst shell 317.1 mm through 
+  motorglider x0.66  vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  motorglider x0.45  vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  radial x1          vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  radial x0.66       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  radial x0.45       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  etrainer x1        vessels 1  mount meshes 0  shell 289/396  hardware 683/926 past a skin [straps 533/776 181.9mm, sender 150/150 77mm]  omitted: filler,sump,outlet,vent  fit NOT  flown ves 3  worst shell 283.3 mm through 
+  etrainer x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  etrainer x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ttail x1           vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ttail x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ttail x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  vtail x1           vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  vtail x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  vtail x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  mw5 x1             vessels 1  mount meshes 0  shell 203/396  hardware 538/1046 past a skin [straps 388/776 189.3mm, sender 150/150 64.9mm]  omitted: sump,outlet,vent  fit NOT  flown ves 4  worst shell 241.7 mm through 
+  mw5 x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  mw5 x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  archaeopteryx x1   vessels 3  mount meshes 0  shell 180/1221  hardware 174/4331 past a skin [ribs 174/1940 11.6mm]  omitted: terminals,feet,terminals,feet,vent  fit NOT/NOT/NOT  flown ves 5  worst shell 25.2 mm through edSpinner
+  KNOWN archaeopteryx x0.66: the hanging nacelle's pod: an auto-placed pack is judged by the bay's section (owed: TANK-FIT on this pod)
+  archaeopteryx x0.66 vessels 3  mount meshes 0  shell 0/1221  hardware 0/5153 past a skin  omitted: vent  fit ok/ok/NOT  flown ves 5
+  KNOWN archaeopteryx x0.45: the hanging nacelle's pod: an auto-placed pack is judged by the bay's section (owed: TANK-FIT on this pod)
+  archaeopteryx x0.45 vessels 3  mount meshes 0  shell 0/1221  hardware 0/5153 past a skin  omitted: vent  fit ok/ok/NOT  flown ves 5
+  ENGINELESS ls4: no tank or pack (card nose 5 L, the join none)
+  ls4 x1             vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  da62 x1            vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  da62 x0.66         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  da62 x0.45         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  twinBush x1        vessels 1  mount meshes 0  shell 106/396  hardware 12/1195 past a skin [straps 12/776 42.1mm]  omitted: vent  fit NOT  flown ves 4  worst shell 116.3 mm through fuselage sheet
+  twinBush x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  twinBush x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  skymaster x1       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  skymaster x0.66    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  skymaster x0.45    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  p38 x1             vessels 1  mount meshes 0  shell 187/396  hardware 324/1118 past a skin [straps 260/776 201.3mm, sump 64/72 130.1mm]  omitted: outlet,vent  fit NOT  flown ves 4  worst shell 292.1 mm through 
+  p38 x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  p38 x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pushPull x1        vessels 1  mount meshes 0  shell 96/396  hardware 88/1075 past a skin [straps 88/776 21.3mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 93.5 mm through fuselage sheet
+  pushPull x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  pushPull x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  trimotor x1        vessels 1  mount meshes 0  shell 97/396  hardware 64/1075 past a skin [straps 62/776 15.9mm, sump 2/72 1.4mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 70.2 mm through fuselage sheet
+  trimotor x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  trimotor x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  fourEngine x1      vessels 1  mount meshes 0  shell 88/396  hardware 62/1195 past a skin [straps 62/776 17.7mm]  omitted: vent  fit NOT  flown ves 4  worst shell 92.4 mm through fuselage sheet
+  fourEngine x0.66   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  fourEngine x0.45   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  beaver x1          vessels 1  mount meshes 0  shell 96/396  hardware 113/1075 past a skin [straps 88/776 21mm, sump 25/72 50.5mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 92 mm through fuselage sheet
+  beaver x0.66       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  beaver x0.45       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+GATE TANKMOUNT: PASS
+
+──────── summary ────────
+ENGINELESS PASS   599.2 s
+DMGFALL   PASS   314.7 s
+ROLLSND   PASS   119.4 s
+PROCURE   PASS   206.1 s
+TANKMOUNT PASS   497.3 s
+total           1736.7 s
+wall            1033.3 s  (jobs 2)
+
+BATTERY: PASS
+
+##### L10 exit 0 (2026-12-22T19:33:10Z)
