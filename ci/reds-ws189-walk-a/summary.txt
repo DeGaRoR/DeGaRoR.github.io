@@ -1,1 +1,20 @@
-DONE 2026-12-22T16:30:11Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+DONE 2026-12-22T16:32:46Z. reds-ws189-walk-a (* A0 REDS) ref 903e53373: ci/reds-bis/walk189.sh as given, its own worktree; WS-189's diff (8dec759d6..edcf26ae4, 252 lines) applied with git apply -3 on each commit, built uncommitted, _obstacle_check.js run. Files: reds-ws189-walk-a/{walk.txt, obst_<sha>.log, apply_<sha>.log}. Every patch applied CLEANLY (all apply logs: 'Applied patch ... cleanly'). walk.txt ends 'END 0'.
+
+commit | GATE OBSTACLE | the beam row | the wall row | subject
+8dec759d6 | PASS | ok | ok | Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off
+c3c35c5d2 | PASS | ok | ok | hp-test-3: merge the hp-test gate tree (73ecdd7c5)
+d5989519e | PASS | ok | ok | hp-test-3: merge perf-aerostep-3 (2e118528d)
+653ea66fc | PASS | ok | ok | hp-test-3: merge a0-skis-1 (7972210de, WS-247)
+1fc21c4e9 | PASS | ok | ok | hp-test-3: merge a0-slope-1 (535b4692c)
+
+All 5 commits (8dec759d6 .. 1fc21c4e9, incl. the perf-aerostep-3 merge d5989519e): GATE OBSTACLE PASS, the beam row ok. The step is in walk-b's half: see claude/ci-results-reds-ws189-walk-b.
+
+== walk.txt, whole ==
+patch 252 lines, start 16:08:55
+8dec759d69ab53a0ca2d5745bd10ef3e4429c302 exit 0 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.49 m/s into / off the wall; along its face 0.  ok beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)  | Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off
+c3c35c5d2 exit 0 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.49 m/s into / off the wall; along its face 0.  ok beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)  | hp-test-3: merge the hp-test gate tree (73ecdd7c5)
+d5989519e exit 0 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.49 m/s into / off the wall; along its face 0.  ok beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)  | hp-test-3: merge perf-aerostep-3 (2e118528d)
+653ea66fc exit 0 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.49 m/s into / off the wall; along its face 0.  ok beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)  | hp-test-3: merge a0-skis-1 (7972210de, WS-247)
+1fc21c4e9 exit 0 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.49 m/s into / off the wall; along its face 0.  ok beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)  | hp-test-3: merge a0-slope-1 (535b4692c)
+done 16:27:18
+END 0
