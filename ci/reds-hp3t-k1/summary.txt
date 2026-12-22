@@ -1,1 +1,9 @@
-(running, started 2026-12-22T04:32:53Z)
+DMGFABRIC PENDING (not printed yet)
+POD PENDING (not printed yet)
+DMGSKINGPU PENDING (not printed yet)
+STOL PENDING (not printed yet)
+DMGWRECK PENDING (not printed yet)
+DMGDRIVE PENDING (not printed yet)
+DMGPAGEW PENDING (not printed yet)
+
+totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 7 PENDING (run still going) of 7
