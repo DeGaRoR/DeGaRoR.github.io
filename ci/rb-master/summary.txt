@@ -1,0 +1,16 @@
+DONE
+JOB rb-master: REALBAND on ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+origin/master at my start (10:27 UTC 22 Dec): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (same as the ref)
+build: node flyDiy/tools/build.js exit 0; git status --short after build: empty (no tracked file changed)
+
+GATE line (not sharded, one line):
+GATE REALBAND: FAIL
+
+Verdict: FAIL (from the gate's own GATE line; wall 233.9 s, under the declared 300 s)
+
+FAIL rows, word for word:
+  FAIL dc3r moved, the core changed (3fce445188586285 -> 95a7e78978130e6d): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+
+(The "selftest red on ..." lines in run.log are the gate's self-test rows, not FAIL rows. Full log: run.log.)

@@ -1,0 +1,14 @@
+SHA: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD check: git rev-parse HEAD in worktree = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (match)
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+CPUs (nproc): 4
+job start: Tue Dec 22 10:27:20 UTC 2026
+build start: Tue Dec 22 10:28:37 UTC 2026
+gate start: Tue Dec 22 10:28:41 UTC 2026
+gate end: Tue Dec 22 10:32:47 UTC 2026
+commands:
+  git fetch -q origin master:refs/remotes/origin/master
+  git fetch -q origin 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+  git worktree add -q --detach <wt> 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+  node flyDiy/tools/build.js
+  node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=REALBAND
