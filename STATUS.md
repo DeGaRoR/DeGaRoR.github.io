@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-22T00:55:08Z
-RUNNING: planes-finkeel-fly since 00:55Z (m_c172 circuit; 6 circuits in all; then planes-cabin-1-a2)
+2026-12-22T00:57:27Z
+RUNNING: none (idle)
 QUEUE PLACES: 1 pl-exp-g3 (* Perf Lead; 2f2f8857d, 8 gates; a pl- job, first after the running job) / 2 planes-cabin-1-a2 (* Planes; 0c01992e5, 21 gates with BOATLAB) / 3 planes-cabin-1-m (* Planes; master 6167a7873, 19 gates with BOATLAB) / 4 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 5 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built) / 6 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min) / 7 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 8 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 9 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates) / 10 heads-1 (* Livery; line A a272f6863 vs line B master 28eb53644, built; 30 gates each)
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
@@ -26,3 +26,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pl-exp-g1 pl-exp-g1 on 6d7a61c15 (claude/perf-experience-1): PASS 7 / FAIL 1 / NO VERDICT 0 of 8; red: EXPERIENCE -> claude/ci-results-pl-exp-g1
 - planes-finkeel-m planes-finkeel-m on 28eb53644 (master): PASS 6 / FAIL 6 / NO VERDICT 0 of 12; red: REALBAND,TAKEOFF,DESIGNCHECK,JOINPARITY,TAILWHEEL,ARCHETY -> claude/ci-results-planes-finkeel-m
 - pl-exp-g2 pl-exp-g2 on f0aa3b092 (claude/perf-experience-1): PASS 7 / FAIL 0 / NO VERDICT 0 of 7 -> claude/ci-results-pl-exp-g2
+- planes-finkeel-fly planes-finkeel-fly: 6 of 6 circuits run, 6 exit 0 (a_ = 72da83afc claude/planes-finkeel-1, m_ = 28eb53644 master; --world jolene). No GATE l -> claude/ci-results-planes-finkeel-fly
