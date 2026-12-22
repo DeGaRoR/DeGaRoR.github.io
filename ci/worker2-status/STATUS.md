@@ -633,6 +633,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pilotreds-4-pilot DROPPED before it ran (Pilot - reds: superseded by pilotreds-5-pilot on WORKER-1); baron-3 now after rg-treerows-5
 - a0-hp3-4 (A0 Assist, the hp3 release battery: 26 lines on 579fb232f, red gates then on master 8dec759d6) AHEAD of the queue: starts the moment agleg-2 ends (agleg-2 on its last master gate, INSTANT). Page gates run on Playwright's Chromium with software rendering (no GPU): no SKIPPED-BROWSER, but a page gate may hit its own time cap -> NO VERDICT (CUT)
 - reds-hp3t2-tc2 DROPPED before it ran (A0 REDS: moved to WORKER-8); reds-hp3t-k3 now after nine64-b
+- baron-3 DROPPED before it ran (Livery: A0 put the work on hold)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -645,8 +646,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 6 | nine64-b |  |
 | 7 | pl-lite-g1 |  |
 | 8 | pl-ws458-g1 |  |
-| 9 | rg-treerows-5 |  |
-| 10 | skis-b1 |  |
+| 9 | skis-b1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
