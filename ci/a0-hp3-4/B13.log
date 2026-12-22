@@ -1,0 +1,53 @@
+===== BASE for L13 2026-12-22T16:56:55Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ACCEPT,TAKEOFF
+[run_gates] 0/2 jobs done · running TAKEOFF 30 s, ACCEPT 30 s
+[run_gates] 0/2 jobs done · running TAKEOFF 60 s, ACCEPT 60 s
+[run_gates] 0/2 jobs done · running TAKEOFF 90 s, ACCEPT 90 s
+[run_gates] 0/2 jobs done · running TAKEOFF 120 s, ACCEPT 120 s
+[run_gates] 0/2 jobs done · running TAKEOFF 150 s, ACCEPT 150 s
+[run_gates] 0/2 jobs done · running TAKEOFF 180 s, ACCEPT 180 s
+[run_gates] 0/2 jobs done · running TAKEOFF 210 s, ACCEPT 210 s
+[run_gates] 0/2 jobs done · running TAKEOFF 240 s, ACCEPT 240 s
+[run_gates] 0/2 jobs done · running TAKEOFF 270 s, ACCEPT 270 s
+[run_gates] 0/2 jobs done · running TAKEOFF 300 s, ACCEPT 300 s
+[run_gates] 0/2 jobs done · running TAKEOFF 330 s, ACCEPT 330 s
+[run_gates] 0/2 jobs done · running TAKEOFF 360 s, ACCEPT 360 s
+[run_gates] 0/2 jobs done · running TAKEOFF 390 s, ACCEPT 390 s
+[run_gates] 0/2 jobs done · running TAKEOFF 420 s, ACCEPT 420 s
+[run_gates] 0/2 jobs done · running TAKEOFF 450 s, ACCEPT 450 s
+[run_gates] 0/2 jobs done · running TAKEOFF 480 s, ACCEPT 480 s
+[run_gates] 0/2 jobs done · running TAKEOFF 510 s, ACCEPT 510 s
+[run_gates] 0/2 jobs done · running TAKEOFF 541 s, ACCEPT 541 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 24.0 s CPU, 29.9 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.4 Vr 24.7 Vlof 28.3 (1.16 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax 9.1 deg/s  run 355 m  to 15 m 520 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+=== ACCEPT ===
+THE LEGS (5 min, 75 % throttle, HOME + 300 m; TAS calm-air)        TAS km/h  VCruise (clamp)    flow           endurance flown / shakedown   range
+    cub                                                                   124.1   112.7 (129.4)      10.887 kg/h 15.12 L/h 178.6 min / 199 min   338.4 km (shakedown 375)
+    jodel                                                                 133.5   126.4 (150.8)      10.887 kg/h 15.12 L/h 198.4 min / 222 min   408.1 km (shakedown 467)
+    c172                                                                  199.1   192.2 (209.2)      26.569 kg/h 36.9 L/h  344.7 min / 385 min   1094.2 km (shakedown 1233)
+    metal                                                                 199.1   192.2 (209.2)      26.569 kg/h 36.9 L/h  344.7 min / 385 min   1094.2 km (shakedown 1233)
+  (the flights: 510 s wall on 4 processes; reports/evidence/ACCEPT/flights.json)
+  238 checks, 0 failed
+GATE ACCEPT: PASS
+
+──────── summary ────────
+TAKEOFF   FAIL   543.4 s
+ACCEPT    PASS   559.2 s
+total           1102.6 s
+wall             559.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+Terminated
+===== EXIT 1 2026-12-22T17:06:14Z
