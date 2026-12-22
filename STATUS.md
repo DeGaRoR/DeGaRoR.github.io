@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T22:26:21Z
+2026-12-22T22:29:38Z
 RUNNING: pl-edit-a-dc3 r3 since 20:54Z (46dae0de7, _instant_pick_check --builds dc3 --all, ALONE; slower per row)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3-r3 at 22:14Z: 
@@ -156,3 +156,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - ws522-cowl2 (* Garage ~22:04Z, short: _cowl_check.js on claude/garage-ws522 5f24a16ef, no build) -> helper 25, right after r60-cook-3 and before ppread (all 6 helper slots busy; WORKER-4 runs nothing beside r3)
 - deform-w4-certconv DONE (helper 23, master 8dec759d6, probe only): 104 builds; any case conv >= 1e-3: 83; governing a member: 81; validated set with one: cub, petrel, twinFloats, metal, jodel, the Archaeopteryx, PC-6 drafting + skis, REAL-FIGURES pc6_drafting/chinook_corrected/archaeopteryx/cub_chord160/carbon_cub_ss/jodel_geo/pa18_floats_chord160; all 472 unconverged solves stopped at the 60-round limit; rudRA governs 8561 members over 40 builds. 1 file missing (plane_lists row 52). Helper 23 now on ls4e, then certfix table
 - deform-w4-ls4e DONE (helper 23, 5a8c95e71, probe only): breaks at 6.44 g (first beam 147 33(WR)-43(WB), bond, kink: the root box's vertical web, which sparCap does not scale); genLoadStatic NOT SOLVED; own caps: 303 at 9.52 g, 174 at 7.28 g; no sparCap x in 2.5-4.0 reaches ~8.2 g (6.53 -> 6.21, falling); lowest elastic 26.99; unconverged cases 14. gliders-wip tip has since moved to 35a33832b. Helper 23 now on the certfix table
+- deform-w4-ls4f (* Deform ~22:30Z, round 2, ahead of ppread: LS4 on A gliders-wip 47471222e (Game's reshaped row) own caps + its cert break, and B deform-ls4cert-pair 42a5e688b (A + certfix 575b38134) destroy/static/cert.unconv) -> helper 23, beside or after its certfix table
