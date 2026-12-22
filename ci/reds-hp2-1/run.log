@@ -5,3 +5,15 @@ remote: A new clone in another folder is usually much faster, and you can also m
 remote: git clone --filter=blob:none --single-branch --branch BRANCH "$(git remote get-url origin)" NEW_FOLDER        
 
 ##### heads.txt
+28eb53644d1633992c9a4fd50a2f758dd4221a6e HEAD 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+
+##### 28eb53644d1633992c9a4fd50a2f758dd4221a6e.log
+build exit 1
+[run_gates] 0/27 jobs done · running DMGTYRE 30 s
+[run_gates] 0/27 jobs done · running DMGTYRE 60 s
+[run_gates] 0/27 jobs done · running DMGTYRE 90 s
+[run_gates] 0/27 jobs done · running DMGTYRE 120 s
+[run_gates] 0/27 jobs done · running DMGTYRE 150 s
+[run_gates] 0/27 jobs done · running DMGTYRE 180 s
+[run_gates] 0/27 jobs done · running DMGTYRE 210 s
+[run_gates] 0/27 jobs done · running DMGTYRE 240 s

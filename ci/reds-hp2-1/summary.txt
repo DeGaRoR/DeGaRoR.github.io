@@ -1,4 +1,5 @@
 == GATE lines per gate per side (B / C) ==
+B: build exit 1
 SKIS: B PENDING | C PENDING
 SOFTGROUND: B PENDING | C PENDING
 DMGTYRE: B PENDING | C PENDING
