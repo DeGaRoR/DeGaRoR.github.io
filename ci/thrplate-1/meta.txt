@@ -1,0 +1,8 @@
+job: thrplate-1
+ref: f789f2718d1fdc7a8a04ac6a0b0a5ca16f874103 (claude/planes-thrplate)
+HEAD (checked out, detached): f789f2718d1fdc7a8a04ac6a0b0a5ca16f874103
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T17:38:41Z
+nproc: 4
+node: v22.24.0
+runner: WORKER-10 (cloud), node only
