@@ -28,6 +28,8 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
 ##### L13 exit 1 (02:44:23)
 ##### L14 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INSTANTREL,GEN,FLOATSCLASSIC-WATER,DMGDRIVE (02:44:28)
 ##### L14 exit 1 (03:08:29)
+##### L15 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISARDENT,WS109,TREECRASH (03:08:34)
+##### L15 exit 1 (03:41:46)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -140,9 +142,9 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
   GEN              | PASS (4 shards)
   FLOATSCLASSIC-WATER | PASS
   DMGDRIVE         | FAIL
-  SKISARDENT       | -
-  WS109            | -
-  TREECRASH        | -
+  SKISARDENT       | FAIL (2)
+  WS109            | PASS (4 shards)
+  TREECRASH        | FAIL (shard 1/3 FAIL; shard 2/3 FAIL; 1 shard(s) PASS)
   GAUGECULL        | -
   PROFILE          | -
   SKIP-AMPHIB      | -
@@ -203,6 +205,13 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
     FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
 --- DMGDRIVE: FAIL
     FAIL    ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 15.87 cm, one frame of the shaking hub) stops it 4 frame(s) later (the next frame at the latest)
+--- SKISARDENT: FAIL (2)
+    FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
+    FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 5875 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+--- TREECRASH: FAIL (shard 1/3 FAIL; shard 2/3 FAIL; 1 shard(s) PASS)
+    FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54.5 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13726.25 (pooled p10-p90 spread 849.7)
+    FAIL  metal/trunk0 against the reference: broken p 0.018, pieces p 0.015, work MOVED p 0.000, mountOff p 0.653, cowlOff p 1.000 - work median 36580.55 -> 71940.75 (pooled p10-p90 spread 51157.2)
+    FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
 
 OOM kills since the container restart: 4
   [11888.996697] Memory cgroup out of memory: Killed process 7242 (node) total-vm:59765204kB, anon-rss:6541800kB, file-rss:33356kB, shmem-rss:0kB, UID:0 pgtables:61168kB oom_score_adj:0
