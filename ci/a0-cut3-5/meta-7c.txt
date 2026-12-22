@@ -1,0 +1,15 @@
+a0-cut3-5 resume - runner WORKER-7c (cloud, spawned by WORKER-7), on top of WORKER-7d's L1-L9 (branch tip 3ef739a)
+SHA: 1bcac9b094a611a7f434e84d58b5aa15277133da; worktree HEAD 1bcac9b094a611a7f434e84d58b5aa15277133da, checked (line L02b re-checks it)
+UTC start (7c): 2026-12-22T18:29:42Z; nproc 4; node v22.24.0; mem 15 GB
+origin/master in the worktree fetched at 2026-12-22T16:35:54Z (list line 1, by 7c)
+commands, run with bash from flyDiy/, in order (logs <name>.log, all in run-7c.log):
+L02b	test "$(git rev-parse HEAD)" = "1bcac9b094a611a7f434e84d58b5aa15277133da" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+L03b	node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+L09b	for n in 11 22 4 85 23 6 13 26; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done
+L10	for n in 12 106 10 9 25 17 102 50 47 110 54; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 11 of 42; a row per aeroplane in summary.txt
+L11	for n in 111 97 107 58 18 104 27 57 105 21 24; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 11 of 42; a row per aeroplane in summary.txt
+L12	for n in 103 8 1 113 53 61 109 108 38 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 10 of 42; a row per aeroplane in summary.txt
+L13	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SMALLFAR,LIVERY10,COMMITHYGIENE,COOKRETRY,BUILT
+L14	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DERIVED
+L15	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGN,MOUNTMATCH
+withheld gates: none (every named gate/check file is node-only; no browser launch, no wall-clock benchmark gate)
