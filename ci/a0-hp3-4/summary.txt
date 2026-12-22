@@ -1,4 +1,4 @@
-a0-hp3-4: line 5/26 in 10:04:08
+a0-hp3-4: line 6/26 in 10:06:20
 a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -34,20 +34,20 @@ L05 SKINMAT          PASS
 L05 TIPROW           PASS
 L05 PIERS            PASS
 L05 STRIPGROUND      PASS
-L06 RWYLIGHTS        not run yet
-L06 FIT              not run yet
-L06 WATER            not run yet
-L06 MASS             not run yet
-L06 DRAFTING         not run yet
-L06 CLOCK            not run yet
-L06 QSCUT            not run yet
-L06 LEAVES           not run yet
-L06 DRAG             not run yet
-L06 SNOWMUDFX        not run yet
-L06 ANIMOTION        not run yet
-L06 PLANELISTS       not run yet
-L06 WORLD            not run yet
-L06 FLOATSCLASSIC    not run yet
+L06 RWYLIGHTS        PASS
+L06 FIT              PASS
+L06 WATER            PASS
+L06 MASS             PASS
+L06 DRAFTING         PASS
+L06 CLOCK            PASS
+L06 QSCUT            PASS
+L06 LEAVES           PASS
+L06 DRAG             PASS
+L06 SNOWMUDFX        FAIL (1)
+L06 ANIMOTION        PASS
+L06 PLANELISTS       PASS
+L06 WORLD            PASS
+L06 FLOATSCLASSIC    PASS
 L07 INTROSTATE       not run yet
 L07 GROUNDQUERY      not run yet
 L07 SOILWET          not run yet
@@ -135,5 +135,8 @@ L26 CERTPACE         not run yet
 
 == L04.log: ===== LINE 4/26 2026-12-22T10:03:19Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,WORLDRAIL,REFLOCK,BENCHREPORT,HWCOV,HISTORY,ENERGYBASE,FLIGHTEVIDENCE,LOADS,TUTORLOCK,STOREDRAW,PATCHB -> ===== EXIT 0 2026-12-22T10:03:35Z
 == L05.log: ===== LINE 5/26 2026-12-22T10:03:38Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SEATS,FADES,ASSETBUDGET,DAY,REALREFS,STORAGE,ELEC,STORY,PLANETHUMB,WEARTAB,SKINMAT,TIPROW,PIERS,STRIPGROUND -> ===== EXIT 0 2026-12-22T10:04:08Z
+== L06.log: ===== LINE 6/26 2026-12-22T10:04:11Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RWYLIGHTS,FIT,WATER,MASS,DRAFTING,CLOCK,QSCUT,LEAVES,DRAG,SNOWMUDFX,ANIMOTION,PLANELISTS,WORLD,FLOATSCLASSIC -> ===== EXIT 1 2026-12-22T10:06:19Z
+  SNOWMUDFX FAIL rows, word for word:
+      FAIL E the cost on powder: the frame's simulation p99 under 1 ms (node), the batch within the pools - median 60 us, p99 2407 us, 316 instances
 
-counts so far: PASS 28 / FAIL 0 / NO VERDICT 0
+counts so far: PASS 41 / FAIL 1 / NO VERDICT 0
