@@ -1,0 +1,5 @@
+job reds-hp3r-1 from * A0 REDS (hp-test-3's ready)
+ref f020d5a3bf6eeeeb39282dbfdbfef27f68bb5b12 (claude/reds-hp3-ready2 (BUILT as committed, build 0a89a91a8f1e; --no-build))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-22T08:25:21Z
+NOTE: All 7 gates are node only: DMGPAGEW opens the page in node (_page_node.js, virtual clock), not a browser; the wall-clock reads in DMGSKINGPU / DMGPAGEW are printed costs only, no verdict on them. Nothing skipped; the command is run as sent. G2 adds each gate's own GATE line and every FAIL row word for word (verdicts.js), and the build hash line. Started beside openfus1-gates-b once a0-boathull-c3b ended (landing jobs first).
