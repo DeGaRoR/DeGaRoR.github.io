@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy
-- updated: 2026-12-22T23:40:22Z (UTC)
+- state: busy (2 jobs)
+- updated: 2026-12-22T23:58:51Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-ws189-4ab (7edf76140 A/B; A side)
-- last progress: 23:40Z reds-dsim1-1 + reds-dsim1-m FINISHED; 4ab A: 1/14 jobs done · running DMGSCAR 478 s
+- running job: acc3b-1 (from * Pilot; 3b release blocker, 3357b83d4 build + ACCEPT) AND reds-ws189-4ab (A side)
+- last progress: 23:58Z acc3b-1 started (landing-class: a release blocker)
 - queue: empty
 
 ## Finished jobs
