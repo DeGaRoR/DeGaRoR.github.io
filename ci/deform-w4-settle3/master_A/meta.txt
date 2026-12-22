@@ -1,0 +1,15 @@
+JOB settle3 master_A
+SHA requested: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master)
+git rev-parse HEAD: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+nproc: 4
+node -v: v22.24.0
+checkout: fresh git worktree add --detach
+
+build (from flyDiy/): node tools/build.js -> exit=0; UTC 2026-12-22T19:12:50Z -> 2026-12-22T19:12:53Z; NOT committed
+
+run (from flyDiy/, detached): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGMEMBERS,DMGCERT,DMGGEAR,DMGNOSE,DMGFALL,DMGINST,DMGINTEGRITY,DMGCRASHUI,DMGSKINGPU,DMGWALL,DMGHEAL,DMGDAMP,DMGTYRE,DMGFABRIC,DMGSCAR,DMGOCCUPANT,SLOPE,TREECRASH,OBSTACLE,SKINMAT 2>&1 > run.log
+UTC 2026-12-22T19:12:53Z -> 2026-12-22T21:41:15Z; exit 1 (BATTERY: FAIL)
+run.log is the command's stdout verbatim, plus one RUN_EXIT line appended at its end. With '2>&1 > run.log' in that order, stderr (run_gates' '[run_gates] n/22 jobs done' progress ticks) went to the terminal, not run.log.
+
+git status --porcelain after the run:
+ M flyDiy/reports/evidence/DMG-SCAR2/gate_dmgscar.json
