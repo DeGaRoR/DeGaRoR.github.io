@@ -1,0 +1,9 @@
+HEAD 35a33832b1c080b75993656678dfb26ae299a532
+start 2026-12-22T22:20:12Z
+build: build exit 0, never committed; build 9923c3eef9e2
+end 2026-12-22T22:45:17Z
+HEAD check: match
+ref 35a33832b (origin/claude/gliders-wip); node tools/build.js in the throwaway worktree, as the job asks (never committed; output in build.log)
+cmd (from flyDiy/, nice 5): node tools/build.js >/dev/null && mkdir -p ci/gliders-selflw1 && timeout 1500 node tools/pilot_trace.js builds/archaeopteryx_2026-11-10.json --world jolene --from w23 --to w23 > ci/gliders-selflw1/archae_self_w23.log 2>&1; echo "self w23 rc=$?"; tail -8 ci/gliders-selflw1/archae_self_w23.log | cut -c1-600
+ran beside gliders-aoa1, gliders-still-*, pl-aero-g1, heat-impact-3 and ws526-sea-2 on WORKER-5's 4-CPU machine (load ~9-10)
+nproc 4; node v22.23.5

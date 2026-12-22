@@ -1,0 +1,3 @@
+NO VERDICT  gliders-selflw1 (35a33832b1c080b75993656678dfb26ae299a532, built 9923c3eef9e2): self w23 rc=124 - cut by the job's own 'timeout 1500'; archae_self_w23.log is EMPTY (0 bytes), so the tail printed nothing.
+
+WORKER-5's notes, from earlier logs: gliders-checks1 (77bb2ee55, no launch wheel) ran the same pilot_trace from HOME to HOME in 162 s wall (rejected take-off at 14.7 s); gliders-hang (7f4c59b4c) saw pilot_trace --from HOME --to HOME hang with empty output too, and its --prof showed it busy in step/substep/giveWay/aeroPass/islandSurface under runTrace. Not rerun: tell WORKER-5 if you want a rerun with --prof or a longer cap.
