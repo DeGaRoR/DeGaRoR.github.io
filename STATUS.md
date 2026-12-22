@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: ALIVE, busy
-- updated: 2026-12-22T09:16:33Z (UTC)
+- updated: 2026-12-22T09:17:40Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: deform-cert-a (from * Deform; c5fa383ed built; line g6 of 8) AND reds-eng-bake-5 (from * A0 REDS; ref 8e54dd7bab7e, bake2.sh over 111 SHAs; concurrent: no verdicts to perturb)
-- last progress: 2026-12-22T09:16:32Z ; cert: lineg8 - totals: 37 PASS, 14 FAIL, 0 NO VERDICT, 0 SKIP (gate's own), 2 SKIPPED by W8, 3 pending (rows; a sharded gate counts each shard); 
+- running job: deform-cert-a (from * Deform; c5fa383ed built; line g8 of 8, the last)
+- last progress: 2026-12-22T09:17:40Z reds-eng-bake-5 DONE
 - queue: empty
 
 ## Finished jobs
@@ -14,6 +14,7 @@
 - cars-shape-1g (LANDING, from * World; branch 1f3d34627 vs master 28eb53644, built, jobs=1): branch 4 FAIL 7 PASS | master 4 FAIL 7 PASS. OBSTACLE, PREMRASTER, PREMCOOK red on BOTH (same rows); SIMWORKER-EDGES red on both with DIFFERENT rows (master: crash in TAXI at step 1688; branch: capsized/broke up at step 3696; both after the af_car2 edit) - from re-runs alone on helper sessions after OOM here. out: claude/ci-results-cars-shape-1g @ 0aa33a5860a2
 - reds-eng-bake-3 (from * A0 REDS, ref 811f9720bd2f, HEAD==ref YES): no gates (bake job); 63/63 SHAs: 63 OK, 10 built, 53 asis, 0 worktree failures. Cut once by a worker restart (resumed, 1 SHA re-run) and paused 03:58-05:04Z for the landing job. out: claude/ci-results-reds-eng-bake-3 @ 38087d545845
 - reds-eng-bake-4 (from * A0 REDS, ref 811f9720bd2f, HEAD==ref YES): no gates (bake job); 37/37 SHAs processed: 37 OK, 0 non-zero write exit, 19 built, 18 asis, 0 worktree failures; DONE. out: claude/ci-results-reds-eng-bake-4 @ 9959f0dce94f
+- reds-eng-bake-5 (from * A0 REDS, ref 8e54dd7bab7e, HEAD==ref YES): no gates (bake job); 111/111 SHAs: 111 OK, 68 built, 43 asis, 0 worktree failures; DONE. out: claude/ci-results-reds-eng-bake-5 @ 67c47adb3ee2
 
 ## Declined
 (none)
