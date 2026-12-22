@@ -1,0 +1,14 @@
+job: a0-boathull-c2 (A0 Integration, for A0-BOAT: the boat-hull ready; W1/W2's a0-boathull-c/-m never came back)
+ref: 56c3c2720a254ef4892f3293cb69da20b452773e (claude/a0-boathull tip)
+git rev-parse HEAD = 56c3c2720a254ef4892f3293cb69da20b452773e (equals the ref)
+origin/master fetched at job start (2026-12-22T09:07:57Z): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+[build]: node flyDiy/tools/build.js in the checkout, NOT committed (WORKER-4's rule); then from flyDiy/, exactly as sent (bash): G=BOATLAB,HULL,FLOATS,FLOATSCLASSIC,FLOATKIT,FLOATLETTERS,HYDRODYN,HYDRO,SEAPLANE,WATER,WATERDAMP,WATERRAMP,PIERS,PLANELISTS,CARDS,COMMITHYGIENE; node tools/run_gates.js --no-build --only=$G --jobs=2 > /tmp/card.txt 2>&1; git show 28eb53644d1633992c9a4fd50a2f758dd4221a6e:flyDiy/tools/_cage_join.js > tools/_cage_join.js && node tools/run_gates.js --no-build --only=$G --jobs=2 > /tmp/master.txt 2>&1; git checkout tools/_cage_join.js; echo CARD; grep -E "^[A-Z0-9-]+ +(PASS|FAIL)|FAIL " /tmp/card.txt; echo MASTER-JOIN; grep -E "^[A-Z0-9-]+ +(PASS|FAIL)|FAIL " /tmp/master.txt
+card.log / master.log = the command's /tmp/card.txt and /tmp/master.txt, copied word for word; cmd_out.txt = what the command itself printed (its CARD / MASTER-JOIN grep lines)
+order: an a0- job, so first; after a0-rt-fix-2, the a0- job that came before it
+node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (SwiftShader)
+start: 2026-12-22T09:07:57Z; alone, light lane closed
+git status --porcelain after the build (never committed):
+   M flyDiy/dev.html
+   M flyDiy/index.html
+   M flyDiy/sw.js
+   M flyDiy/version.json
