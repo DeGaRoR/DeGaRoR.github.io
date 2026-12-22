@@ -555,7 +555,7 @@
     ultra:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, impTile: 256 },
   };
   const DEFAULT = 'gamer';
-  const PRESET_LABEL = { laptop: '0 phone', potato: '1 laptop', retro: '2 retro', current: '3 current', gamer: '4 gamer', ultra: '5 ultra' };   // THE LADDER 0-5 (the user 9 Dec: "Phone is 0, Laptop is 1, Retro is 2, Current is 3, Gamer is 4, Ultra is 5"; the ids stay)
+  const PRESET_LABEL = { laptop: '0 minimum', potato: '1 laptop', retro: '2 retro', current: '3 current', gamer: '4 gamer', ultra: '5 ultra' };   // THE LADDER 0-5 (the user 9 Dec: "Phone is 0, Laptop is 1, Retro is 2, Current is 3, Gamer is 4, Ultra is 5"; the ids stay)
   // DEFAULTS-2: WHAT GOES WITH THE GROUND besides its program - the far rocks' map (render_world) and how deep the mud is drawn (pavement
   // mudTier) follow the ground row: 'plain', 'lean' or 'full'. Gamer and ultra keep full's on any ground but plain; on the
   // other presets lean and the quick grounds (v2, v2b, v2c) take lean's: current and gamer as they were; retro lean's (A0, 16 Dec: plain had neither, and quick+ had brought full's unseen); a
@@ -567,7 +567,7 @@
   const SHADOW_WORDS = { off: 'no shadows', near: 'near shadows', full: 'full shadows', ultra: '4096 shadows' };
   const gw = p => GROUND_WORDS[PRESETS[p].ground], sw = p => SHADOW_WORDS[PRESETS[p].shadows];
   const PRESET_WHY = {
-    laptop:  '0 Phone - phones, Intel HD / UHD, AMD integrated: half resolution in flight, plain ground, no ground cover, sparse forest pictures, no shadows, no post effects',
+    laptop:  '0 Minimum - integrated graphics (Intel HD / UHD, AMD) and phones, the lightest picture: half resolution in flight, plain ground, no ground cover, sparse forest pictures, no shadows, no post effects',
     potato:  '1 Laptop - Iris Xe, GTX 600-900, GT / MX: plain ground, scattered clouds, soft AA and the bloom',
     retro:   '2 Retro - GTX 1060 / RX 580 class: ' + gw('retro') + ', near trees, ' + sw('retro') + ', the mist on the land, bloom and sun rays',
     current: '3 Current - RTX 3060 class: ' + gw('current') + ', a light ground cover, ' + sw('current') + ', smooth AA, water reflections',
@@ -1278,7 +1278,8 @@
   // as its name and its choices. A pick only changes the PENDING set (nothing recompiles, nothing re-streams); Apply commits them all
   // at once (setMany: one save, one apply, one settle screen, one reload check). The rows that need a restart wear a badge, and Apply
   // says "apply and restart" when one of them changed. The rails launch this panel.
-  const RUNG = { laptop: ['0', 'Phone', 'phones, Intel HD / UHD, AMD integrated'], potato: ['1', 'Laptop', 'Iris Xe, GTX 600-900, GT / MX'],
+  const RUNG = { laptop: ['0', 'Minimum', 'integrated graphics and phones: the lightest picture'],   // ("0 Minimum", the user 22 Dec: "Agree with 0 minimum" - it was "0 Phone", read as Wingsmith Lab, which it is not)
+                 potato: ['1', 'Laptop', 'Iris Xe, GTX 600-900, GT / MX'],
                  retro: ['2', 'Retro', 'GTX 1060, RX 580 class'], current: ['3', 'Current', 'RTX 3060 class'],
                  gamer: ['4', 'Gamer', 'RTX 3080 class'], ultra: ['5', 'Ultra', 'everything at its maximum'] };
   // the water and its mirror as ONE choice (the user 9 Dec): simple / auto / full - a saved mix the three do not name ('on', the live
