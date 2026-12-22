@@ -1,0 +1,9 @@
+HEAD 53180ab72147ace38aadcba48f8a1096573b0b8f
+start 2026-12-22T20:58:47Z
+committed core: STALE
+build: node tools/build.js exit 0 (build 87b59284fab6), never committed; core now fresh
+end 2026-12-22T21:03:38Z
+HEAD check: match
+cmd (from flyDiy/, nice 5 on each probe): mkdir -p ci/gliders-fix2 && for m in cartow winch; do timeout 900 node tools/glider_probe.js ls4 $m w23 --T=60 --trace --dt=0.1 > ci/gliders-fix2/ls4_$m.log 2>&1; echo "$m rc=$?"; done  (the rc lines: rc.txt)
+ref 53180ab72 (origin/claude/gliders-wip); committed core STALE -> node tools/build.js in the throwaway worktree (never committed), as the job asks; build.log here
+nproc 4; node v22.23.5
