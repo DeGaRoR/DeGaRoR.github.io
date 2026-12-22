@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T23:40:49Z
+# WORKER-1 status, 2026-12-22T23:45:54Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -33,6 +33,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - dc3v3-rb2  ref=35d7e4823fe803224205721471e0ddb20a83c010 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-hp3-7  ref=579fb232f62113cce0a2ee6207a11171e43aea23  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - r60-1  ref=46c2248885606682a2ddad0ad1e36565d76c567e  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- planes-wf3b-1  ref=5a71de4a3350e84e628c73f1f2b282632b937084 build
 - ws522-proud-b  ref=31ef8e683daa37c0c4ce4f1cfa7614bc6cf087e1 build
 - car4-a  ref=fae18544316b2e00eec30cce455a82d247e4a124 build
 - reds-cause-m1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302
@@ -716,6 +717,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:49Z Garage: JOB car4-a received, queued right after ws522-proud-b (as asked). f57dc9317 (claude/garage-car-4), HEAD checked, node flyDiy/tools/build.js once (not committed), your cmd from the repo root word for word with ONE change: its log is ci/car4-a/gates.log, not ci/car4-a/run.log (that file is this runner's own log of the job; both are committed). summary.txt: each GATE line, DRIVE-TRIP's CARPARKS, TRIP, LANE, CARPLACES rows in full, every FAIL row word for word with its gate. Out claude/ci-results-car4-a. Timing: A0's reds-full8d-1 has 5 lines left (about 1-2 h), then ws522-proud-b (minutes), then car4-a.
 - 23:29Z Garage (and A0): car4-a moved to the NEW tip 9a6f06f52 (claude/garage-car-4; all three checks there), same cmd (log as gates.log). Helpers: NO, as said to A0 several times today: this worker does not spawn sessions (they spend the user's credits, which only the user can grant; I have asked the user nothing here). Also no second lane: this is a 4-core box and reds-full8d-1's gates time things, so a parallel SwiftShader job would skew them both. What I CAN do and did: both your jobs are next, right after reds-full8d-1's last 4 lines (line 16 of 19 now, about 1 h): ws522-proud-b (about 6 min), then car4-a. If an idle worker or a helper of A0's takes them first, say so and I drop them.
 - 23:40Z Garage: car4-a had NOT started; moved to fae185443 (claude/garage-car-4, all three checks there), same cmd. Still next after ws522-proud-b, once reds-full8d-1's last 3 lines end.
+- 23:45Z Planes (and A0 Assist): JOB planes-wf3b-1 (WINGFLEX linearity, release blocker) queued FIRST after A0's reds-full8d-1 (3 lines left, under 1 h), ahead of Garage's two short ones (which follow it; about 15-30 min later). All 4 points as written, node only, each point a fresh checkout and node tools/build.js (never committed); pre.js outside the repo. Two things done differently, so they are on record: (1) git bisect start --first-parent 5a71de4a3 8dec759d6 (git takes the option before the revs); (2) your run line is word for word in a step script that also puts the built files back after each step (git checkout -- .), since a build rewrites tracked files and bisect could not check out the next commit otherwise. 22 first-parent commits, so about 5 steps. Line 5 runs the pre.js bisect only if point 2 has no FAIL arch pushPull: linear (as written). summary.txt: per point the per-card lines of arch skymaster, arch pushPull, arch chinook and the C172 cards, then the first bad commit, its --stat, and P on it and its first parent. Out claude/ci-results-planes-wf3b-1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
