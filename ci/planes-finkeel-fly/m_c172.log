@@ -1,0 +1,21 @@
+===== 2026-12-22T00:55:10Z START (flyDiy/ of 28eb53644): node tools/pilot_trace.js builds/cessna172r_2026-11-08.json --world jolene
+Cessna 172 (file tail) HOME calm · normal
+  ROLL@0 LIFTOFF@23.4 CLIMB@44.8 CROSSWIND@89.1 DOWNWIND@131.1 BASE@278.8 FINAL@326 FLARE@380.3 ROLLOUT@387 STOPPED@413.3
+  take-off: run 236 m, lift-off 28.2 m/s (1 lift-off, rotation 16.1 deg/s) · crosswind turn at 183 m
+  circuit tracking: cross-track rms 1.1 m on the straights · bounces 0
+  CROSSWIND overshoot    2 m  settle 16 s  roll reversals 0.5/min
+  DOWNWIND  overshoot    2 m  settle 12.6 s  roll reversals 0.1/min
+  BASE      overshoot    9 m  settle 11.2 s  roll reversals 0.4/min
+  final: captured at 331 s · above-slope rms 2.2 m · V-VAppr rms 0.66 (mean 0.08) · thr 0.27..0.48
+  arrival 1: downwind 36.7 m/s (1.29 Vref) · base turn 36.8 m/s, 116.9 m lost on the base · final - m / 54.3 s, rolled out - m above · line |err| p50 1 p95 5 (below 150 m: 1 / 5, signed p50 -1) · flap at 12 s · -> FLARE
+  flare: from 12.8 m at -2.32 m/s, 6.7 s
+  departure: normal · Vx 31.7 m/s · run needed 407 m of 2325
+  circuit: left-hand at 305 m, join straight
+  approach: normal · Vref 28.4 m/s · aim 514 m in · flap 1 · run needed 242 m of 2325
+  landing: sink 1.13 m/s · 23.5 m/s = 1.08 Vs · 53 m past the aim · -0.5 m off · run 238 m
+  control reversals /min (da dr de): takeoff 13.4 24.1 4 · climb 0 0 1.4 · legs 4.3 7.1 2.9 · downwind 0.4 0.4 0.4 · base 1.3 3.8 2.5 · final 1.1 5.5 4.4 · landing 0 3.6 9.1
+  rollout: max heading 2.2 deg, 0 reversals, rudder 0.06 · 0 m off at the stop
+  stabilised approach: gate 91 m, 1 final judged, 0 go-arounds · worst / limit vLo 0.43 vHi 0.02 dev 0.25 sink 0.86 xt 0.18
+  completed at 413.3 s (128 s wall)
+{"key":"builds/cessna172r_2026-11-08.json","name":"Cessna 172","from":"HOME","to":"HOME","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"completed","phase":"STOPPED","t":413.3,"phases":["ROLL@0","LIFTOFF@23.4","CLIMB@44.8","CROSSWIND@89.1","DOWNWIND@131.1","BASE@278.8","FINAL@326","FLARE@380.3","ROLLOUT@387","STOPPED@413.3"],"goArounds":0,"verdicts":[],"slopeRoll":null,"takeoff":{"run":236,"Vlo":28.2,"lifts":1,"qMax":16.1},"climb":{"hTurn":183,"vsMean":3.24},"legs":[{"name":"CROSSWIND","overshoot":2,"settleT":16,"rollRev":0.5},{"name":"DOWNWIND","overshoot":2,"settleT":12.6,"rollRev":0.1},{"name":"BASE","overshoot":9,"settleT":11.2,"rollRev":0.4}],"final":{"captureT":331,"aboveRms":2.2,"vRms":0.66,"vErrMean":0.08,"thrMin":0.27,"thrMax":0.48},"flare":{"entryAgl":12.8,"entryVs":-2.32,"t0":380.3,"dur":6.7},"arrivals":[{"dw":true,"dwV":36.7,"dwVoverVref":1.29,"Vbase":36.8,"baseLost":116.9,"rollOut":null,"finalLen":null,"finalT":54.3,"lineP50":1,"lineP95":5,"lowP50":1,"lowP95":5,"signedP50":-1,"flapT":12,"end":"FLARE"}],"track":{"xtRms":1.1,"n":11136},"bounces":0,"pitchMax":9,"taxiIn":null,"stab":{"gateH":91,"finals":1,"ga":0,"committed":null,"worst":{"vLo":0.43,"vHi":0.02,"dev":0.25,"sink":0.86,"xt":0.18}},"landing":{"sink":1.13,"V":23.5,"VoverVs":1.08,"pastAim":53,"off":-0.5,"run":238,"three":false,"drift":0.03},"activity":{"takeoff":{"s":45,"da":13.4,"dr":24.1,"de":4},"climb":{"s":44,"da":0,"dr":0,"de":1.4},"legs":{"s":42,"da":4.3,"dr":7.1,"de":2.9},"downwind":{"s":148,"da":0.4,"dr":0.4,"de":0.4},"base":{"s":47,"da":1.3,"dr":3.8,"de":2.5},"final":{"s":54,"da":1.1,"dr":5.5,"de":4.4},"landing":{"s":33,"da":0,"dr":3.6,"de":9.1}},"rollout":{"maxE":2.2,"zeroX":0,"maxDr":0.06,"xtEnd":0},"Vs":26.4,"VsLanding":21.8,"VAppr":28.4,"appr":{"technique":"normal","Vref":28.4,"Vbase":28.4,"gust":0,"aimIn":514,"flap":1,"len":2325,"surface":5,"runNeed":242,"gs":0.082,"reqGs":0.055,"gsWhy":"type","obst":{"d":175,"h":9.6}},"dep":{"technique":"normal","Vx":31.7,"runNeed":407,"len":2325,"surface":5},"circuit":{"hand":"left","hC":305,"join":"straight","declared":null},"mass":1067,"sheet":{"Vs":25.8,"Vs0":21.84,"Vref":28.4,"Vrot":26.1,"Vx":31.67,"Vy":36.4,"Vbg":38.67,"Vms":29.39,"Vcruise":53.4,"climbMax":3.64,"sinkMin":2.94,"LDbest":11.52,"TORun":407,"LDGrun":242.41,"mass":1069.48},"tecs":true,"path":true,"wall":128}
+===== 2026-12-22T00:57:17Z EXIT 0
