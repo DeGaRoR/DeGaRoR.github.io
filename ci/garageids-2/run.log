@@ -1,0 +1,1039 @@
+################ LINE A attempt1 ################
+START 2026-12-22T03:28:54Z
+tools/flight_core.js (5243.5 KB), index.html (21316.9 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 0b81be6129b2 (495 named inputs), 3383 ms
+BUILD_EXIT 0
+CMD node flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=GARAGEIDS,ENGID,PARTS,ENGINEDIALS,SAVE,ENGINE,PROPFIT,REFLOCK,JOIN
+GATES_START 2026-12-22T03:28:57Z
+[run_gates] 0/9 jobs done · running GARAGEIDS 30 s, JOIN 30 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 60 s, JOIN 60 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 90 s, JOIN 90 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 120 s, JOIN 120 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 150 s, JOIN 150 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 180 s, JOIN 180 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 210 s, JOIN 210 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 240 s, JOIN 240 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 270 s, JOIN 270 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 300 s, JOIN 300 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 330 s, JOIN 330 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 360 s, JOIN 360 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 390 s, JOIN 390 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 420 s, JOIN 420 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 450 s, JOIN 450 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 480 s, JOIN 480 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 510 s, JOIN 510 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 541 s, JOIN 541 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 571 s, JOIN 571 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 601 s, JOIN 601 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 631 s, JOIN 631 s
+[run_gates] 0/9 jobs done · running GARAGEIDS 661 s, JOIN 661 s
+=== REFLOCK ===
+ok     selftest: the old grey-only rule fails row 1 (the gate sees a locked row that still shows its slider)
+REFLOCK 1 - the rule
+  ok     1 a locked follow row shows no slider, number box or readout  [0 of 3 shown]
+  ok     1 ...and a following row is disabled while it follows
+  ok     1 unlocked, the follow row shows all three  [3 of 3 shown]
+  ok     1 a locked link row shows no slider, number box or readout  [0 of 3 shown]
+  ok     1 unlocked, the link row shows all three  [3 of 3 shown]
+  ok     1 a link row is never disabled by the rule
+REFLOCK 2 - one mechanism
+  ok     2 syncFollow locks through rowLock
+  ok     2 syncSliders' follow branch locks through rowLock
+  ok     2 syncSliders' link branch locks through rowLock
+  ok     2 no other code in the syncs hides or greys a locked row's widgets
+REFLOCK 3 - every locked row is a row the rule covers
+  ok     3 mkRow gives every `follow` row its followEl (the rule's follow key)
+  ok     3 mkRow gives every `link` row its linkEl (the rule's link key)
+  ok     3 the pages declare locked rows: 46 follow, 18 link - all drawn by mkRow, all locked by rowLock
+GATE REFLOCK: PASS
+=== JOIN ===
+ok     span passes verbatim
+  ok     chord tip -> taper
+  ok     camber 4 / thick 12 -> NACA 4412
+  ok     position + centre map by name
+  ok     tip maps by name
+  ok     tip seat passes; sweep never written (G140)
+  ok     crank fields null while the crank is off
+  ok     crank chord + seat pass when the crank is on
+  ok     bracing maps
+  ok     G185: the default cabane (N, stated) and a null cabane height off a high wing
+  ok     G185: parasol position + cabane height
+  ok     G185: cabane style rides with the parasol
+  ok     G185: ailerons off -> span 0
+  ok     G185: one plane and the truss rows at their defaults (stated) with w2On off
+  ok     G185: the second plane carries its own rows
+  ok     G185: the truss keys map (I strut at 0.55, flying wires only)
+  ok     fairing switch -> gear.fairing (G121.1)
+  ok     third-wheel switch -> gear.twFairing (G121.2)
+  ok     leg-fairing switches -> gear.legFair / twLegFair (G133)
+  ok     droplet sliders -> gear.fairTail / twFairTail (G133)
+  ok     fairing build row -> gear.fairMat (G133)
+  ok     drawn shock -> gear.suspension (G132)
+  ok     drawn blade -> prop D / blades / material (G132)
+  ok     pitch stays the design tile's alone — the join claims no twist
+  ok     prop material map total over the 8 finishes, every entry a real row
+  ok     every drawn shock kind is a real GEN_SUSPENSION row
+  ok     control surfaces pass
+  ok     preset -> registry key
+  ok     registry row exists
+  ok     registry row for "continental A-65"
+  ok     registry row for "continental O-200"
+  ok     registry row for "lycoming IO-360"
+  ok     registry row for "jabiru 2200"
+  ok     registry row for "VW 2180"
+  ok     registry row for "flat twin"
+  ok     registry row for "flat six"
+  ok     registry row for "rotax 912 (flat)"
+  ok     registry row for "rotax 277"
+  ok     registry row for "rotax 582"
+  ok     registry row for "rotax 185"
+  ok     registry row for "Pioneer chainsaw 5.5 hp"
+  ok     registry row for "Hirth F-33"
+  ok     registry row for "Polini Thor 202"
+  ok     registry row for "Polini Thor 250"
+  ok     registry row for "Polini Thor 303"
+  ok     registry row for "Simonini Mini 3"
+  ok     registry row for "Joby JM1"
+  ok     registry row for "Verner Scarlett 7U"
+  ok     registry row for "Rotec R3600"
+  ok     registry row for "Clerget 9B"
+  ok     registry row for "P&W R-985"
+  ok     registry row for "P&W R-1830"
+  ok     registry row for "Walter Mikron III"
+  ok     registry row for "DH Gipsy Major"
+  ok     registry row for "Hirth HM 508D"
+  ok     registry row for "Argus As 10C"
+  ok     registry row for "Rolls-Royce Merlin 66"
+  ok     registry row for "lycoming O-320"
+  ok     registry row for "lycoming O-540"
+  ok     registry row for "continental IO-550"
+  ok     registry row for "lycoming IO-720"
+  ok     registry row for "rotax 915 iS"
+  ok     registry row for "rotax 916 iS"
+  ok     registry row for "rotax 912 iS"
+  ok     registry row for "Ranger L-440"
+  ok     registry row for "Continental W-670"
+  ok     registry row for "Jacobs R-755"
+  ok     registry row for "Vedeneyev M-14P"
+  ok     registry row for "P&W R-1340"
+  ok     registry row for "rotax 503"
+  ok     registry row for "EMRAX 268"
+  ok     registry row for "P&W PT6A-42"
+  ok     registry row for "P&W PT6A-60A"
+  ok     registry row for "RC 2212 outrunner"
+  ok     registry row for "RC 6374 outrunner"
+  ok     registry row for "e-PPG 12 kW"
+  ok     registry row for "FES sustainer"
+  ok     registry row for "EMRAX 228"
+  ok     registry row for "pipistrel E-811"
+  ok     registry row for "SP260D-class"
+  ok     registry row for "P&W PT6A-114A"
+  ok     registry row for "P&W PT6A-34"
+  ok     registry row for "P&W PT6A-27"
+  ok     gear measurements pass (wheelR, not contactR)
+  ok     measured third wheel passes (G51)
+  ok     cabin envelope passes
+  ok     tail arm passes
+  ok     tail-end section passes (G49)
+  ok     cowl deck passes (G49)
+  ok     pillar proportions pass (G52)
+  ok     wing station passes (G52)
+  ok     mains station passes (G52)
+  ok     ride height passes (G53)
+  ok     shape family passes (G54)
+  ok     boom profile passes (G54.1)
+  ok     tail surfaces pass (G54.3)
+  ok     P1: the areas, the mean chords, the dorsal and the control chords pass
+  ok     P4: the measured tapers pass
+  ok     seating + pilots pass (sectioned)
+  ok     capacity + occupancy pass (G180: seats 4, occupied 1,1,0,0, pax 0)
+  ok     spec.cage rides along
+  ok     resolveSpec + genFrame -> finite CG, mass 564 kg
+  ok     engine survives normalisation
+  ok     RESOLVED cab halfW = measured 0.52, not auto
+  ok     RESOLVED cab h = measured 1.21, not auto
+  ok     RESOLVED tail arm = measured 5.1, not auto
+  ok     RESOLVED tail-end section = measured (tailY 0)
+  ok     RESOLVED cowl deck = measured 0.66, not auto
+  ok     RESOLVED pillar proportions = measured, len not auto
+  ok     RESOLVED fairing = spat, through the clamp
+  ok     RESOLVED third-wheel fairing = full, through the clamp
+  ok     RESOLVED fairing state 0 -> none
+  ok     RESOLVED fairing state 2 -> full
+  ok     RESOLVED fairing instruments = drawn, through the clamp
+  ok     RESOLVED out-of-range droplet clamps to 1.60, unknown layup -> glass
+  ok     RESOLVED suspension = drawn oleo, through the clamp
+  ok     RESOLVED suspension state 0 -> spring
+  ok     RESOLVED suspension state 1 -> bungee
+  ok     RESOLVED suspension from leg kind 0 -> spring
+  ok     RESOLVED suspension from leg kind 2 -> oleo
+  ok     RESOLVED prop = drawn 3-blade carbon 2.10 m
+  ok     RESOLVED prop name derived from the drawn blade: 3-blade carbon 2.10 m
+  ok     RESOLVED post gap = measured 0.42
+  ok     RESOLVED wing LE station = measured 0.55, not auto
+  ok     RESOLVED mains station = measured 0.82
+  ok     RESOLVED seating side2, crew 2
+  ok     RESOLVED capacity 4 off cabin.seats (not the table's 2), two aboard off the list (G180)
+  ok     RESOLVED gear track + wheelR = measured
+  ok     RESOLVED ride height = measured -0.31, not auto (G53)
+  ok     RESOLVED shape family = measured boom
+  ok     RESOLVED boom profile = measured rows, clamped envelope
+  ok     RESOLVED tail surfaces = measured, stations not auto
+  ok     P1 RESOLVED: Sh 2.1 / Sv 0.99 stand (not auto), mean chords, dorsal 0.12, control chords 0.38 / 0.31
+  ok     P1 FRAME: the stab strips sum to Sh 2.1 and the fin strip is Sv 0.99 (2.1000 / 0.9900)
+  ok     P1 FRAME: the measured (smaller) control chords reach the tau (0.489 < 0.500, 0.483 < 0.550)
+  ok     P4 FRAME: the tail has spar nodes (HF 6, HR 6, VF 3, VR 3) and one tip a side
+  ok     P4 FRAME: the tip nodes and the apex are made before their spars (the first-tagged rule)
+  ok     P4 FRAME: 156 tail-class members, none of the tail on the fuselage class
+  ok     P4 FRAME: every stab and fin strip names its four spar nodes
+  ok     P4 FRAME: the trusses stand on the measured tapers (0.6 / 0.7)
+  ok     P4 FRAME: the front spar carries through (HF0L–HF0R)
+  ok     P4: the strips keep their kind
+  ok     FRAME mid-boom floor follows the measured profile (0.280 vs 0.280)
+  ok     RESOLVED tailwheel station/height/radius = measured
+  ok     RESOLVED contactR derives from the measured wheelR
+  ok     measurement-less export still builds
+  ok     a P without skinOn writes no covering
+  ok     skinOn 1 -> fuselage.covering skin (stated)
+  ok     glazeOn 1 / 0 -> cabin.glazing glass / none (both stated)
+  ok     wgCons 0 / 1 -> wings[0].material null / carbon (both stated)
+  ok     finCons / stCons 0 -> the tail materials null (stated)
+  ok     skinOn 0 -> fuselage.covering open
+  ok     RESOLVED covering = open
+  ok     an open frame is lighter than the covered one (563.7 -> 550.8 kg)
+  ok     an open frame is draggier (fusCdA 0.510 -> 0.958 m2)
+  ok     a nonsense covering clamps to skin
+  ok     a P without the tile writes no material; with it, the tile's (undefined)
+  ok     intCons 0 -> fuselage.material carbon
+  ok     RESOLVED material = carbon
+  ok     intCons 1 -> fuselage.material tubeFabric
+  ok     RESOLVED material = tubeFabric
+  ok     intCons 2 -> fuselage.material wood
+  ok     RESOLVED material = wood
+  ok     intCons 3 -> fuselage.material alloy
+  ok     RESOLVED material = alloy
+  ok     intCons 4 -> fuselage.material aluTube
+  ok     RESOLVED material = aluTube
+  ok     intCons 5 -> fuselage.material glass
+  ok     RESOLVED material = glass
+  ok     intCons 6 -> fuselage.material softShell
+  ok     RESOLVED material = softShell
+  ok     an alloy fuselage is heavier than the tube one (45.7 -> 80.7 kg)
+  ok     an out-of-range tile clamps to the last row (aluTube since G466; glass since G2047; the soft shell since the weight study's L4)
+  ok     default mount: nose, no station written
+  ok     engMount 1 -> pusher at the drawn station
+  ok     RESOLVED engAt = the drawn pusher station
+  ok     pusher frame: two mount nodes at x 3.1 (13.0/13.0 kg of blades), the engine (65.5 kg) on its CG node 0.23 m ahead of the flange
+  ok     a pusher is one engine
+  ok     engMount 3 -> a wing pair, |z| 2.1
+  ok     wing pair: nEngines 2, mirrored nacelle nodes at |z| 2.1
+  ok     engRotate 1 -> port +1, starboard -1 (tops inward)
+  ok     RESOLVED: the pair keeps its hands and stays mirrored in everything else
+  ok     engAt carries side (-1 port, +1 starboard) and sense
+  ok     engRotate 2 -> tops outward
+  ok     refs.engineOf: node 0 (port, z < 0) is engine 0, node 1 is engine 1
+  ok     params.engines carries side and sense to the viewer
+  ok     levers null: two equal engines, thrust their sum (3132 N)
+  ok     starboard lever at 50 %: half the port thrust (1566 / 783 N)
+  ok     a cut engine makes no thrust (its idling propeller's drag, -3.1e-3 N), the other still does
+  ok     port thrust alone is a real yaw moment (3289 N m)
+  ok     the nose swings on one engine (51.3 deg in 3 s)
+  ok     levers null again: even again
+  ok     engMount 2 -> over the wing, pylon 0.4, station derived
+  ok     RESOLVED over-the-wing engine sits a pylon above the deck (1.71 m)
+  ok     over-the-wing frame: mount nodes above the cabin
+  ok     boomX -> tail.type twinBoom
+  ok     RESOLVED Sv = two measured fins (1.440)
+  ok     P1: a measured twin Sv (the join doubled the drawn fin) stands over the twin rule
+  ok     a twin-boom spec builds
+  ok     the frame has two booms: the stab nodes at ±boomX, a fin node a boom
+  ok     default glazing writes nothing
+  ok     glazeOn 0 -> cabin.glazing none
+  ok     an open cockpit is lighter (563.7 -> 557.1 kg)
+  ok     a nonsense glazing clamps to glass
+  ok     a flat stab writes no tail.type
+  ok     cant 35 -> tail.type v, vAngle 35
+  ok     RESOLVED type v, vG = 35 deg
+  ok     RESOLVED V-tail keeps the measured projection 2.4 (2.400)
+  ok     RESOLVED V panel area = (span / cos) x chord
+  ok     P1: a measured V Svt 2.2 stands and its mean chord is Svt over the uncanted span
+  ok     V-tail frame builds, and has no FIN node
+  ok     a 10 deg dihedral stab is not a V
+  ok     engineFacts land as engines[0].custom
+  ok     the preset key survives as the fallback row
+  ok     RESOLVED pplant flies the custom facts under the honest name
+  ok     an unpriced custom row takes the market curve
+  ok     a custom-engined spec builds to a finite CG
+  ok     no facts -> no custom row (the registry preset flies)
+  ok     G199.3: unmeasured post rows are not written (the save's own stand)
+  ok     G199.3: unmeasured tail surface rows are not written
+  ok     G199.5: the cage's boom construction reaches the spec (rod / loft / twin)
+  ok     G199.5: ...and survives resolveSpec
+  ok     G199.5: the rod boom builds the same lattice (nodes and members)
+  ok     G199.5: every boom member carries ONE rodBoomK (1.000, the rule says computed) on k and its root on c, nothing else moved (77 boom, 294 other)
+  ok     G199.5: the stiffening weighs nothing
+  ok     G199.5: a cage without a boomStyle row declares a loft
+  ok     G199.5: turned to 4, every boom member is 4x (the switch works)
+  ok     G209: the PORT aileron (the cage's "ailR", at +z) goes DOWN for da > 0 (roll right)
+  ok     G209: the starboard aileron goes UP for da > 0
+  ok     G209: both flaps go DOWN for flap > 0
+  ok     G209: the elevator goes UP for de > 0 (nose up), no second drive on a flat stab
+  ok     G209: the rudder swings to PORT (+z) for dr > 0 (nose left)
+  ok     G209: a raked post hinges along its rake; the twin-boom's second rudder reads as a rudder
+  ok     G209: a cranked panel's aileron hinges along its own root, within 1 deg, either side
+  ok     G209: ...and still antisymmetric: port down, starboard up for da > 0
+  ok     G209: past 20 deg of cant both panels answer the rudder too, hinged along the canted root
+  ok     G209: V-tail de > 0: both panels UP
+  ok     G209: V-tail dr > 0 (nose left): port panel DOWN, starboard UP, both trailing edges to port
+  ok     G209: 10 deg of stab dihedral is not a V-tail
+  ok     P1: the vertex heuristic puts a horn-balanced rudder's pivot in the HORN (x -0.125)
+  ok     P1: the declared plane puts it on the post (x 0.000), axis up the post, drive and sign unchanged
+  ok     P1: a declared plane that catches no vertex falls back to the heuristic, and says so
+  ok     P1: the real horn-cut rudder (448 verts) pivots ON the declared plane (0.0025 m off), axis along the pitched post
+  ok     P1: ...where the vertex heuristic had put it 0.321 m forward, in the horn
+  ok     G209: the measured cant makes the spec a V-tail
+  ok     G209: V-tail dr > 0 yaws nose LEFT (1483)
+  ok     G209: V-tail de > 0 pitches nose UP (2147)
+  ok     G300: a partOf tag names the part, whatever the mesh is called
+  ok     G300: ...and on a single boom it still names it (the join finds no such part and keeps it static)
+  ok     G300: a boom fitting names its boom
+  ok     G300: the tail light names the rudder
+  ok     G267.2: the fin skin is a part on twin booms only
+  ok     G300: the root fillet belongs to the fin on twin booms
+  ok     the surfaces, links and the castor match by name as before
+  ok     the wheels and the prop match by name as before
+  ok     the struts and the engine units carry their members
+  ok     an unknown name, an unnamed group and a stab skin on a single boom keep walking (static)
+  ok     G1283: the wing envelope has its one home (GEN_WING_ENVELOPE.xLE)
+  ok     G1283: the station-cut row speaks exactly where the resolver cuts xLE (15/15 probes)
+  ok     G1283: a wing drawn 2.65 m ahead of the firewall flies at the envelope's -2.5 m and says so
+  ok     G1283: a station inside the envelope flies as measured, in silence
+  ok     G1283: no core loaded, no claim
+  ok     TAIL-ENV: the join says a tail value is cut exactly where the resolver cuts it AND the built aeroplane uses it (272/272 probes, 8 keys)
+  ok     TAIL-MSG: on a conventional tail the stab chord changes nothing built, its span does (the control: the proof can see a change)
+  ok     TAIL-MSG: a V without its panel area flies its stored chord, and a cut one is still said
+  ok     TAIL-MSG: a V with its panel area does not use the stored chord, and nothing is said
+  ok     TAIL-MSG: twin booms stand the fin by its stored chord, and a cut one is still said
+  ok     TAIL-ENV: a 0.235 fin stated as drawn (the Super Petrel) is measured, no line
+  ok     TAIL-ENV: the same fin on a tail not stated as drawn is still refused
+  ok     TAIL-ENV: no core loaded, no claim
+  ok     TAIL-MSG: every tail line on an official plane names a value its built aeroplane uses (1 lines)
+GATE JOIN: PASS
+=== ENGINE ===
+THERMO + PRICE over every registry row
+  ok     a65_sensenich74: family 'four' declared
+  ok     a65_sensenich74: cooling 'air' declared
+  ok     a65_sensenich74: coolKW finite (21.8)
+  ok     a65_sensenich74: piston burns (14.5 kg/h), draws nothing
+  ok     a65_sensenich74: price law 13520 inside the band of 11000 (x1.23)
+  ok     r1830_hs23e50: family 'four' declared
+  ok     r1830_hs23e50: cooling 'air' declared
+  ok     r1830_hs23e50: coolKW finite (402.8)
+  ok     r1830_hs23e50: piston burns (268.5 kg/h), draws nothing
+  ok     r1830_hs23e50: price law 95698 inside the band of 78000 (x1.23)
+  ok     io360_mccauley: family 'four' declared
+  ok     io360_mccauley: cooling 'air' declared
+  ok     io360_mccauley: coolKW finite (60.3)
+  ok     io360_mccauley: piston burns (40.2 kg/h), draws nothing
+  ok     io360_mccauley: price law 49233 inside the band of 52000 (x0.95)
+  ok     rotax277_pusher: family 'two' declared
+  ok     rotax277_pusher: cooling 'air' declared
+  ok     rotax277_pusher: coolKW finite (11.6)
+  ok     rotax277_pusher: piston burns (10.5 kg/h), draws nothing
+  ok     rotax277_pusher: price law 4476 inside the band of 5300 (x0.84)
+  ok     rotax185_direct: family 'two' declared
+  ok     rotax185_direct: cooling 'air' declared
+  ok     rotax185_direct: coolKW finite (3.9)
+  ok     rotax185_direct: piston burns (3.5 kg/h), draws nothing
+  ok     rotax185_direct: price law 1265 inside the band of 1200 (x1.05)
+  ok     pioneer55_chainsaw: family 'two' declared
+  ok     pioneer55_chainsaw: cooling 'air' declared
+  ok     pioneer55_chainsaw: coolKW finite (2.3)
+  ok     pioneer55_chainsaw: piston burns (2.0 kg/h), draws nothing
+  ok     pioneer55_chainsaw: price law 684 inside the band of 450 (x1.52)
+  ok     hirthf33_belt: family 'two' declared
+  ok     hirthf33_belt: cooling 'air' declared
+  ok     hirthf33_belt: coolKW finite (11.5)
+  ok     hirthf33_belt: piston burns (10.4 kg/h), draws nothing
+  ok     hirthf33_belt: price law 4451 inside the band of 5900 (x0.75)
+  ok     thor202_belt: family 'two' declared
+  ok     thor202_belt: cooling 'air' declared
+  ok     thor202_belt: coolKW finite (13.5)
+  ok     thor202_belt: piston burns (12.3 kg/h), draws nothing
+  ok     thor202_belt: price law 5369 inside the band of 5700 (x0.94)
+  ok     thor250_belt: family 'two' declared
+  ok     thor250_belt: cooling 'liquid' declared
+  ok     thor250_belt: coolKW finite (13.4)
+  ok     thor250_belt: piston burns (13.4 kg/h), draws nothing
+  ok     thor250_belt: price law 5925 inside the band of 6750 (x0.88)
+  ok     thor303_belt: family 'two' declared
+  ok     thor303_belt: cooling 'liquid' declared
+  ok     thor303_belt: coolKW finite (14.2)
+  ok     thor303_belt: piston burns (14.2 kg/h), draws nothing
+  ok     thor303_belt: price law 6308 inside the band of 7800 (x0.81)
+  ok     simonini_mini3: family 'two' declared
+  ok     simonini_mini3: cooling 'air' declared
+  ok     simonini_mini3: coolKW finite (13.5)
+  ok     simonini_mini3: piston burns (12.3 kg/h), draws nothing
+  ok     simonini_mini3: price law 5369 inside the band of 6750 (x0.80)
+  ok     vw2180_wood: family 'four' declared
+  ok     vw2180_wood: cooling 'air' declared
+  ok     vw2180_wood: coolKW finite (19.8)
+  ok     vw2180_wood: piston burns (13.2 kg/h), draws nothing
+  ok     vw2180_wood: price law 11913 inside the band of 8700 (x1.37)
+  ok     rotax582_ivo: family 'two' declared
+  ok     rotax582_ivo: cooling 'liquid' declared
+  ok     rotax582_ivo: coolKW finite (24.0)
+  ok     rotax582_ivo: piston burns (24.0 kg/h), draws nothing
+  ok     rotax582_ivo: price law 11581 inside the band of 8800 (x1.32)
+  ok     jabiru2200_std: family 'four' declared
+  ok     jabiru2200_std: cooling 'air' declared
+  ok     jabiru2200_std: coolKW finite (28.4)
+  ok     jabiru2200_std: piston burns (18.9 kg/h), draws nothing
+  ok     jabiru2200_std: price law 18996 inside the band of 21800 (x0.87)
+  ok     rotax912_warp: family 'four' declared
+  ok     rotax912_warp: cooling 'liquid' declared
+  ok     rotax912_warp: coolKW finite (25.0)
+  ok     rotax912_warp: piston burns (17.9 kg/h), draws nothing
+  ok     rotax912_warp: price law 17674 inside the band of 22000 (x0.80)
+  ok     rotax912is_warp: family 'four' declared
+  ok     rotax912is_warp: cooling 'liquid' declared
+  ok     rotax912is_warp: coolKW finite (30.9)
+  ok     rotax912is_warp: piston burns (22.1 kg/h), draws nothing
+  ok     rotax912is_warp: price law 23211 inside the band of 22000 (x1.06)
+  ok     o200_eprops: family 'four' declared
+  ok     o200_eprops: cooling 'air' declared
+  ok     o200_eprops: coolKW finite (33.6)
+  ok     o200_eprops: piston burns (22.4 kg/h), draws nothing
+  ok     o200_eprops: price law 23664 inside the band of 43000 (x0.55)
+  ok     r985_hs2b20: family 'four' declared
+  ok     r985_hs2b20: cooling 'air' declared
+  ok     r985_hs2b20: coolKW finite (151.2)
+  ok     r985_hs2b20: piston burns (100.8 kg/h), draws nothing
+  ok     r985_hs2b20: price law 67918 inside the band of 52000 (x1.31)
+  ok     verner7u_wood: family 'four' declared
+  ok     verner7u_wood: cooling 'air' declared
+  ok     verner7u_wood: coolKW finite (35.1)
+  ok     verner7u_wood: piston burns (23.4 kg/h), draws nothing
+  ok     verner7u_wood: price law 25075 inside the band of 31900 (x0.79)
+  ok     clerget9b_wood: family 'four' declared
+  ok     clerget9b_wood: cooling 'air' declared
+  ok     clerget9b_wood: coolKW finite (43.6)
+  ok     clerget9b_wood: piston burns (29.1 kg/h), draws nothing
+  ok     clerget9b_wood: price law 33291 inside the band of 37700 (x0.88)
+  ok     merlin66_rotol4: family 'four' declared
+  ok     merlin66_rotol4: cooling 'liquid' declared
+  ok     merlin66_rotol4: coolKW finite (538.9)
+  ok     merlin66_rotol4: piston burns (384.9 kg/h), draws nothing
+  ok     merlin66_rotol4: price law 108554 inside the band of 261000 (x0.42)
+  ok     rotec3600_std: family 'four' declared
+  ok     rotec3600_std: cooling 'air' declared
+  ok     rotec3600_std: coolKW finite (50.4)
+  ok     rotec3600_std: piston burns (33.6 kg/h), draws nothing
+  ok     rotec3600_std: price law 40133 inside the band of 43500 (x0.92)
+  ok     mikron3_wood: family 'four' declared
+  ok     mikron3_wood: cooling 'air' declared
+  ok     mikron3_wood: coolKW finite (21.6)
+  ok     mikron3_wood: piston burns (14.4 kg/h), draws nothing
+  ok     mikron3_wood: price law 13339 inside the band of 23200 (x0.57)
+  ok     gipsymajor1_wood: family 'four' declared
+  ok     gipsymajor1_wood: cooling 'air' declared
+  ok     gipsymajor1_wood: coolKW finite (43.6)
+  ok     gipsymajor1_wood: piston burns (29.1 kg/h), draws nothing
+  ok     gipsymajor1_wood: price law 33291 inside the band of 55000 (x0.61)
+  ok     hirth508_wood: family 'four' declared
+  ok     hirth508_wood: cooling 'air' declared
+  ok     hirth508_wood: coolKW finite (94.0)
+  ok     hirth508_wood: piston burns (62.7 kg/h), draws nothing
+  ok     hirth508_wood: price law 57520 inside the band of 58000 (x0.99)
+  ok     argus10c_wood: family 'four' declared
+  ok     argus10c_wood: cooling 'air' declared
+  ok     argus10c_wood: coolKW finite (79.2)
+  ok     argus10c_wood: piston burns (52.8 kg/h), draws nothing
+  ok     argus10c_wood: price law 54162 inside the band of 55100 (x0.98)
+  ok     o320_mccauley: family 'four' declared
+  ok     o320_mccauley: cooling 'air' declared
+  ok     o320_mccauley: coolKW finite (50.4)
+  ok     o320_mccauley: piston burns (33.6 kg/h), draws nothing
+  ok     o320_mccauley: price law 40133 inside the band of 52000 (x0.77)
+  ok     o540_hartzell: family 'four' declared
+  ok     o540_hartzell: cooling 'air' declared
+  ok     o540_hartzell: coolKW finite (78.8)
+  ok     o540_hartzell: piston burns (52.5 kg/h), draws nothing
+  ok     o540_hartzell: price law 54054 inside the band of 64000 (x0.84)
+  ok     io550_hartzell3: family 'four' declared
+  ok     io550_hartzell3: cooling 'air' declared
+  ok     io550_hartzell3: coolKW finite (104.0)
+  ok     io550_hartzell3: piston burns (69.3 kg/h), draws nothing
+  ok     io550_hartzell3: price law 59570 inside the band of 60900 (x0.98)
+  ok     io720_hartzell3: family 'four' declared
+  ok     io720_hartzell3: cooling 'air' declared
+  ok     io720_hartzell3: coolKW finite (134.1)
+  ok     io720_hartzell3: piston burns (89.4 kg/h), draws nothing
+  ok     io720_hartzell3: price law 65124 inside the band of 65300 (x1.00)
+  ok     rotax915_carbon: family 'four' declared
+  ok     rotax915_carbon: cooling 'liquid' declared
+  ok     rotax915_carbon: coolKW finite (44.1)
+  ok     rotax915_carbon: piston burns (31.5 kg/h), draws nothing
+  ok     rotax915_carbon: price law 36903 inside the band of 51600 (x0.72)
+  ok     rotax916_carbon: family 'four' declared
+  ok     rotax916_carbon: cooling 'liquid' declared
+  ok     rotax916_carbon: coolKW finite (49.1)
+  ok     rotax916_carbon: piston burns (35.1 kg/h), draws nothing
+  ok     rotax916_carbon: price law 42478 inside the band of 55300 (x0.77)
+  ok     ranger440_wood: family 'four' declared
+  ok     ranger440_wood: cooling 'air' declared
+  ok     ranger440_wood: coolKW finite (67.0)
+  ok     ranger440_wood: piston burns (44.7 kg/h), draws nothing
+  ok     ranger440_wood: price law 51095 inside the band of 50800 (x1.01)
+  ok     w670_hs2b: family 'four' declared
+  ok     w670_hs2b: cooling 'air' declared
+  ok     w670_hs2b: coolKW finite (73.8)
+  ok     w670_hs2b: piston burns (49.2 kg/h), draws nothing
+  ok     w670_hs2b: price law 52840 inside the band of 52200 (x1.01)
+  ok     r755_hs2b: family 'four' declared
+  ok     r755_hs2b: cooling 'air' declared
+  ok     r755_hs2b: coolKW finite (100.8)
+  ok     r755_hs2b: piston burns (67.2 kg/h), draws nothing
+  ok     r755_hs2b: price law 58932 inside the band of 59500 (x0.99)
+  ok     m14p_v530: family 'four' declared
+  ok     m14p_v530: cooling 'air' declared
+  ok     m14p_v530: coolKW finite (120.6)
+  ok     m14p_v530: piston burns (80.4 kg/h), draws nothing
+  ok     m14p_v530: price law 62750 inside the band of 62400 (x1.01)
+  ok     r1340_hs12d40: family 'four' declared
+  ok     r1340_hs12d40: cooling 'air' declared
+  ok     r1340_hs12d40: coolKW finite (201.2)
+  ok     r1340_hs12d40: piston burns (134.1 kg/h), draws nothing
+  ok     r1340_hs12d40: price law 75054 inside the band of 75400 (x1.00)
+  ok     rotax503_wood: family 'two' declared
+  ok     rotax503_wood: cooling 'air' declared
+  ok     rotax503_wood: coolKW finite (20.4)
+  ok     rotax503_wood: piston burns (18.5 kg/h), draws nothing
+  ok     rotax503_wood: price law 8586 inside the band of 4700 (x1.83)
+  ok     emrax268_carbon: family 'electric' declared
+  ok     emrax268_carbon: cooling 'air' declared
+  ok     emrax268_carbon: coolKW finite (11.8)
+  ok     emrax268_carbon: electric draws > shaft, burns nothing
+  ok     emrax268_carbon: price law 32100 inside the band of 32000 (x1.00)
+  ok     outrunner2212_9x47: family 'electric' declared
+  ok     outrunner2212_9x47: cooling 'air' declared
+  ok     outrunner2212_9x47: coolKW finite (0.0)
+  ok     outrunner2212_9x47: electric draws > shaft, burns nothing
+  ok     outrunner2212_9x47: price law 13 inside the band of 25 (x0.52)
+  ok     outrunner3548_12x6: family 'electric' declared
+  ok     outrunner3548_12x6: cooling 'air' declared
+  ok     outrunner3548_12x6: coolKW finite (0.1)
+  ok     outrunner3548_12x6: electric draws > shaft, burns nothing
+  ok     outrunner3548_12x6: price law 49 inside the band of 55 (x0.89)
+  ok     outrunner6374_18x10: family 'electric' declared
+  ok     outrunner6374_18x10: cooling 'air' declared
+  ok     outrunner6374_18x10: coolKW finite (0.2)
+  ok     outrunner6374_18x10: electric draws > shaft, burns nothing
+  ok     outrunner6374_18x10: price law 122 inside the band of 130 (x0.94)
+  ok     eppg_direct_130: family 'electric' declared
+  ok     eppg_direct_130: cooling 'air' declared
+  ok     eppg_direct_130: coolKW finite (1.3)
+  ok     eppg_direct_130: electric draws > shaft, burns nothing
+  ok     eppg_direct_130: price law 3600 inside the band of 3800 (x0.95)
+  ok     jobyjm1_direct: family 'electric' declared
+  ok     jobyjm1_direct: cooling 'air' declared
+  ok     jobyjm1_direct: coolKW finite (1.1)
+  ok     jobyjm1_direct: electric draws > shaft, burns nothing
+  ok     jobyjm1_direct: price law 3000 inside the band of 3000 (x1.00)
+  ok     fes_folding_100: family 'electric' declared
+  ok     fes_folding_100: cooling 'air' declared
+  ok     fes_folding_100: coolKW finite (2.4)
+  ok     fes_folding_100: electric draws > shaft, burns nothing
+  ok     fes_folding_100: price law 6600 inside the band of 9500 (x0.69)
+  ok     emrax228_3blade: family 'electric' declared
+  ok     emrax228_3blade: cooling 'air' declared
+  ok     emrax228_3blade: coolKW finite (6.0)
+  ok     emrax228_3blade: electric draws > shaft, burns nothing
+  ok     emrax228_3blade: price law 16500 inside the band of 11000 (x1.50)
+  ok     e811_velis: family 'electric' declared
+  ok     e811_velis: cooling 'liquid' declared
+  ok     e811_velis: coolKW finite (8.6)
+  ok     e811_velis: electric draws > shaft, burns nothing
+  ok     sp260d_class: family 'electric' declared
+  ok     sp260d_class: cooling 'air' declared
+  ok     sp260d_class: coolKW finite (28.6)
+  ok     sp260d_class: electric draws > shaft, burns nothing
+  ok     sp260d_class: price law 78000 inside the band of 90000 (x0.87)
+  ok     pt6a114a_hartzell3: family 'turbine' declared
+  ok     pt6a114a_hartzell3: cooling 'air' declared
+  ok     pt6a114a_hartzell3: coolKW finite (25.2)
+  ok     pt6a114a_hartzell3: piston burns (176.0 kg/h), draws nothing
+  ok     pt6a114a_hartzell3: price law 365418 inside the band of 390000 (x0.94)
+  ok     pt6a34_hartzell4: family 'turbine' declared
+  ok     pt6a34_hartzell4: cooling 'air' declared
+  ok     pt6a34_hartzell4: coolKW finite (28.0)
+  ok     pt6a34_hartzell4: piston burns (196.0 kg/h), draws nothing
+  ok     pt6a34_hartzell4: price law 411217 inside the band of 420000 (x0.98)
+  ok     pt6a42_hartzell4: family 'turbine' declared
+  ok     pt6a42_hartzell4: cooling 'air' declared
+  ok     pt6a42_hartzell4: coolKW finite (31.7)
+  ok     pt6a42_hartzell4: piston burns (221.9 kg/h), draws nothing
+  ok     pt6a42_hartzell4: price law 471371 inside the band of 455000 (x1.04)
+  ok     pt6a60a_hartzell4: family 'turbine' declared
+  ok     pt6a60a_hartzell4: cooling 'air' declared
+  ok     pt6a60a_hartzell4: coolKW finite (39.2)
+  ok     pt6a60a_hartzell4: piston burns (274.0 kg/h), draws nothing
+  ok     pt6a60a_hartzell4: price law 594569 inside the band of 590000 (x1.01)
+  ok     pt6a27_hartzell3: family 'turbine' declared
+  ok     pt6a27_hartzell3: cooling 'air' declared
+  ok     pt6a27_hartzell3: coolKW finite (20.5)
+  ok     pt6a27_hartzell3: piston burns (143.5 kg/h), draws nothing
+  ok     pt6a27_hartzell3: price law 291934 inside the band of 410000 (x0.71)
+  ok     legacy piston dict infers four/air
+  ok     legacy electric dict infers electric
+clampSpec: the custom row is bounded or dead
+  ok     garbage custom row dies at the door
+  ok     a smuggled giant is clamped to the envelope
+  ok     unknown enums fall back the legacy way
+  ok     an unpriced row takes the market curve
+  ok     the default spec carries no custom row
+  ok     no-custom resolve is deterministic
+  ok     engBox still sizes off the engine mass
+resolveSpec + genFrame: the custom engine flies
+  ok     resolveSpec flies the custom mass (S.pplant)
+  ok     Tstatic follows the custom watts on the P^(2/3) curve
+  ok     the engine's node moves by the installed delta (-20.34 kg = -20.34: dry -18 + install -2.34)
+  ok     frame mass moves by the installed delta and the gauge's follow (-23.8 kg in [-25.4, -20.3])
+  ok     a lighter nose moves the CG aft, never forward
+  ok     the def carries params.engine (solver + plaque read it)
+  ok     and it is the named custom engine
+  ok     an electric custom row keeps its aspiration into the def
+  ok     a turbocharged custom row keeps aspiration + critAlt into the def
+  ok     an NA row cannot smuggle a critAlt
+  ok     at 3 000 m the turbo still makes rated power (1), the NA one 71 %
+  ok     a turbine custom row keeps both keys through the clamp
+  ok     and its flat-rating margin and length ride with it
+  ok     the clamp put Jet-A in a turbine that asked for avgas
+  ok     the engine box has no cylinders and runs the declared length
+  ok     the def carries the turbine aspiration and its margin to the solver
+  ok     a piston cannot smuggle a flat-rating margin
+  ok     and the clamp took the kerosene out of it
+  ok     a registry PT6 flies as a turbine and burns Jet-A
+  ok     the turbine price curve sits on its own rows
+  ok     a custom cgAft survives the clamp and is the spec's reading
+  ok     a custom row without one reads the registry table's (912: 0.23)
+  ok     0.5 m more engine arm moves the CG aft by 7.8 cm (m_inst·0.5/M = 7.8, m_inst 67.8)
+  ok     the engine hangs on a CGE node when the row knows its CG
+  ok     and exactly the installed engine mass is on it (67.800 kg = 60 dry + 7.800 install; the blades stay on the flange, the locating members weigh nothing)
+GATE ENGINE: PASS
+=== ENGID ===
+ok     CAGE_ENG_FACTS exported
+  ok     the LATENT rows are in no default dict
+  ok     every panel row key has a default in engDefaults()
+  ok     a preset applied after a turbo preset carries no turbo (the audit leaves it alone)
+  ok     untouched 912 preset -> null (certified row flies)
+  ok     the custom engine keeps its saved slot (41): the catalogue before it, the presets added since after it
+  ok     the saved indices hold: 17 the O-320, 18 the O-540, 40 the PT6A-60A, 41 custom, 42 the Clerget, 43 the Merlin
+  ok     a bored-out dial under a CATALOGUE 912 does not fly: the row does
+  ok     the same dials under the custom engine ship facts
+  ok     and are named for what they are (custom Flat (boxer) 4-cyl 4952.6 L)
+  ok     912-derived family/cooling ride (four/liquid)
+  ok     a deviating catalogue build is flipped to the custom engine on load
+  ok     an untouched catalogue build is left alone
+  ok     a dress dial does not flip it
+  ok     more barrel fins is still a 912 -> null
+  ok     layout -> radial leads the list to the first radial (Verner Scarlett 7U)
+  ok     and that catalogue radial flies its own row
+  ok     layout -> V leads to the first V
+  ok     the custom engine follows no list
+  ok     and a custom radial is named for what it is (custom Radial 9-cyl 6.3 L)
+  ok     untouched flat twin -> its own facts (custom Flat (boxer) 2-cyl 1.4 L), not the A-65's
+  ok     untouched EMRAX -> null
+  ok     custom, rpm change -> custom Axial pancake electric 56 kW
+  ok     aspiration rides electric
+  ok     pack volts alone leaves the custom motor's power where it was
+  ok     engine layer off -> null
+  ok     the display order is a permutation of every option, the custom engine included
+  ok     the options read by non-decreasing power
+  ok     and the custom engine is the last option
+  ok     a Rotax 277 reads before a Twin Wasp
+  ok     every non-fantasy preset maps to a registry row
+  ok     CAGE_ENG_PRESET_LABELS exported
+  ok     rotax 582 option quotes its registry row: "rotax 582 · 43 kg · 48 kW"
+  ok     flat twin option quotes its own resolve, marked ≈: "flat twin · ≈41 kg · ≈26 kW"
+  ok     one label per option, the saved order, the custom engine at its slot
+  ok     untouched PT6A-34 -> null (certified row flies)
+  ok     the preset set the powertrain row to turbine
+  ok     custom, margin change -> custom PT6 reverse-flow turboprop 520 kW
+  ok     aspiration/family ride turbine, cooling air
+  ok     and the margin (1.43) and length (1.49 m) ride with it
+  ok     a fatter custom core makes more power (695 kW)
+  ok     powertrain flipped to piston leads the list to the first piston (continental A-65), a catalogue row
+  ok     the stacks are dress: a bare PT6A-114A is still a PT6A-114A -> null
+  ok     GEN_ENG_CG matches the bench for 52 rows
+  ok     a longer core moves the facts' CG aft (0.705 m behind the flange)
+  ok     the layer publishes its installation set and its panel items
+  ok     every installation key is a panel row
+  ok     a catalogue engine shows installation rows and nothing else (but the gearbox ratio and the maximum rpm)
+  ok     a catalogue piston engine shows its gearbox ratio and its maximum rpm (ENGINE ROWS, 21 Dec) — shown: gearRatio, rpmMax
+  ok     a catalogue 912 keeps 'exStyle'
+  ok     a catalogue 912 keeps 'exDrop'
+  ok     a catalogue 912 keeps 'exOut'
+  ok     a catalogue 912 keeps 'exAim'
+  ok     a catalogue 912 keeps 'exOutX'
+  ok     a catalogue 912 keeps 'exOutY'
+  ok     a catalogue 912 keeps 'exOutZ'
+  ok     a catalogue 912 keeps 'radX'
+  ok     a catalogue 912 keeps 'radY'
+  ok     a catalogue 912 keeps 'radZ'
+  ok     a catalogue 912 keeps 'radW'
+  ok     a catalogue 912 keeps 'radH'
+  ok     a catalogue 912 keeps 'radD'
+  ok     a catalogue 912 keeps 'airbox'
+  ok     a catalogue 912 keeps 'airStyle'
+  ok     a catalogue 912 keeps 'genOn'
+  ok     a catalogue 912 keeps 'mags'
+  ok     a catalogue 912 keeps 'leads'
+  ok     a catalogue 912 keeps 'leadR'
+  ok     a catalogue 912 keeps 'starter'
+  ok     a catalogue 912 keeps 'oilFilter'
+  ok     a catalogue 912 keeps 'battOn'
+  ok     a catalogue 912 keeps 'ecuOn'
+  ok     a catalogue 912 keeps 'mount'
+  ok     a catalogue 912 keeps 'mountGap'
+  ok     a catalogue 912 keeps 'fuelX'
+  ok     a catalogue 912 keeps 'thrY'
+  ok     and hides 'bore' — that would be another engine
+  ok     and hides 'stroke' — that would be another engine
+  ok     and hides 'cyl' — that would be another engine
+  ok     and hides 'rpm' — that would be another engine
+  ok     and hides 'finN' — that would be another engine
+  ok     and hides 'finR' — that would be another engine
+  ok     and hides 'rodPos' — that would be another engine
+  ok     and hides 'twoStroke' — that would be another engine
+  ok     and hides 'liquid' — that would be another engine
+  ok     and hides 'geared' — that would be another engine
+  ok     and hides 'blower' — that would be another engine
+  ok     and hides 'boost' — that would be another engine
+  ok     and hides 'critAlt' — that would be another engine
+  ok     and hides 'injected' — that would be another engine
+  ok     and hides 'stagger' — that would be another engine
+  ok     and hides 'bmepK' — that would be another engine
+  ok     and hides 'massK' — that would be another engine
+  ok     the custom engine shows 'bore'
+  ok     the custom engine shows 'stroke'
+  ok     the custom engine shows 'cyl'
+  ok     the custom engine shows 'finN'
+  ok     the custom engine shows 'blower'
+  ok     the custom engine shows 'exStyle'
+  ok     the custom engine shows 'radY'
+  ok     a catalogue inline can be clocked (cylinders point)
+  ok     and so can a catalogue V
+  ok     a boxer cannot: the row is not offered
+  ok     nor a radial
+  ok     a turboprop keeps its stacks (the exhaust is the airframe's)
+  ok     an electric keeps its cables, not its can
+  ok     rotax 912 (flat): no installation row moves the facts or the name
+  ok     P&W R-985: no installation row moves the facts or the name
+  ok     DH Gipsy Major: no installation row moves the facts or the name
+  ok     P&W PT6A-34: no installation row moves the facts or the name
+  ok     pipistrel E-811: no installation row moves the facts or the name
+GATE ENGID: PASS
+[run_gates] 8/9 jobs done · running GARAGEIDS 691 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 721 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 751 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 781 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 811 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 841 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 871 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 901 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 931 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 961 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 991 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 1021 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 1051 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 1081 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 1111 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 1141 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 1171 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 1201 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 1231 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 1261 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 1291 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 1321 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 1351 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 1381 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 1411 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 1441 s
+[run_gates] 8/9 jobs done · running GARAGEIDS 1471 s
+=== GARAGEIDS ===
+PASS piston (the Christen Eagle, Lycoming IO-360): the page flies the piston engine
+  PASS piston (the Christen Eagle, Lycoming IO-360): the walk reached the garage pages (216 view x part pages)
+  PASS piston (the Christen Eagle, Lycoming IO-360): 1 no id is held by two elements, on any of the 216 pages
+  PASS piston (the Christen Eagle, Lycoming IO-360): 2 no two shared sections on screen share a fold key, on any page
+[spawn error] ETIMEDOUT after 1500000 ms
+(exit code null)
+=== ENGINEDIALS ===
+1. EVERY REGISTRY ENGINE IS A POINT ON THE DIALS
+  ok     a point for each of the 53 registry engines
+  ok     a65_sensenich74      <- continental A-65: rpm 2300, geared 0, liquid 0, bmepK 0.923533, massK 1.06811  [cg aft 0.199 m, price 13520 vs 11000]
+  ok     r1830_hs23e50        <- P&W R-1830: rpm 2700, geared 1, gearRatio 1.78, bmepK 0.863858, massK 1.0587, cs 1  [cg aft 0.16 m, price 95698 vs 78000]
+  ok     io360_mccauley       <- lycoming IO-360: rpm 2700, geared 0, liquid 0, bmepK 1.02726, massK 0.957371  [cg aft 0.243 m, price 49233 vs 52000]
+  ok     rotax277_pusher      <- rotax 277: rpm 6250, geared 1, gearRatio 2.58, liquid 0, bore 0.072, bmepK 0.766484, massK 2.06117  [cg aft 0.113 m, price 4476 vs 5300]
+  ok     rotax185_direct      <- rotax 185: rpm 5800, geared 0, liquid 0, bmepK 0.413899, massK 1.69038  [cg aft 0.106 m, price 1265 vs 1200]
+  ok     pioneer55_chainsaw   <- Pioneer chainsaw 5.5 hp: rpm 7500, geared 0, liquid 0, bmepK 0.465365, massK 1.87005  [cg aft 0.097 m, price 684 vs 450]
+  ok     hirthf33_belt        <- Hirth F-33: rpm 6500, geared 1, gearRatio 2.2, liquid 0, bmepK 0.648775, massK 1.1978  [cg aft 0.116 m, price 4451 vs 5900]
+  ok     thor202_belt         <- Polini Thor 202: rpm 9000, geared 1, gearRatio 3.4, liquid 0, bmepK 0.840991, massK 1.41206  [cg aft 0.109 m, price 5369 vs 5700]
+  ok     thor250_belt         <- Polini Thor 250: rpm 8500, geared 1, gearRatio 3.3, liquid 1, bmepK 0.81515, massK 1.12537  [cg aft 0.113 m, price 5925 vs 6750]
+  ok     thor303_belt         <- Polini Thor 303: rpm 8000, geared 1, gearRatio 3.1, liquid 1, bmepK 0.794356, massK 1.14157  [cg aft 0.116 m, price 6308 vs 7800]
+  ok     simonini_mini3       <- Simonini Mini 3: rpm 7000, geared 1, gearRatio 2.6, liquid 0, bmepK 0.825973, massK 1.40278  [cg aft 0.113 m, price 5369 vs 6750]
+  ok     vw2180_wood          <- VW 2180: rpm 3200, geared 0, liquid 0, bmepK 0.770713, massK 1.09312  [cg aft 0.191 m, price 11913 vs 8700]
+  ok     rotax582_ivo         <- rotax 582: rpm 6500, geared 1, gearRatio 2.62, liquid 1, rpmMax 6800, bmepK 0.803209, massK 1.41802  [cg aft 0.168 m, price 11581 vs 8800]
+  ok     jabiru2200_std       <- jabiru 2200: rpm 3300, geared 0, liquid 0, bore 0.0975, bmepK 1.05777, massK 0.983748  [cg aft 0.198 m, price 18996 vs 21800]
+  ok     rotax912_warp        <- rotax 912 (flat): rpm 5800, geared 1, gearRatio 2.27, liquid 1, bore 0.0795, bmepK 1.03717, massK 1.12541  [cg aft 0.228 m, price 17674 vs 22000]
+  ok     rotax912is_warp      <- rotax 912 iS: rpm 5800, geared 1, gearRatio 2.43, liquid 1, bore 0.084, bmepK 1.14568, massK 1.13265  [cg aft 0.236 m, price 23211 vs 22000]
+  ok     o200_eprops          <- continental O-200: rpm 2750, geared 0, liquid 0, bmepK 1.00891, massK 0.983857  [cg aft 0.206 m, price 23664 vs 43000]
+  ok     r985_hs2b20          <- P&W R-985: rpm 2300, geared 0, bmepK 0.925665, massK 0.803741  [cg aft 0.154 m, price 67918 vs 52000]
+  ok     verner7u_wood        <- Verner Scarlett 7U: rpm 2400, geared 0, bmepK 1.80404, massK 1.25806  [cg aft 0.119 m, price 25075 vs 31900]
+  ok     clerget9b_wood       <- Clerget 9B: rpm 1250, geared 0, bmepK 0.595603, massK 0.495546  [cg aft 0.146 m, price 33291 vs 37700]
+  ok     merlin66_rotol4      <- Rolls-Royce Merlin 66: rpm 3000, geared 1, gearRatio 2.096, liquid 1, bmepK 0.900007, massK 1.08509  [cg aft 0.631 m, price 108554 vs 261000]
+  ok     rotec3600_std        <- Rotec R3600: rpm 3600, geared 1, gearRatio 2, bmepK 1.07643, massK 0.928857  [cg aft 0.124 m, price 40133 vs 43500]
+  ok     mikron3_wood         <- Walter Mikron III: rpm 2600, geared 0, liquid 0, bmepK 0.954596, massK 1.08982  [cg aft 0.312 m, price 13339 vs 23200]
+  ok     gipsymajor1_wood     <- DH Gipsy Major: rpm 2350, geared 0, liquid 0, bmepK 0.851372, massK 0.917258  [cg aft 0.389 m, price 33291 vs 55000]
+  ok     hirth508_wood        <- Hirth HM 508D: rpm 3000, geared 1, gearRatio 1.5, liquid 0, bmepK 1.10465, massK 0.905329  [cg aft 0.353 m, price 57520 vs 58000]
+  ok     argus10c_wood        <- Argus As 10C: rpm 2000, geared 0, liquid 0, bmepK 0.877546, massK 0.799892  [cg aft 0.394 m, price 54162 vs 55100]
+  ok     o320_mccauley        <- lycoming O-320: rpm 2700, geared 0, liquid 0, bmepK 0.969391, massK 0.941022  [cg aft 0.243 m, price 40133 vs 52000]
+  ok     o540_hartzell        <- lycoming O-540: rpm 2575, geared 0, liquid 0, bmepK 0.937795, massK 0.856837  [cg aft 0.333 m, price 54054 vs 64000]
+  ok     io550_hartzell3      <- continental IO-550: rpm 2700, geared 0, liquid 0, bore 0.13335, bmepK 1.15812, massK 0.933541  [cg aft 0.339 m, price 59570 vs 60900]
+  ok     io720_hartzell3      <- lycoming IO-720: rpm 2650, geared 0, liquid 0, bmepK 1.1638, massK 0.973161  [cg aft 0.422 m, price 65124 vs 65300]
+  ok     rotax915_carbon      <- rotax 915 iS: rpm 5800, geared 1, gearRatio 2.54, liquid 1, bmepK 1.21435, massK 1.34258  [cg aft 0.236 m, price 36903 vs 51600]
+  ok     rotax916_carbon      <- rotax 916 iS: rpm 5800, geared 1, gearRatio 2.54, liquid 1, bore 0.084, bmepK 1.21782, massK 1.37135  [cg aft 0.236 m, price 42478 vs 55300]
+  ok     ranger440_wood       <- Ranger L-440: rpm 2450, geared 0, liquid 0, bmepK 1.06298, massK 0.970759  [cg aft 0.497 m, price 51095 vs 50800]
+  ok     w670_hs2b            <- Continental W-670: rpm 2075, geared 0, bmepK 0.902708, massK 0.855281  [cg aft 0.153 m, price 52840 vs 52200]
+  ok     r755_hs2b            <- Jacobs R-755: rpm 2200, geared 0, bore 0.13335, bmepK 1.02508, massK 0.835019  [cg aft 0.155 m, price 58932 vs 59500]
+  ok     m14p_v530            <- Vedeneyev M-14P: rpm 2900, geared 1, gearRatio 1.52, bmepK 0.844615, massK 0.773867  [cg aft 0.136 m, price 62750 vs 62400]
+  ok     r1340_hs12d40        <- P&W R-1340: rpm 2250, geared 0, bmepK 0.939759, massK 0.846479  [cg aft 0.164 m, price 75054 vs 75400]
+  ok     rotax503_wood        <- rotax 503: rpm 6800, geared 1, gearRatio 2.58, liquid 0, bmepK 0.586142, massK 1.50474  [cg aft 0.163 m, price 8586 vs 4700]
+  ok     emrax268_carbon      <- EMRAX 268: canD 0.3, rpm 2400, geared 0, liquid 0, bmepK 1.92437, massK 0.628858  [cg aft 0.15 m, price 32100 vs 32000]
+  ok     outrunner2212_9x47   <- RC 2212 outrunner: rpm 9000, geared 0, liquid 0, bmepK 1.09078, massK 1.23884  [cg aft 0.025 m, price 13 vs 25]
+  ok     outrunner3548_12x6   <- RC 2212 outrunner: canD 0.035, canL 0.048, volts 14.8, rpm 11000, geared 0, liquid 0, bmepK 1.35547, massK 1.54776  [cg aft 0.045 m, price 49 vs 55]
+  ok     outrunner6374_18x10  <- RC 6374 outrunner: rpm 6300, geared 0, liquid 0, bmepK 1.30298, massK 0.961259  [cg aft 0.069 m, price 122 vs 130]
+  ok     eppg_direct_130      <- e-PPG 12 kW: rpm 2500, geared 0, liquid 0, bmepK 1.05727, massK 0.986922  [cg aft 0.13 m, price 3600 vs 3800]
+  ok     jobyjm1_direct       <- Joby JM1: rpm 4550, geared 0, liquid 0, bmepK 1.03877, massK 0.85531  [cg aft 0.099 m, price 3000 vs 3000]
+  ok     fes_folding_100      <- FES sustainer: rpm 4500, geared 0, liquid 0, bmepK 1.48826, massK 1.37941  [cg aft 0.123 m, price 6600 vs 9500]
+  ok     emrax228_3blade      <- EMRAX 228: canD 0.26, rpm 2400, geared 0, liquid 0, bmepK 1.51954, massK 0.93005  [cg aft 0.131 m, price 16500 vs 11000]
+  ok     e811_velis           <- pipistrel E-811: rpm 2500, geared 0, liquid 1, bmepK 1.0208, massK 1.83069  [cg aft 0.194 m, price 17280 vs 31500]
+  ok     sp260d_class         <- SP260D-class: rpm 2500, geared 0, liquid 0, bmepK 1.5595, massK 0.878656  [cg aft 0.328 m, price 78000 vs 90000]
+  ok     pt6a114a_hartzell3   <- P&W PT6A-114A: tRpm 1900, tCanD 0.4, bmepK 1.00817, massK 1.08392, tCanL 1.192  [cg aft 0.684 m, price 365418 vs 390000]
+  ok     pt6a34_hartzell4     <- P&W PT6A-34: tRpm 2200, bmepK 1.00179, massK 0.923506, tCanL 1.1263  [cg aft 0.68 m, price 411217 vs 420000]
+  ok     pt6a42_hartzell4     <- P&W PT6A-42: tRpm 2000, bmepK 1.00006, massK 1.09143, tCanL 1.24375  [cg aft 0.731 m, price 471371 vs 455000]
+  ok     pt6a60a_hartzell4    <- P&W PT6A-60A: tRpm 1700, bmepK 1.00009, massK 1.17455, tCanL 1.35122  [cg aft 0.796 m, price 594569 vs 590000]
+  ok     pt6a27_hartzell3     <- P&W PT6A-27: tRpm 2200, bmepK 0.999971, massK 1.14111, tCanL 1.20362  [cg aft 0.664 m, price 291934 vs 410000]
+2. EVERY PROPELLER OFFICIAL CONTENT FLIES IS ON THE EDITOR'S ROWS
+  ok     bugReports/cessnaFloatsWOrks.json: 2.06 m, 2-blade alu, standard pitch
+  ok     builds/candidates/B-ITES.json: 1.69 m, 2-blade alu, standard pitch
+  ok     builds/candidates/Twin_busher_floats_4b.json: 1.91 m, 3-blade carbon, climb pitch
+  ok     builds/candidates/build_v7_ultralight_2026-09-05_floats.json: 1.91 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/build_v8_pusher_2026-09-11.json: 1.59 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/camel_2026-10.json: 2.59 m, 2-blade wood, cruise pitch
+  ok     builds/candidates/carbon_cub_ss.json: 2.03 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/cub_chord160.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/candidates/dc3_2026-10.json: 3 m, 3-blade alu, standard pitch
+  ok     builds/candidates/electric_trainer.json: 1.62 m, 2-blade carbon, climb pitch
+  ok     builds/candidates/flydiy-build (4).json: 1.62 m, 2-blade carbon, standard pitch
+  ok     builds/candidates/jodel_geo.json: 1.83 m, 2-blade wood, cruise pitch
+  ok     builds/candidates/ls4_2026-11.json: D (the powerplant's), 2-blade wood, standard pitch
+  ok     builds/candidates/mosquito.json: 2.34 m, 3-blade wood, standard pitch
+  ok     builds/candidates/pa18_floats_chord160.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/candidates/pawnee (1).json: 1.52 m, 2-blade wood, cruise pitch
+  ok     builds/candidates/pc6_drafting_2026-11-11.json: 2.7 m, 3-blade alu, climb pitch
+  ok     builds/candidates/pc6_floats_2026-11-13.json: 2.7 m, 3-blade alu, climb pitch
+  ok     builds/candidates/ruckus_2026-11-09.json: 1.73 m, 3-blade carbon, standard pitch
+  ok     builds/candidates/ruckus_std_2026-11-09.json: 1.6 m, 2-blade carbon, climb pitch
+  ok     builds/candidates/sailPlane.json: D (the powerplant's), 2-blade wood, standard pitch
+  ok     builds/candidates/stearman_2026-10.json: 2.5 m, 2-blade alu, standard pitch
+  ok     builds/candidates/stol_cub_showcase.json: 1.8 m, 3-blade carbon, standard pitch
+  ok     builds/candidates/superpetrel_V4_2.json: 1.6 m, 3-blade carbon, standard pitch
+  ok     builds/candidates/tigermoth_2026-10.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/candidates/ugly_bi.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/cessna172r_2026-11-08.json: 1.905 m, 2-blade alu, standard pitch
+  ok     builds/cessna_stol_2026-12-07.json: 1.85 m, 3-blade carbon, climb pitch
+  ok     builds/cub_2026-09-20_corrected.json: 1.91 m, 2-blade wood, standard pitch
+  ok     builds/jodel_2026-09-20_corrected.json: 1.83 m, 2-blade wood, cruise pitch
+  ok     tools/fixtures/build_v7_ultralight_2026-09-05.json: 1.91 m, 2-blade carbon, standard pitch
+  ok     the pitch row offers exactly what the physics flies: auto, climb, standard, cruise, seaplane (GEN_PROP_PITCH + auto)
+  ok     the float kit's pitch list is the row's, in its order
+  ok     the float kit sets the pitch through the row's writer
+3. A CUSTOM ENGINE INHERITS NOTHING FROM ITS FALLBACK KEY
+  ok     rotax582_ivo as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (2 cyl), one wing station, one tech stage, one price
+  ok     verner7u_wood as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (7 cyl), one wing station, one tech stage, one price
+  ok     r1830_hs23e50 as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (14 cyl), one wing station, one tech stage, one price
+  ok     emrax268_carbon as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (4 cyl), one wing station, one tech stage, one price
+  ok     pt6a114a_hartzell3 as a custom engine on 5 fallback keys: one engine, one propeller (D 1.8 m), one drive (4 cyl), one wing station, one tech stage, one price
+4. THE LATENT PHYSICS FIELDS: A ROW, OR A CONSTANT THE JOIN WRITES
+  ok     the join's constants are GEN_DEFAULT's: camber 0, crownTop 0.72, crownSide 0.07
+  ok     the mains' stiffness row writes gear.stiffness off its default (1.7 -> 1.7); at 1 it stays absent, the physics' 1
+  ok     the join leaves the camber and the crown absent: the physics flies GEN_DEFAULT's, the constants
+  ok     builds/candidates/dc3_2026-10.json: its stiffness 3 loads onto the row (s1Stiff 3)
+  ok     every official / candidate / validated build (31) carries a stiffness on the row and the constants
+  ok     the row's writer moves the row and writes spec.prop.pitch (GARAGE_SPEC.update, the design tiles' and the kit's call)
+GATE ENGINEDIALS: PASS
+=== SAVE ===
+ok     every edited row really differs from the default aeroplane
+  ok     every edited row is a real parameter
+  ok     enough rows to be a real integrity test (20)
+  ok     the whole panel is under test (1178 rows of 1680)
+  ok     the save wrote a slot
+  ok     the SAVED FILE carries every edited row
+  ok     the WIP AUTOSAVE carries every edited row
+  ok     the EXPORTED FILE carries every edited row
+  ok     edit -> save -> load returns every edited row to the editor
+  ok     GARAGE_SPEC.json() reports the aeroplane on the stand, not the last one
+  ok     the SAVED FILE describes all 1178 moved rows
+  ok     save -> load returns all 1178 rows to the editor
+  ok     a row put BACK to its default is back in the SAVED FILE too
+  ok     save -> load of the aeroplane put home returns the DEFAULT for every row
+  ok     the file of an aeroplane put home IS the default aeroplane
+  ok     a side-by-side aeroplane with a central cowl opening saves as one (file says seatLayout 1, cw_apMode 1)
+  ok     the file describes ONE aeroplane — its derived half agrees with its own cage
+  ok     the file just saved describes ONE aeroplane — its derived half agrees with its own cage
+  ok     the autosave describes ONE aeroplane — its derived half agrees with its own cage
+  ok     save -> load -> save is a FIXED POINT over the whole spec
+  ok     the PLAQUE survives the round trip
+  ok     the LOGBOOK survives the round trip
+  ok     the registration, role and class survive the round trip
+  ok     the PAINT survives the round trip
+  ok     the per-section FINISH survives the round trip
+  ok     the fuel, cargo and systems survive the round trip
+  ok     the VESSELS survive the round trip (bay, capacity, station)
+  ok     the vessel SHAPE and the tank’s finish, hue and tint survive it too
+  ok     it asks the editor before writing the build down: const saveAs = name =>
+  ok     it asks the editor before writing the build down: function exportFile()
+  ok     it asks the editor before writing the build down: json: ()
+  ok     PREM-S2: a save tells the fleet ledger the slots, the slot written, and no repaint (a new slot)
+  ok     PREM-S2: the build envelope carries nothing of the fleet ledger
+  ok     PREM-S2: saved again unchanged - no repaint
+  ok     PREM-S2: saved with a new finish - a repaint (the wear resets)
+  ok     PREM-S2: save as - both slots handed over
+  ok     REF: a build with no reference writes no `ref` key (today's bytes)
+  ok     REF: the shelf has a `ref` door
+  ok     REF: a reference written is in the working build at once
+  ok     REF: the saved slot carries the reference, value for value
+  ok     REF: the exported file carries it
+  ok     REF: loading a build without one clears it (never the previous plane's)
+  ok     REF: loading the build brings its reference back
+  ok     REF: a reload restores the working build's reference
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1178 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== PARTS ===
+selftest caught  taper eye test, the inner skin pushed outside the outer (rod + taper panels)
+  selftest caught  taper eye test, the inner skin pushed outside the outer (the Chinook)
+  WS-103 ok   follow = the corners, bit for bit (the Chinook, derived top 0.905)
+  WS-103 ok   top set to 0.655: 154 -> 155 members, 1 across at that height
+  WS-103 ok   the lowered cover faces out: 196 rays, 0 met a back face
+  9 assemblies, 51 parts, 1700 rows, 87 sections over 17 shapes
+  body by zone: tail 704, boom 520, pax 456, cabin 784, nose 544, aftCabin 32, aftDeck 24
+  joint by zone: pax 28593, cabin 54811, nose 5432, aftCabin 731, aftDeck 411
+  waistband by zone: tail 224, boom 112, pax 160, cabin 272, nose 136, taper 8, aftCabin 16, aftDeck 8
+  ceilingLoop by zone: tail 224, boom 112, pax 16, taper 8
+  floorLoop by zone: tail 240, boom 136, pax 160, cabin 272, nose 272, taper 8, aftCabin 16, aftDeck 8
+GATE PARTS: PASS
+=== PROPFIT ===
+the stock: 2-blade wood 1.88 m on 48.5 kW; design top speed 156 km/h, cut for 156, efficiency there 0.744; Tstatic 1202 N, kV2 0.1964 (it was 0.1941), redline speed 156
+  ok     1. the stock keeps its class's static thrust to the bit (1201.9 N)
+  ok     1. ...and its thrust within 5 % of the old curve from standing to its top speed (worst 0.5 %)
+  ok     1. the def flies the fitted numbers (params.prop)
+  ok     2. at the design speed the thrust is the actuator disc's at the blade's efficiency
+  ok     2. ...an efficiency of 0.744 there (wood: 0.70-0.76, under the blade's own 0.79)
+  ok     3. alu blades stand as the wooden ones do
+  ok     3. ...and deliver 6.4 % more thrust power at their design point (the blade efficiencies' ratio: 6.3 %)
+  ok     3. carbon blades stand as the wooden ones do
+  ok     3. ...and deliver 6.4 % more thrust power at their design point (the blade efficiencies' ratio: 6.3 %)
+  ok     4. the stock: the law stays within 3 % of the disc's thrust from standing to 1.5 x its design speed (worst 1.000)
+a slow one: design top speed 105 km/h; Tstatic 1368 N (its class: 1202)
+  ok     4. a slow aeroplane: the law stays within 3 % of the disc's thrust from standing to 1.5 x its design speed (worst 1.031)
+  ok     4. the draggy airframe's design top speed is the lower one (105 against 156 km/h)
+  ok     4. ...and its static thrust is at least its class's
+  ok     4. a faster one (IO-360, metal): the law stays within 3 % of the disc's thrust from standing to 1.5 x its design speed (worst 1.003)
+  ok     5. a standard propeller's redline speed is its aeroplane's design top speed (156 km/h)
+  ok     5. flat out at the redline speed the shaft turns its rated 2300 rpm (2300.0)
+  ok     5. ...and 2116 standing (staticK, as ever)
+  ok     5. past it the tachometer stays on the redline
+  ok     5. below the redline speed the thrust is the law's own, to the bit
+  ok     5. past it the thrust is held (555 N of the law's 625 at 195 km/h)
+  ok     5. a lower rpm limit (0.92 of rated) holds it sooner (757 against 903 N at 140 km/h)
+  ok     5. flown past the redline speed at full throttle the shaft reads 2300 rpm (rated 2300)
+  ok     6. standing: climb 1335 > standard 1202 > cruise 1058 N
+  ok     6. cut for: climb 133 < standard 156 < cruise 172 km/h
+  ok     6. the climb propeller meets its redline before the top speed (125 of 156), the cruise one never in level flight (179)
+a governed one: r1830_hs23e50 (895 kW, 2 wood blades, D 3.40 m); design top speed 375 km/h; static cap 16977 N, efficiency at the top speed 0.770
+  ok     7. a governed propeller (r1830_hs23e50) carries the disc law (params.prop.cs) and no redline speed
+  ok     7. its static cap is fm 0.65 x the blade-count factor of the ideal (16977 N, under the disc's own 22321)
+  ok     7. standing, the sim pulls the cap (16977 N)
+  ok     7. ...and at every speed to 1.3 x its top speed the thrust is min(cap, the disc's) (worst 2.2e-16)
+  ok     7. its efficiency climbs with the speed and stays under the blade's 0.79 (0.780 at 1.3 x the top speed)
+  ok     7. the published quadratic is the estimate through the disc at 0.4 x and 1 x the design top speed
+  ok     7. ...and the def carries it (params.prop.Tstatic, kV2)
+  ok     7. in thin air (3000 m) it pulls less at the same speed (6753 against 8078 N at 300 km/h)
+  flown at 300 km/h, full throttle: thrust 8078 N (the disc in that air: 8078)
+  ok     7. flown at full throttle the thrust is the disc's (within 2 %: the spool and the step's own speed)
+  ok     7. its governor holds the rated 1517 rpm standing and at the top speed
+  ok     7. the R-1830 / Hamilton Standard 23E50 row is governed
+  ok     7. a fixed-pitch build carries no disc law
+  (no unpowered build from the stock spec: row 7b not read)
+  ok     8. the built spec rebuilds the same propeller
+GATE PROPFIT: PASS
+
+──────── summary ────────
+REFLOCK   PASS     0.1 s
+JOIN      PASS   664.1 s
+ENGINE    PASS     0.9 s
+ENGID     PASS     0.2 s
+GARAGEIDS FAIL  1500.6 s
+ENGINEDIALS PASS     0.5 s
+SAVE      PASS     1.5 s
+PARTS     PASS    13.3 s
+PROPFIT   PASS     1.8 s
+total           2183.0 s
+wall            1500.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+GATES_EXIT 1
+END 2026-12-22T03:53:58Z
+
+################ LINE B attempt1 ################
+START 2026-12-22T03:28:54Z
+tools/flight_core.js (5243.5 KB), index.html (21314.3 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 6b01c94d5ffc (495 named inputs), 3343 ms
+BUILD_EXIT 0
+CMD node flyDiy/tools/run_gates.js --no-build --verbose --jobs=1 --only=GARAGEIDS
+GATES_START 2026-12-22T03:28:57Z
+=== GARAGEIDS ===
+PASS piston (the Christen Eagle, Lycoming IO-360): the page flies the piston engine
+  PASS piston (the Christen Eagle, Lycoming IO-360): the walk reached the garage pages (216 view x part pages)
+  FAIL piston (the Christen Eagle, Lycoming IO-360): 1 no id is held by two elements, on any of the 216 pages  (shape/craft: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/design: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/fuselage: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/nose: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/cabin: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK | shape/glazing: p_eng_rpm,v_eng_rpm,p_eng_liquid,p_eng_geared,p_eng_bmepK,v_eng_bmepK)
+  PASS piston (the Christen Eagle, Lycoming IO-360): 2 no two shared sections on screen share a fold key, on any page
+[spawn error] ETIMEDOUT after 1500000 ms
+(exit code null)
+
+──────── summary ────────
+GARAGEIDS FAIL  1500.7 s
+total           1500.7 s
+
+BATTERY: FAIL — never deliver red.
+GATES_EXIT 1
+END 2026-12-22T03:53:58Z
+
+################ LINE C attempt1 ################
+START 2026-12-22T03:28:54Z
+tools/flight_core.js (5243.5 KB), index.html (21316.6 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 55ad41b5603a (495 named inputs), 2963 ms
+BUILD_EXIT 0
+CMD node flyDiy/tools/run_gates.js --no-build --verbose --jobs=1 --only=GARAGEIDS
+GATES_START 2026-12-22T03:28:57Z
+=== GARAGEIDS ===
+
+(exit code null)
+
+──────── summary ────────
+GARAGEIDS FAIL   358.5 s
+total            358.5 s
+
+BATTERY: FAIL — never deliver red.
+GATES_EXIT 1
+END 2026-12-22T03:34:55Z
+

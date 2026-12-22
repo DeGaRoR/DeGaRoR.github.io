@@ -1,0 +1,2 @@
+IN PROGRESS — job garageids-2. Attempt 1 (A,B,C in parallel) gave no GARAGEIDS verdicts: memory pressure (OOM kill of C's gate, exit code null)
+and A/B GARAGEIDS CUT by ETIMEDOUT after 1500000 ms. A's other 8 gates: PASS. GARAGEIDS is being re-run one line at a time (B, C, A).
