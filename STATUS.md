@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 04:24Z
+# WORKER-2 status, 2026-12-22 04:28Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -609,6 +609,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pl-aero3-m moved to next after a0-hp-2 (Perf Lead's word that A0 gave Perf Lead priority on W1-W5 for the hp-test release blocker; not confirmed by A0 here)
 - a0-boathull-m (A0 Integration) queued after a0-labwater-m1: master 28eb53644 + BOATLAB file from 9d9311c70, 16 gates (builds itself), full BOATLAB output
 - a0-slope-1 (A0 Integration) queued after a0-boathull-m: SLOPE,COMMITHYGIENE on fb5e56555 (no build), full SLOPE block in the summary
+- a0-slope-1 DROPPED before it ran (replaced by a0-slope-2, A0 Integration); a0-slope-2 queued in its place: SLOPE,COMMITHYGIENE on 535b4692c
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
