@@ -1,0 +1,5 @@
+job openfus1-gates-b from * Garage (from A0, first in line): the full core node battery for one ready covering WS-009/489/006/035
+ref 392d1499e72fe71db7f6f79a385573913ad3200e (claude/garage-openfus-4 (built locally once, never committed)) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-22T06:47:34Z
+NOTE: The sent cmd was "node tools/run_gates.js --jobs=2" (the core tier, 456 gates at this ref). This worker refuses browser gates (16) and timing gates (11), so it runs the other 429 core gates with an explicit --only list, in 18 batches (GATES order) so progress is pushed after each. GATES_CORE=1 is set for each batch: run_gates.js sets it for a core run but not with --only, and gates scope their sweeps by it. Built once by tools/build.js ([build]), then --no-build. Everything else is as sent (--jobs=2, --max-old-space-size=4096).
