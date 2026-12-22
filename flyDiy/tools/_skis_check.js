@@ -19,6 +19,12 @@
 //   starter and alternator, those are the electrical ledger's): THREE BUILDS, ONE CAUSE - cessnaMetal (1) and cessnaFloatsWOrks
 //   fly the O-540-B2C5 (now 402 - 30 lb = 168.7 kg), superpetrel_V4_1 the Rotax 912 iS (63.6 - 4.4 = 59.2 kg). Master 28eb53644
 //   was green on this gate in the same box run; the three records re-taken from engrows-2 0a27304f3, every other record kept.
+//   RE-BLESSED 22 Dec (2) (hp-test-3 cut 579fb232f; ENGINE ROWS for A0): cessnaMetal (1) and cessnaFloatsWOrks only - the two O-540
+//   builds carry TWO changes, measured apart on three trees (/_tmp/engrows/hp3/probe2.js): width-1-2/-3's O-540 preset alone (master
+//   rows, fe7c6c7bc) moves their def / sheet / steps with the mass unchanged (887.66 / 951.33 kg), and the dry O-540 row on top
+//   (176 -> 168.7 kg: 877.84 / 941.44 kg, CG x 0.645 -> 0.657 / 0.653 -> 0.665) gives the cut's bits exactly; engrows-1 9aaa36142
+//   and the cut are identical to the bit (aerostep and the rest of the hp content move neither). The 0a27304f3 bless predated
+//   the width merge. superpetrel_V4_1 and every other record unchanged.
 //
 //  1 ABSENT IS AS TODAY: seven builds without skis (the validated six and the Carbon Cub) build the def, the shakedown
 //    sheet and 300 flown steps of the core before the skis, to the bit (tools/_skis_bytes.js, a process a build;
