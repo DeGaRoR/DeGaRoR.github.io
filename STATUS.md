@@ -1,6 +1,6 @@
-2026-12-22T06:55:43Z
-RUNNING: pl-aero-g1 since 2026-12-22T06:31Z (bb1d86b64, the whole core battery at --jobs=2 --verbose; ~12-18 h; then a 3 h rerun of any NO VERDICT gate)
-QUEUE PLACES: 1 pl-aero-g1 (running). HELPERS (cloud sub-sessions of WORKER-5, each pushes to its job's own claude/ci-results-<id>): labback-2 then nine63-master / a0-boathull-d / cockpitfix-c2 (from A0 Integration 06:55Z, 32b72611f, --jobs=1 as sent). DONE on helpers: skis-m2, pilot-unify-1. NOTE: origin/master moved 28eb53644 -> b9fafbf67; jobs sent with a SHA run that SHA. DROPPED/CANCELLED (never started here): a0-sound-3; ws484-rekey-1 (to WORKER-1); dragsame-b. MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10.
+2026-12-22T08:33:41Z
+RUNNING: pl-aero-g1 since 2026-12-22T06:31Z (bb1d86b64, the whole core battery at --jobs=2 --verbose; 13 of 507 jobs done at 08:33Z, the longest gates first; ~12-18 h; then a 3 h rerun of any NO VERDICT gate)
+QUEUE PLACES: 1 pl-aero-g1 (running). HELPERS (cloud sub-sessions of WORKER-5, each pushes to its job's own claude/ci-results-<id>): nine63-master (running, interim push 08:02Z) / a0-boathull-d (card side pushed, master side running) / cockpitfix-c2 (from A0 Integration 06:55Z). DONE on helpers: skis-m2, pilot-unify-1, labback-2. NOTE: origin/master moved 28eb53644 -> b9fafbf67; jobs sent with a SHA run that SHA. DROPPED/CANCELLED (never started here): a0-sound-3; ws484-rekey-1 (to WORKER-1); dragsame-b. MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -8,8 +8,7 @@ Finished jobs:
 - RULE (A0 Assist, 21:39Z): every job starts with git fetch -q origin master:refs/remotes/origin/master (built into the job start).
 - RULE (own, 22 Dec 00:1xZ): a sharded gate is read from EVERY shard's own GATE line (bin/gatever.js); a shard with none = NO VERDICT. Corrections pushed for width-1-ab (ARCHETYPES) and nc3-node-base (OPENORDER).
 
-(last 36 of 98; every result is on its claude/ci-results-<id> branch)
-rg-grassask-1 DONE 17:42Z (2b87d470a vs 125ed0c0c): 11 PASS/4 FAIL, reds same on base, flight base=branch byte-identical
+(last 36 of 99; every result is on its claude/ci-results-<id> branch)
 a0-late-2 STOPPED 18:03Z by its owner (6f2ea7d22): L1 killed, no GATE line, L2-L4 dropped; covered by a0-cand2-5
 a0-cand2-5 DONE 21:41Z (9e1e85e75): 7 PASS/1 FAIL (DERIVED list:106 Spitfire WIP, red on base 6167a7873 too)/3 NO VERDICT (mist, LINKFRAME x2 module missing)
 a0-cand3-5 DONE 21:44Z (fcc24a5eb): 3 PASS/0 FAIL/0 NO VERDICT (ROCKDARK, COMMITHYGIENE, BUILT)
@@ -45,3 +44,4 @@ a0-hp-5 DONE 06:12:48Z push 1bbe848dc: 7 PASS / 1 FAIL (DERIVED list:106 Spitfir
 skis-m2 DONE 06:17:57Z (helper session_01RorUqHt8w3Xf229qBFANCe) push 83600e867: b9fafbf67 16 PASS / 1 FAIL / 0 NO VERDICT; FAIL SKISARDENT (2): POWDER TAKE-OFF downhill, PACKED LANDING overrun (re-read here from its run.log, every shard)
 pl-master-tf DONE 06:3xZ: 28eb53644 5 PASS / 0 FAIL / 0 NV (TESTFIELD PHONETRIP BEAMSIMD COMPSTEPS GFX)
 pilot-unify-1 DONE 06:4xZ (helper session_01RorUqJQUp7hqHrnFbMUrxZ) push 245f86c7f: as sent, core 73ecdd7c5 exit 0; c2725ff60 and 487066681 NO VERDICT (STALE CORE, exit 1, _core_fresh.js); extra run with FLYDIY_STALE_OK=1 (run_staleok.log): both exit 0; all 3 cores' plan lines identical (checked here by hash), wall times differ
+labback-2 DONE 06:00Z (helper session_01RorUqJMeQXiWjFa1Rnr2fN) push 8e55c5e2d: 9f3008bad built, 4 PASS / 9 FAIL / 0 NV (PASS PILOT PILOTCANFLY PILOTACT SKISFLY); re-read here from run.log, every shard
