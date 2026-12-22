@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 12:06Z
+# WORKER-2 status, 2026-12-22 12:12Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -636,6 +636,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - baron-3 DROPPED before it ran (Livery: A0 put the work on hold)
 - a0-hp3-4: PHONETAP cannot run here (page_rig refuses SwiftShader: 'not on a real GPU'); its GATE line says FAIL (2), noted as SKIPPED-BROWSER in substance - needs the box
 - 12:06Z HELPERS STARTED (the user allowed it): A skis-b1, nine64-b | B reds-hp3t-k3, cc2-b | C dc3v3-b, dc3v3-n | D a0-labwater-m1, a0-boathull-m, a0-rt-fix-1, cockpitfix-stills2 | E pl-lite-g1, pl-ws458-g1, baron-2, rg-treerows-5. Each runs WORKER-2's own runners (kit: claude/ci-results-worker2-tools) and pushes to the same claude/ci-results-<job> branches. WORKER-2 itself keeps a0-hp3-4 (line 14/26 now).
+- rufusw1-1 (Pilot, WS-515: 3 pilot_trace legs of the Rufus to w1 on master 8dec759d6) on HELPER-F (started 12:13Z)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
