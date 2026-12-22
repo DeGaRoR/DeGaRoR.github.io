@@ -1,4 +1,4 @@
-job a0-hp-5 @ a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 — PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
+job a0-hp-5 @ a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 — PARTIAL: 10 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -49,6 +49,21 @@ the gates' own lines:
    GATE DERIVED: PASS
    GATE DERIVED: PASS
 
+== L10: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L10.sh | start 2026-12-22T02:22:56Z | end 2026-12-22T03:17:11Z rc=0
+the gates' own lines:
+   GATE DERIVED: PASS
+   GATE DERIVED: FAIL
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+   GATE DERIVED: PASS
+     FAIL list:106 Spitfire (WIP)
+
 ==== ROWS (this runner's reading: verdicts only from each gate's own GATE lines; no GATE line = NO VERDICT with the reason) ====
 
 -- L01: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L01.sh | end 2026-12-22T01:09:14Z rc=0
@@ -87,6 +102,20 @@ the gates' own lines:
    DERIVED list:13: PASS (exit 0)
    DERIVED list:26: PASS (exit 0)
 
+-- L10: cd flyDiy && bash /tmp/claude-0/s/667929134728/scratchpad/logs/a0-hp-5/lines/L10.sh | end 2026-12-22T03:17:11Z rc=0
+   DERIVED list:12: PASS (exit 0)
+   DERIVED list:106: FAIL (exit 1)
+         FAIL list:106 Spitfire (WIP)
+   DERIVED list:10: PASS (exit 0)
+   DERIVED list:9: PASS (exit 0)
+   DERIVED list:25: PASS (exit 0)
+   DERIVED list:17: PASS (exit 0)
+   DERIVED list:102: PASS (exit 0)
+   DERIVED list:50: PASS (exit 0)
+   DERIVED list:47: PASS (exit 0)
+   DERIVED list:110: PASS (exit 0)
+   DERIVED list:54: PASS (exit 0)
+
 ==== L01 ====
 (no gate sections: probe output, see the log)
 
@@ -116,5 +145,8 @@ counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 (no gate sections: probe output, see the log)
 
 ==== L09 ====
+(no gate sections: probe output, see the log)
+
+==== L10 ====
 (no gate sections: probe output, see the log)
 
