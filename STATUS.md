@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T15:02:01Z
+2026-12-22T15:02:26Z
 RUNNING: agleg-1 since 14:16Z (master side: ARCHETYPES,DERIVED,JOINPARITY on 8dec759d6)
 QUEUE PLACES: 1 a0-hp3-6 (* A0 Assist: A0's laptop-test release 579fb232f, built: 8 timing gates one at a time, --jobs=1, cut at 3 h each; reds once on master 8dec759d6; ahead of the queue) / 2 cards-b2 (A0 Integration, for A0: DC-3 v3 + Skymaster; cf787ec64, build + 30 DMG gates; moved up at A0 Integration's word) / 3 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 4 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 5 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 6 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): agleg-1 at 14:53Z: [run_gates] 3/23 jobs done · running ARCHETYPES/2 1257 s, DERIVED/0 164 s
@@ -61,3 +61,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - ws519-bb DONE on helper 2 (claude/ci-results-ws519-bb): 59d0ea895 PASS 14 / FAIL 0 / NO VERDICT 1 (BUGBATCH: crash, TypeError: g.setAttribute is not a function at _cowl_gen.js:1098, after its 3 WS-519 rows all ok); master side (94675a5e9 cowl files): 2 of 3 WS-519 rows FAIL, then the same crash. Helper 2 archived (all 3 jobs pushed)
 - * Deform's four jobs (~15:01Z) -> helper 8 (session_01RorUqEWY5c6ddDsHv5rfCe): deform-w4-settle (b718b8661) then deform-w4-wall (master 8dec759d6); helper 9 (session_01RorUqF8kRiy1idj5Jtqq91): deform-w4-nose (card + master side by side) then deform-w4-clusters (master). NOTE deform-w4-nose: the commit 38fdd3d5a named for the card side is NOT on the remote; claude/deform-noseleg-wip's only nose-leg commit and tip is 3519924c4 (on master 8dec759d6): it runs there, said on its summary
 - ws519-bb2 (* Garage, 6f4bef69c: build + 15 gates + _bugbatch_check --only ws519,ws006) -> helper 10 (session_01RorUqEeRqRJmzK1mygyECN) at ~15:02Z
+- a0-hp3-6 DROPPED at * A0 Assist's word (~15:05Z: WORKER-7 takes it); never started here
