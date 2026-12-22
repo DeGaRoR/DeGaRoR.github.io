@@ -1,0 +1,28 @@
+STOPPED openfus1-master-b at 08:11Z (partial, no GATE lines yet: run_gates prints the gate blocks at its end): 12 of 507 jobs done in 80 min, 4 memory kills (3 chrome pages ~5.3 GB, INSTANT's node 9 GB). Requeued right after skis-r1; it starts again from the beginning.
+
+HEADCHECK git rev-parse HEAD = b9fafbf677f9fcfe2038fc0f3a1dc6038607798a = the job's ref b9fafbf677f9fcfe2038fc0f3a1dc6038607798a
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-22T06:51:54Z)
+LINE 01/1 start 06:51:54, your cmd as sent (no --no-build: run_gates builds, never committed) with --verbose added (every FAIL row): cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --verbose
+=== STOPPED 2026-12-22T08:11:58Z: stopped after 80 min (12 of 507 run_gates jobs done, 4 memory kills) to let skis-r1 (A0, first) run; no answer from Garage or A0 to the STATUS question of 07:07Z. run_gates prints each gate's block at its end, so this partial log holds no GATE lines. Requeued right after skis-r1, to start from the beginning.
+
+# L01.log (progress lines):
+[run_gates] 12/507 jobs done · running RADIALDIV 66 s, TOW/0 23 s
+[run_gates] 12/507 jobs done · running RADIALDIV 96 s, TOW/0 54 s
+[run_gates] 12/507 jobs done · running RADIALDIV 126 s, TOW/0 84 s
+[run_gates] 12/507 jobs done · running RADIALDIV 156 s, TOW/0 114 s
+[run_gates] 12/507 jobs done · running RADIALDIV 186 s, TOW/0 144 s
+[run_gates] 12/507 jobs done · running RADIALDIV 216 s, TOW/0 174 s
+[run_gates] 12/507 jobs done · running RADIALDIV 246 s, TOW/0 204 s
+[run_gates] 12/507 jobs done · running RADIALDIV 276 s, TOW/0 234 s
+[run_gates] 12/507 jobs done · running RADIALDIV 306 s, TOW/0 264 s
+[run_gates] 12/507 jobs done · running RADIALDIV 336 s, TOW/0 294 s
+[run_gates] 12/507 jobs done · running RADIALDIV 366 s, TOW/0 324 s
+[run_gates] 12/507 jobs done · running RADIALDIV 396 s, TOW/0 354 s
+[run_gates] 12/507 jobs done · running RADIALDIV 426 s, TOW/0 384 s
+[run_gates] 12/507 jobs done · running RADIALDIV 456 s, TOW/0 414 s
+[run_gates] 13/507 jobs done · running RADIALDIV 486 s, TOW/1 28 s
+[run_gates] 13/507 jobs done · running RADIALDIV 516 s, TOW/1 58 s
+[run_gates] 13/507 jobs done · running RADIALDIV 546 s, TOW/1 88 s
+[run_gates] 13/507 jobs done · running RADIALDIV 576 s, TOW/1 118 s
+[run_gates] 13/507 jobs done · running RADIALDIV 606 s, TOW/1 148 s
+[run_gates] 13/507 jobs done · running RADIALDIV 636 s, TOW/1 178 s
