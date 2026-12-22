@@ -1,4 +1,4 @@
-a0-hp3-4: base for L16 in 19:35:25
+DONE a0-hp3-4  PASS 110 / FAIL 16 / NO VERDICT 0
 a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -214,3 +214,171 @@ note: LODS, POSEBACK, FLEX, PROPCLEAR, DMGUPLOAD print two GATE lines, one of in
 == L26.log: ===== LINE 26/26 2026-12-22T16:46:37Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WORKSHOP,EXPERIENCE,CERTPACE   # new on this branch -> ===== EXIT 0 2026-12-22T16:46:37Z
 
 counts so far: PASS 110 / FAIL 16 / NO VERDICT 0
+
+red gates on the base 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master, the live release, built, HEAD checked), each once, grouped as in its own line:
+-- SNOWMUDFX (L06): ours FAIL (1); base PASS (B06.log)
+   our rows (1):
+      FAIL E the cost on powder: the frame's simulation p99 under 1 ms (node), the batch within the pools - median 60 us, p99 2407 us, 316 instances
+   base rows (0):
+      (none)
+   our rows NOT word for word on the base (1):
+      FAIL E the cost on powder: the frame's simulation p99 under 1 ms (node), the batch within the pools - median 60 us, p99 2407 us, 316 instances
+-- BENCHTIME (L08): ours FAIL; base FAIL (B08.log)
+   our rows (3):
+        FAIL   jodel_2026-09-20_corrected: the wing loading, computed, in 8842 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+        FAIL   cessna172r_2026-11-08: the bench check in 6599 ms (<= 6000)
+        FAIL   cessna172r_2026-11-08: the wing loading, computed, in 11406 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+   base rows (1):
+        FAIL   cessna172r_2026-11-08: the bench check in 6541 ms (<= 6000)
+   our rows NOT word for word on the base (3):
+        FAIL   jodel_2026-09-20_corrected: the wing loading, computed, in 8842 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+        FAIL   cessna172r_2026-11-08: the bench check in 6599 ms (<= 6000)
+        FAIL   cessna172r_2026-11-08: the wing loading, computed, in 11406 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+-- FLIGHTQ (L09): ours FAIL (1); base FAIL (1) (B09.log)
+   our rows (1):
+        FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+   base rows (1):
+        FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+   our rows NOT word for word on the base (0):
+      none
+-- SKIS (L09): ours FAIL (2); base PASS (B09.log)
+   our rows (2):
+        FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def 2338b1dd0e7f, sheet 9e05ebe66589, 300 steps 9d2f1c78cee2 (base 1b8b082ca142 / bfa893daf0b2 / c1aa54fbe235)
+        FAIL bugReports/cessnaFloatsWOrks.json: def d007f378c201, sheet cf274d3c334c, 300 steps 84d8e4a015f8 (base 004b4254bf71 / fd0001818b08 / 07309e738d67)
+   base rows (0):
+      (none)
+   our rows NOT word for word on the base (2):
+        FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def 2338b1dd0e7f, sheet 9e05ebe66589, 300 steps 9d2f1c78cee2 (base 1b8b082ca142 / bfa893daf0b2 / c1aa54fbe235)
+        FAIL bugReports/cessnaFloatsWOrks.json: def d007f378c201, sheet cf274d3c334c, 300 steps 84d8e4a015f8 (base 004b4254bf71 / fd0001818b08 / 07309e738d67)
+-- BENCH (L09): ours FAIL; base PASS (B09.log)
+   our rows (1):
+        FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 10; now 10, 11)
+   base rows (0):
+      (none)
+   our rows NOT word for word on the base (1):
+        FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 10; now 10, 11)
+-- DMGTYRE (L09): ours FAIL (5); base FAIL (5) (B09.log)
+   our rows (5):
+      FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+      FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+      FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+      FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+      FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+   base rows (5):
+      FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+      FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+      FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+      FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+      FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+   our rows NOT word for word on the base (1):
+      FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+-- PHONETAP (L11): ours FAIL (2); base FAIL (2) (B11.log)
+   our rows (0):
+      (no FAIL rows; see the GATE line)
+   base rows (0):
+      (none)
+   our rows NOT word for word on the base (0):
+      none
+-- JOINPARITY (L11): ours 3 FAIL; base 3 FAIL (B11.log)
+   our rows (3):
+      FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+      FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+      FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+   base rows (3):
+      FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+      FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+      FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+   our rows NOT word for word on the base (0):
+      none
+-- ACCEPT (L13): ours FAIL; base PASS (B13.log)
+   our rows (1):
+        FAIL app.js: the leg ticked and signed beside the HUD (ACCEPT_REC.frame; GAME-MENUS' hudWind, RETRACT's hudGear and CONTROLS-STRIP's ctlStrip may sit between)
+   base rows (0):
+      (none)
+   our rows NOT word for word on the base (1):
+        FAIL app.js: the leg ticked and signed beside the HUD (ACCEPT_REC.frame; GAME-MENUS' hudWind, RETRACT's hudGear and CONTROLS-STRIP's ctlStrip may sit between)
+-- TAKEOFF (L13): ours FAIL; base FAIL (B13.log)
+   our rows (1):
+        FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+   base rows (1):
+        FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+   our rows NOT word for word on the base (0):
+      none
+-- WINGFLEX (L14): ours FAIL (3); base FAIL (1) (B14.log)
+   our rows (3):
+        FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+        FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+        FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+   base rows (1):
+        FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+   our rows NOT word for word on the base (2):
+        FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+        FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+-- TAILWHEEL (L15): ours FAIL (1); base FAIL (1) (B15.log)
+   our rows (1):
+        FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+   base rows (1):
+        FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+   our rows NOT word for word on the base (1):
+        FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+-- DMGGEAR (L15): ours FAIL; base FAIL (B15.log)
+   our rows (6):
+        FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+        FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+        FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+        FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+        FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+        FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+   base rows (6):
+        FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+        FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+        FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+        FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+        FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+        FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+   our rows NOT word for word on the base (4):
+        FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+        FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+        FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+        FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+-- DESTTO (L15): ours PASS / FAIL / PASS; base PASS / FAIL / PASS (B15.log)
+   our rows (1):
+        FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+   base rows (1):
+        FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+   our rows NOT word for word on the base (0):
+      none
+-- APSMOOTH (L15): ours FAIL; base FAIL (B15.log)
+   our rows (5):
+        FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+        FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+        FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+        FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
+        FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
+   base rows (5):
+        FAIL cub level          HOME,w3: completed, h rms 1.32 m (peak 4.99), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.82 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+        FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.55 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+        FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+        FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
+        FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.51), hands da/dr/de 73.03/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.73 m (<= 10), 12.68 s never captured (judged)
+   our rows NOT word for word on the base (4):
+        FAIL cub level          HOME,w3: completed, h rms 1.33 m (peak 5), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.13 Vs, go-arounds 0 | before the capture 2.8 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+        FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.53 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+        FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
+        FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
+-- ARCHETYPES (L16): ours PASS / FAIL (2) / FAIL (3) / FAIL (1); base PASS / PASS / FAIL (3) / FAIL (1) (B16.log)
+   our rows (6):
+        FAIL   Twin bush hauler: the circuit completes — capsized
+        FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s
+        FAIL   Caravan-alike: the circuit completes — null
+        FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+        FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+        FAIL   LS4-alike: the circuit completes — capsized
+   base rows (4):
+        FAIL   Caravan-alike: the circuit completes — null
+        FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+        FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+        FAIL   LS4-alike: the circuit completes — capsized
+   our rows NOT word for word on the base (2):
+        FAIL   Twin bush hauler: the circuit completes — capsized
+        FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s

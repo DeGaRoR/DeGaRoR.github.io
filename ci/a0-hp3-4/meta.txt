@@ -12,3 +12,4 @@ lines end: 2026-12-22T16:46:41Z
 origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, checked (/workspace/wtfix)
 base: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master, the live release, built, no build) in /workspace/wtfix; red gates run once there, grouped as in their own line, with tools/run_gates_long.js; logs B<NN>.log
+end: 2026-12-22T19:35:29Z
