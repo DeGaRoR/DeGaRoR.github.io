@@ -1,0 +1,11 @@
+job: deform-fichebake-a
+ref: 8eed46b8c06b072afe06500472ce188e044e55ba
+HEAD (checked out, detached): 8eed46b8c06b072afe06500472ce188e044e55ba
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T08:38:28Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  cd flyDiy && node tools/build.js > /dev/null && node tools/fiche_physics_bake.js --jobs 2 2>&1 | tee ../bake.log; git fetch -q origin claude/deform-probes-2212 && git show FETCH_HEAD:flyDiy/tools/_deform_probe/fichediff.js > ../fichediff.js && node ../fichediff.js HEAD 2>&1 | tee ../fichediff.log; mkdir -p ../fiches_out && cp media/fiches/index.json ../fiches_out/ && for d in media/fiches/*/; do [ -f "$d/physics.json" ] && mkdir -p "../fiches_out/$(basename $d)" && cp "$d/physics.json" "../fiches_out/$(basename $d)/"; done; git status --short media/fiches | tee ../media_status.log
+runner: WORKER-10 (cloud), node only
