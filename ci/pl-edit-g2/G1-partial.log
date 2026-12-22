@@ -262,3 +262,34 @@ BATTERY: PASS
      @2 now:    Mesh #  # true # -1 # 0,0,0.68,0,0.13215,0.66703,0 ..@81:  0,0,0.68,0,0.13215,0.66703,0,0,-0.66703,0.13215,0,0,0,0.93526,0,1 # 17168:83136:18203.61982:72913.84811:255055881:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;2754/4
      before: Mesh #  # true # -1 # 0,0,0.68,0,0.13215,0.66703,0 ..@81:  0,0,0.68,0,0.13215,0.66703,0,0,-0.66703,0.13215,0,0,0,0.93519,0,1 # 17168:83136:18203.61982:72913.84811:255055881:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;2754/4
   rimDoor        check  now: whole (the sheet moved)  objects 700/700  same as before  (noise 3)  (131 s)
+  seatType       select now: release plan [crew(seatType) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 698/698  same as before  (noise 3)  (131 s)
+  seatLayout     check  now: release plan [crew(seatLayout) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 742/742  DIFFER 674  (noise 3)  (168 s)
+     @0 now:    Group #  # true # 0 # 0,0,1,0,0.1944,0.98092,0,0,- ..@75:  # 0 # 0,0,1,0,0.1944,0.98092,0,0,-0.98092,0.1944,0,0,0,0.93538,0,1 #  # 
+     before: Group #  # true # 0 # 0,0,1,0,0.1944,0.98092,0,0,- ..@75:  # 0 # 0,0,1,0,0.1944,0.98092,0,0,-0.98092,0.1944,0,0,0,0.93428,0,1 #  # 
+     @1 now:    Mesh #  # true # 0 # 0,0,0.68,0,0.13219,0.66703,0, ..@79: # 0,0,0.68,0,0.13219,0.66703,0,0,-0.66703,0.13219,0,0,0,0.93538,0,1 # 21194:101280:29579.11223:118436.16183:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;275
+     before: Mesh #  # true # 0 # 0,0,0.68,0,0.13219,0.66703,0, ..@79: # 0,0,0.68,0,0.13219,0.66703,0,0,-0.66703,0.13219,0,0,0,0.93428,0,1 # 21194:101280:29579.11223:118436.16183:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;275
+     @2 now:    Mesh #  # true # -1 # 0,0,0.68,0,0.13219,0.66703,0 ..@80: # 0,0,0.68,0,0.13219,0.66703,0,0,-0.66703,0.13219,0,0,0,0.93538,0,1 # 21194:101280:29579.11223:118436.16183:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;275
+     before: Mesh #  # true # -1 # 0,0,0.68,0,0.13219,0.66703,0 ..@80: # 0,0,0.68,0,0.13219,0.66703,0,0,-0.66703,0.13219,0,0,0,0.93428,0,1 # 21194:101280:29579.11223:118436.16183:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;275
+  pilotRear      check  now: release plan [crew(pilotRear) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 802/802  DIFFER 669  (noise 3)  (170 s)
+     @0 now:    Group #  # true # 0 # 0,0,1,0,0.1944,0.98092,0,0,- ..@75:  # 0 # 0,0,1,0,0.1944,0.98092,0,0,-0.98092,0.1944,0,0,0,0.93428,0,1 #  # 
+     before: Group #  # true # 0 # 0,0,1,0,0.1944,0.98092,0,0,- ..@75:  # 0 # 0,0,1,0,0.1944,0.98092,0,0,-0.98092,0.1944,0,0,0,0.93791,0,1 #  # 
+     @1 now:    Mesh #  # true # 0 # 0,0,0.68,0,0.13219,0.66703,0, ..@79: # 0,0,0.68,0,0.13219,0.66703,0,0,-0.66703,0.13219,0,0,0,0.93428,0,1 # 21194:101280:29579.11223:118436.16183:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;275
+     before: Mesh #  # true # 0 # 0,0,0.68,0,0.13219,0.66703,0, ..@79: # 0,0,0.68,0,0.13219,0.66703,0,0,-0.66703,0.13219,0,0,0,0.93791,0,1 # 21194:101280:29579.11223:118436.16183:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;275
+     @2 now:    Mesh #  # true # -1 # 0,0,0.68,0,0.13219,0.66703,0 ..@80: # 0,0,0.68,0,0.13219,0.66703,0,0,-0.66703,0.13219,0,0,0,0.93428,0,1 # 21194:101280:29579.11223:118436.16183:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;275
+     before: Mesh #  # true # -1 # 0,0,0.68,0,0.13219,0.66703,0 ..@80: # 0,0,0.68,0,0.13219,0.66703,0,0,-0.66703,0.13219,0,0,0,0.93791,0,1 # 21194:101280:29579.11223:118436.16183:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;275
+  paxSeatType    select now: release plan [crew(paxSeatType) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 700/700  same as before  (noise 3)  (97 s)
+  ctlRuns        check  now: release plan [panel(always) cowlAft(always) ext(always); floor put back]   objects 700/700  same as before  (noise 3)  (99 s)
+  ctlStick       select now: release plan [crew(ctlStick) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 703/703  same as before  (noise 3)  (101 s)
+  ctlThr         select now: release plan [crew(ctlThr) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 690/690  same as before  (noise 3)  (101 s)
+  ctlPed         select now: release plan [crew(ctlPed) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 710/710  DIFFER 642  (noise 3)  (169 s)
+     @0 now:    Group #  # true # 0 # 0,0,1,0,0.1944,0.98092,0,0,- ..@75:  # 0 # 0,0,1,0,0.1944,0.98092,0,0,-0.98092,0.1944,0,0,0,0.93791,0,1 #  # 
+     before: Group #  # true # 0 # 0,0,1,0,0.1944,0.98092,0,0,- ..@75:  # 0 # 0,0,1,0,0.1944,0.98092,0,0,-0.98092,0.1944,0,0,0,0.93541,0,1 #  # 
+     @1 now:    Mesh #  # true # 0 # 0,0,0.68,0,0.13219,0.66703,0, ..@79: # 0,0,0.68,0,0.13219,0.66703,0,0,-0.66703,0.13219,0,0,0,0.93791,0,1 # 21194:101280:29579.11223:118436.16183:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;275
+     before: Mesh #  # true # 0 # 0,0,0.68,0,0.13219,0.66703,0, ..@79: # 0,0,0.68,0,0.13219,0.66703,0,0,-0.66703,0.13219,0,0,0,0.93541,0,1 # 21194:101280:29579.11223:118436.16183:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;275
+     @2 now:    Mesh #  # true # -1 # 0,0,0.68,0,0.13219,0.66703,0 ..@80: # 0,0,0.68,0,0.13219,0.66703,0,0,-0.66703,0.13219,0,0,0,0.93791,0,1 # 21194:101280:29579.11223:118436.16183:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;275
+     before: Mesh #  # true # -1 # 0,0,0.68,0,0.13219,0.66703,0 ..@80: # 0,0,0.68,0,0.13219,0.66703,0,0,-0.66703,0.13219,0,0,0,0.93541,0,1 # 21194:101280:29579.11223:118436.16183:858634005:aCav,aStruct,normal,position:0/552/0;552/840/1;1392/1362/2;275
+  consoleOn      check  now: release plan [panel(always) cowlAft(always) ext(always); floor put back]   objects 700/700  same as before  (noise 3)  (103 s)
+  flapCtl        check  now: release plan [crew(flapCtl) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 700/700  same as before  (noise 3)  (125 s)
+  floorOn        check  now: release plan [crew(floorOn) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 696/696  same as before  (noise 3)  (129 s)
+  intDash        check  now: whole (the sheet moved)  objects 694/694  same as before  (noise 3)  (206 s)
+  dashHood       check  now: release plan [panel(always) cowlAft(always) ext(always); floor put back]   objects 700/700  same as before  (noise 3)  (126 s)
