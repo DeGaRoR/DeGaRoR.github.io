@@ -1,0 +1,12 @@
+job: reds-hp3t-k1 (from A0 REDS; urgent, A0's hp-test-3 publish waits on it)
+runner: WORKER-7 (cloud)
+ref: d61cdc51d10a1ae090ae46b496e320f42136f8ee (claude/reds-hp3t: a0-hp-test-gate + perf-aerostep-3, built 06468190b014, + ci/reds-hp3/ scripts)
+HEAD: d61cdc51d10a1ae090ae46b496e320f42136f8ee
+build: NONE (built as committed)
+utc start: 2026-12-22T04:32:53Z
+utc end: (running)
+nproc: 4
+node: v22.24.0
+command (from the repo root of a worktree at HEAD, verbatim):
+  KS=1 NOCAP=1 OUT=ci/reds-hp3t-k1 bash ci/reds-hp3/run3.sh
+  (run3.sh at K=1: AEROK=1 NODE_OPTIONS=--require=<root>/ci/reds-hp3/aerok.js node tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGFABRIC,POD,DMGSKINGPU,STOL,DMGWRECK,DMGDRIVE,DMGPAGEW, from flyDiy/; aerok.js sets globalThis.FLYDIY_AEROSTEP = 1; NOCAP=1 skips capture.sh)
