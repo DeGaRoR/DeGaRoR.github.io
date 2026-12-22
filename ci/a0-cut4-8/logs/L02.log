@@ -1,0 +1,3 @@
+######## LINE 2 — 2026-12-22T21:42:49Z — test "$(git rev-parse HEAD)" = "65ce3a2321689e8240975a7f9e6c701a297290a3" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job
+HEAD checked
+######## LINE 2 EXIT CODE 0 — 2026-12-22T21:42:49Z
