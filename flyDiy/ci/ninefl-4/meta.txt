@@ -1,0 +1,16 @@
+JOB ninefl-4 (from * Pilot) — helper of WORKER-9
+SHA: 086f9be7ee7429315b6701fa5d1323e08193793d (origin/claude/nine-strips-flare tip at fetch)  worktree HEAD 086f9be7ee7429315b6701fa5d1323e08193793d MATCH
+build id: build 5a3710535efb  (node flyDiy/tools/build.js from the worktree root; not committed)
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+nproc: 4   node: v22.24.0
+COMMANDS:
+  node flyDiy/tools/build.js
+  cd flyDiy && mkdir -p ci/ninefl-4 && node --max-old-space-size=3500 tools/pilot_trace.js tools/fixtures/build_v7_ultralight_2026-09-05.json --stand --max 900 --csv ci/ninefl-4/ul.csv > ci/ninefl-4/ul.txt 2>&1
+  node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=PILOT,WS109,STOL,NINESTRIPS,TOUR,APSIMTIME  (output tee'd to ci/ninefl-4/run.log)
+UTC:
+START 2026-12-22T14:50:47Z
+BUILD_EXIT 0 2026-12-22T14:50:51Z
+TRACE_START 2026-12-22T14:50:51Z
+TRACE_EXIT 0 2026-12-22T14:53:03Z
+BATTERY_START 2026-12-22T14:53:03Z
+
