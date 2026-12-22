@@ -2,3 +2,7 @@ job dc3v3-m3 from A0 Integration (master side, for the DC-3 v3 + Skymaster card 
 ref b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (origin/master b9fafbf67 (built locally, never committed)) [build]
 worker WORKER-6e (via WORKER-6 kit), nproc 4, node v22.24.0
 start 2026-12-22T05:35:40Z
+S1-fetch: 2026-12-22T05:35:45Z -> 2026-12-22T05:36:42Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin b9fafbf677f9fcfe2038fc0f3a1dc6038607798a && (git worktree remove --force /workspace/wt-dc3v3-m3 2>/dev/null; git worktree add -q --detach /workspace/wt-dc3v3-m3 b9fafbf677f9fcfe2038fc0f3a1dc6038607798a)
+S2-head: 2026-12-22T05:36:42Z -> 2026-12-22T05:36:42Z exit 0: test "$(git rev-parse HEAD)" = "b9fafbf677f9fcfe2038fc0f3a1dc6038607798a" && echo "HEAD b9fafbf677f9fcfe2038fc0f3a1dc6038607798a, checked" || { echo WRONG HEAD; exit 9; }
+HEAD b9fafbf677f9fcfe2038fc0f3a1dc6038607798a, checked
+S3-build: 2026-12-22T05:36:42Z -> 2026-12-22T05:36:45Z exit 0: node flyDiy/tools/build.js
