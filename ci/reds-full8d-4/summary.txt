@@ -154,11 +154,14 @@ Verdicts are copied only from each gate's own "GATE <ID>: PASS|FAIL" lines. Page
    CLOUDSOFT          PASS   [GATE CLOUDSOFT: PASS]
 
 == L18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
-   (not run yet)
+   TOW                FAIL   [GATE TOW: FAIL | GATE TOW: PASS | GATE TOW: PASS]
+      FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+      FAIL PERF     the glider's frame 6.588 ms without the line, 10.996 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+      GATE TOW: FAIL
 
 == L19: for n in 103 4 61 6 38; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 5 of 42; a row per aeroplane in summary.txt
    (not run yet)
 
-COUNTS (83 gates run whole, per job.txt): PASS 76 / FAIL 6 / NO VERDICT 0
+COUNTS (83 gates run whole, per job.txt): PASS 76 / FAIL 7 / NO VERDICT 0
 DERIVED rows (part of GATE DERIVED): PASS 0 / FAIL 0 / NO VERDICT 0
 (in progress)

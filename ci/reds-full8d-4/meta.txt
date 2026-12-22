@@ -50,3 +50,5 @@ L16 start 2026-12-22T16:16:05Z: node tools/run_gates_long.js --no-build --jobs=1
 L16 end   2026-12-22T16:36:03Z
 L17 start 2026-12-22T16:36:06Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT
 L17 end   2026-12-22T17:01:06Z
+L18 start 2026-12-22T17:01:09Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
+L18 end   2026-12-22T17:28:22Z
