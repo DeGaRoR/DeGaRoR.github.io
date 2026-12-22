@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T22:25:47Z (UTC)
+- updated: 2026-12-22T22:37:19Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
@@ -9,13 +9,14 @@
 - reds-ws189-k275 (from * A0 REDS, 0ee10e915, built): ksweep V7 K2.75 P3 + wsweep, running HERE since 22:10Z. out: claude/ci-results-reds-ws189-k275
 - reds-ws189-pd5 (from * A0 REDS, 2c5f3a96a, built): ksweep V9 d0 0.05 P3 + wsweep, side by side, running HERE since 22:10Z. out: claude/ci-results-reds-ws189-pd5
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
-- planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): batch 1 (stopped by an out-of-memory kill at 17:33Z) gave STOL, GEN (4 shards), UISMOKE PASS; batch 2, the other 10 gates, running HERE since 18:07Z. out: claude/ci-results-planes-ws518-b1 Then batch 3 (the card round's 64 other gates) runs HERE after a3.
+- planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): batch 1 (stopped by an out-of-memory kill at 17:33Z) gave STOL, GEN (4 shards), UISMOKE PASS; batch 2, the other 10 gates, running HERE since 18:07Z. out: claude/ci-results-planes-ws518-b1 Then planes-cabin-1-a4 (landing first), then batch 3 (the card round's 64 other gates), HERE.
 - cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. RUNNING on the baron-1 helper since ~19:3xZ (5 of 85 jobs at 19:35Z). out: claude/ci-results-cards-m3a
 - cards-m3b (from A0 Integration, master 8dec759d6, built): 30 damage gates; DMGCERTCOST, DMGDETERMINISM and DMGGLASS SKIPPED-BROWSER. RUNNING on the heads-1 helper since ~19:3xZ. out: claude/ci-results-cards-m3b
 
 ## Queue (in order)
-- planes-ws518-a3 (from * Planes, now 8d13e3a57 on * Planes' word, the Dart 40's spinner inlet enlarged; was 9f94fda26, never started there; built): 81 gates (77 by run_gates, CARDS's node part via --no-browser, BETA / DMGCERTCOST / PHONETAP SKIPPED-BROWSER). The helpers can't wake: every start attempt fails with "Too many tasks at once" (the org's container limit). So it runs HERE, alone, right after b1 batch 2 (chain.sh). out: claude/ci-results-planes-ws518-a3 (its summary holds a3 vs b1 and a3 vs m1)
-- planes-ws518-m1 (from * Planes, master 8dec759d6, built): the same 81, HERE, after b1 batch 3. out: claude/ci-results-planes-ws518-m1
+- planes-cabin-1-a4 (from * Planes for A0 Assist, 5612afd65 = claude/ready/planes-cabin-1-1, built): the WS-518 81-gate list; a LANDING job (cut 5, Wed midday), so it runs HERE right after b1 batch 2, ahead of b1 batch 3. Its master side is planes-ws518-m1 (no new master run); summary: a4 vs m1 by gate, with the differing rows. out: claude/ci-results-planes-cabin-1-a4
+- planes-ws518-a3 (from * Planes, 8d13e3a57 = the Dart 40's spinner inlet enlarged, on * Planes' word; built): 81 gates (77 by run_gates + CARDS's node part; BETA / DMGCERTCOST / PHONETAP SKIPPED-BROWSER). RUNNING on the baron-1 helper since 22:36Z (two helper containers freed at 22:20Z and woke). out: claude/ci-results-planes-ws518-a3; WORKER-9 adds a3 vs b1 and a3 vs m1 when all three are in
+- planes-ws518-m1 (from * Planes, master 8dec759d6, built): the same 81. RUNNING on the heads-1 helper since 22:35Z. out: claude/ci-results-planes-ws518-m1
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
