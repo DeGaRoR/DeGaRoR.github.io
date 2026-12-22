@@ -19,7 +19,7 @@ DMGCERT PENDING
 DMGLOOK PENDING
 PIERS PENDING
 FLOATS PENDING
-TAXICLEAR NO VERDICT
+TAXICLEAR FAIL  (gate lines: FAIL,FAIL,FAIL,PASS)
     FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
       FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
       FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
@@ -34,7 +34,7 @@ TAXICLEAR NO VERDICT
 AFB0220 PENDING
 SIMWORKER PENDING
 TREECRASH PENDING
-list1 totals: PASS 0, FAIL 0, NO VERDICT 1
+list1 totals: PASS 0, FAIL 1, NO VERDICT 0
 
 == list2 ==
 DMGSETTLE PENDING

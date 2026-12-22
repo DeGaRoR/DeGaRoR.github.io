@@ -311,3 +311,23 @@ GATE TAXICLEAR: PASS
 SHARD 3/4: 4 of 16 heavy jobs
 [run_gates] 17/24 jobs done · running TREECRASH/0 14 s
 [run_gates] 17/24 jobs done · running TREECRASH/0 44 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 74 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 104 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 134 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 164 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 194 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 224 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 254 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 284 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 314 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 344 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 374 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 404 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 434 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 464 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 494 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 524 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 554 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 584 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 614 s
+[run_gates] 17/24 jobs done · running TREECRASH/0 644 s
