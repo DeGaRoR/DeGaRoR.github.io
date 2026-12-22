@@ -1,9 +1,9 @@
-RUNNING card_A on 3275ea774: so far PASS 10 / FAIL 9 / not yet 1 of 20 gates
+card_A on 3275ea774: PASS 10 / FAIL 9 / NO VERDICT 1 of 20 gates
 
 == verdict lines (each gate's own GATE line(s)) ==
 DMGMEMBERS: GATE DMGMEMBERS: PASS
 DMGCERT: GATE DMGCERT: PASS
-DMGGEAR: (no GATE line yet)
+DMGGEAR: NO VERDICT - see below
 DMGNOSE: GATE DMGNOSE: PASS
 DMGFALL: GATE DMGFALL: PASS
 DMGINST: GATE DMGINST: PASS
@@ -104,3 +104,48 @@ total           9524.1 s
 wall            10085.5 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
+
+== NO VERDICT (a timeout, crash, kill or missing GATE line is NO VERDICT, in those words) ==
+DMGGEAR: NO VERDICT - cut: timeout. run_gates killed it at 1800 s ([spawn error] ETIMEDOUT after 1800000 ms, exit code null, no GATE line). Rerun alone once into again_DMGGEAR.log: cut again by the same 1800 s timeout, no GATE line. run_gates' own summary block shows DMGGEAR FAIL 1800.0 s; that is not a gate verdict.
+-- last 20 lines of DMGGEAR in run.log (its section is lines 639-641):
+[run_gates] 19/22 jobs done · running DMGSKINGPU 8 s
+[run_gates] 19/22 jobs done · running DMGSKINGPU 38 s
+[run_gates] 19/22 jobs done · running DMGSKINGPU 68 s
+[run_gates] 19/22 jobs done · running DMGSKINGPU 98 s
+[run_gates] 20/22 jobs done · running DMGINTEGRITY 14 s
+[run_gates] 20/22 jobs done · running DMGINTEGRITY 44 s
+[run_gates] 20/22 jobs done · running DMGINTEGRITY 74 s
+[run_gates] 20/22 jobs done · running DMGINTEGRITY 104 s
+[run_gates] 21/22 jobs done · running DMGMEMBERS 25 s
+=== DMGMEMBERS ===
+  ok    the bench to destruction: first yield at 21.56 g; the first member broken at 23.75 g: wing tubeFabric fitting (tension) S1BR-WF; the first GROUP at 23.84 g: wing0L:strut; 31 broken, groups wing0L:strut, wing0R:strut, engR:mount
+  85/85 checks
+GATE DMGMEMBERS: PASS
+=== DMGCERT ===
+  ok    WS-234: the flag is alive - 3 of the 3 bad designs that break under 0.7 x the ultimate raise it (at least one)
+  67/67 checks
+GATE DMGCERT: PASS
+=== DMGGEAR ===
+
+[spawn error] ETIMEDOUT after 1800000 ms
+-- last 20 lines of DMGGEAR's section in again_DMGGEAR.log:
+[run_gates] 0/1 jobs done · running DMGGEAR 1321 s
+[run_gates] 0/1 jobs done · running DMGGEAR 1351 s
+[run_gates] 0/1 jobs done · running DMGGEAR 1381 s
+[run_gates] 0/1 jobs done · running DMGGEAR 1411 s
+[run_gates] 0/1 jobs done · running DMGGEAR 1441 s
+[run_gates] 0/1 jobs done · running DMGGEAR 1471 s
+[run_gates] 0/1 jobs done · running DMGGEAR 1501 s
+[run_gates] 0/1 jobs done · running DMGGEAR 1531 s
+[run_gates] 0/1 jobs done · running DMGGEAR 1561 s
+[run_gates] 0/1 jobs done · running DMGGEAR 1592 s
+[run_gates] 0/1 jobs done · running DMGGEAR 1622 s
+[run_gates] 0/1 jobs done · running DMGGEAR 1652 s
+[run_gates] 0/1 jobs done · running DMGGEAR 1682 s
+[run_gates] 0/1 jobs done · running DMGGEAR 1712 s
+[run_gates] 0/1 jobs done · running DMGGEAR 1742 s
+[run_gates] 0/1 jobs done · running DMGGEAR 1772 s
+=== DMGGEAR ===
+
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
