@@ -300,3 +300,7 @@ core /tmp/core_base.js PHYSICS_V 11 GEN_CERT_V 7, 135 builds
 108 (Garage Touring Prototype): unsolved 0, held 0, over 1e6 N 0/470, largest 515 kN, 30.4 s
 109 (PA-28 Cherokee): unsolved 0, held 0, over 1e6 N 0/502, largest 60 kN, 39.8 s
 110 (Pipistrel Starter): unsolved 0, held 0, over 1e6 N 0/495, largest 26 kN, 28.5 s
+111 (Risen): unsolved 0, held 0, over 1e6 N 8/345, largest 5184 kN, 28.9 s
+112 (Test copy: Chinook reference): unsolved 0, held 0, over 1e6 N 9/422, largest 12020 kN, 20.3 s
+113 (Cessna STOL): unsolved 0, held 0, over 1e6 N 0/495, largest 56 kN, 29.4 s
+114 (Boat lab: Aft blade pusher): unsolved 0, held 0, over 1e6 N 0/586, largest 91 kN, 44.5 s
