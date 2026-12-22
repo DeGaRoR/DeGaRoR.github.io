@@ -90,7 +90,11 @@ DMGWALL FAIL  [GATE DMGWALL: FAIL]
       FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
       FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
 ## line 9: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SNOWFLY,LOAD,TAKEOFF,FLOATSCLASSIC-WATER
-   (not run yet)
+SNOWFLY PASS  [GATE SNOWFLY: PASS]
+LOAD PASS  [GATE LOAD: PASS]
+TAKEOFF FAIL  [GATE TAKEOFF: FAIL]
+      FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+FLOATSCLASSIC-WATER PASS  [GATE FLOATSCLASSIC-WATER: PASS]
 ## line 10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STOL,DMGDRIVE,DMGGEAR,TAXICLEAR
    (not run yet)
 ## line 11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL
@@ -108,4 +112,4 @@ DMGWALL FAIL  [GATE DMGWALL: FAIL]
 ## line 17: for n in 97 107 58 113 102 57 13 24; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; d
    (not run yet)
 
-COUNTS: 63 PASS / 5 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER / 0 SKIPPED-TIMING
+COUNTS: 66 PASS / 6 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER / 0 SKIPPED-TIMING
