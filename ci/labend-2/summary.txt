@@ -1,3 +1,5 @@
+CORRECTION (WORKER-10, 08:53Z): this run's UNIFY PASS is NOT a verdict on its flight rows. All 4 UNIFY shards printed only TABLE because my job template put ONLY=<gate list> in the environment, and _unify_check.js skips every row whose id is not $ONLY. A WORKER-10 runner bug, not the branch. UNIFY is re-run alone on 0f09fefae (built) with ONLY unset: unify_rerun.log + a line here when it ends. No other gate in this list reads ONLY.
+
 DONE 2026-12-22T06:28:56Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
 PILOT PASS [3 shards: PASS PASS PASS]
 PILOTCANFLY PASS
