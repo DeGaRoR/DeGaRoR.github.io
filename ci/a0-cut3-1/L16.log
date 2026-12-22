@@ -1,0 +1,90 @@
+[run_gates] 0/1 jobs done · running TUTORFLY 30 s
+[run_gates] 0/1 jobs done · running TUTORFLY 60 s
+[run_gates] 0/1 jobs done · running TUTORFLY 90 s
+[run_gates] 0/1 jobs done · running TUTORFLY 120 s
+[run_gates] 0/1 jobs done · running TUTORFLY 150 s
+[run_gates] 0/1 jobs done · running TUTORFLY 180 s
+[run_gates] 0/1 jobs done · running TUTORFLY 210 s
+[run_gates] 0/1 jobs done · running TUTORFLY 240 s
+[run_gates] 0/1 jobs done · running TUTORFLY 270 s
+[run_gates] 0/1 jobs done · running TUTORFLY 300 s
+[run_gates] 0/1 jobs done · running TUTORFLY 330 s
+[run_gates] 0/1 jobs done · running TUTORFLY 360 s
+[run_gates] 0/1 jobs done · running TUTORFLY 390 s
+[run_gates] 0/1 jobs done · running TUTORFLY 420 s
+[run_gates] 0/1 jobs done · running TUTORFLY 450 s
+[run_gates] 0/1 jobs done · running TUTORFLY 480 s
+[run_gates] 0/1 jobs done · running TUTORFLY 510 s
+[run_gates] 0/1 jobs done · running TUTORFLY 541 s
+[run_gates] 0/1 jobs done · running TUTORFLY 571 s
+[run_gates] 0/1 jobs done · running TUTORFLY 601 s
+[run_gates] 0/1 jobs done · running TUTORFLY 631 s
+[run_gates] 0/1 jobs done · running TUTORFLY 661 s
+[run_gates] 0/1 jobs done · running TUTORFLY 691 s
+[run_gates] 0/1 jobs done · running TUTORFLY 721 s
+[run_gates] 0/1 jobs done · running TUTORFLY 751 s
+[run_gates] 0/1 jobs done · running TUTORFLY 781 s
+[run_gates] 0/1 jobs done · running TUTORFLY 811 s
+[run_gates] 0/1 jobs done · running TUTORFLY 841 s
+[run_gates] 0/1 jobs done · running TUTORFLY 871 s
+[run_gates] 0/1 jobs done · running TUTORFLY 901 s
+[run_gates] 0/1 jobs done · running TUTORFLY 931 s
+[run_gates] 0/1 jobs done · running TUTORFLY 961 s
+[run_gates] 0/1 jobs done · running TUTORFLY 991 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1021 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1051 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1081 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1111 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1141 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1171 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1201 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1231 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1261 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1291 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1321 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1351 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1381 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1411 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1441 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1471 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1501 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1531 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1561 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1592 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1622 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1652 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1682 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1712 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1742 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1772 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1802 s
+[run_gates] 0/1 jobs done · running TUTORFLY 1832 s
+=== TUTORFLY ===
+ok   0 the run ended well  (8 beats)
+  ok   1 the eight beats, in order  (T0,T1,T2,T3,T4,T5,T6,T7)
+  ok   1 the effects: T1 the hangar and the client's Cub, T4 the gift, T7 the island open on the checkpoint  (hangar,clientPlane | giftPlane | open,checkpoint)
+  ok   1 the end is the checkpoint: 17 July, 12 000, the one seed  ({"day":{"date":"2026-07-17","utc":57600},"wallet":12000,"seed":"jolene"})
+  ok   1 ...the same state as "New career, no tutorial"
+  ok   1 ...one aeroplane (the starter), the one job done, the machine shop at segment 1  ([["Rufus"],["field.02"],1])
+  ok   2 the builds' rows: 5 and 4, all open on the start file, all met on the target
+  ok   2 neither target fails the airworthiness tier of its design check  ([{"safe":"warn","comm":"warn","commFail":[]},{"safe":"warn","comm":"warn","commFail":[]}])
+  ok   2 the upgraded Cub is signed before the job: both certificates  ({"safe":true,"comm":true,"why":""})
+  ok   3 four flights, every one ended well  (T1_move:ok | T4_delivery:ok | T6_job:ok | T7_floats:ok)
+  ok   3 from and to are the story's places: the cabin strip, the field, the owner's strip, the seaplane base  ({"cabin":"w1","home":"HOME","client":"w6","water":"SEA"})
+  ok   3 T1_move: boarded, started, TAXIED, took off, flew, landed and stopped (1136 s flown)  (board > start-up > taxi to the hold > take-off > on the way to the final > land and stop on HOME)
+  ok   3 T4_delivery: boarded, started, TAXIED, took off, flew, landed and stopped (1187 s flown)  (board > start-up > taxi to the hold > take-off > on the way to the final > land and stop on w6)
+  ok   3 T7_floats: boarded, started, TAXIED, took off, flew, landed and stopped (350 s flown)  (board > start-up > taxi to the hold > take-off > on the way to the final > land and stop on SEA)
+  ok   3 the one job flown with its load: feasible, 2 flights, 1157 s  (HOME > w3              581 s  stop w3 [picked:0@0] | aboard 40 kg + 0 pax || w3 > HOME              577 s  stop HOME [sub:0@0 stage@0 say done] | aboard 40 kg + 0 pax | 1.1 m from the stand)
+  ok   3 the tutorial's time in the air and on the taxiways  (3830 s)
+  ok   4 the tutorial is played with the story pack in use and adopted at the career's birth (the page since the switch-over)  ([{"id":"story","n":91,"held":0},["HOME: starts without metal, wood","w1: starts without metal, wood"]])
+  ok   4 after the tutorial: the board is the pack's, nothing drawn, projects open  ({"n":34,"drawn":0,"projectsOpen":7})
+  ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
+19 checks, 0 failed
+GATE TUTORFLY: PASS
+
+──────── summary ────────
+TUTORFLY  PASS  1847.8 s
+total           1847.8 s
+wall            1847.8 s  (jobs 2)
+
+BATTERY: PASS
