@@ -1,0 +1,267 @@
+[run_gates] 0/26 jobs done · running DMGCERT 30 s
+[run_gates] 0/26 jobs done · running DMGCERT 60 s
+[run_gates] 0/26 jobs done · running DMGCERT 90 s
+[run_gates] 0/26 jobs done · running DMGCERT 120 s
+[run_gates] 0/26 jobs done · running DMGCERT 150 s
+[run_gates] 0/26 jobs done · running DMGCERT 180 s
+[run_gates] 0/26 jobs done · running DMGCERT 210 s
+[run_gates] 0/26 jobs done · running DMGCERT 240 s
+[run_gates] 0/26 jobs done · running DMGCERT 270 s
+[run_gates] 0/26 jobs done · running DMGCERT 300 s
+[run_gates] 0/26 jobs done · running DMGCERT 330 s
+[run_gates] 0/26 jobs done · running DMGCERT 360 s
+[run_gates] 0/26 jobs done · running DMGCERT 390 s
+[run_gates] 1/26 jobs done · running DERIVED/0 22 s, DERIVED/1 22 s
+[run_gates] 1/26 jobs done · running DERIVED/0 52 s, DERIVED/1 52 s
+[run_gates] 1/26 jobs done · running DERIVED/0 82 s, DERIVED/1 82 s
+[run_gates] 1/26 jobs done · running DERIVED/0 112 s, DERIVED/1 112 s
+[run_gates] 1/26 jobs done · running DERIVED/0 142 s, DERIVED/1 142 s
+[run_gates] 1/26 jobs done · running DERIVED/0 172 s, DERIVED/1 172 s
+[run_gates] 1/26 jobs done · running DERIVED/0 202 s, DERIVED/1 202 s
+[run_gates] 1/26 jobs done · running DERIVED/0 232 s, DERIVED/1 232 s
+[run_gates] 1/26 jobs done · running DERIVED/0 262 s, DERIVED/1 262 s
+[run_gates] 1/26 jobs done · running DERIVED/0 292 s, DERIVED/1 292 s
+[run_gates] 1/26 jobs done · running DERIVED/0 322 s, DERIVED/1 322 s
+[run_gates] 1/26 jobs done · running DERIVED/0 352 s, DERIVED/1 352 s
+[run_gates] 1/26 jobs done · running DERIVED/0 382 s, DERIVED/1 382 s
+[run_gates] 1/26 jobs done · running DERIVED/0 412 s, DERIVED/1 412 s
+[run_gates] 1/26 jobs done · running DERIVED/0 442 s, DERIVED/1 442 s
+[run_gates] 1/26 jobs done · running DERIVED/0 472 s, DERIVED/1 472 s
+[run_gates] 1/26 jobs done · running DERIVED/0 502 s, DERIVED/1 502 s
+[run_gates] 1/26 jobs done · running DERIVED/0 532 s, DERIVED/1 532 s
+[run_gates] 1/26 jobs done · running DERIVED/0 562 s, DERIVED/1 562 s
+[run_gates] 1/26 jobs done · running DERIVED/0 592 s, DERIVED/1 592 s
+[run_gates] 1/26 jobs done · running DERIVED/0 622 s, DERIVED/1 622 s
+[run_gates] 2/26 jobs done · running DERIVED/0 652 s, DERIVED/2 24 s
+[run_gates] 2/26 jobs done · running DERIVED/0 682 s, DERIVED/2 54 s
+[run_gates] 3/26 jobs done · running DERIVED/2 84 s, DERIVED/3 8 s
+[run_gates] 3/26 jobs done · running DERIVED/2 114 s, DERIVED/3 38 s
+[run_gates] 3/26 jobs done · running DERIVED/2 144 s, DERIVED/3 68 s
+[run_gates] 3/26 jobs done · running DERIVED/2 174 s, DERIVED/3 98 s
+[run_gates] 3/26 jobs done · running DERIVED/2 204 s, DERIVED/3 128 s
+[run_gates] 3/26 jobs done · running DERIVED/2 234 s, DERIVED/3 158 s
+[run_gates] 3/26 jobs done · running DERIVED/2 264 s, DERIVED/3 188 s
+[run_gates] 3/26 jobs done · running DERIVED/2 294 s, DERIVED/3 218 s
+[run_gates] 3/26 jobs done · running DERIVED/2 324 s, DERIVED/3 248 s
+[run_gates] 3/26 jobs done · running DERIVED/2 354 s, DERIVED/3 278 s
+[run_gates] 3/26 jobs done · running DERIVED/2 384 s, DERIVED/3 308 s
+[run_gates] 3/26 jobs done · running DERIVED/2 414 s, DERIVED/3 338 s
+[run_gates] 3/26 jobs done · running DERIVED/2 444 s, DERIVED/3 368 s
+[run_gates] 3/26 jobs done · running DERIVED/2 474 s, DERIVED/3 398 s
+[run_gates] 3/26 jobs done · running DERIVED/2 504 s, DERIVED/3 428 s
+[run_gates] 3/26 jobs done · running DERIVED/2 534 s, DERIVED/3 458 s
+[run_gates] 3/26 jobs done · running DERIVED/2 564 s, DERIVED/3 488 s
+[run_gates] 3/26 jobs done · running DERIVED/2 594 s, DERIVED/3 518 s
+[run_gates] 3/26 jobs done · running DERIVED/2 624 s, DERIVED/3 548 s
+[run_gates] 3/26 jobs done · running DERIVED/2 654 s, DERIVED/3 579 s
+[run_gates] 3/26 jobs done · running DERIVED/2 684 s, DERIVED/3 609 s
+[run_gates] 4/26 jobs done · running DERIVED/2 714 s, DERIVED/4 11 s
+[run_gates] 4/26 jobs done · running DERIVED/2 744 s, DERIVED/4 41 s
+[run_gates] 5/26 jobs done · running DERIVED/4 71 s, DERIVED/5 4 s
+[run_gates] 5/26 jobs done · running DERIVED/4 101 s, DERIVED/5 34 s
+[run_gates] 5/26 jobs done · running DERIVED/4 131 s, DERIVED/5 64 s
+[run_gates] 5/26 jobs done · running DERIVED/4 161 s, DERIVED/5 94 s
+[run_gates] 5/26 jobs done · running DERIVED/4 191 s, DERIVED/5 124 s
+[run_gates] 5/26 jobs done · running DERIVED/4 221 s, DERIVED/5 154 s
+[run_gates] 5/26 jobs done · running DERIVED/4 251 s, DERIVED/5 184 s
+[run_gates] 5/26 jobs done · running DERIVED/4 281 s, DERIVED/5 214 s
+[run_gates] 5/26 jobs done · running DERIVED/4 311 s, DERIVED/5 244 s
+[run_gates] 5/26 jobs done · running DERIVED/4 342 s, DERIVED/5 274 s
+[run_gates] 5/26 jobs done · running DERIVED/4 372 s, DERIVED/5 304 s
+[run_gates] 5/26 jobs done · running DERIVED/4 402 s, DERIVED/5 334 s
+[run_gates] 5/26 jobs done · running DERIVED/4 432 s, DERIVED/5 364 s
+[run_gates] 5/26 jobs done · running DERIVED/4 462 s, DERIVED/5 394 s
+[run_gates] 5/26 jobs done · running DERIVED/4 492 s, DERIVED/5 424 s
+[run_gates] 5/26 jobs done · running DERIVED/4 522 s, DERIVED/5 454 s
+[run_gates] 5/26 jobs done · running DERIVED/4 552 s, DERIVED/5 484 s
+[run_gates] 5/26 jobs done · running DERIVED/4 582 s, DERIVED/5 514 s
+[run_gates] 5/26 jobs done · running DERIVED/4 612 s, DERIVED/5 544 s
+[run_gates] 5/26 jobs done · running DERIVED/4 642 s, DERIVED/5 574 s
+[run_gates] 5/26 jobs done · running DERIVED/4 672 s, DERIVED/5 604 s
+[run_gates] 5/26 jobs done · running DERIVED/4 702 s, DERIVED/5 634 s
+[run_gates] 5/26 jobs done · running DERIVED/4 732 s, DERIVED/5 664 s
+[run_gates] 6/26 jobs done · running DERIVED/4 762 s, DERIVED/6 17 s
+[run_gates] 6/26 jobs done · running DERIVED/4 792 s, DERIVED/6 47 s
+[run_gates] 6/26 jobs done · running DERIVED/4 822 s, DERIVED/6 77 s
+[run_gates] 7/26 jobs done · running DERIVED/6 107 s, DERIVED/7 29 s
+[run_gates] 7/26 jobs done · running DERIVED/6 137 s, DERIVED/7 59 s
+[run_gates] 7/26 jobs done · running DERIVED/6 167 s, DERIVED/7 89 s
+[run_gates] 7/26 jobs done · running DERIVED/6 197 s, DERIVED/7 119 s
+[run_gates] 7/26 jobs done · running DERIVED/6 227 s, DERIVED/7 149 s
+[run_gates] 7/26 jobs done · running DERIVED/6 257 s, DERIVED/7 179 s
+[run_gates] 7/26 jobs done · running DERIVED/6 287 s, DERIVED/7 209 s
+[run_gates] 7/26 jobs done · running DERIVED/6 317 s, DERIVED/7 239 s
+[run_gates] 7/26 jobs done · running DERIVED/6 347 s, DERIVED/7 269 s
+[run_gates] 7/26 jobs done · running DERIVED/6 377 s, DERIVED/7 299 s
+[run_gates] 7/26 jobs done · running DERIVED/6 407 s, DERIVED/7 329 s
+[run_gates] 7/26 jobs done · running DERIVED/6 437 s, DERIVED/7 359 s
+[run_gates] 7/26 jobs done · running DERIVED/6 467 s, DERIVED/7 389 s
+[run_gates] 7/26 jobs done · running DERIVED/6 497 s, DERIVED/7 419 s
+[run_gates] 8/26 jobs done · running DERIVED/6 527 s, DERIVED/8 24 s
+[run_gates] 8/26 jobs done · running DERIVED/6 557 s, DERIVED/8 54 s
+[run_gates] 8/26 jobs done · running DERIVED/6 587 s, DERIVED/8 84 s
+[run_gates] 8/26 jobs done · running DERIVED/6 617 s, DERIVED/8 114 s
+[run_gates] 8/26 jobs done · running DERIVED/6 647 s, DERIVED/8 144 s
+[run_gates] 8/26 jobs done · running DERIVED/6 677 s, DERIVED/8 174 s
+[run_gates] 8/26 jobs done · running DERIVED/6 707 s, DERIVED/8 204 s
+[run_gates] 8/26 jobs done · running DERIVED/6 737 s, DERIVED/8 234 s
+[run_gates] 8/26 jobs done · running DERIVED/6 767 s, DERIVED/8 264 s
+[run_gates] 8/26 jobs done · running DERIVED/6 797 s, DERIVED/8 294 s
+[run_gates] 8/26 jobs done · running DERIVED/6 827 s, DERIVED/8 324 s
+[run_gates] 8/26 jobs done · running DERIVED/6 858 s, DERIVED/8 354 s
+[run_gates] 8/26 jobs done · running DERIVED/6 888 s, DERIVED/8 385 s
+[run_gates] 9/26 jobs done · running DERIVED/8 415 s, DERIVED/9 1 s
+[run_gates] 9/26 jobs done · running DERIVED/8 445 s, DERIVED/9 31 s
+[run_gates] 9/26 jobs done · running DERIVED/8 475 s, DERIVED/9 61 s
+[run_gates] 9/26 jobs done · running DERIVED/8 505 s, DERIVED/9 91 s
+[run_gates] 9/26 jobs done · running DERIVED/8 535 s, DERIVED/9 121 s
+[run_gates] 9/26 jobs done · running DERIVED/8 565 s, DERIVED/9 151 s
+[run_gates] 9/26 jobs done · running DERIVED/8 595 s, DERIVED/9 181 s
+[run_gates] 9/26 jobs done · running DERIVED/8 625 s, DERIVED/9 211 s
+[run_gates] 9/26 jobs done · running DERIVED/8 655 s, DERIVED/9 241 s
+[run_gates] 9/26 jobs done · running DERIVED/8 685 s, DERIVED/9 271 s
+[run_gates] 9/26 jobs done · running DERIVED/8 715 s, DERIVED/9 301 s
+[run_gates] 9/26 jobs done · running DERIVED/8 745 s, DERIVED/9 331 s
+[run_gates] 9/26 jobs done · running DERIVED/8 775 s, DERIVED/9 361 s
+[run_gates] 9/26 jobs done · running DERIVED/8 805 s, DERIVED/9 391 s
+[run_gates] 10/26 jobs done · running DERIVED/8 835 s, DERIVED/10 4 s
+[run_gates] 10/26 jobs done · running DERIVED/8 865 s, DERIVED/10 34 s
+[run_gates] 10/26 jobs done · running DERIVED/8 895 s, DERIVED/10 64 s
+[run_gates] 10/26 jobs done · running DERIVED/8 925 s, DERIVED/10 94 s
+[run_gates] 10/26 jobs done · running DERIVED/8 955 s, DERIVED/10 124 s
+[run_gates] 10/26 jobs done · running DERIVED/8 985 s, DERIVED/10 154 s
+[run_gates] 10/26 jobs done · running DERIVED/8 1015 s, DERIVED/10 184 s
+[run_gates] 10/26 jobs done · running DERIVED/8 1045 s, DERIVED/10 214 s
+[run_gates] 10/26 jobs done · running DERIVED/8 1075 s, DERIVED/10 244 s
+[run_gates] 10/26 jobs done · running DERIVED/8 1105 s, DERIVED/10 274 s
+[run_gates] 10/26 jobs done · running DERIVED/8 1135 s, DERIVED/10 304 s
+[run_gates] 10/26 jobs done · running DERIVED/8 1165 s, DERIVED/10 334 s
+[run_gates] 10/26 jobs done · running DERIVED/8 1195 s, DERIVED/10 364 s
+[run_gates] 10/26 jobs done · running DERIVED/8 1225 s, DERIVED/10 394 s
+[run_gates] 10/26 jobs done · running DERIVED/8 1255 s, DERIVED/10 424 s
+[run_gates] 11/26 jobs done · running DERIVED/8 1285 s, DERIVED/11 13 s
+[run_gates] 12/26 jobs done · running DERIVED/11 43 s, DERIVED/12 24 s
+[run_gates] 12/26 jobs done · running DERIVED/11 73 s, DERIVED/12 54 s
+[run_gates] 12/26 jobs done · running DERIVED/11 103 s, DERIVED/12 84 s
+[run_gates] 12/26 jobs done · running DERIVED/11 133 s, DERIVED/12 114 s
+[run_gates] 12/26 jobs done · running DERIVED/11 163 s, DERIVED/12 144 s
+[run_gates] 12/26 jobs done · running DERIVED/11 193 s, DERIVED/12 174 s
+[run_gates] 12/26 jobs done · running DERIVED/11 223 s, DERIVED/12 204 s
+[run_gates] 12/26 jobs done · running DERIVED/11 253 s, DERIVED/12 234 s
+[run_gates] 12/26 jobs done · running DERIVED/11 283 s, DERIVED/12 264 s
+[run_gates] 12/26 jobs done · running DERIVED/11 313 s, DERIVED/12 294 s
+[run_gates] 12/26 jobs done · running DERIVED/11 343 s, DERIVED/12 324 s
+[run_gates] 12/26 jobs done · running DERIVED/11 373 s, DERIVED/12 354 s
+[run_gates] 12/26 jobs done · running DERIVED/11 403 s, DERIVED/12 384 s
+[run_gates] 12/26 jobs done · running DERIVED/11 433 s, DERIVED/12 414 s
+[run_gates] 12/26 jobs done · running DERIVED/11 463 s, DERIVED/12 444 s
+[run_gates] 12/26 jobs done · running DERIVED/11 493 s, DERIVED/12 474 s
+[run_gates] 13/26 jobs done · running DERIVED/12 504 s, DERIVED/13 13 s
+[run_gates] 13/26 jobs done · running DERIVED/12 534 s, DERIVED/13 43 s
+[run_gates] 13/26 jobs done · running DERIVED/12 564 s, DERIVED/13 73 s
+[run_gates] 14/26 jobs done · running DERIVED/13 103 s, DERIVED/14 6 s
+[run_gates] 14/26 jobs done · running DERIVED/13 133 s, DERIVED/14 36 s
+[run_gates] 14/26 jobs done · running DERIVED/13 163 s, DERIVED/14 66 s
+[run_gates] 14/26 jobs done · running DERIVED/13 193 s, DERIVED/14 96 s
+[run_gates] 14/26 jobs done · running DERIVED/13 223 s, DERIVED/14 126 s
+[run_gates] 14/26 jobs done · running DERIVED/13 254 s, DERIVED/14 156 s
+[run_gates] 14/26 jobs done · running DERIVED/13 284 s, DERIVED/14 186 s
+[run_gates] 14/26 jobs done · running DERIVED/13 314 s, DERIVED/14 216 s
+[run_gates] 14/26 jobs done · running DERIVED/13 344 s, DERIVED/14 246 s
+[run_gates] 14/26 jobs done · running DERIVED/13 374 s, DERIVED/14 276 s
+[run_gates] 14/26 jobs done · running DERIVED/13 404 s, DERIVED/14 306 s
+[run_gates] 14/26 jobs done · running DERIVED/13 434 s, DERIVED/14 336 s
+[run_gates] 15/26 jobs done · running DERIVED/14 367 s, DERIVED/15 23 s
+[run_gates] 15/26 jobs done · running DERIVED/14 397 s, DERIVED/15 53 s
+[run_gates] 15/26 jobs done · running DERIVED/14 427 s, DERIVED/15 83 s
+[run_gates] 15/26 jobs done · running DERIVED/14 457 s, DERIVED/15 113 s
+[run_gates] 15/26 jobs done · running DERIVED/14 487 s, DERIVED/15 143 s
+[run_gates] 15/26 jobs done · running DERIVED/14 517 s, DERIVED/15 173 s
+[run_gates] 15/26 jobs done · running DERIVED/14 547 s, DERIVED/15 203 s
+[run_gates] 15/26 jobs done · running DERIVED/14 577 s, DERIVED/15 233 s
+[run_gates] 15/26 jobs done · running DERIVED/14 607 s, DERIVED/15 263 s
+[run_gates] 15/26 jobs done · running DERIVED/14 637 s, DERIVED/15 293 s
+[run_gates] 15/26 jobs done · running DERIVED/14 667 s, DERIVED/15 323 s
+[run_gates] 16/26 jobs done · running DERIVED/15 353 s, DERIVED/16 29 s
+[run_gates] 16/26 jobs done · running DERIVED/15 383 s, DERIVED/16 59 s
+[run_gates] 16/26 jobs done · running DERIVED/15 413 s, DERIVED/16 89 s
+[run_gates] 17/26 jobs done · running DERIVED/16 119 s, DERIVED/17 27 s
+[run_gates] 17/26 jobs done · running DERIVED/16 149 s, DERIVED/17 57 s
+[run_gates] 17/26 jobs done · running DERIVED/16 179 s, DERIVED/17 87 s
+[run_gates] 17/26 jobs done · running DERIVED/16 209 s, DERIVED/17 117 s
+[run_gates] 17/26 jobs done · running DERIVED/16 239 s, DERIVED/17 147 s
+[run_gates] 17/26 jobs done · running DERIVED/16 269 s, DERIVED/17 177 s
+[run_gates] 17/26 jobs done · running DERIVED/16 299 s, DERIVED/17 207 s
+[run_gates] 17/26 jobs done · running DERIVED/16 329 s, DERIVED/17 237 s
+[run_gates] 17/26 jobs done · running DERIVED/16 359 s, DERIVED/17 267 s
+[run_gates] 18/26 jobs done · running DERIVED/17 297 s, WEIGHT 3 s
+=== WEIGHT ===
+| card | empty ours / real | band | seats / fuel L | design gross | gauge fus/wing/tail/gear | gear % W0 | structure % empty |
+| cub        | 356 / 345 (3 %) | +-15 % | 2 / 45 | 558 | 1.00/1.01/1.01/1.01 | 4.9 | 52 |
+  ok     cub: empty 356 kg within 15 % of 345 (J-3C-65: 308-345 published; 345 with the 65 hp)
+  ok     cub: the gear is 2-9 % of the design gross
+  ok     cub: the structure is 40-72 % of the empty weight
+  ok     cub: every gauge inside GEN_GAUGE's clamp
+  ok     cub: the design gross carries a load over the empty weight
+| pietenpol  | 343 / 280 (22 %) | +-25 % | 2 / 60 | 566 | 0.96/1.01/1.01/0.90 | 4.2 | 50 |
+  ok     pietenpol: empty 343 kg within 25 % of 280 (Air Camper (A-65): 250-300 by builder)
+  ok     pietenpol: the gear is 2-9 % of the design gross
+  ok     pietenpol: the structure is 40-72 % of the empty weight
+  ok     pietenpol: every gauge inside GEN_GAUGE's clamp
+  ok     pietenpol: the design gross carries a load over the empty weight
+| jodel      | 337 / 360 (-6 %) | +-15 % | 2 / 22 | 523 | 0.94/0.98/0.98/0.85 | 4.8 | 53 |
+  ok     jodel: empty 337 kg within 15 % of 360 (D.119: 360)
+  ok     jodel: the gear is 2-9 % of the design gross
+  ok     jodel: the structure is 40-72 % of the empty weight
+  ok     jodel: every gauge inside GEN_GAUGE's clamp
+  ok     jodel: the design gross carries a load over the empty weight
+| c172       | 655 / 736 (-11 %) | +-15 % | 4 / 212 | 1168 | 1.02/1.02/1.02/1.04 | 3.7 | 53 |
+  ok     c172: empty 655 kg within 15 % of 736 (172R: 736 (1620 lb) standard empty)
+  ok     c172: the gear is 2-9 % of the design gross
+  ok     c172: the structure is 40-72 % of the empty weight
+  ok     c172: every gauge inside GEN_GAUGE's clamp
+  ok     c172: the design gross carries a load over the empty weight
+| rv         | 477 / 500 (-5 %) | +-15 % | 2 / 159 | 772 | 0.90/0.84/0.86/0.76 | 4.4 | 47 |
+  ok     rv: empty 477 kg within 15 % of 500 (RV-7 (IO-360, fixed pitch): 490-510)
+  ok     rv: the gear is 2-9 % of the design gross
+  ok     rv: the structure is 40-72 % of the empty weight
+  ok     rv: every gauge inside GEN_GAUGE's clamp
+  ok     rv: the design gross carries a load over the empty weight
+| savannah   | 354 / 300 (18 %) | +-35 % | 2 / 68 | 573 | 0.82/0.72/0.76/0.61 | 4.2 | 58 |
+  ok     savannah: empty 354 kg within 35 % of 300 (Savannah S (912): 295-305)
+  ok     savannah: the gear is 2-9 % of the design gross
+  ok     savannah: the structure is 40-72 % of the empty weight
+  ok     savannah: every gauge inside GEN_GAUGE's clamp
+  ok     savannah: the design gross carries a load over the empty weight
+| tigermoth  | 555 / 506 (10 %) | +-20 % | 2 / 87 | 797 | 1.06/1.20/1.16/1.17 | 4.1 | 55 |
+  ok     tigermoth: empty 555 kg within 20 % of 506 (DH.82A: 506)
+  ok     tigermoth: the gear is 2-9 % of the design gross
+  ok     tigermoth: the structure is 40-72 % of the empty weight
+  ok     tigermoth: every gauge inside GEN_GAUGE's clamp
+  ok     tigermoth: the design gross carries a load over the empty weight
+| stearman   | 881 / 878 (0 %) | +-15 % | 2 / 174 | 1206 | 1.27/1.47/1.38/1.80 | 4.4 | 58 |
+  ok     stearman: empty 881 kg within 15 % of 878 (PT-17 (W-670): 878)
+  ok     stearman: the gear is 2-9 % of the design gross
+  ok     stearman: the structure is 40-72 % of the empty weight
+  ok     stearman: every gauge inside GEN_GAUGE's clamp
+  ok     stearman: the design gross carries a load over the empty weight
+| beaver     | 1118 / 1361 (-18 %) | +-30 % | 8 / 360 | 2057 | 1.20/1.35/1.29/1.59 | 2.2 | 48 |
+  ok     beaver: empty 1118 kg within 30 % of 1361 (DHC-2 (R-985): 1361; wheels, no floats)
+  ok     beaver: the gear is 2-9 % of the design gross
+  ok     beaver: the structure is 40-72 % of the empty weight
+  ok     beaver: every gauge inside GEN_GAUGE's clamp
+  ok     beaver: the design gross carries a load over the empty weight
+| caravan    | 1140 / 2145 (-47 %) | +-50 % | 10 / 1257 | 2780 | 1.32/1.57/1.46/1.99 | 2.3 | 54 |
+  ok     caravan: empty 1140 kg within 50 % of 2145 (208 (PT6A-114A): 2145 typical equipped)
+  ok     caravan: the gear is 2-9 % of the design gross
+  ok     caravan: the structure is 40-72 % of the empty weight
+  ok     caravan: every gauge inside GEN_GAUGE's clamp
+  ok     caravan: the design gross carries a load over the empty weight
+| mw5        | 205 / 160 (28 %) | +-45 % | 1 / 20 | 300 | 0.83/0.74/0.78/0.63 | 6.8 | 62 |
+  ok     mw5: empty 205 kg within 45 % of 160 (MW5 Sorcerer (503): 160)
+  ok     mw5: the gear is 2-9 % of the design gross
+  ok     mw5: the structure is 40-72 % of the empty weight
+         JOIN mw5: prop: through the wing (24 of 288 points), through the body (15 points), through the rod boom (227 mm of blade past it)
+  ok     mw5: every gauge inside GEN_GAUGE's clamp
+  ok     mw5: the design gross carries a load over the empty weight
+GATE WEIGHT: PASS
