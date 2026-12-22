@@ -1508,7 +1508,7 @@ html.phone #gfxScreen :is(.gsRungs,.gsNav){scrollbar-width:none}html.phone #gfxS
       // remembered, and the page loaded again in it (profile.js expSwitch; the names are profile.js EXP)
       if (W.PROFILE && W.PROFILE.expSwitch && W.PROFILE.EXP && !opts.noReload) {
         const to = W.PROFILE.name === 'phone' ? 'desktop' : 'phone';
-        const b = el('button', 'gsBtn gsExp', 'Switch to ' + (to === 'phone' ? W.PROFILE.EXP[to] : 'the ' + W.PROFILE.EXP[to].toLowerCase())); b.type = 'button';
+        const b = el('button', 'gsBtn gsExp', 'Switch to ' + W.PROFILE.EXP[to]); b.type = 'button';
         b.title = (W.PROFILE.EXP_WHY && W.PROFILE.EXP_WHY[to] || '') + ' - remembered; the game loads again';
         b.onclick = () => W.PROFILE.expSwitch(to); head.appendChild(b);
       }

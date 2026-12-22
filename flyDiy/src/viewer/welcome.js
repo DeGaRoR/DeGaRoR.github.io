@@ -412,12 +412,11 @@
     facts(card, env, d);
     const sug = el('div', 'wsug');
     const t = el('div'); t.appendChild(W.document.createTextNode('Recommended here: ')); t.appendChild(el('b', null, X.phone)); sug.appendChild(t);
-    sug.appendChild(el('small', null, (XW.phone ? XW.phone.charAt(0).toUpperCase() + XW.phone.slice(1) : '') + '. A different experience from the ' + X.desktop.toLowerCase() +
-      ', made for computers like this one (' + d.below + ') and for phones: it loads in seconds and flies smoothly.'));
+    sug.appendChild(el('small', null, (XW.phone ? XW.phone.charAt(0).toUpperCase() + XW.phone.slice(1) : '') + '. The builder\'s minimum of ' + X.desktop + ', made for computers like this one (' + d.below + ') and for phones: it loads in seconds and flies smoothly.'));
     card.appendChild(sug);
     const foot = el('div', 'wfoot');
     const go = el('button', 'wplay', 'Start ' + X.phone); go.type = 'button';
-    const full = el('button', 'wlink', 'Play the ' + X.desktop.toLowerCase() + ' anyway'); full.type = 'button';
+    const full = el('button', 'wlink', 'Play ' + X.desktop + ' anyway'); full.type = 'button';
     full.title = (XW.desktop || '') + ' - below its minimum, it loads for many minutes and flies slowly here';
     foot.appendChild(go); foot.appendChild(full); card.appendChild(foot);
     card.appendChild(el('div', 'wnote', 'Asked once. Switch between the two at any time in GRAPHICS.'));
