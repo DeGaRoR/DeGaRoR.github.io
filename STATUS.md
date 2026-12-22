@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy (2 jobs)
-- updated: 2026-12-22T20:05:27Z (UTC)
+- state: busy
+- updated: 2026-12-22T20:07:11Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-h-pre-1 (LANDING pre-check, 669c6b917) AND reds-ws189-ctl (a8090904a, two ksweeps)
-- last progress: 20:05Z reds-ws189-v0p FINISHED; reds-h-pre-1: 7/14 jobs done · running ALTIPORT/0 954 s, ALTIPORT/1 416 s
+- running job: reds-h-pre-1 (from * A0 REDS; LANDING pre-check, 669c6b917, build + 8 gates)
+- last progress: 20:07Z reds-ws189-ctl FINISHED; reds-h-pre-1: 7/14 jobs done · running ALTIPORT/0 1075 s, ALTIPORT/1 537 s
 - queue: empty
 
 ## Finished jobs
@@ -33,6 +33,7 @@
 - reds-ws189-k125c20 (from * A0 REDS; 090c14161 ksweep.sh WV=8 WS189C=2, build exit 0): END 0, 5 runs; D1.0, D1.25, D1.75, D2.0 exit 0 with no FAIL row; D1.5 exit 1: 'V8 K1.25 C2 D1.5 exit 1 |   FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float| wall: 1.45 m/s into / off'. wall 1.45 m/s into / off on all five. sweep.txt + trace.txt committed. out: claude/ci-results-reds-ws189-k125c20 @ 1df140d78bb7
 - reds-ws189-k250 (from * A0 REDS; 090c14161 ksweep.sh WV=7 KS=2.5, build exit 0): END 0, 5 runs; D1.25-2.0 exit 0 with no FAIL row; D1.0 exit 1: 'V7 K2.5 C1 D1.0 exit 1 |   FAIL beam: 1.5 m/s into the float - the hull meets it (4 nodes in contact at the most), | wall: 1.47 m/s into / off'. wall 1.47 m/s into / off on all five. sweep.txt + trace.txt committed. out: claude/ci-results-reds-ws189-k250 @ 8ec55e12a992
 - reds-ws189-v0p (from * A0 REDS; a8090904a ksweep.sh WV=0 WS189P=1 KS=1, build exit 0): END 0, 5 runs D1.0-2.0: D1.0 exit 1,D1.25 exit 1,D1.5 exit 1,D1.75 exit 1,D2.0 exit 1, FAIL rows word for word in sweep.txt; trace.txt committed. out: claude/ci-results-reds-ws189-v0p @ 9e9725eec5e0
+- reds-ws189-ctl (from * A0 REDS; a8090904a, build exit 0 x2): END 0. v0 (WV=0 KS=1 D1.5): exit 1, 'FAIL a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out', wall 1.49 m/s; k2 (WV=7 KS=2.0 D1.0): exit 1, the same flank FAIL row, wall 1.46 m/s. Folders incl. trace.txt committed. out: claude/ci-results-reds-ws189-ctl @ 687fb4b64e2a
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
