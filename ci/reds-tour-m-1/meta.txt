@@ -4,3 +4,4 @@ start 2026-12-22T16:16:59Z; nproc 4; node v22.24.0
 ran on WORKER-8 itself (no helper: a helper's start was refused earlier for a session limit); the box is free (reds-43m-1 finished 16:16Z)
 worktree /workspace/wt-reds-tour-m-1
 cmd (repo root): mkdir -p ci/reds-tour-m-1 && cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=TOUR > ../ci/reds-tour-m-1/gates.log 2>&1; echo "exit $?" >> ../ci/reds-tour-m-1/gates.log
+end 2026-12-22T17:23:39Z
