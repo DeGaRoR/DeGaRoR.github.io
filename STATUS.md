@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-22T16:16:21Z (UTC)
+- updated: 2026-12-22T16:17:39Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-43m-1 (from * A0 REDS; ref 3fa6b906fa03, build + 8 gates --jobs=2)
-- last progress: 16:16Z reds-43m-1: exit 1 (its timeout is 3600 s)
+- running job: reds-tour-m-1 (from * A0 REDS; master 8dec759d6 as committed, TOUR --jobs=2; on WORKER-8 itself)
+- last progress: 16:17Z reds-43m-1 FINISHED (9 PASS 5 FAIL); reds-tour-m-1 started 16:2xZ
 - queue: empty
 
 ## Finished jobs
@@ -23,6 +23,7 @@
 - sidecap-3 (from * World, WS-369; world/road-side 10914f8f8; vs sidecap-1/-2 + master): PAVEMENT PASS (bank 31 of 15360, drop capAll 1 m, both 'laid later' rows); CONTACT and TERRAINMATCH FAIL with exactly master's rows (no new red); CONTACT 'Jolene road side' stays cured. out: claude/ci-results-sidecap-3 @ 61ce8e9fa97e
 - reds-jp4-bis-1 (from * A0 REDS; ref ac6a6b6e2, bisect; RAN ON WORKER-8 ITSELF - helper session_01RorUqGi1CUpyb8p1jLohhx was refused a start for a session limit, then archived): END 0, 15 steps, 0 build-fail/skip. GOOD end 2b2a52772 (cb7d86fa4 probed bad). stage 1 first bad: e194dd69ae11 train L40M: merge origin/claude/ready/user-fixes-1121-2; stage 2 first bad: 09589ee3e2d9 USER-FIXES 21 Nov (the user's bug list via A0). out: claude/ci-results-reds-jp4-bis-1 @ 830320f17db0
 - reds-jp4-pair-1 (from * A0 REDS; ref ac6a6b6e2; ran on WORKER-8 itself): END 0. 8aaeb30aa step exit 1 (MOVED maxdiff 0.026355 mass 474.575); 2764ea09a step exit 1 (MOVED maxdiff 0.026221 mass 474.573). out: claude/ci-results-reds-jp4-pair-1 @ 060233ad3a51
+- reds-43m-1 (from * A0 REDS; ref 3fa6b906fa03, build 07606583ca07 exit 0): 9 PASS, 5 FAIL, 0 NO VERDICT. PASS: INSTANT, BOOTLIFT, MICRO, TOUR shards 2+3, ALTIPORT shard 3, HINGE, SIMWORKER-EDGES, COMMITHYGIENE. FAIL: TOUR shard 0 (1: Cub w2>HOME roll began 513.7 m), TOUR shard 1 (3: Cessna 172 w3>tw_ski crash), ALTIPORT shards 0 (1), 1 (2), 2 (3) - rows word for word in summary.txt. out: claude/ci-results-reds-43m-1 @ 20fe968af8fb
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
