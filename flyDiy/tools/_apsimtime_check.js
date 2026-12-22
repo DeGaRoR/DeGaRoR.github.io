@@ -116,8 +116,10 @@ const mutantSeen = out.AM.dPos > 5 || !out.AM.samePhases;
 const taxiFlew = TA.phases.includes('ROLL') && TA.phases.includes('CLIMB');
 const ok = !out.static.length && lawOK && mutantSeen && taxiFlew && A.end !== 'CRASHED';
 console.log(JSON.stringify(out));
-console.log('GATE APSIMTIME ' + (ok ? 'PASS' : 'FAIL') + ': circuit fast vs slow dPos ' + out.AB.dPos.toExponential(2) + ' m, dCtl ' + out.AB.dCtl.toExponential(2) +
+console.log('APSIMTIME ' + (ok ? 'PASS' : 'FAIL') + ': circuit fast vs slow dPos ' + out.AB.dPos.toExponential(2) + ' m, dCtl ' + out.AB.dCtl.toExponential(2) +
   ', phases ' + (out.AB.samePhases ? 'same' : 'DIFFER') + '; stand-taxi-lineup fast vs slow dPos ' + out.TAB.dPos.toExponential(2) + ' m, dCtl ' + out.TAB.dCtl.toExponential(2) +
   ', phases ' + (out.TAB.samePhases ? 'same' : 'DIFFER') + ' (' + out.T.phases + '); mutant (wall dt) dPos ' + out.AM.dPos.toFixed(1) + ' m, phases ' + (out.AM.samePhases ? 'same' : 'differ') +
   '; static ' + (out.static.length ? out.static.join(' | ') : 'clean'));
+// (run_gates reads the verdict only from a line that is exactly "GATE <ID>: PASS": nine64-a2 read the one-line form above as FAIL)
+console.log('GATE APSIMTIME: ' + (ok ? 'PASS' : 'FAIL'));
 process.exitCode = ok ? 0 : 1;
