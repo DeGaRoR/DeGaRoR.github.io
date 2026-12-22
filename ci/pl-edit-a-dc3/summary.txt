@@ -1,5 +1,13 @@
 RUNNING pl-edit-a-dc3 on 8ae2cdc9c (claude/perf-editlocal-1): no GATE line yet
-rows printed so far:  (same as before: , DIFFER: )
+rows printed so far: 9 (same as before: 0, DIFFER: 9)
 
 every DIFFER row, word for word:
-(none)
+  canopy         select now: whole (the sheet moved)  objects 1137/1137  DIFFER 3  (199 s)
+  canClear       check  now: release plan [panel(always) cowlAft(always) ext(always); floor put back]   objects 1181/1181  DIFFER 3  (166 s)
+  certCat        select now: release plan [panel(always) cowlAft(always) ext(always); floor put back]   objects 1181/1181  DIFFER 3  (177 s)
+  wingOn         check  now: whole (a pick that reaches the gear)  objects 1037/1037  DIFFER 907  (368 s)
+  gearOn         check  now: whole (a pick that reaches the gear)  objects 1057/1057  DIFFER 3  (376 s)
+  crewOn         check  now: release plan [crew(crewOn) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 318/318  DIFFER 3  (332 s)
+  aeroNose       check  now: whole (the sheet moved)  objects 858/858  DIFFER 728 + spec 11ab55a04b5f44ec vs da724b3ace2b2f45  (396 s)
+  hullOn         check  now: whole (the sheet moved)  objects 1160/1160  DIFFER 1020  (noise 10)  (582 s)
+  cowlLoops      step   now: release plan [; floor ]   objects 1150/1150  DIFFER 3  (488 s)
