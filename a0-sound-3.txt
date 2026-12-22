@@ -1,0 +1,5 @@
+# JOB a0-sound-3: ref=b9c44f56bca8b7ebff3024cebc439cab722e8e5e (claude/a0-sound-lab, BUILT on the box: NO build step, commit nothing); each line is one command, run from flyDiy/, in this order
+git fetch -q origin master:refs/remotes/origin/master   # FIRST: a fresh origin/master for COMMITHYGIENE
+git fetch -q origin claude/a0-sound-lab && git checkout -q b9c44f56bca8b7ebff3024cebc439cab722e8e5e && test "$(git rev-parse HEAD)" = "b9c44f56bca8b7ebff3024cebc439cab722e8e5e" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=AUDIO,FLIGHTREC,AUDIOENG,MIXLEAD,ROLLSND
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE
