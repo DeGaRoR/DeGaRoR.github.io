@@ -175,3 +175,88 @@ GATE DMGOCCUPANT (G2373-G2377) - each occupant's band after a crash: one of ["Un
   Cub, the rear seat filled taxi: Unharmed | far473: Unharmed | trunk0: Pilot Fatal injuries | trunk25: Pilot Heavy injuries
   (wall 274 s)
 GATE DMGOCCUPANT: PASS
+=== SHEDSHADOW ===
+PASS the page has SHED_SHADOW
+  PASS 1 at rest: 30 frames, no bake  [bakes 2 -> 2, light bakes 0 -> 0, why joined]
+  PASS 1 at rest: the shed's casters baked, the movers live  [baked 644, live 5 (room:polish-out, room:polish-out, char:ch20:Ch20, liRotor_beacon, liRotor_beacon)]
+  PASS 1 at rest: a map takes the movers only  [most live draws into one map 5]
+  PASS 1 at rest: each map takes its static depth's copy  [180 copies over 30 frames, 0 lights]
+  PASS 2 release frees depth references while keeping copy shader materials
+  PASS 2 the full pass: retro's shed casts six maps (five lamps and the key)  [6 maps; casters 470/532/267/529/520/646]
+  PASS 2 the cache on again bakes within 60 frames
+  PASS 2 EXACT: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 2 returning to the cache reuses every copy material instead of relinking
+  PASS 3 a shed prop to move  [prop:jerrycan]
+  PASS 3 before: the prop is in the static depth
+  PASS 3 the prop moved: re-baked at once (moved)  [{"joined":3,"moved":1}]
+  PASS 3 the moved prop draws live  [prop:jerrycan, char:ch20:Ch20, liRotor_beacon, liRotor_beacon]
+  PASS 3 EXACT on the frame the prop moved: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 3 still again, the prop is in the static depth (joined)
+  PASS 3 moved twice, it joins after the doubled stillness  [16 frames]
+  PASS 4 a prop hidden: re-baked at once ('gone')  [{"joined":5,"moved":2,"gone":1}]
+  PASS 4 the hidden prop is drawn into no map  [0 draws]
+  PASS 4 shown again: it draws live at once  [6 live draws]
+  PASS 4 ...and joins the static depth
+  PASS 10 a full-screen scene rendered before the shed in every frame: the cache still bakes  [12 such renders]
+  PASS 10 EXACT with another scene drawn first: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 5 the shed's lamps cast  [5 spot lights]
+  PASS 5 a lamp moved: that light re-baked alone ('light')  [light bakes 0 -> 1, bakes 10 -> 10]
+  PASS 5 the lamp's map bound twice (bake, frame), every other map once  [lamp 2, others 1,1,1,1,1]
+  PASS 5 EXACT for the moved lamp: every light's bake + live pass == the full pass, each caster once (1 lights)
+  PASS 6 the day moved 2 s: the key's pose and static depth kept  [light bakes 1 -> 1]
+  PASS 6 the day moved 30 min: the key moved and its depth re-baked  [light bakes 1 -> 1, bakes 11 -> 12 {"joined":8,"moved":2,"gone":2,"light":1}]
+  PASS 7 off: the full pass every frame, the static depths released  [4256 shadow draws, 0 copies, held false]
+  PASS 9 the shed hands its room (its group)
+  PASS 9 the shed hands its window glass
+  PASS 9 retro's plain shed glass: nothing drawn into the transmission target  [transmission 0, 0 draws]
+  PASS 9 the glass pass: what no pane shows left out of the transmission target  [649 -> 33 draws (skipped 616, 19 panes, why "")]
+  PASS 9 no object left out lies behind a pane (rays from the eye through every pane triangle)  [0 behind: ]
+  PASS 9 the outdoors still drawn into the target (the sky, the field through the door)  [33 draws]
+  PASS 9 a pane in the room: what lies behind it drawn again, nothing behind any pane left out  [649 draws (was 33), 0 behind, why ""]
+  PASS 9 the eye on a pane: the full transmission pass  [why "eye in a pane's box: Mesh"]
+  PASS 8 retro's shed frame: the cache draws under 40 % of the full pass  [803 vs 4131 draws (19 %)]
+GATE SHEDSHADOW: PASS
+=== PAGERIG ===
+ok   1 exports start, cli, parseViews, REAL_GPU, SIMT
+  ok   2a a good views file (array, or { views }) parses
+  ok   2b empty / unsafe name / no position / no yaw / a name twice: refused
+  ok   3 REAL_GPU: NVIDIA / Intel yes; SwiftShader, llvmpipe, none: no
+  ok   4a no Page.captureScreenshot (headless shows the canvas see-through)
+  ok   4b Chrome killed by its own PID tree, never by a pattern
+  ok   4c the flydiy.* localStorage wipe, once per tab
+  ok   4d the hard cap (exit 3), disarmed by close()
+  ok   4e flying = BOOT gone + mode-fly + no rollShot + no mode-ws + the sim's clock
+  ok   4f headless=new, a fresh profile folder of its own
+  ok   4k flyStep: the cover up -> wait (whatever the presses), down -> press until the tries are spent, then stop; flying -> done
+  ok   4l COVER: BOOT not 'gone' or busy() -> up, BOOT.current named; gone and idle -> down; no BOOT -> down
+  ok   4m fly() presses Go only past flyStep's 'wait' (one press site besides the live run's), the cover waited up to 6 min
+  ok   4g the grab: FLYDIY_AA.render wrapped, readPixels after it
+  ok   4h the page-side code (the grab hook, WHY, the flying test) parses
+  ok   7a the anchor is the sim CG, the camera target agreeing
+  ok   7b a camera target far from the CG (stale after fly / place): noted, the CG wins
+  ok   7c a CG at the origin or none: the camera target, said so
+  ok   7d an aim at the world origin (the craft() Group trap) or nothing readable: a MISS, never an eye
+  ok   7e in frame: ahead yes (NDC 0.05, 0.025), behind the eye no, off to the side no, no camera no
+  ok   7f the anchor reads sim.cgPos() + camGet(); nothing aims at FLIGHT_PROBE.craft()
+  ok   7g a near view and eyeNear read the CG now; a near view grabs with the craft check on
+  ok   7h before a plane-relative grab the CG is projected; two misses stop the run
+  ok   7i skipToLineUp clicks the game's own #bSkip (CLI --skip)
+  ok   7j _serve.js by absolute path from the repo served (a copy of page_rig.js elsewhere still serves)
+  ok   7k fly() anchors on the CG and records whether the chase camera has it in frame
+  ok   7l the frame-rate probe parses; the settle floor is 20 frames a second
+  ok   7m place() and every CLI view wait for the frame rate to come back before the grab
+  ok   7n a BLANK grab settles and grabs once more (capped wait), the second frame returned as it is
+  ok   7o the launch dialog: water / trailer clicked when open, nothing when closed or absent (a land build), a missing button named
+  ok   7p fly() answers it after each Go (default 'On the water', fly({ launch: 'trailer' }) / CLI --launch trailer)
+  ok   7q the holds named (fleet screen, new plane; none when absent or throwing); ONE Escape on the page; the AA rate probe parses
+  ok   7r fly() closes an open screen (Escape), wants AA renders > 0 a second, else throws naming the hold; WHY reports uiHolds
+  ok   5 the CLI without arguments: usage, exit 2
+  ok   8a a loss is read while it lasts AND after the restore; another canvas is not the game's
+  ok   8b listened for from before the page loads
+  ok   8c a grab checks before the frame and after its read-back, before the picture is handed over
+  ok   8e a caller that ends with exit(0) after a loss leaves 4; its own failure code stands
+  ok   8d a clean run passes; a loss throws, and keeps throwing after a page reload; allowLoss (a probe that loses it on purpose) only reports
+  ok   4i the grab hook on a fake page: rows flipped upright, alpha opaque, top/bottom means, not blank {"w":4,"h":10,"frame":7,"mean":122,"sd":72.77,"bgShare":0,"blank":false,"topMean":240,"botMean":10,"eye":[1,2,3],"fov":50}
+  ok   4j a frame never drawn: a MISS after 5 s, not a hang
+  (the page half runs by hand in a GPU slot: --gpu)
+GATE PAGERIG: PASS
