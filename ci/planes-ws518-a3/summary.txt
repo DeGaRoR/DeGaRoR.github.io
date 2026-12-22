@@ -1,4 +1,4 @@
-PARTIAL (0/77 gates finished) - planes-ws518-a3, 8d13e3a5 (claude/planes-ws518-slice). Rows (gate or shard): 3 SKIPPED-BROWSER, 1 PASS, 77 NO VERDICT
+PARTIAL (1/77 gates finished) - planes-ws518-a3, 8d13e3a5 (claude/planes-ws518-slice). Rows (gate or shard): 3 SKIPPED-BROWSER, 2 PASS, 76 NO VERDICT
 
 BETA            | SKIPPED-BROWSER
 DMGCERTCOST     | SKIPPED-BROWSER
@@ -72,7 +72,7 @@ SIMWORKER       | NO VERDICT (not finished yet)
 SNAPSHOTS       | NO VERDICT (not finished yet)
 SPECFIX         | NO VERDICT (not finished yet)
 STICKERFIT      | NO VERDICT (not finished yet)
-STOL            | NO VERDICT (not finished yet)
+STOL            | PASS
 STORY           | NO VERDICT (not finished yet)
 TAILSKIN        | NO VERDICT (not finished yet)
 TAXICLEAR       | NO VERDICT (not finished yet)
@@ -84,12 +84,12 @@ WINGSTRUCT      | NO VERDICT (not finished yet)
 
 == every GATE line, word for word
 GATE CARDS: PASS   [CARDS node part only]
-
+GATE STOL: PASS
 
 == every FAIL row, word for word, by gate
 
 == totals
   SKIPPED-BROWSER: 3
-  PASS: 1
-  NO VERDICT: 77
-  by gate (81 incl. CARDS and the 3 SKIPPED-BROWSER): 3 SKIPPED-BROWSER, 1 PASS, 77 NO VERDICT
+  PASS: 2
+  NO VERDICT: 76
+  by gate (81 incl. CARDS and the 3 SKIPPED-BROWSER): 3 SKIPPED-BROWSER, 2 PASS, 76 NO VERDICT
