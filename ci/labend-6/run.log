@@ -3,3 +3,10 @@
 [run_gates] 0/11 jobs done · running LABEND 90 s, TAKEOFF 90 s
 [run_gates] 0/11 jobs done · running LABEND 120 s, TAKEOFF 120 s
 [run_gates] 0/11 jobs done · running LABEND 150 s, TAKEOFF 150 s
+[run_gates] 2/11 jobs done · running TAKEOFF 180 s, UNIFY/1 4 s
+[run_gates] 4/11 jobs done · running TAKEOFF 210 s, UNIFY/3 10 s
+[run_gates] 5/11 jobs done · running TAKEOFF 240 s, LINEUP 29 s
+[run_gates] 5/11 jobs done · running TAKEOFF 270 s, LINEUP 59 s
+[run_gates] 5/11 jobs done · running TAKEOFF 300 s, LINEUP 89 s
+[run_gates] 5/11 jobs done · running TAKEOFF 330 s, LINEUP 119 s
+[run_gates] 5/11 jobs done · running TAKEOFF 360 s, LINEUP 149 s
