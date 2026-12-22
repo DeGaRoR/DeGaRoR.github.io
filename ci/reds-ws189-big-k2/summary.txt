@@ -1,7 +1,14 @@
 DONE. reds-ws189-big-k2 (* A0 REDS) ref 47c052ec5: ci/reds-ws189/ksweep.sh as given, WV=7, KS="2.0" x DS="1.0" (one build, uncommitted; the DRIFT knob took: grep count 1). sweep.txt ends 'END 0'. Files: reds-ws189-big-k2/{sweep.txt, V*_K*_C*_D*.log, trace.txt, build.log}.
 
 run | GATE OBSTACLE | FAIL rows (word for word) | the wall row
-V7_K2.0_C1_D1.0 |  |  | 1.46 m/s into / off
+V7_K2.0_C1_D1.0 | NO VERDICT (THROW, exit 1, no GATE line) |  | 1.46 m/s into / off (read before the throw)
+
+NO VERDICT: the probe THREW in the drift run (after the wall rows), so GATE OBSTACLE printed no line:
+  ReferenceError: T is not defined
+      at substep (flyDiy/tools/flight_core.js:22978:307)
+      at Object.step (flyDiy/tools/flight_core.js:23072:7)
+      at drift (flyDiy/tools/_obst_probe.js:337:11)
+The cause, read from the diff 090c14161..47c052ec5 in src/core/30_solver.js: the new clause `if (_pen[3] > 0.5) { T.big = T.big || []; ... }` stands AFTER the closing brace of the block `if (globalThis.FLYDIY_WS189T && _sd) { const T = ...; ... }`, so T is out of scope there; it throws the first time a node is deeper than 0.5 m (the trace's float max reads 9.8684 at node 106 WB). V7_K2.0_C1_D1.0.log holds the whole output.
 
 == sweep.txt, whole ==
 build exit 0
