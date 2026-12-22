@@ -5238,9 +5238,19 @@ function makeSim(def, world) {
           if (side && NOSE && NZ.node[i] && NZ.ob[NZ.node[i] - 1] && noseArm) { if (!way) way = 3; out.obst++; continue; }
           // (No crush give-back per node here, the trunk's TK_RU: tried 10 Dec - the wall row as it was, 2.93 against 2.91 m/s, and the
           // Petrel drifting beam-on into the float put a hull node 4 cm over its deck, GATE OBSTACLE 6)
-          const fk = side && DMG_ON ? Math.max(0, KGn[i] * _pen[3] - CGn[i] * vn) : KTn[i] * L - (vn < 0 ? CTn[i] * vn : 0);
-          f[i3] += fk*nx; f[i3+1] += fk*ny; f[i3+2] += fk*nz;
-          cIx += fk * nx * dt; cIy += fk * ny * dt; cIz += fk * nz * dt;
+          // REDS PROBE (never to land): globalThis.FLYDIY_WS189V picks a variant of the side law; 0 = WS-189 as written
+          const _V = globalThis.FLYDIY_WS189V | 0, _sd = side && DMG_ON;
+          let fk = _sd ? Math.max(0, KGn[i] * _pen[3] - CGn[i] * vn) : KTn[i] * L - (vn < 0 ? CTn[i] * vn : 0);
+          if (_sd && _V === 1) fk = Math.max(0, KGn[i] * _pen[3] - (vn < 0 ? CGn[i] * vn : 0));
+          if (_sd && _V === 2) fk = Math.max(0, KTn[i] * _pen[3] - CGn[i] * vn);
+          if (_sd && _V === 4) fk = Math.max(0, 0.5 * KGn[i] * _pen[3] - CGn[i] * vn);
+          if (_sd && _V === 5) fk = Math.max(0, KGn[i] * _pen[3] - 0.5 * CGn[i] * vn);
+          if (_sd && _V === 6 && Math.abs(ny) >= 0.2) fk = KTn[i] * L - (vn < 0 ? CTn[i] * vn : 0);
+          let fx_ = fk*nx, fy_ = fk*ny, fz_ = fk*nz;
+          if (_sd && _V === 3) { const h = Math.hypot(nx, nz) || 1e-6; fx_ = fk * nx / h; fy_ = 0; fz_ = fk * nz / h; }
+          if (globalThis.FLYDIY_WS189T && _sd && fy_ > 0) { const T = globalThis.FLYDIY_WS189T; T.n++; if (fy_ > T.fyMax) { T.fyMax = fy_; T.at = [i, def.nodes[i].tag || '', +ny.toFixed(3), +_pen[3].toFixed(4), +vn.toFixed(3)]; } }
+          f[i3] += fx_; f[i3+1] += fy_; f[i3+2] += fz_;
+          cIx += fx_ * dt; cIy += fy_ * dt; cIz += fz_ * dt;
           if (ny > 0.5) way = 1; else if (ny < -0.5) { if (way !== 1) way = 2; } else if (!way) way = 3;
           out.obst++;
         }
