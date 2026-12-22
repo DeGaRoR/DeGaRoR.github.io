@@ -96,7 +96,30 @@ TAKEOFF FAIL  [GATE TAKEOFF: FAIL]
       FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 FLOATSCLASSIC-WATER PASS  [GATE FLOATSCLASSIC-WATER: PASS]
 ## line 10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STOL,DMGDRIVE,DMGGEAR,TAXICLEAR
-   (not run yet)
+STOL PASS  [GATE STOL: PASS]
+DMGDRIVE PASS  [GATE DMGDRIVE: PASS]
+DMGGEAR FAIL  [GATE DMGGEAR: FAIL]
+      FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+      FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+      FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+      FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+TAXICLEAR FAIL  shards: 0/4 FAIL, 1/4 FAIL, 2/4 FAIL, 3/4 PASS
+  --- shard 0/4 FAIL:
+    FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+      FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+      FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+      FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  --- shard 1/4 FAIL:
+      FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  --- shard 2/4 FAIL:
+      FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
 ## line 11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL
    (not run yet)
 ## line 12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
@@ -112,4 +135,4 @@ FLOATSCLASSIC-WATER PASS  [GATE FLOATSCLASSIC-WATER: PASS]
 ## line 17: for n in 97 107 58 113 102 57 13 24; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; d
    (not run yet)
 
-COUNTS: 66 PASS / 6 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER / 0 SKIPPED-TIMING
+COUNTS: 68 PASS / 8 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER / 0 SKIPPED-TIMING
