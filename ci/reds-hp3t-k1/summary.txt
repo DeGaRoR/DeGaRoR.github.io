@@ -1,9 +1,10 @@
 DMGFABRIC PENDING (not printed yet)
 POD PENDING (not printed yet)
-DMGSKINGPU PENDING (not printed yet)
-STOL PENDING (not printed yet)
+DMGSKINGPU PASS
+STOL FAIL  ((exit code 1))
+      FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
 DMGWRECK PENDING (not printed yet)
-DMGDRIVE PENDING (not printed yet)
+DMGDRIVE PASS
 DMGPAGEW PENDING (not printed yet)
 
-totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 7 PENDING (run still going) of 7
+totals: 2 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIPPED, 4 PENDING (run still going) of 7

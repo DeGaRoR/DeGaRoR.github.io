@@ -63,3 +63,504 @@
 [run_gates] 3/7 jobs done · running STOL 529 s
 [run_gates] 3/7 jobs done · running STOL 559 s
 [run_gates] 3/7 jobs done · running STOL 589 s
+=== STOL ===
+1. OFF IS THE BITS (34 cards against fixtures/stol_baseline.json.gz)
+  ok   every card builds, flies 4 s and draws to the bit master 1a223f427 did
+  ok   the fixture holds the six validated builds as the game ships them (cub jodel metal floats twinFloats rufus)
+  ok   the wing layer's PAGE.defaults are the STOL rows' "off" (wgSlat 0, wgSlatSpan 1, wgVG 0, wgFence 0, wgCuff 0, wgCuffSpan 0.4, wgDroop 0, wgFowlerGrow 0)
+  ok   the hull-types rows' "off" here is the core's (genStolCageOff drops all 12)
+  ok   the neutral engine dials here are the core's (genStolCageOff drops all 40)
+  ok   cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+  ok   jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  ok   metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+  ok   twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+  ok   rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+  ok   a stol record of null is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   a stol record of {} is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   a stol record of every device 0 is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   the certificate fingerprint: stol null === absent (no certificate withdrawn)
+  ok   ...and a slat IS a different aeroplane
+  ok   the procurement fingerprint: the same rule
+  ok   the merge takes a device back off (the join states null, A3) and the aeroplane is the old one
+2. THE SPEC
+  ok   the tips are APPENDED (every saved wgTip index keeps its meaning): square clipped rounded elliptic hoerner winglet endplate drooped upturned
+  ok   GEN_SLATS: none, slot, auto (the cage index)
+  ok   genStolOf clamps every field and drops what it does not know: {"slat":"slot","slatSpan":1,"vg":1,"fences":2,"cuff":1,"cuffSpan":0.2,"droop":0.5,"grow":1}
+  ok   an unknown slat or a non-object is "off"
+  ok   genStolCage: a P without the rows says nothing (undefined)
+  ok   ...the default rows say null (STATED, A3)
+  ok   ...and a set of rows the record: {"slat":"auto","slatSpan":0.6,"vg":1,"fences":1,"droop":0.25,"grow":1}
+  ok   the droop row: index 0 / 1 / 2 -> droop 0 / 0.25 / 0.50 of a plain flap's travel (10.0 / 20.0 deg)
+  ok   the join: no rows -> no key; default rows -> null; a slat -> the record
+  ok   genStolLocked: nothing locked without a shop; the pack named when it is missing; ungated options never lock
+  ok   the Leading-edge tiles: greyed without the pack, live with it, live with no shop at all
+  ok   design row wgSlat: every tile has its drawing
+  ok   design row wgVG: every tile has its drawing
+  ok   design row wgFence: every tile has its drawing
+  ok   design row wgCuff: every tile has its drawing
+  ok   design row wgDroop: every tile has its drawing
+  ok   design row wgFowlerGrow: every tile has its drawing
+  ok   the wgSlat tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgVG tiles are the row's twin and write it alone, every value (0 1)
+  ok   the wgFence tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgCuff tiles are the row's twin and write it alone, every value (0 1)
+  ok   the wgDroop tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgFowlerGrow tiles are the row's twin and write it alone, every value (0 1)
+  ok   the Wing tips row offers Endplate and Drooped, in table order (and the lab upturned tip hidden with the switch off)
+3. THE PHYSICS (the Savannah-alike, as baked)
+       clean      CLmax 1.56 at 18.00 deg, Vs 70.1 km/h, D(2 deg) 398.7 N, D(12 deg) 978.8 N
+       slot       CLmax 2.04 at 25.75 deg, Vs 61.9 km/h, D(2 deg) 436.9 N, D(12 deg) 1014.4 N
+       auto slat  CLmax 2.15 at 27.50 deg, Vs 60.5 km/h, D(2 deg) 402.8 N, D(12 deg) 979.4 N
+       VGs        CLmax 1.72 at 20.50 deg, Vs 66.8 km/h, D(2 deg) 403.8 N, D(12 deg) 983.6 N
+       cuff       CLmax 1.58 at 18.00 deg, Vs 69.9 km/h, D(2 deg) 405.9 N, D(12 deg) 998.1 N
+       fences x2  CLmax 1.59 at 19.25 deg, Vs 69.5 km/h, D(2 deg) 407.7 N, D(12 deg) 987.3 N
+       endplate   CLmax 1.56 at 17.50 deg, Vs 70.5 km/h, D(2 deg) 413.1 N, D(12 deg) 975.1 N
+       (square)   CLmax 1.56 at 18.00 deg, Vs 70.1 km/h, D(2 deg) 398.7 N, D(12 deg) 978.8 N
+  ok   the fixed slot: Vs x0.883 (in 0.80..0.92 - the 701 / Storch class)
+  ok   ...its stall attitude moves by its dAs (7.75 deg, 8.0 declared)
+  ok   the automatic slat out-lifts the fixed slot once it is out (Vs 0.863)
+  ok   the fixed slot pays its gap drag at cruise (D x1.096 at 2 deg)
+  ok   the automatic slat pays only its seam at cruise (D x1.0102)
+  ok   ...a seam that is a tenth of the fixed slot's gap drag (4.1 N of 38.2 N)
+  ok   VGs: Vs x0.953 (the kit sheets' 3-5 mph on a Cub: 0.92..0.98)
+  ok   ...for under 2 % of cruise drag (x1.0128)
+  ok   the cuff: no worse a stall (x0.997) and its nose camber lifts below it
+  ok   fences price their area (CdA 0.0161 m2)
+  ok   the endplate: span efficiency up (eAR 16.17 vs square 14.94), its plates priced (CdA 0.0305 m2)
+  ok   ...and at climb alpha the endplate wing is the cheaper one (D(12) 975.1 vs 978.8 N)
+  ok   slot: the analytic stall moves with the measured one (analytic/measured 1.006 vs 1.022 clean)
+  ok   auto: the analytic stall moves with the measured one (analytic/measured 1.006 vs 1.022 clean)
+  ok   VGs: the analytic stall moves with the measured one (analytic/measured 1.014 vs 1.022 clean)
+  ok   the automatic slat's strips carry its gain as `sa` (deploys), not as a fixed dAs
+  ok   droop and growth do nothing flaps-up (clean CLmax and drag the same bits)
+  ok   drooped ailerons: + 0.095 CLmax flaps-down, and their drag
+  ok   Fowler growth: the same CLmax to within 8 % (2.14 vs 2.17 - the stand-in dCl was fitted to it) on a steeper lift curve, the grown chord's (0.0807 vs 0.0772 /deg)
+  ok   growth swaps the Fowler's stand-in camber for the slotted row's and grows the flapped strips only
+  ok   everything at once is capped (the stall moves 12.25 deg, cap 12.6)
+3b. TODAY'S PHYSICS (G2822): the stall angle as flown, the design check, the ladder, the damage layer
+  ok   no STOL strip: the wing's stall angle is the section's own, the same bits
+  ok   the fixed slot's wing stalls 6.92 deg later, area-weighted (8.02 on the slatted strips)
+  ok   fixed slot: CLmax +31 % (published 25..45), the stall 7.8 deg later (6..11), Vs x0.883
+  ok   automatic slat: CLmax +38 % (published 25..50), the stall 9.5 deg later (6..12), Vs x0.863
+  ok   VGs: CLmax +10 % (published 6..18), the stall 2.5 deg later (1..4), Vs x0.953
+  ok   ctl.flare: the slatted wing's stall is further from the stop (1.05 x Vs pass, clean 1 pass)
+  ok   no drooped aileron, no ctl.droop row
+       drooped 10 deg: 0.83 x the undrooped roll, warn - full aileron at 93.02 km/h, full flap: 83 % of the undrooped roll moment, pb/2V 0.226 (the cruise roll damping)
+       drooped 20 deg: 0.71 x the undrooped roll, warn - full aileron at 93.02 km/h, full flap: 71 % of the undrooped roll moment, pb/2V 0.194 (the cruise roll damping)
+  ok   drooping ailerons keep 83 % / 71 % of their roll at 10 / 20 deg (>= 60 %, less the further they droop)
+  ok   Vref 80.5 km/h on the slot (clean 90.7), 1.30 x the measured Vs0
+  ok   the touchdown attitude 15.03 deg is solved under the slatted wing's own cap (21.71)
+  ok   damage ON; the body's axial CdA is the clean one net of its cooling term (0.4694 m2) and the fences + endplates' 0.0467 m2 ride the strips (0.0467)
+  ok   an endplate alone: its plate's drag on each tip strip, no stall-angle term
+  ok   the right wing let go (18 members, 2 break groups): every right STOL strip parts with it, every left one stays on the core
+  ok   the devices' drawing (4280 vertices) hangs on wing nodes, one side each (0 astray): it comes off with its wing
+  ok   Fowler growth: the flapped lift slope x1.049 on the reference area, the grown area's c'/c x1.053 (within 10 %)
+4. THE DRAWING
+  ok   the fixed slot stands proud of the leading edge (588 vertices)
+  ok   ...over its own span: inboard edge at 2.30 m, half the 4.60 m semispan
+  ok   the VG row: 70 vanes, each a two-faced blade
+  ok   ...standing on the upper skin
+  ok   two fences a side, drawn at the strips' stations (1.74, 2.85 m)
+  ok   the endplate stands at the tip, outboard of the skin
+  ok   ...a plate 0.88 m tall, above and below the chord
+  ok   the drooped tip bends down (0.183 m below the Hoerner tip at the very end)
+  ok   drooping ailerons ride the flap lever (drive2 flap, 14.0 deg at full flap, the flap's own sense each side)
+5. THE BENCH (the makers' figures; Vs km/h, rolls m; measured / published (gap))
+   ICP Savannah S (Rotax 912, 100 hp) at 600 kg, devices {"slat":"slot"} (lands flapless - the trim solver's verdict)
+     Vs1 clean  without   77.3 ( +49 %)   with   67.7 ( +30 %)   sheet 52
+     Vs0 flaps  without   65.6 ( +46 %)   with   59.3 ( +32 %)   sheet 45
+     TO roll    without  162.0 (+170 %)   with  163.0 (+172 %)   sheet 60
+     LDG roll~  without   94.9 ( +36 %)   with   72.6 (  +4 %)   sheet 70
+     src: ICP data (perf_study REAL.savannah): Vs 52 km/h clean / 45 flaps, TO run 60 m, landing 70 m at 600 kg; the family flies a slatted wing (the classic) or a VG wing (the VG / S) - measured here with the fixed slot
+  ok   savannah Vs1: the devices move it toward the sheet (gap 49 -> 30 %) and not 15 % past it
+  ok   savannah Vs0: the devices move it toward the sheet (gap 46 -> 32 %) and not 15 % past it
+  ok   savannah LDG: the devices move it toward the sheet (gap 36 -> 4 %) and not 15 % past it
+  ok   savannah: the take-off roll is not lengthened past the devices' drag (162 -> 163 m)
+   Piper PA-18-150 Super Cub at 794 kg, devices {"vg":1} (lands flapless - the trim solver's verdict)
+     Vs1 clean  without   75.2 (  -1 %)   with   71.1 (  -6 %)   sheet 76
+     Vs0 flaps  without   66.5 (  -4 %)   with   63.4 (  -8 %)   sheet 69
+     TO roll    without  110.0 ( +80 %)   with  108.0 ( +77 %)   sheet 61
+     LDG roll~  without   89.8 ( -16 %)   with   80.3 ( -25 %)   sheet 107
+     src: POH PA-18-150: stall 47 mph flaps up / 43 mph flaps 50 deg at 1750 lb, ground roll 200 ft, landing roll 350 ft; the usual Micro VG kit
+  ok   supercub: the kit buys 4.1 km/h of clean stall (its claim: 3-8)
+  ok   supercub: the stock aeroplane is the POH's (Vs1 -1 %)
+  ok   supercub: the take-off roll is not lengthened past the devices' drag (110 -> 108 m)
+   Just Aircraft Highlander (Rotax 912 ULS) at 599 kg, devices {"vg":1,"droop":0.35}
+     Vs1 clean  without   64.9 (     -)   with   61.4 (     -)   sheet -
+     Vs0 flaps  without   56.7 ( +26 %)   with   53.2 ( +18 %)   sheet 45
+     TO roll    without  102.0 (+240 %)   with   97.0 (+223 %)   sheet 30
+     LDG roll~  without   51.0 ( +11 %)   with   44.9 (  -2 %)   sheet 46
+     src: Just Aircraft: stall 28 mph (flaps; no clean figure published), take-off 100 ft, landing 150 ft at 1320 lb; VGs and drooping ailerons stand in for its STOL kit
+  ok   highlander Vs0: the devices move it toward the sheet (gap 26 -> 18 %) and not 15 % past it
+  ok   highlander LDG: the devices move it toward the sheet (gap 11 -> 2 %) and not 15 % past it
+  ok   highlander: the take-off roll is not lengthened past the devices' drag (102 -> 97 m)
+6. THE USER'S CUB WITH A STOL KIT (tools/fixtures/test_copies/stol_cub_kit.json, flown)
+  ok   the editor's rows (wgSlat 1, wgVG 1, wgTip 7, wgDroop 1) join to the kit: {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+  ok   the game's snapshot: both ailerons ride the flap lever, 10.0 deg, each with its own side's flap sense
+     stock / kit             Vs1 km/h      Vs0 km/h      Vref km/h     TO (plaque) m   lift-off run m   landing roll m   lands
+     stock (master's lap)     57.6          51.8          67.3          158            105.5             93.0           flaps
+     STOL kit (flown here)    48.2  -16 %   42.4  -18 %   65.7   -2 %   116  -27 %     100.1   -5 %      77.0  -17 %    flaps   [completed, 387 s, 107 s wall]
+     the kit's design check: pitch.sm 0.024 (warn), ctl.elevator 0.077, ctl.flare 1.18 (warn), ctl.aileron 0.417, ctl.droop 0.99, ctl.rudder 11.6
+  ok   the kit's clean stall 16 % lower (the slot's -12..-17 % and the VGs' -6..-8 %, not simply added: 12..25 %)
+  ok   the elevator holds 55.6 km/h at the touchdown (the slatted stall 42.4; ctl.flare 1.18 warn): the ladder's Vs0 is the held 50.6, flaps down
+  ok   an approach no faster than the stock one: Vref 65.7 km/h (stock 67.3; R/STOL claims 15-25 mph slower - on this Cub the elevator decides)
+  ok   the kit's drooped ailerons keep their roll on the approach: 0.99 x, pass
+  ok   the pilot flies the kit's whole circuit: completed
+  ok   a shorter lift-off run (100.1 vs 105.5 m)
+  ok   the landing roll held to the stock one's neighbourhood (77 vs 93 m, <= +25 %: the touchdown is the elevator's, not the wing's)
+7. THE WEIGHTS AND PRICES (GEN_STOL.cost, the ledger's 'stol' row)
+  ok   no device, no row: the plain Savannah-alike's ledger has no 'stol'
+  ok   a fixed slot bills 3.68 kg and 1288 at its catalogue line (0.8 kg / 280 per metre)
+  ok   the automatic slat over the same span weighs and costs its tracks: 5.52 kg, 1932
+  ok   a VG row is grams and a kit price: 0.63 kg, 1100
+  ok   two fences a side: 1 kg, 360
+  ok   the droop's mixer and rods: 3 kg, 900
+  ok   the two tips bill their own: endplates 3 kg, drooped tips 1.2 kg
+  ok   the slat's mass on the front spar (x 0.71 m), the droop's on the rear (x 1.43 m)
+  ok   a full kit (full-span slot, VGs, droop, drooped tips): 12.2 kg, 5176 on a 61004 airframe
+8. THE SHOWCASE STOL CUB (builds/candidates/stol_cub_showcase.json)
+  ok   the editor's rows join to the showcase: rotax915_carbon, wheel radius 0.390 m, {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+  ok   the bigger tail: elevator chord 0.66 (stock 0.41), stab span 3.54 m (stock 2.84)
+  ok   the take-off run halved and more: plaque 56 m (stock 158)
+  ok   the clean stall 49.2 km/h (stock 57.6)
+  ok   the elevator holds the slatted stall in the flare on its own tank: the ladder's Vs0 42.6 km/h, the wing's 42.6, flaps down
+       on the stock's tank ({"litres":45,"tank":"nose"}) the elevator holds 43.5 km/h, the wing's 43.4
+  ok   a slower approach: Vref 56.6 km/h (stock 67.3)
+  ok   the kit is billed: 13.6 kg, 5596
+  ok   the design check: warn (ctl.flare 1.1, roll.spiral 15.61)
+9. THE STOL LAW AT THE TOUCH (the showcase: bush calm, expert in gusts, expert across 2 m/s)
+     bush   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":29,"sink":1.32,"V":11.2,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":25,"stopLeft":1047},"touches":1,"td":{"bank":-0.8,"sink":1.32,"V":11.3}}
+     gust   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":1.2,"Vref":14.8,"stol":true},"landing":{"run":28,"sink":1.41,"V":11.8,"offCentre":1,"pastAim":20,"k":1,"three":false,"onStrip":true,"tdIn":30,"stopLeft":1042},"touches":1,"td":{"bank":-1.6,"sink":1.41,"V":11.8}}
+     xwind  {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":28,"sink":1.32,"V":11.3,"offCentre":0.2,"pastAim":16,"k":1,"three":true,"onStrip":true,"tdIn":26,"stopLeft":1047},"touches":1,"td":{"bank":-1,"sink":1.32,"V":11.3}}
+  ok   bush: the STOL law flew it and landed first time (completed)
+  ok   bush (calm): three-point, one touch, 1.32 m/s at 11.3 m/s (three true, 1 touch(es)); roll 29 m
+  ok   gust: the STOL law flew it and landed first time (completed)
+  ok   gust: the day reads 1.2 m/s of gust - over stolGustMax 0.75, the gusty branch armed
+  ok   gust: one touch (1), bank -1.6 deg at the touch (< 5), 1.41 m/s (<= 1.6) at 11.8 m/s; roll 28 m
+  ok   xwind: the STOL law flew it and landed first time (completed)
+  ok   xwind 2 m/s: one touch (1), bank -1 deg at the touch (< 5), 1.32 m/s (<= 1.6) at 11.3 m/s; roll 28 m
+     [section 9: 183 s wall]
+SELFTEST (each break must be caught)
+  ok   selftest: an empty stol key on one strip moves the def hash
+  ok   selftest: an inserted tip is caught by the append rule
+  ok   selftest: a slot with no dAs fails the Vs band
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+FAILED CHECKS: floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+(134 checks)
+GATE STOL: FAIL
+(exit code 1)
+=== DMGDRIVE ===
+1. THE BANDS AND THE TIERS (the laws, 33_drive.js)
+  ok    the engine 8.0 % over its maximum for 30 s reaches 'logged' (want 'logged'; dose 0.00) - SB 369: up to 10 % - no action, a logbook entry [as recalled - A0 to open]
+  ok    the engine 15.0 % over its maximum for 2 s reaches 'inspect' (want 'inspect'; dose 0.00) - SB 369: 10-20 % - the prop off, the flange's run-out, the valve train [as recalled - A0 to open]
+  ok    the engine 15.0 % over its maximum for 0.5 s reaches 'none' (want 'none'; dose 0.00) - the 1 s filter (a frame's tick is not an overspeed: nothing logged, the peak kept) [GAME - no source]
+  ok    the engine 25.0 % over its maximum for 1.5 s reaches 'overhaul' (want 'overhaul'; dose 0.00) - SB 369: past 20 % - the engine overhauled [as recalled - A0 to open]
+  ok    the engine 35.0 % over its maximum for 2 s reaches 'overhaul' (want 'overhaul'; dose 0.20) - the failure dose 0.20 < 0.25 [GAME - no source]
+  ok    the engine 35.0 % over its maximum for 3 s reaches 'failed' (want 'failed'; dose 0.30) - the failure dose 0.30 >= 0.25: a thrown rod / valve [GAME - no source]
+  ok    the engine 50.0 % over its maximum for 1.05 s reaches 'failed' (want 'failed'; dose 0.26) - 50 % over for 1 s [GAME - no source]
+  (Lycoming Service Bulletin No. 369 family (engine inspection after overspeed; current letter not recalled))
+  ok    23.361(c): 4 cylinders -> limit torque = mean x 2 [as recalled - A0 to open]
+  ok    23.361(c): 3 cylinders -> limit torque = mean x 3 [as recalled - A0 to open]
+  ok    23.361(c): 2 cylinders -> limit torque = mean x 4 [as recalled - A0 to open]
+  ok    23.361(c): 6 cylinders -> limit torque = mean x 1.33 [as recalled - A0 to open]
+  ok    23.361(c): 9 cylinders -> limit torque = mean x 1.33 [as recalled - A0 to open]
+  ok    23.361(c): a turboprop -> limit torque = mean x 1.25 [as recalled - A0 to open]
+  ok    a strike 2 % into the disc (soft, tip 200 m/s, the blade's 120): brush - tips dressed on the ground (no separation on a soft brush) [GAME - no source]
+  ok    a strike 10 % into the disc (soft, tip 80 m/s, the blade's 120): bent - a bite of 10 % into the ground at idle: bent [GAME - no source]
+  ok    a strike 30 % into the disc (soft, tip 80 m/s, the blade's 120): stoppage - 30 %: the prop stopped (SB 533's sudden stoppage) [GAME - no source]
+  ok    a strike 10 % into the disc (rigid, tip 80 m/s, the blade's 120): stoppage - a trunk 10 % into the disc stops it [GAME - no source]
+  ok    a strike 20 % into the disc (water, tip 80 m/s, the blade's 120): bent - the water gives: bent at 20 % [GAME - no source]
+  ok    a strike 3 % into the disc (rigid, tip 211 m/s, the blade's 120): separation - a wood tip grazing a trunk at full power breaks off [GAME - no source]
+  ok    a strike 3 % into the disc (rigid, tip 150 m/s, the blade's 200): brush - an alloy tip at 150 m/s only dents [GAME - no source]
+  ok    a strike 10 % into the disc (soft, tip 211 m/s, the blade's 120): separation - wood into the ground at full power: a blade breaks [GAME - no source]
+  ok    a strike 5 % into the disc (water, tip 150 m/s, the blade's 120): bent - carbon into the water at 150 m/s bends (the water gives: 1.6 x the tip speed) [GAME - no source]
+  ok    a strike 100 % into the disc (rigid, tip 65 m/s, the blade's 120, eR 24.7): separation - a wood prop at idle into a trunk: its blades break (the engine stops; the hub stays on its flange) [as recalled - A0 to open]
+  ok    a strike 100 % into the disc (rigid, tip 13 m/s, the blade's 120, eR 0.5): stoppage - a wood prop barely turning (eR 0.5) into a trunk stops whole [as recalled - A0 to open]
+  ok    a strike 3 % into the disc (rigid, tip 65 m/s, the blade's 120, eR 24.7): brush - a wood tip grazing a trunk at idle: a brush still (the energy grades past the brush only) [as recalled - A0 to open]
+  ok    a strike 6 % into the disc (hard, tip 80 m/s, the blade's 200): stoppage - an alloy prop 6 % into the paving at idle: stopped (soft ground: bent) [GAME - no source]
+  ok    a strike 3 % into the disc (hard, tip 236 m/s, the blade's 200): brush - a tip grazing the paving: a brush [GAME - no source]
+  ok    a strike 6 % into the disc (hard, tip 236 m/s, the blade's 200): separation - the 172 at full power 6 % into the runway: a blade lost - and it stops (the stop at 4 % on hard ground) [GAME - no source]
+(1218 s, 6 builds; damage on, on the certificate)
+Cub:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (52.17 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.71 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (63.76 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.72 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (52.17 m/s, throttle 0.68): 2085 rpm against 2300 (-9.4 %), tip Mach 0.65 -> 'none' - no exceedance
+  ok    VNE idle (52.17 m/s, throttle 0.00): 1298 rpm against 2300 (-43.6 %), tip Mach 0.42 -> 'none' - no exceedance
+  ok    VNE off (52.17 m/s, throttle 0.00): 1133 rpm against 2300 (-50.8 %), tip Mach 0.38 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    a nose-over at 2 m/s: the disc meets the ground 0.02 s in, the strike 0.08 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.18 R, tip 111 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 4 m/s: the disc meets the ground 0.02 s in, the strike 0.05 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.20 R, tip 111 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 8 m/s: the disc meets the ground 0.02 s in, the strike 0.03 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.20 R, tip 111 m/s), the engine stopped, a teardown owed
+  ok    a brush (2 cm of soil past the turf's 10 cm, the surface allowance): 'brush', the engine runs on, a teardown still owed (SB 533: any strike that needs the prop repaired)
+  ok    a trunk in the disc at 3 m/s (0.75 m across the nose, clear of the spinner - G2035): 'separation' (tip 128 m/s: the blades broke off), the engine stopped (a sudden stoppage)
+  ok    a trunk grazing the tips (3 cm) at full power (2116 rpm, tip 212 m/s): a blade breaks off and the prop turns on short of it - 30.73 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 2.28 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (644 rpm, tip 64 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 402.73 N m (mean 201.37 x 1 through the reduction x 2, 4 cylinders); the prop's I 1.14 kg m2 at 240.86 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.14 of its yield, MNTTR-S0TR) and lets go at 7.37 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.04 of its yield, MNTBL-S0BL) and lets go at 23.27 x it (MNTBL-S0BL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.04 of its yield, MNTBR-S0BR) and lets go at 23.27 x it (MNTBR-S0BR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TL) and lets go at 11.83 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TR) and lets go at 11.83 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.13 of its yield, MNTTL-S0TL) and lets go at 7.98 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.13 of its yield, MNTTR-S0TR) and lets go at 7.98 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.38, pitch 2.10 rad/s (2.10 x 23.371's) - the mount at 0.14 of its certified yield (MNTTR-S0TR; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2194 rpm, the disc's least clearance 0.24 m
+  ok    a 4.07 g pull at full power: no strike, no exceedance
+  ok    half brakes from 12 m/s (the nose dips): no strike - the disc's least clearance 0.24 m
+  ok    (and the classic: FULL brakes from 12 m/s stand the taildragger on its nose - 'stoppage' (bite 0.16 R), the engine stopped, a teardown owed)
+Jodel:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (60.79 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.69 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (74.30 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.70 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (60.79 m/s, throttle 0.69): 2049 rpm against 2300 (-10.9 %), tip Mach 0.62 -> 'none' - no exceedance
+  ok    VNE idle (60.79 m/s, throttle 0.00): 1227 rpm against 2300 (-46.7 %), tip Mach 0.40 -> 'none' - no exceedance
+  ok    VNE off (60.79 m/s, throttle 0.00): 1051 rpm against 2300 (-54.3 %), tip Mach 0.35 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    a nose-over at 2 m/s: the disc meets the ground 0.03 s in, the strike 0.10 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.16 R, tip 106 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 4 m/s: the disc meets the ground 0.02 s in, the strike 0.05 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.19 R, tip 106 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 8 m/s: the disc meets the ground 0.02 s in, the strike 0.03 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.21 R, tip 107 m/s), the engine stopped, a teardown owed
+  ok    a brush (2 cm of soil past the turf's 10 cm, the surface allowance): 'brush', the engine runs on, a teardown still owed (SB 533: any strike that needs the prop repaired)
+  ok    a trunk in the disc at 3 m/s (0.75 m across the nose, clear of the spinner - G2035): 'separation' (tip 122 m/s: the blades broke off), the engine stopped (a sudden stoppage)
+  ok    a trunk grazing the tips (3 cm) at full power (2116 rpm, tip 203 m/s): a blade breaks off and the prop turns on short of it - 26.46 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 3.43 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (644 rpm, tip 62 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 402.73 N m (mean 201.37 x 1 through the reduction x 2, 4 cylinders); the prop's I 0.94 kg m2 at 240.86 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.12 of its yield, MNTTR-S0TR) and lets go at 8.58 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.04 of its yield, MNTTL-S0TL) and lets go at 24.03 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.04 of its yield, MNTTR-S0TR) and lets go at 24.03 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TL) and lets go at 12.52 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TR) and lets go at 12.52 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.11 of its yield, MNTTL-S0TL) and lets go at 9.29 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.11 of its yield, MNTTR-S0TR) and lets go at 9.29 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.20, pitch 2.61 rad/s (2.61 x 23.371's) - the mount at 0.13 of its certified yield (MNTBL-S0BL; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2175 rpm, the disc's least clearance 0.19 m
+  ok    a 3.92 g pull at full power: no strike, no exceedance
+  ok    half brakes from 12 m/s (the nose dips): no strike - the disc's least clearance 0.19 m
+  ok    (and the classic: FULL brakes from 12 m/s stand the taildragger on its nose - 'stoppage' (bite 0.17 R), the engine stopped, a teardown owed)
+metal Cessna:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (84.33 m/s, throttle 1.00): 2450 rpm against 2450 (0.0 %), tip Mach 0.78 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (103.07 m/s, throttle 1.00): 2450 rpm against 2450 (0.0 %), tip Mach 0.80 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (84.33 m/s, throttle 0.70): 2265 rpm against 2450 (-7.6 %), tip Mach 0.73 -> 'none' - no exceedance
+  ok    VNE idle (84.33 m/s, throttle 0.00): 1421 rpm against 2450 (-42.0 %), tip Mach 0.50 -> 'none' - no exceedance
+  ok    VNE off (84.33 m/s, throttle 0.00): 1249 rpm against 2450 (-49.0 %), tip Mach 0.45 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    a nose-over at 2 m/s: the disc meets the ground 0.02 s in, the strike 0.07 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.17 R, tip 118 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 4 m/s: the disc meets the ground 0.02 s in, the strike 0.03 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.21 R, tip 118 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 8 m/s: the disc meets the ground 0.02 s in, the strike 0.02 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.26 R, tip 118 m/s), the engine stopped, a teardown owed
+  ok    a brush (2 cm of soil past the turf's 10 cm, the surface allowance): 'brush', the engine runs on, a teardown still owed (SB 533: any strike that needs the prop repaired)
+  ok    a trunk in the disc at 3 m/s (0.75 m across the nose, clear of the spinner - G2035): 'stoppage' (tip 136 m/s), the engine stopped (a sudden stoppage)
+  ok    a trunk grazing the tips (3 cm) at full power (2254 rpm, tip 225 m/s): a blade breaks off and the prop turns on short of it - 60.47 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 8.92 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (686 rpm, tip 68 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 922.71 N m (mean 461.35 x 1 through the reduction x 2, 4 cylinders); the prop's I 1.97 kg m2 at 256.56 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.09 of its yield, MNTTR-S0BR) and lets go at 11.56 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.02 of its yield, MNTTL-S0BL) and lets go at 45.38 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.02 of its yield, MNTTR-S0BR) and lets go at 45.38 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TL) and lets go at 12.56 x it (MNTTR-S0TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TR) and lets go at 12.56 x it (MNTTL-S0TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TL) and lets go at 12.27 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TR) and lets go at 12.27 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.05, pitch 3.27 rad/s (3.27 x 23.371's) - the mount at 0.15 of its certified yield (MNTBL-S0BL; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2331 rpm, the disc's least clearance 0.22 m
+  ok    a 4.61 g pull at full power: no strike, no exceedance
+  ok    half brakes from 12 m/s (the nose dips): no strike - the disc's least clearance 0.22 m
+Cessna floats:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (79.55 m/s, throttle 1.00): 2575 rpm against 2575 (0.0 %), tip Mach 0.87 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (97.23 m/s, throttle 1.00): 2575 rpm against 2575 (0.0 %), tip Mach 0.88 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (79.55 m/s, throttle 0.69): 2333 rpm against 2575 (-9.4 %), tip Mach 0.80 -> 'none' - no exceedance
+  ok    VNE idle (79.55 m/s, throttle 0.00): 1435 rpm against 2575 (-44.3 %), tip Mach 0.52 -> 'none' - no exceedance
+  ok    VNE off (79.55 m/s, throttle 0.00): 1248 rpm against 2575 (-51.5 %), tip Mach 0.47 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    the bow digging in at 90 km/h, 5 m/s, 20 deg (the ordinary water case): the disc clears the water by 0.35 m - no strike, the engine running
+  ok    the bow digging in at 150 km/h, 10 m/s, 60 deg (TREECRASH's severe nose-in): the disc strikes the WATER - 'stoppage', the engine stopped
+  OPEN  the Cessna on floats, a trunk grazing the tips at full power (2369 rpm): a blade breaks off, 87.83 kN of imbalance, the mount holds; first to go: nothing [owner Deform G2398; opened 2026-10-25 by HYDRO-TRIM G3448]
+  ok    the same graze at idle (721 rpm, tip 78 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 863.15 N m (mean 648.98 x 1 through the reduction x 1.33, 6 cylinders); the prop's I 2.80 kg m2 at 269.65 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.15 of its yield, MNTTR-S0BR) and lets go at 6.52 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.04 of its yield, MNTTL-S0BL) and lets go at 23.92 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.04 of its yield, MNTTR-S0BR) and lets go at 23.92 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.13 of its yield, MNTTL-S0BL) and lets go at 7.76 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.13 of its yield, MNTTR-S0BR) and lets go at 7.76 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.11 of its yield, MNTTL-S0BL) and lets go at 9.10 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.11 of its yield, MNTTR-S0BR) and lets go at 9.10 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.41, pitch 1.56 rad/s (1.56 x 23.371's) - the mount at 0.11 of its certified yield (MNTTR-S0TR; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2450 rpm, the disc's least clearance 0.50 m
+  ok    a 4.71 g pull at full power: no strike, no exceedance
+twin floatplane:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (52.25 m/s, throttle 1.00): 6495 rpm against 6800 (-4.5 %), tip Mach 0.77 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (63.86 m/s, throttle 1.00): 6500 rpm against 6800 (-4.4 %), tip Mach 0.77 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (52.25 m/s, throttle 0.55): 5307 rpm against 6800 (-22.0 %), tip Mach 0.63 -> 'none' - no exceedance
+  ok    VNE idle (52.25 m/s, throttle 0.00): 3299 rpm against 6800 (-51.5 %), tip Mach 0.41 -> 'none' - no exceedance
+  ok    VNE off (52.25 m/s, throttle 0.00): 2769 rpm against 6800 (-59.3 %), tip Mach 0.35 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    the bow digging in at 90 km/h, 5 m/s, 20 deg (the ordinary water case): the disc strikes the WATER (the base: no strike on water at all) - 'bent', the engine stopped
+  ok    the bow digging in at 150 km/h, 10 m/s, 60 deg (TREECRASH's severe nose-in): the disc strikes the WATER - 'stoppage', the engine stopped
+  OPEN  the twin on floats, a trunk grazing the tips at full power (2282 rpm): a blade breaks off, 23.84 kN of imbalance, the mount holds; first to go: nothing [owner Deform G2398, opened 2026-10-08]
+  ok    the same graze at idle (695 rpm, tip 69 m/s): 'brush', the engine runs, the mount holds
+  ok    4. the gearbox (Rotax 582 (B / C / E gearbox) and 912 Maintenance Manuals [as recalled - A0 to open]): a stoppage at full power shears the drive - the engine runs away unloaded (9860 rpm, 45.0 %) and throws a rod 1.27 s later [GAME - no source]
+  ok    4. a stoppage at idle: the engine stops ('separation'), the gearbox marked for its inspection (Rotax's manual after a strike) [as recalled - A0 to open]
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 739.03 N m (mean 70.52 x 2.62 through the reduction x 4, 2 cylinders); the prop's I 0.76 kg m2 at 259.80 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.25 of its yield, CGE-WF) and lets go at 3.96 x it (CGE-WF: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.06 of its yield, CGE-WF) and lets go at 17.82 x it (CGE-WF: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.06 of its yield, CGE-WF) and lets go at 17.82 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.22 of its yield, CGE-WF) and lets go at 4.49 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.22 of its yield, CGE-WF) and lets go at 4.49 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.20 of its yield, CGE-WF) and lets go at 4.90 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.20 of its yield, CGE-WF) and lets go at 4.90 x it (CGE-WF: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.86, pitch 3.10 rad/s (3.10 x 23.371's) - the mount at 0.40 of its certified yield (MNTR-WF; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 6164 rpm, the disc's least clearance 0.40 m
+  ok    a 5.02 g pull at full power: no strike, no exceedance
+Super Petrel:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (65.10 m/s, throttle 1.00): 5800 rpm against 5800 (0.0 %), tip Mach 0.63 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (79.56 m/s, throttle 1.00): 5800 rpm against 5800 (0.0 %), tip Mach 0.65 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (65.10 m/s, throttle 0.68): 5083 rpm against 5800 (-12.4 %), tip Mach 0.56 -> 'none' - no exceedance
+  ok    VNE idle (65.10 m/s, throttle 0.00): 2963 rpm against 5800 (-48.9 %), tip Mach 0.36 -> 'none' - no exceedance
+  ok    VNE off (65.10 m/s, throttle 0.00): 2493 rpm against 5800 (-57.0 %), tip Mach 0.32 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    the bow digging in at 90 km/h, 5 m/s, 20 deg (the ordinary water case): the disc strikes the WATER (the base: no strike on water at all) - 'stoppage', the engine stopped
+  ok    the bow digging in at 150 km/h, 10 m/s, 60 deg (TREECRASH's severe nose-in): the disc strikes the WATER - 'stoppage', the engine stopped
+  ok    a trunk grazing the tips (3 cm) at full power (2196 rpm, tip 184 m/s): a blade breaks off and the prop turns on short of it - 11.87 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 1.32 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (668 rpm, tip 56 m/s): 'brush', the engine runs, the mount holds
+  ok    4. the gearbox (Rotax 582 (B / C / E gearbox) and 912 Maintenance Manuals [as recalled - A0 to open]): a stoppage at full power shears the drive - the engine runs away unloaded (8410 rpm, 45.0 %) and throws a rod 1.27 s later [GAME - no source]
+  ok    4. a stoppage at idle: the engine stops ('separation'), the gearbox marked for its inspection (Rotax's manual after a strike) [as recalled - A0 to open]
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 588.12 N m (mean 121.01 x 2.43 through the reduction x 2, 4 cylinders); the prop's I 0.51 kg m2 at 249.95 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.15 of its yield, ENGL-WF) and lets go at 6.53 x it (ENGL-WF: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.03 of its yield, CGE-WR) and lets go at 30.70 x it (CGE-WR: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.03 of its yield, CGE-WR) and lets go at 30.70 x it (CGE-WR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.07 of its yield, ENGL-S3TL) and lets go at 14.61 x it (ENGL-S3TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.07 of its yield, ENGR-S3TR) and lets go at 14.61 x it (ENGR-S3TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.16 of its yield, ENGL-WF) and lets go at 6.29 x it (ENGL-WF: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.16 of its yield, ENGR-WF) and lets go at 6.29 x it (ENGR-WF: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.17, pitch 2.79 rad/s (2.79 x 23.371's) - the mount at 0.21 of its certified yield (ENGR-WF; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 5478 rpm, the disc's least clearance 0.16 m
+  ok    a 3.65 g pull at full power: no strike, no exceedance
+  --    the teardown's internal damage (seeded, 15 %): AOPA, 2007 (the DEFORM doc §10.2's line: only 10-20 % of the engines torn down after a strike show internal damage) 10-20 % - a ratio for the bill, never a gate
+  162/162 checks
+GATE DMGDRIVE: PASS
+[run_gates] 4/7 jobs done · running DMGSKINGPU 19 s
+[run_gates] 4/7 jobs done · running DMGSKINGPU 49 s
+[run_gates] 4/7 jobs done · running DMGSKINGPU 79 s
+[run_gates] 4/7 jobs done · running DMGSKINGPU 109 s
+[run_gates] 4/7 jobs done · running DMGSKINGPU 139 s
+=== DMGSKINGPU ===
+(146 s, 5 builds, damage on; the bound: 0.1 mm, 1 deg)
+Cub:
+  the skin as the snapshot stores it: 9 groups, 64356 vertices (unwelded), 21452 triangles
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 104 broken, 18 frames with a new break, 220 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0278 mm in the world over 3217800 vertex poses on 450 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":1.683,"mesh":"flapR","v":695,"ulpWorld":2.38e-7,"drawn":2.5}); the CPU path's own float32 storage up to 0.0028 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0001 deg (bound 1 deg) (worst {"t":2.35,"mesh":"members","v":9014,"lg":0.7189833007707827,"lt":0.7189833663788722}); 258300 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 162 record-events (58 skipped whole; the weights compared on places bound in both - up to 5833 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 3355 torn (the CPU's full tear 3355): 0 it tore that this still draws (0 more gone here by an event instead), 3352 later (up to 4 frames), 3 earlier; the worst live edge past the bound on any frame 759.1 mm (the CPU's 119.4 mm) [the GPU path's worst: {"frameFromFirstBreak":4,"simT":1.4,"mesh":"flapL","tri":18,"excessMm":759.1,"worldCentroid":[-38.52,305.65,-0.62],"cpuSameFrame":"torn (dead 2)","runFramesGpu":0}]; the longest live edge at the end (the CPU path, any kind): {"over":0.102,"len":0.748,"rest":0.646,"mesh":"skin","tri":1877,"noTear":false,"fabric":true,"held":false,"cov":true} (before the reach fix: {"over":1.897,"len":1.898,"rest":0.001,"mesh":"flapR","tri":277,"noTear":false,"fabric":true,"held":false,"cov":true}); FABRIC held covering (the CPU path): up to 158 triangles held at once (29 before the reach fix, which drew 1898 gone against 1850 now at the end), 30 torn past HELD; the longest a live edge stood past the bound: GPU path 4 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0556 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 1.03 ms (666), on the read-back places 0.27 ms (657); packing the stale places 70.7 ms in all; the CPU riding (what the GPU now does) 13.76 ms a frame; the nodes' frames 0.43 ms a frame; the events 1514.6 ms in all
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a wing member broke), 54 broken, 12 frames with a new break, 219 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0746 mm in the world over 3024732 vertex poses on 423 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":4.767,"mesh":"skin","v":212,"ulpWorld":2.38e-7,"drawn":2.5}); the CPU path's own float32 storage up to 0.0010 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":4.567,"mesh":"members","v":14930,"lg":0.9561179278526887,"lt":0.9561178185950907}); 242802 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 108 record-events (96 skipped whole; the weights compared on places bound in both - up to 5833 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 3000 torn (the CPU's full tear 3001): 1 it tore that this still draws (0 more gone here by an event instead), 3000 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 476.4 mm (the CPU's 438.9 mm) [the GPU path's worst: {"frameFromFirstBreak":76,"simT":2.617,"mesh":"flapR","tri":53,"excessMm":476.4,"worldCentroid":[-69.39,300.77,-2.7],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.074,"len":0.479,"rest":0.405,"mesh":"skin","tri":5266,"noTear":false,"fabric":true,"held":true,"cov":true} (before the reach fix: {"over":5.012,"len":5.384,"rest":0.371,"mesh":"flapR","tri":55,"noTear":false,"fabric":true,"held":false,"cov":true}); FABRIC held covering (the CPU path): up to 1402 triangles held at once (380 before the reach fix, which drew 1368 gone against 1013 now at the end), 739 torn past HELD; the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.1493 mm; at most max(3, 1 %)): 12 exempted; 12 torn later past one period that the CPU tore within 0.2 mm of the bound (float32's reach: up to 7 frames) [{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2742,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0091,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2744,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2745,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2746,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2747,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2748,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2749,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2750,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2751,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2752,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2753,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0},{"build":"cub","case":"trunk-2.5","mesh":"skin","t":2755,"lagFrames":7,"lagS":0.12,"cpuMarginMm":0.0029,"heldG":0}]; misses (transients between the read-backs, past the bound at most 1 frames on the GPU path) [{"mesh":"ailR","t":79,"frame":253,"overFramesGpu":1}]
+    the cost (node): a check - the full tear 1.14 ms (657), on the read-back places 0.30 ms (657); packing the stale places 28.0 ms in all; the CPU riding (what the GPU now does) 14.44 ms a frame; the nodes' frames 0.29 ms a frame; the events 934.6 ms in all
+  a nose-over on a 0.35 m stump at 12 m/s: CRASHED (a gear member broke), 24 broken, 11 frames with a new break, 299 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0204 mm in the world over 3732648 vertex poses on 522 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":4.433,"mesh":"skin","v":1748,"ulpWorld":2.38e-7,"drawn":2}); the CPU path's own float32 storage up to 0.0005 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":7.133,"mesh":"skin","v":8205,"lg":1.002968086864606,"lt":1.0029681364919685}); 299628 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 99 record-events (47 skipped whole; the weights compared on places bound in both - up to 5833 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 141 torn (the CPU's full tear 141): 0 it tore that this still draws (0 more gone here by an event instead), 141 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 16.7 mm (the CPU's 10.5 mm) [the GPU path's worst: {"frameFromFirstBreak":175,"simT":5.933,"mesh":"ailR","tri":130,"excessMm":16.7,"worldCentroid":[-20.4,301.13,3.69],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.08,"len":0.726,"rest":0.646,"mesh":"skin","tri":1877,"noTear":false,"fabric":true,"held":false,"cov":false} (before the reach fix: {"over":0.153,"len":0.559,"rest":0.406,"mesh":"ailR","tri":93,"noTear":false,"fabric":true,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0407 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 1.01 ms (900), on the read-back places 0.23 ms (900); packing the stale places 17.9 ms in all; the CPU riding (what the GPU now does) 12.31 ms a frame; the nodes' frames 0.21 ms a frame; the events 248.8 ms in all
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): over on its back: CRASHED (a wing member broke), 69 broken, 10 frames with a new break, 239 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0147 mm in the world over 3089088 vertex poses on 432 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":2.533,"mesh":"members","v":3571,"ulpWorld":0.00000381,"drawn":37.4}); the CPU path's own float32 storage up to 0.0021 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":0.433,"mesh":"ailL","v":481,"lg":0.9990420548134891,"lt":0.9990421077681579}); 247968 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 90 record-events (11 skipped whole; the weights compared on places bound in both - up to 5833 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 4375 torn (the CPU's full tear 4375): 0 it tore that this still draws (0 more gone here by an event instead), 4375 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 1667.3 mm (the CPU's 548.0 mm) [the GPU path's worst: {"frameFromFirstBreak":10,"simT":0.183,"mesh":"skin","tri":1578,"excessMm":1667.3,"worldCentroid":[-6.08,-1.65,1.59],"cpuSameFrame":"torn (dead 2)","runFramesGpu":0}]; the longest live edge at the end (the CPU path, any kind): {"over":0.106,"len":0.751,"rest":0.646,"mesh":"skin","tri":5096,"noTear":false,"fabric":true,"held":false,"cov":true} (before the reach fix: {"over":0.783,"len":0.966,"rest":0.183,"mesh":"skin","tri":5783,"noTear":false,"fabric":true,"held":false,"cov":true}); FABRIC held covering (the CPU path): up to 423 triangles held at once (160 before the reach fix, which drew 1847 gone against 1701 now at the end), 171 torn past HELD; the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0294 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.79 ms (720), on the read-back places 0.21 ms (720); packing the stale places 14.1 ms in all; the CPU riding (what the GPU now does) 12.43 ms a frame; the nodes' frames 0.21 ms a frame; the events 488.6 ms in all
+Jodel:
+  the skin as the snapshot stores it: 8 groups, 67482 vertices (unwelded), 22494 triangles
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 32 broken, 4 frames with a new break, 222 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0272 mm in the world over 2631798 vertex poses on 312 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":1.35,"mesh":"skin","v":7460,"ulpWorld":5.96e-8,"drawn":0.9}); the CPU path's own float32 storage up to 0.0010 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":1.817,"mesh":"members","v":42101,"lg":0.9988333211671309,"lt":0.9988333984605046}); 134316 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 32 record-events (12 skipped whole; the weights compared on places bound in both - up to 6933 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (8 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 205 torn (the CPU's full tear 205): 0 it tore that this still draws (0 more gone here by an event instead), 205 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 103.7 mm (the CPU's 35.0 mm) [the GPU path's worst: {"frameFromFirstBreak":1,"simT":1.317,"mesh":"skin","tri":2472,"excessMm":103.7,"worldCentroid":[-39.03,301.54,-0.77],"cpuSameFrame":"torn (dead 2)","runFramesGpu":null}]; the longest live edge at the end (the CPU path, any kind): {"over":0.026,"len":0.907,"rest":0.881,"mesh":"members","tri":4167,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":0.026,"len":0.907,"rest":0.881,"mesh":"members","tri":4167,"noTear":false,"fabric":false,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0544 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 1.22 ms (592), on the read-back places 0.31 ms (592); packing the stale places 66.9 ms in all; the CPU riding (what the GPU now does) 13.97 ms a frame; the nodes' frames 0.34 ms a frame; the events 668.7 ms in all
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): over on its back: CRASHED (an impact of 9 g), 30 broken, 2 frames with a new break, 235 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0068 mm in the world over 2766762 vertex poses on 328 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":3.3,"mesh":"members","v":42157,"ulpWorld":0.00000191,"drawn":20.7}); the CPU path's own float32 storage up to 0.0011 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":1,"mesh":"members","v":15009,"lg":0.9766206968065664,"lt":0.9766207683168208}); 141204 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 16 record-events (0 skipped whole; the weights compared on places bound in both - up to 6933 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (8 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 439 torn (the CPU's full tear 439): 0 it tore that this still draws (0 more gone here by an event instead), 439 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 128.4 mm (the CPU's 22.4 mm) [the GPU path's worst: {"frameFromFirstBreak":1,"simT":0.1,"mesh":"skin","tri":2476,"excessMm":128.4,"worldCentroid":[-4.09,0.31,-0.77],"cpuSameFrame":"torn (dead 2)","runFramesGpu":null}]; the longest live edge at the end (the CPU path, any kind): {"over":0.069,"len":0.636,"rest":0.566,"mesh":"members","tri":3593,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":0.077,"len":0.118,"rest":0.041,"mesh":"skin","tri":39,"noTear":false,"fabric":true,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0137 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 1.38 ms (632), on the read-back places 0.35 ms (624); packing the stale places 17.8 ms in all; the CPU riding (what the GPU now does) 15.50 ms a frame; the nodes' frames 0.30 ms a frame; the events 140.5 ms in all
+metal Cessna:
+  the skin as the snapshot stores it: 8 groups, 65676 vertices (unwelded), 21892 triangles
+  a trunk at 30 m/s, the centreline: CRASHED (broke up: the fuselage parted (TPB off the core)), 105 broken, 18 frames with a new break, 223 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0240 mm in the world over 3480828 vertex poses on 424 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":1.667,"mesh":"skin","v":7106,"ulpWorld":4.77e-7,"drawn":7.1}); the CPU path's own float32 storage up to 0.0067 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0001 deg (bound 1 deg) (worst {"t":1.8,"mesh":"members","v":33905,"lg":0.724307662040984,"lt":0.7243075322160012}); 175218 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 144 record-events (59 skipped whole; the weights compared on places bound in both - up to 7037 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (8 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 1560 torn (the CPU's full tear 1560): 0 it tore that this still draws (0 more gone here by an event instead), 1560 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 1802.2 mm (the CPU's 1241.5 mm) [the GPU path's worst: {"frameFromFirstBreak":4,"simT":1.35,"mesh":"flapR","tri":1,"excessMm":1802.2,"worldCentroid":[-37.38,301.8,1.17],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.143,"len":1.718,"rest":1.575,"mesh":"members","tri":1581,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":2.882,"len":3.883,"rest":1.001,"mesh":"skin","tri":4356,"noTear":false,"fabric":false,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0481 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 1.22 ms (600), on the read-back places 0.34 ms (592); packing the stale places 67.1 ms in all; the CPU riding (what the GPU now does) 14.12 ms a frame; the nodes' frames 0.42 ms a frame; the events 1046.9 ms in all
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): over on its back: CRASHED (broke up: the fuselage parted (TPB off the core)), 46 broken, 7 frames with a new break, 235 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.0126 mm in the world over 2955420 vertex poses on 360 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":2.1,"mesh":"members","v":41174,"ulpWorld":0.00000763,"drawn":68.5}); the CPU path's own float32 storage up to 0.0057 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0001 deg (bound 1 deg) (worst {"t":2.1,"mesh":"skin","v":1507,"lg":0.7092016126462837,"lt":0.7092016165318321}); 148770 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 56 record-events (107 skipped whole; the weights compared on places bound in both - up to 7037 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (8 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 61 torn (the CPU's full tear 61): 0 it tore that this still draws (0 more gone here by an event instead), 61 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 31.0 mm (the CPU's 30.1 mm) [the GPU path's worst: {"frameFromFirstBreak":91,"simT":1.6,"mesh":"members","tri":9176,"excessMm":31,"worldCentroid":[-44.04,3.29,-1.18],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.037,"len":0.867,"rest":0.83,"mesh":"flapR","tri":1,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":0.037,"len":0.867,"rest":0.83,"mesh":"flapR","tri":1,"noTear":false,"fabric":false,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0252 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 1.32 ms (632), on the read-back places 0.33 ms (624); packing the stale places 14.6 ms in all; the CPU riding (what the GPU now does) 14.74 ms a frame; the nodes' frames 0.33 ms a frame; the events 290.3 ms in all
+Cessna floats:
+  the skin as the snapshot stores it: 9 groups, 72684 vertices (unwelded), 24228 triangles
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 93 broken, 9 frames with a new break, 232 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.1045 mm in the world over 3343464 vertex poses on 414 record-frames (666 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); the worst past 0.1 mm 0.1045 mm {"t":3.95,"mesh":"skin","v":8738,"L":1.01425,"e":0.151,"bound":0.000212,"sumW1":-7.963e-8,"cg":1311.5,"sumWxCg":0.0001044}; worst {"t":3.95,"mesh":"skin","v":8738,"ulpWorld":2.38e-7,"drawn":2.3}); the CPU path's own float32 storage up to 0.0074 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0001 deg (bound 1 deg) (worst {"t":0.85,"mesh":"skin","v":706,"lg":0.7124595480090231,"lt":0.7124594953862619}); 154560 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 81 record-events (60 skipped whole; the weights compared on places bound in both - up to 7982 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 2127 torn (the CPU's full tear 2127): 0 it tore that this still draws (0 more gone here by an event instead), 2127 later (up to 4 frames), 0 earlier; the worst live edge past the bound on any frame 194.3 mm (the CPU's 154.0 mm) [the GPU path's worst: {"frameFromFirstBreak":19,"simT":0.45,"mesh":"flapL","tri":198,"excessMm":194.3,"worldCentroid":[-1.77,-2.05,1296.72],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.067,"len":0.938,"rest":0.871,"mesh":"members","tri":11017,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":0.927,"len":1.097,"rest":0.17,"mesh":"skin","tri":2668,"noTear":false,"fabric":false,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 4 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.2091 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 1.11 ms (702), on the read-back places 0.31 ms (693); packing the stale places 75.2 ms in all; the CPU riding (what the GPU now does) 15.20 ms a frame; the nodes' frames 0.43 ms a frame; the events 977.5 ms in all
+twin floatplane:
+  the skin as the snapshot stores it: 9 groups, 67212 vertices (unwelded), 22404 triangles
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 3 frames with a new break, 235 frames from the first
+  ok    the shader's mirror = the CPU's exact riding: positions within 0.1370 mm in the world over 2822904 vertex poses on 378 record-frames (3984 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); the worst past 0.1 mm 0.1370 mm {"t":4,"mesh":"skin","v":7280,"L":0.99869,"e":0.063,"bound":0.000277,"sumW1":1.043e-7,"cg":1312.8,"sumWxCg":0.0001369}; worst {"t":4,"mesh":"skin","v":7280,"ulpWorld":5.96e-8,"drawn":0.7}); the CPU path's own float32 storage up to 0.0011 mm; every one finite; 0 ambiguous (two turns 180 deg apart: either blend is one)
+  ok    the normals within 0.0000 deg (bound 1 deg) (worst {"t":0.9,"mesh":"skin","v":8702,"lg":0.9878913782052416,"lt":0.9878914235232017}); 138600 degenerate (nought both ways)
+  ok    the incremental event (a record far from the break skipped, a near one re-made where touched) = the full event, byte for byte (every triangle's state and index; every place bound in both), at each of 27 record-events (20 skipped whole; the weights compared on places bound in both - up to 7197 places a record bound a frame or two apart)
+  ok    every record rides on the GPU (9 records, 0 on the CPU); bindings pruned past 8 slots: 0
+  ok    the tear on the read-back places: 816 torn (the CPU's full tear 816): 0 it tore that this still draws (0 more gone here by an event instead), 816 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 144.7 mm (the CPU's 136.2 mm) [the GPU path's worst: {"frameFromFirstBreak":13,"simT":0.3,"mesh":"skin","tri":2620,"excessMm":144.7,"worldCentroid":[-0.89,-1.77,1293.15],"cpuSameFrame":"torn (dead 2)","runFramesGpu":2}]; the longest live edge at the end (the CPU path, any kind): {"over":0.034,"len":0.369,"rest":0.334,"mesh":"flapR","tri":377,"noTear":false,"fabric":true,"held":false,"cov":false} (before the reach fix: {"over":0.141,"len":0.201,"rest":0.059,"mesh":"flapR","tri":264,"noTear":false,"fabric":true,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.2740 mm; at most max(3, 1 %)): 0 exempted
+    the cost (node): a check - the full tear 0.98 ms (711), on the read-back places 0.26 ms (702); packing the stale places 48.6 ms in all; the CPU riding (what the GPU now does) 13.94 ms a frame; the nodes' frames 0.50 ms a frame; the events 632.6 ms in all
+  ok    app.js: the GPU riding (brkGpu) is reached once, inside brkCage past the damage state's guard (nothing broken: it returns first); its program is linked there (at the first break) and by the roll-out's crash prelink (row 14: once a model, the switch respected) - nowhere else
+  ok    no material, program key, define or onBeforeCompile is touched by the GPU riding (app.js G1818 block, skin_gpu.js): the drawn buffers change, never a program
+  ok    skin_gpu.js makes nothing at load (no program, no GL object; node loads it bare)
+  ok    without WebGL2 the program is never made and the CPU rides (no WebGL2)
+  ok    app.js poseModel: a group the wreck rides whole skips its rig row (6 rows: rigs, struts, legs, surfaces, anchored, links) only while the page holds a break, only for an active whole-riding record with its rest normals; nothing broken: every row as the base
+  ok    sim_link.js attach mirrors the view's damage state on the page's sim (saved and given back at detach) and app.js dmgNow reads it first: under the worker the breaks reach the page (GATE DMGPAGEW flies it)
+  ok    RIDE_VS carries the mirror's steps (the 8 slots on the dominant's hemisphere, the normalised turn, the offset turned, the drape, the frame, B^T n)
+  ok    TF-BOUND: three's last ARRAY_BUFFER a drawer's own: no feedback draw writes a buffer bound elsewhere, and three's binding is given back - [{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true}]
+  58/58 checks
+GATE DMGSKINGPU: PASS
+[run_gates] 5/7 jobs done · running DMGPAGEW 24 s
+[run_gates] 5/7 jobs done · running DMGPAGEW 54 s
+[run_gates] 5/7 jobs done · running DMGPAGEW 84 s
+[run_gates] 5/7 jobs done · running DMGPAGEW 114 s
+[run_gates] 5/7 jobs done · running DMGPAGEW 144 s
+[run_gates] 5/7 jobs done · running DMGPAGEW 174 s
+[run_gates] 5/7 jobs done · running DMGPAGEW 204 s
+[run_gates] 5/7 jobs done · running DMGPAGEW 234 s
+[run_gates] 5/7 jobs done · running DMGPAGEW 264 s
+[run_gates] 5/7 jobs done · running DMGPAGEW 294 s
