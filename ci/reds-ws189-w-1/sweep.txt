@@ -17,3 +17,7 @@ V4 T0.4 exit 0 |  ok 1.24 m/s into / off worst speed back 3.19
 V4 T0.45 exit 0 |  ok 0.95 m/s into / off worst speed back 3.53 
 V5 T0.25 exit 1 |  FAIL 1.67 m/s into / off worst speed back 1.94 
 V5 T0.3 exit 0 |  ok 1.29 m/s into / off worst speed back 2.24 
+V5 T0.35 exit 0 |  ok 1.48 m/s into / off worst speed back 2.90 
+V5 T0.4 exit 0 |  ok 1.30 m/s into / off worst speed back 3.19 
+V5 T0.45 exit 0 |  ok 1.19 m/s into / off worst speed back 3.53 
+END 0
