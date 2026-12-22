@@ -1,0 +1,36 @@
+=== GARAGEFIRST ===
+ok   1a garage first is the default on a real page; ?boot=loadfirst is the one loading screen as it was; the node page (flydiy-node) keeps the old boot
+  ok   1k the clouds' first draw is inside the boot (the recheck step), the page waiting for the GPU there - not behind the garage
+  ok   1b the boot asks one constant (GF_BOOT), false without the switch
+  ok   1c six boot sites leave the world out under it (the world's steps, the parked captures, the settled prelink, images / upload / worldCompile, first light, the craft's programs) and no other  (6 sites)
+  ok   1d the boot list: the world's steps
+  ok   1d the boot list: the parked captures
+  ok   1d the boot list: images / upload / worldCompile
+  ok   1d the boot list: first light
+  ok   1d the boot list: the craft's programs
+  ok   1e the background run is armed only at the boot's done, only under the switch
+  ok   1f the world build's slice is 40 ms unless a background run is live
+  ok   1g first light's key is 'lit' unless a live run left its draws to Go (?gfwarm=0)
+  ok   1h the aeroplane is lent to the world across tasks unless a background run is live
+  ok   1i Go joins a live run, once; Go before the run began begins it and joins it (the same steps, the crash's programs among them)
+  ok   1j a compile behind the live garage puts back the program its frames were drawing (and only a live run does)
+  ok   2a the runner's block is found (GF_IDS .. tripPhase)
+  ok   2b every step of the run is a step of the trips' table (TRIP_STEPS)  (13 steps)
+  ok   2c every world step of the table is in the run (a step added to the world's phase must be added here)  (12 world steps)
+  ok   2d the boot's order: the world compiled before first light, the craft's programs last
+  ok   2e no run: the slice is 40 ms
+  ok   2f a live run at rest: the garage's budget (restMs)
+  ok   2g a live run while the pointer or a key moved: busyMs
+  ok   2h a run Go joined: 40 ms again, and no longer "live"
+  ok   3a a run steps every step once, in order, through tripRun
+  ok   3b the budget's hook (FLYDIY_WORLD_BUDGET.left) is up and the run "live" at every step  (13 / 13)
+  ok   3c at its end: not running, done, the hook gone, a row a step, no error
+  ok   3d a finished run does not start again
+  ok   4a whoever waits on the LAST step finds the run over (a Go joined at that instant cannot find it running with nothing left)
+  ok   5 the join fell mid-run, at or after settle  (settle images upload worldCompile frames craft)
+  ok   5a Go on a live run puts ONE roll-out screen up
+  ok   5b it names exactly the steps left, in order  (settle images upload worldCompile frames craft)
+  ok   5c the run goes fast, and the roll-out goes on once, when the run is over  (cb 1, running at cb false)
+  ok   5d no step ran twice and none was skipped by the join
+  ok   5e the picture's hold is released when the join ends
+GATE GARAGEFIRST: PASS

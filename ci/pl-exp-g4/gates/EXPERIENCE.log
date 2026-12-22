@@ -1,0 +1,16 @@
+=== EXPERIENCE ===
+ok   1a an HD 620 (the user's EliteBook) with no choice is offered the light experience - on a first visit and on a card already seen; a choice made (either way) is never asked again  (true, Intel integrated graphics, true, , )
+  ok   1b a GTX 1060 on 4 threads is not offered; on 2 threads it is (the processor); a 3080 is not  (, true, 2 processor threads, )
+  ok   1c a phone is the phone profile with no card; a phone whose player chose the full game keeps it  (phone, )
+  ok   1d never offered to a rig, on localhost, beside ?gfx= or ?profile=  (false, false, false, false, false)
+  ok   1f a player who took the light experience and then switched to the full game is asked its graphics once (the welcome); still in the light one, nothing  (welcome, none)
+  ok   1e the class suggestion is unchanged (GATE GFX holds it): the full game's welcome lifts its pick to 1 Laptop itself
+  ok   2a a stored 'phone' makes the page the phone profile before the boot; ?profile= wins for the page; 'desktop' or nothing is the trunk  (, desktop, phone, desktop, desktop)
+  ok   2b the switch remembers the choice and loads the page again, a ?profile= dropped (it would win); an unknown name is refused  (desktop, /flyDiy/index.html?fleet=0, phone, 1)
+  ok   2c the two names live in profile.js only (EXP: Wingsmith Lab / Wingsmith): a rename is one word
+  ok   3a the welcome's pills leave the phone rung out of the full game (unless it is the pick), and its suggestion lifts to 1 Laptop
+  ok   3b the graphics rungs leave it out too, shown only while it is the choice (a player already on it sees where they are)
+  ok   3c the runtime step-down stops at 1 Laptop in the full game (retro -> potato still), the light experience's own pages as before  ([null,"potato","laptop"])
+  ok   4a GRAPHICS switches the experience either way (remembered, loaded again), on every screen (the sideways phone's head keeps it)
+  ok   4b the welcome offers it first (the light experience at once: its own preset, no menu; the full game goes on to its welcome and menu)
+GATE EXPERIENCE: PASS

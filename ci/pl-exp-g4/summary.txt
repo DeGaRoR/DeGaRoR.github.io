@@ -1,0 +1,12 @@
+pl-exp-g4 on 2aabdcd61 (built here, not committed) (claude/perf-experience-1): PASS 8 / FAIL 0 / NO VERDICT 0 of 8
+DONE
+verdicts only from a gate's own "GATE <ID>: PASS/FAIL" line; a timeout, crash, kill or missing GATE line is NO VERDICT; each gate's section is in gates/<GATE>.log
+
+BUILD: PASS
+EXPERIENCE: PASS
+UISMOKE: PASS
+GFX: PASS
+BOOT: PASS
+PHONETRIP: PASS
+GARAGEFIRST: PASS
+GARAGERES: PASS

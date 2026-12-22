@@ -1,0 +1,14 @@
+job: pl-exp-g4 (* Perf Lead)
+ref: 2aabdcd610385aa0271400a3b6e95c986f7e28fa (claude/perf-experience-1; six commits on master 28eb53644, the last one SOURCE ONLY); as sent: node tools/build.js first in the checkout (NOT committed), then the gates --no-build; COMMITHYGIENE left out at the owner's word
+git rev-parse HEAD = 2aabdcd610385aa0271400a3b6e95c986f7e28fa (equals the ref)
+origin/master fetched at job start (2026-12-22T03:48:18Z): 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+cmd (from flyDiy/, exactly as sent): node tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILD,EXPERIENCE,UISMOKE,GFX,BOOT,PHONETRIP,GARAGEFIRST,GARAGERES
+order: a pl- job: it runs after the a0- job a0-hp-4 (queued first) and the job running when it came (planes-cabin-1-a2), ahead of the rest
+the last commit's subject ends with DONE if every gate is PASS, else FAIL (any FAIL or NO VERDICT)
+node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (SwiftShader)
+start: 2026-12-22T03:48:18Z; alone, light lane closed
+build exit 0; git status --porcelain after the build (never committed):
+   M flyDiy/dev.html
+   M flyDiy/index.html
+   M flyDiy/sw.js
+   M flyDiy/version.json

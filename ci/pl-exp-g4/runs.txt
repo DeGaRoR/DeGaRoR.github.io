@@ -1,0 +1,5 @@
+build|exit 0|2026-12-22T03:48:22Z
+main|CUT: the container restarted ~03:49Z at 0/8 jobs (60 s in); no GATE line; the job runs again whole (run_cut_by_restart.log kept)|2026-12-22T03:50:46Z
+build|exit 0|2026-12-22T03:51:09Z
+main|exit 0|2026-12-22T03:55:29Z
+DONE
