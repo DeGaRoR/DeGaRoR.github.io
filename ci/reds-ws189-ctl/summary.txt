@@ -1,0 +1,13 @@
+reds-ws189-ctl (a probe sweep, not a gate run: no GATE lines); sweep.txt word for word:
+--- k2/sweep.txt
+build exit 0
+1
+V7 K2.0 C1 P0 D1.0 exit 1 |   FAIL a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out| wall: 1.46 m/s into / off
+END 0
+--- v0/sweep.txt
+build exit 0
+1
+V0 K1 C1 P0 D1.5 exit 1 |   FAIL a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out| wall: 1.49 m/s into / off
+END 0
+--- done.txt
+END 0

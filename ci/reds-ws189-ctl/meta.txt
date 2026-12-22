@@ -1,0 +1,7 @@
+job reds-ws189-ctl (from * A0 REDS)
+ref a8090904ac7c1351111d3f1a48ca218b53dd3888 (claude/reds-ws189-probe; a probe, never to land)
+start 2026-12-22T20:05:23Z; nproc 4; node v22.24.0
+ran on WORKER-8 itself (no helper can start: session limit); a watcher kills this job if MemAvailable < 1.2 GB (a landing job runs beside it)
+worktree /workspace/wt-reds-ws189-ctl; built there only, never committed
+cmd (repo root): mkdir -p ci/reds-ws189-ctl && WV=0 OUT=ci/reds-ws189-ctl/v0 KS="1" DS="1.5" bash ci/reds-ws189/ksweep.sh && WV=7 OUT=ci/reds-ws189-ctl/k2 KS="2.0" DS="1.0" bash ci/reds-ws189/ksweep.sh; echo "END 0" >> ci/reds-ws189-ctl/done.txt
+end 2026-12-22T20:07:05Z; exit 0; guard never fired

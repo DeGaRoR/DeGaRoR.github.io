@@ -1,0 +1,1 @@
+V7 K2.0 C- P0 D1.0 pid 8474 {"n":0,"fyMax":0,"at":null,"d":{"wall":{"max":0.0749,"node":[49,"WF"],"n":406},"float":{"max":12.9905,"node":[151,"HLK"],"n":1}}}
