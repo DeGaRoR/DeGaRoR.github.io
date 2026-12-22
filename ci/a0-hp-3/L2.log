@@ -1,3 +1,3 @@
-##### L2 (HEAD check) (a295de805): cd flyDiy && test "$(git rev-parse HEAD)" = "a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job (01:23:19)
+##### L2 (HEAD check) (a295de805): cd flyDiy && test "$(git rev-parse HEAD)" = "a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job (03:49:21)
 HEAD checked
-##### L2 (HEAD check) exit 0 (01:23:19)
+##### L2 (HEAD check) exit 0 (03:49:21)
