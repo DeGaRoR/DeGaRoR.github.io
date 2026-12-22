@@ -55,6 +55,10 @@ L09 DERIVED list:6 PASS (exit 0)
 L09 DERIVED list:13 PASS (exit 0)
 L09 DERIVED list:26 PASS (exit 0)
 L10 DERIVED list:12 PASS (exit 0)
-L10 DERIVED list:106 running
+L10 DERIVED list:106 FAIL (exit 1)
+    GATE DERIVED: FAIL
+        FAIL list:106 Spitfire (WIP)
+L10 DERIVED list:10 PASS (exit 0)
+L10 DERIVED list:9 running
 
-TOTALS so far: 13 PASS, 0 FAIL, 3 NO VERDICT, 0 SKIPPED
+TOTALS so far: 14 PASS, 1 FAIL, 3 NO VERDICT, 0 SKIPPED
