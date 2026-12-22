@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T05:38:01Z (UTC)
+- updated: 2026-12-22T05:43:02Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-hp-4 (landing; ref a295de805, 26 lines), at L15
-- last progress: 2026-12-22T05:38:01Z a0-labwater-cmp given to helper 6f; WATERDAMP timing flag noted
+- last progress: 2026-12-22T05:43:02Z dc3v3-m3 DONE (helper 6e), checked
 
 ## Queue (in order)
 (empty here: after a0-hp-4 this lane is free. The rest of the queue runs in parallel on the helpers, see Notes)
@@ -12,6 +12,7 @@
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
 - pl-aero3-ski WITHDRAWN at 04:31Z, not started here: * Perf Lead says ref 50391a233 is superseded and it runs elsewhere
 - reds-hp3t2-k3 (* A0 REDS, run by the helper WORKER-6b, checked here): DONE on 100397105, build b84c8a8a5702 as expected: PASS 4 / FAIL 3 / NO VERDICT 0 of 7; red: DMGFABRIC (9 rows), POD (6 'no pod' rows), STOL (1 row: floats); captures exit 0/0/0, _pod_base.json + stol_baseline.json.gz in the folder -> claude/ci-results-reds-hp3t2-k3 (49bf3636d)
+- dc3v3-m3 (A0 Integration, run by the helper WORKER-6e, checked here): DONE on b9fafbf67 (HEAD checked, built locally): PASS 3 / FAIL 1 / NO VERDICT 0 of 4; red: ENGCONFIG (7 rows: quad never wings-level on the downwind; pushpull / trimotor / four load != the saved aeroplane) -> claude/ci-results-dc3v3-m3 (c299ac442)
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
