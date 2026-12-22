@@ -1,0 +1,3 @@
+wall | node tools/_dmg_wall_check.js | exit 1 | 2026-12-22T16:43:35Z | 2026-12-22T16:56:23Z
+selftest | node tools/_dmg_wall_check.js --selftest | exit 0 | 2026-12-22T16:56:23Z | 2026-12-22T16:57:10Z
+gates | node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGSETTLE,DMGSKIN,DMGLOOK,DMGFABRIC,DMGWRECK,DMGHEAL,DMGINTEGRITY,DMGSKINGPU | exit 1 | 2026-12-22T16:57:10Z | 2026-12-22T17:18:50Z
