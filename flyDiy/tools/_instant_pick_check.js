@@ -16,9 +16,12 @@
 //  the frame the previous draw measured, by design and on both ways - the Cub's floats ticked, 0.2 mm in uCraftInv.)
 // THE COMMON STAND (23 Dec): before each way the build's own values are built whole, unpinned (the CG as the page holds it),
 // until the scene's root and the spec stand still from one build to the next (--stand-max, 8); the new way runs between the
-// two old ones, so what the order still leaves behind shows as noise. A stand that never stands still is not judged (a FAIL).
+// two old ones, so what the order still leaves behind shows as noise. A stand that never stands still is not judged (a FAIL),
+// and neither is a row whose two old ways do not reach the same spec (B against C: no common stand to judge A by, a FAIL).
 // Usage: node --max-old-space-size=8192 tools/_instant_pick_check.js [--builds cub,dc3,cessna,pc6] [--only k1,k2]
-//        [--all] [--max N] [--bvar pick|buckets] [--stand-max N]
+//        [--all] [--max N] [--bvar pick|buckets] [--stand-max N] [--part i/n]
+//   --part i/n: this process's rows only (round-robin by index of the plane's row list), for spreading one plane over
+//   several workers; it prints 'PART i/n of <plane>: k of K rows' - the K must agree and the k's add up to K.
 //   default rows: the gear's (retract, fold, the third wheel) and the stepper rows the user named (cabin windows),
 //   where the build shows them; --all: every visible pick row of the editor (--max caps it). Exit 1 on any difference.
 'use strict';
@@ -32,6 +35,8 @@ const WANT = opt('builds', 'cub,dc3,cessna,pc6').split(',');
 const SHD = require('./_shard.js');
 const ALL = argv.includes('--all'), MAX = +opt('max', 400);
 const ONLY = opt('only', null) ? opt('only').split(',') : null;
+const PART = (opt('part', '') || '').match(/^(\d+)\/(\d+)$/);
+if (opt('part', null) && !(PART && +PART[2] >= 1 && +PART[1] < +PART[2])) { console.error('bad --part ' + opt('part')); process.exit(2); }
 // --bvar pick | buckets: a bisecting knob - the 'before' way drops only the pick (a whole build, the buckets on) or only
 // the buckets (the pick, the buckets off); default both (what the gate holds)
 const BVAR = opt('bvar', 'both');
@@ -101,6 +106,8 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     const want = ONLY || (ALL ? null : DEFAULT_ROWS);
     if (want) rows = rows.filter(r => want.includes(r.k));
     rows = rows.slice(0, MAX);
+    if (PART) { const K = rows.length, pi = +PART[1], pn = +PART[2]; rows = rows.filter((r, i) => i % pn === pi);
+      log('PART ' + pi + '/' + pn + ' of ' + bk + ': ' + rows.length + ' of ' + K + ' rows'); }
     log('pick rows: ' + rows.map(r => r.k + '(' + r.kind + ')').join(' '));
     // one pick, the player's way; returns a function that picks it back. (A box is ticked as a browser ticks it: the
     // node page's click() only dispatches 'click' - tools/_page_dom.js - so the box turns and its 'change' is told here)
@@ -175,6 +182,7 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       const A = await way(r, false), C = await way(r, true);
       if (!A || !C) { log(r.k.padEnd(14) + ' (a way could not pick it)'); bad++; continue; }
       if (standMiss > miss0) { log(r.k.padEnd(14) + ' (the stand did not stand still in ' + STAND_MAX + ' builds: not judged)'); bad++; continue; }
+      if (B.h !== C.h) { log(r.k.padEnd(14) + ' (the old way did not repeat its spec: before ' + B.h + ' / ' + C.h + ', now ' + A.h + ': not judged)'); bad++; continue; }
       const a = A.F.out, b = B.F.out, c = C.F.out;
       const diffs = []; let noise = 0;
       for (let i = 0; i < Math.max(a.length, b.length); i++) {
