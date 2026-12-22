@@ -316,3 +316,16 @@ GATE STOL: PASS
 [run_gates] 3/36 jobs done · running ARCHETYPES/2 2270 s, ARCHETYPES/3 1215 s
 [run_gates] 3/36 jobs done · running ARCHETYPES/2 2300 s, ARCHETYPES/3 1245 s
 [run_gates] 3/36 jobs done · running ARCHETYPES/2 2330 s, ARCHETYPES/3 1275 s
+[run_gates] 3/36 jobs done · running ARCHETYPES/2 2360 s, ARCHETYPES/3 1305 s
+[run_gates] 3/36 jobs done · running ARCHETYPES/2 2390 s, ARCHETYPES/3 1335 s
+[run_gates] 3/36 jobs done · running ARCHETYPES/2 2420 s, ARCHETYPES/3 1365 s
+[run_gates] 3/36 jobs done · running ARCHETYPES/2 2450 s, ARCHETYPES/3 1395 s
+[run_gates] 4/36 jobs done · running ARCHETYPES/3 1425 s, COOL 26 s
+[run_gates] 5/36 jobs done · running COOL 56 s, GEN/0 11 s
+[run_gates] 5/36 jobs done · running COOL 86 s, GEN/0 41 s
+[run_gates] 5/36 jobs done · running COOL 116 s, GEN/0 71 s
+[run_gates] 5/36 jobs done · running COOL 146 s, GEN/0 101 s
+[run_gates] 5/36 jobs done · running COOL 176 s, GEN/0 132 s
+[run_gates] 5/36 jobs done · running COOL 206 s, GEN/0 162 s
+[run_gates] 5/36 jobs done · running COOL 236 s, GEN/0 192 s
+[run_gates] 6/36 jobs done · running GEN/0 222 s, GEN/1 19 s
