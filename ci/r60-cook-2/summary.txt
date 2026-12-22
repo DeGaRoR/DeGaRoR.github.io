@@ -1,0 +1,27 @@
+DONE r60-cook-2 on d2b53141a: PASS 3 / FAIL 1 / NO VERDICT 0 of 4 (FAIL: PREMCOOK; NO VERDICT: none); red on the branch only: none
+
+Gates on world/r60-cooked d2b53141a8e78bbc31188482399a8e90b1df33d2 (from each gate's own GATE line):
+  MAPBAKE        PASS   (GATE MAPBAKE: PASS, 41.8 s)
+  COMMITHYGIENE  PASS   (GATE COMMITHYGIENE: PASS, 0.8 s; "note: 2 commit(s) since origin/master (merge-base 8dec759d6)", "0 finding(s)")
+  PREMCOOK       FAIL   (GATE PREMCOOK: FAIL, 544.6 s)
+  PARKED         PASS   (GATE PARKED: PASS, 517.3 s; ran with the 6 GB heap via NODE_OPTIONS, no out-of-heap)
+
+PREMCOOK FAIL rows, word for word:
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+(PREMCOOK's section 2 "the cook is fresh" is all ok: placement code, records, placements, place cells, tallies and all 973 raster
+ cells as cooked, 0 differ. Its stderr also carried 27 lines "premises dress site:s<NN>/i1 Cannot read properties of null (reading '0')"
+ for s36 s41 s54 s56 s57 s58 s67 s68 s83; see run.log.)
+
+PARKED's own lines (all of its output):
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 387824 tris under the Cub, 377258 under the metal Cessna; geometry f1b5afaafda2201f / ac5939b6b0eab073, atlas 3141abafa3193ce5 / 3fcafdae5a6f5f23
+  281 checks
+  GATE PARKED: PASS
+  It printed no "the cook: ... STALE" line.
+
+Master comparison (PREMCOOK on master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, built, same command with --only=PREMCOOK):
+  GATE PREMCOOK: FAIL (523.3 s), FAIL row word for word:
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+  on both:            "...and the analytic ground's within PREMRASTER's tolerances" (same numbers on both)
+  only r60-cooked:    none
+  only master:        none
+  (master's stderr carried the same 27 "premises dress ... Cannot read properties of null (reading '0')" lines: 27 there.)

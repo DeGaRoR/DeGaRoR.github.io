@@ -1,0 +1,30 @@
+job: r60-cook-2 (for * World)
+RUN 1 (the branch)
+  ref: world/r60-cooked
+  SHA asked: d2b53141a8e78bbc31188482399a8e90b1df33d2
+  git rev-parse HEAD: d2b53141a8e78bbc31188482399a8e90b1df33d2
+  worktree: git worktree add --detach /workspace/wt d2b53141a8e78bbc31188482399a8e90b1df33d2
+  build (from flyDiy/): node tools/build.js   exit code 0   UTC 2026-12-22T21:08:32Z -> 2026-12-22T21:08:34Z   (not committed)
+  gates (from flyDiy/, detached with setsid nohup, alone in the container):
+    NODE_OPTIONS=--max-old-space-size=6144 node --max-old-space-size=6144 tools/run_gates.js --no-build --jobs=1 --only=MAPBAKE,PARKED,PREMCOOK,COMMITHYGIENE > run.log 2>&1
+    exit code 1   UTC 2026-12-22T21:10:15Z -> 2026-12-22T21:28:40Z
+  why NODE_OPTIONS: run_gates.js spawns each gate as spawn(process.execPath, [file, ...argv], { env: process.env }), so its own
+    --max-old-space-size does not reach the gate; NODE_OPTIONS in the env does (checked: /proc/<run_gates pid>/environ held
+    NODE_OPTIONS=--max-old-space-size=6144, inherited by the gates).
+  git status --porcelain after:
+     M flyDiy/dev.html
+     M flyDiy/index.html
+     M flyDiy/sw.js
+     M flyDiy/version.json
+RUN 2 (master, only because PREMCOOK was red)
+  SHA asked: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+  git rev-parse HEAD: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+  worktree: git worktree add --detach /workspace/wtm 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+  build (from flyDiy/): node tools/build.js   exit code 0   UTC 2026-12-22T21:29:05Z -> 2026-12-22T21:29:07Z   (not committed)
+  gates (from flyDiy/, detached):
+    NODE_OPTIONS=--max-old-space-size=6144 node --max-old-space-size=6144 tools/run_gates.js --no-build --jobs=1 --only=PREMCOOK > mrun.log 2>&1
+    exit code 1   UTC 2026-12-22T21:29:07Z -> 2026-12-22T21:37:51Z
+  git status --porcelain after:
+    (empty: the build wrote the same bytes as committed)
+nproc: 4
+node -v: v22.24.0
