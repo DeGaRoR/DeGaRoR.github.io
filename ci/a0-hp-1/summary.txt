@@ -28,6 +28,10 @@ LINE 11 exit 1, 810 s | 8 GATE lines, 2 FAIL
 LINE 12/27 start 03:17:22, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEBUGS-PAGE
 LINE 12 exit 0, 332 s | 1 GATE lines, 0 FAIL
 LINE 13/27 start 03:22:57, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CESSNAVREF,LOAD,CONTACT,ENGUNITS
+LINE 02 again after the container restart 03:34:18 exit 0 | HEAD checked (L02_after_restart.log); line 13 was cut at the restart and runs again
+HEADCHECK after the restart: git rev-parse HEAD = a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 = the job's ref
+MASTERFETCH origin/master = 28eb53644d1633992c9a4fd50a2f758dd4221a6e (2026-12-22T03:34:27Z)
+LINE 13/27 start 03:34:27, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CESSNAVREF,LOAD,CONTACT,ENGUNITS
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 04: GATE BOOT: PASS

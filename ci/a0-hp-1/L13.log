@@ -1,36 +1,35 @@
-[run_gates] 0/5 jobs done · running ENGUNITS 30 s, CESSNAVREF/0 30 s
-[run_gates] 0/5 jobs done · running ENGUNITS 60 s, CESSNAVREF/0 60 s
-[run_gates] 0/5 jobs done · running ENGUNITS 90 s, CESSNAVREF/0 90 s
-[run_gates] 0/5 jobs done · running ENGUNITS 120 s, CESSNAVREF/0 120 s
-[run_gates] 0/5 jobs done · running ENGUNITS 150 s, CESSNAVREF/0 150 s
-[run_gates] 0/5 jobs done · running ENGUNITS 180 s, CESSNAVREF/0 180 s
-[run_gates] 0/5 jobs done · running ENGUNITS 210 s, CESSNAVREF/0 210 s
-[run_gates] 0/5 jobs done · running ENGUNITS 240 s, CESSNAVREF/0 240 s
-[run_gates] 0/5 jobs done · running ENGUNITS 270 s, CESSNAVREF/0 270 s
-[run_gates] 1/5 jobs done · running ENGUNITS 300 s, CESSNAVREF/1 24 s
-[run_gates] 1/5 jobs done · running ENGUNITS 330 s, CESSNAVREF/1 54 s
-[run_gates] 1/5 jobs done · running ENGUNITS 360 s, CESSNAVREF/1 84 s
-[run_gates] 2/5 jobs done · running CESSNAVREF/1 114 s, LOAD 0 s
-[run_gates] 2/5 jobs done · running CESSNAVREF/1 144 s, LOAD 30 s
-[run_gates] 2/5 jobs done · running CESSNAVREF/1 174 s, LOAD 60 s
-[run_gates] 2/5 jobs done · running CESSNAVREF/1 204 s, LOAD 90 s
-[run_gates] 2/5 jobs done · running CESSNAVREF/1 234 s, LOAD 120 s
-[run_gates] 2/5 jobs done · running CESSNAVREF/1 264 s, LOAD 150 s
-[run_gates] 2/5 jobs done · running CESSNAVREF/1 294 s, LOAD 180 s
+[run_gates] 1/5 jobs done · running CESSNAVREF/0 30 s, CESSNAVREF/1 23 s
+[run_gates] 1/5 jobs done · running CESSNAVREF/0 60 s, CESSNAVREF/1 53 s
+[run_gates] 1/5 jobs done · running CESSNAVREF/0 90 s, CESSNAVREF/1 83 s
+[run_gates] 1/5 jobs done · running CESSNAVREF/0 120 s, CESSNAVREF/1 113 s
+[run_gates] 1/5 jobs done · running CESSNAVREF/0 150 s, CESSNAVREF/1 143 s
+[run_gates] 1/5 jobs done · running CESSNAVREF/0 180 s, CESSNAVREF/1 173 s
+[run_gates] 1/5 jobs done · running CESSNAVREF/0 210 s, CESSNAVREF/1 203 s
+[run_gates] 1/5 jobs done · running CESSNAVREF/0 240 s, CESSNAVREF/1 233 s
+[run_gates] 1/5 jobs done · running CESSNAVREF/0 270 s, CESSNAVREF/1 263 s
+[run_gates] 1/5 jobs done · running CESSNAVREF/0 300 s, CESSNAVREF/1 293 s
+[run_gates] 1/5 jobs done · running CESSNAVREF/0 330 s, CESSNAVREF/1 323 s
+[run_gates] 1/5 jobs done · running CESSNAVREF/0 360 s, CESSNAVREF/1 353 s
+[run_gates] 1/5 jobs done · running CESSNAVREF/0 390 s, CESSNAVREF/1 383 s
+[run_gates] 2/5 jobs done · running CESSNAVREF/1 413 s, LOAD 15 s
+[run_gates] 2/5 jobs done · running CESSNAVREF/1 443 s, LOAD 45 s
+[run_gates] 2/5 jobs done · running CESSNAVREF/1 473 s, LOAD 75 s
 === CESSNAVREF ===
---- shard 0/2 (276.3 s) ---
+--- shard 0/2 (405.0 s) ---
 the metal Cessna (the load door's): ok   HOME > w3              743 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 169.1 m | final 2298.9 m / 158 m, clear 11.2 m (ground) | td sink 0.47 m/s, 30.4 m/s, run 244 m, off 0.1 m | fuel 20.8 L | warnings lineup-timeout at 284.9 s
     verdicts: lineup-timeout: could not line up in 60 s — stopping to replan | replan: not lined up with a run ahead (1975 m, 6.3 m off) — planning the departure again | rotate-pull: the nose will not come up at 27.5 m/s on the stop - full back stick | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 28.8 m/s at this power — flying the approach faster | held-speed-short-field: the elevator holds 30.0 m/s on this final: the stop from it needs 336 m, 387 m of Fishing Village Strip are left past the aim and the float - landing short-field (aim 33 m in, the brakes from the touch) | slope: rolling up a 3.5 % grade - power on to the top, 125 m | slope-top: at the top of the strip
-    the build: Vs 22.45, Vs0 22.45, landing flap 0 (genTrim: lands flapless), approach trim 0.265 over the 0.18 budget; mass 887.7 kg, 276 s wall
+    the build: Vs 22.45, Vs0 22.45, landing flap 0 (genTrim: lands flapless), approach trim 0.265 over the 0.18 budget; mass 887.7 kg, 404 s wall
 CESSNAVREF [shard 0/2]: 0 failed
 GATE CESSNAVREF: PASS
 [stderr]
 SHARD 0/2: 1 of 2 heavy jobs
---- shard 1/2 (309.3 s) ---
+--- shard 1/2 (477.8 s) ---
 the C172 file build (the control): ok   HOME > w3              689 s | dep: turned 260.4 deg (U-turn), roll 322.5 m in, lift-off 274.3 m | final 1448.1 m / 131.7 m, clear 15.3 m (ground) | td sink 1.16 m/s, 24.5 m/s, run 216 m, off -1.2 m | fuel 207.9 L
     verdicts: slope: rolling up a 3.5 % grade - power on to the top, 130 m | slope-top: at the top of the strip
-    the build: Vs 26.41, Vs0 21.84, landing flap 1; mass 1069.5 kg, 309 s wall
+    the build: Vs 26.41, Vs0 21.84, landing flap 1; mass 1069.5 kg, 477 s wall
 CESSNAVREF [shard 1/2]: 0 failed
 GATE CESSNAVREF: PASS
 [stderr]
 SHARD 1/2: 1 of 2 heavy jobs
+[run_gates] 3/5 jobs done · running LOAD 105 s, CONTACT 25 s
+[run_gates] 3/5 jobs done · running LOAD 135 s, CONTACT 55 s
