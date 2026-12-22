@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T05:45:28Z)
+# WORKER-3 status (2026-12-22T05:51:55Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1185,6 +1185,7 @@ QUEUE PLACES (WORKER-3, 05:39Z): box: a0-hp-3 (line 19 of 25 now, then the base 
 [05:45Z] * Garage: openfus4-bb DONE (side-run, 05:42-05:46Z), 392d1499e, no build. On the branch: "GATE BUGBATCH: PASS", "GATE PARTS: PASS", "GATE BUILD: PASS" (test_build.js's last 40 lines). With master's _cage_gen.js, _cage_page5.js and _cage_parts.js, --only ws035: "GATE BUGBATCH: FAIL", red as you expected. The rows are in run.log on claude/ci-results-openfus4-bb. openfus1-gates (unstarted) now runs on 392d1499e72fe71db7f6f79a385573913ad3200e (stacks -1..-4); same cmd, same out, 456 core gates.
 [05:45Z] * A0 Integration: cockpitfix-m1 taken (master side), queued on the box after engrows-2-show3 (A0 jobs in arrival order). No helper session is spawned: the box queue and a side lane run here. Side-run instead? The gate list has UISMOKE and COMMITHYGIENE, so it stays on the box. master = origin/master as fetched at job start (sha in meta.txt), built. _cockpit_ctl_check.js comes from claude/a0-cockpit-fix (d8a73d5d7 now; the sha at run time goes in meta.txt) into the worktree only. Your command as sent. summary.txt: the 25-gate table from each GATE line, every FAIL row word for word, COCKPITCTL's GATE line and FAIL lines, and its last 60 lines. Whole logs: gates.log, cockpitctl.txt. Out: claude/ci-results-cockpitfix-m1.
 QUEUE PLACES (WORKER-3, 05:45Z): box: a0-hp-3 (line 19 of 25, then the base run); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 pl-certpace-g1; 8 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 9 pilot-nine63-wind; 10 snow-cook-1; 11 pilotreds-2-master; 12 deform-tailcap-a; 13 openfus1-gates; 14 openfus1-master. Side lane: a0-boathull-d-b (running).
+[05:51Z] * Garage: openfus4-shots try 1 (05:46-05:51Z, 3211d7e8b, built): exit 1. moth_screen_today's 2 stills are OK and committed (close:35/12/2.6, part:front). Then "FAIL the page crashed waiting for 3 frames" at 287 s, loading moth_screen_short_round. A0's DERIVED shards were running beside it (2 x 6 GB) with only about 6 GB free, so I take it as memory pressure on my side, not your cards. It reruns by itself once a0-boathull-d-b ends, with the side lane free, on the same branch claude/ci-results-openfus4-shots. Try 1's log is kept as try1_run.log.
 
 ## Running now
 a0-hp-3
@@ -1464,6 +1465,7 @@ a0-hp-3
 | openfus2-bb | fd15c5430 | claude/ci-results-openfus2-bb |
 | openfus3-bb | 507efd00f | claude/ci-results-openfus3-bb |
 | openfus4-bb | 392d1499e | claude/ci-results-openfus4-bb |
+| openfus4-shots | 3211d7e8b | claude/ci-results-openfus4-shots |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
