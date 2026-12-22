@@ -15,3 +15,4 @@ L08: 2026-12-22T02:58:10Z -> 2026-12-22T03:02:10Z exit 0: node tools/run_gates_l
 L09: 2026-12-22T03:02:14Z -> 2026-12-22T03:13:08Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AIDS,FLIGHTQ,WHEELSIZE,PILOTCANFLY,HOTHIGH,PREMISES,SKIS,BENCH,SOFTGROUND,TAILSKIN,WATERDAMP,STAGES,FENCES,DMGTYRE
 L10: 2026-12-22T03:13:12Z -> 2026-12-22T03:29:01Z exit 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN
 L11: 2026-12-22T03:29:05Z -> 2026-12-22T03:41:41Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,GARAGERES,LINKFLEX,JOINPARITY,COVERBOOT
+R-JOINPARITY: 2026-12-22T03:41:45Z -> 2026-12-22T03:42:18Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=JOINPARITY

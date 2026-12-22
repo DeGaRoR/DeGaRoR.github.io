@@ -100,7 +100,7 @@ counts: PASS 90 / FAIL 5 / NO VERDICT 1 / SKIP (gate's own) 0 / SKIPPED by this 
   GARAGERES        | PASS   [L11.log]
   DMGGLASS         | SKIPPED-BROWSER (launches Chromium/Playwright itself; node-only worker)
   LINKFLEX         | PASS   [L11.log]
-  JOINPARITY       | NO VERDICT (THROW (no GATE line, (exit code 1)))   [L11.log]
+  JOINPARITY       | NO VERDICT (THROW (no GATE line, (exit code 1))) ; rerun alone --jobs=1: NO VERDICT (THROW (no GATE line, (exit code 1)))   [L11.log]
   COVERBOOT        | PASS   [L11.log]
   ROCKMAP          | (not run yet, line 12)
   COVERBLOCKS      | (not run yet, line 13)
@@ -172,6 +172,10 @@ counts: PASS 90 / FAIL 5 / NO VERDICT 1 / SKIP (gate's own) 0 / SKIPPED by this 
     FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.7 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
 --- JOINPARITY: NO VERDICT (THROW (no GATE line, (exit code 1)))
+    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+--- rerun JOINPARITY: NO VERDICT (THROW (no GATE line, (exit code 1)))
     FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
     FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
     FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
