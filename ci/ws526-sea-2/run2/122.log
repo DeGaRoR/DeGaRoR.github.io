@@ -1,0 +1,2 @@
+== node tools/ap_smooth_probe.js --build builds/boatlab/pushAft.json --order SEA,w22 --calm --max 600 --json ci/ws526-sea-2/122.json   (cap 3600 s, nice 10; 21:54:18Z)
+## exit 124 after 3600 s

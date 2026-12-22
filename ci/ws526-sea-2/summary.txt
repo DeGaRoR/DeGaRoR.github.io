@@ -1,16 +1,36 @@
-IN PROGRESS (not DONE): run 1 of all five cards was cut by WORKER-5's own 900 s wall cap (timeout 900; the job set no cap; --max 600 is the sim's clock) on a loaded machine - no output, no JSON (run1_cut/). Rerunning all five with a 3600 s wall cap; results will follow on top.
+DONE - run 2 (wall cap 3600 s per card; run 1 was cut by WORKER-5's own 900 s cap, see run1_cut/)
+on master 8dec759d6 (committed core fresh), Greywater Dock SEA -> Long Lake w22 (step 0: step0_water_aerodromes.txt; w22 is WORKER-5's choice, the nearest other water aerodrome, 5398 m)
 
-Step 0 (TR.tourWorld(C, IN, fs).W.aerodromes with a water surface): step0_water_aerodromes.txt
-TR.tourWorld(C, IN, fs).W.aerodromes: 33
-WATER SEA | Greywater Dock | kind water | surface 4 | x 360.5 z -3661.0
-WATER mk_sea | Cedar Harbour Seaplane Base | kind water | surface 4 | x -3980.0 z -9420.0
-WATER cb_sea | Cabin Lake | kind water | surface 4 | x 1459.3 z -18066.5
-WATER w10 | Cove Sea | kind water | surface 4 | x 6584.6 z -18675.0
-WATER w19 | High Lake | kind water | surface 4 | x 6325.0 z -6162.6
-WATER w22 | Long Lake | kind water | surface 4 | x 3778.8 z -7838.2
-  distance SEA -> mk_sea 7212 m
-  distance SEA -> cb_sea 14447 m
-  distance SEA -> w10 16253 m
-  distance SEA -> w19 6468 m
-  distance SEA -> w22 5398 m
-Used: <dock> = SEA (Greywater Dock); <second> = w22 (Long Lake), the nearest other water aerodrome (5398 m) - WORKER-5's choice.
+card 6: airborne yes; lift-off 23.0 s at 25.5 m/s (from roll.liftT; the onG column on water reads 0/1 in the first 5 s); V at 5/10/20/40 s 6.1/10.9/22.1/35.0 m/s; max V 44.5; phases ROLL@0.0 LIFTOFF@23.0 CLIMB@33.3 ENROUTE@66.6 DOWNWIND@204.5 BASE@371.8 FINAL@589.7; stopped false, t 600
+   first sample: x,z 876.1, -3163.1; heading 224; cols: t,ph,onG,tailUp,hdg,V,alt,hP,agl,pitch,bank,vs,da,de,dr,thr,x,z,ground1500,legRem,Vc,windX,windZ
+   verdicts: ["vx-climb","terrain-react","terrain-react","terrain-react","wont-climb","leg-timeout","flare-guard","wings-level"]
+   notes: ["33 vx-climb: ground ahead above the aeroplane — climbing at Vx 30.0 m/s until clear","68 terrain-react: the ground ahead stands within 44 m of the plan on ENROUTE - climbing to 209 m (planned 208)","325 terrain-react: the ground ahead stands within 44 m of the plan on DOWNWIND - climbing to 620 m","355 terrain-react: the ground ahead stands within 44 m of the plan on DOWNWIND - climbing to 521 m","432 wont-climb: no climb left (-0.01 m/s) — accepting 539 m","590 leg-timeout: BASE took 218 s — moving to FINAL","590 flare-guard: not flaring 536 m over the aim of Long Lake (25 m at most) - the final flies on","599 wings-level: the rudder eased off: the aileron on its stop against 12 deg of bank (-2 deg of sideslip)"]
+   abort / refusal lines in the log: 0
+   ## exit 0 after 2101 s
+
+card 122: NO VERDICT - cut by the 3600 s wall cap again; no output, no JSON
+   abort / refusal lines in the log: 0
+   ## exit 124 after 3600 s
+
+card 41: airborne yes; lift-off 26.0 s at 23.4 m/s (from roll.liftT; the onG column on water reads 0/1 in the first 5 s); V at 5/10/20/40 s 5.2/8.5/17.0/29.4 m/s; max V 42.2; phases ROLL@0.0 LIFTOFF@26.1 CLIMB@35.9 ENROUTE@78.2 DOWNWIND@303.7 BASE@427.9 FINAL@454.1; stopped false, t 600
+   first sample: x,z 875.9, -3163.4; heading 224; cols: t,ph,onG,tailUp,hdg,V,alt,hP,agl,pitch,bank,vs,da,de,dr,thr,x,z,ground1500,legRem,Vc,windX,windZ
+   verdicts: ["vx-climb","terrain-react","terrain-react","terrain-react","terrain-react","slip","flare-guard","wings-level"]
+   notes: ["36 vx-climb: ground ahead above the aeroplane — climbing at Vx 25.5 m/s until clear","78 terrain-react: the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 207 m (planned 200)","216 terrain-react: the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 637 m (planned 636)","362 terrain-react: the ground ahead stands within 40 m of the plan on DOWNWIND - climbing to 633 m","428 terrain-react: the ground ahead stands within 40 m of the plan on BASE - climbing to 411 m","454 slip: high on the final (71 m over the slope at idle) — slipping it down","474 flare-guard: not flaring 276 m over the aim of Long Lake (25 m at most) - the final flies on","475 wings-level: the rudder eased off: the aileron on its stop against 25 deg of bank (2 deg of sideslip)"]
+   abort / refusal lines in the log: 0
+   ## exit 0 after 2293 s
+
+card 25: airborne yes; lift-off 22.4 s at 21.3 m/s (from roll.liftT; the onG column on water reads 0/1 in the first 5 s); V at 5/10/20/40 s 5.5/9.4/18.1/26.2 m/s; max V 37.9; phases ROLL@0.0 LIFTOFF@22.5 CLIMB@33.9 ENROUTE@76.7 DOWNWIND@258.9 BASE@389.4 FINAL@416.2 FLARE@571.7 ROLLOUT@578.9; stopped false, t 600
+   first sample: x,z 875.3, -3163.9; heading 224; cols: t,ph,onG,tailUp,hdg,V,alt,hP,agl,pitch,bank,vs,da,de,dr,thr,x,z,ground1500,legRem,Vc,windX,windZ
+   verdicts: ["vx-climb","no-straight-in","terrain-react","terrain-react","terrain-react","descent-hold"]
+   notes: ["36 vx-climb: ground ahead above the aeroplane — climbing at Vx 24.6 m/s until clear","77 no-straight-in: the ground before Long Lake holds the straight-in 153 m over the circuit at the final's start - joining the circuit to come down","80 terrain-react: the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 203 m (planned 202)","272 terrain-react: the ground ahead stands within 40 m of the plan on DOWNWIND - climbing to 616 m","324 terrain-react: the ground ahead stands within 40 m of the plan on DOWNWIND - climbing to 590 m","416 descent-hold: 244 m over the slope 2263 m from the aim - circling down to 223 m before the final"]
+   abort / refusal lines in the log: 0
+   ## exit 0 after 599 s
+
+card 117: airborne NO; lift-off - (from roll.liftT; the onG column on water reads 0/1 in the first 5 s); V at 5/10/20/40 s 3.4/3.4/3.4/3.4 m/s; max V 3.4; phases ROLL@0.0 ABORT@40.0 STOPPED@52.9; stopped false, t 600
+   first sample: x,z 875.9, -3163.3; heading 224; cols: t,ph,onG,tailUp,hdg,V,alt,hP,agl,pitch,bank,vs,da,de,dr,thr,x,z,ground1500,legRem,Vc,windX,windZ
+   verdicts: ["rejected-takeoff"]
+   notes: ["40 rejected-takeoff: stuck on the hump at V=3.4 (0.00 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)"]
+   abort / refusal lines in the log: 1
+   ## exit 0 after 1506 s
+
+Lift-off is the probe's own roll.liftT (and its LIFTOFF phase); on water the onG column reads 0 at some samples from the start, so it cannot mark lift-off. V is the 0.1 s row at or before each time. The probe's verdicts/notes per card are printed as it wrote them.
