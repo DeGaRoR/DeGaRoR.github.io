@@ -1,5 +1,6 @@
 DONE 2026-12-22T09:49:30Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
-GARAGEBUGS PASS
+GARAGEBUGS PASS   (from its own GATE line; e91248dec = claude/ready/card-contract-1, built uncommitted)
+  Note: run_gates runs GARAGEBUGS with argv --only=node (its run_gates row), so its page half (tools/plane_shot.js, the real garage in headless Chromium) does not run - the same scope as the master run in cc-m. No Chromium was seen on this machine during the run.
 
 TOTALS: 1 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED (of 1)
 
