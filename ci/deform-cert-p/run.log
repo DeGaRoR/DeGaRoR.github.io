@@ -243,3 +243,8 @@ core /tmp/core_base.js PHYSICS_V 11 GEN_CERT_V 7, 135 builds
 52: ERROR ENOENT: no such file or directory, open '/workspace/wt/deform-cert-p/flyDiy/builds/cessna172r_floats_2026-11-08.json'
 48 (Piper Cub, J-3 chord): unsolved 0, held 0, over 1e6 N 0/404, largest 14 kN, 16.8 s
 49 (PA-18 floats, PA-18 chord): unsolved 0, held 0, over 1e6 N 0/486, largest 27 kN, 26.6 s
+85 (Archaeopteryx-alike): unsolved 0, held 0, over 1e6 N 0/713, largest 26 kN, 72.2 s
+90 (Jodel D112, the D.112 wing (jodel_geo)): unsolved 0, held 0, over 1e6 N 0/502, largest 20 kN, 28.5 s
+92 (Test copy: Cub with the heads out (GATE COOL)): unsolved 0, held 0, over 1e6 N 0/380, largest 13 kN, 13.8 s
+93 (Test copy: Carbon Cub SS with the pod (GATE SKIS)): unsolved 0, held 0, over 1e6 N 0/417, largest 18 kN, 19.8 s
+94 (Test copy: Carbon Cub SS on skis (GATE SKIS)): unsolved 0, held 0, over 1e6 N 0/395, largest 18 kN, 22.3 s
