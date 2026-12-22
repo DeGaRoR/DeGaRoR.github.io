@@ -1,0 +1,131 @@
+=== PACKINPUTS ===
+GATE PACKINPUTS: PASS
+=== GLLOSS ===
+GATE GLLOSS
+  ok   1a no loss: the header says nothing of one
+  ok   1b the loss is an event with its time, the canvas, where, the preset and the browser's reason ([61234,"contextlost",null,"c, flight, retro, GPU reset"])
+  ok   1c the event and the header are in the store at once, not at its next 5 s
+  ok   1d the restore too; the header holds both, with the clock time
+  ok   1e after the reload the new session's header names the loss of the session before
+  ok   1f and the session after that one no longer does
+  ok   1g a loss in the garage says so; no reason given: none written
+  ok   1h the recorder off (?rec=0): no listener
+  ok   1i analyze_log.js on the saved log: the loss and the restore with their times, the session before, and 0 on a clean log
+  ok   2a no loss: no message
+  ok   2b a loss in flight: the message, the flight paused, the draw held (pause, draw held, focus Reload the game)
+  ok   2c the context given back: the message STAYS, still paused, still not drawn
+  ok   2d one button, "Reload the game": the work saved, then the reload (saved, reload)
+  ok   2e the lighter preset is one step down (retro -> 1 laptop), the address kept (saved, to http://localhost/flyDiy/index.html?world=jolene&gfx=potato)
+  ok   2f the player had paused: the pause is not pressed off
+  ok   2g a custom mix steps down from the preset it was built on
+  ok   2h the lightest preset: the one button alone
+  ok   2i the hangar: the aeroplane is kept, no flight spoken of; it stays too
+  ok   2j the phone's garage, made whole by studio.js: the message goes with the restore, as before
+  ok   2k the phone with a world built: it stays
+  ok   2l a rig: no message, nothing held (page_rig.js fails the run itself)
+  ok   2m the negative control: with the old restore line the message goes away over the broken world
+  ok   2n never given back: the button works from the loss alone
+  ok   2s the message stands over every layer of the game (Tim's band is 2147482500)
+  ok   2o lost while the world loads: the message, no flight spoken of, and the flight that begins under it is paused once
+  ok   2p lost again soon after the reload: the lighter preset is the button, "reload as it is" the link; twice on ONE page is not that
+  ok   2q again on the lightest: no lighter one promised
+  ok   2r a loss 16 minutes ago is not "again"
+  ok   2t "save the log" saves this session's log and reloads nothing; a refused save is said
+  ok   3a the tutorial's guard lets a click on the message through
+  ok   3b it still holds a click outside the step, and lets the step's own through
+  ok   3c the negative control: without the line the click is held
+GATE GLLOSS: PASS
+=== ASSETS ===
+1851 images under media/ (10 in assets/, not gated), census 24640 ms
+  FLAT      0 (allowed 0)
+  DUPES     0 groups, 0 redundant files (allowed 0 / 0)
+  HUGE      0 over 4096 px (allowed 0)
+  JPGNOR    167 JPEG normal maps (allowed 167)
+  MATS      170 'new THREE.*Material' sites in 34 files (allowed 172 in 34)
+  WRITERS   writeMedia folds; write_media folds
+  note: mats can tighten (run --baseline): src/viewer/pattern_vis.js 2/3, src/viewer/rock_map.js 1/2
+  (25.0 s)
+GATE ASSETS: PASS
+[run_gates] 6/11 jobs done · running KITHOST 19 s, CITYHOST 5 s
+=== COMMITHYGIENE ===
+note: 20 commit(s) since origin/master (merge-base 8dec759d6)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BLDLIGHT ===
+WARN 1 (WS-150, 1 Dec 2026, the user to rule: QUESTIONS-FOR-USER-2026-12-01 q10): 24 bags under 2 % - HOUSE_GEN|shore cabin|deck 0.57 %; HOUSE_GEN|modern dark|metal 0.58 %; HOUSE_GEN|lighthouse|metal 0.58 %; HOUSE_GEN|lighthouse octagon|metal 0.58 %; HOUSE_GEN|school|metal 0.58 %; HOUSE_GEN|police|metal 0.58 %; HOUSE_GEN|bear tours|deck 0.57 %; HOUSE_GEN|vet clinic|metal 0.59 %; HOUSE_GEN|garage|deck 0.57 %; HOUSE_GEN|woodshed|deck 0.57 %; HOUSE_GEN|saltbox farmhouse|deck 0.57 %; HOUSE_GEN|gambrel barn|siding 0.86 %; HOUSE_GEN|gambrel barn|deck 0.57 %; HOUSE_GEN|gambrel barn|siding2 0.86 %; HOUSE_GEN|gambrel barn|siding3 0.86 %; HOUSE_GEN|control tower|metal 0.58 %; HOUSE_GEN|flight service|metal 0.58 %; HOUSE_GEN|tram top station|deck 0.57 %; HOUSE_GEN|tram base station|deck 0.57 %; HOUSE_GEN|log cabin|deck 0.57 %; SHED_GEN|wood shed|siding 0.57 %; SHED_GEN|tool shed|siding 0.57 %; SHED_GEN|trapper cabin|siding 0.57 %; SHED_GEN|lean-to|siding 0.57 %
+  1: 1747 bags estimated; the darkest 0.57 % (HOUSE_GEN shore cabin deck)
+  2: meteo 96 % snow
+  2: HOME 0 % snow
+130 checks
+GATE BLDLIGHT: PASS
+=== TARR ===
+86/86 checks
+GATE TARR: PASS
+=== BC7 ===
+ok   2 1024 flat blocks: at most 1 level(s) off
+  ok   3 smooth ramps: 0.64 levels off on average, 3 at most
+  ok   4 painted boards: 48.2 dB, no alpha lost
+  ok   1 the blocks read back, 3072 of mode 6
+  ok   5 8 mips to 1 x 1, each the average of the one above (0 off)
+  ok   7 packed three times over (2, 4 and 3 maps in another order): the whole stack each time, 4 layers compressed for 4 maps
+  ok   8 the timer fires mid-pack: the stack whole, byte for byte, 3 layers kept after; the old call on the emptied map: Cannot read properties of undefined (reading 'map'); packOff snapshots before the worker and joins with it: true
+  ok   6 the worker's own source packs 5 mips of 3 layers, in their order, the normals raw
+GATE BC7: PASS
+=== KITHOST ===
+the kit: 33 archetypes, 496 records (32.7 s)
+  D 1984 corners on the terrain, worst 0.53 cm (250 mirrored, 281 stretched records)
+  F REPORT: 139 of 427 kit houses wear exactly their unique house's texture sets and paint; the sets that differ (C3a's 48 finish sets): trimSet 140, roofSet 188, deckSet 142, floorSet 171, wallSet 128, postSet 118, stoneSet 63
+  G the full table: batch 2 meshes / 531 instances; instanced 312 meshes; 312 geometries, 1196350 vertices, 35.7 MB of vertex + index data, 489 looks, built in 713 ms
+  64/64 checks, 34.6 s
+GATE KITHOST: PASS
+=== CITYHOST ===
+A the ring: 3000 items, 4000 frames, 1520 rebuilds, 99 items looked at a rebuild
+  the world: 33 archetypes, 496 kit table records; the cities: the fixture (13 cells, 496 kit rows, 992 props, 1101 KB raw, 5.88 x 20.66 km); the pack metlakatla v2 (13 cells, 439 kit rows, 3760 props, 1455 KB raw, 3.05 x 1.32 km) (1.2 s)
+  B the kit ring: 7380 frames; the full walk visits 496 houses a frame, the ring 0 from 4 km
+  C the census [the fixture]: 27 Object3Ds for 496 kit rows and 992 props in 13 cells (bound 86); far draws 13, far triangles 4960; built in 611 ms
+  D the visits [the fixture]: 682 far frames, 0 rows / props and 0 cells visited
+  F the switch [the fixture]: 7380 frames, 84 cell switches, up to 10 near cells and 17685 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the fixture]: toward 291 of 514 props, 11202 of 14422 lots, away 102 of 514 props, 4214 of 14422 lots, away, low 13 of 514 props, 4214 of 14422 lots, toward, low 16 of 514 props, 11594 of 14422 lots, toward again 291 of 514 props, 11594 of 14422 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the fixture]: 27650 rows (26705 fence pieces, 91 old stretches, 854 worn grounds), 8 instanced meshes, up to 17246 rows drawn near (lotFar 400 m), 0 far
+  C the census [the pack metlakatla v2]: 149 Object3Ds for 439 kit rows and 3760 props in 13 cells (bound 378); far draws 13, far triangles 6424; built in 697 ms
+  D the visits [the pack metlakatla v2]: 1489 far frames, 0 rows / props and 0 cells visited
+  F the switch [the pack metlakatla v2]: 5098 frames, 96 cell switches, up to 13 near cells and 33210 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the pack metlakatla v2]: toward 1635 of 2756 props, 22456 of 28061 lots, away 476 of 2756 props, 11042 of 28061 lots, away, low 69 of 2756 props, 11042 of 28061 lots, toward, low 66 of 2756 props, 23297 of 28061 lots, toward again 1635 of 2756 props, 23297 of 28061 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the pack metlakatla v2]: 36032 rows (29498 fence pieces, 2031 old stretches, 4503 worn grounds), 27 instanced meshes, up to 32771 rows drawn near (lotFar 400 m), 0 far
+  E allocation, bytes a tick over 20 000 ticks: the fixture far 0.11 / near 0.08, the pack metlakatla v2 far 0.12 / near 0.08; kit ring far 0.08, ring idle 0.08
+  101 checks (18.0 s)
+GATE CITYHOST: PASS
+[run_gates] 10/11 jobs done · running METKIT 14 s
+[run_gates] 10/11 jobs done · running METKIT 44 s
+=== METKIT ===
+composed with the town (17.9 s)
+  A 381 kit plots of 381 sown; the village 46 plots, 195 site items unique (17.9 s)
+  B/C 381 lots generated in 20.0 s (52.5 ms a lot, the dressing included); kept 3236 of the plans' 414757 triangles
+  B REPORT: the sample's unique houses carry 19 wall lamps / porch lights (0.4 a house); a kit lot none (the kit house's windows glow by its lights byte)
+  D the harbour's water 0; 12 water plots: 10 jetties (the other stairs land on the beach), 10 piers | REPORT the unique path's tide (world.waterH(0, 0)): -Infinity - kept for every place but Metlakatla
+  F 58 outbuildings in the table for Metlakatla: {"outhouse":12,"storage shed":42,"garage":4} (49.4 s)
+  G the host: 439 instances, 307 geometries, 36.8 MB, 433 looks, built in 671 ms; the obstacles: 429972 lod-1 triangles rasterised in 537 ms, 47029 cells of 1 m (50.8 s)
+  45 checks, 50.9 s
+GATE METKIT: PASS
+=== BUILT ===
+fresh build 478659b179df (496 named inputs) in /tmp/flydiy-built-fIWpN6
+  the working tree's outputs = the fresh build (7 files)
+  HEAD bc6551fe3b's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+PACKINPUTS PASS     0.0 s
+GLLOSS    PASS     0.1 s
+ASSETS    PASS    25.0 s
+COMMITHYGIENE PASS     2.5 s
+BLDLIGHT  PASS     9.4 s
+TARR      PASS     1.6 s
+BC7       PASS     0.2 s
+KITHOST   PASS    34.6 s
+CITYHOST  PASS    28.1 s
+METKIT    PASS    51.0 s
+BUILT     PASS     2.5 s
+total            155.0 s
+wall              97.1 s  (jobs 2)
+
+BATTERY: PASS
