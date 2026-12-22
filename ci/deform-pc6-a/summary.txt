@@ -1,7 +1,10 @@
-RUNNING (partial log)
+DONE 2026-12-22T03:25:02Z: command exit 0. Sections (### lines) of deform-pc6-a.log:
 ### CERT tree
 ### CERT aero
 ### CERT bundle
 ### CERT h177
 ### TURN tree
 ### TURN aero
+### command exit 0
+
+No gates in this job (probe scripts): no PASS/FAIL verdicts.

@@ -248,3 +248,9 @@
 == tigermoth_2026-10.json mass 768 kg, certified in 31 s, largest certified pull 13 kN
  side -1: rolling 1.90 m/s, turned 144 deg | worst push/limit #672 AXLEL-S1BL 2.7/8.7 kN=0.31, #671 AXLEL-S0BL 1.5/8.1 kN=0.18, #678 AXLER-S0TR 2.2/12.1 kN=0.18 | real: bent 0 broken 0 set 0.00 %
  side 1: rolling 1.90 m/s, turned 107 deg | worst push/limit #675 AXLER-S1BR 2.8/8.7 kN=0.32, #674 AXLER-S0BR 1.6/8.1 kN=0.20, #673 AXLEL-S0BR 1.1/5.8 kN=0.19 | real: bent 0 broken 0 set 0.00 %
+== camel_2026-10.json mass 729 kg, certified in 32 s, largest certified pull 52 kN
+ side -1: rolling 1.89 m/s, turned 71 deg | worst push/limit #652 AXLER-S0TR 2.0/11.0 kN=0.18, #646 AXLEL-S1BL 2.2/12.4 kN=0.18, #648 AXLER-S0BR 2.0/11.3 kN=0.18 | real: bent 0 broken 0 set 0.00 %
+ side 1: rolling 1.89 m/s, turned 179 deg | worst push/limit #649 AXLER-S1BR 2.3/12.4 kN=0.18, #653 TW-TPB 0.4/2.3 kN=0.18, #656 TW-TPT 0.5/2.8 kN=0.17 | real: bent 0 broken 0 set 0.00 %
+== dc3_2026-10.json mass 9856 kg, certified in 32 s, largest certified pull 769 kN
+ side -1: rolling 1.86 m/s, turned 5 deg | worst push/limit #616 TW-S9BL 20.2/31.8 kN=0.63, #608 AXLEL-S3BL 44.1/95.5 kN=0.46, #618 TW-TPT 55.9/161.9 kN=0.35 | real: bent 0 broken 0 set 0.00 %
+ side 1: rolling 1.86 m/s, turned -6 deg | worst push/limit #617 TW-S9BR 19.7/31.8 kN=0.62, #611 AXLER-S3BR 43.6/95.5 kN=0.46, #618 TW-TPT 53.1/161.9 kN=0.33 | real: bent 0 broken 0 set 0.00 %
