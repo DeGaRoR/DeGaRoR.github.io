@@ -1,3 +1,4 @@
+width-c7-2 DONE 2026-12-22T01:09:43Z: 15 gates on both lines, --jobs=2 --verbose, run as built (no build). A (claude/a0-width-c7 f621667b1, committed build bc800060d5a4) 11 PASS / 4 FAIL / 0 NO VERDICT; B (master 28eb53644) 11 PASS / 4 FAIL / 0 NO VERDICT. The same 4 gates are red on both (ARCHETYPES FAIL (3)+(1) in shards 2-3, DESIGNCHECK, ENGCONFIG, ENGTORQUE FAIL (2)) and all 14 FAIL rows are word for word on both: only A 0, only B 0. Nothing red on A that is not red on master. HEADs checked: A f621667b1 MATCH, B 28eb53644 MATCH.
 job width-c7-2 @ f621667b1b8626ac6c4bda5374baf40f68a6834e — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
