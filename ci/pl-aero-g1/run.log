@@ -4680,4 +4680,65 @@ GATE TAKEOFF: FAIL
 [run_gates] 398/507 jobs done · running PREMRASTER 440 s, OBSTACLE 133 s
 [run_gates] 398/507 jobs done · running PREMRASTER 470 s, OBSTACLE 163 s
 [run_gates] 398/507 jobs done · running PREMRASTER 500 s, OBSTACLE 193 s
+[run_gates] 399/507 jobs done · running PREMRASTER 530 s, HYDRODYN 13 s
+[run_gates] 399/507 jobs done · running PREMRASTER 560 s, HYDRODYN 43 s
+[run_gates] 399/507 jobs done · running PREMRASTER 590 s, HYDRODYN 73 s
+[run_gates] 399/507 jobs done · running PREMRASTER 620 s, HYDRODYN 103 s
+[run_gates] 400/507 jobs done · running HYDRODYN 133 s, WATER 3 s
+[run_gates] 402/507 jobs done · running HYDRODYN 163 s, WETFX 5 s
+[run_gates] 402/507 jobs done · running HYDRODYN 193 s, WETFX 35 s
+[run_gates] 403/507 jobs done · running HYDRODYN 223 s, PAVEMENT 14 s
+[run_gates] 403/507 jobs done · running HYDRODYN 253 s, PAVEMENT 44 s
+[run_gates] 408/507 jobs done · running GAMEPREM 2 s, WS156 0 s
+[run_gates] 411/507 jobs done · running GAMEPREM 32 s, CONTRACTS 25 s
+[run_gates] 417/507 jobs done · running CONTRACTS 55 s, ECON 19 s
+[run_gates] 418/507 jobs done · running ECON 49 s, PRICE 17 s
+[run_gates] 425/507 jobs done · running DERELICT 4 s, ENERGY 0 s
+[run_gates] 426/507 jobs done · running ENERGY 30 s, TANKMOUNT 22 s
+[run_gates] 427/507 jobs done · running TANKMOUNT 52 s, RPM 1 s
+[run_gates] 429/507 jobs done · running TANKMOUNT 82 s, DASH 6 s
+[run_gates] 429/507 jobs done · running TANKMOUNT 112 s, DASH 36 s
+[run_gates] 429/507 jobs done · running TANKMOUNT 142 s, DASH 66 s
+[run_gates] 429/507 jobs done · running TANKMOUNT 172 s, DASH 96 s
+[run_gates] 429/507 jobs done · running TANKMOUNT 202 s, DASH 126 s
+[run_gates] 429/507 jobs done · running TANKMOUNT 232 s, DASH 156 s
+[run_gates] 429/507 jobs done · running TANKMOUNT 262 s, DASH 186 s
+[run_gates] 431/507 jobs done · running TANKMOUNT 292 s, WORLD 15 s
+[run_gates] 431/507 jobs done · running TANKMOUNT 322 s, WORLD 45 s
+[run_gates] 432/507 jobs done · running TANKMOUNT 352 s, HYDRO 14 s
+[run_gates] 434/507 jobs done · running TANKMOUNT 382 s, SETTLE 13 s
+[run_gates] 438/507 jobs done · running TANKMOUNT 412 s, PLANELISTS 3 s
+[run_gates] 451/507 jobs done · running TANKMOUNT 442 s, PLANEFICHE 2 s
+[run_gates] 451/507 jobs done · running TANKMOUNT 472 s, PLANEFICHE 32 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 503 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 533 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 563 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 593 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 623 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 653 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 683 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 713 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 743 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 773 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 803 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 833 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 863 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 893 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 923 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 953 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 983 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 1013 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 1043 s
+[run_gates] 454/507 jobs done · running TANKMOUNT 1073 s
+[run_gates] 455/507 jobs done · running DMGGEAR 2 s
+[run_gates] 455/507 jobs done · running DMGGEAR 32 s
+[run_gates] 455/507 jobs done · running DMGGEAR 62 s
+[run_gates] 455/507 jobs done · running DMGGEAR 92 s
+[run_gates] 455/507 jobs done · running DMGGEAR 122 s
+[run_gates] 455/507 jobs done · running DMGGEAR 152 s
+[run_gates] 455/507 jobs done · running DMGGEAR 182 s
+[run_gates] 455/507 jobs done · running DMGGEAR 212 s
+[run_gates] 455/507 jobs done · running DMGGEAR 242 s
+[run_gates] 455/507 jobs done · running DMGGEAR 272 s
+[run_gates] 455/507 jobs done · running DMGGEAR 302 s
 
