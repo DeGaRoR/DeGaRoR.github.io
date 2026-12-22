@@ -289,6 +289,17 @@ const COWL_ROWS = [
     { k: 'scoopLipH', label: 'lip height', lo: 0.002, hi: 0.05, step: 0.001, when: 'P.scoopOn>0' },
     { k: 'scoopLipDepth', label: 'lip roll depth', lo: 0, hi: 0.15, step: 0.002, when: 'P.scoopOn>0' },
     { k: 'scoopDuct', label: 'duct length inside', lo: 0, hi: 0.3, step: 0.005, when: 'P.scoopOn>0' },
+    // WS-518 (the user 22 Dec: "we need to be able to move them on the side"): THE SIDE PAIR - today's scoop's shape, a
+    // mirrored pair round the cowl. Every row ABSENT at its default (no saved build gains a key): off; as the chin
+    // scoop's facing; at the flanks; its station (the chin scoop's, followed while absent); a sixth of its height in the
+    // skin (the two-thirds-out rule the chin scoop rides by); the chin scoop's size
+    { k: 'scoop2On', label: 'side scoops (a mirrored pair)', lo: 0, hi: 1, step: 1 },
+    { k: 'scoop2Rev', label: 'side scoops: mouths face', lo: 0, hi: 2, step: 1, names: ['as the chin scoop', 'the propeller', 'the firewall (a pusher: into the air)'], when: 'P.scoop2On>0' },
+    { k: 'scoop2Az', label: 'side scoops: up / down round the cowl (90 = the flanks)', lo: 20, hi: 160, step: 1, when: 'P.scoop2On>0' },
+    { k: 'scoop2Z', label: 'side scoops: fore / aft, the mouth (lid end → firewall)', lo: 0, hi: 1, step: 0.01, when: 'P.scoop2On>0' },
+    { k: 'scoop2Depth', label: 'side scoops: sunk into the skin (share of the height)', lo: 0, hi: 0.6, step: 0.01, when: 'P.scoop2On>0' },
+    { k: 'scoop2K', label: 'side scoops: size (× the chin scoop)', lo: 0.3, hi: 1.5, step: 0.01, when: 'P.scoop2On>0' },
+    { k: 'scoop2L', label: 'side scoops: length (× the chin scoop)', lo: 0.2, hi: 1.5, step: 0.01, when: 'P.scoop2On>0' },
   ] },
   // ---- Panel joint ----
   { id: 'g_seam', name: 'Panel joint', rows: [
