@@ -91,3 +91,9 @@ GATE STOL: PASS
 [run_gates] 4/34 jobs done · running GEN/0 508 s, GEN/1 21 s
 [run_gates] 4/34 jobs done · running GEN/0 538 s, GEN/1 51 s
 [run_gates] 4/34 jobs done · running GEN/0 568 s, GEN/1 81 s
+[run_gates] 4/34 jobs done · running GEN/0 598 s, GEN/1 111 s
+[run_gates] 4/34 jobs done · running GEN/0 628 s, GEN/1 141 s
+[run_gates] 5/34 jobs done · running GEN/1 171 s, GEN/2 21 s
+[run_gates] 5/34 jobs done · running GEN/1 201 s, GEN/2 51 s
+[run_gates] 5/34 jobs done · running GEN/1 231 s, GEN/2 81 s
+[run_gates] 5/34 jobs done · running GEN/1 261 s, GEN/2 111 s
