@@ -227,3 +227,11 @@
  side -1: rolling 1.86 m/s, turned 5 deg | worst push/limit #616 TW-S9BL 20.2/31.8 kN=0.63, #608 AXLEL-S3BL 44.1/95.5 kN=0.46, #618 TW-TPT 55.9/161.9 kN=0.35 | real: bent 0 broken 0 set 0.00 %
  side 1: rolling 1.86 m/s, turned -6 deg | worst push/limit #617 TW-S9BR 19.7/31.8 kN=0.62, #611 AXLER-S3BR 43.6/95.5 kN=0.46, #618 TW-TPT 53.1/161.9 kN=0.33 | real: bent 0 broken 0 set 0.00 %
 ### TURN aero
+== pc6_drafting_2026-11-11.json mass 1692 kg, certified in 28 s, largest certified pull 9040905 kN IMPOSSIBLE
+ side -1: rolling 1.80 m/s, turned -166 deg | worst push/limit #497 AXLEL-S1BL 7.9/4.9 kN=1.60, #499 AXLER-S0BR 3.9/20.6 kN=0.19, #503 AXLER-S0TR 8.4/47.3 kN=0.18 | real: bent 1 broken 0 set 7.03 %
+ side 1: rolling 1.80 m/s, turned 117 deg | worst push/limit #500 AXLER-S1BR 7.9/4.9 kN=1.61, #496 AXLEL-S0BL 3.8/20.6 kN=0.18, #498 AXLEL-S0BR 1.4/8.1 kN=0.17 | real: bent 1 broken 0 set 4.79 %
+== cub_2026-09-20_corrected.json mass 477 kg, certified in 17 s, largest certified pull 14 kN
+ side -1: rolling 1.80 m/s, turned 179 deg | worst push/limit #382 AXLEL-S1BL 1.8/4.6 kN=0.40, #381 AXLEL-S0BL 0.7/2.9 kN=0.26, #384 AXLER-S0BR 0.7/2.9 kN=0.23 | real: bent 0 broken 0 set 0.00 %
+ side 1: rolling 1.80 m/s, turned 140 deg | worst push/limit #385 AXLER-S1BR 1.8/4.6 kN=0.40, #384 AXLER-S0BR 0.8/2.9 kN=0.28, #388 AXLER-S0TR 1.9/7.8 kN=0.24 | real: bent 0 broken 0 set 0.00 %
+== jodel_2026-09-20_corrected.json mass 470 kg, certified in 27 s, largest certified pull 20 kN
+ side -1: rolling 1.94 m/s, turned -153 deg | worst push/limit #480 AXLEL-S1BL 1.5/4.4 kN=0.34, #482 AXLER-S0BR 1.1/6.9 kN=0.16, #479 AXLEL-S0BL 1.1/6.9 kN=0.15 | real: bent 0 broken 0 set 0.00 %
