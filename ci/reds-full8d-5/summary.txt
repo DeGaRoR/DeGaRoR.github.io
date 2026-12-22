@@ -213,7 +213,9 @@ ARCHETYPES       FAIL       line 11
     | GATE ARCHETYPES: FAIL (1)
 TUTORFLY         PASS       line 11
     GATE TUTORFLY: PASS
-line 12: running (not counted yet)
+WS087            PASS       line 12
+    GATE WS087: PASS
+line 13: running (not counted yet)
 
-gate rows so far: PASS 67 / FAIL 12 / NO VERDICT 0 / SKIP 0
+gate rows so far: PASS 68 / FAIL 12 / NO VERDICT 0 / SKIP 0
 DERIVED planes: PASS 0 / FAIL 0 / NO VERDICT 0
