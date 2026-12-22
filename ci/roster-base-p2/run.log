@@ -156,3 +156,32 @@ cf7cf60ce047
 [run_gates] 13/43 jobs done · running FLEX/2 175 s, LINEUP 148 s
 [run_gates] 13/43 jobs done · running FLEX/2 205 s, LINEUP 178 s
 [run_gates] 13/43 jobs done · running FLEX/2 235 s, LINEUP 208 s
+[run_gates] 13/43 jobs done · running FLEX/2 265 s, LINEUP 238 s
+[run_gates] 14/43 jobs done · running LINEUP 268 s, LOAD 14 s
+[run_gates] 14/43 jobs done · running LINEUP 299 s, LOAD 44 s
+[run_gates] 14/43 jobs done · running LINEUP 329 s, LOAD 74 s
+[run_gates] 14/43 jobs done · running LINEUP 359 s, LOAD 104 s
+[run_gates] 14/43 jobs done · running LINEUP 389 s, LOAD 135 s
+[run_gates] 14/43 jobs done · running LINEUP 419 s, LOAD 165 s
+[run_gates] 14/43 jobs done · running LINEUP 449 s, LOAD 195 s
+[run_gates] 14/43 jobs done · running LINEUP 479 s, LOAD 225 s
+[run_gates] 14/43 jobs done · running LINEUP 509 s, LOAD 255 s
+=== LINEUP ===
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+GATE LINEUP: FAIL (6)
+(exit code 1)
+[run_gates] 15/43 jobs done · running LOAD 285 s, GPSFACE 8 s
+[run_gates] 15/43 jobs done · running LOAD 315 s, GPSFACE 38 s
+[run_gates] 15/43 jobs done · running LOAD 345 s, GPSFACE 68 s
+[run_gates] 15/43 jobs done · running LOAD 375 s, GPSFACE 98 s
+[run_gates] 15/43 jobs done · running LOAD 405 s, GPSFACE 128 s
+[run_gates] 15/43 jobs done · running LOAD 435 s, GPSFACE 158 s
+[run_gates] 15/43 jobs done · running LOAD 465 s, GPSFACE 188 s
+[run_gates] 15/43 jobs done · running LOAD 495 s, GPSFACE 218 s
+[run_gates] 15/43 jobs done · running LOAD 525 s, GPSFACE 248 s
+[run_gates] 15/43 jobs done · running LOAD 555 s, GPSFACE 278 s
