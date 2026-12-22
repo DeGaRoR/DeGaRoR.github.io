@@ -3,3 +3,6 @@ ref 020e66c754db6fe5f66d9e4d478bb0eed3abaff5 (claude/perf-editlocal-proof-b3 (= 
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-22T22:54:42Z
 NOTE: EXPECTED by the sender: GATE INSTANTPICK: FAIL (exit 1 is this proof's pass condition).
+S1-fetch: 2026-12-22T22:54:46Z -> 2026-12-22T22:55:03Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 020e66c754db6fe5f66d9e4d478bb0eed3abaff5 && (git worktree remove --force /workspace/wt-pl-edit-pb3 2>/dev/null; git worktree add -q --detach /workspace/wt-pl-edit-pb3 020e66c754db6fe5f66d9e4d478bb0eed3abaff5)
+S2-head: 2026-12-22T22:55:03Z -> 2026-12-22T22:55:03Z exit 0: test "$(git rev-parse HEAD)" = "020e66c754db6fe5f66d9e4d478bb0eed3abaff5" && echo "HEAD 020e66c754db6fe5f66d9e4d478bb0eed3abaff5, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 020e66c754db6fe5f66d9e4d478bb0eed3abaff5, checked
