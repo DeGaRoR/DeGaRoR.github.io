@@ -1,6 +1,6 @@
 sidecap-1 (WORKER-8): world/road-side f8e7df6dc, built; 7 gates --jobs=2, PATCHWORKER alone. Compared with sidelate-1 (branch ac0ea8277 = "late", master 8dec759d6), read from sidelate-1's own logs (PATCHWORKER: its solo re-runs). Verdicts from each gate's own GATE line; red rows word for word.
 
-PAVEMENT       sidecap NO VERDICT - no section | sidelate branch PASS | master PASS
+PAVEMENT       sidecap PENDING | sidelate branch PASS | master PASS
 CONTACT        sidecap FAIL | sidelate branch FAIL | master FAIL
    red on sidecap AND sidelate branch (unchanged):
       FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)   [also red on master]
@@ -10,11 +10,11 @@ CONTACT        sidecap FAIL | sidelate branch FAIL | master FAIL
       FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)   [also red on master]
       FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)   [also red on master]
    sidecap: GATE CONTACT: FAIL
-TERRAINMATCH   sidecap NO VERDICT - no section | sidelate branch FAIL | master FAIL
+TERRAINMATCH   sidecap PENDING | sidelate branch FAIL | master FAIL
 PATCHBOUNDS    sidecap PASS | sidelate branch PASS | master PASS
 WORLDRENDER    sidecap PASS | sidelate branch PASS | master PASS
-COMMITHYGIENE  sidecap NO VERDICT - no section | sidelate branch PASS | master PASS
-BUILT          sidecap NO VERDICT - no section | sidelate branch PASS | master PASS
+COMMITHYGIENE  sidecap PENDING | sidelate branch PASS | master PASS
+BUILT          sidecap PENDING | sidelate branch PASS | master PASS
 PATCHWORKER    sidecap PENDING | sidelate branch PASS (alone) | master PASS (alone)
 
 CONTACT "Jolene road side": stays CURED on sidecap (not red; red on master 8dec759d6: FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301))
@@ -22,4 +22,4 @@ CONTACT "Jolene road side": stays CURED on sidecap (not red; red on master 8dec7
 lift.js (road-lift's tools/_wip/roadside/lift.js on this tree) - ci-lift-cap.log:
    pending
 
-totals (sidecap): 4 NO VERDICT, 1 FAIL, 2 PASS, 1 PENDING; RUNNING
+totals (sidecap): 5 PENDING, 1 FAIL, 2 PASS; RUNNING
