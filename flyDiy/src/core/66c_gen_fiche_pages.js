@@ -27,7 +27,7 @@
 // the page asks for them on the bench's thread; each part can be left out ({ load: false, destroy: false }).
 // GATE PHYSPAGES (tools/_physpages_check.js) holds every part to the function it reads.
 // ============================================================
-const GEN_FICHE_PAGES_V = 1;
+const GEN_FICHE_PAGES_V = 2;   // 2: WS-505, load.verdict is the bench check's (load.bench true, breakAt, breakFirst, rigVerdict)
 const GEN_FICHE_CRUISE_K = 0.65;   // 64_gen_build's pod rule: cruise where the drag is 65 % of the thrust
 
 const GEN_FICHE_TEN = [1, 10, 100, 1000, 1e4, 1e5];
@@ -97,10 +97,18 @@ function genFicheLoad(def) {
     }
   }
   const st = rig.state;
+  // WS-505 (A0 22 Dec: the user's Baron "BROKE UP at 2.2 g, the mount tube" on the bench check, "HELD - over yield" here): THE
+  // VERDICT IS THE BENCH CHECK'S - genLoadStatic, the same call as the garage's bench line (app.js loadStatic: the build's
+  // own params, the damage layer's member limits as drawn, no certificate), its first member and the g it goes at. This rig
+  // (no member limits: it can only hold) keeps the pictures and the tip readings; its own word stays as rigVerdict
+  const B = typeof genLoadStatic === 'function' ? genLoadStatic(def, cfg) : null, bOk = !!(B && B.ok && B.verdict);
   const util = sim.beams.map((b, i) => { const f = F ? F[i] : 0, cap = f >= 0 ? (b.fy0 || b.fu) : (b.fc0 || b.fy0 || b.fu); return cap > 0 ? genFicheR(Math.abs(f) / cap, 4) : 0; });
   let worst = 0; util.forEach((u, i) => { if (u > util[worst]) worst = i; });
   return { ok: true, limit: rig.limit, ult: rig.ult, W: genFicheR(rig.W, 1), semi: genFicheR(rig.semi), bags: rig.bags.length,
-           verdict: st.verdict, limitPct: st.limitPct, ultPct: st.ultPct,
+           verdict: bOk ? B.verdict : st.verdict, rigVerdict: st.verdict, bench: !!bOk,
+           breakAt: bOk && B.breakAt != null ? B.breakAt : null,
+           breakFirst: bOk && B.breakFirst ? { bi: B.breakFirst.bi, cls: B.breakFirst.cls, how: B.breakFirst.how, seam: B.breakFirst.seam || null } : null,
+           limitPct: st.limitPct, ultPct: st.ultPct,
            tipM: genFicheR(st.limitPct / 100 * rig.semi, 4), ultTipM: genFicheR(st.ultPct / 100 * rig.semi, 4),
            shape: lim && base ? genFicheShape(sim, def, base, lim) : null, util, comp: F ? F.map(f => (f < 0 ? 1 : 0)) : null,
            worst, worstU: util[worst], worstComp: F ? F[worst] < 0 : false, frames };

@@ -40,7 +40,10 @@ function child(k) {
     let F = null;
     while (!rig.state.done) { rig.step(1 / 60); if (!F && rig.state.n >= rig.limit) F = sim.beams.map(b => ((b.tens && b.strain < 0) ? 0 : b.k * b.strain * b.L0)); }
     const st = rig.state, L = D.load;
-    ok(L.ok && L.verdict === st.verdict, 'LOAD verdict ' + L.verdict + ' vs ' + st.verdict);
+    ok(L.ok && L.rigVerdict === st.verdict, 'LOAD the rig\'s verdict ' + L.rigVerdict + ' vs ' + st.verdict);
+    // (WS-505: the page's verdict is the bench check's - genLoadStatic on the same build and cfg; GATE FICHEBENCH holds the rest)
+    { const B = C.genLoadStatic(def, { material: (S.fuselage && S.fuselage.material) || undefined, wingMaterial: C.genSurfKey(S, 'wing', 0) });
+      ok(B.ok && L.verdict === B.verdict && (L.breakAt == null) === (B.breakAt == null), 'LOAD verdict ' + L.verdict + ' vs the bench check ' + B.verdict); }
     ok(near(L.limitPct, st.limitPct) && near(L.ultPct, st.ultPct), 'LOAD tip readings differ from the rig');
     ok(near(L.tipM, st.limitPct / 100 * rig.semi, 5e-5), 'LOAD tipM is not limitPct x semi');
     const b = sim.beams[L.worst], f = F[L.worst], cap = f >= 0 ? (b.fy0 || b.fu) : (b.fc0 || b.fy0 || b.fu);

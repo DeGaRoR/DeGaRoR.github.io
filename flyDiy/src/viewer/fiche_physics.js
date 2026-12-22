@@ -145,6 +145,23 @@
     if (/^W/.test(ta) && /^W/.test(tb)) return 'wing truss, ' + where;
     return M.CLS[b[2]] + ' member';
   }
+  // WS-505: the headline is the bench check's verdict (66c genFicheLoad: genLoadStatic's) - what goes first, and at what g
+  function benchHead(M, Ld) {
+    if (!Ld) return 'No load test';
+    // (a fiche baked before WS-505 - GEN_FICHE_PAGES_V 1, no load.bench - carries the old rig's word: shown as it was until
+    //  tools/fiche_physics_bake.js bakes it again)
+    if (Ld.verdict === 'HELD') return 'Held 5.7 g with nothing bent';
+    if (Ld.verdict === 'BROKE UP' && Ld.breakAt != null) { const f = Ld.breakFirst;
+      return 'Breaks up at ' + r1(Ld.breakAt) + ' g' + (!f ? '' : f.bi >= 0 ? ' · the ' + memberName(M, f.bi, M.semi) + (f.how === 'tension' ? ' tears' : ' kinks') + ' first' : ' · the wing gives way'); }
+    return Ld.verdict;
+  }
+  function benchRow(M, Ld) {
+    if (!Ld || Ld.verdict !== 'BROKE UP' || Ld.breakAt == null) return null; const f = Ld.breakFirst;
+    return [r1(Ld.breakAt) + ' g', 'it breaks up (as drawn)', !f ? 'the bench check' : f.bi >= 0 ? 'the ' + memberName(M, f.bi, M.semi) + (f.how === 'tension' ? ' tears' : ' kinks') + ' first' : 'the wing gives way'];
+  }
+  // the run to destruction flies with the certificate's member limits: its first break is marked only when it is the bench's
+  // first member (or the bench held) - never a second story beside the headline
+  const firstAgrees = (Ld, Ds) => !(Ld && Ld.verdict === 'BROKE UP' && Ld.breakFirst && Ds && Ds.firstBreak && Ds.firstBreak.beam !== Ld.breakFirst.bi);
   const GRPNAME = key => { const m = /^(wing|boom)(\d?)([LR]):(\w+)$/.exec(key || ''); if (!m) return String(key || '');
     const side = m[3] === 'L' ? 'left' : 'right';
     return m[1] === 'boom' ? side + ' boom attachment' : side + ' ' + (m[4] === 'strut' ? 'lift strut fitting' : m[4] === 'root' ? 'wing root fitting' : m[4]); };
@@ -183,7 +200,7 @@
       out.push(K.T(pj[0] + 6, pj[1] + 22, '+' + r1(tip * 100) + ' cm at the tip', { sz: fs || 15, w: 600 })); }
     return { Kx };
   }
-  function loadBreakPic(M, Ds, th, K, BX, out) {
+  function loadBreakPic(M, Ds, th, K, BX, out, showFirst) {
     let Kb = null;
     if (Ds && Ds.shape) {
       let bt = 0; M.nodes.forEach((n, i) => { if (tagOf(M, i) === 'WF') bt = Math.max(bt, Math.abs(Ds.shape[i][1])); });
@@ -193,7 +210,7 @@
       M.beams.forEach((b, i) => { if (b[3] || brk.has(i) || yl.has(i)) return; out.push(K.L(bv.P(b[0], 1), bv.P(b[1], 1), th.member, 0.8)); });
       M.beams.forEach((b, i) => { if (b[3] || !yl.has(i)) return; out.push(K.L(bv.P(b[0], 1), bv.P(b[1], 1), th.warn, 1.8)); });
       M.beams.forEach((b, i) => { if (!brk.has(i)) return; out.push(K.L(bv.P(b[0], 1), bv.P(b[1], 1), th.bad, 2.2, '5 4')); });
-      if (Ds.firstBreak) { const b = M.beams[Ds.firstBreak.beam], a = bv.P(b[0], 1), c = bv.P(b[1], 1), m = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2], left = m[0] < BX.x + BX.w / 2 && m[0] - 16 - 14 * 13 * 0.56 >= BX.x;   // (the left only where the label fits there)
+      if (Ds.firstBreak && showFirst !== false) { const b = M.beams[Ds.firstBreak.beam], a = bv.P(b[0], 1), c = bv.P(b[1], 1), m = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2], left = m[0] < BX.x + BX.w / 2 && m[0] - 16 - 14 * 13 * 0.56 >= BX.x;   // (the left only where the label fits there)
         out.push(`<circle cx="${m[0].toFixed(1)}" cy="${m[1].toFixed(1)}" r="11" fill="none" stroke="${th.bad}" stroke-width="1.8"/>`);
         out.push(K.T(m[0] + (left ? -16 : 16), m[1] - 14, Ds.firstBreak.how === 'kink' ? 'first to buckle' : 'first to break', { sz: 13, c: th.bad, w: 600, a: left ? 'end' : 'start' })); }
     }
@@ -227,24 +244,24 @@
   }
   function pageLoad(D, o, th, K) {
     const M = D.model, Ld = D.load, Ds = D.destroy;
-    const out = head(th, K, o, 'Integrity · the certification bench',
-      Ld && Ld.verdict === 'HELD' ? 'Held 5.7 g with nothing bent' : (Ld ? Ld.verdict : 'No load test'),
+    const out = head(th, K, o, 'Integrity · the certification bench', benchHead(M, Ld),
       Ld ? Math.round(Ld.W / 9.81) + ' kg in sandbags at 1 g, the plane on its back on trestles · ' + M.beams.length + ' members, each its own spring' : '');
     if (!Ld || !Ld.shape) return out;
     // the limit: the bent airframe, coloured by the work (left, top)
     const tip = Ld.tipM, LP = loadLimitPic(M, Ld, th, K, { x: 48, y: 196, w: 700, h: 190 }, out, 15);
     out.push(K.T(48, 170, 'At the limit load, 3.8 g · bending drawn ×' + LP.Kx, { sz: 14, w: 600, c: th.dim }));
     // the breaking point (left, below)
-    if (Ds && Ds.shape) { const BP = loadBreakPic(M, Ds, th, K, { x: 48, y: 470, w: 700, h: 170 }, out);
-      out.push(K.T(48, 446, 'Carried on until a part lets go · ' + (BP.Kb === 1 ? 'drawn true to scale' : 'bending drawn ×' + BP.Kb), { sz: 14, w: 600, c: th.dim })); }
+    if (Ds && Ds.shape) { const BP = loadBreakPic(M, Ds, th, K, { x: 48, y: 470, w: 700, h: 170 }, out, firstAgrees(Ld, Ds));
+      out.push(K.T(48, 446, 'To destruction, with the certificate\'s member limits (as it flies) · ' + (BP.Kb === 1 ? 'drawn true to scale' : 'bending drawn ×' + BP.Kb), { sz: 14, w: 600, c: th.dim })); }
     // the right column: the readings
     const cx = 800, rows = [];
     rows.push(['3.8 g', 'limit load', '+' + r1(tip * 100) + ' cm at the tip']);
     rows.push(['5.7 g', 'ultimate, held 1.5 s', '+' + r1(Ld.ultTipM * 100) + ' cm']);
     rows.push([r0(Ld.worstU * 100) + ' %', 'of its yield force', 'works hardest: ' + memberName(M, Ld.worst, M.semi) + (Ld.worstComp ? ', squeezed' : ', pulled')]);
+    { const br = benchRow(M, Ld); if (br) rows.push(br); }
     if (Ds && Ds.brokeAt != null) {
       const first = Ds.groups[0] ? GRPNAME(Ds.groups[0].key) : '';
-      rows.push([r1(Ds.brokeAt) + ' g', 'it breaks', 'the ' + first + ' lets go first']);
+      rows.push([r1(Ds.brokeAt) + ' g', 'it lets go (as it flies)', 'the ' + first + ' lets go first']);
       if (Ds.groups.length > 1) rows.push(['0.3 s', 'later', Ds.groups.slice(1).map(g => GRPNAME(g.key)).join(', ')]);
     }
     let y = 178;
@@ -1020,7 +1037,7 @@
   }
   function phoneLoad(D, o, th, K, C) {
     const M = D.model, Ld = D.load, Ds = D.destroy;
-    phoneHead(C, o, 'Integrity · the certification bench', Ld && Ld.verdict === 'HELD' ? 'Held 5.7 g with nothing bent' : (Ld ? Ld.verdict : 'No load test'),
+    phoneHead(C, o, 'Integrity · the certification bench', benchHead(M, Ld),
       Ld ? Math.round(Ld.W / 9.81) + ' kg in sandbags at 1 g, the plane on its back on trestles · ' + M.beams.length + ' members, each its own spring' : '');
     if (!Ld || !Ld.shape) return;
     const tip = Ld.tipM;
@@ -1030,8 +1047,9 @@
     C.text('Bending drawn ×' + LP.Kx + '. Colour: how hard each member works.', { sz: 12, c: 'faint' });
     const rows = [['limit load, 3.8 g', '+' + r1(tip * 100) + ' cm', 'at the tip'], ['ultimate, 5.7 g, held 1.5 s', '+' + r1(Ld.ultTipM * 100) + ' cm', 'at the tip'],
       ['of its yield force', r0(Ld.worstU * 100) + ' %', 'works hardest: ' + memberName(M, Ld.worst, M.semi) + (Ld.worstComp ? ', squeezed' : ', pulled')]];
+    { const br = benchRow(M, Ld); if (br) rows.push([br[1], br[0], br[2]]); }
     if (Ds && Ds.brokeAt != null) { const first = Ds.groups[0] ? GRPNAME(Ds.groups[0].key) : '';
-      rows.push(['it breaks', r1(Ds.brokeAt) + ' g', 'the ' + first + ' lets go first']);
+      rows.push(['it lets go (as it flies)', r1(Ds.brokeAt) + ' g', 'the ' + first + ' lets go first']);
       if (Ds.groups.length > 1) rows.push(['0.3 s later', '', Ds.groups.slice(1).map(gg => GRPNAME(gg.key)).join(', ')]); }
     C.label('The readings'); C.rows(rows, { sz: 14.5 });
     C.gap(12).figure(46, (x, y, w) => { const s = [K.T(x, y + 12, 'how hard each member works', { sz: 12, c: th.dim })];
@@ -1040,8 +1058,8 @@
       return s.join(''); });
     if (Ds && Ds.shape) {
       let BP = null;
-      C.label('Carried on until a part lets go');
-      C.figure(Math.round(C.inner * 0.32), (x, y, w, h) => { const s = []; BP = loadBreakPic(M, Ds, th, K, { x, y: y + 6, w, h: h - 6 }, s); return s.join(''); });
+      C.label('To destruction, with the certificate\'s member limits (as it flies)');
+      C.figure(Math.round(C.inner * 0.32), (x, y, w, h) => { const s = []; BP = loadBreakPic(M, Ds, th, K, { x, y: y + 6, w, h: h - 6 }, s, firstAgrees(Ld, Ds)); return s.join(''); });
       C.chips([[th.warn, 'bent for good'], [th.bad, 'broken'], [th.member, 'unharmed']]);
       C.text(BP.Kb === 1 ? 'Drawn true to scale.' : 'Bending drawn ×' + BP.Kb + '.', { sz: 12, c: 'faint' });
     }
