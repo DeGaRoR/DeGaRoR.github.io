@@ -118,3 +118,9 @@ tools/flight_core.js (5231.1 KB), index.html (21276.8 KB), dev.html (153.2 KB), 
 [run_gates] 9/16 jobs done · running ALTIPORT/3 125 s, TESTFIELD 84 s
 [run_gates] 11/16 jobs done · running TAXICLEAR/0 13 s, TAXICLEAR/1 6 s
 [run_gates] 11/16 jobs done · running TAXICLEAR/0 43 s, TAXICLEAR/1 36 s
+[run_gates] 11/16 jobs done · running TAXICLEAR/0 73 s, TAXICLEAR/1 66 s
+[run_gates] 11/16 jobs done · running TAXICLEAR/0 103 s, TAXICLEAR/1 96 s
+[run_gates] 11/16 jobs done · running TAXICLEAR/0 133 s, TAXICLEAR/1 126 s
+[run_gates] 11/16 jobs done · running TAXICLEAR/0 163 s, TAXICLEAR/1 156 s
+[run_gates] 11/16 jobs done · running TAXICLEAR/0 193 s, TAXICLEAR/1 186 s
+[run_gates] 11/16 jobs done · running TAXICLEAR/0 223 s, TAXICLEAR/1 216 s
