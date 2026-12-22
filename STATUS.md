@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T08:03:24Z (UTC)
+- updated: 2026-12-22T08:03:44Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-boathull-c3b (A0 Integration (A0-BOAT, the boat-hull ready; first in line; runs beside openfus1-gates-b); ref fe23faa27)
-- last progress: 2026-12-22T08:03:24Z a0-boathull-c3b: started
+- last progress: 2026-12-22T08:03:44Z a0-boathull-c3b: ready, gates next
 
 ## Queue (in order)
 1. dc3v3-pics (A0 Integration): a7ba2a271 [build]; PLANELISTS,MEDIA,PLANEFICHE (BETA SKIPPED-BROWSER); out claude/ci-results-dc3v3-pics. Starts after openfus1-gates-b.
