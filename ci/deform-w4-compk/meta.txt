@@ -3,3 +3,4 @@ card claude/deform-compk-wip df0fed8342699f78e583363751172f615a5a4dc0: worktree 
 master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302: worktree S/m13, git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; build exit 0
 (1) census: node --max-old-space-size=6144 census.js > cen_<side>.log in each flyDiy/ (c13 exit 0 m13 exit 0 ; side by side; UTC 2026-12-22T21:39:37Z - 2026-12-22T22:01:24Z); node cen_tab.js cen_m13.log cen_c13.log
 nproc 4; node v22.24.0
+(2) moves: node --max-old-space-size=3072 moves.js <i>/2 <the 31 files of probe/mv_files.txt> > mv_<side>_<i>.log, i = 0, 1, in each flyDiy/, the 4 runs side by side (exits: c13 0 exit 0;c13 1 exit 0;m13 0 exit 0;m13 1 exit 0;); UTC 2026-12-22T22:04:36Z - 2026-12-22T22:31:00Z; node mv_tab.js / mv_detail.js on the logs

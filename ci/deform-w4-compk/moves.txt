@@ -1,0 +1,371 @@
+MOVES deform-w4-compk (probe only) - 31 kFl builds, master 8dec759d | card df0fed83: no verdict or level changes. DESIGNCHECK rows are identical on all 31. The certificate's limit / ult are the same (3.80 / 5.70 g on every one). Load rig at 3.8 g: HELD on both for all 31. At 5.7 g: HELD on both for 25, BROKE UP on both for 6 (mosquito x4, superpetrel_V4_2, superpetrel_V4_1; first break a carbon wing member by kink, the same member on both except mosquito_1: master WR#54-WR#38, card WF#53-WF#37). Numbers that move: the certificate's flown Nz (e.g. Archaeopteryx 2.782 -> 3.017 g, mosquito 4.511 -> 4.251 g, carbon_cub_ss edits 3.901 -> 4.282 g; flownReached unchanged everywhere), and the rig's worst member on 12 build-loads (mv_detail.txt).
+
+How it was obtained: probe/moves.js runs per build (C.buildGen of LB.loadBuild):
+- DESIGNCHECK: C.genShakedown(def, { corners: false }).design rows, as tools/_designcheck_check.js reads them.
+- The certificate: C.genCertify(def, { world: a sea world for a floatplane }). genCertify returns no verdict field of its own, so its limit / ult / flownNz / flownReached / dropNz are given.
+- The load test: the garage's rig (C.makeLoadTest + src/viewer/bench_worker.js benchLoadCfg, surface wing) on the certified airframe (params.damage true, def.cert = the certificate), as tools/_dmg_composite_lib.js bench() runs GATE DMGCERT's bench. To 3.8 g (limit = ult = 3.8) and to 5.7 g (limit 3.8, ult 5.7), up to 120 s of rig time, every run done. A HELD's worst member is the rig's own state.worstBeam.
+probe/mv_tab.js prints the one-row-per-build table below and probe/mv_detail.js the finer differences.
+
+
+builds/archaeopteryx_2026-11-10.json (Archaeopteryx)
+  DESIGNCHECK  master: pass 12 warn 0 fail 1
+               card:   pass 12 warn 0 fail 1
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 2.78 g (reached false), drop 2.20 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.02 g (reached false), drop 2.20 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#52-WF#53 (ult yield 12.21, ult pct 8.71)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WB#63-WB#65 (ult yield 11.18, ult pct 6.20)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#52-WF#53 (ult yield 17.82, ult pct 12.96)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WB#43-WB#45 (ult yield 16.43, ult pct 9.24)
+
+builds/candidates/mosquito.json (mosquito)
+  DESIGNCHECK  master: pass 13 warn 0 fail 0
+               card:   pass 13 warn 0 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 4.51 g (reached true), drop 2.32 g
+               card:   limit 3.80 g, ult 5.70 g, flown 4.25 g (reached true), drop 2.32 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WB#62-WB#46 (ult yield 28.41, ult pct 5.16)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WB#62-WB#46 (ult yield 28.50, ult pct 2.85)
+  load 5.7 g   master: BROKE UP, breaks 64, set 18, first break wing/carbon WF#53-WF#37 by kink at 4.51, worst wing/carbon WB#62-WB#46 (ult yield 43.86, ult pct 0.60)
+               card:   BROKE UP, breaks 64, set 22, first break wing/carbon WF#53-WF#37 by kink at 4.46, worst wing/carbon WB#62-WB#46 (ult yield 44.40, ult pct -54.97)
+
+builds/candidates/ruckus_std_2026-11-09.json (Ruckus (standard))
+  DESIGNCHECK  master: pass 11 warn 2 fail 1
+               card:   pass 11 warn 2 fail 1
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.13 g (reached false), drop 2.13 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.14 g (reached false), drop 2.12 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/tubeFabric JS#56-WR#53 (ult yield 16.45, ult pct 1.86)
+               card:   HELD, breaks 0, set 0, worst wing/tubeFabric JS#56-WR#53 (ult yield 16.45, ult pct 1.86)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/tubeFabric JS#56-WR#53 (ult yield 23.95, ult pct 2.78)
+               card:   HELD, breaks 0, set 0, worst wing/tubeFabric JS#56-WR#53 (ult yield 23.95, ult pct 2.78)
+
+builds/candidates/superpetrel_V4_2.json (superpetrel_V4_2.json)
+  DESIGNCHECK  master: pass 13 warn 0 fail 0
+               card:   pass 13 warn 0 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 4.14 g (reached true), drop 1.63 g
+               card:   limit 3.80 g, ult 5.70 g, flown 4.27 g (reached true), drop 1.66 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#88-WB#100 (ult yield 79.92, ult pct 18.24)
+               card:   HELD, breaks 0, set 8, worst wing/carbon WF#88-WB#100 (ult yield 96.07, ult pct 15.87)
+  load 5.7 g   master: BROKE UP, breaks 2, set 4, first break wing/carbon WF#88-WB#100 by kink at 5.65, worst wing/aluTube WB#61-WB#42 (ult yield 117.64, ult pct 27.22)
+               card:   BROKE UP, breaks 150, set 118, first break wing/carbon WF#88-WB#100 by kink at 4.68, worst wing/aluTube WB#61-WB#42 (ult yield 131.20, ult pct 93.85)
+
+builds/edits/carbon_cub_ss.edits.json (carbon_cub_ss.edits.json)
+  DESIGNCHECK  master: pass 12 warn 1 fail 0
+               card:   pass 12 warn 1 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.90 g (reached true), drop 2.33 g
+               card:   limit 3.80 g, ult 5.70 g, flown 4.28 g (reached true), drop 2.29 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/alloy WF#37-WF#39 (ult yield 14.32, ult pct 0.14)
+               card:   HELD, breaks 0, set 0, worst wing/alloy WF#45-WF#47 (ult yield 14.32, ult pct 0.13)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/alloy WF#45-WF#47 (ult yield 21.29, ult pct 0.21)
+               card:   HELD, breaks 0, set 0, worst wing/alloy WF#45-WF#47 (ult yield 21.29, ult pct 0.20)
+
+builds/edits/jodel_geo.edits.json (jodel_geo.edits.json)
+  DESIGNCHECK  master: pass 12 warn 1 fail 0
+               card:   pass 12 warn 1 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 4.14 g (reached true), drop 1.50 g
+               card:   limit 3.80 g, ult 5.70 g, flown 4.10 g (reached true), drop 1.46 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 3.84, ult pct 0.05)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 3.84, ult pct 0.03)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.70, ult pct 0.08)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.71, ult pct 0.04)
+
+builds/edits/ruckus_2026-11-09.edits.json (ruckus_2026-11-09.edits.json)
+  DESIGNCHECK  master: pass 11 warn 2 fail 1
+               card:   pass 11 warn 2 fail 1
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.00 g (reached false), drop 2.30 g
+               card:   limit 3.80 g, ult 5.70 g, flown 2.95 g (reached false), drop 2.28 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon JS#45-WR#43 (ult yield 36.49, ult pct 0.83)
+               card:   HELD, breaks 0, set 0, worst wing/carbon JS#45-WR#43 (ult yield 39.36, ult pct 0.71)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon JS#45-WR#43 (ult yield 53.80, ult pct 1.24)
+               card:   HELD, breaks 0, set 0, worst wing/carbon JS#45-WR#43 (ult yield 58.17, ult pct 1.06)
+
+builds/edits/ruckus_struts_2026-11-10.edits.json (ruckus_struts_2026-11-10.edits.json)
+  DESIGNCHECK  master: pass 12 warn 1 fail 0
+               card:   pass 12 warn 1 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.84 g (reached true), drop 1.48 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.89 g (reached true), drop 1.39 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 4.03, ult pct 0.07)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 4.04, ult pct 0.04)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.98, ult pct 0.11)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 6.00, ult pct 0.06)
+
+builds/edits/utility_2026-11.edits.json (utility_2026-11.edits.json)
+  DESIGNCHECK  master: pass 11 warn 0 fail 2
+               card:   pass 11 warn 0 fail 2
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 2.91 g (reached false), drop 2.36 g
+               card:   limit 3.80 g, ult 5.70 g, flown 2.92 g (reached false), drop 2.41 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#49-WF#51 (ult yield 17.08, ult pct 0.40)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#49-WF#51 (ult yield 17.10, ult pct 0.22)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#41-WF#43 (ult yield 25.40, ult pct 0.59)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#49-WF#51 (ult yield 25.44, ult pct 0.33)
+
+builds/edits/utility_2026-11.retro.json (utility_2026-11.retro.json)
+  DESIGNCHECK  master: pass 12 warn 1 fail 0
+               card:   pass 12 warn 1 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.98 g (reached true), drop 1.48 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.94 g (reached true), drop 1.50 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.47, ult pct 0.08)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.47, ult pct 0.04)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 8.12, ult pct 0.11)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 8.13, ult pct 0.06)
+
+builds/lists/official_planes.json (official_planes.json)
+  DESIGNCHECK  master: pass 12 warn 1 fail 0
+               card:   pass 12 warn 1 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.98 g (reached true), drop 1.48 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.94 g (reached true), drop 1.50 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.47, ult pct 0.08)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.47, ult pct 0.04)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 8.12, ult pct 0.11)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 8.13, ult pct 0.06)
+
+builds/lists/vehicles.json (vehicles.json)
+  DESIGNCHECK  master: pass 12 warn 1 fail 0
+               card:   pass 12 warn 1 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.98 g (reached true), drop 1.48 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.94 g (reached true), drop 1.50 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.47, ult pct 0.08)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.47, ult pct 0.04)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 8.12, ult pct 0.11)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 8.13, ult pct 0.06)
+
+tools/fixtures/test_copies/mosquito.json (mosquito)
+  DESIGNCHECK  master: pass 13 warn 0 fail 0
+               card:   pass 13 warn 0 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 4.56 g (reached true), drop 2.32 g
+               card:   limit 3.80 g, ult 5.70 g, flown 4.31 g (reached true), drop 2.32 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WB#62-WB#46 (ult yield 28.41, ult pct 5.16)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WB#62-WB#46 (ult yield 28.50, ult pct 2.85)
+  load 5.7 g   master: BROKE UP, breaks 65, set 20, first break wing/carbon WF#53-WF#37 by kink at 4.51, worst wing/carbon WB#62-WB#46 (ult yield 43.86, ult pct 9.03)
+               card:   BROKE UP, breaks 111, set 35, first break wing/carbon WF#53-WF#37 by kink at 4.46, worst wing/carbon WB#62-WB#46 (ult yield 43.90, ult pct 1092.46)
+
+tools/fixtures/test_copies/mosquito_2.json (mosquito)
+  DESIGNCHECK  master: pass 12 warn 1 fail 0
+               card:   pass 12 warn 1 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 4.06 g (reached true), drop 2.27 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.90 g (reached true), drop 2.30 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WB#62-WB#46 (ult yield 25.02, ult pct 4.85)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WB#62-WB#46 (ult yield 25.09, ult pct 2.68)
+  load 5.7 g   master: BROKE UP, breaks 102, set 38, first break wing/carbon WF#53-WF#37 by kink at 4.63, worst wing/carbon WB#62-WB#46 (ult yield 32.52, ult pct 27.50)
+               card:   BROKE UP, breaks 102, set 35, first break wing/carbon WF#53-WF#37 by kink at 4.58, worst wing/carbon WB#61-WB#45 (ult yield 36.54, ult pct 554.74)
+
+tools/fixtures/test_copies/ruckus_struts_2026-11-10.json (Ruckus (round struts, jury))
+  DESIGNCHECK  master: pass 12 warn 1 fail 1
+               card:   pass 12 warn 1 fail 1
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.80 g (reached true), drop 2.07 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.87 g (reached true), drop 2.08 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/tubeFabric JS#45-WF#40 (ult yield 7.26, ult pct 0.80)
+               card:   HELD, breaks 0, set 0, worst wing/tubeFabric JS#55-WF#50 (ult yield 7.27, ult pct 0.80)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/tubeFabric JS#55-WF#50 (ult yield 10.70, ult pct 1.20)
+               card:   HELD, breaks 0, set 0, worst wing/tubeFabric JS#55-WF#50 (ult yield 10.72, ult pct 1.20)
+
+tools/fixtures/test_copies/superpetrel_V4_1.json (superpetrel_V4_1.json)
+  DESIGNCHECK  master: pass 13 warn 0 fail 0
+               card:   pass 13 warn 0 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.84 g (reached true), drop 1.67 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.92 g (reached true), drop 1.67 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WB#61-WB#42 (ult yield 19.83, ult pct 5.33)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WB#61-WB#42 (ult yield 19.79, ult pct 2.94)
+  load 5.7 g   master: BROKE UP, breaks 6, set 6, first break wing/carbon WF#49-WF#30 by kink at 5.34, worst wing/carbon WB#60-WB#41 (ult yield 30.32, ult pct 8.74)
+               card:   BROKE UP, breaks 10, set 10, first break wing/carbon WF#49-WF#30 by kink at 5.27, worst wing/carbon WB#60-WB#41 (ult yield 30.00, ult pct 4.84)
+
+builds/candidates/index.json (index.json)
+  DESIGNCHECK  master: pass 12 warn 1 fail 0
+               card:   pass 12 warn 1 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.98 g (reached true), drop 1.48 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.94 g (reached true), drop 1.50 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.47, ult pct 0.08)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.47, ult pct 0.04)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 8.12, ult pct 0.11)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 8.13, ult pct 0.06)
+
+builds/candidates/ruckus_2026-11-09.json (Ruckus)
+  DESIGNCHECK  master: pass 11 warn 3 fail 0
+               card:   pass 11 warn 3 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.70 g (reached false), drop 2.11 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.72 g (reached false), drop 2.11 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/tubeFabric JS#56-WR#53 (ult yield 20.17, ult pct 1.92)
+               card:   HELD, breaks 0, set 0, worst wing/tubeFabric JS#46-WR#43 (ult yield 20.18, ult pct 1.92)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/tubeFabric JS#46-WR#43 (ult yield 29.43, ult pct 2.87)
+               card:   HELD, breaks 0, set 0, worst wing/tubeFabric JS#56-WR#53 (ult yield 29.44, ult pct 2.87)
+
+builds/candidates/sailPlane.json (sailPlane)
+  DESIGNCHECK  master: pass 9 warn 2 fail 2
+               card:   pass 9 warn 2 fail 2
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 2.07 g (reached false), drop 2.30 g
+               card:   limit 3.80 g, ult 5.70 g, flown 2.06 g (reached false), drop 2.32 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.64, ult pct 0.30)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.64, ult pct 0.17)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 8.36, ult pct 0.46)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 8.36, ult pct 0.25)
+
+builds/edits/buggy_2026-11.edits.json (buggy_2026-11.edits.json)
+  DESIGNCHECK  master: pass 11 warn 2 fail 0
+               card:   pass 11 warn 2 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.79 g (reached false), drop 2.09 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.65 g (reached false), drop 2.07 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 6.14, ult pct 0.11)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 6.15, ult pct 0.06)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 9.13, ult pct 0.17)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 9.14, ult pct 0.09)
+
+builds/edits/cub_chord160.edits.json (cub_chord160.edits.json)
+  DESIGNCHECK  master: pass 12 warn 1 fail 0
+               card:   pass 12 warn 1 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.98 g (reached true), drop 1.48 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.94 g (reached true), drop 1.50 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.47, ult pct 0.08)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.47, ult pct 0.04)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 8.12, ult pct 0.11)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 8.13, ult pct 0.06)
+
+builds/edits/pa18_floats_chord160.edits.json (pa18_floats_chord160.edits.json)
+  DESIGNCHECK  master: pass 12 warn 1 fail 0
+               card:   pass 12 warn 1 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.98 g (reached true), drop 1.48 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.94 g (reached true), drop 1.50 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.47, ult pct 0.08)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.47, ult pct 0.04)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 8.12, ult pct 0.11)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 8.13, ult pct 0.06)
+
+builds/edits/ruckus_std_2026-11-09.edits.json (ruckus_std_2026-11-09.edits.json)
+  DESIGNCHECK  master: pass 13 warn 1 fail 0
+               card:   pass 13 warn 1 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.18 g (reached false), drop 2.32 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.16 g (reached false), drop 2.26 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon JS#55-WR#53 (ult yield 30.16, ult pct 0.81)
+               card:   HELD, breaks 0, set 0, worst wing/carbon JS#55-WR#53 (ult yield 32.54, ult pct 0.69)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon JS#55-WR#53 (ult yield 44.41, ult pct 1.21)
+               card:   HELD, breaks 0, set 0, worst wing/carbon JS#45-WR#43 (ult yield 48.01, ult pct 1.03)
+
+builds/edits/superpetrel_V4_2.edits.json (superpetrel_V4_2.edits.json)
+  DESIGNCHECK  master: pass 10 warn 2 fail 1
+               card:   pass 10 warn 2 fail 1
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 2.12 g (reached false), drop 1.68 g
+               card:   limit 3.80 g, ult 5.70 g, flown 2.15 g (reached false), drop 1.76 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 10.81, ult pct 0.23)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 10.82, ult pct 0.12)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 16.08, ult pct 0.34)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 16.10, ult pct 0.19)
+
+builds/edits/utility_2026-11.mountain.json (utility_2026-11.mountain.json)
+  DESIGNCHECK  master: pass 12 warn 1 fail 0
+               card:   pass 12 warn 1 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.98 g (reached true), drop 1.48 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.94 g (reached true), drop 1.50 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.47, ult pct 0.08)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.47, ult pct 0.04)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 8.12, ult pct 0.11)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 8.13, ult pct 0.06)
+
+builds/edits/utv_2026-11.edits.json (utv_2026-11.edits.json)
+  DESIGNCHECK  master: pass 11 warn 2 fail 0
+               card:   pass 11 warn 2 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 4.12 g (reached true), drop 1.46 g
+               card:   limit 3.80 g, ult 5.70 g, flown 4.12 g (reached true), drop 1.54 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WB#62-WB#46 (ult yield 14.15, ult pct 3.47)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WB#62-WB#46 (ult yield 14.26, ult pct 1.98)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WB#62-WB#46 (ult yield 21.08, ult pct 5.18)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WB#62-WB#46 (ult yield 21.27, ult pct 2.97)
+
+builds/lists/plane_lists.json (plane_lists.json)
+  DESIGNCHECK  master: pass 12 warn 1 fail 0
+               card:   pass 12 warn 1 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.98 g (reached true), drop 1.48 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.94 g (reached true), drop 1.50 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.47, ult pct 0.08)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#37-WF#39 (ult yield 5.47, ult pct 0.04)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 8.12, ult pct 0.11)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WF#45-WF#47 (ult yield 8.13, ult pct 0.06)
+
+builds/player/risen_2026-12-04.json (risen_2026-12-04.json)
+  DESIGNCHECK  master: pass 10 warn 1 fail 2
+               card:   pass 10 warn 1 fail 2
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.89 g (reached true), drop 2.19 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.87 g (reached true), drop 2.20 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WB#68-WB#48 (ult yield 18.15, ult pct 6.85)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WB#68-WB#48 (ult yield 18.28, ult pct 3.79)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WB#68-WB#48 (ult yield 26.77, ult pct 10.20)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WB#68-WB#48 (ult yield 27.06, ult pct 5.67)
+
+tools/fixtures/test_copies/mosquito_1.json (mosquito)
+  DESIGNCHECK  master: pass 13 warn 0 fail 0
+               card:   pass 13 warn 0 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 4.65 g (reached true), drop 2.31 g
+               card:   limit 3.80 g, ult 5.70 g, flown 4.40 g (reached true), drop 2.31 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WB#62-WB#46 (ult yield 28.40, ult pct 5.16)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WB#62-WB#46 (ult yield 28.49, ult pct 2.85)
+  load 5.7 g   master: BROKE UP, breaks 89, set 29, first break wing/carbon WR#54-WR#38 by kink at 4.87, worst wing/carbon WB#62-WB#46 (ult yield 39.56, ult pct 1826.65)
+               card:   BROKE UP, breaks 70, set 29, first break wing/carbon WF#53-WF#37 by kink at 4.82, worst wing/carbon WB#62-WB#46 (ult yield 38.12, ult pct -21.40)
+
+tools/fixtures/test_copies/mosquito_3.json (mosquito)
+  DESIGNCHECK  master: pass 12 warn 1 fail 0
+               card:   pass 12 warn 1 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 3.94 g (reached true), drop 2.20 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.97 g (reached true), drop 2.27 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WB#68-WB#48 (ult yield 21.16, ult pct 6.39)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WB#68-WB#48 (ult yield 21.29, ult pct 3.56)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WB#68-WB#48 (ult yield 31.02, ult pct 9.48)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WB#68-WB#48 (ult yield 31.35, ult pct 5.30)
+
+tools/fixtures/test_copies/superpetrel_V0.json (superpetrel_V0.json)
+  DESIGNCHECK  master: pass 13 warn 0 fail 0
+               card:   pass 13 warn 0 fail 0
+  certificate  master: limit 3.80 g, ult 5.70 g, flown 4.00 g (reached true), drop 1.62 g
+               card:   limit 3.80 g, ult 5.70 g, flown 3.88 g (reached true), drop 1.67 g
+  load 3.8 g   master: HELD, breaks 0, set 0, worst wing/carbon WB#61-WB#41 (ult yield 10.95, ult pct 3.95)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WB#61-WB#41 (ult yield 10.97, ult pct 2.18)
+  load 5.7 g   master: HELD, breaks 0, set 0, worst wing/carbon WB#61-WB#41 (ult yield 16.13, ult pct 5.91)
+               card:   HELD, breaks 0, set 0, worst wing/carbon WB#61-WB#41 (ult yield 16.18, ult pct 3.27)
+
+31 builds (card), 31 (master). Changed verdicts / levels: none
+
+--- mv_detail.txt ---
+worst member moved g38: builds/archaeopteryx_2026-11-10.json WF#52-WF#53 -> WB#63-WB#65
+worst member moved g57: builds/archaeopteryx_2026-11-10.json WF#52-WF#53 -> WB#43-WB#45
+cert flown Nz: builds/archaeopteryx_2026-11-10.json 2.782 -> 3.017 (reached false -> false)
+broke up g57: builds/candidates/mosquito.json master BROKE UP first wing/carbon WF#53-WF#37 by kink | card BROKE UP first wing/carbon WF#53-WF#37 by kink
+cert flown Nz: builds/candidates/mosquito.json 4.511 -> 4.251 (reached true -> true)
+cert flown Nz: builds/candidates/ruckus_std_2026-11-09.json 3.126 -> 3.137 (reached false -> false)
+broke up g57: builds/candidates/superpetrel_V4_2.json master BROKE UP first wing/carbon WF#88-WB#100 by kink | card BROKE UP first wing/carbon WF#88-WB#100 by kink
+cert flown Nz: builds/candidates/superpetrel_V4_2.json 4.142 -> 4.274 (reached true -> true)
+worst member moved g38: builds/edits/carbon_cub_ss.edits.json WF#37-WF#39 -> WF#45-WF#47
+cert flown Nz: builds/edits/carbon_cub_ss.edits.json 3.901 -> 4.282 (reached true -> true)
+cert flown Nz: builds/edits/jodel_geo.edits.json 4.139 -> 4.105 (reached true -> true)
+cert flown Nz: builds/edits/ruckus_2026-11-09.edits.json 2.997 -> 2.948 (reached false -> false)
+cert flown Nz: builds/edits/ruckus_struts_2026-11-10.edits.json 3.841 -> 3.886 (reached true -> true)
+worst member moved g57: builds/edits/utility_2026-11.edits.json WF#41-WF#43 -> WF#49-WF#51
+cert flown Nz: builds/edits/utility_2026-11.edits.json 2.909 -> 2.918 (reached false -> false)
+cert flown Nz: builds/edits/utility_2026-11.retro.json 3.984 -> 3.938 (reached true -> true)
+cert flown Nz: builds/lists/official_planes.json 3.984 -> 3.938 (reached true -> true)
+cert flown Nz: builds/lists/vehicles.json 3.984 -> 3.938 (reached true -> true)
+broke up g57: tools/fixtures/test_copies/mosquito.json master BROKE UP first wing/carbon WF#53-WF#37 by kink | card BROKE UP first wing/carbon WF#53-WF#37 by kink
+cert flown Nz: tools/fixtures/test_copies/mosquito.json 4.564 -> 4.314 (reached true -> true)
+broke up g57: tools/fixtures/test_copies/mosquito_2.json master BROKE UP first wing/carbon WF#53-WF#37 by kink | card BROKE UP first wing/carbon WF#53-WF#37 by kink
+worst member moved g57: tools/fixtures/test_copies/mosquito_2.json WB#62-WB#46 -> WB#61-WB#45
+cert flown Nz: tools/fixtures/test_copies/mosquito_2.json 4.056 -> 3.905 (reached true -> true)
+worst member moved g38: tools/fixtures/test_copies/ruckus_struts_2026-11-10.json JS#45-WF#40 -> JS#55-WF#50
+cert flown Nz: tools/fixtures/test_copies/ruckus_struts_2026-11-10.json 3.800 -> 3.869 (reached true -> true)
+broke up g57: tools/fixtures/test_copies/superpetrel_V4_1.json master BROKE UP first wing/carbon WF#49-WF#30 by kink | card BROKE UP first wing/carbon WF#49-WF#30 by kink
+cert flown Nz: tools/fixtures/test_copies/superpetrel_V4_1.json 3.845 -> 3.918 (reached true -> true)
+cert flown Nz: builds/candidates/index.json 3.984 -> 3.938 (reached true -> true)
+worst member moved g38: builds/candidates/ruckus_2026-11-09.json JS#56-WR#53 -> JS#46-WR#43
+worst member moved g57: builds/candidates/ruckus_2026-11-09.json JS#46-WR#43 -> JS#56-WR#53
+cert flown Nz: builds/candidates/ruckus_2026-11-09.json 3.702 -> 3.721 (reached false -> false)
+worst member moved g57: builds/candidates/sailPlane.json WF#45-WF#47 -> WF#37-WF#39
+cert flown Nz: builds/candidates/sailPlane.json 2.074 -> 2.058 (reached false -> false)
+cert flown Nz: builds/edits/buggy_2026-11.edits.json 3.791 -> 3.653 (reached false -> false)
+cert flown Nz: builds/edits/cub_chord160.edits.json 3.984 -> 3.938 (reached true -> true)
+cert flown Nz: builds/edits/pa18_floats_chord160.edits.json 3.984 -> 3.938 (reached true -> true)
+worst member moved g57: builds/edits/ruckus_std_2026-11-09.edits.json JS#55-WR#53 -> JS#45-WR#43
+cert flown Nz: builds/edits/ruckus_std_2026-11-09.edits.json 3.176 -> 3.163 (reached false -> false)
+worst member moved g38: builds/edits/superpetrel_V4_2.edits.json WF#37-WF#39 -> WF#45-WF#47
+worst member moved g57: builds/edits/superpetrel_V4_2.edits.json WF#37-WF#39 -> WF#45-WF#47
+cert flown Nz: builds/edits/superpetrel_V4_2.edits.json 2.118 -> 2.155 (reached false -> false)
+cert flown Nz: builds/edits/utility_2026-11.mountain.json 3.984 -> 3.938 (reached true -> true)
+cert flown Nz: builds/lists/plane_lists.json 3.984 -> 3.938 (reached true -> true)
+cert flown Nz: builds/player/risen_2026-12-04.json 3.890 -> 3.868 (reached true -> true)
+broke up g57: tools/fixtures/test_copies/mosquito_1.json master BROKE UP first wing/carbon WR#54-WR#38 by kink | card BROKE UP first wing/carbon WF#53-WF#37 by kink
+cert flown Nz: tools/fixtures/test_copies/mosquito_1.json 4.646 -> 4.396 (reached true -> true)
+cert flown Nz: tools/fixtures/test_copies/mosquito_3.json 3.944 -> 3.972 (reached true -> true)
+cert flown Nz: tools/fixtures/test_copies/superpetrel_V0.json 4.005 -> 3.878 (reached true -> true)
+verdict pairs (master -> card): {"g38 HELD -> HELD":31,"g57 HELD -> HELD":25,"g57 BROKE UP -> BROKE UP":6}
