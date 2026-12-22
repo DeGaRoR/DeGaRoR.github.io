@@ -1,4 +1,4 @@
-RUNNING pilotreds-6-all-1 (part 1 of 3, 167 gates) on a31137fd6: 6/178 jobs done; gates printed so far 0: PASS 0 / FAIL 0 / NO VERDICT(so far) 0
-now running: TUTORFLY 1862 s, ROUNDTRIP 642 s, RADIALDIV 422 s, WINCH 191 s
+RUNNING pilotreds-6-all-1 (part 1 of 3, 167 gates) on a31137fd6: 21/178 jobs done; gates printed so far 0: PASS 0 / FAIL 0 / NO VERDICT(so far) 0
+now running: GEN/0 332 s, GEN/1 309 s, GEN/2 161 s, GEN/3 121 s
 
 verdicts (from each gate's own GATE line; list of gates from run_gates' summary block — not yet printed, so from the === sections so far):
