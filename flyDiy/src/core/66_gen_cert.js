@@ -313,11 +313,12 @@ function genCertBack(S, f) {
 // toward their rigid fit (linear: they barely turn) and the regularisation; to a micrometre or 40 rounds
 // (bench-one-1: `cap` - optional, Float64Array(nb * 2): each member's tension and compression caps, the force it carries
 //  at most (perfectly plastic past it; its tangent the geometric part alone). Without it, every bit as before)
-function genCertForces(sysOf, F, cap) {
+function genCertForces(sysOf, F, cap, u0) {
   const S = sysOf(null); if (!S) return null;
   const def = S.def, n = F.length / 3, dof = S.dof, B = def.beams, P = S.X, N = S.N;
   const u = new Float64Array(n * 3), x = new Float64Array(n * 3), r = new Float64Array(N);
   const out = new Float64Array(B.length), E = new Float64Array(B.length * 4);
+  if (u0) u.set(u0);
   const resid = () => {
     for (let i = 0; i < n * 3; i++) x[i] = P[i] + u[i];
     r.fill(0);
@@ -403,12 +404,12 @@ function genCertForces(sysOf, F, cap) {
     // a step capped at 2 cm a node (the frame's own deflections are centimetres; a larger step is the slack modes'
     // linear guess, never the answer)
     let ym = 0; for (let i = 0; i < N; i++) if (Math.abs(y[i]) > ym) ym = Math.abs(y[i]);
-    if (it > 0 && ym > 0.02) { const q = 0.02 / ym; for (let i = 0; i < N; i++) y[i] *= q; }
+    if ((it > 0 || u0) && ym > 0.02) { const q = 0.02 / ym; for (let i = 0; i < N; i++) y[i] *= q; }
     du = 0;
     for (let i = 0; i < n * 3; i++) if (dof[i] >= 0) { const d = y[dof[i]]; u[i] += d; if (Math.abs(d) > du) du = Math.abs(d); }
   }
   resid();
-  out.U = i => u[i]; out.iters = it; out.conv = du;
+  out.U = i => u[i]; out.u = u; out.iters = it; out.conv = du;
   return out;
 }
 
@@ -622,14 +623,33 @@ function genLoadStatic(def, cfg) {
         if (oU[bi] > cap[bi * 2] || -oU[bi] > cap[bi * 2 + 1]) any = true;
       });
       let first = null;
+      // WS-505: the capped answer by continuation (master's genLoadStatic, 7116863e5)
+      const path = [];
+      const cappedAt = nz => {
+        let st = null;
+        for (const q of path) if (q.g <= nz + 1e-9 && (!st || q.g > st.g)) st = q;
+        if (st && Math.abs(st.g - nz) < 1e-9) return { out: st.out };
+        let g = st ? st.g : 0, u = st ? st.out.u : null, out = st ? st.out : null, h = 0.5;
+        while (g < nz - 1e-9) {
+          const gn = Math.min(nz, g + h), o = genCertForces(sys, genCertBench(def, gn).F, cap, u);
+          if (o && o.conv < 1e-3) {
+            g = gn; out = o; u = o.u.slice(); path.push({ g, out: Object.assign(o, { u }) });
+            const capped = def.beams.some((bm, bi) => o[bi] >= cap[bi * 2] || -o[bi] >= cap[bi * 2 + 1]);
+            h = Math.min(capped ? 0.1 : 0.5, h * 2);
+          } else { h *= 0.5; if (h < 0.02) return { collapse: true, at: gn }; }
+        }
+        return out ? { out } : { collapse: true, at: nz };
+      };
       // one load case, capped: null if every member holds, else the first that goes (or the wing's collapse)
       const brokenAt = nz => {
         const bc = genCertBench(def, nz);
         // WS-505: THE ELASTIC ANSWER FIRST (see master's genLoadStatic: a plain solve that converges with every member inside its
         // own limits is the capped problem's answer - nothing goes; the capped Newton could wander off and tear a member below it)
         const el = genCertForces(sys, bc.F);
-        if (el && el.conv < 1e-3 && !def.beams.some((bm, bi) => el[bi] > cap[bi * 2] || -el[bi] > cap[bi * 2 + 1])) return null;
-        const out = genCertForces(sys, bc.F, cap);
+        if (el && el.conv < 1e-3 && !def.beams.some((bm, bi) => el[bi] > cap[bi * 2] || -el[bi] > cap[bi * 2 + 1])) { path.push({ g: nz, out: Object.assign(el, { u: el.u.slice() }) }); return null; }
+        const ca = cappedAt(nz);
+        if (ca.collapse) return { at: nz, bi: -1, cls: 'wing', how: 'collapse', seam: null };
+        const out = ca.out;
         // (a plastic solve that stops short of its micrometre - members chattering at their caps - is a collapse only when the
         //  wing has really run away: its tip past the bench's cap of the semispan; otherwise it is yielding and held, as the rig)
         if (!out) return { at: nz, bi: -1, cls: 'wing', how: 'collapse', seam: null };
