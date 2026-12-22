@@ -1,0 +1,29 @@
+DONE roadlift-1: lift.js ran (exit 0 on the re-run); 138 roads, 3138456 vertices, 205877 raised. ci-lift.log and ci-lift.json are here.
+ref 08413077107d05e4f40762cf446063214c9a3c6d (world/road-lift), HEAD checked, build 932f63a7a0bf (uncommitted).
+
+NOTE: the exact command (lift.js tools --json ...) failed in 1 s: lift.js require()s path.join('tools', 'pilot_trace.js') = 'tools/pilot_trace.js', which node reads as a package name, not a path (MODULE_NOT_FOUND; ci-lift_exactcmd.log). It was re-run with the tools dir given as an absolute path ("$(pwd)/tools"), the script unchanged; that run is ci-lift.log / ci-lift.json (54 s, well under 6 GB).
+A fix for the script: path.resolve(process.argv[2]) for T, or pass ./tools.
+
+roads 138 vertices 3138456 raised 205877
+by distance outside the edge (m): n raised / >1 cm / >5 cm / >50 cm / max (m)
+  <= 0.25: 0 / 0 / 0 / 0 / 0.000
+  <= 0.5: 842 / 668 / 245 / 2 / 0.829
+  <= 1: 14708 / 11708 / 5824 / 290 / 1.272
+  <= 2: 33101 / 26425 / 13002 / 94 / 0.988
+  <= 3: 37634 / 29587 / 13953 / 37 / 3.073
+  <= 5: 52237 / 37369 / 13645 / 328 / 6.742
+  <= inf: 67355 / 49744 / 21675 / 972 / 8.854
+roads by max lift: mk_r_graveyard 8.854 m (774 >5 cm), r5 6.567 m (3074 >5 cm), r28 5.566 m (371 >5 cm), r38 5.01 m (1197 >5 cm), r21 4.988 m (212 >5 cm), r41 4.647 m (483 >5 cm), r48 4.569 m (323 >5 cm), r30 3.214 m (549 >5 cm), r3 1.968 m (1765 >5 cm), r45 1.86 m (5302 >5 cm)
+TOP spots (60 m apart):
+  {"road":"mk_r_graveyard","look":"worn","w":7.4,"x":-4282.4,"z":-8264.2,"L":8.854,"out":6.69,"shoulder":7.8,"yGround":-5,"y0":-4.93,"y1":3.92}
+  {"road":"r5","look":"worn","w":6.2,"x":-354.7,"z":-2396.4,"L":6.567,"out":7,"shoulder":11,"yGround":-5,"y0":-4.93,"y1":1.64}
+  {"road":"mk_r_graveyard","look":"worn","w":7.4,"x":-4190.4,"z":-8418.1,"L":6.507,"out":6.69,"shoulder":7.8,"yGround":-5,"y0":-4.93,"y1":1.58}
+  {"road":"r5","look":"worn","w":6.2,"x":-415.5,"z":-2414.5,"L":6.188,"out":6,"shoulder":11,"yGround":-5,"y0":-4.93,"y1":1.26}
+  {"road":"r5","look":"worn","w":6.2,"x":-665.8,"z":-2762.5,"L":6.013,"out":9,"shoulder":11,"yGround":-5,"y0":-4.93,"y1":1.08}
+  {"road":"r5","look":"worn","w":6.2,"x":-1007.1,"z":-2936,"L":6.01,"out":6,"shoulder":11,"yGround":-5,"y0":-4.93,"y1":1.08}
+  {"road":"r5","look":"worn","w":6.2,"x":-168.7,"z":-2374.3,"L":5.928,"out":5,"shoulder":11,"yGround":-4.29,"y0":-4.22,"y1":1.71}
+  {"road":"r28","look":"concrete","w":5.2,"x":-1260.9,"z":-8349.5,"L":5.566,"out":11,"shoulder":11,"yGround":-5,"y0":-4.93,"y1":0.64}
+  {"road":"r5","look":"worn","w":6.2,"x":-608,"z":-2730.8,"L":5.466,"out":10,"shoulder":11,"yGround":-5,"y0":-4.93,"y1":0.54}
+  {"road":"r5","look":"worn","w":6.2,"x":-858.3,"z":-2896.6,"L":5.174,"out":8,"shoulder":11,"yGround":-5,"y0":-4.93,"y1":0.24}
+  {"road":"r38","look":"dirt","w":3.6,"x":-1935.2,"z":-23709.8,"L":5.01,"out":7.93,"shoulder":8.5,"yGround":-2.25,"y0":-2.18,"y1":2.83}
+  {"road":"r21","look":"gravel","w":3.6,"x":-3218.3,"z":-2376.9,"L":4.988,"out":9.5,"shoulder":9.5,"yGround":-5,"y0":-4.93,"y1":0.06}

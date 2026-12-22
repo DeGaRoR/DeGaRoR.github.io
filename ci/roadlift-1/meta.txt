@@ -1,0 +1,12 @@
+job: roadlift-1 (from * World, WS-369)
+ref: 08413077107d05e4f40762cf446063214c9a3c6d (world/road-lift)
+HEAD checked: 08413077107d05e4f40762cf446063214c9a3c6d
+origin/master: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+nproc: 4, node v22.24.0
+cmd: cd flyDiy && node tools/build.js (uncommitted) && node --max-old-space-size=6144 tools/_wip/roadside/lift.js tools --json ci-lift.json > ci-lift.log 2>&1
+UTC start: 2026-12-22T11:40:58Z
+build: build 932f63a7a0bf
+lift.js exit 1
+UTC end: 2026-12-22T11:41:02Z
+re-run: node --max-old-space-size=6144 tools/_wip/roadside/lift.js "$(pwd)/tools" --json ci-lift.json > ci-lift.log 2>&1   (UTC start 2026-12-22T11:41:14Z)
+re-run lift.js exit 0 (UTC end 2026-12-22T11:42:08Z)
