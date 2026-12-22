@@ -1,0 +1,136 @@
+a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered gate once on one commit; this is WORKER-3's list). ref = a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (claude/ready/a0-hp-test-1, build 5e2c1bb13192; built as committed, not built here, nothing committed). The list: claude/a0-hp-jobs 0978653a1 a0-hp-3.txt, each line run with bash from flyDiy/ in order (line 1 fetches origin/master, line 2 checks HEAD: meta.txt; tools/run_gates_long.js = run_gates.js with a 3 h timer, uncommitted, never committed). Verdicts from each gate's own GATE line only; no GATE line = NO VERDICT with its reason (CUT, THROW, OOM, SKIP), never PASS or FAIL. A NO VERDICT gate runs once more alone (--jobs=1), and both are reported. Red rows = rows with FAIL or ✗, and the red-row marks ! (SCENERYED), X cells and REGRESSED (PILOTMATRIX), DIFFER (INSTANT). BASE: each red gate once on 28eb53644 (master, the live release; built as committed, HEAD checked) in its own worktree, unless a full log on exactly 28eb53644 is kept: then it is named.
+
+##### L1 (a295de805): cd flyDiy && git fetch -q origin master:refs/remotes/origin/master   # FIRST: a fresh origin/master for COMMITHYGIENE (01:23:16)
+##### L1 exit 0 (01:23:16)
+
+== one row per gate (own GATE line):
+  NIGHTVISIBILITY  | -
+  STEADY20         | -
+  TOTEM            | -
+  LIVERYREACH      | -
+  CAGEFIT          | -
+  SWAY             | -
+  SHADOWSKY        | -
+  WS156            | -
+  GROUNDBOX        | -
+  FLEET            | -
+  PACECADENCE      | -
+  SCENERY          | -
+  ENGINE           | -
+  PERFBENCH        | -
+  MISSIONLIVE      | -
+  PANEL            | -
+  GENPAIRS         | -
+  WIRES            | -
+  PROPFIT          | -
+  WORKBENCH        | -
+  TECH             | -
+  ANIMALS          | -
+  FLAPS            | -
+  PLOTQUERY        | -
+  FLOATLETTERS     | -
+  GEO              | -
+  BUILD            | -
+  DEPOSITCOST      | -
+  FARSLOTS         | -
+  LIVERYSTICKERS   | -
+  DEFAULT          | -
+  PWA              | -
+  MISSIONS         | -
+  MUDCOAT          | -
+  FRAMES           | -
+  SPITFIX          | -
+  GFXLOOK          | -
+  PRICE            | -
+  NAMES            | -
+  PLANEFICHE       | -
+  SPAWNSEAT        | -
+  WINDRASTER       | -
+  AA               | -
+  CLOUDGHOST       | -
+  CABIN            | -
+  QUADWIN          | -
+  STRUTOPT         | -
+  BC7              | -
+  MISSIONPROPS     | -
+  RPM              | -
+  LAWN             | -
+  INTERIORCUT      | -
+  FLOATS           | -
+  SIMWORKER-START  | -
+  STRIPSURF        | -
+  HOUSE            | -
+  HULLOVER         | -
+  WEIGHT           | -
+  CITYHOST         | -
+  ENGDRAWN         | -
+  METKIT           | -
+  NEWPLANE         | -
+  HINGE            | -
+  DMGPOD           | -
+  BRAKEDRAW        | -
+  MAPBAKE          | -
+  DMGMEMBERS       | -
+  DMGSKINGPU       | -
+  SCENERYED        | -
+  SPECFIX          | -
+  BIPLANE          | -
+  COVERGROW        | -
+  DMGSKIN          | -
+  AUDIOENG         | -
+  TESTFIELD        | -
+  ENGTORQUE        | -
+  DMGPLOUGH        | -
+  POD              | -
+  DMGFLOATTO       | -
+  CANDIDATES       | -
+  KTX2             | -
+  AUDIO            | -
+  OBSTACLE         | -
+  PILOTACT         | -
+  TRAILER          | -
+  WIPLINE          | -
+  DMGCOMPOSITE     | -
+  MUDFLY           | -
+  SPLAT            | -
+  GARAGEVIEW       | -
+  CARDS            | -
+  SHEETWORKER      | -
+  GARAGEBUGS       | -
+  DMGSETTLE        | -
+  APHONEST         | -
+  ROOMMERGE        | -
+  WETFX-PAGE       | -
+  TREEHIT          | -
+  GARAGETAPS       | -
+  CTXRESTORE       | -
+  COMPSTEPS        | -
+  DMGWALL          | -
+  FREIGHT          | -
+  SOAR             | -
+  SNOWFLY          | -
+  PREMCOOK         | -
+  INSTANTREL       | -
+  GEN              | -
+  FLOATSCLASSIC-WATER | -
+  DMGDRIVE         | -
+  SKISARDENT       | -
+  WS109            | -
+  TREECRASH        | -
+  GAUGECULL        | -
+  PROFILE          | -
+  SKIP-AMPHIB      | -
+  SKISEL           | -
+  ROUNDTRIP        | -
+  SIMWORKER-EDGES  | -
+  PILOTMATRIX      | -
+  INSTANT          | -
+  OPENORDER        | -
+  DMGDETERMINISM   | -
+
+== every FAIL row, word for word:
+
+OOM kills since the container restart: 4
+  [11888.996697] Memory cgroup out of memory: Killed process 7242 (node) total-vm:59765204kB, anon-rss:6541800kB, file-rss:33356kB, shmem-rss:0kB, UID:0 pgtables:61168kB oom_score_adj:0
+  [12373.641612] Memory cgroup out of memory: Killed process 7298 (node) total-vm:60643092kB, anon-rss:7439708kB, file-rss:33300kB, shmem-rss:0kB, UID:0 pgtables:79456kB oom_score_adj:0
+  [16604.967903] Memory cgroup out of memory: Killed process 13041 (chrome) total-vm:1539091852kB, anon-rss:4853580kB, file-rss:2244kB, shmem-rss:73048kB, UID:0 pgtables:26892kB oom_score_adj:300
