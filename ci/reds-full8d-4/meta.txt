@@ -39,3 +39,5 @@ L11 start 2026-12-22T15:05:35Z: node tools/run_gates_long.js --no-build --jobs=1
 L11 end   2026-12-22T15:18:04Z
 L12 start 2026-12-22T15:18:07Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PARKED
 L12 end   2026-12-22T15:29:09Z
+L13 start 2026-12-22T15:29:12Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
+L13 end   2026-12-22T15:44:40Z
