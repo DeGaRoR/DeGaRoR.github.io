@@ -1,0 +1,9 @@
+build exit 0
+1
+V2 T0.25 exit 1 |  FAIL 1.67 m/s into / off worst speed back 1.94 
+V2 T0.3 exit 0 |  ok 1.25 m/s into / off worst speed back 2.21 
+V2 T0.35 exit 0 |  ok 1.47 m/s into / off worst speed back 2.92 
+V2 T0.4 exit 0 |  ok 1.28 m/s into / off worst speed back 3.31 
+V2 T0.45 exit 0 |  ok 1.03 m/s into / off worst speed back 3.63 
+END 0
+### command exit 0
