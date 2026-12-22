@@ -13,3 +13,4 @@ patch: r60-cook.patch (2.3M)
 build: node tools/build.js exit 0, 2026-12-22T20:34:34Z - 2026-12-22T20:34:37Z (not committed)
 gates on e71150c2a: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PREMCOOK,PREMRASTER,MAPBAKE,TOWNKIT,CITYCOOK,PARKED,PREMISES,NAMES,COMMITHYGIENE exit 0, 2026-12-22T20:34:37Z - 2026-12-22T20:53:33Z
 nproc 4; node v22.23.5; beside: pl-edit-a-dc3 (one process)
+results pushed 2026-12-22T20:55:16Z; variant B's 9 gates go to a WORKER-4 helper (results will be added under ci/r60-cook/B/)
