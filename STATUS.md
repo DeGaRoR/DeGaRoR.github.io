@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T08:24:56Z (UTC)
+- updated: 2026-12-22T08:25:00Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-boathull-c3b (A0 Integration (A0-BOAT, the boat-hull ready; first in line; runs beside openfus1-gates-b); ref fe23faa27)
-- last progress: 2026-12-22T08:24:56Z a0-boathull-c3b: batch 1 done
+- last progress: 2026-12-22T08:25:00Z a0-boathull-c3b: batch 2 starts
 
 ## Queue (in order)
 0. reds-hp3r-1 (* A0 REDS, hp-test-3's ready = landing): f020d5a3b (built, --no-build); DMGFABRIC,DMGWRECK,DMGSKINGPU,DMGDRIVE,DMGPAGEW,COMMITHYGIENE,BUILT --jobs=2 --verbose, all node (nothing skipped); out claude/ci-results-reds-hp3r-1. Starts beside openfus as soon as a0-boathull-c3b ends (~08:40Z), ~30 min.
