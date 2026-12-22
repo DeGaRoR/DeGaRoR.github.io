@@ -1,0 +1,17 @@
+runner: WORKER-7e (cloud, spawned by WORKER-7)
+job: reds-full8d-6 (from A0 REDS: a fresh full count of master)
+ref: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master, built: --no-build, never built here)
+HEAD: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+rules: origin/claude/reds-full-jobs @ 3dfee2d6196a2dbecc3419bb99d4c23badd95bb5 full8d/README.txt, list full8d/reds-full8d-6.txt
+UTC start: 2026-12-22T12:30:48Z
+nproc: 4
+node: v22.24.0
+commands: every non-# line of reds-full8d-6.txt, in order, from flyDiy/, one at a time (one lane), each line's output in line-NN.log
+withheld (SKIPPED-BROWSER, the runner's rule: page/Chrome gates are not run on node-only runners):
+  GARAGEBUGS (removed from line 7: it runs tools/plane_shot.js's real garage page in Chromium - its header and spawnSync of plane_shot.js)
+  DMGDETERMINISM (line 15: its part 4 launches headless Chromium through playwright, which is installed here)
+  SOFTGPU (line 16: boots the real page through tools/soft_still.js in headless Chromium)
+kept after reading their headers (node only, a vm or tools/_page_node.js): GLLOSS, PHONEFX, UISMOKE-PHONE, CREWSEATS, CLOUD, SHEETWORKER (its --browser mode not used), ENERGY
+DMGFPS: run (its verdict is a bitwise comparison across batchings, not a wall-clock or fps limit) - no SKIPPED-TIMING
+watchdog: a chrome process under a run_gates_long.js gate stops that gate -> SKIPPED-BROWSER (watchdog.log)
+tools/run_gates_long.js: made by line 1, never committed
