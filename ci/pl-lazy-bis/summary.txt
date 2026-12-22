@@ -1,7 +1,13 @@
-PART 1 (the bisect follows in later commits on this branch)
-ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, built f78a66a730ee, cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=LAZY
+PART 2: the bisect. RESULT: no green commit found - the row is red at the earliest testable built master commit, so it cannot be bisected to a first red commit.
 
+Row (8dec759d6, word for word):
   FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
-GATE LAZY: FAIL (1)
 
-A first run (kept as head_..._run1_discarded_oom.log) gave FAIL (12) with 'Target crashed' / 'Error creating WebGL context': the box was out of memory then (other probes beside it). Discarded; the run above was alone.
+Probed (LAZY alone, --no-build --jobs=1, each its own worktree; one gate on the box at a time):
+  8dec759d6 12-22 (master head, built f78a66a730ee)   RED: the row above; GATE LAZY: FAIL (1)
+  2a751985a 12-02 HOTFIX 30 (built)                    RED: FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+  5f3f2c797 10-22 train L22b (built)                   RED: FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.df5cd4af.js once and ran it
+  7abc31170 10-18 (the first-parent master commit that brought ROUTE-LAZY dc43c8bbe, the row's own commit): NOT a built tree (STALE CORE: flight_core.js built from other sources) - untestable with --no-build
+
+So in this cloud worker (Linux, Playwright's chromium headless shell, SwiftShader) the row has been red since ROUTE-LAZY landed: every other LAZY row passes at each point. It reads as environment-dependent (the door's demand does not show as exactly one fetch of route_draw.<h8>.js here), not as a master regression. The row prints no reason (no dem.err).
+Not done: a build of 7abc31170 to test it (a build was not asked for); a run on the user's PC to compare.

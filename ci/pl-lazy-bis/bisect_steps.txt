@@ -1,0 +1,10 @@
+== bisect lazy LAZY over /tmp/claude-0/s/644629377003/scratchpad/bis/built_head.txt #2..#131 rows /door's first demand/ start 15:42:12
+#2 2a751985a RED  1 rows | GATE LAZY: FAIL (1)
+lo #2 not green (r=1): stop
+STOP-LO
+== bisect lazy LAZY over /tmp/claude-0/s/644629377003/scratchpad/bis/built_lazy_old.txt #1..#230 rows /door's first demand/ start 15:51:01
+#1 7abc31170 probe 1 crashed or no GATE line, retry
+== bisect2 lazy LAZY over /tmp/claude-0/s/644629377003/scratchpad/bis/built_lazy_old2.txt #1..#101 rows /door's first demand/ start 16:18:45
+#1 5f3f2c797 RED  1 rows | GATE LAZY: FAIL (1)
+lo #1 not green (r=1): stop
+STOP-LO

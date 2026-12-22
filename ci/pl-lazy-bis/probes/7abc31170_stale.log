@@ -1,0 +1,41 @@
+=== LAZY ===
+ok   one career_core.<h8>.js beside the page (career_core.2af2acd7.js)
+  ok   career_core.2af2acd7.js: named by its own sha256 (2af2acd7)
+  ok   MANIFEST.career: the nine career-only modules (72_contract_data.js, 73_contracts.js, 74_career.js, 75_career_wire.js, 76_economy.js, 76_procure.js, 76_pilots.js, 76_freight.js, 77_freight_load.js)
+  ok   career_core = the nine modules concatenated in MANIFEST.core's order (343.1 KB)
+  ok   index.html inlines none of the nine (a signature each: const CONTRACT_FIELDS = { | const CONTRACT_KINDS = ['con | const CAREER_V = 2; | const CAREER_MAP_LOOK = { fi | const ECON_V = 1; | const PROCURE_V = 1; | const FREIGHT_V = 1; | const PILOTS_V = 1; | const FREIGHT_LOAD_V = 1;)
+  ok   index.html inlines every other core module (57)
+  ok   the page's career loader names career_core.2af2acd7.js
+  ok   dev.html tags exactly the nine data-career (9) and its promote skips them outside the rule
+  ok   dev.html's promote: data-career only under FLYDIY_CAREER_WANT()
+  FAIL tools/flight_core.js = every MANIFEST.core module in order, the nine included (3264.9 KB)
+  ok   the page's core runs alone
+  ok   before the career: none of its 379 globals exists
+  ok   career_core.2af2acd7.js runs right after it
+  ok   after it, every career global the page names resolves (297 names across app.js, world_boot.js, map_menu.js, freight_load.js and the core)
+[stderr]
+/tmp/claude-0/s/644629377003/scratchpad/bis/wt-lazy-7abc31170/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/644629377003/scratchpad/bis/wt-lazy-7abc31170/flyDiy/tools/flight_core.js was built from other sources (body-sha256 d4a09ce927a58493, its src/core now 7f13b7d1ebc1ffcb) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/644629377003/scratchpad/bis/wt-lazy-7abc31170/flyDiy/tools/_core_fresh.js:26:20)
+    at /tmp/claude-0/s/644629377003/scratchpad/bis/wt-lazy-7abc31170/flyDiy/tools/flight_core.js:51257:47
+    at Object.<anonymous> (/tmp/claude-0/s/644629377003/scratchpad/bis/wt-lazy-7abc31170/flyDiy/tools/flight_core.js:51258:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.24.0
+(exit code 1)
+
+──────── summary ────────
+LAZY      FAIL     0.8 s
+total              0.8 s
+
+BATTERY: FAIL — never deliver red.
+(probe: 7abc31170 exit 1, 1 s, 16:17:53)
