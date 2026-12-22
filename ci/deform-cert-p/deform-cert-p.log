@@ -177,3 +177,5 @@ core tools/flight_core.js PHYSICS_V 11 GEN_CERT_V 8, 135 builds
 29 (Test copy: twin boom): unsolved 0, held 0, over 1e6 N 0/619, largest 34 kN, 40.8 s
 30 (Test copy: composite Jodel): unsolved 0, held 0, over 1e6 N 0/502, largest 23 kN, 35.6 s
 33 (Test copy: Twin busher 2): unsolved 0, held 0, over 1e6 N 0/731, largest 73 kN, 83.5 s
+34 (Test copy: Twin busher 3): unsolved 0, held 0, over 1e6 N 0/747, largest 62 kN, 87.1 s
+51 (Test copy: 172R on Wipline 2350, STC prop (REAL-FIGURES c172rf; retiring: what REAL-FIGURES tests for the floats is decided in ONE-CESSNA, with them)): unsolved 0, held 0, over 1e6 N 0/558, largest 106 kN, 43.1 s
