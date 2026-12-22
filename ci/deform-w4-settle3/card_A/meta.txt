@@ -1,0 +1,9 @@
+card SHA requested: 7c2b86a4d3f932389b0f149d9f54dd1378c17116 (claude/deform-settle-wip; parent e633fb277)
+git rev-parse HEAD: 7c2b86a4d3f932389b0f149d9f54dd1378c17116
+worktree: git worktree add --detach /workspace/wt_cardA2 7c2b86a4d3f932389b0f149d9f54dd1378c17116
+build: node tools/build.js (from flyDiy/) exit 0, started 2026-12-22T15:58:31Z
+command (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGMEMBERS,DMGCERT,DMGGEAR,DMGNOSE,DMGFALL,DMGINST,DMGINTEGRITY,DMGCRASHUI,DMGSKINGPU,DMGWALL,DMGHEAL,DMGDAMP,DMGTYRE,DMGFABRIC,DMGSCAR,DMGOCCUPANT,SLOPE,TREECRASH,OBSTACLE,SKINMAT 2>&1 | tee run.log
+run 1: started 2026-12-22T15:58:38Z UTC, killed by the session tool's 2 h background cap ~17:58 UTC (run_cut1.log)
+run 2 (same command, launched with setsid nohup): UTC start 2026-12-22T17:58:59Z, UTC end 2026-12-22T20:23:59Z, run_gates exit 1
+nproc: 4
+node -v: v22.24.0
