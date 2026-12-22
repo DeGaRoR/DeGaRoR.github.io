@@ -1,4 +1,4 @@
-STATUS: RUNNING
+STATUS: DONE
 
 ## list1
 OBSTACLE FAIL
@@ -60,7 +60,7 @@ TREECRASH FAIL  [3 shards: PASS FAIL FAIL]
       FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
 list1 totals: PASS 10, FAIL 9, NO VERDICT 0
 
-## list2 (RUNNING)
+## list2
 DMGSETTLE FAIL
       FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
       FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
@@ -68,7 +68,7 @@ DMGSETTLE FAIL
 DMGWALL FAIL
       FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
       FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
-HITBOX PENDING
+HITBOX PASS
 PARKED PASS
-list2 totals: PASS 1, FAIL 2, NO VERDICT 0, PENDING 1
+list2 totals: PASS 2, FAIL 2, NO VERDICT 0
 
