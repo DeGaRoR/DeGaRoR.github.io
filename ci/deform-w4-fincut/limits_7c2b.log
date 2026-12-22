@@ -1,0 +1,5 @@
+ROW | cub | FIN | kind caps | Mu 6683.3 | Mv 20286.1 | T 11712.2 | fittings - (no ref exported) | members across 16 | bend/N 5.711e-5 | twist/N 5.046e-5 | twist/bend 0.884 | ref dmg.ref||root unweighted
+ROW | jodel | FIN | kind caps | Mu 758.6 | Mv 3008.4 | T 1736.9 | fittings - (no ref exported) | members across 16 | bend/N 5.215e-4 | twist/N 3.201e-4 | twist/bend 0.614 | ref dmg.ref||root unweighted
+ROW | metal | FIN | kind caps | Mu 4964.9 | Mv 24642.6 | T 14227.4 | fittings - (no ref exported) | members across 16 | bend/N 1.301e-4 | twist/N 3.332e-5 | twist/bend 0.256 | ref dmg.ref||root unweighted
+ROW | floats | FIN | kind caps | Mu 6846.4 | Mv 25273.2 | T 14591.5 | fittings - (no ref exported) | members across 16 | bend/N 2.087e-5 | twist/N 5.357e-5 | twist/bend 2.567 | ref dmg.ref||root unweighted
+ROW | twinFloats | FIN | kind caps | Mu 7914.7 | Mv 36124.0 | T 20856.2 | fittings - (no ref exported) | members across 16 | bend/N 3.768e-5 | twist/N 4.137e-5 | twist/bend 1.098 | ref dmg.ref||root unweighted

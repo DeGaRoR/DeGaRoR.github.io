@@ -1,0 +1,30 @@
+DONE deform-w4-fincut step 1 (limits.txt) - on 6b09a3e9b every FIN root cut now comes from its 16 fittings as a bolt group; the bending limit Mu rises on all five builds (Jodel x16.9, metal x2.05, floats x1.93, twin x1.58, Cub x1.25) while Mv and T fall on four (all but the Jodel); and the predicted twist/bend drops to 0.148-0.213 on ALL five, so every fin is now predicted to part by BEND - the Cessna on floats included (2.567 -> 0.191), which parted by twist in every run so far (deform-w4-cl3: FIN root by twist at 4.27 s).
+
+Probe only (no GATE verdict): fin_limits.js (in this folder), run from flyDiy/ of each built checkout: node /workspace/probes/fin_limits.js
+- card 6b09a3e9bd3b159197f7f497ae8cf26b5481cc7b (claude/deform-fincut-wip), built exit 0 -> limits_card.log
+- base 7c2b86a4d3f932389b0f149d9f54dd1378c17116 (the worktree WORKER-4 built for deform-w4-settle3, rev-parse checked) -> limits_7c2b.log
+sim.clusterCuts() after reset(0), damage on (tools/_treecrash_lib.js defOf sets params.damage true). 'fittings' = the cut's ref nodes, which 6b09a3e9b exports (clusterCuts' new ref/refW); 7c2b86a4d exports none, so there the members across the cut are given.
+twist/bend: the formula of 6b09a3e9b's _dmg_clusters_check.js finPred, copied (a side load at the fin's mass centroid about the cut's reference centre: on the card its ref weighted by refW, on 7c2b the cluster's dmg.ref || dmg.root unweighted, as 767809814's check did). Check: the 7c2b ratios equal deform-w4-cl3's printed ones to every digit (0.884, 0.614, 0.256, 2.567, 1.098).
+
+build       | Mu N.m  card / 7c2b (x)            | Mv N.m  card / 7c2b (x)            | T N.m  card / 7c2b (x)             | fittings (7c2b: members) | twist/bend card / 7c2b (predicted mode)
+cub         |    8343.1 /    6683.3 (x1.25)      |    8847.1 /   20286.1 (x0.44)      |   10690.1 /   11712.2 (x0.91)      | 16 (16)           | 0.209 (bend) / 0.884 (bend|twist)
+jodel       |   12834.1 /     758.6 (x16.92)     |   15028.2 /    3008.4 (x5.00)      |   15594.4 /    1736.9 (x8.98)      | 16 (16)           | 0.213 (bend) / 0.614 (bend)
+metal       |   10158.1 /    4964.9 (x2.05)      |   12981.6 /   24642.6 (x0.53)      |   12080.0 /   14227.4 (x0.85)      | 16 (16)           | 0.148 (bend) / 0.256 (bend)
+floats      |   13180.0 /    6846.4 (x1.93)      |   12772.0 /   25273.2 (x0.51)      |   11906.2 /   14591.5 (x0.82)      | 16 (16)           | 0.191 (bend) / 2.567 (twist)
+twinFloats  |   12469.2 /    7914.7 (x1.58)      |   15669.2 /   36124.0 (x0.43)      |   15242.9 /   20856.2 (x0.73)      | 16 (16)           | 0.200 (bend) / 1.098 (bend|twist)
+
+(the predicted mode as 6b09a3e9b's check reads it: inside 0.8-1.25 either bend or twist passes, outside it the larger share)
+
+== the probe's rows, word for word ==
+card 6b09a3e9b:
+ROW | cub | FIN | kind caps | Mu 8343.1 | Mv 8847.1 | T 10690.1 | fittings 16 | members across 16 | bend/N 6.207e-5 | twist/N 1.300e-5 | twist/bend 0.209 | ref cut ref/refW
+ROW | jodel | FIN | kind caps | Mu 12834.1 | Mv 15028.2 | T 15594.4 | fittings 16 | members across 16 | bend/N 4.299e-5 | twist/N 9.148e-6 | twist/bend 0.213 | ref cut ref/refW
+ROW | metal | FIN | kind caps | Mu 10158.1 | Mv 12981.6 | T 12080.0 | fittings 16 | members across 16 | bend/N 8.159e-5 | twist/N 1.209e-5 | twist/bend 0.148 | ref cut ref/refW
+ROW | floats | FIN | kind caps | Mu 13180.0 | Mv 12772.0 | T 11906.2 | fittings 16 | members across 16 | bend/N 5.984e-5 | twist/N 1.143e-5 | twist/bend 0.191 | ref cut ref/refW
+ROW | twinFloats | FIN | kind caps | Mu 12469.2 | Mv 15669.2 | T 15242.9 | fittings 16 | members across 16 | bend/N 6.019e-5 | twist/N 1.206e-5 | twist/bend 0.200 | ref cut ref/refW
+7c2b86a4d:
+ROW | cub | FIN | kind caps | Mu 6683.3 | Mv 20286.1 | T 11712.2 | fittings - (no ref exported) | members across 16 | bend/N 5.711e-5 | twist/N 5.046e-5 | twist/bend 0.884 | ref dmg.ref||root unweighted
+ROW | jodel | FIN | kind caps | Mu 758.6 | Mv 3008.4 | T 1736.9 | fittings - (no ref exported) | members across 16 | bend/N 5.215e-4 | twist/N 3.201e-4 | twist/bend 0.614 | ref dmg.ref||root unweighted
+ROW | metal | FIN | kind caps | Mu 4964.9 | Mv 24642.6 | T 14227.4 | fittings - (no ref exported) | members across 16 | bend/N 1.301e-4 | twist/N 3.332e-5 | twist/bend 0.256 | ref dmg.ref||root unweighted
+ROW | floats | FIN | kind caps | Mu 6846.4 | Mv 25273.2 | T 14591.5 | fittings - (no ref exported) | members across 16 | bend/N 2.087e-5 | twist/N 5.357e-5 | twist/bend 2.567 | ref dmg.ref||root unweighted
+ROW | twinFloats | FIN | kind caps | Mu 7914.7 | Mv 36124.0 | T 20856.2 | fittings - (no ref exported) | members across 16 | bend/N 3.768e-5 | twist/N 4.137e-5 | twist/bend 1.098 | ref dmg.ref||root unweighted

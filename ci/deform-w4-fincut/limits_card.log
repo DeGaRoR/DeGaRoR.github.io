@@ -1,0 +1,5 @@
+ROW | cub | FIN | kind caps | Mu 8343.1 | Mv 8847.1 | T 10690.1 | fittings 16 | members across 16 | bend/N 6.207e-5 | twist/N 1.300e-5 | twist/bend 0.209 | ref cut ref/refW
+ROW | jodel | FIN | kind caps | Mu 12834.1 | Mv 15028.2 | T 15594.4 | fittings 16 | members across 16 | bend/N 4.299e-5 | twist/N 9.148e-6 | twist/bend 0.213 | ref cut ref/refW
+ROW | metal | FIN | kind caps | Mu 10158.1 | Mv 12981.6 | T 12080.0 | fittings 16 | members across 16 | bend/N 8.159e-5 | twist/N 1.209e-5 | twist/bend 0.148 | ref cut ref/refW
+ROW | floats | FIN | kind caps | Mu 13180.0 | Mv 12772.0 | T 11906.2 | fittings 16 | members across 16 | bend/N 5.984e-5 | twist/N 1.143e-5 | twist/bend 0.191 | ref cut ref/refW
+ROW | twinFloats | FIN | kind caps | Mu 12469.2 | Mv 15669.2 | T 15242.9 | fittings 16 | members across 16 | bend/N 6.019e-5 | twist/N 1.206e-5 | twist/bend 0.200 | ref cut ref/refW
