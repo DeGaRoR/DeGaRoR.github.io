@@ -1,13 +1,13 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T15:42:45Z (UTC)
+- updated: 2026-12-22T15:51:05Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-hp3-1 (* A0 Assist hotfix candidate; ref 579fb232f; ALONE, one lane) - L26 of 26 (last gate), then the base run
-- last progress: 2026-12-22T15:42:45Z a0-cut3-1..3 handed to helpers 6e/6f/6b
+- running: a0-hp3-1 (* A0 Assist hotfix candidate; ref 579fb232f; ALONE, one lane) - L26 of 26 (RWYTREES), then the base run
+- last progress: 2026-12-22T15:51:05Z cut3-1..3 queued here (helpers blocked); pl-edit-g2 DONE
 
 ## Queue (in order)
 RUNNING ALONE (one lane, the README's rule): a0-hp3-1 (* A0 Assist, HOTFIX CANDIDATE, list claude/a0-hp3-jobs 275d03758) on 579fb232f, since 09:40Z; 26 lines; SKIPPED-BROWSER 6 (PAGERIG, LAZY, GARAGEBUGS-PAGE, NOCONES, DMGCERTCOST, FLOATDUP), SKIPPED-TIMING 12 (DUST, PILOT, CLIMATE, LOOKS, TOW, SINKVIS, BIOME, CREWLOAD, DRIVE-TRIP, AFB0220, SCENEDETAIL, HYDRODYN); then the red gates once on master 8dec759d6. Out claude/ci-results-a0-hp3-1.
-PARALLEL (helpers): a0-cut3-1 on 6e, a0-cut3-2 on 6f, a0-cut3-3 on 6b (A0 Assist, cut 3, beside everything here). WORKER-7: cut3-4..7.
+NEXT AFTER a0-hp3b-2 (landing, one lane each): a0-cut3-1, a0-cut3-2, a0-cut3-3 (* A0 Assist, cut 3, 1bcac9b09; helpers 6e/6f/6b blocked by the org container limit, so they run here unless a helper starts one first). WORKER-7: cut3-4..7. Then openfus + the side lane below.
 ORDER DECIDED (11:5xZ, WORKER-6, on the user's word to decide): a0-hp3-1 runs alone to its end, then a0-hp3b-2 alone (A0 Assist: right after hp3-1) (the hotfix candidate, placed ahead of the queue; the restart had already stopped openfus and reds-hp3r-1). Then openfus1-gates-b resumes from batch 2 in the main lane, and the side lane runs a0-rt-fix-4, dc3v3-pics, skis2-g1, labback-4 beside it, in that order.
 THEN (automatic, when a0-hp3-1 ends):
  NEXT, also alone (one lane): a0-hp3b-2 (* A0 Assist, list 04141125d) on 983b725fa (claude/a0-hp-test-3b, built): CABINLAMP,GARAGEBUGS,BUGBATCH,CREWSYM,HULL,TANKBAYS, all node (GARAGEBUGS runs --only=node), nothing skipped; red ones once on master 8dec759d6; out claude/ci-results-a0-hp3b-2.
@@ -33,6 +33,7 @@ THEN (automatic, when a0-hp3-1 ends):
 - a0-boathull-diag2: DONE a0-boathull-diag2 on 7454666e2: 1 commands run (exit codes below) -> claude/ci-results-a0-boathull-diag2
 - a0-boathull-c3b (A0-BOAT, the boat-hull ready; ran beside openfus): DONE on fe23faa27 (HEAD checked, no build; worktree clean after, _cage_join.js restored). CARDS SKIPPED-BROWSER, WATERDAMP SKIPPED-TIMING. CARD side: PASS 14 / FAIL 0. MASTER-JOIN side (28eb53644's _cage_join.js laid over): PASS 13 / FAIL 1: BOATLAB, 9 B4 rows (the drawn keel +58.9..+64.6 cm from the floated keel, aftBlade, seawind, pylonTractor, be103, tandem, rodBoat, twoStep, fourBare, pushAft). By check name all 9 rows are red on master-join only. -> claude/ci-results-a0-boathull-c3b (f5cc02e)
 - reds-hp3r-1 DROPPED ~09:50Z at * A0 REDS' word (a0-hp3-1 covers it). PARTIAL: DMGDRIVE PASS; DMGFABRIC, DMGSKINGPU, DMGWRECK, DMGPAGEW, COMMITHYGIENE, BUILT NO VERDICT (CUT: the container was reclaimed at 08:48:23Z) -> claude/ci-results-reds-hp3r-1
+- pl-edit-g2 (* Perf Lead; helper 6d; 440256c18): DONE 15:45Z. Branch side: the 8 gates PASS (UISMOKE, GARAGERES, BOOT, GARAGEFIRST, BUILD, EDBUGS, GARAGEBUGS, COMMITHYGIENE); _instant_pick_check.js: GATE INSTANTPICK FAIL (23 rows differ). Master b9fafbf67 (HEAD checked): the 8 gates PASS; INSTANTPICK not run there (the job's master command named only the 8) -> claude/ci-results-pl-edit-g2 (883b4521e)
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
@@ -62,3 +63,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
   - BROWSER: the 6 of hp3 + CLOUDSOFT, DMGDETERMINISM, CARDS, BETA, GARAGETAPS, SHEETWORKER, TREESHEETS, SPLAT (_splat_check.js:661 headless Chrome), PILOTPAGE (tour_real.js / rollout_perf.js);
   - TIMING: the 12 of hp3 + TESTFIELD, BIPLANE, DMGSCUFF, DEPOSITCOST (:92 tN<0.5*tO), HITBOX (:170 tMax<400 ms), MUDCOAT (:107 us<1), SCENERYED (:336/337/621), TRAILER (:174 PERF row), CREWSEATS (:176/178 Date.now windows), DMGLOOK (:178 planMs<2 ms), FLIGHTREC (:450 own<20 us), ROLLANIM (:654 us<200).
   - Lists 6 and 7 are timing lists: WORKER-7's.
+- 15:51Z a0-cut3 helpers BLOCKED: the sessions of 6e, 6f and 6b could not get a container ("Too many tasks at once", provision rate_limited / org_container_limit, 15:42Z and 15:44Z), and a new session would hit the same limit. FALLBACK, decided by WORKER-6: a0-cut3-1, 2 and 3 run HERE, one by one and alone (one lane), right after a0-hp3b-2. Each is skipped here if a helper got a container and started it first (its out branch already exists). The helpers were told to check for the branch first and to decline after 22:00Z. openfus and the side lane wait behind cut3: release landing first.
