@@ -253,4 +253,6 @@ DERIVED list:21   PASS       exit 0
 
 gate rows so far: PASS 70 / FAIL 13 / NO VERDICT 0 / SKIP 0
 DERIVED planes: PASS 8 / FAIL 0 / NO VERDICT 0
+WORKER-5 (verified from the line logs, 2026-12-22T17:1xZ): 70 PASS / 13 FAIL / 0 NO VERDICT from every shard's own GATE line; DERIVED 8 planes PASS (8 "GATE DERIVED: PASS", exit 0); all 36 distinct FAIL rows of the line logs are above, word for word.
+BROWSER NOTE (A0 REDS' README: a gate whose page cannot run is to be said at once): two of the 13 FAILs are the cloud browser's, by their own rows - PHONETAP FAIL (2): "page_rig: not on a real GPU: ANGLE (... SwiftShader ...)" for both builds; PILOTPAGE FAIL (4): "*** Error: no page target" / "no report read" on every route. Their GATE lines say FAIL, so they stay FAIL here; neither measured the game on this machine (no GPU here). They need the box with a real GPU for a game verdict.
 REDS FULL 5 DONE  PASS 70 / FAIL 13 / NO VERDICT 0  (DERIVED planes: PASS 8 / FAIL 0 / NO VERDICT 0)
