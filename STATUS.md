@@ -1,6 +1,6 @@
-2026-12-22T16:30:37Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 107/507 at 16:30Z) | HERE, light: boom-bisect-1 since 15:13Z (helper start refused: session limit; stale committed cores built in the throwaway worktree, never committed) | ON HELPERS: reds-full8d-5 ; derived106-1 (PAINT is no gate id; runs the other 8) ; pilotreds-7-b since 16:12Z ; wingflex-bisect-1 since 16:18Z (c0d6fcd38 joins master's first-parent line at 0b5b23b5a; stale cores built in the throwaway worktree; * Planes' lead 00251b5d2 probed first)
-QUEUE PLACES: 1 reds-full8d-5 / 2 derived106-1 / 3 pilotreds-7-b / 4 wingflex-bisect-1 (all on helpers) / 5 boom-bisect-1 (here, light)
+2026-12-22T17:07:04Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 119/507 at 17:07Z) | ON HELPERS: reds-full8d-5 ; derived106-1 (PAINT is no gate id; runs the other 8) ; pilotreds-7-b since 16:12Z ; wingflex-bisect-1 since 16:18Z (c0d6fcd38 joins master's first-parent line at 0b5b23b5a; stale cores built in the throwaway worktree; * Planes' lead 00251b5d2 probed first)
+QUEUE PLACES: 1 reds-full8d-5 / 2 derived106-1 / 3 pilotreds-7-b / 4 wingflex-bisect-1 (all on helpers; a new job goes to a new helper)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -8,8 +8,7 @@ Finished jobs:
 - RULE (A0 Assist, 21:39Z): every job starts with git fetch -q origin master:refs/remotes/origin/master (built into the job start).
 - RULE (own, 22 Dec 00:1xZ): a sharded gate is read from EVERY shard's own GATE line (bin/gatever.js); a shard with none = NO VERDICT. Corrections pushed for width-1-ab (ARCHETYPES) and nc3-node-base (OPENORDER).
 
-(last 36 of 108; every result is on its claude/ci-results-<id> branch)
-rg-grasslog-1 DONE 05:06Z: 78591a99d COVER/GREENGRASS/LAWN/COMMITHYGIENE PASS, COVERGROW FAIL (2); parent COVER FAIL (1, GRASS-GAPS only) -> claude/ci-results-rg-grasslog-1
+(last 36 of 109; every result is on its claude/ci-results-<id> branch)
 rg-grass130-1 DONE 2026-12-21T06:18Z 0e39bbf0f (7c115e1e2: 5 PASS / 4 FAIL COVER 1, COVERGROW 2, COVERBLOCKS 1, FRAMECOST 16; base 088dd1e3b: COVER PASS, others same reds)
 rg-treewalk-2 DONE 2026-12-21T07:21Z c8efa81c1 (b280efcf1: 11 PASS / 2 FAIL SCENERYED 1, FRAMECOST 15; base fcc24a5eb: same reds)
 rg-treerows-1 DONE 2026-12-21T08:26Z 09bab1ea0 (ea1845e3d: 9 PASS / 1 FAIL FRAMECOST 19; base b280efcf1 FRAMECOST 15; 4 rows branch only: stand/world grHeight+terrainH)
@@ -45,3 +44,4 @@ cockpitfix-c2 DONE 11:03Z (helper session_01RorUqEA13mJcChuNQU9mQ1) push 1d71516
 - newcards-5-b DONE (helper; push 4307baa5c + WORKER-5's 8d2e2e1c9; a1d3db5e0 built): 32 PASS / 5 FAIL (TAKEOFF, TAXICLEAR sh0-2, UNIFY all 4, REALBAND dc3r/archaeo/c172v2, WINGFLEX arch chinook 1.12 %) / 0 NO VERDICT; DERIVED 123,124 PASS - verified from run.log; its summary lacked most FAIL rows -> WORKER-5 added fail_rows.txt (all FAIL rows)
 - wingflex-m1 DONE (here; push 5344070b3; master 8dec759d6, committed build): GATE WINGFLEX: FAIL (1) - FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]; 18 KNOWN; --selftest GATE WINGFLEX: PASS
 - realband-dry-1 DONE (helper; push aa978804d; 86206e6c4 built): line 1 --write wrote 24 figures (pa18f 15, petrel42 9), no GATE line, exit 0; line 2 GATE REALBAND: PASS (18 planes, 0 FAIL rows); baseline diff 61+/26- - verified from the logs
+- boom-bisect-1 DONE (here; push 3fab1f7d0): culprit 4ab3c819d HULL-B50 composite recalibration (carbon k x0.55, lin x0.45; src/core/60_gen_spec.js); parent d8e59d31c GOOD 2.83, culprit BAD 4.20, twice each; stale cores built in the throwaway worktree (noted)
