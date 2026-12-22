@@ -7,3 +7,37 @@ PASS 889 exact Float64 bounds comparisons against bundled three; cache reuse, pa
 PASS warm grid vertex reads 27 vs 67500 full walk
 PASS background cap; unchanged forced, explicit-nMax and cheap-quadrant limits
 GATE PATCHBOUNDS: PASS
+=== WORLDRENDER ===
+premises door: make > rebuild > drainNear > patchBounds (0, 0, 3000) | warnings 0
+minimap box: -12000,-12000 size 24000 | world bounds -12000,-12000 size 24000
+the ring planted: 306 frames, 58 fill chunks entered the scene, 0 of them not whole
+tree meshes: 282 chunks | trunks 1600 cones 20993 blobs 64324
+cull check: 172234 instances, worst offset 1433 m, sphere radius 1495 m, escaped 0
+env: pmrem x1 {"objs":2,"sigma":0.035,"near":1,"far":100} disposed=true | bake render() x512, viewports x512
+LOD @origin: 3D 8/188 chunks on (furthest 1448 m) | impostor 90/94 on (furthest 5971 m)
+settled: 58 fill impostor meshes, stand-ins 0, stale 0, rdy@home 1
+S1 the whole ring stale: fewest fill impostor meshes in a frame 58 (was 58), 380 frames to rebuild, swaps 104 of 104 parts
+S3 the eye 6 km from the aircraft: its cell ready after 10 frames
+S3 the aircraft's own cell with the eye 6 km away: 1
+S4 60 m/s for 4 km: nearest unready chunk 3338 m (dense band 2500 m), near parts' worst wait 20 frames / 136 ms, parts 60, urgent false
+S5 24 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+S5 17 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+S5 13 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+
+GATE WORLDRENDER: PASS
+[run_gates] 2/7 jobs done · running TERRAINMATCH 30 s, CONTACT 9 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 60 s, CONTACT 39 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 90 s, CONTACT 69 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 120 s, CONTACT 99 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 150 s, CONTACT 129 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 180 s, CONTACT 159 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 210 s, CONTACT 189 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 240 s, CONTACT 219 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 270 s, CONTACT 249 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 300 s, CONTACT 279 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 330 s, CONTACT 310 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 360 s, CONTACT 340 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 390 s, CONTACT 370 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 420 s, CONTACT 400 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 450 s, CONTACT 430 s
+[run_gates] 2/7 jobs done · running TERRAINMATCH 480 s, CONTACT 460 s

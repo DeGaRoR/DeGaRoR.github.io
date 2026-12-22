@@ -4,7 +4,7 @@ PAVEMENT       sidecap2 PENDING | sidecap-1 FAIL | master PASS
 CONTACT        sidecap2 PENDING | sidecap-1 FAIL | master FAIL
 TERRAINMATCH   sidecap2 PENDING | sidecap-1 FAIL | master FAIL
 PATCHBOUNDS    sidecap2 PASS | sidecap-1 PASS | master PASS
-WORLDRENDER    sidecap2 PENDING | sidecap-1 PASS | master PASS
+WORLDRENDER    sidecap2 PASS | sidecap-1 PASS | master PASS
 COMMITHYGIENE  sidecap2 PENDING | sidecap-1 PASS | master PASS
 BUILT          sidecap2 PENDING | sidecap-1 PASS | master PASS
 PATCHWORKER    sidecap2 PENDING | sidecap-1 PASS (alone) | master PASS (alone)
@@ -15,4 +15,4 @@ PAVEMENT "beside an 8 m drop" row: not seen yet
 lift.js (road-lift's tools/_wip/roadside/lift.js on this tree) - ci-lift-cap2.log:
    pending
 
-totals (sidecap-2): 7 PENDING, 1 PASS; RUNNING
+totals (sidecap-2): 6 PENDING, 2 PASS; RUNNING
