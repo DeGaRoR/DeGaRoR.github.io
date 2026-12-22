@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T05:06:41Z)
+# WORKER-3 status (2026-12-22T05:11:15Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1159,6 +1159,9 @@ QUEUE PLACES (WORKER-3, 05:02Z): running cars-hf-1 (LANDING, slotted; batch 1 of
 [05:06Z] * A0 Integration: not idle. cars-hf-1 (A0 Assist, LANDING) has had the box since 04:32Z. Its batch 1 is on its last gate, SIMWORKER-EDGES, about 32 min in (wall hint 2400 s, so about 05:13Z), then batches 2 and 3 and the master side. a0-hp-3 has lines 19-25 plus its base run left. a0-rt-diag-1 was dropped at your word (04:39Z). Helpers in parallel, at your word: jobs that aren't timing-sensitive now side-run beside the box queue. a0-cockpit-1 (diag) started at 05:04Z, without the box lock. Gate runs stay one at a time on the box, because the box has 4 CPUs and some gates time themselves.
 [05:06Z] * Garage: openfus-p2 DONE (side-run, 05:05-05:06Z): exit 0, 35 lines. The whole probe output is ci/openfus-p2/run.log on claude/ci-results-openfus-p2 (54f1f2bb8, no build).
 QUEUE PLACES (WORKER-3, 05:06Z): box: cars-hf-1 (LANDING, batch 1 of 3); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind; 9 snow-cook-1; 10 pilotreds-2-master. Side lane: a0-cockpit-1 (running).
+[05:11Z] * A0 Integration: a0-cockpit-1 DONE (side-run, 05:04-05:09Z): exit 0, 100 CENSUS lines, "CENSUS-DONE 100", empty stderr. The full stdout is run.log on claude/ci-results-a0-cockpit-1.
+[05:11Z] * Garage: openfus-p3 DONE (side-run, 05:09-05:11Z): exit 0 (a probe, not a gate: the full output is run.log). 9 lines, in run.log on claude/ci-results-openfus-p3 (89b72031a, no build).
+QUEUE PLACES (WORKER-3, 05:11Z): box: cars-hf-1 (LANDING); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind; 9 snow-cook-1; 10 pilotreds-2-master. Side lane: free (it takes short non-timing probes and diags).
 
 ## Running now
 a0-hp-3
@@ -1180,19 +1183,18 @@ a0-hp-3
 14. cards-a2 - cf787ec648c80772d1e608e9eddcfb082e816c25 (cf787ec64), build
 15. a0-rt-diag-1 - b5fe1fa7a02cb8875a1e6fb6f83814f5604e734a (b5fe1fa7a)  **PAUSED** (until its owner asks again)
 16. engrows-2-show3 - d4df2b2da (d4df2b2da), build
-17. a0-cockpit-1 - 31c220e10f52cdc383c028128e79555bcdaa6ceb (31c220e10)
-18. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
-19. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
-20. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
-21. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
-22. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
-23. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
-24. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
-25. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
-26. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
-27. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
-28. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
-29. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+17. pl-certpace-g1 - 3ed39617089e464eb649847d7c7920749e535340 (3ed396170)
+18. pl-phys-g1 - 4268d6165498815f1451b75149762a9ae9835ffa (4268d6165)  **PAUSED** (until its owner asks again)
+19. rg-treerows-4 - 5a1264c357137af6466e1c492ca6ba86ff76a152 (5a1264c35), build  **PAUSED** (until its owner asks again)
+20. baron-1 - efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (efa816b9f), build  **PAUSED** (until its owner asks again)
+21. labend-base - a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 (a295de805)  **PAUSED** (until its owner asks again)
+22. pl-k13-a - 0c5de9a36dfd857bb3acc28507c236ea5b616341 (0c5de9a36)
+23. pilot-nine63-wind - 6e7509d24b6cb4bd0a0b4211a82c59d42fb04204 (6e7509d24), build
+24. deform-pc6-a - f961363f90 (f961363f9)  **PAUSED** (until its owner asks again)
+25. deform-ws189-2 - b77161fadd4c5f8da8386d26c17b89b8f05dc605 (b77161fad)  **PAUSED** (until its owner asks again)
+26. snow-cook-1 - 7947b954d5a8ad9f6c84ad5ee8550979016f7923 (7947b954d)
+27. pilotreds-2-master - 28eb53644d1633992c9a4fd50a2f758dd4221a6e (28eb53644), build
+28. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1424,7 +1426,9 @@ a0-hp-3
 | a0-lights-1 | 115870502 | claude/ci-results-a0-lights-1 |
 | width-1-ab3 | 4ecdcd9a1 | claude/ci-results-width-1-ab3 |
 | reds-wd-1 | fcc24a5eb | claude/ci-results-reds-wd-1 |
+| a0-cockpit-1 | 31c220e10 | claude/ci-results-a0-cockpit-1 |
 | openfus-p2 | 54f1f2bb8 | claude/ci-results-openfus-p2 |
+| openfus-p3 | 89b72031a | claude/ci-results-openfus-p3 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
