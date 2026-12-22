@@ -14,6 +14,8 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
 ##### L6 exit 0 (01:24:38)
 ##### L7 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,CLOUDGHOST,CABIN,QUADWIN,STRUTOPT,BC7,MISSIONPROPS,RPM,LAWN,INTERIORCUT,FLOATS,SIMWORKER-START,STRIPSURF,HOUSE (01:24:42)
 ##### L7 exit 0 (01:26:16)
+##### L8 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLOVER,WEIGHT,CITYHOST,ENGDRAWN,METKIT,NEWPLANE,HINGE,DMGPOD,BRAKEDRAW,MAPBAKE,DMGMEMBERS,DMGSKINGPU,SCENERYED,SPECFIX (01:26:20)
+##### L8 exit 1 (01:32:37)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -72,20 +74,20 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
   SIMWORKER-START  | PASS
   STRIPSURF        | PASS
   HOUSE            | PASS
-  HULLOVER         | -
-  WEIGHT           | -
-  CITYHOST         | -
-  ENGDRAWN         | -
-  METKIT           | -
-  NEWPLANE         | -
-  HINGE            | -
-  DMGPOD           | -
-  BRAKEDRAW        | -
-  MAPBAKE          | -
-  DMGMEMBERS       | -
-  DMGSKINGPU       | -
-  SCENERYED        | -
-  SPECFIX          | -
+  HULLOVER         | PASS
+  WEIGHT           | PASS
+  CITYHOST         | PASS
+  ENGDRAWN         | PASS
+  METKIT           | PASS
+  NEWPLANE         | PASS
+  HINGE            | PASS
+  DMGPOD           | PASS
+  BRAKEDRAW        | PASS
+  MAPBAKE          | PASS
+  DMGMEMBERS       | PASS
+  DMGSKINGPU       | FAIL
+  SCENERYED        | FAIL (1)
+  SPECFIX          | PASS
   BIPLANE          | -
   COVERGROW        | -
   DMGSKIN          | -
@@ -141,6 +143,10 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
   DMGDETERMINISM   | -
 
 == every FAIL row, word for word:
+--- DMGSKINGPU: FAIL
+    FAIL  the shader's mirror = the CPU's exact riding: positions within 0.0167 mm in the world over 3089088 vertex poses on 432 record-frames (0 past both 0.1 mm and 8 float32 steps of the drawn frame, 0 of them past their blend's float32 bound too (at most 1 in 100 000; none past 0.5 mm); worst {"t":3.933,"mesh":"members","v":12421,"ulpWorld":0.00000381,"drawn":60.7}); the CPU path's own float32 storage up to 0.0021 mm; every one finite; 18972 ambiguous (two turns 180 deg apart: either blend is one)
+--- SCENERYED: FAIL (1)
+    ! 20b ...and with Metlakatla put back under 2500 ms (2646 ms, 442 plots; 3.95 s before G3081 on the flight world)
 
 OOM kills since the container restart: 4
   [11888.996697] Memory cgroup out of memory: Killed process 7242 (node) total-vm:59765204kB, anon-rss:6541800kB, file-rss:33356kB, shmem-rss:0kB, UID:0 pgtables:61168kB oom_score_adj:0
