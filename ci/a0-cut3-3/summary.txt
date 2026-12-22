@@ -1,5 +1,5 @@
-RUNNING a0-cut3-3: L11 of L25 started 2026-12-22T21:04:30Z
-counts: PASS 85 / FAIL 2 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 25 of 123
+RUNNING a0-cut3-3: L12 of L25 started 2026-12-22T21:12:43Z
+counts: PASS 89 / FAIL 3 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 20 of 123
 
 == one row per gate (verdict from its own GATE line):
   NIGHTVISIBILITY  | PASS   [L04.log]
@@ -98,12 +98,12 @@ counts: PASS 85 / FAIL 2 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   DMGSETTLE        | FAIL (3 FAIL rows)   [L11.log]
   APHONEST         | PASS   [L11.log]
   ROOMMERGE        | PASS   [L11.log]
-  WETFX-PAGE       | (not run yet, line 12)
-  TREEHIT          | (not run yet, line 12)
+  WETFX-PAGE       | PASS   [L12.log]
+  TREEHIT          | PASS   [L12.log]
   GARAGETAPS       | SKIPPED-BROWSER (node-only worker): the garage in Chrome via tools/plane_shot.js
-  CTXRESTORE       | (not run yet, line 12)
-  COMPSTEPS        | (not run yet, line 12)
-  DMGWALL          | (not run yet, line 12)
+  CTXRESTORE       | PASS   [L12.log]
+  COMPSTEPS        | PASS   [L12.log]
+  DMGWALL          | FAIL (2 FAIL rows)   [L12.log]
   FREIGHT          | (not run yet, line 13)
   SOAR             | (not run yet, line 13)
   SNOWFLY          | (not run yet, line 13)
@@ -135,3 +135,7 @@ counts: PASS 85 / FAIL 2 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
       FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
       FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
       FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+--- DMGWALL: FAIL
+   GATE DMGWALL: FAIL
+      FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+      FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
