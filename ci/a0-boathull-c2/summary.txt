@@ -1,0 +1,28 @@
+RUNNING a0-boathull-c2 on 56c3c2720 (claude/a0-boathull): CARD side PASS 16 / FAIL 0 / NO VERDICT 0 of 16; MASTER-JOIN side (the same tree, master 28eb53644's tools/_cage_join.js laid over) PASS 0 / FAIL 0 / NO VERDICT 0 of 16
+verdicts only from a gate's own "GATE <ID>: PASS/FAIL" line; a timeout, crash, kill or missing GATE line is NO VERDICT. Built once (node flyDiy/tools/build.js, never committed), both sides --no-build. Logs: card.log, master.log (/tmp/card.txt and /tmp/master.txt from the command, word for word); cmd_out.txt = the CARD / MASTER-JOIN grep lines the command printed.
+
+gate | CARD | MASTER-JOIN
+BOATLAB | PASS | not run yet
+HULL | PASS | not run yet
+FLOATS | PASS | not run yet
+FLOATSCLASSIC | PASS | not run yet
+FLOATKIT | PASS | not run yet
+FLOATLETTERS | PASS | not run yet
+HYDRODYN | PASS | not run yet
+HYDRO | PASS | not run yet
+SEAPLANE | PASS | not run yet
+WATER | PASS | not run yet
+WATERDAMP | PASS | not run yet
+WATERRAMP | PASS | not run yet
+PIERS | PASS | not run yet
+PLANELISTS | PASS | not run yet
+CARDS | PASS | not run yet
+COMMITHYGIENE | PASS | not run yet
+
+LINE CARD: FAIL ROWS, VERBATIM (and the first 20 lines of any gate with no GATE line)
+  none
+
+LINE MASTER-JOIN: FAIL ROWS, VERBATIM (and the first 20 lines of any gate with no GATE line)
+  not run yet
+
+BY NAME (numbers as #), the gates red on the CARD side: rows on both / only on CARD / only on MASTER-JOIN
