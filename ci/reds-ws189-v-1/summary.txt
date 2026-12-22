@@ -1,1 +1,35 @@
-DONE 2026-12-22T16:58:04Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
+DONE 2026-12-22T16:58:04Z: ### command exit 0.
+reds-ws189-v-1 (* A0 REDS) ref b557e7b12: ci/reds-ws189/vsweep.sh as given - one build (uncommitted; build f2f79afea52f), then _obstacle_check.js under WS189V = 0..6 with the ws189v.js preload. sweep.txt ends 'END 0'. Files: reds-ws189-v-1/{sweep.txt, V0..V6.log, trace.txt, build.log}.
+
+V | GATE OBSTACLE | FAIL rows
+V0 | FAIL | FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0) 
+V1 | PASS | 
+V2 | PASS | 
+V3 | FAIL | FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0) 
+V4 | PASS | 
+V5 | PASS | 
+V6 | FAIL | FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its top, < 0) 
+
+PASS: V1, V2, V4, V5. FAIL: V0, V3, V6, each on the one beam row (a hull node 0.06 m over the deck), word for word the same. The wall row is ok under every V.
+trace.txt: one line per process (V0 twice: two processes), and EVERY line reads {"n":0,"fyMax":0,"at":null}, so the trace counter never moved under any V. (Fact only: either the traced code was not reached, or it counts somewhere the preload's globalThis does not see.)
+
+== sweep.txt, whole ==
+build exit 0
+V0 exit 1 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.49 m/s into / off the wal  (read, WS-189 part 2: no limit yet; the target 1.5) the wall throws it back: in at 8.00 m/s, the worst speed back 2.91   ok bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.08 m about its top  ok beam: it stays upright (the worst roll 5.4 deg, < 20)  FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its t  ok beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprin 
+V1 exit 0 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.48 m/s into / off the wal  (read, WS-189 part 2: no limit yet; the target 1.5) the wall throws it back: in at 8.00 m/s, the worst speed back 2.90   ok bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.08 m about its top  ok beam: it stays upright (the worst roll 5.4 deg, < 20)  ok beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)  ok beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprin 
+V2 exit 0 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.47 m/s into / off the wal  (read, WS-189 part 2: no limit yet; the target 1.5) the wall throws it back: in at 8.00 m/s, the worst speed back 2.92   ok bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.08 m about its top  ok beam: it stays upright (the worst roll 5.2 deg, < 20)  ok beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.10 m about its to  ok beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprin 
+V3 exit 1 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.49 m/s into / off the wal  (read, WS-189 part 2: no limit yet; the target 1.5) the wall throws it back: in at 8.00 m/s, the worst speed back 2.91   ok bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.08 m about its top  ok beam: it stays upright (the worst roll 5.4 deg, < 20)  FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its t  ok beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprin 
+V4 exit 0 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.46 m/s into / off the wal  (read, WS-189 part 2: no limit yet; the target 1.5) the wall throws it back: in at 8.00 m/s, the worst speed back 2.91   ok bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.08 m about its top  ok beam: it stays upright (the worst roll 5.2 deg, < 20)  ok beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)  ok beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprin 
+V5 exit 0 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.48 m/s into / off the wal  (read, WS-189 part 2: no limit yet; the target 1.5) the wall throws it back: in at 8.00 m/s, the worst speed back 2.90   ok bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.08 m about its top  ok beam: it stays upright (the worst roll 5.4 deg, < 20)  ok beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)  ok beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprin 
+V6 exit 1 |  ok against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.49 m/s into / off the wal  (read, WS-189 part 2: no limit yet; the target 1.5) the wall throws it back: in at 8.00 m/s, the worst speed back 2.91   ok bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.08 m about its top  ok beam: it stays upright (the worst roll 5.4 deg, < 20)  FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint 0.06 m about its t  ok beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprin 
+END 0
+
+== trace.txt ==
+V0 pid 1577 {"n":0,"fyMax":0,"at":null}
+V0 pid 1506 {"n":0,"fyMax":0,"at":null}
+V1 pid 1634 {"n":0,"fyMax":0,"at":null}
+V2 pid 1830 {"n":0,"fyMax":0,"at":null}
+V3 pid 1893 {"n":0,"fyMax":0,"at":null}
+V4 pid 2103 {"n":0,"fyMax":0,"at":null}
+V5 pid 2252 {"n":0,"fyMax":0,"at":null}
+V6 pid 2476 {"n":0,"fyMax":0,"at":null}
