@@ -13,3 +13,9 @@ HEAD c4c17a7b0b917ad5704bf13aefeab89924cbe735, checked
 A exit 1
 
 ##### G1 exit 0 (2026-12-22T06:22:56Z)
+
+##### G2 (2026-12-22T06:23:04Z): cd /workspace/wt-a0-rt-fix-3 && git fetch -q origin master:refs/remotes/origin/master && S=$(git rev-parse origin/master) && (git worktree remove --force /workspace/wt-a0-rt-fix-3-B 2>/dev/null; git worktree add -q --detach /workspace/wt-a0-rt-fix-3-B $S) && cd /workspace/wt-a0-rt-fix-3-B && test "$(git rev-parse HEAD)" = "$S" && echo "B HEAD $S (origin/master), checked" && mkdir -p flyDiy/ci/a0-rt-fix-3 && cd flyDiy && { echo "B: origin/master head $S"; node tools/run_gates.js --no-build --only=PHONETRIP,INSTANT,BOOTLIFT --jobs=2; } > ci/a0-rt-fix-3/B.log 2>&1 ; echo "B exit $?"
+B HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master), checked
+B exit 1
+
+##### G2 exit 0 (2026-12-22T07:05:31Z)
