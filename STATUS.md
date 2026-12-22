@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T17:24:32Z (UTC)
+- updated: 2026-12-22T17:33:51Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
@@ -8,8 +8,8 @@
 ## Running
 - rg-snow-1 (from * World · rocks & ground, A 1e5ac706a claude/snow-detail-1 built; B master b9fafbf67 only for A's reds): 22 gates, all in run_gates and all node (SPLAT goes to Chrome only with --gpu, which run_gates doesn't pass). Handed to the baron-1 helper at 17:08Z. out: claude/ci-results-rg-snow-1
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
-- planes-ws518-a1 (from * Planes, d1048070d claude/planes-ws518-slice, build db9e7e9a5d09): 14 gates (13 run, CARDS SKIPPED-BROWSER), running HERE side by side with b1 since 15:47Z (DERIVED's 18 shards make this long). out: claude/ci-results-planes-ws518-a1
-- planes-ws518-b1 (from * Planes, 212015fd8 claude/newcards5-wip, build 90c2766ac04c): the same, running HERE since 15:47Z. out: claude/ci-results-planes-ws518-b1
+- planes-ws518-a1 (from * Planes, d1048070d claude/planes-ws518-slice, build db9e7e9a5d09): 14 gates (13 run, CARDS SKIPPED-BROWSER), running HERE, alone since 17:33Z (11 of 36 jobs; DERIVED's 18 shards now). One DERIVED child was out-of-memory killed at ~17:31Z: that shard is re-run alone if it has no verdict.
+- planes-ws518-b1 (from * Planes, 212015fd8 claude/newcards5-wip, build 90c2766ac04c): batch 1 STOPPED at 17:33Z after an out-of-memory kill (4 DERIVED shards at once on the 15 GB box). By its GATE lines STOL, GEN (4 shards) and UISMOKE PASS; the other 10 gates re-run as batch 2 after a1 ends.
 - cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. The first two helpers never woke (cancelled there); now QUEUED on the baron-1 helper, to start right after rg-snow-1. out: claude/ci-results-cards-m3a
 - cards-m3b (from A0 Integration, master 8dec759d6, built): 30 damage gates; DMGCERTCOST, DMGDETERMINISM and DMGGLASS SKIPPED-BROWSER. The pilot helper never woke (cancelled there); now QUEUED on the heads-1 helper, to start right after ninefl-4. out: claude/ci-results-cards-m3b
 - ninefl-4 (from * Pilot, 086f9be7e claude/nine-strips-flare, built): pilot_trace ultralight --stand, then PILOT,WS109,STOL,NINESTRIPS,TOUR,APSIMTIME --jobs=2 (all node, checked). Handed to the reused heads-1 helper at 14:49Z. out: claude/ci-results-ninefl-4
