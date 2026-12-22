@@ -63,3 +63,13 @@ tools/flight_core.js (5226.1 KB), index.html (21219.8 KB), dev.html (153.2 KB), 
 [run_gates] 2/34 jobs done · running ROUNDTRIP 1100 s, STOL 671 s
 [run_gates] 2/34 jobs done · running ROUNDTRIP 1130 s, STOL 701 s
 [run_gates] 2/34 jobs done · running ROUNDTRIP 1160 s, STOL 731 s
+[run_gates] 2/34 jobs done · running ROUNDTRIP 1190 s, STOL 762 s
+[run_gates] 2/34 jobs done · running ROUNDTRIP 1220 s, STOL 792 s
+[run_gates] 2/34 jobs done · running ROUNDTRIP 1250 s, STOL 822 s
+[run_gates] 2/34 jobs done · running ROUNDTRIP 1280 s, STOL 852 s
+[run_gates] 2/34 jobs done · running ROUNDTRIP 1310 s, STOL 882 s
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+[run_gates] 3/34 jobs done · running ROUNDTRIP 1340 s, GEN/0 28 s
