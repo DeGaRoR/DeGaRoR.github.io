@@ -1,0 +1,21 @@
+JOB stack-cut3-bb
+SHA requested: a77f4aeff3e5a3216aa0c793d017ee2243a0c784 (claude/garage-stack-cut3)
+git rev-parse HEAD: a77f4aeff3e5a3216aa0c793d017ee2243a0c784
+nproc: 4
+node -v: v22.24.0
+checkout: git worktree add --detach (separate worktree); results in a separate worktree on a new branch from origin/master
+
+build (from flyDiy/): node tools/build.js -> exit=0 ; UTC 2026-12-22T18:49:09Z -> 2026-12-22T18:49:12Z ; NOT committed
+
+The job's command was split into TWO runs, one after the other (Garage: ENGUNITS is slow, give it its own slot, not side by side):
+run 1 (from checkout root, teed to run.log): cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --no-build --only=BUGBATCH,EDBUGS,PARTS,COWL,COOL,DESIGN,BUILD
+  UTC 2026-12-22T18:49:16Z -> 2026-12-22T18:51:48Z ; RUN_EXIT=0
+run 2 (from checkout root, teed to run.log, nothing beside it): cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --no-build --only=ENGUNITS
+  started UTC 2026-12-22T18:58:23Z, still running at this push
+
+git status --porcelain after run 1:
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json

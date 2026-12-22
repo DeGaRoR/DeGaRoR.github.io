@@ -1,0 +1,9 @@
+stack-cut3-bb on a77f4aeff: INTERIM after run 1 - PASS 7 / FAIL 0 / ENGUNITS still running (of 8 gates)
+BUGBATCH: PASS
+EDBUGS: PASS
+PARTS: PASS
+COWL: PASS
+COOL: PASS
+DESIGN: PASS
+BUILD: PASS
+ENGUNITS: run 2 still running at this push

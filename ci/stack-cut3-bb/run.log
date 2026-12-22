@@ -1,0 +1,50 @@
+##### BUILD: (from flyDiy/) node tools/build.js  [2026-12-22T18:49:09Z -> 2026-12-22T18:49:12Z] exit=0
+tools/flight_core.js (5243.9 KB), index.html (21349.9 KB), dev.html (153.3 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build ef8de7a9ee06 (496 named inputs), 2635 ms
+
+##### RUN 1: cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --no-build --only=BUGBATCH,EDBUGS,PARTS,COWL,COOL,DESIGN,BUILD  [start 2026-12-22T18:49:16Z]
+[run_gates] 0/7 jobs done · running COOL 30 s, BUGBATCH 30 s
+[run_gates] 0/7 jobs done · running COOL 60 s, BUGBATCH 60 s
+=== BUILD ===
+  ok     the clock, the date and the run all ride the save envelope
+
+GATE BUILD: PASS
+=== EDBUGS ===
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+=== BUGBATCH ===
+  ok   WS-519: carbon_cub_ss: deeper moves the scoop into the body, shallower out of it - mean y -0.2876, depth 1 +0.0315, depth 0 -0.0193 m
+  ok   WS-519: carbon_cub_ss: not following, the depth moves nothing - same bytes
+GATE BUGBATCH: PASS
+[run_gates] 3/7 jobs done · running COOL 90 s, COWL 0 s
+=== COWL ===
+  ok   a firewall too small for the engine is REPORTED, not drawn silently  radial cowl: the firewall is too small — 0.64 m across where this engine needs 1.75 m
+  ok   ...and the taper still stops at the row's own limit  1.15
+GATE COWL: PASS
+[run_gates] 6/7 jobs done · running COOL 120 s
+[run_gates] 6/7 jobs done · running COOL 150 s
+=== COOL ===
+  ok     list:7 Rufus (bare): a normal reading
+  ok     the cockpit's needle reads it
+GATE COOL: PASS
+=== PARTS ===
+  ceilingLoop by zone: tail 240, boom 120, pax 16, taper 8, cabin 12, front 36
+  floorLoop by zone: tail 256, boom 144, pax 168, cabin 292, nose 272, taper 8, aftCabin 16, aftDeck 8, front 36
+GATE PARTS: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 291 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+
+──────── summary ────────
+BUILD     PASS     1.9 s
+EDBUGS    PASS     3.1 s
+BUGBATCH  PASS    84.9 s
+COWL      PASS     0.4 s
+COOL      PASS   151.2 s
+PARTS     PASS     9.1 s
+DESIGN    PASS    13.8 s
+total            264.4 s
+wall             151.2 s  (jobs 2)
+
+BATTERY: PASS
+RUN_EXIT=0
