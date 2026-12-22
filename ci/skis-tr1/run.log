@@ -1,0 +1,4 @@
+### node flyDiy/tools/build.js
+tools/flight_core.js (5228.3 KB), index.html (21226.6 KB), dev.html (153.6 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 59f49ee7014b (496 named inputs), 3864 ms
+### build exit 0
+### cd flyDiy && mkdir -p ../trace && node tools/_skis_ardent.js --case skis_packed,skis_powder --legs land,to --trace ../trace/ard
