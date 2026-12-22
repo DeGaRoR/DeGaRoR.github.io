@@ -1,0 +1,3 @@
+PARTIAL (past one hour) — roster-cards P2 at ref c2fcd20742ca18be496735bf44a4b111f350b0b6 is still running.
+Progress: [run_gates] 7/43 jobs done · running OPENORDER/2 530 s, OPENORDER/3 468 s
+No GATE lines yet (run_gates prints each gate's log when the gate ends).
