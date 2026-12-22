@@ -1,4 +1,4 @@
-RUNNING card_A on 3275ea774: so far PASS 0 / FAIL 0 / not yet 20 of 20 gates
+RUNNING card_A on 3275ea774: so far PASS 0 / FAIL 3 / not yet 17 of 20 gates
 
 == verdict lines (each gate's own GATE line(s)) ==
 DMGMEMBERS: (no GATE line yet)
@@ -17,9 +17,27 @@ DMGTYRE: (no GATE line yet)
 DMGFABRIC: (no GATE line yet)
 DMGSCAR: (no GATE line yet)
 DMGOCCUPANT: (no GATE line yet)
-SLOPE: (no GATE line yet)
-TREECRASH: (no GATE line yet)
+SLOPE: GATE SLOPE: FAIL (3)
+TREECRASH: GATE TREECRASH: PASS
+TREECRASH: GATE TREECRASH: FAIL
+TREECRASH: GATE TREECRASH: FAIL
 OBSTACLE: (no GATE line yet)
-STOL: (no GATE line yet)
+STOL: GATE STOL: FAIL
 
 == FAIL rows, word for word, under their gate ==
+--- SLOPE
+  FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+  FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+  FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+GATE SLOPE: FAIL (3)
+--- TREECRASH
+  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.3 (pooled p10-p90 spread 849.7)
+  FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.404, work MOVED p 0.000, mountOff p 0.388, cowlOff p 0.388 - broken median 111.5 -> 147.5 (pooled p10-p90 spread 77.0); work median 36580.55 -> 72481.3 (pooled p10-p90 spread 43830.3)
+GATE TREECRASH: FAIL
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+GATE TREECRASH: FAIL
+--- STOL
+  FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: pittsAlike fly, spitfire fly, floatplane fly, mw5 fly, p38 fly
+  FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+  FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+GATE STOL: FAIL
