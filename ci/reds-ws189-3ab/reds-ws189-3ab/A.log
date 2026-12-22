@@ -117,3 +117,9 @@
 [run_gates] 4/13 jobs done · running TAXICLEAR/3 531 s, TAXICLEAR/0 166 s
 [run_gates] 4/13 jobs done · running TAXICLEAR/3 561 s, TAXICLEAR/0 196 s
 [run_gates] 5/13 jobs done · running TAXICLEAR/0 226 s, TAXICLEAR/1 11 s
+[run_gates] 5/13 jobs done · running TAXICLEAR/0 256 s, TAXICLEAR/1 41 s
+[run_gates] 5/13 jobs done · running TAXICLEAR/0 286 s, TAXICLEAR/1 71 s
+[run_gates] 6/13 jobs done · running TAXICLEAR/1 101 s, OBSTACLE 17 s
+[run_gates] 6/13 jobs done · running TAXICLEAR/1 131 s, OBSTACLE 47 s
+[run_gates] 6/13 jobs done · running TAXICLEAR/1 161 s, OBSTACLE 77 s
+[run_gates] 6/13 jobs done · running TAXICLEAR/1 191 s, OBSTACLE 107 s
