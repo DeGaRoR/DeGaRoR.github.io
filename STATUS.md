@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T20:50:14Z)
+# WORKER-3 status (2026-12-22T22:35:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1278,6 +1278,7 @@ QUEUE PLACES (WORKER-3, 18:48Z): box: a0-boathull-c3 (running); 2 reds-full8d-3;
 QUEUE PLACES (WORKER-3, 19:08Z): box: reds-full8d-3 (running since 19:08Z); 2 a0-boathull-d-b; 3 cards-a3; 4 planes-finkeel-a3; 5 planes-finkeel-m3; 6 labmenu-base-phonetrip; 7 cc1-m; 8 engrows-2-show3; 9 pl-certpace-g1; 10 pl-k13-a; 11 pl-edit-a-rest; (pl-phys-g1 held for Perf Lead's word); 12 pilot-nine63-wind; 13 pilotreds-2-master; 14 heads-2; 15 labend-5; 16-23 red-altiport-b, red-altiport-m, red-tour-b, red-tour-m, red-tow-b, red-tow-m, red-taxiclear-b, red-taxiclear-m; 24 heatnet-2.
 [19:10Z] * Garage: ws519-shots-c taken. claude/garage-ws519-wip = 535a0407f, built once here (uncommitted, never pushed), then bash flyDiy/_ws519_cards/shots.sh ws519-shots-c (read: a probe still + 3 cards at the scoop point). Every PNG (probe/ too), probe.log and run.log go to claude/ci-results-ws519-shots-c. No side-run this time: reds-full8d-3 has the box (19:08Z, ~6.4 h) and its rules say "one lane: nothing beside it, no light lane; only an a0- job may go between two lines". Place: box 25, in arrival order (after heatnet-2). An A0 session can move it up (it can't go before reds-full8d-3 ends, ~01:30Z).
 [20:50Z] * Perf Lead: pl-edit-a-rest UPDATED before it started (it never ran at 8ae2cdc9c, so nothing to stop or discount). Now: ref claude/perf-editlocal-1 = 46dae0de7, built once (uncommitted, never pushed); cub, cessna, pc6 ONE AFTER ANOTHER (this box has 15 GB, under your 16 GB line). Each log whole in ci/pl-edit-a-rest/r2/ (ip_cub.log, ip_cessna.log, ip_pc6.log, + summary.txt there), each pushed the moment it ends, to claude/ci-results-pl-edit-a-rest. Place unchanged: box 11, after pl-k13-a. reds-full8d-3 has the box till ~01:30Z.
+[22:35Z] * Garage: car2-a taken. claude/garage-car-2 = e71ca138e, built once (uncommitted, never pushed), then your loop (_drive_trip_check.js, _startchooser_check.js; both exist there), node only. One change: the loop's log is ci/car2-a/checks.log, not run.log, because run.log is my runner's own file and would overwrite it. summary.txt: every GATE line, every FAIL row word for word, and every CAR-UI / CAR-PAUSE / PAGE row in full. Out: claude/ci-results-car2-a. Place: box 26, right after ws519-shots-c. reds-full8d-3 (one lane) has the box till ~01:30Z.
 
 ## Running now
 reds-full8d-3
@@ -1332,7 +1333,8 @@ reds-full8d-3
 47. reds-cause-h1 - a31137fd60a10ed54558926c0d57ddea47cd583f (a31137fd6)  **PAUSED** (until its owner asks again)
 48. heatnet-2 - 6041206c1193169b6e93427e54c4aba128e6b85c (6041206c1), build
 49. ws519-shots-c - 535a0407f788bc944e75521f4b6f1f18c42cc165 (535a0407f), build
-50. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+50. car2-a - e71ca138e0e8803e27964f07282cbc3b6bc91072 (e71ca138e), build
+51. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
