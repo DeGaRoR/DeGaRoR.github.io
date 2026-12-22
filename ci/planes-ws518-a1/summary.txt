@@ -1,49 +1,22 @@
-IN PROGRESS - JOB planes-ws518-a1. CARDS: SKIPPED-BROWSER (its page part launches Chromium; this runner is node only). The other 13 gates run; verdicts only from each gate's own GATE line (every shard).
-Compared side by side with planes-ws518-b1 (run at the same time on the same 4-core box); 'by name' = the row's text with every number stripped.
+STOPPED - JOB planes-ws518-a1, on * Planes' word at 18:07Z: d1048070d is superseded by planes-ws518-a2 (933085da1). Kept as it stood: 13 of 36 jobs done.
+What it got to, by GATE line: STOL PASS, GEN PASS (4 shards), UISMOKE PASS; every other gate has no verdict (stopped, not run to the end). ARCHETYPES' 4 shards and DERIVED shards 0-1 finished but run_gates had not printed them yet, so their verdicts are lost.
+An out-of-memory kill hit one DERIVED child at ~17:31Z while b1 ran beside it (4 DERIVED shards at once).
 
-gate verdicts a1 (each gate's own GATE line, every shard):
-COWL           pending
-COOL           pending
+gate verdicts  (each gate's own GATE line, every shard):
+COWL           NO VERDICT (stopped)
+COOL           NO VERDICT (stopped)
 CARDS          SKIPPED-BROWSER
-JOIN           pending
-JOINPARITY     pending
+JOIN           NO VERDICT (stopped)
+JOINPARITY     NO VERDICT (stopped)
 STOL           PASS  [PASS]
-GEOPARITY      pending
-BENCH          pending
-DERIVED        pending
+GEOPARITY      NO VERDICT (stopped)
+BENCH          NO VERDICT (stopped)
+DERIVED        NO VERDICT (stopped)
 UISMOKE        PASS  [PASS]
-ARCHETYPES     pending
-PARTS          pending
+ARCHETYPES     NO VERDICT (stopped)
+PARTS          NO VERDICT (stopped)
 GEN            PASS  [PASS / PASS / PASS / PASS]
-SPECFIX        pending
+SPECFIX        NO VERDICT (stopped)
 counts: pending 11, PASS 3
 
-gate verdicts b1 (each gate's own GATE line, every shard):
-COWL           pending
-COOL           pending
-CARDS          SKIPPED-BROWSER
-JOIN           pending
-JOINPARITY     pending
-STOL           PASS  [PASS]
-GEOPARITY      pending
-BENCH          pending
-DERIVED        pending
-UISMOKE        PASS  [PASS]
-ARCHETYPES     pending
-PARTS          pending
-GEN            PASS  [PASS / PASS / PASS / PASS]
-SPECFIX        pending
-counts: pending 11, PASS 3
-
-==== FAIL rows word for word (a1) ====
-
-==== FAIL rows word for word (b1) ====
-
-==== red rows only on a1 (by name, numbers stripped) ====
-(none)
-
-==== red rows only on b1 (by name) ====
-(none)
-
-==== same row on both, numbers differ (a1 then b1) ====
-(none)
+==== FAIL rows word for word (A) ====

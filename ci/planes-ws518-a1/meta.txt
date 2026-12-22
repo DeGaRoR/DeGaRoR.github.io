@@ -3,3 +3,5 @@ cmd (in flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build -
 (the job's cmd was build.js && run_gates.js --only=<14> --jobs=2: built once, then --no-build; --verbose added for the rows; CARDS left out as a browser gate)
 start 2026-12-22T15:47:17Z
 nproc 4, node v22.24.0; run side by side with the other job (2 x --jobs=2 on 4 cores)
+start 2026-12-22T15:47:17Z
+STOPPED by WORKER-9 at 2026-12-22T18:07:08Z: * Planes superseded d1048070d (new job planes-ws518-a2)
