@@ -20,6 +20,7 @@ LINE 08/19 start 20:26:06, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 08 exit 1, 707 s | 4 GATE lines
 LINE 09/19 start 20:37:55, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT,CESSNAVREF,INSTANTREL,MONOWHEEL
 LINE 09 exit 0, 1566 s | 7 GATE lines
+LINE 10/19 start 21:04:05, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,DMGSCAR,RADIALDIV,TOUR
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -111,10 +112,10 @@ LINE 09 exit 0, 1566 s | 7 GATE lines
   CESSNAVREF       PASS       line 09: GATE CESSNAVREF: PASS (2 GATE lines, one per shard)
   INSTANTREL       PASS       line 09: GATE INSTANTREL: PASS (3 GATE lines, one per shard)
   MONOWHEEL        PASS       line 09: GATE MONOWHEEL: PASS
-  LINEUP           NOT RUN YET (line 10)
-  DMGSCAR          NOT RUN YET (line 10)
-  RADIALDIV        NOT RUN YET (line 10)
-  TOUR             NOT RUN YET (line 10)
+  LINEUP           RUNNING    (line 10)
+  DMGSCAR          RUNNING    (line 10)
+  RADIALDIV        RUNNING    (line 10)
+  TOUR             RUNNING    (line 10)
   RETRACT          NOT RUN YET (line 11)
   FLOATDUP         NOT RUN YET (line 12)
   HITBOX           NOT RUN YET (line 13)

@@ -1,0 +1,67 @@
+[run_gates] 0/7 jobs done · running DMGSCAR 30 s
+[run_gates] 0/7 jobs done · running DMGSCAR 60 s
+[run_gates] 0/7 jobs done · running DMGSCAR 90 s
+[run_gates] 0/7 jobs done · running DMGSCAR 120 s
+[run_gates] 0/7 jobs done · running DMGSCAR 150 s
+[run_gates] 0/7 jobs done · running DMGSCAR 180 s
+[run_gates] 0/7 jobs done · running DMGSCAR 210 s
+[run_gates] 0/7 jobs done · running DMGSCAR 240 s
+[run_gates] 0/7 jobs done · running DMGSCAR 270 s
+[run_gates] 0/7 jobs done · running DMGSCAR 300 s
+[run_gates] 0/7 jobs done · running DMGSCAR 330 s
+[run_gates] 0/7 jobs done · running DMGSCAR 360 s
+[run_gates] 0/7 jobs done · running DMGSCAR 390 s
+[run_gates] 0/7 jobs done · running DMGSCAR 420 s
+[run_gates] 0/7 jobs done · running DMGSCAR 450 s
+[run_gates] 0/7 jobs done · running DMGSCAR 480 s
+[run_gates] 0/7 jobs done · running DMGSCAR 510 s
+[run_gates] 0/7 jobs done · running DMGSCAR 540 s
+[run_gates] 0/7 jobs done · running DMGSCAR 570 s
+[run_gates] 0/7 jobs done · running DMGSCAR 601 s
+[run_gates] 0/7 jobs done · running DMGSCAR 631 s
+[run_gates] 0/7 jobs done · running DMGSCAR 661 s
+[run_gates] 0/7 jobs done · running DMGSCAR 691 s
+[run_gates] 1/7 jobs done · running RADIALDIV 29 s, TOUR/0 29 s
+[run_gates] 1/7 jobs done · running RADIALDIV 59 s, TOUR/0 59 s
+[run_gates] 1/7 jobs done · running RADIALDIV 89 s, TOUR/0 89 s
+[run_gates] 1/7 jobs done · running RADIALDIV 119 s, TOUR/0 119 s
+[run_gates] 1/7 jobs done · running RADIALDIV 149 s, TOUR/0 149 s
+[run_gates] 1/7 jobs done · running RADIALDIV 179 s, TOUR/0 179 s
+[run_gates] 1/7 jobs done · running RADIALDIV 209 s, TOUR/0 209 s
+[run_gates] 1/7 jobs done · running RADIALDIV 239 s, TOUR/0 239 s
+[run_gates] 1/7 jobs done · running RADIALDIV 269 s, TOUR/0 269 s
+[run_gates] 1/7 jobs done · running RADIALDIV 299 s, TOUR/0 299 s
+[run_gates] 1/7 jobs done · running RADIALDIV 330 s, TOUR/0 330 s
+[run_gates] 1/7 jobs done · running RADIALDIV 360 s, TOUR/0 360 s
+[run_gates] 1/7 jobs done · running RADIALDIV 390 s, TOUR/0 390 s
+[run_gates] 1/7 jobs done · running RADIALDIV 420 s, TOUR/0 420 s
+[run_gates] 1/7 jobs done · running RADIALDIV 450 s, TOUR/0 450 s
+[run_gates] 1/7 jobs done · running RADIALDIV 480 s, TOUR/0 480 s
+[run_gates] 1/7 jobs done · running RADIALDIV 510 s, TOUR/0 510 s
+[run_gates] 1/7 jobs done · running RADIALDIV 540 s, TOUR/0 540 s
+[run_gates] 1/7 jobs done · running RADIALDIV 570 s, TOUR/0 570 s
+[run_gates] 1/7 jobs done · running RADIALDIV 600 s, TOUR/0 600 s
+[run_gates] 1/7 jobs done · running RADIALDIV 630 s, TOUR/0 630 s
+[run_gates] 1/7 jobs done · running RADIALDIV 660 s, TOUR/0 660 s
+[run_gates] 1/7 jobs done · running RADIALDIV 690 s, TOUR/0 690 s
+[run_gates] 1/7 jobs done · running RADIALDIV 720 s, TOUR/0 720 s
+[run_gates] 1/7 jobs done · running RADIALDIV 750 s, TOUR/0 750 s
+[run_gates] 1/7 jobs done · running RADIALDIV 780 s, TOUR/0 780 s
+[run_gates] 1/7 jobs done · running RADIALDIV 810 s, TOUR/0 810 s
+[run_gates] 1/7 jobs done · running RADIALDIV 840 s, TOUR/0 840 s
+[run_gates] 1/7 jobs done · running RADIALDIV 870 s, TOUR/0 870 s
+[run_gates] 1/7 jobs done · running RADIALDIV 900 s, TOUR/0 900 s
+[run_gates] 1/7 jobs done · running RADIALDIV 930 s, TOUR/0 930 s
+[run_gates] 1/7 jobs done · running RADIALDIV 960 s, TOUR/0 960 s
+[run_gates] 1/7 jobs done · running RADIALDIV 990 s, TOUR/0 990 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1020 s, TOUR/0 1020 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1050 s, TOUR/0 1050 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1080 s, TOUR/0 1080 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1110 s, TOUR/0 1110 s
+[run_gates] 1/7 jobs done · running RADIALDIV 1140 s, TOUR/0 1140 s
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
