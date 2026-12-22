@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 17:50Z
+# WORKER-2 status, 2026-12-22 17:54Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -670,11 +670,13 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 16:58 check: HELPER-C still in dc3v3-b (nothing pushed since 12:07); HELPER-G reds-full8d-2 line 14/16 (PASS 70 / FAIL 6)
 - HELPER-C dc3v3-b: its one line is slow on a cloud CPU: 14 of 32 run_gates jobs done at 16:52 (DMGTYRE running). b1.sh caps the line at 4 h; any gate left without a GATE line then reruns alone (--jobs=1). dc3v3-n (the master side) follows, so both may take many more hours
 - 17:50 check: a0-hp3-4 base runs B09, B11, B13, B14 pushed; B06, B08 also done; B15 (TAILWHEEL, DMGGEAR, DESTTO, APSMOOTH) running since 17:13, then B16 (ARCHETYPES) last. HELPER-G reds-full8d-2 line 15/16 (PASS 70 / FAIL 6). HELPER-C still in dc3v3-b
+- heatnet-4 (* Engines heat: build, then HEATNET,COOL,COWL,JOIN,JOINPARITY,ARCHETYPES --jobs=2 --verbose at 4096 MB, on e207beebc claude/engines-heat-wip) queued here after rufusw1-2 (order here: a0-hp3-4 base step, ws519-shots, rufusw1-2, heatnet-4); the full verbose log (L01.log, HEATNET's REPORT lines) and summary.txt with every FAIL row will be pushed
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | rufusw1-2 |  |
+| 2 | heatnet-4 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
