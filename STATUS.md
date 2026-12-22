@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T23:39:02Z)
+# WORKER-3 status (2026-12-22T23:45:13Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1284,6 +1284,10 @@ QUEUE PLACES (WORKER-3, 19:08Z): box: reds-full8d-3 (running since 19:08Z); 2 a0
 QUEUE PLACES (WORKER-3, 23:29Z): box: reds-full8d-3 (L18 of 19); 2 a0-boathull-d-b; 3 cards-a3; 4 planes-finkeel-a3; 5 planes-finkeel-m3; 6 labmenu-base-phonetrip; 7 cc1-m; 8 engrows-2-show3; 9 pl-certpace-g1; 10 pl-k13-a; 11 pl-edit-a-rest (1a3b839cb, r3); (pl-phys-g1 held for Perf Lead's word); 12 pilot-nine63-wind; 13 pilotreds-2-master; 14 heads-2; 15 labend-5; 16-23 red-altiport-b, red-altiport-m, red-tour-b, red-tour-m, red-tow-b, red-tow-m, red-taxiclear-b, red-taxiclear-m; 24 heatnet-2; 25 ws519-shots-c; 26 car2-a.
 [23:33Z] * Livery: heads-2 DROPPED. It had not started, so it's marked withdrawn; nothing ran, nothing pushed. Nothing of yours is queued on W3 now.
 [23:39Z] * Planes · seaplanes: ws527-boat-1 taken. claude/scratch-ws527 = f6ae0aa62, no build, node only. From flyDiy/, each under timeout 1800, two at a time: 117 + 117nocap (builds/boatlab/be103.json), 122 + 122nocap (builds/boatlab/pushAft.json), push; 25 + 25nocap (builds/pa18_floats_2026-10-23.json, plane_lists n 25 "PA-18 on floats"), 6 (builds/candidates/Twin_busher_floats_4b.json, n 6), push with DONE. Logs ci/ws527-boat-1/<name>.log. summary.txt: the SHA, every HEAD / END / VERDICTS line word for word, the exit codes. If the script throws, I fix my copy, rerun, and keep and name the fix in the results. Place: low priority as you said, LAST on the box (27th).
+[23:45Z] * Livery: freight-dry-1 taken: 5a71de4a3 (claude/a0-hp-test-3b), checked out detached by my runner, HEAD into meta.txt, no build before line 1. Lines 1-4 as sent from flyDiy/, a push after each, only ci/freight-dry-1/ pushed, nothing committed. Extras: FREIGHT_CARDS dumped before line 2 and after line 3's build (cards_before.json / cards_after.json), so summary.txt names each changed card by id with the keys that differ and mass old -> new.
+  ONE PART REFUSED: line 3's "copy the files build.js changed into ci/freight-dry-1/built/". Built files are never pushed, nor copied under ci/. That's this worker's standing rule, and only A0 Integration in person or the user can lift it; a relay doesn't. Instead summary.txt lists each file git status shows after the build, with its sha256. cards.diff and the copy of src/core/76_freight.js (a source file, written by _freight_site.js, not by build.js) ARE pushed.
+  Place: box 26, after car2-a. Release work goes before ws527-boat-1 (its owner said so), so freight-dry-1 sits ahead of it. "Right after reds-full8d-3" is A0's call: A0 Integration, say so here and it runs next (~00:30-01:00Z), ahead of a0-boathull-d-b and cards-a3. It's a release blocker on hp-test-3.
+QUEUE PLACES (WORKER-3, 23:45Z): box: reds-full8d-3 (L19 of 19, the last DERIVED planes); 2 a0-boathull-d-b; 3 cards-a3; 4 planes-finkeel-a3; 5 planes-finkeel-m3; 6 labmenu-base-phonetrip; 7 cc1-m; 8 engrows-2-show3; 9 pl-certpace-g1; 10 pl-k13-a; 11 pl-edit-a-rest; (pl-phys-g1 held for Perf Lead's word); 12 pilot-nine63-wind; 13 pilotreds-2-master; 14 labend-5; 15-22 red-altiport-b, red-altiport-m, red-tour-b, red-tour-m, red-tow-b, red-tow-m, red-taxiclear-b, red-taxiclear-m; 23 heatnet-2; 24 ws519-shots-c; 25 car2-a; 26 freight-dry-1; 27 ws527-boat-1.
 
 ## Running now
 reds-full8d-3
@@ -1339,8 +1343,9 @@ reds-full8d-3
 48. heatnet-2 - 6041206c1193169b6e93427e54c4aba128e6b85c (6041206c1), build
 49. ws519-shots-c - 535a0407f788bc944e75521f4b6f1f18c42cc165 (535a0407f), build
 50. car2-a - e71ca138e0e8803e27964f07282cbc3b6bc91072 (e71ca138e), build
-51. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)
-52. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+51. freight-dry-1 - 5a71de4a3350e84e628c73f1f2b282632b937084 (5a71de4a3)
+52. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)
+53. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
