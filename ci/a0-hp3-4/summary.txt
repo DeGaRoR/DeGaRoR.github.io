@@ -1,4 +1,4 @@
-a0-hp3-4: line 15/26 in 13:53:04
+a0-hp3-4: line 16/26 in 14:22:39
 a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 3 (and on the base with the same command); never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -119,7 +119,7 @@ L15 TAILWHEEL        FAIL (1)
 L15 DMGGEAR          FAIL
 L15 DESTTO           3x PASS / FAIL / PASS
 L15 APSMOOTH         FAIL
-L16 ARCHETYPES       not run yet
+L16 ARCHETYPES       4x PASS / FAIL (2) / FAIL (3) / FAIL (1)
 L17 WS087            not run yet
 L18 STRIPINC         not run yet
 L19 PAVEXACT         not run yet
@@ -194,5 +194,13 @@ note: LODS, POSEBACK, FLEX, PROPCLEAR print two GATE lines, one of information a
         FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
         FAIL rufus level        HOME,w3: completed, h rms 0.97 m (peak 9.23), hands da/dr/de 55.44/17.29/10.11 /min, touch 1.2 Vs, go-arounds 0 | before the capture 2.4 s (worst 9.21 m; closing judged), past the plan 0.64 m (<= 10), 0.48 s never captured (judged)
         FAIL mosquito level     HOME,w3: completed, h rms 24.98 m (peak 111.47), hands da/dr/de 85.05/20.41/11.62 /min, touch 1.34 Vs, go-arounds 0 | before the capture 4.88 s (worst 11.77 m; closing judged), past the plan 4.04 m (<= 10), 14.15 s never captured (judged)
+== L16.log: ===== LINE 16/26 2026-12-22T13:53:08Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES -> ===== EXIT 1 2026-12-22T14:22:39Z
+  ARCHETYPES FAIL rows, word for word:
+        FAIL   Twin bush hauler: the circuit completes — capsized
+        FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s
+        FAIL   Caravan-alike: the circuit completes — null
+        FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+        FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+        FAIL   LS4-alike: the circuit completes — capsized
 
-counts so far: PASS 98 / FAIL 15 / NO VERDICT 0
+counts so far: PASS 98 / FAIL 16 / NO VERDICT 0
