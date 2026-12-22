@@ -1,9 +1,9 @@
 # WORKER-6c STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-22T05:32:13Z (UTC)
+- updated: 2026-12-22T05:32:17Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
 - running: a0-labwater-1 (A0 Integration (A0's fork, Lab water lane WS-476); ref dfe6f8ec1)
-- last progress: 2026-12-22T05:32:13Z a0-labwater-1: batch 2 done
+- last progress: 2026-12-22T05:32:17Z a0-labwater-1: DONE
 
 ## Queue (in order)
 - a0-boathull-svg (A0 Integration (A0-BOAT: side-view SVGs, the fix, then master's join)): ref 2ebd38900 -> claude/ci-results-a0-boathull-svg
