@@ -1,0 +1,17 @@
+agleg-1 on 165b22a63 (claude/a0-angled-leg): PASS 2 / FAIL 3 / NO VERDICT 0 of 5; red: ARCHETYPES,DERIVED,JOINPARITY
+verdicts only from a gate's own "GATE <ID>: PASS/FAIL" line; a timeout, crash, kill or missing GATE line is NO VERDICT; each gate's section is in gates/<GATE>.log
+
+ARCHETYPES: FAIL  ([0/4] GATE ARCHETYPES: PASS | [1/4] GATE ARCHETYPES: PASS | [2/4] GATE ARCHETYPES: FAIL (3) | [3/4] GATE ARCHETYPES: FAIL (1))
+    FAIL   Caravan-alike: the circuit completes — null
+    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+    FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+    FAIL   LS4-alike: the circuit completes — capsized
+DERIVED: FAIL  ([0/18] GATE DERIVED: PASS | [1/18] GATE DERIVED: PASS | [2/18] GATE DERIVED: PASS | [3/18] GATE DERIVED: PASS | [4/18] GATE DERIVED: PASS | [5/18] GATE DERIVED: PASS | [6/18] GATE DERIVED: PASS | [7/18] GATE DERIVED: PASS | [8/18] GATE DERIVED: PASS | [9/18] GATE DERIVED: PASS | [10/18] GATE DERIVED: PASS | [11/18] GATE DERIVED: PASS | [12/18] GATE DERIVED: PASS | [13/18] GATE DERIVED: PASS | [14/18] GATE DERIVED: PASS | [15/18] GATE DERIVED: PASS | [16/18] GATE DERIVED: PASS | [17/18] GATE DERIVED: FAIL)
+    FAIL list:106 Spitfire (WIP)
+ANGLEDLEG: PASS
+CARDS: PASS
+JOINPARITY: FAIL  (GATE JOINPARITY: 4 FAIL)
+    FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+    FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+    FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+    FAIL no tool flies a validated build raw: _angledleg_check.js

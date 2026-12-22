@@ -1,0 +1,9 @@
+job: agleg-1 (A0 Integration, for the A0 angled-leg fork: WS-482, the Petrel angled leg)
+ref: 165b22a63963712c479d1e1eaea7cb49d232def0 (claude/a0-angled-leg, '(built)'); no build
+git rev-parse HEAD = 165b22a63963712c479d1e1eaea7cb49d232def0 (equals the ref)
+origin/master fetched at job start (2026-12-22T11:11:12Z): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+cmd (from flyDiy/, as sent, with the ADDENDUM of ~04:55Z that adds CARDS and JOINPARITY to --only): node --max-old-space-size=6144 tools/run_gates.js --no-build --jobs=2 --only=ARCHETYPES,DERIVED,ANGLEDLEG,CARDS,JOINPARITY
+then, as asked: every gate red here runs again on origin/master's head (fetched then), the same command with --only=<those gates>, into master/ (ANGLEDLEG is not a gate on master: it is not run there)
+order: 'wherever A0's jobs go' (A0 Integration, the coordinator): after the a0- and pl- jobs (WORKER-4's rule), ahead of the other jobs
+node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (SwiftShader)
+start: 2026-12-22T11:11:12Z; alone, light lane closed

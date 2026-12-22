@@ -1,0 +1,5 @@
+=== ANGLEDLEG ===
+  ok   the c172r joins and draws its gear as on master  (spec c2871a28a89f (pin c2871a28a89f), gear 2f48ef863f1c (pin 2f48ef863f1c))
+  ok   the c172r-retract joins and draws its gear as on master  (spec 4243cc8915e8 (pin 4243cc8915e8), gear 6c9ace20333a (pin 6c9ace20333a))
+GATE ANGLEDLEG: PASS
+
