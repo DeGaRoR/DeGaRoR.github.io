@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T21:58:42Z
+2026-12-22T21:59:14Z
 RUNNING: pl-edit-a-dc3 r3 since 20:54Z (46dae0de7, _instant_pick_check --builds dc3 --all, ALONE; slower per row)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3-r3 at 21:54Z: 
@@ -151,3 +151,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - stick card_A DONE (helper 4, 3275ea774): PASS 10 / FAIL 9 (STOL SLOPE TREECRASH DMGWALL DMGDAMP DMGTYRE DMGFABRIC DMGSCAR OBSTACLE) / NO VERDICT 1 (DMGGEAR: cut at 1800 s in the run AND in its rerun alone, again_DMGGEAR.log 'DMGGEAR FAIL 1800.0 s' with no GATE line; on master and 7c2b it finished in 1149-1397 s). Helper 4 archived. The stick table waits only for master_STOL (helper 20)
 - master_STOL DONE (helper 20): STOL PASS on master. deform-w4-stick step 2 DONE (WORKER-4's table): card 3275ea774 PASS 24 / FAIL 14 / NV 1 vs master PASS 27 / FAIL 12 (of 39); red on the card only: STOL (5 cards fly differently from master 1a223f427's bits, floats/twinFloats 4 s DIFFERS), DMGFABRIC (9 'the base's bits' rows), DMGPAGEW (the open tear sample); DMGGEAR NV on the card (cut at 1800 s twice). Helper 20 idle
 - deform-w4-certfix (* Deform ~21:55Z, after ls4e: claude/deform-certconv-wip 575b38134 = master + the converging cert solve, 66_gen_cert only, GEN_CERT_V 8): part 3 the 17 gates card vs master -> helper 20 (ci/deform-w4-certfix/gates/); parts 1-2 the 63-build table + validated set -> helper 23 after ls4e and certconv (ci/deform-w4-certfix/table/). All 17 gate ids exist on the card
+- deform-w4-ppread (* Deform ~21:58Z, low priority after certfix: a Proxy on every POWERPLANTS[k].prop logging Tstatic/kV2 reads across the 63 builds (2 s flights) and 13 engine gates via a --require hook) -> helper 25 after r60-cook-3
