@@ -1,19 +1,13 @@
-2026-12-22T20:52:55Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 327/507 at 20:52Z) | gliders-archae since 19:58Z, gliders-fix1 (built rerun) since 20:03Z, gliders-trace2 since 20:52Z then gliders-fix2 HERE (USER-ASKED; nice 5) | heat-impact-2 since 19:52Z HERE | ws526-sea-2 since 20:23Z HERE | ON HELPERS: derived106-1 ; cards-a4 ; cards-b4 | WAITING FOR A HELPER SLOT (session limit): cards-ma4, cards-mb4
-QUEUE PLACES: 1 gliders-archae / 2 gliders-fix1 / 3 gliders-trace2 / 4 gliders-fix2 / 5 heat-impact-2 / 6 ws526-sea-2 (here) / 7 derived106-1 / 8 cards-a4 / 9 cards-b4 (helpers) / 10 cards-ma4 / 11 cards-mb4 (waiting for a slot)
+2026-12-22T21:54:58Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 454/507 at 21:54Z) | gliders-rest-base since 21:49Z then gliders-rest-wip HERE (USER-ASKED; nice 5) | ws526-sea-2 rerun (3600 s cap) since 21:55Z HERE | ON HELPERS: cards-a4 ; cards-b4 ; cards-ma4 (start asked 21:57Z) | WAITING FOR A HELPER SLOT (session limit): cards-mb4
+QUEUE PLACES: 1 gliders-rest-base / 2 gliders-rest-wip / 3 ws526-sea-2 (here) / 4 cards-a4 / 5 cards-b4 / 6 cards-ma4 (helpers) / 7 cards-mb4 (waiting for a slot)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 125; every result is on its claude/ci-results-<id> branch)
-width-c7-2 DONE 2026-12-22T01:09Z (A f621667b1 vs master 28eb53644, 15 gates: both 11P/4F, same 14 FAIL rows; push 2daca8a15)
-engrows-2-ab WITHDRAWN 2026-12-22T02:5xZ -> WORKER-10 (A_b1 done here; partial on its branch)
-garageids-2 DROPPED 2026-12-22T03:2xZ -> WORKER-9 (never started here)
-a0-sound-3 DROPPED 2026-12-22T04:2xZ (never started; its check moved to the merged cut on the box)
-ws484-rekey-1 CANCELLED 2026-12-22T04:3xZ -> WORKER-1 (never started here)
-a0-hp-5 DONE 06:12:48Z push 1bbe848dc: 7 PASS / 1 FAIL (DERIVED list:106 Spitfire WIP) / 4 NO VERDICT (LINKFRAME x2 file missing, mist x2 no GATE line); every red the same on base 28eb53644, word for word
+(last 36 of 131; every result is on its claude/ci-results-<id> branch)
 skis-m2 DONE 06:17:57Z (helper session_01RorUqHt8w3Xf229qBFANCe) push 83600e867: b9fafbf67 16 PASS / 1 FAIL / 0 NO VERDICT; FAIL SKISARDENT (2): POWDER TAKE-OFF downhill, PACKED LANDING overrun (re-read here from its run.log, every shard)
 pl-master-tf DONE 06:3xZ: 28eb53644 5 PASS / 0 FAIL / 0 NV (TESTFIELD PHONETRIP BEAMSIMD COMPSTEPS GFX)
 pilot-unify-1 DONE 06:4xZ (helper session_01RorUqJQUp7hqHrnFbMUrxZ) push 245f86c7f: as sent, core 73ecdd7c5 exit 0; c2725ff60 and 487066681 NO VERDICT (STALE CORE, exit 1, _core_fresh.js); extra run with FLYDIY_STALE_OK=1 (run_staleok.log): both exit 0; all 3 cores' plan lines identical (checked here by hash), wall times differ
@@ -44,3 +38,9 @@ cockpitfix-c2 DONE 11:03Z (helper session_01RorUqEA13mJcChuNQU9mQ1) push 1d71516
 - gliders-ls4 DONE (here; e6f265cf7): cartow LIFT-OFF then CRASHED tail member at 41.5 s; winch released 374 m then CRASHED wing member at 38.3 s; push LIFT-OFF 25.7 s then rc=124 (1500 s cap)
 - gliders-hang DONE (here; 8dec759d6): as sent rc=0 rejected-takeoff at 8 s (no hang, no report); rerun 120 s same; + --world jolene: hangs, empty output, no USR2 report, killed 330 s; --prof 150 s: busy in step/substep/giveWay/aeroPass (runTrace)
 - gliders-trace1: dropped (replaced by gliders-trace2 before it started); nothing run
+- gliders-archae DONE (here; e6f265cf7): self rejected-takeoff at 8 s; cartow released 364 m, rc=124 (1500 s); winch released 444 m, fus member broke at 454 s on landing roll; push stopped still 87 m
+- gliders-fix1 DONE (here; 17fccfe2a, as sent STALE CORE -> built c16962583c22 in worktree): ls4 cartow tail break 41.5 s; ls4 winch wing break 43.4 s; ls4 push COMPLETED (landing OFF); archae cartow weak link 1.6 s + tail break; archae winch tail break 5.3 s; archae push stopped still
+- gliders-trace2 DONE (here; 74ec64bad no build): ls4 cartow tail break 41.5 s; winch released 374 m, wing break 38.3 s
+- gliders-fix2 DONE (here; 53180ab72 built 87b59284fab6 in worktree): ls4 cartow tail break 41.5 s (same as trace2); winch released 363 m, NO break, ends in GLIDE
+- heat-impact-2 DONE (here; 8bfdaf0e7 built): HEATNET PASS; heat_impact exit 0, PASS->FAIL 45, FAIL->PASS 0, of 120 rows
+- derived106-1 DONE (helper 95d945130; verified by WORKER-5): branch 6c4aa071b 8 PASS (DERIVED NO VERDICT on shard 8 in the battery -> rerun alone PASS 18/18); master 8dec759d6 DERIVED FAIL only shard 17 'FAIL list:106 Spitfire (WIP)'; branch list:106 ok; PAINT no gate id
