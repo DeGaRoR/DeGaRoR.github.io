@@ -4,3 +4,6 @@ NONE NO VERDICT (no section in the log: not run or cut)
 TOTALS: 0 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED (of 1)
 
 Log section lines:
+### DECLINED step 1 (commit + push of the built files to claude/planes-openorder-2): this worker never commits or pushes built files. Built here, uncommitted, then gates --no-build. Master side: plain 8dec759d6, its committed build.
+### branch HEAD 25ba1db2797450a299123e8985b13312c1ad8445
+### build exit 0
