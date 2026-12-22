@@ -1,11 +1,12 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T20:08:41Z (UTC)
+- updated: 2026-12-22T20:18:05Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
+- reds-ws189-k2p2b (from * A0 REDS, 41edf5728, built): ksweep.sh V7 K2.0 P2 x D 1.0..2.0, running HERE since 20:18Z, then reds-ws189-v0p1b (V0 K1 P1) in the same worktree. out: claude/ci-results-reds-ws189-k2p2b, claude/ci-results-reds-ws189-v0p1b
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 - planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): batch 1 (stopped by an out-of-memory kill at 17:33Z) gave STOL, GEN (4 shards), UISMOKE PASS; batch 2, the other 10 gates, running HERE since 18:07Z. out: claude/ci-results-planes-ws518-b1 Then batch 3 (the card round's 64 other gates) runs HERE after a3.
 - cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. RUNNING on the baron-1 helper since ~19:3xZ (5 of 85 jobs at 19:35Z). out: claude/ci-results-cards-m3a
