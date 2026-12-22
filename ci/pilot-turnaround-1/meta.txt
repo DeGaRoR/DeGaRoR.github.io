@@ -8,3 +8,4 @@ HEAD 28eb53644d1633992c9a4fd50a2f758dd4221a6e, checked
 G1: 2026-12-22T06:02:03Z -> 2026-12-22T06:03:48Z exit 0: cd flyDiy && DBG=1 node tools/pilot_one_turnaround.js cub nv_strip
 G2: 2026-12-22T06:03:57Z -> 2026-12-22T06:08:31Z exit 1: cd flyDiy && node tools/pilot_one_turnaround.js cub,jodel,cessna172 nv_strip
 G3: 2026-12-22T06:08:39Z -> 2026-12-22T06:50:08Z exit 0: cd flyDiy && node --max-old-space-size=3500 tools/_taxiclear_check.js 2>&1 | tee /workspace/worker6/logs-pilot-turnaround-1/G3-TAXICLEAR-full.log | tail -60
+end 2026-12-22T06:50:12Z

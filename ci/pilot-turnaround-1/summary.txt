@@ -1,4 +1,4 @@
-RUNNING pilot-turnaround-1: batch 3 of 3 since 2026-12-22T06:08:35Z
+DONE pilot-turnaround-1 on 28eb53644: 3 commands run (exit codes below)
 G1 exit 0: cd flyDiy && DBG=1 node tools/pilot_one_turnaround.js cub nv_strip
 G2 exit 1: cd flyDiy && node tools/pilot_one_turnaround.js cub,jodel,cessna172 nv_strip
 G3 exit 0: cd flyDiy && node --max-old-space-size=3500 tools/_taxiclear_check.js 2>&1 | tee /workspace/worker6/logs-pilot-turnaround-1/G3-TAXICLEAR-full.log | tail -60
