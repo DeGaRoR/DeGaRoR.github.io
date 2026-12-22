@@ -32,6 +32,7 @@ LINE 02 again after the container restart 03:34:18 exit 0 | HEAD checked (L02_af
 HEADCHECK after the restart: git rev-parse HEAD = a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 = the job's ref
 MASTERFETCH origin/master = 28eb53644d1633992c9a4fd50a2f758dd4221a6e (2026-12-22T03:34:27Z)
 LINE 13/27 start 03:34:27, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CESSNAVREF,LOAD,CONTACT,ENGUNITS
+LINE 13 exit 1, 1008 s | 5 GATE lines, 1 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 04: GATE BOOT: PASS
@@ -155,10 +156,17 @@ LINE 13/27 start 03:34:27, from flyDiy/: node tools/run_gates_long.js --no-build
         FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 29 of 120 frames (wants half or more); why {"moved":15,"unposed":0,"event":0,"recs":0,"bind":0,"tear":76,"wall":0,"flip":0}
   DMGOCCUPANT      PASS       line 11: GATE DMGOCCUPANT: PASS
   GARAGEBUGS-PAGE  PASS       line 12: GATE GARAGEBUGS-PAGE: PASS
-  CESSNAVREF       RUNNING    (line 13)
-  LOAD             RUNNING    (line 13)
-  CONTACT          RUNNING    (line 13)
-  ENGUNITS         RUNNING    (line 13)
+  CESSNAVREF       PASS       line 13: GATE CESSNAVREF: PASS (2 GATE lines, one per shard)
+  LOAD             PASS       line 13: GATE LOAD: PASS
+  CONTACT          FAIL       line 13: GATE CONTACT: FAIL
+        FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+        FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+        FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+        FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+        FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+        FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+        FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  ENGUNITS         PASS       line 13: GATE ENGUNITS: PASS
   MONOWHEEL        NOT RUN YET (line 14)
   MISSIONFEAS      NOT RUN YET (line 14)
   DMGWIND          NOT RUN YET (line 14)
@@ -179,4 +187,4 @@ LINE 13/27 start 03:34:27, from flyDiy/: node tools/run_gates_long.js --no-build
   TOW              NOT RUN YET (line 25)
   RWYTREES         NOT RUN YET (line 26)
 
-SO FAR: PASS 92 / FAIL 8 / NO VERDICT 0
+SO FAR: PASS 95 / FAIL 9 / NO VERDICT 0
