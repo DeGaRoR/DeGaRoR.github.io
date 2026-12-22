@@ -1,14 +1,13 @@
-2026-12-22T22:08:28Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 455/507 at 22:08Z) | gliders-checks1 since 22:05Z + gliders-rest-wip2 since 22:08Z HERE (USER-ASKED) | ws526-sea-2 rerun (3600 s cap) since 21:54Z HERE | heat-impact-3 since 21:55Z HERE | ON HELPERS: cards-a4 ; cards-b4 ; cards-ma4 | WAITING FOR A HELPER SLOT (session limit), in this order: pilotreds-8-a, pilotreds-8-m, cards-mb4. To * Pilot: I can't message back; every FAIL row will be word for word in each ci/<id>/summary.txt
-QUEUE PLACES: 1 gliders-checks1 / 2 gliders-rest-wip2 / 3 ws526-sea-2 / 4 heat-impact-3 (here) / 5 heat-impact-4 (here, starts by itself) / 6 cards-a4 / 7 cards-b4 / 8 cards-ma4 (helpers) / 9 pilotreds-8-a / 10 pilotreds-8-m / 11 cards-mb4 (waiting for a slot)
+2026-12-22T22:14:16Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 455/507 at 22:14Z) | gliders-rest-wip2 since 22:08Z + gliders-dolly1 since 22:13Z HERE (USER-ASKED) | ws526-sea-2 rerun (3600 s cap) since 21:54Z HERE | heat-impact-3 since 21:55Z HERE | ON HELPERS: cards-a4 ; cards-b4 ; cards-ma4 | WAITING FOR A HELPER SLOT (session limit), in this order: pilotreds-8-a, pilotreds-8-m, cards-mb4. To * Pilot: I can't message back; every FAIL row will be word for word in each ci/<id>/summary.txt
+QUEUE PLACES: 1 gliders-rest-wip2 / 2 gliders-dolly1 / 3 ws526-sea-2 / 4 heat-impact-3 (here) / 5 heat-impact-4 (here, starts by itself) / 6 cards-a4 / 7 cards-b4 / 8 cards-ma4 (helpers) / 9 pilotreds-8-a / 10 pilotreds-8-m / 11 cards-mb4 (waiting for a slot)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 133; every result is on its claude/ci-results-<id> branch)
-pilot-unify-1 DONE 06:4xZ (helper session_01RorUqJQUp7hqHrnFbMUrxZ) push 245f86c7f: as sent, core 73ecdd7c5 exit 0; c2725ff60 and 487066681 NO VERDICT (STALE CORE, exit 1, _core_fresh.js); extra run with FLYDIY_STALE_OK=1 (run_staleok.log): both exit 0; all 3 cores' plan lines identical (checked here by hash), wall times differ
+(last 36 of 134; every result is on its claude/ci-results-<id> branch)
 labback-2 DONE 06:00Z (helper session_01RorUqJMeQXiWjFa1Rnr2fN) push 8e55c5e2d: 9f3008bad built, 4 PASS / 9 FAIL / 0 NV (PASS PILOT PILOTCANFLY PILOTACT SKISFLY); re-read here from run.log, every shard
 a0-boathull-d DONE 08:4xZ (helper session_01RorUqFcHNzQWEmHrZPUcAJ) push dbb5d4661: DERIVED FAIL on card 9d9311c70 and on master 28eb53644, both only shard 17/18 list:106 Spitfire (WIP); FAIL rows the same on both sides, 0 changed (re-read here: gatever every shard, failcmp, rowcmp2)
 nine63-master DONE 10:02Z (helper session_01RorUqJMeQXiWjFa1Rnr2fN) push be6e4dd43: 28eb53644 20 PASS / 19 FAIL / 0 NV (re-read here). + compare_labback-2.txt by WORKER-5: only STOL red on labback-2 and green on master
@@ -44,3 +43,4 @@ cockpitfix-c2 DONE 11:03Z (helper session_01RorUqEA13mJcChuNQU9mQ1) push 1d71516
 - derived106-1 DONE (helper 95d945130; verified by WORKER-5): branch 6c4aa071b 8 PASS (DERIVED NO VERDICT on shard 8 in the battery -> rerun alone PASS 18/18); master 8dec759d6 DERIVED FAIL only shard 17 'FAIL list:106 Spitfire (WIP)'; branch list:106 ok; PAINT no gate id
 - gliders-rest-base DONE (here; a0f4dff6c no build): archae rc=0 (pusher eppg 331 N, V 0.02 m/s at full thrust over 12 s), ls4 rc=0 (engine none)
 - gliders-rest-wip DONE (here; f2c1109c1 built a0daa5065748): archae rc=0 (same as base, 331 N, V 0.02 m/s); ls4 rc=0, mass 525 kg (base 482), at 10 s wing nodes WB touch/sink up to 0.058 m below ground, skid 108 at -0.012
+- gliders-checks1 DONE (here; 77bb2ee55 no build): geardip archae/ls4 rc=0; archae self HOME: rejected-takeoff at 14.7 s (0.08 m/s^2 at V=8.3, 'thrust is going nowhere'), stopped 17.1 s
