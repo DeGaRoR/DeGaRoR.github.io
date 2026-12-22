@@ -1,0 +1,6 @@
+V9 K1 C- P3 d00.065 D1.0 pid 29569 {"n":0,"fyMax":0,"at":null}
+V9 K1 C- P3 d00.065 D1.0 pid 29508 {"n":1194,"fyMax":137.88831361163616,"at":[106,"WB",0.5,0.0036,-1.206],"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0568,"node":[49,"WF"],"n":352},"float":{"max":0.0676,"node":[151,"HLK"],"n":20249}}}
+V9 K1 C- P3 d00.065 D1.25 pid 29598 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0568,"node":[49,"WF"],"n":352},"float":{"max":0.0779,"node":[151,"HLK"],"n":15376}}}
+V9 K1 C- P3 d00.065 D1.5 pid 29638 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0568,"node":[49,"WF"],"n":352},"float":{"max":0.0883,"node":[151,"HLK"],"n":15250}}}
+V9 K1 C- P3 d00.065 D1.75 pid 29858 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0568,"node":[49,"WF"],"n":352},"float":{"max":0.0988,"node":[151,"HLK"],"n":17520}}}
+V9 K1 C- P3 d00.065 D2.0 pid 29899 {"n":0,"fyMax":0,"at":null,"cur":[183,"TFD","float"],"d":{"wall":{"max":0.0568,"node":[49,"WF"],"n":352},"float":{"max":0.1109,"node":[151,"HLK"],"n":17631}}}
