@@ -29,3 +29,4 @@ L22: 2026-12-22T19:02:22Z -> 2026-12-22T19:19:01Z exit 0: node tools/run_gates_l
 L23: 2026-12-22T19:19:03Z -> 2026-12-22T19:42:14Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
 L24: 2026-12-22T19:42:16Z -> 2026-12-22T19:46:29Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WALKSKIP
 L25: NOT RUN - whole line skipped: TOW (SKIPPED-TIMING): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
+L26: 2026-12-22T19:46:33Z -> 2026-12-22T20:20:33Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES

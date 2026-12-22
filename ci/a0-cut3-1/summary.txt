@@ -1,5 +1,5 @@
-RUNNING a0-cut3-1: L25 skipped (timing) 2026-12-22T19:46:31Z
-counts: PASS 94 / FAIL 10 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 1 of 123
+RUNNING a0-cut3-1: L26 of L26 started 2026-12-22T19:46:33Z
+counts: PASS 95 / FAIL 10 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 0 of 123
 
 == one row per gate (verdict from its own GATE line):
   BOOT             | PASS   [L04.log]
@@ -124,7 +124,7 @@ counts: PASS 94 / FAIL 10 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this
   BOOTLIFT         | FAIL (1 FAIL rows)   [L23.log]
   WALKSKIP         | PASS   [L24.log]
   TOW              | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _tow_check.js:205 row('PERF', b < a * 1.5 + 0.3) on hrtime-measured frame ms
-  RWYTREES         | (not run yet, line 26)
+  RWYTREES         | PASS   [L26.log]
 
 == every FAIL / NO VERDICT row, word for word:
 --- MEDIA: FAIL
