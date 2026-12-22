@@ -129,11 +129,13 @@ function runCase(k, c, damage, opt) {
   let payloads = 0;
   const stepEvery = Math.round(60 / (opt.fps || 60));
   let accDt = 0;
+  // (WS-489: the debris is handed the cabin and the flight's clock as of the LAST frame its batch carries - the page's rule,
+  // app.js wreckFrame: a flush before a release carries the frames before this one, so the frame before's cabin)
+  let cab = null, cabT = 0;
+  const wstep = (dt) => { IN.env.solid = null; IN.env.clock = cabT; IN.env.cabin = cab; WD.step(W, dt, IN.env); };
   const onFrame = (f) => {
     const PL = SH.simDmgHop(sim, hop, core, 0);
     if (PL) { SV.simViewDmgApply(st, PL); payloads++; }
-    // (G1862.1: the live cabin bays of the core are solid to the bodies - the page's rule, app.js wreckFrame)
-    IN.env.solid = WD.needSolid(W) ? WD.solidOf(sim.p, BY.filter(B => B.n.every(i => !st.pc || st.pc[i] === 0)), sim.v) : null;
     // the strikes (a seized engine, once; or DMG-DRIVE's grade as it rises - G1861.5, the page's rule): its rpm the frame
     // before, the hub's speed, the aeroplane's mass
     const DV = (sim.damage() || {}).drive || null;
@@ -150,7 +152,7 @@ function runCase(k, c, damage, opt) {
         const s = { t: sim.t, eng: ki, info, drive: dv ? dv.strike : null, E: S0.E, Espin: S0.Espin, Ehit: S0.Ehit, metal: S.metal, breaks: S.breaks, cut: S.cut, curl: S.curl, dent: S.dent, same: JSON.stringify(S) === JSON.stringify(S2) };
         if (S.breaks) for (let b = 0; b < 2; b++) {
           if (!(S.cut[b] < 1) && dv) continue;                // (DRIVE's grade: only the blades it breaks)
-          if (accDt) { WD.step(W, accDt, IN.env); accDt = 0; }
+          if (accDt) { wstep(accDt); accDt = 0; }
           // the lost blade: a body off the engine's nodes, at half the radius out along the strike's seeded direction
           const at = [0, 0, 0]; for (const i of E) for (let j = 0; j < 3; j++) at[j] += rest[i*3+j] / E.length;
           // (each blade's outer piece, past its cut: half-way out on its own side)
@@ -168,7 +170,7 @@ function runCase(k, c, damage, opt) {
     // the releases (the bodies already flying carried to this moment first: a body released inside a batch of frames
     // flies from its release, not from the batch's start - the page releases at its own frame, its dt then whole)
     const ids = WD.watch(W, P, st, sim.p, T.adj);
-    if (ids.length && accDt) { WD.step(W, accDt, IN.env); accDt = 0; }
+    if (ids.length && accDt) { wstep(accDt); accDt = 0; }
     for (const id of ids) {
       const cnd = P.parts[id], F = WD.fit(cnd.nodes, rest, sim.p), Rm = F.R, a = cnd.at;
       const d = [a[0] - F.cr[0], a[1] - F.cr[1], a[2] - F.cr[2]];
@@ -177,13 +179,15 @@ function runCase(k, c, damage, opt) {
       rel.push({ id, kind: cnd.kind, why: cnd.why, crush: cnd.crush, t: sim.t, body: B });
     }
     accDt += 1 / 60;
-    if ((f + 1) % stepEvery === 0) { WD.step(W, accDt, IN.env); accDt = 0; }
+    // (G1862.1: the live cabin bays of the core are solid to the bodies - built by the layer at its own ticks, WS-489)
+    cabT = sim.t; cab = { p: Float64Array.from(sim.p), v: Float64Array.from(sim.v), bays: BY.filter(B => B.n.every(i => !st.pc || st.pc[i] === 0)) };
+    if ((f + 1) % stepEvery === 0) { wstep(accDt); accDt = 0; }
   };
   let bad = false;
   for (let f = 0; f < IN.N; f++) { sim.step(1 / 60); onFrame(f); if (!L.finite(sim)) { bad = true; break; } }
   const hash = fnv(sim.p, sim.v);
   // the wreck frozen, the bodies carried on to their rest (LIFE at most)
-  let t = 0; while (W.bodies.some(B => !B.asleep) && t < WD.LIFE + 1) { WD.step(W, stepEvery / 60, IN.env); t += stepEvery / 60; }
+  let t = 0; while (W.bodies.some(B => !B.asleep) && t < WD.LIFE + 1) { cabT += stepEvery / 60; wstep(stepEvery / 60); t += stepEvery / 60; }
   // the clip: each body's corners in the live cabin bays of the core; the wreck's own pass-through (D1b's probe at the end)
   const fd = IL.pieces(sim), coreR = fd(core);
   const cabin = BY.filter(B => B.n.every(i => fd(i) === coreR));

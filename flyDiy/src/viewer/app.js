@@ -7409,7 +7409,10 @@
     wreckScraps(D, vel);                                             // G2046
     wreckWires(D);                                                   // G2016
     // (G1862.1: the live cabin bays of the core are solid to the bodies while any moves - a pane does not settle in the cabin)
-    WK.env.solid = WD.needSolid(WK.W) ? WD.solidOf(sim.p, (WK.bays || (WK.bays = WD.bays(def))).filter(B => B.n.every(i => !D.pc || D.pc[i] === 0)), vel) : null;
+    // (WS-489: handed as the cabin and the flight's clock - the layer builds the solid at its own ticks, interpolated: the same
+    // pushes at 12 fps as at 60)
+    WK.env.clock = ts;
+    WK.env.cabin = { p: sim.p, v: vel, bays: (WK.bays || (WK.bays = WD.bays(def))).filter(B => B.n.every(i => !D.pc || D.pc[i] === 0)) };
     WD.step(WK.W, dtS, WK.env);
     for (const B of WK.W.bodies) if (B.obj) {
       const R = WD.rotOf(B.q, wreckR);
