@@ -160,8 +160,13 @@ Verdicts are copied only from each gate's own "GATE <ID>: PASS|FAIL" lines. Page
       GATE TOW: FAIL
 
 == L19: for n in 103 4 61 6 38; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 5 of 42; a row per aeroplane in summary.txt
-   (not run yet)
+   (part of GATE DERIVED, not the whole gate: 5 of its 42 aeroplanes, one process each; no GATE DERIVED line is expected here)
+   list:103   exit 0  PASS   [GATE DERIVED: PASS]
+   list:4     exit 0  PASS   [GATE DERIVED: PASS]
+   list:61    exit 0  PASS   [GATE DERIVED: PASS]
+   list:6     exit 0  PASS   [GATE DERIVED: PASS]
+   list:38    exit 0  PASS   [GATE DERIVED: PASS]
 
 COUNTS (83 gates run whole, per job.txt): PASS 76 / FAIL 7 / NO VERDICT 0
-DERIVED rows (part of GATE DERIVED): PASS 0 / FAIL 0 / NO VERDICT 0
+DERIVED rows (part of GATE DERIVED): PASS 5 / FAIL 0 / NO VERDICT 0
 (in progress)
