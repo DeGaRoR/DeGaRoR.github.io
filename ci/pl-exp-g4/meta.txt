@@ -14,3 +14,4 @@ build exit 0; git status --porcelain after the build (never committed):
    M flyDiy/sw.js
    M flyDiy/version.json
 end: 2026-12-22T03:55:29Z
+NOTE: the first try (started 03:48Z) was cut by a container restart at 0/8 jobs; its log is run_cut_by_restart.log and its meta meta_first_try.txt; this meta is the second, whole run
