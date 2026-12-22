@@ -164,7 +164,8 @@ if (argv[0] === '--build') {
       const PW = SH.simDmgHop(sim, hopW, core);
       { const R0 = sim.damageScar ? sim.damageScar() : null; if (LV.firstHit === null && R0 && R0.hits > 0) LV.firstHit = sim.t; }
       if (PW) { const P = v8.deserialize(v8.serialize(PW)); sends++;
-        if (LIVE_CUT && LV.seal !== null && P.ls) delete P.ls;   // (the mutant: no stroke after the first seal) allBytes += JSON.stringify(PW).length; if (P.sc) { scarSends++; bytes += JSON.stringify(P.sc).length; } SV.simViewDmgApply(stW, P);
+        if (LIVE_CUT && LV.seal !== null && P.ls) delete P.ls;   // (the mutant: no stroke after the first seal)
+        allBytes += JSON.stringify(PW).length; if (P.sc) { scarSends++; bytes += JSON.stringify(P.sc).length; } SV.simViewDmgApply(stW, P);
         if (P.ls && P.ls.length) { const k = P.ls.length / 8; LV.strokes += k; if (k > LV.maxFrame) LV.maxFrame = k; if (LV.first === null) LV.first = sim.t; LV.last = sim.t; }
         if (P.sc && P.sc.length) { if (LV.seal === null) LV.seal = sim.t; LV.seals++; }
         if (stW.liveClr) { LV.cleared++; stW.liveClr = false; } LV.pageQ += stW.liveQ.length; stW.liveQ.length = 0;   // (the page drains it each frame)
