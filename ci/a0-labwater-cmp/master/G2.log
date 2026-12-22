@@ -1,0 +1,28 @@
+== by check name: labwater-1 (workspace/worker6/lab1-G1.log) | base (worker6/logs-a0-labwater-cmp-base/G1.log) | master (worker6/logs-a0-labwater-cmp-master/G1.log)
+--- WATERDAMP: labwater-1 FAIL | base not run | master not run
+   red on: labwater-1 / base / master  | row
+   YES /  -  /  -   | FAIL the user's Cub: no runaway cost - the median frame sinking 4.04 ms within 2 x the floating ditch's 1.32 ms
+--- SKIS: labwater-1 FAIL | base FAIL | master PASS
+   red on: labwater-1 / base / master  | row
+   YES / YES /  -   | FAIL builds/cub_2026-09-20_corrected.json: def 67eaf6303c49, sheet 43a30230c110, 300 steps 3ddbe2e2f99c (base 67eaf6303c49 / 92c4c3242a44 / 4ca749961afd)
+   YES / YES /  -   | FAIL builds/jodel_2026-09-20_corrected.json: def 9ea24a29c4b0, sheet 24542910a387, 300 steps 2c75ad35d28f (base 9ea24a29c4b0 / c9f7b25e9ea7 / d2c30578b0e1)
+   YES / YES /  -   | FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def 7d28f004b973, sheet 9b678c2015ac, 300 steps dd74c1325864 (base 7d6cae2bf46c / fba08e64edf5 / f3042235f18a)
+   YES / YES /  -   | FAIL bugReports/cessnaFloatsWOrks.json: def 57b1004c0db6, sheet bf727e662868, 300 steps ff229c510f70 (base 6a39238b168c / a023941c176e / 3aba2179f974)
+   YES / YES /  -   | FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def 2c9a9cf687e9, sheet dbf5cc78c364, 300 steps 95a27a5a8da4 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
+   YES / YES /  -   | FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def 0d6b6bcd054c, sheet 60872b323ee6, 300 steps 0f4cad15df68 (base 0d6b6bcd054c / 6682c697af89 / 513022955c4e)
+   YES / YES /  -   | FAIL builds/candidates/carbon_cub_ss.json: def 951fb723ce84, sheet ff264874bece, 300 steps 454adf12212b (base 951fb723ce84 / 924834f2cdda / fb7e5546378d)
+--- STOL: labwater-1 FAIL | base FAIL | master PASS
+   red on: labwater-1 / base / master  | row
+   YES / YES /  -   | FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: cub fly, pietenpol fly, tigermoth fly, stearman fly, camel fly, pittsAlike fly, sesqui fly, jodel fly, c172 fly, chinook fly, caravan fly, rv fly, spitfire fly, roadster fly, savannah fly, ul1 fly, floatplane fly, pusherPod fly, motorglider fly, radial fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly, beaver fly
+   YES / YES /  -   | FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+   YES / YES /  -   | FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+   YES / YES /  -   | FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+   YES / YES /  -   | FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+   YES / YES /  -   | FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+   YES / YES /  -   | FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+--- BEAMSIMD: labwater-1 FAIL | base FAIL | master PASS
+   red on: labwater-1 / base / master  | row
+   YES / YES /  -   | FAIL Cub, take-off (404 members): two at a time e158f2459555aa3c, flat e158f2459555aa3c, plain 398e45df324ff495
+   YES / YES /  -   | FAIL Cub, crash (404 members): two at a time 2e226bd08b1d856e, flat 2e226bd08b1d856e, plain 8a1fbb0bfea1493c
+   YES / YES /  -   | FAIL Cessna 172, take-off (495 members): two at a time 293a791bc0f6c101, flat 293a791bc0f6c101, plain b1c9a7bfb7fb9570
+   YES / YES /  -   | FAIL Cessna 172, crash (495 members): two at a time 94d51514cea471c4, flat 94d51514cea471c4, plain 3e796304dba3d5c1

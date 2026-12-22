@@ -7,3 +7,4 @@ S2-head: 2026-12-22T05:51:23Z -> 2026-12-22T05:51:23Z exit 0: test "$(git rev-pa
 HEAD b9fafbf677f9fcfe2038fc0f3a1dc6038607798a, checked
 S3-build: 2026-12-22T05:51:23Z -> 2026-12-22T05:51:25Z exit 0: node flyDiy/tools/build.js
 G1: 2026-12-22T05:51:32Z -> 2026-12-22T05:56:32Z exit 0: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=$(( $(nproc) - 1 )) --only=SKIS,STOL,BEAMSIMD
+G2: 2026-12-22T05:56:39Z -> 2026-12-22T05:56:39Z exit 0: git -C /workspace/DeGaRoR.github.io fetch -q origin claude/ci-results-a0-labwater-1 && git -C /workspace/DeGaRoR.github.io show FETCH_HEAD:ci/a0-labwater-1/G1.log > /workspace/worker6/lab1-G1.log; node /workspace/worker6/cmp.js /workspace/worker6/cmp-labwater.txt WATERDAMP,SKIS,STOL,BEAMSIMD labwater-1=/workspace/worker6/lab1-G1.log base=/workspace/worker6/logs-a0-labwater-cmp-base/G1.log master=/workspace/worker6/logs-a0-labwater-cmp-master/G1.log
