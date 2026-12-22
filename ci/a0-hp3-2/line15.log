@@ -19,3 +19,24 @@ start 2026-12-22T12:01:15Z HEAD 579fb232f62113cce0a2ee6207a11171e43aea23
 [run_gates] 0/10 jobs done · running DMGSCAR 511 s
 [run_gates] 0/10 jobs done · running DMGSCAR 541 s
 [run_gates] 0/10 jobs done · running DMGSCAR 571 s
+[run_gates] 0/10 jobs done · running DMGSCAR 601 s
+[run_gates] 0/10 jobs done · running DMGSCAR 631 s
+[run_gates] 0/10 jobs done · running DMGSCAR 661 s
+[run_gates] 1/10 jobs done · running RADIALDIV 1 s, ALTIPORT/0 1 s
+[run_gates] 1/10 jobs done · running RADIALDIV 31 s, ALTIPORT/0 31 s
+[run_gates] 1/10 jobs done · running RADIALDIV 61 s, ALTIPORT/0 61 s
+[run_gates] 1/10 jobs done · running RADIALDIV 91 s, ALTIPORT/0 91 s
+[run_gates] 1/10 jobs done · running RADIALDIV 121 s, ALTIPORT/0 121 s
+[run_gates] 1/10 jobs done · running RADIALDIV 151 s, ALTIPORT/0 151 s
+[run_gates] 1/10 jobs done · running RADIALDIV 181 s, ALTIPORT/0 181 s
+[run_gates] 1/10 jobs done · running RADIALDIV 211 s, ALTIPORT/0 211 s
+[run_gates] 1/10 jobs done · running RADIALDIV 241 s, ALTIPORT/0 241 s
+[run_gates] 1/10 jobs done · running RADIALDIV 271 s, ALTIPORT/0 271 s
+[run_gates] 1/10 jobs done · running RADIALDIV 301 s, ALTIPORT/0 301 s
+[run_gates] 1/10 jobs done · running RADIALDIV 331 s, ALTIPORT/0 331 s
+[run_gates] 1/10 jobs done · running RADIALDIV 361 s, ALTIPORT/0 361 s
+[run_gates] 1/10 jobs done · running RADIALDIV 392 s, ALTIPORT/0 392 s
+[run_gates] 1/10 jobs done · running RADIALDIV 422 s, ALTIPORT/0 422 s
+[run_gates] 1/10 jobs done · running RADIALDIV 452 s, ALTIPORT/0 452 s
+[run_gates] 1/10 jobs done · running RADIALDIV 482 s, ALTIPORT/0 482 s
+[run_gates] 1/10 jobs done · running RADIALDIV 512 s, ALTIPORT/0 512 s
