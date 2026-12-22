@@ -1,4 +1,4 @@
-RUNNING a0-cut3-4: 14 of 25 lines done; now: ##### LINE 15/25 2026-12-22T19:00:25Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
+RUNNING a0-cut3-4: 15 of 25 lines done; now: ##### LINE 16/25 2026-12-22T21:12:35Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES
 JOB a0-cut3-4 on 1bcac9b094a611a7f434e84d58b5aa15277133da (claude/a0-cut3, BUILT, no build), HEAD checked; [CLOUD] WORKER-7, 4 cores, v22.24.0; verdicts from each gate's own GATE line
 
 SCENERYLIGHTS PASS
@@ -121,9 +121,21 @@ WINGFLEX FAIL  ((exit code 1))
       FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
 TAILWHEEL FAIL  ((exit code 1))
       FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
-DMGGEAR PENDING (not printed yet)
-DESTTO PENDING (not printed yet)
-APSMOOTH PENDING (not printed yet)
+DMGGEAR FAIL  ((exit code 1))
+      FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+      FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+      FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+      FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+DESTTO FAIL  [0/3 PASS, 1/3 FAIL, 2/3 PASS]  ((exit code 1))
+      FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+APSMOOTH FAIL  ((exit code 1))
+      FAIL cub level          HOME,w3: completed, h rms 1.32 m (peak 4.99), hands da/dr/de 20.54/14.2/9.97 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.82 s (worst 8.01 m; closing judged), past the plan 0.94 m (<= 10)
+      FAIL jodel level        HOME,HOME: completed, h rms 50.9 m (peak 121.96), hands da/dr/de 3.14/2.35/1.18 /min, touch 1.06 Vs, go-arounds 0 | before the capture 26.55 s (worst 57.98 m; closing judged), past the plan 0.66 m (<= 10), 25.68 s never captured (judged)
+      FAIL c172 level         HOME,w3: completed, h rms 1.35 m (peak 4.98), hands da/dr/de 18.55/42.83/22.26 /min, touch 1.12 Vs, go-arounds 0 | before the capture 3.83 s (worst 13.05 m; closing judged), past the plan 4.53 m (<= 10)
+      FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
+      FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.51), hands da/dr/de 73.03/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.73 m (<= 10), 12.68 s never captured (judged)
 ARCHETYPES PENDING (not printed yet)
 WS087 PENDING (not printed yet)
 STRIPINC PENDING (not printed yet)
@@ -133,7 +145,7 @@ DMGCRASHUI PENDING (not printed yet)
 PHONETRIP PENDING (not printed yet)
 DMGUPLOAD PENDING (not printed yet)
 
-totals: 99 PASS, 7 FAIL, 0 NO VERDICT, 0 SKIPPED, 11 PENDING (run still going) of 117
+totals: 99 PASS, 10 FAIL, 0 NO VERDICT, 0 SKIPPED, 8 PENDING (run still going) of 117
 
 PHONETAP SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
 PRECISE SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
