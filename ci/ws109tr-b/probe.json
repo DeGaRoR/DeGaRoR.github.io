@@ -1,0 +1,85 @@
+[
+ {
+  "cell": "c172:HOME:student",
+  "outcome": "rejected-takeoff",
+  "t": 62,
+  "goArounds": 0,
+  "apps": [],
+  "landing": {
+   "pastAim": null,
+   "sink": null,
+   "V": null
+  },
+  "flare": null,
+  "roll": null,
+  "slopeRoll": null,
+  "damage": null,
+  "says": [
+   "10.5s rejected-takeoff: will not reach Vr: 1.17 m/s^2 needs 374 m more, 775 m left"
+  ]
+ },
+ {
+  "cell": "jodel:w4:expert",
+  "outcome": "capsized",
+  "t": 861,
+  "goArounds": 0,
+  "apps": [
+   {
+    "t0": 768.6,
+    "how": "FLARE",
+    "turn": {
+     "s": 10.7,
+     "bank": 25,
+     "thr": 0.33,
+     "thrMax": 0.95,
+     "thrBefore": 0.25,
+     "dh": -13.2,
+     "aboveIn": -8,
+     "aboveOut": -3
+    },
+    "rollout": {
+     "m": 985,
+     "s": 46.9,
+     "agl": 121,
+     "above": -3
+    },
+    "final": {
+     "vsMin": -2.9,
+     "cmdMin": -2.7,
+     "aboveMax": 0,
+     "aboveGate": -2
+    }
+   }
+  ],
+  "landing": {
+   "pastAim": 14,
+   "sink": 3.06,
+   "V": 14.4
+  },
+  "flare": {
+   "entryAgl": 5.1,
+   "entryVs": -2.69,
+   "t0": 822.95,
+   "dur": 4.4
+  },
+  "roll": {
+   "far": 0,
+   "end": 0,
+   "back": 0,
+   "thrMax": 0
+  },
+  "slopeRoll": {
+   "end": "parked-loop",
+   "short": 140
+  },
+  "damage": null,
+  "says": [
+   "33s vx-climb: ground ahead above the aeroplane — climbing at Vx 25.3 m/s until clear",
+   "825.8s wings-level: the rudder eased off: the aileron on its stop against 12 deg of bank (-2 deg of sideslip)",
+   "827.8s capsized: on its back in ROLLOUT at 4.2 m/s (bank 96 deg)",
+   "829.5s out-of-energy: the engine seized at t=830 s — engines stopped",
+   "830.7s off-the-strip: touched 74 m in, stopped -145 m past the end of 216 m (7 m off the centreline)",
+   "830.7s slope: rolling up a 13.3 % grade - power on to the top, 140 m"
+  ]
+ }
+]
