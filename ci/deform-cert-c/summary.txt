@@ -5,15 +5,44 @@
 [step] node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
   exit=0
 
-# CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIGHTWING,DESIGNCHECK,PILOT,ENGCONFIG,AFB0220,CESSNAVREF,LOAD,CONTACT,TAILCAP   (exit=running)
-LIGHTWING: RUNNING
-DESIGNCHECK: RUNNING
-PILOT: RUNNING
-ENGCONFIG: RUNNING
-AFB0220: RUNNING
-CESSNAVREF: RUNNING
-LOAD: RUNNING
-CONTACT: RUNNING
-TAILCAP: RUNNING
+# CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIGHTWING,DESIGNCHECK,PILOT,ENGCONFIG,AFB0220,CESSNAVREF,LOAD,CONTACT,TAILCAP   (exit=1)
+LIGHTWING: PASS   [GATE LIGHTWING: PASS]
+DESIGNCHECK: FAIL   [GATE DESIGNCHECK: FAIL]
+      FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+PILOT --- shard 0/3: PASS   [GATE PILOT: PASS]
+PILOT --- shard 1/3: PASS   [GATE PILOT: PASS]
+PILOT --- shard 2/3: PASS   [GATE PILOT: PASS]
+ENGCONFIG: FAIL   [GATE ENGCONFIG: FAIL]
+      FAIL  quad level: never wings-level on the downwind
+      FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+      FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+      FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+      FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+      FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+      FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+AFB0220: PASS   [GATE AFB0220: PASS]
+CESSNAVREF --- shard 0/2: PASS   [GATE CESSNAVREF: PASS]
+CESSNAVREF --- shard 1/2: PASS   [GATE CESSNAVREF: PASS]
+LOAD: PASS   [GATE LOAD: PASS]
+CONTACT: FAIL   [GATE CONTACT: FAIL]
+      FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+      FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+      FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)
+      FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)
+      FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301)
+      FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+      FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+TAILCAP: FAIL   [GATE TAILCAP: FAIL]
+    FAIL petrel         189 stressed-skin tail members: capped 4 (tension 0, compression 4), worst ask 1.19x its section (660, elevUpDuL/rudLA); unconverged solves refused: 1 (rudRA)
 
-TOTALS (rows): PASS 0  FAIL 0  NO VERDICT 0  RUNNING/NOT YET 9
+# CHROMIUM=/nonexistent node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNSIM,WILGAGEAR,DMGFPS,REALBAND,STABILATOR,DMGDAMP,DMGFALL,ENGINELESS   (exit=running)
+DESIGNSIM: RUNNING
+WILGAGEAR: RUNNING
+DMGFPS: RUNNING
+REALBAND: RUNNING
+STABILATOR: RUNNING
+DMGDAMP: RUNNING
+DMGFALL: RUNNING
+ENGINELESS: RUNNING
+
+TOTALS (rows): PASS 8  FAIL 4  NO VERDICT 0  RUNNING/NOT YET 8
