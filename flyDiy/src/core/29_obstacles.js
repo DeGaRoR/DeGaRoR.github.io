@@ -250,7 +250,7 @@ const OBSTACLES = (() => {
       if (pm < 0) continue;
       let lo = Infinity; const b = pc.bb; for (let c8 = 0; c8 < 8; c8++) lo = Math.min(lo, P[pm] * b[c8 & 1 ? 3 : 0] + P[pm + 1] * b[c8 & 2 ? 4 : 1] + P[pm + 2] * b[c8 & 4 ? 5 : 2]);
       const half = (P[pm + 3] - lo) / 2;
-      if (globalThis.FLYDIY_WS189P && pBest > half) { cut = true; if (td < cTd) { cTd = td; cx = P[tm]; cy = P[tm + 1]; cz = P[tm + 2]; } continue; }
+      if (globalThis.FLYDIY_WS189P && globalThis.FLYDIY_WS189P !== 3 && pBest > half) { cut = true; if (td < cTd) { cTd = td; cx = P[tm]; cy = P[tm + 1]; cz = P[tm + 2]; } continue; }
       if (pBest < best) { best = pBest; bx = P[pm]; by = P[pm + 1]; bz = P[pm + 2]; bTd = td; bHalf = half; }
     }
     if (!any) return null;
