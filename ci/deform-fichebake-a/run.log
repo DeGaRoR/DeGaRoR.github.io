@@ -40,3 +40,96 @@ list_106                             21 KB  HELD — over yield  BROKE AT 13.42 
 list_108                             21 KB  BROKE UP  BROKE AT 5.44 g  62 s
 list_109                             22 KB  HELD — over yield  BROKE AT 6.48 g  79 s
 list_110                             20 KB  HELD  BROKE AT 6.06 g  54 s
+list_111                             17 KB  HELD  BROKE AT 5.93 g  61 s
+list_113                             22 KB  HELD — over yield  BROKE AT 6.14 g  91 s
+list:26                                  THE SAME PAGE as design_cub: points at it
+fiche_physics_bake: 44 of 44
+same | design:cub | HELD | HELD |  | - | destroy 6.01 g | v2
+same | design:jodel | HELD | HELD |  | - | destroy 6.09 g | v2
+same | cand:Twin_busher_floats_4b.json | HELD | HELD |  | - |  | v2
+same | list:7 | HELD | HELD |  | - |  | v2
+same | stock:chinook | HELD | HELD |  | - |  | v2
+same | cand:stol_cub_showcase.json | HELD | HELD |  | - | destroy 6.02 g | v2
+same | list:25 | HELD | HELD |  | - | destroy 5.99 g | v2
+same | list:26 | HELD | HELD |  | - | destroy 6.01 g | v2
+same | cand:stearman_2026-10.json | BROKE UP | BROKE UP | 4.75 g | #477 wire WF-WF tension | destroy 4.11 g | v2
+same | cand:tigermoth_2026-10.json | BROKE UP | BROKE UP | 5.70 g | #475 wire WF-WF tension | destroy 5.46 g | v2
+same | cand:camel_2026-10.json | HELD | HELD |  | - | destroy 6.59 g | v2
+same | cand:dc3_2026-10.json | HELD — over yield | HELD — over yield |  | - | destroy 12.90 g | v2
+same | list:41 | BROKE UP | BROKE UP | 5.70 g | #280 wing WF-WF compression | destroy 6.48 g | v2
+same | list:47 | HELD | HELD |  | - | destroy 5.99 g | v2
+same | list:50 | HELD — over yield | HELD — over yield |  | - | destroy 6.50 g | v2
+same | design:c172f | HELD | HELD |  | - |  | v2
+same | list:40 | HELD | HELD |  | - | destroy 6.06 g | v2
+same | cand:ugly_bi.json | HELD | HELD |  | - | destroy 6.17 g | v2
+same | cand:mosquito.json | BROKE UP | BROKE UP | 4.75 g | #272 wing WF-WF compression | destroy 5.39 g | v2
+same | cand:build_v8_pusher_2026-09-11.json | HELD | HELD |  | - |  | v2
+same | cand:flydiy-build (4).json | HELD | HELD |  | - | destroy 5.70 g | v2
+same | cand:B-ITES.json | HELD | HELD |  | - | destroy 13.51 g | v2
+same | design:twinf | HELD | HELD |  | - | destroy 8.44 g | v2
+same | cand:pawnee (1).json | HELD | HELD |  | - | destroy 6.11 g | v2
+same | list:53 | HELD | HELD |  | - | destroy 6.21 g | v2
+same | list:54 | HELD | HELD |  | - | destroy 6.20 g | v2
+same | list:61 | BROKE UP | BROKE UP | 3.80 g | #158 wing WR-WR tension | destroy 4.44 g | v2
+same | list:38 | HELD | HELD |  | - | destroy 6.02 g | v2
+same | list:85 | HELD | HELD |  | - | destroy 6.21 g | v2
+same | cand:pc6_drafting_2026-11-11.json | HELD — over yield | HELD — over yield |  | - | destroy 9.80 g | v2
+same | cand:pc6_floats_2026-11-13.json | HELD — over yield | HELD — over yield |  | - | destroy 10.01 g | v2
+same | cand:ls4_2026-11.json | BROKE UP | BROKE UP |  | - | destroy 3.32 g | v2
+same | list:8 | HELD | HELD |  | - |  | v2
+same | list:102 | HELD | HELD |  | - |  | v2
+same | list:103 | HELD — over yield | HELD — over yield |  | - | destroy 6.23 g | v2
+same | list:104 | HELD | HELD |  | - | destroy 9.79 g | v2
+same | list:105 | HELD | HELD |  | - |  | v2
+same | list:106 | HELD — over yield | HELD — over yield |  | - | destroy 13.42 g | v2
+same | list:107 | HELD | HELD |  | - |  | v2
+same | list:108 | BROKE UP | BROKE UP | 3.80 g | #179 wing WB-WB tension | destroy 5.44 g | v2
+same | list:109 | HELD — over yield | HELD — over yield |  | - | destroy 6.48 g | v2
+same | list:110 | HELD | HELD |  | - | destroy 6.06 g | v2
+same | list:111 | HELD | HELD |  | - | destroy 5.93 g | v2
+same | list:113 | HELD — over yield | HELD — over yield |  | - | destroy 6.14 g | v2
+### 44 fiches, 0 verdicts changed
+ M media/fiches/cand_B-ITES.json/physics.json
+ M media/fiches/cand_Twin_busher_floats_4b.json/physics.json
+ M media/fiches/cand_build_v8_pusher_2026-09-11.json/physics.json
+ M media/fiches/cand_camel_2026-10.json/physics.json
+ M media/fiches/cand_dc3_2026-10.json/physics.json
+ M media/fiches/cand_flydiy-build_4_.json/physics.json
+ M media/fiches/cand_ls4_2026-11.json/physics.json
+ M media/fiches/cand_mosquito.json/physics.json
+ M media/fiches/cand_pawnee_1_.json/physics.json
+ M media/fiches/cand_pc6_drafting_2026-11-11.json/physics.json
+ M media/fiches/cand_pc6_floats_2026-11-13.json/physics.json
+ M media/fiches/cand_stearman_2026-10.json/physics.json
+ M media/fiches/cand_stol_cub_showcase.json/physics.json
+ M media/fiches/cand_tigermoth_2026-10.json/physics.json
+ M media/fiches/cand_ugly_bi.json/physics.json
+ M media/fiches/design_c172f/physics.json
+ M media/fiches/design_cub/physics.json
+ M media/fiches/design_jodel/physics.json
+ M media/fiches/design_twinf/physics.json
+ M media/fiches/list_102/physics.json
+ M media/fiches/list_103/physics.json
+ M media/fiches/list_104/physics.json
+ M media/fiches/list_105/physics.json
+ M media/fiches/list_106/physics.json
+ M media/fiches/list_107/physics.json
+ M media/fiches/list_108/physics.json
+ M media/fiches/list_109/physics.json
+ M media/fiches/list_110/physics.json
+ M media/fiches/list_111/physics.json
+ M media/fiches/list_113/physics.json
+ M media/fiches/list_25/physics.json
+ M media/fiches/list_38/physics.json
+ M media/fiches/list_40/physics.json
+ M media/fiches/list_41/physics.json
+ M media/fiches/list_47/physics.json
+ M media/fiches/list_50/physics.json
+ M media/fiches/list_53/physics.json
+ M media/fiches/list_54/physics.json
+ M media/fiches/list_61/physics.json
+ M media/fiches/list_7/physics.json
+ M media/fiches/list_8/physics.json
+ M media/fiches/list_85/physics.json
+ M media/fiches/stock_chinook/physics.json
+### command exit 0
