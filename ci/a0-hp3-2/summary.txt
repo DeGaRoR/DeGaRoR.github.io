@@ -1,4 +1,4 @@
-COUNTS 99 PASS / 14 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 5 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 100 PASS / 14 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 4 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 PACKINPUTS       line4  PASS
     GATE PACKINPUTS: PASS
@@ -316,7 +316,8 @@ RETRACT          line16  PASS
     GATE RETRACT: PASS
 SIMWORKER-FLOAT  line17  PASS
     GATE SIMWORKER-FLOAT: PASS
-HITBOX           line18  PENDING
+HITBOX           line18  PASS
+    GATE HITBOX: PASS
 RECDIVERGE       line19  PENDING
 BETA             line20  SKIPPED-BROWSER (withheld by the runner: tools/plane_shot.js -> headless Chromium (WORKER-7's list))
 STRIPWORKER      line21  PENDING

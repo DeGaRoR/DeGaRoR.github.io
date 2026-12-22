@@ -1246,7 +1246,12 @@
  {
   "id": "HITBOX",
   "line": 18,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HITBOX: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "RECDIVERGE",
