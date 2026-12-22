@@ -169,3 +169,163 @@ ok   STALL
   ok   SELF-TEST the restored sources are the ones checked green
   ok   SELF-TEST 425 / 425 mutations caught
 GATE AUDIO: PASS
+[run_gates] 7/14 jobs done · running KTX2 42 s, ENGTORQUE 10 s
+[run_gates] 7/14 jobs done · running KTX2 72 s, ENGTORQUE 40 s
+[run_gates] 8/14 jobs done · running ENGTORQUE 70 s, COVERGROW 19 s
+[run_gates] 9/14 jobs done · running COVERGROW 49 s, OBSTACLE 19 s
+[run_gates] 9/14 jobs done · running COVERGROW 79 s, OBSTACLE 49 s
+[run_gates] 9/14 jobs done · running COVERGROW 109 s, OBSTACLE 79 s
+[run_gates] 9/14 jobs done · running COVERGROW 139 s, OBSTACLE 109 s
+[run_gates] 9/14 jobs done · running COVERGROW 169 s, OBSTACLE 139 s
+[run_gates] 10/14 jobs done · running COVERGROW 199 s
+[run_gates] 10/14 jobs done · running COVERGROW 229 s
+[run_gates] 10/14 jobs done · running COVERGROW 259 s
+[run_gates] 10/14 jobs done · running COVERGROW 289 s
+[run_gates] 10/14 jobs done · running COVERGROW 319 s
+[run_gates] 10/14 jobs done · running COVERGROW 349 s
+[run_gates] 10/14 jobs done · running COVERGROW 379 s
+[run_gates] 10/14 jobs done · running COVERGROW 409 s
+[run_gates] 10/14 jobs done · running COVERGROW 440 s
+[run_gates] 10/14 jobs done · running COVERGROW 470 s
+[run_gates] 10/14 jobs done · running COVERGROW 500 s
+[run_gates] 10/14 jobs done · running COVERGROW 530 s
+[run_gates] 10/14 jobs done · running COVERGROW 560 s
+[run_gates] 10/14 jobs done · running COVERGROW 590 s
+[run_gates] 10/14 jobs done · running COVERGROW 620 s
+[run_gates] 10/14 jobs done · running COVERGROW 650 s
+[run_gates] 10/14 jobs done · running COVERGROW 680 s
+[run_gates] 11/14 jobs done · running PILOTACT 5 s
+[run_gates] 11/14 jobs done · running PILOTACT 35 s
+[run_gates] 11/14 jobs done · running PILOTACT 65 s
+[run_gates] 11/14 jobs done · running PILOTACT 95 s
+=== PILOTACT ===
+PILOT MATRIX: 3 cells, 3 at a time (activity) on core_1797937609132.js
+  ok stock:HOME:calm:stand       completed 440.7 s · sink 0.62 · 1.19 Vs · aim 73 · swing 0.5
+  ok c172:HOME:calm:stand        completed 405.7 s · sink 1.14 · 1.09 Vs · aim 36 · swing 2
+  ok ../builds/cessna172r_2026-11-08.json:HOME:calm:standcompleted 416.4 s · sink 1.13 · 1.09 Vs · aim 45 · swing 2.3
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+  stock:HOME:calm:stand         completed          0        7 m    0.9/min  taxi 17.2        1 m   0.25 m/s   0.62 m/s       1.19       73 m      0.1 m    0.5 deg          0 440.7
+  c172:HOME:calm:stand          completed          0       13 m    0.6/min  taxi 16.8      2.1 m   0.66 m/s   1.14 m/s       1.09       36 m      0.6 m      2 deg          0 405.7
+  ../builds/cessna172r_2026-11-08.json:HOME:calm:stand  completed          0        9 m    0.5/min  taxi 19.4      2.2 m   0.66 m/s   1.13 m/s       1.09       45 m      0.4 m    2.3 deg          0 416.4
+
+3 cells: 3 good, 0 warn, 0 bad
+wall 101 s
+  stock:HOME:calm:stand                                taxi 4.8/17.2  takeoff 4/10  climb 0/0  legs 10/10  downwind 0.4/0.4  base 2/6  final 4.5/1.9  landing 0/0
+  c172:HOME:calm:stand                                 taxi 0/16.8  takeoff 0/7.9  climb 0/0  legs 2.7/6.8  downwind 0.5/0.5  base 3.6/3.6  final 1.1/3.3  landing 2/2
+  ../builds/cessna172r_2026-11-08.json:HOME:calm:stand taxi 0/19.4  takeoff 1.4/2.8  climb 0/0  legs 4.3/7.1  downwind 0.5/0.5  base 1.3/3.8  final 1.1/5.5  landing 0/0
+GATE PILOTACT: PASS
+=== BIPLANE ===
+=== BIPLANE ===
+PARASOL: 89 nodes, 375 beams, cabane 12 members (8 drawn), root 0.500 m above the roof, zRoot 0.560
+  ok   cabane members join a root spar node to the body
+  ok   eight cabane struts drawn (N: post + diagonal per root)  (8)
+  ok   the root stands cabaneH above the roof
+  ok   the roots splay cabaneSplay outboard of the cabin side
+  ok   a parasol keeps its lift struts
+  ok   parasol framework is rigid  (261/261)
+ROOT LOAD at 1 g: cabane 328 N of 1214 N vertical at the root spar nodes (27 %)
+  ok   the drawn cabane carries the wing (>= 25 % of the root load)  (27 %)
+WIRE: rigged strain 5.00e-4 · shortened: wire 9.117e+0 vs beam 9.576e+0 vs none 9.117e+0 · lengthened: -9.633e+0 vs -9.633e+0
+  ok   a rigged wire stands in tension at rest  (5.00e-4)
+  ok   pre-strain shortens the rest length
+  ok   a slack wire pushes nothing (the ordinary member would)
+  ok   a taut wire pulls exactly as an ordinary member
+  ok   parasol static margin 5-40 %  (33.4 %)
+  ok   the parasol flies the circuit to a stop  (STOPPED at 350 s)
+BIPLANE: 155 nodes, 706 beams, planes 2, interplane 6 drawn, wires 8, stations 3.00/3.00, gap 1.60 m
+  ok   two planes built
+  ok   N interplane struts: six drawn members  (6)
+  ok   eight wires  (8)
+  ok   equal planes share the interplane station
+  ok   the lower plane sits its stagger aft
+  ok   both planes are the wired truss; the parasol is the upper
+  ok   no fuselage lift strut on a biplane
+  ok   the biplane framework is rigid  (459/459)
+  ok   every wire stands taut at 1 g  (8/8)
+  ok   the sesquiplane's lower station clamps inboard (the strut leans)  (3.62 vs 3.13)
+  ok   I-strut cantilever: four drawn posts, no wires, boxed planes  (4 / 0)
+  ok   the I-strut cantilever is rigid  (459/459)
+  ok   the truss pays its drag, the cleaner one less  (0.194 / 0.075)
+AUDIT: the pair rule, the second plane’s nudge, its surfaces at their own chord
+  ok   the two planes stand in two bands (genPlanePair over 16 pairs)  (8 coerced, 8 kept, 0 same-band)
+  ok   a parasol asked for over a high wing builds LOW under it (the extra-wing case)  (low · gap 1.20 m)
+  ok   the second plane’s place.dy moves ITS root (plane 0 untouched)  (-0.100 -> 0.200)
+AUDIT: plane 1 aileron chord 0.30 -> strip ail 1.150 (plane 0 1, ailTau 0.350)
+  ok   the second plane’s aileron chord reaches its strips (the chord law’s ratio; plane 0 at 1)  (1.150 vs 1.150)
+  ok   flaps on the lower plane only: a flap record, its strips flapped, plane 0’s not  (dCl0 0.95 · 1.00 / 0)
+  ok   a narrower lower flap flies a smaller fraction of plane 0’s record (the chord law)  (0.789 vs 0.789)
+KERNEL: horseshoe vs a 400 000-element Biot-Savart integral, Munk at 1e-9, the ground image
+  ok   kernel = Biot-Savart integral at [2,-0.3,0.4]
+  ok   kernel = Biot-Savart integral at [0,-1,0]
+  ok   kernel = Biot-Savart integral at [-1,0.5,0.2]
+  ok   Munk: the mutual sum is stagger-invariant to 1e-9  (-0.557390234 / -0.557390234)
+  ok   NEGATIVE: control points off the bound line break it
+  ok   the ground image is the mirrored horseshoe with reversed circulation
+SIGMA: G/b 0.114 model 0.535 Prandtl 0.628 · G/b 0.178 model 0.455 Prandtl 0.517 · G/b 0.246 model 0.390 Prandtl 0.427 · G/b 0.354 model 0.303 Prandtl 0.325
+  ok   sigma within 0.75-1.05 of Prandtl at G/b 0.114  (0.535 vs 0.628)
+  ok   sigma within 0.75-1.05 of Prandtl at G/b 0.178  (0.455 vs 0.517)
+  ok   sigma within 0.75-1.05 of Prandtl at G/b 0.246  (0.390 vs 0.427)
+  ok   sigma within 0.75-1.05 of Prandtl at G/b 0.354  (0.303 vs 0.325)
+  ok   sigma falls with the gap (0.11 -> 0.18)
+  ok   sigma falls with the gap (0.18 -> 0.25)
+  ok   sigma falls with the gap (0.25 -> 0.35)
+STAGGER: upper share 0.480 / 0.521 / 0.559 at -0.4 / 0 / +0.4 m; drag 709.6 / 711.3 / 712.2 N
+  ok   Diehl: the forward plane carries more as the stagger grows
+  ok   Munk: the total drag at fixed alpha moves under 4 % with stagger
+  ok   Diehl: +2 deg decalage on the upper plane raises its share by > 0.03  (0.085)
+  ok   tail downwash slope in the window on the stock monoplane  (0.328)
+  ok   tail downwash slope in the window on the cantilever monoplane  (0.334)
+  ok   tail downwash slope in the window on the mid wing monoplane  (0.366)
+DOWNWASH d(eps)/d(alpha): stock 0.328 · cantilever 0.334 · mid wing 0.366 · biplane 0.542 (applied on the biplane, a readout on the others; constant 0.40)
+  ok   the biplane's tail sees more downwash than a monoplane's
+LOADING: stock tail slope elliptic 0.328 · uniform control 0.236 (G185 read 0.223 with uniform sources; classical far-field 2a/(pi AR) 0.41)
+  ok   the uniform control reproduces the G185 reading  (0.236)
+  ok   elliptic sources lift the tail slope 1.3x over uniform  (1.39)
+WEIGHTS: centre 1.234 · tip 0.262 of the strip circulation; sum(W dz) -75.893575 vs sum(Gam dz) -75.893575
+  ok   the weights conserve each plane circulation-length
+  ok   the weights are root-heavy and tip-light  (1.23 / 0.26)
+  ok   the probe's circulation converges (residual < 2 %)  (9.46e-3)
+  ok   every build flies the vortex model (the monoplane's constant retired, P5)
+PERF: buildGen stock 35 ms, biplane 79 ms
+  ok   a biplane builds in under 3x the stock (floored at 20 ms)  (2.23x)
+GATE BIPLANE: PASS
+=== TESTFIELD ===
+THE WORLD
+  made in 9 ms, 0.4 MB of heap (the analytic world: 4626 ms)
+  ok   world.flat: true on the test field, false on the analytic world
+  ok   the test field is made in < 100 ms (9)
+  ok   the test field takes < 8 MB of heap (0.4)
+  ok   the ground is 0 at the strip, the old peak, the old sea, the corners and past them
+  ok   no water anywhere (waterH -Infinity)
+  ok   HOME alone in the registry (HOME)
+  ok   HOME is the analytic record at its apron end (place, line, heading, width, elevation), 2325 m long (13/31), touchdown 20 % in (1100 -> 2325 m)
+  ok   HOME is paved on the test field (surface 5)
+  ok   its site: the hangar, the one building
+  ok   no tree (0)
+  ok   no settlement, road or building box
+  ok   no generated strip, no river, no lake
+  ok   grass everywhere off the strip, paved on it
+THE TRUNK
+  ok   without the switch the analytic world stands whole (SEA, 24686 trees, 528 reaches, the peak)
+  ok   makeWorld(0, {}) is the analytic world
+THE PAGE
+  ok   the loader publishes the Test field in FLYDIY_WORLDS
+  ok   the loader boots the test field (no island fetched)
+  ok   the world's boot passes flat on the test field
+  ok   the physics worker makes the same flat world
+  ok   the phone's flight variant boots the test field (the sessionStorage intent)
+THE CIRCUITS
+  cub: STOPPED completed at HOME, 356 s, touchdown 0.96 m/s at 56 km/h (76 s wall)
+  ok   cub flies the circuit on the test field and arrives
+  jodel: STOPPED completed at HOME, 384 s, touchdown 1.38 m/s at 67 km/h (127 s wall)
+  ok   jodel flies the circuit on the test field and arrives
+  c172: STOPPED completed at HOME, 367 s, touchdown 1.13 m/s at 85 km/h (137 s wall)
+  ok   c172 flies the circuit on the test field and arrives
+  cub on the analytic world: STOPPED completed at HOME, 363 s
+  cub on the test field, analytic strip: STOPPED completed at HOME, 366 s
+  ok   the Cub flies the same circuit on the analytic world as on the flat field, same strip (363 s vs 366 s, the same phases)
+  ok   the 2325 m circuit has the same phases as the analytic one (356 s vs 363 s)
+  25 checks, 0 failed
+GATE TESTFIELD: PASS
+[run_gates] 12/14 jobs done · running DMGFLOATTO 24 s
