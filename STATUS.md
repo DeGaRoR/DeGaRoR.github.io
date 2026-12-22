@@ -1,12 +1,13 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T19:39:24Z (UTC)
+- updated: 2026-12-22T19:48:48Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
-- reds-dsim-bis-2 (from * A0 REDS, 903e53373 claude/reds-bis): bisect round 2 (GOODS c2d1b7081 46388ff18 d7e181f4e, BAD 37dd63efe = hotfix 166): c2d1b7081 and 46388ff18 probe red, d7e181f4e good, so stage 1 is bisecting d7e181f4e..37dd63efe (~9 steps); running HERE since 18:07Z in its own worktree (no helper was awake). out: claude/ci-results-reds-dsim-bis-2
+- reds-ws189-k2p (from * A0 REDS, a8090904a, built): ksweep.sh V7 K2.0 P1 x D 1.0..2.0, running HERE since 19:48Z. out: claude/ci-results-reds-ws189-k2p
+- reds-dsim-bis-2 (from * A0 REDS, 903e53373 claude/reds-bis): bisect round 2 (GOODS c2d1b7081 46388ff18 d7e181f4e, BAD 37dd63efe = hotfix 166): c2d1b7081 and 46388ff18 probe red, d7e181f4e good, so stage 1 first bad a89495fec (train L31c: merge origin/claude/ready/pilot1-circuit); stage 2 bisecting inside that merge (~3 steps); running HERE since 18:07Z in its own worktree (no helper was awake). out: claude/ci-results-reds-dsim-bis-2
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 - planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): batch 1 (stopped by an out-of-memory kill at 17:33Z) gave STOL, GEN (4 shards), UISMOKE PASS; batch 2, the other 10 gates, running HERE since 18:07Z. out: claude/ci-results-planes-ws518-b1 Then the 64 gates of * Planes' 81-gate list it hasn't run (side B of the card round).
 - cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. RUNNING on the baron-1 helper since ~19:3xZ (5 of 85 jobs at 19:35Z). out: claude/ci-results-cards-m3a
