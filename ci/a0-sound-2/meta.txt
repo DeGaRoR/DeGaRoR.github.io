@@ -1,0 +1,24 @@
+JOB a0-sound-2 (WORKER-10 helper)
+source SHA: 5eb726c6972806b1c1d8f47f9e77431b40a812a4 (detached worktree /workspace/wt/src, HEAD checked)
+built SHA: none (uncommitted build)
+build id: e28cbb998c3d
+base SHA: a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4 ; master SHA: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+UTC start: 2026-12-22T03:26:48Z
+UTC end: 2026-12-22T04:01:44Z
+nproc: 4
+node: v22.24.0
+note: the worker process restarted once after line 3 had finished (its log was complete); line 4 and the base/master runs ran after the restart
+commands (in order; lines 1-5,6-10 from flyDiy/ of the source worktree; last two from flyDiy/ of the master / base worktrees):
+  git fetch -q origin master:refs/remotes/origin/master   # FIRST: a fresh origin/master for COMMITHYGIENE
+  git checkout -q 5eb726c6972806b1c1d8f47f9e77431b40a812a4 && test "$(git rev-parse HEAD)" = "5eb726c6972806b1c1d8f47f9e77431b40a812a4" && echo "SOURCE HEAD checked" || { echo WRONG HEAD; exit 9; }
+  node tools/build.js
+  git status --short
+  node -e "process.stdout.write(require('./version.json').build||'')"; echo
+  node tools/run_gates.js --no-build --jobs=2 --verbose --only=FLIGHTREC,AUDIO,AUDIOENG,MIXLEAD,ROLLSND
+  node tools/run_gates.js --no-build --jobs=2 --verbose --only=GLLOSS,HWCOV,SCENEDETAIL,CITYHOST,PROGID,GFX,COOKRETRY
+  node tools/run_gates.js --no-build --jobs=2 --verbose --only=GLLOSS,HWCOV,SCENEDETAIL,CITYHOST,GFX,COOKRETRY
+  node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE,WORKSHOP,PHONETRIP
+  node tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE
+  echo "master HEAD $(git rev-parse HEAD)" && node tools/run_gates.js --no-build --jobs=2 --verbose --only=AUDIO
+  test "$(git rev-parse HEAD)" = "a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4" && echo "BASE HEAD checked" && node tools/run_gates.js --no-build --jobs=2 --verbose --only=AUDIO
+skipped per WORKER-10 ruling A: the git add / git commit / git push claude/a0-sound-built lines

@@ -1,0 +1,67 @@
+built SHA: none (WORKER-10 declined committing built files; gates ran on 5eb726c69 + an uncommitted build e28cbb998c3d)
+
+JOB a0-sound-2 - source 5eb726c6972806b1c1d8f47f9e77431b40a812a4, build e28cbb998c3d (uncommitted; git status --short after build: M dev.html, index.html, sw.js, version.json only; tools/flight_core.js unchanged)
+Note: GATE BUILT and GATE COMMITHYGIENE read HEAD's committed copies; their verdicts here are on an uncommitted build.
+Browser: no Chrome/Chromium process was launched by any gate (watcher killed nothing); no SKIPPED-BROWSER.
+
+line 1: --only=FLIGHTREC,AUDIO,AUDIOENG,MIXLEAD,ROLLSND
+GATE FLIGHTREC: PASS
+GATE AUDIO: FAIL (12)
+      FAIL NUMBERS: 17 failure(s)
+      FAIL SELF-TEST "four-stroke firing at rpm/60 x cyl": NUMBERS is already red on the pristine sources - nothing to prove
+      FAIL SELF-TEST "BPF off a blade too many": NUMBERS is already red on the pristine sources - nothing to prove
+      FAIL SELF-TEST "the speed of sound mis-constant": NUMBERS is already red on the pristine sources - nothing to prove
+      FAIL SELF-TEST "engine rpm = prop rpm": NUMBERS is already red on the pristine sources - nothing to prove
+      FAIL SELF-TEST "a switched-off engine pulls": NUMBERS is already red on the pristine sources - nothing to prove
+      FAIL SELF-TEST "the two-stroke fallback lost": NUMBERS is already red on the pristine sources - nothing to prove
+      FAIL SELF-TEST "the custom count unread": NUMBERS is already red on the pristine sources - nothing to prove
+      FAIL SELF-TEST "the stall alpha deaf to the flaps": NUMBERS is already red on the pristine sources - nothing to prove
+      FAIL SELF-TEST "the engine emits no start": the anchor is found 0 times in src/viewer/audio/src_engine.js (want 1)
+      FAIL SELF-TEST the restored sources are the ones checked green - red: NUMBERS
+      FAIL SELF-TEST 416 / 425 mutations caught
+    (the 17 detail lines under FAIL NUMBERS - 'speed of sound 340.29... (want NaN)', 'engine N tip Mach ... (want NaN)' for cub, jodel, cessna, cessna metal, twin 582 - are in run.log)
+GATE MIXLEAD: PASS
+GATE ROLLSND: PASS
+GATE AUDIOENG: PASS
+
+line 2 (word for word): --only=GLLOSS,HWCOV,SCENEDETAIL,CITYHOST,PROGID,GFX,COOKRETRY -> exit 2, 'run_gates: unknown gate id(s) in --only: PROGID', ran nothing
+PROGID: NO VERDICT (not a gate id in this tree)
+EXTRA (WORKER-10): the same line without PROGID: --only=GLLOSS,HWCOV,SCENEDETAIL,CITYHOST,GFX,COOKRETRY
+GATE SCENEDETAIL: PASS
+GATE GLLOSS: PASS
+GATE HWCOV: PASS
+GATE GFX: PASS
+GATE COOKRETRY: PASS
+GATE CITYHOST: PASS
+
+line 3: --jobs=1 --only=UISMOKE,WORKSHOP,PHONETRIP
+GATE UISMOKE: PASS
+GATE PHONETRIP: PASS
+GATE WORKSHOP: PASS
+
+line 4: --only=BUILT,COMMITHYGIENE
+GATE COMMITHYGIENE: PASS (on an uncommitted build, see note)
+GATE BUILT: PASS (on an uncommitted build, see note)
+
+TOTALS: 17 gates with a verdict: 16 PASS, 1 FAIL (AUDIO); 1 NO VERDICT (PROGID, not a gate id); 0 SKIPPED-BROWSER
+
+RED GATES vs BASE and MASTER (base.log: a295de805 as committed, HEAD checked, --no-build; master.log: origin/master 28eb53644d16 as committed, --no-build)
+  base: GATE AUDIO: FAIL (11)   master: GATE AUDIO: PASS
+
+  AUDIO check (FAIL row on 5eb726c69+build)                                                                                | a295de | master
+  FAIL NUMBERS: 17 failure(s)                                                                                              | red    | green 
+  FAIL SELF-TEST "four-stroke firing at rpm/60 x cyl": NUMBERS is already red on the pristine sources - nothing to prove   | red    | green 
+  FAIL SELF-TEST "BPF off a blade too many": NUMBERS is already red on the pristine sources - nothing to prove             | red    | green 
+  FAIL SELF-TEST "the speed of sound mis-constant": NUMBERS is already red on the pristine sources - nothing to prove      | red    | green 
+  FAIL SELF-TEST "engine rpm = prop rpm": NUMBERS is already red on the pristine sources - nothing to prove                | red    | green 
+  FAIL SELF-TEST "a switched-off engine pulls": NUMBERS is already red on the pristine sources - nothing to prove          | red    | green 
+  FAIL SELF-TEST "the two-stroke fallback lost": NUMBERS is already red on the pristine sources - nothing to prove         | red    | green 
+  FAIL SELF-TEST "the custom count unread": NUMBERS is already red on the pristine sources - nothing to prove              | red    | green 
+  FAIL SELF-TEST "the stall alpha deaf to the flaps": NUMBERS is already red on the pristine sources - nothing to prove    | red    | green 
+  FAIL SELF-TEST "the engine emits no start": the anchor is found 0 times in src/viewer/audio/src_engine.js (want 1)       | green  | green 
+  FAIL SELF-TEST the restored sources are the ones checked green - red: NUMBERS                                            | red    | green 
+  FAIL SELF-TEST 416 / 425 mutations caught                                                                                | red*    | green 
+  (* a295de805 has the same row with 417 / 425 mutations caught. The 17 NUMBERS detail lines are identical on a295de805; 416/425 mutations caught here vs 417/425 on a295de805)
+
+READING: AUDIO NUMBERS (speed of sound / tip Mach 'want NaN') and its 10 dependent SELF-TEST rows are inherited from a295de805 and green on master.
+NEW on this candidate: 'SELF-TEST "the engine emits no start": the anchor is found 0 times in src/viewer/audio/src_engine.js (want 1)' - green on a295de805 and on master; the fork changed src_engine.js so the gate's mutation anchor no longer matches.
