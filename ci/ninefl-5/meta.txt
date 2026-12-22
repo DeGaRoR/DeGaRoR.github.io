@@ -1,0 +1,14 @@
+JOB ninefl-5 (* Pilot via WORKER-7) run by [CLOUD] WORKER-7f
+SHA e7f7f0e1ba50094a49e47fd25a7fb86751ec3e70; worktree HEAD e7f7f0e1ba50094a49e47fd25a7fb86751ec3e70, checked; origin/master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+nproc 4; node v22.24.0; RAM 15 GB
+UTC start 2026-12-22T23:35:05Z
+Probe form: the requested "--cells=... --csv" is not taken by final_probe.js (it reads "--cells <list>" with a space; no --csv flag), so I ran the fallback form you gave:
+  node --max-old-space-size=3500 tools/final_probe.js --cells c172:HOME:student,jodel:w4:expert --out <out> --json <out>/probe.json > <out>/stdout.txt 2>&1; echo "exit $?" >> <out>/stdout.txt
+  with <out> = this results folder ci/ninefl-5 (an absolute path outside the checkout, so the worktree stays clean); the CSVs land here.
+Gates: node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=WS109,NINESTRIPS,STOL,ALTIPORT,PILOT,TAKEOFF (the plain runner, its own timeouts), run whatever the probe's exit.
+Withheld: none (all six fly in node). Flagged, not withheld: PILOT holds one read < 40 ms (wall clock) and TAKEOFF one probe < 60 s of CPU time, inside functional verdicts. Chrome watchdog on the gates.
+Built files: built once in the worktree, never committed.
+2026-12-22T23:35:05Z build start: (worktree root) node flyDiy/tools/build.js
+2026-12-22T23:35:08Z build end: build 1b8173ed1375
+2026-12-22T23:35:08Z probe start: (flyDiy/) node --max-old-space-size=3500 tools/final_probe.js --cells c172:HOME:student,jodel:w4:expert --out /tmp/claude-0/s/124510370285/scratchpad/out_n/ci/ninefl-5 --json /tmp/claude-0/s/124510370285/scratchpad/out_n/ci/ninefl-5/probe.json > ci/ninefl-5/stdout.txt 2>&1
+2026-12-22T23:43:50Z probe end: exit 0

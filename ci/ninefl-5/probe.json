@@ -1,0 +1,122 @@
+[
+ {
+  "cell": "c172:HOME:student",
+  "outcome": "completed",
+  "t": 487,
+  "goArounds": 0,
+  "apps": [
+   {
+    "t0": 367.5,
+    "how": "FLARE",
+    "turn": {
+     "s": 1,
+     "bank": 6,
+     "thr": 0.43,
+     "thrMax": 0.43,
+     "thrBefore": 0.31,
+     "dh": -1.7,
+     "aboveIn": 1,
+     "aboveOut": 2
+    },
+    "rollout": {
+     "m": 1110,
+     "s": 40.3,
+     "agl": 97,
+     "above": 2
+    },
+    "final": {
+     "vsMin": -3.5,
+     "cmdMin": -2.6,
+     "aboveMax": 2,
+     "aboveGate": 1
+    }
+   }
+  ],
+  "landing": {
+   "pastAim": 53,
+   "sink": 1.53,
+   "V": 24
+  },
+  "flare": {
+   "entryAgl": 11.04,
+   "entryVs": -2.9,
+   "t0": 424.95,
+   "dur": 5.9
+  },
+  "roll": {
+   "far": 243,
+   "end": 243,
+   "back": 0,
+   "thrMax": 0
+  },
+  "slopeRoll": null,
+  "damage": null,
+  "says": [
+   "10.5s liftoff-lower: the lift-off lowered from 1.40 to 1.35 Vs: 1.17 m/s^2, Vr in 339 m of 775",
+   "10.8s liftoff-lower: the lift-off lowered from 1.35 to 1.30 Vs: 1.02 m/s^2, Vr in 352 m of 774",
+   "13.1s liftoff-lower: the lift-off lowered from 1.30 to 1.25 Vs: 1.17 m/s^2, Vr in 237 m of 761",
+   "18.6s liftoff-lower: the lift-off lowered from 1.25 to 1.20 Vs: 0.58 m/s^2, Vr in 193 m of 679"
+  ]
+ },
+ {
+  "cell": "jodel:w4:expert",
+  "outcome": "completed",
+  "t": 864,
+  "goArounds": 0,
+  "apps": [
+   {
+    "t0": 756.9,
+    "how": "FLARE",
+    "turn": {
+     "s": 12,
+     "bank": 24,
+     "thr": 0.31,
+     "thrMax": 1,
+     "thrBefore": 0.26,
+     "dh": -16.6,
+     "aboveIn": -6,
+     "aboveOut": -2
+    },
+    "rollout": {
+     "m": 962,
+     "s": 42.7,
+     "agl": 119,
+     "above": -2
+    },
+    "final": {
+     "vsMin": -3.2,
+     "cmdMin": -3,
+     "aboveMax": 0,
+     "aboveGate": -1
+    }
+   }
+  ],
+  "landing": {
+   "pastAim": 40,
+   "sink": -0.34,
+   "V": 16.6
+  },
+  "flare": {
+   "entryAgl": 5.94,
+   "entryVs": -2.91,
+   "t0": 808.3666666666667,
+   "dur": 5.8
+  },
+  "roll": {
+   "far": 110,
+   "end": 110,
+   "back": 0,
+   "thrMax": 1
+  },
+  "slopeRoll": {
+   "end": "top",
+   "short": 2
+  },
+  "damage": null,
+  "says": [
+   "33s vx-climb: ground ahead above the aeroplane — climbing at Vx 25.3 m/s until clear",
+   "814.2s slope: rolling up a 31.1 % grade - power on to the top, 111 m",
+   "833.7s slope-top: at the top of the strip"
+  ]
+ }
+]
