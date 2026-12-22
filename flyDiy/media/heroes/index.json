@@ -1,7 +1,7 @@
 {
  "what": "flydiy-heroes",
  "v": 1,
- "baked": "2026-12-09",
+ "baked": "2026-12-22",
  "view": "hero:38/-12/35/0.84/1000x800",
  "heroes": {
   "arch:c172": "arch_c172.webp",
@@ -92,6 +92,7 @@
   "list:97": "cand_ls4_2026-11.webp",
   "list:9": "cand_stearman_2026-10.webp",
   "list:113": "list_113.webp",
-  "design:c172stol": "list_113.webp"
+  "design:c172stol": "list_113.webp",
+  "list:56": "list_56.webp"
  }
 }
