@@ -1,4 +1,4 @@
-RUNNING (not done)  so far: PASS 95 / FAIL 6 / NO VERDICT 0 / SKIPPED-BROWSER 3 / SKIPPED-TIMING 1
+RUNNING (not done)  so far: PASS 97 / FAIL 6 / NO VERDICT 0 / SKIPPED-BROWSER 3 / SKIPPED-TIMING 1
 JOB a0-cut4-4 on 4320f7a86ee187261baa56f78bc0d87eb6ba392f (HEAD checked), runner WORKER-7e. Withheld: PHONETAP, PRECISE, DMGGLASS, SOFTGPU, IMPSHARE (SKIPPED-BROWSER), BENCHTIME (SKIPPED-TIMING). Commands as run: each "## line" header below.
 
 ## line 1: git fetch -q --depth 1 origin master:refs/remotes/origin/master   # RUNNER: --depth 1 (this worktree is a depth-1 fetch of the SHA; a plain fetch of master would pull its whole history, 6+ GB)
@@ -136,9 +136,9 @@ DMGCERT PASS  [GATE DMGCERT: PASS]
 TAKEOFF FAIL  [GATE TAKEOFF: FAIL]
       FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 ## line 14: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,PROPCLEAR,ULTRALIGHT,WINGFLEX
-FLIGHTSCRIPT (running / not printed yet)
+FLIGHTSCRIPT PASS  [GATE FLIGHTSCRIPT: PASS]
 PROPCLEAR (running / not printed yet)
-ULTRALIGHT (running / not printed yet)
+ULTRALIGHT PASS  [GATE ULTRALIGHT: PASS]
 WINGFLEX (running / not printed yet)
 ## line 15: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL,DMGGEAR,DESTTO,APSMOOTH
    (not run yet)
@@ -164,4 +164,4 @@ WINGFLEX (running / not printed yet)
    (not run yet)
 
 REDS FULL 6 DONE
-COUNTS: 95 PASS / 6 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 1 SKIPPED-TIMING
+COUNTS: 97 PASS / 6 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 1 SKIPPED-TIMING

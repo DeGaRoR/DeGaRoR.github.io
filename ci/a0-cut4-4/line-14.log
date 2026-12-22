@@ -20,3 +20,75 @@ $ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT
 [run_gates] 1/4 jobs done · running FLIGHTSCRIPT 540 s, ULTRALIGHT 144 s
 [run_gates] 1/4 jobs done · running FLIGHTSCRIPT 571 s, ULTRALIGHT 174 s
 [run_gates] 1/4 jobs done · running FLIGHTSCRIPT 601 s, ULTRALIGHT 204 s
+[run_gates] 1/4 jobs done · running FLIGHTSCRIPT 631 s, ULTRALIGHT 234 s
+[run_gates] 1/4 jobs done · running FLIGHTSCRIPT 661 s, ULTRALIGHT 264 s
+[run_gates] 1/4 jobs done · running FLIGHTSCRIPT 691 s, ULTRALIGHT 294 s
+[run_gates] 1/4 jobs done · running FLIGHTSCRIPT 721 s, ULTRALIGHT 324 s
+[run_gates] 1/4 jobs done · running FLIGHTSCRIPT 751 s, ULTRALIGHT 354 s
+[run_gates] 2/4 jobs done · running FLIGHTSCRIPT 781 s, PROPCLEAR 2 s
+=== FLIGHTSCRIPT ===
+ok   1 the library holds the home circuit and the standard flights  (altiport, cub_home_taxi, east_point, float_circuit, high_final_cessna, high_final_cub, high_final_rufus, home_circuit, rufus_cabin, rufus_cabin_trees, strip_jumbo)
+  ok   1 altiport: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 cub_home_taxi: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 east_point: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 float_circuit: well formed, its plane list:4 there  (bugReports/cessnaFloatsWOrks.json)
+  ok   1 high_final_cessna: well formed, its plane list:50 there  (builds/cessna172r_2026-11-08.json)
+  ok   1 high_final_cub: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 high_final_rufus: well formed, its plane list:7 there  (builds/rufus_2026-10-18_certified.json)
+  ok   1 home_circuit: well formed, its plane list:50 there  (builds/cessna172r_2026-11-08.json)
+  ok   1 rufus_cabin: well formed, its plane list:7 there  (builds/rufus_2026-10-18_certified.json)
+  ok   1 rufus_cabin_trees: well formed, its plane list:7 there  (builds/rufus_2026-10-18_certified.json)
+  ok   1 strip_jumbo: well formed, its plane list:2 there  (builds/jodel_2026-09-20_corrected.json)
+  ok   2 a bad scenario is refused, each fault said  (trees: a list of [x, z, r, h]; step 3 (taxi to the hold): until.phse unknown; step 4 (take-off): a step that waits needs its capS; step 8 (a leg nowhere): a leg needs its to; step 9 (a lift of nothing): a lift needs its by (metres))
+  ok   3 the capped taxi fails its own step with the WHY  (taxi to the hold: the cap: 5 s passed with phase TAXI, wants HOLD|LINEUP|ROLL | phase TAXI, following the taxi route to the hold)
+  ok   3 no step after it ran, the log ends on it  (3 step lines, end {"step":2,"name":"taxi to the hold","what":"the cap: 5 s passed with phase TAXI, wants HOLD|LINEUP|ROLL"})
+  ok   4 board  (t 0 > 0 s )
+  ok   4 start-up  (t 0 > 0 s )
+  ok   4 taxi to the hold  (t 0 > 224.8 s TAXI>STOP>HOLD)
+  ok   4 take-off  (t 224.8 > 325.1 s HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF)
+  ok   4 climb to 150 m  (t 325.1 > 363.1 s LIFTOFF>CLIMB)
+  ok   4 the circuit to the final  (t 363.1 > 582 s CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL)
+  ok   4 land and stop on HOME  (t 582 > 669.5 s FINAL>FLARE>ROLLOUT>STOPPED)
+  ok   4 the home circuit flew every step, stopped on HOME  (669.5 s flown, 766 s wall)
+  ok   5 the JSONL parses, a run line first, an ok end line last  (678 lines)
+  ok   5 a step line per step, each flown one with its solver ms  (board; start-up; taxi to the hold p50 20.25/p99 71.28; take-off p50 19.08/p99 35.41; climb to 150 m p50 14.92/p99 26.49; the circuit to the final p50 11.62/p99 25.9; land and stop on HOME p50 17.26/p99 34.35)
+  ok   5 the landing step flight figures: least air speed, most sink, the touch  ({"iasMin":24.4,"sinkMax":-3.1,"hMax":159.4,"hMin":35.6,"touch":{"t":643.3,"sink":-1.15,"Va":23.8,"pitch":4.6,"ph":"FLARE"}})
+  ok   5 a sample a second, each with its phase, height and speed  (669 samples for 669.5 s)
+every check passed
+GATE FLIGHTSCRIPT: PASS
+=== ULTRALIGHT ===
+A. THE ROWS
+  ok   A the Construction tile's 7th option (intCons 6) writes 'softShell' (0: 'carbon'); the row built for 250 kg, its own phys, its hard roles 'carbon'
+  ok   A the ultralight monowheel (s1Ul) writes gear.ul on the monowheel (true), nothing with it off (false) nor on a two-wheel gear (false)
+  ok   A latent: none of the 33 other cards flies either (none)
+B. LIGHT
+  ok   B the pod on the soft shell 3.8 kg against its moulded carbon's 18.0
+  ok   B the carry-through on the hub 3.1 kg (the fitting 1.5 + the box at 0.25) against the box billed whole 6.5
+  ok   B the gear on the ultralight monowheel 2.8 kg against the standard monowheel's 6.2
+  ok   B the Archaeopteryx empty 81.1 kg (L7 118.7)
+C. IT STANDS AND HOLDS
+  ok   C parked 10 s: 0 yields, 0 broken, the wing settles 1.4 cm
+  ok   C the wing's destroy bench: BROKE AT 6.21 g at wing0L:strut (the ultimate 5.7 g)
+  ok   C dropped at the limit sink (0.22 m): 0 broken (1987 yields: the poles take a set - a repair, not a wreck)
+D. THE MAST IS WHAT CARRIES IT
+  ok   D without the mast (the wing on the poles) parked 10 s: 80837 yields, 0 broken, the wing sinks 4.0 cm (on the mast 1.4)
+E. HEAVIER AEROPLANES COME DOWN AT REST
+  ok   E cub (W0 433 kg) on the soft shell parked: 15 broken by 0.20 s (27921 yields); on its own construction 0 broken
+  ok   E c172 (W0 673 kg) on the soft shell parked: 12 broken by 1.10 s (45138 yields); on its own construction 0 broken
+F. THE ULTRALIGHT WHEEL ON A HEAVIER AEROPLANE FOLDS
+  ok   F a Cub on one centreline main (W0 518 kg) dropped at the limit sink: the ultralight wheel's gear loses 6 members, the standard's 0
+G. THE ULTRALIGHT MONOWHEEL RETRACTS
+  ok   G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it, none on the standard taildragger monowheel
+  ok   G the kit billed ultralight: +2.04 kg on the gear's row (GEN_RULES.ulGear.retractKg 2)
+  ok   G it flies as a retract: params.retract with the tail wheel fixed (fixedTw true), the sim's gear present
+GATE ULTRALIGHT: PASS
+[run_gates] 3/4 jobs done · running PROPCLEAR 32 s
+[run_gates] 3/4 jobs done · running PROPCLEAR 62 s
+[run_gates] 3/4 jobs done · running PROPCLEAR 92 s
+[run_gates] 3/4 jobs done · running PROPCLEAR 122 s
+[run_gates] 3/4 jobs done · running PROPCLEAR 152 s
+[run_gates] 3/4 jobs done · running PROPCLEAR 182 s
+[run_gates] 3/4 jobs done · running PROPCLEAR 212 s
+[run_gates] 3/4 jobs done · running PROPCLEAR 242 s
+[run_gates] 3/4 jobs done · running PROPCLEAR 273 s
+[run_gates] 3/4 jobs done · running PROPCLEAR 303 s
