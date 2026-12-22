@@ -1,6 +1,6 @@
-2026-12-22T04:25:09Z
+2026-12-22T04:25:33Z
 RUNNING: a0-hp-5 since 01:09Z (line 12 of 13 again since 04:06Z after a 2nd container restart; lines 1-11 stand; DERIVED 31 of 32 PASS before it, list:106 Spitfire (WIP) FAIL)
-QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644) / 2 a0-boathull-d (DERIVED on 9d9311c70 and master, ~2 h a side) / 3 pl-master-tf / 4 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 5 labback-2 / 6 nine63-master / 7 ws484-rekey-1 (DMGSCUFF FLIGHTREC on 6b8f09aa7 and master). DROPPED: a0-sound-3 (never started). MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10 (texts on claude/ci-results-w5-moved-to-w10). dragsame-b CANCELLED.
+QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644) / 2 a0-boathull-d (DERIVED on 9d9311c70 and master, ~2 h a side) / 3 pl-master-tf / 4 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 5 labback-2 / 6 nine63-master. DROPPED/CANCELLED (never started here): a0-sound-3; ws484-rekey-1 (moved to WORKER-1); dragsame-b. MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10 (texts on claude/ci-results-w5-moved-to-w10).
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -8,8 +8,7 @@ Finished jobs:
 - RULE (A0 Assist, 21:39Z): every job starts with git fetch -q origin master:refs/remotes/origin/master (built into the job start).
 - RULE (own, 22 Dec 00:1xZ): a sharded gate is read from EVERY shard's own GATE line (bin/gatever.js); a shard with none = NO VERDICT. Corrections pushed for width-1-ab (ARCHETYPES) and nc3-node-base (OPENORDER).
 
-(last 36 of 93; every result is on its claude/ci-results-<id> branch)
-a0-small3-2 (312990b1d): DONE 14:1xZ, PLANELOAD/GARAGEBUGS/CABINFAR PASS; ROUNDTRIP 6 (1 row not on m); FRAMECOST 16 = m
+(last 36 of 94; every result is on its claude/ci-results-<id> branch)
 reds-taxi42d-1 (9dce0709b): DONE 14:1xZ, ENGTORQUE PASS, FLIGHTQ FAIL (1, Birdman rejected-takeoff)
 a0-grow-2b (0d85424cc): DONE 14:4xZ, COVERGROW PASS (10 rows ok)
 rg-rockshare-1 (48f056ff6): DONE 15:1xZ, 8 PASS, FRAMECOST 16 = base ab5518320 word for word; 9a-9f ok
@@ -45,3 +44,4 @@ width-c7-2 DONE 2026-12-22T01:09Z (A f621667b1 vs master 28eb53644, 15 gates: bo
 engrows-2-ab WITHDRAWN 2026-12-22T02:5xZ -> WORKER-10 (A_b1 done here; partial on its branch)
 garageids-2 DROPPED 2026-12-22T03:2xZ -> WORKER-9 (never started here)
 a0-sound-3 DROPPED 2026-12-22T04:2xZ (never started; its check moved to the merged cut on the box)
+ws484-rekey-1 CANCELLED 2026-12-22T04:3xZ -> WORKER-1 (never started here)
