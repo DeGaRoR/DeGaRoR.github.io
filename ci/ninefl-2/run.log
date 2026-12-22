@@ -565,3 +565,9 @@ SHARD 3/4: 2 of 10 heavy jobs
 [run_gates] 19/23 jobs done · running NINESTRIPS/8 780 s, NINESTRIPS/9 450 s
 [run_gates] 19/23 jobs done · running NINESTRIPS/8 810 s, NINESTRIPS/9 480 s
 [run_gates] 19/23 jobs done · running NINESTRIPS/8 840 s, NINESTRIPS/9 510 s
+[run_gates] 19/23 jobs done · running NINESTRIPS/8 870 s, NINESTRIPS/9 540 s
+[run_gates] 19/23 jobs done · running NINESTRIPS/8 900 s, NINESTRIPS/9 570 s
+[run_gates] 19/23 jobs done · running NINESTRIPS/8 930 s, NINESTRIPS/9 600 s
+[run_gates] 19/23 jobs done · running NINESTRIPS/8 961 s, NINESTRIPS/9 630 s
+[run_gates] 20/23 jobs done · running NINESTRIPS/8 991 s, SLOPE 24 s
+[run_gates] 21/23 jobs done · running SLOPE 54 s, ONEWAYLAND 25 s
