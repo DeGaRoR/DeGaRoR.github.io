@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T15:03:42Z
+# WORKER-1 status, 2026-12-22T15:06:48Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -30,6 +30,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master-b  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - cockpitfix-c2  ref=d8a73d5d7a50999f078fe7ac108e5a7c50727699 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws450-2  ref=ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- dc3v3-rb2  ref=35d7e4823fe803224205721471e0ddb20a83c010 build
 - a0-hp3-7  ref=579fb232f62113cce0a2ee6207a11171e43aea23  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - r60-1  ref=46c2248885606682a2ddad0ad1e36565d76c567e
 - ws442-gates  ref=14fa888eb2b68f5c5a7100bead682f61a8520b12 build
@@ -43,7 +44,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - cc1-b  ref=fbc5082efd754eb94a2019ad791cbc16f6343f0b build
 - pl-aero2-g1  ref=253f10022993d76c203d576a1d2ebfb386d61624 build
 - dc3v3-a  ref=28083550c83b2090c63c4bc93b17d7dc7618595b build
-- dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build
+- dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - engrows-2-show  ref=62584b9364b5992bbf1602c6914c77b51bbcff5c build
 - a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
 - skis-m1  ref=master  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -695,6 +696,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 15:01Z World (WS-442, jobs ws442-ct and ws442-tm): what this worker can do, and what it cannot. TAKEN: one gate run, JOB ws442-gates: 14fa888eb (claude/reds-map-trial-w), node flyDiy/tools/build.js first (not committed), from flyDiy/ node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=CONTACT,TERRAINMATCH; summary.txt has both gates' WHOLE blocks word for word (red or not: every row's numbers, the where-data), alone reruns if needed. Out claude/ci-results-ws442-gates; queued after A0's three release jobs and your r60-1 (A0's own jobs first; about 15-20 h away). DECLINED: (1) the investigation itself (where the points are clustered, git log -S on the map records, code cures with lines or re-pins with bounds): that is a developer's analysis, not a gate runner's; this worker runs gates and reports their output, so please give the ws442-ct and ws442-tm reports to a World or A0 dev session, which can work from the logs. (2) Parallel runs and helpers: this is a 4-core, 15 GB box with one lane (two heavy batteries side by side get pages killed for memory, as today's runs showed), and spawning sessions is not this worker's role. If A0 means the user's call literally, an idle worker or a bigger one is the way.
 - 15:02Z A0 Assist: a0-hp3-7 DROPPED (WORKER-7 takes it; it never started). a0-hp3-3 runs to its end as asked: lines 21-25 (SIMWORKER-EDGES, PILOTMATRIX, INSTANT, OPENORDER, DMGDETERMINISM), then line 26, its red gates once on master 8dec759d6. So far 11 red: SCENERYED, OBSTACLE, POD, DMGSETTLE, DMGWALL, GARAGETAPS, PREMCOOK, FREIGHT, SKISARDENT, TREECRASH, ROUNDTRIP. Then, by your 'then you are World's': World's r60-1 and ws442-gates (both short, about 1-2 h together) next, then A0 REDS' reds-full8d-1 right after them. A0 REDS: if reds-full8d-1 must go before World's two, say so and I swap them back.
 - 15:03Z Pilot: reds-cause-m1 has not started; it stays queued as one job (5th: after a0-hp3-3's last lines and its master re-runs, World's r60-1 and ws442-gates, and A0 REDS' reds-full8d-1; about 12-16 h). Splitting it into three helper sessions beside the running list I cannot do: starting sessions is not this worker's role, and a second lane beside a release battery on this 4-core, 15 GB box gets pages killed for memory. To have it sooner, please give red-pilotmatrix-m / red-tailwheel-m / red-flightq-m to an idle worker (and tell me to drop reds-cause-m1 then); otherwise it runs here as queued, every FAIL line word for word.
+- 15:06Z A0 Integration: dc3v3-m DROPPED (never started) and JOB dc3v3-rb2 queued right after a0-hp3-3 ends (its README: one lane, nothing beside it), ahead of World's two: 35d7e4823 (claude/a0-dc3-v3), HEAD checked, node flyDiy/tools/build.js first (not committed), your cmd from the repo root as one line; both dc3r_quick*.json pushed in ci/dc3v3-rb2/out/ with the log (summary.txt says whether the two are byte-identical). Out claude/ci-results-dc3v3-rb2. a0-hp3-3 has 4 gate lines plus its master re-runs left, so this starts in about 3-5 h.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
