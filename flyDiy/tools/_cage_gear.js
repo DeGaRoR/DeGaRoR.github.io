@@ -4167,6 +4167,19 @@ PAGE.post = ctx => {
       if (typeof window !== 'undefined') window.CAGE_TOW_RELEASE = rel ? { ring: rel.ring, z: zAx + ahead } : null;
     }
   }
+  // GLIDERS (WS-524, the user 22 Dec: 'the hook point of the archeopteryx does not match its real one at all'): towHook 1,
+  // THE NOSE RELEASE (the aerotow's, the Archaeopteryx's maker's) - the same housing on the keel, its jaw at the station
+  // 61_gen_frame builds the release's node at (0.05 m aft of the nose's first section, under its keel): the mouth open
+  // forward, the faired tail aft. It was not drawn: the line pulled on an invisible point
+  else if (Math.round(+P.towHook || 0) === 1 && AF && typeof AF.surf === 'function' && GG.towRelease && AF.z1 > AF.z0) {
+    const zJ = AF.z1 - 0.05;
+    const tb = { steel: GG.Bag(), alloy: GG.Bag(), chrome: GG.Bag(), dark: GG.Bag() };
+    const rel = GG.towRelease(tb, AFx.nrmAt ? AFx : AF, zJ, { fore: 0.03, aft: 0.09 });
+    const rg = new THREE.Group(); rg.name = 'edTowRelease';
+    for (const k in tb) if (tb[k].tris) { const m = tb[k].mesh(rg, GG.gearMat(k)); if (m) m.name = 'edTowRelease'; }
+    group.add(rg);
+    if (typeof window !== 'undefined') window.CAGE_TOW_RELEASE = rel ? { ring: rel.ring, z: zJ } : null;
+  }
   // the LEGS take a livery section too (phase C): steel tube by default,
   // following nobody — but a builder can paint a leg without repainting the
   // chrome piston or the tyres, which stay hardware. Only the 'steel' bag

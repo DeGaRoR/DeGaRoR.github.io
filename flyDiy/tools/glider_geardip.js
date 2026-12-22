@@ -37,3 +37,14 @@ console.log('FLOWN gear: type ' + g.type + ' mono ' + !!g.mono + ' wheelR ' + f(
 const cont = []; for (let i = 0; i < def.nodes.length; i++) { const N = def.nodes[i]; if ((N.r || 0) > 0 || /^(AXLE|AXLEC|TW|SK|TS|SKID)/.test(N.tag || '')) cont.push({ i, tag: N.tag, p: N.p, r: N.r || 0, bot: N.p[1] - (N.r || 0) }); }
 const ref = (cont.find(c => c.tag === 'AXLEC') || cont.find(c => c.tag === 'AXLE') || cont[0]);
 for (const c of cont) console.log('  ' + (c.i + ':' + c.tag).padEnd(12) + ' x ' + f(c.p[0], 2) + ' y ' + f(c.p[1]) + ' z ' + f(c.p[2], 2) + ' r ' + f(c.r) + '  bottom ' + f(c.bot) + '  over the main contact\'s bottom ' + f(c.bot - ref.bot));
+// THE TOW RELEASE (the user: the Archaeopteryx's hook point): the drawn housing against the flown hook node, both measured
+// AHEAD of the main axle (the scene's z fore, the physics' x aft) and ABOVE the main contact's bottom
+const wb = Object.entries(box).find(([k]) => /edWheelR$/.test(k)), tr = Object.entries(box).find(([k]) => /edTowRelease$/.test(k));
+const hk = def.refs && def.refs.towHook ? def.refs.towHook[0] : null;
+console.log('TOW HOOK ' + (g.towHook || 'none') + ' node ' + hk);
+if (wb) {
+  const zAx = 0.5 * (wb[1].lo[2] + wb[1].hi[2]), yB = wb[1].lo[1];
+  if (tr) console.log('  drawn release: ahead of the main axle ' + f(tr[1].lo[2] - zAx, 3) + '..' + f(tr[1].hi[2] - zAx, 3) + ' m, bottom above the main tyre\'s bottom ' + f(tr[1].lo[1] - yB, 3) + ' m');
+  else console.log('  drawn release: NONE');
+  if (hk != null && ref) { const N = def.nodes[hk]; console.log('  flown hook node: ahead of the main axle ' + f(ref.p[0] - N.p[0], 3) + ' m, above the main contact\'s bottom ' + f(N.p[1] - ref.bot, 3) + ' m (tag ' + N.tag + ')'); }
+}
