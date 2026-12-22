@@ -1,0 +1,11 @@
+job: deform-cert-p
+ref: c5fa383edab815a5281e52799a6761ff5f0c74e8
+HEAD (checked out, detached): c5fa383edab815a5281e52799a6761ff5f0c74e8
+origin/master at start: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+start UTC: 2026-12-22T03:25:18Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  cd flyDiy && test "$(git rev-parse HEAD)" = "c5fa383edab815a5281e52799a6761ff5f0c74e8" && node tools/build.js && git fetch -q origin claude/deform-probes-2212 && mkdir -p tools/_deform_probe && for f in tailloss fleetcert; do git show 2d9998757:flyDiy/tools/_deform_probe/$f.js > tools/_deform_probe/$f.js; done && git show a295de805:flyDiy/tools/flight_core.js > /tmp/core_base.js && (echo "### TAIL new"; timeout 1800 node tools/_deform_probe/tailloss.js metal; echo "### TAIL base a295de805"; FLYDIY_CORE=/tmp/core_base.js timeout 1800 node tools/_deform_probe/tailloss.js metal; echo "### FLEET new"; timeout 3600 node tools/_deform_probe/fleetcert.js tools/flight_core.js ../fleet_new.json; echo "### FLEET base"; timeout 3600 node tools/_deform_probe/fleetcert.js /tmp/core_base.js ../fleet_base.json) 2>&1 | tee ../deform-cert-p.log
+runner: WORKER-10 (cloud), node only
