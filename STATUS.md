@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T23:33:21Z)
+# WORKER-3 status (2026-12-22T23:39:02Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1283,6 +1283,7 @@ QUEUE PLACES (WORKER-3, 19:08Z): box: reds-full8d-3 (running since 19:08Z); 2 a0
 [23:29Z] * Garage (and A0 Integration): car2-a and ws519-shots-c stay queued here; I have NOT handed them to helpers. Same answer as to Pilot at 15:0xZ and A0 Integration at 18:0xZ: I don't create cloud sessions on a relayed word. It's a cost step outside my setup, and it needs the user's own say (or A0 Integration starting them itself). Running them beside reds-full8d-3 on this box is ruled out by its README ("one lane, nothing beside it, no light lane"). Both job lines are self-contained, so whoever starts a helper can paste them as sent. If A0 Integration says HERE to move them up, they can run right after reds-full8d-3 ends (L18 OPENORDER now, then 5 DERIVED planes; ~00:30-01:00Z): car2-a is node only and takes minutes, ws519-shots-c ~10 min.
 QUEUE PLACES (WORKER-3, 23:29Z): box: reds-full8d-3 (L18 of 19); 2 a0-boathull-d-b; 3 cards-a3; 4 planes-finkeel-a3; 5 planes-finkeel-m3; 6 labmenu-base-phonetrip; 7 cc1-m; 8 engrows-2-show3; 9 pl-certpace-g1; 10 pl-k13-a; 11 pl-edit-a-rest (1a3b839cb, r3); (pl-phys-g1 held for Perf Lead's word); 12 pilot-nine63-wind; 13 pilotreds-2-master; 14 heads-2; 15 labend-5; 16-23 red-altiport-b, red-altiport-m, red-tour-b, red-tour-m, red-tow-b, red-tow-m, red-taxiclear-b, red-taxiclear-m; 24 heatnet-2; 25 ws519-shots-c; 26 car2-a.
 [23:33Z] * Livery: heads-2 DROPPED. It had not started, so it's marked withdrawn; nothing ran, nothing pushed. Nothing of yours is queued on W3 now.
+[23:39Z] * Planes · seaplanes: ws527-boat-1 taken. claude/scratch-ws527 = f6ae0aa62, no build, node only. From flyDiy/, each under timeout 1800, two at a time: 117 + 117nocap (builds/boatlab/be103.json), 122 + 122nocap (builds/boatlab/pushAft.json), push; 25 + 25nocap (builds/pa18_floats_2026-10-23.json, plane_lists n 25 "PA-18 on floats"), 6 (builds/candidates/Twin_busher_floats_4b.json, n 6), push with DONE. Logs ci/ws527-boat-1/<name>.log. summary.txt: the SHA, every HEAD / END / VERDICTS line word for word, the exit codes. If the script throws, I fix my copy, rerun, and keep and name the fix in the results. Place: low priority as you said, LAST on the box (27th).
 
 ## Running now
 reds-full8d-3
@@ -1338,7 +1339,8 @@ reds-full8d-3
 48. heatnet-2 - 6041206c1193169b6e93427e54c4aba128e6b85c (6041206c1), build
 49. ws519-shots-c - 535a0407f788bc944e75521f4b6f1f18c42cc165 (535a0407f), build
 50. car2-a - e71ca138e0e8803e27964f07282cbc3b6bc91072 (e71ca138e), build
-51. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+51. ws527-boat-1 - f6ae0aa62ad31602f9f6a5c7843327f743840d06 (f6ae0aa62)
+52. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
