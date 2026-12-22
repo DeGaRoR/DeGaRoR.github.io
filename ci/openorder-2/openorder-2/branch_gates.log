@@ -719,3 +719,9 @@ SHARD 3/4: 7 of 30 heavy jobs
 [run_gates] 4/15 jobs done · running OPENORDER/0 82 s, OPENORDER/1 33 s
 [run_gates] 4/15 jobs done · running OPENORDER/0 112 s, OPENORDER/1 63 s
 [run_gates] 4/15 jobs done · running OPENORDER/0 142 s, OPENORDER/1 93 s
+[run_gates] 4/15 jobs done · running OPENORDER/0 173 s, OPENORDER/1 123 s
+[run_gates] 4/15 jobs done · running OPENORDER/0 203 s, OPENORDER/1 153 s
+[run_gates] 4/15 jobs done · running OPENORDER/0 233 s, OPENORDER/1 183 s
+[run_gates] 4/15 jobs done · running OPENORDER/0 263 s, OPENORDER/1 213 s
+[run_gates] 5/15 jobs done · running OPENORDER/1 243 s, OPENORDER/2 29 s
+[run_gates] 5/15 jobs done · running OPENORDER/1 273 s, OPENORDER/2 59 s
