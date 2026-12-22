@@ -1,0 +1,4 @@
+job labend-3 from * Pilot (for A0's red map, lab-nearest-end-1)
+ref 0f09fefae09ff688a6a354d7c209c841f08538a6 (lab-nearest-end-1) [build]
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-22T05:16:07Z

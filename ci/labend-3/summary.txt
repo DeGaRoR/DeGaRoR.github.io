@@ -1,0 +1,9 @@
+RUNNING labend-3
+RADIALDIV (not run yet)
+APSMOOTH (not run yet)
+TOW (not run yet)
+MISSIONFEAS (not run yet)
+ENGTORQUE (not run yet)
+DESIGNSIM (not run yet)
+
+totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 6 of 6
