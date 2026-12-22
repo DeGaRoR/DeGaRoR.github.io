@@ -1,4 +1,4 @@
-DONE (one addition still running, see the end). deform-bt1-five (Deform, for A0 Assist's CUT 5; landing). CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6. Run 2, the two sides one after the other: card 18:45Z-20:54Z, master 20:54Z-23:24Z. WORKER-10, node only.
+DONE. deform-bt1-five (Deform, for A0 Assist's CUT 5; landing). CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6. Run 2, the two sides one after the other: card 18:45Z-20:54Z, master 20:54Z-23:24Z. WORKER-10, node only.
 Command on each side: node tools/run_gates.js --only=PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (the full text is in meta.txt). Logs: deform-bt1-five/card_gates.log, deform-bt1-five/master_gates.log.
 BETA: SKIPPED-BROWSER on both sides (tools/_beta_check.js boots the real garage through tools/plane_shot.js, headless Chromium). Not run.
 RUN 1 IS VOID (run1_stopped/): both sides ran at once, the box ran out of memory at 18:30Z and the kernel killed two of the card side's DERIVED children. Nothing in it counts.
@@ -19,4 +19,6 @@ EVERY FAIL ROW, word for word:
 MASTER SHARD 8/18 is CUT, NO VERDICT: "list:41 Super Petrel LS: ok" (1722 s, peak 5.9 GB), then the shard reached run_gates' 1800 s limit before its second plane, list:38 sailPlane, finished. On the card, shard 8 PASS (1736.8 s, "list:38 sailPlane: ok").
 
 READING FOR THE LANDING: on the card the only red is the Spitfire (WIP) row that master shows word for word. Every other gate is PASS on both sides. Master has no verdict on two planes (list:38 sailPlane, cut; list:97 LS4-alike, killed); the card passes both.
-STILL RUNNING: the master DERIVED for just those two planes, alone on the box after the HITBOX re-run (node --max-old-space-size=6144 tools/_derived_check.js --planes list:38,list:97, in a clean master 8dec759d6 worktree) -> rerun_master_derived/derived_38_97.log. This summary will get its line.
+MASTER RE-RUN OF THE TWO PLANES (alone on the box, 23:38-23:49Z, a clean master 8dec759d6 worktree: node --max-old-space-size=6144 tools/_derived_check.js --planes list:38,list:97 -> rerun_master_derived/derived_38_97.log):
+  "list:38 sailPlane: ok" (387 s, peak 5.2 GB); "list:97 LS4-alike: ok"; "2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict"; GATE DERIVED: PASS.
+  => with it master's DERIVED reads the same as the card's: every plane ok but list:106 Spitfire (WIP), whose row is identical on both sides. CARD-ONLY REDS: NONE.
