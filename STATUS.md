@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T18:37:06Z (UTC)
+- updated: 2026-12-22T18:37:08Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none
-- last progress: 2026-12-22T18:37:06Z a0-hp3b-2 finished
+- running: a0-cut3-2 (* A0 Assist; ALONE, one lane)
+- last progress: 2026-12-22T18:37:08Z a0-cut3-2 starts here
 
 ## Queue (in order)
 RUNNING ALONE (one lane, the README's rule): a0-hp3-1 (* A0 Assist, HOTFIX CANDIDATE, list claude/a0-hp3-jobs 275d03758) on 579fb232f, since 09:40Z; 26 lines; SKIPPED-BROWSER 6 (PAGERIG, LAZY, GARAGEBUGS-PAGE, NOCONES, DMGCERTCOST, FLOATDUP), SKIPPED-TIMING 12 (DUST, PILOT, CLIMATE, LOOKS, TOW, SINKVIS, BIOME, CREWLOAD, DRIVE-TRIP, AFB0220, SCENEDETAIL, HYDRODYN); then the red gates once on master 8dec759d6. Out claude/ci-results-a0-hp3-1.
@@ -72,3 +72,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 17:03Z a0-cut3-8 (* A0 Assist; bc6551fe3; 11 gates): all node (ASSETS: asset_census.js is required as a module, and its browser runtime() runs only behind --runtime; CITYHOST: rollout_perf named in a comment only, Date.now printed only), so nothing skipped. Sent to helper 6d; a fallback here (first after a0-hp3b-2).
 - 17:03Z a0-cut4 (* A0 Assist; 4320f7a86; lists on claude/a0-cut4-jobs fdbcb44fe): lists 1-3 have the same gates as cut3-1..3. Browser/timing re-checked on 4320f7a86: same classification; the changed files (_looks, _afb0220 now :307, _flightrec) keep their clock limits. cut4-1 sent to helper 6c. cut4-2 and cut4-3: no helper free (6b and 6f hold cut3-3 and cut3-2, all blocked by the org container limit), so they queue here.
 - 17:03Z DECLINED: a0-cut4-2's lone HITBOX line, and the README's extra lone run of it. HITBOX is a TIMING gate: _hitbox_check.js:170 check(tMax < 400, 'each in a fraction of a second', ... ms), measured with the clock. Node-only workers refuse wall-clock limits, so it is SKIPPED-TIMING on cut4-2 (and on cut3-2). It belongs on a timing machine, like lists 6 and 7.
+- 18:37Z a0-cut3-8: its out branch already exists (a helper started it): not run here
