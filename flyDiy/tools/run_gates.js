@@ -715,7 +715,7 @@ const GATES = [
   { id: 'PLANELISTS', file: '_planelists_check.js', argv: ['--selftest'], tier: 'core', wall: 3 },
   // BOATLAB (the user 15 Dec, the boat lab's nine prototypes as dev cards, "they should not appear in the beta"): each card
   // loads and joins, is finite, floats level on the sea; the class 'boatlab' never reaches the beta or the player's lists
-  { id: 'BOATLAB', file: '_boatlab_check.js', tier: 'core', wall: 60 },
+  { id: 'BOATLAB', file: '_boatlab_check.js', tier: 'core', wall: 300 },   // (A0-BOATHULL B4: a snapshot per card, each in its own process)
   // REALBAND (REAL-FIGURES made perennial, 12 Nov): the live set of tools/real_refs.js PLANES (the planes the REAL-CHECK
   // report stands behind) still flies its quick band - the airframe at MIN / TYP / MTOW, the shape, the empty mass - against
   // tools/realband_baseline.json. A meant move (physics, a refit) is accepted with `node tools/_realband_check.js --write --reason="..."`,

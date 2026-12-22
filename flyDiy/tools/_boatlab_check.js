@@ -14,11 +14,13 @@
 //      stale and the gate says so. Any other card that fails B3 is red
 //   B4 THE DRAWN KEEL IS THE FLOWN KEEL (A0-BOATHULL, the user 22 Dec: the lab's boats "hover 1 m over the water in game",
 //      the Super Petrel does not): the join's own snapshot (tools/_dmg_wall_lib.js snapshotOf: the flown visual, the
-//      sheet and every layer, in the model frame app.js poses) against the physics' hull keel at the step (the frame's
-//      HLK node at the step, carried into the same frame as app.js brkCage does): the lowest drawn point on the keel
-//      line there (within 0.25 m along, 0.12 m across) stands within 3 cm of the node. Master read +0.59 m on every
-//      card: the join pinned the frame's mains (the step's GUNWALES) to the drawn CHINE. The Super Petrel (row 41, the
-//      amphibian: its join stands on its wheels) is held to the same 3 cm as the control
+//      sheet and every layer, in the model frame app.js poses) against the hull the WATER floats - the hydro's station
+//      table placed where the frame puts it (gear.hull x/y: HYDRO.sectionOf's keel, carried into the same frame as app.js
+//      brkCage does). At every 10 cm from the bow station to the stern one, the lowest drawn point on the keel line (4 cm
+//      along, 12 cm across) against that keel: the median gap within 3 cm. Each card in its own process (a context's
+//      later builds are not its first: the same card read -6 cm after nine others, -3 cm alone). Master read +55..+59 cm
+//      on every card: the join pinned the frame's mains (the step's GUNWALES) to the drawn CHINE. The Super Petrel (row
+//      41, the amphibian: its join stands on its wheels) is held to the same 3 cm as the control
 // and for the list:
 //   L1 the nine rows are there, class 'boatlab', each its own file, named "Boat lab: ...", the developer's note and the
 //      player's line (`say`, what the Fleet prints) both saying uncertified
@@ -26,7 +28,7 @@
 //      ?beta=1), and garage.js's planeLists itself, run under ?beta=1 (dev page and player page), returns none of them;
 //      the normal game (index.html, player or dev) and dev.html DO list all nine, in their own class (the user tests them there)
 //
-//   node tools/_boatlab_check.js            (~1 min, B4 a snapshot per card)
+//   node tools/_boatlab_check.js            (~4 min: B4 a snapshot per card, each in its own process)
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const T = __dirname, ROOT = path.join(T, '..');
@@ -36,6 +38,38 @@ const OVER = { pushAft: 'turns over on the water' };
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log('  ok   ' + m); } else { fail++; console.log('  FAIL ' + m); } };
 
+// (B4's child: one card's keel in a fresh context - 'joined' (default): the spec the load chain joined from the file
+// (what the game builds and draws after its second build and the hull fit), its own snapshot; 'raw': the file as saved)
+if (process.argv[2] === '--keel') {
+  const one = file => {
+    const WL = require('./_dmg_wall_lib.js'), C = require('./flight_core.js');
+    const R = WL.snapshotOf(file);
+    const hull = (R.def.parts.floats || []).find(f => f.hull);
+    if (!hull) throw new Error('no hull in the flown def');
+    const P = hull.P, xS = hull.pos[0], yS = hull.pos[1], xBow = -P.xs, xSt = P.L - P.xs, v = [0, 0, 0], g = [];
+    for (let xs = 0.9 * xBow; xs <= 0.85 * xSt + 1e-9; xs += 0.1) {
+      const sc = C.HYDRO.sectionOf(P, Math.abs(xs) < 1e-6 ? -1e-9 : xs);
+      R.toVis([xS + xs, yS + sc.yk, 0], v, 0);
+      let lo = Infinity;
+      for (const q of R.groups) for (let i = 0; i < q.nv; i++) if (Math.abs(q.pos[i * 3] - v[0]) < 0.04 && Math.abs(q.pos[i * 3 + 2] - v[2]) < 0.12) lo = Math.min(lo, q.pos[i * 3 + 1]);
+      if (lo < Infinity) g.push(lo - v[1]);
+    }
+    g.sort((p, q) => p - q);
+    return { n: g.length, med: g[g.length >> 1], p10: g[Math.floor(g.length * 0.1)], p90: g[Math.floor(g.length * 0.9)], hullY: yS };
+  };
+  const out = { mode: process.argv[4] || 'joined' };
+  try {
+    if (out.mode === 'raw') Object.assign(out, one(process.argv[3]));
+    else {
+      const LB = require('./_load_build.js'), os = require('os');
+      const tmp = path.join(os.tmpdir(), 'boatlab_keel_' + process.pid + '.json');
+      fs.writeFileSync(tmp, JSON.stringify({ spec: LB.loadBuild(process.argv[3]).spec }));
+      try { Object.assign(out, one(tmp)); } finally { try { fs.unlinkSync(tmp); } catch (e) {} }
+    }
+  } catch (e) { out.error = String(e && e.message || e).slice(0, 200); }
+  console.log('KEEL ' + JSON.stringify(out));
+  process.exit(0);
+}
 const CARDS = ['aftBlade', 'seawind', 'pylonTractor', 'be103', 'tandem', 'rodBoat', 'twoStep', 'fourBare', 'pushAft'];
 const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/plane_lists.json'), 'utf8')).planes;
 const OFF = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/official_planes.json'), 'utf8')).rows.map(Number);
@@ -133,23 +167,18 @@ function cards() {
   }
   keels();
 }
-// B4: the drawn keel vs the flown keel at the step (every card, the one that turns over too: the look is the look)
+// B4: the drawn keel vs the floated keel (each card its own process: --keel <file> prints one KEEL line)
 function keels() {
-  const WL = require('./_dmg_wall_lib.js');
+  const { spawnSync } = require('child_process');
   // (the Super Petrel, row 41, the amphibian hull that floats right - its join stands on its wheels: the control)
   for (const c of CARDS.concat(['superpetrel_V4_2'])) {
-    let R = null;
-    try { R = WL.snapshotOf(c === 'superpetrel_V4_2' ? 'builds/candidates/' + c + '.json' : 'builds/boatlab/' + c + '.json'); } catch (e) { ok(false, c + ': B4 the snapshot builds (' + e.message + ')'); continue; }
-    const fl = R.def.parts.floats || [], hull = fl.find(x => x.hull);
-    if (!hull) { ok(false, c + ': B4 no hull in the flown def'); continue; }
-    const k = hull.K[2], kx = R.rest[k * 3], ky = R.rest[k * 3 + 1], kz = R.rest[k * 3 + 2];
-    let lo = Infinity, nv = 0;
-    for (const g of R.groups) for (let i = 0; i < g.nv; i++) {
-      const x = g.pos[i * 3], y = g.pos[i * 3 + 1], z = g.pos[i * 3 + 2];
-      if (Math.abs(x - kx) < 0.25 && Math.abs(z - kz) < 0.12) { nv++; if (y < lo) lo = y; }
-    }
-    const gap = lo - ky;
-    ok(nv > 0 && Math.abs(gap) < 0.03, c + ': B4 the drawn keel at the step ' + (nv ? (gap >= 0 ? '+' : '') + (100 * gap).toFixed(1) + ' cm' : 'NOT FOUND') + ' from the flown keel (HLK, ' + nv + ' drawn points; within 3 cm)');
+    const file = c === 'superpetrel_V4_2' ? 'builds/candidates/' + c + '.json' : 'builds/boatlab/' + c + '.json';
+    const r = spawnSync(process.execPath, ['--max-old-space-size=4096', __filename, '--keel', file], { encoding: 'utf8', cwd: ROOT, maxBuffer: 1 << 26 });
+    const m = String(r.stdout || '').match(/^KEEL (.*)$/m);
+    let K = null; try { K = m && JSON.parse(m[1]); } catch (e) {}
+    if (!K || K.error) { ok(false, c + ': B4 the snapshot measured (' + (K ? K.error : 'exit ' + r.status + ' ' + String(r.stderr || '').split('\n').slice(-3).join(' | ')) + ')'); continue; }
+    const cm = v => (v >= 0 ? '+' : '') + (100 * v).toFixed(1);
+    ok(K.n >= 10 && Math.abs(K.med) < 0.03, c + ': B4 the drawn keel ' + cm(K.med) + ' cm from the keel the water floats (median of ' + K.n + ' stations, p10 ' + cm(K.p10) + ', p90 ' + cm(K.p90) + '; within 3 cm)');
   }
   console.log('BOATLAB: ' + pass + ' ok, ' + fail + ' failed');
   console.log(fail ? 'GATE BOATLAB: FAIL' : 'GATE BOATLAB: PASS');
