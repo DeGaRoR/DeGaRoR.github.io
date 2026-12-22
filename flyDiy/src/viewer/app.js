@@ -22638,19 +22638,19 @@
     // cockpit now, and a look that happens to start on a switch must not throw it. Under pointer lock (the mouse is the
     // head, the click works what the head looks at) the press throws it at once, as before
     if (locked) { if (CK.click(hit, e.button)) e.preventDefault(); return; }
-    ckPend = { hit, x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, button: e.button };
+    ckPend = { hit, x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, button: e.button, tol: e.pointerType === 'touch' ? 10 : 5 };   // a finger wobbles more (the stand's tap: 10 px)
     e.preventDefault();
   });
   let ckPend = null;                     // DRAG-SAME: the switch pressed, thrown on a release in place
   window.addEventListener('pointermove', e => {
     if (CK && CK.grab && (e.buttons & 1)) CK.dragTo(e.clientY);
-    if (ckPend && e.pointerId === ckPend.id && Math.hypot(e.clientX - ckPend.x, e.clientY - ckPend.y) > 5) ckPend = null;   // a look
+    if (ckPend && e.pointerId === ckPend.id && Math.hypot(e.clientX - ckPend.x, e.clientY - ckPend.y) > ckPend.tol) ckPend = null;   // a look
   });
   window.addEventListener('pointerup', e => {
     if (CK && CK.grab) CK.dragEnd(e.button);
     const P = ckPend; ckPend = null;
     if (P && CK && e.pointerId === P.id && !inGarage && cam.mode === 'cockpit' &&
-        Math.hypot(e.clientX - P.x, e.clientY - P.y) <= 5 && performance.now() - P.t < 800) CK.click(P.hit, P.button);
+        Math.hypot(e.clientX - P.x, e.clientY - P.y) <= P.tol && performance.now() - P.t < 800) CK.click(P.hit, P.button);
   });
   $('c').addEventListener('contextmenu', e => {
     if (!inGarage && cam.mode === 'cockpit' && CK) e.preventDefault();
