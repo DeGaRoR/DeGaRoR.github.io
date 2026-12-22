@@ -879,6 +879,8 @@ function genHeatOpenings(S, op) {
     add('face', kf * n0(C.face), 1, AT.face);
     const rev = turned ? !+C.scoopRev : !!+C.scoopRev;
     add('scoop', kf * n0(turned ? C.scoopAlt : C.scoop), 1, rev ? AT.scoopAft : AT.scoopFwd);
+    // (WS-518: the scoop list's mouths facing the other way from scoop 1 - the cowl layer's scoopOpp, absent before it)
+    add('scoop', kf * n0(turned ? C.scoopOppAlt : C.scoopOpp), 1, rev ? AT.scoopFwd : AT.scoopAft, { item: 1 });
     add('nacInlet', kf * n0(C.nacInlet), 1, AT.nacInlet);
     // (H1b: a measured ring holds the lowered bottom - the exit strip is inside it, never counted twice; a unit's own
     // ring and band are already its own size, the cowl's are scaled by its area factor)
