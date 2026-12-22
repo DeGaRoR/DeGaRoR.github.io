@@ -1,14 +1,13 @@
-2026-12-22T23:11:54Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 457/507 at 23:11Z) | ws526-sea-2 rerun (3600 s cap) since 21:54Z HERE (4 of 5 cards done) | heat-impact-4 since 23:07Z HERE | ON HELPERS: cards-a4 ; cards-b4 ; cards-ma4 | WAITING FOR A HELPER SLOT (session limit): cards-mb4. pilotreds-8-a/-m DROPPED as * Pilot asked (never started)
-QUEUE PLACES: 1 ws526-sea-2 / 2 heat-impact-4 (here) / 3 cards-a4 / 4 cards-b4 / 5 cards-ma4 (helpers) / 6 cards-mb4 (waiting for a slot)
+2026-12-22T23:17:44Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 457/507 at 23:17Z) | ws526-sea-2 rerun (3600 s cap) since 21:54Z HERE (4 of 5 cards done) | heat-impact-4 since 23:07Z HERE | ON HELPERS: cards-b4 ; cards-ma4 ; cards-mb4 (start asked 23:18Z) | cards-a4 verified (rows complete; DERIVED/OPENORDER red but incomplete: shards with no GATE line) - rerun of those two alone on 123b8cd79 queued HERE after pl-aero-g1
+QUEUE PLACES: 1 ws526-sea-2 / 2 heat-impact-4 (here) / 3 cards-b4 / 4 cards-ma4 / 5 cards-mb4 (helpers) / 6 cards-a4 rerun DERIVED,OPENORDER (here, after pl-aero-g1)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 146; every result is on its claude/ci-results-<id> branch)
-- dc3v3-rb3 DONE (here; push cfa6d5300; 13aab4ff0 built fe1d18ca0c0d): real_check dc3r --quick twice, both exit 0; JSONs differ only in stamp/wall times and shape.drawn.points 132457 vs 132456
+(last 36 of 147; every result is on its claude/ci-results-<id> branch)
 - wingflex-bisect-1 DONE (helper; push 502d8de95): culprit bb769870b 'ARCHETYPES: the stock Chinook re-imported verbatim from its corrected file' (tools/_cage_page5.js + _arch_check.js; no src/core): arch chinook 0.62 -> 1.12 % in one step (parent bab27dd1d 0.62), twice each; lead 00251b5d2 does not cross (0.62 both sides); gate's row bakes the ARCHETYPE - verified from steps/probes
 - dc3v3-rb4 DONE (here; push 59f07f06e; 123b8cd79 built fe1d18ca0c0d): PLANELISTS/MEDIA/PLANEFICHE PASS, REALBAND FAIL (pa18f, petrel42 moved, core 3fce4451 -> 0db1318a: the rows realband-dry-1 re-took on 3b); dc3r not red
 - wingflex-ck-1: CANCELLED by * Planes before start (A0: WINGFLEX stays red); nothing run
@@ -44,3 +43,4 @@ BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a
 - pilotreds-8-a / pilotreds-8-m: DROPPED by * Pilot · reds (running them in its own container); never started; helper sessions archived 22:54Z
 - heat-impact-3 DONE (here; 93d2f67ba built): HEATNET PASS; heat_impact exit 0, PASS->FAIL 45, FAIL->PASS 0, of 120 rows
 - gliders-fix3 DONE (here; 521198311 built): still --hands: fastest node 5.9 m/s (was 35), tail beam 581 still breaks 4.2 s; archae cartow beam 581 at 6.0 s / winch beam 535 at 5.9 s; ls4 cartow rejected-takeoff (car stopped, released 1 m); ls4 winch released 372 m, COMPLETED
+- cards-a4 DONE (helper cfb81b83f; verified + note 'rows complete; DERIVED/OPENORDER incomplete'): PASS 39 / FAIL 12; rerun DERIVED,OPENORDER alone queued here after pl-aero-g1
