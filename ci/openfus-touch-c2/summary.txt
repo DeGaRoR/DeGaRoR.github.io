@@ -1,7 +1,16 @@
-ENGUNITS
-PARKED NO VERDICT (no output section in the log)
+ENGUNITS PASS
+PARKED NO VERDICT  (no GATE line, (exit code null))
+    -- last lines:
+    parked: no worker, decimating inline: URL is not defined
+    parked: no worker, decimating inline: URL is not defined
+    parked: no worker, decimating inline: URL is not defined
+    parked: no worker, decimating inline: URL is not defined
+    parked: no worker, decimating inline: URL is not defined
+    parked: no worker, decimating inline: URL is not defined
+    (exit code null)
+    
 
-totals: 0 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED of 1
+totals: 1 PASS, 0 FAIL, 1 NO VERDICT, 0 SKIPPED of 2
 run_gates exit code 1
 
 note (WORKER-7): PARKED's first try is NO VERDICT = OOM: the kernel killed its process at 13:30:57Z (6.2 GB RSS) while my openfus-touch-m INSTANTREL rerun (~6 GB) shared the 15 GB container - my scheduling, not the card. That rerun was stopped and PARKED goes again with only nine64-c (2 jobs) beside it, as the master side ran; its log is ci/openfus-touch-c2/rerun.log.
