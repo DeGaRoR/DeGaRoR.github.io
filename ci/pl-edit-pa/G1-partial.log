@@ -108,3 +108,22 @@ tools/flight_core.js (5226.1 KB), index.html (21220.7 KB), dev.html (153.2 KB), 
   dashStyle      check  now: whole  objects 700/700  same as before  (266 s)
   dashLegs       select now: whole  objects 700/700  same as before  (178 s)
   wall cub: 8255 s
+  == dc3  boot spec 9be11eea3290a355  chain ok, 17 layers
+  pick rows: canopy(select) canClear(check) certCat(select) wingOn(check) gearOn(check) crewOn(check) aeroNose(check) hullOn(check) cowlLoops(step) noseJointOn(check) cpOpen(check) glazeOn(check) glazeMat(select) wsToWaist(check) bubble(check) paxWinShape(select) paxWinProj(check) win2N(step) win3N(step) winPilotPanel(check) skylight(check) doorOn(check) seatType(select) seatLayout(check) paxSeatType(select) ctlRuns(check) ctlStick(select) ctlThr(select) ctlPed(select) consoleOn(check) flapCtl(check) floorOn(check) intDash(check) dashHood(check) dashStyle(check) dashLegs(select) shoulderOn(check) shoulderRun(check) hdlOn(check) wallTrimOn(check)
+  canopy         select now: whole  objects 1137/1137  DIFFER 3  (190 s)
+     @1049 now:    Group # liRotor_beacon # true # 0 # -0.46412,0.008 ..@39: Group # liRotor_beacon # true # 0 # -0.46412,0.0082,0.88573,0,0.12718,0.99021,0.05748,0,-0.8766,0.13932,-0.46062,0,11.52605,5.18243,0,1 #  # 
+     before: Group # liRotor_beacon # true # 0 # -0.82496,0.014 ..@39: Group # liRotor_beacon # true # 0 # -0.82496,0.01457,0.565,0,0.08747,0.99091,0.10216,0,-0.55838,0.1337,-0.81874,0,11.52605,5.18243,0,1 #  # 
+     @1050 now:    Mesh #  # true # 0 # -0.46412,0.0082,0.88573,0,0.1 ..@24: Mesh #  # true # 0 # -0.46412,0.0082,0.88573,0,0.12718,0.99021,0.05748,0,-0.8766,0.13932,-0.46062,0,11.52605,5.18243,0,1 # 128:714:0.60242:2.420
+     before: Mesh #  # true # 0 # -0.82496,0.01457,0.565,0,0.08 ..@24: Mesh #  # true # 0 # -0.82496,0.01457,0.565,0,0.08747,0.99091,0.10216,0,-0.55838,0.1337,-0.81874,0,11.52605,5.18243,0,1 # 128:714:0.60242:2.4207
+     @1051 now:    Mesh #  # true # 0 # -0.46412,0.0082,0.88573,0,0.1 ..@24: Mesh #  # true # 0 # -0.46412,0.0082,0.88573,0,0.12718,0.99021,0.05748,0,-0.8766,0.13932,-0.46062,0,11.52605,5.18243,0,1 # 82:450:-0.23802:-0.93
+     before: Mesh #  # true # 0 # -0.82496,0.01457,0.565,0,0.08 ..@24: Mesh #  # true # 0 # -0.82496,0.01457,0.565,0,0.08747,0.99091,0.10216,0,-0.55838,0.1337,-0.81874,0,11.52605,5.18243,0,1 # 82:450:-0.23802:-0.939
+  canClear       check  now: whole  objects 1181/1181  same as before  (176 s)
+  certCat        select now: whole  objects 1181/1181  same as before  (178 s)
+  wingOn         check  now: whole  objects 1037/1037  DIFFER 907  (346 s)
+     @0 now:    Group #  # true # 0 # 0,0,1,0,0.14132,0.98996,0,0, ..@78: 0 # 0,0,1,0,0.14132,0.98996,0,0,-0.98996,0.14132,0,0,0,3.16931,0,1 #  # 
+     before: Group #  # true # 0 # 0,0,1,0,0.14132,0.98996,0,0, ..@78: 0 # 0,0,1,0,0.14132,0.98996,0,0,-0.98996,0.14132,0,0,0,3.16901,0,1 #  # 
+     @1 now:    Mesh #  # true # 0 # 0,0,1.6,0,0.22612,1.58394,0,0 ..@79: # 0,0,1.6,0,0.22612,1.58394,0,0,-1.58394,0.22612,0,0,0,3.16931,0,1 # 81927:190704:-28216.52406:-112690.80196:346876954:aCav,aStruct,normal,position:0/1332/0;1332/1008/1;2340/2880/2
+     before: Mesh #  # true # 0 # 0,0,1.6,0,0.22612,1.58394,0,0 ..@79: # 0,0,1.6,0,0.22612,1.58394,0,0,-1.58394,0.22612,0,0,0,3.16901,0,1 # 81927:190704:-28216.52406:-112690.80196:346876954:aCav,aStruct,normal,position:0/1332/0;1332/1008/1;2340/2880/2
+     @2 now:    Mesh #  # true # -1 # 0,0,1.6,0,0.22612,1.58394,0, ..@80: # 0,0,1.6,0,0.22612,1.58394,0,0,-1.58394,0.22612,0,0,0,3.16931,0,1 # 81927:190704:-28216.52406:-112690.80196:346876954:aCav,aStruct,normal,position:0/1332/0;1332/1008/1;2340/2880/2
+     before: Mesh #  # true # -1 # 0,0,1.6,0,0.22612,1.58394,0, ..@80: # 0,0,1.6,0,0.22612,1.58394,0,0,-1.58394,0.22612,0,0,0,3.16901,0,1 # 81927:190704:-28216.52406:-112690.80196:346876954:aCav,aStruct,normal,position:0/1332/0;1332/1008/1;2340/2880/2
+  gearOn         check  now: whole  objects 1057/1057  same as before  (419 s)
