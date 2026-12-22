@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T06:10:50Z)
+# WORKER-3 status (2026-12-22T06:13:47Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1200,6 +1200,11 @@ QUEUE PLACES (WORKER-3, 06:06Z): box: a0-hp-3 (lines 20-25 + base); 2 labmenu-ba
 QUEUE PLACES (WORKER-3, 06:10Z): box: a0-hp-3 (lines 20-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 a0-boathull-d-b; 8 pl-certpace-g1; 9 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 10 pilot-nine63-wind; 11 snow-cook-1; 12 pilotreds-2-master; 13 deform-tailcap-a; 14 openfus1-gates; 15 openfus1-master; 16 planes-finkeel-a3; 17 planes-finkeel-m3; 18 heads-2. Side lane: openfus-sel (running).
 [06:10Z] * Deform: deform-tailcap-a DROPPED, unstarted; nothing ran or was pushed for it.
 QUEUE PLACES (WORKER-3, 06:10Z): box: a0-hp-3 (lines 20-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 cockpitfix-m1; 7 a0-boathull-d-b; 8 pl-certpace-g1; 9 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 10 pilot-nine63-wind; 11 snow-cook-1; 12 pilotreds-2-master; 13 openfus1-gates; 14 openfus1-master; 15 planes-finkeel-a3; 16 planes-finkeel-m3; 17 heads-2. Side lane: openfus-sel.
+[06:13Z] * Garage: openfus-sel DONE (side-run, 06:08-06:13Z), c288c1aa6 built: plane_shot exit 6 (PLANE_SHOT ok:false, code 6). Its own lines, word for word:
+  "PROBE tigermoth_2026-10 {"selected":null,"heading":null}": the probe found nothing selected.
+  "FAIL tigermoth_2026-10 q: the aeroplane is cut off at the bottom edge": plane_shot kept the picture as tigermoth_2026-10_q_FAIL.png.
+  "tigermoth_2026-10 close:300/15/3.2 ok 29.3 s, aeroplane 26.1 % of 1600x900".
+  Both PNGs and the log are under ci/openfus-sel/ on claude/ci-results-openfus-sel.
 
 ## Running now
 a0-hp-3
@@ -1239,9 +1244,8 @@ a0-hp-3
 32. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
 33. planes-finkeel-a3 - 72527483cc79 (72527483c), build
 34. planes-finkeel-m3 - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
-35. openfus-sel - c288c1aa6e9275bfa0eeff31bebc086951b4260f (c288c1aa6), build
-36. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build
-37. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+35. heads-2 - d98be5a5fcd766c1dbceb4524cad7a6ed0a23216 (d98be5a5f), build
+36. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1485,6 +1489,7 @@ a0-hp-3
 | openfus4-bb | 392d1499e | claude/ci-results-openfus4-bb |
 | openfus4-shots | 3211d7e8b | claude/ci-results-openfus4-shots |
 | openfus4-shots2 | 3211d7e8b | claude/ci-results-openfus4-shots2 |
+| openfus-sel | c288c1aa6 | claude/ci-results-openfus-sel |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
