@@ -1,0 +1,7 @@
+PART 1 (the bisect follows in later commits on this branch)
+ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, built f78a66a730ee, cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=LAZY
+
+  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+GATE LAZY: FAIL (1)
+
+A first run (kept as head_..._run1_discarded_oom.log) gave FAIL (12) with 'Target crashed' / 'Error creating WebGL context': the box was out of memory then (other probes beside it). Discarded; the run above was alone.
