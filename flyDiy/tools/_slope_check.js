@@ -49,7 +49,9 @@ const ok = (cond, label, info) => { lines.push((cond ? '  ok   ' : '  FAIL ') + 
 //   the micro on, the cam off: -0.7 %, +3.4 %, 2.97 cm - the loss is the cam's, the settle is the bumps'.
 // So rows 1-3 (the SLOPE's law, g (sin -+ Crr cos), and the hold under Crr) are judged on the strip's own ground without
 // its micro - the law they state, at the same bounds (5 %, 2 cm) - and the real strip, micro and cam on, gets its own rows:
-// it rolls, the bumps cost at most 0.01 of Crr on top (the energy over the roll), and parked it settles (6-10 s under row 3's 2 cm;
+// it rolls, and the bumps cost 0.001-0.006 of Crr on top (the energy over the roll; measured 0.0038 rolling down, 0.0042
+// pushed up - so a bump loss that grows past half again, or vanishes, reds), and parked it settles (6-10 s under row 3's
+// 2 cm; measured 0.87 cm in 6-10 s, 3.22 cm in 2-10 s;
 // a wheel rolling into a hollow whose wall beats Crr is physics, A0's ruling (a) of 24 Nov, row 5). Rows 4 and 5 stay on
 // the real strip, as before.
 const RAW = fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8');
@@ -119,14 +121,16 @@ ok(steep.g > 0.07 && mild.g > 0.02 && mild.g < CRR - 0.01, '0 the stations: a st
 W = WR;
 { const g0 = gradeAt(alt.x + ux * steep.s, alt.z + uz * steep.s, ux, uz), mR = stationOf(0.03);
   if (SHOW) console.log('  1b the free roll on the real strip');
+  // (the bump loss over Crr: measured 22 Dec on 28eb53644 0.0038 down / 0.0042 up; pinned 0.001-0.006)
+  const BUMP_LO = 0.001, BUMP_HI = 0.006;
   const R1 = run(steep.s, alt.hdg + Math.PI, 10), c1 = crrPaid(R1, 2, 10);
-  ok(!R1.some(r => r.nan) && drift(R1, 0, 10) > 10 && c1 >= CRR - 0.002 && c1 <= CRR + 0.01, '1b the free roll on the real strip (its micro): it rolls, the bumps cost at most 0.01 of Crr on top', 'Crr paid ' + c1.toFixed(4) + ' (grass ' + CRR + '), ' + drift(R1, 0, 10).toFixed(1) + ' m in 10 s, the station ' + (g0 * 100).toFixed(2) + ' %');
+  ok(!R1.some(r => r.nan) && drift(R1, 0, 10) > 10 && c1 - CRR >= BUMP_LO && c1 - CRR <= BUMP_HI, '1b the free roll on the real strip (its micro): it rolls, the bumps cost 0.001-0.006 of Crr on top (measured 0.0038)', 'Crr paid ' + c1.toFixed(4) + ' (grass ' + CRR + ', bumps +' + (c1 - CRR).toFixed(4) + '), ' + drift(R1, 0, 10).toFixed(1) + ' m in 10 s, the station ' + (g0 * 100).toFixed(2) + ' %');
   if (SHOW) console.log('  2b the push uphill on the real strip');
   const R2 = run(steep.s, alt.hdg, 8, { push: 4.4 }), c2 = crrPaid(R2, 0.5, 2.5);
-  ok(c2 >= CRR - 0.002 && c2 <= CRR + 0.01 && at(R2, 8).vAl < -0.3, '2b pushed uphill on the real strip: the bumps cost at most 0.01 of Crr on top, it rolls back', 'Crr paid ' + c2.toFixed(4) + ', vAlong at 8 s ' + at(R2, 8).vAl.toFixed(2) + ' m/s');
+  ok(c2 - CRR >= BUMP_LO && c2 - CRR <= BUMP_HI && at(R2, 8).vAl < -0.3, '2b pushed uphill on the real strip: the bumps cost 0.001-0.006 of Crr on top (measured 0.0042), it rolls back', 'Crr paid ' + c2.toFixed(4) + ' (bumps +' + (c2 - CRR).toFixed(4) + '), vAlong at 8 s ' + at(R2, 8).vAl.toFixed(2) + ' m/s');
   if (SHOW) console.log('  3b parked on the real strip');
   const R3 = run(mR.s, alt.hdg + Math.PI, 10), dS3 = drift(R3, 6, 10);
-  ok(dS3 < 0.02, '3b parked on the real strip at ' + (mR.g * 100).toFixed(1) + ' % (under Crr), no brake: it settles', (dS3 * 100).toFixed(2) + ' cm in 6-10 s (' + (drift(R3, 2, 10) * 100).toFixed(2) + ' cm in 2-10 s: the settle into the bumps)'); }
+  ok(dS3 < 0.02, '3b parked on the real strip at ' + (mR.g * 100).toFixed(1) + ' % (under Crr), no brake: it settles (6-10 s under 2 cm; measured 0.87 cm, 3.22 cm in 2-10 s)', (dS3 * 100).toFixed(2) + ' cm in 6-10 s (' + (drift(R3, 2, 10) * 100).toFixed(2) + ' cm in 2-10 s: the settle into the bumps)'); }
 // 4 THE BRAKES (~9 %, the nose downhill)
 { if (SHOW) console.log('  4 the brakes'); const R = run(steep.s, alt.hdg + Math.PI, 10, { brake: 1 });
   const d = drift(R, 2, 10); ok(d < 0.03, '4 parked on ~9 % with the brakes on: it holds', (d * 100).toFixed(2) + ' cm in 2-10 s (' + (drift(R, 6, 10) * 100).toFixed(2) + ' cm in 6-10 s)'); }
