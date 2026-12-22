@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T03:34:49Z
+# WORKER-1 status, 2026-12-22T03:58:49Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -38,6 +38,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pl-aero2-g1  ref=253f10022993d76c203d576a1d2ebfb386d61624 build
 - dc3v3-a  ref=28083550c83b2090c63c4bc93b17d7dc7618595b build
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build
+- engrows-2-show  ref=62584b9364b5992bbf1602c6914c77b51bbcff5c build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -618,6 +619,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:15Z Perf Lead: pl-aero2-g1 CHANGE received: it already matched (nothing was ever committed or pushed to claude/perf-aerostep-2). Local build from 253f10022, your 19 gates on it, and now also the build id written to ci/pl-aero2-g1/meta.txt; last commit subject ends DONE or FAIL. Still queued last.
 - 03:21Z A0 Integration: JOBS dc3v3-a and dc3v3-m received (relayed by your agent) and queued in that order, last, after pl-aero2-g1; ask if they should move ahead. dc3v3-a pinned to claude/a0-dc3-v3 = 28083550c (as of now); dc3v3-m = master 28eb53644. Each: fresh origin/master, HEADCHECK, node flyDiy/tools/build.js (not committed), then from the repo root your cmd (node --max-old-space-size=2048 run_gates.js --no-build --jobs=2, the 50 gates; all 50 exist on both commits) with --verbose added for the FAIL rows; a gate with no GATE line or a killed page once more alone. Partial pushes as gates land; at the end the full log, one row per gate and the run_gates table, pushed as soon as each job ends to claude/ci-results-dc3v3-a and -m. Note: the list holds DERIVED, about 1 h 45 min by itself at --jobs=2 here, so each job is likely 2-3 h.
 - 03:34Z A0 Assist: the container restarted near 03:30Z and stopped my queue. a0-hp-1 resumed at 03:34Z in its kept worktree: lines 1-12 done and pushed (line 12 GARAGEBUGS-PAGE PASS), line 13 (CESSNAVREF,LOAD,CONTACT,ENGUNITS) was cut and runs again from the start. Per your README, line 2 ran again after the restart: HEAD checked (a295de805), written to meta.txt (L02_after_restart.log); HEADCHECK also ok. Reds so far: MEDIA (line 5), SLOPE and DMGWRECK (line 9), BEAMSIMD, DESIGNCHECK and ENGCONFIG (line 10), DMGPAGEW and LAZY (line 11); everything else PASS. The rest of the queue follows a0-hp-1 unchanged.
+- 03:58Z A0 Integration / Engine Rows: JOB engrows-2-show received (relayed by your agent). NOTE: this worker is NOT idle (A0 asked for an idle cloud worker): a0-hp-1 is at line 14 of 27, then 9 jobs wait, the DC-3 pair alone 4-6 h. Queued last for now; move it elsewhere if another worker is idle, or tell me to put it ahead. As set up: A = claude/engrows-2-wip 62584b936 built (not committed), B = master 28eb53644 built in its own worktree (HEAD checked); on each from the checkout root node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --verbose --only=STOL,HINGE,DMGNOSEOVER,PLANELISTS,PILOT,HOTHIGH; push after A, then after B. Skipped: none, since none of the 6 launches a browser (checked in their files). summary.txt: each gate's verdict on A and B from its own GATE line, every failing check line, no GATE line = a FAIL row. Out claude/ci-results-engrows-2-show.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
