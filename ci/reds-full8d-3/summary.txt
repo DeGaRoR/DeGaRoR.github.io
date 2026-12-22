@@ -34,6 +34,8 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
 ##### L16 exit 0 (22:07:07)
 ##### L17 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS (22:07:13)
 ##### L17 exit 0 (22:57:01)
+##### L18 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER (22:57:06)
+##### L18 exit 1 (23:41:03)
 
 == one row per gate (own GATE line):
   CUTFOLD          | PASS
@@ -117,7 +119,7 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
   ROUNDTRIP        | FAIL (5)
   WALKSKIP         | PASS
   TREESHEETS       | PASS
-  OPENORDER        | -
+  OPENORDER        | FAIL (9)
   DERIVED (a part of the 42 aeroplanes, a process each) - a row per aeroplane:
 
 == every FAIL row, word for word:
@@ -151,6 +153,16 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
     FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
     FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
     FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+--- OPENORDER: FAIL (9)
+    FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+    FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+    FAIL 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+    FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
 
 OOM kills since the container restart: 3
   [ 7031.819795] Memory cgroup out of memory: Killed process 23669 (node) total-vm:57949920kB, anon-rss:4661668kB, file-rss:33548kB, shmem-rss:0kB, UID:0 pgtables:34128kB oom_score_adj:0
