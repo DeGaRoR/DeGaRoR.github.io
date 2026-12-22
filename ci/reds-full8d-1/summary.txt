@@ -11,6 +11,7 @@ LINE 03 exit 0, 4 s | 14 GATE lines
 LINE 04/19 start 19:55:13, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SINKVIS,STRUT,AERO,MIRROWN,DERELICT,STRIPGROUND,DEFAULT,MISSIONS,MUDCOAT,KNIFE,RWYKIT,WORLDRENDER,VEHICLE,PLANEFICHE
 LINE 04 exit 0, 60 s | 14 GATE lines
 LINE 05/19 start 19:56:16, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSCENE,GROUNDQUERY,CLOUDGHOST,SMALLFAR,VIEW,HYDRODYN,NODUMMY,CLIMATE,LIVERY,BATTPLACE,CLIP,WEIGHT,MATLIB,ENGDRAWN
+LINE 05 exit 0, 207 s | 14 GATE lines
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BUILT            PASS       line 01: GATE BUILT: PASS
@@ -43,20 +44,20 @@ LINE 05/19 start 19:56:16, from flyDiy/: node tools/run_gates_long.js --no-build
   WORLDRENDER      PASS       line 04: GATE WORLDRENDER: PASS
   VEHICLE          PASS       line 04: GATE VEHICLE: PASS
   PLANEFICHE       PASS       line 04: GATE PLANEFICHE: PASS
-  INTROSCENE       RUNNING    (line 05)
-  GROUNDQUERY      RUNNING    (line 05)
-  CLOUDGHOST       RUNNING    (line 05)
-  SMALLFAR         RUNNING    (line 05)
-  VIEW             RUNNING    (line 05)
-  HYDRODYN         RUNNING    (line 05)
-  NODUMMY          RUNNING    (line 05)
-  CLIMATE          RUNNING    (line 05)
-  LIVERY           RUNNING    (line 05)
-  BATTPLACE        RUNNING    (line 05)
-  CLIP             RUNNING    (line 05)
-  WEIGHT           RUNNING    (line 05)
-  MATLIB           RUNNING    (line 05)
-  ENGDRAWN         RUNNING    (line 05)
+  INTROSCENE       PASS       line 05: GATE INTROSCENE: PASS
+  GROUNDQUERY      PASS       line 05: GATE GROUNDQUERY: PASS
+  CLOUDGHOST       PASS       line 05: GATE CLOUDGHOST: PASS
+  SMALLFAR         PASS       line 05: GATE SMALLFAR: PASS
+  VIEW             PASS       line 05: GATE VIEW: PASS
+  HYDRODYN         PASS       line 05: GATE HYDRODYN: PASS
+  NODUMMY          PASS       line 05: GATE NODUMMY: PASS
+  CLIMATE          PASS       line 05: GATE CLIMATE: PASS
+  LIVERY           PASS       line 05: GATE LIVERY: PASS
+  BATTPLACE        PASS       line 05: GATE BATTPLACE: PASS
+  CLIP             PASS       line 05: GATE CLIP: PASS
+  WEIGHT           PASS       line 05: GATE WEIGHT: PASS
+  MATLIB           PASS       line 05: GATE MATLIB: PASS
+  ENGDRAWN         PASS       line 05: GATE ENGDRAWN: PASS
   METKIT           NOT RUN YET (line 06)
   HINGE            NOT RUN YET (line 06)
   LIVERYFRAME      NOT RUN YET (line 06)
@@ -100,4 +101,4 @@ LINE 05/19 start 19:56:16, from flyDiy/: node tools/run_gates_long.js --no-build
   DERIVED          NOT RUN YET (line 18)
   IMPSHARE         NOT RUN YET (line 19)
 
-SO FAR: PASS 30 / FAIL 0 / NO VERDICT 0 (DERIVED counted per aeroplane)
+SO FAR: PASS 44 / FAIL 0 / NO VERDICT 0 (DERIVED counted per aeroplane)
