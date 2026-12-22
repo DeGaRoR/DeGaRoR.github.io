@@ -1,4 +1,4 @@
-COUNTS 90 PASS / 7 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 21 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 91 PASS / 7 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 20 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 PACKINPUTS       line4  PASS
     GATE PACKINPUTS: PASS
@@ -209,7 +209,8 @@ CLOCKBAKE        line11  PASS
 DMGHEAL          line11  PASS
     GATE DMGHEAL: PASS
 SIMDIVERGE       line12  PENDING (line running)
-PATCHWORKER      line12  PENDING (line running)
+PATCHWORKER      line12  PASS
+    GATE PATCHWORKER: PASS
 FRAMECOST        line12  FAIL
     GATE FRAMECOST: FAIL (15)
     row:   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
