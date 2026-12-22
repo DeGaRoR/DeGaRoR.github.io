@@ -1,0 +1,9 @@
+job: ws519-bb (sent by WORKER-4 as a third job)
+SHA: 59d0ea89583cb41c9cdeb620b041fa76a2779a6a (verified with git rev-parse HEAD, its own fresh detached worktree)
+build (from flyDiy/): node tools/build.js -> exit 0 (build.log; not committed)
+UTC: build start 2026-12-22T14:26:08Z; run start 2026-12-22T14:26:11Z; run end 2026-12-22T14:30:58Z
+CPUs (nproc): 4; cloud container, no GPU (Chromium + SwiftShader available)
+command, from the checkout ROOT, piped through tee into run.log:
+cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=2 --no-build --only=BUGBATCH,COOL,COWL,DESIGN,ENGID,ENGINEDIALS,FIT,FRAMES,PARTS,PROCURE,SAVE,STARTER,TECH,EDBUGS,BUILD ; echo "=== MASTER SIDE (the new rows must be red)" ; git show 94675a5e9:flyDiy/tools/_cowl_gen.js > tools/_cowl_gen.js ; git show 94675a5e9:flyDiy/tools/_cowl_rows.js > tools/_cowl_rows.js ; git show 94675a5e9:flyDiy/tools/_cage_cowl.js > tools/_cage_cowl.js ; node tools/build.js >/dev/null 2>&1 ; node --max-old-space-size=4096 tools/_bugbatch_check.js --only ws519
+one addition: after the last command I appended  ; echo "BUGBATCH_WS519_EXIT $?"  to record its exit code (the last line of run.log).
+94675a5e9 is NOT master itself: it is 94675a5e93d3d668dc2d7c7a331c02d51125a5f7 "Merge master 8dec759d6 into the open-fuselage fixes (WS-009/489/006/035) for claude/ready/openfus-1". The job calls it the master side. The three files were taken from it as sent and were never committed; git status in the test worktree shows them changed (plus the built files).

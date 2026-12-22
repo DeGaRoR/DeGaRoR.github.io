@@ -1,0 +1,57 @@
+ws519-bb on 59d0ea895: PASS 14 / FAIL 0 / NO VERDICT 1 of 15 gates; master side (_bugbatch_check --only ws519): exit code 1, no verdict line of its own (2 of the 3 ws519 rows FAIL, then it crashed: TypeError: g.setAttribute is not a function)
+
+Build first (from flyDiy/, node tools/build.js): exit 0. run_gates wall 271.6 s (jobs 2), its BATTERY line: "BATTERY: FAIL — never deliver red."
+No gate was SKIPPED; all 15 ran.
+
+== Verdicts (each gate's own GATE line) ==
+GATE BUILD: PASS
+GATE EDBUGS: PASS
+GATE FIT: PASS
+GATE FRAMES: PASS
+GATE COWL: PASS
+GATE ENGID: PASS
+GATE ENGINEDIALS: PASS
+GATE STARTER: PASS
+GATE SAVE: PASS
+GATE COOL: PASS
+GATE PARTS: PASS
+GATE DESIGN: PASS
+GATE TECH: PASS
+GATE PROCURE: PASS
+BUGBATCH: NO VERDICT — crash, no GATE BUGBATCH line. (run_gates' own summary table lists it as 'BUGBATCH  FAIL  82.3 s' from its exit code 1.)
+  Its crash, word for word:
+    [stderr]
+    /tmp/claude-0/s/602080796178/scratchpad/wt/bb/flyDiy/tools/_cowl_gen.js:1098
+      g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+        ^
+    
+    TypeError: g.setAttribute is not a function
+        at loftRings (/tmp/claude-0/s/602080796178/scratchpad/wt/bb/flyDiy/tools/_cowl_gen.js:1098:5)
+        at Object.buildScoop (/tmp/claude-0/s/602080796178/scratchpad/wt/bb/flyDiy/tools/_cowl_gen.js:1182:28)
+        at shot (/tmp/claude-0/s/602080796178/scratchpad/wt/bb/flyDiy/tools/_bugbatch_check.js:331:10)
+        at Object.<anonymous> (/tmp/claude-0/s/602080796178/scratchpad/wt/bb/flyDiy/tools/_bugbatch_check.js:336:15)
+        at Module._compile (node:internal/modules/cjs/loader:1781:14)
+        at Object..js (node:internal/modules/cjs/loader:1913:10)
+        at Module.load (node:internal/modules/cjs/loader:1505:32)
+        at Function._load (node:internal/modules/cjs/loader:1309:12)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    
+    Node.js v22.24.0
+    (exit code 1)
+
+== FAIL rows on the branch side (59d0ea895) ==
+None: no 'FAIL' row printed inside any gate section. Every BUGBATCH row printed before the crash was 'ok', including the three WS-519 rows:
+  WS-519 a following scoop's depth into the fuselage
+    ok   WS-519: following, the depth row shows and the distance row (which moves nothing there) does not - depth true, distance false
+    ok   WS-519: not following, the distance row as it was and no depth row - distance true, depth false
+    ok   WS-519: the depth row reads the third while the key is absent - absent 0.3333333333333333
+(It crashed at _bugbatch_check.js:336, in the WS-519 scoop-shot rows that come after those three, so those later rows never printed.)
+
+== MASTER SIDE (the three files taken from 94675a5e9, rebuilt, _bugbatch_check.js --only ws519) ==
+  WS-519 a following scoop's depth into the fuselage
+    FAIL WS-519: following, the depth row shows and the distance row (which moves nothing there) does not - depth false, distance true
+    ok   WS-519: not following, the distance row as it was and no depth row - distance true, depth false
+    FAIL WS-519: the depth row reads the third while the key is absent - absent null
+FAIL: 'following, the depth row shows ...' and 'the depth row reads the third while the key is absent'. ok: 'not following, the distance row as it was and no depth row'.
+Then it crashed the same way as the branch side (TypeError: g.setAttribute is not a function at _cowl_gen.js:1098, loftRings <- buildScoop <- _bugbatch_check.js:331/336) before the scoop-shot rows; exit code 1.
