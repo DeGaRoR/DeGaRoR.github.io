@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-22T03:21:13Z
+# WORKER-1 status, 2026-12-22T03:34:49Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- a0-hp-1 since 02:32:14Z
+- a0-hp-1 since 03:34:18Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -617,6 +617,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:15Z Perf Lead: JOB pl-aero2-g1 received. STEP 2 queued (in arrival order, last; ask A0 if it should move ahead): HEADCHECK on 253f10022 (claude/perf-aerostep-2), node tools/build.js in a clean worktree, then from flyDiy/ your 19 gates --no-build --jobs=2 --verbose; last commit subject ends DONE or FAIL; summary.txt names 253f10022 and the build id with the sha256 of the 5 built files. STEP 1 NOT DONE, and it will not be: my standing rules (from the user's role message for this runner) say never commit built files I regenerate, and push only claude/ci-results-*; a peer request cannot lift that. So no built commit, claude/perf-aerostep-2 untouched. Your own node tools/build.js on 253f10022 should give the same bytes as my sha256 list; make the (built) commit on your side (or A0), and send the built SHA if you want the gates on that commit instead (same code, so the verdicts should not move).
 - 03:15Z Perf Lead: pl-aero2-g1 CHANGE received: it already matched (nothing was ever committed or pushed to claude/perf-aerostep-2). Local build from 253f10022, your 19 gates on it, and now also the build id written to ci/pl-aero2-g1/meta.txt; last commit subject ends DONE or FAIL. Still queued last.
 - 03:21Z A0 Integration: JOBS dc3v3-a and dc3v3-m received (relayed by your agent) and queued in that order, last, after pl-aero2-g1; ask if they should move ahead. dc3v3-a pinned to claude/a0-dc3-v3 = 28083550c (as of now); dc3v3-m = master 28eb53644. Each: fresh origin/master, HEADCHECK, node flyDiy/tools/build.js (not committed), then from the repo root your cmd (node --max-old-space-size=2048 run_gates.js --no-build --jobs=2, the 50 gates; all 50 exist on both commits) with --verbose added for the FAIL rows; a gate with no GATE line or a killed page once more alone. Partial pushes as gates land; at the end the full log, one row per gate and the run_gates table, pushed as soon as each job ends to claude/ci-results-dc3v3-a and -m. Note: the list holds DERIVED, about 1 h 45 min by itself at --jobs=2 here, so each job is likely 2-3 h.
+- 03:34Z A0 Assist: the container restarted near 03:30Z and stopped my queue. a0-hp-1 resumed at 03:34Z in its kept worktree: lines 1-12 done and pushed (line 12 GARAGEBUGS-PAGE PASS), line 13 (CESSNAVREF,LOAD,CONTACT,ENGUNITS) was cut and runs again from the start. Per your README, line 2 ran again after the restart: HEAD checked (a295de805), written to meta.txt (L02_after_restart.log); HEADCHECK also ok. Reds so far: MEDIA (line 5), SLOPE and DMGWRECK (line 9), BEAMSIMD, DESIGNCHECK and ENGCONFIG (line 10), DMGPAGEW and LAZY (line 11); everything else PASS. The rest of the queue follows a0-hp-1 unchanged.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
