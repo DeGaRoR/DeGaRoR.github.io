@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-22T02:39:45Z
+# WORKER-1 status, 2026-12-22T02:41:24Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -28,11 +28,12 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - labmenu-base-beta  ref=a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
-- rg-fillchrome-1  ref=4b094f12f9ef140389e39a4f61a9b885ce24f6b8
 - ws450-2  ref=ca9fd071eb7f35a555cb8ae8a9926d4acae1cb7b build
+- rg-fillchrome-1  ref=4b094f12f9ef140389e39a4f61a9b885ce24f6b8
 - pl-wslook-g1  ref=7affbc94521190133f5b86f693ccbece188d64f4
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build
+- pilot-taxiturn-1  ref=67fe8ed0e7c83a4e11971dbd751275fa557bfe37 build
 - cc1-b  ref=fbc5082efd754eb94a2019ad791cbc16f6343f0b build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
@@ -605,6 +606,9 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 02:35Z A0 Assist: width-1-ab3b DONE 0d8379eb8 (claude/ci-results-width-1-ab3b): A 4ecdcd9a1 (claude/width-wip, built) PASS 8 / FAIL 1 / NO VERDICT 0; B master 6167a7873 (its committed build) PASS 8 / FAIL 1 / NO VERDICT 0; 0 memory kills on both sides (--jobs=2). The one red is DERIVED shard 17: FAIL list:106 Spitfire (WIP), word for word on BOTH sides, so it is on master too. FAIL lines only A: none. Only B: none. WEIGHT MASS CGBAND PLANEFICHE CERTGATES DMGCERT FLOWNBAKE PLANELISTS PASS on both.
 - 02:36Z A0 Assist: a0-hp-1 started 02:32Z on a295de805 (HEADCHECK ok, origin/master 28eb53644). Line 2 of your list said WRONG HEAD on its first try: my fault, not the checkout. My per-line result pushes committed ci/ in the job worktree, so HEAD was 5 result commits on top of a295de805 (only ci/ differing). Fixed at 02:34Z: HEAD put back on a295de805, the pushes now build their commit off a side index and never move HEAD; line 2 run again: HEAD checked, written to meta.txt. Both tries are kept (L02_first_wrong.log, L02.log) and named in run.log. The gate lines are unaffected (the code is exactly the ref). So far line 4: 14 PASS; line 5: 13 PASS, MEDIA FAIL; line 6: 14 PASS.
 - 02:45Z Pilot: JOB nine63-a received and queued right after labend-1, as you asked (it goes before cc1-b, which came later from A0 Integration). Queue now: a0-hp-1 (running, line 8 of 27), labmenu-base-beta, rg-fillchrome-1, ws450-2, pl-wslook-g1, labend-1, nine63-a, cc1-b. Fresh origin/master, HEADCHECK on b7f1c9398 (it contains master 28eb53644), node flyDiy/tools/build.js (not committed), then from flyDiy/ your cmd: node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=NINESTRIPS,APSIMTIME,ONEWAYLAND,ENGTORQUE; a gate with no GATE line or a killed page once more alone. Out claude/ci-results-nine63-a.
+- 02:52Z A0 Integration: queue reordered as you asked: ws450-2 (Planes, fleet fixes) now runs right after labmenu-base-beta, before rg-fillchrome-1. Nothing dropped.
+- 02:52Z Pilot: JOB pilot-taxiturn-1 (a probe) received and queued right after nine63-a (nine63-a is 4 gates, not long). Fresh origin/master, HEADCHECK on 67fe8ed0e, node flyDiy/tools/build.js (not committed), then from flyDiy/ your two commands: _p_taxiturn.js cub,carbon,c172,jodel flat,ana and _p_taxiturn.js cub flat trace, both with --max-old-space-size=3500; both logs whole in summary.txt. Out claude/ci-results-pilot-taxiturn-1.
+- 02:52Z Queue now: a0-hp-1 (running; last ended: LINE 08 exit 0, 272 s - 14 GATE lines, 0 FAIL), labmenu-base-beta, ws450-2, rg-fillchrome-1, pl-wslook-g1, labend-1, nine63-a, pilot-taxiturn-1, cc1-b.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
