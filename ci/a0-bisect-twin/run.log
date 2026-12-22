@@ -8,3 +8,111 @@
   ok     Twin bush hauler: clamp did not bite the declared chord
   ok     Twin bush hauler: the shakedown clears it for a circuit
            role targets (measured/declared): payload 206.4/350 · TORun 81.0/500 · VCruise 42.9/42
+  ok     Twin bush hauler: no NaN in flight
+  ok     Twin bush hauler: the circuit completes
+  ok     Twin bush hauler: full stop inside 700 s
+           7.3 s  rotate-pull  the nose will not come up at 25.3 m/s on the stop - full back stick
+           217.4 s  flap-limited  the elevator cannot hold flap 1.00 — landing on 0.75
+           217.7 s  flap-limited  the elevator cannot hold flap 0.94 — landing on 0.69
+           218 s  flap-limited  the elevator cannot hold flap 0.87 — landing on 0.62
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+##### END LINE 2 exit 0 2026-12-22T23:48:33Z
+##### LINE 3/14 2026-12-22T23:48:33Z: git checkout -q -f c3c35c5d2 && echo "== c3c35c5d2 $(git log -1 --format=%s | cut -c1-80)" && node tools/build.js > /dev/null && node tools/_arch_check.js --only=twinBush
+== c3c35c5d2 hp-test-3: merge the hp-test gate tree (73ecdd7c5)
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Twin bush hauler: flies the DRAWN tail
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+           role targets (measured/declared): payload 206.4/350 · TORun 81.0/500 · VCruise 42.9/42
+  ok     Twin bush hauler: no NaN in flight
+  ok     Twin bush hauler: the circuit completes
+  ok     Twin bush hauler: full stop inside 700 s
+           7.3 s  rotate-pull  the nose will not come up at 25.3 m/s on the stop - full back stick
+           217.4 s  flap-limited  the elevator cannot hold flap 1.00 — landing on 0.75
+           217.7 s  flap-limited  the elevator cannot hold flap 0.94 — landing on 0.69
+           218 s  flap-limited  the elevator cannot hold flap 0.87 — landing on 0.62
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+##### END LINE 3 exit 0 2026-12-22T23:49:46Z
+##### LINE 4/14 2026-12-22T23:49:46Z: git checkout -q -f d5989519e && echo "== d5989519e $(git log -1 --format=%s | cut -c1-80)" && node tools/build.js > /dev/null && node tools/_arch_check.js --only=twinBush
+== d5989519e hp-test-3: merge perf-aerostep-3 (2e118528d)
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Twin bush hauler: flies the DRAWN tail
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+           role targets (measured/declared): payload 206.4/350 · TORun 81.0/500 · VCruise 42.9/42
+  ok     Twin bush hauler: no NaN in flight
+  ok     Twin bush hauler: the circuit completes
+  ok     Twin bush hauler: full stop inside 700 s
+           7.3 s  rotate-pull  the nose will not come up at 25.3 m/s on the stop - full back stick
+           217.4 s  flap-limited  the elevator cannot hold flap 1.00 — landing on 0.75
+           217.7 s  flap-limited  the elevator cannot hold flap 0.94 — landing on 0.69
+           218 s  flap-limited  the elevator cannot hold flap 0.87 — landing on 0.62
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+##### END LINE 4 exit 0 2026-12-22T23:50:55Z
+##### LINE 5/14 2026-12-22T23:50:55Z: git checkout -q -f 653ea66fc && echo "== 653ea66fc $(git log -1 --format=%s | cut -c1-80)" && node tools/build.js > /dev/null && node tools/_arch_check.js --only=twinBush
+== 653ea66fc hp-test-3: merge a0-skis-1 (7972210de, WS-247)
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Twin bush hauler: flies the DRAWN tail
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+           role targets (measured/declared): payload 206.4/350 · TORun 81.0/500 · VCruise 42.9/42
+  ok     Twin bush hauler: no NaN in flight
+  ok     Twin bush hauler: the circuit completes
+  ok     Twin bush hauler: full stop inside 700 s
+           7.3 s  rotate-pull  the nose will not come up at 25.3 m/s on the stop - full back stick
+           217.4 s  flap-limited  the elevator cannot hold flap 1.00 — landing on 0.75
+           217.7 s  flap-limited  the elevator cannot hold flap 0.94 — landing on 0.69
+           218 s  flap-limited  the elevator cannot hold flap 0.87 — landing on 0.62
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+##### END LINE 5 exit 0 2026-12-22T23:52:10Z
+##### LINE 6/14 2026-12-22T23:52:10Z: git checkout -q -f 1fc21c4e9 && echo "== 1fc21c4e9 $(git log -1 --format=%s | cut -c1-80)" && node tools/build.js > /dev/null && node tools/_arch_check.js --only=twinBush
+== 1fc21c4e9 hp-test-3: merge a0-slope-1 (535b4692c)
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Twin bush hauler: flies the DRAWN tail
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+           role targets (measured/declared): payload 206.4/350 · TORun 81.0/500 · VCruise 42.9/42
+  ok     Twin bush hauler: no NaN in flight
+  ok     Twin bush hauler: the circuit completes
+  ok     Twin bush hauler: full stop inside 700 s
+           7.3 s  rotate-pull  the nose will not come up at 25.3 m/s on the stop - full back stick
+           217.4 s  flap-limited  the elevator cannot hold flap 1.00 — landing on 0.75
+           217.7 s  flap-limited  the elevator cannot hold flap 0.94 — landing on 0.69
+           218 s  flap-limited  the elevator cannot hold flap 0.87 — landing on 0.62
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+##### END LINE 6 exit 0 2026-12-22T23:53:20Z
+##### LINE 7/14 2026-12-22T23:53:20Z: git checkout -q -f 13096de6a && echo "== 13096de6a $(git log -1 --format=%s | cut -c1-80)" && node tools/build.js > /dev/null && node tools/_arch_check.js --only=twinBush
+== 13096de6a hp-test-3: merge a0-remote-gpu-2 (7da6c778c)
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Twin bush hauler: flies the DRAWN tail
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+           role targets (measured/declared): payload 206.4/350 · TORun 81.0/500 · VCruise 42.9/42
+  ok     Twin bush hauler: no NaN in flight
+  ok     Twin bush hauler: the circuit completes
+  ok     Twin bush hauler: full stop inside 700 s
+           7.3 s  rotate-pull  the nose will not come up at 25.3 m/s on the stop - full back stick
+           217.4 s  flap-limited  the elevator cannot hold flap 1.00 — landing on 0.75
+           217.7 s  flap-limited  the elevator cannot hold flap 0.94 — landing on 0.69
+           218 s  flap-limited  the elevator cannot hold flap 0.87 — landing on 0.62
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+##### END LINE 7 exit 0 2026-12-22T23:54:27Z
+##### LINE 8/14 2026-12-22T23:54:27Z: git checkout -q -f 612192425 && echo "== 612192425 $(git log -1 --format=%s | cut -c1-80)" && node tools/build.js > /dev/null && node tools/_arch_check.js --only=twinBush
+== 612192425 hp-test-3: merge width-1-3 (fe7c6c7bc, STOL record re-taken)
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Twin bush hauler: flies the DRAWN tail
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+           role targets (measured/declared): payload 206.4/350 · TORun 81.0/500 · VCruise 42.9/42

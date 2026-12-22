@@ -1,7 +1,61 @@
 RUNNING a0-bisect-twin: ARCHETYPES twinBush card per commit (the first-parent chain of claude/a0-hp-test-3b, oldest first), then FREIGHT on 13096de6a and 612192425; each commit built locally (never committed)
 verdict per commit = FAIL if any card row is FAIL, else PASS; the rows below are the card's own lines word for word
 
-8dec759d6  Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off  RUNNING
+8dec759d6  Merge claude/ready/engtorque-wrap-1 0b183eefd (GATE ENGTORQUE sums the hands-off  PASS
+    Twin bush hauler: flies the DRAWN tail
+    ok     Twin bush hauler: clamp did not bite the declared span
+    ok     Twin bush hauler: clamp did not bite the declared chord
+    ok     Twin bush hauler: the shakedown clears it for a circuit
+    ok     Twin bush hauler: no NaN in flight
+    ok     Twin bush hauler: the circuit completes
+    ok     Twin bush hauler: full stop inside 700 s
+    GATE ARCHETYPES: PASS
+c3c35c5d2  hp-test-3: merge the hp-test gate tree (73ecdd7c5)  PASS
+    Twin bush hauler: flies the DRAWN tail
+    ok     Twin bush hauler: clamp did not bite the declared span
+    ok     Twin bush hauler: clamp did not bite the declared chord
+    ok     Twin bush hauler: the shakedown clears it for a circuit
+    ok     Twin bush hauler: no NaN in flight
+    ok     Twin bush hauler: the circuit completes
+    ok     Twin bush hauler: full stop inside 700 s
+    GATE ARCHETYPES: PASS
+d5989519e  hp-test-3: merge perf-aerostep-3 (2e118528d)  PASS
+    Twin bush hauler: flies the DRAWN tail
+    ok     Twin bush hauler: clamp did not bite the declared span
+    ok     Twin bush hauler: clamp did not bite the declared chord
+    ok     Twin bush hauler: the shakedown clears it for a circuit
+    ok     Twin bush hauler: no NaN in flight
+    ok     Twin bush hauler: the circuit completes
+    ok     Twin bush hauler: full stop inside 700 s
+    GATE ARCHETYPES: PASS
+653ea66fc  hp-test-3: merge a0-skis-1 (7972210de, WS-247)  PASS
+    Twin bush hauler: flies the DRAWN tail
+    ok     Twin bush hauler: clamp did not bite the declared span
+    ok     Twin bush hauler: clamp did not bite the declared chord
+    ok     Twin bush hauler: the shakedown clears it for a circuit
+    ok     Twin bush hauler: no NaN in flight
+    ok     Twin bush hauler: the circuit completes
+    ok     Twin bush hauler: full stop inside 700 s
+    GATE ARCHETYPES: PASS
+1fc21c4e9  hp-test-3: merge a0-slope-1 (535b4692c)  PASS
+    Twin bush hauler: flies the DRAWN tail
+    ok     Twin bush hauler: clamp did not bite the declared span
+    ok     Twin bush hauler: clamp did not bite the declared chord
+    ok     Twin bush hauler: the shakedown clears it for a circuit
+    ok     Twin bush hauler: no NaN in flight
+    ok     Twin bush hauler: the circuit completes
+    ok     Twin bush hauler: full stop inside 700 s
+    GATE ARCHETYPES: PASS
+13096de6a  hp-test-3: merge a0-remote-gpu-2 (7da6c778c)  PASS
+    Twin bush hauler: flies the DRAWN tail
+    ok     Twin bush hauler: clamp did not bite the declared span
+    ok     Twin bush hauler: clamp did not bite the declared chord
+    ok     Twin bush hauler: the shakedown clears it for a circuit
+    ok     Twin bush hauler: no NaN in flight
+    ok     Twin bush hauler: the circuit completes
+    ok     Twin bush hauler: full stop inside 700 s
+    GATE ARCHETYPES: PASS
+612192425  hp-test-3: merge width-1-3 (fe7c6c7bc, STOL record re-taken)  RUNNING
     Twin bush hauler: flies the DRAWN tail
     ok     Twin bush hauler: clamp did not bite the declared span
     ok     Twin bush hauler: clamp did not bite the declared chord
