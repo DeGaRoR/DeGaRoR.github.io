@@ -1,0 +1,27 @@
+# JOB a0-hp3-2: ref=579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT: no build step); each line is one command, run from flyDiy/, in this order
+git fetch -q origin master:refs/remotes/origin/master   # FIRST: a fresh origin/master for COMMITHYGIENE
+test "$(git rev-parse HEAD)" = "579fb232f62113cce0a2ee6207a11171e43aea23" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }   # FIRST, and after every restart: on WRONG HEAD stop the job
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PACKINPUTS,COOKWAIT,CUTFOLD,STAND,ENGID,PACE,LIVERYTEXT,FLOWNBAKE,LIFE,CARDDRAG,CARS,NAVAID,COWL,HYPOT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGSPLIT,STARTER,SAVE,HANGAR,FLIGHTREC,SNAPSHOTS,LIVERYSTROKE,EDBUGS,AERO,SKIN,HYDRO,DERELICT,SETTLE,PROGRAMS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGSMITH,WEATHERPLAN,DRYHULL,WINGSTRUCT,TREES,KNIFE,STORYPACK,IDLEPROP,VEHICLE,SITE,CITYCOOK,HONEST,HULLWARM,EVENWAIT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FOG,CHARS,RAYINDEX,VIEW,PATCHFAR,PROJECTS,ENERGY,GRASSSIDES,ASSETS,LIVERY,CREWSYM,WINGROWS,HUB,CREWSEATS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SUBSTEP,TANKBAYS,DMGLOOK,SAILPLANE,CONTRACTS,PHONEBENCH,TOWNKIT,LIVERYFRAME,WATERRAMP,COVER,GREENGRASS,DMGSCUFF,CABINLAMP,LIVERYSET
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ONEWAYLAND,DMGFABRIC,SIMWORKER,DMGINTEGRITY,DESIGNSIM,WILGAGEAR,DMGFPS,MICRO,COOL,REALBAND,STICKERFIT,STABILATOR,DMGDAMP,PREMRASTER
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGFALL,ROLLSND,PROCURE,TANKMOUNT,ENGINELESS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,FMIST,LIGHT,ROLLANIM,NACLAG,CLOCKBAKE,DMGHEAL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMDIVERGE,PATCHWORKER,FRAMECOST
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,GLIDE,TERRAINMATCH,DMGNOSE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCLUSTERS,PLAN,LINEUP,STOL
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGSCAR,RADIALDIV,ALTIPORT,TAXICLEAR
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RETRACT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RECDIVERGE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTPAGE
