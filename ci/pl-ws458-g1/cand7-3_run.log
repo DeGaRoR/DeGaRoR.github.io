@@ -1,0 +1,887 @@
+===== 2026-12-21T15:30:14Z START (flyDiy/ of 28eb53644): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FMIST,ATMO,SHADOWSKY,GFXLOOK,PROGRAMS,FRAMECOST
+[run_gates] 0/6 jobs done · running FRAMECOST 30 s
+[run_gates] 0/6 jobs done · running FRAMECOST 60 s
+[run_gates] 0/6 jobs done · running FRAMECOST 90 s
+[run_gates] 0/6 jobs done · running FRAMECOST 120 s
+[run_gates] 0/6 jobs done · running FRAMECOST 150 s
+[run_gates] 0/6 jobs done · running FRAMECOST 180 s
+[run_gates] 0/6 jobs done · running FRAMECOST 210 s
+[run_gates] 0/6 jobs done · running FRAMECOST 240 s
+[run_gates] 0/6 jobs done · running FRAMECOST 270 s
+=== ATMO ===
+1. transmittance against numpy
+  ok   cell (0,0) r 6360.006 mu 0.9798: 0.9364 0.8628 0.7567 vs 0.9364 0.8628 0.7567 (0.000 %)
+  ok   cell (64,0) r 6360.006 mu 0.2497: 0.7761 0.5675 0.3407 vs 0.7761 0.5675 0.3407 (0.000 %)
+  ok   cell (128,0) r 6360.006 mu 0.1129: 0.5905 0.3128 0.1058 vs 0.5905 0.3128 0.1058 (0.000 %)
+  ok   cell (200,0) r 6360.006 mu 0.0381: 0.3137 0.0857 7.08e-3 vs 0.3137 0.0857 7.08e-3 (0.000 %)
+  ok   cell (255,0) r 6360.006 mu -0.0011: 0.0628 5.37e-3 2.56e-5 vs 0.0628 5.37e-3 2.56e-5 (0.000 %)
+  ok   cell (0,32) r 6385.937 mu 0.9582: 0.9937 0.9828 0.9887 vs 0.9937 0.9828 0.9887 (0.000 %)
+  ok   cell (128,32) r 6385.937 mu 0.0134: 0.8369 0.6138 0.7447 vs 0.8369 0.6138 0.7447 (0.000 %)
+  ok   cell (255,32) r 6385.937 mu -0.0897: 7.16e-3 7.14e-5 2.59e-9 vs 7.16e-3 7.14e-5 2.59e-9 (0.000 %)
+  ok   cell (0,63) r 6458.455 mu 0.2593: 1.0000 1.0000 1.0000 vs 1.0000 1.0000 1.0000 (0.000 %)
+  ok   cell (128,63) r 6458.455 mu -0.0864: 0.9997 0.9993 0.9983 vs 0.9997 0.9993 0.9983 (0.000 %)
+  ok   cell (255,63) r 6458.455 mu -0.1736: 9.28e-3 9.27e-5 4.63e-9 vs 9.28e-3 9.27e-5 4.63e-9 (0.000 %)
+  ok   cell (192,8) r 6361.778 mu 0.0224: 0.3533 0.0919 7.26e-3 vs 0.3533 0.0919 7.26e-3 (0.000 %)
+  ok   cell (40,16) r 6366.695 mu 0.2855: 0.9026 0.7728 0.6707 vs 0.9026 0.7728 0.6707 (0.000 %)
+  ok   sun at 90 deg: 0.9365 0.8629 0.7569 vs numpy 0.9377 0.8655 0.7610 (0.55 %, through the LUT)
+  ok   sun at 58.4 deg: 0.9273 0.8441 0.7259 vs numpy 0.9273 0.8440 0.7258 (0.01 %, through the LUT)
+  ok   sun at 33.4 deg: 0.8901 0.7699 0.6098 vs numpy 0.8900 0.7698 0.6097 (0.02 %, through the LUT)
+  ok   sun at 10.6 deg: 0.7129 0.4706 0.2369 vs numpy 0.7128 0.4704 0.2368 (0.06 %, through the LUT)
+  ok   sun at 5 deg: 0.5207 0.2393 0.0614 vs numpy 0.5205 0.2392 0.0613 (0.13 %, through the LUT)
+  ok   sun at 2 deg: 0.2961 0.0765 5.57e-3 vs numpy 0.2958 0.0764 5.55e-3 (0.39 %, through the LUT)
+  ok   sun at 0.5 deg: 0.1281 0.0168 2.37e-4 vs numpy 0.1278 0.0168 2.33e-4 (1.39 %, through the LUT, 5 % on the horizon row)
+  ok   sun at 0 deg: 0.0699 6.34e-3 3.53e-5 vs numpy 0.0697 6.29e-3 3.44e-5 (2.60 %, through the LUT, 5 % on the horizon row)
+2. single scatter along rays (multi-scatter off)
+  ok   16 rays within 3 % of numpy (worst 0.176 %)
+3. physical sanity
+  ok   zenith transmittance is red > green > blue and high: 0.9365 0.8629 0.7569
+  ok   a 2 deg sun path is red (R/B 53.1)
+  ok   the noon zenith is blue: 6.27e-3 0.0132 0.0307
+  ok   the noon horizon is brighter and whiter than the zenith: 0.0422 0.0640 0.0818
+  ok   the sky irradiance at noon is a tenth-ish of the sun on the ground: 7.9 %
+  ok   civil dusk is 9.8 stops under noon (7..12)
+  ok   astronomical night is dark: 2.75e-9
+  ok   multi-scatter is blue and bounded: 0.0178 0.0230 0.0337
+  ok   every LUT texel is finite
+  ok   turbidity 10 dims a low sun against 2.5: 0.264 vs 0.505
+4. the calibration
+  ok   sky_light calibrates
+  ok   alps 33.4 deg: sun x exposure = 2.576 vs the row's 2.8 x 0.92 = 2.576
+  ok   sunset 10.6 deg: sun x exposure = 3.127 vs the row's 2.75 x 1.12 = 3.080 (12 %)
+  ok   the 10.6 deg key is the sunset row's orange: 1.0000 0.6600 0.3323 (ffa652 = 1 0.65 0.32)
+  ok   the alps hemisphere 0.274 is reproduced
+  ok   the exposure schedule is monotone in elevation and 0 stops at 33 deg and above
+  ok   astronomical night opens 12..18 stops (NIGHT-BRIGHT, the user 4 Nov; was 12..16): 17.75
+5. the sources
+  ok   the dome is tone-mapped and encoded by three's own chunks
+  ok   the ground under the sky takes the multiple scattering at the sun's true cosine (a night ground is dark)
+  ok   the atmosphere overrides exactly the five fog/tonemapping chunks, in install(): SC.fog_pars_vertex SC.fog_vertex SC.fog_pars_fragment SC.fog_fragment SC.tonemapping_fragment
+  ok   the aerial perspective is spliced at the HEAD of tonemapping_fragment (before the tone map, in linear radiance)
+  ok   the aerial perspective is gated on the flag (it needs a sky to be under)
+  ok   the legacy display-space fog is GONE - no second path through the fog chunks
+  ok   fog_fragment is emptied rather than replaced
+  ok   mistApply runs OUTSIDE the flag (a room is a medium with no sky): the AP block closes before it
+  ok   the prototype hook is an accessor: every material's own hook comes back wrapped in inject (G432.2)
+  ok   a material's own hook runs after inject and the shader carries the atlas sampler
+  ok   a material with no hook of its own still takes the sampler
+  ok   the program cache key still tells one hook from another
+  ok   a hook copied from another material runs once and injects once
+  ok   the bare inject-only hook copied to another material stays one key (no atmo.inject+atmo.inject, one source linked twice)
+  ok   install() took the stand-in THREE
+  ok   the atmosphere's own programs are standalone (no hook of their own)
+  ok   the mist GLSL exists ONCE (the dome interpolates it, it does not carry a copy): 1
+  ok   the dome shader interpolates MIST_GLSL
+  ok   the field has a declared side: 256
+  ok   the field starts at x = AP_TILE: the columns BESIDE the clouds' tile, never over it
+  ok   the field sits in the tile's rows (y = AP_TILE_Y)
+  ok   the field fits the atlas's width
+  ok   the field fits the atlas's height
+  ok   the march is a function, not a sixth chunk
+  ok   mistODField lives INSIDE MIST_GLSL, so the dome and the cloud march inherit it
+  ok   mistApply takes the CLOSED FORM unless the march is asked for
+  ok   the step count is ZERO unless a field is baked AND relief is on - a missing field never takes the march
+  ok   uMist carries F2's three extra lanes
+  ok   every uApAtlas declaration is guarded, so a shader carrying both blocks declares it once (2 declarations, 2 guards)
+  ok   the dome binds the atlas it now samples
+  ok   the field dies with height (the boundary layer): the mist POOLS instead of draping over every shoulder
+  ok   render_world.js injects the aerial-perspective sampler in its own hooks (8 of 8)
+  ok   render_premises.js injects the aerial-perspective sampler in its own hooks (2 of 2)
+  ok   props.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   lot_tex.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   site_ground.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   trees.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   cabin.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   aeroskin.js injects the aerial-perspective sampler in its own hooks (2 of 2)
+  ok   the glass pane (an additive pass) takes no aerial perspective
+  ok   the world's fog is a sentinel under the atmosphere (USE_FOG on, the walls gone)
+  ok   the world sets the flag, the shed clears it
+  ok   render_world takes the atmosphere and applies the day through sky_light
+  ok   the exposure goes through light_rig's schedule and GFX.setExposure (a base, never read back)
+  ok   sky_light never compounds an exposure
+  ok   the T2.8 day draws its own 48 km: k 3.33 (3.33 = the pick of the user)
+  ok   a hazier day draws hazier: T4 4.47, T10 7.62
+  ok   humid air draws hazier (the column visibility of the day falls with rh): rh 0.95 8.12
+  ok   the dial: gain 1.5 is the ~5x summer (4.99)
+  ok   apK(1) on a rig forces the old picture
+  ok   apK('auto') gives it back to the weather
+  ok   seeT (the far plane, the quadrant cull, the visibility on the panel) sees the air the shader draws
+  ok   the splice takes the scaled haze
+  ok   the clouds take the same scale
+  ok   all three cloud passes wire uApK (an unwired uniform reads 0: no haze at all)
+  ok   the runway lights dim through the same air
+  ok   no reader left on the unscaled atlas
+9. NIGHT-SUN: the light seen
+  ok   the sun's light is whole down to -12 deg and none from -18 (the astronomical twilight), monotone: -15 deg 0.500
+  ok   the model's tail at -19.7 deg IS a red residual on the horizon (exposed 0.0038, red / blue 64): what the weight is for
+  ok   x the twilight's weight the sun adds nothing to the night sky at -19.7 deg
+  ok   the weight halves it at -15 deg and leaves the dusk alone (-9 deg: 0.501 as it was)
+  ok   skyIrradiance(.., E): 1 is the old number to the bit, the night's weight gives 0
+  ok   the hemisphere takes the sun's sky light through the twilight
+  ok   with no sun and no moon in the sky the floor keeps the night's own colour (a black hemisphere lit nothing)
+  ok   the mist's colour and the probe's cap take it
+  ok   the clouds' ambient and the veil take it
+  ok   the sky-view and the aerial-perspective tables take the sun's illuminance from the same weight (uESun, both passes wired)
+  ok   a disc is whole a radius over the horizon, half on it, gone a radius under; from 2 km the horizon dips 1.44 deg and the disc with it
+  ok   the dome draws each disc and its corona x the light seen (no ramp of its own through the horizon)
+  ok   the probe's dome holds the discs the EYE sees (its scene has no terrain) and re-bakes when the answer moves
+  ok   the screen's dome leaves its discs to the terrain drawn over them; the probe's takes the terrain's share
+  ok   the moon's key goes through the horizon on the sun's ramp (no moonlight from under it, no cut)
+  ok   the moon's key falls through the horizon and is 0 under -1.5 deg: 2.58e-7 > 5.47e-8 > 1.67e-8 > 0.00e+0
+  ok   the eye's terrain share and the glitter path's are walked for the moon too, the path x the disc over the water's horizon
+  ok   a key light under the water's horizon draws no glitter path (it answered 1: "nothing to hide")
+  ok   the water's direct highlight takes the key's visibility at every hour (the directional loop only: a lamp keeps 1)
+  ok   the flare takes the disc's share over the eye's horizon
+  ok   at night the sea reflects the moon's disc once, by its direct highlight: the probe's lookup round the moon is held to the sky's, never raised (0 by day: the branch is not taken)
+  ok   the night sea's sheen is at the user's pick (k 0.02 since 6 Dec, WS-191, far water at half), fading over 150 m to 1.5 km from the eye
+  ok   the probe's moon is at the moonlight's own level and colour (the user's pick); ?nightsun=0 keeps the dome's own disc
+  ok   the aurora is in the water's planar mirror: a second sphere of the SAME program (no added shader), in the mirror's sky pass for the one draw
+  ok   the mist's forward peak is the key light's and goes with its disc (by day: the sun's, x 1)
+121 checks, 0 failed
+GATE ATMO: PASS
+=== FMIST ===
+1. off is identical
+  ok   the mist GLSL off carries no pocket code
+  ok   the mist GLSL off declares the 7 lanes it always did
+  ok   the lanes array off is 28 floats (28)
+  ok   atmo.js: every pocket switch is a ternary whose off arm is what was there (4 sites)
+  ok   clouds.js: every pocket switch is a ternary whose off arm is what was there (13 sites)
+2. on
+  ok   ?fmist=ac turns both techniques on
+  ok   the density and the veil live inside MIST_GLSL, 13 lanes
+  ok   the lanes array on is 52 floats
+  ok   an unknown ?fmist value is off
+3. the map (Jolene)
+  ok   two bakes are bit-identical
+  ok   the map in steps is the one-task map bit for bit, map and contours (4593 yields: every row of every pass)
+  ok   every texel finite, the weights in [0, 1]
+  ok   the open sea holds no pool (mean 0.000 - the sea fog is the F2 layer's)
+  ok   the hollows hold the pool, the ridges do not (floor 0.390, ridge 0.000)
+  info the 512^2 bake took 680 ms in node (pool mean 0.054, wisp mean 0.047)
+4. the law
+  ok   dry air (rh 0.5): no pocket of any kind
+  ok   the pool burns off with the lagged sun (1.00 > 0.70 > 0.40 > 0.00)
+  ok   a wind that takes the F2 layer takes the pool
+  ok   the wisps fade with the hours since rain (1.000 > 0.687 > 0.368 > 0.050 > 0.000)
+  ok   the first sun on a wet forest still steams (the burn takes the wisps by half)
+  ok   the cloud on the slopes needs a low base and a covered sky
+  ok   an overcast night keeps the ground warm: little radiation fog under it
+  ok   a dry, breezy day long after rain: no pool, no wisps
+5. the GRAPHICS row
+  ok   the row exists: a free reload row, ON by default (the user 10 Nov; the veil is compiled in at the start)
+  ok   no preset names it: the desktop presets stay frozen (GATE GFX), the player turns it on (0 preset keys)
+  ok   it sits in the sky group
+  ok   the stored choice on a cloud preset compiles the cloud-pass march alone (the user 21 Nov; the cards stay behind ?fmist=)
+  ok   nothing stored, no flag: ON - the cloud-pass march (the user 10 Nov: on by default; 21 Nov: the cloud pass)
+  ok   a cloudless preset (laptop): ON - the veil alone (no cloud pass to ride)
+  ok   the clouds stored off: the veil alone
+  ok   the six presets and their clouds rows read (laptop off, potato half, retro half, current half, gamer half, ultra full)
+  ok   a first visit on laptop (clouds off) takes method c (?gfx= c, the welcome c)
+  ok   a first visit on potato (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on retro (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on current (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on gamer (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on ultra (clouds full) takes method a (?gfx= a, the welcome a)
+  ok   the row stored off: off
+37 of 37 checks
+GATE FMIST: PASS
+=== PROGRAMS ===
+GATE PROGRAMS
+  ok   1 the first frame links nothing the compile step did not (22 programs warmed)
+  ok   1 CONTROL: the old warm-up (RGBA packing, per side, no lights) leaves the shadow pass its own programs to link  (8 depth programs on the first frame)
+  ok   1 a point light's shadow (distance programs) is warmed too
+  ok   1 a caster switched off by distance (userData.mayCast) has its depth program warmed: its shadow coming on links nothing (0; CONTROL without the flag: 1)
+  ok   1 the warm-up's stand-ins leave the casters where they are (11 stand-ins; none of the casters' listeners fired)
+  ok   2 two boots key the same programs  (22 programs)
+  ok   2 two boots link the same sources  (22 links)
+  ok   2 no program key or source carries a uuid
+  ok   2 no customProgramCacheKey in src/viewer reads a uuid, an id, a clock or a counter
+  ok   3 the rock map's sprite bake and map link each program once  (3 links, 3 distinct)
+  ok   3 a recentre of the rock map re-links nothing  (0 links)
+  ok   3 a kept PMREMGenerator bakes again on no link; a new one after a dispose links again (three's rule the kept one avoids)  (2 / 0 / 2 links)
+  ok   3 bakeHangarEnv keeps its generators (envGen), none made or disposed per bake
+  ok   4 aa_resolve, post_fx and clouds publish warmList()
+  ok   4 the roll-out's compile step warms the depth variants in the lit scene and every listed pass
+  ok   4 the shed's boot compile warms its depth variants and the passes (compileDepthVariants(hangarScene))
+  ok   4 PMREM warms before the placeholder draw; room and shadow programs warm before the cube bake
+  ok   4 probeLightPadding is found beside probeCompileDress (the dress calls it)
+  ok   4 probe compile uses cube visibility/layers and restores every field even on failure
+  ok   4 nothing else in src/viewer declares PROG_WARM
+  ok   4 shader_warm.js ships before app.js
+  ok   5 pattern overlay rebuilds retain their warmed programs  (3 / 3 / 3 / 3)
+  ok   5 the phone's bare field (WS-391) asks for no ribbon and links nothing  (0 links)
+  ok   5 control: releasing every pattern holder makes the same programs link again  (3)
+  ok   6a every gl.linkProgram has a row, numbered as the recorder numbers its link events  (11 rows, 11 links)
+  ok   6a every row is a three.js program (type, name, key) and every live three.js program has its row  (11 live programs)
+  ok   6a a row's fingerprint and sizes are those of the very source its link compiled
+  ok   6b the inline form (userData.progOwner in the constructor) and PROGRAMS.own() both name the material's programs
+  ok   6b a clone is its source's (Material.copy carries userData)
+  ok   6b a material with two owners gives its program both
+  ok   6b two materials on ONE program: both owners, and the census counts 2 holders under 2 names (three writes the first one's name into the source)  (crate / barrel)
+  ok   6b an undeclared material's programs are UNOWNED, and counted  (1 unowned: MeshPhongMaterial)
+  ok   6b the shadow pass's depth programs are owned by the casters they are warmed for  (4 depth programs: shadow pass / depth <- town / houses / walls)
+  ok   6a each row says how it was made (compile) and into which target
+  ok   6a the variant is readable: the #defines of three's prefix  (HAS_NORMAL SHADOWMAP_TYPE_PCF STANDARD USE_FOG USE_REVERSED_DEPTH_BUFFER USE_SHADOWMAP ... (11))
+  ok   6a the variant carries the body's axes too: light and shadow counts, tone mapping, output transfer, OPAQUE  (LIGHTS=1.0.0.1 SHADOWS=1.0.0 TONE=ACESFilmic OUT=sRGB OPAQUE)
+  ok   6a every lit program has its light counts; a depth program (drawn into a shadow map) has no tone mapping; every text was read when the table was asked  (11 texts read)
+  ok   6a the log has one prog event a program (owner, fingerprint, step) joined to its link event by number
+  ok   6f the first frame links nothing more; each program it draws with has its first draw logged, none before it was ready  (9 drawn of 11)
+  ok   6c declared or not: the same program keys and the same sources (the owner is in neither)  (11 programs)
+  ok   6c no owner string in any key or source
+  ok   6d a program first made by a frame is LATE: made in a render, owned, with the object that drew it  (render world/pier/lamp)
+  ok   6d a late program nobody declared is unowned, and the row still says which object drew it  (world/pier/stray)
+  ok   6d a depth program the warm-up missed is named as the shadow pass's (made in the shadow pass)  (0 late depth)
+  ok   6e a link the driver finishes after 3 polls: last seen pending and first seen ready are the times three asked  (1030 / 1040)
+  ok   6e with the registry the context is asked exactly what it is asked without it (no status poll, no getError added)  ({"linkProgram":7,"getProgramParameter":28,"poll":28})
+  ok   6e a progready event a program: ms since its link, the last pending time, how it was seen
+  ok   6e awaiting(t): the programs submitted and not yet seen ready at t
+  ok   6f a program a draw WAITED on is flagged with the ms, its readiness ended by that status query, and the recorder's linkwait event names it  (9 held draws, 40 ms each)
+  ok   6h a program's FIRST USE has its cost: from three's first status query of it to the switch (here the 40 ms its link held the draw)  (9 first uses, 40 ms)
+  ok   6h the frame's new GPU data is an event: the buffers created, their ms and KB (the calls themselves unchanged)  ({"at":"loop","tex":[2,0,0.5,0],"buf":[4,8,1],"sub":[0,0],"mip":[0,0],"geo":0,"texNew":0})
+  ok   6h the next frame, which makes nothing new, logs no program and no GPU-data event
+  ok   6i ?recup=1 wraps the three needsUpdate setters (BufferAttribute, InterleavedBuffer, Texture)  ([true,true,true])
+  ok   6i the scenes kept for the naming are the 64 drawn most RECENTLY (70 bakes kept alive, then two more: the last drawn first, the oldest bake dropped)  (64 kept)
+  ok   6i the wrapped setters still do three's own work (the versions move as before)  (96 / 96)
+  ok   6i an attribute rewritten every frame: its mesh, its material's owner, every frame, its bytes, its content CHANGED  ({"kind":"attr","what":"position","owner":"terrain / island ground / splat","at":"world/wing","name":null,"site":"Object.run@_progid_check.js:234 < Object.<anonymous>@_program_check.js:279","dim":"24 x 3 Float32","marks":96,"frames":96,"per100":100,"KB":0,"MB":0,"sampled":2,"unchanged":0})
+  ok   6i a table texture marked every frame with the same bytes: named by the material that holds it, and flagged UNCHANGED  ({"kind":"tex","what":"userData table","owner":"town / houses / roofs","at":"world/town/roof","name":null,"site":"Object.run@_progid_check.js:234 < Object.<anonymous>@_program_check.js:279","dim":"64x64 data","marks":96,"frames":96,"per100":100,"KB":16,"MB":1.5,"sampled":2,"unchanged":2})
+  ok   6i an attribute marked once is counted once  (1)
+  ok   6i an object marked three times a frame is three marks and ONE upload a frame (its bytes once)  (288 marks, 96 frames, 1.5 MB)
+  ok   6i an object no scene holds still says who marked it (the caller of the setter, at its first mark) and what it is  (Object.run@_progid_check.js:235 < Object.<anonymous>@_program_check.js:279 | 64x64 data | 24 x 3 Float32)
+  ok   6i the GL's own count: the attribute three re-uploads every frame has its row by its ARRAY - made once then updated in place, every frame, its owner, and the game's function that asked for the render  ({"kind":"buf","call":"bufferData+bufferSubData","what":"position","owner":"terrain / island ground / splat","at":"world/wing","site":"Object.run@_progid_check.js:228 < Object.<anonymous>@_program_check.js:279","dim":"Float32Array 72","calls":97,"frames":96,"per100":100,"KB":0,"MB":0})
+  ok   6i a raw GL upload (no three object, no setter) has its row too: its calls, its bytes, and who called  ({"kind":"buf","call":"bufferSubData","what":null,"owner":null,"at":"not in a drawn scene","site":"Object.run@_progid_check.js:236 < Object.<anonymous>@_program_check.js:279","dim":"Float32Array 1000","calls":96,"frames":96,"per100":100,"KB":4,"MB":0.4})
+  ok   6i the GL table says how much of its bytes a drawn scene could name  (0 of 2.4 MB, 8 rows named)
+  ok   6i the table says how many frames it covers and how much of the bytes it could name  (96 frames, 1.5 of 5 MB)
+  ok   6i ?recup=1 never walks a scene during the frames
+  ok   6i ?recup=2: an object gone from the scene before the table is asked keeps the owner a walk gave it, in both tables  (terrain / island ground / splat @world/shortlived)
+  ok   6i ... and each walk is an event with its ms (the diagnostic's own spike, named as such by the ledger)  (2 walks)
+  ok   6i without the switch the setters are three's own and no table exists
+  ok   6i the saved log carries the table (null without the switch)
+  ok   6a three point lights that cast nothing read LIGHTS=1.3.0.0 / SHADOWS=1.0.0 (the text indexes pointLightShadows[ 2 ] in its unrolled loop: that is not a count)  (LIGHTS=1.3.0.0 SHADOWS=1.0.0 TONE=ACESFilmic OUT=sRGB OPAQUE)
+  ok   6j a frame whose work reached 50 ms logs its laps once (the frame's start, then each lap's slot in order); the shorter frames log none  (1 events, 4 laps)
+  ok   6j each lap carries the time it ended: the mirror's window is [start, +30], the render's the 31 ms after it  (30 / 31)
+  ok   6j ?reclaps=4: one short frame in four is kept for the steady census - the log's `laps` table, [work, then the laps] a row; no event, nothing allocated in the frame  (3 of 12 frames)
+  ok   6j by default the census keeps one frame in 256 (none of three)
+  ok   6g ?progid=0 leaves the page unhooked: the same links, keys and program switches on, off and lite  (11 links, 2000 switches)
+  ok   6g the registry's own cost: the hash of both sources a link, an owner look-up a compile that made programs  (0.081 ms a program (62 KB of GLSL, 1.3 ns a char); 2 owner look-ups; warm + 200 frames: on 56 ms, off 67 ms, lite 59 ms)
+  ok   6g ?progid=lite: no source hash, no defines; the sizes and the owners stay
+  ok   7 the scan finds the game's material sites (src/ and the shipped generators)  (388 sites in 92 files)
+  ok   7 every material site declares its owner (userData.progOwner, MATLIB's owner argument, or a declaration just after)  (379 declared, 9 tagged)
+  ok   7 every owner reads feature / system / variant, its feature one of the table's (24)
+  ok   7 the sites declared by a tag (a comment: the owner is set where the scanner cannot follow) stay few, and are listed  (viewer/flown_bake.js:851, viewer/flown_bake.js:852, viewer/hangar.js:1786, viewer/parked.js:1423, viewer/parked.js:1424, viewer/shader_warm.js:94, viewer/shader_warm.js:94, viewer/workshop.js:131, tools/_hangar_gen.js:305)
+  ok   7 no file puts progOwner into a cache key, a material name or a shader
+  ok   9a the scan finds the game's Worker sites (src/ and the shipped tools)  (11 sites in 10 files)
+  ok   9a every Worker is made with a name (new Worker(url, { name: 'feature / system / what' }))  (garage / bench / checks and the performance sheet | terrain / flown ground / bake | town / houses / texture array pack | town / houses / builder | ui / map / paper edge | fleet / parked aircraft / decimate | terrain / rock bias / island bake | terrain / rock ring / chunks | terrain / rock ring / map tiles  | aircraft / flight physics / sim host | garage / readouts / energy and balance)
+  ok   9a every worker's name begins with one of the table's features
+  ok   9b the page's Worker is wrapped, on the same prototype
+  ok   9b new Worker() gives the page's own worker object, made with the very arguments of the site (one argument stays one)
+  ok   9b a message is passed on untouched: the same object, the same transfer list, the same return
+  ok   9b the site's handler is still its own: read back as set, called once a reply with the worker as this, its return kept
+  ok   9b terminate() reaches the worker each time it is called
+  ok   9b the header lists the workers by name (a site without a name reads UNNAMED), without the buckets  (town / houses / builder | UNNAMED)
+  ok   9b a worker's row: made, first sent, last reply, ended; sent, received, the most requests out, the main thread's ms in its handler  ({"n":1,"name":"town / houses / builder","t":1000,"end":5100,"sent":2,"received":2,"handlerMs":20,"handlerMaxMs":20,"open":0,"maxOpen":2,"firstSent":1000,"lastReply":5000,"cut":false,"bucketMs":250})
+  ok   9b its traffic in 250 ms buckets: [bucket, sent, received, handler ms, still out]  ([4,2,0,0,2,6,0,1,20,1,20,0,1,0,0])
+  ok   9b a worker that never spoke has an empty row
+  ok   9b made and ended are events (ended once, however often terminate is called)
+  ok   9b a reply whose handler held the main thread 16 ms or more is an event, by the worker's name (the quick one is not)  ([[1600,"wkmsg",20,"town / houses / builder"]])
+  ok   9b a handler set to null is null on the worker
+  ok   9b ?recwk=0 leaves the page's Worker untouched, and the log says null
+  ok   9b ?rec=0 leaves the page's Worker untouched, and the log says null
+  ok   9c a step that ends with the reply of a worker it had a request out to: bound by that worker, by name  (it ended with a reply of town / houses / builder (a request out for 8 of its 8 s; replies are timed to 250 ms))
+  ok   9c a worker in constant traffic is at every step's end: it is listed, never named as the bound  (main thread busy 0 s of 4; no program awaited; network not recorded; workers: aircraft / flight physics / sim host (a request out 4 s, 16 replies, constant traffic))
+  ok   9c a step no worker was out for says so  (main thread busy 0 s of 3; no program awaited; network not recorded; no worker had a request out)
+  ok   9c the timeline has a lane a worker and the slow reply handler among the named tasks  (worker 01: town / houses / builder | worker 02: aircraft / flight physics / sim host)
+  ok   9c a log without the table still says "workers not recorded", and proves nothing
+  ok   10a without the switch: no table, no chain  (30 queries for 40 frames (the whole frame's, 3 frames in 4))
+  ok   10a without the switch a frame opens at most one query  (30)
+  ok   10b the chain never nests a query (each ends before the next begins)  (268 queries begun)
+  ok   10b one frame in 4 is timed pass by pass and its row is kept  (16 frames, labels: world | scene | hud | mirror | render | shadow | other | clouds march | scene pass | clouds overlay | aa resolve | post)
+  ok   10b each pass gets the GPU time spent between its boundaries (the mirror 6, the clouds' march 2, the scene pass 14 with the shadow maps' 3 apart, overlay 1.5, resolve 4, post 0.5)  (world 0.4, scene 0, hud 0, mirror 6, render 0, shadow 3, other 0.35, clouds march 2, scene pass 14, clouds overlay 1.5, aa resolve 4, post 0.5)
+  ok   10b the laps without a mark are their slot's (world 0.4, other 0.1 + 0.25, scene and hud 0); a slot that never had a segment is not a column  (world | scene | hud | mirror | render | shadow | other | clouds march | scene pass | clouds overlay | aa resolve | post)
+  ok   10b each segment keeps the draw calls of the render that returned in it
+  ok   10b the passes sum to the frame (31.75)  (31.75)
+  ok   10b the header counts them, and the whole-frame coverage does not drop (a pass frame's gpu is its sum)  ({"every":4,"frames":16,"lost":0,"disjoint":0,"segMax":14,"lostBy":[0,0,0,0,0,0,0]} coverage 0.95)
+  ok   10d tools/gpu_passes.js: the passes by median, the largest first, their sum beside the whole frame's  (scene pass 14, mirror 6, aa resolve 4, shadow 3, clouds march 2, clouds overlay 1.5, post 0.5, world 0.4, other 0.35, scene 0, hud 0, render 0)
+  ok   10d its text names the passes
+  ok   10c another module's timer on a pass frame spoils that frame (counted: lost, rogue), the chain is closed first  (lost 1, rogue 1, nested 0)
+  ok   10c no row of a spoiled frame is kept
+  ok   10c the lost frame says why (lostBy.foreign)  ({"segments":0,"noQuery":0,"open":0,"broken":0,"empty":0,"ring":0,"foreign":1})
+  ok   10e seventy renders under the post mark lose no frame (the shadow map's wrapper splits a segment only inside the scene pass and the unmarked laps)  (lost 0, kept 9, the most segments in a frame 14 of 128)
+  ok   10e those renders add no segment, and the cap is far above a frame's count  (14 of 128)
+  ok   10e the shadow maps of the scene pass keep their own segment (3), the mirror its 6, the post mark its seventy draws  (shadow 3, scene pass 14, post draws 70)
+  ok   10e a frame over the cap is dropped whole and counted under lostBy.segments  ({"segments":3,"noQuery":0,"open":0,"broken":0,"empty":0,"ring":0,"foreign":0})
+  ok   10 the switch is ?recgpu=pass[:N] and the chain's state exists only under it
+  ok   10 aa_resolve.js marks its six passes
+  ok   8a POLL-GAP: a program first seen ready with no poll in the 2 s before is an upper bound (sure part 0 s, ranked by it), a polled one keeps its pending time  ({"b1":{"n":1,"who":"test / blind / never polled","submit":1,"pendingUntil":null,"ready":101,"via":"poll","pendingS":100,"bound":true,"surePendingS":0,"blindS":100,"shareS":0,"crowd":null,"kb":2,"ctx":"compile","step":"garage:world","drawn":null,"waitMs":null},"b2":{"n":2,"who":"test / seen / polled","submit":1,"pendingUntil":5.7,"ready":5.8,"via":"poll","pendingS":4.8,"bound":false,"surePendingS":4.8,"blindS":0.1,"shareS":4.8,"crowd":0,"kb":2,"ctx":"compile","step":"garage:world","drawn":null,"waitMs":null}})
+  ok   8a ...its queue share counts only its sure part, and the text prints it "<=" with the reason
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+=== FRAMECOST ===
+GATE FRAMECOST
+  ok   S3 source: a side hangar is HOME's build - merged by material, its coarse rung and LOD (shedNodeAt), ~ the club shed's draws each
+  ok   S3 source: at most two side sheds, never HOME's twice
+  ok   S3 source: a shed is built again only when its place, dims, shell or dress change (nothing per frame)
+  ok   S3 source: nothing of it runs in the frame loop
+  ok   S3 source: no resident is drawn by the world's sheds (shut doors: premResidentsDrawn is FLEET-PROPS' to call)
+  ok   cub: the page booted, rolled out and rendered its views  (garage 190.0 s, roll-out 38.9 s, total 287.1 s wall; 571 programs; page errors 180)
+       memory after the roll-out (MiB, reported): {"heapUsed":913.8,"arrayBuffers":3367.7,"external":3435,"rss":4830.5}; at the end {"heapUsed":919.4,"arrayBuffers":3381.2,"external":3448.5,"rss":4831}
+  ok   cub: the aeroplane's shadow drawn in the craft-shadow window (G3110)  (craft 94 of 98 shadow draws a frame, map drawn every frame; fold {"from":79,"to":2,"verts":547842,"skip":{"depth":1,"written":43,"hidden":1,"alone":1}})
+       reads (reported): garage 1664 fetches 244.6 MiB, 260 images 55.5 MiB, canvas drawImage 701 / getImageData 645 (663.0 MiB); roll-out 0 fetches 0.0 MiB, 1 images 0.4 MiB, canvas drawImage 7 / getImageData 6 (7.6 MiB)
+       KTX2 (reported): ground packs 3 KTX2 (92 planes transcoded, 0 lent, 21.9 MiB) / 0 raw; fallbacks 0; target format 36492, 892 worker messages
+       crew (reported, AS6): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
+  ok   cub: both views measured (stand, taxi)  (taxi at 263.5 727.6 0.716 route 4.3 m off)
+  info cub stand: the aeroplane draws 154 main + 0 shadow + 0 other (1 skinned), 103 materials, 14 programs, 287 meshes
+  info cub taxi: the aeroplane draws 154 main + 0 shadow + 0 other (1 skinned), 103 materials, 14 programs, 287 meshes
+  ok   cub: the scene is the page's - Jolene, its premises composed with Metlakatla cut, the ground raster on  (world jolene, premises true, 212 mk_ entries cut, raster true, depth reversed)
+  ok   cub: graphics gamer, shadows full  ({"preset":"gamer","shadows":"full"})
+  ok   cub: the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)  ({"n":4,"big":4,"heldAfterRollout":0,"classWeights":false,"rederived":4,"heldAfterRestore":4,"heldAfterReupload":0})
+  ok   cub: no script, timer or frame of the page threw
+  ok   cub: no draw samples a texture attached to the framebuffer it draws into (a feedback loop: GL_INVALID_OPERATION, nothing drawn - G1532)  (0 feedback draws, first [])
+  ok   cessna: the page booted, rolled out and rendered its views  (garage 209.2 s, roll-out 61.6 s, total 290.8 s wall; 580 programs; page errors 144)
+       memory after the roll-out (MiB, reported): {"heapUsed":989.7,"arrayBuffers":3385.1,"external":3452.4,"rss":4958.2}; at the end {"heapUsed":996,"arrayBuffers":3399.1,"external":3466.4,"rss":4952.2}
+  ok   cessna: the aeroplane's shadow drawn in the craft-shadow window (G3110)  (craft 90 of 94 shadow draws a frame, map drawn every frame; fold {"from":87,"to":3,"verts":867858,"skip":{"depth":1,"written":41,"hidden":1}})
+       reads (reported): garage 1669 fetches 249.2 MiB, 257 images 55.4 MiB, canvas drawImage 712 / getImageData 649 (679.0 MiB); roll-out 0 fetches 0.0 MiB, 1 images 0.4 MiB, canvas drawImage 7 / getImageData 6 (7.5 MiB)
+       KTX2 (reported): ground packs 3 KTX2 (92 planes transcoded, 0 lent, 21.9 MiB) / 0 raw; fallbacks 0; target format 36492, 900 worker messages
+       crew (reported, AS6): 2 character(s) (ch20, ch22), 3 materials (3 on the budget set), 6 textures (6 KTX2, 0 images, 0 pending): 8.0 MiB on the GPU (ch20 2.7, ch22 5.3)
+  ok   cessna: both views measured (stand, taxi)  (taxi at 263.5 727.6 0.716 route 4 m off)
+  info cessna stand: the aeroplane draws 159 main + 0 shadow + 0 other (7 skinned), 106 materials, 15 programs, 316 meshes
+  info cessna taxi: the aeroplane draws 159 main + 0 shadow + 0 other (7 skinned), 106 materials, 15 programs, 316 meshes
+  ok   cessna: the scene is the page's - Jolene, its premises composed with Metlakatla cut, the ground raster on  (world jolene, premises true, 212 mk_ entries cut, raster true, depth reversed)
+  ok   cessna: graphics gamer, shadows full  ({"preset":"gamer","shadows":"full"})
+  ok   cessna: the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)  ({"n":4,"big":4,"heldAfterRollout":0,"classWeights":false,"rederived":4,"heldAfterRestore":4,"heldAfterReupload":0})
+  ok   cessna: no script, timer or frame of the page threw
+  ok   cessna: no draw samples a texture attached to the framebuffer it draws into (a feedback loop: GL_INVALID_OPERATION, nothing drawn - G1532)  (0 feedback draws, first [])
+  ok   SELF-TEST a_onBeforeRender_x100 turns the gate red  (14 counters: cb.onBeforeRender 4 -> 104)
+  ok   SELF-TEST b_uniformPerFrame_x1092 turns the gate red  (16 counters: bytes.uniforms 331806 -> 337878; gl.uniform1f 419.5 -> 470.5; gl.uniform3f 225.5 -> 257)
+  ok   SELF-TEST c_matrixAutoUpdate_x15902 turns the gate red  (14 counters: three.updateMatrix 4010 -> 4892)
+  ok   SELF-TEST d_foldUndone_x2 turns the gate red  (2 counters: draws 94 -> 206; draws.own 90 -> 206)
+  cub · stand · per frame: counter, baseline, now
+    stand/bytes.bufferSubData                         19072      15296  down
+    stand/bytes.texSubImage2D                        124992      69116  down
+    stand/bytes.uniforms                             414928     331806  down
+    stand/cb.onAfterRender                                2          2  
+    stand/cb.onBeforeRender                               4          4  
+    stand/draws.main                                   1034        846  down
+    stand/draws.other                                    17         17  
+    stand/draws.total                                  1097        886  down
+    stand/gl.bindTexture                                745        659  down
+    stand/gl.bindVertexArray                           1079        871  down
+    stand/gl.bufferSubData                               13         13  
+    stand/gl.calls                                   9033.5       7434  down
+    stand/gl.texSubImage2D                               71         47  down
+    stand/gl.uniform1f                                  498      419.5  down
+    stand/gl.uniform1fv                                  24         24  
+    stand/gl.uniform1i                                    2          2  
+    stand/gl.uniform2f                                  130        100  down
+    stand/gl.uniform3f                                  128      225.5  ALLOW
+    stand/gl.uniform4f                                  193        133  down
+    stand/gl.uniform4fv                                2268       1732  down
+    stand/gl.uniformMatrix3fv                           140         67  down
+    stand/gl.uniformMatrix4fv                          1222        889  down
+    stand/gl.useProgram                                 169      166.5  down
+    stand/grow.texSubImage2D                      104597104   15940432  down
+    stand/programs                                       96       97.5  
+    stand/three.frustumTests                           1336       1111  down
+    stand/three.renders                                  18         18  
+    stand/three.updateMatrix                           4277       4010  down
+    stand/three.updateMatrixWorld                   10269.5    10042.5  down
+    stand/tris.main                                22692000   16962687  down
+    stand/world.grHeight                                  2          0  
+    stand/world.terrainH                              137.5      135.5  
+  cub · taxi (263.5, 727.6, 0.716, route 4.3 m off) · per frame: counter, baseline, now
+    taxi/bytes.bufferSubData                          19072      15296  down
+    taxi/bytes.texSubImage2D                         129852      87192  down
+    taxi/bytes.uniforms                              451352     327652  down
+    taxi/cb.onAfterRender                                 2          2  
+    taxi/cb.onBeforeRender                                4          4  
+    taxi/draws.main                                    1135        823  down
+    taxi/draws.other                                     16         16  
+    taxi/draws.total                                   1173        861  down
+    taxi/gl.bindTexture                                 925        597  down
+    taxi/gl.bindVertexArray                            1161        851  down
+    taxi/gl.bufferSubData                                13         13  
+    taxi/gl.calls                                     10255       7001  down
+    taxi/gl.texSubImage2D                                87         54  down
+    taxi/gl.uniform1f                                   637        386  down
+    taxi/gl.uniform1fv                                   24         24  
+    taxi/gl.uniform1i                                     4          4  
+    taxi/gl.uniform2f                                   187         96  down
+    taxi/gl.uniform3f                                   138        105  down
+    taxi/gl.uniform4f                                   194        133  down
+    taxi/gl.uniform4fv                                 2386       1714  down
+    taxi/gl.uniformMatrix3fv                            325         48  down
+    taxi/gl.uniformMatrix4fv                           1377        928  down
+    taxi/gl.useProgram                                168.5      144.5  down
+    taxi/grow.texSubImage2D                        94360952   62567968  down
+    taxi/programs                                      80.5       77.5  down
+    taxi/three.frustumTests                            1376       1094  down
+    taxi/three.renders                                   17         17  
+    taxi/three.updateMatrix                            4294       4378  ALLOW
+    taxi/three.updateMatrixWorld                    10349.5    10471.5  ALLOW
+    taxi/tris.main                                 21913010   15230631  down
+    taxi/world.terrainH                               141.5      138.5  down
+  cub · craftsh · per frame: counter, baseline, now
+    craftsh/draws                                        94         94  
+    craftsh/draws.fold                                    4          4  
+    craftsh/draws.own                                    90         90  
+    craftsh/owner.aircraft / instrument panel / gauge faces          0          2  
+    craftsh/owner.aircraft / instrument panel / label tapes          2          0  
+    craftsh/owner.aircraft / lights / reflector cup and socket          2          2  
+    craftsh/owner.aircraft / model / body groups          2          2  
+    craftsh/owner.aircraft / skin / cabin liner (fabric)          2          2  
+    craftsh/owner.aircraft / skin / structure (fabric) + scuff         18         18  
+    craftsh/owner.aircraft / skin / surface (bareAlu) + scuff         16         16  
+    craftsh/owner.aircraft / skin / surface (rubber) + scuff          6          6  
+    craftsh/owner.aircraft / skin / surface (steelTube) + scuff         40         40  
+    craftsh/owner.aircraft / skin / surface (trim) + scuff          2          2  
+    craftsh/owner.shadow fold                             4          4  
+    craftsh/pass.sunNear:0                               47         47  
+    craftsh/pass.sunNear:1                               47         47  
+  cub · boot steps: counter, baseline, now
+    boot/garage:aircraft/gl.calls                         0          0  
+    boot/garage:bake/gl.calls                          1716       1761  ALLOW
+    boot/garage:bake/links                              109        113  ALLOW
+    boot/garage:compile/gl.calls                      38428      38250  
+    boot/garage:compile/links                            85         64  down
+    boot/garage:craft/bytes.uniforms                 199112     191068  down
+    boot/garage:craft/gl.calls                         2603       2554  down
+    boot/garage:craft/links                               2          7  ALLOW
+    boot/garage:craft/three.updateMatrixWorld         64151      40647  down
+    boot/garage:craft/world.terrainH                     15         27  ALLOW
+    boot/garage:editor/bytes.uniforms                 32304      32664  ALLOW
+    boot/garage:editor/gl.calls                        2483       2521  ALLOW
+    boot/garage:firstFrame/bytes.bufferData        12962792   13135484  ALLOW
+    boot/garage:firstFrame/draws.total                 4098       4180  RED
+    boot/garage:firstFrame/gl.calls                   41889      42853  ALLOW
+    boot/garage:firstFrame/three.frustumTests          4557       4654  RED
+    boot/garage:firstFrame/world.grHeight                 5          0  down
+    boot/garage:frames/bytes.bufferData           644518056  490959522  down
+    boot/garage:frames/draws.total                     8981       9073  ALLOW
+    boot/garage:frames/gl.calls                      136307     131892  down
+    boot/garage:frames/links                              7          7  
+    boot/garage:frames/three.frustumTests              9224       7546  down
+    boot/garage:frames/three.updateMatrixWorld       220745     135243  down
+    boot/garage:frames/world.grHeight                 44822      23944  down
+    boot/garage:frames/world.terrainH                104344      18899  down
+    boot/garage:garage/gl.calls                        2080       2084  
+    boot/garage:garage/links                              2          2  
+    boot/garage:images/gl.calls                          54         71  ALLOW
+    boot/garage:images/three.updateMatrixWorld          262        265  ALLOW
+    boot/garage:images/world.terrainH                    26         21  down
+    boot/garage:landing/bytes.bufferData              83912     196608  RED
+    boot/garage:landing/bytes.uniforms              1949792    2040196  RED
+    boot/garage:landing/draws.total                   12304      13189  RED
+    boot/garage:landing/gl.calls                      61478      68405  RED
+    boot/garage:landing/links                             1          0  
+    boot/garage:landing/three.frustumTests            13681      14602  RED
+    boot/garage:landing/three.updateMatrixWorld       10104       9565  down
+    boot/garage:landing/world.grHeight                    5          1  down
+    boot/garage:parked/gl.calls                           0          0  
+    boot/garage:parking/bytes.bufferData                  0     262144  ALLOW
+    boot/garage:parking/bytes.uniforms                    0      90628  ALLOW
+    boot/garage:parking/draws.total                       0        524  ALLOW
+    boot/garage:parking/gl.calls                          0       4698  ALLOW
+    boot/garage:parking/three.frustumTests                0        512  ALLOW
+    boot/garage:parking/three.updateMatrixWorld        2846       4580  ALLOW
+    boot/garage:recheck/draws.total                    1512       1547  ALLOW
+    boot/garage:recheck/gl.calls                       6548       6727  ALLOW
+    boot/garage:recheck/three.updateMatrixWorld       17173      17379  ALLOW
+    boot/garage:restore/gl.calls                          0          0  
+    boot/garage:restore/three.updateMatrixWorld         684        703  ALLOW
+    boot/garage:ring/bytes.uniforms                   32240      32600  ALLOW
+    boot/garage:ring/gl.calls                          1005       1043  ALLOW
+    boot/garage:ring/three.updateMatrixWorld           6646       6730  ALLOW
+    boot/garage:ring/world.grHeight                  596577     809612  ALLOW
+    boot/garage:ring/world.terrainH                  948144    1477082  ALLOW
+    boot/garage:scripts/gl.calls                         39         39  
+    boot/garage:scripts/world.grHeight                41574       2712  down
+    boot/garage:seed/gl.calls                             0          0  
+    boot/garage:seed/three.updateMatrixWorld          26753      27310  ALLOW
+    boot/garage:settle/bytes.bufferData            18896680   27194656  ALLOW
+    boot/garage:settle/bytes.uniforms                555916     850684  ALLOW
+    boot/garage:settle/draws.total                     6385       7533  ALLOW
+    boot/garage:settle/gl.calls                       40211      55854  ALLOW
+    boot/garage:settle/links                             25         25  
+    boot/garage:settle/three.frustumTests               268        308  ALLOW
+    boot/garage:settle/three.updateMatrixWorld        35814      39545  ALLOW
+    boot/garage:settle/world.grHeight               9117481   11549911  ALLOW
+    boot/garage:settle/world.terrainH               8197637   12090939  ALLOW
+    boot/garage:snapshot/gl.calls                       992       1080  ALLOW
+    boot/garage:snapshot/links                           86         94  ALLOW
+    boot/garage:snapshot/three.updateMatrixWorld      67946       3516  down
+    boot/garage:spec/bytes.bufferData              54012162   54821922  ALLOW
+    boot/garage:spec/bytes.uniforms                  572992     566308  down
+    boot/garage:spec/gl.calls                         20602      21464  ALLOW
+    boot/garage:spec/links                              141        187  ALLOW
+    boot/garage:spec/three.updateMatrixWorld         181334     115147  down
+    boot/garage:town/bytes.uniforms                   32156      32516  ALLOW
+    boot/garage:town/gl.calls                          1982       1921  down
+    boot/garage:town/links                               58         61  ALLOW
+    boot/garage:town/three.updateMatrixWorld           6764       7390  ALLOW
+    boot/garage:town/world.grHeight                  134696     319856  ALLOW
+    boot/garage:town/world.terrainH                  125613     293612  ALLOW
+    boot/garage:treeBins/gl.calls                         0          0  
+    boot/garage:trees/gl.calls                            0          0  
+    boot/garage:upload/gl.calls                        3744       3775  
+    boot/garage:world/bytes.bufferData            581917150  413677916  down
+    boot/garage:world/bytes.uniforms                2063024    1205616  down
+    boot/garage:world/draws.total                     13392       8686  down
+    boot/garage:world/gl.calls                       169866     117637  down
+    boot/garage:world/links                              17         18  
+    boot/garage:world/three.frustumTests              12079       7087  down
+    boot/garage:world/three.updateMatrixWorld        106510      98611  down
+    boot/garage:world/world.grHeight               13366697   20166469  ALLOW
+    boot/garage:world/world.terrainH                4736748    9123626  ALLOW
+    boot/garage:worldCompile/bytes.uniforms            4224        128  down
+    boot/garage:worldCompile/draws.total                 48          3  down
+    boot/garage:worldCompile/gl.calls                   279        110  down
+    boot/garage:worldCompile/links                        4          3  
+    boot/garage:worldCompile/three.updateMatrixWorld        464        265  down
+    boot/garage:worldCompile/world.terrainH              27         21  down
+    boot/rollout:click/bytes.bufferData              147664    6712980  ALLOW
+    boot/rollout:click/bytes.uniforms             346359820  341926012  down
+    boot/rollout:click/draws.total                   950164     976511  ALLOW
+    boot/rollout:click/gl.calls                     6502669    6623072  ALLOW
+    boot/rollout:click/links                              3          1  
+    boot/rollout:click/three.frustumTests            253333     272533  ALLOW
+    boot/rollout:click/three.updateMatrixWorld      1916297    1972273  ALLOW
+    boot/rollout:click/world.grHeight                  2625       2247  down
+    boot/rollout:click/world.terrainH                  5743       5486  down
+    boot/rollout:landing/bytes.bufferData                 0     630592  ALLOW
+    boot/rollout:landing/bytes.uniforms               11104       6612  down
+    boot/rollout:landing/draws.total                     90         48  down
+    boot/rollout:landing/gl.calls                      1162        448  down
+    boot/rollout:landing/three.frustumTests              40          0  down
+    boot/rollout:landing/three.updateMatrixWorld       1844      10689  ALLOW
+    boot/rollout:landing/world.grHeight              132212      20096  down
+    boot/rollout:landing/world.terrainH              219757      48738  down
+    boot/rollout:restore/gl.calls                       116        116  
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  cessna · stand · per frame: counter, baseline, now
+    stand/bytes.bufferSubData                         19072      15296  down
+    stand/bytes.texSubImage2D                        131392      84252  down
+    stand/bytes.uniforms                             439396     351730  down
+    stand/cb.onAfterRender                                2          2  
+    stand/cb.onBeforeRender                               4          4  
+    stand/draws.main                                   1065        852  down
+    stand/draws.other                                    17         17  
+    stand/draws.total                                  1105        892  down
+    stand/gl.bindTexture                                770        664  down
+    stand/gl.bindVertexArray                           1087        877  down
+    stand/gl.bufferSubData                               13         13  
+    stand/gl.calls                                     9449       7695  down
+    stand/gl.texSubImage2D                               72         48  down
+    stand/gl.uniform1f                                  538      459.5  down
+    stand/gl.uniform1fv                                  24         24  
+    stand/gl.uniform1i                                    2          2  
+    stand/gl.uniform2f                                  140        110  down
+    stand/gl.uniform3f                                  133      228.5  ALLOW
+    stand/gl.uniform4f                                  208        149  down
+    stand/gl.uniform4fv                                2414       1860  down
+    stand/gl.uniformMatrix3fv                           164         77  down
+    stand/gl.uniformMatrix4fv                          1254        907  down
+    stand/gl.useProgram                               176.5      171.5  down
+    stand/grow.texSubImage2D                      105152112   18595760  down
+    stand/programs                                     99.5       98.5  
+    stand/three.frustumTests                           1335       1108  down
+    stand/three.renders                                  18         18  
+    stand/three.updateMatrix                           5653       5386  down
+    stand/three.updateMatrixWorld                   10851.5    10617.5  down
+    stand/tris.main                                22822489   17051795  down
+    stand/world.terrainH                              137.5      135.5  
+  cessna · taxi (263.5, 727.6, 0.716, route 4 m off) · per frame: counter, baseline, now
+    taxi/bytes.bufferSubData                          19072      15296  down
+    taxi/bytes.texSubImage2D                         136252      93592  down
+    taxi/bytes.uniforms                              475910     347574  down
+    taxi/cb.onAfterRender                                 2          2  
+    taxi/cb.onBeforeRender                                4          4  
+    taxi/draws.main                                    1164        830  down
+    taxi/draws.other                                     16         16  
+    taxi/draws.total                                   1202        868  down
+    taxi/gl.bindTexture                                 942        593  down
+    taxi/gl.bindVertexArray                            1190        858  down
+    taxi/gl.bufferSubData                                13         13  
+    taxi/gl.calls                                   10661.5     7298.5  down
+    taxi/gl.texSubImage2D                                88         55  down
+    taxi/gl.uniform1f                                   671        420  down
+    taxi/gl.uniform1fv                                   24         24  
+    taxi/gl.uniform1i                                     4          4  
+    taxi/gl.uniform2f                                   197        106  down
+    taxi/gl.uniform3f                                   140        104  down
+    taxi/gl.uniform4f                                   209        149  down
+    taxi/gl.uniform4fv                                 2528       1838  down
+    taxi/gl.uniformMatrix3fv                            352         57  down
+    taxi/gl.uniformMatrix4fv                           1441        942  down
+    taxi/gl.useProgram                                175.5      147.5  down
+    taxi/grow.texSubImage2D                        94918776   70289800  down
+    taxi/programs                                      84.5       78.5  down
+    taxi/three.frustumTests                            1382       1096  down
+    taxi/three.renders                                   17         17  
+    taxi/three.updateMatrix                            5670       5754  ALLOW
+    taxi/three.updateMatrixWorld                    10930.5    11050.5  ALLOW
+    taxi/tris.main                                 22040785   15323841  down
+    taxi/world.terrainH                               141.5      138.5  down
+  cessna · craftsh · per frame: counter, baseline, now
+    craftsh/draws                                        90         90  
+    craftsh/draws.fold                                    6          6  
+    craftsh/draws.own                                    84         84  
+    craftsh/owner.aircraft / instrument panel / gauge faces          0          2  
+    craftsh/owner.aircraft / instrument panel / label tapes          2          0  
+    craftsh/owner.aircraft / lights / reflector cup and socket          2          2  
+    craftsh/owner.aircraft / model / body groups          2          2  
+    craftsh/owner.aircraft / skin / structure (alclad) + scuff         16         16  
+    craftsh/owner.aircraft / skin / surface (alclad) + scuff          4          4  
+    craftsh/owner.aircraft / skin / surface (bareAlu) + scuff         14         14  
+    craftsh/owner.aircraft / skin / surface (rubber) + scuff          2          2  
+    craftsh/owner.aircraft / skin / surface (steelTube) + scuff         36         36  
+    craftsh/owner.aircraft / skin / surface (trim) + scuff          6          6  
+    craftsh/owner.shadow fold                             6          6  
+    craftsh/pass.sunNear:0                               45         45  
+    craftsh/pass.sunNear:1                               45         45  
+  cessna · boot steps: counter, baseline, now
+    boot/garage:aircraft/gl.calls                         0          0  
+    boot/garage:bake/gl.calls                          1793       1794  
+    boot/garage:bake/links                              116        116  
+    boot/garage:compile/gl.calls                      38588      38337  
+    boot/garage:compile/links                            92         66  down
+    boot/garage:craft/bytes.uniforms                 218232     209196  down
+    boot/garage:craft/gl.calls                         2816       2762  down
+    boot/garage:craft/links                               2          7  ALLOW
+    boot/garage:craft/three.updateMatrixWorld         66034      43586  down
+    boot/garage:craft/world.terrainH                     15         27  ALLOW
+    boot/garage:editor/bytes.uniforms                 32304      32664  ALLOW
+    boot/garage:editor/gl.calls                        2483       2521  ALLOW
+    boot/garage:firstFrame/bytes.uniforms            729640     721016  down
+    boot/garage:firstFrame/draws.total                 4726       4840  RED
+    boot/garage:firstFrame/gl.calls                   49052      49751  ALLOW
+    boot/garage:firstFrame/three.frustumTests          5363       5489  RED
+    boot/garage:firstFrame/world.grHeight                 5          0  down
+    boot/garage:frames/bytes.bufferData           647250312  493644738  down
+    boot/garage:frames/bytes.uniforms               2876060    2828732  down
+    boot/garage:frames/gl.calls                      140836     135271  down
+    boot/garage:frames/links                              7          7  
+    boot/garage:frames/three.frustumTests              9224       7546  down
+    boot/garage:frames/three.updateMatrixWorld       222899     137323  down
+    boot/garage:frames/world.grHeight                 44334      25839  down
+    boot/garage:frames/world.terrainH                101079      19495  down
+    boot/garage:garage/gl.calls                        2080       2084  
+    boot/garage:garage/links                              2          2  
+    boot/garage:images/gl.calls                          44         61  ALLOW
+    boot/garage:images/world.terrainH                    26         21  down
+    boot/garage:landing/bytes.bufferData                  0     196608  RED
+    boot/garage:landing/bytes.uniforms              2093728    2180444  RED
+    boot/garage:landing/draws.total                   14178      15169  RED
+    boot/garage:landing/gl.calls                      69641      77141  RED
+    boot/garage:landing/three.frustumTests            16089      17107  RED
+    boot/garage:landing/three.updateMatrixWorld        9804      11293  ALLOW
+    boot/garage:landing/world.grHeight                    5          1  down
+    boot/garage:parked/gl.calls                           0          0  
+    boot/garage:parking/bytes.bufferData                  0     262144  ALLOW
+    boot/garage:parking/bytes.uniforms                    0      90628  ALLOW
+    boot/garage:parking/draws.total                       0        524  ALLOW
+    boot/garage:parking/gl.calls                          0       4698  ALLOW
+    boot/garage:parking/three.frustumTests                0        512  ALLOW
+    boot/garage:parking/three.updateMatrixWorld        2034       3606  ALLOW
+    boot/garage:recheck/gl.calls                       6838       6873  
+    boot/garage:restore/gl.calls                          0          0  
+    boot/garage:restore/three.updateMatrixWorld         944        962  RED
+    boot/garage:ring/gl.calls                             0          0  
+    boot/garage:ring/world.grHeight                  593865     806897  ALLOW
+    boot/garage:ring/world.terrainH                  945196    1474130  ALLOW
+    boot/garage:scripts/gl.calls                         39         39  
+    boot/garage:scripts/world.grHeight                41574       2712  down
+    boot/garage:seed/gl.calls                             0          0  
+    boot/garage:seed/three.updateMatrixWorld          30937      31598  ALLOW
+    boot/garage:settle/bytes.bufferData            18896680   27194656  ALLOW
+    boot/garage:settle/bytes.uniforms                555916     850684  ALLOW
+    boot/garage:settle/draws.total                     6385       7532  ALLOW
+    boot/garage:settle/gl.calls                       40211      55833  ALLOW
+    boot/garage:settle/links                             25         25  
+    boot/garage:settle/three.frustumTests               268        308  ALLOW
+    boot/garage:settle/three.updateMatrixWorld        37089      40837  ALLOW
+    boot/garage:settle/world.grHeight               9117484   11549924  ALLOW
+    boot/garage:settle/world.terrainH               8197637   12090939  ALLOW
+    boot/garage:snapshot/gl.calls                       981       1069  ALLOW
+    boot/garage:snapshot/links                           85         93  ALLOW
+    boot/garage:snapshot/three.updateMatrixWorld      89788       4821  down
+    boot/garage:spec/bytes.uniforms                  628164     603588  down
+    boot/garage:spec/gl.calls                         22822      22931  
+    boot/garage:spec/links                              156        192  ALLOW
+    boot/garage:spec/three.updateMatrixWorld         201771     130456  down
+    boot/garage:town/bytes.uniforms                   32156      32516  ALLOW
+    boot/garage:town/gl.calls                          1982       1921  down
+    boot/garage:town/links                               58         61  ALLOW
+    boot/garage:town/three.updateMatrixWorld          11320      12030  ALLOW
+    boot/garage:town/world.grHeight                  134696     319856  ALLOW
+    boot/garage:town/world.terrainH                  125613     293612  ALLOW
+    boot/garage:treeBins/gl.calls                         0          0  
+    boot/garage:trees/gl.calls                            0          0  
+    boot/garage:upload/gl.calls                        3745       3776  
+    boot/garage:world/bytes.bufferData            581917150  413677916  down
+    boot/garage:world/bytes.uniforms                2063024    1205616  down
+    boot/garage:world/draws.total                     13392       8686  down
+    boot/garage:world/gl.calls                       169866     117637  down
+    boot/garage:world/links                              17         18  
+    boot/garage:world/three.frustumTests              12079       7087  down
+    boot/garage:world/three.updateMatrixWorld        128523     120920  down
+    boot/garage:world/world.grHeight               13366697   20166469  ALLOW
+    boot/garage:world/world.terrainH                4736748    9123626  ALLOW
+    boot/garage:worldCompile/bytes.uniforms            4224        128  down
+    boot/garage:worldCompile/draws.total                 48          3  down
+    boot/garage:worldCompile/gl.calls                   268         99  down
+    boot/garage:worldCompile/links                        3          2  
+    boot/garage:worldCompile/three.updateMatrixWorld        733        534  down
+    boot/garage:worldCompile/world.terrainH              27         21  down
+    boot/rollout:click/bytes.bufferData              147664    6712980  ALLOW
+    boot/rollout:click/bytes.uniforms             386614648  377958264  down
+    boot/rollout:click/draws.total                  1072073    1086308  ALLOW
+    boot/rollout:click/gl.calls                     7325132    7332725  
+    boot/rollout:click/links                              3          1  
+    boot/rollout:click/three.frustumTests            258783     277983  ALLOW
+    boot/rollout:click/three.updateMatrixWorld      2524962    2580591  ALLOW
+    boot/rollout:click/world.grHeight                  2643       2312  down
+    boot/rollout:click/world.terrainH                  5811       5558  down
+    boot/rollout:landing/bytes.bufferData                 0     772836  ALLOW
+    boot/rollout:landing/bytes.uniforms               11104       6612  down
+    boot/rollout:landing/draws.total                     90         48  down
+    boot/rollout:landing/gl.calls                      1162        448  down
+    boot/rollout:landing/three.frustumTests              40          0  down
+    boot/rollout:landing/three.updateMatrixWorld       2425      11396  ALLOW
+    boot/rollout:landing/world.grHeight              131944      20123  down
+    boot/rollout:landing/world.terrainH              219600      48738  down
+    boot/rollout:restore/gl.calls                       116        116  
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  ok   the baseline exists (tools/perf/framecost_baseline.json; --update writes it)
+  ratchet down: 165 counters fell below the baseline - run `node tools/_framecost_check.js --update` to keep the gain
+  ALLOWED: 100 rises admitted by the ALLOW list
+  wall 291.2 s
+  HINT: stand/taxi draws.shadow/main, uniforms up after an app.js / viewer edit? run `node tools/parked_cook.js --check` first - a STALE cook captures the parked aeroplanes live (re-cook with parked_cook.js; the train re-cooks on its final build)
+GATE FRAMECOST: FAIL (15)
+(exit code 1)
+=== SHADOWSKY ===
+GATE SHADOWSKY
+  ok   1 install() patches the PCF lookup  ({"bias":true,"grid":true})
+  ok   1 PCF: the bias is subtracted under the reversed buffer, added otherwise
+  ok   1 PCF: four fixed bilinear-compare taps (a 3x3 tent), no per-pixel noise disc - fewer than the five of three: no heavier to compile
+  ok   1 PCF: the taps are written out (no loop of fetches for fxc to inline)
+  ok   1 the VSM and BASIC lookups are untouched
+  ok   2 the stand (5 m AGL): the near depth reaches the ground shadow  (far 310 m >= 68)
+  ok   2 the stand: the bias is 0.05 m of depth
+  ok   2 the stand: the craft is in the near map's craft cascade (CRAFT_LAYER), not the far map (FAR_LAYER), not a near caster (NEAR_LAYER; the box keeps it whole - G1125 boxCraft)
+  ok   2 the stand: the craft's cascade half 2.75 m (<= 30), its depth 90 m reaches the ground shadow
+  ok   2 the stand: G1410 the sun's penumbra within penFitTx 24 of the craft's texels (13.96 texels; the kernel crisper, capped at 2.5)
+  ok   2 the stand: fitted to the craft's sphere and the penumbra (r 0.866 m -> half 2.75 m, 0.54 cm a texel)
+  ok   2 the stand: the kernel radius 1.00 in [1, 2.5]
+  ok   2 the circuit (60 m AGL): the near depth reaches the ground shadow  (far 399 m >= 157)
+  ok   2 the circuit: the bias is 0.05 m of depth
+  ok   2 the circuit: the craft is in the near map's craft cascade (CRAFT_LAYER), not the far map (FAR_LAYER), not a near caster (NEAR_LAYER; the box keeps it whole - G1125 boxCraft)
+  ok   2 the circuit: the craft's cascade half 21.11 m (<= 30), its depth 223 m reaches the ground shadow
+  ok   2 the circuit: G1410 the sun's penumbra within penFitTx 24 of the craft's texels (21.82 texels; the kernel crisper, capped at 2.5)
+  ok   2 the circuit: fitted to the craft's sphere and the penumbra (r 0.866 m -> half 21.11 m, 4.12 cm a texel)
+  ok   2 the circuit: the kernel radius 2.50 in [1, 2.5]
+  ok   2 the cruise (400 m AGL): the near depth reaches the ground shadow  (far 947 m >= 705)
+  ok   2 the cruise: the bias is 0.05 m of depth
+  ok   2 the cruise: the craft is in the near map's craft cascade (CRAFT_LAYER), not the far map (FAR_LAYER), not a near caster (NEAR_LAYER; the box keeps it whole - G1125 boxCraft)
+  ok   2 the cruise: the craft's cascade half 30.00 m (<= 30), its depth 1045 m reaches the ground shadow
+  ok   2 the cruise: G1410 the sun's penumbra within penFitTx 24 of the craft's texels (102.37 texels; the kernel crisper, capped at 2.5)
+  ok   2 the cruise: the kernel radius 2.50 in [1, 2.5]
+  ok   2 high (1500 m AGL): the near depth reaches the ground shadow  (far 2721 m >= 2479)
+  ok   2 high: the bias is 0.05 m of depth
+  ok   2 high: the craft is in the near map's craft cascade (CRAFT_LAYER), not the far map (FAR_LAYER), not a near caster (NEAR_LAYER; the box keeps it whole - G1125 boxCraft)
+  ok   2 high: the craft's cascade half 30.00 m (<= 30), its depth 3706 m reaches the ground shadow
+  ok   2 high: G1410 the sun's penumbra within penFitTx 24 of the craft's texels (383.89 texels; the kernel crisper, capped at 2.5)
+  ok   2 high: the cascade is the 60 m box again
+  ok   2 high: the kernel radius 2.50 in [1, 2.5]
+  ok   2 G1005/G1410: the near map is a 2 x 1 atlas of two viewports - the craft's 1 x 1 (1024 texels), the box's 1 x 1
+  ok   2 G1005: viewport 0 draws the craft (and the near casters in its box), viewport 1 the near casters
+  ok   2 G1005: the craft cascade walks the craft alone - the rest of the scene hidden for viewport 0, back for viewport 1  (hidden true restored true)
+  ok   2 G1005: a near caster in the craft box given without its object - the cascade walks everything
+  ok   2 G1005: a caster in the window keeps its chain alone - its siblings and the rest of the scene hidden for the cascade, all back after  (path true)
+  ok   2 G1005: a near caster past the craft ground shadow (150 m down-sun) does not stop the pruning - the window, not the frustum
+  ok   2 G1005: the window holds the craft and stops past its ground shadow  (window -0.000..1.000, CG 0.666, 200 m down-sun 2.923)
+  ok   2 G1005: follow() restores a walk that never reached viewport 1
+  ok   2 G1005: the CG maps into the box's viewport through the 60 m matrix and into the craft's (left) through uNearM1  (0.750 / 0.250)
+  ok   2 G1005: one near lookup - the craft cascade inside its box, the 60 m viewport elsewhere
+  ok   2 G1005: the PCF taps are square in texels on the 2 x 1 atlas
+  ok   2 near map off: the craft casts into the far map
+  ok   2 near map on again: the craft leaves the far map
+  ok   2 G874: apply() - the near light hidden and not casting, the craft on the far map, before any follow()
+  ok   2 G874: ...and back on at once
+  ok   2 G874: gfx_settings applies the near light where the shadows row sets its dial
+  ok   2 G1080 (as it was): aimed at the eye 90 m off, the cascade grew to its 30 m cap and still missed the aeroplane  (half 30.0 m, the craft 45.0 m across the light)
+  ok   2 G1080: aimed at the drawn aeroplane whatever the eye - the cascade fitted to the craft  (half 2.75 m)
+  ok   2 G1080: the 60 m box round the aeroplane too
+  ok   2 G1080: aim() after the pose - the cascade on this frame's aeroplane at once, not grown by the jump  (half 2.75 m)
+  ok   2 G1080: the near casters are tagged round the drawn aeroplane (aimPoint)
+  ok   2 G1080: an aeroplane off the stage (the scenery mode) leaves the aim with the given point
+  ok   2 G1410: the near map's sun held under 0.01 deg (render_world re-reads it as the clouds' light moves), taken past it  (0.024 deg)
+  ok   2 G1410: a 0.03 deg turn of the sun - the craft's cascade counted from the aeroplane stays on its texel (render_world's grid, from the origin 1.5 km away, re-rolls the staircase)  (anchored 0.00 texel, world grid 0.06)
+  ok   2 G1410: the near map drawn when it must - a new sun (0.3 deg), the aeroplane moved 5 mm, a part shown / hidden - and held when nothing moved (or 0.1 mm)  ([true,false,false,true,false,true,true] craft)
+  ok   2 G1410: S.cache off, or the pass not hooked - drawn every frame as before
+  ok   2 G1080: three r186 - the shadow walk tests the MAIN camera's layers (the far map's camera layers filter nothing): the reason for farLight
+  ok   2 G1080: the aeroplane hidden while the far map draws, shown again for the near map  (far pass hidden true, near pass visible true)
+  ok   2 G1080: follow() shows it again (a far pass the near one never followed)
+  ok   2 G1080: with the near map off the aeroplane stays in the far map (its only shadow)
+  ok   2 G1080: farHide off (the A/B) - the aeroplane in the far map, as before
+  ok   2 G1080: render_world hands the far light to farLight
+  ok   2 G1080: app.js re-aims right after poseModel; render_world hands follow() the ground under the aeroplane
+  ok   3 water.js exports obliqueClip
+  ok   3 reversed: a point on the water is at the near plane (1)  (1.00000, 1.00000)
+  ok   3 reversed: a point above the water is inside the depth range  (0.9338, 0.9196)
+  ok   3 reversed: a point under the water is clipped  (1.1277)
+  ok   3 reversed: the inverse projection follows the bent matrix
+  ok   3 OpenGL: a point on the water is at the near plane (-1)  (-1.00000, -1.00000)
+  ok   3 OpenGL: a point above the water is inside the depth range  (-0.8675, -0.8392)
+  ok   3 OpenGL: a point under the water is clipped  (-1.2555)
+  ok   3 OpenGL: the inverse projection follows the bent matrix
+  ok   4 aa_resolve: the camera's world matrix is made current before the clouds' pre hook
+  ok   4 clouds: a stale depth nearer than the first deck is sky - marched through, its key the far plane (the composite hides behind this frame's scene)
+  ok   4 render_world: the canopy cover pass is off on an island by default
+  ok   4 app: FLYDIY_HELD is the Pause button's
+  ok   4 render_world: the sea, the sway and the premises' wall clock hold while paused
+  ok   4 water: the capture has a guard band; a turn re-captures only near its edge
+  ok   4 shadows near: the sun keeps casting (no relink), its camera on an empty layer, its map drawn once - the craft map alone
+  ok   4 water: the mirror camera is reversed before its first draw (three would recompute its projection and wipe the clip)
+  ok   5 G1125: hook(renderer) wraps three's shadow pass once
+  ok   5 G1125 (as it was): the 60 m box drew the craft, a crumb and the instanced trees - a NEAR_LAYER camera filters nothing in three r186  (v1 craft,crate,hangar,trees)
+  ok   5 G1125: the 60 m box draws nearTag's casters and the craft alone - exactly what it drew before that stands on NEAR_LAYER or CRAFT_LAYER  (v1 craft,hangar (want craft,hangar))
+  ok   5 G1125: boxCraft off - the box its near casters alone (G1005's letter: a receiver deeper than the cascade's window then loses the craft's shadow)  (v1 hangar)
+  ok   5 G1125: the craft's cascade draws what it drew (the craft and the near caster in its window)  (v0 craft,hangar)
+  ok   5 G1125: the far map draws what it drew - everything but the craft (FAR_LAYER's scheme)  (far crate,hangar,shed,trees)
+  ok   5 G1125: the main pass drew the same, and nothing is left hidden after the pass  (main craft,crate,ground,hangar,trees; hidden none)
+  ok   5 G1125: before nearTag has spoken (no list) the box walks whole, as before
+  ok   5 G1125: a pass that throws inside the box's walk leaves nothing hidden (the hook)  (none)
+  ok   5 G1126: a far camera on an empty layer draws nothing (the 'near' tier); the near map as before; all shown again  (far nothing, v1 craft,hangar, hidden none)
+  ok   5 G1126 (as it was, farEmpty off): the empty layer filtered nothing - the whole world into the far map  (far crate,hangar,shed,trees)
+  ok   5 G1125: app.js hooks the renderer's shadow pass (every page but the phone's bare field)
+  ok   5 WS-391: the page that skips the hook is the phone's flight page alone, and its field casts no shadow
+  ok   6 G1359.1: inject() binds the SHARED near uniforms over three's clone (the cascade's matrix is live in every program)
+  ok   6 G1359.1: the flown bake binds them (FB_HOOK -> ATMO.inject -> SHADOW_NEAR.inject)
+GATE SHADOWSKY: PASS
+=== GFXLOOK ===
+(12 ms)
+GATE GFXLOOK: PASS
+
+──────── summary ────────
+ATMO      PASS     1.3 s
+FMIST     PASS     2.9 s
+PROGRAMS  PASS     4.4 s
+FRAMECOST FAIL   291.3 s
+SHADOWSKY PASS     0.1 s
+GFXLOOK   PASS     0.0 s
+total            300.0 s
+wall             296.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== 2026-12-21T15:35:11Z EXIT 1

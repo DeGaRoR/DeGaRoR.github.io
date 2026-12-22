@@ -1,0 +1,9 @@
+job: pl-ws458-g1 (* Perf Lead): WS-458 WORKSHOP_HIDE (the ref is not a (built) commit: the built files are cand7's, --no-build as asked); after the battery _workshop_check.js and its ground mutant
+ref: d0a7c21d2876d0a6e46f14ac1e5f561da53bce7f (claude/perf-workshop-1, built as committed, no build; on cand7 28eb53644) in /workspace/wt
+cmd (from flyDiy, capped at 4 h outside): node tools/run_gates.js --no-build --jobs=2 --verbose --only=WORKSHOP,GFX,HWCOV,UISMOKE,BOOT,PHONETRIP,GARAGEFIRST,COMMITHYGIENE
+FRAMECOST compared with a0-cand7-3's table: claude/ci-results-a0-cand7-3 0570d905f ci/a0-cand7-3/run.log (on 28eb53644), copied as cand7-3_run.log
+the last commit's subject ends DONE when every gate is PASS, else FAIL
+start: 2026-12-22T12:58:34Z
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD d0a7c21d2876d0a6e46f14ac1e5f561da53bce7f, checked (/workspace/wt)
+end: 2026-12-22T13:00:38Z

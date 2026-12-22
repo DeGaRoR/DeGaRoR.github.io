@@ -1,0 +1,41 @@
+DONE  PASS 8 / FAIL 0 / NO VERDICT 0
+pl-ws458-g1 (* Perf Lead): ref d0a7c21d2876d0a6e46f14ac1e5f561da53bce7f (claude/perf-workshop-1, built, no build); one line from flyDiy/ (lines.txt)
+verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
+
+L01 WORKSHOP       PASS
+L01 GFX            PASS
+L01 HWCOV          PASS
+L01 UISMOKE        PASS
+L01 BOOT           PASS
+L01 PHONETRIP      PASS
+L01 GARAGEFIRST    PASS
+L01 COMMITHYGIENE  PASS
+
+== L01.log: ===== LINE 1/1 2026-12-22T12:58:34Z: node tools/run_gates.js --no-build --jobs=2 --verbose --only=WORKSHOP,GFX,HWCOV,UISMOKE,BOOT,PHONETRIP,GARAGEFIRST,COMMITHYGIENE -> ===== EXIT 0 2026-12-22T13:00:38Z
+the whole FRAMECOST section: framecost_rows.txt (1 lines)
+
+FAIL rows with their detail (the lines after each up to the next ok/FAIL row), per gate:
+  none
+
+FRAMECOST against a0-cand7-3's table (claude/ci-results-a0-cand7-3 run.log, on 28eb53644; copied here as cand7-3_run.log):
+  here:     no GATE line
+  cand7-3:  GATE FRAMECOST / GATE FRAMECOST: FAIL (15)
+  FAIL rows here (0):
+  cand7-3 FAIL rows not here (15):
+    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  every "a -> b" line here that is not word for word on cand7-3 (0; FAIL rows included):
+    none

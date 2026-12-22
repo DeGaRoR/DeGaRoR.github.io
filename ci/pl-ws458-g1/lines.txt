@@ -1,0 +1,1 @@
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=WORKSHOP,GFX,HWCOV,UISMOKE,BOOT,PHONETRIP,GARAGEFIRST,COMMITHYGIENE
