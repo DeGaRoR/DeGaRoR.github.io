@@ -5,7 +5,7 @@ TAXICLEAR PENDING (no section in log)
 TOUR PENDING (no section in log)
 ONEWAYLAND PENDING (no section in log)
 ALTIPORT PENDING (no section in log)
-PILOT PENDING (no section in log)
+PILOT PASS (3 shards)
 PILOTCANFLY PENDING (no section in log)
 TAKEOFF PENDING (no section in log)
 PILOTACT PENDING (no section in log)
@@ -26,4 +26,4 @@ UNIFY PENDING (no section in log)
 PILOTMATRIX PENDING (no section in log)
 SKISFLY PENDING (no section in log)
 
-TOTALS: PASS 0, FAIL 1, NO VERDICT 0, PENDING 18
+TOTALS: PASS 1, FAIL 1, NO VERDICT 0, PENDING 17
