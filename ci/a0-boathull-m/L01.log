@@ -1,0 +1,207 @@
+===== LINE 1/1 2026-12-22T12:38:55Z: cd flyDiy && git fetch -q origin claude/a0-boathull && git checkout 9d9311c7004c4da7ccbfe8e25af47e8c75da203c -- tools/_boatlab_check.js && node tools/run_gates.js --only=BOATLAB,HULL,FLOATS,FLOATSCLASSIC,FLOATKIT,FLOATLETTERS,HYDRODYN,HYDRO,SEAPLANE,WATER,WATERDAMP,WATERRAMP,PIERS,PLANELISTS,CARDS,COMMITHYGIENE --jobs=2
+tools/flight_core.js (5226.1 KB), index.html (21219.8 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 4d970a251712 (496 named inputs), 2387 ms
+[run_gates] 0/16 jobs done · running SEAPLANE 30 s, HULL 30 s
+[run_gates] 1/16 jobs done · running SEAPLANE 60 s, FLOATS 4 s
+[run_gates] 2/16 jobs done · running SEAPLANE 90 s, WATERRAMP 3 s
+[run_gates] 2/16 jobs done · running SEAPLANE 120 s, WATERRAMP 33 s
+[run_gates] 2/16 jobs done · running SEAPLANE 150 s, WATERRAMP 63 s
+[run_gates] 3/16 jobs done · running SEAPLANE 180 s, BOATLAB 28 s
+[run_gates] 4/16 jobs done · running BOATLAB 58 s, FLOATSCLASSIC 9 s
+[run_gates] 4/16 jobs done · running BOATLAB 88 s, FLOATSCLASSIC 39 s
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+[run_gates] 6/16 jobs done · running BOATLAB 118 s, FLOATKIT 24 s
+[run_gates] 8/16 jobs done · running BOATLAB 148 s, HYDRODYN 3 s
+[run_gates] 8/16 jobs done · running BOATLAB 178 s, HYDRODYN 33 s
+[run_gates] 8/16 jobs done · running BOATLAB 208 s, HYDRODYN 63 s
+[run_gates] 8/16 jobs done · running BOATLAB 238 s, HYDRODYN 93 s
+=== PLANELISTS ===
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== BOATLAB ===
+L1 the list
+  ok   the boat lab holds 9 rows (9 cards)
+  ok   aftBlade: row 114 "Boat lab: Aft blade pusher", named and noted uncertified
+  ok   seawind: row 115 "Boat lab: Fin tractor on tip floats", named and noted uncertified
+  ok   pylonTractor: row 116 "Boat lab: Pylon tractor", named and noted uncertified
+  ok   be103: row 117 "Boat lab: Twin on the hull", named and noted uncertified
+  ok   tandem: row 118 "Boat lab: Tandem pylon push-pull", named and noted uncertified
+  ok   rodBoat: row 119 "Boat lab: Rod boat", named and noted uncertified
+  ok   twoStep: row 120 "Boat lab: Two-step hull", named and noted uncertified
+  ok   fourBare: row 121 "Boat lab: Four bare engines", named and noted uncertified
+  ok   pushAft: row 122 "Boat lab: Twin-boom pusher", named and noted uncertified
+L2 never on the beta
+  ok   no boatlab row on official_planes.json
+  ok   the normal game's classes hold it: ['reproduction', 'story', 'original', 'wip', 'boatlab']
+  ok   planeLists found in garage.js
+  ok   /flyDiy/dev.html?beta=1 (dev): 0 boat lab rows of 36 (want 0)
+  ok   /flyDiy/index.html?beta=1: 0 boat lab rows of 36 (want 0)
+  ok   /flyDiy/index.html: 9 boat lab rows of 53 (want 9)
+  ok   /flyDiy/dev.html (dev): 9 boat lab rows of 115 (want 9)
+card aftBlade
+  ok   aftBlade: B1 loads, joins, 0 error lines
+  ok   aftBlade: B2 the joined spec is finite
+  ok   aftBlade: B2 built, 137 finite nodes, 783 kg
+  ok   aftBlade: B3 upright (up axis 1.00)
+  ok   aftBlade: B3 the water carries it (lift/weight 1.002)
+  ok   aftBlade: B3 deck 0.40 m over the water, roll 2.3 deg
+  ok   aftBlade: B3 the propellers stay dry
+card seawind
+  ok   seawind: B1 loads, joins, 0 error lines
+  ok   seawind: B2 the joined spec is finite
+  ok   seawind: B2 built, 144 finite nodes, 849 kg
+  ok   seawind: B3 upright (up axis 1.00)
+  ok   seawind: B3 the water carries it (lift/weight 1.004)
+  ok   seawind: B3 deck 0.50 m over the water, roll 2.7 deg
+  ok   seawind: B3 the propellers stay dry
+card pylonTractor
+  ok   pylonTractor: B1 loads, joins, 0 error lines
+  ok   pylonTractor: B2 the joined spec is finite
+  ok   pylonTractor: B2 built, 133 finite nodes, 913 kg
+  ok   pylonTractor: B3 upright (up axis 1.00)
+  ok   pylonTractor: B3 the water carries it (lift/weight 0.998)
+  ok   pylonTractor: B3 deck 0.30 m over the water, roll 2.4 deg
+  ok   pylonTractor: B3 the propellers stay dry
+card be103
+  ok   be103: B1 loads, joins, 0 error lines
+  ok   be103: B2 the joined spec is finite
+  ok   be103: B2 built, 142 finite nodes, 1024 kg
+  ok   be103: B3 upright (up axis 1.00)
+  ok   be103: B3 the water carries it (lift/weight 1.000)
+  ok   be103: B3 deck 0.58 m over the water, roll 0.0 deg
+  ok   be103: B3 the propellers stay dry
+card tandem
+  ok   tandem: B1 loads, joins, 0 error lines
+  ok   tandem: B2 the joined spec is finite
+  ok   tandem: B2 built, 136 finite nodes, 856 kg
+  ok   tandem: B3 upright (up axis 1.00)
+  ok   tandem: B3 the water carries it (lift/weight 0.998)
+  ok   tandem: B3 deck 0.32 m over the water, roll 0.7 deg
+  ok   tandem: B3 the propellers stay dry
+card rodBoat
+  ok   rodBoat: B1 loads, joins, 0 error lines
+  ok   rodBoat: B2 the joined spec is finite
+  ok   rodBoat: B2 built, 133 finite nodes, 754 kg
+  ok   rodBoat: B3 upright (up axis 1.00)
+  ok   rodBoat: B3 the water carries it (lift/weight 1.000)
+  ok   rodBoat: B3 deck 0.40 m over the water, roll 0.4 deg
+  ok   rodBoat: B3 the propellers stay dry
+card twoStep
+  ok   twoStep: B1 loads, joins, 0 error lines
+  ok   twoStep: B2 the joined spec is finite
+  ok   twoStep: B2 built, 133 finite nodes, 912 kg
+  ok   twoStep: B3 upright (up axis 1.00)
+  ok   twoStep: B3 the water carries it (lift/weight 0.998)
+  ok   twoStep: B3 deck 0.36 m over the water, roll 2.3 deg
+  ok   twoStep: B3 the propellers stay dry
+card fourBare
+  ok   fourBare: B1 loads, joins, 0 error lines
+  ok   fourBare: B2 the joined spec is finite
+  ok   fourBare: B2 built, 142 finite nodes, 994 kg
+  ok   fourBare: B3 upright (up axis 1.00)
+  ok   fourBare: B3 the water carries it (lift/weight 1.001)
+  ok   fourBare: B3 deck 0.28 m over the water, roll 1.1 deg
+  ok   fourBare: B3 the propellers stay dry
+card pushAft
+  ok   pushAft: B1 loads, joins, 0 error lines
+  ok   pushAft: B2 the joined spec is finite
+  ok   pushAft: B2 built, 161 finite nodes, 773 kg
+  ok   pushAft: B3 known not to float (up axis -1.00)
+  ok   pushAft: B3 and its card says so: "Prototype, uncertified. One pusher behind the cabin, the tail on twin booms. In the basic test it turns over on the water."
+  FAIL aftBlade: B4 the drawn keel at the step +57.5 cm from the flown keel (HLK, 4315 drawn points; within 3 cm)
+  FAIL seawind: B4 the drawn keel at the step +52.3 cm from the flown keel (HLK, 3008 drawn points; within 3 cm)
+  FAIL pylonTractor: B4 the drawn keel at the step +59.2 cm from the flown keel (HLK, 2276 drawn points; within 3 cm)
+  FAIL be103: B4 the drawn keel at the step +56.8 cm from the flown keel (HLK, 3768 drawn points; within 3 cm)
+  FAIL tandem: B4 the drawn keel at the step +59.2 cm from the flown keel (HLK, 12315 drawn points; within 3 cm)
+  FAIL rodBoat: B4 the drawn keel at the step +58.2 cm from the flown keel (HLK, 5896 drawn points; within 3 cm)
+  FAIL twoStep: B4 the drawn keel at the step +57.4 cm from the flown keel (HLK, 9904 drawn points; within 3 cm)
+  FAIL fourBare: B4 the drawn keel at the step +61.6 cm from the flown keel (HLK, 448 drawn points; within 3 cm)
+  FAIL pushAft: B4 the drawn keel at the step +60.3 cm from the flown keel (HLK, 924 drawn points; within 3 cm)
+  ok   superpetrel_V4_2: B4 the drawn keel at the step +0.1 cm from the flown keel (HLK, 9955 drawn points; within 3 cm)
+BOATLAB: 79 ok, 9 failed
+GATE BOATLAB: FAIL
+(exit code 1)
+=== COMMITHYGIENE ===
+note: 0 commit(s) since origin/master (merge-base 28eb53644)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== FLOATKIT ===
+
+FLOATKIT: 21/21 ok
+GATE FLOATKIT: PASS
+=== WATERRAMP ===
+  ok   the amphibian taxis out of the water, up the slope, and stops braked on the platform, every wheel on the deck  (parked at u -8.9 at 21.4 s)
+  ok   upright all the way, nothing broken  (roll 1.6 deg)
+GATE WATERRAMP: PASS
+=== PIERS ===
+  ok   a float wears the library's sets (deck, beam, pile, steel, body)
+  ok   a wharf keeps its flat look
+GATE PIERS: PASS
+[run_gates] 14/16 jobs done · running HYDRODYN 123 s
+[run_gates] 14/16 jobs done · running HYDRODYN 153 s
+=== HYDRODYN ===
+PASS an aft-cabin tank (hull slice 2) in a 5 m/s pancake: its slice slammed to 551 kPa (the tank's breach 400) - holed 2 of 2, flooding 22 %, 22 %
+
+GATE HYDRODYN: PASS
+=== WATER ===
+PASS the ring over a bay takes the lake's rule by the bay's weight - after the 'off' return (the reflections off still pay nothing)
+
+GATE WATER: PASS
+[run_gates] 15/16 jobs done · running WATERDAMP 29 s
+[run_gates] 15/16 jobs done · running WATERDAMP 59 s
+[run_gates] 15/16 jobs done · running WATERDAMP 89 s
+[run_gates] 15/16 jobs done · running WATERDAMP 119 s
+[run_gates] 15/16 jobs done · running WATERDAMP 149 s
+=== WATERDAMP ===
+(wall 171 s)
+
+GATE WATERDAMP: PASS
+=== FLOATS ===
+PASS an idle taxi 20 s after the touch: 2.9 m/s (bound 5)
+
+GATE FLOATS: PASS
+=== HULL ===
+PASS the run holds its line: heading swing 0.8 deg (bound 30), roll 11.0 deg (bound 15)
+
+GATE HULL: PASS
+=== FLOATSCLASSIC ===
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,993 cr), the same rows as an EDO 15,600 (17,674 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+=== FLOATLETTERS ===
+12 checks
+GATE FLOATLETTERS: PASS
+=== SEAPLANE ===
+PASS the track within 1.1 m (bound 10)
+
+GATE SEAPLANE: PASS
+=== HYDRO ===
+A0 sweep riverCells: 4824 >= 2924 >= 1953
+hydro: 528 reaches | 175.8 km | 365 lakes (28168 cells) | bake 472 ms | 14 checks, 0 failed
+GATE HYDRO: PASS
+
+──────── summary ────────
+CARDS     PASS     2.7 s
+PLANELISTS PASS     7.8 s
+BOATLAB   FAIL   242.8 s
+COMMITHYGIENE PASS     0.7 s
+FLOATKIT  PASS    45.5 s
+WATERRAMP PASS    64.8 s
+PIERS     PASS     6.0 s
+HYDRODYN  PASS   154.0 s
+WATER     PASS     9.1 s
+WATERDAMP PASS   171.1 s
+FLOATS    PASS    31.3 s
+HULL      PASS    55.7 s
+FLOATSCLASSIC PASS    41.6 s
+FLOATLETTERS PASS     0.0 s
+SEAPLANE  PASS   201.5 s
+HYDRO     PASS     4.6 s
+total           1039.2 s
+wall             622.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+Terminated
+===== EXIT 1 2026-12-22T12:49:20Z
