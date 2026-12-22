@@ -2059,6 +2059,17 @@ function flyWorld(f, F) {
   if (f.terrainOk === true) o.terrainOk = true;
   return o;
 }
+const RWY_HOLD_IN = 20;   // m: a one-way strip's start, in from its closed end (ONE-WAY-OUT)
+// THE ORANGE POINT (19 Dec 2026, the user: "a single hold short/spawn point, in orange"): `hold` on the record = metres in from the CLOSED
+// end of a one-way strip; absent = RWY_HOLD_IN where the aeroplane starts on the strip, the pattern's own line-up where it has parking.
+// -> { end, in, x, z } in the record's frame (in null: not authored), or null on a two-way strip or a lane of water
+function runwayHoldOf(r) {
+  const e = r.approach === 0 ? 1 : r.approach === 1 ? 0 : null;
+  if (e === null || runwayIsWater(r)) return null;
+  const own = typeof r.hold === 'number' && Number.isFinite(r.hold) ? Math.max(5, Math.min(r.len / 2, r.hold)) : null;
+  const E = runwayEnds(r), P = e ? E.end1 : E.end0, s = e ? -1 : 1, m = own === null ? RWY_HOLD_IN : own;
+  return { end: e, in: own, x: P[0] + s * E.d[0] * m, z: P[1] + s * E.d[1] * m };
+}
 function runwayAerodrome(r, F, elev, flats, hAt, gradedRoads) {
   const E = runwayEnds(r);
   const c = F.toWorld(r.c[0], r.c[1]);
@@ -2080,7 +2091,11 @@ function runwayAerodrome(r, F, elev, flats, hAt, gradedRoads) {
   const flat = (x, z) => inPoly(flatBox, x, z) || flatPolys.some(pl => inPoly(pl, x, z)) || onRoad(x, z);
   // the aeroplane is placed at the stand when the strip has one
   const S = runwaySite(r, F);
-  const spawnAt = S && S.stand ? [S.stand.x, S.stand.z] : spawn;
+  // ONE-WAY-OUT (19 Dec 2026, the user's drawing): A ONE-WAY STRIP WITH NO PARKING STARTS AT ITS CLOSED END, THE NOSE TO THE OPEN ONE - in over
+  // end 0, out over end 0, the start at end 1's side (and the other way round). It started 35 m in from end 0 whatever the way in: at eight
+  // strips landed over end 0 that is the threshold, the nose to the hill. RWY_HOLD_IN: the tail's room behind the mains
+  const outS = r.approach === 0 ? -1 : r.approach === 1 ? 1 : 0, H1 = runwayHoldOf(r), holdIn = H1 && H1.in !== null ? H1.in : RWY_HOLD_IN, oneSpawn = outS && !(S && S.stand) && r.len >= 4 * RWY_HOLD_IN;
+  const spawnAt = S && S.stand ? [S.stand.x, S.stand.z] : oneSpawn ? [c[0] - outS * dw[0] * (hl - holdIn), c[1] - outS * dw[1] * (hl - holdIn)] : spawn;
   // THE GROUND UNDER THE STAND (v9): a profiled strip's stand is not at the strip's elevation - the placer reads it
   const groundAt = (x, z) => { if (!hAt) return elev; const L = F.toLocal(x, z); return +hAt(L[0], L[1]).toFixed(2); };
   if (S && S.stand) S.stand.elev = groundAt(S.stand.x, S.stand.z);
@@ -2090,10 +2105,11 @@ function runwayAerodrome(r, F, elev, flats, hAt, gradedRoads) {
   // user's own saved record may still carry an older one - else the record's own (a required-alone 27_ reads the record's)
   const nm = (dflt) => typeof fieldName === 'function' ? fieldName(r.id, r.name || dflt) : (r.name || dflt);
   if (runwayIsWater(r)) return { id: r.id, name: nm('sea lane'), kind: 'water', x: c[0], z: c[1], hdg, len: r.len, wid: r.wid, flat: () => true,
-           surface: SURFACE.WATER, look: 'none', elev, tdz, spawn, spawnElev: elev, flyIn: false, premises: true, water: true,
+           surface: SURFACE.WATER, look: 'none', elev, tdz, spawn: outS ? [c[0] - outS * dw[0] * (hl - 35), c[1] - outS * dw[1] * (hl - 35)] : spawn, spawnElev: elev,
+           ...(outS ? { spawnHdg: outS > 0 ? hdg : Math.atan2(-dw[1], -dw[0]), takeoffHdg: outS > 0 ? hdg : hdg + Math.PI } : {}), flyIn: false, premises: true, water: true,   // (ONE-WAY-OUT: a one-way lane as a one-way strip)
            landHdg: r.approach === 0 ? hdg : r.approach === 1 ? hdg + Math.PI : null, slope: 0, disp: [0, 0], papi: [false, false], circuit: r.circuit || null };
   return { id: r.id, name: nm('strip'), kind: 'strip', x: c[0], z: c[1], hdg, len: r.len, wid: r.wid, flat,
-           surface: r.surface === undefined ? SURFACE.GRASS : +r.surface, look: RUNWAY_LOOKS[r.look] ? r.look : 'grass', elev, tdz, spawn: spawnAt, spawnElev, flyIn: false, premises: true,
+           surface: r.surface === undefined ? SURFACE.GRASS : +r.surface, look: RUNWAY_LOOKS[r.look] ? r.look : 'grass', elev, tdz, spawn: spawnAt, spawnElev, ...(oneSpawn ? { spawnHdg: outS > 0 ? hdg : Math.atan2(-dw[1], -dw[0]) } : {}), ...(H1 && H1.in !== null ? { holdEnd: H1.end, holdIn: H1.in } : {}), flyIn: false, premises: true,
            band: r.band === undefined ? null : r.band, pav: r.pav || null,   // the pavement's (v1.16): the renderer resolves them with the premises' recipe
            // the direction of travel when landing over the named end (end 0 -> end 1 is +hdg); the pilot reads it in calm air
            landHdg: r.approach === 0 ? hdg : r.approach === 1 ? hdg + Math.PI : null,
@@ -2105,9 +2121,12 @@ function runwayAerodrome(r, F, elev, flats, hAt, gradedRoads) {
            // generic box (and stand in every rwytrees variant); null - the generic box, as before (runwayClearOf)
            treeClear: runwayClearOf(r),
            // THE WAY OUT OF A ONE-WAY STRIP (G527.3, contract v1.25): `departure` names the end the take-off leaves OVER
-           // (0|1); without it a one-way strip is left the way it is landed. East Point is landed over the sea and left
-           // back out over it - the trees close in at the other end
-           takeoffHdg: r.departure === 1 ? hdg : r.departure === 0 ? hdg + Math.PI : null,
+           // (0|1); East Point is landed over the sea and left back out over it - the trees close in at the other end.
+           // ONE-WAY-OUT (19 Dec 2026): without it a one-way strip is left BACK OUT THE WAY IT IS LANDED, never on past its closed
+           // end. It was left "the way it is landed": at Bear Hilltop the Cub rolled at the hill (a 13.6 % climb asked) and hit it
+           // 365 m on (a tester's log, 18 Dec). Surveyed on all 16: the ground past the open end is the lower one at every strip
+           // (the user, 19 Dec: "left and approached from the same end, no exception" - `approach` wins over a `departure` that says otherwise)
+           takeoffHdg: r.approach === 0 ? hdg + Math.PI : r.approach === 1 ? hdg : r.departure === 1 ? hdg : r.departure === 0 ? hdg + Math.PI : null,
            slope: +r.slope || 0, disp: r.disp || [0, 0], papi: r.papi || [true, true], circuit: r.circuit || null, ...(r.fly ? { fly: flyWorld(r.fly, F) } : {}),
            ...(r.kit ? { kit: JSON.parse(JSON.stringify(r.kit)) } : {}) };   // (WS-138: the runway kit's switches - 25_airfield runwayKitOf)
 }
@@ -5175,7 +5194,7 @@ const API = { siteFencesOf, STRIP_WARN_LEN, TILT_MAX, tiltOf, rockScatter, treeC
   makeModifier, SpatialIndex, DEF, migrate, normalise, envelope, unwrap, newId, findById, dropPlaces, restorePlaces, TOWN_OFF, MICRO_ROWS, microSeed, microSet, microKnobs,
   AREA_PROPS, AREA_LAYERS, AREA_SLOT, AREA_SUFFIX, AREA_TERRAFORM, AREA_EXCLUDE, MARK_KINDS, MARK_DEF, rectPoly, rectOk, areaFoldable, foldAreas, areaEntries, expandAreas, areaOfEntry, areaMarks, areaLabel,
   STAGE_KITS, STAGE_FENCE, STAGE_RUNWAY_VARY, stageFrameKey, stageBand, stageValue, stageStands, stageVaryOf, stageKitObjects, stageKitPoly, stageView, stageRestore, stageIssues,
-  frameOf, zoneWaterY: zoneWaterYOf, compose, composeSteps, issues, warnings, checks, bake, curvTol, collect, rasterCellIndex, rasterTileDecode, GRQ_A, GRQ_B };
+  frameOf, runwayHoldOf, RWY_HOLD_IN, zoneWaterY: zoneWaterYOf, compose, composeSteps, issues, warnings, checks, bake, curvTol, collect, rasterCellIndex, rasterTileDecode, GRQ_A, GRQ_B };
 if (typeof window !== 'undefined') window.PREMISES_GEN = API;
 // standalone in node (GATE PREMISES requires this file) the API is the module; inside the core
 // bundle 90_node_exports.js assigns module.exports after this line and carries PREMISES_GEN itself

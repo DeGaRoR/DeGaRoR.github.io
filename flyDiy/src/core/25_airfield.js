@@ -496,7 +496,16 @@ function siteRunwayModel(aero, world, opts) {
     for (const [d, g, h] of scans[k]) { if (d > dMax) break; if (g > reqGs) { reqGs = g; obst = { d, h: Math.round(h * 10) / 10 }; } }
     return { reqGs: Math.round(reqGs * 1e4) / 1e4, obst };
   };
-  return { R, hAt, grade, dir, ground, floor, reqTo, screen };
+  // NINE-STRIPS cut 2 (21 Dec): ...AND FROM THE AIM THAT IS FLOWN. reqGs reads every obstacle from the threshold at the screen height; an aim
+  // `aimIn` metres down the strip crosses the threshold higher, and the slope it needs is the one whose line through that aim clears
+  // every obstacle by `clear`. A 7.6 m tree 25 m before Jolene 13/31 asked 17 deg (the 8.9 deg cap) of an approach aimed 514 m in, which
+  // needs 2.4 deg: the user's flapless Skymaster flew a circuit built for 8.9 deg, 16 m high twice, and went around twice
+  const reqFrom = (k, dMax, aimIn) => {
+    let reqGs = 0, obst = null; const tH = dir[k].thrH;
+    for (const [d, , h] of scans[k]) { if (d > dMax) break; const g = (h - tH + clear) / (d + Math.max(0, aimIn)); if (g > reqGs) { reqGs = g; obst = { d, h: Math.round(h * 10) / 10 }; } }
+    return { reqGs: Math.round(reqGs * 1e4) / 1e4, obst };
+  };
+  return { R, hAt, grade, dir, ground, floor, reqTo, reqFrom, screen };
 }
 // THE DIRECTION, SCORED. One number per direction over the model, a wind
 // and the aeroplane's limits (`lim`: gs, gsMax, gammaClimb, LDGrun, TORun,
@@ -925,7 +934,8 @@ function sitePattern(aero, site, opts) {
     const dir = T === 0 ? d : [-d[0], -d[1]];
     const E = [ends[T].x, ends[T].z];
     const hdg = Math.atan2(dir[1], dir[0]);
-    const hold = add('hold' + T, at(E[0], E[1], dir, GP_HOLD_IN * kIn), 'hold', { hdg });
+    // THE ORANGE POINT (27_premises runwayHoldOf): the record's own line-up at a one-way strip's closed end, else the pattern's
+    const hold = add('hold' + T, at(E[0], E[1], dir, aero.holdEnd === T && aero.holdIn > 0 ? aero.holdIn : GP_HOLD_IN * kIn), 'hold', { hdg });
     holds.push(hold);
     // the lane-and-U-turn back to this hold from anywhere on the strip
     const la = add('l' + T + 'a', at(...at(E[0], E[1], dir, 27 * kIn), n, laneSg * lane), 'taxi', { r: GP_UTURN_R });
@@ -980,7 +990,7 @@ function sitePattern(aero, site, opts) {
     // entry nearer the threshold than that hold holds one fillet past the entry instead (the turn onto the
     // centreline needs its radius of straight); longer strips and later entries keep hold0 to the bit
     const inEntry = along + lenR / 2, inHold = GP_HOLD_IN * kIn;
-    if (lenR < 300 && inEntry + GP_FILLET < inHold) {
+    if (lenR < 300 && inEntry + GP_FILLET < inHold && !(aero.holdEnd === 0 && aero.holdIn >= inEntry + GP_FILLET)) {   // (the orange point set further in: the line-up is there)
       const hs = add('hold0s', at(ex, ez, d, GP_FILLET), 'hold', { hdg: Math.atan2(d[1], d[0]) });
       link(c0, hs);
       routes.out[0] = [st].concat(ids, [c0, hs]);
@@ -1044,7 +1054,7 @@ function sitePattern(aero, site, opts) {
         const Pl = nodes.find(q => q.id === (ids.length ? ids[ids.length - 1] : st));
         const vx = V[0] - Pl.x, vz = V[1] - Pl.z, vl = Math.hypot(vx, vz) || 1e-9;
         const th = Math.acos(Math.max(-1, Math.min(1, (vx * dn[0] + vz * dn[1]) / vl)));
-        const sH = sV + GP_ALTI_R * Math.tan(Math.min(1.4, th / 2)) + 3;
+        const sH = Math.max(sV + GP_ALTI_R * Math.tan(Math.min(1.4, th / 2)) + 3, aero.holdEnd === Td && aero.holdIn > 0 ? aero.holdIn : 0);   // (the orange point, when it is further down)
         const tv = add('topV', V, 'taxi', { r: GP_ALTI_R });
         const th2 = add('holdT', at(Et.x, Et.z, dn, sH), 'hold', { hdg: Math.atan2(dn[1], dn[0]) });
         link(prev, tv); link(tv, th2);
@@ -1053,11 +1063,13 @@ function sitePattern(aero, site, opts) {
     }
   } else if (aero.spawn) {
     // a generated strip: the spawn identity is 35 m in from end0
+    // (ONE-WAY-OUT, 19 Dec: a one-way strip's at its closed end, the nose to the open one - spawnHdg against d is end 1's side)
+    const rev = typeof aero.spawnHdg === 'number' && CORE_MATH.cos(aero.spawnHdg) * d[0] + CORE_MATH.sin(aero.spawnHdg) * d[1] < 0, T0 = rev ? 1 : 0;
     const sp = add('spawn', [aero.spawn[0], aero.spawn[1]], 'stand',
-                   { hdg: Math.atan2(d[1], d[0]) });
-    link(sp, holds[0]);
-    routes.out[0] = [sp, holds[0]];
-    routes.out[1] = routes.back[1];
+                   { hdg: Math.atan2(d[1] * (rev ? -1 : 1), d[0] * (rev ? -1 : 1)) });
+    link(sp, holds[T0]);
+    routes.out[T0] = [sp, holds[T0]];
+    routes.out[1 - T0] = routes.back[1 - T0];
   }
   // the two approaches — the targets are siteRunway's td0/td1 (G202: one
   // keeper, and the strip's paint reads the same two). aimAP is where the

@@ -3803,6 +3803,15 @@ function make(THREE, scene, world, rec0, opts) {
       if (A && SITE.sitePattern) {
         try {
           const pat = SITE.sitePattern(A, f.entry.site || null);
+          // THE ORANGE POINT (19 Dec, the user: "a single hold short/spawn point, in orange"): a one-way strip shows ONE disc at its closed end -
+          // the start, or the line-up where it has parking - in place of the two hold bars; dragged along the centreline it writes `hold`
+          const H1 = PG.runwayHoldOf ? PG.runwayHoldOf(Object.assign({}, PG.RUNWAY_DEF, f.entry)) : null;
+          if (H1) {
+            const nd = H1.in === null && f.entry.stand ? pat.nodes.find(n => n.id === 'hold' + H1.end) : null, w = nd ? [nd.x, nd.z] : F.toWorld(H1.x, H1.z);
+            const m = new THREE.Mesh(discGeo, new THREE.MeshBasicMaterial({ userData: { progOwner: 'town / premises editor / orange point' }, color: 0xff7a00, transparent: true, opacity: 0.95, depthTest: false }));
+            m.position.set(w[0], heightAt(w[0], w[1]) + LIFT + 0.07, w[1]); m.renderOrder = 10; m.userData.handle = { id: selectedId, key: 'op' }; G.handles.add(m); HANDLES.push(m);
+            return;
+          }
           for (const hid of pat.stops || []) { const nd = pat.nodes.find(n => n.id === hid); if (!nd) continue; const m = new THREE.Mesh(discGeo, new THREE.MeshBasicMaterial({ userData: { progOwner: 'town / premises editor / hold bar disc' }, color: 0xe6c35c, transparent: true, opacity: 0.95, depthTest: false })); m.position.set(nd.x, heightAt(nd.x, nd.z) + LIFT + 0.08, nd.z); m.renderOrder = 9; m.userData.handle = { id: selectedId, key: 'hold:' + hid, mid: false }; G.handles.add(m); HANDLES.push(m); }  // pre-ok: the premises editor's disc (edit mode, not light)
         } catch (e) {}
       }

@@ -11,7 +11,7 @@
 // so calling this unconditionally changes nothing for the home battery.
 function placeAtAerodrome(sim, a) {
   const snap = v => Math.abs(v) < 1e-9 ? 0 : v;
-  const th = Math.PI - a.hdg;
+  const th = Math.PI - (typeof a.spawnHdg === 'number' ? a.spawnHdg : a.hdg);   // ONE-WAY-OUT: a one-way strip's start faces its open end
   const c = snap(CORE_MATH.cos(th)), s = snap(CORE_MATH.sin(th));
   const sp = a.spawn || [0, 0];
   for (let i = 0; i < sim.n; i++) {

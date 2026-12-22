@@ -188,8 +188,8 @@ function makeServos(sim, def, opts) {
     beta: 0, V: 0, Vg: 0, vy: 0, onG: 0, accF: 0, vsSlow: 0, out: null,
     // the servos' memory a phase may set
     thCA: 0, phCA: 0, vsF: 0, thcI: 0.06, Ith: 0, It: 0, thrC: 0.6,
-    IthMax: G.IthMax0, IthMaxT: G.IthMax0, IthGain: null, pitchK: 1, pitchDK: 1, deFloor: 0, oscK: 1, oscScore: 0, yawOscK: 1, yawOscScore: 0,
-    eTrim: 0, phBias: 0, drTrim: 0, betaIK: 1, gI: 0, gIT: -1e9, bdOn: false, aDe: 0, aDa: 0, aDr: 0, tailUp: false, thrCap: 1,
+    IthMax: G.IthMax0, IthMaxT: G.IthMax0, IthGain: null, pitchK: 1, pitchDK: 1, qK: 1, deFloor: 0, oscK: 1, oscScore: 0, yawOscK: 1, yawOscScore: 0,
+    eTrim: 0, phBias: 0, drTrim: 0, drReach: 0, betaIK: 1, gI: 0, gIT: -1e9, bdOn: false, aDe: 0, aDa: 0, aDr: 0, tailUp: false, thrCap: 1,
     dcI: 0, dcT: -1, taxiI: 0, taxiLastT: -1e9, taxiHdgF: null, taxiHdgT: -1e9,
   };
   let init = false, thF = 0, phF = 0, thP = 0, phP = 0, eP = 0, eAP = 0;
@@ -232,7 +232,7 @@ function makeServos(sim, def, opts) {
       S.aDe = c.de; S.aDa = c.da; S.aDr = c.dr;
       S.Ith = 0; S.It = 0; S.thcI = 0.06; S.thrC = A.thrCruise ?? 0.6;
       S.IthMax = S.IthMaxT = G.IthMax0; S.IthGain = null;
-      S.eTrim = 0; S.drTrim = 0; holdWas = holdActive = false;
+      S.eTrim = 0; S.drTrim = 0; S.drReach = 0; holdWas = holdActive = false;
     }
     const AF = g('attFilt');
     thF += AF * (thRaw - thF); phF += AF * (phRaw - phF);
@@ -250,7 +250,8 @@ function makeServos(sim, def, opts) {
     if (vPrev !== null) S.accF += dt / G.accS * ((V - vPrev) / dt - S.accF);
     vPrev = V;
     S.th = th; S.ph = ph; S.e = e; S.eA = eA; S.beta = beta; S.V = V; S.Vg = Vg; S.vy = vy; S.onG = onG;
-    S.deFloor = 0; S.phBias = 0;
+    S.deFloor = 0; S.phBias = 0; S.biasOut = false; S.trimS = 1; S.hdgS = 1; S.dcSoft = false;   // trimS: 43's, the course trim's gain (a short final after a circle)
+   
   };
 
   // ---- pitch ----------------------------------------------------------------
@@ -301,7 +302,8 @@ function makeServos(sim, def, opts) {
     // ~0.5 of stick. The water's top holds through LIFTOFF
     const deTop = FT.deTop ? FT.deTop(S.onG) : G.deMax;
     const plain = S.pitchK === 1 && S.pitchDK === 1, kO = plain ? S.oscK : 1;   // G1949 (below): the plain loop's only
-    c.de = clamp(g('pitchP') * S.pitchK * kO * (S.thCA - th) - g('pitchD') * S.pitchDK * kO * S.q + S.Ith, G.deMin, deTop);
+    const qK = S.qK || 1;   // (NINE-STRIPS 6: the pilot's pressure schedule on final and in a hop, 43)
+    c.de = clamp(g('pitchP') * S.pitchK * kO * qK * (S.thCA - th) - g('pitchD') * S.pitchDK * kO * qK * S.q + S.Ith, G.deMin, deTop);
     if (S.deFloor > 0 && S.deFloor > c.de) c.de = S.deFloor;
     // G1949 (PILOT-ONE-2, the owed FLEX settle): A PILOT WHO FEELS THE NOSE PUMP RELAXES THE GRIP. On the 6061 tube +
     // Dacron build (GEN_DEFAULT, aluTube) THE PILOT's cruise held the elevator in a slew-limited triangle, +-0.29 at
@@ -345,7 +347,14 @@ function makeServos(sim, def, opts) {
     c.da = clamp(g('rollP') * (S.phCA - S.ph) - g('rollD') * S.p, -G.daMax, G.daMax);
     // G2080: the slip's integral is the rudder trim (the beta term alone left the climb at full power 4.8 deg
     // crossed on the Cub: a P loop against a standing yaw keeps a standing error)
-    S.drTrim = clamp(S.drTrim - g('betaI') * S.betaIK * S.beta * S.dt, -g('drTrimMax'), g('drTrimMax'));
+    // NINE-STRIPS 9 (WS-366, the user's Bee, 21 Dec): THE TRIM'S REACH GROWS ONLY WHERE THE TRIM IS ON ITS STOP AND THE SLIP STAYS. The Bee (a Rotax 915 on
+    // 422 kg) climbed and cruised 4-10 deg crossed with the trim on its 0.20 and the rudder on drAirMax's 0.25; with the propeller's moments off
+    // (PAR.propFx all 0) the slip was 0.04 deg in the climb, so the yaw is the propeller's and the foot was short, not the card. Where the trim
+    // stands on its stop and the slip is over 2 deg the reach grows (0.05 a second, up to drReachMax 0.25) and the rudder's stop with it; anywhere
+    // else it comes back (0.02 a second). An aeroplane whose trim never reaches its stop keeps the old rudder to the bit
+    const trimMax = g('drTrimMax') + S.drReach;
+    S.drTrim = clamp(S.drTrim - g('betaI') * S.betaIK * S.beta * S.dt, -trimMax, trimMax);
+    S.drReach = clamp(S.drReach + ((Math.abs(S.drTrim) >= trimMax - 1e-3 && Math.abs(S.beta) > (g('drReachBeta') ?? 0.035)) ? 0.05 : -0.02) * S.dt, 0, g('drReachMax') ?? 0.25);
     // G3913 (the user, 4 Nov: the Cub "swaying right and left ... worse till landing"): THE DAMPER ALSO READS THE NOSE. yawDampK works on
     // eAR, the rate of the TRACK against the target: on a gusty final the Cub's nose wagged +-1.2 deg at 4.6-4.8 s (the wind has no peak
     // there: its own weathercock mode) with the track still and the rudder at 0.013 p-p, so nothing damped it. Behind the student's 0.35 s
@@ -360,7 +369,7 @@ function makeServos(sim, def, opts) {
     // An aeroplane whose rudder does not chatter never scores and flies the old rudder to the bit (yawOscK stays exactly 1)
     const kY = S.yawOscK;
     c.dr = clamp(S.drTrim - g('betaK') * S.beta - kY * g('yawDampK') * (S.eAR - S.eARslow) - kY * g('yawRateK') * (S.eR - S.eRslow)
-                 - g('ariK') * c.da, -G.drAirMax, G.drAirMax);
+                 - g('ariK') * c.da, -(G.drAirMax + S.drReach), G.drAirMax + S.drReach);
     if (S.onG === 0) {
       if (yawPrev !== null) {
         const d = c.dr - yawPrev, sg = d > 0 ? 1 : d < 0 ? -1 : 0;
@@ -398,10 +407,13 @@ function makeServos(sim, def, opts) {
     if (bl == null) bl = g('bankLim');
     const eA = S.eA, dt = S.dt, o = S.out || {};
     if (FT.trimCalm || Math.abs(o.windX || 0) + Math.abs(o.windZ || 0) > G.windArm) {
-      if (Math.abs(eA) < G.trimWin) S.eTrim = clamp(S.eTrim + G.trimK * eA * dt, -G.trimMax, G.trimMax);
+      if (Math.abs(eA) < G.trimWin) S.eTrim = clamp(S.eTrim + G.trimK * (S.trimS || 1) * eA * dt, -G.trimMax, G.trimMax);
       else S.eTrim -= G.trimBleed * S.eTrim * dt;
     }
-    const phC = clamp(g('hdgP') * eA + g('hdgD') * S.eAR + S.eTrim + S.phBias, -bl, bl);   // G2385: phBias, a phase's own bank (43's water flare), zeroed every sense()
+    // (biasOut, NINE-STRIPS: the limit is on the bank wanted, not on what holds it: under 1.5 m over Barely A Strip the STOL Cessna's 3.4 deg of limit went whole into the
+    // standing part, its wings level, and it drifted from 0.5 to 2.2 m off in 3 s)
+    const bO = S.biasOut ? S.phBias : 0;
+    const phC = bO + clamp(g('hdgP') * (S.hdgS || 1) * eA + g('hdgD') * S.eAR + S.eTrim + S.phBias - bO, -bl, bl);   // G2385: phBias, a phase's own bank (43's water flare), zeroed every sense()
     S.rollTo(phC);
   };
   // the crosswind decrab: wings near level (the bank keeps killing the drift),
@@ -420,6 +432,10 @@ function makeServos(sim, def, opts) {
     S.dcT = t;
     S.dcI = clamp(S.dcI + g('decrabI') * e * S.dt, -G.decrabIMax, G.decrabIMax);
     c.dr = clamp(-g('decrabK') * e - G.decrabD * S.eR - S.dcI, -G.decrabMax, G.decrabMax);
+    // NINE-STRIPS (20 Dec): ONTO A NARROW STRIP THE DECRAB KEEPS THE RUDDER THE POWER NEEDS. The trim (0.15 against the propeller on the slope's half throttle) went
+    // out as the decrab came in: the Carbon Cub's nose went 12 deg to the line and 20 past it in 1.5 s, the wing with it, 3 m over Top of the World. The trim stays,
+    // the kick is 0.22 at most about it, and the nose's rate damps it twice as much
+    if (S.dcSoft) c.dr = clamp(trim + clamp(-1.6 * e - 1.2 * S.eR - S.dcI, -0.22, 0.22), -0.5, 0.5);
   };
   // B4: armed on the STRIP-FRAME cross component
   S.crossWind = (F) => servoCrossWind(S.out || sim.out, F);
@@ -592,7 +608,14 @@ function makeServos(sim, def, opts) {
     if ((c.thr || 0) > 0.3) { if (!hold) S.gI = clamp(S.gI + g('steerI') * e * S.dt, -g('steerIMax'), g('steerIMax')); }
     else S.gI -= S.gI * Math.min(1, S.dt / 1.0);
     S.drTrim = clamp(-S.gI, -g('drTrimMax'), g('drTrimMax'));
-    c.dr = clamp(-kP * e - kD * S.eR - S.gI, -drMax, drMax);
+    // NINE-STRIPS (20 Dec): THE ROLL-OUT'S RUDDER LEADS THE WIND (S.rollToe, 43's: a strip under 25 m wide). In the flare the propeller's yaw stood against the wind's on
+    // the fin; the power cut at the touch left the fin alone, and the Carbon Cub swung 13 deg into an 8 kt crosswind with the rudder coming after the nose. The slip
+    // in the air (S.beta) asks its rudder at once, 2.2 rad of it a rad, none by 6 m/s. A taildragger's only: a tricycle's rudder steers its nosewheel, and the lead turned the STOL Cessna off the strip
+    const drW = (S.rollToe || S.rollLead) && !trike ? clamp(2.2 * S.beta, -0.5, 0.5) * (S.rollToe ? clamp(((S.Vg ?? V) - 6) / 4, 0, 1) : clamp((V - 8) / 6, 0, 1) * Math.min(1, (V / Math.max(1, S.Vg ?? V)) ** 2)) * (S.rollToe ? 1 - clamp((c.thr || 0) / 0.3, 0, 1) : 1) : 0;
+    // (...the take-off's goes by the AIR over the fin: with the 8 kt half behind it New Community's slip read 17 deg at 3 m/s of air, the lead gave 0.4 of rudder to the
+    // propeller's side and the Carbon Cub swung 13 deg and off the 5 m strip)
+    // (...the landing's lead is the POWER CUT's: with the power back on up Barely A Strip's slope it held 0.3 of rudder against the steer - 12 deg off, 2.7 m left - so it goes as the power comes)
+    c.dr = clamp(-kP * e - kD * S.eR - S.gI + drW, -drMax, drMax);
     // G3077 (TORQUE-RETUNE-66): THE TOE BRAKE WHEN THE RUDDER RUNS OUT (FAA-H-8083-3: differential braking where the rudder
     // alone cannot hold the direction). Under power on the wheels, the heading demand past the rudder's stop goes to the
     // brake on the side the nose must turn to (G1938's brakeD: > 0 yaws as dr > 0 does), brakeDK per unit of rudder
@@ -609,9 +632,11 @@ function makeServos(sim, def, opts) {
     // a few degrees, full power at 0.6 m/s: the guard took the toe brake's 0.19 that held the start of the roll, the tail
     // wheel broke out at 1.5 s and the Cub looped 30 deg at 6.3 m/s). Within brakeCatchE of the line the roll keeps G3077
     const pivot = !trike && !tailUp && (S.Vg ?? V) < g('brakeDVTail') * g('VTailUp') && Math.abs(e) > g('brakeCatchE');
-    if (FT.groundP1D && !onWater && onG > 0 && (c.thr || 0) > 0.5 && !pivot) {
-      const over = Math.abs(-kP * e - kD * S.eR - S.gI) - drMax;
-      if (over > 0) { c.brakeD = clamp(Math.sign(-kP * e - kD * S.eR - S.gI) * g('brakeDK') * over, -g('brakeDMax'), g('brakeDMax')); S.bdOn = true; }
+    // NINE-STRIPS (20 Dec): ...AND ON THE ROLL-OUT OF A NARROW STRIP (S.rollToe, 43's), from half the rudder: in 8 kt the Carbon Cub weathercocked 11 deg on Barely
+    // A Strip (5 m wide) with the rudder on its stop and left it 4.8 m off
+    if (FT.groundP1D && !onWater && onG > 0 && ((c.thr || 0) > 0.5 || S.rollToe) && !pivot) {
+      const over = Math.abs(-kP * e - kD * S.eR - S.gI + drW) - (S.rollToe ? Math.min(0.5, drMax) : drMax);
+      if (over > 0) { c.brakeD = clamp(Math.sign(-kP * e - kD * S.eR - S.gI + drW) * g('brakeDK') * over, -g('brakeDMax'), g('brakeDMax')); S.bdOn = true; }
       else if (S.bdOn) { c.brakeD = 0; S.bdOn = false; }
     } else if (S.bdOn) { c.brakeD = 0; S.bdOn = false; }
     // G3800 (TAILWHEELS): A CASTORING TAILWHEEL STEERS NOTHING (30_solver twLine: a lockable wheel unlocked to taxi, or a
@@ -651,7 +676,10 @@ function makeServos(sim, def, opts) {
       // speed built, rolled the floats onto their windward chines (the roll -9 <-> +7.5 deg, the floats' loads
       // swapping 0.03 / 0.45 W); with the thrust couple below that was the porpoise that grew into the skip. Afloat
       // the bank is the floats' business, as on the wheels: the same bound
-      if (onWater ? onG > 0 : onG >= (trike ? 3 : 1)) phW = clamp(phW, -g('xwBankGround'), g('xwBankGround'));
+      // NINE-STRIPS 5 (WS-366, 21 Dec): ...AND A TRICYCLE'S FIRST WHEEL IS THE GROUND'S TOO. Bound at three wheels only, the STOL Cessna touching Top of the World
+      // (5 m wide, 8 kt across) on one main was asked the air's into-wind bank on the wheels: it held 13-15 deg on one main and the nosewheel for 2.5 s, the
+      // brakes waited for the third wheel and it stopped 5-10 m past the end of 176 m. Any wheel down: the ground's bound
+      if (onWater ? onG > 0 : onG >= 1) phW = clamp(phW, -g('xwBankGround'), g('xwBankGround'));
       // G3331 (WATER-HEEL, 20 Oct - the float Cessna on the game's 8 kt leg, t66: on the step at 17-25 m/s the hull heeled 9 -> 35 deg
       // with the aileron on the roll-out's 0.30 stop, then over): ON THE WATER A HEEL PAST 8 DEG IS ANSWERED WITH THE WHOLE STICK - the
       // low float is the capsize, and a seaplane pilot holds full aileron to lift it (FAA-H-8083-23); under 8 deg, the 0.30 as before

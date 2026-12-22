@@ -374,7 +374,7 @@ function mount(host, ctx) {
   // (taxiOut, taxiOut1) or the site (an authored pattern's holds) makes no terrain modifier - the strip's grade reads its
   // centre, length, heading, profile, never the way out - so its commit rebuilds as a non-ground layer: no ground patch,
   // no re-sample of the world's ground under the premises (5-9 s of a taxi point's commit, headless)
-  const WAY_KEYS = { stand: 1, taxiOut: 1, taxiOut1: 1, site: 1 };
+  const WAY_KEYS = { stand: 1, taxiOut: 1, taxiOut1: 1, site: 1, hold: 1 };
   // G2917 (the user: "changing the traffic amount freezes it for a while - maybe 3 minutes"): A ROAD'S TRAFFIC IS NOT ITS
   // GROUND either - its traffic, its guardrail, its power line, its life, its name make no modifier and move no cover: no
   // patch, no ground re-sample (the cars, the rails, the poles are rebuilt by the renderer's own sync)
@@ -987,6 +987,13 @@ function mount(host, ctx) {
     strip.status((gb.key === 'hangar' ? 'the club hangar' : 'the stand') + ' of ' + gb.id + ' - drag it (the door\'s heading is a row of the strip\'s inspector)');
     return true;
   }
+  // a strip's two painted numbers, [the one landed on over end 0, over end 1] (25_airfield runwayDesignators)
+  function endNums(id) { const A = (R.aerodromes ? R.aerodromes() : []).find(a => a.id === id); return A && typeof runwayDesignators === 'function' ? runwayDesignators(A) : ['end 0', 'end 1']; }
+  // the orange point's one setter (the disc, the slider): whole metres, 5 m to half the strip; an authored pattern holds its own line-up, so it goes
+  function setHold(e, m) {
+    e.hold = Math.round(Math.max(5, Math.min((e.len || PG.RUNWAY_DEF.len) / 2, m)));
+    if (e.site && e.site.pattern) { const st = Object.assign({}, e.site); delete st.pattern; e.site = Object.keys(st).length ? st : null; }
+  }
   // a drag begins on a handle of the selected feature (the mouse's, or a script's by key)
   function startDrag(h, alt) {
     {
@@ -1094,6 +1101,10 @@ function mount(host, ctx) {
         if (i === T.length - 1) { const along = (L[0] - e.c[0]) * E.d[0] + (L[1] - e.c[1]) * E.d[1]; T[i] = [+(e.c[0] + E.d[0] * along).toFixed(2), +(e.c[1] + E.d[1] * along).toFixed(2)]; }
         else T[i] = [+L[0].toFixed(2), +L[1].toFixed(2)];
       }
+    }
+    else if (drag.runway === 'op') {   // THE ORANGE POINT (27_premises runwayHoldOf): metres in from the closed end, along the centreline
+      const e = found.entry, E = PG.runwayEnds(Object.assign({}, PG.RUNWAY_DEF, e)), H1 = PG.runwayHoldOf(Object.assign({}, PG.RUNWAY_DEF, e));
+      if (H1) setHold(e, (H1.end ? 1 : -1) * ((H1.end ? E.end1[0] : E.end0[0]) * E.d[0] + (H1.end ? E.end1[1] : E.end0[1]) * E.d[1] - L[0] * E.d[0] - L[1] * E.d[1]));
     }
     else if (drag.runway) {
       // a strip moved or turned drops its authored pattern: the graph was in the world frame of the old strip
@@ -1707,8 +1718,16 @@ function mount(host, ctx) {
         }
       }
       // THE ONE-WAY STRIP (v9): which end the landing comes over in calm air; a ridge at one end wants the other
-      rows.pills(insp, 'approach', [['', 'either end', 'the pilot picks the runway direction nearest its inbound track'], ['0', 'over end 0', 'land toward end 1, depart the other way'], ['1', 'over end 1', 'land toward end 0']], () => (e.approach === 0 || e.approach === 1) ? String(e.approach) : '',
-        v => ed(x => { x.approach = v === '' ? null : +v; }, 'approach of ' + id));
+      // (the user, 19 Dec: "End 0 and end 1 are ambiguous. Shouldn't we just give them the real numbers?" - the painted ones, runwayDesignators)
+      const NUM = endNums(id);
+      rows.pills(insp, 'use', [['', 'two-way', 'the pilot picks the direction by the wind and its track'], ['0', 'land ' + NUM[0] + ', take off ' + NUM[1], 'one-way: landed and left over the same end, the ' + NUM[0] + ' end'], ['1', 'land ' + NUM[1] + ', take off ' + NUM[0], 'one-way: landed and left over the same end, the ' + NUM[1] + ' end']], () => (e.approach === 0 || e.approach === 1) ? String(e.approach) : '',
+        v => ed(x => { x.approach = v === '' ? null : +v; delete x.departure; }, 'the way of ' + id));   // (no exception: a one-way strip has no way out of its own)
+      if (!WATER && (e.approach === 0 || e.approach === 1)) {
+        const H1 = () => PG.runwayHoldOf(Object.assign({}, PG.RUNWAY_DEF, e));
+        rows.slider(insp, 'orange point', 5, Math.max(10, Math.round((e.len || PG.RUNWAY_DEF.len) / 2)), 1, () => { const h = H1(); return h && h.in !== null ? h.in : PG.RWY_HOLD_IN; }, v => ed(x => setHold(x, v), 'orange point of ' + id, 'hold'),
+          v => v.toFixed(0) + ' m in from the ' + NUM[e.approach === 0 ? 1 : 0] + ' end' + (typeof e.hold === 'number' ? '' : e.stand ? ' (not set: the taxi way\'s own)' : ' (not set)'));
+        rows.note(insp, 'the orange disc: where the landing run ends, and where the aeroplane starts' + (e.stand ? ' its take-off after the taxi' : '') + '. Keep it on flat ground');
+      }
       // THE ALTIPORT (GTRAM): a mountain strip landed uphill and left downhill, the slope up to 20 %; switched on
       // with no approach named, it names the LOWER end (the profile's) - the one an altiport is landed over
       if (!WATER) rows.check(insp, 'altiport: land uphill (warns past 20 %)', () => !!e.altiport, v => ed(x => {
@@ -1762,13 +1781,13 @@ function mount(host, ctx) {
         numRow(insp, 'stand z (m)', () => e.stand.z, v => ed(x => { x.stand.z = +v.toFixed(2); }, 'stand of ' + id, 'sz'), metres);
         standHeading(insp, e.stand, e.taxiOut, f => ed(x => f(x.stand), 'heading of the stand of ' + id, 'shdg'));
         standPadRows(insp, e, id, ed);
-        wayRows(insp, e, 'taxiOut', 'the way out toward end 0', id, ed);
-        if (e.taxiOut1) wayRows(insp, e, 'taxiOut1', 'the way out toward end 1', id, ed);
-        else rows.button(insp, 'add a way out toward end 1', () => ed(x => { x.taxiOut1 = wayToward(x, x.stand, 1); }, 'way out of ' + id));
+        wayRows(insp, e, 'taxiOut', 'the way out to take off ' + endNums(id)[0], id, ed);
+        if (e.taxiOut1) wayRows(insp, e, 'taxiOut1', 'the way out to take off ' + endNums(id)[1], id, ed);
+        else rows.button(insp, 'add a way out to take off ' + endNums(id)[1], () => ed(x => { x.taxiOut1 = wayToward(x, x.stand, 1); }, 'way out of ' + id));
         rows.button(insp, 'remove the stand', () => ed(x => { x.stand = null; x.taxiOut = null; x.taxiOut1 = null; delete x.taxiOutVia; delete x.taxiOut1Via; }, 'stand of ' + id));
       } else {
         rows.button(insp, 'give it a stand and a way out', () => ed(x => { standUp(x); }, 'stand of ' + id));   // (G3094 TAXI-ALL)
-        rows.note(insp, 'no stand: the aeroplane starts 35 m in from end 0 (the stand tool puts one beside the strip)');
+        rows.note(insp, 'no stand: the aeroplane starts on the strip (the stand tool puts one beside it)');
       }
       // THE CLUB HANGAR (G434): the garage's own shell stood at the field - the building the aeroplane rolls
       // out of (the reveal shot keeps out of it); placed behind the stand facing it, then dragged by its disc

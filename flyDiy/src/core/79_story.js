@@ -299,7 +299,9 @@ function storyFinalPose(a, o) {
   o = o || {};
   const d = o.d || 3000, gs = o.gs || 0.06, V = o.V || 22, floor = o.floor || 60, sg = o.way === -1 ? -1 : 1;
   const ux = sg * CORE_MATH.cos(a.hdg), uz = sg * CORE_MATH.sin(a.hdg);
-  const sp0 = a.spawn || [a.x || 0, a.z || 0], elev = +a.elev || 0;
+  // ONE-WAY-OUT (19 Dec): a one-way strip's start stands at its closed end (spawnHdg); the aim is still measured from the station 35 m in from end 0
+  const sp0 = typeof a.spawnHdg === 'number' && a.len > 0 ? [a.x - CORE_MATH.cos(a.hdg) * (a.len / 2 - 35), a.z - CORE_MATH.sin(a.hdg) * (a.len / 2 - 35)]
+    : a.spawn || [a.x || 0, a.z || 0], elev = +a.elev || 0;
   const sp = sg > 0 ? sp0 : [2 * (a.x || 0) - sp0[0], 2 * (a.z || 0) - sp0[1]];
   const ax = sp[0] + 60 * ux, az = sp[1] + 60 * uz;            // the aim point, 60 m in from the landing end
   const x = ax - d * ux, z = az - d * uz;

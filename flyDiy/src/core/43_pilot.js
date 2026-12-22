@@ -607,7 +607,41 @@ function makePilot(sim, def, world, opts) {
   // (Vr is reached before the sheet's lift-off point), the stop from Vr, the
   // reserve — the SAME arithmetic the roll rejects with, so the planner and
   // the judge never disagree
-  const runNeeded = () => ST.needK * (0.85 * (A.TORun ?? 500) + stopDist(A.VRot || 18) + reserveOf());
+  // NINE-STRIPS 7 (USER 21 Dec, "pilot tries to take off at too low speeds"; "normally lift off happens at 1.2-1.3 Vs"): THE ROTATION AND
+  // THE LIFT-OFF ARE THE CARD'S OWN STALL AT ITS TAKE-OFF FLAP, x1.15 and x1.2. GEN_VRATIO's VRot is 0.99 of the clean Vs, and the wheels
+  // leaving over it took the lift-off attitude at 9 deg/s: the user's Dart 20 / 40 flew off, sank back onto the strip, bounced and
+  // flew off again. The stall at the take-off flap is the sheet's, between Vs (clean) and Vs0 (landing flap) by the lever (44_vprofile's
+  // reading); a card's own VRot over it stands. A deliberate short-field departure (a STOL card's, stolOn) and a hull keep their own
+  // technique. The run the planner asks grows with the lift-off's energy, so the planner and the roll's judge still agree
+  // NINE-STRIPS 10 (the USER 21 Dec ~19:15: "we may adjust it. 1.3, or even a safe 1.4 if we have the space, on long runways, and up to 1.1
+  // on shorter challenging strips"): THE LIFT-OFF FACTOR IS CHOSEN BY THE RUNWAY'S MARGIN, once per departure. 1.4 Vs where the strip is
+  // well over the run 1.4 needs (x liftoffRoomK 1.3), 1.3 where it holds 1.3's run, and below that the highest of 1.25 / 1.2 / 1.15 / 1.1
+  // whose run fits; 1.1 is the floor (the go/no-go then judges as before). The rotation is 0.05 under it (1.15 at 1.2, as NINE-STRIPS 7).
+  // The run the planner and the roll's judge ask is the one at the factor CHOSEN, and the choice is written to the report (report.liftoffK: the factor, the speed, the run at it, the strip), one row a take-off
+  const vsTO = () => {
+    const vr0 = A.VRot || 18, S_ = sheetOf(), F_ = def.params.flaps, S1 = (S_ && S_.Vs) || vr0 / 0.99, S0 = (S_ && S_.Vs0) || S1;
+    const fk = S0 < S1 && F_ ? clamp((F_.to ?? 0) / (F_.ldg ?? 1), 0, 1) : 0;
+    return S1 - (S1 - S0) * fk;
+  };
+  const ownTO = () => sim.hydro || stolOn() || (ap.dep && ap.dep.technique === 'short');
+  const vAtK = (k, lo) => Math.max(A.VRot || 18, (lo ? k : k - 0.05) * vsTO());
+  const needAtK = k => ST.needK * (0.85 * (A.TORun ?? 500) * Math.max(1, (vAtK(k, true) / ((A.VRot || 18) * 1.05)) ** 2) + stopDist(vAtK(k, false)) + reserveOf());
+  const loKOf = () => {
+    const fr = ap.route && ap.route.from;
+    if (A.liftoffVsK != null) return A.liftoffVsK;
+    if (ap.loKFor === fr && ap.loK) return ap.loK;
+    const L = (fr && fr.len) || 1100;
+    let k = 1.1;
+    if (needAtK(1.4) * (A.liftoffRoomK ?? 1.3) <= L) k = 1.4;
+    else for (const kk of [1.3, 1.25, 1.2, 1.15]) if (needAtK(kk) <= L) { k = kk; break; }
+    ap.loKFor = fr; ap.loK = k; ap.loKSaid = false;
+    return k;
+  };
+  const vrTO = (lo) => {
+    if (ownTO()) return A.VRot || 18;
+    return vAtK(loKOf(), lo);
+  };
+  const runNeeded = () => ST.needK * (0.85 * (A.TORun ?? 500) * Math.max(1, (vrTO(true) / ((A.VRot || 18) * 1.05)) ** 2) + stopDist(vrTO(false)) + reserveOf());
   // STRIP-LANE: a strip whose aerodrome carries `micro` (chaos > 0, DIRT-STRIP's bumps and stones) - its turns are made on
   // the centreline, in the rolled band (planDeparture, TAXI's pivots, LINEUP)
   // ALTI-ROUGH (the user's bumps on tw_ski 0.2, afb-0220-b2, 17 Nov; A0: 'the turn on the spot on Skyline's apron is the user's own altiport
@@ -786,7 +820,10 @@ function makePilot(sim, def, world, opts) {
     ap.shortFld = false;
     ap.budget = Math.max(ap.budget, routeBudget(from, to));
   };
-  ap.setRoute = (from, to) => setRoute0(from, landable(from, to));
+  // ONE-WAY-OUT (19 Dec): a start on a one-way strip's own spawn (its closed end, the nose to the open one: 27_premises spawnHdg) rolls
+  // with no taxi and no plan - the roll's direction is that nose, not the strip's heading (it read 19 m of runway ahead and gave up)
+  ap.setRoute = (from, to) => { setRoute0(from, landable(from, to));
+    if (from && typeof from.spawnHdg === 'number' && ap.phase === 'ROLL') setTakeoffDir([snap(CORE_MATH.cos(from.spawnHdg)), snap(CORE_MATH.sin(from.spawnHdg))]); };
   setRoute0(world ? world.aerodromes[0] : HOMEISH, world ? world.aerodromes[0] : HOMEISH);
   let holdN = 0, planN = 0;
   // G771: `opts.atHold` = the pose ap.lineupPose() gave, the aeroplane placed on it (placeAtLineup): DEPART
@@ -811,7 +848,7 @@ function makePilot(sim, def, world, opts) {
     // count and the committed flags of the last leg were carried into it (a
     // multi-hop's second take-off began two balks from ABORT, a second
     // arrival with no go-around left and 'committed' already said)
-    rollN = 0; ap.gaN = 0; ap.gaWhy = null; committed = false; committedTO = false;
+    rollN = 0; ap.gaN = 0; ap.gaWhy = null; ap.gaLong = 0; ap.gaHigh = 0; ap.gaLastHigh = false; committed = false; committedTO = false;
     ap.budget = Math.max(ap.budget, ap.t + routeBudget(from, to));
     // G2450 EAST-POINT-DEPART: A STRIP SHORTER THAN THE LANDING RUN IS NOT A DESTINATION. The machine sheet's landing run
     // (LDGrun: the touchdown speed's stop) over the strip's length: the Jodel (183 m) and the metal Cessna (249 m) sent to
@@ -937,6 +974,15 @@ function makePilot(sim, def, world, opts) {
   // (the nose 180 deg from a target nobody refreshed) steps 2 pi in one
   // 1/60 s step, a 377 rad/s spike the 2 s washout then holds for seconds
   // — the downwind's rudder square wave on its +-0.25 stop, measured (now in SV.sense)
+  // NINE-STRIPS (20 Dec): THE STRIPS FLOWN WITH THE NARROW STRIP'S CARE: under 25 m wide, or any width with more than 1.5 m/s across it (HOME in 8 kt: the Carbon Cub's
+  // take-off left it sideways, the STOL Cessna swung 30 deg after the touch). The wind read from the strip itself, every 20 s
+  const xwC = { a: null, t: -99, v: 0 };
+  const tight = (a) => { if (!a) return false; if ((a.wid || 99) < 25) return true;
+    if (xwC.a !== a || ap.t - xwC.t > 20 || ap.t < xwC.t) { const w = windAt(a, 10); xwC.a = a; xwC.t = ap.t; xwC.v = Math.abs(w[1] * CORE_MATH.cos(a.hdg || 0) - w[0] * CORE_MATH.sin(a.hdg || 0)); }
+    return xwC.v > 1.5; };
+  const narrowTo = () => !sim.hydro && !!((ap.plan && ap.plan.bowl) || (ap.route && tight(ap.route.to)));
+  const narrowRoll = () => !sim.hydro && ap.phase === 'ROLL' && !!(ap.route && tight(ap.route.from));
+  let axI = 0;   // NINE-STRIPS: the light trike's axis rudder's integral (the 'RWY' law)
   let flatRoll = null;                       // G630.1: the level stretch of a sloped strip the rollout rolls on to
   const wrapPi = servoWrapPi;
   let pendReEng = false;
@@ -955,7 +1001,7 @@ function makePilot(sim, def, world, opts) {
   // G381: the arc turn in progress, the latched level altitude before the
   // slope, the flare's own integrator / cap / timescale, a three-point flag
   let finalLevel = null;
-  let flThr0 = 0, flWI = 0, flDI = 0;   // G3079 (FLOATS-FIX, PERSONA-2 G2462's): the water flare's power - the approach throttle at the flare's start, its integrator; flDI: G2385, its drift integrator
+  let flThr0 = 0, flWI = 0, flDI = 0, flSI = 0, flAF = 0;   // G3079 (FLOATS-FIX, PERSONA-2 G2462's): the water flare's power - the approach throttle at the flare's start, its integrator; flDI: G2385, its drift integrator
   let flDbg = null;
   let flThPk = 0, flI = 0, flCap = 0, flTau = 3.2, flVsF = 0, tdThree = false, altG = 0, flH0 = 1;   // altG: GTRAM, the altiport's grade at the aim; flH0: STOL-PILOT, the flare's entry height
   // G381.1: the power assist on the approach (see apply)
@@ -1016,6 +1062,10 @@ function makePilot(sim, def, world, opts) {
     if (Math.min(sa, sb) < 30 && Math.abs(sa - sb) > 0.5) return sa > sb ? 1 : -1;
     return wrapPi(hdgT - Math.atan2(nose[1], nose[0])) >= 0 ? 1 : -1;
   };
+  // THE ORANGE POINT (19 Dec 2026, the user's drawing; 27_premises runwayHoldOf): where a one-way strip's own point is set, the turn's spot
+  // and the line-up are THERE - never further back toward the closed end, whatever the strip behind it would add (the user placed it: flat
+  // ground, clear of the tents). `t`: the take-off direction; the point counts only for a take-off from its end. Never under the wing's own room
+  const turnIn = (from, t) => { const own = from && from.holdIn > 0 && t && (t[0] * CORE_MATH.cos(from.hdg) + t[1] * CORE_MATH.sin(from.hdg) > 0 ? 0 : 1) === from.holdEnd; return own ? Math.max(pivRoom(), from.holdIn) : pivRoom(); };
   // G1943: THE HUMAN IN THE LOOP (a profile's skill; the expert never enters it) - the reaction's delay line on the
   // stick and pedals, the ham-fist's disturbance (an Ornstein-Uhlenbeck sequence, 0.3 s, from a fixed seed: every
   // flight of a profile is the same flight, the gates stay deterministic)
@@ -1216,7 +1266,8 @@ function makePilot(sim, def, world, opts) {
   let heldSeed = false, heldJudged = null, heldTail = null;
   // G975: the landing flap the ELEVATOR can hold (FINAL, below) - a cap that only comes down, kept for the flight
   let fLandCap = 1, fCapT = 0, deF = 0, xwFlap = false;   // xwFlap: G2816, this approach's crosswind flap cap
-  let abortV0 = null, abortS0 = null, committedTO = false;
+  let edgeOff = null;   // NINE-STRIPS: the strip ends at an edge the ground falls away from (ROLL)
+  let abortV0 = null, abortS0 = null, committedTO = false, rollAirT = 0;
   ap.reEngage = (o) => {
     pendReEng = true; reEngAir = true;
     if (o && typeof o.phase === 'string' && o.phase !== ap.phase) go(o.phase);
@@ -1360,7 +1411,9 @@ function makePilot(sim, def, world, opts) {
   // least (AIM 4-3-3), and long enough that the height from the abeam point comes off at gDes over that same distance + the base - 150 s at most
   const p3Final = (gs, hC, W, V, short) => {
     const gD = gDes();
-    return clamp(Math.max((short ? 60 : 45) * V, (short ? 152 : 122) / gs, (hC - gD * W) / (gs + gD)), 400, Math.max(400, 150 * V));
+    // (NINE-STRIPS cut 2, 21 Dec: ...and after a go-around for the height a third longer per go-around: the second circuit is not the first)
+    const gL = 1 + 0.33 * Math.min(2, ap.gaLong || 0);
+    return clamp(Math.max((short ? 60 : 45) * V * gL, (short ? 152 : 122) / gs, (hC - gD * W) / (gs + gD)), 400, Math.max(400, 150 * V * gL));
   };
   const gammaGA = () => { const S = sheetOf(); return S && S.gammaClimb ? 0.8 * S.gammaClimb : 0.08; };
   // PILOT-UNIFY: mode 'glide' (gliderCircuitPlan) - no go-around and no climb-out to weigh: the wind, the slope and the approach
@@ -1719,7 +1772,10 @@ function makePilot(sim, def, world, opts) {
       const feelT = shortT && !stolL0 && !water && !trike && stolQual && (feelLaw() || A.tailArrive === 'three');
       const stolT = shortT && stolL && !feelT;
       const Vbase0 = shortT && VApprShort() ? VApprShort() : (sheetVAppr() ?? A.VAppr);
-      const Vbase = upE ? clamp(upE.vT / 0.95, Vbase0, (A.upApprMaxK ?? 1.4) * Vbase0) : Vbase0;   // WS-112 ALTI-ENERGY
+      // NINE-STRIPS (19 Dec): ...from the SHORT field's speed up on a short strip: an aeroplane whose engine climbs the hill needs no more (the STOL Cessna
+      // at Barely A Strip, 217 m: 26 m/s for a slope its power climbs, touching 158 m in)
+      const VupLo = upE && short && VApprShort() ? Math.min(Vbase0, VApprShort()) : Vbase0;
+      const Vbase = upE ? clamp(upE.vT / 0.95, VupLo, (A.upApprMaxK ?? 1.4) * Vbase0) : Vbase0;   // WS-112 ALTI-ENERGY
       // G1936 (PILOT-ONE, the user: "aim for touching down at the beginning of the strip"): the short aim is 10 m
       // in (6 % of a longer short strip) - the hold-off's float carries the wheels on from there; 30 m in left the
       // user's Cub 120 m of East Point's 150 for a 135 m landing run, and it touched 213 m in (below)
@@ -1765,6 +1821,30 @@ function makePilot(sim, def, world, opts) {
       D = Object.assign({}, D, q);
     }
     ap.gs = D ? clamp(Math.max(A.gs, 1.05 * D.reqGs), A.gs, Math.max(A.gs, gsMax())) : A.gs;
+    // NINE-STRIPS cut 2 (21 Dec): THE SLOPE FROM THE AIM FLOWN (25_airfield reqFrom) when that is gentler: the obstacle's slope above is read from
+    // the threshold, and an aim already down the strip clears it on far less. The user's flapless Skymaster at Jolene 13/31: a 7.6 m tree 25 m
+    // out asked 17 deg, the plan flew the 8.9 deg cap to an aim 514 m in (2.4 deg clears it from there), the circuit was built for 8.9 deg, the
+    // aeroplane makes 7 at idle - 16 and 18 m high, two go-arounds. The least slope (from the type's own) whose final, so long, clears from the aim
+    let gAim = null;   // (the least slope that clears from the aim: the go-around's replan below goes no lower)
+    if (D && M && M.reqFrom && ap.appr && ap.xAim != null) {
+      const aimIn = ap.xAim - (alongOf(F, [to.x, 0, to.z]) - to.len / 2);
+      if (aimIn > 0) {
+        let gA = A.gs;
+        for (const gT = ap.gs; gA < gT; gA += 0.005) {
+          const q = M.reqFrom(D.k, P3_ ? p3Final(gA, hC, ST.patW * Rturn, ap.VAppr, ap.shortFld) : Infinity, aimIn);
+          if (1.05 * q.reqGs <= gA) break;
+        }
+        gAim = gA;
+        if (gA < ap.gs - 1e-4) { ap.appr.gsAim = Math.round(gA * 1000) / 1000; ap.appr.gsThr = Math.round(ap.gs * 1000) / 1000; ap.gs = gA; }
+      }
+    }
+    if (ap.gaHigh > 0 && !ap.stolFld) {   // (the go-around's: above)
+      // (rounds 21 Dec: 0.85 x gsFly took the Skymaster to 5.9 deg over the 7.6 m obstacle measured from the threshold - and its power flare ballooned to 31 m
+      // five times. The replan is the least slope that clears: from the aim where it is measured (gAim), else the slope the obstacle asks; the type's at least)
+      const g1 = clamp(gAim ?? (D ? Math.max(A.gs, Math.min(gsMax(), 1.05 * D.reqGs)) : A.gs), A.gs, ap.gs);
+      if (g1 < ap.gs - 1e-4) { if (ap.appr) ap.appr.gsGa = Math.round(g1 * 1000) / 1000; ap.gs = g1; }
+      if (ap.gaLastHigh && ap.gaSaidN !== ap.gaN) { ap.gaSaidN = ap.gaN; say('ga-replan', 'went round high: this circuit flies a longer final' + (ap.appr && ap.appr.gsGa ? ' on ' + (Math.atan(ap.gs) * 57.3).toFixed(1) + ' deg' : '')); }
+    }
     // DESCENT (15 Nov): the slope's source, for the log (ap.appr.gsWhy): the type's, an obstacle's, the STOL slope, the airframe's own
     let gsWhy = ap.gs > A.gs + 1e-4 ? 'obstacle' : 'type';
     // STOL-PILOT: THE STOL APPROACH IS STEEPER AND FLOWN ON POWER (FAA-H-8083-3: full flap, the power holding the speed,
@@ -1917,7 +1997,20 @@ function makePilot(sim, def, world, opts) {
   // speed itself with the landing flap coming out, at 26 deg of bank (the stall 5 % up, the approach speed still 1.2 x it), on the radius that
   // speed turns WITH THE DAY'S WIND behind it. BOWL_CL is the room asked of a circle: one with less is taken only when none has it
   const BOWL_BANK = Math.max(bankLim, 0.45), BOWL_CL = 30;
+  // NINE-STRIPS (19 Dec): ...ON ITS OWN SLOPE. ap.gs is raised for the hill across the long final, which the circle is not flown over: at Barely A
+  // Strip 9.4 deg, the STOL Cessna's whole glide at idle - it crossed the foot at 26 m/s and touched 35 m from the top. The least slope (the type's,
+  // the STOL's) whose circle has 10 m over the room asked; none, the slope as it was
   const bowlPlan = (F, Diaf, to) => {
+    const gT = ap.gs, g0 = Math.min(gT, Math.max(A.gs, ap.stolFld ? (A.gsStol ?? 0.12) : 0)), B0 = bowlPlanAt(F, Diaf, to);
+    if (!B0) return null;
+    for (let g = g0; g < gT - 1e-4; g += 0.01) {
+      ap.gs = g; const B = bowlPlanAt(F, Diaf, to, true);
+      if (B && B.clear >= BOWL_CL + 10) { if (ap.appr) { ap.appr.gs = Math.round(g * 1000) / 1000; ap.appr.gsWhy = 'bowl'; } return B; }
+    }
+    ap.gs = gT;
+    return B0;
+  };
+  const bowlPlanAt = (F, Diaf, to, inside) => {
     if (!world || typeof world.terrainH !== 'function') return null;
     const gear = (gearH ?? restH0) || 0, hAim = aimAlt();
     const top = (x, z) => groundH(x, z) + (world.canopyH ? world.canopyH(x, z, 8) : 0);
@@ -1927,7 +2020,7 @@ function makePilot(sim, def, world, opts) {
       const cl = hAim - gear + d * ap.gs - h;
       if (!through && cl >= (d < 250 ? 2 : 8)) dMax = d; else through = true;
       if (cl < 2) break;
-      if (d + 20 > Diaf) return null;                            // the whole final is over the ground
+      if (d + 20 > Diaf && !inside) return null;                 // the whole final is over the ground
     }
     const wB = windAt(to, 100), vD = ap.VAppr * ST.VapprK + Math.hypot(wB[0], wB[1]), R0 = Math.max(120, 1.1 * vD * vD / (9.81 * Math.tan(BOWL_BANK)));
     let best = null;
@@ -2342,7 +2435,7 @@ function makePilot(sim, def, world, opts) {
       // there (LINEUP's creep, then the pivot); a tricycle has its own set-up (LINEUP, G1949: 8 m short)
       ap.pivSpot = null;
       if (!trike && (nose[0] * t[0] + nose[1] * t[1]) < -0.2 && (tightS || runAhead < need)) {
-        const spot = pivRoom(), dEnd = sPos + from.len / 2;
+        const spot = turnIn(from, t), dEnd = sPos + from.len / 2;
         if (dEnd > spot + 3) ap.pivSpot = { x: from.x - t[0] * (from.len / 2 - spot), z: from.z - t[1] * (from.len / 2 - spot), spot, from: Math.round(dEnd) };
       }
       return 'LINEUP';
@@ -2357,7 +2450,7 @@ function makePilot(sim, def, world, opts) {
     // (STRIP-LANE 2: ...and on a rough strip; over 300 m it turns where the run it needs + 30 m is ahead, not at the end:
     // w7's 1020 m at a rough strip's walking pace would outlast the taxi's own clock)
     if (!trike && onStrip && isFinite(RgMin) && (tightS || roughS) && Math.abs(cross) <= 4 && (nose[0] * t[0] + nose[1] * t[1]) > 0.2) {
-      const spot = pivRoom(), sEnd = tightS ? -(from.len / 2) + spot : Math.max(-(from.len / 2) + spot, from.len / 2 - need - 30);
+      const spot = turnIn(from, t), sEnd = tightS || spot > pivRoom() ? -(from.len / 2) + spot : Math.max(-(from.len / 2) + spot, from.len / 2 - need - 30);
       if (sPos - sEnd > spot + 3) {
         ap.path = null; ap.taxiPath = null; ap.stopAfterLineup = true;
         ap.taxiTgt = [from.x + t[0] * sEnd, from.z + t[1] * sEnd];
@@ -2460,7 +2553,7 @@ function makePilot(sim, def, world, opts) {
       // HOLD at once backtracked the 26 m the skip had not. HOLD's own numbers, so the two never disagree
       const topQ = (q, how, tD) => {
         if (!trike && !sim.hydro && (from.len || 1100) < 300 && tD) {
-          const spot = pivRoom(), behind = (q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2;
+          const spot = turnIn(from, tD), behind = (q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2;
           const short = !from.altiport && isFinite(RgMin) && 0.85 * (A.TORun ?? 500) + reserveOf() > from.len - behind;
           if ((from.altiport || short) && behind - spot >= (from.altiport ? 8 : 20)) return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
         }
@@ -2570,6 +2663,9 @@ function makePilot(sim, def, world, opts) {
     let tx = ap.targetDir[0], tz = ap.targetDir[2];
     if (ap.trackHold) {
       const L = ap.phase === 'ROLL' || ap.phase === 'ROLLOUT' || ap.phase === 'ABORT' ? (A.lookRoll ?? 25)
+              // NINE-STRIPS (20 Dec): the short final after the circle (16 s of it) closes on its line 6.5 s ahead: at the long final's look (263 m for the STOL
+              // Cessna, 11 s) it was still 1.3 m off Barely A Strip's line, 5 m wide, at the touch
+              : (ap.phase === 'FINAL' || ap.phase === 'FLARE') && ap.plan && ap.plan.bowl && ap.plan.bowl.done ? Math.min(lookA, Math.max(80, 6.5 * Math.hypot(vcg[0], vcg[2])))
               : ap.phase === 'FINAL' || ap.phase === 'FLARE' ? lookA
               : (ap.phase === 'LINEUP' && trike && ap.route && ap.route.from && (ap.route.from.len || 1100) < 300) ? (ap.route.from.altiport ? (A.altiLook ?? 10) : 20)   // G1949: a tricycle's line-up after its turn on a short strip merges in metres (150 m of look: 2 deg toward a centreline 6 m away); ALTI-LINEUP: on an altiport in 10 (below)
               : (ap.phase === 'LINEUP' && SWIV) ? 60   // G3578: a full swivel's line-up merges on its own circle (the DC-3's 58 m at the line-up's rudder; 150 m crawled 5 m in 30 s)
@@ -2605,7 +2701,11 @@ function makePilot(sim, def, world, opts) {
 
     const thRaw = Math.asin(clamp(-xA[1], -1, 1));
     const phRaw = Math.atan2(-zR[1], yU[1]);
-    const beta = (vcg[0]*zR[0] + vcg[1]*zR[1] + vcg[2]*zR[2]) / Math.max(Vt, 5);
+    // NINE-STRIPS (20 Dec): THE SLIP IS IN THE AIR. Read on the ground velocity a crab in a crosswind is a slip: the rudder held it off, and the wings leaned against
+    // the rudder - in 8 kt the STOL Cessna asked 7 deg of bank on Barely A Strip's short final, flew 3 and went 20 m wide. So far only for a flight to a strip
+    // under 25 m wide, or with a circle in its plan: the fleet's own reading is a change of its own, with its own gates
+    const wB = narrowTo() || narrowRoll() ? (o_.windX || 0) * zR[0] + (o_.windY || 0) * zR[1] + (o_.windZ || 0) * zR[2] : 0;
+    const beta = (vcg[0]*zR[0] + vcg[1]*zR[1] + vcg[2]*zR[2] - wB) / Math.max(Vt, 5);
     if (pendReEng) {
       pendReEng = false;
       SV.relatch();                           // every servo memory, from the live state (SV.sense)
@@ -2903,10 +3003,13 @@ function makePilot(sim, def, world, opts) {
       // 17.6 m/s' at 847 s, the touch judged at 21.3 m/s and the 250 m strip refused (171 m needed = 171 m left) for strip 13.
       // Not judged while slipping nor for 2 s after it
       if (slipK > 0.02) slipLastT = ap.t;
-      const eSat = (deHeld() > 0.30 || (!capRamp && SV.Ith >= SV.IthMax - 1e-3 && (PRA ? thShortH : SV.thCA - th) > 0.03)) && V > (o.ias || A.VAppr) + 0.5
+      // NINE-STRIPS (19 Dec): nor on the way down inside a bowl: the circle is joined level and fast with no flap. The STOL Cessna, 32 m/s there, read
+      // 'cannot hold 28.8', kept the raise for the flight and crossed Barely A Strip's foot 8 m high at 26.8 (its approach: 24), touching 24 m from its top
+      const inBowl = !!(ap.plan && ap.plan.bowl && !ap.plan.bowl.done);
+      const eSat = !inBowl && (deHeld() > 0.30 || (!capRamp && SV.Ith >= SV.IthMax - 1e-3 && (PRA ? thShortH : SV.thCA - th) > 0.03)) && V > (o.ias || A.VAppr) + 0.5
                    && (!PRA || ap.phase === 'FINAL') && ap.t - slipLastT > 2
                    // G3914: a descending circuit's base turn pulls for the bank. The metal Cessna, 37 m/s and 23 deg on the base, read 'cannot hold 33.2' and came down its final at 37 (Vref 28.8), touching at 1.46 Vs
-                   && (!P3_ || (ap.phase === 'FINAL' && Math.abs(SV.ph) < 0.17));
+                   && (!(P3_ || narrowTo()) || (ap.phase === 'FINAL' && Math.abs(SV.ph) < 0.17));   // (NINE-STRIPS: a circle's short final the same)
       tDeSatT = eSat ? tDeSatT + dt : Math.max(0, tDeSatT - dt);
       if (tDeSatT > 1.5) tVAdapt = Math.min(tVAdapt + 0.5 * dt, 0.25 * (o.ias || A.VAppr));
       if (sim.hydro && !eSat) { tVOkT += dt; if (tVOkT > 3 && SV.aDe < 0.25) tVAdapt = Math.max(0, tVAdapt - 0.25 * dt); } else tVOkT = 0;
@@ -3152,9 +3255,29 @@ function makePilot(sim, def, world, opts) {
         case 'LOC': airLateral(SEL.bank ?? bankLim); break;
         case 'DECRAB':
           // G381 (the sign: -K x e, the ground's own) + G970 (the slow integral): 39b_servos.js
-          SV.decrab(0.12);
+          // NINE-STRIPS: ...gently at a short strip's speed (39b): 13 deg of crab kicked off in a second dropped the Carbon Cub's wing 3 m up at Top of the World
+          SV.dcSoft = narrowTo() && ((ap.plan && ap.plan.bowl) || (ap.route.to.wid || 99) < 25);
+          SV.decrab(SV.dcSoft ? Math.min(0.12, SEL.bank ?? 0.12) : 0.12);
           break;
-        case 'RWY': groundSteer(); break;
+        case 'RWY':
+          // NINE-STRIPS: the roll-out of a strip under 25 m wide steers on one wheel's brake too once the rudder nears its stop (39b groundSteer)
+          SV.rollLead = narrowRoll();   // (and its take-off roll's rudder leads the wind too)
+          SV.rollToe = ap.phase === 'ROLLOUT' && !sim.hydro && !!(ap.route && tight(ap.route.to));
+          // ...and a tricycle still light on its wheels is FLOWN straight in a crosswind (the flare's decrab: the wing into the wind, the rudder on the nose, and the
+          // rudder the slip asks once the power is cut): the STOL Cessna skipped for two seconds on Barely A Strip at 18 m/s, steered by a nosewheel that held
+          // nothing, swung 20 deg into 8 kt from one side and slid 3 m off from the other
+          if (SV.rollToe && trike && ap.frame && (V > 0.7 * (A.VRot || 18) || (flatRoll && flatRoll.climb && Vg > 4)) && SV.decrabArmed(0, ap.frame)) {
+            // (the rudder on the strip's AXIS: the roll's look, 25 m, aimed the nose across the wind for a metre of offset; the bank brings it back to the line)
+            const FR = ap.frame, ax = ap.dirX * FR.ux, az = ap.dirX * FR.uz, eX = Math.atan2(az * nose[0] - ax * nose[1], ax * nose[0] + az * nose[1]);
+            // (...and 3 deg of nose at most for the metres off it, with an integral for the swing the power brings when it comes back on for the climb:
+            // the bank alone left the STOL Cessna 2.5 m off a strip 5 m wide)
+            const off = -ap.dirX * ((cg[2] - FR.oz) * FR.ux - (cg[0] - FR.ox) * FR.uz), clb = !!(flatRoll && flatRoll.climb), eO = eX + clamp((clb ? 0.06 : 0.05) * off, clb ? -0.09 : -0.055, clb ? 0.09 : 0.055);   // (5 deg of nose up the slope: 3 slid 1.7 m down the wind at 8-12 m/s)
+            if (phaseT < 0.1) axI = 0;
+            axI = clamp(axI + 1.5 * eO * dt, -0.2, 0.2);
+            // (the power back on for the climb, 0.3 to 1 in a second, swung the nose 17 deg left: the rudder leads it, by the propeller's own hand)
+            const pSw = -0.25 * (c.thr || 0) * ((def.params.engines && def.params.engines[0] && def.params.engines[0].sense) ?? 1);
+            SV.decrab(0.12); c.dr = clamp((clb ? clamp((Vg - 6) / 6, 0, 1) : 1) * SV.beta - 2.6 * eO - 1.0 * SV.eR - axI + pSw, -0.5, 0.5); break; }
+          groundSteer(); break;
         case 'TAXI': c.dr = SEL.dr;   // the follower's rudder (da from the governor)
           // G3800 (TAILWHEELS): A CASTORING TAILWHEEL (a lockable one unlocked to taxi, a steerable one broken out)
           // steers nothing: the follower's demand goes to the toe brakes too (brakeD > 0 yaws as dr > 0 does), as the
@@ -3253,7 +3376,12 @@ function makePilot(sim, def, world, opts) {
         // is the elevator's alone
         const cap = highThrust ? 0 : cap0;
         const tight = ap.shortFld && flLeft < stopDistShort(V) + 40, sinkNow = -vcg[1];
-        pAsst = clamp(pAsst + (sat && !(tight && sinkNow < 1.0) ? (A.apAssistRate ?? 0.50) : (tight && sinkNow < 0.9) ? -1.0 : free ? -0.25 : 0) * dt, 0, cap);
+        // NINE-STRIPS 9 (WS-366, the user 21 Dec: the Bee "flares far too much, therefore it climbs again, stalls itself and crashes"; "the flare should
+        // ensure that the plane keeps a negative vertical speed"): THE CUSHION NEVER HOLDS A CLIMB. Under 1.15 Vs0 the assist wound to its 0.40 and
+        // only a fast, free stick took it off: the Bee (a Rotax 915 on 422 kg) went from 1.3 m/s of sink at 2 m to 0.5 m/s UP, back to 4 m, and
+        // floated 240 m. The sink under the guard (0.15 m/s) takes the power off at once (1 a second) and nothing winds it up there
+        const rising = sinkNow < (A.flareClimbGuard ?? 0.15);
+        pAsst = clamp(pAsst + (rising ? -1.0 : sat && !(tight && sinkNow < 1.0) ? (A.apAssistRate ?? 0.50) : (tight && sinkNow < 0.9) ? -1.0 : free ? -0.25 : 0) * dt, 0, cap);
         if (pAsst > 0) c.thr = clamp(c.thr + pAsst, 0, 1);
       } else pAsst = 0;
       AF.fd = { pitch: SV.thCA, bank: SV.phCA };
@@ -3409,6 +3537,11 @@ function makePilot(sim, def, world, opts) {
     const goAround = why => {
       const fitLast = heldJudged === 'short' || heldJudged === 'normal';   // G3491: the last approach judged landable
       ap.gaN = (ap.gaN || 0) + 1; ap.gaWhy = why;
+      // NINE-STRIPS cut 2 (21 Dec): A GO-AROUND FOR THE HEIGHT CHANGES THE NEXT CIRCUIT. Re-planned from the same numbers the user's Skymaster flew the
+      // same circuit to within metres and went round 18 m high as it had 16 m high: high or low, the next final is longer (p3Final), and after a
+      // high one the slope is no steeper than 0.85 of what the airframe makes at idle (the plan, below)
+      if (/high |low |under the strip|terrain under/.test(why)) { ap.gaLong = (ap.gaLong || 0) + 1; if (/high /.test(why)) ap.gaHigh = (ap.gaHigh || 0) + 1; }
+      ap.gaLastHigh = /high /.test(why);
       say('go-around', why + ' (attempt ' + ap.gaN + ')');
       go('GOAROUND'); gaT = 0; SV.IthMaxT = 0.15; finalLevel = null; tVAdapt = 0; tDeSatT = 0; tPinT = 0; heldSeed = !!ap.vHeld; heldJudged = null; heldTail = null; ap.stripShortSaid = false;
       // G2460: A GO-AROUND IS ANOTHER CIRCUIT - the watchdog's patience with it (the Wipline C172's ham-fist went round
@@ -3722,7 +3855,11 @@ function makePilot(sim, def, world, opts) {
       const gH = d => groundH(cg[0] + ux * d, cg[2] + uz * d), h0 = gH(0);
       // the steepest 10 m on the way up, and whether full power could start the aeroplane up it from a standstill (static
       // T/W over that grade and 4 % of rolling drag, with a 15 % margin): if not, the top is reached only on the landing's speed
-      const withG = r => { let g = 0; for (let d = 0; d < r.d; d += 5) g = Math.max(g, (gH(d + 5) - gH(d - 5)) / 10); r.gMax = g; r.steep = g + 0.04 > 0.85 * T0W * Math.min(1, GP.cap); return r; };
+      // NINE-STRIPS (20 Dec): ...AND ON A GENTLE HILL (under 10 %) 10 m SHORT OF THE STRIP'S END, the nose and its turn inside it: the Carbon Cub rolled up
+      // Cabin Lake Meadow (4 %) to 8 m from the end, its propeller in the shed there
+      const withG = r => { let g = 0; for (let d = 0; d < r.d; d += 5) g = Math.max(g, (gH(d + 5) - gH(d - 5)) / 10); r.gMax = g;
+        if (g < 0.10 && r.d > rem - 10) { r.d = Math.max(5, rem - 10); r.x = cg[0] + ux * r.d; r.z = cg[2] + uz * r.d; r.hTop = gH(r.d); }
+        r.steep = g + 0.04 > 0.85 * T0W * Math.min(1, GP.cap); return r; };
       for (let d = 10; d <= rem - 3; d += 5)
         if (Math.abs((gH(d + 10) - gH(d - 10)) / 20) < 0.02 && gH(d) > h0 + 1) return withG({ x: cg[0] + ux * d, z: cg[2] + uz * d, ux, uz, d, hTop: gH(d), t0: ap.t, climb: true });
       if (rem > 15 && gH(rem - 5) > h0 + 2) return withG({ x: cg[0] + ux * (rem - 5), z: cg[2] + uz * (rem - 5), ux, uz, d: rem - 5, hTop: gH(rem - 5), t0: ap.t, climb: true });
@@ -4003,29 +4140,42 @@ function makePilot(sim, def, world, opts) {
       const a = Math.atan2(rz0, rx0), aT = Math.atan2(B.iz - B.z, B.ix - B.x), tau = 2 * Math.PI;
       const left = (((aT - a) * B.sg) % tau + tau) % tau;         // the turn left to the tangent point
       const hAt = (n, l) => B.hJ + BOWL_G * B.R * (n > 0 ? tau : l) + (n > 0 ? BOWL_G2 * B.R * ((n - 1) * tau + l) : 0);
-      const on = Math.abs(rr - B.R) < 0.2 * B.R;
+      // NINE-STRIPS (20 Dec): ON the circle is ALONG it. The Carbon Cub out of Cabin Lake Meadow (w11, 8 kt) flew through the circle's middle, crossed it
+      // 45 deg outward at 31 m/s, was read as on it and came down 240 m from its middle (134 m round) into the hill beside it
+      const on = Math.abs(rr - B.R) < 0.2 * B.R && Math.abs(vcg[0] * rx0 + vcg[2] * rz0) / rr < 0.42 * Math.max(Vg, 8);
+      if (B.eT == null) B.eT = clamp(SV.eTrim, -0.05, 0.05);
       if (B.n == null) { B.hold = Math.max(cg[1], B.hTop); B.t0 = ap.t; if (on) { B.n = 0; while (B.n < 30 && hAt(B.n + 1, left) <= cg[1]) B.n++; } }
       else if (left > B.left + 3) {                               // the tangent point passed: one turn less
         if (B.n > 0) B.n--; else if (cg[1] > hAt(0, left)) while (B.n < 30 && hAt(B.n + 1, left) <= cg[1]) B.n++;
       }
       B.left = left;
       const lead = 4 * Math.max(Vg, 8) / B.R;
-      const hT = B.n == null ? B.hold : left > lead ? hAt(B.n, left - lead) : B.n > 0 ? hAt(B.n - 1, left - lead + tau) : B.hJ;
-      engage('HDG', 'TECS', 'TECS', { alt: hT, vs: null, gs: null, vsUp: 1.5, vsDn: -Math.max(1.5, 1.4 * BOWL_G * Math.max(V, 10)), ias: B.n == null ? VTurnLeg() : vD, bank: BOWL_BANK });
-      const phA = a + B.sg * 2 * Math.max(Vg, 8) / B.R, ux = CORE_MATH.cos(phA), uz = CORE_MATH.sin(phA), kR = clamp(3 * (rr - B.R) / B.R, -1, 1);
-      // ...THE NOSE INTO THE WIND by the drift it has (the track less the nose): the circle is the TRACK's. Held by the nose alone, the 8 kt at
-      // w11 carried the Cub 44 m wide of a circle the plan had only read 18 m wide
-      const dr = Math.atan2(vcg[2], vcg[0]) - Math.atan2(nose[1], nose[0]), drift = V > 8 ? clamp(Math.atan2(Math.sin(dr), Math.cos(dr)), -0.6, 0.6) : 0;
-      SEL.hdg = Math.atan2(ux * B.sg - kR * uz, -uz * B.sg - kR * ux) - drift;
-      flapTgt = B.n != null && FS && V < 1.3 * vD ? (B.n > 1 ? (FS.to ?? 0) : Math.max(FS.to ?? 0, 0.6 * (FS.ldg ?? 1))) : 0;
+      const hC = B.n == null ? B.hold : left > lead ? hAt(B.n, left - lead) : B.n > 0 ? hAt(B.n - 1, left - lead + tau) : B.hJ;
+      const hT = B.n != null && rr > 1.25 * B.R ? Math.max(hC, cg[1]) : hC;   // (and wide of it no lower: the plan's clearance is measured to 1.15 R)
+      engage('HDG', 'TECS', 'TECS', { alt: hT, vs: null, gs: null, vsUp: 1.5, vsDn: -Math.max(1.5, 1.4 * BOWL_G * Math.max(V, 10)), ias: B.n == null && rr > 2 * B.R ? VTurnLeg() : vD, bank: B.n > 1 ? Math.max(BOWL_BANK, 0.52) : BOWL_BANK });
+      // NINE-STRIPS (19 Dec): THE CIRCLE'S BANK IS FED FORWARD (atan V2 / gR), the heading law only keeps it on the circle. Asked of the heading's error alone
+      // it took 38 deg of error for the bank: the STOL Cessna at Barely A Strip flew a square 90 m wide of the circle, lost its turn and came round again
+      const onC = clamp((4 / 3 * B.R - rr) / (0.18 * B.R), 0, 1), lT = 0.5 * onC;   // (no lead on the way in: 2 s of it turned the tangent line onto the circle's middle)
+      SV.phBias = B.sg * onC * Math.atan(Vg * Vg / (9.81 * B.R));
+      const phA = a + B.sg * lT * Math.max(Vg, 8) / B.R, ux = CORE_MATH.cos(phA), uz = CORE_MATH.sin(phA), kR = rr > 4 / 3 * B.R ? Math.sqrt(rr * rr / (B.R * B.R) - 1) : clamp(3 * (rr - B.R) / B.R, -1, 1);   // (from outside: the circle's tangent line)
+      // (the wind: HDG's error is the TRACK's, and so is the circle; the drift taken off the heading as well was counted twice)
+      SEL.hdg = Math.atan2(ux * B.sg - kR * uz, -uz * B.sg - kR * ux);
+      flapTgt = B.n != null && FS && V < 1.3 * vD ? (B.n > 1 ? (FS.to ?? 0) : B.n === 0 && left < 1.4 ? (FS.ldg ?? 1) : Math.max(FS.to ?? 0, 0.6 * (FS.ldg ?? 1))) : 0;   // (the landing flap over the last 80 deg: let out on the short final it lost the slope)
       ap.budget = Math.max(ap.budget, ap.t + 300);
       pubH = hT; pubN = 'BOWL'; pubX = B.ix; pubZ = B.iz;
       setStatus('circling down inside the hills to the short final', [
         cond('height', Math.round(cg[1] - ap.altRef), Math.round(B.hJ - ap.altRef), cg[1] - B.hJ < 15, 'm'),
         cond('turns left', Math.round(((B.n || 0) + left / tau) * 10) / 10, 0, B.n === 0 && left < 0.3, '')]);
       const tl = Math.hypot(vcg[0], vcg[2]) || 1e-9, sx = (cg[0] - B.ix) * F.ux + (cg[2] - B.iz) * F.uz, cx = -(cg[0] - B.ix) * F.uz + (cg[2] - B.iz) * F.ux;
-      if (B.n === 0 && Math.abs(cg[1] - B.hJ) < 15 && Math.abs(sx) < 0.5 * B.R && Math.abs(cx) < 0.15 * B.R && (vcg[0] * F.ux + vcg[2] * F.uz) / tl > 0.94) {
+      // the roll-out is led by what the bank takes to come off (its slew and 3 s of this aeroplane's own roll): the STOL Cessna, 8 deg/s on its landing flap,
+      // let go 20 deg from the line turned 26 deg past it, 27 m wide
+      const lead1 = clamp(Vg / B.R * (Math.atan(Vg * Vg / (9.81 * B.R)) / (A.bankSlew ?? 0.18) + 3) / 2, 0.35, 0.60);
+      if (B.n === 0 && Math.abs(cg[1] - B.hJ) < 15 && Math.abs(sx) < 0.65 * B.R && Math.abs(cx) < 0.22 * B.R && (vcg[0] * F.ux + vcg[2] * F.uz) / tl > CORE_MATH.cos(lead1)) {
         B.done = true; committed = true; finalT0 = ap.t; finalLevel = null; slopeCaptured = false;
+        // NINE-STRIPS (20 Dec): the course trim (39b eTrim: a standing course error, the propwash's) winds up on the circle's own heading error, to its 0.10 rad
+        // in 3 s; taken onto the 15 s of final it held the STOL Cessna 6-9 m beside Barely A Strip's line (5 m wide: 2.7 m off at the touch). Back to the
+        // straight flight's, as it was when the circle was taken up
+        SV.eTrim = B.eT;
         // the route ended at the circle: gone here. The final lets go of it only with the NOSE within 11 deg of the strip, and 8 kt across asks 14 of
         // crab: the Cub at w11 banked back after the old route, 51 m off the line, touched 3 m off and left the strip
         airPath = null;
@@ -4124,6 +4274,16 @@ function makePilot(sim, def, world, opts) {
       // standstill on the ground with the gear not down is the end of it (not on an amphibian's water: the hull is its gear)
       if (downOK && (ph === 'FLARE' || ph === 'FINAL') && !g.locked && agl < 4 && V < 3) { say('gear-up-landing', 'on the belly: the gear was not down'); go('STOPPED'); }
     }
+    // NINE-STRIPS 6 (WS-408, narrow; 21 Dec): ON FINAL AND IN A HOP THE PITCH HOLD'S GAINS ARE SCALED TO THE AIR'S PRESSURE. genTuneAP places
+    // pitchP / pitchD at VCruise; at Vref (~1.3 Vs against 1.71) the elevator has ~0.58 of its cruise pressure, so the same gains
+    // follow the TECS pitch ~3 s late: the user's Skymaster (21 Dec, HOME) swung -5..+10 deg on its final, reached 10 m sinking
+    // 3.8-4.2 m/s at the bottom of the swing, bounced 7 m off the touch and the hop's held 6 deg sagged to 2 - it dropped in and
+    // capsized. The loop's gain is held at the cruise's: x (VCruise / V)^2, capped (pitchQCap, 1.8), on FINAL and in a hop only
+    // (cruise, climb, the flare's own firmer gains and the ground are the old to the bit: qK stays exactly 1 there)
+    // NINE-STRIPS 8: ...AND OFF THE WHEELS. The Dart 20 (the user: "takes off, then puts the plane back straight, goes down again, bounces")
+    // lifted off at 33 m/s with the servo's gains placed at VCruise 52: the stick eased 0.27 -> 0.11 and the nose fell +6 -> -4 deg under the
+    // run-up's own floor (thMin), back onto the wheels. The lift-off flies the same pressure schedule as the final
+    SV.qK = (ap.phase === 'FINAL' || (ap.phase === 'ROLLOUT' && bounceOn) || (ap.phase === 'LIFTOFF' && !sim.hydro)) && A.VCruise > 0 ? clamp((A.VCruise / Math.max(V, 1)) ** 2, 1, A.pitchQCap ?? 1.8) : 1;
     if (BX.on) boxFly(); else
     switch (ap.phase) {
       case 'GLIDE': {
@@ -4648,7 +4808,10 @@ function makePilot(sim, def, world, opts) {
         const left = runwayLeft();
         // the run it wants; on a short field, most of the field is the most
         // it can have, and the roll's own accelerate-stop call judges the rest
-        const need = Math.min(runNeeded(), 0.7 * (ap.route.from.len || 1100));
+        // (NINE-STRIPS: ...and from the user's orange point (runways.hold) never more than it leaves: 108 of 176 m at Top of the World, 134 of 217 at Barely A Strip are
+        // under 0.7 of them, and the default aeroplane, lined up on it, planned again and taxied off: GATE LINEUP, w16 and w17)
+        const frH = ap.route.from, tH = ap.takeoffDir, ownH = frH.holdIn > 0 && tH && (tH[0] * CORE_MATH.cos(frH.hdg) + tH[1] * CORE_MATH.sin(frH.hdg) > 0 ? 0 : 1) === frH.holdEnd;
+        const need = Math.min(runNeeded(), 0.7 * (frH.len || 1100), ownH ? frH.len - frH.holdIn - 8 : Infinity);
         setStatus('holding: checking the line-up and the run ahead', [
           cond('off centre', Math.abs(sCr), 2.5, Math.abs(sCr) < 2.5, 'm'),
           cond('aligned', Math.round(Math.acos(clamp(alig, -1, 1)) * 57.3), 6, alig > 0.9945, 'deg'),
@@ -4685,7 +4848,7 @@ function makePilot(sim, def, world, opts) {
               const kS = clamp((twS - CRR) / Math.max(0.02, twS - crrS - grS), 0.5, 4);
               const needW = 0.85 * toRun * clamp(((vr0 - hw) / vr0) ** 2, 0.3, 4) * kS;
               // the run it will have: a taildragger on a strip under 300 m backtracks to the end first (below) - the strip behind it too
-              const behS = (cg[0] - fr.x) * tD[0] + (cg[2] - fr.z) * tD[1] + (fr.len || 0) / 2, spS = pivRoom();
+              const behS = (cg[0] - fr.x) * tD[0] + (cg[2] - fr.z) * tD[1] + (fr.len || 0) / 2, spS = turnIn(fr, tD);
               const runS = left + ((!trike && (fr.len || 1100) < 300 && behS - spS >= 20) ? behS - spS : 0);
               // (only a TAILWIND makes it a no-go here: in calm air or into wind the roll's own call judges, as before -
               // the sheet's run is a chart's, conservative against the roll it measures: GATE LINEUP's East Point skip)
@@ -4730,7 +4893,7 @@ function makePilot(sim, def, world, opts) {
           // on a strip this narrow (TAXI's pivot is a taildragger's): its hold stays the graph's - OWED
           if (!trike && !ap.holdBack && onStrip && alig > 0.95 && isFinite(RgMin) && !sim.hydro &&
               (ap.route.from.len || 1100) < 300 && ap.takeoffDir) {
-            const fr = ap.route.from, tD = ap.takeoffDir, spot = pivRoom();
+            const fr = ap.route.from, tD = ap.takeoffDir, spot = turnIn(fr, tD);
             const behind = (cg[0] - fr.x) * tD[0] + (cg[2] - fr.z) * tD[1] + fr.len / 2;   // the strip behind the aeroplane
             const fitTO = 0.85 * (A.TORun ?? 500) + reserveOf();
             if ((fitTO > left || fr.altiport) && behind - spot >= (fr.altiport ? 8 : 20)) {
@@ -4798,10 +4961,12 @@ function makePilot(sim, def, world, opts) {
           // The high-thrust ones above lineupTW keep G2829's arming anywhere under VTailUp)
           // (and only a tail wheel that STEERS - the Scott steerable or a lockable: the motor gliders' monowheel on its skid,
           // a fixed wheel, cannot make a taxi-speed turn - the Archaeopteryx and the LS4 stood and rejected (GATE ARCHETYPES))
+          // (NINE-STRIPS, 20 Dec: ...nor the high-thrust ones past lineArmV off a strip under 25 m wide: at 9 m/s in 8 kt the Carbon Cub's nose swung 16 deg at Old
+          // Community, the hold took the power to 0.33 and the wash with it, and it wandered 22 s on the strip until it rejected)
           const hiTW = STATIC_TW > (A.lineupTW ?? 0.30);
           const twSteers = def.refs && def.refs.tw >= 0 && (def.params.twSteer || 0) > 0 && (def.params.twMode || 1) <= 2;
           if (!trike && !sim.hydro && V < (A.VTailUp ?? 0)) {
-            if (!lineHold && Math.abs(e) > 0.26 && (hiTW || (twSteers && Vg < (A.lineArmV ?? 3)))) { lineHold = true; lineOkT = 0; lineThr = null; }
+            if (!lineHold && Math.abs(e) > 0.26 && ((hiTW && (Vg < (A.lineArmV ?? 3) || !tight(ap.route.from))) || (twSteers && Vg < (A.lineArmV ?? 3)))) { lineHold = true; lineOkT = 0; lineThr = null; }
             if (lineHold) {
               lineOkT = Math.abs(e) < 0.09 ? lineOkT + dt : 0;
               if (lineOkT > 1) lineHold = false;
@@ -4845,8 +5010,8 @@ function makePilot(sim, def, world, opts) {
         }
         if (thRest === null) thRest = th;
         if (rollS0 === null) {
-          rollS0 = sAl; committedTO = false; humpR = humpPk = 0; humpPast = false; wrUp = false; rotPull = false; rotStuckT = 0; humpBack = true; humpThPk = null; humpEase = 0;
-          depC = null; ap.valleyHdg = null; ap.valleyChecked = false; toAccelDone = false; toHoldH = null; toLowT = 0; flcI = 0; flcTh = flcVt = null; flcSet = false; flcSetT = 0; flcRelax = 0;   // G2125: a new run, a new climb-out
+          rollS0 = sAl; committedTO = false; rollAirT = 0; humpR = humpPk = 0; humpPast = false; wrUp = false; rotPull = false; rotStuckT = 0; humpBack = true; humpThPk = null; humpEase = 0;
+          depC = null; edgeOff = null; ap.valleyHdg = null; ap.valleyChecked = false; toAccelDone = false; toHoldH = null; toLowT = 0; flcI = 0; flcTh = flcVt = null; flcSet = false; flcSetT = 0; flcRelax = 0;   // G2125: a new run, a new climb-out
           // P1.C: THE DEPARTURE PLAN (PILOT-ROADMAP C.3-C.4), the approach
           // plan's twin: 'short' when the strip is under 2 x the sheet's
           // take-off run (an accelerate-stop wants about two runs) — the
@@ -4879,7 +5044,7 @@ function makePilot(sim, def, world, opts) {
         flapTgt = fTOd;
         const runUsed = Math.abs(sAl - rollS0);
         const left = runwayLeft();
-        const vr = A.VRot || 18;
+        const vr = vrTO(false);   // (NINE-STRIPS 7: the card's own stall at its take-off flap, above)
         const avail = ap.route.from.len || 1100;
         // G2450 EAST-POINT-DEPART: THE STOP AND THE RUN ARE OVER THE GROUND. Both were planned on the airspeed: with a
         // tailwind along the run the wheels roll faster than the air says (East Point's 4.4 m/s) - the stop that 'fitted'
@@ -4901,7 +5066,23 @@ function makePilot(sim, def, world, opts) {
         // ends under an aeroplane still rolling is a rejection with the fence
         // in it, said as such.
         let reject = null;
+        // NINE-STRIPS 11 (the user's Bee, 21 Dec, n63): A FLYING AEROPLANE IS NEVER REJECTED. With the lift-off at 1.4 Vs the Bee left the ground
+        // by itself at 1.1 Vs (its three-point attitude flies), climbed to 16 m at 21 deg of pitch still in ROLL, and the roll's judge, reading
+        // 0.07 m/s^2 in the climb, called 'will not reach Vr' and aborted it in the air. Off the wheels for a second, a metre up and at its own
+        // VRot or over, the roll is a lift-off: no rejection, and LIFTOFF takes it (the climb's own speed law then)
+        rollAirT = (onG === 0 && !sim.hydro) ? rollAirT + dt : 0;
+        const flownOff = rollAirT > 1.0 && aglG > 1.0 && V >= (A.VRot || 18);
         const canStopHere = left - sd >= resv;
+        // NINE-STRIPS (19 Dec; the user: "These guys should clear all strips", "be daring, no refusals"): OFF THE EDGE. Top of the World (w16) is left
+        // over a mountain's shoulder - the ground 20 m down 50 m past its end, 55 m at 200. The STOL Cessna makes 19 m/s of its 21.5 in the 110 m it has
+        // and was rejected; a pilot there rolls off the end and takes the rest from the fall. Asked only where the ground falls at once and goes on
+        // falling: EDGE_V of Vr at the end is enough, the nose held level (below) until Vr
+        if (edgeOff === null) { edgeOff = false;
+          if (!sim.hydro && ap.route.from.altiport && world && typeof world.terrainH === 'function') {
+            const ex = cg[0] + tRun[0] * left, ez = cg[2] + tRun[1] * left, h0 = groundH(ex, ez), dn = d => h0 - groundH(ex + tRun[0] * d, ez + tRun[1] * d);
+            edgeOff = dn(50) >= 8 && dn(100) >= 15 && dn(200) >= 30; } }
+        const EDGE_V = 0.68;   // (0.80 until the 8 kt from 250: the wind behind, 16 m/s of air at the end, and the same 55 m of fall)
+        const edgeGo = (a) => edgeOff && (left < 2 || Math.sqrt(gsOf(V) ** 2 + 2 * Math.max(0, a) * Math.max(0, left)) >= EDGE_V * gsOf(vr));
         // G396.4: THE HUMP IS NOT A FAILED RUN. A seaplane at the hump reads
         // 0.1 m/s^2 for twenty seconds and then planes (the single 582:
         // 8.5 m/s from t 10 to 22, on the step at 24, unstuck at 35); the
@@ -4979,7 +5160,9 @@ function makePilot(sim, def, world, opts) {
             // on 10 % of downhill grass it is longer than the strip, and the cub was condemned needing 33 m of 227)
             const shortT = (ap.dep && ap.dep.technique === 'short') || !!ap.route.from.altiport;
             // GTRAM: an altiport's low end is the mountain falling away, not a fence - the run may use it all
-            if (dVr > left - (shortT ? 0 : stopDist(gsOf(vr))) - (ap.route.from.altiport ? 0 : resv))
+            // NINE-STRIPS (20 Dec): ...NOR WHERE Vr COMES IN THE FIRST THIRD OF WHAT IS LEFT. The Carbon Cub off Bear Hilltop (w13, 344 m, 8 kt) gave up at 18 m/s
+            // with 24 m to go to Vr and 249 m ahead: the stop from Vr was asked on top
+            if (dVr > left - (shortT || dVr < (narrowRoll() ? 0.7 : 0.33) * left ? 0 : stopDist(gsOf(vr))) - (ap.route.from.altiport || (narrowRoll() && dVr < 0.7 * left) ? 0 : resv) && !edgeGo(accF + accX))
               reject = 'will not reach Vr: ' + accF.toFixed(2) + ' m/s^2 needs ' +
                        Math.round(dVr) + ' m more, ' + Math.round(left) + ' m left';
           }
@@ -4991,7 +5174,7 @@ function makePilot(sim, def, world, opts) {
           // ...of the run AVAILABLE from where the roll began (a hold sits
           // 110 m in), not of the strip: measured, the 60 % of the strip came
           // 5 m AFTER the point of no stopping on a 990 m run
-          if (!reject && runUsed > ST.rejectFrac * (runUsed + left)) {
+          if (!reject && runUsed > ST.rejectFrac * (runUsed + left) && !edgeGo(accF)) {
             // G3900 (A0 2 Nov, FLAGSHIP's twin 4-up on the SEA lane): SAY WHY - the lift-off (~1.4 Vr, the comment above) at
             // the acceleration measured, against what is left: more power or less weight
             const dLo = accF > 0.02 ? Math.max(0, (gsOf(1.4 * vr) ** 2 - gsOf(V) ** 2) / (2 * accF)) : Infinity;
@@ -5033,14 +5216,14 @@ function makePilot(sim, def, world, opts) {
           // ...BUT A STOP THAT STILL FITS IS A PILOT DOING ITS BEST (the user, 17 Nov: "Rejected take-offs mid-roll are fine when the pilot sees
           // it can't reach Vr"): after the commit, the reject stays open while the stop from here fits in the strip ahead (DIRT-STRIP 17 Nov:
           // with the commit closing it, TAXICLEAR 11c's C172 on Skyline's 280 m ran on off the low end and crashed instead of stopping)
-          if ((!committedTO || stopDist(gsOf(V)) <= left) && dVr > left - (ap.route.from.altiport ? 0 : resv))   // GTRAM: an altiport's low end falls away (the rule above)
+          if ((!committedTO || stopDist(gsOf(V)) <= left) && dVr > left - (ap.route.from.altiport || (narrowRoll() && dVr < 0.7 * left) ? 0 : resv) && !edgeGo(accF))   // GTRAM: an altiport's low end falls away (the rule above)
             reject = 'out of runway: ' + Math.round(left) + ' m left, Vr in ' + (isFinite(dVr) ? Math.round(dVr) + ' m' : 'no distance (not accelerating)') +
                      ', V=' + V.toFixed(1) + ' of ' + vr.toFixed(1) + ' needed';
           else if (!committedTO) {
             committedTO = true;
-            say('committed-takeoff', 'past the point of stopping at V=' + V.toFixed(1) + ' with ' + Math.round(left) + ' m left — Vr in ' + Math.round(dVr) + ' m, continuing');
+            say('committed-takeoff', 'past the point of stopping at V=' + V.toFixed(1) + ' with ' + Math.round(left) + ' m left — Vr in ' + Math.round(dVr) + ' m, ' + (dVr > left ? 'off the edge: the rest from the fall' : 'continuing'));
           }
-        } else if (left < 0 && !(ap.route.from.altiport && V >= vr)) {   // GTRAM: past an altiport's end at Vr the ground falls away under a flying aeroplane
+        } else if (left < 0 && !(ap.route.from.altiport && V >= vr) && !edgeOff) {   // GTRAM: past an altiport's end at Vr the ground falls away under a flying aeroplane
           reject = 'ran off the end at V=' + V.toFixed(1) + ' still on the wheels — will not unstick';
         } else if (!committedTO) {
           committedTO = true;
@@ -5050,6 +5233,7 @@ function makePilot(sim, def, world, opts) {
           cond('airspeed', V, vr, V >= vr, 'm/s'),
           cond('runway left', Math.round(left), Math.round(sd + resv), left - sd >= resv, 'm'),
           cond('accel', accF, 0.08, accF >= 0.08, 'm/s²')]);
+        if (reject && flownOff) reject = null;
         if (reject) {
           say('rejected-takeoff', reject);
           abortV0 = V; abortS0 = sAl;
@@ -5083,6 +5267,7 @@ function makePilot(sim, def, world, opts) {
           rotStuckT = (SV.aDe >= 0.34 && th < pitch - 0.035) ? rotStuckT + dt : 0;
           if (!rotPull && rotStuckT > 1.0) { rotPull = true; say('rotate-pull', 'the tail will not come down to the lift-off attitude at ' + V.toFixed(1) + ' m/s on the stop - full back stick'); }
         }
+        if (edgeOff && left < 4 && V <= vrT) { vert = 'PITCH'; pitch = 0; }   // NINE-STRIPS: over the edge under Vr - the nose level, never pulled
         // G970: ON THE WATER THE RUN ATTITUDE IS NOT A WHEEL'S. G431's tail-up
         // attitude (liftoffTh - 0.05, the J-3's run a few degrees under its
         // fly-off one) reached the float card too, and G431 measured it there
@@ -5153,8 +5338,9 @@ function makePilot(sim, def, world, opts) {
           SV.deFloor = V > (A.vWaterStick ?? 1.12) * vr ? Math.max(0.02, waterPull(A.thRotate ?? A.liftoffTh)) : Math.max(0.02, deHump);
         }
         c.brake = 0;
-        if (onG === 0 && V > vr) {
-          go('LIFTOFF'); thLift0 = th; SV.IthMaxT = 0.15; SV.IthGain = null;
+        if (onG === 0 && (V > vr || flownOff)) {
+          go('LIFTOFF'); thLift0 = th; SV.IthMaxT = 0.15; SV.IthGain = null; ap.vLo = vrTO(true);
+          if (!ownTO() && !ap.loKSaid) { ap.loKSaid = true; const kS = loKOf(); (ap.report.liftoffK || (ap.report.liftoffK = [])).push({ t: Math.round(ap.t * 10) / 10, k: kS, v: Math.round(ap.vLo * 10) / 10, need: Math.round(needAtK(kS)), len: Math.round((ap.route && ap.route.from && ap.route.from.len) || 0) }); }
           // G2125 PILOT-PROFILE: THE PULL COMES OFF AS THE WHEELS LEAVE. A taildragger rotates against its tailwheel (the
           // Jodel's deck is 9.6 deg, its rotation target 13.1): the pitch integrator wound to the ground's 0.30 and, the
           // wheels gone, the nose went on to 23 deg and the speed to 16.7 m/s (0.89 Vs, alpha 15 deg) - the user's "it will
@@ -5205,6 +5391,8 @@ function makePilot(sim, def, world, opts) {
         // phase handed over to CLIMB with the floats wet (the card skimmed to
         // 135 km/h). The sea is the flat datum `agl` was built on.
         const aglL = sim.hydro ? agl : aglG;
+        // NINE-STRIPS 7: ...AND UNDER THE LIFT-OFF SPEED THE ATTITUDE IT FLEW OFF AT IS HELD, IN GROUND EFFECT, until 1.2 Vs (above)
+        if (!sim.hydro && ap.vLo && V < ap.vLo && aglL < A.hSafe) thT = Math.min(thT, thLift0);
         // G435: ...and a HIGH THRUST LINE on land asks the same stick (THRUST_ARM above)
         if ((sim.hydro || highThrust) && aglL < 2 * A.hSafe) { SV.IthMaxT = A.liftoffIWater ?? 0.35; SV.IthGain = A.rotateI ?? 0.8; }
         // G396.4: THE HOLD-OFF ON THE WATER. LIFTOFF eased the stick to the
@@ -5238,7 +5426,11 @@ function makePilot(sim, def, world, opts) {
           // the Vx climb (depNeed) clears trees; a valley is the TERRAIN's: the ground alone, 15 m clear, every 150 m to 750 m.
           // AND THE NEAR GROUND ONLY: HOME's rise 1-1.5 km out (10 % from the lift-off, the C172's 7) is CLIMB's terrain turn's,
           // from hSafe + 10 (~340 m of an 8 % climb) - the valley departure is for ground nearer than that turn can be flown
-          const gTerr = (dx, dz) => { let g = -1; for (let k = 1; k <= 5; k++) { const d = 150 * k; g = Math.max(g, (groundH(cg[0] + dx * d, cg[2] + dz * d) + 15 - cg[1]) / d); } return g; };
+          // NINE-STRIPS (19 Dec): ...AND OFF AN ALTIPORT EVERY 50 m, AND FOR ANY GROUND THE CLIMB CANNOT MAKE. Out of Barely A (w17) a wall stands 116 m
+          // up 600 m ahead, the lake and a gap 30 deg to the left: every 150 m the reading fell either side of it (18 % against a 19 % threshold), the
+          // STOL Cessna (13 %) flew straight on and broke up on it 25 s after the lift-off. A strip in the hills has no second look: 1 x its climb, not 1.5
+          const altiV = !!(ap.route.from && ap.route.from.altiport), dV = altiV ? 50 : 150;
+          const gTerr = (dx, dz) => { let g = -1; for (let d = altiV ? 100 : 150; d <= 750; d += dV) g = Math.max(g, (groundH(cg[0] + dx * d, cg[2] + dz * d) + 15 - cg[1]) / d); return g; };
           // (NO WORLD, NO VALLEY: a pilot made without a world - tools/test_stress.js, GATE STRESS - reads no ground here and departs as before)
           if (!ap.valleyChecked && onG === 0 && world && typeof world.terrainH === 'function') {
             ap.valleyChecked = true;
@@ -5246,7 +5438,7 @@ function makePilot(sim, def, world, opts) {
             const n0 = gTerr(tdV[0], tdV[1]);
             // (CLEARLY BEYOND THE CLIMB: 1.5 x the sheet's full climb gradient, gG / 0.8 - HOME's 10 % from the lift-off is a climb the C172
             //  makes on Vx and CLIMB's turn, Jumbo Mine's mountain way 27 % is not)
-            if (n0 > 1.5 * gG / 0.8) {
+            if (n0 > (altiV ? 1 : 1.5) * gG / 0.8) {
               let best = null;
               for (const deg of [15, -15, 30, -30, 45, -45]) {
                 const r = deg * Math.PI / 180, dx = tdV[0] * CORE_MATH.cos(r) - tdV[1] * CORE_MATH.sin(r), dz = tdV[0] * CORE_MATH.sin(r) + tdV[1] * CORE_MATH.cos(r);
@@ -5295,7 +5487,9 @@ function makePilot(sim, def, world, opts) {
             const rampV = (obstTO ? 0.25 : 0) + Math.max(0, (obstTO ? 0.6 : 0.5) * tClimbMax - (obstTO ? 0.25 : 0)) * clamp(V - K.Vfloor, 0, 1);
             toHoldH = toHoldH == null ? cg[1] + 2.0 : toHoldH + rampV * dt;
             if (aglG >= 1.5) toLowT += dt;
-            engage(valley ? 'HDG' : 'LOC', 'TECS', 'TECS', { alt: toHoldH, vs: null, gs: null, vsUp: 0.6 + rampV, vsDn: -0.4, ias: Vt, wK: 0, vFloor: null, toCap: K.cap, thrFull: true,
+            // NINE-STRIPS 8: ...THE RUN-UP'S CAP IS THE LIFT-OFF ATTITUDE UNTIL 1.2 Vs (the PITCH hold above is re-engaged here on land: the line above alone
+            // never acted). The user: "normally lift off happens at 1.2-1.3 Vs" - the nose is not raised further off the ground until then
+            engage(valley ? 'HDG' : 'LOC', 'TECS', 'TECS', { alt: toHoldH, vs: null, gs: null, vsUp: 0.6 + rampV, vsDn: -0.4, ias: Vt, wK: 0, vFloor: null, toCap: (ap.vLo && V < ap.vLo) ? Math.min(K.cap, thLift0) : K.cap, thrFull: true,
                                             thMin: Math.min(K.cap, thLift0) - 0.035 * toLowT, flc: null, bank: valley ? vBank : 0.15, ...(valley ? { hdg: ap.valleyHdg } : {}) });
           } else engage(valley ? 'HDG' : 'LOC', 'TECS', 'TECS', { vs: tClimbMax, alt: null, gs: null, vsUp: null, vsDn: null, ias: valley ? Math.max(K.Vx, K.Vfloor) : Vt, wK: null, vFloor: K.Vfloor, toCap: K.cap, thrFull: null, thMin: null, thMax: null, flc: true, bank: valley ? vBank : 0.15, ...(valley ? { hdg: ap.valleyHdg } : {}) });
           ap.climbKit = K;
@@ -5434,7 +5628,9 @@ function makePilot(sim, def, world, opts) {
         // a gradient over 0.8 of the measured climb, 30 m clear (A3's k1 departure
         // climbed into the 8 % hill with 1.5 m to spare at 122 m)
         const climbDirNow = ap.valleyHdg != null ? [CORE_MATH.cos(ap.valleyHdg), CORE_MATH.sin(ap.valleyHdg)] : [F.ux * ap.dirX, F.uz * ap.dirX];
-        const terrainTurn = agl > A.hSafe + 10 && gradAhead(cg[0], cg[2], climbDirNow[0], climbDirNow[1], 1500, cg[1], 30) > gammaGA();
+        // (NINE-STRIPS: the way out picked off an altiport was measured 15 m clear against the whole climb: held to that, not turned off it 10 s later)
+        const altiOut = ap.valleyHdg != null && !!(ap.route.from && ap.route.from.altiport);
+        const terrainTurn = agl > A.hSafe + 10 && gradAhead(cg[0], cg[2], climbDirNow[0], climbDirNow[1], altiOut ? 800 : 1500, cg[1], altiOut ? 15 : 30) > gammaGA() / (altiOut ? 0.8 : 1);
         if (terrainTurn && !terrainTurnSaid) { terrainTurnSaid = true; say('terrain-turn', 'the ground ahead climbs faster than the aeroplane — turning at ' + Math.round(agl) + ' m'); }
         // G3321 CABIN-CIRCUIT (the user, 18 Oct: "the circuit should ensure to pass the tight zone before manoeuvring"): a strip
         // whose record draws its climb-out (fly.dep - 27_premises hands it in world metres, its last point the tight zone
@@ -5459,7 +5655,10 @@ function makePilot(sim, def, world, opts) {
         const next = ap.legs[ap.legI + 1];
         const P = ap.plan;
         const r = navLeg(L, L.enroute ? Math.max(lookC, 300) : lookC, L.bowl ? null : next);
-        if (L.bowl && Math.hypot(cg[0] - L.bowl.x, cg[2] - L.bowl.z) < 3 * L.bowl.R) r.done = true;   // BOWL-LAND: near the circle, joined from here
+        // BOWL-LAND: near the circle, joined from here - NINE-STRIPS (19 Dec): where the climb clears what stands between (a departure from the strip
+        // itself is inside 3 radii at 60 m: joined there it turned for the circle through the hill)
+        if (L.bowl) { const bx = L.bowl.x - cg[0], bz = L.bowl.z - cg[2], bd = Math.hypot(bx, bz) || 1e-9;
+          if (bd < 3 * L.bowl.R && cg[1] >= Math.min(L.bowl.hTop - 30, L.bowl.hJ + 2 * Math.PI * BOWL_G * L.bowl.R) && (cg[1] >= L.bowl.hTop - 30 || gradAhead(cg[0], cg[2], bx / bd, bz / bd, bd + L.bowl.R, cg[1], 30) <= gammaGA())) r.done = true; }
         let hTgt;
         if (L.enroute) {
           // cruise at the departure's circuit height (or higher for terrain),
@@ -5714,6 +5913,14 @@ function makePilot(sim, def, world, opts) {
       case 'FINAL': {
         if (ap.climbHold) { flyClimbHold(); break; }   // G2520: the flare guard's climb hold (below)
         if (ap.plan && ap.plan.bowl && !ap.plan.bowl.done) { flyBowl(); break; }   // BOWL-LAND
+        // (NINE-STRIPS: the course trim stays the straight flight's until the roll out of the circle is over - the wings within 4 deg of level: in a wind the track is not yet on the
+        // line's: it wound up again on the roll-out itself)
+        if (ap.plan && ap.plan.bowl && !ap.plan.bowl.lvl) { if (Math.abs(ph) < 0.07) ap.plan.bowl.lvl = true; else SV.eTrim = ap.plan.bowl.eT || 0; }
+        // (...and slowly after it: at its own gain the trim chased the line with the 180 m look and weaved the STOL Cessna 13, 11, 6 m either side down the short final)
+        // (...and only near the line, none past 8 m: wound up on the way back from 14 m it carried the STOL Cessna 13 m over the other side at Bear Hilltop, then 8, then 6)
+        // (...whatever the approach: Bear Hilltop's and Skyline's are straight ones, the same weave: 7.4 m off a strip 6 m wide)
+        if ((ap.plan && ap.plan.bowl) || (!sim.hydro && (ap.route.to.wid || 99) < 25)) { SV.trimS = 0.3 * clamp(1 - Math.abs(sCr) / 8, 0.01, 1);
+          SV.hdgS = 1.5; }   // (...and the turn back to the line half as quick again: at 30 m/s over the ground, 180 m of look and its own gain the line loop swung 16, 13, 10, 7 m, 26 s a swing)
         // level at the height it has until the slope rises to meet it, then
         // GS on groundspeed feed-forward; flaps go down here; SPD on the
         // throttle at the approach speed
@@ -5805,7 +6012,7 @@ function makePilot(sim, def, world, opts) {
           // slope and slipped only 600 s later (the arm waited for the capture or for leaving the path). slipHigh (15 m) is far above
           // G3914's few metres (the Caravan-alike's +3 to +6 slipped 2.5 km out and went round): those still wait as before
           const slipHi = P3_ && above > (A.slipHigh ?? 15);
-          if ((slipHi || ((ap.shortFld || (PRA && PRF.slip) || (P3_ && fLDG <= 0 && aglG < 80)) && (slopeCaptured || (P3_ && above > 4 && !onPathF)))) && hSl > hOff && slipRoom && c.thr < 0.10 && eE > (A.slipArm ?? 2) && (!P3_ || Math.abs(SV.ph) < 0.17 || slipK > 0)) {   // (G3914: the wings level first)
+          if ((slipHi || ((ap.shortFld || (PRA && PRF.slip) || (P3_ && fLDG <= 0 && aglG < 80)) && (slopeCaptured || (P3_ && above > 4 && !onPathF)))) && hSl > hOff && slipRoom && c.thr < 0.10 && eE > (A.slipArm ?? 2) && (!(P3_ || narrowTo()) || Math.abs(SV.ph) < 0.17 || slipK > 0) && (slipK > 0 || !narrowTo() || c.flap >= Math.min(fLDG, fLandCap ?? 1) - 0.05)) {   // (G3914: the wings level first; NINE-STRIPS, a narrow strip: and the flaps down first - 6 m/s behind it on the base, the STOL Cessna slipped in the turn onto final at half flap, the cap below took that for the elevator's limit, and it flew Old Community and Top of the World at 31 m/s on a quarter)
             if (slipK === 0) slipSg = SV.crossWind(F) >= 0 ? 1 : -1;
             slipK = Math.min(1, slipK + dt / 3);
             if (!slipSaid) { slipSaid = true; say('slip', slipHi && !ap.shortFld ? 'high on the final (' + Math.round(above) + ' m over the slope at idle) — slipping it down' : 'high on energy on the short final (+' + eE.toFixed(1) + ' m at idle) — slipping it down'); }
@@ -5874,9 +6081,13 @@ function makePilot(sim, def, world, opts) {
         // G3914: THE BUDGET JUDGES THE FLAP, NOT THE SLOWING. Held at the half stage in the turn onto final, the STOL Cub slowed to 16 m/s, its elevator
         // passed 0.18 from the speed alone, the cap froze it at half for the flight (more flap would have LOWERED the elevator: 0.26 -> -0.09),
         // and it touched at 14.1 m/s for 11.5. So under the stages the elevator must rise while the flap is moving
-        if (P3_) deFlap0 = c.flap >= flapTgt - 0.01 ? null : deFlap0 == null ? deF : deFlap0;
-        if (FS && c.flap < fLDG - 0.01 && c.flap > fTO && deF > 0.18 && (!P3_ || (deFlap0 != null && deF > deFlap0 + 0.05))) { fLandCap = c.flap; flapTgt = c.flap; say('flap-limited', 'the elevator holds flap ' + c.flap.toFixed(2) + ' at its trim budget — no more'); }
-        if (FS && c.flap > fTO + 0.01 && deHeld() > 0.30) {
+        // NINE-STRIPS (20 Dec): ...NOR THE TURN. With the wind behind it on the base the STOL Cessna rolls into the final 4 m/s fast: the elevator that slows it and
+        // holds it round was read as the flap's, the flap was taken back from 0.56 to 0.25 stage by stage in 3 s, and it flew the rest at 27 m/s in the air for 23 and
+        // landed 14 m off Old Community's side. In calm the same turn puts full flap out and the elevator FALLS to 0.05. A narrow strip's flap is judged wings level and slowed
+        const turnF = narrowTo() && (Math.abs(ph) > 0.12 || V > ap.VAppr + 1.5);
+        if (P3_ || narrowTo()) deFlap0 = turnF ? null : c.flap >= flapTgt - 0.01 ? null : deFlap0 == null ? deF : deFlap0;
+        if (!turnF && FS && c.flap < fLDG - 0.01 && c.flap > fTO && deF > 0.18 && (!(P3_ || narrowTo()) || (deFlap0 != null && deF > deFlap0 + 0.05))) { fLandCap = c.flap; flapTgt = c.flap; say('flap-limited', 'the elevator holds flap ' + c.flap.toFixed(2) + ' at its trim budget — no more'); }
+        if (!turnF && FS && c.flap > fTO + 0.01 && deHeld() > 0.30) {
           fCapT += dt;
           if (fCapT > 0.3) { fLandCap = Math.max(fTO, c.flap - 0.25); fCapT = 0; flapTgt = Math.min(flapTgt, fLandCap); say('flap-limited', 'the elevator cannot hold flap ' + c.flap.toFixed(2) + ' — landing on ' + fLandCap.toFixed(2)); }
         } else fCapT = 0;
@@ -6008,7 +6219,10 @@ function makePilot(sim, def, world, opts) {
         // GTRAM: onto an altiport's slope the height is over the SLOPE'S LINE through the aim, and the
         // round-out begins a second of the rising ground earlier - the path turns from down to up
         altG = altiGrade();
-        const hFl = altG > 0 ? cg[1] - (aimAlt() + altG * (sAl - ap.xAim)) : aglG;
+        // NINE-STRIPS (20 Dec): ...AND A STRIP WITH NO GRADE CAN HAVE A FOOT THAT RISES: Old Community's met the STOL Cessna's wheels at 23 m/s a second after the flare
+        // began, and it skipped for three. On a narrow strip the rise 1.5 s ahead comes off the height
+        const footR = altG > 0 || !narrowTo() || (ap.route.to.wid || 99) >= 25 ? 0 : clamp(groundH(cg[0] + 1.5 * vcg[0], cg[2] + 1.5 * vcg[2]) - groundH(cg[0], cg[2]), 0, 5);
+        const hFl = altG > 0 ? cg[1] - (aimAlt() + altG * (sAl - ap.xAim)) : aglG - footR;
         let flareArm = hFl < (A.flareArmK ?? 1.0) * A.flareAgl * (PRA ? PRF.flareK : 1) + altG * V;   // G2813: armed at the height the round out's law is sized for
         // WS-112 ALTI-ENERGY: ONTO AN UPHILL'S ENERGY PLAN ALSO ARMED BY THE GROUND AHEAD - the wheels' path (the sink it flies)
         // under flareAgl over the ground altiArmT (2.5 s) ahead. Armed on the slope's line alone the level-off began 1.5 s
@@ -6065,7 +6279,7 @@ function makePilot(sim, def, world, opts) {
           // The roll-out's held attitude (min(the touch's, flCap)) follows it
           if (sim.hydro && typeof hydroHeel === 'function') flCap = Math.min(A.thMax, th + hydroHeel(sim.hydro, sim.p) - (A.heelMargin ?? 0.0175));
           if (altG > 0) flCap += Math.atan(altG);   // GTRAM: the attitude on the slope is the slope's more
-          flI = 0; flVsF = vcg[1]; flH0 = Math.max(0.5, aglG); flDI = 0;
+          flI = 0; flVsF = vcg[1]; flAF = 0; flH0 = Math.max(0.5, aglG); flDI = 0; flSI = 0;
         }
         break;
       }
@@ -6112,7 +6326,11 @@ function makePilot(sim, def, world, opts) {
           goAround('flown off the flare: ' + Math.round(aglG) + ' m up with ' + Math.round(left) + ' m of strip left'); break; }
         // B4: armed on the STRIP-FRAME crosswind (|windZ| + |windX| armed it on
         // a headwind straight down the strip too) — 39b_servos.js decrabArmed
-        const decrab = SV.decrabArmed(agl, F);
+        // NINE-STRIPS (20 Dec): ...by the height over the GROUND where the strip rises (agl is over the strip's own level: at Barely A Strip it read 3.5 m with the
+        // wheels 20 m up, and the wind had five seconds to push the straightened aeroplane off a strip 5 m wide)
+        // (NINE-STRIPS: ...and onto a narrow strip 1 m lower (at 2 m the wheels met Top of the World still 10 deg crabbed): 12 deg of crab taken off 3 m up at 13.5 m/s is 10 deg of sideslip for two seconds, more than the Carbon
+        // Cub's ailerons hold up at that speed - the wing went down on its stop, twice. Taken off in the last second, the wheels are down before the wing is)
+        const decrab = SV.decrabArmed(narrowTo() ? Math.max(agl, aglG) + ((to.wid || 99) < 25 ? 1 : 0) : agl, F);
         // G2385 (DMG-RECAL2; ported 2 Nov): ON THE WATER THE DRIFT IS KILLED BEFORE THE TOUCH - the upwind wing low (the
         // sideslip), FAA-H-8083-23's crosswind landing (as recalled): a float that meets the water sliding sideways trips the
         // aeroplane onto its downwind float. The decrab's bank is a track law; the Cessna on floats met the water drifting
@@ -6139,7 +6357,8 @@ function makePilot(sim, def, world, opts) {
           // three-point attitude on a taildragger (+2 deg), thMax on a
           // tricycle. The old ramp reached 5.8 deg of its 11 in 3 s and
           // touched at 1.37 Vs, 1.1 m/s.
-          flVsF += 0.5 * (vcg[1] - flVsF);
+          const flVs0 = flVsF; flVsF += 0.5 * (vcg[1] - flVsF);
+          flAF += clamp(dt / 0.3, 0, 1) * ((flVsF - flVs0) / Math.max(1e-4, dt) - flAF);   // NINE-STRIPS: the sink's own rate, 0.3 s (the slope flare's power leads it)
           // the sink asked for: the hold-off's 0.35 m/s, easing to 0.7 as the
           // speed nears Vs — the C172 held off to 0.99 Vs and mushed on at
           // 1.5 m/s with the elevator on its stop; a firm arrival at 1.1 Vs
@@ -6176,10 +6395,34 @@ function makePilot(sim, def, world, opts) {
           // bounce. Now the grade 0.5-1.5 s ahead (at most altiGradeMax, 0.6) and the height over the ground 0.75 s ahead, on
           // altiTau 2.0 s: the path turns parallel to the slope it is about to meet
           const ux = vcg[0] / Math.max(1, Vh), uz = vcg[2] / Math.max(1, Vh), gH0 = groundH(cg[0], cg[2]);
-          const gAh = upF ? clamp((groundH(cg[0] + ux * 1.5 * Vh, cg[2] + uz * 1.5 * Vh) - groundH(cg[0] + ux * 0.5 * Vh, cg[2] + uz * 0.5 * Vh)) / Math.max(1, Vh), 0, A.altiGradeMax ?? 0.6) : altG;
-          const hFl = upF ? Math.min(aglG, aglG - (groundH(cg[0] + ux * 0.75 * Vh, cg[2] + uz * 0.75 * Vh) - gH0)) : hLine;
+          const tSl = clamp(aglG / 3, 1.5, 3);   // NINE-STRIPS: the rise read as far as the wheels are from it (Barely A Strip's foot rises 35 % for 60 m, then is flat: followed from 18 m up, the flare climbed)
+          const gAh = upF ? clamp((groundH(cg[0] + ux * tSl * Vh, cg[2] + uz * tSl * Vh) - groundH(cg[0] + ux * 0.5 * Vh, cg[2] + uz * 0.5 * Vh)) / Math.max(1, (tSl - 0.5) * Vh), 0, A.altiGradeMax ?? 0.6) : altG;
+          // NINE-STRIPS (19 Dec): THE FLARE ONTO AN ALTIPORT'S SLOPE FLIES ITS SINK ON POWER, OVER ITS OWN GROUND. The Carbon Cub at Skyline (6.6 % from
+          // end to end, 12 % in its middle) held the approach speed on the throttle (0.72) at the three-point attitude its no-push rule would not let
+          // go, 3-8 m over a strip that steepens and eases, until the strip ran out - four go-arounds and no landing; the STOL Cessna hung there at 0.94
+          // and 24 deg, drifted 7 m on the torque and touched beside the strip. Over the strip the height is the
+          // wheels' and the rise the ground's 0.5-1.5 s ahead, and the power flies the sink, as on the flat (below)
+          const slopeStol = altG > 0 && !upF, onSlope = slopeStol && left < to.len, foot = !(altG > 0) && narrowTo() && (to.wid || 99) < 25 && left < to.len + 80;   // (foot: the flare's arm, above)
+          // (...and in the last 2.5 m the ground UNDER THE WHEELS as well, the steeper of the two: at Skyline the strip eases 10 m on from where it is 13 %
+          // - read ahead only, the STOL Cessna's 1.3 m/s was 2.5 onto the slope, its tail yielding)
+          const gUn = onSlope && aglG < 2.5 ? (groundH(cg[0] + ux * 0.6 * Vh, cg[2] + uz * 0.6 * Vh) - gH0) / Math.max(1, 0.6 * Vh) : 0;
+          const gSl = onSlope || foot ? clamp(Math.max(gUn, (groundH(cg[0] + ux * tSl * Vh, cg[2] + uz * tSl * Vh) - groundH(cg[0] + ux * 0.5 * Vh, cg[2] + uz * 0.5 * Vh)) / Math.max(1, (tSl - 0.5) * Vh)), 0, A.altiGradeMax ?? 0.6) : altG;
+          // ...AND THE BANK ASKED IS THE BANK FLOWN, WHATEVER THE POWER'S TORQUE: the roll law has no integral, and the flare's power left the wings 3-5 deg
+          // off what the centreline asked (the STOL Cessna 7 m off the side at Skyline, 10 m at Barely A Strip). The standing difference is trimmed out;
+          // the centreline stays the track law's (a PI on the drift over it swung a wing that rolls 8 deg/s 5 m each way)
+          if (altG > 0) {
+            const nrB = (to.wid || 99) < 25;   // (NINE-STRIPS: ...half as quick again onto a narrow one, and over the bank's limit: 39b airLateral)
+            flSI = clamp(flSI + (nrB ? 0.9 : 0.6) * (SV.phCA - flSI - ph) * dt, -0.10, 0.10);
+            SV.phBias = flSI; SV.biasOut = nrB;
+          } else flSI = 0;
+          const flBank = altG > 0 && aglG > 1.5 ? 0.15 : narrowTo() && aglG < 2.5 ? 0.06 : 0.10;   // (NINE-STRIPS: ...and near the wheels' height nearly level: the STOL Cessna touched on one wheel at 7 deg asked and rolled to 21)
+          const hFl = upF ? Math.min(aglG, aglG - (groundH(cg[0] + ux * 0.75 * Vh, cg[2] + uz * 0.75 * Vh) - gH0)) : onSlope ? aglG : hLine;
           const vsC = upF ? Math.max(ap.flVs0 ?? -9, -Math.max(A.altiSink ?? 0.8, Math.max(0, hFl) / (A.altiTau ?? 2.0)) + gAh * Vh)   // (never more sink than it arrived with: armed early, over lower ground)
-                          :-Math.max(sinkF, Math.max(0, hFl) / flTau) + altG * Vh;
+                          // (NINE-STRIPS: ...and past the aim by 15 m the wheels are put down, up to 1 m/s more: with the wind behind it the Carbon Cub floated
+                          // 2 m over Top of the World's slope to its crest, touched 102 m in and ran off the far side)
+                          // (...and the sink onto a slope never more than 0.6 + 0.35 of the wheels' height: the round-out's and the push's 2.2 m/s held to the wheels put the STOL
+                          // Cessna onto Top of the World's 15 % at 2.53 m/s against it, calm, 21 Dec)
+                          :-(onSlope ? Math.min(Math.max(sinkF, Math.max(0, hFl) / flTau) + clamp(0.04 * (sAl - ap.xAim - 15), 0, 1.0), Math.max(sinkF, 0.6 + 0.35 * Math.max(0, aglG))) : Math.max(sinkF, Math.max(0, hFl) / flTau)) + gSl * Vh;
           const ev = vsC - flVsF;
           // the elevator has no more to give: stop winding the demand up
           const deSat = SV.aDe > ((ap.stolFld || ap.feelFld) ? (A.deStol ?? 0.70) : (A.deFlare ?? 0.70)) - 0.05;   // STOL-PILOT + G2813 + the FEEL ARRIVAL (PILOT-UNIFY): the stick's whole travel is the flare's
@@ -6213,6 +6456,12 @@ function makePilot(sim, def, world, opts) {
           // flown while the bank is past feelBankStall (3 deg), until the wing flies again
           if (ap.feelFld && !ap.stolFld && Math.abs(sim.out.roll || 0) > (A.feelBankStall ?? 0.052)) thC = Math.min(thC, th - 0.017);
           // the pull: a firmer inner loop and the rotation's integrator authority
+          // NINE-STRIPS 7 (USER 21 Dec, "the flare should ensure that the plane keeps a negative vertical speed"): THE FLARE NEVER CLIMBS. The
+          // no-push floor above (the pitch held within 2 deg of its peak) and the integrator kept the pull on a flare that had already
+          // stopped the sink: the user's Bee (6.5 m, quick in pitch) flared into a climb, stalled and dropped in at 5.4 m/s. Sinking less
+          // than flareClimbGuard (0.15 m/s) above the wheels' height, the pull eases: the integrator bleeds and the attitude asked goes
+          // just under the one flown (the floor and the STOL ramp included), never more pull
+          if (!upF && aglG > 0.3 && flVsF > -(A.flareClimbGuard ?? 0.15)) { flI = Math.max(0, flI - (A.flareEaseI ?? 0.5) * dt); thC = Math.min(thC, th - (A.flareEase ?? 0.017)); }
           SV.pitchK = A.flarePK ?? 2.0; SV.pitchDK = A.flareDK ?? 1.0;
           SV.IthMaxT = A.rotateIMax ?? 0.30; SV.IthGain = A.flareIth ?? 0.4;
           // STOL-PILOT (G3862's review: "reach a three-point touch or drop the claim"): ON A STOL FLARE THE STICK COMES ALL THE
@@ -6240,7 +6489,7 @@ function makePilot(sim, def, world, opts) {
           // sink to -0.4 at 3.5 m, floated and bled the speed: 1.41-1.82 - the pull alone does not land it: flareNoPushHi above)
           if (highThrust && q <= 0 && th < thC - (A.flareSagTh ?? 0.017) && ev > 0.2) SV.IthGain = Math.max(SV.IthGain ?? 0, A.flareSagIth ?? 10);
           flDbg = { vsC, thC, sinkF, cap: flCap };   // the trace's FLARE columns (pilot_trace: hdotC = vsC, thC)
-          if (altG > 0) engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'SPD', { pitch: thC, bank: 0.10, ias: 0.95 * ap.VAppr });   // GTRAM: the round-out onto the slope is flown on power
+          if (altG > 0 && !slopeStol) engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'SPD', { pitch: thC, bank: flBank, ias: 0.95 * ap.VAppr });   // GTRAM: the round-out onto the slope is flown on power
           else if (sim.hydro) {
             // G3079 (FLOATS-FIX; PERSONA-2 G2462's law, alone): ON THE WATER THE FLARE IS FLOWN ON POWER (FAA-H-8083-23, the
             // seaplane handbook: the touchdown in a slightly nose-high attitude at a low rate of descent, power controlling
@@ -6255,7 +6504,7 @@ function makePilot(sim, def, world, opts) {
           // on its three-point cap (3.4 deg; the nose 2.5) from 3.7 m down, the sink asked 0.70 and flown 0.95-1.21 on idle -
           // touched at 1.19-1.71 m/s whatever the pull (the reflex, the no-push margin). The approach throttle kept and trimmed on
           // the sink (up to flareHiThrUp, 0.15, over it: the line pitches the nose down on more), closed at the touch
-          else if (ap.stolFld || ap.feelFld || highThrust) {
+          else if (ap.stolFld || ap.feelFld || highThrust || slopeStol) {
             // STOL-PILOT: A STOL FLARE IS FLOWN ON POWER (the bush pilot's "dragged in" arrival; FAA-H-8083-3: the power
             // holds the sink while the attitude comes up, closed at the touch). Measured on the showcase Cub: on the idle
             // flare G970's slow-arrival cushion (apAssist, 0.40 under 1.15 Vs0) held 13.7 m/s = 1.13 Vs0 to the wheels; with
@@ -6266,18 +6515,25 @@ function makePilot(sim, def, world, opts) {
             // (a high thrust line's power never under the approach's: ballooned to 5.9 m by an 8-11 deg overshoot, the Chinook
             // Student's throttle trimmed to 0 on the climb, the speed bled 20 -> 15 m/s and it fell in at 3.0 m/s, 30 Nov)
             const thLo = (highThrust && !ap.stolFld && !ap.feelFld) ? (A.flareHiFloorK ?? 1) * flThr0 : 0;
-            flWI = clamp(flWI + (A.flareStolI ?? 0.10) * eS * dt, thLo - flThr0, 0.4);
+            // NINE-STRIPS (20 Dec): onto a slope the trim winds off no more than 0.25. The STOL Cessna at Skyline floated up 2 m/s over the steepening ground,
+            // the trim ran to the stop (0.65 -> 0.11 of power) and the sink it then had came back too late: 2.5 m/s onto the slope, its tail yielding
+            flWI = clamp(flWI + (A.flareStolI ?? 0.10) * eS * dt, slopeStol ? Math.max(thLo - flThr0, -0.25) : thLo - flThr0, 0.4);
             // THE FEEL ARRIVAL's power is capped at the approach's + feelThrUp (0.1): traced 9 Nov, the STOL flare's +0.4 brought
             // the Carbon Cub SS's throttle from 0 to 0.56 at 14.5 m/s and the torque rolled the slow wing 26 deg against the
             // ailerons' stop - the ground loop the old record read as a 20 m stop
-            const thrUp = (ap.feelFld && !ap.stolFld) ? (A.feelThrUp ?? 0.1) : (!ap.stolFld && highThrust) ? (A.flareHiThrUp ?? 0.15) : 0.4;
-            engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'SET', { pitch: thC, bank: 0.10, thr: clamp(flThr0 + (A.flareStolP ?? 0.25) * eS + flWI, thLo, Math.min(1, flThr0 + thrUp)) });
+            // (NINE-STRIPS, 21 Dec: ...and onto a slope 0.6 over it: at 0.4 over the STOL Cessna sat on that cap from 46 m to its touch 66 m up Top of the World's
+            // 15 %, bled 18.5 -> 16.6 m/s and met the rising ground at 2.53 m/s)
+            const thrUp = slopeStol ? 0.6 : (ap.feelFld && !ap.stolFld) ? (A.feelThrUp ?? 0.1) : (!ap.stolFld && highThrust) ? (A.flareHiThrUp ?? 0.15) : 0.4;
+            engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'SET', { pitch: thC, bank: flBank, thr: clamp(flThr0 + (A.flareStolP ?? 0.25) * (eS + (slopeStol ? clamp(-0.7 * flAF, 0, 1.5) : 0)) + flWI, thLo, Math.min(1, flThr0 + thrUp)) });
           }
           else engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'IDLE', { pitch: thC, bank: 0.10, idle: A.flareThr ?? 0 });
         }
         if (onG > 0) {
           go('ROLLOUT'); bounceT = 0; bounceOn = false;
           SV.pitchK = SV.pitchDK = 1; SV.IthMaxT = 0.15; SV.IthGain = null;
+          // NINE-STRIPS (20 Dec): ONTO A SLOPE A TRICYCLE'S BACK STICK GOES AT THE TOUCH. The flare's trim (0.3 of it) bled off in 1.5 s; Barely A Strip steepens from
+          // 4 to 13 % under the first 30 m of the roll, the nosewheel rode up it with the stick still back and the STOL Cessna's tail, 0.2 m off the ground, struck at 18 m/s
+          if (trike && altG > 0 && !sim.hydro) SV.IthMax = SV.IthMaxT = 0.03;
           // G381: a three-point arrival (the attitude at or above the rest
           // attitude, less 3 deg) is pinned from the first frame
           tdThree = !trike && th > (thRest != null ? thRest : A.liftoffTh) - 0.05;
@@ -6313,7 +6569,13 @@ function makePilot(sim, def, world, opts) {
             const vF = A.slopeRollV ?? 3, gA = 9.81, ease = Math.sqrt(2 * 0.5 * Math.max(0, dRem - 1.5));
             const rise = Math.max(0, (flatRoll.hTop ?? groundH(cg[0], cg[2])) - groundH(cg[0], cg[2]));
             const vNeed = Math.sqrt(2 * gA * (rise + 0.05 * Math.max(0, dRem)));
-            const gsp = rise > 1 && flatRoll.steep ? Math.max(vF, vNeed) : Math.min(vF, ease);
+            // NINE-STRIPS (19 Dec): THE SPEED NEEDED IS WHAT THE ENGINE CANNOT MAKE. vNeed climbs the hill with the engine stopped: asked of an aeroplane whose
+            // power climbs it, the full push flew the Carbon Cub off Barely A Strip's slope again (19 m/s, 5 m up), onto the top at 11 m/s and over on its nose
+            // on the brakes. vPush = the speed needed WITH 70 % of the static thrust (the plan's own share, upE); the roll on the uphill's plan is held lively,
+            // slowing to the top at 0.8 m/s2 from 10 m/s at most. The Jodel's hill (T/W 0.23 on 33 %) asks the push as it did
+            const vPush = Math.sqrt(Math.max(0, vNeed * vNeed - 2 * gA * 0.70 * T0W * Math.min(1, GP.cap) * Math.max(0, dRem)));
+            const vLive = ap.appr && ap.appr.up ? Math.min(10, Math.sqrt(2 * 0.8 * Math.max(0, dRem - 1.5))) : 0;
+            const gsp = rise > 1 && flatRoll.steep ? Math.max(vF, vPush, vLive) : Math.min(vF, ease);
             const vAl = vcg[0] * flatRoll.ux + vcg[2] * flatRoll.uz, cap = Math.min(1, GP.cap);
             const ff = clamp((Math.max(0, gGrade) + 0.04) / Math.max(0.05, T0W), 0, cap);
             flatRoll.thrI = clamp((flatRoll.thrI ?? 0) + (A.slopeRollK ?? 0.6) * (gsp - Vg) * dt, -ff, cap);
@@ -6322,7 +6584,9 @@ function makePilot(sim, def, world, opts) {
             // subsequent push that needs to be right"): WITH A RISE STILL TO CLIMB AND NO MORE THAN 2 m/s (slopePushV) OVER THE
             // SPEED IT NEEDS, THE PUSH IS FULL - the rate law above opened the throttle 0.6 a second while the hill took the
             // speed; the integrator left at the full push so nothing jumps when the law takes the last metres
-            if (rise > 1 && Vg < vNeed + (A.slopePushV ?? 2)) { flatRoll.thrI = cap - ff; flatRoll.thr = cap; }
+            // (on the steep hill it comes in over those 2 m/s: 0 to full in one step rolled the STOL Cessna 16 deg on its wheels)
+            const kPush = !(rise > 1) ? 0 : flatRoll.steep ? (vPush > vF ? clamp((vPush - Vg) / (A.slopePushV ?? 2) + 1, 0, 1) : Vg < vF ? 1 : 0) : Vg < vNeed + (A.slopePushV ?? 2) ? 1 : 0;
+            if (kPush > 0 && cap * kPush > flatRoll.thr) { flatRoll.thr = cap * kPush; flatRoll.thrI = flatRoll.thr - ff; }
             flatRoll.capT = flatRoll.thr > cap - 0.02 && Vg < 0.5 ? (flatRoll.capT || 0) + dt : 0;
             // (...AND NEVER ON A GROUND LOOP: the nose more than slopeLoopDeg (20) off the roll's line, the push is dropped and the
             // aeroplane parked on the brakes. The doctored Cub onto Skyline (GATE ALTIPORT row 3) looped 30 deg at 12 m/s, the push
@@ -6342,7 +6606,7 @@ function makePilot(sim, def, world, opts) {
             // into the zoom and stalled back on 98 m short of w4's top, 65 m short of Skyline's park
             if (V > (trike ? 0.6 * (A.VRot || 18) : (A.VTailUp ?? 0.6 * (A.VRot || 18))))
               engage('RWY', 'PITCH', 'SET', { pitch: Math.atan(Math.max(0, gGrade)) + (trike ? (A.rolloutTh ?? 0.035) : (A.thTailUp ?? 0.02)), thr: flatRoll.thr });
-            else engage('RWY', 'DE', 'SET', { de: A.taxiDe ?? 0.30, thr: flatRoll.thr });
+            else engage('RWY', 'DE', 'SET', { de: trike ? 0 : A.taxiDe ?? 0.30, thr: flatRoll.thr });   // (NINE-STRIPS: ...nor any held on the climb: it sat the STOL Cessna on its tail at 30 %)
             const aStop = 0.5 + gA * rise / Math.max(5, dRem);
             // (never braked on the full push, nor a taildragger with its tail up: at Ardent the touch at 18 m/s took full power AND
             // 0.3 of brake - 1.1 g of stop and the Jodel stood on its nose, both personas capsized; the hill and the closing
@@ -6408,18 +6672,28 @@ function makePilot(sim, def, world, opts) {
           // WS-112: ...BUT NOT OFF AN ALTIPORT. Landed one way, uphill, into the mountain: the Jodel's Student bounced 1.7 m on
           // Mountainside Strip at 17 m/s, went round up the 30 % hill, slowed to 4.5 m/s and capsized. There the hop is flown
           // down onto the rising ground (the skip law's cushion), as a committed landing is
-          if (bounceOn && (ap.gaN || 0) < 2 && !committed && !(ap.route.to && ap.route.to.altiport) && (aglG > (A.bounceGA ?? 2.0) || (vcg[1] > 1.0 && aglG > 1.0))) {
+          // NINE-STRIPS (19 Dec): ...NOR OFF ANY ONE-WAY STRIP. Straight on is its closed end: the STOL Cessna hopped 1.0 m at Old Community (w6) with 250 m
+          // of strip ahead, went round over the closed end and through the tops of its trees
+          if (bounceOn && (ap.gaN || 0) < 2 && !committed && !(ap.route.to && (ap.route.to.altiport || typeof ap.route.to.landHdg === 'number')) && (aglG > (A.bounceGA ?? 2.0) || (vcg[1] > 1.0 && aglG > 1.0))) {
             goAround('bounced ' + aglG.toFixed(1) + ' m off the touch at ' + V.toFixed(1) + ' m/s'); break;
           }
         }
-        if (bounceOn) engage('LOC', 'PITCH', 'SET', { thr: A.bounceThr ?? 0.15, pitch: Math.min(ap.tdInfo ? ap.tdInfo.th : th, flCap), bank: 0.05 });
+        if (bounceOn) engage(narrowTo() && SV.decrabArmed(0, F) ? 'DECRAB' : 'LOC', 'PITCH', 'SET', { thr: A.bounceThr ?? 0.15, pitch: Math.min(ap.tdInfo ? ap.tdInfo.th : th, flCap), bank: 0.05 });
         else if (sim.hydro && onG === 0 && V > 0.7 * VsW) engage('LOC', 'PITCH', 'SET', { thr: A.waterSkipThr ?? 0.15, pitch: Math.min(ap.tdInfo ? ap.tdInfo.th : th, flCap), bank: 0.05 });
         else if (sim.hydro && V > 0.7 * VsW) engage('RWY', 'PITCH', 'SET', { thr: 0, pitch: Math.min(ap.tdInfo ? ap.tdInfo.th : th, flCap) });
         else if (trike) {
           // P1.B soft: the nosewheel stays off to 0.7 Vs, then full up
           const soft = ap.appr && ap.appr.technique === 'soft';
-          if (V > (soft ? 0.7 * (sheetOf() && sheetOf().Vs0 ? sheetOf().Vs0 : (A.VRot || 18) / 0.99) : (A.VDerotate ?? 20))) engage('RWY', 'PITCH', 'SET', { pitch: A.rolloutTh ?? 0.035, thr: 0 });
-          else engage('RWY', 'DE', 'SET', { de: soft ? 0.35 : 0.15, thr: 0 });
+          // NINE-STRIPS 5 (WS-366, 21 Dec): ON A RISING STRIP THE NOSE IS LOWERED, NOT DROPPED. The stick went from the flare's 0.43 to
+          // 0.15 in one step at the touch: up Top of the World's 15 % the STOL Cessna's nose fell 20 -> 7 deg in a second, it rolled
+          // 16 deg onto one main and the nosewheel, the brakes waited 4 s for the third wheel and it stopped 10 m past the end of
+          // 176 m (8 kt). Over 5 % of rise under the wheels (16 m along the track) the stick comes forward at 0.3 /s at most, and
+          // the held attitude is the ground's (rolloutTh over the rise, not under it); level and falling strips: the old law
+          const vhR = Math.hypot(vcg[0], vcg[2]) || 1, uxR = vcg[0] / vhR, uzR = vcg[2] / vhR;
+          const gUpR = (groundH(cg[0] + 8 * uxR, cg[2] + 8 * uzR) - groundH(cg[0] - 8 * uxR, cg[2] - 8 * uzR)) / 16;
+          const riseR = gUpR > 0.05;
+          if (V > (soft ? 0.7 * (sheetOf() && sheetOf().Vs0 ? sheetOf().Vs0 : (A.VRot || 18) / 0.99) : (A.VDerotate ?? 20))) engage('RWY', 'PITCH', 'SET', { pitch: (A.rolloutTh ?? 0.035) + (riseR ? Math.atan(gUpR) : 0), thr: 0 });
+          else engage('RWY', 'DE', 'SET', { de: riseR ? Math.max(soft ? 0.35 : 0.15, (sim.ctl.de ?? 0) - 0.3 * dt) : (soft ? 0.35 : 0.15), thr: 0 });
         } else if (A.flareMode !== 'ramp' && A.flareMode !== 'vs') {
           // G381: AFTER THE HOLD-OFF THE TAIL COMES DOWN AT ONCE. The stick
           // comes back the moment the wing cannot fly it again (1.15 VRot;
@@ -6462,6 +6736,11 @@ function makePilot(sim, def, world, opts) {
         // aeroplane is walking (0.5 Vs), the nose held off by the elevator
         // laws above (full up on a taildragger; a trike derotates late)
         const tq = ap.appr ? ap.appr.technique : 'normal';
+        // NINE-STRIPS (20 Dec): THE NOSE-OVER IS READ AGAINST THE GROUND. Past the crest of Top of the World (w16, 4 % down from 115 m in, 17 at its end) the
+        // nose lies 3 deg under its level rest because the strip does: the guards below took it for the aeroplane going over, let the brakes off, and the STOL
+        // Cessna crept on at 4 m/s, 75 m to the end and 14 m over it. Only a ground that falls (gFw over 8 m: gGrade's 80 m spans the crest)
+        const gFw = !sim.hydro && Vg > 0.3 ? (groundH(cg[0] + vcg[0] / Vg * 4, cg[2] + vcg[2] / Vg * 4) - groundH(cg[0] - vcg[0] / Vg * 4, cg[2] - vcg[2] / Vg * 4)) / 8 : 0;
+        const thG = th - Math.atan(Math.min(0, gFw));
         if (tq === 'soft') { if (Vg < 0.5 * (sheetOf() && sheetOf().Vs0 ? sheetOf().Vs0 : (A.VRot || 18) / 0.99)) brakeRamp = Math.min(brakeRamp + 0.5 * A.brakeRampRate * dt, 0.5 * A.brakeMax); }
         else if (tq === 'short' && feelOn() && feelS) {
           // THE FEEL STOP, THE BRAKES (the user): "you touch very nicely, you start braking ... almost immediately" but
@@ -6473,7 +6752,7 @@ function makePilot(sim, def, world, opts) {
           const WCf = typeof sim.wheelContacts === 'function' ? sim.wheelContacts() : null;
           const thR = thRest != null ? thRest : A.liftoffTh;
           const up = !!(WCf && !WCf.tw && onG >= 1 && phaseT > 0.5);
-          feelS.light = up || th < thR - (A.feelTh ?? 0.009);
+          feelS.light = up || thG < thR - (A.feelTh ?? 0.009);
           const bMax = A.brakeFeelMax ?? 1.0;
           const bT = Vg < (A.feelVend ?? 2.0) ? (A.brakeFeelEnd ?? 0.5)      // the last metres: a little again
                    : Vg < feelS.Vmt ? (A.brakeFeelMt ?? 0.45)                  // the mass transfer: eased, softly
@@ -6489,7 +6768,7 @@ function makePilot(sim, def, world, opts) {
           // under +2.1 deg). The limit is the TAIL: the moment a taildragger's tailwheel leaves the ground (or a
           // tricycle's nose pitches 3 deg under its rest) the brake comes off at once and winds back slowly
           const WCb = typeof sim.wheelContacts === 'function' ? sim.wheelContacts() : null;
-          const tailRising = trike ? (thRest != null && th < thRest - 0.05) : !!(WCb && !WCb.tw && onG >= 1 && phaseT > 0.5);
+          const tailRising = trike ? (thRest != null && thG < thRest - 0.05) : !!(WCb && !WCb.tw && onG >= 1 && phaseT > 0.5);
           if (tailRising) brakeRamp = Math.max(0, brakeRamp - 3.0 * dt);
           // STOL-PILOT: on a STOL landing the brakes come on at once (brakeStolRate 1.0 /s: the limit in a second, the
           // tail's guard above still lets them off): the flaps going up (the roll-out's default) put the weight on the wheels
@@ -6509,7 +6788,9 @@ function makePilot(sim, def, world, opts) {
         // wheels are back.
         if (onG === 0 && phaseT < 6 && AF.lat === 'RWY') { AF.lat = 'DECRAB'; ap.trackHold = true; }
         if (bounceOn) brakeRamp = 0;   // G3471: no brake waiting for the next contact
-        c.brake = brakeRamp * Math.min(1, Math.max(0, (Vg - A.VBrakeRelease) / 2.0));
+        // NINE-STRIPS (20 Dec): ...nor do the brakes ease off under 4 m/s (so that the stop does not rock) where the ground falls: held for its grade
+        const dnG = gFw < -0.015 ? Math.min(1, 0.3 - 10 * gFw) : 0;
+        c.brake = brakeRamp * Math.max(dnG, Math.min(1, Math.max(0, (Vg - A.VBrakeRelease) / 2.0)));
         setStatus('rolling out', [cond('ground speed', Vg, A.VStop, Vg < A.VStop, 'm/s')]);
         // the landing, written at the first stop (or, WS-112, where the roll goes on up a hill on power)
         const landRep = () => {
@@ -6574,7 +6855,7 @@ function makePilot(sim, def, world, opts) {
         // WS-112: STOPPED ON A GRADE IS STOPPED ON THE BRAKES - 0.25 of them let the Jodel stopped on w4's 30 % roll back
         // down it (and G3327's 'slope-parked' set 1 for a frame before this took it back). Over 2 % (or parked by the
         // climb above) the brakes are full; on the level the old 0.25
-        c.brake = ap.slopePark || Math.abs(gGrade) > 0.02 ? 1 : 0.25;
+        c.brake = ap.slopePark || Math.abs(gGrade) > 0.02 ? (Vg > 3 && vcg[1] > 0 ? 0.3 : 1) : 0.25;   // (still rolling up at over 3 m/s: the hill stops it, the full brakes stand it on its nose)
         setStatus('stopped', []);
         break;
 
@@ -6598,7 +6879,7 @@ function makePilot(sim, def, world, opts) {
       ap.report.trimDe = Math.round(trimAcc.de / trimAcc.n * 1000) / 1000;
     }
     SV.endStep();
-    ap.dbg = { e, th, ph, q, beta, V, alt: cg[1], z: sCr, s: sAl, agl, aglG, grade: gGrade, thRest, flCap, tecs: AF.vert === 'TECS' ? tecsDbg : null, fl: ap.phase === 'FLARE' ? flDbg : null,
+    ap.dbg = { e, th, ph, eA: SV.eA, eT: SV.eTrim, phC: SV.phCA, q, beta, V, alt: cg[1], z: sCr, s: sAl, agl, aglG, grade: gGrade, thRest, flCap, tecs: AF.vert === 'TECS' ? tecsDbg : null, fl: ap.phase === 'FLARE' ? flDbg : null,
                xt: taxiXT, sRem: taxiSRem, tailUp: tailUpNow, piv: piv ? piv.hdg : null, pivN: pivN,
                kap: AF.lat === 'PATH' && pathDbg ? pathDbg.kap : 0 };   // P1.F: the path's curvature under the aeroplane (a fillet is not a wander — the matrix reads it)
     // the measurements a panel reads (ap.instruments), SI
