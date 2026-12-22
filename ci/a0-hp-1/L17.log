@@ -1,0 +1,20 @@
+=== FLOATDUP ===
+THE BUILDER'S PATH (the corrected 172)
+  ok     wheels, loaded: floats 0, cage hulls 0/0 shown, physics hulls 0/0 shown, model.floatRigs 0 (wheels: no float drawn)
+  ok     floats on: floats 1, cage hulls 2/2 shown, physics hulls 0/0 shown, model.floatRigs 0 (one pair: 2 cage hulls, 0 physics hulls shown)
+  ok     the Wipline 2350: floats 1, cage hulls 2/2 shown, physics hulls 0/0 shown, model.floatRigs 0 (one pair: 2 cage hulls, 0 physics hulls shown)
+  ok     a spec update (the pitch: what a design tile or the float kit writes): floats 1, cage hulls 2/2 shown, physics hulls 0/0 shown, model.floatRigs 0 (one pair: 2 cage hulls, 0 physics hulls shown)
+  ok     the Wipline 2100: floats 1, cage hulls 2/2 shown, physics hulls 0/0 shown, model.floatRigs 0 (one pair: 2 cage hulls, 0 physics hulls shown)
+  ok     wheels again: floats 0, cage hulls 0/0 shown, physics hulls 0/0 shown, model.floatRigs 0 (wheels: no float drawn)
+  ok     floats again: floats 1, cage hulls 2/2 shown, physics hulls 0/0 shown, model.floatRigs 0 (one pair: 2 cage hulls, 0 physics hulls shown)
+A FLOAT BUILD FROM ITS FILE (the shipped float Cessna)
+  ok     loaded: floats 1, cage hulls 2/2 shown, physics hulls 0/0 shown, model.floatRigs 12 (one pair: 2 cage hulls, 0 physics hulls shown)
+  ok     a spec update: floats 1, cage hulls 2/2 shown, physics hulls 0/0 shown, model.floatRigs 12 (one pair: 2 cage hulls, 0 physics hulls shown)
+9 checks, 0 failed (240 s)
+GATE FLOATDUP: PASS
+
+──────── summary ────────
+FLOATDUP  PASS   241.3 s
+total            241.3 s
+
+BATTERY: PASS

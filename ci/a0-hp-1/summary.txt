@@ -39,6 +39,8 @@ LINE 15/27 start 04:23:17, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 15 exit 1, 3754 s | 12 GATE lines, 9 FAIL
 LINE 16/27 start 05:25:54, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TUTORFLY
 LINE 16 exit 0, 1955 s | 1 GATE lines, 0 FAIL
+LINE 17/27 start 05:58:32, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATDUP
+LINE 17 exit 0, 241 s | 1 GATE lines, 0 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 04: GATE BOOT: PASS
@@ -199,7 +201,7 @@ LINE 16 exit 0, 1955 s | 1 GATE lines, 0 FAIL
         FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
         FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
   TUTORFLY         PASS       line 16: GATE TUTORFLY: PASS
-  FLOATDUP         NOT RUN YET (line 17)
+  FLOATDUP         PASS       line 17: GATE FLOATDUP: PASS
   POSEHIDDEN       NOT RUN YET (line 18)
   PARKED           NOT RUN YET (line 19)
   NOCONES          NOT RUN YET (line 20)
@@ -210,4 +212,4 @@ LINE 16 exit 0, 1955 s | 1 GATE lines, 0 FAIL
   TOW              NOT RUN YET (line 25)
   RWYTREES         NOT RUN YET (line 26)
 
-SO FAR: PASS 100 / FAIL 13 / NO VERDICT 0
+SO FAR: PASS 101 / FAIL 13 / NO VERDICT 0
