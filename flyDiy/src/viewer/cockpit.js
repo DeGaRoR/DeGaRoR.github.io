@@ -736,7 +736,10 @@ function make(THREE) {
     if (g.pick === 'trim' || g.pick === 'fuel' || g.pick === 'flap' || g.pick === 'thr' || /^thr[2-4]$/.test(g.pick) || g.pick === 'airbrake') {
       const W4 = typeof window !== 'undefined' ? window : {};
       const INP4 = W4.FLYDIY_INPUT;
-      const v0 = /^thr[2-4]$/.test(g.pick) ? (INP4 && INP4.axis ? +INP4.axis('eng' + g.pick[3]) || 0 : 0)   // WS-493
+      // (WS-493: an engine's lever starts where the aeroplane has it - ctl.eng[i].thr, 1 while it still follows the main
+      //  throttle: the input's latch axis reads 0 until it is first touched, and a drag from there jumped the lever to idle)
+      const eI = /^thr[2-4]$/.test(g.pick) ? +g.pick[3] - 1 : -1, eC = eI >= 0 && CK.sim && CK.sim.ctl && CK.sim.ctl.eng ? CK.sim.ctl.eng[eI] : null;
+      const v0 = eI >= 0 ? (eC && isFinite(+eC.thr) ? +eC.thr : (INP4 && INP4.axis ? +INP4.axis('eng' + g.pick[3]) || 0 : 0))   // WS-493
                : g.pick === 'airbrake' ? (INP4 && INP4.airbrake ? +INP4.airbrake() || 0 : 0)                    // WS-493
                : g.pick === 'trim' ? (INP4 && INP4.trim ? INP4.trim() : 0)
                : g.pick === 'fuel' ? clamp(Math.round(+CK.sw.fuel || 0), 0, 3)
