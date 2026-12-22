@@ -1366,7 +1366,8 @@ const GATES = [
   // one at a time) beside ROUNDTRIP's page and an ARCHETYPES shard took a 15 GB cloud box out of memory (measured)
   { id: 'RWYTREES', file: '_rwytrees_check.js', tier: 'core', weight: 4, shards: 5, wall: 1200 },   // (AFB39: the whole met the 1 800 s limit on a cloud worker; REDS 19 Dec: shard 0 the core, 1 the pages, 2-4 a circuit each - the core and the pages together took 1 775 s)
   { id: 'COVERBOOT', file: '_coverboot_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-152: the cover ring's boot block runs to its end (rockSync lost in L40F, 17 Nov)
-  { id: 'ROCKMAP', file: '_rockmap_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-139: the far rock map awake, the ring's own rocks, its cost
+  { id: 'ROCKMAP', file: '_rockmap_check.js', tier: 'core', weight: 4, wall: 1200 },
+  { id: 'TREEWALK', file: '_treewalk_check.js', tier: 'core', weight: 4, wall: 1200 },   // TREE-WALK: the fill's walk asks a point once - the same trees, number for number   // WS-139: the far rock map awake, the ring's own rocks, its cost
   { id: 'ROCKDARK', file: '_rockdark_check.js', tier: 'core' },   // R1 (19 Dec): a far stone's mark and a strip stone's shade, at most 15 % under the ground round them; the shade fits its stone
   { id: 'IMPHOLD', file: '_imphold_check.js', tier: 'core', wall: 30 },   // WS-171: a forced EMPTY / BLACK impostor bake keeps its species' far cards hidden (never black), the retry scheduled
   { id: 'NOCONES', file: '_nocones_check.js', tier: 'core', wall: 1200 },   // WS-171 reopened (7 Dec): the game never draws the cone trees - the fill's settle hook always registered (before / inside / after the build's fill yield), a SwiftShader boot with the tree maps held: no cone drawn, the real trees take over

@@ -322960,3 +322960,24 @@ The user, via A0: "get Retro and Laptop well under 3 GB of graphics memory". The
 - tools/rock_census.js (--strips, --new): beside 14 fields' land, 23,233 rocks of 0.30 m or more, none on a stand, a way out or paving; the nearest tall one to a strip is 2.9 m off w12's edge. tools/rock_contact_cost.js: the solver's step time with rock sets beside the taxi path (0.8 m and 2.5 m past the wingtip, clearing the build's own path, which drifts 9.2 m in 73 m): passes untouched, 3.9 / 6.0 ms a step against 3.7 / 5.5 ms with no rocks.
 - GATE COVER 14b: the low-rock fixture is a 0.2 m model (a 0.4 m one at its largest grow stands 0.41 m out, rightly solid).
 - Gates (rg-rockhit-3, A a49928e2d vs B cand7 28eb53644): 10 PASS; FRAMECOST (15 rows), TREECRASH (2 rows) and COMMITHYGIENE (94d5db388) red the same on both. HITBOX jodel e was red on A only (114 ms against 113, a timing taken with two gates at once; B 30 against 107); HITBOX alone (rg-rockhit-4) PASS on A, jodel e 30 ms against 92 (B 27 against 102). ROCKMAP 5: mean plan 0.80 ms a live cell (B 0.75, cap 1.5).
+
+## TREE-WALK (World · rocks & ground, 20 Dec 2026; A0's forest-filling job, step a of three)
+- WHAT: the fill's walk (render_world.js walkRows) asks one point once. PT keeps the last point's runway clearance, ground class, height and
+  8 m slope while walk() runs (forestHere / openHere / polyGround / codeAt / subAt / the walk read them through aeroAt, groundAtPt, heightAt,
+  slopeAt; outside a walk the world is asked as before). prefOf looks a subject's row up once. The forest edge's tiles (28c_biomes edgeField)
+  stay: oldest quarter out past B.edgeCap = 2048 (~19 MB at the shipped 6 m cell; the store was emptied whole at 512, ~4.7 MB), the last tile
+  at hand. The build copies each matrix straight into its buffers (was four toArray calls).
+- PROOF: node, whole rings, every part's records hashed as doubles: HOME, Plateau and HOME with three edits (a biome code's mix swapped, a
+  'no trees' square, a vegetation polygon by the strip) identical to the bit, 1192 parts, plus 60 parts' built buffers. The walk 25-30 % shorter
+  (HOME 31.9 -> 23.8 s, Plateau 57.7 -> 40.7 s in node). The 1060's log (l2u5, 19 Dec, retro) replayed through the fill, the old code's K for
+  both: after the reveal 186 -> 169 ms of work a second, the ring done at 166 s where it was not done in the 180 s, low flight 38 -> 29 ms/s.
+- GATE TREEWALK (new): 24 parts round HOME and 18 after the same edits, as shipped against the old way (TREE_FILL.walkTest memo false, an edge
+  store of one tile); planted faults (a stale point answer, the wrong edge tile) must change the trees.
+- TRAP: _page_node's performance.now is a virtual clock (10 us a call): STAT.walkMs in a node page counts calls, not time. Time with
+  process.hrtime around the call.
+- NEXT (A0's order): b) the pace follows the frame's spare time with a floor, on top of claude/a0-cand3-src (PLANT-CALM off by default);
+  c) the long rows (rasters baked on first read) and the first build slice split. Scratch: scratchpad proof2.js, rp/ (World's replay, hooked).
+- CORRECTION (same night): the build's straight matrix copy is withdrawn - GATE WORLDRENDER's stand-in InstancedMesh sees only setMatrixAt
+  ("58 fill chunks entered the scene with trees missing from their impostor mesh"); toArray / setMatrixAt are back. The walk's figures stand;
+  a whole part is 12 % shorter, not 17-26; the 1060 replay: after the reveal 186 -> 180 ms/s, the ring done at 177 s; low flight 38 -> 32 ms/s,
+  the longest step 104 -> 39 ms.

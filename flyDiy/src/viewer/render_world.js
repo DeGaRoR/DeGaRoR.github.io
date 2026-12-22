@@ -2143,16 +2143,30 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // where a tree you hit may. The analytic world's corridor is gone on an island (a leftover: the island's field
   // is not there); the analytic world keeps its corridor, its box and its pavement kill, byte for byte.
   const islRule = !!(world.island && world.treeAeroBlocked && world.treeGround);
+  // TREE-WALK (A0 20 Dec, the forest's filling after a load): ONE POINT'S ANSWERS, ASKED ONCE. The fill's walk asked the same
+  // point the runways' clearance, its ground class and its height up to four times (forestHere, then openHere where it is no
+  // forest, polyGround, the clumps, the summits, the record's own height) - a third of the walk was the height alone. While a
+  // walk runs (PT.on: walk() below, cleared when it returns) the last point's answers are kept; outside a walk, and for any
+  // other point, the world is asked as before. The same calls with the same arguments: the same trees, to the bit
+  // (GATE TREEWALK: TREE_FILL.walkTest walks with PT.off - the world asked every time, as before - and PT.fault 1 plants a stale answer)
+  const PT = { on: false, off: false, fault: 0, x: NaN, z: NaN, ab: -1, tg: undefined, tgk: false, h: 0, hk: false, sl: 0, slk: false };
+  const ptAt = (x, z) => { if (PT.x !== x || PT.z !== z) { PT.x = x; PT.z = z; if (PT.fault === 1) return; PT.ab = -1; PT.tgk = false; PT.hk = false; PT.slk = false; } };
+  const aeroAt = (x, z) => { if (!PT.on || PT.off) return world.treeAeroBlocked(x, z); ptAt(x, z); if (PT.ab < 0) PT.ab = world.treeAeroBlocked(x, z) ? 1 : 0; return PT.ab === 1; };
+  const groundAtPt = (x, z) => { if (!PT.on || PT.off) return world.treeGround(x, z); ptAt(x, z); if (!PT.tgk) { PT.tg = world.treeGround(x, z); PT.tgk = true; } return PT.tg; };
+  const heightAt = (x, z) => { if (!PT.on || PT.off) return world.terrainH(x, z); ptAt(x, z); if (!PT.hk) { PT.h = world.terrainH(x, z); PT.hk = true; } return PT.h; };
+  // the slope over 8 m each way (the biome's code reads it, and the walk's thinning of a steep stand: the same four heights)
+  const slope8 = (x, z) => { const d = 8; return Math.hypot(world.terrainH(x + d, z) - world.terrainH(x - d, z), world.terrainH(x, z + d) - world.terrainH(x, z - d)) / (2 * d); };
+  const slopeAt = (x, z) => { if (!PT.on || PT.off) return slope8(x, z); ptAt(x, z); if (!PT.slk) { PT.sl = slope8(x, z); PT.slk = true; } return PT.sl; };
   const openHere = (x, z) => {
     if (!world.island) return false;
-    if (islRule) { if (world.treeAeroBlocked(x, z)) return false; }
+    if (islRule) { if (aeroAt(x, z)) return false; }
     else {
       if (Math.abs(z) < 90 && x < 200 && x > -3400) return false;
       for (const e of treeEx) if (inEx(e, x, z)) return false;
       if (paved(x, z)) return false;
     }
-    if ((islRule ? world.treeGround(x, z) : world.surface(x, z)) !== world.SURFACE.GRASS) return false;
-    const h = world.terrainH(x, z);
+    if ((islRule ? groundAtPt(x, z) : world.surface(x, z)) !== world.SURFACE.GRASS) return false;
+    const h = heightAt(x, z);
     return !(h < 1.5 || world.waterH(x, z) > h);
   };
   // G2935 (BIOME-POLY, the user 12 Oct: "the biome polygon does nothing I can see ... I'd want it to affect the ground
@@ -2164,14 +2178,14 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // water no, every other ground yes. The ground colour is BIOME-PAINT's (G3040, SCENERY-ED-2).
   const polyMix = (x, z, BIO) => { if (!BIO || !BIO.over) return undefined; const o = BIO.over(x, z); return o === undefined ? undefined : (o && BIO.mixes[o]) ? o : null; };
   const polyGround = (x, z) => {
-    if (!islRule || world.treeAeroBlocked(x, z)) return false;
-    const s = world.treeGround(x, z);
+    if (!islRule || aeroAt(x, z)) return false;
+    const s = groundAtPt(x, z);
     if (s === world.SURFACE.PAVED || s === world.SURFACE.GRAVEL || s === world.SURFACE.WATER) return false;
-    const h = world.terrainH(x, z);
+    const h = heightAt(x, z);
     return !(h < 1.5 || world.waterH(x, z) > h);
   };
   const forestHere = (x, z, sc) => {
-    if (islRule) { if (world.treeAeroBlocked(x, z)) return false; }
+    if (islRule) { if (aeroAt(x, z)) return false; }
     else {
       if (Math.abs(z) < 90 && x < 200 && x > -3400) return false;   // the corridor
       for (const e of treeEx) if (inEx(e, x, z)) return false;
@@ -2181,8 +2195,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // would have left the fill as 90 m blobs round single trees - it did
     if (!world.island && nearTree(x, z) < 0) return false;
     if (!islRule && paved(x, z)) return false;
-    if ((sc === undefined ? (islRule ? world.treeGround(x, z) : world.surface(x, z)) : sc) !== world.SURFACE.FOREST_FLOOR) return false;
-    const h = world.terrainH(x, z);
+    if ((sc === undefined ? (islRule ? groundAtPt(x, z) : world.surface(x, z)) : sc) !== world.SURFACE.FOREST_FLOOR) return false;
+    const h = heightAt(x, z);
     return !(h < 1.5 || world.waterH(x, z) > h);
   };
 
@@ -6180,7 +6194,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const n = (a, b) => hsh(a * 7 + seed * 131, b * 13 + seed * 17);
       return (n(ix, iz) * (1 - sx) + n(ix + 1, iz) * sx) * (1 - sz) + (n(ix, iz + 1) * (1 - sx) + n(ix + 1, iz + 1) * sx) * sz;
     };
-    const prefOf = key => SPECIES_PREF[String(key).split('|')[0]] || null;
+    // (TREE-WALK: the table is fixed, so a subject's row is looked up once - the split was a twentieth of the walk)
+    const prefMemo = new Map();
+    const prefOf = key => { let P = prefMemo.get(key); if (P === undefined) { P = SPECIES_PREF[String(key).split('|')[0]] || null; prefMemo.set(key, P); } return P; };
     const speciesWeight = (entry, i, x, z, h, g) => {
       // a mix row's own altitude band (17 Nov, the user: "small conifers up to a certain point, then only the dwarf pines trees, then
       // the bushes and grass only"): [lo, hi, fade] - the weight fades to 0 over `fade` m outside it
@@ -6284,7 +6300,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     };
     const codeAt = (x, z, r) => {
       const tt = ttypeAt(x, z); if (tt < 0 || !BIO) return -1;
-      const d = 8, sl = Math.hypot(world.terrainH(x + d, z) - world.terrainH(x - d, z), world.terrainH(x, z + d) - world.terrainH(x, z - d)) / (2 * d);
+      const sl = slopeAt(x, z);   // (TREE-WALK: asked once a point)
       return BIO.codeOf(tt, Math.atan(sl) * 180 / Math.PI, ISLC.canopyAt(x, z), r);
     };
     // 19 SUBALPINE (MOUNTAIN-VEG, 15 Nov 2026, BIOMES.subCode): heath and scrub above the height ramp take the subalpine MIX; the
@@ -6297,7 +6313,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // those; the recipe's copy never moved, so the planters kept the shipped split)
       BIO.ground = () => { const sp = groundApi.splat ? groundApi.splat() : null; return sp && sp.knobsLive ? sp.knobsLive() : null; };
       BIO.subAt = (code, x, z) => (!BIO.subOn || !(code === 2 || code === 7 || code === 14)) ? code
-        : BIO.subCode(code, world.terrainH(x, z), vnoise(x, z, 140, 61), hsh(Math.floor(x * 0.731), Math.floor(z * 0.731) + 97));
+        : BIO.subCode(code, heightAt(x, z), vnoise(x, z, 140, 61), hsh(Math.floor(x * 0.731), Math.floor(z * 0.731) + 97));
       BIO.keepAt = (code, x, z, h) => {
         if (code !== BIO.SUBALPINE) return 1;
         const R = 110, m = (world.terrainH(x + R, z) + world.terrainH(x - R, z) + world.terrainH(x, z + R) + world.terrainH(x, z - R)) / 4;
@@ -6984,9 +7000,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         // its real trees walks nothing - the chunk stands empty and the settle's evictAll regrows it with the trees; the cone
         // and blob stay for the node gates' payload-less world only (HOSTB false there)
         if (HOSTB && !SHAPE.real) { STAT.coneSkips = (STAT.coneSkips || 0) + 1; return; }
-        if (!world.buildReads) return walkRows(cx, cz, recs, g0, g1, part);
-        world.buildReads(1);
-        try { return walkRows(cx, cz, recs, g0, g1, part); } finally { world.buildReads(-1); }
+        PT.on = true;   // TREE-WALK: one point's answers asked once (PT), for this walk only
+        try {
+          if (!world.buildReads) return walkRows(cx, cz, recs, g0, g1, part);
+          world.buildReads(1);
+          try { return walkRows(cx, cz, recs, g0, g1, part); } finally { world.buildReads(-1); }
+        } finally { PT.on = false; PT.x = NaN; }
       }
       function walkRows(cx, cz, recs, g0, g1, part) {
         if (BIO && BIO.hold && !BIO.held) { BIO.hold(true); try { return walkRows(cx, cz, recs, g0, g1, part); } finally { BIO.hold(false); } }   // the biomes' knobs once a pass (28c hold)
@@ -7026,7 +7045,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           }
           // a band point that its draw refuses (or with no wood behind it) falls back to the open ground's own rule below - the
           // band only adds trees (the same hash: planted where it is under the larger of the two shares)
-          if (band && (hsh(ix + 13, iz + 29) > band.p || world.treeAeroBlocked(x, z))) band = null;
+          if (band && (hsh(ix + 13, iz + 29) > band.p || aeroAt(x, z))) band = null;
           if (band) {
             const d = edgeD(x, z), gx0 = edgeD(x + 6, z) - edgeD(x - 6, z), gz0 = edgeD(x, z + 6) - edgeD(x, z - 6), gl = Math.hypot(gx0, gz0) || 1;
             const xi = x + gx0 / gl * (-d + 10), zi = z + gz0 / gl * (-d + 10);
@@ -7054,7 +7073,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
                 // mix"): on the lake's band (BIO.shoreHere) the lakeshore mix plants when it has a stand of its own (forest.count)
                 if (pm === undefined && BIO.shoreHere && BIO.SHORE !== undefined) { const sm = BIO.mixAt(BIO.SHORE), sF = sm && BIO.mixOf(sm).forest;
                   if (sF && sF.count > 0 && BIO.shoreHere(x, z)) { mixHere = sm; kind = Math.min(1, BIO.density(sm) * spc * spc * FILL.island.biomeGain); } }
-                if (cd === BIO.SUBALPINE && kind > 0 && BIO.keepAt) kind *= BIO.keepAt(cd, x, z, world.terrainH(x, z));   // 19: the summits and the ridge tops thin
+                if (cd === BIO.SUBALPINE && kind > 0 && BIO.keepAt) kind *= BIO.keepAt(cd, x, z, heightAt(x, z));   // 19: the summits and the ridge tops thin
               } else kind = tt === 8 ? 1.0 : tt === 7 ? 0.5 : tt === 3 ? 0.12 : tt === 2 ? 0.04 : 0.0;
               if ((tt === 3 || tt === 2) && !pm) can = Math.min(can, 3.0);        // the bog's and the heath's are stunted (a polygon's mix stands as itself)
               // THE MIX'S OWN FLOOR (2026-09-22, the user's reference picture of the airport: the whole muskeg is
@@ -7073,7 +7092,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
                 // island) fades a clump outward - the share falls from clumpEdgeDens to 0, the size from edgeSizeIn to edgeSizeOut
                 // (28c) - and forest.extra plants a second tree at that share of the points inside a clump (MFx: read below)
                 // (17 Nov, the user: "the occasional conifer, maybe clustered in pockets") forest.clumpUp [h0, h1, clump at h1]: the bare share rises with the altitude
-                const clH = (MF && MF.clumpUp) ? MF.clump + (MF.clumpUp[2] - MF.clump) * (t => t * t * (3 - 2 * t))(Math.max(0, Math.min(1, (world.terrainH(x, z) - MF.clumpUp[0]) / Math.max(1, MF.clumpUp[1] - MF.clumpUp[0])))) : (MF ? MF.clump : 0);
+                const clH = (MF && MF.clumpUp) ? MF.clump + (MF.clumpUp[2] - MF.clump) * (t => t * t * (3 - 2 * t))(Math.max(0, Math.min(1, (heightAt(x, z) - MF.clumpUp[0]) / Math.max(1, MF.clumpUp[1] - MF.clumpUp[0])))) : (MF ? MF.clump : 0);
                 if (MF && clH > 0) { const v = vnoise(x, z, MF.clumpM || 30, 41);
                   if (v < clH) { const ce = BIO.edgeOn ? (MF.clumpEdge || 0) : 0, t = ce > 0 ? (clH - v) / ce : 1; if (t >= 1) continue;
                     if (hsh(ix + 51, iz + 53) > (MF.clumpEdgeDens === undefined ? 0.8 : MF.clumpEdgeDens) * Math.pow(1 - t, 1.4)) continue;
@@ -7083,7 +7102,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // a floored mix is at its count: the map's ramp and vigour said "nothing here" and the mix overrules them
             let p = floored ? 1 : (can - FILL.island.from) / Math.max(0.5, FILL.island.full - FILL.island.from);
             if (ISLC.ndvi && !floored) { const nd = ISLC.ndvi[ISLC.cellAt(x, z)] / 127 - 1, f = Math.max(0.25, Math.min(1, (nd - 0.3) / 0.35)); p *= f + (1 - f) * lift; }
-            { const d = 8, gx2 = ISLC.terrainH ? 0 : 0; const s2 = Math.hypot(world.terrainH(x + d, z) - world.terrainH(x - d, z), world.terrainH(x, z + d) - world.terrainH(x, z - d)) / (2 * d);
+            { const s2 = slopeAt(x, z);   // (TREE-WALK: the code above read the same four heights)
               if (s2 > 0.7) p *= 0.33; }
             p *= kind;
             if (p < 1 && hsh(ix + 13, iz + 29) > p) continue;
@@ -7093,9 +7112,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           for (let rp = 0; rp < reps; rp++) {
           const jx = rp ? ix + 977 : ix, jz = rp ? iz + 541 : iz;
           const x = rp ? x0r + (hsh(ix + 71, iz + 73) - 0.5) * spc * 0.9 : x0r, z = rp ? z0r + (hsh(ix + 79, iz + 83) - 0.5) * spc * 0.9 : z0r;
-          if (rp && (premTreeEx(x, z) || rockExpoAt(x, z) > 0.5 || world.treeAeroBlocked(x, z) || !(forestHere(x, z) || (BIO && openHere(x, z))))) continue;   // the second tree's own spot: the runways' clearances and the ground's rule, as its lattice point (GATE RWYTREES 7)
+          if (rp && (premTreeEx(x, z) || rockExpoAt(x, z) > 0.5 || aeroAt(x, z) || !(forestHere(x, z) || (BIO && openHere(x, z))))) continue;   // the second tree's own spot: the runways' clearances and the ground's rule, as its lattice point (GATE RWYTREES 7)
           const ti = nearTree(x, z);
-          const h = world.terrainH(x, z);
+          const h = heightAt(x, z);
           const sp = (ti >= 0 && hsh(jx + 3, jz + 5) < 0.88) ? world.trees[ti].sp
                                                              : (hsh(jx + 9, jz + 1) * 5) | 0;
           let gi;
@@ -7220,10 +7239,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             else c3.copy(SPC[sp][0]).lerp(SPC[sp][1], w * 0.85);
             const j = P.at++;
             m4.toArray(rec.mats, i * 16);
-            rec.pos.set([r[o], r[o + 1], r[o + 2]], i * 3);
+            rec.pos[i * 3] = r[o]; rec.pos[i * 3 + 1] = r[o + 1]; rec.pos[i * 3 + 2] = r[o + 2];   // (TREE-WALK: no array made a tree)
             // the matrix is written here too, although the partition will
             // overwrite it: the capacity slot then holds a real tree, which is
-            // what GATE WORLDRENDER's cull-sphere check reads
+            // what GATE WORLDRENDER's cull-sphere check reads (setMatrixAt kept: the gate's stand-in sees only that door)
             for (const mm of P.one) { mm.setMatrixAt(j, m4); mm.setColorAt(j, c3); }
             MI.setMatrixAt(J, m4); MI.setColorAt(J, c3); MIL[J++] = lay[si];
             const bb = BB[si]; if (pv.x < bb[0]) bb[0] = pv.x; if (pv.y < bb[1]) bb[1] = pv.y; if (pv.z < bb[2]) bb[2] = pv.z;
@@ -7659,6 +7678,15 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           // G1091 (GATE RWYTREES): the trees the fill plants in a rectangle - both parts of every chunk it touches, the
           // walk the streamer runs, nothing built or kept - as a flat [x, z, forest, ...] (forest 1: the map's TREE
           // ground, forestHere; 0: the biome's open ground, openHere)
+          // GATE TREEWALK (TREE-WALK): one chunk part's records as the walk makes them (gi marker, then 7 numbers a tree), with
+          // o.memo false (every point's question asked of the world each time, as before), o.edgeCap (the forest edge's store),
+          // o.fault (1: a stale point answer; 2: the edge field's last tile read for any point) - the gate's planted faults
+          walkTest: (cx, cz, part, o) => { o = o || {}; const recs = SHAPE.list.map(() => []), cap = BIO ? BIO.edgeCap : 0;
+            PT.off = o.memo === false; PT.fault = o.fault === 1 ? 1 : 0; if (BIO) { if (o.edgeCap) BIO.edgeCap = o.edgeCap; BIO.edgeFault = o.fault === 2; }
+            if (edgeD && edgeD.clear && (o.edgeCap || o.fault === 2)) edgeD.clear();
+            try { walk(cx, cz, recs, 0, NG, part === 'fill' ? FILLP : BASE); }
+            finally { PT.off = false; PT.fault = 0; if (BIO) { BIO.edgeCap = cap; BIO.edgeFault = false; } if (edgeD && edgeD.clear && (o.edgeCap || o.fault === 2)) edgeD.clear(); }
+            const out = []; recs.forEach((r, gi) => { if (r.length) { out.push(-1e9 - gi); for (const v of r) out.push(v); } }); return out; },
           plants: (x0, z0, x1, z1) => {
             const out = []; PROBE = out;
             try {
