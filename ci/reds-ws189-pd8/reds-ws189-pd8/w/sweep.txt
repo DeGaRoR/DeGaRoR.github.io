@@ -2,3 +2,4 @@ build exit 0
 1
 V9 T0.3 exit 0 |  ok 1.27 m/s into / off worst speed back 2.22 
 V9 T0.35 exit 0 |  ok 1.48 m/s into / off worst speed back 2.91 
+V9 T0.4 exit 0 |  ok 1.29 m/s into / off worst speed back 3.19 
