@@ -170,3 +170,10 @@ BATTERY: PASS
   li_landFit     check  now: release plan [crew(li_landFit) panel(always) cowlAft(always) eng(li_landFit) ext(always); floor kept; sliced access light energy]   objects 1133/1133  same as before  (noise 3)  (249 s)
   li_floodFit    check  now: release plan [crew(li_floodFit) panel(always) cowlAft(always) eng(li_floodFit) ext(always); floor kept; sliced access light energy]   objects 1135/1135  same as before  (noise 3)  (261 s)
   li_instrFit    check  now: release plan [crew(li_instrFit) panel(always) cowlAft(always) eng(li_instrFit) ext(always); floor kept; sliced access light energy]   objects 1140/1140  same as before  (noise 3)  (285 s)
+  li_pedalFit    check  now: release plan [crew(li_pedalFit) panel(always) cowlAft(always) eng(li_pedalFit) ext(always); floor kept; sliced access light energy]   objects 1135/1135  same as before  (noise 3)  (281 s)
+  li_paxFit      check  now: release plan [crew(li_paxFit) panel(always) cowlAft(always) eng(li_paxFit) ext(always); floor kept; sliced access light energy]   objects 1088/1088  same as before  (noise 3)  (325 s)
+  li_taxi        check  now: release plan [crew(li_taxi) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1150/1150  same as before  (noise 3)  (327 s)
+  li_beacon      check  now: release plan [crew(li_beacon) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1150/1150  same as before  (noise 3)  (359 s)
+  li_land        check  now: release plan [crew(li_land) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1150/1150  same as before  (noise 3)  (299 s)
+  li_nav         check  now: release plan [crew(li_nav) panel(always) cowlAft(always) ext(always); floor kept; sliced light energy]   objects 1150/1150  same as before  (noise 3)  (308 s)
+  wall dc3: 20744 s

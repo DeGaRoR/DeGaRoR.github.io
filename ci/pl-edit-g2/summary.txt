@@ -4,4 +4,4 @@ G2 (not run yet)
 G3 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^(A|M) (VERDICT|FAILROW)|^A-OTHER |^master (HEAD|side exit))
 files: master/ (0 files, from /workspace/worker6/pl-edit-g2-master)
-G1 still running at 2026-12-22T12:56:18Z: 8 gates' GATE lines in G1-partial.log; instant-pick rows so far: 40
+G1 still running at 2026-12-22T13:26:21Z: 8 gates' GATE lines in G1-partial.log; instant-pick rows so far: 46
