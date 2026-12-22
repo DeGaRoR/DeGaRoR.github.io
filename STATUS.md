@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T20:50:16Z
+2026-12-22T20:53:00Z
 RUNNING: pl-edit-a-dc3 since 17:17Z (build, then _instant_pick_check --builds dc3 --all, alone; several hours)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3 at 20:33Z: 
@@ -130,3 +130,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pl-edit-a-dc3 run 1 NO VERDICT: the check was OOM-killed at ~20:38Z after 3 h 20 min (25 rows, all DIFFER) - WORKER-4's fault: it ran World's r60 cooks beside it. The note is on the branch. cards-b3.sh (PID 27153) PAUSED with SIGSTOP; (run 2 cancelled ~20:56Z for r3)
 - deform-w4-ls4 (* Deform ~20:42Z, ahead of Deform's other jobs: the LS4 (card 97, builds/candidates/ls4_2026-11.json) cert, bench, 1 g member shares, substeps; a probe) -> NEW helper 23 (session_01RorUqHM4esWvkAXVV8jeya, created 20:44Z). On master 8dec759d6: Deform's e6f265cf7 is claude/gliders-wip (master + 2 tool files), not master
 - pl-edit-a-dc3 r3 (* Perf Lead ~20:55Z, FORK-EDIT: the harness changed): run 2 on 8ae2cdc9c cancelled before it started; r3 at 46dae0de7, ALONE, under ci/pl-edit-a-dc3/r3/, starts as soon as r60-cook's gates end; slower per row, partial pushes hourly; then cards-b3 resumes
+- deform-w4-ls4 DONE (helper 23, master 8dec759d6, probe only): cert v7 limit 5.3 g, but the bench with it 'BROKE AT 3.32 g' (first break beam 303 wing, wing0R:root fitting); 285 members carry a limit envelope above their cap (elevUpDuL governs 153); genLoadStatic NOT SOLVED ('a mechanism in the wing: a slack or missing member'); at 1 g / 1.3 g level no member > 0.25 (tail fitting 404 max 0.044, wing bond 174 max 0.266): the tow and winch breaks are NOT reproduced statically (no line load); substeps 200, no substepsTrue, kTrue on 0 beams. Helper 23 kept for reuse
