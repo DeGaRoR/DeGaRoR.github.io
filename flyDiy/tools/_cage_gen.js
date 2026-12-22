@@ -1324,7 +1324,7 @@ function cageHullLines(P) {
       const sA = H.sta.reduce((a, q) => (q.z < a.z ? q : a), H.sta[0]);
       const FS = (CAGE_UNIT || 1) * (P.planeScale || 1);
       const yW = rA.lv.waist ? rA.lv.waist.y : 0.5 * (rA.lv.roof.y + sA.yk);   // (the face above the gunwale - _cage_cowl)
-      disc = { hubY: 0.5 * (rA.lv.roof.y + yW) + (+P.engY || 0) / FS, R: 0.5 * (+P.cw_propD || 1.8) / FS };
+      disc = { hubY: 0.5 * (rA.lv.roof.y + yW) + (+(+P.engFree > 1 && P.eu1_engY != null ? P.eu1_engY : P.engY) || 0) / FS, R: 0.5 * (+P.cw_propD || 1.8) / FS };
     } catch (e) { disc = null; }
   }
   return cageHullTub(H, P, disc);
@@ -9977,7 +9977,7 @@ function cageFromSpec(spec) {
     for (const k in c) {
       if (k in CAGE_VIEW_KEYS) continue;          // an older file may carry one
       if (c[k] !== undefined && c[k] !== null) P[k] = c[k];
-      else if (c[k] === null && CAGE_FOLLOW_NULL.has(k)) P[k] = null;   // WS-011: a follow row whose default is a number
+      else if (c[k] === null && (CAGE_FOLLOW_NULL.has(k) || /^eu\d+r?_/.test(k))) P[k] = null;   // (ENGUNITS E1: a unit's own absent row)   // WS-011: a follow row whose default is a number
     }
   // G180 MIGRATIONS, at the one door a saved cage comes through. (1) The
   // TANDEM layout is retired: every bay seats the cockpit's row now, so a

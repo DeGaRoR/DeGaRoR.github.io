@@ -3823,7 +3823,7 @@ function balanceCompute(job, core) {
   let cx = 0, cy = 0, mm = 0;
   for (const n of def.nodes) { cx += n.p[0] * n.m; cy += n.p[1] * n.m; mm += n.m; }
   return { kind: 'balance', cgX: sh.cgX, npX: sh.npX, staticMargin: sh.staticMargin,
-           cBar: sh.cBar, xLEmac: sh.xLEmac, mass: sh.mass, gearX, ms: Date.now() - t0,
+           cBar: sh.cBar, xLEmac: sh.xLEmac, mass: sh.mass, empty: sh.empty, gearX, ms: Date.now() - t0,
            cgMX: mm > 0 ? cx / mm : null, cgMY: mm > 0 ? cy / mm : null };
 }
 // ONE JOB IN FLIGHT (2026-09-11): a job is ~1 s in the worker and boot
@@ -3834,6 +3834,10 @@ let balSeq = 0, balSeen = 0, balErr = null, balBusy = false, balPending = false,
 function balanceApply(r) {
   if (!r || r.gearX == null) return;
   LAST_BAL = r;
+  // ENGUNITS E3: the header's weights follow every edit (app.js writes them as the flown aeroplane is built, so an engine added left
+  // them standing at the old ones until the next load)
+  for (const id of ['acSpec', 'edSpec']) { const el = document.getElementById(id), t = el && el.textContent;
+    if (t && r.mass >= 5 && r.empty > 0) { const n = t.replace(/^[\d.]+ k?g all-up/, r.mass.toFixed(0) + ' kg all-up').replace(/[\d.]+ kg empty/, r.empty.toFixed(0) + ' kg empty'); if (n !== t) el.textContent = n; } }
   // G396: THE CG HANDSHAKE, LIVE. Publish the model-frame CG for the float
   // layer; when the floats are on and the CG has moved more than 2 cm from
   // what the step was placed off, build once more — the step follows the

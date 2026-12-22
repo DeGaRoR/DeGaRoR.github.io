@@ -1986,6 +1986,58 @@ function patternGate() {
     'patterns: the surface scan runs with no fitted layer on — per-garage-change work nobody asked for');
   check(UI.indexOf('function decRange() {\n  decFitStale = true;') >= 0,
     'patterns: a rebuild does not re-fit — a fitted fade keeps the old wing length');
+
+  // THE SHARK MOUTH (the user's spec 12 Nov, built 21 Dec): listed with its five knobs and its pick (colours + a
+  // P-40's size); polygons only; one seed, the same teeth; each knob moves what it says; it bites forward on both flanks
+  const SH = idx('shark mouth');
+  if (!check(SH >= 0 && typeof A.aeroSharkGeom === 'function', 'shark mouth: the kit lists the pattern (and its geometry is exported)', SH)) return;
+  const shp = A.AERO_KIT[SH];
+  check(shp.cn.length === 3 && shp.asp === 1 && shp.k.length === 5
+        && /teeth length/.test(shp.k[0].n) && /look/.test(shp.k[1].n) && /opening/.test(shp.k[2].n)
+        && /mouth length/.test(shp.k[3].n) && /eye position/.test(shp.k[4].n),
+    'shark mouth: three colours, metric, and the user\'s five knobs in order (teeth length, look, opening, length, eye)',
+    shp.k.map(k => k.n).join(' / '));
+  check(shp.pick && shp.pick.A === 0x141210 && shp.pick.B === 0xc23a2b && shp.pick.D === 0xfbfaf6
+        && Math.abs(shp.pick.W - 2.2) < 1e-9 && Math.abs(shp.pick.H - 1.18) < 1e-9
+        && UI.indexOf("const pk = patOf(q + 'Pat').pick;") >= 0,
+    'shark mouth: picked, it arrives black / red / white at a P-40\'s size (the pattern\'s pick, applied by the editor)');
+  const SD = { m1Pat: SH, m1W: 2.2, m1H: 1.18 };
+  const s0 = run(SD);
+  const fills = s0.ops.filter(q => q.op === 'fill');
+  check(s0.ops.length === fills.length && fills.length === 3 + A.AERO_SHARK_TEETH[0] + A.AERO_SHARK_TEETH[1] + 4
+        && fills.every(q => q.path.length >= 3 && q.path.every(p => p[0] === 'M' || p[0] === 'L')),
+    'shark mouth: polygons only - throat, gums, lining, 21 teeth, the eye\'s rim, white, pupil and lid', s0.ops.length + ' ops');
+  check(JSON.stringify(run(SD).ops) === JSON.stringify(s0.ops),
+    'shark mouth: one seed, the same teeth (two draws are identical)');
+  const ws = new Set(fills.slice(3, 3 + 21).map(q => q.path.map(p => p[1].toFixed(1)).join()));
+  const len = q => { const ys = q.path.map(p => p[2]); return Math.max.apply(null, ys) - Math.min.apply(null, ys); };
+  const shTl = fills.slice(3, 14).map(len);
+  check(ws.size === 21 && shTl[0] > shTl[10] * 2 && shTl.some((v, i) => i && Math.abs(v / shTl[i - 1] - 1) > 0.02),
+    'shark mouth: every tooth its own, the front ones largest, each a little different', shTl.map(v => v.toFixed(1)).join(','));
+  const asp = 2.2 / 1.18, G0 = A.aeroSharkGeom({ asp, k: [1, 0, 0.59, 0.95, 0.3] });
+  const box = pts => { const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); return [Math.min.apply(null, xs), Math.max.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, ys)]; };
+  const cen = pts => [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
+  const tSpan = G => G.teeth.reduce((s, t) => s + (box(t)[3] - box(t)[2]), 0);
+  const Gt = A.aeroSharkGeom({ asp, k: [1.6, 0, 0.59, 0.95, 0.3] }), Gb = A.aeroSharkGeom({ asp, k: [1, 180, 0.59, 0.95, 0.3] });
+  const Gu = A.aeroSharkGeom({ asp, k: [1, 90, 0.59, 0.95, 0.3] }), Go = A.aeroSharkGeom({ asp, k: [1, 0, 0.4, 0.95, 0.3] });
+  const Gl = A.aeroSharkGeom({ asp, k: [1, 0, 0.59, 0.7, 0.3] }), Ge = A.aeroSharkGeom({ asp, k: [1, 0, 0.59, 0.95, 0.6] });
+  const T0 = box(G0.throat);
+  check(tSpan(Gt) > tSpan(G0) * 1.25 && JSON.stringify(Gt.throat) === JSON.stringify(G0.throat),
+    'shark mouth: teeth length lengthens the teeth and nothing else', tSpan(G0).toFixed(3) + ' -> ' + tSpan(Gt).toFixed(3));
+  check(cen(Gb.pupil)[0] > cen(G0.pupil)[0] + 0.05 * G0.le && cen(Gu.pupil)[1] > cen(G0.pupil)[1]
+        && JSON.stringify(Gb.eyeWhite) === JSON.stringify(G0.eyeWhite) && cen(G0.pupil)[0] < G0.ex,
+    'shark mouth: look turns the pupil in the eye (0 forward, 180 aft, 90 up), the eye stays');
+  check(box(Go.throat)[3] - box(Go.throat)[2] < (T0[3] - T0[2]) * 0.8,
+    'shark mouth: the opening sets the mouth\'s height', (T0[3] - T0[2]).toFixed(3) + ' -> ' + (box(Go.throat)[3] - box(Go.throat)[2]).toFixed(3));
+  check(box(Gl.throat)[1] - box(Gl.throat)[0] < (T0[1] - T0[0]) * 0.8,
+    'shark mouth: the length sets tip to corner');
+  check(cen(Ge.eyeWhite)[0] > cen(G0.eyeWhite)[0] + 0.2 * G0.Lm && Math.abs(G0.ex - (G0.x0 + 0.3 * G0.Lm)) < 1e-9,
+    'shark mouth: the eye position moves the eye along the mouth (its middle 0.3 of the length back by default)');
+  check(T0[0] < G0.ex && box(G0.throat)[0] < 0.1 * asp,
+    'shark mouth: the tip is FORWARD (the canvas left) and the eye over the front third');
+  const shl = A.aeroKitLayers(A.aeroDecalMerge({ finish: { decals: Object.assign({ m1On: 1 }, SD) } }));
+  check(JSON.stringify(shl).indexOf('"noMirror":1') >= 0,
+    'shark mouth: it holds the physical direction on both flanks (noMirror) - it bites forward on each');
 }
 
 // THE MARKING KIT (G162)

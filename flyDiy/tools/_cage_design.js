@@ -1632,10 +1632,10 @@ const DESIGN_ROWS = [
   { key: 'engMount', label: 'Engine mount', kind: 'discriminator',
     group: 'propulsion', status: 'live', twin: ['engMount'],
     // G2790: a layout (4 / 5 / 6) is the Engines row's; no mount tile is lit
-    read: P => Math.round(P.engMount) === 1 ? 'pusher'
+    read: P => +P.engFree ? null : Math.round(P.engMount) === 1 ? 'pusher'     // (ENGUNITS E2: engines placed one by one: custom)
              : Math.round(P.engMount) === 2 ? 'wingTop'
              : Math.round(P.engMount) === 8 ? 'fin'
-             : Math.round(P.engMount) >= 4 ? null : 'nose',
+             : Math.round(P.engMount) >= 3 ? null : 'nose',     // (a twin's are on the wings: the Engines row says it)
     options: [
       // 2026-09-04 (the user): "pusher configs should have no cowl by
       // default, possible to manually reactivate it" — the two pushing
@@ -1715,7 +1715,7 @@ const DESIGN_ROWS = [
   { key: 'engCount', label: 'Engines', kind: 'discriminator',
     group: 'propulsion', status: 'live', twin: ['engMount'],
     help: 'count and placement are one choice — a twin puts them on the wing',
-    read: P => ({ 3: 2, 4: 'pushPull', 5: 3, 6: 4, 7: 'tandem' })[Math.round(P.engMount)] || 1,
+    read: P => +P.engFree ? null : ({ 3: 2, 4: 'pushPull', 5: 3, 6: 4, 7: 'tandem' })[Math.round(P.engMount)] || 1,
     options: [
       // one engine: back to the nose unless a single mount is already chosen
       // ...AND THE COUNT DECIDES THE NOSE TOO, because a pair on the wing
@@ -1757,7 +1757,7 @@ const DESIGN_ROWS = [
       // over a high wing, the nose and the tail faired, the pods the straight nacelle
       { value: 'tandem', label: 'Push-pull (one pylon)', icon: iconTopEngines(false, 0, true), hide: () => !SEA_LAB(),
         note: 'two engines back to back on one pylon over the wing, one pulling, one pushing (the Seastar)',
-        writes: { cage: Object.assign({ engMount: 7, wgPos: 0, cowlOn: 1, fitNose: 2, cw_aftMode: 1, cw_tailLen: 0.55, aeroAftOn: 1 },
+        writes: { cage: Object.assign({ engMount: 7, engJoin: 1, engJoinLen: 0.8, wgPos: 0, cowlOn: 1, fitNose: 2, cw_aftMode: 1, cw_tailLen: 0.55, aeroAftOn: 1 },
                                       NOSE_AERO, NACELLE_POD) } },
       // THE THREE: the nose engine and a tractor nacelle a side (the Ford
       // Trimotor / Ju 52) — the nose keeps its cowl, the nacelles wear the
@@ -4377,7 +4377,7 @@ const API = { DESIGN_ROWS, DESIGN_GROUPS, BIRTH_ROWS, ARCHETYPES, rowByKey, rowO
               designEngineModels, designEngineFamilies, designPresetFamily,
               designPresetIndex };
 // NEW-PLANE: the tables the new-aeroplane generator reads (tools/_new_plane.js) - their own line, beside the API
-Object.assign(API, { WING_ARCH, FIN_ARCH, NOSE_AERO, OPEN_TANDEM, BODY_PAINT, CLASS_ROWS, ROLE_ROWS, iconPlan,
+Object.assign(API, { WING_ARCH, FIN_ARCH, NOSE_AERO, NACELLE_POD, OPEN_TANDEM, BODY_PAINT, CLASS_ROWS, ROLE_ROWS, iconPlan,
                      designPresetNames });
 
 if (typeof module !== 'undefined' && module.exports) module.exports = API;

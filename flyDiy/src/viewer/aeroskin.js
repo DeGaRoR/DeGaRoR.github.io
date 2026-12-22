@@ -3058,7 +3058,124 @@ const AERO_KIT = [
       }
       g.globalCompositeOperation = 'source-over';
     } },
+  // ---- THE SHARK MOUTH (the user's spec, 12 Nov, design note "Shark Mouth Livery"; built 21 Dec): a standard pattern
+  // with standard behaviour, the placement free like every other (a cowl, under a radial, a twin's nose). The mouth
+  // fills the layer: its tip at the FORWARD end (canvas left), the eye above its front third. PAINT, NOT LETTERING: the
+  // kit holds the physical direction on both flanks (noMirror), so it bites forward on each. The look, from the user's
+  // example: a black throat with a black outline, a red band of gums along the lower jaw tapering to nothing at the
+  // corner and a thin red lining under the upper lip; white teeth raked aft with a slight backward curve, largest at
+  // the front, each a little different (a FIXED seed: the same plane always shows the same teeth); a squinting white
+  // eye, no eyebrow, its pupil looking where the knob says. Colours: the kit's three slots (A the throat, outline,
+  // pupil and lid; B the gums and lining; D the teeth and the eye). Size: the P-40's, 2.10 m tip to corner and a 0.70 m
+  // opening, set when the pattern is picked (`pick`), the layer then sized and moved by hand like any other.
+  // Polygons only (GATE SKINMAT's recording context draws moveTo / lineTo / fill), every length in metres (`asp`).
+  { name: 'shark mouth', cn: ['throat and outline', 'gums', 'teeth and eye'], asp: 1, fit: 0,
+    pick: { A: 0x141210, B: 0xc23a2b, D: 0xfbfaf6, Clr: 0, W: 2.20, H: 1.18 },
+    help: 'a warbird’s shark mouth and eye: the mouth fills the layer, its tip forward, and bites forward on both ' +
+          'flanks. Picked, it comes at a P-40’s size (2.2 m long) in black, red and white - size and place it like ' +
+          'any layer. Teeth length scales every tooth; look turns the eye (0 forward, 90 up)',
+    k: [{ n: 'teeth length', lo: 0.3, hi: 2, st: 0.05, def: 1 },
+        { n: 'look direction (degrees, 0 forward, 90 up)', lo: -180, hi: 180, st: 5, def: 0 },
+        { n: 'mouth opening (of the height)', lo: 0.2, hi: 0.8, st: 0.01, def: 0.59 },
+        { n: 'mouth length (of the length)', lo: 0.3, hi: 0.97, st: 0.01, def: 0.95 },
+        { n: 'eye position (along the mouth)', lo: 0, hi: 0.9, st: 0.01, def: 0.3 }],
+    draw(g, P, o) { aeroSharkDraw(g, P, o); } },
 ];
+
+// ---- THE SHARK MOUTH'S DRAW (AERO_KIT 'shark mouth'). Worked in METRES-OVER-HEIGHT: the layer is 1 high and `a` (its
+// aspect, W / H) long; X runs forward (0) to aft (a), Y up from the bottom; a point lands on the page at
+// (X / a * P, (1 - Y) * P). Every shape below is a polygon, so the recording context of GATE SKINMAT sees it all.
+const AERO_SHARK_TEETH = [11, 10];   // upper, lower (kept inside: the user's five knobs do not include them)
+const AERO_SHARK_SEED = 1937;        // fixed: the same plane always shows the same teeth
+function aeroSharkGeom(o) {
+  const k = o.k || [];
+  const kv = (j, d) => (k[j] == null || !isFinite(+k[j]) ? d : +k[j]);
+  const a = o.asp || 1;
+  const teeth = Math.max(0.3, Math.min(2, kv(0, 1)));
+  const look = kv(1, 0) * Math.PI / 180;
+  const op = Math.max(0.2, Math.min(0.8, kv(2, 0.59)));                  // the opening, of the height
+  const Lm = Math.max(0.3, Math.min(0.97, kv(3, 0.95))) * a;             // the mouth's length, tip to corner
+  const eyeAt = Math.max(0, Math.min(0.9, kv(4, 0.3)));
+  const x0 = 0.03 * a + 0.08 * op;                                        // the tip (room for the front's bow)
+  const vLow = 0.02 + 0.045 * op, vUp = vLow + op;                        // the jaw's and the lip's front points
+  const X = t => x0 + t * Lm;
+  // THE LIPS, fitted to the example: the upper lip falls 0.65 of the opening to the corner, slowly then faster; the
+  // lower jaw bulges forward and down, then rises to the corner (0.35 t^2 - 0.4 t (1-t)^2.5, of the opening)
+  const yU = t => vUp - 0.65 * op * Math.pow(t, 1.6);
+  const yL = t => vLow + op * (0.35 * t * t - 0.4 * t * Math.pow(1 - t, 2.5));
+  const N = 40, line = (lo, hi, f) => { const r = []; for (let i = 0; i <= N; i++) { const t = lo + (hi - lo) * i / N; r.push([X(t), f(t)]); } return r; };
+  const bow = 0.075 * op, wOut = 0.02 * op;                                // the front edge's bow forward; the outline
+  const front = []; for (let i = 1; i < N; i++) { const s = i / N; front.push([x0 - bow * Math.sin(Math.PI * s), vLow + (vUp - vLow) * s]); }
+  const throat = line(0, 1, yU).concat(line(0, 1, yL).reverse(), front);
+  // the gums along the lower jaw (0.17 of the opening at the front, nothing at the corner) and the lining under the
+  // upper lip (0.05 to 0.01), each set in from the edge by the outline so the black shows round the mouth
+  const gumTop = t => yL(t) + wOut + 0.17 * op * (1 - t);
+  const linBot = t => yU(t) - wOut - op * (0.05 - 0.04 * t);
+  const gums = line(0, 0.985, t => yL(t) + wOut).concat(line(0, 0.985, gumTop).reverse());
+  const lining = line(0, 0.985, t => yU(t) - wOut).concat(line(0, 0.985, linBot).reverse());
+  // THE TEETH: raked aft with a slight backward curve, front ones largest; each a little different (seeded)
+  let sd = AERO_SHARK_SEED;
+  const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+  const out = [];
+  const row = (n, base, sgn, len0, len1) => {
+    const t0 = 0.035, t1 = 0.93, step = (t1 - t0) / n;
+    for (let i = 0; i < n; i++) {
+      const jw = 0.85 + 0.2 * rnd(), jl = 0.88 + 0.24 * rnd();
+      const tm = t0 + (i + 0.5) * step, hw = 0.5 * step * 0.86 * jw;
+      const ta = tm - hw, tb = tm + hw;
+      const gap = Math.max(0, linBot(tm) - gumTop(tm));                  // the open mouth at this tooth
+      const want = (len0 + (len1 - len0) * (i / Math.max(1, n - 1))) * op * teeth * jl;
+      const len = Math.min(want, gap * (sgn < 0 ? 0.62 : 0.5));          // never through the other row
+      const A0 = [X(ta), base(ta)], B0 = [X(tb), base(tb)];
+      const rake = 0.45 * len, tip = [X(tm) + rake, base(tm) + sgn * len];
+      const cv = [];                                                       // the front edge: a curve swept aft
+      for (let j = 0; j <= 6; j++) {
+        const u = j / 6, c = [(A0[0] + tip[0]) / 2 - 0.25 * rake, (A0[1] + tip[1]) / 2];
+        cv.push([(1 - u) * (1 - u) * A0[0] + 2 * u * (1 - u) * c[0] + u * u * tip[0],
+                 (1 - u) * (1 - u) * A0[1] + 2 * u * (1 - u) * c[1] + u * u * tip[1]]);
+      }
+      cv.push(B0);
+      out.push(cv);
+    }
+  };
+  row(AERO_SHARK_TEETH[0], linBot, -1, 0.40, 0.11);
+  row(AERO_SHARK_TEETH[1], gumTop, +1, 0.27, 0.07);
+  // THE EYE: an almond 0.25 of the mouth long, its middle `eyeAt` of the length back from the tip and 0.41 of the
+  // opening above the lip's front; squinted - the top lid nearly flat, dropping toward the front - no eyebrow
+  const le = 0.25 * Lm, ex = X(eyeAt), ey = vUp + 0.41 * op;
+  const top = u => 0.107 * le * u + 0.034 * le * Math.sin(Math.PI * u);   // u 0 the front corner, 1 the rear
+  const bot = u => 0.107 * le * u - 0.13 * le * Math.sin(Math.PI * Math.pow(u, 0.85));
+  const EX = u => ex - le / 2 + u * le, EY = f => (u => ey - 0.03 * le + f(u));
+  const eyeLine = (f, d) => { const r = []; for (let i = 0; i <= N; i++) { const u = i / N; r.push([EX(u), EY(f)(u) + d]); } return r; };
+  const ow = 0.015 * op;
+  const eyeRim = eyeLine(top, ow).concat(eyeLine(bot, -ow).reverse());
+  const eyeWhite = eyeLine(top, 0).concat(eyeLine(bot, 0).reverse());
+  // the pupil looks where the knob says, held inside the almond (its points clamped between the lids)
+  const pr = 0.10 * le, pcx = ex - Math.cos(look) * 0.2 * le, pcy = ey - 0.01 * le + Math.sin(look) * 0.035 * le;
+  const pupil = [];
+  for (let i = 0; i < 48; i++) {
+    const t = i / 48 * 2 * Math.PI;
+    let x = pcx + Math.cos(t) * pr, y = pcy + Math.sin(t) * pr;
+    const u = Math.max(0, Math.min(1, (x - (ex - le / 2)) / le));
+    x = EX(u); const hi = EY(top)(u), lo = EY(bot)(u);
+    pupil.push([x, Math.max(lo, Math.min(hi, y))]);
+  }
+  const lid = eyeLine(top, 0.045 * op).concat(eyeLine(top, -0.004 * op).reverse());
+  return { a, throat, gums, lining, teeth: out, eyeRim, eyeWhite, pupil, lid, x0, Lm, op, vLow, vUp, ex, ey, le, pcx, pcy };
+}
+function aeroSharkDraw(g, P, o) {
+  const G = aeroSharkGeom(o), kx = P / G.a;
+  const poly = pts => { g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo : g.moveTo).call(g, p[0] * kx, (1 - p[1]) * P)); g.closePath(); g.fill(); };
+  // THE OUTLINE IS THE THROAT'S OWN INK: the throat is filled black, and the gums and the lining are set in from its
+  // edge, so the black runs round the mouth with no stroke (a stroke on this stretched page would be wider one way)
+  aeroKitInk(g, o.a); poly(G.throat);
+  aeroKitInk(g, o.b); poly(G.gums); poly(G.lining);
+  aeroKitInk(g, o.d); for (const t of G.teeth) poly(t);
+  aeroKitInk(g, o.a); poly(G.eyeRim);
+  aeroKitInk(g, o.d); poly(G.eyeWhite);
+  aeroKitInk(g, o.a); poly(G.pupil); poly(G.lid);
+  g.globalCompositeOperation = 'source-over';
+}
 
 // ---- LIVERY-STROKE: the width formula, a tiny WHITELISTED parser ----------------------------------------------------
 // NEVER eval, never new Function: the text is tokenised against a fixed list (numbers, t, pi, e, + - * / ^, ( ) , and
@@ -6567,7 +6684,8 @@ if (typeof window !== 'undefined')
                       aeroGramDef, aeroLabGet, aeroLabSet, aeroLabReset,
                       aeroLabExport };
 if (typeof module !== 'undefined')
-  module.exports = { AERO_FINISH, AERO_ROLE, AERO_BY_CONS, AERO_LINER,
+  module.exports = { aeroSharkGeom, AERO_SHARK_TEETH, AERO_SHARK_SEED,   // the shark mouth (GATE SKINMAT)
+                     AERO_FINISH, AERO_ROLE, AERO_BY_CONS, AERO_LINER,
                      AERO_GLASS, AERO_SKIN_ROLES, aeroFinishFor, aeroIsSkin, GLASS_MATS, aeroGlassMat,
                      aeroLinear, AERO_TEX, AERO_MAXD, AERO_ATLAS_N, aeroDecPack, aeroDecUnpack,
                      aeroPageRect, AERO_DEC_FONTS, AERO_DEC_FONT_FACE,

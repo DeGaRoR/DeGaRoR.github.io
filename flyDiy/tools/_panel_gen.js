@@ -393,7 +393,7 @@ function placeGear(A, o, L) {
   const boxes = [];
   for (const d of L.dials) if (!d.coaming) boxes.push({ circle: true, cx: d.cx, cy: d.cy, r: d.r + 0.006 });
   for (const s of L.switches) {
-    const hw = s.kind === 'key' ? 0.022 : 0.013;
+    const hw = s.kind === 'key' ? 0.022 : s.kind === 'select' ? 0.018 : 0.013;
     boxes.push({ x0: s.x - hw, x1: s.x + hw, y0: s.y - (s.kind === 'flap' ? 0.024 : 0.016), y1: s.y + (s.kind === 'flap' ? 0.046 : 0.032) });
   }
   for (const k of KO) boxes.push({ x0: k.x0 - 0.004, x1: k.x1 + 0.004, y0: k.y0 - 0.004, y1: k.y1 + 0.004 });
@@ -466,7 +466,7 @@ function placeExtras(A, o, L) {
   const boxes = [];
   for (const d of L.dials) if (!d.coaming) boxes.push({ circle: true, cx: d.cx, cy: d.cy, r: d.r + 0.006 });
   for (const s of L.switches) {
-    const hw = s.kind === 'key' ? 0.022 : s.kind === 'flap' ? 0.013 : 0.013;
+    const hw = s.kind === 'key' ? 0.022 : s.kind === 'select' ? 0.018 : 0.013;
     boxes.push({ x0: s.x - hw, x1: s.x + hw, y0: s.y - (s.kind === 'flap' ? 0.024 : 0.016),
                  y1: s.y + (s.kind === 'flap' ? 0.046 : 0.032) });
   }
@@ -713,6 +713,8 @@ function layoutCore(A, o, flexRow, glass) {
   // interaction"): a hand-propped fuel engine (o.handProp, the panel layer's: no starter fitted) draws no key - the
   // magnetos stand live as the flight binds them (cockpit.js CK.key 'both'); a pack's POWER key stays
   if (!o.handProp || o.energyKind === 'battery') sw.push({ k: 'key', kind: 'key', power: o.energyKind === 'battery' });
+  // ENGUNITS E3: ABOVE FOUR ENGINES the one set of engine dials reads the engine this selector points at (o.engSel: how many)
+  if (o.engSel > 4) sw.push({ k: 'engSel', kind: 'select', n: o.engSel });
   if (o.elec && o.elec.hasBus) {
     sw.push({ k: 'master', kind: 'rocker' });
     if (o.elec.altA) sw.push({ k: 'alt', kind: 'rocker' });

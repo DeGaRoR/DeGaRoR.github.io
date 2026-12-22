@@ -119,15 +119,15 @@ const groupItems = g => g.rows
     // computes h/3 itself, to the bit; the row shows the third)
     if (r.k === 'scoopDepth') o.absent = 1 / 3;
     // PROPER-COWLS: the front's waist FOLLOWS the firewall's (the follow box, ticked while the key is absent)
-    if (r.k === 'waistF') o.follow = () => (LIVE_P && LIVE_P.cw_waist != null ? +LIVE_P.cw_waist : null);
+    if (r.k === 'waistF') o.follow = () => (LP() && LP().cw_waist != null ? +LP().cw_waist : null);
     if (r.k === 'lidRW' || r.k === 'lidRTop' || r.k === 'lidRBot')
-      o.follow = () => (LIVE_P ? (+LIVE_P.cw_lidMode === 1 ? +LIVE_P.cw_spinR + +LIVE_P.cw_lidGap : +LIVE_P.cw_lidR) : null);
-    if (r.k === 'cylOffIn') o.follow = () => (LIVE_P && LIVE_P.cw_cylOff != null ? +LIVE_P.cw_cylOff : null);
-    if (r.k === 'lobeT2') o.follow = () => (LIVE_P && LIVE_P.cw_lobeT != null ? +LIVE_P.cw_lobeT : null);
-    if (r.k === 'keelShoulder') o.follow = () => (LIVE_P && LIVE_P.cw_lidShoulder != null ? +LIVE_P.cw_lidShoulder : null);
-    if (r.k === 'keelRound') o.follow = () => (LIVE_P && LIVE_P.cw_lidRound != null ? +LIVE_P.cw_lidRound : null);
-    if (r.k === 'deckShoulder') o.follow = () => (LIVE_P && LIVE_P.cw_lidShoulder != null ? +LIVE_P.cw_lidShoulder : null);
-    if (r.k === 'deckRound') o.follow = () => (LIVE_P && LIVE_P.cw_lidRound != null ? +LIVE_P.cw_lidRound : null);
+      o.follow = () => (LP() ? (+LP().cw_lidMode === 1 ? +LP().cw_spinR + +LP().cw_lidGap : +LP().cw_lidR) : null);
+    if (r.k === 'cylOffIn') o.follow = () => (LP() && LP().cw_cylOff != null ? +LP().cw_cylOff : null);
+    if (r.k === 'lobeT2') o.follow = () => (LP() && LP().cw_lobeT != null ? +LP().cw_lobeT : null);
+    if (r.k === 'keelShoulder') o.follow = () => (LP() && LP().cw_lidShoulder != null ? +LP().cw_lidShoulder : null);
+    if (r.k === 'keelRound') o.follow = () => (LP() && LP().cw_lidRound != null ? +LP().cw_lidRound : null);
+    if (r.k === 'deckShoulder') o.follow = () => (LP() && LP().cw_lidShoulder != null ? +LP().cw_lidShoulder : null);
+    if (r.k === 'deckRound') o.follow = () => (LP() && LP().cw_lidRound != null ? +LP().cw_lidRound : null);
     if (Object.keys(o).length) it.push(o);
     return it;
   });
@@ -135,9 +135,9 @@ const groupItems = g => g.rows
 const GROUP = ['2b · cowl', [
   ['cowlOn',  'cowl',            0, 1, 1],
   ['fitNose', 'fit to the nose', 0, 2, 1,
-   ['free — nothing from the fuselage',
-    'fitted — size and section follow the fuselage',
-    'sealed — size follows, the section is yours'],
+   // (short enough for the panel's box, A0 15 Dec: 'free - nothing from the fus...' was cut off there. Free = nothing from
+   // the fuselage; fitted = size and section follow it; the third = the size follows, the section is yours)
+   ['free, its own shape', 'fitted to the fuselage', 'fitted size, own section'],
    { when: P => +P.cowlOn }],
   // (FIREWALL RULE: only off the body - a pylon, a nacelle - where the face is the engine's own plate)
   ['cowlGap', 'fore / aft (stand-off from the face)', -0.05, 0.15, 0.002,
@@ -173,7 +173,12 @@ const lockedFor = mode =>
 // decides display (applyRowVis, and the inspector's applyVis over it) reads
 // it. The stub section rows are gone from the table altogether. This pass
 // keeps only the LOCK, which is this page's own knowledge.
+let LAST_MODE = 0;                       // Engine 1's fit mode, of the last build
 function applyRowStates(mode) {
+  LAST_MODE = mode;
+  // (ENGUNITS E1: with a unit's own cowl selected the rows are ITS, so are the locks)
+  const UU = window.CAGE_UI;
+  if (UU && UU.unit > 0) mode = Math.round(+UU.rowP().fitNose || 0);
   const locked = new Set(lockedFor(mode));
   for (const k of SHOWN) {
     const el = document.getElementById('p_cw_' + k);
@@ -196,6 +201,9 @@ function applyRowStates(mode) {
 const FITTED_KEYS = ['aftW', 'aftH', 'sqAftTop', 'sqAftBot',
                      'deckH', 'keelH', 'waist'];
 let LIVE_P = null;
+window.CAGE_COWL_ROWSTATE = () => applyRowStates(LAST_MODE);
+// what a follow row reads: the last build's rows, or the selected engine unit's own (ENGUNITS E1)
+function LP() { const UU = window.CAGE_UI; return LIVE_P && UU && UU.unit > 0 ? UU.rowP() : LIVE_P; }
 function syncFitted() {
   if (!LIVE_P) return;
   for (const k of FITTED_KEYS)
@@ -568,29 +576,85 @@ const podPlate = (P, face) => {
   // FIREWALL, cut to the pod's own section 6 mm inside its skin (_cage_eng.js podOutline -> _eng_mesh.js fwShape).
   return (w > 0 && h > 0) ? Object.assign(face, { halfW: w, halfH: h, podSized: true }) : face;
 };
+// ENGUNITS E1m: WHERE A MOUNT TOUCHES THE STRUCTURE (the study's rule: the frame says what holds the engine, the drawing draws
+// that). Both are read only when their row asks for tubes, so a face without it is the face it was.
+// sparFittings: a wing engine's four bolts on the spar the frame hangs it on - the front one, a pusher's the rear one - at its
+// station, inside the drawn skins (0.62 of the half depth, 0.11 m either side: the cutaway's own fittings, wing_struct.js)
+function sparFittings(W, x, aft) {
+  const le = W.leAt && W.leAt(x), te = W.teAt && W.teAt(x), pt = W.def && W.def.parts;
+  if (!le || !te || !W.overAt || !W.underAt) return null;
+  const sf = pt && pt.sparFront != null ? pt.sparFront : 0.15, sr = pt && pt.sparRear != null ? pt.sparRear : 0.65;
+  // (the wing's own chord law, the flap and the aileron in it: teAt reads the fixed skin, which ends at their hinge line)
+  const pl = pt && pt.planes && pt.planes[W.k || 0] || pt, ch = pl && pl.chordAt ? pl.chordAt(Math.abs(x)) : le.z - te.z;
+  // (leAt walks the wing in 48 steps, a hand's width each on a deep tip: the edge itself is between its hit and the step before)
+  let zLE = le.z, zOff = le.z + 0.08;
+  for (let k = 0; k < 7; k++) { const m = 0.5 * (zLE + zOff); if (W.overAt(x, m) && W.underAt(x, m)) zLE = m; else zOff = m; }
+  // (the rear spar runs a fixed way behind the front one, 61_gen_frame sparSpacing - not at a share of a tapered wing's chord)
+  const z = zLE - sf * ch - (aft ? (pl && pl.sparSpacing > 0 ? pl.sparSpacing : (sr - sf) * ch) + 0.012 : -0.012), out = [];
+  // (a skin is sheets: a ray down the seam between two, the Lazair's nose sheet ends on its spar, meets neither)
+  const skin = (at, px) => { for (const d of [0, 0.003, -0.003, 0.008, -0.008]) { const h = at(px, z + d); if (h) return h; } return null; };
+  for (const k of [0.62, -0.62]) for (const dx of [-0.11, 0.11]) {
+    const o = skin(W.overAt, x + dx), u = skin(W.underAt, x + dx);
+    if (!o || !u) return null;
+    out.push([x + dx, 0.5 * (o.y + u.y) + k * 0.5 * (o.y - u.y), z]);
+  }
+  return out;
+}
+// stubFeet: a rear-fuselage nacelle's four feet on the body's side, high and low, at two stations (the frame's stub truss
+// runs to the side corners of the two rings either side of the engine)
+function stubFeet(AF, P, z) {
+  if (!(+P.engPylonTube > 0)) return null;
+  const feet = [];
+  for (const dz of [0.02, -0.48]) for (const a of [0.72, 0.36]) {
+    const zc = Math.min(AF.z1 - 1e-3, Math.max(AF.z0 + 1e-3, z + dz)), s = AF.surf(zc, a * Math.PI);
+    if (!s || !isFinite(s[0]) || !isFinite(s[1])) return null;
+    feet.push([Math.abs(s[0]), s[1], zc]);
+  }
+  return { feet };
+}
 // ENGUNITS E0: engineFaces runs through the engine UNIT LIST (_cage_parts.js engUnitsOf, loaded before this layer:
 // the tree and the drawing read one list) - the same faces in the same order as the old switch on engMount.
 function engineFaces(mesh, FS, P) {
-  const units = window.CAGE_PARTS.engUnitsOf(P), mount = Math.round((P && P.engMount) || 0);
+  const units = window.CAGE_PARTS.engUnitsOf(P), mount = Math.round((P && P.engMount) || 0), free = window.CAGE_PARTS.unitsFree(P);
   // a single unit drawn by the mount P names reads P itself (no copy, the old path to the byte)
-  if (units.length === 1 && units[0].src && units[0].src.mount === mount && !units[0].src.each && !units[0].src.both)
-    return mountFaces(mesh, FS, P);
+  if (!free && units.length === 1 && units[0].src && units[0].src.mount === mount && !units[0].src.each && !units[0].src.both)
+    return mountFaces(mesh, FS, P).map((f, k) => k ? Object.assign(f, { look: k }) : f);   // (`look`: the engine it is, from 0)
   // (PERF-SLIDERS: CAGE_CHAIN.over - the rows laid over P, P's own read through and not copied: the copy read every row
   // and the cowl layer re-ran on every tick of any slider on a mount 4-7 aeroplane)
   const over = ((window.CAGE_CHAIN && window.CAGE_CHAIN.over) || ((p, o) => Object.assign({}, p, o)));
-  const one = (m, extra) => mountFaces(mesh, FS, over(P, Object.assign({ engMount: m }, extra || {})));
+  const PTU = window.CAGE_PARTS;
+  let Pi = P;                              // (E1: a unit with its own look is placed by it - its plate, and the firewall rule of a cowled pusher)
+  const one = (m, extra) => mountFaces(mesh, FS, over(Pi, Object.assign({ engMount: m }, extra || {})));
   const out = [];
-  for (const u of units) {
-    const s = u.src || {};
-    if (s.both) {
+  for (let i = 0; i < units.length; i++) {
+    const u = units[i], s = u.src || {}, n0 = out.length;
+    Pi = PTU.unitP(P, u.n, over);
+    if (free) {
+      // ENGUNITS E2: a free list's unit: its own rows are on Pi already; an engine a station a side, and for a push-pull
+      // the front one pulling and the rear one pushing - on the wing itself ahead of its leading edge and behind its
+      // trailing edge, on a pylon back to back on it (the tandem's gap; the pylon drawn once, under the front one)
+      const g = 0.04, onPylon = u.kind !== 'wing';
+      for (const at of (s.each ? u.at : [null])) {
+        const ex = at == null ? {} : { [s.each]: at };
+        if (!s.both) out.push(...one(s.mount, ex));
+        else for (const aim of [1, 2])
+          out.push(...one(s.mount, Object.assign({ engAim: aim }, ex)).map(f => Object.assign(f,
+            onPylon ? { face: Object.assign({}, f.face, { z: f.face.z + (aim === 1 ? g : -g) }) } : {}, aim === 2 && onPylon ? { tandemRear: true } : {})));
+      }
+    } else if (s.both) {
       // HULL-B15: THE TANDEM - the over-the-wing mount's face twice, back to back: the front unit pulls (its block
       // forward of the face), the rear one pushes (aft of it), a hand's gap between their plates; one pylon (the first)
-      out.push(...one(2, { engAim: 1 }).map(f => Object.assign(f, { face: Object.assign({}, f.face, { z: f.face.z + 0.04 }) })),
-               ...one(2, { engAim: 2 }).map(f => Object.assign(f, { face: Object.assign({}, f.face, { z: f.face.z - 0.04 }), tandemRear: true })));
+      // (E1: joined in one nacelle, the gap is a row - engJoinLen, plate to plate; absent or two nacelles = 0.04 each, as ever)
+      const g = +P.engJoin > 0 && +P.engJoinLen > 0.08 ? Math.min(2, +P.engJoinLen) / 2 : 0.04;
+      out.push(...one(2, { engAim: 1 }).map(f => Object.assign(f, { face: Object.assign({}, f.face, { z: f.face.z + g }) })),
+               ...one(2, { engAim: 2 }).map(f => Object.assign(f, { face: Object.assign({}, f.face, { z: f.face.z - g }), tandemRear: true })));
     } else if (s.each) {
       // the four: one wing unit, a station per engine a side (inner, outer), each drawn as the pair at that station
       for (const at of u.at) out.push(...one(s.mount, { [s.each]: at }));
     } else out.push(...one(s.mount));
+    // (`unit`: the first engine of the mounting point the face is on, `look`: the engine it is, both from 0; absent = Engine 1.
+    // The faces of a mounting point come as its engines stand in the list: left, right, behind left, behind right)
+    for (let k = n0; k < out.length; k++) { if (u.n) out[k].unit = u.n; if (u.n + k - n0) out[k].look = u.n + k - n0; }
   }
   return out;
 }
@@ -600,6 +664,7 @@ function mountFaces(mesh, FS, P) {
   // drawn fin: CAGE_FIN's mesh, cage units x FS); the plate a hand ahead of the edge, the engine forward of it. A first
   // cut: the bare engine on its mount, no cowl (the user: "don't bother with the cowls at this stage")
   if (mount === 8) {
+    if (P.unitKind === 'fin' && (+P.boomTwin || +P.stCant >= 20)) return [];   // (ENGUNITS E2: no centreline fin to hang it on; the engine layer says so)
     const CF = window.CAGE_FIN, V = CF && CF.mesh && CF.mesh.V;
     if (!V || !V.length) return [];
     let y0 = Infinity, y1 = -Infinity;
@@ -757,7 +822,7 @@ function mountFaces(mesh, FS, P) {
         // (the hub one blade radius + 0.10 off the side: the disc clears the body - a 0.30 stub put a 912's blade through it)
         const xN = s * (xS + Math.max(0.30 + wN, 0.5 * (+P.cw_propD || 1.7) + 0.10));
         out.push({ face: { z, yc, x: xN, halfW: wN, halfH: hN, uv: null, waist: 0, synthetic: 1, chord: 0.9, over: true,
-                           side: { x: xS, y: Math.min(yc, side[1] + 0.5 * (top[1] - side[1])), z: z - 0.25 } },
+                           side: Object.assign({ x: xS, y: Math.min(yc, side[1] + 0.5 * (top[1] - side[1])), z: z - 0.25 }, stubFeet(AF, P, z)) },
                    aft, kind: 'nacelle' });
       }
       return out;
@@ -788,6 +853,8 @@ function mountFaces(mesh, FS, P) {
                      uv: null, waist: 0, synthetic: 1 };
       const gf = aft ? null : nacGearFit(mesh, FS, P, W, face);
       if (gf) Object.assign(face, { yc: face.yc + gf.dy, halfW: gf.halfW, halfH: gf.halfH, gearFit: gf });
+      const sp = +P.engSparMount > 0 ? sparFittings(W, s * x, aft) : null;
+      if (sp) face.spar = sp;
       // PROPER-COWLS: a pod's own size, unless the nacelle is fitted round its gear (HULL's gearFit wins)
       out.push({ face: gf ? face : podPlate(P, face), aft, kind: 'nacelle' });
     }
@@ -827,6 +894,17 @@ function noseSampleZ(AF, z, halfW) {
     if (x1 >= 0.9 * halfW) return zs;
   }
   return Math.max(AF.z0 + 0.01, z - 0.08);
+}
+// ENGUNITS E1: the same for an AFT face, its body lying forward of it
+function aftSampleZ(AF, z, halfW) {
+  for (const d of [0.04, 0.06, 0.08, 0.11, 0.15, 0.20, 0.28]) {
+    const zs = z + d;
+    if (zs > AF.z1 - 0.01) break;
+    let x1 = 0;
+    for (let k = 0; k < 48; k++) x1 = Math.max(x1, Math.abs(AF.surf(zs, -Math.PI + k / 48 * Math.PI * 2)[0]));
+    if (x1 >= 0.9 * halfW) return zs;
+  }
+  return Math.min(AF.z1 - 0.01, z + 0.08);
 }
 function noseProfile(AF, z, N) {
   if (!AF) return null;
@@ -1405,10 +1483,13 @@ function sectionFromFace(face) {
 // build publishes when that wing reads differently. A nose or a pusher face
 // never touches the wing and is placed once, as it always was.
 // (ENGINE-CONFIGS-2: and the three's / the four's nacelles, mounts 5 and 6)
-const onWing = P => { const m = Math.round(+(P && P.engMount) || 0); return m === 2 || m === 3 || m === 5 || m === 6; };
+const onWing = P => { if (window.CAGE_PARTS.unitsFree(P)) return window.CAGE_PARTS.unitsOnWing(P);      // (ENGUNITS E2)
+  const m = Math.round(+(P && P.engMount) || 0); return m === 2 || m === 3 || m === 5 || m === 6; };
+// ENGUNITS E1: a bare Engine 1 and a further engine in its own cowl (_cage_parts.js ownCowl; false on every build without eu<n>_own)
+const ownCowlAlone = P => !+P.cowlOn && window.CAGE_PARTS.ownCowl(P);
 const facesSig = ctx => {
   const P = ctx.P;
-  if (!+P.cowlOn || !onWing(P)) return null;
+  if (!(+P.cowlOn || ownCowlAlone(P)) || !onWing(P)) return null;
   const FS = (CG2 && CG2.CAGE_UNIT || 1) * (P.planeScale || 1);
   return JSON.stringify(engineFaces(ctx.mesh, FS, P));
 };
@@ -1436,24 +1517,43 @@ function nacelleOfEngine(P) {
              cowlLen: Math.abs(e.z1 - e.z0) + NAC_MARGIN_L };
   } catch (err) { return null; }
 }
+// the rows of a cowl that fits the body's end `f` and keeps the front end Engine 1's nacelle has (its half-width and half-height
+// at the propeller, over the body's); FITTED: the ones the last build drew, by engine (_cage_parts.js unitOwn starts from them)
+let FITTED = {};
+function bodyFit(P, f) {
+  const NE = Math.round(+P.fitNose || 0) ? nacelleOfEngine(P) : null, k = (a, t, h) => Math.max(0.35, Math.min(1, (a * (+t || 1)) / Math.max(0.05, h)));
+  return { fitNose: 1, cw_aftMode: 0, cw_inletOn: 0, cw_taperW: k(NE ? NE.aftW : +P.cw_aftW || f.halfW, P.cw_taperW, f.halfW), cw_taperH: k(NE ? NE.aftH : +P.cw_aftH || f.halfH, P.cw_taperH, f.halfH) };
+}
 function cowlPlace(ctx, again) {
   if (CW.__eyeDet0 != null) { CW.P.detail = CW.__eyeDet0; CW.__eyeDet0 = null; }   // G3713: a thrown build's dial
   const { scene, mesh, P, stat } = ctx;
   dispose(group); group = null;
   // ENGINE-COOLING: what the cowl opens to the air (CW.coolOpenings, below), the join's spec.cooling; no cowl, no openings
   window.CAGE_COOL_OPEN = null; window.CAGE_COWL_SHELLS = null;
-  if (!P.cowlOn) { birthPreset = null; return null; }
+  const lone = ownCowlAlone(P);            // (E1: no shell for Engine 1, its own for the unit that has one)
+  if (!P.cowlOn) { birthPreset = null; if (!lone) return null; }
 
-  LIVE_P = P;
   const FS = (CG2 && CG2.CAGE_UNIT || 1) * (P.planeScale || 1);
   const units = engineFaces(mesh, FS, P);
   if (!units.length) { if (stat) stat.textContent += '  ·  cowl: no engine face on this body'; return null; }
-  const station = units[0].face;
   const AF = GG ? GG.cageAirframe(mesh, FS) : null;
+  // ENGUNITS E1: ONE SHELL PER LOOK. `shell` is the layer's own build, to one station off one set of rows; Engine 1's runs
+  // as it always did (the last, so the cowl module holds its values for the layers after this one), and a unit with its
+  // own look (_cage_parts.js unitOwns: eu2_own) runs it first, off ITS rows and to ITS face. `own` is that unit's index
+  // (E1) ONE NACELLE JOINING BOTH (engJoin, the in-line push-pull): no tail cones, the loft between the two shells' own
+  // firewall outlines instead; only with a cowl at each end
+  const rearU = units.find(u => u.tandemRear), PTU = window.CAGE_PARTS;
+  const joined = !!rearU && !lone && !(PTU.unitsFree(P) && rearU.unit) && +P.engJoin > 0 && !(PTU.wears(P, rearU.look || 0) && P[PTU.unitKey(PTU.wears(P, rearU.look), 'cowlOn')] === 0);
+  // the look a face wears: its own engine's rows, or those of the engine it is identical to (_cage_parts.js wears)
+  const lookOf = u => PTU.wears(P, u.look || 0);
+  const shell = (P, u0, own) => {
+  const inOne = joined && (!own || !!u0.tandemRear);   // (the joined nacelle is that pair's own: another engine keeps its tail cone)
+  LIVE_P = P;
+  const station = u0.face;
   // SIZE from the cap, SHAPE from the first dense slice behind it (a
   // synthetic face has no body behind it and stays round)
   const prof = AF && !station.synthetic
-    ? noseProfile(AF, noseSampleZ(AF, station.z, station.halfW), 180) : null;
+    ? noseProfile(AF, (own && u0.aft ? aftSampleZ : noseSampleZ)(AF, station.z, station.halfW), 180) : null;
   const face = Object.assign({}, station,
     prof ? { uv: prof.uv, waist: prof.waist } : { uv: null, waist: 0 });
 
@@ -1463,7 +1563,8 @@ function cowlPlace(ctx, again) {
   // staleness the manifest's own comments warn about twice. It runs here, with
   // the firewall just measured and the panel's values not yet copied, so the
   // cowl this frame draws is the cowl the new engine asked for.
-  const forEng = cowlForEngine(P, face, stat, again) || { birth: false, styled: false };
+  // (a unit's own look is never born: it starts from what Engine 1 wears, unitOwn)
+  const forEng = (own ? null : cowlForEngine(P, face, stat, again)) || { birth: false, styled: false };
   // A BIRTH SEEDS THE SECTION ONCE (G213): sealed is the default now, so a
   // newborn would otherwise wear the bench's own section against a nose
   // that is not that shape. Written into the PANEL's rows (they are the
@@ -1551,7 +1652,8 @@ function cowlPlace(ctx, again) {
   // not end at z = 0 at all — it carries on aft — so a folded edge there
   // would be a rolled hem in the middle of a continuous surface, and the
   // skin's aft row would stand off the cone by the lip's own lap.
-  const nacelle = station.synthetic && Math.round(CW.P.aftMode) === 1;
+  if (inOne && CW.P.inletOn) CW.P.inletOn = 0;   // (no tail cone, so no inlet in one: nothing opens to the air there)
+  const nacelle = station.synthetic && (inOne || Math.round(CW.P.aftMode) === 1);
   // HULL-B34: A FIN NACELLE CROSSES ITS FIN - its tail cone runs from the engine's face back past the fin's trailing
   // edge at that height (0.25 beyond), whatever the row says
   if (nacelle && face.fin && isFinite(face.fin.zTE)) CW.P.tailLen = Math.max(0.4, face.z - face.fin.zTE + 0.25);
@@ -1585,14 +1687,18 @@ function cowlPlace(ctx, again) {
   // ENGINE-COOLING (futureDesigns/ENGINE-COOLING-2026-11.md): the openings, measured off the cowl this frame draws (m2,
   // per cowl: every engine wears the same one); its own global (CAGE_COOL_OPEN, as CAGE_BOOMS), the join carries them to spec.cooling, the core decides which way each
   // faces (genCoolOpen) and what air they pass (genCooling)
-  if (CW.coolOpenings) { try { window.CAGE_COOL_OPEN = CW.coolOpenings(aps); } catch (e) { window.CAGE_COOL_OPEN = null; } }
+  let open = null;
+  if (CW.coolOpenings) { try { open = CW.coolOpenings(aps); } catch (e) { open = null; } }
+  if (!own) window.CAGE_COOL_OPEN = open;
 
+  if (!own) {
   group = new THREE.Group();
   // NAMED for the editor (G76/G77): the part table says which layer a
   // part lives in, and G79's raycast resolves a hit to a part through
   // that. One string, no behaviour.
   group.name = 'cageLayer:cowl';
   group.userData.xray = XRAY ? 1 : 0;
+  }
   const cowl = new THREE.Group();
   CW.buildSurface(cowl, M, aps);
   // the folded aft edge and its inner return — guarded like buildDetail is,
@@ -1666,7 +1772,7 @@ function cowlPlace(ctx, again) {
   // THE NACELLE TAIL CONE (2026-09-04): on a face that is not the body's,
   // `aftMode` 1 closes the shell on the bench's own tail cone — the pylon
   // scenery off, the cone in the cowl's skin
-  if (station.synthetic && Math.round(CW.P.aftMode) === 1) {
+  if (station.synthetic && !inOne && Math.round(CW.P.aftMode) === 1) {
     CW.P.pylon = 0;
     CW.buildAft(cowl, M);
   }
@@ -1678,7 +1784,46 @@ function cowlPlace(ctx, again) {
   // both put a grey blob between the cage's nose and the cowl. Same move the
   // gear layer makes with `stubAirframe`: the stub exists so the module can be
   // developed alone, and integration is exactly the moment it goes away.
-  group.add(cowl);
+  return { cowl, M, aps, open, face, mode, forEng, markScoop, XRAY, ring: inOne && CW.fireRing ? CW.fireRing(96) : null };
+  };
+  const over = ((window.CAGE_CHAIN && window.CAGE_CHAIN.over) || ((p, o) => Object.assign({}, p, o)));
+  const ownShells = {};
+  for (const u of units) {
+    const i = lookOf(u);
+    if (!i || i in ownShells || !PTU.unitOwns(P, i)) continue;
+    const PU = PTU.unitP(P, i, over);
+    if (!+PU.cowlOn) { ownShells[i] = null; continue; }      // (its own look, and no cowl in it)
+    // the cowl module's set is one object for every build: put back after, so Engine 1's rows land on what they always did
+    const was = Object.assign({}, CW.P), read = {};
+    for (const row of PTU.unitLook()) read[row] = PU[row];
+    try { ownShells[i] = shell(PU, u, i); }
+    finally {
+      for (const k of Object.keys(CW.P)) if (!(k in was)) delete CW.P[k];
+      Object.assign(CW.P, was); CW.__eyeDet0 = null;
+    }
+    // what the fit decided goes back on the unit's own rows, as syncFitted puts Engine 1's on the panel
+    for (const row of PTU.unitLook()) if (PU[row] !== read[row] && PU[row] != null) P[PTU.unitKey(i, row)] = PU[row];
+  }
+  // AN ENGINE ON THE BODY, IDENTICAL TO ONE OFF IT (20 Dec: a nose engine added to a wing twin): the nacelle's shell scaled to
+  // the body's end was a tunnel with the propeller inside it. It wears Engine 1's cowl FITTED to the body: the firewall's
+  // section, no tail cone, its front end the size Engine 1's is. A free list's alone: a preset's first engine is the nose's
+  const bodyShells = {};
+  FITTED = {};
+  if (!lone && PTU.unitsFree(P) && units[0].face.synthetic) for (const u of units) {
+    if (u.face.synthetic || lookOf(u) || bodyShells[u.look]) continue;
+    const fit = bodyFit(P, u.face), was = Object.assign({}, CW.P);
+    FITTED[u.look] = fit;
+    try { bodyShells[u.look] = shell(Object.assign({}, P, fit), u, u.look); }
+    finally {
+      for (const k of Object.keys(CW.P)) if (!(k in was)) delete CW.P[k];
+      Object.assign(CW.P, was); CW.__eyeDet0 = null;
+    }
+  }
+  const lead = lone ? Object.values(ownShells).find(Boolean) : shell(P, units[0], 0);
+  if (!lead) return null;                  // (the unit that owns a cowl is not drawn on this body)
+  const { cowl, M, aps, face, mode, forEng, markScoop, XRAY, ring } = lead;
+  if (lone) { group = new THREE.Group(); group.name = 'cageLayer:cowl'; group.userData.xray = XRAY ? 1 : 0; }
+  else group.add(cowl);
   // (the nose cone and the propeller are the ENGINE's children now — G29;
   // _cage_eng.js builds them on the crank)
 
@@ -1700,13 +1845,18 @@ function cowlPlace(ctx, again) {
   const shells = [], unitK = [];
   units.forEach((u, k) => {
     const f = u.face;
-    const c = k === 0 ? cowl : cowl.clone();
-    shells.push(c); unitK.push({ aft: !!u.aft, k: 1 });
+    // E1: a unit with its own look wears its own shell (the pair's second side a clone of it), or none if its cowl is off
+    const lk = lookOf(u), own = lk && lk in ownShells ? ownShells[lk] : bodyShells[u.look] || undefined;
+    if (own === null || (lone && !own)) { unitK.push({ aft: !!u.aft, k: 1, bare: 1 }); return; }
+    const c = own ? (own.used ? own.cowl.clone() : own.cowl) : k === 0 ? cowl : cowl.clone();
+    if (own) { own.used = 1; if (lk) c.name = 'edCowlU' + lk; }      // (named: a click on it, and its highlight, are that engine's)
+    c.userData.engLook = lk && own ? 0 : u.look || 0;                // (a shared shell: the engine it stands on, from 0)
+    shells.push(c); unitK.push(Object.assign({ aft: !!u.aft, k: 1 }, own && own.open ? { own: own.open } : {}));
     // ENGINE-COOLING 3 (the user 12 Nov: "this pusher-puller inline should allow for a scoop on the aft engine as
     // well"): the aft cowl is the nose cowl turned round, so a scoop facing the flight on the nose faces the rear
     // propeller there. `scoopAft` 1 turns the AFT cowl's scoop on its own (its mouth at the other end: into the air
     // on a push-pull's rear engine); the nose cowl keeps its own. Absent / 0: the clone as it was
-    if (k > 0 && u.aft && +CW.P.scoopOn && +CW.P.scoopAft) {
+    if (!own && k > 0 && u.aft && +CW.P.scoopOn && +CW.P.scoopAft) {
       for (const ch of c.children.slice()) if (ch.userData && ch.userData.coolScoop) c.remove(ch);
       const sg = new THREE.Group();
       markScoop(sg, CW.P.scoopRev ? 0 : 1);
@@ -1732,7 +1882,7 @@ function cowlPlace(ctx, again) {
     // A pair's second side is the same kind and stays a plain clone.
     {
       const f0 = units[0].face;
-      if (k > 0 && u.kind !== units[0].kind && f0.halfW > 0 && f0.halfH > 0 && f.halfW > 0 && f.halfH > 0) {
+      if (!own && k > 0 && u.kind !== units[0].kind && f0.halfW > 0 && f0.halfH > 0 && f.halfW > 0 && f.halfH > 0) {
         const sx = f.halfW / f0.halfW, sy = f.halfH / f0.halfH;
         c.scale.set(sx, sy, Math.sqrt(sx * sy));
         unitK[k].k = sx * sy;
@@ -1749,9 +1899,24 @@ function cowlPlace(ctx, again) {
     // blades beyond it
     if (ex > 0) c.position.z += ex * 0.9;
     group.add(ug);
+    // (E1) the joining nacelle, in the front unit's frame: its firewall outline carried to the rear shell's, which stands
+    // turned round (x mirrored: the same azimuth from the other side)
+    if (joined && k === 0 && ring) {
+      const rs = (ownShells[lookOf(rearU)] || {}).ring || ring, R = rearU.face;
+      const zB = (R.z - (R.seat || 0) - ((R.synthetic ? (P.cowlGap || 0) : 0))) - ug.position.z, yB = R.yc - f.yc, n = ring.length, rings = [];
+      for (let i = 0; i <= 12; i++) {
+        const t = i / 12, e = t * t * (3 - 2 * t);
+        rings.push(ring.map((p, j) => { const q = rs[(n + n / 2 - j) % n];   // (th -> pi - th: the turned shell's point on this side)
+          return new THREE.Vector3(p[0] + (-q[0] - p[0]) * e, p[1] + (yB + q[1] - p[1]) * e, zB * t); }));
+      }
+      const jm = new THREE.Mesh(CW.loftRings(rings.reverse(), null), M.skin);
+      jm.userData.nacJoin = 1; jm.castShadow = jm.receiveShadow = true;
+      ug.add(jm);                          // (not the shell: the rear unit may wear a clone of it)
+    }
   });
   scene.add(group);
   window.CAGE_COWL_SHELLS = shells;
+  if (lone) window.CAGE_COOL_OPEN = { face: 0, scoop: 0, scoopAlt: 0, scoopRev: 0, nacInlet: 0, exit: 0, gills: 0 };   // (Engine 1 is bare)
   if (window.CAGE_COOL_OPEN) window.CAGE_COOL_OPEN.units = unitK;
 
   applyRowStates(mode);
@@ -1825,5 +1990,5 @@ PAGE.post = ctx => {
 
 // the engine layer reads the same nose face (G29) — one description of
 // where the firewall is, not two
-window.CAGE_NOSE = { noseFace, engineFaces };
+window.CAGE_NOSE = { noseFace, engineFaces, fitted: i => FITTED[i] || null };
 })();
