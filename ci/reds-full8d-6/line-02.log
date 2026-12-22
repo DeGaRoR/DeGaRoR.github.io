@@ -1,0 +1,290 @@
+$ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,LIVERYREACH,BENCHREPORT,GARAGEFIRST,ENERGYBASE,FLIGHTEVIDENCE,GROUNDBOX,NAVAID,PILOTS,MISSIONLIVE,TARR,GENPAIRS,ATMOS,SNAPSHOTS
+# UTC start 2026-12-22T12:30:50Z
+=== FLIGHTEVIDENCE ===
+GATE FLIGHTEVIDENCE: PASS
+=== SCENERYLIGHTS ===
+GATE SCENERYLIGHTS: PASS
+=== ATMOS ===
+--- 1. ISA table (published vs computed, tol 0.2%) ---
+  ok   T   @0 m: 288.1500 vs 288.15 (0.0000%)
+  ok   p   @0 m: 101325.0 vs 101325 (0.0000%)
+  ok   rho @0 m: 1.225000 vs 1.225 (0.0000%)
+  ok   a   @0 m: 340.2939 vs 340.294 (0.0000%)
+  ok   T   @1000 m: 281.6500 vs 281.65 (0.0000%)
+  ok   p   @1000 m: 89874.56 vs 89876.3 (0.0019%)
+  ok   rho @1000 m: 1.111642 vs 1.11164 (0.0002%)
+  ok   a   @1000 m: 336.4339 vs 336.435 (0.0003%)
+  ok   T   @2000 m: 275.1500 vs 275.15 (0.0000%)
+  ok   p   @2000 m: 79495.20 vs 79501.4 (0.0078%)
+  ok   rho @2000 m: 1.006490 vs 1.00655 (0.0060%)
+  ok   a   @2000 m: 332.5291 vs 332.529 (0.0000%)
+  ok   T   @5000 m: 255.6500 vs 255.65 (0.0000%)
+  ok   p   @5000 m: 54019.88 vs 54048.3 (0.0526%)
+  ok   rho @5000 m: 0.7361154 vs 0.736429 (0.0426%)
+  ok   a   @5000 m: 320.5294 vs 320.545 (0.0049%)
+  ok   T   @8000 m: 236.1500 vs 236.15 (0.0000%)
+  ok   p   @8000 m: 35599.78 vs 35651.6 (0.1454%)
+  ok   rho @8000 m: 0.5251670 vs 0.525786 (0.1177%)
+  ok   a   @8000 m: 308.0625 vs 308.063 (0.0002%)
+  ok   T   @11000 m: 216.6500 vs 216.65 (0.0000%)
+  ok   p   @11000 m: 22632.03 vs 22632.1 (0.0003%)
+  ok   rho @11000 m: 0.3639175 vs 0.363918 (0.0001%)
+  ok   a   @11000 m: 295.0695 vs 295.07 (0.0002%)
+--- 2. the sea-level identity (exact, not approximate) ---
+  ok   rho(0): 1.225 === 1.225
+  ok   RHO0 is the declared datum: 1.225 === 1.225
+  ok   sigma(0): 1 === 1
+  ok   densityAlt(0): 0 === 0
+  ok   pressureAlt(0): 0 === 0
+  ok   ISA offset: 0 === 0
+  ok   sqrt(sigma(0)) — the EAS factor: 1 === 1
+  ok   propScale.kT at sigma=1 (na): 1 === 1
+  ok   propScale.kV at sigma=1 (na): 1 === 1
+  ok   powerRatio at sigma=1 (na): 1 === 1
+  ok   propScale.kT at sigma=1 (electric): 1 === 1
+  ok   propScale.kV at sigma=1 (electric): 1 === 1
+  ok   powerRatio at sigma=1 (electric): 1 === 1
+  ok   propScale.kT at sigma=1 (turbine): 1 === 1
+  ok   propScale.kV at sigma=1 (turbine): 1 === 1
+  ok   powerRatio at sigma=1 (turbine): 1 === 1
+  ok   propScale.kT at sigma=1 (turbo): 1 === 1
+  ok   propScale.kV at sigma=1 (turbo): 1 === 1
+  ok   powerRatio at sigma=1 (turbo): 1 === 1
+  ok   propScale.kT at sigma=1 (super): 1 === 1
+  ok   propScale.kV at sigma=1 (super): 1 === 1
+  ok   powerRatio at sigma=1 (super): 1 === 1
+  ok   powerRatio at sigma=1 (turbine, margin 1.6): 1 === 1
+  ok   makeAtmos() with no argument is ISA: 1.225 === 1.225
+--- 3. shape ---
+  ok   T strictly falls to the tropopause
+  ok   p strictly falls to the tropopause
+  ok   rho strictly falls to the tropopause
+  ok   isothermal above 11 km: 216.6500 vs 216.64999999999998 (0.0000%)
+  ok   p keeps falling above the tropopause
+  ok   measured lapse rate: 0.006500000 vs 0.0065 (0.0000%)
+--- 4. density altitude round-trip ---
+  ok   DA(ISA 0 m): 0.000000 vs 0 (0.0000%)
+  ok   DA(ISA 500 m): 500.0000 vs 500 (0.0000%)
+  ok   DA(ISA 1000 m): 1000.000 vs 1000 (0.0000%)
+  ok   DA(ISA 2500 m): 2500.000 vs 2500 (0.0000%)
+  ok   DA(ISA 5000 m): 5000.000 vs 5000 (0.0000%)
+  ok   PA(ISA 0 m): 0.000000 vs 0 (0.0000%)
+  ok   PA(ISA 500 m): 500.0000 vs 500 (0.0000%)
+  ok   PA(ISA 1000 m): 1000.000 vs 1000 (0.0000%)
+  ok   PA(ISA 2500 m): 2500.000 vs 2500 (0.0000%)
+  ok   PA(ISA 5000 m): 5000.000 vs 5000 (0.0000%)
+--- 5. the offset day ---
+  ok   oatC 35 is ISA+20: 20.00000 vs 20 (0.0000%)
+  ok   hot day is thinner (sigma 0.9351)
+  ok   cold day is denser (sigma 1.0549)
+  ok   hot sea level has a positive DA (694 m)
+  ok   cold sea level has a negative DA (-560 m)
+  ok   temperature alone leaves PA at 0: 0.000000 vs 0 (0.0000%)
+  ok   10 hPa low reads 83.6 m of pressure altitude (~8.4 m/hPa)
+  ok   low QNH is thinner air
+  ok   420 m strip at 35 C flies like 1133 m
+--- 6. the power lapse ---
+  ok   piston power rises monotonically with density ratio
+  ok   an electric motor does not care about the air
+  ok   piston at sigma 0.8 makes 77.4% power
+  ok   Gagg-Ferrar is WORSE than linear in sigma (that is why it is carried)
+  ok   the lapse clamps at zero, never negative
+  ok   a turbine at sigma 1 is exactly rated
+  ok   flat-rated: sigma 0.85 still makes rated power on a 1.26 margin
+  ok   above the flat band the core lapses with sigma (0.6 x 1.26 = 0.756)
+  ok   and a turbine beats a piston in the same thin air
+  ok   with no margin declared a turbine lapses like its core from sea level
+  ok   a margin below 1 reads as 1 — a rating above the core is not a thing
+  ok   the prop scaling is the same three lines with the turbine's own power ratio
+  ok   a blown engine at sigma 1 is exactly rated
+  ok   and still rated AT its critical altitude (sigma 0.864 for 1 500 m)
+  ok   above it the lapse is the piston's own from the critical air — and beats an NA engine
+  ok   the law above the critical altitude is Gagg-Ferrar in sigma / sigmaCrit
+  ok   a ground-boosted blower (critSig 1) is the NA law exactly
+  ok   and so is a blown row that declares no ceiling
+  ok   continuous through the critical altitude
+  ok   the prop scaling passes the blower's ceiling through
+--- 7. the prop scaling is the synthesis, re-derived ---
+  ok   Tstatic  sigma 1 na: 1258.070 vs 1258.069775703301 (0.0000%)
+  ok   kV2      sigma 1 na: 0.1474187 vs 0.14741865492810258 (0.0000%)
+  ok   Tstatic  sigma 1 electric: 1258.070 vs 1258.069775703301 (0.0000%)
+  ok   kV2      sigma 1 electric: 0.1474187 vs 0.14741865492810258 (0.0000%)
+  ok   Tstatic  sigma 0.93 na: 1162.242 vs 1162.2422917353704 (0.0000%)
+  ok   kV2      sigma 0.93 na: 0.1370993 vs 0.13709934908313537 (0.0000%)
+  ok   Tstatic  sigma 0.93 electric: 1228.002 vs 1228.0019177115098 (0.0000%)
+  ok   kV2      sigma 0.93 electric: 0.1370993 vs 0.13709934908313537 (0.0000%)
+  ok   Tstatic  sigma 0.8 na: 984.1902 vs 984.1901900745825 (0.0000%)
+  ok   kV2      sigma 0.8 na: 0.1179349 vs 0.11793492394248208 (0.0000%)
+  ok   Tstatic  sigma 0.8 electric: 1167.889 vs 1167.888524562035 (0.0000%)
+  ok   kV2      sigma 0.8 electric: 0.1179349 vs 0.11793492394248202 (0.0000%)
+  ok   Tstatic  sigma 0.65 na: 778.5227 vs 778.5226522355825 (0.0000%)
+  ok   kV2      sigma 0.65 na: 0.09582213 vs 0.09582212570326674 (0.0000%)
+  ok   Tstatic  sigma 0.65 electric: 1089.789 vs 1089.7892369616577 (0.0000%)
+  ok   kV2      sigma 0.65 electric: 0.09582213 vs 0.09582212570326666 (0.0000%)
+  ok   kV2 scales as sigma for BOTH families (sigma 0.93)
+  ok   electric keeps more static thrust (0.976 vs 0.924) at sigma 0.93
+  ok   kV2 scales as sigma for BOTH families (sigma 0.8)
+  ok   electric keeps more static thrust (0.928 vs 0.782) at sigma 0.8
+  ok   kV2 scales as sigma for BOTH families (sigma 0.65)
+  ok   electric keeps more static thrust (0.866 vs 0.619) at sigma 0.65
+--- 8. every powerplant declares what it breathes ---
+  ok   all 53 rows declare an aspiration
+  ok   every value is 'na', 'turbo', 'super', 'electric' or 'turbine'; only a turbine carries flatK, only a blown row a critAlt
+  ok   the table has both kinds (10 electric, 43 breathing)
+  ok   and 5 turbine row(s) since 2026-09-05
+  ok   and 7 blown row(s) since the blower model (2026-09-05)
+  ok   RHO and ATM.RHO0 are the same datum: 1.225 === 1.225
+--- 9. the surface layer ---
+  ok   no wind set is exactly zero at every height
+  ok   a wind with no reference height is the same at every height
+  ok   the reported wind IS the wind at 10 m: 3.000000 vs 3 (0.0000%)
+  ok   it shears: 2.17 / 3.00 / 3.76 / 4.56 m/s at 1 / 10 / 50 / 200 m
+  ok   and it stops shearing above the surface layer
+  ok   the power law is floored rather than allowed to reach zero
+  ok   rougher ground shears more (5.46 vs 4.05 m/s at 200 m)
+  ok   gusts are milder near the ground (1.73 vs 3.29 m/s of spread)
+  ok   and clearing the weather restores the exact zero
+ISA to 0.2% over 11 km; sea level exact; hot-and-high 420 m / 35 C = DA 1133 m, sigma 0.896, piston thrust 89%, electric 96%
+GATE ATMOS: PASS
+=== NAVAID ===
+DVOR-DME: 4392 tris at lod 0, 2224 at lod 1
+  DVOR-DME compact: 4316 tris at lod 0, 2176 at lod 1
+  hydro powerhouse: 1384 tris at lod 0, 1000 at lod 1
+  5 sites: hy_s_upper 0.0 m off its point
+  5 sites: hy_s_bayside 0.0 m off its point
+GATE NAVAID: PASS
+=== GARAGEFIRST ===
+ok   1a garage first is the default on a real page; ?boot=loadfirst is the one loading screen as it was; the node page (flydiy-node) keeps the old boot
+  ok   1k the clouds' first draw is inside the boot (the recheck step), the page waiting for the GPU there - not behind the garage
+  ok   1b the boot asks one constant (GF_BOOT), false without the switch
+  ok   1c six boot sites leave the world out under it (the world's steps, the parked captures, the settled prelink, images / upload / worldCompile, first light, the craft's programs) and no other  (6 sites)
+  ok   1d the boot list: the world's steps
+  ok   1d the boot list: the parked captures
+  ok   1d the boot list: images / upload / worldCompile
+  ok   1d the boot list: first light
+  ok   1d the boot list: the craft's programs
+  ok   1e the background run is armed only at the boot's done, only under the switch
+  ok   1f the world build's slice is 40 ms unless a background run is live
+  ok   1g first light's key is 'lit' unless a live run left its draws to Go (?gfwarm=0)
+  ok   1h the aeroplane is lent to the world across tasks unless a background run is live
+  ok   1i Go joins a live run, once; Go before the run began begins it and joins it (the same steps, the crash's programs among them)
+  ok   1j a compile behind the live garage puts back the program its frames were drawing (and only a live run does)
+  ok   2a the runner's block is found (GF_IDS .. tripPhase)
+  ok   2b every step of the run is a step of the trips' table (TRIP_STEPS)  (13 steps)
+  ok   2c every world step of the table is in the run (a step added to the world's phase must be added here)  (12 world steps)
+  ok   2d the boot's order: the world compiled before first light, the craft's programs last
+  ok   2e no run: the slice is 40 ms
+  ok   2f a live run at rest: the garage's budget (restMs)
+  ok   2g a live run while the pointer or a key moved: busyMs
+  ok   2h a run Go joined: 40 ms again, and no longer "live"
+  ok   3a a run steps every step once, in order, through tripRun
+  ok   3b the budget's hook (FLYDIY_WORLD_BUDGET.left) is up and the run "live" at every step  (13 / 13)
+  ok   3c at its end: not running, done, the hook gone, a row a step, no error
+  ok   3d a finished run does not start again
+  ok   4a whoever waits on the LAST step finds the run over (a Go joined at that instant cannot find it running with nothing left)
+  ok   5 the join fell mid-run, at or after settle  (settle images upload worldCompile frames craft)
+  ok   5a Go on a live run puts ONE roll-out screen up
+  ok   5b it names exactly the steps left, in order  (settle images upload worldCompile frames craft)
+  ok   5c the run goes fast, and the roll-out goes on once, when the run is over  (cb 1, running at cb false)
+  ok   5d no step ran twice and none was skipped by the join
+  ok   5e the picture's hold is released when the join ends
+GATE GARAGEFIRST: PASS
+=== LIVERYREACH ===
+cub: base #ffcd00 -> #2255cc over 59 sections: every section right
+jodel: base #f1ead8 -> #2255cc over 59 sections: every section right
+cessna: base #d2d6da -> #2255cc over 58 sections: every section right
+mosquito: waistband #262626 -> #2255cc, hand band -> #2255cc, hand wing -> #2255cc, rudder -> #2255cc, spinner #383838
+second plane: map + repaint (3 meshes moved, the swap alone left the copy)
+LIVERYREACH: 24 pass, 0 fail
+GATE LIVERYREACH: PASS
+=== BENCHREPORT ===
+ok   M1 the fixes are what withholds the certificate (safe fail, not proposed; a failed gating line); the rest are notes  [pitch.sm,line.load | aid.prop,aid.thrust,ctl.rudder]
+ok   M2 the head counts the fixes; a pass reads Ready for first flight  [2 fixes before first flight | Ready for first flight]
+ok   M3 the remedy is the model's own: the sized stabiliser first, its result split off, the options kept; the wing's hero a lever that held  [Grow the stabiliser ~42 % / margin 5 % / move the wing aft ~0.31 m | move ~18 kg forward 2 m (or 0.09 m of CG) ; Lift struts / held, the tip bends 4.1 %]
+ok   M4 every "Show me" names an editor part that exists
+ok   M5 the markup escapes what it prints, carries its buttons, and shows the fixes alone when there are any
+ok   S1 the card opens from settle() only after a press (the row button, run the tests, the dev shot); runQuiet and BENCH_RUN never set it  [pressed sets 3]
+ok   S2 ?shot=bench is read on a dev page only
+ok   S3 the card is docked at the top between the columns, at most a third of the height, never centred; none on the phone
+ok   S4 the framing is a view offset (eased, cleared at 0) that resize() keeps
+ok   S5 the card is placed from the canvas box (#c), never from the column vars
+ok   S6 a click outside the card closes it (a drag does not; a click inside does not)
+ok   selftest M1 goes red on its break
+ok   selftest M2 goes red on its break
+ok   selftest M3 goes red on its break
+ok   selftest M4 goes red on its break
+ok   selftest M5 goes red on its break
+ok   selftest S1 goes red on its break
+ok   selftest S2 goes red on its break
+ok   selftest S2 goes red on its break
+ok   selftest S3 goes red on its break
+ok   selftest S5 goes red on its break
+ok   selftest S6 goes red on its break
+ok   selftest S4 goes red on its break
+GATE BENCHREPORT: PASS
+=== GROUNDBOX ===
+11 checks (a large box: 7128 moved, 7472 normals of 66049)
+GATE GROUNDBOX: PASS
+=== TARR ===
+86/86 checks
+GATE TARR: PASS
+=== MISSIONLIVE ===
+62 checks, 0 failed
+GATE MISSIONLIVE: PASS
+=== SNAPSHOTS ===
+ok     the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped e48e81015a72c8e4, the files e48e81015a72c8e4
+GATE SNAPSHOTS: PASS
+=== PILOTS ===
+the pack: 4 pilots, bodies, the companion, 16 knobs, 12 trait phrases - the roster exactly
+  the bodies: brian=ch01 bryce=ch42 remy=remy megan=ch22 (chars_table keys, shipped manifests); ch20 / ch02 not recruits; no download
+  the clamp (the core (PILOT-PERSONA landed)): 4 pilots x 12 growth points, every knob in range, a fixpoint, the same values today and after train 40; a wild person clamped
+  night-shy on the day's almanac (G2665): June's 21:00 / 04:00 flown, 22:30 to 02:54 refused, past midnight wrapped; a night job's leg refused before the wait
+  refusals: the 4 recruits x 12 legs (brian: wind > 18 kt, a leg ending at 19.5 h); 6 hooks each on its leg alone, at its boundary; refuses-nothing, fearless, the order
+  the career: the companion with careerNew, every unhired pilot on offer (G3618), the wage at the end of each day, hire / fire / the boat, the place follows the aeroplane, growth capped and monotone
+  the text: every key resolves (72 draft keys); the Block 5 import
+  the sandbox: the career doors inert without ?career=1 (careerCrewProfile undefined; the row, the logbook, the flight's end, the crew body under CAREER_DEV); the persona select PILOT-PERSONA's own
+5471 checks
+GATE PILOTS: PASS
+=== ENERGYBASE ===
+14 aeroplanes held against the baseline, 1334 nodes, 208 fittings
+GATE ENERGYBASE: PASS
+=== GENPAIRS ===
+ok  stock              nodes   95 beams  399
+ok  tricycle           nodes   95 beams  399
+ok  pusher             nodes   91 beams  387
+ok  wingTop            nodes   91 beams  387
+ok  twinBoom           nodes  122 beams  524
+ok  vtail              nodes   58 beams  223
+ok  biplane            nodes  169 beams  768
+ok  floats             nodes  122 beams  490
+ok  pusher+tricycle    nodes   91 beams  387
+ok  wingTop+tricycle   nodes   91 beams  387
+ok  twinBoom+tricycle  nodes  121 beams  520
+ok  vtail+tricycle     nodes   58 beams  223
+ok  twinBoom+floats    nodes  148 beams  611
+ok  biplane+tricycle   nodes  169 beams  768
+ok  pusher+twinBoom    nodes  118 beams  512
+ok  vtail+floats       nodes   85 beams  314
+ok  biplane+pusher     nodes  165 beams  762
+GATE GENPAIRS: PASS
+
+──────── summary ────────
+FLIGHTEVIDENCE PASS     0.9 s
+SCENERYLIGHTS PASS     0.5 s
+ATMOS     PASS     1.1 s
+NAVAID    PASS     0.4 s
+GARAGEFIRST PASS     0.2 s
+LIVERYREACH PASS     0.1 s
+BENCHREPORT PASS     0.1 s
+GROUNDBOX PASS     0.5 s
+TARR      PASS     1.4 s
+MISSIONLIVE PASS     1.0 s
+SNAPSHOTS PASS     0.0 s
+PILOTS    PASS     0.7 s
+ENERGYBASE PASS     0.2 s
+GENPAIRS  PASS     2.3 s
+total              9.4 s
+wall               4.9 s  (jobs 2)
+
+BATTERY: PASS
+## LINE EXIT CODE 0 at 2026-12-22T12:30:55Z
