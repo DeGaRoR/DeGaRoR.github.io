@@ -927,13 +927,19 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
       obstacles.add({ x: b.x, z: b.z, yaw: -b.rot, y0: terrainH(b.x, b.z), shape: sh, tag: 'settle' });
     }
   }
+  // PHYS-FAST (Perf Lead, 22 Dec): the solver asks this every substep (75 a frame on the Cub) - nine keys built as strings and nine
+  // Map lookups each time. The grid is filled once above and never changes, so the same cell gives the same list in the same order:
+  // the last cell's answer is kept and handed out again while the aeroplane stays in it (the same numbers, the same order)
+  let tnCx = NaN, tnCz = NaN; const tnLast = [];
   function treesNear(x, z, out) {
-    out.length = 0;
     const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
+    if (cx === tnCx && cz === tnCz) { out.length = 0; for (let i = 0; i < tnLast.length; i++) out.push(tnLast[i]); return out; }
+    out.length = 0;
     for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
       const cell = grid.get(`${cx + a},${cz + b}`);
       if (cell) for (const i of cell) out.push(i);
     }
+    tnCx = cx; tnCz = cz; tnLast.length = 0; for (let i = 0; i < out.length; i++) tnLast.push(out[i]);
     return out;
   }
 
