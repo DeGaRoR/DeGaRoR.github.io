@@ -1,5 +1,5 @@
-RUNNING a0-cut3-3: L05 of L25 started 2026-12-22T20:30:19Z
-counts: PASS 27 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 85 of 123
+RUNNING a0-cut3-3: L06 of L25 started 2026-12-22T20:30:29Z
+counts: PASS 40 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 11 / not run yet 72 of 123
 
 == one row per gate (verdict from its own GATE line):
   NIGHTVISIBILITY  | PASS   [L04.log]
@@ -30,20 +30,20 @@ counts: PASS 27 / FAIL 0 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   GEO              | PASS   [L05.log]
   BUILD            | PASS   [L05.log]
   DEPOSITCOST      | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _depositcost_check.js:92 verdict(r.tN < 0.5 * r.tO) on timed work
-  FARSLOTS         | (not run yet, line 6)
-  LIVERYSTICKERS   | (not run yet, line 6)
-  DEFAULT          | (not run yet, line 6)
-  PWA              | (not run yet, line 6)
-  MISSIONS         | (not run yet, line 6)
+  FARSLOTS         | PASS   [L06.log]
+  LIVERYSTICKERS   | PASS   [L06.log]
+  DEFAULT          | PASS   [L06.log]
+  PWA              | PASS   [L06.log]
+  MISSIONS         | PASS   [L06.log]
   MUDCOAT          | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _mudcoat_check.js:107 yes(us < 1, 'the law a frame under 1 us')
-  FRAMES           | (not run yet, line 6)
-  SPITFIX          | (not run yet, line 6)
-  GFXLOOK          | (not run yet, line 6)
-  PRICE            | (not run yet, line 6)
-  NAMES            | (not run yet, line 6)
-  PLANEFICHE       | (not run yet, line 6)
-  SPAWNSEAT        | (not run yet, line 6)
-  WINDRASTER       | (not run yet, line 6)
+  FRAMES           | PASS   [L06.log]
+  SPITFIX          | PASS   [L06.log]
+  GFXLOOK          | PASS   [L06.log]
+  PRICE            | PASS   [L06.log]
+  NAMES            | PASS   [L06.log]
+  PLANEFICHE       | PASS   [L06.log]
+  SPAWNSEAT        | PASS   [L06.log]
+  WINDRASTER       | PASS   [L06.log]
   AA               | (not run yet, line 7)
   CLOUDGHOST       | (not run yet, line 7)
   CABIN            | (not run yet, line 7)
