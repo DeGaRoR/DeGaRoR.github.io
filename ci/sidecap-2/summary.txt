@@ -1,18 +1,48 @@
 sidecap-2 (WORKER-8): world/road-side 28f412816, built; 7 gates --jobs=2, PATCHWORKER alone. Compared with sidecap-1 (f8e7df6dc) and master 8dec759d6 (sidelate-1's master logs; PATCHWORKER: solo re-runs). Verdicts from each gate's own GATE line; red rows word for word.
 
-PAVEMENT       sidecap2 PENDING | sidecap-1 FAIL | master PASS
-CONTACT        sidecap2 PENDING | sidecap-1 FAIL | master FAIL
-TERRAINMATCH   sidecap2 PENDING | sidecap-1 FAIL | master FAIL
+PAVEMENT       sidecap2 FAIL | sidecap-1 FAIL | master PASS
+   red on SIDECAP-2 ONLY (new since f8e7df6dc):
+      FAIL road's border: over the drawn ground beside a bank (719 of 15360 samples under it past 0.4 m from the edge, 527 nearer, to 196 mm; 6662 without the rule)   [not red on master either]
+   red on sidelate branch, NOT on sidecap2 (cured since ac0ea8277):
+      FAIL road's border: beside an 8 m drop no vertex climbs more than SIDE.cap 0.5 m (584 raised, the most 1000 mm)
+   sidecap-2: GATE PAVEMENT: FAIL
+CONTACT        sidecap2 FAIL | sidecap-1 FAIL | master FAIL
+   red on sidecap2 AND sidecap-1 (unchanged):
+      FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)   [also red on master]
+      FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)   [also red on master]
+      FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (848 of 235169 <= 749)   [also red on master]
+      FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2164 of 162953 <= 1977)   [also red on master]
+      FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)   [also red on master]
+      FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)   [also red on master]
+   sidecap-2: GATE CONTACT: FAIL
+TERRAINMATCH   sidecap2 FAIL | sidecap-1 FAIL | master FAIL
+   red on sidecap2 AND sidecap-1 (unchanged):
+      FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)   [also red on master]
+      FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)   [also red on master]
+      FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)   [also red on master]
+      FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))   [also red on master]
+      FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)   [also red on master]
+      FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)   [also red on master]
+      FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)   [also red on master]
+      FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)   [also red on master]
+      FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))   [also red on master]
+      FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)   [also red on master]
+      FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)   [also red on master]
+      FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3915488 (patch 473472, pavement 3433824, tier 8192))   [also red on master]
+      FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4141996 (patch 455536, pavement 3678268, tier 8192))   [also red on master]
+      FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4692528 (patch 1250512, pavement 3433824, tier 8192))   [also red on master]
+      FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4974332 (patch 1287872, pavement 3678268, tier 8192))   [also red on master]
+   sidecap-2: GATE TERRAINMATCH: FAIL
 PATCHBOUNDS    sidecap2 PASS | sidecap-1 PASS | master PASS
 WORLDRENDER    sidecap2 PASS | sidecap-1 PASS | master PASS
-COMMITHYGIENE  sidecap2 PENDING | sidecap-1 PASS | master PASS
-BUILT          sidecap2 PENDING | sidecap-1 PASS | master PASS
+COMMITHYGIENE  sidecap2 PASS | sidecap-1 PASS | master PASS
+BUILT          sidecap2 PASS | sidecap-1 PASS | master PASS
 PATCHWORKER    sidecap2 PENDING | sidecap-1 PASS (alone) | master PASS (alone)
 
-CONTACT "Jolene road side": pending
-PAVEMENT "beside an 8 m drop" row: not seen yet
+CONTACT "Jolene road side": stays CURED on sidecap2 (not red; red on master 8dec759d6: FAIL Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (13358 of 1473168 <= 8301))
+PAVEMENT "beside an 8 m drop" row: PASS road's border: beside an 8 m drop no vertex climbs more than SIDE.cap 0.5 m (584 raised, the most 500 mm)
 
 lift.js (road-lift's tools/_wip/roadside/lift.js on this tree) - ci-lift-cap2.log:
    pending
 
-totals (sidecap-2): 6 PENDING, 2 PASS; RUNNING
+totals (sidecap-2): 3 FAIL, 4 PASS, 1 PENDING; RUNNING
