@@ -1,0 +1,83 @@
+[run_gates] 0/7 jobs done · running MONOWHEEL 30 s
+[run_gates] 0/7 jobs done · running MONOWHEEL 60 s
+[run_gates] 0/7 jobs done · running MONOWHEEL 90 s
+[run_gates] 0/7 jobs done · running MONOWHEEL 120 s
+[run_gates] 0/7 jobs done · running MONOWHEEL 150 s
+[run_gates] 0/7 jobs done · running MONOWHEEL 180 s
+[run_gates] 0/7 jobs done · running MONOWHEEL 210 s
+[run_gates] 0/7 jobs done · running MONOWHEEL 240 s
+[run_gates] 0/7 jobs done · running MONOWHEEL 270 s
+[run_gates] 0/7 jobs done · running MONOWHEEL 300 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 14 s, CESSNAVREF/1 14 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 44 s, CESSNAVREF/1 44 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 74 s, CESSNAVREF/1 74 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 104 s, CESSNAVREF/1 104 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 134 s, CESSNAVREF/1 134 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 164 s, CESSNAVREF/1 164 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 194 s, CESSNAVREF/1 194 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 224 s, CESSNAVREF/1 224 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 254 s, CESSNAVREF/1 254 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 284 s, CESSNAVREF/1 284 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 314 s, CESSNAVREF/1 314 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 344 s, CESSNAVREF/1 344 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 374 s, CESSNAVREF/1 374 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 404 s, CESSNAVREF/1 404 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 434 s, CESSNAVREF/1 434 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 464 s, CESSNAVREF/1 464 s
+[run_gates] 1/7 jobs done · running CESSNAVREF/0 494 s, CESSNAVREF/1 494 s
+[run_gates] 2/7 jobs done · running CESSNAVREF/1 524 s, INSTANTREL/0 20 s
+[run_gates] 2/7 jobs done · running CESSNAVREF/1 554 s, INSTANTREL/0 50 s
+=== CESSNAVREF ===
+--- shard 0/2 (504.2 s) ---
+the metal Cessna (the load door's): ok   HOME > w3              745 s | dep: turned 294.4 deg (U-turn), roll 109.8 m in, lift-off 169.2 m | final 2344.5 m / 159 m, clear 10.9 m (ground) | td sink 0.43 m/s, 30.3 m/s, run 242 m, off -0.4 m | fuel 20.8 L | warnings lineup-timeout at 284.9 s
+    verdicts: lineup-timeout: could not line up in 60 s — stopping to replan | replan: not lined up with a run ahead (1975 m, 6.3 m off) — planning the departure again | rotate-pull: the nose will not come up at 27.5 m/s on the stop - full back stick | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 28.8 m/s at this power — flying the approach faster | held-speed-short-field: the elevator holds 30.0 m/s on this final: the stop from it needs 336 m, 387 m of Fishing Village Strip are left past the aim and the float - landing short-field (aim 33 m in, the brakes from the touch) | slope: rolling up a 3.5 % grade - power on to the top, 130 m | slope-top: at the top of the strip
+    the build: Vs 22.45, Vs0 22.45, landing flap 0 (genTrim: lands flapless), approach trim 0.265 over the 0.18 budget; mass 887.7 kg, 504 s wall
+CESSNAVREF [shard 0/2]: 0 failed
+GATE CESSNAVREF: PASS
+[stderr]
+SHARD 0/2: 1 of 2 heavy jobs
+--- shard 1/2 (575.3 s) ---
+the C172 file build (the control): ok   HOME > w3              689 s | dep: turned 260.4 deg (U-turn), roll 322.5 m in, lift-off 274.3 m | final 1448.1 m / 131.7 m, clear 15.3 m (ground) | td sink 1.17 m/s, 24.5 m/s, run 217 m, off -1.2 m | fuel 207.9 L
+    verdicts: slope: rolling up a 3.5 % grade - power on to the top, 125 m | slope-top: at the top of the strip
+    the build: Vs 26.41, Vs0 21.84, landing flap 1; mass 1069.5 kg, 575 s wall
+CESSNAVREF [shard 1/2]: 0 failed
+GATE CESSNAVREF: PASS
+[stderr]
+SHARD 1/2: 1 of 2 heavy jobs
+=== MONOWHEEL ===
+A. THE SPEC
+  ok   A mono kept on a taildragger and a tricycle (true, true), gone on floats and when false
+  ok   A a monowheel drops the retraction and the trailing link (retract false, oleo)
+  ok   A the tip skid clamps (0.5 -> 0.3, 0.001 -> 0.02) and goes when 0 or not a number
+  ok   A the default (two wheels, no skid) carries neither key: two mains, no skids
+B. THE FRAME
+  ok   B one axle node on the centreline (AXLEC z 0), refs.mains [106], no degenerate member
+  ok   B one wheel billed: the gear 9.6 kg / 5594 (the pair's 16.7 kg / 6759)
+  ok   B two skid shoes, mirrored (1.17,0.822,-6.365)
+  ok   B the shoe at genTipSkidZ's station (6.365 m, 6.365)
+  ok   B the drawn hoop's underside on the shoe's contact (worst 0.4 mm < 5)
+C. THE CERT AND THE DRAG
+  ok   C the ground loads on one main: gSideR gSideL gBrake gTailObs gTailSideR gTailSideL
+  ok   C a monowheel's gear drag counts one wheel (0.0580 m2, the pair's 0.1044)
+D. THE MOTOR GLIDER ON ONE WHEEL AND A TAIL SKID
+  ok   D parked: the wheel, the tail skid and one wingtip skid on the ground (AXLEC TW SK)
+  ok   D the take-off roll: 25.05 m/s in 6.55 s, the heading 8.62 deg (< 15), no crash
+  ok   D HOME's circuit on the autopilot: HOLD@0 ROLL@2 LIFTOFF@8 CLIMB@12 CROSSWIND@28 DOWNWIND@56 BASE@194 FINAL@223 FLARE@336 ROLLOUT@340 STOPPED@378, the touchdown 0.53 m/s
+E. THE NOSE SKID
+  ok   E the tile's Monowheel: a tricycle on one wheel, the nose unit ahead flying the skid's law (twMode 4)
+  ok   E parked on the wheel, the nose skid and one wingtip skid (AXLEC TW SK)
+G. THE FAIRED SKID IS THE BODY GROWN DOWN
+  ok   G one fairing, from the skin (-0.372 m, the keel -0.417) down to just above the shoe's sole (-0.634, the sole -0.649) - no spat
+H. THE BICYCLE WHEEL
+  ok   H the main weighs the bicycle wheel's law: 3.74 kg (the aircraft wheel's 6.31; 16" 1.30 kg)
+  ok   H narrower and cheaper: gear drag 0.0482 m2 (0.0580), gear 4964 (5594)
+  ok   H drawn narrow: the wheel 120 mm across (a 0.20 m wheel)
+I. THE SUNK WHEEL
+  ok   I the mains sunk half (gear.sink 0.5), a square cut through the skin (4 corners), no well (0 well faces)
+  ok   I the drag counts what stands out (0.0177 m2, unsunk 0.0551)
+  ok   I parked on the sunk wheel, the nose skid and one wingtip skid (AXLEC TW SK)
+F. THE EDITOR
+  ok   F the Undercarriage tile reads 'mono' on a centreline main (mono)
+  ok   F leaving the single wheel for a pair brings the pair's half track back (0 -> 0.86), a pair keeps its own
+(316 s)
+GATE MONOWHEEL: PASS
