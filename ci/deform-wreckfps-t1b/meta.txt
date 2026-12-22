@@ -1,0 +1,9 @@
+ref: 0c5de9a36dfd857bb3acc28507c236ea5b616341
+HEAD check: 0c5de9a36dfd857bb3acc28507c236ea5b616341
+no build (the built files as committed)
+origin/master: b9fafbf677f9fcfe2038fc0f3a1dc6038607798a
+UTC start: 2026-12-22T05:16:30Z   UTC end: 2026-12-22T05:31:20Z
+nproc: 4   memory 16 GB, no swap   node: v22.24.0
+ran alongside the other job (t1 and t1b at once, 4 gate processes in all)
+command (from the worktree's repo root):
+mkdir -p ci/deform-wreckfps-t1b && cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGWRECK,DMGSETTLE,GEARFALL,MEDIA,CLIP,DMGDAMP,DMGLOOK > ../ci/deform-wreckfps-t1b/gates.log 2>&1; echo "exit $?" >> ../ci/deform-wreckfps-t1b/gates.log

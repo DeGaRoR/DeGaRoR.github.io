@@ -1,0 +1,47 @@
+DONE — job deform-wreckfps-t1b. ref 0c5de9a36dfd857bb3acc28507c236ea5b616341. Counts: 2 PASS (GEARFALL, CLIP), 5 FAIL (DMGSETTLE, DMGWRECK, DMGLOOK, DMGDAMP, MEDIA), 0 no verdict
+(both t1 and t1b ran at the same time on this 4-core box, --jobs=2 each = 4 gate processes; no OOM kill, every gate printed its GATE line)
+
+GATE lines:
+  GATE GEARFALL: PASS
+  GATE DMGSETTLE: FAIL
+  GATE DMGWRECK: FAIL
+  GATE DMGLOOK: FAIL
+  GATE DMGDAMP: FAIL (4)
+  GATE MEDIA: FAIL
+  GATE CLIP: PASS
+
+Every FAIL row, word for word:
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.5, -4.1 cm; within +2 / -25)
+  FAIL  the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 25.4 cm of the 60 fps rest
+  FAIL cub trunk-0 (27 s, broken 66, 219 event frames, slots 12 max 12) d. the pose: 1 slots @82, 12 slots @191 bad 1, 12 slots @300 bad 1 - modes {"0":4,"crack1":6,"stub1":13,"crack3":2} worst {"step":300,"why":"bent: centreline length off its rest","bi":8,"mode":0,"v":0.097}
+  FAIL metal trunk-0 (41 s, broken 93, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 11.21 ms over 22 events (measure 0.5 ms once); stations {"whole":34,"unparted":18,"station":41}
+  FAIL metal trunk-2.5 (25 s, broken 28, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 9.71 ms over 8 events (measure 0.1 ms once); stations {"whole":10,"unparted":4,"station":14}
+  FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+  FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+  FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+  FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+  FAIL index.html is 7.01 MiB gzipped against a declared 7 MiB budget — the first load is getting heavy for a player
+
+Every DMGWRECK row "the frame rate does not move the debris" (ok and FAIL), [plane case] added from the header above each row:
+  [Cub: a trunk at 30 m/s, the centreline]   FAIL  the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 25.4 cm of the 60 fps rest
+  [Cub: a trunk at 30 m/s, the wing 2.5 m out]   ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  [Cub: a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg)]   ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  [Jodel: a trunk at 30 m/s, the centreline]   ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 3 releases at rest within 0.0 cm of the 60 fps rest
+  [Jodel: a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg)]   ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  [metal Cessna: a trunk at 30 m/s, the centreline]   ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 0.0 cm of the 60 fps rest
+  [metal Cessna: a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg)]   ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  [Cessna floats: a severe float nose-in (150 km/h, 10 m/s, 60 deg)]   ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  [twin floatplane: a severe float nose-in (150 km/h, 10 m/s, 60 deg)]   ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+
+BY ROW: t1 (77b533fbb, the fix) | t1b (0c5de9a36, its parent = base)
+gate        | t1   | t1b  | FAIL rows on one side only
+GEARFALL    | PASS | PASS |
+DMGSETTLE   | FAIL | FAIL | none (the same one row both sides: metal trunk-0 covering -45.5, -4.1 cm)
+DMGWRECK    | PASS | FAIL | t1b only: "FAIL  the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 25.4 cm of the 60 fps rest" (Cub, trunk at 30 m/s, the centreline); on t1 that row is "ok ... within 0.0 cm"
+DMGLOOK     | FAIL | FAIL | both: cub trunk-0 "d. the pose" (same row) and metal trunk-0 "c. the plan" (t1 worst plan 4.38 ms, t1b 11.21 ms).
+            |      |      | t1 only: jodel trunk-0 "c. the plan" (worst plan 4.91 ms over 4 events), jodel trunk-2.5 "c. the plan" (4.37 ms over 2 events).
+            |      |      | t1b only: metal trunk-2.5 "c. the plan" (worst plan 9.71 ms over 8 events).
+            |      |      | The "c. the plan" rows are timing rows measured while 4 gate processes shared the 4 cores, so they may be noise. A solo run would show.
+DMGDAMP     | FAIL | FAIL | none (the same 4 rows both sides: Jodel roll/pitch/yaw, Cessna floats yaw)
+MEDIA       | FAIL | FAIL | none (the same row: index.html 7.01 MiB gzipped against a 7 MiB budget)
+CLIP        | PASS | PASS |
