@@ -1,0 +1,26 @@
+##### L19 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL (04:26:40)
+=== SKISEL ===
+FAIL SIMW: the page ran - child simw exit null SIGKILL
+  FAIL INLINE: the page ran - child inline exit null SIGKILL
+  ok   SIMW+AP: 1 the garage's wheel-skis reach the flight (parts.ski retract, ctl.ski) - {"manual":false,"kind":"retract","time":15,"ctlHasSki":true,"pos0":0,"simw":true}
+  ok   SIMW+AP: 1 they stand up on HOME's hard ground (the surface's rule) - out.ski 0
+  ok   SIMW+AP: 1 the flight runs in the physics worker
+  ok   SIMW+AP: 2 the key (Digit0) DOWN - out.ski 0 -> 0.9911111111110917 (the hand 1)
+  ok   SIMW+AP: 2 the key (Digit0) UP - out.ski 0.9911111111110917 -> 0.011111111111111065 (the hand 0)
+  ok   SIMW+AP: 3 the cockpit's selector DOWN - out.ski 0.011111111111111065 -> 0.9911111111110917 (the hand 1)
+  ok   SIMW+AP: 3 the cockpit's selector UP - out.ski 0.9911111111110917 -> 0.011111111111111065 (the hand 0)
+  ok   SIMW+AP: 2-3 four presses made
+  ok   SIMW+AP: 5 the drawn main skis move DOWN by the travel (key) - drawn [-0.087,-0.075] solver [-0.089,-0.089]
+  ok   SIMW+AP: 5 the drawn main skis move UP by the travel (key) - drawn [0.094,0.071] solver [0.088,0.088]
+  ok   SIMW+AP: 5 the drawn main skis move DOWN by the travel (selector) - drawn [-0.091,-0.074] solver [-0.088,-0.088]
+  ok   SIMW+AP: 5 the drawn main skis move UP by the travel (selector) - drawn [0.094,0.075] solver [0.088,0.088]
+  ok   SIMW+AP: 4 no page error, no worker error
+GATE SKISEL: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+SKISEL    FAIL  1121.3 s
+total           1121.3 s
+
+BATTERY: FAIL — never deliver red.
+##### L19 exit 1 (05:57:55)

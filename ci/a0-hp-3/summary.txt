@@ -36,6 +36,8 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
 ##### L17 exit 0 (04:11:50)
 ##### L18 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB (04:11:57)
 ##### L18 exit 0 (04:26:34)
+##### L19 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL (04:26:40)
+##### L19 exit 1 (05:57:55)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -154,7 +156,7 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
   GAUGECULL        | PASS
   PROFILE          | PASS
   SKIP-AMPHIB      | PASS
-  SKISEL           | -
+  SKISEL           | FAIL (2)
   ROUNDTRIP        | -
   SIMWORKER-EDGES  | -
   PILOTMATRIX      | -
@@ -218,5 +220,11 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
     FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54.5 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13726.25 (pooled p10-p90 spread 849.7)
     FAIL  metal/trunk0 against the reference: broken p 0.018, pieces p 0.015, work MOVED p 0.000, mountOff p 0.653, cowlOff p 1.000 - work median 36580.55 -> 71940.75 (pooled p10-p90 spread 51157.2)
     FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+--- SKISEL: FAIL (2)
+  FAIL SIMW: the page ran - child simw exit null SIGKILL
+    FAIL INLINE: the page ran - child inline exit null SIGKILL
 
-OOM kills since the container restart: 0
+OOM kills since the container restart: 3
+  [ 7031.819795] Memory cgroup out of memory: Killed process 23669 (node) total-vm:57949920kB, anon-rss:4661668kB, file-rss:33548kB, shmem-rss:0kB, UID:0 pgtables:34128kB oom_score_adj:0
+  [ 7407.356923] Memory cgroup out of memory: Killed process 25517 (chrome) total-vm:1529881952kB, anon-rss:1409568kB, file-rss:2136kB, shmem-rss:90760kB, UID:0 pgtables:6644kB oom_score_adj:300
+  [ 7483.129124] Memory cgroup out of memory: Killed process 24675 (node) total-vm:58664956kB, anon-rss:5347108kB, file-rss:33040kB, shmem-rss:0kB, UID:0 pgtables:48120kB oom_score_adj:0
