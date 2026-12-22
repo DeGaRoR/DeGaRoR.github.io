@@ -982,6 +982,7 @@ function genCertSink(def) {
 // G1891 (DMG-CERTCOST): genCertifySteps is the same computation as a generator - it yields the name of each case (or
 // group of cases) as it completes, and returns the certificate - so the bench worker can give its event loop a turn
 // between the cases; genCertify runs it to the end in one go
+const GEN_CERT_CONV = 1e-3;   // WS-524: a static case's last Newton step (m) under which it is an answer
 function genCertify(def, opt) {
   const g = genCertifySteps(def, opt);
   let r = g.next();
@@ -997,7 +998,16 @@ function* genCertifySteps(def, opt) {
   const sysOf = (key, o) => () => sysCache[key] || (sysCache[key] = genCertSystem(def, o));
   const flight = sysOf('flight', { kOf: kF, sub: genCertSubs(def), free: true });
   const cases = {};
-  const put = (name, Fb) => { if (!Fb) return; const t = new Float64Array(nb), c = new Float64Array(nb);
+  // WS-524 (Deform 22 Dec, A0's yes): A STATIC CASE THAT NEVER CONVERGED IS NAMED, NEVER STAMPED. genCertForces ends its
+  // Newton after 60 rounds whatever the step; on a frame with a soft mode its first (uncapped) linear step can run metres
+  // down that mode and the 2 cm steps after it never walk back - the LS4's stab swaying on its root ties (0.46 Hz): its
+  // elevator-up case ended at conv 0.020 m with a residual of 2.8e7 N, and its 3.9 MN "envelope" on a 4 kN tail fitting was
+  // stamped as the member's limit load. Such a case (out.conv >= GEN_CERT_CONV, the bench's own test) adds nothing to the
+  // envelope; it is listed on the certificate (unconv: name -> { conv, iters }) for the sheet and the gates to read
+  const unconv = {};
+  const put = (name, Fb) => { if (!Fb) return;
+    if (Fb.conv != null && !(Fb.conv < GEN_CERT_CONV)) { unconv[name] = { conv: Fb.conv, iters: Fb.iters }; return; }
+    const t = new Float64Array(nb), c = new Float64Array(nb);
     for (let bi = 0; bi < nb; bi++) { if (Fb[bi] > 0) t[bi] = Fb[bi]; else c[bi] = -Fb[bi]; } cases[name] = { t, c }; };
   const L = genCertLim(def);
   // the V-n corners and the controls (23.333, 23.337, 23.349, 23.423, 23.441), on the solver's own air
@@ -1212,7 +1222,8 @@ function* genCertifySteps(def, opt) {
   return { v: GEN_CERT_V, key: genCertKey(def), nb, nN, limit: L, ult: genCertUlt(def), neg: -GEN_CERT.neg * L, m: GEN_CERT.m,
            sink, dropNz: drop ? drop.nz : null, flownNz: flown ? flown.nz : null, flownReached: flown ? flown.reached : null,
            Ft, Fc, byT, byC, names, cases, speeds: VS, aero, nw: ground && ground.nw != null ? ground.nw : null,
-           ms: { flight: tF - t0, bench: tB - tF, drop: tD - tB, total: tD - t0, cases: msC, frames: GEN_CERT_HOOK.steps - s0 } };
+           ms: { flight: tF - t0, bench: tB - tF, drop: tD - tB, total: tD - t0, cases: msC, frames: GEN_CERT_HOOK.steps - s0 },
+           ...(Object.keys(unconv).length ? { unconv } : {}) };
 }
 // THE ENVELOPE from the cases (each { t, c }: every member's peak at limit, tension and compression), in the cases' own
 // order (byT / byC: the governing case's index in `names`). G1890: its own function - the evidence re-reads it with a
