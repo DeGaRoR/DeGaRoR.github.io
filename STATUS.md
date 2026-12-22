@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T21:55:29Z (UTC)
+- updated: 2026-12-22T22:03:18Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: a0-cut3-4 (A0 Assist, LANDING) HERE, one lane; helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, a0-cut4-5 on 7d, a0-reds-1 then ninefl-5 on 7f, a0-cut4-8 on 7b (7f: no container yet); paused: nine64-c reruns (RADIALDIV, TOUR)
-- last progress: 21:55Z a0-cut3-4: 15/25 lines; 2/4 jobs done · running ARCHETYPES/2 1363 s, ARCHETYPES/3 1187 s
+- last progress: 22:03Z a0-cut3-4: 16/25 lines; 3/4 jobs done · running ARCHETYPES/2 1664 s
 - queue: after a0-cut3-4, HERE whatever has no container yet: a0-reds-1 (landing), then ninefl-5; nine64-c reruns RADIALDIV + TOUR
 
 ## With helpers / alongside
