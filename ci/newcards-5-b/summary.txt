@@ -63,3 +63,5 @@ COUNTS PASS 31 / FAIL 5 / NO VERDICT 0
 DERIVED | PASS | GATE DERIVED: PASS (list:123 Dart 20: ok; list:124 Dart 40: ok; 2 the same in both modes, 0 differ, 0 without a verdict)
 
 NEWCARDS5 DONE  PASS 32 / FAIL 5 / NO VERDICT 0  (37 rows: 36 gates + DERIVED; FAIL = TAKEOFF, TAXICLEAR, UNIFY, REALBAND, WINGFLEX)
+
+WORKER-5 (verified from run.log, 2026-12-22T16:09:04Z): verdicts confirmed 32 PASS / 5 FAIL / 0 NO VERDICT from every shard's own GATE line (DERIVED from its final "GATE DERIVED: PASS"). This summary lacked most FAIL rows of TAKEOFF, TAXICLEAR and UNIFY: every FAIL row of the 5 red gates, word for word, is in fail_rows.txt.
