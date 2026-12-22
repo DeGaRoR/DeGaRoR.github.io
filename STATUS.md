@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy (2 jobs side by side)
-- updated: 2026-12-22T15:11:08Z (UTC)
+- state: busy
+- updated: 2026-12-22T15:21:28Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-43m-1 (from * A0 REDS; ref 3fa6b906fa03, build + 8 gates --jobs=2) AND reds-jp4-bis-1 (from * A0 REDS; ref ac6a6b6e2, bisect; run ON WORKER-8 ITSELF in /workspace/wt-reds-bis-1 - the helper session session_01RorUqGi1CUpyb8p1jLohhx was created but its start was refused for a session limit, so no helper took it)
-- last progress: 15:11Z reds-43m-1: 6/14 jobs done, ALTIPORT running; reds-jp4-bis-1: started 15:10:41Z, BAD end probes bad (exit 1), probing GOODS
+- running job: reds-43m-1 (from * A0 REDS; ref 3fa6b906fa03, build + 8 gates --jobs=2)
+- last progress: 15:21Z reds-43m-1: 7/14 jobs done, ALTIPORT/1 and /2 running; reds-jp4-bis-1 FINISHED (END 0)
 - queue: empty
 
 ## Finished jobs
@@ -21,6 +21,7 @@
 - reds-hp3t2-tc3 (from * A0 REDS; ref 100397105331, build b84c8a8a5702 as expected): TREECRASH K=default shard0 PASS, shard1 FAIL (cub/trunk25, metal/trunk0 vs reference), shard2 FAIL (load test); K=1 the same shape (shard0 PASS, 1+2 FAIL, rows word for word in summary). out: claude/ci-results-reds-hp3t2-tc3 @ a067f438b49b
 - sidecap-2 (from * World, WS-369; world/road-side 28f412816; vs sidecap-1 + master): 3 FAIL, 5 PASS. PAVEMENT '8 m drop' row now PASS (most 500 mm); NEW red only here: PAVEMENT 'over the drawn ground beside a bank (719 of 15360 samples under it ... to 196 mm)'; CONTACT 'Jolene road side' stays cured; CONTACT/TERRAINMATCH as before; PATCHWORKER alone PASS; lift.js DROPPED on World's word. out: claude/ci-results-sidecap-2 @ beb9c3e98651
 - sidecap-3 (from * World, WS-369; world/road-side 10914f8f8; vs sidecap-1/-2 + master): PAVEMENT PASS (bank 31 of 15360, drop capAll 1 m, both 'laid later' rows); CONTACT and TERRAINMATCH FAIL with exactly master's rows (no new red); CONTACT 'Jolene road side' stays cured. out: claude/ci-results-sidecap-3 @ 61ce8e9fa97e
+- reds-jp4-bis-1 (from * A0 REDS; ref ac6a6b6e2, bisect; RAN ON WORKER-8 ITSELF - helper session_01RorUqGi1CUpyb8p1jLohhx was refused a start for a session limit, then archived): END 0, 15 steps, 0 build-fail/skip. GOOD end 2b2a52772 (cb7d86fa4 probed bad). stage 1 first bad: e194dd69ae11 train L40M: merge origin/claude/ready/user-fixes-1121-2; stage 2 first bad: 09589ee3e2d9 USER-FIXES 21 Nov (the user's bug list via A0). out: claude/ci-results-reds-jp4-bis-1 @ 830320f17db0
 
 ## Declined
 none
