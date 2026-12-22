@@ -5,3 +5,4 @@ ran on WORKER-8 itself (no helper can start: session limit); a watcher kills thi
 worktree /workspace/wt-reds-ws189-k300; built there only, never committed
 cmd (repo root): mkdir -p ci/reds-ws189-k300 && WV=7 WS189P=3 OUT=ci/reds-ws189-k300/d KS="3.0" DS="1.0 1.25 1.5 1.75 2.0" bash ci/reds-ws189/ksweep.sh && WS189K=3.0 WS189P=3 OUT=ci/reds-ws189-k300/w VS="7" TS="0.3 0.35 0.4 0.45" bash ci/reds-ws189/wsweep.sh; echo "END 0" >> ci/reds-ws189-k300/done.txt
 note: ran beside reds-ws189-4ab (whose weight-3 gates run one at a time), so 2 of 4 cores were busy
+end 2026-12-22T22:27:25Z; exit 0; guard never fired

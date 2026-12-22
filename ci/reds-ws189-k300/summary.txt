@@ -13,5 +13,8 @@ build exit 0
 1
 V7 T0.3 exit 0 |  ok 1.27 m/s into / off worst speed back 2.22 
 V7 T0.35 exit 0 |  ok 1.47 m/s into / off worst speed back 2.91 
+V7 T0.4 exit 0 |  ok 1.26 m/s into / off worst speed back 3.19 
+V7 T0.45 exit 0 |  ok 1.04 m/s into / off worst speed back 3.53 
+END 0
 --- done.txt
-(no done.txt yet: RUNNING)
+END 0
