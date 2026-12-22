@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy
-- updated: 2026-12-22T22:27:38Z (UTC)
+- state: busy (2 jobs)
+- updated: 2026-12-22T23:03:51Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-ws189-4ab (7edf76140 A/B, 11 gates each side)
-- last progress: 22:27Z reds-ws189-k300 FINISHED; 4ab B side: 3/14 jobs done · running DMGCLUSTERS 756 s
+- running job: reds-ws189-4ab (A/B; A side) AND reds-dsim-state-1 (95e4a9b9b, 3 builds)
+- last progress: 23:03Z 4ab: B done, A running; dsim-state started
 - queue: empty
 
 ## Finished jobs
