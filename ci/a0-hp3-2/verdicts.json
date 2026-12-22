@@ -566,37 +566,72 @@
  {
   "id": "SUBSTEP",
   "line": 8,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SUBSTEP: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "TANKBAYS",
   "line": 8,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE TANKBAYS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGLOOK",
   "line": 8,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGLOOK: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "SAILPLANE",
   "line": 8,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE SAILPLANE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CONTRACTS",
   "line": 8,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CONTRACTS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "PHONEBENCH",
   "line": 8,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE PHONEBENCH: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "TOWNKIT",
   "line": 8,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE TOWNKIT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "LIVERYFRAME",
@@ -607,32 +642,62 @@
  {
   "id": "WATERRAMP",
   "line": 8,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WATERRAMP: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "COVER",
   "line": 8,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE COVER: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "GREENGRASS",
   "line": 8,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE GREENGRASS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGSCUFF",
   "line": 8,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGSCUFF: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CABINLAMP",
   "line": 8,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE CABINLAMP: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "LIVERYSET",
   "line": 8,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE LIVERYSET: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ONEWAYLAND",

@@ -1,4 +1,4 @@
-COUNTS 55 PASS / 1 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 62 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 68 PASS / 1 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 0 SKIPPED-TIMING / 49 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 PACKINPUTS       line4  PASS
     GATE PACKINPUTS: PASS
@@ -113,20 +113,33 @@ HUB              line7  PASS
     GATE HUB: PASS
 CREWSEATS        line7  PASS
     GATE CREWSEATS: PASS
-SUBSTEP          line8  PENDING
-TANKBAYS         line8  PENDING
-DMGLOOK          line8  PENDING
-SAILPLANE        line8  PENDING
-CONTRACTS        line8  PENDING
-PHONEBENCH       line8  PENDING
-TOWNKIT          line8  PENDING
+SUBSTEP          line8  PASS
+    GATE SUBSTEP: PASS
+TANKBAYS         line8  PASS
+    GATE TANKBAYS: PASS
+DMGLOOK          line8  PASS
+    GATE DMGLOOK: PASS
+SAILPLANE        line8  PASS
+    GATE SAILPLANE: PASS
+CONTRACTS        line8  PASS
+    GATE CONTRACTS: PASS
+PHONEBENCH       line8  PASS
+    GATE PHONEBENCH: PASS
+TOWNKIT          line8  PASS
+    GATE TOWNKIT: PASS
 LIVERYFRAME      line8  SKIPPED-BROWSER (withheld by the runner: tools/plane_shot.js -> headless Chromium (WORKER-7's list))
-WATERRAMP        line8  PENDING
-COVER            line8  PENDING
-GREENGRASS       line8  PENDING
-DMGSCUFF         line8  PENDING
-CABINLAMP        line8  PENDING
-LIVERYSET        line8  PENDING
+WATERRAMP        line8  PASS
+    GATE WATERRAMP: PASS
+COVER            line8  PASS
+    GATE COVER: PASS
+GREENGRASS       line8  PASS
+    GATE GREENGRASS: PASS
+DMGSCUFF         line8  PASS
+    GATE DMGSCUFF: PASS
+CABINLAMP        line8  PASS
+    GATE CABINLAMP: PASS
+LIVERYSET        line8  PASS
+    GATE LIVERYSET: PASS
 ONEWAYLAND       line9  PENDING
 DMGFABRIC        line9  PENDING
 SIMWORKER        line9  PENDING
