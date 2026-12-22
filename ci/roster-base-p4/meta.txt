@@ -1,0 +1,14 @@
+JOB roster-base-p4 (WORKER-10 helper)
+SHA: 801e13aac50d2f5ffbc1ef6612dfd476d49aaa29 (detached worktree /workspace/wt/roster, HEAD checked)
+build id: cf7cf60ce047 (uncommitted, not pushed)
+UTC start: 2026-12-22T04:45:45Z
+UTC end: 2026-12-22T07:23:40Z
+nproc: 4
+node: v22.24.0
+commands (from the worktree root):
+  git fetch -q origin master:refs/remotes/origin/master +refs/heads/claude/ci/roster-base:refs/remotes/origin/claude/ci/roster-base
+  git worktree add --detach /workspace/wt/roster 801e13aac50d2f5ffbc1ef6612dfd476d49aaa29
+  test "$(git rev-parse HEAD)" = "801e13aac50d2f5ffbc1ef6612dfd476d49aaa29" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+  node flyDiy/tools/build.js
+  git status --short; node -e "process.stdout.write(require(\"./flyDiy/version.json\").build||\"\")"; echo
+  node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=DERIVED
