@@ -1,5 +1,5 @@
-RUNNING a0-cut3-1: L07 of L26 started 2026-12-22T15:54:39Z
-counts: PASS 47 / FAIL 1 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 57 of 123
+RUNNING a0-cut3-1: L08 of L26 started 2026-12-22T15:55:52Z
+counts: PASS 61 / FAIL 1 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 18 / not run yet 43 of 123
 
 == one row per gate (verdict from its own GATE line):
   BOOT             | PASS   [L04.log]
@@ -58,20 +58,20 @@ counts: PASS 47 / FAIL 1 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this 
   ENGMESH          | PASS   [L07.log]
   BATTPLACE        | PASS   [L07.log]
   CLIP             | PASS   [L07.log]
-  PANELGEAR        | (not run yet, line 8)
-  HEADING          | (not run yet, line 8)
-  MATLIB           | (not run yet, line 8)
-  TUTORWALK        | (not run yet, line 8)
-  MUDLADDER        | (not run yet, line 8)
-  GEOPARITY        | (not run yet, line 8)
-  IMPHOLD          | (not run yet, line 8)
-  WEARPRICE        | (not run yet, line 8)
-  BUGBATCH         | (not run yet, line 8)
-  ROUGHWHEEL       | (not run yet, line 8)
-  HONESTY          | (not run yet, line 8)
-  HYDROTRIM        | (not run yet, line 8)
-  DMGNOSEOVER      | (not run yet, line 8)
-  NACELLE          | (not run yet, line 8)
+  PANELGEAR        | PASS   [L08.log]
+  HEADING          | PASS   [L08.log]
+  MATLIB           | PASS   [L08.log]
+  TUTORWALK        | PASS   [L08.log]
+  MUDLADDER        | PASS   [L08.log]
+  GEOPARITY        | PASS   [L08.log]
+  IMPHOLD          | PASS   [L08.log]
+  WEARPRICE        | PASS   [L08.log]
+  BUGBATCH         | PASS   [L08.log]
+  ROUGHWHEEL       | PASS   [L08.log]
+  HONESTY          | PASS   [L08.log]
+  HYDROTRIM        | PASS   [L08.log]
+  DMGNOSEOVER      | PASS   [L08.log]
+  NACELLE          | PASS   [L08.log]
   PHYSPAGES        | (not run yet, line 9)
   SLOPE            | (not run yet, line 9)
   PETRELTRIM       | (not run yet, line 9)
