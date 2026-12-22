@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T10:30:30Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 14.18 14.84 13.14
+- State: ALIVE. Updated: 2026-12-22T10:39:43Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 9.40 10.61 11.69
 
 ## Running now (here)
 Landing lanes first (A0 / ready candidates):
@@ -29,9 +29,6 @@ Landing lanes first (A0 / ready candidates):
 - Lost to it: deform-buildtime-a (its worktree was never made, so the probe ran in the wrong folder; output lost), a0-boathull-keel2 and deform-buildtime-b (worktree add failed), skis-tr2 ("cd: flyDiy: No such file").
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
-## Running (small)
-- dc3v3-rb (A0) ref=a7ba2a271 [build] real_check dc3r --quick twice (determinism) -> claude/ci-results-dc3v3-rb
-
 ## Lane S (serial, starts when E1, E2 and the openfus SHEETWORKER end): ninefl-2 -> roster-base P3 -> thrplate-1 -> ws498-1 -> deform-benchworker-gates
 - deform-benchworker-gates (Deform, WS-513) ref=6c3f08a63 [build, uncommitted] 15 gates --jobs=2 + _benchtorn_check --selftest -> claude/ci-results-deform-benchworker-gates
     SHEETWORKER runs (node as run_gates runs it). SKIPPED-TIMING: BENCHTIME, DMGCERTCOST. DECLINED: its 'commit ONLY the built files ... push claude/deform-benchworker-built' step (this worker never commits or pushes built files) - someone allowed to commit built files must make that branch.
@@ -54,6 +51,7 @@ Landing lanes first (A0 / ready candidates):
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- dc3v3-rb (A0) a7ba2a271 [build]: real_check dc3r --quick x2, both exit 0; same figures, NOT byte-identical: beyond clock fields, shape.drawn.points 132457 vs 132456 -> claude/ci-results-dc3v3-rb
 - deform-sheetworker-pair: SHEETWORKER PASS + --selftest PASS (6 planted faults caught) on master 8dec759d6 AND on benchworker-wip 6c3f08a63 (4 PASS) -> claude/ci-results-deform-sheetworker-pair
 - dc3v3-phys (A0) a7ba2a271 [build]: bake 2 of 2 (list_56 HELD 6.02 g; dc3 HELD over yield 13.58 g); MEDIA PASS, REALBAND FAIL (3 rows: dc3r, archaeo, c172v2 moved, build files changed); out/ pushed -> claude/ci-results-dc3v3-phys
 - deform-benchtime-baron  d4cf498fc: probe exit 0; the Baron fix ~1.2-1.4 s vs base ~0.26-0.33 s median, BROKE UP 5.6 g (fix) vs 2.2 g (base); busy machine (load ~8.5) -> claude/ci-results-deform-benchtime-baron
