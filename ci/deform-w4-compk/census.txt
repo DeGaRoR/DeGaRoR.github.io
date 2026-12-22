@@ -1,0 +1,363 @@
+CENSUS deform-w4-compk (probe only) - card df0fed83 vs master 8dec759d: 38 of 124 build files selected (31 with kFl members on the card, 7 glass-only for reference); FLAGS: flight substeps rise on 30 of the 31 kFl builds, the card's flight substeps exceed 200 on 11 (archaeopteryx 400, utv edits 400, risen 339, mosquito 338 x3, superpetrel_V4_2 316, mosquito_2 283, superpetrel_V4_1 283, superpetrel_V0 280, mosquito_3 272); card flight k / master flight k is under 1.00 in the wing class of 3 builds (superpetrel_V4_2 0.508, superpetrel_V0 0.250, superpetrel_V4_1 0.250); every other class of every selected build >= 1.00. The 7 glass-only builds are unchanged in substeps and k.
+  (no load errors on either side)
+Caveats (mine): many files under builds/ are not single aeroplanes (builds/lists/*.json, builds/candidates/index.json, builds/edits/*.edits.json). LB.loadBuild took every one without error and C.buildGen made a frame, so they are listed as loaded; several of them give the same frame (e.g. 411 kFl members of 447, 109 carbon fus members), which may be a default the loader falls back to. On the Archaeopteryx the card marks 203 members with kFl (carbon/fus 89, carbon/wing 114): b.mat reads 'carbon' for its members, so this probe does not say which are the D-tube's.
+
+How it was obtained: probe/census.js, run from each built flyDiy/ (node --max-old-space-size=6144 census.js), walks builds/ (recursive) and tools/fixtures/test_copies. For each .json it calls LB.loadBuild(file) (tools/_load_build.js) and then C.buildGen(spec), and records per member [a, b, cls, mat, flight k (b.k), true k (b.kTrue, else b.k), kFl (card)] plus params.substeps / substepsTrue. probe/cen_tab.js prints the table below from the two logs.
+- Selection: card frame has a member with kFl > 0, or a member with mat 'glass'.
+- k_flight/k_true: per member, min and median per class.
+- card / master flight k: member by member, same index and same ends (checked).
+- FLAG: card flight substeps > master's, or > 200.
+
+
+builds/archaeopteryx_2026-11-10.json (Archaeopteryx): members with kFl on the card 203 of 713 (by mat/cls: carbon/fus 89, carbon/wing 114); glass members 0
+  substeps flight master 200 | card 400;  substepsTrue master - (= flight) | card - (= flight)
+  cabane  (108): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  fus     (238): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (22): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  tail    (175): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  wing    (166): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/candidates/electric_trainer.json (Electric trainer): members with kFl on the card 0 of 508 (by mat/cls: none); glass members 472
+  substeps flight master 169 | card 169;  substepsTrue master 200 | card 200
+  fus     (141): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  tail    (156): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  wing    (192): k_flight/k_true master min 0.680 med 1.000 | card min 0.680 med 1.000; card flight k / master flight k min 1.000
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/candidates/index.json (index.json): members with kFl on the card 411 of 447 (by mat/cls: carbon/fus 109, carbon/wing 64, carbon/tail 223, carbon/gear 15); glass members 0
+  substeps flight master 109 | card 132;  substepsTrue master - (= flight) | card 146
+  fus     (141): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (223): k_flight/k_true master min 1.000 med 1.000 | card min 0.886 med 1.000; card flight k / master flight k min 1.610
+  wing    (64): k_flight/k_true master min 1.000 med 1.000 | card min 0.819 med 1.000; card flight k / master flight k min 1.489
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/candidates/ls4_2026-11.json (LS4-alike): members with kFl on the card 0 of 492 (by mat/cls: none); glass members 481
+  substeps flight master 200 | card 200;  substepsTrue master - (= flight) | card - (= flight)
+  fus     (120): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (20): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  tail    (156): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  wing    (192): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/candidates/mosquito.json (mosquito): members with kFl on the card 454 of 481 (by mat/cls: carbon/fus 109, carbon/wing 150, carbon/tail 180, carbon/gear 15); glass members 0
+  substeps flight master 166 | card 338;  substepsTrue master 200 | card 400
+  fus     (132): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (180): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.818
+  wing    (150): k_flight/k_true master min 0.251 med 0.829 | card min 0.573 med 1.000; card flight k / master flight k min 1.818
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/candidates/ruckus_2026-11-09.json (Ruckus): members with kFl on the card 156 of 383 (by mat/cls: carbon/tail 156); glass members 0
+  substeps flight master 85 | card 114;  substepsTrue master - (= flight) | card - (= flight)
+  fus     (132): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  tail    (156): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.818
+  wing    (76): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/candidates/ruckus_std_2026-11-09.json (Ruckus (standard)): members with kFl on the card 156 of 383 (by mat/cls: carbon/tail 156); glass members 0
+  substeps flight master 128 | card 128;  substepsTrue master - (= flight) | card 172
+  fus     (132): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  tail    (156): k_flight/k_true master min 1.000 med 1.000 | card min 0.558 med 1.000; card flight k / master flight k min 1.015
+  wing    (76): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/candidates/sailPlane.json (sailPlane): members with kFl on the card 344 of 380 (by mat/cls: carbon/fus 109, carbon/wing 64, carbon/tail 156, carbon/gear 15); glass members 0
+  substeps flight master 132 | card 178;  substepsTrue master - (= flight) | card - (= flight)
+  fus     (141): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (156): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.818
+  wing    (64): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.818
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/candidates/superpetrel_V4_2.json (superpetrel_V4_2.json): members with kFl on the card 478 of 845 (by mat/cls: carbon/fus 109, carbon/wing 218, carbon/gear 151); glass members 0
+  substeps flight master 200 | card 316;  substepsTrue master - (= flight) | card 400
+  cabane  (35): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  fus     (124): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (151): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  interplane (6): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  tail    (189): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  wing    (336): k_flight/k_true master min 1.000 med 1.000 | card min 0.279 med 1.000; card flight k / master flight k min 0.508 <-- UNDER 1.00
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/edits/buggy_2026-11.edits.json (buggy_2026-11.edits.json): members with kFl on the card 344 of 380 (by mat/cls: carbon/fus 109, carbon/wing 64, carbon/tail 156, carbon/gear 15); glass members 0
+  substeps flight master 112 | card 136;  substepsTrue master - (= flight) | card 150
+  fus     (141): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (156): k_flight/k_true master min 1.000 med 1.000 | card min 0.825 med 1.000; card flight k / master flight k min 1.500
+  wing    (64): k_flight/k_true master min 1.000 med 1.000 | card min 0.859 med 1.000; card flight k / master flight k min 1.561
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/edits/carbon_cub_ss.edits.json (carbon_cub_ss.edits.json): members with kFl on the card 136 of 438 (by mat/cls: carbon/fus 109, carbon/wing 12, carbon/gear 15); glass members 0
+  substeps flight master 93 | card 104;  substepsTrue master - (= flight) | card - (= flight)
+  fus     (132): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (223): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  wing    (64): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/edits/cub_chord160.edits.json (cub_chord160.edits.json): members with kFl on the card 411 of 447 (by mat/cls: carbon/fus 109, carbon/wing 64, carbon/tail 223, carbon/gear 15); glass members 0
+  substeps flight master 109 | card 132;  substepsTrue master - (= flight) | card 146
+  fus     (141): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (223): k_flight/k_true master min 1.000 med 1.000 | card min 0.886 med 1.000; card flight k / master flight k min 1.610
+  wing    (64): k_flight/k_true master min 1.000 med 1.000 | card min 0.819 med 1.000; card flight k / master flight k min 1.489
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/edits/jodel_geo.edits.json (jodel_geo.edits.json): members with kFl on the card 411 of 447 (by mat/cls: carbon/fus 109, carbon/wing 64, carbon/tail 223, carbon/gear 15); glass members 0
+  substeps flight master 120 | card 125;  substepsTrue master 124 | card 167
+  fus     (141): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (223): k_flight/k_true master min 1.000 med 1.000 | card min 0.856 med 1.000; card flight k / master flight k min 1.557
+  wing    (64): k_flight/k_true master min 0.945 med 1.000 | card min 0.564 med 1.000; card flight k / master flight k min 1.085
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/edits/pa18_floats_chord160.edits.json (pa18_floats_chord160.edits.json): members with kFl on the card 411 of 447 (by mat/cls: carbon/fus 109, carbon/wing 64, carbon/tail 223, carbon/gear 15); glass members 0
+  substeps flight master 109 | card 132;  substepsTrue master - (= flight) | card 146
+  fus     (141): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (223): k_flight/k_true master min 1.000 med 1.000 | card min 0.886 med 1.000; card flight k / master flight k min 1.610
+  wing    (64): k_flight/k_true master min 1.000 med 1.000 | card min 0.819 med 1.000; card flight k / master flight k min 1.489
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/edits/ruckus_2026-11-09.edits.json (ruckus_2026-11-09.edits.json): members with kFl on the card 328 of 409 (by mat/cls: carbon/fus 109, carbon/wing 24, carbon/tail 180, carbon/gear 15); glass members 0
+  substeps flight master 120 | card 139;  substepsTrue master 200 | card 277
+  fus     (132): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (180): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.818
+  wing    (78): k_flight/k_true master min 0.343 med 1.000 | card min 0.253 med 1.000; card flight k / master flight k min 1.000
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/edits/ruckus_std_2026-11-09.edits.json (ruckus_std_2026-11-09.edits.json): members with kFl on the card 328 of 409 (by mat/cls: carbon/fus 109, carbon/wing 24, carbon/tail 180, carbon/gear 15); glass members 0
+  substeps flight master 120 | card 124;  substepsTrue master 194 | card 261
+  fus     (132): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (180): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.818
+  wing    (78): k_flight/k_true master min 0.385 med 1.000 | card min 0.226 med 1.000; card flight k / master flight k min 1.000
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/edits/ruckus_struts_2026-11-10.edits.json (ruckus_struts_2026-11-10.edits.json): members with kFl on the card 423 of 459 (by mat/cls: carbon/fus 109, carbon/wing 76, carbon/tail 223, carbon/gear 15); glass members 0
+  substeps flight master 120 | card 132;  substepsTrue master 200 | card 302
+  fus     (141): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (223): k_flight/k_true master min 1.000 med 1.000 | card min 0.884 med 1.000; card flight k / master flight k min 1.606
+  wing    (76): k_flight/k_true master min 0.289 med 1.000 | card min 0.192 med 1.000; card flight k / master flight k min 1.210
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/edits/superpetrel_V4_2.edits.json (superpetrel_V4_2.edits.json): members with kFl on the card 411 of 456 (by mat/cls: carbon/fus 109, carbon/wing 64, carbon/tail 223, carbon/gear 15); glass members 0
+  substeps flight master 126 | card 140;  substepsTrue master - (= flight) | card 169
+  fus     (150): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (223): k_flight/k_true master min 1.000 med 1.000 | card min 0.687 med 0.995; card flight k / master flight k min 1.249
+  wing    (64): k_flight/k_true master min 1.000 med 1.000 | card min 0.765 med 1.000; card flight k / master flight k min 1.391
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/edits/utility_2026-11.edits.json (utility_2026-11.edits.json): members with kFl on the card 360 of 396 (by mat/cls: carbon/fus 125, carbon/wing 64, carbon/tail 156, carbon/gear 15); glass members 0
+  substeps flight master 134 | card 134;  substepsTrue master - (= flight) | card 180
+  fus     (157): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (156): k_flight/k_true master min 1.000 med 1.000 | card min 0.555 med 0.868; card flight k / master flight k min 1.009
+  wing    (64): k_flight/k_true master min 1.000 med 1.000 | card min 0.688 med 1.000; card flight k / master flight k min 1.251
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/edits/utility_2026-11.mountain.json (utility_2026-11.mountain.json): members with kFl on the card 411 of 447 (by mat/cls: carbon/fus 109, carbon/wing 64, carbon/tail 223, carbon/gear 15); glass members 0
+  substeps flight master 109 | card 132;  substepsTrue master - (= flight) | card 146
+  fus     (141): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (223): k_flight/k_true master min 1.000 med 1.000 | card min 0.886 med 1.000; card flight k / master flight k min 1.610
+  wing    (64): k_flight/k_true master min 1.000 med 1.000 | card min 0.819 med 1.000; card flight k / master flight k min 1.489
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/edits/utility_2026-11.retro.json (utility_2026-11.retro.json): members with kFl on the card 411 of 447 (by mat/cls: carbon/fus 109, carbon/wing 64, carbon/tail 223, carbon/gear 15); glass members 0
+  substeps flight master 109 | card 132;  substepsTrue master - (= flight) | card 146
+  fus     (141): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (223): k_flight/k_true master min 1.000 med 1.000 | card min 0.886 med 1.000; card flight k / master flight k min 1.610
+  wing    (64): k_flight/k_true master min 1.000 med 1.000 | card min 0.819 med 1.000; card flight k / master flight k min 1.489
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/edits/utv_2026-11.edits.json (utv_2026-11.edits.json): members with kFl on the card 619 of 651 (by mat/cls: carbon/fus 199, carbon/wing 154, carbon/tail 247, carbon/gear 19); glass members 0
+  substeps flight master 200 | card 400;  substepsTrue master - (= flight) | card - (= flight)
+  fus     (231): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (19): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (247): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.818
+  wing    (154): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.818
+
+builds/lists/official_planes.json (official_planes.json): members with kFl on the card 411 of 447 (by mat/cls: carbon/fus 109, carbon/wing 64, carbon/tail 223, carbon/gear 15); glass members 0
+  substeps flight master 109 | card 132;  substepsTrue master - (= flight) | card 146
+  fus     (141): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (223): k_flight/k_true master min 1.000 med 1.000 | card min 0.886 med 1.000; card flight k / master flight k min 1.610
+  wing    (64): k_flight/k_true master min 1.000 med 1.000 | card min 0.819 med 1.000; card flight k / master flight k min 1.489
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/lists/plane_lists.json (plane_lists.json): members with kFl on the card 411 of 447 (by mat/cls: carbon/fus 109, carbon/wing 64, carbon/tail 223, carbon/gear 15); glass members 0
+  substeps flight master 109 | card 132;  substepsTrue master - (= flight) | card 146
+  fus     (141): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (223): k_flight/k_true master min 1.000 med 1.000 | card min 0.886 med 1.000; card flight k / master flight k min 1.610
+  wing    (64): k_flight/k_true master min 1.000 med 1.000 | card min 0.819 med 1.000; card flight k / master flight k min 1.489
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/lists/vehicles.json (vehicles.json): members with kFl on the card 411 of 447 (by mat/cls: carbon/fus 109, carbon/wing 64, carbon/tail 223, carbon/gear 15); glass members 0
+  substeps flight master 109 | card 132;  substepsTrue master - (= flight) | card 146
+  fus     (141): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (223): k_flight/k_true master min 1.000 med 1.000 | card min 0.886 med 1.000; card flight k / master flight k min 1.610
+  wing    (64): k_flight/k_true master min 1.000 med 1.000 | card min 0.819 med 1.000; card flight k / master flight k min 1.489
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/player/garage_touring_prototype_2026-12-04.json (garage_touring_prototype_2026-12-04.json): members with kFl on the card 0 of 470 (by mat/cls: none); glass members 434
+  substeps flight master 120 | card 120;  substepsTrue master 189 | card 189
+  fus     (141): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  tail    (156): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  wing    (154): k_flight/k_true master min 0.404 med 1.000 | card min 0.404 med 1.000; card flight k / master flight k min 1.000
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/player/pipistrel_starter_2026-12-04.json (pipistrel_starter_2026-12-04.json): members with kFl on the card 0 of 495 (by mat/cls: none); glass members 468
+  substeps flight master 120 | card 120;  substepsTrue master 189 | card 189
+  fus     (132): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  tail    (156): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  wing    (188): k_flight/k_true master min 0.406 med 0.984 | card min 0.406 med 0.984; card flight k / master flight k min 1.000
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+builds/player/risen_2026-12-04.json (risen_2026-12-04.json): members with kFl on the card 322 of 345 (by mat/cls: carbon/fus 117, carbon/wing 190, carbon/gear 15); glass members 0
+  substeps flight master 160 | card 339;  substepsTrue master 200 | card 400
+  fus     (140): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  wing    (190): k_flight/k_true master min 0.251 med 0.831 | card min 0.619 med 1.000; card flight k / master flight k min 1.818
+
+tools/fixtures/test_copies/carbon_cub_ss_pod.json (Carbon Cub SS with the belly pod): members with kFl on the card 0 of 417 (by mat/cls: none); glass members 6
+  substeps flight master 107 | card 107;  substepsTrue master - (= flight) | card - (= flight)
+  fus     (132): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (37): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  tail    (180): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  wing    (64): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json (cessnaMetal + belly pod): members with kFl on the card 0 of 474 (by mat/cls: none); glass members 6
+  substeps flight master 120 | card 120;  substepsTrue master 200 | card 200
+  fus     (141): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (37): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  tail    (156): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  wing    (136): k_flight/k_true master min 0.281 med 1.000 | card min 0.281 med 1.000; card flight k / master flight k min 1.000
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+tools/fixtures/test_copies/composite_jodel_2026-10-07.json (JodelGlass): members with kFl on the card 0 of 502 (by mat/cls: none); glass members 466
+  substeps flight master 134 | card 134;  substepsTrue master 199 | card 199
+  fus     (141): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  tail    (156): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  wing    (186): k_flight/k_true master min 0.454 med 1.000 | card min 0.454 med 1.000; card flight k / master flight k min 1.000
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+tools/fixtures/test_copies/mosquito.json (mosquito): members with kFl on the card 454 of 481 (by mat/cls: carbon/fus 109, carbon/wing 150, carbon/tail 180, carbon/gear 15); glass members 0
+  substeps flight master 166 | card 338;  substepsTrue master 200 | card 400
+  fus     (132): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (180): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.818
+  wing    (150): k_flight/k_true master min 0.251 med 0.829 | card min 0.573 med 1.000; card flight k / master flight k min 1.818
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+tools/fixtures/test_copies/mosquito_1.json (mosquito): members with kFl on the card 454 of 481 (by mat/cls: carbon/fus 109, carbon/wing 150, carbon/tail 180, carbon/gear 15); glass members 0
+  substeps flight master 166 | card 338;  substepsTrue master 200 | card 400
+  fus     (132): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (180): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.818
+  wing    (150): k_flight/k_true master min 0.251 med 0.830 | card min 0.573 med 1.000; card flight k / master flight k min 1.818
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+tools/fixtures/test_copies/mosquito_2.json (mosquito): members with kFl on the card 458 of 485 (by mat/cls: carbon/fus 109, carbon/wing 154, carbon/tail 180, carbon/gear 15); glass members 0
+  substeps flight master 187 | card 283;  substepsTrue master 200 | card 387
+  fus     (132): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (180): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.818
+  wing    (154): k_flight/k_true master min 0.425 med 1.000 | card min 0.536 med 1.000; card flight k / master flight k min 1.818
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+tools/fixtures/test_copies/mosquito_3.json (mosquito): members with kFl on the card 494 of 521 (by mat/cls: carbon/fus 109, carbon/wing 190, carbon/tail 180, carbon/gear 15); glass members 0
+  substeps flight master 163 | card 272;  substepsTrue master 200 | card 374
+  fus     (132): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  tail    (180): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.818
+  wing    (190): k_flight/k_true master min 0.345 med 1.000 | card min 0.529 med 1.000; card flight k / master flight k min 1.818
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+tools/fixtures/test_copies/ruckus_struts_2026-11-10.json (Ruckus (round struts, jury)): members with kFl on the card 180 of 407 (by mat/cls: carbon/tail 180); glass members 0
+  substeps flight master 83 | card 104;  substepsTrue master - (= flight) | card - (= flight)
+  fus     (132): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (15): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  tail    (180): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.818
+  wing    (76): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+tools/fixtures/test_copies/superpetrel_V0.json (superpetrel_V0.json): members with kFl on the card 792 of 821 (by mat/cls: carbon/fus 109, carbon/wing 372, carbon/tail 175, carbon/gear 136); glass members 0
+  substeps flight master 200 | card 280;  substepsTrue master - (= flight) | card 400
+  cabane  (8): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  fus     (120): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (136): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  interplane (6): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  tail    (175): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.818
+  wing    (372): k_flight/k_true master min 1.000 med 1.000 | card min 0.138 med 0.909; card flight k / master flight k min 0.250 <-- UNDER 1.00
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+tools/fixtures/test_copies/superpetrel_V4_1.json (superpetrel_V4_1.json): members with kFl on the card 785 of 845 (by mat/cls: carbon/fus 109, carbon/wing 336, carbon/tail 189, carbon/gear 151); glass members 0
+  substeps flight master 200 | card 283;  substepsTrue master - (= flight) | card 400
+  cabane  (35): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  fus     (124): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  gear    (151): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.817
+  interplane (6): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+  tail    (189): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.818
+  wing    (336): k_flight/k_true master min 1.000 med 1.000 | card min 0.138 med 1.000; card flight k / master flight k min 0.250 <-- UNDER 1.00
+  wire    (4): k_flight/k_true master min 1.000 med 1.000 | card min 1.000 med 1.000; card flight k / master flight k min 1.000
+
+selected 38 of 124 files (card frames with kFl or glass members)
+FLAGS: 
+  builds/archaeopteryx_2026-11-10.json: flight substeps rise 200 -> 400
+  builds/archaeopteryx_2026-11-10.json: card flight substeps 400 > 200 (the true step in the flight)
+  builds/candidates/index.json: flight substeps rise 109 -> 132
+  builds/candidates/mosquito.json: flight substeps rise 166 -> 338
+  builds/candidates/mosquito.json: card flight substeps 338 > 200 (the true step in the flight)
+  builds/candidates/ruckus_2026-11-09.json: flight substeps rise 85 -> 114
+  builds/candidates/sailPlane.json: flight substeps rise 132 -> 178
+  builds/candidates/superpetrel_V4_2.json: flight substeps rise 200 -> 316
+  builds/candidates/superpetrel_V4_2.json: card flight substeps 316 > 200 (the true step in the flight)
+  builds/edits/buggy_2026-11.edits.json: flight substeps rise 112 -> 136
+  builds/edits/carbon_cub_ss.edits.json: flight substeps rise 93 -> 104
+  builds/edits/cub_chord160.edits.json: flight substeps rise 109 -> 132
+  builds/edits/jodel_geo.edits.json: flight substeps rise 120 -> 125
+  builds/edits/pa18_floats_chord160.edits.json: flight substeps rise 109 -> 132
+  builds/edits/ruckus_2026-11-09.edits.json: flight substeps rise 120 -> 139
+  builds/edits/ruckus_std_2026-11-09.edits.json: flight substeps rise 120 -> 124
+  builds/edits/ruckus_struts_2026-11-10.edits.json: flight substeps rise 120 -> 132
+  builds/edits/superpetrel_V4_2.edits.json: flight substeps rise 126 -> 140
+  builds/edits/utility_2026-11.mountain.json: flight substeps rise 109 -> 132
+  builds/edits/utility_2026-11.retro.json: flight substeps rise 109 -> 132
+  builds/edits/utv_2026-11.edits.json: flight substeps rise 200 -> 400
+  builds/edits/utv_2026-11.edits.json: card flight substeps 400 > 200 (the true step in the flight)
+  builds/lists/official_planes.json: flight substeps rise 109 -> 132
+  builds/lists/plane_lists.json: flight substeps rise 109 -> 132
+  builds/lists/vehicles.json: flight substeps rise 109 -> 132
+  builds/player/risen_2026-12-04.json: flight substeps rise 160 -> 339
+  builds/player/risen_2026-12-04.json: card flight substeps 339 > 200 (the true step in the flight)
+  tools/fixtures/test_copies/mosquito.json: flight substeps rise 166 -> 338
+  tools/fixtures/test_copies/mosquito.json: card flight substeps 338 > 200 (the true step in the flight)
+  tools/fixtures/test_copies/mosquito_1.json: flight substeps rise 166 -> 338
+  tools/fixtures/test_copies/mosquito_1.json: card flight substeps 338 > 200 (the true step in the flight)
+  tools/fixtures/test_copies/mosquito_2.json: flight substeps rise 187 -> 283
+  tools/fixtures/test_copies/mosquito_2.json: card flight substeps 283 > 200 (the true step in the flight)
+  tools/fixtures/test_copies/mosquito_3.json: flight substeps rise 163 -> 272
+  tools/fixtures/test_copies/mosquito_3.json: card flight substeps 272 > 200 (the true step in the flight)
+  tools/fixtures/test_copies/ruckus_struts_2026-11-10.json: flight substeps rise 83 -> 104
+  tools/fixtures/test_copies/superpetrel_V0.json: flight substeps rise 200 -> 280
+  tools/fixtures/test_copies/superpetrel_V0.json: card flight substeps 280 > 200 (the true step in the flight)
+  tools/fixtures/test_copies/superpetrel_V4_1.json: flight substeps rise 200 -> 283
+  tools/fixtures/test_copies/superpetrel_V4_1.json: card flight substeps 283 > 200 (the true step in the flight)
+load errors on the card: none
+load errors on master: none
