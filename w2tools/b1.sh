@@ -14,7 +14,7 @@ echo "$L" > $O/lines.txt
 ( cd $W && echo "===== BUILD $(date -u +%FT%TZ): node flyDiy/tools/build.js" && $S/cap.sh 1800 "node flyDiy/tools/build.js"; echo "===== EXIT $? $(date -u +%FT%TZ)" ) > $O/build.log 2>&1; echo "build: $(tail -1 $O/build.log)" >> $O/meta.txt
 TT="$ID ($FROM): ref $REF ($BR), built here first (not committed); one line from the repo root (lines.txt)"
 if ! tail -1 $O/build.log | grep -q 'EXIT 0 '; then python3 $S/gsum.py $O $O/lines.txt "$TT" "STOPPED $ID: the build failed (build.log); no gate run" >/dev/null; $S/push3.sh $ID $OUT $REF $O " (build failed) FAIL" >/dev/null 2>&1; echo "STOPPED $ID build"; echo "END $ID $(date -u +%T)"; exit 4; fi
-F=$O/L01.log; k0=$(oc); ( cd $W && echo "===== LINE 1/1 $(date -u +%FT%TZ): $L" && $S/cap.sh 14400 "$L"; echo "===== EXIT $? $(date -u +%FT%TZ)" ) > $F 2>&1; echo "memory kills during the line: $(( $(oc) - k0 ))" >> $O/meta.txt
+F=$O/L01.log; k0=$(oc); ( cd $W && echo "===== LINE 1/1 $(date -u +%FT%TZ): $L" && $S/cap.sh ${B1CAP:-14400} "$L"; echo "===== EXIT $? $(date -u +%FT%TZ)" ) > $F 2>&1; echo "memory kills during the line: $(( $(oc) - k0 ))" >> $O/meta.txt
 for g in $(echo $GL | tr , ' '); do s=$(awk -v h="=== $g ===" '$0==h{f=1;next} /^=== [^ ]+ ===$/{f=0} f' $F)
   if ! grep -qE "^GATE $g: " $F || echo "$s" | grep -qiE 'exit null|SIGKILL|signal|out of memory|heap limit'; then
   ( cd $W && echo "===== ALONE AGAIN $(date -u +%FT%TZ): $P --jobs=1 --verbose --only=$g" && $S/cap.sh 14400 "$P --jobs=1 --verbose --only=$g"; echo "===== EXIT $? $(date -u +%FT%TZ)" ) > $O/L01_rerun_$g.log 2>&1; fi; done
