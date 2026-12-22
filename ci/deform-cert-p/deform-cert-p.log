@@ -182,3 +182,7 @@ core tools/flight_core.js PHYSICS_V 11 GEN_CERT_V 8, 135 builds
 42 (Test copy: Super Petrel V0): unsolved 2 (rudRA,rudLA), held 179, over 1e6 N 0/821, largest 190 kN, 101.5 s
 31 (Test copy: flydiy-build 3): unsolved 0, held 0, over 1e6 N 0/614, largest 33 kN, 33.9 s
 57 (PC-6 Turbo Porter): unsolved 0, held 0, over 1e6 N 0/517, largest 96 kN, 32.0 s
+58 (PC-6 on Wiplines): unsolved 0, held 0, over 1e6 N 0/617, largest 118 kN, 50.3 s
+91 (Test copy: 172R on Wipline 2350, land prop (retiring with c172rf)): unsolved 0, held 0, over 1e6 N 0/558, largest 134 kN, 37.9 s
+62 (Test copy: bench fixture): unsolved 0, held 0, over 1e6 N 0/404, largest 18 kN, 15.8 s
+64 (Test copy: C172 on Wipline 2350, Sep (retiring: to list:4 in ONE-CESSNA)): unsolved 0, held 0, over 1e6 N 0/543, largest 226 kN, 33.1 s
