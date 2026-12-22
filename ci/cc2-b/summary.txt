@@ -1,4 +1,4 @@
-cc2-b: batch 5/5 in 13:16:13
+FAIL  PASS 11 / FAIL 1 / NO VERDICT 0
 cc2-b (A0 Integration): ref fbc5082efd754eb94a2019ad791cbc16f6343f0b (claude/card-contract-1), built here first (not committed); 5 batches from the repo root (lines.txt)
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason), then once more alone --jobs=1 with the same runner
 
