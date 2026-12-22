@@ -4511,6 +4511,12 @@ function cageBodyZones(S) {
   const MIR = !!(S.config && S.config.mirror);
   const zWs = zOf('wsFront');
   if (zWs != null) push('nose', zWs);
+  // WS-006 (the user's register: "on cut/open fuselages such as the Tiger Moth, the front section is distinct from the
+  // nose. Make it selectable like the nose"): THE ROUND BODY'S FRONT SECTION (G3510: no windscreen fold, so no wsFront
+  // and no nose zone) - the cockpit ring 'ring' forward to the face: the forward decking, the windscreen pair, the cone.
+  // It answered 'cabin', so a click on the Tiger Moth's decking selected the Cabin. Its own zone now, owned by the
+  // Front section part (_cage_parts.js). The mesh is untouched: zones are stations for the pick and the highlight
+  else if (R.aero && !MIR) { const zR = zOf('ring'); if (zR != null) push('front', zR); }
   if (MIR) {
     // THE MIRRORED POD (G18 S2). The ring table STOPS at the arceau: the aft
     // half is the front half reflected about it, so the aft zones are the
@@ -9744,10 +9750,10 @@ function cageRefRide(P, k, v) {
   if (CAGE_REF_ROWS.indexOf(k) < 0 || P[k] == null || v == null || !isFinite(+v) || !isFinite(+P[k])) { P[k] = v; return P; }
   let F0 = null, F1 = null;
   try { F0 = cageSpec(Object.assign({}, P)).frames; } catch (e) { F0 = null; }
-  // THE FLOOR UNDER THE KEEL (the Mini-Max, the user's card): a set cabin floor at or below the keel IS the body's
-  // bottom (its floorY -0.498, the template's own, under a keel of -0.415), so the keel row moved nothing until it
-  // passed the floor; such a floor now rides the keel's move. A floor inside the body stands, as before (the seats sit
-  // on it)
+  // THE CHINE UNDER THE KEEL (the Mini-Max, the user's card): floorY is the section's bottom CORNER (the chine, WS-010;
+  // the cabin floor the seats stand on is floorUp). A chine at or below the keel IS the body's bottom (the Mini-Max's
+  // -0.498, the template's own, under a keel of -0.415), so the keel row moved nothing until it passed it; such a
+  // chine now rides the keel's move. A chine above the keel is the section's own shape and stands, as before
   if (k === 'keelY' && P.floorY != null && isFinite(+P.floorY) && +P.floorY <= +P.keelY + 1e-9) P.floorY = +P.floorY + (+v - +P.keelY);
   P[k] = v;
   if (!F0) return P;
@@ -10486,7 +10492,12 @@ function cageSpec(P) {
     rim: Math.max(0, +P.openRim || 0),
     screen: Math.round(+P.openScreen || 0) ? {
       h: Math.max(0.03, +P.openScreenH || 0.22),
-      rake: Math.max(0, Math.min(70, +P.openScreenRake || 0)) } : 0,
+      rake: Math.max(0, Math.min(70, +P.openScreenRake || 0)),
+      // WS-035 (the user: more windscreen choices for the open pits): the screen's WIDTH, a share of the opening's own
+      // fore arc centred on the pit (1 = the whole arc, as before: a short aero screen at 0.3-0.5), and its ROUNDED
+      // TOP, the corners swept down (0 = the straight top, as before; 0.9 = nearly a half-disc). Absent = today's
+      w: P.openScreenW != null && isFinite(+P.openScreenW) ? Math.max(0.15, Math.min(1, +P.openScreenW)) : 1,
+      round: Math.max(0, Math.min(0.9, +P.openScreenRound || 0)) } : 0,
   } : 0;
 
   S.cabin = { halfW: P.halfW, roofHalfW: P.roofHalfW, roofY: P.roofY,
@@ -10991,15 +11002,33 @@ function cageOpenings(m, S) {
     for (const run of walk(m.openFore)) {
       if (run.length < 3) continue;
       // the base on the decking ahead of the roll, a hair into the skin
-      const base = run.map(i => { const p = V[i], n = nOf(i);
+      let base = run.map(i => { const p = V[i], n = nOf(i);
         return [p[0] - 0.003 * n[0], p[1] - 0.003 * n[1], p[2] + gap - 0.003 * n[2]]; });
+      // WS-035: the screen's width - the arc trimmed to |x| <= w x its half-span, its ends cut where the arc crosses
+      // (w 1: untouched); then each column's height under the rounded top (round 0: every column sc.h, as before)
+      let xe = 0; for (const b of base) xe = Math.max(xe, Math.abs(b[0]));
+      if (sc.w < 1 && xe > 0) {
+        const lim = sc.w * xe, cut = [];
+        for (let k = 0; k < base.length; k++) {
+          const a = base[k], inA = Math.abs(a[0]) <= lim;
+          if (inA) cut.push(a);
+          const b = base[k + 1]; if (!b) break;
+          const inB = Math.abs(b[0]) <= lim;
+          if (inA !== inB) { const xs = (a[0] + b[0] > 0 ? 1 : -1) * lim, t = (xs - a[0]) / ((b[0] - a[0]) || 1e-12);
+            cut.push([xs, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]); }
+        }
+        if (cut.length < 2) continue;
+        base = cut; xe = lim;
+      }
+      const hh = base.map(b => { if (!sc.round || !(xe > 0)) return sc.h;
+        const u = Math.min(1, Math.abs(b[0]) / xe); return sc.h * (1 - sc.round * (1 - Math.sqrt(Math.max(0, 1 - u * u)))); });
       const sheet = off => {
         const ids = [];
         for (let r = 0; r <= NR; r++) {
           const t = r / NR, row = [];
-          for (const b of base) {
-            V.push([b[0] + up[0] * sc.h * t - out[0] * off, b[1] + up[1] * sc.h * t - out[1] * off,
-                    b[2] + up[2] * sc.h * t - out[2] * off]);
+          for (let k = 0; k < base.length; k++) { const b = base[k], h = hh[k];
+            V.push([b[0] + up[0] * h * t - out[0] * off, b[1] + up[1] * h * t - out[1] * off,
+                    b[2] + up[2] * h * t - out[2] * off]);
             row.push(V.length - 1);
           }
           ids.push(row);

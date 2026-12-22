@@ -2,19 +2,24 @@
 // GATE BUGBATCH - THE EDITOR'S BUG BATCH (EDITOR-WINS 9, the user's list okayed 30 Nov: "let's get going on these 15 ones
 // first"). One named row per WS number, each red on the master before its fix:
 //
+//   WS-006  the round body's front section (cockpit ring to the face) is its own body zone and part, Front section:
+//           a click on the Tiger Moth's forward decking selected the Cabin - five open-pit cards
 //   WS-008  every card that asks for a dash (intDash) draws one - the open-pit cards had none (the Tiger Moth, the
 //           Stearman, the Camel, the roadster: an open pilot pit has no windshield/waistband edge and no dashRim, and
 //           the panel was silently skipped); and the panel stands in the pit the PILOT sits in (a rear-seat pilot's
 //           bay 1 opening, the Tiger Moth's), ahead of the pilot
 //   WS-009  the open pit's front section answers the reference section (the user, the Mini-Max and the Tiger Moth): a
 //           reference row moved in the editor carries every SET frame row by its derived move (cageRefRide), so the
-//           round body's windscreen pair and a fitted cockpit move with the cockpit ring, a floor under the keel
-//           rides the keel (the Mini-Max) - five open-pit cards
+//           round body's windscreen pair and a fitted cockpit move with the cockpit ring, a chine (floorY) under the
+//           keel rides the keel (the Mini-Max) - five open-pit cards
+//   WS-035  the open pits' screens take a width (a share of the fore arc, centred) and a rounded top - five open-pit cards
 //   WS-047  a half-width row reads out the WHOLE width in metres: the Mini-Max's "half width" 0.35 (cage units, one
 //           side) is a 0.52 m cabin, and it read "0.350 ≈ 0.26 m" (the user: "the Mini-Max says 35 cm"); the readout
 //           is checked against the cabin the sheet really draws
+//   WS-489  the opening rows every pit shares (cut, decking, coaming, screens) show for a 4th passenger bay opened
+//           alone - they read the cockpit and bays 1-3 only
 //
-//   node tools/_bugbatch_check.js [--only ws008,ws009,ws047] [--verbose]
+//   node tools/_bugbatch_check.js [--only ws006,ws008,ws009,ws035,ws047,ws489] [--verbose]
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -74,8 +79,8 @@ if (want('ws008')) {
 // so the deviation swallowed the move - every card born from the defaults has a set windscreen bottom, the ringScrBot
 // seed), (b) the round body's front rings (the windscreen pair, the nose's mid ring) and the cockpit's rings move with
 // the cockpit ring 'ring' within 30 % of the step (master, the Tiger Moth's keel -8 cm: the ring -8.0, the windscreen
-// pair -0.7 - a step in the forward decking), (c) the keel row moves the body's bottom (master, the Mini-Max: its set
-// floor -0.498 under its keel -0.415 is the bottom, and a keel -8 cm moved it 1.3 cm)
+// pair -0.7 - a step in the forward decking), (c) the keel row moves the body's bottom (master, the Mini-Max: its chine
+// floorY -0.498 under its keel -0.415 is the bottom, and a keel -8 cm moved it 1.3 cm)
 if (want('ws009')) {
   console.log('WS-009 the open pit\'s front section answers the reference section');
   const CARDS = ['builds/candidates/tigermoth_2026-10.json', 'builds/candidates/stearman_2026-10.json', 'builds/candidates/camel_2026-10.json',
@@ -200,6 +205,96 @@ if (want('ws047')) {
     verdict('WS-047: the Mini-Max reads the cabin it draws', Math.abs(said - drawn) <= 0.08 * drawn,
       'reads ' + R(cage.halfW, 'len', 'half width', FS) + ', the sheet is ' + drawn.toFixed(2) + ' m across its widest waist (it read ' +
       '"≈ ' + (cage.halfW * FS).toFixed(2) + ' m" before)');
+  }
+}
+
+// ---- WS-489: the shared opening rows show for every bay -----------------------------------------------------------
+// the opening rows every pit shares (the cut, the decking ahead / behind, the coaming roll, the screens and their
+// height / rake) read their `when` from the cockpit and bays 1-3 only: a 4th passenger bay opened alone (paxOpen4, the
+// only open pit) kept them all hidden. Through the page's own row table: four bays, bay 4 alone open (screens on) - every
+// shared row shows (master: none); bay 4's switch set without a 4th bay - they stay hidden; the cockpit alone - they show
+if (want('ws489')) {
+  console.log('WS-489 the shared opening rows show for every bay');
+  const SHARED = ['openCut', 'openFore', 'openAft', 'openRim', 'openScreen', 'openScreenH', 'openScreenRake'];
+  const rows = new Map();
+  const walk = a => { if (!Array.isArray(a)) return; if (typeof a[0] === 'string' && SHARED.includes(a[0]) && a.length >= 5) { rows.set(a[0], a); return; } for (const x of a) walk(x); };
+  walk(W.CAGE_PAGE.groupsOverride);
+  const whenOf = r => { const o = r.find((x, i) => i >= 5 && x && typeof x === 'object' && !Array.isArray(x)); return o && o.when; };
+  const base = Object.assign({}, C2.CAGE_PARAMS, W.CAGE_PAGE.defaults, { cpOpen: 0, paxOpen1: 0, paxOpen2: 0, paxOpen3: 0, paxOpen4: 0, openScreen: 1 });
+  const shows = P => SHARED.filter(k => { const w = rows.has(k) && whenOf(rows.get(k)); try { return !w || !!w(P); } catch (e) { return false; } });
+  verdict('WS-489: the page carries the ' + SHARED.length + ' shared opening rows', rows.size === SHARED.length, [...rows.keys()].join(' '));
+  const b4 = shows(Object.assign({}, base, { paxCount: 4, paxOpen4: 1 }));
+  verdict('WS-489: four bays, bay 4 alone open: every shared opening row shows', b4.length === SHARED.length,
+    b4.length + ' of ' + SHARED.length + ' show' + (b4.length < SHARED.length ? ' (hidden: ' + SHARED.filter(k => !b4.includes(k)).join(' ') + ')' : ''));
+  const b3 = shows(Object.assign({}, base, { paxCount: 3, paxOpen4: 1 }));
+  verdict('WS-489: bay 4\'s switch without a 4th bay opens nothing: the rows stay hidden', b3.length === 0, b3.length + ' show');
+  const cp = shows(Object.assign({}, base, { cpOpen: 1 }));
+  verdict('WS-489: the cockpit alone open: every shared row shows, as before', cp.length === SHARED.length, cp.length + ' of ' + SHARED.length);
+}
+
+// ---- WS-006: the round body's front section is a part of its own -------------------------------------------------
+// the five open-pit cards: the body zones (the pick's and the highlight's station table) carry a 'front' zone from the
+// cockpit ring forward (master: none - the round body has no windscreen fold, so no nose zone, and a click on the
+// forward decking answered 'cabin'); a station on the decking, half-way from the cockpit ring to the windscreen pair,
+// resolves to it; the part that owns the zone is shown on the card and claims the round body's front rows, which the
+// Nose no longer carries
+if (want('ws006')) {
+  console.log('WS-006 the round body\'s front section is a part of its own');
+  const PT = require('./_cage_parts.js');
+  const CARDS = ['builds/candidates/tigermoth_2026-10.json', 'builds/candidates/stearman_2026-10.json', 'builds/candidates/camel_2026-10.json',
+    'builds/candidates/roadster_2026-11.json', 'builds/player/minimax_2026-12-04.json'];
+  const ROWS = ['aeroWsLen', 'aeroLen', 'aeroTipW', 'aeroTipH', 'aeroDroop', 'aeroRound'];
+  const ownerKey = PT.zoneOwner && PT.zoneOwner.front, owner = ownerKey && PT.partByKey[ownerKey];
+  const claims = p => { const s = new Set(); for (const g of (p && p.groups) || []) for (const k of g[1]) s.add(k); return s; };
+  const own = claims(owner), nose = claims(PT.partByKey.nose);
+  verdict('WS-006: a part owns the \'front\' zone and claims the round body\'s front rows (the Nose does not)',
+    !!owner && ROWS.every(k => own.has(k)) && !ROWS.some(k => nose.has(k)),
+    owner ? owner.key + ' "' + owner.name + '": ' + ROWS.filter(k => own.has(k)).length + ' of ' + ROWS.length + ' rows; the Nose keeps ' + ROWS.filter(k => nose.has(k)).length
+          : 'no part claims a front zone (master: the Nose carries the rows under a sub-head)');
+  for (const rel of CARDS) {
+    const key = path.basename(rel, '.json'), cage = C2.cageFromSpec(specOfFile(rel)), S = C2.cageSpec(Object.assign({}, cage));
+    const Z = C2.cageBodyZones(S), R = C2.cageResolve(S);
+    const zOf = n => { const r = R.rings.find(x => x.name === n); return r && r.lv && r.lv.waist ? r.lv.waist.z : null; };
+    const zDeck = (zOf('ring') + zOf('aeroWsA')) / 2, hit = C2.cageZoneAt(Z, zDeck);
+    let shown = false; try { shown = !!owner && (!owner.when || !!owner.when(cage)); } catch (e) {}
+    verdict('WS-006: ' + key + ': a click on the forward decking selects the Front section', hit === 'front' && shown,
+      'the decking at z ' + zDeck.toFixed(2) + ' answers ' + hit + ' (zones ' + Z.map(q => q.key).join(' ') + ')' + (owner && !shown ? '; the part is hidden on this card' : ''));
+  }
+}
+
+// ---- WS-035: more windscreen choices for the open pits -----------------------------------------------------------
+// the screens on the decking ahead of each opening (G3511) had a height and a rake only. Two rows join them: the
+// screen's WIDTH (a share of the pit's fore arc, centred: a short aero screen) and its ROUNDED TOP (the corners swept
+// down). On the five open-pit cards (screens on): the page carries both rows; width 0.4 draws screens about 0.4 of the
+// full arc's span; rounding 0.8 draws the ends lower than the middle; both absent draw what the card draws today (the
+// battery's card gates hold the bits)
+if (want('ws035')) {
+  console.log('WS-035 more windscreen choices for the open pits');
+  const rowsHave = new Set(); const walk = a => { if (!Array.isArray(a)) return; if (typeof a[0] === 'string' && a.length >= 5 && typeof a[2] === 'number') { rowsHave.add(a[0]); return; } for (const x of a) walk(x); };
+  walk(W.CAGE_PAGE.groupsOverride);
+  verdict('WS-035: the page carries the screen width and top rounding rows', rowsHave.has('openScreenW') && rowsHave.has('openScreenRound'),
+    ['openScreenW', 'openScreenRound'].map(k => k + (rowsHave.has(k) ? ' yes' : ' no')).join(', '));
+  const CARDS = ['builds/candidates/tigermoth_2026-10.json', 'builds/candidates/stearman_2026-10.json', 'builds/candidates/camel_2026-10.json',
+    'builds/candidates/roadster_2026-11.json', 'builds/player/minimax_2026-12-04.json'];
+  const screens = P => { const sh = C2.cageSheet(P).mesh, pts = new Map();
+    for (const f of sh.F) if (f.m === 'windshield' && f.att) for (const i of f.v) pts.set(i, sh.V[i]);
+    return [...pts.values()]; };
+  for (const rel of CARDS) {
+    const key = path.basename(rel, '.json'), cage = Object.assign(C2.cageFromSpec(specOfFile(rel)), { openScreen: 1 });
+    const p0 = screens(cage);
+    if (!p0.length) { verdict('WS-035: ' + key + ' draws its screens', false, 'no screen faces'); continue; }
+    const span = pts => Math.max(...pts.map(p => Math.abs(p[0])));
+    const pW = screens(Object.assign({}, cage, { openScreenW: 0.4 }));
+    const r = pW.length ? span(pW) / span(p0) : 0;
+    verdict('WS-035: ' + key + ': screen width 0.4 draws a screen 0.4 of the arc\'s span', pW.length > 0 && Math.abs(r - 0.4) < 0.06,
+      'span ' + span(p0).toFixed(3) + ' -> ' + (pW.length ? span(pW).toFixed(3) : '-') + ' (x' + r.toFixed(2) + ')');
+    // the top line: the highest point near the ends against the highest near the middle (above each pit's base)
+    const pR = screens(Object.assign({}, cage, { openScreenRound: 0.8 })), s0 = span(p0);
+    const topRise = (pts, inner) => { const sel = pts.filter(p => inner ? Math.abs(p[0]) < 0.2 * s0 : Math.abs(p[0]) > 0.9 * s0);
+      return sel.length ? Math.max(...sel.map(p => p[1])) : NaN; };
+    const d0 = topRise(p0, true) - topRise(p0, false), dR = topRise(pR, true) - topRise(pR, false);
+    verdict('WS-035: ' + key + ': top rounding 0.8 sweeps the screen\'s ends down', isFinite(dR) && dR > d0 + 0.05,
+      'middle-over-ends ' + (isFinite(d0) ? d0.toFixed(3) : '-') + ' -> ' + (isFinite(dR) ? dR.toFixed(3) : '-'));
   }
 }
 

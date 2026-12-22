@@ -332,15 +332,29 @@ const CAGE_PARTS = [
       // 2026-09-03, it was the strangest row in the audit: a cage shape control
       // sitting in a layer that can be switched off.
       ['front', ['noseFinish', 'cowlLoops', 'cowlEase', 'cowlEaseBot', 'cowlBulge', 'noseDome']],
-      // G3510: the round body's front — its forward section and the cone to
-      // the engine face (or the point), the rows G19 wrote
-      ['round body front', ['aeroWsLen', 'aeroLen', 'aeroTipW', 'aeroTipH', 'aeroDroop', 'aeroRound']],
+      // (WS-006: the round body's front rows are the Front section's own part since 22 Dec, below)
       // THE COWL LOOPS' OWN WIDTHS (the nose ring pair's deck lift and bottom
       // became the nose FRAME's rows, T2.1; the loops are not frames)
       ['cowl loops', ['ringCowl1W', 'ringCowl2W']],
       // T2.3 (134): the nose joint band (the nose frame's band) can be hidden
       ['joint', ['noseJointOn']],
       ['pillar', ['pfW'], EXPERT],
+    ] },
+
+  // WS-006 (the user's register: "on cut/open fuselages such as the Tiger Moth, the front section is distinct from the
+  // nose. Make it selectable like the nose"): THE ROUND BODY'S FRONT SECTION, its own part - the cockpit ring forward to
+  // the face (cageBodyZones 'front'). It had no zone (the round body has no windscreen fold, so no nose zone either): a
+  // click on the Tiger Moth's forward decking selected the Cabin, and its rows sat in the Nose's column under a sub-head.
+  // The rows are the ones G19 / G3510 wrote (the forward section's length, the cone's length, its tip width and height,
+  // the droop, the bottom roundness), moved here whole: keys and values untouched, a saved build is the same build.
+  // Shown on a round body only (aeroNose, the Fuselage's roundness row)
+  { key: 'front', name: 'Front section', parent: 'fuselage', layer: 'cage',
+    when: P => +P.aeroNose > 0,
+    sections: [],
+    zone: 'front',
+    place: { len: 'aeroWsLen', at: 'forward of the cockpit' },
+    groups: [
+      ['round body front', ['aeroWsLen', 'aeroLen', 'aeroTipW', 'aeroTipH', 'aeroDroop', 'aeroRound']],
     ] },
 
   { key: 'cabin', name: 'Cabin', parent: 'fuselage', layer: 'cage',
@@ -384,7 +398,7 @@ const CAGE_PARTS = [
       // opening shares (the coaming is the window joints' strip, the screens
       // are glazing: their sections stay those parts')
       ['opening', ['cpOpen', 'openCut', 'openFore', 'openAft', 'openRim',
-                   'openScreen', 'openScreenH', 'openScreenRake']],
+                   'openScreen', 'openScreenH', 'openScreenRake', 'openScreenW', 'openScreenRound']],
     ] },
 
   // the section leaves the design draws under Cabin. Each is a real material
