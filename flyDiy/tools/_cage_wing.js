@@ -1584,9 +1584,34 @@ let STRUT_PIL = null;                 // PILLAR-ANCHORS P4: this build's picked 
 const WF = { NS: 40, NA: 22, NJ: 12, NB: 200, kLE: 0.25, ramp: 0.15, ext: 6.0, sink: 0.0015 };
 // the body's section at station z (metres, cage frame): the drawn sheet cut by the plane, its outline read by rays from
 // the section's centre (the outermost hit an angle), the +x half from the keel (k 0) to the crown -> [[x, y], ...]
-function wfSection(mesh, FS, z) {
+// EDIT-LOCAL (22 Dec 2026, the DC-3 on the user's HP: wfSection was ~170 ms of every build that drew the fillet - each
+// of its ~70 sections walked every face of the sheet): THE SHEET'S FACES BUCKETED BY STATION, built once a draw. A face
+// is listed in every bucket its [zmin, zmax] touches, in the sheet's own order; a section walks its bucket - every face
+// that can cross its plane, in the same order - so the outline is the full walk's to the last bit. A face with a corner
+// that is not a finite number is in every bucket (the walk decides, as before). Off: window.EDITLOCAL_OFF.
+function wfIndex(mesh) {
+  if (typeof window !== 'undefined' && window.EDITLOCAL_OFF) return null;
+  const V = mesh.V, F = mesh.F, lo = [], hi = [];
+  let zMin = Infinity, zMax = -Infinity;
+  for (let i = 0; i < F.length; i++) {
+    const q = F[i] && (F[i].v || F[i]); let a = Infinity, b = -Infinity, ok = !!(q && q.length);
+    if (ok) for (let k = 0; k < q.length; k++) { const p = V[q[k]], z = p && p[2]; if (typeof z !== 'number' || !Number.isFinite(z)) { ok = false; break; } if (z < a) a = z; if (z > b) b = z; }
+    lo.push(ok ? a : NaN); hi.push(ok ? b : NaN);
+    if (ok) { if (a < zMin) zMin = a; if (b > zMax) zMax = b; }
+  }
+  if (!(zMin <= zMax)) return null;
+  const NB = 256, bw = (zMax - zMin) / NB || 1, key = z => Math.min(NB - 1, Math.max(0, Math.floor((z - zMin) / bw)));
+  const BK = Array.from({ length: NB }, () => []), ODD = [];
+  for (let i = 0; i < F.length; i++) {
+    if (Number.isNaN(lo[i])) { ODD.push(F[i]); for (const L of BK) L.push(F[i]); continue; }
+    for (let b = key(lo[i]), e = key(hi[i]); b <= e; b++) BK[b].push(F[i]);
+  }
+  // a plane outside the sheet's extent crosses only the odd faces; a plane that is not a number, every face (the walk's tests)
+  return { at: zc => Number.isNaN(zc) ? F : (zc < zMin || zc > zMax) ? ODD : BK[key(zc)] };
+}
+function wfSection(mesh, FS, z, ix) {
   const V = mesh.V, F = mesh.F, zc = z / FS, segs = [];
-  for (const f of F) {
+  for (const f of (ix ? ix.at(zc) : F)) {
     const q = f.v || f, n = q.length; let p0 = null, done = false;
     for (let k = 0; k < n && !done; k++) {
       const a = V[q[k]], b = V[q[(k + 1) % n]], da = a[2] - zc, db = b[2] - zc;
@@ -1648,9 +1673,10 @@ function wfDraw(P, mesh, FS, W, tag) {
   if (!(R0 > 0) || !mesh || !mesh.V || !mesh.F || !W.overAt || !W.underAt || !W.leAt || !W.teAt || !W.group) return;
   // the root: just outboard of the body at the wing's mid chord
   const probe = W.leAt(0.02) || W.leAt(0.3); if (!probe) return;
+  const IX = wfIndex(mesh);              // EDIT-LOCAL: the sheet's faces by station, for this draw's sections
   let xr = 0.3;
   { const te0 = W.teAt(0.02) || W.teAt(0.3); if (!te0) return;
-    const B = wfSection(mesh, FS, 0.5 * (probe.z + te0.z)), ym = 0.5 * (probe.yTop + probe.yBot);
+    const B = wfSection(mesh, FS, 0.5 * (probe.z + te0.z), IX), ym = 0.5 * (probe.yTop + probe.yBot);
     if (B) { let best = null; for (const q of B) if (best == null || Math.abs(q[1] - ym) < Math.abs(best[1] - ym)) best = q; if (best) xr = Math.max(0.05, best[0]) + 0.04; } }
   const le = W.leAt(xr), te = W.teAt(xr);
   if (!le || !te) return;
@@ -1701,11 +1727,11 @@ function wfDraw(P, mesh, FS, W, tag) {
   // (THE TAIL ENDS WHERE THE BODY LETS IT: walked first at half the radius to find how far aft the body still stands
   //  over the wing's line - a belly that lifts away ends it early - and the radius then runs out exactly there)
   let extU = ext;
-  { for (let i = 1; i <= 24; i++) { const z = zA - ext * i / 24, B = wfSection(mesh, FS, z), L = virt(z, hT), Lb = virt(z, hB);
+  { for (let i = 1; i <= 24; i++) { const z = zA - ext * i / 24, B = wfSection(mesh, FS, z, IX), L = virt(z, hT), Lb = virt(z, hB);
       const ok = B && (wfBall(B, x => L.y0 + L.k * (x - xr), 0.5 * R * (1 - sm(i / 24)) + 0.004, 1) || wfBall(B, x => Lb.y0 + Lb.k * (x - xr), 0.5 * R * (1 - sm(i / 24)) + 0.004, -1));
       if (!ok) { extU = ext * (i - 1) / 24; break; } } }
   if (extU > 0.3 * R) for (let i = 1; i <= WF.NA; i++) { const u = i / WF.NA, z = zA - u * extU; ST.push({ z, r: R * (1 - sm(u)), aft: true, up: virt(z, hT), dn: virt(z, hB) }); }
-  for (const s of ST) s.B = wfSection(mesh, FS, s.z);
+  for (const s of ST) s.B = wfSection(mesh, FS, s.z, IX);
   const pos = [], idx = [];
   const put = row => { if (row.vAt == null) { row.vAt = pos.length / 3; for (const q of row) pos.push(q[0], q[1], q[2]); } return row.vAt; };   // (not `.at`: that is Array's own)
   // (each row's vertices are written once and shared by the strips either side of it: the normals run smooth)

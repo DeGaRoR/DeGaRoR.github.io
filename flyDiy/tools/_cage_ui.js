@@ -3283,6 +3283,18 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
     Number.isInteger(hi) && Number.isInteger(st) && st >= 1 &&
     (hi - lo) / st <= 8;
   let widget = null;                     // the p_<k> element
+  // EDIT-LOCAL (22 Dec 2026, the user on their HP: "wing span, fuel, instruments, retractable wheels, these hurt" - the
+  // DC-3's gear fold 3.0 s in its handler, the retract box the same): A PICK IS A RELEASE. A dropdown's choice, a box
+  // ticked, a stepper's step is one value set once, as a typed value is (PHONE-EDIT-PERF: "typed values take the same
+  // path") - it builds as G1451's release does: the layers whose recorded reads moved and those they feed, the rest kept;
+  // the whole build whenever the release cannot say it is the same (the sheet moved, a pre-chain row, a view switch,
+  // releaseWhy). Until now every pick was a whole build: the sheet, all seventeen layers, the floor. GATE INSTANTPICK
+  // picks the rows and builds the same rows the long way. `CAGE_UI.pickFast = false`: the whole build, as before.
+  const pick = v => {
+    if (window.CAGE_UI && window.CAGE_UI.pickFast === false) { oninput(v); return; }
+    GE.key = k; geBegin(); RELEASE = true;
+    try { oninput(v); } finally { RELEASE = false; geEnd('pick', k); }
+  };
   if (names && !isTwoNames) {            // ---- dropdown ----
     meta.kind = 'select';
     const sel = document.createElement('select');
@@ -3312,7 +3324,7 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
       `${(shown && shown[i]) || names[i]}</option>`)
       .join('');
     d.appendChild(sel);
-    sel.onchange = e => oninput(+e.target.value);
+    sel.onchange = e => pick(+e.target.value);
     widget = meta.el = sel;
   } else if (isCheck) {                  // ---- checkbox ----
     meta.kind = 'check';
@@ -3330,7 +3342,7 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
     }
     cb.onchange = () => {
       if (vs) vs.textContent = names[cb.checked ? 1 : 0];
-      oninput(cb.checked ? 1 : 0);
+      pick(cb.checked ? 1 : 0);
     };
     widget = meta.el = cb; meta.vs = vs;
   } else if (isStep) {                   // ---- stepper ----
@@ -3348,7 +3360,7 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
     const put = v => {
       v = Math.max(lo, Math.min(hi, v));
       inp.value = String(v);
-      oninput(v);
+      pick(v);
     };
     bm.onclick = () => { if (!inp.disabled) put(+inp.value - st); };
     bp.onclick = () => { if (!inp.disabled) put(+inp.value + st); };

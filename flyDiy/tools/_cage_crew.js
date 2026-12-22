@@ -2083,9 +2083,24 @@ function floorWalls(mesh, k, yAt, zF, zA) {
   // the bottom of the rim each cast their ray, the innermost wins, and the
   // edge stands FLOOR_MARGIN inside it — a belly curving inward under the
   // sill no longer shows the rim outside the skin
+  // EDIT-LOCAL (22 Dec 2026, the DC-3's gear and tank edits on the user's HP: this ray was 0.2-0.75 s of a 3 s
+  // freeze - every station asked every wall triangle): THE WALLS BUCKETED BY STATION. A triangle is listed in every
+  // 5 cm bucket its [z0, z1] touches, in the list's own order, so a station walks the same triangles the full list
+  // would let through its bounds test, in the same order - the same answer to the last bit. A triangle whose bounds
+  // are not finite numbers is in every bucket (the full test decides, as before). Off: window.EDITLOCAL_OFF.
+  const ZB = 0.05, zKey = z => Math.floor(z / ZB);
+  let zLo = Infinity, zHi = -Infinity;
+  for (const w of wall) if (Number.isFinite(w.z0) && Number.isFinite(w.z1)) { if (w.z0 < zLo) zLo = w.z0; if (w.z1 > zHi) zHi = w.z1; }
+  const useIdx = !(typeof window !== 'undefined' && window.EDITLOCAL_OFF) && zLo <= zHi && (zKey(zHi) - zKey(zLo)) < 20000;
+  const kLo = useIdx ? zKey(zLo) : 0, BK = useIdx ? Array.from({ length: zKey(zHi) - kLo + 1 }, () => []) : null, ODD = [];
+  if (useIdx) for (const w of wall) {
+    if (Number.isFinite(w.z0) && Number.isFinite(w.z1)) { for (let b = zKey(w.z0) - kLo, e = zKey(w.z1) - kLo; b <= e; b++) BK[b].push(w); }
+    else { ODD.push(w); for (const L of BK) L.push(w); }
+  }
+  const wallsAt = zi => { if (!useIdx) return wall; const b = zKey(zi) - kLo; return b >= 0 && b < BK.length ? BK[b] : (Number.isFinite(zi) ? ODD : wall); };
   const rayAt = (yi, zi, sd) => {
     let best = Infinity;
-    for (const w of wall) {
+    for (const w of wallsAt(zi)) {
       if (yi < w.y0 || yi > w.y1 || zi < w.z0 || zi > w.z1) continue;
       const [a, b, c] = w.t;
       const d = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]);

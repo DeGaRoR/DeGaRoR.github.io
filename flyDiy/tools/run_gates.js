@@ -849,6 +849,9 @@ const GATES = [
   // among them (a row that turns the sit: the Cub's tank, the limbs) - _instant_rel_check.js
   // (A0, 23 Nov: 1 405 s alone was the battery's longest chunk - one aeroplane a shard: the DC-3 ~7 min, the Petrel ~13, the Cub ~4)
   { id: 'INSTANTREL', file: '_instant_rel_check.js', tier: 'full', shards: 3, wall: 900 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 12.2 min after reds-17 a core run for a narrow check; the nightly --all runs it
+  // EDIT-LOCAL (22 Dec 2026): A PICK ENDS ON THE PLAIN BUILD'S AEROPLANE - a dropdown, a box, a stepper builds as a release does,
+  // the floor's rays and the fillet's sections walk station buckets; each pick row against the long way with every cache off
+  { id: 'INSTANTPICK', file: '_instant_pick_check.js', tier: 'full', shards: 4, wall: 1500 },
   // PERF-SLIDERS: A DERIVED READ GIVES THE AEROPLANE THE RAW READ GAVE (CAGE_CHAIN.derived: the dash's gear selector asks
   // "do the mains stand off the centreline", the crew layer no longer re-runs on every tick of the gear's station) - per
   // aeroplane and derived row, three walks from the same aeroplane (ON, OFF, OFF: the two OFF name the noise), the scene's
