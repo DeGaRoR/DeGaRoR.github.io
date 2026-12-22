@@ -1,9 +1,9 @@
 # WORKER-6c STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-22T07:05:41Z (UTC)
+- updated: 2026-12-22T07:05:45Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
 - running: a0-rt-fix-3 (A0 Integration (a fork): two sides, no build; ref c4c17a7b0)
-- last progress: 2026-12-22T07:05:41Z a0-rt-fix-3: batch 3 done
+- last progress: 2026-12-22T07:05:45Z a0-rt-fix-3: DONE
 
 ## Queue (in order)
 
