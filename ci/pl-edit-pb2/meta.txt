@@ -7,3 +7,4 @@ S1-fetch: 2026-12-22T20:52:13Z -> 2026-12-22T20:52:29Z exit 0: git fetch -q orig
 S2-head: 2026-12-22T20:52:29Z -> 2026-12-22T20:52:29Z exit 0: test "$(git rev-parse HEAD)" = "8098d3c04d30e6fc43aba53087d6c2fc02dbe787" && echo "HEAD 8098d3c04d30e6fc43aba53087d6c2fc02dbe787, checked" || { echo WRONG HEAD; exit 9; }
 HEAD 8098d3c04d30e6fc43aba53087d6c2fc02dbe787, checked
 G1: 2026-12-22T20:52:37Z -> 2026-12-22T21:00:49Z exit 1: cd flyDiy && node tools/build.js && node --max-old-space-size=8192 tools/_instant_pick_check.js --builds cub --only lightSw,crewOn
+end 2026-12-22T21:00:54Z
