@@ -8,3 +8,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 64 revisions left to test after this (roughly 6 steps)
 [af8116aa9b1c2151f42e7b3d443410fc53933574] train L31b (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 2f0d5dd28
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 32 revisions left to test after this (roughly 5 steps)
+[244c4a7c30ee6b83974aa75467dec300fa154508] train L32c: merge origin/a0/wear-tab-eol
+running 'bash' '/tmp/reds-bis/step.sh'
