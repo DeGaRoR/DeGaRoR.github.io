@@ -2,10 +2,10 @@ job: labend-1
 ref: 0f09fefae09ff688a6a354d7c209c841f08538a6
 HEAD (checked out, detached): 0f09fefae09ff688a6a354d7c209c841f08538a6
 origin/master at start: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
-start UTC: 2026-12-22T03:02:45Z
+start UTC: 2026-12-22T03:35:36Z
 end UTC: (running)
 nproc: 4
 node: v22.24.0
 command (bash -c, cwd = worktree root):
-  echo "### node flyDiy/tools/build.js"; node flyDiy/tools/build.js; echo "### build exit $?"; echo "### cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=LABEND,TESTFIELD,LINEUP,TAXICLEAR,TOUR,ONEWAYLAND,ALTIPORT"; cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=LABEND,TESTFIELD,LINEUP,TAXICLEAR,TOUR,ONEWAYLAND,ALTIPORT; echo "### run_gates exit $?"; echo "### BEFORE table: FLYDIY_CORE=/tmp/before_core.js node tools/_labend_check.js --table (core of a295de805)"; git show a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4:flyDiy/tools/flight_core.js > /tmp/before_core.js && FLYDIY_CORE=/tmp/before_core.js node tools/_labend_check.js --table
+  echo "### (restarted after a container restart at 03:34Z; the first run, cut, is in run1-cut-by-container-restart.log)"; echo "### node flyDiy/tools/build.js"; node flyDiy/tools/build.js; echo "### build exit $?"; echo "### cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=LABEND,TESTFIELD,LINEUP,TAXICLEAR,TOUR,ONEWAYLAND,ALTIPORT"; cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=LABEND,TESTFIELD,LINEUP,TAXICLEAR,TOUR,ONEWAYLAND,ALTIPORT; echo "### run_gates exit $?"; echo "### BEFORE table: FLYDIY_CORE=/tmp/before_core.js node tools/_labend_check.js --table (core of a295de805)"; git show a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4:flyDiy/tools/flight_core.js > /tmp/before_core.js && FLYDIY_CORE=/tmp/before_core.js node tools/_labend_check.js --table
 runner: WORKER-10 (cloud), node only
