@@ -1,0 +1,492 @@
+BUILD_START 2026-12-22T05:25:54Z
+tools/flight_core.js (5241.1 KB), index.html (21238.4 KB), dev.html (153.3 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build e8c76ca65173 (497 named inputs), 2488 ms
+BUILD_EXIT 0 2026-12-22T05:25:57Z
+B1_START 2026-12-22T05:25:57Z
+B1_END exit=1 2026-12-22T06:16:50Z
+B2_START 2026-12-22T06:16:50Z
+
+######## B1 ########
+[run_gates] 0/35 jobs done · running INSTANT 30 s, SKISFLY 30 s
+[run_gates] 0/35 jobs done · running INSTANT 60 s, SKISFLY 60 s
+[run_gates] 0/35 jobs done · running INSTANT 90 s, SKISFLY 90 s
+[run_gates] 0/35 jobs done · running INSTANT 120 s, SKISFLY 120 s
+[run_gates] 0/35 jobs done · running INSTANT 150 s, SKISFLY 150 s
+[run_gates] 0/35 jobs done · running INSTANT 180 s, SKISFLY 180 s
+[run_gates] 0/35 jobs done · running INSTANT 210 s, SKISFLY 210 s
+[run_gates] 0/35 jobs done · running INSTANT 240 s, SKISFLY 240 s
+[run_gates] 0/35 jobs done · running INSTANT 270 s, SKISFLY 270 s
+[run_gates] 0/35 jobs done · running INSTANT 300 s, SKISFLY 300 s
+[run_gates] 0/35 jobs done · running INSTANT 330 s, SKISFLY 330 s
+[run_gates] 0/35 jobs done · running INSTANT 360 s, SKISFLY 360 s
+[run_gates] 0/35 jobs done · running INSTANT 390 s, SKISFLY 390 s
+[run_gates] 0/35 jobs done · running INSTANT 420 s, SKISFLY 420 s
+[run_gates] 0/35 jobs done · running INSTANT 450 s, SKISFLY 450 s
+[run_gates] 0/35 jobs done · running INSTANT 480 s, SKISFLY 480 s
+[run_gates] 1/35 jobs done · running INSTANT 510 s, STOL 21 s
+[run_gates] 1/35 jobs done · running INSTANT 540 s, STOL 51 s
+[run_gates] 1/35 jobs done · running INSTANT 571 s, STOL 81 s
+[run_gates] 1/35 jobs done · running INSTANT 601 s, STOL 111 s
+[run_gates] 1/35 jobs done · running INSTANT 631 s, STOL 141 s
+[run_gates] 1/35 jobs done · running INSTANT 661 s, STOL 171 s
+[run_gates] 1/35 jobs done · running INSTANT 691 s, STOL 201 s
+[run_gates] 1/35 jobs done · running INSTANT 721 s, STOL 231 s
+[run_gates] 1/35 jobs done · running INSTANT 751 s, STOL 261 s
+[run_gates] 1/35 jobs done · running INSTANT 781 s, STOL 291 s
+[run_gates] 1/35 jobs done · running INSTANT 811 s, STOL 321 s
+[run_gates] 1/35 jobs done · running INSTANT 841 s, STOL 351 s
+[run_gates] 1/35 jobs done · running INSTANT 871 s, STOL 381 s
+[run_gates] 1/35 jobs done · running INSTANT 901 s, STOL 411 s
+[run_gates] 1/35 jobs done · running INSTANT 931 s, STOL 441 s
+[run_gates] 1/35 jobs done · running INSTANT 961 s, STOL 471 s
+[run_gates] 1/35 jobs done · running INSTANT 991 s, STOL 501 s
+[run_gates] 1/35 jobs done · running INSTANT 1021 s, STOL 531 s
+[run_gates] 1/35 jobs done · running INSTANT 1051 s, STOL 562 s
+[run_gates] 1/35 jobs done · running INSTANT 1081 s, STOL 592 s
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+[run_gates] 2/35 jobs done · running INSTANT 1111 s, GEN/0 13 s
+[run_gates] 2/35 jobs done · running INSTANT 1141 s, GEN/0 43 s
+[run_gates] 2/35 jobs done · running INSTANT 1171 s, GEN/0 73 s
+[run_gates] 2/35 jobs done · running INSTANT 1201 s, GEN/0 103 s
+[run_gates] 2/35 jobs done · running INSTANT 1231 s, GEN/0 133 s
+[run_gates] 2/35 jobs done · running INSTANT 1261 s, GEN/0 163 s
+[run_gates] 2/35 jobs done · running INSTANT 1291 s, GEN/0 193 s
+[run_gates] 2/35 jobs done · running INSTANT 1321 s, GEN/0 223 s
+[run_gates] 2/35 jobs done · running INSTANT 1351 s, GEN/0 253 s
+[run_gates] 2/35 jobs done · running INSTANT 1381 s, GEN/0 283 s
+[run_gates] 2/35 jobs done · running INSTANT 1411 s, GEN/0 313 s
+[run_gates] 3/35 jobs done · running GEN/0 343 s, GEN/1 24 s
+[run_gates] 3/35 jobs done · running GEN/0 373 s, GEN/1 54 s
+[run_gates] 3/35 jobs done · running GEN/0 403 s, GEN/1 84 s
+[run_gates] 4/35 jobs done · running GEN/1 114 s, GEN/2 0 s
+[run_gates] 4/35 jobs done · running GEN/1 144 s, GEN/2 30 s
+[run_gates] 4/35 jobs done · running GEN/1 174 s, GEN/2 60 s
+[run_gates] 4/35 jobs done · running GEN/1 204 s, GEN/2 90 s
+[run_gates] 4/35 jobs done · running GEN/1 234 s, GEN/2 120 s
+[run_gates] 4/35 jobs done · running GEN/1 264 s, GEN/2 150 s
+[run_gates] 4/35 jobs done · running GEN/1 294 s, GEN/2 180 s
+[run_gates] 4/35 jobs done · running GEN/1 324 s, GEN/2 210 s
+[run_gates] 4/35 jobs done · running GEN/1 354 s, GEN/2 240 s
+[run_gates] 4/35 jobs done · running GEN/1 384 s, GEN/2 270 s
+[run_gates] 4/35 jobs done · running GEN/1 414 s, GEN/2 300 s
+[run_gates] 4/35 jobs done · running GEN/1 444 s, GEN/2 330 s
+[run_gates] 5/35 jobs done · running GEN/2 360 s, GEN/3 1 s
+[run_gates] 5/35 jobs done · running GEN/2 390 s, GEN/3 31 s
+[run_gates] 5/35 jobs done · running GEN/2 420 s, GEN/3 61 s
+[run_gates] 5/35 jobs done · running GEN/2 450 s, GEN/3 91 s
+[run_gates] 6/35 jobs done · running GEN/3 121 s, SAILPLANE 19 s
+[run_gates] 6/35 jobs done · running GEN/3 151 s, SAILPLANE 49 s
+[run_gates] 7/35 jobs done · running GEN/3 181 s, CARDFUZZ 18 s
+[run_gates] 7/35 jobs done · running GEN/3 211 s, CARDFUZZ 48 s
+[run_gates] 7/35 jobs done · running GEN/3 241 s, CARDFUZZ 78 s
+[run_gates] 7/35 jobs done · running GEN/3 271 s, CARDFUZZ 108 s
+[run_gates] 8/35 jobs done · running GEN/3 301 s, SKIS 2 s
+[run_gates] 8/35 jobs done · running GEN/3 331 s, SKIS 32 s
+[run_gates] 8/35 jobs done · running GEN/3 361 s, SKIS 62 s
+[run_gates] 8/35 jobs done · running GEN/3 391 s, SKIS 92 s
+[run_gates] 8/35 jobs done · running GEN/3 421 s, SKIS 122 s
+[run_gates] 8/35 jobs done · running GEN/3 451 s, SKIS 152 s
+[run_gates] 9/35 jobs done · running GEN/3 481 s, CARDCORPUS 16 s
+[run_gates] 9/35 jobs done · running GEN/3 511 s, CARDCORPUS 46 s
+[run_gates] 9/35 jobs done · running GEN/3 541 s, CARDCORPUS 76 s
+[run_gates] 10/35 jobs done · running GEN/3 571 s, UISMOKE 16 s
+=== GEN ===
+--- shard 0/4 (433.3 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 77/77 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 1/4 (473.3 s) ---
+WING (strut-braced, dihedral 3): flap 3.0..3.2 deg | chatter 0.1 deg/s
+QC: 76/76 checks
+GATE GEN: PASS
+--- shard 2/4 (461.9 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+--- shard 3/4 (574.7 s) ---
+PARKED PUSHER (10 s, calm): crept 0.070 m at 0.000 m/s | full throttle to the lift-off: V 24.0 m/s, worst pitch on the wheels 0.0 deg, the heading held within 4.1 deg
+QC: 76/76 checks | the circuit (flown in another shard)
+GATE GEN: PASS
+=== SAILPLANE ===
+  ok   C 170 L in the wings (wingRoot 140, wingPanel 30), dumped in 3.4 min
+  ok   C 30 s at 300 m with the valve open: finite true, the water 170.0 -> 145.0 kg
+GATE SAILPLANE: PASS
+[run_gates] 12/35 jobs done · running UISMOKE 46 s, DESIGNCHECK 16 s
+[run_gates] 12/35 jobs done · running UISMOKE 76 s, DESIGNCHECK 46 s
+[run_gates] 12/35 jobs done · running UISMOKE 106 s, DESIGNCHECK 76 s
+[run_gates] 12/35 jobs done · running UISMOKE 136 s, DESIGNCHECK 106 s
+[run_gates] 12/35 jobs done · running UISMOKE 166 s, DESIGNCHECK 136 s
+[run_gates] 12/35 jobs done · running UISMOKE 196 s, DESIGNCHECK 166 s
+[run_gates] 12/35 jobs done · running UISMOKE 226 s, DESIGNCHECK 196 s
+=== UISMOKE ===
+G1090 the top bar holds one size over 47 texts (29 phase labels): desktop 540 x 143, desktop small 448 x 76, phone screen x 132, phone small screen x 76; the pilot's area 35 px, two lines clamped + the plan line
+ran app block: raf x1997, handlers wired: _ce1002 _ce1008 _ce1015 _ce1019 _ce102 _ce1023 _ce1027 _ce1031 _ce1035 _ce1039 _ce1043 _ce1047 _ce105 _ce1051 _ce1055 _ce1061 _ce1065 _ce1069 _ce1072 _ce1078 _ce108 _ce1081 _ce1082 _ce1083 _ce1086 _ce1096 _ce1097 _ce1101 _ce1104 _ce111 _ce1115 _ce1123 _ce1126 _ce1132 _ce1136 _ce114 _ce1142 _ce1146 _ce1150 _ce1154 _ce1158 _ce1166 _ce1172 _ce1175 _ce1182 _ce1183 _ce1187 _ce1188 _ce1189 _ce1190 _ce1191 _ce1192 _ce1212 _ce1217 _ce1218 _ce1219 _ce1220 _ce1221 _ce1224 _ce1228 _ce1232 _ce1236 _ce124 _ce1240 _ce1244 _ce1248 _ce1252 _ce1256 _ce1260 _ce1265 _ce1266 _ce1267 _ce1270 _ce1274 _ce1278 _ce1282 _ce1289 _ce1292 _ce1297 _ce1298 _ce1300 _ce1301 _ce1302 _ce1305 _ce1309 _ce1313 _ce1317 _ce1323 _ce1330 _ce1334 _ce1338 _ce1342 _ce1346 _ce1350 _ce1354 _ce1358 _ce1362 _ce1366 _ce1370 _ce1376 _ce1380 _ce1384 _ce1387 _ce1393 _ce1396 _ce1397 _ce1398 _ce1401 _ce1411 _ce1412 _ce1416 _ce1419 _ce1427 _ce143 _ce1432 _ce1433 _ce1434 _ce1435 _ce1436 _ce1437 _ce1438 _ce1439 _ce1441 _ce1444 _ce1446 _ce1450 _ce1451 _ce1452 _ce1453 _ce1454 _ce1459 _ce1461 _ce1465 _ce1471 _ce1475 _ce1480 _ce1481 _ce1483 _ce1484 _ce1487 _ce1491 _ce1495 _ce1499 _ce1503 _ce1507 _ce1511 _ce1515 _ce1526 _ce1530 _ce1534 _ce1538 _ce1546 _ce1552 _ce1555 _ce1559 _ce1567 _ce1572 _ce1573 _ce1574 _ce1575 _ce1576 _ce1577 _ce1578 _ce1579 _ce1581 _ce1584 _ce1586 _ce159 _ce1590 _ce1591 _ce1592 _ce1593 _ce1594 _ce1599 _ce1601 _ce1623 _ce1629 _ce1633 _ce164 _ce1641 _ce1644 _ce1655 _ce1659 _ce1663 _ce1671 _ce1674 _ce1685 _ce1689 _ce1693 _ce1701 _ce1704 _ce1708 _ce1719 _ce1723 _ce1727 _ce1735 _ce1738 _ce1742 _ce1753 _ce1761 _ce1762 _ce1765 _ce1774 _ce1782 _ce1785 _ce1789 _ce180 _ce1800 _ce1804 _ce1808 _ce1816 _ce1819 _ce1830 _ce1834 _ce185 _ce201 _ce206 _ce222 _ce227 _ce243 _ce248 _ce264 _ce269 _ce288 _ce307 _ce326 _ce34 _ce345 _ce364 _ce383 _ce39 _ce402 _ce421 _ce444 _ce463 _ce486 _ce497 _ce505 _ce508 _ce514 _ce518 _ce524 _ce528 _ce532 _ce536 _ce540 _ce548 _ce55 _ce554 _ce557 _ce564 _ce565 _ce570 _ce573 _ce578 _ce579 _ce581 _ce582 _ce585 _ce589 _ce593 _ce597 _ce60 _ce603 _ce610 _ce614 _ce618 _ce622 _ce626 _ce630 _ce634 _ce638 _ce642 _ce646 _ce650 _ce656 _ce660 _ce664 _ce667 _ce673 _ce676 _ce677 _ce678 _ce681 _ce691 _ce692 _ce696 _ce699 _ce707 _ce712 _ce713 _ce714 _ce715 _ce716 _ce717 _ce718 _ce719 _ce721 _ce724 _ce726 _ce730 _ce731 _ce732 _ce733 _ce734 _ce739 _ce74 _ce741 _ce75 _ce76 _ce763 _ce769 _ce77 _ce777 _ce778 _ce78 _ce783 _ce786 _ce79 _ce792 _ce797 _ce80 _ce801 _ce805 _ce809 _ce81 _ce813 _ce817 _ce821 _ce825 _ce829 _ce833 _ce837 _ce84 _ce841 _ce845 _ce848 _ce856 _ce859 _ce87 _ce870 _ce878 _ce879 _ce882 _ce891 _ce90 _ce902 _ce910 _ce913 _ce919 _ce923 _ce929 _ce93 _ce933 _ce937 _ce941 _ce945 _ce953 _ce959 _ce96 _ce962 _ce969 _ce970 _ce975 _ce978 _ce983 _ce984 _ce986 _ce987 _ce99 _ce990 _ce994 _ce998 bAP bArrivalHangar bArrivalKeep bBring bEdit bGo bHangar2 bLog bMood bPause bReset bSkin bSkip bWhy edClose flLine mm pfdFold selAc selCond selDest selPersona selPilot tabBench tabDesign
+GATE UISMOKE: PASS
+=== SKIS ===
+  ok   the plume's data (SNOW-MUD owns the plume): def.refs.skis [[92,0.56,2.06,true,"plain"],[93,0.56,2.06,true,"plain"],[94,0.21,0.62,false,"plain"]] in out.skiSink's order; no key without skis
+  ok   the sole slides on GROUND_SKI_MU (the snow rows are GROUND_SOFT's own); no ski row on the mud (no ski belongs there: its selector stays up)
+GATE SKIS: PASS
+=== SKISFLY ===
+  touchdown 1.28 m/s, deepest ski 0.0 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its wheels with the skis up
+GATE SKISFLY: PASS
+[run_gates] 13/35 jobs done · running DESIGNCHECK 226 s, SPECFIX 18 s
+[run_gates] 14/35 jobs done · running SPECFIX 48 s, JOINPARITY 29 s
+[run_gates] 14/35 jobs done · running SPECFIX 78 s, JOINPARITY 59 s
+[run_gates] 14/35 jobs done · running SPECFIX 108 s, JOINPARITY 89 s
+[run_gates] 14/35 jobs done · running SPECFIX 138 s, JOINPARITY 119 s
+[run_gates] 16/35 jobs done · running JOINPARITY 149 s, FLOATSCLASSIC 18 s
+[run_gates] 16/35 jobs done · running JOINPARITY 179 s, FLOATSCLASSIC 48 s
+[run_gates] 18/35 jobs done · running HONESTY 26 s, LIVERYSET 26 s
+[run_gates] 18/35 jobs done · running HONESTY 56 s, LIVERYSET 56 s
+[run_gates] 21/35 jobs done · running HONESTY 86 s, DRAFTING 2 s
+=== GARAGEFIRST ===
+  ok   5d no step ran twice and none was skipped by the join
+  ok   5e the picture's hold is released when the join ends
+GATE GARAGEFIRST: PASS
+[run_gates] 25/35 jobs done · running LIVERYFRAME 9 s, EDBUGS 1 s
+[run_gates] 29/35 jobs done · running LIVERYFRAME 39 s, PRICE 13 s
+=== PLANELISTS ===
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== BUILD ===
+  ok     the clock, the date and the run all ride the save envelope
+
+GATE BUILD: PASS
+=== LIVERYFRAME ===
+  the Super Petrel LS: the old flown frame put the livery up to 18 mm along and 348 mm up from the garage's - this card's side / plan livery MOVES with WS-105
+LIVERYFRAME: 72 ok, 0 failed
+GATE LIVERYFRAME: PASS
+=== LIVERYSET ===
+  selftest remove takes the worn one: red (ok)
+  selftest the door always writes the rows: red (ok)
+GATE LIVERYSET: PASS
+=== EDBUGS ===
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+=== INSTANT ===
+== cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (11.6 s)
+  wgChord      previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (10.3 s)
+  stSpan       previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (9.0 s)
+  s1X          previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (10.8 s)
+  seatH        previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: whole (the crew moved in the drag)  (14.5 s)
+  paxLen       previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (12.5 s)
+  halfW        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311 + spec 4c9820760a5b38c5 vs d98a5f9161094cea  (noise 324)  release: whole (a deformed drag)  (15.6 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19456,0.98089,0,0, ..@78: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19456,0.98089,0,0, ..@78: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1945 ..@92: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1945 ..@92: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19456,0.980 ..@85: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93686,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19456,0.980 ..@85: 0 # 0,0,1,0,0.19456,0.98089,0,0,-0.98089,0.19456,0,0,0,0.93695,0,1 #  # 
+     footwell, crew: short {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.453,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19022:30)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (15.4 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19429,0.98094,0,0, ..@79:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19429,0.98094,0,0, ..@79:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1942 ..@93:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1942 ..@93:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19429,0.980 ..@86:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93608,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19429,0.980 ..@86:  # 0,0,1,0,0.19429,0.98094,0,0,-0.98094,0.19429,0,0,0,0.93602,0,1 #  # 
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.125,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+     -2.157/-0.125/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19022:30)
+   writes, long:
+     -2.157/-0.125/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  DIFFER 311  (noise 324)  release: whole (a deformed drag)  (14.2 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.9363,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93611,0,1 #  # 
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}  long {"xHalf":0.427,"yLip":-2.157,"zTop":-0.127,"zFloor":-0.541}
+   writes, short:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+     -2.157/-0.127/-0.541  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19022:30)
+   writes, long:
+     -2.157/-0.127/-0.541  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  rimW         previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (13.9 s)
+  dashDepth    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (13.6 s)
+  frCabTopW    (no visible slider)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  DIFFER 311  (noise 324)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (14.6 s)
+     @0 short: Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group #  # true # 0 # 0,0,1,0,0.19438,0.98093,0,0, ..@78: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  # 
+     @3 short: Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0.1943 ..@92: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  # 
+     @4 short: Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93629,0,1 #  # 
+     long:  Group # edSeat1 # true # 0 # 0,0,1,0,0.19438,0.980 ..@85: 0 # 0,0,1,0,0.19438,0.98093,0,0,-0.98093,0.19438,0,0,0,0.93644,0,1 #  # 
+     footwell, crew: short {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}  long {"xHalf":0.427,"yLip":-2.125,"zTop":-0.127,"zFloor":-0.544}
+   writes, short:
+     -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < releaseSteps (_cage_ui.js:2520:34) < releaseSteps.next (<anonymous>)
+     -2.161/0.002/-0.412  flownBlock (app.js:3948:16) < buildModel (app.js:3960:5) < setAircraft (app.js:9903:13)
+     -2.125/-0.127/-0.544  republishCrew (_cage_ui.js:5090:30) < Object.republish (_cage_ui.js:5095:3) < applyStand (app.js:19022:30)
+   writes, long:
+     -2.125/-0.127/-0.544  footwellSet (_cage_crew.js:3495:21) < PAGE.post (_cage_crew.js:3543:3) < runLayer (_cage_chain.js:134:23)
+  shoulderT    previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (11.4 s)
+  wall cub: 588 s (boot 310 s; slowest rows halfW 16 s, roofY 15 s, dashBack 15 s)
+  == metal  boot spec fff949ef96fe7078  chain ok, 17 layers
+  wgSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (20.4 s)
+  wgChord      previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (17.0 s)
+  stSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (17.2 s)
+  s1X          previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (19.3 s)
+  seatH        previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: whole (the crew moved in the drag)  (17.9 s)
+  paxLen       previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (19.3 s)
+  halfW        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (22.6 s)
+  roofY        previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (18.4 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 961/961  same  (noise 3)  release: whole (a deformed drag)  (16.5 s)
+  rimW         previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (17.5 s)
+  dashDepth    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (16.6 s)
+  frCabTopW    (no visible slider)
+  dashBack     previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (17.8 s)
+  shoulderT    previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [crew(sheet) panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor kept] sliced [access light energy hinge] in 5 task(s)  (15.3 s)
+  wall metal: 829 s (boot 446 s; slowest rows halfW 23 s, wgSpan 20 s, paxLen 19 s)
+  4 row(s) differ
+GATE INSTANT: FAIL (4 row(s) differ)
+(exit code 1)
+=== DRAFTING ===
+  ok   the key measurements carry the nose wheel and the tail wheel rows
+  ok   a sheet turns by a fractional angle (3 deg: 41.9 px at 10 m, round trip 1.8e-15)
+GATE DRAFTING: PASS
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base 28eb53644)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== DESIGNCHECK ===
+VALIDATED - no FAIL row
+  ok     cub: WARN pitch.sm=0.033(warn) pitch.Vh=0.362 pitch.short=0.66 ctl.elevator=0.166 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.09 roll.clb=-0.038 roll.spiral=15.16(warn) yaw.dutch=0.214 roll.mode=0.08 ctl.aileron=0.265 ctl.rudder=13.6
+           warn pitch.sm: as drawn 0.177, at the worst loading corner (full cabin · reserves) 0.033 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.03 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 15.16 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+  ok     jodel: WARN pitch.sm=0.021(warn) pitch.Vh=0.338 pitch.short=0.7 ctl.elevator=0.269 ctl.flare=1 yaw.Vv=0.032 yaw.cnb=0.115 roll.clb=-0.189 roll.spiral=- yaw.dutch=0.067(warn) roll.mode=0.11 ctl.aileron=0.28 ctl.rudder=16.48
+           warn pitch.sm: as drawn 0.045, at the worst loading corner (solo · reserves) 0.021 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.05 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.dutch: frequency 2.53 rad/s (period 2.48 s), damping 0.067 -> more fin area further aft (yaw damping grows with fin area x arm squared); less dihedral also calms it, at the spiral's expense
+  ok     cessna: PASS pitch.sm=0.281 pitch.Vh=0.593 pitch.short=0.5 ctl.elevator=0.388 ctl.flare=1 yaw.Vv=0.038 yaw.cnb=0.155 roll.clb=-0.075 roll.spiral=- yaw.dutch=0.195 roll.mode=0.1 ctl.aileron=0.196 ctl.rudder=19.22
+  ok     floats: PASS pitch.sm=0.202 pitch.Vh=0.455 pitch.short=0.43 ctl.elevator=0.157 ctl.flare=1 yaw.Vv=0.039 yaw.cnb=0.143 roll.clb=-0.061 roll.spiral=36.09 yaw.dutch=0.182 roll.mode=0.1 ctl.aileron=0.241 ctl.rudder=22.42
+  ok     twinFloats: WARN pitch.sm=0.023(warn) pitch.Vh=0.324 pitch.short=0.78 ctl.elevator=0.148 ctl.flare=1 yaw.Vv=0.019(warn) yaw.cnb=0.054 roll.clb=-0.028 roll.spiral=14.75(warn) yaw.dutch=0.177 roll.mode=0.09 ctl.aileron=0.179 ctl.rudder=13.34
+           warn pitch.sm: as drawn 0.039, at the worst loading corner (solo · reserves) 0.023 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.04 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.Vv: fin area 1.71 m2 on a 2.36 m arm against the wing's 17.7 m2 x 11.8 m span -> the fin is too small or too close: grow it by 0.06 m2, or move it aft by 0.09 m
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 14.75 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+THE USER'S MOSQUITO (the repro builds, joined) - printed
+           mosquito_2: WARN pitch.sm=0.138 pitch.Vh=0.405 pitch.short=0.57 ctl.elevator=0.175 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.071 roll.clb=-0.036 roll.spiral=18.68(warn) yaw.dutch=0.197 roll.mode=0.06 ctl.aileron=0.25 ctl.rudder=15.99
+           mosquito_3: PASS pitch.sm=0.274 pitch.Vh=0.593 pitch.short=0.56 ctl.elevator=0.284 ctl.flare=1 yaw.Vv=0.04 yaw.cnb=0.131 roll.clb=-0.167 roll.spiral=- yaw.dutch=0.174 roll.mode=0.06 ctl.aileron=0.153 ctl.rudder=15.44
+THE USER'S RUFUS (nose-heavy: the elevator runs out before the stall) - ctl.flare catches it
+  ok     rufus: ctl.flare warn (1.1 x Vs; flown 1.16) -> it is nose-heavy for its elevator: the CG 0.15 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+DOCTORED - each defect fails on its own row, with a fix
+  ok     the fin shrunk to 30 %: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 0.58 m2 (moving it aft would take 8 m: the area is what is missing)
+  ok     the fin a sliver (12 %): yaw.Vv fail (0.003) -> the fin is too small or too close: grow it by 0.76 m2 (moving it aft would take 28 m: the area is what is missing)
+  ok     the fin dragged forward to 1.2 m behind the wing: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 1.93 m2 (moving it aft would take 3 m: the area is what is missing)
+  ok     the stab shrunk to 40 %: pitch.Vh fail (0.145) -> grow the stabiliser by 1.07 m2 (moving it aft would take 5 m: the area is what is missing)
+  ok     the tail pulled 1.2 m forward: pitch.sm fail (-0.021) -> move the CG forward by 0.12 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+  ok     no aileron: ctl.aileron fail (0) -> longer or wider ailerons (their span outboard counts most)
+  ok     the wing 0.4 m aft of the CG: ctl.flare fail (1.35) -> it is nose-heavy for its elevator: the CG 0.34 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+  ok     the engine 0.8 m forward: ctl.elevator pass (0.086), ctl.flare warn (1.18 x Vs) -> it is nose-heavy for its elevator: the CG 0.2 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+SWEEPS - the physics points the right way
+  ok     fin area x0.6..1.5 -> yaw stiffness rises: 0.0755 0.0839 0.0902 0.0960 0.1001
+  ok     fin area x0.6..1.5 -> dutch-roll damping (zeta x wn) rises: 0.3935 0.4274 0.4509 0.4702 0.4802
+  ok     fin area x0.6..1.5 -> the spiral root rises (less stable): 0.0438 0.0449 0.0457 0.0465 0.0473
+  ok     dihedral 0..6 deg -> dihedral effect grows (Clb falls): -0.0205 -0.0473 -0.0743 -0.1018 -0.1295
+  ok     dihedral 0..6 deg -> the spiral root falls (more stable): 0.0536 0.0418 0.0299 0.0180 0.0058
+  ok     tail moved -0.6..+0.6 m -> static margin rises: 0.149 0.164 0.177 0.186 0.189
+DATA AND DETERMINISM
+  ok     13 rows, every one with id/group/label/level/limit/why and a fix when not a pass
+  ok     the same build twice: the same check to the bit
+  ok     the bench renders every row (benchDesignHtml)
+THE BOOM - a stressed skin is a shell, a truss a truss
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+  ok     the Cub's tube-and-fabric fuselage stays a truss (no shell)
+THE MARGINS ARE THE GARAGE CG COLOURS
+  ok     cub: pitch.sm warn = the garage CG colour orange (worst corner 0.031, drawn 0.175 green)
+  ok     jodel: pitch.sm warn = the garage CG colour orange (worst corner 0.021, drawn 0.045 orange)
+  ok     cessna: pitch.sm pass = the garage CG colour green (worst corner 0.281, drawn 0.317 green)
+  ok     the Cub row follows GEN_MARGIN_BANDS: the orange edge raised over its margin -> pass becomes warn
+  ok     the pitch.sm row carries no margin number of its own (only GEN_MARGIN_BANDS)
+
+DESIGNCHECK: 31/32 ok, 1 FAIL
+GATE DESIGNCHECK: FAIL
+(exit code 1)
+=== SPECFIX ===
+  (joins: 131.2 s)
+
+GATE SPECFIX: PASS
+=== JOINPARITY ===
+== 1. node's load path against the page's own spec (tools/fixtures/join_parity_page.json) ==
+PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel)
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+PASS Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0
+PASS Jodel            node = page: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 2.22e-16
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+PASS Cessna floats    the float station (the page's CG handshake, declared): x 1.22720 / page 1.22720, y -1.09042 / page -1.09042 (within 5 mm)
+PASS Cessna floats    node = page: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 1.88e-16
+PASS twin floatplane  the float station (the page's CG handshake, declared): x 1.21968 / page 1.21939, y -0.45508 / page -0.45884 (within 5 mm)
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+PASS Super Petrel     node = page: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 9.16e-16
+== 2. the file as written is NOT the game's aeroplane (the pre-G1985 loaders) ==
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+PASS Cub: the nose tank's nodes as written 0.924 m over the firewall's foot, in the game 0.924; 476.14 kg as written (box), 477.30 in the game (deck, the tank 45 L)
+== 3. the chain is a pure function of its inputs ==
+PASS metal Cessna: two fresh computations and the cache agree to the byte
+PASS Cub: two fresh computations and the cache agree to the byte
+== 4. the game's spec saved and opened again (question 4) ==
+PASS Cub              save -> open: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0, engines[0].x -0.8920 carried
+PASS Jodel            save -> open: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 0.00e+0, engines[0].x -0.9855 carried
+PASS metal Cessna     save -> open: n 117/117 nb 495/495 mass 1069.480/1069.480 kg, worst 0.00e+0, engines[0].x -0.6035 carried
+PASS Cessna floats    save -> open: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 0.00e+0, engines[0].x -1.1619 carried
+PASS twin floatplane  save -> open: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0
+PASS Super Petrel     save -> open: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 0.00e+0
+== 5. every loader of a validated build goes through tools/_load_build.js ==
+PASS the legacy list only shrinks: 19 of at most 19, every one still raw (owner Deform)
+PASS the incoming list only shrinks: 5 of at most 5
+  OPEN pod_still.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN pod_trials.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_check.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_fly.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _radialdiv_check.js reads a validated build raw [owner RADIAL-DIVERGE, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+FAIL no tool flies a validated build raw: _cardfuture_check.js, _cardfuzz_check.js, _cardname_check.js
+PASS pilot_trace.js loads saved builds through tools/_load_build.js
+PASS _treecrash_lib.js loads saved builds through tools/_load_build.js
+PASS _tour_lib.js loads saved builds through tools/_load_build.js
+== 6. a battery placed by hand rides the load chain (WS-252) ==
+PASS Super Petrel, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: the rows ride node's load chain (carried {"st":0.45,"y":0.5,"x":0.4})
+PASS Super Petrel, battery placed by hand: billed on the same ring on both paths, node 3 (aft fuselage) / page 3 (aft fuselage), moved from the unplaced build
+PASS Super Petrel, battery placed by hand: node = page: n 184/184 nb 845/845 mass 581.573/581.573 kg, worst 9.16e-16
+     (REPORT, not judged - the unplaced build's own gap is check 1's) metal Cessna, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: node vs page n 117/117 nb 495/495 mass 1072.980/1065.303 kg, worst 2.08e-1 - FIRST: node 0 (S0BL).m 4.989240149608551 vs 4.981733003089209, carried {"st":0.45,"y":0.5,"x":0.4}, billed on ring 3 (aft fuselage) / page 3 (aft fuselage)
+GATE JOINPARITY: 4 FAIL
+(exit code 1)
+=== SAVE ===
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1179 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== CARDCORPUS ===
+GATE CARDCORPUS - 134 frozen plane files, format v10
+  ok     every listed file is there with its bytes, every .card is listed
+  note   master has no corpus manifest yet (this branch founds it) or there is no git: the append-only check vs master is skipped
+  ok     a frozen file of every format version 5..10 (absent by record: v6; unversioned/flat files: 2)
+  ok     every file opens through the game’s file door (cardRead)
+  ok     the door changes no value of a real file (the cleaner is for hostile files)
+  ok     every file builds (genNormaliseSpec + buildGen) without a throw
+  ok     every built mass is a finite positive number
+  ok     every file has a pinned fingerprint
+  ok     every file keeps its fingerprint (version landed, planes, engines, gear, material, span, area, unknown parts)
+  info   slowest file through door + build: 691 ms
+  chain  v10 birdman.card: loads, v10, 386 kg (9.3 s)
+  chain  v7 build_v7_twin_2026-09-04.card: loads, v10, 403 kg (7.1 s)
+  chain  v8 composite_jodel_2026-10-07.card: loads, v10, 490 kg (12.1 s)
+  chain  v5 build_v5_2026-08-30.card: loads, v10, 758 kg (12.3 s)
+  chain  vnull build_v8_drawn-tail_2026-09-08.card: loads, v10, 513 kg (11.9 s)
+  chain  v9 build_v9_stock_2026-09-15.card: loads, v10, 513 kg (11.2 s)
+  ok     the page’s own load chain (_load_build.js) opens one file of each stated version (6)
+  selftest the v5 -> v6 migrator removed (2 v5 files): GREEN - the check is inert
+  selftest a listed file deleted: red (ok)
+  selftest a byte changed: red (ok)
+  selftest an unlisted file: red (ok)
+  selftest an entry master lists, dropped here: red (ok)
+GATE CARDCORPUS: FAIL
+(exit code 1)
+=== CARDFUTURE ===
+  ok     the banner leaves with its plane (a clean import clears it), and a part named as markup lands as letters (textContent)
+  selftest the door without the card contract: red (ok) - e.g. format 11: the banner does not say "newer" with both formats (no banner); format 11: Save did not ask
+GATE CARDFUTURE: PASS
+=== CARDFUZZ ===
+GATE CARDFUZZ - 275 hostile files from the validated Cub
+  ok     THE CORE DOOR (cardRead): never throws, a refusal says why, an opened card builds with a finite mass and plain prototypes, Object.prototype clean [14 refused, 261 opened (19 with values reset)]
+  ok     THE GARAGE’S DOOR: no throw out of the import, a refused file leaves the autosave and the slots byte for byte, an opened one stands with a finite mass [14 refused, 261 opened]
+  ok     A GENERATOR THAT THROWS on the file: the trial build refuses it with one message; the stand, the autosave and the slots untouched
+  info   110.0 s
+  info   the old door: 248 autosaves refused by the record writer (a non-finite value let in)
+  selftest the door without the card contract: GREEN - the checks are inert
+  selftest a throwing generator on the old door (no trial build): GREEN - inert
+GATE CARDFUZZ: FAIL
+(exit code 1)
+=== CARDNAME ===
+  ok     names are bounded: control characters gone, 60 characters at most, an empty name is "Imported plane", the count goes on past (2)
+  selftest the door without the card contract: red (ok) - e.g. same name: Save wrote over the player’s "Cub"; same name: the stand’s slot is "Cub", not "Cub (2)"; same name: "Cub (2)" was not written
+GATE CARDNAME: PASS
+=== PARTS ===
+  ceilingLoop by zone: tail 224, boom 112, pax 16, taper 8
+  floorLoop by zone: tail 240, boom 136, pax 160, cabin 272, nose 272, taper 8, aftCabin 16, aftDeck 8
+GATE PARTS: PASS
+=== FLEET ===
+  selftest a confirm() back: red (ok)
+  selftest the old popup back: red (ok)
+GATE FLEET: PASS
+=== REFBLOCK ===
+  ok   the column is cut by the panel's own visibility pass (editor.js applyVis reads the guide's set)
+  60 table pixels round-tripped, worst 3.1e-15 m
+GATE REFBLOCK: PASS
+=== HONESTY ===
+GARAGE: the overflow bar counts only rows it would show (pools: materials, decals; retired: dims box)
+90 checks, 0 failed
+GATE HONESTY: PASS
+=== WIPLINE ===
+PASS level in roll (0.12 deg)
+
+GATE WIPLINE: PASS
+=== FLOATSCLASSIC ===
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,993 cr), the same rows as an EDO 15,600 (17,674 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+=== PLAYER ===
+54 checks
+GATE PLAYER: PASS
+=== PRICE ===
+  plans: jodel                             36716  real 25000-45000    x0.91  materials + engine + panel (ESTIMATE)
+  used market: 288 listings, mean condition 0.393
+GATE PRICE: PASS
+=== ENERGYBASE ===
+14 aeroplanes held against the baseline, 1334 nodes, 208 fittings
+GATE ENERGYBASE: PASS
+
+──────── summary ────────
+STOL      PASS   608.6 s
+GEN       PASS   574.7 s  [4 shards]
+SAILPLANE PASS    60.7 s
+UISMOKE   PASS   238.3 s
+SKIS      PASS   166.7 s
+SKISFLY   PASS   489.5 s
+GARAGEFIRST PASS     0.2 s
+PLANELISTS PASS     7.4 s
+BUILD     PASS     2.2 s
+LIVERYFRAME PASS    51.8 s
+LIVERYSET PASS    81.6 s
+EDBUGS    PASS     4.2 s
+INSTANT   FAIL  1417.6 s
+DRAFTING  PASS    21.2 s
+COMMITHYGIENE PASS     1.6 s
+DESIGNCHECK FAIL   227.3 s
+SPECFIX   PASS   146.8 s
+JOINPARITY FAIL   182.5 s
+SAVE      PASS     1.5 s
+CARDCORPUS FAIL    89.7 s
+CARDFUTURE PASS     3.2 s
+CARDFUZZ  FAIL   135.8 s
+CARDNAME  PASS     2.0 s
+PARTS     PASS    11.4 s
+FLEET     PASS     0.3 s
+REFBLOCK  PASS     0.2 s
+HONESTY   PASS   115.6 s
+WIPLINE   PASS    10.8 s
+FLOATSCLASSIC PASS    51.7 s
+PLAYER    PASS     0.5 s
+PRICE     PASS    29.5 s
+ENERGYBASE PASS     0.4 s
+total           4735.5 s
+wall            3053.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+######## B2 ########
