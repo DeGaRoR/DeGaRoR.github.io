@@ -1,0 +1,25 @@
+=== GAUGECULL ===
+ok   C7 gaugeCull after the eye is placed, before the render; it makes no material and no program
+-- cub_2026-09-20_corrected: 37 gauges; chase main ON 944 / OFF 985, shadow 216.75 / 216.75; hidden 30 groups (41 meshes); worst hidden 1.41 px on a 150-line buffer, fov 46
+ok   C1 cub_2026-09-20_corrected the chase hides gauges, by exactly their meshes in the main pass, the shadow pass unchanged | main OFF - ON = 41, hidden meshes 41, shadow 216.75 / 216.75
+ok   C2 cub_2026-09-20_corrected every hidden gauge covers under 4 px from its own centre; no lamp hidden | worst 1.406 px, lamps hidden 0
+ok   C3 cub_2026-09-20_corrected the cockpit's FIRST frame draws what OFF draws, draw for draw; no gauge hidden on it; 5 frames on the same counts | first frame 959 / 959 draws; hidden on it 0 (were 30); 5 frames main 981 / 981
+ok   C4 cub_2026-09-20_corrected every gauge's pose is OFF's to the bit after the hidden frames and in the cockpit
+ok   C5 cub_2026-09-20_corrected the glass mark put on while hidden: the crack block the same ON and OFF | ON point 2700 uCrackN=1 uCrackP=1.6747268253774172e-18,-2.2063069343566895,0.42570027709007263,1;0,0,0,0;0,0,0,0;0,0,0,0 uCr | OFF point 2700 the same block
+ok   C6 cub_2026-09-20_corrected the first chase frame after the cockpit hides gauges again, by exactly their meshes | hidden 30 (were 30), main OFF - ON 41, meshes 41
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+-- cessna172r_2026-11-08: 49 gauges; chase main ON 944 / OFF 1003, shadow 211.75 / 211.75; hidden 42 groups (59 meshes); worst hidden 1.38 px on a 150-line buffer, fov 46
+ok   C1 cessna172r_2026-11-08 the chase hides gauges, by exactly their meshes in the main pass, the shadow pass unchanged | main OFF - ON = 59, hidden meshes 59, shadow 211.75 / 211.75
+ok   C2 cessna172r_2026-11-08 every hidden gauge covers under 4 px from its own centre; no lamp hidden | worst 1.379 px, lamps hidden 0
+ok   C3 cessna172r_2026-11-08 the cockpit's FIRST frame draws what OFF draws, draw for draw; no gauge hidden on it; 5 frames on the same counts | first frame 1005 / 1005 draws; hidden on it 0 (were 42); 5 frames main 1014 / 1014
+ok   C4 cessna172r_2026-11-08 every gauge's pose is OFF's to the bit after the hidden frames and in the cockpit
+ok   C5 cessna172r_2026-11-08 the glass mark put on while hidden: the crack block the same ON and OFF | ON point 2345 uCrackN=1 uCrackP=3.7918710359426987e-17,-2.726224660873413,0.6326168179512024,1;0,0,0,0;0,0,0,0;0,0,0,0 uCrac | OFF point 2345 the same block
+ok   C6 cessna172r_2026-11-08 the first chase frame after the cockpit hides gauges again, by exactly their meshes | hidden 42 (were 42), main OFF - ON 59, meshes 59
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+GATE GAUGECULL: PASS
+
+──────── summary ────────
+GAUGECULL PASS   637.3 s
+total            637.3 s
+
+BATTERY: PASS
