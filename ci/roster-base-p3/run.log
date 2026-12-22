@@ -493,3 +493,9 @@ SHARD 2/3: 4 of 13 heavy jobs
 [run_gates] 9/44 jobs done · running TAKEOFF 240 s, UNIFY/0 196 s
 [run_gates] 9/44 jobs done · running TAKEOFF 270 s, UNIFY/0 226 s
 [run_gates] 9/44 jobs done · running TAKEOFF 300 s, UNIFY/0 256 s
+[run_gates] 9/44 jobs done · running TAKEOFF 330 s, UNIFY/0 286 s
+[run_gates] 9/44 jobs done · running TAKEOFF 360 s, UNIFY/0 316 s
+[run_gates] 10/44 jobs done · running UNIFY/0 346 s, UNIFY/1 9 s
+[run_gates] 10/44 jobs done · running UNIFY/0 376 s, UNIFY/1 39 s
+[run_gates] 10/44 jobs done · running UNIFY/0 406 s, UNIFY/1 69 s
+[run_gates] 10/44 jobs done · running UNIFY/0 436 s, UNIFY/1 99 s
