@@ -1,6 +1,6 @@
-2026-12-22T15:05:02Z
-RUNNING: pl-aero-g1 since 06:31:54Z (here, 89/507 at 15:05Z) | ON HELPERS: reds-full8d-5 since 12:23Z ; pilotreds-2m-b since 12:40Z ; newcards-5-b since 14:05Z ; derived106-1 since 15:05Z (PAINT is no gate id at 6c4aa071b or 8dec759d6 - the runner would exit 2 and run nothing - so it runs the other 8; WORKER-5's decision, noted in its summary)
-QUEUE PLACES: 1 reds-full8d-5 / 2 pilotreds-2m-b / 3 newcards-5-b / 4 derived106-1 (all on helpers; a new job goes to a new helper)
+2026-12-22T15:12:58Z
+RUNNING: pl-aero-g1 since 06:31:54Z (here, 92/507 at 15:12Z) | boom-bisect-1 since 15:13Z HERE as a light lane (a helper could not start: session limit; one probe process at low priority, ~90 s a probe, ~25 probes; WORKER-5's decision) | ON HELPERS: reds-full8d-5, pilotreds-2m-b, newcards-5-b, derived106-1 (PAINT is no gate id; runs the other 8)
+QUEUE PLACES: 1 reds-full8d-5 (helper) / 2 pilotreds-2m-b (helper) / 3 newcards-5-b (helper) / 4 derived106-1 (helper) / 5 boom-bisect-1 (here, light)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
