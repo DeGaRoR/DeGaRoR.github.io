@@ -112,6 +112,6 @@ PILOTMATRIX: FAIL   [GATE PILOTMATRIX: FAIL (6 regressed)]
 DMGDETERMINISM: FAIL   [GATE DMGDETERMINISM: FAIL]
       FAIL  the census: 622 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:3909 hAt sin, 43_pilot.js:3909 hAt cos (node tools/_core_math_sites.js --apply)  (node parts only; part 4, the page, not run: browser refused on this worker)
 
-TOTALS (rows): PASS 39  FAIL 15  NO VERDICT 0  (54 rows: 51 gates, PILOT 3 shards, CESSNAVREF 2, TOW 3)
+TOTALS (rows): PASS 39  FAIL 15  NO VERDICT 0  (54 rows: 49 gates, PILOT 3 shards, CESSNAVREF 2, TOW 3)
 REDS: DESIGNCHECK, ENGCONFIG, CONTACT, TAILCAP, DESIGNSIM, REALBAND, BIPLANE, TAKEOFF, WINGFLEX, TAILWHEEL, TOW shard 0/3, DMGWALL, SIMWORKER-EDGES, PILOTMATRIX, DMGDETERMINISM
 Browser: no Chromium/headless process seen during the run (watched every 5 s); DMGDETERMINISM part 4 REPORTed "no Chromium here".
