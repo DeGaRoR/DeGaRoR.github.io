@@ -1,0 +1,389 @@
+row                                                                 ours (now/flag)       master (now/flag)  same/differs
+cub stand/bytes.bufferSubData                                            15296 down              15296 down  same
+cub stand/bytes.texSubImage2D                                            69116 down              69116 down  same
+cub stand/bytes.uniforms                                                332618 down             331806 down  differs
+cub stand/cb.onAfterRender                                                       2                       2   same
+cub stand/cb.onBeforeRender                                                      4                       4   same
+cub stand/draws.main                                                       847 down                846 down  differs
+cub stand/draws.other                                                           17                      17   same
+cub stand/draws.total                                                      910 down                886 down  differs
+cub stand/gl.bindTexture                                                   660 down                659 down  differs
+cub stand/gl.bindVertexArray                                               895 down                871 down  differs
+cub stand/gl.bufferSubData                                                      13                      13   same
+cub stand/gl.calls                                                        7527 down               7428 down  differs
+cub stand/gl.texSubImage2D                                                  47 down                 47 down  same
+cub stand/gl.uniform1f                                                   419.5 down              419.5 down  same
+cub stand/gl.uniform1fv                                                         24                      24   same
+cub stand/gl.uniform1i                                                           2                       2   same
+cub stand/gl.uniform2f                                                     100 down                100 down  same
+cub stand/gl.uniform3f                                                  225.5 ALLOW             225.5 ALLOW  same
+cub stand/gl.uniform4f                                                     133 down                133 down  same
+cub stand/gl.uniform4fv                                                   1732 down               1732 down  same
+cub stand/gl.uniformMatrix3fv                                               67 down                 67 down  same
+cub stand/gl.uniformMatrix4fv                                            916.5 down                889 down  differs
+cub stand/gl.useProgram                                                        167               166.5 down  differs
+cub stand/grow.texSubImage2D                                          15959472 down           15940432 down  differs
+cub stand/programs                                                              98                    97.5   differs
+cub stand/three.frustumTests                                              1111 down               1111 down  same
+cub stand/three.renders                                                         18                      18   same
+cub stand/three.updateMatrix                                              4011 down               4010 down  differs
+cub stand/three.updateMatrixWorld                                        10072 down            10042.5 down  differs
+cub stand/tris.main                                                   16496790 down           16962687 down  differs
+cub stand/world.grHeight                                                         0                       0   same
+cub stand/world.terrainH                                                   135 down                  135.5   differs
+cub taxi/bytes.bufferSubData                                             15296 down              15296 down  same
+cub taxi/bytes.texSubImage2D                                             93364 down              87192 down  differs
+cub taxi/bytes.uniforms                                                 328164 down             327652 down  differs
+cub taxi/cb.onAfterRender                                                        2                       2   same
+cub taxi/cb.onBeforeRender                                                       4                       4   same
+cub taxi/draws.main                                                        827 down                823 down  differs
+cub taxi/draws.other                                                            16                      16   same
+cub taxi/draws.total                                                       865 down                861 down  differs
+cub taxi/gl.bindTexture                                                    601 down                597 down  differs
+cub taxi/gl.bindVertexArray                                                857 down                851 down  differs
+cub taxi/gl.bufferSubData                                                       13                      13   same
+cub taxi/gl.calls                                                         7026 down               6995 down  differs
+cub taxi/gl.texSubImage2D                                                   56 down                 54 down  differs
+cub taxi/gl.uniform1f                                                      386 down                386 down  same
+cub taxi/gl.uniform1fv                                                          24                      24   same
+cub taxi/gl.uniform1i                                                            4                       4   same
+cub taxi/gl.uniform2f                                                       96 down                 96 down  same
+cub taxi/gl.uniform3f                                                      105 down                105 down  same
+cub taxi/gl.uniform4f                                                      133 down                133 down  same
+cub taxi/gl.uniform4fv                                                    1714 down               1714 down  same
+cub taxi/gl.uniformMatrix3fv                                                48 down                 48 down  same
+cub taxi/gl.uniformMatrix4fv                                               936 down                928 down  differs
+cub taxi/gl.useProgram                                                   144.5 down              144.5 down  same
+cub taxi/grow.texSubImage2D                                           63261920 down           62567968 down  differs
+cub taxi/programs                                                         77.5 down               77.5 down  same
+cub taxi/three.frustumTests                                               1098 down               1094 down  differs
+cub taxi/three.renders                                                          17                      17   same
+cub taxi/three.updateMatrix                                              4379 ALLOW              4378 ALLOW  differs
+cub taxi/three.updateMatrixWorld                                      10501.5 ALLOW           10471.5 ALLOW  differs
+cub taxi/tris.main                                                    15237371 down           15230631 down  differs
+cub taxi/world.terrainH                                                    138 down              138.5 down  differs
+cub craftsh/draws                                                               94                      94   same
+cub craftsh/draws.fold                                                           4                       4   same
+cub craftsh/draws.own                                                           90                      90   same
+cub craftsh/owner.shadow                                                        4 4                     4 4  same
+cub craftsh/pass.sunNear:0                                                      47                      47   same
+cub craftsh/pass.sunNear:1                                                      47                      47   same
+cub boot/garage:aircraft/gl.calls                                                0                       0   same
+cub boot/garage:bake/gl.calls                                            1760 ALLOW              1761 ALLOW  differs
+cub boot/garage:bake/links                                                113 ALLOW               113 ALLOW  same
+cub boot/garage:compile/gl.calls                                             38250                   38250   same
+cub boot/garage:compile/links                                               64 down                 64 down  same
+cub boot/garage:craft/bytes.uniforms                                    191068 down             191068 down  same
+cub boot/garage:craft/gl.calls                                            2554 down               2554 down  same
+cub boot/garage:craft/links                                                 7 ALLOW                 7 ALLOW  same
+cub boot/garage:craft/three.updateMatrixWorld                            40767 down              40647 down  differs
+cub boot/garage:craft/world.terrainH                                       27 ALLOW                27 ALLOW  same
+cub boot/garage:editor/bytes.uniforms                                   32664 ALLOW             32664 ALLOW  same
+cub boot/garage:editor/gl.calls                                          2521 ALLOW              2521 ALLOW  same
+cub boot/garage:firstFrame/bytes.bufferData                          13135484 ALLOW          13135484 ALLOW  same
+cub boot/garage:firstFrame/draws.total                                     4180 RED                4180 RED  same
+cub boot/garage:firstFrame/gl.calls                                     42853 ALLOW             42853 ALLOW  same
+cub boot/garage:firstFrame/three.frustumTests                              4654 RED                4654 RED  same
+cub boot/garage:firstFrame/world.grHeight                                    0 down                  0 down  same
+cub boot/garage:frames/bytes.bufferData                              477558718 down          490959522 down  differs
+cub boot/garage:frames/draws.total                                       9078 ALLOW              9073 ALLOW  differs
+cub boot/garage:frames/gl.calls                                         131911 down             131856 down  differs
+cub boot/garage:frames/links                                                     7                       7   same
+cub boot/garage:frames/three.frustumTests                                 7552 down               7546 down  differs
+cub boot/garage:frames/three.updateMatrixWorld                          135663 down             135243 down  differs
+cub boot/garage:frames/world.grHeight                                    23908 down              23944 down  differs
+cub boot/garage:frames/world.terrainH                                    18899 down              18899 down  same
+cub boot/garage:garage/gl.calls                                               2084                    2084   same
+cub boot/garage:garage/links                                                     2                       2   same
+cub boot/garage:images/gl.calls                                            71 ALLOW                71 ALLOW  same
+cub boot/garage:images/three.updateMatrixWorld                            265 ALLOW               265 ALLOW  same
+cub boot/garage:images/world.terrainH                                       22 down                 21 down  differs
+cub boot/garage:landing/bytes.bufferData                                 196608 RED              196608 RED  same
+cub boot/garage:landing/bytes.uniforms                                  2040196 RED             2040196 RED  same
+cub boot/garage:landing/draws.total                                       13189 RED               13189 RED  same
+cub boot/garage:landing/gl.calls                                          68405 RED               68405 RED  same
+cub boot/garage:landing/links                                                    0                       0   same
+cub boot/garage:landing/three.frustumTests                                14602 RED               14602 RED  same
+cub boot/garage:landing/three.updateMatrixWorld                           9565 down               9565 down  same
+cub boot/garage:landing/world.grHeight                                       1 down                  1 down  same
+cub boot/garage:parked/gl.calls                                                  0                       0   same
+cub boot/garage:parking/bytes.bufferData                               262144 ALLOW            262144 ALLOW  same
+cub boot/garage:parking/bytes.uniforms                                  90628 ALLOW             90628 ALLOW  same
+cub boot/garage:parking/draws.total                                       524 ALLOW               524 ALLOW  same
+cub boot/garage:parking/gl.calls                                         4698 ALLOW              4698 ALLOW  same
+cub boot/garage:parking/three.frustumTests                                512 ALLOW               512 ALLOW  same
+cub boot/garage:parking/three.updateMatrixWorld                          4580 ALLOW              4580 ALLOW  same
+cub boot/garage:recheck/draws.total                                      1547 ALLOW              1547 ALLOW  same
+cub boot/garage:recheck/gl.calls                                         6727 ALLOW              6727 ALLOW  same
+cub boot/garage:recheck/three.updateMatrixWorld                         17379 ALLOW             17379 ALLOW  same
+cub boot/garage:restore/gl.calls                                                 0                       0   same
+cub boot/garage:restore/three.updateMatrixWorld                           703 ALLOW               703 ALLOW  same
+cub boot/garage:ring/bytes.uniforms                                     32600 ALLOW             32600 ALLOW  same
+cub boot/garage:ring/gl.calls                                            1043 ALLOW              1043 ALLOW  same
+cub boot/garage:ring/three.updateMatrixWorld                             6730 ALLOW              6730 ALLOW  same
+cub boot/garage:ring/world.grHeight                                    809558 ALLOW            809612 ALLOW  differs
+cub boot/garage:ring/world.terrainH                                   1022768 ALLOW           1477082 ALLOW  differs
+cub boot/garage:scripts/gl.calls                                                39                      39   same
+cub boot/garage:scripts/world.grHeight                                    2712 down               2712 down  same
+cub boot/garage:seed/gl.calls                                                    0                       0   same
+cub boot/garage:seed/three.updateMatrixWorld                            27310 ALLOW             27310 ALLOW  same
+cub boot/garage:settle/bytes.bufferData                              27194656 ALLOW          27194656 ALLOW  same
+cub boot/garage:settle/bytes.uniforms                                  857340 ALLOW            850684 ALLOW  differs
+cub boot/garage:settle/draws.total                                       7645 ALLOW              7533 ALLOW  differs
+cub boot/garage:settle/gl.calls                                         57326 ALLOW             55854 ALLOW  differs
+cub boot/garage:settle/links                                                    25                      25   same
+cub boot/garage:settle/three.frustumTests                                 308 ALLOW               308 ALLOW  same
+cub boot/garage:settle/three.updateMatrixWorld                          40062 ALLOW             39545 ALLOW  differs
+cub boot/garage:settle/world.grHeight                                10856442 ALLOW          11549911 ALLOW  differs
+cub boot/garage:settle/world.terrainH                                  7996845 down          12090939 ALLOW  differs
+cub boot/garage:snapshot/gl.calls                                        1080 ALLOW              1080 ALLOW  same
+cub boot/garage:snapshot/links                                             94 ALLOW                94 ALLOW  same
+cub boot/garage:snapshot/three.updateMatrixWorld                          3516 down               3516 down  same
+cub boot/garage:spec/bytes.bufferData                                54821922 ALLOW          54821922 ALLOW  same
+cub boot/garage:spec/bytes.uniforms                                     566308 down             566308 down  same
+cub boot/garage:spec/gl.calls                                           21464 ALLOW             21464 ALLOW  same
+cub boot/garage:spec/links                                                187 ALLOW               187 ALLOW  same
+cub boot/garage:spec/three.updateMatrixWorld                            115477 down             115147 down  differs
+cub boot/garage:town/bytes.uniforms                                          0 down             32516 ALLOW  differs
+cub boot/garage:town/draws.total                                             0 down                (absent)  differs
+cub boot/garage:town/gl.calls                                              904 down               1921 down  differs
+cub boot/garage:town/links                                                 61 ALLOW                61 ALLOW  same
+cub boot/garage:town/three.frustumTests                                      0 down                (absent)  differs
+cub boot/garage:town/three.updateMatrixWorld                              5524 down              7390 ALLOW  differs
+cub boot/garage:town/world.grHeight                                    422649 ALLOW            319856 ALLOW  differs
+cub boot/garage:town/world.terrainH                                    385504 ALLOW            293612 ALLOW  differs
+cub boot/garage:treeBins/gl.calls                                                0                       0   same
+cub boot/garage:trees/gl.calls                                                   0                       0   same
+cub boot/garage:upload/gl.calls                                               3775                    3775   same
+cub boot/garage:world/bytes.bufferData                               413677916 down          413677916 down  same
+cub boot/garage:world/bytes.uniforms                                   1238132 down            1205616 down  differs
+cub boot/garage:world/draws.total                                         8924 down               8686 down  differs
+cub boot/garage:world/gl.calls                                          118654 down             117637 down  differs
+cub boot/garage:world/links                                                     18                      18   same
+cub boot/garage:world/three.frustumTests                                  7310 down               7087 down  differs
+cub boot/garage:world/three.updateMatrixWorld                           100507 down              98611 down  differs
+cub boot/garage:world/world.grHeight                                 20549786 ALLOW          20166469 ALLOW  differs
+cub boot/garage:world/world.terrainH                                  9116553 ALLOW           9123626 ALLOW  differs
+cub boot/garage:worldCompile/bytes.uniforms                                128 down                128 down  same
+cub boot/garage:worldCompile/draws.total                                     3 down                  3 down  same
+cub boot/garage:worldCompile/gl.calls                                      110 down                110 down  same
+cub boot/garage:worldCompile/links                                               3                       3   same
+cub boot/garage:worldCompile/three.updateMatrixWorld                       265 down                265 down  same
+cub boot/garage:worldCompile/world.terrainH                                 21 down                 21 down  same
+cub boot/rollout:click/bytes.bufferData                               6712980 ALLOW           6712980 ALLOW  same
+cub boot/rollout:click/bytes.uniforms                                341926012 down          341926012 down  same
+cub boot/rollout:click/draws.total                                     976511 ALLOW            976511 ALLOW  same
+cub boot/rollout:click/gl.calls                                       6623072 ALLOW           6623072 ALLOW  same
+cub boot/rollout:click/links                                                     1                       1   same
+cub boot/rollout:click/three.frustumTests                              272533 ALLOW            272533 ALLOW  same
+cub boot/rollout:click/three.updateMatrixWorld                        1972273 ALLOW           1972273 ALLOW  same
+cub boot/rollout:click/world.grHeight                                     2246 down               2250 down  differs
+cub boot/rollout:click/world.terrainH                                     5486 down               5486 down  same
+cub boot/rollout:landing/bytes.bufferData                              630592 ALLOW            630592 ALLOW  same
+cub boot/rollout:landing/bytes.uniforms                                   6612 down               6612 down  same
+cub boot/rollout:landing/draws.total                                        48 down                 48 down  same
+cub boot/rollout:landing/gl.calls                                          447 down                448 down  differs
+cub boot/rollout:landing/three.frustumTests                                  0 down                  0 down  same
+cub boot/rollout:landing/three.updateMatrixWorld                        10719 ALLOW             10689 ALLOW  differs
+cub boot/rollout:landing/world.grHeight                                  20100 down              20097 down  differs
+cub boot/rollout:landing/world.terrainH                                  48749 down              48738 down  differs
+cub boot/rollout:restore/gl.calls                                              116                     116   same
+FAIL-row cub boot/garage:firstFrame/draws.total                           4180 FAIL               4180 FAIL  same
+FAIL-row cub boot/garage:firstFrame/three.frustumTests                    4654 FAIL               4654 FAIL  same
+FAIL-row cub boot/garage:landing/bytes.bufferData                       196608 FAIL             196608 FAIL  same
+FAIL-row cub boot/garage:landing/bytes.uniforms                        2040196 FAIL            2040196 FAIL  same
+FAIL-row cub boot/garage:landing/draws.total                             13189 FAIL              13189 FAIL  same
+FAIL-row cub boot/garage:landing/gl.calls                                68405 FAIL              68405 FAIL  same
+FAIL-row cub boot/garage:landing/three.frustumTests                      14602 FAIL              14602 FAIL  same
+cessna stand/bytes.bufferSubData                                         15296 down              15296 down  same
+cessna stand/bytes.texSubImage2D                                         84252 down              84252 down  same
+cessna stand/bytes.uniforms                                             350416 down             351730 down  differs
+cessna stand/cb.onAfterRender                                                    2                       2   same
+cessna stand/cb.onBeforeRender                                                   4                       4   same
+cessna stand/draws.main                                                    853 down                852 down  differs
+cessna stand/draws.other                                                        17                      17   same
+cessna stand/draws.total                                                   893 down                892 down  differs
+cessna stand/gl.bindTexture                                                664 down                664 down  same
+cessna stand/gl.bindVertexArray                                            878 down                877 down  differs
+cessna stand/gl.bufferSubData                                                   13                      13   same
+cessna stand/gl.calls                                                   7589.5 down               7689 down  differs
+cessna stand/gl.texSubImage2D                                               48 down                 48 down  same
+cessna stand/gl.uniform1f                                                459.5 down              459.5 down  same
+cessna stand/gl.uniform1fv                                                      24                      24   same
+cessna stand/gl.uniform1i                                                        2                       2   same
+cessna stand/gl.uniform2f                                                  110 down                110 down  same
+cessna stand/gl.uniform3f                                               228.5 ALLOW             228.5 ALLOW  same
+cessna stand/gl.uniform4f                                                  149 down                149 down  same
+cessna stand/gl.uniform4fv                                                1860 down               1860 down  same
+cessna stand/gl.uniformMatrix3fv                                            77 down                 77 down  same
+cessna stand/gl.uniformMatrix4fv                                           907 down                907 down  same
+cessna stand/gl.useProgram                                               171.5 down              171.5 down  same
+cessna stand/grow.texSubImage2D                                       18615056 down           18595760 down  differs
+cessna stand/programs                                                         98.5                    98.5   same
+cessna stand/three.frustumTests                                           1108 down               1108 down  same
+cessna stand/three.renders                                                      18                      18   same
+cessna stand/three.updateMatrix                                           5386 down               5386 down  same
+cessna stand/three.updateMatrixWorld                                   10646.5 down            10617.5 down  differs
+cessna stand/tris.main                                                16585898 down           17051795 down  differs
+cessna stand/world.grHeight                                                      2                 (absent)  differs
+cessna stand/world.terrainH                                                135 down                  135.5   differs
+cessna taxi/bytes.bufferSubData                                          15296 down              15296 down  same
+cessna taxi/bytes.texSubImage2D                                          99764 down              93592 down  differs
+cessna taxi/bytes.uniforms                                              348086 down             347574 down  differs
+cessna taxi/cb.onAfterRender                                                     2                       2   same
+cessna taxi/cb.onBeforeRender                                                    4                       4   same
+cessna taxi/draws.main                                                     834 down                830 down  differs
+cessna taxi/draws.other                                                         16                      16   same
+cessna taxi/draws.total                                                    872 down                868 down  differs
+cessna taxi/gl.bindTexture                                                 597 down                593 down  differs
+cessna taxi/gl.bindVertexArray                                             864 down                858 down  differs
+cessna taxi/gl.bufferSubData                                                    13                      13   same
+cessna taxi/gl.calls                                                    7328.5 down             7292.5 down  differs
+cessna taxi/gl.texSubImage2D                                                57 down                 55 down  differs
+cessna taxi/gl.uniform1f                                                   420 down                420 down  same
+cessna taxi/gl.uniform1fv                                                       24                      24   same
+cessna taxi/gl.uniform1i                                                         4                       4   same
+cessna taxi/gl.uniform2f                                                   106 down                106 down  same
+cessna taxi/gl.uniform3f                                                   104 down                104 down  same
+cessna taxi/gl.uniform4f                                                   149 down                149 down  same
+cessna taxi/gl.uniform4fv                                                 1838 down               1838 down  same
+cessna taxi/gl.uniformMatrix3fv                                             57 down                 57 down  same
+cessna taxi/gl.uniformMatrix4fv                                            950 down                942 down  differs
+cessna taxi/gl.useProgram                                                147.5 down              147.5 down  same
+cessna taxi/grow.texSubImage2D                                        70985004 down           69536240 down  differs
+cessna taxi/programs                                                      78.5 down               78.5 down  same
+cessna taxi/three.frustumTests                                            1100 down               1096 down  differs
+cessna taxi/three.renders                                                       17                      17   same
+cessna taxi/three.updateMatrix                                           5754 ALLOW              5754 ALLOW  same
+cessna taxi/three.updateMatrixWorld                                   11080.5 ALLOW           11050.5 ALLOW  differs
+cessna taxi/tris.main                                                 15330581 down           15323841 down  differs
+cessna taxi/world.terrainH                                                 138 down              138.5 down  differs
+cessna craftsh/draws                                                            90                      90   same
+cessna craftsh/draws.fold                                                        6                       6   same
+cessna craftsh/draws.own                                                        84                      84   same
+cessna craftsh/owner.shadow                                                     6 6                     6 6  same
+cessna craftsh/pass.sunNear:0                                                   45                      45   same
+cessna craftsh/pass.sunNear:1                                                   45                      45   same
+cessna boot/garage:aircraft/gl.calls                                             0                       0   same
+cessna boot/garage:bake/gl.calls                                              1793                    1794   differs
+cessna boot/garage:bake/links                                                  116                     116   same
+cessna boot/garage:compile/gl.calls                                          38337                   38337   same
+cessna boot/garage:compile/links                                            66 down                 66 down  same
+cessna boot/garage:craft/bytes.uniforms                                 209196 down             209196 down  same
+cessna boot/garage:craft/gl.calls                                         2762 down               2762 down  same
+cessna boot/garage:craft/links                                              7 ALLOW                 7 ALLOW  same
+cessna boot/garage:craft/three.updateMatrixWorld                         43706 down              43586 down  differs
+cessna boot/garage:craft/world.terrainH                                    27 ALLOW                27 ALLOW  same
+cessna boot/garage:editor/bytes.uniforms                                32664 ALLOW             32664 ALLOW  same
+cessna boot/garage:editor/gl.calls                                       2521 ALLOW              2521 ALLOW  same
+cessna boot/garage:firstFrame/bytes.uniforms                            721016 down             721016 down  same
+cessna boot/garage:firstFrame/draws.total                                  4840 RED                4840 RED  same
+cessna boot/garage:firstFrame/gl.calls                                  49751 ALLOW             49751 ALLOW  same
+cessna boot/garage:firstFrame/three.frustumTests                           5489 RED                5489 RED  same
+cessna boot/garage:firstFrame/world.grHeight                                 0 down                  0 down  same
+cessna boot/garage:frames/bytes.bufferData                           480243934 down          493644738 down  differs
+cessna boot/garage:frames/bytes.uniforms                               2828732 down            2828732 down  same
+cessna boot/garage:frames/gl.calls                                      135290 down             135235 down  differs
+cessna boot/garage:frames/links                                                  7                       7   same
+cessna boot/garage:frames/three.frustumTests                              7552 down               7546 down  differs
+cessna boot/garage:frames/three.updateMatrixWorld                       137743 down             137323 down  differs
+cessna boot/garage:frames/world.grHeight                                 25803 down              25839 down  differs
+cessna boot/garage:frames/world.terrainH                                 19495 down              19495 down  same
+cessna boot/garage:garage/gl.calls                                            2084                    2084   same
+cessna boot/garage:garage/links                                                  2                       2   same
+cessna boot/garage:images/gl.calls                                         61 ALLOW                61 ALLOW  same
+cessna boot/garage:images/world.terrainH                                    22 down                 21 down  differs
+cessna boot/garage:landing/bytes.bufferData                              196608 RED              196608 RED  same
+cessna boot/garage:landing/bytes.uniforms                               2180444 RED             2180444 RED  same
+cessna boot/garage:landing/draws.total                                    15169 RED               15169 RED  same
+cessna boot/garage:landing/gl.calls                                       77141 RED               77141 RED  same
+cessna boot/garage:landing/three.frustumTests                             17107 RED               17107 RED  same
+cessna boot/garage:landing/three.updateMatrixWorld                      11293 ALLOW             11293 ALLOW  same
+cessna boot/garage:landing/world.grHeight                                    1 down                  1 down  same
+cessna boot/garage:parked/gl.calls                                               0                       0   same
+cessna boot/garage:parking/bytes.bufferData                            262144 ALLOW            262144 ALLOW  same
+cessna boot/garage:parking/bytes.uniforms                               90628 ALLOW             90628 ALLOW  same
+cessna boot/garage:parking/draws.total                                    524 ALLOW               524 ALLOW  same
+cessna boot/garage:parking/gl.calls                                      4698 ALLOW              4698 ALLOW  same
+cessna boot/garage:parking/three.frustumTests                             512 ALLOW               512 ALLOW  same
+cessna boot/garage:parking/three.updateMatrixWorld                       3606 ALLOW              3606 ALLOW  same
+cessna boot/garage:recheck/gl.calls                                           6873                    6873   same
+cessna boot/garage:restore/gl.calls                                              0                       0   same
+cessna boot/garage:restore/three.updateMatrixWorld                          962 RED                 962 RED  same
+cessna boot/garage:ring/gl.calls                                                 0                       0   same
+cessna boot/garage:ring/world.grHeight                                 806843 ALLOW            806897 ALLOW  differs
+cessna boot/garage:ring/world.terrainH                                1019816 ALLOW           1474130 ALLOW  differs
+cessna boot/garage:scripts/gl.calls                                             39                      39   same
+cessna boot/garage:scripts/world.grHeight                                 2712 down               2712 down  same
+cessna boot/garage:seed/gl.calls                                                 0                       0   same
+cessna boot/garage:seed/three.updateMatrixWorld                         31598 ALLOW             31598 ALLOW  same
+cessna boot/garage:settle/bytes.bufferData                           27194656 ALLOW          27194656 ALLOW  same
+cessna boot/garage:settle/bytes.uniforms                               857340 ALLOW            850684 ALLOW  differs
+cessna boot/garage:settle/draws.total                                    7644 ALLOW              7532 ALLOW  differs
+cessna boot/garage:settle/gl.calls                                      57305 ALLOW             55833 ALLOW  differs
+cessna boot/garage:settle/links                                                 25                      25   same
+cessna boot/garage:settle/three.frustumTests                              308 ALLOW               308 ALLOW  same
+cessna boot/garage:settle/three.updateMatrixWorld                       41354 ALLOW             40837 ALLOW  differs
+cessna boot/garage:settle/world.grHeight                             10856441 ALLOW          11549924 ALLOW  differs
+cessna boot/garage:settle/world.terrainH                               7996845 down          12090939 ALLOW  differs
+cessna boot/garage:snapshot/gl.calls                                     1069 ALLOW              1069 ALLOW  same
+cessna boot/garage:snapshot/links                                          93 ALLOW                93 ALLOW  same
+cessna boot/garage:snapshot/three.updateMatrixWorld                       4821 down               4821 down  same
+cessna boot/garage:spec/bytes.uniforms                                  603588 down             603588 down  same
+cessna boot/garage:spec/gl.calls                                             22931                   22931   same
+cessna boot/garage:spec/links                                             192 ALLOW               192 ALLOW  same
+cessna boot/garage:spec/three.updateMatrixWorld                         130816 down             130456 down  differs
+cessna boot/garage:town/bytes.uniforms                                       0 down             32516 ALLOW  differs
+cessna boot/garage:town/draws.total                                          0 down                (absent)  differs
+cessna boot/garage:town/gl.calls                                           904 down               1921 down  differs
+cessna boot/garage:town/links                                              61 ALLOW                61 ALLOW  same
+cessna boot/garage:town/three.frustumTests                                   0 down                (absent)  differs
+cessna boot/garage:town/three.updateMatrixWorld                           9900 down             12030 ALLOW  differs
+cessna boot/garage:town/world.grHeight                                 422649 ALLOW            319856 ALLOW  differs
+cessna boot/garage:town/world.terrainH                                 385504 ALLOW            293612 ALLOW  differs
+cessna boot/garage:treeBins/gl.calls                                             0                       0   same
+cessna boot/garage:trees/gl.calls                                                0                       0   same
+cessna boot/garage:upload/gl.calls                                            3776                    3776   same
+cessna boot/garage:world/bytes.bufferData                            413677916 down          413677916 down  same
+cessna boot/garage:world/bytes.uniforms                                1238132 down            1205616 down  differs
+cessna boot/garage:world/draws.total                                      8924 down               8686 down  differs
+cessna boot/garage:world/gl.calls                                       118654 down             117637 down  differs
+cessna boot/garage:world/links                                                  18                      18   same
+cessna boot/garage:world/three.frustumTests                               7310 down               7087 down  differs
+cessna boot/garage:world/three.updateMatrixWorld                        123080 down             120920 down  differs
+cessna boot/garage:world/world.grHeight                              20549786 ALLOW          20166469 ALLOW  differs
+cessna boot/garage:world/world.terrainH                               9116553 ALLOW           9123626 ALLOW  differs
+cessna boot/garage:worldCompile/bytes.uniforms                             128 down                128 down  same
+cessna boot/garage:worldCompile/draws.total                                  3 down                  3 down  same
+cessna boot/garage:worldCompile/gl.calls                                    99 down                 99 down  same
+cessna boot/garage:worldCompile/links                                            2                       2   same
+cessna boot/garage:worldCompile/three.updateMatrixWorld                    534 down                534 down  same
+cessna boot/garage:worldCompile/world.terrainH                              21 down                 21 down  same
+cessna boot/rollout:click/bytes.bufferData                            6712980 ALLOW           6712980 ALLOW  same
+cessna boot/rollout:click/bytes.uniforms                             377958264 down          377958264 down  same
+cessna boot/rollout:click/draws.total                                 1086308 ALLOW           1086308 ALLOW  same
+cessna boot/rollout:click/gl.calls                                         7332725                 7332725   same
+cessna boot/rollout:click/links                                                  1                       1   same
+cessna boot/rollout:click/three.frustumTests                           277983 ALLOW            277983 ALLOW  same
+cessna boot/rollout:click/three.updateMatrixWorld                     2580591 ALLOW           2580591 ALLOW  same
+cessna boot/rollout:click/world.grHeight                                  2311 down               2313 down  differs
+cessna boot/rollout:click/world.terrainH                                  5558 down               5558 down  same
+cessna boot/rollout:landing/bytes.bufferData                           772836 ALLOW            772836 ALLOW  same
+cessna boot/rollout:landing/bytes.uniforms                                6612 down               6612 down  same
+cessna boot/rollout:landing/draws.total                                     48 down                 48 down  same
+cessna boot/rollout:landing/gl.calls                                       447 down                448 down  differs
+cessna boot/rollout:landing/three.frustumTests                               0 down                  0 down  same
+cessna boot/rollout:landing/three.updateMatrixWorld                     11426 ALLOW             11396 ALLOW  differs
+cessna boot/rollout:landing/world.grHeight                               20127 down              20123 down  differs
+cessna boot/rollout:landing/world.terrainH                               48749 down              48738 down  differs
+cessna boot/rollout:restore/gl.calls                                           116                     116   same
+FAIL-row cessna boot/garage:firstFrame/draws.total                        4840 FAIL               4840 FAIL  same
+FAIL-row cessna boot/garage:firstFrame/three.frustumTests                 5489 FAIL               5489 FAIL  same
+FAIL-row cessna boot/garage:landing/bytes.bufferData                    196608 FAIL             196608 FAIL  same
+FAIL-row cessna boot/garage:landing/bytes.uniforms                     2180444 FAIL            2180444 FAIL  same
+FAIL-row cessna boot/garage:landing/draws.total                          15169 FAIL              15169 FAIL  same
+FAIL-row cessna boot/garage:landing/gl.calls                             77141 FAIL              77141 FAIL  same
+FAIL-row cessna boot/garage:landing/three.frustumTests                   17107 FAIL              17107 FAIL  same
+FAIL-row cessna boot/garage:restore/three.updateMatrixWorld                962 FAIL                962 FAIL  same
+
+386 rows, 260 same, 126 differ

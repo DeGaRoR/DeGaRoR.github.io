@@ -12,3 +12,5 @@ commands: every non-# line of a0-cut4-8.txt, in order, each run with bash from f
   node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREEWALK,WORLDRENDER,TREES,RWYTREES,BUILT,COMMITHYGIENE
   node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
 HEAD 65ce3a2321689e8240975a7f9e6c701a297290a3, checked (2026-12-22T21:42:49Z)
+job end UTC: 2026-12-22T22:51:05Z (line 4 end 2026-12-22T22:43:46Z, line 5 FRAMECOST end 2026-12-22T22:50:26Z exit 1)
+base side for the red gate FRAMECOST: claude/ci-results-a0-hp3-2 ci/a0-hp3-2/base.log (8dec759d69ab53a0ca2d5745bd10ef3e4429c302, HEAD checked there); nothing run on the base here
