@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-22 15:15Z
+# WORKER-2 status, 2026-12-22 16:06Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-hp3-4**, started 10:02Z: a0-hp3-4: line 20/26 in 15:06:21; a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758
+- **a0-hp3-4**, started 10:02Z: a0-hp3-4: line 22/26 in 15:40:43; a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -663,6 +663,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - rufusw1-2 (* Pilot, WS-515: Cabin Strip circuit w1->w1 from the stand, game day + calm, master 8dec759d6, no build) queued here after ws519-shots (both after a0-hp3-4)
 - * Pilot's 8 red jobs (red-route-b/m, red-lineup-b/m, red-apsmooth-b/m, red-missionfeas-b/m; B built here, A master no build) are ready in the kit as 4 helper lists (I-L, a B/A pair each; rufusw1-2 rides with K, ws519-shots with L). NOT started yet: the cloud session limit is reached (HELPER-H has waited since 12:29); finished helpers must be archived first, which waits on the user. Not run on this box beside a0-hp3-4 (one lane: its timing gates)
 - 15:15 check: HELPER-C still in dc3v3-b's one long line (20 DMG gates); HELPER-A nine64-b still running; HELPER-G reds-full8d-2: its task was cut at 2 h during line 9 (partial L09 pushed with NO VERDICT, no GATE line), restarted at 14:29 and is redoing line 9 (lines 1-8: PASS 67 / FAIL 2 + L07 JOINPARITY 3 FAIL, L08 MISSIONFEAS FAIL (2)). a0-hp3-4 here: line 20/26 done 15:06, line 21 running
+- nine64-b DONE on HELPER-A: claude/ci-results-nine64-b 3c4eb61fe, FAIL: PASS 6 / FAIL 12 / NO VERDICT 1. Red: PILOT, GEN, TAKEOFF, TAXICLEAR (9/67/5/3), LINEUP (3), SLOPE (3), TAILWHEEL (1), FLIGHTQ (1), PROFILE (3), DESTTO, ROUTE, STOL; APSMOOTH NO VERDICT (CUT, also alone). HELPER-A finished both jobs
+- 16:06 check: HELPER-C still in dc3v3-b; HELPER-G reds-full8d-2 line 11/16 (PASS 69 / FAIL 4). a0-hp3-4 here: line 22/26 done 15:40
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
