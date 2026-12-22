@@ -4,3 +4,9 @@ GATE TAILCAP: 8 cards; GEN_RULES.tailStrength "one", alpha 0.25
 ok   metal          199 stressed-skin tail members: capped 3 (tension 0, compression 3), worst ask 1.09x its section (395, elevDownD/elevUpD); pinned 3 at <= 1.12 (a conserved skin volume); unconverged solves refused: 0
 ok   floats         156 stressed-skin tail members: capped 2 (tension 0, compression 2), worst ask 1.01x its section (284, elevDownDuR/elevUpDuL); pinned 2 at <= 1.05 (a conserved skin volume); unconverged solves refused: 0
   --   twinFloats     no stressed-skin tail (fabric / wood / tube: not this rule)
+ok   petrel         189 stressed-skin tail members: capped 4 (tension 0, compression 4), worst ask 1.19x its section (660, elevUpDuL/rudLA); pinned 4 at <= 1.2 (a conserved skin volume); unconverged solves refused: 1 (rudRA)
+ok   archaeopteryx  175 stressed-skin tail members: capped 0 (tension 0, compression 0), worst ask 0.46x its section (507, flownElev/elevUpDuR); unconverged solves refused: 0
+ok   pc6            223 stressed-skin tail members: capped 11 (tension 0, compression 11), worst ask 1.42x its section (299, elevUpD/elevDownD); pinned 11 at <= 1.45 (a conserved skin volume); unconverged solves refused: 0
+GATE TAILCAP: PASS
+### exit 0
+### command exit 0
