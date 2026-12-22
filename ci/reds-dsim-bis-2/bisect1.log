@@ -11,3 +11,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 32 revisions left to test after this (roughly 5 steps)
 [244c4a7c30ee6b83974aa75467dec300fa154508] train L32c: merge origin/a0/wear-tab-eol
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 15 revisions left to test after this (roughly 4 steps)
+[eff1be2b4a65941806e742286e27720af8e94847] G3914: heavy aeroplanes land again: the flap stage gives way to the elevator
+running 'bash' '/tmp/reds-bis/step.sh'
