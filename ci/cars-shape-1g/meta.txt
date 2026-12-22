@@ -1,0 +1,6 @@
+job: cars-shape-1g (from * World, WS-286) - LANDING job (claude/ready/*), run first; reds-eng-bake-3 paused (SIGSTOP) meanwhile, deform-cert-a kept its 2 cores
+branch side: claude/ready/cars-shape-1 = 1f3d3462713743d9d454678287496fa4c7373a75  worktree /workspace/wt-cars-shape-1g-br
+master side: 28eb53644d1633992c9a4fd50a2f758dd4221a6e (HEAD 28eb53644d1633992c9a4fd50a2f758dd4221a6e)  worktree /workspace/wt-cars-shape-1g-ma
+start UTC: 2026-12-22T03:59:09Z  nproc: 4  node: v22.24.0
+per side (from flyDiy/, sides in parallel, built files never committed): node tools/build.js ; node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=OBSTACLE,HITBOX,PREMISES,PREMRASTER,PREMCOOK,CITYHOST,WORLDRENDER,PROGRAMS,SIMWORKER-EDGES,COMMITHYGIENE,BUILT
+a gate cut (ETIMEDOUT at its runner timeout): re-run alone with tools/run_gates_long.js (the same one-liner as deform-cert-a: timeout 10800 s), logged as <side>.long-<ID>.log
