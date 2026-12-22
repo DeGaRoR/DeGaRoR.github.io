@@ -8,3 +8,10 @@ BUILD A build exit 0 | "build":"43250351436d"
 BUILD B HEAD b280efcf1eb879d69a120e79fcc52135c5207592, checked
 BUILD B build exit 0 | "build":"5801289c7b8b"
 LINE 01 exit 0, 36 s | 2 builds, 2 bench_eval copies (flags added: --use-angle=swiftshader --use-gl=angle --enable-unsafe-swiftshader, as page_rig soft; --no-sandbox comes from the box's google-chrome wrapper)
+=== CMD exit=0 2026-12-22T09:23:48Z
+=== CMD 2026-12-22T09:23:48Z: W=$PWD; O=$W/ci/rg-fillchrome-1; F=/tmp/claude-0/s/347597138356/scratchpad/fc; D=/workspace/wt-fc-A; T=run1_A; echo "LINE 02/6 start $(date -u +%T): run 1 of build A, alone on the box"; st=$(date +%s); cd $D || exit 9; [ -f $F/bench_eval_soft_A.js ] || { echo "ENV: no bench_eval copy A"; exit 9; }; node flyDiy/tools/_serve.js 8732 $D --localhost > $O/$T.serve.log 2>&1 & SV=$!; for i in $(seq 1 30); do grep -q "_serve.js on" $O/$T.serve.log && break; sleep 1; done; C="node $F/bench_eval_soft_A.js --url \"http://localhost:8732/flyDiy/index.html?welcome=0&gfx=gamer\" --file $F/probe_fillchrome.js --ready \"1\""; echo "LINE 02: from $D, timeout 3600: $C"; timeout 3600 bash -c "$C" > $O/$T.json 2> $O/$T.err; e=$?; kill $SV 2>/dev/null; wait $SV 2>/dev/null; echo "LINE 02 exit $e, $(( $(date +%s) - st )) s | $(wc -c < $O/$T.json) bytes of JSON | $(head -c 160 $O/$T.json)"; bash /tmp/claude-0/s/347597138356/scratchpad/q/fc_push.sh >/dev/null 2>&1; exit $e
+LINE 02/6 start 09:23:48: run 1 of build A, alone on the box
+LINE 02: from /workspace/wt-fc-A, timeout 3600: node /tmp/claude-0/s/347597138356/scratchpad/fc/bench_eval_soft_A.js --url "http://localhost:8732/flyDiy/index.html?welcome=0&gfx=gamer" --file /tmp/claude-0/s/347597138356/scratchpad/fc/probe_fillchrome.js --ready "1"
+NOTE 10:09:08 memory kill during this run (dmesg: Killed process 8574 (chrome) total-vm:1536701000kB, anon-rss:5994344kB, ~09:28Z, 5 min in): the page is dead, the run ended now by the runner (10:10Z) instead of waiting out its 1 h timeout
+Terminated
+LINE 02 exit 143, 2720 s | 0 bytes of JSON | 

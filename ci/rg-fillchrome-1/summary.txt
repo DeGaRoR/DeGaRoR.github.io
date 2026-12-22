@@ -8,9 +8,12 @@ BUILD A build exit 0 | "build":"43250351436d"
 BUILD B HEAD b280efcf1eb879d69a120e79fcc52135c5207592, checked
 BUILD B build exit 0 | "build":"5801289c7b8b"
 LINE 01 exit 0, 36 s | 2 builds, 2 bench_eval copies (flags added: --use-angle=swiftshader --use-gl=angle --enable-unsafe-swiftshader, as page_rig soft; --no-sandbox comes from the box's google-chrome wrapper)
+LINE 02/6 start 09:23:48: run 1 of build A, alone on the box
+LINE 02: from /workspace/wt-fc-A, timeout 3600: node /tmp/claude-0/s/347597138356/scratchpad/fc/bench_eval_soft_A.js --url "http://localhost:8732/flyDiy/index.html?welcome=0&gfx=gamer" --file /tmp/claude-0/s/347597138356/scratchpad/fc/probe_fillchrome.js --ready "1"
+LINE 02 exit 143, 2720 s | 0 bytes of JSON | 
 
 # per run (the JSON whole in <run>.json; stderr in <run>.err)
-  run1_A (build A): NOT RUN YET
+  run1_A (build A): NO RESULT: empty output | stderr tail: 
   run1_B (build B): NOT RUN YET
   run2_A (build A): NOT RUN YET
   run2_B (build B): NOT RUN YET
