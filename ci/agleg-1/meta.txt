@@ -7,3 +7,5 @@ then, as asked: every gate red here runs again on origin/master's head (fetched 
 order: 'wherever A0's jobs go' (A0 Integration, the coordinator): after the a0- and pl- jobs (WORKER-4's rule), ahead of the other jobs
 node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (SwiftShader)
 start: 2026-12-22T11:11:12Z; alone, light lane closed
+master side: origin/master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (8dec759d69ab53a0ca2d5745bd10ef3e4429c302); cmd from flyDiy/: node --max-old-space-size=6144 tools/run_gates.js --no-build --jobs=2 --only=ARCHETYPES,DERIVED,JOINPARITY; start 2026-12-22T14:16:53Z
+end: 2026-12-22T17:17:06Z

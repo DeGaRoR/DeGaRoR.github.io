@@ -15,3 +15,9 @@ JOINPARITY: FAIL  (GATE JOINPARITY: 4 FAIL)
     FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
     FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
     FAIL no tool flies a validated build raw: _angledleg_check.js
+
+BY NAME (numbers as #), each gate red on the branch against origin/master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302: rows on both / only on the branch / only on master
+  ARCHETYPES: master FAIL; rows on both 4 / only on the branch 0 / only on master 0
+  DERIVED: master FAIL; rows on both 1 / only on the branch 0 / only on master 0
+  JOINPARITY: master FAIL; rows on both 3 / only on the branch 1 / only on master 0
+      only on the branch: FAIL no tool flies a validated build raw: _angledleg_check.js
