@@ -1,7 +1,9 @@
 RUNNING (partial log)
 PILOT PASS [3 shards: PASS PASS PASS]
-PILOTCANFLY NO VERDICT (no section in the log: not run or cut)
-TAKEOFF NO VERDICT (no section in the log: not run or cut)
+PILOTCANFLY PASS
+TAKEOFF FAIL | first failing line: FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+  FAIL rows (1), word for word:
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 PILOTACT NO VERDICT (no section in the log: not run or cut)
 SLOPE NO VERDICT (no section in the log: not run or cut)
 TAILWHEEL NO VERDICT (no section in the log: not run or cut)
@@ -21,7 +23,7 @@ UNIFY NO VERDICT (no section in the log: not run or cut)
 PILOTMATRIX NO VERDICT (no section in the log: not run or cut)
 SKISFLY NO VERDICT (no section in the log: not run or cut)
 
-TOTALS: 1 PASS, 1 FAIL, 11 NO VERDICT, 0 SKIPPED (of 13)
+TOTALS: 2 PASS, 2 FAIL, 9 NO VERDICT, 0 SKIPPED (of 13)
 
 Log section lines:
 ### (restarted after a container restart at 03:34Z; the first run, cut, is in run1-cut-by-container-restart.log)
