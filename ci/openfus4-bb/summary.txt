@@ -1,0 +1,3 @@
+DONE openfus4-bb: the last run (master gen + page + parts, BUGBATCH --only ws035) exit 1 - every GATE line and row word for word in run.log
+
+ref 392d1499e72fe71db7f6f79a385573913ad3200e (claude/garage-openfus-4), no build (test_build.js builds in the worktree itself; nothing built is committed). Your command as sent, side-run beside the box queue. The three tools files replaced in the worktree only (from b9fafbf67), never committed.

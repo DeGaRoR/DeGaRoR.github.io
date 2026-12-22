@@ -1,0 +1,11 @@
+origin/master b9fafbf67 (fetched at job start)
+job: openfus4-bb
+ref: 392d1499e72fe71db7f6f79a385573913ad3200e
+sha: 392d1499e72fe71db7f6f79a385573913ad3200e
+start: 2026-12-22T05:42:37Z
+nproc: 4
+node: v22.23.5
+cmd: mkdir -p ci/openfus4-bb; cd flyDiy && node --max-old-space-size=4096 tools/_bugbatch_check.js ; node --max-old-space-size=4096 tools/_parts_check.js ; node --max-old-space-size=4096 tools/test_build.js 2>&1 | tail -40 ; echo "=== MASTER GEN + PAGE + PARTS (ws035 must be red) ===" ; for f in _cage_gen.js _cage_page5.js _cage_parts.js; do git show b9fafbf67:flyDiy/tools/$f > tools/$f; done ; node --max-old-space-size=4096 tools/_bugbatch_check.js --only ws035; r2=$?; cd ..; printf "%s\n\n%s\n" "DONE openfus4-bb: the last run (master gen + page + parts, BUGBATCH --only ws035) exit $r2 - every GATE line and row word for word in run.log" "ref 392d1499e72fe71db7f6f79a385573913ad3200e (claude/garage-openfus-4), no build (test_build.js builds in the worktree itself; nothing built is committed). Your command as sent, side-run beside the box queue. The three tools files replaced in the worktree only (from b9fafbf67), never committed." > ci/openfus4-bb/summary.txt
+exit: 0
+end: 2026-12-22T05:45:22Z
+out: claude/ci-results-openfus4-bb (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
