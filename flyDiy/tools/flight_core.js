@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 83b76277876306d3
+// body-sha256: 41c09a98e2580f62
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -16330,9 +16330,15 @@ const BIOMES = (() => {
     // FOREST-EDGE (KNOBS edge*): the signed distance to the forest's edge (+ in, - out, m) over `isForest(x, z)` - a chamfer
     // field per tile, cached, read bilinear; the renderer's tree fill and tools/veg_bench.js build it on the same test
     B.edgeOn = true;
+    B.edgeCap = 2048;   // the edge field's tiles kept (TREE-WALK): ~19 MB at the shipped cell
     B.edgeField = isForest => {
       let K, c, T, M, n, ver = -1; const cache = new Map();
-      const lay = () => { K = B.knobs(); c = K.edgeCell; T = K.edgeTile; M = Math.ceil(K.edgeMargin / c); n = Math.round(T / c) + 2 * M; cache.clear(); ver = B.kver; };   // (again on a setKnobs: the cell, the tile, the margin)
+      // TREE-WALK (A0 20 Dec): THE TILES OUTLIVE A CHUNK'S PART. The store was emptied whole at 512 tiles (a 1 km chunk part reads
+      // ~40), so a chunk's complement rebuilt the tiles its base had built a few parts before - a fifth of the walk. Now the oldest
+      // quarter goes past `cap` (B.edgeCap, tiles of n x n floats: 9.2 KB at the 6 m cell, 192 m tile, 48 m margin) and the last
+      // tile read is kept at hand. A tile is the same numbers whenever it is built: the same trees
+      let lastKey = NaN, lastT = null;
+      const lay = () => { K = B.knobs(); c = K.edgeCell; T = K.edgeTile; M = Math.ceil(K.edgeMargin / c); n = Math.round(T / c) + 2 * M; cache.clear(); lastKey = NaN; lastT = null; ver = B.kver; };   // (again on a setKnobs: the cell, the tile, the margin)
       lay();
       const build = (ti, tj) => {
         const ox = ti * T - M * c, oz = tj * T - M * c, F = new Uint8Array(n * n), Din = new Float32Array(n * n), Dout = new Float32Array(n * n), BIG = 1e6, a = c, b = c * Math.SQRT2;
@@ -16348,12 +16354,16 @@ const BIOMES = (() => {
       const at = (x, z) => {
         if (ver !== B.kver) lay();
         const ti = Math.floor(x / T), tj = Math.floor(z / T), key = ti * 100003 + tj;
-        let t = cache.get(key); if (!t) { if (cache.size > 512) cache.clear(); t = build(ti, tj); cache.set(key, t); }
+        let t = (key === lastKey || (B.edgeFault && lastT)) ? lastT : cache.get(key);   // (edgeFault: GATE TREEWALK's planted fault, any point reads the last tile)
+        if (!t) { const cap = B.edgeCap; if (cache.size >= cap) { let k = cache.size - Math.floor(cap * 0.75); for (const o of cache.keys()) { if (k-- <= 0) break; cache.delete(o); } }
+          t = build(ti, tj); cache.set(key, t); }
+        lastKey = key; lastT = t;
         const u = (x - t.ox) / c - 0.5, v = (z - t.oz) / c - 0.5, i = Math.max(0, Math.min(n - 2, Math.floor(u))), j = Math.max(0, Math.min(n - 2, Math.floor(v)));
         const fu = u - i, fv = v - j, k = j * n + i, S = t.S;
         return (S[k] * (1 - fu) + S[k + 1] * fu) * (1 - fv) + (S[k + n] * (1 - fu) + S[k + n + 1] * fu) * fv;
       };
-      at.clear = () => cache.clear();
+      at.clear = () => { cache.clear(); lastKey = NaN; lastT = null; };
+      at.size = () => cache.size;
       return at;
     };
     // the canopy a tree d m inside the edge stands at (null: the map's own): `canIn` the interior's, read by the caller
