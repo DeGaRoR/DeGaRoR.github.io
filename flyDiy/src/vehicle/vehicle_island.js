@@ -214,7 +214,7 @@ function vehIslandSpec(RG, opts) {
   const maxOff = opts.maxOff ?? 600;
   const targets = [];
   for (const a of opts.aerodromes || []) targets.push({ id: a.id, name: a.name || a.id, x: a.stand ? a.stand.x : a.x, z: a.stand ? a.stand.z : a.z, kind: 'field' });
-  for (const s of opts.sites || []) targets.push({ id: s.id, name: s.name || s.id, x: s.x, z: s.z, kind: s.kind || 'site', max: s.max });
+  for (const s of opts.sites || []) targets.push(Object.assign({ id: s.id, name: s.name || s.id, x: s.x, z: s.z, kind: s.kind || 'site', max: s.max }, s.lot ? { lot: s.lot } : {}));
   for (const T of targets) {
     const n = nearest(T.x, T.z, comp);
     if (!n || n.d > (T.max != null ? T.max : maxOff)) { placeRep.push({ id: T.id, name: T.name, ok: false, off: n ? +n.d.toFixed(0) : null }); continue; }
@@ -223,7 +223,7 @@ function vehIslandSpec(RG, opts) {
     // not line up and stopped 3.2 m off; TOW-LAUNCH, L39: 96 deg from taxi:HOME:0 onto taxi:HOME:1, a car pulling away 6 m
     // short cut it by 3.7 m), never past the road's middle
     const e0 = T.kind === 'field' ? 15 : VI_STOP_IN, s = Math.max(Math.min(e0, n.len / 2), Math.min(n.s, n.len - Math.min(e0, n.len / 2)));
-    places.push({ id: T.id, name: T.name, road: n.ri, s, kind: 'stop', side: 1, target: [T.x, T.z], off: +n.d.toFixed(1), what: T.kind });
+    places.push(Object.assign({ id: T.id, name: T.name, road: n.ri, s, kind: 'stop', side: 1, target: [T.x, T.z], off: +n.d.toFixed(1), what: T.kind }, T.lot ? { lot: T.lot } : {}));
     placeRep.push({ id: T.id, name: T.name, ok: true, off: +n.d.toFixed(0), road: roads[n.ri].road });
   }
   // the runway ends: '<field> · runway <n>', 40 m in from each end (the threshold's piano keys), on the runway's road
@@ -261,6 +261,40 @@ const VI_CAR_PLACES = [
   { id: 'car:tramway', site: 'tw_s_valley', name: 'Skyline Tramway valley station' },   // (Copperhead Mine: its streets are a network of their own - no road to it from the rest of the island, 9.1 km off one)
   { id: 'car:cannery', site: 's7', name: 'the cannery at Cannery Runway' },
 ];
+// (WS-534, the user 22 Dec: "we'll place areas of type car park that will act as the point to reach for the car. Maybe you can
+// already use this principle") THE CAR PARKS: every area of the record whose marks say 'parking' is a destination - 'P <where>'
+// - the parking/taxiway update's own principle: a car park drawn on the map is a place a car can go. Areas within 150 m of
+// each other are one car park (the largest the lot driven into). Its name: the area's own (name / props.name), else what is
+// beside it - a ferry within 250 m ('the ferry dock'), else the nearest named site within 250 m - else 'car park'. A lot: its
+// rectangle's centre, half-sizes and yaw (or the polygon's centre and box), the stop on the road nearest it (80 m at most:
+// a car park touches its road), then the van rolls in and parks at its centre (vehicle_drive.js plan)
+const VI_PARK_CLUSTER = 150, VI_PARK_LABEL = 250;
+function viCarParks(rec) {
+  const L = (rec && rec.layers) || {}, out = [];
+  const lots = [];
+  for (const a of L.areas || []) {
+    const pr = a.props || {}; if (!pr.marks || pr.marks.kind !== 'parking') continue;
+    let c, hw, hd, yaw = 0;
+    if (a.rect && a.rect.c) { c = [a.rect.c[0] ?? a.rect.c.x, a.rect.c[1] ?? a.rect.c.z]; hw = a.rect.hw; hd = a.rect.hd; yaw = a.rect.yaw || 0; }
+    else if (Array.isArray(a.poly) && a.poly.length >= 3) {
+      const P = a.poly.map(q => [q[0] ?? q.x, q[1] ?? q.z]); c = [P.reduce((s, q) => s + q[0], 0) / P.length, P.reduce((s, q) => s + q[1], 0) / P.length];
+      hw = (Math.max(...P.map(q => q[0])) - Math.min(...P.map(q => q[0]))) / 2; hd = (Math.max(...P.map(q => q[1])) - Math.min(...P.map(q => q[1]))) / 2;
+    } else continue;
+    lots.push({ id: a.id, name: (typeof a.name === 'string' && a.name.trim()) || (typeof pr.name === 'string' && pr.name.trim()) || null, c, hw, hd, yaw, area: hw * hd });
+  }
+  const used = new Set();
+  for (const A of lots.slice().sort((p, q) => q.area - p.area)) {
+    if (used.has(A.id)) continue;
+    const grp = lots.filter(B => !used.has(B.id) && Math.hypot(B.c[0] - A.c[0], B.c[1] - A.c[1]) < VI_PARK_CLUSTER);
+    for (const B of grp) used.add(B.id);
+    const named = grp.find(B => B.name);
+    let where = named ? named.name : null;
+    if (!where) { const fe = (L.objects || []).find(o => /ferry/i.test(String(o.key || '')) && Math.hypot(o.x - A.c[0], o.z - A.c[1]) < VI_PARK_LABEL); if (fe) where = 'the ferry dock'; }
+    if (!where) { let b = null, bd = VI_PARK_LABEL; for (const s of L.sites || []) { if (!s.at || !s.name) continue; const d = Math.hypot(s.at.x - A.c[0], s.at.z - A.c[1]); if (d < bd) { bd = d; b = s; } } if (b) where = b.name; }
+    out.push({ id: 'park:' + A.id, name: 'P ' + (where || 'car park'), x: A.c[0], z: A.c[1], kind: 'park', max: 80, lot: { c: A.c, hw: A.hw, hd: A.hd, yaw: A.yaw, areas: grp.map(B => B.id) } });
+  }
+  return out;
+}
 function viCarSites(rec) {
   const L = (rec && rec.layers) || {}, out = [];
   for (const C of VI_CAR_PLACES) {
@@ -286,6 +320,7 @@ function vehIslandFromWorld(world, h) {
     if (S && S.at) sites.push({ id: S.id, name: S.name || S.id, x: S.at.x, z: S.at.z, kind: 'site', max: q.max != null ? q.max : 80 }); }
   const T = h.town; if (T) { const hall = ((P.rec && P.rec.layers && P.rec.layers.sites) || []).find(s => s.id === T.site); if (hall && hall.at) sites.push({ id: T.id, name: T.name, x: hall.at.x, z: hall.at.z, kind: 'town' }); }
   if (h.carPlaces !== false) for (const c of viCarSites(P.rec)) sites.push(c);
+  if (h.carParks !== false) for (const c of viCarParks(P.rec)) sites.push(c);   // (WS-534: every car park on the map)
   const RG = O.roadGraph();
   const I = vehIslandSpec(RG, { rec: P.rec, toWorld: (x, z) => O.frame.toWorld(x, z), aerodromes: aero, sites, from: h.from, runways,
     ground: (x, z) => !!VI_DRIVABLE[world.surface(x, z)], height: (x, z) => world.terrainH(x, z), joinCrossings: h.joinCrossings, tTol: h.tTol });
@@ -293,4 +328,4 @@ function vehIslandFromWorld(world, h) {
   return I;
 }
 
-if (typeof module !== 'undefined') module.exports = { vehIslandSpec, vehIslandFromWorld, viCross, viSegFoot, VI_CAR_PLACES, viCarSites };
+if (typeof module !== 'undefined') module.exports = { vehIslandSpec, vehIslandFromWorld, viCross, viSegFoot, VI_CAR_PLACES, viCarSites, viCarParks };

@@ -847,6 +847,21 @@ function makeDriver(car, G, tune) {
     if (!isFinite(w)) { const p = pose(), L = vehGraphLocate(G, p.x, p.z, p.hdg); w = G.edges[L.e].w; }
     return w;
   }
+  // (WS-534) INTO A CAR PARK: a place with a lot (vehicle_island.js viCarParks) - past the stop on the road the leg turns off
+  // into the lot: in through the side of its rectangle nearest the road, 4 m inside it, to its middle where the van parks
+  // (the lot's middle the end of the leg: D.stopAt). A place without a lot: the leg as it was
+  function lotIn(poly, P) {
+    if (!P.lot || poly.length < 2) return poly;
+    const Lt = P.lot, c = Math.cos(Lt.yaw || 0), s = Math.sin(Lt.yaw || 0), e = poly[poly.length - 1];
+    // the stop in the lot's own frame, the nearest point of its rectangle, 4 m in
+    const dx = e[0] - Lt.c[0], dz = e[1] - Lt.c[1], u = dx * c + dz * s, v = -dx * s + dz * c;
+    const hu = Math.max(1, Lt.hw - 4), hv = Math.max(1, Lt.hd - 4), cu = vdClamp(u, -hu, hu), cv = vdClamp(v, -hv, hv);
+    const inPt = [Lt.c[0] + cu * c - cv * s, Lt.c[1] + cu * s + cv * c];
+    const out = poly.slice();
+    if (Math.hypot(inPt[0] - e[0], inPt[1] - e[1]) > 2 && Math.hypot(inPt[0] - Lt.c[0], inPt[1] - Lt.c[1]) > 2) out.push(inPt);
+    out.push([Lt.c[0], Lt.c[1]]);
+    return out;
+  }
   // (WS-533) the junctions a path passes through (G.turns' junctions within 3 m of a sample): [{ s, x, z }] in order
   function pathJunctions(path) {
     const P = path.pts, out = []; if (P.length < 2) return out;
@@ -869,7 +884,7 @@ function makeDriver(car, G, tune) {
     if (!R) { say('no-route', 'no road to ' + placeName(to)); D.phase = 'IDLE'; return 'none'; }
     if (R.kind === 'drive') {
       const P = G.places[to];
-      startLeg({ poly: legPoly(R.nodes.slice(0, -1), [P.x, P.z], P.w), stop: true, then: 'arrive', w: legW(R.nodes) });
+      startLeg({ poly: lotIn(legPoly(R.nodes.slice(0, -1), [P.x, P.z], P.w), P), stop: true, then: 'arrive', w: legW(R.nodes) });
       say('route', (why || 'route') + ': ' + Math.round(R.cost) + ' m to ' + placeName(to));
       return 'replan';
     }
@@ -881,7 +896,7 @@ function makeDriver(car, G, tune) {
     }
     if (!U && R.drive) {
       const P = G.places[to];
-      startLeg({ poly: legPoly(R.drive.nodes.slice(0, -1), [P.x, P.z], P.w), stop: true, then: 'arrive', w: legW(R.drive.nodes) });
+      startLeg({ poly: lotIn(legPoly(R.drive.nodes.slice(0, -1), [P.x, P.z], P.w), P), stop: true, then: 'arrive', w: legW(R.drive.nodes) });
       say('route', (why || 'route') + ': ' + Math.round(R.drive.cost) + ' m to ' + placeName(to) + ' (no U-turn fits: on the long way)');
       return 'replan';
     }
