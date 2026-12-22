@@ -8,3 +8,5 @@ eae624e14 exit 0 | 2026-11-03 PHONE-1b (built): index.html, dev.html, sw.js, ver
 af8116aa9 exit 0 | 2026-11-04 train L31b (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 2f0d5dd28
 244c4a7c3 exit 1 | 2026-11-05 train L32c: merge origin/a0/wear-tab-eol
 eff1be2b4 exit 1 | 2026-11-04 G3914: heavy aeroplanes land again: the flap stage gives way to the elevator
+8eda39a80 exit 1 | 2026-11-04 train L31c: merge origin/claude/ready/buoy-lamps
+2c1644414 exit 0 | 2026-11-04 train L31c: merge origin/claude/ready/atmo-wrap

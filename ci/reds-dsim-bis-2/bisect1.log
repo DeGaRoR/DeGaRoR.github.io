@@ -17,3 +17,9 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 7 revisions left to test after this (roughly 3 steps)
 [8eda39a80f1aeaf1363a1049920341ab50f54bfc] train L31c: merge origin/claude/ready/buoy-lamps
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[2c16444142d718b9a40c0616b8c6adc78eecc46c] train L31c: merge origin/claude/ready/atmo-wrap
+running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[5465135e158187b75423cc01ae7832067bd6a5b3] train L31c: merge origin/claude/ready/lights-warn
+running 'bash' '/tmp/reds-bis/step.sh'
