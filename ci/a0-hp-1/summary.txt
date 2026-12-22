@@ -23,6 +23,7 @@ LINE 09/27 start 02:41:22, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 09 exit 1, 631 s | 14 GATE lines, 2 FAIL
 LINE 10/27 start 02:51:55, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BEAMSIMD,DMGHULL,LIGHTWING,DESIGNCHECK,PILOT,ENGCONFIG,AFB0220
 LINE 10 exit 1, 711 s | 9 GATE lines, 3 FAIL
+LINE 11/27 start 03:03:49, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,PAGERIG,GLLOSS,PHONEFX,LAZY,SHEDSHADOW,DMGPAGEW,DMGOCCUPANT
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   BOOT             PASS       line 04: GATE BOOT: PASS
@@ -134,14 +135,14 @@ LINE 10 exit 1, 711 s | 9 GATE lines, 3 FAIL
         FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
         FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
   AFB0220          PASS       line 10: GATE AFB0220: PASS
-  NIGHTEXPOSURE    NOT RUN YET (line 11)
-  PAGERIG          NOT RUN YET (line 11)
-  GLLOSS           NOT RUN YET (line 11)
-  PHONEFX          NOT RUN YET (line 11)
-  LAZY             NOT RUN YET (line 11)
-  SHEDSHADOW       NOT RUN YET (line 11)
-  DMGPAGEW         NOT RUN YET (line 11)
-  DMGOCCUPANT      NOT RUN YET (line 11)
+  NIGHTEXPOSURE    RUNNING    (line 11)
+  PAGERIG          RUNNING    (line 11)
+  GLLOSS           RUNNING    (line 11)
+  PHONEFX          RUNNING    (line 11)
+  LAZY             RUNNING    (line 11)
+  SHEDSHADOW       RUNNING    (line 11)
+  DMGPAGEW         RUNNING    (line 11)
+  DMGOCCUPANT      RUNNING    (line 11)
   GARAGEBUGS-PAGE  NOT RUN YET (line 12)
   CESSNAVREF       NOT RUN YET (line 13)
   LOAD             NOT RUN YET (line 13)
