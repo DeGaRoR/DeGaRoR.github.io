@@ -1,4 +1,4 @@
-reds-full8d-2: line 7/16 in 13:29:10
+reds-full8d-2: line 8/16 in 13:59:48
 reds-full8d-2 (* A0 REDS, the fresh full count of master): ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master after hotfix 2, BUILT: no build); list full8d/reds-full8d-2.txt from claude/reds-full-jobs 3dfee2d61, every line from flyDiy/ in order, alone on the box
 tools/run_gates_long.js is made by line 1; never committed
 verdicts from each gate's own GATE lines only; no GATE line = NO VERDICT (reason); a gate with no GATE line, or killed for memory, ran once more alone --jobs=1 (both shown)
@@ -73,10 +73,10 @@ L07 DMGHEAL          PASS
 L07 SIMDIVERGE       PASS
 L07 JOINPARITY       3 FAIL
 L07 GARAGEBUGS-PAGE  PASS
-L08 GLIDE            not run yet
-L08 GEN              not run yet
-L08 MISSIONFEAS      not run yet
-L08 STORESPOT        not run yet
+L08 GLIDE            4x PASS / PASS / PASS / PASS
+L08 GEN              4x PASS / PASS / PASS / PASS
+L08 MISSIONFEAS      FAIL (2)
+L08 STORESPOT        PASS
 L09 WINGFLEX         not run yet
 L09 UNIFY            not run yet
 L09 WS109            not run yet
@@ -88,7 +88,7 @@ L13 PHONETRIP        not run yet
 L14 INSTANT          not run yet
 L15 DMGUPLOAD        not run yet
 line 16 (for n in 12 2 11 22 53 23 108 54; do echo "): not run yet
-note: POSEBACK print two GATE lines, one of information and one "PASS", none FAIL: counted PASS
+note: POSEBACK, GLIDE, GEN print two GATE lines, one of information and one "PASS", none FAIL: counted PASS
 
 == L02.log: ===== LINE 2/16 2026-12-22T12:28:04Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,PACKINPUTS,TOTEM,HANGARVIEW,PACE,LIVERYTEXT,PACECADENCE,ROUTES,PATCHBOUNDS,HYPOT,BOOMBOX,FADES,DAY,L -> ===== EXIT 0 2026-12-22T12:28:09Z
 == L03.log: ===== LINE 3/16 2026-12-22T12:28:12Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,DEPOSITCOST,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,SNOWMUDFX,ANIMOTION -> ===== EXIT 0 2026-12-22T12:29:03Z
@@ -104,5 +104,9 @@ note: POSEBACK print two GATE lines, one of information and one "PASS", none FAI
       FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
       FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
       FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+== L08.log: ===== LINE 8/16 2026-12-22T13:29:13Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE,GEN,MISSIONFEAS,STORESPOT -> ===== EXIT 1 2026-12-22T13:59:48Z
+  MISSIONFEAS FAIL rows, word for word:
+      FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+        FAIL 3d ...and stops on the stand  (913.6 m)
 
-counts so far: PASS 67 / FAIL 2 / NO VERDICT 0
+counts so far: PASS 70 / FAIL 3 / NO VERDICT 0
