@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-22T00:57:27Z
-RUNNING: none (idle)
-QUEUE PLACES: 1 pl-exp-g3 (* Perf Lead; 2f2f8857d, 8 gates; a pl- job, first after the running job) / 2 planes-cabin-1-a2 (* Planes; 0c01992e5, 21 gates with BOATLAB) / 3 planes-cabin-1-m (* Planes; master 6167a7873, 19 gates with BOATLAB) / 4 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 5 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built) / 6 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min) / 7 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 8 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 9 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates) / 10 heads-1 (* Livery; line A a272f6863 vs line B master 28eb53644, built; 30 gates each)
+2026-12-22T00:57:40Z
+RUNNING: pl-exp-g3 since 00:57Z (8 gates, --jobs=2; then planes-cabin-1-a2)
+QUEUE PLACES: 1 planes-cabin-1-m (* Planes; master 6167a7873, 19 gates with BOATLAB) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built) / 4 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min) / 5 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 6 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 7 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates) / 8 heads-1 (* Livery; line A a272f6863 vs line B master 28eb53644, built; 30 gates each)
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
