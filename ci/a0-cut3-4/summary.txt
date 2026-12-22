@@ -96,7 +96,7 @@ WATERTANK PENDING (not printed yet)
 WINCH PENDING (not printed yet)
 FLEX PENDING (not printed yet)
 DMGINST PENDING (not printed yet)
-RODROW PENDING (not printed yet)
+RODROW PASS
 JOIN PENDING (not printed yet)
 COVERIDLE PENDING (not printed yet)
 GARAGERES PENDING (not printed yet)
@@ -125,7 +125,7 @@ DMGCRASHUI PENDING (not printed yet)
 PHONETRIP PENDING (not printed yet)
 DMGUPLOAD PENDING (not printed yet)
 
-totals: 81 PASS, 2 FAIL, 0 NO VERDICT, 0 SKIPPED, 34 PENDING (run still going) of 117
+totals: 82 PASS, 2 FAIL, 0 NO VERDICT, 0 SKIPPED, 33 PENDING (run still going) of 117
 
 PHONETAP SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
 PRECISE SKIPPED-BROWSER (withheld by the node-only runner; see meta.txt)
