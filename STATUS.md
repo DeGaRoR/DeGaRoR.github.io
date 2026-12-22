@@ -1,18 +1,16 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-22T19:39:04Z (UTC)
+- updated: 2026-12-22T19:39:24Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
 - reds-dsim-bis-2 (from * A0 REDS, 903e53373 claude/reds-bis): bisect round 2 (GOODS c2d1b7081 46388ff18 d7e181f4e, BAD 37dd63efe = hotfix 166): c2d1b7081 and 46388ff18 probe red, d7e181f4e good, so stage 1 is bisecting d7e181f4e..37dd63efe (~9 steps); running HERE since 18:07Z in its own worktree (no helper was awake). out: claude/ci-results-reds-dsim-bis-2
-- rg-snow-1 (from * World · rocks & ground, A 1e5ac706a claude/snow-detail-1 built; B master b9fafbf67 only for A's reds): 22 gates, all in run_gates and all node (SPLAT goes to Chrome only with --gpu, which run_gates doesn't pass). Handed to the baron-1 helper at 17:08Z. out: claude/ci-results-rg-snow-1
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 - planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): batch 1 (stopped by an out-of-memory kill at 17:33Z) gave STOL, GEN (4 shards), UISMOKE PASS; batch 2, the other 10 gates, running HERE since 18:07Z. out: claude/ci-results-planes-ws518-b1 Then the 64 gates of * Planes' 81-gate list it hasn't run (side B of the card round).
-- cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. The first two helpers never woke (cancelled there); now QUEUED on the baron-1 helper, to start right after rg-snow-1. out: claude/ci-results-cards-m3a
-- cards-m3b (from A0 Integration, master 8dec759d6, built): 30 damage gates; DMGCERTCOST, DMGDETERMINISM and DMGGLASS SKIPPED-BROWSER. The pilot helper never woke (cancelled there); now QUEUED on the heads-1 helper, to start right after ninefl-4. out: claude/ci-results-cards-m3b
-- ninefl-4 (from * Pilot, 086f9be7e claude/nine-strips-flare, built): pilot_trace ultralight --stand, then PILOT,WS109,STOL,NINESTRIPS,TOUR,APSIMTIME --jobs=2 (all node, checked). Handed to the reused heads-1 helper at 14:49Z. out: claude/ci-results-ninefl-4
+- cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. RUNNING on the baron-1 helper since ~19:3xZ (5 of 85 jobs at 19:35Z). out: claude/ci-results-cards-m3a
+- cards-m3b (from A0 Integration, master 8dec759d6, built): 30 damage gates; DMGCERTCOST, DMGDETERMINISM and DMGGLASS SKIPPED-BROWSER. RUNNING on the heads-1 helper since ~19:3xZ. out: claude/ci-results-cards-m3b
 
 ## Queue (in order)
 - planes-ws518-a3 (from * Planes, 9f94fda26, built): 81 gates (77 run; BETA, DMGCERTCOST, PHONETAP SKIPPED-BROWSER; CARDS node part via --no-browser). Sent to the garageids-2 helper at 19:33Z (it may not wake: it then comes HERE after b1). out: claude/ci-results-planes-ws518-a3
@@ -20,6 +18,8 @@
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- rg-snow-1 (from * World · rocks & ground; baron-1 helper): DONE. A 1e5ac706a: 19 PASS / 3 FAIL (DMGSCAR 2 of 111, FRAMECOST 15, GROUNDLIB 3). B master b9fafbf67, A's reds only: DMGSCAR FAIL (2 of 111), FRAMECOST FAIL (15), GROUNDLIB PASS. So only GROUNDLIB is red on A alone. out: claude/ci-results-rg-snow-1
+- ninefl-4 (from * Pilot, 086f9be7e, built; heads-1 helper): DONE, 18 PASS / 4 FAIL / 1 CUT by rows (gates and shards). FAIL: WS109 shard 1 (6: c172 HOME student rejected take-off; jodel w4 capsized), STOL ("a shorter lift-off run (126.6 vs 105.5 m)"), TOUR shards 0 (2) and 2 (1); CUT: TOUR shard 1 at its 3600 s timeout. PILOT, NINESTRIPS (10 shards), APSIMTIME PASS. pilot_trace output in flyDiy/ci/ninefl-4/. out: claude/ci-results-ninefl-4
 - reds-ws189-k225 (from * A0 REDS, 090c14161, built): END 0. V7 K2.25 from the probe copy: D1.0 FAIL ("beam: 1.5 m/s into the float - the hull meets it (4 nodes in contact at the most), the simulation finite"), D1.25 / 1.5 / 1.75 / 2.0 PASS; wall 1.46 m/s into / off on every row. out: claude/ci-results-reds-ws189-k225
 - reds-ws189-k125c15 (from * A0 REDS, 090c14161, built): END 0. V8 K1.25 C1.5 from the probe copy: D1.5 FAIL ("beam: no hull node climbs onto the deck ... 0.04 m about its top, < 0"), D1.0 / 1.25 / 1.75 / 2.0 PASS; wall 1.45 m/s into / off on every row. out: claude/ci-results-reds-ws189-k125c15
 - reds-ws189-k150 (from * A0 REDS, e766b0703, built): END 0. V7 K1.5 from the probe copy: D1.0 FAIL ("beam: the lower wing passes over the deck at its own height, it is not lifted onto"), D1.25 / 1.5 / 1.75 / 2.0 PASS; wall 1.45 m/s into / off on every row; trace in trace.txt. out: claude/ci-results-reds-ws189-k150
