@@ -1,0 +1,25 @@
+DONE - card 38fdd3d5a: GATE DMGGEAR: FAIL; GATE DMGSCAR: FAIL (2 of 111) | master 8dec759d6: GATE DMGGEAR: FAIL; GATE DMGSCAR: FAIL (2 of 111)
+
+Card side: claude/deform-noseleg-wip at 38fdd3d5a2420378c5a493cf9ae62097f8c94dbd (on top of 3519924c4). Master side: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302.
+Both checks ran to their GATE line on both sides (exit 1 each = FAIL). Full table: table.txt (every FAIL/REPORT row, word for word).
+
+DMGGEAR: the same 6 FAIL rows and 2 REPORT rows on both sides, word for word identical (0 only-card, 0 only-master):
+  [twin floatplane] FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  [twin floatplane] FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  [Super Petrel] FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+  [Super Petrel] FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+  [Super Petrel] FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  [Super Petrel] FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+
+DMGSCAR: 2 FAIL on each side, in the metal Cessna's section; one shared, one different each side:
+  on both:      FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  only card:    FAIL  4L the live trail: strokes on the page from 1.26666666666658 s, the seal at 1.3833333333331717 s (the first contact 1.3333333333332038 s); 240 strokes, at most 6 a frame (cap 64), every one queued for the page
+                (master: "ok    4L the live trail: strokes on the page from 1.26666666666658 s, the seal at 4.383333333331243 s (the first contact 1.3666666666665157 s); 298 strokes, ...")
+  only master:  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+                (card: "ok    1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar")
+  REPORT rows: 18 identical, 36 with differing text (numbers), 0 only on one side - all in table.txt.
+
+EARLIER COMMIT (kept, marked): before 38fdd3d5a was on origin, the card side was run on the branch's then tip 3519924c4e8d35a99f51bdc24d2e9100081d49d2;
+logs in card_3519924c4/. Its GATE lines: DMGGEAR: FAIL (the same 8 rows as master, word for word); DMGSCAR: FAIL (2 of 111) with the same
+pattern as 38fdd3d5a (on both: the 6 m/s drop row; only card: 4L the live trail ... 231 strokes ...; only master: the 10 ft/s drop row).
+The table above is 38fdd3d5a vs master only.

@@ -1,0 +1,15 @@
+job: deform-w4-nose   out branch: claude/ci-results-deform-w4-nose
+card SHA: 38fdd3d5a2420378c5a493cf9ae62097f8c94dbd (claude/deform-noseleg-wip; WORKER-4's corrected request)  git rev-parse HEAD in its worktree: 38fdd3d5a2420378c5a493cf9ae62097f8c94dbd
+master SHA: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302  git rev-parse HEAD: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+earlier card SHA (kept under card_3519924c4/): 3519924c4e8d35a99f51bdc24d2e9100081d49d2  git rev-parse HEAD: 3519924c4e8d35a99f51bdc24d2e9100081d49d2
+worktrees: git worktree add --detach <dir> <sha>; nothing committed in them
+build (from flyDiy/): node tools/build.js  -> exit 0 on 38fdd3d5a, 0 on master, 0 on 3519924c4 (card_build.log, master_build.log, card_3519924c4/card_build.log)
+commands (from flyDiy/, one after the other, each wrapped in bash `time`, output 2>&1 to the log):
+  node tools/_dmg_gear_check.js   ; node tools/_dmg_scar_check.js
+order and UTC: 3519924c4 gear+scar, then master gear+scar: start 2026-12-22T15:15:58Z, end 2026-12-22T16:43:00Z
+               38fdd3d5a gear+scar: start 2026-12-22T16:43:02Z, end 2026-12-22T17:23:15Z
+exit codes: every one of the six runs exited 1 (FAIL)
+wall times (bash time, real): gear 38fdd3d5a 27m42s, 3519924c4 28m46s, master 29m00s; scar 38fdd3d5a 12m31s, 3519924c4 15m55s, master 13m20s
+nproc: 4   node -v: v22.24.0   (a cloud container; no other jobs of mine ran alongside)
+note: a first attempt at the 3519924c4 gear check was stopped by me after ~11 min, before it printed anything, and rerun under a longer
+      time limit; it is not counted. table.txt made by tools/cmp.py (reads the two logs only).
