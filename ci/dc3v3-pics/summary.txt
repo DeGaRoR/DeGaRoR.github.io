@@ -1,0 +1,30 @@
+dc3v3-pics (a7ba2a271, built) - the GATE lines:
+GATE PLANELISTS: PASS
+GATE MEDIA: FAIL
+GATE PLANEFICHE: PASS
+BETA: no GATE line - SKIPPED-BROWSER: it launched headless Chromium (plane_shot.js -> /opt/pw-browsers chromium, seen at 08:46Z); the runner is node only, so the runner stopped BETA's process tree at 08:47:58Z. run_gates' own table shows it as FAIL (exit code null) because of that stop; that is not a gate verdict.
+
+PLANELISTS PASS
+MEDIA FAIL  ((exit code 1))
+      FAIL src/viewer/fiche_physics.js references media/fiches/list_56/physics.json, which is not on disk — bake and commit went out of step
+PLANEFICHE PASS
+BETA SKIPPED-BROWSER (stopped by the runner when it launched Chromium; no GATE line)
+    -- last lines:
+    BETA the beta rows' pictures on disk
+      ok   BETA: every beta row has a baked thumbnail and hero on disk (media/thumbs, media/heroes, its key)  (36 rows)
+      ok   BETA: every beta row's pictures are current (baked after its build file's last change)  (36 rows)
+    BETA the beta boot (?beta=1)
+    (exit code null)
+
+totals: 2 PASS, 1 FAIL, 1 NO VERDICT, 0 SKIPPED of 4
+run_gates exit code 1
+
+run_gates' table:
+──────── summary ────────
+PLANELISTS PASS     5.5 s
+MEDIA     FAIL     1.8 s
+BETA      FAIL    66.7 s
+PLANEFICHE PASS    32.2 s
+total            106.2 s
+
+BATTERY: FAIL — never deliver red.
