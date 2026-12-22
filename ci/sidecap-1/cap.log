@@ -1,0 +1,9 @@
+===== build 2026-12-22T12:01:59Z
+tools/flight_core.js (5228.3 KB), index.html (21235.7 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build ba4f2359c312 (496 named inputs), 3066 ms
+===== build exit 0
+===== gates START 2026-12-22T12:02:02Z
+=== PATCHBOUNDS ===
+PASS 889 exact Float64 bounds comparisons against bundled three; cache reuse, patch replacement, order, geometry unchanged
+PASS warm grid vertex reads 27 vs 67500 full walk
+PASS background cap; unchanged forced, explicit-nMax and cheap-quadrant limits
+GATE PATCHBOUNDS: PASS
