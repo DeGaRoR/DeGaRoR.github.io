@@ -1,0 +1,7 @@
+job: a0-rt-fix-1 (A0 Integration, a fork)
+ref: c4c17a7b0b917ad5704bf13aefeab89924cbe735 (claude/a0-roundtrip, source only; run_gates has no --no-build, so it builds first - never committed) in /workspace/wt
+cmd (repo root, capped at 4 h outside): mkdir -p flyDiy/ci/a0-rt-fix-1 && cd flyDiy && node tools/run_gates.js --only=ROUNDTRIP --jobs=1 > ci/a0-rt-fix-1/roundtrip.log 2>&1
+start: 2026-12-22T12:51:34Z
+origin/master fetched fresh: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+HEAD c4c17a7b0b917ad5704bf13aefeab89924cbe735, checked (/workspace/wt)
+end: 2026-12-22T13:12:20Z; exit 1

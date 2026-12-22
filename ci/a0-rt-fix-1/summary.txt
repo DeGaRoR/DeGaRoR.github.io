@@ -1,0 +1,5 @@
+FAIL a0-rt-fix-1: GATE ROUNDTRIP: FAIL (1) (exit 1)
+a0-rt-fix-1 (A0 Integration): mkdir -p flyDiy/ci/a0-rt-fix-1 && cd flyDiy && node tools/run_gates.js --only=ROUNDTRIP --jobs=1 > ci/a0-rt-fix-1/roundtrip.log 2>&1 on c4c17a7b0b917ad5704bf13aefeab89924cbe735; verdict from the GATE line only
+
+FAIL rows, word for word:
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
