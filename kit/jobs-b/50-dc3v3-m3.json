@@ -1,0 +1,3 @@
+{"id":"dc3v3-m3","from":"A0 Integration (master side, for the DC-3 v3 + Skymaster card table)","ref":"b9fafbf677f9fcfe2038fc0f3a1dc6038607798a","refName":"origin/master b9fafbf67 (built locally, never committed)","build":true,
+ "cmds":["node --max-old-space-size=2048 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=PLANELISTS,NEWPLANE,ENGCONFIG,COOL"],
+ "logTxt":true,"out":"claude/ci-results-dc3v3-m3"}
