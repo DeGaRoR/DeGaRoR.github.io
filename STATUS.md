@@ -1,6 +1,6 @@
-2026-12-22T01:08:05Z
-RUNNING: width-c7-2 since 23:57:45Z (FAST TRACK; line A done, line B running)
-QUEUE PLACES: 1 width-c7-2 (running, line B) / 2 a0-hp-5 (A0 hotfix list, a295de805: 13 lines, then its reds on base 28eb53644; AHEAD of everything below; NOTE: tools/_linkframe_check.js of lines 7-8 does not exist on a295de805, so those two lines will read NO VERDICT, THROW (file missing)) / 3 pl-master-tf / 4 pl-aero-g1 (whole battery on bb1d86b64) / 5 engrows-2-ab (batch 2 of 7 next) / 6 garageids-2
+2026-12-22T01:10:04Z
+RUNNING: a0-hp-5 since 01:09Z (A0 hotfix list on a295de805, line 4 of 13: ROCKDARK; HEAD checked)
+QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644; lines 7-8 call tools/_linkframe_check.js, which does not exist on a295de805: NO VERDICT, THROW (file missing)) / 2 pl-master-tf / 3 pl-aero-g1 (whole battery on bb1d86b64) / 4 engrows-2-ab (batch 2 of 7 next) / 5 garageids-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -8,8 +8,7 @@ Finished jobs:
 - RULE (A0 Assist, 21:39Z): every job starts with git fetch -q origin master:refs/remotes/origin/master (built into the job start).
 - RULE (own, 22 Dec 00:1xZ): a sharded gate is read from EVERY shard's own GATE line (bin/gatever.js); a shard with none = NO VERDICT. Corrections pushed for width-1-ab (ARCHETYPES) and nc3-node-base (OPENORDER).
 
-(last 36 of 89; every result is on its claude/ci-results-<id> branch)
-a0-cand1-5 (b6bf9edd5): DONE 12:2xZ, 8 PASS / 0 FAIL / 1 NV (mist); DERIVED 41, 2 PASS; 8 planes -> a0-derived-3
+(last 36 of 90; every result is on its claude/ci-results-<id> branch)
 livery-10-ten-2 (c8bc155f9): CANCELLED by its owner before it started; nothing run or pushed.
 a0-c8-4 (42a820d79): DONE 12:5xZ, CABINFAR x3 PASS; 960 FAIL(1) cessna; counter-test bites
 rg-rockgrid-1 (c2410f7ff): DONE 13:2xZ, 8 PASS, FRAMECOST 16 + COVERGROW 1 red on base 3a90d3e17 too
@@ -45,3 +44,4 @@ ws395-1 CANCELLED by owner before start, 20:31Z (nothing ran, nothing pushed)
 nc3-node-base DONE 2026-12-21T20:58Z (fcc24a5eb 109 node gates: 94 PASS / 15 FAIL; CORRECTION 00:10Z: OPENORDER shards 0-1 NO VERDICT (exit code null), 2-3 FAIL)
 engrows-1-ab CANCELLED by owner before start, 21:05Z (superseded by engrows-2-ab on WORKER-4; nothing ran, nothing pushed)
 width-1-ab DONE 2026-12-21T22:08Z (4ecdcd9a1 vs master 6167a7873, 30 gates both halves: A 23P/7F, B 24P/6F after the 00:10Z CORRECTION (ARCHETYPES FAIL in shards 2-3 on both); only PROCURE differs)
+width-c7-2 DONE 2026-12-22T01:09Z (A f621667b1 vs master 28eb53644, 15 gates: both 11P/4F, same 14 FAIL rows; push 2daca8a15)
