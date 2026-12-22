@@ -82,3 +82,9 @@ BY NAME (numbers as #), the gates red on A: rows on both / only on A / only on B
   FRAMECOST: on both 15 / only on A 2 / only on B 0
       only on A: FAIL cub boot/garage:hangars/gl.calls rose 0 -> 244
       only on A: FAIL cessna boot/garage:hangars/gl.calls rose 0 -> 244
+
+NOTE (WORKER-4) on side A's UISMOKE and UISMOKE-PHONEFLY:
+  - UISMOKE (A) is FAIL by its own GATE line but has no FAIL row: it stopped on a thrown error (test_ui_smoke.js:793), so the by-name table above has nothing to compare. The error, word for word:
+      Error: boot steps ran as treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,hangars,parked,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck, expected treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,parked,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
+  - UISMOKE-PHONEFLY (A) has no GATE UISMOKE-PHONEFLY line: the same script (test_ui_smoke.js, its phone-fly run) threw the same boot-steps error and printed 'GATE UISMOKE: FAIL' in UISMOKE-PHONEFLY's section. By the rule (a verdict only from the gate's own GATE line) it is NO VERDICT; run_gates' own summary line for it on A: UISMOKE-PHONEFLY FAIL   106.2 s
+  - On B (master 8dec759d6) both print their own lines: GATE UISMOKE: PASS and GATE UISMOKE-PHONEFLY: PASS.
