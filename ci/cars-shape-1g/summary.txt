@@ -4,23 +4,28 @@ OBSTACLE         branch PENDING | master FAIL
    red ONLY ON MASTER:
       FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
    master: GATE OBSTACLE: FAIL
-HITBOX           branch PENDING | master PENDING
+HITBOX           branch PENDING | master PASS
 PREMISES         branch PASS | master PASS
 PREMRASTER       branch FAIL | master FAIL
    red on BOTH:
       FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
    branch: GATE PREMRASTER: FAIL
    master: GATE PREMRASTER: FAIL
-PREMCOOK         branch PENDING | master FAIL
-   red ONLY ON MASTER:
+PREMCOOK         branch FAIL | master FAIL
+   red on BOTH:
       FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+   branch: GATE PREMCOOK: FAIL
    master: GATE PREMCOOK: FAIL
-CITYHOST         branch PENDING | master PASS
+CITYHOST         branch PASS | master PASS
 WORLDRENDER      branch PASS | master PASS
 PROGRAMS         branch PASS | master PASS
-SIMWORKER-EDGES  branch RE-RUN ALONE ON A FRESH CLOUD MACHINE (first run cut for memory, see meta.txt) | master RE-RUN ALONE ON A FRESH CLOUD MACHINE (first run cut for memory, see meta.txt)
+SIMWORKER-EDGES  branch RE-RUN ALONE ON A FRESH CLOUD MACHINE (first run cut for memory, see meta.txt) | master FAIL [verdict from the re-run alone: master.rerun-SIMWORKER-EDGES.log]
+   red ONLY ON MASTER:
+      FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+      FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+   master: GATE SIMWORKER-EDGES: FAIL (2)
 COMMITHYGIENE    branch PASS | master PASS
-BUILT            branch PENDING | master PENDING
+BUILT            branch PENDING | master PASS
 
 SKIPPED-BROWSER: none (no gate in the list drives a browser)   SKIPPED-TIMING: none (none in the list, as the job says)
-totals: branch 5 PENDING, 4 PASS, 1 FAIL, 1 RE-RUN | master 3 FAIL, 2 PENDING, 5 PASS, 1 RE-RUN; RUNNING
+totals: branch 3 PENDING, 5 PASS, 2 FAIL, 1 RE-RUN | master 4 FAIL, 7 PASS; RUNNING

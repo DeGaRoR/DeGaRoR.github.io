@@ -1,0 +1,41 @@
+=== SIMWORKER-EDGES ===
+== cub: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1800 / 1900 / 300 / 601 steps; simw 1800 / 1900 / 300 / 601
+    flight 0 (roll-out / worker init): 900 steps, 899 frames compared
+    flight 1 (reset / worker init): 950 steps, 949 frames compared
+    flight 2 (reset / worker init): 300 steps, 299 frames compared
+    flight 3 (reset / worker init): 600 steps (NaN from step 601: the divergence), 600 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART skip@1800->DEPART manualAir@2800 manualAirOff@3100->CLIMB scenery@3400 sceneryLeft@3400 restart@3700 restarted@3704 shed@4000 rolledOut@4000 diverge@4600 diverged@4601(sim-diverged)
+  the shed: 60 / 60 frames of the control sweep, equal, the levers moving; simw in the shed: 0 commands posted, live false, 0 step batches
+  main-thread solver steps in the flights: inline 4601, simw 0 (other sims on the page: 1807 / 1807)
+  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 2824 seen 2823, wvBad 0, strays 0, the world made in the shed in 6227 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 491, the points), edits 1
+  inline at the edit, before: {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  inline at the edit, after:  {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  simw at the edit, before: {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  simw at the edit, after:  {"step":1500,"cg":[-97.82,631.25],"v":4.38,"axis":[-0.4,-0.13,-0.91],"hit":[],"near":[]}
+  wall: inline 333 s, simw 321 s; rss 6091 / 8282 MB
+  ok   cub: 2750 steps and 2747 frames bit-identical across every edge
+== cessna: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1688 steps; simw 1690
+    flight 0 (roll-out / worker init): 844 steps, 844 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART
+  main-thread solver steps in the flights: inline 1688, simw 0 (other sims on the page: 1787 / 1787)
+  simw: 1 flights asked (0 inline), legs 1, premises edits 1, world version sent 884 seen 884, wvBad 0, strays 0, the world made in the shed in 6926 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 491, the points), edits 1
+  inline at the edit, before: {"step":1500,"cg":[-79.11,601.65],"v":0.01,"axis":[-0.63,-0.02,0.77],"hit":[],"near":[[0,"prop -82.22,607.64","HTL","cell 0.5 top 1.49"],[2.21,"prop -87.55,602.92","HF","cell 0.5 top 1.65"],[2.9,"prop -78.94,609.69","HR","cell 0.5 top 1.27"]]}
+  inline at the edit, after:  {"step":1500,"cg":[-79.11,601.65],"v":0.01,"axis":[-0.63,-0.02,0.77],"hit":[],"near":[[1.13,"prop -78.22,607.64","WR","cell 0.5 top 1.49"],[2.21,"prop -87.55,602.92","HF","cell 0.5 top 1.65"],[2.9,"prop -78.94,609.69","HR","cell 0.5 top 1.27"]]}
+  simw at the edit, before: {"step":1500,"cg":[-79.11,601.65],"v":0.01,"axis":[-0.63,-0.02,0.77],"hit":[],"near":[[0,"prop -82.22,607.64","HTL","cell 0.5 top 1.49"],[2.21,"prop -87.55,602.92","HF","cell 0.5 top 1.65"],[2.9,"prop -78.94,609.69","HR","cell 0.5 top 1.27"]]}
+  simw at the edit, after:  {"step":1500,"cg":[-79.11,601.65],"v":0.01,"axis":[-0.63,-0.02,0.77],"hit":[],"near":[[1.13,"prop -78.22,607.64","WR","cell 0.5 top 1.49"],[2.21,"prop -87.55,602.92","HF","cell 0.5 top 1.65"],[2.9,"prop -78.94,609.69","HR","cell 0.5 top 1.27"]]}
+  wall: inline 360 s, simw 337 s; rss 6189 / 8471 MB
+  FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+  FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+GATE SIMWORKER-EDGES: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+SIMWORKER-EDGES FAIL  1350.6 s
+total           1350.6 s
+
+BATTERY: FAIL — never deliver red.
+===== END 2026-12-22T04:50:49Z exit 0
