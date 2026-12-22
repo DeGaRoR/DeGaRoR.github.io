@@ -859,6 +859,8 @@ function makeDriver(car, G, tune) {
   // (WS-534) INTO A CAR PARK: a place with a lot (vehicle_island.js viCarParks) - past the stop on the road the leg turns off
   // into the lot: in through the side of its rectangle nearest the road, 4 m inside it, to its middle where the van parks
   // (the lot's middle the end of the leg: D.stopAt). A place without a lot: the leg as it was
+  // the van's spot in a lot: the zone's first spot (props.zone.spots, * World's WS-541), else the lot's middle
+  const lotSpot = P => { const S = P.lot.spots && P.lot.spots[0]; return S && isFinite(S.x) && isFinite(S.z) ? [S.x, S.z] : [P.lot.c[0], P.lot.c[1]]; };
   function lotIn(poly, P) {
     if (!P.lot || poly.length < 2) return poly;
     const Lt = P.lot, c = Math.cos(Lt.yaw || 0), s = Math.sin(Lt.yaw || 0), e = poly[poly.length - 1];
@@ -867,8 +869,9 @@ function makeDriver(car, G, tune) {
     const hu = Math.max(1, Lt.hw - 4), hv = Math.max(1, Lt.hd - 4), cu = vdClamp(u, -hu, hu), cv = vdClamp(v, -hv, hv);
     const inPt = [Lt.c[0] + cu * c - cv * s, Lt.c[1] + cu * s + cv * c];
     const out = poly.slice();
-    if (Math.hypot(inPt[0] - e[0], inPt[1] - e[1]) > 2 && Math.hypot(inPt[0] - Lt.c[0], inPt[1] - Lt.c[1]) > 2) out.push(inPt);
-    out.push([Lt.c[0], Lt.c[1]]);
+    const sp = lotSpot(P);
+    if (Math.hypot(inPt[0] - e[0], inPt[1] - e[1]) > 2 && Math.hypot(inPt[0] - sp[0], inPt[1] - sp[1]) > 2) out.push(inPt);
+    out.push(lotSpot(P));
     return out;
   }
   // (WS-533) the junctions a path passes through (G.turns' junctions within 3 m of a sample): [{ s, x, z }] in order

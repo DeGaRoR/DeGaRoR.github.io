@@ -295,7 +295,7 @@ function viCarParks(rec) {
     let where = named ? named.name : null;
     if (!where) { const fe = (L.objects || []).find(o => /ferry/i.test(String(o.key || '')) && Math.hypot(o.x - A.c[0], o.z - A.c[1]) < VI_PARK_LABEL); if (fe) where = 'the ferry dock'; }
     if (!where) { let b = null, bd = VI_PARK_LABEL; for (const s of L.sites || []) { if (!s.at || !s.name) continue; const d = Math.hypot(s.at.x - A.c[0], s.at.z - A.c[1]); if (d < bd) { bd = d; b = s; } } if (b) where = b.name; }
-    out.push({ id: 'park:' + A.id, name: 'P ' + (where || 'car park'), x: A.c[0], z: A.c[1], kind: 'park', max: 80, lot: { c: A.c, hw: A.hw, hd: A.hd, yaw: A.yaw, areas: grp.map(B => B.id) } });
+    out.push({ id: 'park:' + A.id, name: 'P ' + (where || 'car park'), x: A.c[0], z: A.c[1], kind: 'park', max: 80, lot: Object.assign({ c: A.c, hw: A.hw, hd: A.hd, yaw: A.yaw, areas: grp.map(B => B.id) }, A.spots && A.spots.length ? { spots: A.spots } : {}) });
   }
   return out;
 }
