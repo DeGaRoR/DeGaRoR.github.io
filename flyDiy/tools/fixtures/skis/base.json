@@ -18,16 +18,16 @@
    "ski": false
   },
   "tools/fixtures/test_copies/cessnaMetal (1).json": {
-   "def": "1b8b082ca142",
-   "sh": "bfa893daf0b2",
-   "sim": "c1aa54fbe235",
+   "def": "2338b1dd0e7f",
+   "sh": "9e05ebe66589",
+   "sim": "9d2f1c78cee2",
    "nodes": 107,
    "ski": false
   },
   "bugReports/cessnaFloatsWOrks.json": {
-   "def": "004b4254bf71",
-   "sh": "fd0001818b08",
-   "sim": "07309e738d67",
+   "def": "d007f378c201",
+   "sh": "cf274d3c334c",
+   "sim": "84d8e4a015f8",
    "nodes": 134,
    "ski": false
   },
