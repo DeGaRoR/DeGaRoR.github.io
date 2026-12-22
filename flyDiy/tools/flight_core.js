@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 136414dddd2dcf3f
+// body-sha256: 7d6e96eb711dd09b
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -31257,10 +31257,23 @@ function makePilot(sim, def, world, opts) {
         let gMax = 0;
         if (L <= Wr) gMax = H / Math.max(1, L);
         else for (let q = a0; q + Wr <= sTop + 1e-6; q += 5) gMax = Math.max(gMax, (gS(q + Wr) - gS(q)) / Wr);
-        if (gMax + 0.04 <= 0.85 * T0W * Math.min(1, GP.cap)) return null;
+        // PILOT-REDS (22 Dec, GATE UNIFY TAIL; A0's rule above kept as it is): ...AND THE PLAN STAYS WHERE THE SHORT ARRIVAL'S
+        // ROUND-OUT ASKS MORE CLIMB THAN THE AEROPLANE HAS. The round-out onto an uphill flies parallel to the slope (GTRAM: the
+        // climb grade x the ground speed), from the short aim (10 m in) to the normal one. The user's Cessna (list:50) onto
+        // Skyline: 14 % there (the threshold's ramp, 20-40 m in) x its short arrival (1.2 Vs0 = 26.2 m/s) asks 3.9 m/s of climb
+        // against the 3.6 its sheet measured at sea level, less at 700 m. Planned short (once the stand-start test let it), it
+        // floated 8.6 s on full power from 27 to 19.5 m/s, fell in at 7.95 m/s (yields, the propeller, a ground loop). The Cub
+        // asks 2.5 of its 2.9 and lands short there (GATE UNIFY STRIP). The test: the steepest grade +-20 m (altiGrade's
+        // window) between the short and the normal aims x VApprShort in true air (/ easK) against the sheet's climbMax x
+        // easK^2 (the density ratio at the aeroplane, a first-order cut of the power). No sheet: A0's test alone
+        let gRo = 0;
+        for (let q = sThr + 10; q <= a0 + 1e-6; q += 5) gRo = Math.max(gRo, (gS(q + 20) - gS(q - 20)) / 40);
+        const shS = sheetOf(), ek = (sim.out && sim.out.easK) || 1, vSh = VApprShort();
+        const roundOK = !(shS && shS.climbMax > 0 && vSh > 0) || gRo * vSh / ek <= shS.climbMax * ek * ek;
+        if (gMax + 0.04 <= 0.85 * T0W * Math.min(1, GP.cap) && roundOK) return null;
         const aPush = 9.81 * (0.70 * T0W * Math.min(1, GP.cap) - 0.05);
         const vT = Math.sqrt(Math.max(0, 2 * (9.81 * H - aPush * L)) + 9);
-        return { H: Math.round(H * 10) / 10, L: Math.round(L), vT: Math.round(vT * 10) / 10, aim: a0, gMax: Math.round(gMax * 1000) / 1000 };
+        return { H: Math.round(H * 10) / 10, L: Math.round(L), vT: Math.round(vT * 10) / 10, aim: a0, gMax: Math.round(gMax * 1000) / 1000, gRo: Math.round(gRo * 1000) / 1000, roundOK };
       })();
       // STOL-PILOT: A WING THE SHEET SAYS CAN (stolSheet) LANDS SHORT ON EVERY LAND STRIP THAT IS NOT SOFT - the short-field
       // technique below and its STOL parts (the steeper power-on slope, the aim at the threshold, the three-point touchdown on
