@@ -1,15 +1,15 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T08:40:05Z (UTC)
+- updated: 2026-12-22T08:51:50Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nine64-c (* Pilot) - d39611a2 (claude/nine-strips), no build, 18 gates (36 jobs), --jobs=2; attempt 2 started 2026-12-22T08:32:18Z (attempt 1 killed by a container restart ~08:24Z); out claude/ci-results-nine64-c; expect several hours
-- last progress: 08:40Z [run_gates] 0/36 jobs done · running SKISFLY 450 s, RADIALDIV 450 s; totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 18 PENDING (run still going) of 18
-- queue: empty
+- running job: openfus-touch-m (A0 via * Garage) - master 8dec759d6 built, 49 gates, --jobs=2; out claude/ci-results-openfus-touch-m
+- last progress: 08:51Z running. The container restarted at 08:24Z and 08:45:35Z, each time ~2-3 min after ARCHETYPES shard 0 began in nine64-c (1/36 jobs in): suspected memory; watching ARCHETYPES in openfus with a memory log before nine64-c's attempt 3
+- queue: nine64-c (* Pilot; attempt 3 after the memory check)
 
 ## With helpers / alongside
-- planes-cabin1-retake (* Planes, job 1 of 3): running HERE alongside nine64-c (build + scratch script, one CPU); out claude/ci-results-planes-cabin1-retake
+- openfus-touch-m (A0 via * Garage, first in line): running HERE alongside nine64-c - master 8dec759d6 built, 49 gates (PRECISE SKIPPED-BROWSER), --jobs=2, started 08:49Z; out claude/ci-results-openfus-touch-m
 - planes-cabin-1-a3 (* Planes, job 2 of 3): helper WORKER-7d, cloud session_01RorUqHLWf39RC2dSee3KJL, started 08:36Z; out claude/ci-results-planes-cabin-1-a3; CARDS SKIPPED-BROWSER (part D starts headless Chrome)
 - planes-cabin-1-m3 (* Planes, job 3 of 3): helper WORKER-7e, cloud session_01RorUqGsUUAt4ahv7C4wt9Y, started 08:36Z; out claude/ci-results-planes-cabin-1-m3; same CARDS note. The by-name table (both / only branch / only master) goes into a3's summary when both are in (WORKER-7 does it).
 
@@ -19,6 +19,8 @@
 - reds-hp3t-k1 (A0 REDS, d61cdc51, no build, K=1 forced): 4 PASS (DMGFABRIC, DMGSKINGPU, DMGWRECK, DMGDRIVE), 3 FAIL (POD, STOL, DMGPAGEW), 0 NO VERDICT; 2026-12-22T04:32:53Z - 2026-12-22T05:18:48Z; out claude/ci-results-reds-hp3t-k1 (k1.log, run.log, summary.txt, meta.txt)
 - hp-base-2 (A0 Assist, landing; master 28eb5364, no build; run by helper WORKER-7b): 5 PASS (BEAMSIMD, STOL, DMGDRIVE, DMGPAGEW, DMGWRECK), 15 FAIL (RADIALDIV, TAXICLEAR, LINEUP, SLOPE, TREECRASH, SKISARDENT, CONTACT, TERRAINMATCH, ALTIPORT, DMGCLUSTERS, DMGSCAR, DESIGNCHECK, PREMCOOK, ENGCONFIG, LAZY), 0 NO VERDICT; 04:08Z - 06:37Z; out claude/ci-results-hp-base-2
 - cockpitfix-bd (A0 Integration cockpit fork, landing; card 32b72611f vs base b9fafbf67): BRAKEDRAW card FAIL (7 rows) / base PASS; PARTS card FAIL (1 row: brkCtl brkLine) / base PASS; 08:25Z-08:31Z; out claude/ci-results-cockpitfix-bd
+- planes-cabin1-retake (* Planes 1/3; 7fea8b8ab): exit 0, 8 rows re-taken (old core = recorded YES for all), stol_baseline.json.gz rewritten and copied; 2026-12-22T08:35:29Z - 2026-12-22T08:40:07Z; out claude/ci-results-planes-cabin1-retake
+- dc3v3-pics (A0, a7ba2a271, built): PLANELISTS PASS, MEDIA FAIL (fiche_physics.js references media/fiches/list_56/physics.json, not on disk), PLANEFICHE PASS, BETA SKIPPED-BROWSER (it launched Chromium via plane_shot.js; stopped by the runner); out claude/ci-results-dc3v3-pics
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
