@@ -1,0 +1,107 @@
+[run_gates] 0/5 jobs done · running TOW/0 30 s, TOW/1 30 s
+[run_gates] 0/5 jobs done · running TOW/0 60 s, TOW/1 60 s
+[run_gates] 0/5 jobs done · running TOW/0 90 s, TOW/1 90 s
+[run_gates] 0/5 jobs done · running TOW/0 120 s, TOW/1 120 s
+[run_gates] 0/5 jobs done · running TOW/0 150 s, TOW/1 150 s
+[run_gates] 0/5 jobs done · running TOW/0 180 s, TOW/1 180 s
+[run_gates] 0/5 jobs done · running TOW/0 210 s, TOW/1 210 s
+[run_gates] 0/5 jobs done · running TOW/0 240 s, TOW/1 240 s
+[run_gates] 0/5 jobs done · running TOW/0 270 s, TOW/1 270 s
+[run_gates] 0/5 jobs done · running TOW/0 300 s, TOW/1 300 s
+[run_gates] 0/5 jobs done · running TOW/0 330 s, TOW/1 330 s
+[run_gates] 0/5 jobs done · running TOW/0 360 s, TOW/1 360 s
+[run_gates] 0/5 jobs done · running TOW/0 390 s, TOW/1 390 s
+[run_gates] 0/5 jobs done · running TOW/0 420 s, TOW/1 420 s
+[run_gates] 0/5 jobs done · running TOW/0 450 s, TOW/1 450 s
+[run_gates] 0/5 jobs done · running TOW/0 480 s, TOW/1 480 s
+[run_gates] 0/5 jobs done · running TOW/0 510 s, TOW/1 510 s
+[run_gates] 1/5 jobs done · running TOW/0 541 s, TOW/2 28 s
+[run_gates] 1/5 jobs done · running TOW/0 571 s, TOW/2 58 s
+[run_gates] 2/5 jobs done · running TOW/2 88 s, MISSIONFEAS 22 s
+[run_gates] 2/5 jobs done · running TOW/2 118 s, MISSIONFEAS 52 s
+[run_gates] 2/5 jobs done · running TOW/2 148 s, MISSIONFEAS 82 s
+[run_gates] 2/5 jobs done · running TOW/2 178 s, MISSIONFEAS 112 s
+[run_gates] 2/5 jobs done · running TOW/2 208 s, MISSIONFEAS 142 s
+[run_gates] 2/5 jobs done · running TOW/2 238 s, MISSIONFEAS 172 s
+[run_gates] 2/5 jobs done · running TOW/2 268 s, MISSIONFEAS 202 s
+[run_gates] 2/5 jobs done · running TOW/2 298 s, MISSIONFEAS 232 s
+[run_gates] 2/5 jobs done · running TOW/2 328 s, MISSIONFEAS 262 s
+[run_gates] 2/5 jobs done · running TOW/2 358 s, MISSIONFEAS 292 s
+[run_gates] 2/5 jobs done · running TOW/2 388 s, MISSIONFEAS 322 s
+[run_gates] 2/5 jobs done · running TOW/2 418 s, MISSIONFEAS 352 s
+[run_gates] 2/5 jobs done · running TOW/2 448 s, MISSIONFEAS 382 s
+[run_gates] 2/5 jobs done · running TOW/2 478 s, MISSIONFEAS 412 s
+[run_gates] 2/5 jobs done · running TOW/2 508 s, MISSIONFEAS 442 s
+[run_gates] 2/5 jobs done · running TOW/2 538 s, MISSIONFEAS 472 s
+[run_gates] 2/5 jobs done · running TOW/2 568 s, MISSIONFEAS 502 s
+[run_gates] 2/5 jobs done · running TOW/2 599 s, MISSIONFEAS 533 s
+[run_gates] 2/5 jobs done · running TOW/2 629 s, MISSIONFEAS 563 s
+[run_gates] 2/5 jobs done · running TOW/2 659 s, MISSIONFEAS 593 s
+[run_gates] 2/5 jobs done · running TOW/2 689 s, MISSIONFEAS 623 s
+[run_gates] 2/5 jobs done · running TOW/2 719 s, MISSIONFEAS 653 s
+=== TOW ===
+--- shard 0/3 (578.5 s) ---
+ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.1 s, 24.7 m/s, 175 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 369 m at most; the line 4.83 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-34.5 m/s, bank 0.6 deg at most, 353 m at the end
+ok   RELEASE  the key at 100 m: off at 100.1 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
+ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 301 m up at 24.9 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 0.8 deg (13.1 s at 24.7 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.9 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 3.4 deg (15.0 s at 26.5 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.4 deg; to the lift-off: -10.8 (2.9), 4.4 deg (8.8 s at 16.9 m/s) | the nose hook (before): at rest -7.9 deg; to 10 m/s: pitch -8.4 at its lowest (0.5 under its base), bank 6.9 deg; to the lift-off: -8.4 (0.5), 6.9 deg (8.8 s at 17.2 m/s)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 322 m in, 1.7 m off the centreline, -132 m left (completed)
+FAIL PERF     the glider's frame 8.119 ms without the line, 13.134 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+[stderr]
+SHARD 0/3: 2 of 5 heavy jobs
+(exit code 1)
+--- shard 1/3 (512.5 s) ---
+ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.3: burn 356 m, downwind 191 m, base 102 m, final 65 m; landed on the runway, 877 m in (364 past the aim), 2.4 m off the centreline, sink 0.24 m/s, 1038 m left (completed)
+ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+GATE TOW: PASS
+[stderr]
+SHARD 1/3: 2 of 5 heavy jobs
+--- shard 2/3 (748.4 s) ---
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 15.5: burn 344 m, downwind 122 m, base 79 m, final 64 m; landed on the runway, 913 m in (399 past the aim), 0.0 m off the centreline, sink 0.36 m/s, 1303 m left (completed)
+GATE TOW: PASS
+[stderr]
+SHARD 2/3: 1 of 5 heavy jobs
+[run_gates] 3/5 jobs done · running MISSIONFEAS 683 s, DESIGNSIM 0 s
+[run_gates] 3/5 jobs done · running MISSIONFEAS 713 s, DESIGNSIM 30 s
+[run_gates] 3/5 jobs done · running MISSIONFEAS 743 s, DESIGNSIM 60 s
+[run_gates] 3/5 jobs done · running MISSIONFEAS 773 s, DESIGNSIM 90 s
+[run_gates] 3/5 jobs done · running MISSIONFEAS 803 s, DESIGNSIM 120 s
+[run_gates] 3/5 jobs done · running MISSIONFEAS 833 s, DESIGNSIM 150 s
+[run_gates] 3/5 jobs done · running MISSIONFEAS 863 s, DESIGNSIM 180 s
+[run_gates] 3/5 jobs done · running MISSIONFEAS 893 s, DESIGNSIM 210 s
+=== DESIGNSIM ===
+THE MODEL AGAINST THE SIM (the spiral, hands off, banked 2 deg each way)
+  FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+  FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0177 /s (bank doubling stable vs 39.2 s)
+
+DESIGNCHECK: 0/2 ok, 2 FAIL
+GATE DESIGNSIM: FAIL
+(exit code 1)
+[run_gates] 4/5 jobs done · running MISSIONFEAS 923 s
+[run_gates] 4/5 jobs done · running MISSIONFEAS 953 s
+[run_gates] 4/5 jobs done · running MISSIONFEAS 983 s
+[run_gates] 4/5 jobs done · running MISSIONFEAS 1013 s
+[run_gates] 4/5 jobs done · running MISSIONFEAS 1043 s
+[run_gates] 4/5 jobs done · running MISSIONFEAS 1073 s
+[run_gates] 4/5 jobs done · running MISSIONFEAS 1103 s
+[run_gates] 4/5 jobs done · running MISSIONFEAS 1133 s
+[run_gates] 4/5 jobs done · running MISSIONFEAS 1163 s
+[run_gates] 4/5 jobs done · running MISSIONFEAS 1193 s
+[run_gates] 4/5 jobs done · running MISSIONFEAS 1223 s
+[run_gates] 4/5 jobs done · running MISSIONFEAS 1253 s
+[run_gates] 4/5 jobs done · running MISSIONFEAS 1283 s
+=== MISSIONFEAS ===
+(1289 s)
+GATE MISSIONFEAS: PASS
+
+──────── summary ────────
+TOW       FAIL   748.4 s  [3 shards]
+DESIGNSIM FAIL   230.0 s
+MISSIONFEAS PASS  1289.4 s
+total           2267.8 s
+wall            1867.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
