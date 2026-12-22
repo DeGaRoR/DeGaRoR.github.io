@@ -12,6 +12,8 @@ a0-hp3-5 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp3, A0's laptop-test 
 ##### L5 exit 0 (10:19:02)
 ##### L6 (579fb232f): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR (10:19:04)
 ##### L6 exit 0 (10:36:14)
+##### L7 (579fb232f): cd flyDiy && node --max-old-space-size=8192 tools/_linkframe_check.js --part=lift; echo "exit $?"   # new shaders: the clouds' composite under and over, the rock map's mark (10:36:17)
+##### L7 exit 0 (10:36:17)
 
 == one row per gate (own GATE line):
   ROCKDARK         | PASS
@@ -23,7 +25,13 @@ a0-hp3-5 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp3, A0's laptop-test 
       Node.js v22.23.5
       Mist scopes: selected veil/cloud/card/off paths, unchanged atlas layout, uniforms and no duplicate density library passed.
   CABINFAR         | PASS
-  L7 (no GATE line; exit codes and the last lines): 
+  L7 (no GATE line; exit codes and the last lines): exit 1
+          at node:internal/main/run_main_module:36:49 {
+        code: 'MODULE_NOT_FOUND',
+        requireStack: []
+      }
+      
+      Node.js v22.23.5
   L8 (no GATE line; exit codes and the last lines): 
   DERIVED (a part of the 42 aeroplanes, a process each) - a row per aeroplane:
   DERIVED (a part of the 42 aeroplanes, a process each) - a row per aeroplane:
