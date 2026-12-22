@@ -1,0 +1,9 @@
+DONE  gliders-rest-wip2 (d443b78c039d97bdca05911fcde63b7d56a9588b, built 51b609aee025 in the worktree)
+archae w23 rc=0
+archae HOME rc=0
+cartow rc=0
+
+Read from the logs (WORKER-5): both rest logs start 'LAUNCH WHEEL fitted; nose-hook node [131]'; at full thrust (331 N)
+  w23:  V 4.01 m/s at 5 s, 8.95 m/s and 56.1 m at 12 s
+  HOME: V 8.05 m/s at 5 s, 17.62 m/s and 110.5 m at 12 s
+  cartow w23: no lift-off; line 0.00 kN throughout; 'CRASHED: a tail member broke at 5.53' (beam 535, tail fitting, kink) - END phase ROLL at HOME

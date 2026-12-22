@@ -1,0 +1,9 @@
+HEAD d443b78c039d97bdca05911fcde63b7d56a9588b
+start 2026-12-22T22:08:12Z
+build: build exit 0, never committed; build 51b609aee025
+end 2026-12-22T22:16:37Z
+HEAD check: match
+ref d443b78c0 (origin/claude/gliders-wip); node tools/build.js in the throwaway worktree, as the job asks (never committed; output in build.log rather than /dev/null)
+cmd (from flyDiy/, nice 5): mkdir -p ci/gliders-rest-wip2 && for fl in w23 HOME; do timeout 600 node tools/glider_rest.js archae $fl > ci/gliders-rest-wip2/archae_$fl.log 2>&1; echo "archae $fl rc=$?"; done; timeout 900 node tools/glider_probe.js archae cartow w23 --T=120 --trace --dt=0.25 > ci/gliders-rest-wip2/archae_cartow.log 2>&1; echo "cartow rc=$?"  (rc lines: rc.txt)
+ran beside gliders-dolly1 and other jobs on WORKER-5's machine
+nproc 4; node v22.23.5
