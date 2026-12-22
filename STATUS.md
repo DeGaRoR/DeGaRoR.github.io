@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: ALIVE, busy
-- updated: 2026-12-22T03:07:51Z (UTC)
+- updated: 2026-12-22T03:20:45Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-eng-bake-2 (from * A0 REDS; ref 811f9720bd2f, bake2.sh over 48 SHAs, 2 at a time, no gates)
-- last progress: 2026-12-22T03:07:51Z started
+- running job: reds-eng-bake-2 (from * A0 REDS; ref 811f9720bd2f, bake2.sh over 48 SHAs)
+- last progress: 2026-12-22T03:20:45Z 24/48 SHAs, all OK asis; partial pushed to claude/ci-results-reds-eng-bake-2
 - queue: empty
 
 ## Finished jobs
