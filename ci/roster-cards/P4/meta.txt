@@ -1,0 +1,11 @@
+JOB roster-cards PART P4 (GATE DERIVED, 18 shards)
+ref SHA:        c2fcd20742ca18be496735bf44a4b111f350b0b6
+worktree HEAD:  c2fcd20742ca18be496735bf44a4b111f350b0b6  (HEAD check: MATCH)
+origin/master:  b9fafbf677f9fcfe2038fc0f3a1dc6038607798a
+build id:       1fc2ae74cc57 (node flyDiy/tools/build.js, uncommitted; 496 named inputs)
+UTC start:      2026-12-22T04:35:11Z
+nproc:          4
+node:           v22.24.0
+command (from worktree repo root):
+  node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=DERIVED
+UTC end:        (running)

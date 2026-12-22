@@ -1,0 +1,9 @@
+PARTIAL (run still going; 2026-12-22T05:23:00Z) - verdicts read from each finished shard's own output file, snapshotted from the runner's temp files; final verdicts come from run.log at the end
+progress: [run_gates] 6/18 jobs done · running DERIVED/6 514 s, DERIVED/7 432 s
+
+shard 2/18 | list:8 Chinook,list:18 mosquito | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
+shard 3/18 | list:9 Stearman-alike,list:21 pusherLight | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
+shard 4/18 | list:10 Tiger Moth-alike,list:22 twinBoomFail | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
+shard 5/18 | list:11 Camel-alike,list:23 B-ITES | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
+shard 6/18 | ? | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
+shard 7/18 | list:25 PA-18 on floats | (no GATE line in snapshot: shard running, or its last lines were not captured before the runner removed the file - verdict at the end from run.log)
