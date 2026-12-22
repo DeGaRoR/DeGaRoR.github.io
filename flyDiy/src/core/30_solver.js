@@ -5225,6 +5225,7 @@ function makeSim(def, world) {
         const y0 = w === 1 ? Infinity : w === 2 ? -Infinity : p[i3+1] - v[i3+1] * dt;
         let way = 0;
         for (const r of _obstRecs) {
+          if (globalThis.FLYDIY_WS189T) globalThis.FLYDIY_WS189T.cur = [i, def.nodes[i].tag || '', r.tag || '?'];   // REDS PROBE
           if (!OBSTACLES.penetration(r, p[i3], p[i3+1], p[i3+2], _pen, y0)) continue;
           const px = _pen[0], py = _pen[1], pz = _pen[2], L = hyp3(px, py, pz) || 1e-6;
           const nx = px / L, ny = py / L, nz = pz / L;

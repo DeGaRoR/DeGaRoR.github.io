@@ -226,14 +226,14 @@ const OBSTACLES = (() => {
       } else C = G.cells[gj * G.nx + gi];
       if (!C) return null;
     }
-    let best = Infinity, bx = 0, by = 0, bz = 0, any = false, bTd = 0, bHalf = 0, cut = false;   // REDS PROBE (never to land): WS189P
+    let best = Infinity, bx = 0, by = 0, bz = 0, any = false, bTd = 0, bHalf = 0, cut = false, cTd = Infinity, cx = 0, cy = 0, cz = 0;   // REDS PROBE (never to land): WS189P
     const nC = C ? C.length : L.length;
     for (let c = 0; c < nC; c++) {
       const i = C ? C[c] : c, pc = L[i];
       if (!inBox(pc.bb, lx, y, lz) || sdist(pc, lx, y, lz) > 0) continue;
       any = true;
       const P = pc.planes, grounded = pc.bb[1] < 0.25;
-      let td = Infinity; for (let m = 0; m < P.length; m += 4) td = Math.min(td, P[m + 3] - (P[m] * lx + P[m + 1] * y + P[m + 2] * lz));
+      let td = Infinity, tm = 0; for (let m = 0; m < P.length; m += 4) { const dd = P[m + 3] - (P[m] * lx + P[m + 1] * y + P[m + 2] * lz); if (dd < td) { td = dd; tm = m; } }
       let pBest = Infinity, pm = -1;
       const noUp = y0 !== undefined && y0 < pc.bb[4], noDown = y0 !== undefined && y0 > pc.bb[1];
       for (let m = 0; m < P.length; m += 4) {
@@ -250,11 +250,15 @@ const OBSTACLES = (() => {
       if (pm < 0) continue;
       let lo = Infinity; const b = pc.bb; for (let c8 = 0; c8 < 8; c8++) lo = Math.min(lo, P[pm] * b[c8 & 1 ? 3 : 0] + P[pm + 1] * b[c8 & 2 ? 4 : 1] + P[pm + 2] * b[c8 & 4 ? 5 : 2]);
       const half = (P[pm + 3] - lo) / 2;
-      if (globalThis.FLYDIY_WS189P && pBest > half) { cut = true; continue; }
+      if (globalThis.FLYDIY_WS189P && pBest > half) { cut = true; if (td < cTd) { cTd = td; cx = P[tm]; cy = P[tm + 1]; cz = P[tm + 2]; } continue; }
       if (pBest < best) { best = pBest; bx = P[pm]; by = P[pm + 1]; bz = P[pm + 2]; bTd = td; bHalf = half; }
     }
     if (!any) return null;
-    if (best === Infinity && cut) return null;                  // REDS PROBE: every allowed face past its piece's half: no push
+    if (best === Infinity && cut) {                              // REDS PROBE: every allowed face past its piece's half
+      const T = globalThis.FLYDIY_WS189T; if (T && cTd > 0.02) { T.nNull = (T.nNull || 0) + 1; T.nulls = T.nulls || []; if (T.nulls.length < 8) T.nulls.push([T.cur, +cTd.toFixed(3), +cx.toFixed(2), +cy.toFixed(2), +cz.toFixed(2)]); }
+      if (globalThis.FLYDIY_WS189P !== 2) return null;            // P=1: no push; P=2: td's own face, at td
+      const q = [cx, cy, cz, cTd]; q.td = cTd; q.half = 0; if (T) T.q = q; return q;
+    }
     if (best === Infinity) { best = S.top - y; bx = 0; by = 1; bz = 0; bTd = best; bHalf = Infinity; }   // deep in a knot of pieces: over the top
     const q = [bx, by, bz, best]; q.td = bTd; q.half = bHalf; if (globalThis.FLYDIY_WS189T) globalThis.FLYDIY_WS189T.q = q;
     return q;
