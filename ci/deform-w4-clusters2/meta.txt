@@ -1,0 +1,11 @@
+job: deform-w4-clusters2   out branch: claude/ci-results-deform-w4-clusters2   (WORKER-4's low-priority follow-up from * Deform, run after deform-w4-hop was pushed)
+ref: master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302   git rev-parse HEAD of the worktree used for (1)-(2): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (built in job 1, node tools/build.js exit 0)
+(1)-(2) commands (from that worktree's flyDiy/): node probe/fin_probe.js metal --pull --frames 80,85; node probe/fin_probe.js floats --pull --frames 80,250;
+  node probe/fin_probe.js cub; node probe/fin_probe.js jodel   -> logs/fin_<key>.log (the metal and floats pulls reproduce the check's events: frame 86 sub 129, frame 255 sub 132)
+(3) commands: probe/row_at.sh <sha> per commit (git fetch --depth=1 origin <sha> when absent; git worktree add --detach; HEAD check; node tools/build.js
+  -> logs/builds/build_<sha10>.log, every one exit 0; node probe/twin_row.js; git worktree remove --force after); probe/bisect.sh (stopped by me after 5 runs:
+  it tested "== 0.897" and the row moves in several steps), probe/bisect2.sh 316 158 0.93 (master's first-parent chain), probe/bisect3.sh (the merged side line).
+  Commit history read with gh api (repos/.../commits?path=..., commits/<sha>, compare/<a>...<b>): this clone is shallow (back to 2026-12-09) and
+  git fetch --unshallow / --deepen timed out.
+UTC: job started about 2026-12-22T17:41Z; pushed 2026-12-22T18:29:23Z
+nproc: 4   node -v: v22.24.0

@@ -1,0 +1,38 @@
+ahead 37 behind 312 base 08929769386ad9465a16055eba79a0c61db43647
+708d3f86dfa894aff6813f43584d1e32441a2b2c 2026-11-21 PHYSICS-AUDIT: tools/physics_audit.js - the performance model taken apart per plane (polar, CLmax trimmed, pro
+c77ad6cc9faaecba3370361e636b799c9ea7f19f 2026-11-21 PHYSICS-AUDIT: the prototypes (node-only, no core edit), the plan's stage tables and the parents' implied drag
+3420cd2837d2a95b17cc90af4767a4a822d096c0 2026-11-21 PHYSICS-AUDIT: the report - REAL-FIGURES' physics items judged, the reference subset, today's errors and their
+d15ce2dca1c2280d67cd69b450c8fcbcacd5157c 2026-11-21 PHYSICS-AUDIT step 0: real_check reads the planes right - wheels up, the row's altitude, the row's power; four
+5cb00ef4bef69a6512fb6fcd1a79c169027c3331 2026-11-21 PHYSICS-AUDIT step 1: the span efficiency of a slender wing (PHYSICS_V 10)
+216dcd6396862207f6a41d09ef00f6e58fd6f3a2 2026-11-21 PHYSICS-AUDIT step 1 (built): flight_core.js, index.html, dev.html, sw.js, version.json
+1e5bf6e74b5e56c657b46aff017eda465d2e30e9 2026-11-21 PHYSICS-AUDIT step 2: the bracing wires' drag is the wires the aeroplane has (GATE WIRES)
+fe1d325ce658f3b8042b2bdf64b1be87a47e9932 2026-11-21 PHYSICS-AUDIT step 2 (built): flight_core.js, index.html, dev.html, sw.js, version.json
+f2f08e1ad1b852483f7bba82e1f28fbb310d7485 2026-11-22 PHYSICS-AUDIT step 2: REALBAND re-written with its reason (the wires: nine live planes' figures)
+297ce8031df0f253c6a7f4548233507f9064dc92 2026-11-22 PHYSICS-AUDIT step 3: the fixed-pitch propeller is cut for its aeroplane and held to its redline (GATE PROPFIT
+ea671edaf1bc6ce499dc092f8236373d70ebdee3 2026-11-22 PHYSICS-AUDIT step 3 (built): flight_core.js, index.html, dev.html, sw.js, version.json
+26955af006fa05db99d49ea81e2a7285de11e6c8 2026-11-22 PHYSICS-AUDIT step 4: the propeller that is not driven is a brake (GATE IDLEPROP)
+4183eb68758e934c58397592970b25761fc75144 2026-11-22 PHYSICS-AUDIT step 4 (built): flight_core.js, index.html, dev.html, sw.js, version.json
+4c1444526167f539770eb4d55e2a9d0d94b51b42 2026-11-22 PHYSICS-AUDIT steps 3-4: REALBAND re-written with its reason (the propeller: thirteen live planes' figures)
+3dcc43bb11d35a161e807bcf3c8fd4a4a8615f12 2026-11-22 PHYSICS-AUDIT step 5: the drag rows the study supports - a floatplane's floats, a hull, a bare radial's wake (
+2e440349fb4109e327b2df0a0027198ad2686525 2026-11-22 PHYSICS-AUDIT step 5 (built): flight_core.js, index.html, dev.html, sw.js, version.json
+367df2e20387bb16b2703ed3e4b03905c07b408b 2026-11-22 PHYSICS-AUDIT step 6: a governed propeller flies the actuator disc (the constant-speed law)
+4a80f87ec37a79e7d78e9cdfce51b4ef9ceb0cbb 2026-11-22 PHYSICS-AUDIT step 6 (built): the governed propeller on the disc
+9ec3f674d254385387e738a81e87cb4941faba9b 2026-11-22 PHYSICS-AUDIT cards: the Electric trainer and the Ruckus Solo take the climb pitch class (their propellers mee
+591550e6925b222c0fa4fad1beac5b53ba705e6a 2026-11-22 PHYSICS-AUDIT: REALBAND re-written for steps 5-6 and the two cards; the as-built table and its evidence
+5209b4b815128ef836b510610d48b0c618b25981 2026-11-22 PHYSICS-AUDIT report (WIP): section 7, as built - the measured result against the plan, the rows for the user'
+e269c1a103a68edf4e2c63126c938e1b033476b7 2026-11-22 PHYSICS-AUDIT re-pin: GATE STOL's baseline re-captured on the PHYSICS_V 10 tree, the slat-seam bound follows t
+bf4a7c6579d38746af2151a65eb6c0e9e91e41cd 2026-11-22 PHYSICS-AUDIT fix: a stated-null wire section / tail bracing hashes as the absent key (no certificate withdraw
+f7ffb150a63caff2e4ff9ac616d6344f5c95a044 2026-11-22 PHYSICS-AUDIT fix (built): the null-is-absent fingerprint rule, the re-emitted procurement effects
+16fab8a33f1f8ea932c94f1fee4d746993be473a 2026-11-22 PHYSICS-AUDIT re-pin: GATE SOFTGROUND's legacy rolls re-recorded on the PHYSICS_V 10 core (the stock's propell
+661faaa907bb3c03eac93eba62fcf94dfa713c64 2026-11-22 PHYSICS-AUDIT: the report's gate section and the HANDOVER block (what is built, what moved, every re-pin, the 
+45758364a935627323f74c990e1aa788d8a07efc 2026-11-22 PHYSICS-AUDIT fix: the fiche's Drag page shows a floatplane's floats and their struts (step 5 left its gear te
+70ac1855c00c14ef97b154d5970c0b60fb5ce42b 2026-11-22 PHYSICS-AUDIT fix (built): the fiche's floatplane gear terms
+e170e7e08bb0004d9a73e2cce369abb1c64551d8 2026-11-22 PHYSICS-AUDIT: the official planes' physics pages re-baked on the PHYSICS_V 10 core (24 fiches; node tools/fic
+4a198929439227d20b3237f55a9e2555e161f1c3 2026-11-22 PHYSICS-AUDIT: the READY note (what is in physics-audit-1, every re-pin with its reason, the reds new against 
+143eff6dbe4b4534d692dc5a8bd23e44931a2498 2026-11-23 PHYSICS-AUDIT: the READY note brought up to date for 1b (chunk 1's verdict and its two master reds, the batter
+35046725136c084ee404840776b2b92b63892341 2026-11-23 PHYSICS-AUDIT 1c: merge origin/master 089297693 (train L40J) into the plan - every conflict re-measured, no si
+d65c17cc519e9f55ce864d78fedd616860e2fdcd 2026-11-23 PHYSICS-AUDIT 1c (built): flight_core.js, index.html, dev.html, sw.js, version.json, career_core built from th
+a751644911befac300a58556251867a73a44a856 2026-11-23 PHYSICS-AUDIT: the READY note for 1c (the merge with L40J, each conflict's re-measurement, what was gated on t
+504e70f8d914875562e51e4818c9e03efeae41ec 2026-11-23 PHYSICS-AUDIT cards: seven cards corrected to their parents (the user, 22 Nov: "if you modified the planes ...
+ef8d7158c4d290a71b4dd53fee2e5ce1be7fbea4 2026-11-23 PHYSICS-CARDS re-pin: GATE REALBAND's baseline re-written on the cards tree over physics-audit-1c (jodelg, pet
+ac85f8eab2bf8acbedcf962c2b9473e29ab021d3 2026-11-23 PHYSICS-CARDS: the READY note for 1c, and the two fiches' physics pages the cards move re-baked on the merged 

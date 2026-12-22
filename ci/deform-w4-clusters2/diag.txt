@@ -1,0 +1,97 @@
+deform-w4-clusters2 - master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (fins: probe/fin_probe.js; the twin row: probe/twin_row.js + row_at.sh + bisect*.sh)
+
+======================================================================================================================
+(1) METAL CESSNA, THE FIN PULLED SIDEWAYS - how Mu is made, and the root members' shares
+======================================================================================================================
+HOW Mu IS MADE (source, then the values the probe printed; logs/fin_metal.log):
+- 61_gen_frame.js:155  `const d = 0.08 * Math.max(0.3, cRoot), Acap = 1e-4;` - the fin's root section is TWO NOTIONAL CAPS,
+  Acap = 1e-4 m2 each, d apart (here d = 0.0919 m); 61_gen_frame.js:164 stores dmg { kind: 'caps', mat, E, Acap, d, part, root, ax, lat }.
+- 30_solver.js:1202 `CL_FIT = 1.15`; 1255-1257 (kind 'caps'): fu = CL_FIT x tu; Mu = fu Acap d, Mv = fu Acap s, T = fu / sqrt3 Acap s
+  (s = |lat front -> rear| = VF -> VR = 0.4561 m).
+- metal: mat alloy, tu 4.698e8 Pa -> fu 5.4026e8 Pa; Mu = 4964.9 N.m, Mv 24642.6, T 14227.4 (= sim.clusterCuts(): the same).
+  The model's cap at Mu carries Mu / d = fu Acap = 54026 N, at a lever of d = 0.092 m.
+- The cut's limits are NOT made from the members across it: no member's A or capacity enters (30_solver.js:1255-1257 read
+  only S.Acap, S.d, the lat nodes and the material's tu).
+THE MEMBERS ACROSS THE CUT (16, all cls tail, mat alloy, seam 'fitting'):
+- each A 2.062e-5 m2; tension cap fy0 = fu = 11142 N (30_solver.js:934: a fitting's b.fy0 = b.fu = 1.15 x tu x A, brittle,
+  etu 0), compression cap fc0 = 7115 N; k 1.960e6 N/m.
+- levers about u (the side-bending axis; the part end's offset along v, the cut's lateral axis): VF (4 members) 0.000 m,
+  VR (4) 0.000 m, VX (8): two VX nodes at -0.075 and +0.075 m. So only the VX pair can carry the side moment by axial forces,
+  at +-0.075 m (vs the model's caps at +-0.046 m), each VX side with 4 fittings of 11.1 kN / 7.1 kN.
+SHARES (each member's axial force k (L - L0) + c vrel, as 30_solver.js cutX computes it, over its OWN cap: fy0 in tension,
+fc0 in compression):
+- end of frame 80 (t 1.350 s): the cut reads rb 0.556 (Mb 2760 N.m), rt 0.143. Members: 405 VX-TPB -6664 N = 0.937 of fc0;
+  409 VX-TPB +7215 N = 0.648 of fy0; 410 VX-S6TL 0.658 fc0; 407 VX-S6TR 0.508 fy0; 398 VF-S6TL 0.395 fc0; the rest <= 0.314.
+- end of frame 85 (t 1.433 s): 405 at 1.009 of fc0 and its L0 has moved (0.61097 -> 0.60992: it YIELDED in compression);
+  409 at 0.794 of fy0; the cut's own reading has fallen to rb 0.128 (Mb 648).
+- frame 86 sub 129, the substep before the first break (the state its step read): 409 VX-TPB +11182 N = 1.004 of its fy0 11142
+  -> breaks (brittle, 30_solver.js:1638); 405 at 1.012 of fc0 (L0 0.60724); 411 VX-S6TR 0.808 fc0; 407 0.504 fy0; the cut reads
+  rb 0.042 (Mb 411), rt 0.088.
+ANSWER (1): VX-TPB is not carrying more than its share of the real joint: it is one of the two members that carry the side
+moment by axial force, on a short +-0.075 m lever, and its capacity (11142 N tension; its twin 405 has 7115 N in compression)
+is far below the 54026 N cap the model gives each side. The real root reaches its first member cap (405, compression, 0.937 at
+frame 80) while the cut reads 0.556 of Mu; 405 yields, the load moves to 409 in tension, and 409 breaks at 1.004 of its own
+capacity. The cut's Mu (two 1 cm2 caps at fu) overstates what the 16 fittings hold; its capacity assumption, not a stiff member.
+(Seen alongside: the cut's own moment reading falls from 0.556 (frame 80) to 0.128 (frame 85) to 0.042 while 405 / 409 carry
+~7-11 kN; the probe does not explain that fall.)
+
+======================================================================================================================
+(2) THE TWIST / BEND RATIO - the fin's side-load centre against the cut's axes, four builds
+======================================================================================================================
+How read (probe/fin_probe.js, static part, as built): the pull is n g on every node of the cut's part along +z
+(_dmg_clusters_check.js fin pull: body [0, 0, 1]), so its centre is the part's mass centroid. The cut's axes as 30_solver.js
+clCuts reads them (30_solver.js:1358-1374): a = ax (VF -> FIN tip, the twist axis), u = lat (VF -> VR) made square to a, v = a x u; the moment
+taken about the ref centre (the mean of the root nodes TPT TPB S6TL S6TR). rb = hypot(Mu/Mu_lim, Mv/Mv_lim), rt = |T| / T_lim
+(30_solver.js:1374). T_lim = fu / sqrt3 x Acap x s (30_solver.js:1257) - the same two notional caps.
+
+| build | fin mat | Mu_lim | T_lim N.m | part kg | centroid from the ref centre: along a / along u | per 1 N side load: Mu / T (N.m) | predicted rt/rb | seen in the pull |
+|---|---|---|---|---|---|---|---|---|
+| metal Cessna | alloy | 4964.9 | 14227.4 | 8.93 (17 nodes) | 0.646 / -0.474 m | 0.646 / 0.474 | 0.256 | frame 80: rt 0.143 / rb 0.556 |
+| Cessna floats | alloy | 6846.4 | 14591.5 | 8.87 (13 nodes) | 0.143 / -0.782 m | 0.143 / 0.782 | 2.567 | frame 250: rt 0.978 / rb 0.383 |
+| Cub | tubeFabric | 6683.3 | 11712.2 | 4.77 (13) | 0.382 / -0.591 m | 0.382 / 0.591 | 0.884 | (passes; not pulled here) |
+| Jodel | wood | 758.6 | 1736.9 | 5.58 (13) | 0.396 / -0.556 m | 0.396 / 0.556 | 0.614 | (passes; not pulled here) |
+The lever: the centroid itself lies on the twist axis line (0.036 m off it on the metal, 0.009 floats, 0.005 Cub, 0.014 Jodel);
+the torque comes from the REF CENTRE lying off that line - the u offset (0.474 / 0.782 / 0.591 / 0.556 m) is the twist lever,
+the a offset (0.646 / 0.143 / 0.382 / 0.396 m) the bending lever.
+DO THE FLOATS' FIN OR CUT DIFFER FROM THE LAND ONE? Yes, both (logs/fin_metal.log vs fin_floats.log):
+- the fin part: 13 nodes on the floats vs 17 on the metal; centroid y 1.421 vs 1.749 m; the ref centre y 0.719 vs 0.948 m;
+- the twist axis a: [0.785, 0.619, 0] on the floats vs [0.605, 0.796, 0] on the metal (the floats' VF -> tip line leans further aft);
+- the cut: d differs (Mu 6846.4 vs 4964.9: d = Mu / (fu Acap) - the fin's root chord), s 0.4678 vs 0.4561 (T 14591.5 vs 14227.4);
+- the 16 root members are longer on the floats (VF-TPT 1.316 vs 0.775 m; VX-TPB 1.161 vs 0.611) and a little thinner (A 1.978e-5,
+  caps 10689 / 6826 N vs 2.062e-5, 11142 / 7115 N); the VX lever +-0.103 vs +-0.075 m.
+- at the floats' twist break (frame 255 sub 132, the substep before): the most-loaded member is 372 VX-TPB at 0.460 of its fc0;
+  every root member is under half its own cap - the notional T limit is reached first.
+ANSWER (2): the floats' fin is drawn with its root 0.78 m chordwise from the cut's ref centre and only 0.14 m above it (land
+metal: 0.47 / 0.65), so a side load twists the cut ~2.57 x as hard as it bends it, by the cut's own statics; the pull shows
+2.55 (0.978 / 0.383). The floats' fin geometry and its cut both differ from the land Cessna's.
+
+======================================================================================================================
+(3) THE TWIN SEVERE ROW - when was it 0.962, and which commit moved it
+======================================================================================================================
+How read: probe/twin_row.js = the row as the check runs it under the probe (L.waterCase('twinFloats', { secs 4, probe, V 90/3.6,
+sink 5, pitch 20, severe, boom })), sim.damagePeak()'s ROD root bend. probe/row_at.sh: each commit fetched alone (git fetch
+--depth=1 origin <sha>; this checkout is shallow), its own detached worktree, git rev-parse HEAD checked, node tools/build.js,
+the row; the worktree removed after. Every run: logs/bisect_runs.txt + logs/row_runs_outside_bisect.txt (all builds exit 0).
+- The row's band and note: _dmg_clusters_check.js:312-320 (master) "MASTER-GREEN 8 Nov (re-pinned): since G2640 ... the root
+  reaches 0.962 of its limit here and HOLDS (it was 1.003 when this row was written, 7 Oct)". Commits touching the check (GitHub
+  API, logs/cl_check_history.txt): the re-pin is d3ba76652c (2026-11-08, "MASTER-GREEN: the twin's SEVERE 90 km/h nose-in re-pinned
+  (DMGGEAR, DMGCLUSTERS)"); the row was written in 1aee0e725d (2026-10-07, Train 41).
+- RUN at d3ba76652c41265426033a336c235b4032df4b36: ROD root bend 0.962 (reproduces the note). Master 8dec759d6: 0.897.
+  50f2e77af8 (2026-12-09, the oldest commit in this shallow clone): 0.897 - so it moved between 8 Nov and 9 Dec.
+- master's first-parent chain 9 Dec -> 7 Nov (rebuilt from the GitHub API's parents, logs/fp_chain.txt, index 0 = 50f2e77af8;
+  d3ba76652c is not on it - it came in by a merge): 60b5ed2d4f (7 Nov, idx 632) 0.962; 606ae5d307 (idx 316) 0.984; ff35738a33 0.984;
+  0717ef4c17 0.984; 56047b34ed (idx 231) 0.984; cc0bf3f4cb (idx 230) 0.905; 39f285db23 0.905; 1a223f4270 0.905; 277cf38f54 0.895;
+  d5959a790b 0.895; ce878c6839 0.898; 1106fe6c4a 0.897; 6db7c7313a 0.897.
+  -> on master the drop is the merge cc0bf3f4cb9417559bf51c4964121a0dd8b2d50c (2026-11-23, "PHYSICS-AUDIT 1d: merge physics-cards-1c
+  (the built plan and the seven cards) onto L40K's master 56047b34e"), 0.984 -> 0.905.
+- inside the merged line (merge base 0892976938 0.984; tip ac85f8eab2 0.905; logs/side_commits.txt): f2f08e1ad1 0.991;
+  4183eb6875 0.966; 4c14445261 0.966; 3dcc43bb11 0.905; 4a80f87ec3 0.905.
+  -> THE COMMIT: 3dcc43bb11d35a161e807bcf3c8fd4a4a8615f12 (2026-11-22, parent 4c14445261), "PHYSICS-AUDIT step 5: the drag rows the
+  study supports - a floatplane's floats, a hull, a bare radial's wake (GATE DRAGROWS)": 0.966 -> 0.905. Files: src/core/60_gen_spec.js
+  +21, src/core/62_gen_aero.js +35 -4, tools/_dragrows_check.js (new), tools/run_gates.js. Its message: "gear.type 'floats' paid
+  genGearCdA's two bare wheels and two legs ... and its floats nothing. Now each float 0.25 on beam x depth and its exposed struts".
+- the row has also wandered on either side: 0.962 (7 Nov) -> 0.984 by idx 316 (not bisected); 0.991 / 0.966 on the plan line
+  before step 5; 0.905 -> 0.895 -> 0.898 -> 0.897 after it.
+Commits run (each in its own worktree, built): d3ba76652c, 8dec759d69, 50f2e77af8, 60b5ed2d4f, 606ae5d307, ce878c6839, 6db7c7313a,
+1106fe6c4a, ff35738a33, d5959a790b, 277cf38f54, 1a223f4270, 0717ef4c17, 39f285db23, cc0bf3f4cb, 56047b34ed, 0892976938, ac85f8eab2,
+4a80f87ec3, f2f08e1ad1, 4183eb6875, 3dcc43bb11, 4c14445261 (23 commits; full SHAs in the logs).

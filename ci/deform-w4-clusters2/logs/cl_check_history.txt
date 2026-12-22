@@ -1,0 +1,7 @@
+ed4d8ddbdf 2026-11-15 CANON-CLEAN phase 1 + FLAPLESS-SAID (the user 12 Nov ~23:59: "land the official list of planes and get rid of 
+d3ba76652c 2026-11-08 MASTER-GREEN: the twin's SEVERE 90 km/h nose-in re-pinned (DMGGEAR, DMGCLUSTERS) - a stale pin since t57
+f0ca258774 2026-10-13 G2640: merge origin/master 39570350b (train 41b) - DMGSKIN's end loop is 41b's (mine dropped; the row's lost-f
+fd094fcc3c 2026-10-11 G2640 (on train 43): the split's piece omega capped at 3x and restored on reset (Deform's review; DMGCLUSTERS 
+1aee0e725d 2026-10-07 Train 41, gate only (A0, 7 Oct): the water nose-in at each floatplane's own V_S0 (V_S0, 0.2 V_S0 sink, 20 deg:
+5372033a34 2026-10-05 G1843 (WIP): GATE DMGCLUSTERS reads the cut that parted (a torque parts the rod's station first); the fixture'
+1cde2d7d36 2026-10-05 G1840-G1843 DMG-D3 CLUSTERS (WIP): a cluster's root cut (fin caps, rod tube, boom oval, float attachment) read

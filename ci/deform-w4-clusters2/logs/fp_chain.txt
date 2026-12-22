@@ -1,0 +1,633 @@
+50f2e77af8d0ca3a7ada358c1a6e4422489395de 2026-12-09T04:23:24Z WS-190 (built): the buoys' strip look, the piles' timber, the re-cook, GATE OBSTACLE 6 on the pieces
+49a8dba12b80685760c1993fc21ad394be228307 2026-12-09T04:19:23Z WS-190 x WS-193: GATE OBSTACLE 6 on the pieces, agreed with * Planes · seaplanes - the drift rows' top() reads a pieces 
+cff9794250daaa0cb628cf08037178053d909171 2026-12-09T02:46:41Z WS-190: the island's premises re-cooked (node tools/premises_cook.js --island jolene) - render_premises' placement code 
+7f139efc502e10b68142720d480f0bf9da18b3ca 2026-12-09T02:43:14Z WS-190: the buoys wear the strip buoys' look and nothing else - no tide weed mix (45 %), no 30 % desaturation, no salt c
+bba953a7a394605e766cdc4238cdb22e53f32cef 2026-12-09T02:14:29Z WS-190: the pier buoys read their colour off the strip's edge buoys (RWY_KIT.BUOY.edge, dulled and sheeted as theirs) - 
+7ba0348c698ad2e9c09585b5b7a2f6ac906ddf40 2026-12-09T02:01:18Z WS-190 (built): the collision pieces, the piles' gradient, the buoys' orange, the prewarm line
+439902eefba0e730d2b05ee2672ce03f939e387b 2026-12-09T01:30:11Z WS-190: the collision pieces close every gap (the user 9 Dec via A0, "Ok with the default suggestions") - the round buoy
+5c3564fd07c685bd5f17459875e23cf7c8484147 2026-12-08T21:06:58Z WS-190: the piers' and floats' dressed materials join the world views' warm draw (A0 8 Dec) - one representative per pro
+b2d77c8c0ebd949c492b8e8fabbacdaeefb60f44 2026-12-08T20:19:51Z WS-193 x WS-190: the pier fixture registers what the game registers - a pro pier's own convex pieces (MARINE_GEN.build l
+808ef69b7360c1a9252d7e7a1ba0d969f0a55a6f 2026-12-08T19:27:20Z Merge remote-tracking branch 'origin/master' into claude/relaxed-lederberg-7815ce
+2b60d7ba12877b367f1233133dcece1675d43b22 2026-12-08T19:26:34Z Merge remote-tracking branch 'origin/claude/ready/ws193-pier-1' into claude/relaxed-lederberg-7815ce
+2919decfbae37cb9d9128c0bf23aa71454976590 2026-12-08T19:26:33Z WS-190: the near edge at its 60 m floor - the detail only on the pier you are at (A0 8 Dec, (b)); GATE PIERS caps the pi
+8e58fa0b9228b92c82b7bb14137fec04e33b3891 2026-12-08T18:57:10Z WS-190: a board draws 10 triangles, not 16 (its inner sides and its bottom were never seen; one underside a field) - the
+0ddfdc79cca5c197f885a0475e17d5a58cc011be 2026-12-08T18:28:40Z WS-190: the buoys load no library set (the user via A0, 8 Dec: textures no bigger than they look) - only the strip buoys
+fe47325f38566d667a96b84477c5c2dfd6f40e3b 2026-12-08T17:54:20Z WS-190: the piers' buoys wear the strip buoys' painted sheet (rwy_kit.js buoySheet, shared); the piles wet low, dry high
+4451e6efca2b7cf3a38c69857c977fdc70eeee6f 2026-12-08T10:17:30Z WS-190: the buoy fenders 12 round with a moulded belt at the same cost (the flat line on the deck dropped), wider rub ma
+44c1a3a8552964725d523a29ce3ebba3a76a8406 2026-12-08T08:46:29Z WS-190: the fender eye loops dropped, float buoy rings and ties lighter (Perf Lead); GATE PIERS sums the busiest stand w
+d5aa15a999a72cbc5d02d307218fddc5495f50b7 2026-12-08T06:41:29Z WS-190: the buoy fenders trimmed (8 round, fewer on the fingers), caps re-set and named; a float's dropped pile draw is 
+b6ce19cf3bfff0610db6ba1fa9aa92f15db93d9e 2026-12-08T03:33:51Z WS-190: the floats' contact buoys - round buoy fenders, float buoys on sagging lines, concrete guide piles; pieces colli
+33cd4b81b0c9aa268a0a8dc4bec161daf716b68a 2026-12-06T19:18:00Z WS-190: GATE PIERS reads the float's deck, not its gangway treads
+7bb0c1754f608a314bdfe58d69686f2dbb8c725b 2026-12-06T16:17:27Z WS-190: the piers' pro kit - timber trestles and floats on the library's sets, GATE PIERS (what docks never moves)
+953b88f07f6710806c1b7afd1239a037d7e9f4a3 2026-12-06T14:35:41Z REDS: GATE WORLD - HOME 13/31's north approach re-pinned after WS-108 (the user's trees)
+4392cdd8eef01e6ef7c8d1edeb8ec056750a5679 2026-12-06T14:33:46Z REDS: GATE MISSIONS - the bush pack's choose leg re-pinned on strips the C172 can use
+6da3b781f9b2c12833490948bd3bed3cf3c34e4a 2026-12-06T14:28:36Z REDS: rebuild for the CARDS load-wait anchor (built)
+ee050be022dd3eae42ac7c9cfa4ddf9dd274364c 2026-12-06T14:28:30Z REDS: GATE RWYLIGHTS - tw_ski's kept lights declared, the shipped resort's launch pad
+a5f98af321b505d1ee07443c3893eac7c935d146 2026-12-06T14:27:43Z REDS: GATE GRASSSIDES - the 'wild past the drawn track' probe re-pinned onto tw_ski's surface
+bf8184e2b34456d64d735d14899f5c70e41418ff 2026-12-06T14:26:08Z REDS: GATE PLANEFICHE - the 'baked record without its row' mutant re-pinned
+391ab801705762c6313a74dffaaa7876e85da678 2026-12-06T14:24:20Z REDS: GATE FLOWNBAKE - check 7 re-pinned on perf-lead-26's sync split
+4d85611174785c7d3eb3564980bbc1c92437c66b 2026-12-06T14:23:51Z REDS: GATE CARDS - the garage's load-wait card sits bottom-left, not centred
+df0d6c5e9bf2b72b5676c36b8e84e32b4ef6a89c 2026-12-05T12:18:42Z Rebuild with the official aircraft fiches (built)
+0bcabaf1e1d1123ad25de17e13bd5a63f994c5a4 2026-12-05T12:18:38Z Bake physics pages for the refreshed aircraft fiches (bake)
+5873916d140c7a5729be0ad6e6c5b6dd22c7bf30 2026-12-05T11:49:08Z Bake the replacement and newly listed aircraft fiches (bake)
+1d7bc1aa72b54e0dc66c90744735d92b47590f32 2026-12-05T11:32:13Z Build the graphics ladder and official roster from LF sources (built)
+3d84940457c4831b6c000ec2402079cec59a490e 2026-12-05T11:18:02Z Refresh the official aircraft thumbnails and heroes (bake)
+b2238d0cbed0bccef2016fc9d7dc1fa80a0324ea 2026-12-05T11:18:02Z Preserve the aircraft source file ending for the DC-3
+170a99080c91af46882b8030f68b29575dc1605e 2026-12-04T15:26:04Z Preserve an explicit calm in older saved weather
+e4f5e6efef2d6ac750ac3500706646a4ba48d124 2026-12-04T15:23:43Z Keep Showcase evening selected through the diurnal temperature swing
+4f176f1f815d03ab7c4bdddc5b424b5f2de54e4a 2026-12-04T15:21:10Z Update graphics defaults and the official aircraft roster
+0aba98bf3a0cefd0e3d9da189e64b7aeefe344ed 2026-12-04T11:18:56Z HOTFIX 40 (built): editor-wins-20 (BETA-TRIAGE: the list's own Cub on a fresh profile, the beta's pickers hold only its 
+8b86593e40cd06419770c1b596d4715fd1bc45ea 2026-12-04T11:18:52Z Merge remote-tracking branch 'origin/claude/ready/editor-wins-20' into hotfix/ew20
+c9eee90fe419f42057d36c473d35afedfcdb4d76 2026-12-03T23:29:14Z BETA unstick (built): index.html, dev.html, sw.js, version.json
+0cba2f9ef6d0258c9375e8472f6d1e20ee585648 2026-12-03T23:29:10Z BETA: the beta is the address only (?beta=1, beta.html) - the remembered flydiy.beta flag is cleared on every load (the 
+0913813b1daccc38ee94d793819c104b503eacde 2026-12-03T15:15:58Z BAKE-RETRY (built): index.html, dev.html, sw.js, version.json
+2702312f38333acd7a32b237704f2f736b381ca2 2026-12-03T15:15:56Z BAKE-RETRY: an EMPTY or BLACK impostor sheet is baked again into its layer (2 / 4 / 8 / 16 s, up to 4 tries) - the user 
+2b37a91e8edd94ad0270028d644de499fb2896e9 2026-12-03T14:54:54Z HOTFIX 38 (built): editor-wins-19 (the beta's plane list, a tester's canon Cub, ?beta=0, the DC-3 / Super Petrel picture
+188822f1ea66eb2b5a5bedc6f327722fd4d9c2df 2026-12-03T14:54:52Z Merge remote-tracking branch 'origin/claude/ready/editor-wins-19' into hotfix/ew19
+78ca97073df28040d64e539daf3ad0f149022a71 2026-12-03T14:28:11Z REVERT tree-sway (built): index.html, dev.html, sw.js, version.json
+b1d0e6c27ae65fecf3e476999f118070bc192bb3 2026-12-03T14:28:11Z REVERT hotfix 37's tree-sway (the user 3 Dec, the beta link: black polygonal trees back and a 105 s shader compile at th
+0d5d4a9c502bc6c7f209c5a7eeaac8ff82678d04 2026-12-03T13:21:35Z BETA (built): index.html, dev.html, sw.js, version.json
+e6714e293ea5c83de673518f2253bc194d120400 2026-12-03T13:21:35Z BETA: beta.html (or ?beta=1, remembered) - the welcome menu shows Sandbox and Settings only (the user 3 Dec, first outsi
+89669f703ed40af82b55b02c5836fb52d7e599ec 2026-12-03T06:17:47Z Merge remote-tracking branch 'origin/claude/ready/petrel-name-1' into hotfix/sway37
+d92ad166215ab10037e859cbbe67fdd8d7c62ba8 2026-12-03T06:14:27Z HOTFIX 37 (built): tree-sway (LOOK-1: one sway law on the tree's world foot for the mesh and the impostor, the phase wra
+81906fa0d9d044d33f98a1fdbe05107c56bd27c2 2026-12-03T03:57:39Z HOTFIX 36: HANDOVER's CR endings restored (hotas-fix-1's branch had normalised the whole file to LF, 206414 -> 0 CRs); i
+71f6472f2af8e1e30e4f0dafadd488de9f0bccf9 2026-12-03T03:56:40Z HOTFIX 36 (built): + hotas-fix-1 (FLAGSHIP: GATE PANEL's dash row on key-less HOTAS steps; engine lever default keys, a 
+0b54fff44488205866e09cd32a4e1450c3d8ab49 2026-12-03T03:56:33Z Merge remote-tracking branch 'origin/claude/ready/hotas-fix-1' into hotfix/batch36
+50d13c4939170c91ba75080dc205587c2c92d435 2026-12-03T02:56:03Z HOTFIX 36 (built): editor-wins-18 (the wait card on the sandbox picker), rockgrey-1 (MOUNTAIN-VEG: the subalpine rocks t
+eb1cf3dff5eee9dbfde1c23e5d084412ab7d5c26 2026-12-03T02:55:58Z Merge remote-tracking branch 'origin/claude/ready/dc3-hand-taxi-1' into hotfix/batch36
+5497901cfecc349c696392d9a546f816f290b66e 2026-12-03T02:55:48Z Merge remote-tracking branch 'origin/claude/ready/rockgrey-1' into hotfix/batch36
+e312b032e9258ad310612e583a878ae2c11d186d 2026-12-03T02:55:35Z Merge remote-tracking branch 'origin/claude/ready/editor-wins-18' into hotfix/batch36
+8db377b206123138aedbb24d1670e64a74ff82cf 2026-12-03T02:20:14Z HOTFIX 35 (built): after the line-ending fix
+4aaf318d49bc2aeef7e07b1814a8693745eeb268 2026-12-03T02:20:10Z HOTFIX 35: flight_recorder.js and run_gates.js back to their own LF endings (rec-diverged-1's commits flipped them to CR
+8cf32efc5686db8d06c76b6bc80a8e74d7bc9c76 2026-12-03T00:28:30Z HOTFIX 35 (built): rec-diverged-1 (SEAPLANES: a flight that diverges in its first frames is announced and writes a 'dive
+c6c84ab2412df792c7dd95eea4bcc9ae3b3a92d3 2026-12-03T00:28:25Z Merge remote-tracking branch 'origin/claude/ready/rec-diverged-1' into hotfix/recdiv
+31527c644e7d069ecb9e99db716acdc5cd4f407c 2026-12-02T22:29:22Z Merge remote-tracking branch 'origin/claude/ready/editor-wins-17' into hotfix/ew17
+ec3d6db38860583cde17e9765b7ada6a53861143 2026-12-02T18:53:49Z PAGES-SLIM 2: the checkout skips the excluded folders (sparse, non-cone) - the first slim run spent 13.5 of its 16.5 min
+0ca68131b30cde91f5201ea78a34613092479c55 2026-12-02T18:36:04Z Merge remote-tracking branch 'origin/claude/pages-slim' into hotfix/pages
+c2e18c7ce5cf5e785059a44127ca23b8f0ae4cbd 2026-12-02T16:04:06Z HOTFIX 33 (built): + hotas-3 (FLAGSHIP: a curve per action on every source, the stick-feel option retired and migrated, 
+18b9098d1a3bbe260dcc08456f5d45e0ad0a8a58 2026-12-02T16:03:56Z Merge remote-tracking branch 'origin/claude/ready/hotas-3' into hotfix/hotas2
+ab44b7d570754dfa8669a2251b70f54bdc6d2bd1 2026-12-02T15:43:49Z HOTFIX 33 (built): hotas-2 (FLAGSHIP: maintained switches, light / electrics ON-OFF steps, 3-position flaps, dimmer axes
+95f9512e7d0fa49c9eae280dd4d0db628d6d0ede 2026-12-02T15:43:43Z Merge remote-tracking branch 'origin/claude/ready/hotas-2' into hotfix/hotas2
+a00b09bfd532acee5368cd5a0b73f25435a4defb 2026-12-02T15:23:48Z HOTFIX 32 (built): hotas-1 (FLAGSHIP: the bind sheet keeps its scroll and focus; collapsible control groups) on 0d5cae5b
+62758ee59364d6ce6c6723ffaa1f3a664cffee8e 2026-12-02T15:23:38Z Merge remote-tracking branch 'origin/claude/ready/hotas-1' into hotfix/hotas1
+0d5cae5b2ee52e3f2f42ffb93fc7256d9eb3367e 2026-12-02T14:24:01Z Merge remote-tracking branch 'origin/claude/ready/perf-lead-29' into hotfix/pl28
+4b2e2349f8235243d7dbac0e2de5dbf4bef4fb2f 2026-12-02T14:23:56Z Merge remote-tracking branch 'origin/claude/ready/perf-lead-28' into hotfix/pl28
+2a751985a5d5161a920f04f33f87f410dd7c2ee0 2026-12-02T13:52:17Z HOTFIX 30 (built): ws127-vol1 (the bush volume normals, the user approved) + perf-lead-25 (FRAMECOST re-baselined on L40
+21030e1bde171e4b0d63f02907b85f3b05b9affd 2026-12-02T13:52:14Z Merge remote-tracking branch 'origin/claude/ready/perf-lead-25' into hotfix/vol1
+f33f0e9409dc909f997726899c39ad40c0365d78 2026-12-02T13:52:10Z Merge remote-tracking branch 'origin/claude/ready/ws127-vol1' into hotfix/vol1
+5f221f1c461ea4bbe8c8c5b4c275551aa5236691 2026-12-02T13:29:47Z HOTFIX 29 (built): soft-lift-1 (the soft classes' own lift: gravel back to its 0.34 look, dirt / sand / mud at 0.76 - th
+9ebd6c58481621f3ec751e63c8f4ccf887deb23e 2026-12-02T13:29:44Z Merge remote-tracking branch 'origin/claude/ready/soft-lift-1' into hotfix/softlift
+6db7c7313a7df7639b2ed69451d9891107f359c5 2026-12-02T13:17:03Z train L40U: the HANDOVER entry (merges, the fixes on the train, the named reds, FRAMECOST by value)
+d838116e47e0ab901b2274a127b1c40bcfed2d78 2026-12-02T13:16:30Z train L40U: REALBAND re-written - camelm fuelKg 70.56 -> 72 (WS-058, editor-wins-11: the Camel's nose tank billed as the
+e5ffaf480a091ea7591cc071672f192b3e1404b0 2026-12-02T13:11:45Z Merge remote-tracking branch 'origin/claude/ready/ws109-final-gate-verdict' into train/L40U
+dfebbc18975ba86b774055216291c1bcf2bc1db8 2026-12-02T13:11:35Z Merge remote-tracking branch 'origin/claude/ready/ws109-final-probe-load' into train/L40U
+0a80ba0a347821ded64395316a21671f3df70c0f 2026-12-02T12:17:50Z train L40U (built): index.html, dev.html, sw.js, version.json, flight_core.js after master b097c9684 (hotfixes 16-28)
+34caa3c22e62881a1ed6b8b342177c46a1f36bc2 2026-12-02T12:14:24Z Merge remote-tracking branch 'origin/master' into train/L40U
+3495fa29e042a3cafa24be62355ec3113dbd0598 2026-12-02T12:13:50Z train L40U: the ties' harness fixes - SPITFIX's verdict line, GAMEPREM reads PREM_STORE's tw_ski count, engShaftDy 0 in 
+ace5eaf4b7eaca4b4908bae57cd62722f1fd07b1 2026-12-01T21:41:13Z train L40U (built): after ws135-taxi-ease (FLAGSHIP, the ul1 rod-boom taxi rudder eased)
+9adefcf643f6570a19dcccdbd85c5327bb94cfda 2026-12-01T21:41:08Z Merge remote-tracking branch 'origin/claude/ready/ws135-taxi-ease' into train/L40U
+ef374950747e6495951e684bef49e47a1284a61f 2026-12-01T21:04:16Z train L40U (built): after master 23936eedb (hotfixes 13-15: scenery clean-up 1+2, editor-wins-13 DC-3, spit-fix-1)
+4f6ce350c70dea115cc4cf463194d181b9bdd39e 2026-12-01T21:04:11Z Merge remote-tracking branch 'origin/master' into train/L40U
+7240b84af2a2c2da45f3db41339f52f965bb8523 2026-12-01T21:03:43Z train L40U: GATE PAVEMENT's 'no other surface changed' golden re-captured on master 1106fe6c4's fixture (USER OK 1 Dec ~
+2889ac6b7d2f48927abcf68de38471441b55678b 2026-12-01T20:02:51Z train L40U: GATE COVER's alpine-rocks harness loads 00_registry before 29_obstacles (green-6 moved its box footprint ont
+7a9cd07be0bfb0da78bea599848f84a15f6a6f4f 2026-12-01T19:40:08Z train L40U (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js built from cb5789df1 (build 3b1b9422
+cb5789df14f2bbc7f78f25223d98dbdf8f7ca0ce 2026-12-01T19:39:50Z train L40U: jolene premises re-cooked on the train tree after SCENERY-CLEANUP-3 + WS-131 fix-3 (node tools/premises_cook
+e8579a9a650adef8ccd3aeb05bd33716301a8ed3 2026-12-01T19:35:13Z train L40U: merge claude/ready/ws131-ramp-fix-3 (holds fix-2: one ramp shipped at Jolene's ws131_ramp, rounded bank corn
+d62cd24467ec6d15d4ffaf99316219e0a576ef22 2026-12-01T18:53:33Z train L40U (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, career_core.04abe504.js built from 
+4e8eae190c1930735f029979838745e966e20ac0 2026-12-01T18:41:43Z train L40U: merge claude/ready/ws139-rockmap-2 (stacked on ws152-rocksync-2, 93c39966b)
+0fa7090f3e6f70885153153db63bf2d2b4b693a2 2026-12-01T18:41:29Z train L40U: merge claude/ready/ws152-rocksync-2 (stand cards OFF, GATE COVERBOOT, bf9935524)
+acb06da56516afed6dac5c7c6a8acd744873a9ba 2026-12-01T18:40:56Z train L40U: merge claude/ready/editor-wins-12 (WS-129 the strut foot on the main axle = the pillar's fifth stop, bce75a9
+c7e9087f6f35e0f516bc1ef8872dc8c44157ba10 2026-12-01T18:40:19Z train L40U: merge claude/ready/perf-lead-24 (839465c33)
+a97227cf986928ff96e386f602a59dda86e90895 2026-12-01T18:40:05Z train L40U: merge claude/ready/perf-lead-23 (22713a789)
+6443af3f1f487c80a1ef15436f9bb474108f6b18 2026-12-01T18:39:51Z train L40U: merge claude/ready/scenery-cleanup-3 (holds -2: the user's four answers, tw_ski taxi-out, w7; the closed app
+be8be8596b9281f63e4b3489d069128a316297ba 2026-12-01T18:39:30Z train L40U: merge claude/ready/ws131-ramp-fix-2 (WS-131 fix-2: nothing grows on the deck, no plot on the ramp, e1b434d92
+94cf9ab0be83443d4fe372e77fe8c18ac04f8273 2026-12-01T18:36:04Z train L40U: merge claude/ready/ws138-kit-5 (WS-138 runway kit, c1b1ffb8c; replaces kit-3/4)
+42d4d11cabb5ee41dfc3147f3072aae42179b2f8 2026-12-01T16:50:58Z train L40U (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, career_core.f6da136b.js built from 
+4e69f03ca77eaa28f741dea65f1232566df2432e 2026-12-01T15:59:15Z train L40U: jolene premises re-cooked on the train tree (node tools/premises_cook.js --island jolene)
+4ed6ce1bd03bb51c9ecdbe3fbe98ef3531fdef10 2026-12-01T15:50:12Z train L40U: merge claude/ready/ref-wizard-5 (WS-101 little UI, 230c50745)
+edd8a3375a87e77ed1a9a776b0137f1a202008d7 2026-12-01T15:40:04Z train L40U: merge claude/ready/ws109-final (WS-109 + WS-112 stabilised final, flared Chinook; WS-068, 6779e4487)
+d4783c6c8f727cd68725d3d83dd004961ca24e76 2026-12-01T15:39:29Z train L40U: merge claude/ready/scenery-cleanup-1 (the user's 1 Dec Jolene clean-up, fafea5067)
+d66b7964dfc1dfa43619280b28a7dd311af8cb00 2026-12-01T15:38:15Z train L40U: merge claude/ready/perf-lead-22 (sea-lane buoys instanced, 0ebd093e7)
+1fd19901addf1288fef7ea0523a4a343647b13ca 2026-12-01T15:34:55Z train L40U: merge claude/ready/ws134-hung-pod (WS-134 hung pod attitude frame, 7dff00e29)
+27b6e8ca6e016308eaf9f5611e1244e23ea443ef 2026-12-01T15:34:41Z train L40U: merge claude/ready/ws140b-station-scans (WS-140 snow on buildings + WS-140b station scans, 6c50a4376)
+5114ab624ec6bb9e1a5ba574edeb733f25b363bd 2026-12-01T15:34:15Z train L40U: merge claude/ready/ws141-snow-runway-1 (WS-141 snow strip, 799bef67e)
+6acc86d0ec12c4fa48156bdc76c99ef65ed26d60 2026-12-01T15:27:52Z train L40U: merge claude/ready/bugs-looks-1 (WS-034 / WS-071 / WS-073, 471453135)
+1562ab501200ffd733371ec797affe92cb19f8d4 2026-12-01T15:27:17Z train L40U: merge claude/ready/editor-wins-11 (EDITOR-WINS 8/9, 04831b4ef)
+e46e15eff19fd9d156f6c58be661802a15971d47 2026-12-01T15:02:39Z train L40U: merge claude/ready/ws131-ramp-fix-1 (WS-131 seaplane ramp, 12798d1c4)
+0b5b23b5a70257796fb730aaeccf3db53d9cad7c 2026-12-01T14:24:48Z train L40U: merge claude/ready/ws122-wing-flex-1 (WS-122/WS-124 wing flex, cb9d33414)
+81b13f30a2ff86bccfbc9153cad032798c183d0d 2026-12-01T13:39:13Z train L40U: merge claude/ready/green-6 (MASTER-GREEN, 9a9b78629 on 0fde9d243)
+1106fe6c4a34c7fd5609121e4ade805a145ce56f 2026-12-01T12:48:19Z HOTFIX 12 (built): perf-lead-21 (the garage freeze after a save: the fiche shoot hides the room's drawables) on 74c3471a
+b94882fb2ae168323d5b0147a8033b1198642a04 2026-12-01T12:48:14Z Merge remote-tracking branch 'origin/claude/ready/perf-lead-21' into hotfix/pl21
+74c3471afe196a5386294f6a00e0d9c4dd3444ae 2026-12-01T12:12:07Z train L40T (built): index.html, dev.html, sw.js, version.json, flight_core.js after master 34b248cf9 (hotfix 11)
+7b654834ab8e18c1e3b1bf651c4b32e03728c204 2026-12-01T12:12:04Z train L40T: the HANDOVER entry (merges, the tied reds, FRAMECOST by value with PERF-LEAD's GO, WS-151 / WS-154 named)
+75b1dc010abd3881aa2a13dfefd1105bd6af2648 2026-12-01T12:12:00Z Merge remote-tracking branch 'origin/master' into HEAD
+144c60dfc3549d65b1e70b6917a114968bfc9eee 2026-12-01T11:12:12Z train L40T: the smoke's stub objects carry userData / name / parent like every three Object3D (lightStandIns tags its gr
+fd6637a6e1b95b9351ceec9b99eb115d85ac4bec 2026-12-01T09:49:53Z train L40T (built): the old career core (e12674ff) removed with its rebuild
+557b228e04f0de1f5537070bc883b28af4c756c7 2026-12-01T09:49:44Z train L40T (built): index.html, dev.html, sw.js, version.json, flight_core.js, career core after the fixes
+9c6da1a88753324bd31e59bfc221411f37d3bc64 2026-12-01T09:49:42Z train L40T fixes (A0, 1 Dec): the reds the bisect tied (L40T-TIES-NOTES.md), each with its reason
+56b3c47ed71b96fc7cdb00e695f25b4e9c43c46d 2026-12-01T08:07:19Z Merge remote-tracking branch 'origin/master' into HEAD
+935b493b7f95340501f420fbdf861e2621660968 2026-12-01T06:48:30Z train L40T (built): index.html, dev.html, sw.js, version.json, flight_core.js after scenery-ship-30 + master 0fde9d243 (
+a89470af45fb28e9e1d49c28d81c733e314c75c6 2026-12-01T06:48:25Z Merge remote-tracking branch 'origin/master' into HEAD
+50b258b962a0b6fdd64c411c133896af8dcd595b 2026-12-01T06:44:50Z Merge remote-tracking branch 'origin/claude/ready/scenery-ship-30' into HEAD
+6c43b5db8a6ff7e87544a34a5fd9f203925a535a 2026-11-30T16:19:51Z train L40T (built): index.html, dev.html, sw.js, version.json, flight_core.js built from 4d43aea94
+4d43aea94f8853466ecd5d2e3885cff7f1a78286 2026-11-30T16:19:31Z train L40T: merge origin/claude/ready/mobile-loop-7
+9d966500835819f7cfbed0821f5cfcc41d68c928 2026-11-30T16:19:05Z train L40T: merge origin/claude/ready/tail-thrust
+d1ca48e35a83b36e32e3d3e095ff4d4c84f7ec42 2026-11-30T16:15:09Z train L40T: merge origin/claude/ready/ws055-sand-hangar
+623ef890e5dc821a3fad98d176e04abace08c242 2026-11-30T16:15:01Z train L40T: merge origin/claude/ready/garage-view-5
+44ac170319c6069f1179bd60df965ecd193607c3 2026-11-30T16:14:52Z train L40T: merge origin/claude/ready/ws117-strip-outline
+9f896bfeabb225d30745a6e91dec8b904dcba71c 2026-11-30T16:14:36Z train L40T: merge origin/claude/ready/ws111-leg-members
+881193056f0394589b33aad9a02f7b062112531e 2026-11-30T16:14:30Z train L40T: merge origin/claude/ready/ws123-pillar
+245e5c3c76d59d477974ed67f216b5d383a3a25e 2026-11-30T16:14:23Z train L40T: merge origin/claude/ready/editor-wins-8
+66fc5e2540a7f01d1d11510501e2fc5e3c9acf0a 2026-11-30T16:14:12Z train L40T: merge origin/claude/ready/ws076-tailwheel-model
+a7fb63f4f9d8b94c0f09f30d1132ca695f6bfa47 2026-11-30T16:14:01Z train L40T: merge origin/claude/ready/ws126-winch-draws
+e1d95d616ea5da5a6e7fdb83c9380264a7dde9cf 2026-11-30T16:13:53Z train L40T: merge origin/claude/ready/perf-lead-20
+8d2307e4f806af4b3b978339cab9f2f01dbbc283 2026-11-30T16:13:45Z train L40T: merge origin/claude/ready/scenery-ship-24
+c0819f4c2139f998dfd309773fda55f5b2484f26 2026-11-30T14:54:34Z train L40S: HANDOVER entry (merges, the phone fixes, the bisect ties by check name, WS-134/135 carried)
+6f4ff1fbbc7bc221bbc7b56ad4292ca025d7bfff 2026-11-30T14:47:21Z ws068-axes-2: GATE SKIS re-pinned for the two rod-boom witnesses the axes fix moves (the ultralight v7, the Super Petrel
+4d1ff91de42f87d0c910ea385563f8b8c578d97c 2026-11-30T07:27:32Z train L40S (built): index.html, dev.html, sw.js, version.json, flight_core.js built from bf034246b
+bf034246b3d161863c168d341033750459a76d57 2026-11-30T07:27:24Z train L40S: profile.js back to LF (mobile-loop-4 b6e1bbf4e wrote CRLF - COMMITHYGIENE); GATE PWA W1 asks orientation lan
+3393e0237e3a3109999a071f0c0f5c6dab27e412 2026-11-30T01:09:10Z train L40S (built): index.html, dev.html, sw.js, version.json, flight_core.js built from 12c0e59af
+12c0e59af768d6d33a7a3e7cf606a415af7ce822 2026-11-30T01:09:05Z train L40S: REALBAND re-written on the merged tree (ws068-mount, ws068-axes, wing-fillet each re-wrote it; the merge kep
+5108133826d5061813f15774d67978385b3cf50d 2026-11-30T00:11:15Z train L40S: merge origin/claude/ready/wing-fillet-option
+d275c4e329454448888f6fcf8892c494014db647 2026-11-30T00:11:06Z train L40S: merge origin/claude/ready/mobile-loop-4
+c39c1c98c6a8c1c23a9f567d76f3a7ce48c3852c 2026-11-30T00:11:00Z train L40S: merge origin/claude/ready/garage-view-4
+1577f2d7cdf4547d5f43b5f77d693ca6724298a6 2026-11-30T00:10:51Z train L40S: merge origin/claude/ready/loading-shots-2
+48fa410b8da69bfad26aa5f7dfc3fe209828d98d 2026-11-30T00:10:41Z train L40S: merge origin/claude/ready/pictures-rebake-1
+7e6a239eb8e1284307db2a02c31638dc9fd44515 2026-11-30T00:10:32Z train L40S: merge origin/claude/ready/ws068-axes
+2a5d93a58cbc0e8812a372f9e9b72f4c23931f1a 2026-11-30T00:10:23Z train L40S: merge origin/claude/ready/editor-wins-7
+174a89b0f587c269ccbac53ee091572169359023 2026-11-30T00:09:51Z train L40S: merge origin/claude/ready/perf-lead-18
+ce878c6839ff6e40f4b16c3695ef16f7e3305136 2026-11-29T17:14:19Z train L40R (built): index.html, dev.html, sw.js, version.json, flight_core.js built from ee75900eb
+ee75900eb50ae21df11d5ea17a9310eaed9027a3 2026-11-29T17:14:12Z train L40R: SKIS + POD re-anchored (WS-065 rod-boom witnesses fly new steps by design, the reason in each base file), HA
+825193ab43d0099f573a8780d8ecb4a9ff728a6d 2026-11-29T17:03:53Z train L40R: late merge origin/claude/ready/perf-lead-15 ce54947ac (farslots OFF by default again; GATE FARSLOTS pins it)
+ed20a638e99a1379e63173c3e916a0fe308b12c6 2026-11-29T17:03:44Z Revert "train L40R: merge origin/claude/ready/ws068-mount 875482d01 (64b/64c/_aids_check: both FLAGSHIP rows kept - WS-0
+11b5ddd975368654b4c1c69233bfdaca4d9019a8 2026-11-29T09:57:56Z train L40R (built): index.html, dev.html, sw.js, version.json, flight_core.js built from 07e2147f7
+07e2147f7b2bf0766225935c87876b712e5d3f39 2026-11-29T09:57:51Z train L40R: merge origin/claude/ready/perf-lead-14 9a26f22ab (farslots fix, holds -13)
+2509e4d5ccc605d849d739e8b12c36cfa88d9f3a 2026-11-29T09:53:58Z train L40R (built): index.html, dev.html, sw.js, version.json, flight_core.js built from c0f1de069
+c0f1de06915f33e461ff959489d3b3b8053b11c3 2026-11-29T09:47:25Z train L40R: merge origin/claude/ready/radio-live-1
+5989cbe3e839924ed2a6f51e944db3f42d947be6 2026-11-29T09:47:24Z train L40R: merge origin/claude/ready/ws068-mount 875482d01 (64b/64c/_aids_check: both FLAGSHIP rows kept - WS-092 aid.s
+f42c3830875b1436ab509e525100f7fee47ea17f 2026-11-29T09:43:41Z train L40R: merge origin/claude/ready/editor-wins-5 (aeroskin exports: both sides kept - mobile-loop's glass room + edit
+5187a8abcb4f9f00a0ad857afe3054ffa49ba118 2026-11-29T09:39:18Z train L40R: merge origin/claude/ready/mobile-loop-3b
+540e55816957d03f791654194aadd689a217ce32 2026-11-29T09:39:12Z train L40R: merge origin/claude/ready/ws065-lazair-thrust
+1f7b1c86bbb5c569239898935f366f2cb50d5a30 2026-11-29T09:39:04Z train L40R: merge origin/claude/ready/ws092-068-chinook
+30f0d2468a7273fb901400dd8f8531668261074f 2026-11-29T09:39:03Z train L40R: merge origin/claude/ready/perf-lead-13
+9a3445ea9005a011dbe5c1b69d96cfa68e82ed71 2026-11-29T05:38:51Z train L40Q (built): index.html, dev.html, sw.js, version.json, flight_core.js built from 67fef7731
+67fef77316ec4900ef5a72accc5a37a9dd2729f2 2026-11-29T05:38:51Z train L40Q: the blueprint view's message off centre (GATE CARDS), the page budget 6.5 -> 7.0 MiB with its reason (GATE M
+ae0ea13a9d9fc8c08c935d9097905b083dadb8f7 2026-11-29T00:00:18Z train L40Q: merge 6d624d1ec (HANDOVER union, built re-made)
+f2e385d465ee5993ca6069c1dd9d299d7fe224e4 2026-11-29T00:00:14Z train L40Q: merge origin/claude/ready/ref-wizard-1 (HANDOVER union, built re-made)
+6937df1464ca7ebb11cdd3488d7f88d6ebd200b4 2026-11-29T00:00:09Z train L40Q: merge origin/claude/ready/ws057-launch (HANDOVER union, built re-made)
+1a948fe8b69df393bdfad9d7d66b1dbc79f39554 2026-11-29T00:00:02Z train L40Q: merge origin/claude/ready/ws087-ap-restart (HANDOVER union, built re-made)
+0fec24b8983b9628b267746848c34df276b06088 2026-11-28T23:59:57Z train L40Q: merge origin/claude/ready/ws001-newplane (HANDOVER union, built re-made)
+aeb577a01b384c4a1c1a1e8a717f5cb031b7415e 2026-11-28T23:59:52Z train L40Q: merge origin/claude/ready/ws027-thrust
+e58dfaa991884bf261e1b22b7a46f0dff234493d 2026-11-28T23:51:39Z train L40P (built): index.html, dev.html, sw.js, version.json, flight_core.js
+3b298aa82ea8dbad174995909cfe43fdea760f97 2026-11-28T23:51:36Z train L40P: HANDOVER entry (Codex controls, story-11, perf-trace-11; battery = master's reds, BENCHTIME heat-only)
+cc856084d7454cf2c365fb087e0dceb13f8fde7b 2026-11-28T18:49:19Z train L40P: merge origin/claude/ready/perf-trace-11
+9a0d44d0f574846f4527c6d114b897322c2d37c1 2026-11-28T18:49:18Z train L40P: merge origin/claude/ready/story-11
+2dc38f21c0088c290ff0a3d3c7364c4879db9af1 2026-11-28T18:41:35Z Improve manual control precision and HOTAS takeover without physics changes
+9d0b8bbeb3b2023d96400e1258c924a69fba6728 2026-11-26T20:43:13Z HOTFIX 2 (built): index.html, dev.html, sw.js, version.json built from 8c26d35e1
+8c26d35e1338d96ec015e62e0a40050ace377348 2026-11-26T20:38:09Z HOTFIX 2: merge perf-lead-10 (the black tree stand-ins: worldbuild-7 reverted, nearfirst / settle=near off)
+ceb97bf87ec54afaad043379b1e0759ecee4e8ad 2026-11-26T20:31:04Z HOTFIX (built): index.html, dev.html, sw.js, version.json built from 44de1cdc9
+44de1cdc937763b96e53f76bd5b5b7f005e47c3d 2026-11-26T20:31:02Z HOTFIX: ?farslots OFF by default again (the user 26 Nov: the far mountains transparent with it on; ?farslots=1 turns it 
+5012029286bd367b030f3c1fe42130dbcab1adc1 2026-11-25T00:47:15Z train L40N (built): flight_core.js, index.html, dev.html, sw.js, version.json, career_core built from 5f9056042
+5f9056042d17e315abb06b62070baf058be23a3f 2026-11-25T00:47:12Z train L40N: garage first as the default, the good switches, the shadow thinning, the Lazair / Minimax / tanks / small en
+d03bf040dc3686f7ffe29f6fc338931f8968b842 2026-11-25T00:11:22Z train L40N: late merge hangar-switch-3 (UISMOKE's sandbox line)
+0218a86d3e0ba7e46a14a355bbcdf846ccf1b247 2026-11-24T18:08:13Z train L40N: merge origin/claude/ready/tank-bays-2
+8cdf75f3c4a6ebf2fd061f7116c6803bb9629ade 2026-11-24T18:08:04Z train L40N: merge origin/claude/ready/small-engines-2
+91f7e0ec3b428b109ac8baa53ab4ed99f9a81657 2026-11-24T18:07:59Z train L40N: merge origin/claude/ready/lazair-twin-fix-2
+42781966f7649fb485f7e384a1431cdfe1f2fa37 2026-11-24T18:07:53Z train L40N: merge origin/claude/ready/phone-testflight-ux
+107e6a8c07b2b09ab12a26b360ae966c0d3cd611 2026-11-24T18:07:49Z train L40N: merge origin/claude/ready/slope-fix
+d5959a790bec52e2e3b3500a267cc1193b96f845 2026-11-24T18:07:45Z train L40N: merge origin/claude/ready/perf-lead-9
+4ef9016e635945560555767f6e7a82dbb0f116e1 2026-11-24T18:07:41Z train L40N: merge origin/claude/ready/perf-worldbuild-7
+237aa5754230a22064dfbc87e4910f03cec6d721 2026-11-24T14:11:01Z train L40L+M (built): flight_core.js, index.html, dev.html, sw.js, version.json built from f2978ac87
+f2978ac871bd9f9fe1f614670690e53417712285 2026-11-24T14:10:59Z train L40L+M: the physics audit, the crash's blue page gone, the DC-3 sliders, the three-wheel stance, the user's missio
+a87595d0bb119fd20fcf99a84726992100694976 2026-11-24T14:10:58Z train L40M: GATE POD and SKIS re-pinned on the box (PHYSICS-AUDIT PHYSICS_V 10)
+c52beccb2ed6f66ae2c537c4e37a9639db67a471 2026-11-24T13:50:16Z train L40M: late merge PHYSICS-AUDIT batch 2 (3d3030ddc)
+c982641c36895d7c82052d1677d69ef1905e542b 2026-11-24T13:45:20Z train L40M: late merge origin/claude/ready/story-10
+6a4e326d7ea8c9f94f11008467190833e80ec5d1 2026-11-24T13:45:15Z train L40M: late merge origin/claude/ready/garage-view-2
+baebad19e4cb8d7094bd394554e18149c0d988ec 2026-11-24T13:45:10Z train L40M: late merge origin/claude/ready/rain-4
+09dfd4e7724929ec51638d4a5e615b160768f3bd 2026-11-24T13:45:05Z train L40M: late merge origin/claude/ready/pilot-slope-power-3
+fccd6233d7219ef1ddeb709fa82a8dee74fca245 2026-11-24T13:45:00Z train L40M: late merge origin/claude/ready/frame-drawn-3
+4b34a0468dc57ca7897f04f98bc4eba7e9d97aa2 2026-11-24T13:44:58Z train L40M: late merge origin/claude/ready/perf-lead-2d
+083bd1be8aaeb78064240ba5e6a5589b1e4ae8ce 2026-11-24T13:44:57Z train L40M: late merge origin/master
+2cfbe83bb4e6cb79a3bf0e95ba292ed289b41213 2026-11-24T05:44:45Z train L40M: the premises re-cooked on the merged tree
+c9815aaf505f2a0199b6a77a6d6ef3ed20bdda46 2026-11-24T05:39:06Z train L40M: merge perf-sliders-1b e5d01deaa (the DC-3 slider cuts on master)
+692192deb11586e5f96c6d50b057f93b383679da 2026-11-24T05:13:40Z train L40M: merge origin/claude/ready/story-9
+9b6d5439dd622744c05ed5130d263491a1894dca 2026-11-24T05:13:32Z train L40M: merge origin/claude/ready/pilot-slope-power-2
+45ee46705de1c327806c411ca888cc750e903e4f 2026-11-24T05:13:28Z train L40M: merge origin/claude/ready/petrel-fixes-4
+0b7b349fb53d00e896d24dd33713d5d64e4931c3 2026-11-24T05:13:23Z train L40M: merge origin/claude/ready/audio-robust-2
+bae984ff852332b9e33fba1d7d2e326aaaf1812d 2026-11-24T05:13:21Z train L40M: merge origin/claude/ready/perf-sliders-release-2
+277cf38f54e7442054d1868d521ff94377682ce2 2026-11-24T05:13:16Z train L40M: merge origin/claude/ready/rain-3
+c2ba9f1c7edcfa06cc6993412a8b500bfa76bd31 2026-11-24T05:13:09Z train L40M: merge origin/claude/ready/frame-drawn-2
+00a1f6150f4c650d327da2920493340603b3432d 2026-11-24T05:12:23Z train L40M: merge origin/claude/ready/garage-view-1
+d9792091ca73ffd1097a9eea402097a54241c79f 2026-11-24T05:12:17Z train L40M: merge origin/claude/ready/night-sun-2
+e194dd69ae1140d7b593f1144d546e53268d7b33 2026-11-24T05:12:09Z train L40M: merge origin/claude/ready/user-fixes-1121-2
+9d2b47fb5e32d552235b2c5ce04fe4e924a11ab6 2026-11-24T05:12:04Z train L40M: merge origin/claude/ready/perf-lead-2b
+2c85503baae8e74d4db69d8db6e57355a28de945 2026-11-23T22:41:19Z train L40L (built): flight_core.js, index.html, dev.html, sw.js, version.json built from e558c8b1f
+e558c8b1f833bea57b265368002c2731903d7c86 2026-11-23T22:41:17Z train L40L: the LS4 archetype's parked footprint row (GATE TAXICLEAR 1, red on master since L40K)
+19308cd12e48ef3fc406990a1a323f274e60bea2 2026-11-23T21:19:24Z PHYSICS-AUDIT 1d: the READY note with the six per-check verdicts, and their traces
+decd4e545888be2cd0e5e0252dbbfccd8ee269af 2026-11-23T20:39:31Z PHYSICS-AUDIT 1d: the REALBAND baseline, the STOL fixture and 14 fiches' physics pages re-taken on the merged tree
+1a223f427045b9b7d7067a6fc80e3241602305b5 2026-11-23T20:11:46Z PHYSICS-AUDIT 1d (built): flight_core.js, index.html, dev.html, sw.js, version.json rebuilt on the two fixes
+9b7c17f9d0559118a12e75a9fe1eba7d38cb8b01 2026-11-23T20:11:46Z PHYSICS-AUDIT 1d: the forced landing's turn onto the final is banked to fit, the airbrake's plate is 2.0 (GATE GLIDE FAI
+39f285db237ec51258d24a03e0fe83ca93004adf 2026-11-23T19:13:49Z PHYSICS-AUDIT 1d (built): flight_core.js, index.html, dev.html, sw.js, version.json, career_core rebuilt on the merge
+cc0bf3f4cb9417559bf51c4964121a0dd8b2d50c 2026-11-23T19:13:48Z PHYSICS-AUDIT 1d: merge physics-cards-1c (the built plan and the seven cards) onto L40K's master 56047b34e
+56047b34edd3c7fec344506fdb942d3e6833b6c5 2026-11-23T14:47:10Z train L40K (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 0717ef4c1
+0717ef4c17dcbecd01d95a5cced62efce6997cae 2026-11-23T14:47:07Z train L40K: the user's fixes, the story revamp, the LS4 + Archaeopteryx, the van tow, the winch, the Petrel's side bands
+2ec561921ace9539fcbcfd15cc305482824e39e2 2026-11-23T13:39:31Z train L40K: the water-ballast material declares its owner (GATE PROGRAMS 7)
+8d56cac43bf57c0543b7d70b01a7d693bbd6d508 2026-11-23T11:27:17Z PARTS-COWL: the cowl's nose-bowl group claims the 172 refit's line rows cw_keelLevel / cw_deckLevel / cw_deckFall (CESSN
+2b2a5277207decd3a30f0ccdb6c65f0900aa69bb 2026-11-23T11:26:17Z train L40K: merge origin/claude/ready/ls4-arch-2
+d1f80677555b5b83d99aa790406e4d0dcfc713ca 2026-11-23T11:25:53Z train L40K: merge origin/claude/ready/van-tow-3
+ff35738a338ec02ec642eb52c7811030a7c4535c 2026-11-23T11:25:48Z train L40K: merge origin/claude/ready/winch-2
+45d2e27f096a29251a98406f7b84138d74bfa49f 2026-11-23T10:27:42Z train L40K: merge origin/claude/ready/petrel-fixes-3
+6a79ec50860eb91f638496dd6544138a888d5c76 2026-11-23T10:27:31Z train L40K: merge origin/claude/ready/story-fields
+9d1bd40d2f4f495874bced7a9a4da86cd6380c8d 2026-11-23T10:27:25Z train L40K: the premises re-cooked on the merged tree
+cf95faa2d488ad296b58c4a5b7364256209f724b 2026-11-23T04:16:13Z train L40K: merge origin/claude/ready/story-7
+fe9a3808fd6eadff7d5e0f1773066ab14138a686 2026-11-23T04:16:05Z train L40K: merge origin/claude/ready/water-start
+211f8ae6509f539a09c7475459989f51b30e571d 2026-11-23T04:16:00Z train L40K: merge origin/claude/ready/audio-robust-1
+085a1ffb65dc65540f9ad1a891d82abe5c0ac1e9 2026-11-23T04:15:59Z train L40K: merge origin/claude/ready/winch
+cc4a9ef699509badee712f7f179ed7b56320ee37 2026-11-23T04:15:51Z train L40K: merge origin/claude/ready/deform-composite-fibre
+3efb1124f2f87a3ff3a48a0e5ea4793f6211d2f7 2026-11-23T04:15:47Z train L40K: merge origin/claude/ready/reg-tank-fix
+52a1139524d6560f08c6a917a620979e1a37b837 2026-11-23T04:15:46Z train L40K: merge origin/claude/ready/veg-colours
+326927bd3f9db2c29c287fab18279d16872be598 2026-11-23T04:15:42Z train L40K: merge origin/claude/ready/garage-fixes
+9213ba08712a0799dbadd8c287d2ed5dd93b1202 2026-11-23T04:15:37Z train L40K: merge origin/claude/ready/perf-simplify-2
+92b2624203a8c0c78b53f510ead38ddc846f8d73 2026-11-23T04:15:33Z train L40K: merge origin/claude/ready/perf-trace-6
+08929769386ad9465a16055eba79a0c61db43647 2026-11-23T04:13:38Z train L40J (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 8ced772d1
+8ced772d1beb1f02939e269cad2b782fec11b726 2026-11-23T04:13:26Z train L40J: Codex's perf work with the user's cuts live (cold load 185-224 s -> 121-123 s at 5K), the refitted Cessna T-
+634801163f1c18a07623d48b48ed1e7f2c728980 2026-11-23T03:49:33Z TAKEOFF-SCREEN-2 (A0 23 Nov, L40J's GATE PROFILE: the climb from 15 m under 1.3 Vs - Jodel 1.28, C172 1.23): the 1.2 Vs 
+a5838677f768e973ce20a59e586304d8969d5894 2026-11-23T02:42:42Z train L40J: merge origin/claude/ready/dash-fix-3
+89bddbf33d2a6632a92ab49984fdcc3ee3ba9b00 2026-11-23T01:01:46Z train L40J: merge origin/claude/ready/dash-fix-2
+de46ea4fb83a0351ebdbdb4f929243c70b004fb7 2026-11-23T01:01:43Z DMG-BAKEOFF: on the player's default path (the flown bake off since the user's cut of 21 Nov) the shed's framing asked s
+1646e8c996e4409f49513f18c719e2590bb2abb6 2026-11-23T01:01:43Z PILOT-TAKEOFF-YAW (A0 + FLAGSHIP 22 Nov, L40J blocker; one-cessna-4's refit C172): the 15 m screen climbed at Vx over a 
+f05dd26a29bcded9e748db6cb0dba40159253140 2026-11-23T01:01:31Z train L40J: merge origin/claude/perf-codex
+689b7d454f485d84124b52f77f01985d04dc8fa7 2026-11-23T01:01:31Z train L40J: the premises re-cooked on the merged tree
+fe00286032a96ac6292e3b0f6a86fadc8a676e0b 2026-11-22T16:04:41Z train L40J: merge origin/claude/ready/perf-worldbuild-1b
+e19564584533ae0e4a0a3db0681b30f5930c5f65 2026-11-22T16:04:36Z train L40J: merge origin/claude/ready/perfbench-gfx
+1eb3a5b03ef9c79448f89a686d79d4531e664ef5 2026-11-22T16:04:35Z train L40J: merge origin/claude/ready/pc6-liveries-3
+4858628575e0caf0575e70323c9a5aeac29f0bb1 2026-11-22T16:04:32Z train L40J: merge origin/claude/ready/dash-fix
+b25b5f1333972af5669350bdf9e3d35dde035a49 2026-11-22T16:04:32Z train L40J: merge origin/claude/ready/chinook-user
+f9f813191a2425e25c74ba7b0fb91ab8930f2ea5 2026-11-22T16:04:25Z train L40J: merge origin/claude/ready/one-cessna-4
+093c8d12cefa4574ed0dc8aca32394e54aa420b9 2026-11-22T16:04:24Z train L40J: merge origin/claude/ready/perf-codex-green-2
+719250c215f8c5f72067fe412004e0fff9df8b01 2026-11-22T16:04:23Z train L40J: merge origin/claude/ready/perf-codex-green
+b2238bf0cc6103c6ae2d119458ccf70132547b44 2026-11-22T16:04:16Z train L40J: merge origin/claude/ready/programs-sandbox
+2f9b76f771133b00caa8c292dda136bb51410063 2026-11-22T13:53:36Z GATE FMIST follows the user's 21 Nov approval: the cloud-pass march is the default on cloud presets, the veil alone on c
+4421e5416619e6e74b4786d072efd241d3cec4ec 2026-11-21T22:44:47Z PERF-OBJECTIVES: the user's official performance table (21 Nov) + the independent architecture/perf review (20 Nov)
+6963a72363727e98848cc0e0f42e6bb70eab0ef3 2026-11-21T21:48:55Z PERF-CODEX: the user's 21 Nov calls as defaults - rocks/cliffs R1 dormant (?rocks=1), flown bake deferred (?flownbake=1)
+87a5e8b7c3e9e72db52d0117efcb8e3a6d26deca 2026-11-21T21:47:18Z docs: deliver final performance build figures and reproducible branch instructions
+2a61b0c360853642e8bd79ffb45a32e3fe2dc833 2026-11-21T21:47:18Z perf: prototype compact runway bakes and retain compiler tradeoff evidence
+c3f713631b0a79f173bbb276231ef80ed9140bd7 2026-11-21T21:47:18Z perf: profile pavement CPU work and classify repeated lighting programs
+327036edb26a0d0e700d7e8c2c5a660da5d49497 2026-11-21T21:47:18Z perf: test opt-in static terrain base caching with live weather relief
+168c5ae5241f82903f6c3e48bd770492779ac091 2026-11-21T21:47:17Z perf: record lighting-loop compiler results and excluded transition traces
+2fe74f2d6f7c50a575a67ad9ba8cffa43f246218 2026-11-21T21:47:17Z docs: preserve current loading diagrams and verify readable rendering
+3d7f88c3ca05ef77e213135c598baa3ba0bbcc76 2026-11-21T21:47:17Z perf: benchmark simplified scuff and update loading comparison and waterfall
+044e15e8015bc6cb29f00bbf82fdcfbef5c371a5 2026-11-21T21:47:17Z perf: validate native-player mist comparison and record measurement limits
+793f8b1f52488f14d45bb6fe2f771c4be5c474e0 2026-11-21T21:47:17Z perf: add opt-in simplified scuff and shared-state shader tests
+133a33d819b2ea5470ea9eac0379ee8672efbef7 2026-11-21T21:47:17Z perf: use direct CPU sensor reads for reliable thermal monitoring
+8b38df7dca602c450f71597fa9c648e9dce26274 2026-11-21T21:47:17Z perf: checkpoint approved cloud-pass mist and audit optimizations
+9349a62c1cbee17ae77741d5e62b2ab1657ef376 2026-11-18T15:50:30Z train L40H (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 8a5f6451e
+8a5f6451e9f35eea50514705d59b2c10ea4b35b3 2026-11-18T15:50:28Z train L40h: no trees on stone, perf benchmark + in-game Benchmark button, Electric trainer (official), scuff redesign
+0d56293166dd2f13fa9d181de129fe64c7a2ce45 2026-11-18T13:00:45Z train L40H: merge origin/claude/ready/scuff-wing
+6976b6cf0e1416f3a7681419cf70a9788cbed7c9 2026-11-18T13:00:43Z train L40H: merge origin/claude/ready/electric-trainer-2
+66f09c7e2e1da9b2bcac99f16c4be5f17c0f80ad 2026-11-18T13:00:40Z train L40H: merge origin/claude/ready/bench-button
+31e1be517d26acee3dca9df9ce7a819b3aac7f3d 2026-11-18T13:00:38Z train L40H: merge origin/claude/ready/perf-bench
+838aa80b075ba3402de520c29e33715525c837e6 2026-11-18T13:00:37Z train L40H: merge origin/claude/ready/world-rail-veg
+59cd5401019c216d798f13c51fb3be2b8f78f153 2026-11-18T13:00:35Z train L40H: merge origin/claude/ready/rock-study
+5f33d6bb7fb91eb80b687d5d1da3516978b53419 2026-11-18T00:06:08Z train L40G (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 2bb926d68
+2bb926d6805d6c0e37e484424cfc71dfa1e3b0a9 2026-11-18T00:06:05Z train L40g: bonus - daring autopilot + altiports, controls strip, crash look, PC-6 + floats, Carbon Cub, registrations, 
+8e29e4830bf68a50e838df47ee88dd3926ba50b0 2026-11-17T21:15:56Z train L40G-BONUS: merge origin/claude/ready/reg-jost
+d42444957bd5a55a8ef49b9a3b9ce27a4a1b7ab1 2026-11-17T21:15:54Z train L40G-BONUS: merge origin/claude/ready/throttle-shoulder
+bb1e49570c0fa14dfc5750fa331a23d8f1fead17 2026-11-17T21:15:51Z train L40G-BONUS: merge origin/claude/ready/carbon-cub-final-2
+f1b03f82a5d420f8cca4b9d501a434fa3516a5e3 2026-11-17T21:15:49Z train L40G-BONUS: merge origin/claude/ready/pc6-l40f
+556950ad5550bf4b0dde2084b89f15c6949829e2 2026-11-17T21:15:44Z train L40G-BONUS: merge origin/claude/ready/flagship-tools
+9b04c1a36dbb43b3fa7db9fd23a3018519ecc535 2026-11-17T21:15:43Z train L40G-BONUS: merge origin/claude/ready/dmg-upload
+ebdd22542528fd983339bba888e6636ca58bd398 2026-11-17T21:15:41Z train L40G-BONUS: merge origin/claude/ready/joint-tether
+f3295a3b1bd2f95e39bd8e79343c1b026ab29907 2026-11-17T21:15:41Z train L40G-BONUS: merge origin/claude/ready/deform-l40a-reds
+15e0b813d9cef0e7d404ac1074acb6ed1008a9ef 2026-11-17T21:15:38Z train L40G-BONUS: merge origin/claude/ready/flight-script-page
+7590fa0c068df5d498481c5e8e3a8fc905945162 2026-11-17T21:15:38Z train L40G-BONUS: merge origin/claude/ready/pilot-dare-2
+a8de98fce4b50436440faf6e60eb9de2609523af 2026-11-17T21:15:37Z train L40G-BONUS: merge origin/claude/ready/controls-strip
+dc742075c13af45cad1f566aa7abd9eac47af9f5 2026-11-17T21:15:37Z train L40G-BONUS: merge origin/claude/ready/tow-launch-l40f-2
+fc25aee4e89eedab68cd6912fbcd9a5bdf5d0f4f 2026-11-17T21:15:31Z train L40G-BONUS: merge origin/claude/ready/mission-feas
+842a26fed4c0b0a9e7e731d7b57b6ead8d9b6e3b 2026-11-17T21:15:31Z train L40G-BONUS: merge origin/claude/ready/tutorial-menu-click
+a9dcb55ae7cf2d8a444ee9d7b89127a8b6811dbd 2026-11-17T20:58:19Z train L40F (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 3f8422883
+3f8422883c053c2272b4bcf6f5b9280fce3bb746 2026-11-17T20:58:17Z train L40f: scenery - vegetation, rocks, strips + snow-mud + Skyline, grass edge + cards, mud, ground FX, hangar outdoor
+5d0d5ab8d1d550d3b951f1b3767a33c724b2af9e 2026-11-17T18:00:58Z train L40F: merge origin/claude/ready/hangar-outdoors-2
+90fc5f66e816cfcef64a7b4a44605b2c5cda647e 2026-11-17T18:00:58Z train L40F: merge origin/claude/ready/hangar-outdoors
+9872d2d703869a9b1b7eab47978b59f7ba7c5e05 2026-11-17T18:00:54Z train L40F: merge origin/claude/ready/animals-polish
+f9535ee35f7e9829353278df9cfaaaa367aa77c4 2026-11-17T18:00:51Z train L40F: merge origin/claude/ready/star-v4-default
+4772721e48fcd3331f573a81eeb3be0b821b78dd 2026-11-17T18:00:49Z train L40F: merge origin/claude/ready/ground-fx-3
+8ecd1b68a3ed8c5db3dca522530ae4508ce892f8 2026-11-17T18:00:45Z train L40F: merge origin/claude/ready/splash-budget
+b41323044fa13fad4a233febcd3bac055a7b3152 2026-11-17T18:00:45Z train L40F: merge origin/claude/ready/mud
+606ae5d30751c9c451f03a52a3d02fe3972531cb 2026-11-17T18:00:42Z train L40F: merge origin/claude/ready/grass-edge-fix
+c6fd6134db0481dc857b56a6e0155f1cbc5c1ee5 2026-11-17T18:00:42Z train L40F: merge origin/claude/ready/grass-cards-2b
+d609350544918f8785a551426f72a4be1a74918a 2026-11-17T18:00:38Z train L40F: merge origin/claude/ready/grass-edge-2b
+d43397f5ed9155147e215acf048f8d37f29b195d 2026-11-17T18:00:35Z train L40F: merge origin/claude/ready/afb-0220-b3-2
+cb43a36688017959a2b9ca791b6a6177c713911c 2026-11-17T18:00:32Z train L40F: merge origin/claude/ready/rock-study
+89e97712111a650fc99ac0a45b8e11fa07c89f98 2026-11-17T16:08:48Z MOUNTAIN-VEG (built): index.html, dev.html, sw.js, version.json, flight_core.js
+8b8685df560f970a3a8a5a9cdab033c904f6e457 2026-11-17T16:08:48Z MOUNTAIN-VEG: the trees x0.85 lighter by default - models and stand-ins (trees.js MASTER.light)
+a6292ce70c93f0b6b580cdb19cec91d62edd699d 2026-11-17T14:58:16Z MOUNTAIN-VEG (built): index.html, dev.html, sw.js, version.json, flight_core.js
+5869294b08a2bdf3406e64649cf556276c971609 2026-11-17T14:58:14Z MOUNTAIN-VEG: the lily pads over the water (0.012 -> 0.05 m) and the darkest-tuft floor on the cover ring's own tufts
+de7bd5c2d3a7eba51bb1564f313c54d05b8a7563 2026-11-17T14:48:54Z MOUNTAIN-VEG (built): index.html, dev.html, sw.js, version.json, flight_core.js
+06eed8b64a501e2bef93b780ed0720f5862a0766 2026-11-17T14:48:54Z MOUNTAIN-VEG: the rocks' own ring ships lower for L40f - gone at 300 m, full to 100 m, rocks 0.6 m and up (was 380 / 140
+840b233ca38ecbcae03b4fa8f58eb0f8098bdd88 2026-11-17T07:14:58Z MOUNTAIN-VEG (built): index.html, dev.html, sw.js, version.json, flight_core.js
+f55881a81a23e50a3405f375fa4ed2816a6858e0 2026-11-17T06:44:12Z MOUNTAIN-VEG: the rocks further out - their own ring - and the rock ring's skin on them
+2422ed479a79c91b02dcfe48f3fc8854848a3a28 2026-11-17T06:05:50Z MOUNTAIN-VEG (built): index.html, dev.html, sw.js, version.json
+47ade732670fca033dd8c603891f777d7bdfd2b8 2026-11-17T06:05:49Z MOUNTAIN-VEG: the water lily - the user's lily-pad sheets, sliced, replace the procedural pads
+e78af1d281fe5c47611ff44af75e040915a8d213 2026-11-17T04:51:45Z MOUNTAIN-VEG (built): flight_core.js, index.html, dev.html, sw.js, version.json
+cdc51ce3d1b25124a94307bcd46a567f45004327 2026-11-17T04:51:45Z MOUNTAIN-VEG: the far bushes fade and smooth out - soft sprites at a partial opacity, a finer grain
+325217908784847a66d7d9e2956a50223a9381f5 2026-11-17T03:52:38Z MOUNTAIN-VEG (built): flight_core.js, index.html, dev.html, sw.js, version.json
+b20fe0c6894b866f66450232a5a57f6e0cf83f21 2026-11-17T03:52:38Z MOUNTAIN-VEG: a muskeg clump's second tree stands only where a tree may - the runways' clearances and the ground's rule
+28df1ff578cf799c200d0ec1cd50561edb3dcffa 2026-11-17T03:37:21Z MOUNTAIN-VEG (built): flight_core.js, index.html, dev.html, sw.js, version.json
+5f6565bf2357438b207eb90a2898353e71d5af4f 2026-11-17T03:36:40Z MOUNTAIN-VEG: pine_evolveduk to the forest conifers' level - the pale crowns' species, named
+0425b8cc7f7b4d19da0a7714a31260dcff12d617 2026-11-17T03:32:58Z MOUNTAIN-VEG (built): flight_core.js, index.html, dev.html, sw.js, version.json
+a036654e383c04f1bb03956d635e73b03b2b0bac 2026-11-17T03:32:58Z MOUNTAIN-VEG: the page's tree pack re-baked from the json - the pack edits since 15 Nov reach the game
+e7a67a25bd788a794a198f303c8c079e9dba0b1b 2026-11-17T03:28:47Z MOUNTAIN-VEG: the muskeg's and the alpine's pines to the forest conifers' tint (their pale far stand-ins)
+73036f8ed6249dde5bd2f787aa7791727110c75f 2026-11-17T03:25:04Z MOUNTAIN-VEG (built): flight_core.js, index.html, dev.html, sw.js, version.json
+1de6383c0c54e38615a18884770bd4a9c1e8dab2 2026-11-17T03:24:50Z MOUNTAIN-VEG: the far stand cards follow the alpine zones' rising clumps (clumpUp)
+279efd30356ecfbff724a89721c67e01b56be403 2026-11-17T03:24:50Z MOUNTAIN-VEG: the water plants - lily pads on the shallow lake by the shore
+0c7594679052839a91fc6aee86a8106a7351530f 2026-11-17T03:24:49Z MOUNTAIN-VEG: the tree tuning's mixes and edited species synced from the baked pack
+5f7872502c0dbc2283da9229c7e18ad7c52aaf78 2026-11-17T03:24:49Z MOUNTAIN-VEG: the bushes' far tier - the shrub cards drawn into the far map out to 1 km
+0031a86107ae56dd674c8675fd0ba678f9cad79f 2026-11-17T03:04:20Z MOUNTAIN-VEG: the ferns at the forest edges
+cec2fa66536426e4858cca39ed2e8d8fbaae3dcf 2026-11-17T03:04:20Z MOUNTAIN-VEG: the alpine zones - small conifers, then the dwarf pines, then bushes and grass with conifers in pockets
+c66d70a17a394e05132d950eedb54c94acccd14a 2026-11-17T03:04:19Z MOUNTAIN-VEG: the lake borders, lush - tall green grass, birch and leafy bushes on the shore band
+083e085c748b2ed3b9f58a671dfb8a295ea1b76f 2026-11-17T02:49:26Z MOUNTAIN-VEG (built): flight_core.js, index.html, dev.html, sw.js, version.json
+31904a75e7b9883de40b3fdc9ec262a0916acca4 2026-11-17T02:49:26Z MOUNTAIN-VEG: the subalpine's trees thin toward the top (a slight gradient)
+72d992777ae750612e0781e90321256399f8aa2a 2026-11-17T01:48:55Z MOUNTAIN-VEG (built): flight_core.js, index.html, dev.html, sw.js, version.json
+d2bfc24ba3fc4054a7e65be8c181c0780280e630 2026-11-17T01:48:54Z MOUNTAIN-VEG: the user's review of the in-game pictures (17 Nov 03:10) - the bushes darker and greener, the muskeg pines
+acb68944d772077f2e8b1484a9364842edd6164c 2026-11-17T01:13:04Z MOUNTAIN-VEG (built): flight_core.js, index.html, dev.html, sw.js, version.json built on the L40e merge
+f64361295983e156ca4cb54891ccb4f32bfdd090 2026-11-17T01:13:03Z MOUNTAIN-VEG: merge L40e master (2157a2f98) into world-rail-veg for L40f
+e7d40961f19a9746f08d8a549a4ecfaf2be08aff 2026-11-16T21:41:55Z MOUNTAIN-VEG (built): flight_core.js, index.html, dev.html, sw.js, version.json
+a38e62aeb8aeae5c1711bc593bcdeba177aeb19d 2026-11-16T21:41:54Z MOUNTAIN-VEG: the alpine ground - rocks where the soil is likely bare, the grass in patches, more carpets and weeds
+87ee41d2b6ec70c314e98d5cc70cbbc0dc347be8 2026-11-16T21:36:40Z MOUNTAIN-VEG (built): flight_core.js, index.html, dev.html, sw.js, version.json
+d1bb14a7d5f67fd8d08d6e7baafbe8db160708cb 2026-11-16T21:36:39Z MOUNTAIN-VEG: the user's 16 Nov evening calls - a denser subalpine of the forest's conifers, an outward forest edge, den
+d8196c82b4fd4cab695ea05d5d96f9f937149194 2026-11-16T02:51:40Z WORLD-RAIL-VEG (built): flight_core.js, index.html, dev.html, sw.js, version.json built on claude/forest-edge + claude/s
+5d84c8b84463d560ec0e490b6347dc4e0861f284 2026-11-16T02:51:36Z WORLD-RAIL-VEG: every new vegetation setting in the world editor (F9) - the subalpine, the forest edge, the alpine shrub
+d98ed610fc26cf7607eacb3012932c76728807cb 2026-11-16T02:01:39Z WORLD-RAIL-VEG: merge claude/subalpine-shrubs into claude/forest-edge (the built files rebuilt)
+100dec5d219f7c46e8407acacf84d18cd8ee7ead 2026-11-16T00:07:46Z FOREST-EDGE (built): flight_core.js, index.html, dev.html, sw.js, version.json built on claude/mountain-veg f1a92634b + 
+d395a8903e75e081b3bd97d81a37b51dc845f044 2026-11-16T00:07:45Z FOREST-EDGE: veg_bench --edge (the forest border by distance) and --forestedge 0; the home woods area
+944d2dfc7b20920a5a0f63907f156960474535b9 2026-11-16T00:07:44Z FOREST-EDGE: the bushes and weeds on the open side of an edge (cover_ring edgeBand; GATE COVER 9)
+2b83db18d0993beb94b7c5739625b95c7d106483 2026-11-16T00:07:44Z FOREST-EDGE: the trees' size ramp inside a forest's edge (the user 16 Nov; their spec of 25 Oct)
+f1a92634b5fd7e3fda5455dd2f769e4bd9ff2603 2026-11-16T00:04:00Z MOUNTAIN-VEG (built): flight_core.js, index.html, dev.html, sw.js, version.json built on master fb8fb633b + SUBALPINE + 
+9e774bb1ae88f1de405b0d7fb779ea365ecd2699 2026-11-16T00:03:59Z SUBALPINE: the biomes' knobs held once a pass (BIOMES.hold) - knobs() merged three objects per point
+7bd79d312feca8aeaa88c1d45d9b82412a214a51 2026-11-15T21:15:22Z MOUNTAIN-VEG (built): flight_core.js, index.html, dev.html, sw.js, version.json built on master fb8fb633b + SUBALPINE
+57f8dc274e784575369ef4efb7918cc3320b64cd 2026-11-15T21:15:19Z MOUNTAIN-VEG: the WORKBENCH row for veg_bench.js (A0's yes, 15 Nov; card cards/veg_bench.md)
+a3613c0ce373524f873028206a815d853f4cb630 2026-11-15T21:14:57Z SUBALPINE: the summit thinning from 800 to 1 000 m and the ridge share 35 % (the altiport's band at 700 m went 16 -> 9 t
+3a3fd6e646c89cc61350841eeb3fafa2d223afd8 2026-11-15T21:14:57Z MOUNTAIN-VEG: veg_bench reads the game's 19 SUBALPINE (render_world's two hooks, the baked mix); --subalpine 0 = the bef
+ce9f891a4ed0223453adebf88eefd4452b9818cb 2026-11-15T21:14:57Z SUBALPINE (the biomes bake): the subalpine mix and 19 -> subalpine in _trees_tuning.json, baked by tree_prep.py --biomes
+f3d152443979f66e0b5bd4d1cc9ecc3eaf7652f9 2026-11-15T21:14:57Z SUBALPINE: code 19 - heath and scrub above 450 -> 600 m take the subalpine mix, floored, thinned on the high summits and
+77cc2cd5dc09d250f5d6637a25fb923b1c7f79d2 2026-11-15T21:14:57Z MOUNTAIN-VEG: veg_bench --try subalpine (the candidate rule beside today's) + the altiport/tram eyes + its workbench car
+ca0f30a975db39ef2acf5a3735899ac145788d03 2026-11-15T21:14:57Z MOUNTAIN-VEG: veg_bench.js (the summits' terrain code, the fill's refusing rule and the planted trees, in node) + card_p
+fb8fb633b8a870509de373f8a4168155eaa78fbe 2026-11-15T21:13:47Z L40d (cook): the parked aircraft re-cooked on master 6ccacc63c (build d1561d154b99; the train's cook was a build behind)
+6ccacc63c1534fc6b5b65464a4e1f4636263aa52 2026-11-15T21:05:59Z train L40d (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 7de3db2ca
+7de3db2ca045e7a2770ac88c3476c91bb8081e3d 2026-11-15T21:05:57Z train L40d: missions + tutorial, the physics canon, Petrel paint, snow + mud + deep snow, observatory, go/no-go + descen
+a6d3490df069757738764dd8392211ecb010a92b 2026-11-15T20:59:41Z train L40d: UISMOKE's place list gains Ardent Altiport (mt_strip), OBSERVATORY-SITE's new altiport
+720f2a73733e4037d19ab3da5e7f8f39d682354b 2026-11-15T18:02:12Z train L40d: merge origin/claude/ready/descent
+ee8b429b94fef4bb3381cda47f9131d437870b1c 2026-11-15T18:02:09Z train L40d: merge origin/claude/ready/animals-motion
+5ec3854dcb5363849203236c75749758794cf310 2026-11-15T18:02:07Z train L40d: merge origin/claude/ready/flight-script
+1e53d458544df7a26a392ef439a6a0f4913ac723 2026-11-15T18:02:04Z train L40d: merge origin/claude/ready/workbench
+cb84fdf98fa1261cc6ccb8c30670bb3e6de456d7 2026-11-15T18:02:03Z train L40d: merge origin/claude/ready/page-rig
+e768caea7c4762025931e004b4294ad125f295c9 2026-11-15T18:02:02Z train L40d: merge origin/claude/ready/rig-procedure
+904dfadce753ce169e58b32fb1aab218150dfe7c 2026-11-15T18:02:02Z train L40d: merge origin/claude/ready/observatory-2
+01231318be6e2f827ca3b9a5b32df4b3bf19ce66 2026-11-15T18:02:00Z train L40d: merge origin/claude/ready/snow-mud-finish
+be6a884033cdc24ea8ca24984344b541a803b904 2026-11-15T18:01:40Z train L40d: merge origin/claude/ready/petrel-trim-gate
+4596a3d7529856067d3da95c086bd581687358c4 2026-11-15T18:01:38Z train L40d: merge origin/claude/ready/petrel-skin-livery
+91d99c840ae1e3b782df3ead076727c4d0c085f7 2026-11-15T18:01:37Z train L40d: merge origin/claude/ready/petrel-skin-l40d
+f1cb81f9e50613b172ed1f3b4072be8f40c36945 2026-11-15T18:01:37Z train L40d: merge origin/claude/ready/real-canon
+85ec4c2276ac7341a407f30b46a7ddd117d235cc 2026-11-15T18:01:19Z train L40d: merge origin/claude/ready/pilot-gonogo
+a512d73a627d5766a2e90ff4aa6471f228934ca0 2026-11-15T18:01:16Z train L40d: merge origin/claude/ready/observatory-site
+ebd11144e63d6b99166b77b2f5863990e6238842 2026-11-15T18:01:11Z train L40d: merge origin/claude/ready/compete-score
+e4bd2e2f07503a9bc22d3944688ea3deb39e65ab 2026-11-15T17:05:24Z Merge tutorial-lock-l40d 8cab0e002 (the COOL heads-out fixture) into mission-packs-l40d
+eb28f0bd85507e37c20fd96092565ca20d6435d7 2026-11-15T02:32:55Z MISSION-PACKS (built): flight_core.js, index.html, dev.html, sw.js, version.json, the career chunk, built from 584947c4b
+584947c4bca6085879a0bbb26610c420bd799caf 2026-11-15T02:32:53Z Merge origin/claude/mission-packs (2d1ab6ca7) onto tutorial-lock-l40d 573305831 (L40c master 58c681347) for L40d
+573305831d39a0ecdde5a57a8c671835fa0cbd65 2026-11-15T02:30:26Z TUTORIAL-LOCK (built): flight_core.js, index.html, dev.html, sw.js, version.json, the career chunk, built from e4fad3b62
+e4fad3b62761bf1e47e6311f88908ece5cbf270b 2026-11-15T02:30:19Z Merge origin/claude/tutorial-lock (a562da628) onto L40c master 58c681347 for L40d
+58c6813474a59afbdbd235e0ec77766299af3941 2026-11-15T02:23:33Z train L40c (built): flight_core.js, index.html, dev.html, sw.js, version.json built from e4d91626a
+e4d91626a2937b0cce108ec789950321b4682094 2026-11-15T02:23:31Z train L40c: chooser + start places, East Point stand pad, metal fiches, halo, the -alikes in the fleet, Archaeopteryx, t
+fdd2b744c1032489c6dcd686d5d2e266d80275f8 2026-11-14T23:18:37Z train L40c: merge origin/claude/ready/cowl-split-level
+c02c20424f2cf0758728ad33fd21e8e9546d3f21 2026-11-14T23:18:37Z train L40c: merge origin/claude/ready/roommerge-outdoor
+ae34dddff05e517da33c5e245ae01d0b0c5a1a37 2026-11-14T23:18:35Z train L40c: merge origin/claude/ready/floatletters-repin
+3d49fda214e052b515a870369f1a5ab4906c8b63 2026-11-14T23:18:34Z train L40c: merge origin/claude/ready/pilot-unify-2
+5433722915d1f9aff5ae630589eec5ac9249ca26 2026-11-14T23:18:34Z train L40c: merge origin/claude/ready/archaeopteryx-2
+01ef8669008e279a861208561b8f2ff68fa1894b 2026-11-14T23:18:30Z train L40c: merge origin/claude/ready/chooser-alikes-onfleet3
+44b6c737c0ac8e97232751025384278ccde4eacb 2026-11-14T23:18:27Z train L40c: merge origin/claude/ready/look-halo
+5126023b2496082cbf5ebcdd3de80fff95a0c7a3 2026-11-14T23:18:27Z train L40c: merge origin/claude/ready/fiche-metal
+71af36d56195f8fcf8b70b483e783681eec8639d 2026-11-14T23:18:27Z train L40c: merge origin/claude/ready/stand-pad
+e926cb108470e4dd2cfd0ce0ed143a0ffd6ab34d 2026-11-14T23:18:23Z train L40c: merge origin/claude/ready/start-chooser-2
+c7020a536d35d52a8b08dea0a3be556de75ce7b0 2026-11-13T21:40:59Z L40a RE-PIN: REALBAND and GATE STOL's baseline for ENGINE-COOLING 4 and ENGINE-LUMP; preStol drops the core's neutral ro
+6a8d705c46a50b9e828716b5c0714b3b9b85497b 2026-11-13T20:41:09Z train L40a (built): flight_core.js, index.html, dev.html, sw.js, version.json built from d100794a2
+d100794a27e359bb1351be76203c77c39b4c733b 2026-11-13T20:41:06Z train L40a: fitting tool + PC-6, real perennial, brakes, engine lump, fiches + physics pages + engine cooling, dirt look
+733bcb0f82165e5ec624ec549b22152f56718396 2026-11-13T18:03:03Z train L40a: merge origin/claude/ready/look-glint
+42a24a8912a489a624567c5d055b6eea5dd3fa01 2026-11-13T18:03:02Z train L40a: merge origin/claude/ready/world-colour-once
+426656d188a20786850893563475db10fa789eda 2026-11-13T18:03:01Z train L40a: merge origin/claude/ready/crash-look
+623959b0456ed29a8b57274300a93671a5268495 2026-11-13T18:03:01Z train L40a: merge origin/claude/ready/ep-stand-pad
+c3c547825a4f4e1418cc692a38fc70477bd6d8e1 2026-11-13T18:02:58Z train L40a: merge origin/claude/ready/look1-trees
+3936e6b98581960ee57e86b73afbf2abbbcc70ca 2026-11-13T18:02:57Z train L40a: merge origin/claude/ready/flex-gearfalls
+fba7f896d3f7e9e1ea673ed7508c57bd82ceec1a 2026-11-13T18:02:56Z train L40a: merge origin/claude/ready/livery-stickers-3
+b162c66b9c72eb5b42155283a780ffe11164bfb7 2026-11-13T18:02:53Z train L40a: merge origin/claude/ready/fit-procedure-floats-garage
+e45d0b900e9eb9e2811433d963609d531291f417 2026-11-13T18:02:52Z train L40a: merge origin/claude/ready/restore-steps
+c60b7eea4730fe7ddcb4c0ba0c53d85a615ca0db 2026-11-13T18:02:33Z train L40a: merge origin/claude/ready/hydro-scale
+c772d2bde475e50d22368fe7be7254e2b6273be8 2026-11-13T18:02:29Z train L40a: merge origin/claude/ready/hydro-comment
+1cb800056c1d65bc219d4935c1b7ec27e237fbd0 2026-11-13T18:02:25Z train L40a: merge origin/claude/ready/look1-lowsun
+9e58330e6380684b6cae7c083087eb72eda56887 2026-11-13T18:02:24Z train L40a: merge origin/claude/ready/night-door
+8218c521f6ebde68837866c470814a4a190fa570 2026-11-13T18:02:23Z train L40a: merge origin/claude/ready/canopy-cracks-2
+0e0ecb780606b7e3ab6848c41a8dffd27bf958ec 2026-11-13T18:02:16Z train L40a: merge origin/claude/ready/petrel-trim-tool
+9480141f531f92ff762407512ff9a289f48bb6ad 2026-11-13T18:02:16Z train L40a: merge origin/claude/ready/wilga-rootfit
+80559235fb26e7d136d5594fdbfc94154987f469 2026-11-13T18:02:11Z train L40a: merge origin/claude/ready/dirt-look-2
+ca0c54e46b843d86ac3981fe078d09942e8b0216 2026-11-13T18:02:08Z train L40a: merge origin/claude/ready/physics-pages-cooling
+928c99d36b5991d7aecb0c86caf95d003bf198d9 2026-11-13T18:01:46Z train L40a: merge origin/claude/ready/fiche-mass-r2
+430ae8dff4752146789ee827b5a3ce745687cce5 2026-11-13T18:01:42Z train L40a: merge origin/claude/ready/fiche-pass-r2
+154c039276b1b7189c81bd8036323b10d325a1d5 2026-11-13T18:01:41Z train L40a: merge origin/claude/ready/engine-lump
+3c4865e3d5d4c75d8fd7734f71cf9a0f60880904 2026-11-13T18:01:39Z train L40a: merge origin/claude/ready/gen-brakes
+fd87754e0b8e2fe652e7fd4861e41064a19d3759 2026-11-13T18:01:39Z train L40a: merge origin/claude/ready/real-perennial
+e6e1a8d0525fecfbdfd27db102dedd6afb5c9729 2026-11-13T01:57:31Z PC-6 livery under the colour fix: the approved teal kept (#03738a, the old tint decoded once), the orange surfaces the d
+ac0d2e1f25dd632657e691491122ad47e622e496 2026-11-13T01:57:31Z Colour: a picked tint is decoded once under managed colour (aeroskin, freight, the editor's pin), GATE SKINMAT holds it
+4dc7bebc2a23dd834ac0ae6831baf4ef40b46e0c 2026-11-12T21:26:32Z The drafting table for every session; perf_study judges take-off and landing at +-10 % (a report)
+3cf227c69621bbbb41cda345434f8d7a972b94f7 2026-11-12T21:26:31Z Engine: the PT6A-27's CG as its preset measures it (0.61, GATE ENGID's bench 0.606) and its dial point (ENGINEDIALS)
+5cad46d03d2f31d54fb27d3bc448857824559e96 2026-11-12T21:26:30Z The drafting table and the Pilatus PC-6/B2-H4 (on its PT6A-27): the tool, the plane, the bench row
+83735dbd55eaa53ee637c8ff31e9c16bba30f3a3 2026-11-12T21:26:30Z plane_shot: portraits set the craft frame of the root they draw (side/plan-box liveries no longer slide)
+2b2492e4b56b1c24aaeffb11cdb51cac2942cd53 2026-11-12T21:26:30Z PC6-TAIL: the tail's flown envelope opens to a 6.0 m stab and a 3.0 m fin
+6bccfa472cf006f0b4026f2b6ca27fb3f5c1c3c5 2026-11-12T21:26:15Z core: a registry row the per-key tables do not know flies like its engine (runtime-row zero thrust)
+698510760666c35cd7b488538568828743ebf263 2026-11-12T21:26:14Z Engine: the PC-6's PT6A-27 (pt6a27_hartzell3) and its garage preset
+23ce68c1f1ed06cb0d6505f4d0f4cbd9e4dc947d 2026-11-12T21:20:35Z train L39b (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 86cb9f8cb
+86cb9f8cbad9806a18085e086f554b21748bac34 2026-11-12T21:20:33Z train L39b: scuff-weather, veg-root-key, fit-procedure (latent), dirt-edge, crew-off-crash; fiche-pass + fiche-mass drop
+7f2cfa0a3577c4dbe2a4888b73970bf44bdcdb99 2026-11-12T20:32:23Z train L39b2: merge origin/claude/ready/crew-off-crash
+6f4a7227045777449f695c690937e267fc47df91 2026-11-12T20:32:17Z train L39b2: merge origin/claude/ready/dirt-edge
+bd3c84c0b429bc23d1b1b0b6b7d9dc4c876366ab 2026-11-12T20:32:16Z train L39b2: merge origin/claude/ready/fit-procedure
+1d4b394835580a84fe3dc26be5fdeb7d39af5e29 2026-11-12T20:32:15Z train L39b2: merge origin/claude/ready/veg-root-key
+0afdaef32f23cfc27975b5a371294da2dc3f9422 2026-11-12T20:32:15Z train L39b2: merge origin/claude/ready/scuff-weather
+79724e428b8aec8b05700c21c9fd5a9af86b23ac 2026-11-12T14:26:16Z train L39a (built): flight_core.js, index.html, dev.html, sw.js, version.json built from f96df7d7f
+f96df7d7ffaccfd8d7087b292148aaa35e174337 2026-11-12T14:26:14Z train L39a: plane lists + the canon, the dirt strip, the day plan, the taxi-in stop + taxi-home, HOME's final layout + t
+6a6986b6153b73029b1a3dbe06b1f22168b3ba13 2026-11-12T14:04:23Z train L39a: GATE STAND 1c re-pin - HOME-DERELICT's large hangar names its own casting materials (shed.coarseCast); every
+33e66fca24203b583d6cf1971a205bb40c291ead 2026-11-12T14:03:47Z train L39a2: merge origin/claude/ready/aids-garage
+937aaa9ae24fe043aa3808ec86e1ccce85919768 2026-11-12T14:03:41Z train L39a2: merge origin/claude/ready/home-derelict-2
+0ad0496dc189a0fdf160ddc206ba04acf0b56277 2026-11-12T14:03:32Z train L39a2: merge origin/claude/ready/taxi-home
+690d88123697d4afb8df2eca681deb8f48b96e66 2026-11-12T14:03:25Z train L39a2: merge origin/claude/ready/play-plan
+6b89d469bb1d5467092b2606e960a31d8d96c9f9 2026-11-12T14:02:51Z train L39a2: merge origin/claude/ready/strip-lane-stop
+d4917a9f9c3ce725f9c3853aea2fe8b652205c92 2026-11-12T14:02:44Z train L39a2: merge origin/claude/ready/dirt-strip-l39a
+4129d73d2e31bc5c897c2b9cdfa692f5cbbb650d 2026-11-12T14:02:34Z train L39a2: merge origin/claude/ready/plane-canon
+df18a77f196d1377c467824ecc54466d99c329d0 2026-11-12T14:02:30Z train L39a2: merge origin/claude/ready/plane-list-3
+5bc7de1c90c7b60a451b8a21a6a79249cc972331 2026-11-12T03:22:21Z train L38c2: the parked planes re-cooked (the snapshots commit moved the core build to fc431d571784; the cook was stale)
+4d7b99acf0e871492ff2ea3dfac006a20f34d11f 2026-11-12T03:15:19Z train L38c2 (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 5ed3bd97c
+5ed3bd97c71ab8fd0952da8ced250f7ac115f872 2026-11-12T03:15:16Z train L38c2: 7 landed - the phone import card draggable, engine dials C2 (no fingerprint move), the Rufus + metal Cessna
+1e03199aff27a92bdff3efc847f824ead3524f96 2026-11-12T03:09:25Z train L38c2: snapshots re-written (node tools/snapshots.js --write) - GATE SNAPSHOTS (new with engine-dials-c2) found CO
+d6c8a95977d1125d6d77df9f98febd3f44a191ee 2026-11-12T03:05:38Z train L38c2: the crew job's snapshot row after `weather` (GATE WEATHER reads 'footwell, holes, weather' as one run; CREW
+3cfb0e5dc91e766e8186085c1ab01b4fb4f36377 2026-11-12T02:47:15Z train L38c2: garage.js + card_drag.js back to LF (gimp-drag ce2b5a8a9 was committed CRLF by A0's temp-tree patch; conten
+9a3ae0d61ff9af5cf35fa15742da405b11c44947 2026-11-12T02:47:15Z train L38c2: merge 83f39e568
+19eceabc892ff0c579214aff4b391bd4db2b7e31 2026-11-12T02:47:14Z train L38c2: merge dc87d793f
+cbaa36c00c8ce06d21097b5aef7a225733ac1e82 2026-11-12T02:47:13Z train L38c2: merge d4e1deaa3
+13c129a521dd89c001383b5694fd223caea6cf31 2026-11-12T02:47:13Z train L38c2: merge 488c1e3c2
+382e6b8e2d2eb33b4cb2356dbc782b7331961acc 2026-11-12T02:47:11Z train L38c2: merge 71a3b5360
+95af1ce1c2b6958e394c9c2fbd308fb04349843c 2026-11-12T02:47:09Z train L38c2: merge f09485612
+78ce1ca449190a1474bd01ebeb4490a5867311d2 2026-11-12T02:47:04Z train L38c2: merge ce2b5a8a9
+1f5b82195d25f4c005d0e3c3921bf8856e9dd3b1 2026-11-11T23:16:06Z train L38b: re-trigger Pages after the GitHub Actions/Pages outage (11 Nov evening)
+0c90344f87b89ddbcea0bb738f6638cd04b40138 2026-11-11T20:49:50Z train L38b: re-trigger Pages (the deploy of ffb76264d hit a GitHub startup_failure)
+ffb76264df92d9b97c85960c08dc6008751bc0ab 2026-11-11T20:25:04Z train L38b (built): flight_core.js, index.html, dev.html, sw.js, version.json built from bc30d9f2c
+bc30d9f2c56b5fa34a6bb5d5f8e8b7e73564d705 2026-11-11T20:25:01Z train L38b: 13 landed - forest mist ON, boot pacing ON, star reflections 0.06, dust V2, the black bars fixed, the liner 
+f020108e393ecb586a8afb07ff46af48ebe30c7f 2026-11-11T20:11:50Z train L38b2: GATE ACCEPT re-pin - the user's Cub tank 44 -> 45 L (LINER-BACK-2: the load door now gives the file's 45 L;
+d914abfa99be29b7b75eeffe2f52e7996fa3b36f 2026-11-11T20:11:50Z train L38b2: merge fe80b412b
+d627a1977f59be9e5602fc36f79442fe33991c7a 2026-11-11T20:11:47Z train L38b2: merge 68d297742
+7f200c7dc92fbc11e7bae8d1b31cc06fda7d7cf8 2026-11-11T20:11:47Z train L38b2: merge 19c7c78f8
+3477c1b244c8c3cfcb0d2ca70620d9983f265077 2026-11-11T20:11:44Z train L38b2: merge a3aee55fd
+cf5017b951d7c18a27a5819c77a1694e437fa625 2026-11-11T20:11:40Z train L38b2: merge cb0147300
+faa2e76bb38f504ea68f6fbf07937fa2650ada0f 2026-11-11T20:11:37Z train L38b2: merge 03f6d6405
+188f7660e1882f127dd1dc4840658c21b69b8084 2026-11-11T20:11:35Z train L38b2: merge e45385c16
+019afe195db6bab1bb253ba11721600e6d35f277 2026-11-11T20:11:34Z train L38b2: merge 978c3b4ab
+257f74c81d64cec3bac2e16a3c88c2d293cadd32 2026-11-11T20:11:34Z train L38b2: merge a77e39037
+63487830f40b5aa64da3489462494fa18b4e86b7 2026-11-11T20:11:33Z train L38b2: merge 19a99ff27
+c31e52d214fa9e9aafeb98d628d624ac4752426e 2026-11-11T20:11:31Z train L38b2: merge 0d7b02a19
+f4953aecad18960fdd17b47df4af5f5fbd5fa194 2026-11-11T20:11:30Z train L38b2: merge 63d325b3f
+ca16e67d58d10edaa3b17556a42e800fee528c37 2026-11-11T14:32:10Z A0: the phone-import card asks welcome.js's phone PROFILE, not a device test of its own (GATE GFX: no device test outsid
+bda599c08fa675b602e190c3bf92afbdf35f89f6 2026-11-11T10:59:30Z HOTFIX 4 phone import: the divider band (phDiv, z 48) lay over the save menu (z 42) - IMPORT sat on it and every tap wen
+603da882fab44956cb6ba1843b5a233bd2cc13e3 2026-11-11T03:27:31Z A0: re-run the Pages deploy for L38a (b9914f3e7's deploy step timed out at GitHub, build + upload were green)
+b9914f3e758040424b39430d4bb2969b8eea2ad1 2026-11-11T03:01:17Z train L38a (built): flight_core.js, index.html, dev.html, sw.js, version.json built from a3dad4e1a
+a3dad4e1a828cdc3f976edadc256c96bfe1b9522 2026-11-11T03:01:14Z train L38a: the night's own colour, the night reds, the taxi prop strike, the wreck materials ON, scar-live, the float d
+9b4ac8f4c8bec03930f18485f9001e911bc6fd5e 2026-11-11T02:59:47Z A0 L38a: revert the DMG-LOOKS hold (e4f75cc63) - its FRAMECOST line was master's red since L37a; DMG-LOOKS ships ON as t
+95c13a788d0f650f894efe356f428e6b2fd4dba7 2026-11-11T01:38:37Z Merge remote-tracking branch 'origin/master' into HEAD
+e4f75cc63a88b121a3a52fe9b20f1f8e2dcec64a 2026-11-11T01:38:32Z A0 L38a: DMG-LOOKS held OFF by default (?dmglook=1 is the look) - with SCAR-LIVE its member pools park at the garage com
+6c2a5d29639ca09f0e519b90fddac0efe1f25383 2026-11-10T23:05:42Z train L38a: merge origin/claude/ready/fiche-bake
+d265546789927b2abf11f29a7024d4498ed35b9a 2026-11-10T23:05:39Z train L38a: merge origin/claude/ready/scar-live
+92816eef216ef8c47b38d944e3a461d26fd23646 2026-11-10T23:05:39Z train L38a: merge origin/claude/ready/float-deck-l38a
+53b4f55774fde3acc465edd3716868014b34bb1c 2026-11-10T23:05:36Z train L38a: merge origin/claude/ready/dmglook-on
+9ecacda5304c0fe809952bbea030df4ae976f6be 2026-11-10T23:05:36Z train L38a: merge origin/claude/ready/fiche-place
+bc5d641e761bbe88721ecca45d089d4b11ae6bc7 2026-11-10T23:05:35Z train L38a: merge origin/claude/ready/taxi-strike
+2da4231756c56132319f51127bab76154675ad53 2026-11-10T23:05:35Z train L38a: merge origin/claude/ready/red-night
+a7b76e86ecf6ab1531c3312dd302f40303fa4db6 2026-11-10T23:05:33Z train L38a: merge origin/claude/ready/night-reds
+6f1497d72bf60d6743467f1cf810b0f6220f2902 2026-11-10T21:47:23Z train L37b (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 2b3fc450c
+2b3fc450cd1186e46454fe82b6889f2e812fc322 2026-11-10T21:47:20Z train L37b: the wing structure, real figures 3, root darkening, the Petrel's wheels, the Wilga strut, the night sky, the
+e8d6e6cc657797c73d6b53b03f7ae9c096006ba7 2026-11-10T21:43:41Z A0 in L37b: MEDIA step accepted by name (the user, 10 Nov ~22:50 'yes to defaults' on the 0.30 MiB step; all code, their
+2a3e6699de111ad807acb59b9505620a4e684b8c 2026-11-10T21:26:54Z Revert "train L37b: merge origin/claude/ready/float-deck" - PROCURE (float option toM) and STOL (floatplane def) red fro
+dfc15eda38c6693a4d0529d3ad76970201cc11e4 2026-11-10T20:13:27Z Merge remote-tracking branch 'origin/claude/ready/lists-shot-fix' into HEAD
+78dbfc2e162c5eaf75ab56798d5bb9fc614f4708 2026-11-10T19:52:14Z A0 in L37b: MEDIA wire budget 5.5 -> 6.0 MiB gz (red at 5.54 with L37b's code; all code, no page-size work by the user's
+ed15c4205f8d97e9c9750a3c483dc394f0fb44dc 2026-11-10T19:52:04Z Revert "train L37b: merge origin/claude/ready/liner-back" - its new Cub/Jodel mass turned STOL, KNIFE, PROCURE, DMGNOSEO
+a3a6b357b3955a3d8ed7b3de3f47d3c0d47a2798 2026-11-10T15:50:57Z train L37b: merge origin/claude/forest-mist
+6b42a76a47e6e83965088363d381c43356395037 2026-11-10T15:50:54Z train L37b: merge origin/claude/ready/liner-back
+3570afb3a48a1619e51f6abd30331f7324e1bee3 2026-11-10T15:50:50Z train L37b: merge origin/claude/ready/livery-text
+0d457d74e319f8f7c2dc34d2031005e40ac52013 2026-11-10T15:50:47Z train L37b: merge origin/a0/fiche-l37b
+5cc2d2ff12ac62428aa0e3c99b48e98950dfda95 2026-11-10T15:50:44Z train L37b: merge origin/claude/ready/star-sky
+e6b1f02f058b735cce974cfdbe27314ce1d22f4c 2026-11-10T15:50:41Z train L37b: merge origin/a0/wilga-gear-l37b
+31f34050b0cc6ce99eef1813362e142b98639536 2026-11-10T15:50:36Z train L37b: merge origin/claude/ready/amph-wheels
+b04fca944d173fe67f2ad698e702a103855150a9 2026-11-10T15:50:36Z train L37b: merge origin/claude/ready/float-deck
+f41fe86d001de0a271527f2d9b426645a300c304 2026-11-10T15:50:32Z train L37b: merge origin/claude/ready/veg-root
+4c778a665a810162c6c1628acd9362c84a517b7c 2026-11-10T15:50:30Z train L37b: merge origin/a0/rf3-return
+c64a89c7bd7c400f80f04631c31b29e4f42e3deb 2026-11-10T15:50:29Z train L37b: merge origin/a0/wing-structure-eol
+db2298a413cb967e732d388d5fa6f40ceaa4dd77 2026-11-10T08:32:41Z train L37a (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 98da8d095
+98da8d09530563c11bbaec95e19dde137f88f0f8 2026-11-10T08:32:39Z train L37a: strip names + bumps on w3/w8, the 172 fittings, matte dirt, star reflections on, the well clamp, hangar view
+20d19379d81d0f30982717b0fd75d6f9036df763 2026-11-10T06:43:31Z Revert "train L37a: merge origin/claude/ready/real-figures-3"
+24c6874f9497391f5c19d367e126697322575662 2026-11-10T06:43:21Z A0 in L37a: the map smoke reads the strip names from the names table (DIRT-STRIP names renamed strips 9-13)
+5eeb8984a022ce12edbc0b881ed2ee1738e64adf 2026-11-10T03:50:32Z train L37a: merge origin/claude/ready/hangar-view-c
+ee9e04797779b72b1c9603ec73bde974375fa3fe 2026-11-10T03:50:28Z train L37a: merge origin/claude/ready/well-clamp
+090cf6eb4241a8bbabf4ca89f6f9b9e77a614666 2026-11-10T03:50:28Z train L37a: merge origin/claude/ready/night-stretch
+6a1d7e812cef0dc26ed2b8895048cc6cf5d47730 2026-11-10T03:50:24Z train L37a: merge origin/claude/ready/real-figures-3
+84ce5ba30ed63303c302a02ebbbdc1166eb6640c 2026-11-10T03:50:24Z train L37a: merge origin/claude/ready/dirt-matte
+7a7e1c1ac609f3ba150f01c385bd84639e1c1a27 2026-11-10T03:50:20Z train L37a: merge origin/claude/ready/c172-clip
+455c9139c05940fa70611f9db403f80089ee610b 2026-11-10T01:49:24Z DIRT-STRIP chaos-on (cooked): the premises cook for the record's change (w3 and w8 bumpy, on the names)
+40aeaa273d79d65643343468cfb6d7d7289f7e0e 2026-11-10T01:45:42Z DIRT-STRIP chaos-on: GATE MICRO section 1 checks the shipped record bumpy on exactly the Pilot-vetted strips (w3 0.20, w
+3cf45760ee9952543e9336fca72555e6337d9698 2026-11-10T01:45:31Z DIRT-STRIP: bumps ON for the two strips the Pilot vetted (9 Nov 13:25 on 588e44e46): w3 chaos 0.20, w8 chaos 0.40; every
+2b8d30ea4f309635e711f82e3f96633b0798ee75 2026-11-10T01:33:36Z DIRT-STRIP names (cooked): the premises cook for the record's change
+b2fdfedf67b97ae20aeaf890e96ca80f810d0eb2 2026-11-10T01:30:05Z DIRT-STRIP names: the island record carries the strip names too (GATE NAMES: the record and the table agree)
+f9adc3233b3cc641916471a765fd0d3244e716c4 2026-11-10T01:30:05Z DIRT-STRIP names: the unpaved strips named by the user (9 Nov, on the strip map)
+e79a114d877e58c1d9af265e22954862c342c69b 2026-11-10T00:50:13Z train L36d (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 106cb0daf
+106cb0dafdbc6f08678f23d5b23b16c92d6beb2b 2026-11-10T00:50:11Z nose-over damage, the one cowl path, Pilot's landing law, the Petrel drawn whole, the land V2-172, Big Dipper flag, the 
+52717a290a4238c37fa492d13a08c216b7ba4b78 2026-11-09T23:44:47Z A0 L36d: POD's c172 + metal cert pins re-taken - NOSE-STRIKE (the user's surface allowance, 10 cm grass / 1 cm paved): o
+3bbf832f0addcacadd07538d6aed976d4580bb44 2026-11-09T23:41:03Z Revert "train L36d: merge origin/claude/ready/hangar-view-c"
+3a2ac346dad814e8a121bdc29920e09a699e7e6e 2026-11-09T23:40:59Z Revert "train L36d: merge origin/claude/ready/home-layout"
+176102a35dffdb1a734dc8c70ababeacb40ec906 2026-11-09T21:25:50Z train L36d: merge origin/claude/ready/home-layout
+e4531e2472b66aa3d3c94c73408b7d4fae206f22 2026-11-09T21:25:45Z train L36d: merge origin/claude/ready/wingsmith-name
+9076f7b5d24ee5d06f94228b39fcc919b38b0a37 2026-11-09T21:25:41Z train L36d: merge origin/claude/ready/names-flag
+2b6bdd80f53487817f810adba1752bb0e0d5e138 2026-11-09T21:25:41Z train L36d: merge origin/claude/ready/hangar-view-c
+79b856a556e6df3a40939884e50c98115c5c46b8 2026-11-09T21:25:37Z train L36d: merge origin/claude/ready/land-v2-172
+540daaa28da716d4c74c8f7527531dbb4c2626ec 2026-11-09T21:25:36Z train L36d: merge origin/claude/ready/petrel-draw
+3e2602e8f6b652ffd5e86a188b7625186b12ec24 2026-11-09T21:25:36Z train L36d: merge origin/claude/ready/pilot-notch-2
+2e1eac16e02e7de1b6bf9019ad8d8170c37d14ae 2026-11-09T21:25:33Z train L36d: merge origin/claude/ready/proper-cowls-int
+aee84563accb0b1cfcbb47adb4c9f8f635d3b585 2026-11-09T17:17:31Z NOSE-STRIKE: GATE DMGNOSEOVER - the user's held-brake nose-over is damage
+d29441f8f198b0ed8d7f0530f727b2cc839c622c 2026-11-09T17:17:31Z NOSE-STRIKE: a prop strike is damage; the surface's own strike allowance (the user's 10 cm grass/trees, 1 cm hard); DMG.
+e789e77cbbce31005e96721f43ce0cab6390a6e2 2026-11-09T15:26:44Z train L36b (built): flight_core.js, index.html, dev.html, sw.js, version.json built from d0d03aaaa
+d0d03aaaa98e7d09e956517dabe925c3a696a04f 2026-11-09T15:26:41Z the dust (by weather), bumpy-strip relief cues + hazards + puddles (off), STOL capture hull rows
+62ee0513fe53a11bee982c5ac0114964c60b30a6 2026-11-09T15:21:34Z train L36b: merge origin/claude/ready/dirt-dust (DUSTFIX: the dust material through matlib)
+a94db89d8143ad7823c5266fbbca7e5f0bed3fb0 2026-11-09T13:10:26Z train L36b: merge origin/claude/ready/stol-hullrows
+33695b7aa8ef9dfb5660c3be2718332d558b8cec 2026-11-09T13:10:24Z train L36b: merge origin/claude/ready/dirt-dust
+502c6841a7cad6520bc5b02395000ce2f7789151 2026-11-09T11:13:25Z DIRT-STRIP: bumps you can see - the swell, bigger hazards, hazards along the whole strip
+adf566c601c797a42cf3c4d57f9f02d8bbb7e0ff 2026-11-09T11:13:25Z DIRT-STRIP stills rig: the approach and cockpit-eye views, --wet (PAVEMENT.setSoilWet) for the puddles
+b2ea14e2762042b5d0b71f53ecd58325b8f32e34 2026-11-09T11:13:25Z DIRT-STRIP puddles, readable relief, avoidable hazards
+7daba875d1a98b2232d9ba292cf856f1faa3427b 2026-11-09T11:07:21Z train L36a (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 8a8eaebaa
+8a8eaebaa41995260a9d651f101cac172c92d393 2026-11-09T11:07:18Z comms + GPS/ELT (only when fitted), garage clouds, tyre marks + bump machinery (off), Cessna floats plaque, veg, haze so
+104ce658d521bc3d67175ca594eaa2de2f82f5c2 2026-11-09T11:03:36Z A0 L36a: GATE BUILD lists comms-section's stated accBeacon exception; FRAMECOST admits the Cessna's garage seed walk (re
+2eb3122c8e8f67d77855b941e85445e7e5b9f64d 2026-11-09T10:42:09Z Revert "train L36a: merge origin/claude/ready/pilot-notch-l36a"
+cd3eb0559c91c0a2aacf4166b5faf244d3064ae6 2026-11-09T10:33:00Z train L36a: merge origin/claude/ready/strip-micro (JOINPARITY: dirt_strip_stills on the page list)
+85b0d80733b88c4c91ae6b60644fb7b66c179743 2026-11-09T08:03:22Z train L36a: merge origin/claude/ready/look1-haze-soft
+20002a874a87bd23c3ba5a96ed252efd39e10bd7 2026-11-09T08:03:21Z train L36a: merge origin/claude/ready/veg-1
+a4f325806857ddace06dbd37fb31d62a303ee007 2026-11-09T08:03:17Z train L36a: merge origin/claude/ready/certcost-petrel
+c653c59c0ba0a9f3a00b6d878612b49db8185214 2026-11-09T08:03:16Z train L36a: merge origin/claude/ready/hangar-bs
+e5d40876f23296dd035caacdf2d4ecae78c217f7 2026-11-09T08:03:14Z train L36a: merge origin/claude/ready/strip-micro
+03b45fe22dfd0ca2bf9472907270df85ad5c4df6 2026-11-09T08:03:00Z train L36a: merge origin/claude/ready/comms-gps-elt
+cc3700c32847b5cc1f95d4fe179ef54dfebeb5a1 2026-11-09T08:02:57Z train L36a: merge origin/claude/ready/cessna-plaque
+42571f3cd42a71a1850a5568b724531efc1bda9d 2026-11-09T08:02:54Z train L36a: merge origin/claude/ready/pilot-notch-l36a
+67054a94ebe2fb24517528029f0eba5e7d230d86 2026-11-09T08:02:51Z train L36a: merge origin/claude/ready/comms-section
+86ee18b78fd5e64cc3b5774bb63df98bec117937 2026-11-09T00:54:10Z GARAGE-CLOUDS (built): index.html, dev.html, sw.js, version.json
+330fc27a9e58bc3f73b9b59585d43052b87c3e8d 2026-11-09T00:53:39Z GARAGE-CLOUDS: the room bakes the clouds' noise itself - CLOUDS.draw (the world's pass) was its only baker, so a boot in
+ebc4c9eddbfb7c5c80ec92ad5a7adf82bbcaeca1 2026-11-09T00:47:20Z train L35d (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 5b4102537
+5b41025378ed7351ee61fd82c908d1a287496ea2 2026-11-09T00:47:18Z train L35d: stars, sunk aerials, roof lights, hull damage, the chooser fix, master-green (UISMOKE, SKINMAT, DMGMEMBERS) 
+6d1b2e108713d7d9bda621ae3b7881f05987d71d 2026-11-09T00:39:10Z train L35d: Communications (comms-section 096ce99e6) taken back out - its load door wrote accBeacon into every file and 
+1ce386e6f7f1424737f0c71f58f2ce1e2a5206b8 2026-11-08T22:31:42Z train L35d: merge origin/claude/ready/newplane-late
+1a91afcc73923b7a6844bae740e67d2bd7edc3d6 2026-11-08T22:31:40Z train L35d: merge origin/claude/ready/comms-section
+214a2136f2b206d004dff933d4b2d0225918404a 2026-11-08T22:31:34Z train L35d: merge origin/claude/ready/dmgmembers-petrel
+e6c2745f1ede298897a18bb6b1be9b1418479273 2026-11-08T22:31:33Z train L35d: merge origin/claude/ready/assets-green-2
+81822af95d98093e3ecc71c50b6168e39a389aff 2026-11-08T22:31:30Z train L35d: merge origin/claude/ready/skinmat-wheelwell
+8d897576dd7bfee03b2097c19f64605cee09adaf 2026-11-08T22:31:29Z train L35d: merge origin/claude/ready/roof-lights
+331a0f4e7ace1a739172c31791c96269cbebbac0 2026-11-08T22:31:25Z train L35d: merge origin/claude/ready/dmghull-green
+19353eb2a5ef50c8d28e8aea120effd3d2bc346d 2026-11-08T22:31:22Z train L35d: merge origin/claude/ready/upright-foot
+fa2ba275faedada8367b8f74d72bac46a706c6b6 2026-11-08T22:31:19Z train L35d: merge origin/claude/ready/star-love
+3474b288cdf86f97e2ce12841573c3ecb7dc6b61 2026-11-08T22:31:16Z train L35d: merge origin/claude/ready/hangar-names
+c7c17c8bcc8f01f77c325667a4f6782541ff1457 2026-11-08T22:31:13Z train L35d: merge origin/claude/ready/emitalloc-child
+676f883704a76896483df559b76b7fd1a1aceaf6 2026-11-08T22:31:12Z train L35d: merge origin/claude/ready/tech-seaplane
+efea120d51189a5114efe33ab141a1481205c90a 2026-11-08T22:31:09Z train L35d: merge origin/claude/ready/hview-off
+e3c1ee337201d57cd46132dd8676e8d25582deee 2026-11-08T22:31:07Z train L35d: merge origin/claude/ready/nodummy-green
+322ae1eab8e0a9c6c2e0d073d575b18b9a00c959 2026-11-08T22:31:04Z train L35d: merge origin/claude/ready/real-figures
+059f9604ff99b30cdd4bca6f787f01c4c22e6f25 2026-11-08T22:31:02Z train L35d: merge origin/claude/ready/core-math-green
+b25872b51240c124f59c8f2b47d04ec22e22dd7a 2026-11-08T21:09:19Z train L35c (built): flight_core.js, index.html, dev.html, sw.js, version.json built from cb968d4c0
+cb968d4c04b1394ada765d9356c8f4dc09aff9d6 2026-11-08T21:09:17Z train L35c: master-green fixes (VEHICLE MEDIA ASSETS GEO CLIP DMGSKINGPU), heroes, shadowsky, the seaplanes switched off
+7d6ad8b11912390617416739a2533b3f7d28679d 2026-11-08T19:01:12Z train L35c: merge origin/claude/ready/seaplanes
+5ca4ef820df141a08c7c5bb3ffad31c3e8b818b2 2026-11-08T19:01:08Z train L35c: merge origin/claude/ready/gen-envelope
+88207c40481cbdf251fe05e537c0117f42a4a767 2026-11-08T19:01:05Z train L35c: merge origin/claude/ready/clip-navaerial
+77e07d8b3a3945ffe1b465ba0fdfad1b72b65ff5 2026-11-08T19:01:02Z train L35c: merge origin/claude/ready/master-green-twin
+776e049ebcb0cc425e0b6c1e3f3c5c3f448dd985 2026-11-08T19:00:59Z train L35c: merge origin/claude/ready/skinmat
+8415e5e55ff33e61411df4da84fa94c282b476b2 2026-11-08T19:00:57Z train L35c: merge origin/claude/ready/look1-shadowsky
+64b00c68ba671129a8751296ed567b75c6851d14 2026-11-08T19:00:52Z train L35c: merge origin/claude/ready/heroes
+e535fcece5c7b81ad56795854fe6877aa3940a63 2026-11-08T19:00:52Z train L35c: merge origin/claude/ready/media-green
+f4aa1428e8efb5a01ade192beca4394685c5defe 2026-11-08T19:00:49Z train L35c: merge origin/claude/ready/assets-green
+62c7c27e09edcb3da67dd27dfaee95dc47b14f9b 2026-11-08T19:00:45Z train L35c: merge origin/claude/ready/vehicle-green
+a8ec17e2ec1b50d85e31fdc6827e3c8364a0a879 2026-11-08T19:00:42Z train L35c: merge origin/claude/ready/geo-crowd
+71a3c9df309e8c67ec16a54a8999ceb61b9c51be 2026-11-08T19:00:41Z train L35c: merge origin/claude/ready/bubble-clean
+181f00dded82939aeb941a8ed26b547cfd0162cf 2026-11-08T19:00:37Z train L35c: merge origin/claude/ready/dmgskingpu-green
+bddb81b0f2748a00e86ec9d3cd760221662f2de0 2026-11-08T16:20:13Z train L35b (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 7f7b976e5
+7f7b976e5bacf84c8a0d61c89129a8b0df9bb2c9 2026-11-08T16:20:10Z avionics DG fix, the 172 tail, leaf sharpen 0.4, the 4b door bar, catalogue engines keep their row when customised
+1963c0835a81abdca4b201e3b0360c49289db0f8 2026-11-08T14:15:28Z train L35b: merge origin/claude/ready/engine-gap
+38347688ea505f3115fd41c1725e147e7a4d7744 2026-11-08T14:15:26Z train L35b: merge origin/claude/ready/night-door-2
+c670e537a2f8b83303dbb2ffaed8335d33eda2eb 2026-11-08T14:15:22Z train L35b: merge origin/claude/ready/look1-sharpen
+d4992da41238fb4750d300005855197ddb7dd9ed 2026-11-08T14:15:22Z train L35b: merge origin/claude/ready/cessna-tail
+2fe9ce792e8e9d288379f42feca43411bcc17adf 2026-11-08T14:15:19Z train L35b: merge origin/claude/ready/avionics-pfd
+1bcd01d3eaaffad0e2fa5eaf6bd163abd4d238a9 2026-11-08T09:14:35Z train L35a (built): flight_core.js, index.html, dev.html, sw.js, version.json built from b0a0fd9c0
+b0a0fd9c0313003fd71aa3d56054250c776566c8 2026-11-08T09:14:32Z bubble windows, the night water, thumbnails for all, the DC-3 editable to a 40 m class, the hangar door view boots
+1c88d509df40bbb189f886fb5469055b493adf07 2026-11-08T06:45:32Z train L35a: merge origin/claude/ready/hview-boot
+b9faec19d79b2d585f138bbba6446d5ab11ca330 2026-11-08T06:45:30Z train L35a: merge origin/claude/ready/dc3-editable
+139be3a36c76656e1c4864a1ac12fe0678890a63 2026-11-08T06:45:27Z train L35a: merge origin/claude/ready/thumb-all
+a65e833d5e5cc47adbb45a8e95993bd85f764e40 2026-11-08T06:45:25Z train L35a: merge origin/claude/ready/night-sea
+c218c3723b04c6271fef91db710c853d4dfd691c 2026-11-08T06:45:22Z train L35a: merge origin/claude/ready/bubble-windows
+cad3086354fa31552e92c4b38c5c73ab1f01f1c3 2026-11-07T19:05:09Z train L34a: the route overlay keeps its warmed programs (no late links at roll-out), Codex's rig fixes
+60b5ed2d4f729b04167cbc9431acb36263a45aaa 2026-11-07T19:04:55Z train L34a: master_bench's frame pull survives a page busy for over 20 s (it threw on '__timeout' and lost the floats' r

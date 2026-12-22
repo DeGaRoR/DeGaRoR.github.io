@@ -1,0 +1,4 @@
+(printed by probe/row_at.sh before the bisect scripts ran; copied from the session's own output)
+d3ba76652c41265426033a336c235b4032df4b36 HEAD=d3ba76652c41265426033a336c235b4032df4b36 build=0 :: ROWPEAK ROD root bend 0.962 twist 0.083; ROD station bend 0.661 twist 0.056; FIN root bend 0.024 twist 0.013; FLTL root bend 0.023 twist 0.025; FLTR root bend 0.023 twist 0.025
+8dec759d69ab53a0ca2d5745bd10ef3e4429c302 HEAD=8dec759d69ab53a0ca2d5745bd10ef3e4429c302 build=0 :: ROWPEAK ROD root bend 0.897 twist 0.075; ROD station bend 0.693 twist 0.060; FIN root bend 0.042 twist 0.020; FLTL root bend 0.022 twist 0.025; FLTR root bend 0.022 twist 0.025
+50f2e77af8d0ca3a7ada358c1a6e4422489395de HEAD=50f2e77af8d0ca3a7ada358c1a6e4422489395de build=0 :: ROWPEAK ROD root bend 0.897 twist 0.075; ROD station bend 0.693 twist 0.060; FIN root bend 0.042 twist 0.020; FLTL root bend 0.022 twist 0.025; FLTR root bend 0.022 twist 0.025

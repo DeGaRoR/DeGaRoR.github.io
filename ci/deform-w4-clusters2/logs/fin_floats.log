@@ -1,0 +1,78 @@
+build floats: cluster FIN (fin), dmg.kind caps, mat alloy (GEN_CRASH tu 469787234.0425532 Pa, ty 345000000, etu 0.1), E 73100000000
+  the caps rule (30_solver.js:1255-1257): fu = CL_FIT 1.15 x tu = 5.4026e+8 Pa; Acap 0.0001 m2, d 0.12672541433543713 m (61_gen_frame.js:155: d = 0.08 x max(0.3, cRoot)), s = |lat front-rear| 0.4678 m
+  Mu = fu Acap d = 6846.4 N.m; Mv = fu Acap s = 25273.2; T = fu/sqrt3 Acap s = 14591.5
+  the solver's cut: Mu 6846.4 Mv 25273.2 T 14591.5 (sim.clusterCuts()); the model cap force at Mu: Mu / d = fu Acap = 54026 N
+  ends: ax VF -> FIN, lat VF -> VR; ref (root) nodes TPT TPB S6TL S6TR
+  axes as built: a (twist) [0.785,0.619,0.000], u (Mu axis, chordwise) [0.619,-0.785,0.000], v [0.000,0.000,-1.000]; ref centre [5.926,0.719,0.000]
+  members across the cut (16): idx a-b cls mat seam | A m2 | L m | k N/m | fy0 (tension cap) N | fu N | fc0 (compr cap) N | etu | part end -> other | lever about u (the part end's v offset) m | its axis . a
+   363 VF-TPT tail alloy fitting | 1.978e-5 | 1.316 | 1.772e+6 | 10689 | 10689 | 6826 | 0 | VF -> TPT | 0.000 | 0.776
+   364 VF-TPB tail alloy fitting | 1.978e-5 | 1.377 | 1.772e+6 | 10689 | 10689 | 6826 | 0 | VF -> TPB | 0.000 | 0.567
+   365 VF-S6TL tail alloy fitting | 1.978e-5 | 0.970 | 1.772e+6 | 10689 | 10689 | 6826 | 0 | VF -> S6TL | 0.000 | 0.782
+   366 VF-S6TR tail alloy fitting | 1.978e-5 | 0.970 | 1.772e+6 | 10689 | 10689 | 6826 | 0 | VF -> S6TR | 0.000 | 0.782
+   367 VR-TPT tail alloy fitting | 1.978e-5 | 0.848 | 1.772e+6 | 10689 | 10689 | 6826 | 0 | VR -> TPT | 0.000 | 0.770
+   368 VR-TPB tail alloy fitting | 1.978e-5 | 0.941 | 1.772e+6 | 10689 | 10689 | 6826 | 0 | VR -> TPB | 0.000 | 0.439
+   369 VR-S6TL tail alloy fitting | 1.978e-5 | 0.506 | 1.772e+6 | 10689 | 10689 | 6826 | 0 | VR -> S6TL | 0.000 | 0.773
+   370 VR-S6TR tail alloy fitting | 1.978e-5 | 0.506 | 1.772e+6 | 10689 | 10689 | 6826 | 0 | VR -> S6TR | 0.000 | 0.773
+   371 VX-TPT tail alloy fitting | 1.978e-5 | 1.087 | 1.772e+6 | 10689 | 10689 | 6826 | 0 | VX -> TPT | -0.103 | 0.770
+   372 VX-TPB tail alloy fitting | 1.978e-5 | 1.161 | 1.772e+6 | 10689 | 10689 | 6826 | 0 | VX -> TPB | -0.103 | 0.514
+   373 VX-S6TL tail alloy fitting | 1.978e-5 | 0.757 | 1.772e+6 | 10689 | 10689 | 6826 | 0 | VX -> S6TL | -0.103 | 0.759
+   374 VX-S6TR tail alloy fitting | 1.978e-5 | 0.732 | 1.772e+6 | 10689 | 10689 | 6826 | 0 | VX -> S6TR | -0.103 | 0.785
+   375 VX-TPT tail alloy fitting | 1.978e-5 | 1.087 | 1.772e+6 | 10689 | 10689 | 6826 | 0 | VX -> TPT | 0.103 | 0.770
+   376 VX-TPB tail alloy fitting | 1.978e-5 | 1.161 | 1.772e+6 | 10689 | 10689 | 6826 | 0 | VX -> TPB | 0.103 | 0.514
+   377 VX-S6TL tail alloy fitting | 1.978e-5 | 0.732 | 1.772e+6 | 10689 | 10689 | 6826 | 0 | VX -> S6TL | 0.103 | 0.785
+   378 VX-S6TR tail alloy fitting | 1.978e-5 | 0.757 | 1.772e+6 | 10689 | 10689 | 6826 | 0 | VX -> S6TR | 0.103 | 0.759
+  the fin part: 13 nodes, 8.87 kg, centroid [5.554,1.421,0.000]; from the ref centre: along a 0.143, along u -0.782, along v -0.000 m
+  centroid from the twist axis line (ax[0] along a): 0.009 m off it, 0.972 m along it
+  per 1 N side load (+z) at the centroid, about the ref centre: Mu 0.143, Mv 0.000, T 0.782 N.m; as shares of the limits: bend 2.0873e-5 (rb rule, 30_solver.js:1374), twist 5.3573e-5; predicted twist/bend ratio 2.567
+  end of frame 80 (t 1.35000 s, lam 67.213); cut rb 0.124 rt 0.314 Mb 848 Tq -4589
+    363 VF-TPT: F -0 N (compression), 0.000 of its own fc0 6826; L0 now 1.31591 (as built 1.31591)
+    364 VF-TPB: F 4 N (tension), 0.000 of its own fy0 10689; L0 now 1.37744 (as built 1.37744)
+    365 VF-S6TL: F 3 N (tension), 0.000 of its own fy0 10689; L0 now 0.96990 (as built 0.96990)
+    366 VF-S6TR: F -4 N (compression), 0.001 of its own fc0 6826; L0 now 0.96990 (as built 0.96990)
+    367 VR-TPT: F 1 N (tension), 0.000 of its own fy0 10689; L0 now 0.84819 (as built 0.84819)
+    368 VR-TPB: F -6 N (compression), 0.001 of its own fc0 6826; L0 now 0.94083 (as built 0.94083)
+    369 VR-S6TL: F 421 N (tension), 0.039 of its own fy0 10689; L0 now 0.50594 (as built 0.50594)
+    370 VR-S6TR: F -415 N (compression), 0.061 of its own fc0 6826; L0 now 0.50594 (as built 0.50594)
+    371 VX-TPT: F 441 N (tension), 0.041 of its own fy0 10689; L0 now 1.08693 (as built 1.08693)
+    372 VX-TPB: F -1033 N (compression), 0.151 of its own fc0 6826; L0 now 1.16067 (as built 1.16067)
+    373 VX-S6TL: F 690 N (tension), 0.065 of its own fy0 10689; L0 now 0.75675 (as built 0.75675)
+    374 VX-S6TR: F 439 N (tension), 0.041 of its own fy0 10689; L0 now 0.73198 (as built 0.73198)
+    375 VX-TPT: F -440 N (compression), 0.065 of its own fc0 6826; L0 now 1.08693 (as built 1.08693)
+    376 VX-TPB: F 1031 N (tension), 0.096 of its own fy0 10689; L0 now 1.16067 (as built 1.16067)
+    377 VX-S6TL: F -424 N (compression), 0.062 of its own fc0 6826; L0 now 0.73198 (as built 0.73198)
+    378 VX-S6TR: F -705 N (compression), 0.103 of its own fc0 6826; L0 now 0.75675 (as built 0.75675)
+  end of frame 250 (t 4.18333 s, lam 210.040); cut rb 0.383 rt 0.978 Mb 2687 Tq -14266
+    363 VF-TPT: F -47 N (compression), 0.007 of its own fc0 6826; L0 now 1.31591 (as built 1.31591)
+    364 VF-TPB: F 173 N (tension), 0.016 of its own fy0 10689; L0 now 1.37744 (as built 1.37744)
+    365 VF-S6TL: F -22 N (compression), 0.003 of its own fc0 6826; L0 now 0.96990 (as built 0.96990)
+    366 VF-S6TR: F -94 N (compression), 0.014 of its own fc0 6826; L0 now 0.96990 (as built 0.96990)
+    367 VR-TPT: F -31 N (compression), 0.005 of its own fc0 6826; L0 now 0.84819 (as built 0.84819)
+    368 VR-TPB: F 90 N (tension), 0.008 of its own fy0 10689; L0 now 0.94083 (as built 0.94083)
+    369 VR-S6TL: F 1302 N (tension), 0.122 of its own fy0 10689; L0 now 0.50594 (as built 0.50594)
+    370 VR-S6TR: F -1352 N (compression), 0.198 of its own fc0 6826; L0 now 0.50594 (as built 0.50594)
+    371 VX-TPT: F 1319 N (tension), 0.123 of its own fy0 10689; L0 now 1.08693 (as built 1.08693)
+    372 VX-TPB: F -3074 N (compression), 0.450 of its own fc0 6826; L0 now 1.16067 (as built 1.16067)
+    373 VX-S6TL: F 2067 N (tension), 0.193 of its own fy0 10689; L0 now 0.75675 (as built 0.75675)
+    374 VX-S6TR: F 1333 N (tension), 0.125 of its own fy0 10689; L0 now 0.73198 (as built 0.73198)
+    375 VX-TPT: F -1407 N (compression), 0.206 of its own fc0 6826; L0 now 1.08693 (as built 1.08693)
+    376 VX-TPB: F 3339 N (tension), 0.312 of its own fy0 10689; L0 now 1.16067 (as built 1.16067)
+    377 VX-S6TL: F -1299 N (compression), 0.190 of its own fc0 6826; L0 now 0.73198 (as built 0.73198)
+    378 VX-S6TR: F -2321 N (compression), 0.340 of its own fc0 6826; L0 now 0.75675 (as built 0.75675)
+  FIRST BREAK in frame 255 sub 132: members 363, 364, 365...; the forces in the substep before (the state its step read):
+  frame 255 sub 132 (before its step) lam 214.241; cut rb 0.385 rt 1.000 Mb 2701 Tq -14592
+    363 VF-TPT: F -45 N (compression), 0.007 of its own fc0 6826; L0 now 1.31591 (as built 1.31591)
+    364 VF-TPB: F 171 N (tension), 0.016 of its own fy0 10689; L0 now 1.37744 (as built 1.37744)
+    365 VF-S6TL: F 18 N (tension), 0.002 of its own fy0 10689; L0 now 0.96990 (as built 0.96990)
+    366 VF-S6TR: F -131 N (compression), 0.019 of its own fc0 6826; L0 now 0.96990 (as built 0.96990)
+    367 VR-TPT: F -30 N (compression), 0.004 of its own fc0 6826; L0 now 0.84819 (as built 0.84819)
+    368 VR-TPB: F 88 N (tension), 0.008 of its own fy0 10689; L0 now 0.94083 (as built 0.94083)
+    369 VR-S6TL: F 1373 N (tension), 0.128 of its own fy0 10689; L0 now 0.50594 (as built 0.50594)
+    370 VR-S6TR: F -1418 N (compression), 0.208 of its own fc0 6826; L0 now 0.50594 (as built 0.50594)
+    371 VX-TPT: F 1343 N (tension), 0.126 of its own fy0 10689; L0 now 1.08693 (as built 1.08693)
+    372 VX-TPB: F -3140 N (compression), 0.460 of its own fc0 6826; L0 now 1.16067 (as built 1.16067)
+    373 VX-S6TL: F 2158 N (tension), 0.202 of its own fy0 10689; L0 now 0.75675 (as built 0.75675)
+    374 VX-S6TR: F 1333 N (tension), 0.125 of its own fy0 10689; L0 now 0.73198 (as built 0.73198)
+    375 VX-TPT: F -1428 N (compression), 0.209 of its own fc0 6826; L0 now 1.08693 (as built 1.08693)
+    376 VX-TPB: F 3400 N (tension), 0.318 of its own fy0 10689; L0 now 1.16067 (as built 1.16067)
+    377 VX-S6TL: F -1291 N (compression), 0.189 of its own fc0 6826; L0 now 0.73198 (as built 0.73198)
+    378 VX-S6TR: F -2414 N (compression), 0.354 of its own fc0 6826; L0 now 0.75675 (as built 0.75675)

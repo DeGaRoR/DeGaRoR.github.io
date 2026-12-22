@@ -1,0 +1,22 @@
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/tmp/claude-0/s/508612108181/scratchpad/wt_881193056f/flyDiy/src/core/79b_tech.js'
+    at Object.readFileSync (node:fs:440:20)
+    at read (/tmp/claude-0/s/508612108181/scratchpad/wt_881193056f/flyDiy/tools/build.js:864:22)
+    at buildViewer (/tmp/claude-0/s/508612108181/scratchpad/wt_881193056f/flyDiy/tools/build.js:1779:72)
+    at build (/tmp/claude-0/s/508612108181/scratchpad/wt_881193056f/flyDiy/tools/build.js:1853:18)
+    at Object.<anonymous> (/tmp/claude-0/s/508612108181/scratchpad/wt_881193056f/flyDiy/tools/build.js:1880:13)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/tmp/claude-0/s/508612108181/scratchpad/wt_881193056f/flyDiy/src/core/79b_tech.js'
+}
+
+Node.js v22.24.0

@@ -1,0 +1,26 @@
+build cub: cluster FIN (fin), dmg.kind caps, mat tubeFabric (GEN_CRASH tu 582666666.6666666 Pa, ty 460000000, etu 0.08), E 205000000000
+  the caps rule (30_solver.js:1255-1257): fu = CL_FIT 1.15 x tu = 6.7007e+8 Pa; Acap 0.0001 m2, d 0.09974073487990043 m (61_gen_frame.js:155: d = 0.08 x max(0.3, cRoot)), s = |lat front-rear| 0.3027 m
+  Mu = fu Acap d = 6683.3 N.m; Mv = fu Acap s = 20286.1; T = fu/sqrt3 Acap s = 11712.2
+  the solver's cut: Mu 6683.3 Mv 20286.1 T 11712.2 (sim.clusterCuts()); the model cap force at Mu: Mu / d = fu Acap = 67007 N
+  ends: ax VF -> FIN, lat VF -> VR; ref (root) nodes TPT TPB S6TL S6TR
+  axes as built: a (twist) [0.467,0.884,0.000], u (Mu axis, chordwise) [0.884,-0.467,0.000], v [0.000,0.000,-1.000]; ref centre [5.188,0.874,0.000]
+  members across the cut (16): idx a-b cls mat seam | A m2 | L m | k N/m | fy0 (tension cap) N | fu N | fc0 (compr cap) N | etu | part end -> other | lever about u (the part end's v offset) m | its axis . a
+   315 VF-TPT tail tubeFabric fitting | 1.588e-5 | 0.790 | 4.749e+5 | 10642 | 10642 | 7306 | 0 | VF -> TPT | 0.000 | 0.445
+   316 VF-TPB tail tubeFabric fitting | 1.588e-5 | 0.861 | 4.749e+5 | 10642 | 10642 | 7306 | 0 | VF -> TPB | 0.000 | 0.076
+   317 VF-S6TL tail tubeFabric fitting | 1.588e-5 | 0.443 | 4.749e+5 | 10642 | 10642 | 7306 | 0 | VF -> S6TL | 0.000 | 0.464
+   318 VF-S6TR tail tubeFabric fitting | 1.588e-5 | 0.443 | 4.749e+5 | 10642 | 10642 | 7306 | 0 | VF -> S6TR | 0.000 | 0.464
+   319 VR-TPT tail tubeFabric fitting | 1.588e-5 | 0.487 | 4.749e+5 | 10642 | 10642 | 7306 | 0 | VR -> TPT | 0.000 | 0.431
+   320 VR-TPB tail tubeFabric fitting | 1.588e-5 | 0.596 | 4.749e+5 | 10642 | 10642 | 7306 | 0 | VR -> TPB | 0.000 | -0.127
+   321 VR-S6TL tail tubeFabric fitting | 1.588e-5 | 0.146 | 4.749e+5 | 10642 | 10642 | 7306 | 0 | VR -> S6TL | 0.000 | 0.439
+   322 VR-S6TR tail tubeFabric fitting | 1.588e-5 | 0.146 | 4.749e+5 | 10642 | 10642 | 7306 | 0 | VR -> S6TR | 0.000 | 0.439
+   323 VX-TPT tail tubeFabric fitting | 1.588e-5 | 0.644 | 4.749e+5 | 10642 | 10642 | 7306 | 0 | VX -> TPT | -0.081 | 0.436
+   324 VX-TPB tail tubeFabric fitting | 1.588e-5 | 0.729 | 4.749e+5 | 10642 | 10642 | 7306 | 0 | VX -> TPB | -0.081 | -0.007
+   325 VX-S6TL tail tubeFabric fitting | 1.588e-5 | 0.317 | 4.749e+5 | 10642 | 10642 | 7306 | 0 | VX -> S6TL | -0.081 | 0.425
+   326 VX-S6TR tail tubeFabric fitting | 1.588e-5 | 0.290 | 4.749e+5 | 10642 | 10642 | 7306 | 0 | VX -> S6TR | -0.081 | 0.464
+   327 VX-TPT tail tubeFabric fitting | 1.588e-5 | 0.644 | 4.749e+5 | 10642 | 10642 | 7306 | 0 | VX -> TPT | 0.081 | 0.436
+   328 VX-TPB tail tubeFabric fitting | 1.588e-5 | 0.729 | 4.749e+5 | 10642 | 10642 | 7306 | 0 | VX -> TPB | 0.081 | -0.007
+   329 VX-S6TL tail tubeFabric fitting | 1.588e-5 | 0.290 | 4.749e+5 | 10642 | 10642 | 7306 | 0 | VX -> S6TL | 0.081 | 0.464
+   330 VX-S6TR tail tubeFabric fitting | 1.588e-5 | 0.317 | 4.749e+5 | 10642 | 10642 | 7306 | 0 | VX -> S6TR | 0.081 | 0.425
+  the fin part: 13 nodes, 4.77 kg, centroid [4.844,1.488,-0.000]; from the ref centre: along a 0.382, along u -0.591, along v 0.000 m
+  centroid from the twist axis line (ax[0] along a): 0.005 m off it, 0.589 m along it
+  per 1 N side load (+z) at the centroid, about the ref centre: Mu 0.382, Mv 0.000, T 0.591 N.m; as shares of the limits: bend 5.7114e-5 (rb rule, 30_solver.js:1374), twist 5.0464e-5; predicted twist/bend ratio 0.884

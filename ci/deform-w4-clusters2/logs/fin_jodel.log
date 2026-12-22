@@ -1,0 +1,26 @@
+build jodel: cluster FIN (fin), dmg.kind caps, mat wood (GEN_CRASH tu 70000000 Pa, ty 70000000, etu 0), E 10900000000
+  the caps rule (30_solver.js:1255-1257): fu = CL_FIT 1.15 x tu = 8.0500e+7 Pa; Acap 0.0001 m2, d 0.09423748188975588 m (61_gen_frame.js:155: d = 0.08 x max(0.3, cRoot)), s = |lat front-rear| 0.3737 m
+  Mu = fu Acap d = 758.6 N.m; Mv = fu Acap s = 3008.4; T = fu/sqrt3 Acap s = 1736.9
+  the solver's cut: Mu 758.6 Mv 3008.4 T 1736.9 (sim.clusterCuts()); the model cap force at Mu: Mu / d = fu Acap = 8050 N
+  ends: ax VF -> FIN, lat VF -> VR; ref (root) nodes TPT TPB S6TL S6TR
+  axes as built: a (twist) [0.547,0.837,0.000], u (Mu axis, chordwise) [0.837,-0.547,0.000], v [0.000,0.000,-1.000]; ref centre [4.149,0.747,0.000]
+  members across the cut (16): idx a-b cls mat seam | A m2 | L m | k N/m | fy0 (tension cap) N | fu N | fc0 (compr cap) N | etu | part end -> other | lever about u (the part end's v offset) m | its axis . a
+   413 VF-TPT tail wood fitting | 2.578e-4 | 0.794 | 6.233e+5 | 20751 | 20751 | 10053 | 0 | VF -> TPT | 0.000 | 0.526
+   414 VF-TPB tail wood fitting | 2.578e-4 | 0.872 | 6.233e+5 | 20751 | 20751 | 10053 | 0 | VF -> TPB | 0.000 | 0.150
+   415 VF-S6TL tail wood fitting | 2.578e-4 | 0.449 | 6.233e+5 | 20751 | 20751 | 10053 | 0 | VF -> S6TL | 0.000 | 0.540
+   416 VF-S6TR tail wood fitting | 2.578e-4 | 0.449 | 6.233e+5 | 20751 | 20751 | 10053 | 0 | VF -> S6TR | 0.000 | 0.540
+   417 VR-TPT tail wood fitting | 2.578e-4 | 0.420 | 6.233e+5 | 20751 | 20751 | 10053 | 0 | VR -> TPT | 0.000 | 0.507
+   418 VR-TPB tail wood fitting | 2.578e-4 | 0.554 | 6.233e+5 | 20751 | 20751 | 10053 | 0 | VR -> TPB | 0.000 | -0.132
+   419 VR-S6TL tail wood fitting | 2.578e-4 | 0.101 | 6.233e+5 | 20751 | 20751 | 10053 | 0 | VR -> S6TL | 0.000 | 0.375
+   420 VR-S6TR tail wood fitting | 2.578e-4 | 0.101 | 6.233e+5 | 20751 | 20751 | 10053 | 0 | VR -> S6TR | 0.000 | 0.375
+   421 VX-TPT tail wood fitting | 2.578e-4 | 0.612 | 6.233e+5 | 20751 | 20751 | 10053 | 0 | VX -> TPT | -0.077 | 0.515
+   422 VX-TPB tail wood fitting | 2.578e-4 | 0.710 | 6.233e+5 | 20751 | 20751 | 10053 | 0 | VX -> TPB | -0.077 | 0.041
+   423 VX-S6TL tail wood fitting | 2.578e-4 | 0.297 | 6.233e+5 | 20751 | 20751 | 10053 | 0 | VX -> S6TL | -0.077 | 0.472
+   424 VX-S6TR tail wood fitting | 2.578e-4 | 0.256 | 6.233e+5 | 20751 | 20751 | 10053 | 0 | VX -> S6TR | -0.077 | 0.547
+   425 VX-TPT tail wood fitting | 2.578e-4 | 0.612 | 6.233e+5 | 20751 | 20751 | 10053 | 0 | VX -> TPT | 0.077 | 0.515
+   426 VX-TPB tail wood fitting | 2.578e-4 | 0.710 | 6.233e+5 | 20751 | 20751 | 10053 | 0 | VX -> TPB | 0.077 | 0.041
+   427 VX-S6TL tail wood fitting | 2.578e-4 | 0.256 | 6.233e+5 | 20751 | 20751 | 10053 | 0 | VX -> S6TL | 0.077 | 0.547
+   428 VX-S6TR tail wood fitting | 2.578e-4 | 0.297 | 6.233e+5 | 20751 | 20751 | 10053 | 0 | VX -> S6TR | 0.077 | 0.472
+  the fin part: 13 nodes, 5.58 kg, centroid [3.900,1.383,0.000]; from the ref centre: along a 0.396, along u -0.556, along v -0.000 m
+  centroid from the twist axis line (ax[0] along a): 0.014 m off it, 0.654 m along it
+  per 1 N side load (+z) at the centroid, about the ref centre: Mu 0.396, Mv 0.000, T 0.556 N.m; as shares of the limits: bend 5.2151e-4 (rb rule, 30_solver.js:1374), twist 3.2013e-4; predicted twist/bend ratio 0.614
