@@ -1,6 +1,6 @@
-2026-12-22T00:29:54Z
-RUNNING: width-c7-2 since 23:57:45Z (FAST TRACK; line A at 5 of 18 runs, ARCHETYPES shards slow)
-QUEUE PLACES: 1 width-c7-2 (A f621667b1 vs B master 28eb53644, 15 gates; running) / 2 pl-master-tf (master 28eb53644, 5 gates) / 3 pl-aero-g1 (perf-aerostep-1 bb1d86b64: the whole battery as sent = core tier, 456 gates, ~12-18 h here; compare by check name with old/new values vs a0-cand7-3, which holds only 6 gates, plus the other 28eb53644 logs here; no full base run unless asked) / 4 engrows-2-ab (A 1fbaa44f4 vs B master, batch 2 of 7 next) / 5 garageids-2 (line A 401d879c4 9 gates, mutants B and C GARAGEIDS)
+2026-12-22T01:08:05Z
+RUNNING: width-c7-2 since 23:57:45Z (FAST TRACK; line A done, line B running)
+QUEUE PLACES: 1 width-c7-2 (running, line B) / 2 a0-hp-5 (A0 hotfix list, a295de805: 13 lines, then its reds on base 28eb53644; AHEAD of everything below; NOTE: tools/_linkframe_check.js of lines 7-8 does not exist on a295de805, so those two lines will read NO VERDICT, THROW (file missing)) / 3 pl-master-tf / 4 pl-aero-g1 (whole battery on bb1d86b64) / 5 engrows-2-ab (batch 2 of 7 next) / 6 garageids-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
