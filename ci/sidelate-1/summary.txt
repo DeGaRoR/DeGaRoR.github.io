@@ -1,7 +1,7 @@
 sidelate-1 (WORKER-8): branch world/road-side ac0ea8277 vs master 8dec759d6, both built, --jobs=2. Verdicts from each gate's own GATE line; red rows (lines with FAIL) compared word for word.
 
 PAVEMENT         branch PASS | master PASS
-PATCHWORKER      branch PASS [verdict from the re-run alone: branch.rerun-PATCHWORKER.log] | master RE-RUN ALONE QUEUED (the --jobs=2 run lost its child to the memory limit: NO VERDICT from it, see meta.txt)
+PATCHWORKER      branch PASS [verdict from the re-run alone: branch.rerun-PATCHWORKER.log] | master RE-RUN ALONE RUNNING (the --jobs=2 run had no GATE line: memory, see meta.txt)
 PATCHBOUNDS      branch PASS | master PASS
 CONTACT          branch FAIL | master FAIL
    red on BOTH:
