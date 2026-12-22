@@ -1,4 +1,4 @@
-RUNNING (not done)  so far: PASS 80 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 0 / SKIPPED-TIMING 1
+RUNNING (not done)  so far: PASS 82 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0 / SKIPPED-TIMING 1
 JOB a0-cut4-4 on 4320f7a86ee187261baa56f78bc0d87eb6ba392f (HEAD checked), runner WORKER-7e. Withheld: PHONETAP, PRECISE, DMGGLASS, SOFTGPU, IMPSHARE (SKIPPED-BROWSER), BENCHTIME (SKIPPED-TIMING). Commands as run: each "## line" header below.
 
 ## line 1: git fetch -q --depth 1 origin master:refs/remotes/origin/master   # RUNNER: --depth 1 (this worktree is a depth-1 fetch of the SHA; a plain fetch of master would pull its whole history, 6+ GB)
@@ -107,11 +107,12 @@ DMGTYRE FAIL  [GATE DMGTYRE: FAIL (5)]
 ## line 10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOATLAB,GPSFACE,WATERTANK,WINCH,FLEX,DMGINST,RODROW,JOIN
 BOATLAB (running / not printed yet)
 GPSFACE (running / not printed yet)
-WATERTANK (running / not printed yet)
-WINCH (running / not printed yet)
+WATERTANK PASS  [GATE WATERTANK: PASS]
+WINCH FAIL  [GATE WINCH: FAIL]  NOTE: every FAIL row is a wall-clock (ms) limit - timing-sensitive on this runner; counted FAIL from its GATE line
+    FAIL PERF      the glider's frame 5.433 ms without the line, 10.096 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
 FLEX (running / not printed yet)
 DMGINST (running / not printed yet)
-RODROW (running / not printed yet)
+RODROW PASS  [GATE RODROW: PASS]
 JOIN (running / not printed yet)
 ## line 11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,GARAGERES,LINKFLEX,JOINPARITY,COVERBOOT
    (not run yet)
@@ -145,4 +146,4 @@ JOIN (running / not printed yet)
    (not run yet)
 
 REDS FULL 6 DONE
-COUNTS: 80 PASS / 3 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 1 SKIPPED-TIMING
+COUNTS: 82 PASS / 4 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 1 SKIPPED-TIMING
