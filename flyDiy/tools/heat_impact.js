@@ -12,6 +12,7 @@
 //
 //   node tools/heat_impact.js [--rows=1,2,50] [--files=builds/demo/x.json,...] [--no-bake] [--out=path.md]
 // (--files: cards off the list too, a row each named by its file; with --rows=0 alone, only those)
+// (--cage=k:v,k:v: garage rows set on every card's cage before the bake (T2 only) - e.g. cw_holeN:1 for a cut-out pair)
 // ~3 s a card for the bake (T2); --no-bake gives OFF and T1 only. Heavy: through the CPU token on the box, or a cloud worker.
 'use strict';
 const fs = require('fs');
@@ -25,6 +26,7 @@ const LIST = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/plane_list
 if (arg('files') && arg('files') !== true) for (const f of String(arg('files')).split(',')) LIST.push({ n: 'file', name: path.basename(f, '.json'), file: f });
 const want = arg('rows') && arg('rows') !== true ? new Set(String(arg('rows')).split(',').map(Number)) : null;
 const BAKE = !arg('no-bake');
+const CAGE = arg('cage') && arg('cage') !== true ? Object.fromEntries(String(arg('cage')).split(',').map(kv => { const [k, v] = kv.split(':'); return [k, isNaN(+v) ? v : +v]; })) : null;
 const BJ = BAKE ? require('./_bake_joined.js') : null;
 if (BJ) BJ.loadPanel();
 const r3 = v => (v == null || !isFinite(v)) ? '-' : (Math.round(v * 1000) / 1000).toFixed(3);
@@ -79,7 +81,10 @@ for (const pl of LIST) {
     if (BJ) {
       R.heatNet = true;
       const raw = JSON.parse(fs.readFileSync(path.join(ROOT, pl.file), 'utf8'));
-      const B = BJ.bakeJoined(raw.spec || raw), co = B.spec.cooling || {};
+      const sp0 = raw.spec || raw;
+      if (CAGE && sp0.cage) Object.assign(sp0.cage, CAGE);
+      const B = BJ.bakeJoined(sp0), co = B.spec.cooling || {};
+      if (Array.isArray(co.openings)) row.list = co.openings.map(o => o.what + ' ' + r3(o.A) + (o.n > 1 ? ' x' + o.n : '')).join(', ') + (co.headsCut ? '; headsCut ' + r3(co.headsCut) : '');
       row.ring = co.ring; row.band = co.band;
       row.units = Array.isArray(co.units) ? co.units.map(u => r3(u.ring) + '/' + r3(u.band)).join(' ') : '';
       const d2 = C.buildGen(B.spec);
@@ -102,7 +107,7 @@ const L = ['# HEAT-NET impact table (' + new Date().toISOString().slice(0, 16) +
   '|---|---|---|---|---|---|---|---|---|---|---|'];
 for (const r of rows) {
   if (r.skip || r.err) { L.push('| ' + r.n + ' | ' + r.name + ' | | ' + (r.skip || 'ERR ' + r.err) + ' | | | | | | | |'); continue; }
-  L.push('| ' + [r.n, r.name, (r.off.kind || '') + (r.off.pushes ? ' pusher' : ''), cell(r.off), cell(r.t1), cell(r.t2), r3(r.ring), r3(r.band), r.units || '', flag(r), r.t2 ? r.t2.io : ''].join(' | ') + ' |');
+  L.push('| ' + [r.n, r.name, (r.off.kind || '') + (r.off.pushes ? ' pusher' : ''), cell(r.off), cell(r.t1), cell(r.t2), r3(r.ring), r3(r.band), r.units || '', flag(r), (r.t2 ? r.t2.io : '') + (r.list ? ' [list: ' + r.list + ']' : '')].join(' | ') + ' |');
 }
 const n = k => rows.filter(r => flag(r) === k).length;
 L.push('', 'PASS->FAIL: ' + n('PASS->FAIL') + ', FAIL->PASS: ' + n('FAIL->PASS') + ', of ' + rows.length + ' rows.');
