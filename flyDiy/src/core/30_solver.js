@@ -4289,8 +4289,8 @@ function makeSim(def, world) {
   // from a 2.18 m/s sink (the mains 1.07 from 1.93), the aeroplane hopped nose high (+6 deg at the FAR 23.473 10 ft/s, +13 at
   // 6 m/s) and its tail post struck the ground (W10 deform-scardrop2). A real nose leg is an oleo: its damper takes the
   // rebound. So the nose wheel's damper is sized on the mass it carries (its static share of the aeroplane, from the build's
-  // masses: (x_mains - x_cg) / (x_mains - x_nose)) at NOSE_ZETA of critical, and held under 0.8 m / dt in the step (an
-  // explicit damper past m / dt overshoots). A tailwheel, a floatplane, a ski: nothing changes, to the bit
+  // masses: (x_mains - x_cg) / (x_mains - x_nose)) at NOSE_ZETA of critical, taken implicitly in the step (c / (1 + c dt / m):
+  // the substep's backward-Euler damper - an explicit one past m / dt overshoots, and the light nose node is far past it). A tailwheel, a floatplane, a ski: nothing changes, to the bit
   const NOSE_ZETA = 0.6;
   const NOSE_OL = (() => {
     const R = def.refs || {}, tw = R.tw != null && R.tw >= 0 ? R.tw : -1, Mn = R.mains || [];
@@ -4963,7 +4963,7 @@ function makeSim(def, world) {
         } else { snx = snCn[i3]; sny = snCn[i3+1]; snz = snCn[i3+2]; }
       }
       const flat = sny === 1;
-      const cGi = i !== NOSE_I ? CGn[i] : Math.min(CGn[i], 0.8 * m[i] / dt);   // (NOSE-LEG: the oleo's damper, held stable)
+      const cGi = i !== NOSE_I ? CGn[i] : CGn[i] / (1 + CGn[i] * dt / m[i]);   // (NOSE-LEG: the oleo's damper, taken implicitly - stable at any size)
       let Fn = FnT !== null ? FnT : KGn[i] * pen - cGi * v[i3+1];
       if (!flat) Fn = KGn[i] * pen - cGi * (v[i3] * snx + v[i3+1] * sny + v[i3+2] * snz);   // the damper on the normal velocity
       if (out.gndDump) out.gndPitch -= (p[i3] - out.gndCgx) * Fn;
