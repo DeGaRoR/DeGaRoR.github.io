@@ -12,6 +12,13 @@
 //      A PROTOTYPE THAT DOES NOT FLOAT IS SHIPPED AND SAID, never hidden (the ruling on this class: ship it with a line on
 //      its card): OVER names it, its player's line must say it in so many words, and the day it floats the row here is
 //      stale and the gate says so. Any other card that fails B3 is red
+//   B4 THE DRAWN KEEL IS THE FLOWN KEEL (A0-BOATHULL, the user 22 Dec: the lab's boats "hover 1 m over the water in game",
+//      the Super Petrel does not): the join's own snapshot (tools/_dmg_wall_lib.js snapshotOf: the flown visual, the
+//      sheet and every layer, in the model frame app.js poses) against the physics' hull keel at the step (the frame's
+//      HLK node at the step, carried into the same frame as app.js brkCage does): the lowest drawn point on the keel
+//      line there (within 0.25 m along, 0.12 m across) stands within 3 cm of the node. Master read +0.59 m on every
+//      card: the join pinned the frame's mains (the step's GUNWALES) to the drawn CHINE. The Super Petrel (row 41, the
+//      amphibian: its join stands on its wheels) is held to the same 3 cm as the control
 // and for the list:
 //   L1 the nine rows are there, class 'boatlab', each its own file, named "Boat lab: ...", the developer's note and the
 //      player's line (`say`, what the Fleet prints) both saying uncertified
@@ -19,7 +26,7 @@
 //      ?beta=1), and garage.js's planeLists itself, run under ?beta=1 (dev page and player page), returns none of them;
 //      the normal game (index.html, player or dev) and dev.html DO list all nine, in their own class (the user tests them there)
 //
-//   node tools/_boatlab_check.js            (~1 min)
+//   node tools/_boatlab_check.js            (~1 min, B4 a snapshot per card)
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const T = __dirname, ROOT = path.join(T, '..');
@@ -123,6 +130,26 @@ function cards() {
     ok(Math.abs(LW - 1) < 0.05, c + ': B3 the water carries it (lift/weight ' + LW.toFixed(3) + ')');
     ok(bow > 0.1 && roll < 6, c + ': B3 deck ' + bow.toFixed(2) + ' m over the water, roll ' + roll.toFixed(1) + ' deg');
     ok(!wet, c + ': B3 the propellers stay dry');
+  }
+  keels();
+}
+// B4: the drawn keel vs the flown keel at the step (every card, the one that turns over too: the look is the look)
+function keels() {
+  const WL = require('./_dmg_wall_lib.js');
+  // (the Super Petrel, row 41, the amphibian hull that floats right - its join stands on its wheels: the control)
+  for (const c of CARDS.concat(['superpetrel_V4_2'])) {
+    let R = null;
+    try { R = WL.snapshotOf(c === 'superpetrel_V4_2' ? 'builds/candidates/' + c + '.json' : 'builds/boatlab/' + c + '.json'); } catch (e) { ok(false, c + ': B4 the snapshot builds (' + e.message + ')'); continue; }
+    const fl = R.def.parts.floats || [], hull = fl.find(x => x.hull);
+    if (!hull) { ok(false, c + ': B4 no hull in the flown def'); continue; }
+    const k = hull.K[2], kx = R.rest[k * 3], ky = R.rest[k * 3 + 1], kz = R.rest[k * 3 + 2];
+    let lo = Infinity, nv = 0;
+    for (const g of R.groups) for (let i = 0; i < g.nv; i++) {
+      const x = g.pos[i * 3], y = g.pos[i * 3 + 1], z = g.pos[i * 3 + 2];
+      if (Math.abs(x - kx) < 0.25 && Math.abs(z - kz) < 0.12) { nv++; if (y < lo) lo = y; }
+    }
+    const gap = lo - ky;
+    ok(nv > 0 && Math.abs(gap) < 0.03, c + ': B4 the drawn keel at the step ' + (nv ? (gap >= 0 ? '+' : '') + (100 * gap).toFixed(1) + ' cm' : 'NOT FOUND') + ' from the flown keel (HLK, ' + nv + ' drawn points; within 3 cm)');
   }
   console.log('BOATLAB: ' + pass + ' ok, ' + fail + ' failed');
   console.log(fail ? 'GATE BOATLAB: FAIL' : 'GATE BOATLAB: PASS');

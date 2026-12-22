@@ -1826,7 +1826,10 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
                        ...(+P.hullSpon ? { spon: { on: 1, mode: Math.round(+P.hullSpon) === 1 ? 'stub' : Math.round(+P.hullSpon) === 3 ? 'root' : 'float', kg: +P.hullSponKg, y: +P.hullSponY, x: +P.hullSponX, w: +P.hullSponW,
                                                    c: +P.hullSponC, k: +P.hullSponK, t: +P.hullSponT } } : {}) };
             const sF = TB.sta.find(s => s.x === 0) || TB.sta[0];
-            window.CAGE_HULL = { zStep: TB.zStep * FSh, keelY: TB.yStep * FSh, chineY: TB.yStep * FSh + sF.yc };
+            // A0-BOATHULL (the user, 22 Dec: the lab's boats "hover 1 m over the water in game"): the frame's mains on a hull are
+            // the step's GUNWALES (61_gen_frame.js: DL[2]/DR[2] at yS + yd), so the calibration's point is the gunwale (deckY);
+            // pairing them with the chine (yc) drew every pure hull yd - yc (~0.59 m) over its flown keel. chineY stays for the record
+            window.CAGE_HULL = { zStep: TB.zStep * FSh, keelY: TB.yStep * FSh, chineY: TB.yStep * FSh + sF.yc, deckY: TB.yStep * FSh + sF.yd };
           } else NOTES.push(TB ? 'hull: no firewall anchor - the hull cannot be placed' : 'hull: no lines to measure');
         } catch (e) { ERRS.push('the boat hull would not measure: ' + e.message); }
       } else window.CAGE_HULL = null;
@@ -2551,12 +2554,13 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
       // between physical and 3d model", the tail nowhere near the frame's).
       const FLT = window.CAGE_FLOAT;
       const onFloats = !cm.length && FLT && FLT.zStep != null && FLT.keelY != null;
-      // HULL-B3: ON A HULL THE STEP'S CHINES ARE THE MAINS (the frame's refs.mains, 61_gen_frame.js): their mean is
-      // the step's station at the chine's height, which the hull measurement published in the cage frame
+      // HULL-B3: ON A HULL THE STEP'S GUNWALES ARE THE MAINS (the frame's refs.mains, 61_gen_frame.js DL[2]/DR[2]): their
+      // mean is the step's station at the gunwale's height, which the hull measurement published in the cage frame (deckY)
       const HUL = window.CAGE_HULL;
-      const onHull = !cm.length && !onFloats && HUL && HUL.zStep != null && HUL.chineY != null;
+      // (A0-BOATHULL: at the GUNWALE, the frame's refs.mains on a hull - not the chine, which floated the drawn boat 0.59 m)
+      const onHull = !cm.length && !onFloats && HUL && HUL.zStep != null && HUL.deckY != null;
       const cz = onFloats ? FLT.zStep : onHull ? HUL.zStep : cm.reduce((s, c) => s + c.p[2], 0) / cm.length,
-            cy = onFloats ? FLT.keelY : onHull ? HUL.chineY : cm.reduce((s, c) => s + c.p[1], 0) / cm.length;
+            cy = onFloats ? FLT.keelY : onHull ? HUL.deckY : cm.reduce((s, c) => s + c.p[1], 0) / cm.length;
       // G54.2 THE PITCH CALIBRATION (user: "it's like the plane has
       // rotated... would you get confused with the plane's resting
       // position?" — yes, for three rounds). poseModel maps the visual's
