@@ -1,10 +1,11 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T20:40:30Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.90 3.84 4.28
+- State: ALIVE. Updated: 2026-12-22T20:59:48Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.65 2.88 3.36
 
 ## Running now (here)
-- deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (run_gates builds). RUN 2 since 18:45:52Z, the sides ONE AFTER THE OTHER (card first, ~1.5 h each; card at 15/23 at 20:40Z): run 1 ran them at once and the box ran out of memory at 18:30Z (DERIVED: 18 shards, a ~3.2 GB child per shard; two card children were killed), so run 1 is void (kept in run1_stopped/) -> claude/ci-results-deform-bt1-five
+- reds-ws189-k225p (* A0 REDS) ref=41edf5728: ksweep.sh WV=7 P1 K2.25 x drift 1.0..2.0 -> claude/ci-results-reds-ws189-k225p; started 21:00Z
+- deform-bt1-five (Deform, for A0 Assist's CUT 5: landing, first) CARD claude/ready/deform-benchtorn-1 011e7bda9 vs MASTER 8dec759d6, run_gates --only PLANEFICHE,FLOWNBAKE,CERTGATES,DERIVED,MEDIA,PHYSPAGES --jobs=2 (run_gates builds). RUN 2 since 18:45:52Z, the sides ONE AFTER THE OTHER (card first, ~1.5 h each; card side DONE 20:54Z; master side running since 20:54Z): run 1 ran them at once and the box ran out of memory at 18:30Z (DERIVED: 18 shards, a ~3.2 GB child per shard; two card children were killed), so run 1 is void (kept in run1_stopped/) -> claude/ci-results-deform-bt1-five
     SKIPPED-BROWSER both sides: BETA (boots the real garage through plane_shot.js = headless Chromium).
 
 ## MY MISTAKE 17:52Z: a stray branch claude/ci-results-deform-x
