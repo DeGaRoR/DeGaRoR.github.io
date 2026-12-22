@@ -1,1 +1,49 @@
-PARTIAL: side A (a295de80) done, master running
+DONE reds-hp4g-1: A (a295de80, claude/a0-hp-test) 0 PASS / 3 FAIL; master (28eb5364) 1 PASS / 2 FAIL; GARAGETAPS SKIPPED-BROWSER on both sides
+HEADs checked: a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, 28eb53644d1633992c9a4fd50a2f758dd4221a6e (committed builds, no build). run_gates exit 1 on both.
+
+GATE lines, per gate per side:
+  AUDIO       A: GATE AUDIO: FAIL (11)     master: GATE AUDIO: PASS
+  OBSTACLE    A: GATE OBSTACLE: FAIL       master: GATE OBSTACLE: FAIL
+  MICRO       A: GATE MICRO: FAIL          master: GATE MICRO: FAIL
+  GARAGETAPS  SKIPPED-BROWSER on both sides = NO VERDICT (no browser). It boots the garage in Chromium through tools/plane_shot.js, and this worker is NODE ONLY. Dropped from --only, so each side ran --only=AUDIO,MICRO,OBSTACLE.
+
+AUDIO - ONLY ON A (rows word for word; master's AUDIO is all ok):
+  FAIL NUMBERS: 17 failure(s)
+         cub (the user's): speed of sound 340.2940673828125 (want NaN)
+         cub (the user's): engine 0 tip Mach 0.6219000220298767 (want NaN)
+         cub (the user's): engine 0 helical tip Mach 0.6219082474708557 (want NaN)
+         jodel: speed of sound 340.2940673828125 (want NaN)
+         jodel: engine 0 tip Mach 0.5958311557769775 (want NaN)
+         jodel: engine 0 helical tip Mach 0.5958375334739685 (want NaN)
+         cessna (custom flat-4): speed of sound 340.2940673828125 (want NaN)
+         cessna (custom flat-4): engine 0 tip Mach 0.6606941223144531 (want NaN)
+         cessna (custom flat-4): engine 0 helical tip Mach 0.6606993675231934 (want NaN)
+         cessna metal (O-540): speed of sound 340.2940673828125 (want NaN)
+         cessna metal (O-540): engine 0 tip Mach 0.6606941223144531 (want NaN)
+         cessna metal (O-540): engine 0 helical tip Mach 0.6606993675231934 (want NaN)
+         twin 582: speed of sound 340.2940673828125 (want NaN)
+         twin 582: engine 0 tip Mach 0.6709417700767517 (want NaN)
+         twin 582: engine 0 helical tip Mach 0.6709864735603333 (want NaN)
+         twin 582: engine 1 tip Mach 0.6709417700767517 (want NaN)
+         twin 582: engine 1 helical tip Mach 0.6709864735603333 (want NaN)
+  FAIL SELF-TEST "four-stroke firing at rpm/60 x cyl": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "BPF off a blade too many": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the speed of sound mis-constant": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "engine rpm = prop rpm": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "a switched-off engine pulls": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the two-stroke fallback lost": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the custom count unread": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the stall alpha deaf to the flaps": NUMBERS is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST the restored sources are the ones checked green - red: NUMBERS
+  FAIL SELF-TEST 417 / 425 mutations caught
+  (Timing is not the cause: AUDIO's timing checks pass on both sides: ok BUDGET and ok SP_BUDGET; A's update() is 4.35 us mean / 144 us worst, master's 7.48 / 249, budget 300 us.)
+
+OBSTACLE - BOTH (the same check is red on both sides; only the measured numbers differ):
+  A:      FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.57 m/s into / off the wall; along its face 0.55 m/s, reported)
+  master: FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+
+MICRO - BOTH (the row is word for word identical on the two sides):
+  FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+
+Totals: A PASS 0 / FAIL 3 / NO VERDICT 0 / SKIPPED 1; master PASS 1 / FAIL 2 / NO VERDICT 0 / SKIPPED 1.
+Only on one side: AUDIO NUMBERS (17 rows) and its 10 SELF-TEST rows, all ONLY ON A. Nothing is red only on master.
