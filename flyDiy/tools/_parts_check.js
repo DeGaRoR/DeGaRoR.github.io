@@ -738,7 +738,7 @@ function checkNoDeadEnds(P) {
   ok = check(DISC.size > 20, 'too few discriminators to be a real sweep',
              String(DISC.size)) && ok;
 
-  const doors = [], dead = [];
+  const doors = [], dead = [], BRAKE_CTL_PENDING = new Set(['brkCtl', 'brkLine']);
   for (const expert of [false, true]) {
     for (const S of DISC) {
       // G2760: a ruled (HIDDEN) row is no switch at all; and with expert rows
@@ -746,6 +746,11 @@ function checkNoDeadEnds(P) {
       // is reached by the expert pill, which is always on the panel — the
       // expert pass below holds it to both traps like any other switch
       if (isHiddenRow(S) || (!expert && isExpertRow(S))) continue;
+      // WS-240 option b (A0 7 Dec: "no brake control on master doing nothing"): the brake CONTROL and LINE rows wait for
+      // the core (GEAR_PAGE.brakeModel(): GEN_BRAKES.sailplane.ctl) - withheld on purpose, not a dead end. They became
+      // discriminators when the cockpit's hand brake / park rows (WS-494/497, 22 Dec) read GEAR_GEN.brakeModel(P), which
+      // reads both keys. Only while the gear page withholds them: once the core lands, both traps hold them again
+      if (BRAKE_CTL_PENDING.has(S) && W.GEAR_PAGE && W.GEAR_PAGE.brakeModel && !W.GEAR_PAGE.brakeModel()) continue;
       if (reach(S, PLANE, expert)) {
         for (let v = 0; v <= 3; v++) {
           const St = Object.assign({}, PLANE); St[S] = v;
