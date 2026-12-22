@@ -689,6 +689,72 @@ const PAVEMENT = (() => {
     return g;
   }
 
+  // ---- A ROAD'S BORDER OVER THE DRAWN GROUND (WS-336, 16 Dec 2026) ----------------
+  // The border (the shoulder and the fade, outside the edge) followed the TRUE ground at its vertices, but the ground that
+  // is SEEN is the premises' patch: flat triangles on a 2 m lattice (render_premises PL.res[0], the diagonal (i + 1, j) -
+  // (i, j + 1)). Where a flat verge meets a steep bank, a triangle spans the hollow corner and stands over the border: on
+  // Jolene's hill roads the ground cut through the road's uphill side in steps, to 26 cm. So the border is raised onto
+  // that lattice: never under it at a vertex, then at the samples between (the chord over a crest), the second by SIDE.cap at
+  // most. The edge and the paved width do not move, and neither do the wheels' ground and the triangles' count. The lattice is
+  // read at the true ground, over the patch's own (it is tucked and dropped from it): on the safe side, and no patch is
+  // needed here, so the page and the house worker build the same bytes. Only over a premises' patch (o.sinkD0), and not
+  // where the border crosses another pavement (o.liftAt < 1: the ground there is sunk). Where the border's own vertices show an
+  // even slope (SIDE.flat: no bend over 3 cm, along or across, here or a station either way) the lattice cannot pass the lift: no
+  // ground is read there, which is most of a road
+  const SIDE = { grid: 2, over: 0.01, cap: 0.5, capAll: 1.0, flat: 0.03 };   // (capAll: the two passes together - a 45 deg bank on the 2 m lattice needs more than cap 0.5 (GATE PAVEMENT 1b, sidecap-2), the sea's 5-9 m climbs none of it)
+  function sideOver(pos, U, V, nU, halfW, o) {
+    const nV = V.length, R = SIDE.grid, M = new Map(), out = V.map(v => Math.abs(v) > halfW + 1e-6);
+    const h = (i, j) => { const k = i > -16384 && i < 16384 && j > -16384 && j < 16384 ? (i + 16384) * 32768 + j + 16384 : -1 - (i * 1048576 + j);   // (a small integer key: 30 bits for 32 km either way at 2 m)
+      let y = M.get(k); if (y === undefined) { if (o.latticeAt) y = o.latticeAt(i, j); if (y === undefined) y = o.heightAt(i * R, j * R); M.set(k, y); } return y; };   // (latticeAt: the same heights, where the house worker has just read them for the patch)
+    // the last cell asked (a triangle's ten samples and its neighbour's fall in one or two cells): its corners kept, the far one only once asked
+    let ci = NaN, cj = NaN, c00 = 0, c10 = 0, c01 = 0, c11 = NaN;
+    const at = (x, z) => { const i = Math.floor(x / R), j = Math.floor(z / R), u = x / R - i, w = z / R - j;
+      if (i !== ci || j !== cj) { ci = i; cj = j; c10 = h(i + 1, j); c01 = h(i, j + 1); c00 = NaN; c11 = NaN; }
+      if (u + w <= 1) { if (c00 !== c00) c00 = h(i, j); return c00 * (1 - u - w) + c10 * u + c01 * w; }
+      if (c11 !== c11) c11 = h(i + 1, j + 1); return c11 * (u + w - 1) + c10 * (1 - w) + c01 * (1 - u); };
+    const Y = (i, j) => pos[(i * nV + j) * 3 + 1], S = i => i * nV * 4, e0 = out.indexOf(false), e1 = nV - 1 - e0;   // the edge rows: 0..e0 and e1..nV-1 are the border's
+    const bent = new Uint8Array(nU * 2), bend = new Uint8Array(nU * 2);
+    for (let i = 0; i < nU; i++) for (let side = 0; side < 2; side++) {
+      const j0 = side ? e1 : 0, j1 = side ? nV - 1 : e0; let m = 0;   // (not the paved side's rows: the lift falls there)
+      for (let j = j0; j <= j1 && m <= SIDE.flat; j++) {
+        if (j > j0 && j < j1) { const t = (V[j] - V[j - 1]) / (V[j + 1] - V[j - 1]); m = Math.max(m, Math.abs(Y(i, j) - Y(i, j - 1) * (1 - t) - Y(i, j + 1) * t)); }
+        if (i > 0 && i < nU - 1) { const a = U[S(i - 1)], b = U[S(i + 1)], t = (U[S(i)] - a) / (b - a || 1); m = Math.max(m, Math.abs(Y(i, j) - Y(i - 1, j) * (1 - t) - Y(i + 1, j) * t)); }
+      }
+      if (m > SIDE.flat) bend[i * 2 + side] = 1;
+    }
+    for (let i = 0; i < nU; i++) for (let side = 0; side < 2; side++) bent[i * 2 + side] = bend[i * 2 + side] || (i > 0 && bend[i * 2 - 2 + side]) || (i < nU - 1 && bend[i * 2 + 2 + side]) ? 1 : 0;
+    const FREE = new Int8Array(nU * nV), free = k => { if (!FREE[k]) FREE[k] = out[k % nV] && !(o.liftAt && o.liftAt(pos[k * 3], pos[k * 3 + 2]) < 1) ? 1 : -1; return FREE[k] > 0 ? 1 : 0; };   // (asked only where something would rise)
+    const got = new Float32Array(nU * nV);   // (the vertex pass's own lift: the two passes together stay within SIDE.capAll)
+    for (let i = 0, k = 0; i < nU; i++) for (let j = 0; j < nV; j++, k++) {
+      if (!out[j] || !bent[i * 2 + (j > e0 ? 1 : 0)]) continue;
+      // (WS-369, A0 22 Dec: capped as the pass between the vertices is - SIDE.cap. Uncapped, the coast roads' outer rows over the sea
+      // (the true ground the seabed, -5 m) climbed 5-9 m to the drawn shore: mk_r_graveyard 8.9 m, r5 6.6 m - 1,723 vertices over 0.5 m of 3.1 M)
+      const y = Math.min(at(pos[k * 3], pos[k * 3 + 2]) + SIDE.over, pos[k * 3 + 1] + SIDE.cap);
+      if (y > pos[k * 3 + 1] && free(k)) { got[k] = y - pos[k * 3 + 1]; pos[k * 3 + 1] = y; }
+    }
+    // between the vertices: each border triangle at its edges' quarters and its inside
+    const up = new Float32Array(nU * nV), tri = (a, b, c) => {
+      const ja = out[a % nV], jb = out[b % nV], jc = out[c % nV]; let fa = ja ? 1 : 0, fb = jb ? 1 : 0, fc = jc ? 1 : 0, asked = false;
+      const xa = pos[a * 3], ya = pos[a * 3 + 1], za = pos[a * 3 + 2], xb = pos[b * 3], yb = pos[b * 3 + 1], zb = pos[b * 3 + 2], xc = pos[c * 3], yc = pos[c * 3 + 1], zc = pos[c * 3 + 2];   // (read once: the same values, ten samples)
+      for (const W of SIDE_AT) {
+        const w0 = W[0], w1 = W[1], w2 = W[2];
+        let f = w0 * fa + w1 * fb + w2 * fc; if (f < 0.2) continue;   // (hard by the edge, which stays)
+        const x = w0 * xa + w1 * xb + w2 * xc, z = w0 * za + w1 * zb + w2 * zc;
+        const d = at(x, z) + SIDE.over - (w0 * ya + w1 * yb + w2 * yc); if (d <= 0) continue;
+        if (!asked) { asked = true; fa = fa && free(a); fb = fb && free(b); fc = fc && free(c); f = w0 * fa + w1 * fb + w2 * fc; if (f < 0.2) continue; }
+        const r = Math.min(SIDE.cap, d / f);
+        if (fa && r > up[a]) up[a] = r; if (fb && r > up[b]) up[b] = r; if (fc && r > up[c]) up[c] = r;
+      }
+    };
+    for (let i = 0; i < nU - 1; i++) for (let j = 0; j < nV - 1; j++) {
+      if (!out[j] && !out[j + 1]) continue;
+      { const sd = j >= e1 ? 1 : 0; if (!bent[i * 2 + sd] && !bent[i * 2 + 2 + sd]) continue; }
+      const a = i * nV + j, b = a + nV; tri(a, b, a + 1); tri(a + 1, b, b + 1);
+    }
+    for (let k = 0; k < up.length; k++) if (up[k] > 0) pos[k * 3 + 1] += Math.min(up[k], SIDE.capAll - got[k]);
+  }
+  const SIDE_AT = [[0.5, 0.5, 0], [0, 0.5, 0.5], [0.5, 0, 0.5], [0.75, 0.25, 0], [0.25, 0.75, 0], [0, 0.75, 0.25], [0, 0.25, 0.75], [0.75, 0, 0.25], [0.25, 0, 0.75], [0.34, 0.33, 0.33]];
+
   // ---- the attributes: road --------------------------------------------------
   // A ribbon along a polyRoad (27_premises.js: arclength s, at(t) -> { p, tg, n }), u = arclength,
   // v across on n (the right-hand side), dEdge = w/2 - |v| (exact on the straights; a mitred corner
@@ -730,6 +796,7 @@ const PAVEMENT = (() => {
         uv[k * 2] = S[i]; uv[k * 2 + 1] = v;
       }
     }
+    if (o.side !== false && o.heightAt && o.sinkD0 !== undefined && o.sinkD0 !== null) sideOver(pos, pav, V, nU, halfW, o);   // WS-336: the border over the drawn ground
     const idx = new (n > 65535 ? Uint32Array : Uint16Array)((nU - 1) * (nV - 1) * 6);
     let q = 0;
     for (let i = 0; i < nU - 1; i++) for (let j = 0; j < nV - 1; j++) {
@@ -3052,7 +3119,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   function* mergeSteps(THREE, parts, o, out) {
     o = o || {};
     const C = o.cell || BATCH.cell, ZG = BATCH.zoneGrid;
-    const list = parts.map((p, i) => ({ g: p.geo, order: +p.order || 0, i })).filter(p => p.g && p.g.index && p.g.attributes.position)
+    const list = parts.map((p, i) => ({ g: p.geo, order: +p.order || 0, i, key: p.key || null })).filter(p => p.g && p.g.index && p.g.attributes.position)
       .sort((a, b) => a.order - b.order || a.i - b.i);
     if (!list.length) return out;
     const names = Object.keys(list[0].g.attributes).sort(), sig = g => Object.keys(g.attributes).sort().map(k => k + g.attributes[k].itemSize).join();
@@ -3151,9 +3218,12 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       for (const k of names) { const A = list[0].g.attributes[k]; arrays[k] = new A.array.constructor(nV * A.itemSize); }
       const index = new (nV > 65535 ? Uint32Array : Uint16Array)(nI);
       let vo = 0, io = 0, order = Infinity;
-      const rows = [], grids = [];
+      const rows = [], grids = [], where = [];
       for (const e of cl) {
         const G = e.p.g;
+        // (WS-369) where each part's vertices start, for the border laid later (sideApply): a whole road grid's slots are known from its rows
+        { const q = G.userData.pav, whole = !!(q && q.kind === 'road' && e.idx.length === (q.rows - 1) * (q.cols - 1) * 6 && e.verts.length === q.rows * q.cols);
+          where.push({ key: e.p.key, vo, n: e.verts.length, rows: whole ? q.rows : 0 }); }
         // ROAD-FAR-LOD: a whole road part is a grid (rows across, cols along) - where its triangles start, for roadLod below
         { const q = G.userData.pav; if (q && q.kind === 'road' && e.idx.length === (q.rows - 1) * (q.cols - 1) * 6) grids.push({ at: io, rows: q.rows, cols: q.cols }); }
         for (const k of names) { const A = G.attributes[k], s = A.itemSize, src = A.array, dst = arrays[k]; let w = vo * s;
@@ -3184,7 +3254,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
             yield 'pavement:sphere'; }
           g.boundingSphere = new THREE.Sphere(new THREE.Vector3(cx, cy, cz), Math.sqrt(r2));
         } }
-      g.userData.pavRows = rows; if (grids.length && grids.length === cl.length) g.userData.pavGrids = grids;
+      g.userData.pavRows = rows; g.userData.pavParts = where; if (grids.length && grids.length === cl.length) g.userData.pavGrids = grids;
       g.userData.pav = { kind: 'merged', parts: new Set(cl.map(e => e.p.i)).size, verts: nV, tris: nI / 3 };
       out.push({ geo: g, order, parts: g.userData.pav.parts });
       yield 'pavement:merge';
@@ -3192,6 +3262,38 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     for (const p of list) delete p.g.userData.pavRow;   // the rows are the merged geometries' now
     return out;
   }
+  // ---- WS-369 (A0 22 Dec 2026): THE BORDER LAID LATER ----------------------------------------------------------
+  // The border rule (sideOver) costs the page 3-4.5 s of waiting for the roads (the card, 22 Dec: 10.8 s without, 13.9-15.3 s with).
+  // So the roads are built WITHOUT it for the first frame, and the house worker builds each again WITH it once the player flies,
+  // at its lowest priority; only the heights and the normals come back (the rule moves heights alone: the same vertices, the same
+  // triangles), copied into the drawn geometry a few thousand vertices a frame. sideSlot: the slot of a whole road grid's vertex v
+  // in a merged geometry - mergeSteps copies a part's vertices in their first use (a, b, a+1, a+1, b, b+1 a quad): the first two
+  // stations interleaved, then in order; slotOf its inverse. sideApply: slots [q0, q1) of the part at vo (mapped: merged; else the
+  // road's own geometry, slot = vertex). The bytes are a side-on build's (GATE PAVEMENT 1c)
+  const SIDELATE = { budget: 24576 };   // vertices a frame (24 bytes each: 3 heights' floats and 3 normals' uploaded)
+  const sideSlot = (q, nV) => q < 2 * nV ? (q & 1 ? nV + (q >> 1) : q >> 1) : q;
+  const sideSlotOf = (v, nV) => v < nV ? 2 * v : v < 2 * nV ? 2 * (v - nV) + 1 : v;
+  // st (optional): the lift seen, { max (m), n1 (vertices raised over 1 cm), n5 (over 5 cm) } - what the player may see move
+  function sideApply(P, N, vo, nV, y, nrm, q0, q1, mapped, st) {
+    for (let q = q0; q < q1; q++) { const v = mapped ? sideSlot(q, nV) : q, d = (vo + q) * 3, e = v * 3;
+      if (st) { const L = y[v] - P[d + 1]; if (L > st.max) st.max = L; if (L > 0.01) { st.n1++; if (L > 0.05) st.n5++; } }
+      P[d + 1] = y[v]; N[d] = nrm[e]; N[d + 1] = nrm[e + 1]; N[d + 2] = nrm[e + 2]; }
+  }
+  // the part's x, z at three vertices against the worker's (xz: v 0, the middle, the last): a part that is not where it is thought stays as it is
+  function sideCheck(P, vo, nV, n, xz, mapped) {
+    const vs = [0, n >> 1, n - 1];
+    for (let k = 0; k < 3; k++) { const q = mapped ? sideSlotOf(vs[k], nV) : vs[k], d = (vo + q) * 3; if (P[d] !== xz[k * 2] || P[d + 2] !== xz[k * 2 + 1]) return false; }
+    return true;
+  }
+  // the worker's answer from a side-on build: heights, normals, the three x, z (house_worker.js pave, m.side)
+  function sidePack(g) {
+    const P = g.attributes.position.array, n = P.length / 3, y = new Float32Array(n), xz = new Float32Array(6);
+    for (let v = 0; v < n; v++) y[v] = P[v * 3 + 1];
+    [0, n >> 1, n - 1].forEach((v, k) => { xz[k * 2] = P[v * 3]; xz[k * 2 + 1] = P[v * 3 + 2]; });
+    const nrm = g.attributes.normal.array;
+    return { r: { n, y, nrm, xz }, tr: [y.buffer, nrm.buffer] };
+  }
+
   // ---- PAVE-UNDER (A0, the user 20 Dec 2026: "clear next priority, the 30 FPS comfortable at home"): THE GROUND UNDER A SOLID
   // PAVEMENT IS NOT SHADED -----------------------------------------------------------------------------------------
   // The pavement is transparent (its sides fade) and writes no depth, so the ground - the dearest pixels of the frame - was shaded
@@ -3323,7 +3425,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    UNDER, underStrip, underMerged, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
+    UNDER, underStrip, underMerged, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodBuild, roadLodTick, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },

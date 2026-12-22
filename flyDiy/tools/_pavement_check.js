@@ -120,6 +120,73 @@ const hAt = (x, z) => 20 + 3 * Math.sin(x / 90) + 2 * Math.cos(z / 70);
   verdict(idxBad === 0, `road: ${idx.count} indices, all in range`);
 }
 
+// 1b. A ROAD'S BORDER OVER THE DRAWN GROUND (WS-336): beside a bank, the premises' patch (flat triangles on its 2 m lattice)
+// spans the hollow corner and stood over the border, which followed the true ground - on Jolene's hill roads to 26 cm. A bent
+// road with a flat bed, a 1 m verge, then a bank at 45 deg above and a drop below; the border held over the lattice at a
+// 0.25 m grid, the road itself, its triangles and what lies over another pavement as they were; red with the rule off
+{
+  const road = PG.polyRoad([[-60.3, -41.7], [-10.1, -12.9], [31.7, 22.3], [64.9, 71.3]], 6);
+  const side = (x, z) => { let b = null; for (const q of near) { const d = Math.hypot(x - q.p[0], z - q.p[1]); if (!b || d < b.d) b = { d, v: (x - q.p[0]) * q.n[0] + (z - q.p[1]) * q.n[1] }; } return b.v; };
+  const near = []; for (let s = 0; s <= road.length; s += 0.5) near.push(road.at(s));
+  const ground = (x, z) => { const v = side(x, z), e = Math.abs(v) - 4; return 20 + (e > 0 ? Math.min(6, e) * (v > 0 ? 1 : -1) : 0); };
+  const R = 2, lat = (x, z) => { const i = Math.floor(x / R), j = Math.floor(z / R), u = x / R - i, w = z / R - j, h = (a, b) => ground(a * R, b * R);
+    return u + w <= 1 ? h(i, j) * (1 - u - w) + h(i + 1, j) * u + h(i, j + 1) * w : h(i + 1, j + 1) * (u + w - 1) + h(i + 1, j) * (1 - w) + h(i, j + 1) * (1 - u); };
+  const o = { road, w: 6, shoulderW: 3, cls: 'asphalt', heightAt: ground, lift: 0.07, step: 3, resV: 1, sinkD0: 1 };
+  const under = g => { const p = g.attributes.position.array, q = g.attributes.aPav.array, I = g.index.array; let n = 0, bad = 0, worst = 0, hard = 0;
+    for (let t = 0; t < I.length; t += 3) { const [a, b, c] = [I[t], I[t + 1], I[t + 2]];
+      for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8 - i; j++) { const W = [i / 8, j / 8, (8 - i - j) / 8], m = (A, s, k) => W[0] * A[a * s + k] + W[1] * A[b * s + k] + W[2] * A[c * s + k];
+        const dE = m(q, 4, 2); if (dE > -0.1 || dE < -1.2) continue; n++;
+        const d = m(p, 3, 1) - lat(m(p, 3, 0), m(p, 3, 2)); if (d < -0.005) { bad++; if (dE > -0.4) hard++; worst = Math.min(worst, d); } } }
+    return { n, bad, worst, hard }; };   // hard: within 0.4 m of the edge
+  const on = P.roadGeometry(THREE, o), off = P.roadGeometry(THREE, Object.assign({}, o, { side: false })), U1 = under(on), U0 = under(off);
+  verdict(U0.bad > 0.1 * U0.n && U0.worst < -0.1, `road's border: without the rule the drawn ground stands over it, ${U0.bad} of ${U0.n} samples, to ${f(-U0.worst * 1000, 0)} mm (the planted fault)`);
+// (hard by the edge the rule cannot lift: the edge holds its place, and under a 45 deg bank 1 m off a lattice triangle may stand
+  // over the edge itself - named, and held to a tenth of what it was)
+  verdict(U1.bad - U1.hard <= 0.005 * U1.n && U1.bad <= 0.1 * U0.bad, `road's border: over the drawn ground beside a bank (${U1.bad - U1.hard} of ${U1.n} samples under it past 0.4 m from the edge, ${U1.hard} nearer, to ${f(-U1.worst * 1000, 0)} mm; ${U0.bad} without the rule)`);
+  const p1 = on.attributes.position.array, p0 = off.attributes.position.array, q = on.attributes.aPav.array; let moved = 0, low = 0;
+  for (let k = 0; k < p1.length / 3; k++) { if (q[k * 4 + 2] >= -1e-6 && p1[k * 3 + 1] !== p0[k * 3 + 1]) moved++; if (p1[k * 3 + 1] < p0[k * 3 + 1] || p1[k * 3] !== p0[k * 3] || p1[k * 3 + 2] !== p0[k * 3 + 2]) low++; }
+  verdict(moved === 0 && low === 0 && on.index.count === off.index.count, `road's border: the road and its edge do not move (${moved} vertices), the border only rises (${low} otherwise), ${on.index.count / 3} triangles either way`);
+  // (WS-369) no vertex rises more than SIDE.capAll (the two passes together; 1b above needs more than SIDE.cap 0.5 at a 45 deg bank) - a deep drop beside the road (the coast's seabed under the outer rows) is not climbed
+  { const deep = (x, z) => { const v = side(x, z); return Math.abs(v) > 4.5 ? 20 - 8 : 20; };
+    const od = Object.assign({}, o, { heightAt: deep }), d1 = P.roadGeometry(THREE, od), d0 = P.roadGeometry(THREE, Object.assign({}, od, { side: false })), q1 = d1.attributes.position.array, q0 = d0.attributes.position.array; let mx = 0, any = 0;
+    for (let k = 1; k < q1.length; k += 3) { const L = q1[k] - q0[k]; if (L > mx) mx = L; if (L > 1e-6) any++; }
+    verdict(any > 0 && mx <= P.SIDE.capAll + 1e-4, `road's border: beside an 8 m drop no vertex climbs more than SIDE.capAll ${P.SIDE.capAll} m (${any} raised, the most ${f(mx * 1000, 0)} mm)`); }
+  const over = P.roadGeometry(THREE, Object.assign({}, o, { liftAt: () => 0 })), over0 = P.roadGeometry(THREE, Object.assign({}, o, { liftAt: () => 0, side: false }));
+  verdict(over.attributes.position.array.every((y, k) => y === over0.attributes.position.array[k]), "road's border: over another pavement it stays as it was");
+  const PRES = /const PL = \{ res: \[(\d+),/.exec(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_premises.js'), 'utf8'));
+  verdict(PRES && +PRES[1] === P.SIDE.grid, `road's border: its lattice is the patch's near level (${P.SIDE.grid} m; render_premises PL.res[0] ${PRES && PRES[1]})`);
+}
+
+// 1c. THE BORDER LAID LATER (WS-369, A0 22 Dec): the roads drawn first without the rule, the worker's side-on build sends heights and
+// normals (sidePack), laid into the drawn geometry a slice at a time (sideApply) - in a merged mesh (mergeSteps' slots) and in a road's
+// own: the bytes must be a side-on build's, every position and normal; a part not where it is thought (sideCheck) is left alone
+{
+  const road = PG.polyRoad([[-60.3, -41.7], [-10.1, -12.9], [31.7, 22.3], [64.9, 71.3]], 6), road2 = PG.polyRoad([[80, -50], [120, -10], [150, 40]], 5);
+  const near = []; for (const r of [road, road2]) for (let s = 0; s <= r.length; s += 0.5) near.push(r.at(s));
+  const side = (x, z) => { let b = null; for (const q of near) { const d = Math.hypot(x - q.p[0], z - q.p[1]); if (!b || d < b.d) b = { d, v: (x - q.p[0]) * q.n[0] + (z - q.p[1]) * q.n[1] }; } return b.v; };
+  const ground = (x, z) => { const v = side(x, z), e = Math.abs(v) - 4; return 20 + (e > 0 ? Math.min(6, e) * (v > 0 ? 1 : -1) : 0); };
+  const mk = (r, w, sd) => P.roadGeometry(THREE, { road: r, w, shoulderW: 3, cls: 'asphalt', heightAt: ground, lift: 0.07, step: 3, resV: 1, sinkD0: 1, side: sd });
+  const merge = gs => { const out = []; const it = P.mergeSteps(THREE, gs.map((g, i) => ({ geo: g, order: 3, key: 'road:r' + i })), null, out); while (!it.next().done); return out; };
+  const on = merge([mk(road, 6, true), mk(road2, 5, true)]), off = merge([mk(road, 6, false), mk(road2, 5, false)]);
+  let ok = on.length === 1 && off.length === 1, diff = 0, parts = 0, slices = 0, moved = 0;
+  if (ok) {
+    const g = off[0].geo, Pa = g.attributes.position.array, Na = g.attributes.normal.array, P0 = Pa.slice();
+    for (const [i, r, w] of [[0, road, 6], [1, road2, 5]]) {
+      const pk = P.sidePack(mk(r, w, true)).r, W = g.userData.pavParts.find(p => p.key === 'road:r' + i);
+      if (!W || !W.rows || W.n !== pk.n || !P.sideCheck(Pa, W.vo, W.rows, W.n, pk.xz, true)) { ok = false; continue; }
+      parts++; for (let q = 0; q < pk.n; q += 1000) { P.sideApply(Pa, Na, W.vo, W.rows, pk.y, pk.nrm, q, Math.min(pk.n, q + 1000), true); slices++; }
+    }
+    const Pb = on[0].geo.attributes.position.array, Nb = on[0].geo.attributes.normal.array;
+    for (let k = 0; k < Pa.length; k++) { if (Pa[k] !== Pb[k] || Na[k] !== Nb[k]) diff++; if (Pa[k] !== P0[k]) moved++; }
+  }
+  verdict(ok && parts === 2 && diff === 0 && moved > 0, `border laid later: a merged mesh's two roads, ${slices} slices, ${moved} heights raised, every position and normal a side-on build's (${diff} off)`);
+  const own = mk(road, 6, false), want = mk(road, 6, true), pk = P.sidePack(want).r, oP = own.attributes.position.array, oN = own.attributes.normal.array;
+  const okOwn = P.sideCheck(oP, 0, own.userData.pav.rows, pk.n, pk.xz, false); P.sideApply(oP, oN, 0, own.userData.pav.rows, pk.y, pk.nrm, 0, pk.n, false);
+  let d2 = 0; for (let k = 0; k < oP.length; k++) if (oP[k] !== want.attributes.position.array[k] || oN[k] !== want.attributes.normal.array[k]) d2++;
+  const bad = mk(road2, 5, false), badOk = P.sideCheck(bad.attributes.position.array, 0, bad.userData.pav.rows, bad.attributes.position.count, pk.xz, false);
+  verdict(okOwn && d2 === 0 && !badOk, `border laid later: a road's own mesh the side-on bytes (${d2} off); another road's answer ${badOk ? 'TAKEN' : 'refused'}`);
+}
+
 { // a paved polygon (the port): an L-shaped apron, faces up, dEdge + inside / - out, the band beyond it
   const poly = [[-30, -20], [30, -20], [30, 10], [0, 10], [0, 30], [-30, 30]];
   const g = P.polyGeometry(THREE, { poly, cls: 'concrete', shoulderW: 5, heightAt: hAt, res: 2, yaw: 0.4 });
