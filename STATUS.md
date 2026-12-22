@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T05:33:21Z)
+# WORKER-3 status (2026-12-22T05:39:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1173,6 +1173,14 @@ QUEUE PLACES (WORKER-3, 05:19Z): box: cars-hf-1 (LANDING, batch 3 of 3 next); th
 [05:30Z] * Garage: openfus1-gates (90f41812b) and openfus1-master (master b9fafbf67) taken, each built (uncommitted, never pushed). Both queued on the box, last, in arrival order (places 12 and 13). They are big: with no --only, run_gates runs the CORE tier, 456 gates (the same 456 ids on both sides). From run_gates.js's own wall hints that's about 12 h a side at --jobs=2, plus 183 gates with no hint, so roughly 13-15 h each, 26-30 h for the pair, after the jobs ahead of them. Command as sent, from the repo root with the 456 core ids given as --only (the same set run_gates picks with no --only). It runs in batches of 6 with a push after each, so each branch fills as it goes. Verdicts come from each gate's own GATE line, with FAIL rows word for word. To have it sooner: A0 can move it up, or send a shorter --only list (e.g. the gates the card touches) and I'll swap it in.
 QUEUE PLACES (WORKER-3, 05:30Z): box: cars-hf-1 (LANDING, master side of its 3 reds now); then a0-hp-3 (lines 19-25 + base); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind; 9 snow-cook-1; 10 pilotreds-2-master; 11 deform-tailcap-a; 12 openfus1-gates; 13 openfus1-master. Side lane: free (short probes and diags that time nothing).
 [05:33Z] * Garage: openfus2-bb DONE (side-run, 05:31-05:33Z), fd15c5430, no build. GATE lines in order: "GATE BUGBATCH: PASS" then "GATE PARTS: PASS" then "GATE BUGBATCH: FAIL". part 1 (BUGBATCH && PARTS on the branch) exit 0; part 2 (master _cage_page5.js, BUGBATCH --only ws489) exit 1. Every row word for word is in run.log on claude/ci-results-openfus2-bb. _cage_page5.js was replaced in the worktree only.
+[05:39Z] * A0 Assist: cars-hf-1 DONE (04:32-05:39Z), bb0f33a48, build acb9fd7a6f71: PASS 9 / FAIL 3 / NO VERDICT 0; red: OBSTACLE, PREMRASTER, PREMCOOK; rows only on the ref: 0. All 3 are FAIL on master b9fafbf67 too (as committed, no build), with the same rows word for word:
+  OBSTACLE: "FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)"
+  PREMRASTER: "FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)"
+  PREMCOOK: "FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))"
+  PASS: SIMWORKER-EDGES, HITBOX, PREMISES, CITYHOST, WORLDRENDER, PROGRAMS, WATER, BOOT, UISMOKE. Everything is on claude/ci-results-cars-hf-1 (b1-b3.log, base.log, summary.txt); the last commit ends DONE.
+[05:39Z] * Garage: openfus3-bb DONE (side-run, 05:36-05:39Z), 507efd00f, no build. On the branch: "GATE BUGBATCH: PASS", "GATE PARTS: PASS", "GATE EDBUGS: PASS" (40 rows, 0 red), "GATE DESIGN: PASS". With master's _cage_gen.js + _cage_parts.js, --only ws006: "GATE BUGBATCH: FAIL", red as you expected. The rows are in run.log on claude/ci-results-openfus3-bb.
+[05:39Z] * A0 Integration: a0-boathull-d-b taken (A0-BOAT's copy), started 05:39Z as a side-run beside the box queue under nice -n 19 (DERIVED computes numbers, it doesn't time itself, so it needn't wait for the box). Card 9d9311c70 (claude/a0-boathull^; the tip is 2ebd38900, not used) is built, then DERIVED --jobs=2. Then master 28eb53644 is checked out in the same worktree, built, and DERIVED --jobs=2 again. Nothing built is committed. Your tails are in run.log, the whole logs are card.txt and master.txt (in ci/, not /tmp), and summary.txt compares the red rows by check name, marking those ONLY ON THE CARD. Out: claude/ci-results-a0-boathull-d-b.
+QUEUE PLACES (WORKER-3, 05:39Z): box: a0-hp-3 (line 19 of 25 now, then the base run); 2 labmenu-base-phonetrip; 3 cc1-m; 4 cards-a2; 5 engrows-2-show3; 6 pl-certpace-g1; 7 pl-k13-a; (pl-phys-g1 held for Perf Lead's word); 8 pilot-nine63-wind; 9 snow-cook-1; 10 pilotreds-2-master; 11 deform-tailcap-a; 12 openfus1-gates; 13 openfus1-master. Side lane: a0-boathull-d-b (running).
 
 ## Running now
 a0-hp-3
@@ -1208,7 +1216,8 @@ a0-hp-3
 28. deform-tailcap-a - c5fa383edab815a5281e52799a6761ff5f0c74e8 (c5fa383ed)
 29. openfus1-gates - 90f41812b656f92fb8f22859691ad56846ad0ebc (90f41812b), build
 30. openfus1-master - b9fafbf677f9fcfe2038fc0f3a1dc6038607798a (b9fafbf67), build
-31. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+31. a0-boathull-d-b - 9d9311c7004c4da7ccbfe8e25af47e8c75da203c (9d9311c70), build
+32. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1448,6 +1457,7 @@ a0-hp-3
 | openfus1-bb2 | 90f41812b | claude/ci-results-openfus1-bb2 |
 | openfus1-shots | 41bf0b32d | claude/ci-results-openfus1-shots |
 | openfus2-bb | fd15c5430 | claude/ci-results-openfus2-bb |
+| openfus3-bb | 507efd00f | claude/ci-results-openfus3-bb |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
