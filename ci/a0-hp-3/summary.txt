@@ -30,7 +30,8 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
 ##### L14 exit 1 (03:08:29)
 ##### L15 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISARDENT,WS109,TREECRASH (03:08:34)
 ##### L15 exit 1 (03:41:46)
-##### L16 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL (03:41:51)
+##### L16 (a295de805): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL (03:50:30)
+##### L16 exit 0 (04:03:04)
 
 == one row per gate (own GATE line):
   NIGHTVISIBILITY  | PASS
@@ -146,7 +147,7 @@ a0-hp-3 (A0 Assist / A0 Integration; HOTFIX CANDIDATE a0-hp, every registered ga
   SKISARDENT       | FAIL (2)
   WS109            | PASS (4 shards)
   TREECRASH        | FAIL (shard 1/3 FAIL; shard 2/3 FAIL; 1 shard(s) PASS)
-  GAUGECULL        | (running)
+  GAUGECULL        | PASS
   PROFILE          | -
   SKIP-AMPHIB      | -
   SKISEL           | -
