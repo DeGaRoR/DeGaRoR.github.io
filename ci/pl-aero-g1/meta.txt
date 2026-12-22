@@ -1,0 +1,5 @@
+job: pl-aero-g1
+sha: bb1d86b64f6341f22e14b76aed957cee148b364b (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 0 batch(es) ended (auto-pushed as each ends)
+
