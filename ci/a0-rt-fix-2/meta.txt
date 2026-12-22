@@ -1,0 +1,18 @@
+job: a0-rt-fix-2 (A0 Integration, for a fork): two sides, no build step
+A ref: c4c17a7b0b917ad5704bf13aefeab89924cbe735 (claude/a0-roundtrip); git rev-parse HEAD = c4c17a7b0b917ad5704bf13aefeab89924cbe735 (equals the ref)
+B ref: origin/master's head at job start = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (equals it)
+origin/master fetched at job start (2026-12-22T08:26:58Z): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+cmd A (from the checkout's root, exactly as sent): mkdir -p flyDiy/ci/a0-rt-fix-2 && cd flyDiy && node tools/run_gates.js --only=LIGHT,UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,BOOT,GAMEPREM,GARAGEFIRST,FRAMECOST,POSEHIDDEN,COMMITHYGIENE --jobs=2 > ci/a0-rt-fix-2/A.log 2>&1
+cmd B (the same, on B): mkdir -p flyDiy/ci/a0-rt-fix-2 && cd flyDiy && node tools/run_gates.js --only=LIGHT,UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,BOOT,GAMEPREM,GARAGEFIRST,FRAMECOST,POSEHIDDEN,COMMITHYGIENE --jobs=2 > ci/a0-rt-fix-2/B.log 2>&1; then B.log gets the B SHA as its first line, as asked
+NOTE: the command has no --no-build, so run_gates.js runs the build itself first in each checkout (WORKER-4 adds no build step and commits nothing); git status after each side is below
+A.log, B.log = each side's whole output (the command's own redirect); run.log = A.log then B.log
+order: an a0- job, so it goes first (ahead of pl-k13-b)
+node: v22.23.5; cpus: 4; mem 15 GiB, no swap; no real GPU (SwiftShader)
+start: 2026-12-22T08:27:13Z; alone, light lane closed
+A start: 2026-12-22T08:27:15Z
+git status --porcelain on A after its run (never committed):
+   M flyDiy/dev.html
+   M flyDiy/index.html
+   M flyDiy/sw.js
+   M flyDiy/version.json
+  ?? flyDiy/ci/
