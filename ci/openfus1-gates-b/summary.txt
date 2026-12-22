@@ -457,3 +457,17 @@ DUST SKIPPED SKIPPED-TIMING (a verdict row on a measured time: ms / p99 / CPU-se
 SNOWMUDFX SKIPPED SKIPPED-TIMING (a verdict row on a measured time: ms / p99 / CPU-seconds ceiling; timing gates are refused here)
 
 totals: PASS 49 / FAIL 0 / NO VERDICT 0 / SKIPPED 27 / not run yet 380 of 456
+
+== TIMING-DEPENDENT verdicts (WORKER-6's timing scan was widened at 09:2xZ on 22 Dec, after this job had started; its batch commands were fixed, so these gates RAN):
+   each decides at least one verdict on measured wall-clock / CPU time, which this node-only worker should have skipped. Their GATE lines stay in the logs; do not rely on them as verdicts (treat as SKIPPED-TIMING):
+   PILOT : test_pilot.js:697 check(... dtq < 40 ...) the first ap.stol read in < 40 ms
+   CLIMATE : test_climate.js:150 R.ms < 6000 and :287 us < 60 (measured)
+   LOOKS : _looks_check.js:86 ok(ms < 1500, 'the field is made in the scene's build time')
+   TOW : _tow_check.js:205 row('PERF', b < a * 1.5 + 0.3) on hrtime-measured frame ms
+   SINKVIS : _sinkvis_check.js:98 yes(us < 5, 'the frame's work under 5 us')
+   BIOME : test_biome.js:133 checks['surface perf<5us'] = us < 5
+   CREWLOAD : _crewload_check.js:84 retries must land 1800-3000 / 5600-7500 ms apart on the real clock
+   DRIVE-TRIP : _drive_trip_check.js:198 row('PERF', car_ms < 2.5 && drv_ms < 1 ...)
+   AFB0220 : _afb0220_check.js:310 yes(tCompose < 60000) (measured compose time)
+   SCENEDETAIL : _scenedetail_check.js: assert(b-a<50) us per frame, measured with performance.now()
+   HYDRODYN : _hydro_check.js:229 verdict(water / dry <= 2.5) on hrtime-measured ms/step
