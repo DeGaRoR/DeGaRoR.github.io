@@ -5248,6 +5248,7 @@ function makeSim(def, world) {
           if (_sd && _V === 6 && Math.abs(ny) >= 0.2) fk = KTn[i] * L - (vn < 0 ? CTn[i] * vn : 0);
           let fx_ = fk*nx, fy_ = fk*ny, fz_ = fk*nz;
           if (_sd && _V === 3) { const h = Math.hypot(nx, nz) || 1e-6; fx_ = fk * nx / h; fy_ = 0; fz_ = fk * nz / h; }
+          if (globalThis.FLYDIY_WS189T && _sd) { const T = globalThis.FLYDIY_WS189T, tg = r.tag || '?'; T.d = T.d || {}; const e = T.d[tg] || (T.d[tg] = { max: 0, node: null, n: 0 }); e.n++; if (_pen[3] > e.max) { e.max = +_pen[3].toFixed(4); e.node = [i, def.nodes[i].tag || '']; } }
           if (globalThis.FLYDIY_WS189T && _sd && fy_ > 0) { const T = globalThis.FLYDIY_WS189T; T.n++; if (fy_ > T.fyMax) { T.fyMax = fy_; T.at = [i, def.nodes[i].tag || '', +ny.toFixed(3), +_pen[3].toFixed(4), +vn.toFixed(3)]; } }
           f[i3] += fx_; f[i3+1] += fy_; f[i3+2] += fz_;
           cIx += fx_ * dt; cIy += fy_ * dt; cIz += fz_ * dt;
