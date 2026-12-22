@@ -1,2 +1,39 @@
 ### WORKER-10 job labmenu-base-phonetrip  ref=a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4  sha=a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4  start 2026-12-22T02:54:36Z
 ### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=PHONETRIP
+=== PHONETRIP ===
+PASS the phone profile, trip page (?phtrip=1)
+PASS the garage page boots on the test field (FLYDIY_WORLD testfield)
+PASS the garage is up first, in the studio
+PASS the world is HELD for the first Test, not built behind the garage (held for the first Test (no parallel shader compile))
+PASS the garage keeps its resolution at the first garage (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 375x188)
+PASS Test 1 rolls out IN THE PAGE (trip 17 ms, wall 16739 ms; steps shedWarm)
+PASS after the first Test the world is built (garage first ran 410 ms, under the roll-out's screen)
+PASS the flight draws at the phone's render scale (0.5) on Test 1 (draw scale 0.5, the GFX scale 0.5, buffer 150x75)
+PASS the aeroplane flies on the test field (sim t 0.6000000000000261 -> 4.599999999999851)
+PASS the way back 1 rolls in to the garage (trip 51 ms, wall 114 ms)
+PASS the garage keeps its resolution after the way back 1 (the world built behind it) (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 300x150)
+PASS Test 2 rolls out IN THE PAGE (trip 0 ms, wall 113 ms; steps )
+PASS the flight draws at the phone's render scale (0.5) on Test 2 (draw scale 0.5, the GFX scale 0.5, buffer 150x75)
+PASS the aeroplane flies on the test field (sim t 0.6166666666666937 -> 4.616666666666494)
+PASS the way back 2 rolls in to the garage (trip 51 ms, wall 82 ms)
+PASS the garage keeps its resolution after the way back 2 (the world built behind it) (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 300x150)
+PASS the garage keeps its resolution after a graphics row changed in it (GFX.set scale 0.67) (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.67, buffer 300x150)
+PASS nothing reloaded the page (reload 0, replace 0, a stored intent false)
+PASS the default trip: the garage alone (FLYDIY_WORLD none)
+PASS the garage keeps its resolution on the reload trip's garage page (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 375x188)
+PASS the garage keeps its resolution on the reload trip's garage page after a graphics row changed in it (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.67, buffer 300x150)
+PASS its Test stores the intent and reloads, as since G3791 (reload 1)
+PASS WS-451: the desktop page on the Phone preset stands its garage in the studio (studio true, the phone's false)
+PASS WS-451: its world is HELD for Go, nothing built behind the garage (held for Go (the Phone preset's garage, WS-451))
+PASS WS-451: Go builds the world under the roll-out's screen and rolls out (trip 21 ms; garage first 3618 ms, joined)
+PASS WS-451: and flies (sim t 0 -> 3.000000000000161)
+PASS WS-451 (the other arm, ?litegarage=0): the shed, and the world built behind the garage as before (studio false, held undefined, running true, done false)
+GATE PHONETRIP: PASS
+
+──────── summary ────────
+PHONETRIP PASS   456.8 s
+total            456.8 s
+
+BATTERY: PASS
+### run_gates exit 0
+### end 2026-12-22T03:03:55Z
