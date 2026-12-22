@@ -1,35 +1,38 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T08:16:32Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.69 2.66 2.93
+- State: ALIVE. Updated: 2026-12-22T08:34:28Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.49 2.94 2.67
 
 ## Running now (here)
-- skis-tr2b (A0-SKIS, landing) ref=ecd0b6e00, no build, _skis_ardent.js land legs into flyDiy/ci/skis-tr2b/, started 07:32Z (landing flights ~1040 s of sim each) -> claude/ci-results-skis-tr2b
-- cc-m ROUNDTRIP re-run alone (A0; the first try never ran: a WORKER-10 runner bug - wrong folder), started 08:06Z -> claude/ci-results-cc-m (rerun/)
+- labend-6 (* Pilot; the ready lab-nearest-end-1, A0's Lab fast-track: LANDING, first) ref=c2725ff60, no build, 8 gates --jobs=2, started 08:33Z -> claude/ci-results-labend-6
+- skis-tr3 (A0-SKIS) ref=58211289f [build, uncommitted] _skis_ardent land legs, powder first, started 08:32Z -> claude/ci-results-skis-tr3
+- deform-fichebench-a (Deform, WS-505) ref=8eed46b8c [build]: FICHEBENCH done (GATE FICHEBENCH: FAIL (4)), PHYSPAGES / MEDIA running -> claude/ci-results-deform-fichebench-a
 
 ## INCIDENT ~07:25Z: disk full (98%, the session's disk allowance spent by finished worktrees)
 - Lost to it: deform-buildtime-a (its worktree was never made, so the probe ran in the wrong folder; output lost), a0-boathull-keel2 and deform-buildtime-b (worktree add failed), skis-tr2 ("cd: flyDiy: No such file").
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
-## Local queue (in order)
-1. deform-buildtime-b ref=c5fa383ed (re-run of buildtime-a, see the incident; starts when skis-tr2b ends) -> claude/ci-results-deform-buildtime-b
-2. deform-twocert-a (Deform, WS-505) ref=74af347f0 [build] twocert probe on builds/player/baron_2026-12-20.json -> claude/ci-results-deform-twocert-a
-3. deform-fichebench-a (Deform, WS-505) ref=8eed46b8c [build] FICHEBENCH + PHYSPAGES selftests + MEDIA (times only printed, no wall-clock limit: node) -> claude/ci-results-deform-fichebench-a
-4. deform-fichebake-a (Deform, WS-505) ref=8eed46b8c [build] fiche_physics_bake --jobs 2 + fichediff + fiches_out/ -> claude/ci-results-deform-fichebake-a
+## Local queue (lane A, in order)
+1. deform-mount310-a (Deform, WS-505; short, ahead of fichebake as asked) ref=74af347f0 [build] -> claude/ci-results-deform-mount310-a
+2. deform-fichebake-a (Deform, WS-505) ref=8eed46b8c [build] -> claude/ci-results-deform-fichebake-a
+3. ninefl-1 (* Pilot, for A0-SKIS) ref=23073a516 (claude/nine-strips-flare) [build] 8 gates --jobs=2 (APSIMTIME vetted: sim time, no wall-clock limit) -> claude/ci-results-ninefl-1
+4. roster-base P3 ref=801e13aac [build] -> claude/ci-results-roster-base-p3   (back here: its helper declined a second job)
+5. thrplate-1 + ws498-1 (* Planes), side by side -> claude/ci-results-thrplate-1, claude/ci-results-ws498-1   (back here: its helper declined a second job)
 
-## Running on helper cloud sessions (spawned by WORKER-10: 5 of the 5 allowed, reused job after job)
+## Running on helper cloud sessions (spawned by WORKER-10: 5 of the 5 allowed; no more will be spawned)
 - roster-base P1 -> claude/ci-results-roster-base-p1
-- roster-base P2 (handed over 07:38Z) -> claude/ci-results-roster-base-p2
-- roster-base P3 (handed over 07:38Z) -> claude/ci-results-roster-base-p3
+- roster-base P2 (since 07:36Z) -> claude/ci-results-roster-base-p2
   (P4 DERIVED is done -> claude/ci-results-roster-base-p4; all four merged into claude/ci-results-roster-base at the end)
-- thrplate-1 + ws498-1 (* Planes), side by side, by WORKER-10's scripts (claude/ci-results-worker10-tools) -> claude/ci-results-thrplate-1, claude/ci-results-ws498-1
-- deform-cert-c ref=c5fa383ed [build, uncommitted], 7 long-runner lists (on line 7/7) -> claude/ci-results-deform-cert-c
-  (DMGDETERMINISM run with CHROMIUM=/nonexistent: its node parts only, part 4 the page not run - browser refused)
+- three helpers (CARD, labend-base, cert-c) are done and declined further jobs (their brief was one job); their jobs came back to the local queue.
 
 ## Still waiting for their text
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- cc-m ROUNDTRIP re-run alone: GATE ROUNDTRIP: FAIL (5 rows: roll-outs 1 and 3 run a step / link; 23 MB uploaded in the first 40 frames, under 16 wanted) -> claude/ci-results-cc-m (rerun/summary.txt, with the INSTANT re-run: FAIL, 4 rows DIFFER). cc-m final: 27 PASS + 4 FAIL (DESIGNCHECK, JOINPARITY, INSTANT, ROUNDTRIP), 0 NO VERDICT left, BETA SKIPPED-BROWSER.
+- deform-twocert-a  74af347f0 [build] twocert probe on the Baron: probe exit 0 -> claude/ci-results-deform-twocert-a
+- deform-buildtime-b  c5fa383ed: exit 0, the four tailStrength lines x 2 rounds with the load beside them -> claude/ci-results-deform-buildtime-b
+- skis-tr2b (A0-SKIS) ecd0b6e00: exit 0; skis_packed and skis_powder land legs both end at t 1500 on DOWNWIND after 2 go-arounds ('no brakes on skis'), no damage; says/landing/damage/phase in its summary; flyDiy/ci/skis-tr2b/ pushed whole -> claude/ci-results-skis-tr2b
 - cockpitfix-c1 (A0) 32b72611f, no build: 18 PASS, 4 FAIL (BRAKEDRAW 190 rows, PARTS, TOW [1/3 shards], TAILWHEEL), 0 NO VERDICT; runner table + last 40 lines of each FAIL in its summary -> claude/ci-results-cockpitfix-c1
 - a0-boathull-keel2 (A0-BOAT) e178fef6f: 1 PASS (HULL), 1 FAIL (BOATLAB: the same single row, seawind B4 +6.0 cm, within 3 cm); FIX seawind KEEL med 0.0599 / pylonTractor med 0.0028; all B4 rows in its summary -> claude/ci-results-a0-boathull-keel2
 - skis-tr1 (A0-SKIS) 1f60f66dd [build]: _skis_ardent exit 0, stdout + 4 trace/*.tsv -> claude/ci-results-skis-tr1
