@@ -1,0 +1,24 @@
+job: deform-w4-wallfold
+card: 49a57d1de8e0c1ba9f937d9ddb53714f5bd06775 (claude/deform-wallfold-wip; parent 8dec759d); git rev-parse HEAD in its worktree: 49a57d1de8e0c1ba9f937d9ddb53714f5bd06775
+master: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; git rev-parse HEAD in its worktree: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+builds: card cd flyDiy && node tools/build.js -> exit 0 (started 2026-12-22T16:02:42Z, build 7b79b3f6477f); master built in deform-w4-wall
+ (exit 0, build f78a66a730ee). The built files are left uncommitted in both worktrees; nothing is committed in either.
+nproc: 4   node -v: v22.24.0
+step 1 (alone): card, cd flyDiy && timeout 3000 node tools/_dmg_wall_check.js --only metal > metal.txt 2>&1 -> exit 1, UTC 2026-12-22T16:02:50Z 2026-12-22T16:10:46Z
+step 2, card (card_steps.txt) then master (master_steps.txt), each command run as listed there from flyDiy/, one after the other:
+  card   wall | node tools/_dmg_wall_check.js | exit 1 | 2026-12-22T16:11:24Z | 2026-12-22T16:23:00Z
+  card   selftest | node tools/_dmg_wall_check.js --selftest | exit 1 | 2026-12-22T16:23:00Z | 2026-12-22T16:23:00Z
+  card   gates | node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGSETTLE,DMGSKIN,DMGLOOK,DMGFABRIC,DMGWRECK,DMGHEAL,DMGINTEGRITY,DMGSKINGPU | exit 1 | 2026-12-22T16:23:00Z | 2026-12-22T16:42:39Z
+  card   selftest (rerun after deepening the clone) | node tools/_dmg_wall_check.js --selftest | exit 0 | 2026-12-22T16:42:53Z | 2026-12-22T16:43:35Z
+  master wall | node tools/_dmg_wall_check.js | exit 1 | 2026-12-22T16:43:35Z | 2026-12-22T16:56:23Z
+  master selftest | node tools/_dmg_wall_check.js --selftest | exit 0 | 2026-12-22T16:56:23Z | 2026-12-22T16:57:10Z
+  master gates | node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=DMGSETTLE,DMGSKIN,DMGLOOK,DMGFABRIC,DMGWRECK,DMGHEAL,DMGINTEGRITY,DMGSKINGPU | exit 1 | 2026-12-22T16:57:10Z | 2026-12-22T17:18:50Z
+The card's first selftest crashed (selftest_card_crash1.log: 'fatal: invalid object name c7f5dea1'): the shared clone was shallow, so
+the commit the selftest reads did not exist. I ran 'git fetch --deepen=3000 origin master' (read-only, objects only), then reran the
+selftest (selftest_card.log). Master's selftest ran after the deepening.
+R.folded probe: probe_fold_mk.js builds probe_fold.js from the card's tools/_dmg_wall_study.js. It is verbatim but for adding
+R.folded (and a count of the records with any) to the end-of-case sum, and FOLDED on its study line. It was copied to tools/ for the
+run, then deleted. Run from flyDiy/ with FLYDIY_CERT=1 node --max-old-space-size=6144 tools/_probe_fold.js --build <k> --cases <the
+check's list for k> --schemes base,inh, 3 at a time, after both suites had finished; UTC 2026-12-22T17:19:05Z / 2026-12-22T17:23:21Z.
+Logs: probe_fold_<k>.log.
+compare.js: the row diff in summary.txt (verdict rows and GATE lines, whole lines).

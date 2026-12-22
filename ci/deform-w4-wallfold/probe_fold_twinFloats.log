@@ -1,0 +1,6 @@
+build twinFloats: 25 groups, classes {"rigid":166800,"cover":37824,"tube":8928}
+nosein-water (30829 ms) broken 91 pieces 7 first 5
+  base   leak 0/0 (0, >1cm 0, >5cm 0, piece 0, worst 0 m) by {}
+         tornNoStrain 1862 overStretched 0 rigid bad 4881695/6008123 worst 2.4084  bayTorn 0  removed 15904 torn 14705 cut 0 followed 0 FOLDED 0 (records 0)
+  inh    leak 0/0 (0, >1cm 0, >5cm 0, piece 0, worst 0 m) by {}
+         tornNoStrain 1076 overStretched 0 rigid bad 0/7731360 worst 0  bayTorn 0  removed 2274 torn 1567 cut 0 followed 0 FOLDED 0 (records 0)  inh {"places":38050,"tube":1023,"tubeFar":593,"cover":18725,"wall":0,"wallFar":0,"rigid":17709,"parts":44,"bigParts":6,"keep":0,"over8":0,"backTw":0,"backFree":0,"done":true,"tubeLoose":26,"tubePieces":1,"ms":209}

@@ -1,0 +1,149 @@
+DONE deform-w4-wallfold - DMGWALL (full): card 49a57d1d FAIL (1 row: metal nosein past 1 mm 14.528 %), master 8dec759d FAIL (2 rows: metal nosein past 1 mm 15.257 %, past 1 cm 5662 of 839366)
+
+gate | card 49a57d1d | master 8dec759d
+DMGWALL (full) | FAIL | FAIL
+DMGWALL-SELFTEST | PASS (the 1st run crashed - NO VERDICT - 'fatal: invalid object name c7f5dea1', the clone was shallow; rerun after git fetch --deepen=3000) | PASS
+DMGSETTLE | FAIL | FAIL
+DMGSKIN | PASS | PASS
+DMGLOOK | FAIL | FAIL
+DMGFABRIC | PASS | PASS
+DMGWRECK | PASS | PASS
+DMGHEAL | PASS | PASS
+DMGINTEGRITY | PASS | PASS
+DMGSKINGPU | PASS | PASS
+(run_gates cut no shard on either side; BATTERY: FAIL on both, from DMGSETTLE and DMGLOOK.)
+
+FAIL rows, word for word:
+card DMGWALL:
+  FAIL  metal nosein: the wall out past 1 mm 14.528 % <= 2 % (the base 0.66 %)
+master DMGWALL:
+  FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+  FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+card gates:
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+  FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+FAIL cub trunk-0 (11 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 2.68 ms over 26 events (measure 3.0 ms once); stations {"whole":3,"unparted":6,"station":57}
+FAIL cub trunk-2.5 (7 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.93 ms over 7 events (measure 2.8 ms once); stations {"whole":2,"unparted":2,"station":6}
+master gates:
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+  FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+FAIL cub trunk-0 (14 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 6.43 ms over 26 events (measure 4.6 ms once); stations {"whole":3,"unparted":6,"station":57}
+FAIL cub trunk-2.5 (10 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 2.87 ms over 7 events (measure 4.4 ms once); stations {"whole":2,"unparted":2,"station":6}
+FAIL metal trunk-2.5 (13 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 3.56 ms over 9 events (measure 0.8 ms once); stations {"whole":10,"unparted":4,"station":13}
+
+Rows that differ between card and master, word for word (compare.js: verdict rows ok/FAIL/NOTE/PASS and GATE lines, whole-line compare):
+--- DMGWALL full: 121 card rows, 121 master rows; 7 card rows not on master, 7 master rows not on the card
+card  :   ok    metal trunk-0: the wall out past 1 mm, the ensemble's median 0.091 % <= 2 % (p90 1.864 %)
+card  :   ok    metal trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.010 %)
+card  :   ok    metal trunk-2.5: the wall out past 1 mm, the ensemble's median 0.626 % <= 2 % (p90 4.447 %)
+card  :   ok    metal trunk-2.5: past 1 cm, the median 0.004 % <= 0.1 % (p90 0.015 %)
+card  :   FAIL  metal nosein: the wall out past 1 mm 14.528 % <= 2 % (the base 0.66 %)
+card  :   ok    metal nosein: past 1 cm 86 of 821729 (<= 0.1 %)
+card  :   ok    metal nosein: past 5 cm 0 of 821729
+master:   ok    metal trunk-0: the wall out past 1 mm, the ensemble's median 0.091 % <= 2 % (p90 1.865 %)
+master:   ok    metal trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.011 %)
+master:   ok    metal trunk-2.5: the wall out past 1 mm, the ensemble's median 0.631 % <= 2 % (p90 4.656 %)
+master:   ok    metal trunk-2.5: past 1 cm, the median 0.006 % <= 0.1 % (p90 0.157 %)
+master:   FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+master:   FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+master:   ok    metal nosein: past 5 cm 0 of 839366
+--- DMGWALL-SELFTEST: 2 card rows, 2 master rows; 0 card rows not on master, 0 master rows not on the card
+--- the eight gates (all 38 differing rows are DMGLOOK per-case rows; on these rows the run seconds and the plan ms differ, and the verdict differs on one: metal trunk-2.5 c. the plan, card PASS 0.88 ms / master FAIL 3.56 ms): 103 card rows, 103 master rows; 38 card rows not on master, 38 master rows not on the card
+card  : PASS cub trunk-0 (11 s, broken 66, 219 event frames, slots 10 max 10) a. off = master: 0 record-events differ
+card  : PASS cub trunk-0 (11 s, broken 66, 219 event frames, slots 10 max 10) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+card  : FAIL cub trunk-0 (11 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 2.68 ms over 26 events (measure 3.0 ms once); stations {"whole":3,"unparted":6,"station":57}
+card  : PASS cub trunk-0 (11 s, broken 66, 219 event frames, slots 10 max 10) d. the pose: 1 slots @82, 10 slots @191, 10 slots @300 - modes {"crack1":4,"stub3":2,"stub1":15}
+card  : PASS cub trunk-2.5 (7 s, broken 10, 219 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+card  : PASS cub trunk-2.5 (7 s, broken 10, 219 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+card  : FAIL cub trunk-2.5 (7 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.93 ms over 7 events (measure 2.8 ms once); stations {"whole":2,"unparted":2,"station":6}
+card  : PASS cub trunk-2.5 (7 s, broken 10, 219 event frames, slots 0 max 0) d. the pose:  - modes {}
+card  : PASS cub noseover (7 s, broken 18, 299 event frames, slots 1 max 1) a. off = master: 0 record-events differ
+card  : PASS cub noseover (7 s, broken 18, 299 event frames, slots 1 max 1) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+card  : PASS cub noseover (7 s, broken 18, 299 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.08 ms over 7 events (measure 4.8 ms once); stations {"whole":9,"unparted":0,"station":9}
+card  : PASS cub noseover (7 s, broken 18, 299 event frames, slots 1 max 1) d. the pose: 1 slots @78, 1 slots @219, 1 slots @360 - modes {"stub1":3}
+card  : PASS cub taxi (4 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+card  : PASS jodel trunk-0 (11 s, broken 26, 222 event frames, slots 1 max 1) a. off = master: 0 record-events differ
+card  : PASS jodel trunk-0 (11 s, broken 26, 222 event frames, slots 1 max 1) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+card  : PASS jodel trunk-0 (11 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.79 ms over 4 events (measure 1.8 ms once); stations {"whole":16,"unparted":6,"station":4}
+card  : PASS jodel trunk-0 (11 s, broken 26, 222 event frames, slots 1 max 1) d. the pose: 1 slots @81, 1 slots @191, 1 slots @300 - modes {"stub3":3}
+card  : PASS jodel trunk-2.5 (8 s, broken 17, 219 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+card  : PASS jodel trunk-2.5 (8 s, broken 17, 219 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+card  : PASS jodel trunk-2.5 (8 s, broken 17, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.17 ms over 2 events (measure 0.6 ms once); stations {"whole":16,"unparted":0,"station":1}
+card  : PASS jodel trunk-2.5 (8 s, broken 17, 219 event frames, slots 0 max 0) d. the pose:  - modes {}
+card  : PASS jodel noseover (10 s, broken 5, 301 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+card  : PASS jodel noseover (10 s, broken 5, 301 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+card  : PASS jodel noseover (10 s, broken 5, 301 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.13 ms over 1 events (measure 0.5 ms once); stations {"whole":4,"unparted":0,"station":1}
+card  : PASS jodel noseover (10 s, broken 5, 301 event frames, slots 0 max 0) d. the pose:  - modes {}
+card  : PASS metal trunk-0 (15 s, broken 91, 223 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+card  : PASS metal trunk-0 (15 s, broken 91, 223 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+card  : PASS metal trunk-0 (15 s, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 1.01 ms over 19 events (measure 0.5 ms once); stations {"whole":34,"unparted":18,"station":39}
+card  : PASS metal trunk-0 (15 s, broken 91, 223 event frames, slots 0 max 0) d. the pose:  - modes {}
+card  : PASS metal trunk-2.5 (11 s, broken 27, 220 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+card  : PASS metal trunk-2.5 (11 s, broken 27, 220 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+card  : PASS metal trunk-2.5 (11 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.88 ms over 9 events (measure 0.1 ms once); stations {"whole":10,"unparted":4,"station":13}
+card  : PASS metal trunk-2.5 (11 s, broken 27, 220 event frames, slots 0 max 0) d. the pose:  - modes {}
+card  : PASS metal noseover (11 s, broken 11, 305 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+card  : PASS metal noseover (11 s, broken 11, 305 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+card  : PASS metal noseover (11 s, broken 11, 305 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.21 ms over 2 events (measure 0.5 ms once); stations {"whole":9,"unparted":0,"station":2}
+card  : PASS metal noseover (11 s, broken 11, 305 event frames, slots 0 max 0) d. the pose:  - modes {}
+card  : PASS metal taxi (7 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+master: PASS cub trunk-0 (14 s, broken 66, 219 event frames, slots 10 max 10) a. off = master: 0 record-events differ
+master: PASS cub trunk-0 (14 s, broken 66, 219 event frames, slots 10 max 10) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+master: FAIL cub trunk-0 (14 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 6.43 ms over 26 events (measure 4.6 ms once); stations {"whole":3,"unparted":6,"station":57}
+master: PASS cub trunk-0 (14 s, broken 66, 219 event frames, slots 10 max 10) d. the pose: 1 slots @82, 10 slots @191, 10 slots @300 - modes {"crack1":4,"stub3":2,"stub1":15}
+master: PASS cub trunk-2.5 (10 s, broken 10, 219 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+master: PASS cub trunk-2.5 (10 s, broken 10, 219 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+master: FAIL cub trunk-2.5 (10 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 2.87 ms over 7 events (measure 4.4 ms once); stations {"whole":2,"unparted":2,"station":6}
+master: PASS cub trunk-2.5 (10 s, broken 10, 219 event frames, slots 0 max 0) d. the pose:  - modes {}
+master: PASS cub noseover (10 s, broken 18, 299 event frames, slots 1 max 1) a. off = master: 0 record-events differ
+master: PASS cub noseover (10 s, broken 18, 299 event frames, slots 1 max 1) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+master: PASS cub noseover (10 s, broken 18, 299 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.14 ms over 7 events (measure 5.2 ms once); stations {"whole":9,"unparted":0,"station":9}
+master: PASS cub noseover (10 s, broken 18, 299 event frames, slots 1 max 1) d. the pose: 1 slots @78, 1 slots @219, 1 slots @360 - modes {"stub1":3}
+master: PASS cub taxi (5 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+master: PASS jodel trunk-0 (14 s, broken 26, 222 event frames, slots 1 max 1) a. off = master: 0 record-events differ
+master: PASS jodel trunk-0 (14 s, broken 26, 222 event frames, slots 1 max 1) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+master: PASS jodel trunk-0 (14 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.88 ms over 4 events (measure 1.5 ms once); stations {"whole":16,"unparted":6,"station":4}
+master: PASS jodel trunk-0 (14 s, broken 26, 222 event frames, slots 1 max 1) d. the pose: 1 slots @81, 1 slots @191, 1 slots @300 - modes {"stub3":3}
+master: PASS jodel trunk-2.5 (12 s, broken 17, 219 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+master: PASS jodel trunk-2.5 (12 s, broken 17, 219 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+master: PASS jodel trunk-2.5 (12 s, broken 17, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.19 ms over 2 events (measure 0.6 ms once); stations {"whole":16,"unparted":0,"station":1}
+master: PASS jodel trunk-2.5 (12 s, broken 17, 219 event frames, slots 0 max 0) d. the pose:  - modes {}
+master: PASS jodel noseover (12 s, broken 5, 301 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+master: PASS jodel noseover (12 s, broken 5, 301 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+master: PASS jodel noseover (12 s, broken 5, 301 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.14 ms over 1 events (measure 0.6 ms once); stations {"whole":4,"unparted":0,"station":1}
+master: PASS jodel noseover (12 s, broken 5, 301 event frames, slots 0 max 0) d. the pose:  - modes {}
+master: PASS metal trunk-0 (20 s, broken 91, 223 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+master: PASS metal trunk-0 (20 s, broken 91, 223 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+master: PASS metal trunk-0 (20 s, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 1.86 ms over 19 events (measure 1.0 ms once); stations {"whole":34,"unparted":18,"station":39}
+master: PASS metal trunk-0 (20 s, broken 91, 223 event frames, slots 0 max 0) d. the pose:  - modes {}
+master: PASS metal trunk-2.5 (13 s, broken 27, 220 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+master: PASS metal trunk-2.5 (13 s, broken 27, 220 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+master: FAIL metal trunk-2.5 (13 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 3.56 ms over 9 events (measure 0.8 ms once); stations {"whole":10,"unparted":4,"station":13}
+master: PASS metal trunk-2.5 (13 s, broken 27, 220 event frames, slots 0 max 0) d. the pose:  - modes {}
+master: PASS metal noseover (13 s, broken 11, 305 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+master: PASS metal noseover (13 s, broken 11, 305 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+master: PASS metal noseover (13 s, broken 11, 305 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.24 ms over 2 events (measure 0.2 ms once); stations {"whole":9,"unparted":0,"station":2}
+master: PASS metal noseover (13 s, broken 11, 305 event frames, slots 0 max 0) d. the pose:  - modes {}
+master: PASS metal taxi (9 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+
+R.folded per case on the card (wall triangles skin_break.js wallFold removed, summed over every record at the case's end, scheme inh). The check does NOT print it. Source: a probe, probe_fold.js = the card's tools/_dmg_wall_study.js with R.folded added to its end-of-case sum, run per build with the check's own arguments and env (FLYDIY_CERT=1 --build <k> --cases <the check's list> --schemes base,inh; member 0 only, no ensemble members). Its 'inh leak' line for metal nosein, 119382/821729 = 14.528 %, matches the check's row.
+build | case | broken | FOLDED (records with any)
+cub | trunk-0 | 86 | 0 (records 0)
+cub | trunk-2.5 | 41 | 0 (records 0)
+cub | taxi | 0 | nothing broke (no record)
+cub | noseover | 24 | 0 (records 0)
+cub | nosein | 51 | 0 (records 0)
+jodel | trunk-0 | 132 | 0 (records 0)
+jodel | trunk-2.5 | 59 | 0 (records 0)
+jodel | taxi | 0 | nothing broke (no record)
+jodel | noseover | 17 | 0 (records 0)
+jodel | nosein | 148 | 0 (records 0)
+metal | trunk-0 | 104 | 0 (records 0)
+metal | trunk-2.5 | 35 | 0 (records 0)
+metal | taxi | 0 | nothing broke (no record)
+metal | noseover | 15 | 0 (records 0)
+metal | nosein | 129 | 155 (records 3)
+floats | nosein-water | 94 | 0 (records 0)
+twinFloats | nosein-water | 91 | 0 (records 0)
