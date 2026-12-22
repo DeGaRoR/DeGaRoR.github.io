@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-22 03:10Z
+# WORKER-2 status, 2026-12-22 03:20Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -600,13 +600,15 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - labmenu-beta WITHDRAWN before it ran (A0 Assist: labmenu-* jobs move to WORKER-10); no other labmenu job was queued here. cc2-b now right after a0-hp-2
 - labend-2 WITHDRAWN before it ran (Pilot: moved to WORKER-10); nine63-b now after pl-ws458-g1
 - baron-2 (Livery lane, WS-404) queued after nine63-b: build + _wingmount_rig.js on 79d60030b; pushes only baron_rig.txt and twins_rig.txt (on top of 28eb53644, so the input file is not carried)
+- dc3v3-b then dc3v3-n (A0 Integration) queued after cc2-b: build + 30 DMG gates on 28083550c (claude/a0-dc3-v3), then on master 28eb53644
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | nine63-b |  |
-| 2 | pl-lite-g1 |  |
-| 3 | pl-ws458-g1 |  |
+| 1 | cc2-b |  |
+| 2 | nine63-b |  |
+| 3 | pl-lite-g1 |  |
+| 4 | pl-ws458-g1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
