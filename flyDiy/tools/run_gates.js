@@ -1678,6 +1678,7 @@ const GATES = [
   // engine stays on its bearer, the bearer stops ringing, the wing root
   // stays put against the firewall. Negative control on the twin fixture.
   { id: 'MOUNT', file: '_mount_check.js', tier: 'core', wall: 130 },
+  { id: 'WINGMOUNT', file: '_wingmount_check.js', argv: ['--selftest'], tier: 'core', timeout: 1800_000, wall: 300 },   // WS-404b (A0 22 Dec): the determinate wing mount solves wherever the old fans did, as drawn and strutted; no mount member first to go
   // G2790-G2799 ENGINE-CONFIGS (the user, 10 Oct: the Skymaster's nose + pusher, the 3 and 4 engines): the layouts
   // (60_gen_spec GEN_ENG_LAYOUTS) - the saved builds and single mounts bit-identical to master, the clamp, each layout's
   // lattice and balance, a Skymaster-alike / three / four flown level and each engine cut on a straight downwind

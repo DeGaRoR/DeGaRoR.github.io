@@ -2284,7 +2284,14 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
         // mount. Which spar nodes: the set, two legs a block node, whose rigid-body stiffness (unit legs) has the
         // largest SMALLEST eigenvalue - never a near-mechanism; mirror-symmetric (the same order on both sides).
         // GEN_RULES.mountDeterminate false keeps the old fans, to the bit.
-        if (R.mountDeterminate) {
+        // WS-404b: THE DETERMINATE MOUNT NEEDS A BOX TO RIDE. A strutted wing's inner bays are a flat ladder (no lower
+        // caps: only a cranked wing's outer panel and the cantilever box have them), stiff in its own plane and held out
+        // of it only at the strut stations - the old fans, off that plane, were what held the engine bay; six legs to four
+        // coplanar spar nodes leave the bay a mechanism (the Lazair: HELD 13 % with the fans, NOT SOLVED without). So the
+        // determinate block stands only on a bay with a lower cap at both its stations, on both sides; any other bay keeps
+        // the fans (and the engine there is part of the wing's structure, as a strutted wing's nacelle really is).
+        const boxedAt = W => !!W && [W.FB, W.RB].some(c => !!c && c[b] != null && c[b + 1] != null);
+        if (R.mountDeterminate && (R.mountNeedsBox === false || (boxedAt(wf.L) && boxedAt(wf.R)))) {
           for (const [n, o, ft] of [[NL, 'L', feet && feet[0]], [NR, 'R', feet && feet[1]]]) {
             const W = wf[o];
             const LUMP = bearA > 1 ? { lump: true, aMul: bearA } : { lump: true };
