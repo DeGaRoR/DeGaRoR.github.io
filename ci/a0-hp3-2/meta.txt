@@ -42,3 +42,4 @@ Exact commands: see the first line of each lineN.log; the job's own list is copi
 2026-12-22T13:29:54Z line19 end rc=0
 2026-12-22T13:29:56Z line21 start: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER -> line21.log
 2026-12-22T13:41:21Z line21 end rc=0
+2026-12-22T13:41:24Z line22 start: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE -> line22.log
