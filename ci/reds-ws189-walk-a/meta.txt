@@ -1,0 +1,11 @@
+job: reds-ws189-walk-a
+ref: 903e53373fef34e6ca14daa43c9c2249c7644593
+HEAD (checked out, detached): 903e53373fef34e6ca14daa43c9c2249c7644593
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T16:08:36Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  OUT=ci/reds-ws189-walk-a bash ci/reds-bis/walk189.sh 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 c3c35c5d2 d5989519e 653ea66fc 1fc21c4e9; tail -20 ci/reds-ws189-walk-a/walk.txt
+runner: WORKER-10 (cloud), node only
