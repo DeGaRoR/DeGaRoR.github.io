@@ -1,0 +1,25 @@
+wrote 24 figures:
+  pa18f empty 565.363 -> 546.971
+  pa18f min.mass 659.843 -> 641.451
+  pa18f typ.mass 694.323 -> 675.931
+  pa18f min.Vs 67.3861 -> 66.3736
+  pa18f typ.Vs 69.1243 -> 68.1341
+  pa18f min.roc 5.14074 -> 5.37563
+  pa18f typ.roc 4.7652 -> 4.981
+  pa18f min.TOgrass 112 -> 105
+  pa18f typ.TOgrass 119 -> 112
+  pa18f min.cgMAC 19.3171 -> 21.112
+  pa18f typ.cgMAC 19.8761 -> 21.5947
+  pa18f mtow.cgMAC 29.6426 -> 31.4289
+  pa18f min.sm 21.2849 -> 19.5149
+  pa18f typ.sm 20.6448 -> 18.9481
+  pa18f mtow.sm 10.9249 -> 9.0928
+  petrel42 empty 376.956 -> 370.998
+  petrel42 min.mass 464.056 -> 458.098
+  petrel42 typ.mass 491.156 -> 485.198
+  petrel42 min.cgMAC 38.1533 -> 37.4586
+  petrel42 typ.cgMAC 37.2604 -> 36.5935
+  petrel42 mtow.cgMAC 27.8023 -> 27.0884
+  petrel42 min.sm 0.204252 -> 0.955932
+  petrel42 typ.sm 1.3106 -> 2.03316
+  petrel42 mtow.sm 12.2234 -> 13.0578
