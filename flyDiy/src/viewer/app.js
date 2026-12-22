@@ -25031,6 +25031,10 @@
   function shaderTotalKey(site, name) { let pr = ''; try { pr = (window.GFX && GFX.get ? GFX.get().preset : '') || ''; } catch (e) {} return site + '|' + (name || '?') + '|' + pr; }
   function shaderTotalGet(k) { try { const m = JSON.parse(localStorage.getItem(SHADER_N) || '{}'); return m && m[k] > 0 ? m[k] : 0; } catch (e) { return 0; } }
   function shaderTotalSet(k, n, warm) { try { const m = JSON.parse(localStorage.getItem(SHADER_N) || '{}') || {}; if (!(n > 0)) return; if (warm && m[k] >= n) return; m[k] = n; localStorage.setItem(SHADER_N, JSON.stringify(m)); } catch (e) {} }
+  // WS-525: the boot's watchdog asks whether any program is still linking (three's isReady: KHR_parallel_shader_compile's
+  // COMPLETION_STATUS, never blocks, a true is cached - the driver is asked only about the ones still pending)
+  if (typeof BOOT !== 'undefined') BOOT.pendingPrograms = () => { const P = renderer.info && renderer.info.programs; if (!P) return false;
+    for (const pr of P) if (pr.isReady && !pr.isReady()) return true; return false; };
   function shaderProgress(p, site, stallMs, name) {
     if (typeof BOOT === 'undefined' || typeof BOOT.shaders !== 'function' || !renderer.info || !renderer.info.programs) return p;
     const build = (typeof window !== 'undefined' && window.FLYDIY_BUILD) || 'dev';
