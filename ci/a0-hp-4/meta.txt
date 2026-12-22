@@ -17,3 +17,8 @@ L10: 2026-12-22T03:13:12Z -> 2026-12-22T03:29:01Z exit 0: node tools/run_gates_l
 L11: 2026-12-22T03:29:05Z -> 2026-12-22T03:41:41Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,GARAGERES,LINKFLEX,JOINPARITY,COVERBOOT
 R-JOINPARITY: 2026-12-22T03:41:45Z -> 2026-12-22T03:42:18Z exit 1: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=JOINPARITY
 L12: 2026-12-22T03:42:22Z -> 2026-12-22T03:47:13Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+RESTART 2026-12-22T03:59:12Z: the container restarted during L13 (started 03:47:17Z); L13's partial log kept as L13-cut-by-restart.log, no verdict from it; L13 re-run whole; resuming at L13
+RS-L01: 2026-12-22T03:59:12Z -> 2026-12-22T03:59:14Z exit 0: git fetch -q origin master:refs/remotes/origin/master
+RS-L02: 2026-12-22T03:59:14Z -> 2026-12-22T03:59:14Z exit 0: test "$(git rev-parse HEAD)" = "a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+HEAD a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4, checked (after the restart, 2026-12-22T03:59:14Z)
+L13: 2026-12-22T03:59:14Z -> 2026-12-22T04:33:00Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,TAKEOFF
