@@ -1,6 +1,6 @@
-2026-12-22T06:07:15Z
-RUNNING: a0-hp-5 since 01:09Z (all 13 lines done at 05:52Z; now its reds on base 28eb53644: DERIVED list:106 Spitfire running since 05:52Z, then lines 5, 7, 8 on the base; line 13 all PASS; DERIVED 41 of 42 PASS)
-QUEUE PLACES: 1 a0-hp-5 (base runs) / 2 pl-master-tf (28eb53644 as sent) / 3 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h). HELPERS (cloud sub-sessions of WORKER-5, 05:09Z, each pushes to its job's own claude/ci-results-<id>): skis-m2 / labback-2 then nine63-master / a0-boathull-d. NOTE: origin/master moved 28eb53644 -> b9fafbf67; jobs sent with a SHA run that SHA. DROPPED/CANCELLED (never started here): a0-sound-3; ws484-rekey-1 (to WORKER-1); dragsame-b. MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10.
+2026-12-22T06:14:17Z
+RUNNING: pl-master-tf since 06:11Z (28eb53644, HEAD checked; TESTFIELD PHONETRIP BEAMSIMD COMPSTEPS GFX)
+QUEUE PLACES: 1 pl-master-tf (running) / 2 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h). HELPERS (cloud sub-sessions of WORKER-5, 05:09Z, each pushes to its job's own claude/ci-results-<id>): skis-m2 / labback-2 then nine63-master / a0-boathull-d. NOTE: origin/master moved 28eb53644 -> b9fafbf67; jobs sent with a SHA run that SHA. DROPPED/CANCELLED (never started here): a0-sound-3; ws484-rekey-1 (to WORKER-1); dragsame-b. MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -8,8 +8,7 @@ Finished jobs:
 - RULE (A0 Assist, 21:39Z): every job starts with git fetch -q origin master:refs/remotes/origin/master (built into the job start).
 - RULE (own, 22 Dec 00:1xZ): a sharded gate is read from EVERY shard's own GATE line (bin/gatever.js); a shard with none = NO VERDICT. Corrections pushed for width-1-ab (ARCHETYPES) and nc3-node-base (OPENORDER).
 
-(last 36 of 94; every result is on its claude/ci-results-<id> branch)
-reds-taxi42d-1 (9dce0709b): DONE 14:1xZ, ENGTORQUE PASS, FLIGHTQ FAIL (1, Birdman rejected-takeoff)
+(last 36 of 95; every result is on its claude/ci-results-<id> branch)
 a0-grow-2b (0d85424cc): DONE 14:4xZ, COVERGROW PASS (10 rows ok)
 rg-rockshare-1 (48f056ff6): DONE 15:1xZ, 8 PASS, FRAMECOST 16 = base ab5518320 word for word; 9a-9f ok
 pl-memfc-1 (master 87f68efbb / 09372b147): DONE 15:4xZ, same by row name; only memory lines and wall differ
@@ -45,3 +44,4 @@ engrows-2-ab WITHDRAWN 2026-12-22T02:5xZ -> WORKER-10 (A_b1 done here; partial o
 garageids-2 DROPPED 2026-12-22T03:2xZ -> WORKER-9 (never started here)
 a0-sound-3 DROPPED 2026-12-22T04:2xZ (never started; its check moved to the merged cut on the box)
 ws484-rekey-1 CANCELLED 2026-12-22T04:3xZ -> WORKER-1 (never started here)
+a0-hp-5 DONE 06:12:48Z push 1bbe848dc: 7 PASS / 1 FAIL (DERIVED list:106 Spitfire WIP) / 4 NO VERDICT (LINKFRAME x2 file missing, mist x2 no GATE line); every red the same on base 28eb53644, word for word
