@@ -657,8 +657,10 @@ function garageInit(api) {
   // is a perfectly good thing to want to load.
   const unwrap = txt => {
     const o = JSON.parse(txt);
+    // CARD CONTRACT (phase 1): the spec's version, else the envelope's (66d_card.js cardSpecOf - a hand-made file that wrote
+    // only the envelope's v was read as current and skipped its migrators)
     if (o && o.spec && typeof o.spec === 'object')
-      return { name: o.name, spec: o.spec, plaque: o.plaque || null,
+      return { name: o.name, spec: (typeof cardSpecOf === 'function' ? cardSpecOf(o) : o.spec), plaque: o.plaque || null,
                log: o.log || newLog(),
                liveries: o.liveries || null, livery: o.livery || null,   // LIVERY-MANAGER
                ref: (o.ref && typeof o.ref === 'object') ? o.ref : null,   // REF-WIZARD: the reference block (a drafting file's too)
@@ -868,6 +870,33 @@ function garageInit(api) {
   let livs = null;
   // REF-WIZARD: the build's reference block (ref_block.js), or null - never the previous plane's
   let refB = null;
+  // CARD CONTRACT (phase 1, C5): the import's note - the report of the file just read (66d_card.js cardRead), shown on the
+  // stand until the next load or its x; impAsk: Save asks once first (a newer file, a part shown as another)
+  let impAsk = null, impEl = null;
+  function importNote(rep, asked, nm) {
+    impAsk = rep && typeof cardNeedsAsk === 'function' && cardNeedsAsk(rep) ? rep : null;
+    const L = rep && typeof cardNote === 'function' ? cardNote(rep).slice() : [];
+    if (rep && asked != null && nm != null && String(asked).trim() !== nm)
+      L.push('Imported as \u201c' + nm + '\u201d' + (/ @/.test(String(asked)) ? ' (a career\u2019s airframe name is not taken over by a file).' : ': a plane of that name is already saved here.'));
+    if (!L.length) { if (impEl) impEl.hidden = true; return; }
+    if (typeof document === 'undefined' || !document.createElement || !document.body) return;
+    if (!impEl) {
+      impEl = document.createElement('div'); impEl.id = 'gImpNote'; impEl.setAttribute && impEl.setAttribute('role', 'status');
+      impEl.setAttribute && impEl.setAttribute('style', 'position:fixed;z-index:8990;top:calc(env(safe-area-inset-top,0px) + 56px);left:50%;transform:translateX(-50%);' +
+        'width:min(560px, calc(100vw - 20px));box-sizing:border-box;padding:10px 40px 10px 14px;background:#f3ead6;color:#2a241c;border:1px solid #c9a43a;' +
+        "border-left:4px solid #c9a43a;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:13px/1.45 'IBM Plex Sans',system-ui,sans-serif");
+      document.body.appendChild(impEl);
+    }
+    while (impEl.firstChild) impEl.removeChild(impEl.firstChild);
+    if (impEl.children && impEl.children.length) impEl.children.length = 0;
+    for (const t of L) { const p = document.createElement('div'); p.textContent = t; impEl.appendChild(p); }   // (text, never HTML: the file wrote it)
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = '\u00d7'; x.title = 'Close';
+    x.setAttribute && x.setAttribute('style', 'position:absolute;top:4px;right:6px;min-width:32px;min-height:32px;background:none;border:0;color:#6b5f4c;font-size:20px;cursor:pointer');
+    x.addEventListener('click', () => { impEl.hidden = true; });
+    impEl.appendChild(x);
+    impEl.hidden = false;
+    impEl.lines = L;   // (the gates read what it says)
+  }
   const lvOf = g => (g && Array.isArray(g.liveries) && g.liveries.length ? { liveries: g.liveries, livery: g.livery || null } : null);
   // RESTORE THE WORKING BUILD. A reload used to be destructive — the spec lived
   // only in this closure and nothing wrote it anywhere — which is exactly how a
@@ -1107,6 +1136,7 @@ function garageInit(api) {
   // picker; GARAGE_SPEC.set itself stays synchronous)
   if (typeof window !== 'undefined') window.GARAGE_LOAD_WAIT = waitOn;
   function loadSpec(s, name, pq, lg, im, lv, rf) {
+    importNote(null);                // CARD CONTRACT: a previous import's note goes with its plane
     spec = whole(s);
     listedRow = null;                // (RETAKE-PICTURE: a new plane on the stand; openListed sets its row after this)
     slotName = name || '';
@@ -1422,6 +1452,12 @@ function garageInit(api) {
     // the page may refuse it - the wallet short of the price - and then nothing is written. Optional (the sandbox's
     // page answers '' always; the gates boot this file with no such door).
     if (api.canSave) { const why = api.canSave(name, !lsGet(SLOT + name)); if (why) return void alert(why); }
+    // CARD CONTRACT (C5): a plane read from a newer file, or with parts this game lacks, is saved as SHOWN - asked once
+    if (impAsk) {
+      const q = (typeof cardNote === 'function' ? cardNote(impAsk) : []).join('\n');
+      if (typeof confirm === 'function' && !confirm(q + '\n\nSave it as shown here?')) return;
+      impAsk = null;
+    }
     const env = envelope(name, spec, plaque, log);
     if (env == null) return void alert('Could not save - the build holds a number that is not finite (the console names it). The saved copy is unchanged.');
     if (!lsSet(SLOT + name, env))
@@ -1502,13 +1538,20 @@ function garageInit(api) {
     r.onload = () => w.go(() => {
       try {
         // an EXPORT ALL file holds many builds: it is the pool's input (tools/candidates_add.js), not one aeroplane
-        let o = null; try { o = JSON.parse(String(r.result)); } catch (e) {}
-        if (o && o.what === 'flydiy-fleet' && Array.isArray(o.builds))
-          return void alert('That is an "export all" file of ' + o.builds.length + ' aeroplanes - import opens one build (export one from its slot).');
-        const got = unwrap(String(r.result));
-        loadSpec(got.spec, got.name || String(f.name || 'pasted').replace(/\.json$/i, ''),
-                 got.plaque, got.log, got.images, lvOf(got), got.ref);
-        slotsChanged({ imported: got.name || null });
+        // CARD CONTRACT (phase 1, A0 22 Dec; 66d_card.js): a file from somebody else is read at the ONE door - its size,
+        // its depth, the prototype keys dropped, every value usable, the parts this game lacks named, a trial build - and a
+        // file refused there touches nothing (the stand, the slots, the autosave). The plane takes a slot name of its own:
+        // never a career's tag, never a name already saved (" (2)"), so Save cannot write over another plane unasked.
+        const R = (typeof cardRead === 'function') ? cardRead(String(r.result), { source: 'file', build: true }) : null;
+        if (R && !R.ok) return void alert('That file was not opened: ' + R.report.refused + '.');
+        const got = R ? R.card : unwrap(String(r.result));
+        const asked = got.name || String(f.name || 'pasted').replace(/\.json$/i, '');
+        const nm = (typeof cardImportName === 'function')
+          ? cardImportName(asked, n => !!lsGet(SLOT + (api.slotKey ? api.slotKey(n) : n)))
+          : asked;
+        loadSpec(got.spec, nm, got.plaque, got.log, null, lvOf(got), got.ref);
+        importNote(R ? R.report : null, asked, nm);
+        slotsChanged({ imported: nm });
       } catch (e) { alert('That file is not a ' + ((typeof GAME_NAMES !== 'undefined' && GAME_NAMES.game) || 'the game') + ' build: ' + e.message); }
     });
     r.readAsText(f);

@@ -992,6 +992,13 @@ const GATES = [
   // 2026-09-03: what you SAVE is what is on the stand. The shelf's spec was
   // a cache of the editor that only a roll-out refreshed.
   { id: 'SAVE', file: '_save_check.js', tier: 'core' },
+  // THE CARD CONTRACT, phase 1 (A0 22 Dec; flydiy-notes/plans/CARD-CONTRACT-2026-12-22.md): a plane file from somebody else -
+  // every file ever written still loads (CARDCORPUS: the frozen set, append only), a newer file or an unknown part is named
+  // and Save asks (CARDFUTURE), a hostile file costs nothing (CARDFUZZ), an import never writes over a plane here (CARDNAME)
+  { id: 'CARDCORPUS', file: '_cardcorpus_check.js', argv: ['--selftest'], tier: 'core', wall: 240 },
+  { id: 'CARDFUTURE', file: '_cardfuture_check.js', argv: ['--selftest'], tier: 'core', wall: 60 },
+  { id: 'CARDFUZZ', file: '_cardfuzz_check.js', argv: ['--selftest'], tier: 'core', wall: 300 },
+  { id: 'CARDNAME', file: '_cardname_check.js', argv: ['--selftest'], tier: 'core', wall: 30 },
   // G208: the test section explains itself (every plaque row has its
   // explanation, the band bar stays on the bar), keeps its word (the
   // fingerprint ignores paint/finish/meta and nothing else) and wears its

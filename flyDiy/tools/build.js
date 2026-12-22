@@ -203,6 +203,9 @@ const MANIFEST = {
     // THE LIVERIES (LIVERY-MANAGER, the user 13 Nov): a plane's saved liveries - what one holds (paint but its job,
     // finish but its wear), wearing one, the library's operations, what the save's envelope carries; pure
     '66c_livery.js',
+    // THE CARD CONTRACT (phase 1, A0 22 Dec): a plane FILE from somebody else read at one door - limits, the version, the
+    // values, the parts this game lacks, the import's slot name; pure, after the generator it runs (GATES CARDFUZZ/FUTURE/NAME)
+    '66d_card.js',
     // THE PLAYER (HANGARS S1): the player's property as one document — its
     // own version and migrator walk beside the spec's (G105: state that is
     // not the aeroplane costs no spec version). References 26_'s default kit
