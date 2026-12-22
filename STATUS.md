@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T08:25:16Z (UTC)
+- updated: 2026-12-22T08:25:19Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: a0-boathull-c3b (A0 Integration (A0-BOAT, the boat-hull ready; first in line; runs beside openfus1-gates-b); ref fe23faa27)
-- last progress: 2026-12-22T08:25:16Z a0-boathull-c3b: DONE
+- running: none
+- last progress: 2026-12-22T08:25:19Z a0-boathull-c3b finished
 
 ## Queue (in order)
 0. reds-hp3r-1 (* A0 REDS, hp-test-3's ready = landing): f020d5a3b (built, --no-build); DMGFABRIC,DMGWRECK,DMGSKINGPU,DMGDRIVE,DMGPAGEW,COMMITHYGIENE,BUILT --jobs=2 --verbose, all node (nothing skipped); out claude/ci-results-reds-hp3r-1. Starts beside openfus as soon as a0-boathull-c3b ends (~08:40Z), ~30 min.
@@ -22,6 +22,7 @@
 - a0-boathull-svg (A0-BOATHULL, run by the helper WORKER-6c, checked here): DONE on 2ebd38900 (HEAD checked, no build). G1-G3 exit 0. 20 BOAT_KEEL_SIDE lines: after/ gaps -3.1..0.1 cm, before/ gaps 55.5..59.2 cm (superpetrel 0.1 cm both). 20 SVGs in after/ and before/. _cage_join.js restored clean -> claude/ci-results-a0-boathull-svg
 - a0-rt-fix-3 (A0, run by the helper WORKER-6c, checked here): DONE on c4c17a7b0, side B origin/master 8dec759d6 (HEAD checked). A: PHONETRIP PASS / BOOTLIFT FAIL ("hard = 1 ms from the world on - never lifted while steps land", hard timeout, 2 virtual s) / INSTANT FAIL (4 row(s) differ: paxLen, halfW, roofY, noseDroop deformed 4/4). B (master): the same 3 verdicts, the same BOOTLIFT row -> claude/ci-results-a0-rt-fix-3
 - a0-boathull-diag2: DONE a0-boathull-diag2 on 7454666e2: 1 commands run (exit codes below) -> claude/ci-results-a0-boathull-diag2
+- a0-boathull-c3b: DONE a0-boathull-c3b on fe23faa27: 3 commands run (exit codes below) -> claude/ci-results-a0-boathull-c3b
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
