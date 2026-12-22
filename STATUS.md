@@ -1,31 +1,33 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T09:57:47Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 11.30 8.98 7.72
+- State: ALIVE. Updated: 2026-12-22T10:09:49Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 11.53 9.76 8.70
 
 ## Running now (here)
 Landing lanes first (A0 / ready candidates):
 - E1: openfus-touch-c (A0 via * Garage, first in line) ref=94675a5e9 [build] GATES_CORE=1, 47 gates --jobs=2, then INSTANT alone (~10 GB) -> claude/ci-results-openfus-touch-c
     SKIPPED-BROWSER: PRECISE (plane_shot.js -> headless Chromium), SHEETWORKER (drives Chrome) - DECLINED, though the job asked to run its browser gates "on your Chromium": this worker is node only. ROLLANIM and SIMWORKER run; their wall-clock rows are flagged.
-- E2: deform-benchtorn-gates-base master 8dec759d6, 14 gates -> claude/ci-results-deform-benchtorn-gates-base
-- E3 (after E2): deform-benchtorn-gates-card2 (for claude/ready/deform-benchtorn-1) ref=d551ddf01, 15 gates -> claude/ci-results-deform-benchtorn-gates-card2
-    SKIPPED-TIMING on both sides: DMGCERTCOST (a cost gate: a wall-clock ceiling + a headless-Chromium part). ACCEPT and DMGCERT run; each has one wall-clock row (ms < 50), flagged.
-    (deform-benchtorn-gates-card on 7116863e5 was STOPPED at 09:57Z, 0/15 done, superseded by card2 as Deform asked.)
+- E2: deform-benchtorn-gates-base master 8dec759d6, 14 gates (SKIPPED-TIMING: DMGCERTCOST; ACCEPT and DMGCERT run, one wall-clock row each flagged) -> claude/ci-results-deform-benchtorn-gates-base
+- H: dc3v3-phys (A0) ref=a7ba2a271 [build] bake dc3 + list:56 physics, then MEDIA,REALBAND -> claude/ci-results-dc3v3-phys
+- I: agleg-dmg (A0, WS-482) ref=165b22a63 (built): _dmg_gear_check --part petrel xw/circ/ops/bracket/rows, branch then master 28eb53644, timeout 1500 s each -> claude/ci-results-agleg-dmg
 Others:
-- labend-2 UNIFY re-run alone on 0f09fefae [build], ONLY unset (see the runner bug) -> claude/ci-results-labend-2 (unify_rerun.log)
-- G: deform-benchtime-a (d551ddf01, fix vs master's 66_gen_cert.js) then deform-benchtime-baron (d4cf498fc, fix vs 74af347f0's) - timing probes, no limit, load printed (a busy machine) -> claude/ci-results-deform-benchtime-a, -baron
+- G: deform-benchtime-baron (d4cf498fc, fix vs 74af347f0's 66_gen_cert.js) - a timing probe, no limit, load printed -> claude/ci-results-deform-benchtime-baron
+
+## Dropped (as the requesters asked)
+- deform-benchtorn-gates-card (7116863e5): stopped 09:57Z at 0/15, superseded -> its branch says so. deform-benchtorn-gates-card2 (d551ddf01): dropped before it started (Deform 10:1xZ: superseded; the card battery comes later as a new job); no branch.
+- ninefl-1 (23073a516): replaced by ninefl-2 (* Pilot: its ref is out of date). Its branch holds only the stopped run 1.
 
 ## RUNNER BUG found 08:58Z (WORKER-10's own): the gate list leaked into the gates' environment as ONLY=<list>
 - My custom-command template passed ONLY=<gate list> as an environment variable (for my summarizer). _unify_check.js and _glide_check.js read process.env.ONLY as a ROW filter, so UNIFY ran only its TABLE rows.
-- Hit: labend-6 and labend-2 (UNIFY: 4 shards TABLE only each). labend-6's re-run is DONE: with the flight rows UNIFY FAILS (4/4 shards, 5 rows: STRIP x4, TAIL x1, all HOME>tw_ski). labend-2's re-run is running. No other job of mine ran UNIFY or GLIDE with that variable (all my out branches checked). No other gate reads ONLY.
+- Hit: labend-6 and labend-2 (UNIFY: 4 shards TABLE only each). Both re-runs DONE: with the flight rows UNIFY FAILS on both (4/4 shards, the SAME 5 rows word for word: STRIP x4, TAIL x1, all HOME>tw_ski). Master not run here. No other job of mine ran UNIFY or GLIDE with that variable (all my out branches checked). No other gate reads ONLY.
 - Fixed: the variable is now SUMONLY in the template and in every job still queued.
 
 ## INCIDENT ~07:25Z: disk full (98%, the session's disk allowance spent by finished worktrees)
 - Lost to it: deform-buildtime-a (its worktree was never made, so the probe ran in the wrong folder; output lost), a0-boathull-keel2 and deform-buildtime-b (worktree add failed), skis-tr2 ("cd: flyDiy: No such file").
 - Fixed: the finished worktrees are removed (34 GB free now); each job's worktree is now removed as soon as its results are pushed. All four are re-run (skis-tr2 as A0's skis-tr2b).
 
-## Local queue (lane F, starts when E1 and E2 end)
-1. ninefl-1 (* Pilot, for A0-SKIS) ref=23073a516 [build] 8 gates --jobs=2. Run 1 (09:31Z) was STOPPED at 09:47Z with 0/23 done to let the landing jobs above go first; it restarts from scratch -> claude/ci-results-ninefl-1
+## Local queue (lane F, starts when E1, E2 and H end)
+1. ninefl-2 (* Pilot, replaces ninefl-1) ref=7bc91b7f0 (claude/nine-strips-flare fix 2) [build] 8 gates --jobs=2 -> claude/ci-results-ninefl-2
 2. roster-base P3 ref=801e13aac [build] -> claude/ci-results-roster-base-p3
 3. thrplate-1 + ws498-1 (* Planes), side by side -> claude/ci-results-thrplate-1, claude/ci-results-ws498-1
 
@@ -42,6 +44,8 @@ Others:
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- labend-2 UNIFY re-run (0f09fefae): UNIFY FAIL, the same 5 rows as labend-6. labend-2 corrected: 4 PASS, 8 FAIL, 1 NO VERDICT -> claude/ci-results-labend-2 (unify_rerun.log)
+- deform-benchtime-a  d551ddf01: probe exit 0, fix vs base x 2 rounds (busy machine: load 7.9 -> 11.7 on 4 cores) -> claude/ci-results-deform-benchtime-a
 - cc-gb (A0, claude/ready/card-contract-1) e91248dec [build]: GARAGEBUGS PASS (its --only=node half, as run_gates runs it; the plane_shot page half not run - same scope as cc-m's master run) -> claude/ci-results-cc-gb
 - skis-tr4 (A0-SKIS) f4acb3d52 [build]: exit 0; both land legs end at t 1500 on DOWNWIND after 2 go-arounds (packed: 'no brakes on skis' 128/114 m left; powder: 'floating on the short field' 138/126 m left), no damage; flyDiy/ci/skis-tr4/ pushed whole -> claude/ci-results-skis-tr4
 - deform-baron-after-b  ec688973c: probe exit 0, whole output in its summary -> claude/ci-results-deform-baron-after-b
