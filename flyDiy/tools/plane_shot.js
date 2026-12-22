@@ -517,8 +517,16 @@ async function shoot(o) {
       const want = JSON.parse(fs.readFileSync(file, 'utf8'));
       const wantCage = (want.spec && want.spec.cage) || {};
       const d0 = C.S.dialogs.length;
-      await C.cmd('DOM.setFileInputFiles', { nodeId: fileNode, files: [path.resolve(file)] });
       const probe = 'JSON.stringify((() => { const s = GARAGE_SPEC.get(); return s && s.cage; })())';
+      let before = null;
+      if (B.remote) {
+        // REMOTE (22 Dec, the angled-leg fork): DOM.setFileInputFiles hands Chrome a path on ITS machine - the box's D:/... is
+        // not on the 1060, the import read nothing and the page kept its Cub. The same user door instead: a File made in the
+        // page from the file's text, put on #gFile, and its change event (garage.js readFile -> unwrap -> loadSpec)
+        try { before = JSON.parse(await C.ev(probe, 60000)) || {}; } catch (e) { before = {}; }
+        const n = await C.ev('((txt, name) => { const i = document.getElementById("gFile"); if (!i) return "no #gFile"; const dt = new DataTransfer(); dt.items.add(new File([txt], name, { type: "application/json" })); i.files = dt.files; i.dispatchEvent(new Event("change", { bubbles: true })); return i.files[0] && i.files[0].name; })(' + JSON.stringify(fs.readFileSync(file, 'utf8')) + ', ' + JSON.stringify(path.basename(file)) + ')', 60000);
+        if (n !== path.basename(file)) { fail(EXIT.build, base + ': the remote import found ' + n); continue; }
+      } else await C.cmd('DOM.setFileInputFiles', { nodeId: fileNode, files: [path.resolve(file)] });
       const all = Object.keys(wantCage).filter(k => typeof wantCage[k] === 'number');
       let same = 0, keys = all, retired = 0;
       for (let i = 0; i < 1e9; i++) {
@@ -536,6 +544,16 @@ async function shoot(o) {
       }
       BR.cageRows = keys.length; BR.cageSame = same;
       if (C.S.dialogs.length > d0) { fail(EXIT.build, base + ': the import said "' + C.S.dialogs.slice(d0).join(' / ') + '"'); continue; }
+      // REMOTE: the import must have CHANGED the page when the file differs from what it held (a page that kept its Cub
+      // while a different card was asked is a failed import, even when the two share most rows)
+      if (before && keys.length) {
+        const eq = (x, y) => typeof x === 'number' && typeof y === 'number' && Math.abs(x - y) <= 1e-6 * Math.max(1, Math.abs(y));
+        const diff = keys.filter(k => !eq(before[k], wantCage[k]));
+        let got = {}; try { got = JSON.parse(await C.ev(probe, 60000)) || {}; } catch (e) {}
+        const moved = diff.filter(k => eq(got[k], wantCage[k])).length;
+        BR.remoteImport = { differing: diff.length, taken: moved };
+        if (diff.length && moved < o.same * diff.length) { fail(EXIT.build, base + ': the remote import did not take (' + moved + ' of the ' + diff.length + ' rows that differ from the page\'s previous card moved)'); continue; }
+      }
       if (!keys.length || same / keys.length < o.same) { fail(EXIT.build, base + ': the page\'s build is not the file\'s (' + same + ' of ' + keys.length + ' cage rows equal' + (retired ? ', ' + retired + ' retired rows left out' : '') + ')'); continue; }
       if (retired) log(base, retired, 'of the file\'s cage rows are retired by this game (left out of the share)');
       // the build settles: its box the same over two looks a few frames apart (the join's second round, the floats' datum)

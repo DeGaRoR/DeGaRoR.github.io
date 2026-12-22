@@ -81,6 +81,12 @@ Read this before you write or arm any rig. It collects every trap that cost a sl
 - The origin: a LAN `http://` address is a secure context only if the remote Chrome names it in `--unsafely-treat-insecure-origin-as-secure`. The run logs `isSecureContext`. Without it there is no service worker and no `crypto.subtle`.
 - Numbers from a remote machine compare only with that machine: never with the box, never across builds without a same-day base on the same machine.
 - A remote run's Chrome keeps its profile. Each load first clears the rig's own origin (`Storage.clearDataForOrigin`, only `http://<box>:<port>`), which stands in for a fresh profile.
+- The remote tab is a rig to the game (`Emulation.setAutomationOverride`, so `navigator.webdriver` is true on that tab only). `welcome.js` skips the Welcome card and the mode menu only for a rig or localhost. Without it PAGERIG waited 420 s on the Welcome card.
+- FILES: Chrome there cannot read a box path. `DOM.setFileInputFiles` with `D:/...` reads nothing on the 1060, and the page keeps its Cub (22 Dec, the angled-leg fork).
+  - The one rig path that feeds a file is `plane_shot.js --build` (the fleet's Import, `#gFile`). In remote mode it builds the File in the page from the file's text (DataTransfer + a change event, the same user door).
+  - It then FAILS the run if the rows that differ from the page's previous card did not move.
+  - `page_rig.js` feeds no file: seeds, init scripts and probes travel as text, and the media come over HTTP.
+  - A new rig that feeds a file must do the same.
 - RECIPE: run a gate of YOUR branch on the 1060.
   - The 8125 server (A0's preview of A0's worktree) is NOT used. A remote run serves the tree it is started from, on 8126.
   1. In your own worktree, at your built commit, lay the remote tools over it, uncommitted (they are on `origin/claude/a0-remote-gpu` until it lands):
