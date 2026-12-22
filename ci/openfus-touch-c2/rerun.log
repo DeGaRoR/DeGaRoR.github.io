@@ -1,0 +1,2 @@
+##### RERUN PARKED (its first try was OOM-killed at 13:30:57Z beside another battery), start 2026-12-22T13:31:48Z
+##### cmd: cd flyDiy && GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates.js --jobs=1 --no-build --only=PARKED
