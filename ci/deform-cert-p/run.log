@@ -222,3 +222,10 @@ core /tmp/core_base.js PHYSICS_V 11 GEN_CERT_V 7, 135 builds
 25 (PA-18 on floats): unsolved 0, held 0, over 1e6 N 0/486, largest 24 kN, 27.1 s
 41 (Super Petrel LS): unsolved 0, held 0, over 1e6 N 827/845, largest 5.977392849190477e+28 kN, 91.4 s
 53 (Ruckus Solo 103): unsolved 0, held 0, over 1e6 N 0/383, largest 9 kN, 29.5 s
+54 (Ruckus Back-Country): unsolved 0, held 0, over 1e6 N 0/383, largest 16 kN, 18.3 s
+47 (Carbon Cub SS): unsolved 0, held 0, over 1e6 N 0/395, largest 17 kN, 20.2 s
+50 (Cessna 172): unsolved 0, held 0, over 1e6 N 0/495, largest 50 kN, 30.1 s
+61 (Electric trainer): unsolved 0, held 0, over 1e6 N 37/508, largest 3095 kN, 39.5 s
+4 (Cessna 172 floats (career)): unsolved 0, held 0, over 1e6 N 0/543, largest 65 kN, 36.3 s
+7 (Rufus): unsolved 0, held 0, over 1e6 N 0/395, largest 167 kN, 20.9 s
+26 (Client Cub): unsolved 0, held 0, over 1e6 N 0/404, largest 14 kN, 16.1 s
