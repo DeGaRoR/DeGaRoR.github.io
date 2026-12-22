@@ -1,6 +1,6 @@
-2026-12-22T04:20:33Z
+2026-12-22T04:25:09Z
 RUNNING: a0-hp-5 since 01:09Z (line 12 of 13 again since 04:06Z after a 2nd container restart; lines 1-11 stand; DERIVED 31 of 32 PASS before it, list:106 Spitfire (WIP) FAIL)
-QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644) / 2 a0-boathull-d (DERIVED on 9d9311c70 and on master 28eb53644, both built, by check name; ~2 h a side) / 3 pl-master-tf / 4 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 5 labback-2 / 6 nine63-master. DROPPED: a0-sound-3 (A0 Assist 04:2xZ: its check moves to the merged cut on the box; never started here). MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10 (texts on claude/ci-results-w5-moved-to-w10). dragsame-b CANCELLED.
+QUEUE PLACES: 1 a0-hp-5 (running; then its reds on base 28eb53644) / 2 a0-boathull-d (DERIVED on 9d9311c70 and master, ~2 h a side) / 3 pl-master-tf / 4 pl-aero-g1 (whole battery on bb1d86b64, ~12-18 h) / 5 labback-2 / 6 nine63-master / 7 ws484-rekey-1 (DMGSCUFF FLIGHTREC on 6b8f09aa7 and master). DROPPED: a0-sound-3 (never started). MOVED: garageids-2 to WORKER-9; engrows-2-ab, labmenu2-tip, cc3-b to WORKER-10 (texts on claude/ci-results-w5-moved-to-w10). dragsame-b CANCELLED.
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
