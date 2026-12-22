@@ -1,19 +1,21 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T13:45:55Z (UTC)
+- updated: 2026-12-22T13:54:53Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: openfus-touch-c2 (* Garage, landing card): PARKED rerun alone after an OOM kill; nine64-c attempt 4 (* Pilot), 2 jobs; openfus-touch-m reruns (INSTANTREL, DMGGEAR, CLOUD) paused until c2's PARKED ends
-- last progress: 13:45Z nine64-c: 19/36 jobs done · running ALTIPORT/0 677 s, ALTIPORT/1 618 s;  openfus-touch-c2 (card, FIRST): ENGUNITS PASS; PARKED rerun GATE PARKED: PASS EXIT CODE 0 ; openfus-touch-m reruns: ##### RERUN INSTANTREL alone, --jobs=1, 
+- running job: nine64-c attempt 4 (* Pilot), 2 jobs; openfus-touch-m reruns (INSTANTREL, DMGGEAR, CLOUD)
+- last progress: 13:54Z nine64-c: 19/36 jobs done · running ALTIPORT/0 1217 s, ALTIPORT/1 1159 s;  openfus-touch-m reruns: ##### RERUN INSTANTREL alone, --jobs=1, 
 - queue: 
 
 ## With helpers / alongside
 - a0-hp3-2 (A0 Assist, LANDING, third cut; 579fb232f, built): its own lane on helper WORKER-7f, cloud session_01RorUqFjAsdcDqrL3Qw17i4, started 09:37Z; out claude/ci-results-a0-hp3-2. SKIPPED-BROWSER (node-only runner, withheld): BETA, LIVERYFRAME (plane_shot.js -> headless Chromium), CLOUDSOFT, TREESHEETS (page_rig.js); more may follow after the helper reads each gate header (page gates -> SKIPPED-BROWSER, fps / wall-clock gates -> SKIPPED-TIMING), named in its summary.txt. All 5 helper sessions are now in use.
-- openfus-touch-m (A0 via * Garage): attempt 2 running HERE beside nine64-c (attempt 1 cut ~09:33Z when the idle container was reclaimed) - master 8dec759d6 built, 49 gates (PRECISE SKIPPED-BROWSER), --jobs=2; out claude/ci-results-openfus-touch-m
+- openfus-touch-m (A0 via * Garage): main run DONE 12:44Z (42 PASS, 3 FAIL, 4 NO VERDICT, 1 SKIPPED-BROWSER); reruns alone HERE: INSTANT FAIL (4 rows differ), then INSTANTREL, DMGGEAR, CLOUD (10800 s timeout); out claude/ci-results-openfus-touch-m
 - a0-hp3b-1 (A0 Assist, LANDING, 983b725fa): queued on WORKER-7f, right after a0-hp3-2 in the same lane; out claude/ci-results-a0-hp3b-1
 - reds-full8d-6 (A0 REDS, master full count, 8dec759d6): on WORKER-7e (cloud session_01RorUqGsUUAt4ahv7C4wt9Y, reused after m3), started ~12:29Z; out claude/ci-results-reds-full8d-6; browser gates SKIPPED-BROWSER as they are found (named in its summary)
 - ninefl-3 (* Pilot, 7bc91b7f0, built there) then planes-cabin-1-b1 (* Planes, 42b87e25f; built-file copy DECLINED, sha256 given instead): on WORKER-7d (cloud session_01RorUqHLWf39RC2dSee3KJL, reused after a3); out claude/ci-results-ninefl-3, claude/ci-results-planes-cabin-1-b1
+- ninefl-m1 (* Pilot, master 8dec759d6, no build: pilot_trace ultralight + WS109,PILOT): on WORKER-7b (cloud session_01RorUqFqkWPCjtbUkguVvL9, reused), sent 13:46Z; out claude/ci-results-ninefl-m1
+- ninefl-t1 (* Pilot, f009702bc built: the same pilot_trace on the branch side): on WORKER-7c (cloud session_01RorUqErCWZBmAT3S986CBz, reused), sent 13:46Z; out claude/ci-results-ninefl-t1
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
@@ -27,6 +29,7 @@
 - cockpitfix-c3 (A0 cockpit fork, 801909b7d, no build): BRAKEDRAW, PARTS, COCKPITCTL, COMMITHYGIENE all PASS (BATTERY PASS); new parking-brake row on 7 cards; out claude/ci-results-cockpitfix-c3
 - planes-cabin-1-a3 (* Planes, 8ae3bf9a0; helper WORKER-7d): 10 PASS, 8 FAIL, 0 NO VERDICT, 1 SKIPPED-BROWSER (CARDS); out claude/ci-results-planes-cabin-1-a3; by-name table vs m3 added (only STOL differs: branch FAIL, 2 branch-only rows)
 - planes-cabin-1-m3 (* Planes, master 8dec759d6; helper WORKER-7e): 11 PASS, 7 FAIL, 0 NO VERDICT, 1 SKIPPED-BROWSER (CARDS); out claude/ci-results-planes-cabin-1-m3
+- openfus-touch-c2 (* Garage, landing card claude/garage-openfus-r1 94675a5e9, built): ENGUNITS PASS (1658 s), PARKED PASS on rerun (833 s; first try OOM-killed beside my INSTANTREL rerun); out claude/ci-results-openfus-touch-c2
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
