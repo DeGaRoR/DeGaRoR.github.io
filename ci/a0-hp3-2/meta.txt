@@ -46,3 +46,4 @@ Exact commands: see the first line of each lineN.log; the job's own list is copi
 2026-12-22T14:03:31Z line22 end rc=0
 2026-12-22T14:03:34Z line23 start: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE -> line23.log
 2026-12-22T14:22:39Z line23 end rc=0
+2026-12-22T14:22:42Z ALL LINES DONE
