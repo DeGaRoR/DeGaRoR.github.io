@@ -1,0 +1,8 @@
+  ktx2 media/tex/ground/snowNear_kAl_512.0bd1010c.ktx2
+  ktx2 media/tex/ground/snowNear_kN_512.914c6f0a.ktx2
+  ktx2 media/tex/ground/trondSlab_kN_512.23a0d1e9.ktx2
+  ktx2 media/tex/ground/trondFace_kN_512.50db09f4.ktx2
+src/viewer/ground_tex.js (37.6 KB) + media/tex/ground/: 67 sets, 236 maps (25.7 MB; 12 asked twice, folded), 58 cooked layer files (92.5 MB gz, 116 MiB raw), 116 KTX2 planes (34.9 MB, 4 encoded this run); sources {"assets":4,"shipped":255,"legacy":0} · pruned 6: trondFace_kN_512.c8364f10.ktx2, trondFace_layers_512.d24d68ca.gz.bin, trondFace_nor_gl_512.74349ab1.webp, trondSlab_kN_512.4d68fd4b.ktx2, trondSlab_layers_512.42c592a2.gz.bin, trondSlab_nor_gl_512.90d7160d.webp
+/workspace/wt-snow-cook-1/flyDiy/tools/tex_means.py:23: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = list(im.getdata())
+tex_means: 463 maps -> src/viewer/tex_means.js

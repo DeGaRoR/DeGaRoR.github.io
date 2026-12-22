@@ -1,0 +1,54 @@
+STOPPED snow-cook-1: the cook wanted to re-encode, add or delete files of OTHER sets under flyDiy/media/tex/ground/ - nothing of the cook is committed (only ci/snow-cook-1/).
+
+ref 7947b954d (claude/snow-cook-src), HEAD checked; no build.js run; the built files were not touched or committed. basis_universal: 1.16.4-1.
+
+== ADDED:
+  flyDiy/media/tex/ground/snowNear_diff_512.9a56f0a2.jpg
+  flyDiy/media/tex/ground/snowNear_height_512.c58e7722.jpg
+  flyDiy/media/tex/ground/snowNear_kAl_512.0bd1010c.ktx2
+  flyDiy/media/tex/ground/snowNear_kN_512.914c6f0a.ktx2
+  flyDiy/media/tex/ground/snowNear_layers_512.9b2b8948.gz.bin
+  flyDiy/media/tex/ground/snowNear_nor_gl_512.a235592a.jpg
+  flyDiy/media/tex/ground/snowNear_rough_512.3c22d322.jpg
+  flyDiy/media/tex/ground/trondFace_kN_512.50db09f4.ktx2
+  flyDiy/media/tex/ground/trondFace_layers_512.a50df7cf.gz.bin
+  flyDiy/media/tex/ground/trondFace_nor_gl_512.f30998ac.webp
+  flyDiy/media/tex/ground/trondSlab_kN_512.23a0d1e9.ktx2
+  flyDiy/media/tex/ground/trondSlab_layers_512.d04b3a77.gz.bin
+  flyDiy/media/tex/ground/trondSlab_nor_gl_512.7e69a896.webp
+== CHANGED:
+  flyDiy/src/viewer/ground_tex.js
+  flyDiy/src/viewer/tex_means.js
+== DELETED:
+  flyDiy/media/tex/ground/trondFace_kN_512.c8364f10.ktx2
+  flyDiy/media/tex/ground/trondFace_layers_512.d24d68ca.gz.bin
+  flyDiy/media/tex/ground/trondFace_nor_gl_512.74349ab1.webp
+  flyDiy/media/tex/ground/trondSlab_kN_512.4d68fd4b.ktx2
+  flyDiy/media/tex/ground/trondSlab_layers_512.42c592a2.gz.bin
+  flyDiy/media/tex/ground/trondSlab_nor_gl_512.90d7160d.webp
+
+== OTHER sets' files the cook touched (NOT committed):
+  flyDiy/media/tex/ground/trondFace_kN_512.c8364f10.ktx2(deleted)
+  flyDiy/media/tex/ground/trondFace_layers_512.d24d68ca.gz.bin(deleted)
+  flyDiy/media/tex/ground/trondFace_nor_gl_512.74349ab1.webp(deleted)
+  flyDiy/media/tex/ground/trondSlab_kN_512.4d68fd4b.ktx2(deleted)
+  flyDiy/media/tex/ground/trondSlab_layers_512.42c592a2.gz.bin(deleted)
+  flyDiy/media/tex/ground/trondSlab_nor_gl_512.90d7160d.webp(deleted)
+  flyDiy/media/tex/ground/trondFace_kN_512.50db09f4.ktx2(added)
+  flyDiy/media/tex/ground/trondFace_layers_512.a50df7cf.gz.bin(added)
+  flyDiy/media/tex/ground/trondFace_nor_gl_512.f30998ac.webp(added)
+  flyDiy/media/tex/ground/trondSlab_kN_512.23a0d1e9.ktx2(added)
+  flyDiy/media/tex/ground/trondSlab_layers_512.d04b3a77.gz.bin(added)
+  flyDiy/media/tex/ground/trondSlab_nor_gl_512.7e69a896.webp(added)
+== changes outside the commit's scope (NOT committed, e.g. npm's lock / node_modules):
+  none
+
+== the steps (exit codes):
+  npm exit 0
+  pip exit 0
+  report exit 0
+  cook exit 0
+  tex_means exit 0
+  ktx2 exit 0
+== GATE lines in ktx2.txt:
+  GATE KTX2: PASS

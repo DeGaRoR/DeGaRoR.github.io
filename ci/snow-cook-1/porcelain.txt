@@ -1,0 +1,29 @@
+ D flyDiy/media/tex/ground/trondFace_kN_512.c8364f10.ktx2
+ D flyDiy/media/tex/ground/trondFace_layers_512.d24d68ca.gz.bin
+ D flyDiy/media/tex/ground/trondFace_nor_gl_512.74349ab1.webp
+ D flyDiy/media/tex/ground/trondSlab_kN_512.4d68fd4b.ktx2
+ D flyDiy/media/tex/ground/trondSlab_layers_512.42c592a2.gz.bin
+ D flyDiy/media/tex/ground/trondSlab_nor_gl_512.90d7160d.webp
+ M flyDiy/src/viewer/ground_tex.js
+ M flyDiy/src/viewer/tex_means.js
+?? flyDiy/ci/snow-cook-1/changed.txt
+?? flyDiy/ci/snow-cook-1/changed_scope.txt
+?? flyDiy/ci/snow-cook-1/cook.txt
+?? flyDiy/ci/snow-cook-1/ktx2.txt
+?? flyDiy/ci/snow-cook-1/npm.txt
+?? flyDiy/ci/snow-cook-1/pip.txt
+?? flyDiy/ci/snow-cook-1/porcelain.txt
+?? flyDiy/ci/snow-cook-1/report.txt
+?? flyDiy/media/tex/ground/snowNear_diff_512.9a56f0a2.jpg
+?? flyDiy/media/tex/ground/snowNear_height_512.c58e7722.jpg
+?? flyDiy/media/tex/ground/snowNear_kAl_512.0bd1010c.ktx2
+?? flyDiy/media/tex/ground/snowNear_kN_512.914c6f0a.ktx2
+?? flyDiy/media/tex/ground/snowNear_layers_512.9b2b8948.gz.bin
+?? flyDiy/media/tex/ground/snowNear_nor_gl_512.a235592a.jpg
+?? flyDiy/media/tex/ground/snowNear_rough_512.3c22d322.jpg
+?? flyDiy/media/tex/ground/trondFace_kN_512.50db09f4.ktx2
+?? flyDiy/media/tex/ground/trondFace_layers_512.a50df7cf.gz.bin
+?? flyDiy/media/tex/ground/trondFace_nor_gl_512.f30998ac.webp
+?? flyDiy/media/tex/ground/trondSlab_kN_512.23a0d1e9.ktx2
+?? flyDiy/media/tex/ground/trondSlab_layers_512.d04b3a77.gz.bin
+?? flyDiy/media/tex/ground/trondSlab_nor_gl_512.7e69a896.webp
