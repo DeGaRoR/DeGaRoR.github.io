@@ -1,5 +1,5 @@
-RUNNING a0-cut3-2: L20 skipped (browser) 2026-12-22T23:01:57Z
-counts: PASS 96 / FAIL 14 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 3 of 123
+RUNNING a0-cut3-2: L21 of L26 started 2026-12-22T23:02:01Z
+counts: PASS 97 / FAIL 14 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this worker 10 / not run yet 2 of 123
 
 == one row per gate (verdict from its own GATE line):
   PACKINPUTS       | PASS   [L04.log]
@@ -119,7 +119,7 @@ counts: PASS 96 / FAIL 14 / NO VERDICT 0 / SKIP (gate's own) 0 / SKIPPED by this
   HITBOX           | SKIPPED-TIMING (node-only worker refuses wall-clock limits): _hitbox_check.js:170 check(tMax < 400) ms
   RECDIVERGE       | PASS   [L19.log]
   BETA             | SKIPPED-BROWSER (node-only worker): boots the real garage in Chrome via tools/plane_shot.js
-  STRIPWORKER      | (not run yet, line 21)
+  STRIPWORKER      | PASS   [L21.log]
   SIMWORKER-PAGE   | (not run yet, line 22)
   SIMWORKER-PLACE  | (not run yet, line 23)
   CLOUDSOFT        | SKIPPED-BROWSER (node-only worker): _cloudsoft_check.js drives tools/page_rig.js (Chrome)

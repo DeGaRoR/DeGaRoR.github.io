@@ -24,3 +24,4 @@ L17: 2026-12-22T22:47:23Z -> 2026-12-22T22:57:22Z exit 0: node tools/run_gates_l
 L18: NOT RUN - whole line skipped: HITBOX (SKIPPED-TIMING): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX
 L19: 2026-12-22T22:57:30Z -> 2026-12-22T23:01:53Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RECDIVERGE
 L20: NOT RUN - whole line skipped: BETA (SKIPPED-BROWSER): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA
+L21: 2026-12-22T23:02:01Z -> 2026-12-22T23:14:45Z exit 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
