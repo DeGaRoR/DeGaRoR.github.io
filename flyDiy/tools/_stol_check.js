@@ -26,6 +26,18 @@
 //     (metal and cub SAME). Re-taken whole on master 99a97bb1b, its lap included; every other record untouched
 //     (the record says what master does, not that the fin is right: the fin flown where it is drawn, * Planes' step 1,
 //     asks/FIN-height-and-jet.md, will move it again)
+// RE-PINNED 22 Dec (LIMITS-1a + CABIN-1, * Planes; the USER 21 Dec: "cabin update ... ship ASAP"): 7 cards and the build
+//   floats re-taken (tools/_scratch_stol_retake.js on claude/planes-cabin1-wip, WORKER-7 job planes-cabin1-retake,
+//   ci-results ff09e66a5). Proof first, for each: master 8dec759d6's built core flies the old stored spec to the
+//   recorded bits ("old core = recorded: YES" on all 8), and the only differences are the values the old bounds cut,
+//   now kept as drawn (60_gen_spec cabin.h 1.45 -> 3.60, cabin.len 2.60 -> 14.0, fuselage.tailArm 6.5 -> 26):
+//     c172, floats (build)   cabin.h 1.45 -> 1.5103
+//     spitfire               cabin.h 1.45 -> 1.523
+//     caravan, twinBush      fuselage.tailArm 6.5 -> 7.6988, cabin.len 2.6 -> 3.2035
+//     vtail, da62, beaver    fuselage.tailArm 6.5 -> 6.9166
+//   Only the moved rows written (def, fly, draw; floats also its check: Vref 113.99 -> 114.04 km/h, TO 211 -> 210 m);
+//   the bench / parked / certificate-store / procurement keys did not move, so no certificate is withdrawn. Every
+//   other card and build untouched.
 // The spec rows the capture writes differently (cage frLeanCap, boomRound(At), finVentralLand, cw_keel/deck rows at 0
 // dropped; tail.ctl / stabUp / stabDn null) are the absent keys GEN_CAGE_ROW_NEUTRAL already strips: neutral.
 //
