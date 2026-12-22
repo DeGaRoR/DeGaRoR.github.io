@@ -1,0 +1,9 @@
+ref: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+sha: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=ROUNDTRIP,FRAMECOST,INSTANT
+start: 2026-12-22T13:01:15Z
+end: 2026-12-22T13:30:00Z
+node: v22.24.0
+nproc: 4
+exit: 1
+note: run as given; if INSTANT gives no GATE line a second run of INSTANT alone with --jobs=1 follows as a new commit on this branch.
