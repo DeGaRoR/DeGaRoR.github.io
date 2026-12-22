@@ -192,3 +192,6 @@ core tools/flight_core.js PHYSICS_V 11 GEN_CERT_V 8, 135 builds
 67 (Test copy: trimotor starter): unsolved 0, held 0, over 1e6 N 0/408, largest 42 kN, 19.7 s
 69 (Test copy: stock, v9 (Sep)): unsolved 0, held 0, over 1e6 N 0/404, largest 18 kN, 17.4 s
 70 (Test copy: career Cessna, pod variant (retiring: to list:50 in ONE-CESSNA)): unsolved 0, held 0, over 1e6 N 0/474, largest 67 kN, 29.5 s
+72 (Test copy: DC-3, Oct study): unsolved 3 (elevUpD,rudRA,rudLA), held 227, over 1e6 N 0/627, largest 711 kN, 44.9 s
+73 (Test copy: DC-3 study): unsolved 0, held 0, over 1e6 N 0/511, largest 448 kN, 45.4 s
+74 (Test copy: DC-3 study, full size): unsolved 0, held 0, over 1e6 N 0/535, largest 455 kN, 40.7 s
