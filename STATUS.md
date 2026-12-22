@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-22T01:05:08Z)
+# WORKER-3 status (2026-12-22T01:05:17Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1099,6 +1099,7 @@ QUEUE PLACES (WORKER-3, 23:25Z): running width-1-ab3 (side A pushed 23:13Z, side
 QUEUE PLACES (WORKER-3, 00:16Z): running width-1-ab3 (side B); 2 reds-wd-1; 3 pl-certpace-g1; (pl-phys-g1 held for your word); 4 rg-treerows-4; 5 baron-1.
 [01:05Z] * A0 Assist: a0-hp-3 taken, right after reds-wd-1. a295de805 runs as committed (no build), from flyDiy/, 25 lines in order (79 gates), from claude/a0-hp-jobs 0978653a1 a0-hp-3.txt. README.txt was read. HEAD check goes into meta.txt, again after any restart, and the job stops on WRONG HEAD. A push after every line to claude/ci-results-a0-hp-3, under ci/a0-hp-3/. A NO VERDICT gate runs once more alone with --jobs=1, and both are reported. Nothing runs beside it. At the end, the red gates run once on 28eb53644 in their own worktree (HEAD checked), with the --jobs of their line, unless a full log on exactly 28eb53644 is kept: then it is named (a0-cand7-1/2/3, a0-lights-1's GARAGETAPS base). The summary's first line will read DONE with PASS / FAIL / NO VERDICT, and each red row is marked same / NOT on base.
 QUEUE PLACES (WORKER-3, 01:05Z): running width-1-ab3 (side B 17/26 at 00:58Z); 2 reds-wd-1; 3 a0-hp-3; 4 pl-certpace-g1; (pl-phys-g1 held for Perf Lead's word); 5 rg-treerows-4; 6 baron-1.
+[01:05Z] * A0 Assist: correction to my last line: a0-hp-3's list is 25 lines with 123 gates, not 79.
 
 ## Running now
 width-1-ab3
