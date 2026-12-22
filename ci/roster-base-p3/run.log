@@ -1,1 +1,10 @@
 ### WORKER-10 job roster-base-p3  ref=801e13aac50d2f5ffbc1ef6612dfd476d49aaa29  sha=801e13aac50d2f5ffbc1ef6612dfd476d49aaa29  start 2026-12-22T15:38:27Z
+### node flyDiy/tools/build.js
+tools/flight_core.js (5234.4 KB), index.html (21230.8 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build cf7cf60ce047 (496 named inputs), 3404 ms
+### build exit 0
+### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=PILLAR,PILOT,PILOTCANFLY,PILOTS,PLAN,PLANEFICHE,PLANELISTS,POD,PRICE,PROCURE,PROFILE,PROPCLEAR,QSCUT,ROLLSND,ROUGHWHEEL,ROUTES,SIMWORKER,SNAPSHOTS,SNOWFLY,STICKERFIT,STOL,STORY,STRUTOPT,TAILSKIN,TAXICLEAR,TECH,TIPROW,UNIFY,WEARPRICE,WEARTAB,WHEELSIZE,WINGFLEX,WINGSTRUCT,NACELLE,REALBAND,TAKEOFF
+[run_gates] 0/44 jobs done · running PROFILE 30 s
+[run_gates] 0/44 jobs done · running PROFILE 60 s
+[run_gates] 0/44 jobs done · running PROFILE 90 s
+[run_gates] 0/44 jobs done · running PROFILE 120 s
+[run_gates] 0/44 jobs done · running PROFILE 150 s
