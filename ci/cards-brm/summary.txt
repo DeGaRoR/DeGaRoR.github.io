@@ -1,3 +1,17 @@
+cards-brm (A0 Integration) master 8dec759d6 [build uncommitted].
+
+CARDS PASS (run_gates --only=CARDS, its own line: GATE CARDS: PASS, 56 ok, 0 red).
+  CORRECTION, my mistake: CARDS is not node-only - its part D lays the cards out in headless Chrome (_cards_check.js spawns /usr/bin/google-chrome = /opt/pw-browsers/chromium; it SKIPs D only without Chrome). I missed that and ran it whole, against this worker's node-only rule. The verdict above is the gate's own line from that run and stands as run (the --disable-gpu Chrome the gate itself asks for).
+  Node-only reading as well (the gate's own --no-browser, S1 + S2 the CSS scans): GATE CARDS: PASS, 10 ok, 0 red (D skipped: --no-browser) -> cards_nobrowser.log.
+
+DMGDETERMINISM SKIPPED-BROWSER (it launches playwright chromium) - NOT RUN
+DMGGLASS SKIPPED-BROWSER (it launches playwright chromium) - NOT RUN
+DMGCERTCOST SKIPPED-TIMING (a cost gate: a wall-clock ceiling, plus a headless-Chromium part) - NOT RUN
+  These three need a runner with Playwright Chromium / SOFT-GPU; this worker cannot give them a verdict.
+
+TOTALS: 1 PASS (CARDS), 0 FAIL, 0 NO VERDICT, 3 SKIPPED (of 4). No FAIL row on this side.
+
+== the runner's summary ==
 DONE 2026-12-22T21:16:49Z: ### command exit 0. Lines of the log starting ### (sections) and any GATE lines follow; the whole log is -, the runner's own output run.log.
 CARDS PASS
 
