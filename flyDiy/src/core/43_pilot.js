@@ -6253,6 +6253,15 @@ function makePilot(sim, def, world, opts) {
           // sink to -0.4 at 3.5 m, floated and bled the speed: 1.41-1.82 - the pull alone does not land it: flareNoPushHi above)
           if (highThrust && q <= 0 && th < thC - (A.flareSagTh ?? 0.017) && ev > 0.2) SV.IthGain = Math.max(SV.IthGain ?? 0, A.flareSagIth ?? 10);
           flDbg = { vsC, thC, sinkF, cap: flCap };   // the trace's FLARE columns (pilot_trace: hdotC = vsC, thC)
+          // PILOT-REDS (GATE TOUR 5, the user's Cub w3 > tw_ski, 22 Dec): ...AND NEVER SLOWER THAN THE WING FLIES. The round-out
+          // onto the slope asks the attitude parallel to it on power (SPD at 0.95 VAppr): with the short arrival (WS-112's energy
+          // plan not kept where the round-out's climb fits the sheet's, 4f1063914) the Cub onto Skyline's 14 % at 700 m held
+          // 11.7 -> 17.7 deg asked on the nose-over cap's 0.8 of power, bled 15.6 -> 12.6 m/s (0.88 Vs0), dropped its right wing
+          // to 16 deg against the aileron's stop in the last metre and touched 14.6 deg off the roll - the push up the hill
+          // swung it through 18 deg each way, parked it 135 m short of the top, and the next departure could not line up from
+          // there (three plans, 'taxi-lost'). Under 1.05 Vs0 (flareSlopeFloorK) the attitude asked is held a degree under the
+          // one flown: the slope met a little sooner, on a flying wing - 13.5 m/s, 1.23 m/s, rolled to the top
+          if (altG > 0 && !upF && V < (A.flareSlopeFloorK ?? 1.05) * (sheetOf() && sheetOf().Vs0 ? sheetOf().Vs0 : vr / 0.99)) thC = Math.min(thC, th - 0.017);
           if (altG > 0) engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'SPD', { pitch: thC, bank: 0.10, ias: 0.95 * ap.VAppr });   // GTRAM: the round-out onto the slope is flown on power
           else if (sim.hydro) {
             // G3079 (FLOATS-FIX; PERSONA-2 G2462's law, alone): ON THE WATER THE FLARE IS FLOWN ON POWER (FAA-H-8083-23, the
