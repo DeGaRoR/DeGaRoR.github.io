@@ -30,6 +30,8 @@ LINE 13/26 start 12:08:30, from flyDiy/: node tools/run_gates_long.js --no-build
 LINE 13 exit 1, 906 s | 4 GATE lines, 2 FAIL
 LINE 14/26 start 12:23:39, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INSTANTREL,GEN,FLOATSCLASSIC-WATER,DMGDRIVE
 LINE 14 exit 0, 2035 s | 9 GATE lines, 0 FAIL
+LINE 15/26 start 12:57:40, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISARDENT,WS109,TREECRASH
+LINE 15 exit 1, 2609 s | 8 GATE lines, 3 FAIL
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -342,9 +344,13 @@ LINE 14 exit 0, 2035 s | 9 GATE lines, 0 FAIL
   GEN              PASS       line 14: GATE GEN: PASS (4 GATE lines, one per shard)
   FLOATSCLASSIC-WATER PASS       line 14: GATE FLOATSCLASSIC-WATER: PASS
   DMGDRIVE         PASS       line 14: GATE DMGDRIVE: PASS
-  SKISARDENT       NOT RUN YET (line 15)
-  WS109            NOT RUN YET (line 15)
-  TREECRASH        NOT RUN YET (line 15)
+  SKISARDENT       FAIL       line 15: GATE SKISARDENT: FAIL (1)
+        FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4511 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+  WS109            PASS       line 15: GATE WS109: PASS (4 GATE lines, one per shard)
+  TREECRASH        FAIL       line 15: GATE TREECRASH: FAIL + GATE TREECRASH: FAIL (3 GATE lines, one per shard)
+        FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+        FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+        FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
   GAUGECULL        NOT RUN YET (line 16)
   PROFILE          NOT RUN YET (line 17)
   SKIP-AMPHIB      NOT RUN YET (line 18)
@@ -356,4 +362,4 @@ LINE 14 exit 0, 2035 s | 9 GATE lines, 0 FAIL
   OPENORDER        NOT RUN YET (line 24)
   DMGDETERMINISM   NOT RUN YET (line 25)
 
-SO FAR: PASS 102 / FAIL 8 / NO VERDICT 0
+SO FAR: PASS 103 / FAIL 10 / NO VERDICT 0
