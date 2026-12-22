@@ -44,3 +44,5 @@ line 07 start 2026-12-22T12:56:58Z end 2026-12-22T13:08:50Z exit 1 :: node tools
 LINEDONE 7
 line 08 start 2026-12-22T13:08:50Z end 2026-12-22T13:20:56Z exit 0 :: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGETAPS,COVERBOOT
 LINEDONE 8
+line 09 start 2026-12-22T13:20:56Z end 2026-12-22T13:52:38Z exit 0 :: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERBLOCKS,ACCEPT,DMGCERT,FLIGHTSCRIPT
+LINEDONE 9

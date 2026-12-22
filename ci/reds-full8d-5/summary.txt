@@ -160,7 +160,15 @@ GARAGETAPS       PASS       line 8
     GATE GARAGETAPS: PASS
 COVERBOOT        PASS       line 8
     GATE COVERBOOT: PASS
-line 9: running (not counted yet)
+COVERBLOCKS      PASS       line 9
+    GATE COVERBLOCKS: PASS
+ACCEPT           PASS       line 9
+    GATE ACCEPT: PASS
+DMGCERT          PASS       line 9
+    GATE DMGCERT: PASS
+FLIGHTSCRIPT     PASS       line 9
+    GATE FLIGHTSCRIPT: PASS
+line 10: running (not counted yet)
 
-gate rows so far: PASS 60 / FAIL 8 / NO VERDICT 0 / SKIP 0
+gate rows so far: PASS 64 / FAIL 8 / NO VERDICT 0 / SKIP 0
 DERIVED planes: PASS 0 / FAIL 0 / NO VERDICT 0
