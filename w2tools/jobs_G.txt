@@ -1,0 +1,2 @@
+# helper G: reds-full8d-2 (16 lines, ~6.4 h)
+bash $W2S/rf8d2.sh >> $W2S/driver.out 2>&1
