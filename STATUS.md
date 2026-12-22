@@ -1,11 +1,11 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T08:08:09Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.46 2.38 3.09
+- State: ALIVE. Updated: 2026-12-22T08:16:32Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.69 2.66 2.93
 
 ## Running now (here)
 - skis-tr2b (A0-SKIS, landing) ref=ecd0b6e00, no build, _skis_ardent.js land legs into flyDiy/ci/skis-tr2b/, started 07:32Z (landing flights ~1040 s of sim each) -> claude/ci-results-skis-tr2b
-- cockpitfix-c1 (A0, landing) ref=32b72611f, no build, 22 gates --jobs=2, started 06:59Z -> claude/ci-results-cockpitfix-c1
+- cc-m ROUNDTRIP re-run alone (A0; the first try never ran: a WORKER-10 runner bug - wrong folder), started 08:06Z -> claude/ci-results-cc-m (rerun/)
 
 ## INCIDENT ~07:25Z: disk full (98%, the session's disk allowance spent by finished worktrees)
 - Lost to it: deform-buildtime-a (its worktree was never made, so the probe ran in the wrong folder; output lost), a0-boathull-keel2 and deform-buildtime-b (worktree add failed), skis-tr2 ("cd: flyDiy: No such file").
@@ -16,7 +16,6 @@
 2. deform-twocert-a (Deform, WS-505) ref=74af347f0 [build] twocert probe on builds/player/baron_2026-12-20.json -> claude/ci-results-deform-twocert-a
 3. deform-fichebench-a (Deform, WS-505) ref=8eed46b8c [build] FICHEBENCH + PHYSPAGES selftests + MEDIA (times only printed, no wall-clock limit: node) -> claude/ci-results-deform-fichebench-a
 4. deform-fichebake-a (Deform, WS-505) ref=8eed46b8c [build] fiche_physics_bake --jobs 2 + fichediff + fiches_out/ -> claude/ci-results-deform-fichebake-a
-5. cc-m ROUNDTRIP re-run alone (after cockpitfix-c1; the first try never ran: a WORKER-10 runner bug - wrong folder). INSTANT re-run alone is done: GATE INSTANT: FAIL (4 row(s) differ: halfW, roofY, noseDroop, dashBack DIFFER 311)
 
 ## Running on helper cloud sessions (spawned by WORKER-10: 5 of the 5 allowed, reused job after job)
 - roster-base P1 -> claude/ci-results-roster-base-p1
@@ -31,6 +30,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- cockpitfix-c1 (A0) 32b72611f, no build: 18 PASS, 4 FAIL (BRAKEDRAW 190 rows, PARTS, TOW [1/3 shards], TAILWHEEL), 0 NO VERDICT; runner table + last 40 lines of each FAIL in its summary -> claude/ci-results-cockpitfix-c1
 - a0-boathull-keel2 (A0-BOAT) e178fef6f: 1 PASS (HULL), 1 FAIL (BOATLAB: the same single row, seawind B4 +6.0 cm, within 3 cm); FIX seawind KEEL med 0.0599 / pylonTractor med 0.0028; all B4 rows in its summary -> claude/ci-results-a0-boathull-keel2
 - skis-tr1 (A0-SKIS) 1f60f66dd [build]: _skis_ardent exit 0, stdout + 4 trace/*.tsv -> claude/ci-results-skis-tr1
 - skis-tr2: NO VERDICT, superseded by skis-tr2b (disk full, then stopped when skis-tr2b came) -> claude/ci-results-skis-tr2
