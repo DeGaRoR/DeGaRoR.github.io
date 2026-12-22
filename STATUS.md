@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T06:41:09Z (UTC)
+- updated: 2026-12-22T06:42:15Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-hp-4 (landing; ref a295de805, 26 lines), at L16
-- last progress: 2026-12-22T06:41:09Z dc3v3-pics queued (3rd)
+- last progress: 2026-12-22T06:42:15Z pl-edit-g2 side A -> 440256c18 (not pushed yet; held)
 
 ## Queue (in order)
 1. openfus1-gates-b (* Garage, from A0, "first in line"; a ready for WS-009/489/006/035): 392d1499e (claude/garage-openfus-4) [build once]; the core battery minus 16 browser + 11 timing gates = 429 gates in 18 batches, --jobs=2, GATES_CORE=1; out claude/ci-results-openfus1-gates-b. ESTIMATE ~10-15 h on this box (70 800 s of recorded gate wall at --jobs=2).
@@ -25,7 +25,7 @@ All three start when a0-hp-4 ends (L15 of L26 now). All 5 helper sessions are us
 - pl-edit-g2 (* Perf Lead): SKIPPED-BROWSER GARAGEBUGS-PAGE (the real garage via plane_shot.js) and CARDS (launches Chrome when one is found), on both sides. Reason: node-only worker. They need a browser lane.
 - 05:06Z at A0 Integration's ask (run the queue in parallel with helpers): the queue was handed to two helper cloud sessions that use this worker's own runner (kit: branch claude/ci-results-worker6-kit). The commands and out branches are unchanged.
   - WORKER-6c (session_01RorUqEXnFEnvk1Ksgg2CwA, status claude/ci-results-worker6c-status): a0-labwater-1, a0-boathull-svg, a0-rt-fix-3
-  - WORKER-6d (session_01RorUqH4BeKDHEhJGFUoyQG, status claude/ci-results-worker6d-status): labend-3 (DONE), pilot-turnaround-1, pl-edit-g2 (side A moved to 737f12009 at * Perf Lead's update, 06:21Z; passed to 6d)
+  - WORKER-6d (session_01RorUqH4BeKDHEhJGFUoyQG, status claude/ci-results-worker6d-status): labend-3 (DONE), pilot-turnaround-1, pl-edit-g2 (side A: * Perf Lead's update 2 = 440256c18, superseding 737f12009 and 857849f1e. NOT PUSHED YET at 06:42Z; 6d told to hold until a watcher here pins it in the kit)
   - WORKER-6b (session_01RorUqFqYr6K4Hvv3jV6KCt, status claude/ci-results-worker6b-status): reds-hp3t2-k3 (DONE); it declined dc3v3-m3 (its brief allowed one job)
   This lane: a0-hp-4 only (on L15 of L26 at 05:04Z, then its red gates on the base). New jobs go here as usual.
   - WORKER-6e (session_01RorUqEzJRfvntJC4ZYHxhZ, status claude/ci-results-worker6e-status): dc3v3-m3 (A0 Integration, master b9fafbf67), started 05:26Z
