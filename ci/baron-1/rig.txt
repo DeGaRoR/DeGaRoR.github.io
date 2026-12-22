@@ -1,0 +1,4 @@
+lazair_2026-12-04.json
+   old fans     HELD limit 13.0% ult 18.0% | first: - | beams 456
+   determinate  NOT SOLVED limit 0.0% ult 0.0% | first: - | beams 446
+WING-MOUNT RIG: 1 cards with a wing engine; a mount member first to let go (determinate): 0

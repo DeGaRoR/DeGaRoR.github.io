@@ -1,0 +1,16 @@
+JOB baron-1 (WS-404)
+origin/master: 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+LINE A ref efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 (claude/baron-wip) HEAD=efa816b9f4f7077759c0c3ef35fb8bd3e723ca34 MATCH
+LINE B ref 28eb53644d1633992c9a4fd50a2f758dd4221a6e (master) HEAD=28eb53644d1633992c9a4fd50a2f758dd4221a6e MATCH
+LINE A START 2026-12-22T03:38:31Z
+LINE A END 2026-12-22T04:55:35Z
+== rig START 2026-12-22T04:55:34Z
+LINE B START 2026-12-22T03:38:31Z
+LINE B END 2026-12-22T04:54:50Z
+(A and B ran at the same time, each --jobs=2)
+nproc: 4
+node: v22.24.0
+commands (from each worktree's repo root):
+  node flyDiy/tools/build.js   (uncommitted)
+  node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=REALBAND,TAKEOFF,DESIGNCHECK,DESIGNSIM,GEOPARITY,JOINPARITY,JOIN,SPECFIX,NACELLE,BENCH,BENCHREPORT,DMGCERT,DMGINST,DMGINTEGRITY,ARCHETYPES,FLEET,SAVE,PARTS,ENGINE,ENGMESH,COWL,BUILT,COMMITHYGIENE
+LINE A only, from flyDiy/: node tools/_wingmount_rig.js > rig.txt
