@@ -43,6 +43,7 @@ const OUT = path.resolve(opt('out', path.join(os.tmpdir(), 'pilotpage_' + stamp)
 fs.mkdirSync(OUT, { recursive: true });
 const log = s => console.log(s);
 const node = process.execPath;
+const REMOTE = !!process.env.FLYDIY_REMOTE_CHROME;   // the page legs in another machine's Chrome (tour_real.js's REMOTE path)
 
 function runNodeTwin(L) {
   return new Promise(res => {
@@ -61,6 +62,9 @@ function runPage(L) {
     '--rate', '2', '--cast-nth', '60', '--out', dir];
   if (L.persona) a.push('--persona', L.persona);
   if (L.q) a.push('--q', L.q);
+  // REMOTE (FLYDIY_REMOTE_CHROME, tools/remote_chrome.js): the rig's own cap a minute under this kill, so its remote tab is
+  // closed by the rig itself (the kill below runs no handler; the tab record + the next run's sweep cover that case only)
+  if (REMOTE) a.push('--secs-cap', String((L.timeoutMin || 15) * 60 - 60));
   const r = spawnSync(node, a, { encoding: 'utf8', timeout: (L.timeoutMin || 15) * 60_000, maxBuffer: 64 << 20 });
   const txt = (r.stdout || '') + (r.stderr || '');
   const udd = (txt.match(/profile (\S*tour_real_udd_\S+)/) || [])[1];
@@ -104,6 +108,9 @@ function compare(L, pageDir, nodeJson) {
   let red = 0;
   for (const L of LEGS) {
     const t0 = Date.now();
+    // REMOTE: a CIRCUIT leg flies tools/rollout_perf.js, which has no remote path - it would start a Chrome on THIS machine's
+    // GPU; it is refused, red (never a silent skip): fly it on the box, or pick the page legs with --only=
+    if (L.circuit && REMOTE) { red++; log('FAIL ' + L.id + ' (circuit): NOT RUN - rollout_perf.js has no remote path (FLYDIY_REMOTE_CHROME is set); fly it on the box or leave it out with --only='); continue; }
     if (L.circuit) {
       const R = runCircuit(L), rp = R.ev && R.ev.report, ld = rp && rp.landing, why = [];
       if (R.timedOut) why.push('the page rig timed out');

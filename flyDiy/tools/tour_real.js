@@ -37,6 +37,14 @@
 //          [--shakedown <s>] (stop <s> wall seconds after the flight starts: the rig's own check)
 //          [--url <page url>] (a page served elsewhere - the mock in tools/tour_real_mock.html; no server, no build)
 // A GPU run: bash tools/perf/boxlock.sh take gpu <who> "<what>" first, drop after. No --help (the rig would run).
+// REMOTE (A0 22 Dec, tools/remote_chrome.js): FLYDIY_REMOTE_CHROME=<name | host:port> flies the tour in a tab of another
+// machine's Chrome (the 1060): no Chrome is spawned here; the rig takes the machine's lock (and closes a dead run's recorded
+// tabs), serves --root on the machine's port (every interface), opens ITS OWN tab, clears its origin's storage (the fresh
+// profile), sets navigator.webdriver on that tab (the game skips the Welcome card for a rig, as on localhost), and closes
+// ONLY that tab on every exit (the end, an error, --secs-cap, SIGINT/SIGTERM/SIGBREAK) - never Browser.close, never the
+// last tab. --secs-cap <s> (remote only): the rig's own budget, under its caller's kill (a taskkill runs no handler: the
+// tab record covers that). The flight log is not downloaded (the download would land on the remote's disk). Unset: the
+// local path below, unchanged.
 'use strict';
 const { spawn, execSync } = require('child_process');
 const fs = require('fs'), path = require('path'), http = require('http'), os = require('os');
@@ -86,7 +94,8 @@ const deadlineMs = (() => {
 
 const CHROME = ['C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
   '/usr/bin/google-chrome', '/usr/bin/chromium'].find(p => fs.existsSync(p));
-if (!CHROME) { console.error('tour_real: no Chrome found'); process.exit(2); }
+const RC = require('./remote_chrome.js'), REM = RC.enabled();
+if (!CHROME && !REM) { console.error('tour_real: no Chrome found'); process.exit(2); }
 
 // ---- the static server: --root's tree, the port free first, the answer ours ----------------------------------
 const portAnswer = () => new Promise(res => { const rq = http.get('http://127.0.0.1:' + SPORT + '/flyDiy/version.json', r => { r.resume(); res(r.headers['x-serve-root'] ? decodeURIComponent(r.headers['x-serve-root']) : '(unnamed)'); });
@@ -97,7 +106,16 @@ function killAll() {
   ch = server = null;
 }
 process.on('exit', killAll);
-process.on('SIGINT', () => { log('SIGINT'); killAll(); process.exit(130); });
+// REMOTE: our own tab, closed by id (never the last one: remote_chrome's rule) - a no-op on the local path
+let remTgt = null, remCmd = null, remClosed = false;
+const closeRemote = async () => {
+  if (!REM || !remTgt || remClosed) return; remClosed = true;
+  let r = 'close timed out'; try { r = await Promise.race([RC.closeTarget(remTgt.id, remCmd), sleep(5000).then(() => 'close timed out')]); } catch (e) { r = 'close failed: ' + e.message; }
+  log('  REMOTE tab ' + remTgt.id + ': ' + r);
+};
+if (!REM) process.on('SIGINT', () => { log('SIGINT'); killAll(); process.exit(130); });
+else { const onSig = async n => { log(n); await closeRemote(); killAll(); RC.unlock(); process.exit(130); };
+  for (const n of ['SIGINT', 'SIGTERM', 'SIGBREAK']) try { process.on(n, () => onSig(n)); } catch (e) {} }
 
 // ---- what the page is given before its first script ---------------------------------------------------------
 function preScript() {
@@ -160,11 +178,19 @@ const STATE = `JSON.stringify((() => {
 
 (async () => {
   log('tour_real: root ' + ROOT + ' · build ' + BUILD + ' · damage ' + DAMAGE + ' · rate ' + RATE + ' · ' + ORDER.join(' > ') + ' · out ' + OUT);
+  if (REM) {
+    await RC.lock('tour_real ' + ORDER.join('>'), s => log('  ' + s));
+    try { await RC.sweepOwn(s => log('  ' + s)); } catch (e) {}
+    SPORT = RC.PORT;
+    const cap = +opt('secs-cap', 0);
+    // (counted from the process start, as its caller's kill is: a wait on the machine's lock spends the same budget)
+    if (cap > 0) setTimeout(async () => { log('*** --secs-cap ' + cap + ' s reached: the remote tab closed, exit 3'); await closeRemote(); killAll(); RC.unlock(); process.exit(3); }, Math.max(1000, cap * 1000 - process.uptime() * 1000)).unref();
+  }
   if (!URL) {
     // the port FREE at the socket (any listener - a peer's driver held 8771 on 6 Oct), else the next one
     const free1 = (p, h) => new Promise(res => { const t = require('net').createServer(); t.once('error', () => res(false)); t.listen(p, h, () => t.close(() => res(true))); });
     const portFree = async p => await free1(p, '127.0.0.1') && await free1(p);   // (Windows: a wildcard bind succeeds beside a 127.0.0.1 listener)
-    for (let k = 0; k < 20 && !(await portFree(SPORT) && await portAnswer() === null); k++) { log('  port ' + SPORT + ' is taken - trying ' + (SPORT + 1)); SPORT++; }
+    for (let k = 0; k < (REM ? 0 : 20) && !(await portFree(SPORT) && await portAnswer() === null); k++) { log('  port ' + SPORT + ' is taken - trying ' + (SPORT + 1)); SPORT++; }   // (REMOTE: the machine's own port, never another)
     if (!(await portFree(SPORT))) { log('*** no free port'); process.exit(4); }
     server = spawn(process.execPath, [path.join(ROOT, 'flyDiy', 'tools', '_serve.js'), String(SPORT), ROOT, '--fallback', FALLBACK], { stdio: 'ignore' });
     server.on('exit', c => { serverExit = c; });
@@ -172,21 +198,25 @@ const STATE = `JSON.stringify((() => {
     for (let i = 0; i < 40 && root === null; i++) { await sleep(250); if (serverExit !== null) break; root = await portAnswer(); }
     if (root === null || path.resolve(root).toLowerCase() !== ROOT.toLowerCase()) { log('*** the server on ' + SPORT + ' is not ours (root ' + root + ')'); process.exit(4); }
     // G3302: --damage none = no ?damage (the page as a player opens it); --q town=1: Metlakatla's mk_ fields (mk_sea) exist only with the town ON (world_boot.js TOWN)
-    { const qs = [DAMAGE === 'none' ? null : 'damage=' + DAMAGE, opt('q', null)].filter(Boolean).join('&'); URL = 'http://localhost:' + SPORT + '/flyDiy/index.html' + (qs ? '?' + qs : ''); }
+    { const qs = [DAMAGE === 'none' ? null : 'damage=' + DAMAGE, opt('q', null)].filter(Boolean).join('&'); URL = (REM ? RC.pageBase() : 'http://localhost:' + SPORT) + '/flyDiy/index.html' + (qs ? '?' + qs : ''); }
     try { const V = await getJSON('http://127.0.0.1:' + SPORT + '/flyDiy/version.json'); log('  version.json ' + JSON.stringify(V)); } catch (e) {}
   }
   const DPORT = 9600 + (process.pid % 300);
   const UDD = path.join(os.tmpdir(), 'tour_real_udd_' + stamp);
+  let tgt = null;
+  if (REM) { tgt = remTgt = await RC.openTarget(); log('  REMOTE Chrome ' + RC.REMOTE + ': its own tab ' + tgt.id + ', the page from ' + (URL.split('/flyDiy/')[0]) + ' (lock ' + RC.lockFile() + ')'); }
+  else {
   ch = spawn(CHROME, ['--remote-debugging-port=' + DPORT, '--window-size=' + (SIZE[0] + 16) + ',' + (SIZE[1] + 140), '--window-position=0,0',
     '--no-first-run', '--no-default-browser-check', '--user-data-dir=' + UDD,
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows']
     .concat(HEADLESS ? ['--headless=new', '--disable-gpu'] : [], ['about:blank']), { stdio: 'ignore' });
   log('  chrome pid ' + ch.pid + ' · devtools ' + DPORT + ' · profile ' + UDD);
-  let tgt = null;
   for (let i = 0; i < 60 && !tgt; i++) { await sleep(400); try { tgt = (await getJSON('http://127.0.0.1:' + DPORT + '/json')).find(t => t.type === 'page'); } catch (e) {} }
   if (!tgt) throw new Error('no page target');
+  }
   const ws = new WebSocket(tgt.webSocketDebuggerUrl);
-  await new Promise(r => ws.onopen = r);
+  if (REM) await new Promise((r, j) => { ws.onopen = r; ws.onerror = () => j(new Error('remote: the CDP socket to ' + RC.REMOTE + ' failed')); });
+  else await new Promise(r => ws.onopen = r);
   let id = 0; const waits = new Map(), exc = [];
   // ---- the screencast: every frame to cast/, its arrival on the rig's clock
   const cast = []; let castOn = false, castSeq = 0, castBlank = null;   // castBlank: [t0, t1] wall windows to drop (the top-down blips)
@@ -194,6 +224,7 @@ const STATE = `JSON.stringify((() => {
   ws.onmessage = ev => {
     const m = JSON.parse(ev.data);
     if (m.id && waits.has(m.id)) { waits.get(m.id)(m); waits.delete(m.id); return; }
+    if (REM && m.method === 'Page.javascriptDialogOpening') { ws.send(JSON.stringify({ id: ++id, method: 'Page.handleJavaScriptDialog', params: { accept: true } })); log('  REMOTE: a ' + m.params.type + ' dialog accepted'); }
     if (m.method === 'Runtime.exceptionThrown') { const d = m.params.exceptionDetails; const s = ((d.exception && d.exception.description) || d.text || '').split('\n')[0]; exc.push(s); log('  page exception: ' + s); }
     if (m.method === 'Page.screencastFrame') {
       const p = m.params, n = ++castSeq, f = 'c' + String(n).padStart(6, '0') + '.jpg';
@@ -210,10 +241,12 @@ const STATE = `JSON.stringify((() => {
     if (!d || d.exceptionDetails) throw new Error('page: ' + (d && d.exceptionDetails ? ((d.exceptionDetails.exception && d.exceptionDetails.exception.description) || d.exceptionDetails.text) : JSON.stringify(r)));
     return d.result.value;
   };
+  remCmd = cmd;
   await cmd('Page.enable'); await cmd('Runtime.enable');
+  if (REM) log('  REMOTE: a fresh profile for its origin: ' + (await RC.freshOrigin(cmd) ? 'storage cleared' : 'CLEAR FAILED') + '; a rig (navigator.webdriver): ' + (await RC.asRig(cmd) ? 'yes' : 'FAILED'));
   await cmd('Page.addScriptToEvaluateOnNewDocument', { source: preScript() });
   await cmd('Emulation.setDeviceMetricsOverride', { width: SIZE[0], height: SIZE[1], deviceScaleFactor: 1, mobile: false });
-  await cmd('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: OUT });
+  await cmd('Page.setDownloadBehavior', REM ? { behavior: 'deny' } : { behavior: 'allow', downloadPath: OUT });   // (REMOTE: a download would land on the remote's disk)
   await cmd('Page.bringToFront');
   const tNav = Date.now();
   await cmd('Page.navigate', { url: URL });
@@ -273,7 +306,7 @@ const STATE = `JSON.stringify((() => {
   log('  start ' + JSON.stringify(start));
   const AERO = JSON.parse(await ev("JSON.stringify(FLIGHT_PROBE.world().aerodromes.map(a => ({ id: a.id, x: a.x, z: a.z, hdg: a.hdg, len: a.len, wid: a.wid, elev: a.elev, water: !!a.water || a.kind === 'water', name: a.name })))"));
   const A = id => AERO.find(a => a.id === id);
-  for (const k of ORDER) if (!A(k)) { log('*** no aerodrome ' + k + ' in the page world'); process.exit(5); }
+  for (const k of ORDER) if (!A(k)) { log('*** no aerodrome ' + k + ' in the page world'); await closeRemote(); process.exit(5); }
   await ev("FLIGHT_PROBE.camMode('chase'), 1");
   log('  install: ' + await ev(INSTALL));
   log('  rate: ' + await ev('window.TEST_FLIGHT ? TEST_FLIGHT.rate(' + RATE + ') : null'));
@@ -445,16 +478,20 @@ const STATE = `JSON.stringify((() => {
   try { await cmd('Page.stopScreencast'); } catch (e) {}
   await pull().catch(e => log('  pull: ' + e.message));
   const before = new Set(fs.readdirSync(OUT));
+  if (REM) log('  flight log: not downloaded (REMOTE: it would land on the remote machine)');
+  else {
   try { log('  flight log: ' + await ev('window.FLIGHT_REC && FLIGHT_REC.save ? FLIGHT_REC.save().then(r => JSON.stringify(r)) : "none"', 120000)); } catch (e) { log('  flight log: ' + e.message); }
   for (let i = 0; i < 60; i++) { const nw = fs.readdirSync(OUT).filter(f => !before.has(f) && /flightlog.*\.json$/.test(f)); if (nw.length) { log('  flight log saved: ' + nw.join(', ')); break; } await sleep(1000); }
+  }
   const fin = JSON.parse(await ev("JSON.stringify({ damage: (() => { try { return FLIGHT_PROBE.damage(); } catch (e) { return null; } })(), fuel: FLIGHT_PROBE.sim().fuel || null, rec: window.__TR ? { frames: __TR.frames, err: __TR.err } : null, simw: window.FLYDIY_SIMW && FLYDIY_SIMW.state ? FLYDIY_SIMW.state() : null })").catch(e => JSON.stringify({ err: e.message })));
   fs.writeFileSync(path.join(OUT, 'samples.json'), JSON.stringify({ kind: 'page', cols: ['t', 'x', 'y', 'z', 'agl', 'phase', 'Vg', 'nose', 'onG', 'leg', 'wallMs', 'dil', 'hudAgl', 'fuelL', 'dr', 'da', 'de', 'thr', 'ias', 'betaDeg', 'tailUp', 'windX', 'windY', 'windZ'], rows, ev: phaseEv }));
   fs.writeFileSync(path.join(OUT, 'legs.json'), JSON.stringify({ kind: 'page', root: ROOT, build: BUILD, order: ORDER, damage: DAMAGE, rate: RATE, url: URL, env, start, aerodromes: AERO, end, legs, stills, rateLog, exceptions: exc, fin,
     cast: { nth: CAST_NTH, frames: cast, blanks }, wall: { start: t00, flight: flightStartWall, end: Date.now() } }, null, 1));
   log('  wrote samples.json (' + rows.length + ' rows), legs.json (' + legs.length + ' legs, ' + stills.length + ' stills), cast ' + cast.length + ' frames');
-  try { await cmd('Browser.close'); } catch (e) {}
+  if (REM) await closeRemote();   // NEVER Browser.close on a remote: that quits the machine's own Chrome
+  else { try { await cmd('Browser.close'); } catch (e) {} }
   await sleep(1500);
   killAll();
   LOG.end();
   process.exit(end && !/shakedown|after-lift/.test(end) ? 1 : 0);   // (G3302: --after-lift is a planned end, as --shakedown)
-})().catch(e => { log('*** ' + (e && e.stack || e)); killAll(); process.exit(3); });
+})().catch(async e => { log('*** ' + (e && e.stack || e)); await closeRemote(); killAll(); process.exit(3); });
