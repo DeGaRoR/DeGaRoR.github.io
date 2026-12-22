@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-22T11:08:31Z
-RUNNING: skis-b2 since 10:35Z (build, then 5 gates --jobs=2)
+2026-12-22T11:11:12Z
+RUNNING: agleg-1 since 11:11Z (5 gates --jobs=2; reds again on master; then planes-genfuel-3)
 QUEUE PLACES: 1 a0-boathull-c2 (A0 Integration, for A0-BOAT; 56c3c2720, build + 16 gates twice: the card, then master's _cage_join.js laid over; a0- first) / 2 pl-k13-b (* Perf Lead; 0c5de9a36, 5 gates twice: K3 default and K1 FLYDIY_AEROSTEP=1; a pl- job, first after the running job) / 3 agleg-1 (A0 Integration, the A0 angled-leg fork; 165b22a63, 5 gates with the addendum, reds again on master; where A0's jobs go) / 4 skis-b2 (A0 Integration, A0-SKIS; 1124e1bc0, build + 5 gates; moved up at A0 Integration's order, ahead of cards-b2) / 5 cards-b2 (A0 Integration, for A0: DC-3 v3 + Skymaster; cf787ec64, build + 30 DMG gates; moved up at A0 Integration's word) / 6 redsmap-1 (* World; branch 14fa888eb + base 9e1e85e75, built) / 7 ws395-smoke (* World · water; software-browser smoke of _ws395_rig.js on c672d210a, up to 60 min) / 8 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 9 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 10 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates) / 11 labback-3 (* Pilot; 487066681, 10 gates, no build; replaces labback-1) / 12 nine63-c (* Pilot; b7f1c9398, build + 18 gates; after labback-3) / 13 pilotreds-6-all (* Pilot; a31137fd6, build + the whole battery --all, 500 gates: many hours; arrival order)
 PROGRESS (refreshed every 20 min while a job runs): skis-b2 at 10:52Z: [run_gates] 1/7 jobs done · running SKISARDENT 991 s, SNOWFLY 344 s
 LIGHT: closed while a heavy job runs (no light jobs queued)
@@ -50,3 +50,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pilotreds-5-all REPLACED by pilotreds-6-all at * Pilot's ask (~10:31Z; a31137fd6, one fix later); 5-all never started here
 - pl-k13-b pl-k13-b on 0c5de9a36: K3 (default) PASS 1 / FAIL 4 / NO VERDICT 0; K1 (FLYDIY_AEROSTEP=1) PASS 3 / FAIL 2 / NO VERDICT 0 -> claude/ci-results-pl-k13-b
 - reds-eng-bake-6 DROPPED at * A0 REDS' ask (~10:50Z: it moved to WORKER-9 as reds-eng-bake-6b); never started here
+- skis-b2 skis-b2 on 9cf992c46 (claude/a0-skis): PASS 4 / FAIL 1 / NO VERDICT 0 of 5; red: SKISARDENT -> claude/ci-results-skis-b2
