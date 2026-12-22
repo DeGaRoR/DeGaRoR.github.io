@@ -1,0 +1,77 @@
+DONE labback-2: PASS 4 / FAIL 9 / NO VERDICT 0
+
+ref 9f3008bad18f863fc36419928f2646a5711e293e, built with node flyDiy/tools/build.js (not committed); 13 gates, every shard's GATE line read.
+
+| gate | shards | GATE line(s) | verdict |
+|---|---|---|---|
+| STOL | 1 | GATE STOL: FAIL | FAIL |
+| PILOT | 3 | PASS / PASS / PASS | PASS |
+| PILOTCANFLY | 1 | GATE PILOTCANFLY: PASS | PASS |
+| TAKEOFF | 1 | GATE TAKEOFF: FAIL | FAIL |
+| PILOTACT | 1 | GATE PILOTACT: PASS | PASS |
+| UNIFY | 4 | FAIL / FAIL / FAIL / FAIL | FAIL |
+| SLOPE | 1 | GATE SLOPE: FAIL (3) | FAIL |
+| TAILWHEEL | 1 | GATE TAILWHEEL: FAIL (1) | FAIL |
+| FLIGHTQ | 1 | GATE FLIGHTQ: FAIL (1) | FAIL |
+| DESTTO | 3 | PASS / FAIL (shard 1) / PASS | FAIL |
+| ROUTE | 3 | PASS / FAIL (shard 1) / FAIL (shard 2) | FAIL |
+| SKISFLY | 1 | GATE SKISFLY: PASS | PASS |
+| PILOTMATRIX | 1 | GATE PILOTMATRIX: FAIL (6 regressed) | FAIL |
+
+FAIL rows, word for word (run.log line numbers):
+
+== STOL ==
+  FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: cub fly, pietenpol fly, tigermoth fly, stearman fly, camel fly, pittsAlike fly, sesqui fly, jodel fly, c172 fly, chinook fly, caravan fly, rv fly, spitfire fly, roadster fly, savannah fly, ul1 fly, floatplane fly, pusherPod fly, motorglider fly, radial fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly, beaver fly
+  FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+  FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+  FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+  FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+
+== TAKEOFF ==
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+
+== UNIFY (shard 0) ==
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+
+== UNIFY (shard 1) ==
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+
+== UNIFY (shard 2) ==
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+
+== UNIFY (shard 3) ==
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+
+== SLOPE ==
+  FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+  FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+  FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+
+== TAILWHEEL ==
+  FAIL I down & out: takes off, flies HOME's circuit and lands (18.19 m/s), the roll-out 0 deg (< 20)
+
+== FLIGHTQ ==
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+
+== DESTTO (shard 1) ==
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+
+== ROUTE (shard 1) ==
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+
+== ROUTE (shard 2) ==
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+
+== PILOTMATRIX ==
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED cub:HOME:x4: verdict warn -> false
+  REGRESSED cub:HOME:x4: swing 15 -> 26.4
+  REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+  REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+
+STOL's FAILED CHECKS line (run.log line 222) repeats the rows above joined by ' | '.

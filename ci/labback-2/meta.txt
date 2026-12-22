@@ -1,0 +1,13 @@
+job: labback-2
+SHA: 9f3008bad18f863fc36419928f2646a5711e293e
+HEAD check: git rev-parse HEAD = 9f3008bad18f863fc36419928f2646a5711e293e (match)
+origin/master at fetch: b9fafbf677f9fcfe2038fc0f3a1dc6038607798a
+start (UTC, before build): Tue Dec 22 05:11:08 UTC 2026
+battery start (UTC): Tue Dec 22 05:11:14 UTC 2026
+end (UTC): Tue Dec 22 05:59:54 UTC 2026
+CPUs: 4
+commands:
+  git fetch -q origin master:refs/remotes/origin/master
+  git worktree add --detach <wt> 9f3008bad18f863fc36419928f2646a5711e293e
+  node flyDiy/tools/build.js   (exit 0, not committed)
+  cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=PILOT,PILOTCANFLY,TAKEOFF,PILOTACT,SLOPE,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,STOL,UNIFY,PILOTMATRIX,SKISFLY
