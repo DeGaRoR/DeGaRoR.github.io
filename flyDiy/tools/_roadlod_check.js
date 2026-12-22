@@ -95,8 +95,8 @@ verdict(g.index === fullIdx && !(g.drawRange.count < N), '5. full again: the mes
 // ---- 6. the wiring (source)
 const rw = fs.readFileSync(path.join(ROOT, 'src/viewer/render_world.js'), 'utf8');
 const gs = fs.readFileSync(path.join(ROOT, 'src/viewer/gfx_settings.js'), 'utf8');
-verdict(/PAV\.roadLodTick\(camera\.position, pm === 'coarse' \|\| \(pm === 'auto' && isFinite\(RL\.auto\)\), pm === 'auto' \? RL\.auto \* \(\(STRIPLOD && STRIPLOD\.k\) \|\| 1\) : RL\.near\)/.test(rw),
-  '6a. render_world ticks the roads with the row: on for coarse, and for auto while ROADLOD.auto is finite (at ROADLOD.auto x STRIPLOD.k); coarse at ROADLOD.near');
+verdict(/PAV\.roadLodTick\(camera\.position, pm === 'coarse' \|\| \(pm === 'auto' && isFinite\(RL\.auto\)\), pm === 'auto' \? RL\.auto \* \(\(STRIPLOD && STRIPLOD\.k\) \|\| 1\) : RL\.near, camera\)/.test(rw),
+  '6a. render_world ticks the roads with the row: on for coarse, and for auto while ROADLOD.auto is finite (at ROADLOD.auto x STRIPLOD.k); coarse at ROADLOD.near; the view camera passed (ROAD-CULL)');
 { const i = rw.indexOf('PAV.roadLodTick(camera.position'), d = rw.lastIndexOf('function dayApply()', i), e = rw.indexOf('stripLodApply(camera.position)', i);
   verdict(i > 0 && d > 0 && e > i && rw.indexOf('\n  }', d) > i, '6b. ...from dayApply, before the strips\' apply'); }
 verdict(/k: 'pavlod', label: 'far strips and roads', free: true, def: 'auto'/.test(gs), "6c. the row reads 'far strips and roads', auto by default");
@@ -109,6 +109,38 @@ verdict(R.near === 450 && R.auto === 450 && /\{ v: 'full',\s+label: 'full'/.test
     verdict(TIMING0 === false && n === 0, '6e. an on tick reads no clock (timing ' + TIMING0 + ', ' + n + ' performance.now() over ' + (2 * EVERY0 + 2) + ' ticks)');
     verdict(EVERY0 >= 5 && ran >= 1 && ran <= 3, '6f. the throttle counts frames: every ' + EVERY0 + ' ticks, ' + ran + ' ticks ran of ' + (2 * EVERY0 + 2) + ' (the eye 50 m on each)'); }
   finally { T.now = pn; R.every = 0; } }
+
+// ---- 7. ROAD-CULL (Perf Lead 22 Dec, WS-298: on the 1060 at Plateau w15, 1.76 M of the roads' 1.85 M triangles were out of view): with the
+// view camera, a far chunk stays only inside the wedge of bearings round the camera's heading (half the horizontal field + cull.margin, by
+// the chunk's angular radius, the wider of the two fields) or inside the nadir disc (keepR + depth below the eye x tan(pitch down + half the
+// vertical field + margin)); the near chunks always, whole; a pitch down only keeps more; a turn or a pitch past cull.turn composes at once,
+// whatever the throttle; cull.on = false gives the old layout back
+{ const C = R.cull, cam = new THREE.PerspectiveCamera(60, 16 / 9, 1, 50000), at = (x, y, z, tx, ty, tz) => { cam.position.set(x, y, z); cam.lookAt(tx, ty, tz); cam.updateMatrixWorld(); };
+  const wedge = (eyeP, yaw, pitchDown) => { const tv = Math.tan(cam.fov * Math.PI / 360), half = Math.atan(tv * Math.max(1, cam.aspect)) + C.margin, t = Math.tan(Math.max(0, Math.min(89 * Math.PI / 180, (pitchDown || 0) + Math.atan(tv) + C.margin)));
+    return L.ch.filter(c => { const dx = c.x - eyeP.x, dz = c.z - eyeP.z, h = Math.hypot(dx, dz);
+    if (Math.hypot(dx, c.y - eyeP.y, dz) - c.r < R.near) return false; if (h <= c.r + C.keepR + Math.max(0, eyeP.y - c.y + c.r) * t) return true; let a = Math.abs(Math.atan2(dx, dz) - yaw); if (a > Math.PI) a = 2 * Math.PI - a; return a <= half + Math.asin(Math.min(1, c.r / h)); }); };
+  const farSet = cs => { const s = new Set(); for (const c of cs) for (let k = c.f0; k < c.f1; k += 3) s.add(tri(L.far, k)); return s; };
+  verdict(!!C && C.on === true && C.margin > 0 && C.turn > 0 && C.turn < C.margin, '7. ROADLOD.cull on by default (margin ' + (C ? Math.round(C.margin * 180 / Math.PI) : '?') + ' deg, a turn past ' + (C ? Math.round(C.turn * 180 / Math.PI) : '?') + ' deg composes at once: inside the margin)');
+  R.every = 0; at(0, 30, 0, 1000, 30, 0);   // looking east (+x): the heading atan2(x, z) = +90 deg
+  P.roadLodTick(eye, true, R.near, cam);
+  const nearC = nearOf(eye, R.near), east = wedge(eye, Math.PI / 2), dE = drawn(), wantE = new Set([...triOf(nearC), ...farSet(east)]);
+  verdict(nearC.length > 0 && east.length > 0 && east.length < L.ch.length - nearC.length && same(dE, wantE) && dE.size < at450.size && C.cut > 0,
+    '7a. on the crossing looking east: the near chunks whole (' + nearC.length + ') + the far chunks in the wedge (' + east.length + ' of ' + (L.ch.length - nearC.length) + ') - ' + dE.size + ' triangles, exactly those (450 m layout: ' + at450.size + '), ' + Math.round(C.cut) + ' far triangles cut');
+  const ev = R.every; R.every = 1e9; const c3 = R.composed; at(0, 30, 0, -1000, 30, 0);   // a snap to the view behind, the throttle shut
+  P.roadLodTick(eye, true, R.near, cam);
+  const west = wedge(eye, -Math.PI / 2), dW = drawn();
+  verdict(R.composed > c3 && same(dW, new Set([...triOf(nearC), ...farSet(west)])) && !same(dW, dE), '7b. a snap to the view behind composes AT ONCE with the throttle shut (' + (R.composed - c3) + ' compose): the west wedge (' + west.length + ' far chunks), the near ones whole');
+  const c4 = R.composed; at(0, 30, 0, -1000, -1700, 0);   // the same heading, 60 deg down (the throttle still shut)
+  P.roadLodTick(eye, true, R.near, cam);
+  { const dP = drawn(), wantP = new Set([...triOf(nearC), ...farSet(wedge(eye, -Math.PI / 2, Math.PI / 3))]);
+    verdict(R.composed > c4 && same(dP, wantP) && [...dW].every(t => dP.has(t)), '7c. a pitch alone (60 deg down, the same heading) composes at once and only KEEPS more: ' + dP.size + ' triangles, every one of the level view\'s ' + dW.size + ' among them'); }
+  { const top = { x: 0, y: 3000, z: 0 }; at(0, 3000, 0, 0.01, 0, 0); P.roadLodTick(top, true, R.near, cam);
+    verdict(C.cut === 0 && drawn().size === L.far.length / 3 - nearOf(top, R.near).reduce((a, c) => a + (c.f1 - c.f0) / 3, 0) + triOf(nearOf(top, R.near)).size, '7f. 3 km up looking straight down: nothing cut (' + C.cut + ' far triangles cut, ' + drawn().size + ' drawn)'); }
+  R.every = 0; C.on = false; P.roadLodTick(eye, true, R.near, cam);
+  verdict(same(drawn(), at450), '7d. cull.on = false: the 450 m layout again, every far chunk (' + drawn().size + ' triangles)');
+  C.on = true; P.roadLodTick(eye, true, R.near, null);
+  verdict(same(drawn(), at450), '7e. no camera (a node rig, the old callers): the layout as before');
+  R.every = ev; }
 
 console.log('GATE ROADLOD: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
