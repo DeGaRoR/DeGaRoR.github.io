@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T13:00:01Z (UTC)
+- updated: 2026-12-22T13:17:24Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: a0-hp3-1 (* A0 Assist hotfix candidate; ref 579fb232f; ALONE, one lane) - L15 of 26
-- last progress: 2026-12-22T13:00:01Z pl-edit-g2 partial pushed by 6d (8 gates PASS; instant-pick 40 rows)
+- last progress: 2026-12-22T13:17:24Z a0-rt-fix-4 re-pinned to 6cf0a0fea (same place)
 
 ## Queue (in order)
 RUNNING ALONE (one lane, the README's rule): a0-hp3-1 (* A0 Assist, HOTFIX CANDIDATE, list claude/a0-hp3-jobs 275d03758) on 579fb232f, since 09:40Z; 26 lines; SKIPPED-BROWSER 6 (PAGERIG, LAZY, GARAGEBUGS-PAGE, NOCONES, DMGCERTCOST, FLOATDUP), SKIPPED-TIMING 12 (DUST, PILOT, CLIMATE, LOOKS, TOW, SINKVIS, BIOME, CREWLOAD, DRIVE-TRIP, AFB0220, SCENEDETAIL, HYDRODYN); then the red gates once on master 8dec759d6. Out claude/ci-results-a0-hp3-1.
@@ -13,7 +13,7 @@ THEN (automatic, when a0-hp3-1 ends):
  then:
  main lane: openfus1-gates-b RESUMES from batch 2 (batch 1 kept: 49 PASS; worktree and its build kept, HEAD re-checked), timing gates taken out of batches 2-18.
  side lane, beside it, in order:
- 1. a0-rt-fix-4 (A0 fork): 287199189, 7 gates, all node.
+ 1. a0-rt-fix-4 (A0 fork): 6cf0a0fea (moved from 287199189 at A0's word), 7 gates, all node.
  2. dc3v3-pics (A0): a7ba2a271 [build]; PLANELISTS,MEDIA,PLANEFICHE (BETA SKIPPED-BROWSER).
  3. skis2-g1 (A0-SKIS): ecd0b6e00; 12 gates (PILOT SKIPPED-TIMING).
  4. labback-4 (* Pilot): 487066681; 9 gates (TESTFIELD SKIPPED-TIMING), UNIFY whole output.
