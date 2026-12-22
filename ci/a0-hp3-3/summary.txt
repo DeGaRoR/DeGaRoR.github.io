@@ -15,6 +15,8 @@ LINE 05 exit 0, 16 s | 14 GATE lines, 0 FAIL
 LINE 06/26 start 10:23:56, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FARSLOTS,LIVERYSTICKERS,DEFAULT,PWA,MISSIONS,MUDCOAT,FRAMES,SPITFIX,GFXLOOK,PRICE,NAMES,PLANEFICHE,SPAWNSEAT,WINDRASTER
 LINE 06 exit 0, 104 s | 14 GATE lines, 0 FAIL
 LINE 07/26 start 10:25:43, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,CLOUDGHOST,CABIN,QUADWIN,STRUTOPT,BC7,MISSIONPROPS,RPM,LAWN,INTERIORCUT,FLOATS,SIMWORKER-START,STRIPSURF,HOUSE
+LINE 07 exit 0, 155 s | 14 GATE lines, 0 FAIL
+LINE 08/26 start 10:30:03, from flyDiy/: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLOVER,WEIGHT,CITYHOST,ENGDRAWN,METKIT,NEWPLANE,HINGE,DMGPOD,BRAKEDRAW,MAPBAKE,DMGMEMBERS,DMGSKINGPU,SCENERYED,SPECFIX
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   NIGHTVISIBILITY  PASS       line 04: GATE NIGHTVISIBILITY: PASS
@@ -66,34 +68,34 @@ LINE 07/26 start 10:25:43, from flyDiy/: node tools/run_gates_long.js --no-build
   PLANEFICHE       PASS       line 06: GATE PLANEFICHE: PASS
   SPAWNSEAT        PASS       line 06: GATE SPAWNSEAT: PASS
   WINDRASTER       PASS       line 06: GATE WINDRASTER: PASS
-  AA               RUNNING    (line 07)
-  CLOUDGHOST       RUNNING    (line 07)
-  CABIN            RUNNING    (line 07)
-  QUADWIN          RUNNING    (line 07)
-  STRUTOPT         RUNNING    (line 07)
-  BC7              RUNNING    (line 07)
-  MISSIONPROPS     RUNNING    (line 07)
-  RPM              RUNNING    (line 07)
-  LAWN             RUNNING    (line 07)
-  INTERIORCUT      RUNNING    (line 07)
-  FLOATS           RUNNING    (line 07)
-  SIMWORKER-START  RUNNING    (line 07)
-  STRIPSURF        RUNNING    (line 07)
-  HOUSE            RUNNING    (line 07)
-  HULLOVER         NOT RUN YET (line 08)
-  WEIGHT           NOT RUN YET (line 08)
-  CITYHOST         NOT RUN YET (line 08)
-  ENGDRAWN         NOT RUN YET (line 08)
-  METKIT           NOT RUN YET (line 08)
-  NEWPLANE         NOT RUN YET (line 08)
-  HINGE            NOT RUN YET (line 08)
-  DMGPOD           NOT RUN YET (line 08)
-  BRAKEDRAW        NOT RUN YET (line 08)
-  MAPBAKE          NOT RUN YET (line 08)
-  DMGMEMBERS       NOT RUN YET (line 08)
-  DMGSKINGPU       NOT RUN YET (line 08)
-  SCENERYED        NOT RUN YET (line 08)
-  SPECFIX          NOT RUN YET (line 08)
+  AA               PASS       line 07: GATE AA: PASS
+  CLOUDGHOST       PASS       line 07: GATE CLOUDGHOST: PASS
+  CABIN            PASS       line 07: GATE CABIN: PASS
+  QUADWIN          PASS       line 07: GATE QUADWIN: PASS
+  STRUTOPT         PASS       line 07: GATE STRUTOPT: PASS
+  BC7              PASS       line 07: GATE BC7: PASS
+  MISSIONPROPS     PASS       line 07: GATE MISSIONPROPS: PASS
+  RPM              PASS       line 07: GATE RPM: PASS
+  LAWN             PASS       line 07: GATE LAWN: PASS
+  INTERIORCUT      PASS       line 07: GATE INTERIORCUT: PASS
+  FLOATS           PASS       line 07: GATE FLOATS: PASS
+  SIMWORKER-START  PASS       line 07: GATE SIMWORKER-START: PASS
+  STRIPSURF        PASS       line 07: GATE STRIPSURF: PASS
+  HOUSE            PASS       line 07: GATE HOUSE: PASS
+  HULLOVER         RUNNING    (line 08)
+  WEIGHT           RUNNING    (line 08)
+  CITYHOST         RUNNING    (line 08)
+  ENGDRAWN         RUNNING    (line 08)
+  METKIT           RUNNING    (line 08)
+  NEWPLANE         RUNNING    (line 08)
+  HINGE            RUNNING    (line 08)
+  DMGPOD           RUNNING    (line 08)
+  BRAKEDRAW        RUNNING    (line 08)
+  MAPBAKE          RUNNING    (line 08)
+  DMGMEMBERS       RUNNING    (line 08)
+  DMGSKINGPU       RUNNING    (line 08)
+  SCENERYED        RUNNING    (line 08)
+  SPECFIX          RUNNING    (line 08)
   BIPLANE          NOT RUN YET (line 09)
   COVERGROW        NOT RUN YET (line 09)
   DMGSKIN          NOT RUN YET (line 09)
@@ -148,4 +150,4 @@ LINE 07/26 start 10:25:43, from flyDiy/: node tools/run_gates_long.js --no-build
   OPENORDER        NOT RUN YET (line 24)
   DMGDETERMINISM   NOT RUN YET (line 25)
 
-SO FAR: PASS 42 / FAIL 0 / NO VERDICT 0
+SO FAR: PASS 56 / FAIL 0 / NO VERDICT 0
