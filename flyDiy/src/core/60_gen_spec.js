@@ -3865,7 +3865,7 @@ function genFilletLeft(S, w) {
 }
 const GEN_CAGE_ROW_NEUTRAL = { stBrace: 0, bpWireSec: 0, wgFillet: 0, eng_bmepK: 1, eng_massK: 1, eng_gearRatio: 1, eng_rpmMax: 0, eng_cs: 0, s1Stiff: 1,
                                finRudBelow: 0, bpCabPyAt: 0.4, bpCabPyLen: 0.55, wgTipSkid: 0, wgTipSkidH: 0.1, wgSparCap: 1,
-                               ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, s1Ul: 0, aeroAftOver: 0, instPod: 0, towHook: 0, towLine: 0, canClear: 0,
+                               ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, s1Ul: 0, aeroAftOver: 0, instPod: 0, towHook: 0, towLine: 0, s2LaunchWheel: 0, canClear: 0,
                                brkHold: 0, wgStrutSec: 0, wgJury: 0, certCat: 0, wgBrake: 0, dashHood: 0, rodOn: 1, spinOn: 1, stAllMove: 0, stabUp: 14, stabDn: 4,
                                vtWheels: 0, vtD: 0.2, vtWide: 0, vtFork: 0.03, vtCastor: 0, vtBar: 0, vtBarAt: 0.5 };   // (CAR, 12 Nov: the boom's rod and the spinner's cone, ON by default - every build as it was - absent from every key at 1; GATE STOL found them moving the six validated builds' keys at the TOW-LAUNCH x CAR merge)
                                // (LAZAIR, 24 Nov: the V hung down's tip wheels' rows, off - the vt* keys)
@@ -5708,7 +5708,7 @@ function genSpecMerge(base, over) {
 // THE CHINOOK STOL (the user, 19 Dec: "the tail wheel ... keeps breaking ... the physics build the wrong structure I think"): its tail went
 // from the oleo strut back to the leaf spring, and the merge kept the strut: a rigid steel leg, every spring row unheard. The rest of the
 // rows the join writes only when chosen (tools/_cage_join.js: each `else delete spec.gear.X`) had the same hole
-const GEN_JOIN_GEAR_WHEN_CHOSEN = ['twMode', 'twSwivel', 'brakes', 'twOleo', 'twLeaves', 'vTip', 'retract', 'lever', 'stiffness', 'sink', 'towHook', 'towLineDaN'];
+const GEN_JOIN_GEAR_WHEN_CHOSEN = ['twMode', 'twSwivel', 'brakes', 'twOleo', 'twLeaves', 'vTip', 'retract', 'lever', 'stiffness', 'sink', 'towHook', 'towLineDaN', 'launchWheel'];
 
 // ---- helpers ------------------------------------------------------------
 function genClone(o) {
@@ -6884,6 +6884,9 @@ function clampSpec(spec) {
   if (S.gear.towLineDaN == null && S.cage && +S.cage.towLine > 0) S.gear.towLineDaN = +S.cage.towLine;   // (a spec without the join reads the cage's row, as the hook does)
   if (S.gear.towHook && +S.gear.towLineDaN > 0) S.gear.towLineDaN = Math.max(GEN_RULES.towLine.minDaN, Math.min(GEN_RULES.towLine.maxDaN, Math.round(+S.gear.towLineDaN)));
   else delete S.gear.towLineDaN;
+  // (GLIDERS WS-524: the launch wheel - only under a tricycle's nose skid, the key only when fitted; a design bake reads the cage's row)
+  if (S.gear.launchWheel == null && S.cage && +S.cage.s2LaunchWheel) S.gear.launchWheel = true;
+  if (!(S.gear.launchWheel === true && S.gear.type === 'tricycle' && S.gear.twMode === 'skid')) delete S.gear.launchWheel;
   // (THE CATEGORY, GEN_CATEGORY: the key only off 'normal'; a design bake reads the cage's certCat row, as the tow hook)
   if (S.category == null && S.cage && Math.round(+S.cage.certCat || 0) > 0) S.category = GEN_CATEGORY_KEYS[Math.min(3, Math.round(+S.cage.certCat))];
   if (!GEN_CATEGORY[S.category] || S.category === 'normal') delete S.category;

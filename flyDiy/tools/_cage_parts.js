@@ -1220,7 +1220,7 @@ const CAGE_PARTS = [
              fore: 's2Z', out: 's2X', up: 's2Drop', at: 'station 2' },
     groups: [
       ['station', ['s2On', 's2Z', 's2X', 's2Leg', 's2Drop', 's2AxZ', 's2Root', 's2Brake',
-                   's2Steer', 's2Sink', 's2Nose']],
+                   's2Steer', 's2Sink', 's2Nose', 's2LaunchWheel']],
       ['fairing', ['s2Fair', 's2FairSkirt', 's2FairTail', 's2FairRake',
                    's2FairW', 's2FairNose', 's2FairH', 's2FairStyle', 's2FairKick', 's2LegFair', 's2LegFairTo']],
       ['blade', ['s2_beamAng', 's2_beamW', 's2_beamT', 's2_beamTaper',

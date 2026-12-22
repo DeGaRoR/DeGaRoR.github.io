@@ -2314,6 +2314,8 @@ function genParams(S, fr, strips) {
     // MONOWHEEL: a NOSE SKID (a tricycle's third unit on the skid row, 4) slides on the tail skid's law - the key on a
     // tricycle only then (its nose wheel stays the rudder's, no key, as before)
     ...(S.gear.type === 'tricycle' && S.gear.twMode === 'skid' ? { twMode: 4 } : {}),
+    // GLIDERS (WS-524): the launch wheel under that nose skid (30_solver LW) - the key only when fitted
+    ...(S.gear.type === 'tricycle' && S.gear.twMode === 'skid' && S.gear.launchWheel === true ? { launchWheel: 1 } : {}),
     // RETRACT-1 (RETRACT-STUDY §3.1): the retractable gear - the key only when chosen. `cdA` is the gear's own drag area
     // (genGearCdA, inside fusCdA[0] as on every build: every design-time number - the plaque, the AP's speeds - stays the
     // gear-DOWN aeroplane's), which the solver takes back off as the gear comes up (30_solver gearPos)

@@ -497,7 +497,9 @@ function cageJoinSpec(P, M, T) {
     if (M.mono) spec.gear.mono = true;             // MONOWHEEL: one main on the centreline (no track)
     if (M.mono && +P.s1Ul) spec.gear.ul = true;   // WEIGHT STUDY L6: the ultralight monowheel (GEN_RULES.ulGear)
     if (Math.round(+P.towHook || 0) > 0) spec.gear.towHook = ['nose', 'cg'][Math.min(2, Math.round(+P.towHook)) - 1];   // THE TOW HOOK (GEN_RULES.towHook)
-    if (spec.gear.towHook && +P.towLine > 0) spec.gear.towLineDaN = Math.round(+P.towLine);   // GLIDERS: the glider's own line force (GEN_RULES.towLine)
+    if (spec.gear.towHook && +P.towLine > 0) spec.gear.towLineDaN = Math.round(+P.towLine);
+  // GLIDERS (WS-524): the launch wheel under a nose skid (s2Steer 4) - the key only when fitted
+  if (+P.s2LaunchWheel && Math.round(+P.s2Steer || 0) === 4) spec.gear.launchWheel = true; else delete spec.gear.launchWheel;   // GLIDERS: the glider's own line force (GEN_RULES.towLine)
     // THE CATEGORY (GEN_CATEGORY): the key only off 'normal'
     { const ck = ['normal', 'light', 'sailplane', 'aerobatic'][Math.max(0, Math.min(3, Math.round(+P.certCat || 0)))];
       if (ck !== 'normal') spec.category = ck; else delete spec.category; }

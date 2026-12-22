@@ -3126,6 +3126,7 @@ function makeSim(def, world) {
 
   function reset(drop = 0) {
     PFO.netF = 0; PFO.mErr = 0;
+    LW.on = !!(P_.launchWheel && TWM === 4); LW.air = 0;   // (GLIDERS: the launch wheel fitted again)
     if (TWL) twReset();                              // G3800: the tail contact steered (or pinned) again, centred
     if (WB) HYDRO.wetReset(WB);                     // G1384.3: a fresh aeroplane is dry and whole
     if (_obLive) { _obWay.fill(0); _obLive = false; }   // WS-193: a fresh aeroplane touches nothing
@@ -4132,6 +4133,11 @@ function makeSim(def, world) {
   const TW_ARC = TW_SCOTT.arc;
   // (MONOWHEEL: a NOSE skid flies the skid's law too - twMode 4 on a nose unit; a nose wheel stays the rudder's, 0)
   const TWM = (TW1 >= 0 && (P_.twSteer > 0 || P_.twMode === 4)) ? (P_.twMode || 1) : 0;
+  // GLIDERS (WS-524): THE LAUNCH WHEEL (gear.launchWheel, P_.launchWheel) - a quick-release auxiliary wheel under a NOSE
+  // SKID (the Archaeopteryx's maker: it takes off on its own 'on a hard surface and - by using a quick release auxiliary
+  // wheel - on grass'): while fitted the nose unit ROLLS on the wheel's law; once the aeroplane has been off the ground
+  // LW_AIR s the wheel is gone (left on the strip) and the skid's law is back. Absent: LW.on false, the bytes it was
+  const LW = { on: false, air: 0 }, LW_AIR = 1.0;
   // ROUGH GROUND (SNOW-MUD, 15 Nov - the user: "does a large tundra wheel help on a bumpy road with stones?"): THE TYRE'S
   // ENVELOPE. The ground was read at one point under each node, so a wheel met a stone when its AXLE was over it - a 0.15 m
   // wheel and a 0.36 m tundra wheel took the same step, and no stone cost any wheel speed. On a bumpy strip (world.roughAt:
@@ -4961,7 +4967,7 @@ function makeSim(def, world) {
       }
       const isMain = def.refs.mains.includes(i), isTW = i === TW1 || (TW2 >= 0 && i === TW2);
       const twQ = isTW && i === TW2 ? 1 : 0;   // G3800: which tail contact (a twin boom's two)
-      if (XWK[i] !== 0 || ((isMain || (isTW && TWM !== 4)) && (GR === null || (isTW && RET.fixedTw) || GR.pos > 0.98 || (RSEMI && GR.pos < 0.02)))) {   // (LAZAIR: the V tips' extra wheels roll whatever the gear's travel)   // RETRACT-1: a wheel rolls down and locked (G1: or up on a partial gear); else it scrapes
+      if (XWK[i] !== 0 || ((isMain || (isTW && (TWM !== 4 || LW.on))) && (GR === null || (isTW && RET.fixedTw) || GR.pos > 0.98 || (RSEMI && GR.pos < 0.02)))) {   // (LAZAIR: the V tips' extra wheels roll whatever the gear's travel)   // RETRACT-1: a wheel rolls down and locked (G1: or up on a partial gear); else it scrapes
         // rolling dir = horizontal forward, tailwheel steered by rudder
         let hx = -xAft[0], hz = -xAft[2];
         if (isTW) {
@@ -5202,6 +5208,7 @@ function makeSim(def, world) {
     return subN;
   }
   function step(dtFrame, sub = subN) {
+    if (LW.on) { if (wheelsOnGround() > 0) LW.air = 0; else if ((LW.air += dtFrame) > LW_AIR) { LW.on = false; out.launchWheelOff = simT; } }   // (GLIDERS: the launch wheel left behind)
     // WS-092: A STEP THAT CANNOT STEP SAYS SO. A substep count that is not a positive number (a NaN spring in the rule:
     // the Chinook STOL's strokeless tail oleo) ran zero substeps - nothing moved and nothing told: the same fault as a NaN
     // velocity now (stats().bad, the flight's 'sim-diverged'), the frame still returning as before

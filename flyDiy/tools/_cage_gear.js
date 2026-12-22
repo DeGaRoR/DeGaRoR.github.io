@@ -167,6 +167,11 @@ const station = (i, name) => [name, [
                   { when: P => +P.s1On && !(+P.s1X > 0.01) && Math.round(+P.s1Leg) !== 3 && !GEAR_RETRACTABLE(P), absent: 0 }]] : []),
   ...(i === 2 ? [['s2Nose', 'spring at', 0, 1, 1, ['the tail', 'the nose (a nose skid)'],
                   { when: P => +P.s2On && Math.round(+P.s2Leg) === 3 && !+P.boomTwin }]] : []),
+  // GLIDERS (WS-524): THE LAUNCH WHEEL - a quick-release auxiliary wheel under a NOSE SKID (the third unit on the skid,
+  // s2Steer 4): it rolls for the take-off run and is left on the strip at the lift-off (30_solver LW). The Archaeopteryx's
+  // maker: it takes off on its own 'on a hard surface and - by using a quick release auxiliary wheel - on grass'
+  ...(i === 2 ? [['s2LaunchWheel', 'launch wheel under the nose skid', 0, 1, 1, ['none', 'quick-release'],
+                  { when: P => +P.s2On && Math.round(+P.s2Steer || 0) === 4, absent: 0 }]] : []),
   // G3503 (DC3-BUILD): the half track to 3.2 m, the wheel to 0.65 m and the leg drop to
   // 1.6 m (metres, unscaled: a DC-3's 2.82 m half track and 1.14 m tyres under the nacelles)
   // DC3-EDITABLE: to the big box's 8 m track (4 m), 0.90 m wheel and 1.80 m leg (gear.legDrop's clampBig)
