@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-22T15:29:37Z (UTC)
+- updated: 2026-12-22T15:38:29Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nine64-c attempt 4 (* Pilot), 2 jobs; openfus-touch-m reruns (INSTANTREL, DMGGEAR, CLOUD)
-- last progress: 15:29Z nine64-c: 35/36 jobs done · running WS087 440 s;  [nine64-c ENDED]  openfus-touch-m reruns: ##### RERUN CLOUD alone, --jobs=1, timeo
-- queue: 
+- running job: reruns of cut gates: openfus-touch-m (CLOUD, alone) and nine64-c (RADIALDIV, then TOUR alone)
+- last progress: 15:38Z nine64-c reruns: ##### RERUN RADIALDIV --jobs=1 ; openfus-touch-m reruns: ##### RERUN CLOUD alone, --job
+- queue: empty
 
 ## With helpers / alongside
 - a0-hp3-2 (A0 Assist, LANDING, third cut; 579fb232f, built): its own lane on helper WORKER-7f, cloud session_01RorUqFjAsdcDqrL3Qw17i4, started 09:37Z; out claude/ci-results-a0-hp3-2. SKIPPED-BROWSER (node-only runner, withheld): BETA, LIVERYFRAME (plane_shot.js -> headless Chromium), CLOUDSOFT, TREESHEETS (page_rig.js); more may follow after the helper reads each gate header (page gates -> SKIPPED-BROWSER, fps / wall-clock gates -> SKIPPED-TIMING), named in its summary.txt. All 5 helper sessions are now in use.
