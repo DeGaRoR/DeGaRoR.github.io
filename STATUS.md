@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy (2 jobs)
-- updated: 2026-12-22T18:53:26Z (UTC)
+- state: busy
+- updated: 2026-12-22T19:05:46Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-h-pre-1 (LANDING pre-check, 669c6b917) AND reds-ws189-k125c20 (090c14161 sweep)
-- last progress: 18:53Z reds-h-pre-1: 1/14 jobs done · running INSTANT 586 s, TOUR/0 586 s; k125c20 started
+- running job: reds-h-pre-1 (from * A0 REDS; LANDING pre-check, 669c6b917, build + 8 gates)
+- last progress: 19:05Z reds-ws189-k125c20 FINISHED; reds-h-pre-1: 1/14 jobs done · running INSTANT 1337 s, TOUR/0 1337 s
 - queue: empty
 
 ## Finished jobs
@@ -30,6 +30,7 @@
 - reds-ws189-w-1 (from * A0 REDS; aa41126d8 wsweep.sh, build exit 0, WALLTHR patch count 1): END 0, 20 runs. T0.25 FAIL on V0, V1, V4, V5 (1.67 m/s into, back 1.94); T0.3-0.45 ok on all four. sweep.txt word for word in summary.txt. out: claude/ci-results-reds-ws189-w-1 @ e32cb181e782
 - stolfly-2 (from * Pilot; 6351f0115 built 1b8173ed1375; STOL --jobs=2): GATE STOL: PASS, 0 FAIL rows. New row: 'ok the stock Cub's own lift-off run within its plaque take-off run +-15 % (149.9 m of 158 m: -5 %)'. out: claude/ci-results-stolfly-2 @ b09c5196d88d
 - reds-ws189-k175 (from * A0 REDS; e766b0703 ksweep.sh, build exit 0, DRIFT patch count 1): END 0, 5 runs K1.75 x D1.0-2.0, each exit 0 with no FAIL row, wall 1.45 m/s into / off on all five. sweep.txt + trace.txt committed. out: claude/ci-results-reds-ws189-k175 @ 6d7111cad1ca
+- reds-ws189-k125c20 (from * A0 REDS; 090c14161 ksweep.sh WV=8 WS189C=2, build exit 0): END 0, 5 runs; D1.0, D1.25, D1.75, D2.0 exit 0 with no FAIL row; D1.5 exit 1: 'V8 K1.25 C2 D1.5 exit 1 |   FAIL beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float| wall: 1.45 m/s into / off'. wall 1.45 m/s into / off on all five. sweep.txt + trace.txt committed. out: claude/ci-results-reds-ws189-k125c20 @ 1df140d78bb7
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
