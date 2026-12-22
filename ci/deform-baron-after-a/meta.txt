@@ -1,0 +1,11 @@
+job: deform-baron-after-a
+ref: 2a38a6641954e71f5264f77401a17fd19fa7b80f
+HEAD (checked out, detached): 2a38a6641954e71f5264f77401a17fd19fa7b80f
+origin/master at start: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
+start UTC: 2026-12-22T09:21:38Z
+end UTC: (running)
+nproc: 4
+node: v22.24.0
+command (bash -c, cwd = worktree root):
+  cd flyDiy && node tools/build.js > /dev/null && git fetch -q origin claude/deform-probes-2212 && git show FETCH_HEAD:flyDiy/tools/_deform_probe/twocert.js > tools/_deform_probe_twocert.js && sed -i "s#path.join(__dirname,'..')#path.join(__dirname)#" tools/_deform_probe_twocert.js && node tools/_deform_probe_twocert.js tools/flight_core.js builds/player/baron_2026-12-20.json; echo "### probe exit $?"; git checkout -q -- .
+runner: WORKER-10 (cloud), node only
