@@ -10131,7 +10131,11 @@
     // the outside orbit alike — and the left is for what the aeroplane has
     // to say: a switch in the cockpit, a part's figures outside (session
     // 5). A touch is a touch, as before.
-    if (!inGarage && e.pointerType === 'mouse' && e.button !== 2) return;
+    // DRAG-SAME (the user 22 Dec: "let's have the same behaviour in the garage and in the world about rotating with the
+    // left mouse button, instead of the inverted controls"): the LEFT drag turns the view outside the shed too, as it does
+    // on the stand (the right drag still does, for the hands used to it); the left CLICK keeps the cockpit's switches
+    // (a press that does not travel - the cockpit's own listener below, and HEADCAM's look skips a held control)
+    if (!inGarage && e.pointerType === 'mouse' && e.button !== 0 && e.button !== 2) return;
     if (e.button === 0) downAt = { x: e.clientX, y: e.clientY, t: Date.now() };
     canvas.setPointerCapture(e.pointerId);
     touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -21235,7 +21239,7 @@
         flRow(body, 'head look');
         flPills(body, [{ label: 'mouse free', value: false }, { label: 'mouse turns the head', value: true }],
                 o => o.value === window.HEAD_CAM.locked(), o => window.HEAD_CAM.lock(o.value));
-        flNote(body, 'L toggles it, Escape frees the mouse; a right-drag turns the head either way.');
+        flNote(body, 'L toggles it, Escape frees the mouse; a drag turns the head either way (left or right button, as on the stand).');
       }
       flRange(body, 'field of view', 28, 84, 1, () => cam.fov,
               v => { cam.fov = v; flSave('Cam', cam); flApplyFov(); },
@@ -22175,9 +22179,13 @@
     if (headCamOn()) { e.preventDefault(); e.stopImmediatePropagation(); }
   }, true);
   window.addEventListener('blur', () => headCam.keys.clear());
+  // DRAG-SAME (the user 22 Dec): the LEFT drag turns the head as it turns the stand's orbit (the right drag still does,
+  // 4c); a left press on a cockpit control is the control's: one turned by the hand (a knob, the key, the throttle, the
+  // trim, the flap, the fuel, the gear: CK.grab) holds the head still while it is held, a switch is thrown by a press
+  // let go in place (the cockpit's listener below) - a press that travels is a look, and the switch stays as it was
   $('c').addEventListener('pointerdown', e => {
-    if (!headCamOn() || e.button !== 2) return;         // the RIGHT button turns the head (4c)
-    headCam.drag = { x: e.clientX, y: e.clientY, moved: 0 };
+    if (!headCamOn() || (e.button !== 0 && e.button !== 2) || headCam.drag) return;
+    headCam.drag = { x: e.clientX, y: e.clientY, moved: 0, id: e.pointerId, need: e.button === 2 ? 2 : 1 };
   });
   // G441 (A4): THE LOOK IS A SWITCH, NOT A SIDE EFFECT. The lock used to be
   // asked for at the end of any right-drag that turned the head, and once
@@ -22212,7 +22220,8 @@
   window.addEventListener('pointermove', e => {
     if (!headCamOn()) return;
     if (document.pointerLockElement === $('c')) { headTurn(e.movementX, e.movementY); return; }
-    if (!headCam.drag || !(e.buttons & 2)) return;
+    if (!headCam.drag || !(e.buttons & headCam.drag.need) || e.pointerId !== headCam.drag.id) return;
+    if (CK && CK.grab) { headCam.drag.x = e.clientX; headCam.drag.y = e.clientY; return; }   // DRAG-SAME: a control is held
     headTurn(e.clientX - headCam.drag.x, e.clientY - headCam.drag.y);
     headCam.drag.moved += Math.abs(e.clientX - headCam.drag.x) + Math.abs(e.clientY - headCam.drag.y);
     headCam.drag.x = e.clientX; headCam.drag.y = e.clientY;
@@ -22625,13 +22634,23 @@
     // a knob or the key is TURNED by the mouse's travel after the press
     // (session 4e); a switch is thrown by the click
     if (CK.dragStart && CK.dragStart(hit, e.clientY)) { e.preventDefault(); return; }
-    if (CK.click(hit, e.button)) e.preventDefault();
+    // DRAG-SAME (the user 22 Dec): a switch is thrown when the press is let go IN PLACE - the left drag looks round the
+    // cockpit now, and a look that happens to start on a switch must not throw it. Under pointer lock (the mouse is the
+    // head, the click works what the head looks at) the press throws it at once, as before
+    if (locked) { if (CK.click(hit, e.button)) e.preventDefault(); return; }
+    ckPend = { hit, x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, button: e.button };
+    e.preventDefault();
   });
+  let ckPend = null;                     // DRAG-SAME: the switch pressed, thrown on a release in place
   window.addEventListener('pointermove', e => {
     if (CK && CK.grab && (e.buttons & 1)) CK.dragTo(e.clientY);
+    if (ckPend && e.pointerId === ckPend.id && Math.hypot(e.clientX - ckPend.x, e.clientY - ckPend.y) > 5) ckPend = null;   // a look
   });
   window.addEventListener('pointerup', e => {
     if (CK && CK.grab) CK.dragEnd(e.button);
+    const P = ckPend; ckPend = null;
+    if (P && CK && e.pointerId === P.id && !inGarage && cam.mode === 'cockpit' &&
+        Math.hypot(e.clientX - P.x, e.clientY - P.y) <= 5 && performance.now() - P.t < 800) CK.click(P.hit, P.button);
   });
   $('c').addEventListener('contextmenu', e => {
     if (!inGarage && cam.mode === 'cockpit' && CK) e.preventDefault();
