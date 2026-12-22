@@ -1,5 +1,6 @@
-PARTIAL (card side only; master running) - CARD 9d9311c7: DERIVED FAIL
+DONE - CARD 9d9311c7: DERIVED FAIL / MASTER 28eb5364: DERIVED FAIL
 JOB a0-boathull-d. Verdicts are read only from each shard's own "GATE DERIVED: ..." line (18 shards a side).
+NOTE: on each side the only red is shard 17/18, list:106 Spitfire (WIP), walk "s1X -> 0" DIFFER 3 (AEROSKIN_SURF 0 vs 1), word for word the same on card and master; the comparison finds 82 rows, all with the same status, 0 changed. (In the FAIL-row lists the last three lines tagged [shard 17] are run_gates summary lines after the shards, not shard rows.)
 
 DEPARTURES FROM THE COMMAND AS SENT: two separate git worktrees (card 9d9311c7, master 28eb5364) instead of one checkout switched by git checkout; each side built with node flyDiy/tools/build.js (not committed) and run with node tools/run_gates.js --no-build --verbose --only=DERIVED --jobs=2 (added --no-build because the build had just run, --verbose for the per-check rows); full logs kept as card.log / master.log instead of /tmp/card.txt, /tmp/master.txt; the card first, then master, never at once. No shard re-runs were needed (see per-shard lines).
 
@@ -34,6 +35,129 @@ DEPARTURES FROM THE COMMAND AS SENT: two separate git worktrees (card 9d9311c7, 
     [shard 17] GATE DERIVED: FAIL
     [shard 17] DERIVED   FAIL  1240.7 s  [18 shards]
     [shard 17] BATTERY: FAIL — never deliver red.
+
+===== MASTER : DERIVED FAIL =====
+  shard 0/18: GATE DERIVED: PASS  (968.0 s)
+  shard 1/18: GATE DERIVED: PASS  (865.0 s)
+  shard 2/18: GATE DERIVED: PASS  (890.9 s)
+  shard 3/18: GATE DERIVED: PASS  (721.2 s)
+  shard 4/18: GATE DERIVED: PASS  (849.7 s)
+  shard 5/18: GATE DERIVED: PASS  (709.4 s)
+  shard 6/18: GATE DERIVED: PASS  (1006.5 s)
+  shard 7/18: GATE DERIVED: PASS  (474.7 s)
+  shard 8/18: GATE DERIVED: PASS  (1406.6 s)
+  shard 9/18: GATE DERIVED: PASS  (456.6 s)
+  shard 10/18: GATE DERIVED: PASS  (490.5 s)
+  shard 11/18: GATE DERIVED: PASS  (588.0 s)
+  shard 12/18: GATE DERIVED: PASS  (682.0 s)
+  shard 13/18: GATE DERIVED: PASS  (532.7 s)
+  shard 14/18: GATE DERIVED: PASS  (813.7 s)
+  shard 15/18: GATE DERIVED: PASS  (512.9 s)
+  shard 16/18: GATE DERIVED: PASS  (495.8 s)
+  shard 17/18: GATE DERIVED: FAIL  (857.4 s)
+  FAIL rows, word for word (master):
+    [shard 17]      s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+    [shard 17]        @1 on:  Mesh #  # true # 0 # 0,0,0.745,0,0.15234,0.72926,0 ..@81692: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+    [shard 17]        off: Mesh #  # true # 0 # 0,0,0.745,0,0.15234,0.72926,0 ..@81692: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":1,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+    [shard 17]        @559 on:  Mesh # edWellWing # true # 0 # 0,0,1,0,0.20449,0.9 ..@256: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+    [shard 17]        off: Mesh # edWellWing # true # 0 # 0,0,1,0,0.20449,0.9 ..@256: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":1,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+    [shard 17]        @637 on:  Mesh #  # true # 0 # 0,0,1,0,0.20449,0.97887,0,0,- ..@240: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+    [shard 17]        off: Mesh #  # true # 0 # 0,0,1,0,0.20449,0.97887,0,0,- ..@240: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":1,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+    [shard 17]   FAIL list:106 Spitfire (WIP)
+    [shard 17] GATE DERIVED: FAIL
+    [shard 17] DERIVED   FAIL  1406.6 s  [18 shards]
+    [shard 17] BATTERY: FAIL — never deliver red.
+
+===== COMPARISON BY CHECK NAME (aeroplane rows "list:N name", and their walk rows "plane | the stand" / "plane | <read> -> <value>"; ok = ok/same, FAIL = FAIL/DIFFER) =====
+  SAME STATUS ON BOTH SIDES (82):
+    ok    list:1 Piper Cub
+    ok    list:13 STOL Cub
+    ok    list:107 Chinook STOL | the stand
+    ok    list:107 Chinook STOL | wgSpan -> 23
+    ok    list:107 Chinook STOL | stSpan -> 2.1
+    ok    list:107 Chinook STOL | s1X -> 3.2
+    ok    list:107 Chinook STOL | seatH -> 1.2
+    ok    list:107 Chinook STOL
+    ok    list:2 Jodel D112
+    ok    list:17 ugly bi
+    ok    list:108 Garage Touring Prototype
+    ok    list:8 Chinook | the stand
+    ok    list:8 Chinook | wgSpan -> 24.2
+    ok    list:8 Chinook | stSpan -> 2.1
+    ok    list:8 Chinook | s1X -> 3.2
+    ok    list:8 Chinook | seatH -> 1.2
+    ok    list:8 Chinook
+    ok    list:18 mosquito
+    ok    list:109 PA-28 Cherokee
+    ok    list:9 Stearman-alike
+    ok    list:21 pusherLight
+    ok    list:110 Pipistrel Starter
+    ok    list:10 Tiger Moth-alike
+    ok    list:22 twinBoomFail
+    ok    list:111 Risen | the stand
+    ok    list:111 Risen | s1X -> 0
+    ok    list:111 Risen | s1X -> 2
+    ok    list:111 Risen | s1X -> 3.2
+    ok    list:111 Risen
+    ok    list:11 Camel-alike
+    ok    list:23 B-ITES
+    ok    list:113 Cessna STOL
+    ok    list:12 DC-3-alike | the stand
+    ok    list:12 DC-3-alike | s1X -> 0
+    ok    list:12 DC-3-alike | s1X -> 2
+    ok    list:12 DC-3-alike | s1X -> 3.2
+    ok    list:12 DC-3-alike | wgSpan -> 33.3
+    ok    list:12 DC-3-alike | stSpan -> 2.1
+    ok    list:12 DC-3-alike | seatH -> 1.2
+    ok    list:12 DC-3-alike
+    ok    list:27 Ultralight twin on floats
+    ok    list:25 PA-18 on floats
+    ok    list:24 Pawnee
+    ok    list:41 Super Petrel LS | the stand
+    ok    list:41 Super Petrel LS | s1X -> 0
+    ok    list:41 Super Petrel LS | s1X -> 2
+    ok    list:41 Super Petrel LS | s1X -> 3.2
+    ok    list:41 Super Petrel LS | wgSpan -> 20
+    ok    list:41 Super Petrel LS | stSpan -> 2.1
+    ok    list:41 Super Petrel LS | seatH -> 1.2
+    ok    list:41 Super Petrel LS
+    ok    list:38 sailPlane
+    ok    list:53 Ruckus Solo 103
+    ok    list:85 Archaeopteryx-alike
+    ok    list:54 Ruckus Back-Country
+    ok    list:57 PC-6 Turbo Porter
+    ok    list:47 Carbon Cub SS
+    ok    list:58 PC-6 on Wiplines
+    ok    list:50 Cessna 172
+    ok    list:97 LS4-alike | the stand
+    ok    list:97 LS4-alike | s1X -> 2
+    ok    list:97 LS4-alike | s1X -> 3.2
+    ok    list:97 LS4-alike
+    ok    list:61 Electric trainer
+    ok    list:102 Beaver
+    ok    list:4 Cessna 172 floats (career)
+    ok    list:103 Christen Eagle | the stand
+    ok    list:103 Christen Eagle | wgSpan -> 19.2
+    ok    list:103 Christen Eagle | stSpan -> 2.1
+    ok    list:103 Christen Eagle | s1X -> 3.2
+    ok    list:103 Christen Eagle | seatH -> 1.2
+    ok    list:103 Christen Eagle
+    ok    list:7 Rufus
+    ok    list:104 Lazair
+    ok    list:26 Client Cub
+    ok    list:105 Mini-Max
+    ok    list:6 Twin busher floats 4b
+    ok    list:106 Spitfire (WIP) | the stand
+    FAIL  list:106 Spitfire (WIP) | s1X -> 0
+    ok    list:106 Spitfire (WIP) | s1X -> 2
+    ok    list:106 Spitfire (WIP) | s1X -> 3.2
+    FAIL  list:106 Spitfire (WIP)
+  STATUS CHANGED (0):
+    (none)
+  ONLY ON THE CARD (0):
+    (none)
+  ONLY ON MASTER (0):
+    (none)
 
 ===== CARD tail -40 (the full log is card.log) =====
   2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
@@ -74,5 +198,47 @@ SHARD 17/18: 2 of 42 heavy jobs
 DERIVED   FAIL  1240.7 s  [18 shards]
 total           1240.7 s
 wall            5972.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+===== MASTER tail -40 (the full log is master.log) =====
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 16/18: 2 of 42 heavy jobs
+--- shard 17/18 (857.4 s) ---
+GATE DERIVED [shard 17/18]: 42 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:6 Twin busher floats 4b  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (330 s)
+  1 aeroplanes looked at: 1 call neither (the same code in both modes), 0 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (0 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:6 Twin busher floats 4b: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:106 Spitfire (WIP)  derived reads on: s1X
+     called in one plain build: derived 2, over 0
+     (settled: NOT the same after 6 builds)
+     the stand   objects 779/779  same  (noise 4)  layers that read every row: on [], off []
+     s1X        -> 0        objects 750/750  DIFFER 3  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+       @1 on:  Mesh #  # true # 0 # 0,0,0.745,0,0.15234,0.72926,0 ..@81692: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+       off: Mesh #  # true # 0 # 0,0,0.745,0,0.15234,0.72926,0 ..@81692: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":1,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+       @559 on:  Mesh # edWellWing # true # 0 # 0,0,1,0,0.20449,0.9 ..@256: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+       off: Mesh # edWellWing # true # 0 # 0,0,1,0,0.20449,0.9 ..@256: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":1,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+       @637 on:  Mesh #  # true # 0 # 0,0,1,0,0.20449,0.97887,0,0,- ..@240: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":0,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+       off: Mesh #  # true # 0 # 0,0,1,0,0.20449,0.97887,0,0,- ..@240: |false|2|true|true|false|0|true|0.9|0.26|0|{"AEROSKIN_SURF":1,"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::4096x4096},tCrack:{value:tex::1x1},tGdFw:{value:null},tGdMud:
+     s1X        -> 2        objects 779/779  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 779/779  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (526 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 1 failures; crew runs saved in the ticks: 8
+  FAIL list:106 Spitfire (WIP)
+  2 aeroplanes here: 1 the same in both modes, 1 differ (list:106), 0 without a verdict
+GATE DERIVED: FAIL
+[stderr]
+SHARD 17/18: 2 of 42 heavy jobs
+(exit code 1)
+
+──────── summary ────────
+DERIVED   FAIL  1406.6 s  [18 shards]
+total           1406.6 s
+wall            6909.8 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.

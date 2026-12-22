@@ -8,4 +8,4 @@ Commands (each side, in its own worktree):
   node flyDiy/tools/build.js        (not committed; card -> build 56037ca6f3b0, master -> build 4d970a251712)
   cd flyDiy && node tools/run_gates.js --no-build --verbose --only=DERIVED --jobs=2 > <side>.log 2>&1
 CARD   start 2026-12-22T05:11:58Z  end 2026-12-22T06:51:58Z
-MASTER start 2026-12-22T06:51:58Z  end (running)
+MASTER start 2026-12-22T06:51:58Z  end 2026-12-22T08:47:33Z
