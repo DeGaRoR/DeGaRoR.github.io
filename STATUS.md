@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-22 16:10Z
+# WORKER-2 status, 2026-12-22 16:58Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-hp3-4**, started 10:02Z: a0-hp3-4: line 22/26 in 15:40:43; a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d03758
+- **a0-hp3-4**, started 10:02Z: a0-hp3-4: base for L11 in 16:56:51; a0-hp3-4 (A0 Assist, ordered by A0 Integration): hotfix candidate a0-hp3 (A0 laptop-test release, third cut), ref 579fb232f62113cce0a2ee6207a11171e43aea23 (claude/a0-hp-test-3, BUILT, build ff02daf9c9f2: no build); list a0-hp3-4.txt from claude/a0-hp3-jobs 275d037
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -666,6 +666,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - nine64-b DONE on HELPER-A: claude/ci-results-nine64-b 3c4eb61fe, FAIL: PASS 6 / FAIL 12 / NO VERDICT 1. Red: PILOT, GEN, TAKEOFF, TAXICLEAR (9/67/5/3), LINEUP (3), SLOPE (3), TAILWHEEL (1), FLIGHTQ (1), PROFILE (3), DESTTO, ROUTE, STOL; APSMOOTH NO VERDICT (CUT, also alone). HELPER-A finished both jobs
 - 16:06 check: HELPER-C still in dc3v3-b; HELPER-G reds-full8d-2 line 11/16 (PASS 69 / FAIL 4). a0-hp3-4 here: line 22/26 done 15:40
 - HELPER-A reported a bug in my runners (b1/boatm/n64b/agleg2/lab2/prd*, not hp34/rf8d2): the line that labels the FAIL rows of a gate rerun alone had a nested sed that fails, so a summary.txt may lack the 'FAIL rows of the run alone' block. Verdicts and the rerun logs (L01_rerun_<GATE>.log, pushed) are unaffected. nine64-b: APSMOOTH's alone run was CUT, so no rows are missing. Fixed in the kit (ada034196) for r1.sh (Pilot's red pairs) and the rest; HELPER-C's dc3v3 runs use the old copy, so read their L01_rerun_*.log for any alone-run FAIL rows
+- a0-hp3-4: all 26 lines done at 16:4x, PASS 110 / FAIL 16 / NO VERDICT 0; the 16 red gates now run once on base 8dec759d6 (B06..B16; B09 and B11 pushed by 16:57; B15 holds DMGGEAR, the long one)
+- 16:58 check: HELPER-C still in dc3v3-b (nothing pushed since 12:07); HELPER-G reds-full8d-2 line 14/16 (PASS 70 / FAIL 6)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
