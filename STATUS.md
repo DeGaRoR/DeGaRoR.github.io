@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T10:39:43Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 9.40 10.61 11.69
+- State: ALIVE. Updated: 2026-12-22T11:09:53Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 11.56 11.41 10.71
 
 ## Running now (here)
 Landing lanes first (A0 / ready candidates):
@@ -9,7 +9,6 @@ Landing lanes first (A0 / ready candidates):
     SKIPPED-BROWSER: PRECISE (plane_shot.js -> headless Chromium) - DECLINED, though the job asked to run its browser gates "on your Chromium": this worker is node only. ROLLANIM and SIMWORKER run; their wall-clock rows are flagged.
     SHEETWORKER: I first held it back as a browser gate - WRONG (run_gates gives it no --browser: node, worker_threads). It runs alone right after E1 in the same tree and joins this summary.
 - E2: deform-benchtorn-gates-base master 8dec759d6, 14 gates (SKIPPED-TIMING: DMGCERTCOST; ACCEPT and DMGCERT run, one wall-clock row each flagged) -> claude/ci-results-deform-benchtorn-gates-base
-- I: agleg-dmg (A0, WS-482) ref=165b22a63 (built): _dmg_gear_check --part petrel xw/circ/ops/bracket/rows, branch then master 28eb53644, timeout 1500 s each -> claude/ci-results-agleg-dmg
 
 ## Dropped (as the requesters asked)
 - deform-benchtorn-gates-card (7116863e5): stopped 09:57Z at 0/15, superseded -> its branch says so. deform-benchtorn-gates-card2 (d551ddf01): dropped before it started (Deform 10:1xZ: superseded; the card battery comes later as a new job); no branch.
@@ -51,6 +50,7 @@ Landing lanes first (A0 / ready candidates):
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- agleg-dmg (A0, WS-482) 165b22a63 vs master 28eb53644: Super Petrel xw/circ/ops/bracket/rows, 10 runs exit 0; branch and master results BYTE-IDENTICAL on all 5 parts (no GATE line: raw parts). The gate's petrel key is the fixture superpetrel_V4_1.json (the branch changes V4_2) -> claude/ci-results-agleg-dmg
 - dc3v3-rb (A0) a7ba2a271 [build]: real_check dc3r --quick x2, both exit 0; same figures, NOT byte-identical: beyond clock fields, shape.drawn.points 132457 vs 132456 -> claude/ci-results-dc3v3-rb
 - deform-sheetworker-pair: SHEETWORKER PASS + --selftest PASS (6 planted faults caught) on master 8dec759d6 AND on benchworker-wip 6c3f08a63 (4 PASS) -> claude/ci-results-deform-sheetworker-pair
 - dc3v3-phys (A0) a7ba2a271 [build]: bake 2 of 2 (list_56 HELD 6.02 g; dc3 HELD over yield 13.58 g); MEDIA PASS, REALBAND FAIL (3 rows: dc3r, archaeo, c172v2 moved, build files changed); out/ pushed -> claude/ci-results-dc3v3-phys
