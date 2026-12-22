@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-22T07:27:11Z (UTC)
+- updated: 2026-12-22T07:32:53Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: openfus1-gates-b (* Garage; ref 392d1499e)
-- last progress: 2026-12-22T07:27:11Z checked 6c's a0-boathull-svg + a0-rt-fix-3; told 6d its pl-edit-g2 run is on the obsolete 857849f1e, rerun at 440256c18
+- last progress: 2026-12-22T07:32:53Z 6c declined jobs-g; waiting on 6d's rerun of pl-edit-g2 at 440256c18
 
 ## Queue (in order)
 1. dc3v3-pics (A0 Integration): a7ba2a271 [build]; PLANELISTS,MEDIA,PLANEFICHE (BETA SKIPPED-BROWSER); out claude/ci-results-dc3v3-pics. Starts after openfus1-gates-b.
@@ -38,3 +38,4 @@
 - TIMING FLAG on a0-hp-4: its list held SOILWET (L7), PREMISES (L9), WATERDAMP (L9), SNOWMUDFX (L6), ROCKMAP (L12) and TAKEOFF (L13), which have verdict rows on measured time. They ran there before this was seen. Their verdicts on this cloud box partly measure the machine. a0-hp-4's summary will say so at the end.
 - 06:48Z A0: a0-hp-1..5 obsolete -> a0-hp-4 dropped (partial pushed). Queue in A0's order: openfus1-gates-b, cockpitfix-c1, dc3v3-pics. 'a0-slope / labwater leftovers': no such job has reached this worker (a0-labwater-1 and a0-labwater-cmp are DONE). Send the job text and it joins the queue.
 NOTE 07:26Z: PILOT carries a wall-clock check (test_pilot.js:697, dtq < 40 ms). It is SKIPPED-TIMING in skis2-g1. Its verdict in openfus1-gates-b (PILOT is in that core list) will be flagged as wall-clock-dependent in that summary.
+NOTE 07:32Z: dc3v3-pics + skis2-g1 offered to the idle helper 6c (kit jobs-g, f5fb912); 6c DECLINED, correctly (its brief named only its three jobs). Both stay queued here behind openfus1-gates-b. No helper slot left (5/5 used).
