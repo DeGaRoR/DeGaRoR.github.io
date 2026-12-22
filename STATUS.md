@@ -1,9 +1,11 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-22T17:01:04Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 7.88 7.26 6.33
+- State: ALIVE. Updated: 2026-12-22T17:10:59Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 5.14 5.94 6.11
 
 ## Running now (here)
+- reds-ws189-d-a (* A0 REDS) ref=f7709d8b3: dsweep.sh VS="0 1 5" x DS 1.0..2.0 -> claude/ci-results-reds-ws189-d-a
+- reds-ws189-d-b: NO HELPER (all 5 spawns used) - WORKER-10 runs it ITSELF, side by side, own worktree: VS="2 4" x DS 1.0..2.0 -> claude/ci-results-reds-ws189-d-b
 
 ## Dropped (as the requesters asked)
 - deform-ws189-3 (CARD edcf26ae4 vs master; and its built-files branch, which I would have declined anyway): dropped before it started (Deform: OBSTACLE moved to REDS). Nothing pushed.
