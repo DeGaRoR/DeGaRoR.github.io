@@ -1,21 +1,45 @@
 STATUS: RUNNING
 
-## list1 (RUNNING)
-OBSTACLE PENDING
-DMGTYRE PENDING
-DMGSCAR PENDING
-DMGGEAR PENDING
-DMGNOSE PENDING
-DMGCLUSTERS PENDING
-DMGDAMP PENDING
-DMGMEMBERS PENDING
-DMGFABRIC PENDING
-DMGWRECK PENDING
-DMGINST PENDING
-DMGCERT PENDING
-DMGLOOK PENDING
-PIERS PENDING
-FLOATS PENDING
+## list1
+OBSTACLE FAIL
+      FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+DMGTYRE FAIL
+    FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+    FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+    FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+DMGSCAR FAIL
+      FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+      FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+DMGGEAR FAIL
+      FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+      FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+      FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+      FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+DMGNOSE PASS
+DMGCLUSTERS FAIL
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+      FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.897 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+DMGDAMP FAIL
+    FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+    FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+    FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+    FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+DMGMEMBERS PASS
+DMGFABRIC PASS
+DMGWRECK PASS
+DMGINST PASS
+DMGCERT PASS
+DMGLOOK FAIL
+    FAIL cub trunk-2.5 (8 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 2.26 ms over 7 events (measure 3.8 ms once); stations {"whole":2,"unparted":2,"station":6}
+    FAIL jodel trunk-0 (12 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 4.68 ms over 4 events (measure 2.3 ms once); stations {"whole":16,"unparted":6,"station":4}
+    FAIL metal trunk-2.5 (12 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 2.01 ms over 9 events (measure 0.2 ms once); stations {"whole":10,"unparted":4,"station":13}
+PIERS PASS
+FLOATS PASS
 TAXICLEAR FAIL  [4 shards: FAIL FAIL FAIL PASS]
     FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
       FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
@@ -28,18 +52,21 @@ TAXICLEAR FAIL  [4 shards: FAIL FAIL FAIL PASS]
       FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
       FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
       FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
-AFB0220 PENDING
-SIMWORKER PENDING
+AFB0220 PASS
+SIMWORKER PASS
 TREECRASH FAIL  [3 shards: PASS FAIL FAIL]
       FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
       FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
       FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
-list1 totals: PASS 0, FAIL 2, NO VERDICT 0, PENDING 17
+list1 totals: PASS 10, FAIL 9, NO VERDICT 0
 
 ## list2 (RUNNING)
-DMGSETTLE PENDING
+DMGSETTLE FAIL
+      FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+      FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+      FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
 DMGWALL PENDING
 HITBOX PENDING
 PARKED PENDING
-list2 totals: PASS 0, FAIL 0, NO VERDICT 0, PENDING 4
+list2 totals: PASS 0, FAIL 1, NO VERDICT 0, PENDING 3
 
