@@ -1231,3 +1231,376 @@ BATTERY: PASS
 ######## line-04.log
 ## line 4: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=QUADWIN,PARKING,PROJECTS,BIOME,LAWN,FIN,FLOATKIT,HUB,HULLOVER,CITYHOST,DMGLOOK,GEOPARITY,LIVERY10,BENCHTIME
 ## start 2026-12-22T12:28:39Z
+[run_gates] 0/14 jobs done · running DMGLOOK 30 s
+[run_gates] 1/14 jobs done · running HUB 7 s, BENCHTIME 7 s
+=== HUB ===
+A. THE SPEC
+  ok   A the row writes fuselage.rodHub on a rod (true); none without it
+  ok   A gone on a loft, on twin booms, and when off
+B. THE FRAME
+  ok   B the rod's cluster holds the root bay's 16 spar and cap nodes, its root ring tied to each, nothing degenerate
+  ok   B the socket weighs 1.32 kg (~1.2: the ties weightless)
+  ok   B without the row the rod's cluster is its own (22 nodes)
+C. THE LOAD PATH
+  ok   C the tail post held off the wing alone drops 10 mm with the socket (124 mm through the pod)
+D. THE DRAWING
+  ok   D the rod carried through the wing (rodHubSocket) under its hump with the row, none without
+GATE HUB: PASS
+=== DMGLOOK ===
+PASS cub trunk-0 (9 s, broken 66, 219 event frames, slots 10 max 10) a. off = master: 0 record-events differ
+PASS cub trunk-0 (9 s, broken 66, 219 event frames, slots 10 max 10) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+FAIL cub trunk-0 (9 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 5.27 ms over 26 events (measure 10.3 ms once); stations {"whole":3,"unparted":6,"station":57}
+PASS cub trunk-0 (9 s, broken 66, 219 event frames, slots 10 max 10) d. the pose: 1 slots @82, 10 slots @191, 10 slots @300 - modes {"crack1":4,"stub3":2,"stub1":15}
+PASS cub trunk-2.5 (6 s, broken 10, 219 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS cub trunk-2.5 (6 s, broken 10, 219 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+FAIL cub trunk-2.5 (6 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 6.02 ms over 7 events (measure 2.6 ms once); stations {"whole":2,"unparted":2,"station":6}
+PASS cub trunk-2.5 (6 s, broken 10, 219 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS cub noseover (6 s, broken 18, 299 event frames, slots 1 max 1) a. off = master: 0 record-events differ
+PASS cub noseover (6 s, broken 18, 299 event frames, slots 1 max 1) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS cub noseover (6 s, broken 18, 299 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.06 ms over 7 events (measure 7.7 ms once); stations {"whole":9,"unparted":0,"station":9}
+PASS cub noseover (6 s, broken 18, 299 event frames, slots 1 max 1) d. the pose: 1 slots @78, 1 slots @219, 1 slots @360 - modes {"stub1":3}
+PASS cub taxi (3 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+PASS jodel trunk-0 (9 s, broken 26, 222 event frames, slots 1 max 1) a. off = master: 0 record-events differ
+PASS jodel trunk-0 (9 s, broken 26, 222 event frames, slots 1 max 1) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS jodel trunk-0 (9 s, broken 26, 222 event frames, slots 1 max 1) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.71 ms over 4 events (measure 1.4 ms once); stations {"whole":16,"unparted":6,"station":4}
+PASS jodel trunk-0 (9 s, broken 26, 222 event frames, slots 1 max 1) d. the pose: 1 slots @81, 1 slots @191, 1 slots @300 - modes {"stub3":3}
+PASS jodel trunk-2.5 (7 s, broken 17, 219 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS jodel trunk-2.5 (7 s, broken 17, 219 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS jodel trunk-2.5 (7 s, broken 17, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.19 ms over 2 events (measure 0.6 ms once); stations {"whole":16,"unparted":0,"station":1}
+PASS jodel trunk-2.5 (7 s, broken 17, 219 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS jodel noseover (8 s, broken 5, 301 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS jodel noseover (8 s, broken 5, 301 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS jodel noseover (8 s, broken 5, 301 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.17 ms over 1 events (measure 0.5 ms once); stations {"whole":4,"unparted":0,"station":1}
+PASS jodel noseover (8 s, broken 5, 301 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS jodel taxi (5 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+PASS metal trunk-0 (13 s, broken 91, 223 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS metal trunk-0 (13 s, broken 91, 223 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS metal trunk-0 (13 s, broken 91, 223 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.79 ms over 19 events (measure 0.5 ms once); stations {"whole":34,"unparted":18,"station":39}
+PASS metal trunk-0 (13 s, broken 91, 223 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS metal trunk-2.5 (8 s, broken 27, 220 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS metal trunk-2.5 (8 s, broken 27, 220 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+FAIL metal trunk-2.5 (8 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 8.31 ms over 9 events (measure 0.1 ms once); stations {"whole":10,"unparted":4,"station":13}
+PASS metal trunk-2.5 (8 s, broken 27, 220 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS metal noseover (9 s, broken 11, 305 event frames, slots 0 max 0) a. off = master: 0 record-events differ
+PASS metal noseover (9 s, broken 11, 305 event frames, slots 0 max 0) b. the parting rule: own triangles cut on released members 0 (today 0), on unparted kinks 0 (today 0)
+PASS metal noseover (9 s, broken 11, 305 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 0.05 ms over 2 events (measure 0.3 ms once); stations {"whole":9,"unparted":0,"station":2}
+PASS metal noseover (9 s, broken 11, 305 event frames, slots 0 max 0) d. the pose:  - modes {}
+PASS metal taxi (6 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+(53 s)
+GATE DMGLOOK: FAIL
+(exit code 1)
+[run_gates] 3/14 jobs done · running BENCHTIME 37 s, GEOPARITY 1 s
+[run_gates] 6/14 jobs done · running GEOPARITY 31 s, LAWN 10 s
+[run_gates] 9/14 jobs done · running LAWN 40 s, FLOATKIT 5 s
+=== LAWN ===
+GATE LAWN
+  ok   0 the default: the lawn ON, D (10 cm, 300 / m2 to 20 m: the user 17 Nov "d is best looking"), the tall band 40 cm  ({"on":true,"dens":300,"cutH":0.1,"reach":20,"tallH":0.4})
+  ok   1a the lawn plants grass_plates alone  ({"grass_plates":747464})
+  info the lawn's cells: 194 built, mean 2.0 ms, the slowest 10.5 ms (dens 300, cell 4 m, node)
+  ok   1b none on the wild meadow, none on the runway's kill past its 1 m ramp  (wild 0, kill 0)
+  ok   1c the pavement's edge: the last metre before the kill thins (bilinear, never the nearest node)  (10765 vs 33600 in the next metre)
+  ok   2a the fully mown strip holds dens cards / m2 (dens 300)  (300.0 / m2 over 1980 m2)
+  ok   2b the band's soft edge is thinner (cut 0.25-0.75)  (146.4 / m2)
+  ok   3a the lawn stands at cutH (0.1 m), no 30 cm floor  (mean 0.102 m over 653958)
+  ok   4a with the lawn on, no reed tuft on the fully cut ground  (0)
+  ok   4b the wild meadow's tufts are the same point for point, lawn on or off  (78212 vs 78212)
+  ok   5 the lawn off: no tuft and no card on the cut ground by default; with mownK 0.1 the field's tufts are there, the wild meadow the same  (0 tufts, 0 cards; mownK 0.1: 4101 tufts)
+  ok   7 lawnAt: dens on the mown strip, 0 on the wild and the kill  ({"mown":300,"wild":0,"kill":0})
+  ok   3b the tall band beside a soft strip stays the field's tufts (tallCards 0: 40 cm cards read as dark blocks, 17 Nov)  (0 cards in the band, 37342 tufts)
+  ok   3b2 tallCards 1: cards at tallH (0.4 m) and no tuft there  (0.418)
+  ok   3c a grass strip's surface stands at stripH (0.06 m) with stripDens 1  (0.061)
+  ok   3d WS-119 a grass strip's running surface grows nothing by default (stripDens 0, lawn and field; the lawn on or off) - with stripDens 1 its cards as before  (0 plants on the surface by default, 604801 cards with stripDens 1)
+  ok   6 the tiers nest: every card a far tier keeps, the whole stream keeps  (623011 of 747464)
+  ok   9 no card in drawn water across the mown strip (the dry metres either side keep theirs)  (wet 0, dry 54000)
+  ok   8 off (the GRAPHICS row): no card  (0)
+  ok   10a auto: dense on ultra, off on every other preset (the user 8-9 Dec: an advanced option; ultra takes it)
+  ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
+  ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
+  ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, 7.85 ms (the near grass 1.93, the lawn 5.93))
+  ok   11b a second event of the crash adds its marks; nothing already standing is planted again  (160 more tufts cut)
+  ok   11c grass planted after the crash leaves the torn ground bare
+  ok   11d the reset gives back the same grass  (169538 and 747464)
+  ok   11e the page cuts the plants, the near grass and the lawn at a crash, and gives all three back on reset
+GATE LAWN: PASS
+=== LIVERY10 ===
+livery 10: 28 checks and 13 mutants, 0 failed
+GATE LIVERY10: PASS
+=== QUADWIN ===
+ok     1 FOLLOW plain: the unplaced quad is its rectangle  [outlines 0.00 mm apart (cage units)]
+  ok     1 FOLLOW plain: cut watertight  [2 loops, over-shared 0]
+  ok     1 FOLLOW trapezoid: the unplaced quad is its rectangle  [outlines 0.00 mm apart (cage units)]
+  ok     1 FOLLOW trapezoid: cut watertight  [2 loops, over-shared 0]
+  ok     1 FOLLOW parallelogram: the unplaced quad is its rectangle  [outlines 0.00 mm apart (cage units)]
+  ok     1 FOLLOW parallelogram: cut watertight  [2 loops, over-shared 0]
+  ok     1 FOLLOW four radii: the unplaced quad is its rectangle  [outlines 0.00 mm apart (cage units)]
+  ok     1 FOLLOW four radii: cut watertight  [2 loops, over-shared 0]
+  ok     2 the Cub's rear window is a quad, not refused
+  ok     2 the Cub's quad cuts watertight, one loop a flank  [2 loops, pane edges 140 = loop points 140, over-shared 0]
+  ok     2 the starboard loop
+  ok     2 stbd corner Q1 lands where it was put (r 0.010)  [arc 5.1 mm from the corner, wants 5.3 mm (cage units)]
+  ok     2 stbd corner Q2 lands where it was put (r 0.190)  [arc 62.3 mm from the corner, wants 61.0 mm (cage units)]
+  ok     2 stbd corner Q3 lands where it was put (r 0.190)  [arc 80.9 mm from the corner, wants 80.1 mm (cage units)]
+  ok     2 stbd corner Q4 lands where it was put (r 0.010)  [arc 4.3 mm from the corner, wants 4.1 mm (cage units)]
+  ok     2 stbd: no loop point outside the asked quad  [0 outside]
+  ok     2 the port loop
+  ok     2 port corner Q1 lands where it was put (r 0.010)  [arc 5.1 mm from the corner, wants 5.3 mm (cage units)]
+  ok     2 port corner Q2 lands where it was put (r 0.190)  [arc 62.3 mm from the corner, wants 61.0 mm (cage units)]
+  ok     2 port corner Q3 lands where it was put (r 0.190)  [arc 80.9 mm from the corner, wants 80.1 mm (cage units)]
+  ok     2 port corner Q4 lands where it was put (r 0.010)  [arc 4.3 mm from the corner, wants 4.1 mm (cage units)]
+  ok     2 port: no loop point outside the asked quad  [0 outside]
+  ok     3 FORE PART the fore edge stands on the old window's  [31 loop points, worst 0.34 mm (cage units)]
+  ok     3 FORE PART the top edge follows the old window's wing line  [31 loop points, worst 1.76 mm (cage units)]
+  ok     4 REFUSAL a concave quad is refused, with its reason  [quad: corner Q2 folds in (not convex) - not cut, the knife cuts convex outlines]
+  ok     4 REFUSAL the concave quad is not cut, the row-2 window is, the sheet watertight  [2 loops, over-shared 0]
+  ok     4 REFUSAL a crossed quad is refused, with its reason  [quad: two edges cross (a bow-tie) - not cut, the knife cuts convex outlines]
+  ok     4 REFUSAL the crossed quad is not cut, the row-2 window is, the sheet watertight  [2 loops, over-shared 0]
+  ok     5 SAVE a build with no quad (the Cub) saves no corner row  []
+  ok     5 SAVE the quad's corners save and load back exact  [8 rows]
+30 checks
+GATE QUADWIN: PASS
+=== FIN ===
+ref 29 v / 18 q · gen 29 v / 18 q
+vertex maxDev 0.00e+0 (in file order)
+faces matched, materials 100%
+
+cub ref 23 v / 14 q · gen 23 v / 14 q
+cub vertex maxDev 4.25e-7 (NN), faces + materials matched
+template keel(zH1) -0.063774 -> offKeel measured 0.020407 / fiche 0.020407
+  sketch root A sits -0.4 mm off the template deck (absorbed by deck mode)
+  sketch root B sits 15.2 mm off the template deck (absorbed by deck mode)
+  sketch root C sits 9.0 mm off the template deck (absorbed by deck mode)
+  deck mode dorsal 0 keel 0: boundary strayed 3.72 mm from the skin in-body, projected to 0 (7/13 verts)
+  deck mode dorsal 0 keel 1: boundary strayed 2.15 mm from the skin in-body, projected to 0 (6/13 verts)
+  deck mode dorsal 1 keel 0: boundary strayed 3.72 mm from the skin in-body, projected to 0 (15/21 verts)
+  deck mode dorsal 1 keel 1: boundary strayed 0.39 mm from the skin in-body, projected to 0 (14/21 verts)
+health: 96 cases (dorsal x root x keel x crease x corners+rows x horn x deck), L2 each
+root economy: cage 29v/18q -> 23v/13q · single-creased root within 19.9 mm (surface, L2) of the guard pair
+corner sharpness: weight 3 pins the tip to 0.0e+0, weight 0 eases it 78 mm
+root freedoms: front column moves, keel-off baseY lifts the strand TE end 0.300
+rebase: template cap dz -1.0e-6, short-body TE lands at -3.360624
+cut cub mode 1: hinge z -4.1654 row y 1.4679 · fin 64 q / rudder 80 q · slot loss 0.0458
+cut cub mode 2: hinge z -4.1654 row y 1.4679 · fin 48 q / rudder 112 q · slot loss 0.0427
+solid cub mode 0: 706 v / 704 q · |x|max 0.060 · aft 0.017 · rim faces 508
+solid cub mode 2: 708 v / 704 q · |x|max 0.060 · aft 0.017 · rim faces 408
+edge sections: 4 -> 64 rim faces, 8 -> 128
+forced volume flip: 96 rim faces, 0 inverted, 0 out of register
+stab cant 0.6 rad: rotation residue 2.22e-16, cant 0 identical
+stab (cub defaults, hinge cut): 580 v / 576 q per side · mirrored, closed, root at x 0.05
+measure (sketch, L2): area 3.2801 proper 2.8115 dorsal 0.2800 keel 0.1886 · span 2.039 chord mean 1.379 root 0.369 box 3.978 · rudder 29.4 % (hinge) 44.1 % (horn)
+measure (cub stab panel, L2): area 1.8567 span 1.427 chord mean 1.301 root 0.376 · elevator 41.5 %
+macro tier: identity exact, height/chord/tip/sweep/hinge do what they say, 30 range ends, none clamped on the sketch, 1 named on the Cub
+straight fin: LE dev 4.3e-7, top dev 2.7e-3, 24 keys
+measure: tail_measure_2026-09-07_boot.json (dev.html boot build 2026-09-07 (the page as it opened; hinge cuts, stab on the keel), L2) reproduced headless, worst 0.0e+0 at -
+measure: tail_measure_2026-09-07_horn.json (dev.html 2026-09-07, horn balance on fin and stab (finCut 2, stCut 2), T-tail seat (stMount 2), L2) reproduced headless, worst 0.0e+0 at -
+§9: rod root on the saddle plate (6 verts, lift 10.5 mm), loft root on the skin (14 verts)
+§10: folds counted in 10 sheets (jodel fin 224, jodel stab 192, cub fin 224, cub stab 192, cessna fin 288, cessna stab 192, cessna floats fin 288, cessna floats stab 192, twin fin 192, twin stab 192 faces)
+GATE FIN: PASS
+=== GEOPARITY ===
+GEOPARITY - every flown strip against the drawn sheet at its station
+  tolerance: mean |dx| 0.05 m (fin 0.05), mean |dh| 0.03 m, worst |dx| 0.15 m, worst |dh| 0.05 m
+  ok     cub: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.046/+0.157
+  ok     cub: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.020/+0.000 worst -0.055/+0.000 chord +0.184
+  ok     jodel: the surfaces - fin 1.03 m2 (rudder 0.53), stab 2.21 m2 (elevator 0.43): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.014/-0.011 stab +0.026/+0.000 fin +0.002/+0.139
+  ok     jodel: wing mean +0.015/-0.000 worst +0.061/+0.002 chord +0.012 | stab mean +0.020/+0.000 worst +0.026/+0.000 chord -0.113 | fin mean -0.009/+0.000 worst -0.028/+0.000 chord +0.128
+           cessna fin position: retired 8 Dec (the dorsal strip, WS-238)
+  ok     cessna: the surfaces - fin 1.49 m2 (rudder 0.45), stab 3.18 m2 (elevator 0.47): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.015/-0.008 stab +0.018/-0.000 fin +0.299/+0.160
+  ok     cessna: wing mean +0.016/-0.001 worst +0.049/-0.001 chord +0.017 | stab mean +0.001/-0.000 worst +0.060/-0.000 chord -0.198 | fin mean +0.059/+0.000 worst +0.192/+0.000 chord -0.326
+  ok     floats: the surfaces - fin 1.55 m2 (rudder 0.55), stab 2.65 m2 (elevator 0.27): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.030/+0.007 stab +0.026/+0.000 fin +0.174/+0.232
+  ok     floats: wing mean +0.031/-0.003 worst +0.075/-0.005 chord +0.015 | stab mean -0.006/+0.000 worst -0.086/+0.000 chord -0.192 | fin mean -0.034/+0.000 worst -0.074/+0.000 chord +0.274
+  ok     twinFloats: the surfaces - fin 1.71 m2 (rudder 0.48), stab 3.33 m2 (elevator 0.45): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.002/-0.001 stab +0.041/-0.000 fin +0.034/+0.091
+  ok     twinFloats: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.008 | stab mean +0.041/-0.000 worst +0.124/-0.000 chord -0.154 | fin mean +0.011/+0.000 worst +0.042/+0.000 chord -0.167
+  ok     mosquito2: the surfaces - fin 0.93 m2 (rudder 0.58), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.003/-0.001 stab +0.066/+0.000 fin -0.042/+0.111
+  ok     mosquito2: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.011 | stab mean +0.015/+0.000 worst +0.135/+0.000 chord -0.350 | fin mean -0.005/+0.000 worst -0.051/+0.000 chord +0.158
+  ok     mosquito3: the surfaces - fin 1.43 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.054/+0.124
+  ok     mosquito3: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.003/+0.000 worst -0.058/+0.000 chord -0.173
+  ok     cub boom +0.8: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.045/+0.158
+  ok     cub boom +0.8: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.021/+0.000 worst -0.055/+0.000 chord +0.186
+  ok     cub boom -0.6: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.048/+0.157
+  ok     cub boom -0.6: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.020/+0.000 worst -0.055/+0.000 chord +0.183
+  ok     cub fin swept 25: the surfaces - fin 0.99 m2 (rudder 0.60), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin +0.011/+0.156
+  ok     cub fin swept 25: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.021/+0.000 worst -0.057/+0.000 chord +0.189
+  ok     cub turtledeck: the surfaces - fin 0.94 m2 (rudder 0.58), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.007/+0.002 stab +0.066/+0.000 fin -0.044/+0.111
+  ok     cub turtledeck: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/+0.000 worst +0.134/+0.000 chord -0.350 | fin mean -0.006/+0.000 worst -0.051/+0.000 chord +0.160
+  ok     mosquito boom 3.6: the surfaces - fin 1.44 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.064/+0.123
+  ok     mosquito boom 3.6: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean +0.001/+0.000 worst +0.059/+0.000 chord -0.197
+  ok     mosquito boom 6.0: the surfaces - fin 1.42 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.055/+0.127
+  ok     mosquito boom 6.0: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.005/+0.000 worst -0.059/+0.000 chord +0.168
+  ok     jodel fin upright: the surfaces - fin 1.03 m2 (rudder 0.53), stab 2.21 m2 (elevator 0.43): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.014/-0.011 stab +0.026/+0.000 fin +0.002/+0.139
+  ok     jodel fin upright: wing mean +0.015/-0.000 worst +0.061/+0.002 chord +0.012 | stab mean +0.020/+0.000 worst +0.026/+0.000 chord -0.113 | fin mean -0.009/+0.000 worst -0.028/+0.000 chord +0.128
+           join errors: prop: through the wing (24 of 288 points) / prop: through the wing (24 of 288 points)
+  ok     twin rod inclined: the surfaces - fin 1.74 m2 (rudder 0.48), stab 3.33 m2 (elevator 0.45): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.002/-0.001 stab +0.041/+0.002 fin +0.036/+0.082
+  ok     twin rod inclined: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.008 | stab mean +0.041/+0.002 worst +0.124/+0.002 chord -0.154 | fin mean +0.010/+0.000 worst +0.041/+0.000 chord -0.213
+SELF-TEST
+  ok     cub, fin moved 0.5 m aft after the join: the doctored build goes RED (fin mean dx +0.480; fin worst dx +0.515)
+  ok     cub, stab raised 0.15 m after the join: the doctored build goes RED (stab mean dh +0.175; stab worst dh +0.175)
+
+GEOPARITY: 32/32 ok
+GATE GEOPARITY: PASS
+=== FLOATKIT ===
+CLASS
+  ok     'climb' is master's fm 0.530 (G3443 reverted)
+  ok     'seaplane' is its own class, fm 0.630 (FM 0.50)
+  ok     'auto' never picks 'seaplane' (GEN_PROP_AUTO_ORDER: 'climb', 'standard', 'cruise')
+  ok     GEN_SEAPLANE_PROPS['Wipline 2350'] = McCauley 1A200/WFA8243 (82 x 43 in)
+KIT
+  ok     the float layer publishes its kit and its card (CAGE_FLOAT_KIT / _CARD)
+  ok     the first look records and fires nothing
+  ok     floats on, no catalogue model: the propeller unchanged (floats, D 1.905)
+  ok     the 2100 (no certified propeller listed): unchanged
+  ok     the 2350: the McCauley fitted (D 2.083, 2 blades, material 2, pitch seaplane)
+  ok     the old propeller kept in the cage (1.905 m, 2, alu, standard)
+  ok     a builder's change after the fit is not fought
+  ok     a model with no row: the old propeller back exactly (D 1.905, pitch standard)
+  ok     the floats off: the old propeller back (D 1.905, pitch standard)
+  ok     A LOAD NEVER REFITS: a saved 2350 floatplane opened keeps its propeller
+CARD
+  ok     the card names the propeller and the one it replaces
+  ok     the ventral fin, the water rudders, the weight (+138 kg) and the gross (1,157 kg)
+  ok     OK and undo, shown
+  ok     undo puts the floats off and rebuilds
+FLOWN
+  ok     joined as the game loads it: prop D 2.083, 2 blades, alu, seaplane
+  ok     the 82 x 43 pulls 3081 N standing (FM 0.50 on 118 kW: ~3,075)
+  ok     the land 172 flies its own propeller: 1.905 m, standard, 2198 N
+
+FLOATKIT: 21/21 ok
+GATE FLOATKIT: PASS
+=== BENCHTIME ===
+EVERY TEST IS COMPUTED
+  ok     no watched (live) test on the bench
+  ok     the crosswind ladder is gone (its number is the design check's rudder row)
+  ok     USER 6 Dec: one bench check, two stickers - the bench check is the one quick row (the wing solved, the hydroplane run on floats); the four retired rows are its lines
+  ok     the only flown row is the test flight (awarded by the first arrival)
+NOTHING FREEZES THE PAGE
+  ok     a computed row waits for the sheet off the page (api.shakeReady) and shows no freeze card
+  ok     app.js shakeReady asks the sheet thread (the stand's lane, joined) unless the sheet is known
+  ok     the bench api carries shakeReady
+  ok     the wing loading is computed on the worker (loadq)
+  ok     the hydroplane runs in 60 ms slices, the page answering between
+  ok     the cursor spins (body.benchWorking) and so does the computing row
+AS FAST AS THE BENCH CHECK
+  ok     cub_2026-09-20_corrected: the bench check in 2953 ms (<= 6000)
+  ok     cub_2026-09-20_corrected: the density altitude in 101 ms (<= 1000)
+  ok     cub_2026-09-20_corrected: the wing loading, computed, in 2227 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  ok     jodel_2026-09-20_corrected: the bench check in 4073 ms (<= 6000)
+  ok     jodel_2026-09-20_corrected: the density altitude in 89 ms (<= 1000)
+  ok     jodel_2026-09-20_corrected: the wing loading, computed, in 6025 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  ok     cessna172r_2026-11-08: the bench check in 4883 ms (<= 6000)
+  ok     cessna172r_2026-11-08: the density altitude in 34 ms (<= 1000)
+  ok     cessna172r_2026-11-08: the wing loading, computed, in 6887 ms (480 frames; verdict HELD — over yield; <= 8000 and <= 2 bench checks)
+  ok     rufus_2026-10-18_certified: the bench check in 2897 ms (<= 6000)
+  ok     rufus_2026-10-18_certified: the density altitude in 100 ms (<= 1000)
+  ok     rufus_2026-10-18_certified: the wing loading, computed, in 2752 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+  ok     pa18_floats_2026-10-23: the bench check in 3957 ms (<= 6000)
+  ok     pa18_floats_2026-10-23: the density altitude in 16 ms (<= 1000)
+  ok     pa18_floats_2026-10-23: the wing loading, computed, in 3053 ms (480 frames; verdict HELD; <= 8000 and <= 2 bench checks)
+25 checks, 0 failed
+GATE BENCHTIME: PASS
+=== PARKING ===
+ok   1 an area with parking fills with park spots  (3 of 12)
+  ok   1 the area's spots come first, before any apron or row spot
+  ok   1 every park spot's four corners inside the area
+  ok   2 parking.max caps the area (2), the field's max the list
+  ok   3 the same area without parking: no park spot
+  ok   4 a circle area (24-gon, r 20 m) fills, every corner inside the circle  (1)
+  ok   5 27_premises carries `parking` onto the paved polygon
+  ok   5 fleetField takes a parking area as its own
+  ok   5 the cook (paveOf) hands parking on to fleetSpots
+  ok   5 the editor's draw section has the parking row
+  ok   6 applyRoute starts from the chain (a tie-down spot still first)
+  ok   6 the front when it is free
+  ok   6 else the first free cooked spot, the parking areas first (hdg = -ry)
+  ok   6 else the line-up; the page says which (FLYDIY_START_WHY)
+GATE PARKING: PASS
+[run_gates] 13/14 jobs done · running CITYHOST 21 s
+=== CITYHOST ===
+A the ring: 3000 items, 4000 frames, 1520 rebuilds, 99 items looked at a rebuild
+  the world: 33 archetypes, 496 kit table records; the cities: the fixture (13 cells, 496 kit rows, 992 props, 1101 KB raw, 5.88 x 20.66 km); the pack metlakatla v2 (13 cells, 439 kit rows, 3760 props, 1455 KB raw, 3.05 x 1.32 km) (0.9 s)
+  B the kit ring: 7380 frames; the full walk visits 496 houses a frame, the ring 0 from 4 km
+  C the census [the fixture]: 27 Object3Ds for 496 kit rows and 992 props in 13 cells (bound 86); far draws 13, far triangles 4960; built in 478 ms
+  D the visits [the fixture]: 682 far frames, 0 rows / props and 0 cells visited
+  F the switch [the fixture]: 7380 frames, 84 cell switches, up to 10 near cells and 17685 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the fixture]: toward 291 of 514 props, 11202 of 14422 lots, away 102 of 514 props, 4214 of 14422 lots, away, low 13 of 514 props, 4214 of 14422 lots, toward, low 16 of 514 props, 11594 of 14422 lots, toward again 291 of 514 props, 11594 of 14422 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the fixture]: 27650 rows (26705 fence pieces, 91 old stretches, 854 worn grounds), 8 instanced meshes, up to 17246 rows drawn near (lotFar 400 m), 0 far
+  C the census [the pack metlakatla v2]: 149 Object3Ds for 439 kit rows and 3760 props in 13 cells (bound 378); far draws 13, far triangles 6424; built in 551 ms
+  D the visits [the pack metlakatla v2]: 1489 far frames, 0 rows / props and 0 cells visited
+  F the switch [the pack metlakatla v2]: 5098 frames, 96 cell switches, up to 13 near cells and 33210 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the pack metlakatla v2]: toward 1635 of 2756 props, 22456 of 28061 lots, away 476 of 2756 props, 11042 of 28061 lots, away, low 69 of 2756 props, 11042 of 28061 lots, toward, low 66 of 2756 props, 23297 of 28061 lots, toward again 1635 of 2756 props, 23297 of 28061 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the pack metlakatla v2]: 36032 rows (29498 fence pieces, 2031 old stretches, 4503 worn grounds), 27 instanced meshes, up to 32771 rows drawn near (lotFar 400 m), 0 far
+  E allocation, bytes a tick over 20 000 ticks: the fixture far 0.11 / near 0.08, the pack metlakatla v2 far 0.12 / near 0.08; kit ring far 0.08, ring idle 0.08
+  101 checks (14.9 s)
+GATE CITYHOST: PASS
+=== HULLOVER ===
+PASS the new rule is the page's own
+PASS dry land in a lake's box, the pilot's seat, level and nose up: the old rule draws the aeroplane again every frame, the new one does not
+PASS and from the chase view, the weight at 0
+PASS wherever the water shows the aeroplane it is drawn: 3157 of 40000 random scenes, 0 lost
+PASS drawn, it is the old rule's picture: the same camera, rectangle and weight (11902 scenes)
+PASS no drawn water: never (0 of 6630); in all 28815 draws under the old rule, 11902 now
+PASS the eye 30 m over a lake looking down, the aeroplane behind and above: in the picture in 1 of 3 pitches, drawn there with the old rule's camera
+PASS the aeroplane and its mirror image wholly behind the eye: the whole frame under the old rule, nothing now
+PASS a floatplane at the shore, the CG over land and the nose over water: drawn
+PASS the page hands the drawn water over (?hullover=0: as before)
+GATE HULLOVER: PASS
+=== PROJECTS ===
+ok   1 a pack with two projects validates  ()
+  ok   1 a step naming no mission, a project naming no project: refused  (project A step safe names no mission nope; project B names no project Z)
+  ok   2 the pack in use: its 3 missions installed  (3)
+  ok   2 at the start: only project A's first step is offered  (pa.m1)
+  ok   3 step 1's missions done: its works start (1 000 charged), the step not done yet, nothing new offered  ([{"k":"works","project":"A","step":"safe","ready":172900,"cost":1000}] wallet 49000)
+  ok   3 a day and a half later: the works still running
+  ok   3 the works done (2 days): the step done, the site at state 1, step 2's mission offered  (pa.m2)
+  ok   3 the last step done: project A done, the site at state 2, the metal shop granted, B opened  ([{"k":"site","id":"HOME.2","state":2,"project":"A"},{"k":"step","project":"A","step":"roof"},{"k":"gives","what":"metal","from":"A"},{"k":"projectDone","project":"A","abilities":["metal"],"projects":["B"],"missions":[],"clients":[]}])
+  ok   3 project B (requires A): its first step offered now  (pb.m1)
+  ok   3 a tick with nothing new changes nothing
+  ok   4 the install marks the steps' missions; careerNeedsOk reads them
+  ok   5 the page ticks the pack projects at a flight end (the career day), their lines on the arrival card
+GATE PROJECTS: PASS
+=== BIOME ===
+surface %: GRASS=14.5 FF=20.2 WATER=53.7 ROCK=9.5 SCREE=0.9 SAND=1.1
+species mix: 2463,4718,8380,7359,1766 (10%,19%,34%,30%,7%)
+clustering: 4296 close pairs, 44% same-species
+riparian: 2602/1003 near vs 1054/2012 grass band — ratio 4.95
+surface perf: 3.2 us/call, checksum 295245
+biome: 24686 trees | 11 checks, 0 failed
+GATE BIOME: PASS
+
+──────── summary ────────
+HUB       PASS    31.3 s
+DMGLOOK   FAIL    53.1 s
+LAWN      PASS    40.9 s
+LIVERY10  PASS     4.8 s
+QUADWIN   PASS     1.2 s
+FIN       PASS    15.5 s
+GEOPARITY PASS    39.5 s
+FLOATKIT  PASS    27.5 s
+BENCHTIME PASS    55.9 s
+PARKING   PASS     7.3 s
+CITYHOST  PASS    25.0 s
+HULLOVER  PASS     1.0 s
+PROJECTS  PASS     0.4 s
+BIOME     PASS     4.7 s
+total            308.1 s
+wall             183.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+## exit 1
+## end 2026-12-22T12:31:42Z
+######## line-05.log
+## line 5: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MAPBAKE,GREENGRASS,NACELLE,SCENERYED,ONEWAYLAND,HOTHIGH,NEWPLANE-BUILDS,WILGAGEAR,DMGPLOUGH,CANDIDATES,DMGTYRE,DMGDAMP,PREMRASTER,ROLLSND
+## start 2026-12-22T12:31:42Z

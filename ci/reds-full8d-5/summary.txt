@@ -58,7 +58,38 @@ POSTFX           PASS       line 3
     GATE POSTFX: PASS
 CHARS            PASS       line 3
     GATE CHARS: PASS
-line 4: running (not counted yet)
+QUADWIN          PASS       line 4
+    GATE QUADWIN: PASS
+PARKING          PASS       line 4
+    GATE PARKING: PASS
+PROJECTS         PASS       line 4
+    GATE PROJECTS: PASS
+BIOME            PASS       line 4
+    GATE BIOME: PASS
+LAWN             PASS       line 4
+    GATE LAWN: PASS
+FIN              PASS       line 4
+    GATE FIN: PASS
+FLOATKIT         PASS       line 4
+    GATE FLOATKIT: PASS
+HUB              PASS       line 4
+    GATE HUB: PASS
+HULLOVER         PASS       line 4
+    GATE HULLOVER: PASS
+CITYHOST         PASS       line 4
+    GATE CITYHOST: PASS
+DMGLOOK          FAIL       line 4
+    GATE DMGLOOK: FAIL
+    | FAIL cub trunk-0 (9 s, broken 66, 219 event frames, slots 10 max 10) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 5.27 ms over 26 events (measure 10.3 ms once); stations {"whole":3,"unparted":6,"station":57}
+    | FAIL cub trunk-2.5 (6 s, broken 10, 219 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 6.02 ms over 7 events (measure 2.6 ms once); stations {"whole":2,"unparted":2,"station":6}
+    | FAIL metal trunk-2.5 (8 s, broken 27, 220 event frames, slots 0 max 0) c. the plan: slots in bounds and drawn (bad 0), hide = slots (bad 0), worst plan 8.31 ms over 9 events (measure 0.1 ms once); stations {"whole":10,"unparted":4,"station":13}
+GEOPARITY        PASS       line 4
+    GATE GEOPARITY: PASS
+LIVERY10         PASS       line 4
+    GATE LIVERY10: PASS
+BENCHTIME        PASS       line 4
+    GATE BENCHTIME: PASS
+line 5: running (not counted yet)
 
-gate rows so far: PASS 28 / FAIL 0 / NO VERDICT 0 / SKIP 0
+gate rows so far: PASS 41 / FAIL 1 / NO VERDICT 0 / SKIP 0
 DERIVED planes: PASS 0 / FAIL 0 / NO VERDICT 0

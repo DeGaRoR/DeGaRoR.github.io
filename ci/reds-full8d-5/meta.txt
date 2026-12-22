@@ -6,7 +6,7 @@ build: none (--no-build; the ref is built)
 list: full8d/reds-full8d-5.txt @ 3dfee2d6196a2dbecc3419bb99d4c23badd95bb5
 nproc=4
                total        used        free      shared  buff/cache   available
-Mem:              15           2           6           0           7          13
+Mem:              15           1           7           0           7          14
 Swap:              0           0           0
 
 commands (in order):
@@ -34,3 +34,5 @@ line 02 start 2026-12-22T12:27:53Z end 2026-12-22T12:27:58Z exit 0 :: node tools
 LINEDONE 2
 line 03 start 2026-12-22T12:27:58Z end 2026-12-22T12:28:39Z exit 0 :: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,HYDRO,PIERS,LOOKS,PWA,LAKEBED,FRAMES,DRAG,STARTCHOOSER,PLANELISTS,GAMEPREM,HULLWARM,POSTFX,CHARS
 LINEDONE 3
+line 04 start 2026-12-22T12:28:39Z end 2026-12-22T12:31:42Z exit 1 :: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=QUADWIN,PARKING,PROJECTS,BIOME,LAWN,FIN,FLOATKIT,HUB,HULLOVER,CITYHOST,DMGLOOK,GEOPARITY,LIVERY10,BENCHTIME
+LINEDONE 4
