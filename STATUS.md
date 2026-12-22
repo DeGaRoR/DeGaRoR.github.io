@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-22T23:22:01Z
+2026-12-22T23:30:52Z
 RUNNING: pl-edit-a-dc3 r4 since 22:55Z (1a3b839cb, _instant_pick_check --builds dc3 --all, ALONE; slower per row)
 QUEUE PLACES: 1 cards-b3 (A0 Integration, for A0: DC-3 v3 + Skymaster merged with master 8dec759d6; 35d7e4823, build + 30 DMG gates; replaces cards-b2) / 2 planes-genfuel-3 (* Planes; 7d059d2eb, 14 gates) / 3 planes-reds-m (* Planes; master 6167a7873, 12 gates) / 4 planes-derived-3 (* Planes; 9d6fcd80b, 12 gates) / 5 planes-openorder-1 (* Planes; 9adc3de2f, 9 gates)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-a-dc3-r4 at 23:14Z: 
@@ -164,3 +164,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - deform-w4-ls4f DONE (helper 23, probe only): A 47471222e own caps: first beam 174 43(WB)-44(WB) bond at 8.28 g (207 8.85, 303 8.42, 147 12.73 g); rest mass 541.92 kg; A's cert: BROKE AT 7.00 g (wing0R:root fitting). B 42a5e688b (A + certfix): BROKE AT 4.54 g, first break at 2.75 g (beam 125 33(WR)-10(S2TL) wing fitting/kink, cert cap 9.87 kN); genLoadStatic NOT SOLVED; cert.unconv 5 (the cert's own bench case res 4.49, pullAq, flapF, elevDownDuL/R). Helper 23 idle
 - deform-w4-fleetroot (* Deform ~23:20Z, the user's question: do the LS4's faults (T-tail on the cone rule, undersized wing root) hit other planes; fin junctions breaking too easily (PC-6 parked in wind, the Bee's hard landings)): master 8dec759d6, the 63 builds: (A) tails + lowest mode, (B) wing root on own caps vs 1.5 x limit, (C) fin-root ties at 1 g / 25 m/s parked wind / drop cases vs the keel -> helper 23 (idle)
 - * Deform ~23:25Z, cert fix round 2 (claude/deform-certconv-wip 81be9df97: Newton steps capped at 0.1 m after round 0): deform-w4-ls4g (LS4 on claude/deform-ls4cert-pair2 071bcf8a1 = 47471222e + 81be9df97: cert, destroy, static) -> helper 23 AHEAD of fleetroot; deform-w4-certfix2 (the 63-build table on 81be9df97 vs master/575b + 5 gates) -> helper 20 after its certfix gates (the certfix table had already run on 575b38134)
+- A0/* Garage ~23:30Z: run car3-a and ws522-cowl2 now, in parallel, on own helpers. New helpers 26/27 were refused for the session limit (archived unstarted); helper 25 (which had gone on to ppread first) now runs both at once beside ppread's gates
