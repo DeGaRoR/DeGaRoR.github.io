@@ -1,0 +1,6 @@
+job: boat121-2 step 1 (WORKER-2, from * Planes · seaplanes); built SHA by WORKER-2: 7d4ac75afb0d1e71da328adf09fe245fa2004dec (claude/boat121-2-built)
+start: 2026-12-23T03:09:13Z
+side B: ref 037a461dbe0ea2fcbbb9133e0203b0654004cf61; HEAD 037a461dbe0ea2fcbbb9133e0203b0654004cf61, checked; start 2026-12-23T03:09:14Z
+side B: build ===== EXIT 0 2026-12-23T03:09:17Z
+side B: 4 shard headers, 4 GATE OPENORDER lines
+side B: end 2026-12-23T03:40:26Z; tree:  M flyDiy/dev.html; M flyDiy/index.html; M flyDiy/sw.js; M flyDiy/version.json;
