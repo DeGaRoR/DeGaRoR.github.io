@@ -1,0 +1,6 @@
+HEAD checked 6f0628a0e51c0e7a9804bcbde6f8e8fa274288fe
+##### build 2026-12-23T13:36:02Z
+##### build exit 0 2026-12-23T13:36:04Z
+##### arch 2026-12-23T13:36:04Z: node tools/_arch_check.js --only=ls4 > ../ci/pilot-ls4arch/m_ls4.log 2>&1
+##### arch exit 0 2026-12-23T13:39:46Z
+EXIT CODE 0

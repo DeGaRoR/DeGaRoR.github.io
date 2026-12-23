@@ -1,0 +1,56 @@
+DONE pilot-ls4arch: both sides built locally (not committed), node tools/_arch_check.js --only=ls4 from flyDiy/; p GATE ARCHETYPES: GATE ARCHETYPES: PASS | m GATE ARCHETYPES: PASS
+p = 5caedefadd21bb43d727e138d110a2c5731840a7 (claude/pilot-probe-ls4arch), m = 6f0628a0e51c0e7a9804bcbde6f8e8fa274288fe (claude/ready/reds-ls4arch-1); both HEAD checked; run side by side
+
+== p: the LS4 rows, GLIDER / off-the-strip / water / water-dump lines and the verdict (grep -E "LS4|GLIDER|glider|off-the-strip|water|WATER|water-dump|^GATE|archetypes flown" p_ls4.log):
+  LS4-alike: flies the DRAWN tail
+  ok     LS4-alike: clamp did not bite the declared span
+  ok     LS4-alike: clamp did not bite the declared chord
+  ok     LS4-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.8/22 · Vs 24.5/16 · wingLoad 60.4/34
+           the game birth (no engine): winch-launched on HOME, released at 31 s (the top of the launch (the back-release: the line 70° up))
+  ok     LS4-alike: no NaN in flight
+  ok     LS4-alike: the circuit completes
+  ok     LS4-alike: full stop inside 900 s
+           0 s  out-of-energy  gliding (no engine running) at t=0 s, 392 m up — gliding to Home Strip, 406 m away - a glider's circuit, left-hand, landing heading 90 deg
+           0 s  water-dump  dumping the water ballast for the landing: 170 kg, 486 kg aboard
+           26.1 s  glider-circuit  burn at 354 m over the aim
+           199 s  glider-circuit  downwind at 147 m over the aim
+           252.2 s  glider-circuit  base at 89 m over the aim
+           269.2 s  glider-circuit  final at 69 m over the aim
+           320.4 s  off-the-strip  touched 181 m in, stopped -796 m past the end of 1100 m (26 m off the centreline)
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+
+== m: the LS4 rows, GLIDER / off-the-strip / water / water-dump lines and the verdict (grep -E "LS4|GLIDER|glider|off-the-strip|water|WATER|water-dump|^GATE|archetypes flown" m_ls4.log):
+  LS4-alike: flies the DRAWN tail
+  ok     LS4-alike: clamp did not bite the declared span
+  ok     LS4-alike: clamp did not bite the declared chord
+  ok     LS4-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.8/22 · Vs 24.5/16 · wingLoad 60.4/34
+           the game birth (no engine): winch-launched on HOME, released at 31 s (the top of the launch (the back-release: the line 70° up))
+  ok     LS4-alike: no NaN in flight
+  ok     LS4-alike: the circuit completes
+  ok     LS4-alike: full stop inside 900 s
+           0 s  out-of-energy  gliding (no engine running) at t=0 s, 392 m up — gliding to Home Strip, 406 m away - a glider's circuit, left-hand, landing heading 90 deg
+           25 s  glider-circuit  burn at 345 m over the aim
+           153.1 s  glider-circuit  downwind at 155 m over the aim
+           196.2 s  glider-circuit  base at 95 m over the aim
+           207.6 s  glider-circuit  final at 78 m over the aim
+           309.7 s  off-the-strip  touched 691 m in, stopped 424 m past the end of 1100 m (0 m off the centreline)
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+
+lines that differ p vs m (LS4 section):
+11,16c11,15
+<            0 s  water-dump  dumping the water ballast for the landing: 170 kg, 486 kg aboard
+<            26.1 s  glider-circuit  burn at 354 m over the aim
+<            199 s  glider-circuit  downwind at 147 m over the aim
+<            252.2 s  glider-circuit  base at 89 m over the aim
+<            269.2 s  glider-circuit  final at 69 m over the aim
+<            320.4 s  off-the-strip  touched 181 m in, stopped -796 m past the end of 1100 m (26 m off the centreline)
+---
+>            25 s  glider-circuit  burn at 345 m over the aim
+>            153.1 s  glider-circuit  downwind at 155 m over the aim
+>            196.2 s  glider-circuit  base at 95 m over the aim
+>            207.6 s  glider-circuit  final at 78 m over the aim
+>            309.7 s  off-the-strip  touched 691 m in, stopped 424 m past the end of 1100 m (0 m off the centreline)

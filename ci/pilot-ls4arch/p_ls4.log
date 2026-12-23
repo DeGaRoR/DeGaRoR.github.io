@@ -1,0 +1,19 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  LS4-alike: flies the DRAWN tail
+  ok     LS4-alike: clamp did not bite the declared span
+  ok     LS4-alike: clamp did not bite the declared chord
+  ok     LS4-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.8/22 · Vs 24.5/16 · wingLoad 60.4/34
+           the game birth (no engine): winch-launched on HOME, released at 31 s (the top of the launch (the back-release: the line 70° up))
+  ok     LS4-alike: no NaN in flight
+  ok     LS4-alike: the circuit completes
+  ok     LS4-alike: full stop inside 900 s
+           0 s  out-of-energy  gliding (no engine running) at t=0 s, 392 m up — gliding to Home Strip, 406 m away - a glider's circuit, left-hand, landing heading 90 deg
+           0 s  water-dump  dumping the water ballast for the landing: 170 kg, 486 kg aboard
+           26.1 s  glider-circuit  burn at 354 m over the aim
+           199 s  glider-circuit  downwind at 147 m over the aim
+           252.2 s  glider-circuit  base at 89 m over the aim
+           269.2 s  glider-circuit  final at 69 m over the aim
+           320.4 s  off-the-strip  touched 181 m in, stopped -796 m past the end of 1100 m (26 m off the centreline)
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS

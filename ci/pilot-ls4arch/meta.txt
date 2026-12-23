@@ -1,0 +1,4 @@
+job: pilot-ls4arch (* Pilot)
+p: 5caedefadd21bb43d727e138d110a2c5731840a7; m: 6f0628a0e51c0e7a9804bcbde6f8e8fa274288fe; fresh detached worktrees, HEAD checked
+each, from flyDiy/: node tools/build.js > ../ci/pilot-ls4arch/<s>_build.log (never committed); node tools/_arch_check.js --only=ls4 > ../ci/pilot-ls4arch/<s>_ls4.log 2>&1
+utc start 2026-12-23T13:35:52Z, end 2026-12-23T13:40:11Z; nproc 4; node v22.24.0; runner WORKER-7 (cloud)
