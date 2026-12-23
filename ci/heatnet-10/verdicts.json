@@ -424,32 +424,46 @@
  {
   "id": "ATMO",
   "line": 8,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE ATMO: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "FMIST",
   "line": 8,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE FMIST: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "CLOUD",
   "line": 8,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "CLOUDGHOST",
   "line": 8,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "FARSLOTS",
   "line": 8,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "RAIN",
   "line": 8,
-  "v": "PENDING"
+  "v": "PENDING",
+  "why": "line running"
  },
  {
   "id": "SWAY",
