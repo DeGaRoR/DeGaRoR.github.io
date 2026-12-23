@@ -1489,10 +1489,15 @@ function applyEngPreset(P, name) {
   if (!pre) return;
   const base = Object.assign(EP.engDefaults(), pre);
   P.engPower = base.arch === 'electric' ? 1 : base.arch === 'turbine' ? 2 : 0;
+  // (WIDTH-1, 21 Dec: a LATENT row - cylK - is written by a preset that names it, AFTER the regular rows: a preset's
+  // dict is the A-65's rows in their order plus its own latent keys at the end, which is how GATE PROCURE's procure
+  // dicts (76_procure.js, base + differences) lay them; a preset that does not name one writes nothing, as before)
+  const late = [];
   for (const [, rows] of EP.GROUPS)
     for (const r of rows) {
       const k = r[0];
       if (SKIP.has(k) || base[k] === undefined) continue;
+      if (k in LATENT) { late.push(k); continue; }
       if (r[2] === 'drop') {
         const i = VALS[k].indexOf(base[k]);
         if (i >= 0) P['eng_' + k] = i;
@@ -1500,6 +1505,7 @@ function applyEngPreset(P, name) {
       else P['eng_' + k] = base[k];
     }
   P.eng_screws = base.screws ? 1 : 0;
+  for (const k of late) P['eng_' + k] = base[k];
 }
 // THE ONE EXPORT of that mapping (2026-08-31): the birth flow bakes a
 // preset's values into a FRESH cage before cageToSpec (design_flow.js), and

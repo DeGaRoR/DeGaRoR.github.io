@@ -86,6 +86,29 @@ const CAGE_JOIN_ENGINES = {
   'P&W PT6A-114A': 'pt6a114a_hartzell3',
   'P&W PT6A-34': 'pt6a34_hartzell4',
   'P&W PT6A-27': 'pt6a27_hartzell3',   // (12 Nov, FIT-PROCEDURE: the PC-6's)
+  // THE ENGINE ROWS (WS-426, 22 Dec 2026): the top-10 presets, each on its own registry row
+  'rotax 912 ULS': 'rotax912uls_3blade',
+  'continental C85': 'c85_wood',
+  'continental C90': 'c90_wood',
+  'lycoming O-235': 'o235_mccauley',
+  'lycoming O-360': 'o360_sensenich',
+  'CubCrafters CC363i': 'cc363i_catto',
+  'lycoming AEIO-360': 'aeio360_mt3',
+  'lycoming IO-390': 'io390_hartzell',
+  'lycoming IO-540 230 hp': 'io540ab_hartzell3',
+  'lycoming IO-540 260 hp': 'io540d_hartzell3',
+  'lycoming IO-540 300 hp': 'io540k_hartzell3',
+  'lycoming AEIO-540': 'aeio540_mt3',
+  'lycoming AEIO-580': 'aeio580_mt4',
+  'continental IO-360 six': 'io360c_mccauley',
+  'Ivchenko AI-14RA': 'ai14ra_us122',
+  'PZL ASz-62IR': 'asz62ir_aw4',
+  'Warner Scarab': 'scarab_wood',
+  'Warner Super Scarab 165': 'superscarab165_wood',
+  'P&W PT6A-20': 'pt6a20_hartzell3',
+  'P&W PT6A-135A': 'pt6a135a_hartzell3',
+  'P&W PT6A-140': 'pt6a140_hartzell3',
+  'P&W PT6A-25C': 'pt6a25c_hartzell3',
 };
 
 // G132: THE DRAWN BLADE IS THE PHYSICS' AUTHOR. cw_material indexes the cowl
@@ -595,10 +618,10 @@ function cageJoinSpec(P, M, T) {
     // (the gear layer's GEAR_RETRACTABLE; clampSpec drops it on any type but a tricycle); written only when chosen, so a
     // fixed build's spec is what it was, to the bit
     // (TAIL-RETRACT: a taildragger's mains retract too, its tailwheel stays down)
-    if (+P.gearRetract && (M.gearType === 'tricycle' || (M.gearType === 'taildragger' && !M.mono) || (M.mono && +P.s1Ul)) && !+P.gearFloats) {        // (GR: any wing - the Catalina's hull; the ultralight monowheel, its main alone)
+    if (+P.gearRetract && (M.gearType === 'tricycle' || M.gearType === 'taildragger' || M.mono) && !+P.gearFloats) {   // (WS-558: any monowheel)        // (GR: any wing - the Catalina's hull; the ultralight monowheel, its main alone)
       // (the ultralight monowheel's is a sailplane's - the pilot's lever, an over-centre link and a gas strut: manual,
       // ~3 s, no user choice; GEN_RULES.ulGear.retractKg)
-      const ulR = M.gearType !== 'tricycle' && M.mono && +P.s1Ul;
+      const ulR = M.gearType !== 'tricycle' && M.mono;   // (WS-558: a sailplane's monowheel, built light or not)
       spec.gear.retract = { time: ulR ? 3 : +P.gearRetT || 6,
                             act: ulR ? 'manual' : ['electric', 'hydraulic', 'manual'][Math.round(+P.gearRetAct || 0)] || 'hydraulic' };
       // G1: the fraction, and the LIFT the gear layer MEASURED (foldChain: the stowed wheel's lowest point over the
@@ -639,7 +662,7 @@ function cageJoinSpec(P, M, T) {
                     skin: r3(d.skin), skinL: r3(d.skinL), beam: r3(d.beam), notchAt: r3(d.notchAt), mat: d.mat === 'carbon' ? null : d.mat,
                     ped: null, prot: null, drop: null, time: null, third: null };
         if (d.kind === 'plain') o.ped = r3(d.h); else o.prot = r3(d.prot);
-        if (d.kind === 'retract') { o.drop = r3(d.drop); o.time = 15; }
+        if (d.kind === 'retract') o.drop = r3(d.drop);   // (the cycle: 29c_ski's, by the kit's size - A0-SKIS 22 Dec; was a fixed 15 s)
         const t = SKd.find(u => u.kind === 'T');
         if (t) o.third = { L: r3(t.dims.L), W: r3(t.dims.W), tip: r3(t.dims.tip), at: r3(t.dims.at), skin: r3(t.dims.skin), skinL: r3(t.dims.skinL), ...(t.dims.kind !== 'plain' ? { prot: r3(t.dims.prot) } : {}) };
         spec.gear.ski = o;

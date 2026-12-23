@@ -4724,7 +4724,9 @@ const GEN_MIGRATE_CAGE_DEFAULTS = { boomLen: 3.983966, taperLen: 0.6 };
 //      step 6  (2026-11-22) a governed propeller flies the actuator disc itself (genPropGovern, 30_solver csThrust):
 //              every build whose engine is `cs` - the turbines, and the Twin Wasp's Hydromatic (the registry row now
 //              says so) - climbs and cruises on etaBlade x the disc's ideal efficiency, and stands on fm 0.65
-const PHYSICS_V = 10;
+//      step 7  (2026-12-22, AEROSTEP) the air's forces every 3rd substep (30_solver substep), held between: every build's
+//              flight moves a little (the structure still steps at its own bound) - a certificate of 10 is not this solver's
+const PHYSICS_V = 11;
 
 // { fromVersion: spec => spec } — each entry lifts a spec one version. May
 // mutate and return its argument. Runs BEFORE normalisation, on the raw shape
@@ -6898,7 +6900,9 @@ function clampSpec(spec) {
   // down on a tip (the wingtip skid, wings[0].tipSkid, is the wing's own row). The key only when on (a two-wheel build's
   // spec is the bytes it was); no retraction, no trailing link (both are built per side)
   if (S.gear.mono === true && (S.gear.type === 'taildragger' || S.gear.type === 'tricycle')) {
-    if (S.gear.ul !== true) { delete S.gear.retract; delete S.gear.ul; }   // (the ULTRALIGHT monowheel may retract: GEN_RULES.ulGear.retractKg)
+    // (WS-558: any monowheel may retract - a sailplane's, built light or not: the kit is GEN_RULES.ulGear.retractKg; until
+    //  23 Dec only the ULTRALIGHT one could, and the LS4's card took the 250 kg wheel to get it: certified for 250 / 542 kg)
+    if (S.gear.ul !== true) delete S.gear.ul;
     if (S.gear.suspension === 'lever') S.gear.suspension = 'oleo';     // (L6: the ultralight monowheel, GEN_RULES.ulGear - the key only when on)
   } else { delete S.gear.mono; delete S.gear.ul; }
   // (THE TOW HOOK, GEN_RULES.towHook: a nose or a CG release on a wheeled gear - the key only when one is fitted; a spec

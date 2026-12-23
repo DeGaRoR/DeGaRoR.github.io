@@ -747,7 +747,9 @@ if (SELF) {
 // the fingerprint it was awarded under; `flight` records that one (absent: the page's)
 // RUFUS-RESTAMP (the user 8 Dec, "Re-stamp the rufus"): PHYSICS_V 9 -> 10 (PHYSICS-AUDIT step 1, 5cb00ef4b) and the door's tail
 // group moved with STABILATOR (af27a5688: the join states tail.ctl / stabUp / stabDn) - re-stamped on the page, physics 10
-const SHIPPED_CERTS = { 'builds/rufus_2026-10-18_certified.json': { page: '4bb73245', door: '1a66f8b1', flight: '58f5a348' } };
+// RUFUS-RESTAMP-11 (A0 23 Dec, the reds release): PHYSICS_V 10 -> 11 (aerostep-3) - re-stamped on the game page (hp-test-3b built
+// fc45f5987, the HP's hardware Chrome): FLIES A CIRCUIT, design pass, f3, spec 10, physics 11; the door's body unchanged (1a66f8b1)
+const SHIPPED_CERTS = { 'builds/rufus_2026-10-18_certified.json': { page: 'a2a02271', door: '1a66f8b1', flight: '58f5a348' } };
 if (CORE) {
   const LB = require(path.join(ROOT, 'tools', '_load_build.js'));
   for (const f of Object.keys(SHIPPED_CERTS)) {

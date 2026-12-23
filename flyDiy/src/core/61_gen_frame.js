@@ -3338,7 +3338,10 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   } else { pt(GAL, mWheel + mFairMain + (MONO ? 2 : 1) * mBrk); if (!MONO) pt(GAR, mWheel + mFairMain + mBrk); }
   // (THE ULTRALIGHT MONOWHEEL'S RETRACTION, GEN_RULES.ulGear: the lever, the push rod, the over-centre link, the gas strut
   //  and the doors' hinges - on its axle)
-  if (S.gear.retract && GUL && GUL.retractKg > 0) { pt(GAL, GUL.retractKg); spend(GUL.retractPrice || 0); }
+  // (WS-558: ANY monowheel's retraction is the sailplane's kit - the pilot's lever, an over-centre link, a gas strut - the
+  //  ultralight's or a full-weight one's; the key ul only builds the gear light, GEN_RULES.ulGear.linK / buildKg)
+  const MONO_RK = S.gear.retract && S.gear.mono && GEN_RULES.ulGear && GEN_RULES.ulGear.retractKg > 0 ? GEN_RULES.ulGear : null;
+  if (MONO_RK) { pt(GAL, MONO_RK.retractKg); spend(MONO_RK.retractPrice || 0); }
   // THE TOW HOOK (GEN_RULES.towHook; gear.towHook 'nose' | 'cg'): the release's node on the centreline - at the nose
   // ring's keel (aerotow), or on the belly `ahead` of the mains (winch, auto-tow) - tied to the HARD structure round it
   // (weightless members, a soft shell's hard row: the keel tubes and, on a hanging nacelle, the mast's foot; the line
@@ -3413,7 +3416,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     pt(TW, (SKR && SKR.third ? (SKR.third.kind === 'plain' ? 0 : R.wheelTwKg(S.gear.twR)) + SKR.third.kg : GUL && SKID && GUL.skidKg > 0 ? (mFairTw > 0 ? 0 : GUL.skidKg) : CYCLE && !SKID ? R.wheelCycleKg(S.gear.twR) : R.wheelTwKg(S.gear.twR)) + mFairTw);   // (L6: the ultralight monowheel's nose skid, its own)        // the nosewheel with its fork, by size (a bicycle wheel's own) (SKIS: + its nose ski)
     // RETRACT-1: THE RETRACTION KIT, billed where it hangs - two thirds on the mains' axles (their actuators, locks
     // and trunnions), a third on the nose leg's (the pack sits by the firewall, the nose leg's anchors); priced once
-    if (S.gear.retract && !GUL) {                   // (the ultralight monowheel's own kit: below)
+    if (S.gear.retract && !S.gear.mono) {           // (a monowheel's own kit: MONO_RK above)
       const kit = R.retractKg(gross);
       pt(GAL, kit / 3); pt(GAR, kit / 3); pt(TW, kit / 3);
       spend(GEN_PRICES.retract);
@@ -3592,7 +3595,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   }
   // TAIL-RETRACT (2026-11-09): A TAILDRAGGER'S RETRACTION KIT, on the mains' axles (their actuators, locks and
   // trunnions; the tailwheel stays fixed); priced once, as the tricycle's
-  if (!trike && S.gear.retract && !GUL && GAL != null && GAR != null) {   // (the ultralight monowheel's kit is its own: GEN_RULES.ulGear)
+  if (!trike && S.gear.retract && !S.gear.mono && GAL != null && GAR != null) {   // (a monowheel's kit is its own: MONO_RK)
     const kit = R.retractKg(gross);
     pt(GAL, kit / 2); pt(GAR, kit / 2);
     spend(GEN_PRICES.retract);
