@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-23 14:59Z
+# WORKER-2 status, 2026-12-23 15:03Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **zones-full-1/L01**, started 14:58Z
+- **ws550-4**, started 15:03Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -833,6 +834,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws565-g1 p side in (HELPER-A, claude/ci-results-ws565-g1 abcb12546): p 94de2e1c1 PASS 3 / FAIL 6 / NO VERDICT 0, no cut. PASS STOL, PILOT x3, WS109 x4; FAIL TAKEOFF, ARCHETYPES (2 of 4 shards), ALTIPORT (3 of 4), TAILWHEEL (1), PILOTMATRIX (6 regressed), APSMOOTH. Caravan arch check: GATE ARCHETYPES PASS (circuit completes, full stop inside 700 s; 'vref-raised' at 207.6 s). m side (master 30bc6dbc9) started; the NEW-vs-same table after it
 - zones-full-1 (* World under A0: world/zones c383342fa = WS-541 zones re-cooked merged onto master 153f9bd52, for claude/ready/zones-1; --all = 504 gates; then the branch reds on master 153f9bd52) STARTED 14:58 here in the main lane. One --all batch can't fit a 2 h task and a cut loses every verdict, so: 22 balanced lines of ~23 gates (--jobs=2, each its own task, push after each), DERIVED by shard (gate file directly) after, then the reds on master. Many hours on this box; a helper share when one frees. Out claude/ci-results-zones-full-1
 - ws550-3 DONE 14:59 here: claude/ci-results-ws550-3 (DONE). Branch 13 PASS / 4 FAIL; on master 8dec759d6 PLANEFICHE, PLANELISTS, CANDIDATES PASS (so BRANCH ONLY: 'WS-550 its certificate not holding on the stand: nothing drawn, the board says why ("Drawing the fiche of Pipit …")'; 'fleet: a list tile opens through the garage (openListed), behind the spinner'; 'fleet: the Fleet's pool tiles open the candidate'); BETA FAIL on both, the same row (known). Stills and js lines in
+- ws550-4 (* Planes fleet fixes: the 3 branch-only reds fixed on claude/planes-ws550-3 e5ca41683; 11 gates --jobs=1 + fleet --selftest; master 8dec759d6 only for a red) STARTED 15:03 here in the side worktree. Out claude/ci-results-ws550-4
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
