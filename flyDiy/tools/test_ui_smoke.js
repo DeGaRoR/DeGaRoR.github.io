@@ -675,6 +675,23 @@ function phoneChecks() {
   if (!G.inGarage()) throw new Error('Roll out left the phone garage (profile.js fly none: there is no world)');
   if (W.FLYDIY_TRIPS && W.FLYDIY_TRIPS.some(t => t && t.kind === 'rollout')) throw new Error('a roll-out trip ran on the phone');
   console.log('the phone garage: no sim worker, preset laptop, roll-out refused (still in the garage after ' + 10 + ' frames)');
+  // TANK-TAIL (PERF-LEAD 23 Dec): a balance answer that moves nothing builds nothing - the posts stand (a geometry made
+  // and disposed wakes the phone's still shed for five seconds of frames); a moved answer builds them again
+  {
+    const S = W.FLYDIY_IND_STAT, L = W.BALANCE_LISTENERS;
+    if (!S || !Array.isArray(L) || !L.length) throw new Error('TANK-TAIL: no FLYDIY_IND_STAT / BALANCE_LISTENERS on the phone garage');
+    const b = { cgX: 1.0123, npX: 1.2345, staticMargin: 0.123, cBar: 1.5, xLEmac: 0.61, gearX: 0.3, mass: 612.5, cgMX: 0.52, cgMY: 0.11 };
+    let msN = 0; const tell = r => { for (const f of L) f(Object.assign({ kind: 'balance', ms: ++msN }, r)); };
+    const n0 = S.builds; tell(b);
+    const n1 = S.builds, k1 = S.kept, read1 = JSON.stringify(W.CG_READ); tell(b);
+    const n2 = S.builds, k2 = S.kept, read2 = JSON.stringify(W.CG_READ); tell(Object.assign({}, b, { cgX: 1.0623 }));
+    const n3 = S.builds;
+    if (!(n1 === n0 + 1)) throw new Error('TANK-TAIL: a new balance answer did not build the posts (builds ' + n0 + ' -> ' + n1 + ')');
+    if (!(n2 === n1 && k2 === k1 + 1)) throw new Error('TANK-TAIL: the same answer again built the posts (builds ' + n1 + ' -> ' + n2 + ', kept ' + k1 + ' -> ' + k2 + ')');
+    if (read1 !== read2) throw new Error('TANK-TAIL: the kept posts read otherwise (' + read1 + ' vs ' + read2 + ')');
+    if (!(n3 === n2 + 1)) throw new Error('TANK-TAIL: a moved answer (cgX +5 cm) did not build the posts (builds ' + n2 + ' -> ' + n3 + ')');
+    console.log('TANK-TAIL: the posts built on a new answer, kept on the same one (CG_READ ' + read1 + '), built on a moved one');
+  }
   phoneFlyAskChecks();
   // phone.css: every rule under html.phone, or a default that HIDES one of the phone's own elements
   const css = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'phone.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');

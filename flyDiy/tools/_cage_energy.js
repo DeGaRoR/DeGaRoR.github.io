@@ -3864,16 +3864,36 @@ function balanceApply(r) {
   }
   for (const fn of (window.BALANCE_LISTENERS || [])) { try { fn(r); } catch (e) {} }
 }
+// TANK-TAIL (PERF-LEAD 23 Dec; the user: "The slow fuel tank recalculation is also a priority"): THE SAME AEROPLANE IS
+// NOT ASKED TWICE. A commit that writes nothing new (commitLater after a placement that wrote back what the spec
+// already holds, the garage's own commit after an edit the balance does not read) still asked for the balance while
+// the same spec's job was out. It waited as `balPending`, queued in the worker behind the readouts, and came back
+// seconds later with the same numbers: the posts were made again (buildIndicators) and on the phone the still shed
+// drew five more seconds of frames for it (the HP's DC-3: an answer is 3.5-7.9 s in the worker). The answer is a
+// pure function of the spec (balanceCompute), so the pending request whose spec IS the one just answered is dropped:
+// the same numbers, one job. Not on a floatplane, whose CG
+// handshake reads each answer against the step the last float build stood on (G396: kept exactly as it was).
+// BAL_STAT: what the dedupe did, for GATE TANKTAIL and the probe page.
+let balOutKey = null;
+const BAL_STAT = { posted: 0, deduped: 0 };
+function balanceSpecKey(s) { try { return JSON.stringify(s); } catch (e) { return null; } }
 function balanceDone() {
   balBusy = false;
-  if (balPending) { balPending = false; balanceRequest(); }
+  const answered = balOutKey; balOutKey = null;
+  if (balPending) {
+    balPending = false;
+    const UI = window.CAGE_UI, P = UI && UI.P, floats = !!(P && +P.gearFloats > 0);
+    if (!floats && answered != null && window.GARAGE_SPEC && window.GARAGE_SPEC.get &&
+        balanceSpecKey(window.GARAGE_SPEC.get()) === answered) { BAL_STAT.deduped++; return; }
+    balanceRequest();
+  }
 }
 function balanceRequest() {
   if (!inGame() || !window.GARAGE_SPEC || !window.GARAGE_SPEC.get) return;
   if (balBusy) { balPending = true; return; }
   const job = { kind: 'balance', spec: window.GARAGE_SPEC.get(), seq: ++balSeq };
   const w = readoutWorker();
-  if (w) { try { balBusy = true; w.postMessage(job); return; } catch (e) { balBusy = false; } }
+  if (w) { try { balBusy = true; balOutKey = balanceSpecKey(job.spec); BAL_STAT.posted++; w.postMessage(job); return; } catch (e) { balBusy = false; balOutKey = null; } }
   if (typeof buildGen !== 'function' || typeof genShakedown !== 'function') return;
   try { balanceApply(balanceCompute(job, { buildGen, genShakedown })); } catch (e) {}
 }
@@ -4728,7 +4748,8 @@ window.CAGE_ENERGY = {
   chart: () => LAST_CHART, view: VIEW,
   // the slim balance job's state, for the probe page and the gates
   balance: () => ({ last: LAST_BAL, seq: balSeq, seen: balSeen, err: balErr, hooked: commitHooked,
-                    worker: !!readWorker, workerDead: readWorkerDead }),
+                    worker: !!readWorker, workerDead: readWorkerDead, busy: balBusy, pending: balPending,
+                    posted: BAL_STAT.posted, deduped: BAL_STAT.deduped }),
   balanceRequest,
   // the part tree's two doors: the column asks for the panel, a viewport
   // click asks for one vessel of the list

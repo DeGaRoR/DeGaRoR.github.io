@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // GATE TANKTAIL (PERF-LEAD 23 Dec, FORK-TANK; the user: "The slow fuel tank recalculation is also a priority"):
-// after a tank edit the garage's numbers are computed OFF the page, and they are the page's own.
+// after a tank edit the garage's numbers are computed OFF the page, once per aeroplane, and they are the page's own.
 //   1 THE READOUTS WORKER LIVES. Its source is _cage_energy.js's own (the blob readoutWorker() makes), run here in a vm
 //     with the real files it imports (src/viewer/balance.js, tools/flight_core.js). Since CORE-MATH-GREEN (8 Nov) the
 //     serialised readoutCompute said MathL and the worker had none: every readouts job threw, the worker was declared
@@ -12,6 +12,10 @@
 //   3 NO SERIALISED WORKER FUNCTION READS A RENAMED GLOBAL: every function a file stringifies into a worker (fn.toString()
 //     into a Blob, src/ and tools/_cage_*.js) is read for the file's aliases of a global under a new name (MathL = Math):
 //     the page has them, a worker only what its own source declares. Red on readoutCompute without the worker's MathL
+//   4 ONE JOB PER AEROPLANE: a request while the same spec is out (a commit that wrote nothing new: commitLater, the
+//     garage's own commit) is not posted again when the answer lands - one post, one answer, the listeners told once; 4d-4f a spec
+//     that changed while the job was out is still asked (the newest aeroplane, as before)
+//   5 A FLOATPLANE KEEPS ITS SECOND ANSWER (its CG handshake reads each answer, G396): the same-spec request is posted
 //   node tools/_tanktail_check.js        -> "GATE TANKTAIL: PASS|FAIL"
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -155,6 +159,37 @@ guard('3', () => {
     }
   }
   ok(energy === 2, '3z the energy layer\'s two serialised functions were read (readoutCompute, balanceCompute: ' + energy + '; ' + seen + ' in all)');
+});
+
+// ---- 4 one job per aeroplane
+guard('4', () => {
+  const A = page(SPEC, { worker: true });
+  A.E.balanceRequest();                              // a tank's commit
+  A.E.balanceRequest();                              // ...and a second commit of the same spec
+  const b0 = A.E.balance();
+  ok(b0.posted === 1 && b0.busy && b0.pending, '4a the same spec asked twice while out: one post, the second waiting (posted ' + b0.posted + ')');
+  A.worker().flush();
+  const b1 = A.E.balance();
+  ok(b1.posted === 1 && b1.deduped === 1 && !b1.busy && !b1.pending && A.worker().inbox.length === 0,
+     '4b the answer lands: the waiting request is the spec just answered - not posted again (posted ' + b1.posted + ', deduped ' + b1.deduped + ')');
+  ok(A.heard.length === 1, '4c the posts are told once (' + A.heard.length + ')');
+  A.setSpec(SPEC2); A.E.balanceRequest();
+  A.setSpec(SPEC3); A.E.balanceRequest();
+  A.worker().flush();
+  const b2 = A.E.balance();
+  ok(b2.posted === 3, '4d a newer spec while one is out: asked when the answer lands (posted ' + b2.posted + ')');
+  A.worker().flush();
+  ok(A.heard.length === 3 && A.heard[2].seq === 3, '4e the newest aeroplane\'s answer lands last (answers ' + A.heard.map(r => '#' + r.seq).join(' ') + ')');
+  ok(!A.E.balance().busy && !A.E.balance().pending, '4f nothing left out or waiting');
+});
+
+// ---- 5 a floatplane keeps its second answer
+guard('5', () => {
+  const A = page(SPEC, { worker: true, floats: true });
+  A.E.balanceRequest(); A.E.balanceRequest();
+  A.worker().flush();
+  const b = A.E.balance();
+  ok(b.posted === 2 && b.deduped === 0, '5a floats on: the same-spec request is posted again, as before (posted ' + b.posted + ', deduped ' + b.deduped + ')');
 });
 
 console.log('GATE TANKTAIL: ' + (fails ? 'FAIL' : 'PASS'));
