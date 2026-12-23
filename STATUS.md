@@ -1,6 +1,6 @@
-2026-12-23T20:29:02Z
-RUNNING: heads-3 since 19:47Z (* Livery, A0's order): side A 5f5348da0 - line 1 ENGHEADS PASS, ENGHEADS-PAGE PASS; line 2 25 PASS, ENGCONFIG FAIL, DESIGNCHECK FAIL, JOINPARITY FAIL (pushed 9eba58ac9); line 3 ARCHETYPES running; then side B 5a71de4a3 (lines 2-3) | DONE since: pl-aero-g1 4513db745 FINAL (456 gates: 395 PASS, 60 FAIL, 1 NO VERDICT = TREESHEETS; red on the branch only vs master 28eb53644: BEAMSIMD, CLOUDSOFT), gliders-prop12 f6351a0c3, gliders-size1 3e3ddcbf9, reds-rt3-1 d262073d8 | DROPPED at their owners' word: ws550-1, heat-impact-6 | ON HELPERS: reds-foldup-1 (A0 REDS for * Planes; since 18:37Z; on its M side)
-QUEUE PLACES: 1 reds-foldup-1 (helper) / 2 heads-3 (here) / 3 cards-a4 rerun DERIVED,OPENORDER (after heads-3)
+2026-12-23T21:05:15Z
+RUNNING: heads-3 since 19:47Z (* Livery, A0's order): side A done (line 1 ENGHEADS, ENGHEADS-PAGE PASS; line 2 25 PASS, ENGCONFIG, DESIGNCHECK, JOINPARITY FAIL; line 3 ARCHETYPES PASS, FAIL (2), FAIL (3), FAIL (1); pushed 5820cc0ba); side B 5a71de4a3 line 2 running, then line 3 | gliders-size2 (USER-ASKED, 0d776427f, 14 flights) here beside it (memory-gated) | DONE since: pl-aero-g1 4513db745 FINAL, gliders-prop12 f6351a0c3, gliders-size1 3e3ddcbf9, reds-rt3-1 d262073d8 | DROPPED at their owners' word: ws550-1, heat-impact-6 | ON HELPERS: reds-foldup-1 (A0 REDS for * Planes; since 18:37Z); gliders-gates1 (whole battery, card side ca483cf15; since 21:05Z); gliders-gates1m (master a6ee96595; helper created, start waits on a session slot - WORKER-5's decision: both batteries on helpers, too heavy for this machine beside heads-3)
+QUEUE PLACES: 1 reds-foldup-1 (helper) / 2 heads-3 (here) / 3 gliders-size2 (here) / 4 gliders-gates1 (helper) / 5 gliders-gates1m (helper, waiting a slot) / 6 cards-a4 rerun DERIVED,OPENORDER (after heads-3)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
