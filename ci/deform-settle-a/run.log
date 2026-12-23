@@ -1,3 +1,24 @@
 ### SKIPPED-BROWSER on both sides: DMGGLASS and DMGDETERMINISM (each launches Chromium through playwright when it is installed, and it is installed here). DMGLOOK runs; its wall-clock rows are flagged.
 ##### SIDE card b718b8661a520817db57542f4987402618bc71ee 23:50:50
 ### card build exit 0
+### card run_gates exit 1
+GATE TREECRASH: PASS
+GATE TREECRASH: FAIL
+GATE TREECRASH: FAIL
+GATE DMGSKIN: PASS
+GATE DMGSETTLE: FAIL
+GATE DMGSKINGPU: PASS
+GATE DMGWRECK: PASS
+GATE DMGWALL: FAIL
+GATE DMGLOOK: FAIL
+GATE DMGFABRIC: PASS
+GATE DMGCOMPOSITE: PASS
+GATE DMGSCUFF: PASS
+GATE CABINFAR: PASS
+GATE MEDIA: PASS
+### card settle exit 1
+  ok    metal pane: every drop at rest, held, on the ground
+51 checks, 2 failed
+GATE DMGSETTLE: FAIL
+##### SIDE master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 00:53:35
+### master build exit 0

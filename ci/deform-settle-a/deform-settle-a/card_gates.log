@@ -522,3 +522,34 @@ GATE DMGCOMPOSITE: PASS
 [run_gates] 12/14 jobs done · running DMGSCUFF 4 s
 [run_gates] 12/14 jobs done · running DMGSCUFF 34 s
 [run_gates] 12/14 jobs done · running DMGSCUFF 64 s
+[run_gates] 12/14 jobs done · running DMGSCUFF 94 s
+=== DMGSCUFF ===
+  ok    the solver records the slide only behind DMG_ON (3 call sites)
+(116/116 checks, 99 s)
+GATE DMGSCUFF: PASS
+=== CABINFAR ===
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+ok   C15 one of the cards at least has door handles to find
+GATE CABINFAR: PASS
+=== MEDIA ===
+  4872 references from 112 manifests, 4872 files in media/ · index.html 20.75 MiB, 6.99 MiB gzipped (budget 7), +1.1 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 21753106 B (21243.3 KB, 7160.9 KB gzipped) · the career core career_core.965f04ea.js 686.5 KB (218.0 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed
+GATE MEDIA: PASS
+
+──────── summary ────────
+TREECRASH FAIL   638.2 s  [3 shards]
+DMGSKIN   PASS   125.7 s
+DMGSETTLE FAIL    90.6 s
+DMGSKINGPU PASS   119.2 s
+DMGWRECK  PASS   171.0 s
+DMGWALL   FAIL   518.4 s
+DMGLOOK   FAIL    46.3 s
+DMGFABRIC PASS    83.9 s
+DMGCOMPOSITE PASS   128.4 s
+DMGSCUFF  PASS    99.4 s
+CABINFAR  PASS   886.9 s
+MEDIA     PASS     1.8 s
+total           2909.8 s
+wall            3640.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
