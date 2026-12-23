@@ -1,4 +1,4 @@
-RUNNING rds-slope
+RUNNING rds-slope: batch 1 of 2 since 2026-12-23T13:24:54Z
 WS109 (not run yet)
 RADIALDIV (not run yet)
 TAILWHEEL (not run yet)
