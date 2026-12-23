@@ -7,10 +7,15 @@
 // build's own yields ('pavement program', 'ring lod', 'far terrain', 'ground programs', 'water', 'premises made') - the drawn
 // material on a stand-in (render_world groundWarm, render_premises patchWarm, PAVEMENT.warmMesh). Held here on the page in node
 // (tools/_page_node.js: the real three on the recording WebGL2), ?boot=garagefirst&day=noon, the Cub, Go pressed after the
-// world is built behind the garage, a few flight frames:
-//   1. far1 (gfx=gamer) and v2c (gfx=current), the prelink ON (the default):
-//      1a the setup: the ground step is the preset's; LAB.ground.auto true (garage first, day); the runways' and the warm
-//         lists' stand-ins handed (island-ring, island-outer, premises-patch at least);
+// world is built behind the garage, a few flight frames. THE GROUND IS PINNED, NOT THE PRESET (Rocks' review, 23 Dec: gamer
+// goes to medium in claude/gamer-medium-1): the page boots on a SAVED CHOICE ('flydiy.gfx', as a player's pick is stored) of
+// GAMER'S ROWS with the run's ground, no ?gfx= - the rows and the pref's version read off this tree's own gfx_settings.js (run
+// in a stub window, as GATE GFX runs it), so no migration touches the seed and every boot-time rung (bumps, pavement detail,
+// far trees) is the one a gamer player's page builds with. Preset 'gamer' where gamer's own ground is that one, 'custom'
+// elsewhere (pv >= 21); built to gamer's budget either way (groundTier 'full').
+//   1. gamer + far1 and gamer + v2c (most players' page once gamer is medium), the prelink ON (the default):
+//      1a the setup: the ground pinned, the build gamer's (groundTier full); LAB.ground.auto true (garage first, day); the
+//         runways' stand-in and the ground's handed (4+ materials, the premises patch among them);
 //      1b EVERY ground-family / pavement program the flight draws was ACQUIRED (three's program made = linkProgram called =
 //         handed to the driver) while the garage-first run stood in its 'world' step - none new at town, upload, worldCompile;
 //      1c no wasted ground link: every program any ground material holds is one the flight draws;
@@ -21,9 +26,15 @@
 //   3. SELFTEST (the mutant): row 1b run on the ?groundprelink=0 page must FAIL (a drawn ground program first made after the
 //      'world' step) - the row can see the fault it guards;
 //   4. NIGHT (?day=night): no hand-over at all (the lamp pool keys the frame; it does not exist at these yields) - auto false,
-//      the runways not handed, no ground stand-in by the 'water' yield.
-//   node --max-old-space-size=8192 tools/_groundprelink_check.js            the verdict (five page processes, one after another)
-//   node tools/_groundprelink_check.js --only far1-on|far1-off|v2c-on|v2c-off|night    one child, its RESULT line
+//      the runways not handed, no ground stand-in by the 'water' yield;
+//   5. A GROUND CHANGED IN THE GARAGE BEFORE GO (gamer + far1, the world built behind the garage, then GFX.set('ground', 'v2c')
+//      as the player does): the flight's ground programs equal, keys and texts, those of the ?groundprelink=0 page given the
+//      same change, and the ground's materials hold no program that page does not.
+//   (current + v2c - the 'lean' ground tier - is not run: GATE GROUNDTIER-style pages cost the wall; gamer is the step the
+//    prelink is for, and current's programs are keyed the same way)
+//   node --max-old-space-size=8192 tools/_groundprelink_check.js            the verdict (seven page processes; 3 shards for the runner)
+//   node tools/_groundprelink_check.js --shard=i/3     one pair (0: far1, 1: v2c, 2: the garage change + night)
+//   node tools/_groundprelink_check.js --only far1-on|far1-off|v2c-on|v2c-off|sw-on|sw-off|night    one child, its RESULT line
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { spawnSync } = require('child_process');
@@ -32,13 +43,28 @@ const argv = process.argv.slice(2);
 const MODE = argv.includes('--child') ? argv[argv.indexOf('--child') + 1] : null;
 const ONLY = argv.includes('--only') ? argv[argv.indexOf('--only') + 1] : null;
 const RUNS = {
-  'far1-on':  { gfx: 'gamer',   ground: 'far1', q: '' },
-  'far1-off': { gfx: 'gamer',   ground: 'far1', q: '&groundprelink=0' },
-  'v2c-on':   { gfx: 'current', ground: 'v2c',  q: '' },
-  'v2c-off':  { gfx: 'current', ground: 'v2c',  q: '&groundprelink=0' },
-  'night':    { gfx: 'gamer',   ground: 'far1', q: '', night: true },
+  'far1-on':  { rows: 'gamer', ground: 'far1', q: '' },
+  'far1-off': { rows: 'gamer', ground: 'far1', q: '&groundprelink=0' },
+  'v2c-on':   { rows: 'gamer', ground: 'v2c',  q: '' },
+  'v2c-off':  { rows: 'gamer', ground: 'v2c',  q: '&groundprelink=0' },
+  'sw-on':    { rows: 'gamer', ground: 'far1', q: '', change: 'v2c' },
+  'sw-off':   { rows: 'gamer', ground: 'far1', q: '&groundprelink=0', change: 'v2c' },
+  'night':    { rows: 'gamer', ground: 'far1', q: '', night: true },
 };
+const GROUPS = [['far1-on', 'far1-off'], ['v2c-on', 'v2c-off'], ['sw-on', 'sw-off', 'night']];
 const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);
+// THE SEED: this tree's gfx_settings.js in a stub window (GATE GFX's way) gives the preset's rows and the pref's version; the
+// saved choice is those rows with the ground set, at that version (no migration runs on it)
+function gfxSeed(rows, ground) {
+  const vm = require('vm'), store = {};
+  const w = { localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } }, requestAnimationFrame: () => 1 };
+  w.window = w;
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'gfx_settings.js'), 'utf8'), Object.assign({ window: w, setInterval: () => 0, clearInterval: () => {} }, w));
+  const G = w.GFX, P = G && G.PRESETS && G.PRESETS[rows];
+  if (!P) throw new Error('gfx_settings.js has no preset ' + rows);
+  const base = G.get();
+  return Object.assign({}, base, P, { ground, preset: P.ground === ground ? rows : 'custom', build: rows, fps: 30, fpsOwn: false });
+}
 
 // ---- ONE PAGE ------------------------------------------------------------------------------------------------------------
 async function child(mode) {
@@ -47,7 +73,9 @@ async function child(mode) {
   const FILE = require('./_load_build.js').VALIDATED.cub.build;
   const out = { mode, err: [] };
   let W = null, nightSeen = null;
-  const hooks = { beforeScript(n, P) { if (n !== 'src/viewer/app.js') return; W = P.win;
+  const seed = gfxSeed(R.rows, R.ground);
+  const hooks = {
+    beforeScript(n, P) { if (n !== 'src/viewer/app.js') return; W = P.win;
     // the world build's labels as the page meets them (night: what was handed by the 'water' yield, then the child ends)
     const orig = W.buildWorldSceneSteps;
     if (typeof orig === 'function') W.buildWorldSceneSteps = function* () {
@@ -57,13 +85,13 @@ async function child(mode) {
         if (r.value === 'water' && !nightSeen) { const L = W.FLYDIY_LAB; nightSeen = { auto: L.ground.auto, why: L.ground.why, pave: !!L.pave.handed, n: L.ground.n, at: Object.keys(L.ground.at) }; }
         yield r.value; }
     }; } };
-  const P = await openPage({ quiet: true, hooks, storage: { 'flydiy.wip': fs.readFileSync(path.join(ROOT, FILE), 'utf8') },
-    query: 'boot=garagefirst&fleet=0&gfx=' + R.gfx + '&day=' + (R.night ? 'night' : 'noon') + R.q });
+  const P = await openPage({ quiet: true, hooks, storage: { 'flydiy.wip': fs.readFileSync(path.join(ROOT, FILE), 'utf8'), 'flydiy.gfx': JSON.stringify(seed) },
+    query: 'boot=garagefirst&fleet=0&day=' + (R.night ? 'night' : 'noon') + R.q });
   W = P.win;
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 900000);
   const LAB = W.FLYDIY_LAB, G = LAB && LAB.gfS, RD = W.FLYDIY_RENDERER;
   if (!G || !RD || !RD.info || !Array.isArray(RD.info.programs)) { out.err.push('no FLYDIY_LAB.gfS or renderer.info.programs'); return out; }
-  out.gfx = W.GFX && W.GFX.get ? W.GFX.get().ground : null;
+  { const g = W.GFX && W.GFX.get ? W.GFX.get() : {}; out.gfx = { ground: g.ground, preset: g.preset, build: g.build, pv: g.pv, tier: W.GFX && W.GFX.groundTier ? W.GFX.groundTier() : null }; }
   if (G.running || G.done) out.err.push('the garage-first run began before the census was armed (running ' + G.running + ', done ' + G.done + ')');
   // THE CENSUS: three pushes every program it makes onto renderer.info.programs (WebGLPrograms.acquireProgram) right after its
   // constructor called linkProgram - the program handed to the driver. Each is stamped with the garage-first step standing then
@@ -81,6 +109,8 @@ async function child(mode) {
   await P.until(() => G.done, 3600000);
   if (!G.done) { out.err.push('the world never finished behind the garage (step ' + G.step + ')'); return out; }
   out.gfLog = G.log.map(r => r[0] + ' ' + r[1] + ' ms +' + r[4]);
+  // 5: the ground changed in the garage, as the player does it (the graphics screen's row), then a few garage frames
+  if (R.change) { W.GFX.set('ground', R.change); await P.until(() => false, 3000); out.changed = W.GFX.get().ground; }
   // Go: the roll-out, then a few flight frames
   const trips = () => W.FLYDIY_TRIPS || [], n0 = trips().length;
   W.document.getElementById('bGo').click();
@@ -128,9 +158,13 @@ function runChild(mode) {
 function main() {
   let bad = 0;
   const ok = (c, s) => { console.log((c ? '  ok   ' : '  FAIL ') + s); if (!c) bad++; return !!c; };
-  console.log('GATE GROUNDPRELINK');
+  const SH = require('./_shard.js');
+  console.log('GATE GROUNDPRELINK' + SH.tag);
   const res = {};
-  for (const m of Object.keys(RUNS)) { if (ONLY && ONLY !== m) continue; const t0 = Date.now(); res[m] = runChild(m); console.log('-- ' + m + ' (' + Math.round((Date.now() - t0) / 1000) + ' s)'); }
+  for (const grp of GROUPS) { const mine = SH.take();   // (one pair a shard: the runner's 'shards: 3', each with its own timer)
+    for (const m of grp) { if (ONLY ? ONLY !== m : !mine) continue; const t0 = Date.now(); res[m] = runChild(m); console.log('-- ' + m + ' (' + Math.round((Date.now() - t0) / 1000) + ' s)'); } }
+  const pinned = (o, ground) => !!o.gfx && o.gfx.ground === ground && o.gfx.build === 'gamer' && o.gfx.tier === 'full' && (o.gfx.preset === 'gamer' || o.gfx.preset === 'custom');
+  const gfxTxt = o => o.gfx ? 'ground ' + o.gfx.ground + ', preset ' + o.gfx.preset + ', build ' + o.gfx.build + ', tier ' + o.gfx.tier + ', pv ' + o.gfx.pv : '-';
   // 1 + 3: one page's rows (on: must pass; off: the mutant, 1b must fail)
   const early = R => R.drawn.filter(d => d.step !== 'world');
   for (const g of ['far1', 'v2c']) {
@@ -139,7 +173,7 @@ function main() {
       if (!ok(!!on && !on.err.length, g + ': the page ran (prelink on)' + (on && on.err.length ? ': ' + on.err.join('; ') : ''))) continue;
       console.log('     garage first: ' + on.gfLog.join(' | '));
       for (const d of on.drawn) console.log('     drawn ' + d.name + ' [' + d.key + '] made in ' + d.step + ' at ' + d.t + ' ms, ' + d.len + ' chars');
-      ok(on.gfx === g, '1a ' + g + ': the ground step is the preset\'s (' + on.gfx + ')');
+      ok(pinned(on, g), '1a ' + g + ': gamer\'s rows with the ground pinned (' + gfxTxt(on) + ')');
       ok(on.ground.auto === true, '1a ' + g + ': the prelink is on by default under garage first by day (' + on.ground.why + ')');
       ok(on.pave.handed && on.ground.n >= 4 && on.ground.warm.includes('premises-patch'), '1a ' + g + ': the runways\' stand-in and the ground\'s handed (runways ' + on.pave.handed + '; ' + on.ground.n + ' ground materials at ' + Object.keys(on.ground.at).join(', ') + '; the warm lists\' ' + on.ground.warm.join(', ') + ')');
       ok(on.drawn.length >= 3, '1b ' + g + ': the flight draws ground programs (' + on.drawn.length + ', ' + on.unkeyed + ' ground meshes never keyed)');
@@ -149,6 +183,7 @@ function main() {
     }
     if (off !== undefined) {
       if (!ok(!!off && !off.err.length, g + ': the page ran (?groundprelink=0)' + (off && off.err.length ? ': ' + off.err.join('; ') : ''))) continue;
+      ok(pinned(off, g), '1a ' + g + ' ?groundprelink=0: gamer\'s rows with the ground pinned (' + gfxTxt(off) + ')');
       ok(off.ground.auto === false && !off.pave.handed && off.ground.n === 0, '3 ' + g + ' ?groundprelink=0: nothing handed early (' + off.ground.why + ')');
       ok(early(off).length > 0, '3 ' + g + ' SELFTEST: the same row on today\'s order goes red (' + early(off).map(d => d.name + ' in ' + d.step).join(', ') + ')');
     }
@@ -163,6 +198,20 @@ function main() {
       ok(waste.length === 0, '1c ' + g + ': no wasted ground link (' + on.held.length + ' programs held by the ground\'s materials, ' + off.held.length + ' today' + (waste.length ? '; ONLY WITH THE PRELINK: ' + waste.map(h => h.name + ' made in ' + h.step).join(', ') : '') + ')');
     }
   }
+  // 5: the ground changed in the garage before Go - the flight's programs = today's order given the same change
+  { const on = res['sw-on'], off = res['sw-off'];
+    for (const [o, tag] of [[on, 'prelink on'], [off, '?groundprelink=0']]) if (o !== undefined) ok(!!o && !o.err.length && o.changed === 'v2c' && pinned(Object.assign({}, o, { gfx: Object.assign({}, o.gfx, { ground: 'far1' }) }), 'far1'),
+      '5 the page ran, far1 then v2c in the garage (' + tag + (o ? '; ' + gfxTxt(o) + ', changed to ' + o.changed + (o.err.length ? '; ' + o.err.join('; ') : '') : '') + ')');
+    if (on && off && !on.err.length && !off.err.length) {
+      for (const d of on.drawn) console.log('     drawn after the change ' + d.name + ' [' + d.key + '] made in ' + d.step);
+      const A = new Map(on.drawn.map(d => [d.key, d])), B = new Map(off.drawn.map(d => [d.key, d]));
+      const onlyA = [...A.keys()].filter(k => !B.has(k)), onlyB = [...B.keys()].filter(k => !A.has(k)), text = [...A.keys()].filter(k => B.has(k) && A.get(k).text !== B.get(k).text);
+      ok(A.size >= 3 && !onlyA.length && !onlyB.length && !text.length, '5 the ground changed in the garage: the same ground programs drawn as today\'s order with the same change, keys and texts (' + A.size + ' / ' + B.size
+        + (onlyA.length ? '; only with the prelink: ' + onlyA.map(k => A.get(k).name).join(', ') : '') + (onlyB.length ? '; only today: ' + onlyB.map(k => B.get(k).name).join(', ') : '')
+        + (text.length ? '; TEXT DIFFERS: ' + text.map(k => A.get(k).name).join(', ') : '') + ')');
+      const HB = new Set(off.held.map(h => h.key)), waste = on.held.filter(h => !HB.has(h.key));
+      ok(waste.length === 0, '5 the ground changed in the garage: no program held that today\'s order does not hold (' + on.held.length + ' / ' + off.held.length + (waste.length ? '; ONLY WITH THE PRELINK: ' + waste.map(h => h.name + ' made in ' + h.step).join(', ') : '') + ')');
+    } }
   if (res.night !== undefined) {
     const N = res.night;
     if (ok(!!N && !N.err.length && !!N.night, '4 night: the page ran to the \'water\' yield' + (N && N.err.length ? ': ' + N.err.join('; ') : '')))

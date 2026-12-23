@@ -697,9 +697,10 @@ const GATES = [
   // PERF-LEAD (23 Nov): ?boot=garagefirst - the page without it boots as before; the background run's own logic on fakes
   { id: 'GARAGEFIRST', file: '_garagefirst_check.js', tier: 'core' },
   // GROUND-PRELINK (23 Dec): under garage first by day every ground program the flight draws (rings, fine ring, outer ring, premises
-  // patch, runways) is handed to the driver in the 'world' step, the same keys and texts as ?groundprelink=0, far1 + v2c; the
-  // ?groundprelink=0 page goes red on the same row (selftest); none handed at night. Five page processes one after the other
-  { id: 'GROUNDPRELINK', file: '_groundprelink_check.js', tier: 'core', wall: 1200 },
+  // patch, runways) is handed to the driver in the 'world' step, the same keys and texts as ?groundprelink=0, gamer's rows with
+  // the ground pinned far1 / v2c; the ?groundprelink=0 page goes red on the same row (selftest); a ground changed in the garage
+  // before Go draws today's programs; none handed at night. Seven page processes, a pair a shard (each shard its own timer)
+  { id: 'GROUNDPRELINK', file: '_groundprelink_check.js', tier: 'core', shards: 3, shardAlone: true, wall: 900 },
   { id: 'STAND', file: '_stand_check.js', tier: 'core' },   // A1-STAND G600-G604: the shed merged, the near registry, the exterior glass, the ring's keys
   // B10 G1035-G1039: the roll-out shot on the real three and every archetype - out past the door, the wheels at
   // distance / radius, no allocation a frame, the skip, the stand's first frame at the cut; ~40 s
