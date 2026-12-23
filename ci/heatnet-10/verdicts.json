@@ -1551,38 +1551,65 @@
  {
   "id": "DMGINST",
   "line": 25,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGINST: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGFPS",
   "line": 25,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGFPS: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGINTEGRITY",
   "line": 25,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGINTEGRITY: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGSKIN",
   "line": 25,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGSKIN: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGSETTLE",
   "line": 25,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "FAIL",
+  "why": "",
+  "gates": [
+   "GATE DMGSETTLE: FAIL"
+  ],
+  "rows": [
+   "  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)",
+   "  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)"
+  ]
  },
  {
   "id": "DMGDRIVE",
   "line": 25,
-  "v": "PENDING",
-  "why": "line running"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DMGDRIVE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "DMGNOSEOVER",
