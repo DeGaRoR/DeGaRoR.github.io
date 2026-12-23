@@ -1,1 +1,1 @@
-QUEUED (handed at 05:02Z to WORKER-10's helper session, run in its own cloud container): openorder-2 first, then genfuel-4. ci/genfuel-4/tools/fueltab.js is the fuel-table script the run uses.
+DONE-PENDING genfuel-4: running (helper)
