@@ -1,0 +1,1784 @@
+[
+ {
+  "n": "pc6_skis",
+  "name": "PC-6 on wheel-skis (test copy)",
+  "file": "tools/fixtures/test_copies/pc6_skis.json",
+  "litres": 492,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 492,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 393.6,
+  "tomKg": 1837.6,
+  "cgPctMac": 36
+ },
+ {
+  "n": 1,
+  "name": "Piper Cub",
+  "file": "builds/cub_2026-09-20_corrected.json",
+  "litres": 45,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 45,
+    "along": -0.17,
+    "form": "deck"
+   }
+  ],
+  "fuelKg": 32.4,
+  "tomKg": 477.3,
+  "cgPctMac": 23.1
+ },
+ {
+  "n": 2,
+  "name": "Jodel D112",
+  "file": "builds/jodel_2026-09-20_corrected.json",
+  "litres": 50,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 50,
+    "along": -0.257,
+    "form": "deck"
+   }
+  ],
+  "fuelKg": 36,
+  "tomKg": 469.7,
+  "cgPctMac": 25.2
+ },
+ {
+  "n": 8,
+  "name": "Chinook",
+  "file": "builds/player/chinook_modified_2026-12-04.json",
+  "litres": 38,
+  "tanks": [
+   {
+    "bay": "strut",
+    "cap": 38,
+    "along": 0.5,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 27.4,
+  "tomKg": 385.7,
+  "cgPctMac": 39.9
+ },
+ {
+  "n": 9,
+  "name": "Stearman-alike",
+  "file": "builds/candidates/stearman_2026-10.json",
+  "litres": 174,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 174,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 125.3,
+  "tomKg": 1207.3,
+  "cgPctMac": 31
+ },
+ {
+  "n": 10,
+  "name": "Tiger Moth-alike",
+  "file": "builds/candidates/tigermoth_2026-10.json",
+  "litres": 87,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 87,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 62.6,
+  "tomKg": 767.5,
+  "cgPctMac": 30.6
+ },
+ {
+  "n": 11,
+  "name": "Camel-alike",
+  "file": "builds/candidates/camel_2026-10.json",
+  "litres": 100,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 100,
+    "along": 0.128,
+    "form": "deck"
+   }
+  ],
+  "fuelKg": 72,
+  "tomKg": 729.2,
+  "cgPctMac": 28.7
+ },
+ {
+  "n": 12,
+  "name": "DC-3-alike",
+  "file": "builds/candidates/dc3_2026-10.json",
+  "litres": 3110,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 1555,
+    "along": null,
+    "form": "box"
+   },
+   {
+    "bay": "wingRoot",
+    "cap": 1555,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 2239.2,
+  "tomKg": 9856.3,
+  "cgPctMac": 50.3
+ },
+ {
+  "n": 25,
+  "name": "PA-18 on floats",
+  "file": "builds/pa18_floats_2026-10-23.json",
+  "litres": 136,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 136,
+    "along": 0.28,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 97.9,
+  "tomKg": 753.3,
+  "cgPctMac": 22.1
+ },
+ {
+  "n": 41,
+  "name": "Super Petrel LS",
+  "file": "builds/candidates/superpetrel_V4_2.json",
+  "litres": 95,
+  "tanks": [
+   {
+    "bay": "wing2LE",
+    "cap": 25,
+    "along": null,
+    "form": "cyl"
+   },
+   {
+    "bay": "wing2Root",
+    "cap": 66,
+    "along": null,
+    "form": "cyl"
+   },
+   {
+    "bay": "aftCabin",
+    "cap": 4,
+    "along": 2.566,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 68.4,
+  "tomKg": 605.3,
+  "cgPctMac": 28.8
+ },
+ {
+  "n": 53,
+  "name": "Ruckus Solo 103",
+  "file": "builds/candidates/ruckus_std_2026-11-09.json",
+  "litres": 19,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 19,
+    "along": -0.018,
+    "form": "cyl"
+   }
+  ],
+  "fuelKg": 13.7,
+  "tomKg": 249.8,
+  "cgPctMac": 35.3
+ },
+ {
+  "n": 54,
+  "name": "Ruckus Back-Country",
+  "file": "builds/candidates/ruckus_2026-11-09.json",
+  "litres": 38,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 19,
+    "along": -0.018,
+    "form": "cyl"
+   },
+   {
+    "bay": "wingPanel",
+    "cap": 19,
+    "along": -0.018,
+    "form": "cyl"
+   }
+  ],
+  "fuelKg": 27.4,
+  "tomKg": 309.2,
+  "cgPctMac": 27.6
+ },
+ {
+  "n": 47,
+  "name": "Carbon Cub SS",
+  "file": "builds/candidates/carbon_cub_ss.json",
+  "litres": 91,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 91,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 65.5,
+  "tomKg": 562.1,
+  "cgPctMac": 20
+ },
+ {
+  "n": 50,
+  "name": "Cessna 172",
+  "file": "builds/cessna172r_2026-11-08.json",
+  "litres": 212,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 212,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 152.6,
+  "tomKg": 1069.5,
+  "cgPctMac": 32.5
+ },
+ {
+  "n": 61,
+  "name": "Electric trainer",
+  "file": "builds/candidates/electric_trainer.json",
+  "litres": 0,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 10.7,
+    "along": -0.15,
+    "form": "box"
+   },
+   {
+    "bay": "aftCabin",
+    "cap": 10.7,
+    "along": 1.228,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 0,
+  "tomKg": 579.6,
+  "cgPctMac": 28.3
+ },
+ {
+  "n": 4,
+  "name": "Cessna 172 floats (career)",
+  "file": "bugReports/cessnaFloatsWOrks.json",
+  "litres": 25,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 25,
+    "along": -0.116,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 18,
+  "tomKg": 951.3,
+  "cgPctMac": 18.8
+ },
+ {
+  "n": 7,
+  "name": "Rufus",
+  "file": "builds/rufus_2026-10-18_certified.json",
+  "litres": 16,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 16,
+    "along": -0.018,
+    "form": "cyl"
+   }
+  ],
+  "fuelKg": 11.5,
+  "tomKg": 365.6,
+  "cgPctMac": 24.7
+ },
+ {
+  "n": 26,
+  "name": "Client Cub",
+  "file": "builds/cub_2026-09-20.json",
+  "litres": 45,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 45,
+    "along": -0.17,
+    "form": "deck"
+   }
+  ],
+  "fuelKg": 32.4,
+  "tomKg": 477.3,
+  "cgPctMac": 23.1
+ },
+ {
+  "n": 40,
+  "name": "Test copy: B-CESS, the aluminium C172 (2026-09-26)",
+  "file": "tools/fixtures/test_copies/cessnaMetal (1).json",
+  "litres": 25,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 25,
+    "along": -0.116,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 18,
+  "tomKg": 887.7,
+  "cgPctMac": 18.4
+ },
+ {
+  "n": 6,
+  "name": "Twin busher floats 4b",
+  "file": "builds/candidates/Twin_busher_floats_4b.json",
+  "litres": 114,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 114,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 82.1,
+  "tomKg": 820.5,
+  "cgPctMac": 55
+ },
+ {
+  "n": 13,
+  "name": "STOL Cub",
+  "file": "builds/candidates/stol_cub_showcase.json",
+  "loadErrors": [
+   "tail: the drawn elevChord 0.664 is outside the flown envelope 0.15–0.65 and flies clamped — the drawn tail is not the flown tail"
+  ],
+  "litres": 25,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 25,
+    "along": -0.117,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 18,
+  "tomKg": 502.3,
+  "cgPctMac": 25.8
+ },
+ {
+  "n": 17,
+  "name": "ugly bi",
+  "file": "builds/candidates/ugly_bi.json",
+  "litres": 123,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 60,
+    "along": -0.263,
+    "form": "box"
+   },
+   {
+    "bay": "cabin",
+    "cap": 63,
+    "along": 1.146,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 88.6,
+  "tomKg": 671.1,
+  "cgPctMac": 22.6
+ },
+ {
+  "n": 18,
+  "name": "mosquito",
+  "file": "builds/candidates/mosquito.json",
+  "litres": 124,
+  "tanks": [
+   {
+    "bay": "cabin",
+    "cap": 124,
+    "along": 1.449,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 89.3,
+  "tomKg": 680.3,
+  "cgPctMac": 35.4
+ },
+ {
+  "n": 21,
+  "name": "pusherLight",
+  "file": "builds/candidates/build_v8_pusher_2026-09-11.json",
+  "litres": 18,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 18,
+    "along": -0.212,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 13,
+  "tomKg": 340.4,
+  "cgPctMac": 52.1
+ },
+ {
+  "n": 22,
+  "name": "twinBoomFail",
+  "file": "builds/candidates/flydiy-build (4).json",
+  "litres": 0,
+  "tanks": [
+   {
+    "bay": "cabin",
+    "cap": 2,
+    "along": 1.216,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 0,
+  "tomKg": 434.7,
+  "cgPctMac": 35.6
+ },
+ {
+  "n": 23,
+  "name": "B-ITES",
+  "file": "builds/candidates/B-ITES.json",
+  "litres": 22,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 22,
+    "along": -0.12,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 15.8,
+  "tomKg": 573.4,
+  "cgPctMac": -1.6
+ },
+ {
+  "n": 27,
+  "name": "Ultralight twin on floats",
+  "file": "builds/candidates/build_v7_ultralight_2026-09-05_floats.json",
+  "litres": 8,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 8,
+    "along": -0.104,
+    "form": "cyl"
+   }
+  ],
+  "fuelKg": 5.8,
+  "tomKg": 474.6,
+  "cgPctMac": 31.3
+ },
+ {
+  "n": 24,
+  "name": "Pawnee",
+  "file": "builds/candidates/pawnee (1).json",
+  "litres": 18,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 18,
+    "along": -0.12,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 13,
+  "tomKg": 422.9,
+  "cgPctMac": 57.2
+ },
+ {
+  "n": 38,
+  "name": "sailPlane",
+  "file": "builds/candidates/sailPlane.json",
+  "litres": 50,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 50,
+    "along": 0,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 36,
+  "tomKg": 395.7,
+  "cgPctMac": -0.5
+ },
+ {
+  "n": 52,
+  "name": "Cessna 172 on floats (draft)",
+  "file": "builds/cessna172r_floats_2026-11-08.json",
+  "err": "no file"
+ },
+ {
+  "n": 48,
+  "name": "Piper Cub, J-3 chord",
+  "file": "builds/candidates/cub_chord160.json",
+  "litres": 45,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 45,
+    "along": -0.17,
+    "form": "deck"
+   }
+  ],
+  "fuelKg": 32.4,
+  "tomKg": 475.9,
+  "cgPctMac": 23.4
+ },
+ {
+  "n": 49,
+  "name": "PA-18 floats, PA-18 chord",
+  "file": "builds/candidates/pa18_floats_chord160.json",
+  "litres": 136,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 136,
+    "along": 0.28,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 97.9,
+  "tomKg": 746,
+  "cgPctMac": 27.7
+ },
+ {
+  "n": 85,
+  "name": "Archaeopteryx-alike",
+  "file": "builds/archaeopteryx_2026-11-10.json",
+  "litres": 0,
+  "tanks": [
+   {
+    "bay": "cabin",
+    "cap": 1,
+    "along": 0.85,
+    "form": "box"
+   },
+   {
+    "bay": "cabin",
+    "cap": 1,
+    "along": 0.85,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 0,
+  "tomKg": 166.1,
+  "cgPctMac": 48.6
+ },
+ {
+  "n": 90,
+  "name": "Jodel D112, the D.112 wing (jodel_geo)",
+  "file": "builds/candidates/jodel_geo.json",
+  "litres": 59,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 59,
+    "along": -0.287,
+    "form": "deck"
+   }
+  ],
+  "fuelKg": 42.5,
+  "tomKg": 463.5,
+  "cgPctMac": 26.5
+ },
+ {
+  "n": 92,
+  "name": "Test copy: Cub with the heads out (GATE COOL)",
+  "file": "tools/fixtures/test_copies/cool_heads_out_cub.json",
+  "litres": 21,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 21,
+    "along": -0.117,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 15.1,
+  "tomKg": 451.3,
+  "cgPctMac": 22.8
+ },
+ {
+  "n": 93,
+  "name": "Test copy: Carbon Cub SS with the pod (GATE SKIS)",
+  "file": "tools/fixtures/test_copies/carbon_cub_ss_pod.json",
+  "litres": 91,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 91,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 65.5,
+  "tomKg": 574.4,
+  "cgPctMac": 21.7
+ },
+ {
+  "n": 94,
+  "name": "Test copy: Carbon Cub SS on skis (GATE SKIS)",
+  "file": "tools/fixtures/test_copies/carbon_cub_ss_skis.json",
+  "litres": 91,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 91,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 65.5,
+  "tomKg": 609.3,
+  "cgPctMac": 21.3
+ },
+ {
+  "n": 95,
+  "name": "Test copy: PC-6 on skis (GATES SKIS, SNOWFLY)",
+  "file": "tools/fixtures/test_copies/pc6_skis.json",
+  "litres": 492,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 492,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 393.6,
+  "tomKg": 1837.6,
+  "cgPctMac": 36
+ },
+ {
+  "n": 96,
+  "name": "Test copy: flying boat on the launch trailer (GATE TRAILER)",
+  "file": "tools/fixtures/test_copies/trailer_hull_classic_pylon.json",
+  "litres": 25,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 25,
+    "along": -0.116,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 18,
+  "tomKg": 913.5,
+  "cgPctMac": 59.4
+ },
+ {
+  "n": 3,
+  "name": "Test copy: Wilga-class host (the Sep corrected C172; GATE WILGAGEAR only - its other readers move to list:50 in ONE-CESSNA)",
+  "file": "tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json",
+  "litres": 191,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 191,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 137.5,
+  "tomKg": 978.7,
+  "cgPctMac": 35
+ },
+ {
+  "n": 14,
+  "name": "Test copy: Cub with the STOL kit",
+  "file": "tools/fixtures/test_copies/stol_cub_kit.json",
+  "litres": 45,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 45,
+    "along": -0.17,
+    "form": "deck"
+   }
+  ],
+  "fuelKg": 32.4,
+  "tomKg": 495.1,
+  "cgPctMac": 23.7
+ },
+ {
+  "n": 16,
+  "name": "Test copy: Cub with the drawn rear window",
+  "file": "tools/fixtures/test_copies/cub_quadwin_2026-10.json",
+  "litres": 45,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 45,
+    "along": -0.17,
+    "form": "deck"
+   }
+  ],
+  "fuelKg": 32.4,
+  "tomKg": 479,
+  "cgPctMac": 23.3
+ },
+ {
+  "n": 19,
+  "name": "Test copy: Birdman (the Chinook as first saved)",
+  "file": "tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json",
+  "litres": 17,
+  "tanks": [
+   {
+    "bay": "aftCabin",
+    "cap": 17,
+    "along": 1.9,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 12.2,
+  "tomKg": 386.4,
+  "cgPctMac": 59.4
+ },
+ {
+  "n": 20,
+  "name": "Test copy: twin ultralight (the red twin)",
+  "file": "tools/fixtures/test_copies/build_v7_twin_2026-09-04.json",
+  "litres": 19,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 19,
+    "along": -0.159,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 13.7,
+  "tomKg": 403.1,
+  "cgPctMac": 21.1
+ },
+ {
+  "n": 28,
+  "name": "Test copy: twin ultralight, land (the career twin floatplane's file - held until the career flies list:27)",
+  "file": "tools/fixtures/build_v7_ultralight_2026-09-05.json",
+  "litres": 19,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 19,
+    "along": -0.075,
+    "form": "cyl"
+   }
+  ],
+  "fuelKg": 13.7,
+  "tomKg": 424.3,
+  "cgPctMac": 29.8
+ },
+ {
+  "n": 29,
+  "name": "Test copy: twin boom",
+  "file": "tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json",
+  "litres": 40,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 40,
+    "along": -0.152,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 28.8,
+  "tomKg": 465.4,
+  "cgPctMac": 9.9
+ },
+ {
+  "n": 30,
+  "name": "Test copy: composite Jodel",
+  "file": "tools/fixtures/test_copies/composite_jodel_2026-10-07.json",
+  "litres": 53,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 53,
+    "along": -0.257,
+    "form": "deck"
+   }
+  ],
+  "fuelKg": 38.2,
+  "tomKg": 490.1,
+  "cgPctMac": 25.3
+ },
+ {
+  "n": 33,
+  "name": "Test copy: Twin busher 2",
+  "file": "tools/fixtures/test_copies/Twin_busher_floats_2.json",
+  "litres": 114,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 114,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 82.1,
+  "tomKg": 796.3,
+  "cgPctMac": 67.2
+ },
+ {
+  "n": 34,
+  "name": "Test copy: Twin busher 3",
+  "file": "tools/fixtures/test_copies/Twin_busher_floats_3.json",
+  "litres": 114,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 114,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 82.1,
+  "tomKg": 812.8,
+  "cgPctMac": 76.5
+ },
+ {
+  "n": 51,
+  "name": "Test copy: 172R on Wipline 2350, STC prop (REAL-FIGURES c172rf; retiring: what REAL-FIGURES tests for the floats is decided in ONE-CESSNA, with them)",
+  "file": "tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json",
+  "litres": 212,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 212,
+    "along": 0.28,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 152.6,
+  "tomKg": 1124.4,
+  "cgPctMac": 38.1
+ },
+ {
+  "n": 42,
+  "name": "Test copy: Super Petrel V0",
+  "file": "tools/fixtures/test_copies/superpetrel_V0.json",
+  "litres": 72,
+  "tanks": [
+   {
+    "bay": "aftCabin",
+    "cap": 72,
+    "along": 2.822,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 51.8,
+  "tomKg": 542.2,
+  "cgPctMac": 23.5
+ },
+ {
+  "n": 31,
+  "name": "Test copy: flydiy-build 3",
+  "file": "tools/fixtures/test_copies/flydiy-build (3).json",
+  "litres": 0,
+  "tanks": [
+   {
+    "bay": "cabin",
+    "cap": 2,
+    "along": 1.216,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 0,
+  "tomKg": 434,
+  "cgPctMac": 44.1
+ },
+ {
+  "n": 57,
+  "name": "PC-6 Turbo Porter",
+  "file": "builds/candidates/pc6_drafting_2026-11-11.json",
+  "litres": 492,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 492,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 393.6,
+  "tomKg": 1692,
+  "cgPctMac": 37.8
+ },
+ {
+  "n": 58,
+  "name": "PC-6 on Wiplines",
+  "file": "builds/candidates/pc6_floats_2026-11-13.json",
+  "litres": 492,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 492,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 393.6,
+  "tomKg": 2101,
+  "cgPctMac": 27.1
+ },
+ {
+  "n": 91,
+  "name": "Test copy: 172R on Wipline 2350, land prop (retiring with c172rf)",
+  "file": "tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json",
+  "litres": 212,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 212,
+    "along": 0.28,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 152.6,
+  "tomKg": 1121.8,
+  "cgPctMac": 38.3
+ },
+ {
+  "n": 62,
+  "name": "Test copy: bench fixture",
+  "file": "tools/fixtures/test_copies/_bench_fixture_build.json",
+  "litres": 45,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 45,
+    "along": -0.15,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 32.4,
+  "tomKg": 513.1,
+  "cgPctMac": 18.2
+ },
+ {
+  "n": 64,
+  "name": "Test copy: C172 on Wipline 2350, Sep (retiring: to list:4 in ONE-CESSNA)",
+  "file": "tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json",
+  "litres": 28,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 28,
+    "along": -0.151,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 20.2,
+  "tomKg": 975.1,
+  "cgPctMac": 22.1
+ },
+ {
+  "n": 65,
+  "name": "Test copy: four-engine starter",
+  "file": "tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json",
+  "litres": 45,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 45,
+    "along": -0.295,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 32.4,
+  "tomKg": 939,
+  "cgPctMac": 16.5
+ },
+ {
+  "n": 66,
+  "name": "Test copy: push-pull starter",
+  "file": "tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json",
+  "litres": 45,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 45,
+    "along": -0.151,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 32.4,
+  "tomKg": 1039.5,
+  "cgPctMac": 28.5
+ },
+ {
+  "n": 67,
+  "name": "Test copy: trimotor starter",
+  "file": "tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json",
+  "litres": 45,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 45,
+    "along": -0.151,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 32.4,
+  "tomKg": 827,
+  "cgPctMac": 14.8
+ },
+ {
+  "n": 69,
+  "name": "Test copy: stock, v9 (Sep)",
+  "file": "tools/fixtures/test_copies/build_v9_stock_2026-09-15.json",
+  "litres": 45,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 45,
+    "along": -0.15,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 32.4,
+  "tomKg": 513.1,
+  "cgPctMac": 18.2
+ },
+ {
+  "n": 70,
+  "name": "Test copy: career Cessna, pod variant (retiring: to list:50 in ONE-CESSNA)",
+  "file": "tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json",
+  "litres": 28,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 28,
+    "along": -0.151,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 20.2,
+  "tomKg": 905.6,
+  "cgPctMac": 18.9
+ },
+ {
+  "n": 72,
+  "name": "Test copy: DC-3, Oct study",
+  "file": "tools/fixtures/test_copies/dc3_2026-10.json",
+  "litres": 3110,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 1555,
+    "along": null,
+    "form": "box"
+   },
+   {
+    "bay": "wingRoot",
+    "cap": 1555,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 2239.2,
+  "tomKg": 9108.2,
+  "cgPctMac": 51.4
+ },
+ {
+  "n": 73,
+  "name": "Test copy: DC-3 study",
+  "file": "tools/fixtures/test_copies/dc3_study_2026-10-23.json",
+  "litres": 1200,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 600,
+    "along": null,
+    "form": "box"
+   },
+   {
+    "bay": "wingRoot",
+    "cap": 600,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 864,
+  "tomKg": 4272.9,
+  "cgPctMac": 22.5
+ },
+ {
+  "n": 74,
+  "name": "Test copy: DC-3 study, full size",
+  "file": "tools/fixtures/test_copies/dc3_study_fullsize_2026-10-23.json",
+  "loadErrors": [
+   "tail: the drawn vHeight 3.009m is outside the flown envelope 0.6–3m and flies clamped — the drawn tail is not the flown tail"
+  ],
+  "litres": 2000,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 1000,
+    "along": null,
+    "form": "box"
+   },
+   {
+    "bay": "wingRoot",
+    "cap": 1000,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 1440,
+  "tomKg": 5276.3,
+  "cgPctMac": 37.1
+ },
+ {
+  "n": 75,
+  "name": "Test copy: Mosquito repro",
+  "file": "tools/fixtures/test_copies/mosquito.json",
+  "litres": 124,
+  "tanks": [
+   {
+    "bay": "cabin",
+    "cap": 124,
+    "along": 1.449,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 89.3,
+  "tomKg": 680.3,
+  "cgPctMac": 35.4
+ },
+ {
+  "n": 76,
+  "name": "Test copy: Mosquito repro 1",
+  "file": "tools/fixtures/test_copies/mosquito_1.json",
+  "litres": 124,
+  "tanks": [
+   {
+    "bay": "cabin",
+    "cap": 124,
+    "along": 1.449,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 89.3,
+  "tomKg": 680.1,
+  "cgPctMac": 35.3
+ },
+ {
+  "n": 77,
+  "name": "Test copy: Mosquito repro 2",
+  "file": "tools/fixtures/test_copies/mosquito_2.json",
+  "litres": 124,
+  "tanks": [
+   {
+    "bay": "cabin",
+    "cap": 124,
+    "along": 1.449,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 89.3,
+  "tomKg": 524.4,
+  "cgPctMac": 23.5
+ },
+ {
+  "n": 78,
+  "name": "Test copy: Mosquito repro 3",
+  "file": "tools/fixtures/test_copies/mosquito_3.json",
+  "litres": 63,
+  "tanks": [
+   {
+    "bay": "cabin",
+    "cap": 63,
+    "along": 1.449,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 45.4,
+  "tomKg": 466.8,
+  "cgPctMac": 14.2
+ },
+ {
+  "n": 79,
+  "name": "Test copy: Rufus as found (Oct 18)",
+  "file": "tools/fixtures/test_copies/rufus_2026-10-18.json",
+  "litres": 16,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 16,
+    "along": -0.008,
+    "form": "cyl"
+   }
+  ],
+  "fuelKg": 11.5,
+  "tomKg": 405.4,
+  "cgPctMac": 10.9
+ },
+ {
+  "n": 80,
+  "name": "Test copy: Rufus repro (before its certificate)",
+  "file": "tools/fixtures/test_copies/rufus_2026-10-18_certified.json",
+  "litres": 16,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 16,
+    "along": -0.008,
+    "form": "cyl"
+   }
+  ],
+  "fuelKg": 11.5,
+  "tomKg": 365.6,
+  "cgPctMac": 24.7
+ },
+ {
+  "n": 81,
+  "name": "Test copy: Spitfire WIP card",
+  "file": "tools/fixtures/test_copies/spitfire_wip_2026-10.json",
+  "litres": 45,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 45,
+    "along": -0.305,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 32.4,
+  "tomKg": 1566.4,
+  "cgPctMac": -6.3
+ },
+ {
+  "n": 83,
+  "name": "Test copy: Tiger Moth, earlier card",
+  "file": "tools/fixtures/test_copies/tigermoth_2026-10.json",
+  "litres": 87,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 87,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 62.6,
+  "tomKg": 798.4,
+  "cgPctMac": 28.2
+ },
+ {
+  "n": 88,
+  "name": "Test copy: Super Petrel V4.1, the test set",
+  "file": "tools/fixtures/test_copies/superpetrel_V4_1.json",
+  "litres": 72,
+  "tanks": [
+   {
+    "bay": "aftCabin",
+    "cap": 72,
+    "along": 2.822,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 51.8,
+  "tomKg": 584.1,
+  "cgPctMac": 21.4
+ },
+ {
+  "n": 89,
+  "name": "Test copy: Ruckus, round struts and jury",
+  "file": "tools/fixtures/test_copies/ruckus_struts_2026-11-10.json",
+  "litres": 19,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 19,
+    "along": -0.018,
+    "form": "cyl"
+   }
+  ],
+  "fuelKg": 13.7,
+  "tomKg": 250.9,
+  "cgPctMac": 37.1
+ },
+ {
+  "n": 84,
+  "name": "Test copy: Cub, garage-lag save",
+  "file": "tools/fixtures/test_copies/garage_lag_cub_wip.json",
+  "litres": 29,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 29,
+    "along": -0.117,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 20.9,
+  "tomKg": 464.2,
+  "cgPctMac": 24.5
+ },
+ {
+  "n": 97,
+  "name": "LS4-alike",
+  "file": "builds/candidates/ls4_2026-11.json",
+  "litres": 0,
+  "tanks": [],
+  "fuelKg": 0,
+  "tomKg": 481.7,
+  "cgPctMac": 24.8
+ },
+ {
+  "n": 98,
+  "name": "Test copy: light metal Cessna with the STOL kit",
+  "file": "tools/fixtures/test_copies/cessna172_stol_kit.json",
+  "litres": 25,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 25,
+    "along": -0.116,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 18,
+  "tomKg": 890.8,
+  "cgPctMac": 18.1
+ },
+ {
+  "n": 99,
+  "name": "Test copy: Cessna 172 with the STOL kit",
+  "file": "tools/fixtures/test_copies/cessna172r_stol_kit.json",
+  "litres": 212,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 212,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 152.6,
+  "tomKg": 1072.3,
+  "cgPctMac": 32.4
+ },
+ {
+  "n": 100,
+  "name": "Test copy: the user's Lazair (Nov 24)",
+  "file": "tools/fixtures/test_copies/lazair_user_2026-11-24.json",
+  "litres": 20,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 20,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 14.4,
+  "tomKg": 292.8,
+  "cgPctMac": 34.2
+ },
+ {
+  "n": 101,
+  "name": "Test copy: the user's Minimax (Nov 24)",
+  "file": "tools/fixtures/test_copies/minimax_derived_2026-11-24.json",
+  "litres": 22,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 22,
+    "along": 0.117,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 15.8,
+  "tomKg": 290.8,
+  "cgPctMac": 29.1
+ },
+ {
+  "n": 102,
+  "name": "Beaver",
+  "file": "builds/player/beaver_2026-12-04.json",
+  "litres": 45,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 45,
+    "along": -0.15,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 32.4,
+  "tomKg": 1267.8,
+  "cgPctMac": 25
+ },
+ {
+  "n": 103,
+  "name": "Christen Eagle",
+  "file": "builds/player/christen_eagle_2026-12-04.json",
+  "litres": 90,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 90,
+    "along": -0.295,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 64.8,
+  "tomKg": 740.3,
+  "cgPctMac": 20.4
+ },
+ {
+  "n": 104,
+  "name": "Lazair",
+  "file": "builds/player/lazair_2026-12-04.json",
+  "litres": 20,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 20,
+    "along": null,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 14.4,
+  "tomKg": 275.8,
+  "cgPctMac": 41.6
+ },
+ {
+  "n": 105,
+  "name": "Mini-Max",
+  "file": "builds/player/minimax_2026-12-04.json",
+  "litres": 22,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 22,
+    "along": 0.117,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 15.8,
+  "tomKg": 284.4,
+  "cgPctMac": 28.4
+ },
+ {
+  "n": 106,
+  "name": "Spitfire (WIP)",
+  "file": "builds/player/spitfire_wip_2026-12-04.json",
+  "litres": 319,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 319,
+    "along": -0.621,
+    "form": "deck"
+   }
+  ],
+  "fuelKg": 229.7,
+  "tomKg": 2487,
+  "cgPctMac": 28.9
+ },
+ {
+  "n": 107,
+  "name": "Chinook STOL",
+  "file": "builds/player/chinook_stol_2026-12-04.json",
+  "litres": 47,
+  "tanks": [
+   {
+    "bay": "cabin",
+    "cap": 47,
+    "along": 1.24,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 33.8,
+  "tomKg": 344.7,
+  "cgPctMac": 29.9
+ },
+ {
+  "n": 108,
+  "name": "Garage Touring Prototype",
+  "file": "builds/player/garage_touring_prototype_2026-12-04.json",
+  "litres": 21,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 21,
+    "along": -0.267,
+    "form": "deck"
+   }
+  ],
+  "fuelKg": 15.1,
+  "tomKg": 686.4,
+  "cgPctMac": 14.4
+ },
+ {
+  "n": 109,
+  "name": "PA-28 Cherokee",
+  "file": "builds/player/pa28_cherokee_2026-12-04.json",
+  "litres": 65,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 65,
+    "along": -0.298,
+    "form": "deck"
+   }
+  ],
+  "fuelKg": 46.8,
+  "tomKg": 800.6,
+  "cgPctMac": 37.3
+ },
+ {
+  "n": 110,
+  "name": "Pipistrel Starter",
+  "file": "builds/player/pipistrel_starter_2026-12-04.json",
+  "litres": 0,
+  "tanks": [
+   {
+    "bay": "cabin",
+    "cap": 2,
+    "along": 1.216,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 0,
+  "tomKg": 379.3,
+  "cgPctMac": 44.7
+ },
+ {
+  "n": 111,
+  "name": "Risen",
+  "file": "builds/player/risen_2026-12-04.json",
+  "litres": 75,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 75,
+    "along": 0.199,
+    "form": "deck"
+   }
+  ],
+  "fuelKg": 54,
+  "tomKg": 445.6,
+  "cgPctMac": 28.9
+ },
+ {
+  "n": 112,
+  "name": "Test copy: Chinook reference",
+  "file": "builds/chinook_2026-09-21_corrected.json",
+  "litres": 38,
+  "tanks": [
+   {
+    "bay": "strut",
+    "cap": 38,
+    "along": 0.5,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 27.4,
+  "tomKg": 385.7,
+  "cgPctMac": 39.9
+ },
+ {
+  "n": 113,
+  "name": "Cessna STOL",
+  "file": "builds/cessna_stol_2026-12-07.json",
+  "litres": 212,
+  "tanks": [
+   {
+    "bay": "wingRoot",
+    "cap": 212,
+    "along": 0.38,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 152.6,
+  "tomKg": 1134.3,
+  "cgPctMac": 29.6
+ },
+ {
+  "n": 114,
+  "name": "Boat lab: Aft blade pusher",
+  "file": "builds/boatlab/aftBlade.json",
+  "litres": 25,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 25,
+    "along": -0.116,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 18,
+  "tomKg": 783,
+  "cgPctMac": 61.8
+ },
+ {
+  "n": 115,
+  "name": "Boat lab: Fin tractor on tip floats",
+  "file": "builds/boatlab/seawind.json",
+  "litres": 25,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 25,
+    "along": -0.116,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 18,
+  "tomKg": 849.4,
+  "cgPctMac": 91.3
+ },
+ {
+  "n": 116,
+  "name": "Boat lab: Pylon tractor",
+  "file": "builds/boatlab/pylonTractor.json",
+  "litres": 25,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 25,
+    "along": -0.116,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 18,
+  "tomKg": 912.6,
+  "cgPctMac": 40.4
+ },
+ {
+  "n": 117,
+  "name": "Boat lab: Twin on the hull",
+  "file": "builds/boatlab/be103.json",
+  "litres": 25,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 25,
+    "along": -0.116,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 18,
+  "tomKg": 1024.4,
+  "cgPctMac": 69.2
+ },
+ {
+  "n": 118,
+  "name": "Boat lab: Tandem pylon push-pull",
+  "file": "builds/boatlab/tandem.json",
+  "litres": 25,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 25,
+    "along": -0.116,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 18,
+  "tomKg": 855.6,
+  "cgPctMac": 50.3
+ },
+ {
+  "n": 119,
+  "name": "Boat lab: Rod boat",
+  "file": "builds/boatlab/rodBoat.json",
+  "litres": 25,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 25,
+    "along": -0.116,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 18,
+  "tomKg": 754.1,
+  "cgPctMac": 53.3
+ },
+ {
+  "n": 120,
+  "name": "Boat lab: Two-step hull",
+  "file": "builds/boatlab/twoStep.json",
+  "litres": 25,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 25,
+    "along": -0.116,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 18,
+  "tomKg": 911.5,
+  "cgPctMac": 59.2
+ },
+ {
+  "n": 121,
+  "name": "Boat lab: Four bare engines",
+  "file": "builds/boatlab/fourBare.json",
+  "litres": 25,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 25,
+    "along": -0.116,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 18,
+  "tomKg": 994.2,
+  "cgPctMac": 42
+ },
+ {
+  "n": 122,
+  "name": "Boat lab: Twin-boom pusher",
+  "file": "builds/boatlab/pushAft.json",
+  "litres": 25,
+  "tanks": [
+   {
+    "bay": "nose",
+    "cap": 25,
+    "along": -0.116,
+    "form": "box"
+   }
+  ],
+  "fuelKg": 18,
+  "tomKg": 773,
+  "cgPctMac": 63.8
+ }
+]
