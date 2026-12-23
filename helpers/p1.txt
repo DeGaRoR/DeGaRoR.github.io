@@ -24,6 +24,14 @@ YOUR JOBS (run them in this order, one at a time):
 
 For each job: a worktree on the full sha, `cd flyDiy && node tools/build.js` first where it says BUILD (uncommitted, never pushed), then from the repo root the command as given, split into batches of 6 gates (keep the order; same flags), a push after each batch. summary.txt: every gate's own GATE line, every FAIL row word for word (sharded gates judged by all shards; no GATE line = NO VERDICT with the reason). First line: DONE <id>: PASS n / FAIL n / NO VERDICT n.
 
+JOB floatcg-race-2 (from * Planes · seaplanes, WS-552 round 2; RUN IT FIRST, before the four above it in time). Out: claude/ci-results-floatcg-race-2 (skip if it exists).
+Ref: claude/floatcg-race-1 = 6486a90e20324d2435547bef569080132c0b2517 (round 1 2abad8927 + one source commit: the page capture waits for CAGE_ENERGY.balanceQuiet(); check 7's SLOW row also asks for 1 build). M = master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. From flyDiy/; results in ci/floatcg-race-2/. Built files are NEVER committed or pushed: build in the worktree only, as in round 1.
+ 1. On the ref, not yet built: FLYDIY_JOIN_NOCACHE=1 node tools/_joinparity_check.js > jp_branch.log 2>&1. Expected: check 7 all PASS.
+ 2. CONTROL, a scratch copy of the ref (a second worktree, never committed or pushed): in tools/_cage_energy.js replace the one text `balanceApply(r, balStale())` with `balanceApply(r, false)`, the same command > jp_control.log 2>&1. Expected: check 7's third row (SLOW ... built nothing) FAILS (2 builds). Push after step 2.
+ 3. PAGE CAPTURES: node tools/build.js on the ref (uncommitted), then three in a row: node tools/join_parity_page.js --only twinFloats --jobs 1 --out ci/floatcg-race-2/page_<n>.json (n = 1, 2, 3). Then the same three on M built in its own worktree (page_m<n>.json). Table: each capture's twinFloats spec.gear.floats x / y beside node's x 1.21968 / y -0.45508, and each capture's wall time. Push after step 3.
+ 4. NARROW GATES (not the battery), on the ref built and on M built, --jobs=2: node tools/run_gates.js --no-build --verbose --jobs=2 --only=JOINPARITY,ENERGY,FLOATKIT,BOATLAB,SIMWORKER,INSTANT,CREWLOAD,GPSFACE,COMMITHYGIENE > gates_<A|M>.log 2>&1 (all 9 exist on both). List every gate whose verdict differs, by name, and every FAIL row on the ref side that M does not have, word for word.
+summary.txt: the SHAs, every check 7 line from both jp logs word for word, both jp logs' last line, the step 3 table, the step 4 list, and DONE floatcg-race-2 as the first line on the last push. Push the jp_*.log, page_*.json and gates_*.log files too.
+
 JOB planes-finkeel-a3 (from * Planes). Sha 72527483cc79592897c6c7490193d4ed6b298b81. BUILD. Out: claude/ci-results-planes-finkeel-a3.
   node flyDiy/tools/run_gates.js --jobs=2 --verbose --only=FINKEEL,FIN,REALBAND,TAKEOFF,STOL,DESIGNCHECK,GEOPARITY,JOINPARITY,SPECFIX,TAILWHEEL,ARCHETYPES,GEN,JOIN
 
