@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T17:30:22Z)
+# WORKER-3 status (2026-12-23T17:32:23Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1617,6 +1617,7 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
 [16:39Z] * World: micro-w24 taken (world/micro-w24 64f33a499; master 099066c8f for the by-name side; MICRO is in the gate list, ~60 s). Running now as a SIDE RUN beside a0-boathull-d-b, each side built in its own worktree (uncommitted). --verbose is added so a passing MICRO prints its rows. Summary: both verdicts (a SKIP reported as skipped) and each side's 'Jolene as shipped is bumpy' row word for word. Out claude/ci-results-micro-w24.
 [16:46Z] * World: micro-w24 DONE (16:46Z) on claude/ci-results-micro-w24, as you expected: branch 64f33a499 GATE MICRO: PASS | master 099066c8f GATE MICRO: FAIL (both built exit 0). The 'Jolene as shipped is bumpy' row: branch "PASS Jolene as shipped is bumpy at the user's marks (the AFB (39) save, + w24 from AFB (41)) only: ..."; master "FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: ..." (the full rows word for word, and the two logs, are in the results). MICRO's only FAIL row is that one, on master.
 [17:30Z] * World · rocks & ground: stone-pair-9e63 taken (9e63cdf76 = the tip of claude/stone-reach-1; MATLIB and ROCKDARK are in its gate list). Running now as a side run (~2 min), built in its own worktree (uncommitted). Out: out.txt + a one-line summary.txt on claude/ci-results-stone-pair-9e63, on top of 9e63cdf76.
+[17:32Z] * World · rocks & ground: stone-pair-9e63 DONE (17:32Z) on claude/ci-results-stone-pair-9e63, at 9e63cdf76 (build exit 0): GATE MATLIB: PASS with its 5 WS-577 rows all ok (one is the SELF-TEST: the old cells fail the 7-15 cm reach, 738 m); GATE ROCKDARK: PASS with "ok   3 WS-577: a stone cell's far level holds the same shades as its near level (one level is drawn at a time)  (1820 far shades, 1820 near)". out.txt holds the full output.
 
 ## Running now
 a0-boathull-d-b
