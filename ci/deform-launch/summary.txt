@@ -1,1 +1,57 @@
-INTERIM (parts 1, 2, 4 done; part 3 running, out/cd_*). See the final summary when it lands.
+DONE deform-launch: runs yes; Archaeopteryx nose bay r 2.31 (governing drop, compression / Euler; UNCHANGED F vs B: no launch case reaches S0-S1); movers Archaeopteryx, LS4 (only); sized +1.80 kg Archaeopteryx / +28.46 kg LS4; cert time x1.05 (Archaeopteryx x1.03, LS4 x1.07).
+
+!! WHY THE ARCHAEOPTERYX NOSE BAY DOES NOT MOVE: its spec has NO category 'sailplane' (spec.category is undefined), so 66_gen_cert's "a sailplane's nose" hook is never
+   added. Its only hook is refs.towHook = node 131 'TOWH' at x +1.587 (y -0.01, z 0), attached to S2BL/S2BR/S2TL/S2TR and the mast (MST), not to S0-S1. The cable
+   loads go into S2 and the mast; the nose bay's Ft/Fc are identical to the bit on B and F. If the nose is meant to be certified for the car tow / the push,
+   the card needs category 'sailplane' (or a hook at the nose).
+!! THE LS4's "nose" hook is node 30 'ENGL' (x -0.486, y 0.316, z -0.174), the foremost node with |z| < 0.25 and y - cg_y < 0.3. It is the LEFT one of an ENGL/ENGR
+   pair, 0.17 m off the plane of symmetry, not a centreline nose node. Worth checking that this is the intended tow point.
+
+Sides: F = origin/claude/deform-sizing-wip 25f9e55a83 (GEN_CERT_V 9, the CS-22 launching loads), B = 68ffa3a9a6 (its parent, V 8), both built, uncommitted.
+1) RUNS: genCertify on F, no throw on either glider.
+   Archaeopteryx: 70 cases (B 60). New: tow581a / b / c / dR / dL, winch583_0 / 25 / 50 / 75, hook585 (one hook, so no _0/_1).
+     Hook TOWH (node 131). Wmax 1629.9 N, so Qnom = the 5000 N floor (1.3 Wmax = 2119). unconv: none. Cert 73.0 s F vs 71.0 s B (x1.03).
+   LS4: 71 cases (B 52). Two hooks, so each launch case appears with _0 (TOWH, node 106, refs.towHook) and _1 (ENGL, node 30, the "sailplane nose"), plus hook585.
+     Wmax 4603.5 N, so Qnom 5984.6 N (1.3 Wmax). unconv: none. Cert 114.5 s F vs 107.0 s B (x1.07).
+   (Hooks, Wmax and Qnom are restated from the 66_gen_cert block: refs.towHook + the sailplane nose rule; Wmax = 9.81 max(node-mass sum, parts.gauge.W0).
+    All four certificates ran at once on 4 cores.)
+2) THE NOSE BAY. Each row: B -> F, governing case on F, r = ask / physics ceiling (_size_probe's ratios, verbatim). Full tables: out/l12_*.json.
+   Archaeopteryx S0-S1 (42-51): EVERY Ft, Fc and r is IDENTICAL on B and F.
+     44/45 S0TL-S1TL / S0TR-S1TR (opening): Ft 0.589, Fc 1.046 kN; byT hookSideR, byC drop; r 2.312 (compression, Euler: physics fc 0.35 kN).
+     46/47 S0TL-S1BL / TR-BR: Ft 2.812, Fc 0.885; drop / drop; r 2.143.
+     48/49 S0TL-S1TR / TR-TL (opening): Ft 0.562, Fc 0.741; drop / drop; r 2.140.
+     42/43 S0BL-S1BL / BR: r 1.427.   50/51 S0BL-S1BR / BR-BL: r 1.164.
+     So the bay is already past its ceiling on B (r up to 2.31), from the DROP case in compression.
+   Archaeopteryx hook attachment (TOWH-S2B/T L/R, TOWH-MST x6): Ft rises, e.g. 682/683 TOWH-MST 0.814 -> 2.237 kN and 678/679 TOWH-S2B 1.204 -> 2.389, all governed by hook585.
+     But r stays tiny: 0.02-0.03 -> 0.03-0.065.
+   LS4 S0-S1:
+     44/45 S0T-S1T (opening): Ft 3.440 -> 5.221 (winch583_75_1); Fc 9.076 unchanged (impactNoseL); r 0.267 unchanged (compression still governs).
+     48/49: Ft 2.699 -> 3.202 (winch583_75_1); r 0.137 -> 0.162 and 0.113 -> 0.134.
+     42/43 S0B-S1B: Ft 1.537 -> 3.844 (tow581dR_1); r 0.123 -> 0.123 / 0.113.
+     46/47 and 50/51: r 0.24 / 0.08, unchanged.
+   LS4 hook attachments:
+     ENGL-S0TL (fitting) 110: Ft 0.945 -> 10.275 kN (hook585); Fc 19.341 (impactNoseL); r 1.031 unchanged (compression governs).
+     ENGL-S0BL 111: Ft 0.226 -> 4.540, r 0.384.   ENGL-S0BR 112: Ft 1.041 -> 4.106, r 0.575.   ENGL-ENGR 109: r 0.064 -> 0.101.
+     TOWH-S2B 474/475: Fc 0.642 -> 3.242 (hook585); r 0.20 unchanged.   TOWH-S2T 476/477: r 0.13.
+3) WHO ELSE MOVES (fleet.txt): every plane_lists file certified on F and B, Ft and Fc compared to the bit (Float64).
+   100 compared: 98 identical, 2 movers. The movers are exactly the 2 builds that have a tow hook or are a sailplane: the Archaeopteryx (towHook) and the LS4
+   (sailplane + towHook). No other build moved.
+     Archaeopteryx: 19 members' Ft / 8 members' Fc move; max |dFt| TOWH-MST beam 682, 0.814 -> 2.237 kN (hook585).
+     LS4: 17 Ft / 14 Fc; max |dFt| ENGL-S0TL beam 110, 0.945 -> 10.275 kN (hook585).
+   1 row has no file on either side: builds/cessna172r_floats_2026-11-08.json.
+   Fleet cert time F 6115 s vs B 5402 s (x1.13), but F's half shared the box with the camel job and the sizing runs. Not clean; use part 1's per-glider factors.
+4) SIZING ON F (_size_probe --cap=8 --rounds=5; out/sz4_*.jsonl). The final members' r come from the same loop rerun with the map saved (sz2c.js: same sized
+   counts, 76 / 148) and read by memr.js (out/map4_*, memr_*, d4_* = the destroy replica).
+   Archaeopteryx: empty 81.14 -> 82.94 kg (+1.80, +2.2 %), 76 members sized.
+     By class: fuselage +1.58, fittings +0.15, tail +0.08, wing 0.
+     Under-counts per round: 68 / 48 / 15 / 7 / 7 / 6. stillUnder 6, atCap none.
+     destroy BROKE AT 6.17 g -> 6.11 g.
+     Nose bay final r: 44/45 x2.90 -> r 1.004 (Euler, still just over 1); 46/47 x2.36 -> 0.958; 50/51 x1.16 -> 0.946; 48/49 x2.14 -> 0.847; 42/43 x1.43 -> 0.781.
+       All governed by drop.
+   LS4: empty 219.27 -> 247.73 kg (+28.46, +13.0 %), 148 members sized.
+     By class: wing +21.86, fittings +5.73, tail +0.63.
+     Under-counts per round: 115 / 85 / 68 / 33 / 45 / 55. It rises again from round 4: not converging. stillUnder 55.
+     atCap 10, all at x8: VX-S6T L/R 2.07, VX-TPB x2 1.34, VX-TPT x2 1.18, HF-S6T L/R 1.11, VX-S6T L/R 1.08 - fin and stab fittings, elevUpD / elevUpDuL.
+     destroy BROKE AT 3.37 g -> 7.45 g. unconv 1 in rounds 1, 3 and 4.
+     Nose bay final r: all S0-S1 unsized (r <= 0.28); the one hook member over 1 is ENGL-S0TL 110 (x1.08 -> r 1.003, compression, impactNoseR).
+Files: launch.js (parts 1-2), certdump.js + cmp3.py (part 3, fleet.txt), memr.js (part 4 member r); out/.

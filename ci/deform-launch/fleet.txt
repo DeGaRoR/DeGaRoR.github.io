@@ -1,24 +1,8 @@
-files compared 34: identical 33, movers 1, errors 1, missing 17
-hooked or sailplane on F (refs.towHook or category sailplane): 1: builds/archaeopteryx_2026-11-10.json
+files compared 100: identical 98, movers 2, errors 1, missing 0
+hooked or sailplane on F (refs.towHook or category sailplane): 2: builds/archaeopteryx_2026-11-10.json, builds/candidates/ls4_2026-11.json
 movers NOT hooked/sailplane: none
 hooked/sailplane that did NOT move: none
 MOVER builds/archaeopteryx_2026-11-10.json [None, towHook [131]] members moved Ft 19 / Fc 8 | max dFt TOWH-MST beam 682: 0.814 -> 2.237 kN (F case hook585) | max dFc TOWH-S2TL beam 680: 0.436 -> 0.997 kN (F case hook585)
+MOVER builds/candidates/ls4_2026-11.json [sailplane, towHook [106]] members moved Ft 17 / Fc 14 | max dFt ENGL-S0TL beam 110: 0.945 -> 10.275 kN (F case hook585) | max dFc TOWH-S2BL beam 474: 0.642 -> 3.242 kN (F case hook585)
 ERROR builds/cessna172r_floats_2026-11-08.json: F ENOENT: no such file or directory, open '/workspace/wt/lf/flyDiy/builds/cessna172r_floats_2026-11-08.json' | B ENOENT: no such file or directory, open '/workspace/wt/sz/flyDiy/builds/cessna172r_floats_2026-11-08.json'
-MISSING builds/candidates/pc6_floats_2026-11-13.json (no B)
-MISSING tools/fixtures/build_v7_ultralight_2026-09-05.json (no B)
-MISSING tools/fixtures/test_copies/Twin_busher_floats_2.json (no B)
-MISSING tools/fixtures/test_copies/Twin_busher_floats_3.json (no B)
-MISSING tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json (no B)
-MISSING tools/fixtures/test_copies/build_v7_twin_2026-09-04.json (no B)
-MISSING tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json (no B)
-MISSING tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json (no B)
-MISSING tools/fixtures/test_copies/carbon_cub_ss_skis.json (no B)
-MISSING tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json (no B)
-MISSING tools/fixtures/test_copies/composite_jodel_2026-10-07.json (no B)
-MISSING tools/fixtures/test_copies/cub_quadwin_2026-10.json (no B)
-MISSING tools/fixtures/test_copies/flydiy-build (3).json (no B)
-MISSING tools/fixtures/test_copies/pc6_skis.json (no B)
-MISSING tools/fixtures/test_copies/stol_cub_kit.json (no B)
-MISSING tools/fixtures/test_copies/superpetrel_V0.json (no B)
-MISSING tools/fixtures/test_copies/trailer_hull_classic_pylon.json (no B)
-cert time, all compared files: F 2093 s vs B 1903 s (x1.100); movers only: x0.479
+cert time, all compared files: F 6115 s vs B 5402 s (x1.132); movers only: x0.738
