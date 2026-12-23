@@ -111,11 +111,19 @@ console.log('DETERMINISM (5.2-9), the cards\' work');
 console.log('MONOTONE (5.2-4, the Cub)');
 {
   const d = defs[0][1], S0 = d.spec, base = coolOf(d);
-  const withC = patch => coolOf(d, Object.assign({}, S0, { cooling: Object.assign({}, S0.cooling, patch) }));
+  // (a patch of ring / band reaches each unit's own too: the join writes units[i].ring / band, and a unit's own wins over the
+  // whole cowl's - heatadv-2's NEG (b) found the row patching the whole cowl's alone, so the ring was never really moved)
+  const withC = patch => { const c = Object.assign({}, S0.cooling, patch);
+    if (Array.isArray(S0.cooling.units)) c.units = S0.cooling.units.map(u => { const v = Object.assign({}, u);
+      for (const k of ['ring', 'band']) if (k in patch && u[k] != null) v[k] = patch[k] === undefined ? u[k] : patch[k] === 'x2' ? Math.max(0.01, 2 * u[k]) : patch[k];
+      return v; });
+    if (c.ring === 'x2') c.ring = Math.max(0.01, 2 * (+S0.cooling.ring || 0));
+    return coolOf(d, Object.assign({}, S0, { cooling: c })); };
   // (the drawn way out at the firewall end: the RING when the join measured it - the lowered bottom is part of the ring then,
   // and the exit key is not read - else the lowered bottom's exit key, as before the ring)
   const OK = S0.cooling.ring != null ? 'ring' : 'exit', e0 = +S0.cooling[OK] || 0;
-  const big = withC({ [OK]: Math.max(0.01, 2 * e0) }), gill = withC({ [OK]: Math.max(0.01, 2 * e0), gills: 0.02 });
+  const dbl = OK === 'ring' ? 'x2' : Math.max(0.01, 2 * e0);
+  const big = withC({ [OK]: dbl }), gill = withC({ [OK]: dbl, gills: 0.02 });
   ok(big.hot.flow > base.hot.flow, 'a way out at the firewall end twice as big (' + OK + ') passes more air: ' + r3(base.hot.flow) + ' -> ' + r3(big.hot.flow) + ' kg/s');
   ok(gill.hot.flow > big.hot.flow && gill.cdA >= big.cdA, 'gills on top pass more again (' + r3(gill.hot.flow) + ' kg/s) and cost drag (cdA ' + r3(big.cdA) + ' -> ' + r3(gill.cdA) + ' m2)');
   const none = withC({ exit: 0, gills: 0, scoop: 0, nacInlet: 0, ring: OK === 'ring' ? 0 : undefined, band: OK === 'ring' ? 0 : undefined });
