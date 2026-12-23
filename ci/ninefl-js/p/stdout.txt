@@ -1,0 +1,4 @@
+jodel:w4:student done 862 s: capsized, 0 GA
+cell                      outcome   GA  | each approach: rollout m / s / agl, turn bank / thr (before) / s, above at rollout / gate / max, sink flown / cmd, how | touch past aim, sink
+jodel:w4:student          capsized   0  | 774m/34.6s/93m 12deg/0.18(0.28)/1.5s -3/-1/1 -6/-3.1 FLARE | 6 m, 0.38 m/s {"end":"parked-loop","short":145}
+## exit 0

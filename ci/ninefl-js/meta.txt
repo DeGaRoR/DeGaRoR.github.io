@@ -1,0 +1,12 @@
+job ninefl-js (from * Pilot)
+p HEAD e7f7f0e1ba50094a49e47fd25a7fb86751ec3e70 (want e7f7f0e1ba50094a49e47fd25a7fb86751ec3e70) start 2026-12-23T01:18:07Z
+p build: ## build exit 0
+p end 2026-12-23T01:32:34Z
+m HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (want 8dec759d69ab53a0ca2d5745bd10ef3e4429c302) start 2026-12-23T01:33:00Z
+m build: ## build exit 0
+m end 2026-12-23T01:48:21Z
+HEAD check: both match
+each side: node tools/build.js in its throwaway worktree (exit 0, never committed; <side>/build.log)
+cmd per side (from flyDiy/, nice 5): node --max-old-space-size=3500 tools/final_probe.js --cells jodel:w4:student --out ../ci/ninefl-js/<side> --json ../ci/ninefl-js/<side>/probe.json
+side p = e7f7f0e1ba50094a49e47fd25a7fb86751ec3e70 (claude/nine-strips-flare); side m = master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; run one after the other
+nproc 4; node v22.23.5

@@ -1,0 +1,63 @@
+[
+ {
+  "cell": "jodel:w4:student",
+  "outcome": "completed",
+  "t": 881,
+  "goArounds": 0,
+  "apps": [
+   {
+    "t0": 794.9,
+    "how": "FLARE",
+    "turn": {
+     "s": 1.3,
+     "bank": 6,
+     "thr": 0.21,
+     "thrMax": 0.28,
+     "thrBefore": 0.17,
+     "dh": -1.6,
+     "aboveIn": -5,
+     "aboveOut": -3
+    },
+    "rollout": {
+     "m": 731,
+     "s": 33.1,
+     "agl": 88,
+     "above": -3
+    },
+    "final": {
+     "vsMin": -5.1,
+     "cmdMin": -3.1,
+     "aboveMax": 1,
+     "aboveGate": -3
+    }
+   }
+  ],
+  "landing": {
+   "pastAim": 40,
+   "sink": 1.44,
+   "V": 15.6
+  },
+  "flare": {
+   "entryAgl": 7.45,
+   "entryVs": -4.22,
+   "t0": 842.7333333333333,
+   "dur": 6.2
+  },
+  "roll": {
+   "far": 27,
+   "end": 27,
+   "back": 1,
+   "thrMax": 1
+  },
+  "slopeRoll": {
+   "end": "parked-loop",
+   "short": 87
+  },
+  "damage": null,
+  "says": [
+   "632.8s terrain-react: the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 862 m (planned 861)",
+   "848.9s slope: rolling up a 31.0 % grade - power on to the top, 111 m",
+   "851.4s slope-parked: the nose swung off the roll - stopped on the brakes 87 m short of the top"
+  ]
+ }
+]

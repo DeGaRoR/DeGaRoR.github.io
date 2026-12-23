@@ -1,0 +1,15 @@
+DONE   side p: capsized, 0 GA (862 s) / side m: completed, 0 GA (917 s)   (both built; both exit 0)
+
+== side p, stdout whole:
+jodel:w4:student done 862 s: capsized, 0 GA
+cell                      outcome   GA  | each approach: rollout m / s / agl, turn bank / thr (before) / s, above at rollout / gate / max, sink flown / cmd, how | touch past aim, sink
+jodel:w4:student          capsized   0  | 774m/34.6s/93m 12deg/0.18(0.28)/1.5s -3/-1/1 -6/-3.1 FLARE | 6 m, 0.38 m/s {"end":"parked-loop","short":145}
+## exit 0
+
+== side m, stdout whole:
+jodel:w4:student done 917 s: completed, 0 GA
+cell                      outcome   GA  | each approach: rollout m / s / agl, turn bank / thr (before) / s, above at rollout / gate / max, sink flown / cmd, how | touch past aim, sink
+jodel:w4:student          completed  0  | 731m/33.1s/88m 6deg/0.21(0.17)/1.3s -3/-3/1 -5.1/-3.1 FLARE | 40 m, 1.44 m/s | roll 27 m, end 27, back 1 m, thr<=1 {"end":"parked-loop","short":87}
+## exit 0
+
+Files per side: stdout.txt, probe.json, jodel_w4_student.csv (the trace), build.log.

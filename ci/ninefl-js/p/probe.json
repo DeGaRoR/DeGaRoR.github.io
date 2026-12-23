@@ -1,0 +1,61 @@
+[
+ {
+  "cell": "jodel:w4:student",
+  "outcome": "capsized",
+  "t": 897,
+  "goArounds": 0,
+  "apps": [
+   {
+    "t0": 814.7,
+    "how": "FLARE",
+    "turn": {
+     "s": 1.5,
+     "bank": 12,
+     "thr": 0.18,
+     "thrMax": 0.22,
+     "thrBefore": 0.28,
+     "dh": -5.2,
+     "aboveIn": -3,
+     "aboveOut": -3
+    },
+    "rollout": {
+     "m": 774,
+     "s": 34.6,
+     "agl": 93,
+     "above": -3
+    },
+    "final": {
+     "vsMin": -6,
+     "cmdMin": -3.1,
+     "aboveMax": 1,
+     "aboveGate": -1
+    }
+   }
+  ],
+  "landing": {
+   "pastAim": 6,
+   "sink": 0.38,
+   "V": 18.8
+  },
+  "flare": {
+   "entryAgl": 4.92,
+   "entryVs": -0.91,
+   "t0": 864.3833333333333,
+   "dur": 2.9
+  },
+  "roll": null,
+  "slopeRoll": {
+   "end": "parked-loop",
+   "short": 145
+  },
+  "damage": null,
+  "says": [
+   "38.2s vx-climb: ground ahead above the aeroplane — climbing at Vx 25.3 m/s until clear",
+   "651.9s terrain-react: the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 861 m (planned 859)",
+   "866.4s wings-level: the rudder eased off: the aileron on its stop against 12 deg of bank (2 deg of sideslip)",
+   "867.3s slope: rolling up a 26.6 % grade - power on to the top, 145 m",
+   "867.3s slope-parked: the nose swung off the roll - stopped on the brakes 145 m short of the top",
+   "869.6s capsized: on its back in STOPPED at 2.5 m/s (bank 111 deg) - after \"completed\""
+  ]
+ }
+]
