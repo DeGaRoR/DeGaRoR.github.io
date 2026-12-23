@@ -1,4 +1,4 @@
-RUNNING size-a
+RUNNING size-a: batch 1 of 2 since 2026-12-23T20:53:11Z
 G1 (not run yet)
 G2 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE |^D |^deform (HEAD|side exit))
