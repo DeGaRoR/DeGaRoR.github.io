@@ -41,6 +41,13 @@ const SHD = require('./_shard.js');   // PERF-SLIDERS: the builds dealt over the
 const ROWS = (opt('only', null) ? opt('only').split(',') : ['wgSpan', 'wgChord', 'stSpan', 's1X', 'seatH', 'paxLen', 'halfW', 'roofY', 'noseDroop', 'rimW', 'dashDepth', 'frCabTopW', 'dashBack', 'shoulderT', 'thrX', 'stickX']);
 // WS-554 A: a POSE row (a cockpit control's place) - every drag tick must pose the control where it stands (no build at all),
 // and the release's aeroplane is the plain build's as for every row (thrX, stickX joined the rows)
+// WS-554 (A0, 23 Dec: "when the user drags the gear going up, the wheels must visibly move during the drag"): on the gear
+// position row the wheels' mean place is read before the pointer goes down and after the fourth tick, before the release:
+// it must have moved (a posed gear, not one frozen until the release)
+const WHEEL_AT = `(() => { const S = window.CAGE_UI_SCENE; if (!S || !window.THREE) return null; S.updateMatrixWorld(true);
+  const v = new THREE.Vector3(), a = [0, 0, 0]; let n = 0;
+  S.traverse(o => { if (/^edWheel/.test(o.name || '') && o.visible) { o.getWorldPosition(v); a[0] += v.x; a[1] += v.y; a[2] += v.z; n++; } });
+  return n ? JSON.stringify([a[0] / n, a[1] / n, a[2] / n, n]) : null; })()`;
 const POSE_ROW = /^((stick|thr|park|fsel|trim)[XYZ]|gearPos)$/;
 const log = s => console.log('  ' + s);
 // --settle: the page's ms after the release (the floats' CG handshake - the balance's answer, a rebuild when the CG
@@ -138,8 +145,13 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       // never reaches them; a browser's window sees every one of these in its capture phase: the drag is told to it too)
       const winToo = t => { if (FLEETQ) W.dispatchEvent(new PE(t)); };
       FW.length = 0;
+      const wh0 = k === 'gearPos' ? run(WHEEL_AT) : null;
       el.dispatchEvent(new PE('pointerdown', EVO)); winToo('pointerdown');
       for (let i = 1; i <= 4; i++) { el.value = String(Math.min(hi, Math.max(lo, x0 + dir * d * i))); el.dispatchEvent(new Ev('input', EVO)); winToo('input'); await P.until(() => false, 30); }
+      if (k === 'gearPos') { const wh1 = run(WHEEL_AT);
+        const d = wh0 && wh1 ? Math.hypot(...JSON.parse(wh1).slice(0, 3).map((x, i) => x - JSON.parse(wh0)[i])) : null;
+        if (d == null || d < 0.001) { bad++; log(k.padEnd(12) + ' WS-554: the wheels did not move during the drag (' + (d == null ? 'no wheel found' : (d * 1000).toFixed(2) + ' mm') + ')'); }
+        else log(k.padEnd(12) + ' the wheels moved ' + (d * 1000).toFixed(1) + ' mm during the drag (before the release)'); }
       if (FL) await P.until(() => false, 4000);                   // --fleet: the slider HELD STILL past the queue's idle window
       const bg0 = U.budget ? [U.budget.held, U.budget.lites, U.budget.rests] : null;
       if (BREST) await P.until(() => false, 200);                 // --budget-rest: the hand rests (PERF-SLIDERS)
