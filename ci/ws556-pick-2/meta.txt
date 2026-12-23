@@ -1,0 +1,5 @@
+job ws556-pick-2 from * Planes · fleet fixes (WS-556, the probe fixed)
+ref cb955e444e6a264b746b8e707895d975f690d2cc (claude/planes-ws556-1 (= 8e52e7504 + the probe fix only); no build)
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-23T12:59:19Z
+NOTE: Side A = cb955e444 as is. Side B = /workspace/wt-ws556-pick-2-B: the same commit, HEAD checked, then git checkout 8dec759d6 -- flyDiy/src/viewer/app.js flyDiy/tools/_cage_gear.js (probe kept). No build, no gates (as sent). G1 = side A dc3 alone; G2 runs the other 7 only if G1 wrote A/dc3.json.

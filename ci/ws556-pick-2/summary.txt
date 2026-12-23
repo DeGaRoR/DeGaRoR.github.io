@@ -1,0 +1,5 @@
+RUNNING ws556-pick-2
+G1 (not run yet)
+G2 (not run yet)
+(no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^== side|^side |DIED|^not run|^all probes)
+files: A/ (0 files, from /workspace/wt-ws556-pick-2/flyDiy/ci/ws556-pick-2/A), B/ (0 files, from /workspace/wt-ws556-pick-2-B/flyDiy/ci/ws556-pick-2/B)
