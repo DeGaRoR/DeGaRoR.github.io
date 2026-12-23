@@ -69,3 +69,8 @@ master L4: end 2026-12-23T16:23:45Z: ===== EXIT 1 2026-12-23T16:23:45Z
 master L4 pushed: 733e394deb CI ws553-a5 (master L4; RUNNING) 16:23:49
 master L5: start 2026-12-23T16:23:49Z --only=TAILSKIN,TIPROW,MISSIONFEAS,BOATLAB,MASS,COMMITHYGIENE
 master L5: end 2026-12-23T16:30:52Z: ===== EXIT 1 2026-12-23T16:30:52Z
+master L5 pushed: 5717b06f74 CI ws553-a5 (master L5; RUNNING) 16:30:56
+master DERIVED: run by shard - the branch's 18 shards are not all PASS
+master DERIVED task 4: start 2026-12-23T16:30:56Z shards 17
+  master shard 17: GATE DERIVED: FAIL ===== EXIT 1 2026-12-23T16:47:27Z
+master DERIVED task 4: end 2026-12-23T16:47:27Z 

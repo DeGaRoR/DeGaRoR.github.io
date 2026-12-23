@@ -1,4 +1,4 @@
-RUNNING ws553-a5  PASS 39 / FAIL 7 / NO VERDICT 0 (ENV 1)
+FAIL ws553-a5  PASS 39 / FAIL 8 / NO VERDICT 0 (ENV 1)
 ws553-a5 (WORKER-2, from A0 Assist on A0's order, for * Garage · phone UI): job file ws553-a5.txt on claude/a0-hp3-jobs f5b2cbc8f. branch = 236ed5573 (claude/ws553-dash-a-r1, on master 30bc6dbc9), built here, then the file's lines in flyDiy/ (panelrules --show/--selftest, roster, digest, --apply, git diff --stat); master = 30bc6dbc9, its committed build (not built)
 first try: the whole list as one line on the branch side was STOPPED by me at 9/45 jobs, on WORKER-2's word (run_gates prints the GATE lines only at the end, so a cut at the cap would lose them all); its log is gates_branch_try1.log, no verdicts taken from it
 rerun on the SAME trees (branch: already built and --applied, not rebuilt or re-applied; master: its committed build), in five lines, each its own process, at most 2 at once (4 cores): node tools/run_gates.js --no-build --jobs=2 --verbose --only=<line>, cap 100 min each; a gate with no GATE line (or cut) ran once more alone --jobs=1, cap 100 min
@@ -24,7 +24,7 @@ Every GATE line, branch vs master:
   FLEET         PASS        PASS        | branch L3: GATE FLEET: PASS  || master L3: GATE FLEET: PASS
   BENCH         PASS        PASS        | branch L3: GATE BENCH: PASS  || master L3: GATE BENCH: PASS
   CANDIDATES    PASS        PASS        | branch L3: GATE CANDIDATES: PASS  || master L3: GATE CANDIDATES: PASS
-  DERIVED       FAIL        not run yet | branch by shard (the gate file run directly, timeout 2400 s each): 18/18 shard GATE lines; s0:PASS s1:PASS s2:PASS s3:PASS s4:PASS s5:PASS s6:PASS s7:PASS s8:PASS s9:PASS s10:PASS s11:PASS s12:PASS s13:PASS s14:PASS s15:PASS s16:PASS s17:FAIL  || master master DERIVED: shard 17 only (the branch's only red shard); shards 0-16 PASS on the branch, not run on master; s17: -
+  DERIVED       FAIL        FAIL        | branch by shard (the gate file run directly, timeout 2400 s each): 18/18 shard GATE lines; s0:PASS s1:PASS s2:PASS s3:PASS s4:PASS s5:PASS s6:PASS s7:PASS s8:PASS s9:PASS s10:PASS s11:PASS s12:PASS s13:PASS s14:PASS s15:PASS s16:PASS s17:FAIL  || master master DERIVED: shard 17 only (the branch's only red shard); shards 0-16 PASS on the branch, not run on master; s17: FAIL
   JOIN          PASS        PASS        | branch L4: GATE JOIN: PASS  || master L4: GATE JOIN: PASS
   JOINPARITY    FAIL        FAIL        | branch L4: GATE JOINPARITY: 3 FAIL  || master L4: GATE JOINPARITY: 3 FAIL
   ENGINEDIALS   PASS        PASS        | branch L4: GATE ENGINEDIALS: PASS  || master L4: GATE ENGINEDIALS: PASS
@@ -40,7 +40,6 @@ Every GATE line, branch vs master:
 
 the gates that differ:
   GPSFACE: branch FAIL / master PASS
-  DERIVED: branch FAIL / master not run yet
 
 FAIL rows on branch, word for word:
   PANELRULES:
@@ -59,6 +58,8 @@ FAIL rows on branch, word for word:
     FAIL 3d ...and stops on the stand  (913.4 m)
 
 FAIL rows on master, word for word:
+  DERIVED:
+    [shard 17] FAIL list:106 Spitfire (WIP)
   JOINPARITY:
     FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
     FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
