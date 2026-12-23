@@ -30,8 +30,18 @@ const HTML = '<!doctype html><html><head><meta charset="utf-8"><style>body{margi
     let browser;
     try { browser = await pw[name].launch(process.env.GSEL_FIREFOX && name === 'firefox' ? { executablePath: process.env.GSEL_FIREFOX } : {}); } catch (e) { ok(false, name + ': could not launch (' + String(e.message).split('\n')[0] + ')'); continue; }
     const page = await browser.newPage({ viewport: { width: 560, height: 560 } });
+    // (measured 23 Dec on the 3080: Playwright's Firefox answers pointer: COARSE, headed or not - it emulates no mouse - so
+    // gsel.js, which leaves a touch screen its system picker, stayed out; a desktop Firefox with a mouse answers fine. The
+    // run says so and answers the media query as that desktop does: what is tested is the list in Firefox's engine)
+    const coarse = await page.evaluate(() => matchMedia('(pointer: coarse)').matches);
+    if (coarse) {
+      console.log('note ' + name + ': the automation reports a coarse (touch) pointer; answered as a desktop mouse (pointer: fine) for this run');
+    }
     const errs = []; page.on('pageerror', e => errs.push(String(e)));
     await page.setContent(HTML);
+    // (after the content: gsel.js asks the media query at each press, and an init script does not reach a setContent page)
+    if (coarse) await page.evaluate(() => { const mm = window.matchMedia.bind(window);
+      window.matchMedia = q => /pointer\s*:\s*(fine|coarse)/.test(q) ? { matches: /fine/.test(q), media: q, addEventListener() {}, removeEventListener() {} } : mm(q); });
     await page.evaluate(() => { window.__chg = 0; document.getElementById('to').addEventListener('change', () => window.__chg++); });
     const st = () => page.evaluate(() => { const L = document.getElementById('gsel'); return { open: !!L, heads: L ? [...L.querySelectorAll('.gsG')].map(n => n.textContent) : [], rows: L ? L.querySelectorAll('.gsO').length : 0,
       dis: L ? L.querySelectorAll('.gsO.dis').length : 0, hi: L ? (L.querySelector('.gsO.hi') || {}).textContent : null, value: document.getElementById('to').value, chg: window.__chg,
