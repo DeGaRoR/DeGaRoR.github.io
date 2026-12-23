@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 3982d9ca98a97abc
+// body-sha256: ca9e0f9d5a6a72b2
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -407,6 +407,12 @@ function hyp2(x, y) {
 // reference. But the resolved spec carries the row (spec.pplant), and genCertKey, the bench's and the parked fleet's
 // fingerprints hash it: deleting them moved every certificate key (measured: the STOL Cub f801025a -> 217bc677). They
 // are dropped at the next GEN_CERT_V bump (a board item of its own), when every key moves anyway.
+// THE MASS CONVENTION (ENGINE ROWS, 22 Dec 2026, the user's ruling): a piston row's `mass` is the DRY ENGINE WITHOUT
+// its starter and WITHOUT its alternator / generator - those are the electrical ledger's own rows (60_gen_spec.js:
+// starter 3.5 / 4 / 15 kg, alternator or generator 0.9-15 kg, and their cables), so a row that carried them would weigh
+// them twice. Where a source weighs the engine WITH them (Lycoming's operator manuals: 'includes ... starter and
+// generator or alternator with mounting bracket'), the row takes them off and says how. Electric rows are MOTOR +
+// CONTROLLER (the ledger has no controller row); turbines the TCDS dry weight (the starter-generator is the airframe's).
 const POWERPLANTS = {
   a65_sensenich74: {
     price: 11000,   // PRICE-CAL: 9000 -> 11000 (shop overhaul $9.5-13k)
@@ -430,9 +436,13 @@ const POWERPLANTS = {
     engine: { name: 'P&W R-1830 Twin Wasp', mass: 750, powerW: 895000, aspiration: 'super', critAlt: 1500, family: 'four', cooling: 'air', layout: 'radial', rpm: 2700, gear: 1.78, cs: true },
     prop:   { name: 'Hamilton Standard 23E50', D: 3.4, Tstatic: 11000, kV2: 0.543 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 268 lb = 121.6 kg, EASA TCDS IM.E.032 (v), read as WITHOUT
+  // starter and alternator (d: Lycoming's sister sheets IM.E.097 / IM.E.027 say so in words, and this one prints the
+  // AEIO-360-A1E and IO-360-C1A 30-31 lb under Lycoming's manual 60297-12, whose weights include them; the L2A sits
+  // 10 lb under the manual's 278 lb). Was 138 kg.
   io360_mccauley: {
     price: 52000,   // PRICE-CAL: 38000 -> 52000 (overhaul / rebuilt exchange $48-56k)
-    engine: { name: 'Lycoming IO-360-L2A', mass: 138, powerW: 134000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    engine: { name: 'Lycoming IO-360-L2A', mass: 121.6, powerW: 134000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: 'McCauley 1C235 fixed-pitch', D: 1.93, Tstatic: 2290, kV2: 0.136 },
   },
   rotax277_pusher: {
@@ -541,28 +551,41 @@ const POWERPLANTS = {
     engine: { name: 'Rotax 582 + 2.62 red.', mass: 43, powerW: 48000, aspiration: 'na', family: 'two', cooling: 'liquid', rpm: 6500, gear: 2.62 },
     prop:   { name: 'IVO 3-pale 1.68 m', D: 1.68, Tstatic: 1168, kV2: 0.182 },
   },
+  // ENGINE ROWS (22 Dec 2026, the dry convention): 61 kg 'ramp weight' with exhaust, carburettor, starter motor, alternator
+  // and ignition (vc, Jabiru's installation and maintenance manuals, on manual mirrors) less the ledger's ultralight
+  // starter 3.5 kg and integrated generator 0.9 kg (60_gen_spec.js; no breakdown published, d) = 56.6 kg. Was 60 kg.
   jabiru2200_std: {
     price: 21800,   // PRICE-CAL: 15000 -> 21800 (the four-stroke median x1.45)
-    engine: { name: 'Jabiru 2200A', mass: 60, powerW: 63000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 3300 },
+    engine: { name: 'Jabiru 2200A', mass: 56.6, powerW: 63000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 3300 },
     prop:   { name: '2-pale bois 1.52 m', D: 1.52, Tstatic: 1242, kV2: 0.1269 },
   },
+  // ENGINE ROWS (22 Dec 2026, the dry convention): 55.4 kg with the 2.27 gearbox (v, flyrotax.com/products/912-ul-a-f),
+  // 57.1 kg with the overload clutch (vc, the 912 UL operator's manual: electric starter, carburettors, internal
+  // generator, ignition and oil tank in), less the ledger's Rotax-class starter 3.5 kg and integrated generator 0.9 kg (60_gen_spec.js; no breakdown
+  // published, d) = 52.7 kg. Was 58 kg.
   rotax912_warp: {
     price: 22000,   // PRICE-CAL: 18000 -> 22000 (new $20.6-23.7k)
-    engine: { name: 'Rotax 912 UL', mass: 58, powerW: 59600, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.27 },
+    engine: { name: 'Rotax 912 UL', mass: 52.7, powerW: 59600, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.27 },
     prop:   { name: 'Warp Drive 3-pale 1.73 m', D: 1.73, Tstatic: 1376, kV2: 0.193 },
   },
   // HULL-B49 (the user: "you may add the 912iS"): THE 100 hp 912 - the Super Petrel LS's engine. Rotax 912 iS Sport:
-  // 73.5 kW (100 hp) at 5 800 rpm, 1 352 cm3 (84 x 61 mm), fuel-injected, gearbox i = 2.43, 63.6 kg with its ECU and
-  // generator (flyrotax.com, as recalled - INFERRED to the 912 UL's scope). The prop is the 912 UL's Warp Drive at the
+  // 73.5 kW (100 hp) at 5 800 rpm, 1 352 cm3 (84 x 61 mm), fuel-injected, gearbox i = 2.43, 63.6 kg 'engine with
+  // propeller speed reduction gearbox i = 2,43 with overload clutch' (v, flyrotax.com/products/912-is-sport-isc-sport;
+  // the fuel pumps 1.6 kg and an external alternator listed apart), less the ledger's Rotax-class starter 3.5 kg and integrated generator 0.9 kg (60_gen_spec.js; no breakdown
+  // published, d) = 59.2 kg (ENGINE ROWS, 22 Dec
+  // 2026, the dry convention; was 63.6). The prop is the 912 UL's Warp Drive at the
   // new power through genPropSynth (the same call gives the UL row's 1376 / 0.193 exactly). Price: the ladder, +22 %
   rotax912is_warp: {
     price: 22000,
-    engine: { name: 'Rotax 912 iS', mass: 63.6, powerW: 73500, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.43 },
+    engine: { name: 'Rotax 912 iS', mass: 59.2, powerW: 73500, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.43 },
     prop:   { name: 'Warp Drive 3-pale 1.73 m', D: 1.73, Tstatic: 1583, kV2: 0.193 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 190 lb = 86.2 kg dry (v, FAA TCDS E-252 rev 34 and EASA
+  // IM.E.101), the C90's basis on the same sheets - without starter and generator (the C90-8F, built with neither, is
+  // only 4 lb lighter). Was 85 kg.
   o200_eprops: {
     price: 43000,   // PRICE-CAL: 24000 -> 43000 (rebuilt / new $40-47.5k)
-    engine: { name: 'Continental O-200-A', mass: 85, powerW: 74600, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2750 },
+    engine: { name: 'Continental O-200-A', mass: 86.2, powerW: 74600, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2750 },
     prop:   { name: 'E-Props Durandal carbone', D: 1.73, Tstatic: 1700, kV2: 0.177 },
   },
   // THE AMATEUR RADIALS (G157, the user: "More radial engines and inline for
@@ -587,10 +610,16 @@ const POWERPLANTS = {
     engine: { name: 'P&W R-985 Wasp Junior', mass: 290, powerW: 336000, aspiration: 'super', critAlt: 1500, family: 'four', cooling: 'air', layout: 'radial', rpm: 2300 },
     prop:   { name: 'Hamilton Standard 2B20', D: 2.59, Tstatic: 5408, kV2: 0.368 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026, re-read on the maker's page): the Scarlett 7U makes 124 bhp (91 kW) at 2 300 rpm,
+  // 103 bhp (75 kW) continuous at 2 000, direct drive, 92 x 102 mm, 4 740 cc, "complete dry weight 88 kg" (v,
+  // vernermotor.com/page1.html); the home page's 83 kg is taken as the dry engine without its starter and alternator (d:
+  // the 5 kg between them is the ledger's 4 kg starter and a small alternator; the dry convention). Was 78 kW / 78 kg /
+  // 2 400 rpm. The prop keeps the G157 rule (~18 N per kW:
+  // Tstatic and kV2 x 91/78, V0 unchanged).
   verner7u_wood: {
     price: 31900,   // PRICE-CAL: 22000 -> 31900 (the four-stroke median x1.45)
-    engine: { name: 'Verner Scarlett 7U', mass: 78, powerW: 78000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2400 },
-    prop:   { name: '2-pale bois 1.80 m', D: 1.80, Tstatic: 1400, kV2: 0.250 },
+    engine: { name: 'Verner Scarlett 7U', mass: 83, powerW: 91000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2300 },
+    prop:   { name: '2-pale bois 1.80 m', D: 1.80, Tstatic: 1633, kV2: 0.292 },
   },
   // NEW-SHAPES-1 (the user, 27 Oct: "you may build a new engine ... DO a new model yourself"): THE CLERGET 9B, the
   // Sopwith Camel's rotary - 130 hp (97 kW) at 1 250 rpm, direct drive, 173 kg, nine cylinders of 120 x 160 mm
@@ -612,10 +641,164 @@ const POWERPLANTS = {
     engine: { name: 'Rolls-Royce Merlin 66', mass: 744, powerW: 1283000, aspiration: 'super', critAlt: 1765, family: 'four', cooling: 'liquid', rpm: 3000, gear: 2.096 },
     prop:   { name: 'Rotol 4-blade 3.27 m', D: 3.27, Tstatic: 17131, kV2: 0.8032 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026): 150 hp (112 kW) at 3 600 rpm through a 3:2 planetary PSRU, prop 2 300-2 400
+  // take-off; 120 kg dry bare (v, rotecaerosport.com/r3600), the dry convention (the store page's "125 kg (275 lbs)
+  // includes bolt-on acc's" carries the starter and alternator the ledger weighs). Was 102 kg and gear 2 (the prop turned
+  // 1 800).
   rotec3600_std: {
     price: 43500,   // PRICE-CAL: 30000 -> 43500 (the four-stroke median x1.45)
-    engine: { name: 'Rotec R3600', mass: 102, powerW: 112000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 3600, gear: 2 },
+    engine: { name: 'Rotec R3600', mass: 120, powerW: 112000, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 3600, gear: 1.5 },
     prop:   { name: '2-pale 1.95 m', D: 1.95, Tstatic: 1950, kV2: 0.240 },
+  },
+  // THE ENGINE ROWS (WS-426, 22 Dec 2026; the user's top-10 of the target study, "1 yes", 21 Dec): the engines the target
+  // planes fly that the catalogue lacked. Sources per row, marked (v) seen on a TCDS or the maker's page/manual, (vc) on a
+  // copy of a primary (a mirror of the TCDS or manual), (s) secondary only - FLAGGED, (d) derived as written, (k) memory.
+  // `mass` is DRY, WITHOUT starter and alternator/generator (the convention at the top of POWERPLANTS: those are the
+  // electrical ledger's). A TCDS 'without starter and alternator' figure is taken as it is; a Lycoming manual weight
+  // (which includes them, 60297-12 p.2-7) takes off 30 lb (d: the AEIO-360-A1E and IO-360-C1A's TCDS-to-manual gap); a
+  // source that weighs them in without a breakdown takes off the ledger's own rows (d). The props are genPropSynth's output (fm 0.477, +5.5 %/blade, propV0K 1.95) at a typical installation's
+  // diameter (k); they fly nothing (the build cuts its own), kept for the certificate keys. Prices: a public price where
+  // one exists, else the family's law (genEnginePrice: the four-stroke x1.45 / turbine x1.56 calibration), rounded.
+  // Research notes and every URL: D:/Dev/_tmp/engrows/research/ (the lane's), summarised in the lane file ENGINE-ROWS.md.
+  //
+  // the Rotax 912 ULS / S: 73.5 kW (100 PS) at 5 800 for 5 min, 69 kW continuous at 5 500; 84 x 61 mm, 1 352 cc; gear
+  // 2.4286; 58.3 kg with starter, internal generator, carburettors, oil tank and overload clutch, without muffler,
+  // airbox and radiator (v, EASA TCDS E.121 issue 17, the 912 S - the ULS is its uncertified twin, the same figures on
+  // flyrotax.com's datasheet, 56.6 kg + the 1.7 kg clutch), less the ledger's Rotax-class starter 3.5 kg and integrated
+  // generator 0.9 kg (d, no breakdown published) = 53.9 kg. $24 469 new (v, motive.aero)
+  rotax912uls_3blade: {
+    price: 24500,
+    engine: { name: 'Rotax 912 ULS', mass: 53.9, powerW: 73500, aspiration: 'na', family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.4286 },
+    prop:   { name: 'ground-adjustable 3-blade 1.73 m', D: 1.73, Tstatic: 1583, kV2: 0.193 },
+  },
+  // the Continental C85-12F: 85 hp (63.4 kW) at 2 575, take-off = continuous; 4.062 x 3.625 in; 181 lb = 82.1 kg without starter
+  // and generator (vc, FAA TCDS E-233 rev 18, a copy).
+  // Out of production: the law's price
+  c85_wood: {
+    price: 19200,
+    engine: { name: 'Continental C85-12F', mass: 82.1, powerW: 63400, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2575 },
+    prop:   { name: '2-blade wood 1.83 m', D: 1.83, Tstatic: 1411, kV2: 0.1839 },
+  },
+  // the Continental C90-12F: 95 hp (70.8 kW) at 2 625 take-off, 90 hp at 2 475 continuous; 4.0625 x 3.875 in, 201 cu in;
+  // 188 lb = 85.3 kg without starter and generator (v, FAA E-252 rev 34 and EASA IM.E.101 agree); 795 x 800 x 730 mm (v, IM.E.101)
+  c90_wood: {
+    price: 22100,
+    engine: { name: 'Continental C90-12F', mass: 85.3, powerW: 70800, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2625 },
+    prop:   { name: '2-blade wood 1.83 m', D: 1.83, Tstatic: 1519, kV2: 0.1839 },
+  },
+  // the Lycoming O-235-L2C (the Cessna 152's): 118 hp (88.0 kW) at 2 800 take-off, 115 hp at 2 700 continuous; 4.375 x
+  // 3.875 in; 248 lb WITH starter and generator (v, Lycoming manual 60297-9; FAA TCDS
+  // E-223 rev 19, a copy, 249 lb) - 30 lb (d) = 218 lb = 98.9 kg
+  o235_mccauley: {
+    price: 29300,
+    engine: { name: 'Lycoming O-235-L2C', mass: 98.9, powerW: 88000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2800 },
+    prop:   { name: '2-blade alloy 1.75 m', D: 1.75, Tstatic: 1705, kV2: 0.1682 },
+  },
+  // the Lycoming O-360-A4M: 180 hp (134.2 kW) at 2 700 (v, Lycoming SSP-110-3); 5.125 x 4.375 in; 295 lb with starter and
+  // alternator (v, Lycoming operator manual 60297-12 p.2-8, lycoming.com) - 30 lb (d) = 265 lb = 120.2 kg
+  o360_sensenich: {
+    price: 49300,
+    engine: { name: 'Lycoming O-360-A4M', mass: 120.2, powerW: 134200, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    prop:   { name: '2-blade alloy 1.88 m', D: 1.88, Tstatic: 2369, kV2: 0.1941 },
+  },
+  // the CubCrafters CC363i (the Carbon Cub EX-3 / FX-3's): 186 hp (138.7 kW), fuel injected, experimental; 272.1 lb =
+  // 123.4 kg, fixed-pitch build, no contents line (v, cubcrafters.com and its service instruction CK-SI003), taken as
+  // WITH starter and alternator (d: CubCrafters calls its CC340, 268.9 lb on the same sheet, 45 lb lighter than an O-320,
+  // which only fits the O-320's figure with starter and alternator) - 30 lb (d, the Lycoming family's; FLAGGED, its
+  // lighter starter unpublished) = 242.1 lb = 109.8 kg. Its rpm is
+  // not published: 2 700 (k, the O-360 family's rating), FLAGGED
+  cc363i_catto: {
+    price: 49800,
+    engine: { name: 'CubCrafters CC363i', mass: 109.8, powerW: 138700, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    prop:   { name: '2-blade composite 2.03 m', D: 2.03, Tstatic: 2549, kV2: 0.2263 },
+  },
+  // the Lycoming AEIO-360-A1E (the Extra 200's): 200 hp (149 kW) at 2 700 (v, EASA TCDS IM.E.032); 301 lb = 136.5 kg
+  // without starter and alternator (v, IM.E.032; Lycoming's manual 60297-21 prints 331 lb with them)
+  aeio360_mt3: {
+    price: 51100,
+    engine: { name: 'Lycoming AEIO-360-A1E', mass: 136.5, powerW: 149000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    prop:   { name: 'MT 3-blade 1.80 m', D: 1.80, Tstatic: 2603, kV2: 0.209 },
+  },
+  // the Lycoming IO-390-A3A6 (the RV-14's): 210 hp (157 kW) at 2 700; 5.319 x 4.375 in; 307 lb = 139.3 kg without
+  // starter and alternator (v, EASA TCDS IM.E.097); 780 x 492 x 870 mm (v)
+  io390_hartzell: {
+    price: 52000,
+    engine: { name: 'Lycoming IO-390-A3A6', mass: 139.3, powerW: 157000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    prop:   { name: '2-blade alloy 1.88 m', D: 1.88, Tstatic: 2630, kV2: 0.1941 },
+  },
+  // the Lycoming IO-540s, 5.125 x 4.375 in, 541.5 cu in (v, SSP-110-3 for the ratings; the weights from Lycoming's manual
+  // 60297-10, read on a ManualsLib copy (vc), WITH starter and alternator, - 30 lb (d), as the O-540-B2C5 row):
+  //   -AB1A5 (the Cessna 182S/T's): 230 hp (171.5 kW) at 2 400, 382 - 30 = 352 lb = 159.7 kg
+  //   -D4A5 (the RV-10's; the Panthera's -V4A5 the same 260 hp, 414 lb): 260 hp (193.9 kW) at 2 700, 412 - 30 = 382 lb =
+  //       173.3 kg
+  //   -K1B5 (the Wilga 2000's): 300 hp (223.7 kW) at 2 700, 469 - 30 = 439 lb = 199.1 kg
+  io540ab_hartzell3: {
+    price: 53700,
+    engine: { name: 'Lycoming IO-540-AB1A5', mass: 159.7, powerW: 171500, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2400 },
+    prop:   { name: '3-blade alloy 2.01 m', D: 2.01, Tstatic: 3077, kV2: 0.2606 },
+  },
+  io540d_hartzell3: {
+    price: 56000,
+    engine: { name: 'Lycoming IO-540-D4A5', mass: 173.3, powerW: 193900, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    prop:   { name: '3-blade alloy 2.03 m', D: 2.03, Tstatic: 3362, kV2: 0.2658 },
+  },
+  io540k_hartzell3: {
+    price: 58900,
+    engine: { name: 'Lycoming IO-540-K1B5', mass: 199.1, powerW: 223700, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    prop:   { name: '3-blade alloy 2.03 m', D: 2.03, Tstatic: 3698, kV2: 0.2658 },
+  },
+  // the aerobatic Lycomings (the Extras'): AEIO-540-L1B5, 300 hp (224 kW) at 2 700, 476 lb with starter and alternator
+  // (v, Lycoming's manual 60297-21; the rating also EASA TCDS A.362) - 30 lb (d) = 446 lb = 202.3 kg; AEIO-580-B1A, 315 hp
+  // (235 kW) at 2 700, 5.319 x 4.375 in, 446 lb = 202.3 kg without starter and alternator (v, EASA TCDS IM.E.027), 948 x 625 x 870 mm (v)
+  aeio540_mt3: {
+    price: 58900,
+    engine: { name: 'Lycoming AEIO-540-L1B5', mass: 202.3, powerW: 224000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    prop:   { name: 'MT 3-blade 2.00 m', D: 2.00, Tstatic: 3665, kV2: 0.258 },
+  },
+  aeio580_mt4: {
+    price: 59900,
+    engine: { name: 'Lycoming AEIO-580-B1A', mass: 202.3, powerW: 235000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    prop:   { name: 'MT 4-blade 1.90 m', D: 1.90, Tstatic: 3847, kV2: 0.2712 },
+  },
+  // the Continental IO-360 SIX (the Skymaster's -C, the Be-103's -ES): 210 hp (157 kW) at 2 800, take-off = continuous;
+  // 4.438 x 3.875 in, 360 cu in; 298 lb = 135.2 kg without starter and alternator (v, FAA TCDS E1CE rev 17 (vc) and EASA
+  // IM.E.005); 930 x 840 x 670 mm (v)
+  io360c_mccauley: {
+    price: 52000,
+    engine: { name: 'Continental IO-360-C', mass: 135.2, powerW: 157000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2800 },
+    prop:   { name: '2-blade alloy 1.93 m', D: 1.93, Tstatic: 2677, kV2: 0.2046 },
+  },
+  // THE RADIALS the targets fly:
+  // the Ivchenko AI-14RA (the Wilga 35/80's and the Gawron's): 260 bhp (193.9 kW) at 2 350 take-off, 220 bhp at 2 050
+  // continuous (v, EASA TCDS A.061, the Wilga). MASS AND GEAR (s), FLAGGED: 197 kg dry and a 0.787 reduction (Jane's
+  // 1982-83 via Wikipedia; no primary found). Its blower's rated altitude is not found: flown as sea-level rated ('na')
+  ai14ra_us122: {
+    price: 56000,
+    engine: { name: 'Ivchenko AI-14RA', mass: 197, powerW: 193900, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2350, gear: 1.2706 },
+    prop:   { name: '2-blade wood 2.65 m', D: 2.65, Tstatic: 3806, kV2: 0.3857 },
+  },
+  // the PZL ASz-62IR-16 (the Dromader's): 721 kW at 2 200 take-off, 605 kW at 2 100 continuous at 1 500 m, single-speed
+  // supercharger; 155.5 x 174.5 mm x 9, 29.87 L; reduction 0.687; 1 302 lb = 590.6 kg max dry; 1 328 mm long, 1 380 mm
+  // across (v, EASA TCDS E.140 and FAA TCDS E10NE). On the dry convention as printed: E10NE says 'Starter, aircraft
+  // accessories, propeller, and engine oil not included in engine weight'. The cap: below the R-1830 (DC-3 class)
+  asz62ir_aw4: {
+    price: 88700,
+    engine: { name: 'PZL ASz-62IR-16', mass: 590.6, powerW: 721000, aspiration: 'super', critAlt: 1500, family: 'four', cooling: 'air', layout: 'radial', rpm: 2200, gear: 1.4556 },
+    prop:   { name: '4-blade alloy 3.30 m', D: 3.30, Tstatic: 11737, kV2: 0.818 },
+  },
+  // the Warner radials (the Gee Bee Sportsters', the Fairchild 24's), seven cylinders, direct drive, dry WITHOUT starter
+  // and generator (the TCDSs list them as additions, NOTE 5), the dry convention as printed. Scarab (FAA TCDS E-2, a copy):
+  // 125 hp (93.2 kW) at 2 050, 4.25 x 4.25 in, 292 lb = 132.4 kg with magnetos; Super Scarab 165 (FAA TCDS E-214, a copy):
+  // 175 hp (130.5 kW) at 2 250 take-off, 165 hp at 2 100 continuous, 4.625 x 4.25 in, 500 cu in, 341 lb = 154.7 kg
+  scarab_wood: {
+    price: 31600,
+    engine: { name: 'Warner Scarab', mass: 132.4, powerW: 93200, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2050 },
+    prop:   { name: '2-blade wood 2.13 m', D: 2.13, Tstatic: 2019, kV2: 0.2492 },
+  },
+  superscarab165_wood: {
+    price: 48800,
+    engine: { name: 'Warner Super Scarab 165', mass: 154.7, powerW: 130500, aspiration: 'na', family: 'four', cooling: 'air', layout: 'radial', rpm: 2250 },
+    prop:   { name: '2-blade wood 2.29 m', D: 2.29, Tstatic: 2652, kV2: 0.288 },
   },
   // THE AMATEUR IN-LINES (G165, the other half of the user's "more radial
   // engines and inline for small planes"). G157 added the radials and held
@@ -675,30 +858,45 @@ const POWERPLANTS = {
   // The blown ones say so and carry their critical altitude.
   //
   // THE FLATS: 100 -> 150 -> 180 -> 235 -> 310 -> 400 hp
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 268 lb with starter and alternator (v, Lycoming O-320
+  // operator manual 'Detail weights', which says it includes them) - 30 lb (d: the AEIO-360 and IO-360-C1A's TCDS-to-manual
+  // gap) = 238 lb = 108.0 kg. Was 122 kg (the manual's figure).
   o320_mccauley: {
     price: 52000,   // PRICE-CAL: 28000 -> 52000 (overhaul exchange $48-56k)
-    engine: { name: 'Lycoming O-320-E2D', mass: 122, powerW: 112000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    engine: { name: 'Lycoming O-320-E2D', mass: 108.0, powerW: 112000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: '2-blade alloy 1.93 m', D: 1.93, Tstatic: 2137, kV2: 0.2046 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 402 lb for the O-540-B2C5 / -E4A5, Lycoming's operator manual
+  // 60297-10 weight table (vc, a ManualsLib copy, p.22), WITH starter and alternator (Lycoming's manuals say so: 60297-12
+  // p.2-7), - 30 lb (d: the AEIO-360 and IO-360-C1A's TCDS-to-manual gap) = 372 lb = 168.7 kg. Was 176 kg.
   o540_hartzell: {
     price: 64000,   // PRICE-CAL: 38000 -> 64000 (overhaul exchange $61-67k)
-    engine: { name: 'Lycoming O-540-B2C5', mass: 176, powerW: 175000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2575 },
+    engine: { name: 'Lycoming O-540-B2C5', mass: 168.7, powerW: 175000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2575 },
     prop:   { name: '2-blade alloy 2.13 m', D: 2.13, Tstatic: 3073, kV2: 0.2492 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 428.97 lb = 194.6 kg, 'weight without starter and alternator'
+  // (v, EASA TCDS IM.E.100). Was 195 kg.
   io550_hartzell3: {
     price: 60900,   // PRICE-CAL: 42000 -> 60900 (the four-stroke median x1.45)
-    engine: { name: 'Continental IO-550-N', mass: 195, powerW: 231000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
+    engine: { name: 'Continental IO-550-N', mass: 194.6, powerW: 231000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2700 },
     prop:   { name: '3-blade alloy 1.98 m', D: 1.98, Tstatic: 3716, kV2: 0.2528 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026; the dry convention): 601 lb, A1A / A1B, including the starter, the alternator, the
+  // injection, magnetos, harness, plugs and baffles (v, Lycoming IO-720 operator manual 60297-19, 'Detail weights',
+  // lycoming.com), - 30 lb (d: the AEIO-360 and IO-360-C1A's TCDS-to-manual gap) = 571 lb = 259.0 kg. Was 257 kg.
   io720_hartzell3: {
     price: 65300,   // PRICE-CAL: 45000 -> 65300 (the four-stroke median x1.45)
-    engine: { name: 'Lycoming IO-720-A1A', mass: 257, powerW: 298000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2650 },
+    engine: { name: 'Lycoming IO-720-A1A', mass: 259.0, powerW: 298000, aspiration: 'na', family: 'four', cooling: 'air', rpm: 2650 },
     prop:   { name: '3-blade alloy 2.03 m', D: 2.03, Tstatic: 4477, kV2: 0.2658 },
   },
-  // the amateur turbo (the 912's blown sibling): 'turbo', held to 4 600 m
+  // the amateur turbo (the 912's blown sibling): 'turbo', held to 4 600 m. ENGINE ROWS (22 Dec 2026, the dry convention):
+  // 82.2 kg 'engine with propeller speed reduction gearbox i = 2,54 with overload clutch, turbocharger, intercooler,
+  // exhaust system' (v, flyrotax.com/products/915-is-a-isc-a; an older brochure's 84 kg added the ECU and injection) less
+  // the ledger's Rotax-class starter 3.5 kg and integrated generator 0.9 kg (60_gen_spec.js; no breakdown
+  // published, d) = 77.8 kg. Was 84 kg.
   rotax915_carbon: {
     price: 51600,   // PRICE-CAL: 34000 -> 51600 (new $48.5-55k)
-    engine: { name: 'Rotax 915 iS', mass: 84, powerW: 105000, aspiration: 'turbo', critAlt: 4600, family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.54 },
+    engine: { name: 'Rotax 915 iS', mass: 77.8, powerW: 105000, aspiration: 'turbo', critAlt: 4600, family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.54 },
     prop:   { name: '3-blade carbon 1.80 m', D: 1.80, Tstatic: 2061, kV2: 0.2090 },
   },
   // THE 915's BIG BROTHER (FLAGSHIP, the user 2 Nov: "add the 916 iS engine row" - four aboard on floats wanted more
@@ -710,9 +908,12 @@ const POWERPLANTS = {
   // (10-20 % under the 915's at the same continuous power, the same page) is not a row: the family's SFC law reads
   // 'four' for both. The prop is genPropSynth's at 1.80 m, 3 carbon blades, standard pitch, 117 kW (the 915's row
   // through the same call gives its 2061 / 0.2090 exactly). Price: the game's ladder, the 915's +12 % with the power.
+  // ENGINE ROWS (22 Dec 2026, the dry convention): 85.8 kg, the same scope as the 915's 82.2 (v, flyrotax.com/products/
+  // 916-is-c), less the ledger's Rotax-class starter 3.5 kg and integrated generator 0.9 kg (60_gen_spec.js; no breakdown
+  // published, d) = 81.4 kg. Was 85.8 kg.
   rotax916_carbon: {
     price: 55300,   // PRICE-CAL: 38000 -> 55300 (new $51-60k)
-    engine: { name: 'Rotax 916 iS', mass: 85.8, powerW: 117000, aspiration: 'turbo', critAlt: 4600, family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.54 },
+    engine: { name: 'Rotax 916 iS', mass: 81.4, powerW: 117000, aspiration: 'turbo', critAlt: 4600, family: 'four', cooling: 'liquid', rpm: 5800, gear: 2.54 },
     prop:   { name: '3-blade carbon 1.80 m', D: 1.80, Tstatic: 2216, kV2: 0.2090 },
   },
   // THE IN-LINE'S CEILING: the inverted six of the PT-19 trainer
@@ -754,10 +955,16 @@ const POWERPLANTS = {
   },
   // the electric ladder's missing rung: the 268 was one of the five motors
   // the electric mass law was fitted on and had no row of its own
+  // ENGINE ROWS (WS-425, 22 Dec 2026, datasheet v1.7 C, emrax.com): continuous S1 by cooling AC 64 / LC 91 / CC 101 kW
+  // (medium voltage; HV 58 / 82 / 90), 210 kW peak, 21.4 kg air-cooled (21.9 CC, 22.3 LC) (v). The row and its preset
+  // are AIR-cooled (no coolant loop in the mass, the preset draws no liquid), so AC: 64 kW. Mass = motor 21.4 + an
+  // Emsiso W90 controller 5.0 kg (LC/AC, 470 V class: EMRAX's recommended-controller list v1.4, 10 Apr 2026) = 26.4 kg,
+  // the electric convention below (motor + controller). Was 107 kW / 20.3 kg (an old datasheet, the motor alone).
+  // The prop stays on its curve (Tstatic x (64/107)^(2/3); kV2 unchanged through propV0K).
   emrax268_carbon: {
     price: 32000,
-    engine: { name: 'EMRAX 268 / 107 kW', mass: 20.3, powerW: 107000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2400 },
-    prop:   { name: '3-blade carbon 1.90 m', D: 1.90, Tstatic: 2164, kV2: 0.2328 },
+    engine: { name: 'EMRAX 268 / 64 kW', mass: 26.4, powerW: 64000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2400 },
+    prop:   { name: '3-blade carbon 1.90 m', D: 1.90, Tstatic: 1536, kV2: 0.2328 },
   },
   outrunner2212_9x47: {
     price: 25,
@@ -819,10 +1026,14 @@ const POWERPLANTS = {
     engine: { name: 'FES sustainer 22 kW', mass: 9.0, powerW: 22000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 4500 },
     prop:   { name: 'lames repliables 1.00 m', D: 1.00, Tstatic: 466, kV2: 0.0549 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026, datasheet v1.7, emrax.com): continuous S1 AC 48 / LC 68 / CC 75 kW, 124 kW peak at
+  // 5 500 rpm, 12.9 kg air-cooled (13.2 CC, 13.5 LC) (v). Air-cooled as the row and its preset are: 48 kW; mass = motor
+  // 12.9 + the Emsiso W90 controller 5.0 kg (EMRAX's list v1.4) = 17.9 kg. Was 55 kW / 19.5 kg (the 2015 figures).
+  // The prop stays on its curve (Tstatic x (48/55)^(2/3); kV2 unchanged).
   emrax228_3blade: {
     price: 11000,
-    engine: { name: 'EMRAX 228 / 55 kW', mass: 19.5, powerW: 55000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2400 },
-    prop:   { name: '3-pale composite 1.65 m', D: 1.65, Tstatic: 1264, kV2: 0.1756 },
+    engine: { name: 'EMRAX 228 / 48 kW', mass: 17.9, powerW: 48000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2400 },
+    prop:   { name: '3-pale composite 1.65 m', D: 1.65, Tstatic: 1154, kV2: 0.1756 },
   },
   // ELECTRIC-TRAINER (18 Nov; the user: "the radiators, the pumps, the coolant, everything, the cabling ... should just be
   // part of the engine"; "we have to modify the existing E811"): the E-811 AS INSTALLED - motor 23 kg + H300C controller
@@ -834,6 +1045,11 @@ const POWERPLANTS = {
     engine: { name: 'Pipistrel E-811 (certified)', mass: 53.0, powerW: 57600, aspiration: 'electric', family: 'electric', cooling: 'liquid', rpm: 2500 },
     prop:   { name: 'composite fixe 1.64 m', D: 1.64, Tstatic: 1231, kV2: 0.1477 },
   },
+  // ENGINE ROWS (WS-425, 22 Dec 2026): CHECKED, UNCHANGED. Siemens: "a weight of just 50 kilograms, delivers a continuous
+  // output of about 260 kilowatts" at 2 500 rpm, direct drive (v, Siemens press releases 24 Mar 2015 and 4 Jul 2016) - the
+  // MOTOR. The row is motor + controller (the convention below); Siemens never published its inverter, so the 18 kg is
+  // (d): the 500 A / 540-580 V controller class (Cascadia CM350DZ, 17.4 kg, EMRAX's list v1.4). No maker today: Rolls-
+  // Royce closed the ex-Siemens eAircraft unit in 2024.
   sp260d_class: {
     price: 90000,
     engine: { name: 'SP260D-class 260 kW', mass: 68.0, powerW: 260000, aspiration: 'electric', family: 'electric', cooling: 'air', rpm: 2500 },
@@ -881,6 +1097,39 @@ const POWERPLANTS = {
     price: 410000,   // P&WC flat rate $372-450k (2026), the middle as the -114A / -34 rows take theirs
     engine: { name: 'P&W PT6A-27', mass: 149, powerW: 410135, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.236, length: 1.57, rpm: 2200, cs: true },
     prop:   { name: 'Hartzell 3-blade 2.54 m', D: 2.54, Tstatic: 6432, kV2: 0.4161 },
+  },
+  // THE SMALL PT6As the targets fly (WS-426, 22 Dec 2026; the conventions in the engine-rows block above): each row is
+  // the ENGINE's certified take-off rating; `flatK` (d) from the TCDS's flat-rating corner, the inlet temperature the
+  // rating holds to at sea level: 05_atmos flies min(1, flatK x sigma), so flatK = (273.15 + T) / 288.15 (no TCDS states a
+  // thermodynamic shp). Dry weights as the TCDS defines them (basic engine with fuel and ignition systems).
+  // (The turbines' basis is the TCDS dry weight, as the PT6A-27/-34/-114A rows': the starter-generator is the airframe's.)
+  //   -20 (Twin Otter 100/200, Turbo Beaver): 550 shp (410.1 kW) / 579 eshp at 2 200 prop rpm, flat to 21.1 C; 286 lb =
+  //       129.7 kg without the governor; 1 572 mm long (vc, FAA TCDS E4EA rev 26, a copy). Price on request: the law
+  //   -135A (Dornier Seastar / ORCA, which derate it to 650 shp): 750 shp (559 kW) at 1 900, flat to 33.9 C; 157 kg;
+  //       1 572 mm (v, EASA TCDS IM.E.094). P&WC flat-rate overhaul $386 000 (v, 2027 pricing)
+  //   -140 (Grand Caravan EX): 867 shp (647 kW) at 1 900, flat to 39 C for take-off; 189 kg; 1 629 mm (v, IM.E.094; the
+  //       Caravan's IM.A.226). P&WC overhaul programme $646 000 (v)
+  //   -25C (PZL-130 Orlik TC-II): 750 shp (559.3 kW) at 2 200, flat to 30.6 C; 355 lb = 161.0 kg with the governor;
+  //       1 598 mm (vc, E4EA). Price on request: the law
+  pt6a20_hartzell3: {
+    price: 291900,
+    engine: { name: 'P&W PT6A-20', mass: 129.7, powerW: 410100, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.021, length: 1.572, rpm: 2200, cs: true },
+    prop:   { name: 'Hartzell 3-blade 2.59 m', D: 2.59, Tstatic: 6516, kV2: 0.4326 },
+  },
+  pt6a135a_hartzell3: {
+    price: 386000,
+    engine: { name: 'P&W PT6A-135A', mass: 157, powerW: 559000, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.066, length: 1.572, rpm: 1900, cs: true },
+    prop:   { name: 'Hartzell 3-blade 2.36 m', D: 2.36, Tstatic: 7529, kV2: 0.3592 },
+  },
+  pt6a140_hartzell3: {
+    price: 646000,
+    engine: { name: 'P&W PT6A-140', mass: 189, powerW: 647000, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.083, length: 1.629, rpm: 1900, cs: true },
+    prop:   { name: 'Hartzell 3-blade 2.69 m', D: 2.69, Tstatic: 9057, kV2: 0.4667 },
+  },
+  pt6a25c_hartzell3: {
+    price: 410700,
+    engine: { name: 'P&W PT6A-25C', mass: 161.0, powerW: 559300, aspiration: 'turbine', family: 'turbine', cooling: 'air', flatK: 1.054, length: 1.598, rpm: 2200, cs: true },
+    prop:   { name: 'Hartzell 3-blade 2.44 m', D: 2.44, Tstatic: 7701, kV2: 0.384 },
   },
 };
 // ============================================================
@@ -1083,6 +1332,11 @@ const GEN_ENG_CG = {
   sp260d_class: 0.31, emrax268_carbon: 0.14,
   pt6a114a_hartzell3: 0.63, pt6a34_hartzell4: 0.65, pt6a42_hartzell4: 0.71, pt6a27_hartzell3: 0.61,   // (the -27: measured on its preset, 0.606 - GATE ENGID's bench)
   pt6a60a_hartzell4: 0.78,
+  // ENGINE ROWS (WS-426, 22 Dec 2026): the new presets' bench cgZ (GATE ENGID 10, measured on the box 21 Dec 22:01)
+  rotax912uls_3blade: 0.24, c85_wood: 0.21, c90_wood: 0.21, o235_mccauley: 0.22, o360_sensenich: 0.24, cc363i_catto: 0.24,
+  aeio360_mt3: 0.24, io390_hartzell: 0.25, io540ab_hartzell3: 0.33, io540d_hartzell3: 0.33, io540k_hartzell3: 0.33,
+  aeio540_mt3: 0.33, aeio580_mt4: 0.34, io360c_mccauley: 0.30, ai14ra_us122: 0.14, asz62ir_aw4: 0.17, scarab_wood: 0.14,
+  superscarab165_wood: 0.14, pt6a20_hartzell3: 0.59, pt6a135a_hartzell3: 0.62, pt6a140_hartzell3: 0.67, pt6a25c_hartzell3: 0.63,
   outrunner3548_12x6: null,
 };
 // THE SAME ENGINE UNDER ANOTHER KEY (2026-11-12). The per-key tables (GEN_ENG_CG
@@ -4571,9 +4825,20 @@ function makeWorld(seed, opts) {
   const ISL = (opts && opts.island) || null;
   // THE TEST FIELD (G3790, PHONE-TESTFLIGHT; the user, 27 Oct: "1 building, 1 runway, and some infinite thing"):
   // opts.flat is the analytic world with every stage subtracted - the ground 0 everywhere, HOME alone (the same strip,
-  // heading and site: its hangar is the one building), no water, no towns or roads, no generated strips, no trees. The
+  // heading and site: its hangar is the one building), no water (but the Lab's water lane, WS-476 below), no towns or roads, no generated strips, no trees. The
   // stages below short-circuit on it; without it every line is the analytic world byte for byte (GATE WORLD's goldens)
   const FLAT = !ISL && !!(opts && opts.flat);
+  // WS-476 THE LAB'S WATER LANE (the user 22 Dec: "we also have a blind spot; what about floats? What does the lab do with that? I'd be OK
+  // with a simple blue surface and markers, and proper physics as always"): on the test field ONLY, one water body beside the strip, on the
+  // side away from the apron and beyond the painted name (the name stands 55-110 m off the centreline, -z; the water's near edge 214 m off),
+  // and a water aerodrome on it (SEA, below: the record the floats' roll-out, the pilot's water circuit and the certificate already read).
+  // The water is the analytic world's own kind of water: the ground dips under 0 inside the box (a 3 m bed, its bank 0.3 m a metre), and
+  // the bake's water() answers 0 over it - so waterAt / waterH, the floats and the drawn sheet read the one surface, no new physics path.
+  // The box is the lane's registry box (2000 x 200 m) with its 20 m ends and 6 m sides (regSurf's margin): its WATER surface is the water's.
+  // Axis-aligned (the strip's heading, PI), its near end 100 m short of the strip's apron end; nothing of it outside FLAT
+  const LABW = FLAT ? { x: -1100, z: -320, hdg: Math.PI, len: 2000, wid: 200, hl: 1020, hw: 106, depth: 3, bank: 0.3 } : null;
+  const labIn = (x, z) => Math.min(LABW.hl - Math.abs(x - LABW.x), LABW.hw - Math.abs(z - LABW.z));   // metres inside its edge (> 0 = in the water)
+  const labBed = (x, z) => { const d = labIn(x, z); return d > 0 ? -Math.min(LABW.depth, d * LABW.bank) : 0; };
   const BOUNDS = ISL ? { x0: ISL.bounds.x0, z0: ISL.bounds.z0, x1: ISL.bounds.x1, z1: ISL.bounds.z1 }
                      : { x0: -12000, z0: -12000, x1: 12000, z1: 12000 };
   // WHERE THE WORLD STANDS (SKY S1): the island declares its own geo (28_island.js:
@@ -4702,7 +4967,8 @@ function makeWorld(seed, opts) {
     // point of a 1 m grid over the box; GATE GE pins the identity. The island
     // never reaches here (h0 routes it to its raster) and the premises layer
     // composes on top. opts.exactGround keeps the long path for the proof.
-    if (FLAT || (!EXACT_GROUND && x >= -1180 && x <= 130 && z >= -90 && z <= 90)) return 0;
+    if (FLAT) return labBed(x, z);   // (the test field: 0 everywhere but the Lab's water lane's bed, WS-476)
+    if (!EXACT_GROUND && x >= -1180 && x <= 130 && z >= -90 && z <= 90) return 0;
     // IQ-style domain warp (W7): displace the sampling point by two noise
     // channels before the main field — ridges curve, valleys wind, the
     // value-noise blobbiness dies. ⚙ WARP 320 m; the continental masks
@@ -4800,6 +5066,17 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   // sea lane (the analytic coordinates mean nothing on it)
   if (ISL) { aerodromes.splice(1); aerodromes[0].elev = PADH; }
   if (FLAT) { aerodromes.splice(1); aerodromes[0].surface = SURFACE.PAVED; }   // (the test field: HOME alone, at 0 - paved, WS-391: the user, 19 Dec)
+  // (the user 22 Dec: "give the test runway the same length as 13/31"): Jolene's 13/31 is 2325 m; the test strip keeps its heading, and its
+  // touchdown target stays 20 % in from the threshold it is landed over (G381), the same rule as before
+  // (then: "the apron is not at the start of the runway anymore... Should be at the start"): the end beside the apron and the hangar (x = x + len/2)
+  // stays where it was, the strip grows the other way
+  if (FLAT) { const h = aerodromes[0], e = h.x + h.len / 2; h.len = 2325; h.x = e - h.len / 2; h.tdz = [h.x - h.len / 2 + 0.2 * h.len, h.z]; }
+  // WS-476: the Lab's water lane (LABW above) - the analytic SEA's shape (kind 'water', no site, no taxi graph: the pilot flies it as a
+  // meadow, on the water rudder), its touchdown target 20 % in from the end it is landed over (HOME's rule), its spawn 35 m inside the
+  // near end (S1's premises rule: not on the end line), where a float build's roll-out puts it
+  if (FLAT) aerodromes.push({ id: 'SEA', name: 'The Lab water lane', kind: 'water', x: LABW.x, z: LABW.z, hdg: LABW.hdg,
+    len: LABW.len, wid: LABW.wid, surface: SURFACE.WATER, elev: 0, tdz: [LABW.x - LABW.len / 2 + 0.2 * LABW.len, LABW.z],
+    spawn: [LABW.x + LABW.len / 2 - 35, LABW.z] });
   // an island with premises: the analytic HOME record goes the moment the
   // premises declare one (setPremises below); the shim record stays until then
   // landing meadows: blend terrain toward the height at each meadow centre.
@@ -4862,7 +5139,7 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   const HM = ISL ? ISL.hydro : 'proc';
   // (the test field bakes nothing: dry everywhere, no reach, no lake - the bake's own shape, empty)
   const HYD = FLAT ? { rivers: [], lakeCount: 0, lakeCells: 0, riverCells: 0, segCount: 0, lakeSurf: [],
-    carve: (x, z, h) => h, water: () => -Infinity, riverWater: () => -Infinity, seaAt: () => false, distW: () => 1e9,
+    carve: (x, z, h) => h, water: (x, z) => (labIn(x, z) > 0 ? 0 : -Infinity), riverWater: () => -Infinity, seaAt: () => false, distW: () => 1e9,
     grids: null, stats: { bakeMs: 0, N: 0, maxAcc: 0, cellW: (BOUNDS.x1 - BOUNDS.x0) / 512 } } : bakeHydrology(
     (x, z) => blendM(x, z, h0(x, z)) + domes(x, z),
     // 24 km domain at 46.9 m cells; A0m2 = physical drainage threshold
@@ -5472,13 +5749,19 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
       obstacles.add({ x: b.x, z: b.z, yaw: -b.rot, y0: terrainH(b.x, b.z), shape: sh, tag: 'settle' });
     }
   }
+  // PHYS-FAST (Perf Lead, 22 Dec): the solver asks this every substep (75 a frame on the Cub) - nine keys built as strings and nine
+  // Map lookups each time. The grid is filled once above and never changes, so the same cell gives the same list in the same order:
+  // the last cell's answer is kept and handed out again while the aeroplane stays in it (the same numbers, the same order)
+  let tnCx = NaN, tnCz = NaN; const tnLast = [];
   function treesNear(x, z, out) {
-    out.length = 0;
     const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
+    if (cx === tnCx && cz === tnCz) { out.length = 0; for (let i = 0; i < tnLast.length; i++) out.push(tnLast[i]); return out; }
+    out.length = 0;
     for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
       const cell = grid.get(`${cx + a},${cz + b}`);
       if (cell) for (const i of cell) out.push(i);
     }
+    tnCx = cx; tnCz = cz; tnLast.length = 0; for (let i = 0; i < out.length; i++) tnLast.push(out[i]);
     return out;
   }
 
@@ -17260,7 +17543,14 @@ const SKI_RULES = {
                        //    references' "the protruding tyre ploughs, so it is worse in deep snow")
   drop: 0.06,          // m: a wheel-ski's bottom below the tyre, skis down
   protThird: 0.06,     // m: the tailwheel / nose wheel below its ski ("a few inches": past its tyre's deflection under the tail's load)
-  time: 15,            // s: a hydraulic wheel-ski's cycle ([EST] 10-20, no source)
+  time: 15,            // s: a hydraulic wheel-ski's cycle, the PC-6-class kit's ([EST] 10-20, no source)
+  // THE CYCLE BY THE KIT'S SIZE (A0-SKIS, 22 Dec; WS-247's third report, the user: "not seeing skis move"): one 15 s cycle
+  // for every wheel-ski moved a Cub's 9 cm at 6 mm/s - nothing to see unless you stare for 15 s. The cylinders and the
+  // pump grow with the load they lift: a Cub-class kit (600 kg design gross) cycles in `timeLight`, the PC-6-class (1450
+  // kg and over) in `time`, linear between ([EST], no source - the same standing as the 15 s; a spec's own gear.ski.time
+  // still prevails)
+  timeLight: 4, timeG: [600, 1450],
+  cycle(g) { const [a, b] = this.timeG; return g >= b ? this.time : g <= a ? this.timeLight : this.timeLight + (this.time - this.timeLight) * (g - a) / (b - a); },
   // MASS per ski, kg = rig + mounting x (k0 + kA x A), A the bottom skins' outline (m2), by the shell's material:
   // aluminium through the Aero M1500 / M2000 / M3000H (7.3 / 9.1 / 13.2 kg at 0.34 / 0.52 / 0.74 m2), glassfibre through
   // the Airglas LW3600 (28.6 kg with rigging at 1.16 m2, a penetration ski), carbon through the Summit SS2300 (27 lb =
@@ -17417,7 +17707,7 @@ function skiResolve(S, gross) {
   M.kg = kg(M, kind); M.usd = usd(M, kind); M.cdA = cda(M, kind, M.ped);
   if (T) { T.kg = kg(T, T.kind); T.usd = usd(T, T.kind); T.cdA = cda(T, T.kind, S.gear.twR || 0.1); }
   const packKg = kind === 'retract' ? R.packKg(gross > 0 ? gross : 700) : 0;
-  return { kind, mat, mains: M, third: T, time: kind === 'retract' ? (K.time > 0 ? K.time : R.time) : 0,
+  return { kind, mat, mains: M, third: T, time: kind === 'retract' ? (K.time > 0 ? K.time : R.cycle(gross > 0 ? gross : 700)) : 0,
            inc: K.inc != null ? K.inc : R.inc, droop: R.droop, bottom: K.bottom === 'alu' ? 'alu' : 'uhmw',
            packKg, packUsd: kind === 'retract' ? R.packUsd : 0,
            kg: 2 * M.kg + (T ? T.kg : 0) + packKg, usd: 2 * M.usd + (T ? T.usd : 0) + (kind === 'retract' ? R.packUsd : 0),
@@ -19299,6 +19589,10 @@ function makeSim(def, world) {
   // own laws (the sole's sliding - no brake -, its edges' side grip, the plough of everything sunk); returns the TYRE's
   // share (0: none), which the wheel pass below rolls, brakes and steers as any wheel (twLine for a tail ski's wheel)
   let skiSoft = false;                                // this node's tyre on a soft layer is the ski's (the wheel pass adds no sink)
+  // A0-SKIS (22 Dec): A SKI NODE THE GROUND PASS SKIPS (the cone's and the height box's skips: clear of the ground) touches
+  // nothing - skiGround is not called there, and its last contact stayed: out.skiLoad held the ground's load all the flight,
+  // and c.on kept the drawn ski lying along the slope instead of on its check cable. Readouts and the drawing only
+  function skiAir(c) { c.fnS = c.fnT = 0; c.load = 0; c.on = 0; c.z = 0; }
   function skiGround(c, i, i3, gy, dt) {
     const sc = world && world.surface ? world.surface(p[i3], p[i3+2]) : -1;
     const SO = sc >= SOFT_MIN ? GROUND_SOFT[sc] : undefined, SX = SO !== undefined && SO.skis ? SO : undefined;   // (SX: the row's ski fields)
@@ -21065,7 +21359,7 @@ function makeSim(def, world) {
     // asserted.
     const PS = atmosPropScale(sig, ASP, FLAT, CRIT);
     out.rho = rho; out.sigma = sig; out.easK = easK;
-    if (subOut) { out.densityAlt = AIR.densityAlt(hAir); out.oatC = AIR.T(hAir) - 273.15; }   // (subOut: readouts, the last substep's)
+    if (subOut || roPass) { out.densityAlt = AIR.densityAlt(hAir); out.oatC = AIR.T(hAir) - 273.15; }   // (subOut: readouts, the last substep's; roPass: the frame's last pass, AEROSTEP)
     out.powerK = PS.power; out.thrustK = PS.kT;
 
     // world samples: ONE terrain height (ground effect) and ONE wind vector
@@ -21114,7 +21408,7 @@ function makeSim(def, world) {
       // Tper * nE spread evenly, to the bit.
       const lev = LEV;
       const EO = ENG_OF, cnt = ENG_CNT;   // (constant per def: hoisted, PHYSICS PERF 2026-09-24)
-      const Ti = out.thrustPer; Ti.length = nE;
+      const Ti = out.thrustPer; if (Ti.length !== nE) Ti.length = nE;   // (PHYS-FAST: a length write every substep is not free)
       T = 0;
       for (let i = 0; i < nE; i++) {
         // the panel arc: a stopped engine pulls nothing (every engine runs
@@ -21215,7 +21509,7 @@ function makeSim(def, world) {
         if (!probe) aicFresh = false;
       }
       applyInduction();
-      if (subOut) out.tailEps = out.V > 0.5 ? measureTailEps() / out.V : 0;
+      if (subOut || roPass) out.tailEps = out.V > 0.5 ? measureTailEps() / out.V : 0;
     } else out.tailEps = 0;
     GamPrev.set(Gam);
 
@@ -22264,18 +22558,18 @@ function makeSim(def, world) {
     // between two spare nodes
     bmW = BEAM_SIMD_ON && n + 2 <= BEAM_SIMD_N && nb <= BEAM_SIMD_B ? beamSimd() : null;
     if (bmW === null) return;
-    const W = bmW;
+    const W = bmW; bmWF = W.F.subarray(0, N3B);   // (PHYS-FAST: the module's forces as one view, made once a frame, for the block copy back)
     for (let i = 0; i < nb; i++) { const j = i * 3; W.A[i] = bmA[i] * 8; W.B[i] = bmB[i] * 8; W.L0[i] = bmN[j]; W.K[i] = bmN[j+1]; W.C[i] = bmN[j+2]; W.T[i] = bmT[i] === 1 ? -1n : 0n; }
     if (nb & 1) { W.A[nb] = N3B * 8; W.B[nb] = (N3B + 3) * 8; W.L0[nb] = 1; W.K[nb] = 0; W.C[nb] = 0; W.T[nb] = 0n;
       for (let k = 0; k < 6; k++) W.P[N3B + k] = W.V[N3B + k] = W.F[N3B + k] = 0; W.P[N3B + 3] = 1; }
   }
   const N3B = n * 3, BEAM_SIMD_ON = !(P_.beamSimd === false);   // (params.beamSimd false: the plain loop, a gate's control)
-  let bmW = null;
+  let bmW = null, bmWF = null;
   function beamPassFlat() {
     if (bmW !== null) {
       bmW.P.set(p); bmW.V.set(v); bmW.F.set(f);
       if (bmW.run(nb) === 1) {
-        const F = bmW.F; for (let i = 0; i < N3B; i++) f[i] = F[i];
+        f.set(bmWF);   // (PHYS-FAST: the forces back in one block copy - the same numbers - not a loop of N3B)
         if (subOut) { const S = bmW.S; for (let i = 0; i < nb; i++) bmS[i] = S[i]; }
         return;
       }
@@ -22301,9 +22595,42 @@ function makeSim(def, world) {
     }
   }
   function beamStrains() { for (let i = 0; i < nb; i++) { const b = beams[i]; b.strain = (bmS[i] - b.L0) / b.L0 * b.sK; } }
+  // AEROSTEP (the user, 22 Dec, on the EliteBook's physics: "sounds tempting. The only thing I wanna avoid is a significantly
+  // different flight behaviour between workshop and world... If you think differences are minor over the small circuit, then OK"):
+  // THE AIR'S FORCES ARE WORKED OUT EVERY AERO_K-TH SUBSTEP, and held for the substeps between. The substeps are as many as the
+  // STRUCTURE asks (its stiffest member's stability bound, 4500 a second on the Cub); the air changes on the aeroplane's own time -
+  // a gust, a pitch, a roll - tens of milliseconds, so 1500 evaluations a second still sample it twenty times over its quickest
+  // motion. The aero pass was a third of the step. ONE MODEL FOR EVERYONE: the Lab and the full game, on every machine (never a
+  // weak-PC mode - the difference the user forbids). What is held is the pass's force on each node (the weight is not: it is
+  // written fresh every substep, the fuel burning); the pass keeps no clock of its own (no dt inside), so nothing integrates
+  // wrongly between. AERO_K 1 is the old stepping, every bit (the build's params.aeroStep, else the page's dev ?aerostep=1|3,
+  // FLYDIY_AEROSTEP - the worker's from its init -, else AEROSTEP_DEFAULT)
+  const AEROSTEP_DEFAULT = 3;
+  const AERO_K = Math.max(1, Math.min(6, (P_.aeroStep ?? (typeof FLYDIY_AEROSTEP === 'number' ? FLYDIY_AEROSTEP : AEROSTEP_DEFAULT)) | 0));
+  const fAero = AERO_K > 1 ? new Float64Array(n * 3) : null;
+  let aeroPh = 0;   // the substep's place in its group of AERO_K (0: the pass runs), back to 0 at every frame's start (step)
+  // AEROSTEP-RO (GATE AUDIO, REDS 22 Dec): the readouts aeroPass writes only on the frame's last substep (subOut) were never
+  // written when that substep held the air (out.oatC undefined). The frame's LAST PASS writes them instead: subLeft (the
+  // substeps left in the frame, this one counted, set by step's loops) <= AERO_K at a pass means no pass follows in the frame.
+  // Readouts only (nothing in a substep reads them): the forces and every hash unchanged.
+  let roPass = false, subLeft = 1;
+  // AEROSTEP-GROUND (A0 22 Dec, GATE SKISARDENT: the PC-6 could not taxi out in powder on K 3 - the propwash on the tail at a
+  // crawl is what a held pass under-samples): ON THE GROUND OR THE WATER THE AIR IS WORKED OUT EVERY SUBSTEP, as before
+  // AEROSTEP. A frame after one where any node was within 3 cm of the ground (gTouch, the ground pass; wheelsOnGround's margin) or a float was wet: K 1;
+  // in the air at AERO_K, where the saving is. And under AERO_VLOW of airspeed, wherever: a sim is set down from a few cm
+  // (its first frames fall, nothing pressing), a crawl hops, a roll's first metres bounce - all K 1 (measured: the Cub's
+  // reset fell for 2 frames at K 3, and every take-off hash after it moved). The first frame counts as touching. A run that
+  // stays on the ground is K 1 to the bit (a taxi, a take-off roll up to the lift-off, a landing from its touchdown frame on).
+  const AERO_VLOW = 15;   // m/s, the out.V the last pass wrote (under any of our aeroplanes' stall)
+  let gTouch = true, kF = AERO_K;
   function substep(dt) {
     for (let i = 0; i < n; i++) { f[i*3]=0; f[i*3+1]=G*m[i]; f[i*3+2]=0; }
-    aeroPass(false);
+    if (kF === 1) aeroPass(false);
+    else {
+      if (aeroPh === 0) { roPass = subLeft <= AERO_K; aeroPass(false); roPass = false; for (let i = 0, i3 = 0; i < n; i++, i3 += 3) { fAero[i3] = f[i3]; fAero[i3+1] = f[i3+1] - G*m[i]; fAero[i3+2] = f[i3+2]; } }
+      else for (let i = 0, i3 = 0; i < n; i++, i3 += 3) { f[i3] += fAero[i3]; f[i3+1] += fAero[i3+1]; f[i3+2] += fAero[i3+2]; }
+      if (++aeroPh === AERO_K) aeroPh = 0;
+    }
     // G1470: debris (every member broken) keeps its weight and nothing of the air's
     if (DMG.orphans.length) for (const i of DMG.orphans) { f[i*3] = 0; f[i*3+1] = G*m[i]; f[i*3+2] = 0; }
     if (out.trq) out.trqAero = trqOf();
@@ -22345,10 +22672,10 @@ function makeSim(def, world) {
       if (coneLive) {
         const dx = p[i3] - gcx[i], dz = p[i3+2] - gcz[i];
         const c = p[i3+1] - rC[i] - gcy[i] - GROUND_CONE_EPS;
-        if (c > 0 && c * c > coneS2 * (dx * dx + dz * dz)) { out.gndSkipped++; continue; }
+        if (c > 0 && c * c > coneS2 * (dx * dx + dz * dz)) { out.gndSkipped++; if (SKI !== null && SKI.of[i] >= 0) skiAir(SKI.C[SKI.of[i]]); continue; }
         gy = gH(p[i3], p[i3+2]); gcx[i] = p[i3]; gcz[i] = p[i3+2]; gcy[i] = gy; out.gndSampled++;
       } else if (hbLive && p[i3+1] - rC[i] > hbH && p[i3] >= hbX0 && p[i3] <= hbX1 && p[i3+2] >= hbZ0 && p[i3+2] <= hbZ1) {
-        out.gndSkipped++; continue;
+        out.gndSkipped++; if (SKI !== null && SKI.of[i] >= 0) skiAir(SKI.C[SKI.of[i]]); continue;
       } else { gy = gH ? gH(p[i3], p[i3+2]) : 0; if (hbLive) out.gndSampled++; }
       if (envLive && (kE = ENVK[i]) >= 0 && ENVL[kE]) {   // ROUGH GROUND: the tandem cam off the frame's profile
         const o = kE * 7, lf = ENVO[o+6];
@@ -22362,6 +22689,7 @@ function makeSim(def, world) {
       if (SKI !== null && SKI.of[i] >= 0) { FnT = skiGround(SKI.C[SKI.of[i]], i, i3, gy, dt); if (!(FnT > 0)) continue; }
       else skiSoft = false;
       const pen = FnT !== null ? 1 : gy + (GR !== null && GW[i] ? rC[i] - GR.lift * GH[i] : rC[i]) - p[i3+1];   // RETRACT-1: the plane rises with the wheel
+      if (pen > -0.03) gTouch = true;                // AEROSTEP-GROUND: on the ground this frame (wheelsOnGround's 3 cm)
       if (pen <= 0) continue;
       if (NOSE_G[i]) noseGnd |= NOSE_G[i];           // G1470: the nose on the ground - the prop has struck it (LAZAIR-TWIN: whose)
       // TOW-LAUNCH: the terrain's normal (n = (-gx, 1, -gz)/|.|); exactly flat -> the old lines, bit for bit
@@ -22701,10 +23029,12 @@ function makeSim(def, world) {
     // G1898.10: no cut (always so with the layer off) - master's own loop, no per-substep flag
     // G1883 (DMG-WINDBREAK): an instrument's per-substep reader (sim.onSubstep) takes the second loop; unset, one compare a frame
     if (BEAM_FLAT && !armed && !postLive && subHook === null && !occRec && sub > 0) { beamFlatten(); bmFlat = true; }   // BEAM-FLAT
-    if (nCut0 === 0 && subHook === null && !occRec) for (let s = 0; s < sub; s++) { subOut = !bmFlat || s === sub - 1; substep(dt); simT += dt; burn(dt); }
+    aeroPh = 0; subLeft = 1;   // AEROSTEP: every frame's first substep works the air out
+    kF = (AERO_K === 1 || gTouch || !(out.V >= AERO_VLOW) || (HY && HY.wet > 0)) ? 1 : AERO_K; gTouch = false;   // AEROSTEP-GROUND
+    if (nCut0 === 0 && subHook === null && !occRec) for (let s = 0; s < sub; s++) { subOut = !bmFlat || s === sub - 1; subLeft = sub - s; substep(dt); simT += dt; burn(dt); }
     else for (let s = 0; s < sub; s++) {
       clMs = nCut0 > 0 && (armed || s === sub - 1);
-      subOut = !bmFlat || s === sub - 1;
+      subOut = !bmFlat || s === sub - 1; subLeft = sub - s;
       if (clMs) cutX();
       substep(dt);
       if (clMs) clCuts();
@@ -26320,6 +26650,11 @@ const GEN_DRIVE = {
     r1830_hs23e50: { cyl: 14 }, r985_hs2b20: { cyl: 9 }, r1340_hs12d40: { cyl: 9 }, r755_hs2b: { cyl: 7 }, w670_hs2b: { cyl: 7 },
     m14p_v530: { cyl: 9 }, verner7u_wood: { cyl: 7 }, rotec3600_std: { cyl: 9 }, clerget9b_wood: { cyl: 9 },
     merlin66_rotol4: { cyl: 12 },
+    // ENGINE ROWS (WS-426, 22 Dec 2026): the top-10 rows (00_registry.js)
+    rotax912uls_3blade: { cyl: 4 }, c85_wood: { cyl: 4 }, c90_wood: { cyl: 4 }, o235_mccauley: { cyl: 4 }, o360_sensenich: { cyl: 4 },
+    cc363i_catto: { cyl: 4 }, aeio360_mt3: { cyl: 4 }, io390_hartzell: { cyl: 4 }, io540ab_hartzell3: { cyl: 6 }, io540d_hartzell3: { cyl: 6 },
+    io540k_hartzell3: { cyl: 6 }, aeio540_mt3: { cyl: 6 }, aeio580_mt4: { cyl: 6 }, io360c_mccauley: { cyl: 6 },
+    ai14ra_us122: { cyl: 9 }, asz62ir_aw4: { cyl: 9 }, scarab_wood: { cyl: 7 }, superscarab165_wood: { cyl: 7 },
   },
   famCyl: { four: 4, two: 2 },        // a custom engine's count when the row says nothing (a radial: 7)
   // OVERSPEED: the bands on the ratio engine rpm / max (SB 369 as recalled), the filter (s), the failure dose (a GAME
@@ -34186,7 +34521,15 @@ function makePilot(sim, def, world, opts) {
             const fr = ap.route.from, tD = ap.takeoffDir, spot = pivRoom();
             const behind = (cg[0] - fr.x) * tD[0] + (cg[2] - fr.z) * tD[1] + fr.len / 2;   // the strip behind the aeroplane
             const fitTO = 0.85 * (A.TORun ?? 500) + reserveOf();
-            if ((fitTO > left || fr.altiport) && behind - spot >= (fr.altiport ? 8 : 20)) {
+            // A0-SKIS (22 Dec, GATE SKISARDENT's powder take-off, red since this rule came after it): ...BUT NOT TO TURN ON THE
+            // SPOT IN DEEP SNOW FOR A RUN THAT FITS AHEAD. On SNOW-MUD's virgin layer (a row with `bull`: powder, wet) a tyre
+            // bulldozes to a stop (the user, 15 Nov: "I would expect this to fail without skis. That's the whole point") - the
+            // PC-6 at Ardent, 167 m ahead for its 115, backtracked 34 m up the powder and pivoted at the top on its wheels: stuck
+            // at 0.5 m/s with its tail off the strip's edge, 34 member yields, never rolled in 150 s. A pilot there takes the run
+            // ahead; the backtrack stays where the run does not fit (fitTO > left) and on every firm or packed top
+            const cS = world && world.surface ? world.surface(cg[0], cg[2]) : -1;
+            const deepS = typeof GROUND_SOFT !== 'undefined' && GROUND_SOFT[cS] && GROUND_SOFT[cS].bull;
+            if ((fitTO > left || (fr.altiport && !deepS)) && behind - spot >= (fr.altiport ? 8 : 20)) {
               ap.holdBack = true; ap.path = null; ap.taxiPath = null; ap.stopAfterLineup = true; holdN = 0;
               const sEnd = fr.len / 2 - spot;
               ap.taxiTgt = [fr.x - tD[0] * sEnd, fr.z - tD[1] * sEnd];
@@ -42219,7 +42562,9 @@ const GEN_MIGRATE_CAGE_DEFAULTS = { boomLen: 3.983966, taperLen: 0.6 };
 //      step 6  (2026-11-22) a governed propeller flies the actuator disc itself (genPropGovern, 30_solver csThrust):
 //              every build whose engine is `cs` - the turbines, and the Twin Wasp's Hydromatic (the registry row now
 //              says so) - climbs and cruises on etaBlade x the disc's ideal efficiency, and stands on fm 0.65
-const PHYSICS_V = 10;
+//      step 7  (2026-12-22, AEROSTEP) the air's forces every 3rd substep (30_solver substep), held between: every build's
+//              flight moves a little (the structure still steps at its own bound) - a certificate of 10 is not this solver's
+const PHYSICS_V = 11;
 
 // { fromVersion: spec => spec } — each entry lifts a spec one version. May
 // mutate and return its argument. Runs BEFORE normalisation, on the raw shape
@@ -70485,9 +70830,10 @@ const PROCURE_ENG_DIALS = {
   r912: {eng_rpm: 5800, eng_liquid: 1, eng_geared: 1, eng_bore: 0.0795, eng_stroke: 0.0611, eng_airStyle: 1},
   r582: {eng_rpm: 6500, eng_liquid: 1, eng_geared: 1, eng_arch: 1, eng_cyl: 1, eng_bore: 0.076, eng_stroke: 0.064, eng_twoStroke: 1, eng_exStyle: 3},
   r503: {eng_rpm: 6800, eng_geared: 1, eng_arch: 1, eng_cyl: 1, eng_bore: 0.072, eng_stroke: 0.072, eng_twoStroke: 1, eng_exStyle: 3},
-  io360: {eng_rpm: 2700, eng_bore: 0.13017499999999999, eng_stroke: 0.111125, eng_rodPos: 1, eng_injected: 1},
-  o320: {eng_rpm: 2700, eng_bore: 0.13017499999999999, eng_stroke: 0.098425, eng_rodPos: 1},
-  o540: {eng_rpm: 2575, eng_cyl: 3, eng_bore: 0.13017499999999999, eng_stroke: 0.111125, eng_rodPos: 1, eng_exStyle: 2},
+  // (WIDTH-1, 21 Dec: the big-bore Lycomings drawn to their makers' widths - the preset's latent cylK, _eng_page.js)
+  io360: {eng_rpm: 2700, eng_bore: 0.13017499999999999, eng_stroke: 0.111125, eng_rodPos: 1, eng_injected: 1, eng_cylK: 1.352},
+  o320: {eng_rpm: 2700, eng_bore: 0.13017499999999999, eng_stroke: 0.098425, eng_rodPos: 1, eng_cylK: 1.393},
+  o540: {eng_rpm: 2575, eng_cyl: 3, eng_bore: 0.13017499999999999, eng_stroke: 0.111125, eng_rodPos: 1, eng_exStyle: 2, eng_cylK: 1.352},
 };
 // the liveries: a body tint and a wing tint (cosmetic: no fingerprint, no price)
 const PROCURE_TINTS = { red: [0xb5342a, 0xf4f2ea], blue: [0x2b5d8a, 0xe8edf2], green: [0x3f6b45, 0xe9e4d4], white: [0xf2f0ea, 0xf2f0ea] };
@@ -70500,28 +70846,28 @@ const PROCURE_MODELS = {
     id: 'scout', maker: 'bramble', name: 'mdl.scout.name', line: 'mdl.scout.line', designs: { wheels: 'cub' },
     opts: {
       engine:   { def: 'a65', vals: { a65: { eng: 'a65', eff: { cub: {} } },
-                                      o200: { eng: 'o200', eff: { cub: PE_({ cost: 32084, emptyKg: 8, massKg: 8, toM: -57, cruiseKmh: 17, rangeKm: -94, tankL: 0, seats: 0 }) } },
-                                      r912: { eng: 'r912', eff: { cub: PE_({ cost: 10888, emptyKg: -27, massKg: -27, toM: -52, cruiseKmh: 8, rangeKm: -47, tankL: 0, seats: 0 }) } } } },
+                                      o200: { eng: 'o200', eff: { cub: PE_({cost: 32091, emptyKg: 10, massKg: 10, toM: -57, cruiseKmh: 17, rangeKm: -94, tankL: 0, seats: 0}) } },
+                                      r912: { eng: 'r912', eff: { cub: PE_({cost: 10855, emptyKg: -34, massKg: -34, toM: -55, cruiseKmh: 8, rangeKm: -47, tankL: 0, seats: 0}) } } } },
       tank:     { def: 'std', vals: { std: { tank: 1, eff: { cub: {} } },
-                                      long: { tank: 1.5, eff: { cub: PE_({ cost: 814, emptyKg: 8, massKg: 24, toM: 24, cruiseKmh: 0, rangeKm: 187, tankL: 23.8, seats: 0 }) } } } },
+                                      long: { tank: 1.5, eff: { cub: PE_({cost: 814, emptyKg: 8, massKg: 24, toM: 24, cruiseKmh: 0, rangeKm: 187, tankL: 23.8, seats: 0}) } } } },
       gear:     { def: 'wheels', vals: { wheels: { eff: { cub: {} } },
-                                         tundra: { tyre: 'tundra', eff: { cub: PE_({ cost: 15, emptyKg: 3, massKg: 3, toM: 2, cruiseKmh: -2, rangeKm: -6, tankL: 0, seats: 0 }) } } } },
+                                         tundra: { tyre: 'tundra', eff: { cub: PE_({cost: 15, emptyKg: 3, massKg: 3, toM: 2, cruiseKmh: -2, rangeKm: -6, tankL: 0, seats: 0}) } } } },
       avionics: { def: 'basic', vals: { basic: { fit: 'basic', eff: { cub: {} } },
-                                        minimal: { fit: 'minimal', eff: { cub: PE_({ cost: -9118, emptyKg: -24, massKg: -24, toM: -23, cruiseKmh: 1, rangeKm: 2, tankL: 0, seats: 0 }) } },
-                                        ifr: { fit: 'ifr', eff: { cub: PE_({ cost: 10652, emptyKg: 7, massKg: 7, toM: 6, cruiseKmh: 0, rangeKm: 0, tankL: 0, seats: 0 }) } } } },
+                                        minimal: { fit: 'minimal', eff: { cub: PE_({cost: -9118, emptyKg: -24, massKg: -24, toM: -23, cruiseKmh: 1, rangeKm: 2, tankL: 0, seats: 0}) } },
+                                        ifr: { fit: 'ifr', eff: { cub: PE_({cost: 10652, emptyKg: 7, massKg: 7, toM: 6, cruiseKmh: 0, rangeKm: 0, tankL: 0, seats: 0}) } } } },
       finish:   { def: 'factory', cosmetic: true, vals: PROCURE_FINISH },
     } },
   pinson: {
     id: 'pinson', maker: 'vernier', name: 'mdl.pinson.name', line: 'mdl.pinson.line', designs: { wheels: 'jodel' },
     opts: {
       engine:   { def: 'a65', vals: { a65: { eng: 'a65', eff: { jodel: {} } },
-                                      o200: { eng: 'o200', eff: { jodel: PE_({ cost: 32120, emptyKg: 8, massKg: 8, toM: -67, cruiseKmh: 24, rangeKm: -97, tankL: 0, seats: 0 }) } },
-                                      vw: { eng: 'vw', eff: { jodel: PE_({ cost: -2473, emptyKg: -18, massKg: -18, toM: 3, cruiseKmh: -5, rangeKm: 25, tankL: 0, seats: 0 }) } } } },
+                                      o200: { eng: 'o200', eff: { jodel: PE_({cost: 32133, emptyKg: 10, massKg: 10, toM: -67, cruiseKmh: 24, rangeKm: -96, tankL: 0, seats: 0}) } },
+                                      vw: { eng: 'vw', eff: { jodel: PE_({cost: -2473, emptyKg: -18, massKg: -18, toM: 3, cruiseKmh: -5, rangeKm: 25, tankL: 0, seats: 0}) } } } },
       tank:     { def: 'std', vals: { std: { tank: 1, eff: { jodel: {} } },
-                                      long: { tank: 1.5, eff: { jodel: PE_({ cost: 919, emptyKg: 9, massKg: 25, toM: 30, cruiseKmh: -3, rangeKm: 196, tankL: 23.8, seats: 0 }) } } } },
+                                      long: { tank: 1.5, eff: { jodel: PE_({cost: 919, emptyKg: 9, massKg: 25, toM: 30, cruiseKmh: -3, rangeKm: 196, tankL: 23.8, seats: 0}) } } } },
       avionics: { def: 'basic', vals: { basic: { fit: 'basic', eff: { jodel: {} } },
-                                        minimal: { fit: 'minimal', eff: { jodel: PE_({ cost: -9224, emptyKg: -25, massKg: -25, toM: -27, cruiseKmh: 3, rangeKm: 8, tankL: 0, seats: 0 }) } },
-                                        ifr: { fit: 'ifr', eff: { jodel: PE_({ cost: 10681, emptyKg: 7, massKg: 7, toM: 10, cruiseKmh: -1, rangeKm: -4, tankL: 0, seats: 0 }) } } } },
+                                        minimal: { fit: 'minimal', eff: { jodel: PE_({cost: -9224, emptyKg: -25, massKg: -25, toM: -27, cruiseKmh: 3, rangeKm: 8, tankL: 0, seats: 0}) } },
+                                        ifr: { fit: 'ifr', eff: { jodel: PE_({cost: 10681, emptyKg: 7, massKg: 7, toM: 10, cruiseKmh: -1, rangeKm: -4, tankL: 0, seats: 0}) } } } },
       finish:   { def: 'factory', cosmetic: true, vals: PROCURE_FINISH },
     } },
   // PHYSICS-AUDIT (22 Nov): five effects re-emitted (the gate's own measured figures) for PHYSICS_V 10 - the Cessna on
@@ -70537,28 +70883,28 @@ const PROCURE_MODELS = {
     opts: {
       gear:     { def: 'wheels', vals: { wheels: { design: 'c172', eff: { c172: {}, c172f: {} } }, floats: { design: 'c172f', eff: { c172: {}, c172f: {} } } } },
       engine:   { def: 'o540', vals: { o540: { eng: 'o540', eff: { c172: {}, c172f: {} } },
-                                       o320: { eng: 'o320', eff: { c172: PE_({ cost: 8238, emptyKg: -31, massKg: -31, toM: -7, cruiseKmh: -4, rangeKm: 47, tankL: 0, seats: 0 }),
-                                                                   c172f: PE_({ cost: -13347, emptyKg: -77, massKg: -77, toM: 70, cruiseKmh: -22, rangeKm: 41, tankL: 0, seats: 0 }) } },
-                                       io360: { eng: 'io360', eff: { c172: PE_({ cost: 8756, emptyKg: -7, massKg: -7, toM: -47, cruiseKmh: 8, rangeKm: -103, tankL: 0, seats: 0 }),
-                                                                     c172f: PE_({ cost: -12935, emptyKg: -54, massKg: -54, toM: 33, cruiseKmh: -9, rangeKm: 26, tankL: 0, seats: 0 }) } } } },
+                                       o320: { eng: 'o320', eff: { c172: PE_({cost: 7845, emptyKg: -50, massKg: -50, toM: -25, cruiseKmh: -3, rangeKm: 51, tankL: 0, seats: 0}),
+                                                                   c172f: PE_({cost: -13499, emptyKg: -86, massKg: -86, toM: 60, cruiseKmh: -20, rangeKm: 42, tankL: 0, seats: 0}) } },
+                                       io360: { eng: 'io360', eff: { c172: PE_({cost: 8299, emptyKg: -30, massKg: -30, toM: -64, cruiseKmh: 5, rangeKm: -117, tankL: 0, seats: 0}),
+                                                                     c172f: PE_({cost: -13136, emptyKg: -66, massKg: -66, toM: 21, cruiseKmh: -7, rangeKm: 27, tankL: 0, seats: 0}) } } } },
       tank:     { def: 'std', vals: { std: { tank: 1, eff: { c172: {}, c172f: {} } },
-                                      long: { tank: 1.5, eff: { c172: PE_({ cost: 3715, emptyKg: 31, massKg: 108, toM: 102, cruiseKmh: -5, rangeKm: 580, tankL: 112.4, seats: 0 }),
-                                                                c172f: PE_({ cost: 808, emptyKg: 7, massKg: 16, toM: 10, cruiseKmh: 1, rangeKm: 53, tankL: 13.3, seats: 0 }) } } } },
+                                      long: { tank: 1.5, eff: { c172: PE_({cost: 3715, emptyKg: 31, massKg: 108, toM: 102, cruiseKmh: -5, rangeKm: 580, tankL: 112.4, seats: 0}),
+                                                                c172f: PE_({cost: 809, emptyKg: 7, massKg: 16, toM: 8, cruiseKmh: 2, rangeKm: 53, tankL: 13.3, seats: 0}) } } } },
       seats:    { def: '4', vals: { 4: { seats: null, eff: { c172: {}, c172f: {} } },
-                                    3: { seats: 1, eff: { c172: PE_({ cost: -1990, emptyKg: -17, massKg: -17, toM: -17, cruiseKmh: 1, rangeKm: 5, tankL: 0, seats: -1 }),
-                                                          c172f: PE_({ cost: -1530, emptyKg: -15, massKg: -15, toM: -9, cruiseKmh: -1, rangeKm: -1, tankL: 0, seats: -1 }) } } } },
+                                    3: { seats: 1, eff: { c172: PE_({cost: -1990, emptyKg: -17, massKg: -17, toM: -17, cruiseKmh: 1, rangeKm: 5, tankL: 0, seats: -1}),
+                                                          c172f: PE_({cost: -1535, emptyKg: -15, massKg: -15, toM: -9, cruiseKmh: -1, rangeKm: -1, tankL: 0, seats: -1}) } } } },
       avionics: { def: 'custom', vals: { custom: { fit: null, eff: { c172: {}, c172f: {} } },
-                                         basic: { fit: 'basic', eff: { c172: PE_({ cost: -13236, emptyKg: -9, massKg: -9, toM: -11, cruiseKmh: 0, rangeKm: 2, tankL: 0, seats: 0 }),
-                                                                       c172f: PE_({ cost: -13192, emptyKg: -9, massKg: -9, toM: -4, cruiseKmh: -1, rangeKm: -1, tankL: 0, seats: 0 }) } } } },
+                                         basic: { fit: 'basic', eff: { c172: PE_({cost: -13236, emptyKg: -9, massKg: -9, toM: -11, cruiseKmh: 0, rangeKm: 2, tankL: 0, seats: 0}),
+                                                                       c172f: PE_({cost: -13193, emptyKg: -9, massKg: -9, toM: -6, cruiseKmh: -1, rangeKm: 0, tankL: 0, seats: 0}) } } } },
       finish:   { def: 'factory', cosmetic: true, vals: PROCURE_FINISH },
     } },
   tern: {
     id: 'tern', maker: 'driftwood', name: 'mdl.tern.name', line: 'mdl.tern.line', designs: { floats: 'twinf' },
     opts: {
       engine:   { def: 'r582', vals: { r582: { eng: 'r582', eff: { twinf: {} } },
-                                       r503: { eng: 'r503', eff: { twinf: PE_({ cost: -8803, emptyKg: -14, massKg: -14, toM: 10, cruiseKmh: -2, rangeKm: 30, tankL: 0, seats: 0 }) } } } },
+                                       r503: { eng: 'r503', eff: { twinf: PE_({cost: -8803, emptyKg: -14, massKg: -14, toM: 10, cruiseKmh: -2, rangeKm: 30, tankL: 0, seats: 0}) } } } },
       tank:     { def: 'std', vals: { std: { tank: 1, eff: { twinf: {} } },
-                                      long: { tank: 1.5, eff: { twinf: PE_({ cost: 983, emptyKg: 7, massKg: 13, toM: 5, cruiseKmh: 2, rangeKm: 58, tankL: 10.1, seats: 0 }) } } } },
+                                      long: { tank: 1.5, eff: { twinf: PE_({cost: 983, emptyKg: 7, massKg: 13, toM: 5, cruiseKmh: 2, rangeKm: 58, tankL: 10.1, seats: 0}) } } } },
       finish:   { def: 'factory', cosmetic: true, vals: PROCURE_FINISH },
     } },
 };
@@ -71846,8 +72192,8 @@ const FREIGHT_CARDS = {
   cub: {"v":1,"id":"cub","label":"Cub","hold":{"x0":0.3,"dx":0.1,"n":24,"y0":-0.35,"dy":0.05,"ny":21,"floor":[5,5,4,4,4,3,3,3,3,4,5,6,7,7,8,9,10,11,12,12,13,14,15,15,16],"half":[[0,33,33,33,33,33,32,32,32,31,31,30,30,29,29,28,28,27,27,7,0],[33,33,33,33,33,33,33,32,32,31,31,30,30,29,29,28,28,27,27,7,0],[33,33,33,33,33,33,33,33,32,31,31,30,30,29,29,28,28,27,27,7,0],[33,33,33,33,33,33,33,33,32,32,31,31,30,29,29,28,28,27,27,7,0],[33,33,33,33,33,33,33,33,32,32,31,31,30,30,29,28,28,27,27,7,0],[34,34,34,33,33,33,33,33,33,32,32,31,30,30,29,29,28,27,27,7,0],[34,34,34,34,34,34,34,34,33,32,32,31,31,30,29,29,28,27,27,7,0],[34,34,34,34,34,34,34,34,34,33,32,32,31,30,30,29,28,27,27,7,0],[34,34,34,34,34,34,34,34,34,32,32,31,30,30,29,28,28,27,27,7,0],[34,34,34,34,34,34,34,34,34,32,32,31,30,30,29,28,27,27,26,7,0],[34,34,34,34,34,34,34,34,34,32,32,31,30,29,29,28,27,27,9,7,0],[0,34,34,34,34,34,34,34,34,32,32,31,30,29,29,28,27,27,7,0,0],[0,34,34,34,34,34,34,34,34,32,32,31,30,29,28,28,27,26,7,0,0],[0,34,34,34,34,34,34,34,34,32,32,31,30,29,28,27,27,0,0,0,0],[0,34,34,34,34,34,34,34,34,32,31,31,30,29,28,27,27,7,0,0,0],[0,34,34,34,34,34,34,34,34,32,31,31,30,29,28,27,26,0,0,0,0],[0,34,34,34,34,34,34,34,34,32,31,30,29,29,28,27,0,0,0,0,0],[0,0,34,34,34,34,34,34,34,32,31,30,29,28,27,27,0,0,0,0,0],[0,0,34,34,34,34,34,34,34,33,32,31,29,28,27,23,7,0,0,0,0],[0,0,34,34,34,34,34,34,34,32,31,30,29,28,27,7,0,0,0,0,0],[0,0,34,34,34,34,34,34,34,32,31,30,29,28,27,7,0,0,0,0,0],[0,0,33,33,33,33,33,33,32,31,30,29,28,27,26,7,0,0,0,0,0],[0,0,32,32,32,32,32,32,31,30,29,28,27,26,25,7,0,0,0,0,0],[0,0,0,30,30,30,30,30,30,29,28,27,26,25,24,0,0,0,0,0,0],[0,0,0,29,29,29,29,29,29,28,27,26,25,24,23,6,0,0,0,0,0]]},"cabinX1":2.304,"seats":[{"i":0,"x":0.62,"back":0.82,"row":0,"z":0,"w":0.5},{"i":1,"x":2.003,"back":2.203,"row":1,"z":0,"w":0.5}],"doors":[{"id":"pilot:M","side":-1,"x0":0.031,"x1":0.989,"y0":-0.53,"y1":0.561,"rects":[[0.916,0.1],[0.916,0.22],[0.916,0.36],[0.916,0.48],[0.831,0.66],[0.737,0.78],[0.627,0.92],[0.534,1.04]],"st":2},{"id":"pilot:P","side":1,"x0":0.031,"x1":0.989,"y0":-0.53,"y1":0.561,"rects":[[0.916,0.1],[0.916,0.22],[0.916,0.36],[0.916,0.48],[0.831,0.66],[0.737,0.78],[0.627,0.92],[0.534,1.04]],"st":2}],"mass":{"mtow":556.138,"base":{"kg":466.138,"x":0.632},"cg":[0.632,0.917],"mac":[0.285,1.7],"bagKg":10,"seats":2}},
   jodel: {"v":1,"id":"jodel","label":"Jodel","hold":{"x0":0.2,"dx":0.1,"n":19,"y0":-0.35,"dy":0.05,"ny":19,"floor":[4,4,4,3,3,2,2,2,7,10,11,12,13,13,14,15,16,17,18,18],"half":[[49,49,49,49,48,48,48,48,47,44,40,37,34,31,28,24,21,0,0],[49,49,49,49,49,48,48,48,46,43,40,37,34,31,27,24,21,0,0],[49,49,49,49,49,48,48,48,46,43,40,37,34,31,27,24,21,0,0],[49,49,49,49,49,48,48,48,46,43,40,37,34,31,27,24,21,6,0],[49,49,49,49,49,49,48,48,46,43,40,37,34,30,27,24,21,6,0],[49,49,49,49,49,49,49,48,46,43,40,37,34,31,28,24,21,0,0],[50,50,50,50,50,49,49,49,46,43,40,37,34,31,28,25,22,6,0],[51,51,51,50,50,50,50,50,49,48,46,45,43,41,39,34,25,0,0],[0,50,50,50,50,50,50,50,49,48,46,45,43,41,38,34,24,6,0],[0,0,49,49,49,49,49,49,48,46,45,44,42,40,37,33,22,6,0],[0,0,47,47,47,47,47,47,46,45,44,42,41,38,36,31,18,6,0],[0,0,46,46,46,46,46,46,45,43,42,41,39,37,34,29,13,5,0],[0,0,44,44,44,44,44,44,43,42,41,39,38,36,33,27,8,5,0],[0,0,43,43,43,43,43,42,42,40,39,38,36,34,31,25,5,0,0],[0,0,41,41,41,41,41,41,40,39,38,36,35,33,30,23,5,0,0],[0,0,0,40,40,40,40,39,39,37,36,35,33,31,28,21,5,0,0],[0,0,0,38,38,38,38,38,37,36,35,34,32,30,27,19,5,0,0],[0,0,0,37,37,37,37,36,36,34,33,32,31,28,25,16,4,0,0],[0,0,0,35,35,35,35,35,34,33,32,31,29,27,24,12,4,0,0],[0,0,0,33,33,33,33,33,33,32,31,29,28,26,22,8,0,0,0]]},"cabinX1":1.457,"seats":[{"i":0,"x":0.466,"back":0.666,"row":0,"z":-0.241,"w":0.482},{"i":1,"x":0.466,"back":0.666,"row":0,"z":0.241,"w":0.482}],"doors":[{"id":"pilot:M","side":-1,"x0":0.035,"x1":0.851,"y0":-0.487,"y1":0.401,"rects":[[0.77,0.1],[0.77,0.28],[0.769,0.36],[0.765,0.46],[0.733,0.56],[0.65,0.66],[0.586,0.74],[0.512,0.84]],"st":2},{"id":"pilot:P","side":1,"x0":0.035,"x1":0.851,"y0":-0.487,"y1":0.401,"rects":[[0.77,0.1],[0.77,0.28],[0.769,0.36],[0.765,0.46],[0.733,0.56],[0.65,0.66],[0.586,0.74],[0.512,0.84]],"st":2}],"mass":{"mtow":543.847,"base":{"kg":453.847,"x":0.411},"cg":[0.411,0.477],"mac":[-0.012,1.672],"bagKg":10,"seats":2}},
   c172: {"v":1,"id":"c172","label":"Cessna 172","hold":{"x0":0.2,"dx":0.1,"n":29,"y0":-0.4,"dy":0.05,"ny":25,"floor":[2,2,2,3,3,5,6,8,9,10,11,12,14,15,16,17,19,20,22,23,24,26,27,28,30,31,32,33,35,36],"half":[[44,45,47,48,48,49,49,50,50,50,50,50,50,50,50,49,49,49,48,48,47,47,44,10,0],[44,45,47,48,48,49,49,50,50,50,50,50,50,50,50,49,49,49,48,48,47,47,44,10,0],[44,45,47,48,48,49,49,50,50,50,50,51,50,50,50,49,49,49,48,48,47,47,44,10,0],[44,45,47,48,48,49,49,50,50,50,50,51,50,50,50,49,49,49,48,48,47,46,43,10,0],[44,45,47,48,48,49,50,50,50,50,50,51,50,50,50,49,49,49,48,48,47,46,43,0,0],[45,45,46,48,48,49,50,50,50,50,51,51,50,50,50,49,49,49,48,48,47,46,42,10,0],[0,44,46,47,48,49,49,50,50,50,51,51,50,50,50,49,49,49,48,48,47,46,40,10,0],[0,44,45,47,48,49,49,50,50,50,51,51,50,50,50,50,50,49,49,48,47,45,36,10,0],[0,44,45,47,48,49,50,50,50,51,51,51,51,51,50,50,50,49,49,48,47,44,16,10,0],[0,0,44,46,48,49,49,50,50,50,51,51,51,50,50,50,49,49,48,47,46,42,10,0,0],[0,0,44,46,47,48,49,50,50,50,51,51,51,50,50,49,49,48,48,47,45,38,0,0,0],[0,0,44,45,47,48,49,50,50,50,51,51,51,50,50,49,49,48,47,46,44,12,10,0,0],[0,0,43,44,46,48,49,49,50,50,50,51,50,50,50,49,49,48,47,46,42,0,0,0,0],[0,0,43,43,46,47,48,49,50,50,50,51,50,50,50,49,48,48,47,45,37,0,0,0,0],[0,0,0,43,45,47,48,49,49,50,50,50,50,50,49,49,48,47,46,44,0,0,0,0,0],[0,0,0,42,44,46,47,48,48,49,49,49,49,49,48,48,47,46,45,36,0,0,0,0,0],[0,0,0,41,42,44,46,47,47,48,48,48,48,48,47,47,46,45,41,9,0,0,0,0,0],[0,0,0,0,40,43,44,45,46,47,47,47,47,47,46,45,44,42,37,0,0,0,0,0,0],[0,0,0,0,39,41,43,44,45,45,46,46,46,45,45,44,43,40,9,0,0,0,0,0,0],[0,0,0,0,38,39,42,43,44,44,45,45,45,44,44,43,41,37,0,0,0,0,0,0,0],[0,0,0,0,37,37,40,41,42,43,44,44,43,43,42,41,40,29,0,0,0,0,0,0,0],[0,0,0,0,0,35,38,40,41,42,42,43,42,42,41,40,38,25,8,0,0,0,0,0,0],[0,0,0,0,0,34,37,38,40,40,41,41,41,40,40,39,37,24,8,0,0,0,0,0,0],[0,0,0,0,0,33,35,37,38,39,39,40,40,39,38,38,36,23,8,0,0,0,0,0,0],[0,0,0,0,0,32,32,35,37,37,38,39,38,38,37,36,35,21,7,0,0,0,0,0,0],[0,0,0,0,0,0,31,34,35,36,37,37,37,36,36,35,34,20,7,0,0,0,0,0,0],[0,0,0,0,0,0,29,32,34,35,35,36,36,35,35,34,32,19,7,0,0,0,0,0,0],[0,0,0,0,0,0,28,30,32,33,34,34,34,34,33,33,31,18,7,0,0,0,0,0,0],[0,0,0,0,0,0,27,27,30,32,32,33,33,33,32,31,30,17,6,0,0,0,0,0,0],[0,0,0,0,0,0,0,26,29,30,31,32,32,31,31,30,29,17,6,0,0,0,0,0,0]]},"cabinX1":1.8,"seats":[{"i":0,"x":0.499,"back":0.699,"row":0,"z":-0.248,"w":0.496},{"i":1,"x":0.499,"back":0.699,"row":0,"z":0.248,"w":0.496},{"i":2,"x":1.523,"back":1.723,"row":1,"z":-0.25,"w":0.5},{"i":3,"x":1.523,"back":1.723,"row":1,"z":0.25,"w":0.5}],"doors":[{"id":"pilot:M","side":-1,"x0":0.705,"x1":1.596,"y0":-0.316,"y1":0.625,"rects":[[0.847,0.1],[0.847,0.2],[0.847,0.28],[0.837,0.54],[0.771,0.62],[0.655,0.72],[0.562,0.8],[0.446,0.9]],"st":10},{"id":"pilot:P","side":1,"x0":0.705,"x1":1.596,"y0":-0.316,"y1":0.625,"rects":[[0.847,0.1],[0.847,0.2],[0.847,0.28],[0.837,0.54],[0.771,0.62],[0.655,0.72],[0.562,0.8],[0.446,0.9]],"st":10}],"mass":{"mtow":1166.056,"base":{"kg":886.056,"x":0.955},"cg":[0.917,1.026],"mac":[0.603,1.496],"bagKg":40,"seats":4}},
-  c172stol: {"v":1,"id":"c172stol","label":"Cessna STOL","hold":{"x0":0.8,"dx":0.1,"n":23,"y0":-0.35,"dy":0.05,"ny":24,"floor":[2,3,4,5,6,7,9,10,11,12,14,15,17,18,19,21,22,23,25,26,27,28,30,31],"half":[[44,46,47,50,52,54,54,55,55,55,55,55,55,55,54,54,54,52,49,47,46,40,10,0],[44,45,47,48,49,49,50,50,50,51,51,50,50,50,50,50,49,49,48,47,45,36,10,0],[44,45,47,48,49,50,50,50,51,51,51,51,51,50,50,50,49,49,48,47,44,16,10,0],[0,44,46,48,49,49,50,50,50,51,51,51,50,50,50,49,49,48,47,46,42,10,0,0],[0,44,46,47,48,49,50,50,50,51,51,51,50,50,49,49,48,48,47,45,38,0,0,0],[0,44,45,47,48,49,50,50,50,51,51,51,50,50,49,49,48,47,46,44,12,10,0,0],[0,43,44,46,48,49,49,50,50,50,51,50,50,50,49,49,48,47,46,42,10,0,0,0],[0,43,43,46,47,48,49,50,50,50,51,50,50,50,49,48,48,47,45,37,10,0,0,0],[0,0,43,45,47,48,49,49,50,50,50,50,50,49,49,48,47,46,44,0,0,0,0,0],[0,0,42,44,46,47,48,48,49,49,49,49,49,48,48,47,46,45,36,0,0,0,0,0],[0,0,41,42,44,46,47,47,48,48,48,48,48,47,47,46,45,41,9,0,0,0,0,0],[0,0,0,40,43,44,45,46,47,47,47,47,47,46,45,44,42,37,0,0,0,0,0,0],[0,0,0,39,41,43,44,45,45,46,46,46,45,45,44,43,40,9,0,0,0,0,0,0],[0,0,0,38,39,42,43,44,44,45,45,45,44,44,43,41,37,0,0,0,0,0,0,0],[0,0,0,37,37,40,41,42,43,44,44,43,43,42,41,40,29,8,0,0,0,0,0,0],[0,0,0,0,35,38,40,41,42,42,43,42,42,41,40,38,25,0,0,0,0,0,0,0],[0,0,0,0,34,37,38,40,40,41,41,41,40,40,39,37,24,8,0,0,0,0,0,0],[0,0,0,0,33,35,37,38,39,39,40,40,39,38,38,36,23,8,0,0,0,0,0,0],[0,0,0,0,32,32,35,37,37,38,39,38,38,37,36,35,21,7,0,0,0,0,0,0],[0,0,0,0,0,31,34,35,36,37,37,37,36,36,35,34,20,7,0,0,0,0,0,0],[0,0,0,0,0,29,32,34,35,35,36,36,35,35,34,32,19,7,0,0,0,0,0,0],[0,0,0,0,0,28,30,32,33,34,34,34,34,33,33,31,18,7,0,0,0,0,0,0],[0,0,0,0,0,27,27,30,32,32,33,33,33,32,31,30,17,6,0,0,0,0,0,0],[0,0,0,0,0,0,26,29,30,31,32,32,31,31,30,29,17,6,0,0,0,0,0,0]]},"cabinX1":1.8,"seats":[{"i":0,"x":1.147,"back":1.347,"row":0,"z":-0.251,"w":0.5},{"i":1,"x":1.147,"back":1.347,"row":0,"z":0.251,"w":0.5},{"i":2,"x":1.978,"back":2.178,"row":1,"z":-0.234,"w":0.467},{"i":3,"x":1.978,"back":2.178,"row":1,"z":0.234,"w":0.467}],"doors":[{"id":"pilot:M","side":-1,"x0":0.705,"x1":1.596,"y0":-0.366,"y1":0.327,"rects":[[0.74,0.12],[0.67,0.18],[0.578,0.26],[0.497,0.32],[0.39,0.4],[0.336,0.46],[0.229,0.54],[0.127,0.6]],"st":4},{"id":"pilot:P","side":1,"x0":0.705,"x1":1.596,"y0":-0.366,"y1":0.327,"rects":[[0.74,0.12],[0.67,0.18],[0.578,0.26],[0.497,0.32],[0.39,0.4],[0.336,0.46],[0.229,0.54],[0.127,0.6]],"st":4}],"mass":{"mtow":1292.45,"base":{"kg":1012.45,"x":1.01},"cg":[0.986,1.163],"mac":[0.603,1.496],"bagKg":40,"seats":4}},
-  c172f: {"v":1,"id":"c172f","label":"Cessna floats","hold":{"x0":0.2,"dx":0.1,"n":29,"y0":-0.4,"dy":0.05,"ny":24,"floor":[6,5,5,4,4,3,2,1,1,1,1,1,1,1,1,1,1,1,2,2,3,3,4,4,5,5,5,5,6,6],"half":[[0,52,52,53,53,54,54,54,54,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,52,53,53,54,54,54,54,54,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,52,53,53,54,54,54,54,54,54,54,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,52,53,53,54,54,54,54,55,55,54,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,52,53,53,54,54,54,55,55,55,55,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,52,53,54,54,54,55,55,55,55,55,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,53,53,54,54,55,55,55,55,55,55,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,53,54,54,55,55,55,55,56,56,56,56,0,0,0,0,0,0,0,0,0,0,0,0],[53,53,54,55,55,56,56,56,56,56,56,56,55,55,55,54,54,53,52,51,49,42,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,56,55,55,55,54,54,53,52,51,49,42,10,0],[52,53,54,54,54,55,55,55,56,56,55,55,55,54,54,53,53,52,51,49,45,0,0,0],[51,52,52,53,53,54,54,54,54,54,54,54,53,53,52,52,51,49,47,38,10,0,0,0],[50,50,51,51,52,52,53,53,53,53,53,52,52,51,51,50,48,45,0,0,0,0,0,0],[48,49,50,50,51,51,51,51,52,52,51,51,50,49,48,47,41,10,0,0,0,0,0,0],[47,48,48,49,49,50,50,50,50,51,50,49,49,47,45,9,0,0,0,0,0,0,0,0],[46,46,47,48,48,48,49,49,49,49,49,48,46,43,9,0,0,0,0,0,0,0,0,0],[45,45,46,46,47,47,47,48,48,48,47,45,32,0,0,0,0,0,0,0,0,0,0,0],[44,44,45,45,46,46,46,46,47,47,45,9,0,0,0,0,0,0,0,0,0,0,0,0],[43,43,44,45,45,45,46,46,46,46,44,9,0,0,0,0,0,0,0,0,0,0,0,0],[0,42,43,43,44,44,44,45,45,45,43,8,0,0,0,0,0,0,0,0,0,0,0,0],[0,41,42,42,43,43,43,43,44,44,41,8,0,0,0,0,0,0,0,0,0,0,0,0],[0,40,40,41,41,42,42,42,42,42,40,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,38,39,40,40,40,41,41,41,41,38,0,0,0,0,0,0,0,0,0,0,0,0,0]]},"cabinX1":1.848,"seats":[{"i":0,"x":0.499,"back":0.699,"row":0,"z":-0.272,"w":0.5},{"i":1,"x":0.499,"back":0.699,"row":0,"z":0.272,"w":0.5},{"i":2,"x":1.523,"back":1.723,"row":1,"z":-0.279,"w":0.5},{"i":3,"x":1.523,"back":1.723,"row":1,"z":0.279,"w":0.5}],"doors":[{"id":"pilot:M","side":-1,"x0":0.035,"x1":0.949,"y0":-0.507,"y1":0.591,"rects":[[0.869,0.1],[0.869,0.22],[0.869,0.34],[0.858,0.58],[0.781,0.68],[0.69,0.8],[0.598,0.92],[0.508,1.04]],"st":3},{"id":"pilot:P","side":1,"x0":0.035,"x1":0.949,"y0":-0.507,"y1":0.591,"rects":[[0.869,0.1],[0.869,0.22],[0.869,0.34],[0.858,0.58],[0.781,0.68],[0.69,0.8],[0.598,0.92],[0.508,1.04]],"st":3}],"mass":{"mtow":1176.456,"base":{"kg":897.648,"x":0.83},"cg":[0.83,0.944],"mac":[0.336,1.68],"bagKg":40,"seats":4}},
+  c172stol: {"v":1,"id":"c172stol","label":"Cessna STOL","hold":{"x0":0.8,"dx":0.1,"n":23,"y0":-0.35,"dy":0.05,"ny":24,"floor":[2,3,4,5,6,7,9,10,11,12,14,15,17,18,19,21,22,23,25,26,27,28,30,31],"half":[[44,46,47,50,52,54,54,55,55,55,55,55,55,55,54,54,54,52,49,47,46,40,10,0],[44,45,47,48,49,49,50,50,50,51,51,50,50,50,50,50,49,49,48,47,45,36,10,0],[44,45,47,48,49,50,50,50,51,51,51,51,51,50,50,50,49,49,48,47,44,16,10,0],[0,44,46,48,49,49,50,50,50,51,51,51,50,50,50,49,49,48,47,46,42,10,0,0],[0,44,46,47,48,49,50,50,50,51,51,51,50,50,49,49,48,48,47,45,38,0,0,0],[0,44,45,47,48,49,50,50,50,51,51,51,50,50,49,49,48,47,46,44,12,10,0,0],[0,43,44,46,48,49,49,50,50,50,51,50,50,50,49,49,48,47,46,42,10,0,0,0],[0,43,43,46,47,48,49,50,50,50,51,50,50,50,49,48,48,47,45,37,10,0,0,0],[0,0,43,45,47,48,49,49,50,50,50,50,50,49,49,48,47,46,44,0,0,0,0,0],[0,0,42,44,46,47,48,48,49,49,49,49,49,48,48,47,46,45,36,0,0,0,0,0],[0,0,41,42,44,46,47,47,48,48,48,48,48,47,47,46,45,41,9,0,0,0,0,0],[0,0,0,40,43,44,45,46,47,47,47,47,47,46,45,44,42,37,0,0,0,0,0,0],[0,0,0,39,41,43,44,45,45,46,46,46,45,45,44,43,40,9,0,0,0,0,0,0],[0,0,0,38,39,42,43,44,44,45,45,45,44,44,43,41,37,0,0,0,0,0,0,0],[0,0,0,37,37,40,41,42,43,44,44,43,43,42,41,40,29,8,0,0,0,0,0,0],[0,0,0,0,35,38,40,41,42,42,43,42,42,41,40,38,25,0,0,0,0,0,0,0],[0,0,0,0,34,37,38,40,40,41,41,41,40,40,39,37,24,8,0,0,0,0,0,0],[0,0,0,0,33,35,37,38,39,39,40,40,39,38,38,36,23,8,0,0,0,0,0,0],[0,0,0,0,32,32,35,37,37,38,39,38,38,37,36,35,21,7,0,0,0,0,0,0],[0,0,0,0,0,31,34,35,36,37,37,37,36,36,35,34,20,7,0,0,0,0,0,0],[0,0,0,0,0,29,32,34,35,35,36,36,35,35,34,32,19,7,0,0,0,0,0,0],[0,0,0,0,0,28,30,32,33,34,34,34,34,33,33,31,18,7,0,0,0,0,0,0],[0,0,0,0,0,27,27,30,32,32,33,33,33,32,31,30,17,6,0,0,0,0,0,0],[0,0,0,0,0,0,26,29,30,31,32,32,31,31,30,29,17,6,0,0,0,0,0,0]]},"cabinX1":1.8,"seats":[{"i":0,"x":1.147,"back":1.347,"row":0,"z":-0.251,"w":0.5},{"i":1,"x":1.147,"back":1.347,"row":0,"z":0.251,"w":0.5},{"i":2,"x":1.978,"back":2.178,"row":1,"z":-0.234,"w":0.467},{"i":3,"x":1.978,"back":2.178,"row":1,"z":0.234,"w":0.467}],"doors":[{"id":"pilot:M","side":-1,"x0":0.705,"x1":1.596,"y0":-0.366,"y1":0.327,"rects":[[0.74,0.12],[0.67,0.18],[0.578,0.26],[0.497,0.32],[0.39,0.4],[0.336,0.46],[0.229,0.54],[0.127,0.6]],"st":4},{"id":"pilot:P","side":1,"x0":0.705,"x1":1.596,"y0":-0.366,"y1":0.327,"rects":[[0.74,0.12],[0.67,0.18],[0.578,0.26],[0.497,0.32],[0.39,0.4],[0.336,0.46],[0.229,0.54],[0.127,0.6]],"st":4}],"mass":{"mtow":1282.595,"base":{"kg":1002.595,"x":1.021},"cg":[0.999,1.173],"mac":[0.603,1.496],"bagKg":40,"seats":4}},
+  c172f: {"v":1,"id":"c172f","label":"Cessna floats","hold":{"x0":0.2,"dx":0.1,"n":29,"y0":-0.4,"dy":0.05,"ny":24,"floor":[6,5,5,4,4,3,2,1,1,1,1,1,1,1,1,1,1,1,2,2,3,3,4,4,5,5,5,5,6,6],"half":[[0,52,52,53,53,54,54,54,54,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,52,53,53,54,54,54,54,54,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,52,53,53,54,54,54,54,54,54,54,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,52,53,53,54,54,54,54,55,55,54,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,52,53,53,54,54,54,55,55,55,55,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,52,53,54,54,54,55,55,55,55,55,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,53,53,54,54,55,55,55,55,55,55,0,0,0,0,0,0,0,0,0,0,0,0,0],[52,53,54,54,55,55,55,55,56,56,56,56,0,0,0,0,0,0,0,0,0,0,0,0],[53,53,54,55,55,56,56,56,56,56,56,56,55,55,55,54,54,53,52,51,49,42,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,55,53,51,49,47,45,43,41,39,37,35,10,0],[53,53,54,55,55,56,56,56,56,56,56,56,55,55,55,54,54,53,52,51,49,42,10,0],[52,53,54,54,54,55,55,55,56,56,55,55,55,54,54,53,53,52,51,49,45,0,0,0],[51,52,52,53,53,54,54,54,54,54,54,54,53,53,52,52,51,49,47,38,10,0,0,0],[50,50,51,51,52,52,53,53,53,53,53,52,52,51,51,50,48,45,0,0,0,0,0,0],[48,49,50,50,51,51,51,51,52,52,51,51,50,49,48,47,41,10,0,0,0,0,0,0],[47,48,48,49,49,50,50,50,50,51,50,49,49,47,45,9,0,0,0,0,0,0,0,0],[46,46,47,48,48,48,49,49,49,49,49,48,46,43,9,0,0,0,0,0,0,0,0,0],[45,45,46,46,47,47,47,48,48,48,47,45,32,0,0,0,0,0,0,0,0,0,0,0],[44,44,45,45,46,46,46,46,47,47,45,9,0,0,0,0,0,0,0,0,0,0,0,0],[43,43,44,45,45,45,46,46,46,46,44,9,0,0,0,0,0,0,0,0,0,0,0,0],[0,42,43,43,44,44,44,45,45,45,43,8,0,0,0,0,0,0,0,0,0,0,0,0],[0,41,42,42,43,43,43,43,44,44,41,8,0,0,0,0,0,0,0,0,0,0,0,0],[0,40,40,41,41,42,42,42,42,42,40,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,38,39,40,40,40,41,41,41,41,38,0,0,0,0,0,0,0,0,0,0,0,0,0]]},"cabinX1":1.848,"seats":[{"i":0,"x":0.499,"back":0.699,"row":0,"z":-0.272,"w":0.5},{"i":1,"x":0.499,"back":0.699,"row":0,"z":0.272,"w":0.5},{"i":2,"x":1.523,"back":1.723,"row":1,"z":-0.279,"w":0.5},{"i":3,"x":1.523,"back":1.723,"row":1,"z":0.279,"w":0.5}],"doors":[{"id":"pilot:M","side":-1,"x0":0.035,"x1":0.949,"y0":-0.507,"y1":0.591,"rects":[[0.869,0.1],[0.869,0.22],[0.869,0.34],[0.858,0.58],[0.781,0.68],[0.69,0.8],[0.598,0.92],[0.508,1.04]],"st":3},{"id":"pilot:P","side":1,"x0":0.035,"x1":0.949,"y0":-0.507,"y1":0.591,"rects":[[0.869,0.1],[0.869,0.22],[0.869,0.34],[0.858,0.58],[0.781,0.68],[0.69,0.8],[0.598,0.92],[0.508,1.04]],"st":3}],"mass":{"mtow":1166.666,"base":{"kg":887.85,"x":0.838},"cg":[0.838,0.951],"mac":[0.336,1.68],"bagKg":40,"seats":4}},
   twinf: {"v":1,"id":"twinf","label":"twin floatplane","hold":null,"cabinX1":1.546,"seats":[{"i":0,"x":0.491,"back":0.691,"row":0,"z":0,"w":0.5}],"doors":[],"mass":{"mtow":472.775,"base":{"kg":476.532,"x":0.944},"cg":[0.944,0.968],"mac":[0.483,1.5],"bagKg":0,"seats":1}},
 };
 // FREIGHT_CARDS-END
@@ -74228,6 +74574,13 @@ const TECH_TABLE = {
   'eng:emrax268_carbon': 3, 'eng:emrax228_3blade': 3, 'eng:e811_velis': 3, 'eng:sp260d_class': 3, 'eng:eppg_direct_130': 3, 'eng:jobyjm1_direct': 3,
   'eng:fes_folding_100': 3, 'eng:outrunner2212_9x47': 3, 'eng:outrunner3548_12x6': 3, 'eng:outrunner6374_18x10': 3,
   'eng:pt6a114a_hartzell3': 3, 'eng:pt6a34_hartzell4': 3, 'eng:pt6a42_hartzell4': 3, 'eng:pt6a60a_hartzell4': 3, 'eng:pt6a27_hartzell3': 3,
+  // ENGINE ROWS (WS-426, 22 Dec 2026): the classic flats and radials as their siblings (the A-65 / O-320 era 1, the
+  // injected and aerobatic Lycomings and the big radial 2), the Rotax 912 ULS as the 912 UL, the small PT6As 3
+  'eng:rotax912uls_3blade': 1, 'eng:c85_wood': 1, 'eng:c90_wood': 1, 'eng:o235_mccauley': 1, 'eng:o360_sensenich': 1,
+  'eng:scarab_wood': 1, 'eng:superscarab165_wood': 1, 'eng:cc363i_catto': 2, 'eng:aeio360_mt3': 2, 'eng:io390_hartzell': 2,
+  'eng:io540ab_hartzell3': 2, 'eng:io540d_hartzell3': 2, 'eng:io540k_hartzell3': 2, 'eng:aeio540_mt3': 2, 'eng:aeio580_mt4': 2,
+  'eng:io360c_mccauley': 2, 'eng:ai14ra_us122': 2, 'eng:asz62ir_aw4': 2,
+  'eng:pt6a20_hartzell3': 3, 'eng:pt6a135a_hartzell3': 3, 'eng:pt6a140_hartzell3': 3, 'eng:pt6a25c_hartzell3': 3,
   'cfg:twin': 2,
   'prop:wood': 1, 'prop:maple': 1, 'prop:walnut': 1, 'prop:alu': 1, 'prop:carbon': 1,
   'pitch:climb': 1, 'pitch:standard': 1, 'pitch:cruise': 1,

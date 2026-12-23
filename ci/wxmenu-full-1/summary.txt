@@ -1,11 +1,11 @@
 wxmenu-full-1 (WORKER-8): verdicts from each gate's own GATE line (one per shard), FAIL rows word for word; no GATE line = NO VERDICT.
 
-build: 43f15a8256cd build exit 0
+build: 068c1501cb55 build exit 0
 
 
 totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIP; RUNNING
 
-NOT RUN (worker rule: node only, no timing gates) - the core tier is 457 rows; run here: 438
+NOT RUN (worker rule: node only, no timing gates) - the core tier is 460 rows; run here: 441
 CLOUDSOFT SKIPPED-BROWSER   [_cloudsoft_check.js -> page_rig.js launches Chrome/playwright]
 PHONETAP SKIPPED-BROWSER   [_phonetap_check.js -> page_rig.js launches Chrome/playwright]
 DMGCERTCOST SKIPPED-BROWSER   [_dmg_certcost_check.js -> _dmg_certcost_check.js launches Chrome/playwright]
@@ -18,10 +18,10 @@ GARAGEBUGS-PAGE SKIPPED-BROWSER   [_garagebugs_check.js -> plane_shot.js launche
 BETA SKIPPED-BROWSER   [_beta_check.js -> plane_shot.js launches Chrome/playwright]
 PRECISE SKIPPED-BROWSER   [_precise_check.js -> plane_shot.js launches Chrome/playwright]
 GARAGETAPS SKIPPED-BROWSER   [_garagetaps_check.js -> plane_shot.js launches Chrome/playwright]
+SHEETWORKER SKIPPED-BROWSER   [_sheetworker_check.js -> master_bench.js launches Chrome/playwright]
 NOCONES SKIPPED-BROWSER   [_nocones_check.js -> page_rig.js launches Chrome/playwright]
 TREESHEETS SKIPPED-BROWSER   [_treesheets_check.js -> page_rig.js launches Chrome/playwright]
 IMPSHARE SKIPPED-BROWSER   [_impshare_check.js -> page_rig.js launches Chrome/playwright]
-LAZY SKIPPED-BROWSER   [_lazy_check.js -> _lazy_check.js launches Chrome/playwright]
 PAGERIG SKIPPED-BROWSER   [_pagerig_check.js -> page_rig.js launches Chrome/playwright]
-SHEETWORKER SKIPPED-BROWSER   [_sheetworker_check.js -> master_bench.js launches Chrome/playwright]
+LAZY SKIPPED-BROWSER   [_lazy_check.js -> _lazy_check.js launches Chrome/playwright]
 BENCHTIME SKIPPED-TIMING   [_benchtime_check.js: wall-clock limits, process.hrtime]
