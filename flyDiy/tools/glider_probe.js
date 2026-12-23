@@ -119,13 +119,13 @@ for (let fr = 0; fr < TMAX * 60; fr++) {
       if (mode === 'push' ? (R.lift && agl > 30) : (line && !line.on && R.rel && t - R.rel.t > 2)) { R.handed = { t, agl }; ap.reEngage({ phase: 'CLIMB' }); }
     }
     if (R.handed) ap.update(dt);
-    // (--freeze=<t0>-<t1>: the controls held at their values at t0 (hands fixed) - does a ringing die without the pilot's loop?
-    //  --thr=<x>@<t0>: the throttle capped from t0 - does it scale with the drive's power? Deform's three feeds, 23 Dec)
-    if (FRZ && t >= FRZ[0] && t < FRZ[1]) { if (!FRZ.c) FRZ.c = Object.assign({}, sim.ctl); for (const k in FRZ.c) if (typeof FRZ.c[k] === 'number') sim.ctl[k] = FRZ.c[k]; }
-    if (THR && t >= THR[1] && sim.ctl && typeof sim.ctl.thr === 'number') sim.ctl.thr = Math.min(sim.ctl.thr, THR[0]);
     else if (mode === 'push') { if (t < 4) { const J = 400 / sim.totalM * dt; for (let i = 0; i < sim.n; i++) sim.impulse(i, pushF[0] * J * sim.m[i], 0, pushF[1] * J * sim.m[i]); } hands(null, dt); }
     else hands(line, dt);
   }
+  // (--freeze=<t0>-<t1>: the controls held at their values at t0 (hands fixed) - does a ringing die without the pilot's loop?
+  //  --thr=<x>@<t0>: the throttle capped from t0 - does it scale with the drive's power? Deform's three feeds, 23 Dec)
+  if (FRZ && t >= FRZ[0] && t < FRZ[1]) { if (!FRZ.c) FRZ.c = Object.assign({}, sim.ctl); for (const k in FRZ.c) if (typeof FRZ.c[k] === 'number') sim.ctl[k] = FRZ.c[k]; }
+  if (THR && t >= THR[1] && sim.ctl && typeof sim.ctl.thr === 'number') sim.ctl.thr = Math.min(sim.ctl.thr, THR[0]);
   sim.step(dt);
   // (--watch=<beam>[,<beam>..][@t0]: each member's axial load k (L - L at the lineup) and the controls, every frame from t0 -
   //  a break's history for Deform: a steady load, a gust, or a ringing)
