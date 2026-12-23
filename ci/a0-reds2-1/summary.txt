@@ -1,0 +1,29 @@
+RUNNING a0-reds2-1 (card 1c9c5bc43, BUILT, no build, HEAD checked) - verdicts from each gate's own GATE line
+
+per line (each gate's own GATE line(s) in that line; master side after the list):
+  L1/7   exit 0 | (no GATE line) | git fetch -q origin master:refs/remotes/origin/master
+  L2/7   exit 0 | (no GATE line) | test "$(git rev-parse HEAD)" = "1c9c5bc4399f985fefa7377e210c09844158b615" && echo "HEAD checked" || { echo WRO
+  L3/7   exit 0 | (no GATE line) | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate
+
+per gate (summ.js over the card log):
+BUILT PENDING (not printed yet)
+COMMITHYGIENE PENDING (not printed yet)
+INSTANT PENDING (not printed yet)
+INSTANTREL PENDING (not printed yet)
+MICRO PENDING (not printed yet)
+DERIVED PENDING (not printed yet)
+ROADLOD PENDING (not printed yet)
+PAVEMENT PENDING (not printed yet)
+PAVEXACT PENDING (not printed yet)
+DESIGNCHECK PENDING (not printed yet)
+DESIGNSIM PENDING (not printed yet)
+TANKTAIL PENDING (not printed yet)
+EDBUGS PENDING (not printed yet)
+GARAGEFIRST PENDING (not printed yet)
+UISMOKE PENDING (not printed yet)
+UISMOKE-PHONE PENDING (not printed yet)
+ENERGY PENDING (not printed yet)
+BOOTLIFT PENDING (not printed yet)
+
+totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 18 PENDING (run still going) of 18
+GARAGEBUGS SKIPPED-BROWSER (spawns tools/plane_shot.js: headless Chrome)

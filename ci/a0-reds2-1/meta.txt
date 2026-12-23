@@ -1,0 +1,12 @@
+job: a0-reds2-1 (A0 Assist, LANDING - the reds release; list a0-reds2-1.txt on claude/a0-hp3-jobs 686e730eb)
+card: 1c9c5bc4399f985fefa7377e210c09844158b615 (claude/a0-reds-2, BUILT; no build), a detached worktree; every list line run from its flyDiy/ with bash, in order (run.log: "##### LINE n/N")
+master: 30bc6dbc9c454b9a806e1f44de43fb22984d394e (3b live, BUILT), its own worktree, for the card's red gates only (after the list)
+runner: WORKER-7 (cloud) itself, alone on the container
+withheld (node-only rule): GARAGEBUGS - SKIPPED-BROWSER: it spawns tools/plane_shot.js (the real garage page in headless Chrome, SwiftShader; _garagebugs_check.js lines 311 and 387). Line 6 runs as: --only=EDBUGS,GARAGEFIRST,UISMOKE,UISMOKE-PHONE,ENERGY
+timing row kept: PAVEMENT has one wall-clock row (_pavement_check.js:323, 100 000 coverAt calls < 2000 ms): run, verdict kept, flagged if it is the red row
+the others read with their requires: node, _page_node.js / virtual clocks; their clock reads only report
+utc start: 2026-12-23T06:03:54Z
+utc end: (running)
+nproc: 4
+node: v22.24.0
+tools/run_gates_long.js is made by line 3 (in the worktree only; never committed)
