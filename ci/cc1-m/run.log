@@ -168,3 +168,32 @@ wall             332.8 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 batch exit: 1 19:55:02
+##### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=SKISFLY,STOL
+[run_gates] 0/2 jobs done · running SKISFLY 30 s, STOL 30 s
+[run_gates] 0/2 jobs done · running SKISFLY 60 s, STOL 60 s
+[run_gates] 0/2 jobs done · running SKISFLY 90 s, STOL 90 s
+[run_gates] 0/2 jobs done · running SKISFLY 120 s, STOL 120 s
+[run_gates] 0/2 jobs done · running SKISFLY 150 s, STOL 150 s
+[run_gates] 0/2 jobs done · running SKISFLY 180 s, STOL 180 s
+[run_gates] 0/2 jobs done · running SKISFLY 210 s, STOL 210 s
+[run_gates] 0/2 jobs done · running SKISFLY 240 s, STOL 240 s
+[run_gates] 0/2 jobs done · running SKISFLY 270 s, STOL 270 s
+[run_gates] 1/2 jobs done · running STOL 300 s
+[run_gates] 1/2 jobs done · running STOL 330 s
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(134 checks)
+GATE STOL: PASS
+=== SKISFLY ===
+  touchdown 1.28 m/s, deepest ski 0.0 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its wheels with the skis up
+GATE SKISFLY: PASS
+
+──────── summary ────────
+STOL      PASS   350.8 s
+SKISFLY   PASS   288.1 s
+total            638.9 s
+wall             350.9 s  (jobs 2)
+
+BATTERY: PASS
+batch exit: 0 20:00:56
