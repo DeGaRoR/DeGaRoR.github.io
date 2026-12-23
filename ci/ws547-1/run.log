@@ -1,0 +1,14 @@
+HEADCHECK git rev-parse HEAD = 822c4ab48407b5d79f003dab97dbb4d30036b600 = the job's ref 822c4ab48407b5d79f003dab97dbb4d30036b600
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T02:22:54Z)
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5269.8 KB), index.html (21375.2 KB), dev.html (153.8 KB), career_core.17fcaf6d.js (687.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 34f9d246feb0 (498 named inputs), 2724 ms
+=== build exit=0
+=== CMD 2026-12-23T02:22:57Z: O=$PWD/ci/ws547-1; mkdir -p $O; cd flyDiy; echo "LINE 1 start $(date -u +%T): A 822c4ab48 (built above), from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=PHYSPAGES,PLANEFICHE,MEDIA,COMMITHYGIENE,SNAPSHOTS,SIMWORKER"; node tools/run_gates.js --no-build --jobs=2 --verbose --only=PHYSPAGES,PLANEFICHE,MEDIA,COMMITHYGIENE,SNAPSHOTS,SIMWORKER > $O/L1.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/L1.log | cut -c1-80; echo "LINE 1 exit $e"; bash /tmp/claude-0/s/347597138356/scratchpad/q/w547_push.sh
+LINE 1 start 02:22:57: A 822c4ab48 (built above), from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=PHYSPAGES,PLANEFICHE,MEDIA,COMMITHYGIENE,SNAPSHOTS,SIMWORKER
+GATE MEDIA: PASS
+GATE COMMITHYGIENE: PASS
+GATE SIMWORKER: PASS
+GATE PLANEFICHE: PASS
+GATE PHYSPAGES: FAIL (4)
+GATE SNAPSHOTS: PASS
+LINE 1 exit 1

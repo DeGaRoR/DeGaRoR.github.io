@@ -1,0 +1,18 @@
+RUNNING ws547-1: 1 lines done
+
+# line 1, A 822c4ab48: PHYSPAGES, PLANEFICHE, MEDIA, COMMITHYGIENE, SNAPSHOTS, SIMWORKER (each GATE line, every FAIL row word for word):
+  GATE MEDIA: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE SIMWORKER: PASS
+  GATE PLANEFICHE: PASS
+  GATE PHYSPAGES: FAIL (4)
+                FAIL PERF 44 level-flight rows differ from the sweep (drag, thrust, power, climb)
+                FAIL PERF 46 rows at 2000 m differ (true speed, drag, thrust there)
+                FAIL PERF 12 level-flight rows differ from the sweep (drag, thrust, power, climb)
+                FAIL PERF 4 rows at 2000 m differ (true speed, drag, thrust there)
+  GATE SNAPSHOTS: PASS
+
+# line 3, A: node tools/fiche_physics_bake.js --perf (stdout: bake_stdout.txt; the changed files under bake/ with their paths):
+  (not run yet)
+  (A's built files are NOT copied into ci/: this worker never commits built files it regenerates; node flyDiy/tools/build.js on 822c4ab48 makes them.)
+
