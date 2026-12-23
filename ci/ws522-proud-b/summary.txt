@@ -1,0 +1,56 @@
+DONE ws522-proud-b: exit 0 | 7 PNGs | 3 PROBE lines
+
+ws522-proud-b (Garage, stills): on 31ef8e683 (claude/garage-ws522-wip), HEAD checked (meta.txt), node flyDiy/tools/build.js once first (not committed); from the repo root: bash flyDiy/_ws522_cards/proud.sh ws522-proud-b (its stdout and stderr: L01.log, whole). plane_shot.js in SwiftShader (no GPU on this cloud box). Committed in ci/ws522-proud-b/: the PNGs (probe/ too), probe.log, place.log, cub_proud_fit.json, L01.log. This replaces the earlier QUESTION.txt (the ref was not on origin then).
+HEADCHECK git rev-parse HEAD = 31ef8e683daa37c0c4ce4f1cfa7614bc6cf087e1 = the job's ref 31ef8e683daa37c0c4ce4f1cfa7614bc6cf087e1
+MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-23T01:12:43Z)
+=== build exit=0
+LINE 01/1 start 01:12:47, from the repo root (built once above, not committed): bash flyDiy/_ws522_cards/proud.sh ws522-proud-b
+LINE 01 exit 0, 571 s | 7 PNGs, 3 PROBE lines, place.log yes, cub_proud_fit.json yes, memory kills 0
+
+# PNGs:
+  cub_proud_fit_at-0.375--0.030-3.008-100-2-1.2.png 959918 bytes
+  cub_proud_fit_at-0.375--0.030-3.008-30-10-1.2.png 889603 bytes
+  cub_proud_fit_at-0.375--0.030-3.008-62-6-1.0.png 897934 bytes
+  cub_proud_none_at-0.375--0.030-3.008-100-2-1.2.png 946088 bytes
+  cub_proud_none_at-0.375--0.030-3.008-30-10-1.2.png 879375 bytes
+  cub_proud_none_at-0.375--0.030-3.008-62-6-1.0.png 873223 bytes
+  probe/cub_proud_none_s.png 762907 bytes
+
+# place.log, whole:
+heads [[0.3747,0.111,0.4412],[0.3747,0.111,0.3134]] hole {"cw_holeN":1,"cw_holeShape":0,"cw_holeProj":0,"cw_holeZ":0.377,"cw_holeY":0.111,"cw_holeW":0.301,"cw_holeH":0.174,"cw_holeR":0.03}
+AT 0.375 0.111 0.377
+at 0.375/-0.030/3.008
+
+# PROBE lines (probe.log, then L01.log):
+[  64.9 s] PROBE cub_proud_none {"pts":[{"i":0,"tip":[-0.3747,0.111,0.4412],"mid":[-0.2378,0.111,0.4412],"base":[-0.1008,0.111,0.4412],"headR":0.0718},{"i":1,"tip":[0.3747,0.111,0.4412],"mid":[0.2378,0.111,0.4412],"base":[0.1008,0.111,0.4412],"headR":0.0718},{"i":2,"tip":[-0.3747,0.111,0.3134],"mid":[-0.2378,0.111,0.3134],"base":[-0.1008,0.111,0.3134],"headR":0.0718},{"i":3,"tip":[0.3747,0.111,0.3134],"mid":[0.2378,0.111,0.3134],"base":[0.1008,0.111,0.3134],"headR":0.0718}],"heads":{"out":0.0284,"all":0.15727}}
+[  58.5 s] PROBE cub_proud_fit {"heads":{"out":0.15727,"all":0.15727,"cut":0.15727,"cyl":[{"i":0,"out":0.03932,"cut":0.03932,"item":0},{"i":1,"out":0.03932,"cut":0.03932,"item":0},{"i":2,"out":0.03932,"cut":0.03932,"item":0},{"i":3,"out":0.03932,"cut":0.03932,"item":0}]},"cut":[{"what":"cutout","A":0.0532,"n":2,"pos":[0.32467,0.11246,0.3769],"normal":[0.9992,-0.0381,0.0086],"end":"side","item":0}],"holes":[0.10646958424379478],"P":{"holeN":1,"holeZ":0.377,"holeY":0.111}}
+[  57.5 s] PROBE cub_proud_none {"heads":{"out":0.0284,"all":0.15727},"holes":[],"P":{"holeN":0,"holeZ":0.25,"holeY":0}}
+
+# L01.log, whole:
+heads [[0.3747,0.111,0.4412],[0.3747,0.111,0.3134]] hole {"cw_holeN":1,"cw_holeShape":0,"cw_holeProj":0,"cw_holeZ":0.377,"cw_holeY":0.111,"cw_holeW":0.301,"cw_holeH":0.174,"cw_holeR":0.03}
+AT 0.375 0.111 0.377
+at 0.375/-0.030/3.008
+[   0.2 s] plane_shot: 1 build(s) x at:0.375/-0.030/3.008/62/6/1.0,at:0.375/-0.030/3.008/100/2/1.2,at:0.375/-0.030/3.008/30/10/1.2 at 1920x1080 on SwiftShader with /opt/pw-browsers/chromium-1243/chrome-linux64/chrome
+[   0.7 s] browser Chrome/158.0.8127.88 (SwiftShader)
+[   0.8 s] page http://localhost:33879/flyDiy/index.html?profile=phone&gfx=laptop&intro=0&idle=0&phmat=full
+[  38.0 s] garage up 37.3 s, 11 steps, on ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) - profile phone room studio preset laptop
+[  44.8 s] cub_proud_fit 41 of the file's cage rows are retired by this game (left out of the share)
+[  57.7 s] cub_proud_fit loaded in 15 s, 871/884 cage rows equal, box [-6,-0.243,-6,6,2.512,6]
+[  58.5 s] PROBE cub_proud_fit {"heads":{"out":0.15727,"all":0.15727,"cut":0.15727,"cyl":[{"i":0,"out":0.03932,"cut":0.03932,"item":0},{"i":1,"out":0.03932,"cut":0.03932,"item":0},{"i":2,"out":0.03932,"cut":0.03932,"item":0},{"i":3,"out":0.03932,"cut":0.03932,"item":0}]},"cut":[{"what":"cutout","A":0.0532,"n":2,"pos":[0.32467,0.11246,0.3769],"normal":[0.9992,-0.0381,0.0086],"end":"side","item":0}],"holes":[0.10646958424379478],"P":{"holeN":1,"holeZ":0.377,"holeY":0.111}}
+[ 121.0 s] cub_proud_fit at:0.375/-0.030/3.008/62/6/1.0 ok 62.5 s, aeroplane 44.1 % of 960x1080 -> ../ci/ws522-proud-b/cub_proud_fit_at-0.375--0.030-3.008-62-6-1.0.png
+[ 193.7 s] cub_proud_fit at:0.375/-0.030/3.008/100/2/1.2 ok 72.8 s, aeroplane 54.8 % of 960x1080 -> ../ci/ws522-proud-b/cub_proud_fit_at-0.375--0.030-3.008-100-2-1.2.png
+[ 240.9 s] cub_proud_fit at:0.375/-0.030/3.008/30/10/1.2 ok 47.2 s, aeroplane 33.9 % of 960x1080 -> ../ci/ws522-proud-b/cub_proud_fit_at-0.375--0.030-3.008-30-10-1.2.png
+PLANE_SHOT {"ok":true,"code":0,"builds":[{"file":"_ws522_cards/cub_proud_fit.json","views":[{"view":"at:0.375/-0.030/3.008/62/6/1.0","at":[0.375,-0.03,3.008],"centre":[-2.956,1.492,0.375],"door":"at","close":true,"eye":{"az":1.0821,"el":0.1047,"dist":1,"target":[-2.956,1.492,0.375]},"asked":[1.0821,0.1047,1],"picture":{"w":960,"h":1080,"topShare":0.4056,"colours":943,"craftShare":0.4412,"craftBox":[265,0,959,1079],"cut":["top","bottom","right"]},"png":"/workspace/wt-job-ws522-proud-b/ci/ws522-proud-b/cub_proud_fit_at-0.375--0.030-3.008-62-6-1.0.png","t":62.5},{"view":"at:0.375/-0.030/3.008/100/2/1.2","at":[0.375,-0.03,3.008],"centre":[-2.956,1.492,0.375],"door":"at","close":true,"eye":{"az":1.7453,"el":0.0349,"dist":1.2,"target":[-2.956,1.492,0.375]},"asked":[1.7453,0.0349,1.2],"picture":{"w":960,"h":1080,"topShare":0.3233,"colours":975,"craftShare":0.5483,"craftBox":[13,0,959,1079],"cut":["top","bottom","right"]},"png":"/workspace/wt-job-ws522-proud-b/ci/ws522-proud-b/cub_proud_fit_at-0.375--0.030-3.008-100-2-1.2.png","t":72.8},{"view":"at:0.375/-0.030/3.008/30/10/1.2","at":[0.375,-0.03,3.008],"centre":[-2.956,1.492,0.375],"door":"at","close":true,"eye":{"az":0.5236,"el":0.1745,"dist":1.2,"target":[-2.956,1.492,0.375]},"asked":[0.5236,0.1745,1.2],"picture":{"w":960,"h":1080,"topShare":0.4706,"colours":875,"craftShare":0.3393,"craftBox":[422,0,959,1079],"cut":["top","bottom","right"]},"png":"/workspace/wt-job-ws522-proud-b/ci/ws522-proud-b/cub_proud_fit_at-0.375--0.030-3.008-30-10-1.2.png","t":47.2}],"cageRows":884,"cageSame":871,"box":[-6,-0.243,-6,6,2.512,6],"t":15}],"errors":[],"fails":[],"t":{"boot":37.3,"all":242.6},"gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","profile":"phone","room":"studio","preset":"laptop","soft":true,"bootSteps":11,"hardTimeout":false,"dialogs":[]}
+### cub_proud_fit exit 0
+[   0.2 s] plane_shot: 1 build(s) x at:0.375/-0.030/3.008/62/6/1.0,at:0.375/-0.030/3.008/100/2/1.2,at:0.375/-0.030/3.008/30/10/1.2 at 1920x1080 on SwiftShader with /opt/pw-browsers/chromium-1243/chrome-linux64/chrome
+[   0.8 s] browser Chrome/158.0.8127.88 (SwiftShader)
+[   0.9 s] page http://localhost:34339/flyDiy/index.html?profile=phone&gfx=laptop&intro=0&idle=0&phmat=full
+[  36.5 s] garage up 35.9 s, 11 steps, on ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) - profile phone room studio preset laptop
+[  43.8 s] cub_proud_none 33 of the file's cage rows are retired by this game (left out of the share)
+[  56.8 s] cub_proud_none loaded in 15.3 s, 871/884 cage rows equal, box [-6,-0.243,-6,6,2.512,6]
+[  57.5 s] PROBE cub_proud_none {"heads":{"out":0.0284,"all":0.15727},"holes":[],"P":{"holeN":0,"holeZ":0.25,"holeY":0}}
+[ 116.1 s] cub_proud_none at:0.375/-0.030/3.008/62/6/1.0 ok 58.5 s, aeroplane 44.1 % of 960x1080 -> ../ci/ws522-proud-b/cub_proud_none_at-0.375--0.030-3.008-62-6-1.0.png
+[ 190.7 s] cub_proud_none at:0.375/-0.030/3.008/100/2/1.2 ok 74.7 s, aeroplane 54.9 % of 960x1080 -> ../ci/ws522-proud-b/cub_proud_none_at-0.375--0.030-3.008-100-2-1.2.png
+[ 238.1 s] cub_proud_none at:0.375/-0.030/3.008/30/10/1.2 ok 47.3 s, aeroplane 33.9 % of 960x1080 -> ../ci/ws522-proud-b/cub_proud_none_at-0.375--0.030-3.008-30-10-1.2.png
+PLANE_SHOT {"ok":true,"code":0,"builds":[{"file":"_ws522_cards/cub_proud_none.json","views":[{"view":"at:0.375/-0.030/3.008/62/6/1.0","at":[0.375,-0.03,3.008],"centre":[-2.956,1.492,0.375],"door":"at","close":true,"eye":{"az":1.0821,"el":0.1047,"dist":1,"target":[-2.956,1.492,0.375]},"asked":[1.0821,0.1047,1],"picture":{"w":960,"h":1080,"topShare":0.4056,"colours":818,"craftShare":0.4412,"craftBox":[265,0,959,1079],"cut":["top","bottom","right"]},"png":"/workspace/wt-job-ws522-proud-b/ci/ws522-proud-b/cub_proud_none_at-0.375--0.030-3.008-62-6-1.0.png","t":58.5},{"view":"at:0.375/-0.030/3.008/100/2/1.2","at":[0.375,-0.03,3.008],"centre":[-2.956,1.492,0.375],"door":"at","close":true,"eye":{"az":1.7453,"el":0.0349,"dist":1.2,"target":[-2.956,1.492,0.375]},"asked":[1.7453,0.0349,1.2],"picture":{"w":960,"h":1080,"topShare":0.3232,"colours":940,"craftShare":0.5485,"craftBox":[13,0,959,1079],"cut":["top","bottom","right"]},"png":"/workspace/wt-job-ws522-proud-b/ci/ws522-proud-b/cub_proud_none_at-0.375--0.030-3.008-100-2-1.2.png","t":74.7},{"view":"at:0.375/-0.030/3.008/30/10/1.2","at":[0.375,-0.03,3.008],"centre":[-2.956,1.492,0.375],"door":"at","close":true,"eye":{"az":0.5236,"el":0.1745,"dist":1.2,"target":[-2.956,1.492,0.375]},"asked":[0.5236,0.1745,1.2],"picture":{"w":960,"h":1080,"topShare":0.4706,"colours":863,"craftShare":0.3393,"craftBox":[422,0,959,1079],"cut":["top","bottom","right"]},"png":"/workspace/wt-job-ws522-proud-b/ci/ws522-proud-b/cub_proud_none_at-0.375--0.030-3.008-30-10-1.2.png","t":47.3}],"cageRows":884,"cageSame":871,"box":[-6,-0.243,-6,6,2.512,6],"t":15.3}],"errors":[],"fails":[],"t":{"boot":35.9,"all":239.7},"gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","profile":"phone","room":"studio","preset":"laptop","soft":true,"bootSteps":11,"hardTimeout":false,"dialogs":[]}
+### cub_proud_none exit 0
