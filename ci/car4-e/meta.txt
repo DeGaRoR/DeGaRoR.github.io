@@ -1,0 +1,6 @@
+job: car4-e (WORKER-2, from * Garage, asked by A0 Integration): branch only; master stays car4-d's (8dec759d6)
+start: 2026-12-23T02:47:45Z
+ref 10f9b7c41e059ebf666bbbc3baa186d6ed05aa93 in /workspace/wt, detached, clean; HEAD 10f9b7c41e059ebf666bbbc3baa186d6ed05aa93, checked
+build ===== EXIT 0 2026-12-23T02:47:50Z
+gsel_shot (from flyDiy, cap 15 min): mkdir -p ../ci/car4-e/gsel && node tools/gsel_shot.js ../ci/car4-e/gsel > ../ci/car4-e/gsel/out.txt 2>&1; echo "exit $?" >> ../ci/car4-e/gsel/out.txt; files: chromium.png out.txt 
+end: 2026-12-23T03:05:18Z; tree:  M flyDiy/dev.html; M flyDiy/index.html; M flyDiy/sw.js; M flyDiy/tools/flight_core.js; M flyDiy/version.json;?? ci/;

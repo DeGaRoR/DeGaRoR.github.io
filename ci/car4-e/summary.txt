@@ -1,0 +1,42 @@
+FAIL car4-e  PASS 9 / FAIL 1 / NO VERDICT 0 (ENV 0)
+car4-e (WORKER-2, from * Garage, asked by A0 Integration): branch only (master stays as in car4-d, 8dec759d6); from flyDiy: node tools/build.js, then run_gates --no-build --verbose --jobs=2 (B.log); then gsel_shot.js (gsel/)
+verdicts from each gate's own GATE lines only; a gate with no GATE line ran once more alone --jobs=1 (<side>_rerun_<GATE>.log); an unknown id or a GPU refusal = ENV
+
+Every GATE line:
+B DRIVE-TRIP    PASS       GATE DRIVE-TRIP: PASS
+B DRIVETRAFFIC  PASS       GATE DRIVETRAFFIC: PASS
+B VEHICLE       PASS       GATE VEHICLE: PASS
+B TRAILER       PASS       GATE TRAILER: PASS
+B STARTCHOOSER  PASS       GATE STARTCHOOSER: PASS
+B INPUT         PASS       GATE INPUT: PASS
+B UISMOKE       PASS       GATE UISMOKE: PASS
+B BUGPILL       PASS       GATE BUGPILL: PASS
+B PREMISES      PASS       GATE PREMISES: PASS
+B TOW           FAIL       GATE TOW: FAIL / GATE TOW: PASS / GATE TOW: PASS
+
+===== side B: 10f9b7c41e059ebf666bbbc3baa186d6ed05aa93 (claude/garage-car-4: car4-d tip + gsel_shot fix + car-2 WS-532)
+  TOW FAIL rows, word for word:
+      FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+      FAIL PERF     the glider's frame 4.535 ms without the line, 8.151 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+  CAR-UI row in full (DRIVE-TRIP):
+      ok   CAR-UI  driving, the corner buttons (map, view, photo, minimap) stay; the photo holds the moving car: yes, lets it go after: yes, a car the user paused stays paused: yes; a paused drive holds the world (FLYDIY_HELD: its traffic, sea, trees): yes
+  CAR-VIEW row in full (DRIVE-TRIP):
+      ok   CAR-VIEW the driver's eye: 5 stock cars, each inside its body, the driver's side, over the CG; the Conquer's measured: yes; the view key cycles chase/cockpit/orbit driving: yes; the head camera placed there: yes
+  CAR-LOG row in full (DRIVE-TRIP):
+      ok   CAR-LOG the drive in the flight log: the car's state (DM.rec) yes, the row the car's while driving yes, its place yes, the start a flight event naming the car yes, the phases as drive events yes
+  HANDS row in full (DRIVETRAFFIC):
+      ok   HANDS     the player drives the van: forward 19.1 m/s after 6 s (> 8), steering right turns it right 78.8 deg, the brake stops it in 2.3 s, held there it backs up -5.9 m/s (gear -1), the throttle then goes forward 16.3 m/s (gear 1), nothing pressed creeps 0.000 m in 3 s; the drive mode steps the hands, app.js hands it the Cars tab's actions (INP.car: a remap drives, the plane's keys act not - GATE INPUT CARS), a hand takes the car, its key gives it back, its view key cycles, the plane's dash and autopilot keys stay out: yes
+  INPUT FAILED CHECKS block: none in B.log
+
+===== gsel_shot.js (gsel/out.txt, word for word; Firefox not installed here, known; the line-47 fix is in on this tip):
+FAIL firefox: could not launch (browserType.launch: Executable doesn't exist at /opt/pw-browsers/firefox-1543/firefox/firefox)
+ok   chromium: a click opens the game's list - headers ["Airfields","Town & shops","Harbour & water","Utilities","Landmarks"], 12 rows, 1 greyed, its panel rgb(32, 29, 26)
+ok   chromium: a click on a row picks it (Ferry dock, change x1) and shuts the list
+ok   chromium: a greyed row is not picked (still Ferry dock, the list open)
+ok   chromium: Escape shuts it
+ok   chromium: Enter opens, Down x2 marks Lighthouse, Enter picks it (Lighthouse)
+ok   chromium: a letter jumps (j -> Jolene AFB 13/31)
+ok   chromium: a data-native select keeps the browser's list
+ok   chromium: no page error
+GSEL SHOT: FAIL (stills in /workspace/wt/ci/car4-e/gsel)
+exit 1
