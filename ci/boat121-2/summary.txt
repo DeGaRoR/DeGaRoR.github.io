@@ -4,16 +4,27 @@ B = 037a461dbe0ea2fcbbb9133e0203b0654004cf61 (claude/boat121-2 = master + 7 line
 M = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master)
 built SHA (step 3, by WORKER-2): 7d4ac75afb0d1e71da328adf09fe245fa2004dec (on claude/boat121-2-built)
 verdicts from each shard's own GATE line only; a side with any shard lacking a GATE line ran once more alone --jobs=1 (<side>_openorder_rerun.log)
-OPENORDER per side: B PASS / M NO VERDICT
+OPENORDER per side: B PASS / M FAIL
 
 OPENORDER shards, B vs M (each shard's GATE line):
-  shard 0/4   | B: GATE OPENORDER: PASS         | M: NO VERDICT (not run)
-  shard 1/4   | B: GATE OPENORDER: PASS         | M: NO VERDICT (not run)
-  shard 2/4   | B: GATE OPENORDER: PASS         | M: NO VERDICT (not run)
-  shard 3/4   | B: GATE OPENORDER: PASS         | M: NO VERDICT (not run)
+  shard 0/4   | B: GATE OPENORDER [shard 0/4]: 36 rows / GATE OPENORDER: PASS | M: GATE OPENORDER [shard 0/4]: 36 rows / GATE OPENORDER: FAIL (2)
+  shard 1/4   | B: GATE OPENORDER [shard 1/4]: 36 rows / GATE OPENORDER: PASS | M: GATE OPENORDER [shard 1/4]: 36 rows / GATE OPENORDER: FAIL (3)
+  shard 2/4   | B: GATE OPENORDER [shard 2/4]: 36 rows / GATE OPENORDER: PASS | M: GATE OPENORDER [shard 2/4]: 36 rows / GATE OPENORDER: FAIL (1)
+  shard 3/4   | B: GATE OPENORDER [shard 3/4]: 36 rows / GATE OPENORDER: PASS | M: GATE OPENORDER [shard 3/4]: 36 rows / GATE OPENORDER: FAIL (2)
 
 ===== side B: 037a461dbe0ea2fcbbb9133e0203b0654004cf61 (claude/boat121-2 = master + 7 lines in flyDiy/tools/_cage_eng.js)
   FAIL rows: none
 
 ===== side M: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master)
-  FAIL rows: none
+  OPENORDER shard 0/4 FAIL rows, word for word:
+        FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+  OPENORDER shard 1/4 FAIL rows, word for word:
+        FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+  OPENORDER shard 2/4 FAIL rows, word for word:
+        FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+  OPENORDER shard 3/4 FAIL rows, word for word:
+        FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+        FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
