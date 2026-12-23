@@ -1,0 +1,12 @@
+RUNNING a0-hp3b-bw3 (7187fb26c, BUILT, HEAD checked) - verdicts from each gate's own GATE line
+BOOTLIFT PENDING (not printed yet)
+HWCOV PENDING (not printed yet)
+BOOT PENDING (not printed yet)
+COVERBOOT PENDING (not printed yet)
+GARAGEFIRST PENDING (not printed yet)
+BUILT PENDING (not printed yet)
+COMMITHYGIENE PENDING (not printed yet)
+
+totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 7 PENDING (run still going) of 7
+
+line 6 (node tools/_hwcov_check.js --selftest): not finished
