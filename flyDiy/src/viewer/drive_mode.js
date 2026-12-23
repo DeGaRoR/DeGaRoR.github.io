@@ -30,6 +30,7 @@
   };
   let THREE_ = null, scene_ = null, world_ = null, sheet = null, def = null, car = null, G = null, D = null, rig = null, rep = null;
   let recPhase = null;   // B.1: the last phase the flight log was told
+  const hand = { gear: 1, t: 0 }, handIn = { acc: 0, brk: 0, steer: 0 };   // PLAYER DRIVING: the gear the hands chose, the hands
   let stockSheet = null, carCtx = null;   // the Conquer pickup's sheet (fetched once); the car in use (useCar)
   let start = null, odo = 0, last = null, track = [], hudSaved = null;
   const $ = id => document.getElementById(id);
@@ -291,7 +292,7 @@
     if (!start) throw new Error('no place on the roads');
     car = makeVehicle(def, world_);
     if (!rig) rig = buildRig(); if (!rig.g.parent) scene_.add(rig.g);
-    DM.on = true; DM.paused = false;
+    DM.on = true; DM.paused = false; DM.manual = false;
     // (CAR, 13 Nov: with no To asked and no town at this budget the car waits at its start for the player's pick - it
     // drove to its own stand, round the block, before)
     const to0 = ctx.to && G.places[ctx.to] ? ctx.to : (G.places[TOWN.id] ? TOWN.id : null);
@@ -322,7 +323,7 @@
     { const R = premR(); if (R && R.trafficGuest) R.trafficGuest(null); }   // (WS-533: the van leaves the traffic)
     if (rig && rig.g.parent) rig.g.parent.remove(rig.g);
     rig = carCtx = sheet = def = car = D = null;
-    DM.on = false; DM.paused = false; DM.loop = null;
+    DM.on = false; DM.paused = false; DM.manual = false; DM.loop = null;
     hudRestore();
   };
   DM.restart = function () { const to = DM.to; place(start, to); DM.setDest(to); };
@@ -356,7 +357,7 @@
     if (!DM.on || !car) return;
     if (!DM.paused && !window.FLYDIY_HELD) {
       const t = performance.now();
-      for (let k = 0; k < (steps | 0); k++) { D.step(1 / 60); car.step(1 / 60); }
+      for (let k = 0; k < (steps | 0); k++) { if (DM.manual) vehHand(hand, handIn.acc, handIn.brk, handIn.steer, car.out.u, 1 / 60, car.ctl); else D.step(1 / 60); car.step(1 / 60); }   // (the player's hands, or the driver)
       DM.ms += ((performance.now() - t) - DM.ms) * 0.05;
       const q = car.refPoint(); odo += Math.hypot(q[0] - last[0], q[2] - last[2]); last = q;
       const L = track[track.length - 1]; if (Math.hypot(q[0] - L[0], q[2] - L[1]) > 15) track.push([q[0], q[2]]);
@@ -400,6 +401,7 @@
   DM.words = function () {
     const ph = D ? D.phase : 'IDLE', to = placeName(DM.to), left = legLeft(), M = D && D.man;
     const km = v => (v >= 1000 ? (v / 1000).toFixed(1) + ' km' : Math.round(v) + ' m');
+    if (DM.manual) return { phase: 'YOU DRIVE', line: 'you have the wheel: the stick or the arrows steer, forward goes, back brakes (held at a stop: reverse) - the autopilot key gives it back', left };
     if (ph === 'DRIVE' && D.leg && D.leg.then === 'manoeuvre' && M) return { phase: 'DRIVING', line: 'driving to a U-turn at ' + (M.apron && G.turns && G.turns[M.apron] ? G.turns[M.apron].name : 'the apron') + ' (' + M.plan.family + ') - ' + (left != null ? km(left) : '') + ', then ' + to, left };
     if (ph === 'DRIVE') return { phase: 'DRIVING', line: 'following the road to ' + to + (left != null ? ' - ' + km(left) + ' to go' : ''), left };
     if (ph === 'MANOEUVRE' && M) return { phase: 'U-TURN', line: 'U-turn (' + M.plan.family + '): move ' + (D.manI + 1) + ' of ' + M.paths.length + (M.paths[D.manI] && M.paths[D.manI].dir < 0 ? ', reversing' : ', forward') + ' - then ' + to, left: null };
@@ -437,7 +439,7 @@
     set('phName', W.phase);
     set('phNext', W.line);
     set('phPlan', DM.trip() + (DM.paused || window.FLYDIY_HELD ? ' · paused' : ''));
-    const rail = $('rail'); if (rail) rail.classList.toggle('held', W.phase !== 'DRIVING' && W.phase !== 'U-TURN');
+    const rail = $('rail'); if (rail) rail.classList.toggle('held', W.phase !== 'DRIVING' && W.phase !== 'U-TURN' && W.phase !== 'YOU DRIVE');
   };
 
   // ---- THE MINIMAP: the road ahead (the leg's line, the U-turn's moves), the way come, the To ----
@@ -623,6 +625,20 @@
   };
   // the graph's report (the joins made vehicle-side, the spans rebuilt): the console and the dev's handle
   DM.report = () => rep;
+  // PLAYER DRIVING (the user 23 Dec: "add mapping to user controls for the car, so it can be driven ... Only if easy, with the simple
+  // driving model"): app.js hands the flight controls in every frame (DM.hands: the throttle lever or the stick forward = go, the
+  // brakes or the stick back = brake / reverse, the stick's roll and the pedals = steer); a hand on them takes the car from the
+  // driver (as a hand on the yoke takes the aeroplane), the autopilot key gives it back - the driver plans again from where it is
+  DM.manual = false;
+  DM.hands = (acc, brk, steer) => { handIn.acc = acc; handIn.brk = brk; handIn.steer = steer; };
+  DM.setManual = (on, why) => {
+    on = !!on; if (!DM.on || !car || on === DM.manual) return DM.manual;
+    DM.manual = on;
+    if (on) { hand.gear = car.ctl.gear < 0 ? -1 : 1; hand.t = 0; }
+    else { car.ctl.gear = car.ctl.gear < 0 && car.out.u < -0.5 ? -1 : 1; if (DM.to) DM.setDest(DM.to); }
+    const FR = window.FLIGHT_REC; if (FR && FR.event && !FR.off) try { FR.event('drive', null, { manual: on, why: why || null }); } catch (e) {}
+    return on;
+  };
   // B.1 (the user 23 Dec, the car shares the plane's log): THE DRIVE IN THE FLIGHT LOG - app.js's recorder hook writes the car's
   // place, speed, heading and hands into the frame's row while driving (the aeroplane stands parked: its own would say nothing)
   DM.rec = () => { if (!DM.on || !car || !D) return null; const o = car.out, c = car.ctl;

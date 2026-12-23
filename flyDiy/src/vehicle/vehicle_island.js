@@ -277,21 +277,24 @@ const VI_PARK_CLUSTER = 150, VI_PARK_LABEL = 250;
 // VI_ZONE_AERO m, then a utility's words, then the town's, else a landmark). A record with no zone keeps the parking-marks read
 const VI_ZONE_AERO = 400;
 const VI_ZONE_CATS = ['Airfields', 'Town & shops', 'Harbour & water', 'Utilities', 'Landmarks'];
-const viZoneMode = rec => ((rec && rec.layers && rec.layers.areas) || []).some(a => a && a.props && a.props.zone && typeof a.props.zone.type === 'string');
+// (the record's OWN areas: a composed record has them folded into its layers - 27_premises expandAreas - and the overlay keeps them
+//  as O.areas; a raw record carries them itself)
+const viAreas = (rec, O) => { const A = rec && rec.layers && rec.layers.areas; return A && A.length ? A : (O && O.areas) || A || []; };
+const viZoneMode = (rec, O) => viAreas(rec, O).some(a => a && a.props && a.props.zone && typeof a.props.zone.type === 'string');
 function viZoneCat(name, c, aero, zone) {
   if (zone && VI_ZONE_CATS.includes(zone.cat)) return zone.cat;
   const n = String(name || '');
   if (/dock|harbou?r|pier|ferry|float|seaplane|ramp|pens|marina|boat|wharf|quay|lighthouse/i.test(n)) return 'Harbour & water';
-  if ((aero || []).some(a => Math.hypot(a.x - c[0], a.z - c[1]) < VI_ZONE_AERO)) return 'Airfields';
   if (/\b(strip|airfield|runway|altiport|air ?club|glider|AFB)\b/i.test(n)) return 'Airfields';
   if (/fuel|power|hydro|\bVOR\b|DME|storage|depot|pump|substation|water ?works/i.test(n)) return 'Utilities';
   if (/store|shop|mart|diner|caf[eé]|coffee|school|social|hall|church|village|town|post|pub|hotel|\binn\b|market|packing|cannery/i.test(n)) return 'Town & shops';
+  if ((aero || []).some(a => Math.hypot(a.x - c[0], a.z - c[1]) < VI_ZONE_AERO)) return 'Airfields';   // (no word says otherwise: near a field)
   return 'Landmarks';
 }
 function viCarParks(rec, o) {
-  const L = (rec && rec.layers) || {}, out = [], zones = viZoneMode(rec);
+  const L = (rec && rec.layers) || {}, out = [], zones = viZoneMode(rec, o && o.O);
   const lots = [];
-  for (const a of L.areas || []) {
+  for (const a of viAreas(rec, o && o.O)) {
     // (WS-541, * World's ZONES, agreed 23 Dec: props.zone.type 'car_park'; an area marked 'parking' with no zone reads as one -
     //  the zones loader's own fallback until zonesOf lands in core)
     const pr = a.props || {}, zt = pr.zone && pr.zone.type;
@@ -352,11 +355,11 @@ function vehIslandFromWorld(world, h) {
     if (S && S.at) sites.push({ id: S.id, name: S.name || S.id, x: S.at.x, z: S.at.z, kind: 'site', max: q.max != null ? q.max : 80 }); }
   const T = h.town; if (T) { const hall = ((P.rec && P.rec.layers && P.rec.layers.sites) || []).find(s => s.id === T.site); if (hall && hall.at) sites.push({ id: T.id, name: T.name, x: hall.at.x, z: hall.at.z, kind: 'town' }); }
   if (h.carPlaces !== false) for (const c of viCarSites(P.rec)) sites.push(c);
-  if (h.carParks !== false) for (const c of viCarParks(P.rec, { aero })) sites.push(c);   // (WS-534: every car park on the map; WS-541's zones: each its own)
+  if (h.carParks !== false) for (const c of viCarParks(P.rec, { aero, O })) sites.push(c);   // (WS-534: every car park on the map; WS-541's zones: each its own)
   const RG = O.roadGraph();
   const I = vehIslandSpec(RG, { rec: P.rec, toWorld: (x, z) => O.frame.toWorld(x, z), aerodromes: aero, sites, from: h.from, runways,
     ground: (x, z) => !!VI_DRIVABLE[world.surface(x, z)], height: (x, z) => world.terrainH(x, z), joinCrossings: h.joinCrossings, tTol: h.tTol });
-  I.RG = RG; I.aero = aero; I.zones = viZoneMode(P.rec);   // (the menus list the zones alone then - drive_mode.js placeList)
+  I.RG = RG; I.aero = aero; I.zones = viZoneMode(P.rec, O);   // (the menus list the zones alone then - drive_mode.js placeList)
   return I;
 }
 
