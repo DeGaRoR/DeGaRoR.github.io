@@ -1,4 +1,4 @@
 RUNNING heatnet-6: 0 gates printed
-last progress: [run_gates] 9/508 jobs done · running ROUNDTRIP 832 s, FLIGHTSCRIPT 484 s
+last progress: [run_gates] 19/508 jobs done · running RETRACT 709 s, PARKED 398 s
 
 GATE lines so far:
