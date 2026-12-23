@@ -299,13 +299,17 @@ function layout(A, o) {
   // through the code below, byte for byte as it did
   if (o && o.layoutV === 2) {
     // ...and NEVER LESS ON THE DASH THAN v1 (the roster's tight boards: the LS4's pod, the Risen, the Christen Eagle -
-    // the controls placed first took the room of dials v1 had fitted): when v2 leaves something off, v1 is laid out too
-    // and the one that leaves less off stands (a screen 1000, a control 100, a dial 10, a breaker 1), marked v2fallback
+    // the controls placed first took the room of dials v1 had fitted): when v2 leaves something off, v1 is laid out too,
+    // and v2 stands only if everything it leaves off v1 leaves off as well; else v1 stands, marked v2fallback (a24, 23 Dec:
+    // a weighed loss let the Risen's v2 keep its gear selector and drop the airspeed, altimeter and VSI - a trade the
+    // re-lay out button must never make; lossCost stays on the record, a screen 1000, a control 100, a dial 10, a breaker 1)
     const L2 = layoutV2(A, o);
     if (!L2.lossCost) return L2;
     const o1 = Object.assign({}, o); delete o1.layoutV;
     const L1 = layout(A, o1);
-    return lossCostOf(L1) < L2.lossCost ? Object.assign(L1, { v2fallback: true, lossCost: lossCostOf(L1) }) : L2;
+    const lostOf = Lx => new Set((Lx.overflow || []).concat(Lx.extraOverflow || [], Lx.swLost || []));
+    const l1 = lostOf(L1);
+    return [...lostOf(L2)].every(k => l1.has(k)) ? L2 : Object.assign(L1, { v2fallback: true, lossCost: lossCostOf(L1) });
   }
   if (o && Array.isArray(o.screens) && o.screens.length) {
     let best = null;

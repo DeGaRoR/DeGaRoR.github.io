@@ -1958,7 +1958,8 @@ function gpsFace(R) {
 function gpsScreens(R) {
   const f = gpsFace(R);
   if (!f) return [];
-  if (f.n === 2) return [Object.assign({ k: 'gps', line: 'pilot' }, f), Object.assign({ k: 'gps2', line: 'centre' }, f)];
+  const kd = SY.layoutV === 2 ? { kind: R.avionics.gps } : {};   // (v2 reads the kind: a navigator's side, a glass PFD's)
+  if (f.n === 2) return [Object.assign({ k: 'gps', line: 'pilot' }, kd, f), Object.assign({ k: 'gps2', line: 'centre' }, kd, f)];
   return [Object.assign({ k: 'gps', cradle: R.avionics.gps === 'portable', line: R.avionics.gpsSide === 'copilot' ? 'copilot' : 'pilot' },
                        SY.layoutV === 2 ? { kind: R.avionics.gps } : {}, f)];
 }
