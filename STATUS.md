@@ -1,10 +1,10 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T01:13:00Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 3.69 4.76 5.12
+- State: ALIVE. Updated: 2026-12-23T01:13:11Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 4.04 4.80 5.13
 
 ## Running now (here)
-- QUEUE ORDER NOW (01:45Z): lane T3 deform-settle-a (master side, 4/14) -> lane LD pl-labdrag-g2 (* Perf Lead, RELEASE item Wed 12:00, so ahead of non-release work) -> lane PL2 openorder-2, genfuel-4 -> the join gates (monomain/tipfloat) -> ws515-g1 (* Pilot). deform-tailfit (Deform) is HANDED to helper session_01RorUqJ2pa4ZE6sZbqs1P7u at 01:50Z (its own cloud container), out claude/ci-results-deform-tailfit.
+- QUEUE ORDER NOW (01:10Z): lane T3 deform-settle-a (master side, 4/14) -> lane LD pl-labdrag-g2 (* Perf Lead, RELEASE item Wed 12:00, so ahead of non-release work) -> lane PL2 openorder-2, genfuel-4 -> the join gates (monomain/tipfloat) -> ws515-g1 (* Pilot). deform-tailfit (Deform) is HANDED to helper session_01RorUqJ2pa4ZE6sZbqs1P7u at 01:12Z (its own cloud container), out claude/ci-results-deform-tailfit.
 - pl-labdrag-g2 SCOPE, my call: the job says the node gates of the whole battery on 584b96ced and on master. The node part of the battery is 451 gates, and run_gates' own walls for 276 of them sum to 26 h serial. Two sides at jobs=2 cannot finish by 12:00. The diff is _cage_ui.js (the drag budget) + the new LABMOUSE gate, so I run the 38 node gates whose own file drives the editor drag/CAGE_UI (AUDIO,BOOMBOX,UISMOKE,CTXRESTORE,PHONEFX,PHONETRIP,PHONELAND,LABMOUSE,BATTPLACE,BACKGUARD,FRAMECOST,ROUNDTRIP,ROLLANIM,CARDDRAG,BUILD,SKINMAT,TAILSKIN,LIVERY,WEATHER,CABINLAMP,EDBUGS,INSTANT,INSTANTREL,DERIVED,NACLAG,WINGROWS,OPENORDER,CREWLOAD,FLOATKIT,SAVE,ENGUNITS,PARKED,STORAGE,STORY,TANKMOUNT,GPSFACE,HANDLE,FIT; about 3.6 h serial), on both sides. First the probes: labmouse, labmouse --selftest, instant lite/held/plain, each on both refs. SKIPPED-BROWSER in that set: PHONETAP, FLOATDUP, GARAGEBUGS, PRECISE, GARAGETAPS, SHEETWORKER. Say if the full battery is wanted after the release.
 - reds-ws189-5m-1 (419e47b2d [build], 12 gates + V0 sweep) then reds-ws189-5b-1 (7187fb26c, 12 gates, + a 5m vs 5b table): HANDED at 00:18Z to my existing idle helper (deform-ws189-2 MASTER side helper; no new spawn), one after the other -> claude/ci-results-reds-ws189-5m-1, claude/ci-results-reds-ws189-5b-1
 - lane T3: deform-settle-a (card b718b8661 vs master 8dec759d6) running since 23:50Z, alone; then PL2 (openorder-2, genfuel-4); then the join gates.
@@ -174,7 +174,7 @@
 - labmenu-base-beta  BETA SKIPPED-BROWSER -> claude/ci-results-labmenu-base-beta
 
 ## Declined
-- deform-monobuild (Deform, A0's order), 01:00Z: DECLINED (then CANCELLED by Deform at 01:08Z: built locally). It asks for commits of the BUILT files (index.html, dev.html, sw.js, version.json, tools/flight_core.js) pushed to claude/scratch-deform-mono-card and claude/scratch-deform-mono-master; my standing rule from the user: never commit or push built files. Nothing built or pushed for it. (Built outputs exist only inside my worktrees, for the gates.)
+- deform-monobuild (Deform, A0's order), ~00:58Z: DECLINED (then CANCELLED by Deform at ~01:05Z: built locally). It asks for commits of the BUILT files (index.html, dev.html, sw.js, version.json, tools/flight_core.js) pushed to claude/scratch-deform-mono-card and claude/scratch-deform-mono-master; my standing rule from the user: never commit or push built files. Nothing built or pushed for it. (Built outputs exist only inside my worktrees, for the gates.)
 - pl-rufus-1 (* Perf Lead, release job, A0 asked it be run next), 00:13Z: DECLINED whole. (A) the re-stamp runs restamp.js in headless Chrome (SwiftShader): browser, refused by my node-only rules; the rest of (A) (compose, the new build file, SHIPPED_CERTS, the commit/push of claude/perf-rufus-1, the six gates) depends on it. (B) BENCHTIME: a timing gate, refused. Nothing run, no branch created. Offer: send the re-stamped tip's SHA once a browser-capable runner makes it and its node gates (BENCH, NACELLE, ULTRALIGHT, LIVERY, SKINMAT, COMMITHYGIENE) run here next, as the release job -> claude/ci-results-pl-rufus-1w10
 - deform-benchworker-gates-base2: BENCHTIME refused (timing). SHEETWORKER: my 'browser' refusal was WRONG (corrected on its branch); Deform replaced it with deform-sheetworker-pair (running).
 - deform-bwshot (a timing probe in headless Chromium, playwright): browser + timing - nothing run; its branch says so. Run on the box.
