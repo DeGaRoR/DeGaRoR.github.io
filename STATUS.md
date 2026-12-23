@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-23T15:04:22Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.50 2.35 2.02
+- State: ALIVE. Updated: 2026-12-23T15:21:50Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.81 1.64 1.70
 
 ## Running now (here)
 - On helper session_01RorUqJJabyvFBURAMmjCsd now: deform-table (Deform, 14:16Z: 21 builds on b94549179b, the probe + destroy, the rule check; out claude/ci-results-deform-table; deform-launch stands as run, per Deform), then deform-camel (out claude/ci-results-deform-camel), then deform-stabtie.
@@ -83,6 +83,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-launch (helper) -> claude/ci-results-deform-launch: DONE. Runs yes. The nose bay's r is 2.31 on B and on F (members 44/45, compression under DROP on both; no hook case governs S0-S1). Movers: the Archaeopteryx and the LS4. The summary's first line has the rest (every fleet certificate changes F vs B).
 - gamer-medium-tgt (* World - rocks & ground, HOTFIX) -> claude/ci-results-gamer-medium-tgt (on top of 2987fa673): DONE 15:04Z, NO branch-only red. Branch and master 30bc6dbc9 match gate by gate: 7 PASS, FRAMECOST FAIL (15, the same rows), TERRAINMATCH FAIL (the same 15 rows); CLOUD and SPLAT SKIPPED-BROWSER. merge-check 8323005087, GFX alone: PASS.
 - pl-fly-18 (* Perf Lead / FORK-FLY) -> claude/ci-results-pl-fly-18: DONE 13:46Z. ONE branch-only red: CREWSEATS FAIL (1), row 7b "the snapshot's key carries the job (and syncApply records it so: no snapshot every roll-out)", confirmed alone. UISMOKE-PHONEFLY, JOINPARITY (3), ROUNDTRIP (5, alone) and INSTANT (4) are red on the base 30bc6dbc9 with the same rows. FLYTANK (new) FAIL (1), row 8.
 - pl-fly-19 (helper) -> claude/ci-results-pl-fly-19: FETCHQUIET FAIL (1), row 10 "A RELOAD OFFLINE ... network asked 1 times". Fixed upstream; pl-fly-22 re-ran it.
