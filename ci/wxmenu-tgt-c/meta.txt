@@ -1,0 +1,4 @@
+job: wxmenu-tgt-c (* World · airfields, A0's order: the weather menu to a ready; via WORKER-2). ref d08f48b61465be037424033ca713b97326866878 (claude/wx-menu-2), a BUILT commit: not built here. Their one 28-gate --jobs=3 run split into four lines (lines.txt), each its own background task, capped at 100 min; a gate with no GATE line or a cut shard reruns once alone --jobs=1
+checkout d08f48b61465be037424033ca713b97326866878 in /workspace/wt; git status --porcelain after checkout: clean (built as committed; not built here)
+L01: HEAD d08f48b61465be037424033ca713b97326866878, checked; nproc 4, loadavg 0.93 1.51 1.82 1/155 3591; start 2026-12-23T11:08:03Z
+L01: end 2026-12-23T11:32:02Z

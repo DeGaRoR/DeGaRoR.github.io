@@ -1,0 +1,777 @@
+===== LINE 1/4 2026-12-23T11:08:03Z: node tools/run_gates.js --no-build --verbose --jobs=3 --only=CLOUD,CLOCK,CONTRACTS,HANGAR,HONESTY,MEDIA,MUDLADDER
+=== CLOCK ===
+780 checks
+GATE CLOCK: PASS
+[run_gates] 1/7 jobs done · running MUDLADDER 30 s, HONESTY 30 s, CLOUD 14 s
+[run_gates] 2/7 jobs done · running HONESTY 60 s, CLOUD 44 s, MEDIA 1 s
+[run_gates] 3/7 jobs done · running HONESTY 90 s, CLOUD 74 s, CONTRACTS 29 s
+[run_gates] 6/7 jobs done · running CLOUD 104 s
+[run_gates] 6/7 jobs done · running CLOUD 134 s
+[run_gates] 6/7 jobs done · running CLOUD 164 s
+[run_gates] 6/7 jobs done · running CLOUD 194 s
+[run_gates] 6/7 jobs done · running CLOUD 224 s
+[run_gates] 6/7 jobs done · running CLOUD 255 s
+[run_gates] 6/7 jobs done · running CLOUD 285 s
+[run_gates] 6/7 jobs done · running CLOUD 315 s
+[run_gates] 6/7 jobs done · running CLOUD 345 s
+[run_gates] 6/7 jobs done · running CLOUD 375 s
+[run_gates] 6/7 jobs done · running CLOUD 405 s
+[run_gates] 6/7 jobs done · running CLOUD 435 s
+[run_gates] 6/7 jobs done · running CLOUD 465 s
+[run_gates] 6/7 jobs done · running CLOUD 495 s
+[run_gates] 6/7 jobs done · running CLOUD 525 s
+[run_gates] 6/7 jobs done · running CLOUD 555 s
+[run_gates] 6/7 jobs done · running CLOUD 585 s
+[run_gates] 6/7 jobs done · running CLOUD 615 s
+[run_gates] 6/7 jobs done · running CLOUD 645 s
+[run_gates] 6/7 jobs done · running CLOUD 675 s
+[run_gates] 6/7 jobs done · running CLOUD 705 s
+[run_gates] 6/7 jobs done · running CLOUD 735 s
+[run_gates] 6/7 jobs done · running CLOUD 765 s
+[run_gates] 6/7 jobs done · running CLOUD 795 s
+[run_gates] 6/7 jobs done · running CLOUD 825 s
+[run_gates] 6/7 jobs done · running CLOUD 855 s
+[run_gates] 6/7 jobs done · running CLOUD 885 s
+[run_gates] 6/7 jobs done · running CLOUD 915 s
+[run_gates] 6/7 jobs done · running CLOUD 945 s
+[run_gates] 6/7 jobs done · running CLOUD 975 s
+[run_gates] 6/7 jobs done · running CLOUD 1005 s
+[run_gates] 6/7 jobs done · running CLOUD 1035 s
+[run_gates] 6/7 jobs done · running CLOUD 1065 s
+[run_gates] 6/7 jobs done · running CLOUD 1095 s
+[run_gates] 6/7 jobs done · running CLOUD 1125 s
+[run_gates] 6/7 jobs done · running CLOUD 1155 s
+[run_gates] 6/7 jobs done · running CLOUD 1185 s
+[run_gates] 6/7 jobs done · running CLOUD 1215 s
+[run_gates] 6/7 jobs done · running CLOUD 1245 s
+[run_gates] 6/7 jobs done · running CLOUD 1275 s
+[run_gates] 6/7 jobs done · running CLOUD 1306 s
+[run_gates] 6/7 jobs done · running CLOUD 1336 s
+[run_gates] 6/7 jobs done · running CLOUD 1366 s
+[run_gates] 6/7 jobs done · running CLOUD 1396 s
+=== CLOUD ===
+1. the cover is the cover
+  ok   st cover 0.1: covered fraction 0.100
+  ok   st cover 0.1: coverage in [0,1], height in [0.7,1]
+  ok   st cover 0.3: covered fraction 0.300
+  ok   st cover 0.3: coverage in [0,1], height in [0.7,1]
+  ok   st cover 0.5: covered fraction 0.500
+  ok   st cover 0.5: coverage in [0,1], height in [0.7,1]
+  ok   st cover 0.7: covered fraction 0.700
+  ok   st cover 0.7: coverage in [0,1], height in [0.7,1]
+  ok   st cover 0.9: covered fraction 0.900
+  ok   st cover 0.9: coverage in [0,1], height in [0.7,1]
+  ok   sc cover 0.1: covered fraction 0.100
+  ok   sc cover 0.1: coverage in [0,1], height in [0.6,1]
+  ok   sc cover 0.3: covered fraction 0.300
+  ok   sc cover 0.3: coverage in [0,1], height in [0.6,1]
+  ok   sc cover 0.5: covered fraction 0.500
+  ok   sc cover 0.5: coverage in [0,1], height in [0.6,1]
+  ok   sc cover 0.7: covered fraction 0.700
+  ok   sc cover 0.7: coverage in [0,1], height in [0.6,1]
+  ok   sc cover 0.9: covered fraction 0.900
+  ok   sc cover 0.9: coverage in [0,1], height in [0.6,1]
+  ok   cuh cover 0.1: covered fraction 0.100
+  ok   cuh cover 0.1: coverage in [0,1], height in [0.55,1]
+  ok   cuh cover 0.3: covered fraction 0.300
+  ok   cuh cover 0.3: coverage in [0,1], height in [0.55,1]
+  ok   cuh cover 0.5: covered fraction 0.500
+  ok   cuh cover 0.5: coverage in [0,1], height in [0.55,1]
+  ok   cuh cover 0.7: covered fraction 0.700
+  ok   cuh cover 0.7: coverage in [0,1], height in [0.55,1]
+  ok   cuh cover 0.9: covered fraction 0.900
+  ok   cuh cover 0.9: coverage in [0,1], height in [0.55,1]
+  ok   cu cover 0.1: covered fraction 0.100
+  ok   cu cover 0.1: coverage in [0,1], height in [0.5,1]
+  ok   cu cover 0.3: covered fraction 0.300
+  ok   cu cover 0.3: coverage in [0,1], height in [0.5,1]
+  ok   cu cover 0.5: covered fraction 0.500
+  ok   cu cover 0.5: coverage in [0,1], height in [0.5,1]
+  ok   cu cover 0.7: covered fraction 0.700
+  ok   cu cover 0.7: coverage in [0,1], height in [0.5,1]
+  ok   cu cover 0.9: covered fraction 0.900
+  ok   cu cover 0.9: coverage in [0,1], height in [0.5,1]
+  ok   cb cover 0.1: covered fraction 0.100
+  ok   cb cover 0.1: coverage in [0,1], height in [0.6,1]
+  ok   cb cover 0.3: covered fraction 0.300
+  ok   cb cover 0.3: coverage in [0,1], height in [0.6,1]
+  ok   cb cover 0.5: covered fraction 0.500
+  ok   cb cover 0.5: coverage in [0,1], height in [0.6,1]
+  ok   cb cover 0.7: covered fraction 0.700
+  ok   cb cover 0.7: coverage in [0,1], height in [0.6,1]
+  ok   cb cover 0.9: covered fraction 0.900
+  ok   cb cover 0.9: coverage in [0,1], height in [0.6,1]
+  ok   ac cover 0.1: covered fraction 0.100
+  ok   ac cover 0.1: coverage in [0,1], height in [0.7,1]
+  ok   ac cover 0.3: covered fraction 0.300
+  ok   ac cover 0.3: coverage in [0,1], height in [0.7,1]
+  ok   ac cover 0.5: covered fraction 0.500
+  ok   ac cover 0.5: coverage in [0,1], height in [0.7,1]
+  ok   ac cover 0.7: covered fraction 0.700
+  ok   ac cover 0.7: coverage in [0,1], height in [0.7,1]
+  ok   ac cover 0.9: covered fraction 0.900
+  ok   ac cover 0.9: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.1: covered fraction 0.100
+  ok   as cover 0.1: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.3: covered fraction 0.300
+  ok   as cover 0.3: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.5: covered fraction 0.500
+  ok   as cover 0.5: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.7: covered fraction 0.700
+  ok   as cover 0.7: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.9: covered fraction 0.900
+  ok   as cover 0.9: coverage in [0,1], height in [0.7,1]
+  ok   cover 0: no cloud anywhere
+  ok   cover 1: cloud everywhere
+  ok   the mean coverage rises with the cover
+2. the profile
+  ok   st: the profile is 0 at the base and the top, in [0,1] between
+  ok   st: the profile fills the column somewhere (peak 1.00)
+  ok   st: a half-height column is nowhere fuller than a full one
+  ok   st: the mean fill is a sane constant (0.725)
+  ok   sc: the profile is 0 at the base and the top, in [0,1] between
+  ok   sc: the profile fills the column somewhere (peak 1.00)
+  ok   sc: a half-height column is nowhere fuller than a full one
+  ok   sc: the mean fill is a sane constant (0.820)
+  ok   cuh: the profile is 0 at the base and the top, in [0,1] between
+  ok   cuh: the profile fills the column somewhere (peak 1.00)
+  ok   cuh: a half-height column is nowhere fuller than a full one
+  ok   cuh: the mean fill is a sane constant (0.850)
+  ok   cu: the profile is 0 at the base and the top, in [0,1] between
+  ok   cu: the profile fills the column somewhere (peak 1.00)
+  ok   cu: a half-height column is nowhere fuller than a full one
+  ok   cu: the mean fill is a sane constant (0.870)
+  ok   cb: the profile is 0 at the base and the top, in [0,1] between
+  ok   cb: the profile fills the column somewhere (peak 1.00)
+  ok   cb: a half-height column is nowhere fuller than a full one
+  ok   cb: the mean fill is a sane constant (0.910)
+  ok   ac: the profile is 0 at the base and the top, in [0,1] between
+  ok   ac: the profile fills the column somewhere (peak 1.00)
+  ok   ac: a half-height column is nowhere fuller than a full one
+  ok   ac: the mean fill is a sane constant (0.775)
+  ok   as: the profile is 0 at the base and the top, in [0,1] between
+  ok   as: the profile fills the column somewhere (peak 1.00)
+  ok   as: a half-height column is nowhere fuller than a full one
+  ok   as: the mean fill is a sane constant (0.750)
+  ok   the types thicken st < sc < cu < cb
+3. the layer
+  ok   the day's base, the type's thickness
+  ok   the base is clamped to 120..5000 m
+  ok   an unknown type (or no day) is cumulus
+  ok   the overrides are honoured
+4. the column
+  ok   the summed column optical depth rises with the cover
+  ok   a clear map has no column
+  ok   the map tiles over the span
+  ok   a drift of one span is the same map
+  ok   a full column's optical depth is the profile's fill x the height x sigma (47.4)
+5. determinism
+  ok   the same seed, cover and type is the same map to the bit
+  ok   a different seed is a different map
+6. the splice rules
+  ok   clouds.js has no hook of its own (the shadow rides ATMO.inject)
+  ok   the shadow is spliced into exactly the two lights chunks, in install(): SC.lights_pars_begin SC.lights_fragment_begin
+  ok   the sun's colour is multiplied by the cloud transmittance under the CLOUD_SHADOW define
+  ok   the shadow tile is read from the aerial-perspective atlas - no sampler added to the world's programs
+  ok   the atlas carries the tile above the AP rows and publishes its geometry
+  ok   ATMO.inject hands the shadow its scalars; the AP pass writes only its own rows
+  ok   the trees' own leaf terms take the cloud shadow
+  ok   the resolve pass has the PRE hook (G436.7): the march runs before the scene, off the previous frame's depth, with THIS frame's camera (G650)
+  ok   app.js marches before the scene and dims the flare by the column
+  ok   the composite is a quad IN the world scene at the cloud's depth (reversed float or log, as the renderer runs - PERF 2026-09-23), last, tested per MSAA sample (the 1-px line round the aeroplane)
+  ok   the composite filters premultiplied (an empty texel must not darken its neighbour)
+  ok   the pass carries its own GPU timer
+  ok   one march text serves the fullscreen pass and the dome (the probe, the shed)
+  ok   the world's probe bakes the layer and re-bakes as it drifts (the water reflects the clouds)
+  ok   ATMO.makeProbe takes the decorator and the dirty test (with the live cap beside it - the ground under the craft, 2026-09-22)
+  ok   the hemisphere rises under the cloud at the eye and whitens (sky_light cloudT)
+  ok   the shed sees the layer on its backdrop, depth-tested behind its walls (G436.2), and its key takes the column (the dome keeps its scale)
+  ok   the clouds update every frame, before the sun-move gate (the drift, the eye, the shadow's scalars)
+  ok   the dome carries the cirrus veil
+  ok   the mist takes the in-cloud slab (the ONE copy of the mist GLSL)
+  ok   clouds.js writes the veil and the slab from the day (the slab: the deck the eye is in)
+  ok   ?cloud=<cover>[,<type>][;<cover>,<type>[,<base>]]* on the URL
+  ok   the weather menu carries the low deck's cover and type (the field's own type order) and writes them as the day's
+  ok   the day slot draws no cover, the cloud look has none either: the weather menu is the one keeper
+  ok   the WORLD editor carries the cover and the type
+  ok   the OVERCAST mood follows the day's cover (moodFor), it does not set it
+  ok   the march is GLSL3 (a sampler3D needs it)
+  ok   the composite is tone-mapped and encoded by three's own chunks (the target is display-space)
+  ok   the march takes the aerial perspective and the mist from ATMO (one splice, shared)
+  ok   and applies them at the cloud's own mean distance
+  ok   no wall clock: the drift is the day's seconds
+  ok   the pass samples the core's maps and layers (one field)
+  ok   the GLSL profile is the core's profile, verbatim (per deck)
+  ok   render_world retired the billboard puffs and hands the day to the clouds
+  ok   the GRAPHICS menu has the clouds row in every preset
+  ok   the resolve pass carries the depth texture and the overlay hook
+  ok   both files are in the build
+7. several decks (A6): the field
+  ok   layers(): the low deck first, the upper decks after, in order
+  ok   the first deck is layer(day): the dewpoint base, the day's cover
+  ok   an upper deck without a base takes its type's alt
+  ok   the decks never overlap: each base above the deck below plus the gap (a base of 100 m is lifted)
+  ok   at most MAX_LAYERS decks
+  ok   no cloudUpper: one deck, layer() itself
+  ok   a deck over a cumulonimbus rides above its 4 km top, under 12 km
+  ok   type st carries erode, period and alt
+  ok   type sc carries erode, period and alt
+  ok   type cuh carries erode, period and alt
+  ok   type cu carries erode, period and alt
+  ok   type cb carries erode, period and alt
+  ok   type ac carries erode, period and alt
+  ok   type as carries erode, period and alt
+  ok   the sheets erode less than the heaps (stratus < stratocumulus < cumulus)
+  ok   altocumulus and altostratus are types (the upper decks' own)
+  ok   upperWith() births a missing deck and patches the named one
+  ok   upperWith() on no decks
+  ok   the day publishes cloudUpper (sanitised, two at most) and cloudLayers
+7a. the sky you see is the effective one (WEATHER-FIXES F1, 2026-11-03)
+  ok   no effective fields: the declared cover and type, exactly
+  ok   an effective cover equal to the declared: the declared, exactly
+  ok   a front's overcast and its cumulonimbus are the drawn low deck (0.37 cuh -> 0.97 cb)
+  ok   a 0.37 -> 0.95 ramp in 0.001s draws 13 covers, 0.05 apart (the map re-fits on each)
+  ok   a front barely begun leaves the declared deck alone
+  ok   clamped to 1
+  ok   clouds.js draws CLOUD_FIELD.layers(day) - the effective sky
+7b. several decks + the look: the march (static)
+  ok   the weather maps are one 2D array texture, a slice a deck
+  ok   the per-deck numbers are arrays of MAXL
+  ok   density and weather take the deck
+  ok   the march walks the decks' segments in the order of their entry
+  ok   a deck stands in the softened shadow of the decks above it
+  ok   the shadow tile bakes every deck, an upper deck shifted along the sun to the first deck's middle
+  ok   the array sampler declares its precision (ESSL 3.00 has no default for it)
+  ok   the noise bake is stretched to the byte by its measured percentiles (the slab's cause)
+  ok   the worley fbm erodes by subtraction (the type's erode), never from lf - 1
+  ok   the cover fit: the map inflated until the sky's share (four hemispheres from the ground) is the deck's cover - one step a frame, the read asynchronous
+  ok   the fit waits 300 ms for a slider and runs even with the clock paused
+  ok   erode and period are the type's, scaled / overridden by the dials (G460.4: rounded to divide the span, so the shadow tile wraps without a seam)
+  ok   the deck noise and the detail noise tile over the span (no seam at the shadow tile's wrap)
+  ok   the ambient falls with the depth toward the sun (a core darker than a fringe)
+  ok   sunT sums the column over the decks above the point
+  ok   the probe reports the noise's percentiles (the instrument that found the slab)
+  ok   the weather menu carries the upper deck (cover, type, base) and writes it as the day's cloudUpper
+  ok   the flight rail has the cloud look (DEV) and mounts the panel with the day clock
+  ok   the cloud look: the base override, the veil, the look, the motion, the render - and no presets of its own (the weather menu's are the only ones)
+  ok   the look is saved as flydiy.clouds and applied at load; the weather is saved with the day (WEATHER-SEASON: its DECLARED decks, never a plan's)
+  ok   clouds_ui.js is in the build
+  ok   the clock through DAY_CLOCK: the weather menu's time group, the career's clock and the time card; #selCond the scripts' keeper
+  ok   the flight rail's day slot mounts it, the plate refreshed, the clouds a flyout away
+  ok   the shed's night flyout mounts it, the clouds in a fold beside it, the borrowed light rows in their own (the tree's mood select not borrowed)
+  ok   the clouds and the day share the rail's row vocabulary (railRows)
+  ok   #selTime is gone: the presets are pills, DAY_CLOCK the one state
+  ok   the quick bar's time button opens the time menu on the clock, not the mood
+  ok   day_ui.js is in the build
+  ok   a mood picked by hand moves the hour only - the weather stays the day's (no OVERCAST preset)
+  ok   the tree's OVERCAST mood is offered greyed - it follows the clouds (hangar.moodFor)
+  ok   the flight rail has NIGHT: the day panel, the aeroplane's switches, the world's sources
+  ok   the lights rule: nav, beacon and the panel at night, the landing light low and moving, the taxi light low and slow
+  ok   the rule runs by hand too; a switch the hand set is the hand's until the next sunset or sunrise
+  ok   the pilot no longer carries its own lights (one rule, the cockpit's)
+  ok   the light layer publishes drive(levels) and re-applies it after a rebuild
+  ok   the drive restores the DESIGN's level (recorded from the rows, not from a cached material the night may have driven); the dial faces keep their base
+  ok   the shed applies the pilot's rule (nav, beacon, the panel - no beam from a stand) at night and takes it off at sunrise
+  ok   every land strip stands its lights (standStrip) and the analytic HOME too
+  ok   white lenses down both edges every 60 m, six green ones across each threshold (the core's places, none on another strip or a pavement)
+  ok   the lights are declared on the world switchboard and honour its mute
+  ok   on from two degrees of sun down through the horizon, the level divided back through the exposure schedule, every frame before the sun-moved guard
+  ok   a light is a sharp core of the lens's angular size (1.5 px at least) whose brightness falls with the distance; the fixtures keep their true size and are frustum-culled
+  ok   one instanced fixture mesh and one glow layer a strip; a repainted strip takes both out of the drive
+  ok   a CONSTANT pool of eight point lights on the premises root, assigned within 500 m
+  ok   the pool is re-assigned every 30 frames to the nearest published lamps; the level is the bench's night divided by the live exposure base
+  ok   every built thing publishes its lamps, its finish's lit panes and its smoke to the pool
+  ok   declared on the world switchboard as lamps, driven each frame by the day (the runway lights' fade), reachable for the F8 dial
+  ok   the chimney smoke is a haze lit by the sky (an unlit column no more)
+  ok   the overlays keep their own colour through the exposure, and the PAPI is no overlay any more
+  ok   the PAPI's lenses take the runway lights' level (and a day level), their colour the eye's angle, muted with the runway lights
+  ok   props.js publishes propSetGlowOf: the author's intensity kept, the levels of detail with it, a prop built later takes the last k
+  ok   the pool drives the published fixtures' glow by the day (the lenses' law) and the mute takes it to nothing
+  ok   the WORLD editor carries the upper decks
+  ok   F8 carries the upper decks, erode and the cover fit
+  ok   the rig that judges the sky (tools/cloud_shot.js) is there
+8. the drift is wrapped to the span before it is uploaded (G1050: the rims re-dealt every clock step)
+  ok   clouds.js defines wrapSpan (drift mod span)
+  ok   the uploaded drift is in [0, span) after a long day (secs 1e7, 3e7)
+  ok   the wrap moves the drift by whole spans only (the field the GPU draws is unchanged)
+  ok   the uploaded drift keeps under 1 cm of float32 (worst 1.19 mm; unwrapped it was 1-16 m)
+  ok   the wrap is ON by default (S.driftWrap 1; 0 = the old upload, an A/B dial)
+  ok   the decks' drift uniforms (uDriftA) are wrapped
+  ok   the shadow tile's drift (uCloudP) is wrapped
+  ok   the wrap's premise: the noise periods divide the span, the shadow tile wraps (fract)
+9. the composite never samples the depth it draws into (G1532: 'current' drew no cloud from train 25 to 38)
+  ok   clouds.js: the clouds' depth is depthFor(r, target) (a null one skips the frame), never the target's depth texture directly
+  ok   depthFor: the attachment only when multisampled (the resolve is what is read - the MSAA path unchanged); at zero samples a blitted copy (S.depthCopy 1 by default; 0 = the old read, an A/B dial)
+  ok   the feedback tracker: own depth at 0 samples 3/3 draws, at 4 samples 0, a blitted copy 0 ({"own0":3,"own4":0,"copy0":0})
+  ok   9d WS-224: a swapped / disposed depth texture (the source's or the copy's) makes three's copy throw the weak-map key error; bound once it copies; a healthy target copies ({"swapped":"THROW Invalid value used as weak map key","swapped+bind":"ok","disposed":"THROW Invalid value used as weak map key","disposed+bind":"ok","healthy":"ok","destDisposed":"THROW Invalid value used as weak map key","destDisposed+bind":"ok"})
+  ok   the shipped presets with clouds on, read from gfx_settings.js: potato, retro, current, gamer, ultra
+  ok   potato: the clouds live, the composite drawn, no feedback draw (samples 4, composite 6 draws, feedbacks 0, 303 s)
+  ok   retro: the clouds live, the composite drawn, no feedback draw (samples 4, composite 6 draws, feedbacks 0, 276 s)
+  ok   current: the clouds live, the composite drawn, no feedback draw (samples 8, composite 6 draws, feedbacks 0, 291 s)
+  ok   gamer: the clouds live, the composite drawn, no feedback draw (samples 8, composite 6 draws, feedbacks 0, 291 s)
+  ok   ultra: the clouds live, the composite drawn, no feedback draw (samples 8, composite 6 draws, feedbacks 0, 260 s)
+  ok   the history is dropped only on a new size and when the clouds were not drawn (no target, or WS-224's failed depth copy): never on a camera move
+  ok   the current frame's weight reads the depth step only, not the camera's motion
+  ok   the jitter moves per frame only when the history is on
+  ok   the reprojection reads the previous frame's matrix: it is written after the draw
+  ok   only the main view takes the history: the mirror keeps its own march
+  ok   the mipped noise is read at a named level (a ray has no derivatives)
+  ok   no level chain on the noise by default: generateMipmap on the 3D target froze the taxi 1-9 s (L32f)
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
+=== MEDIA ===
+the official planes: 42 rows with a file, each with its thumb, hero and fiche asked
+  the named chunks: 2 (index.html: career_core.67203272.js, route_draw.551be74d.js · dev.html: none), each on disk and tracked by git
+  media/audio/music: 58 files, 127.19 MB
+  media/audio/sfx: 70 files, 10.76 MB
+  media/audio/voice: 353 files, 12.15 MB
+  media/blueprints/chinook2s.cec14f3e.png: 1 files, 0.20 MB
+  media/chars/adam.67a9f56a.json: 1 files, 0.01 MB
+  media/chars/david.3628450d.json: 1 files, 0.01 MB
+  media/chars/elizabeth.b98259f7.json: 1 files, 0.01 MB
+  media/chars/james.be11fc43.json: 1 files, 0.01 MB
+  media/chars/jody.626857c5.json: 1 files, 0.01 MB
+  media/chars/kate.ec3f11ad.json: 1 files, 0.01 MB
+  media/chars/leonard.5ae347bb.json: 1 files, 0.01 MB
+  media/chars/martha.82baf12d.json: 1 files, 0.01 MB
+  media/chars/pete.5c18bb9e.json: 1 files, 0.01 MB
+  media/city/jolene: 14 files, 0.70 MB
+  media/fiches/cand_B-ITES.json: 7 files, 0.15 MB
+  media/fiches/cand_Twin_busher_floats_4b.json: 7 files, 0.27 MB
+  media/fiches/cand_build_v8_pusher_2026-09-11.json: 7 files, 0.21 MB
+  media/fiches/cand_camel_2026-10.json: 7 files, 0.28 MB
+  media/fiches/cand_dc3_2026-10.json: 7 files, 0.24 MB
+  media/fiches/cand_flydiy-build_4_.json: 7 files, 0.16 MB
+  media/fiches/cand_ls4_2026-11.json: 7 files, 0.09 MB
+  media/fiches/cand_mosquito.json: 7 files, 0.18 MB
+  media/fiches/cand_pawnee_1_.json: 7 files, 0.18 MB
+  media/fiches/cand_pc6_drafting_2026-11-11.json: 7 files, 0.23 MB
+  media/fiches/cand_pc6_floats_2026-11-13.json: 7 files, 0.28 MB
+  media/fiches/cand_stearman_2026-10.json: 7 files, 0.32 MB
+  media/fiches/cand_stol_cub_showcase.json: 7 files, 0.20 MB
+  media/fiches/cand_tigermoth_2026-10.json: 7 files, 0.34 MB
+  media/fiches/cand_ugly_bi.json: 7 files, 0.27 MB
+  media/fiches/design_c172f: 7 files, 0.24 MB
+  media/fiches/design_cub: 7 files, 0.21 MB
+  media/fiches/design_jodel: 7 files, 0.22 MB
+  media/fiches/design_twinf: 7 files, 0.20 MB
+  media/fiches/index.json: 1 files, 0.21 MB
+  media/fiches/list_102: 7 files, 0.18 MB
+  media/fiches/list_103: 7 files, 0.33 MB
+  media/fiches/list_104: 7 files, 0.16 MB
+  media/fiches/list_105: 7 files, 0.21 MB
+  media/fiches/list_106: 7 files, 0.23 MB
+  media/fiches/list_107: 7 files, 0.20 MB
+  media/fiches/list_108: 7 files, 0.17 MB
+  media/fiches/list_109: 7 files, 0.24 MB
+  media/fiches/list_110: 7 files, 0.18 MB
+  media/fiches/list_111: 7 files, 0.17 MB
+  media/fiches/list_113: 7 files, 0.22 MB
+  media/fiches/list_25: 7 files, 0.26 MB
+  media/fiches/list_26: 6 files, 0.19 MB
+  media/fiches/list_38: 7 files, 0.17 MB
+  media/fiches/list_40: 7 files, 0.20 MB
+  media/fiches/list_41: 7 files, 0.24 MB
+  media/fiches/list_47: 7 files, 0.21 MB
+  media/fiches/list_50: 7 files, 0.19 MB
+  media/fiches/list_53: 7 files, 0.22 MB
+  media/fiches/list_54: 7 files, 0.24 MB
+  media/fiches/list_61: 7 files, 0.16 MB
+  media/fiches/list_7: 7 files, 0.20 MB
+  media/fiches/list_8: 7 files, 0.22 MB
+  media/fiches/list_85: 7 files, 0.13 MB
+  media/fiches/references.json: 1 files, 0.03 MB
+  media/fiches/stock_chinook: 7 files, 0.22 MB
+  media/fonts/OFL-alfaslabone.txt: 1 files, 0.00 MB
+  media/fonts/OFL-barlowcondensed.txt: 1 files, 0.00 MB
+  media/fonts/OFL-greatvibes.txt: 1 files, 0.00 MB
+  media/fonts/OFL-jost.txt: 1 files, 0.00 MB
+  media/fonts/OFL-lobstertwo.txt: 1 files, 0.00 MB
+  media/fonts/OFL-sairacondensed.txt: 1 files, 0.00 MB
+  media/fonts/OFL-stardosstencil.txt: 1 files, 0.00 MB
+  media/fonts/alfa-slab-one-400.25afe043.woff: 1 files, 0.04 MB
+  media/fonts/barlow-condensed-600-italic.c8d60bac.woff2: 1 files, 0.02 MB
+  media/fonts/barlow-condensed-600.85df76c1.woff2: 1 files, 0.01 MB
+  media/fonts/barlow-condensed-700-italic.fb39eb17.woff2: 1 files, 0.01 MB
+  media/fonts/barlow-condensed-700.67219bf2.woff2: 1 files, 0.01 MB
+  media/fonts/great-vibes-400.7644eb75.woff2: 1 files, 0.03 MB
+  media/fonts/jost-500-italic.50c88745.woff2: 1 files, 0.01 MB
+  media/fonts/jost-500.77d6fb38.woff2: 1 files, 0.01 MB
+  media/fonts/jost-700-italic.e8c84b83.woff2: 1 files, 0.01 MB
+  media/fonts/jost-700.ba69a796.woff2: 1 files, 0.01 MB
+  media/fonts/lobster-two-400-italic.6b95c5b6.woff: 1 files, 0.08 MB
+  media/fonts/lobster-two-400.1a128147.woff: 1 files, 0.09 MB
+  media/fonts/lobster-two-700-italic.356b1a2d.woff: 1 files, 0.08 MB
+  media/fonts/lobster-two-700.809cc3a9.woff: 1 files, 0.09 MB
+  media/fonts/saira-condensed-700.144b04aa.woff: 1 files, 0.04 MB
+  media/fonts/stardos-stencil-400.0aada258.woff: 1 files, 0.02 MB
+  media/fonts/stardos-stencil-700.fe037887.woff: 1 files, 0.02 MB
+  media/garage_view/jolene_cabin: 18 files, 23.50 MB
+  media/garage_view/jolene_home: 20 files, 25.38 MB
+  media/geo/airframe: 2 files, 0.65 MB
+  media/geo/animal_lod: 10 files, 0.12 MB
+  media/geo/animals: 12 files, 1.36 MB
+  media/geo/cabin: 1 files, 0.33 MB
+  media/geo/camp: 4 files, 0.10 MB
+  media/geo/camp_lod: 6 files, 0.07 MB
+  media/geo/cars: 8 files, 0.22 MB
+  media/geo/cars_lod: 5 files, 0.10 MB
+  media/geo/chars: 27 files, 18.41 MB
+  media/geo/infra: 15 files, 0.21 MB
+  media/geo/loads: 14 files, 1.01 MB
+  media/geo/loads_lod: 26 files, 0.40 MB
+  media/geo/models: 13 files, 9.74 MB
+  media/geo/panelhw: 9 files, 0.22 MB
+  media/geo/pier: 101 files, 10.07 MB
+  media/geo/pier_lod: 202 files, 4.55 MB
+  media/geo/props: 46 files, 6.74 MB
+  media/geo/props_lod: 76 files, 2.54 MB
+  media/geo/scenery: 17 files, 3.29 MB
+  media/geo/scenery_lod: 21 files, 1.21 MB
+  media/geo/totems: 18 files, 1.51 MB
+  media/geo/trees: 40 files, 7.69 MB
+  media/heroes/arch_c172.webp: 1 files, 0.01 MB
+  media/heroes/arch_camel.webp: 1 files, 0.01 MB
+  media/heroes/arch_chinook.webp: 1 files, 0.01 MB
+  media/heroes/arch_cub.webp: 1 files, 0.01 MB
+  media/heroes/arch_jodel.webp: 1 files, 0.01 MB
+  media/heroes/arch_pushPull.webp: 1 files, 0.01 MB
+  media/heroes/arch_skymaster.webp: 1 files, 0.01 MB
+  media/heroes/arch_spitfire.webp: 1 files, 0.01 MB
+  media/heroes/arch_stearman.webp: 1 files, 0.02 MB
+  media/heroes/arch_tigermoth.webp: 1 files, 0.02 MB
+  media/heroes/cand_B-ITES.webp: 1 files, 0.01 MB
+  media/heroes/cand_Twin_busher_floats_4b.webp: 1 files, 0.01 MB
+  media/heroes/cand_build_v7_ultralight_2026-09-05_floats.webp: 1 files, 0.01 MB
+  media/heroes/cand_build_v8_pusher_2026-09-11.webp: 1 files, 0.01 MB
+  media/heroes/cand_camel_2026-10.webp: 1 files, 0.01 MB
+  media/heroes/cand_carbon_cub_ss.webp: 1 files, 0.01 MB
+  media/heroes/cand_cub_chord160.webp: 1 files, 0.01 MB
+  media/heroes/cand_dc3_2026-10.webp: 1 files, 0.01 MB
+  media/heroes/cand_electric_trainer.webp: 1 files, 0.01 MB
+  media/heroes/cand_flydiy-build_4_.webp: 1 files, 0.01 MB
+  media/heroes/cand_ls4_2026-11.webp: 1 files, 0.01 MB
+  media/heroes/cand_mosquito.webp: 1 files, 0.01 MB
+  media/heroes/cand_pa18_floats_chord160.webp: 1 files, 0.01 MB
+  media/heroes/cand_pawnee_1_.webp: 1 files, 0.01 MB
+  media/heroes/cand_pc6_drafting_2026-11-11.webp: 1 files, 0.01 MB
+  media/heroes/cand_pc6_floats_2026-11-13.webp: 1 files, 0.02 MB
+  media/heroes/cand_ruckus_2026-11-09.webp: 1 files, 0.01 MB
+  media/heroes/cand_ruckus_std_2026-11-09.webp: 1 files, 0.01 MB
+  media/heroes/cand_stearman_2026-10.webp: 1 files, 0.02 MB
+  media/heroes/cand_stol_cub_showcase.webp: 1 files, 0.01 MB
+  media/heroes/cand_superpetrel_V4_2.webp: 1 files, 0.01 MB
+  media/heroes/cand_tigermoth_2026-10.webp: 1 files, 0.02 MB
+  media/heroes/cand_ugly_bi.webp: 1 files, 0.02 MB
+  media/heroes/design_c172f.webp: 1 files, 0.01 MB
+  media/heroes/design_jodel.webp: 1 files, 0.01 MB
+  media/heroes/design_twinf.webp: 1 files, 0.01 MB
+  media/heroes/index.json: 1 files, 0.00 MB
+  media/heroes/list_1.webp: 1 files, 0.01 MB
+  media/heroes/list_102.webp: 1 files, 0.01 MB
+  media/heroes/list_103.webp: 1 files, 0.02 MB
+  media/heroes/list_104.webp: 1 files, 0.01 MB
+  media/heroes/list_105.webp: 1 files, 0.01 MB
+  media/heroes/list_106.webp: 1 files, 0.01 MB
+  media/heroes/list_107.webp: 1 files, 0.01 MB
+  media/heroes/list_108.webp: 1 files, 0.01 MB
+  media/heroes/list_109.webp: 1 files, 0.01 MB
+  media/heroes/list_110.webp: 1 files, 0.01 MB
+  media/heroes/list_111.webp: 1 files, 0.01 MB
+  media/heroes/list_113.webp: 1 files, 0.01 MB
+  media/heroes/list_25.webp: 1 files, 0.01 MB
+  media/heroes/list_26.webp: 1 files, 0.01 MB
+  media/heroes/list_38.webp: 1 files, 0.01 MB
+  media/heroes/list_39.webp: 1 files, 0.01 MB
+  media/heroes/list_41.webp: 1 files, 0.01 MB
+  media/heroes/list_47.webp: 1 files, 0.01 MB
+  media/heroes/list_48.webp: 1 files, 0.01 MB
+  media/heroes/list_49.webp: 1 files, 0.01 MB
+  media/heroes/list_5.webp: 1 files, 0.01 MB
+  media/heroes/list_50.webp: 1 files, 0.01 MB
+  media/heroes/list_53.webp: 1 files, 0.01 MB
+  media/heroes/list_54.webp: 1 files, 0.01 MB
+  media/heroes/list_61.webp: 1 files, 0.01 MB
+  media/heroes/list_7.webp: 1 files, 0.01 MB
+  media/heroes/list_8.webp: 1 files, 0.01 MB
+  media/heroes/list_85.webp: 1 files, 0.01 MB
+  media/heroes/list_90.webp: 1 files, 0.01 MB
+  media/heroes/stock_cessna-172.webp: 1 files, 0.01 MB
+  media/heroes/stock_chinook.webp: 1 files, 0.01 MB
+  media/heroes/stock_jodel-D112.webp: 1 files, 0.01 MB
+  media/heroes/stock_jodel.webp: 1 files, 0.01 MB
+  media/heroes/stock_piper-cub.webp: 1 files, 0.01 MB
+  media/heroes/stock_sailplane.webp: 1 files, 0.01 MB
+  media/map/jolene_art.1b6f317e.jpg: 1 files, 0.89 MB
+  media/map/jolene_map.fcdb6b74.png: 1 files, 0.68 MB
+  media/map/jolene_proj.4a6d9c86.json: 1 files, 0.13 MB
+  media/parked/arch_c172.eb65b78d.gz.bin: 1 files, 3.75 MB
+  media/parked/arch_cub.004962d8.gz.bin: 1 files, 3.79 MB
+  media/parked/arch_jodel.0ffd134c.gz.bin: 1 files, 3.44 MB
+  media/people/BG-Tim_512.2715a336.webp: 1 files, 0.07 MB
+  media/people/BG-local-man_512.d32bac64.webp: 1 files, 0.07 MB
+  media/people/BG-local-woman_512.8e1c9941.webp: 1 files, 0.07 MB
+  media/people/BG-pilot-amateur_512.a6f4f559.webp: 1 files, 0.05 MB
+  media/people/BG-pilot-bush_512.7f1cc5ef.webp: 1 files, 0.06 MB
+  media/people/BG-pilot-normal_512.14d995f5.webp: 1 files, 0.06 MB
+  media/people/BG-pilot-rookie_512.63a27c63.webp: 1 files, 0.07 MB
+  media/people/BG-tourist-indoorsy_512.a4858dc0.webp: 1 files, 0.06 MB
+  media/people/BG-tourist-normal_512.78f43099.webp: 1 files, 0.08 MB
+  media/people/BG-worker_512.d0bf287b.webp: 1 files, 0.07 MB
+  media/people/adam_128.584464c9.webp: 1 files, 0.01 MB
+  media/people/adam_256.d94f3b8a.webp: 1 files, 0.02 MB
+  media/people/adam_512.32e313af.webp: 1 files, 0.05 MB
+  media/people/brian_128.5922e5fb.webp: 1 files, 0.00 MB
+  media/people/brian_256.25309439.webp: 1 files, 0.01 MB
+  media/people/brian_512.49a7cce0.webp: 1 files, 0.03 MB
+  media/people/bryce_128.6930d44a.webp: 1 files, 0.01 MB
+  media/people/bryce_256.daa2314d.webp: 1 files, 0.02 MB
+  media/people/bryce_512.55b84aff.webp: 1 files, 0.05 MB
+  media/people/david_128.3c4b0f05.webp: 1 files, 0.00 MB
+  media/people/david_256.8714862f.webp: 1 files, 0.01 MB
+  media/people/david_512.39cf4231.webp: 1 files, 0.03 MB
+  media/people/elizabeth_128.5b66b5b5.webp: 1 files, 0.01 MB
+  media/people/elizabeth_256.31ff8a5b.webp: 1 files, 0.02 MB
+  media/people/elizabeth_512.544e510f.webp: 1 files, 0.06 MB
+  media/people/james_128.93923ec7.webp: 1 files, 0.01 MB
+  media/people/james_256.e5fa7d63.webp: 1 files, 0.01 MB
+  media/people/james_512.65e27d0d.webp: 1 files, 0.03 MB
+  media/people/jody_128.0d6d856a.webp: 1 files, 0.01 MB
+  media/people/jody_256.c36e4810.webp: 1 files, 0.02 MB
+  media/people/jody_512.4396816b.webp: 1 files, 0.04 MB
+  media/people/kate_128.a80874c0.webp: 1 files, 0.01 MB
+  media/people/kate_256.27937e85.webp: 1 files, 0.02 MB
+  media/people/kate_512.24d61fbe.webp: 1 files, 0.06 MB
+  media/people/leonard_128.7e898136.webp: 1 files, 0.00 MB
+  media/people/leonard_256.45b46aa2.webp: 1 files, 0.01 MB
+  media/people/leonard_512.4da17cfc.webp: 1 files, 0.03 MB
+  media/people/martha_128.ff0d5745.webp: 1 files, 0.01 MB
+  media/people/martha_256.577fa73b.webp: 1 files, 0.01 MB
+  media/people/martha_512.50ef2cdf.webp: 1 files, 0.04 MB
+  media/people/megan_128.604d5860.webp: 1 files, 0.01 MB
+  media/people/megan_256.6d0263b5.webp: 1 files, 0.01 MB
+  media/people/megan_512.2fe97fbf.webp: 1 files, 0.04 MB
+  media/people/pete_128.703b3256.webp: 1 files, 0.01 MB
+  media/people/pete_256.4727dee7.webp: 1 files, 0.02 MB
+  media/people/pete_512.e30178a4.webp: 1 files, 0.06 MB
+  media/people/remy_128.656b3883.webp: 1 files, 0.00 MB
+  media/people/remy_256.bc804d84.webp: 1 files, 0.01 MB
+  media/people/remy_512.029254fc.webp: 1 files, 0.05 MB
+  media/people/sophie_128.09bcddcd.webp: 1 files, 0.01 MB
+  media/people/sophie_256.205de36a.webp: 1 files, 0.02 MB
+  media/people/sophie_512.78520191.webp: 1 files, 0.06 MB
+  media/people/stig_128.1143636f.webp: 1 files, 0.01 MB
+  media/people/stig_256.67ae682d.webp: 1 files, 0.01 MB
+  media/people/stig_512.bbf70577.webp: 1 files, 0.04 MB
+  media/people/tim_128.e79b7778.webp: 1 files, 0.01 MB
+  media/people/tim_256.82f39c2e.webp: 1 files, 0.02 MB
+  media/people/tim_512.eab43459.webp: 1 files, 0.06 MB
+  media/scenery/jolene: 1 files, 0.00 MB
+  media/tex/animals: 20 files, 1.76 MB
+  media/tex/cabin: 2 files, 0.20 MB
+  media/tex/camp: 12 files, 2.77 MB
+  media/tex/cars: 13 files, 2.44 MB
+  media/tex/chars: 79 files, 45.13 MB
+  media/tex/crack: 2 files, 0.75 MB
+  media/tex/dust: 2 files, 0.16 MB
+  media/tex/floor: 3 files, 0.79 MB
+  media/tex/flowers: 21 files, 5.55 MB
+  media/tex/ground: 405 files, 150.88 MB
+  media/tex/house: 99 files, 10.67 MB
+  media/tex/ktx2: 636 files, 141.71 MB
+  media/tex/loads: 43 files, 2.47 MB
+  media/tex/models: 25 files, 2.58 MB
+  media/tex/panel: 1 files, 1.31 MB
+  media/tex/panelhw: 3 files, 0.08 MB
+  media/tex/pier: 317 files, 23.19 MB
+  media/tex/props: 204 files, 12.35 MB
+  media/tex/scenery: 35 files, 12.12 MB
+  media/tex/shots: 10 files, 2.25 MB
+  media/tex/signs: 17 files, 5.47 MB
+  media/tex/skin: 9 files, 0.87 MB
+  media/tex/totems: 6 files, 1.91 MB
+  media/tex/trees: 168 files, 41.72 MB
+  media/tex/vessel: 9 files, 0.67 MB
+  media/tex/walls: 23 files, 6.28 MB
+  media/tex/wood: 4 files, 0.15 MB
+  media/thumbs/arch_c172.webp: 1 files, 0.00 MB
+  media/thumbs/arch_camel.webp: 1 files, 0.00 MB
+  media/thumbs/arch_chinook.webp: 1 files, 0.00 MB
+  media/thumbs/arch_cub.webp: 1 files, 0.00 MB
+  media/thumbs/arch_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/arch_pushPull.webp: 1 files, 0.00 MB
+  media/thumbs/arch_skymaster.webp: 1 files, 0.00 MB
+  media/thumbs/arch_spitfire.webp: 1 files, 0.00 MB
+  media/thumbs/arch_stearman.webp: 1 files, 0.00 MB
+  media/thumbs/arch_tigermoth.webp: 1 files, 0.00 MB
+  media/thumbs/cand_B-ITES.webp: 1 files, 0.00 MB
+  media/thumbs/cand_Twin_busher_floats_4b.webp: 1 files, 0.00 MB
+  media/thumbs/cand_buggy_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_build_v7_ultralight_2026-09-05_floats.webp: 1 files, 0.00 MB
+  media/thumbs/cand_build_v8_pusher_2026-09-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_camel_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_carbon_cub_ss.webp: 1 files, 0.00 MB
+  media/thumbs/cand_cub_chord160.webp: 1 files, 0.00 MB
+  media/thumbs/cand_dc3_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_electric_trainer.webp: 1 files, 0.00 MB
+  media/thumbs/cand_flydiy-build_4_.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ls4_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_mosquito.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pa18_floats_chord160.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pawnee_1_.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pc6_drafting_2026-11-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pc6_floats_2026-11-13.webp: 1 files, 0.00 MB
+  media/thumbs/cand_roadster_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ruckus_2026-11-09.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ruckus_std_2026-11-09.webp: 1 files, 0.00 MB
+  media/thumbs/cand_stearman_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_stol_cub_showcase.webp: 1 files, 0.00 MB
+  media/thumbs/cand_superpetrel_V4_2.webp: 1 files, 0.00 MB
+  media/thumbs/cand_tigermoth_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ugly_bi.webp: 1 files, 0.00 MB
+  media/thumbs/design_c172f.webp: 1 files, 0.00 MB
+  media/thumbs/design_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/design_twinf.webp: 1 files, 0.00 MB
+  media/thumbs/index.json: 1 files, 0.00 MB
+  media/thumbs/list_1.webp: 1 files, 0.00 MB
+  media/thumbs/list_102.webp: 1 files, 0.00 MB
+  media/thumbs/list_103.webp: 1 files, 0.00 MB
+  media/thumbs/list_104.webp: 1 files, 0.00 MB
+  media/thumbs/list_105.webp: 1 files, 0.00 MB
+  media/thumbs/list_106.webp: 1 files, 0.00 MB
+  media/thumbs/list_107.webp: 1 files, 0.00 MB
+  media/thumbs/list_108.webp: 1 files, 0.00 MB
+  media/thumbs/list_109.webp: 1 files, 0.00 MB
+  media/thumbs/list_110.webp: 1 files, 0.00 MB
+  media/thumbs/list_111.webp: 1 files, 0.00 MB
+  media/thumbs/list_113.webp: 1 files, 0.00 MB
+  media/thumbs/list_25.webp: 1 files, 0.00 MB
+  media/thumbs/list_26.webp: 1 files, 0.00 MB
+  media/thumbs/list_38.webp: 1 files, 0.00 MB
+  media/thumbs/list_39.webp: 1 files, 0.00 MB
+  media/thumbs/list_41.webp: 1 files, 0.00 MB
+  media/thumbs/list_47.webp: 1 files, 0.00 MB
+  media/thumbs/list_48.webp: 1 files, 0.00 MB
+  media/thumbs/list_49.webp: 1 files, 0.00 MB
+  media/thumbs/list_5.webp: 1 files, 0.00 MB
+  media/thumbs/list_50.webp: 1 files, 0.00 MB
+  media/thumbs/list_53.webp: 1 files, 0.00 MB
+  media/thumbs/list_54.webp: 1 files, 0.00 MB
+  media/thumbs/list_61.webp: 1 files, 0.00 MB
+  media/thumbs/list_7.webp: 1 files, 0.00 MB
+  media/thumbs/list_8.webp: 1 files, 0.00 MB
+  media/thumbs/list_85.webp: 1 files, 0.00 MB
+  media/thumbs/list_90.webp: 1 files, 0.00 MB
+  media/thumbs/stock_cessna-172.webp: 1 files, 0.00 MB
+  media/thumbs/stock_chinook.webp: 1 files, 0.00 MB
+  media/thumbs/stock_jodel-D112.webp: 1 files, 0.00 MB
+  media/thumbs/stock_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/stock_piper-cub.webp: 1 files, 0.00 MB
+  media/thumbs/stock_sailplane.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_mountain_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_retro_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utv_2026-11.webp: 1 files, 0.00 MB
+  media/townkit/townkit_2e8c3968b3e6.bin: 1 files, 4.72 MB
+  media/townkit/townkit_jolene_7eb989fc6c07.bin: 1 files, 0.02 MB
+  media/world/jolene: 938 files, 159.83 MB
+  4872 references from 112 manifests, 4872 files in media/ · index.html 20.88 MiB, 7.04 MiB gzipped (budget 7.5), +9.5 KB over 7ae02843 (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 21892339 B (21379.2 KB, 7206.0 KB gzipped) · the career core career_core.67203272.js 687.4 KB (218.3 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed
+GATE MEDIA: PASS
+=== HONESTY ===
+STAND: 24 placements (2 builds x every Jolene stand, HOME walked to HD 20 and 26): the lowest contact within 0.0 cm of 1 cm clear, settle <= 6.3 cm (the sag); the pre-G700 walked placement caught 4/4; TAS at rest in calm stock 0.00, cessnaMetal 0.00 km/h
+WIRING: applyRoute reads the walked stand's ground and seats the wheels
+GARAGE: the overflow bar counts only rows it would show (pools: materials, decals; retired: dims box)
+91 checks, 0 failed
+GATE HONESTY: PASS
+=== MUDLADDER ===
+A. the rungs
+  ok   dirt (weather): dry dirt / firm mud / soft mud, the ruts x 0.85 / 1 / 1.3 (6 0 0.85 | 11 1 1 | 12 2 1.3)
+  ok   grass (weather): dry / wet (0 / 13)
+  ok   sand (weather): dry / wet (firmer: its ruts x 0.9) (7 0 1 | 14 1 0.9)
+  ok   the dirt climbs the ladder as the soil wets, never back
+  ok   the darkening at saturation: sand <= 10 %, grass <= 12 %, dirt <= 30 %
+  ok   a fixed code is itself, whatever the soil
+  ok   the rows: wet grass and wet sand; a weather code unresolved reads its dry rung
+  ok   wet grass brakes worse than dry, wet sand rolls easier than dry
+B. the island
+  ok   the New Community Runway and the Hiking Strip (the showcase) are dirt (weather) (dirtwx, dirtwx)
+  ok   the Old Community Runway is gravel (the user's AFB (30)) (gravel)
+  ok   world.setGround holds both on dirt / firm mud / soft mud; every other strip as it was (dry 6/6, firm 11/11, soft 12/12)
+  ok   the grass and sand (weather) strips stay on their rungs: nv_strip grasswx 0/13/13, w11 grasswx 0/13/13, w13 grasswx 0/13/13, w17 grasswx 0/0/0, w18 sandwx 7/14/14, w21 sandwx 7/14/14
+  ok   let go: the weather's (the sandbox day: dry)
+  ok   the plan has a storm day (2026-05-27)
+  ok   the storm day (2026-05-27) at 17:00: the New Community Runway is soft mud (surface 12, the dirt's water 0.90)
+  ok   the days after walk it back to dirt (within five) (+1d 6 (0.47), +2d 6 (0.09), +3d 6 (0.04), +4d 6 (0.01), +5d 6 (0.00), +6d 6 (0.00))
+       the walk: storm 17:00 12 (0.90), +1d 6 (0.47), +2d 6 (0.09), +3d 6 (0.04), +4d 6 (0.01), +5d 6 (0.00), +6d 6 (0.00)
+  ok   the pilot plans on the rung (world.surfaceNow: the weather code now, a fixed code itself)
+  ok   the pilot's three strip rows read the rung
+C. the wheels
+  ok   dirt (weather) on each rung rolls bit for bit as dirt / firm mud / soft mud
+       the Cub to 0.9 Vs: dirt 63 m, firm mud 65 m, soft mud 80 m
+  ok   dirt < firm mud < soft mud (soft at least 1.2 x dirt: soft ground costs 20-50 %) (63 m / 65 m / 80 m, x1.27)
+  ok   sand (weather) wet rolls as wet sand, shorter than dry sand (74 m dry / 64 m wet)
+  ok   grass (weather) wet brakes as wet grass, longer than dry (from 0.6 Vs to a stop) (10 m dry / 20 m wet)
+D. the bumps
+  ok   the ground on its box is the record's + (wear - 1) x the worn relief, exactly (soft 1.4e-14, dry 1.4e-14 m over 20370 points)
+  ok   the deepest trough: soft mud cuts it deeper, dry dirt firms it (worn 10.9 / 12.8 / 16.6 cm (dry / firm / soft))
+  ok   the ceiling holds the ground on every rung (300 rectangles a rung)
+  ok   off the box nothing moves
+  ok   sand (weather) on the same strip: wet, its worn relief x 0.9 (the trough fills a little) (1.32 mm where the relief is -1.3 cm)
+  ok   the field names its worn relief and the shader rows scale by it
+E. the colour
+  ok   the pavement names the rung's colour (groundWxMult, groundWxColor, setGroundWx)
+  ok   a soaked dirt strip is drawn - and throws - the mud's own colour (0.070 0.061 0.053 = mud 0.070 0.061 0.053)
+  ok   wet sand a shade darker, no more (<= 10 %) (10.0 %)
+  ok   firm mud drawn between the dirt and the mud (0.580 > 0.302 > 0.063)
+  ok   the projections take the strip's rung colour (app.js: world.wxAt -> PAVEMENT.groundWxColor -> the dust's setGround)
+  ok   a weather dirt strip on a mud rung throws mud
+  ok   the dust and the puddles read the world's soil (the override included)
+  ok   the drawn strip follows its rung (render_world: the row re-applied, a bumpy one re-draped)
+  ok   a weather look's pavement carries its code (PAVEMENT.resolve -> make's wx), a fixed one none (22 / 0)
+  ok   every pavement of a weather look is re-tinted on its rung - the strips by their owner (re-draped), the aprons, pads and roads by the tick
+F. the override reaches the worker
+  ok   setGround is replayed on the physics worker's world (as setDay)
+  ok   and handed at a flight's start
+  ok   a bad level lets go (the weather's)
+G. the world editor (A0 for the user, 16 Nov: every new world setting editable in the world rail)
+  ok   the ladder's 17 numbers, each with its range, the shipped ones inside it
+  ok   shipped: S 0.7 is firm mud
+  ok   world.setGroundLadder moves the rung (firm mud from 0.9: S 0.7 is dirt) and counts a version
+  ok   clamped: soft mud never under firm, an unknown key ignored, a value held to its range ({"mudFirm":0.9,"mudSoft":0.9,"darkSand":0.4})
+  ok   null: back to the shipped ladder
+  ok   the soft-mud ruts knob (1.3 -> 1.6) deepens the showcase's trough by 0.3 x its worn relief, at once (4.0 mm)
+  ok   the override's water is a knob ('soft' held at 0.7 instead: the strip is firm mud)
+  ok   the ladder reaches the physics worker: replayed, and handed at a flight's start
+  ok   the world rail's RUNWAYS carries a 'weather ladder' block, set through the world
+  ok   kept in THE LOOK (the delta against the shipped) and put back at boot / import
+  ok   exported (its changes and where they go) and reset
+  ok   the drawn strips and aprons re-apply when the numbers move (the version in their keys)
+  ok   the editor names a weather code (a wheels property on one no longer reads '?') and offers it
+  ok   a wet grass strip keeps its tufts (the cover's landBy takes GRASS_WET)
+  ok   the editor's save keeps the ladder on w7 and w8 (saved, composed, saved again) (dirtwx/20/0.4 dirtwx/20/0.6 | dirtwx/20/0.4 dirtwx/20/0.6)
+  ok   the scenery ship's manifest carries the ladder as a field patch on w7 and w8, with its why (moved from w6 with the user's AFB (30))
+  (58 s, 57 checks)
+GATE MUDLADDER: PASS
+=== CONTRACTS ===
+2677 checks
+GATE CONTRACTS: PASS
+=== HANGAR ===
+1492 checks
+GATE HANGAR: PASS
+
+──────── summary ────────
+CLOCK     PASS    15.7 s
+CLOUD     PASS  1423.1 s
+MEDIA     PASS     2.4 s
+HONESTY   PASS   109.9 s
+MUDLADDER PASS    58.7 s
+CONTRACTS PASS    48.8 s
+HANGAR    PASS     1.8 s
+total           1660.4 s
+wall            1438.8 s  (jobs 3)
+
+BATTERY: PASS
+Terminated
+===== EXIT 0 2026-12-23T11:32:02Z

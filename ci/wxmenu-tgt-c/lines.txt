@@ -1,0 +1,4 @@
+node tools/run_gates.js --no-build --verbose --jobs=3 --only=CLOUD,CLOCK,CONTRACTS,HANGAR,HONESTY,MEDIA,MUDLADDER
+node tools/run_gates.js --no-build --verbose --jobs=3 --only=NIGHTVISIBILITY,RAIN,SIMWORKER,SOILWET,WEATHERPLAN,WXMENU,CLIMATE
+node tools/run_gates.js --no-build --verbose --jobs=3 --only=DAY,FOG,FMIST,ATMO,VIEW,UISMOKE,UISMOKE-PHONE
+node tools/run_gates.js --no-build --verbose --jobs=3 --only=UISMOKE-PHONEFLY,UNIFY,PILOT,PILOTCANFLY,TAKEOFF,LINEUP,FLIGHTSCRIPT
