@@ -1,5 +1,6 @@
-heads-3 RUNNING - lines done: A1 A2 A3 B2
+heads-3 DONE - lines done: A1 A2 A3 B2 B3
 built files of A in built/ (build line: tools/flight_core.js (5258.7 KB), index.html (21347.8 KB), dev.html (153.6 KB), career_core.cc222f96.js (687.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build eed40a953a02 (496 named inputs), 2417 ms)
+A (with the plates) vs B (without): every gate run on both sides has the same verdict(s), and the FAIL rows of ENGCONFIG, DESIGNCHECK, JOINPARITY and ARCHETYPES are the same, word for word. The two ENGHEADS gates run on A only (as sent): both PASS. No crash, kill or timeout row in any line's log.
 
 summary: gate | A 5f5348da0 | B 5a71de4a3 (from each gate's own GATE line, every shard's)
   ENGHEADS | PASS | (not on B, as sent)
@@ -32,7 +33,7 @@ summary: gate | A 5f5348da0 | B 5a71de4a3 (from each gate's own GATE line, every
   BUILT | PASS | PASS
   COMMITHYGIENE | PASS | PASS
   ASSETS | PASS | PASS
-  ARCHETYPES | PASS;FAIL (2) FAIL (3);FAIL (1) | (running)
+  ARCHETYPES | PASS;FAIL (2) FAIL (3);FAIL (1) | PASS;FAIL (2) FAIL (3);FAIL (1)
 
 FAIL rows, word for word (for each gate whose own GATE line on that side says FAIL). Note: ENGHEADS on A prints 12 rows starting 'FAIL selftest ...' - its self-test's deliberately broken copies; its GATE line is 'GATE ENGHEADS: PASS'; they are in A1.log.
 -- ENGCONFIG on A:
@@ -70,3 +71,12 @@ FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.
   FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
   FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
   FAIL   LS4-alike: the circuit completes — capsized
+-- ARCHETYPES on B:
+  FAIL   Twin bush hauler: the circuit completes — capsized
+  FAIL   Twin bush hauler: full stop inside 700 s — FLARE at 700 s
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  FAIL   LS4-alike: the circuit completes — capsized
+
+HEADS3 DONE - counts (one per gate per side): 8 FAIL , 52 PASS , 
