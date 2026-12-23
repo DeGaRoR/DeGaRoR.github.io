@@ -1,0 +1,10 @@
+job: deform-glidercut (runner: WORKER-4 HELPER 8)
+ref used: 6922a4208e3827d8725cea8611c29c849e6c1fc2 (rev-parse 6922a4208e3827d8725cea8611c29c849e6c1fc2; contains ad589128a: merge-base --is-ancestor yes)
+build (repo root) node flyDiy/tools/build.js: 2026-12-23T20:47:30Z -> 2026-12-23T20:47:32Z exit 0 (not committed)
+cuts (cwd = worktree root):
+archae_r0 | (repo root) node flyDiy/tools/size_cards.js --cut=builds/archaeopteryx_2026-11-10.json --out=ci/deform-glidercut/out/sizing_archae_r0.json | exit 0 | 2026-12-23T20:47:40Z | 2026-12-23T20:51:30Z
+archae_r1 | (repo root) node flyDiy/tools/size_cards.js --cut=builds/archaeopteryx_2026-11-10.json --rule=tailRootFrame=1 --out=ci/deform-glidercut/out/sizing_archae_r1.json | exit 0 | 2026-12-23T20:47:40Z | 2026-12-23T20:51:30Z
+ls4_r1 | (repo root) node flyDiy/tools/size_cards.js --cut=builds/candidates/ls4_2026-11.json --rule=tailRootFrame=1 --out=ci/deform-glidercut/out/sizing_ls4_r1.json | exit 0 | 2026-12-23T20:51:30Z | 2026-12-23T20:55:04Z
+ls4_r0 | (repo root) node flyDiy/tools/size_cards.js --cut=builds/candidates/ls4_2026-11.json --out=ci/deform-glidercut/out/sizing_ls4_r0.json | exit 0 | 2026-12-23T20:51:30Z | 2026-12-23T20:55:17Z
+alone on the machine; nproc 4, node v22.24.0
+old set: out/old/ad589128a/ (ref ad589128a18ad2c31f87ae8f4c3f3e9f7833b49d, 20:38Z-20:46Z)

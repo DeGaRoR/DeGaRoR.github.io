@@ -1,0 +1,4 @@
+archae_r0 | (repo root) node flyDiy/tools/size_cards.js --cut=builds/archaeopteryx_2026-11-10.json --out=ci/deform-glidercut/out/sizing_archae_r0.json | exit 0 | 2026-12-23T20:47:40Z | 2026-12-23T20:51:30Z
+archae_r1 | (repo root) node flyDiy/tools/size_cards.js --cut=builds/archaeopteryx_2026-11-10.json --rule=tailRootFrame=1 --out=ci/deform-glidercut/out/sizing_archae_r1.json | exit 0 | 2026-12-23T20:47:40Z | 2026-12-23T20:51:30Z
+ls4_r1 | (repo root) node flyDiy/tools/size_cards.js --cut=builds/candidates/ls4_2026-11.json --rule=tailRootFrame=1 --out=ci/deform-glidercut/out/sizing_ls4_r1.json | exit 0 | 2026-12-23T20:51:30Z | 2026-12-23T20:55:04Z
+ls4_r0 | (repo root) node flyDiy/tools/size_cards.js --cut=builds/candidates/ls4_2026-11.json --out=ci/deform-glidercut/out/sizing_ls4_r0.json | exit 0 | 2026-12-23T20:51:30Z | 2026-12-23T20:55:17Z

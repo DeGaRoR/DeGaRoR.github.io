@@ -1,0 +1,9 @@
+DONE deform-glidercut: four cuts on 6922a4208e3827d8725cea8611c29c849e6c1fc2, exits archae_r0 0, archae_r1 0, ls4_r0 0, ls4_r1 0
+archae_r0 (ref 6922a4208e, rule none): members 52; kg.total 1.74 (kg {"fittings": 0.01, "tail": 0.05, "wing": 0, "fuselage": 1.69, "total": 1.74}); short 6; empty 81.21 -> 82.95; nodeMassCG.x 1.3228 -> 1.3198 (m 166.21 -> 167.95); rounds 5; rating normal; s 222.58
+archae_r1 (ref 6922a4208e, rule tailRootFrame=1): members 58; kg.total 1.73 (kg {"fittings": 0.01, "tail": 0.04, "wing": 0.01, "fuselage": 1.67, "total": 1.73}); short 1; empty 81.26 -> 82.99; nodeMassCG.x 1.3238 -> 1.3205 (m 166.26 -> 167.99); rounds 5; rating normal; s 223.224
+ls4_r0 (ref 6922a4208e, rule none): members 42; kg.total 3.22 (kg {"fittings": 0.55, "tail": 0.15, "wing": 2.52, "fuselage": 0, "total": 3.22}); short 6; empty 255.66 -> 258.88; nodeMassCG.x 1.6765 -> 1.6807 (m 505.66 -> 508.88); rounds 5; rating sailplane; s 215.05
+ls4_r1 (ref 6922a4208e, rule tailRootFrame=1): members 41; kg.total 2.52 (kg {"fittings": 0.34, "tail": 0.18, "wing": 2, "fuselage": 0, "total": 2.52}); short 7; empty 255.77 -> 258.29; nodeMassCG.x 1.6769 -> 1.6799 (m 505.77 -> 508.29); rounds 5; rating sailplane; s 201.516
+
+Values come from each out/sizing_<name>.report.json. The CG is the report's nodeMassCG.x, before -> after; "empty" is the report's two-value field [before, after]. Nothing was computed here.
+Commands, from the worktree root (the card paths resolved from there, so nothing ran from flyDiy/): see steps.txt. The two archaeopteryx cuts ran together, then the two LS4 cuts together.
+Ref history: the first full set ran on ad589128a (all exit 0) and is kept in out/old/ad589128a/; the owner then moved the job to 6922a4208e (GEN_SIZE_V 2), and all four were redone there.

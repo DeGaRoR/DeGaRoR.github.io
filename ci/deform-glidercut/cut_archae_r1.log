@@ -1,0 +1,48 @@
+RULE tailRootFrame = 1
+round 0/5 under 56 39 s
+round 1/5 under 30 75 s
+round 2/5 under 22 112 s
+round 3/5 under 15 149 s
+round 4/5 under 8 184 s
+round 5/5 under 1 221 s
+{
+ "card": "builds/archaeopteryx_2026-11-10.json",
+ "of": "afb6de11",
+ "rating": "normal",
+ "members": 58,
+ "short": 1,
+ "under": [
+  [
+   "HR-HB",
+   "tail",
+   1.03,
+   "elevUpD"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 0.01,
+  "tail": 0.04,
+  "wing": 0.01,
+  "fuselage": 1.67,
+  "total": 1.73
+ },
+ "empty": [
+  81.26,
+  82.99
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 166.26,
+   "x": 1.3238,
+   "z": 0.3032
+  },
+  "after": {
+   "m": 167.99,
+   "x": 1.3205,
+   "z": 0.3056
+  }
+ },
+ "s": 223.224
+}
+EXIT=0 START=2026-12-23T20:47:40Z END=2026-12-23T20:51:30Z CWD=/tmp/claude-0/s/234689479037/scratchpad/gc

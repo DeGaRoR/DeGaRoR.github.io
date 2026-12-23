@@ -1,0 +1,77 @@
+round 0/5 under 50 42 s
+round 1/5 under 26 76 s
+round 2/5 under 17 111 s
+round 3/5 under 13 147 s
+round 4/5 under 8 183 s
+round 5/5 under 6 219 s
+{
+ "card": "builds/archaeopteryx_2026-11-10.json",
+ "of": "f076dd8f",
+ "rating": "normal",
+ "members": 52,
+ "short": 6,
+ "under": [
+  [
+   "HB-HF",
+   "tail",
+   1.05,
+   "elevUpD"
+  ],
+  [
+   "HB-HB",
+   "tail",
+   1.04,
+   "elevUpD"
+  ],
+  [
+   "HR-HR",
+   "tail",
+   1.03,
+   "elevDownD"
+  ],
+  [
+   "HR-HF",
+   "tail",
+   1.02,
+   "elevDownD"
+  ],
+  [
+   "HR-HF",
+   "tail",
+   1.02,
+   "elevDownD"
+  ],
+  [
+   "HB-HF",
+   "tail",
+   1.02,
+   "elevUpD"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 0.01,
+  "tail": 0.05,
+  "wing": 0,
+  "fuselage": 1.69,
+  "total": 1.74
+ },
+ "empty": [
+  81.21,
+  82.95
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 166.21,
+   "x": 1.3228,
+   "z": 0.3029
+  },
+  "after": {
+   "m": 167.95,
+   "x": 1.3198,
+   "z": 0.3054
+  }
+ },
+ "s": 220.512
+}
+EXIT=0 START=2026-12-23T20:38:19Z END=2026-12-23T20:42:07Z CWD=/tmp/claude-0/s/234689479037/scratchpad/gc

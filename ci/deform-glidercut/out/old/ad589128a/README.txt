@@ -1,0 +1,1 @@
+These four cuts ran on ad589128a18ad2c31f87ae8f4c3f3e9f7833b49d (all exit 0). The owner superseded that ref by 6922a4208e (the GEN_SIZE_V 2 signature fix) while they ran, so they are kept here as old; the current cuts are in out/.

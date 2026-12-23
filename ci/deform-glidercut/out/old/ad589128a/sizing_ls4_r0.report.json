@@ -1,0 +1,70 @@
+{
+ "card": "builds/candidates/ls4_2026-11.json",
+ "of": "ee9d2ebe",
+ "rating": "sailplane",
+ "members": 42,
+ "short": 6,
+ "under": [
+  [
+   "VF-S6TL",
+   "fittings",
+   1.04,
+   "flown"
+  ],
+  [
+   "VF-S6TR",
+   "fittings",
+   1.04,
+   "flown"
+  ],
+  [
+   "WF-WF",
+   "wing",
+   1.02,
+   "bench"
+  ],
+  [
+   "HTL-S6TL",
+   "fittings",
+   1.02,
+   "flownRud"
+  ],
+  [
+   "HTR-S6TR",
+   "fittings",
+   1.02,
+   "flownRud"
+  ],
+  [
+   "WR-WR",
+   "wing",
+   1.02,
+   "bench"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 0.55,
+  "tail": 0.15,
+  "wing": 2.52,
+  "fuselage": 0,
+  "total": 3.22
+ },
+ "empty": [
+  255.66,
+  258.88
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 505.66,
+   "x": 1.6765,
+   "z": 0.4431
+  },
+  "after": {
+   "m": 508.88,
+   "x": 1.6807,
+   "z": 0.4438
+  }
+ },
+ "s": 211.869
+}

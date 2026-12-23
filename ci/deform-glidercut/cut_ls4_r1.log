@@ -1,0 +1,84 @@
+RULE tailRootFrame = 1
+round 0/5 under 34 32 s
+round 1/5 under 25 64 s
+round 2/5 under 23 100 s
+round 3/5 under 11 132 s
+round 4/5 under 7 168 s
+round 5/5 under 7 201 s
+{
+ "card": "builds/candidates/ls4_2026-11.json",
+ "of": "49fc3d25",
+ "rating": "sailplane",
+ "members": 41,
+ "short": 7,
+ "under": [
+  [
+   "HR-HR",
+   "tail",
+   1.03,
+   "elevUpD"
+  ],
+  [
+   "VF-S6BL",
+   "fittings",
+   1.02,
+   "elevUpDuL"
+  ],
+  [
+   "VF-S6BR",
+   "fittings",
+   1.02,
+   "elevUpDuL"
+  ],
+  [
+   "WF-WF",
+   "wing",
+   1.02,
+   "bench"
+  ],
+  [
+   "WR-WR",
+   "wing",
+   1.02,
+   "bench"
+  ],
+  [
+   "WB-WB",
+   "wing",
+   1.02,
+   "bench"
+  ],
+  [
+   "HR-HB",
+   "tail",
+   1.02,
+   "elevUpD"
+  ]
+ ],
+ "rounds": 5,
+ "kg": {
+  "fittings": 0.34,
+  "tail": 0.18,
+  "wing": 2,
+  "fuselage": 0,
+  "total": 2.52
+ },
+ "empty": [
+  255.77,
+  258.29
+ ],
+ "nodeMassCG": {
+  "before": {
+   "m": 505.77,
+   "x": 1.6769,
+   "z": 0.4432
+  },
+  "after": {
+   "m": 508.29,
+   "x": 1.6799,
+   "z": 0.4437
+  }
+ },
+ "s": 201.516
+}
+EXIT=0 START=2026-12-23T20:51:30Z END=2026-12-23T20:55:04Z CWD=/tmp/claude-0/s/234689479037/scratchpad/gc
