@@ -3,3 +3,7 @@ ref 3ff81d39c46cffc12f324f767f97015b037fc2ca (claude/garage-ws563) [build]
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-23T17:15:42Z
 NOTE: All 50 gates exist on both commits and are node (no browser, no timing): nothing skipped. Master side = 30bc6dbc9c454b9a806e1f44de43fb22984d394e as named by the sender (origin/master was at dfbb58b97), in its own checkout /workspace/wt-ws563-c-master with its own build (never committed).
+S1-fetch: 2026-12-23T17:15:49Z -> 2026-12-23T17:17:26Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 3ff81d39c46cffc12f324f767f97015b037fc2ca && (git worktree remove --force /workspace/wt-ws563-c 2>/dev/null; git worktree add -q --detach /workspace/wt-ws563-c 3ff81d39c46cffc12f324f767f97015b037fc2ca)
+S2-head: 2026-12-23T17:17:26Z -> 2026-12-23T17:17:26Z exit 0: test "$(git rev-parse HEAD)" = "3ff81d39c46cffc12f324f767f97015b037fc2ca" && echo "HEAD 3ff81d39c46cffc12f324f767f97015b037fc2ca, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 3ff81d39c46cffc12f324f767f97015b037fc2ca, checked
+S3-build: 2026-12-23T17:17:26Z -> 2026-12-23T17:17:30Z exit 0: node flyDiy/tools/build.js
