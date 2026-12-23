@@ -36,6 +36,8 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
 ##### L17 exit 0 (22:57:01)
 ##### L18 (8dec759d6): cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER (22:57:06)
 ##### L18 exit 1 (23:41:03)
+##### L19 (8dec759d6): cd flyDiy && for n in 41 104 50 105 26; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 5 of 42; a row per aeroplane in summary.txt (23:41:09)
+##### L19 exit 0 (00:21:00)
 
 == one row per gate (own GATE line):
   CUTFOLD          | PASS
@@ -121,6 +123,11 @@ reds-full8d-3 (* A0 REDS: the fresh full count of master A0 asked for, 22 Dec). 
   TREESHEETS       | PASS
   OPENORDER        | FAIL (9)
   DERIVED (a part of the 42 aeroplanes, a process each) - a row per aeroplane:
+  list:41 Super Petrel LS: ok
+  list:104 Lazair: ok
+  list:50 Cessna 172: ok
+  list:105 Mini-Max: ok
+  list:26 Client Cub: ok
 
 == every FAIL row, word for word:
 --- DESIGNSIM: FAIL
