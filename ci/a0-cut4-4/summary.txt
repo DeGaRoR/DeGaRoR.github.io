@@ -1,4 +1,4 @@
-RUNNING (not done)  so far: PASS 98 / FAIL 11 / NO VERDICT 0 / SKIPPED-BROWSER 3 / SKIPPED-TIMING 1
+RUNNING (not done)  so far: PASS 98 / FAIL 12 / NO VERDICT 0 / SKIPPED-BROWSER 3 / SKIPPED-TIMING 1
 JOB a0-cut4-4 on 4320f7a86ee187261baa56f78bc0d87eb6ba392f (HEAD checked), runner WORKER-7e. Withheld: PHONETAP, PRECISE, DMGGLASS, SOFTGPU, IMPSHARE (SKIPPED-BROWSER), BENCHTIME (SKIPPED-TIMING). Commands as run: each "## line" header below.
 
 ## line 1: git fetch -q --depth 1 origin master:refs/remotes/origin/master   # RUNNER: --depth 1 (this worktree is a depth-1 fetch of the SHA; a plain fetch of master would pull its whole history, 6+ GB)
@@ -161,7 +161,13 @@ APSMOOTH FAIL  [GATE APSMOOTH: FAIL]
       FAIL rufus level        HOME,w3: NOT completed, h rms null m (peak 0), hands da/dr/de 0/0/0 /min, touch -, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 0 m (<= 10)
       FAIL mosquito level     HOME,w3: completed, h rms 25.34 m (peak 111.51), hands da/dr/de 73.03/17.62/11.08 /min, touch 1.35 Vs, go-arounds 0 | before the capture 5.62 s (worst 12.38 m; closing judged), past the plan 2.73 m (<= 10), 12.68 s never captured (judged)
 ## line 16: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES
-ARCHETYPES (running / not printed yet)
+ARCHETYPES FAIL  shards: 0/4 PASS, 1/4 PASS, 2/4 FAIL, 3/4 FAIL
+  --- shard 2/4 FAIL:
+      FAIL   Caravan-alike: the circuit completes — null
+      FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+      FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  --- shard 3/4 FAIL:
+      FAIL   LS4-alike: the circuit completes — capsized
 ## line 17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
    (not run yet)
 ## line 18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
@@ -182,4 +188,4 @@ ARCHETYPES (running / not printed yet)
    (not run yet)
 
 REDS FULL 6 DONE
-COUNTS: 98 PASS / 11 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 1 SKIPPED-TIMING
+COUNTS: 98 PASS / 12 FAIL / 0 NO VERDICT / 3 SKIPPED-BROWSER / 1 SKIPPED-TIMING
