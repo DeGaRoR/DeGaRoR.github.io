@@ -1,0 +1,321 @@
+[run_gates] 0/15 jobs done · running APSIMTIME 30 s, NINESTRIPS/0 30 s
+[run_gates] 0/15 jobs done · running APSIMTIME 60 s, NINESTRIPS/0 60 s
+[run_gates] 0/15 jobs done · running APSIMTIME 90 s, NINESTRIPS/0 90 s
+[run_gates] 0/15 jobs done · running APSIMTIME 120 s, NINESTRIPS/0 120 s
+[run_gates] 0/15 jobs done · running APSIMTIME 150 s, NINESTRIPS/0 150 s
+[run_gates] 0/15 jobs done · running APSIMTIME 180 s, NINESTRIPS/0 180 s
+[run_gates] 0/15 jobs done · running APSIMTIME 210 s, NINESTRIPS/0 210 s
+[run_gates] 0/15 jobs done · running APSIMTIME 240 s, NINESTRIPS/0 240 s
+[run_gates] 1/15 jobs done · running NINESTRIPS/0 270 s, NINESTRIPS/1 14 s
+[run_gates] 1/15 jobs done · running NINESTRIPS/0 300 s, NINESTRIPS/1 44 s
+[run_gates] 1/15 jobs done · running NINESTRIPS/0 330 s, NINESTRIPS/1 74 s
+[run_gates] 1/15 jobs done · running NINESTRIPS/0 360 s, NINESTRIPS/1 104 s
+[run_gates] 1/15 jobs done · running NINESTRIPS/0 390 s, NINESTRIPS/1 134 s
+[run_gates] 1/15 jobs done · running NINESTRIPS/0 420 s, NINESTRIPS/1 164 s
+[run_gates] 1/15 jobs done · running NINESTRIPS/0 450 s, NINESTRIPS/1 195 s
+[run_gates] 1/15 jobs done · running NINESTRIPS/0 480 s, NINESTRIPS/1 225 s
+[run_gates] 1/15 jobs done · running NINESTRIPS/0 510 s, NINESTRIPS/1 255 s
+[run_gates] 1/15 jobs done · running NINESTRIPS/0 540 s, NINESTRIPS/1 285 s
+[run_gates] 1/15 jobs done · running NINESTRIPS/0 570 s, NINESTRIPS/1 315 s
+[run_gates] 1/15 jobs done · running NINESTRIPS/0 601 s, NINESTRIPS/1 345 s
+[run_gates] 1/15 jobs done · running NINESTRIPS/0 631 s, NINESTRIPS/1 375 s
+[run_gates] 1/15 jobs done · running NINESTRIPS/0 661 s, NINESTRIPS/1 405 s
+[run_gates] 1/15 jobs done · running NINESTRIPS/0 691 s, NINESTRIPS/1 435 s
+[run_gates] 1/15 jobs done · running NINESTRIPS/0 721 s, NINESTRIPS/1 465 s
+[run_gates] 2/15 jobs done · running NINESTRIPS/1 495 s, NINESTRIPS/2 23 s
+[run_gates] 3/15 jobs done · running NINESTRIPS/2 53 s, NINESTRIPS/3 19 s
+[run_gates] 3/15 jobs done · running NINESTRIPS/2 83 s, NINESTRIPS/3 49 s
+[run_gates] 3/15 jobs done · running NINESTRIPS/2 113 s, NINESTRIPS/3 79 s
+[run_gates] 3/15 jobs done · running NINESTRIPS/2 143 s, NINESTRIPS/3 109 s
+[run_gates] 3/15 jobs done · running NINESTRIPS/2 173 s, NINESTRIPS/3 139 s
+[run_gates] 3/15 jobs done · running NINESTRIPS/2 203 s, NINESTRIPS/3 169 s
+[run_gates] 3/15 jobs done · running NINESTRIPS/2 233 s, NINESTRIPS/3 199 s
+[run_gates] 3/15 jobs done · running NINESTRIPS/2 263 s, NINESTRIPS/3 229 s
+[run_gates] 3/15 jobs done · running NINESTRIPS/2 293 s, NINESTRIPS/3 259 s
+[run_gates] 3/15 jobs done · running NINESTRIPS/2 323 s, NINESTRIPS/3 289 s
+[run_gates] 3/15 jobs done · running NINESTRIPS/2 353 s, NINESTRIPS/3 319 s
+[run_gates] 3/15 jobs done · running NINESTRIPS/2 384 s, NINESTRIPS/3 349 s
+[run_gates] 3/15 jobs done · running NINESTRIPS/2 414 s, NINESTRIPS/3 380 s
+[run_gates] 3/15 jobs done · running NINESTRIPS/2 444 s, NINESTRIPS/3 410 s
+[run_gates] 3/15 jobs done · running NINESTRIPS/2 474 s, NINESTRIPS/3 440 s
+[run_gates] 3/15 jobs done · running NINESTRIPS/2 504 s, NINESTRIPS/3 470 s
+[run_gates] 3/15 jobs done · running NINESTRIPS/2 534 s, NINESTRIPS/3 500 s
+[run_gates] 3/15 jobs done · running NINESTRIPS/2 564 s, NINESTRIPS/3 530 s
+[run_gates] 4/15 jobs done · running NINESTRIPS/2 594 s, NINESTRIPS/4 10 s
+[run_gates] 4/15 jobs done · running NINESTRIPS/2 624 s, NINESTRIPS/4 40 s
+[run_gates] 4/15 jobs done · running NINESTRIPS/2 654 s, NINESTRIPS/4 70 s
+[run_gates] 4/15 jobs done · running NINESTRIPS/2 684 s, NINESTRIPS/4 100 s
+[run_gates] 4/15 jobs done · running NINESTRIPS/2 714 s, NINESTRIPS/4 130 s
+[run_gates] 4/15 jobs done · running NINESTRIPS/2 744 s, NINESTRIPS/4 160 s
+[run_gates] 5/15 jobs done · running NINESTRIPS/4 190 s, NINESTRIPS/5 9 s
+[run_gates] 5/15 jobs done · running NINESTRIPS/4 220 s, NINESTRIPS/5 39 s
+[run_gates] 5/15 jobs done · running NINESTRIPS/4 250 s, NINESTRIPS/5 69 s
+[run_gates] 5/15 jobs done · running NINESTRIPS/4 280 s, NINESTRIPS/5 99 s
+[run_gates] 5/15 jobs done · running NINESTRIPS/4 310 s, NINESTRIPS/5 129 s
+[run_gates] 5/15 jobs done · running NINESTRIPS/4 340 s, NINESTRIPS/5 159 s
+[run_gates] 5/15 jobs done · running NINESTRIPS/4 370 s, NINESTRIPS/5 189 s
+[run_gates] 5/15 jobs done · running NINESTRIPS/4 400 s, NINESTRIPS/5 219 s
+[run_gates] 5/15 jobs done · running NINESTRIPS/4 430 s, NINESTRIPS/5 249 s
+[run_gates] 5/15 jobs done · running NINESTRIPS/4 460 s, NINESTRIPS/5 279 s
+[run_gates] 5/15 jobs done · running NINESTRIPS/4 490 s, NINESTRIPS/5 309 s
+[run_gates] 5/15 jobs done · running NINESTRIPS/4 520 s, NINESTRIPS/5 339 s
+[run_gates] 5/15 jobs done · running NINESTRIPS/4 550 s, NINESTRIPS/5 369 s
+[run_gates] 5/15 jobs done · running NINESTRIPS/4 580 s, NINESTRIPS/5 399 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 3 s, NINESTRIPS/7 3 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 33 s, NINESTRIPS/7 33 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 63 s, NINESTRIPS/7 63 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 93 s, NINESTRIPS/7 93 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 123 s, NINESTRIPS/7 123 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 153 s, NINESTRIPS/7 153 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 183 s, NINESTRIPS/7 183 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 213 s, NINESTRIPS/7 213 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 243 s, NINESTRIPS/7 243 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 273 s, NINESTRIPS/7 273 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 303 s, NINESTRIPS/7 303 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 333 s, NINESTRIPS/7 333 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 363 s, NINESTRIPS/7 363 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 393 s, NINESTRIPS/7 393 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 423 s, NINESTRIPS/7 423 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 453 s, NINESTRIPS/7 453 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 483 s, NINESTRIPS/7 483 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 513 s, NINESTRIPS/7 513 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 544 s, NINESTRIPS/7 543 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 574 s, NINESTRIPS/7 573 s
+[run_gates] 7/15 jobs done · running NINESTRIPS/6 604 s, NINESTRIPS/7 603 s
+[run_gates] 8/15 jobs done · running NINESTRIPS/7 633 s, NINESTRIPS/8 10 s
+[run_gates] 8/15 jobs done · running NINESTRIPS/7 663 s, NINESTRIPS/8 40 s
+[run_gates] 8/15 jobs done · running NINESTRIPS/7 693 s, NINESTRIPS/8 70 s
+[run_gates] 9/15 jobs done · running NINESTRIPS/8 100 s, NINESTRIPS/9 10 s
+[run_gates] 9/15 jobs done · running NINESTRIPS/8 131 s, NINESTRIPS/9 40 s
+[run_gates] 9/15 jobs done · running NINESTRIPS/8 161 s, NINESTRIPS/9 70 s
+[run_gates] 9/15 jobs done · running NINESTRIPS/8 191 s, NINESTRIPS/9 100 s
+[run_gates] 9/15 jobs done · running NINESTRIPS/8 221 s, NINESTRIPS/9 130 s
+[run_gates] 9/15 jobs done · running NINESTRIPS/8 251 s, NINESTRIPS/9 160 s
+[run_gates] 9/15 jobs done · running NINESTRIPS/8 281 s, NINESTRIPS/9 190 s
+[run_gates] 9/15 jobs done · running NINESTRIPS/8 311 s, NINESTRIPS/9 220 s
+[run_gates] 9/15 jobs done · running NINESTRIPS/8 341 s, NINESTRIPS/9 250 s
+[run_gates] 9/15 jobs done · running NINESTRIPS/8 371 s, NINESTRIPS/9 280 s
+[run_gates] 9/15 jobs done · running NINESTRIPS/8 401 s, NINESTRIPS/9 310 s
+[run_gates] 9/15 jobs done · running NINESTRIPS/8 431 s, NINESTRIPS/9 340 s
+[run_gates] 9/15 jobs done · running NINESTRIPS/8 461 s, NINESTRIPS/9 370 s
+[run_gates] 9/15 jobs done · running NINESTRIPS/8 491 s, NINESTRIPS/9 401 s
+[run_gates] 9/15 jobs done · running NINESTRIPS/8 521 s, NINESTRIPS/9 431 s
+[run_gates] 10/15 jobs done · running NINESTRIPS/8 551 s, ENGTORQUE 23 s
+[run_gates] 10/15 jobs done · running NINESTRIPS/8 581 s, ENGTORQUE 53 s
+[run_gates] 11/15 jobs done · running NINESTRIPS/8 611 s, ONEWAYLAND 27 s
+[run_gates] 11/15 jobs done · running NINESTRIPS/8 641 s, ONEWAYLAND 57 s
+[run_gates] 11/15 jobs done · running NINESTRIPS/8 671 s, ONEWAYLAND 87 s
+=== ONEWAYLAND ===
+7320 of 7320 land the named way
+  no way out on the record (the pilot chooses): none
+  560 of 560 leave by the strip's own way out
+GATE ONEWAYLAND: PASS
+[run_gates] 14/15 jobs done · running NINESTRIPS/8 701 s
+=== NINESTRIPS ===
+--- shard 0/10 (727.5 s) ---
+stol w17: ok   w17 > w17              235 s | dep: turned 0 deg, roll 81.8 m in, lift-off 96.5 m | final 781.4 m / 236.9 m, clear 38.8 m (ground) | td sink -0.14 m/s, 19.5 m/s, run 0 m, off -0.6 m | fuel 209.3 L (243 s)
+  ok   stol w17 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   stol w17 a: it stands on the strip or at its stand  (210 of 217 m, -0.6 m across)
+  ok   stol w17 a: it stays where it stopped  (0.6 m in 10 s)
+  ok   stol w17 b: landed on the first approach  (1 flare(s))
+  ok   stol w17 c: the touch within 1.5 m of the line, at most 2.5 m/s against the slope  (-0.6 m off, 0.67 m/s, 125 m in)
+  carbon HOME 8/250: ok   HOME > HOME            530 s | dep: turned 132.4 deg, roll 108.9 m in, lift-off 91.8 m | final 718.4 m / 139.2 m, clear 56.4 m (ground) | td sink 0.43 m/s, 19.7 m/s, run 160 m, off 1 m | fuel 88.7 L (429 s)
+  ok   carbon HOME 8/250 a: stopped on it, no fault  (ended TAXI>STOPPED)
+  ok   carbon HOME 8/250 a: it stands on the strip or at its stand  (1534 of 2325 m, 200.7 m across, 1.1 m from the stand)
+  ok   carbon HOME 8/250 a: it stays where it stopped  (0.0 m in 10 s)
+  ok   carbon HOME 8/250 b: landed on the first approach  (1 flare(s))
+  ok   carbon HOME 8/250 c: the touch within 22.5 m of the line, at most 2.5 m/s against the slope  (-1.0 m off, 0.51 m/s, 1743 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 0/10: 2 of 20 heavy jobs
+--- shard 1/10 (505.7 s) ---
+stol w16: FAIL w16 > w16              261 s | dep: turned 0 deg, roll 66.7 m in, lift-off 115.4 m | final 1392.2 m / 708.6 m, clear 18.3 m (ground) | td sink -1.2 m/s, 18.2 m/s, run 73 m, off -0.4 m | fuel 209.2 L | FAULTS off-strip (the take-off roll left w16's box) |  (246 s)
+  ok   stol w16 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   stol w16 a: it stands on the strip or at its stand  (138 of 176 m, -0.7 m across)
+  ok   stol w16 a: it stays where it stopped  (0.0 m in 10 s)
+  ok   stol w16 b: landed on the first approach  (1 flare(s))
+  ok   stol w16 c: the touch within 1.5 m of the line, at most 2.5 m/s against the slope  (-0.4 m off, 2.04 m/s, 66 m in)
+  carbon w7 8/250: ok   w7 > w7                238 s | dep: turned 0 deg, roll 149.1 m in, lift-off 113.2 m | final 1037.3 m / 170.3 m, clear 20.9 m (ground) | td sink 0.62 m/s, 16.4 m/s, run 67 m, off 0.1 m | fuel 89.5 L (188 s)
+  ok   carbon w7 8/250 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   carbon w7 8/250 a: it stands on the strip or at its stand  (300 of 1020 m, 0.1 m across)
+  ok   carbon w7 8/250 a: it stays where it stopped  (0.0 m in 10 s)
+  ok   carbon w7 8/250 b: landed on the first approach  (1 flare(s))
+  ok   carbon w7 8/250 c: the touch within 2.5 m of the line, at most 2.5 m/s against the slope  (0.1 m off, 0.69 m/s, 233 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 1/10: 2 of 20 heavy jobs
+--- shard 2/10 (765.2 s) ---
+stol tw_ski: ok   tw_ski > tw_ski        351 s | dep: turned 150.4 deg (U-turn), roll 36 m in, lift-off 128.4 m | final 1388.4 m / 765.7 m, clear 10.7 m (ground) | td sink 0.73 m/s, 19.1 m/s, run 78 m, off -0.7 m | fuel 208.7 L (502 s)
+  ok   stol tw_ski a: stopped on it, no fault  (ended TAXI>STOPPED)
+  ok   stol tw_ski a: it stands on the strip or at its stand  (293 of 334 m, -19.1 m across, 1.8 m from the stand)
+  ok   stol tw_ski a: it stays where it stopped  (0.0 m in 10 s)
+  ok   stol tw_ski b: landed on the first approach  (1 flare(s))
+  ok   stol tw_ski c: the touch within 1.5 m of the line, at most 2.5 m/s against the slope  (-0.7 m off, 1.37 m/s, 64 m in)
+  stol w17 8/70: ok   w17 > w17              243 s | dep: turned 0 deg, roll 81.8 m in, lift-off 95 m | final 954.3 m / 333.2 m, clear 38.5 m (ground) | td sink -0.14 m/s, 19.5 m/s, run 0 m, off -1.2 m | fuel 209.2 L (200 s)
+  ok   stol w17 8/70 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   stol w17 8/70 a: it stands on the strip or at its stand  (210 of 217 m, -0.2 m across)
+  ok   stol w17 8/70 a: it stays where it stopped  (0.6 m in 10 s)
+  ok   stol w17 8/70 b: landed on the first approach  (1 flare(s))
+  ok   stol w17 8/70 c: the touch within 2.5 m of the line, at most 2.5 m/s against the slope  (-1.2 m off, 0.86 m/s, 127 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 2/10: 2 of 20 heavy jobs
+--- shard 3/10 (550.1 s) ---
+stol w6: ok   w6 > w6                240 s | dep: turned 0 deg, roll 45.7 m in, lift-off 152.2 m | final 1388.6 m / 238.9 m, clear 11.6 m (ground) | td sink 0.98 m/s, 19.4 m/s, run 120 m, off -0.5 m | fuel 209.4 L (241 s)
+  ok   stol w6 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   stol w6 a: it stands on the strip or at its stand  (173 of 294 m, 0.0 m across)
+  ok   stol w6 a: it stays where it stopped  (0.1 m in 10 s)
+  ok   stol w6 b: landed on the first approach  (1 flare(s))
+  ok   stol w6 c: the touch within 1.5 m of the line, at most 2.5 m/s against the slope  (-0.5 m off, 1.75 m/s, 53 m in)
+  stol w17 8/250: ok   w17 > w17              304 s | dep: turned 0 deg, roll 81.8 m in, lift-off 101.2 m | final 954.4 m / 330.5 m, clear 37.9 m (ground) | td sink 0.22 m/s, 19.3 m/s, run 0 m, off 1.2 m | fuel 208.5 L (230 s)
+  ok   stol w17 8/250 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   stol w17 8/250 a: it stands on the strip or at its stand  (210 of 217 m, 1.1 m across)
+  ok   stol w17 8/250 a: it stays where it stopped  (0.6 m in 10 s)
+  ok   stol w17 8/250 b: landed on the first approach  (1 flare(s))
+  ok   stol w17 8/250 c: the touch within 2.5 m of the line, at most 2.5 m/s against the slope  (1.2 m off, 0.82 m/s, 111 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 3/10: 2 of 20 heavy jobs
+--- shard 4/10 (607.4 s) ---
+carbon tw_ski: ok   tw_ski > tw_ski        363 s | dep: turned 142.5 deg, roll 35.7 m in, lift-off 80.2 m | final 1505.4 m / 787.8 m, clear 14 m (ground) | td sink 0.79 m/s, 15.7 m/s, run 64 m, off 0.2 m | fuel 89 L (364 s)
+  ok   carbon tw_ski a: stopped on it, no fault  (ended TAXI>STOPPED)
+  ok   carbon tw_ski a: it stands on the strip or at its stand  (292 of 334 m, -18.6 m across, 2.0 m from the stand)
+  ok   carbon tw_ski a: it stays where it stopped  (0.0 m in 10 s)
+  ok   carbon tw_ski b: landed on the first approach  (1 flare(s))
+  ok   carbon tw_ski c: the touch within 1.5 m of the line, at most 2.5 m/s against the slope  (0.2 m off, 1.13 m/s, 72 m in)
+  stol w16 8/70: ok   w16 > w16              268 s | dep: turned 0 deg, roll 66.7 m in, lift-off 88.2 m | final 1412.4 m / 715.5 m, clear 17.6 m (ground) | td sink -1.12 m/s, 18 m/s, run 112 m, off 0.1 m | fuel 209.2 L (199 s)
+  ok   stol w16 8/70 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  FAIL stol w16 8/70 a: it stands on the strip or at its stand  (183 of 176 m, -0.3 m across)
+  ok   stol w16 8/70 a: it stays where it stopped  (0.0 m in 10 s)
+  ok   stol w16 8/70 b: landed on the first approach  (1 flare(s))
+  ok   stol w16 8/70 c: the touch within 2.5 m of the line, at most 2.5 m/s against the slope  (0.1 m off, 1.47 m/s, 71 m in)
+GATE NINESTRIPS: FAIL (1)
+[stderr]
+SHARD 4/10: 2 of 20 heavy jobs
+(exit code 1)
+--- shard 5/10 (425.9 s) ---
+carbon w17: ok   w17 > w17              183 s | dep: turned 0 deg, roll 82.2 m in, lift-off 48.6 m | final 591.6 m / 88.8 m, clear 39.6 m (ground) | td sink 0.35 m/s, 16.2 m/s, run 0 m, off 0.4 m | fuel 89.8 L (123 s)
+  ok   carbon w17 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   carbon w17 a: it stands on the strip or at its stand  (210 of 217 m, 0.3 m across)
+  ok   carbon w17 a: it stays where it stopped  (0.4 m in 10 s)
+  ok   carbon w17 b: landed on the first approach  (1 flare(s))
+  ok   carbon w17 c: the touch within 1.5 m of the line, at most 2.5 m/s against the slope  (0.4 m off, 0.87 m/s, 109 m in)
+  stol w6 8/70: ok   w6 > w6                259 s | dep: turned 0 deg, roll 45.7 m in, lift-off 117.9 m | final 1401.8 m / 257.1 m, clear 11.4 m (ground) | td sink 1.07 m/s, 19.8 m/s, run 139 m, off -3.2 m | fuel 209.3 L (241 s)
+  ok   stol w6 8/70 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   stol w6 8/70 a: it stands on the strip or at its stand  (191 of 294 m, 0.1 m across)
+  ok   stol w6 8/70 a: it stays where it stopped  (0.1 m in 10 s)
+  ok   stol w6 8/70 b: landed on the first approach  (1 flare(s))
+  ok   stol w6 8/70 c: the touch within 7 m of the line, at most 2.5 m/s against the slope  (-3.2 m off, 2.12 m/s, 52 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 5/10: 2 of 20 heavy jobs
+--- shard 6/10 (623.2 s) ---
+carbon w11: ok   w11 > w11              255 s | dep: turned 442.7 deg (U-turn), roll 16.7 m in, lift-off 61.7 m | final 517.7 m / 151.4 m, clear 8.2 m (ground) | td sink 0.51 m/s, 15.7 m/s, run 43 m, off 0 m | fuel 89.5 L (288 s)
+  ok   carbon w11 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   carbon w11 a: it stands on the strip or at its stand  (223 of 235 m, -1.5 m across)
+  ok   carbon w11 a: it stays where it stopped  (1.4 m in 10 s)
+  ok   carbon w11 b: landed on the first approach  (1 flare(s))
+  ok   carbon w11 c: the touch within 1.5 m of the line, at most 2.5 m/s against the slope  (-0.0 m off, 1.17 m/s, 52 m in)
+  stol w6 8/250: ok   w6 > w6                293 s | dep: turned 0 deg, roll 45.7 m in, lift-off 189.5 m | final 1370.4 m / 225.3 m, clear 11.6 m (ground) | td sink 0.98 m/s, 19 m/s, run 82 m, off -0.1 m | fuel 208.8 L (271 s)
+  ok   stol w6 8/250 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   stol w6 8/250 a: it stands on the strip or at its stand  (134 of 294 m, 0.0 m across)
+  ok   stol w6 8/250 a: it stays where it stopped  (0.0 m in 10 s)
+  ok   stol w6 8/250 b: landed on the first approach  (1 flare(s))
+  ok   stol w6 8/250 c: the touch within 7 m of the line, at most 2.5 m/s against the slope  (-0.1 m off, 1.53 m/s, 52 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 6/10: 2 of 20 heavy jobs
+--- shard 7/10 (713.1 s) ---
+carbon w16 8/250: ok   w16 > w16              249 s | dep: turned 0 deg, roll 67.1 m in, lift-off 55.4 m | final 1522.5 m / 807.5 m, clear 19.1 m (ground) | td sink -1.18 m/s, 16 m/s, run 67 m, off -0.1 m | fuel 89.5 L (131 s)
+  ok   carbon w16 8/250 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   carbon w16 8/250 a: it stands on the strip or at its stand  (126 of 176 m, -1.3 m across)
+  ok   carbon w16 8/250 a: it stays where it stopped  (0.0 m in 10 s)
+  ok   carbon w16 8/250 b: landed on the first approach  (1 flare(s))
+  ok   carbon w16 8/250 c: the touch within 2.5 m of the line, at most 2.5 m/s against the slope  (-0.1 m off, 1.59 m/s, 59 m in)
+  stol tw_ski 8/70: ok   tw_ski > tw_ski        417 s | dep: turned 151.6 deg (U-turn), roll 36 m in, lift-off 159.7 m | final 1376.5 m / 751 m, clear 11.1 m (ground) | td sink 0.49 m/s, 19.2 m/s, run 59 m, off -0.5 m | fuel 207.9 L (529 s)
+  ok   stol tw_ski 8/70 a: stopped on it, no fault  (ended TAXI>STOPPED)
+  ok   stol tw_ski 8/70 a: it stands on the strip or at its stand  (293 of 334 m, -19.1 m across, 1.8 m from the stand)
+  ok   stol tw_ski 8/70 a: it stays where it stopped  (0.0 m in 10 s)
+  ok   stol tw_ski 8/70 b: landed on the first approach  (1 flare(s))
+  ok   stol tw_ski 8/70 c: the touch within 3 m of the line, at most 2.5 m/s against the slope  (-0.5 m off, 1.19 m/s, 55 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 7/10: 2 of 20 heavy jobs
+--- shard 8/10 (721.0 s) ---
+carbon w16 8/70: ok   w16 > w16              252 s | dep: turned 0 deg, roll 67.1 m in, lift-off 47.6 m | final 1491.3 m / 787 m, clear 18.9 m (ground) | td sink -1.17 m/s, 15.5 m/s, run 75 m, off 1 m | fuel 89.5 L (146 s)
+  ok   carbon w16 8/70 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   carbon w16 8/70 a: it stands on the strip or at its stand  (136 of 176 m, 1.8 m across)
+  ok   carbon w16 8/70 a: it stays where it stopped  (0.0 m in 10 s)
+  ok   carbon w16 8/70 b: landed on the first approach  (1 flare(s))
+  ok   carbon w16 8/70 c: the touch within 2.5 m of the line, at most 2.5 m/s against the slope  (1.0 m off, 1.66 m/s, 61 m in)
+  stol tw_ski 8/250: ok   tw_ski > tw_ski        359 s | dep: turned 149.8 deg, roll 36 m in, lift-off 106.4 m | final 1393.4 m / 774.9 m, clear 11.2 m (ground) | td sink 0.8 m/s, 19.1 m/s, run 88 m, off 0.5 m | fuel 208.6 L (520 s)
+  ok   stol tw_ski 8/250 a: stopped on it, no fault  (ended TAXI>STOPPED)
+  ok   stol tw_ski 8/250 a: it stands on the strip or at its stand  (293 of 334 m, -19.1 m across, 1.7 m from the stand)
+  ok   stol tw_ski 8/250 a: it stays where it stopped  (0.0 m in 10 s)
+  ok   stol tw_ski 8/250 b: landed on the first approach  (1 flare(s))
+  ok   stol tw_ski 8/250 c: the touch within 3 m of the line, at most 2.5 m/s against the slope  (0.5 m off, 0.90 m/s, 78 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 8/10: 2 of 20 heavy jobs
+--- shard 9/10 (437.4 s) ---
+carbon w17 8/70: ok   w17 > w17              182 s | dep: turned 0 deg, roll 82.2 m in, lift-off 48.9 m | final 540.4 m / 106.3 m, clear 37.4 m (ground) | td sink 0.43 m/s, 17.5 m/s, run 0 m, off -0.3 m | fuel 89.9 L (135 s)
+  ok   carbon w17 8/70 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   carbon w17 8/70 a: it stands on the strip or at its stand  (210 of 217 m, -1.5 m across)
+  ok   carbon w17 8/70 a: it stays where it stopped  (0.8 m in 10 s)
+  ok   carbon w17 8/70 b: landed on the first approach  (1 flare(s))
+  ok   carbon w17 8/70 c: the touch within 2.5 m of the line, at most 2.5 m/s against the slope  (-0.3 m off, 1.17 m/s, 99 m in)
+  stol w13 8/250: ok   w13 > w13              267 s | dep: turned 0 deg, roll 37.7 m in, lift-off 150 m | final 1387.3 m / 366 m, clear 6.2 m (ground) | td sink 1.46 m/s, 19 m/s, run 122 m, off -0.9 m | fuel 209.2 L (229 s)
+  ok   stol w13 8/250 a: stopped on it, no fault  (ended ROLLOUT>STOPPED)
+  ok   stol w13 8/250 a: it stands on the strip or at its stand  (186 of 344 m, -0.2 m across)
+  ok   stol w13 8/250 a: it stays where it stopped  (0.0 m in 10 s)
+  ok   stol w13 8/250 b: landed on the first approach  (1 flare(s))
+  ok   stol w13 8/250 c: the touch within 12 m of the line, at most 2.5 m/s against the slope  (-0.9 m off, 1.53 m/s, 65 m in)
+GATE NINESTRIPS: PASS
+[stderr]
+SHARD 9/10: 2 of 20 heavy jobs
+=== APSIMTIME ===
+{"gate":"APSIMTIME","static":[],"AB":{"n":363,"dPos":0,"dCtl":0,"dPh":0,"samePhases":true,"lenA":363,"lenB":363},"AM":{"n":363,"dPos":225.6498856652613,"dCtl":1,"dPh":48,"samePhases":false,"lenA":363,"lenB":560},"TAB":{"n":420,"dPos":0,"dCtl":0,"dPh":0,"samePhases":true,"lenA":420,"lenB":420},"A":{"steps":21782,"end":"STOPPED","phases":"ROLL>LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED"},"M":{"steps":33602,"end":"FINAL","phases":"ROLL>LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL"},"T":{"steps":6304,"end":"CLIMB","phases":"TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB"}}
+GATE APSIMTIME PASS: circuit fast vs slow dPos 0.00e+0 m, dCtl 0.00e+0, phases same; stand-taxi-lineup fast vs slow dPos 0.00e+0 m, dCtl 0.00e+0, phases same (TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB); mutant (wall dt) dPos 225.6 m, phases differ; static clean
+(exit code 0)
+=== COMMITHYGIENE ===
+note: 13 commit(s) since origin/master (merge-base 28eb53644)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== ENGTORQUE ===
+PASS INERT: propFx off publishes nothing and the hands-off roll runs straight - published 0.000 swing -0.000 deg
+PASS SHAFT: the static rpm within 3 % of the J-3 tied down (2150) - 2116 rpm
+PASS SHAFT: the static torque is P/omega_rated at the prop shaft - 201.3 vs 201.3 N.m
+PASS SHAFT: H = I . Omega, I from the blades (0.2-2 kg.m2) - I 0.683 H 151.4 vs 151.4
+PASS SIGN torque: the Lycoming hand - (bank on the gear, + = right wing down) - -0.4390
+PASS SIGN torque: the other hand mirrors it (25 %) - 0.4390 vs 0.4390
+FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
+FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
+PASS SIGN gyro: the Lycoming hand + (yaw after a nose-down pitch rate, + = left) - 0.0236
+PASS SIGN gyro: the other hand mirrors it (25 %) - -0.0236 vs -0.0236
+PASS SIGN pfactor: the Lycoming hand + (yaw at alpha 5.9 deg, + = left) - 0.0743
+PASS SIGN pfactor: the other hand mirrors it (25 %) - -0.0743 vs -0.0743
+PASS SIGN pfactor: flown at a positive angle of attack (> 3 deg) - 5.9
+PASS COUPLES: every pass, the forces on a node set sum to nothing and make exactly the moment (1e-9 per N.m) - net 8.82e-13 /m, miss 8.37e-16
+PASS TWIN: same-hand torques add (> 300 N.m), counter-rotating cancel (< 1 N.m) - 369.5 / 0.000 N.m
+PASS TWIN: same-hand leans left on the gear, counter-rotating under a fifth of it - -0.826 / 0.000 deg
+PASS TWIN: the counter-rotating swing under a fifth of the same-hand swing - same -24.25 counter -0.00 deg
+15/17 checks
+GATE ENGTORQUE: FAIL (2)
+(exit code 1)
+=== BUILT ===
+fresh build 755594e73ec4 (496 named inputs) in /tmp/flydiy-built-Dp9dkO
+  the working tree's outputs = the fresh build (7 files)
+  HEAD d39611a207's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+ONEWAYLAND PASS    98.4 s
+NINESTRIPS FAIL   765.2 s  [10 shards]
+APSIMTIME FAIL   255.8 s
+COMMITHYGIENE PASS     1.1 s
+ENGTORQUE FAIL    56.2 s
+BUILT     PASS     2.7 s
+total           1179.4 s
+wall            3262.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

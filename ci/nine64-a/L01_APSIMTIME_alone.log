@@ -1,0 +1,10 @@
+=== APSIMTIME ===
+{"gate":"APSIMTIME","static":[],"AB":{"n":363,"dPos":0,"dCtl":0,"dPh":0,"samePhases":true,"lenA":363,"lenB":363},"AM":{"n":363,"dPos":225.6498856652613,"dCtl":1,"dPh":48,"samePhases":false,"lenA":363,"lenB":560},"TAB":{"n":420,"dPos":0,"dCtl":0,"dPh":0,"samePhases":true,"lenA":420,"lenB":420},"A":{"steps":21782,"end":"STOPPED","phases":"ROLL>LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED"},"M":{"steps":33602,"end":"FINAL","phases":"ROLL>LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL"},"T":{"steps":6304,"end":"CLIMB","phases":"TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB"}}
+GATE APSIMTIME PASS: circuit fast vs slow dPos 0.00e+0 m, dCtl 0.00e+0, phases same; stand-taxi-lineup fast vs slow dPos 0.00e+0 m, dCtl 0.00e+0, phases same (TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB); mutant (wall dt) dPos 225.6 m, phases differ; static clean
+(exit code 0)
+
+──────── summary ────────
+APSIMTIME FAIL   225.1 s
+total            225.1 s
+
+BATTERY: FAIL — never deliver red.

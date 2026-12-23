@@ -1,0 +1,22 @@
+DONE nine64-a: PASS 3 / FAIL 2 / NO VERDICT 1
+
+nine64-a (Pilot, the nine-strips ready tree, on master 28eb53644): on d39611a20 (claude/nine-strips, built files committed: no build; replaces nine63-a, dropped unrun), clean worktree, HEADCHECK in meta.txt, origin/master fetched fresh first (MASTERFETCH). LINE 01 from flyDiy/: your cmd (L01.log whole); a gate with no GATE line or a killed page would run once more alone with the uncommitted 3 h copy (L01_<GATE>_alone.log). One row per gate from its own GATE line, every FAIL row word for word.
+HEADCHECK git rev-parse HEAD = d39611a2072aa77f9f3200e63b07512f40832be7 = the job's ref d39611a2072aa77f9f3200e63b07512f40832be7
+MASTERFETCH origin/master = 099066c8f57582858efb8130f9151e255a528e32 (2026-12-23T16:03:00Z)
+LINE 01/1 start 16:03:00, from flyDiy/ (built files committed, no build): node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=NINESTRIPS,APSIMTIME,ONEWAYLAND,ENGTORQUE,BUILT,COMMITHYGIENE
+LINE 01 exit 1, 3263 s | 14 GATE lines, 2 FAIL
+LINE 01: APSIMTIME no GATE line or a page killed: once more ALONE with the 3 h copy, --jobs=1
+LINE 01 APSIMTIME alone exit 1 | 
+
+# one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
+  NINESTRIPS       FAIL       line 01: GATE NINESTRIPS: FAIL (1) (10 GATE lines, one per shard)
+        FAIL stol w16 8/70 a: it stands on the strip or at its stand  (183 of 176 m, -0.3 m across)
+  APSIMTIME        NO VERDICT line 01: APSIMTIME FAIL   255.8 s NO GATE LINE in the line (table row: APSIMTIME FAIL   255.8 s) REASON no GATE line printed | ALONE again --jobs=1: NO VERDICT, no GATE line, REASON no GATE line printed (APSIMTIME FAIL   225.1 s)
+  ONEWAYLAND       PASS       line 01: GATE ONEWAYLAND: PASS
+  ENGTORQUE        FAIL       line 01: GATE ENGTORQUE: FAIL (2)
+        FAIL SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - -36.7590
+        FAIL SIGN swirl: the other hand mirrors it (25 %) - 36.7590 vs 36.7590
+  BUILT            PASS       line 01: GATE BUILT: PASS
+  COMMITHYGIENE    PASS       line 01: GATE COMMITHYGIENE: PASS
+
+DONE nine64-a: PASS 3 / FAIL 2 / NO VERDICT 1
