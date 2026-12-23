@@ -1,46 +1,11 @@
-DONE zones-cook2-m (* World): master 30bc6dbc9c454b9a806e1f44de43fb22984d394e, PREMCOOK + PREMISES (the master side of zones-cook2)
-ref 30bc6dbc9c454b9a806e1f44de43fb22984d394e (master), HEAD checked
+RUNNING zones-cook2-m (* World, widened): PREMCOOK, PREMISES, ZONES on (a) master dfbb58b97 and (b) world/zones-abba 01b651b92 (zones a30690e35 merged onto that master), each built here (not committed), one after the other
+
+===================== a_master_dfbb58b97
+(a) master dfbb58b97c1c997d9e75a4adbf6fccbdf79f2c48, HEAD checked
 build: exit 0, wall 3 s (not committed)
-gates: exit 0, wall 620 s (124 = cut at 6000 s)
-end 2026-12-23T12:19:09Z
-
+gates: exit 2, wall 0 s (124 = cut at 3000 s)
 GATE lines:
-GATE PREMISES: PASS
-GATE PREMCOOK: PASS
+FAIL rows:
+PREMCOOK, every row word for word (ok rows included):
 
-FAIL rows (word for word):
-  none
-
-'worst 47.0 mm at (49.3, -10603.4)' on master: YES, the same words
-    ok   under the cooked cells the ground is the lazy raster's: worst 0.0397 mm on 931200 points
-    PARKED (the user, 20 Dec) inside a bumpy strip: worst 142.0 mm at (731.9, -404.1) (<= 120 mm: the bumpiness's named cost)
-    ok   ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
-
-premises dress site errors (27 lines):
-  premises dress site:s36/i1 Cannot read properties of null (reading '0')
-  premises dress site:s41/i1 Cannot read properties of null (reading '0')
-  premises dress site:s54/i1 Cannot read properties of null (reading '0')
-  premises dress site:s56/i1 Cannot read properties of null (reading '0')
-  premises dress site:s57/i1 Cannot read properties of null (reading '0')
-  premises dress site:s58/i1 Cannot read properties of null (reading '0')
-  premises dress site:s67/i1 Cannot read properties of null (reading '0')
-  premises dress site:s68/i1 Cannot read properties of null (reading '0')
-  premises dress site:s83/i1 Cannot read properties of null (reading '0')
-  premises dress site:s36/i1 Cannot read properties of null (reading '0')
-  premises dress site:s41/i1 Cannot read properties of null (reading '0')
-  premises dress site:s54/i1 Cannot read properties of null (reading '0')
-  premises dress site:s56/i1 Cannot read properties of null (reading '0')
-  premises dress site:s57/i1 Cannot read properties of null (reading '0')
-  premises dress site:s58/i1 Cannot read properties of null (reading '0')
-  premises dress site:s67/i1 Cannot read properties of null (reading '0')
-  premises dress site:s68/i1 Cannot read properties of null (reading '0')
-  premises dress site:s83/i1 Cannot read properties of null (reading '0')
-  premises dress site:s83/i1 Cannot read properties of null (reading '0')
-  premises dress site:s68/i1 Cannot read properties of null (reading '0')
-  premises dress site:s67/i1 Cannot read properties of null (reading '0')
-  premises dress site:s58/i1 Cannot read properties of null (reading '0')
-  premises dress site:s57/i1 Cannot read properties of null (reading '0')
-  premises dress site:s56/i1 Cannot read properties of null (reading '0')
-  premises dress site:s54/i1 Cannot read properties of null (reading '0')
-  premises dress site:s41/i1 Cannot read properties of null (reading '0')
-  premises dress site:s36/i1 Cannot read properties of null (reading '0')
+(Also kept: the first run on master 30bc6dbc9, PREMCOOK + PREMISES, in first_run_master_30bc6dbc9/.)
