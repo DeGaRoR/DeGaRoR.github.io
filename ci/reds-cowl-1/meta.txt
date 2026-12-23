@@ -1,0 +1,11 @@
+job: reds-cowl-1 (A0 REDS)
+worktree: fresh, detached at f89fe9ba1fe3727f2264595146ac54bcf242738c; git rev-parse before the run: f89fe9ba1fe3727f2264595146ac54bcf242738c
+run.sh's own HEAD line: HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302  (run.sh checks out master 8dec759d6 itself; no build, dev.html as committed on master)
+command, from the worktree's root: CHROME=/opt/pw-browsers/chromium OUT=ci/reds-cowl-1 bash ci/reds-cowl/run.sh
+CHROME used: /opt/pw-browsers/chromium (no browser installed); one connection Chromium tried, to redirector.gvt1.com (its own updater), was refused by the network policy
+UTC 2026-12-23T03:53:03Z -> 2026-12-23T03:55:18Z
+git status after: ?? ci/  (run.sh deleted the three tools it copied)
+extra file: jpp_out.json = /tmp/reds-cowl/jpp_out.json, the page run's own output, copied as evidence
+ran beside twinbush-fast-1 lines 1-2 (15 GiB free)
+nproc: 4
+node -v: v22.24.0
