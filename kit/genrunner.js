@@ -4,7 +4,7 @@ const fs=require('fs'),path=require('path'),os=require('os'),{spawnSync}=require
 const job=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));const W='/workspace/worker6',ID=job.id,REPO='/workspace/DeGaRoR.github.io';
 const WT='/workspace/wt-'+ID,LOG=W+'/logs-'+ID,OUT=W+'/out-'+ID,OD=OUT+'/ci/'+(job.outDir||ID),OUTB=job.out||('claude/ci-results-'+ID);
 const {parseLog,merge}=require('./summarize.js');const now=()=>new Date().toISOString().replace(/\.\d+Z/,'Z');
-fs.mkdirSync(LOG,{recursive:true});const RUN=LOG+'/run.log';fs.writeFileSync(RUN,'');
+const RES=+process.env.RESUME||0;fs.mkdirSync(LOG,{recursive:true});const RUN=LOG+'/run.log';if(!RES)fs.writeFileSync(RUN,'');
 const meta=[`job ${ID} from ${job.from}`,`ref ${job.ref} (${job.refName||''})${job.build?' [build]':''}`,`worker WORKER-6, nproc ${os.cpus().length}, node ${process.version}`,`start ${now()}`];
 const sh=(c,cwd,o={})=>spawnSync('bash',['-c',c],{cwd,encoding:'utf8',...o});
 function step(tag,cmd,cwd){const f=`${LOG}/${tag}.log`;const t0=now();fs.appendFileSync(RUN,`\n##### ${tag} (${t0}): cd ${cwd} && ${cmd}\n`);const fd=fs.openSync(f,'w');const r=spawnSync('bash',['-c',cmd],{cwd,stdio:['ignore',fd,fd]});fs.closeSync(fd);
@@ -12,9 +12,11 @@ function step(tag,cmd,cwd){const f=`${LOG}/${tag}.log`;const t0=now();fs.appendF
 // out repo: an orphan branch holding ci/<id>/ only (or the existing remote branch)
 sh(`rm -rf ${OUT} && mkdir -p ${OUT} && cd ${OUT} && git init -q && git remote add origin https://github.com/DeGaRoR/DeGaRoR.github.io && git config user.name Claude && git config user.email noreply@anthropic.com && (git fetch -q origin ${OUTB} 2>/dev/null && git checkout -q -b ${OUTB} FETCH_HEAD || git checkout -q --orphan ${OUTB})`,'/');
 fs.mkdirSync(OD,{recursive:true});
+if(RES&&fs.existsSync(OD+'/meta.txt')){const old=fs.readFileSync(OD+'/meta.txt','utf8').trim().split('\n');meta.length=0;old.forEach(x=>meta.push(x));}
+if(RES)meta.push(`RESUME ${now()}: ${process.env.WHY||'resume'}; the worktree ${WT} kept as it was (its built files included), HEAD checked again; batches before ${RES} not rerun, batch ${RES} rerun whole`);
 const order=[];if(!job.raw)for(const c of job.cmds){const m=/--only=(\S+)/.exec(c);if(m)for(const id of m[1].split(','))if(!order.includes(id))order.push(id);}
 if(!job.raw)for(const id of Object.keys(job.skipped||{}))if(!order.includes(id))order.push(id);
-if(job.note)meta.push('NOTE: '+job.note);
+if(job.note&&!RES)meta.push('NOTE: '+job.note);
 let head='RUNNING '+ID;
 function rows(){const res=new Map();for(const f of fs.readdirSync(LOG).sort())if(/^G\d+\.log$/.test(f))for(const [k,v] of parseLog(fs.readFileSync(LOG+'/'+f,'utf8')))res.set(k,{v,f});
   const c={PASS:0,FAIL:0,'NO VERDICT':0,SKIPPED:0,SKIP:0,pending:0};const out=[],red=[],fails=[];
@@ -42,14 +44,14 @@ function publish(progress){const {c,out,fails}=rows();
   spawnSync(W+'/status.sh',[`${ID} (${job.from}; ref ${job.ref.slice(0,9)})`,`${now()} ${ID}: ${progress}`],{stdio:'inherit'});}
 publish('started');
 let ok=true;
-step('S1-fetch',`git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin ${job.ref} && (git worktree remove --force ${WT} 2>/dev/null; git worktree add -q --detach ${WT} ${job.ref})`,REPO);
+if(!RES)step('S1-fetch',`git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin ${job.ref} && (git worktree remove --force ${WT} 2>/dev/null; git worktree add -q --detach ${WT} ${job.ref})`,REPO);
 fs.writeFileSync(LOG+'/origin_master.txt',sh('git rev-parse origin/master',REPO).stdout);
 const full=sh(`git rev-parse ${job.ref}^{commit}`,REPO).stdout.trim();
-if(step('S2-head',`test "$(git rev-parse HEAD)" = "${full}" && echo "HEAD ${full}, checked" || { echo WRONG HEAD; exit 9; }`,WT)!==0){ok=false;head=`STOPPED ${ID}: WRONG HEAD`;}
+const HC=step(RES?'S2-head-resume':'S2-head',`test "$(git rev-parse HEAD)" = "${full}" && echo "HEAD ${full}, checked" || { echo WRONG HEAD; exit 9; }`,WT);if(HC!==0){ok=false;head=/^signal/.test(String(HC))?`STOPPED ${ID}: the worktree could not be made or entered (NOT a wrong head; see S2-head.log)`:`STOPPED ${ID}: WRONG HEAD`;}
 else meta.push(`HEAD ${full}, checked`);
-if(ok&&job.build){const st=step('S3-build','node flyDiy/tools/build.js',WT);if(st!==0){ok=false;head=`STOPPED ${ID}: BUILD FAILED (exit ${st}), no gate run`;}}
+if(ok&&job.build&&!RES){const st=step('S3-build','node flyDiy/tools/build.js',WT);if(st!==0){ok=false;head=`STOPPED ${ID}: BUILD FAILED (exit ${st}), no gate run`;}}
 publish(ok?'ready, gates next':head);
-if(ok)job.cmds.forEach((c,i)=>{const tag='G'+(i+1);head=`RUNNING ${ID}: batch ${i+1} of ${job.cmds.length} since ${now()}`;publish(`batch ${i+1} starts`);step(tag,c,WT);publish(`batch ${i+1} done`);});
+if(ok)job.cmds.forEach((c,i)=>{if(i+1<RES)return;const tag='G'+(i+1);head=`RUNNING ${ID}: batch ${i+1} of ${job.cmds.length} since ${now()}`;publish(`batch ${i+1} starts`);step(tag,c,WT);publish(`batch ${i+1} done`);});
 let {c,red}=rows();let baseTxt='';
 if(ok&&job.bases&&red.length){
   const br=new Map();for(const f of fs.readdirSync(LOG).sort())if(/^G\d+\.log$/.test(f))for(const [k,v] of parseLog(fs.readFileSync(LOG+'/'+f,'utf8')))br.set(k,v);

@@ -36,7 +36,7 @@ for(const L of lines){ if(stop)break; if(L.n<START)continue;
   if(!L.cmd){const kinds=[...new Set((/--only=(\S+)/.exec(L.orig)||['',''])[1].split(',').map(id=>/^SKIPPED-(\w+)/.exec(plan.skipped[id]||'')?.[1]||'?'))].join('+');meta.push(`${tag}: NOT RUN - ${L.note} (SKIPPED-${kinds}): ${L.orig}`);head=`RUNNING ${ID}: ${tag} skipped (${kinds.toLowerCase()}) ${now()}`;publish(`${tag} skipped (${kinds.toLowerCase()})`);continue;}
   head=`RUNNING ${ID}: ${tag} of L${String(lines.length).padStart(2,'0')} started ${now()}`;
   const st=runLine(tag,L.cmd,WT+'/flyDiy');
-  if(L.n===2){ if(st!==0){head=`STOPPED ${ID}: WRONG HEAD (${now()})`;stop=true;} else meta.push(`HEAD ${REF}, checked (${now()})`); }
+  if(L.n===2){ if(st!==0){head=/^signal/.test(String(st))?`STOPPED ${ID}: the worktree could not be made or entered (NOT a wrong head; see L02.log) (${now()})`:`STOPPED ${ID}: WRONG HEAD (${now()})`;stop=true;} else meta.push(`HEAD ${REF}, checked (${now()})`); }
   if(L.n===3&&st!==0){meta.push('run_gates_long.js NOT made (pattern missing): the gate lines would fail');}
   // reruns: NO VERDICT gates of this line, alone, --jobs=1
   if(/--only=/.test(L.cmd)){const ids=/--only=(\S+)/.exec(L.cmd)[1].split(',');const res=verdictOf(`${LOG}/${tag}.log`);
@@ -56,10 +56,11 @@ if(!stop){
     if(reused.size)meta.push(`base verdicts REUSED (same gate, same base ${BASE}, HEAD checked there): `+[...reused.keys()].map(k=>k+' from '+reuseSrc[k]).join(' | '));
     const toRun=red.filter(id=>!reused.has(id));
     head=`RUNNING ${ID}: the ${toRun.length} red gates on the base ${BASE} (${reused.size} reused) ${now()}`;publish('base run starts');
-    spawnSync('bash',['-c',`git -C ${process.env.REPO||'/workspace/DeGaRoR.github.io'} worktree add -q --detach ${BWT} ${BASE} 2>/dev/null || true`]);
-    const hc=runLine('B-head',`test "$(git rev-parse --short=9 HEAD)" = "${BASE}" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }`,BWT+'/flyDiy');
-    if(hc===0){meta.push(`base HEAD ${spawnSync('git',['rev-parse','HEAD'],{cwd:BWT,encoding:'utf8'}).stdout.trim()}, checked (built as committed, no build)`);
-      runLine('B-make',`node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"`,BWT+'/flyDiy');
+    const needBase=toRun.length>0;
+    if(needBase)spawnSync('bash',['-c',`git -C ${process.env.REPO||'/workspace/DeGaRoR.github.io'} worktree add -q --detach ${BWT} ${BASE} 2>/dev/null || true`]);
+    const hc=!needBase?0:runLine('B-head',`test "$(git rev-parse --short=9 HEAD)" = "${BASE}" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }`,BWT+'/flyDiy');
+    if(hc===0){if(!needBase)meta.push(`base: every red gate's base log REUSED (named above); no base run needed`);else meta.push(`base HEAD ${spawnSync('git',['rev-parse','HEAD'],{cwd:BWT,encoding:'utf8'}).stdout.trim()}, checked (built as committed, no build)`);
+      if(needBase)runLine('B-make',`node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"`,BWT+'/flyDiy');
       const j1=toRun.filter(id=>/--jobs=1/.test((lines.find(l=>l.n===plan.lineOf[id])||{}).cmd||'')),j2=toRun.filter(id=>!j1.includes(id));
       if(j2.length)runLine('B-jobs2',`node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=${j2.join(',')}`,BWT+'/flyDiy');
       for(const id of j1)runLine('B-'+id,`node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=${id}`,BWT+'/flyDiy');
@@ -73,7 +74,7 @@ if(!stop){
         out.push('  our rows:');ar.forEach(x=>out.push('    '+x));out.push('  the base rows:');brr.forEach(x=>out.push('    '+x));out.push('  NOT word for word on the base:');(nw.length?nw:['(none)']).forEach(x=>out.push('    '+x));}
       extra=out.join('\n')+'\n';fs.writeFileSync(LOG+'/_base.txt',extra);meta.push(`rows not word for word on the base: ${notOn.join(', ')||'none'}`);
       globalThis.NOTON=notOn;
-    } else extra='\n== base: WRONG HEAD, base run not done\n';
+    } else extra=(/^signal/.test(String(hc))?'\n== base: the base worktree could not be made (NOT a wrong head; see B-head.log), base run not done\n':'\n== base: WRONG HEAD, base run not done\n');
   }
   const body=spawnSync('node',[W+'/summarize.js',LOG,CFG.plan],{encoding:'utf8'}).stdout;const st=JSON.parse(fs.readFileSync(LOG+'/_state.json','utf8'));const c=st.cnt;
   head=`DONE ${ID} on ${REF.slice(0,9)}: PASS ${c.PASS} / FAIL ${c.FAIL} / NO VERDICT ${c['NO VERDICT']} / SKIPPED ${c.SKIPPED} (browser ${Object.values(plan.skipped).filter(v=>/^SKIPPED-BROWSER/.test(v)).length}, timing ${Object.values(plan.skipped).filter(v=>/^SKIPPED-TIMING/.test(v)).length})${c.SKIP?' / gate-own SKIP '+c.SKIP:''} of ${plan.order.length}; red: ${st.red.join(',')||'none'}; rows NOT word for word on the base ${BASE}: ${(globalThis.NOTON||[]).join(', ')||'none'}`;
