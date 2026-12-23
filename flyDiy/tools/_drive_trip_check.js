@@ -345,7 +345,7 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
   circ('zt3', 'Mini-mart', fuel.at.x + 30, fuel.at.z, 'car_park');
   circ('zt4', 'Lighthouse', fuel.at.x - 30, fuel.at.z, 'car_park');
   circ('zt5', 'Glider pad', home.x + 90, home.z, 'plane_park');
-  circ('zt6', 'Odd lot', fuel.at.x, fuel.at.z + 30, 'car_park', 'Landmarks');
+  circ('zt6', 'Odd lot', fuel.at.x, fuel.at.z + 30, 'car_park', 'landmark');   // (* World's short cat)
   const P = VI.viCarParks(rz, { aero: W.aerodromes }), by = Object.fromEntries(P.map(p => [p.name, p]));
   const want = { 'Ferry dock': 'Harbour & water', 'Jolene AFB 13/31': 'Airfields', 'Jolene Island fuel storage': 'Utilities', 'Mini-mart': 'Town & shops', 'Lighthouse': 'Harbour & water', 'Odd lot': 'Landmarks' };
   const named = Object.keys(want).every(n => by[n] && by[n].cat === want[n] && by[n].zone) && P.length === Object.keys(want).length && !P.some(p => /^P /.test(p.name));
