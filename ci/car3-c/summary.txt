@@ -1,4 +1,4 @@
-FAIL car3-c  PASS 5 / FAIL 1 / NO VERDICT 5 (ENV 0)
+FAIL car3-c  PASS 9 / FAIL 2 / NO VERDICT 0 (ENV 0)
 car3-c (WORKER-2, from * Garage): B = garage-car-3 new tip, M = origin/master; from flyDiy: node tools/build.js, then run_gates --no-build --verbose --jobs=2 (B.log, M.log)
 verdicts from each gate's own GATE lines only; a gate with no GATE line ran once more alone --jobs=1 (<side>_rerun_<GATE>.log); an id unknown on a side = ENV
 
@@ -9,11 +9,11 @@ B VEHICLE       PASS       GATE VEHICLE: PASS
 B TOW           FAIL       GATE TOW: FAIL / GATE TOW: PASS / GATE TOW: PASS
 B TRAILER       PASS       GATE TRAILER: PASS
 B STARTCHOOSER  PASS       GATE STARTCHOOSER: PASS
-M DRIVE-TRIP    NO VERDICT (no GATE line in M.log: not run)
-M VEHICLE       NO VERDICT (no GATE line in M.log: not run)
-M TOW           NO VERDICT (no GATE line in M.log: not run)
-M TRAILER       NO VERDICT (no GATE line in M.log: not run)
-M STARTCHOOSER  NO VERDICT (no GATE line in M.log: not run)
+M DRIVE-TRIP    PASS       GATE DRIVE-TRIP: PASS
+M VEHICLE       PASS       GATE VEHICLE: PASS
+M TOW           FAIL       GATE TOW: FAIL / GATE TOW: PASS / GATE TOW: PASS
+M TRAILER       PASS       GATE TRAILER: PASS
+M STARTCHOOSER  PASS       GATE STARTCHOOSER: PASS
 
 ===== side B: 32a7512d9739e541b4215d6525862437275e0299 (claude/garage-car-3, new tip)
   DRIVE-TRIP TRIP row in full:
@@ -26,4 +26,12 @@ M STARTCHOOSER  NO VERDICT (no GATE line in M.log: not run)
       FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
 
 ===== side M: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (origin/master)
-  (side not run)
+  DRIVE-TRIP TRIP row in full:
+      ok   TRIP    HOME -> Cedar Harbour: ARRIVED in 16.9 min, 12.08 km, 69 km/h at most, 0.63 m from the stop; setDest replan / uturn / uturn; U-turns: nose-in at the junction, nose-in at the junction (tracked within 5 cm); 13 windows; cross-track 1.86 m max on the streets (the town's 90 deg corners; < 2.5), 1.48 m on the airfield's taxiways (the body on the pavement rules there), 0.233 m rms; the body's corners off the road 0.45 m at most (3 corner-samples past 0.3 m, the worst at -2818, -8533 DRIVE); the body into the ground 0 mm at most (the sheet's box on a junction's crease)
+  DRIVE-TRIP LANE row in full:
+      (no such row)
+  DRIVE-TRIP CARPLACES row in full:
+      ok   CARPLACES the car's own places on HOME's network: Cedar Harbour harbour front 12.5 km (76 m off a road), the village 8.4 km (8 m off a road), Skyline Tramway valley station 13.1 km (30 m off a road), the cannery at Cannery Runway 14.2 km (47 m off a road) (4 of 4 reachable); the car's To list without the runway ends: yes; drive mode takes a given car (useCar): yes; THE GARAGE ROADSTER (car_roadster.json, its measured sheet) HOME -> the village: ARRIVED in 12.1 min, 0.24 m from the stop, 66 km/h at most, 0.00 m off the road at worst
+  TOW FAIL rows, word for word:
+      FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+      FAIL PERF     the glider's frame 3.830 ms without the line, 6.196 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
