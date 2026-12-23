@@ -1,12 +1,12 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T04:23:41Z (UTC)
+- updated: 2026-12-23T05:29:13Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
-- planes-cabin-1-a4 (from * Planes for A0 Assist, 5612afd65 = claude/ready/planes-cabin-1-1, built): a LANDING job (cut 5, Wed midday). RUNNING HERE. A worker restart rebooted this box at ~03:16Z and killed the first run at 50/113 jobs; only STOL, GEN, PILOT had printed. Part 2 (the other 73 but DERIVED, --jobs=2) since 03:18Z; part 3 = DERIVED alone at --jobs=3 right after (est. done ~09-10Z). DERIVED couldn't go to a helper: the org's container limit again. Master side = planes-ws518-m1. out: claude/ci-results-planes-cabin-1-a4
+- planes-cabin-1-a4 (from * Planes for A0 Assist, 5612afd65 = claude/ready/planes-cabin-1-1, built): a LANDING job (cut 5, Wed midday). RUNNING HERE. A worker restart rebooted this box at ~03:16Z and killed the first run at 50/113 jobs; only STOL, GEN, PILOT had printed. Part 2 (the other 73 but DERIVED, --jobs=2) since 03:18Z (17/87 jobs at 05:28Z, no cuts). Part 3 = DERIVED at --jobs=2 since 05:30Z beside it, through a 3 h-timeout runner copy so the shared cores can't cut a shard (est. done ~10Z). DERIVED couldn't go to a helper: the org's container limit again. Master side = planes-ws518-m1. out: claude/ci-results-planes-cabin-1-a4
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 - planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): batch 2 DONE 22:38Z. b1's 13 so far: PASS 10 (COWL, COOL, JOIN, STOL, GEOPARITY, BENCH, UISMOKE, PARTS, GEN, SPECFIX); FAIL: ARCHETYPES (shards 2 and 3: Caravan-alike, Archaeopteryx-alike, LS4-alike circuits) and JOINPARITY (3: metal Cessna / twin floatplane node vs page mass); DERIVED NO VERDICT, shards 6, 8 and 17 CUT at 1800 s (the other 15 PASS), each re-run alone after batch 3; CARDS node part PASS. Batch 3 (the 64 other gates) runs HERE after planes-cabin-1-a4, then the 3 DERIVED re-runs. out: claude/ci-results-planes-ws518-b1
 - cards-m3a (from A0 Integration, master 8dec759d6, built): 52 gates; CARDS SKIPPED-BROWSER. RUNNING on the baron-1 helper since ~19:3xZ (5 of 85 jobs at 19:35Z). out: claude/ci-results-cards-m3a
