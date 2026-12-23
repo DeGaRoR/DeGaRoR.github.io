@@ -1,0 +1,26 @@
+### B04 2026-12-23T13:39:54Z node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --only=SOILWET,FOG,ATMO,FMIST,CLOUD,CLOUDGHOST,FARSLOTS,RAIN,SWAY,GE,FLAPS,STOL
+=== SOILWET ===
+  ok   a cold hour under 60 ms (1.3 ms; an hour boundary warm is one window: the cache)
+19 checks, 0.4 s
+GATE SOILWET: PASS
+=== FOG ===
+  ok   it is live - no restart
+22 checks, 0 failed
+GATE FOG: PASS
+=== ATMO ===
+  ok   the mist's forward peak is the key light's and goes with its disc (by day: the sun's, x 1)
+121 checks, 0 failed
+GATE ATMO: PASS
+=== FMIST ===
+  ok   the row stored off: off
+37 of 37 checks
+GATE FMIST: PASS
+[run_gates] 4/12 jobs done · running STOL 30 s, CLOUD 24 s
+[run_gates] 4/12 jobs done · running STOL 60 s, CLOUD 54 s
+[run_gates] 4/12 jobs done · running STOL 90 s, CLOUD 84 s
+[run_gates] 4/12 jobs done · running STOL 120 s, CLOUD 114 s
+[run_gates] 4/12 jobs done · running STOL 150 s, CLOUD 144 s
+[run_gates] 4/12 jobs done · running STOL 180 s, CLOUD 174 s
+[run_gates] 4/12 jobs done · running STOL 210 s, CLOUD 204 s
+[run_gates] 4/12 jobs done · running STOL 240 s, CLOUD 234 s
+[run_gates] 4/12 jobs done · running STOL 270 s, CLOUD 264 s
