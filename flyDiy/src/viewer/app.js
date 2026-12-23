@@ -23654,6 +23654,9 @@
     };
     const tick = () => {
       const mmOff = !!($('mmp') || {}).hidden; if (bMm.hidden !== !mmOff) bMm.hidden = !mmOff;   // the button only while the minimap is away (first: STORY-1)
+      // (WS-541: while it drives the chip reads the car's own From -> To each tick - a loop's leg home, a To set off the
+      //  picker, an arrival: flRender writes it only on the player's picks, and the chip kept the first To after a change)
+      { const DMr = driveOn(), rv = $('flRouteV'); if (DMr && rv) { const tr = DMr.trip(); if (rv.textContent !== tr) rv.textContent = tr; } }
       const r = txt('flRouteV'), d = txt('flDayV');
       if (bRoute.lastChild.textContent !== r) bRoute.lastChild.textContent = r;
       const wc = document.querySelector('#pfdRow .rd[data-i="wind"]'), wOut = !!(wc && wc.classList.contains('fl2Clip'));
