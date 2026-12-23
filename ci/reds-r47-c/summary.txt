@@ -1,1 +1,1 @@
-RUNNING reds-r47-c on master 30bc6dbc9 (19 gates, --jobs=2)
+RUNNING reds-r47-c: 0 GATE lines so far; last: [run_gates] 4/39 jobs done · running OPENORDER/1 893 s, OPENORDER/2 10 s
