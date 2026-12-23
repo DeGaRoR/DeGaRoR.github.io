@@ -4059,7 +4059,12 @@ function makePilot(sim, def, world, opts) {
           //   (the flare is FLARE's, from its height, as for any landing)
           const G = gcirc, F = G.F, sN = alongOf(F, cg), cN = leftOf(F, cg);
           const aim = wp(F, G.sAim, 0), h = cg[1] - groundH(aim[0], aim[1]);
-          const Vap = Math.max(ap.VAppr || 0, A.VAppr || 0, 1.25 * ((A.VRot || 18) / 0.99));
+          // (GLIDER-FIELD 3, 23 Dec - gliders-p1: the LS4 flew its final at the card's VAppr, 35.1 m/s = 1.43 Vs - a powered aeroplane's
+          //  margin for an approach flown on power - and with no airbrakes to kill the float touched at 32.4 m/s, rolled 40 s and left 02/20.
+          //  A GLIDER's final is flown at the short-field speed (VApprShort, else 1.25 Vs from VRot), never under 1.2 Vs: the energy the
+          //  flare has to bleed is what the strip pays for. The forced landing of a powered aeroplane as before)
+          const vsF = (A.VRot || 18) / 0.99;
+          const Vap = glideKind === 'glider' ? Math.max(A.VApprShort || 1.25 * vsF, 1.2 * vsF) : Math.max(ap.VAppr || 0, A.VAppr || 0, 1.25 * vsF);
           // THE TURN ONTO THE FINAL IS BANKED AS THE DOWNWIND'S DISTANCE ASKS (PHYSICS-AUDIT 1d, 23 Nov 2026; GATE GLIDE
           // FAIL300). Half a circle at 26 deg is two radii wide - 460 m for the C172-alike at 33 m/s. Its downwind at Cannery
           // was 330 m out: it swung 113 m through the centreline, flew 480 m more than the plan counted and, with the dead
