@@ -19,3 +19,4 @@ L12: 2026-12-23T03:39:11Z -> 2026-12-23T04:00:44Z exit 1: node tools/run_gates_l
 L13: 2026-12-23T04:00:48Z -> 2026-12-23T04:25:44Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,GLIDE,TERRAINMATCH,DMGNOSE
 L14: 2026-12-23T04:25:48Z -> 2026-12-23T04:48:01Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCLUSTERS,PLAN,LINEUP,STOL
 L15: 2026-12-23T04:48:05Z -> 2026-12-23T05:41:29Z exit 1: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGSCAR,RADIALDIV,ALTIPORT,TAXICLEAR
+L16: 2026-12-23T05:41:33Z -> 2026-12-23T05:53:14Z exit 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RETRACT
