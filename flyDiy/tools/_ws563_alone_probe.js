@@ -1,0 +1,34 @@
+// WS-563 probe (NOT to land): does a card baked after other cards in one process read as the card baked alone?
+// usage (from a flyDiy checkout, built): node <this> [--list] | node <this> --one <id> | node <this> --seq
+//   prints one line per card: id <tab> fingerprint (sha1 of the baked spec, 12) <tab> empty kg <tab> cooling face
+// node <this> (no args): alone (a fresh child per card) then the sequence in one process, and the table of differences.
+const path = require('path'), fs = require('fs'), cp = require('child_process'), crypto = require('crypto');
+const ROOT = process.cwd(), T = path.join(ROOT, 'tools');
+const FILES = { cessna: 'builds/cessna172r_2026-11-08.json', floats: 'bugReports/cessnaFloatsWOrks.json',
+  archaeopteryx_file: 'builds/archaeopteryx_2026-11-10.json', dc3: 'builds/candidates/dc3_2026-10.json' };
+function ids() { const BJ = require(path.join(T, '_bake_joined.js')); const { D } = BJ.loadPanel();
+  return D.ARCHETYPES.map(a => 'a:' + a.key).concat(Object.keys(FILES).map(k => 'f:' + k)); }
+function specOf(id) { const BJ = require(path.join(T, '_bake_joined.js'));
+  if (id.startsWith('a:')) { const { D } = BJ.loadPanel(); const a = D.ARCHETYPES.find(x => x.key === id.slice(2)); return D.designBake(a.sel, a.over); }
+  const j = JSON.parse(fs.readFileSync(path.join(ROOT, FILES[id.slice(2)]), 'utf8')); return j.spec || j; }
+function fp(id) { const BJ = require(path.join(T, '_bake_joined.js'));
+  try { const r = BJ.bakeJoined(specOf(id)), s = r.spec;
+    const h = crypto.createHash('sha1').update(JSON.stringify(s)).digest('hex').slice(0, 12);
+    let kg = '-'; try { const C = require(path.join(T, 'flight_core.js')); const d = C.buildGen(JSON.parse(JSON.stringify(s)));
+      let m = 0; for (const k in d.parts.ledger) if (!d.parts.ledger[k].payload) m += d.parts.ledger[k].mass; kg = m.toFixed(2); } catch (e) { kg = 'ERR'; }
+    return id + '\t' + h + '\t' + kg + '\t' + ((s.cooling || {}).face == null ? '-' : s.cooling.face); }
+  catch (e) { return id + '\tERR ' + String(e.message).slice(0, 80) + '\t-\t-'; } }
+const a = process.argv.slice(2);
+if (a[0] === '--list') { console.log(ids().join('\n')); }
+else if (a[0] === '--one') { console.log(fp(a[1])); }
+else if (a[0] === '--seq') { for (const id of ids()) console.log(fp(id)); }
+else {
+  const L = ids(), self = __filename, alone = {}, seq = {};
+  for (const id of L) { const o = cp.execFileSync(process.execPath, ['--max-old-space-size=4096', self, '--one', id], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim().split('\n').pop(); alone[id] = o; }
+  const so = cp.execFileSync(process.execPath, ['--max-old-space-size=4096', self, '--seq'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 << 20 }).trim().split('\n');
+  for (const l of so) { const id = l.split('\t')[0]; if (alone[id] !== undefined) seq[id] = l; }
+  let diff = 0;
+  for (const id of L) { const same = alone[id] === seq[id]; if (!same) diff++;
+    console.log((same ? 'SAME ' : 'DIFF ') + 'alone ' + alone[id] + (same ? '' : '\n     seq   ' + seq[id])); }
+  console.log('PROBE ' + L.length + ' cards: ' + diff + ' read differently in the sequence than alone');
+}
