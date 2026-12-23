@@ -1,0 +1,32 @@
+builds/player/chinook_modified_2026-12-04.json capture dvf 1.2 (V asked 77.65, VD 64.71, Vs 17.67); tail fittings 204 HF-TPB, 205 HF-TPT, 206 HF-S6TL, 207 HF-S6BL, 208 HR-TPB, 209 HR-TPT, 210 HR-S6TL, 211 HR-S6BL, 212 HB-TPB, 213 HB-TPT, 214 HB-S6TL, 215 HB-S6BL, 260 HTL-S6TL, 261 HTL-S6BL, 262 HF-TPB, 263 HF-TPT, 264 HF-S6TR, 265 HF-S6BR, 266 HR-TPB, 267 HR-TPT, 268 HR-S6TR, 269 HR-S6BR, 270 HB-TPB, 271 HB-TPT, 272 HB-S6TR, 273 HB-S6BR, 318 HTR-S6TR, 319 HTR-S6BR, 323 VF-TPT, 324 VF-TPB, 325 VF-S6TL, 326 VF-S6TR, 327 VR-TPT, 328 VR-TPB, 329 VR-S6TL, 330 VR-S6TR, 331 VX-TPT, 332 VX-TPB, 333 VX-S6TL, 334 VX-S6TR, 335 VX-TPT, 336 VX-TPB, 337 VX-S6TL, 338 VX-S6TR
+  t 1.00 V 22.95 (asked 24.33) nz 0.65 pitch -6.1 thC -4.7 de 0.027 (deI -0.023) sat 0/60 | tail fittings sum -0.12 kN, worst tail 229 HR-HR 1% | twist 0.417
+  t 2.00 V 23.96 (asked 25.70) nz 0.90 pitch -7.8 thC -5.3 de 0.068 (deI -0.001) sat 0/60 | tail fittings sum -0.10 kN, worst tail 321 HR-HR 1% | twist 0.617
+  t 3.00 V 25.08 (asked 27.07) nz 1.01 pitch -7.8 thC -5.9 de 0.071 (deI 0.024) sat 0/60 | tail fittings sum -0.09 kN, worst tail 321 HR-HR 1% | twist 0.686
+  t 4.00 V 26.02 (asked 28.44) nz 1.04 pitch -7.3 thC -6.7 de 0.052 (deI 0.037) sat 0/60 | tail fittings sum -0.09 kN, worst tail 264 HF-S6TR 1% | twist 0.677
+  t 5.00 V 26.76 (asked 29.80) nz 1.02 pitch -7.4 thC -7.8 de 0.029 (deI 0.038) sat 0/60 | tail fittings sum -0.09 kN, worst tail 206 HF-S6TL 1% | twist 0.625
+  t 6.00 V 27.42 (asked 31.17) nz 0.99 pitch -8.1 thC -9.0 de 0.009 (deI 0.030) sat 0/60 | tail fittings sum -0.09 kN, worst tail 206 HF-S6TL 1% | twist 0.566
+  t 7.00 V 28.11 (asked 32.54) nz 0.96 pitch -9.3 thC -10.4 de -0.005 (deI 0.019) sat 0/60 | tail fittings sum -0.09 kN, worst tail 206 HF-S6TL 1% | twist 0.515
+  t 8.00 V 28.91 (asked 33.90) nz 0.94 pitch -10.8 thC -11.9 de -0.015 (deI 0.007) sat 0/60 | tail fittings sum -0.10 kN, worst tail 206 HF-S6TL 1% | twist 0.474
+  t 9.00 V 29.85 (asked 35.27) nz 0.93 pitch -12.4 thC -13.4 de -0.024 (deI -0.004) sat 0/60 | tail fittings sum -0.10 kN, worst tail 206 HF-S6TL 1% | twist 0.437
+  t 10.00 V 30.91 (asked 36.64) nz 0.92 pitch -14.0 thC -14.9 de -0.031 (deI -0.014) sat 0/60 | tail fittings sum -0.10 kN, worst tail 206 HF-S6TL 1% | twist 0.398
+  t 11.00 V 32.10 (asked 38.00) nz 0.91 pitch -15.6 thC -16.4 de -0.037 (deI -0.023) sat 0/60 | tail fittings sum -0.10 kN, worst tail 206 HF-S6TL 1% | twist 0.356
+  t 12.00 V 33.39 (asked 39.37) nz 0.91 pitch -17.1 thC -17.8 de -0.042 (deI -0.031) sat 0/60 | tail fittings sum -0.10 kN, worst tail 206 HF-S6TL 1% | twist 0.310
+  t 13.00 V 34.76 (asked 40.74) nz 0.90 pitch -18.6 thC -19.2 de -0.046 (deI -0.037) sat 0/60 | tail fittings sum -0.10 kN, worst tail 206 HF-S6TL 1% | twist 0.260
+  t 14.00 V 36.21 (asked 42.11) nz 0.89 pitch -20.0 thC -20.5 de -0.050 (deI -0.043) sat 0/60 | tail fittings sum -0.10 kN, worst tail 206 HF-S6TL 1% | twist 0.207
+  t 15.00 V 37.72 (asked 43.47) nz 0.89 pitch -21.3 thC -21.7 de -0.053 (deI -0.048) sat 0/60 | tail fittings sum -0.10 kN, worst tail 321 HR-HR 1% | twist 0.150
+  t 16.00 V 39.27 (asked 44.84) nz 0.88 pitch -22.6 thC -22.9 de -0.056 (deI -0.052) sat 0/60 | tail fittings sum -0.10 kN, worst tail 321 HR-HR 1% | twist 0.089
+  t 17.00 V 40.84 (asked 46.21) nz 0.88 pitch -23.7 thC -24.0 de -0.058 (deI -0.055) sat 0/60 | tail fittings sum -0.10 kN, worst tail 321 HR-HR 1% | twist 0.026
+  t 18.00 V 42.42 (asked 47.57) nz 0.87 pitch -24.8 thC -25.1 de -0.060 (deI -0.058) sat 0/60 | tail fittings sum -0.11 kN, worst tail 321 HR-HR 1% | twist -0.041
+  t 19.00 V 44.00 (asked 48.94) nz 0.86 pitch -25.9 thC -26.1 de -0.062 (deI -0.061) sat 0/60 | tail fittings sum -0.11 kN, worst tail 321 HR-HR 1% | twist -0.112
+  t 20.00 V 45.57 (asked 50.31) nz 0.85 pitch -26.9 thC -27.1 de -0.064 (deI -0.063) sat 0/60 | tail fittings sum -0.11 kN, worst tail 319 HTR-S6BR 1% | twist -0.185
+  t 21.00 V 47.11 (asked 51.68) nz 0.85 pitch -27.8 thC -28.0 de -0.067 (deI -0.065) sat 0/60 | tail fittings sum -0.11 kN, worst tail 319 HTR-S6BR 1% | twist -0.260
+  t 22.00 V 48.59 (asked 53.04) nz 1.11 pitch -27.2 thC -29.0 de -0.139 (deI -0.068) sat 0/60 | tail fittings sum -1.25 kN, worst tail 322 HB-HB 19% | twist 0.049
+  t 23.00 V 48.91 (asked 54.41) nz -0.48 pitch -34.3 thC -30.8 de -0.235 (deI -0.057) sat 0/60 | tail fittings sum -1.02 kN, worst tail 261 HTL-S6BL 62% | twist -0.855
+  t 24.00 V 49.20 (asked 55.78) nz 1.25 pitch -32.2 thC -33.0 de 0.057 (deI -0.056) sat 0/60 | tail fittings sum -6.00 kN, worst tail 318 HTR-S6TR 47% | twist 0.284
+BREAK 62 S2BL-S3BL fus,63 S2BR-S3BR fus,64 S2TL-S3TL fus,65 S2TR-S3TR fus,66 S2TL-S3BL fus,67 S2TR-S3BR fus,68 S2TL-S3TR fus,69 S2TR-S3TL fus,70 S2BL-S3BR fus,71 S2BR-S3BL fus @ t 24.12 V 49.27 (asked 55.94) nz 0.23 pitch -39.2 thC -33.2 de 0.300 (deI -0.053) sat 0/60 | tail fittings sum -1.86 kN, worst tail 261 HTL-S6BL 55% | twist -2.157
+BREAK 211 HR-S6BL tail/fitting @ t 25.22 V 48.97 (asked 57.44) nz 3.06 pitch -24.8 thC -36.2 de -0.498 (deI -0.008) sat 0/60 | tail fittings sum 6.03 kN, worst tail 218 HR-HB 77% | twist 3.189
+BREAK 261 HTL-S6BL tail/fitting,319 HTR-S6BR tail/fitting @ t 25.33 V 48.53 (asked 57.60) nz 3.25 pitch -22.1 thC -36.8 de -0.463 (deI -0.024) sat 0/60 | tail fittings sum 8.95 kN, worst tail 207 HF-S6BL 69% | twist 2.442
+BREAK 203 CGE-S3BR fus/fitting @ t 30.70 V 24.73 (asked 64.94) nz -1.15 pitch -19.6 thC -68.8 (AT CLAMP) de -1.000 (deI -4.378) sat 60/60 | tail fittings sum 0.25 kN, worst tail 212 HB-TPB 60% | twist -1.167
+BREAK 192 ENGR-S3BL fus/fitting @ t 31.08 V 25.13 (asked 65.46) nz -0.92 pitch 41.1 thC -68.8 (AT CLAMP) de -1.000 (deI -4.692) sat 60/60 | tail fittings sum -0.25 kN, worst tail 212 HB-TPB 66% | twist -1.100
+BREAK 193 ENGR-S3TL fus/fitting @ t 31.33 V 26.57 (asked 65.80) nz -0.13 pitch 69.0 thC -68.8 (AT CLAMP) de -1.000 (deI -5.022) sat 60/60 | tail fittings sum 0.12 kN, worst tail 212 HB-TPB 44% | twist -0.793
+RESULT {"file":"builds/player/chinook_modified_2026-12-04.json","dvf":1.2,"VD":64.70840221368198,"breaks":[{"t":24.116666666666667,"b":[62,63,64,65,66,67,68,69,70,71]},{"t":25.216666666666665,"b":[211]},{"t":25.333333333333332,"b":[261,319]},{"t":30.7,"b":[203]},{"t":31.083333333333332,"b":[192]},{"t":31.333333333333332,"b":[193]}]}

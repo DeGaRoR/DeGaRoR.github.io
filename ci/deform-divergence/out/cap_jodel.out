@@ -1,0 +1,19 @@
+builds/jodel_2026-09-20_corrected.json capture dvf 1.2 (V asked 81.05, VD 67.55, Vs 18.95); tail fittings 318 HF-TPB, 319 HF-TPT, 320 HF-S6TL, 321 HF-S6BL, 322 HR-TPB, 323 HR-TPT, 324 HR-S6TL, 325 HR-S6BL, 326 HB-TPB, 327 HB-TPT, 328 HB-S6TL, 329 HB-S6BL, 362 HTL-S6TL, 363 HTL-S6BL, 364 HF-TPB, 365 HF-TPT, 366 HF-S6TR, 367 HF-S6BR, 368 HR-TPB, 369 HR-TPT, 370 HR-S6TR, 371 HR-S6BR, 372 HB-TPB, 373 HB-TPT, 374 HB-S6TR, 375 HB-S6BR, 408 HTR-S6TR, 409 HTR-S6BR, 413 VF-TPT, 414 VF-TPB, 415 VF-S6TL, 416 VF-S6TR, 417 VR-TPT, 418 VR-TPB, 419 VR-S6TL, 420 VR-S6TR, 421 VX-TPT, 422 VX-TPB, 423 VX-S6TL, 424 VX-S6TR, 425 VX-TPT, 426 VX-TPB, 427 VX-S6TL, 428 VX-S6TR
+  t 1.00 V 24.64 (asked 26.05) nz 0.33 pitch -8.8 thC -4.7 de 0.097 (deI -0.058) sat 0/60 | tail fittings sum -0.52 kN, worst tail 409 HTR-S6BR 2% | twist 0.010
+  t 2.00 V 26.52 (asked 27.46) nz 0.88 pitch -8.1 thC -4.7 de 0.066 (deI -0.006) sat 0/60 | tail fittings sum -0.42 kN, worst tail 340 HR-HR 2% | twist 0.105
+  t 3.00 V 28.16 (asked 28.87) nz 1.05 pitch -6.7 thC -4.7 de 0.071 (deI 0.019) sat 0/60 | tail fittings sum -0.45 kN, worst tail 409 HTR-S6BR 2% | twist 0.113
+  t 4.00 V 29.49 (asked 30.28) nz 1.07 pitch -5.9 thC -4.9 de 0.056 (deI 0.035) sat 0/60 | tail fittings sum -0.46 kN, worst tail 409 HTR-S6BR 2% | twist 0.113
+  t 5.00 V 30.52 (asked 31.69) nz 1.05 pitch -5.5 thC -5.4 de 0.042 (deI 0.040) sat 0/60 | tail fittings sum -0.47 kN, worst tail 409 HTR-S6BR 2% | twist 0.105
+  t 6.00 V 31.39 (asked 33.10) nz 1.01 pitch -5.8 thC -6.1 de 0.031 (deI 0.038) sat 0/60 | tail fittings sum -0.48 kN, worst tail 409 HTR-S6BR 2% | twist 0.096
+  t 7.00 V 32.23 (asked 34.51) nz 0.98 pitch -6.5 thC -7.0 de 0.024 (deI 0.034) sat 0/60 | tail fittings sum -0.49 kN, worst tail 409 HTR-S6BR 2% | twist 0.089
+  t 8.00 V 33.08 (asked 35.92) nz 0.96 pitch -7.4 thC -8.0 de 0.018 (deI 0.028) sat 0/60 | tail fittings sum -0.50 kN, worst tail 409 HTR-S6BR 2% | twist 0.082
+  t 9.00 V 33.99 (asked 37.33) nz 0.95 pitch -8.5 thC -9.0 de 0.012 (deI 0.022) sat 0/60 | tail fittings sum -0.51 kN, worst tail 409 HTR-S6BR 3% | twist 0.076
+  t 10.00 V 34.96 (asked 38.74) nz 0.94 pitch -9.6 thC -10.1 de 0.007 (deI 0.016) sat 0/60 | tail fittings sum -0.52 kN, worst tail 409 HTR-S6BR 3% | twist 0.069
+  t 11.00 V 35.96 (asked 40.15) nz 0.93 pitch -10.9 thC -11.3 de 0.003 (deI 0.011) sat 0/60 | tail fittings sum -0.43 kN, worst tail 363 HTL-S6BL 6% | twist 0.066
+BREAK 316 WB-WF wing @ t 11.38 V 36.27 (asked 40.69) nz 0.91 pitch -11.4 thC -11.9 de 0.001 (deI 0.009) sat 0/60 | tail fittings sum -0.28 kN, worst tail 363 HTL-S6BL 21% | twist 0.036
+BREAK 317 WB-WF wing @ t 11.47 V 36.34 (asked 40.81) nz 0.91 pitch -11.5 thC -12.0 de -0.001 (deI 0.008) sat 0/60 | tail fittings sum -0.04 kN, worst tail 366 HF-S6TR 5% | twist 0.013
+BREAK 249 WF-WB wing/bond @ t 11.50 V 36.38 (asked 40.86) nz 0.91 pitch -11.6 thC -12.0 de 0.006 (deI 0.008) sat 0/60 | tail fittings sum -0.36 kN, worst tail 408 HTR-S6TR 6% | twist -0.026
+BREAK 252 WF-WB wing/bond,161 WF-WB wing/bond,164 WF-WB wing/bond @ t 11.58 V 36.46 (asked 40.97) nz 0.89 pitch -11.7 thC -12.1 de 0.004 (deI 0.008) sat 0/60 | tail fittings sum -0.70 kN, worst tail 409 HTR-S6BR 9% | twist -0.354
+BREAK 279 WB-WF wing/bond @ t 11.63 V 36.52 (asked 41.04) nz 0.87 pitch -11.8 thC -12.2 de -0.001 (deI 0.008) sat 0/60 | tail fittings sum -0.14 kN, worst tail 422 VX-TPB 3% | twist -0.414
+BREAK 253 WR-WB wing/bond,250 WR-WB wing/bond @ t 11.65 V 36.54 (asked 41.07) nz 0.86 pitch -11.8 thC -12.2 de 0.001 (deI 0.007) sat 0/60 | tail fittings sum -0.95 kN, worst tail 408 HTR-S6TR 9% | twist -0.113
+RESULT {"file":"builds/jodel_2026-09-20_corrected.json","dvf":1.2,"VD":67.54510328837176,"breaks":[{"t":11.383333333333333,"b":[316]},{"t":11.466666666666667,"b":[317]},{"t":11.5,"b":[249]},{"t":11.583333333333334,"b":[252,161,164]},{"t":11.633333333333333,"b":[279]},{"t":11.65,"b":[253,250]}]}

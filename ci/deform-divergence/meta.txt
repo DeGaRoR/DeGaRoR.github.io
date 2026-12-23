@@ -1,0 +1,3 @@
+job deform-divergence; side origin/master 30bc6dbc9c (worktree /workspace/wt/tm, built = committed f511611a9496); nproc 4, node v22.24.0
+rundv.sh jodel (pass 1, Jodel; dv_hold.js before the twist-per-0.5 s lines were added - the Jodel outputs lack twBins/twPre), rundv.sh pusherlight chinook cub (pass 1),
+rundv2.sh (pass 2, --ramp=0.5), traces by hand (--trace/--frames), dv_cap.js x4 by hand.

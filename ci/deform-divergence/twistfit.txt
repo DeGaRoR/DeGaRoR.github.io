@@ -1,0 +1,8 @@
+chinook      9 clean points; twist (deg, LE up +) vs q (Pa): 292:+0.653; 397:+0.518; 462:+0.445; 626:+0.269; 669:+0.223; 885:+0.010; 908:-0.027; 1083:-0.201; 1095:-0.234
+   linear: twist = +0.949 -0.00107 q deg (per kPa -1.073) ; hyperbolic t0/(1-q/qD): n/a (twist changes sign)
+cub          12 clean points; twist (deg, LE up +) vs q (Pa): 228:+0.089; 315:+0.034; 370:+0.001; 503:-0.079; 538:-0.100; 729:-0.212; 736:-0.216; 968:-0.352; 998:-0.370; 1210:-0.487; 1267:-0.525; 1502:-0.679
+   linear: twist = +0.221 -0.00059 q deg (per kPa -0.593) ; hyperbolic t0/(1-q/qD): n/a (twist changes sign)
+jodel        2 clean points; twist (deg, LE up +) vs q (Pa): 318:+0.110; 661:+0.063
+   linear: twist = +0.153 -0.00014 q deg (per kPa -0.136) ; hyperbolic t0/(1-q/qD): t0 0.353 deg, qD -143 Pa (negative: |twist| FALLS with q - no divergence)
+pusherlight  4 clean points; twist (deg, LE up +) vs q (Pa): 275:+0.102; 374:+0.074; 434:+0.058; 587:+0.018
+   linear: twist = +0.175 -0.00027 q deg (per kPa -0.268) ; hyperbolic t0/(1-q/qD): t0 -0.026 deg, qD 258 Pa -> V_div EAS 20.5 m/s

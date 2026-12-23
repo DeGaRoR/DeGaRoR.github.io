@@ -1,0 +1,28 @@
+builds/candidates/build_v8_pusher_2026-09-11.json capture dvf 1.2 (V asked 75.43, VD 62.86, Vs 17.28); tail fittings 192 HF-TPB, 193 HF-TPT, 194 HF-S6TL, 195 HF-S6BL, 196 HR-TPB, 197 HR-TPT, 198 HR-S6TL, 199 HR-S6BL, 200 HB-TPB, 201 HB-TPT, 202 HB-S6TL, 203 HB-S6BL, 248 HTL-S6TL, 249 HTL-S6BL, 250 HF-TPB, 251 HF-TPT, 252 HF-S6TR, 253 HF-S6BR, 254 HR-TPB, 255 HR-TPT, 256 HR-S6TR, 257 HR-S6BR, 258 HB-TPB, 259 HB-TPT, 260 HB-S6TR, 261 HB-S6BR, 306 HTR-S6TR, 307 HTR-S6BR, 311 VF-TPT, 312 VF-TPB, 313 VF-S6TL, 314 VF-S6TR, 315 VR-TPT, 316 VR-TPB, 317 VR-S6TL, 318 VR-S6TR, 319 VX-TPT, 320 VX-TPB, 321 VX-S6TL, 322 VX-S6TR, 323 VX-TPT, 324 VX-TPB, 325 VX-S6TL, 326 VX-S6TR
+  t 1.00 V 22.73 (asked 23.79) nz 0.53 pitch -6.1 thC -4.4 de 0.033 (deI -0.045) sat 0/60 | tail fittings sum -0.09 kN, worst tail 218 HB-HB 2% | twist 0.037
+  t 2.00 V 24.34 (asked 25.12) nz 0.91 pitch -6.9 thC -4.5 de 0.041 (deI -0.020) sat 0/60 | tail fittings sum 0.01 kN, worst tail 279 HF-HB 2% | twist 0.093
+  t 3.00 V 25.85 (asked 26.44) nz 1.04 pitch -6.0 thC -4.5 de 0.038 (deI -0.001) sat 0/60 | tail fittings sum 0.04 kN, worst tail 310 HB-HB 3% | twist 0.101
+  t 4.00 V 27.06 (asked 27.77) nz 1.06 pitch -5.3 thC -4.7 de 0.024 (deI 0.010) sat 0/60 | tail fittings sum 0.05 kN, worst tail 310 HB-HB 3% | twist 0.095
+  t 5.00 V 28.02 (asked 29.09) nz 1.03 pitch -5.2 thC -5.2 de 0.013 (deI 0.012) sat 0/60 | tail fittings sum 0.05 kN, worst tail 310 HB-HB 3% | twist 0.082
+  t 6.00 V 28.85 (asked 30.41) nz 0.99 pitch -5.6 thC -5.8 de 0.007 (deI 0.011) sat 0/60 | tail fittings sum 0.05 kN, worst tail 310 HB-HB 3% | twist 0.071
+  t 7.00 V 29.66 (asked 31.74) nz 0.97 pitch -6.3 thC -6.6 de 0.004 (deI 0.008) sat 0/60 | tail fittings sum 0.04 kN, worst tail 310 HB-HB 3% | twist 0.062
+  t 8.00 V 30.49 (asked 33.06) nz 0.96 pitch -7.2 thC -7.5 de 0.003 (deI 0.005) sat 0/60 | tail fittings sum 0.04 kN, worst tail 310 HB-HB 3% | twist 0.054
+  t 9.00 V 31.37 (asked 34.38) nz 0.95 pitch -8.2 thC -8.4 de 0.003 (deI 0.003) sat 0/60 | tail fittings sum 0.04 kN, worst tail 310 HB-HB 3% | twist 0.046
+  t 10.00 V 32.31 (asked 35.71) nz 0.94 pitch -9.3 thC -9.4 de 0.003 (deI 0.001) sat 0/60 | tail fittings sum 0.04 kN, worst tail 310 HB-HB 3% | twist 0.038
+  t 11.00 V 33.31 (asked 37.03) nz 0.93 pitch -10.4 thC -10.5 de 0.004 (deI 0.001) sat 0/60 | tail fittings sum 0.03 kN, worst tail 310 HB-HB 3% | twist 0.029
+  t 12.00 V 34.38 (asked 38.36) nz 0.92 pitch -11.6 thC -11.5 de 0.006 (deI 0.000) sat 0/60 | tail fittings sum 0.03 kN, worst tail 310 HB-HB 3% | twist 0.020
+  t 13.00 V 35.51 (asked 39.68) nz 0.92 pitch -12.7 thC -12.6 de 0.007 (deI 0.001) sat 0/60 | tail fittings sum 0.02 kN, worst tail 310 HB-HB 3% | twist 0.010
+  t 14.00 V 36.69 (asked 41.00) nz 0.91 pitch -13.8 thC -13.7 de 0.009 (deI 0.002) sat 0/60 | tail fittings sum 0.02 kN, worst tail 310 HB-HB 3% | twist -0.000
+  t 15.00 V 37.92 (asked 42.33) nz 0.90 pitch -14.9 thC -14.7 de 0.011 (deI 0.003) sat 0/60 | tail fittings sum 0.01 kN, worst tail 310 HB-HB 2% | twist -0.011
+  t 16.00 V 39.19 (asked 43.65) nz 0.90 pitch -16.0 thC -15.8 de 0.014 (deI 0.005) sat 0/60 | tail fittings sum 0.00 kN, worst tail 310 HB-HB 2% | twist -0.023
+  t 17.00 V 40.49 (asked 44.98) nz 0.89 pitch -17.1 thC -16.9 de 0.016 (deI 0.006) sat 0/60 | tail fittings sum -0.01 kN, worst tail 310 HB-HB 2% | twist -0.035
+  t 18.00 V 41.82 (asked 46.30) nz 0.88 pitch -18.1 thC -17.9 de 0.018 (deI 0.008) sat 0/60 | tail fittings sum -0.01 kN, worst tail 310 HB-HB 2% | twist -0.048
+  t 19.00 V 43.16 (asked 47.62) nz 0.87 pitch -19.1 thC -18.9 de 0.020 (deI 0.011) sat 0/60 | tail fittings sum -0.02 kN, worst tail 310 HB-HB 1% | twist -0.062
+  t 20.00 V 44.47 (asked 48.95) nz 0.86 pitch -20.1 thC -19.9 de 0.022 (deI 0.013) sat 0/60 | tail fittings sum -0.16 kN, worst tail 229 HR-HF 4% | twist -0.088
+BREAK 141 WF-S0TL wing/fitting @ t 20.67 V 44.87 (asked 49.83) nz 0.68 pitch -21.2 thC -21.0 de 0.031 (deI 0.013) sat 0/60 | tail fittings sum -0.13 kN, worst tail 307 HTR-S6BR 4% | twist 2.922
+BREAK 111 WF-S0TR wing/fitting @ t 20.72 V 44.89 (asked 49.90) nz 0.64 pitch -21.5 thC -21.1 de 0.043 (deI 0.013) sat 0/60 | tail fittings sum 0.03 kN, worst tail 221 HF-HB 5% | twist 2.588
+BREAK 144 WR-S1TL wing/fitting @ t 21.38 V 45.22 (asked 50.78) nz 0.54 pitch -23.9 thC -22.2 de 0.083 (deI 0.020) sat 0/60 | tail fittings sum -0.67 kN, worst tail 249 HTL-S6BL 11% | twist 2.335
+BREAK 140 WF-S1TL wing/fitting @ t 21.53 V 45.36 (asked 50.98) nz 0.60 pitch -24.3 thC -22.5 de 0.107 (deI 0.023) sat 0/60 | tail fittings sum -1.00 kN, worst tail 226 HR-HR 10% | twist 2.387
+BREAK 114 WR-S1TR wing/fitting @ t 21.75 V 45.56 (asked 51.27) nz 0.67 pitch -24.6 thC -22.8 de 0.063 (deI 0.027) sat 0/60 | tail fittings sum -1.06 kN, worst tail 277 HF-HR 9% | twist 2.566
+BREAK 110 WF-S1TR wing/fitting @ t 21.90 V 45.71 (asked 51.46) nz 0.68 pitch -24.9 thC -23.1 de 0.080 (deI 0.029) sat 0/60 | tail fittings sum -0.79 kN, worst tail 284 HR-HR 13% | twist 2.655
+RESULT {"file":"builds/candidates/build_v8_pusher_2026-09-11.json","dvf":1.2,"VD":62.85682504700814,"breaks":[{"t":20.666666666666668,"b":[141]},{"t":20.716666666666665,"b":[111]},{"t":21.383333333333333,"b":[144]},{"t":21.53333333333333,"b":[140]},{"t":21.75,"b":[114]},{"t":21.9,"b":[110]}]}

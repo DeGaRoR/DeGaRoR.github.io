@@ -1,22 +1,38 @@
-PARTIAL deform-divergence (Jodel only so far; the 3000 m 0.7-1.0 V_D runs, pusherLight, Chinook, Cub follow): Jodel: held dive breaks at 0.4 V_D at sea level (EAS ~27 m/s) and at every speed above, at nz ~1 with the elevator UNSATURATED (de 0.00..+0.05 at the break) - member 316/317 WB-WF (the centre-section X diagonals at the front spar, |z| 0.53 m, wood, cls wing, no seam) in an ANTISYMMETRIC 6.1 Hz oscillation that GROWS exponentially (sigma +0.5 1/s at EAS 27, +1.1 at EAS 29 (0.5 V_D @3000 m), +1.4 at EAS 33 (0.5 V_D SL), doubling each ~0.5 s) until the member reaches its compressive cap fc0 26.4 kN and breaks; then the wing comes apart (232 members). Twist FLAT (elastic tip twist +0.07 deg at 0.5 V_D, +0.11 at 0.4 V_D, before the break) - NOT static divergence; NOT the elevator. Clean at 0.4 V_D at 3000 m (EAS 22.8: no growth, 0 breaks, elevator 0.076, never saturated) and in ringfleet's power trim at 24.4 m/s TAS / 600 m (EAS ~23.5): the onset is between EAS ~23 and ~27 m/s (~0.35-0.40 V_D) - inside the normal flight envelope.
-  -> the capture's Jodel break (316 at 36 m/s, 0.54 V_D, nz 0.91) = the same oscillation, not the elevator and not torsion: a dynamic (flutter-like) instability of the wing centre section that grows with speed.
+DONE deform-divergence: Jodel: breaks at 0.4 V_D (316/317 WB-WF centre-section X; clean only at 0.4 V_D @3000 m, EAS 22.8); twist flat/falling (+0.11 -> +0.06 deg), V_div none; capture breaks = NEITHER elevator nor torsion - a growing 6.1 Hz antisymmetric oscillation (flutter-like) | pusherLight: held dive clean to 0.5 V_D (EAS 31, fitting 111 at 50 % and creeping), breaks at 0.6 V_D (141/111 WF-S0 wing fittings); twist falling, V_div none; capture breaks = NEITHER - an 8.5-9 Hz antisymmetric oscillation of those fittings | Chinook: held dive clean to 0.7 V_D SL / 0.8 V_D @3000 m (EAS 42, stab fittings at 70-82 %), breaks at 0.8 V_D SL / 0.9 V_D @3000 m (EAS ~44-46: fuselage 62 S2BL-S3BL / 82 S4BL-S5BL after a ~2-4 Hz TAIL oscillation growing ~10x per 0.25 s, the lowest tail mode is a 2.68 Hz stab rock); twist falling, V_div none; capture breaks = NEITHER - the same tail oscillation | Cub (control): held dive clean to 0.8 V_D SL / 1.0 V_D @3000 m (EAS 49.5, root fitting 156 at 100 %), breaks at 0.9 V_D SL (191 S1BL-WR root fitting, EAS ~51, static and slow); twist falling (nose-down, -0.59 deg/kPa), V_div none; capture break = the root fittings' static limit under the wing's nose-down torque (a torsion LOAD rising with q, not divergence). THE ELEVATOR WAS NOT SATURATED AT ANY CAPTURE BREAK (0/60 frames in the last second, pitch command off its clamp, de -0.17..+0.30).
 
-Side: origin/master 30bc6dbc9c454b9a806e1f44de43fb22984d394e (built = committed), certificate attached (genCertAttach), damage on.
-Probe dv_hold.js <build> <frac V_D> <alt>: the aeroplane placed at V = frac x V_D (genCertSpeeds), wings level, 400 m above the asked altitude, engine off, throttle 0;
-  a slow loop (outer PI pitch attitude from the airspeed error, pitch command clamped +-1.2 rad; inner PI+D elevator, its integrator clamped +-0.9) flies it 25 s, then 4 s held.
-  Logs the elevator (whole run and hold, saturated frames |de| >= 0.98), the elastic tip twist (tip chord WF->WR vs the root chord about the spanwise axis, both sides'
-  mean, minus the jig's), the 5 members with the largest |F|/cap in the hold, every break (t, member, V, nz, de), and the GROWTH: the first-broken member's max |F|/cap
-  per 0.5 s from t 0 and sigma (slope of ln over the bins from 2 s with > 2 %, up to the bin before the break).
-  NB: a run that broke up has a meaningless "held" line (the wreck: V ~0, elevator pinned); read its breaks and growth lines - the break comes in the first seconds,
-  while the loop still holds the speed and nz ~1 with the elevator near 0.
-  Frame trace of 316 at 0.5 V_D SL: out/jodel_ft316.json ([t, F N, fu, fc0, twist deg, nz] per frame): mean +274 N, 35 zero crossings -> 6.07 Hz; amplitude per 0.25 s
-  550 1089 2185 4428 8992 18705 26368 N (doubling every 0.5 s); broke in compression at fc0 at 4.45 s.
+Side: origin/master 30bc6dbc9c454b9a806e1f44de43fb22984d394e (built = committed), certificate attached (genCertAttach), damage on. (summary_partial_jodel.txt = the PARTIAL pushed first.)
+(a) dv_hold.js <build> <frac> <alt> [--ramp=0.5]: the held dive (engine off, throttle 0), a SLOW loop: outer PI pitch attitude from the airspeed error (command clamped
+  +-1.2 rad), inner PI+D elevator (integrator clamped +-0.9); 25 s, then 4 s held with the loop still flying. Logs the elevator (hold and whole run, saturated frames
+  |de| >= 0.98), the elastic tip twist (tip chord WF->WR vs the root chord about the spanwise axis, both sides' mean, minus the jig), the hold's top 5 |F|/cap, every
+  break (t, member, V, nz, de, altitude), the GROWTH (the first-broken member's max |F|/cap per 0.5 s and sigma), the twist per 0.5 s.
+  Pass 1 (out/): placed AT the target speed 400 m over the asked altitude. Every pass-1 break at t < 0.5 s (nz 1.5-2) is the JUMP ONTO THE LOAD AT RELEASE, not a
+    result -> NO VERDICT: Jodel SL 0.9/1.0 and @3000 1.0; pusherLight SL 0.9/1.0 and @3000 1.0; Chinook SL 0.8/0.9/1.0 and @3000 0.9/1.0; Cub SL 0.8/0.9/1.0 and @3000 0.9/1.0.
+    A run that broke up has a meaningless "held" line (the wreck); read its breaks and growth lines.
+  Pass 2 (out2/, --ramp=0.5): those Cub and Chinook points (and Chinook SL 0.7, whose pass-1 break came at 26 s) re-run placed at 0.5 V_D 1200 m over the asked altitude,
+    the asked speed ramped to the target over 18 s by the same slow loop. (Jodel and pusherLight already break lower, so not re-run.) ("SL" holds are at ~800-900 m in pass 2.)
+(b) twistfit.txt: twist vs q over every clean hold (+ the Jodel's pre-growth twist from the 0.5 V_D trace): the twist FALLS (goes nose-down) linearly with q on all four:
+  Chinook -1.07 deg/kPa (+0.65 -> -0.23 deg, crosses zero), Cub -0.59 deg/kPa (+0.09 -> -0.68), pusherLight -0.27 deg/kPa (+0.10 -> +0.02), Jodel -0.14 deg/kPa (+0.11 -> +0.06).
+  t0/(1-q/qD) does not fit a falling twist: no positive qD (Chinook, Cub: sign change; Jodel: qD negative; pusherLight: the fit's t0 -0.026 deg has the wrong sign - void).
+  -> NO static divergence on any card in the range flown (up to EAS ~45-50 m/s).
+(c) dv_cap.js: ringfleet's dive capture (arch_lib.trimCapture verbatim: V0 1.3 Vs, asked speed ramped to 1.2 V_D over 40 s, 3000 m, motor off, thMax 1.2) re-run with the
+  elevator, the pitch command, the tail load (sum of the tail fittings' axial forces; the worst tail member's |F|/cap) and the twist logged: out/cap_<card>.out.
+  Jodel: 316 WB-WF at t 11.38, V 36.27, nz 0.91 - de +0.001, 0/60 saturated, thC -11.9 deg (clamp -68.8), tail fittings -0.28 kN (worst tail 21 %), twist +0.04.
+  pusherLight: 141 WF-S0TL at t 20.67, V 44.87, nz 0.68 - de +0.031, 0/60 saturated, thC -21.0, tail fittings -0.13 kN (4 %).
+  Chinook: 62-71 S2/S3 fus at t 24.12, V 49.27, nz 0.23 - de +0.300, 0/60 saturated, thC -33.2; the second before: nz -0.48 .. +1.25, stab fitting 261 at 62 %, twist -0.86 / +0.28
+    (the tail oscillation); then 211/261/319 stab fittings at 25.2-25.3 s. (The capture's later saturation at t 30 s is after the breakup.)
+  Cub: 161 S1BR-WR at t 36.83, V 61.43, nz 0.69 - de -0.164, 0/60 saturated, thC -41.0, tail fittings -0.92 kN (18 %), twist -0.87 deg (nose-down) just before.
 
-Jodel (VD 67.55 m/s)  alt / frac : first break (t, member, V, nz, de)                            | sigma of 316/317 | twist before the break
-  SL 0.4  : 13.77 s 317 WB-WF, V 26.78, nz 0.99, de +0.045                                       | +0.50            | (see out/)
-  SL 0.5  :  4.55 s 316 WB-WF, V 33.10, nz 1.00, de +0.009                                       | +1.44            | +0.07 deg (trace)
-  SL 0.6  :  2.25 s 316 WB-WF, V 37.85, nz 0.79, de -0.029                                       | fast (2-4-17-61 % per 0.5 s)
-  SL 0.7  :  1.33 s 317, V 44.0, nz 0.53 ; SL 0.8: 0.92 s 316, V 50.6 ; SL 0.9 / 1.0: 0.02 s 191 WB-WF bond (on release at speed: the jump onto the load at 60-67 m/s)
-  3000 0.4: CLEAN (V 26.90, EAS 22.78, nz 0.99, de 0.076, never saturated, twist +0.11 deg; worst 223 WF-S0TL fitting 13-20 %)
-  3000 0.5:  6.90 s 317 WB-WF, V 34.36, nz 1.00, de +0.027                                       | +1.13
-  3000 0.6:  3.48 s 317 WB-WF, V 39.26, nz 0.96, de +0.003                                       | fast (3-7-18-43-100)
+THE TRACES:
+  Jodel 0.5 V_D SL (out/jodel_ft316.json, per frame): member 316 mean +274 N, 6.07 Hz (35 zero crossings), amplitude per 0.25 s 550 1089 2185 4428 8992 18705 26368 N -
+    doubling every 0.5 s (sigma +1.4 1/s) - out of phase with 317 (antisymmetric); broke at fc0 26.4 kN in compression at 4.45 s; twist 0.065-0.069 deg throughout.
+    Growth rate rises with speed: sigma +0.50 (EAS ~27), +1.13 (EAS ~29), +1.44 (EAS ~33); faster above; none at EAS 22.8. Onset EAS ~23-27 m/s (~0.35-0.40 V_D).
+  pusherLight 0.6 V_D SL (out/pusher_ft111.json): fittings 111 / 141 out of phase, ~8.5-9 Hz (8-9 crossings per 0.5 s), peak-to-peak per 0.5 s 577 922 1586 2673 4592 7478
+    11235 N (doubling ~0.6 s) until they reach their compressive cap fc0 5.03 kN (fu 40.2 kN) and yield; only then does the twist jump (to 1-3 deg) and they break.
+    Onset EAS ~27-31 m/s (clean at EAS 26.6 @3000 0.5; slow growth sigma +0.2 at EAS 31 SL 0.5; +0.37 EAS 31.8; +0.8-0.9 EAS 37).
+  Chinook 0.9 V_D @3000 ramp (out2/chinook_ft261.json): smooth to 15.75 s (V 53 TAS, EAS ~44, nz 0.84, de -0.07, twist drifting to -0.4); then stab fitting 261
+    (HTL-S6BL) oscillates at ~2-4 Hz, peak-to-peak per 0.25 s 5 16 31 161 402 2819 6827 N, nz swinging -2.0..+2.1, and the fuselage breaks (82 S4BL-S5BL at 17.63 s).
+    At 0.8 V_D @3000 (EAS 42.1) clean but the stab fitting is at 82 % with sigma +0.13: the margin is thin. Onset EAS ~43-44 m/s.
+  Cub: no oscillation; the root fittings' load rises steadily with q at nz ~1 (the wing's nose-down torque: the twist goes nose-down the same way); 156 reaches 100 % at
+    q 1502 Pa (1.0 V_D @3000, held, unbroken) and 191 breaks at q ~1580 Pa (0.9 V_D SL ramp) -> the limit EAS ~50-51 m/s.
+
+TABLES: table.txt (pass 1), table2.txt (pass 2), twistfit.txt. Raw: out/<card>_<alt>_<frac>.out, out2/..., out/cap_<card>.out.

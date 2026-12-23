@@ -1,0 +1,60 @@
+=== chinook (VD 64.71)
+     0 m 0.4 VD (25.9 m/s): clean  V 25.90 EAS 25.47 q  397 nz 1.00 de -0.006 (sat 0) twist +0.518 | worst 118 WF-WF wing 8% | sigma -0.000
+     0 m 0.5 VD (32.4 m/s): clean  V 32.42 EAS 31.96 q  626 nz 0.99 de -0.042 (sat 0) twist +0.269 | worst 157 WF-WR wing 8% | sigma 0.003
+     0 m 0.6 VD (38.8 m/s): clean  V 38.92 EAS 38.51 q  908 nz 0.97 de -0.056 (sat 0) twist -0.027 | worst 157 WF-WR wing 9% | sigma 0.005
+     0 m 0.7 VD (45.3 m/s): BREAK t 26.37 42 S0BL-S1BL fus V 44.4 nz 0.97 de +0.198 | sigma 0.04 | twist pre -1.020 | bins 12 6 5 4 5 5 4 4 4 4 4 5 5 6
+     0 m 0.8 VD (51.8 m/s): BREAK t  0.30 416 TW-TPB gear/fitting V 49.3 nz -1.50 de -0.039 | sigma - | twist pre -2.326 | bins 100 0 0 0 0 0 0 0 0 0 0 0 0 0
+     0 m 0.9 VD (58.2 m/s): BREAK t  0.28 261 HTL-S6BL tail/fitting V 55.1 nz -2.02 de +0.298 | sigma - | twist pre -9.074 | bins 100 0 0 0 0 0 0 0 0 0 0 0 0 0
+     0 m 1.0 VD (64.7 m/s): BREAK t  0.18 82 S4BL-S5BL fus V 62.5 nz 2.00 de +0.353 | sigma - | twist pre -13.768 | bins 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+  3000 m 0.4 VD (25.9 m/s): clean  V 25.82 EAS 21.84 q  292 nz 1.00 de +0.055 (sat 0) twist +0.653 | worst 128 WF-WF wing 9% | sigma -0.001
+  3000 m 0.5 VD (32.4 m/s): clean  V 32.39 EAS 27.45 q  462 nz 1.00 de -0.023 (sat 0) twist +0.445 | worst 157 WF-WR wing 8% | sigma 0.001
+  3000 m 0.6 VD (38.8 m/s): clean  V 38.89 EAS 33.06 q  669 nz 0.99 de -0.045 (sat 0) twist +0.223 | worst 157 WF-WR wing 8% | sigma 0.004
+  3000 m 0.7 VD (45.3 m/s): clean  V 44.51 EAS 38.01 q  885 nz 0.94 de -0.044 (sat 1) twist +0.010 | worst 260 HTL-S6TL tail/fitting 43% | sigma 0.095
+  3000 m 0.8 VD (51.8 m/s): BREAK t 26.75 62 S2BL-S3BL fus V 51.1 nz 0.36 de +0.230 | sigma 0.00 | twist pre -0.244 | bins 2 1 2 2 1 2 2 2 1 2 1 3 2 2
+  3000 m 0.9 VD (58.2 m/s): BREAK t  0.33 419 TW-TPT gear/fitting V 55.9 nz -1.11 de -0.253 | sigma - | twist pre -0.587 | bins 100 0 0 0 0 0 0 0 0 0 0 0 0 0
+  3000 m 1.0 VD (64.7 m/s): BREAK t  0.28 261 HTL-S6BL tail/fitting V 61.7 nz -1.86 de +0.415 | sigma - | twist pre -7.872 | bins 100 0 0 0 0 0 0 0 0 0 0 0 0 0
+=== cub (VD 57.96)
+     0 m 0.4 VD (23.2 m/s): clean  V 23.08 EAS 22.69 q  315 nz 1.00 de +0.155 (sat 0) twist +0.034 | worst 6 S1BL-S1BR fus 14% | sigma -0.002
+     0 m 0.5 VD (29.0 m/s): clean  V 29.10 EAS 28.66 q  503 nz 0.99 de +0.013 (sat 0) twist -0.079 | worst 52 S1BL-S2BL fus 14% | sigma 0.003
+     0 m 0.6 VD (34.8 m/s): clean  V 34.95 EAS 34.50 q  729 nz 0.98 de -0.048 (sat 0) twist -0.212 | worst 52 S1BL-S2BL fus 16% | sigma 0.007
+     0 m 0.7 VD (40.6 m/s): clean  V 40.75 EAS 40.37 q  998 nz 0.95 de -0.084 (sat 1) twist -0.370 | worst 52 S1BL-S2BL fus 23% | sigma 0.008
+     0 m 0.8 VD (46.4 m/s): BREAK t  0.02 160 S1BR-WF wing/fitting V 46.2 nz 1.51 de -0.193 | sigma - | twist pre 27.551 | bins 2 0 0 0 0 0 0 0 0 0 0 0 0 0
+     0 m 0.9 VD (52.2 m/s): BREAK t  0.02 160 S1BR-WF wing/fitting V 51.9 nz 1.65 de -0.195 | sigma - | twist pre 3.498 | bins 2 0 0 0 0 0 0 0 0 0 0 0 0 0
+     0 m 1.0 VD (58.0 m/s): BREAK t  0.02 156 S1BR-WF wing/fitting V 57.7 nz 1.75 de -0.197 | sigma - | twist pre 49.069 | bins 89 0 0 0 0 0 0 0 0 0 0 0 0 0
+  3000 m 0.4 VD (23.2 m/s): clean  V 22.81 EAS 19.30 q  228 nz 1.00 de +0.339 (sat 0) twist +0.089 | worst 192 WF-WF wing 14% | sigma -0.002
+  3000 m 0.5 VD (29.0 m/s): clean  V 29.01 EAS 24.57 q  370 nz 1.00 de +0.095 (sat 0) twist +0.001 | worst 6 S1BL-S1BR fus 14% | sigma -0.000
+  3000 m 0.6 VD (34.8 m/s): clean  V 34.92 EAS 29.63 q  538 nz 0.99 de -0.000 (sat 0) twist -0.100 | worst 52 S1BL-S2BL fus 15% | sigma 0.004
+  3000 m 0.7 VD (40.6 m/s): clean  V 40.74 EAS 34.67 q  736 nz 0.98 de -0.050 (sat 1) twist -0.216 | worst 52 S1BL-S2BL fus 17% | sigma 0.007
+  3000 m 0.8 VD (46.4 m/s): clean  V 46.54 EAS 39.76 q  968 nz 0.96 de -0.081 (sat 1) twist -0.352 | worst 52 S1BL-S2BL fus 22% | sigma 0.008
+  3000 m 0.9 VD (52.2 m/s): BREAK t  0.02 160 S1BR-WF wing/fitting V 52.0 nz 1.49 de -0.195 | sigma - | twist pre 19.603 | bins 2 0 0 0 0 0 0 0 0 0 0 0 0 0
+  3000 m 1.0 VD (58.0 m/s): BREAK t  0.02 160 S1BR-WF wing/fitting V 57.7 nz 1.61 de -0.196 | sigma - | twist pre 5.926 | bins 3 0 0 0 0 0 0 0 0 0 0 0 0 0
+=== jodel (VD 67.55)
+     0 m 0.4 VD (27.0 m/s): BREAK t 13.77 317 WB-WF wing V 26.8 nz 0.99 de +0.045 | sigma 0.50 | twist pre - | bins 0 0 0 0 0 0 0 0 1 1 2 3 4 6
+     0 m 0.5 VD (33.8 m/s): BREAK t  4.55 316 WB-WF wing V 33.1 nz 1.00 de +0.009 | sigma 1.44 | twist pre - | bins 1 0 1 2 5 11 23 48 100 75 0 0 0 0
+     0 m 0.6 VD (40.5 m/s): BREAK t  2.25 316 WB-WF wing V 37.9 nz 0.79 de -0.029 | sigma - | twist pre - | bins 2 4 16 60 92 0 0 0 0 0 0 0 0 0
+     0 m 0.7 VD (47.3 m/s): BREAK t  1.33 317 WB-WF wing V 44.0 nz 0.53 de -0.067 | sigma - | twist pre - | bins 3 29 98 0 0 0 0 0 0 0 0 0 0 0
+     0 m 0.8 VD (54.0 m/s): BREAK t  0.92 316 WB-WF wing V 50.6 nz 0.29 de -0.045 | sigma - | twist pre - | bins 11 100 0 0 0 0 0 0 0 0 0 0 0 0
+     0 m 0.9 VD (60.8 m/s): BREAK t  0.02 191 WB-WF wing/bond V 60.6 nz 1.51 de -0.247 | sigma - | twist pre - | bins 82 0 0 0 0 0 0 0 0 0 0 0 0 0
+     0 m 1.0 VD (67.5 m/s): BREAK t  0.02 191 WB-WF wing/bond V 67.3 nz 1.64 de -0.252 | sigma - | twist pre - | bins 101 0 0 0 0 0 0 0 0 0 0 0 0 0
+  3000 m 0.4 VD (27.0 m/s): clean  V 26.90 EAS 22.78 q  318 nz 0.99 de +0.076 (sat 0) twist +0.110 | worst 223 WF-S0TL wing/fitting 20% | sigma 0.017
+  3000 m 0.5 VD (33.8 m/s): BREAK t  6.90 317 WB-WF wing V 34.4 nz 1.00 de +0.027 | sigma 1.13 | twist pre - | bins 1 0 0 0 1 1 2 5 8 14 25 48 86 100
+  3000 m 0.6 VD (40.5 m/s): BREAK t  3.48 317 WB-WF wing V 39.3 nz 0.96 de +0.003 | sigma - | twist pre - | bins 1 1 3 7 17 43 100 0 0 0 0 0 0 0
+  3000 m 0.7 VD (47.3 m/s): BREAK t  2.00 317 WB-WF wing V 44.5 nz 0.70 de -0.035 | sigma - | twist pre - | bins 2 6 26 99 0 0 0 0 0 0 0 0 0 0
+  3000 m 0.8 VD (54.0 m/s): BREAK t  1.25 316 WB-WF wing V 51.0 nz 0.48 de -0.069 | sigma - | twist pre - | bins 4 35 92 0 0 0 0 0 0 0 0 0 0 0
+  3000 m 0.9 VD (60.8 m/s): BREAK t  0.92 316 WB-WF wing V 57.6 nz 0.30 de -0.065 | sigma - | twist pre - | bins 10 98 0 0 0 0 0 0 0 0 0 0 0 0
+  3000 m 1.0 VD (67.5 m/s): BREAK t  0.02 191 WB-WF wing/bond V 67.3 nz 1.47 de -0.246 | sigma - | twist pre - | bins 76 0 0 0 0 0 0 0 0 0 0 0 0 0
+=== pusherlight (VD 62.86)
+     0 m 0.4 VD (25.1 m/s): clean  V 25.11 EAS 24.70 q  374 nz 1.00 de +0.012 (sat 0) twist +0.074 | worst 170 WR-WR wing 9% | sigma -0.003
+     0 m 0.5 VD (31.4 m/s): clean  V 31.40 EAS 30.96 q  587 nz 0.99 de +0.016 (sat 0) twist +0.018 | worst 111 WF-S0TR wing/fitting 50% | sigma 0.200
+     0 m 0.6 VD (37.7 m/s): BREAK t  5.92 141 WF-S0TL wing/fitting V 35.1 nz 0.78 de +0.040 | sigma 0.89 | twist pre 1.009 | bins 2 1 1 2 6 18 34 65 98 100 100 100 0 0
+     0 m 0.7 VD (44.0 m/s): BREAK t  2.78 111 WF-S0TR wing/fitting V 40.2 nz 0.71 de +0.035 | sigma - | twist pre 0.072 | bins 3 4 17 86 100 100 0 0 0 0 0 0 0 0
+     0 m 0.8 VD (50.3 m/s): BREAK t  1.73 141 WF-S0TL wing/fitting V 45.8 nz 0.67 de +0.017 | sigma - | twist pre -0.217 | bins 8 18 100 100 0 0 0 0 0 0 0 0 0 0
+     0 m 0.9 VD (56.6 m/s): BREAK t  0.23 62 S2BL-S3BL fus V 55.0 nz -0.36 de +0.496 | sigma - | twist pre -5.942 | bins 27 0 0 0 0 0 0 0 0 0 0 0 0 0
+     0 m 1.0 VD (62.9 m/s): BREAK t  0.22 262 HF-HR tail V 60.9 nz -0.34 de +0.611 | sigma - | twist pre -23.140 | bins 86 0 0 0 0 0 0 0 0 0 0 0 0 0
+  3000 m 0.4 VD (25.1 m/s): clean  V 25.06 EAS 21.20 q  275 nz 1.00 de +0.035 (sat 0) twist +0.102 | worst 123 WF-WF wing 9% | sigma -0.001
+  3000 m 0.5 VD (31.4 m/s): clean  V 31.40 EAS 26.61 q  434 nz 1.00 de +0.009 (sat 0) twist +0.058 | worst 170 WR-WR wing 9% | sigma -0.002
+  3000 m 0.6 VD (37.7 m/s): BREAK t 18.23 111 WF-S0TR wing/fitting V 37.4 nz 0.91 de +0.043 | sigma 0.37 | twist pre 2.274 | bins 1 0 1 1 1 1 1 1 1 1 1 1 1 2
+  3000 m 0.7 VD (44.0 m/s): BREAK t  5.25 141 WF-S0TL wing/fitting V 41.2 nz 0.75 de +0.037 | sigma 0.79 | twist pre 1.198 | bins 2 2 1 4 13 33 60 99 100 100 100 0 0 0
+  3000 m 0.8 VD (50.3 m/s): BREAK t  2.92 111 WF-S0TR wing/fitting V 46.5 nz 0.70 de +0.030 | sigma - | twist pre -0.074 | bins 5 3 10 53 100 100 0 0 0 0 0 0 0 0
+  3000 m 0.9 VD (56.6 m/s): BREAK t  1.83 141 WF-S0TL wing/fitting V 52.3 nz 0.68 de +0.023 | sigma - | twist pre -0.174 | bins 9 15 100 100 0 0 0 0 0 0 0 0 0 0
+  3000 m 1.0 VD (62.9 m/s): BREAK t  0.23 62 S2BL-S3BL fus V 61.5 nz 0.03 de +0.390 | sigma - | twist pre -1.253 | bins 27 0 0 0 0 0 0 0 0 0 0 0 0 0
