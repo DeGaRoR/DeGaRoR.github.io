@@ -3,6 +3,8 @@ HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 tools/flight_core.js (5228.3 KB), index.html (21224.4 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f78a66a730ee (496 named inputs), 2339 ms
 BUILD_EXIT 0 2026-12-22T22:35:51Z
 GATES_START 2026-12-22T22:35:51Z
+RESUME_START 2026-12-23T02:51:57Z
+REBUILD build f78a66a730ee 2026-12-23T02:52:05Z
 
 cmd (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ACCEPT,AIDS,ALTIPORT,ARCHETYPES,AUDIOENG,BENCH,BOATLAB,BRAKEDRAW,CANDIDATES,CLIP,CONTRACTS,COOL,COWL,CREWSEATS,CTXRESTORE,DERIVED,DESIGNCHECK,DESIGNSIM,DMGMEMBERS,DMGPOD,ECON,ENGCONFIG,ENGINEDIALS,ENGUNITS,FIN,FLEET,FLEX,FREIGHT,GEN,GEOPARITY,GPSFACE,HANDLE,HULL,JOIN,JOINPARITY,LEAVES,LIVERYFRAME,LIVERYSET,LIVERYSTICKERS,LOAD,MEDIA,MISSIONFEAS,MISSIONS,MUDCOAT,NACLAG,NAMES,NEWPLANE,OPENORDER,PARTS,PERFBENCH,PHONEFX,PHONETRIP,PILLAR,PILOT,PILOTCANFLY,PLANEFICHE,PLANELISTS,POD,PRICE,PROCURE,PROFILE,PROPCLEAR,QSCUT,ROLLSND,SIMWORKER,SNAPSHOTS,SPECFIX,STICKERFIT,STOL,STORY,TAILSKIN,TAXICLEAR,TECH,TIPROW,UISMOKE,WINGFLEX,WINGSTRUCT
 [run_gates] 0/113 jobs done · running PHONETRIP 30 s, ENGUNITS 30 s
@@ -1557,3 +1559,93 @@ SHARD 2/3: 4 of 13 heavy jobs
 [run_gates] 52/113 jobs done · running DERIVED/4 294 s, DERIVED/5 197 s
 [run_gates] 52/113 jobs done · running DERIVED/4 324 s, DERIVED/5 227 s
 [run_gates] 52/113 jobs done · running DERIVED/4 354 s, DERIVED/5 257 s
+[run_gates] 52/113 jobs done · running DERIVED/4 385 s, DERIVED/5 287 s
+[run_gates] 52/113 jobs done · running DERIVED/4 415 s, DERIVED/5 317 s
+[run_gates] 52/113 jobs done · running DERIVED/4 445 s, DERIVED/5 347 s
+[run_gates] 52/113 jobs done · running DERIVED/4 475 s, DERIVED/5 377 s
+[run_gates] 52/113 jobs done · running DERIVED/4 505 s, DERIVED/5 407 s
+[run_gates] 52/113 jobs done · running DERIVED/4 535 s, DERIVED/5 437 s
+[run_gates] 52/113 jobs done · running DERIVED/4 565 s, DERIVED/5 467 s
+[run_gates] 52/113 jobs done · running DERIVED/4 595 s, DERIVED/5 497 s
+[run_gates] 52/113 jobs done · running DERIVED/4 625 s, DERIVED/5 527 s
+[run_gates] 52/113 jobs done · running DERIVED/4 655 s, DERIVED/5 557 s
+[run_gates] 52/113 jobs done · running DERIVED/4 685 s, DERIVED/5 587 s
+[run_gates] 52/113 jobs done · running DERIVED/4 715 s, DERIVED/5 617 s
+[run_gates] 52/113 jobs done · running DERIVED/4 745 s, DERIVED/5 647 s
+[run_gates] 52/113 jobs done · running DERIVED/4 775 s, DERIVED/5 677 s
+[run_gates] 52/113 jobs done · running DERIVED/4 805 s, DERIVED/5 707 s
+[run_gates] 52/113 jobs done · running DERIVED/4 835 s, DERIVED/5 737 s
+[run_gates] 52/113 jobs done · running DERIVED/4 865 s, DERIVED/5 767 s
+[run_gates] 52/113 jobs done · running DERIVED/4 895 s, DERIVED/5 797 s
+[run_gates] 53/113 jobs done · running DERIVED/4 925 s, DERIVED/6 10 s
+[run_gates] 53/113 jobs done · running DERIVED/4 955 s, DERIVED/6 40 s
+[run_gates] 53/113 jobs done · running DERIVED/4 985 s, DERIVED/6 70 s
+[run_gates] 54/113 jobs done · running DERIVED/6 100 s, DERIVED/7 13 s
+[run_gates] 54/113 jobs done · running DERIVED/6 130 s, DERIVED/7 43 s
+[run_gates] 54/113 jobs done · running DERIVED/6 160 s, DERIVED/7 73 s
+[run_gates] 54/113 jobs done · running DERIVED/6 190 s, DERIVED/7 103 s
+[run_gates] 54/113 jobs done · running DERIVED/6 221 s, DERIVED/7 133 s
+[run_gates] 54/113 jobs done · running DERIVED/6 251 s, DERIVED/7 163 s
+[run_gates] 54/113 jobs done · running DERIVED/6 281 s, DERIVED/7 193 s
+---- RESUME 2026-12-23T02:51:57Z: the container restarted at ~01:59Z and killed the run above at 54/113 jobs; run_gates had printed only GEN, PILOT and STOL (it holds a gate's output until it prints), so the 74 others run again below, in batches of the same command form, each pushed as it ends ----
+---- batch 1 start 2026-12-23T02:52:05Z ----
+cmd (from flyDiy/): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --verbose --only=ACCEPT,AIDS,ALTIPORT,ARCHETYPES,AUDIOENG,BENCH,BOATLAB,BRAKEDRAW,CANDIDATES,CLIP,CONTRACTS,COOL
+[run_gates] 0/18 jobs done · running BRAKEDRAW 30 s, ARCHETYPES/0 30 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 60 s, ARCHETYPES/1 21 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 90 s, ARCHETYPES/1 51 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 120 s, ARCHETYPES/1 81 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 150 s, ARCHETYPES/1 111 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 180 s, ARCHETYPES/1 141 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 210 s, ARCHETYPES/1 171 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 240 s, ARCHETYPES/1 201 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 270 s, ARCHETYPES/1 231 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 300 s, ARCHETYPES/1 261 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 330 s, ARCHETYPES/1 291 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 360 s, ARCHETYPES/1 321 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 390 s, ARCHETYPES/1 351 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 420 s, ARCHETYPES/1 381 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 450 s, ARCHETYPES/1 411 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 480 s, ARCHETYPES/1 441 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 510 s, ARCHETYPES/1 471 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 540 s, ARCHETYPES/1 501 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 570 s, ARCHETYPES/1 531 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 601 s, ARCHETYPES/1 561 s
+[run_gates] 1/18 jobs done · running ARCHETYPES/0 631 s, ARCHETYPES/1 591 s
+[run_gates] 2/18 jobs done · running ARCHETYPES/0 661 s, ARCHETYPES/2 27 s
+[run_gates] 2/18 jobs done · running ARCHETYPES/0 691 s, ARCHETYPES/2 57 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 87 s, ARCHETYPES/3 9 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 117 s, ARCHETYPES/3 39 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 147 s, ARCHETYPES/3 69 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 177 s, ARCHETYPES/3 99 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 207 s, ARCHETYPES/3 129 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 237 s, ARCHETYPES/3 159 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 267 s, ARCHETYPES/3 189 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 297 s, ARCHETYPES/3 219 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 327 s, ARCHETYPES/3 249 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 357 s, ARCHETYPES/3 279 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 387 s, ARCHETYPES/3 309 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 417 s, ARCHETYPES/3 339 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 447 s, ARCHETYPES/3 369 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 477 s, ARCHETYPES/3 399 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 507 s, ARCHETYPES/3 430 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 537 s, ARCHETYPES/3 460 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 567 s, ARCHETYPES/3 490 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 598 s, ARCHETYPES/3 520 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 628 s, ARCHETYPES/3 550 s
+[run_gates] 3/18 jobs done · running ARCHETYPES/2 658 s, ARCHETYPES/3 580 s
+[run_gates] 4/18 jobs done · running ARCHETYPES/2 688 s, COOL 7 s
+[run_gates] 5/18 jobs done · running ARCHETYPES/2 718 s, AUDIOENG 29 s
+[run_gates] 5/18 jobs done · running ARCHETYPES/2 748 s, AUDIOENG 59 s
+[run_gates] 5/18 jobs done · running ARCHETYPES/2 778 s, AUDIOENG 89 s
+[run_gates] 5/18 jobs done · running ARCHETYPES/2 808 s, AUDIOENG 119 s
+[run_gates] 6/18 jobs done · running AUDIOENG 149 s, ACCEPT 4 s
+[run_gates] 8/18 jobs done · running ACCEPT 34 s, ALTIPORT/0 21 s
+[run_gates] 8/18 jobs done · running ACCEPT 64 s, ALTIPORT/0 51 s
+[run_gates] 8/18 jobs done · running ACCEPT 94 s, ALTIPORT/0 81 s
+[run_gates] 8/18 jobs done · running ACCEPT 124 s, ALTIPORT/0 111 s
+[run_gates] 8/18 jobs done · running ACCEPT 154 s, ALTIPORT/0 141 s
+[run_gates] 8/18 jobs done · running ACCEPT 184 s, ALTIPORT/0 171 s
+[run_gates] 8/18 jobs done · running ACCEPT 214 s, ALTIPORT/0 201 s
+[run_gates] 8/18 jobs done · running ACCEPT 244 s, ALTIPORT/0 231 s
+[run_gates] 8/18 jobs done · running ACCEPT 274 s, ALTIPORT/0 261 s
+[run_gates] 8/18 jobs done · running ACCEPT 304 s, ALTIPORT/0 291 s
