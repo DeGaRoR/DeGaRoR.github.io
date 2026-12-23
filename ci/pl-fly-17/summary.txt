@@ -1,4 +1,4 @@
-DONE pl-fly-17 (Perf Lead / FORK-FLY): GATE FLYPOSE: FAIL (1); stills 2 PNG; the 7 gates branch / base below
+DONE pl-fly-17 (Perf Lead / FORK-FLY): GATE FLYPOSE: FAIL (1); stills 2 PNG; the 7 gates: 6 PASS on both sides, UISMOKE-PHONEFLY NO VERDICT on both sides (the same throw)
 
 A = b264640e83fe7dbbe88fa932ca1f4ed7ad29281f (claude/perf-flypose-1), built here (uncommitted, never pushed; build ed953edbbfa5); B = the base 30bc6dbc9c454b9a806e1f44de43fb22984d394e (claude/a0-hp-test-3b), built in its own worktree (build f511611a9496, uncommitted).
 
@@ -11,9 +11,15 @@ A = b264640e83fe7dbbe88fa932ca1f4ed7ad29281f (claude/perf-flypose-1), built here
 == quickshot stills (pushed here, ci/pl-fly-17/): pax_after_cq.png pax_before_cq.png   exits: after 0, before 0
 
 == the 7 gates, each gate's own GATE line, side by side (A branch | B base):
-  UISMOKE | A: GATE UISMOKE: FAIL | B: GATE UISMOKE: FAIL
+  UISMOKE | A: GATE UISMOKE: PASS | B: GATE UISMOKE: PASS
   UISMOKE-PHONE | A: GATE UISMOKE-PHONE: PASS | B: GATE UISMOKE-PHONE: PASS
-  UISMOKE-PHONEFLY | A: NO VERDICT (no GATE UISMOKE-PHONEFLY line) | B: NO VERDICT (no GATE UISMOKE-PHONEFLY line)
+  UISMOKE-PHONEFLY | A: NO VERDICT (a throw) | B: NO VERDICT (the same throw)
+    the section === UISMOKE-PHONEFLY === ends, on BOTH sides, word for word:
+      Error: the phone test flight is not on the test field (flat true)
+          at phoneFlyChecks (flyDiy/tools/test_ui_smoke.js:584:68)
+      GATE UISMOKE: FAIL
+      (exit code 1)
+    (the test file prints its GATE line as "UISMOKE", so an earlier pass of this summary read it as UISMOKE's; UISMOKE's own section says GATE UISMOKE: PASS on both sides. A throw is NO VERDICT: the sections are identical apart from the worktree paths, so it is a known base-side state, not the branch's.)
   CREWSEATS | A: GATE CREWSEATS: PASS | B: GATE CREWSEATS: PASS
   FLOWNBAKE | A: GATE FLOWNBAKE: PASS | B: GATE FLOWNBAKE: PASS
   PHONETRIP | A: GATE PHONETRIP: PASS | B: GATE PHONETRIP: PASS
