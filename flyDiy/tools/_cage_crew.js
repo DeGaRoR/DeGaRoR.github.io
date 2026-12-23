@@ -3676,6 +3676,9 @@ const charRebuildNow = () => {
 if (typeof window !== 'undefined')
   window.CAGE_CREW_PENDING = () => (typeof window.ASSET_FETCH === 'function' || typeof window.ASSET_FETCH_FRESH === 'function') &&
     (!!charRebuildT || Object.keys(CHAR_WAIT).some(k => CHAR_WAIT[k]));
+// KEY-BEFORE-BODY: a character's load as the crew layer knows it ('fail': it failed and waits for its retry, 'wait': on the wire)
+if (typeof window !== 'undefined')
+  window.CAGE_CREW_CHAR_STATE = k => (CHAR_FAIL[k] ? 'fail' : CHAR_WAIT[k] ? 'wait' : 'idle');
 if (typeof window !== 'undefined')
   window.CHAR_TEX_LANDED = () => {
     if (window.CAGE_UI && window.CAGE_UI.draw) window.CAGE_UI.draw();
@@ -4255,6 +4258,7 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
     const occ = bareRig(group, CH.rig);
     if (!occ) return null;
     occ.rig = CH.rig;
+    occ.want = CH.key;   // KEY-BEFORE-BODY (app.js FLY_HAND.early): the character this seat wears once its body lands
     occ.fig.name = 'edCrew' + (idx || 1);
     occ.fig.scale.setScalar(s);
     const SP = seat.SP || sp1;
@@ -4486,6 +4490,8 @@ PAGE.post = ({ scene, spec, mesh, P, stat }) => {
   // undressed chain is neither live nor baked: no pilot), the body landed and dressed the shed's crew, and every
   // roll-out of the same build skipped the snapshot (TANK-LOOP, 2 Dec) and flew the frozen one without its pilot
   DBG.bodies = occs.map(o => o.fig.name + ':' + (o.char ? o.char.key : '-')).join(',');
+  // KEY-BEFORE-BODY: ...and the character each figure WILL wear (DBG.bodies once every body has landed)
+  DBG.wants = occs.map(o => o.fig.name + ':' + (o.want || '-')).join(',');
   {
     const aboard = seats.filter(s2 => s2.filled).length;
     notes.push('aboard ' + aboard + '/' + seats.length);
