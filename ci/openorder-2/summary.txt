@@ -1,1 +1,1 @@
-STOPPED 23:35Z (run 1 void, OOM; see run1_stopped/README.txt). Re-queued from scratch, alone.
+DONE-PENDING openorder-2: running (helper run 2)

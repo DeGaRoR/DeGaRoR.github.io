@@ -1,0 +1,8 @@
+# helper run (WORKER-10's helper session), run 2. BRANCH = claude/planes-openorder-2 25ba1db2797450a299123e8985b13312c1ad8445, built in place uncommitted:
+tools/flight_core.js (5228.3 KB), index.html (21225.0 KB), dev.html (153.2 KB), career_core.965f04ea.js (686.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 924e33789949 (496 named inputs), 3655 ms
+# git status after build:
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/version.json
+# MASTER = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302, its committed build, no build step
