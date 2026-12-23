@@ -82,4 +82,10 @@
     unsized ult 5.70 | first break 6.47 | BROKE AT 6.60 g (lets go 6.60) | first broken WR-S2TL b143 wing fitting tension
     sized   ult 5.70 | first break 6.89 | BROKE AT 7.20 g (lets go 7.20) | first broken WR-S2TL b143 wing fitting tension
     watched asks, max r unsized: VX-S6TL 1.19  VX-S6TR 1.19  HF-S6TL 1.50  HF-S6TR 1.50  VX-TPB 0.36  VX-TPT 0.74  HB-HB 4.16 ; members past 1: 87
- I: NO VERDICT YET / FAILED (rr True sz True d False) [out/I_cessna172r]
+ I [E tailBoxDepth=0.26] (out/I_cessna172r)
+    beams 513; unconv round 0 (rr) none; unconv per round [0, 0, 0, 0]; under per round [73, 29, 13, 0]; stillUnder 0
+    empty0 717.60 (box depth alone vs E +0.26 kg) -> empty1 721.74 kg (+4.14); sized 77; kgByClass {'fittings': 2.9, 'tail': 1.24, 'wing': 0, 'fuselage': 0}
+    atCap 0 
+    unsized ult 5.70 | first break 6.52 | BROKE AT 6.63 g (lets go 6.63) | first broken WR-S2TL b143 wing fitting tension
+    sized   ult 5.70 | first break 6.89 | BROKE AT 7.22 g (lets go 7.22) | first broken WR-S2TL b143 wing fitting tension
+    watched asks, max r unsized: VX-S6TL 1.14  VX-S6TR 1.14  HF-S6TL 1.46  HF-S6TR 1.46  VX-TPB 0.38  VX-TPT 0.75  HB-HB 3.79 ; members past 1: 79

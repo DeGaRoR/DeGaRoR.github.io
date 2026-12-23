@@ -1,1 +1,54 @@
-INTERIM
+DONE deform-tfcap: LS4 (on E = tailRootFrame=1 + minL 0.2), sized first break / atCap / stillUnder / kg: E 7.01 / 2 / 25 / +21.34; G (capfit 20) 6.78 / 0 / 6 / +21.65; H (box 0.20) 7.02 / 2 / 11 / +21.54; I (box 0.26) 7.43 / 0 / 12 / +27.42; J (box 0.20 + capfit 20) 7.02 / 0 / 5 / +21.43. All below ult 7.95. The box depth costs the converging tails nothing: it SAVES sizing kg (Beaver +10.75 -> +6.71 -> +5.19; C172 +6.46 -> +4.75 -> +4.14) for +0.1-0.4 kg unsized.
+
+Side: 6c2cdc8f1a (built ca19d5daef0f, uncommitted). Method as deform-tfminl: rr.js (unsized ratios + certificate), tools/_size_probe.js --tol=1.02 --rounds=5 --cap=8 [--capfit=20]
+<rules> --mapdir, sz2t.js --map <rules> (destroy unsized/sized). E references: LS4 E and Beaver E from deform-tfminl (same commit); C172 E run here. Files: tables.txt (every number
+per variant, incl. the deform-tailframe B reference rows), out/<V>_<plane>/.
+
+LS4 (ult 7.95)           E          G capfit20   H box .20    I box .26     J box .20+capfit20
+  beams                  508        508          508          510 (!)       508
+  unconv round 0         none       none         none         none          none
+  unconv per round       0,0,1,1,0,0 0,0,1,1,1,1 0,0,0,0,0,1  0,0,1,1,0,0   0,0,0,0,0,1
+  under per round        87,87,36,23,22,25  87,85,31,19,15,6  85,84,46,27,20,11  88,64,49,32,30,12  85,82,44,20,14,5
+  stillUnder / atCap     25 / 2     6 / 0        11 / 2       12 / 0        5 / 0
+  atCap rows             VX-S6T 1.86 -           VX-S6T 1.38  -             -
+  empty0 (box alone vs E) 220.01    220.01 (0)   220.03 (+0.02) 220.07 (+0.06) 220.03 (+0.02)
+  kg added               +21.34     +21.65       +21.54       +27.42        +21.43
+  kgByClass wing/fit/tail 18.6/2.23/0.43  18.55/2.49/0.52  18.66/2.41/0.37  23.73/3.40/0.15  18.63/2.35/0.36
+  first break unsized    3.30       3.30         3.23         3.37          3.23
+  lets go unsized        3.44       3.44         3.32         3.40          3.32
+  first break sized      7.01       6.78         7.02         7.43          7.02
+  lets go sized          7.01       7.04         7.03         7.43          7.03
+  sized first broken     WB-S2BL 294 fit  WB-S2BR 204 fit  WB-S2BL 294 fit  WF-WB 237 bond KINK  WB-S2BL 294 fit
+  watched asks unsized (max r): VX-S6T / HF-S6T / VX-TPB / VX-TPT / HB-HB
+                         9.04/2.93/1.16/1.57/0.75 (G = E: capfit acts in sizing only)
+                         H, J: 9.06/3.31/2.20/1.74/0.89     I: 5.91/3.27/1.81/1.55/0.77
+  members past 1         90         90           89           90            89
+ !! I has 510 beams: at box depth 0.26 the VX-S6BL/BR ties grow to 0.219 m, past minL 0.2, so they are made again (E drops them at 0.17 m). The certificate still converges
+    with them (unconv 0 at round 0). I's extra kg is WING (+5.1 kg vs E: 23.73 vs 18.6); its sized first break moves off the wing-root fitting to a wing-box bond kink at 7.43 g.
+    I have not traced why a tail-box change grows the wing; the sized wing members differ (see out/I_ls4/map_*.json vs ../deform-tfminl/out/E_ls4).
+Reading (LS4):
+ - Box depth 0.20 (H) does not shorten VX's ask (9.06 vs 9.04) and RAISES HF-S6T (2.93 -> 3.31), VX-TPB (1.16 -> 2.20); it does cut VX-S6T's at-cap residue (1.86 -> 1.38) and
+   stillUnder 25 -> 11, unconv only in the last round. Depth 0.26 (I) does cut VX-S6T to 5.91 (with the 2 VX ties back) and leaves nothing at cap.
+ - capfit 20 (G, J) clears the cap rows, as expected, but G's sized first break is LOWER (6.78 vs 7.01: WB-S2BR 204 instead of 294) and G has an unconverged case in rounds 2-5.
+ - No variant reaches ult 7.95; the LS4's sized limit stays a wing-root fitting / wing box at 6.8-7.4 g. The best: I at 7.43 g (+27.4 kg), J at 7.02 g with 5 still under (+21.4 kg).
+Beaver (ref E = B, ult 5.70)   E            H box .20      I box .26
+  beams                        485          485            485
+  unconv (round 0 / per round) none / all 0  none / all 0  none / all 0
+  under per round              158,43,29,15,10,4  130,41,30,13,3,1  106,47,22,10,4,0
+  stillUnder / atCap           4 / 4         1 / 1 (HR-HR 1.03)  0 / 0
+  empty0 (box alone vs E)      1116.26       1116.45 (+0.19)  1116.67 (+0.41)
+  kg added                     +10.75        +6.71          +5.19
+  kgByClass fit/tail           3.90/6.84     2.98/3.73      2.66/2.52
+  first break / lets go unsized & sized: 6.02 / 6.02 in all three (S1BR-WF 173)
+  watched max r: VX-S7T / VX-TPB / VX-TPT / HB-HB   5.64/2.29/2.15/5.79 -> 4.73/2.62/1.35/4.66 -> 4.42/2.68/1.31/3.99
+C172R (ult 5.70)               E            H box .20      I box .26      (ref deform-tailframe B, minL 0: 515 beams, +6.35 kg, converges r5, first break 6.48/6.90)
+  beams                        513 (!)      513            513
+  unconv                       none / all 0 none / all 0   none / all 0
+  under per round              105,37,21,11,4,2  87,29,20,8,2,0  73,29,13,0
+  stillUnder / atCap           2 / 0         0 / 0          0 / 0 (converged at round 3)
+  empty0 (box alone vs E)      717.34        717.46 (+0.12) 717.60 (+0.26)
+  kg added                     +6.46         +4.75          +4.14
+  first break unsized / sized  6.48 / 6.90   6.47 / 6.89    6.52 / 6.89
+  lets go unsized / sized      6.48 / 7.21   6.60 / 7.20    6.63 / 7.22
+  watched max r: VX-S6T / HF-S6T / VX-TPB / VX-TPT / HB-HB  1.39/1.66/0.27/0.75/4.76 -> 1.19/1.50/0.36/0.74/4.16 -> 1.14/1.46/0.38/0.75/3.79
+ !! C172 E is NOT C172 B: minL 0.2 drops its HR-S6TL/TR ties (0.191 m), so E has 513 beams vs B's 515 and does not converge in 5 rounds (2 still under) where B did.
