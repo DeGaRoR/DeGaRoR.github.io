@@ -1,0 +1,45 @@
+{
+ "size": [
+  844,
+  390
+ ],
+ "root": "/workspace/hb/C",
+ "cases": [
+  {
+   "case": "on",
+   "ok": false,
+   "liftS": 22.3,
+   "state": {
+    "boot": "gone",
+    "bootGone": true,
+    "hbGone": true,
+    "showGone": true,
+    "over": [],
+    "hb": {
+     "seen": [],
+     "chap": 0,
+     "stateAtChap": null
+    },
+    "topics": [],
+    "inLab": false,
+    "deck": null,
+    "hbReq": 0,
+    "hbLoaded": false,
+    "finish": [
+     632.9921875,
+     36
+    ]
+   },
+   "tap": [
+    "edTabFinish<edViewTabs<edProps<edWrap<wsUI"
+   ],
+   "errors": []
+  }
+ ],
+ "fails": [
+  "on: no chapter showed during the loading (the file arrived? no) - the case proves nothing",
+  "on: the picker's next never stood on the loading screen to be tapped",
+  "on: the phone is not dealt the Lab's deck (inLab false, topics in the deck null)"
+ ],
+ "secs": 27.3
+}

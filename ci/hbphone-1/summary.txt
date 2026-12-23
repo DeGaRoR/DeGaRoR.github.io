@@ -1,4 +1,4 @@
-RUNNING (A, B done; C running)
+DONE
 
 A  ref 1807000c63e8cd8f3096341a7d1224816b192e32 (claude/planes-handbook-7, built here, build exit 0)
   GATE HBPHONE: PASS
@@ -22,3 +22,17 @@ B  ref d9249785f80c396838395a9d64e01b9a6d2257cb (BUILDERS-HANDBOOK-1's built com
    miss  boot gone after 24 s / liftS 56.7 / chap 31 / seen ["07B:undefined","07C:undefined"] / over 0 / tap ["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]
   no case read "stuck": the loading screen lifted in both cases.
   touch emulation: no rig log line about touch/mobile emulation in B.log.
+
+C  ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (master, no handbook, committed build, nothing built), case on
+  GATE HBPHONE: FAIL (3)
+  FAIL lines:
+   [26.6s] FAIL on: no chapter showed during the loading (the file arrived? no) - the case proves nothing
+   [26.6s] FAIL on: the picker's next never stood on the loading screen to be tapped
+   [26.6s] FAIL on: the phone is not dealt the Lab's deck (inLab false, topics in the deck null)
+  (the sender expected only "no chapter showed"; two more FAIL lines appeared, both about the handbook's absence)
+  per case:
+   on    boot gone after 21 s / liftS 22.3 / chap 0 / seen [] / over 0 / tap ["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]
+  no case read "stuck": the loading screen lifted.
+  touch emulation: no rig log line about touch/mobile emulation in C.log.
+
+Exits: A 0, B 1, C 1. Times in meta.txt.

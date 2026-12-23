@@ -1,0 +1,11 @@
+[0.6s] gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[0.6s] INIT script before the load: (function(){var hb=null;try{Object.defineProperty(window,"FLYDIY_HB_SRC",{configurable:true,get:function(){return hb;},s
+[0.6s] load http://localhost:42115/flyDiy/index.html?profile=phone&day=afternoon&idle=0&update=1
+[21.6s] boot gone after 21 s
+[22.3s] PAGE_RIG ok
+[26.6s] FAIL on: no chapter showed during the loading (the file arrived? no) - the case proves nothing
+[26.6s] FAIL on: the picker's next never stood on the loading screen to be tapped
+[26.6s] FAIL on: the phone is not dealt the Lab's deck (inLab false, topics in the deck null)
+[26.6s] on FAIL {"chap":0,"seen":[],"over":0,"tap":["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]}
+HBPHONE [{"case":"on","ok":false}]
+GATE HBPHONE: FAIL (3)
