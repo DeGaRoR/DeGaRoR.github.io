@@ -44,7 +44,7 @@ const HTML = '<!doctype html><html><head><meta charset="utf-8"><style>body{margi
     await page.click('#gsel .gsO:has-text("Ferry dock")');
     s = await st();
     ok(!s.open && s.value === 'Ferry dock' && s.chg === 1, name + ': a click on a row picks it (' + s.value + ', change x' + s.chg + ') and shuts the list');
-    await page.click('#to'); await page.click('#gsel .gsO.dis', { force: true });   // (force: Playwright refuses an aria-disabled row - the click is the test) s = await st();
+    await page.click('#to'); await page.click('#gsel .gsO.dis', { force: true }); s = await st();   // (force: Playwright refuses an aria-disabled row - the click is the test)
     ok(s.open && s.value === 'Ferry dock', name + ': a greyed row is not picked (still ' + s.value + ', the list open)');
     await page.keyboard.press('Escape'); s = await st();
     ok(!s.open, name + ': Escape shuts it');
