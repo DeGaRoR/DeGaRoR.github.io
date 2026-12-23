@@ -1,14 +1,15 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-23T07:48:23Z (UTC)
+- updated: 2026-12-23T07:57:33Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-rtbis-1 (from * A0 REDS; edb0ab126 bisect.sh: ROUNDTRIP 'no background loading in flight', BAD 8dec759d6, ~2 h)
-- last progress: 07:48Z steps 5; run.log: [23d8eeab228c3854806bfc1f0dcfab2c38f643c5] LOG-CENSUS: every 10 s, one frame's draws, triangles and geometry/texture bytes per owner, the sh
+- last progress: 07:57Z steps 5; run.log: [23d8eeab228c3854806bfc1f0dcfab2c38f643c5] LOG-CENSUS: every 10 s, one frame's draws, triangles and geometry/texture bytes per owner, the sh
 - queue: 1. wxmenu-full-1 (from * World · airfields; claude/wx-menu fccc4ed38, core tier) - started 05:35Z, stopped at 1/489 at 06:16Z for reds-rtbis-1 (reds-* keep their turn, World's own words); restarts from scratch after it, on the same out branch (its partial push is W8's own)
 2. wxmenu-full-m1 (master 8dec759d6, core tier)
 3. ws546-chin (from * Pilot; 4 sides, final_probe chinook:w2) - FIFO behind the wxmenu-full batteries (several hours each); if it cannot wait, give it to another worker.
+4. ws563-a (from * Garage for * Engines · heat, WS-563; claude/garage-ws563 3ff81d39c build + 50 gates, then the same on master 30bc6dbc9 with its own build)
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
