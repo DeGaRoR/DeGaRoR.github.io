@@ -1,4 +1,5 @@
-[run_gates] 1/14 jobs done · running FLOATS 30 s, INTERIORCUT 9 s
+[run_gates] 1/14 jobs done · running LAWN 30 s, HOUSE 4 s
+[run_gates] 6/14 jobs done · running SIMWORKER-START 5 s, RPM 0 s
 === AA ===
 34/34 checks
 GATE AA: PASS
@@ -47,7 +48,7 @@ GATE AA: PASS
 37/37 checks
 GATE CLOUDGHOST: PASS
 === STRIPSURF ===
-(23.2 s)
+(12.6 s)
 GATE STRIPSURF: PASS
 === SIMWORKER-START ===
 10 checks, 0 failed
@@ -55,12 +56,11 @@ GATE SIMWORKER-START: PASS
 === CABIN ===
 103 checks
 GATE CABIN: PASS
-[run_gates] 8/14 jobs done · running LAWN 17 s, HOUSE 4 s
 === LAWN ===
 GATE LAWN
   ok   0 the default: the lawn ON, D (10 cm, 300 / m2 to 20 m: the user 17 Nov "d is best looking"), the tall band 40 cm  ({"on":true,"dens":300,"cutH":0.1,"reach":20,"tallH":0.4})
   ok   1a the lawn plants grass_plates alone  ({"grass_plates":747464})
-  info the lawn's cells: 194 built, mean 1.8 ms, the slowest 9.8 ms (dens 300, cell 4 m, node)
+  info the lawn's cells: 194 built, mean 2.0 ms, the slowest 11.8 ms (dens 300, cell 4 m, node)
   ok   1b none on the wild meadow, none on the runway's kill past its 1 m ramp  (wild 0, kill 0)
   ok   1c the pavement's edge: the last metre before the kill thins (bilinear, never the nearest node)  (10765 vs 33600 in the next metre)
   ok   2a the fully mown strip holds dens cards / m2 (dens 300)  (300.0 / m2 over 1980 m2)
@@ -80,7 +80,7 @@ GATE LAWN
   ok   10a auto: dense on ultra, off on every other preset (the user 8-9 Dec: an advanced option; ultra takes it)
   ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
   ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
-  ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, 5.02 ms (the near grass 1.53, the lawn 3.49))
+  ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, 5.17 ms (the near grass 1.44, the lawn 3.73))
   ok   11b a second event of the crash adds its marks; nothing already standing is planted again  (160 more tufts cut)
   ok   11c grass planted after the crash leaves the torn ground bare
   ok   11d the reset gives back the same grass  (169538 and 747464)
@@ -129,7 +129,6 @@ GATE QUADWIN: PASS
 === HOUSE ===
 signs: 12 on posts, 239 stands / spots; the nearest s74/i1 18.0 m from w20 apron:46:15
 GATE HOUSE: PASS
-[run_gates] 12/14 jobs done · running STRUTOPT 11 s, RPM 5 s
 === STRUTOPT ===
 1. absent rows are the old bytes
   ok   cub: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
@@ -333,21 +332,21 @@ GATE MISSIONPROPS: PASS
 GATE RPM: PASS
 
 ──────── summary ────────
-AA        PASS     0.0 s
+AA        PASS     0.1 s
 CLOUDGHOST PASS     0.2 s
-STRIPSURF PASS    23.3 s
-SIMWORKER-START PASS    20.6 s
-CABIN     PASS     0.5 s
-LAWN      PASS    36.0 s
-INTERIORCUT PASS    22.1 s
-QUADWIN   PASS     1.0 s
-HOUSE     PASS    28.5 s
-STRUTOPT  PASS    13.9 s
+STRIPSURF PASS    12.8 s
+SIMWORKER-START PASS    18.7 s
+CABIN     PASS     0.6 s
+LAWN      PASS    38.6 s
+INTERIORCUT PASS     3.2 s
+QUADWIN   PASS     1.1 s
+HOUSE     PASS    31.2 s
+STRUTOPT  PASS     3.0 s
 BC7       PASS     0.2 s
-FLOATS    PASS    31.9 s
+FLOATS    PASS    25.5 s
 MISSIONPROPS PASS     0.5 s
-RPM       PASS     8.8 s
-total            187.5 s
-wall              94.2 s  (jobs 2)
+RPM       PASS    10.1 s
+total            145.8 s
+wall              73.4 s  (jobs 2)
 
 BATTERY: PASS
