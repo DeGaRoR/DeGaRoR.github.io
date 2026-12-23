@@ -1,0 +1,6 @@
+HEAD f763da834c4991010985768429f210db3e5e9ad9
+start 2026-12-23T13:48:12Z
+build: build exit 0, never committed; build 6fba483fb8fd
+end 2026-12-23T15:03:41Z
+nproc 4; node v22.23.5
+ref f763da834 = f763da834c4991010985768429f210db3e5e9ad9. Built in a throwaway worktree first (build.log), nothing committed; then from flyDiy: cmd.txt. Ran beside pl-aero-g1's gate batch 07 and short probe jobs (prop5-prop10), at nice 5.

@@ -1,0 +1,38 @@
+SPEC engines [{"type":"e811_velis","mount":"nose","place":{"dx":0,"dy":0},"sense":1,"none":true}] prop {"D":1.91,"blades":2,"material":"wood","pitch":"standard","chord":0.1,"root":0.16,"spinner":{"shape":"ogive","len":2.2,"dia":0.17}} cage engPreset 34 engModel undefined cw_propD 1.91
+DEF powerplant e811_velis spec.prop {"pitch":"standard","pitchUsed":"standard","D":1.91,"powerW":0}
+CERT attached, limit 5.30 g, ult 7.95 g, 48584 ms
+PROP standard D 1.91 P 0.0 kW: Tstatic 0 N, kV2 0.0000; T at 10 / 15 / 20.8 m/s 0 / 0 / 0 N; launch wheel none
+WING stall AoA 14.8 deg (incidence 1.5 deg), Vs 21.8 m/s
+PLANE ls4 builds/candidates/ls4_2026-11.json mass 506 kg, Vs 21.8 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+PUSHREACH GREYED: reachable ~15.4 m/s, it flies from 23.9 - too fast for the slope: it flies from 24 m/s, the slope gives about 15 - a winch or a tow (25_airfield.js pushReach, the page's row)
+REST lowest node 107 at 0.069 m above the ground; wheels on ground 2; pitch -0.3 deg
+   0.0   h 1 V 0.8 vs -0.1 pitch -0 bank -0 aoa 14.3 (97% of stall) V/Vs 0.04 q 0.0 nz 1.00 de 0.00 thr 0.00 to 1909 m
+   5.0   h 1 V 6.9 vs -0.7 pitch -3 bank -0 aoa 7.0 (48% of stall) V/Vs 0.32 q 1.4 nz 1.14 de 0.00 thr 0.00 to 1901 m
+  10.0   h 1 V 11.9 vs -1.2 pitch -1 bank -0 aoa 8.9 (60% of stall) V/Vs 0.55 q -4.8 nz 0.92 de 0.00 thr 0.00 to 1883 m
+  15.0   h 1 V 12.3 vs -0.1 pitch 4 bank -0 aoa 8.1 (55% of stall) V/Vs 0.57 q -4.0 nz 1.04 de 0.00 thr 0.00 to 1861 m
+  20.0   h 1 V 13.5 vs -1.8 pitch -5 bank -0 aoa 7.3 (49% of stall) V/Vs 0.62 q 4.3 nz 1.09 de 0.00 thr 0.00 to 1841 m
+  25.0   h 1 V 16.5 vs -2.5 pitch -3 bank 1 aoa 10.1 (69% of stall) V/Vs 0.76 q -11.8 nz 0.64 de 0.00 thr 0.00 to 1820 m
+  25.1 LIFT-OFF 16.6 m/s, 265 m from the start
+  30.0   h 1 V 19.7 vs -7.7 pitch -19 bank 2 aoa 9.3 (63% of stall) V/Vs 0.91 q -11.1 nz 0.40 de 0.70 thr 0.00 to 1773 m
+  35.0   h 6 V 30.7 vs -19.9 pitch -57 bank -3 aoa 49.6 (336% of stall) V/Vs 1.41 q -90.2 nz 1.20 de 0.70 thr 0.00 to 1723 m
+        at tw_ski along -403.5 m, across -64.1 m (half-width 3.0)
+  35.6 BREAK x11 (total 11) agl 3.3 V 30.5 gPeak 3.1 first {"beam":194,"cls":"wing","t":37.58774999996749,"seam":"bond","grp":-1,"how":"kink"}
+       first break beam 194 cap tension 7.63 kN, compression 8.31 kN
+       its ends [47,"WB",[2.11,0.61,4.63],40,"WR",[2.11,0.76,5.11]] cls wing L 0.500
+  35.6 CRASHED: a wing member broke at 37.5999999999679
+END ls4 push: phase ROLL, outcome null; at tw_ski (409 m from its centre), surface 1, wet ?; breaks 11, yields 82, crashed true (a wing member broke), gPeak 3.1; glider -; landing -; phases 
+WHERE tw_ski along -403.5 m, across -64.1 m (half-width 3.0)
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 10 members
+  Y 481 AXLEC-S1TR gear atCap 657 inYield 1 peak 1.83x cap (3.568 kN)
+  Y 480 AXLEC-S1TL gear atCap 653 inYield 1 peak 1.88x cap (3.669 kN)
+  Y 159 WF-WB wing atCap 1 inYield 1 peak 13.46x cap (61.026 kN)
+  Y 160 WR-WB wing atCap 1 inYield 1 peak 7.33x cap (-49.759 kN)
+  Y 164 WF-WB wing atCap 1 inYield 1 peak 2.92x cap (-19.824 kN)
+  Y 165 WR-WB wing atCap 1 inYield 1 peak 6.42x cap (31.486 kN)
+  Y 186 WB-WR wing atCap 1 inYield 1 peak 1.48x cap (-56.410 kN)
+  Y 191 WF-WB wing atCap 1 inYield 1 peak 3.07x cap (26.420 kN)
+  Y 192 WB-WF wing atCap 1 inYield 1 peak 3.66x cap (35.963 kN)
+  Y 193 WR-WB wing atCap 1 inYield 1 peak 6.64x cap (-86.795 kN)
+WATER at the end 170.0 kg (A0 23 Dec: a local circuit dumps before downwind)
+VERDICTS []
+GLIDER null

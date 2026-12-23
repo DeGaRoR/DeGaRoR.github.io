@@ -1,0 +1,123 @@
+DONE - gliders-board2 (* Game, USER-ASKED), f763da834c4991010985768429f210db3e5e9ad9. 8 flights, --T=900 --yields=10, logs whole.
+Scoreboard (from each END line; outcome as printed):
+  ls4 winch        rc=0   phase ROLLOUT, outcome null; breaks 0, yields 0, crashed false; landing ON sink 0.38 at w23
+  ls4 cartow       rc=0   phase STOPPED, outcome completed; breaks 0, yields 0; landing ON sink 0.48 at w23
+  ls4 push         rc=0   phase ROLL, outcome null; breaks 11, yields 82, crashed true (a wing member broke); first break beam 194 wing bond kink at 35.6 s, agl 3.3
+  archae winch     rc=0   phase ROLLOUT, outcome null; breaks 4, yields 2724, crashed true (a fus member broke); first break beam 44 fus opening kink at 332.4 s, agl 0.5 V 6.0
+  archae cartow    rc=0   phase ROLL, outcome null; breaks 2, yields 53027, crashed true (a fus member broke); first break beam 46 fus at 50.5 s, agl 227.4
+  archae push      rc=124 NO END LINE: the job's own 'timeout 1500' stopped it; its trace ends at t 630.0, h 97, GLIDE
+  archae self w23  rc=0   phase GOAROUND, outcome gave-up; breaks 0, yields 0
+  archae self HOME rc=0   phase STOPPED, outcome completed; breaks 0, yields 0; landing ON sink 0.38
+
+stdout (word for word):
+== ls4 winch rc=0
+DEF powerplant e811_velis spec.prop {"pitch":"standard","pitchUsed":"standard","D":1.91,"powerW":0}
+CERT attached, limit 5.30 g, ult 7.95 g, 45444 ms
+   5.1 LIFT-OFF 29.1 m/s, 56 m from the start
+  31.1 RELEASED 378 m (the top of the launch (the back-release: the line 70° up)), line max 5.56 kN
+END ls4 winch: phase ROLLOUT, outcome null; at w23 (37 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 1.8; glider Glider Field downwind>base>final; landing ON  sink 0.38; phases CLIMB>GLIDE>FLARE>ROLLOUT
+WHERE w23 along -36.5 m, across 1.6 m (half-width 2.5)
+LINEPEAK ground 5.45 kN (1.10 W) at t 2.6 s, V 9.4 m/s, h 0.5 m; the line 7.6 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    2.46 kN (0.50 W) at t 5.1 s, V 29.1 m/s, h 0.9 m; the line 10.5 deg under the forward axis, -0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK climb  5.56 kN (1.12 W) at t 10.7 s, V 36.1 m/s, h 49.0 m; the line 46.5 deg under the forward axis, 0.0 deg to the right, -3.8 deg above the horizon
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 3 members
+  Y 480 AXLEC-S1TL gear atCap 28025 inYield 0 peak 1.82x cap (3.548 kN)
+  Y 481 AXLEC-S1TR gear atCap 27993 inYield 0 peak 1.78x cap (3.474 kN)
+  Y 472 HTL-VX wire atCap 3 inYield 0 peak 1.44x cap (-14.620 kN)
+== ls4 cartow rc=0
+DEF powerplant e811_velis spec.prop {"pitch":"standard","pitchUsed":"standard","D":1.91,"powerW":0}
+CERT attached, limit 5.30 g, ult 7.95 g, 41803 ms
+  28.6 LIFT-OFF 27.4 m/s, 274 m from the start
+  70.8 RELEASED 363 m (the top of the launch (the line 65 deg up)), line max 3.98 kN
+END ls4 cartow: phase STOPPED, outcome completed; at w23 (3 m from its centre), surface 0, wet ?; breaks 0, yields 0, crashed false, gPeak 2.1; glider Glider Field direct>downwind>base>final; landing ON  sink 0.48; phases CLIMB>GLIDE>FLARE>ROLLOUT>STOPPED
+WHERE w23 along 2.8 m, across 0.1 m (half-width 2.5)
+LINEPEAK ground 1.33 kN (0.27 W) at t 12.9 s, V 2.6 m/s, h 0.5 m; the line 7.1 deg under the forward axis, 0.0 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.81 kN (0.16 W) at t 29.2 s, V 27.8 m/s, h 1.8 m; the line 11.6 deg under the forward axis, 0.0 deg to the right, -0.4 deg above the horizon
+LINEPEAK climb  3.98 kN (0.80 W) at t 50.0 s, V 33.8 m/s, h 198.4 m; the line 59.1 deg under the forward axis, -0.0 deg to the right, -29.8 deg above the horizon
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 4 members
+  Y 481 AXLEC-S1TR gear atCap 29213 inYield 0 peak 1.81x cap (3.531 kN)
+  Y 480 AXLEC-S1TL gear atCap 29210 inYield 0 peak 1.78x cap (3.473 kN)
+  Y 474 HTR-VX wire atCap 45 inYield 0 peak 1.37x cap (-13.851 kN)
+  Y 472 HTL-VX wire atCap 2 inYield 0 peak 1.26x cap (-12.768 kN)
+== ls4 push rc=0
+DEF powerplant e811_velis spec.prop {"pitch":"standard","pitchUsed":"standard","D":1.91,"powerW":0}
+CERT attached, limit 5.30 g, ult 7.95 g, 48584 ms
+PUSHREACH GREYED: reachable ~15.4 m/s, it flies from 23.9 - too fast for the slope: it flies from 24 m/s, the slope gives about 15 - a winch or a tow (25_airfield.js pushReach, the page's row)
+  25.1 LIFT-OFF 16.6 m/s, 265 m from the start
+  35.6 BREAK x11 (total 11) agl 3.3 V 30.5 gPeak 3.1 first {"beam":194,"cls":"wing","t":37.58774999996749,"seam":"bond","grp":-1,"how":"kink"}
+       first break beam 194 cap tension 7.63 kN, compression 8.31 kN
+       its ends [47,"WB",[2.11,0.61,4.63],40,"WR",[2.11,0.76,5.11]] cls wing L 0.500
+END ls4 push: phase ROLL, outcome null; at tw_ski (409 m from its centre), surface 1, wet ?; breaks 11, yields 82, crashed true (a wing member broke), gPeak 3.1; glider -; landing -; phases 
+WHERE tw_ski along -403.5 m, across -64.1 m (half-width 3.0)
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 10 members
+  Y 481 AXLEC-S1TR gear atCap 657 inYield 1 peak 1.83x cap (3.568 kN)
+  Y 480 AXLEC-S1TL gear atCap 653 inYield 1 peak 1.88x cap (3.669 kN)
+  Y 159 WF-WB wing atCap 1 inYield 1 peak 13.46x cap (61.026 kN)
+  Y 160 WR-WB wing atCap 1 inYield 1 peak 7.33x cap (-49.759 kN)
+  Y 164 WF-WB wing atCap 1 inYield 1 peak 2.92x cap (-19.824 kN)
+  Y 165 WR-WB wing atCap 1 inYield 1 peak 6.42x cap (31.486 kN)
+  Y 186 WB-WR wing atCap 1 inYield 1 peak 1.48x cap (-56.410 kN)
+  Y 191 WF-WB wing atCap 1 inYield 1 peak 3.07x cap (26.420 kN)
+  Y 192 WB-WF wing atCap 1 inYield 1 peak 3.66x cap (35.963 kN)
+  Y 193 WR-WB wing atCap 1 inYield 1 peak 6.64x cap (-86.795 kN)
+== archae winch rc=0
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":10500}
+CERT attached, limit 3.80 g, ult 5.70 g, 51381 ms
+   5.1 LIFT-OFF 17.5 m/s, 35 m from the start
+  54.7 RELEASED 237 m (the top of the launch (the back-release: the line 70° up)), line max 1.03 kN
+ 332.4 BREAK x4 (total 4) agl 0.5 V 6.0 gPeak 1.8 first {"beam":44,"cls":"fus","t":334.4102500013644,"seam":"opening","grp":-1,"how":"kink"}
+       first break beam 44 cap tension 4.67 kN, compression 0.35 kN
+       its ends [2,"S0TL",[0,0.52,-0.27],6,"S1TL",[1.1,1.04,-0.29]] cls fus L 1.217
+END archae winch: phase ROLLOUT, outcome null; at w2 (24 m from its centre), surface 5, wet ?; breaks 4, yields 2724, crashed true (a fus member broke), gPeak 1.8; glider Jolene AFB 02/20 burn>downwind>base>final; landing -; phases CLIMB>GLIDE>FLARE>ROLLOUT
+WHERE w2 along 23.9 m, across 0.1 m (half-width 7.5)
+LINEPEAK ground 0.84 kN (0.52 W) at t 1.0 s, V 0.1 m/s, h 0.5 m; the line 0.1 deg under the forward axis, 0.9 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.81 kN (0.50 W) at t 5.4 s, V 18.3 m/s, h 1.1 m; the line 13.2 deg under the forward axis, -0.1 deg to the right, -0.2 deg above the horizon
+LINEPEAK climb  1.03 kN (0.63 W) at t 14.0 s, V 17.7 m/s, h 52.8 m; the line 32.2 deg under the forward axis, 0.0 deg to the right, -3.9 deg above the horizon
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 6 members
+  Y 44 S0TL-S1TL fus atCap 4 inYield 4 peak 4.70x cap (-1.663 kN)
+  Y 45 S0TR-S1TR fus atCap 3 inYield 4 peak 4.62x cap (-1.638 kN)
+  Y 49 S0TR-S1TL fus atCap 3 inYield 4 peak 4.89x cap (-1.434 kN)
+  Y 48 S0TL-S1TR fus atCap 3 inYield 3 peak 4.91x cap (-1.438 kN)
+  Y 46 S0TL-S1BL fus atCap 3029 inYield 0 peak 1.68x cap (-0.588 kN)
+  Y 47 S0TR-S1BR fus atCap 3025 inYield 0 peak 1.67x cap (-0.584 kN)
+== archae cartow rc=0
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":10500}
+CERT attached, limit 3.80 g, ult 5.70 g, 54145 ms
+  11.5 LIFT-OFF 17.1 m/s, 63 m from the start
+  50.5 BREAK x2 (total 2) agl 227.4 V 20.7 gPeak 1.5 first {"beam":46,"cls":"fus","t":52.47366666712832,"seam":null,"grp":-1,"how":"kink"}
+       first break beam 46 cap tension 6.27 kN, compression 0.35 kN
+       its ends [2,"S0TL",[0,0.52,-0.27],4,"S1BL",[1.1,-0.02,-0.29]] cls fus L 1.225
+END archae cartow: phase ROLL, outcome null; at HOME (313 m from its centre), surface 5, wet ?; breaks 2, yields 53027, crashed true (a fus member broke), gPeak 1.5; glider -; landing -; phases 
+WHERE HOME along -312.8 m, across -0.2 m (half-width 22.5)
+LINEPEAK ground 0.73 kN (0.45 W) at t 4.0 s, V 0.1 m/s, h 0.5 m; the line -0.0 deg under the forward axis, 1.5 deg to the right, -0.2 deg above the horizon
+LINEPEAK low    0.59 kN (0.36 W) at t 11.5 s, V 17.1 m/s, h 0.6 m; the line 11.1 deg under the forward axis, -0.0 deg to the right, -0.3 deg above the horizon
+LINEPEAK climb  1.01 kN (0.62 W) at t 49.5 s, V 20.5 m/s, h 223.3 m; the line 48.0 deg under the forward axis, 0.0 deg to the right, -34.1 deg above the horizon
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 4 members
+  Y 46 S0TL-S1BL fus atCap 2355 inYield 144 peak 5.35x cap (-1.866 kN)
+  Y 47 S0TR-S1BR fus atCap 2357 inYield 143 peak 5.27x cap (-1.839 kN)
+  Y 57 S1BR-S2TR fus atCap 3 inYield 1 peak 1.07x cap (-0.364 kN)
+  Y 56 S1BL-S2TL fus atCap 3 inYield 0 peak 1.04x cap (-0.353 kN)
+== archae push rc=124
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":10500}
+CERT attached, limit 3.80 g, ult 5.70 g, 65786 ms
+PUSHREACH offered: reachable ~17.9 m/s, it flies from 12.6 (25_airfield.js pushReach, the page's row)
+  19.2 LIFT-OFF 12.5 m/s, 217 m from the start
+== archae self w23 rc=0
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":10500}
+CERT attached, limit 3.80 g, ult 5.70 g, 66284 ms
+  10.2 LIFT-OFF 12.8 m/s, 64 m from the start
+END archae self: phase GOAROUND, outcome gave-up; at w23 (338 m from its centre), surface 3, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing -; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND
+WHERE w23 along 337.9 m, across 0.5 m (half-width 2.5)
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 3 members
+  Y 670 AXLEC-MST gear atCap 168 inYield 0 peak 1.07x cap (-0.580 kN)
+  Y 47 S0TR-S1BR fus atCap 39 inYield 0 peak 1.14x cap (-0.399 kN)
+  Y 46 S0TL-S1BL fus atCap 28 inYield 0 peak 1.12x cap (-0.391 kN)
+== archae self HOME rc=0
+DEF powerplant ruppert_e105 spec.prop {"pitch":"maker","pitchUsed":"maker","D":0.95,"powerW":10500}
+CERT attached, limit 3.80 g, ult 5.70 g, 64592 ms
+   6.4 LIFT-OFF 13.0 m/s, 39 m from the start
+END archae self: phase STOPPED, outcome completed; at HOME (567 m from its centre), surface 5, wet ?; breaks 0, yields 0, crashed false, gPeak 1.5; glider -; landing ON  sink 0.38; phases LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED
+WHERE HOME along 566.5 m, across 0.0 m (half-width 22.5)
+YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): 2 members
+  Y 46 S0TL-S1BL fus atCap 6116 inYield 0 peak 1.38x cap (-0.483 kN)
+  Y 47 S0TR-S1BR fus atCap 5792 inYield 0 peak 1.39x cap (-0.487 kN)
