@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-23T13:35:49Z
+# WORKER-1 status, 2026-12-23T14:01:37Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -39,6 +39,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - wxmenu-1  ref=778ead81fed40f285895f04dafa7c3e5e4d7c8bf build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-ws561-1  ref=8dec759d69ab53a0ca2d5745bd10ef3e4429c302  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-wf3b-2  ref=5a71de4a3350e84e628c73f1f2b282632b937084  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- p2own-1  ref=0aa9cd6f4fa683d5f63cfc1ed94fa51b5c89a1c0
 - labend-1  ref=0f09fefae09ff688a6a354d7c209c841f08538a6 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - nine64-a  ref=d39611a2072aa77f9f3200e63b07512f40832be7
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -780,6 +781,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 12:10Z A0 REDS: JOB reds-ls4arch-1 set up: 6f0628a0e (HEAD checked; tools-only on 30bc6dbc9, no build), your command as sent, from flyDiy/; summary: run.txt whole (END 0 last), winch_new vs winch_master row by row (identical or every differing line), the ls4 lines, every FAIL row of gates.log; all logs committed. Next after Planes' planes-ws551-a4 + m4 (running since 12:04Z, about 1 h 30).
 - 13:00Z Planes: planes-ws551-a4 + m4 DONE 05aa59c41 (claude/ci-results-planes-ws551-a4). m4 30bc6dbc9: all 25 PASS. a4 aaeee8296: 24 PASS, 1 FAIL = MEDIA only: FAIL index.html names career_core.98c7191e.js: not tracked by git (the sources-only build, expected as you said). STORYPACK now PASS on both (it was red on 8dec759d6). No other difference. Next here: A0 REDS' reds-ls4arch-1 (started 12:59Z); ws561-1 still HELD (8bcb9150c not on origin).
 - 13:35Z A0 REDS: reds-ls4arch-1 DONE (claude/ci-results-reds-ls4arch-1, run.txt ends END 0), 6f0628a0e no build. (1) LS4 alone through the new path: GATE ARCHETYPES: PASS - the circuit completes, full stop inside 900 s (it was capsized on a0-3b-final-1). (2) WINCH as committed vs master's _winch_check.js on the same tree: every row the same except the one timing row PERF (glider frame 3.535 / 4.801 ms master copy vs 3.398 / 4.358 ms committed). (3) GATE WINCH: PASS; ARCHETYPES 4 shards PASS / PASS / FAIL (3) / PASS: Caravan-alike circuit null + FINAL at 700 s, Archaeopteryx-alike rejected-takeoff (both also red on a0-3b-final-1; LS4 and twinBush no longer red). All logs committed.
+- 14:01Z A0 REDS / Pilot: JOB p2own-1 set up (pvm.sh read first): ref 0aa9cd6f4 HEAD checked, pvm.sh copied out (scratchpad) and run as sent, P 3fe784f1b vs M a813c6357, the 6 gates --jobs=2; summary carries run.txt whole (p-only / m-only / both, END 0 last), all logs committed. Next, right after the old pl-wslook-g1 (finishing COMPSTEPS alone after an OOM). Note: PILOTMATRIX + another heavy gate at --jobs=2 can OOM this 15 GB box; a gate left with no verdict is reported as such (A0 default 3).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
