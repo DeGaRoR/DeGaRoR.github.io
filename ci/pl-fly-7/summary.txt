@@ -1,103 +1,27 @@
-##### _flyhand_check.js (04:10:11)
-PASS the phone garage is the writer (role write, on true)
-PASS it keeps its snapshot (1 written, the last put 0 ms, error null, record true)
-  the record's parts: build fc868c104973|10, eye 3, census 697o267552v6c25e314, snap 21644 chars, flown 22891 chars
-  the garage page in 20170 ms wall; visuals set [["9f456d95c92596432ec7",103]]
-  garage trip boot 154 ms: snapshot(first), spec(first)
-  garage crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false,"fresh":true}
-  garage boot steps treeBins,aircraft,garage,editor,seed,snapshot,spec,restore,compile,firstFrame,recheck
-  the garage's seat wait {"waited":100,"timedOut":false,"fresh":true}
-PASS its Fly stores the intent and reloads after the record landed (reload 1, intent true)
-  the field page (both on) in 25699 ms wall; visuals set [["9f456d95c92596432ec7",103]]; the boot's recheck ran nothing; seat wait {"waited":100,"timedOut":false,"fresh":true}
-  both on trip boot 150 ms: world(no key), snapshot(first), spec(first), upload(first), worldCompile(first), frames(first), craft(first)
-  both on trip rollout 0 ms: nothing ran
-  both on crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false,"fresh":true}
-  both on boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
-PASS the field page reads the record (role read, read found)
-PASS (b) its boot snapshot is the garage's (hit 1, hit)
-PASS (c) one visual, the boot's recheck runs nothing (1 set, recheck nothing)
-  the field page (hand-over off) in 28583 ms wall; visuals set [["9f456d95c92596432ec7",103]]; the boot's recheck ran nothing; seat wait {"waited":100,"timedOut":false,"fresh":true}
-  hand-over off trip boot 150 ms: world(no key), snapshot(first), spec(first), upload(first), worldCompile(first), frames(first), craft(first)
-  hand-over off trip rollout 0 ms: nothing ran
-  hand-over off crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false,"fresh":true}
-  hand-over off boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
-PASS (b) the flag turns the hand-over off (on false, read null, hit 0)
-PASS (c) alone: one visual, the recheck runs nothing (1 set, recheck nothing, the export moved during the seat wait: true)
-  the field page (both off) in 31404 ms wall; visuals set [["4b8d03c52d37767f5c47",103],["12a65b76b5ab811c4f31",109]]; the boot's recheck ran snapshot,spec,craft; seat wait {"waited":100,"timedOut":false}
-  both off trip boot 150 ms: world(no key), snapshot(first), spec(first), upload(first), worldCompile(first), frames(first), craft(first)
-  both off trip recheck 1 ms: snapshot(key), spec(key), craft(key)
-    snapshot: the key moved at char 18159 of 21538 -> 21644: was "...avgas100LL","hue":0,"kind":"fuel","tint":null,"vessel":null,"vessels":[{"along":null,"bay":"nose","capacity":45,"dims":null,"finish":null,"form":"box","hue":null,"lv":0.9,"rot":0,"tint":null}]},"engin..." now "...avgas100LL","hue":0,"kind":"fuel","tint":null,"vessel":null,"vessels":[{"along":-0.17,"bay":"nose","capacity":45,"dims":{"H":0.354,"L":0.275,"W":0.606,"profile":[1,0.987,0.974,0.948,0.915,0.878,0.83,0..."
-    spec: the key moved at char 18159 of 21518 -> 21624: was "...avgas100LL","hue":0,"kind":"fuel","tint":null,"vessel":null,"vessels":[{"along":null,"bay":"nose","capacity":45,"dims":null,"finish":null,"form":"box","hue":null,"lv":0.9,"rot":0,"tint":null}]},"engin..." now "...avgas100LL","hue":0,"kind":"fuel","tint":null,"vessel":null,"vessels":[{"along":-0.17,"bay":"nose","capacity":45,"dims":{"H":0.354,"L":0.275,"W":0.606,"profile":[1,0.987,0.974,0.948,0.915,0.878,0.83,0..."
-    craft: the key moved at char 1 of 946 -> 946: was "...m1|w|{"build":"laptop","pv":20,"steady":"on","ground":"plain","scale":0.5,"cover":"off","scenery":"low","drawDist":"vis",..." now "...m2|w|{"build":"laptop","pv":20,"steady":"on","ground":"plain","scale":0.5,"cover":"off","scenery":"low","drawDist":"vis",..."
-  both off trip rollout 0 ms: nothing ran
-  both off crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false}
-  both off boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
-PASS the page of before (both flags off): 2 visual(s) set, its recheck ran snapshot,spec,craft
-  where the visual that flies differs, hand-over off -> both off: structure 0 leaves, numbers 754 values, the most 64 ulp, the largest step 8.881784197001252e-16, past float32 precision 0
-    v.people.0{ch20}.jobs.0.p.0: 0.054932710542323626 -> 0.05493271054232407 (64 ulp, step 4.440892098500626e-16)
-    v.parts.28.pivot.1: -0.02782947391034435 -> -0.02782947391034446 (32 ulp, step 1.1102230246251565e-16)
-    v.people.0{ch20}.jobs.1.p.0: -0.10920863473773057 -> -0.10920863473773101 (32 ulp, step 4.440892098500626e-16)
-    v.parts.62.pivot.1: 0.08235591557374419 -> 0.08235591557374386 (24 ulp, step 3.3306690738754696e-16)
-    v.parts.26.pivot.1: -0.04677637559078675 -> -0.04677637559078687 (18 ulp, step 1.249000902703301e-16)
-    v.parts.50.pivot.1: 0.037952257710637954 -> 0.03795225771063784 (16 ulp, step 1.1102230246251565e-16)
-    v.parts.51.pivot.1: 0.037958348359052735 -> 0.037958348359052624 (16 ulp, step 1.1102230246251565e-16)
-    v.parts.52.pivot.1: 0.037958348359052735 -> 0.037958348359052624 (16 ulp, step 1.1102230246251565e-16)
-    v.parts.57.pivot.1: 0.03810826907320522 -> 0.03810826907320511 (16 ulp, step 1.1102230246251565e-16)
-    v.parts.58.pivot.1: 0.03810826907320525 -> 0.03810826907320514 (16 ulp, step 1.1102230246251565e-16)
-    v.parts.59.pivot.1: 0.03810217633258678 -> 0.03810217633258667 (16 ulp, step 1.1102230246251565e-16)
-    v.parts.60.pivot.1: 0.03808942268286905 -> 0.03808942268286894 (16 ulp, step 1.1102230246251565e-16)
-    v.parts.32.pivot.1: 0.19384254652706817 -> 0.19384254652706784 (12 ulp, step 3.3306690738754696e-16)
-    v.parts.49.pivot.1: 0.03789153010189625 -> 0.037891530101896165 (12 ulp, step 8.326672684688674e-17)
-    v.parts.53.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
-    v.parts.54.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
-    v.parts.55.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
-    v.parts.56.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
-    v.parts.45.pivot.1: 0.09448912667514839 -> 0.09448912667514828 (8 ulp, step 1.1102230246251565e-16)
-    v.parts.61.pivot.1: 0.08235272716131428 -> 0.08235272716131417 (8 ulp, step 1.1102230246251565e-16)
-    v.parts.64.pivot.1: 0.08236548081103251 -> 0.0823654808110324 (8 ulp, step 1.1102230246251565e-16)
-    v.parts.65.pivot.1: 0.08237185763589114 -> 0.08237185763589125 (8 ulp, step 1.1102230246251565e-16)
-    v.parts.68.pivot.1: 0.08238779969803878 -> 0.08238779969803867 (8 ulp, step 1.1102230246251565e-16)
-    v.parts.33.pivot.1: 0.283998416101659 -> 0.28399841610165866 (6 ulp, step 3.3306690738754696e-16)
-  where the visual that flies differs, hand-over off -> both off: structure 0 leaves, numbers 754 values, the most 64 ulp, the largest step 8.881784197001252e-16, past float32 precision 0
-    v.people.0{ch20}.jobs.0.p.0: 0.054932710542323626 -> 0.05493271054232407 (64 ulp, step 4.440892098500626e-16)
-    v.parts.28.pivot.1: -0.02782947391034435 -> -0.02782947391034446 (32 ulp, step 1.1102230246251565e-16)
-    v.people.0{ch20}.jobs.1.p.0: -0.10920863473773057 -> -0.10920863473773101 (32 ulp, step 4.440892098500626e-16)
-    v.parts.62.pivot.1: 0.08235591557374419 -> 0.08235591557374386 (24 ulp, step 3.3306690738754696e-16)
-    v.parts.26.pivot.1: -0.04677637559078675 -> -0.04677637559078687 (18 ulp, step 1.249000902703301e-16)
-    v.parts.50.pivot.1: 0.037952257710637954 -> 0.03795225771063784 (16 ulp, step 1.1102230246251565e-16)
-    v.parts.51.pivot.1: 0.037958348359052735 -> 0.037958348359052624 (16 ulp, step 1.1102230246251565e-16)
-    v.parts.52.pivot.1: 0.037958348359052735 -> 0.037958348359052624 (16 ulp, step 1.1102230246251565e-16)
-    v.parts.57.pivot.1: 0.03810826907320522 -> 0.03810826907320511 (16 ulp, step 1.1102230246251565e-16)
-    v.parts.58.pivot.1: 0.03810826907320525 -> 0.03810826907320514 (16 ulp, step 1.1102230246251565e-16)
-    v.parts.59.pivot.1: 0.03810217633258678 -> 0.03810217633258667 (16 ulp, step 1.1102230246251565e-16)
-    v.parts.60.pivot.1: 0.03808942268286905 -> 0.03808942268286894 (16 ulp, step 1.1102230246251565e-16)
-    v.parts.32.pivot.1: 0.19384254652706817 -> 0.19384254652706784 (12 ulp, step 3.3306690738754696e-16)
-    v.parts.49.pivot.1: 0.03789153010189625 -> 0.037891530101896165 (12 ulp, step 8.326672684688674e-17)
-    v.parts.53.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
-    v.parts.54.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
-    v.parts.55.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
-    v.parts.56.pivot.1: 0.03762852278791637 -> 0.037628522787916285 (12 ulp, step 8.326672684688674e-17)
-    v.parts.45.pivot.1: 0.09448912667514839 -> 0.09448912667514828 (8 ulp, step 1.1102230246251565e-16)
-    v.parts.61.pivot.1: 0.08235272716131428 -> 0.08235272716131417 (8 ulp, step 1.1102230246251565e-16)
-    v.parts.64.pivot.1: 0.08236548081103251 -> 0.0823654808110324 (8 ulp, step 1.1102230246251565e-16)
-    v.parts.65.pivot.1: 0.08237185763589114 -> 0.08237185763589125 (8 ulp, step 1.1102230246251565e-16)
-    v.parts.68.pivot.1: 0.08238779969803878 -> 0.08238779969803867 (8 ulp, step 1.1102230246251565e-16)
-    v.parts.33.pivot.1: 0.283998416101659 -> 0.28399841610165866 (6 ulp, step 3.3306690738754696e-16)
-PASS (b) IDENTITY: the visual the field page flies is byte-identical with and without the hand-over (9f456d95c92596432ec7 / 9f456d95c92596432ec7)
-PASS (c) IDENTITY: the visual the fixed page flies is the page of before's last one, the same structure (0 leaves differ), 754 numbers rounded differently, none past float32 precision (0), the most 64 ulp, the largest step 8.881784197001252e-16 (9f456d95c92596432ec7 / 12a65b76b5ab811c4f31)
-PASS IDENTITY: the garage's record is the field page's own capture (9f456d95c92596432ec7 / 9f456d95c92596432ec7)
-PASS IDENTITY: spec the same (d999e7dbcfe7be1b9138 / d999e7dbcfe7be1b9138 / d999e7dbcfe7be1b9138)
-PASS IDENTITY: cg the same ([0.6767975977661469,0.5843553081751639] / [0.6767975977661469,0.5843553081751639] / [0.6767975977661469,0.5843553081751639])
-PASS IDENTITY: mass the same (477.2991557172329 / 477.2991557172329 / 477.2991557172329)
-PASS IDENTITY: bench the same (48a0497e2c0c6981932f / 48a0497e2c0c6981932f / 48a0497e2c0c6981932f)
-PASS IDENTITY: plaque the same (b51a60734da64be0e618 / b51a60734da64be0e618 / b51a60734da64be0e618)
-PASS IDENTITY: keys the same (cfd3ffd79ce42d725e4f / cfd3ffd79ce42d725e4f / cfd3ffd79ce42d725e4f)
-PASS IDENTITY: sim the same ({"n":97,"m":477.29276347272514,"beams":404} / {"n":97,"m":477.29276347272514,"beams":404} / {"n":97,"m":477.29276347272514,"beams":404})
-PASS a changed build rebuilds (hit 0, inputs differ, parts snap,flown)
-PASS its visual is its own capture, not the record (1 set, hit 0, own captures 1; digest 9f456d95c92596432ec7 / the record 9f456d95c92596432ec7)
-  field changed trip boot 150 ms: world(no key), snapshot(first), spec(first), upload(first), worldCompile(first), frames(first), craft(first)
-  field changed trip rollout 0 ms: nothing ran
-  field changed crew bodies edCrew1:ch20, pending false, seat wait {"waited":100,"timedOut":false,"fresh":true}
-  field changed boot steps treeBins,aircraft,garage,editor,seed,world,town,parking,trees,ring,settle,snapshot,bake,spec,restore,images,upload,worldCompile,compile,firstFrame,frames,craft,recheck
-GATE FLYHAND: PASS
-##### _flyhand_check.js exit 0
+DONE pl-fly-7 (FORK-FLY): GATE FLYHAND: PASS (exit 0)
+
+ref ed34ac91b718971db8139a294e61a54ae30f56aa (claude/perf-flyload-1), built here (uncommitted, never pushed; build exit 0). node --max-old-space-size=8192 tools/_flyhand_check.js, 04:10-04:12Z, alone on the box; full stdout in run.log.
+
+== every PASS/FAIL row and the GATE line, word for word:
+  PASS the phone garage is the writer (role write, on true)
+  PASS it keeps its snapshot (1 written, the last put 0 ms, error null, record true)
+  PASS its Fly stores the intent and reloads after the record landed (reload 1, intent true)
+  PASS the field page reads the record (role read, read found)
+  PASS (b) its boot snapshot is the garage's (hit 1, hit)
+  PASS (c) one visual, the boot's recheck runs nothing (1 set, recheck nothing)
+  PASS (b) the flag turns the hand-over off (on false, read null, hit 0)
+  PASS (c) alone: one visual, the recheck runs nothing (1 set, recheck nothing, the export moved during the seat wait: true)
+  PASS the page of before (both flags off): 2 visual(s) set, its recheck ran snapshot,spec,craft
+  PASS (b) IDENTITY: the visual the field page flies is byte-identical with and without the hand-over (9f456d95c92596432ec7 / 9f456d95c92596432ec7)
+  PASS (c) IDENTITY: the visual the fixed page flies is the page of before's last one, the same structure (0 leaves differ), 754 numbers rounded differently, none past float32 precision (0), the most 64 ulp, the largest step 8.881784197001252e-16 (9f456d95c92596432ec7 / 12a65b76b5ab811c4f31)
+  PASS IDENTITY: the garage's record is the field page's own capture (9f456d95c92596432ec7 / 9f456d95c92596432ec7)
+  PASS IDENTITY: spec the same (d999e7dbcfe7be1b9138 / d999e7dbcfe7be1b9138 / d999e7dbcfe7be1b9138)
+  PASS IDENTITY: cg the same ([0.6767975977661469,0.5843553081751639] / [0.6767975977661469,0.5843553081751639] / [0.6767975977661469,0.5843553081751639])
+  PASS IDENTITY: mass the same (477.2991557172329 / 477.2991557172329 / 477.2991557172329)
+  PASS IDENTITY: bench the same (48a0497e2c0c6981932f / 48a0497e2c0c6981932f / 48a0497e2c0c6981932f)
+  PASS IDENTITY: plaque the same (b51a60734da64be0e618 / b51a60734da64be0e618 / b51a60734da64be0e618)
+  PASS IDENTITY: keys the same (cfd3ffd79ce42d725e4f / cfd3ffd79ce42d725e4f / cfd3ffd79ce42d725e4f)
+  PASS IDENTITY: sim the same ({"n":97,"m":477.29276347272514,"beams":404} / {"n":97,"m":477.29276347272514,"beams":404} / {"n":97,"m":477.29276347272514,"beams":404})
+  PASS a changed build rebuilds (hit 0, inputs differ, parts snap,flown)
+  PASS its visual is its own capture, not the record (1 set, hit 0, own captures 1; digest 9f456d95c92596432ec7 / the record 9f456d95c92596432ec7)
+  GATE FLYHAND: PASS
