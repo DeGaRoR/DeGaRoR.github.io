@@ -1,0 +1,38 @@
+##### SNAPSAME at 029138d85: node tools/_snapsame_check.js (05:15:36)
+/workspace/wt-pl-phys2-5s/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /workspace/wt-pl-phys2-5s/flyDiy/tools/flight_core.js was built from other sources (body-sha256 0db1318ab11277d6, its src/core now 61b734998a4fdc39) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-pl-phys2-5s/flyDiy/tools/_core_fresh.js:26:20)
+    at Object.core (/workspace/wt-pl-phys2-5s/flyDiy/tools/_treecrash_lib.js:16:61)
+    at Object.<anonymous> (/workspace/wt-pl-phys2-5s/flyDiy/tools/_snapsame_check.js:25:15)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+##### exit 1
+##### node tools/_snapsame_check.js --selftest (05:15:36)
+/workspace/wt-pl-phys2-5s/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /workspace/wt-pl-phys2-5s/flyDiy/tools/flight_core.js was built from other sources (body-sha256 0db1318ab11277d6, its src/core now 61b734998a4fdc39) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-pl-phys2-5s/flyDiy/tools/_core_fresh.js:26:20)
+    at Object.core (/workspace/wt-pl-phys2-5s/flyDiy/tools/_treecrash_lib.js:16:61)
+    at Object.<anonymous> (/workspace/wt-pl-phys2-5s/flyDiy/tools/_snapsame_check.js:25:15)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+##### exit 1
