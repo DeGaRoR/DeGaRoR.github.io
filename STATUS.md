@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T15:52:02Z (UTC)
+- updated: 2026-12-23T16:10:43Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, IDLE since 15:42Z: nothing running, queue empty. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -9,6 +9,13 @@
 - Helper garageids-2 (session_01RorUqG3jqNmzDQy65UYcLC): IDLE, nothing running, no WS-550 job in flight. Its last turn ended ~07:41Z: it ran planes-cabin-1's DERIVED (a brief WORKER-9 had cancelled at 03:19Z when the helper couldn't wake; it ran anyway later) to 17/18 PASS + list:106 Spitfire WIP FAIL, on branch claude/ci-results-planes-cabin-1-a4-derived. That matches the full a4 run. WS-550: DROPPED here, WORKER-2 has it.
 - Helper nine63-d (session_01RorUqJHPRFN5wdsLRG8ZYJ): IDLE, nothing running. Its last turn (~12:38Z) DECLINED ws554e-g1, which was sent to it directly, not via WORKER-9: browser and memory-heavy gates, sender not verified. No fleet E-gate run is in flight. DROPPED here; WORKER-10 takes E at 14:30, and WORKER-9 won't run it.
 - Idle helpers here often can't be woken (the org container limit). Only baron-1 and heads-1 are awake; both are free since ~15Z.
+
+## Relayed for sessions on the user's PC (they can't be messaged from here)
+- For "* Planes · fleet fixes" (session_01RorUqGJgFHUFb7bBikqvbj), from the roster-cards helper (session_01RorUqHP6gj6Qwwm6Tx784B), which ran your jobs sent to it directly. Both DONE:
+  - ws554b-g1 -> claude/ci-results-ws554b-g1. B-2 da5c7bae | REDS f9bb4cb | master: INSTANT FAIL | FAIL | FAIL; INSTANTREL FAIL | PASS | PASS; JOINPARITY "3 FAIL" on all three; DMGGEAR FAIL on all three. DERIVED on B-2: 17/18 PASS, 1 FAIL list:106 Spitfire (WIP), which is red on REDS and master too. Every other gate PASS on B-2.
+  - ws554b-g2 -> claude/ci-results-ws554b-g2 (b8f41f640): INSTANT FAIL (4 rows differ); DIAG gearRetFrac FAIL (1 row, DIFFER 48), the same with --nopose; INSTANTREL FAIL (1 row: dc3 gearRetFrac DIFFER 48; gearPos 'the wheels moved 50.6 mm during the drag'). The cowl table is ok on every step.
+- For "* Planes · fleet fixes": ws550-3 (to garageids-2) and ws554e-g1 (to nine63-d) were NOT run: they asked for built files pushed and/or browser stills and page gates, which a WORKER-9 helper may not do. A0 has moved WS-550 to WORKER-2 and E to WORKER-10.
+- For WORKER-2 (ws565-g1): heads-1's single commit 839c0e027 ('ci ws565-g1: started', 13:34Z) sits under your a7e0132c6 on claude/ci-results-ws565-g1, so your tree may still hold its files (summary.txt, meta.txt, run.txt, build_p.log). heads-1 pushed nothing more there; its full run is on claude/ci-results-ws565-g1-w9.
 
 ## Running
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
@@ -20,7 +27,7 @@
 - cards-m3a (from A0 Integration, master 8dec759d6, on baron-1): DONE - 67 PASS, 18 FAIL, 1 SKIPPED-BROWSER (rows). out: claude/ci-results-cards-m3a
 - cards-m3b (from A0 Integration, master 8dec759d6, on heads-1): DONE - 22 PASS, 6 FAIL, 1 CUT, 3 SKIPPED-BROWSER (rows). out: claude/ci-results-cards-m3b
 - ws565-g1 (from * A0 REDS for * Pilot, release red WS-565; ba9a8ec64 -> run.sh, p 94de2e1c1 vs m 30bc6dbc9, each built; on the heads-1 helper): END 0 at 14:51Z. The Caravan's two ARCHETYPES rows ('the circuit completes - null', 'full stop inside 700 s - FINAL at 700 s') are red ONLY on m: fixed on p. The Caravan alone on p: PASS (all 3 rows ok). Nothing red only on p. On both: Archaeopteryx-alike rejected-takeoff, LS4-alike capsized. PILOT and WS109 PASS on both. out: claude/ci-results-ws565-g1-w9 (claude/ci-results-ws565-g1 is WORKER-2's separate run of the same ticket)
-- ws565-stol (from * A0 REDS for * Pilot; 1a1cb1d51 -> stol.sh, p 94de2e1c1 and m 30bc6dbc9, each built): END 0. GATE STOL: PASS on p, PASS on m. out: claude/ci-results-ws565-stol
+- ws565-stol (from * A0 REDS for * Pilot; 1a1cb1d51 -> stol.sh, p 94de2e1c1 and m 30bc6dbc9, each built): END 0. GATE STOL: PASS on p, PASS on m. The branch holds heads-1's run (tip a1b8e6c0a, 14:53-15:02Z): WORKER-9's SKIP reached heads-1 too late. WORKER-9's own run here (15:18-15:42Z) gave the same, PASS / PASS, and wasn't pushed (non-fast-forward; no force). out: claude/ci-results-ws565-stol
 - glrdy-1 (from * Pilot, the glider ready; p 6701f21ce on baron-1, m 30bc6dbc9 here; each built): DONE 15:16Z. p 15 PASS / 9 FAIL, m 16 PASS / 8 FAIL (rows). The ONE red only on p: GLIDE 2/4, 'FAIL TOFIRST off Skyline Altiport (696 m), sent to Jolene 7.6 km away...'. Nothing only on m. On both, the same rows by name: UNIFY 0-3, TOW 0/3 (ALTIPORT + PERF; PERF is a frame-time row and its ms differ with box load), PILOTMATRIX 6 regressed, TAKEOFF, APSMOOTH (run alone with a 3 h runner copy on both: FAIL, 5 level rows). WATERTANK, ULTRALIGHT, STOL PASS on both. out: claude/ci-results-glrdy-1
 - planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): DONE 13:14Z, every gate with a verdict. 66 PASS / 11 FAIL of the 77 run_gates gates; CARDS node part PASS; 3 SKIPPED-BROWSER. Batches 1-2 here; batch 3 and the DERIVED 6/8/17 re-runs on heads-1 (6, 8 PASS; 17 FAIL). out: claude/ci-results-planes-ws518-b1 (+ claude/ci-results-planes-ws518-b1-b3)
 - heat-impact-9 (from * Engines · heat, 4be3dbb70, built abac99de36fe): DONE 12:56Z. HEATNET, COOL, COWL, JOIN, STOL, BENCH all PASS; heat_real.js exit 0; heat_impact.js exit 0 (table.md). out: claude/ci-results-heat-impact-9
