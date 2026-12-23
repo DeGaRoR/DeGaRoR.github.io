@@ -1,5 +1,7 @@
-RUNNING heatnet-h1d-1 on b461c3ade (claude/engines-heat-h1d-wip), the FULL battery: PASS 114 / FAIL 15 / NO VERDICT 0 (of 129 gates so far)
+BRANCH SIDE DONE heatnet-h1d-1 on b461c3ade (claude/engines-heat-h1d-wip), the FULL battery: PASS 418 / FAIL 40 / NO VERDICT 2 (of 460 gates); master 30bc6dbc9 side of the 42 reds RUNNING
 
-as of 2026-12-23T17:04:42Z; runner progress: [run_gates] 502/511 jobs done · running DMGPAGEW 161 s
-skip: 0. run_gates prints a gate only when it and every earlier gate in its list are done, so 'so far' lags the job count.
-the full summary (every verdict, HEATNET's section, FAIL rows by side) comes when the run ends.
+run_gates exit 1, UTC 2026-12-23T08:49:40Z -> 2026-12-23T17:13:51Z
+NO VERDICT (exit code null, no GATE line): STRIPINC, INSTANT - re-run alone at --jobs=1 after the master side (labelled; the NO VERDICT stays)
+FAIL: CLOUDSOFT, TAKEOFF, RADIALDIV, TAXICLEAR, ALTIPORT, UNIFY, LINEUP, TAILWHEEL, FLIGHTQ, DESTTO, ROUTE, TOW, UISMOKE-PHONEFLY, PHONETAP, TREECRASH, DMGGEAR, SKIS, DMGCLUSTERS, DMGSETTLE, DMGWALL, DMGDAMP, DMGTYRE, DMGSCAR, DMGDETERMINISM, FRAMECOST, ROUNDTRIP, REALREFS, CONTACT, TERRAINMATCH, DESIGNCHECK, JOINPARITY, PARTS, ENGUNITS, OBSTACLE, MICRO, NOCONES, TREESHEETS, WINGFLEX, ENGCONFIG, LAZY
+HEATNET: PASS (its full section is being re-run alone with --verbose, since a passing gate prints only its last 3 lines without it)
+the full summary comes when the master side ends.
