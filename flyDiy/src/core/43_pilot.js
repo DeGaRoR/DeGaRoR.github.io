@@ -797,7 +797,7 @@ function makePilot(sim, def, world, opts) {
     const site = (siteOrTaxiOut && !Array.isArray(siteOrTaxiOut)) ? siteOrTaxiOut : null;
     ap.site = site;
     ap.atHold = (opts && opts.atHold) || null;
-    ap.path = null; ap.pathI = 0; ap.stopAfterLineup = false; ap.taxiIn = false; holdN = 0; planN = 0; ap.pivSpot = null; ap.pivSpotT = null; ap.holdBack = false; ap.valleyHdg = null; ap.valleyChecked = false; ap.climbHold = null; ap.toWaitT = null; ap.flareGuard = null; ap.flareGuardN = 0;
+    ap.path = null; ap.pathI = 0; ap.stopAfterLineup = false; ap.taxiIn = false; holdN = 0; planN = 0; ap.pivSpot = null; ap.pivSpotT = null; ap.pivSg = 0; ap.holdBack = false; ap.valleyHdg = null; ap.valleyChecked = false; ap.climbHold = null; ap.toWaitT = null; ap.flareGuard = null; ap.flareGuardN = 0;
     ap.taxiOut = Array.isArray(siteOrTaxiOut) && siteOrTaxiOut.length ? siteOrTaxiOut
                : (site && site.taxiOut) || null;
     to = landable(from, to);
@@ -986,6 +986,36 @@ function makePilot(sim, def, world, opts) {
   // G2450: the room a turn on the spot asks from a strip's end - the half-span + 1.5 m (the wing sweeps round the CG),
   // 6 m at least (the tail's swing behind the mains)
   const pivRoom = () => Math.max(6, ((def.params.gen && def.params.gen.span > 0) ? def.params.gen.span / 2 : 5) + 1.5);
+  // PILOT-REDS (22 Dec, GATE TAKEOFF 'turn-around (cub, East Point): never off the strip'): A TAILDRAGGER'S TURN AT THE END,
+  // CENTRED ON THE STRIP. Its pivot is about the inside wheel (G1938: the inside brake locked), so the CG walks one track
+  // toward the inside of the turn - the user's Cub (track 1.78 m) stopped on East Point's centreline 5.7 m from the closed
+  // end, turned left and rolled from 1.9 m off it, on the gravel apron a43 that laps the 6 m strip's left flank there
+  // (7.5 s off the strip's surface before the roll). The pilot sets the turn up as one does: the way round chosen first -
+  // toward the side whose ground at the swing's end (1-2 half-tracks out) is the strip's own, then the side clearer of solid
+  // things, else the shorter way - and the turn's spot moved a half-track to the other side, so the swing runs from one
+  // half-track off the centreline to the other (0.89 m each side for the Cub) and the wheels stay inside the middle 3.6 m
+  const halfTr = (() => {
+    const R = def && def.refs, N = def && def.nodes;
+    if (!R || !R.mains || !R.mains.length || !N) return 0;
+    let lo = Infinity, hi = -Infinity;
+    for (const i of R.mains) if (N[i]) { lo = Math.min(lo, N[i].p[2]); hi = Math.max(hi, N[i].p[2]); }
+    return hi > lo ? (hi - lo) / 2 : 0;
+  })();
+  // the way round (+1 left, pivotFly's piv.sg) for a turn about the spot L (world x, z), the nose `nose`, toward `hdgT`
+  const pivSide = (L, nose, from, hdgT) => {
+    const lf = [-nose[1], nose[0]], own = surfNow(from && from.surface);
+    const ownAt = sg => {
+      if (!(world && typeof world.surface === 'function') || !(from && from.surface != null)) return 0;
+      let n = 0;
+      for (const k of [1, 1.5, 2]) if (world.surface(L[0] + lf[0] * sg * halfTr * k, L[1] + lf[1] * sg * halfTr * k) === own) n++;
+      return n;
+    };
+    const a = ownAt(1), b = ownAt(-1);
+    if (a !== b) return a > b ? 1 : -1;
+    const sa = solidAt(L[0] + lf[0] * 3, L[1] + lf[1] * 3), sb = solidAt(L[0] - lf[0] * 3, L[1] - lf[1] * 3);
+    if (Math.min(sa, sb) < 30 && Math.abs(sa - sb) > 0.5) return sa > sb ? 1 : -1;
+    return wrapPi(hdgT - Math.atan2(nose[1], nose[0])) >= 0 ? 1 : -1;
+  };
   // G1943: THE HUMAN IN THE LOOP (a profile's skill; the expert never enters it) - the reaction's delay line on the
   // stick and pedals, the ham-fist's disturbance (an Ornstein-Uhlenbeck sequence, 0.3 s, from a fixed seed: every
   // flight of a profile is the same flight, the gates stay deterministic)
@@ -2106,6 +2136,35 @@ function makePilot(sim, def, world, opts) {
   // clear, the turn here before a roll on, and the centreline before the route's nodes.
   // -> null (no turn-around, or the route clears), else { turn, first (the roll on, or null), then (the path after the
   // turn), at (the path handed to the follower now), hdg, route, pose, why }
+  // PILOT-REDS (22 Dec, GATE TAXICLEAR 11a): THE PATTERN'S U-TURN AT AN END, MOVED IN OFF THE SOLID THINGS THERE. The lane
+  // U-turn (25_airfield sitePattern: la / lb 27 kIn from the end, lc 51 kIn) is drawn from the strip alone; a solid thing ON
+  // the strip's end is met by its footprint, never its centre (the user, 15 Dec: "leave the shed - the plane is wrong").
+  // The metal Cessna on Cabin Lake Meadow (w11, 235 x 7 m) backtracked to end1 and turned 14.4 m from it, where the field
+  // shed s82 covers the strip's last 5.88 m: drawn 3.09 m off the shed, the wheels' widening of a 2 m-wide U-turn 1.24 m
+  // into it (all eight of its poses that ride that U-turn). Swept as turnAtPose sweeps a route (the half-span + the
+  // margin + the wheels' shortfall, bandOf) and fouled there, the U-turn's three corners move in along the strip, 1 m
+  // at a time, until the sweep clears - never past the next node in (d), never over 24 m; nothing near, nothing moves
+  // (the route, to the bit). -> the pattern to build the path on (PN itself, or a copy with the corners moved)
+  const uturnIn = (PN, ids, frm) => {
+    const R = world && world.obstacles;
+    if (!R || !(R.count > 0) || !isFinite(RgMin) || typeof patternPath !== 'function') return PN;
+    const ia = ids.findIndex(id => /^l[01]a$/.test(id));
+    if (ia < 0) return PN;
+    const T = ids[ia][1], byId = {};
+    for (const n of PN.nodes) byId[n.id] = n;
+    const la = byId['l' + T + 'a'], lb = byId['l' + T + 'b'], lc = byId['l' + T + 'c'], dn = byId['d' + T];
+    if (!la || !lb || !lc || !dn || ids[ia + 1] !== lb.id || ids[ia + 2] !== lc.id) return PN;
+    const half = patOpts.half || 6, mk = nodes => { try { return patternPath(Object.assign({}, PN, { nodes }), ids, 1.0, frm); } catch (e) { return null; } };
+    const p0 = mk(PN.nodes);
+    if (!p0 || !p0.pts || sweepOf(p0.pts, bandOf(p0.pts, half)).d >= 0) return PN;
+    const ix = dn.x - lc.x, iz = dn.z - lc.z, il = Math.hypot(ix, iz) || 1e-9, u = [ix / il, iz / il];
+    for (let dd = 1; dd <= Math.min(24, il - 3); dd += 1) {
+      const nodes = PN.nodes.map(n => (n === la || n === lb || n === lc) ? Object.assign({}, n, { x: n.x + u[0] * dd, z: n.z + u[1] * dd }) : n);
+      const p = mk(nodes);
+      if (p && p.pts && sweepOf(p.pts, bandOf(p.pts, half)).d >= 0) return Object.assign({}, PN, { nodes, uturnIn: dd });
+    }
+    return PN;
+  };
   const turnAtPose = (cg, nose, from, route, PN, ids) => {
     const R = world && world.obstacles;
     if (!R || !(R.count > 0) || !route || !route.pts || route.pts.length < 2 || !isFinite(RgMin)) return null;
@@ -2361,7 +2420,7 @@ function makePilot(sim, def, world, opts) {
             }
           }
         }
-        const P2 = Object.assign({}, PAT, { nodes });
+        const P2 = onStrip ? uturnIn(Object.assign({}, PAT, { nodes }), ids, [cg[0], cg[2]]) : Object.assign({}, PAT, { nodes });   // PILOT-REDS: uturnIn
         ap.path = patternPath(P2, ids, 1.0, [cg[0], cg[2]]);
         // G2490 ALTIPORT-TAXI: a turn-around on the strip swept against what stands there (turnAtPose, above)
         if (onStrip) { ap.pivAt = turnAtPose(cg, nose, from, ap.path, P2, ids); if (ap.pivAt) ap.path = ap.pivAt.at; }
@@ -2398,10 +2457,15 @@ function makePilot(sim, def, world, opts) {
       const onC = (x, z) => { const s = (x - from.x) * ux + (z - from.z) * uz; return [from.x + ux * s, from.z + uz * s]; };
       // ALTI-LINEUP: where HOLD's backtrack takes a taildragger on an altiport under 300 m - the turn's spot at the upper end (8 m or more
       // of strip behind the pose): applied to EVERY answer below, so the skip is the taxi's end, never a different start (LINEUP w4)
+      // PILOT-REDS (22 Dec, GATE LINEUP w18 "straight onto the hold - HOLD>TAXI"): ...AND WHERE ITS SHORT-STRIP BACKTRACK TAKES ANY
+      // TAILDRAGGER (PILOT-UNIFY: under 300 m, the take-off not fitting ahead - 0.85 of the sheet's run + the reserve - and 20 m or more to
+      // gain). Only the altiport half was mirrored here: Jolene's w18 (151 m, no stand) was skipped onto the spawn 34 m from its end, and
+      // HOLD at once backtracked the 26 m the skip had not. HOLD's own numbers, so the two never disagree
       const topQ = (q, how, tD) => {
-        if (!trike && !sim.hydro && from.altiport && (from.len || 1100) < 300 && tD) {
+        if (!trike && !sim.hydro && (from.len || 1100) < 300 && tD) {
           const spot = pivRoom(), behind = (q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2;
-          if (behind - spot >= 8) return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
+          const short = !from.altiport && isFinite(RgMin) && 0.85 * (A.TORun ?? 500) + reserveOf() > from.len - behind;
+          if ((from.altiport || short) && behind - spot >= (from.altiport ? 8 : 20)) return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
         }
         return [q, how];
       };
@@ -2626,9 +2690,18 @@ function makePilot(sim, def, world, opts) {
       // damper rang the rudder stop to stop (6 s, the Jolene playtest). The
       // tangent is interpolated between the 5 m samples (a fillet's heading
       // steps 1-2 deg per sample, and the damper differentiates it)
-      const q0 = P[L.i], qd = (cg[0] - q0.x) * CORE_MATH.cos(q0.hdg) + (cg[2] - q0.z) * CORE_MATH.sin(q0.hdg);
+      // PILOT-REDS (22 Dec, GATE ROUTE 'the hands': the metal Cessna 23.6 rudder reversals a minute, the Jodel 15.2, of 12):
+      // ...BETWEEN THE TWO SAMPLES' OWN NORMALS. The fraction was the distance along the NEAREST sample's heading over the
+      // spacing; off the path (the metal Cessna 24 deg into WP1's intercept) the nearest sample changes where that fraction
+      // is not 0 or 1, so the target ran ahead within a sample and stepped back 0.43 deg at each new one - a sawtooth every
+      // 10 m (0.18 s) that the damper's rate terms turned into a rudder kick of 0.03 each time: 116 reversals in 30 s, the
+      // sideslip 0.04 deg. The fraction is now qa / (qa - qb), qa and qb the CG's distances along each sample's tangent
+      // (from its normal line): 1 on one side of a sample's normal is 0 on the other - continuous across every sample
+      const along = q => (cg[0] - q.x) * CORE_MATH.cos(q.hdg) + (cg[2] - q.z) * CORE_MATH.sin(q.hdg);
+      const q0 = P[L.i], qd = along(q0);
       const qa = qd >= 0 ? q0 : P[Math.max(0, L.i - 1)], qb = qd >= 0 ? P[Math.min(P.length - 1, L.i + 1)] : q0;
-      const qf = qb.s > qa.s ? clamp((qd >= 0 ? qd : qd + (qb.s - qa.s)) / (qb.s - qa.s), 0, 1) : 0;
+      const dA = qa === q0 ? qd : along(qa), dB = qb === q0 ? qd : along(qb);
+      const qf = (qb !== qa && dA - dB > 1e-9) ? clamp(dA / (dA - dB), 0, 1) : 0;
       const hT = qa.hdg + qf * wrapPi(qb.hdg - qa.hdg);
       ap.targetDir = [CORE_MATH.cos(hT), 0, CORE_MATH.sin(hT)];
       let j = L.i;
@@ -4429,6 +4502,12 @@ function makePilot(sim, def, world, opts) {
         // pace that falls to 1 m/s over the last metres, then the pivot below
         if (!piv && ap.pivSpot) {
           const P = ap.pivSpot, dx = P.x - cg[0], dz = P.z - cg[2], dl = Math.hypot(dx, dz) || 1e-9;
+          if (ap.pivSpotT == null && !trike && halfTr > 0 && !P.sg) {
+            // PILOT-REDS (pivSide, above): the way round first, then the spot a half-track to the other side of the centreline
+            const lf = [-nose[1], nose[0]];
+            P.sg = ap.pivSg = pivSide([P.x, P.z], nose, ap.route.from, Math.atan2(-F.uz, -F.ux));
+            P.x -= lf[0] * P.sg * halfTr; P.z -= lf[1] * P.sg * halfTr;
+          }
           if (ap.pivSpotT == null) { ap.pivSpotT = ap.t; say('backtrack', 'rolling on to the end of the strip (' + P.from + ' m from it) to turn round ' + Math.round(P.spot) + ' m from it - the whole strip for the take-off'); }
           if ((dx * nose[0] + dz * nose[1]) > 1.0 && ap.t - ap.pivSpotT < 90) {
             ap.targetDir = [dx / dl, 0, dz / dl]; ap.trackHold = false;
@@ -4478,6 +4557,7 @@ function makePilot(sim, def, world, opts) {
           if (!piv) {
             piv = { hdg: Math.atan2(-F.uz, -F.ux), j: 0, t0: ap.t, thr: 0 };
             if (ap.trkSet) piv.sg = ap.trkSet.sg;
+            else if (!trike && ap.pivSg) piv.sg = ap.pivSg;   // PILOT-REDS: the way round the roll on set the spot for
             // G1949: a TRICYCLE's turn swings its CG ~6-7 m toward the inside of the turn (East Point's gravel: the
             // locked main slides - scratch trk2, the C172 at any throttle); stopped off the centreline it turns the way
             // that swings it back across (sg > 0 turns the nose toward (-nz, nx); the centreline lies at -sCr (-uz, ux))

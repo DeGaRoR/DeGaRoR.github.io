@@ -464,26 +464,28 @@ function siteRunwayModel(aero, world, opts) {
       line.push([d, g, h]);
       if (g > reqGs) { reqGs = g; obst = { d, h: Math.round(h * 10) / 10 }; }
     }
-    let reqClimb = Infinity, climbObst = null, climbTurn = 0;
+    let reqClimb = Infinity, climbObst = null, climbTurn = 0, climbNeed = null;
     const dTurn = 300;
     for (const turn of [0, -1, 1]) {
       const a = turn * 0.5236, ca = CORE_MATH.cos(a), sa = CORE_MATH.sin(a);
       const ut = [u[0] * ca - u[1] * sa, u[0] * sa + u[1] * ca];   // the track, turned
       const P0 = [far.x + u[0] * dTurn, far.z + u[1] * dTurn];     // where the turn begins
       let req = 0, ob = null;
+      const need = [];
       for (const d of ds) {
         if (d > climbReach) break;
         const straight = d <= dTurn;
         const v = straight ? u : ut, o = straight ? [far.x, far.z] : P0, dd = straight ? d : d - dTurn;
         const h = across(o[0], o[1], v, dd);
         const g = (h + clear - screen - farH) / d;
+        need.push([d, h + clear - screen - farH]);
         if (g > req) { req = g; ob = { d, h: Math.round(h * 10) / 10 }; }
       }
       // straight wins a tie (a turn costs height too); a turn only when it clearly pays
-      if (req < reqClimb - (turn ? 0.005 : 0)) { reqClimb = req; climbObst = ob; climbTurn = turn; }
+      if (req < reqClimb - (turn ? 0.005 : 0)) { reqClimb = req; climbObst = ob; climbTurn = turn; climbNeed = need; }
     }
     dir.push({ k, u, thr: [thr.x, thr.z], td: [td.x, td.z], aim: [aim.x, aim.z],
-               reqGs: Math.round(reqGs * 1e4) / 1e4, obst, reqClimb: Math.round(reqClimb * 1e4) / 1e4, climbObst, climbTurn,
+               reqGs: Math.round(reqGs * 1e4) / 1e4, obst, reqClimb: Math.round(reqClimb * 1e4) / 1e4, climbObst, climbTurn, climbNeed,
                grade: Math.round(grade * sg * 1e4) / 1e4, thrH: Math.round(thrH * 10) / 10, farH: Math.round(farH * 10) / 10 });
   }
   // G3914 (PILOT-1 P3): THE SLOPE OVER THE FINAL THAT IS FLOWN. reqGs reads 6 km of ground, and a straight line from the threshold
@@ -494,7 +496,7 @@ function siteRunwayModel(aero, world, opts) {
     for (const [d, g, h] of scans[k]) { if (d > dMax) break; if (g > reqGs) { reqGs = g; obst = { d, h: Math.round(h * 10) / 10 }; } }
     return { reqGs: Math.round(reqGs * 1e4) / 1e4, obst };
   };
-  return { R, hAt, grade, dir, ground, floor, reqTo };
+  return { R, hAt, grade, dir, ground, floor, reqTo, screen };
 }
 // THE DIRECTION, SCORED. One number per direction over the model, a wind
 // and the aeroplane's limits (`lim`: gs, gsMax, gammaClimb, LDGrun, TORun,
@@ -549,12 +551,29 @@ function siteScoreDirections(model, wind, lim, pref, oneWay) {
     // GO-AROUND. A one-way strip is one because a hill stands past it; the cone's -1000 there outweighed the one-way's -500 and the
     // aeroplane landed the closed way: the C172 and the Jodel at Jolene AFB, the Cub at w4 DOWN 21 %, four at Jumbo Mine (14 of 160
     // cases, GATE ONEWAYLAND). It lands the named way and says what the go-around lacks; a strip with two ways is scored as before
+    // PILOT-REDS (22 Dec, GATE LINEUP's G772 row - "calm air leaves by the V's right arm for 31"): A TAKE-OFF'S CLIMB-OUT BEGINS WHERE IT
+    // REACHES THE SCREEN, NOT AT THE FAR END. The cone above is read from the far end at the screen height, as if the aeroplane left the
+    // ground at the end of the strip: right for a go-around, which begins low over the runway, and for a strip as long as the take-off.
+    // A take-off's flight path begins at the end of its take-off distance (the screen height reached: CS-23 / FAR 23's reference zero), and
+    // on a longer strip every metre left over is climbed too. Jolene AFB's 31: a 12 m tree 162 m past the end (HOME's own clearance runs
+    // 60 m) asked the Cub 6.3 % from the far end and cost 10.7 points - ten times the taxi km G772 weighs - so calm air took the 1.5 km way
+    // round; the Cub is at the screen 2.1 km before that end, and the same tree asks 0.8 %. The distance to the screen is the sheet's own:
+    // TORun (the roll + the air to 2.5 m) and the rest of the screen at the climb the scorer allows (lim.gammaClimb, the short side)
+    let reqClimb = D.reqClimb;
+    if (!land && lim.TORun > 0 && Array.isArray(D.climbNeed) && model.R && climb > 0 && Number.isFinite(climb)) {
+      const run = model.R.len - (lim.TORun + Math.max(0, (model.screen ?? 15) - 2.5) / climb);
+      if (run > 0) {
+        let r = 0;
+        for (const [d, n] of D.climbNeed) r = Math.max(r, (n + (D.grade || 0) * run) / (d + run));
+        reqClimb = Math.min(reqClimb, Math.round(r * 1e4) / 1e4);
+      }
+    }
     if (inWay) { if (D.reqClimb > climb) why.push('the one way in, its go-around needs ' + (D.reqClimb * 100).toFixed(1) + '% climb'); }
     // BOWL-LAND: where the approach itself is past the aeroplane's the final is the short one from inside the hills, committed: no go-around to weigh
     // (Rufus took w11's other way for its climb-out - the way where no circle fits)
-    else if (land && reqGs > gsMax && D.reqClimb > climb) why.push('go-around needs ' + (D.reqClimb * 100).toFixed(1) + '% climb, not weighed');
-    else if (D.reqClimb > climb) { sc -= 1000 + (land ? 0 : 100 * Math.min(50, (D.reqClimb - climb) / Math.max(1e-3, climb))); why.push((land ? 'go-around' : 'climb-out') + ' needs ' + (D.reqClimb * 100).toFixed(1) + '% climb'); }
-    else if (D.reqClimb > 0.5 * climb) { sc -= 100 * (D.reqClimb - 0.5 * climb) / climb; why.push('climb-out ' + (D.reqClimb * 100).toFixed(1) + '%' + (D.climbTurn ? (D.climbTurn > 0 ? ' turning right' : ' turning left') : '')); }
+    else if (land && reqGs > gsMax && reqClimb > climb) why.push('go-around needs ' + (reqClimb * 100).toFixed(1) + '% climb, not weighed');
+    else if (reqClimb > climb) { sc -= 1000 + (land ? 0 : 100 * Math.min(50, (reqClimb - climb) / Math.max(1e-3, climb))); why.push((land ? 'go-around' : 'climb-out') + ' needs ' + (reqClimb * 100).toFixed(1) + '% climb'); }
+    else if (reqClimb > 0.5 * climb) { sc -= 100 * (reqClimb - 0.5 * climb) / climb; why.push('climb-out ' + (reqClimb * 100).toFixed(1) + '%' + (D.climbTurn ? (D.climbTurn > 0 ? ' turning right' : ' turning left') : '')); }
     if (pref) { const pl = Math.hypot(pref[0], pref[1]) || 1, p = (D.u[0] * pref[0] + D.u[1] * pref[1]) / pl; sc += 0.5 * p; if (oneWay && p < 0) { sc -= 500; why.push('one-way'); } }
     out.push({ k: D.k, score: Math.round(sc * 100) / 100, why });
   }
@@ -759,9 +778,13 @@ const GP_CLEAR = 1.5, GP_HALF_DEFAULT = 6.0;
 // 5.93, the Four-engine starter 0.51 / 6.01; all inside the table's envelope, so FLEET_SPOT_FOOT does not move)
 // (the Archaeopteryx to 6.5 (L40c, 15 Nov): its 13 m wing since the weight path - 6.50 m drawn; inside the table's
 // envelope, FLEET_SPOT_FOOT does not move)
+// (PILOT-REDS 22 Dec, TAXICLEAR 1: the Chinook-alike's row to its own drawn nodes - designBake on master 28eb53644 draws
+// half 5.30 m (WF, the wing's tip node; span 10.6) and tail 5.46 m against the row's 4.9 / 5.2, short since the stock Chinook
+// was re-imported from its corrected file (8-9 Dec); nose 0.30 m stays inside 0.4. Rounded up: [5.3, 0.4, 5.5]; inside the
+// table's envelope, FLEET_SPOT_FOOT does not move. Its parked o64 on Jolene now plans round its true wing)
 const GP_PARKED_FOOT = {   // [half-span, nose + prop ahead of the mount, tail behind it], metres
   cub: [5.4, 1.3, 5.5], pietenpol: [4.4, 0.9, 5.6], tigermoth: [4.5, 0.9, 5.6], stearman: [4.9, 1.0, 5.5], pittsAlike: [3.3, 0.9, 4.4],
-  sesqui: [5.0, 0.9, 5.6], jodel: [4.2, 1.4, 4.5], c172: [5.5, 1.5, 6.1], chinook: [4.9, 0.4, 5.2], caravan: [7.0, 2.1, 6.6],
+  sesqui: [5.0, 0.9, 5.6], jodel: [4.2, 1.4, 4.5], c172: [5.5, 1.5, 6.1], chinook: [5.3, 0.4, 5.5], caravan: [7.0, 2.1, 6.6],
   rv: [4.9, 0.9, 5.7], savannah: [4.6, 0.9, 5.4], ul1: [4.7, 0.9, 5.4], floatplane: [5.9, 1.2, 5.8], pusherPod: [4.6, 0.6, 5.7],
   motorglider: [6.5, 0.9, 5.0], radial: [5.5, 0.9, 5.8], etrainer: [4.5, 0.9, 5.6], ttail: [5.5, 0.9, 5.8], vtail: [5.5, 0.9, 5.9],
   mw5: [4.7, 0.6, 5.6], archaeopteryx: [6.5, 0.6, 5.5], da62: [7.0, 0.7, 6.1], twinBush: [8.0, 0.7, 7.1], skymaster: [5.5, 0.9, 6.2],
@@ -961,6 +984,16 @@ function sitePattern(aero, site, opts) {
       const hs = add('hold0s', at(ex, ez, d, GP_FILLET), 'hold', { hdg: Math.atan2(d[1], d[0]) });
       link(c0, hs);
       routes.out[0] = [st].concat(ids, [c0, hs]);
+    } else if (inEntry > inHold + GP_FILLET) {
+      // PILOT-REDS (22 Dec, GATE DESTTO 'store:cub outside: took off (30 m up)', 300 s): AN ENTRY PAST THE HOLD BACKTRACKS
+      // TO THE END'S U-TURN. HOME's declared way out meets the centreline 1.39 km in from end0, past hold0 (110 m in): out[0]
+      // ran from there straight to hold0 and stopped on it facing end0, the wrong way - the user's Cub, stored on the apron,
+      // then turned on the 45 m runway in a 57 s dance (a circle begun, a pivot 13 m off, a 110 m walk past the hold to the
+      // centreline, two holds) and rolled at 281 s (still air, end0 the way out: a 0.4 % downhill run and a 2.7 % climb-out
+      // against 6.3 %). Such an entry now goes on along the runway to back[0] - the lane U-turn at the end, then lined up
+      // on hold0 - as out[1] always did by back[1]. An entry short of the hold (or within a fillet of it) keeps the route to the bit
+      link(c0, 'l0a');
+      routes.out[0] = [st].concat(ids, [c0]).concat(routes.back[0]);
     } else {
       routes.out[0] = [st].concat(ids, [c0, holds[0]]);
     }
