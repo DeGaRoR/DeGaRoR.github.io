@@ -4215,7 +4215,11 @@ function makePilot(sim, def, world, opts) {
           //  line, and the pursuit held 9-12 deg of bank down to 3 m - it touched banked 7 deg at 6.2 g where the winch's square circuit
           //  touched wings level at 1.6 g. On the final the bank is the height's: the circuit's 26 deg from 40 m, a third of it at 13 m,
           //  ~3 deg in the flare's last metres - the line is met high, and low the wings stay level)
-          const bkUse = G.stage === 'final' ? bkT * clamp(aglG / 40, 0.1, 1) : bkT;
+          // (GLIDER-TURNIN, glrdy-1 GLIDE TOFIRST: the motorglider off Skyline, its low circuit at Jolene from the downwind at
+          //  125 m, began its final at 31 m still ~90 m off the line and square to it - the height's cap gave the 90 deg turn-in
+          //  ~0.35 of a radian and less as it sank, and it touched 103 m off the centreline. The cap is the LINE-UP's: while the
+          //  final's heading is still more than ~30 deg off the landing way, over 15 m, the turn onto it is the circuit's bank)
+          const bkUse = G.stage === 'final' ? (caF < 0.85 && aglG > 15 ? bkT : bkT * clamp(aglG / 40, 0.1, 1)) : bkT;
           if (trk) engage('TRK', 'TECS', 'TECS', Object.assign(tec, { trk, ias, bank: bkUse }));
           else engage('HDG', 'TECS', 'TECS', Object.assign(tec, { hdg, ias, bank: bkT }));
           flapTgt = flap;
