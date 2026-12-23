@@ -1,7 +1,7 @@
-RUNNING ws563-h: batch 2 of 2 since 2026-12-23T22:08:57Z
+DONE ws563-h on 17539a3d3: 2 commands run (exit codes below)
 G1 exit 0: mkdir -p /workspace/worker6/ws563-h-files && cd flyDiy && PROBE_CLEAR=datum node --max-old-space-size=4096 tools/_ws563_alone_probe.js --seq > /workspace/worker6/ws563-h-files/seq_datum.txt; echo "PROBE_CLEAR=datum --seq exit $?"
    PROBE_CLEAR=datum --seq exit 0
 G2 exit 0: cd flyDiy && PROBE_CLEAR=all node --max-old-space-size=4096 tools/_ws563_alone_probe.js --seq > /workspace/worker6/ws563-h-files/seq_all.txt 2> /workspace/worker6/ws563-h-files/added.txt; echo "PROBE_CLEAR=all --seq exit $?"
    PROBE_CLEAR=all --seq exit 0
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching  exit )
-files: ./ (10 files, from /workspace/worker6/ws563-h-files)
+files: ./ (11 files, from /workspace/worker6/ws563-h-files)
