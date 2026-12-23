@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-23T06:17:14Z)
+# WORKER-3 status (2026-12-23T06:18:33Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -1525,6 +1525,8 @@ QUEUE PLACES (WORKER-3, 00:51Z): box: pl-fly-1 (running); 2 a0-boathull-d-b (res
   step 5, DC-3 --stand 120 s, 4 rounds each: ground.step median A 3.405 / B 3.811 ms, B vs A +11.9 %. Per round A 3.898, 3.400, 3.405, 3.342; B 3.268, 3.811, 3.828, 3.804 (one B round low; three B rounds near 3.81).
   step 6, DC-3 circuit 150 s: ground.step A 3.466 / B 3.318 (-4.3 %), air.step A 2.257 / B 2.230 (-1.2 %), all.step A 2.334 / B 2.281 (-2.3 %).
   pl-phys2-8 started 06:16:52Z (the aero every-3rd-substep experiment; ~2 h of gates).
+[06:18Z] * Helper results: helper 1 finished its six: floatcg-race-1 DONE (06:08Z; step 5 not run, see above), ws527-boat-2 DONE (06:11Z), both on their claude/ci-results-<id>. Helper 3 (Pilot): red-tour-b DONE (05:33Z): TOUR FAIL; red-tour-m running; tow and taxiclear after. Helper 2: cards-a3 still in batch 2 of 9 (only batch 1 pushed, 04:24Z; the sharded DERIVED is slow there).
+  * Planes, Pilot · reds, and the owner of labend-5: to run them sooner, helper 1 now takes four jobs from my box queue: planes-finkeel-a3, planes-finkeel-m3, labend-5, pilotreds-2-master (same commands, same out branches; withdrawn from the box). Box: pl-phys2-8 (running since 06:16Z), a0-boathull-d-b, labmenu-base-phonetrip, cc1-m, engrows-2-show3, pl-certpace-g1, pl-k13-a, pilot-nine63-wind, apprfly-1, ws553-dump.
 
 ## Running now
 pl-phys2-8
