@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 15:35Z
+# WORKER-2 status, 2026-12-23 15:55Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -837,6 +837,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - ws550-4 (* Planes fleet fixes: the 3 branch-only reds fixed on claude/planes-ws550-3 e5ca41683; 11 gates --jobs=1 + fleet --selftest; master 8dec759d6 only for a red) STARTED 15:03 here in the side worktree. Out claude/ci-results-ws550-4
 - ws550-4 DONE 15:24 here: claude/ci-results-ws550-4. e5ca41683: PLANEFICHE now PASS (the WS-550 certificate row gone); 9 of 11 PASS; PLANELISTS ('fleet: a list tile opens through the garage (openListed), behind the spinner') and CANDIDATES ('fleet: the Fleet's pool tiles open the candidate') still FAIL on the branch and PASS on master 8dec759d6 = still BRANCH ONLY. fleet --selftest 0
 - reds-ws582-1 (* A0 REDS, WS-582: 4 specs through the page's load door, 40 single-knob _arch_check A/Bs, 4 page births flown; no build) STARTED 15:35 here in the side worktree. ~44 arch runs of ~3-5 min won't fit one 2 h task, so run3.sh's own commands in 3 parts (A: page birth + diffs + da62 twinBush pushPull; B: skymaster mw5 pittsAlike; C: p38 fourEngine + page births flown + END 0), push after each. zones-full-1 L02 meanwhile in the main lane. Out claude/ci-results-reds-ws582-1
+- ws550-5 (* Planes fleet fixes: PLANELISTS + CANDIDATES re-pinned by their owner on claude/planes-ws550-3 6fdf9cf21; checked: only _planelists_check.js and _candidates_check.js changed since e5ca41683, +6/-2; 5 gates --jobs=1) STARTED 15:55 here in a throwaway worktree (both lanes busy). (A first start at 15:4x was launched by mistake outside the task system; I stopped it within seconds and removed its worktree; nothing pushed.) Out claude/ci-results-ws550-5
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
