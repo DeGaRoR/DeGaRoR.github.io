@@ -82,3 +82,22 @@
   shoulderT    budget: held 52, lite 0, rests 33 (+0 in the rest), owed 
   shoulderT    previews 2/4 (deformed 0)  objects 700/700  same  (noise 3)  [the cage did not move]  release: whole (the sheet moved)  (8.2 s)
   wall cub: 386 s (boot 205 s; slowest rows roofY 10 s, halfW 10 s, dashBack 10 s)
+  == metal  boot spec fff949ef96fe7078  chain ok, 17 layers
+  drag budget forced: held
+  wgSpan       budget: held 4, lite 0, rests 4 (+0 in the rest), owed 
+  wgSpan       previews 4/4 (deformed 0)  objects 961/961  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (12.8 s)
+  wgChord      budget: held 8, lite 0, rests 5 (+0 in the rest), owed 
+  wgChord      previews 1/4 (deformed 0)  objects 961/961  same  (noise 3)  []  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (12.3 s)
+  stSpan       budget: held 12, lite 0, rests 7 (+0 in the rest), owed 
+  stSpan       previews 2/4 (deformed 0)  objects 961/961  same  (noise 3)  []  release: partial [panel(always) cowlAft(always) stab(stSpan) ext(always); floor cut again] sliced [access light hinge] in 4 task(s)  (11.8 s)
+  s1X          budget: held 16, lite 0, rests 10 (+0 in the rest), owed 
+  s1X          previews 3/4 (deformed 0)  objects 961/961  same  (noise 3)  []  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (12.6 s)
+  seatH        budget: held 20, lite 0, rests 13 (+0 in the rest), owed 
+  seatH        previews 3/4 (deformed 0)  objects 961/961  same  (noise 3)  []  release: whole (the crew moved in the drag)  (13.7 s)
+  paxLen       budget: held 24, lite 0, rests 16 (+0 in the rest), owed 
+  paxLen       previews 3/4 (deformed 3)  objects 961/961  same  (noise 3)  [deformed (113 parts ride)]  release: whole (a deformed drag)  (13.4 s)
+  halfW        budget: held 28, lite 0, rests 18 (+0 in the rest), owed 
+  halfW        previews 2/4 (deformed 2)  objects 961/961  same  (noise 3)  [deformed (113 parts ride)]  release: whole (a deformed drag)  (13.0 s)
+  roofY        budget: held 32, lite 0, rests 21 (+0 in the rest), owed 
+  roofY        previews 3/4 (deformed 3)  objects 961/961  same  (noise 3)  [deformed (113 parts ride)]  release: whole (a deformed drag)  (13.3 s)
+  noseDroop    budget: held 36, lite 0, rests 24 (+0 in the rest), owed 
