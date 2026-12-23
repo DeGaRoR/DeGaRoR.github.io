@@ -353,6 +353,9 @@ ok(NAMES[0] === 'continental A-65' && NAMES[17] === 'lycoming O-320' && NAMES[18
                      'starter', 'oilFilter', 'battOn', 'ecuOn',
                      'mount', 'mountGap', 'fuelX', 'thrY'])
       ok(shown.has(k), `a catalogue 912 keeps '${k}'`);
+    // (heads-4, the user 23 Dec: the cylinder plates in the normal menu) a flat catalogue engine offers its plate rows
+    for (const k of ['coverStyle', 'coverW', 'coverH', 'coverD', 'coverTop', 'coverScrews'])
+      ok(shown.has(k), `a catalogue 912 offers its cylinder plate row '${k}'`);
     // (d) and the block is not on offer
     for (const k of ['bore', 'stroke', 'cyl', 'rpm', 'finN', 'finR', 'rodPos',
                      'twoStroke', 'liquid', 'geared', 'blower', 'boost',
