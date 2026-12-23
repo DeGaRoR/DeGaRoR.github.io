@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T09:26:33Z (UTC)
+- updated: 2026-12-23T09:51:56Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
@@ -15,7 +15,7 @@
 
 ## Queue (in order)
 - reds-gear-fix attempt 2 (from * A0 REDS, 14200bc10 -> 419e47b2d, built): DMGGEAR, 3 h runner copy. Attempt 1 was CUT at the 3 h cap at 09:14Z, NO VERDICT. WORKER-9's fault: it was paused 52 min for the landing run. Attempt 2 starts HERE when the landing run is done (~10-11Z), never paused, beside heat-impact-8 (one lane). out: claude/ci-results-reds-gear-fix
-- heat-impact-8 (from * Engines · heat, 49f4f2857 = the h1d-wip tip with WS-563, changed from 21a4a9d66 before it started; built): HEATNET, COOL, COWL, JOIN, STOL, BENCH at --jobs=1, then heat_real.js and heat_impact.js (~1.5 h, node). Starts HERE when the landing run is done (est. ~10Z), beside b1 batch 3; gates and heat_real are pushed as they finish. out: claude/ci-results-heat-impact-8
+- heat-impact-8 (from * Engines · heat, 49f4f2857 = the h1d-wip tip with WS-563, changed from 21a4a9d66 before it started; built): HEATNET, COOL, COWL, JOIN, STOL, BENCH at --jobs=1, then heat_real.js and heat_impact.js (~1.5 h, node). Starts HERE when the landing run's part 2 ends (~10Z), beside its last DERIVED shards (one lane, 2 cores free); gates and heat_real are pushed as they finish. out: claude/ci-results-heat-impact-8
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
