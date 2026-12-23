@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-23T21:13:47Z (UTC)
+- updated: 2026-12-23T21:36:40Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws546-chin (from * Pilot; 4 sides mrg/pil/wld/mst, build each + final_probe chinook:w2)
-- last progress: 21:13Z started; wxmenu-full-1 FINISHED (card side)
-- queue: 1. wxmenu-full-m1 (from * World · airfields; master 30bc6dbc9): RUNNING ON HELPER session_01RorUqFCui9LgLAoFtbC3uV (it pushes claude/ci-results-wxmenu-full-m1); W8 adds the card-vs-master table when it ends.
-2. sl-1 (from * Pilot; (A) glider_probe x3 on 3d34a0df3; (B) 11 gates on p e59bd5eac / m 1e8ad5103) - next here (its helper never started: archived).
+- running job: sl-1 (from * Pilot; (A) glider_probe x3 on 3d34a0df3, (B) 11 gates on p e59bd5eac / m 1e8ad5103)
+- last progress: 21:36Z started; ws546-chin FINISHED
+- queue: 1. wxmenu-full-m1 (from * World · airfields; master 30bc6dbc9): RUNNING ON HELPER session_01RorUqFCui9LgLAoFtbC3uV; W8 adds the card-vs-master table when it ends.
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -49,6 +48,8 @@
 - ws546-w2 (from * Pilot; faf6846cb built f9c3bdcf9701): 9 PASS, 1 FAIL, 0 NO VERDICT. WS109 shard 0/4 FAIL ('FAIL 1 at least one Chinook persona flew the approach to 02/20  (0 of 2)': both Chinook take-offs rejected, 'out of runway: 41 m left ... V=0.1 of 18.1 needed'); shards 1-3 PASS. APPRFLY, APPROACH, ZONES, PILOT x3 PASS. APPRFLY --selftest: GATE APPRFLY SELFTEST: PASS, red on rows 2a and 3a only (as asked). out: claude/ci-results-ws546-w2 @ 588d15820473
 - reds-rtbis-1 (from * A0 REDS; edb0ab126 bis.sh, ROUNDTRIP 'no background loading in flight'): END 0, 17 steps, none skipped. good end 6c43b5db8 (4162234b1, c956af2e7 probed bad); stage 1 first bad 08039aea8 hotfix 175 planes-fold-1; stage 2 first bad b65d472a9 'PLANE-FOLD A (track 4.3): the aeroplane's casters folded into one shadow-only SkinnedMesh per depth state'. out: claude/ci-results-reds-rtbis-1 @ 784a79a3b296
 - reds-phonefly-1 (from * A0 REDS; 9ec1d4cba = master 30bc6dbc9 + test_ui_smoke.js, --no-build): UISMOKE PASS, UISMOKE-PHONE PASS, UISMOKE-PHONEFLY PASS; run.txt ends END 0. Ran beside wxmenu-full-1. out: claude/ci-results-reds-phonefly-1 @ a11596824c5f
+- wxmenu-full-1 (from * World · airfields; claude/wx-menu-2 d08f48b61 built 068c1501cb55; core tier minus 18 SKIPPED-BROWSER + BENCHTIME SKIPPED-TIMING = 441 rows, 492 jobs, --jobs=3, 9 h): battery 443 PASS / 45 FAIL / 4 NO VERDICT (per shard). NO VERDICTs: UISMOKE-PHONEFLY has its own line 'GATE UISMOKE: FAIL' (the flat-field throw REDS' reds-phonefly-1 fixes); DMGGEAR ETIMEDOUT 1800 s, INSTANT and STRIPINC OOM-killed -> retried alone once: INSTANT FAIL (4 rows differ), STRIPINC PASS, DMGGEAR FAIL (uncapped, 21 min). FAIL gates: ALTIPORT BIOME CONTACT DERIVED DESIGNCHECK DESTTO DMGCLUSTERS DMGDAMP DMGPAGEW DMGSCAR DMGSETTLE DMGTYRE DMGWALL ENGCONFIG FLIGHTQ FRAMECOST GPSFACE HOUSEWORKER JOINPARITY LINEUP MICRO OBSTACLE PATCHWORKER PAVEXACT RADIALDIV ROUNDTRIP ROUTE TAILWHEEL TAKEOFF TAXICLEAR TERRAINMATCH TOW TREECRASH UNIFY WINGFLEX . Master side on the helper; card-vs-master table to follow. out: claude/ci-results-wxmenu-full-1 @ 5e10bdf11a65
+- ws546-chin (from * Pilot; final_probe chinook:w2 expert+student on mrg faf6846cb / pil 61bb51ac3 / wld c12a78450 / mst 8dec759d6, each built): all four sides the same flight to the bit (probe.json and csvs identical), both personas COMPLETED, 0 GA on every side - final_probe does not reproduce WS109's rejected take-off on any side. out: claude/ci-results-ws546-chin @ 2a1c617f3b1d
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
