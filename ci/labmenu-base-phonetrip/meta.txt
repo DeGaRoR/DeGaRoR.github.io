@@ -1,0 +1,11 @@
+origin/master a6ee96595 (fetched at job start)
+job: labmenu-base-phonetrip
+ref: a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
+sha: a295de805b3d3b7c06ebd1bcdbc61f8c80f63ae4
+start: 2026-12-23T19:39:09Z
+nproc: 4
+node: v22.23.5
+cmd: cd flyDiy && node tools/_phonetrip_check.js; bash /tmp/claude-0/s/289104190658/scratchpad/gatesum.sh labmenu-base-phonetrip PHONETRIP $?
+exit: 1
+end: 2026-12-23T19:43:54Z
+out: claude/ci-results-labmenu-base-phonetrip (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

@@ -1,0 +1,5 @@
+DONE labmenu-base-phonetrip: PHONETRIP PASS
+
+PHONETRIP PASS
+  its line: GATE PHONETRIP: PASS
+  exit code: 0
