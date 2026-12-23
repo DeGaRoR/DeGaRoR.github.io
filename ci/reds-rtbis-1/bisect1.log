@@ -17,3 +17,6 @@ running 'bash' '/tmp/reds-bis/step.sh'
 Bisecting: 3 revisions left to test after this (roughly 2 steps)
 [dcdbcb465a93279860e14ce00d6ce387e2e484f9] hotfix 173 - mapreds-r39-fix-1 (17aaa7cf0, World map reds): DRIVE-TRIP TEE measured to r59's drawn line (pin 4.22 -> 3.91, tolerance unchanged)
 running 'bash' '/tmp/reds-bis/step.sh'
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[e4d80c53611d6b1c2132247a52e042c8904ced8d] hotfix 174 - mapreds-r39-fix-2 (7c0810bd6, World map reds): TERRAINMATCH ALLOWs for the ten rev-39 rows the user accepted from the stills (13 Dec)
+running 'bash' '/tmp/reds-bis/step.sh'

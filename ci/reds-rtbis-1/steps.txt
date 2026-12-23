@@ -8,3 +8,4 @@ c7c3811ea exit 1 | 2026-12-14 AB-SWEEP: the rows go in the menu's way (GFX.set t
 4997be724 exit 0 | 2026-12-13 hotfix 168 (built)
 542b256e4 exit 0 | 2026-12-13 HANDOVER: hotfix 172
 fe6b23783 exit 1 | 2026-12-14 hotfix 175 (built)
+dcdbcb465 exit 0 | 2026-12-13 hotfix 173 - mapreds-r39-fix-1 (17aaa7cf0, World map reds): DRIVE-TRIP TEE measured to r59's drawn line (pin 
