@@ -19147,7 +19147,7 @@
     // shed built the flown model behind the cage and left its footwell and weather sources on the editor's skin (the
     // Cub: ~13 cm off in z) until the crew layer built again. The one that stands wears its own: the editor's put back
     // (CAGE_UI.republish, G2227's door) under the cage, the flown model's for the mesh (the roll-out, its shot)
-    if (showCage && !STAND_EMPTY) {
+    if (false && showCage && !STAND_EMPTY) {   // PROBE B (not to land): WS-260 republish under the cage off
       if (BLOCK.owner !== 'editor' && window.CAGE_UI && typeof window.CAGE_UI.republish === 'function') {
         try { window.CAGE_UI.republish(); BLOCK.owner = 'editor'; } catch (e) { console.error('stand: the editor\'s block', e); }
       }
