@@ -13,3 +13,8 @@ HEAD a008677d1f85ca10d9d65717c69cfda8f0476127, checked
 tools/flight_core.js (5260.9 KB), index.html (21351.9 KB), dev.html (154.1 KB), career_core.67203272.js (687.1 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f511611a9496 (496 named inputs), 2983 ms
 
 ##### S3-build exit 0 (2026-12-23T22:39:57Z)
+
+##### G1 (2026-12-23T22:40:06Z): cd /workspace/wt-ws563-j && cd flyDiy && node --max-old-space-size=4096 tools/_ws563_alone_probe.js --settle > /workspace/worker6/ws563-j-files/settle.txt; echo "--settle exit $?"
+--settle exit 0
+
+##### G1 exit 0 (2026-12-23T22:53:32Z)
