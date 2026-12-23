@@ -1,4 +1,4 @@
-IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 77 PENDING, 1 PASS, 3 SKIPPED-BROWSER (rows = gates and shards).
+IN PROGRESS — JOB planes-ws518-m1 (master side), ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302. 75 PENDING, 8 PASS, 3 SKIPPED-BROWSER (rows = gates and shards).
 Verdict = each gate's / shard's own GATE line. No GATE line = NO VERDICT; a timeout cut = CUT; an OOM kill gets one re-run alone.
 
 gate/shard     | verdict
@@ -31,7 +31,10 @@ FIN            | PENDING
 FLEET          | PENDING
 FLEX           | PENDING
 FREIGHT        | PENDING
-GEN            | PENDING
+GEN/0 of 4     | PASS
+GEN/1 of 4     | PASS
+GEN/2 of 4     | PASS
+GEN/3 of 4     | PASS
 GEOPARITY      | PENDING
 GPSFACE        | PENDING
 HANDLE         | PENDING
@@ -56,7 +59,9 @@ PERFBENCH      | PENDING
 PHONEFX        | PENDING
 PHONETRIP      | PENDING
 PILLAR         | PENDING
-PILOT          | PENDING
+PILOT/0 of 3   | PASS
+PILOT/1 of 3   | PASS
+PILOT/2 of 3   | PASS
 PILOTCANFLY    | PENDING
 PLANEFICHE     | PENDING
 PLANELISTS     | PENDING
@@ -86,10 +91,17 @@ DMGCERTCOST    | SKIPPED-BROWSER (a browser gate; not run)
 PHONETAP       | SKIPPED-BROWSER (page_rig.js, a browser gate; not run)
 
 ==== every GATE line, word for word ====
+[GEN/0 of 4] GATE GEN: PASS
+[GEN/1 of 4] GATE GEN: PASS
+[GEN/2 of 4] GATE GEN: PASS
+[GEN/3 of 4] GATE GEN: PASS
+[PILOT/0 of 3] GATE PILOT: PASS
+[PILOT/1 of 3] GATE PILOT: PASS
+[PILOT/2 of 3] GATE PILOT: PASS
 [STOL] GATE STOL: PASS
 
 ==== every FAIL row, word for word (by gate / shard) ====
 (none)
 
 ==== totals ====
-PENDING: 77, PASS: 1, SKIPPED-BROWSER: 3  (81 rows)
+PENDING: 75, PASS: 8, SKIPPED-BROWSER: 3  (86 rows)
