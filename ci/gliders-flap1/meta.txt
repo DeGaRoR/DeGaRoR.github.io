@@ -1,0 +1,6 @@
+HEAD 9576669ea9b50930a06760f1e40d0b4baf03c626
+start 2026-12-23T13:28:51Z
+build: build exit 0, never committed; build b1465f0d2f8d
+end 2026-12-23T13:29:11Z
+nproc 4; node v22.23.5
+ref 9576669ea = 9576669ea9b50930a06760f1e40d0b4baf03c626 (claude/gliders-wip). The job named no build; WORKER-5 built in the throwaway worktree first anyway (as for every gliders job; build.log), nothing committed; then from flyDiy: cmd.txt.

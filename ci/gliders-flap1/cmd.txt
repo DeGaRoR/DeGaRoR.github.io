@@ -1,0 +1,1 @@
+mkdir -p ci/gliders-flap1; for F in 0 0.5 ldg 1; do echo "== flap $F"; node tools/glider_polar.js archae --flap=$F --V=11,12,13,14,15,16,18,20,22 2>&1 | tee ci/gliders-flap1/archae_flap_$F.log | cut -c1-200; done
