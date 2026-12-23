@@ -1,0 +1,6 @@
+start 2026-12-23T23:38:19Z
+end 2026-12-23T23:42:20Z
+card c18b35e9cc317e8c132eaecd500d2907ff8e82af (claude/a0-brutus-1); job file brutus1-engn.txt (claude/a0-hp3-jobs df5255c4b); nproc 4; node v22.23.5; built in its own worktree (node tools/build.js from flyDiy/), never committed; run from flyDiy/
+HEAD checked
+build exit 0
+card run_gates exit 0

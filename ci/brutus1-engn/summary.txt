@@ -1,0 +1,7 @@
+brutus1-engn DONE - all three PASS
+
+GATE COCKPITCTL: PASS
+GATE BRAKEDRAW: PASS
+GATE ENGN: PASS
+
+FAIL rows: none from a red gate. BRAKEDRAW prints 183 FAIL lines, all inside its section '5. the self-test: each broken copy of _gear_gen.js red' (the first at that section's line 3), which the self-test expects red; its own GATE line says PASS, so they are left out. No crash, kill or timeout marker in the log.
