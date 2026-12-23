@@ -338,6 +338,10 @@
   if (typeof ATMO !== 'undefined' && !PHONE_FLY) ATMO.init(renderer);   // (PHONE-LIGHT, WS-391: render_field.js has its own plain sky - no tables, no splice in every shader)
   renderer.shadowMap.enabled = !PHONE_FLY;
   renderer.shadowMap.type = THREE.PCFShadowMap;   // PCFSoft is gone in r186 (W0.5a): PCF, the fallback it names
+  // LIGHT-FREE PROGRAM KEYS (FORK-LIGHTS lever B, 23 Dec): the vendor three keys a program whose text reads no light count
+  // without the counts (tools/three_light_key.js) - the sky, the clouds, the sprites, the labels compiled in the shed are the
+  // world's too. ?lightkey=0 = three as shipped (the A/B's off switch). GATE LIGHTKEY
+  if (/[?&]lightkey=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : '')) renderer.lightFreeKeys = false;
   if (window.SHADOW_NEAR && SHADOW_NEAR.hook && !PHONE_FLY) SHADOW_NEAR.hook(renderer);   // G1125: the shadow pass wrapped - what the near map's viewports and the far map hide for their walks is shown again as it ends (shadow_near.js)
   // THE RESOLVE PASS (G144) takes the main render off the default framebuffer
   // so it can have eight MSAA samples instead of the four `antialias: true`
