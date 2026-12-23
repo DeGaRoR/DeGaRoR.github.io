@@ -937,7 +937,11 @@ function genHeatDpNeed(EN, eng, path, EF) {
   const fam = typeof GEN_DRIVE !== 'undefined' ? GEN_DRIVE.famCyl : { four: 4, two: 2 };
   const cyl = (custom && eng.cyl > 0 ? eng.cyl : row.cyl) || (eng.layout === 'radial' ? 7 : fam[eng.family] || 4);
   if (!(eng.powerW > 0) || !(KN.dpRef > 0)) return { dp: KN.dpNeed, src: 'default' };
-  return { dp: KN.dpRef * CORE_MATH.pow(eng.powerW / cyl / KN.cylRef, KN.dpExp), src: 'law', cyl };
+  // (H1f: below the knee the law's own shape; above it, flattened to NACA ARR 3H16's R-1830 - GEN_COOL.net's notes)
+  const w = eng.powerW / cyl, knee = KN.cylKnee > 0 && w > KN.cylKnee;
+  const dp = knee ? KN.dpRef * CORE_MATH.pow(KN.cylKnee / KN.cylRef, KN.dpExp) * CORE_MATH.pow(w / KN.cylKnee, KN.dpExpHi || 0)
+                  : KN.dpRef * CORE_MATH.pow(w / KN.cylRef, KN.dpExp);
+  return { dp, src: 'law', cyl, rated: true };
 }
 function genHeatOpenP(B, at, uz, K, L) {
   const flush = (B.pos[2] > 0.7 * L ? K.cpShoulder : K.cpFlush) + (B.gill ? K.cpGill : 0);
@@ -1059,12 +1063,18 @@ function genCoolingOne(S, o, k) {
   // the airframe must give in its certification cooling test, judged corrected to the hot day; table 2 showed that setting it
   // at the standard day's smaller need counts the hot day twice)
   const DP = NET ? genHeatDpNeed(EN, eng, path, EF) : null;
-  const kCore = NET && h0.need > 0 ? 2 * h0.rho * DP.dp / (h0.need * h0.need) : 0;
+  // (H1f: an air-cooled head's need x GEN_COOL.net.needAir, Lycoming's chart; the law's drop is the maker's at RATED
+  // power, carried down the fins' square law to the hot climb's air - the air goes with the power, the drop with the air
+  // squared - so at the hot climb it is dp x (Q_hot / Q_rated)^2; a maker's own figure and a radiator's stay as given)
+  const nk = path === 'air' && KN.needAir > 0 ? KN.needAir : 1;
+  const prHot = DP && DP.rated && th.coolKW > 0 ? Math.min(1, h0.Q / (th.coolKW * 1000)) : 1;
+  const dpHot = DP ? DP.dp * prHot * prHot : 0;
+  const kCore = NET && h0.need > 0 ? 2 * h0.rho * dpHot / (h0.need * nk * h0.need * nk) : 0;
   const uz = op.pushes ? 1 : -1;                                  // which way the flight comes along the cowl (its mounting)
   const netCase = (A, h, pFrac, Veas, ground, size) => {
     const rho = A.rho(h), sig = A.sigma(h), Tc = A.T(h) - 273.15;
     const pr = pFrac * atmosPowerRatio(sig, asp, eng.flatK || 1, crit);
-    const Q = th.coolKW * pr * 1000, need = Q / (K.cp * dT(Tc)), P = pr * kW * 1000;
+    const Q = th.coolKW * pr * 1000, need = nk * Q / (K.cp * dT(Tc)), P = pr * kW * 1000;
     const V = ground ? K.taxi.V : Veas / Math.sqrt(sig);
     const T = ground ? CORE_MATH.pow(K.FM * P, 2 / 3) * CORE_MATH.pow(2 * rho * Adisc, 1 / 3) : K.etaClimb * P / Math.max(1, V);
     const F = genHeatField({ V, rho, T, R: D / 2, zd: NET.L + KN.gap, uz });
@@ -1077,7 +1087,7 @@ function genCoolingOne(S, o, k) {
       : sol.dOut >= sol.dIn && sol.dOut >= sol.dEng ? 'outlet' : sol.dEng > sol.dIn ? 'engine' : 'inlet';
     const r = { rho, oatC: Tc, Q: Q / 1000, dT: dT(Tc), need, pass, flow, bare, margin: need > 0 ? pass / need : Infinity, Vin, limit,
                 inNeed: null, inPass: null, outNeed: null, outPass: null,
-                net: { pRef: sol.pRef, pIn: sol.pIn, pOut: sol.pOut, m: sol.m, ops: sol.ops, V, rho, dpNeed: DP.dp, dpSrc: DP.src,
+                net: { pRef: sol.pRef, pIn: sol.pIn, pOut: sol.pOut, m: sol.m, ops: sol.ops, V, rho, dpNeed: dpHot, dpSrc: DP.src, needK: nk,
                        open: base.map((B, i) => ({ what: NET.list[i].what, A: B.A, n: B.n, p: B.p, m: sol.m_i[i], nz: NET.list[i].normal[2], side: sol.side[i] })) } };
     if (size) {
       // the inlets (or the outlets) as drawn x s that pass m x the need, in closed form: scaling one side keeps its mean

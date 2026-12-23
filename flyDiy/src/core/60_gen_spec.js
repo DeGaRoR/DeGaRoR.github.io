@@ -2279,8 +2279,24 @@ const GEN_COOL = {
   //     between 1.1 and 1.4; 1.1 is what the fins' own scaling gives - heat per cylinder over a fin area growing with
   //     the cylinder - and reads the O-360 at 6.3 in, the A-65 at ~2 in). FLAGGED ESTIMATE off the anchor ('law').
   //   LIQUID (the radiator in the cowl, no duct): dpLiquid, a radiator core's drop at its design flow (~2 in), FLAGGED
+  // H1f, THE ANCHOR ON THE MAKERS' OWN FIGURES (the real-type check, 23 Dec, plans/heat/realtype-check_2026-12-23.md;
+  // advisory network only - today's law and every certificate read none of these):
+  //   needAir   the network's air need for AIR-COOLED heads x this. Lycoming's IO-360-N1A Installation and Operation
+  //             Manual (Feb 2016), Fig. C-4 "Cooling Air Requirements": 180 bhp on a 100 F day holding 500 F CHT takes
+  //             1.8 lb/s = 0.8165 kg/s; the heat sheet (cool.air 0.45 x 134 kW) over cp x the air path's rise (36.7 K
+  //             at 38 C) reads 1.64 kg/s - the air leaves the fins about twice as warm as the path's eps says, so the
+  //             need is 0.8165 / 1.64 = 0.50 of it (the product decides; which of heat or rise is off, the chart does not)
+  //   dpRef/dpExp/cylKnee/dpExpHi  the fins' drop at RATED power per cylinder, carried down the fins' own square law to
+  //             the hot climb's air (the drop goes with the air squared, and the air with the power): the same chart,
+  //             4.7 in H2O = 1170 Pa at 1.8 lb/s for 180 hp on 4 cylinders (33.5 kW each) - so dpRef 1030 at cylRef
+  //             with the law's exponent 1.1 below that cylinder (the A-65 / O-320 side keeps its shape, scaled), and
+  //             above it the growth flattened (dpExpHi) to NACA ARR 3H16 (Silverstein & Kinghorn, 1943): an R-1830-43
+  //             (14 cylinders, 64 kW each) cooled on 4.5 in = 1120 Pa near its rating. (The old anchor - AOPA's 5.5 /
+  //             6.5 in quoting Lycoming for the O-320 / O-360 - sits on the same chart's 435 F CHT, 135 bhp curve: the
+  //             cooler cruise CHT, not the climb's limit.)
   net: { Cd: 0.65, etaR: 0.85, cpFlush: -0.10, cpShoulder: -0.40, cpBase: -0.20, cpGill: -0.15, dpNeed: 1250, gap: 0.10,
-         dpRef: 1370, cylRef: 29830, dpExp: 1.1, dpLiquid: 500, finZ: 0.5 },
+         dpRef: 1030, cylRef: 29830, dpExp: 1.1, cylKnee: 33500, dpExpHi: -0.066, dpLiquid: 500, finZ: 0.5,
+         needAir: 0.50 },
 };
 
 const GEN_GAUGE = {
