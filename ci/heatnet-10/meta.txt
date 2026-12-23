@@ -137,3 +137,5 @@ WITHHELD (17; each gate file and the local scripts it requires / spawns read, br
 2026-12-23T17:32:08Z line57 end rc=1
 2026-12-23T17:32:11Z line58 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATER,DRYHULL,DUST,SNOWMUDFX,SINKVIS,MUDCOAT -> line58.log
 2026-12-23T17:32:34Z line58 end rc=0
+2026-12-23T17:32:37Z line59 start: GATES_CORE=1 node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DEPOSITCOST,MIRROWN,HULLOVER,MUDDEPOSIT,GFXLOOK,WHEELSIZE -> line59.log
+2026-12-23T17:33:40Z line59 end rc=0

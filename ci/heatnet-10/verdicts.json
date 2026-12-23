@@ -3891,32 +3891,62 @@
  {
   "id": "DEPOSITCOST",
   "line": 59,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE DEPOSITCOST: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "MIRROWN",
   "line": 59,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE MIRROWN: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "HULLOVER",
   "line": 59,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE HULLOVER: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "MUDDEPOSIT",
   "line": 59,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE MUDDEPOSIT: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "GFXLOOK",
   "line": 59,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE GFXLOOK: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "WHEELSIZE",
   "line": 59,
-  "v": "PENDING"
+  "v": "PASS",
+  "why": "",
+  "gates": [
+   "GATE WHEELSIZE: PASS"
+  ],
+  "rows": []
  },
  {
   "id": "ROUGHWHEEL",
