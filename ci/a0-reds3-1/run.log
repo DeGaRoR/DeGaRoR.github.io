@@ -9,3 +9,6 @@ GATE MICRO: PASS
 GATE TANKTAIL: PASS
 GATE BUILT: PASS
 ### card_2 start 2026-12-23T15:45:21Z load 2.13 1.62 1.45: cd /workspace/wt/reds3-card/flyDiy && node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+### card_2 exit 0 2026-12-23T16:07:06Z
+GATE INSTANT: PASS
+### card_3 start 2026-12-23T16:07:06Z load 1.65 1.62 1.65: cd /workspace/wt/reds3-card/flyDiy && node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROUNDTRIP,FRAMECOST,GARAGEFIRST,UISMOKE,UISMOKE-PHONEFLY
