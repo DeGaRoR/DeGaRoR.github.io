@@ -34,6 +34,8 @@ S.scene.traverse(o => {
   const ix = o.geometry.index ? Array.from(o.geometry.index.array) : null;
   meshes.push({ key: (lay || '?') + '/' + (o.name || (o.parent && o.parent.name) || '?'), path: names.join('<'), pts, ix });
 });
+// (--span: every object whose box spans the disc's station fore-aft, whatever it is - mesh or not, visible or not, its z / y range, triangles; gliders-prop7: no boom in any row while the still draws it)
+if (process.argv.includes('--span')) { const bx = new THREE.Box3(); S.scene.traverse(o => { if (!o.geometry && !o.isInstancedMesh) return; try { bx.setFromObject(o); } catch (e) { return; } if (!isFinite(bx.min.z)) return; const pa = o.geometry && o.geometry.attributes && o.geometry.attributes.position; if (bx.max.z - bx.min.z < 0.6) return; let nm = []; for (let q = o; q; q = q.parent) if (q.name) nm.push(q.name); console.log('  SPAN ' + (o.type || '?').padEnd(14) + ' vis ' + (vis(o) ? 1 : 0) + ' z ' + bx.min.z.toFixed(3) + '..' + bx.max.z.toFixed(3) + ' y ' + bx.min.y.toFixed(3) + '..' + bx.max.y.toFixed(3) + ' x ' + bx.min.x.toFixed(3) + '..' + bx.max.x.toFixed(3) + ' verts ' + (pa ? pa.count : '-') + ' idx ' + (o.geometry && o.geometry.index ? o.geometry.index.count : '-') + ' mat ' + (o.material && o.material.type) + ' <' + nm.join('<').slice(0, 110)); }); }
 const isBlade = m => /(^|<)edProp(<|$)/.test(m.path) || /blade/i.test(m.path);   // (the blades: the unnamed meshes of edProp, gliders-prop1)
 const isDrive = m => /(^|<)(edEng|edProp|edSpinner)(<|$)/.test(m.path);   // (the drive's own groups only: the rod's hub socket is structure - gliders-prop2 dropped it)
 if (process.argv.includes('--list')) for (const m of meshes) if (isDrive(m)) console.log('  drive mesh ' + m.key + '  <' + m.path.slice(0, 160));
