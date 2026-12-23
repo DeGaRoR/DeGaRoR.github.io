@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-23T23:29:01Z (UTC)
+- updated: 2026-12-23T23:29:08Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: skis2-g1 (A0 Integration (fork A0-SKIS; claude/a0-skis-2, built); ref ecd0b6e00)
-- last progress: 2026-12-23T23:29:01Z skis2-g1: batch 1 done
+- last progress: 2026-12-23T23:29:08Z skis2-g1: DONE
 
 ## Queue (in order)
 RUNNING: openfus1-gates-b (main lane, resumed from batch 2) + the side lane beside it (no landing job queued).
