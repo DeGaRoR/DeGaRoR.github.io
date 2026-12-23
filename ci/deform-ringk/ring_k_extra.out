@@ -1,0 +1,12 @@
+K REACHES THE SOLVER? motor off, 30 frames from the trim, base vs fit10 (k x10 on 535/536/581/582 written into sim.beams after makeSim):
+  the fittings' extension L - L0 (mm): base 0.2441 -0.4603 0.2434 -0.4598 | fit10 0.0216 -0.0422 0.0346 -0.0540 (ratio 11.32 10.91 7.05 8.51)
+  node positions differ by up to 3.7138 mm (node 100 HR): YES, the solver reads the written k
+  b.k before/after: 535 1.8e+5 -> 1.8e+6, 536 1.8e+5 -> 1.8e+6, 581 1.8e+5 -> 1.8e+6, 582 1.8e+5 -> 1.8e+6; b.c before/after: 535 20.458 -> 20.458, 536 20.458 -> 20.458, 581 20.458 -> 20.458, 582 20.458 -> 20.458 (c did NOT move with k: k x10 alone, the dashpot unchanged)
+  sim.beams[536] === def.beams[536]: false; the beam pass reads b.k live (30_solver: Fb = b.k (L - L0) + b.c vrel); kF/kTrue on 536: kF 180029.4235413846, kTrue undefined
+
+THE RING PER VARIANT (motor full at t = 0, controls frozen at the trim, 3 s; (F536 - F582)/2 sampled every 10th substep, 1200 Hz):
+  base   (changed 0): spectrum peak 9.08 Hz (614.58 N); band envelope GROWS 1.199 1/s (log increment 0.1322) at 9.07 Hz (17.42 -> 206.81 N over 51 peaks); yields 282, broken 0; top lines 9.08 Hz 614.58, 18.18 Hz 12.43, 26.38 Hz 10.93, 17.16 Hz 8.26
+  wash0  (changed 9): spectrum peak 9.62 Hz (1.17 N); band envelope DECAYS sigma 1.168 1/s, zeta 0.0196, log decrement 0.1228 at 9.51 Hz (3.66 -> 0.00 N over 54 peaks); yields 0, broken 0; top lines 9.62 Hz 1.17, 5.18 Hz 0.60, 7.54 Hz 0.32, 11.10 Hz 0.19
+  fit4   (changed 4): spectrum peak 10.68 Hz (42.25 N); band envelope GROWS 0.166 1/s (log increment 0.0156) at 10.68 Hz (27.17 -> 13.64 N over 60 peaks); yields 0, broken 0; top lines 10.68 Hz 42.25, 14.06 Hz 1.78, 12.72 Hz 1.70, 11.44 Hz 1.43
+  fit10  (changed 4): spectrum peak 14.98 Hz (3.51 N); band envelope DECAYS sigma 1.950 1/s, zeta 0.0211, log decrement 0.1328 at 14.68 Hz (16.86 -> 0.01 N over 83 peaks); yields 0, broken 0; top lines 14.98 Hz 3.51, 11.86 Hz 2.73, 9.12 Hz 0.51, 5.12 Hz 0.43
+  tail4  (changed 175): spectrum peak 13.24 Hz (1.56 N); band envelope DECAYS sigma 1.596 1/s, zeta 0.0191, log decrement 0.1202 at 13.27 Hz (9.21 -> 3.66e-4 N over 75 peaks); yields 0, broken 0; top lines 13.24 Hz 1.56, 15.22 Hz 0.54, 15.92 Hz 0.46, 11.98 Hz 0.36

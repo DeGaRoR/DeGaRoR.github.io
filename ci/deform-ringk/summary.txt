@@ -1,0 +1,24 @@
+DONE deform-ringk: base 35 185 746 1016 979 951 N (282 yields); wash0 7 3 3 2 1 1; fit4 41 41 42 47 54 60; fit10 76 21 8 4 3 1; tail4 25 8 4 3 3 3 (antisym (F536-F582)/2 max per 0.5 s, motor full at t=0, 3 s).
+
+Side: origin/master 8dec759d69ab, built in a worktree (build f78a66a730ee, uncommitted). ring_k.js is the given text VERBATIM, next to arch_lib.js (deform-archmodes'
+harness: newDef = LB.gameSpec -> genMigrateSpec -> buildGen + C.genCertAttach; trimCapture(def, {V, h, motor, Tcap, Tavg}) and axialF(sim, bi) exist under those names, no
+mapping needed). Run from flyDiy/ as node ../ci/deform-ringk/ring_k.js <VAR> (ring_k_<VAR>.out). The checks are in ring_k_extra.js (ring_k_extra.out): the same set-up,
+the trim snapshotted, each variant on a fresh sim unsnapped from it.
+
+STIFFNESS ALONE (k x n written into sim.beams, the dashpot c NOT moved) - does it kill it?
+  fit4  (535/536/581/582 k x4):  NO, NOT QUITE - it sits on the flutter boundary: 10.68 Hz, envelope still GROWS slowly, +0.166 1/s (log increment 0.016 a cycle);
+         41 -> 60 N in 3 s, 0 yields (base: +1.20 1/s at 9.07 Hz to ~1000 N, 282 yields).
+  fit10 (the four fittings k x10): YES - DECAYS at 14.7 Hz (peak 14.98), sigma 1.95 1/s, zeta 0.021, log decrement 0.133; 76 -> 1 N; 0 yields.
+  tail4 (every cls-tail member k x4, 175 members): YES - DECAYS at 13.3 Hz, sigma 1.60 1/s, zeta 0.019, log decrement 0.120; 0 yields.
+  wash0 (the stab strips' wash 0, for reference): DECAYS at 9.5 Hz (peak 9.62), sigma 1.17 1/s, zeta 0.020.
+  So k x10 on the four fittings alone, with no damping change, moves the stab-rock mode from 9.1 to ~14.7 Hz and past the flutter; x4 is not enough (just short of
+  the boundary); x4 on the whole tail also clears it (13.3 Hz).
+
+THE DAMPING c: the sim's beams carry b.c (Fb = b.k (L - L0) + b.c vrel). It did NOT move with k: 535/536/581/582 b.c 20.458 before and after (k 1.80e5 -> 1.80e6).
+  So these variants are stiffness only; a game change that re-sizes c with k (c ~ sqrt(k m)) would add damping on top.
+
+DOES k WRITTEN AFTER makeSim REACH THE SOLVER? YES. Motor off, 30 frames from the trim, base vs fit10: the fittings' extension L - L0 fell from 0.244 / -0.460 /
+  0.243 / -0.460 mm to 0.022 / -0.042 / 0.035 / -0.054 mm (x7-11 less), and node positions differ by up to 3.71 mm (node 100 HR) - read off the positions, not axialF
+  (which reads b.k itself). The ring's frequency also moves with k (9.1 -> 10.7 -> 14.7 Hz). (sim.beams are the sim's own copies, not def.beams; the beam pass
+  reads b.k live on every substep while an onSubstep hook is set - as here; no kTrue on this card, kF = the original k.) The wash0 variant edits def.strips
+  after makeSim, and it bites (decays), so the strips are read live too.
