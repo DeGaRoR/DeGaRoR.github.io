@@ -35,6 +35,45 @@ else if (a[0] === '--why') {
     if (JSON.stringify(x) !== JSON.stringify(y)) out.push(at + '  alone ' + String(JSON.stringify(x)).slice(0, 90) + '  seq ' + String(JSON.stringify(y)).slice(0, 90)); })(alone, seq, id);
   console.log('WHY ' + id + ': ' + out.length + (out.length >= 40 ? '+' : '') + ' paths differ' + (out.length ? '\n  ' + out.join('\n  ') : ''));
 }
+else if (a[0] === '--keys') {
+  // the per-build values: window keys whose value is a NEW object after a second card (a module keeps its reference)
+  const SH = require(path.join(T, '_scene_headless.js')), W = SH.context().ctx, L = ids();
+  fp(L[0]); const snap = {}; for (const k of Object.keys(W)) snap[k] = W[k];
+  fp(L[1]);
+  const SKIP = new Set(['CAGE_JOIN', 'CAGE_JOIN_PURE', 'CAGE_UI', 'CAGE_UI_LAZY', 'GARAGE_SPEC', 'QS_SEED_ENERGY', 'CAGE_IN_GAME']);
+  console.log(Object.keys(W).filter(k => !SKIP.has(k) && typeof W[k] !== 'function' && W[k] !== snap[k] && (k in snap || true)).sort().join(','));
+}
+else if (a[0] === '--pre') {
+  // --pre <id>: the cards before <id> (the last PROBE_N of them, default all), then <id>; PROBE_DEL's keys deleted before
+  // each card; prints <id>'s line
+  const SH = require(path.join(T, '_scene_headless.js')), W = SH.context().ctx, L = ids(), i = L.indexOf(a[1]);
+  const N = +process.env.PROBE_N || i, DEL = (process.env.PROBE_DEL || '').split(',').filter(Boolean);
+  for (const k of L.slice(Math.max(0, i - N), i).concat([a[1]])) { for (const d of DEL) { try { delete W[d]; } catch (e) {} }
+    const line = fp(k); if (k === a[1]) console.log(line); }
+}
+else if (a[0] === '--bisect') (() => {
+  // --bisect <id>: the smallest set of per-build keys whose deletion before each card gives <id> its ALONE reading
+  const id = a[1], self = __filename;
+  const run = (args, env) => cp.execFileSync(process.execPath, ['--max-old-space-size=4096', self].concat(args), { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], env: Object.assign({}, process.env, env || {}), maxBuffer: 64 << 20 }).trim().split('\n').pop();
+  const hashOf = l => (l.split('\t')[1] || '');
+  const alone = hashOf(run(['--one', id]));
+  const keys = run(['--keys']).split(',').filter(Boolean);
+  // the shortest prefix that still reads wrong (1, 2, 4 ... cards before it)
+  const L = ids(), i = L.indexOf(id); let N = 1;
+  while (N < i && hashOf(run(['--pre', id], { PROBE_N: N })) === alone) N *= 2;
+  N = Math.min(N, i);
+  const seq = hashOf(run(['--pre', id], { PROBE_N: N }));
+  console.log('BISECT ' + id + ': alone ' + alone + ', after ' + N + ' card(s) ' + seq + ', ' + keys.length + ' candidate keys: ' + keys.join(' '));
+  if (seq === alone) { console.log('  no carry-over within ' + N + ' cards'); return; }
+  const test = S => hashOf(run(['--pre', id], { PROBE_N: N, PROBE_DEL: S.join(',') })) === alone;
+  if (!test(keys)) { console.log('  deleting every candidate does NOT give the alone reading (the carry-over is elsewhere: module state)'); return; }
+  let S = keys.slice();
+  // halve while a half suffices, then drop one by one
+  for (let more = true; more && S.length > 1;) { more = false; const h = S.length >> 1, A = S.slice(0, h), B = S.slice(h);
+    if (test(A)) { S = A; more = true; } else if (test(B)) { S = B; more = true; } }
+  for (const k of S.slice()) { if (S.length < 2) break; const R = S.filter(x => x !== k); if (test(R)) S = R; }
+  console.log('  MINIMAL: deleting ' + S.join(' ') + ' gives the alone reading');
+})();
 else if (a[0] === '--dump') { const BJ = require(path.join(T, '_bake_joined.js')); console.log(JSON.stringify(BJ.bakeJoined(specOf(a[1])).spec)); }
 else if (a[0] === '--seq') {
   // PROBE_CLEAR (diagnostic only): before each card, 'datum' deletes the page's CAGE_DATUM and FLYDIY_CG_MODEL (the
