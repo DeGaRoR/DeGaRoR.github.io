@@ -1,35 +1,68 @@
-RUNNING planes-ws518-s2: S side DONE, B side running (started 22:29:53:); the S / B compare comes when B ends
+DONE planes-ws518-s2: S PASS 9 / not PASS 4; B PASS 9 / not PASS 4
 
-# S e4b558cb4, the GATE lines:
-GATE GEN: PASS
-GATE GEN: PASS
-GATE GEN: PASS
-GATE GEN: PASS
-GATE UISMOKE: PASS
-GATE PLANELISTS: FAIL
-GATE MEDIA: FAIL
-GATE LIVERYSTICKERS: PASS
-GATE BUGBATCH: PASS
-GATE COMMITHYGIENE: PASS
-GATE COWL: PASS
-GATE JOIN: PASS
-GATE JOINPARITY: 2 FAIL
-GATE COOL: PASS
-GATE ENERGYBASE: PASS
-GATE ENERGY: FAIL
-
-# S, every FAIL row:
-  FAIL files: tools/fixtures/cessna172r_pre_refit_2026-11-08.json is a plane file on no list row (a test copy lives in tools/fixtures/test_copies/ with its row)
-  FAIL index.html grew 0.48 MiB over HEAD against the 0.3 MiB one build may add — something heavy moved inside the artifact
-  FAIL index.html names career_core.98c7191e.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
-FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
-FAIL no tool flies a validated build raw: _angledleg_check.js, _cage_crew.js, _cowl_check.js
-  FAIL load: a loaded build seeds the energy panel, unconditionally
-
+planes-ws518-s2 (Planes, URGENT, replaces planes-ws518-s1, which never started here): S e4b558cb4 (claude/planes-ws518-3: all of WS-518 on a0-brutus-1 7dd1884f5) vs B 7dd1884f5 (claude/a0-brutus-1 as named; the branch now reads b1bf1f6a8), each in a fresh worktree, node tools/build.js (never committed), then run_gates --only=COWL,BUGBATCH,COOL,JOIN,JOINPARITY,ENERGY,ENERGYBASE,GEN,UISMOKE,LIVERYSTICKERS,PLANELISTS,MEDIA,COMMITHYGIENE --jobs=2 --verbose. Logs whole: S_L01.log, B_L01.log, S_build.log, B_build.log, run.log.
 HEADCHECK git rev-parse HEAD = e4b558cb4dc432d8a5aef8fa70ee10038c9fa399 = the job's ref e4b558cb4dc432d8a5aef8fa70ee10038c9fa399
+MASTERFETCH origin/master = 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44 (2026-12-23T22:13:26Z)
 === CMD 2026-12-23T22:13:26Z: O=$PWD/ci/planes-ws518-s2; mkdir -p $O; echo "RUNNING planes-ws518-s2 (started $(date -u +%T)): S e4b558cb4 then B 7dd1884f5, each built, never committed" > $O/summary.txt; cd flyDiy; echo "LINE 1/2 start $(date -u +%T): S e4b558cb4 (claude/planes-ws518-3, sources only) in its own fresh worktree, from flyDiy/: node tools/build.js (never committed), then node tools/run_gates.js --only=COWL,BUGBATCH,COOL,JOIN,JOINPARITY,ENERGY,ENERGYBASE,GEN,UISMOKE,LIVERYSTICKERS,PLANELISTS,MEDIA,COMMITHYGIENE --jobs=2 --verbose (--verbose added so each gate's block is whole in the log)"; node tools/build.js > $O/S_build.log 2>&1; echo "S build exit $?"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates.js --only=COWL,BUGBATCH,COOL,JOIN,JOINPARITY,ENERGY,ENERGYBASE,GEN,UISMOKE,LIVERYSTICKERS,PLANELISTS,MEDIA,COMMITHYGIENE --jobs=2 --verbose > $O/S_L01.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/S_L01.log | cut -c1-80; echo "LINE 1 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"
 LINE 1/2 start 22:13:26: S e4b558cb4 (claude/planes-ws518-3, sources only) in its own fresh worktree, from flyDiy/: node tools/build.js (never committed), then node tools/run_gates.js --only=COWL,BUGBATCH,COOL,JOIN,JOINPARITY,ENERGY,ENERGYBASE,GEN,UISMOKE,LIVERYSTICKERS,PLANELISTS,MEDIA,COMMITHYGIENE --jobs=2 --verbose (--verbose added so each gate's block is whole in the log)
 S build exit 0
 LINE 1 exit 1 | memory kills 0
 === CMD 2026-12-23T22:29:53Z: O=$PWD/ci/planes-ws518-s2; echo "LINE 2/2 start $(date -u +%T): B 7dd1884f5 (claude/a0-brutus-1 as the job names it; the branch has since moved to b1bf1f6a8) in its own fresh worktree, built (never committed), the same command (B_L01.log)"; git worktree add -q --detach /workspace/wt-ws518-b 7dd1884f51e266209919b456008fdf895a4e1f32 && cd /workspace/wt-ws518-b/flyDiy && { echo "B HEAD $(git rev-parse HEAD)"; node tools/build.js > $O/B_build.log 2>&1; echo "B build exit $?"; K0=$(dmesg | grep -c 'Killed process'); node tools/run_gates.js --only=COWL,BUGBATCH,COOL,JOIN,JOINPARITY,ENERGY,ENERGYBASE,GEN,UISMOKE,LIVERYSTICKERS,PLANELISTS,MEDIA,COMMITHYGIENE --jobs=2 --verbose > $O/B_L01.log 2>&1; e=$?; grep -E "^GATE [A-Z0-9_-]+: " $O/B_L01.log | cut -c1-80; }; cd /; git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-ws518-b; echo "LINE 2 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))"
 LINE 2/2 start 22:29:53: B 7dd1884f5 (claude/a0-brutus-1 as the job names it; the branch has since moved to b1bf1f6a8) in its own fresh worktree, built (never committed), the same command (B_L01.log)
+B HEAD 7dd1884f51e266209919b456008fdf895a4e1f32
+B build exit 0
+LINE 2 exit 1 | memory kills 0
+
+
+# S-ONLY REDS FIRST (red or no verdict on S, PASS on B):
+  none
+
+# S-only FAIL rows, in any gate (rows red on S that B does not have, timings ignored):
+  MEDIA: FAIL index.html grew 0.48 MiB over HEAD against the 0.3 MiB one build may add — something heavy moved inside the artifact
+
+# per gate, S e4b558cb4 vs B 7dd1884f5:
+  gate            S                                          B                                         
+  COWL            PASS                                       PASS                                      
+  BUGBATCH        PASS                                       PASS                                      
+  COOL            PASS                                       PASS                                      
+  JOIN            PASS                                       PASS                                      
+  JOINPARITY      2 FAIL                                     2 FAIL                                    
+  ENERGY          FAIL                                       FAIL                                      
+  ENERGYBASE      PASS                                       PASS                                      
+  GEN             PASS + PASS + PASS + PASS                  PASS + PASS + PASS + PASS                 
+  UISMOKE         PASS                                       PASS                                      
+  LIVERYSTICKERS  PASS                                       PASS                                      
+  PLANELISTS      FAIL                                       FAIL                                      
+  MEDIA           FAIL                                       FAIL                                      
+  COMMITHYGIENE   PASS                                       PASS                                      
+
+# every line that differs between S and B, by gate (its own block; a line counts as the same when only its times in s / ms differ; S only = on S not on B):
+  COWL: 6 lines S only, 2 lines B only
+    S only: ok   the original tool is available to compare against  /workspace/wt-job-planes-ws518-s2/flyDiy/tools/_cowl_orig.html
+    S only: ok   every parameter of the original survived the port  104 original, 251 now
+    S only: ok   WS-518: no chin-scoop row moves or resizes the side pair (20 rows each moved)
+    S only: ok   WS-518: no side-pair row moves or resizes the chin scoop (17 rows each moved)
+    S only: ok   WS-518: every side-pair row moves the pair itself  dead:
+    S only: ok   WS-518: the pair off draws nothing and adds no opening  0:0.0000000
+    B only: ok   the original tool is available to compare against  /workspace/wt-ws518-b/flyDiy/tools/_cowl_orig.html
+    B only: ok   every parameter of the original survived the port  104 original, 230 now
+  BUGBATCH: no line differs (77 lines S, 77 B)
+  COOL: no line differs (97 lines S, 97 B)
+  JOIN: no line differs (294 lines S, 294 B)
+  JOINPARITY: no line differs (44 lines S, 44 B)
+  ENERGY: no line differs (24 lines S, 24 B)
+  ENERGYBASE: no line differs (2 lines S, 2 B)
+  GEN: no line differs (778 lines S, 778 B)
+  UISMOKE: no line differs (74 lines S, 74 B)
+  LIVERYSTICKERS: no line differs (3 lines S, 3 B)
+  PLANELISTS: no line differs (41 lines S, 41 B)
+  MEDIA: 3 lines S only, 3 lines B only
+    S only: 5126 references from 112 manifests, 5126 files in media/ · index.html 21.38 MiB, 7.20 MiB gzipped (budget 7.5), +488.0 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
+    S only: index.html 22419406 B (21894.0 KB, 7368.3 KB gzipped) · the career core career_core.98c7191e.js 688.4 KB (218.6 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed
+    S only: FAIL index.html grew 0.48 MiB over HEAD against the 0.3 MiB one build may add — something heavy moved inside the artifact
+    B only: 5126 references from 112 manifests, 5126 files in media/ · index.html 21.36 MiB, 7.19 MiB gzipped (budget 7.5), +471.7 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
+    B only: index.html 22402679 B (21877.6 KB, 7364.3 KB gzipped) · the career core career_core.98c7191e.js 688.4 KB (218.6 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed
+    B only: FAIL index.html grew 0.46 MiB over HEAD against the 0.3 MiB one build may add — something heavy moved inside the artifact
+  COMMITHYGIENE: 1 lines S only, 1 lines B only
+    S only: note: 288 commit(s) since origin/master (merge-base a6ee96595)
+    B only: note: 280 commit(s) since origin/master (merge-base a6ee96595)
