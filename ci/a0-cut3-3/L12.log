@@ -34,7 +34,7 @@ GATE CTXRESTORE: PASS
   ok   the fill's rule, a 15 m fir: across the span, 0.7 m -> 60, 1.5 m -> 62, 2.5 m -> 69 (the wing broke on it: 3 members, a crash), 3.5 m -> 63, 4.5 m -> 63 m (the CG past the trunk's line by 5 m at most, or the wing broken on it)
   ok   the fill's rule, a 15 m fir: flown at it (4 m AGL, 30 m/s): 23840 beam contacts, 18.2 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
 5. the census: every tree drawn within 1 km of the aeroplane on HOME's stand (the page in node)
-  ok   the page booted and rolled out (219 s)
+  ok   the page booted and rolled out (313 s)
        kind       drawn   collidable now   before
        fill       44402            44402        3
        wood           0                0        0
@@ -74,7 +74,7 @@ cub
   ok    cub trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
   ok    cub trunk-2.5: places past 8 slots, the median 0.589 % <= 2 %
   taxi: nothing broke (0 broken) - nothing to draw
-  noseover: 24 broken, 4 pieces; leak base 0.01 % (worst 0.0029 m) -> 0.001 % (worst 0.0022 m, past 5 cm 0); rigid past 1 % base 407242 -> 0; torn w/o damage base 49 -> 27, w/o strain 365 -> 297; bind 357 ms, over 8 300/50905
+  noseover: 24 broken, 4 pieces; leak base 0.01 % (worst 0.0029 m) -> 0.001 % (worst 0.0022 m, past 5 cm 0); rigid past 1 % base 407242 -> 0; torn w/o damage base 49 -> 27, w/o strain 365 -> 297; bind 393 ms, over 8 300/50905
   ok    cub noseover: the wall out past 1 mm 0.001 % <= 2 % (the base 0.01 %)
   ok    cub noseover: past 1 cm 0 of 1674998 (<= 0.1 %)
   ok    cub noseover: past 5 cm 0 of 1674998
@@ -84,7 +84,7 @@ cub
   ok    cub noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
   ok    cub noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.199, 2963889 triangle-frames)
   ok    cub noseover: places past 8 slots 300 <= 2 %
-  nosein: 51 broken, 6 pieces; leak base 19.78 % (worst 13.7151 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 1447632 -> 0; torn w/o damage base 8 -> 20, w/o strain 3807 -> 1729; bind 399 ms, over 8 300/50905
+  nosein: 51 broken, 6 pieces; leak base 19.78 % (worst 13.7151 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 1447632 -> 0; torn w/o damage base 8 -> 20, w/o strain 3807 -> 1729; bind 295 ms, over 8 300/50905
   ok    cub nosein: the wall out past 1 mm 0.000 % <= 2 % (the base 19.78 %)
   ok    cub nosein: past 1 cm 0 of 6425 (<= 0.1 %)
   ok    cub nosein: past 5 cm 0 of 6425
@@ -115,7 +115,7 @@ jodel
   ok    jodel trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
   ok    jodel trunk-2.5: places past 8 slots, the median 0.000 % <= 2 %
   taxi: nothing broke (0 broken) - nothing to draw
-  noseover: 17 broken, 4 pieces; leak base 0.00 % (worst 0.0012 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 40026 -> 0; torn w/o damage base 0 -> 0, w/o strain 0 -> 0; bind 256 ms, over 8 0/47017
+  noseover: 17 broken, 4 pieces; leak base 0.00 % (worst 0.0012 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 40026 -> 0; torn w/o damage base 0 -> 0, w/o strain 0 -> 0; bind 449 ms, over 8 0/47017
   ok    jodel noseover: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
   ok    jodel noseover: past 1 cm 0 of 426216 (<= 0.1 %)
   ok    jodel noseover: past 5 cm 0 of 426216
@@ -125,7 +125,7 @@ jodel
   ok    jodel noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
   ok    jodel noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.197, 1878580 triangle-frames)
   ok    jodel noseover: places past 8 slots 0 <= 2 %
-  nosein: 148 broken, 9 pieces; leak base 0.73 % (worst 17.9858 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 876137 -> 0; torn w/o damage base 15 -> 0, w/o strain 2058 -> 412; bind 276 ms, over 8 0/47017
+  nosein: 148 broken, 9 pieces; leak base 0.73 % (worst 17.9858 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 876137 -> 0; torn w/o damage base 15 -> 0, w/o strain 2058 -> 412; bind 370 ms, over 8 0/47017
   ok    jodel nosein: the wall out past 1 mm 0.000 % <= 2 % (the base 0.73 %)
   ok    jodel nosein: past 1 cm 0 of 6413 (<= 0.1 %)
   ok    jodel nosein: past 5 cm 0 of 6413
@@ -156,7 +156,7 @@ metal
   ok    metal trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)
   ok    metal trunk-2.5: places past 8 slots, the median 1.294 % <= 2 %
   taxi: nothing broke (0 broken) - nothing to draw
-  noseover: 15 broken, 4 pieces; leak base 0.00 % (worst 0.0028 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 114742 -> 0; torn w/o damage base 0 -> 0, w/o strain 8 -> 0; bind 709 ms, over 8 853/65902
+  noseover: 15 broken, 4 pieces; leak base 0.00 % (worst 0.0028 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 114742 -> 0; torn w/o damage base 0 -> 0, w/o strain 8 -> 0; bind 616 ms, over 8 853/65902
   ok    metal noseover: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
   ok    metal noseover: past 1 cm 0 of 2009502 (<= 0.1 %)
   ok    metal noseover: past 5 cm 0 of 2009502
@@ -166,7 +166,7 @@ metal
   ok    metal noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
   ok    metal noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
   ok    metal noseover: places past 8 slots 853 <= 2 %
-  nosein: 129 broken, 7 pieces; leak base 0.66 % (worst 0.7339 m) -> 15.257 % (worst 0.0443 m, past 5 cm 0); rigid past 1 % base 1330770 -> 0; torn w/o damage base 10 -> 0, w/o strain 5925 -> 1862; bind 431 ms, over 8 853/65902
+  nosein: 129 broken, 7 pieces; leak base 0.66 % (worst 0.7339 m) -> 15.257 % (worst 0.0443 m, past 5 cm 0); rigid past 1 % base 1330770 -> 0; torn w/o damage base 10 -> 0, w/o strain 5925 -> 1862; bind 564 ms, over 8 853/65902
   FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
   FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
   ok    metal nosein: past 5 cm 0 of 839366
@@ -178,7 +178,7 @@ metal
   ok    metal nosein: places past 8 slots 853 <= 2 %
 
 floats
-  nosein-water: 94 broken, 4 pieces; leak base 2.76 % (worst 0.2393 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 754138 -> 0; torn w/o damage base 20 -> 0, w/o strain 7442 -> 2213; bind 604 ms, over 8 952/63854
+  nosein-water: 94 broken, 4 pieces; leak base 2.76 % (worst 0.2393 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 754138 -> 0; torn w/o damage base 20 -> 0, w/o strain 7442 -> 2213; bind 897 ms, over 8 952/63854
   ok    floats nosein-water: the wall out past 1 mm 0.000 % <= 2 % (the base 2.76 %)
   ok    floats nosein-water: past 1 cm 0 of 946135 (<= 0.1 %)
   ok    floats nosein-water: past 5 cm 0 of 946135
@@ -190,7 +190,7 @@ floats
   ok    floats nosein-water: places past 8 slots 952 <= 2 %
 
 twinFloats
-  nosein-water: 91 broken, 7 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 4880618 -> 0; torn w/o damage base 0 -> 0, w/o strain 1862 -> 1076; bind 156 ms, over 8 0/38050
+  nosein-water: 91 broken, 7 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 4878990 -> 0; torn w/o damage base 0 -> 0, w/o strain 1862 -> 1076; bind 201 ms, over 8 0/38050
   ok    twinFloats nosein-water: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
   ok    twinFloats nosein-water: past 1 cm 0 of 0 (<= 0.1 %)
   ok    twinFloats nosein-water: past 5 cm 0 of 0
@@ -201,7 +201,7 @@ twinFloats
   ok    twinFloats nosein-water: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 582694 triangle-frames)
   ok    twinFloats nosein-water: places past 8 slots 0 <= 2 %
 
-112 checks, 2 failed, 450 s
+112 checks, 2 failed, 600 s
 GATE DMGWALL: FAIL
 (exit code 1)
 === COMPSTEPS ===
@@ -221,8 +221,8 @@ GATE COMPSTEPS - build 96f62a2b669a; inline {"on":false,"used":false}, steps {"o
    town:far             13       12240        6424   fe00afb01e3a1f89   fe00afb01e3a1f89
    townkit               2     1232338      664232   30bc9202227a2f38   30bc9202227a2f38
    the build's big texture uploads: 4 / 4, the same bytes (3095x3920 24264800 780b59d99cbde72f, 3095x3920 48529600 0b4d239846d5b666, 3095x3920 48529600 25808215dbf012ea, 3095x3920 48529600 4f1e60d510fe5e2b)
-4. REPORT (node ms): inline, the one task 6541.7 ms | in steps: 572 steps, 6214 ms in all, the longest 186 ms (a site), 52 over 20 ms, 13 over 50 ms
-   by label (n, sum, longest): a site 153 / 1312 / 186 | the roads 1 / 169 / 169 | a station 6 / 679 / 151 | the shelves 1 / 142 / 142 | the swap 1 / 107 / 107 | plots 186 / 1233 / 34 | a wood 209 / 2496 / 31 | the overlay 1 / 16 / 16 | the renderer (make) 1 / 11 / 11 | the built links 7 / 35 / 9 | the runways 1 / 9 / 9 | the records 1 / 5 / 5 | the placement 1 / 0 / 0 | the links 1 / 0 / 0 | the wood 1 / 0 / 0 | the parks 1 / 0 / 0
+4. REPORT (node ms): inline, the one task 9005.2 ms | in steps: 572 steps, 9130 ms in all, the longest 235 ms (a site), 125 over 20 ms, 13 over 50 ms
+   by label (n, sum, longest): a site 153 / 1682 / 235 | the roads 1 / 215 / 215 | a station 6 / 1018 / 210 | the shelves 1 / 190 / 190 | the swap 1 / 148 / 148 | plots 186 / 1801 / 58 | a wood 209 / 3973 / 52 | the overlay 1 / 19 / 19 | the renderer (make) 1 / 16 / 16 | the runways 1 / 12 / 12 | the built links 7 / 48 / 10 | the records 1 / 8 / 8 | the placement 1 / 0 / 0 | the links 1 / 0 / 0 | the wood 1 / 0 / 0 | the parks 1 / 0 / 0
 GATE COMPSTEPS: PASS
 === WETFX-PAGE ===
 ok   the Cub carries the wet body's pool (shared, with its contact state)
@@ -243,11 +243,11 @@ ok   the Cub carries the wet body's pool (shared, with its contact state)
 GATE WETFX-PAGE: PASS
 
 ──────── summary ────────
-CTXRESTORE PASS    31.9 s
-TREEHIT   PASS   269.7 s
-DMGWALL   FAIL   449.6 s
-COMPSTEPS PASS   378.2 s
-WETFX-PAGE PASS   310.1 s
-total           1439.5 s
+CTXRESTORE PASS    47.4 s
+TREEHIT   PASS   386.8 s
+DMGWALL   FAIL   599.7 s
+COMPSTEPS PASS   498.8 s
+WETFX-PAGE PASS   396.8 s
+total           1929.5 s
 
 BATTERY: FAIL — never deliver red.
