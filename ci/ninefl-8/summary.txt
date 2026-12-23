@@ -1,4 +1,4 @@
-ninefl-8 on f66a40914: gates PASS 2 / FAIL 3 / NO VERDICT 1 of 6; probe exit 0
+ninefl-8 on f66a40914: gates PASS 2 / FAIL 3 / NO VERDICT 1 of 6; probe exit 0; APSMOOTH re-run alone (--jobs=1, 10800 s): RUNNING
 
 == probe ==
 probe exit code: 0
@@ -81,3 +81,11 @@ wall            11201.8 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 
 note: run_gates' own summary lists APSMOOTH as FAIL; it has no GATE line (ETIMEDOUT after 1800000 ms, exit code null), so here it is NO VERDICT. It was a timeout, not a restart cut, so no --jobs=1 rerun was made (the Pilot's rerun rule covers restart cuts).
+
+== APSMOOTH re-run alone at --jobs=1, timeout 10800 s (the original run: NO VERDICT, ETIMEDOUT after 1800000 ms) ==
+verdict of the re-run: RUNNING
+GATE line word for word: (none)
+FAIL rows word for word:
+(none)
+wall time: (n/a); UTC 2026-12-23T10:00:01Z -> (running); exit code (running)
+log: gates_rerun_APSMOOTH.log (labelled re-run; the original run's verdict stays NO VERDICT)

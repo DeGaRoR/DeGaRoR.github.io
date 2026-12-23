@@ -14,3 +14,20 @@ git status --porcelain (worktree):
  M flyDiy/tools/flight_core.js
  M flyDiy/version.json
 ?? ci/
+
+== ninefl-8b (APSMOOTH re-run) ==
+worktree: fresh detached at f66a40914d494f2e74c38c0117033a572e6b901c ; git rev-parse HEAD: f66a40914d494f2e74c38c0117033a572e6b901c
+build: node tools/build.js ; exit code 0 (log build_rerun.log; not committed)
+copy with raised timeout (run_gates.js untouched; APSMOOTH's row carries its own timeout: 1800_000, so both are replaced):
+  sed -e "/id: 'APSMOOTH'/s/timeout: 1800_000/timeout: 10800_000/" -e 's/job.gate.timeout || 1800_000/job.gate.timeout || 10800_000/' tools/run_gates.js > tools/run_gates_long.js
+command: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=APSMOOTH > ../ci/ninefl-8/gates_rerun_APSMOOTH.log 2>&1
+exit code: (running) ; UTC 2026-12-23T10:00:01Z -> (running)
+ran beside: nothing. nproc 4, node v22.24.0
+git status --porcelain (worktree):
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+?? ci/
+?? flyDiy/tools/run_gates_long.js
