@@ -4892,6 +4892,9 @@ function makeSim(def, world) {
   // AEROSTEP-GROUND as it was, every bit - the A/B
   const AG_OLD = (typeof FLYDIY_AEROGROUND === 'string' && FLYDIY_AEROGROUND === 'all') || SKI !== null || HY !== null;
   const AG_HARD = new Uint8Array(64); AG_HARD[1] = 1; AG_HARD[5] = 1; AG_HARD[6] = 1;   // ROCK, PAVED, GRAVEL (20_world SURFACE)
+  // (A0 23 Dec: grass, the SECOND ARM, only once the paved deltas are clean: FLYDIY_AEROGROUND 'grass' (?aeroground=grass) adds
+  // dry grass (0) - wet grass (13), the soft and snow rows and the rest stay on the old trigger)
+  if (typeof FLYDIY_AEROGROUND === 'string' && FLYDIY_AEROGROUND === 'grass') AG_HARD[0] = 1;
   const gTF = new Uint8Array(n);   // a node within 3 cm of the ground this frame (the ground pass), read and cleared at the next
   function touchHard() {
     let any = false, hard = true;

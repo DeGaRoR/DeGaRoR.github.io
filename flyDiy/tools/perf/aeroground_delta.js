@@ -8,6 +8,8 @@
 //   the first `--cmp` seconds of the taxi: the largest |d heading| (deg), |d ground speed| (m/s), and the mains' / tail or nose
 //   wheel's normal load (frame mean, % of the weight) - the largest difference and each side's mean
 //   node tools/perf/aeroground_delta.js [--cards cub,jodel,metal,dc3,...] [--secs 150] [--cmp 30] [--core <flight_core.js>] [--json]
+//        [--arm paved|grass]   B: the experiment as built (paved, gravel, rock), or with dry grass too (FLYDIY_AEROGROUND 'grass')
+//        [--world flat|none]   the test field (paved strip, default) or the analytic world (HOME's grass strip and stand)
 'use strict';
 const path = require('path');
 const T = path.join(__dirname, '..'), ROOT = path.join(T, '..');
@@ -25,16 +27,16 @@ const CARDS = {
   stearman: 'builds/candidates/stearman_2026-10.json', tiger: 'builds/candidates/tigermoth_2026-10.json', camel: 'builds/candidates/camel_2026-10.json',
 };
 const keys = (arg('cards', 'cub,jodel,metal,petrel,dc3,pc6,stol,arch')).split(',');
-const SECS = +arg('secs', 150), CMP = +arg('cmp', 30);
+const SECS = +arg('secs', 150), CMP = +arg('cmp', 30), ARM = arg('arm', 'paved'), WORLD = arg('world', 'flat');
 const nowMs = () => Number(process.hrtime.bigint()) / 1e6;
 const med = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[s.length >> 1] : NaN; };
 const GROUND = new Set(['DEPART', 'TAXI', 'LINEUP', 'HOLD', 'STOP', 'ROLL']);
 
 function fly(file, mode) {
-  if (mode === 'all') globalThis.FLYDIY_AEROGROUND = 'all'; else delete globalThis.FLYDIY_AEROGROUND;
+  if (mode === 'all') globalThis.FLYDIY_AEROGROUND = 'all'; else if (ARM === 'grass') globalThis.FLYDIY_AEROGROUND = 'grass'; else delete globalThis.FLYDIY_AEROGROUND;
   const spec = LB.loadBuild(path.join(ROOT, file)).spec;
   const def = C.buildGen(C.genMigrateSpec(spec));
-  const W = C.makeWorld(0, { flat: true }), sim = C.makeSim(def, W);
+  const W = WORLD === 'none' ? C.makeWorld() : C.makeWorld(0, { flat: true }), sim = C.makeSim(def, W);
   delete globalThis.FLYDIY_AEROGROUND;
   const H = SH.makeSimHost(C, { keepSim: { def, sim }, world: {}, withV: true, place: { from: 'HOME', stand: true, seat: true } }, W);
   H.queueCmd({ cmd: 'start' });
@@ -72,6 +74,7 @@ function pathDev(A, B, until) {   // the largest distance of B's points from A's
   return worst;
 }
 const out = [];
+console.log('arm ' + ARM + ' · world ' + WORLD);
 console.log('card     | step ms ground A -> B (gain) | HOLD A/B s | LINEUP A/B | ROLL A/B | LIFTOFF A/B | lift-off x A/B m | taxi path dev m | first ' + CMP + ' s: |dHdg| deg, |dVg| m/s, mains load % W (max d; A/B mean), tail/nose % W (max d)');
 for (const k of keys) {
   const file = CARDS[k] || k;
