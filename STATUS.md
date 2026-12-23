@@ -1,13 +1,13 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T07:49:03Z (UTC)
+- updated: 2026-12-23T07:58:26Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. NOTE master is now 8dec759d6. 5 helper sessions exist (the user's limit; none more will be made); 4 are idle and are reused for new jobs.
 
 ## Running
 - reds-gear-fix (from * A0 REDS, 14200bc10 -> gear.sh checks out 419e47b2d, built): DMGGEAR alone through a 3 h runner copy (node), HERE since 06:14Z; its tree was paused (SIGSTOP) 06:32-07:24Z while the landing run's ALTIPORT shards finished (7 processes on 4 cores); running again. out: claude/ci-results-reds-gear-fix
-- sgrdy-1 (from * Pilot, a ready's gate table): GLIDE, UNIFY, TOW, PILOT, PILOTMATRIX, WS109, TAKEOFF, APSMOOTH (all node) on side p df891633a and side m 30bc6dbc9, each built, then a by-name FAIL-row comparison. A landing job: sent at ~06:05Z to the baron-1 helper, ahead of its a3 (this box is full with planes-cabin-1-a4 until ~10Z). out: claude/ci-results-sgrdy-1
+- sgrdy-1 (from * Pilot, a ready's gate table): GLIDE, UNIFY, TOW, PILOT, PILOTMATRIX, WS109, TAKEOFF, APSMOOTH (all node) on side p df891633a and side m 30bc6dbc9, each built, then a by-name FAIL-row comparison. A landing job: RUNNING on the baron-1 helper since ~07:50Z (this box is full with planes-cabin-1-a4 until ~10Z). out: claude/ci-results-sgrdy-1
 - planes-cabin-1-a4 (from * Planes for A0 Assist, 5612afd65 = claude/ready/planes-cabin-1-1, built): a LANDING job (cut 5, Wed midday). RUNNING HERE. A worker restart rebooted this box at ~03:16Z and killed the first run at 50/113 jobs; only STOL, GEN, PILOT had printed. Part 2 (the other 73 but DERIVED, --jobs=2) since 03:18Z (17/87 jobs at 05:28Z, no cuts). Part 3 = DERIVED at --jobs=2 since 05:30Z beside it, through a 3 h-timeout runner copy so the shared cores can't cut a shard (est. done ~10Z). DERIVED couldn't go to a helper: the org's container limit again. Master side = planes-ws518-m1. out: claude/ci-results-planes-cabin-1-a4
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 - planes-ws518-b1 (from * Planes, 212015fd8, build 90c2766ac04c): batch 2 DONE 22:38Z. b1's 13 so far: PASS 10 (COWL, COOL, JOIN, STOL, GEOPARITY, BENCH, UISMOKE, PARTS, GEN, SPECFIX); FAIL: ARCHETYPES (shards 2 and 3: Caravan-alike, Archaeopteryx-alike, LS4-alike circuits) and JOINPARITY (3: metal Cessna / twin floatplane node vs page mass); DERIVED NO VERDICT, shards 6, 8 and 17 CUT at 1800 s (the other 15 PASS), each re-run alone after batch 3; CARDS node part PASS. Batch 3 (the 64 other gates) runs HERE after planes-cabin-1-a4, then the 3 DERIVED re-runs. out: claude/ci-results-planes-ws518-b1
@@ -16,11 +16,11 @@
 
 ## Queue (in order)
 - heat-impact-8 (from * Engines · heat, 49f4f2857 = the h1d-wip tip with WS-563, changed from 21a4a9d66 before it started; built): HEATNET, COOL, COWL, JOIN, STOL, BENCH at --jobs=1, then heat_real.js and heat_impact.js (~1.5 h, node). Starts HERE when the landing run is done (est. ~10Z), beside b1 batch 3; gates and heat_real are pushed as they finish. out: claude/ci-results-heat-impact-8
-- planes-ws518-a3 (from * Planes, 8d13e3a57 = the Dart 40's spinner inlet enlarged, on * Planes' word; built): 81 gates (77 by run_gates + CARDS's node part; BETA / DMGCERTCOST / PHONETAP SKIPPED-BROWSER). On the baron-1 helper: PAUSED at ~06:05Z for the landing job sgrdy-1 (landing first; every gate already printed stands), then resumed on its unfinished gates. out: claude/ci-results-planes-ws518-a3; WORKER-9 adds a3 vs b1 and a3 vs m1 when all three are in
-- planes-ws518-m1 (from * Planes, master 8dec759d6, built): the same 81. RUNNING on the heads-1 helper since 22:35Z (the helper restarted at ~03:16Z too and resumed). out: claude/ci-results-planes-ws518-m1
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
 ## Finished
+- planes-ws518-m1 (from * Planes, master 8dec759d6, on the heads-1 helper): DONE - 95 PASS, 19 FAIL, 3 SKIPPED-BROWSER (rows). out: claude/ci-results-planes-ws518-m1
+- planes-ws518-a3 (from * Planes, 8d13e3a5, on the baron-1 helper): DONE before the sgrdy-1 pause reached it - 90 PASS, 22 FAIL, 2 CUT (DERIVED 6, 8), 3 SKIPPED-BROWSER (rows). a3 vs m1 by name added 07:58Z: red only on a3 ENGUNITS, GPSFACE, PARTS (+ 2 OPENORDER rows); only on m1 2 OPENORDER rows. a3 vs b1 follows b1's batch 3. out: claude/ci-results-planes-ws518-a3
 - heatreal-1 (from * Engines · heat, 7f71082f2, built 74f97a64fb31): heat_real.js exit 0; heat_real.txt + heat_real.json pushed. out: claude/ci-results-heatreal-1
 - reds-rt-neither (from * A0 REDS, a7ab1a200 -> a97a80985 + road and derived files back to 7dae9881e, built): END 0. GATE ROUNDTRIP: FAIL (1) ("no background loading in flight: ... MB 22 / 40 / 0"); GATE FRAMECOST: FAIL (15) (cub / cessna boot/garage firstFrame + landing draws, frustumTests, bufferData, uniforms, gl.calls; cessna restore updateMatrixWorld). out: claude/ci-results-reds-rt-neither
 - stallg-1 (from * Pilot): DONE, both sides built (g c4d2255c5 build 30e4736453cb, m ba36ee36e build 9a7796da3705), every probe exit 0. The END lines are the same outcome on both sides and both fields: archae self, phase CROSSWIND, breaks 1, yields 1, crashed true (a tail member broke), gPeak 1.5, phases LIFTOFF>CLIMB>CROSSWIND (positions differ slightly: w23 639 vs 646 m from its centre). The whole traces are g.txt / m.txt. out: claude/ci-results-stallg-1
