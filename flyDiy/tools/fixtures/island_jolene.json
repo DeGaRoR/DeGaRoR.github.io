@@ -31959,6 +31959,7 @@
    },
    {
     "id": "a15",
+    "name": "Bayside general store",
     "poly": [
      [
       -1267.897,
@@ -32084,6 +32085,9 @@
      "radius": 4
     },
     "props": {
+     "zone": {
+      "type": "car_park"
+     },
      "wheels": {
       "surface": 5
      },
@@ -32747,6 +32751,7 @@
    },
    {
     "id": "a22",
+    "name": "Ferry dock",
     "poly": [
      [
       -7632.527,
@@ -32776,6 +32781,9 @@
      "radius": 0
     },
     "props": {
+     "zone": {
+      "type": "car_park"
+     },
      "wheels": {
       "surface": 5
      },
@@ -32791,6 +32799,7 @@
    },
    {
     "id": "a23",
+    "name": "Ferry dock east lot",
     "poly": [
      [
       -7557.24,
@@ -32820,6 +32829,9 @@
      "radius": 0
     },
     "props": {
+     "zone": {
+      "type": "car_park"
+     },
      "wheels": {
       "surface": 5
      },
@@ -48234,6 +48246,7 @@
    },
    {
     "id": "a60",
+    "name": "Pacific Airfield",
     "poly": [
      [
       -8489.75,
@@ -48253,6 +48266,9 @@
      ]
     ],
     "props": {
+     "zone": {
+      "type": "car_park"
+     },
      "draw": {
       "look": "worn",
       "z": 0,
@@ -49214,6 +49230,1374 @@
       "what": [
        "trees"
       ]
+     }
+    }
+   },
+   {
+    "id": "zp_w2",
+    "name": "Jolene AFB 02/20",
+    "round": {
+     "c": [
+      -165.21,
+      -500.99
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zp_xw_rough",
+    "name": "Jolene AFB 02R/20L",
+    "round": {
+     "c": [
+      217.06,
+      -385.48
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zp_HOME",
+    "name": "Jolene AFB 13/31",
+    "round": {
+     "c": [
+      -152.07,
+      617.56
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_HOME",
+    "name": "Jolene AFB 13/31",
+    "round": {
+     "c": [
+      -144.11,
+      572.24
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w3",
+    "name": "Fishing Village Strip",
+    "round": {
+     "c": [
+      -681.07,
+      -2381.14
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_w3",
+    "name": "Fishing Village Strip",
+    "round": {
+     "c": [
+      -681.07,
+      -2381.14
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_SEA",
+    "name": "Greywater Dock",
+    "round": {
+     "c": [
+      783.9,
+      -2907.9
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zp_mk_sea",
+    "name": "Cedar Harbour Seaplane Base",
+    "round": {
+     "c": [
+      -3978.9,
+      -8670
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zp_mn_strip",
+    "name": "Copperhead Mine Street",
+    "round": {
+     "c": [
+      7278,
+      -15318
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_mn_strip",
+    "name": "Copperhead Mine Street",
+    "round": {
+     "c": [
+      7278,
+      -15318
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_nv_strip",
+    "name": "East Point Clearing",
+    "round": {
+     "c": [
+      10062.86,
+      -11719.75
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_nv_strip",
+    "name": "East Point Clearing",
+    "round": {
+     "c": [
+      10062.86,
+      -11719.75
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_tw_ski",
+    "name": "Skyline Altiport",
+    "round": {
+     "c": [
+      313,
+      -7847
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_tw_ski",
+    "name": "Skyline Altiport",
+    "round": {
+     "c": [
+      334.11,
+      -7866.55
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w5",
+    "name": "Cannery Runway",
+    "round": {
+     "c": [
+      3043.64,
+      -2709.69
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_w5",
+    "name": "Cannery Runway",
+    "round": {
+     "c": [
+      3082.17,
+      -2813.35
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w6",
+    "name": "Old Community Runway",
+    "round": {
+     "c": [
+      -4205.13,
+      -22227.83
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_w6",
+    "name": "Old Community Runway",
+    "round": {
+     "c": [
+      -4209.17,
+      -22128.87
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w7",
+    "name": "New Community Runway",
+    "round": {
+     "c": [
+      -3475.79,
+      -23247.02
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_w7",
+    "name": "New Community Runway",
+    "round": {
+     "c": [
+      -3623.04,
+      -22885.89
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w4",
+    "name": "Mountainside Strip",
+    "round": {
+     "c": [
+      -1316.49,
+      -17598.73
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_w4",
+    "name": "Mountainside Strip",
+    "round": {
+     "c": [
+      -1305.95,
+      -17603.54
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w8",
+    "name": "Hiking Strip",
+    "round": {
+     "c": [
+      4221.68,
+      -16152.38
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_w8",
+    "name": "Hiking Strip",
+    "round": {
+     "c": [
+      4323.94,
+      -16253.28
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w1",
+    "name": "Cabin Strip",
+    "round": {
+     "c": [
+      2669.99,
+      -15908.29
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_w1",
+    "name": "Cabin Strip",
+    "round": {
+     "c": [
+      2689.34,
+      -15952.01
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_cb_sea",
+    "name": "Cabin Lake",
+    "round": {
+     "c": [
+      2135.8,
+      -17310.7
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zp_mt_strip",
+    "name": "Ardent Altiport",
+    "round": {
+     "c": [
+      9230.2,
+      -5950.4
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w9",
+    "name": "Cove Land",
+    "round": {
+     "c": [
+      3761.82,
+      -19854.49
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_w9",
+    "name": "Cove Land",
+    "round": {
+     "c": [
+      3968.25,
+      -20149.67
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w10",
+    "name": "Cove Sea",
+    "round": {
+     "c": [
+      5876.89,
+      -17905.52
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w11",
+    "name": "Cabin Lake Meadow",
+    "round": {
+     "c": [
+      216.77,
+      -15935.2
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_w11",
+    "name": "Cabin Lake Meadow",
+    "round": {
+     "c": [
+      226.49,
+      -15937.37
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w12",
+    "name": "The Ridge",
+    "round": {
+     "c": [
+      -3999.82,
+      -15787.85
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_w12",
+    "name": "The Ridge",
+    "round": {
+     "c": [
+      -3918.84,
+      -15747.48
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w13",
+    "name": "Bear Hilltop",
+    "round": {
+     "c": [
+      3356.62,
+      -6053.79
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w14",
+    "name": "Forest Air Club",
+    "round": {
+     "c": [
+      -5089.57,
+      -14180.57
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_w14",
+    "name": "Forest Air Club",
+    "round": {
+     "c": [
+      -4936.42,
+      -14513.08
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w15",
+    "name": "Plateau Wild Strip",
+    "round": {
+     "c": [
+      885.1,
+      -8670.65
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_w15",
+    "name": "Plateau Wild Strip",
+    "round": {
+     "c": [
+      895.55,
+      -8633.38
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w16",
+    "name": "Top of the World Strip",
+    "round": {
+     "c": [
+      -679.48,
+      -17233.53
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_w16",
+    "name": "Top of the World Strip",
+    "round": {
+     "c": [
+      -700.17,
+      -17225.82
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w17",
+    "name": "Barely A Strip",
+    "round": {
+     "c": [
+      10856.25,
+      -5802.4
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w18",
+    "name": "Sand Bar",
+    "round": {
+     "c": [
+      8052.74,
+      140.59
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w19",
+    "name": "High Lake",
+    "round": {
+     "c": [
+      5897.33,
+      -6399.98
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w20",
+    "name": "Pacific Airfield",
+    "round": {
+     "c": [
+      -8438.95,
+      -19265.4
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w21",
+    "name": "Pacific Airfield Gravel",
+    "round": {
+     "c": [
+      -8021.49,
+      -19287.38
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_w21",
+    "name": "Pacific Airfield Gravel",
+    "round": {
+     "c": [
+      -8289.26,
+      -19150.41
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w22",
+    "name": "Long Lake",
+    "round": {
+     "c": [
+      4020.68,
+      -6832.27
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w23",
+    "name": "Glider Field",
+    "round": {
+     "c": [
+      -1446.64,
+      -7978.23
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_w23",
+    "name": "Glider Field",
+    "round": {
+     "c": [
+      -1496.26,
+      -7980.06
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zp_w24",
+    "name": "Deer's Bar",
+    "round": {
+     "c": [
+      -4698.14,
+      -15629
+     ],
+     "r": 15
+    },
+    "props": {
+     "zone": {
+      "type": "plane_park"
+     }
+    }
+   },
+   {
+    "id": "zc_w24",
+    "name": "Deer's Bar",
+    "round": {
+     "c": [
+      -4694.62,
+      -15546.94
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zh_HOME",
+    "name": "the WWII hangar",
+    "round": {
+     "c": [
+      -152.07,
+      617.56
+     ],
+     "r": 12
+    },
+    "props": {
+     "zone": {
+      "type": "hangar_spawn",
+      "hangar": "HOME",
+      "spots": [
+       {
+        "x": -152.07,
+        "z": 617.56,
+        "yaw": -0.86
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "zh_HOME_2",
+    "name": "the works hangar",
+    "round": {
+     "c": [
+      -98.13,
+      659.15
+     ],
+     "r": 12
+    },
+    "props": {
+     "zone": {
+      "type": "hangar_spawn",
+      "hangar": "HOME.2",
+      "spots": [
+       {
+        "x": -98.13,
+        "z": 659.15,
+        "yaw": -0.86
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "zh_w3",
+    "name": "Fishing Village Strip hangar",
+    "round": {
+     "c": [
+      -735,
+      -2359.35
+     ],
+     "r": 12
+    },
+    "props": {
+     "zone": {
+      "type": "hangar_spawn",
+      "hangar": "w3",
+      "spots": [
+       {
+        "x": -735,
+        "z": -2359.35,
+        "yaw": -0.79
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "zh_mn_strip",
+    "name": "Copperhead Mine Street hangar",
+    "round": {
+     "c": [
+      7278,
+      -15318
+     ],
+     "r": 12
+    },
+    "props": {
+     "zone": {
+      "type": "hangar_spawn",
+      "hangar": "mn_strip",
+      "spots": [
+       {
+        "x": 7278,
+        "z": -15318,
+        "yaw": -3.1
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "zh_w1",
+    "name": "Cabin Strip hangar",
+    "round": {
+     "c": [
+      2669.99,
+      -15908.29
+     ],
+     "r": 12
+    },
+    "props": {
+     "zone": {
+      "type": "hangar_spawn",
+      "hangar": "w1",
+      "spots": [
+       {
+        "x": 2669.99,
+        "z": -15908.29,
+        "yaw": -0.42
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "zc_mk_hall",
+    "name": "Cedar Harbour",
+    "round": {
+     "c": [
+      -3456.6,
+      -8729.79
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_mk_cafe_als",
+    "name": "Dockside Diner",
+    "round": {
+     "c": [
+      -3467.61,
+      -8682.5
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_mk_store_acc",
+    "name": "Harbour General Store",
+    "round": {
+     "c": [
+      -3470.61,
+      -8994.99
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_mk_mp_west",
+    "name": "Cedar Harbour dock",
+    "round": {
+     "c": [
+      -3511.29,
+      -9070.27
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_mk_coffee",
+    "name": "Hilltop Coffee",
+    "round": {
+     "c": [
+      -1982.69,
+      -8420.36
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_mk_mw_cannery",
+    "name": "Jolene Island Packing",
+    "round": {
+     "c": [
+      -3136.3,
+      -9043.03
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_mk_harbormaster",
+    "name": "Cedar Harbour harbour front",
+    "round": {
+     "c": [
+      -3797.87,
+      -8609.03
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_tw_s_valley",
+    "name": "Skyline Tramway valley station",
+    "round": {
+     "c": [
+      -1511.99,
+      -7945.89
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_s7",
+    "name": "the cannery at Cannery Runway",
+    "round": {
+     "c": [
+      3025.88,
+      -2838.55
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_mk_minimart",
+    "name": "Mini-mart",
+    "round": {
+     "c": [
+      -2916.02,
+      -8560.12
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_mk_gas",
+    "name": "Jolene Island fuel storage",
+    "round": {
+     "c": [
+      -2378.6,
+      -8514.75
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_mk_social",
+    "name": "Social Services",
+    "round": {
+     "c": [
+      -2971.07,
+      -7913.36
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_s_vor_ann",
+    "name": "Jolene VOR/DME",
+    "round": {
+     "c": [
+      -1010.1,
+      -1663.3
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_s11",
+    "name": "Net pens",
+    "round": {
+     "c": [
+      58.52,
+      -10613.64
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_s29",
+    "name": "Trestle pier",
+    "round": {
+     "c": [
+      -4756.52,
+      -23152.69
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_s30",
+    "name": "School",
+    "round": {
+     "c": [
+      -2589.73,
+      -4056.29
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_hy_s_upper",
+    "name": "Island Power - Upper Lake hydro",
+    "round": {
+     "c": [
+      -182.69,
+      -5775.01
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_hy_s_bayside",
+    "name": "Island Power - Bayside hydro",
+    "round": {
+     "c": [
+      -971.83,
+      -8621.41
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_s44",
+    "name": "Hip cottage",
+    "round": {
+     "c": [
+      4765.24,
+      -19955.74
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_s47",
+    "name": "Lighthouse",
+    "round": {
+     "c": [
+      -6884.53,
+      -13201.66
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_s50",
+    "name": "Club hangar",
+    "round": {
+     "c": [
+      -4852.07,
+      -13480.81
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_s49",
+    "name": "Landing float",
+    "round": {
+     "c": [
+      -4819.68,
+      -13849.47
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_ws131_ramp",
+    "name": "Seaplane ramp",
+    "round": {
+     "c": [
+      -2724.86,
+      -2791.72
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_s77",
+    "name": "Seaplane float",
+    "round": {
+     "c": [
+      4951.76,
+      -7637.6
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
+     }
+    }
+   },
+   {
+    "id": "zc_z_village",
+    "name": "the village",
+    "round": {
+     "c": [
+      1131.73,
+      -2678.14
+     ],
+     "r": 10
+    },
+    "props": {
+     "zone": {
+      "type": "car_park"
      }
     }
    }
