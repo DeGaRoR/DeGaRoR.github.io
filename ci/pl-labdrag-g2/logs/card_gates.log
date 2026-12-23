@@ -35,3 +35,11 @@
 [run_gates] 3/55 jobs done · running ROUNDTRIP 964 s, PARKED 434 s
 [run_gates] 3/55 jobs done · running ROUNDTRIP 994 s, PARKED 464 s
 [run_gates] 5/55 jobs done · running HANDLE 6 s, OPENORDER/0 6 s
+[run_gates] 5/55 jobs done · running HANDLE 36 s, OPENORDER/0 36 s
+[run_gates] 5/55 jobs done · running HANDLE 66 s, OPENORDER/0 66 s
+[run_gates] 5/55 jobs done · running HANDLE 96 s, OPENORDER/0 96 s
+[run_gates] 5/55 jobs done · running HANDLE 126 s, OPENORDER/0 126 s
+[run_gates] 6/55 jobs done · running OPENORDER/0 156 s, OPENORDER/1 25 s
+[run_gates] 6/55 jobs done · running OPENORDER/0 186 s, OPENORDER/1 55 s
+[run_gates] 6/55 jobs done · running OPENORDER/0 216 s, OPENORDER/1 85 s
+[run_gates] 6/55 jobs done · running OPENORDER/0 246 s, OPENORDER/1 115 s
