@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-23T03:05:43Z
+2026-12-23T03:10:22Z
 RUNNING: pl-tank-1 since 02:17Z (card eb978df39 then master: build + 11 gates)
 QUEUE PLACES: 1 pl-tank-3 (* Perf Lead, release; chained in pl-tank-1's slot; 211eaf5ad vs master, build + 9 commands + 14 gates) / 2 pl-rufus-1 (* Perf Lead, release; not yet received) / 3 cards-b3 (A0 Integration, yields to the release jobs; 35d7e4823, build + 30 DMG gates) / 4 heatnet-h1d-1 (* Engines · heat, for a ready; claude/engines-heat-h1d-wip 2b6b9efc5, build + the FULL battery --jobs=2, reds on master) / 5 (on helpers: Planes batch-2 on 25; skinshear, reds-jp7-metal-1, ninefl-5m on 23; certfix3, certattach, tailgust on 9; compk on 8; heatnet-5 on 19; heatnet-6 on 20; wxmenu-full-m1 on 28, waiting for a session slot)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -233,3 +233,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pl-tank-1 DONE pl-tank-1 - card eb978df39: PASS 10 / FAIL 0 / NO VERDICT 1; master 8dec759d6: PASS 9 / FAIL 0 / NO VERDICT 1 (of 11; not on master: TANKTAIL); red on the  -> claude/ci-results-pl-tank-1
 - ws547-2 (* Livery ~03:10Z: claude/ws547-wip 602a6e58d, build + PHYSPAGES MEDIA PLANEFICHE ASSETS --verbose; PHYSPAGES' perf notes; ends WS547B DONE) -> helper 23 as a light side job (after ws553-a3, beside ninefl-5m)
 - pl-tank-1 main run DONE (pushed): card eb978df39 PASS 10 / FAIL 0 / NO VERDICT 1; master PASS 9 / FAIL 0 / NO VERDICT 1 (of 11; TANKTAIL not on master); red on the card only: none. INSTANT NO VERDICT on both (kernel OOM kill at --jobs=2 beside INSTANTREL); its re-run alone (labelled) is running now, then pl-tank-3
+- reds-cowl-1 (* A0 REDS ~03:20Z: probe commit f89fe9ba1, 'OUT=ci/reds-cowl-1 bash ci/reds-cowl/run.sh'; the script checks out master 8dec759d6 itself, no build; node vs page cowl-deck inputs for the metal Cessna; done = 'END 0') -> helper 23 (side job after ws553-a3), with CHROME=/opt/pw-browsers/chromium (the script's hard-coded chromium-1194 path is absent from this image). WORKER-4 read the 4 scripts first: localhost only, writes ci/reds-cowl-1 and /tmp only
