@@ -1,0 +1,61 @@
+===== archaeopteryx_2026-11-10 (B 68ffa3a9a6 -> F b94549179b)
+   42 S0BL-S1BL    fus   -        Ft  0.550 ->  0.550  Fc  0.486 ->  0.486 kN | B by drop/drop | F by drop/drop | r 1.427 -> 1.427 (F rt 0.070 rc 1.427) phys fu 14.25 fc 0.43
+   43 S0BR-S1BR    fus   -        Ft  0.550 ->  0.550  Fc  0.486 ->  0.486 kN | B by drop/drop | F by drop/drop | r 1.427 -> 1.427 (F rt 0.070 rc 1.427) phys fu 14.25 fc 0.43
+   44 S0TL-S1TL    fus   opening  Ft  0.589 ->  0.534  Fc  1.046 ->  1.046 kN | B by hookSideR/drop | F by dropNoseUp/drop | r 2.312 -> 2.312 (F rt 0.115 rc 2.312) phys fu 7.29 fc 0.35
+   45 S0TR-S1TR    fus   opening  Ft  0.589 ->  0.534  Fc  1.046 ->  1.046 kN | B by hookSideR/drop | F by dropNoseUp/drop | r 2.312 -> 2.312 (F rt 0.097 rc 2.312) phys fu 8.65 fc 0.35
+   46 S0TL-S1BL    fus   -        Ft  2.812 ->  2.812  Fc  0.885 ->  0.885 kN | B by drop/drop | F by drop/drop | r 2.143 -> 2.143 (F rt 0.357 rc 2.143) phys fu 14.25 fc 0.35
+   47 S0TR-S1BR    fus   -        Ft  2.812 ->  2.812  Fc  0.885 ->  0.885 kN | B by drop/drop | F by drop/drop | r 2.143 -> 2.143 (F rt 0.357 rc 2.143) phys fu 14.25 fc 0.35
+   48 S0TL-S1TR    fus   opening  Ft  0.562 ->  0.562  Fc  0.741 ->  0.741 kN | B by drop/drop | F by drop/drop | r 2.140 -> 2.140 (F rt 0.110 rc 2.140) phys fu 8.02 fc 0.29
+   49 S0TR-S1TL    fus   opening  Ft  0.562 ->  0.562  Fc  0.741 ->  0.741 kN | B by drop/drop | F by drop/drop | r 2.140 -> 2.140 (F rt 0.110 rc 2.140) phys fu 8.05 fc 0.29
+   50 S0BL-S1BR    fus   -        Ft  0.403 ->  0.403  Fc  0.258 ->  0.258 kN | B by drop/drop | F by drop/drop | r 1.164 -> 1.164 (F rt 0.051 rc 1.164) phys fu 14.25 fc 0.35
+   51 S0BR-S1BL    fus   -        Ft  0.403 ->  0.403  Fc  0.258 ->  0.258 kN | B by drop/drop | F by drop/drop | r 1.164 -> 1.164 (F rt 0.051 rc 1.164) phys fu 14.25 fc 0.35
+  hook attachment (members on the line's spread nodes):
+  339 MST-MST      cabane -        Ft  0.036 ->  0.036  Fc  0.586 ->  0.586 kN | B by dropNoseUp/dropNoseUp | F by dropNoseUp/dropNoseUp | r 0.029 -> 0.029
+  341 MST-MST      cabane -        Ft  1.486 ->  1.486  Fc  1.699 ->  1.699 kN | B by impactNoseL/dropNoseUp | F by impactNoseL/dropNoseUp | r 0.085 -> 0.085
+  342 MST-MST      cabane -        Ft  1.486 ->  1.486  Fc  1.699 ->  1.699 kN | B by impactNoseL/dropNoseUp | F by impactNoseL/dropNoseUp | r 0.085 -> 0.085
+  343 MST-MST      cabane -        Ft  1.177 ->  1.177  Fc  1.336 ->  1.336 kN | B by impactNoseR/dropNoseUp | F by impactNoseR/dropNoseUp | r 0.067 -> 0.067
+  344 MST-MST      cabane -        Ft  3.944 ->  3.944  Fc  1.283 ->  1.283 kN | B by dropNoseUp/flownElev | F by dropNoseUp/flownElev | r 0.155 -> 0.155
+  345 MST-MST      cabane -        Ft  3.944 ->  3.944  Fc  1.283 ->  1.283 kN | B by dropNoseUp/flownElev | F by dropNoseUp/flownElev | r 0.155 -> 0.155
+  350 MST-MST      cabane -        Ft  1.877 ->  1.877  Fc  0.724 ->  0.724 kN | B by dropNoseUp/dropNoseUp | F by dropNoseUp/dropNoseUp | r 0.074 -> 0.074
+  415 MST-S2BL     cabane -        Ft  0.871 ->  0.843  Fc  0.903 ->  0.903 kN | B by hookSideL/dropNoseUp | F by hook585/dropNoseUp | r 0.045 -> 0.045
+  416 MST-S2BR     cabane -        Ft  0.871 ->  0.855  Fc  1.627 ->  1.627 kN | B by hookSideR/dropNoseUp | F by hook585/dropNoseUp | r 0.081 -> 0.081
+  417 MST-S3BL     cabane -        Ft  0.832 ->  0.756  Fc  1.632 ->  1.632 kN | B by hookDown/dropNoseUp | F by hook585/dropNoseUp | r 0.324 -> 0.324
+  418 MST-S3BR     cabane -        Ft  0.826 ->  0.748  Fc  1.362 ->  1.362 kN | B by hookDown/dropNoseUp | F by hook585/dropNoseUp | r 0.271 -> 0.271
+  419 MST-S2BL     cabane -        Ft  0.871 ->  0.855  Fc  1.627 ->  1.627 kN | B by hookSideR/dropNoseUp | F by hook585/dropNoseUp | r 0.081 -> 0.081
+  420 MST-S2BR     cabane -        Ft  0.871 ->  0.843  Fc  0.903 ->  0.903 kN | B by hookSideL/dropNoseUp | F by hook585/dropNoseUp | r 0.045 -> 0.045
+  421 MST-S3BL     cabane -        Ft  0.826 ->  0.748  Fc  1.362 ->  1.362 kN | B by hookDown/dropNoseUp | F by hook585/dropNoseUp | r 0.271 -> 0.271
+  422 MST-S3BR     cabane -        Ft  0.832 ->  0.756  Fc  1.632 ->  1.632 kN | B by hookDown/dropNoseUp | F by hook585/dropNoseUp | r 0.324 -> 0.324
+  464 KEELL-MST    fus   -        Ft  1.294 ->  1.294  Fc  2.210 ->  2.210 kN | B by drop/drop | F by drop/drop | r 0.095 -> 0.095
+  465 KEELR-MST    fus   -        Ft  1.294 ->  1.294  Fc  2.210 ->  2.210 kN | B by drop/drop | F by drop/drop | r 0.094 -> 0.094
+  466 KEELL-MST    fus   -        Ft  0.889 ->  0.889  Fc  2.490 ->  2.490 kN | B by dropOne/dropNoseUp | F by dropOne/dropNoseUp | r 0.108 -> 0.108
+  467 KEELR-MST    fus   -        Ft  0.889 ->  0.889  Fc  2.490 ->  2.490 kN | B by dropOne/dropNoseUp | F by dropOne/dropNoseUp | r 0.108 -> 0.108
+  670 AXLEC-MST    gear  fitting  Ft  2.801 ->  2.801  Fc  0.453 ->  0.453 kN | B by dropNoseUp/dropNoseUp | F by dropNoseUp/dropNoseUp | r 0.165 -> 0.165
+  671 AXLEC-MST    gear  fitting  Ft  2.801 ->  2.801  Fc  0.453 ->  0.453 kN | B by dropNoseUp/dropNoseUp | F by dropNoseUp/dropNoseUp | r 0.165 -> 0.165
+  678 TOWH-S2BL    fus   -        Ft  1.204 ->  1.161  Fc  0.552 ->  0.552 kN | B by hookSideL/dropNoseUp | F by hook585/dropNoseUp | r 0.031 -> 0.030
+  679 TOWH-S2BR    fus   -        Ft  1.204 ->  1.161  Fc  0.552 ->  0.552 kN | B by hookSideL/dropNoseUp | F by hook585/dropNoseUp | r 0.033 -> 0.032
+  680 TOWH-S2TL    fus   -        Ft  0.354 ->  0.505  Fc  0.436 ->  0.393 kN | B by pullAq/hookSideL | F by hook585/hook585 | r 0.021 -> 0.019
+  681 TOWH-S2TR    fus   -        Ft  0.354 ->  0.505  Fc  0.436 ->  0.393 kN | B by pullAq/hookSideL | F by hook585/hook585 | r 0.021 -> 0.019
+  682 TOWH-MST     fus   -        Ft  0.814 ->  0.814  Fc  0.303 ->  0.303 kN | B by dropNoseUp/dropNoseUp | F by dropNoseUp/dropNoseUp | r 0.021 -> 0.021
+  683 TOWH-MST     fus   -        Ft  0.814 ->  0.814  Fc  0.303 ->  0.303 kN | B by dropNoseUp/dropNoseUp | F by dropNoseUp/dropNoseUp | r 0.023 -> 0.023
+  684 TOWH-MST     fus   -        Ft  0.684 ->  0.684  Fc  0.581 ->  0.581 kN | B by impactNoseL/dropNoseUp | F by impactNoseL/dropNoseUp | r 0.027 -> 0.027
+  685 TOWH-MST     fus   -        Ft  0.684 ->  0.684  Fc  0.581 ->  0.581 kN | B by impactNoseL/dropNoseUp | F by impactNoseL/dropNoseUp | r 0.028 -> 0.028
+  686 TOWH-MST     fus   -        Ft  0.295 ->  0.404  Fc  0.495 ->  0.489 kN | B by drop/hookUp | F by hook585/hook585 | r 0.022 -> 0.022
+  687 TOWH-MST     fus   -        Ft  0.295 ->  0.404  Fc  0.495 ->  0.489 kN | B by drop/hookUp | F by hook585/hook585 | r 0.023 -> 0.023
+  688 TOWH-MST     fus   -        Ft  0.326 ->  0.349  Fc  0.169 ->  0.169 kN | B by hookDown/dropNoseUp | F by hook585/dropNoseUp | r 0.010 -> 0.010
+  689 TOWH-MST     fus   -        Ft  0.326 ->  0.349  Fc  0.169 ->  0.169 kN | B by hookDown/dropNoseUp | F by hook585/dropNoseUp | r 0.008 -> 0.009
+===== ls4_2026-11 (B 68ffa3a9a6 -> F b94549179b)
+   42 S0BL-S1BL    fus   -        Ft  1.537 ->  1.537  Fc  3.821 ->  3.821 kN | B by dropOne/impactNose | F by dropOne/impactNose | r 0.123 -> 0.123 (F rt 0.049 rc 0.123) phys fu 56.44 fc 56.44
+   43 S0BR-S1BR    fus   -        Ft  1.537 ->  1.537  Fc  3.821 ->  3.821 kN | B by dropOne/impactNose | F by dropOne/impactNose | r 0.112 -> 0.112 (F rt 0.045 rc 0.112) phys fu 61.79 fc 61.79
+   44 S0TL-S1TL    fus   opening  Ft  3.440 ->  3.440  Fc  9.076 ->  9.076 kN | B by dropLevel/impactNoseL | F by dropLevel/impactNoseL | r 0.267 -> 0.267 (F rt 0.164 rc 0.267) phys fu 33 fc 61.59
+   45 S0TR-S1TR    fus   opening  Ft  3.440 ->  3.440  Fc  9.076 ->  9.076 kN | B by dropLevel/impactNoseL | F by dropLevel/impactNoseL | r 0.267 -> 0.267 (F rt 0.170 rc 0.267) phys fu 31.88 fc 61.59
+   46 S0TL-S1BL    fus   -        Ft  2.504 ->  2.152  Fc  7.479 ->  7.479 kN | B by flown/impactNoseL | F by flown/impactNoseL | r 0.237 -> 0.237 (F rt 0.068 rc 0.237) phys fu 57.1 fc 57.1
+   47 S0TR-S1BR    fus   -        Ft  2.504 ->  2.152  Fc  7.479 ->  7.479 kN | B by flown/impactNoseL | F by flown/impactNoseL | r 0.222 -> 0.222 (F rt 0.064 rc 0.222) phys fu 61.11 fc 61.11
+   48 S0TL-S1TR    fus   opening  Ft  2.699 ->  2.699  Fc  3.069 ->  3.069 kN | B by dropOne/impactNoseL | F by dropOne/impactNoseL | r 0.137 -> 0.137 (F rt 0.137 rc 0.090) phys fu 31.09 fc 61.59
+   49 S0TR-S1TL    fus   opening  Ft  2.699 ->  2.699  Fc  3.069 ->  3.069 kN | B by dropOne/impactNoseL | F by dropOne/impactNoseL | r 0.113 -> 0.113 (F rt 0.113 rc 0.090) phys fu 37.7 fc 61.59
+   50 S0BL-S1BR    fus   -        Ft  0.977 ->  0.977  Fc  2.467 ->  2.467 kN | B by dropOne/impactNoseL | F by dropOne/impactNoseL | r 0.080 -> 0.080 (F rt 0.032 rc 0.080) phys fu 56.06 fc 56.06
+   51 S0BR-S1BL    fus   -        Ft  0.977 ->  0.977  Fc  2.467 ->  2.467 kN | B by dropOne/impactNoseL | F by dropOne/impactNoseL | r 0.071 -> 0.071 (F rt 0.028 rc 0.071) phys fu 62.56 fc 62.56
+  hook attachment (members on the line's spread nodes):
+  474 TOWH-S2BL    fus   -        Ft  6.902 ->  6.654  Fc  0.642 ->  3.242 kN | B by hookSideL/winch75 | F by hook585/hook585 | r 0.201 -> 0.194
+  475 TOWH-S2BR    fus   -        Ft  6.902 ->  6.654  Fc  0.642 ->  3.242 kN | B by hookSideL/winch75 | F by hook585/hook585 | r 0.190 -> 0.183
+  476 TOWH-S2TL    fus   -        Ft  4.769 ->  4.963  Fc  1.697 ->  1.815 kN | B by winch75/hookSideL | F by hook585/hook585 | r 0.129 -> 0.134
+  477 TOWH-S2TR    fus   -        Ft  4.769 ->  4.963  Fc  1.697 ->  1.815 kN | B by winch75/hookSideL | F by hook585/hook585 | r 0.134 -> 0.140

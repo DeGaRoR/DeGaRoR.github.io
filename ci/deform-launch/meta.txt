@@ -1,1 +1,1 @@
-job deform-launch; F /workspace/wt/lf 25f9e55a83 built; B /workspace/wt/sz 68ffa3a9a6 built; nproc 4 node v22.24.0; timings shared the box (camel, certdump)
+job deform-launch (re-run). F = origin/claude/deform-sizing-wip b94549179be01328293a1bda831f39caa3b15423 (/workspace/wt/lb, built, build 50a81d4211ad, GEN_CERT_V 9); B = 68ffa3a9a6b450d9ab80c811c657708e10d06879 (/workspace/wt/sz, built, build 4270130b0e20, V 8). Old run on 25f9e55a83 in old_25f9e55a83/. nproc 4, node v22.24.0

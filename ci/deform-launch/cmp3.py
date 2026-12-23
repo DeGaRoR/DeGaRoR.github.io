@@ -22,7 +22,7 @@ for f in sorted(set(F) | set(B)):
     movers.append({ 'file': f, 'cat': a['cat'], 'towHook': a['towHook'], 'nMovedT': sum(1 for x in dT if x > 0), 'nMovedC': sum(1 for x in dC if x > 0),
         'maxdFt': '%s beam %d: %.3f -> %.3f kN (F case %s)' % (a['tags'][iT], iT, fb[iT] / 1e3, fa[iT] / 1e3, a['names'][a['byT'][iT]]),
         'maxdFc': '%s beam %d: %.3f -> %.3f kN (F case %s)' % (a['tags'][iC], iC, cb[iC] / 1e3, ca[iC] / 1e3, a['names'][a['byC'][iC]]),
-        'launchCases': [x for x in a['names'] if x.startswith(('tow581', 'winch583', 'hook585'))][:3], 'msF': a['ms'], 'msB': b['ms'] })
+        'launchCases': [x for x in a['names'] if x.startswith(('tow581', 'winch', 'hook'))][:3], 'msF': a['ms'], 'msB': b['ms'] })
 hooked = [f for f in F if 'err' not in F[f] and (F[f]['towHook'] or F[f]['cat'] == 'sailplane')]
 out = ['files compared %d: identical %d, movers %d, errors %d, missing %d' % (len(same) + len(movers), len(same), len(movers), len(errs), len(missing))]
 out.append('hooked or sailplane on F (refs.towHook or category sailplane): %d: %s' % (len(hooked), ', '.join(sorted(hooked))))
