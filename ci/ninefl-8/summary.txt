@@ -1,0 +1,22 @@
+RUNNING — partial: ninefl-8 on f66a40914: gates PASS 0 / FAIL 0 / NO VERDICT 0 of 6; probe exit (running) (6 pending)
+
+== probe ==
+probe exit code: (running)
+probe last line: (empty)
+probe files: 
+
+== per gate: verdict and GATE line(s) word for word ==
+-- WS109: pending
+   (no section in gates.log)
+-- NINESTRIPS: pending
+   (no section in gates.log)
+-- STOL: pending
+   (no section in gates.log)
+-- PILOTMATRIX: pending
+   (no section in gates.log)
+-- APSMOOTH: pending
+   (no section in gates.log)
+-- ALTIPORT: pending
+   (no section in gates.log)
+
+== every FAIL row word for word ==
