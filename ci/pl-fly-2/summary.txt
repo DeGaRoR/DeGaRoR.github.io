@@ -1,12 +1,48 @@
-UISMOKE PENDING (not run yet)
-UISMOKE-PHONE PENDING (not run yet)
-UISMOKE-PHONEFLY PENDING (not run yet)
-FLOWNBAKE PENDING (not run yet)
-CREWSEATS PENDING (not run yet)
-PHONETRIP PENDING (not run yet)
-BOOT PENDING (not run yet)
-HWCOV PENDING (not run yet)
-BENCH PENDING (not run yet)
-PHONELAND PENDING (not run yet)
-GARAGEFIRST PENDING (not run yet)
-ROUNDTRIP PENDING (not run yet)
+DONE pl-fly-2 (FORK-FLY): FLYHAND FAIL (3); run_gates PASS 9 / FAIL 2 (ROUNDTRIP, BENCH) / NO VERDICT 1 (PHONETRIP)
+
+ref 27d2ad727f266ece5f258665846d71d245b66f56 (claude/perf-flyload-1), built here (uncommitted, never pushed). _flyhand_check.js FULL stdout in run.log; then run_gates --jobs=2 on the 12 gates (all exist). Browser gates on SwiftShader (no real GPU).
+
+== _flyhand_check.js: GATE line and every FAIL row, word for word:
+  FAIL (b) its boot snapshot is the garage's (hit 0, inputs differ, parts that differ: census)
+  FAIL IDENTITY: the visual the field page flies is byte-identical, both on / (c) alone / the page of before (76371ac8cd1d2cd2cc88 / 76371ac8cd1d2cd2cc88 / 6d85cbf6c8886ec1c3b8)
+  FAIL IDENTITY: the garage's record is the field page's own capture (7fcd221d4fd1b12bba17 / 76371ac8cd1d2cd2cc88)
+  GATE FLYHAND: FAIL (3)
+  ##### _flyhand_check.js exit 1
+
+== run_gates, each gate's own GATE line:
+  GATE UISMOKE: PASS
+      FAIL row: map: every paragraph (11): who + what + the pay, the runways condensed ("Copperhead Mine Street 250 × 18 m gravel, 347 m up → Greywater Dock 1 500 m water lane · 14 km"), the ✗'s reason, ONE button (Track); no per-plane table
+      FAIL row: map: ✓ / ✗ only on surface vs gear against the fleet: parts ✗ "No one plane of yours lands on both water and land (Copperhead Mine Street, Greywater Dock)."; payload / seats / runs never move a mark; an amphibian clears them; wheels-only ✗ water, floats-only ✗ land; builds unmarked
+      FAIL row: map: the real record (a new career, careerNew + careerMapRecord): 20 rows (4 + 4 + 4 + 4 + 4), every paragraph contractPay's pay, both ends, no unresolved key, ONE Track; the voucher's Cub (wheels) marks 3 water jobs ✗, the rest ✓
+      FAIL row: map: the night line (G2665): 6 night jobs on new careers' maps, each paragraph states its window, every runway lit / unlit and the moon ("arrive 00:00-01:00 · Old Community Runway lit · Copperhead Mine Street lit · crescent moon, down · night pay +15 %, moonless +20 %"); 1 unlit water jobs at night ✓ for a fleet on floats (never a ✗)
+      FAIL row: map: MAP-GROUP (G2710): 7872 group x sort x filter views (each filter at each value, every pair, with and without the place filter; the fixture and the real record) deterministic and order-proof; the sections in the legend's / CONTRACT_PROVIDERS' order, shown + hidden = the unfiltered count, each filter's "n hidden" its own; the order monotone, ties by id; the tracked row first and never gone (5024 times outside the filters, marked); ✓ / ✗ unchanged; 4 night jobs tagged; the map's rings and badges follow the list (31 places dimmed by "water")
+  GATE UISMOKE-PHONE: PASS
+      FAIL row: map: every paragraph (11): who + what + the pay, the runways condensed ("Copperhead Mine Street 250 × 18 m gravel, 347 m up → Greywater Dock 1 500 m water lane · 14 km"), the ✗'s reason, ONE button (Track); no per-plane table
+      FAIL row: map: ✓ / ✗ only on surface vs gear against the fleet: parts ✗ "No one plane of yours lands on both water and land (Copperhead Mine Street, Greywater Dock)."; payload / seats / runs never move a mark; an amphibian clears them; wheels-only ✗ water, floats-only ✗ land; builds unmarked
+      FAIL row: map: the real record (a new career, careerNew + careerMapRecord): 20 rows (4 + 4 + 4 + 4 + 4), every paragraph contractPay's pay, both ends, no unresolved key, ONE Track; the voucher's Cub (wheels) marks 3 water jobs ✗, the rest ✓
+      FAIL row: map: the night line (G2665): 6 night jobs on new careers' maps, each paragraph states its window, every runway lit / unlit and the moon ("arrive 00:00-01:00 · Old Community Runway lit · Copperhead Mine Street lit · crescent moon, down · night pay +15 %, moonless +20 %"); 1 unlit water jobs at night ✓ for a fleet on floats (never a ✗)
+      FAIL row: map: MAP-GROUP (G2710): 7872 group x sort x filter views (each filter at each value, every pair, with and without the place filter; the fixture and the real record) deterministic and order-proof; the sections in the legend's / CONTRACT_PROVIDERS' order, shown + hidden = the unfiltered count, each filter's "n hidden" its own; the order monotone, ties by id; the tracked row first and never gone (5024 times outside the filters, marked); ✓ / ✗ unchanged; 4 night jobs tagged; the map's rings and badges follow the list (31 places dimmed by "water")
+  GATE UISMOKE-PHONEFLY: PASS
+      FAIL row: map: every paragraph (11): who + what + the pay, the runways condensed ("Copperhead Mine Street 250 × 18 m gravel, 347 m up → Greywater Dock 1 500 m water lane · 14 km"), the ✗'s reason, ONE button (Track); no per-plane table
+      FAIL row: map: ✓ / ✗ only on surface vs gear against the fleet: parts ✗ "No one plane of yours lands on both water and land (Copperhead Mine Street, Greywater Dock)."; payload / seats / runs never move a mark; an amphibian clears them; wheels-only ✗ water, floats-only ✗ land; builds unmarked
+      FAIL row: map: the real record (a new career, careerNew + careerMapRecord): 20 rows (4 + 4 + 4 + 4 + 4), every paragraph contractPay's pay, both ends, no unresolved key, ONE Track; the voucher's Cub (wheels) marks 3 water jobs ✗, the rest ✓
+      FAIL row: map: the night line (G2665): 6 night jobs on new careers' maps, each paragraph states its window, every runway lit / unlit and the moon ("arrive 00:00-01:00 · Old Community Runway lit · Copperhead Mine Street lit · crescent moon, down · night pay +15 %, moonless +20 %"); 1 unlit water jobs at night ✓ for a fleet on floats (never a ✗)
+      FAIL row: map: MAP-GROUP (G2710): 7872 group x sort x filter views (each filter at each value, every pair, with and without the place filter; the fixture and the real record) deterministic and order-proof; the sections in the legend's / CONTRACT_PROVIDERS' order, shown + hidden = the unfiltered count, each filter's "n hidden" its own; the order monotone, ties by id; the tracked row first and never gone (5024 times outside the filters, marked); ✓ / ✗ unchanged; 4 night jobs tagged; the map's rings and badges follow the list (31 places dimmed by "water")
+  GATE FLOWNBAKE: PASS
+      FAIL row: PHONETRIP FAIL   318.3 s
+      FAIL row: ROUNDTRIP FAIL  1067.5 s
+      FAIL row: BENCH     FAIL    41.3 s
+      FAIL row: BATTERY: FAIL — never deliver red.
+  GATE CREWSEATS: PASS
+  PHONETRIP: NO VERDICT (no GATE line; the run ended with "(exit code null)" = killed/cut)
+  GATE BOOT: PASS
+  GATE HWCOV: PASS
+  GATE BENCH: FAIL
+      FAIL row:   FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 10; now 10, 11)
+  GATE PHONELAND: PASS
+  GATE GARAGEFIRST: PASS
+  GATE ROUNDTRIP: FAIL (4)
+      FAIL row:   FAIL cub: the page booted and made its five trips  (exit null: )
+      FAIL row:   FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      FAIL row:   FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+      FAIL row:   FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
