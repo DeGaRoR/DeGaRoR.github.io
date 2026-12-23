@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-23 22:39Z
+# WORKER-2 status, 2026-12-23 23:19Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **reds-ws582-2**, started 21:34Z: RUNNING (partial; a/split.txt as it stands) reds-ws582-2 (* A0 REDS, WS-582 split): run4.sh's two split.js calls on d953d9338, master 30bc6dbc9's built files, no build.; Run across 2 h background tasks (this session's cap): split.js is replayed from the top each task with a resume shim (/tmp/claude-
+- **reds-ws582-2**, started 23:19Z: RUNNING (partial; a/split.txt as it stands) reds-ws582-2 (* A0 REDS, WS-582 split): run4.sh's two split.js calls on d953d9338, master 30bc6dbc9's built files, no build.; Run across 2 h background tasks (this session's cap): split.js is replayed from the top each task with a resume shim (/tmp/claude-
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -864,6 +864,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - zones-full-1 L07 DONE 22:09 (20:47-22:09): 19 of 23 PASS; FAIL: UNIFY (all 4 shards), BOOTLIFT (1), CONTACT, DESIGNSIM; no cut. L08 STARTED 22:09 (the last of WORKER-2's lines). reds-ws582-2 slot 2 running: replay read the 36 kept da62 tests back in under a minute
 - zones-full-1-d (HELPER-D) L16-L18 in: 8a1f577e1, total PASS 133 / FAIL 13 / NV 0, no reruns. New: MAPBAKE, ROUNDTRIP (2), TAILWHEEL (1), FLIGHTQ (1), TAXICLEAR (shards FAIL 17/5/1/PASS), LINEUP (9), DMGSCAR (2 of 111), PILOTPAGE (4); L13 INSTANT's DIFFER rows now in its summary. L19 running
 - zones-full-1 L08 DONE 22:39 (22:09-22:39): 20 of 22 PASS; FAIL: DMGTYRE (5), WS109 (1 of 4 shards); no cut. WORKER-2's lines L01-L08 all in. DERIVED shards 0-4 STARTED 22:39 in the main lane (directly with node, timeout 3000 each, only while it fits the cap; leftovers next task), then 5-8
+- reds-ws582-2 slot 2 ended 23:19 (partial 1ff0ffbd1, 78 runs kept). Split a so far: da62 MINIMAL SET (4): cabin.h, cabin.halfW, cabin.len, cabin.noseGap (designBake undefined vs game birth 1.3155 / 0.6525 / 2.4212 / 1.043); twinBush MINIMAL SET (1): cabin.len (undefined vs 3.2035). The union on the 6 other cards (cross) is next; slot 3 STARTED 23:19
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
