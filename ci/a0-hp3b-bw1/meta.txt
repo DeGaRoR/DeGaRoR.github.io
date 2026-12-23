@@ -10,3 +10,4 @@ G1: 2026-12-23T02:17:48Z -> 2026-12-23T02:17:49Z exit 0: cd flyDiy && git fetch 
 G2: 2026-12-23T02:17:56Z -> 2026-12-23T02:17:59Z exit 0: cd flyDiy && node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)" && node tools/build.js
 G3: 2026-12-23T02:18:06Z -> 2026-12-23T02:43:17Z exit 1: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
 G4: 2026-12-23T02:43:24Z -> 2026-12-23T02:47:43Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HWCOV,BOOT,COVERBOOT,GARAGEFIRST
+G5: 2026-12-23T02:47:51Z -> 2026-12-23T02:47:52Z exit 0: cd flyDiy && node tools/_hwcov_check.js --selftest; echo "hwcov_selftest exit $?"
