@@ -1,4 +1,4 @@
-RUNNING ws563-j
+RUNNING ws563-j: batch 1 of 1 since 2026-12-23T22:40:02Z
 G1 (not run yet)
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching  exit )
-files: ./ (3 files, from /workspace/worker6/ws563-j-files)
+files: ./ (6 files, from /workspace/worker6/ws563-j-files)
