@@ -163,6 +163,9 @@ function runTrace(o) {
   if (o.surface != null) to.surface = o.surface;         // P1.B: the fixture's surface
   if (o.circuit) to.circuit = o.circuit;                 // P1.E: the fixture's protocol
   const def = C.buildGen(S.spec);
+  // WS-548 (Deform, 23 Dec): the certificate on the flight, as the game stamps it (tools/_cert.js) - without it every member
+  //   held its bare material limit for the whole flight, and the breaks were not the game's
+  require(path.join(T, '_cert.js')).attachCert(C, def);
   const sim = C.makeSim(def, world);
   sim.reset(0);
   // an island's HOME is not the spawn identity (G434): placed like any other strip; --stand starts on
