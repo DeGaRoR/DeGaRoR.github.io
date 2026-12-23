@@ -5694,7 +5694,7 @@ function genSpecMerge(base, over) {
       out[k] = (k === 'wings' && Array.isArray(base && base[k]))
         ? over[k].map((w, i) => genSpecMerge(base[k][i], w))
         : over[k];
-    } else if (k === 'finish' || k === 'cage') {
+    } else if (k === 'finish' || k === 'cage' || k === 'sizing') {   // (WS-585: a sizing is one cut, its map whole - a merged map would keep members of another cut)
       // THE FINISH AND THE CAGE REPLACE AS A WHOLE (G105; the cage joined it
       // 2026-09-03), like the arrays above and for the same reason: each is
       // one measurement of one thing, and each is written as DEVIATIONS — so
