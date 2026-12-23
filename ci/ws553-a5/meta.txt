@@ -16,3 +16,7 @@ branch L2 pushed: ab4aa41dc7 CI ws553-a5 (branch L2; RUNNING) 10:08:54
 branch L3: start 2026-12-23T10:08:54Z --only=FLEET,BENCH,CANDIDATES,DERIVED
 branch L1: OPENORDER has no GATE line - alone again 2026-12-23T10:18:32Z
 branch L1: end 2026-12-23T10:24:07Z: ===== EXIT 1 2026-12-23T10:18:32Z
+branch L1 pushed: 0af24c6e8e CI ws553-a5 (branch L1; RUNNING) 10:24:10
+branch L4: start 2026-12-23T10:24:10Z --only=JOIN,JOINPARITY,ENGINEDIALS,ENGUNITS,LIVERYFRAME,STICKERFIT
+rerun: from 2026-12-23T10:27:58Z one line at a time: two lines at once ran out of memory (OOM kills of node in dmesg, OPENORDER killed twice)
+branch L4: end 2026-12-23T10:35:44Z: ===== EXIT 1 2026-12-23T10:35:44Z
