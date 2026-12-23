@@ -759,9 +759,13 @@ const GP_CLEAR = 1.5, GP_HALF_DEFAULT = 6.0;
 // 5.93, the Four-engine starter 0.51 / 6.01; all inside the table's envelope, so FLEET_SPOT_FOOT does not move)
 // (the Archaeopteryx to 6.5 (L40c, 15 Nov): its 13 m wing since the weight path - 6.50 m drawn; inside the table's
 // envelope, FLEET_SPOT_FOOT does not move)
+// (PILOT-REDS 22 Dec, TAXICLEAR 1: the Chinook-alike's row to its own drawn nodes - designBake on master 28eb53644 draws
+// half 5.30 m (WF, the wing's tip node; span 10.6) and tail 5.46 m against the row's 4.9 / 5.2, short since the stock Chinook
+// was re-imported from its corrected file (8-9 Dec); nose 0.30 m stays inside 0.4. Rounded up: [5.3, 0.4, 5.5]; inside the
+// table's envelope, FLEET_SPOT_FOOT does not move. Its parked o64 on Jolene now plans round its true wing)
 const GP_PARKED_FOOT = {   // [half-span, nose + prop ahead of the mount, tail behind it], metres
   cub: [5.4, 1.3, 5.5], pietenpol: [4.4, 0.9, 5.6], tigermoth: [4.5, 0.9, 5.6], stearman: [4.9, 1.0, 5.5], pittsAlike: [3.3, 0.9, 4.4],
-  sesqui: [5.0, 0.9, 5.6], jodel: [4.2, 1.4, 4.5], c172: [5.5, 1.5, 6.1], chinook: [4.9, 0.4, 5.2], caravan: [7.0, 2.1, 6.6],
+  sesqui: [5.0, 0.9, 5.6], jodel: [4.2, 1.4, 4.5], c172: [5.5, 1.5, 6.1], chinook: [5.3, 0.4, 5.5], caravan: [7.0, 2.1, 6.6],
   rv: [4.9, 0.9, 5.7], savannah: [4.6, 0.9, 5.4], ul1: [4.7, 0.9, 5.4], floatplane: [5.9, 1.2, 5.8], pusherPod: [4.6, 0.6, 5.7],
   motorglider: [6.5, 0.9, 5.0], radial: [5.5, 0.9, 5.8], etrainer: [4.5, 0.9, 5.6], ttail: [5.5, 0.9, 5.8], vtail: [5.5, 0.9, 5.9],
   mw5: [4.7, 0.6, 5.6], archaeopteryx: [6.5, 0.6, 5.5], da62: [7.0, 0.7, 6.1], twinBush: [8.0, 0.7, 7.1], skymaster: [5.5, 0.9, 6.2],
@@ -961,6 +965,16 @@ function sitePattern(aero, site, opts) {
       const hs = add('hold0s', at(ex, ez, d, GP_FILLET), 'hold', { hdg: Math.atan2(d[1], d[0]) });
       link(c0, hs);
       routes.out[0] = [st].concat(ids, [c0, hs]);
+    } else if (inEntry > inHold + GP_FILLET) {
+      // PILOT-REDS (22 Dec, GATE DESTTO 'store:cub outside: took off (30 m up)', 300 s): AN ENTRY PAST THE HOLD BACKTRACKS
+      // TO THE END'S U-TURN. HOME's declared way out meets the centreline 1.39 km in from end0, past hold0 (110 m in): out[0]
+      // ran from there straight to hold0 and stopped on it facing end0, the wrong way - the user's Cub, stored on the apron,
+      // then turned on the 45 m runway in a 57 s dance (a circle begun, a pivot 13 m off, a 110 m walk past the hold to the
+      // centreline, two holds) and rolled at 281 s (still air, end0 the way out: a 0.4 % downhill run and a 2.7 % climb-out
+      // against 6.3 %). Such an entry now goes on along the runway to back[0] - the lane U-turn at the end, then lined up
+      // on hold0 - as out[1] always did by back[1]. An entry short of the hold (or within a fillet of it) keeps the route to the bit
+      link(c0, 'l0a');
+      routes.out[0] = [st].concat(ids, [c0]).concat(routes.back[0]);
     } else {
       routes.out[0] = [st].concat(ids, [c0, holds[0]]);
     }
