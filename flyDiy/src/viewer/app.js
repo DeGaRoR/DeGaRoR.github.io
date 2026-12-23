@@ -24144,6 +24144,8 @@
   try { const m = /[?&]aerostep=([1-6])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_AEROSTEP = +m[1]; } catch (e) {}
   // PHYS2 (Perf Lead 23 Dec, the HP's A/B on one page): ?phys2=0 the old snapshot (every path copied each time) and the old sweeps
   try { if (/[?&]phys2=0(&|$)/.test(location.search || '')) window.FLYDIY_PHYS2 = false; } catch (e) {}
+  // PHYS3 (Perf Lead 23 Dec): ?phys3=0 the clusters' old sweeps (fresh arrays each substep) - its own A/B
+  try { if (/[?&]phys3=0(&|$)/.test(location.search || '')) window.FLYDIY_PHYS3 = false; } catch (e) {}
   try { if (/[?&]scuff=0(&|$)/.test(location.search || '')) window.FLYDIY_SCUFF = false; } catch (e) {}   // G2004: the damage drawn, off (the A/B)
   const SIMW_ON = (() => { try { const m = /[?&]simw=([01])(&|$)/.exec(location.search || ''); if (m) return m[1] === '1';
     const p = prefGet('flydiy.simw', ''); if (p === '0' || p === '1') return p === '1'; } catch (e) {} return SIMW_DEFAULT; })();

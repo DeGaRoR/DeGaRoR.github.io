@@ -323042,3 +323042,16 @@ hot lines; `--metasize` the snapshot's biggest keys per phase; `ab` interleaved 
 - ?phys2=0 (FLYDIY_PHYS2 false, page and worker through the init): the old snapshot and the old sweeps, for the A/B on one page.
 - the profile's other costs, for the next pass (Cub, whole run): the WASM beams 17 %, aeroPass 11 % self (21 % incl), substep 8 %,
   integrate 5 %, GC 3 %, applyInduction 2 %; on the flat field giveWay returns at once (no island) - PHYS-WAY saves nothing in the Lab.
+
+## PHYS3 - THE CLUSTERS' SWEEPS WITHOUT THEIR ARRAYS (23 Dec 2026, Perf Lead's FORK-PHYS; stacked on PHYS2)
+pl-phys2-6 (`tools/perf/phys2_prof.js --prof`, its PARTS table: each sample on its part of the step): the DC-3's step from HOME's
+stand is aeroPass 47 % (every substep on the ground, AEROSTEP-GROUND), the WASM beams 21 %, the clusters (twistHold + shapeMatch)
+9 %, substep's own loops 8 %, integrate 5 %; in the circuit beams 30 %, aeroPass 28 %, clusters 13 %. The clusters made three
+closures and four arrays a bay a substep (twistGeom), a destructuring and an iterator (rotateRing), and three arrays an iteration
+(extractRotation, four a substep a cluster) plus shapeMatch's A. 30_solver.js: the helpers hoisted (twCen, twInertia), twistHold's
+answer in a scratch object (TWG; twistRest and the mass shift still get fresh objects - they hold two at once), extractRotation's
+B / Q / product in scratch and the cluster's own C.R (read by nothing else) written in place, shapeMatch's A in scratch: the same
+operations in the same order. ?phys3=0 (FLYDIY_PHYS3 false, page and worker through the init; FLYDIY_SIMW.state().flight.phys3):
+as before. Exact: phys2_ident (pilot_trace x4 byte-identical + the four trajectory hashes) against the PHYS2 tip.
+Not done (measured, under 1 % or not exact): applyInduction (every generated build is downwashModel 'vortex', so every pair is
+live: a dense list saves only a branch); hyp3 and atan2 (a plain sqrt changes the bits); world.wind already returns a scratch.

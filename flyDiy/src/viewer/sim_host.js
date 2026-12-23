@@ -529,6 +529,7 @@ function makeSimHost(CORE, init, keptWorld) {
   // as the skip's does), the aerodynamics' circulation memory and the like carry over on the page, and must here
   const kept = init.keepSim || null;
   if (typeof init.damage === 'boolean') globalThis.FLYDIY_DAMAGE = init.damage;
+  if (typeof init.phys3 === 'boolean') globalThis.FLYDIY_PHYS3 = init.phys3;   // PHYS3: the page's ?phys3=0, before makeSim reads it
   if (typeof init.phys2 === 'boolean') globalThis.FLYDIY_PHYS2 = init.phys2;   // PHYS2: the page's ?phys2=0 (the A/B), before makeSim reads it
   const snapSame = globalThis.FLYDIY_PHYS2 !== false;                          // PHYS2-SNAP: the paths sent once
   if (typeof init.aeroStep === 'number') globalThis.FLYDIY_AEROSTEP = init.aeroStep;   // AEROSTEP: the page's dev ?aerostep, before makeSim reads it   // G1898: the page's ?damage, before makeSim reads it
@@ -925,7 +926,7 @@ function makeSimHost(CORE, init, keptWorld) {
   H.forgetRare = () => { for (const k of Object.keys(rare)) delete rare[k]; dmgHop = simDmgHop0(); if (occHop) occHop.forget(); };   // (G1850: a new view holds nothing)
   H.ready = () => ({ kind: 'ready', n, substeps: def.params.substeps, withV, len: LEN, fuelIdx: fuelIdx.slice(),
                      slots: SIM_SNAP, dt: SIM_HOST_DT, defSig: simHostDefSig(def), epoch: H.epoch,
-                     phys2: snapSame });   // PHYS2: what THIS worker flies (true = the paths sent once), for the A/B's own check
+                     phys2: snapSame, phys3: globalThis.FLYDIY_PHYS3 !== false });   // PHYS2: what THIS worker flies (true = the paths sent once), for the A/B's own check
   return H;
 }
 

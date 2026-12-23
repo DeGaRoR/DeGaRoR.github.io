@@ -313,6 +313,9 @@ function makeSim(def, world) {
   // still run (the drawing, the mass and the strain readouts want them);
   // their forces are tiny once the shape is held.
   let clusterFresh = false;                    // G348: rest re-taken at the first step after a reset
+  // PHYS3 (Perf Lead 23 Dec): the clusters' sweeps without their per-substep arrays (twistGeom, rotateRing, extractRotation,
+  // shapeMatch below), every number the same; FLYDIY_PHYS3 false (the page's ?phys3=0, the worker's through its init): as before
+  const PHYS3_ON = !(typeof FLYDIY_PHYS3 === 'boolean' && FLYDIY_PHYS3 === false);
   const clusters = (def.clusters || []).map(C => {
     const idx = Int32Array.from(C.nodes);
     // `omega` (rad/s) is the cluster's STIFFNESS: the projection is applied
@@ -354,33 +357,40 @@ function makeSim(def, world) {
   }
   // the bay's geometry now: centroids, axis, both rings' phase, the twist,
   // the length and the two moments of inertia about the axis
-  function twistGeom(r0, r1) {
-    const cen = (r, o) => { let x = 0, y = 0, z = 0, M = 0;
-      for (let k = 0; k < r.length; k++) { const i = r[k], i3 = i*3, mi = m[i]; x += p[i3] * mi; y += p[i3+1] * mi; z += p[i3+2] * mi; M += mi; }
-      o[0] = x / M; o[1] = y / M; o[2] = z / M; return o; };
-    const c0 = cen(r0, [0, 0, 0]), c1 = cen(r1, [0, 0, 0]);
+  // PHYS3 (Perf Lead 23 Dec, the DC-3's step): the helpers out of the call (they were three closures and four arrays a bay a
+  // substep), the same arithmetic in the same order; `o` (twistHold's, PHYS3_ON) the scratch the answer is written into, else
+  // a fresh object as before (twistRest and the mass shift hold two answers at once)
+  function twCen(r, o) { let x = 0, y = 0, z = 0, M = 0;
+    for (let k = 0; k < r.length; k++) { const i = r[k], i3 = i*3, mi = m[i]; x += p[i3] * mi; y += p[i3+1] * mi; z += p[i3+2] * mi; M += mi; }
+    o[0] = x / M; o[1] = y / M; o[2] = z / M; return o; }
+  function twInertia(r, c, ax, ay, az) { let I = 0; for (let k = 0; k < r.length; k++) { const i = r[k], i3 = i*3, x = p[i3] - c[0], y = p[i3+1] - c[1], z = p[i3+2] - c[2],
+    d = x * ax + y * ay + z * az, q0 = x - d * ax, q1 = y - d * ay, q2 = z - d * az; I += m[i] * (q0*q0 + q1*q1 + q2*q2); } return I; }
+  function twistGeom(r0, r1, o) {
+    const c0 = twCen(r0, o ? o.c0 : [0, 0, 0]), c1 = twCen(r1, o ? o.c1 : [0, 0, 0]);
     let ax = c1[0] - c0[0], ay = c1[1] - c0[1], az = c1[2] - c0[2];
     const L = hyp3(ax, ay, az);
     if (L < 1e-6) return null;
     ax /= L; ay /= L; az /= L;
-    const perp = (i, c) => { let x = p[i*3] - c[0], y = p[i*3+1] - c[1], z = p[i*3+2] - c[2];
-      const d = x * ax + y * ay + z * az; return [x - d * ax, y - d * ay, z - d * az]; };
-    const inertia = (r, c) => { let I = 0; for (let k = 0; k < r.length; k++) { const i = r[k], i3 = i*3, x = p[i3] - c[0], y = p[i3+1] - c[1], z = p[i3+2] - c[2],
-      d = x * ax + y * ay + z * az, q0 = x - d * ax, q1 = y - d * ay, q2 = z - d * az; I += m[i] * (q0*q0 + q1*q1 + q2*q2); } return I; };
-    const u = perp(r0[0], c0), v = perp(r1[0], c1);
-    const lu = hyp3(u[0], u[1], u[2]), lv = hyp3(v[0], v[1], v[2]);
+    // (perp: a ring's first node off the axis)
+    const iu = r0[0] * 3, ux0 = p[iu] - c0[0], uy0 = p[iu+1] - c0[1], uz0 = p[iu+2] - c0[2], du = ux0 * ax + uy0 * ay + uz0 * az;
+    const u0 = ux0 - du * ax, u1 = uy0 - du * ay, u2 = uz0 - du * az;
+    const iv = r1[0] * 3, vx0 = p[iv] - c1[0], vy0 = p[iv+1] - c1[1], vz0 = p[iv+2] - c1[2], dv = vx0 * ax + vy0 * ay + vz0 * az;
+    const v0 = vx0 - dv * ax, v1 = vy0 - dv * ay, v2 = vz0 - dv * az;
+    const lu = hyp3(u0, u1, u2), lv = hyp3(v0, v1, v2);
     if (lu < 1e-6 || lv < 1e-6) return null;
-    const cx = u[1]*v[2] - u[2]*v[1], cy = u[2]*v[0] - u[0]*v[2], cz = u[0]*v[1] - u[1]*v[0];
-    const s = (cx * ax + cy * ay + cz * az) / (lu * lv), c = (u[0]*v[0] + u[1]*v[1] + u[2]*v[2]) / (lu * lv);
-    return { c0, c1, ax: [ax, ay, az], theta: Math.atan2(s, c), L, I0: inertia(r0, c0), I1: inertia(r1, c1) };
+    const cx = u1*v2 - u2*v1, cy = u2*v0 - u0*v2, cz = u0*v1 - u1*v0;
+    const s = (cx * ax + cy * ay + cz * az) / (lu * lv), c = (u0*v0 + u1*v1 + u2*v2) / (lu * lv);
+    if (o) { o.ax[0] = ax; o.ax[1] = ay; o.ax[2] = az; o.theta = Math.atan2(s, c); o.L = L; o.I0 = twInertia(r0, c0, ax, ay, az); o.I1 = twInertia(r1, c1, ax, ay, az); return o; }
+    return { c0, c1, ax: [ax, ay, az], theta: Math.atan2(s, c), L, I0: twInertia(r0, c0, ax, ay, az), I1: twInertia(r1, c1, ax, ay, az) };
   }
+  const TWG = { c0: [0, 0, 0], c1: [0, 0, 0], ax: [0, 0, 0], theta: 0, L: 0, I0: 0, I1: 0 };   // (PHYS3: twistHold's answer)
   // (Cm: G1840's measured substep - the turn's force on a node of a cut's part, m e / dt^2, reported to the cut)
   function rotateRing(r, c, a, phi, dt, Cm) {
     const cw = CORE_MATH.cos(phi), sw = CORE_MATH.sin(phi), t = 1 - cw;
-    const [kx, ky, kz] = a;
+    const kx = a[0], ky = a[1], kz = a[2];
     const nm = Cm ? Cm.nm : null;
-    for (const i of r) {
-      const i3 = i*3, x = p[i3] - c[0], y = p[i3+1] - c[1], z = p[i3+2] - c[2];
+    for (let k = 0; k < r.length; k++) {
+      const i = r[k], i3 = i*3, x = p[i3] - c[0], y = p[i3+1] - c[1], z = p[i3+2] - c[2];
       const nx = x*(cw + kx*kx*t) + y*(kx*ky*t - kz*sw) + z*(kx*kz*t + ky*sw);
       const ny = x*(ky*kx*t + kz*sw) + y*(cw + ky*ky*t) + z*(ky*kz*t - kx*sw);
       const nz = x*(kz*kx*t - ky*sw) + y*(kz*ky*t + kx*sw) + z*(cw + kz*kz*t);
@@ -399,7 +409,7 @@ function makeSim(def, world) {
     for (let k = 0; k + 1 < C.rings.length; k++) {
       const T = C.twist[k];
       if (!T) continue;
-      const g = twistGeom(C.rings[k], C.rings[k + 1]);
+      const g = twistGeom(C.rings[k], C.rings[k + 1], PHYS3_ON ? TWG : null);
       if (!g) continue;
       let d = g.theta - T.rest;
       while (d > Math.PI) d -= 2 * Math.PI;
@@ -463,10 +473,13 @@ function makeSim(def, world) {
   // iterations, 7e-8 at four hundred). Degenerate S (a line of nodes) has
   // no rotation about the line to find; the ridge on the diagonal keeps
   // the solve finite there and returns the warm start about that axis.
+  // PHYS3: B, Q and the product in scratch arrays and R (the cluster's own C.R, read by nothing else) written in place - the same
+  // numbers in the same order; PHYS3 off: fresh arrays as before
+  const ERB = [0, 0, 0, 0, 0, 0, 0, 0, 0], ERQ = [0, 0, 0, 0, 0, 0, 0, 0, 0], ERN = [0, 0, 0, 0, 0, 0, 0, 0, 0];
   function extractRotation(A, R, iters) {
     for (let it = 0; it < iters; it++) {
       // B = R^T A  (row j of B = column j of R dotted with the columns of A)
-      const B = new Array(9);
+      const B = PHYS3_ON ? ERB : new Array(9);
       for (let j = 0; j < 3; j++) {
         const rx = R[j], ry = R[3 + j], rz = R[6 + j];
         for (let c = 0; c < 3; c++) B[j*3 + c] = rx * A[c] + ry * A[3 + c] + rz * A[6 + c];
@@ -488,6 +501,16 @@ function makeSim(def, world) {
       // R <- R * Rot(axis, w)  (Rodrigues, the axis in the cluster's rest frame)
       const ax = dx / w, ay = dy / w, az = dz / w;
       const cw = CORE_MATH.cos(w), sw = CORE_MATH.sin(w), tt = 1 - cw;
+      if (PHYS3_ON) {
+        const Q = ERQ, N2 = ERN;
+        Q[0] = cw + ax*ax*tt;    Q[1] = ax*ay*tt - az*sw; Q[2] = ax*az*tt + ay*sw;
+        Q[3] = ay*ax*tt + az*sw; Q[4] = cw + ay*ay*tt;    Q[5] = ay*az*tt - ax*sw;
+        Q[6] = az*ax*tt - ay*sw; Q[7] = az*ay*tt + ax*sw; Q[8] = cw + az*az*tt;
+        for (let r2 = 0; r2 < 3; r2++) for (let c = 0; c < 3; c++)
+          N2[r2*3 + c] = R[r2*3] * Q[c] + R[r2*3 + 1] * Q[3 + c] + R[r2*3 + 2] * Q[6 + c];
+        for (let j = 0; j < 9; j++) R[j] = N2[j];
+        continue;
+      }
       const Q = [cw + ax*ax*tt,    ax*ay*tt - az*sw, ax*az*tt + ay*sw,
                  ay*ax*tt + az*sw, cw + ay*ay*tt,    ay*az*tt - ax*sw,
                  az*ax*tt - ay*sw, az*ay*tt + ax*sw, cw + az*az*tt];
@@ -498,6 +521,7 @@ function makeSim(def, world) {
     }
     return R;
   }
+  const SMA = [0, 0, 0, 0, 0, 0, 0, 0, 0];   // (PHYS3: shapeMatch's A)
   function shapeMatch(C, dt) {
     const n2 = C.idx.length;
     let cx = 0, cy = 0, cz = 0, M = 0;
@@ -525,7 +549,8 @@ function makeSim(def, world) {
     }
     qbx /= M; qby /= M; qbz /= M;
     // A = sum m (x - c) q^T
-    const A = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    const A = PHYS3_ON ? SMA : [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    if (PHYS3_ON) for (let j = 0; j < 9; j++) A[j] = 0;
     for (let k = 0; k < n2; k++) {
       const i = C.idx[k], mi = m[i];
       const dx = p[i*3] - cx, dy = p[i*3+1] - cy, dz = p[i*3+2] - cz;
