@@ -138,6 +138,14 @@ function runTrace(o) {
   // single `elev`, which is exactly what a sloped strip tests)
   let world = world0;
   if (typeof o.worldMod === 'function') world = o.worldMod(world0) || world0;
+  if (o.endObst) {   // WS-515: the page's obstacle before each end of the destination, put back in node
+    const W0 = world, a = W0.aerodromes.find(x => x.id === (o.to || o.from || 'HOME'));
+    if (!a) throw new Error('--end-obst: unknown aerodrome ' + (o.to || o.from));
+    const c = Math.cos(a.hdg), s_ = Math.sin(a.hdg), half = a.len / 2 + o.endObst.d, H = o.endObst.h;
+    const P = [[a.x + c * half, a.z + s_ * half], [a.x - c * half, a.z - s_ * half]];
+    const base = typeof W0.canopyH === 'function' ? W0.canopyH.bind(W0) : () => 0;
+    world = Object.create(W0, { canopyH: { value: (x, z, r) => { let h = base(x, z, r); for (const p of P) if (Math.hypot(x - p[0], z - p[1]) <= (r || 0) + 4) h = Math.max(h, H); return h; } } });
+  }
   // --slope g: the ground under the departure aerodrome tilts along the strip's
   // axis, zero at the spawn (so the aeroplane starts on the ground), g per metre
   // toward +hdg-direction... in HOME's frame +x: g > 0 = the landing (along -x
@@ -164,6 +172,11 @@ function runTrace(o) {
   if (o.surface != null) to.surface = o.surface;         // P1.B: the fixture's surface
   if (o.circuit) to.circuit = o.circuit;                 // P1.E: the fixture's protocol
   const def = C.buildGen(S.spec);
+  if (o.flapless) {   // WS-515: G2034's landFlapless by hand (64_gen_build): no landing flap, the approach speeds on the clean stall
+    const A_ = def.params.ap, g_ = def.params.gen, rat = g_.Vs / Math.max(1e-6, g_.VsFlapAP || g_.VsFlap);
+    def.params.flaps.ldg = 0; A_.VAppr *= rat; if (A_.VApprShort) A_.VApprShort *= rat; g_.VsFlap = g_.Vs; g_.landsFlapless = true;
+    if (g_.VsFlapAP !== undefined) { delete g_.VsFlapAP; delete g_.VsHeld; }
+  }
   if (typeof o.defMod === 'function') o.defMod(def);   // a probe's change to the built aeroplane (WS-515: the page's flapless Rufus)
   const sim = C.makeSim(def, world);
   sim.reset(0);
@@ -416,6 +429,8 @@ function parseArgs(argv) {
     else if (a === '--seed') o.seed = +nx();      // G2085: the person's hand on another day (43 opts.seed)     // G2085: the build on floats
     else if (a === '--max') o.maxS = +nx();
     else if (a === '--hold') o.hold = +nx();
+    else if (a === '--end-obst') { const q = nx().split(',').map(Number); o.endObst = { h: q[0], d: q[1] == null ? 25 : q[1] }; }   // WS-515: an H m canopy D m outside each end of --to (the page's trunks / houses node's world lacks)
+    else if (a === '--flapless') o.flapless = true;   // WS-515: lands flapless, as G2034's landFlapless does at the game's load (the sheet is not re-measured)
     else if (a === '--roll-thr-cap') o.rollThrCap = +nx();   // WS-112: the throttle capped on the landing roll      // WS-112: seconds simulated past the stop
     else if (a === '--slope') o.slope = +nx();
     else if (a === '--surface') o.surface = +nx();   // P1.B: the destination's surface class overridden (7 = sand, 3 = forest floor: the soft-field technique)

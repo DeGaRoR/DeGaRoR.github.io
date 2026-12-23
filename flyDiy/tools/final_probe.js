@@ -26,6 +26,7 @@ const PLANES = {
   chinook: path.join(B, 'chinook_2026-09-21_corrected.json'),
   lazair: path.join(T, 'fixtures', 'test_copies', 'lazair_user_2026-11-24.json'),
   pa18f: path.join(B, 'pa18_floats_2026-10-23.json'),
+  rufus: path.join(B, 'rufus_2026-10-18_certified.json'),
 };
 const SETS = {
   // the user's case (29 Nov): the Chinook AP-routed onto 02/20 (w2), from the village (w3) and the cabin strip (w1). (Off HOME
@@ -125,8 +126,16 @@ function runCell(cell, core, dir) {
   const [key, to, profile, from = 'HOME', opt = ''] = cell.split(':');
   const file = PLANES[key] || key, csv = path.join(dir, cell.replace(/[:/\\]/g, '_') + '.csv');
   const a = [path.join(T, 'pilot_trace.js'), file, '--world', 'jolene', '--from', from, '--to', to, '--profile', profile, '--csv', csv, '--quiet', '--max', '1500', '--hold', '30'];   // (30 s past the stop: WS-112's roll-back)
-  if (/^cap/.test(opt)) a.push('--roll-thr-cap', opt.slice(3));
-  if (opt === 'breeze') a.push('--day-wind', '8,250,0.15,1');
+  // (opts joined by '+'; WS-515: flapless - lands flapless as the page's Rufus; obstH[xD] - an H m canopy D m (25) before each end of
+  //  the destination, the page's obstacle node lacks; stand - starts on the site's stand; day - the page's day of 22 Dec, 1 kt from 131 deg)
+  for (const op of opt.split('+').filter(Boolean)) {
+    if (/^cap/.test(op)) a.push('--roll-thr-cap', op.slice(3));
+    else if (op === 'breeze') a.push('--day-wind', '8,250,0.15,1');
+    else if (op === 'flapless') a.push('--flapless');
+    else if (/^obst/.test(op)) { const [h, d] = op.slice(4).split('x'); a.push('--end-obst', h + ',' + (d || 25)); }
+    else if (op === 'stand') a.push('--stand');
+    else if (op === 'day') a.push('--day-wind', '1,131');
+  }
   const env = Object.assign({}, process.env); if (core) env.PILOT_CORE = path.resolve(core);
   const r = spawnSync(process.execPath, ['--max-old-space-size=3000'].concat(a), { env, encoding: 'utf8', timeout: 1800 * 1000, maxBuffer: 64 << 20 });
   const last = (r.stdout || '').trim().split(/\r?\n/).pop();

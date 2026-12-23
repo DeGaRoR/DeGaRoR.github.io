@@ -9,7 +9,7 @@
 //
 //   node tools/_ws109_check.js              -> "GATE WS109: PASS|FAIL"
 //   node tools/_ws109_check.js --selftest   -> the judge on the flights the pilot flew BEFORE the fix (edde7ef2b, recorded
-//                                              below) must go red on rows 1, 3 and 4
+//                                              below) must go red on rows 1, 3, 4 and 6
 //
 // Each cell is one tools/final_probe.js flight (pilot_trace on Jolene, its own process, one at a time):
 //   1 THE CHINOOK ONTO 02/20 (w2), each persona that gets off the ground: down FIRST TIME (no go-around), the touch within
@@ -25,6 +25,11 @@
 //     faster, and push the throttle directly when touching down, sometimes max power. You can't let the plane slowdown"
 //   5 THE BRAKE RULE, FORCED: the Expert's landing roll held to 0.12 of throttle (it cannot climb): parked on the brakes,
 //     never rolled back
+//   6 WS-515, THE RUFUS ONTO THE CABIN STRIP OVER THE PAGE'S OBSTACLE (the user 22 Dec: "hard slipping rather than trying to properly
+//     line up"): a 9.5 m canopy 25 m before each end (the page's trunks / houses, which node's world lacks - pilot_trace --end-obst),
+//     from the stand on the page's day; FLAPLESS as the page's Rufus lands (G2034 at the game's load - --flapless) and flapped:
+//     each down first time, touched within PAST_AIM of its aim. Master planned the flapless one at gsMax (9.1 deg, a slope
+//     counting a landing flap), could not hold the nose on it, slipped, went round 43 and 49 m off the centreline and gave up
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os');
 const argv = process.argv.slice(2);
@@ -38,6 +43,7 @@ const CELLS = {
   // 14.5 m/s pitched to -49 deg in 1.2 s on idle, the fast one at 19 m/s capsized. Ardent is the skis' strip: GATE SKISARDENT)
   slope: [['Mountainside', 'jodel:w4:expert', 'jodel:w4:student'], ['Skyline', 'jodel:tw_ski:expert', 'jodel:tw_ski:student']],
   forced: ['jodel:w4:expert:HOME:cap0.12'],
+  cabin: ['rufus:w1:expert:w1:flapless+obst9.5+stand+day', 'rufus:w1:expert:w1:obst9.5+stand+day'],
 };
 
 function judge(R) {
@@ -84,6 +90,14 @@ function judge(R) {
     ok(c.slopeRoll && /^parked/.test(c.slopeRoll.end) && c.roll && c.roll.back <= BACK_MAX, '5 the roll held to 0.12 of throttle parks on the brakes, no roll-back',
       JSON.stringify(c.slopeRoll) + ', back ' + (c.roll && c.roll.back) + ' m');
   }
+  // 6 WS-515: the Rufus over the Cabin Strip's obstacle, flapless and flapped
+  for (const k of CELLS.cabin) {
+    if (!here(k)) continue;
+    const c = by(k), L = c.landing || {};
+    if (c.error) continue;
+    ok(c.outcome === 'completed' && c.goArounds === 0, '6 ' + k + ' down first time over the obstacle', c.outcome + ', ' + c.goArounds + ' GA');
+    ok(L.pastAim != null && L.pastAim >= PAST_AIM[0] && L.pastAim <= PAST_AIM[1], '6 ' + k + ' touched within ' + PAST_AIM.join('..') + ' m of the aim', L.pastAim + ' m');
+  }
   for (const c of R) if (c.error) ok(false, '  ' + c.cell + ' flew', c.error.replace(/\s+/g, ' ').slice(-160));
   return F;
 }
@@ -99,13 +113,15 @@ const BEFORE = [
   { cell: 'pa18f:SEA:student:SEA', outcome: 'completed', goArounds: 2, apps: [{ rollout: { s: 42.4 } }, { rollout: { s: 42.7 } }, { rollout: { s: 41.9 } }] },
   { cell: 'jodel:w4:expert', outcome: 'capsized', goArounds: 0, slopeRoll: null, roll: { back: 302 } },
   { cell: 'jodel:w4:student', outcome: 'capsized', goArounds: 1, slopeRoll: null, roll: { back: 3 } },
+  // (row 6: master 8dec759d6 + the probe, ws515-cd, 23 Dec - the flapless Rufus gave up after two go-arounds 43 / 49 m off the line)
+  { cell: 'rufus:w1:expert:w1:flapless+obst9.5+stand+day', outcome: 'gave-up', goArounds: 2, landing: {} },
 ];
 
 if (argv.includes('--selftest')) {
   console.log('WS109 SELFTEST: the flights before the fix (edde7ef2b) must go red');
   const F = judge(BEFORE);
-  const caught = ['1 ', '3 ', '4 '].every(p => F.some(f => f.startsWith(p)));
-  console.log('GATE WS109 SELFTEST: ' + (caught ? 'PASS (rows 1, 3, 4 caught the old pilot)' : 'FAIL (a row passed the old pilot)'));
+  const caught = ['1 ', '3 ', '4 ', '6 '].every(p => F.some(f => f.startsWith(p)));
+  console.log('GATE WS109 SELFTEST: ' + (caught ? 'PASS (rows 1, 3, 4, 6 caught the old pilot)' : 'FAIL (a row passed the old pilot)'));
   process.exit(caught ? 0 : 1);
 } else {
   const { runCell } = require('./final_probe.js');
@@ -114,7 +130,7 @@ if (argv.includes('--selftest')) {
   const R = [];
   // (a row's cells are ONE heavy job - the Chinook's two personas, an altiport's Expert and Student - so the shard that flies
   // them judges the whole row: dealt one by one, the Expert and the Student of a row landed in two shards, each judging half)
-  for (const job of [CELLS.chinook, ...CELLS.fleet.map(k => [k]), ...CELLS.slope.map(r => r.slice(1)), ...CELLS.forced.map(k => [k])]) {
+  for (const job of [CELLS.chinook, ...CELLS.fleet.map(k => [k]), ...CELLS.slope.map(r => r.slice(1)), ...CELLS.forced.map(k => [k]), CELLS.cabin]) {
     if (!SHD.take()) continue;
     for (const k of job) {
       const t0 = Date.now(); const r = runCell(k, null, dir); R.push(r);
