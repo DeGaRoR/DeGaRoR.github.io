@@ -2,3 +2,4 @@ PARTIAL pl-phys2-7 (FORK-PHYS): profiles only, no gates. ref 32c5bce61b7f03fde71
   step 1: git worktree add -f --detach /tmp/phys3A 09ea2b5b2e55dd87cdc39280e0b65b0f39501396 && cd /tmp/phys3A/flyDiy && node tools/build.js && cp tools/flight_core.js /tmp/core3A.js && cp src/viewer/sim_host.js /tmp/host3A.js && echo BASE-READY -> exit 0
   step 2: node tools/build.js (done by run2 before step 1; its output in build.log) -> exit 0
   step 3: node tools/perf/phys2_ident.js /tmp/core3A.js /tmp/host3A.js -> exit 0
+  step 4: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BEAMSIMD,SNAPSAME -> exit 1

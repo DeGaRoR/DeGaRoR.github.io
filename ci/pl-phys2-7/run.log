@@ -18,3 +18,29 @@ IDENT HOST  floats A HASH b64d4c25 phase DOWNWIND cg 1605.997683,306.701176,3136
 PHYS2 IDENT: ALL 8 SAME
 ##### step 3 exit 0 (06:05:18)
 ##### step 4: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=BEAMSIMD,SNAPSAME (06:05:20)
+=== BEAMSIMD ===
+ok   the WebAssembly module builds here (a null would compare the flat loop with itself)
+  ok   Cub, take-off (404 members): two at a time 0c8a15a8e8d99015, flat 0c8a15a8e8d99015, plain 0c8a15a8e8d99015
+  ok   Cub, crash (404 members): two at a time 72b3b18e3cd4a70c, flat 72b3b18e3cd4a70c, plain 72b3b18e3cd4a70c
+  ok   Cub: the crash broke parts (30)
+  ok   Cessna 172, take-off (495 members): two at a time 41b1293dedda0a83, flat 41b1293dedda0a83, plain 41b1293dedda0a83
+  ok   Cessna 172, crash (495 members): two at a time 94f94a148ae42a70, flat 94f94a148ae42a70, plain 94f94a148ae42a70
+  ok   Cessna 172: the crash broke parts (54)
+GATE BEAMSIMD: PASS
+=== SNAPSAME ===
+PASS 1 the marker and the keys agree (host 'sim:same' [path,taxi], view 'sim:same' [path,taxi])
+FAIL 2 the Cub's circuit: 9000 snapshots, 0 differ; 4307 with a path: marker on 4306, 1 sent whole; bytes 40.54 MB against 373.86 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+FAIL 3 the DC-3's circuit: 7200 snapshots, 0 differ; 4464 with a path: marker on 4463, 1 sent whole; bytes 35.95 MB against 568.31 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+PASS 4 the Cub from HOME's stand (the taxi path): 2700 snapshots, 0 differ; 2700 with a path: marker on 2699, 1 sent whole; bytes 10.13 MB against 38.15 MB; phases TAXI STOP HOLD ROLL
+PASS 5 a reset at 6000 (next: {"marks":0,"equal":true}) and a new view at 5700 (next: {"marks":0,"equal":true,"hasPath":true}): 6600 snapshots, 0 differ; 1307 with a path: marker on 1305, 2 sent whole; bytes 27.62 MB against 128.64 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+PASS 6 FLYDIY_PHYS2 false: 6000 snapshots, 0 differ; 1307 with a path: marker on 0, 1307 sent whole; bytes 126.53 MB against 126.53 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+GATE SNAPSAME: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+BEAMSIMD  PASS   162.8 s
+SNAPSAME  FAIL    88.2 s
+total            251.0 s
+
+BATTERY: FAIL — never deliver red.
+##### step 4 exit 1 (06:09:31)
