@@ -1,0 +1,41 @@
+DONE (one NO VERDICT: JOIN, cut by the job's own timeout 900; rerun alone below when it ends)   (0e8dcc854196e2c03947c66095311fcfbb0ca60c, built)
+
+GATES (each from its own GATE line):
+  ENGID        PASS        GATE ENGID: PASS
+  ENGINEDIALS  FAIL        GATE ENGINEDIALS: FAIL (3)
+  JOIN         NO VERDICT  (timeout 900 killed run_gates at about 900 s, rc=124; no GATE line; last line: [run_gates] 0/1 jobs done · running JOIN 873 s)
+  ENGPAGE      skipped     (no such gate id at this SHA)
+
+ENGINEDIALS FAIL rows, word for word:
+  FAIL   a point for each of the 54 registry engines - MISSING: ruppert_e105
+  FAIL   the pitch row offers exactly what the physics flies: auto, climb, standard, cruise, seaplane, maker (GEN_PROP_PITCH + auto)
+  FAIL   the float kit's pitch list is the row's, in its order
+
+SELF TAKE-OFF RUNS: all four exit rc=1 at t 0.0, before any motion, with the same throw (word for word, from self_HOME.log):
+TypeError: Cannot read properties of null (reading 'x')
+    at landRep (/tmp/claude-0/s/667929134728/scratchpad/gt_gliders-drive1/flyDiy/tools/flight_core.js:35991:35)
+    at ap.update (/tmp/claude-0/s/667929134728/scratchpad/gt_gliders-drive1/flyDiy/tools/flight_core.js:36014:11)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/gt_gliders-drive1/flyDiy/tools/glider_probe.js:92:96)
+8:            const onS = ap.tdInfo.x >= sThr0 - 2 && sAl <= sEnd + 2 && Math.abs(sCr) <= (to.wid || 30) / 2 + 2;
+  The run's first lines: PHASE ROLLOUT at t 0.0 (HOME: agl 0 V 0.0; w23: agl 1 V 0.1). Each log stops right after the stack. PROP line (all four): PROP standard D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N
+
+== the command's stdout, unedited:
+self HOME --nolw rc=1
+PROP standard D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel none
+self HOME rc=1
+PROP standard D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel fitted
+self w23 rc=1
+PROP standard D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel fitted
+self w23 --nolw rc=1
+PROP standard D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel none
+gate ENGPAGE: skipped - no such gate id in run_gates.js at this SHA (WORKER-5)
+gate ENGID rc=0
+GATE ENGID: PASS
+ENGID     PASS     0.6 s
+BATTERY: PASS
+gate ENGINEDIALS rc=1
+  FAIL   the float kit's pitch list is the row's, in its order
+GATE ENGINEDIALS: FAIL (3)
+ENGINEDIALS FAIL     1.3 s
+BATTERY: FAIL — never deliver red.
+gate JOIN rc=124

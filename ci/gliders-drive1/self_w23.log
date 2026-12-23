@@ -1,0 +1,23 @@
+PROP standard D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel fitted
+WING stall AoA 15.7 deg (incidence 1.5 deg), Vs 11.4 m/s
+PLANE archae builds/archaeopteryx_2026-11-10.json mass 166 kg, Vs 11.4 m/s, engines 1, damage on; to w23 Glider Field (377.8 m , elev 40)
+REST lowest node 132 at 0.103 m above the ground; wheels on ground 2; pitch -4.0 deg
+   0.0 PHASE ROLLOUT agl 1 V 0.2
+   0.0   h 1 V 0.2 vs -0.0 pitch -4 bank 0 aoa 177.3 (1131% of stall) V/Vs 0.02 q 0.0 nz 0.96 de 0.00 thr 0.00 to 176 m
+/tmp/claude-0/s/667929134728/scratchpad/gt_gliders-drive1/flyDiy/tools/flight_core.js:35991
+            const onS = ap.tdInfo.x >= sThr0 - 2 && sAl <= sEnd + 2 && Math.abs(sCr) <= (to.wid || 30) / 2 + 2;
+                                  ^
+
+TypeError: Cannot read properties of null (reading 'x')
+    at landRep (/tmp/claude-0/s/667929134728/scratchpad/gt_gliders-drive1/flyDiy/tools/flight_core.js:35991:35)
+    at ap.update (/tmp/claude-0/s/667929134728/scratchpad/gt_gliders-drive1/flyDiy/tools/flight_core.js:36014:11)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/gt_gliders-drive1/flyDiy/tools/glider_probe.js:92:96)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5

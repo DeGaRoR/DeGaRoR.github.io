@@ -1,0 +1,19 @@
+self HOME --nolw rc=1
+PROP standard D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel none
+self HOME rc=1
+PROP standard D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel fitted
+self w23 rc=1
+PROP standard D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel fitted
+self w23 --nolw rc=1
+PROP standard D 0.95 P 11.8 kW: Tstatic 328 N, kV2 0.0568 V1 85.3; T at 10 / 15 / 20.8 m/s 322 / 315 / 303 N; launch wheel none
+gate ENGPAGE: skipped - no such gate id in run_gates.js at this SHA (WORKER-5)
+gate ENGID rc=0
+GATE ENGID: PASS
+ENGID     PASS     0.6 s
+BATTERY: PASS
+gate ENGINEDIALS rc=1
+  FAIL   the float kit's pitch list is the row's, in its order
+GATE ENGINEDIALS: FAIL (3)
+ENGINEDIALS FAIL     1.3 s
+BATTERY: FAIL — never deliver red.
+gate JOIN rc=124
