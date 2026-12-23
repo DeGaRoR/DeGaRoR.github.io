@@ -6,5 +6,11 @@ COWL	PASS
 JOIN	PASS
 
 HEATNET FAIL rows, word for word:
+  FAIL   a lowered bottom twice as big passes more air: 0.595 -> 0.595 kg/s
+  FAIL   a face and no way out: 0.586 kg/s through the fins, the margin 1.078, the limit engine
+  FAIL   Cub: the advice is the network's own verdict, on the climb row - 1.09 warn (engine)
+  FAIL   C172: the advice is the network's own verdict, on the climb row - 0.51 fail (outlet): the way out is too small: add gills - their whole plate extracts, whichever way they face - or lower the cowl's bottom at the firewall end
+  FAIL   Jodel: the advice is the network's own verdict, on the climb row - 1.24 pass (engine)
+  FAIL   Super Petrel (pusher): the advice is the network's own verdict, on the climb row - 0 fail (outlet): no way out for the air: add gills - their whole plate extracts, whichever way they face - or open the face round the spinner (a pusher's way out)
 
 heat_impact.js: being rerun (cut by the 2nd container restart).
