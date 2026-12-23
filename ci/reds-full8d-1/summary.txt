@@ -1,4 +1,6 @@
-reds-full8d-1 (A0 REDS, the fresh full count of master asked for today): ONE count on 8dec759d6 (master after hotfix 2, built: no build), list full8d/reds-full8d-1.txt of origin/claude/reds-full-jobs 3dfee2d61 (README read), in progress. Logs L<NN>.log per line; HEAD in meta.txt.
+DONE reds-full8d-1: PASS 86 / FAIL 7 / NO VERDICT 0 (DERIVED counted per aeroplane)
+
+reds-full8d-1 (A0 REDS, the fresh full count of master asked for today): ONE full count on 8dec759d6 (master after hotfix 2, built: no build), HEAD checked (HEADCHECK and HEAD in meta.txt). The 19 lines of full8d/reds-full8d-1.txt (origin/claude/reds-full-jobs 3dfee2d61, README read), run from flyDiy/ in order, red or not, nothing beside; a push after every line. A gate with no GATE line or a killed page ran once more ALONE --jobs=1, both reported. tools/run_gates_long.js is the uncommitted copy (3 h timer), never committed. Logs: L<NN>.log per line. Pages ran with this box's chromium (software GL); none skipped.
 
 HEADCHECK git rev-parse HEAD = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 = the job's ref 8dec759d69ab53a0ca2d5745bd10ef3e4429c302
 MASTERFETCH origin/master = 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (2026-12-22T19:54:58Z)
@@ -171,4 +173,4 @@ LINE 19 exit 0, 657 s | 1 GATE lines
   DERIVED list:7   PASS       line 18
   IMPSHARE         PASS       line 19: GATE IMPSHARE: PASS
 
-SO FAR: PASS 86 / FAIL 7 / NO VERDICT 0 (DERIVED counted per aeroplane)
+REDS FULL 1 DONE: PASS 86 / FAIL 7 / NO VERDICT 0 (DERIVED counted per aeroplane)
