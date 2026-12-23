@@ -1,4 +1,4 @@
-COUNTS 139 PASS / 17 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 286 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
+COUNTS 141 PASS / 20 FAIL / 1 NO VERDICT / 16 SKIPPED-BROWSER / 1 SKIPPED-TIMING / 281 PENDING (a NO VERDICT rerun alone counts by the rerun's verdict)
 
 STOL             line1  PASS
     GATE STOL: PASS
@@ -405,11 +405,27 @@ DMGLOOK          line26  PASS
     GATE DMGLOOK: PASS
 DMGHEAL          line27  PASS
     GATE DMGHEAL: PASS
-DMGDAMP          line27  PENDING (line running)
-DMGTYRE          line27  PENDING (line running)
-DMGFABRIC        line27  PENDING (line running)
-DMGCOMPOSITE     line27  PENDING (line running)
-DMGSCAR          line27  PENDING (line running)
+DMGDAMP          line27  FAIL
+    GATE DMGDAMP: FAIL (4)
+    row: FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+    row: FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+    row: FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+    row: FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.68e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+DMGTYRE          line27  FAIL
+    GATE DMGTYRE: FAIL (5)
+    row: FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+    row: FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+    row: FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+    row: FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+    row: FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+DMGFABRIC        line27  PASS
+    GATE DMGFABRIC: PASS
+DMGCOMPOSITE     line27  PASS
+    GATE DMGCOMPOSITE: PASS
+DMGSCAR          line27  FAIL
+    GATE DMGSCAR: FAIL (2 of 111)
+    row:   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    row:   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
 DMGOCCUPANT      line28  PENDING
 DMGSCUFF         line28  PENDING
 GFX              line28  PENDING
