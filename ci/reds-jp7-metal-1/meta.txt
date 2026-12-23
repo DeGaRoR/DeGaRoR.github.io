@@ -1,0 +1,10 @@
+job: reds-jp7-metal-1 (A0 REDS)
+ref: master 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; git rev-parse HEAD (fresh detached worktree): 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; NO build (master is built, as sent)
+UTC 2026-12-23T02:48:39Z -> 2026-12-23T02:53:12Z
+commands, from the repo root of the checkout, exactly as sent:
+  mkdir -p ci/reds-jp7-metal-1 && cd flyDiy && node tools/join_parity_page.js --only metal --jobs 1 > ../ci/reds-jp7-metal-1/page.log 2>&1; echo "page exit $?" >> ../ci/reds-jp7-metal-1/page.log; cp tools/fixtures/join_parity_page.json ../ci/reds-jp7-metal-1/; node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --verbose --only=JOINPARITY > ../ci/reds-jp7-metal-1/gate.log 2>&1; echo "exit $?" >> ../ci/reds-jp7-metal-1/gate.log; git checkout -q -- .
+git status after: ?? ci/  (the fixture restored by the final checkout)
+headless Chromium (the preinstalled one); one connection it tried, to redirector.gvt1.com (Chromium's own updater), was refused by the network policy; the page ran to the end (page exit 0)
+run alone (skinshear had finished)
+nproc: 4
+node -v: v22.24.0

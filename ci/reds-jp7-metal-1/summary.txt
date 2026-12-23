@@ -1,0 +1,12 @@
+DONE reds-jp7-metal-1 on master 8dec759d6: page exit 0; GATE JOINPARITY: FAIL; gate.log ends 'exit 1'
+
+the gate's own line: GATE JOINPARITY: 3 FAIL
+page.log's last lines:
+  metal       n 117 nb 495 mass 1069.586 kg  (112 s)
+  wrote tools/fixtures/join_parity_page.json
+  page exit 0
+
+FAIL rows, word for word (gate.log):
+  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1069.586 kg, worst 1.46e-2 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.487243487817357  [chain computed]
+  FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+  FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
