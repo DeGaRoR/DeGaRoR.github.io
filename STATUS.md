@@ -1,12 +1,13 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-23T05:34:55Z (UTC)
+- updated: 2026-12-23T05:36:07Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: wxmenu-full-1 (from * World · airfields, A0 order; claude/wx-menu fccc4ed38 build + core tier, 438 rows node-only)
-- last progress: 05:34Z started; ws546-w2 FINISHED
-- queue: 1. wxmenu-full-m1 (the same on master 8dec759d6)
+- last progress: 05:36Z [run_gates] 0/489 jobs done · running DMGGEAR 60 s
+- queue: 1. wxmenu-full-m1 (from * World · airfields; master 8dec759d6, build + core tier)
+2. ws546-chin (from * Pilot; 4 sides mrg faf6846cb / pil 61bb51ac3 / wld c12a78450 / mst 8dec759d6, build each + final_probe chinook:w2 expert,student) - FIFO behind the two wxmenu-full core batteries (each several hours on 4 cores, 489 jobs); not a landing job. If it cannot wait, give it to another worker.
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
