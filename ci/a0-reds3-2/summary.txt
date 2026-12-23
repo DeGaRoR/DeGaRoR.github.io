@@ -11,7 +11,8 @@ LINEUP PENDING (not printed yet)
 ROUTE PENDING (not printed yet)
 RADIALDIV PENDING (not printed yet)
 TAXICLEAR PENDING (not printed yet)
-TAKEOFF PENDING (not printed yet)
+TAKEOFF FAIL  ((exit code 1))
+      FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 UNIFY PENDING (not printed yet)
 PILOTMATRIX PENDING (not printed yet)
 TOUR PENDING (not printed yet)
@@ -19,4 +20,4 @@ ALTIPORT PENDING (not printed yet)
 MISSIONFEAS PENDING (not printed yet)
 TOW PENDING (not printed yet)
 
-totals: 0 PASS, 0 FAIL, 0 NO VERDICT, 0 SKIPPED, 12 PENDING (run still going) of 12
+totals: 0 PASS, 1 FAIL, 0 NO VERDICT, 0 SKIPPED, 11 PENDING (run still going) of 12
