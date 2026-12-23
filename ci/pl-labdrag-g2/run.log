@@ -1,0 +1,10 @@
+### card HEAD 584b96cedf52532bd6010886fa557c3ff19313d8; master HEAD 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 (its committed build). The INSTANT and LABMOUSE gate rows take no args, so their verdicts are the plain probes (each run alone). INSTANTREL runs alone with jobs=1.
+### build_card start 03:05:38: cd /workspace/wt/ld-card/flyDiy && node tools/build.js
+### build_card exit 0 (03:05:40)
+### card_labmouse start 03:05:40: cd /workspace/wt/ld-card/flyDiy && { [ -f tools/_labmouse_check.js ] || { echo NO SUCH FILE on this side; exit 0; }; node tools/_labmouse_check.js; }
+### card_labmouse exit 0 (03:05:40)
+GATE LABMOUSE: PASS
+### card_labmouse_selftest start 03:05:40: cd /workspace/wt/ld-card/flyDiy && { [ -f tools/_labmouse_check.js ] || { echo NO SUCH FILE on this side; exit 0; }; node tools/_labmouse_check.js --selftest; }
+### card_labmouse_selftest exit 0 (03:05:40)
+GATE LABMOUSE SELFTEST: PASS
+### card_instant_lite start 03:05:40: cd /workspace/wt/ld-card/flyDiy && timeout 1700 node --max-old-space-size=4096 tools/_instant_check.js --budget lite

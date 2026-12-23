@@ -1,0 +1,14 @@
+  {"labMouse":20,"labPhone":0,"deskMouse":0,"labUrl0":0,"labCage0":0,"phoneAuto":150,"labWork":34,"paceLab":[true,false,false,true,false],"pacePhone":[false,false,false,false,false],"deskOn":true,"deskLab":false,"deskUrl":false,"deskCage":false,"deskForce":false,"deskSlow":[false,true,true,true,false,true],"deskFast":[false,false,false,false]}
+  ok   1 the Lab with a mouse: the budget on by default, the desktop auto (20 ms with no frame recorded)
+  ok   2 the Lab on a phone (coarse pointer): no budget, as before
+  ok   3 the desktop's trunk with a mouse: no budget, as before
+  ok   4 the Lab with a mouse and ?dragbudget=0: off
+  ok   5 the Lab with a mouse and CAGE_UI.dragBudgetMs = 0: off
+  ok   6 a phone with ?dragbudget=auto: 150 ms, as before
+  ok   8 paced (the Lab with a mouse): a held row builds, then waits its own cost again (100 ms row: next at +200 ms), never on a 0 ms row
+  ok   9 paced is never on a phone (coarse pointer)
+  ok   10 desk-paced: the desktop with no budget asked paces a 100 ms row (built at +0 and +200 ms, held between)
+  ok   10 desk-paced: a 20 ms row (under 33 ms) is built every tick, as before
+  ok   11 desk-paced is off in the Lab, with ?dragbudget=<ms>, CAGE_UI.dragBudgetMs and the gates' force
+  ok   7 the Lab with a mouse, frame work 10 ms: 50 - 10 - 6 = 34 ms
+GATE LABMOUSE: PASS
