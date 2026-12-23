@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-23T02:16:10Z
-RUNNING: pl-tank-1 since 02:14Z (card eb978df39 then master: build + 11 gates; pl-tank-3 next in the same slot)
+2026-12-23T02:17:25Z
+RUNNING: pl-tank-1 since 02:17Z (card eb978df39 then master: build + 11 gates)
 QUEUE PLACES: 1 pl-tank-3 (* Perf Lead, release; chained in pl-tank-1's slot; 211eaf5ad vs master, build + 9 commands + 14 gates) / 2 pl-rufus-1 (* Perf Lead, release; not yet received) / 3 pl-edit-d0 RUN 2 (* Perf Lead; 53a1aa716 DC-3 part 0/4, ALONE; run 1 cut at 33/61 rows by the container reclaim ~02:12Z, NO VERDICT, kept in cut1/) / 4 cards-b3 (A0 Integration, yields to the release jobs; 35d7e4823, build + 30 DMG gates) / 5 (on helpers: Planes batch-2 on 25; skinshear, reds-jp7-metal-1, ninefl-5m on 23; certfix3, certattach, tailgust on 9; compk on 8; heatnet-5 on 19; heatnet-6 on 20; wxmenu-full-m1 on 28, waiting for a session slot)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
