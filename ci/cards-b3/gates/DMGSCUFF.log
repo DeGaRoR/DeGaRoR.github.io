@@ -1,0 +1,5 @@
+=== DMGSCUFF ===
+  ok    the solver records the slide only behind DMG_ON (3 call sites)
+(116/116 checks, 81 s)
+GATE DMGSCUFF: PASS
+

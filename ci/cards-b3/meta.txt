@@ -11,3 +11,4 @@ git status --porcelain after the build (never committed):
    M flyDiy/index.html
    M flyDiy/sw.js
    M flyDiy/version.json
+end: 2026-12-23T09:02:05Z
