@@ -1,13 +1,13 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-23T10:05:34Z (UTC)
+- updated: 2026-12-23T10:16:03Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-rtbis-1 (from * A0 REDS; edb0ab126 bisect.sh: ROUNDTRIP 'no background loading in flight', BAD 8dec759d6, ~2 h)
-- last progress: 10:05Z steps 12; run.log: [23d8eeab228c3854806bfc1f0dcfab2c38f643c5] LOG-CENSUS: every 10 s, one frame's draws, triangles and geometry/texture bytes per owner, the sh
-- queue: 1. wxmenu-full-1 (from * World · airfields; claude/wx-menu fccc4ed38, core tier) - started 05:35Z, stopped at 1/489 at 06:16Z for reds-rtbis-1 (reds-* keep their turn, World's own words); restarts from scratch after it, on the same out branch (its partial push is W8's own)
-2. wxmenu-full-m1 (master 8dec759d6, core tier)
+- last progress: 10:16Z steps 13; run.log: [bc0363121fd0831c6c7f9c69a16cec23166df4c9] Merge commit 'ec985f9ae' into claude/planes-fold-shadow
+- queue: 1. wxmenu-full-1 (from * World · airfields; RE-POINTED to claude/wx-menu-2 d08f48b61, core tier; the out branch holds W8's own stopped run1 partial on fccc4ed38 - replaced by the new run)
+2. wxmenu-full-m1 (RE-POINTED to master 30bc6dbc9, core tier)
 3. ws546-chin (from * Pilot; 4 sides, final_probe chinook:w2) - FIFO behind the wxmenu-full batteries (several hours each); if it cannot wait, give it to another worker.
 4. ws563-a (from * Garage for * Engines · heat, WS-563; claude/garage-ws563 3ff81d39c build + 50 gates, then the same on master 30bc6dbc9 with its own build)
 5. sl-1 (from * Pilot; (A) glider_probe x3 on 3d34a0df3 (claude/pilot-probe-sl2, the correction; 64cd90909 not run), build; (B) GLIDE,LIGHTWING,MONOWHEEL,NEWPLANE,STOL,TOW,ULTRALIGHT,UNIFY,WATERTANK,PILOT,PILOTMATRIX on p e59bd5eac / m 1e8ad5103)
