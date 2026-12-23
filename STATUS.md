@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-23T21:20:30Z (UTC)
+- updated: 2026-12-23T21:28:59Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE, BUSY. Master is 8dec759d6 or later. 5 helper sessions exist (the user's limit; no more will be made). baron-1 and heads-1 are awake and free; garageids-2, nine63-d and roster-cards are idle and often can't be woken (org container limit).
@@ -23,6 +23,7 @@
 
 ## Queue (in order)
 - ws553-a12 (from * A0 Assist; card df5e50ba9 = claude/a0-brutus-1, built; file ws553-a12.txt @5dfa7054f, all node, roster tool without --apply): sent 21:2xZ to the roster-cards helper. out: claude/ci-results-ws553-a12
+- ws553-a13 (from * A0 Assist; ea9570c12 = claude/ws553-dash-a-r4, built; file ws553-a13.txt @d893ea2f7: ws553_stol_rec.js --write re-takes STOL's record in the worktree only, then STOL): sent 21:3xZ to the roster-cards helper, after ws553-a12. The fixture is never committed in tools/. out: claude/ci-results-ws553-a13
 - brutus1-g4 (from * A0 Assist; full-battery part 4, card df5e50ba9 built vs master 9bc7a13a5 by row): sent 21:2xZ to the baron-1 helper. 79 node gates run as the file says; 7 SKIPPED-BROWSER (TREESHEETS, CLOUDSOFT, PHONETAP: page_rig.js; DMGDETERMINISM, DMGGLASS, LAZY: playwright; FLOATDUP: google-chrome --headless). Card reds re-run on master. out: claude/ci-results-brutus1-g4
 - planes-ws518-a2: REPLACED by * Planes with a three-side card round (a3 / b1 / m1).
 
