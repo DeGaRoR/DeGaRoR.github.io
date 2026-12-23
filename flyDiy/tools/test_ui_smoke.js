@@ -517,6 +517,17 @@ function storageChecks() {
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'storage_ui.js'), 'utf8'), ctx, { filename: 'storage_ui.js' });
   if (!W.STORAGE_UI) throw new Error('storage_ui.js published no STORAGE_UI');
+  // WS-551 PARKED (the user 23 Dec: "Get rid of storage for now (that functionality is dead) and export all"): the core's
+  // moves above still hold (the game's own hangar placement); the PANEL is parked - no button binds, open() refuses. The
+  // panel's rows below stay for the day STORAGE_PARKED goes back to false
+  if (W.STORAGE_UI.parked) {
+    shelfBtn.fire('click');
+    if (body.querySelector('#hsStore')) throw new Error('storage is parked (WS-551), but a #gStore click opened the panel');
+    if (W.STORAGE_UI.open() !== null || body.querySelector('#hsStore')) throw new Error('storage is parked (WS-551), but STORAGE_UI.open() opened the panel');
+    PL.set(d0);
+    console.log('STORAGE: the view (inside 1/2, outside 1/6, long-term 1) and a refusal with its reason; the panel PARKED (WS-551): no button binds, open() refuses');
+    return;
+  }
   shelfBtn.fire('click');
   const root = body.querySelector('#hsStore');
   if (!root || root.hidden) throw new Error('#gStore did not open the storage panel');

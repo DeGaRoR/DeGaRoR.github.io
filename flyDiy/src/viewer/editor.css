@@ -877,6 +877,14 @@ body.mode-ws.info-off #edInfoTab { display:flex; }
 #edFleet #edShelf #gImport { margin-top:5px; padding-top:12px;
   border-top:1px solid var(--ed-hair); border-radius:0; }
 
+/* WS-551 (the user 23 Dec: "have icons where appropriate, like for new"): each verb's glyph in a fixed column, the
+   word after it; the fiche closes the menu under its own hairline, like the file doors' */
+#edFleet #edShelf .gIco { display:inline-block; width:16px; margin-right:8px; text-align:center;
+  font-weight:400; letter-spacing:0; color:var(--ed-acc, #d9a441); }
+#edFleet #edShelf button:disabled .gIco { color:inherit; }
+#edFleet #edShelf #gFiche { margin-top:5px; padding-top:12px;
+  border-top:1px solid var(--ed-hair); border-radius:0; }
+
 #edFleet #edShelf button:hover {
   background:rgba(255,255,255,.07); color:#f4efe6; }
 

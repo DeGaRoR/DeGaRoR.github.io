@@ -225,6 +225,11 @@ function storyLadderStep(L, o) {
 // T1's flight is the LADDER's (STORY_LADDER: its own check is the pilot's phase; off when manual, G3370). A beat with no
 // steps speaks its STORY_TIM lines as before.
 const STORY_REG = 'N47RF';          // G3586: Rufus's own registration (fictional; the generator's meta.reg is F-PGAR)
+// WS-551: STORAGE PARKED (the user 23 Dec: "Get rid of storage for now (that functionality is dead) and export all"). The
+// player's storage panel is parked (storage_ui.js STORAGE_PARKED), so T2's swap goes through the Load screen (the client's
+// Cub loaded onto the stand), and the step that put the ultralight into an INSIDE slot is out while storage is parked
+// (A0 23 Dec). False brings the storage steps back, word for word.
+const STORY_STORAGE_PARKED = true;
 const STORY_TUTOR = {
   T0: [
     { id: 'hello', say: 'Morning! The ultralight has sat in the cabin’s shed all winter. Let’s dust it off.' },
@@ -249,12 +254,19 @@ const STORY_TUTOR = {
       say: 'We’re down - welcome to the WWII field! Taxi over to the hangar if you like, or go straight in with The shed.' },
     { id: 'hangar', say: 'There it is, in our own hangar. Not bad for an old army field.' },
     { id: 'contract', say: 'And our first contract is here already: a client brought us an unfinished Cub. It’s parked outside.' },
-    { id: 'store', wait: 'storeOpen', allow: 'store', say: 'Let’s swap it with the ultralight. Open Storage: tap the aeroplane’s name at the top, then Storage.' },
-    { id: 'swap', wait: 'clientOnStand', allow: 'storeClient',
-      say: 'Drag the Cub onto the floor, or tap its "work on". The ultralight steps off the stand to make room.' },
-    { id: 'park', wait: 'starterInside', allow: 'storeStarter',
-      say: 'Now put the ultralight where we can see it: drag it into an INSIDE slot. Storage keeps every plane you own - inside, on the apron, or long-term.' },
-    { id: 'swapped', ack: true, say: 'That’s the swap: any plane you own goes on the floor the same way. Now the client’s work.' },
+    ...(STORY_STORAGE_PARKED ? [
+      { id: 'store', wait: 'loadOpen', allow: 'load', say: 'Let’s swap it with the ultralight. Open Load: tap the aeroplane’s name at the top, then Load.' },
+      { id: 'swap', wait: 'clientOnStand', allow: 'loadClient',
+        say: 'Tap the Cub, then Load. The ultralight steps off the stand and waits in the hangar.' },
+      { id: 'swapped', ack: true, say: 'That’s the swap: any plane you own comes onto the stand the same way. Now the client’s work.' },
+    ] : [
+      { id: 'store', wait: 'storeOpen', allow: 'store', say: 'Let’s swap it with the ultralight. Open Storage: tap the aeroplane’s name at the top, then Storage.' },
+      { id: 'swap', wait: 'clientOnStand', allow: 'storeClient',
+        say: 'Drag the Cub onto the floor, or tap its "work on". The ultralight steps off the stand to make room.' },
+      { id: 'park', wait: 'starterInside', allow: 'storeStarter',
+        say: 'Now put the ultralight where we can see it: drag it into an INSIDE slot. Storage keeps every plane you own - inside, on the apron, or long-term.' },
+      { id: 'swapped', ack: true, say: 'That’s the swap: any plane you own goes on the floor the same way. Now the client’s work.' },
+    ]),
   ],
   // T3 THE BUILD (TUTORIAL-LOCK): the exact changes come from storyEditDiff (the start file -> its target) once the
   // reference files land (TUTORIAL-CUBS); until then the list and the budget

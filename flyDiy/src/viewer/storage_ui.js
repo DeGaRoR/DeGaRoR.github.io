@@ -21,6 +21,11 @@
 (function () {
   'use strict';
   const W = window;
+  // PARKED (WS-551, 23 Dec 2026): the user, "Get rid of storage for now (that functionality is dead) and export all". The
+  // menu's #gStore is gone (body.html); while this is true nothing binds a button and STORAGE_UI.open() refuses. The file
+  // stays in the tree and the build. NOT parked: the core's one move (71_player_bases.js playerMove) and the hangar
+  // placement the game itself uses; the tutorial's swap goes through the Load screen (79_story.js STORY_STORAGE_PARKED)
+  const STORAGE_PARKED = true;
   const ST = { el: null, sel: null, msg: '', confirm: null, drag: null, renders: 0, rt: null, rsAsk: false };
   const API = () => W.FLYDIY_STORE || null;
   const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -426,6 +431,7 @@
   }
   function close() { if (ST.el) ST.el.hidden = true; ST.sel = null; ST.confirm = null; ST.rt = null; }
   function wire() {
+    if (STORAGE_PARKED) return;   // (WS-551: no button binds while parked)
     const b = document.getElementById('gStore');
     if (b && !b.dataset.hsWired) { b.dataset.hsWired = '1'; b.addEventListener('click', open); }
     if (W.FLYDIY_STORE) W.FLYDIY_STORE.onChange = () => render();
@@ -435,5 +441,6 @@
   W.addEventListener('plane-thumb', () => { if (ST.el && !ST.el.hidden) render(); });
   // app.js may publish FLYDIY_STORE after this file ran: the redraw hook is set again on open
   const open0 = open;
-  W.STORAGE_UI = { open: () => { wire(); return open0(); }, close, render, move, ask, fly, routeAsk, routeSign, routeEnd, state: ST };
+  // (WS-551 PARKED: STORAGE_PARKED at the top of this file)
+  W.STORAGE_UI = { open: () => { if (STORAGE_PARKED) return null; wire(); return open0(); }, close, render, move, ask, fly, routeAsk, routeSign, routeEnd, state: ST, parked: STORAGE_PARKED };
 })();
