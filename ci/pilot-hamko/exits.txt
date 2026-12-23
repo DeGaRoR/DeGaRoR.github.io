@@ -1,1 +1,2 @@
 A exit 1 knob=none
+B exit 1 knob=FLYDIY_PROBE_IDLEK0=1
