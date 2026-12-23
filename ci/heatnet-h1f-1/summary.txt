@@ -1,6 +1,6 @@
-RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 126 PASS / 18 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 144 of 481 gates, 12 of 44 batches
+RUNNING heatnet-h1f-1 on 397e84bb596dc7c9c51543f513df11c1eb24c98d (claude/engines-heat-h1f-wip, built here once, build 1a391d645a42): 136 PASS / 20 FAIL / 0 NO VERDICT / 23 SKIPPED (22 SKIPPED-BROWSER, 1 SKIPPED-TIMING) - so far 156 of 481 gates, 13 of 44 batches
 
-COUNTS: PASS 126, FAIL 18, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
+COUNTS: PASS 136, FAIL 20, NO VERDICT 0, SKIPPED-BROWSER 22, SKIPPED-TIMING 1 (504 gate rows in run_gates.js, core + full tiers)
 
 == one line per gate (its own GATE line; per shard where sharded)
 COVERIDLE              PASS       B01   GATE COVERIDLE: PASS
@@ -332,6 +332,23 @@ BATTPLACE              PASS       B12   GATE BATTPLACE: PASS
 SKISEL                 PASS       B12   GATE SKISEL: PASS
 WORKSHOP               PASS       B12   GATE WORKSHOP: PASS
 EXPERIENCE             PASS       B12   GATE EXPERIENCE: PASS
+CERTPACE               PASS       B13   GATE CERTPACE: PASS
+DMGWIND                PASS       B13   GATE DMGWIND: PASS
+DMGNOSE                PASS       B13   GATE DMGNOSE: PASS
+DMGFALL                PASS       B13   GATE DMGFALL: PASS
+DMGCLUSTERS            FAIL       B13   GATE DMGCLUSTERS: FAIL
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+      FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+DMGINST                PASS       B13   GATE DMGINST: PASS
+DMGFPS                 PASS       B13   GATE DMGFPS: PASS
+DMGINTEGRITY           PASS       B13   GATE DMGINTEGRITY: PASS
+DMGSKIN                PASS       B13   GATE DMGSKIN: PASS
+DMGUPLOAD              PASS       B13   shard 0/3: GATE DMGUPLOAD: PASS | shard 1/3: GATE DMGUPLOAD: PASS | shard 2/3: GATE DMGUPLOAD: PASS
+DMGCRASHUI             PASS       B13   GATE DMGCRASHUI: PASS
+DMGSETTLE              FAIL       B13   GATE DMGSETTLE: FAIL
+      FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+      FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-42.4, -4.7 cm; within +2 / -25)
 
 == SKIPPED-BROWSER (withheld: node only, no Chrome / Playwright on this runner; reason = what the scan found in the gate file or what it requires/spawns)
 CLOUDSOFT              SKIPPED-BROWSER  _cloudsoft_check.js: 'page_rig.js'
