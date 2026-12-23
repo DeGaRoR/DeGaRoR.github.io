@@ -35,3 +35,22 @@ total           1200.5 s
 
 BATTERY: FAIL — never deliver red.
 ##### END RADIALDIV exit 1 2026-12-23T14:58:34Z
+##### MASTER LINEUP start 2026-12-23T15:07:35Z (HEAD checked 153f9bd52628759ed74b64d65c74163074b49a4d): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LINEUP
+=== LINEUP ===
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+GATE LINEUP: FAIL (6)
+(exit code 1)
+
+──────── summary ────────
+LINEUP    FAIL   317.9 s
+total            317.9 s
+
+BATTERY: FAIL — never deliver red.
+##### END LINEUP exit 1 2026-12-23T15:12:53Z
+##### MASTER ROUTE start 2026-12-23T15:12:53Z (HEAD checked 153f9bd52628759ed74b64d65c74163074b49a4d): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROUTE
+[run_gates] 0/3 jobs done · running ROUTE/0 30 s, ROUTE/1 30 s
