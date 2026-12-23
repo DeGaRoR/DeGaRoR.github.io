@@ -1,0 +1,7 @@
+# JOB ws553-a15 (Garage phone UI: the DC-3 v3 board's layout, to see the PANELRULES alt/vsi rows). Run from flyDiy/. Out: claude/ci-results-ws553-a15 (commit ci/ws553-a15 only; never builds).
+# ref=45753b862 (claude/ws553-dash-a-r4b; SOURCES: build, do not commit the build). ~3 min.
+test "$(git rev-parse HEAD | cut -c1-9)" = "45753b862" && echo "HEAD checked" || { echo WRONG HEAD; exit 9; }
+mkdir -p ci/ws553-a15; node tools/build.js > /dev/null 2>&1
+node tools/_panelrules_check.js --show > ci/ws553-a15/show.log 2>&1
+node tools/dash_layout_dump.js ci/ws553-a15 builds/candidates/dc3_2026-10.json > ci/ws553-a15/dump_v1.log 2>&1
+node tools/dash_layout_dump.js ci/ws553-a15 --v2 builds/candidates/dc3_2026-10.json > ci/ws553-a15/dump_v2.log 2>&1
