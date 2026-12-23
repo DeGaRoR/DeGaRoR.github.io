@@ -1,0 +1,14 @@
+job: ws554a-g1 (Planes, fleet fixes; WS-554 step A, for A0)
+ref: c3d88c4374d58ee1656b6c6c8294cccd796cbced (claude/planes-ws554a-1; re-pointed by the owner from 95efbe183 before the start; nothing run on 95efbe183)
+git rev-parse HEAD (detached worktree): c3d88c4374d58ee1656b6c6c8294cccd796cbced
+build: cd flyDiy && node tools/build.js > build.log  exit 0  UTC 2026-12-23T05:38:16Z -> 2026-12-23T05:38:18Z; version.json {"build":"9aebc77e78ec","date":"2026-12-23T05:38:18.271Z"}; NOT committed, NOT pushed
+R1 (alone): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=INSTANT > gates_instant.log 2>&1   UTC 2026-12-23T05:38:18Z -> 2026-12-23T05:51:47Z exit 1
+  beside R1: nothing (the census had been stopped at 05:37:55Z, before R1)
+R2: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=INSTANTREL,DERIVED,GARAGEBUGS,GARAGEBUGS-PAGE,UISMOKE,UISMOKE-PHONE,PHONETAP,BUILT,COMMITHYGIENE,DRAG,ASSETBUDGET,CARDDRAG,CREWLOAD,CREWSEATS,CREWSYM,DRAGROWS > gates_rest.log 2>&1   UTC 2026-12-23T05:51:47Z -> 2026-12-23T07:39:17Z exit 1
+  beside R2: planes-wfafloor-1 (05:56-06:18Z, one node process), ws547-3 (06:20-06:22Z, run_gates --jobs=2), reds-cowl-2 two attempts (06:25-06:50Z; their Chromium renderers were OOM-killed by the kernel; R2 lost nothing: every R2 gate has its GATE line); a disk-full moment at ~05:53Z while making wfafloor's worktrees (R2 had just started; no ENOSPC in its log)
+MASTER: 8dec759d69ab53a0ca2d5745bd10ef3e4429c302 as the job says (origin/master has since moved to 30bc6dbc9); own detached worktree, rev-parse 8dec759d69ab53a0ca2d5745bd10ef3e4429c302; node tools/build.js > master_build.log, build exit 0, build f78a66a730ee (= the committed one: git status showed only the log); not committed
+  run 1 (alone): node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=INSTANT > gates_master.log 2>&1   UTC 2026-12-23T07:41:50Z -> 2026-12-23T07:56:20Z exit 1
+  run 2: node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=PHONETAP,DERIVED >> gates_master.log 2>&1   UTC 2026-12-23T07:56:20Z -> 2026-12-23T09:27:39Z exit 1
+  beside the master runs: nothing
+nproc: 4
+node -v: v22.24.0
