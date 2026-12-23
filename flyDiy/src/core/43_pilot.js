@@ -4181,7 +4181,14 @@ function makePilot(sim, def, world, opts) {
     // NINE-STRIPS 8: ...AND OFF THE WHEELS. The Dart 20 (the user: "takes off, then puts the plane back straight, goes down again, bounces")
     // lifted off at 33 m/s with the servo's gains placed at VCruise 52: the stick eased 0.27 -> 0.11 and the nose fell +6 -> -4 deg under the
     // run-up's own floor (thMin), back onto the wheels. The lift-off flies the same pressure schedule as the final
-    SV.qK = (ap.phase === 'FINAL' || (ap.phase === 'ROLLOUT' && bounceOn) || (ap.phase === 'LIFTOFF' && !sim.hydro)) && A.VCruise > 0 ? clamp((A.VCruise / Math.max(V, 1)) ** 2, 1, A.pitchQCap ?? 1.8) : 1;
+    // NINE-STRIPS-FLARE 8 (23 Dec, ninefl-js2: the Jodel student capsized on w4): ...UNDER A PERSON, AT THEIR OWN GRIP. A person flies the air
+    //  behind their delay at an eased gain (humGain: the student's 0.35 s -> 0.30), measured as what keeps their delayed loop from cycling;
+    //  the full x1.8 on top undid it - the Jodel student's final swung pitch -12.8..+11.1 deg (master -7.3..+6.6) on a 3 s cycle, entered
+    //  the flare at the bottom of a swing (-9.7 deg, sinking 4.5 m/s at 2.6 m), struck and capsized. On FINAL a person's boost is scaled by
+    //  their own air gain (the student 1.24, the club 1.30, the bush 1.40); the lift-off and a hop are flown with full attention (whole, as
+    //  the wheels and the flare); the expert - no person - as before, to the bit
+    const qK0 = (ap.phase === 'FINAL' || (ap.phase === 'ROLLOUT' && bounceOn) || (ap.phase === 'LIFTOFF' && !sim.hydro)) && A.VCruise > 0 ? clamp((A.VCruise / Math.max(V, 1)) ** 2, 1, A.pitchQCap ?? 1.8) : 1;
+    SV.qK = PRA && ap.phase === 'FINAL' ? 1 + (qK0 - 1) * humGain(PRF.reaction, 0) : qK0;
     if (BX.on) boxFly(); else
     switch (ap.phase) {
       case 'GLIDE': {
