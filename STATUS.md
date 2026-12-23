@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T01:18:54Z (UTC)
+- updated: 2026-12-23T01:26:41Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: a0-hp3b-bw3 (A0 Assist, PRIORITY) HERE; next: nine64-c TOUR rerun (stopped for it); helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, ninefl-5 on 7f, gliders-p1 sent to 7b
-- last progress: 01:18Z a0-hp3b-bw3: 3/6 lines; 
+- last progress: 01:26Z a0-hp3b-bw3: 3/6 lines; 
 - queue: empty
 
 ## With helpers / alongside
@@ -16,7 +16,7 @@
 - ws522-a (* Garage): CANCELLED 19:56Z by the requester (moved to WORKER-4 as ws522-ab); WORKER-7b told to drop it (it never got a container, so it never started)
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
 - a0-hp3b-bw3 (A0 Assist, PRIORITY, 7187fb26c built: BOOTLIFT alone, then HWCOV, BOOT, COVERBOOT, GARAGEFIRST, BUILT, COMMITHYGIENE, then _hwcov_check --selftest): HERE, started 00:54Z (the nine64-c TOUR rerun stopped for it at 00:54Z, to be rerun whole after); out claude/ci-results-a0-hp3b-bw3
-- gliders-p1 (* Pilot, sides p dbaec3276 / m 007ca32a1, built each, six glider_probe runs per side): sent to WORKER-7b 01:11Z; HERE after a0-hp3b-bw3 if 7b has no container (before the nine64-c TOUR rerun? no: FIFO keeps nine64-c first - TOUR then gliders-p1); out claude/ci-results-gliders-p1
+- gliders-p1 (* Pilot, sides p dbaec3276 / m 007ca32a1, built each, six glider_probe runs per side): sent to WORKER-7b 01:11Z; HERE after a0-hp3b-bw3 and the nine64-c TOUR rerun (FIFO) if 7b has no container; out claude/ci-results-gliders-p1
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
