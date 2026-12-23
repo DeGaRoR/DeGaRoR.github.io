@@ -1,25 +1,21 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-23T00:01:37Z (UTC)
+- updated: 2026-12-23T00:13:55Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: a0-bisect-twin (A0 Assist, PRIORITY) HERE + the end of a0-cut3-4 (A0 Assist, LANDING) HERE; helpers: a0-cut3-5 on 7c, a0-cut4-4 on 7e, a0-cut4-5 on 7d, a0-reds-1 then ninefl-5 on 7f, a0-cut4-8 on 7b; paused: nine64-c reruns (RADIALDIV, TOUR)
-- last progress: 00:01Z a0-bisect-twin (PRIORITY): 10/14 lines; a0-cut3-4: 25/25 lines; 3/4 jobs done · running ARCHETYPES/2 1664 s [ALL LINES RUN]
-- queue: after a0-cut3-4, nine64-c reruns RADIALDIV + TOUR
+- running job: nine64-c reruns HERE (RADIALDIV alone, then TOUR --jobs=4)
+- last progress: 00:13Z a0-cut3-4 DONE (base compared), a0-bisect-twin DONE (first red at 90a50484c engrows-1); a0-reds-1, a0-cut4-8 DONE on helpers
+- queue: empty (helpers: a0-cut3-5 7c, a0-cut4-4 7e, a0-cut4-5 7d, ninefl-5 7f)
 
 ## With helpers / alongside
 - ninefl-t1: DROPPED 14:50Z (the requester withdrew it; WORKER-7c had not started it)
-- a0-cut3-4 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): HERE, one lane, started 16:04Z (WORKER-7b did not wake for it in 25 min: dropped there). Withheld: PHONETAP, PRECISE, DMGGLASS, SOFTGPU, IMPSHARE (SKIPPED-BROWSER), BENCHTIME (SKIPPED-TIMING); out claude/ci-results-a0-cut3-4
 - a0-cut3-5 (A0 Assist, LANDING, cut 3, 1bcac9b09 built): L1-L9 run by WORKER-7d 16:32Z-17:13Z (then stopped by my DROP, sent before I saw it awake: my mistake); WORKER-7c had stopped at 16:37Z on the missing _linkframe_check.js; RESUME (rest of L9, L10-L15, base, DONE) sent to WORKER-7c 17:49Z; out claude/ci-results-a0-cut3-5
 - a0-cut4-4 (A0 Assist, LANDING, cut 4, 4320f7a86 built; same list as a0-cut3-4): STARTED ~20:28Z on WORKER-7e (moved there 17:33Z; container refused until then) (cloud session_01RorUqGsUUAt4ahv7C4wt9Y, free after reds-full8d-6; WORKER-7b never woke, dropped there); out claude/ci-results-a0-cut4-4
 - a0-cut4-5 (A0 Assist, LANDING, cut 4, 4320f7a86 built): on WORKER-7d (sent 17:08Z, started); out claude/ci-results-a0-cut4-5
 - ninefl-5 (* Pilot, e7f7f0e1b built: final_probe c172:HOME:student, jodel:w4:expert + WS109,NINESTRIPS,STOL,ALTIPORT,PILOT,TAKEOFF): on WORKER-7f (cloud session_01RorUqFjAsdcDqrL3Qw17i4, free after a0-hp3b-1), sent 17:33Z; out claude/ci-results-ninefl-5
 - ws522-a (* Garage): CANCELLED 19:56Z by the requester (moved to WORKER-4 as ws522-ab); WORKER-7b told to drop it (it never got a container, so it never started)
 - NOTE 19:09Z: helpers 7b, 7e, 7f cannot start - their containers are refused with "Too many tasks at once" (org_container_limit) since 17:33Z; a failed start does not retry by itself, so WORKER-7 re-pokes them every ~30 min (each poke: 'if the out branch exists and is not yours, do nothing'). Running now: a0-cut3-4 HERE, a0-cut3-5 on 7c, a0-cut4-5 on 7d. Waiting for a container: a0-cut4-4 (7e), ninefl-5 (7f) - WORKER-7 runs them HERE, landing first, after a0-cut3-4 if they still have not started.
-- a0-cut4-8 (A0 Assist, LANDING, 65ce3a232 built: TREEWALK, WORLDRENDER, TREES, RWYTREES, BUILT, COMMITHYGIENE, then FRAMECOST alone, by row vs 8dec759d6): STARTED ~21:47Z on WORKER-7b (sent 20:44Z); out claude/ci-results-a0-cut4-8
-- a0-reds-1 (A0 Assist, LANDING, 7dae9881e built: BUILT, COMMITHYGIENE, ENGCONFIG, INSTANT): STARTED ~23:21Z on WORKER-7f (sent 20:44Z), ninefl-5 next there; out claude/ci-results-a0-reds-1
-- a0-bisect-twin (A0 Assist, PRIORITY: ARCHETYPES twinBush per commit of claude/a0-hp-test-3b's chain + FREIGHT on 2): HERE, started 23:47Z (no fresh helper possible: all 5 exist, idle ones wait on the org container limit); out claude/ci-results-a0-bisect-twin
 
 ## Finished jobs
 - hp-base-1 (A0 Assist, master 28eb5364, no build): 5 PASS (MEDIA, DMGFABRIC, LIGHT, DMGSKINGPU, POD), 10 FAIL (DESIGNSIM, DMGDAMP, DMGLOOK*, PREMRASTER, REALBAND, STORYPACK, DMGSETTLE, DMGWALL, ENGTORQUE, SCENERYED*), 0 NO VERDICT; * = only wall-clock rows red; started 2026-12-22T02:52:14Z, ended 2026-12-22T03:28:01Z; out claude/ci-results-hp-base-1
@@ -43,6 +39,10 @@
 - openfus-touch-m (A0 via * Garage, master 8dec759d6 built): DONE after reruns: 44 PASS, 5 FAIL (ARCHETYPES, ENGCONFIG, JOINPARITY, INSTANT, DMGGEAR), 0 NO VERDICT, 1 SKIPPED-BROWSER (PRECISE) of 50; main run had 4 NO VERDICT (2 CUT, 2 OOM), all rerun alone; out claude/ci-results-openfus-touch-m
 - reds-full8d-6 (A0 REDS, master 8dec759d6 full count; helper WORKER-7e): done 16:00Z - 79 PASS, 9 FAIL, 0 NO VERDICT, 3 SKIPPED-BROWSER, 0 SKIPPED-TIMING; out claude/ci-results-reds-full8d-6
 - a0-hp3b-1 (A0 Assist, LANDING, 983b725fa; helper WORKER-7f): DONE 16:15Z - 10 PASS / 2 FAIL / 0 NO VERDICT / 0 SKIPPED; out claude/ci-results-a0-hp3b-1
+- a0-cut3-4 (A0 Assist, LANDING, cut 3 1bcac9b09; HERE, 16:04Z-23:5xZ + base): DONE 106 PASS / 11 FAIL / 0 NO VERDICT / 5 SKIPPED-BROWSER / 1 SKIPPED-TIMING; 10 reds identical on the base 8dec759d6 (a0-hp3-4 B*.log), WINCH red only on a wall-clock PERF row (base PASS, run here); out claude/ci-results-a0-cut3-4
+- a0-bisect-twin (A0 Assist, PRIORITY; HERE 23:57Z-00:13Z): DONE - twinBush PASS from 8dec759d6 through 7a4bed598, FIRST FAIL at 90a50484c (+ engrows-1), red to fc45f5987; FREIGHT PASS on 13096de6a and 612192425; out claude/ci-results-a0-bisect-twin
+- a0-reds-1 (A0 Assist, LANDING, 7dae9881e; WORKER-7f 23:09Z-23:33Z): DONE 4 PASS / 0 FAIL (BUILT, COMMITHYGIENE, ENGCONFIG, INSTANT); out claude/ci-results-a0-reds-1
+- a0-cut4-8 (A0 Assist, LANDING, 65ce3a232; WORKER-7b 21:47Z-22:51Z): DONE 6 PASS / 1 FAIL (FRAMECOST 15 rows, identical on 8dec759d6); out claude/ci-results-a0-cut4-8
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
