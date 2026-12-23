@@ -24,3 +24,15 @@ For each G in ALTIPORT, TOUR, TOW, TAXICLEAR (in this order), run B then M:
   JOB red-<g>-b (g = lower-case G): ref=4f2e7a268... cmd=cd flyDiy && node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=G   out=claude/ci-results-red-<g>-b
   JOB red-<g>-m: ref=8dec759d6... cmd=cd flyDiy && node --max-old-space-size=3500 tools/run_gates.js --no-build --verbose --jobs=2 --only=G   out=claude/ci-results-red-<g>-m
 So the 8 out branches are: claude/ci-results-red-altiport-b, -red-altiport-m, -red-tour-b, -red-tour-m, -red-tow-b, -red-tow-m, -red-taxiclear-b, -red-taxiclear-m. In each -b summary also list the FAIL rows that are NOT word for word in the matching -m run (leading spaces and a trailing "(N s)" time ignored).
+
+=== ROUND 2 (added 07:2xZ, after red-taxiclear-m is pushed) ===
+JOB skinvar-2 (from * Livery, a perf item). Out: claude/ci-results-skinvar-2 (hyphen). Results in ci/skinvar-2/ (run.log, summary.txt, meta.txt).
+Refs: A = 8ec4524a52fe52b09d79e36cdb9f8ff80f5ead31 (claude/skinvar-wip). B = 5a71de4a3350e84e628c73f1f2b282632b937084.
+For each ref, B FIRST:
+  git checkout --detach <ref>; write "HEAD <sha>" into meta.txt; node flyDiy/tools/build.js (NEVER commit or push built files).
+  From the repo root: node flyDiy/tools/_serve.js 8361 .  in the background, note its pid.
+  node flyDiy/tools/program_census.js --url "http://localhost:8361/flyDiy/dev.html?world=jolene" --boots 1 --linkless --out ci/skinvar-2/census_<A|B>.json  > ci/skinvar-2/census_<A|B>.out 2>&1
+  Stop the server by that pid (only that pid). Push census_<X>.json and census_<X>.out after each ref.
+Then on A only, from flyDiy/: node tools/run_gates.js --no-build --jobs=2 --verbose --only=ATMO,LIGHT  (into run.log)
+summary.txt: per ref the census's own lines word for word (links, distinct programs, re-links, links per boot step); then the two GATE lines word for word and every FAIL row word for word. Verdicts only from GATE lines; a throw/timeout/missing GATE line = NO VERDICT. Last line: SKINVAR2 DONE.
+When done, end your turn with a one-line result (I read your events).
