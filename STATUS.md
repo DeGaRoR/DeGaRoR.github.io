@@ -1,6 +1,6 @@
-2026-12-23T14:10:42Z
-RUNNING: gliders-board2 since 13:48Z (USER-ASKED, f763da834; 2 of 8 flights) | pl-aero-g1: rerun batch 07 of 10 (336 of 456 read: 280 PASS, 48 FAIL, 8 NO VERDICT; pushed cb27a9689) | DONE since: gliders-prop5 45d25b6cd (pictures before/after; disc lowest point y -0.508 -> -0.308; polar unchanged), gliders-flap3 9620a0811, gliders-prop4 d40eece60, gliders-flap2 5f87707fb, gliders-flap1 8dd96c254, gliders-line1 7f2457105, gliders-push2 819cc6efd, gliders-lam1m cf42a8c82 (master = card side, same rows) | To * Game: gliders-prop3 is NOT lost and not queued: DONE at 04b4925b5 | DROPPED at their owners' word: ws550-1, heat-impact-6 | ON HELPERS: reds-ws576-1 (A0 REDS; running since ~12:58Z)
-QUEUE PLACES: 1 gliders-board2 (here) / 2 reds-ws576-1 (helper) / 3 pl-aero-g1 rest (here) / 4 heads-3 (after pl-aero-g1; A = 5f5348da0) / 5 cards-a4 rerun DERIVED,OPENORDER (after heads-3)
+2026-12-23T14:29:12Z
+RUNNING: gliders-board2 since 13:48Z (USER-ASKED, f763da834; 5 of 8 flights) | pl-aero-g1: rerun batch 07 of 10 (336 of 456 read: 280 PASS, 48 FAIL, 8 NO VERDICT; pushed cb27a9689) | DONE since: gliders-prop7 776eb4868, reds-ws576-1 2e89abf1d (helper; END 0; design ARCHETYPES FAIL (3) + 3 PASS shards, game 2 x FAIL (3), FAIL (4), PASS; no crash rows), gliders-prop6 3ae0d672e, gliders-prop5 45d25b6cd, gliders-flap3 9620a0811, gliders-prop4 d40eece60, gliders-flap2 5f87707fb, gliders-flap1 8dd96c254, gliders-line1 7f2457105 | To * Game: gliders-prop3 is NOT lost and not queued: DONE at 04b4925b5 | DROPPED at their owners' word: ws550-1, heat-impact-6 | ON HELPERS: reds-ws576-2 (A0 REDS; started 14:28Z)
+QUEUE PLACES: 1 reds-ws576-2 (helper) / 2 gliders-board2 (here) / 3 pl-aero-g1 rest (here) / 4 heads-3 (after pl-aero-g1; A = 5f5348da0) / 5 cards-a4 rerun DERIVED,OPENORDER (after heads-3)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
