@@ -64,9 +64,19 @@ console.log('WING stall AoA ' + (A_ST != null ? (A_ST * 57.3).toFixed(1) : '-') 
 console.log('PLANE ' + plane + ' ' + FILES[plane] + ' mass ' + f(sim.totalM, 0) + ' kg, Vs ' + f(sheet.Vs) + ' m/s, engines ' + (sim.eng ? sim.eng.length : 0) + ', damage ' + (sim.damage ? 'on' : 'n/a') + '; to ' + toId + ' ' + aTo.name + ' (' + aTo.len + ' m ' + (aTo.surf || '') + ', elev ' + f(aTo.elev, 0) + ')');
 
 // the place and the direction (as the page: placeAtLineup on the start field)
-function lineUp(a, x, z, hdg) { sim.reset(0); C.placeAtLineup(sim, a, { x, z, hdg }, W, def.refs); for (let i = 0; i < 120; i++) sim.step(1 / 60); if (typeof watchRest === "function") watchRest(); }
+function lineUp(a, x, z, hdg) { sim.reset(0); C.placeAtLineup(sim, a, { x, z, hdg }, W, def.refs); for (let i = 0; i < 120; i++) sim.step(1 / 60); if (typeof watchRest === "function") watchRest(); yldRest(); }
 const FRZ = arg('freeze') ? arg('freeze').split('-').map(Number) : null, THR = arg('thr') ? arg('thr').split('@').map(Number) : null;
 const WATCH = arg('watch') ? (() => { const [bs, t0] = arg('watch').split('@'); return { b: bs.split(',').map(Number), t0: +t0 || 0, L0: {} }; })() : null;
+// (--yields=<n>: which members yield, * Deform 23 Dec - the solver counts yields but names none: each frame every member's
+//  elastic force k (L - L_lineup) against its live cap (damageCaps FY tension / FC compression); a member at >= 0.98 of its cap
+//  counts a frame, and a frame in which DMG.yields grew counts for every member >= 0.90 of its cap; the top n at the end)
+const YLD = arg('yields') ? { n: +arg('yields') || 15, L0: null, at: null, inY: null, pk: null, pkF: null, y0: 0 } : null;
+const yldRest = () => { if (!YLD) return; const B = def.beams, n = B.length; YLD.L0 = new Float64Array(n); YLD.at = new Int32Array(n); YLD.inY = new Int32Array(n); YLD.pk = new Float64Array(n); YLD.pkF = new Float64Array(n);
+  for (let i = 0; i < n; i++) { const A = B[i].a ?? B[i][0], Bb = B[i].b ?? B[i][1]; YLD.L0[i] = Math.hypot(sim.p[A*3]-sim.p[Bb*3], sim.p[A*3+1]-sim.p[Bb*3+1], sim.p[A*3+2]-sim.p[Bb*3+2]); } YLD.y0 = (sim.damage && sim.damage().yields) || 0; };
+const yldTick = () => { if (!YLD || !YLD.L0 || !sim.damageCaps) return; const cp = sim.damageCaps(), B = def.beams, y = (sim.damage && sim.damage().yields) || 0, grew = y > YLD.y0; YLD.y0 = y;
+  for (let i = 0; i < B.length; i++) { const A = B[i].a ?? B[i][0], Bb = B[i].b ?? B[i][1], L = Math.hypot(sim.p[A*3]-sim.p[Bb*3], sim.p[A*3+1]-sim.p[Bb*3+1], sim.p[A*3+2]-sim.p[Bb*3+2]), F = (B[i].k || 0) * (L - YLD.L0[i]);
+    const cap = F > 0 ? (cp.FY ? cp.FY[i] : Infinity) : (cp.FC ? cp.FC[i] : Infinity); if (!(cap > 0) || !isFinite(cap)) continue; const r = Math.abs(F) / cap;
+    if (r > YLD.pk[i]) { YLD.pk[i] = r; YLD.pkF[i] = F; } if (r >= 0.98) YLD.at[i]++; if (grew && r >= 0.90) YLD.inY[i]++; } };
 const watchRest = () => { if (WATCH) for (const bi of WATCH.b) { const bm = def.beams[bi], A = bm.a ?? bm[0], B = bm.b ?? bm[1]; WATCH.L0[bi] = Math.hypot(sim.p[A*3]-sim.p[B*3], sim.p[A*3+1]-sim.p[B*3+1], sim.p[A*3+2]-sim.p[B*3+2]); } };
 // (the machine sheet handed as pilot_trace and the page do: without it the glider's field choice took a 15:1 stand-in and
 //  found the Glider Field out of reach - * Pilot, 23 Dec)
@@ -141,6 +151,7 @@ for (let fr = 0; fr < TMAX * 60; fr++) {
   sim.step(dt);
   // (--watch=<beam>[,<beam>..][@t0]: each member's axial load k (L - L at the lineup) and the controls, every frame from t0 -
   //  a break's history for Deform: a steady load, a gust, or a ringing)
+  yldTick();
   if (WATCH && t >= WATCH.t0 && !(sim.damage && sim.damage().breaks > 0 && t > (WATCH.tEnd ??= t + 0.3))) { const c = sim.ctl || {}; console.log('W ' + f(t, 2) + ' ' + WATCH.b.map(bi => { const bm = def.beams[bi], A = bm.a ?? bm[0], B = bm.b ?? bm[1]; const L = Math.hypot(sim.p[A*3]-sim.p[B*3], sim.p[A*3+1]-sim.p[B*3+1], sim.p[A*3+2]-sim.p[B*3+2]); return bi + ':' + f((bm.k || 0) * (L - WATCH.L0[bi]) / 1000, 3) + 'kN'; }).join(' ') + ' | da ' + f(c.da || 0, 2) + ' de ' + f(c.de || 0, 2) + ' dr ' + f(c.dr || 0, 2) + ' p ' + f(sim.omega ? sim.omega()[0] : 0, 2)); }
   if (line) line.after(dt);
   if (drv) drv.step(dt);
@@ -172,6 +183,9 @@ console.log('END ' + plane + ' ' + mode + ': phase ' + ap.phase + ', outcome ' +
   '; glider ' + (Gd ? Gd.field + ' ' + Gd.stages.map(q => q.stage).join('>') : '-') + '; landing ' + (Ld ? (Ld.onStrip ? 'ON ' : 'OFF ') + (Ld.field || '') + ' sink ' + f(Ld.sink, 2) : '-') +
   '; phases ' + (ap.report.phases || []).map(q => q.phase).join('>'));
 console.log('WHERE ' + onStrip(sim.cgPos()));
+if (YLD && YLD.L0) { const N = def.nodes, ord = [...YLD.at.keys()].filter(i => YLD.at[i] > 0 || YLD.inY[i] > 0).sort((p, q) => (YLD.inY[q] - YLD.inY[p]) || (YLD.at[q] - YLD.at[p])).slice(0, YLD.n);
+  console.log('YIELDS (elastic estimate vs the live cap; frames at >= 0.98 of the cap, frames with a new yield at >= 0.90): ' + ord.length + ' members');
+  for (const i of ord) { const b = def.beams[i], A = b.a ?? b[0], Bb = b.b ?? b[1]; console.log('  Y ' + i + ' ' + (N[A].tag || A) + '-' + (N[Bb].tag || Bb) + ' ' + b.cls + ' atCap ' + YLD.at[i] + ' inYield ' + YLD.inY[i] + ' peak ' + f(YLD.pk[i], 2) + 'x cap (' + f(YLD.pkF[i] / 1000, 3) + ' kN)'); } }
 if (sim.out.waterKg != null) console.log('WATER at the end ' + f(sim.out.waterKg, 1) + ' kg (A0 23 Dec: a local circuit dumps before downwind)');
 // (the pilot's own account, * Pilot 23 Dec: the verdict list and the glider's stage log)
 try { console.log('VERDICTS ' + JSON.stringify(ap.report.verdicts || null).slice(0, 2000)); console.log('GLIDER ' + JSON.stringify(ap.report.glider || null).slice(0, 2000)); } catch (e) { console.log('VERDICTS ? ' + e.message); }
