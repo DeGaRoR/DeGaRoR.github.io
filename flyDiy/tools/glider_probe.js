@@ -40,8 +40,12 @@ console.log('SPEC engines ' + JSON.stringify(lb.spec.engines) + ' prop ' + JSON.
 // --sizemap=<file.json> (* Deform 23 Dec): a sized member map ({'a,b': r}) set by the core's genSizeMapSet BEFORE the def is
 // built - a trial flight of Deform's sizing pass (the core must carry genSizeMapSet: deform-sizing-wip and on)
 if (arg('sizemap')) { if (typeof C.genSizeMapSet !== 'function') { console.error('--sizemap: this core has no genSizeMapSet (build on deform-sizing-wip or later)'); process.exit(2); }
-  const SM = JSON.parse(fs.readFileSync(arg('sizemap'), 'utf8')); const r = C.genSizeMapSet(SM); console.log('SIZEMAP ' + arg('sizemap') + ': ' + Object.keys(SM.map || SM).length + ' entries set' + (r != null ? ' (' + JSON.stringify(r).slice(0, 120) + ')' : '')); }
+  const SM0 = JSON.parse(fs.readFileSync(arg('sizemap'), 'utf8')), SM = SM0.map || SM0; global.__SIZEHITS = new Set();
+  const r = C.genSizeMapSet(new Proxy(SM, { get: (t, k) => { if (typeof k === 'string' && Object.prototype.hasOwnProperty.call(t, k)) global.__SIZEHITS.add(k); return t[k]; } }));
+  // (the proxy: the members the frame looked up AND found - the map's matched count, printed after the build)
+  console.log('SIZEMAP ' + arg('sizemap') + ': ' + Object.keys(SM).length + ' entries set' + (r != null ? ' (' + JSON.stringify(r).slice(0, 120) + ')' : '')); }
 const def = C.buildGen(C.genMigrateSpec(lb.spec));
+if (global.__SIZEHITS) { const SMk = Object.keys(JSON.parse(fs.readFileSync(arg('sizemap'), 'utf8'))); const miss = SMk.filter(k => !global.__SIZEHITS.has(k)); console.log('SIZEMAP matched ' + global.__SIZEHITS.size + ' of ' + SMk.length + (miss.length ? ' - not found: ' + miss.slice(0, 20).join(' ') : '')); }
 console.log('DEF powerplant ' + (def.params && def.params.powerplant) + ' spec.prop ' + JSON.stringify(def.spec && def.spec.prop ? { pitch: def.spec.prop.pitch, pitchUsed: def.spec.prop.pitchUsed, D: def.spec.prop.D, powerW: def.spec.prop.powerW } : null));
 // (the build's certificate attached as the game does - app.js certKick / bench_worker 'cert': without it every member broke at its
 //  bare material cap, beam 46's compression 0.35 kN against 0.61-0.78 certified - * Deform, 23 Dec; --nocert the old way)
