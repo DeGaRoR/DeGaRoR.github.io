@@ -1,0 +1,6 @@
+HEAD 425d9e7d368577b0828fc54b18e4300967fdd025
+start 2026-12-23T13:38:26Z
+build: build exit 0, never committed; build b1465f0d2f8d
+end 2026-12-23T13:38:55Z
+nproc 4; node v22.23.5
+ref 425d9e7d3 = 425d9e7d368577b0828fc54b18e4300967fdd025 (claude/gliders-wip). Built in a throwaway worktree first (build.log), nothing committed; then from flyDiy: cmd.txt.

@@ -1,0 +1,1 @@
+mkdir -p ci/gliders-flap2; for P in archae ls4; do echo "== $P"; node tools/glider_polar.js $P --V=14 2>&1 | tee ci/gliders-flap2/$P.log | grep -E "^PLANE|^LANDING FLAP|^SHAKEDOWN" | cut -c1-600; done

@@ -1,0 +1,8 @@
+== archae
+PLANE archae mass 165.9 kg, S 12.81 m^2, span 13.00 m, AR 13.2, Vs 11.57 m/s, stall AoA 15.7 deg
+LANDING FLAP {"flaps":{"to":0.25,"ldg":0,"rate":0.25,"dCl0":0.95,"dCd0":0.055,"dAStall":0.02,"dCm0":-0.2375},"deAppr":0.0693,"landsFlapless":true,"VsFlap":11.5684,"VAppr":16.5771}
+SHAKEDOWN {"Vs":11.44,"LD":15.95,"LDbest":17.28,"VbestLD":15.12,"VsFlap":10.63,"VsRatio":0.92}
+== ls4
+PLANE ls4 mass 524.6 kg, S 10.62 m^2, span 15.00 m, AR 21.2, Vs 22.29 m/s, stall AoA 14.8 deg
+LANDING FLAP {"deAppr":0.045,"VsFlap":22.1684,"VAppr":31.7}
+SHAKEDOWN {"Vs":22.17,"LD":28.2,"LDbest":29.84,"VbestLD":29.14}

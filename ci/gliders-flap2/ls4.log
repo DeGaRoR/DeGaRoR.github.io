@@ -1,0 +1,7 @@
+PLANE ls4 mass 524.6 kg, S 10.62 m^2, span 15.00 m, AR 21.2, Vs 22.29 m/s, stall AoA 14.8 deg
+AXIAL ROWS (CdA m^2): swet 9.4851, L 6.0668, frontal 0.5674, vol 1.2372, f 7.1380, FF 1.1828, boxK 1.0582, cdWet 0.0045, body 0.0534, screen 0.0100, junct 0.0126, gear 0.0167, stol 0.0046, axial 0.0928
+LANDING FLAP {"deAppr":0.045,"VsFlap":22.1684,"VAppr":31.7}
+FLAP 0.00 (clean)
+SHAKEDOWN {"Vs":22.17,"LD":28.2,"LDbest":29.84,"VbestLD":29.14}
+   V    CL     L/D   sink   CdA total  axial  surfaces  (elliptic induced e0.9)  surf-minus-induced (the profile)
+ 14.0  (past 0.85 of the stall AoA)
