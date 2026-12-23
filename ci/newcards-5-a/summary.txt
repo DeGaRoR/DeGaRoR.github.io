@@ -6,6 +6,9 @@ MASTERFETCH origin/master = 30bc6dbc9c454b9a806e1f44de43fb22984d394e (2026-12-23
 LINE 01/2 start 06:01:35, from the repo root: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=ACCEPT,AIDS,ALTIPORT,APSMOOTH,AUDIOENG,BENCH,BENCHREPORT,BOATLAB,BRAKEDRAW,BUILT,CANDIDATES,CESSNAVREF,CLIP,COMMITHYGIENE,CONTRACTS,COOL,CREWSEATS,CTXRESTORE,DASH,DESIGNCHECK,DESIGNSIM,DMGCERT,DMGFPS,DMGGEAR,DMGHEAL,DMGINST,DMGINTEGRITY,DMGMEMBERS,DMGOCCUPANT,DMGPAGEW,DMGPOD,DMGSCAR,DMGSCUFF,DMGSKIN,DMGUPLOAD,DMGWRECK,ECON,ENGCONFIG
 LINE 01 exit 1, 10549 s | 44 GATE lines, 9 FAIL
 LINE 02/2 start 08:57:28, from the repo root: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=ENGINEDIALS,ENGUNITS,FIN,FLEET,FLEX,FREIGHT,GEOPARITY,GPSFACE,HANDLE,HULL,INTERIORCUT,JOIN,JOINPARITY,KNIFE,LAWN,LEAVES,LINEUP,LIVERY,LIVERYSET,LIVERYSTICKERS,LIVERYTEXT,LOAD,MEDIA,MICRO,MISSIONFEAS,MISSIONS,MUDCOAT,MUDDEPOSIT,MUDFLY,NACLAG,NAMES,NEWPLANE,OPENORDER,PERFBENCH,PETRELTRIM,PHONEFX,PHONETRIP,PHYSPAGES
+LINE 02 exit 1, 3995 s | 42 GATE lines, 7 FAIL
+LINE 02: JOINPARITY has no GATE line or a page killed: run once more ALONE, --jobs=1
+LINE 02 JOINPARITY alone exit 1 | GATE JOINPARITY: 3 FAIL | JOINPARITY FAIL    41.9 s
 
 # one row per gate: its verdict from its own GATE line, every FAIL row word for word; NO VERDICT says why
   ACCEPT           PASS       line 01: GATE ACCEPT: PASS
@@ -261,44 +264,68 @@ LINE 02/2 start 08:57:28, from the repo root: node --max-old-space-size=4096 fly
         FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
         FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
         FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
-  ENGINEDIALS      RUNNING    (line 02)
-  ENGUNITS         RUNNING    (line 02)
-  FIN              RUNNING    (line 02)
-  FLEET            RUNNING    (line 02)
-  FLEX             RUNNING    (line 02)
-  FREIGHT          RUNNING    (line 02)
-  GEOPARITY        RUNNING    (line 02)
-  GPSFACE          RUNNING    (line 02)
-  HANDLE           RUNNING    (line 02)
-  HULL             RUNNING    (line 02)
-  INTERIORCUT      RUNNING    (line 02)
-  JOIN             RUNNING    (line 02)
-  JOINPARITY       RUNNING    (line 02)
-  KNIFE            RUNNING    (line 02)
-  LAWN             RUNNING    (line 02)
-  LEAVES           RUNNING    (line 02)
-  LINEUP           RUNNING    (line 02)
-  LIVERY           RUNNING    (line 02)
-  LIVERYSET        RUNNING    (line 02)
-  LIVERYSTICKERS   RUNNING    (line 02)
-  LIVERYTEXT       RUNNING    (line 02)
-  LOAD             RUNNING    (line 02)
-  MEDIA            RUNNING    (line 02)
-  MICRO            RUNNING    (line 02)
-  MISSIONFEAS      RUNNING    (line 02)
-  MISSIONS         RUNNING    (line 02)
-  MUDCOAT          RUNNING    (line 02)
-  MUDDEPOSIT       RUNNING    (line 02)
-  MUDFLY           RUNNING    (line 02)
-  NACLAG           RUNNING    (line 02)
-  NAMES            RUNNING    (line 02)
-  NEWPLANE         RUNNING    (line 02)
-  OPENORDER        RUNNING    (line 02)
-  PERFBENCH        RUNNING    (line 02)
-  PETRELTRIM       RUNNING    (line 02)
-  PHONEFX          RUNNING    (line 02)
-  PHONETRIP        RUNNING    (line 02)
-  PHYSPAGES        RUNNING    (line 02)
+  ENGINEDIALS      PASS       line 02: GATE ENGINEDIALS: PASS
+  ENGUNITS         PASS       line 02: GATE ENGUNITS: PASS
+  FIN              PASS       line 02: GATE FIN: PASS
+  FLEET            PASS       line 02: GATE FLEET: PASS
+  FLEX             PASS       line 02: GATE FLEX: PASS (3 GATE lines, one per shard)
+  FREIGHT          PASS       line 02: GATE FREIGHT: PASS
+  GEOPARITY        PASS       line 02: GATE GEOPARITY: PASS
+  GPSFACE          PASS       line 02: GATE GPSFACE: PASS
+  HANDLE           PASS       line 02: GATE HANDLE: PASS
+  HULL             PASS       line 02: GATE HULL: PASS
+  INTERIORCUT      PASS       line 02: GATE INTERIORCUT: PASS
+  JOIN             PASS       line 02: GATE JOIN: PASS
+  JOINPARITY       NO VERDICT line 02: JOINPARITY FAIL   122.3 s NO GATE LINE in the line (table row: JOINPARITY FAIL   122.3 s) REASON no GATE line printed | ALONE again --jobs=1: NO VERDICT, no GATE line, REASON no GATE line printed (JOINPARITY FAIL    41.9 s)
+  KNIFE            PASS       line 02: GATE KNIFE: PASS
+  LAWN             PASS       line 02: GATE LAWN: PASS
+  LEAVES           PASS       line 02: GATE LEAVES: PASS
+  LINEUP           FAIL       line 02: GATE LINEUP: FAIL (6)
+        FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+        FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+        FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+        FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+        FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+        FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+  LIVERY           PASS       line 02: GATE LIVERY: PASS
+  LIVERYSET        PASS       line 02: GATE LIVERYSET: PASS
+  LIVERYSTICKERS   PASS       line 02: GATE LIVERYSTICKERS: PASS
+  LIVERYTEXT       PASS       line 02: GATE LIVERYTEXT: PASS
+  LOAD             PASS       line 02: GATE LOAD: PASS
+  MEDIA            PASS       line 02: GATE MEDIA: PASS
+  MICRO            FAIL       line 02: GATE MICRO: FAIL
+        FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+  MISSIONFEAS      FAIL       line 02: GATE MISSIONFEAS: FAIL (2)
+        FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+        FAIL 3d ...and stops on the stand  (913.6 m)
+  MISSIONS         PASS       line 02: GATE MISSIONS: PASS
+  MUDCOAT          PASS       line 02: GATE MUDCOAT: PASS
+  MUDDEPOSIT       PASS       line 02: GATE MUDDEPOSIT: PASS
+  MUDFLY           PASS       line 02: GATE MUDFLY: PASS
+  NACLAG           PASS       line 02: GATE NACLAG: PASS
+  NAMES            PASS       line 02: GATE NAMES: PASS
+  NEWPLANE         PASS       line 02: GATE NEWPLANE: PASS
+  OPENORDER        FAIL       line 02: GATE OPENORDER: FAIL (2) + GATE OPENORDER: FAIL (3) + GATE OPENORDER: FAIL (2) + GATE OPENORDER: FAIL (1) (4 GATE lines, one per shard)
+        FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+        FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 53 Ruckus Solo 103: the same after the page's own and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+        FAIL 102 Beaver: the same after PC-6 on Wiplines and after Christen Eagle - spec 1, errors 0, notes 0, drawn 2 differ
+        FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+  PERFBENCH        PASS       line 02: GATE PERFBENCH: PASS
+        FAIL 1 the game menu's row "Benchmark"
+        FAIL 1 the resume disarms first (a reload in the run starts nothing)
+        FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+        FAIL 2 until.stoppedAt: STOPPED on that strip
+        FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+        FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+        FAIL 6 cold AND warm: a second launch with the cache kept
+  PETRELTRIM       PASS       line 02: GATE PETRELTRIM: PASS
+  PHONEFX          PASS       line 02: GATE PHONEFX: PASS
+  PHONETRIP        PASS       line 02: GATE PHONETRIP: PASS
+  PHYSPAGES        PASS       line 02: GATE PHYSPAGES: PASS
 
-SO FAR: PASS 31 / FAIL 7 / NO VERDICT 0
-NEWCARDS5 SO FAR: PASS 31 / FAIL 7 / NO VERDICT 0
+SO FAR: PASS 64 / FAIL 11 / NO VERDICT 1
+NEWCARDS5 SO FAR: PASS 64 / FAIL 11 / NO VERDICT 1
