@@ -273,7 +273,13 @@ function run(mut) {
   ok(/ss && ss\.start !== 'door'\) \{ trip\.anim = 'away'/.test(code(app)), 'rollAnim: no door shot from inside / the apron (cut)');
   ok(/storeStart = null;\s*\/\/ G2690/.test(app), 'the garage\'s own Fly is the floor\'s (the storage start cleared)');
   ok(/playerResidentsShown\(d, id, stand, max\)/.test(code(app)), 'the garage\'s residents follow the inside slots');
-  ok(/window\.FLYDIY_STORE = \{/.test(app) && /<button id="gStore"/.test(body), 'FLYDIY_STORE and the garage\'s storage button');
+  // WS-551 PARKED (the user 23 Dec: "Get rid of storage for now (that functionality is dead) and export all"): the core's
+  // doors stay, the garage's storage button is gone and the panel refuses while STORAGE_PARKED is true; with it false the
+  // button must be back (the row as it was)
+  const parkedUI = /const STORAGE_PARKED = true;/.test(ui);
+  if (parkedUI) ok(/window\.FLYDIY_STORE = \{/.test(app) && !/<button id="gStore"/.test(body) && /STORAGE: PARKED \(WS-551/.test(body) && /if \(STORAGE_PARKED\) return;/.test(ui) && /open: \(\) => \{ if \(STORAGE_PARKED\) return null;/.test(ui),
+    'FLYDIY_STORE stays; the storage panel PARKED (WS-551): no #gStore button (the parked note in its place), no bind, open() refuses');
+  else ok(/window\.FLYDIY_STORE = \{/.test(app) && /<button id="gStore"/.test(body), 'FLYDIY_STORE and the garage\'s storage button');
   ok(/'storage_ui\.js'/.test(build), 'storage_ui.js is in the page');
   ok(/:is\([^)]*#hsStore[^)]*\) \{/.test(css), 'the storage panel reads the garage\'s --ed-* tokens (declared once, editor.css)');
   const uc = ui.replace(/\/\/[^\n]*/g, '');
