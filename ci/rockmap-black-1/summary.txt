@@ -1,0 +1,36 @@
+rockmap-black-1: branch c2712d4d8 vs master 099066c8f (both HEADs checked; each built in its own worktree, uncommitted; --jobs=1, branch first then master).
+
+Per gate | branch | master:
+ROCKMAP | GATE ROCKMAP: PASS | GATE ROCKMAP: PASS
+COVERBOOT | GATE COVERBOOT: PASS | GATE COVERBOOT: PASS
+FRAMECOST | GATE FRAMECOST: FAIL (15) | GATE FRAMECOST: FAIL (15)
+COVER | GATE COVER: PASS | GATE COVER: PASS
+GFX | GATE GFX: PASS | GATE GFX: PASS
+
+Every FAIL row, word for word, marked:
+[both]   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+[both]   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+[both]   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+[both]   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+[both]   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+[both]   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77137
+[both]   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+[both]   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+[both]   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+[both]   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+[both]   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+[both]   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+[both]   FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+[both]   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68401
+[both]   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+[both] BATTERY: FAIL — never deliver red.
+[branch only] FRAMECOST FAIL   360.2 s
+[master only] FRAMECOST FAIL   380.1 s
+[both] GATE FRAMECOST: FAIL (15)
+
+FRAMECOST branch-only rows: NONE. All 15 FRAMECOST FAIL rows match on both sides, with the same numbers (the known red on master).
+
+branch exit 1
+master exit 1
+
+ROCKMAPBLACK1 DONE
