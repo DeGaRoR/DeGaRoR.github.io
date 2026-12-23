@@ -1,0 +1,7 @@
+# deform-table: from /workspace/wt/lb/flyDiy (b94549179b built). ONE PROCESS PER STEP PER BUILD:
+#  1) tools/_size_probe_map.js (= _size_probe.js + --mapout, a local untracked copy; diff in local_edits.diff) --tol=1.02 --rounds=5 --cap=8 -> out/sz_<n>.jsonl, out/map_<n>.json
+#  2) sz2c.js <build> --map=out/map_<n>.json -> genFicheDestroy + break-order replica on the unsized and the sized def -> out/d_<n>.json
+cd /workspace/wt/lb/flyDiy; O=/workspace/wt/tm/ci/deform-table/out
+{ for f in builds/cub_2026-09-20_corrected.json builds/jodel_2026-09-20_corrected.json builds/cessna172r_2026-11-08.json builds/candidates/dc3_2026-10.json builds/candidates/stearman_2026-10.json builds/candidates/camel_2026-10.json builds/candidates/tigermoth_2026-10.json builds/archaeopteryx_2026-11-10.json builds/candidates/pc6_drafting_2026-11-11.json builds/candidates/ls4_2026-11.json; do echo $f; done; ls builds/player/*.json; } |
+xargs -P ${P:-3} -I{} bash -c 'f={}; n=$(basename $f .json); s=$(date +%s); node --max-old-space-size=4500 tools/_size_probe_map.js $f --tol=1.02 --rounds=5 --cap=8 --out='$O'/sz_$n.jsonl --mapout='$O'/map_$n.json > '$O'/sz_$n.log 2>&1; echo "exit $? wall $(( $(date +%s) - s )) s" >> '$O'/sz_$n.log; s=$(date +%s); node --max-old-space-size=4500 /workspace/wt/tm/ci/deform-table/sz2c.js $f --map='$O'/map_$n.json > '$O'/d_$n.json 2> '$O'/d_$n.err; echo "exit $? wall $(( $(date +%s) - s )) s" >> '$O'/d_$n.err'
+echo ALLDONE > $O/ALLDONE

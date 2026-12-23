@@ -1,0 +1,1 @@
+job deform-table. side b94549179be01328293a1bda831f39caa3b15423 (origin/claude/deform-sizing-wip, /workspace/wt/lb, built, uncommitted). _size_probe_map.js = _size_probe.js + --mapout only (local, untracked; local_edits.diff). --tol=1.02 --rounds=5 --cap=8; P=3; nproc 4; node v22.24.0
