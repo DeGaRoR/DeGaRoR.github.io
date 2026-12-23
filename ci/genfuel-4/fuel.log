@@ -3,3 +3,6 @@
 ......................................................................................................
 fueltab: 102 rows, 1 errors -> /workspace/wt/res12/ci/genfuel-4/fuel_branch.json
 # exit 0 (end 2026-12-23T08:38:34Z)
+### cd flyDiy && node /tmp/claude-0/s/107926742082/scratchpad/probe/fueltab.js /workspace/wt/res12/ci/genfuel-4/fuel_master.json
+# (dir: /workspace/wt/mast, start 2026-12-23T08:38:36Z)
+........................
