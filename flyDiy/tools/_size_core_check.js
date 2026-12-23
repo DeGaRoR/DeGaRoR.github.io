@@ -6,6 +6,7 @@
 // B  the signature carries the rating: the same frame under two ratings signs differently
 // C  the pass (genSize, one round): a map, the kg by class, its signature the unsized build's; the map applied by
 //    buildGen (parts.sizing.applied); another rating makes it stale (the unsized build flies, parts.sizing.stale)
+//    and the map is mirror-symmetric (a member and its mirror take the larger r: the two wings are built alike)
 // D  the bench worker's 'size' job and the page's roll-out hold are wired (source)
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -49,6 +50,9 @@ console.log('C. THE PASS (one round, the Cub)');
   const s = (Date.now() - t0) / 1000;
   ok(Z && Z.map && typeof Z.kg.total === 'number' && Z.rating === 'normal', `C a map of ${Object.keys(Z.map).length} members, +${Z.kg.total} kg, ${Z.short} short, ${s.toFixed(1)} s`);
   ok(Object.values(Z.map).every(r => r > 1 && r <= Z.pass.cap + 1e-9), 'C every ratio past 1 and under the cap');
+  { const dm = C.buildGen(clone(spec0)), prs = C.genCertMirrorAll(dm), K = b => C.genSizeKey(dm.beams[b]);
+    const odd = prs.filter(([i, j]) => (Z.map[K(i)] || 1) !== (Z.map[K(j)] || 1));
+    ok(prs.length > 0 && !odd.length && Z.pass.sym === 1, `C the two sides built alike: ${prs.length} mirror pairs, ${odd.length} differ`); }
   const d0 = C.buildGen(clone(spec0));
   ok(Z.of === C.genSizeSig(d0.beams, spec0, d0.spec.category), 'C its signature is the unsized build\'s');
   const sp = clone(spec0); sp.sizing = Z;
