@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-23 23:52Z
+# WORKER-2 status, 2026-12-23 23:54Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -869,6 +869,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - livery-bisect-1 (* Livery, urgent) received 23:3x and DROPPED before starting at their word: moved to WORKER-8 as livery-bisect-1b; nothing run, no claude/ci-results-livery-bisect-1 pushed. reds-ws582-2 (paused for it, its 93 kept runs intact) resumed 23:45
 - zones-full-1 DERIVED shards 0-4 PASS here (b43698ef0, ~13 min each); 5-8 STARTED 23:49
 - zones-full-1-a2 DONE (HELPER-A): f98c1f957, PASS 9 / FAIL 4 / NV 0, all clean ends. OPENORDER shard 0 FAIL (2) (9 Stearman-alike, 8 Chinook: drawn 2 differ), shard 1 FAIL (3) (85 Archaeopteryx-alike, 54 Ruckus Back-Country, 53 Ruckus Solo 103), shard 2 FAIL (1) (21 pusherLight); RWYTREES 1/5 PASS (so RWYTREES PASS whole); DERIVED 9-16 PASS, 17 FAIL ('list:106 Spitfire (WIP)', 3 of 750 objects DIFFER: AEROSKIN_SURF 0 vs 1 on the root Mesh and edWellWing; same shard and row as master in ws553-a5). brutus1-g1 (* A0 Assist) handed to HELPER-A at 23:52: card df5e50ba9 built, run_gates_long split into 4 lines of ~9, reds then on master 9bc7a13a5; out claude/ci-results-brutus1-g1. brutus1-g5 still queued (next free: HELPER-D or the main lane)
+- brutus1-g1 is 89 gates, not 35 (my first read cut the line): HELPER-A splits it into 10 lines (~40-70 min each). Split: HELPER-A L01-L05 + their master side; HELPER-D L06-L10 when free (~02:00-03:00), out claude/ci-results-brutus1-g1-d, merged by HELPER-A into claude/ci-results-brutus1-g1 DONE. ETA past 08:00 UTC, likely late morning. * A0 Assist: brutus1-g5 is not started yet
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
