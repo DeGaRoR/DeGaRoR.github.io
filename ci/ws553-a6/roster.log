@@ -1,0 +1,37 @@
+MOVE #1 Piper Cub | v1 lost [] v2 lost [] stored [] 6606 ms
+MOVE #2 Jodel D112 | v1 lost [] v2 lost [] stored [] 5007 ms
+MOVE #8 Chinook | v1 lost [alt,tacho] v2 lost [alt,tacho] stored [alt,asi,tacho] 8408 ms
+MOVE #9 Stearman-alike | v1 lost [] v2 lost [] stored [] 8059 ms
+MOVE #10 Tiger Moth-alike | v1 lost [] v2 lost [] stored [] 9970 ms
+MOVE #12 DC-3-alike | v1 lost [] v2 lost [] stored [] 11832 ms
+MOVE #25 PA-18 on floats | v1 lost [] v2 lost [] stored [] 15214 ms
+MOVE #41 Super Petrel LS | v1 lost [] v2 lost [] stored [] 19027 ms
+MOVE #47 Carbon Cub SS | v1 lost [] v2 lost [] stored [] 37112 ms
+MOVE #50 Cessna 172 | v1 lost [] v2 lost [] stored [] 6253 ms
+MOVE #53 Ruckus Solo 103 | v1 lost [] v2 lost [] stored [] 6716 ms
+MOVE #54 Ruckus Back-Country | v1 lost [] v2 lost [] stored [] 7217 ms
+MOVE #61 Electric trainer | v1 lost [] v2 lost [] stored [] 11876 ms
+MOVE #85 Archaeopteryx-alike | v1 lost [] v2 lost [] stored [] 11710 ms
+MOVE #97 LS4-alike | v1 lost [gear] v2 lost [gear] stored [] (v1 stands in: v2fallback) 19063 ms
+MOVE #6 Twin busher floats 4b | v1 lost [] v2 lost [] stored [] 14865 ms
+MOVE #13 STOL Cub | v1 lost [] v2 lost [] stored [] 13434 ms
+MOVE #17 ugly bi | v1 lost [] v2 lost [] stored [] 12632 ms
+MOVE #18 mosquito | v1 lost [] v2 lost [] stored [] 12246 ms
+MOVE #21 pusherLight | v1 lost [] v2 lost [] stored [] 10880 ms
+MOVE #22 twinBoomFail | v1 lost [] v2 lost [] stored [] 10596 ms
+MOVE #23 B-ITES | v1 lost [] v2 lost [] stored [] 11687 ms
+MOVE #27 Ultralight twin on floats | v1 lost [] v2 lost [] stored [] (v1 stands in: v2fallback) 16025 ms
+MOVE #26 Client Cub | v1 lost [] v2 lost [] stored [] 14075 ms
+MOVE #57 PC-6 Turbo Porter | v1 lost [] v2 lost [] stored [] 14777 ms
+MOVE #58 PC-6 on Wiplines | v1 lost [] v2 lost [] stored [] 25363 ms
+MOVE #102 Beaver | v1 lost [] v2 lost [] stored [] 13337 ms
+MOVE #103 Christen Eagle | v1 lost [] v2 lost [] stored [] (v1 stands in: v2fallback) 38638 ms
+MOVE #104 Lazair | v1 lost [] v2 lost [] stored [] 5915 ms
+MOVE #105 Mini-Max | v1 lost [] v2 lost [] stored [] 9511 ms
+MOVE #106 Spitfire (WIP) | v1 lost [] v2 lost [] stored [] 16497 ms
+MOVE #107 Chinook STOL | v1 lost [alt,tacho] v2 lost [alt,tacho] stored [alt,asi,tacho] 16731 ms
+MOVE #108 Garage Touring Prototype | v1 lost [] v2 lost [] stored [] 13154 ms
+MOVE #109 PA-28 Cherokee | v1 lost [] v2 lost [] stored [] 13984 ms
+MOVE #110 Pipistrel Starter | v1 lost [] v2 lost [] stored [] 11811 ms
+MOVE #111 Risen | v1 lost [com,gear,nav,xpdr] v2 lost [com,gear,nav,xpdr] stored [com,gear,nav,xpdr] (v1 stands in: v2fallback) 38878 ms
+36 of 36 cards eligible for layoutV 2

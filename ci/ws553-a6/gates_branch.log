@@ -1,0 +1,66 @@
+[run_gates] 0/5 jobs done · running PANELRULES 30 s, GPSFACE 30 s
+[run_gates] 0/5 jobs done · running PANELRULES 60 s, GPSFACE 60 s
+[run_gates] 0/5 jobs done · running PANELRULES 90 s, GPSFACE 90 s
+[run_gates] 1/5 jobs done · running GPSFACE 120 s, CARDS 1 s
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+=== PANEL ===
+GATE PANEL: PASS
+[run_gates] 3/5 jobs done · running GPSFACE 150 s, DASH 27 s
+[run_gates] 3/5 jobs done · running GPSFACE 180 s, DASH 57 s
+=== DASH ===
+cub: plate bottom -0.127 m, feet -0.127 m, forward edge 2.298 m; skin: box 0 @ 0 mm, arch 0 @ 0 mm
+  jodel: plate bottom 0.009 m, feet 0.009 m, forward edge 2.607 m; skin: box 58 @ 25.7 mm, arch 0 @ 0 mm
+  cessna172r: plate bottom -0.015 m, feet -0.015 m, forward edge 2.455 m; skin: box 116 @ 19 mm, arch 48 @ 9.3 mm
+  ls4 (birth): plate bottom -0.025 m, feet -0.296 m, forward edge 2.018 m; skin: box 0 @ 0 mm, arch 0 @ 0 mm
+  chinook (birth): plate bottom -0.170 m, feet -0.170 m, forward edge 2.823 m; skin: box 54 @ 8.1 mm, arch 0 @ 0 mm
+  cub tanks: box nose 37 L 1 pts / arch nose 37 L 0 pts
+  jodel tanks: box nose 45 L 1 pts / arch nose 45 L 0 pts
+83 checks
+GATE DASH: PASS
+[run_gates] 4/5 jobs done · running GPSFACE 210 s
+[run_gates] 4/5 jobs done · running GPSFACE 240 s
+[run_gates] 4/5 jobs done · running GPSFACE 270 s
+[run_gates] 4/5 jobs done · running GPSFACE 300 s
+[run_gates] 4/5 jobs done · running GPSFACE 330 s
+[run_gates] 4/5 jobs done · running GPSFACE 360 s
+=== GPSFACE ===
+E G2813 bytes a call: the PFD 1.45 (plain 1.45), a PFD key 0.50, a tap 0.83; G2815 the pair 1.13
+  E bytes a call: bus.step 0.12, bus.powered 0.08, GPS tick 0.08, GPS repaint 0.31 (track-up 0.31, nav 0.31), a key 0.08
+  F cub + glass: GPS plate at 0.002, 0.136 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  F cub + portable: GPS plate at -0.002, 0.160 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  F cessna + glass: GPS plate at 0.179, 0.282 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F metal + glass: GPS plate at 0.179, 0.282 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F metal + portable: GPS plate at 0.180, 0.311 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F jodel + portable: GPS plate at 0.214, 0.111 (pilot 0.215); 11 dials; 10 breakers in 1 row(s)
+  F jodel + glass: GPS plate at 0.108, 0.127 (pilot 0.215); 10 dials, no room: com; 9 breakers in 2 row(s)
+  F rufus + glass: GPS plate at 0.002, -0.044 (pilot 0.000); 6 dials; 7 breakers in 1 row(s)
+  F metal + flatPair: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 2 row(s)
+  F cessna + flat: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F cessna + flat:copilot: GPS plate at -0.037, 0.280 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F cessna + flatPair: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 2 row(s)
+  F cub + flat: GPS plate at 0.001, 0.079 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  443 checks, 0 failed
+GATE GPSFACE: PASS
+=== PANELRULES ===
+cub_2026-09-20_corrected: v1 12d/12s/0g lost []  v2 12d/12s/0g lost []
+  jodel_2026-09-20_corrected: v1 12d/12s/0g lost []  v2 12d/12s/0g lost [] two-seat
+  cessna172r_2026-11-08: v1 18d/13s/0g lost []  v2 18d/13s/0g lost [] two-seat
+  cessna_stol_2026-12-07: v1 10d/13s/2g lost []  v2 10d/13s/2g lost [] two-seat
+  cessna172r+navigator: v1 18d/13s/1g lost []  v2 18d/13s/1g lost [] two-seat
+  dc3_2026-10: v1 18d/13s/0g lost []  v2 18d/13s/0g lost [] two-seat wide
+  FAIL cessna172r+navigator: the flight group on the pilot's side (mean x -0.042, pilot at 0.180)
+GATE PANELRULES: FAIL (1) in 117.3 s
+(exit code 1)
+
+──────── summary ────────
+CARDS     PASS     2.3 s
+PANEL     PASS     1.4 s
+DASH      PASS    76.1 s
+GPSFACE   PASS   383.5 s
+PANELRULES FAIL   119.4 s
+total            582.7 s
+wall             383.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

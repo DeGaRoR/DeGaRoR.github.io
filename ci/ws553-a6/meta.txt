@@ -1,0 +1,9 @@
+HEAD 20f826e2337f7150f9740b8ff80ba2e13f6b3e62, checked
+build exit 0
+panelrules --show exit 1
+panelrules --selftest exit 0
+roster exit 0
+apply exit 0
+gates exit 1 (124 = cut at 6000 s)
+digest exit 0
+end 2026-12-23T10:40:37Z
