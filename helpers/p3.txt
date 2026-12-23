@@ -46,3 +46,16 @@ Ref: 81c3c0b0606b2a7d6398099f74204135a75b936f (claude/skinvar-wip). One ref only
   Stop the server by that pid (only that pid). Push census.json and census.out.
 summary.txt: census.out word for word, WHOLE (the new "sources linked more than once" block is the point). If the run throws, the error word for word. Last line: SKINVAR3 DONE.
 When done, end your turn with a one-line result.
+
+=== ROUND 4 (added 07:4xZ, after skinvar-3) ===
+JOB floatcg-race-4 (* Planes · seaplanes, WS-552 round 4). Out: claude/ci-results-floatcg-race-4 (hyphen). Everything runs from flyDiy/, results in ci/floatcg-race-4/.
+REF: cf3f7168a2f7402d550b1f01684a123fc8fe50d2 (claude/floatcg-race-1). Write "HEAD <sha>" into meta.txt. No master runs this time. Built files stay uncommitted and are NEVER pushed or copied under ci/.
+ 1. node tools/build.js (uncommitted).
+ 2. Three page captures: node tools/join_parity_page.js --only twinFloats --jobs 1 --out ci/floatcg-race-4/page_<n>.json  (n = 1, 2, 3; stdout to page_<n>.log).
+    Table in summary.txt: per capture spec.gear.floats x/y, early.floats x/y, early.settled, early.why, wall time; node's x 1.21968 / y -0.45508 beside them.
+    EXPECTED: early = node within 5 mm, settled >= 1. If NOT: copy early.why word for word and STOP after step 3. Push after step 2.
+ 3. FLYDIY_JOIN_NOCACHE=1 node tools/_joinparity_check.js > ci/floatcg-race-4/jp_branch.log  (the "a SAVE at once" row is expected to FAIL here).
+ 4. Put page_1.json's twinFloats entry over the twinFloats entry of tools/fixtures/join_parity_page.json (scratch, never committed), same command > jp_fix.log; then restore the fixture (git checkout -- tools/fixtures/join_parity_page.json). Copy every check 1 twin floatplane row and every check 7 row word for word. EXPECTED: all twin rows and all of check 7 PASS.
+ 5. Committed fixture restored: node tools/run_gates.js --no-build --jobs=2 --verbose --only=BOATLAB,BUILD,GARAGEBUGS,INSTANT,COMMITHYGIENE,JOINPARITY,CREWLOAD,FLOATKIT,SIMWORKER,ENERGY,GPSFACE > ci/floatcg-race-4/gates.log
+    Compare with race-3's M list (ci/floatcg-race-3/step5.txt on claude/ci-results-floatcg-race-3): name any verdict that differs. COMMITHYGIENE's shallow-clone "no merge-base" is the known env artifact: run git fetch --deepen=200 origin master first if you can.
+summary.txt: the SHA, the step 2 table, the rows of steps 3-4 word for word, the step 5 list (GATE lines word for word, FAIL rows word for word), and "DONE floatcg-race-4" on the last push. Verdicts only from GATE lines.
